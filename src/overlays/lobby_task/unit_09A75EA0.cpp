@@ -101,7 +101,7 @@ static inline u8 busy(void) {
 
 extern "C" void func_09A75EA0_lobby_task(char *arg0) {
     char *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    char *quest = (char *)D_089CC438 + 0x6A238;
+    Unk089CC438_6A238 *quest = &D_089CC438->unk4A0.unk69D98;
 
     switch (STATE(arg0)) {
     case 0:
@@ -121,7 +121,7 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
                 func_088134E8(D_089CBBE4, &eye.x, &at.x, &fov, 1);
             }
             *(u8 *)(D_08A62D8C + 0x562465) = 1;
-            if (*(u8 *)(quest + 0x6) & 8) {
+            if (quest->unk6 & 8) {
                 func_08885494(D_08A62D8C, 6, 0x80, 0, 0);
             }
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
@@ -233,13 +233,13 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
             func_0884FAC4((char *)D_089CC438, 0x61);
             list = *D_09A4F060;
-            n = D_089CC438->unk6A239;
+            n = D_089CC438->unk4A0.unk69D98.unk1;
             for (i = 0; i < list->v40() && i < n + 1; i++) {
                 func_09C94810(list->v44() + i * 0x20, list->v3C(i));
             }
             func_09C9A010(obj);
             func_09C57BA0(obj, 1);
-            if (*(u8 *)(quest + 0x6) & 8) {
+            if (quest->unk6 & 8) {
                 Vec pos = { 10710.0f, 310.0f, 10576.0f, 0.0f };
 
                 func_08883B54(D_08A62D8C, 6, 0x6D, 0, 0x80, 0, &pos, 6, 0, 0, 0);

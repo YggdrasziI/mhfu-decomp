@@ -81,7 +81,7 @@ void func_09AA4570_lobby_task(Shop *o) {
     memset(&eq, 0, sizeof(eq));
     memset(o->items, 0, 0x4ED0);
     o->list = o->items;
-    eq = D_089CC438->unk548[slot];
+    eq = D_089CC438->unk4A0.unkA8[slot];
     n = 0;
     max = func_0885EF20(D_08A62C54, &eq);
     if (max != 0) {

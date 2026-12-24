@@ -9,13 +9,8 @@
 typedef int s32;
 typedef unsigned short u16;
 
-typedef struct {
-    char unk0[0x18];
-    u16 unk18;
-} Unk4A0;
-
 s32 func_08857A80(Unk089CC438 *arg0, u16 arg1) {
-    Unk4A0 *p = (Unk4A0 *)((char *)arg0 + 0x4A0);
+    Unk089CC438_4A0 *p = &arg0->unk4A0;
 
     switch (arg1) {
     default:

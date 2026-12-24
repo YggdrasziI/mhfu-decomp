@@ -66,7 +66,7 @@ void func_09D63118_stage046(V *o) {
     s32 i;
     s32 j;
     char *t;
-    u8 *p;
+    Unk089CC438_6A238 *p;
 
     func_088C3640(D_09A4F060, 0, D_09D64A60_stage046);
     func_088C493C(D_09A4F060, 1, D_09D65280_stage046, 0x200, 0, 0, 0x23, 1);
@@ -81,12 +81,12 @@ void func_09D63118_stage046(V *o) {
         }
         t += 0x50;
     }
-    p = (u8 *)((char *)D_089CC438 + 0x6A238);
-    if (p[6] & 8) {
+    p = &D_089CC438->unk4A0.unk69D98;
+    if (p->unk6 & 8) {
         func_088C3948(D_09A4F060, 2, D_09D64A80_stage046, 0x10, 0x29, 0, 0);
     }
-    h2(o, p);
-    if (p[6] & 1) {
+    h2(o, (u8 *)p);
+    if (p->unk6 & 1) {
         func_088C547C(D_09A4F060, D_09D64C20_stage046);
     }
     func_088CACCC(o);

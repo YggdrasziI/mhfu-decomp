@@ -11,7 +11,7 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 
 s32 func_0885AFF8(s32 arg0, s16 arg1) {
-    char *base = (char *)D_089CC438 + 0x4A0;
+    Unk089CC438_4A0 *base = &D_089CC438->unk4A0;
     u16 *p;
 
     if (arg1 >= 24) {

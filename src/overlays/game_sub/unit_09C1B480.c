@@ -28,34 +28,34 @@ u16 func_09C1B480_game_sub(void)
     s32 d;
     u32 e;
 
-    switch (g->unk696F4) {
+    switch (g->unk4A0.unk69254.unk0) {
     case 3:
         for (a = 4; a >= 0; a--) {
-            if (g->unk696FC[a].unk0 == 1)
+            if (g->unk4A0.unk69254.unk8[a].unk0 == 1)
                 return a;
         }
         break;
     case 4:
         for (b = 4; b >= 0; b--) {
-            if (g->unk696FC[b].unk0 == 4)
+            if (g->unk4A0.unk69254.unk8[b].unk0 == 4)
                 return b;
         }
         break;
     case 5:
         for (c = 0; c < 13; c++) {
-            if ((((g->unk69BEC[c].unk0 & 0x10) != 0) ^ 1) == 0)
+            if ((((g->unk4A0.unk6974C[c].unk0 & 0x10) != 0) ^ 1) == 0)
                 return c;
         }
         break;
     case 6:
         for (d = 4; d >= 0; d--) {
-            if (g->unk696FC[d].unk0 == 5)
+            if (g->unk4A0.unk69254.unk8[d].unk0 == 5)
                 return d;
         }
         break;
     case 7:
         for (e = 0; e < 13; e++) {
-            if ((((g->unk69BEC[e].unk0 & 0x20) != 0) ^ 1) == 0)
+            if ((((g->unk4A0.unk6974C[e].unk0 & 0x20) != 0) ^ 1) == 0)
                 return e;
         }
         break;

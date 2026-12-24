@@ -21,11 +21,11 @@ extern void func_09A7D290_lobby_task(char *);
 /* Copies the six equipped records from +0x4C0 to +0x60. */
 extern "C" void func_09AA1438_lobby_task(char *arg0) {
     func_08850910(D_089CC438);
-    D_089CC438->unk30[0].unk30[0] = D_089CC438->unk4C0[0];
-    D_089CC438->unk30[0].unk30[1] = D_089CC438->unk4C0[1];
-    D_089CC438->unk30[0].unk30[2] = D_089CC438->unk4C0[2];
-    D_089CC438->unk30[0].unk30[3] = D_089CC438->unk4C0[3];
-    D_089CC438->unk30[0].unk30[4] = D_089CC438->unk4C0[4];
-    D_089CC438->unk30[0].unk30[5] = D_089CC438->unk4C0[5];
+    D_089CC438->unk30[0].unk30[0] = D_089CC438->unk4A0.unk20[0];
+    D_089CC438->unk30[0].unk30[1] = D_089CC438->unk4A0.unk20[1];
+    D_089CC438->unk30[0].unk30[2] = D_089CC438->unk4A0.unk20[2];
+    D_089CC438->unk30[0].unk30[3] = D_089CC438->unk4A0.unk20[3];
+    D_089CC438->unk30[0].unk30[4] = D_089CC438->unk4A0.unk20[4];
+    D_089CC438->unk30[0].unk30[5] = D_089CC438->unk4A0.unk20[5];
     func_09A7D290_lobby_task(D_09B23690_lobby_task);
 }

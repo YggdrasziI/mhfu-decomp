@@ -37,7 +37,7 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 
 /* Edits the count of items to move. */
 void func_09AE7F70_lobby_task(char *self, u16 btn, u8 mode) {
-    char *g = (char *)D_089CC438 + 0x4A0;
+    char *g = (char *)&D_089CC438->unk4A0;
     s32 max;
     s32 n;
     s32 cur;

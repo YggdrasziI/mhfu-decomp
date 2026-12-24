@@ -176,11 +176,11 @@ void func_09A61B78_game_task(char *arg0) {
         }
         func_088DD91C(D_09A4F0D0);
         func_08812264(D_089CBBE0, 0x2B);
-        h = D_089CC438->unk4B8;
+        h = D_089CC438->unk4A0.unk18;
         func_09C19340(D_09CFB798);
         {
             Unk089CC438 *p = D_089CC438;
-            u16 n = p->unk4B8;
+            u16 n = p->unk4A0.unk18;
 
             if (n != h) {
                 if (n == 2 || n == 3 || n == 4 || n == 5 || n == 6 || n == 7 || n == 8 || n == 0xA || n == 0xB || n == 0xD) {

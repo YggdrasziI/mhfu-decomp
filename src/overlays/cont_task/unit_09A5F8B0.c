@@ -28,7 +28,7 @@ void func_09A5F8B0_cont_task(char *arg0) {
     switch (state) {
     case 0:
         func_09C1A248(D_09C1C0C8, D_089CC438->unk6ADDA);
-        if (D_089CC438->unk4B3 == 0) {
+        if (D_089CC438->unk4A0.unk13 == 0) {
             func_09C1A308(D_09C1C0C8, 0x30);
         } else {
             func_09C1A308(D_09C1C0C8, 0x31);

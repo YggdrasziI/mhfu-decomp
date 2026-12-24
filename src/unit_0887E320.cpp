@@ -46,7 +46,7 @@ s32 func_0887E320(char *arg0) {
     s32 j;
     s32 j2;
 
-    p = (u8 *) D_089CC438 + 0x30;
+    p = (u8 *)D_089CC438->unk30;
     for (i = 0; i < 4; i++) {
         s32 k;
 
@@ -72,8 +72,8 @@ s32 func_0887E320(char *arg0) {
     if (hard == 0) {
         if (q >= 0x5209 && q < 0x5221) {
             idx = q - 0x5209;
-            a = &g->unk679A8[idx];
-            b = &g->unk67B94[idx];
+            a = &g->unk4A0.unk67508[idx];
+            b = &g->unk4A0.unk676F4[idx];
             n = 1;
         } else {
             return 0;
@@ -81,12 +81,12 @@ s32 func_0887E320(char *arg0) {
     } else {
         if (q >= 0x55F1 && q < 0x55F8) {
             idx = q - 0x55F1;
-            a = (Unk089CC438_679A8 *)g->unk67A04[idx];
-            b = (Unk089CC438_679A8 *)g->unk67BF0[idx];
+            a = (Unk089CC438_679A8 *)g->unk4A0.unk67564[idx];
+            b = (Unk089CC438_679A8 *)g->unk4A0.unk67750[idx];
         } else {
             idx = q - 0xEE43;
-            a = (Unk089CC438_679A8 *)g->unk67A04[idx];
-            b = (Unk089CC438_679A8 *)g->unk67BF0[idx];
+            a = (Unk089CC438_679A8 *)g->unk4A0.unk67564[idx];
+            b = (Unk089CC438_679A8 *)g->unk4A0.unk67750[idx];
         }
         n = 5;
     }

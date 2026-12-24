@@ -39,7 +39,7 @@ void func_08872980(char *arg0) {
             rank = 4;
         }
     }
-    entry = &game->unk6A54A[rank][slot];
+    entry = &game->unk4A0.unk6A0AA[rank][slot];
     ((u8 *)(arg0 + 0x5C2))[*(u8 *)(arg0 + 0x74A)] = *(u16 *)(*(char **)(arg0 + 0x720) + 0x774);
     entry->unk2 = ((u8 *)(arg0 + 0x5C2))[*(u8 *)(arg0 + 0x74A)];
     entry->unk3 = ((u8 *)(arg0 + 0x61C))[*(u8 *)(arg0 + 0x74A)];

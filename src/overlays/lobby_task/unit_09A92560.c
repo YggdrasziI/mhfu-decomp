@@ -37,19 +37,6 @@ typedef struct Menu {
     Entry ent[16]; /* 0x50 */
 } Menu;
 
-typedef struct Rec {
-    u16 id;       /* 0x00 */
-    u16 num;      /* 0x02 */
-    u16 ids[12];  /* 0x04 */
-    u8 vals[12];  /* 0x1C */
-} Rec; /* 0x28 */
-
-typedef struct Block {
-    u8 last;      /* 0x00 */
-    char pad1[0xAF];
-    Rec rec[3];   /* 0xB0 */
-} Block;
-
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09B22D70_lobby_task;
 extern char *D_089CBBEC;
@@ -92,7 +79,7 @@ extern void func_08892148(char *, s16, s16, s8, char *, ...);
 extern void func_088915B0(char *, s16, s16, s32, char *, ...);
 
 void func_09A92560_lobby_task(Menu *o) {
-    Block *b = (Block *)((char *)D_089CC438 + 0x6A238);
+    Unk089CC438_6A238 *b = &D_089CC438->unk4A0.unk69D98;
     char *ui = D_089CBBEC;
     char *s;
     s32 color;
@@ -120,7 +107,7 @@ void func_09A92560_lobby_task(Menu *o) {
                 }
             } else {
                 if (func_09A91E08_lobby_task(o, o->ent[o->cursor].id)) {
-                    if (b->rec[i].num < 2) {
+                    if (b->unkB0[i].unk2 < 2) {
                         color = 0;
                     } else {
                         color = 9;
@@ -141,13 +128,13 @@ void func_09A92560_lobby_task(Menu *o) {
                 x = D_09B04C44_lobby_task + 0x2A;
                 func_088915B0(D_08A631A8, x, y, color, D_09B04C80_lobby_task, s);
             } else {
-                s = func_08851528(D_089CC438, b->rec[i].id);
+                s = func_08851528(D_089CC438, b->unkB0[i].unk0);
                 x = D_09B04C44_lobby_task + 0x2A;
                 func_088915B0(D_08A631A8, x, y, color, D_09B04C80_lobby_task, s);
             }
             x = D_09B04C44_lobby_task + 0x9A;
             func_088915B0(D_08A631A8, x, y, color, D_09B04C88_lobby_task,
-                          b->rec[i].num + 1);
+                          b->unkB0[i].unk2 + 1);
         } else {
             x = D_09B04C44_lobby_task + 0x2A;
             func_088915B0(D_08A631A8, x, y, color, D_09B04C90_lobby_task);

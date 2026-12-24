@@ -172,11 +172,11 @@ extern "C" void func_09A6EB98_lobby_task(char *arg0) {
         if (busy() == 0) {
             Unk089CC438 *g = D_089CC438;
 
-            g->unk44C2 = 0xFFFF;
-            g->unk44C4 = 0xFFFF;
-            g->unk44C6 = 0xFFFF;
-            g->unk44C8 = 0xFFFF;
-            g->unk44CA = 0xFFFF;
+            g->unk4A0.unk4020[1] = 0xFFFF;
+            g->unk4A0.unk4020[2] = 0xFFFF;
+            g->unk4A0.unk4020[3] = 0xFFFF;
+            g->unk4A0.unk4020[4] = 0xFFFF;
+            g->unk4A0.unk4020[5] = 0xFFFF;
             func_09AA1438_lobby_task(D_09B23698_lobby_task);
             STATE(arg0)++;
         }

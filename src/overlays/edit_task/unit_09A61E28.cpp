@@ -171,7 +171,7 @@ void func_09A61E28_edit_task(Edit *self, u8 full) {
     } else {
         func_09A61DD8_edit_task(self, 8);
     }
-    info = (Info *)((char *)D_089CC438 + 0x4A0);
+    info = (Info *)&D_089CC438->unk4A0;
     win = D_089CBBEC;
     *(u8 *)(win + 0x534) = 9;
     func_08890E08(D_08A631A8, 0);
@@ -293,7 +293,7 @@ void func_09A61E28_edit_task(Edit *self, u8 full) {
     for (i = 0; i < 2; i++) {
         func_09A66B08_edit_task(self->models[i], info->unk16, info->unk17, info->color.word, info->unk15);
         self->models[i]->vfunc_14();
-        if (D_089CC438->unk4B3 == i) {
+        if (D_089CC438->unk4A0.unk13 == i) {
             self->models[i]->unk230 = 0xFF;
         } else {
             self->models[i]->unk230 = 0;

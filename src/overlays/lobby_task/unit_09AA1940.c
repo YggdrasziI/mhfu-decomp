@@ -30,7 +30,7 @@ extern char *func_0885CA50(char *, char *);
 extern void func_09A7B178_lobby_task(char *, s32);
 
 static inline u8 flag(s32 m) {
-    return (D_089CC438->unk6AC3D & m) != 0;
+    return (D_089CC438->unk4A0.unk6A79D & m) != 0;
 }
 
 /* One-time messages 0x11 and 0x12 for the first record of value 2 and 3. */
@@ -40,11 +40,11 @@ void func_09AA1940_lobby_task(char *arg0, Rec *arg1) {
     if (arg1->unk1 < 5) {
         p = func_0885CA50(D_08A62C54, (char *)arg1);
         if (flag(1) == 0 && *(u8 *)(p + 0x13) == 2) {
-            D_089CC438->unk6AC3D |= 1;
+            D_089CC438->unk4A0.unk6A79D |= 1;
             func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0x11);
         }
         if (flag(4) == 0 && *(u8 *)(p + 0x13) == 3) {
-            D_089CC438->unk6AC3D |= 4;
+            D_089CC438->unk4A0.unk6A79D |= 4;
             func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0x12);
         }
     }

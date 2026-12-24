@@ -87,7 +87,7 @@ void func_09AA7478_lobby_task(Menu *o) {
     memset(e, 0, sizeof(o->ent));
     o->text = 0;
     for (i = 0; i < n; e++, i++) {
-        equip_copy(&rec, &D_089CC438->unk548[i]);
+        equip_copy(&rec, &D_089CC438->unk4A0.unkA8[i]);
         if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
             e->state = 2;
         } else {

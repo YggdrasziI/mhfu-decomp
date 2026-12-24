@@ -99,8 +99,8 @@ void func_09A6AEB0_lobby_task(char *self) {
     func_08890E38(D_08A631A8, *(s8 *)(self + 4) < 2 ? 9 : 0);
     y = box.y;
     for (i = 0; i < *(s8 *)(self + 4); i++, y += (s16)box.h) {
-        func_08891474(D_08A631A8, box.x, y, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[D_089CC438->unk696FC[*(s8 *)(self + i + 0xC)].unk1]));
+        func_08891474(D_08A631A8, box.x, y, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(self + i + 0xC)].unk1]));
     }
-    func_09A6BC48_lobby_task(self, (char *)D_089CC438 + *(s8 *)(*(s8 *)(self + 6) + (s32)self + 0xC) * 0x70 + 0x696FC);
+    func_09A6BC48_lobby_task(self, (char *)&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(*(s8 *)(self + 6) + (s32)self + 0xC)]);
     func_09A6BBC8_lobby_task(self, *(s8 *)(self + 7) == -1 ? 6 : 7, 1);
 }

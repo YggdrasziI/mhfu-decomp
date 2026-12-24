@@ -57,7 +57,7 @@ void func_09AB2C98_lobby_task(char *o) {
         if (func_08864348(o + 0x80, 0, 120.0f)) {
             func_08830728(D_089CBBEC, 1, 0xB, *(s16 *)(o + 0x692));
             func_08885E3C(D_08A62D90, 0x18F6);
-            D_089CC438->unk6A23F -= 1;
+            D_089CC438->unk4A0.unk69D98.unk7 -= 1;
             if (func_08831FF8(D_089CBBEC, o, *(u16 *)(o + 0x692), *(s16 *)(o + 0x64A), 0, 1) == 3) {
                 func_08830728(D_089CBBEC, 1, 3, *(s16 *)(o + 0x692));
             }

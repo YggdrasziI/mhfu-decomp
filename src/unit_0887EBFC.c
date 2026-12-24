@@ -66,9 +66,9 @@ void func_0887EBFC(char *arg0) {
     g = D_089CC438;
     p = (u8 *) ((char *)g + 0x6ADD0);
     c = *p;
-    if (g->unk4468 / 60 / 60 >= (c + 1) * 100 && c != 0xFF) {
+    if (g->unk4A0.unk3FC8 / 60 / 60 >= (c + 1) * 100 && c != 0xFF) {
         *p = c + 1;
-        func_088585E8(D_089CC438, D_08A62C7C + 0x684, 0x14, D_089CC438->unk6ADD0, 0);
+        func_088585E8(D_089CC438, D_08A62C7C + 0x684, 0x14, D_089CC438->unk4A0.unk6A930, 0);
     }
     g7c = D_08A62C7C;
     switch (*(s16 *) (g7c + 0x688)) {
@@ -110,7 +110,7 @@ void func_0887EBFC(char *arg0) {
         }
         break;
     case 0:
-        v = D_089CC438->unk6A5EA;
+        v = D_089CC438->unk4A0.unk6A14A;
         if (v % 10 == 0) {
             func_088585E8(D_089CC438, g7c + 0x684, 0x1C, v, 0);
         }
@@ -132,12 +132,12 @@ void func_0887EBFC(char *arg0) {
                 func_088585E8(D_089CC438, D_08A62C7C + 0x684, 0x12, 0, c);
                 break;
             }
-            D_089CC438->unk6AD78 += c;
+            D_089CC438->unk4A0.unk6A8D8 += c;
             p = (u8 *) ((char *)D_089CC438 + 0x6AD78);
             if (*(u32 *) p > 999999999) {
                 *(u32 *) p = 999999999;
             }
-            sum = D_089CC438->unk6AD78;
+            sum = D_089CC438->unk4A0.unk6A8D8;
             if (c + (sum - c) % 100 >= 100) {
                 func_088585E8(D_089CC438, D_08A62C7C + 0x684, 0x17, sum / 100, 0);
             }

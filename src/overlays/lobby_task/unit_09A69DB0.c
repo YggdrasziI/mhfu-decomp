@@ -50,12 +50,12 @@ u8 func_09A69DB0_lobby_task(Obj *o)
     if (o->b21 != 0) {
         return 0;
     }
-    if (o->b11 != D_089CC438->unk69935) {
+    if (o->b11 != D_089CC438->unk4A0.unk69254.unk241) {
         return 0;
     }
     for (i = 0; i < 5; i++) {
         if (o->id[i] != -1) {
-            if (o->id[i] != D_089CC438->unk696FC[(s8)i].unk0) {
+            if (o->id[i] != D_089CC438->unk4A0.unk69254.unk8[(s8)i].unk0) {
                 return 0;
             }
         }

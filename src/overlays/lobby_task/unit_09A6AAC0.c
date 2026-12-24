@@ -102,12 +102,12 @@ void func_09A6AAC0_lobby_task(char *self) {
     func_08890E38(D_08A631A8, 0);
     y = box.y;
     for (i = 0; i < *(s8 *)(self + 4); i++, y += box.h) {
-        rec = (char *)D_089CC438 + *(s8 *)(self + i + 0xC) * 0x70 + 0x696FC;
+        rec = (char *)&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(self + i + 0xC)];
         func_08891474(D_08A631A8, box.x, y, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[*(u8 *)(rec + 1)]));
         s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05510_lobby_task[*(s8 *)rec == 3 ? 2 : 1]);
         func_08891474(D_08A631A8, func_08853004(D_089CC438, s, (s16)(box.bx + (box.bw >> 1)), 0xE), y, s);
     }
-    func_09A6BC48_lobby_task(self, (char *)D_089CC438 + *(s8 *)(*(s8 *)(self + 8) + (s32)self + 0xC) * 0x70 + 0x696FC);
+    func_09A6BC48_lobby_task(self, (char *)&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(*(s8 *)(self + 8) + (s32)self + 0xC)]);
     func_09A6BC60_lobby_task(self);
     dl = D_089CBBEC;
     dl[0x534] = 11;

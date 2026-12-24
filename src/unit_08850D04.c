@@ -21,34 +21,34 @@ extern Entry D_0896B818[];
 extern Entry D_08973838[];
 
 void func_08850D04(Unk089CC438 *arg0) {
-    char *p = (char *)arg0 + 0x4A0;
+    Unk089CC438_4A0 *p = &arg0->unk4A0;
     u8 mask = 0;
     u8 m;
 
-    if (arg0->unk4B3 == 0) {
+    if (arg0->unk4A0.unk13 == 0) {
         mask |= 1;
     } else {
         mask |= 2;
     }
-    if (*(u8 *)(p + 0x21) == 6) {
+    if (p->unk20[0].unk1 == 6) {
         mask |= 8;
     } else {
         mask |= 4;
     }
     m = mask;
-    if ((m & D_08963258[*(u16 *)(p + 0x3A)].unk0) != m) {
-        *(u16 *)(p + 0x4024) = 0xFFFF;
+    if ((m & D_08963258[p->unk20[2].unk2].unk0) != m) {
+        p->unk4020[2] = 0xFFFF;
     }
-    if ((m & D_08967678[*(u16 *)(p + 0x46)].unk0) != m) {
-        *(u16 *)(p + 0x4026) = 0xFFFF;
+    if ((m & D_08967678[p->unk20[3].unk2].unk0) != m) {
+        p->unk4020[3] = 0xFFFF;
     }
-    if ((m & D_0896F850[*(u16 *)(p + 0x5E)].unk0) != m) {
-        *(u16 *)(p + 0x402A) = 0xFFFF;
+    if ((m & D_0896F850[p->unk20[5].unk2].unk0) != m) {
+        p->unk4020[5] = 0xFFFF;
     }
-    if ((m & D_0896B818[*(u16 *)(p + 0x52)].unk0) != m) {
-        *(u16 *)(p + 0x4028) = 0xFFFF;
+    if ((m & D_0896B818[p->unk20[4].unk2].unk0) != m) {
+        p->unk4020[4] = 0xFFFF;
     }
-    if ((m & D_08973838[*(u16 *)(p + 0x2E)].unk0) != m) {
-        *(u16 *)(p + 0x4022) = 0xFFFF;
+    if ((m & D_08973838[p->unk20[1].unk2].unk0) != m) {
+        p->unk4020[1] = 0xFFFF;
     }
 }

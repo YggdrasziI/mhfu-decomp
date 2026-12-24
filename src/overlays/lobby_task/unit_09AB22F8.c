@@ -16,38 +16,7 @@ typedef struct Menu {
     u8 unk8; /* 0x8 */
 } Menu;
 
-typedef struct Slot {
-    u16 item[4];
-} Slot;
-
-typedef struct Ent10 {
-    u16 item;
-    char pad2[0xE];
-} Ent10;
-
-typedef struct EntC {
-    u16 item;
-    char pad2[0xA];
-} EntC;
-
-typedef struct Ent28 {
-    u16 item;
-    char pad2[0x26];
-} Ent28;
-
 /* Save data at +0x6A238. */
-typedef struct Stock {
-    char pad0[4];
-    u8 unk4; /* 0x4, 1-based */
-    u8 unk5; /* 0x5, 1-based */
-    char pad6[2];
-    Slot a[5];    /* 0x8 */
-    Slot b[5];    /* 0x30 */
-    Ent10 c[3];   /* 0x58 */
-    EntC d[3];    /* 0x88 */
-    char padAC[8];
-    Ent28 e[1];   /* 0xB4 */
-} Stock;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 *D_09CFBBF0;
@@ -66,7 +35,7 @@ extern u8 func_088307BC(char *, char *);
 
 /* Takes the first item of a slot of the stock at the key frame, then goes back to idle. */
 void func_09AB22F8_lobby_task(UnkObj_A *o) {
-    Stock *s = (Stock *)((char *)D_089CC438 + 0x6A238);
+    Unk089CC438_6A238 *s = &D_089CC438->unk4A0.unk69D98;
     s32 i = *D_09CFBBF0;
 
     switch (o->unk1D5) {
@@ -79,13 +48,13 @@ void func_09AB22F8_lobby_task(UnkObj_A *o) {
     case 1:
     default:
         if (func_08864348(o->unk80, 0, 120.0f)) {
-            if (s->a[i].item[0] != 0) {
-                func_08831FF8(D_089CBBEC, o, s->a[i].item[0], *(s16 *)((char *)o + 0x64A), 3, 1);
+            if (s->unk8[i][0] != 0) {
+                func_08831FF8(D_089CBBEC, o, s->unk8[i][0], *(s16 *)((char *)o + 0x64A), 3, 1);
                 func_088D8900(o);
-                s->a[i].item[0] = s->a[i].item[1];
-                s->a[i].item[1] = s->a[i].item[2];
-                s->a[i].item[2] = s->a[i].item[3];
-                s->a[i].item[3] = 0;
+                s->unk8[i][0] = s->unk8[i][1];
+                s->unk8[i][1] = s->unk8[i][2];
+                s->unk8[i][2] = s->unk8[i][3];
+                s->unk8[i][3] = 0;
             } else {
                 func_08885E3C(D_08A62D90, 0x18F9);
                 func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8E));

@@ -16,5 +16,5 @@ extern Unk089CC438 *D_089CC438;
 extern u16 D_09B04D38_lobby_task[];
 
 s32 func_09A94A28_lobby_task(char *arg0, s8 idx) {
-    return D_09B04D38_lobby_task[idx] <= D_089CC438->unk696E8;
+    return D_09B04D38_lobby_task[idx] <= D_089CC438->unk4A0.unk69248;
 }

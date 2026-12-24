@@ -131,7 +131,7 @@ extern "C" void func_09A73660_lobby_task(char *arg0) {
         if (busy() == 0) {
             func_09C1C0F0(D_09CFB898, 6);
             func_09ADC250_lobby_task(D_09B23A98_lobby_task);
-            D_089CC438->unk696F4 = 4;
+            D_089CC438->unk4A0.unk69254.unk0 = 4;
             func_09A6A560_lobby_task(D_09B22D70_lobby_task + 0xDA88);
             func_09C1AEC0(D_09CFB898);
             func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
@@ -161,7 +161,7 @@ extern "C" void func_09A73660_lobby_task(char *arg0) {
             s32 i;
 
             for (i = 0; i < 5; i++) {
-                if (D_089CC438->unk696FC[i].unk0 == 4) {
+                if (D_089CC438->unk4A0.unk69254.unk8[i].unk0 == 4) {
                     n++;
                 }
             }
@@ -181,11 +181,11 @@ extern "C" void func_09A73660_lobby_task(char *arg0) {
             s32 i;
 
             for (i = 0; i < 5; i++) {
-                if (D_089CC438->unk696FC[i].unk0 == 4) {
-                    if (is_selected((char *)D_089CC438, (char *)D_089CC438 + i * 0x70 + 0x696FC) == 1) {
+                if (D_089CC438->unk4A0.unk69254.unk8[i].unk0 == 4) {
+                    if (is_selected((char *)D_089CC438, (char *)&D_089CC438->unk4A0.unk69254.unk8[i]) == 1) {
                         func_088571E8(D_089CC438);
                     }
-                    func_088571F8(D_089CC438, (s8 *)&D_089CC438->unk696FC[i]);
+                    func_088571F8(D_089CC438, (s8 *)&D_089CC438->unk4A0.unk69254.unk8[i]);
                     func_09C1BBC8(D_09CFB898, i);
                     found = 1;
                     break;

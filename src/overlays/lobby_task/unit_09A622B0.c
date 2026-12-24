@@ -79,14 +79,14 @@ void func_09A622B0_lobby_task(char *arg0) {
     func_0882F580(D_089CBBEC, &box, buf, *(s8 *)(p + 0x7), 0xFF, 0);
     func_0882FB38(D_089CBBEC, &box, *(u8 *)(p + 0x8), *(u8 *)(p + 0x9), 0, 0);
     idx = *(u8 *)(p + 0x8) * 8;
-    if (D_089CC438->unk4B3 == 0) {
+    if (D_089CC438->unk4A0.unk13 == 0) {
         tbl = &D_09B01B70_lobby_task[idx];
     } else {
         tbl = &D_09B01BA8_lobby_task[idx];
     }
     x = box.hC + 0x12;
     y = box.hE;
-    cur = D_089CC438->unk4B7 + 1;
+    cur = D_089CC438->unk4A0.unk17 + 1;
     for (i = 8; i > 0; i--) {
         if (idx >= 0x1C) {
             break;

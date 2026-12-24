@@ -89,11 +89,11 @@ s32 func_09A6B150_arcade_task(char *arg0, s8 arg1) {
     di = &d->info;
     s = (Src *)(func_09A6DF80_arcade_task(arg0, *(u16 *)(arg0 + 0x9E)) + arg1 * 0x9A);
     d->used = 1;
-    di->name[0] = D_089CC438->unk4B3;
-    di->name[2] = D_089CC438->unk4B5;
-    di->name[3] = D_089CC438->unk4B6;
-    di->name[4] = D_089CC438->unk4B7;
-    di->v1C = D_089CC438->unk4BC;
+    di->name[0] = D_089CC438->unk4A0.unk13;
+    di->name[2] = D_089CC438->unk4A0.unk15;
+    di->name[3] = D_089CC438->unk4A0.unk16;
+    di->name[4] = D_089CC438->unk4A0.unk17;
+    di->v1C = D_089CC438->unk4A0.unk1C;
     di->v20 = s->v20;
     di->v21 = s->v21;
     di->v22 = s->v22;
@@ -105,7 +105,7 @@ s32 func_09A6B150_arcade_task(char *arg0, s8 arg1) {
         di->ent[j].c = s->ent[j].c;
         di->ent[j].d = s->ent[j].d;
         di->ent[j].pos = s->ent[j].pos;
-        u8 *e = (u8 *)&D_089CC438->unk6AC3E[j];
+        u8 *e = (u8 *)&D_089CC438->unk4A0.unk6A79E[j];
         di->extra[j][0] = e[0];
         di->extra[j][1] = e[1];
         di->extra[j][2] = e[2];

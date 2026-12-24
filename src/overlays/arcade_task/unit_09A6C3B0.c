@@ -15,11 +15,11 @@ extern int memcpy(char *, char *, s32);
 
 void func_09A6C3B0_arcade_task(char *arg0) {
     char *sv;
-    char *st;
+    Unk089CC438_4A0 *st;
 
-    st = (char *)D_089CC438 + 0x4A0;
-    sv = (char *)D_089CC438 + 0x6ADFC;
-    memcpy(st + 0x3F28, sv, 0x60);
-    memcpy(st + 0x20, sv + 0x60, 0xC);
-    memcpy(st + 0x2C, sv + 0x6C, 0x3C);
+    st = &D_089CC438->unk4A0;
+    sv = (char *)D_089CC438->unk6ADFC;
+    memcpy((char *)st->unk3F28, sv, 0x60);
+    memcpy((char *)st->unk20, sv + 0x60, 0xC);
+    memcpy((char *)st + 0x2C, sv + 0x6C, 0x3C);
 }

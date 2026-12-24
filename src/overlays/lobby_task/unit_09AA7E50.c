@@ -72,7 +72,7 @@ void func_09AA7E50_lobby_task(Menu *o) {
     case 0:
         break;
     case 1:
-        equip_copy(&o->unk5E, &D_089CC438->unk548[o->cur]);
+        equip_copy(&o->unk5E, &D_089CC438->unk4A0.unkA8[o->cur]);
         switch (o->unk22) {
         case 0:
             o->unk36 = 0;
@@ -85,7 +85,7 @@ void func_09AA7E50_lobby_task(Menu *o) {
         }
         break;
     case 2:
-        equip_copy(&o->unk5E, &D_089CC438->unk548[o->cur]);
+        equip_copy(&o->unk5E, &D_089CC438->unk4A0.unkA8[o->cur]);
         switch (o->unk22) {
         case 0:
             o->unk36 = 0;

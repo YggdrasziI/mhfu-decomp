@@ -21,7 +21,7 @@ void func_09A603A8_lobby_task(char *arg0) {
     func_0881C68C(D_089CBBEC, arg0 + 0x14, 0, 1);
     *(u8 *)(arg0 + 0x12) = 3;
     *(u8 *)(arg0 + 0x2A) = 0;
-    *(s32 *)(arg0 + 0x30) = D_089CC438->unk4BC;
+    *(s32 *)(arg0 + 0x30) = D_089CC438->unk4A0.unk1C;
     *(u8 *)(arg0 + 0x2E) = 0;
     *(s32 *)(arg0 + 0x38) = 0;
     *(s32 *)(arg0 + 0x34) = 0;

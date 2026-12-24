@@ -11,5 +11,5 @@ extern Unk089CC438 *D_089CC438;
 
 void func_09C1B8A0_game_sub(void)
 {
-    D_089CC438->unk69936 = 1;
+    D_089CC438->unk4A0.unk69254.unk242 = 1;
 }

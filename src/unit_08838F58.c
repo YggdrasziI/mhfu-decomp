@@ -80,7 +80,7 @@ void func_08838F58(char *arg0) {
             n = 0;
             j = 0;
             for (; j < 13; j++) {
-                if (D_089CC438->unk69BEC[j].unk0 != 0) {
+                if (D_089CC438->unk4A0.unk6974C[j].unk0 != 0) {
                     n++;
                 }
             }

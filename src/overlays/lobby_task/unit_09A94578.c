@@ -51,7 +51,7 @@ void func_09A94578_lobby_task(char *arg0) {
         if (func_09A94A08_lobby_task(arg0) == 1) {
             func_09A9F840_lobby_task(m, 0xA, 0);
             *(s8 *)arg0 = 7;
-            if (!func_08855278(D_089CC438, 0x2A) && D_089CC438->unk6ADA9 >= 100) {
+            if (!func_08855278(D_089CC438, 0x2A) && D_089CC438->unk4A0.unk6A909 >= 100) {
                 func_088551F0(D_089CC438, 0x2A);
                 func_08830728(D_089CBBEC, 7, 0x2A, 0);
             }

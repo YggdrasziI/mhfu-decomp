@@ -15,14 +15,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Color {
-    u8 lo : 4;
-    u8 hi : 4;
-    u8 r;
-    u8 g;
-    u8 b;
-} Color;
-
 typedef struct Menu {
     char pad0[0x30];
     s32 flags;
@@ -56,23 +48,9 @@ typedef struct Menu {
     u8 unk68;
     u8 unk69;
     u8 unk6A;
-    Color unk6B[5];
+    Unk089CC438_6AC3E unk6B[5];
     u8 unk7F;
 } Menu;
-
-typedef struct Set {
-    u16 item[6];
-    Color color[5];
-} Set;
-
-typedef struct Rec {
-    char pad0[0x4020];
-    u16 unk4020[6];
-    char pad402C[0x308];
-    Set set[1];
-    char pad4354[0x6644A];
-    Color color[5];
-} Rec;
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
@@ -86,14 +64,14 @@ extern void func_09AE8F50_lobby_task(Menu *, s32);
 extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
 
 u16 func_09AE1440_lobby_task(Menu *arg0, u16 arg1) {
-    Rec *rec = (Rec *)((char *)D_089CC438 + 0x4A0);
+    Unk089CC438_4A0 *rec = &D_089CC438->unk4A0;
     s32 i;
 
     switch (arg0->unk3A) {
     case 0:
         if (arg1 & 0x4000) {
             arg0->unk3A++;
-            if ((s32)((D_089CC438->unk6AC3D & 1) != 0) == 1 || (s32)((D_089CC438->unk6AC3D & 4) != 0) == 1) {
+            if ((s32)((D_089CC438->unk4A0.unk6A79D & 1) != 0) == 1 || (s32)((D_089CC438->unk4A0.unk6A79D & 4) != 0) == 1) {
                 *(u16 *)(D_089CBBEC + 0x5FC) = 0x2F;
             } else {
                 *(u16 *)(D_089CBBEC + 0x5FC) = 0x28;
@@ -114,25 +92,25 @@ u16 func_09AE1440_lobby_task(Menu *arg0, u16 arg1) {
                 arg0->unk3A = 0;
                 *(u16 *)(D_089CBBEC + 0x5FC) = 0x27;
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
-                rec->set[arg0->unk7F].item[0] = rec->unk4020[0];
-                rec->set[arg0->unk7F].item[1] = rec->unk4020[1];
-                rec->set[arg0->unk7F].item[2] = rec->unk4020[2];
-                rec->set[arg0->unk7F].item[3] = rec->unk4020[3];
-                rec->set[arg0->unk7F].item[4] = rec->unk4020[4];
-                rec->set[arg0->unk7F].item[5] = rec->unk4020[5];
+                rec->unk4334[arg0->unk7F].unk0 = rec->unk4020[0];
+                rec->unk4334[arg0->unk7F].unk2[0] = rec->unk4020[1];
+                rec->unk4334[arg0->unk7F].unk2[1] = rec->unk4020[2];
+                rec->unk4334[arg0->unk7F].unk2[2] = rec->unk4020[3];
+                rec->unk4334[arg0->unk7F].unk2[3] = rec->unk4020[4];
+                rec->unk4334[arg0->unk7F].unk2[4] = rec->unk4020[5];
                 for (i = 0; i < 5; i++) {
-                    Color *c = &rec->set[arg0->unk7F].color[i];
-                    c->lo = 0;
-                    c->hi = 0;
-                    c->r = c->g = c->b = 0xFF;
+                    Unk089CC438_6AC3E *c = &rec->unk4334[arg0->unk7F].unkC[i];
+                    c->unk0_0 = 0;
+                    c->unk0_4 = 0;
+                    c->unk1 = c->unk2 = c->unk3 = 0xFF;
                     if ((u8)func_09AEE320_lobby_task(arg0, 2, i) == 1) {
-                        rec->set[arg0->unk7F].color[i].lo = rec->color[i].lo;
+                        rec->unk4334[arg0->unk7F].unkC[i].unk0_0 = rec->unk6A79E[i].unk0_0;
                     }
                     if ((u8)func_09AEE320_lobby_task(arg0, 3, i) == 1) {
-                        rec->set[arg0->unk7F].color[i].hi = rec->color[i].hi;
-                        rec->set[arg0->unk7F].color[i].r = rec->color[i].r;
-                        rec->set[arg0->unk7F].color[i].g = rec->color[i].g;
-                        rec->set[arg0->unk7F].color[i].b = rec->color[i].b;
+                        rec->unk4334[arg0->unk7F].unkC[i].unk0_4 = rec->unk6A79E[i].unk0_4;
+                        rec->unk4334[arg0->unk7F].unkC[i].unk1 = rec->unk6A79E[i].unk1;
+                        rec->unk4334[arg0->unk7F].unkC[i].unk2 = rec->unk6A79E[i].unk2;
+                        rec->unk4334[arg0->unk7F].unkC[i].unk3 = rec->unk6A79E[i].unk3;
                     }
                 }
                 func_09AE8F50_lobby_task(arg0, arg0->unk7F);

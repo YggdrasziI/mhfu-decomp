@@ -23,7 +23,7 @@ void func_09ABE6C8_lobby_task(char *o, f32 frame) {
 
     if (func_08864348(o + 0x80, 0, frame) && func_08865BAC(o) == 1) {
         func_09ABE400_lobby_task(o);
-        id = (func_088900C4(D_08A631A0, 1) & 1) + D_089CC438->unk6A19C * 2;
+        id = (func_088900C4(D_08A631A0, 1) & 1) + D_089CC438->unk4A0.unk69CFC * 2;
         func_08883B54(D_08A62D8C, 3, id, 0, func_08866284(o), 0, o + 0x200, 2, *(s32 *)(o + 0x40C), 0, 0);
     }
 }

@@ -110,7 +110,7 @@ u8 func_09AA1288_lobby_task(Menu *arg0) {
         if ((u8)func_0885DD9C(D_08A62C54, &rec) == 1) {
             arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E64_lobby_task);
             if (rec.unk1 == 5 || rec.unk1 == 6) {
-                if (rec.unk1 != D_089CC438->unk4C0[0].unk1) {
+                if (rec.unk1 != D_089CC438->unk4A0.unk20[0].unk1) {
                     arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E66_lobby_task);
                 }
             }

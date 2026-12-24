@@ -57,7 +57,7 @@ void func_09A686F8_lobby_task(s8 *p) {
                 ok = 1;
                 break;
             case 3:
-                if (D_089CC438->unk6992C == 0) {
+                if (D_089CC438->unk4A0.unk69254.unk238 == 0) {
                     p[0x12] = 0;
                     p[9] = 0;
                     ok = 1;
@@ -65,7 +65,7 @@ void func_09A686F8_lobby_task(s8 *p) {
                 }
                 break;
             case 4:
-                if (D_089CC438->unk6992C == 2) {
+                if (D_089CC438->unk4A0.unk69254.unk238 == 2) {
                     func_09A6A7E8_lobby_task(p);
                     func_08823DB0(D_089CBBEC);
                     ok = 1;

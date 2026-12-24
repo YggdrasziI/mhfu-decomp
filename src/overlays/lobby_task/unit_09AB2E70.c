@@ -45,7 +45,7 @@ void func_09AB2E70_lobby_task(UnkObj_A *o) {
         if (func_08864348(o->unk80, 0, 120.0f)) {
             if (*(u16 *)((char *)o + 0x690) == 0) {
                 func_08885E3C(D_08A62D90, 0x18F9);
-                D_089CC438->unk6A23F -= 1;
+                D_089CC438->unk4A0.unk69D98.unk7 -= 1;
                 func_08830728(D_089CBBEC, 0, 3, 0);
             } else {
                 func_08830728(D_089CBBEC, 0, 0xD, 0);

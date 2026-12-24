@@ -11,8 +11,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct { u8 kind; u8 type; u16 c; u16 d; s16 e[3]; } Item;
-typedef struct { char pad[0x2C]; Item equip[5]; char pad68[0x40]; Item box[1]; } Stock;
+typedef struct { char pad[0x2C]; Unk089CC438_4C0 equip[5]; char pad68[0x40]; Unk089CC438_4C0 box[1]; } Stock;
 typedef struct { u16 weapon; u16 armor[5]; u8 color[5][4]; } Set;
 
 extern Unk089CC438 *D_089CC438;
@@ -31,14 +30,14 @@ static inline s32 usable(u8 *rec, u8 mask) {
 }
 
 u8 func_09AEC400_lobby_task(char *self, u16 *cur, u16 idx) {
-    Stock *st = (Stock *)((char *)D_089CC438 + 0x4A0);
-    Item *it = &st->box[idx];
+    Unk089CC438_4A0 *st = &D_089CC438->unk4A0;
+    Unk089CC438_4C0 *it = &st->unkA8[idx];
     s32 mask;
 
-    if (it->type >= 5) {
+    if (it->unk1 >= 5) {
         return *cur != idx;
     }
-    mask = type_mask(st->box[*cur].type);
+    mask = type_mask(st->unkA8[*cur].unk1);
     if (!usable(func_0885CA50(D_08A62C54, (u8 *)it), mask)) {
         return 0;
     }

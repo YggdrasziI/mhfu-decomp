@@ -39,13 +39,13 @@ void func_09A67418_lobby_task(char *arg0) {
     func_0882DCA0(D_089CBBEC, pos[0].x, pos[0].y, pos[1].x, pos[1].y, 0xFF);
     switch (*(s32 *)(D_08A631A0 + 0xF7A574)) {
     case 2:
-        func_08891474(D_08A631A8, (s16)pos[2].x, (s16)pos[2].y, D_09B02F38_lobby_task, D_089CC438->unk696E8);
+        func_08891474(D_08A631A8, (s16)pos[2].x, (s16)pos[2].y, D_09B02F38_lobby_task, D_089CC438->unk4A0.unk69248);
         break;
     case 5:
-        func_08891474(D_08A631A8, (s16)pos[2].x, (s16)pos[2].y, D_09B02F40_lobby_task, D_089CC438->unk696E8);
+        func_08891474(D_08A631A8, (s16)pos[2].x, (s16)pos[2].y, D_09B02F40_lobby_task, D_089CC438->unk4A0.unk69248);
         break;
     default:
-        func_08891474(D_08A631A8, (s16)pos[2].x, (s16)pos[2].y, D_09B02F48_lobby_task, D_089CC438->unk696E8);
+        func_08891474(D_08A631A8, (s16)pos[2].x, (s16)pos[2].y, D_09B02F48_lobby_task, D_089CC438->unk4A0.unk69248);
         break;
     }
 }

@@ -70,7 +70,7 @@ extern "C" void func_09AA16F8_lobby_task(Menu *arg0, u8 arg1) {
     switch (arg1) {
     case 5:
     case 6:
-        arg0->unk52 = D_089CC438->unk4C0[0];
+        arg0->unk52 = D_089CC438->unk4A0.unk20[0];
         break;
     case 0:
     case 1:

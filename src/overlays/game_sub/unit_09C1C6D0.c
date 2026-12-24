@@ -33,7 +33,7 @@ s32 func_09C1C6D0_game_sub(char *a0, s32 idx, s32 n)
     if (idx >= func_09C1B600_game_sub(a0)) {
         return 0;
     }
-    p = (char *)D_089CC438 + idx * 0x70 + 0x696FC;
+    p = (char *)&D_089CC438->unk4A0.unk69254.unk8[idx];
     *(s16 *)(p + 4) = *(s16 *)(p + 4) + n;
     if (*(s16 *)(p + 4) > 9999) {
         *(s16 *)(p + 4) = 9999;

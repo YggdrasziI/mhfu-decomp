@@ -192,8 +192,8 @@ void func_08869904(char *arg0) {
     func_0886D4D8(arg0);
     func_08895EA0(D_089CBBEC);
     if (func_08855410(D_089CC438) != 0) {
-        p = (char *)D_089CC438 + 0x4A0;
-        memcpy((char *)D_089CC438 + 0x6ADFC, p + 0x3F28, 0x60);
+        p = (char *)&D_089CC438->unk4A0;
+        memcpy((char *)D_089CC438->unk6ADFC, p + 0x3F28, 0x60);
         for (i = 0; i < 24; i++) {
             *(s16 *)(p + 0x3F2A + i * 4) = 0;
             *(s16 *)(p + 0x3F28 + i * 4) = 0;
@@ -203,8 +203,8 @@ void func_08869904(char *arg0) {
         func_08872E48(arg0, i);
     }
     q = D_08A62CB4;
-    *(s32 *)(q + 0x104) = D_089CC438->unk696F0;
-    *(s32 *)(q + 0x108) = D_089CC438->unk696E8;
+    *(s32 *)(q + 0x104) = D_089CC438->unk4A0.unk69250;
+    *(s32 *)(q + 0x108) = D_089CC438->unk4A0.unk69248;
     func_08873554(arg0, arg0 + 0x404);
     arg0[0x767] = 1;
     if (func_08873488(D_08A62C7C) != 0) {

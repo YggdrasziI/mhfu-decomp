@@ -98,12 +98,12 @@ void func_088FD170(char *arg0) {
     char *s6;
     char *p;
     char *e;
-    u8 *s0;
+    Unk089CC438_6A238 *s0;
     s32 found;
     s32 sum;
     s32 i;
 
-    flags = (u32 *)D_089CC438->unk479C;
+    flags = (u32 *)D_089CC438->unk4A0.unk42FC;
     SET(0x0); SET(0x1); SET(0x2); SET(0x3); SET(0x4); SET(0x5); SET(0x6); SET(0x7); SET(0x8);
     SET(0xF5); SET(0xF6); SET(0xF7); SET(0xF8); SET(0xF9); SET(0xFA); SET(0xFB);
     if (func_08854BEC(D_089CC438, 0)) SET(0x9);
@@ -439,19 +439,19 @@ void func_088FD170(char *arg0) {
         AWARD(0x16);
         SET(0xDB);
     }
-    s0 = (u8 *)((char *)D_089CC438 + 0x6A238);
+    s0 = &D_089CC438->unk4A0.unk69D98;
     if (func_08855278(D_089CC438, 0x13)) SET(0xDC);
     if (func_08855278(D_089CC438, 0x12)) SET(0xDD);
-    if (s0[6] & 1) SET(0xDE);
-    if (s0[2] >= 3) SET(0xDF);
-    if (s0[2] >= 4) SET(0x17D);
-    if (s0[6] & 2) SET(0xE0);
-    if (s0[3] >= 3) SET(0xE1);
-    if (s0[3] >= 4) SET(0x17E);
-    if (s0[6] & 4) SET(0xE2);
-    if (s0[4] >= 3) SET(0xE3);
-    if (s0[5] >= 3) SET(0xE4);
-    if (s0[6] & 8) SET(0xE5);
+    if (s0->unk6 & 1) SET(0xDE);
+    if (s0->unk2 >= 3) SET(0xDF);
+    if (s0->unk2 >= 4) SET(0x17D);
+    if (s0->unk6 & 2) SET(0xE0);
+    if (s0->unk3 >= 3) SET(0xE1);
+    if (s0->unk3 >= 4) SET(0x17E);
+    if (s0->unk6 & 4) SET(0xE2);
+    if (s0->unk4 >= 3) SET(0xE3);
+    if (s0->unk5 >= 3) SET(0xE4);
+    if (s0->unk6 & 8) SET(0xE5);
     if (U8(0X6ADA9) >= 0xA) SET(0x17F);
     if (U8(0X6ADA9) >= 0x32) SET(0x180);
     if (U8(0X6ADA9) >= 0x64) SET(0x181);
@@ -467,7 +467,7 @@ void func_088FD170(char *arg0) {
     sum = 0;
     found = 0;
     for (i = 0; i < 13; i++) {
-        e = (char *)D_089CC438 + i * 0x70 + 0x69BEC;
+        e = (char *)&D_089CC438->unk4A0.unk6974C[i];
         if (*(s8 *)e != 0) {
             sum += func_088581C0(D_089CC438, *(u16 *)(e + 0x2A));
             if (((u64)*(u32 *)(e + 0x3C) + ((u64)*(u32 *)(e + 0x40) << 32)) == 0xFFFFFFFFFULL
@@ -490,7 +490,7 @@ void func_088FD170(char *arg0) {
     if (*(u64 *)(s6 + 0xA0) == 0x7FFFFFFFFULL) SET(0xEB);
     if (((BF *)(s6 + 0x148))->lo == 0xFFFFFFULL) SET(0xEC);
     if (*(u64 *)(s6 + 0x148) == 0xFFFFFFFFFFFFULL) SET(0x188);
-    if (D_089CC438->unk4468 >= 360000) SET(0xED);
+    if (D_089CC438->unk4A0.unk3FC8 >= 360000) SET(0xED);
     if (S32(0x696F0) >= 200000) SET(0xEE);
     if (S32(0x696F0) >= 999999) SET(0x189);
     if (func_0885B048(D_08A62C50, 2) == 0xAC) {

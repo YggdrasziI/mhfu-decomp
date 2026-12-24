@@ -14,6 +14,6 @@ s32 func_08890114(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = func_088900C4(arg0, 2);
-    D_089CC438->unk44BE = temp_v0;
+    D_089CC438->unk4A0.unk401E = temp_v0;
     return temp_v0 & 0xFFFF;
 }

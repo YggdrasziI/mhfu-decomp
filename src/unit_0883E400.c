@@ -28,5 +28,5 @@ void func_0883E400(s32 arg0) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_0882DCA0(D_089CBBEC, pos[0], pos[1], pos[2], pos[3], 0xFF);
-    func_08891474(D_08A631A8, (s16) pos[4], (s16) pos[5], &D_0893B480, D_089CC438->unk696F0);
+    func_08891474(D_08A631A8, (s16) pos[4], (s16) pos[5], &D_0893B480, D_089CC438->unk4A0.unk69250);
 }

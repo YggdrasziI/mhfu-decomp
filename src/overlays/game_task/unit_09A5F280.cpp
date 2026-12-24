@@ -98,7 +98,7 @@ void func_09A5F280_game_task(char *arg0) {
         D_089CC438->unk28 = *(u8 *)(D_09A0B544 + 0xBBC);
         for (i = 0; s = (Sub *)(D_09A0B544 + 0xBBC), i < s->n; i++) {
             D_089CC438->unk30[(u8)i].unk0 = 1;
-            memcpy((char *)D_089CC438 + i * 0x8C + 0x40, &((Pl *)(D_09A0B544 + 0xBE0))[i], 0x7C);
+            memcpy((char *)D_089CC438->unk30[i].unk10, &((Pl *)(D_09A0B544 + 0xBE0))[i], 0x7C);
         }
         for (j = s->n; j < 6; j++) {
             D_089CC438->unk30[j].unk0 = 0;

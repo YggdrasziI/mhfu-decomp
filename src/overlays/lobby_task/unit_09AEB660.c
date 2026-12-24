@@ -63,7 +63,7 @@ extern s32 func_09AEE410_lobby_task(char *, u8, u8, s32);
 extern s32 func_09AEE5A8_lobby_task(char *, u8);
 
 static inline u8 flag(s32 m) {
-    return (D_089CC438->unk6AC3D & m) != 0;
+    return (D_089CC438->unk4A0.unk6A79D & m) != 0;
 }
 
 /* Colour window of one equipment set. */
@@ -99,7 +99,7 @@ void func_09AEB660_lobby_task(char *self, Set *set) {
             color = 9;
             part = (u8)func_09AEE5A8_lobby_task(self, i + 1);
             slot = &set->slot[part];
-            if ((u8)func_09AEE410_lobby_task(self, 2, part, D_089CC438->unk548[*slot].unk2) == 1) {
+            if ((u8)func_09AEE410_lobby_task(self, 2, part, D_089CC438->unk4A0.unkA8[*slot].unk2) == 1) {
                 if (set->dye[part].base == 11) {
                     col.w = func_088DCB00();
                 } else {
@@ -109,7 +109,7 @@ void func_09AEB660_lobby_task(char *self, Set *set) {
                                          col.b[0], col.b[1], col.b[2]);
                 color = 0;
             }
-            if ((u8)func_09AEE410_lobby_task(self, 3, part, D_089CC438->unk548[*slot].unk2) == 1) {
+            if ((u8)func_09AEE410_lobby_task(self, 3, part, D_089CC438->unk4A0.unkA8[*slot].unk2) == 1) {
                 if (set->dye[part].mode == 1) {
                     col.w = func_088DCB00();
                 } else {

@@ -16,29 +16,24 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u16 f;
-    char pad[10];
-} E12;
-
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_0885E244(s32 arg0, s16 arg1);
 
 void func_0885E348(s32 arg0, s16 arg1) {
-    E12 *t = (E12 *)((char *)D_089CC438 + 0x4A0);
+    Unk089CC438_4A0 *t = &D_089CC438->unk4A0;
     u16 v;
 
     if (func_0885E244(arg0, arg1) != 0) {
         u16 n;
 
-        v = ((E12 *)((char *)t + 0xAC))[arg1].f;
+        v = t->unkA8[arg1].unk4;
         n = v & 0xF;
         if (n >= 4) {
             n = 4;
         } else {
             n++;
         }
-        ((E12 *)((char *)t + 0xAC))[arg1].f = (v & 0xF0) | n;
+        t->unkA8[arg1].unk4 = (v & 0xF0) | n;
     }
 }

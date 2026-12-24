@@ -46,15 +46,15 @@ s32 func_088C6AF0(void) {
 }
 
 u16 func_088C6AF8(char *arg0) {
-    u8 *p;
+    Unk089CC438_6A238 *p;
     s32 v;
 
-    p = (u8 *)((char *)D_089CC438 + 0x6A238);
-    v = p[1];
-    if (p[6] & 1) {
+    p = &D_089CC438->unk4A0.unk69D98;
+    v = p->unk1;
+    if (p->unk6 & 1) {
         v = 3;
     }
-    if (p[2] < 2) {
+    if (p->unk2 < 2) {
         v = (u16) (v + 4);
     }
     if ((u8) func_09C19580(D_09CFB798, 0x5F) == 0) {

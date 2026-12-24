@@ -35,7 +35,7 @@ void func_09C26530_game_sub(char *arg0)
     s32 off;
 
     for (i = 0; i < 13; i++) {
-        r = (char *)D_089CC438 + i * 0x70 + 0x69BEC;
+        r = (char *)&D_089CC438->unk4A0.unk6974C[i];
         if (*(s8 *)r != 0) {
             j = 0;
             off = (s32)(i * 8) + 0x6A1A8;

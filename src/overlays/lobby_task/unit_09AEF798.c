@@ -127,13 +127,13 @@ extern void func_09AF04C0_lobby_task(Menu *);
 extern void func_09AF1728_lobby_task(Menu *);
 
 static inline u8 is_current(Unk089CC438 *g, Rec *e) {
-    if (g->unk6992C == 1 && e->unk0 != 0) {
-        u8 slot = g->unk6992F;
+    if (g->unk4A0.unk69254.unk238 == 1 && e->unk0 != 0) {
+        u8 slot = g->unk4A0.unk69254.unk23B;
 
         if ((s8)slot == -1) {
             return 0;
         }
-        if (memcmp(&g->unk696FC[slot].unk60, &e->name, 0x10) == 0) {
+        if (memcmp(&g->unk4A0.unk69254.unk8[slot].unk60, &e->name, 0x10) == 0) {
             return 1;
         }
     }

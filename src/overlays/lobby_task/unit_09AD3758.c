@@ -185,15 +185,15 @@ void func_09AD3758_lobby_task(UnkObj_A *p) {
             p->unk1D5 = 0x14;
             if (p->unk299 == 0x9D) {
                 for (i = 0; i < 5; i++) {
-                    if (D_089CC438->unk696FC[i].unk0 == 4) {
-                        D_089CC438->unk696FC[i].unk0 = *(s8 *)(D_09CFB898 + 2);
+                    if (D_089CC438->unk4A0.unk69254.unk8[i].unk0 == 4) {
+                        D_089CC438->unk4A0.unk69254.unk8[i].unk0 = *(s8 *)(D_09CFB898 + 2);
                         break;
                     }
                 }
             } else {
                 for (j = 0; j < 13; j++) {
-                    if (flag_clear((s8 *)&D_089CC438->unk69BEC[j]) == 0) {
-                        D_089CC438->unk69BEC[j].unk0 &= ~0x10;
+                    if (flag_clear((s8 *)&D_089CC438->unk4A0.unk6974C[j]) == 0) {
+                        D_089CC438->unk4A0.unk6974C[j].unk0 &= ~0x10;
                         break;
                     }
                 }

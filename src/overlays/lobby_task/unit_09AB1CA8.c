@@ -13,7 +13,7 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 /* Starts one of two animations from the byte +0x4B3 of the save data. */
 void func_09AB1CA8_lobby_task(UnkObj_A *o) {
     if (o->unk1D5 == 0) {
-        if (D_089CC438->unk4B3 == 0) {
+        if (D_089CC438->unk4A0.unk13 == 0) {
             func_088D5C74(o, 0x726, 0, 0x14);
         } else {
             func_088D5C74(o, 0x727, 0, 0);

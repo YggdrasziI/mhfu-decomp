@@ -71,16 +71,16 @@ extern u8 func_09AEE458_lobby_task(Menu *);
 extern u8 func_09AEE5A8_lobby_task(Menu *, u8);
 
 static inline Unk089CC438_6AC3E get_color(u8 i) {
-    return D_089CC438->unk6AC3E[i];
+    return D_089CC438->unk4A0.unk6A79E[i];
 }
 
 static inline void put_color(u8 i, Unk089CC438_6AC3E *c) {
     Unk089CC438 *g = D_089CC438;
 
-    *(u8 *)&g->unk6AC3E[i] = *(u8 *)c;
-    g->unk6AC3E[i].unk1 = c->unk1;
-    g->unk6AC3E[i].unk2 = c->unk2;
-    g->unk6AC3E[i].unk3 = c->unk3;
+    *(u8 *)&g->unk4A0.unk6A79E[i] = *(u8 *)c;
+    g->unk4A0.unk6A79E[i].unk1 = c->unk1;
+    g->unk4A0.unk6A79E[i].unk2 = c->unk2;
+    g->unk4A0.unk6A79E[i].unk3 = c->unk3;
 }
 
 u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
@@ -123,7 +123,7 @@ u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
             }
             if (ok == 1) {
                 for (i = 0; i < 5; i++) {
-                    Unk089CC438_6AC3E c0 = D_089CC438->unk6AC3E[i];
+                    Unk089CC438_6AC3E c0 = D_089CC438->unk4A0.unk6A79E[i];
                     arg0->unk6B[i] = c0;
                 }
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -160,7 +160,7 @@ u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
         }
         switch (arg0->unk67) {
         case 0:
-            n = (s32)((D_089CC438->unk6AC3D & 2) != 0) == 1 ? 0xC : 0xB;
+            n = (s32)((D_089CC438->unk4A0.unk6A79D & 2) != 0) == 1 ? 0xC : 0xB;
             func_0881C2E4(D_089CBBEC, &arg0->unk68, arg1, n);
             break;
         }

@@ -13,7 +13,7 @@ extern s32 func_09C1B600_game_sub(char *);
 
 s32 func_09C1B318_game_sub(char *a0)
 {
-    switch (D_089CC438->unk696F4) {
+    switch (D_089CC438->unk4A0.unk69254.unk0) {
     case 3:
         return 2;
     case 4:

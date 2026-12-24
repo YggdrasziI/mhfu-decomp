@@ -49,7 +49,7 @@ void func_088292AC(s32 arg0, u8 arg1) {
     if (arg1 == 0) {
         tbl = func_08856884(D_089CC438, 0);
     } else {
-        tbl = (Rec *)D_089CC438->unk43C8;
+        tbl = (Rec *)D_089CC438->unk4A0.unk3F28;
     }
     flags = D_089CC438->unk6AF14;
     if (!((s32)((flags & 1) != 0) != 0 || (s32)((flags & 8) != 0) != 0)) {

@@ -23,7 +23,7 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 
 void func_0885F434(char *arg0) {
-    S *p = (S *)((char *)D_089CC438 + 0x4A0);
+    S *p = (S *)&D_089CC438->unk4A0;
     s32 i;
 
     for (i = 0; i < 415; i++) {

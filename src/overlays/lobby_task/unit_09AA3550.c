@@ -117,7 +117,7 @@ void func_09AA3550_lobby_task(Forge *o) {
                 break;
             }
         } else {
-            slot_copy(&o->unk5E, &D_089CC438->unk548[o->unk40]);
+            slot_copy(&o->unk5E, &D_089CC438->unk4A0.unkA8[o->unk40]);
             switch (o->page) {
             case 0:
                 o->unk36 = 0;
@@ -159,7 +159,7 @@ void func_09AA3550_lobby_task(Forge *o) {
                 break;
             }
         } else {
-            slot_copy(&o->unk5E, &D_089CC438->unk548[o->unk40]);
+            slot_copy(&o->unk5E, &D_089CC438->unk4A0.unkA8[o->unk40]);
             switch (o->page) {
             case 0:
                 o->unk36 = 0;

@@ -143,7 +143,7 @@ static inline void release(s32 id) {
 }
 
 static inline s32 rank_too_low(s32 rank) {
-    return D_089CC438->unk44BC < rank;
+    return D_089CC438->unk4A0.unk401C < rank;
 }
 
 static inline bool mac_set(s8 *m) {

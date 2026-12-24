@@ -13,23 +13,9 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef struct {
-    s16 slot0;
-    s16 slot1;
-    s16 slot2;
-} Slots;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    Slots slots;
-} Equip; /* 0xC */
-
-typedef struct {
     char pad0[0x4E8];
-    Equip weapon;   /* 0x4E8 */
-    Equip armor[5]; /* 0x4F4 */
+    Unk089CC438_4C0 weapon;   /* 0x4E8 */
+    Unk089CC438_4C0 armor[5]; /* 0x4F4 */
     char pad530[0xBC0];
 } Player; /* 0x10F0 */
 
@@ -44,25 +30,25 @@ extern u8 func_08826F80(char *, s32);
 extern s32 func_0882774C(char *, Player *);
 extern void *memset(void *, s32, u32);
 
-static inline void equip_copy(Equip *d, Equip *s) {
+static inline void equip_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
     d->unk0 = s->unk0;
     d->unk1 = s->unk1;
     d->unk2 = s->unk2;
     d->unk4 = s->unk4;
-    d->slots = s->slots;
+    d->unk6 = s->unk6;
 }
 
 /* Skills of a registered set (or of the set being edited when idx < 0). */
 void func_09AE8F50_lobby_task(char *self, s32 idx) {
     Player tmp;
-    char *g;
+    Unk089CC438_4A0 *g;
     u16 *set;
     s32 i;
 
     func_088CE05C(&tmp);
-    g = (char *)D_089CC438 + 0x4A0;
+    g = &D_089CC438->unk4A0;
     if (idx >= 0) {
-        set = (u16 *)(g + idx * 0x20 + 0x4334);
+        set = (u16 *)&g->unk4334[idx];
     } else {
         set = (u16 *)(self + 0xA2);
     }
@@ -72,12 +58,12 @@ void func_09AE8F50_lobby_task(char *self, s32 idx) {
         func_088CE208(&tmp, -1);
         return;
     }
-    equip_copy(&tmp.weapon, (Equip *)(g + set[0] * 0xC + 0xA8));
+    equip_copy(&tmp.weapon, (Unk089CC438_4C0 *)&g->unkA8[set[0]]);
     for (i = 0; i < 5; i++) {
         if (set[i + 1] == 0xFFFF) {
             memset(&tmp.armor[i], 0, 0xC);
         } else {
-            equip_copy(&tmp.armor[i], (Equip *)(g + set[i + 1] * 0xC + 0xA8));
+            equip_copy(&tmp.armor[i], (Unk089CC438_4C0 *)((char *)g + set[i + 1] * 0xC + 0xA8));
         }
     }
     func_088D897C(&tmp);

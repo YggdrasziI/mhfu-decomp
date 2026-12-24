@@ -110,5 +110,5 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 
 u8 func_09AF0C78_lobby_task(Menu *m, u32 price) {
-    return D_089CC438->unk696F0 >= price;
+    return D_089CC438->unk4A0.unk69250 >= price;
 }

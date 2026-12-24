@@ -31,7 +31,7 @@ u16 func_09C1C610_game_sub(void *p, s32 idx)
     if (idx >= func_09C1B600_game_sub(p)) {
         return 12;
     }
-    r = (char *)D_089CC438 + idx * 0x70 + 0x696FC;
+    r = (char *)&D_089CC438->unk4A0.unk69254.unk8[idx];
     i = 0;
     e = D_09CCF858_game_sub;
     do {

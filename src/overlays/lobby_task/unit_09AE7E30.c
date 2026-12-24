@@ -21,7 +21,7 @@ extern ItemByte D_0899D19D[];
 
 /* 1 when the item of the cell can be used here. */
 u8 func_09AE7E30_lobby_task(char *self, u16 cell) {
-    u16 id = D_089CC438->unk3428[cell].unk0;
+    u16 id = D_089CC438->unk4A0.unk2F88[cell].unk0;
 
     if (id == 0) {
         return 0;

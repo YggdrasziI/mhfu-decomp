@@ -184,7 +184,7 @@ void func_09ACB910_lobby_task(Npc *self) {
         func_09AD3F28_lobby_task(self);
         break;
     }
-    if (D_089CC438->unk696F4 == 1) {
+    if (D_089CC438->unk4A0.unk69254.unk0 == 1) {
         if (func_09C1B810(D_09CFB898, self->h1E6) != 0) {
             self->f2CC = self->v200.y;
         } else {

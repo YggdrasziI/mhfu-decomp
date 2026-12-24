@@ -79,7 +79,7 @@ SET_STATE(set_d, func_09A61948_edit_task)
 
 extern "C" void func_09A65810_edit_task(char *arg0) {
     char *pad = D_089CBBEC;
-    char *e;
+    Unk089CC438_4A0 *e;
     s32 i;
 
     *(u8 *)(pad + 0x534) = 9;
@@ -142,14 +142,14 @@ extern "C" void func_09A65810_edit_task(char *arg0) {
     func_09A62D60_edit_task(arg0, 0xF0, 0xCC, func_0885151C(D_089CC438, D_089ACAE6), 0xE);
     func_088BA2E0(0xB8, 0xEC, *(u8 *)(arg0 + 0x29), 1);
     func_08815964(D_089CBBE4);
-    e = (char *)D_089CC438 + 0x4A0;
+    e = &D_089CC438->unk4A0;
     func_0884C22C(D_089CBFFC);
     func_088607F8(D_08A62C58);
     for (i = 0; i < 2; i++, arg0 += 4) {
-        func_09A66B08_edit_task(*(char **)(arg0 + 0x60), *(u8 *)(e + 0x16), *(u8 *)(e + 0x17),
-                                *(s32 *)(e + 0x1C), *(u8 *)(e + 0x15));
+        func_09A66B08_edit_task(*(char **)(arg0 + 0x60), e->unk16, e->unk17,
+                                e->unk1C, e->unk15);
         (*(Model **)(arg0 + 0x60))->v14();
-        if (D_089CC438->unk4B3 == i) {
+        if (D_089CC438->unk4A0.unk13 == i) {
             *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0xFF;
         } else {
             *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0;

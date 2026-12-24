@@ -105,7 +105,7 @@ s32 func_09C27E38_game_sub(s32 a0, s32 a1)
     u8 lvl;
     s32 k2;
 
-    rec = (char *)D_089CC438 + a1 * 0x70 + 0x69BEC;
+    rec = (char *)&D_089CC438->unk4A0.unk6974C[a1];
     other = 0;
     if (memcmp((char *)D_089CC438 + 0x679A0, rec + 0x60, 8) == 0) {
         s0 = (char *)D_089CC438 + 0x67758;
@@ -188,9 +188,9 @@ s32 func_09C27E38_game_sub(s32 a0, s32 a1)
     gsc = 0;
     gnc = 0;
     for (j6 = 0; j6 < 13; j6++) {
-        if (D_089CC438->unk682E8[j6].unk0 != 0) {
+        if (D_089CC438->unk4A0.unk67E48[j6].unk0 != 0) {
             gnc++;
-            gsc += D_089CC438->unk682E8[j6].unk3;
+            gsc += D_089CC438->unk4A0.unk67E48[j6].unk3;
         }
     }
     gsc += gnc;

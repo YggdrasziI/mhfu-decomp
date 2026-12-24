@@ -12,7 +12,7 @@ extern s8 *D_09B239D8_lobby_task;
 extern void func_09A94568_lobby_task(s8 *);
 
 void func_09A9DE70_lobby_task(s32 *a0) {
-    if (D_089CC438->unk6A23E & 8) {
+    if (D_089CC438->unk4A0.unk69D98.unk6 & 8) {
         func_09A94568_lobby_task(D_09B239D8_lobby_task);
         a0[0] = 0x3A;
     }

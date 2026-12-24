@@ -23,12 +23,12 @@ extern s32 func_09ABE8F0_lobby_task(char *, s32);
 extern void func_09ABE400_lobby_task(char *);
 
 void func_09ABE560_lobby_task(char *o, s32 a1, f32 frame) {
-    char *rec = (char *)D_089CC438 + *(u16 *)(o + 0x1E6) * 0x70 + 0x69BEC;
+    char *rec = (char *)&D_089CC438->unk4A0.unk6974C[*(u16 *)(o + 0x1E6)];
     s32 id;
     s32 kind;
 
     if (func_08864348(o + 0x80, 0, frame) && func_08865BAC(o) == 1) {
-        if (D_089CC438->unk6A19C == 2) {
+        if (D_089CC438->unk4A0.unk69CFC == 2) {
             if (*(u8 *)(rec + 0x2C) == 1) {
                 kind = D_09B08678_lobby_task;
             } else {

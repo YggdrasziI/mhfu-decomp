@@ -65,22 +65,22 @@ static inline void put_at(Unk089CC438_6AC3E *cols, u8 i, Unk089CC438_6AC3E *c) {
     Unk089CC438 *g = D_089CC438;
 
     *(u8 *)&cols[i] = *(u8 *)c;
-    g->unk6AC3E[i].unk1 = c->unk1;
-    g->unk6AC3E[i].unk2 = c->unk2;
-    g->unk6AC3E[i].unk3 = c->unk3;
+    g->unk4A0.unk6A79E[i].unk1 = c->unk1;
+    g->unk4A0.unk6A79E[i].unk2 = c->unk2;
+    g->unk4A0.unk6A79E[i].unk3 = c->unk3;
 }
 
 static inline Unk089CC438_6AC3E get_color(u8 i) {
-    return D_089CC438->unk6AC3E[i];
+    return D_089CC438->unk4A0.unk6A79E[i];
 }
 
 static inline void put_color(u8 i, Unk089CC438_6AC3E *c) {
     Unk089CC438 *g = D_089CC438;
 
-    *(u8 *)&g->unk6AC3E[i] = *(u8 *)c;
-    g->unk6AC3E[i].unk1 = c->unk1;
-    g->unk6AC3E[i].unk2 = c->unk2;
-    g->unk6AC3E[i].unk3 = c->unk3;
+    *(u8 *)&g->unk4A0.unk6A79E[i] = *(u8 *)c;
+    g->unk4A0.unk6A79E[i].unk1 = c->unk1;
+    g->unk4A0.unk6A79E[i].unk2 = c->unk2;
+    g->unk4A0.unk6A79E[i].unk3 = c->unk3;
 }
 
 void func_09AE24A8_lobby_task(Menu *arg0) {
@@ -88,7 +88,7 @@ void func_09AE24A8_lobby_task(Menu *arg0) {
     s32 i;
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    Unk089CC438_6AC3E *cols = D_089CC438->unk6AC3E;
+    Unk089CC438_6AC3E *cols = D_089CC438->unk4A0.unk6A79E;
     Unk089CC438_6AC3E col = cols[arg0->unk69];
     Unk089CC438_6AC3E c;
     if (arg0->unk68 == 0xB) {

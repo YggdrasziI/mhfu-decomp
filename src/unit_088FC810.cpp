@@ -114,9 +114,9 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
                 if ((*flags & 0x3F) == 0x3F) {
                     s = &arg0->slot[i];
                     for (j = 0; j < 0x60; j++) {
-                        if (memcmp(D_089CC438->unk4A58[j].unk248, arg2, 8) == 0) {
+                        if (memcmp(D_089CC438->unk4A0.unk45B8[j].unk248, arg2, 8) == 0) {
                             *(Record *)((char *)D_089CC438 + j * 0x1078 + 0x4A58) = s->rec;
-                            func_08854BAC((char *)D_089CC438, (char *)D_089CC438 + j * 0x28 + 0x687D0);
+                            func_08854BAC((char *)D_089CC438, (char *)&D_089CC438->unk4A0.unk68330[j]);
                             func_0885128C((char *)D_089CC438, j);
                             arg0->unkA72C = 0;
                             s->flags = 0;

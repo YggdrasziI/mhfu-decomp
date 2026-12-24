@@ -56,14 +56,14 @@ s32 func_09A69730_lobby_task(char *self, Unk089CC438_696FC *src, u8 slot) {
     if (slot >= 13) {
         return 0;
     }
-    rec_copy(&D_089CC438->unk69BEC[slot], src);
+    rec_copy(&D_089CC438->unk4A0.unk6974C[slot], src);
     if (slot < 3) {
-        D_089CC438->unk69BEC[slot].unk0 = 8;
+        D_089CC438->unk4A0.unk6974C[slot].unk0 = 8;
     } else {
-        D_089CC438->unk69BEC[slot].unk0 = 4;
+        D_089CC438->unk4A0.unk6974C[slot].unk0 = 4;
     }
-    D_089CC438->unk69BEC[slot].unk10 = 0;
-    D_089CC438->unk6A19D[slot] = 0;
+    D_089CC438->unk4A0.unk6974C[slot].unk10 = 0;
+    D_089CC438->unk4A0.unk69CFD[slot] = 0;
     func_09C267D0(self, src);
     func_09C26678(self);
     return 1;

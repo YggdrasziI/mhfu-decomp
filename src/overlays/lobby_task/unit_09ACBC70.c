@@ -47,7 +47,7 @@ extern const HRow D_09B08924_lobby_task[];
 
 void func_09ACBC70_lobby_task(UnkObj_A *self) {
     if (self->unk1D5 == 0) {
-        s32 mode = D_089CC438->unk696F4;
+        s32 mode = D_089CC438->unk4A0.unk69254.unk0;
 
         if (mode == 1) {
             s32 i = func_09C1B640(D_09CFB898, self->unk1E6);

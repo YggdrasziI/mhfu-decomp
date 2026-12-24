@@ -75,8 +75,8 @@ extern "C" void func_09A61818_game_task(char *arg0) {
 
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             p = D_08A62CB4;
-            D_089CC438->unk696F0 = *(s32 *)(p + 0x104);
-            D_089CC438->unk696E8 = *(s32 *)(p + 0x108);
+            D_089CC438->unk4A0.unk69250 = *(s32 *)(p + 0x104);
+            D_089CC438->unk4A0.unk69248 = *(s32 *)(p + 0x108);
             func_088553DC(D_089CC438);
             {
                 Unk089CC438 *q = D_089CC438;

@@ -65,7 +65,7 @@ void func_09C28DB8_game_sub(s32 arg0) {
     s32 j1;
     Wt *e;
 
-    p = (Unk089CC438_6A2E8 *)D_089CC438->unk6A2E8;
+    p = (Unk089CC438_6A2E8 *)D_089CC438->unk4A0.unk69D98.unkB0;
     for (i = 0; i < 3; i++, p++) {
         cnt = 0;
         n = 0;

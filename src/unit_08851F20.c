@@ -11,7 +11,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 u16 func_08851F20(Unk089CC438 *arg0, s32 arg1) {
-    char *p = (char *)arg0 + arg1 * 0x8C + 0x30;
+    char *p = (char *)&arg0->unk30[arg1];
 
     if (((u8 *)p)[0x31] == 5) {
         return *(u16 *)&D_08959FCC[*(u16 *)(p + 0x32)];

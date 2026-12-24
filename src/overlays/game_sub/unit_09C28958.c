@@ -23,8 +23,8 @@ void *func_09C28958_game_sub(void *arg0, char *arg1)
     i = 0;
     off = 0;
     do {
-        if (memcmp((char *)D_089CC438 + off + 0x4CA0, arg1 + 0x60, 8) == 0) {
-            return (char *)D_089CC438 + i * 0x1078 + 0x4A58;
+        if (memcmp((char *)&D_089CC438->unk4A0.unk45B8[0].unk248[off], arg1 + 0x60, 8) == 0) {
+            return (char *)&D_089CC438->unk4A0.unk45B8[i];
         }
         i++;
         off += 0x1078;

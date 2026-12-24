@@ -63,18 +63,18 @@ void func_09A92118_lobby_task(Menu *o) {
 
     switch (id) {
     case 0x43:
-        D_089CC438->unk6A2E8[slot].unk2 += 2;
-        if (D_089CC438->unk6A2E8[slot].unk2 > 2) {
-            D_089CC438->unk6A2E8[slot].unk2 = 2;
+        D_089CC438->unk4A0.unk69D98.unkB0[slot].unk2 += 2;
+        if (D_089CC438->unk4A0.unk69D98.unkB0[slot].unk2 > 2) {
+            D_089CC438->unk4A0.unk69D98.unkB0[slot].unk2 = 2;
         }
         func_09A92408_lobby_task(o, o->slot);
         n = 1;
         break;
     case 0x44:
         for (i = 0; i < 3; i++) {
-            D_089CC438->unk6A2E8[i].unk2 += 2;
-            if (D_089CC438->unk6A2E8[i].unk2 > 2) {
-                D_089CC438->unk6A2E8[i].unk2 = 2;
+            D_089CC438->unk4A0.unk69D98.unkB0[i].unk2 += 2;
+            if (D_089CC438->unk4A0.unk69D98.unkB0[i].unk2 > 2) {
+                D_089CC438->unk4A0.unk69D98.unkB0[i].unk2 = 2;
             }
         }
         func_09A92408_lobby_task(o, 3);
@@ -82,9 +82,9 @@ void func_09A92118_lobby_task(Menu *o) {
         n = 1;
         break;
     case 0x89:
-        D_089CC438->unk6A2E8[slot].unk2 += 1;
-        if (D_089CC438->unk6A2E8[slot].unk2 > 2) {
-            D_089CC438->unk6A2E8[slot].unk2 = 2;
+        D_089CC438->unk4A0.unk69D98.unkB0[slot].unk2 += 1;
+        if (D_089CC438->unk4A0.unk69D98.unkB0[slot].unk2 > 2) {
+            D_089CC438->unk4A0.unk69D98.unkB0[slot].unk2 = 2;
         }
         func_09A92408_lobby_task(o, o->slot);
         n = 5;

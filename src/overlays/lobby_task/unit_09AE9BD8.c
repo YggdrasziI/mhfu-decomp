@@ -97,7 +97,7 @@ extern u8 func_09AEC400_lobby_task(char *, u16 *, s32);
 void func_09AE9BD8_lobby_task(char *self, u16 *slots, s32 page, s32 sel, s32 count, s32 flags) {
     Box box;
     char buf[0x40];
-    Chest *chest = (Chest *)((char *)D_089CC438 + 0x4A0);
+    Unk089CC438_4A0 *chest = &D_089CC438->unk4A0;
     s32 color;
     char *fmt;
     s32 dim;
@@ -148,8 +148,8 @@ void func_09AE9BD8_lobby_task(char *self, u16 *slots, s32 page, s32 sel, s32 cou
     func_08890E38(D_08A631A8, color);
     first = slots[0];
     if (first != 0xFFFF) {
-        kind0 = item(chest, first)->kind;
-        id0 = item(chest, first)->id;
+        kind0 = item((Chest *)chest, first)->kind;
+        id0 = item((Chest *)chest, first)->id;
         icon = id0;
     } else {
         kind0 = 5;
@@ -166,8 +166,8 @@ void func_09AE9BD8_lobby_task(char *self, u16 *slots, s32 page, s32 sel, s32 cou
 
         str = fmt;
         if (n != 0xFFFF) {
-            kind = item(chest, n)->kind;
-            id = item(chest, n)->id;
+            kind = item((Chest *)chest, n)->kind;
+            id = item((Chest *)chest, n)->id;
             if ((u8)func_09AEC400_lobby_task(self, slots, n) == 0) {
                 str = func_0885151C(D_089CC438, D_089AC8E8);
             }

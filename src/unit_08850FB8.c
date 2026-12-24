@@ -12,10 +12,10 @@ void func_08850FB8(Unk089CC438 *arg0) {
 
     arg0->unk1C += 1;
     if (arg0->unk1C % 30 == 0) {
-        t = arg0->unk4468 + 1;
-        arg0->unk4468 = t;
+        t = arg0->unk4A0.unk3FC8 + 1;
+        arg0->unk4A0.unk3FC8 = t;
         if (t > 0x22550FF) {
-            arg0->unk4468 = 0x22550FF;
+            arg0->unk4A0.unk3FC8 = 0x22550FF;
         }
     }
 }

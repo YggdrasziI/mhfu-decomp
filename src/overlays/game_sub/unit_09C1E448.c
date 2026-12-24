@@ -48,15 +48,15 @@ void func_09C1E448_game_sub(char *arg0)
     s32 cnt;
     s32 i;
     char *e;
-    char *rec;
+    Unk089CC438_696F4 *rec;
     char (*p)[0x80];
 
-    rec = (char *)D_089CC438 + 0x696F4;
+    rec = &D_089CC438->unk4A0.unk69254;
     n = 0;
     cnt = 0;
     i = 0;
     p = line;
-    e = rec;
+    e = (char *)rec;
     do {
         if (*(s8 *)(e + 8) == 3) {
             if ((u8)func_09C1C6D0_game_sub(arg0, i, 10) == 1) {
@@ -98,12 +98,12 @@ void func_09C1E448_game_sub(char *arg0)
         func_08830850(D_089CBBEC, out);
     }
     if (cnt == 2) {
-        if (rec[4] < 125) rec[4]++;
+        if (rec->unk4 < 125) rec->unk4++;
     } else if (cnt == 3) {
-        if (rec[5] < 125) rec[5]++;
+        if (rec->unk5 < 125) rec->unk5++;
     } else if (cnt == 4) {
-        if (rec[6] < 125) rec[6]++;
+        if (rec->unk6 < 125) rec->unk6++;
     } else if (cnt >= 5) {
-        if (rec[7] < 125) rec[7]++;
+        if (rec->unk7 < 125) rec->unk7++;
     }
 }

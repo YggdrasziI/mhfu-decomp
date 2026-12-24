@@ -67,19 +67,19 @@ void func_09D63888_stage046(char *self) {
     Vec pos;
     f32 bestd;
     char *ent;
-    u8 *q;
+    Unk089CC438_6A238 *q;
     Ent *e;
     s32 n;
     s32 i;
     s32 a, b, c;
 
-    q = (u8 *)D_089CC438 + 0x6A238;
+    q = &D_089CC438->unk4A0.unk69D98;
     ent = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     best.w = 0;
     best.y = 0;
     bestd = -1.0f;
     e = D_09D63F60_stage046;
-    n = 13 - q[1];
+    n = 13 - q->unk1;
     pos = *(Vec *)(ent + 0x200);
     if ((u8)func_08813E20(D_089CBBE4) == 1) {
         pos = vget(D_08A62D8C);

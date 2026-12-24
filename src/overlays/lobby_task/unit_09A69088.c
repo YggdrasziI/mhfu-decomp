@@ -44,7 +44,7 @@ extern s32 func_08823E18(char *, s32);
 
 void func_09A69088_lobby_task(Menu *p) {
     if ((u8)func_08823E18(D_089CBBEC, 0) == 0) {
-        D_089CC438->unk6992C = 0;
+        D_089CC438->unk4A0.unk69254.unk238 = 0;
         p->state = 2;
         p->sub = 0;
     }

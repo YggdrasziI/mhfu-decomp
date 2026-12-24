@@ -117,7 +117,7 @@ void func_09AE5448_lobby_task(char *o) {
         s32 i2;
 
         func_0882FA24(&out, &D_09B0AF38_lobby_task, title, 0, 0);
-        if (D_089CC438->unk6AC3D & 2) {
+        if (D_089CC438->unk4A0.unk6A79D & 2) {
             out.w[3] = 0xE0;
             out.n = 12;
         } else {

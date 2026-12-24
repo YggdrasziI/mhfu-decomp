@@ -77,7 +77,7 @@ extern u8 func_09AEE458_lobby_task(char *);
 extern s32 func_09AEE5A8_lobby_task(char *, u8);
 
 static inline Skin get_skin(u8 idx) {
-    return ((Skin *)D_089CC438->unk6AC3E)[idx];
+    return ((Skin *)D_089CC438->unk4A0.unk6A79E)[idx];
 }
 
 static inline Skin get_skin2(u8 idx) {
@@ -244,7 +244,7 @@ void func_09AE5978_lobby_task(char *self) {
         px = x + 6;
         py = D_09B0AF6A_lobby_task + 0x1B;
         draw_bars(px, py, &val, &red, &green, &blue);
-        n = has_flag(D_089CC438->unk6AC3D, 2) == 1 ? 12 : 11;
+        n = has_flag(D_089CC438->unk4A0.unk6A79D, 2) == 1 ? 12 : 11;
         px = x2;
         py = D_09B0AF6A_lobby_task + 0x24;
         tbl = D_089B7E54;

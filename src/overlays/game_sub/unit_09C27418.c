@@ -25,7 +25,7 @@ s32 func_09C27418_game_sub(char *arg0)
     u32 i;
     char *e;
 
-    if (*(u8 *)(arg0 + 0x1E3) != D_089CC438->unk6A19C) {
+    if (*(u8 *)(arg0 + 0x1E3) != D_089CC438->unk4A0.unk69CFC) {
         return 1;
     }
     if (*(u8 *)(arg0 + 0x306) != 0) {
@@ -35,7 +35,7 @@ s32 func_09C27418_game_sub(char *arg0)
         if (*(u8 *)(arg0 + i + 0x1E0) != *(u8 *)((char *)D_089CC438 + i + 0x6A19D)) {
             return 1;
         }
-        e = (char *)D_089CC438 + i * 0x70 + 0x69BEC;
+        e = (char *)&D_089CC438->unk4A0.unk6974C[i];
         if (memcmp(e + 0x4E, arg0 + i * 0x70 + 0x4E, 0x12) != 0) {
             return 1;
         }

@@ -15,7 +15,7 @@ extern Unk089CC438 *D_089CC438;
 
 /* -1: empty cell, 0: worn, 1: free. */
 s32 func_09AE8718_lobby_task(char *self, u16 cell) {
-    char *g = (char *)D_089CC438 + 0x4A0;
+    char *g = (char *)&D_089CC438->unk4A0;
 
     if (*(u8 *)(g + cell * 0xC + 0xA8) == 0) {
         return -1;

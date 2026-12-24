@@ -44,13 +44,13 @@ void func_088277DC(s32 arg0, Obj *arg1) {
     func_08821BD4(arg1, arg1->f4E8);
     func_088D897C(arg1);
     r = (s16)func_08828658(arg0, arg1);
-    v = D_089CC438->unk6993C + 100 + r;
+    v = D_089CC438->unk4A0.unk69254.unk248 + 100 + r;
     if (v > 0x96) {
         v = 0x96;
     }
     arg1->f2E4 = v;
     arg1->f41E = v;
-    t = D_089CC438->unk69938 + 300;
+    t = D_089CC438->unk4A0.unk69254.unk244 + 300;
     arg1->f62E = t;
     if (t < 0x4B) {
         arg1->f62E = 0x4B;
@@ -58,10 +58,10 @@ void func_088277DC(s32 arg0, Obj *arg1) {
     if (arg1->f62E > 0x1C2) {
         arg1->f62E = 0x1C2;
     }
-    arg1->f38A = D_089CC438->unk6993A;
+    arg1->f38A = D_089CC438->unk4A0.unk69254.unk246;
     arg1->f3D4 = 0;
     arg1->vfunc_5C();
-    arg1->f38B = D_089CC438->unk6993B;
+    arg1->f38B = D_089CC438->unk4A0.unk69254.unk247;
     arg1->f3D8 = 0;
     arg1->vfunc_60();
     arg1->vfunc_64();

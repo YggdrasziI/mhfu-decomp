@@ -83,7 +83,7 @@ s16 func_0885D300(s32 arg0, char *arg1, u8 arg2, u8 arg3) {
             dst++;
         }
     } else {
-        src = (Unk089CC438_4C0 *)g->unk4C0;
+        src = (Unk089CC438_4C0 *)g->unk4A0.unk20;
         COPY(&buf[0], &src[0]);
         COPY(&buf[2], &src[2]);
         COPY(&buf[3], &src[3]);

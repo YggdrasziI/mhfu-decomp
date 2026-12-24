@@ -263,9 +263,9 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
         STATE(arg0) = 0;
         *(u8 *)(arg0 + 0x73) = 0;
         if (FLAGS(arg0) & 0x10000) {
-            D_089CC438->unk696F4 = 6;
+            D_089CC438->unk4A0.unk69254.unk0 = 6;
         } else if (FLAGS(arg0) & 0x20000) {
-            D_089CC438->unk696F4 = 7;
+            D_089CC438->unk4A0.unk69254.unk0 = 7;
         }
         SET_NEXT(arg0, func_09A74330_lobby_task);
     } else if (FLAGS(arg0) & 0x20) {

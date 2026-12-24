@@ -69,31 +69,31 @@ extern void func_09A9ED58_lobby_task(Talk *, char *, s32);
 void func_09A9DEC8_lobby_task(Talk *p, char *a1, s32 a2) {
     Rec *r;
     s32 idx;
-    s8 *lv;
+    Unk089CC438_696F4 *lv;
     s32 n;
     s16 *it;
     s16 a;
 
     if (a2 != 0) {
         if (*(u16 *)(a1 + 0x1E6) == 0) {
-            lv = (s8 *)((char *)D_089CC438 + 0x696F4);
-            if (lv[7] >= 10) {
+            lv = &D_089CC438->unk4A0.unk69254;
+            if (lv->unk7 >= 10) {
                 func_09A9ED58_lobby_task(p, a1, a2);
                 return;
-            } else if (lv[6] >= 10) {
+            } else if (lv->unk6 >= 10) {
                 func_09A9ED58_lobby_task(p, a1, a2);
                 return;
-            } else if (lv[5] >= 10) {
+            } else if (lv->unk5 >= 10) {
                 func_09A9ED58_lobby_task(p, a1, a2);
                 return;
-            } else if (lv[4] >= 10) {
+            } else if (lv->unk4 >= 10) {
                 func_09A9ED58_lobby_task(p, a1, a2);
                 return;
             }
         }
         return;
     }
-    r = (Rec *)&D_089CC438->unk696FC[*(u16 *)(a1 + 0x1E6)];
+    r = (Rec *)&D_089CC438->unk4A0.unk69254.unk8[*(u16 *)(a1 + 0x1E6)];
     if ((u8)func_09C1C360(D_09CFB898, *(u16 *)(a1 + 0x1E6), 0) == 0) {
         if (func_0884FB38(D_089CC438, 0x34) == 0) {
             func_0884FAC4((char *)D_089CC438, 0x34);
@@ -106,29 +106,29 @@ void func_09A9DEC8_lobby_task(Talk *p, char *a1, s32 a2) {
     }
     idx = *(u16 *)(a1 + 0x1E6);
     if (idx == 0) {
-        lv = (s8 *)((char *)D_089CC438 + 0x696F4);
-        if (lv[7] >= 10) {
+        lv = &D_089CC438->unk4A0.unk69254;
+        if (lv->unk7 >= 10) {
             p->state = 0x24;
             p->sub = 0x51;
             p->id = 0x9;
             p->b14[0] = 1;
             return;
         }
-        if (lv[6] >= 10) {
+        if (lv->unk6 >= 10) {
             p->state = 0x24;
             p->sub = 0x50;
             p->id = 0x9;
             p->b14[0] = 1;
             return;
         }
-        if (lv[5] >= 10) {
+        if (lv->unk5 >= 10) {
             p->state = 0x24;
             p->sub = 0x4F;
             p->id = 0x9;
             p->b14[0] = 1;
             return;
         }
-        if (lv[4] >= 10) {
+        if (lv->unk4 >= 10) {
             p->state = 0x24;
             p->sub = 0x4E;
             p->id = 0x9;

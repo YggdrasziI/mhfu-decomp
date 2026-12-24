@@ -134,7 +134,7 @@ void func_09A7D900_lobby_task(Queue *arg0) {
     s32 look;
     u16 cur;
 
-    pl = (Player *)((char *)D_089CC438 + 0x4A0);
+    pl = (Player *)&D_089CC438->unk4A0;
     obj = func_088DCEBC(D_09A4F0C4, 0);
     switch (arg0->step) {
     case 0:

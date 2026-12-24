@@ -19,6 +19,6 @@ extern s32 func_09C1B600_game_sub(s8 *);
 void func_09C1C260_game_sub(s8 *p, s32 idx, s32 bit)
 {
     if (idx < func_09C1B600_game_sub(p)) {
-        D_089CC438->unk696FC[idx].unkE |= (s8)(1 << bit);
+        D_089CC438->unk4A0.unk69254.unk8[idx].unkE |= (s8)(1 << bit);
     }
 }

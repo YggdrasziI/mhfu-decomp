@@ -127,7 +127,7 @@ static inline s8 find_free(Unk089CC438 *g) {
     u8 i = 0;
 
     do {
-        if (g->unk69BEC[i].unk0 == 0) {
+        if (g->unk4A0.unk6974C[i].unk0 == 0) {
             return i;
         }
     } while (++i < 13);

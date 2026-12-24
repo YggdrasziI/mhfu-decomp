@@ -283,7 +283,7 @@ s32 func_088BC7F0(char *p) {
                 break;
             }
             r = 1;
-            memcpy((char *)D_089CC438 + 0x4A0, *(char **)(p + 0x94C) + *(s32 *)(p + 8) * 0x6B100 + 0x1000, 0x6A938);
+            memcpy((char *)&D_089CC438->unk4A0, *(char **)(p + 0x94C) + *(s32 *)(p + 8) * 0x6B100 + 0x1000, 0x6A938);
             memcpy((char *)D_089CC438 + 0x6ADD8, *(char **)(p + 0x94C), 0xE);
             memcpy((char *)D_089CC438 + 0x6ADE8, *(char **)(p + 0x94C) + 0x10, 0x14);
             func_08880864(D_08A62D8C, D_089CC438->unk6ADDB);
@@ -324,7 +324,7 @@ s32 func_088BC7F0(char *p) {
             break;
         }
         r = 1;
-        memcpy((char *)D_089CC438 + 0x4A0, *(char **)(p + 0x94C) + *(s32 *)(p + 8) * 0x6B100 + 0x1000, 0x6A938);
+        memcpy((char *)&D_089CC438->unk4A0, *(char **)(p + 0x94C) + *(s32 *)(p + 8) * 0x6B100 + 0x1000, 0x6A938);
         memcpy((char *)D_089CC438 + 0x6ADD8, *(char **)(p + 0x94C), 0xE);
         memcpy((char *)D_089CC438 + 0x6ADE8, *(char **)(p + 0x94C) + 0x10, 0x14);
         func_08880864(D_08A62D8C, D_089CC438->unk6ADDB);
@@ -335,7 +335,7 @@ s32 func_088BC7F0(char *p) {
         memcpy(p + 0x980, p + 0x988, 8);
         f1 = 0;
         old = *(s32 *)(D_08A631A0 + 0xF7A574);
-        if (D_089CC438->unk6A210 != 0) {
+        if (D_089CC438->unk4A0.unk69D70 != 0) {
             i = 0;
             q1 = n1.e;
             do {

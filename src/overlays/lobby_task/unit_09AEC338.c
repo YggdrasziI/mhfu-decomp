@@ -23,7 +23,7 @@ u8 func_09AEC338_lobby_task(char *self, u8 *slot, s32 dir) {
             if (*slot >= 20) {
                 *slot = 0;
             }
-            if (D_089CC438->unk47D4[*slot].unk0 != 0xFFFF) {
+            if (D_089CC438->unk4A0.unk4334[*slot].unk0 != 0xFFFF) {
                 return 1;
             }
             i++;
@@ -35,7 +35,7 @@ u8 func_09AEC338_lobby_task(char *self, u8 *slot, s32 dir) {
             } else {
                 *slot = 19;
             }
-            if (D_089CC438->unk47D4[*slot].unk0 != 0xFFFF) {
+            if (D_089CC438->unk4A0.unk4334[*slot].unk0 != 0xFFFF) {
                 return 1;
             }
             i++;

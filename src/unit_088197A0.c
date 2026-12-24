@@ -35,7 +35,7 @@ void func_088197A0(char *arg0, s32 pos, s32 sel, s32 flags, s32 title) {
     if (!(flags & 2)) {
         src = func_08856884(D_089CC438, 0);
     } else {
-        src = (Entry *)D_089CC438->unk43C8;
+        src = (Entry *)D_089CC438->unk4A0.unk3F28;
     }
     if (flags & 0x20) {
         dst = buf;

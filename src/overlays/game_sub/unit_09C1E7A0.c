@@ -18,7 +18,7 @@ void func_09C1E7A0_game_sub(char *a0)
     char *p;
     s32 i;
 
-    p = (char *)D_089CC438 + 0x4A0;
+    p = (char *)&D_089CC438->unk4A0;
     memset(p + 0x69518, 0, 0x230);
     for (i = 0; i < 5; i++) {
         func_09C1E8C8_game_sub(a0, p + 0x69518, 0);

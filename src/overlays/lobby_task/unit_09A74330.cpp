@@ -103,7 +103,7 @@ static inline u8 busy(void) {
 /* Clears entry idx of the 13-entry table and its side data. */
 static inline void clear_entry(u8 idx) {
     memset((char *)D_089CC438 + idx * 0x70 + 0x69BEC, 0, 0x70);
-    D_089CC438->unk6A1A0 &= (u16)~(1 << (u32)idx);
+    D_089CC438->unk4A0.unk69D00 &= (u16)~(1 << (u32)idx);
     {
         char *p = (char *)D_089CC438 + idx * 8;
 
@@ -131,7 +131,7 @@ extern "C" void func_09A74330_lobby_task(char *arg0) {
         if (busy() == 0) {
             func_09C1C0F0(D_09CFB898, 7);
             func_09ADC250_lobby_task(D_09B23A98_lobby_task);
-            if (D_089CC438->unk696F4 == 6) {
+            if (D_089CC438->unk4A0.unk69254.unk0 == 6) {
                 func_09A6A5A8_lobby_task(D_09B22D70_lobby_task + 0xDA88);
             }
             func_09C1AEC0(D_09CFB898);
@@ -160,12 +160,12 @@ extern "C" void func_09A74330_lobby_task(char *arg0) {
             *(u8 *)(arg0 + 0x73) = 0;
             func_08813DAC(D_089CBBE4);
             for (i = 4; i >= 0; i--) {
-                if (D_089CC438->unk696FC[i].unk0 == 5) {
+                if (D_089CC438->unk4A0.unk69254.unk8[i].unk0 == 5) {
                     func_09C1BBC8(D_09CFB898, i);
                 }
             }
             for (j = 0; j < 13; j++) {
-                if (D_089CC438->unk69BEC[j].unk0 & 0x20) {
+                if (D_089CC438->unk4A0.unk6974C[j].unk0 & 0x20) {
                     clear_entry(j);
                 }
             }

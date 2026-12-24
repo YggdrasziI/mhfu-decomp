@@ -450,7 +450,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
             }
             if (D_089CBBEC->unk5DA == 1) {
                 D_089CBBEC->unk5FE = 1;
-                D_089CBBEC->unk5FC = D_089CC438->unk43C8[D_089CBBEC->unk586].unk0 + 0x18;
+                D_089CBBEC->unk5FC = D_089CC438->unk4A0.unk3F28[D_089CBBEC->unk586].unk0 + 0x18;
             }
             break;
         case 1:

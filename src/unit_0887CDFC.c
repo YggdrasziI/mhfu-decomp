@@ -50,7 +50,7 @@ void func_0887CDFC(char *arg0) {
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     sprintf(text, &D_089A8870, func_09A63198(D_09A44C5C, D_089B53A0));
     func_0887941C((s32) arg0, 0x40, text);
-    sprintf(text, func_09A63198(D_09A44C5C, D_089B53E2), D_089CC438->unk44BC + 1);
+    sprintf(text, func_09A63198(D_09A44C5C, D_089B53E2), D_089CC438->unk4A0.unk401C + 1);
     func_0887941C((s32) arg0, 0x70, text);
     sprintf(text, &D_089A8870, func_09A63198(D_09A44C5C, D_089B5408));
     func_0887941C((s32) arg0, 0x60, text);

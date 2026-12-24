@@ -54,7 +54,7 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
     u16 pad = func_0884FB6C(D_089CC438);
     s16 sel;
     s32 changed;
-    char *p;
+    Unk089CC438_4A0 *p;
     char *q;
 
     if (pad & 8) {
@@ -93,7 +93,7 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
             *(s8 *)(arg0 + 3) = 0;
             *(u8 *)(arg0 + 0x2B) = 0;
             *(u8 *)(arg0 + 0x2D) = 0;
-            *(s32 *)(arg0 + 0x30) = D_089CC438->unk4BC;
+            *(s32 *)(arg0 + 0x30) = D_089CC438->unk4A0.unk1C;
             *(u8 *)(arg0 + 0x12) = 4;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
         } else {
@@ -115,7 +115,7 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
             switch (func_09A609F8_lobby_task(arg0, pad)) {
             case 3:
                 *(s8 *)(arg0 + 0x2A) -= 1;
-                *(s32 *)(arg0 + 0x30) = D_089CC438->unk4BC;
+                *(s32 *)(arg0 + 0x30) = D_089CC438->unk4A0.unk1C;
                 *(u8 *)(arg0 + 0x12) = 3;
                 *(s16 *)(arg0 + 6) = 1;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
@@ -144,15 +144,15 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
                 break;
             case 0:
-                p = (char *)D_089CC438 + 0x4A0;
+                p = &D_089CC438->unk4A0;
                 q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 changed = 0;
                 if (*(u16 *)(arg0 + 0x18) > 0) {
-                    *(u8 *)(q + 0x532) = *(u8 *)(p + 0x17) = *(u16 *)(arg0 + 0x18) - 1;
+                    *(u8 *)(q + 0x532) = p->unk17 = *(u16 *)(arg0 + 0x18) - 1;
                     changed = 1;
                 }
-                if (*(u32 *)(p + 0x1C) != *(u32 *)(arg0 + 0x30)) {
-                    *(s32 *)(q + 0x4E4) = *(s32 *)(p + 0x1C) = *(volatile s32 *)(arg0 + 0x30);
+                if (p->unk1C != *(u32 *)(arg0 + 0x30)) {
+                    *(s32 *)(q + 0x4E4) = p->unk1C = *(volatile s32 *)(arg0 + 0x30);
                     changed = 1;
                 }
                 if (changed != 0) {

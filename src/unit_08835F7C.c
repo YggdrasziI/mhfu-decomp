@@ -349,7 +349,7 @@ void func_08835F7C(char *arg0, u32 arg1) {
             func_08838B08(arg0, 0, 0x10, w2, 0x10, 0x801D3905, 0);
             func_08838E0C(arg0, 0x10, 0x10, 0x35, *(s8 *)(arg0 + 0x535), 0x14);
             func_08891474(D_08A631A8, 8, 0x22, D_0893B22C, TXT(D_09B05268),
-                          TXT(D_09B04E08[D_089CC438->unk6A23F]), TXT(D_09B0526A));
+                          TXT(D_09B04E08[D_089CC438->unk4A0.unk69D98.unk7]), TXT(D_09B0526A));
             func_08838B08(arg0, 0, 0x20, w2, 0x10, 0x801D3905, 0);
             return;
         case 20:

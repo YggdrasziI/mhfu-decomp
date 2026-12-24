@@ -95,7 +95,7 @@ void func_09AF13E8_lobby_task(Menu *m) {
 
     memset(m->ent, 0, 0x258);
     for (i = 0; i < 5; i++) {
-        Unk089CC438_696FC *r = &D_089CC438->unk696FC[i];
+        Unk089CC438_696FC *r = &D_089CC438->unk4A0.unk69254.unk8[i];
         Entry *e = &m->ent[i];
 
         /* volatile: the original reads the byte again in the copy. */

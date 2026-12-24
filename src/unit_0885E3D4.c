@@ -18,7 +18,7 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_0885E244(s32, s16);
 
 void func_0885E3D4(s32 arg0, s16 arg1, s32 arg2) {
-    char *base = (char *)D_089CC438 + 0x4A0;
+    Unk089CC438_4A0 *base = &D_089CC438->unk4A0;
 
     if (func_0885E244(arg0, arg1) != 0) {
         if (arg2 == 0) {

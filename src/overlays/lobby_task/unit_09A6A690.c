@@ -42,15 +42,6 @@ typedef struct {
 } Obj;
 
 /* Block at D_089CC438 + 0x696F4. */
-typedef struct {
-    char pad0[0x238];
-    u8 b238;
-    u8 b239;
-    u8 b23A;
-    u8 b23B;
-    u8 b23C;
-    u8 b23D[4];
-} Sub;
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C50;
@@ -65,17 +56,17 @@ extern void func_0884FBA4(Unk089CC438 *, s32);
 
 void func_09A6A690_lobby_task(Obj *o, u8 sel)
 {
-    Sub *s;
+    Unk089CC438_696F4 *s;
     s8 *r;
     s32 n;
 
-    s = (Sub *)((char *)D_089CC438 + 0x696F4);
-    r = (s8 *)&D_089CC438->unk696FC[o->order[(u8)sel]];
-    s->b238 = 1;
-    s->b239 = func_09A6BF60_lobby_task(o, o->h14);
-    s->b23A = o->h16;
-    s->b23B = sel;
-    s->b23C = r[3];
+    s = &D_089CC438->unk4A0.unk69254;
+    r = (s8 *)&D_089CC438->unk4A0.unk69254.unk8[o->order[(u8)sel]];
+    s->unk238 = 1;
+    s->unk239 = func_09A6BF60_lobby_task(o, o->h14);
+    s->unk23A = o->h16;
+    s->unk23B = sel;
+    s->unk23C = r[3];
     o->b21 = 1;
     n = o->ent[o->b12].h2;
     if (n > 0) {

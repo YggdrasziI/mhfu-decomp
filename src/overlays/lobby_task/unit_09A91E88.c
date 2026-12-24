@@ -55,10 +55,10 @@ void func_09A91E88_lobby_task(Menu *o) {
     u16 bag;
     u16 box;
 
-    D_089CC438->unk6A2E8[slot].unk0 = id;
+    D_089CC438->unk4A0.unk69D98.unkB0[slot].unk0 = id;
     for (i = 0; i < 12; i++) {
-        D_089CC438->unk6A2E8[slot].unk4[i] = 0;
-        D_089CC438->unk6A2E8[slot].unk1C[i] = 0;
+        D_089CC438->unk4A0.unk69D98.unkB0[slot].unk4[i] = 0;
+        D_089CC438->unk4A0.unk69D98.unkB0[slot].unk1C[i] = 0;
     }
     if (o->ent[o->cursor].bag > 0) {
         func_0885ACA8(D_08A62C50, id, -1);

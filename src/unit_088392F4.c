@@ -78,12 +78,12 @@ void func_088392F4(char *arg0, Unk089CC438 *arg1) {
             goto next;
         }
         if (*(u8 *)((char *)obj + 0x480) == 0x1C) {
-            rec = (char *)D_089CC438 + obj->unk1E6 * 0x70 + 0x696FC;
+            rec = (char *)&D_089CC438->unk4A0.unk69254.unk8[obj->unk1E6];
         } else if (*(u8 *)((char *)obj + 0x480) == 0x20) {
             if (*(u8 *)(arg0 + 0x1190) != 0) {
                 rec = (char *)D_09CFBBC8 + obj->unk1E6 * 0x70;
             } else {
-                rec = (char *)D_089CC438 + obj->unk1E6 * 0x70 + 0x69BEC;
+                rec = (char *)&D_089CC438->unk4A0.unk6974C[obj->unk1E6];
             }
         } else {
             goto next;

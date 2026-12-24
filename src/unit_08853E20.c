@@ -69,13 +69,13 @@ void func_08853E20(Unk089CC438 *p) {
     u8 buf;
     Rec *rec;
 
-    p->unk6776A = p->unk4C0[0].unk1;
-    p->unk6776C = p->unk4C0[0].unk2;
-    p->unk6776E = p->unk4C0[1].unk2;
-    p->unk67770 = p->unk4C0[2].unk2;
-    p->unk67772 = p->unk4C0[3].unk2;
-    p->unk67774 = p->unk4C0[4].unk2;
-    p->unk67776 = p->unk4C0[5].unk2;
+    p->unk4A0.unk672CA = p->unk4A0.unk20[0].unk1;
+    p->unk4A0.unk672CC = p->unk4A0.unk20[0].unk2;
+    p->unk4A0.unk672CE = p->unk4A0.unk20[1].unk2;
+    p->unk4A0.unk672D0 = p->unk4A0.unk20[2].unk2;
+    p->unk4A0.unk672D2 = p->unk4A0.unk20[3].unk2;
+    p->unk4A0.unk672D4 = p->unk4A0.unk20[4].unk2;
+    p->unk4A0.unk672D6 = p->unk4A0.unk20[5].unk2;
     for (i = 0; i < 31; i++) {
         ((Big *)p)->rec[i].val = func_08850520(p, D_0899CB60[i].id);
         v = func_0885028C(p, D_0899CB60[i].id, &buf);
@@ -104,21 +104,21 @@ void func_08853E20(Unk089CC438 *p) {
             ((Big *)p)->rec[i].got = 1;
         }
     }
-    p->unk677EF = p->unk44BC;
+    p->unk4A0.unk6734F = p->unk4A0.unk401C;
     r = func_088552E0(p);
     if (r >= 0x164) {
-        p->unk677F0 = 6;
+        p->unk4A0.unk67350 = 6;
     } else if (r >= 0x10F) {
-        p->unk677F0 = 5;
+        p->unk4A0.unk67350 = 5;
     } else if (r >= 0xC0) {
-        p->unk677F0 = 4;
+        p->unk4A0.unk67350 = 4;
     } else if (r >= 0xA7) {
-        p->unk677F0 = 3;
+        p->unk4A0.unk67350 = 3;
     } else if (r >= 0x7A) {
-        p->unk677F0 = 2;
+        p->unk4A0.unk67350 = 2;
     } else if (r >= 0x46) {
-        p->unk677F0 = 1;
+        p->unk4A0.unk67350 = 1;
     } else {
-        p->unk677F0 = 0;
+        p->unk4A0.unk67350 = 0;
     }
 }

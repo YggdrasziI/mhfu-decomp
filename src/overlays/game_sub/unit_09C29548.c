@@ -11,23 +11,11 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u16 f0;
-    u8 pad[6];
-} Ent;
-
-typedef struct {
-    u8 pad0[3];
-    u8 count;
-    u8 pad4[0x2C];
-    Ent ent[1];
-} Tbl;
-
 extern Unk089CC438 *D_089CC438;
 
 s32 func_09C29548_game_sub(s32 a0, s32 idx) {
-    Tbl *p = (Tbl *)((char *)D_089CC438 + 0x6A238);
+    Unk089CC438_6A238 *p = &D_089CC438->unk4A0.unk69D98;
 
-    if (p->count >= idx && p->ent[idx].f0 != 0) { return 1; }
+    if (p->unk3 >= idx && p->unk30[idx][0] != 0) { return 1; }
     return 0;
 }

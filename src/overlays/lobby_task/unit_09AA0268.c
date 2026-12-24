@@ -82,7 +82,7 @@ void func_09AA0268_lobby_task(Menu *arg0, s32 arg1) {
     s16 n = func_08850EC4(D_089CC438);
     s32 i;
     Entry *e = arg0->unk6C;
-    Rec *rec = (Rec *)D_089CC438->unk548;
+    Rec *rec = (Rec *)D_089CC438->unk4A0.unkA8;
 
     arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E6A_lobby_task);
     if (arg1 == 0) {

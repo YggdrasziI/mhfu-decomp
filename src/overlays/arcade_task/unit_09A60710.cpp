@@ -271,7 +271,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         }
         break;
     case 7:
-        func_08899954(D_09A0B544, (char *)D_089CC438 + 0x4A0, (char *)D_089CC438 + 0x40, 0x7C);
+        func_08899954(D_09A0B544, (char *)&D_089CC438->unk4A0, (char *)D_089CC438 + 0x40, 0x7C);
         self->stateNext = 8;
         break;
     case 8:

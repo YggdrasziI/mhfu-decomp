@@ -17,6 +17,6 @@ void func_0887EB20(char *arg0) {
     s32 temp_s0;
 
     temp_s0 = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    memcpy((char *)D_089CC438 + 0x43C8, (char *)D_089CC438 + 0x6ADFC, 0x60);
+    memcpy((char *)D_089CC438 + 0x43C8, (char *)D_089CC438->unk6ADFC, 0x60);
     func_088D893C(temp_s0);
 }

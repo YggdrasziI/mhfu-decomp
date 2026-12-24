@@ -146,11 +146,11 @@ extern "C" void func_09A6D7E0_lobby_task(char *arg0) {
         func_088B97A0(D_089CC434);
         *(s32 *)(arg0 + 0x20) = 0;
         if (MAP_ID((char *)D_089CC438) == 0xD) {
-            if (D_089CC438->unk696F4 == 3) {
+            if (D_089CC438->unk4A0.unk69254.unk0 == 3) {
                 STATE(arg0) = 0;
                 SET_NEXT(arg0, func_09A733B0_lobby_task);
                 return;
-            } else if (!is_not(D_089CC438->unk696F4, 2)) {
+            } else if (!is_not(D_089CC438->unk4A0.unk69254.unk0, 2)) {
                 STATE(arg0) = 0;
                 SET_NEXT(arg0, func_09A730A8_lobby_task);
                 return;

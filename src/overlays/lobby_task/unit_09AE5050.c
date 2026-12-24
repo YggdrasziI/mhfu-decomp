@@ -19,7 +19,7 @@ extern void func_09AEA9F8_lobby_task(char *, s32, char *, s32, s32, s32, s32);
 void func_09AE5050_lobby_task(char *o) {
     s32 flags = 0;
     s32 sel = -1;
-    char *p = (char *)D_089CC438 + *(u8 *)(o + 0x7F) * 32 + 0x47D4;
+    char *p = (char *)&D_089CC438->unk4A0.unk4334[*(u8 *)(o + 0x7F)];
 
     switch (*(u8 *)(o + 0x3A)) {
     case 0:

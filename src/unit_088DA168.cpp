@@ -21,32 +21,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct S3 {
-    s16 x;
-    s16 y;
-    s16 z;
-} S3;
-
-typedef struct Item {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    S3 unk6;
-} Item;
-
-typedef struct Pair {
-    u16 unk0;
-    s16 unk2;
-} Pair;
-
-typedef struct Rec {
-    char pad0[0x20];
-    Item unk20[6];
-    char pad68[0x3EC0];
-    Pair unk3F28[0x18];
-} Rec;
-
 typedef struct Info {
     u8 unk0;
     u8 unk1;
@@ -83,7 +57,7 @@ u8 func_088DA168(char *arg0) {
 }
 
 s32 func_088DA1B0(char *arg0) {
-    Rec *rec = (Rec *)((char *)D_089CC438 + 0x4A0);
+    Unk089CC438_4A0 *rec = &D_089CC438->unk4A0;
     s32 mask;
     s32 i;
     s32 id;

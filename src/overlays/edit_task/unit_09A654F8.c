@@ -25,7 +25,7 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_09A610C8_edit_task(char *, s32, s32, s32, s32);
 
 s32 func_09A654F8_edit_task(u8 *arg0) {
-    u8 *p = (u8 *) D_089CC438 + 0x4A0;
+    u8 *p = (u8 *)&D_089CC438->unk4A0;
     s32 step = 0;
     u16 turn;
     s8 x;

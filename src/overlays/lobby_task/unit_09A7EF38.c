@@ -76,7 +76,7 @@ void func_09A7EF38_lobby_task(Shop *o) {
     Ent *e;
     s32 k;
 
-    slot = (char *)D_089CC438 + 0x4A0;
+    slot = (char *)&D_089CC438->unk4A0;
     e = o->ent;
     memset(e, 0, sizeof(o->ent));
     switch (o->mode) {

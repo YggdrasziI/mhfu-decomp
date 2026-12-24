@@ -12,5 +12,5 @@ extern u8 *D_089B65DC[];
 u8 func_0885205C(Unk089CC438 *p) {
     u8 r = func_08851A68(p, 1);
 
-    return D_089B65DC[p->unk4B3][r];
+    return D_089B65DC[p->unk4A0.unk13][r];
 }

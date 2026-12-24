@@ -223,7 +223,7 @@ s32 func_088F1664(char *arg0, u16 arg1, char *arg2) {
         break;
     case 10:
     case 15:
-        func_088F5C88(arg0, (u32 *)D_089CC438->unk6A504);
+        func_088F5C88(arg0, (u32 *)D_089CC438->unk4A0.unk6A064);
         func_088F56B8(arg0, arg2, *(s8 *)(arg0 + 0x10));
         break;
     case 20:

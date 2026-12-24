@@ -147,8 +147,8 @@ void func_08858238(Unk089CC438 *arg0, Rec *arg1, s32 arg2) {
     arg1->unk6B = t.year;
     arg1->unk6C = ((t.month & 0xF) << 4) + ((t.day & 0x1E) >> 1);
     arg1->unk6D = ((t.day & 1) << 7) + (t.minute & 0x1F);
-    arg1->unk6E = (t.second & 0x3F) + ((arg0->unk6AD76 & 0x300) >> 2);
-    arg1->unk6F = arg0->unk6AD76;
-    arg0->unk6AD76++;
-    memcpy(arg1->unk4E, (char *)D_089CC438 + 0x4A0, 0x12);
+    arg1->unk6E = (t.second & 0x3F) + ((arg0->unk4A0.unk6A8D6 & 0x300) >> 2);
+    arg1->unk6F = arg0->unk4A0.unk6A8D6;
+    arg0->unk4A0.unk6A8D6++;
+    memcpy(arg1->unk4E, (char *)&D_089CC438->unk4A0, 0x12);
 }

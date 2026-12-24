@@ -16,12 +16,6 @@ typedef unsigned char u8;
 #define HELP(n) (U16(D_089CBBEC, 0x5FC) = (n))
 
 typedef struct {
-    u8 set;
-    u8 type;
-    u8 pad2[10];
-} Equip;
-
-typedef struct {
     u8 pad0[0x30];
     u32 flags;
     u8 pad34[0x1];
@@ -34,8 +28,8 @@ typedef struct {
     u8 pad44[0x3];
     u8 no;
     u8 pad48[0x4];
-    Equip *other;
-    Equip *equip;
+    Unk089CC438_4C0 *other;
+    Unk089CC438_4C0 *equip;
     u8 v54;
     u8 v55;
     u8 num;
@@ -66,8 +60,8 @@ extern char *D_09B23690_lobby_task;
 extern char *D_09B23698_lobby_task;
 
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_0885CA50(char *, Equip *);
-extern u8 func_088303E8(char *, Equip *, s32, Equip *);
+extern char *func_0885CA50(char *, Unk089CC438_4C0 *);
+extern u8 func_088303E8(char *, Unk089CC438_4C0 *, s32, Unk089CC438_4C0 *);
 extern s32 func_08850868(Unk089CC438 *, u16);
 extern s32 func_09A7C9A8_lobby_task(char *);
 extern void func_09AA1438_lobby_task(char *);
@@ -79,7 +73,7 @@ extern s32 func_09AE9B50_lobby_task(Menu *, s32);
 extern u16 func_09AEC4B0_lobby_task(Menu *, u16, u8);
 
 u16 func_09ADFB30_lobby_task(Menu *p, u16 pad) {
-    char *g = (char *)D_089CC438 + 0x4A0;
+    Unk089CC438_4A0 *g = &D_089CC438->unk4A0;
     u8 ok;
     u16 old;
     u16 id;
@@ -97,37 +91,37 @@ u16 func_09ADFB30_lobby_task(Menu *p, u16 pad) {
         HELP(10);
         old = p->cur;
         func_09AE7AA8_lobby_task(p, &p->cur, pad, 1);
-        p->equip = (Equip *)(g + p->cur * 12 + 0xA8);
+        p->equip = (Unk089CC438_4C0 *)&g->unkA8[p->cur];
         p->v61 = 0;
         ok = 0;
-        if (p->equip->set != 0) {
+        if (p->equip->unk0 != 0) {
             p->v35 = 0;
             p->v61 = 1;
             ok = 1;
-            switch (p->equip->type) {
+            switch (p->equip->unk1) {
             case 0:
-                id = U16(g, 0x4022);
+                id = U16((char *)g, 0x4022);
                 break;
             case 1:
-                id = U16(g, 0x4024);
+                id = U16((char *)g, 0x4024);
                 break;
             case 2:
-                id = U16(g, 0x4026);
+                id = U16((char *)g, 0x4026);
                 break;
             case 3:
-                id = U16(g, 0x4028);
+                id = U16((char *)g, 0x4028);
                 break;
             case 4:
-                id = U16(g, 0x402A);
+                id = U16((char *)g, 0x402A);
                 break;
             case 5:
             case 6:
-                id = U16(g, 0x4020);
+                id = U16((char *)g, 0x4020);
                 p->v35 = 1;
                 break;
             }
             if (id != 0xFFFF) {
-                p->other = (Equip *)(g + id * 12 + 0xA8);
+                p->other = (Unk089CC438_4C0 *)&g->unkA8[id];
             } else {
                 p->other = 0;
             }
@@ -140,7 +134,7 @@ u16 func_09ADFB30_lobby_task(Menu *p, u16 pad) {
                 p->equip = 0;
             } else if (p->v35 == 0) {
                 cls = func_0885CA50(D_08A62C54, p->equip);
-                if (U8(g, 0x13) == 0) {
+                if (U8((char *)g, 0x13) == 0) {
                     mask = 1;
                 } else {
                     mask = 2;
@@ -150,13 +144,13 @@ u16 func_09ADFB30_lobby_task(Menu *p, u16 pad) {
                     ok = 0;
                     p->v5A = p->cur;
                     p->v61 = 0;
-                } else if ((U8(cls, 4) & (u8)(((Equip *)(g + 0xA8))[U16(g, 0x4020)].type == 5 ? 4 : 8)) == 0) {
+                } else if ((U8(cls, 4) & (u8)(g->unkA8[U16(g, 0x4020)].unk1 == 5 ? 4 : 8)) == 0) {
                     HELP(13);
                     ok = 0;
                     p->v5A = p->cur;
                     p->v61 = 0;
                 }
-            } else if (p->other->type != p->equip->type) {
+            } else if (p->other->unk1 != p->equip->unk1) {
                 p->v35 = 2;
             }
             p->num = func_088303E8(D_089CBBEC, p->equip, 0x100, p->other);
@@ -196,10 +190,10 @@ u16 func_09ADFB30_lobby_task(Menu *p, u16 pad) {
             SOUND(0, 0x11);
         } else {
             flag = 0;
-            if (p->other != 0 && p->other->set != 0) {
+            if (p->other != 0 && p->other->unk0 != 0) {
                 flag = 1;
             }
-            if (p->equip != 0 && p->equip->set != 0) {
+            if (p->equip != 0 && p->equip->unk0 != 0) {
                 flag = 1;
             }
             if (flag == 1) {
@@ -237,7 +231,7 @@ u16 func_09ADFB30_lobby_task(Menu *p, u16 pad) {
         func_09AE9318_lobby_task(p, &p->v54, pad, p->num, 1);
         if ((pad & 0x4000) != 0) {
             if (p->equip == 0) {
-                r = func_09AE9B50_lobby_task(p, p->other->type);
+                r = func_09AE9B50_lobby_task(p, p->other->unk1);
             } else {
                 r = func_08850868(D_089CC438, p->cur);
             }

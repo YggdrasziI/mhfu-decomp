@@ -21,7 +21,7 @@ extern void func_09A61150_edit_task(char *, char *, s16, s16);
 void func_09A61380_edit_task(char *arg0) {
     s32 step;
     u8 cur;
-    char *e;
+    Unk089CC438_4A0 *e;
     u16 pad = *(u16 *)&D_08A62C74;
 
     cur = *(s32 *)(arg0 + 0x20);
@@ -43,28 +43,28 @@ void func_09A61380_edit_task(char *arg0) {
     } else if (D_08A62C74 & 0x20) {
         step = 1;
     }
-    e = (char *)D_089CC438 + 0x4A0;
+    e = &D_089CC438->unk4A0;
     switch (*(s32 *)(arg0 + 0x20)) {
     case 0:
     case 5:
         break;
     case 1:
         if (step != 0) {
-            *(u8 *)(e + 0x13) ^= 1;
+            e->unk13 ^= 1;
             func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
         }
         break;
     case 2:
-        *(u8 *)(e + 0x15) = func_09A61030_edit_task(arg0, *(u8 *)(e + 0x15), 0, 7, step);
+        e->unk15 = func_09A61030_edit_task(arg0, e->unk15, 0, 7, step);
         break;
     case 3:
-        *(u8 *)(e + 0x16) = func_09A61030_edit_task(arg0, *(u8 *)(e + 0x16), 0, 0x1F, step);
+        e->unk16 = func_09A61030_edit_task(arg0, e->unk16, 0, 0x1F, step);
         break;
     case 4:
-        *(u8 *)(e + 0x17) = func_09A61030_edit_task(arg0, *(u8 *)(e + 0x17), 0, 0x1A, step);
+        e->unk17 = func_09A61030_edit_task(arg0, e->unk17, 0, 0x1A, step);
         break;
     case 6:
-        *(u8 *)(e + 0x14) = func_09A61030_edit_task(arg0, *(u8 *)(e + 0x14), 0, 0x10, step);
+        e->unk14 = func_09A61030_edit_task(arg0, e->unk14, 0, 0x10, step);
         if (step != 0) {
             *(u8 *)(arg0 + 0x27) = 0;
         }
@@ -74,7 +74,7 @@ void func_09A61380_edit_task(char *arg0) {
         if ((D_08A62C6C & 0x4000) && *(u8 *)(arg0 + 0x26) == 0) {
             *(u8 *)(arg0 + 0x26) = 15;
             func_08883988(D_08A62D8C, 3, *(u8 *)(arg0 + 0x27),
-                          *(u8 *)(e + 0x14) + *(u8 *)(e + 0x13) * 17, 0, 0, 0, 0, 0);
+                          e->unk14 + e->unk13 * 17, 0, 0, 0, 0, 0);
             *(u8 *)(arg0 + 0x27) += 1;
             if (*(u8 *)(arg0 + 0x27) >= 4) {
                 *(u8 *)(arg0 + 0x27) = 0;

@@ -11,13 +11,13 @@ extern int memcmp(void *, void *, int);
 
 void func_088571F8(Unk089CC438 *arg0, s8 *arg1) {
     u8 temp_a3;
-    char *temp_s0;
+    Unk089CC438_696F4 *temp_s0;
 
-    if ((arg0->unk6992C == 2) && (*arg1 != 0)) {
-        temp_s0 = (char *)arg0 + 0x696F4;
-        temp_a3 = *(u8 *)(temp_s0 + 0x23B);
+    if ((arg0->unk4A0.unk69254.unk238 == 2) && (*arg1 != 0)) {
+        temp_s0 = &arg0->unk4A0.unk69254;
+        temp_a3 = temp_s0->unk23B;
         if (((s8) temp_a3 != -1) && (memcmp((char *)arg0 + ((temp_a3 & 0xFF) * 0x70) + 0x6975C, arg1 + 0x60, 0x10) == 0)) {
-            *(u8 *)(temp_s0 + 0x23B) = 0xFFU;
+            temp_s0->unk23B = 0xFFU;
         }
     }
 }

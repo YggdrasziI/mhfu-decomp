@@ -72,7 +72,7 @@ extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A7B790(s32, u16);
 extern int strcpy(char *, char *);
 
-#define REC(i) (Rec *)&D_089CC438->unk69BEC[i]
+#define REC(i) (Rec *)&D_089CC438->unk4A0.unk6974C[i]
 
 /* Index re-extended with seb: the original sign-extends the already signed
  * index of the second record copy once more (hypothesis: an s32 parameter
@@ -109,7 +109,7 @@ s32 func_09C20940_game_sub(char *p)
         if (pad & 0x4000) {
             if (*(u8 *)(p + 0x160) == 0) {
                 if (*(u8 *)(p + 0x154) != 3) {
-                    x = D_089CC438->unk69BEC[*(u8 *)(p + 0x154)].unk0;
+                    x = D_089CC438->unk4A0.unk6974C[*(u8 *)(p + 0x154)].unk0;
                     if (x != 0) {
                         if (!(x & 2)) {
                             func_08883988(D_08A62D8C, 3, 0x3E, 0, 0, 0, 0, 0, 0);
@@ -132,9 +132,9 @@ s32 func_09C20940_game_sub(char *p)
                 } else {
                     if (func_08857C38((char *)D_089CC438) != 0) {
                         func_09A7BA50(D_09B22D70, 0);
-                        D_089CC438->unk69BEC[0].unk0 &= ~2;
-                        D_089CC438->unk69BEC[1].unk0 &= ~2;
-                        D_089CC438->unk69BEC[2].unk0 &= ~2;
+                        D_089CC438->unk4A0.unk6974C[0].unk0 &= ~2;
+                        D_089CC438->unk4A0.unk6974C[1].unk0 &= ~2;
+                        D_089CC438->unk4A0.unk6974C[2].unk0 &= ~2;
                     } else {
                         func_09A7BA50(D_09B22D70, 7);
                     }
@@ -198,8 +198,8 @@ s32 func_09C20940_game_sub(char *p)
         *(s8 *)(p + 0x157) |= 0x10;
         if (pad & 0x4000) {
             if (*(u8 *)(p + 0x166) == 0) {
-                D_089CC438->unk69BEC[*(s8 *)(p + 0x16E)].unk0 &= ~2;
-                D_089CC438->unk69BEC[*(s8 *)(p + 0x16F)].unk0 &= ~2;
+                D_089CC438->unk4A0.unk6974C[*(s8 *)(p + 0x16E)].unk0 &= ~2;
+                D_089CC438->unk4A0.unk6974C[*(s8 *)(p + 0x16F)].unk0 &= ~2;
                 *(u8 *)(p + 0x152) = 3;
             } else {
                 *(u8 *)(p + 0x152) = 0;
@@ -241,9 +241,9 @@ s32 func_09C20940_game_sub(char *p)
         *(s8 *)(p + 0x16E) = -1;
         *(s8 *)(p + 0x16F) = -1;
         *(u8 *)(p + 0x156) = 0xE;
-        D_089CC438->unk6A19D[0] = *(u8 *)(p + 0x1E4);
-        D_089CC438->unk6A19D[1] = *(u8 *)(p + 0x1E5);
-        D_089CC438->unk6A19D[2] = *(u8 *)(p + 0x1E6);
+        D_089CC438->unk4A0.unk69CFD[0] = *(u8 *)(p + 0x1E4);
+        D_089CC438->unk4A0.unk69CFD[1] = *(u8 *)(p + 0x1E5);
+        D_089CC438->unk4A0.unk69CFD[2] = *(u8 *)(p + 0x1E6);
         func_09A7BA50(D_09B22D70, 0);
         break;
     }

@@ -21,16 +21,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    u16 id;
-    s16 count;
-} Slot;
-
-typedef struct {
-    char pad[0x3F28];
-    Slot slots[24];
-} Inv;
-
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[][24];
 
@@ -42,12 +32,12 @@ u16 func_0885ACA8(char *arg0, u16 arg1, s16 arg2) {
     s16 j;
     s32 r;
     u8 *ent;
-    Inv *inv;
+    Unk089CC438_4A0 *inv;
     s16 i;
     u8 max;
     s16 m;
 
-    inv = (Inv *)((char *)D_089CC438 + 0x4A0);
+    inv = &D_089CC438->unk4A0;
     ent = D_0899D19B[arg1];
     if (*ent == 0xFF) {
         arg2 = 0xFF;
@@ -55,13 +45,13 @@ u16 func_0885ACA8(char *arg0, u16 arg1, s16 arg2) {
     if ((s16)func_0885AED0(arg0, arg1) == 0) {
         r = 5;
         for (i = 0; i < 24; i++) {
-            if (inv->slots[i].id == 0 && arg2 > 0) {
+            if (inv->unk3F28[i].unk0 == 0 && arg2 > 0) {
                 m = *ent;
-                inv->slots[i].id = arg1;
+                inv->unk3F28[i].unk0 = arg1;
                 if (m < arg2) {
                     arg2 = m;
                 }
-                inv->slots[i].count = arg2;
+                inv->unk3F28[i].unk2 = arg2;
                 func_0885ACA0(arg0, arg1);
                 r = 0;
                 goto end;
@@ -69,11 +59,11 @@ u16 func_0885ACA8(char *arg0, u16 arg1, s16 arg2) {
         }
     } else {
         for (j = 0; j < 24; j++) {
-            if (inv->slots[j].id == arg1) {
+            if (inv->unk3F28[j].unk0 == arg1) {
                 max = *ent;
                 m = max;
-                if (arg2 > 0 && inv->slots[j].count >= m) {
-                    inv->slots[j].count = m;
+                if (arg2 > 0 && inv->unk3F28[j].unk2 >= m) {
+                    inv->unk3F28[j].unk2 = m;
                     func_0885ACA0(arg0, arg1);
                     r = 3;
                     goto end;
@@ -82,16 +72,16 @@ u16 func_0885ACA8(char *arg0, u16 arg1, s16 arg2) {
                     r = 1;
                     goto end;
                 }
-                inv->slots[j].count += arg2;
-                if (inv->slots[j].count <= 0) {
+                inv->unk3F28[j].unk2 += arg2;
+                if (inv->unk3F28[j].unk2 <= 0) {
                     func_0885AFF8(arg0, j);
-                    inv->slots[j].id = 0;
-                    inv->slots[j].count = 0;
+                    inv->unk3F28[j].unk0 = 0;
+                    inv->unk3F28[j].unk2 = 0;
                     r = 4;
                     goto end;
                 }
-                if (inv->slots[j].count > m) {
-                    inv->slots[j].count = m;
+                if (inv->unk3F28[j].unk2 > m) {
+                    inv->unk3F28[j].unk2 = m;
                     r = 2;
                 } else {
                     r = 1;

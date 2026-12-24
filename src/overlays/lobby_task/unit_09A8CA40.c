@@ -127,7 +127,7 @@ void func_09A8CA40_lobby_task(char *self) {
     tx = D_09B04A08_lobby_task;
     ty = D_09B04A0A_lobby_task;
     func_08891474(D_08A631A8, (s16)tx, (s16)ty, D_09B04A20_lobby_task,
-                  D_089CC438->unk696F0);
+                  D_089CC438->unk4A0.unk69250);
     func_09A8D878_lobby_task(self, ent);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     if ((u8)func_0884FE80(D_089CC438, ent->id) == 1) {

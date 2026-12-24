@@ -96,7 +96,7 @@ void func_09A62B88_lobby_task(char *arg0) {
         for (i = 0; i < *(u8 *)(arg0 + 0xA); i++) {
             u8 *p = (u8 *)(arg0 + i + 0x40);
 
-            func_08890E38(D_08A631A8, *p == D_089CC438->unk6A5EB ? 5 : 0);
+            func_08890E38(D_08A631A8, *p == D_089CC438->unk4A0.unk6A14B ? 5 : 0);
             func_08891474(D_08A631A8, (s16)box.hC, y,
                           func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01BE0_lobby_task[*p]));
             y += box.h10;

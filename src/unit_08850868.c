@@ -9,20 +9,8 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    char unk2[0xA];
-} E;
-
-typedef struct {
-    char unk0[0xA8];
-    E unkA8[0x54A];
-    u16 unk4020[6];
-} T;
-
 s32 func_08850868(Unk089CC438 *arg0, u16 arg1) {
-    T *p = (T *) ((char *)arg0 + 0x4A0);
+    Unk089CC438_4A0 *p = &arg0->unk4A0;
 
     if (p->unkA8[arg1].unk0 == 0) {
         return 0;

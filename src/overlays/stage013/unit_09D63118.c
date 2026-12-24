@@ -60,7 +60,7 @@ void func_09D63118_stage013(s32 arg0) {
     clear((char *)used, sizeof(used));
     i = 0;
     if (n > 0) do {
-        if ((s32)(D_089CC438->unk696F4 != 2) == 0) {
+        if ((s32)(D_089CC438->unk4A0.unk69254.unk0 != 2) == 0) {
             k = func_088900C4(D_08A631A0, 1) % 2;
         } else {
             k = func_088900C4(D_08A631A0, 1) % 5;

@@ -14,8 +14,8 @@ void func_09ABE4E0_lobby_task(char *o, s32 slot) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        if (D_089CC438->unk69BEC[i].unk0 != 0 && i != slot &&
-            D_089CC438->unk6A19D[i] == D_089CC438->unk6A19D[slot]) {
+        if (D_089CC438->unk4A0.unk6974C[i].unk0 != 0 && i != slot &&
+            D_089CC438->unk4A0.unk69CFD[i] == D_089CC438->unk4A0.unk69CFD[slot]) {
             *(u8 *)(o + 0x485) |= 2;
             break;
         }

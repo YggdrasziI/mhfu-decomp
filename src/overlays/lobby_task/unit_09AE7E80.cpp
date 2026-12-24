@@ -29,7 +29,7 @@ extern "C" u8 func_09AE7F08_lobby_task(char *, Stack *);
 
 /* 1 when the pouch has room for two more of the item. */
 extern "C" bool func_09AE7E80_lobby_task(char *self) {
-    char *g = (char *)D_089CC438 + 0x4A0;
+    char *g = (char *)&D_089CC438->unk4A0;
     char *e;
 
     if (func_09AE7F08_lobby_task(self, 0) == 0) {

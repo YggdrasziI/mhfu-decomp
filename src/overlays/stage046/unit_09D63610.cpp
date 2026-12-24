@@ -27,16 +27,6 @@ typedef struct Rec {
     f32 f18;
 } Rec;
 
-typedef struct State {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u8 b4;
-    u8 b5;
-    u8 b6;
-} State;
-
 struct Obj {
     virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44(); virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54(); virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64(); virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74(); virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84(); virtual void vfunc_88(); virtual void vfunc_8C();
     virtual void vfunc_90(char *, char *, s32);
@@ -106,40 +96,40 @@ static inline void mtx_mul3(Mtx *dst, Mtx *a, Mtx *b) {
 }
 
 void func_09D63610_stage046(Obj *o, char *a1, Rec *r) {
-    State *s = (State *)((char *)D_089CC438 + 0x6A238);
+    Unk089CC438_6A238 *s = &D_089CC438->unk4A0.unk69D98;
     u8 v;
     Mtx m;
     Mtx rm;
 
     switch (r->b0) {
     case 3:
-        if (r->flag[s->b3] == 1) {
+        if (r->flag[s->unk3] == 1) {
             o->vfunc_90(a1, D_09D64350_stage046 + r->b1 * 32, r->b2);
         }
         return;
     case 0:
-        v = s->b0;
+        v = s->unk0;
         break;
     case 1:
-        v = s->b1;
+        v = s->unk1;
         break;
     case 2:
-        v = s->b2;
+        v = s->unk2;
         break;
     case 4:
-        v = s->b4;
+        v = s->unk4;
         break;
     case 5:
-        v = s->b5;
+        v = s->unk5;
         break;
     case 6:
-        v = (s->b6 & 1) != 0;
+        v = (s->unk6 & 1) != 0;
         break;
     case 7:
-        v = (s->b6 & 2) != 0;
+        v = (s->unk6 & 2) != 0;
         break;
     case 8:
-        v = (s->b6 & 4) != 0;
+        v = (s->unk6 & 4) != 0;
         break;
     case 9:
         { u32 t = (((1 << func_09C2AB58(D_09CFBBF0)) & 2) != 0) ^ 1; v = t < 1; }

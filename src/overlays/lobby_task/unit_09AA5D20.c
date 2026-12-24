@@ -70,34 +70,34 @@ extern u8 func_09AA6678_lobby_task(Shop *, u8, u16);
 extern void func_09AA66D0_lobby_task(Shop *);
 
 s32 func_09AA5D20_lobby_task(Shop *o, u8 kind, u16 id) {
-    Work *w = (Work *)((char *)D_089CC438 + 0x4A0);
+    Unk089CC438_4A0 *w = &D_089CC438->unk4A0;
     s32 i;
 
     if (o->type == 1) {
         i = o->slot;
         if (kind < 5) {
-            w->box[i].used = 1;
-            w->box[i].kind = kind;
-            w->box[i].id = id;
-            w->box[i].level++;
+            w->unkA8[i].unk0 = 1;
+            w->unkA8[i].unk1 = kind;
+            w->unkA8[i].unk2 = id;
+            w->unkA8[i].unk4++;
             if ((u8)func_08850C9C(D_089CC438, i) == 1) {
                 func_09AA66D0_lobby_task(o);
             }
         } else if ((u8)func_09AA6678_lobby_task(o, kind, id) == 0) {
-            w->box[i].used = 1;
-            w->box[i].kind = kind;
-            w->box[i].id = id;
-            w->box[i].level = 0;
-            w->box[i].gems.a = 0;
-            w->box[i].gems.b = 0;
-            w->box[i].gems.c = 0;
+            w->unkA8[i].unk0 = 1;
+            w->unkA8[i].unk1 = kind;
+            w->unkA8[i].unk2 = id;
+            w->unkA8[i].unk4 = 0;
+            w->unkA8[i].unk6.unk0[0] = 0;
+            w->unkA8[i].unk6.unk0[1] = 0;
+            w->unkA8[i].unk6.unk0[2] = 0;
             if ((u8)func_08850C9C(D_089CC438, i) == 1) {
                 func_09AA66D0_lobby_task(o);
             }
         } else {
-            w->box[i].used = 1;
-            w->box[i].kind = kind;
-            w->box[i].id = id;
+            w->unkA8[i].unk0 = 1;
+            w->unkA8[i].unk1 = kind;
+            w->unkA8[i].unk2 = id;
             switch (o->list[o->idx].op) {
             case 0:
                 func_0885E348(D_08A62C54, i);

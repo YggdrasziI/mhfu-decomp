@@ -28,7 +28,7 @@ s32 func_08851CC8(Unk089CC438 *arg0, s32 arg1) {
     s32 temp_v1;
     char *temp_s0;
 
-    temp_s0 = (char *) ((s32)arg0 + 0x4A0);
+    temp_s0 = (char *)&arg0->unk4A0;
     temp_v1 = func_08856D14(arg0, arg1 & 0xFF) & 0xFF;
     if (temp_v1 < 5) {
         return func_08851D3C(arg0, arg1, (s32) *(u8 *)(temp_s0 + 0x13), (s32) *(u16 *)((E12 *)(temp_s0 + 0x2E))[temp_v1].b);

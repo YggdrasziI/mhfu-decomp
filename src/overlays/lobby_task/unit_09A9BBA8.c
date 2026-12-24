@@ -31,9 +31,9 @@ void func_09A9BBA8_lobby_task(Talk *p) {
         func_09A95FB8_lobby_task(p, 0x31);
     } else if (func_09A9F7E8_lobby_task(p) == 1) {
         func_09A95FB8_lobby_task(p, 0x34);
-    } else if (D_089CC438->unk6AC3B != 0) {
+    } else if (D_089CC438->unk4A0.unk6A79B != 0) {
         func_09A95FB8_lobby_task(p, 0x32);
-    } else if (D_089CC438->unk6AC3C != 0) {
+    } else if (D_089CC438->unk4A0.unk6A79C != 0) {
         func_09A95FB8_lobby_task(p, 0x33);
     } else if (func_09C19580(D_09CFB798, 0x1E) == 1 && func_0884FB38(D_089CC438, 0x170) == 0) {
         func_09A95FB8_lobby_task(p, 0x35);

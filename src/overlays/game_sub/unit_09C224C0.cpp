@@ -178,7 +178,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
             break;
         }
         *(Ent *)(p + 0x1FC) = **(Ent **)(p + 0x1F4);
-        memcpy(p + 0x26C, (char *)D_089CC438 + 0x4A0, 0x12);
+        memcpy(p + 0x26C, (char *)&D_089CC438->unk4A0, 0x12);
         func_09AEEB50(D_09B23B10, p + 0x1FC, 0x84);
         func_09AEEB60(D_09B23B10, p + 0x280, 0x84);
         func_09AEEB70(D_09B23B10, p + 0x304, 1);
@@ -236,7 +236,7 @@ extern "C" s32 func_09C224C0_game_sub(char *p)
                     if (*(s8 *)((char *)D_089CC438 + off + 0x69BEC) == 0) {
                         idx = (u8)i;
                         if (idx < 13) {
-                            func_09C23428_game_sub((Ent *)&D_089CC438->unk69BEC[idx], (Ent *)(p + 0x280));
+                            func_09C23428_game_sub((Ent *)&D_089CC438->unk4A0.unk6974C[idx], (Ent *)(p + 0x280));
                             if (idx < 3) {
                                 *(s8 *)((char *)(idx * 0x70) + (s32)(char *)D_089CC438 + 0x69BEC) = 8;
                             } else {

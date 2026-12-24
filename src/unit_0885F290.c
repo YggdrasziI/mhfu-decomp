@@ -18,7 +18,7 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 
 void func_0885F290(s32 arg0, u8 arg1, u16 arg2, u8 arg3) {
-    u8 *p = (u8 *)((char *)D_089CC438 + 0x4A0);
+    u8 *p = (u8 *)&D_089CC438->unk4A0;
     u16 n;
 
     switch (arg1) {

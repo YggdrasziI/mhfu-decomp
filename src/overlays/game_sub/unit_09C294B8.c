@@ -13,7 +13,7 @@ extern Unk089CC438 *D_089CC438;
 
 s32 func_09C294B8_game_sub(void)
 {
-    u8 v = D_089CC438->unk6A23A;
+    u8 v = D_089CC438->unk4A0.unk69D98.unk2;
 
     if (v == 0) {
         return 0;

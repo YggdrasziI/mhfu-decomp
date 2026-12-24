@@ -43,7 +43,7 @@ s32 func_08901664(s32 arg0, s8 arg1, s8 arg2)
     n = func_08850E58(D_089CC438) * 100;
     key = D_089B9140[arg1];
     count = 0;
-    p = (u8 *)D_089CC438->unk548;
+    p = (u8 *)D_089CC438->unk4A0.unkA8;
     for (i = 0; i < n; i++) {
         list = D_089B9100[arg1];
         found = 0;

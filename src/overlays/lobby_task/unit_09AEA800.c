@@ -7,19 +7,6 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-typedef struct {
-    u16 weapon;
-    u16 slot[5];
-    char pad_0C[0x14];
-} Set;
-
-typedef struct {
-    char pad_0000[0x4020];
-    u16 slot[6];
-    char pad_402C[0x4334 - 0x402C];
-    Set sets[20];
-} Box;
-
 extern Unk089CC438 *D_089CC438;
 
 #define SWAP(x) \
@@ -38,22 +25,22 @@ extern Unk089CC438 *D_089CC438;
 
 /* Exchange two box slots in the worn equipment and in the 20 saved sets. */
 void func_09AEA800_lobby_task(char *self, u16 a, u16 b) {
-    Box *box = (Box *)((char *)D_089CC438 + 0x4A0);
-    Set *set;
+    Unk089CC438_4A0 *box = &D_089CC438->unk4A0;
+    Unk089CC438_47D4 *set;
     u32 i;
     u32 j;
 
-    SWAP(box->slot[1]);
-    SWAP(box->slot[2]);
-    SWAP(box->slot[3]);
-    SWAP(box->slot[4]);
-    SWAP(box->slot[5]);
-    SWAP(box->slot[0]);
+    SWAP(box->unk4020[1]);
+    SWAP(box->unk4020[2]);
+    SWAP(box->unk4020[3]);
+    SWAP(box->unk4020[4]);
+    SWAP(box->unk4020[5]);
+    SWAP(box->unk4020[0]);
     for (i = 0; i < 20; i++) {
-        set = &box->sets[i];
-        SWAP_SET(set->weapon);
+        set = &box->unk4334[i];
+        SWAP_SET(set->unk0);
         for (j = 0; j < 5; j++) {
-            SWAP_SET(set->slot[j]);
+            SWAP_SET(set->unk2[j]);
         }
     }
 }

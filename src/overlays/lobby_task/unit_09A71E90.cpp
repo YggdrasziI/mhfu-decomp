@@ -78,7 +78,7 @@ extern "C" void func_09A71E90_lobby_task(char *arg0) {
         func_09C1C088(D_09CFB898, 0x97);
         func_09AB20D8_lobby_task(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 2);
         func_08813DAC(D_089CBBE4);
-        if (D_089CC438->unk696FC[4].unk0 == 3) {
+        if (D_089CC438->unk4A0.unk69254.unk8[4].unk0 == 3) {
             func_08813560(D_089CBBE4, 0x53, 0, 0);
         } else {
             func_08813560(D_089CBBE4, 0x52, 0, 0);

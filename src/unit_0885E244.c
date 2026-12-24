@@ -12,5 +12,5 @@ typedef struct { char b[12]; } E12;
 extern Unk089CC438 *D_089CC438;
 
 u8 func_0885E244(s32 arg0, s16 arg1) {
-    return *(u8 *)((E12 *)((char *)D_089CC438 + 0x549))[arg1].b == 6;
+    return *(u8 *)&((Unk089CC438_4C0 *)D_089CC438->unk4A0.unkA8)[arg1].unk1 == 6;
 }

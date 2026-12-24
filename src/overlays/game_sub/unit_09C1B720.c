@@ -31,7 +31,7 @@ s32 func_09C1B720_game_sub(Obj *a0, s32 a1)
     if (a1 >= 3) {
         return 0;
     }
-    switch (D_089CC438->unk696F4) {
+    switch (D_089CC438->unk4A0.unk69254.unk0) {
     case 6:
     case 7:
         return 0;

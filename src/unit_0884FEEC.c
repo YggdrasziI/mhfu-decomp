@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 void func_0884FEEC(Unk089CC438 *arg0, u8 arg1, u16 arg2) {
-    u16 *p = &((u16 *)((char *)arg0 + 0x46E8))[arg1];
+    u16 *p = &((u16 *)arg0->unk4A0.unk4248)[arg1];
 
     *p += arg2;
     if (*p > 9999) {

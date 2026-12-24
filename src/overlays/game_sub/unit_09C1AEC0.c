@@ -111,7 +111,7 @@ void func_09C1AEC0_game_sub(Obj *a0)
     s32 m;
     s32 off;
 
-    if (D_089CC438->unk696F4 == 1) {
+    if (D_089CC438->unk4A0.unk69254.unk0 == 1) {
         mask = 0;
         i = 0;
         off = 0;
@@ -193,8 +193,8 @@ void func_09C1AEC0_game_sub(Obj *a0)
             u32 t;
             for (t = 0; t < 3; t++) {
                 g = D_089CC438;
-                if (g->unk69BEC[t].unk0 != 0) {
-                    a0->ent[t + 5].unk8 = g->unk6A19D[t];
+                if (g->unk4A0.unk6974C[t].unk0 != 0) {
+                    a0->ent[t + 5].unk8 = g->unk4A0.unk69CFD[t];
                     a0->ent[t + 5].unk4 = n;
                     n++;
                 }

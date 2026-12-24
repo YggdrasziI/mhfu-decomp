@@ -22,7 +22,7 @@ extern s32 func_0885C498(char *, u16);
 extern u8 func_09A80000_lobby_task(char *, u16, s16);
 
 u8 func_09A7F960_lobby_task(char *self, u16 id, s8 n) {
-    char *g = (char *)D_089CC438 + 0x4A0;
+    char *g = (char *)&D_089CC438->unk4A0;
     s16 room = func_0885AF28(D_08A62C50, id);
     s16 num;
     s32 i;

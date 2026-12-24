@@ -130,7 +130,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
     Save *save;
 
     func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    save = (Save *)((char *)D_089CC438 + 0x4A0);
+    save = (Save *)&D_089CC438->unk4A0;
     raw = (flags & 0x10) != 0;
     alpha = (flags & 0x20) == 0 ? 0xFF : 0x60;
     if (!(flags & 0x100)) {
@@ -397,6 +397,6 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
         func_0882DCA0(D_089CBBEC, box->x + box->w - 0x50, box->y - 0x18, 0x50, 0x18, alpha);
         func_08890E38(D_08A631A8, 0);
         func_08890DE8(D_08A631A8, 14, 14);
-        func_08891474(D_08A631A8, box->x + box->w - 0x44, box->y - 0x12, D_09B0B390_lobby_task, D_089CC438->unk696F0);
+        func_08891474(D_08A631A8, box->x + box->w - 0x44, box->y - 0x12, D_09B0B390_lobby_task, D_089CC438->unk4A0.unk69250);
     }
 }

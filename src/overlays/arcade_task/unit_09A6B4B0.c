@@ -45,15 +45,15 @@ void func_09A6B4B0_arcade_task(char *arg0) {
         }
         func_088B97A0(D_089CC434);
         memcpy((char *)D_089CC438 + 0x69942, arg0 + 0xB4, 5);
-        D_089CC438->unk69938 = *(s16 *)(arg0 + 0xBA);
-        D_089CC438->unk6993A = *(s8 *)(arg0 + 0xBC);
-        D_089CC438->unk6993B = *(s8 *)(arg0 + 0xBD);
-        D_089CC438->unk6993C = *(s8 *)(arg0 + 0xBE);
-        D_089CC438->unk6993D = *(s8 *)(arg0 + 0xBF);
-        D_089CC438->unk6993E = *(s8 *)(arg0 + 0xC0);
-        D_089CC438->unk6993F = *(s8 *)(arg0 + 0xC1);
-        D_089CC438->unk69940 = *(s8 *)(arg0 + 0xC2);
-        D_089CC438->unk69941 = *(s8 *)(arg0 + 0xC3);
+        D_089CC438->unk4A0.unk69254.unk244 = *(s16 *)(arg0 + 0xBA);
+        D_089CC438->unk4A0.unk69254.unk246 = *(s8 *)(arg0 + 0xBC);
+        D_089CC438->unk4A0.unk69254.unk247 = *(s8 *)(arg0 + 0xBD);
+        D_089CC438->unk4A0.unk69254.unk248 = *(s8 *)(arg0 + 0xBE);
+        D_089CC438->unk4A0.unk69254.unk249 = *(s8 *)(arg0 + 0xBF);
+        D_089CC438->unk4A0.unk69254.unk24A = *(s8 *)(arg0 + 0xC0);
+        D_089CC438->unk4A0.unk69254.unk24B = *(s8 *)(arg0 + 0xC1);
+        D_089CC438->unk4A0.unk69254.unk24C = *(s8 *)(arg0 + 0xC2);
+        D_089CC438->unk4A0.unk69254.unk24D = *(s8 *)(arg0 + 0xC3);
         *(s8 *)(arg0 + 0x11) = 1;
         *(s32 *)(arg0 + 0x18) = 0xA;
     }

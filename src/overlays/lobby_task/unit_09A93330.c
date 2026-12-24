@@ -16,5 +16,5 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 
 s32 func_09A93330_lobby_task(char *arg0) {
-    return D_089CC438->unk696F0 >= 300;
+    return D_089CC438->unk4A0.unk69250 >= 300;
 }

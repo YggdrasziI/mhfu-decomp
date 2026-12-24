@@ -428,7 +428,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                     func_0886171C(mdl, 0, tex, (u8)part0);
                     break;
                 default:
-                    n = D_089CC438->unk6A382;
+                    n = D_089CC438->unk4A0.unk69EC0.unk22;
                     if (n > 0 && n < 4) {
                         mtx_identity(&m);
                         func_08862354(&m, mdl + 0x10);

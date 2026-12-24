@@ -21,7 +21,7 @@ extern s32 func_09AA65F8_lobby_task(char *, u8, u16);
 
 u8 func_09AA4728_lobby_task(char *o) {
     s32 i = *(s32 *)(o + 0x40);
-    Unk089CC438_4C0 *eq = &D_089CC438->unk548[i];
+    Unk089CC438_4C0 *eq = &D_089CC438->unk4A0.unkA8[i];
     u16 id;
     u8 kind;
     s32 ret;

@@ -22,6 +22,6 @@ s32 func_0885B7D0(s32 arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     id = *(u8 *)(e + 6);
-    b = D_089CC438->unk446C[id >> 3];
+    b = D_089CC438->unk4A0.unk3FCC[id >> 3];
     return (b & (1 << (id & 7))) != 0;
 }

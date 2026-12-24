@@ -74,7 +74,7 @@ static inline void set_state(char *p) {
 
 extern "C" void func_09A65D08_edit_task(char *arg0) {
     char *pad = D_089CBBEC;
-    char *e;
+    Unk089CC438_4A0 *e;
     s32 i;
 
     *(u8 *)(pad + 0x534) = 9;
@@ -127,12 +127,12 @@ extern "C" void func_09A65D08_edit_task(char *arg0) {
     func_08815964(D_089CBBE4);
     func_0884C22C(D_089CBFFC);
     func_088607F8(D_08A62C58);
-    e = (char *)D_089CC438 + 0x4A0;
+    e = &D_089CC438->unk4A0;
     for (i = 0; i < 2; i++, arg0 += 4) {
-        func_09A66B08_edit_task(*(char **)(arg0 + 0x60), *(u8 *)(e + 0x16), *(u8 *)(e + 0x17),
-                                *(s32 *)(e + 0x1C), *(u8 *)(e + 0x15));
+        func_09A66B08_edit_task(*(char **)(arg0 + 0x60), e->unk16, e->unk17,
+                                e->unk1C, e->unk15);
         (*(Model **)(arg0 + 0x60))->v14();
-        if (D_089CC438->unk4B3 == i) {
+        if (D_089CC438->unk4A0.unk13 == i) {
             *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0xFF;
         } else {
             *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0;

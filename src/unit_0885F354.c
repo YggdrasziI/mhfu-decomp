@@ -19,21 +19,21 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 
 s32 func_0885F354(s32 arg0, u8 kind, u16 idx, u8 mask) {
-    char *base = (char *)D_089CC438 + 0x4A0;
+    Unk089CC438_4A0 *base = &D_089CC438->unk4A0;
     u8 *tbl;
     u16 n;
 
     switch (kind) {
     case 0:
-        tbl = (u8 *)(base + 0x6A598);
+        tbl = (u8 *)((char *)base + 0x6A598);
         n = 0x33E;
         break;
     case 1:
-        tbl = (u8 *)(base + 0x6A14C);
+        tbl = (u8 *)((char *)base + 0x6A14C);
         n = 0x898;
         break;
     case 2:
-        tbl = (u8 *)(base + 0x6A737);
+        tbl = (u8 *)((char *)base + 0x6A737);
         n = 0xC8;
         break;
     default:

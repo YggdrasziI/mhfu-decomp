@@ -114,7 +114,7 @@ u8 func_09ADC478_lobby_task(char *arg0, s32 arg1, u16 arg2) {
             switch (arg1) {
             case 5:
                 if (*(u8 *)(D_09CFBBF0 + 5) == 0) {
-                    if (D_089CC438->unk6A23E & 8) {
+                    if (D_089CC438->unk4A0.unk69D98.unk6 & 8) {
                         return eq(func_0884FB38(D_089CC438, 0x3F), 0);
                     }
                     return 0;

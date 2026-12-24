@@ -15,23 +15,23 @@ extern Unk089CC438 *D_089CC438;
 
 /* Takes off one worn piece. */
 s32 func_09AE9B50_lobby_task(char *self, s32 slot) {
-    char *g = (char *)D_089CC438 + 0x4A0;
+    Unk089CC438_4A0 *g = &D_089CC438->unk4A0;
 
     switch (slot) {
     case 0:
-        *(u16 *)(g + 0x4022) = 0xFFFF;
+        g->unk4020[1] = 0xFFFF;
         break;
     case 1:
-        *(u16 *)(g + 0x4024) = 0xFFFF;
+        g->unk4020[2] = 0xFFFF;
         break;
     case 2:
-        *(u16 *)(g + 0x4026) = 0xFFFF;
+        g->unk4020[3] = 0xFFFF;
         break;
     case 3:
-        *(u16 *)(g + 0x4028) = 0xFFFF;
+        g->unk4020[4] = 0xFFFF;
         break;
     case 4:
-        *(u16 *)(g + 0x402A) = 0xFFFF;
+        g->unk4020[5] = 0xFFFF;
         break;
     case 5:
     case 6:

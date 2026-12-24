@@ -51,7 +51,7 @@ void func_09C26390_game_sub(char *arg0)
                 *(f32 *)(e + 0x1C) = t->b3 + 10;
                 *(u8 *)(e + 0x28) = t->b4 + 100;
                 *(u8 *)(e + 0x29) = t->b5 + 11;
-                D_089CC438->unk6A1A0 |= (u16)(1 << i);
+                D_089CC438->unk4A0.unk69D00 |= (u16)(1 << i);
             }
         }
     }

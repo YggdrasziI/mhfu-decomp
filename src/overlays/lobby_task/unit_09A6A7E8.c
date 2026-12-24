@@ -43,15 +43,6 @@ typedef struct {
 } Obj;
 
 /* Block at D_089CC438 + 0x696F4. */
-typedef struct {
-    char pad0[0x238];
-    u8 b238;
-    u8 b239;
-    u8 b23A;
-    u8 b23B;
-    u8 b23C;
-    u8 b23D[4];
-} Sub;
 
 typedef struct {
     u16 id;
@@ -75,24 +66,24 @@ extern void func_09C1E368(char *, u8);
 void func_09A6A7E8_lobby_task(Obj *o)
 {
     s32 j;
-    Sub *s;
+    Unk089CC438_696F4 *s;
     Item *it;
     u16 *t;
     s32 i;
     s32 n;
     s32 v;
 
-    s = (Sub *)((char *)D_089CC438 + 0x696F4);
-    n = s->b23B;
+    s = &D_089CC438->unk4A0.unk69254;
+    n = s->unk23B;
     if (n >= 0) {
         for (i = 0; i < 5; i++) {
-            if (D_089CC438->unk696FC[(s8)i].unk0 != 0) {
+            if (D_089CC438->unk4A0.unk69254.unk8[(s8)i].unk0 != 0) {
                 if (n == i) {
-                    v = s->b23A;
+                    v = s->unk23A;
                     if ((u8)func_09C1C6D0(D_09CFB898, i, (s16)v) == 1) {
                         func_09C1E368(D_09CFB898, i);
                     }
-                    s->b23B = 0xFF;
+                    s->unk23B = 0xFF;
                     break;
                 }
             }
@@ -103,12 +94,12 @@ void func_09A6A7E8_lobby_task(Obj *o)
         it[i].id = 0;
         it[i].n = 0;
     }
-    t = D_09CD0070[D_09CD0040[s->b239].b0];
+    t = D_09CD0070[D_09CD0040[s->unk239].b0];
     it = (Item *)D_089CC438->unk390;
     for (j = 0; j < 4; j++, t++) {
-        if (s->b23D[j] != 0) {
+        if (s->unk23D[j] != 0) {
             it->id = *t;
-            it->n = s->b23D[j];
+            it->n = s->unk23D[j];
             it++;
         }
     }

@@ -28,7 +28,7 @@ typedef struct {
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 u16 func_08850724(Unk089CC438 *arg0, u8 arg1, s16 arg2, s16 arg3) {
-    Pool *p = (Pool *)((char *)arg0 + 0x4A0);
+    Unk089CC438_4A0 *p = &arg0->unk4A0;
     s16 n;
     s16 i;
 
@@ -37,14 +37,14 @@ u16 func_08850724(Unk089CC438 *arg0, u8 arg1, s16 arg2, s16 arg3) {
     }
     n = func_08850EC4(arg0);
     for (i = 0; i < n; i++) {
-        if (p->ent[i].used == 0) {
-            p->ent[i].used = 1;
-            p->ent[i].type = arg1;
-            p->ent[i].a = arg2;
-            p->ent[i].b = arg3;
-            p->ent[i].c = 0;
-            p->ent[i].d = 0;
-            p->ent[i].e = 0;
+        if (p->unkA8[i].unk0 == 0) {
+            p->unkA8[i].unk0 = 1;
+            p->unkA8[i].unk1 = arg1;
+            ((Pool *)p)->ent[i].a = arg2;
+            ((Pool *)p)->ent[i].b = arg3;
+            p->unkA8[i].unk6.unk0[0] = 0;
+            p->unkA8[i].unk6.unk0[1] = 0;
+            p->unkA8[i].unk6.unk0[2] = 0;
             return i;
         }
     }

@@ -15,7 +15,7 @@ extern s32 func_08856D14(Unk089CC438 *, u8);
 extern u8 *func_0885CB68(char *, u8, s16);
 
 u8 func_08851DBC(Unk089CC438 *arg0, s32 arg1, s32 arg2) {
-    char *p = (char *)arg0 + arg1 * 0x8C + 0x30;
+    char *p = (char *)&arg0->unk30[arg1];
     u8 idx;
 
     if ((u8)func_08851C3C(arg0, arg1, arg2) == 1) {

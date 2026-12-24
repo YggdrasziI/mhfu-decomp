@@ -16,7 +16,7 @@ s32 func_09C2AB58_game_sub(char *a0)
     u16 m;
     s32 i;
 
-    m = *(u16 *)(a0 + 0xC) & ~D_089CC438->unk6A2E6;
+    m = *(u16 *)(a0 + 0xC) & ~D_089CC438->unk4A0.unk69D98.unkAE;
     if (m == 0) {
         return -1;
     }

@@ -87,7 +87,7 @@ static inline void reset_entries(void) {
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        s8 *e = (s8 *)&D_089CC438->unk696FC[i];
+        s8 *e = (s8 *)&D_089CC438->unk4A0.unk69254.unk8[i];
 
         if (*e == 1) {
             *e = 3;
@@ -101,7 +101,7 @@ extern "C" void func_09A747F0_lobby_task(char *arg0) {
         func_09C2C0F8(D_09D19760);
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);
         reset_entries();
-        D_089CC438->unk696F4 = 1;
+        D_089CC438->unk4A0.unk69254.unk0 = 1;
         func_09C1AEC0(D_09CFB898);
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         if ((u8)func_08882F64(D_08A62D8C, 0) == 0) {
@@ -139,7 +139,7 @@ extern "C" void func_09A747F0_lobby_task(char *arg0) {
     case 11:
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);
         reset_entries();
-        D_089CC438->unk696F4 = 1;
+        D_089CC438->unk4A0.unk69254.unk0 = 1;
         func_09C1AEC0(D_09CFB898);
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         func_08882E24(D_08A62D8C, 0, func_08886048(D_08A62D90), func_08886064(D_08A62D90));

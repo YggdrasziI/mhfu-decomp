@@ -24,24 +24,19 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u16 id;
-    s16 val;
-} Slot;
-
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[];
 
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 s32 func_0885C498(s32 arg0, s32 arg1) {
-    char *p;
+    Unk089CC438_4A0 *p;
     s32 max;
-    Slot *e;
+    Unk089CC438_390 *e;
     s32 n;
     s32 r;
 
-    p = (char *)D_089CC438 + 0x4A0;
+    p = &D_089CC438->unk4A0;
     if ((arg1 & 0xFFFF) == 0) {
         return -1;
     }
@@ -51,12 +46,12 @@ s32 func_0885C498(s32 arg0, s32 arg1) {
     if (max != 0xFF) {
         r = max = 99;
     }
-    for (e = (Slot *)(p + 0x2F88); n > 0; n--, e++) {
-        if (e->id == 0) {
+    for (e = (Unk089CC438_390 *)p->unk2F88; n > 0; n--, e++) {
+        if (e->unk0 == 0) {
             return max;
         }
-        if (e->id == (arg1 & 0xFFFF) && max != 0xFF) {
-            r -= max - e->val;
+        if (e->unk0 == (arg1 & 0xFFFF) && max != 0xFF) {
+            r -= max - e->unk2;
             if (r <= 0) {
                 return max;
             }

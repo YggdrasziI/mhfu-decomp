@@ -167,9 +167,9 @@ void func_08855F98(Unk089CC438 *arg0) {
         }
     }
     if (func_088900C4(D_08A631A0, 1) & 1) {
-        arg0->unk6A2E4 = 0x43;
+        arg0->unk4A0.unk69D98.unkAC = 0x43;
     } else {
-        arg0->unk6A2E4 = 0;
+        arg0->unk4A0.unk69D98.unkAC = 0;
     }
     ((char *)arg0)[0x6A23F] = ((u8)((char *)arg0)[0x6A239] + 1) * 3;
 }

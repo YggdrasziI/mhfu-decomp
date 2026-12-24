@@ -17,7 +17,7 @@ extern Unk089CC438 *D_089CC438;
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 u16 func_0885BD0C(s32 arg0, u16 arg1) {
-    char *p = (char *)D_089CC438 + 0x4A0;
+    char *p = (char *)&D_089CC438->unk4A0;
     s32 i;
 
     if (arg1 != 0xFFFF) {

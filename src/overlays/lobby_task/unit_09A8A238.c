@@ -21,42 +21,42 @@ u8 func_09A8A238_lobby_task(char *o, s8 idx) {
     case 2:
         return 1;
     case 3:
-        if (D_089CC438->unk44BC >= 1) {
+        if (D_089CC438->unk4A0.unk401C >= 1) {
             return 1;
         }
         break;
     case 4:
-        if (D_089CC438->unk44BC >= 2) {
+        if (D_089CC438->unk4A0.unk401C >= 2) {
             return 1;
         }
         break;
     case 5:
-        if (D_089CC438->unk44BC >= 3) {
+        if (D_089CC438->unk4A0.unk401C >= 3) {
             return 1;
         }
         break;
     case 6:
-        if (D_089CC438->unk44BC >= 4) {
+        if (D_089CC438->unk4A0.unk401C >= 4) {
             return 1;
         }
         break;
     case 7:
-        if (D_089CC438->unk44BC >= 5) {
+        if (D_089CC438->unk4A0.unk401C >= 5) {
             return 1;
         }
         break;
     case 8:
-        if (D_089CC438->unk44BC >= 6) {
+        if (D_089CC438->unk4A0.unk401C >= 6) {
             return 1;
         }
         break;
     case 9:
-        if (D_089CC438->unk44BC >= 7) {
+        if (D_089CC438->unk4A0.unk401C >= 7) {
             return 1;
         }
         break;
     case 10:
-        if (D_089CC438->unk44BC >= 8) {
+        if (D_089CC438->unk4A0.unk401C >= 8) {
             return 1;
         }
         break;

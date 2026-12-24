@@ -28,7 +28,7 @@ typedef struct Save {
 
 void func_09AE6BA8_lobby_task(char *self, u8 kind, u8 idx) {
     if (kind == 1) {
-        u16 id = D_089CC438->unk43C8[idx].unk0 + 0x18;
+        u16 id = D_089CC438->unk4A0.unk3F28[idx].unk0 + 0x18;
 
         func_09AE6C08_lobby_task(self, 1, id, *(s8 *)(D_089CBBEC + 0x5FF));
     } else {

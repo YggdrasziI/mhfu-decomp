@@ -21,22 +21,22 @@ extern Unk089CC438 *D_089CC438;
 void func_09C2A828_game_sub(void) {
     s32 i;
     s32 j;
-    char *src;
+    Unk089CC438_6A360 *src;
     u16 v;
 
     for (i = 0; i < 32; i++) {
         D_089CC438->unk390[i].unk0 = 0;
         *(u16 *)((char *)D_089CC438 + 0x392 + i * 4) = 0;
     }
-    src = (char *)D_089CC438 + 0x6A360;
+    src = &D_089CC438->unk4A0.unk69EC0;
     for (j = 0; j < 8; j++) {
-        v = *(u16 *)(src + 4 + j * 2);
+        v = src->unk4[j];
         if (v == 0) {
             break;
         }
         D_089CC438->unk390[j].unk0 = v;
-        D_089CC438->unk390[j].unk2 = *(s8 *)(src + 0x14 + j);
-        *(u16 *)(src + 4 + j * 2) = 0;
-        *(s8 *)(src + 0x14 + j) = 0;
+        D_089CC438->unk390[j].unk2 = src->unk14[j];
+        src->unk4[j] = 0;
+        src->unk14[j] = 0;
     }
 }

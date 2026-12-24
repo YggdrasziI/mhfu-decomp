@@ -37,24 +37,6 @@ typedef struct {
     u16 unk6E;
 } Sub30;
 
-typedef struct {
-    char unk0[0x13];
-    u8 unk13;
-    char unk14[2];
-    u8 unk16;
-    u8 unk17;
-    char unk18[0x16];
-    u16 unk2E;
-    char unk30[0xA];
-    u16 unk3A;
-    char unk3C[0xA];
-    u16 unk46;
-    char unk48[0xA];
-    u16 unk52;
-    char unk54[0xA];
-    u16 unk5E;
-} Sub4A0;
-
 extern W40 D_08963254[];
 extern W40 D_08963256[];
 extern W40 D_08967674[];
@@ -167,15 +149,15 @@ s32 func_0885187C(Unk089CC438 *arg0, s32 arg1, u32 arg) {
 }
 
 s32 func_08851A68(Unk089CC438 *arg0, u32 arg) {
-    Sub4A0 *p = (Sub4A0 *)((char *)arg0 + 0x4A0);
+    Unk089CC438_4A0 *p = &arg0->unk4A0;
     s32 ret = -1;
 
     switch (arg) {
     case 0:
         if (p->unk13 == 0) {
-            ret = D_08973834[p->unk2E].unk0;
+            ret = D_08973834[p->unk20[1].unk2].unk0;
         } else {
-            ret = D_08973836[p->unk2E].unk0;
+            ret = D_08973836[p->unk20[1].unk2].unk0;
         }
         break;
     case 1:
@@ -183,9 +165,9 @@ s32 func_08851A68(Unk089CC438 *arg0, u32 arg) {
         break;
     case 2:
         if (p->unk13 == 0) {
-            ret = D_08963254[p->unk3A].unk0;
+            ret = D_08963254[p->unk20[2].unk2].unk0;
         } else {
-            ret = D_08963256[p->unk3A].unk0;
+            ret = D_08963256[p->unk20[2].unk2].unk0;
         }
         if (ret == 0) {
             ret = p->unk17;
@@ -193,23 +175,23 @@ s32 func_08851A68(Unk089CC438 *arg0, u32 arg) {
         break;
     case 3:
         if (p->unk13 == 0) {
-            ret = D_08967674[p->unk46].unk0;
+            ret = D_08967674[p->unk20[3].unk2].unk0;
         } else {
-            ret = D_08967676[p->unk46].unk0;
+            ret = D_08967676[p->unk20[3].unk2].unk0;
         }
         break;
     case 4:
         if (p->unk13 == 0) {
-            ret = D_0896B814[p->unk52].unk0;
+            ret = D_0896B814[p->unk20[4].unk2].unk0;
         } else {
-            ret = D_0896B816[p->unk52].unk0;
+            ret = D_0896B816[p->unk20[4].unk2].unk0;
         }
         break;
     case 5:
         if (p->unk13 == 0) {
-            ret = D_0896F84C[p->unk5E].unk0;
+            ret = D_0896F84C[p->unk20[5].unk2].unk0;
         } else {
-            ret = D_0896F84E[p->unk5E].unk0;
+            ret = D_0896F84E[p->unk20[5].unk2].unk0;
         }
         break;
     }

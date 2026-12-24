@@ -89,7 +89,7 @@ extern void func_09AEBA60_lobby_task(char *, Player *, s32, s16, s16);
 extern u8 func_09AEE2D0_lobby_task(char *);
 
 static inline u8 flag(s32 m) {
-    return (D_089CC438->unk6AC3D & m) != 0;
+    return (D_089CC438->unk4A0.unk6A79D & m) != 0;
 }
 
 static inline s32 self_flag(char *self, s32 m) {
@@ -104,7 +104,7 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
     Item boxArmor[5];
     Item weapon;
     Item armor[5];
-    Chest *chest = (Chest *)((char *)D_089CC438 + 0x4A0);
+    Chest *chest = (Chest *)&D_089CC438->unk4A0;
     Player *p;
     s32 tab;
     s32 b1E8;

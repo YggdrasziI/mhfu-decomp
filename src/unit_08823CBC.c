@@ -30,7 +30,7 @@ void func_08823CBC(s32 arg0, u8 arg1, s32 arg2) {
         pos[5] += 0x1C;
     }
     func_0882DCA0(arg0, pos[0], pos[1], pos[2], pos[3], 0xFF);
-    sprintf(text, &D_08938620, D_089CC438->unk696F0);
+    sprintf(text, &D_08938620, D_089CC438->unk4A0.unk69250);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, arg1 == 0 ? 0 : 0xA);
     func_0887D02C(pos[4], pos[5], text, 0xE);

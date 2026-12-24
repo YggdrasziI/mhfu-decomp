@@ -12,26 +12,21 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u16 id;
-    s16 count;
-} Item;
-
 extern u8 D_0899D19B[];
 extern char *D_08A62C50;
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 extern void func_0885ACA0(char *, s32);
 
 u16 func_08853ABC(Unk089CC438 *arg0, s32 id, u16 count, u16 slot) {
-    char *base;
-    Item *e;
+    Unk089CC438_4A0 *base;
+    Unk089CC438_390 *e;
     u32 max;
     s32 n;
     s32 i;
     u32 diff;
     s16 *c;
 
-    base = (char *)arg0 + 0x4A0;
+    base = &arg0->unk4A0;
     n = func_08850EC4(arg0);
     max = D_0899D19B[(id & 0xFFFF) * 24];
     if (max != 0xFF) {
@@ -41,10 +36,10 @@ u16 func_08853ABC(Unk089CC438 *arg0, s32 id, u16 count, u16 slot) {
         count = max;
     }
     if (max != 0xFF) {
-        e = (Item *)(base + 0x2F88);
-        if (slot != 0xFFFF && e[slot].id == (u16)id) {
-            diff = max - e[slot].count;
-            c = &e[slot].count;
+        e = (Unk089CC438_390 *)base->unk2F88;
+        if (slot != 0xFFFF && e[slot].unk0 == (u16)id) {
+            diff = max - e[slot].unk2;
+            c = &e[slot].unk2;
             if (diff >= count) {
                 *c = *c + (s16)count;
                 func_0885ACA0(D_08A62C50, id);
@@ -54,23 +49,23 @@ u16 func_08853ABC(Unk089CC438 *arg0, s32 id, u16 count, u16 slot) {
             *c = max;
         }
         for (i = n; i != 0; i--, e++) {
-            if (e->id == (u16)id && (u32)e->count < max) {
-                diff = max - e->count;
+            if (e->unk0 == (u16)id && (u32)e->unk2 < max) {
+                diff = max - e->unk2;
                 if (diff >= count) {
-                    e->count = e->count + (s16)count;
+                    e->unk2 = e->unk2 + (s16)count;
                     func_0885ACA0(D_08A62C50, id);
                     return 0;
                 }
                 count -= (u16)diff;
-                e->count = max;
+                e->unk2 = max;
             }
         }
     }
-    e = (Item *)(base + 0x2F88);
+    e = (Unk089CC438_390 *)base->unk2F88;
     for (; n != 0; n--, e++) {
-        if (e->id == 0) {
-            e->id = id;
-            e->count = count;
+        if (e->unk0 == 0) {
+            e->unk0 = id;
+            e->unk2 = count;
             func_0885ACA0(D_08A62C50, id);
             return 0;
         }

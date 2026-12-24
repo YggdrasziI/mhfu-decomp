@@ -49,7 +49,7 @@ void func_09A69D30_lobby_task(Obj *o)
     s8 c;
 
     for (i = 0; i < 5; i++) {
-        c = D_089CC438->unk696FC[(s8)i].unk0;
+        c = D_089CC438->unk4A0.unk69254.unk8[(s8)i].unk0;
         if (c != 0) {
             o->id[i] = c;
             o->order[i] = i;
@@ -58,5 +58,5 @@ void func_09A69D30_lobby_task(Obj *o)
             o->order[i] = -1;
         }
     }
-    o->b11 = D_089CC438->unk69935;
+    o->b11 = D_089CC438->unk4A0.unk69254.unk241;
 }

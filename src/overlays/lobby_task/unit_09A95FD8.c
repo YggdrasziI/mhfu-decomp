@@ -364,8 +364,8 @@ void func_09A95FD8_lobby_task(char *self) {
                             if (*p > 99) {
                                 *p = 99;
                             }
-                            if (func_09A9F888_lobby_task(self, 0x397, D_089CC438->unk6AC3B) == 1) {
-                                D_089CC438->unk6AC3B = 0;
+                            if (func_09A9F888_lobby_task(self, 0x397, D_089CC438->unk4A0.unk6A79B) == 1) {
+                                D_089CC438->unk4A0.unk6A79B = 0;
                             }
                             break;
                         case 0x33:
@@ -373,8 +373,8 @@ void func_09A95FD8_lobby_task(char *self) {
                             if (*p > 99) {
                                 *p = 99;
                             }
-                            if (func_09A9F888_lobby_task(self, 0x398, D_089CC438->unk6AC3C) == 1) {
-                                D_089CC438->unk6AC3C = 0;
+                            if (func_09A9F888_lobby_task(self, 0x398, D_089CC438->unk4A0.unk6A79C) == 1) {
+                                D_089CC438->unk4A0.unk6A79C = 0;
                             }
                             break;
                         case 0x34:
@@ -383,13 +383,13 @@ void func_09A95FD8_lobby_task(char *self) {
                                 case 1:
                                 default:
                                     if (func_09A9F888_lobby_task(self, 0x399, 1) == 1) {
-                                        D_089CC438->unk696D0 = D_089CC438->unk67788 / 100;
-                                        D_089CC438->unk696D2 = 0;
+                                        D_089CC438->unk4A0.unk69230 = D_089CC438->unk4A0.unk672E8 / 100;
+                                        D_089CC438->unk4A0.unk69232 = 0;
                                     }
                                     break;
                                 case 2:
                                 case 3:
-                                    switch (D_089CC438->unk696D2) {
+                                    switch (D_089CC438->unk4A0.unk69232) {
                                         case -1:
                                         default:
                                             id = 0x399;
@@ -405,13 +405,13 @@ void func_09A95FD8_lobby_task(char *self) {
                                             break;
                                     }
                                     if (func_09A9F888_lobby_task(self, id, 1) == 1) {
-                                        D_089CC438->unk696D0 = D_089CC438->unk67788 / 100;
-                                        D_089CC438->unk696D2 = next;
+                                        D_089CC438->unk4A0.unk69230 = D_089CC438->unk4A0.unk672E8 / 100;
+                                        D_089CC438->unk4A0.unk69232 = next;
                                     }
                                     break;
                                 case 4:
                                 case 5:
-                                    switch (D_089CC438->unk696D2) {
+                                    switch (D_089CC438->unk4A0.unk69232) {
                                         case -1:
                                         default:
                                             id = 0x399;
@@ -431,12 +431,12 @@ void func_09A95FD8_lobby_task(char *self) {
                                             break;
                                     }
                                     if (func_09A9F888_lobby_task(self, id, 1) == 1) {
-                                        D_089CC438->unk696D0 = D_089CC438->unk67788 / 100;
-                                        D_089CC438->unk696D2 = next;
+                                        D_089CC438->unk4A0.unk69230 = D_089CC438->unk4A0.unk672E8 / 100;
+                                        D_089CC438->unk4A0.unk69232 = next;
                                     }
                                     break;
                                 case 6:
-                                    switch (D_089CC438->unk696D2) {
+                                    switch (D_089CC438->unk4A0.unk69232) {
                                         case -1:
                                         default:
                                             id = 0x399;
@@ -460,8 +460,8 @@ void func_09A95FD8_lobby_task(char *self) {
                                             break;
                                     }
                                     if (func_09A9F888_lobby_task(self, id, 1) == 1) {
-                                        D_089CC438->unk696D0 = D_089CC438->unk67788 / 100;
-                                        D_089CC438->unk696D2 = next;
+                                        D_089CC438->unk4A0.unk69230 = D_089CC438->unk4A0.unk672E8 / 100;
+                                        D_089CC438->unk4A0.unk69232 = next;
                                     }
                                     break;
                             }
@@ -699,7 +699,7 @@ void func_09A95FD8_lobby_task(char *self) {
                             break;
                         case 0x4e:
                             if (func_09A9F888_lobby_task(self, 0x394, 2) == 1) {
-                                D_089CC438->unk696F8 -= 10;
+                                D_089CC438->unk4A0.unk69254.unk4 -= 10;
                                 q = (s8 *)((char *)D_089CC438 + 0x696f8);
                                 if (*q < 0) {
                                     *q = 0;
@@ -709,7 +709,7 @@ void func_09A95FD8_lobby_task(char *self) {
                             break;
                         case 0x4f:
                             if (func_09A9F888_lobby_task(self, 0x394, 3) == 1) {
-                                D_089CC438->unk696F9 -= 10;
+                                D_089CC438->unk4A0.unk69254.unk5 -= 10;
                                 q = (s8 *)((char *)D_089CC438 + 0x696f9);
                                 if (*q < 0) {
                                     *q = 0;
@@ -719,7 +719,7 @@ void func_09A95FD8_lobby_task(char *self) {
                             break;
                         case 0x50:
                             if (func_09A9F888_lobby_task(self, 0x394, 4) == 1) {
-                                D_089CC438->unk696FA -= 10;
+                                D_089CC438->unk4A0.unk69254.unk6 -= 10;
                                 q = (s8 *)((char *)D_089CC438 + 0x696fa);
                                 if (*q < 0) {
                                     *q = 0;
@@ -729,7 +729,7 @@ void func_09A95FD8_lobby_task(char *self) {
                             break;
                         case 0x51:
                             if (func_09A9F888_lobby_task(self, 0x395, 2) == 1) {
-                                D_089CC438->unk696FB -= 10;
+                                D_089CC438->unk4A0.unk69254.unk7 -= 10;
                                 q = (s8 *)((char *)D_089CC438 + 0x696fb);
                                 if (*q < 0) {
                                     *q = 0;
@@ -738,7 +738,7 @@ void func_09A95FD8_lobby_task(char *self) {
                             *(s16 *)(self + 0x3C) = 0;
                             break;
                         case 0x52:
-                            ent = (char *)D_089CC438 + 0x696FC + *(u16 *)(pl + 0x1E6) * 0x70;
+                            ent = (char *)&D_089CC438->unk4A0.unk69254.unk8[*(u16 *)(pl + 0x1E6)];
                             num = *(s16 *)(ent + 0x14);
                             if (func_09A9F888_lobby_task(self, *(u16 *)(ent + 0x12), num) == 1) {
                                 *(s16 *)(ent + 0x12) = 0;
@@ -748,7 +748,7 @@ void func_09A95FD8_lobby_task(char *self) {
                             *(s16 *)(self + 0x3C) = 0;
                             break;
                         case 0x53:
-                            ent = (char *)D_089CC438 + 0x696FC + *(u16 *)(pl + 0x1E6) * 0x70;
+                            ent = (char *)&D_089CC438->unk4A0.unk69254.unk8[*(u16 *)(pl + 0x1E6)];
                             func_09C1C260(D_09CFB898, *(u16 *)(pl + 0x1E6), 4);
                             if (*(s8 *)(self + 0x38) == 0) {
                                 func_09A7BA50_lobby_task(self, 0);
@@ -802,7 +802,7 @@ void func_09A95FD8_lobby_task(char *self) {
                             *(s8 *)(self + 0x14) = 1;
                             return;
                         case 0x55:
-                            ent = (char *)D_089CC438 + 0x696FC + *(u16 *)(pl + 0x1E6) * 0x70;
+                            ent = (char *)&D_089CC438->unk4A0.unk69254.unk8[*(u16 *)(pl + 0x1E6)];
                             num = *(s16 *)(ent + 0x14);
                             if (func_09A9F888_lobby_task(self, *(u16 *)(ent + 0x12), num) == 1) {
                                 *(s16 *)(ent + 0x12) = 0;
@@ -837,7 +837,7 @@ void func_09A95FD8_lobby_task(char *self) {
                                     off = 0x80;
                                     break;
                             }
-                            ent = (char *)D_089CC438 + 0x69BEC + *(u16 *)(pl + 0x1E6) * 0x70;
+                            ent = (char *)&D_089CC438->unk4A0.unk6974C[*(u16 *)(pl + 0x1E6)];
                             if (func_09A9F888_lobby_task(self, 0x396, cnt) == 1) {
                                 *(u16 *)(ent + 0x20) |= on;
                                 *(u16 *)(ent + 0x20) &= ~off;
@@ -845,14 +845,14 @@ void func_09A95FD8_lobby_task(char *self) {
                             *(s16 *)(self + 0x3C) = 0;
                             break;
                         case 0x61:
-                            ent = (char *)D_089CC438 + 0x69BEC + *(u16 *)(pl + 0x1E6) * 0x70;
+                            ent = (char *)&D_089CC438->unk4A0.unk6974C[*(u16 *)(pl + 0x1E6)];
                             if (func_09A9F888_lobby_task(self, 0x414, *(u8 *)(ent + 0x24)) == 1) {
                                 *(u8 *)(ent + 0x24) = 0;
                             }
                             *(s16 *)(self + 0x3C) = 0;
                             break;
                         case 0x62:
-                            ent = (char *)D_089CC438 + 0x69BEC + *(u16 *)(pl + 0x1E6) * 0x70;
+                            ent = (char *)&D_089CC438->unk4A0.unk6974C[*(u16 *)(pl + 0x1E6)];
                             if (func_09A9F888_lobby_task(self, 0x415, *(u8 *)(ent + 0x25)) == 1) {
                                 *(u8 *)(ent + 0x25) = 0;
                             }

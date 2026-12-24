@@ -53,7 +53,7 @@ extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
 extern void func_08853C88(Unk089CC438 *);
 extern void func_08856C94(Unk089CC438 *);
 extern void func_088578A0(Unk089CC438 *);
-extern u8 func_08857C98(char *, u16);
+extern u8 func_08857C98(Unk089CC438_4A0 *, u16);
 extern void func_088665A8(char *);
 extern void func_088669F4(char *);
 extern void func_08866D40(char *);
@@ -88,8 +88,8 @@ static inline bool busy(void) {
 }
 
 extern "C" void func_09A60190_edit_task(char *arg0) {
-    char *src = (char *)D_089CC438 + 0x4A0;
-    char *dst = (char *)D_089CC438 + 0x30;
+    char *src = (char *)&D_089CC438->unk4A0;
+    char *dst = (char *)D_089CC438->unk30;
     s32 i;
 
     func_08815964(D_089CBBE4);
@@ -213,7 +213,7 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
         break;
     case 0xA:
         func_0884FAC4((char *)D_089CC438, 0x2C);
-        D_089CC438->unk677F2 = 2;
+        D_089CC438->unk4A0.unk67352 = 2;
         if (*(u8 *)(arg0 + 0x39) != 0) {
             func_09A63568_edit_task(arg0);
             func_0884FAC4((char *)D_089CC438, 0x63);
@@ -231,16 +231,16 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
             func_088578A0(D_089CC438);
             func_0884FAC4((char *)D_089CC438, 0xCB);
             func_09A65258_edit_task(arg0);
-            if (D_089CC438->unk4B8 >= 7) {
+            if (D_089CC438->unk4A0.unk18 >= 7) {
                 func_0884FAC4((char *)D_089CC438, 0xEF);
             }
-            if (D_089CC438->unk4B8 >= 8) {
+            if (D_089CC438->unk4A0.unk18 >= 8) {
                 func_0884FAC4((char *)D_089CC438, 0xEE);
             }
-            if (func_08857C98((char *)D_089CC438 + 0x4A0, 0x340)) {
+            if (func_08857C98(&D_089CC438->unk4A0, 0x340)) {
                 func_0883D66C(D_089CBBEC, 0x340);
             }
-            if (func_08857C98((char *)D_089CC438 + 0x4A0, 0x341)) {
+            if (func_08857C98(&D_089CC438->unk4A0, 0x341)) {
                 func_0883D66C(D_089CBBEC, 0x341);
             }
             func_09A662B0_edit_task(arg0);
@@ -259,10 +259,10 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
         if (D_08A62C6C & 0x4000) {
             if (*(u8 *)(arg0 + 0x29) == 1) {
                 func_0884FAFC(D_089CC438, 0x2C);
-                D_089CC438->unk677F2 = 1;
+                D_089CC438->unk4A0.unk67352 = 1;
             } else {
                 func_0884FAC4((char *)D_089CC438, 0x2C);
-                D_089CC438->unk677F2 = 2;
+                D_089CC438->unk4A0.unk67352 = 2;
             }
             func_09A61E28_edit_task(arg0, 1);
             STATE(arg0) = 0;
@@ -277,7 +277,7 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
             return;
         } else if (D_08A62C6C & 0x2000) {
             func_0884FAC4((char *)D_089CC438, 0x2C);
-            D_089CC438->unk677F2 = 2;
+            D_089CC438->unk4A0.unk67352 = 2;
             func_09A61E28_edit_task(arg0, 1);
             STATE(arg0) = 0;
             {

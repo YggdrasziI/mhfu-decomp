@@ -14,6 +14,6 @@ s32 func_08852F1C(Unk089CC438 *a0, u8 a1)
     if (a1 >= 0x3E) {
         return 0;
     }
-    b = a0->unk44AC[a1 >> 3];
+    b = a0->unk4A0.unk400C[a1 >> 3];
     return (b & (1 << (a1 & 7))) != 0;
 }

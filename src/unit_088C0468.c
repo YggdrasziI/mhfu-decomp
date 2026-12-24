@@ -40,6 +40,6 @@ void func_088C0468(char *arg0) {
     memcpy(*(char **) (arg0 + 0x94C) + 0x16A0DC, &hdr, sizeof(Hdr));
     func_088572E8(D_089CC438);
     *(s32 *) (*(char **) (arg0 + 0x94C) + 0x16A0FC) =
-        D_089CC438->unk4468 + *(s32 *) (D_08A631A0 + 0xF7A554);
+        D_089CC438->unk4A0.unk3FC8 + *(s32 *) (D_08A631A0 + 0xF7A554);
     func_088C2D74(arg0, *(char **) (arg0 + 0x94C), 0x16A100, D_089B2B94, 0);
 }

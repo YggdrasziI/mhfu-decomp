@@ -47,7 +47,7 @@ extern void func_0885821C(float *, Unk089CC438 *, int);
 extern s32 func_09C1B720(char *, s32);
 
 static inline s16 get_group(char *rec) {
-    if (D_089CC438->unk6A19C == 2) {
+    if (D_089CC438->unk4A0.unk69CFC == 2) {
         if (*(u8 *)(rec + 0x2C) == 1) {
             return 0xC;
         }
@@ -124,7 +124,7 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
         return;
     }
     if (a0->unk480 == 0x20) {
-        rec = (char *)D_089CC438 + a0->unk1E6 * 0x70 + 0x69BEC;
+        rec = (char *)&D_089CC438->unk4A0.unk6974C[a0->unk1E6];
         if ((u32)(*(s32 *)(*(char * *)((char *)a0 + 0x4E0) + 0xC) - 0xAB) < 2) {
             n = (u8)func_08862748(MODEL, 1);
             p = func_08862768(MODEL, 1, 0);
@@ -151,7 +151,7 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
             }
         }
         p = func_08862768(MODEL, 1, 0);
-        switch (D_089CC438->unk6A19C) {
+        switch (D_089CC438->unk4A0.unk69CFC) {
         case 0:
             a0->unk301 = 1;
             *(u8 *)(MATS + p[5] * 16 + 3) = 0;

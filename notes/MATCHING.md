@@ -7472,3 +7472,10 @@ offset, the code is the original's. No other spelling of the raw access works (`
 `(u8 *) p`, `&((char *) p)[k]`). So an extra `addiu` of this kind means that the offset is
 a member missing from the structure: 56 units showed it at once, and all matched when
 the fields were added.
+
+### A table member read through a pointer (2026-12-24)
+
+For a table that is a member, `o->tab[i]` and `((int *) o->tab)[i]` do not give the same code:
+the operands of the address computation are in another order. `func_08857C98`,
+`func_08857CF0`, `func_08857D2C`, `func_0884FEEC` and `func_0885E244` need the cast; most units
+need the plain form. When only that `addu` differs, try the other form.

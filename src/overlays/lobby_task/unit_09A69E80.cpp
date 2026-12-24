@@ -113,8 +113,8 @@ extern "C" s32 func_09A69E80_lobby_task(Obj *o)
         o->b21 = 0;
         ret = 0;
     }
-    if (o->b11 != D_089CC438->unk69935) {
-        D_089CC438->unk69935 = o->b11;
+    if (o->b11 != D_089CC438->unk4A0.unk69254.unk241) {
+        D_089CC438->unk4A0.unk69254.unk241 = o->b11;
         ret = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -139,8 +139,8 @@ extern "C" s32 func_09A69E80_lobby_task(Obj *o)
             ret = 0;
             for (j = i + 1; j < 5; j++) {
                 if (pos[j] == i) {
-                    Rec *a = (Rec *)&D_089CC438->unk696FC[(s8)i];
-                    Rec *b = (Rec *)&D_089CC438->unk696FC[(s8)j];
+                    Rec *a = (Rec *)&D_089CC438->unk4A0.unk69254.unk8[(s8)i];
+                    Rec *b = (Rec *)&D_089CC438->unk4A0.unk69254.unk8[(s8)j];
                     tmp = *a;
                     *a = *b;
                     *b = tmp;

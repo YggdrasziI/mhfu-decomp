@@ -12,11 +12,11 @@ extern Unk089CC438 *D_089CC438;
 
 typedef struct { char pad[0x3F28]; Pair e[24]; } T;
 s32 func_0885AED0(char *arg0, u16 key) {
-    T *p = (T *)((char *)D_089CC438 + 0x4A0);
+    Unk089CC438_4A0 *p = &D_089CC438->unk4A0;
     s16 i;
     for (i = 0; i < 24; i++) {
-        if (p->e[i].key == key) {
-            return p->e[i].val;
+        if (p->unk3F28[i].unk0 == key) {
+            return p->unk3F28[i].unk2;
         }
     }
     return 0;

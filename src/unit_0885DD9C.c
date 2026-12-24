@@ -22,15 +22,15 @@ extern E40 D_08973838[];
 extern Unk089CC438 *D_089CC438;
 
 s32 func_0885DD9C(s32 arg0, u8 *arg1) {
-    char *p = (char *)D_089CC438 + 0x4A0;
+    Unk089CC438_4A0 *p = &D_089CC438->unk4A0;
     u8 mask = 0;
 
-    if (*(u8 *)(p + 0x13) == 0) {
+    if (p->unk13 == 0) {
         mask |= 1;
     } else {
         mask |= 2;
     }
-    if (*(u8 *)(p + 0x21) == 6) {
+    if (p->unk20[0].unk1 == 6) {
         mask |= 8;
     } else {
         mask |= 4;

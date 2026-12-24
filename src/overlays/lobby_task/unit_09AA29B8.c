@@ -187,7 +187,7 @@ s32 func_09AA29B8_lobby_task(Forge *o) {
     } else {
         type = 0;
         for (i = 0; i < n; e++, i++) {
-            slot_copy(&sl, &D_089CC438->unk548[i]);
+            slot_copy(&sl, &D_089CC438->unk4A0.unkA8[i]);
             if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
                 e->state = 2;
             } else {

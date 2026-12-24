@@ -20,7 +20,7 @@ static inline u8 flag(u8 f, s32 m) {
 /* Bit 0 of the flags at +0x6AC3D gives 1, bit 2 gives 2. */
 u8 func_09AEE2D0_lobby_task(char *arg0) {
     u8 n = 0;
-    u8 f = D_089CC438->unk6AC3D;
+    u8 f = D_089CC438->unk4A0.unk6A79D;
 
     if (flag(f, 1) == 1) {
         n += 1;

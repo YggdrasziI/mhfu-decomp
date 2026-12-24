@@ -37,7 +37,7 @@ void func_09AD2308_lobby_task(char *self) {
         S32(0x1F4) = 0;
         U8(0x4FB) = 2;
         func_09ABD108_lobby_task(self, 0x43E, 1, 0, 0);
-        if (D_089CC438->unk696FC[1].unk0 == 3) {
+        if (D_089CC438->unk4A0.unk69254.unk8[1].unk0 == 3) {
             U8(0x1D6) = 1;
             U8(0x1D5) = 1;
         } else {

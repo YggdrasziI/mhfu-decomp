@@ -29,71 +29,71 @@ extern BonusRow D_09CCFA30_game_sub[];
 
 void func_09C1D978_game_sub(char *a0)
 {
-    char *st;
+    Unk089CC438_696F4 *st;
     Bonus *b;
 
-    st = (char *)D_089CC438 + 0x696F4;
+    st = &D_089CC438->unk4A0.unk69254;
     b = &D_09CCFA30_game_sub[*(s32 *)(a0 + 0x80)].e[*(s32 *)(a0 + 0xD0)];
     switch (b->kind1) {
     case 0:
         break;
     case 1:
-        *(s8 *)(st + 0x246) += b->val1;
+        st->unk246 += b->val1;
         break;
     case 2:
-        *(s8 *)(st + 0x247) += b->val1;
+        st->unk247 += b->val1;
         break;
     case 3:
-        *(s8 *)(st + 0x248) += b->val1;
+        st->unk248 += b->val1;
         break;
     case 4:
-        *(s16 *)(st + 0x244) += (s16)(b->val1 * 3);
+        st->unk244 += (s16)(b->val1 * 3);
         break;
     case 5:
-        *(s8 *)(st + 0x249) += b->val1;
+        st->unk249 += b->val1;
         break;
     case 6:
-        *(s8 *)(st + 0x24A) += b->val1;
+        st->unk24A += b->val1;
         break;
     case 7:
-        *(s8 *)(st + 0x24B) += b->val1;
+        st->unk24B += b->val1;
         break;
     case 8:
-        *(s8 *)(st + 0x24C) += b->val1;
+        st->unk24C += b->val1;
         break;
     case 9:
-        *(s8 *)(st + 0x24D) += b->val1;
+        st->unk24D += b->val1;
         break;
     }
     switch (b->kind2) {
     case 0:
         break;
     case 1:
-        *(s8 *)(st + 0x246) += b->val2;
+        st->unk246 += b->val2;
         break;
     case 2:
-        *(s8 *)(st + 0x247) += b->val2;
+        st->unk247 += b->val2;
         break;
     case 3:
-        *(s8 *)(st + 0x248) += b->val2;
+        st->unk248 += b->val2;
         break;
     case 4:
-        *(s16 *)(st + 0x244) += (s16)(b->val2 * 3);
+        st->unk244 += (s16)(b->val2 * 3);
         break;
     case 5:
-        *(s8 *)(st + 0x249) += b->val2;
+        st->unk249 += b->val2;
         break;
     case 6:
-        *(s8 *)(st + 0x24A) += b->val2;
+        st->unk24A += b->val2;
         break;
     case 7:
-        *(s8 *)(st + 0x24B) += b->val2;
+        st->unk24B += b->val2;
         break;
     case 8:
-        *(s8 *)(st + 0x24C) += b->val2;
+        st->unk24C += b->val2;
         break;
     case 9:
-        *(s8 *)(st + 0x24D) += b->val2;
+        st->unk24D += b->val2;
         break;
     }
 }

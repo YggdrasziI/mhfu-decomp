@@ -112,7 +112,7 @@ void func_09AA3958_lobby_task(Forge *o) {
             o->title = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EB8_lobby_task);
             o->unk29 = 2;
             o->unk1C = o->unk40;
-            slot_copy(&o->unk52, &D_089CC438->unk548[o->unk1C]);
+            slot_copy(&o->unk52, &D_089CC438->unk4A0.unkA8[o->unk1C]);
             func_09AA3C00_lobby_task(o);
             o->unk40 = 0;
             o->unk3C = 0;
@@ -142,7 +142,7 @@ void func_09AA3958_lobby_task(Forge *o) {
             o->title = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EEA_lobby_task);
             o->unk29 = 2;
             o->unk1C = o->unk40;
-            slot_copy(&o->unk52, &D_089CC438->unk548[o->unk1C]);
+            slot_copy(&o->unk52, &D_089CC438->unk4A0.unkA8[o->unk1C]);
             func_09AA4570_lobby_task(o);
             o->unk40 = 0;
             o->unk3C = 0;

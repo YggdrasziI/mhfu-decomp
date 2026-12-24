@@ -13,5 +13,5 @@ extern s32 func_09C1C108_game_sub(s32);
 
 s32 func_09C1B3A0_game_sub(s32 a0)
 {
-    return func_09C1C108_game_sub(a0) == 0 && D_089CC438->unk696F4 == 1;
+    return func_09C1C108_game_sub(a0) == 0 && D_089CC438->unk4A0.unk69254.unk0 == 1;
 }

@@ -230,7 +230,7 @@ void func_0889D8A8(char *arg0, u8 *id, s32 type, s32 *p) {
     case 18:
         r = func_088DCEBC(D_09A4F0C4, 0);
         size = 0x94;
-        e = (Elem *)&D_089CC438->unk69BEC[*(s32 *)(r + 0x5D8)];
+        e = (Elem *)&D_089CC438->unk4A0.unk6974C[*(s32 *)(r + 0x5D8)];
         d = &m.data.dl.e;
         d->m00 = e->m00;
         d->m01 = e->m01;
@@ -279,9 +279,9 @@ void func_0889D8A8(char *arg0, u8 *id, s32 type, s32 *p) {
         d->m24 = 0;
         d->m25 = 0;
         d->m4A = 0;
-        memcpy(mp->data.dl.x, (char *)D_089CC438 + 0x4A0, 0x12);
+        memcpy(mp->data.dl.x, (char *)&D_089CC438->unk4A0, 0x12);
         if ((m.data.dl.v = p[0]) == 0) {
-            func_088511B4(D_089CC438, (char *)D_089CC438 + *(s32 *)(r + 0x5D8) * 0x70 + 0x69BEC);
+            func_088511B4(D_089CC438, (char *)&D_089CC438->unk4A0.unk6974C[*(s32 *)(r + 0x5D8)]);
             for (i = 0; i < *(s8 *)(arg0 + 0xEE3); i++) {
                 ent = (u8 *)(arg0 + i * 200 + 0x57C);
                 for (j = 0; j < 6; j++) {

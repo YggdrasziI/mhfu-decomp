@@ -14,73 +14,12 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    s8 b[18];
-} B18;
-
-typedef struct {
-    s8 b[16];
-} B16;
-
-typedef struct {
-    u8 b[3];
-} U3;
-
-typedef struct {
-    s16 a;
-    s16 b;
-} S2;
-
-typedef struct {
-    float a;
-    float b;
-} F2;
-
-typedef struct {
-    s8 unk0;
-    u8 unk1;
-    s8 unk2;
-    s8 unk3;
-    s16 unk4;
-    s8 unk6;
-    U3 unk7;
-    U3 unkA;
-    s8 unkD;
-    s8 unkE;
-    u8 unkF;
-    u16 unk10;
-    S2 unk12;
-    u8 unk16;
-    float unk18;
-    float unk1C;
-    u16 unk20;
-    u16 unk22;
-    u8 unk24;
-    u8 unk25;
-    u16 unk26;
-    u8 unk28;
-    s8 unk29;
-    s16 unk2A;
-    u8 unk2C;
-    s32 unk30;
-    F2 unk34;
-    F2 unk3C;
-    U3 unk44;
-    U3 unk47;
-    u8 unk4A;
-    u8 unk4B;
-    u8 unk4C;
-    u8 unk4D;
-    B18 unk4E;
-    B16 name;
-} Rec;
-
 
 /* One line of the list: price, state (0 can be taken, 1 locked, 2 empty), record. */
 typedef struct {
     /* 0x00 */ s32 price;
     /* 0x04 */ s32 state;
-    /* 0x08 */ Rec rec;
+    /* 0x08 */ Unk089CC438_696FC rec;
 } Entry;
 
 typedef struct {
@@ -103,16 +42,10 @@ typedef struct {
     /* 0x26C */ s8 name[16];
 } Menu;
 
-typedef struct {
-    /* 0x00000 */ u8 unk0[0x694A8];
-    /* 0x694A8 */ Rec special;
-    /* 0x69518 */ Rec offer[5];
-} Save;
-
 extern Unk089CC438 *D_089CC438;
 extern void memset(void *, s32, s32);
 
-static inline void rec_copy(Rec *d, Rec *s) {
+static inline void rec_copy(Unk089CC438_696FC *d, Unk089CC438_696FC *s) {
     d->unk0 = s->unk0;
     d->unk1 = s->unk1;
     d->unk2 = s->unk2;
@@ -148,21 +81,21 @@ static inline void rec_copy(Rec *d, Rec *s) {
     d->unk4C = s->unk4C;
     d->unk4D = s->unk4D;
     d->unk4E = s->unk4E;
-    d->name = s->name;
+    d->unk60 = s->unk60;
 }
 
 void func_09AF0C98_lobby_task(Menu *m, s8 idx, s32 kind) {
-    Save *save = (Save *)((char *)D_089CC438 + 0x4A0);
+    Unk089CC438_4A0 *save = &D_089CC438->unk4A0;
     s32 i;
 
     if (kind != 0) {
-        memset(&save->special, 0, 0x70);
+        memset(&save->unk694A8, 0, 0x70);
         return;
     }
-    memset(&save->offer[idx], 0, 0x70);
+    memset(&save->unk69518[idx], 0, 0x70);
     for (i = idx; i < 4; i++) {
-        Rec *d = &save->offer[i];
-        Rec *s = &save->offer[i + 1];
+        Unk089CC438_696FC *d = &save->unk69518[i];
+        Unk089CC438_696FC *s = &save->unk69518[i + 1];
 
         rec_copy(d, s);
         memset(s, 0, 0x70);

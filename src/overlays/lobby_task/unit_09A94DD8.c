@@ -15,9 +15,9 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 
 u8 func_09A94DD8_lobby_task(char *arg0) {
-    char *p = (char *)D_089CC438 + 0x6A360;
+    Unk089CC438_6A360 *p = &D_089CC438->unk4A0.unk69EC0;
 
-    if (*(u8 *)(p + 3) == 0 && *(u32 *)(p + 0x1C) >= 100) {
+    if (p->unk3 == 0 && p->unk1C >= 100) {
         return 1;
     }
     return 0;

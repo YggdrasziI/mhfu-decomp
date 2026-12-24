@@ -89,7 +89,7 @@ void func_08869424(T *arg0) {
     default:
         return;
     }
-    if (D_089CC438->unk6A53C[idx] < 0xFF) {
-        D_089CC438->unk6A53C[idx]++;
+    if (D_089CC438->unk4A0.unk6A09C[idx] < 0xFF) {
+        D_089CC438->unk4A0.unk6A09C[idx]++;
     }
 }

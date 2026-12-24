@@ -21,36 +21,26 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    u16 id;
-    s16 val;
-} Entry;
-
-typedef struct {
-    char pad[0x3F28];
-    Entry ent[24];
-} Work;
-
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[];
 
 s32 func_0885AF28(s32 arg0, s32 arg1) {
     s16 i;
     s16 n;
-    Work *base;
+    Unk089CC438_4A0 *base;
 
-    base = (Work *)((char *)D_089CC438 + 0x4A0);
+    base = &D_089CC438->unk4A0;
     n = 0;
     i = 0;
     do {
-        if (base->ent[i].id == (u16)arg1) {
+        if (base->unk3F28[i].unk0 == (u16)arg1) {
             u8 b = D_0899D19B[(arg1 & 0xFFFF) * 24];
             if (b == 0xFF) {
                 return 0xFF;
             }
-            return (s16)(b - base->ent[i].val);
+            return (s16)(b - base->unk3F28[i].unk2);
         }
-        if (base->ent[i].id == 0) {
+        if (base->unk3F28[i].unk0 == 0) {
             n++;
         }
         i++;

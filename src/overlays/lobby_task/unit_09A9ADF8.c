@@ -43,7 +43,7 @@ void func_09A9ADF8_lobby_task(Talk *p, s32 a1, s32 a2) {
             break;
         }
     } else {
-        switch (D_089CC438->unk44BD) {
+        switch (D_089CC438->unk4A0.unk401D) {
         case 0:
             p->message = 9;
             break;

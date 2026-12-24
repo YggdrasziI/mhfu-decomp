@@ -117,7 +117,7 @@ static inline u8 count_guests(Unk089CC438 *g) {
     u32 i;
 
     for (i = 0; i < 13; i++) {
-        if (g->unk69BEC[i].unk0 != 0) {
+        if (g->unk4A0.unk6974C[i].unk0 != 0) {
             n++;
         }
     }

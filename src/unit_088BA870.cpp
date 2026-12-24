@@ -259,7 +259,7 @@ s32 func_088BA870(char *p) {
                 func_0884FAC4(q, 0xCA);
             }
             memcpy(*(char **)(p + 0x94C) + 0x10, (char *)D_089CC438 + 0x6ADE8, 0x14);
-            memcpy(*(char **)(p + 0x94C) + *(s32 *)(p + 0x8) * 0x6B100 + 0x1000, (char *)D_089CC438 + 0x4A0, 0x6A938);
+            memcpy(*(char **)(p + 0x94C) + *(s32 *)(p + 0x8) * 0x6B100 + 0x1000, (char *)&D_089CC438->unk4A0, 0x6A938);
             (*(u8 **)(p + 0x94C) + *(s32 *)(p + 0x8) * 0x6B100)[0x1012] = 1;
             *(s32 *)(*(char **)(p + 0x94C) + 0x24) = *(s32 *)(p + 0x8) + 1;
             *(u8 *)(p + 0x9A2) = 1;

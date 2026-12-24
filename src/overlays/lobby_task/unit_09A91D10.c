@@ -39,5 +39,5 @@ typedef struct Menu {
 extern Unk089CC438 *D_089CC438;
 
 u8 func_09A91D10_lobby_task(Menu *o, u8 slot) {
-    return D_089CC438->unk6A238 >= slot;
+    return D_089CC438->unk4A0.unk69D98.unk0 >= slot;
 }

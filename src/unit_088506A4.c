@@ -15,25 +15,15 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    u8 flag;
-    u8 pad[11];
-} Entry;
-
-typedef struct {
-    u8 pad[0xA8];
-    Entry ent[1];
-} Block;
-
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 u16 func_088506A4(Unk089CC438 *arg0) {
-    Block *p = (Block *)((char *)arg0 + 0x4A0);
+    Unk089CC438_4A0 *p = &arg0->unk4A0;
     s16 n = func_08850EC4(arg0);
     s16 i;
 
     for (i = 0; i < n; i++) {
-        if (p->ent[i].flag == 0) {
+        if (p->unkA8[i].unk0 == 0) {
             return i;
         }
     }

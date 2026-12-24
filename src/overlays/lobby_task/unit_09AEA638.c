@@ -10,39 +10,27 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 used;
-    u8 kind;
-    u16 id;
-    char pad_04[8];
-} Item;
-
-typedef struct {
-    char pad_00[0xA8];
-    Item items[1];
-} Box;
-
 extern Unk089CC438 *D_089CC438;
 extern s16 func_08850EC4(Unk089CC438 *);
 
 /* Next item of one kind from *pos on; *pos is left after it. */
-Item *func_09AEA638_lobby_task(char *self, s32 kind, s32 *pos) {
-    Box *box = (Box *)((char *)D_089CC438 + 0x4A0);
+Unk089CC438_4C0 *func_09AEA638_lobby_task(char *self, s32 kind, s32 *pos) {
+    Unk089CC438_4A0 *box = &D_089CC438->unk4A0;
     s32 n = func_08850EC4(D_089CC438);
     s32 i = *pos;
-    Item *e = &box->items[i];
+    Unk089CC438_4C0 *e = &box->unkA8[i];
 
     if (kind < 5) {
         for (; i < n; i++, e++) {
             (*pos)++;
-            if (e->used != 0 && e->kind == kind && e->id > 0) {
+            if (e->unk0 != 0 && e->unk1 == kind && e->unk2 > 0) {
                 return e;
             }
         }
     } else {
         for (; i < n; i++, e++) {
             (*pos)++;
-            if (e->used != 0 && (e->kind == 5 || e->kind == 6) && e->id > 0) {
+            if (e->unk0 != 0 && (e->unk1 == 5 || e->unk1 == 6) && e->unk2 > 0) {
                 return e;
             }
         }

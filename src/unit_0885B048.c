@@ -32,13 +32,13 @@ extern char *func_088DCEBC(s32, s32);
 extern u8 func_0885B160(s32, s32, char *, s32);
 
 u16 func_0885B048(s32 arg0, u8 mode) {
-    u8 *base;
+    Unk089CC438_4A0 *base;
     char *p;
     u16 n;
     Entry *e;
     unsigned int i;
 
-    base = (u8 *)D_089CC438 + 0x4A0;
+    base = &D_089CC438->unk4A0;
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (!mode) {
         switch ((u8)func_0885B160(arg0, (s32)p, 0, 0)) {
@@ -53,7 +53,7 @@ u16 func_0885B048(s32 arg0, u8 mode) {
     n = 0;
     e = D_089A47D0;
     for (i = 0xAC; i != 0; i--, e++) {
-        if ((base + 0x3FCC)[e->bit >> 3] & (1 << (e->bit & 7))) {
+        if (base->unk3FCC[e->bit >> 3] & (1 << (e->bit & 7))) {
             if (mode == 1) {
                 if (!(e->flags & 1)) {
                     n++;

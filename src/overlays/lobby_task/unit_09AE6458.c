@@ -26,7 +26,7 @@ extern void func_09AEC6A0_lobby_task(char *, s16, s32, s32);
 
 void func_09AE6458_lobby_task(char *self) {
     s32 flags;
-    char *save;
+    Unk089CC438_4A0 *save;
 
     switch (*(u8 *)(self + 0x39)) {
     case 0:
@@ -59,8 +59,8 @@ void func_09AE6458_lobby_task(char *self) {
             func_09AE7A40_lobby_task(self, 0);
             break;
         case 2:
-            save = (char *)D_089CC438 + 0x4A0;
-            func_09AE8338_lobby_task(self, *(u8 *)(self + 0x37) == 0 ? 0 : func_0885E718(D_08A62C54, (u16 *)(save + *(u16 *)(self + 0x42) * 12 + 0xA8)));
+            save = &D_089CC438->unk4A0;
+            func_09AE8338_lobby_task(self, *(u8 *)(self + 0x37) == 0 ? 0 : func_0885E718(D_08A62C54, (u16 *)&save->unkA8[*(u16 *)(self + 0x42)]));
             break;
         }
         func_09AEC6A0_lobby_task(self, ((s16 *)(self + 0x40))[*(u8 *)(self + 0x37)], flags, 0);

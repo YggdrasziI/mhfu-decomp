@@ -62,7 +62,7 @@ u16 func_09AE8438_lobby_task(char *self, u16 btn) {
         }
         func_09AE7AA8_lobby_task(self, (u16 *)(self + 0x42), btn, 0);
         if (!(btn & 0x4000) && (btn & 0x8000)) {
-            *(char **)(self + 0x50) = (char *)D_089CC438 + *(u16 *)(self + 0x42) * 0xC + 0x548;
+            *(char **)(self + 0x50) = (char *)&D_089CC438->unk4A0.unkA8[*(u16 *)(self + 0x42)];
             if (**(u8 **)(self + 0x50) != 0) {
                 *(u8 *)(self + 0x5D) = 2;
                 *(u8 *)(self + 0x54) = 0;

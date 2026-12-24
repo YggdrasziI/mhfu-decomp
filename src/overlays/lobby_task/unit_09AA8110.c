@@ -79,7 +79,7 @@ void func_09AA8110_lobby_task(Menu *o) {
     case 1:
         o->unk29 = 3;
         o->equip = o->cur;
-        equip_copy(&o->unk52, &D_089CC438->unk548[o->equip]);
+        equip_copy(&o->unk52, &D_089CC438->unk4A0.unkA8[o->equip]);
         func_09AA7630_lobby_task(o);
         o->cur = 0;
         o->unk3C = 0;
@@ -89,7 +89,7 @@ void func_09AA8110_lobby_task(Menu *o) {
         o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04F14_lobby_task);
         o->unk29 = 3;
         o->equip = o->cur;
-        equip_copy(&o->unk52, &D_089CC438->unk548[o->equip]);
+        equip_copy(&o->unk52, &D_089CC438->unk4A0.unkA8[o->equip]);
         func_09AA77F0_lobby_task(o);
         o->cur = 0;
         o->unk3C = 0;

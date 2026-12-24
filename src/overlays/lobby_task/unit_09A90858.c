@@ -97,7 +97,7 @@ void func_09A90858_lobby_task(char *self) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_0882DCA0(D_089CBBEC, D_09B04BF0_lobby_task, D_09B04BF2_lobby_task, D_09B04BF4_lobby_task, D_09B04BF6_lobby_task, 0xFF);
-    func_08891474(D_08A631A8, D_09B04BF8_lobby_task, D_09B04BFA_lobby_task, D_09B04C00_lobby_task, D_089CC438->unk696F0);
+    func_08891474(D_08A631A8, D_09B04BF8_lobby_task, D_09B04BFA_lobby_task, D_09B04C00_lobby_task, D_089CC438->unk4A0.unk69250);
     func_09A91220_lobby_task(self, rec);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     str = TXT(D_09B05228_lobby_task[kind]);

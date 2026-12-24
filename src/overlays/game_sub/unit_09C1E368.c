@@ -16,14 +16,6 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned short u16;
 
-typedef struct {
-    char pad0[9];
-    u8 a;
-    char pad1[1];
-    s8 b;
-    char pad2[0x64];
-} Rec;
-
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBEC;
 extern s32 D_09B22D70;
@@ -38,9 +30,9 @@ extern u8 func_08830850(char *, char *);
 void func_09C1E368_game_sub(char *arg0, u8 arg1)
 {
     char buf[0x80];
-    Rec *rec;
+    Unk089CC438_696F4 *rec;
 
-    rec = (Rec *)((char *)D_089CC438 + 0x696F4);
-    sprintf(buf, func_09A7B790(D_09B22D70, D_09B04F48), func_09A7B790(D_09B22D70, D_09B05300[rec[arg1].a]), func_09A7B790(D_09B22D70, D_09B04E08[rec[arg1].b]));
+    rec = &D_089CC438->unk4A0.unk69254;
+    sprintf(buf, func_09A7B790(D_09B22D70, D_09B04F48), func_09A7B790(D_09B22D70, D_09B05300[rec->unk8[arg1].unk1]), func_09A7B790(D_09B22D70, D_09B04E08[rec->unk8[arg1].unk3]));
     func_08830850(D_089CBBEC, buf);
 }

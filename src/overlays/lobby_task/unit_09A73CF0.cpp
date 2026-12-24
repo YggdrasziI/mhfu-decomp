@@ -103,8 +103,8 @@ typedef unsigned long long u64;
 /* Clears entry idx of the 13-entry table and its side data. */
 static inline void clear_entry(u8 idx) {
     memset((char *)D_089CC438 + idx * 0x70 + 0x69BEC, 0, 0x70);
-    D_089CC438->unk6A1A0 &= (u16)~(1 << (u32)idx);
-    D_089CC438->unk6A1A8[(s32)idx] = 0;
+    D_089CC438->unk4A0.unk69D00 &= (u16)~(1 << (u32)idx);
+    D_089CC438->unk4A0.unk69D08[(s32)idx] = 0;
     func_09C26678(D_09CFBBC8);
 }
 
@@ -125,7 +125,7 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
         if (busy() == 0) {
             func_09C1C0F0(D_09CFB898, 6);
             func_09ADC250_lobby_task(D_09B23A98_lobby_task);
-            D_089CC438->unk696F4 = 5;
+            D_089CC438->unk4A0.unk69254.unk0 = 5;
             func_09C1AEC0(D_09CFB898);
             func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
             func_0884D790(D_089CC01C, 0x10, 0);
@@ -154,7 +154,7 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
             s32 i;
 
             for (i = 0; i < 13; i++) {
-                if (D_089CC438->unk69BEC[i].unk0 & 0x10) {
+                if (D_089CC438->unk4A0.unk6974C[i].unk0 & 0x10) {
                     n++;
                 }
             }
@@ -174,7 +174,7 @@ extern "C" void func_09A73CF0_lobby_task(char *arg0) {
             s32 i;
 
             for (i = 0; i < 13; i++) {
-                if ((((D_089CC438->unk69BEC[i].unk0 & 0x10) != 0) ^ 1) == 0) {
+                if ((((D_089CC438->unk4A0.unk6974C[i].unk0 & 0x10) != 0) ^ 1) == 0) {
                     clear_entry(i);
                     found = 1;
                     break;

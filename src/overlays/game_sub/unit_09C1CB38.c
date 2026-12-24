@@ -142,7 +142,7 @@ s32 func_09C1CB38_game_sub(Menu *p)
     char *s;
     s32 k;
 
-    cnt = D_09CCFA1F_game_sub[D_089CC438->unk696FC[0].unk3];
+    cnt = D_09CCFA1F_game_sub[D_089CC438->unk4A0.unk69254.unk8[0].unk3];
     total = func_09C1BFE8_game_sub(p, func_09C1BFA0_game_sub(p));
     if (p->state != 3 && cnt > 8 && (D_08A62C74 & 0xA0)) {
         func_09A7BA50(D_09B22D70, 1);

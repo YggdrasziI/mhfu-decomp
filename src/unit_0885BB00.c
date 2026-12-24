@@ -22,22 +22,12 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct {
-    u16 id;
-    s16 cnt;
-} Slot;
-
-typedef struct {
-    char pad[0x2F88];
-    Slot slot[1];
-} Box;
-
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[][24];
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 s16 func_0885BB00(char *arg0, u16 arg1, s16 arg2, u16 arg3) {
-    Box *box = (Box *)((char *)D_089CC438 + 0x4A0);
+    Unk089CC438_4A0 *box = &D_089CC438->unk4A0;
     s16 rem;
     s16 n;
     s16 i;
@@ -51,17 +41,17 @@ s16 func_0885BB00(char *arg0, u16 arg1, s16 arg2, u16 arg3) {
     n = func_08850EC4(D_089CC438);
     rem = arg2;
     if (arg3 != 0xFFFF) {
-        if (box->slot[arg3].cnt != 0) {
-            if (box->slot[arg3].id == arg1) {
-                if (box->slot[arg3].cnt >= arg2) {
-                    box->slot[arg3].cnt -= arg2;
+        if (box->unk2F88[arg3].unk2 != 0) {
+            if (box->unk2F88[arg3].unk0 == arg1) {
+                if (box->unk2F88[arg3].unk2 >= arg2) {
+                    box->unk2F88[arg3].unk2 -= arg2;
                     rem = 0;
                 } else {
-                    rem -= box->slot[arg3].cnt;
-                    box->slot[arg3].cnt = 0;
+                    rem -= box->unk2F88[arg3].unk2;
+                    box->unk2F88[arg3].unk2 = 0;
                 }
-                if (box->slot[arg3].cnt <= 0) {
-                    box->slot[arg3].id = 0;
+                if (box->unk2F88[arg3].unk2 <= 0) {
+                    box->unk2F88[arg3].unk0 = 0;
                 }
                 if (rem > 0) {
                     rem = func_0885BB00(arg0, arg1, rem, 0xFFFF);
@@ -74,16 +64,16 @@ s16 func_0885BB00(char *arg0, u16 arg1, s16 arg2, u16 arg3) {
         }
     } else {
         for (i = n - 1; i >= 0; i--) {
-            if (box->slot[i].id == arg1) {
-                if (box->slot[i].cnt >= rem) {
-                    box->slot[i].cnt -= rem;
+            if (box->unk2F88[i].unk0 == arg1) {
+                if (box->unk2F88[i].unk2 >= rem) {
+                    box->unk2F88[i].unk2 -= rem;
                     rem = 0;
                 } else {
-                    rem -= box->slot[i].cnt;
-                    box->slot[i].cnt = 0;
+                    rem -= box->unk2F88[i].unk2;
+                    box->unk2F88[i].unk2 = 0;
                 }
-                if (box->slot[i].cnt <= 0) {
-                    box->slot[i].id = 0;
+                if (box->unk2F88[i].unk2 <= 0) {
+                    box->unk2F88[i].unk0 = 0;
                 }
                 if (rem <= 0) {
                     return 0;

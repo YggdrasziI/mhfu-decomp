@@ -91,7 +91,7 @@ void func_08901FDC(void *arg0, u32 from, u32 to) {
         for (; from != to; from++) {
             REC(from) = REC(from + 1);
             HDR(from) = HDR(from + 1);
-            WORD(from) = D_089CC438->unk6A384[from + 1];
+            WORD(from) = D_089CC438->unk4A0.unk69EE4[from + 1];
         }
     }
     REC(to) = rec;

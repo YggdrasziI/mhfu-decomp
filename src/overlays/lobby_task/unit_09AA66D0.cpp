@@ -18,12 +18,12 @@ extern void func_08850910(Unk089CC438 *);
 
 void func_09AA66D0_lobby_task(char *arg0) {
     func_08850910(D_089CC438);
-    D_089CC438->unk30[0].unk30[0] = D_089CC438->unk4C0[0];
-    D_089CC438->unk30[0].unk30[1] = D_089CC438->unk4C0[1];
-    D_089CC438->unk30[0].unk30[2] = D_089CC438->unk4C0[2];
-    D_089CC438->unk30[0].unk30[3] = D_089CC438->unk4C0[3];
-    D_089CC438->unk30[0].unk30[4] = D_089CC438->unk4C0[4];
-    D_089CC438->unk30[0].unk30[5] = D_089CC438->unk4C0[5];
+    D_089CC438->unk30[0].unk30[0] = D_089CC438->unk4A0.unk20[0];
+    D_089CC438->unk30[0].unk30[1] = D_089CC438->unk4A0.unk20[1];
+    D_089CC438->unk30[0].unk30[2] = D_089CC438->unk4A0.unk20[2];
+    D_089CC438->unk30[0].unk30[3] = D_089CC438->unk4A0.unk20[3];
+    D_089CC438->unk30[0].unk30[4] = D_089CC438->unk4A0.unk20[4];
+    D_089CC438->unk30[0].unk30[5] = D_089CC438->unk4A0.unk20[5];
 }
 
 }

@@ -115,7 +115,7 @@ extern "C" void func_088795F4(char *arg0) {
                 add = *(u32 *)(D_08A62CB4 + 0x14) / 20;
             }
             base = D_089CC438;
-            sub = (char *)base + 0x4A0;
+            sub = (char *)&base->unk4A0;
             tot = sub + 0x672B8;
             if (n > 1) {
                 ent = (char *)base + 0x4A58;
@@ -148,13 +148,13 @@ extern "C" void func_088795F4(char *arg0) {
                             break;
                         }
                         if (k != 0 && k < 6) {
-                            D_089CC438->unk6AC3B += 2;
+                            D_089CC438->unk4A0.unk6A79B += 2;
                             cp = (u8 *)((char *)D_089CC438 + 0x6AC3B);
                             if (*cp > 99) {
                                 *cp = 99;
                             }
                         } else {
-                            D_089CC438->unk6AC3C += 1;
+                            D_089CC438->unk4A0.unk6A79C += 1;
                             cp = (u8 *)((char *)D_089CC438 + 0x6AC3C);
                             if (*cp > 99) {
                                 *cp = 99;

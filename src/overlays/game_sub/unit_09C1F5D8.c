@@ -21,8 +21,8 @@ s32 func_09C1F5D8_game_sub(void)
 {
     Unk089CC438 *p = D_089CC438;
 
-    if (p->unk6992C != 1) {
+    if (p->unk4A0.unk69254.unk238 != 1) {
         return -1;
     }
-    return D_09CD0040_game_sub[p->unk6992D][0];
+    return D_09CD0040_game_sub[p->unk4A0.unk69254.unk239][0];
 }

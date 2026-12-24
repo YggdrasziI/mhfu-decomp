@@ -49,7 +49,7 @@ void func_09C1F918_game_sub(char *arg0) {
         if (!func_08855278(D_089CC438, 0x2B)) {
             i = 0;
             do {
-                e = (char *)D_089CC438 + i * 0x70 + 0x69BEC;
+                e = (char *)&D_089CC438->unk4A0.unk6974C[i];
                 if (*(s8 *)e != 0
                     && *(u32 *)(e + 0x3C) + ((u64)*(u32 *)(e + 0x40) << 32) == 0xFFFFFFFFFULL
                     && memcmp((char *)D_089CC438 + 0x67758, e + 0x4E, 0x12) == 0) {
@@ -63,7 +63,7 @@ void func_09C1F918_game_sub(char *arg0) {
         if (!func_08855278(D_089CC438, 0x2C)) {
             n = 0;
             for (i = 0; i < 13; i++) {
-                e = (char *)D_089CC438 + i * 0x70 + 0x69BEC;
+                e = (char *)&D_089CC438->unk4A0.unk6974C[i];
                 if (*(s8 *)e != 0 && *(s16 *)(e + 0x2A) == 7000) {
                     n++;
                 }
@@ -78,9 +78,9 @@ void func_09C1F918_game_sub(char *arg0) {
         if (func_09C1FDF0_game_sub(arg0) != 2) {
             *(u8 *)(arg0 + 0x150) = 2;
             func_09C26678_game_sub(arg0);
-            D_089CC438->unk6A19D[0] = *(u8 *)(arg0 + 0x1E4);
-            D_089CC438->unk6A19D[1] = *(u8 *)(arg0 + 0x1E5);
-            D_089CC438->unk6A19D[2] = *(u8 *)(arg0 + 0x1E6);
+            D_089CC438->unk4A0.unk69CFD[0] = *(u8 *)(arg0 + 0x1E4);
+            D_089CC438->unk4A0.unk69CFD[1] = *(u8 *)(arg0 + 0x1E5);
+            D_089CC438->unk4A0.unk69CFD[2] = *(u8 *)(arg0 + 0x1E6);
         }
         break;
     case 2:

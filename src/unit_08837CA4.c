@@ -32,7 +32,7 @@ s32 func_08837CA4(char *arg0, char *arg1) {
     if ((unsigned int)(*(u8 *)(arg1 + 1) - 5) < 2) {
         return 1;
     }
-    s = (State *)((char *)D_089CC438 + 0x4A0);
+    s = (State *)&D_089CC438->unk4A0;
     r = func_0885CA50(D_08A62C54, arg1);
     m = s->unk13 == 0 ? 1 : 2;
     if (!(*(u8 *)(r + 4) & m)) {

@@ -9,5 +9,5 @@ typedef int s32;
 extern void memset(char *, s32, s32);
 
 void func_08852A50(Unk089CC438 *arg0) {
-    memset((char *)arg0 + 0x30, 0, 0x348);
+    memset((char *)arg0->unk30, 0, 0x348);
 }

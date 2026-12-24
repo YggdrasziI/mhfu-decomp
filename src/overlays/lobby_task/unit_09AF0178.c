@@ -68,7 +68,7 @@ s32 func_09AF0178_lobby_task(Menu *m) {
         if (m->kind == 0 && func_0884FB38(D_089CC438, 0x5D) == 1 && m->mode == 1) {
             u8 first[3] = {0, 3, 8};
 
-            Unk089CC438_696FC *r = &D_089CC438->unk69BEC[m->cur + first[m->page]];
+            Unk089CC438_696FC *r = &D_089CC438->unk4A0.unk6974C[m->cur + first[m->page]];
 
             if (r->unk0 != 0) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);

@@ -44,17 +44,17 @@ void func_09C1DFD0_game_sub(char *arg0)
     s32 n;
     s32 i;
     char (*p)[0x80];
-    char *rec;
+    Unk089CC438_696F4 *rec;
     Unk089CC438 *g;
 
-    rec = (char *)D_089CC438 + 0x696F4;
+    rec = &D_089CC438->unk4A0.unk69254;
     n = 0;
     i = 0;
     p = line;
     do {
         g = D_089CC438;
-        if (((u8 *)((char *)g + i))[0x69942] != 0) {
-            sprintf(*p, func_09A7B790(D_09B22D70, D_09B04F46), func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(rec + *(s8 *)(arg0 + 0xDD + i) * 0x70 + 9)]), func_0885151C(g, D_089ACEEC[*(u8 *)(rec + 0x24E + i)]));
+        if (g->unk4A0.unk69254.unk24E[i] != 0) {
+            sprintf(*p, func_09A7B790(D_09B22D70, D_09B04F46), func_09A7B790(D_09B22D70, D_09B05300[rec->unk8[*(s8 *)(arg0 + 0xDD + i)].unk1]), func_0885151C(g, D_089ACEEC[rec->unk24E[i]]));
             p++;
             n++;
         }

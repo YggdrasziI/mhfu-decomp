@@ -39,7 +39,7 @@ void func_09ABCB48_lobby_task(UnkObj_A *self) {
         }
         break;
     case 0x16:
-        if ((D_089CC438->unk6A23E & 2) != 0) {
+        if ((D_089CC438->unk4A0.unk69D98.unk6 & 2) != 0) {
             if (func_0884FB38(D_089CC438, 0x40) == 0) {
                 *(s32 *)((char *)self + 0x4E0) = D_09B09C44_lobby_task;
             } else {
@@ -49,13 +49,13 @@ void func_09ABCB48_lobby_task(UnkObj_A *self) {
         }
         break;
     case 0x17:
-        if ((D_089CC438->unk6A23E & 1) != 0) {
+        if ((D_089CC438->unk4A0.unk69D98.unk6 & 1) != 0) {
             *(s32 *)((char *)self + 0x4E0) = D_09B09C40_lobby_task;
             self->unk1F4 = 0x638E;
         }
         break;
     case 0x18:
-        if ((D_089CC438->unk6A23E & 4) != 0) {
+        if ((D_089CC438->unk4A0.unk69D98.unk6 & 4) != 0) {
             *(s32 *)((char *)self + 0x4E0) = D_09B09C4C_lobby_task;
             self->unk1F4 = 0x960B;
         }
@@ -68,7 +68,7 @@ void func_09ABCB48_lobby_task(UnkObj_A *self) {
         }
         break;
     case 0x1B:
-        if (D_089CC438->unk6A362 >= 3) {
+        if (D_089CC438->unk4A0.unk69EC0.unk2 >= 3) {
             *(s32 *)((char *)self + 0x4E0) = D_09B09C54_lobby_task;
             self->unk1F4 = 0x638E;
         }

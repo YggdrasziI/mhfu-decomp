@@ -110,7 +110,7 @@ void func_0887D884(char *arg0) {
         x = offsets[*(s32 *)(D_08A631A0 + 0xF7A574)] + 0xF4;
     }
     func_0887D02C(x, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
-    func_088912BC(D_08A631A8, x, 0xF, (s32) ((char *)D_089CC438 + 0x4A0));
+    func_088912BC(D_08A631A8, x, 0xF, (s32)&D_089CC438->unk4A0);
     func_0887941C((s32) arg0, 0x30, (s32) func_09A63198(D_09A44C5C, D_089B5422));
     func_0887D02C(0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B5432), 0x10);
     func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, *(s32 *)(D_08A62CB4 + 0x14));

@@ -60,31 +60,6 @@ typedef struct Menu {
     u8 unk7F;
 } Menu;
 
-typedef struct S3 {
-    s16 x;
-    s16 y;
-    s16 z;
-} S3;
-
-typedef struct Item {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    S3 unk6;
-} Item;
-
-typedef struct Pair {
-    u16 id;
-    s16 num;
-} Pair;
-
-typedef struct Rec {
-    char pad0[0xA8];
-    Item equip[0x3E8];
-    Pair item[1];
-} Rec;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -97,8 +72,8 @@ extern s32 D_0899D1A8[][6];
 extern s32 func_0881C2E4(char *, u8 *, u16, u8);
 extern void func_0884FBA4(Unk089CC438 *, u32);
 extern s32 func_088507F4(Unk089CC438 *, s32);
-extern s32 func_0885DD38(s32, Item *);
-extern s32 func_0885E718(s32, Item *);
+extern s32 func_0885DD38(s32, Unk089CC438_4C0 *);
+extern s32 func_0885E718(s32, Unk089CC438_4C0 *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
 extern u8 func_09AE7E30_lobby_task(Menu *, u16);
@@ -109,7 +84,7 @@ extern s32 func_09AE8718_lobby_task(Menu *, u16);
 extern s32 func_09AEA948_lobby_task(Menu *, u16, s32);
 extern u16 func_09AEC4B0_lobby_task(Menu *, u16, u8);
 
-static inline u8 has_kind(Item *e) {
+static inline u8 has_kind(Unk089CC438_4C0 *e) {
     if (func_0885E718(D_08A62C54, e) == 0) {
         return 0;
     }
@@ -117,7 +92,7 @@ static inline u8 has_kind(Item *e) {
 }
 
 u16 func_09AE2FF0_lobby_task(Menu *arg0, u16 arg1) {
-    Rec *rec = (Rec *)((char *)D_089CC438 + 0x4A0);
+    Unk089CC438_4A0 *rec = &D_089CC438->unk4A0;
     u8 ok;
     s8 r;
 
@@ -182,7 +157,7 @@ u16 func_09AE2FF0_lobby_task(Menu *arg0, u16 arg1) {
                             *(u16 *)(D_089CBBEC + 0x5FC) = 0x19;
                             arg0->unk3A = 2;
                             arg0->unk47 = 0;
-                            arg0->unk48 = D_0899D1A8[rec->item[arg0->unk40[0]].id][0];
+                            arg0->unk48 = D_0899D1A8[rec->unk2F88[arg0->unk40[0]].unk0][0];
                         } else {
                             arg0->unk58 = 1;
                             *(u16 *)(D_089CBBEC + 0x5FC) = 0x18;
@@ -192,11 +167,11 @@ u16 func_09AE2FF0_lobby_task(Menu *arg0, u16 arg1) {
                 } else {
                     r = func_09AE8718_lobby_task(arg0, arg0->unk40[1]);
                     if (r > 0) {
-                        Item *e = &rec->equip[arg0->unk40[1]];
+                        Unk089CC438_4C0 *e = &rec->unkA8[arg0->unk40[1]];
                         *(u16 *)(D_089CBBEC + 0x5FC) = 0x19;
                         arg0->unk3A = 2;
                         arg0->unk47 = has_kind(e);
-                        arg0->unk48 = func_0885DD38(D_08A62C54, &rec->equip[arg0->unk40[1]]);
+                        arg0->unk48 = func_0885DD38(D_08A62C54, &rec->unkA8[arg0->unk40[1]]);
                         ok = 1;
                     } else {
                         ok = 0;
@@ -229,7 +204,7 @@ u16 func_09AE2FF0_lobby_task(Menu *arg0, u16 arg1) {
                 break;
             }
             arg1 = 0;
-            arg0->unk48 = arg0->unk58 * D_0899D1A8[rec->item[arg0->unk40[arg0->unk37]].id][0];
+            arg0->unk48 = arg0->unk58 * D_0899D1A8[rec->unk2F88[arg0->unk40[arg0->unk37]].unk0][0];
             arg0->unk3A++;
             arg0->unk47 = 0;
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -260,13 +235,13 @@ u16 func_09AE2FF0_lobby_task(Menu *arg0, u16 arg1) {
                     func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
                 } else {
                     if (arg0->unk37 == 0) {
-                        if (D_0899D19B[rec->item[arg0->unk40[arg0->unk37]].id][0] == 0xFF) {
-                            rec->item[arg0->unk40[arg0->unk37]].id = 0;
-                            rec->item[arg0->unk40[arg0->unk37]].num = 0;
+                        if (D_0899D19B[rec->unk2F88[arg0->unk40[arg0->unk37]].unk0][0] == 0xFF) {
+                            rec->unk2F88[arg0->unk40[arg0->unk37]].unk0 = 0;
+                            rec->unk2F88[arg0->unk40[arg0->unk37]].unk2 = 0;
                         } else {
-                            rec->item[arg0->unk40[arg0->unk37]].num -= arg0->unk58;
-                            if (rec->item[arg0->unk40[arg0->unk37]].num == 0) {
-                                rec->item[arg0->unk40[arg0->unk37]].id = 0;
+                            rec->unk2F88[arg0->unk40[arg0->unk37]].unk2 -= arg0->unk58;
+                            if (rec->unk2F88[arg0->unk40[arg0->unk37]].unk2 == 0) {
+                                rec->unk2F88[arg0->unk40[arg0->unk37]].unk0 = 0;
                             }
                         }
                     } else {

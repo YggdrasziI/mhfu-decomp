@@ -13,17 +13,6 @@ typedef int s32;
 /* Item page of the menu: picks one of the 24 pouch entries (+0x46), its
  * quantity (+0x58) and sends it to the box; returns the pad bits left. */
 
-typedef struct Item {
-    u16 id;
-    s16 n;
-} Item;
-
-typedef struct Save {
-    char pad0[0x2F88];
-    Item box[1000];
-    Item pouch[24];
-} Save;
-
 typedef struct ItemData {
     char pad0[0x16];
     u16 unk16;
@@ -71,18 +60,18 @@ extern void func_088D893C(char *);
 extern char *func_088DCEBC(s32, s32);
 extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
 extern void func_09AE7AA8_lobby_task(Menu *, u16 *, u16, s8);
-extern u8 func_09AE7F08_lobby_task(Menu *, Item *);
+extern u8 func_09AE7F08_lobby_task(Menu *, Unk089CC438_390 *);
 extern void func_09AE7F70_lobby_task(Menu *, u16, u8);
 
 #define SOUND(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)
 #define HELP (*(u16 *)(D_089CBBEC + 0x5FC))
 
 u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
-    Item *e;
+    Unk089CC438_390 *e;
     u8 bad;
-    Save *s = (Save *)((char *)D_089CC438 + 0x4A0);
+    Unk089CC438_4A0 *s = &D_089CC438->unk4A0;
     s32 r;
-    Item *b;
+    Unk089CC438_390 *b;
     s32 i;
 
     switch (arg0->unk39) {
@@ -121,10 +110,10 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                 break;
             }
             func_0881C098(D_089CBBEC, &arg0->cursor, pad, 0x18);
-            e = &s->pouch[arg0->cursor];
+            e = &s->unk3F28[arg0->cursor];
             HELP = 0;
-            if (e->id != 0) {
-                if (func_0885C498(D_08A62C50, e->id) == 0) {
+            if (e->unk0 != 0) {
+                if (func_0885C498(D_08A62C50, e->unk0) == 0) {
                     HELP = 2;
                     bad = 1;
                 }
@@ -133,9 +122,9 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
             }
             if (arg0->unk5D != 0) {
                 if (pad & 0xA000) {
-                    ItemData *d = &D_0899D198[e->id];
+                    ItemData *d = &D_0899D198[e->unk0];
 
-                    if (e->id != 0 && d->unk16 != 0) {
+                    if (e->unk0 != 0 && d->unk16 != 0) {
                         s8 *f = (s8 *)(D_089CBBEC + 0x5FF);
 
                         if (*f == 0) {
@@ -195,20 +184,20 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
         }
         if (pad & 0x4000) {
             if (bad == 0) {
-                arg0->id = s->pouch[arg0->cursor].id;
+                arg0->id = s->unk3F28[arg0->cursor].unk0;
                 if (arg0->unk3A == 0) {
-                    arg0->count = s->pouch[arg0->cursor].n;
+                    arg0->count = s->unk3F28[arg0->cursor].unk2;
                 }
-                r = func_08853ABC(D_089CC438, s->pouch[arg0->cursor].id, arg0->count, 0xFFFF);
+                r = func_08853ABC(D_089CC438, s->unk3F28[arg0->cursor].unk0, arg0->count, 0xFFFF);
                 if (r == 0) {
-                    s->pouch[arg0->cursor].n -= arg0->count;
-                    if (s->pouch[arg0->cursor].n == 0) {
-                        s->pouch[arg0->cursor].id = 0;
+                    s->unk3F28[arg0->cursor].unk2 -= arg0->count;
+                    if (s->unk3F28[arg0->cursor].unk2 == 0) {
+                        s->unk3F28[arg0->cursor].unk0 = 0;
                     }
                     arg0->result = 1;
                     SOUND(1, 0x88);
                 } else {
-                    s->pouch[arg0->cursor].n -= (s16)(arg0->count - r);
+                    s->unk3F28[arg0->cursor].unk2 -= (s16)(arg0->count - r);
                     arg0->result = 2;
                     SOUND(0, 0x15);
                 }
@@ -219,8 +208,8 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                 arg0->unk39++;
                 arg0->unk40 = 0;
                 i = func_08850EC4(D_089CC438) - 1;
-                for (b = &s->box[i]; i != 0; i--, b--) {
-                    if (b->id == arg0->id) {
+                for (b = &s->unk2F88[i]; i != 0; i--, b--) {
+                    if (b->unk0 == arg0->id) {
                         arg0->unk40 = i;
                         break;
                     }
@@ -242,8 +231,8 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
             arg0->unk5D = 0;
             arg0->unk5E = 0xFF;
             arg0->flags &= ~1;
-            e = &s->pouch[arg0->cursor];
-            if (e->id == 0 || e->n < 2) {
+            e = &s->unk3F28[arg0->cursor];
+            if (e->unk0 == 0 || e->unk2 < 2) {
                 arg0->unkA0 = 0;
             }
             SOUND(0, 9);

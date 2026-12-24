@@ -45,7 +45,7 @@ s8 func_09A87680_lobby_task(Menu *arg0) {
         return 0;
     }
     if (func_09A8E150_lobby_task(arg0) == 0) {
-        rank = D_089CC438->unk44BC;
+        rank = D_089CC438->unk4A0.unk401C;
         if (rank == 0) {
             return 2;
         }

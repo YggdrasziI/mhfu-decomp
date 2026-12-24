@@ -182,7 +182,7 @@ void func_0883A07C(char *arg0, s32 arg1, char *arg2) {
             func_088920A8(D_08A631A8, (s16)D_0893B3C4[0] + D_0893B3CC, (s16)D_0893B3C4[1] + D_0893B3CE + D_0893B3CA * (i + 1), func_0885151C(D_089CC438, D_089AC8E0),
                           func_0885C968(D_08A62C54, k, set->sub[k].c));
         }
-        cur = (Set *)((char *)D_089CC438 + 0x4A0);
+        cur = (Set *)&D_089CC438->unk4A0;
         dst = (Big *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         COPY(saved, cur->main);
         for (j = 0; j < 5; j++) {

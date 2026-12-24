@@ -33,7 +33,7 @@ void func_09C2A068_game_sub(s32 *a0) {
         D_089CC438->unk390[i].unk0 = 0;
         ((G *)D_089CC438)->e[i].b = 0;
     }
-    r = &D_089CC438->unk6A2E8[*a0];
+    r = &D_089CC438->unk4A0.unk69D98.unkB0[*a0];
     for (j = 0; j < 12; j++) {
         if (r->unk4[j] == 0) break;
         D_089CC438->unk390[j].unk0 = r->unk4[j];

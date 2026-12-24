@@ -166,7 +166,7 @@ s32 func_088BBE58(char *arg0) {
                 memcpy(arg0 + 0x988, *(char **)(arg0 + 0x94C) + 0x16A0E0, 8);
                 memcpy(*(char **)(arg0 + 0x94C), (char *)D_089CC438 + 0x6ADD8, 0xE);
                 memcpy(*(char **)(arg0 + 0x94C) + 0x10, (char *)D_089CC438 + 0x6ADE8, 0x14);
-                memcpy(*(char **)(arg0 + 0x94C) + *(s32 *)(arg0 + 0x97C) * 0x6B100 + 0x1000, (char *)D_089CC438 + 0x4A0, 0x6A938);
+                memcpy(*(char **)(arg0 + 0x94C) + *(s32 *)(arg0 + 0x97C) * 0x6B100 + 0x1000, (char *)&D_089CC438->unk4A0, 0x6A938);
                 (*(char **)(arg0 + 0x94C))[*(s32 *)(arg0 + 0x97C) * 0x6B100 + 0x1012] = 1;
                 *(s32 *)(*(char **)(arg0 + 0x94C) + 0x24) = *(s32 *)(arg0 + 0x97C) + 1;
                 *(u8 *)(arg0 + 0x9A2) = 1;

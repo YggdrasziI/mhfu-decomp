@@ -54,7 +54,7 @@ extern void func_09A9ED58_lobby_task(Talk *, char *, s32);
 
 void func_09A9EA38_lobby_task(Talk *p, char *a1, s32 a2) {
     s32 idx = *(u16 *)(a1 + 0x1E6);
-    Rec *r = (Rec *)&D_089CC438->unk69BEC[idx];
+    Rec *r = (Rec *)&D_089CC438->unk4A0.unk6974C[idx];
 
     if (a2 != 0) {
         if (((r->flags & 2) && !(r->flags & 1)) || ((r->flags & 8) && !(r->flags & 4)) ||

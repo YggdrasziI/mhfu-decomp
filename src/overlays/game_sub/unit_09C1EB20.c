@@ -23,14 +23,14 @@ extern Unk089CC438 *D_089CC438;
 
 s32 func_09C1EB20_game_sub(s32 a, u8 b)
 {
-    char *base;
+    Unk089CC438_4A0 *base;
     s32 i;
     char *p;
     Slot *e;
 
-    base = (char *)D_089CC438 + 0x4A0;
+    base = &D_089CC438->unk4A0;
     i = 0;
-    p = base;
+    p = (char *)base;
     do {
         e = (Slot *)(p + 0x69518);
         if (e->used != 0 && e->id == b) {
@@ -39,7 +39,7 @@ s32 func_09C1EB20_game_sub(s32 a, u8 b)
         i++;
         p += 0x70;
     } while (i < 5);
-    e = (Slot *)(base + 0x694A8);
+    e = (Slot *)&base->unk694A8;
     if (e->used != 0 && e->id == b) {
         return 1;
     }

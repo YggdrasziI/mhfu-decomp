@@ -16,11 +16,11 @@ typedef struct {
 
 int func_08852DF8(Unk089CC438 *o) {
     short i = 0;
-    char *base = (char *)o + 0x4A0;
+    Unk089CC438_4A0 *base = &o->unk4A0;
     int offset = 0;
 
     do {
-        if (((Slot *)(base + offset))->value == 0) {
+        if (((Slot *)((char *)base + offset))->value == 0) {
             return 1;
         }
         i++;

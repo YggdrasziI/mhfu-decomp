@@ -47,7 +47,7 @@ void func_088727CC(char *arg0, char *arg1) {
     g = D_089CC438;
     k = rank(arg0);
     if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
-        p = &g->unk6A54A[k][idx];
+        p = &g->unk4A0.unk6A0AA[k][idx];
     } else {
         p = (Unk089CC438_6A54A *)((char *)g + 0x388);
     }

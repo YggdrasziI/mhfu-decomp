@@ -239,7 +239,7 @@ extern "C" void func_09A638E0_arcade_task(char *arg0) {
                 u8 rank = *(u8 *)(func_09A6DE38_arcade_task(arg0, (*(u16 **)(arg0 + 0xD0))[*(s8 *)(arg0 + 0x9C)]) + 0x1D);
 
                 SE(0, 0x13);
-                if (D_089CC438->unk44BC >= rank) {
+                if (D_089CC438->unk4A0.unk401C >= rank) {
                     SET_STATE(func_09A64558_arcade_task);
                     *(s8 *)(arg0 + 0x8D) = 0;
                     if (online() != 0 && *(s32 *)(arg0 + 0xB0) != 0) {

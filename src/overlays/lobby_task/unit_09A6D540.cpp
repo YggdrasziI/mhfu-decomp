@@ -84,7 +84,7 @@ extern "C" void func_09A6D540_lobby_task(char *arg0) {
         STATE(arg0)++;
     case 2:
         func_08852A60(D_089CC438);
-        func_08899954(D_09A0B544, (char *)D_089CC438 + 0x4A0, (char *)D_089CC438 + 0x40, 0x7C);
+        func_08899954(D_09A0B544, (char *)&D_089CC438->unk4A0, (char *)D_089CC438 + 0x40, 0x7C);
         func_0889942C(D_09A0B544, arg0 + 0x50);
         STATE(arg0)++;
         break;

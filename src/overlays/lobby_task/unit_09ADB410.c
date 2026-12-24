@@ -17,7 +17,7 @@ static inline u16 res_id(u8 i) {
     u16 id = i + 0x150B;
 
     if (i == 4) {
-        id += D_089CC438->unk6A5EB;
+        id += D_089CC438->unk4A0.unk6A14B;
     }
     return id;
 }

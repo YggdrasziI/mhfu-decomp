@@ -37,7 +37,7 @@ typedef struct Game {
 void func_09AD2D50_lobby_task(char *p) {
     if (*(s16 *)(p + 0x4F6) < D_09B089C0_lobby_task[*(u16 *)(p + 0x1E6)]) {
         *(s16 *)(p + 0x4F6) += 1;
-    } else if (*(s8 *)(&((Ent *)((char *)D_089CC438 + 0x696FC))[*(u16 *)(p + 0x1E6)].state) == 3) {
+    } else if (*(s8 *)(&((Unk089CC438_696FC *)D_089CC438->unk4A0.unk69254.unk8)[*(u16 *)(p + 0x1E6)].unk0) == 3) {
         switch (*(u16 *)(p + 0x1E6)) {
         case 0:
             func_09AD2ED0_lobby_task(p);

@@ -113,7 +113,7 @@ s32 func_09C19580_game_sub(char *p, u16 id)
     case 0x6D:
         return func_0884FE80(D_089CC438, 0x2BDA);
     case 0x1E:
-        return (D_089CC438->unk696EC >= 0x1D4C);
+        return (D_089CC438->unk4A0.unk6924C >= 0x1D4C);
     case 0x1F:
         return func_09C1A820_game_sub(p, 0, 2);
     case 0x20:
@@ -178,7 +178,7 @@ s32 func_09C19580_game_sub(char *p, u16 id)
         }
         break;
     case 0x38:
-        if ((u8)func_0884FE80(D_089CC438, 0x283E) == 1 && D_089CC438->unk696EC >= 5000) {
+        if ((u8)func_0884FE80(D_089CC438, 0x283E) == 1 && D_089CC438->unk4A0.unk6924C >= 5000) {
             return 1;
         }
         break;
@@ -189,21 +189,21 @@ s32 func_09C19580_game_sub(char *p, u16 id)
     case 0x3B:
         return func_0884FE80(D_089CC438, 0x28AB);
     case 0x3C:
-        if ((u8)func_0884FE80(D_089CC438, 0x28A1) == 1 && D_089CC438->unk696EC >= 10000) {
+        if ((u8)func_0884FE80(D_089CC438, 0x28A1) == 1 && D_089CC438->unk4A0.unk6924C >= 10000) {
             return 1;
         }
         break;
     case 0x3D:
         return func_0884FE80(D_089CC438, 0x28AD);
     case 0x3E:
-        if ((u8)func_0884FE80(D_089CC438, 0x28A1) == 1 && D_089CC438->unk696EC >= 15000) {
+        if ((u8)func_0884FE80(D_089CC438, 0x28A1) == 1 && D_089CC438->unk4A0.unk6924C >= 15000) {
             return 1;
         }
         break;
     case 0x3F:
         return func_0884FE80(D_089CC438, 0x28AF);
     case 0x40:
-        if ((u8)func_0884FE80(D_089CC438, 0x2905) == 1 && D_089CC438->unk696EC >= 20000) {
+        if ((u8)func_0884FE80(D_089CC438, 0x2905) == 1 && D_089CC438->unk4A0.unk6924C >= 20000) {
             return 1;
         }
         break;
@@ -300,7 +300,7 @@ s32 func_09C19580_game_sub(char *p, u16 id)
     case 0x5B:
         return func_08850044(D_089CC438, 0x40, 1);
     case 0x5C:
-        if (D_089CC438->unk6A37C >= 50) {
+        if (D_089CC438->unk4A0.unk69EC0.unk1C >= 50) {
             return 1;
         }
         break;

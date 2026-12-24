@@ -15,12 +15,12 @@ extern u32 D_0899C514;
 extern u8 func_0884FCB0(Unk089CC438 *);
 
 void func_08852E38(Unk089CC438 *arg0, u8 *arg1, u32 *arg2, u32 *arg3) {
-    char *q = (char *)arg0 + 0x4A0;
+    Unk089CC438_4A0 *q = &arg0->unk4A0;
     u32 *p;
 
-    *arg2 = *(u32 *)(q + 0x6924C);
+    *arg2 = q->unk6924C;
     for (p = D_0899C49C; *p != D_0899C514; p++) {
-        if (*(u32 *)(q + 0x6924C) < *p) {
+        if (q->unk6924C < *p) {
             break;
         }
     }

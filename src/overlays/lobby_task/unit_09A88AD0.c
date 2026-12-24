@@ -63,7 +63,7 @@ s32 func_09A88AD0_lobby_task(Board *o, u16 id) {
     Quest *q;
 
     q = func_09A87D08_lobby_task(o, id);
-    if (D_089CC438->unk696F0 < q->fee) {
+    if (D_089CC438->unk4A0.unk69250 < q->fee) {
         return 1;
     }
     D_089CC438->unk47C = q->fee;

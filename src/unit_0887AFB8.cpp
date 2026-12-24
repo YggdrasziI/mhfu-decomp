@@ -105,7 +105,7 @@ void func_0887AFB8(char *arg0) {
         func_08892004(D_08A631A8, func_09A63198(D_09A44C5C, D_089B540A));
     case 5:
     case 6:
-        len = D_089CC438->unk4A58[92].unk404[D_089CC438->unk6AF12];
+        len = D_089CC438->unk4A0.unk45B8[92].unk404[D_089CC438->unk6AF12];
         func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, len);
         if (*(s16 *)(arg0 + 0xAC) != 0) {
             func_08890E38(D_08A631A8, 5);
@@ -130,7 +130,7 @@ void func_0887AFB8(char *arg0) {
         func_08890E38(D_08A631A8, 0);
     case 2:
         func_08890E38(D_08A631A8, 2);
-        func_088912BC(D_08A631A8, pos[0], pos[1], (s32) ((char *)D_089CC438 + 0x4A0));
+        func_088912BC(D_08A631A8, pos[0], pos[1], (s32)&D_089CC438->unk4A0);
         if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0 && src != 0 && *(u16 *)src != 0) {
             func_08890E38(D_08A631A8, 0xE);
             n = func_088167F4(D_089CBBE8, src);
@@ -175,10 +175,10 @@ void func_0887AFB8(char *arg0) {
     s16 dx2[7] = {0, 0, 0, 0, 0, 0x1C, 0};
     s32 x2 = dx2[*(s32 *)(D_08A631A0 + 0xF7A574)] + 0xF4;
     func_0887D02C(x2, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
-    func_088912BC(D_08A631A8, x2, 0xF, (s32) ((char *)D_089CC438 + 0x4A0));
+    func_088912BC(D_08A631A8, x2, 0xF, (s32)&D_089CC438->unk4A0);
     func_0887D02C(0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B540C), 0x10);
     func_0887D02C(0xF4, 0xD2, func_09A63198(D_09A44C5C, D_089B5418), 0x10);
-    func_08891474(D_08A631A8, 0xF4, 0xD2, &D_089A891C, D_089CC438->unk696E8);
+    func_08891474(D_08A631A8, 0xF4, 0xD2, &D_089A891C, D_089CC438->unk4A0.unk69248);
 }
 
 }

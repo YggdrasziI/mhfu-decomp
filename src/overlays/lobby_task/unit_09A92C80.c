@@ -47,7 +47,7 @@ extern Unk089CC438 *D_089CC438;
 extern void *memset(void *, int, unsigned int);
 
 void func_09A92C80_lobby_task(Menu *o) {
-    Unk089CC438_6A2E8 *r = (Unk089CC438_6A2E8 *)D_089CC438->unk6A2E8;
+    Unk089CC438_6A2E8 *r = (Unk089CC438_6A2E8 *)D_089CC438->unk4A0.unk69D98.unkB0;
 
     o->oldId[0] = r[0].unk0;
     o->oldNum[0] = r[0].unk2;

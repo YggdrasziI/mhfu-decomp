@@ -19,7 +19,7 @@ void func_088266CC(char *arg0, char *arg1) {
     if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 1) {
         p = D_09A0B544 + *(u8 *)(arg1 + 0x1E6) * 200 + 0xBC8;
     } else {
-        p = (char *)D_089CC438 + 0x4A0;
+        p = (char *)&D_089CC438->unk4A0;
     }
     func_088911A0(D_08A631A8, p);
 }

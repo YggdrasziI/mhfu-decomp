@@ -21,7 +21,7 @@ typedef struct {
 extern u8 func_08850C9C(Unk089CC438 *, u16);
 
 s32 func_088507F4(Unk089CC438 *arg0, s32 arg1) {
-    char *base = (char *)arg0 + 0x4A0;
+    char *base = (char *)&arg0->unk4A0;
     Entry *e;
 
     if (func_08850C9C(arg0, arg1) == 0) {

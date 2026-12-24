@@ -26,7 +26,7 @@ s32 *func_09C1C3D8_game_sub(void *p, s32 idx, s32 flag) {
     if (idx >= func_09C1B600_game_sub(p)) {
         return D_09CCF558_game_sub[0];
     }
-    e = (char *)D_089CC438 + idx * 0x70 + 0x696FC;
+    e = (char *)&D_089CC438->unk4A0.unk69254.unk8[idx];
     v = D_09CCF41F_game_sub[*(s8 *)(e + 6)][0];
     v = (s8)(v + *(s8 *)(e + 0xD)) * 2;
     lvl = *(s8 *)(e + 3);

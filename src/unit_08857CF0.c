@@ -5,12 +5,14 @@
 
 /* func_08857CF0: sets a bit of a bit set. */
 
+#include "unk_game.h"
+
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-void func_08857CF0(char *o, u16 bit) {
+void func_08857CF0(Unk089CC438_4A0 *o, u16 bit) {
     u32 b = bit;
-    int *w = (int *)(o + 0x6A7B4) + (b >> 5);
+    int *w = (int *)o->unk6A7B4 + (b >> 5);
 
     *w |= 1 << (b & 0x1F);
 }

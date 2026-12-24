@@ -285,7 +285,7 @@ void func_09A5F500_gallery_task(Task *p) {
                 g = D_089CC438;
                 ((char *)g)[0x30] = 1;
                 ((char *)g)[0x40] = ((char *)g)[0x41] = ((char *)g)[0x42] = ((char *)g)[0x43] = ((char *)g)[0x44] = 0;
-                q = (char *)g + 0x30;
+                q = (char *)g->unk30;
                 memset(q + 0x2C, 0, 4);
                 memset(q + 0x30, 0, 0xC);
                 j = 0;

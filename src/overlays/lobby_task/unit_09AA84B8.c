@@ -64,7 +64,7 @@ extern void func_0885E9F8(char *, Unk089CC438_4C0 *, s32);
 
 void func_09AA84B8_lobby_task(Menu *o) {
     Entry *e = &o->list[o->cur];
-    Unk089CC438_4C0 *q = &D_089CC438->unk548[o->equip];
+    Unk089CC438_4C0 *q = &D_089CC438->unk4A0.unkA8[o->equip];
 
     func_08853ABC(D_089CC438, e->id, 1, 0xFFFF);
     func_09A7B178_lobby_task(D_09B22D70_lobby_task, 16);

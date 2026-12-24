@@ -188,7 +188,7 @@ void func_09AA2558_lobby_task(Forge *o) {
         o->list = o->ent;
     } else {
         for (i = 0; i < n; i++) {
-            slot_copy(&sl, &D_089CC438->unk548[i]);
+            slot_copy(&sl, &D_089CC438->unk4A0.unkA8[i]);
             if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
                 e->state = 2;
             } else {

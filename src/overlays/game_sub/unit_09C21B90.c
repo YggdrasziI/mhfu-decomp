@@ -27,7 +27,7 @@ s32 func_09C21B90_game_sub(char *p)
     if (func_0881C2E4(D_089CBBEC, (u8 *)(p + 0x155), pad, 6) == 0) {
         if (pad & 0x4000) {
             if (*(u8 *)(p + 0x155) == 5) {
-                q = (u8 *)D_089CC438->unk6A19D + *(u8 *)(p + 0x154);
+                q = (u8 *)D_089CC438->unk4A0.unk69CFD + *(u8 *)(p + 0x154);
                 if (*q == 0) {
                     func_09A7BA50(D_09B22D70, 7);
                     return 2;
@@ -36,7 +36,7 @@ s32 func_09C21B90_game_sub(char *p)
                 *(u8 *)((char *)*(u8 *)(p + 0x154) + (s32)p + 0x1E4) = 0;
             } else {
                 s32 n = *(u8 *)(p + 0x155) + 1;
-                q = (u8 *)D_089CC438->unk6A19D + *(u8 *)(p + 0x154);
+                q = (u8 *)D_089CC438->unk4A0.unk69CFD + *(u8 *)(p + 0x154);
                 if (*q == n) {
                     func_09A7BA50(D_09B22D70, 7);
                     return 2;

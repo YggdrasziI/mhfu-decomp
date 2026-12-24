@@ -12,5 +12,5 @@ extern Unk089CC438 *D_089CC438;
 
 s32 func_09C1B888_game_sub(s32 a0)
 {
-    return D_089CC438->unk69936;
+    return D_089CC438->unk4A0.unk69254.unk242;
 }

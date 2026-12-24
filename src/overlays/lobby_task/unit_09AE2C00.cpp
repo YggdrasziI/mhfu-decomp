@@ -59,31 +59,6 @@ typedef struct Menu {
     u8 unk7F;
 } Menu;
 
-typedef struct S3 {
-    s16 x;
-    s16 y;
-    s16 z;
-} S3;
-
-typedef struct Item {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    S3 unk6;
-} Item;
-
-typedef struct Pair {
-    u16 id;
-    s16 num;
-} Pair;
-
-typedef struct Rec {
-    char pad0[0xA8];
-    Item equip[0x3E8];
-    Pair item[1];
-} Rec;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -141,17 +116,17 @@ u16 func_09AE2C00_lobby_task(Menu *arg0, u16 arg1) {
                     arg1 = 0;
                 } else if (arg1 & 0x4000) {
                     if (arg0->unk40[arg0->unk37] != arg0->unk44) {
-                        Rec *rec = (Rec *)((char *)D_089CC438 + 0x4A0);
+                        Unk089CC438_4A0 *rec = &D_089CC438->unk4A0;
                         if (arg0->unk37 == 0) {
-                            Pair t;
-                            t = rec->item[arg0->unk40[arg0->unk37]];
-                            rec->item[arg0->unk40[arg0->unk37]] = rec->item[arg0->unk44];
-                            rec->item[arg0->unk44] = t;
+                            Unk089CC438_390 t;
+                            t = rec->unk2F88[arg0->unk40[arg0->unk37]];
+                            rec->unk2F88[arg0->unk40[arg0->unk37]] = rec->unk2F88[arg0->unk44];
+                            rec->unk2F88[arg0->unk44] = t;
                         } else {
-                            Item t;
-                            t = rec->equip[arg0->unk40[arg0->unk37]];
-                            rec->equip[arg0->unk40[arg0->unk37]] = rec->equip[arg0->unk44];
-                            rec->equip[arg0->unk44] = t;
+                            Unk089CC438_4C0 t;
+                            t = rec->unkA8[arg0->unk40[arg0->unk37]];
+                            rec->unkA8[arg0->unk40[arg0->unk37]] = rec->unkA8[arg0->unk44];
+                            rec->unkA8[arg0->unk44] = t;
                             func_09AEA800_lobby_task(arg0, arg0->unk44, arg0->unk40[arg0->unk37]);
                         }
                         arg0->unk3A = 0;

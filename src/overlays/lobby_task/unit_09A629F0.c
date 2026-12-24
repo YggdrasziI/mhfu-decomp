@@ -64,7 +64,7 @@ extern u8 D_09B02D00_lobby_task[][4];
 void func_09A629F0_lobby_task(char *arg0) {
     Box box;
     char *s;
-    char *rec;
+    Unk089CC438_4A0 *rec;
     s16 x;
     s16 y;
     u16 *tbl;
@@ -77,10 +77,10 @@ void func_09A629F0_lobby_task(char *arg0) {
         tbl = D_09B01B18_lobby_task;
         x = box.hC;
         y = box.hE;
-        rec = (char *)D_089CC438 + 0x4A0;
+        rec = &D_089CC438->unk4A0;
         for (i = 0; i < D_09B02CF2_lobby_task; i++, tbl++) {
             func_0882BBE8(D_089CBBEC, x, y - 1, D_09B02D00_lobby_task[i], 0x1BE);
-            func_08890E38(D_08A631A8, i == *(u8 *)(rec + 0x15) ? 5 : 0);
+            func_08890E38(D_08A631A8, i == rec->unk15 ? 5 : 0);
             func_08891474(D_08A631A8, x + 0x12, y, D_09B02C48_lobby_task,
                           func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, *tbl));
             y += box.h10;

@@ -84,7 +84,7 @@ void func_09A824B8_lobby_task(char *self) {
         {
         u16 title[2] = {0xF0, 0x20};
         func_08890E38(D_08A631A8, 5);
-        if (D_089CC438->unk4C0[0].unk1 == 6) {
+        if (D_089CC438->unk4A0.unk20[0].unk1 == 6) {
             func_08891474(D_08A631A8, title[0], title[1], D_09B04160_lobby_task,
                           func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E58_lobby_task));
         } else {

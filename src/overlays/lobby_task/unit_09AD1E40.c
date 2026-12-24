@@ -47,7 +47,7 @@ void func_09AD1E40_lobby_task(char *self, s32 mode) {
         U8(0x4EE) = 0;
         F32(0x200) = 65.0f * U16(0x1E6) + 4900.0f;
         func_09C1B7B0(D_09CFB898, U16(0x1E6), 1);
-        if (D_089CC438->unk696FC[U16(0x1E6)].unk0 == 3) {
+        if (D_089CC438->unk4A0.unk69254.unk8[U16(0x1E6)].unk0 == 3) {
             U8(0x4FB) = 1;
             F32(0x204) = 90.0f;
             F32(0x208) = 4940.0f;

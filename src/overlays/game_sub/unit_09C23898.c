@@ -25,7 +25,7 @@ extern void func_09C257C8_game_sub(char *);
 static inline void draw(char *a0)
 {
     func_08833290(D_089CBBEC, 0x10, 2,
-                  (s32)&D_089CC438->unk69BEC[*(u8 *)(a0 + 0x154) + D_09CF9460_game_sub[*(s8 *)(a0 + 0x158)]], 0);
+                  (s32)&D_089CC438->unk4A0.unk6974C[*(u8 *)(a0 + 0x154) + D_09CF9460_game_sub[*(s8 *)(a0 + 0x158)]], 0);
 }
 
 void func_09C23898_game_sub(char *a0)

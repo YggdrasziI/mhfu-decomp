@@ -59,19 +59,19 @@ static inline u8 isOpen(char *p) {
 }
 
 void func_09A64840_lobby_task(Menu *arg0) {
-    u8 *rec;
+    Unk089CC438_6A238 *rec;
     Ent *e;
     u16 id;
     s32 n;
 
     e = arg0->ent;
-    rec = (u8 *)((char *)D_089CC438 + 0x6A238);
+    rec = &D_089CC438->unk4A0.unk69D98;
     memset(arg0->unk160, 0, 0x144);
     if (arg0->kind == 0) {
         for (n = 0; (id = D_09B02E78_lobby_task[n]) != 0xFFFF; n++) {
             switch (id) {
             case 2:
-                switch (rec[0]) {
+                switch (rec->unk0) {
                 case 0:
                     func_09A659E8_lobby_task(arg0, e, id);
                     break;
@@ -81,7 +81,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 3:
-                switch (rec[0]) {
+                switch (rec->unk0) {
                 case 0:
                     func_09A65A48_lobby_task(arg0, e, id);
                     break;
@@ -94,7 +94,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 5:
-                switch (rec[1]) {
+                switch (rec->unk1) {
                 case 0:
                     func_09A659E8_lobby_task(arg0, e, id);
                     break;
@@ -104,7 +104,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 6:
-                switch (rec[1]) {
+                switch (rec->unk1) {
                 case 0:
                     func_09A65A48_lobby_task(arg0, e, id);
                     break;
@@ -121,8 +121,8 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 7:
-                if ((rec[6] & 1) == 0) {
-                    if (rec[1] >= 2 && (func_09C19580(D_09CFB798, 0x65) == 1 || func_09C19080(D_09CFB798, 0x7) == 1)) {
+                if ((rec->unk6 & 1) == 0) {
+                    if (rec->unk1 >= 2 && (func_09C19580(D_09CFB798, 0x65) == 1 || func_09C19080(D_09CFB798, 0x7) == 1)) {
                         func_09A659E8_lobby_task(arg0, e, id);
                     } else {
                         func_09A65A48_lobby_task(arg0, e, id);
@@ -132,7 +132,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 9:
-                switch (rec[2]) {
+                switch (rec->unk2) {
                 case 0:
                     if (func_09C19080(D_09CFB798, 0x4) == 1) {
                         func_09A659E8_lobby_task(arg0, e, id);
@@ -146,7 +146,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 10:
-                switch (rec[2]) {
+                switch (rec->unk2) {
                 case 0:
                     func_09A65A48_lobby_task(arg0, e, id);
                     break;
@@ -163,7 +163,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 11:
-                switch (rec[2]) {
+                switch (rec->unk2) {
                 case 0:
                 case 1:
                     func_09A65A48_lobby_task(arg0, e, id);
@@ -181,7 +181,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 12:
-                switch (rec[2]) {
+                switch (rec->unk2) {
                 case 0:
                 case 1:
                 case 2:
@@ -200,7 +200,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 13:
-                if ((rec[6] & 2) == 0) {
+                if ((rec->unk6 & 2) == 0) {
                     if (func_09C19080(D_09CFB798, 0x4) == 1) {
                         func_09A659E8_lobby_task(arg0, e, id);
                     } else {
@@ -211,7 +211,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 15:
-                switch (rec[3]) {
+                switch (rec->unk3) {
                 case 0:
                     if (func_09C19080(D_09CFB798, 0x2) == 1) {
                         func_09A659E8_lobby_task(arg0, e, id);
@@ -225,7 +225,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 16:
-                switch (rec[3]) {
+                switch (rec->unk3) {
                 case 0:
                     func_09A65A48_lobby_task(arg0, e, id);
                     break;
@@ -242,7 +242,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 17:
-                switch (rec[3]) {
+                switch (rec->unk3) {
                 case 0:
                 case 1:
                     func_09A65A48_lobby_task(arg0, e, id);
@@ -260,7 +260,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 18:
-                switch (rec[3]) {
+                switch (rec->unk3) {
                 case 0:
                 case 1:
                 case 2:
@@ -279,7 +279,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 19:
-                if ((rec[6] & 4) == 0) {
+                if ((rec->unk6 & 4) == 0) {
                     if (func_09C19080(D_09CFB798, 0x5) == 1) {
                         func_09A659E8_lobby_task(arg0, e, id);
                     } else {
@@ -290,7 +290,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 20:
-                switch (rec[4]) {
+                switch (rec->unk4) {
                 case 0:
                     func_09A659E8_lobby_task(arg0, e, id);
                     break;
@@ -300,7 +300,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 21:
-                switch (rec[4]) {
+                switch (rec->unk4) {
                 case 0:
                     func_09A65A48_lobby_task(arg0, e, id);
                     break;
@@ -313,7 +313,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 22:
-                switch (rec[4]) {
+                switch (rec->unk4) {
                 case 0:
                 case 1:
                     func_09A65A48_lobby_task(arg0, e, id);
@@ -327,7 +327,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 23:
-                switch (rec[5]) {
+                switch (rec->unk5) {
                 case 0:
                     if (func_09C19080(D_09CFB798, 0x4) == 1) {
                         func_09A659E8_lobby_task(arg0, e, id);
@@ -341,7 +341,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 24:
-                switch (rec[5]) {
+                switch (rec->unk5) {
                 case 0:
                     func_09A65A48_lobby_task(arg0, e, id);
                     break;
@@ -354,7 +354,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 25:
-                switch (rec[5]) {
+                switch (rec->unk5) {
                 case 0:
                 case 1:
                     func_09A65A48_lobby_task(arg0, e, id);
@@ -368,7 +368,7 @@ void func_09A64840_lobby_task(Menu *arg0) {
                 }
                 break;
             case 26:
-                if ((rec[6] & 8) == 0) {
+                if ((rec->unk6 & 8) == 0) {
                     if (func_09C19080(D_09CFB798, 0x3) == 1 || isOpen((char *)D_089CC438) == 1) {
                         func_09A659E8_lobby_task(arg0, e, id);
                     } else {

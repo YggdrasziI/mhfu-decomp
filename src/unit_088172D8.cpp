@@ -123,7 +123,7 @@ void func_088172D8(char *arg0) {
     if ((bool) (D_089CC438->unk6AF14 & 0x200) == 1) {
         tbl = func_08856884(D_089CC438, 0);
     } else {
-        tbl = (Pair *)D_089CC438->unk43C8;
+        tbl = (Pair *)D_089CC438->unk4A0.unk3F28;
     }
     color = 0;
     flags = 5;

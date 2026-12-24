@@ -264,7 +264,7 @@ u16 func_09AE0250_lobby_task(Menu *p, u16 pad) {
                 SOUND(0, 0x14);
             } else {
                 id = func_09AEA760_lobby_task(p, p->part, p->v82);
-                p->num = func_088303E8(D_089CBBEC, (char *)D_089CC438 + id * 12 + 0x548, 0, 0);
+                p->num = func_088303E8(D_089CBBEC, (char *)&D_089CC438->unk4A0.unkA8[id], 0, 0);
                 if (p->v55 >= p->num) {
                     p->v55 = p->num - 1;
                 }

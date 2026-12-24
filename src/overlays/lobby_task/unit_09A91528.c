@@ -36,19 +36,6 @@ typedef struct Menu {
     Entry ent[16]; /* 0x50 */
 } Menu;
 
-typedef struct Rec {
-    u16 id;       /* 0x00 */
-    u16 num;      /* 0x02 */
-    u16 ids[12];  /* 0x04 */
-    u8 vals[12];  /* 0x1C */
-} Rec; /* 0x28 */
-
-typedef struct Block {
-    u8 last;      /* 0x00 */
-    char pad1[0xAF];
-    Rec rec[3];   /* 0xB0 */
-} Block;
-
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
 extern s32 D_08A62C50;
@@ -78,7 +65,7 @@ extern void func_09A924D0_lobby_task(Menu *);
 void func_09A91528_lobby_task(Menu *o) {
     char *m = D_09B22D70_lobby_task;
     char *arg = *(char **)(func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x2F4);
-    Block *b;
+    Unk089CC438_6A238 *b;
 
     switch (o->step) {
     case 0:
@@ -147,10 +134,10 @@ void func_09A91528_lobby_task(Menu *o) {
             } else {
                 o->mode = 1;
                 o->step = 4;
-                b = (Block *)((char *)D_089CC438 + 0x6A238);
-                if (func_09A91D10_lobby_task(o, 0) == 1 && b->rec[0].num < 2) {
+                b = &D_089CC438->unk4A0.unk69D98;
+                if (func_09A91D10_lobby_task(o, 0) == 1 && b->unkB0[0].unk2 < 2) {
                     o->slot = 0;
-                } else if (func_09A91D10_lobby_task(o, 1) == 1 && b->rec[1].num < 2) {
+                } else if (func_09A91D10_lobby_task(o, 1) == 1 && b->unkB0[1].unk2 < 2) {
                     o->slot = 1;
                 } else {
                     o->slot = 2;

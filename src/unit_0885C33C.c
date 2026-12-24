@@ -19,7 +19,7 @@ s32 func_0885C33C(char *arg0, u16 id) {
     s32 sum;
     s32 i;
 
-    p = (char *)D_089CC438 + 0x4A0;
+    p = (char *)&D_089CC438->unk4A0;
     n = func_08850EC4(D_089CC438);
     sum = 0;
     for (i = 0; i < n; i++, p += 4) {

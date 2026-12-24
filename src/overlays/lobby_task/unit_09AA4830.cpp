@@ -23,7 +23,7 @@ u8 func_09AA4830_lobby_task(char *o) {
     Unk089CC438_4C0 eq;
     u8 max;
 
-    eq = D_089CC438->unk548[i];
+    eq = D_089CC438->unk4A0.unkA8[i];
     if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
         return 0xFF;
     }

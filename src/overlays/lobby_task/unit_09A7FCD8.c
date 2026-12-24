@@ -11,7 +11,7 @@ extern Unk089CC438 *D_089CC438;
 
 u8 func_09A7FCD8_lobby_task(char *self) {
     if (*(u8 *)(*(char **)(self + 4) + 0x480) == 4) {
-        return (u32)(D_089CC438->unk44BD - 3) < 2;
+        return (u32)(D_089CC438->unk4A0.unk401D - 3) < 2;
     }
     return 0;
 }

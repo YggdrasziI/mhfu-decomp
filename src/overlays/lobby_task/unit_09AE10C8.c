@@ -111,7 +111,7 @@ u16 func_09AE10C8_lobby_task(Menu *arg0, u16 arg1) {
                 arg0->unk3A++;
                 func_08883988(D_08A62D8C, 1, 0x89, 0, 0, 0, 0, 0, 0);
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
-                func_09AEC1B8_lobby_task(arg0, (Set *)&D_089CC438->unk47D4[arg0->unk7F]);
+                func_09AEC1B8_lobby_task(arg0, (Set *)&D_089CC438->unk4A0.unk4334[arg0->unk7F]);
                 func_09AA1438_lobby_task(D_09B23698_lobby_task);
                 *(u16 *)(D_089CBBEC + 0x5FC) = 0x12;
             } else {

@@ -15,5 +15,5 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 
 u8 func_09A65450_lobby_task(char *arg0, u32 arg1) {
-    return D_089CC438->unk696E8 >= arg1;
+    return D_089CC438->unk4A0.unk69248 >= arg1;
 }

@@ -66,43 +66,43 @@ u8 func_09A887C8_lobby_task(Board *o, u8 kind, s32 flag) {
     default:
         return 1;
     case 1:
-        if (D_089CC438->unk44BC > 0 || flag == 0) {
+        if (D_089CC438->unk4A0.unk401C > 0 || flag == 0) {
             return 1;
         }
         break;
     case 2:
-        if (D_089CC438->unk44BC > 1 || flag == 0) {
+        if (D_089CC438->unk4A0.unk401C > 1 || flag == 0) {
             return 1;
         }
         break;
     case 3:
     case 21:
-        if (D_089CC438->unk44BC > 2 || flag == 0) {
+        if (D_089CC438->unk4A0.unk401C > 2 || flag == 0) {
             return 1;
         }
         break;
     case 4:
-        if (D_089CC438->unk44BC > 3 || flag == 0) {
+        if (D_089CC438->unk4A0.unk401C > 3 || flag == 0) {
             return 1;
         }
         break;
     case 5:
-        if (D_089CC438->unk44BC > 4 || flag == 0) {
+        if (D_089CC438->unk4A0.unk401C > 4 || flag == 0) {
             return 1;
         }
         break;
     case 6:
-        if (D_089CC438->unk44BC > 5 || flag == 0) {
+        if (D_089CC438->unk4A0.unk401C > 5 || flag == 0) {
             return 1;
         }
         break;
     case 7:
-        if (D_089CC438->unk44BC > 6 || flag == 0) {
+        if (D_089CC438->unk4A0.unk401C > 6 || flag == 0) {
             return 1;
         }
         break;
     case 8:
-        if (D_089CC438->unk44BC > 7 || flag == 0) {
+        if (D_089CC438->unk4A0.unk401C > 7 || flag == 0) {
             return 1;
         }
         break;

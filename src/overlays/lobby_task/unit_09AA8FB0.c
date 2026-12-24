@@ -48,7 +48,7 @@ void func_09AA8FB0_lobby_task(Obj *o) {
         o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC0_lobby_task);
         k = *(u8 *)((char *)(o->idx * 12) + (s32)(char *)D_089CC438 + 0x549);
         func_09AA16F8_lobby_task((char *)o, k);
-        if ((k == 5 || k == 6) && D_089CC438->unk4C0[0].unk1 != k) {
+        if ((k == 5 || k == 6) && D_089CC438->unk4A0.unk20[0].unk1 != k) {
             o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC4_lobby_task);
         }
         o->b2A = 2;

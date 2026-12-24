@@ -35,7 +35,7 @@ void func_09ABAF08_lobby_task(char *self, u8 *color, s16 part) {
     if (func_09C1C108(D_09CFB898) == 7 && *(u8 *)(self + 0x480) == 0x20) {
         return;
     }
-    if (D_089CC438->unk69935 == 1) {
+    if (D_089CC438->unk4A0.unk69254.unk241 == 1) {
         switch (part) {
         case 8:
             if (func_09ABEA20_lobby_task(self) == 1) {

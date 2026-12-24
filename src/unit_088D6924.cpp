@@ -41,7 +41,7 @@ void func_088D6924(char *arg0) {
 
     i = 0;
     own = arg0;
-    rec = (char *)D_089CC438 + 0x4A0;
+    rec = (char *)&D_089CC438->unk4A0;
     for (; i < 0x18; i++, rec += 4, own += 4) {
         func_08856884(D_089CC438, i)->unk0 = *(u16 *)(rec + 0x3F28);
         func_08856884(D_089CC438, i)->unk2 = *(s16 *)(rec + 0x3F2A);

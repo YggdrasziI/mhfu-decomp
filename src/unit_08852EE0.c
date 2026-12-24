@@ -13,6 +13,6 @@ void func_08852EE0(Unk089CC438 *arg0, u8 arg1) {
     s32 n = (u8)arg1;
 
     if (n < 0x3E) {
-        arg0->unk44AC[n >> 3] |= (u8)(1 << (n & 7));
+        arg0->unk4A0.unk400C[n >> 3] |= (u8)(1 << (n & 7));
     }
 }

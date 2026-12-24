@@ -124,7 +124,7 @@ s32 func_09AA5FD8_lobby_task(Shop *o) {
             return 3;
         }
         if (kind == 5 || kind == 6) {
-            if (D_089CC438->unk4C0[0].unk1 != kind) {
+            if (D_089CC438->unk4A0.unk20[0].unk1 != kind) {
                 o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC4_lobby_task);
             }
         }
@@ -169,7 +169,7 @@ s32 func_09AA5FD8_lobby_task(Shop *o) {
                 eq.id = e->id;
                 func_08858E48(D_089CC438, &eq);
             }
-            if (D_089CC438->unk4C0[0].unk1 != kind) {
+            if (D_089CC438->unk4A0.unk20[0].unk1 != kind) {
                 o->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EC4_lobby_task);
             }
         }

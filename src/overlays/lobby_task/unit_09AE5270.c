@@ -19,7 +19,7 @@ void func_09AE5270_lobby_task(char *o) {
     s32 flags;
     char *p;
 
-    p = (char *)D_089CC438 + *(u8 *)(o + 0x7F) * 32 + 0x47D4;
+    p = (char *)&D_089CC438->unk4A0.unk4334[*(u8 *)(o + 0x7F)];
     flags = 0;
 
     switch (*(u8 *)(o + 0x3A)) {

@@ -328,7 +328,7 @@ void func_09A74148_game_task(Obj *o) {
     o->u11EA = D_09BB7516_game_task[D_09BB753A_game_task[*(u8 *)(g + 0x4B) * 4]];
     o->u11EB = D_09BB7526_game_task[D_09BB753C_game_task[*(u8 *)(g + 0x4B) * 4]];
     o->u11EC = D_09BB753E_game_task[*(u8 *)(g + 0x4B) * 4];
-    o->u11EE = D_089CC438->unk6A19C;
+    o->u11EE = D_089CC438->unk4A0.unk69CFC;
     o->flags = 0;
     { u64 x = *(u32 *)(g + 0x34) + ((u64)*(u32 *)(g + 0x38) << 32); o->flags |= x; }
     if ((s32)((o->flags & 0x40) != 0) == 1) {

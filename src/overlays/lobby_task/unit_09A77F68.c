@@ -101,7 +101,7 @@ void func_09A77F68_lobby_task(char *arg0) {
     case 3:
         if (busy() == 0) {
             func_08813DAC(D_089CBBE4);
-            D_089CC438->unk6A2E6 |= (u16)(1 << func_09C2AB58(D_09CFBBF0));
+            D_089CC438->unk4A0.unk69D98.unkAE |= (u16)(1 << func_09C2AB58(D_09CFBBF0));
             *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
         }
         break;

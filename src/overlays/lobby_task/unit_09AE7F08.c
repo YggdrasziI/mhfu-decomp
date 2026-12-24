@@ -23,7 +23,7 @@ extern ItemByte D_0899D19B[];
 /* 1 when the stack (by default the one under the cursor) can be split. */
 u8 func_09AE7F08_lobby_task(char *self, Unk089CC438_390 *e) {
     if (e == 0) {
-        e = (Unk089CC438_390 *)D_089CC438->unk3428 + *(u16 *)(self + 0x40);
+        e = (Unk089CC438_390 *)D_089CC438->unk4A0.unk2F88 + *(u16 *)(self + 0x40);
     }
     if (D_0899D19B[e->unk0].v == 0xFF) {
         return 0;

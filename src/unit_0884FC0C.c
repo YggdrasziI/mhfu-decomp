@@ -9,12 +9,12 @@
 void func_0884FC0C(Unk089CC438 *arg0, int arg1) {
     int v;
 
-    v = arg0->unk696E8 + arg1;
-    arg0->unk696E8 = v;
+    v = arg0->unk4A0.unk69248 + arg1;
+    arg0->unk4A0.unk69248 = v;
     if (v > 9999999) {
-        arg0->unk696E8 = 9999999;
+        arg0->unk4A0.unk69248 = 9999999;
     }
-    if (arg0->unk696E8 < 0) {
-        arg0->unk696E8 = 0;
+    if (arg0->unk4A0.unk69248 < 0) {
+        arg0->unk4A0.unk69248 = 0;
     }
 }

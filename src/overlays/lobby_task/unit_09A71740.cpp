@@ -74,7 +74,7 @@ extern "C" void func_09A71740_lobby_task(char *arg0) {
         } else {
             s32 price = func_09C1BFE8(D_09CFB898, item);
 
-            if (D_089CC438->unk696F0 < price) {
+            if (D_089CC438->unk4A0.unk69250 < price) {
                 func_088307BC(D_089CBBEC, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04F42_lobby_task));
                 STATE(arg0) = 10;
             } else {

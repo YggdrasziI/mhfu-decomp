@@ -20,7 +20,7 @@ extern u8 D_0899D19B[];
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
 s32 func_0885C3DC(s32 arg0, u16 arg1) {
-    char *p = (char *)D_089CC438 + 0x4A0;
+    char *p = (char *)&D_089CC438->unk4A0;
     s32 sum;
     s32 n;
     s32 i;

@@ -118,8 +118,8 @@ void func_08835470(char *arg0, s32 arg1) {
         if ((s32)((*(s32 *)((char *)e + 4) & 1) != 0) == 0) continue;
         if ((s32)((*(s32 *)((char *)e + 4) & 4) != 0) == 1) continue;
         if ((s32)((*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) != 0) == 0) {
-            kind = D_089CC438->unk44BC;
-            name = (char *)D_089CC438 + 0x4A0;
+            kind = D_089CC438->unk4A0.unk401C;
+            name = (char *)&D_089CC438->unk4A0;
         } else {
             if (func_0883B498(arg0, e->unk1E6) == -1) continue;
             rec = D_09A0B544 + (u8)func_0883B498(arg0, e->unk1E6) * 200;

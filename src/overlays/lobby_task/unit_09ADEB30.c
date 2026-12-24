@@ -11,17 +11,6 @@ typedef signed int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    u16 id;
-    s16 num;
-} Item;
-
-typedef struct {
-    char pad0[0x2F88];
-    Item item[1000]; /* 0x2F88 */
-    Item pouch[24];  /* 0x3F28 */
-} Box;
-
-typedef struct {
     char pad0[0x39];
     u8 step;     /* 0x39 */
     u8 back;     /* 0x3A */
@@ -93,7 +82,7 @@ extern u16 func_09AEC4B0_lobby_task(Menu *, u16, u8);
 /* Item combining menu: first item, second item, confirmation, result. */
 u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
     Unk089CC438 *g = D_089CC438;
-    Box *box = (Box *)((char *)g + 0x4A0);
+    Unk089CC438_4A0 *box = &g->unk4A0;
     char *pl = func_088DCEBC(D_09A4F0C4, g->unk28);
 
     D_089CBBEC->flags &= ~4;
@@ -117,9 +106,9 @@ u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
         }
         func_09AE7AA8_lobby_task(m, &m->cur, pad, 0);
         if (pad & 0x4000) {
-            if (func_09ADF4F8_lobby_task(m->cur, box->item[m->cur].id, 0) == 1) {
+            if (func_09ADF4F8_lobby_task(m->cur, box->unk2F88[m->cur].unk0, 0) == 1) {
                 m->slotA = m->cur;
-                m->idA = box->item[m->cur].id;
+                m->idA = box->unk2F88[m->cur].unk0;
                 m->step = 2;
                 func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             } else {
@@ -145,10 +134,10 @@ u16 func_09ADEB30_lobby_task(Menu *m, u16 pad) {
         }
         func_09AE7AA8_lobby_task(m, &m->cur, pad, 0);
         if (pad & 0x4000) {
-            if (func_09ADF4F8_lobby_task(m->cur, box->item[m->cur].id, 0) == 1 &&
-                func_09ADF5B8_lobby_task(m, m->idA, box->item[m->cur].id) == 1) {
+            if (func_09ADF4F8_lobby_task(m->cur, box->unk2F88[m->cur].unk0, 0) == 1 &&
+                func_09ADF5B8_lobby_task(m, m->idA, box->unk2F88[m->cur].unk0) == 1) {
                 m->slotB = m->cur;
-                m->idB = box->item[m->cur].id;
+                m->idB = box->unk2F88[m->cur].unk0;
                 m->no = 0;
                 if (m->unknown == 1) {
                     D_089CBBEC->help = 9;

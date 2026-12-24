@@ -192,7 +192,7 @@ extern "C" void func_09A74DF0_lobby_task(char *arg0) {
         break;
     case 0x97: {
         VObj *list = *D_09A4F060;
-        s32 n = D_089CC438->unk6A239;
+        s32 n = D_089CC438->unk4A0.unk69D98.unk1;
         s32 i;
 
         for (i = 0; i < list->v40() && i < n + 1; i++) {

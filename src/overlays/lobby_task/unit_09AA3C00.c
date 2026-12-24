@@ -143,8 +143,8 @@ void func_09AA3C00_lobby_task(Forge *o) {
 
     memset(e, 0, sizeof(o->ent2));
     o->list = o->ent2;
-    type = D_089CC438->unk548[idx].unk1;
-    id = D_089CC438->unk548[idx].unk2;
+    type = D_089CC438->unk4A0.unkA8[idx].unk1;
+    id = D_089CC438->unk4A0.unkA8[idx].unk2;
     if (type == 5) {
         rec = &D_0894F9C4[id];
         n = 0;
@@ -210,7 +210,7 @@ void func_09AA3C00_lobby_task(Forge *o) {
     } else {
         j = 0;
         value = func_0885CB98(D_08A62C54, type, id);
-        fl = D_089CC438->unk548[idx].unk4;
+        fl = D_089CC438->unk4A0.unkA8[idx].unk4;
         o->unk9E10[0] = fl;
         o->unk9E10[1] = fl;
         o->unk9E10[2] = fl;

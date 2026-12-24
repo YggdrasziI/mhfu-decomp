@@ -134,7 +134,7 @@ void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag) {
     }
     y = out.ty;
     for (i = 0; i < n; i++, y += out.step, idx++) {
-        rec = (char *)D_089CC438 + idx * 0x70 + 0x69BEC;
+        rec = (char *)&D_089CC438->unk4A0.unk6974C[idx];
         if (*(s8 *)rec != 0) {
             if (mode != 1) {
                 func_08890E38(D_08A631A8, 0);
@@ -145,7 +145,7 @@ void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag) {
             }
             func_08891474(D_08A631A8, out.tx, y, func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)(rec + 1)]));
             if (mode == 0) {
-                s = func_09A7B790(D_09B22D70, D_09B05D68[*(u8 *)((char *)D_089CC438 + idx + 0x6A19D)]);
+                s = func_09A7B790(D_09B22D70, D_09B05D68[D_089CC438->unk4A0.unk69CFD[idx]]);
                 func_08891474(D_08A631A8, (s16)func_08853004(D_089CC438, s, (s16)(out.bx + (out.bw >> 1)), 0xE), y, s);
             }
         } else {
