@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A78D38_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_09A78D38_game_task: state machine on the byte at +0x120C (11 states,
@@ -204,7 +205,7 @@ static inline f32 a2r(s32 a) {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09D1A060;
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
@@ -212,7 +213,7 @@ extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern void func_09A77750_game_task(Obj *, u8);
 extern s8 func_09A850C0_game_task(Obj *, Q *);
 extern void func_09A85200_game_task(Obj *, Vec *, s32, u8);
-extern void func_088695F4(char *, f32 *, Q *);
+extern void func_088695F4(Unk08A62C7C *, f32 *, Q *);
 extern void func_088738D4(char *, Q *);
 extern u8 func_08864408(float, char *, s32);
 extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32);
@@ -360,7 +361,7 @@ void func_09A78D38_game_task(Obj *p) {
         if ((s32)((p->hBC & 1) != 0) != 0) break;
         p->h13C6 = 300;
         if (p->q->h12 > 0) {
-            func_088738D4(D_08A62C7C, p->q);
+            func_088738D4((char *)D_08A62C7C, p->q);
         }
         func_09A77750_game_task(p, 0x11);
         break;

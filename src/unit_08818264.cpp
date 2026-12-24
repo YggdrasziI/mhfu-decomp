@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -47,7 +48,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_089AC7C4;
 extern u16 D_089AC7C6;
 extern u16 D_089AC7C8;
@@ -136,7 +137,7 @@ void func_08818264(Unk089CBBEC *arg0) {
     box.text = (s32)(D_089AC7CC + (n & 0xFF) * 26);
     func_0882F580(arg0, &box, text, -1, 0xFF, 0);
     func_0882FB38(arg0, &box, arg0->unk57F, arg0->unk581, 0, 0);
-    func_088915B0(D_08A631A8, (s16)box.x, box.y + box.h - 2, 0, &D_08938478, func_0886BEA4(D_08A62C7C, 0));
+    func_088915B0(D_08A631A8, (s16)box.x, box.y + box.h - 2, 0, &D_08938478, func_0886BEA4((char *)D_08A62C7C, 0));
     func_0882D6F0(arg0, box.x, box.y + box.h * 2 - 3, box.w - 0x18, 1, 0x80, 0x80, 0x80);
     switch (m) {
     case 0:
@@ -149,19 +150,19 @@ void func_08818264(Unk089CBBEC *arg0) {
         func_0881A8F8(arg0, x, box.y + box.h * 4, 1);
         func_08891474(D_08A631A8, x, box.y + box.h * 5, &D_08938478,
                       func_0885151C(D_089CC438, D_089ACC04[*(s8 *)(func_088298E4(arg0) + 0x1C)]));
-        func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 7, &D_08938478, func_0886BEA4(D_08A62C7C, 4));
+        func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 7, &D_08938478, func_0886BEA4((char *)D_08A62C7C, 4));
         func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 10, &D_08938478,
                       func_0885151C(D_089CC438, D_089ACC44[*(u8 *)(func_088298E4(arg0) + 0x1D)]));
         break;
     case 2:
         func_08890DFC(D_08A631A8, box.x + box.col * 6, box.y + box.h * 2);
         func_0881A9D8(arg0, *(s8 *)(func_088298E4(arg0) + 0x1A));
-        func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 5, &D_08938478, func_0886BEA4(D_08A62C7C, 1));
-        func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 9, &D_08938478, func_0886BEA4(D_08A62C7C, 2));
+        func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 5, &D_08938478, func_0886BEA4((char *)D_08A62C7C, 1));
+        func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 9, &D_08938478, func_0886BEA4((char *)D_08A62C7C, 2));
         break;
     case 3:
-        func_08891474(D_08A631A8, box.x + box.col * 4, box.y + box.h * 2, &D_08938478, func_0886BEA4(D_08A62C7C, 5));
-        func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 4, &D_08938478, func_0886BEA4(D_08A62C7C, 3));
+        func_08891474(D_08A631A8, box.x + box.col * 4, box.y + box.h * 2, &D_08938478, func_0886BEA4((char *)D_08A62C7C, 5));
+        func_08891474(D_08A631A8, (s16)box.x, box.y + box.h * 4, &D_08938478, func_0886BEA4((char *)D_08A62C7C, 3));
         break;
     }
 }

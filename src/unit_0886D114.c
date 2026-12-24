@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 
 /* func_0886D114: finds arg1 in the byte list D_08A62C9C and passes its
  * index to func_0886D0AC. */
@@ -11,12 +12,12 @@ typedef signed char s8;
 typedef int s32;
 
 extern char D_08A62C9C;
-extern void func_0886D0AC(char *arg0, s8 arg1);
+extern void func_0886D0AC(Unk08A62C7C *arg0, s8 arg1);
 
-void func_0886D114(char *arg0, s8 arg1) {
+void func_0886D114(Unk08A62C7C *arg0, s8 arg1) {
     s32 i;
 
-    for (i = 0; i < *(s8 *)(arg0 + 0x21); i++) {
+    for (i = 0; i < arg0->unk21; i++) {
         if (arg1 == (&D_08A62C9C)[i]) {
             func_0886D0AC(arg0, i);
             return;

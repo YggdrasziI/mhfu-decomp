@@ -3,6 +3,7 @@
  * Owns jump tables jtbl_09D2C0F8_em55, jtbl_09D2C118_em55 (8 words each)
  * and jtbl_09D2C138_em55 (19 words + 1 pad word). C++ for the virtual call.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
@@ -77,7 +78,7 @@ struct Sub {
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern char *D_09A4F060;
@@ -86,15 +87,15 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern void func_09D1ABA8_em55(VObj *, Vec *);
-extern void func_0886CE4C(char *, s32, Vec *);
-extern s32 func_0886CDF8(char *, s32);
-extern void func_0886CE10(char *, s32);
+extern void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
+extern s32 func_0886CDF8(Unk08A62C7C *, s32);
+extern void func_0886CE10(Unk08A62C7C *, s32);
 extern void func_09ACD758(VObj *, s32, s32, s32);
 extern s32 func_09AC7908(VObj *p, s32 *out);
 extern void func_09ACC930(VObj *p);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09AD7F00(VObj *p);
-extern s32 func_0886A30C(char *, s32);
+extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_08813B3C(char *, VObj *);
 extern void func_09AD8278(VObj *p);
 extern void func_09AD8248(VObj *p);

@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -17,14 +17,14 @@ typedef struct {
     s32 unkC;
 } Entry;
 
-extern char *func_088697D4(char *, s32, s32, s8);
+extern char *func_088697D4(Unk08A62C7C *, s32, s32, s8);
 
-char *func_0886DE78(char *arg0, s32 arg1, s32 arg2) {
+char *func_0886DE78(Unk08A62C7C *arg0, s32 arg1, s32 arg2) {
     s32 i;
     char *p;
     Entry *e;
 
-    for (i = 0; i <= *(s8 *)(arg0 + 0x20); i++) {
+    for (i = 0; i <= arg0->unk20; i++) {
         char *q = func_088697D4(arg0, arg2, 0, i);
         p = func_088697D4(arg0, arg2, 1, i);
         if (q != 0) {
@@ -39,9 +39,9 @@ char *func_0886DE78(char *arg0, s32 arg1, s32 arg2) {
             }
         }
     }
-    for (e = *(Entry **)(arg0 + 0x71C); e->unk8 != 0; e++) {
+    for (e = ((Entry *)arg0->unk71C); e->unk8 != 0; e++) {
         if (e->unkC != 0) {
-            p = (char *)e->unkC + *(s32 *)(arg0 + 0x50);
+            p = (char *)e->unkC + arg0->unk50;
             while (*(s16 *)p != -1) {
                 if ((s16)arg1 == *(s16 *)(p + 0x2C)) {
                     return p;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA6D70_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_09AA6D70_game_task (game_task.ovl, ULES01213): C++ for the virtual
@@ -68,7 +69,7 @@ struct Obj : ObjBase {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 
 extern s32 func_09AA6B88_game_task(Obj *);
@@ -77,7 +78,7 @@ extern s32 func_09A6F390_game_task(Obj *, s16 *, Vec *);
 extern void func_09AA73A8_game_task(Obj *, s32);
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern u16 func_0886CF78(char *, Obj *);
+extern u16 func_0886CF78(Unk08A62C7C *, Obj *);
 
 static inline void vec_normalize(Vec *v) {
     asm {

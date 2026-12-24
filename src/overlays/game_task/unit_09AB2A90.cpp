@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2A90_game_task.
  */
+#include "unk_quest.h"
 
 /* func_09AB2A90_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -25,7 +26,7 @@ struct VObj {
     u8 u5F6; /* 0x5F6 */
 };
 
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern "C" char *D_08A62D8C;
 
 extern "C" void func_09AB2C08_game_task(char *, VObj *);
@@ -42,7 +43,7 @@ extern "C" void func_09AB2A90_game_task(char *a, VObj *p) {
     func_09AB2C08_game_task(a, p);
     p->vfunc_10();
     p->u1E6 = func_09AB14E8_game_task(a, p);
-    e = func_0886A87C(D_08A62C7C, p->u1E6);
+    e = func_0886A87C((char *)D_08A62C7C, p->u1E6);
     e[0x34] = p->u1E6;
     func_09AB2CC8_game_task(a, p, e);
     p->u5F6 = func_088855D0(D_08A62D8C, p->u1E8);

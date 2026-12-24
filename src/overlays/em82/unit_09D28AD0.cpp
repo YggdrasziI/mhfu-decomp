@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D28AD0_em82.
  * Same code as func_09D28A30_em20 (src/overlays/em20/unit_09D28A30.cpp) with other symbols.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09D28AD0_em82: four-step sequence on p[0x1D5] with a countdown at
@@ -55,10 +56,10 @@ struct VObj {
     virtual void vfunc_88(s32, s32, s32);
 };
 
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern "C" void func_09AD8708(UnkObj_A *p, int b);
-extern "C" void func_0886AD58(char *arg0, UnkObj_A *arg1);
-extern "C" u8 func_0886A3AC(char *arg0, UnkObj_A *arg1);
+extern "C" void func_0886AD58(Unk08A62C7C *arg0, UnkObj_A *arg1);
+extern "C" u8 func_0886A3AC(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern "C" void func_09ACC480(UnkObj_A *p);
 extern "C" void func_09AD86F8(UnkObj_A *p);
 extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);

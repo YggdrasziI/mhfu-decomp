@@ -1,4 +1,5 @@
 /* func_09D1A288_em33 (em33.ovl, ULES01213) */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -12,11 +13,11 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern f32 D_09BCC5A8[];
 
 extern void func_09AD0FA8(UnkObj_A *p);
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern void func_09ACC3A0(UnkObj_A *p);
 extern void func_09ACC558(UnkObj_A *p);

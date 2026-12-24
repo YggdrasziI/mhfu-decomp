@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 
 /* func_0886E130: flags an entry, plays a sound by kind, sends message 0x14. */
@@ -19,35 +20,22 @@ typedef struct {
     s16 e;
 } Msg;
 
-typedef struct {
-    s32 flags;
-    s16 pad4;
-    s16 unk6;
-} Slot;
-
-typedef struct {
-    char pad0[0x24];
-    char *unk24;
-    char pad28[0x700];
-    Slot ent[1];
-} Owner;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_09A1DAEC;
-extern s32 func_0886E08C(Owner *, s32);
+extern s32 func_0886E08C(Unk08A62C7C *, s32);
 extern int func_088966C0(Unk089CBBEC *, unsigned short);
-extern s32 func_0886E828(Owner *, s32);
+extern s32 func_0886E828(Unk08A62C7C *, s32);
 extern void func_088AB514(s32, s32, Msg *);
 
-void func_0886E130(Owner *arg0, s32 arg1, s32 arg2) {
+void func_0886E130(Unk08A62C7C *arg0, s32 arg1, s32 arg2) {
     Msg m;
-    Slot *s;
+    Unk08A62C7C_728 *s;
     char *p;
 
     if (func_0886E08C(arg0, arg1) != 0) {
         return;
     }
-    arg0->ent[arg1].flags |= 0x20;
+    arg0->unk728[arg1].unk0 |= 0x20;
     if (arg2 == 0x200) {
         func_088966C0(D_089CBBEC, 0x11);
     }
@@ -55,8 +43,8 @@ void func_0886E130(Owner *arg0, s32 arg1, s32 arg2) {
         func_088966C0(D_089CBBEC, 0x12);
     }
     func_0886E828(arg0, 0);
-    s = &arg0->ent[arg1];
-    if ((s->flags & 0x11) == 0x11) {
+    s = &arg0->unk728[arg1];
+    if ((s->unk0 & 0x11) == 0x11) {
         s->unk6 = 0;
     }
     m.b = (unsigned int)arg2 >> 16;

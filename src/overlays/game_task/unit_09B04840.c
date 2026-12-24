@@ -1,3 +1,4 @@
+#include "unk_quest.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09B04840: overlay game_task.ovl (ULES01213)
@@ -18,9 +19,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
 extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09ADA340_game_task(UnkObj_A *p);

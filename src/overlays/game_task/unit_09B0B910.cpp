@@ -1,6 +1,7 @@
 /* unit_09B0B910: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09B0B910_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09B0B910_game_task: two-step sequence on p[0x1D5]; step 0 sets up
@@ -52,9 +53,9 @@ struct VObj {
     virtual void vfunc_88(s32, s32, s32);
 };
 
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern "C" s32 func_09AC92B0_game_task(UnkObj_A *p, u8 mode, s16 t);
-extern "C" void func_0886AB7C(char *arg0, UnkObj_A *arg1);
+extern "C" void func_0886AB7C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern "C" void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern "C" void func_08865E40(UnkObj_A *p);
 extern "C" void func_09AC8DE0_game_task(UnkObj_A *p, s32 *q);

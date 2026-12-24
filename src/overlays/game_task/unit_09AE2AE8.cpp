@@ -4,7 +4,7 @@
  * Owns the jump table jtbl_09C0D348_game_task (7 words + 1 pad word).
  * C++ for the virtual call.
  */
-
+#include "unk_quest.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -155,11 +155,11 @@ static inline f32 a2r(s32 a) {
 }
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 s32 func_09AC92B0_game_task(Obj *o, u8 a, s16 b);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_0886AB7C(char *, Obj *o);
+void func_0886AB7C(Unk08A62C7C *, Obj *o);
 u8 func_08864408(char *, s32, f32);
 void func_08865E64(Obj *);
 s32 func_09AD4BD0_game_task(Obj *o);

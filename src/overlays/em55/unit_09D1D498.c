@@ -1,3 +1,4 @@
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -5,12 +6,12 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_089CBBE4;
 
 extern void func_09AC92B0(UnkObj_A *p, s32 a, s32 b);
 extern void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
-extern void func_0886AB7C(char *, UnkObj_A *);
+extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 extern void func_08813B34(char *);
 extern void func_09D1AD68_em55(UnkObj_A *self);
 extern void func_09D1AE80_em55(UnkObj_A *self);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -25,7 +26,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A631A8;
 extern u16 D_089AC854[];
 extern u16 D_089AC85A;
@@ -77,7 +78,7 @@ void func_08847CB0(Unk089CBBEC *arg0) {
     char buf[0x30];
 
     if ((s32)((*(u32 *)(p + 0x614) & 2) != 0) != 0) {
-        if (D_08A62C7C[0x12D] == 0) {
+        if (((char *)D_08A62C7C)[0x12D] == 0) {
             mask = g->unk410[0];
         } else {
             mask = -1;

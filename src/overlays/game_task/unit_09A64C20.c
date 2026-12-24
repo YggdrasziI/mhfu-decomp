@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A64C20_game_task.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -15,7 +15,7 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
@@ -45,7 +45,7 @@ s32 func_09A64C20_game_task(s32 arg0) {
     if (id == func_088564F8(D_089CC438)) {
         return 0;
     }
-    if (*(s32 *)(D_08A62C7C + 0x28) & 0x600) {
+    if (D_08A62C7C->unk28 & 0x600) {
         return 0;
     }
     for (i = 0; i < 20; i++) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_0886A7D8: returns false if, for any other active slot i (not self),
@@ -17,7 +18,7 @@ static inline bool func_active(Unk089CC438 *g, u8 i) {
     return *(u8 *)&g->unk30[i] != 0;
 }
 
-extern "C" bool func_0886A7D8(char *arg0, s32 arg1) {
+extern "C" bool func_0886A7D8(Unk08A62C7C *arg0, s32 arg1) {
     u8 idx;
     bool ret;
     Unk089CC438 *g;

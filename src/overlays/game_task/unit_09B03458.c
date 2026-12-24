@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B03458_game_task.
  * Owns the jump table jtbl_09C0DC60_game_task (8 words, cases 0-6 in order).
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09B03458_game_task (game_task.ovl, ULES01213) */
@@ -24,8 +25,8 @@ typedef struct Vec {
 #define W(o) (*(s32 *)(p + (o)))
 #define F(o) (*(f32 *)(p + (o)))
 
-extern s32 D_08A62C7C;
-void func_0886AD0C(s32 arg0, UnkObj_A *arg1);
+extern Unk08A62C7C *D_08A62C7C;
+void func_0886AD0C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern u8 func_08864408(float, char *, s32);
 extern void func_09AD8638_game_task(UnkObj_A *self);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);

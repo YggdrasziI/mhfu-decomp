@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B00030_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09B00030_game_task (game_task.ovl, ULES01213) */
@@ -18,9 +19,9 @@ typedef float f32;
 #define UH(o) (*(u16 *)(p + (o)))
 #define W(o) (*(s32 *)(p + (o)))
 
-extern s32 D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09C121B0_game_task;
-void func_0886AD0C(s32 arg0, UnkObj_A *arg1);
+void func_0886AD0C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AB3460_game_task(char *s, char *id);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 

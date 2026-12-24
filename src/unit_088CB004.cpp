@@ -9,6 +9,7 @@
  * (notes/COMPILER.md, "VFPU in asm blocks") and passes them to
  * func_088C5764.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 typedef unsigned short u16;
@@ -50,9 +51,9 @@ typedef struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Mgr **D_09A4F060;
-extern Entry *func_08869570(char *, s32);
+extern Entry *func_08869570(Unk08A62C7C *, s32);
 extern void func_088C5764(Mgr **, s32, s32, float *, float *);
 extern void func_088CB364(Obj *);
 

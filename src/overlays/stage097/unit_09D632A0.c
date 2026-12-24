@@ -1,16 +1,18 @@
 /* unit_09D632A0: module stage097 (ULES01213)
  * Bounds (hypothesis): one function, func_09D632A0_stage097.
  */
+#include "unk_quest.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09A4F060;
 extern char D_09D63670_stage097[];
 extern char D_09D63680_stage097[];
 extern char D_09D636E0_stage097[];
 
-extern s32 func_08872E2C(char *, s32);
+extern s32 func_08872E2C(Unk08A62C7C *, s32);
 extern void func_088C3948(char *, s32, char *, s32, s32, char *, s32);
 extern void func_088C3C54(char *, s32, s32, char *, s32, s32, s32, s32, unsigned short, s32, char *);
 extern void func_088CB004(char *);

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -24,11 +24,11 @@ typedef struct {
 
 extern Mgr *D_09A4F060;
 extern s8 D_08A62C9C[];
-void func_0886CA74(char *arg0) {
+void func_0886CA74(Unk08A62C7C *arg0) {
     Ent *e = D_09A4F060->ent;
     s32 i;
 
-    *(u8 *)(arg0 + 0x21) = 0;
+    arg0->unk21 = 0;
     for (i = 0; i < 20; i++) {
         e->unk10 = 0xFFFF;
         D_08A62C9C[i] = -1;

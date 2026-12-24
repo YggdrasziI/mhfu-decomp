@@ -7,6 +7,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -54,27 +55,27 @@ extern u16 D_089AC5B0;
 extern char *func_0885151C(char *, u16);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(Unk089CBBEC *, char *);
-extern void func_0886DFAC(char *, s32);
-extern void func_088709D4(char *);
-extern s32 func_0886E6A8(char *);
-extern void func_0886E000(char *, s32, s32, s32);
-extern s32 func_0886E828(char *, s32);
+extern void func_0886DFAC(Unk08A62C7C *, s32);
+extern void func_088709D4(Unk08A62C7C *);
+extern s32 func_0886E6A8(Unk08A62C7C *);
+extern void func_0886E000(Unk08A62C7C *, s32, s32, s32);
+extern s32 func_0886E828(Unk08A62C7C *, s32);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
-extern s16 func_0886E060(char *, s32);
-extern s32 func_08870194(char *);
-extern u8 func_0887276C(char *, u8);
-extern void func_0886F65C(char *, char *);
+extern s16 func_0886E060(Unk08A62C7C *, s32);
+extern s32 func_08870194(Unk08A62C7C *);
+extern u8 func_0887276C(Unk08A62C7C *, u8);
+extern void func_0886F65C(Unk08A62C7C *, char *);
 extern void func_088AB514(char *, s32, Msg *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-extern s32 func_0886A35C(char *, s32);
-extern void func_0886BBE4(char *);
-extern s32 func_0887019C(char *, Cmd *);
+extern s32 func_0886A35C(Unk08A62C7C *, s32);
+extern void func_0886BBE4(Unk08A62C7C *);
+extern s32 func_0887019C(Unk08A62C7C *, Cmd *);
 extern s32 func_09AC88F0(s32);
-extern void func_0886E0D8(char *, u16, s32);
-extern s16 func_0886E008(char *, s32);
-extern s32 func_0886F78C(char *);
-extern s32 func_08872B40(char *);
+extern void func_0886E0D8(Unk08A62C7C *, u16, s32);
+extern s16 func_0886E008(Unk08A62C7C *, s32);
+extern s32 func_0886F78C(Unk08A62C7C *);
+extern s32 func_08872B40(Unk08A62C7C *);
 extern void func_08813594(char *, s32);
 
 static inline s32 get_entry(char *base, s32 i) {
@@ -84,7 +85,7 @@ static inline s32 get_entry(char *base, s32 i) {
     return *(s32 *)(i * 4 + base + 0x1220);
 }
 
-s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
+s16 func_0886E9F4(Unk08A62C7C *arg0, char *arg1, s16 pc) {
     char buf[0x80];
     Msg msg;
     Cmd *cmd;
@@ -97,9 +98,9 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
     u8 *f;
 
     if (D_089CC438->unk2E == 2) {
-        t = *(s32 *)(arg0 + 0x10);
+        t = arg0->unk10;
         if (t >= 0) {
-            n = *(s8 *)(arg0 + 0x83);
+            n = arg0->unk83;
             if (n > 0) {
                 s32 v = D_089A77C4[n].time;
                 if (v >= t) {
@@ -107,19 +108,19 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
                     sprintf(buf, s, v / 1800);
                     buf[0x7F] = 0;
                     func_08830850(D_089CBBEC, buf);
-                    *(s8 *)(arg0 + 0x83) -= 1;
+                    arg0->unk83 -= 1;
                 }
             }
             func_0886DFAC(arg0, 1);
-            t = *(s32 *)(arg0 + 0x10);
+            t = arg0->unk10;
             if (t <= 0) {
-                q = *(Cmd **)(arg0 + 0x54);
+                q = ((Cmd *)arg0->unk54);
                 pc = 0;
-                *(s32 *)(arg0 + 0x10) = 0;
+                arg0->unk10 = 0;
                 func_088709D4(arg0);
-                *(s32 *)(arg0 + 0x10) = -1;
+                arg0->unk10 = -1;
                 for (;;) {
-                    if (q->op == 0x1A && *(s8 *)(arg0 + 8) == q->arg) {
+                    if (q->op == 0x1A && arg0->unk8 == q->arg) {
                         pc++;
                         break;
                     }
@@ -133,24 +134,24 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
     }
 
     while (1) {
-        if (*(s8 *)(arg0 + 9) != 0) {
+        if (arg0->unk9 != 0) {
             if (func_0886E6A8(arg0) != 0) {
-                q = *(Cmd **)(arg0 + 0x54);
+                q = ((Cmd *)arg0->unk54);
                 pc = 0;
                 for (;;) {
-                    if (q->op == 0x1A && *(s8 *)(arg0 + 9) == q->arg) {
+                    if (q->op == 0x1A && arg0->unk9 == q->arg) {
                         pc++;
                         break;
                     }
                     q++;
                     pc++;
                 }
-                *(s8 *)(arg0 + 9) = 0;
+                arg0->unk9 = 0;
             }
         }
-        if ((n = *(s8 *)(arg0 + 0x117)) != 0) {
-            if (*(s8 *)(arg0 + 0x11C) != 0) {
-                q = *(Cmd **)(arg0 + 0x54);
+        if ((n = arg0->unk117) != 0) {
+            if (arg0->unk11C != 0) {
+                q = ((Cmd *)arg0->unk54);
                 pc = 0;
                 for (;;) {
                     if (q->op == 0x1A && n == q->arg) {
@@ -160,13 +161,13 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
                     q++;
                     pc++;
                 }
-                *(s8 *)(arg0 + 0x117) = 0;
+                arg0->unk117 = 0;
             }
         }
-        cmd = *(Cmd **)(arg0 + 0x54) + pc;
+        cmd = ((Cmd *)arg0->unk54) + pc;
         switch (cmd->op) {
         case 1:
-            *(s8 *)(arg0 + 0x67C) = cmd->arg;
+            arg0->unk67C = cmd->arg;
             pc++;
             continue;
         case 2:
@@ -180,11 +181,11 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             pc++;
             continue;
         case 9:
-            *(s32 *)(arg0 + 0xC) = cmd->arg;
+            arg0->unkC = cmd->arg;
             pc++;
             break;
         case 0xA:
-            if (--*(s32 *)(arg0 + 0xC) <= 0) {
+            if (--arg0->unkC <= 0) {
                 pc++;
             }
             break;
@@ -219,7 +220,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             continue;
         case 0xC:
             if (func_08870194(arg0) == 0) {
-                pc = *(s16 *)(arg0 + 0x1E);
+                pc = arg0->unk1E;
                 break;
             }
             if (*(u16 *)(arg1 + 0x29A) != cmd->arg) {
@@ -228,21 +229,21 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             pc++;
             continue;
         case 4:
-            *(s32 *)(arg0 + 0x10) += (u16)cmd->arg;
+            arg0->unk10 += (u16)cmd->arg;
             pc++;
             break;
         case -1:
-            s = *(char **)(arg0 + 0x720);
+            s = ((char *)arg0->unk720);
             if (s != 0 && (u8)func_0887276C(arg0, *(u8 *)(s + 0x1E8)) != 0xFF) {
-                *(s16 *)(arg0 + 0x114) = *(s16 *)(s + 0x2E4);
-                *(u8 *)(arg0 + *(u8 *)(s + 0x1E8) + 0x5C2) = *(u16 *)(s + 0x774);
+                arg0->unk114 = *(s16 *)(s + 0x2E4);
+                *(u8 *)((char *)arg0 + *(u8 *)(s + 0x1E8) + 0x5C2) = *(u16 *)(s + 0x774);
                 func_0886F65C(arg0, s);
             }
             D_089CC438->unkC = 0x81;
-            *(s8 *)(arg0 + 6) = 3;
+            arg0->unk6 = 3;
             D_089CC438->unk2E = 3;
             pc++;
-            *(s32 *)(arg0 + 0x110) |= 1 << (D_089CC438->unk28 + 8);
+            arg0->unk110 |= 1 << (D_089CC438->unk28 + 8);
             msg.kind = 2;
             msg.a = 0;
             msg.b = 0;
@@ -250,7 +251,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             func_088AB514(D_09A1DAEC, 6, &msg);
             continue;
         case 0x2D:
-            if ((*(s32 *)(arg0 + 0x110) & 0xF00) != 0xF00) {
+            if ((arg0->unk110 & 0xF00) != 0xF00) {
                 u8 *h = (u8 *)D_089CC438;
                 if ((u8)(h[h[0x28] * 0x8C + 0x30] != 0) != 0) {
                     break;
@@ -260,8 +261,8 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             break;
         case 0x1E:
             pc = -1;
-            *(s8 *)(arg0 + 0) += 1;
-            *(s8 *)(arg0 + 1) = 0;
+            arg0->unk0 += 1;
+            arg0->unk1 = 0;
             break;
         case 0x18:
             if ((u8)func_08865CB8((UnkObj_A *)arg1, 4, 0) == 0) {
@@ -272,7 +273,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
         case -2:
             D_089CC438->unk2E = 5;
             pc++;
-            *(s8 *)(arg0 + 6) = 5;
+            arg0->unk6 = 5;
             msg.kind = 4;
             msg.a = 0;
             msg.b = 0;
@@ -281,7 +282,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             continue;
         case 0x1F:
             D_089CC438->unk2E = 6;
-            *(s8 *)(arg0 + 6) = 6;
+            arg0->unk6 = 6;
             pc = -1;
             func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5AC));
             if ((s32)((D_089CC438->unk6AF14 & 4) != 0) == 1) {
@@ -290,7 +291,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             func_08830728(D_089CBBEC, 0, 0xF, 0);
             break;
         case 0x1B:
-            *(s8 *)(arg0 + 8) = cmd->arg;
+            arg0->unk8 = cmd->arg;
             s = func_0885151C((char *)D_089CC438, D_089AC5AE);
             sprintf(buf, s, func_0886A35C(arg0, 1) / 1800);
             buf[0x7F] = 0;
@@ -298,7 +299,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             pc++;
             break;
         case 0x20:
-            *(u8 *)(arg0 + 0x20) = (u16)cmd->arg;
+            arg0->unk20 = (u16)cmd->arg;
             func_0886BBE4(arg0);
             pc++;
             continue;
@@ -309,17 +310,17 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             pc++;
             continue;
         case 0x23:
-            *(s8 *)(arg0 + 9) = cmd->arg;
+            arg0->unk9 = cmd->arg;
             pc++;
             break;
         case 0x2C:
-            *(s8 *)(arg0 + 0x117) = cmd->arg;
+            arg0->unk117 = cmd->arg;
             pc++;
             break;
         case 0x25:
             D_089CC438->unk2E = 5;
             pc++;
-            *(s8 *)(arg0 + 6) = 5;
+            arg0->unk6 = 5;
             func_088307BC(D_089CBBEC, func_0885151C((char *)D_089CC438, D_089AC5B0));
             msg.kind = 0xA;
             msg.a = 0;
@@ -328,16 +329,16 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             func_088AB514(D_09A1DAEC, 6, &msg);
             continue;
         case 0x26:
-            s = *(char **)(arg0 + 0x720);
+            s = ((char *)arg0->unk720);
             if (s != 0 && (u8)func_0887276C(arg0, *(u8 *)(s + 0x1E8)) != 0xFF) {
-                *(s16 *)(arg0 + 0x114) = *(s16 *)(s + 0x2E4);
-                *(u8 *)(arg0 + *(u8 *)(s + 0x1E8) + 0x5C2) = *(u16 *)(s + 0x774);
+                arg0->unk114 = *(s16 *)(s + 0x2E4);
+                *(u8 *)((char *)arg0 + *(u8 *)(s + 0x1E8) + 0x5C2) = *(u16 *)(s + 0x774);
                 func_0886F65C(arg0, s);
             }
-            *(s8 *)(arg0 + 6) = 3;
+            arg0->unk6 = 3;
             D_089CC438->unk2E = 3;
             pc++;
-            *(s32 *)(arg0 + 0x110) |= 1 << (D_089CC438->unk28 + 8);
+            arg0->unk110 |= 1 << (D_089CC438->unk28 + 8);
             msg.kind = 0xB;
             msg.a = 0;
             msg.b = 0;
@@ -345,9 +346,9 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             func_088AB514(D_09A1DAEC, 6, &msg);
             continue;
         case 0x28:
-            s = *(char **)(arg0 + 0x720);
-            if (*(s16 *)(s + 0x2E4) <= *(s16 *)(arg0 + 0x114) - cmd->arg) {
-                *(s16 *)(arg0 + 0x114) = *(s16 *)(s + 0x2E4);
+            s = ((char *)arg0->unk720);
+            if (*(s16 *)(s + 0x2E4) <= arg0->unk114 - cmd->arg) {
+                arg0->unk114 = *(s16 *)(s + 0x2E4);
                 pc++;
                 continue;
             }
@@ -387,7 +388,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             continue;
         case 0x1C:
             n = cmd->arg;
-            q = *(Cmd **)(arg0 + 0x54);
+            q = ((Cmd *)arg0->unk54);
             pc = 0;
             for (;;) {
                 if (q->op == 0x1A && n == q->arg) {
@@ -404,13 +405,13 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             pc++;
             continue;
         case 0x2F:
-            *(s8 *)(arg0 + 8) = cmd->arg;
+            arg0->unk8 = cmd->arg;
             pc++;
             break;
         case 0x30:
             if (func_0886E008(arg0, (u16)cmd->arg) <= cmd->arg2) {
                 n = cmd->arg3;
-                q = *(Cmd **)(arg0 + 0x54);
+                q = ((Cmd *)arg0->unk54);
                 pc = 0;
                 for (;;) {
                     if (q->op == 0x1A && n == q->arg) {
@@ -453,7 +454,7 @@ s16 func_0886E9F4(char *arg0, char *arg1, s16 pc) {
             }
             continue;
         case 0x37:
-            if (*(s8 *)(arg0 + 0x12D) == cmd->arg) {
+            if (arg0->unk12D == cmd->arg) {
                 pc++;
                 continue;
             }

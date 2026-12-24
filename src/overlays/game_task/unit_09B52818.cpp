@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B52818_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09B52818_game_task (game_task.ovl, ULES01213): C++ for the virtual
@@ -56,7 +57,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_09A4F0C4;
 extern f32 D_09BF60A8_game_task[];
 
@@ -98,9 +99,9 @@ void func_09B52818_game_task(char *self) {
         break;
     case 1:
         if (*(u8 *)(self + 0x6DB) != 0) {
-            func_08873554(D_08A62C7C, D_08A62C7C + 0x4B8);
+            func_08873554((char *)D_08A62C7C, (char *)D_08A62C7C->unk4B8);
             if (*(u8 *)(self + 0x1E8) == 0x4F) {
-                if ((u16)(*(u16 *)(D_08A62C7C + 0x476) - *(u16 *)(D_08A62C7C + 0x52A)) >= *(s8 *)(self + 0x492)) {
+                if ((u16)(D_08A62C7C->unk404[57] - D_08A62C7C->unk4B8[57]) >= *(s8 *)(self + 0x492)) {
                     ((Obj *)self)->vfunc_88(3, 6, 4);
                 } else {
                     *(s16 *)(self + 0x2BA) = *(s16 *)(self + 0x35E) = 10;

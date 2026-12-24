@@ -1,6 +1,8 @@
 /* unit_09D23FF8: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D23FF8_em59.
  */
+#include "unk_quest.h"
+
 /* func_09D23FF8_em59: state 0 of the byte at +0x1D5 places the object at a
  * fixed position when func_0886A58C allows it; close to func_09D28BC0_em01
  * (src/overlays/em01/unit_09D28BC0.cpp). C++ for the
@@ -36,9 +38,9 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
-s32 func_0886A58C(char *, Obj *o);
+s32 func_0886A58C(Unk08A62C7C *, Obj *o);
 
 void func_09D23FF8_em59(Obj *o) {
     switch (o->state) {

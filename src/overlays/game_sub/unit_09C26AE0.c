@@ -1,6 +1,7 @@
 /* unit_09C26AE0: 0x09C26AE0-0x09C271A8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C26AE0_game_sub.
  */
+#include "unk_quest.h"
 
 /* unit_09C26AE0: overlay game_sub.ovl (ULES01213)
  * func_09C26AE0_game_sub: ORs a 64-bit flag word at +0x3C of the record
@@ -15,9 +16,9 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long long u64;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
-#define CNT(o) (*(u16 *)(D_08A62C7C + (o)) + *(u16 *)(D_08A62C7C + (o) + 0xB4))
+#define CNT(o) (*(u16 *)((char *)D_08A62C7C + (o)) + *(u16 *)((char *)D_08A62C7C + (o) + 0xB4))
 
 void func_09C26AE0_game_sub(s32 a0, char *p)
 {

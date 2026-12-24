@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B30938_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_09B30938_game_task (game_task.ovl, ULES01213): state update of an
@@ -56,13 +57,13 @@ struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5010;
 extern u16 D_09CE5228;
 
-u16 func_0886B8DC(char *);
+u16 func_0886B8DC(Unk08A62C7C *);
 u8 func_0884FB38(Unk089CC438 *, s32);
 void func_09B306D8_game_task(Obj *p);
 void func_09AC7668_game_task(Obj *p);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A646F8_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_09A646F8_game_task: looks up the key at D_089CC438 + 0x6AF0E in a
@@ -16,7 +17,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_09BB7420_game_task[];
 extern const u16 D_09BB7422_game_task[];
 extern const u16 D_09BB7424_game_task[];

@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09AF4050_game_task.
  */
+#include "unk_quest.h"
 
 /* func_09AF4050_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 
-extern char *D_08A62C7C;
-extern void func_0886C1E0(char *arg0, u16 arg1, s16 arg2);
+extern Unk08A62C7C *D_08A62C7C;
+extern void func_0886C1E0(Unk08A62C7C *arg0, u16 arg1, s16 arg2);
 
 void func_09AF4050_game_task(char *arg0) {
     char *p = arg0 + 0x790;

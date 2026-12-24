@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -39,23 +40,23 @@ extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088AB514(s32, s32, Msg *);
 
-void func_0886B918(char *arg0) {
+void func_0886B918(Unk08A62C7C *arg0) {
     Ent *e;
     Ent *tbl;
     s8 idx;
     Msg msg;
 
-    tbl = D_089A800C[*(s8 *)(arg0 + 0x131)];
-    switch (*(s8 *)(arg0 + 0x12D)) {
+    tbl = D_089A800C[arg0->unk131];
+    switch (arg0->unk12D) {
     case 1:
-        idx = *(s8 *)(arg0 + 0x130);
+        idx = arg0->unk130;
         e = &tbl[idx];
-        if (e->a * 1800 < *(s32 *)(arg0 + 0x10)) {
+        if (e->a * 1800 < arg0->unk10) {
             break;
         }
-        *(s8 *)(arg0 + 0x130) = idx + 1;
+        arg0->unk130 = idx + 1;
         if ((func_088900C4(D_08A631A0, 0) & 0x7F) < e->b) {
-            *(s8 *)(arg0 + 0x12D) = 0;
+            arg0->unk12D = 0;
             func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5B2));
             func_08883988(D_08A62D8C, 1, 0x77, 0, 0, 0, 0, 0, 0);
             msg.type = 0xE;

@@ -13,7 +13,7 @@
  *
  * Optimized for speed, as unit_088DD8A8.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -43,12 +43,12 @@ struct Table {
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_089A9470[];
 extern u16 D_089A9472[];
 extern u16 D_09CE4848[];
 
-extern void func_088711C0(char *, s32);
+extern void func_088711C0(Unk08A62C7C *, s32);
 extern void func_088DDBD8(Table *, s32, u16, s32);
 
 static inline void sub(Table *arg0, u32 n) {

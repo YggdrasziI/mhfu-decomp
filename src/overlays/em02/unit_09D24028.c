@@ -1,6 +1,7 @@
 /* func_09D24028_em02: state machine on the byte at +0x1D5 (states 0 to 3
  * and 0x63), timer at +0x414. Same shape as func_09D256C0_em14
  * (src/overlays/em14/unit_09D256C0.cpp) with other calls and constants. */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -11,12 +12,12 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 
 void func_09AC92B0(UnkObj_A *o, s32 a, s32 b);
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-void func_0886AB7C(char *, UnkObj_A *o);
+void func_0886AB7C(Unk08A62C7C *, UnkObj_A *o);
 void func_09D1F578_em02(UnkObj_A *o);
 void func_09D1F7E0_em02(UnkObj_A *o);
 void func_09D1F8B8_em02(UnkObj_A *o);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE2FD8_game_task.
  */
+#include "unk_quest.h"
 
 /* func_09AE2FD8_game_task: sets the halfwords at +0x35E and +0x2BA to 10,
  * calls func_09AC92B0_game_task(obj, 0, 0), then steps the byte state at
@@ -151,10 +152,10 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 s32 func_09AC92B0_game_task(Obj *o, u8 a, s16 b);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_0886AB7C(char *, Obj *o);
+void func_0886AB7C(Unk08A62C7C *, Obj *o);
 void func_08865E64(Obj *o);
 void func_08865E40(Obj *o);
 s32 func_09AD4BD0_game_task(Obj *o);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C68728_game_sub.
  */
+#include "unk_quest.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 
@@ -38,9 +39,9 @@ typedef struct Obj {
 } Obj;
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Obj *func_09C2E100_game_sub(Unk09D19760 *);
-extern char *func_0886DD3C(char *, UnkObj_A *);
+extern char *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 extern void func_09C56ED8_game_sub(Obj *);
 extern u8 func_09AC5770(char *);
 

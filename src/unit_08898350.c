@@ -6,6 +6,7 @@
  * assembly for now.
  */
 
+#include "unk_quest.h"
 #include "unk_save.h"
 
 extern char *D_089CBBE0;
@@ -13,7 +14,7 @@ extern char *D_089CBBE8;
 extern char *D_08A62C50;
 extern char *D_08A62C54;
 extern char *D_08A62C60;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62CB4;
 extern char *D_08A631A8;
 extern char *D_09A0B544;
@@ -47,7 +48,7 @@ char *func_08898390(char *p) {
     return p;
 }
 
-char *func_088983A0(char *p) {
+Unk08A62C7C *func_088983A0(Unk08A62C7C *p) {
     D_08A62C7C = p;
     return p;
 }

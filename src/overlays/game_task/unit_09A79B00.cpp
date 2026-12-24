@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A79B00_game_task.
  */
+#include "unk_quest.h"
 
 /* func_09A79B00_game_task: three-step state machine on the byte at +0x120C
  * (timer at +0x15FC, virtual at vtable +0x68 on the object and on the one
@@ -52,7 +53,7 @@ struct Obj {
     s16 f15FC;
 };
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern "C" void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern "C" void func_09A77750_game_task(Obj *, u8);
 extern "C" void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
@@ -70,7 +71,7 @@ extern "C" void func_09A79B00_game_task(Obj *p, u8 mode)
         if (++p->f15FC >= 2) {
             func_09A75930_game_task(p, 0x45E, 2, 0);
             p->f13BE += 0x13EC;
-            (*(s8 *)(D_08A62C7C + 0x67E))++;
+            (D_08A62C7C->unk67E)++;
             p->f120C = 2;
             if (mode == 0) {
                 p->v_24(0x14);

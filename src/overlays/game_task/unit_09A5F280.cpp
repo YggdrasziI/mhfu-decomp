@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A5F280_game_task.
  */
+#include "unk_quest.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -40,7 +41,7 @@ extern char *D_08A631A0;
 extern char *D_09A0B544;
 extern char *D_09A1DAEC;
 extern char *D_09A4F0C4;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_089CC434;
 extern s32 D_09BB7180_game_task[];
 
@@ -60,7 +61,7 @@ extern void func_088520C8(Unk089CC438 *);
 extern void func_0884D754(char *, s16, s8, s32);
 extern void func_088AB068(char *, char *);
 extern void func_088DAFC8(char *);
-extern void func_088698B8(char *);
+extern void func_088698B8(Unk08A62C7C *);
 extern void func_08856550(Unk089CC438 *);
 
 void func_09A5F280_game_task(char *arg0) {

@@ -2,6 +2,7 @@
  *
  * Owns the jump table jtbl_09C0F7F8_game_task (7 words).
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -85,10 +86,10 @@ struct VObj {
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 extern void func_08865E40(UnkObj_A *);
-extern void func_0886AB7C(char *, UnkObj_A *);
+extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 extern void func_09ABAEF0_game_task(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8DE0_game_task(UnkObj_A *, void *);

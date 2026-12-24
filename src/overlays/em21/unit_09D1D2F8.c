@@ -1,4 +1,5 @@
 /* func_09D1D2F8_em21 (em21.ovl, ULES01213) */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -7,10 +8,10 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern void func_09AD0FA8(UnkObj_A *p);
 extern void func_09AC73B0(UnkObj_A *, s32);
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern void func_09ACC728(UnkObj_A *p);

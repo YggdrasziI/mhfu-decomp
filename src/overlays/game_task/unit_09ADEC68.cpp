@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADEC68_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09ADEC68_game_task (game_task.ovl, ULES01213): scripted sequence
@@ -55,13 +56,13 @@ struct VObj {
     virtual void vfunc_88(s32, s32, s32);
 };
 
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 extern "C" void func_09AD8638_game_task(UnkObj_A *self);
 extern "C" void func_09AC5520_game_task(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern "C" void func_08865A64(UnkObj_A *, u32);
 extern "C" void func_08865A9C(UnkObj_A *, u32);
-extern "C" void func_0886AB7C(char *, UnkObj_A *);
+extern "C" void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 
 #define F(o, k) (*(f32 *)((o) + (k)))
 #define W(o, k) (*(s32 *)((o) + (k)))

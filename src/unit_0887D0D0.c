@@ -5,6 +5,7 @@
  * Optimized for speed: loops unrolled by 8, divisions by a constant are
  * multiplications.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -30,7 +31,7 @@ typedef struct {
     u16 x[2][90];
 } Glob;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089A872C[];
 extern u8 D_089A8708[10][3];
@@ -42,8 +43,8 @@ extern u8 D_089A872A;
 extern Item18 D_0899D198[];
 
 extern Slot *func_08856884(Unk089CC438 *, s32);
-extern s32 func_0886A35C(char *, s32);
-extern s32 func_0886A30C(char *, s32);
+extern s32 func_0886A35C(Unk08A62C7C *, s32);
+extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern s32 func_0887E320(char *);
 
 /* The first loop covers 90 halfword pairs; its bound is written `i <= 0x59`
@@ -57,17 +58,17 @@ void func_0887D0D0(char *arg0) {
     s32 lvl;
     s32 v;
     s32 r;
-    char *g;
+    Unk08A62C7C *g;
     Slot *p;
 
-    *(s32 *) (arg0 + 0x10C) = *(s32 *) (*(char **) (D_08A62C7C + 0x4C) + 0x3C) * 10;
+    *(s32 *) (arg0 + 0x10C) = *(s32 *) (((char *)D_08A62C7C->unk4C) + 0x3C) * 10;
     *(s32 *) (arg0 + 0x110) = 0;
     for (i = 0; i <= 0x59; i++) {
-        Glob *q = (Glob *) D_08A62C7C;
+        Glob *q = (Glob *) (char *)D_08A62C7C;
         *(s32 *) (arg0 + 0x110) += D_089A872C[i] * (u16) (q->x[0][i] - q->x[1][i]);
     }
     g = D_08A62C7C;
-    v = *(s32 *) (*(char **) (g + 0x68) + 0x10) / 9000;
+    v = *(s32 *) (((char *)g->unk68) + 0x10) / 9000;
     lvl = 0;
     if (v > 0 && v < 11) {
         lvl = v - 1;

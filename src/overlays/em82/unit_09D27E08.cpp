@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D27E08_em82.
  * Same code as func_09D27D68_em20 (src/overlays/em20/unit_09D27D68.cpp) with other symbols.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
@@ -57,7 +58,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
@@ -65,7 +66,7 @@ extern u16 D_09CE50BC;
 extern u16 D_09CE52D4;
 extern f32 D_09BCC5A8[];
 
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 
 static inline s32 cur_flag(char *g) {
     if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {

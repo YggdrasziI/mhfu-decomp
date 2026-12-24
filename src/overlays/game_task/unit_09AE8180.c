@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AE8180_game_task.
  * Owns the jump table jtbl_09C0D480_game_task (8 words).
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 extern void func_09AD0FA8_game_task(UnkObj_A *arg0);
 extern void func_09AC73B0_game_task(UnkObj_A *e, s32 i);
@@ -22,7 +23,7 @@ extern void func_09ACC728_game_task(UnkObj_A *p);
 extern void func_09ACC7B8_game_task(UnkObj_A *p);
 extern void func_09AD0918_game_task(UnkObj_A *p);
 extern void func_09ACC8A0_game_task(UnkObj_A *p);
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 

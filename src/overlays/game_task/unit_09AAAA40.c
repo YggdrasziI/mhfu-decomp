@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAAA40_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09AAAA40_game_task (game_task.ovl, ULES01213) */
@@ -23,11 +24,11 @@ typedef struct Rec {
     u16 t;
 } Rec;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A631A0;
 
-extern Rec *func_08869570(char *a, u16 b);
-extern s32 func_08870AC4(char *, s32);
+extern Rec *func_08869570(Unk08A62C7C *a, u16 b);
+extern s32 func_08870AC4(Unk08A62C7C *, s32);
 extern u8 func_088D6AC8(UnkObj_A *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);

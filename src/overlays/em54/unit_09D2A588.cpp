@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2A588_em54.
  * Same code as func_09AE3438_game_task (src/overlays/game_task/unit_09AE3438.cpp) with other symbols.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09D2A588_em54 (em54.ovl, ULES01213) */
@@ -46,9 +47,9 @@ struct Obj {
     virtual void v_88(s32, s32, s32);
 };
 
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
-extern "C" s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern "C" s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 
 extern "C" void func_09D2A588_em54(Obj *obj) {
     UnkObj_A *p = (UnkObj_A *)obj;

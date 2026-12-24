@@ -7,7 +7,7 @@
  * D_09BC8404 are the second and third columns of D_09BC8400, declared apart as
  * splat names them.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -30,7 +30,7 @@ extern void func_08880CF8(s32, s32);
 extern void func_08880D64(s32, s32, u16, u16, u16, u8, s32);
 extern void func_08881114(s32, s32, u16, u16, u16, u8, s32);
 
-void func_08872108(char *arg0, s32 arg1) {
+void func_08872108(Unk08A62C7C *arg0, s32 arg1) {
     u16 a;
     u16 b;
     u16 c;
@@ -38,7 +38,7 @@ void func_08872108(char *arg0, s32 arg1) {
     s32 k;
 
     k = (u8) arg1;
-    id = ((Blk *) (arg0 + 0x77C))[k].b[*(s8 *) &((Blk *) (arg0 + 0x787))[k]];
+    id = ((Blk *) ((char *)arg0 + 0x77C))[k].b[arg0->unk768[k].unk1F];
     func_08880CF8(D_08A62D8C, k);
     a = D_09BC8400[id][0];
     b = D_09BC8402[id][0];

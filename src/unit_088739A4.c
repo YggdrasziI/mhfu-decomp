@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -15,7 +16,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 
-void func_088739A4(char *arg0) {
+void func_088739A4(Unk08A62C7C *arg0) {
     Pair *p = (Pair *)D_089CC438->unk390;
     s32 i;
 

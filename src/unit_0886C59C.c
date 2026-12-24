@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 
 /* func_0886C59C: adds or updates a (id, value) entry in a 4-entry table at
  * 0x542 of arg1 after measuring a margin with func_0886E578 / func_0886E6F4.
@@ -26,11 +27,11 @@ typedef struct {
     Ent ent[4];
 } Rec;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 func_0886E578(char *, s32, u16);
 extern s16 func_0886E6F4(char *, s32);
 
-s32 func_0886C59C(char *arg0, Rec *arg1, s32 arg2, s16 arg3) {
+s32 func_0886C59C(Unk08A62C7C *arg0, Rec *arg1, s32 arg2, s16 arg3) {
     s16 i;
     s16 max;
     s16 r;
@@ -40,9 +41,9 @@ s32 func_0886C59C(char *arg0, Rec *arg1, s32 arg2, s16 arg3) {
 
     max = 0;
     for (i = 0; i < 2; i++) {
-        r = func_0886E578(D_08A62C7C, arg2, i);
+        r = func_0886E578((char *)D_08A62C7C, arg2, i);
         if (r >= 0) {
-            d = r - func_0886E6F4(D_08A62C7C, arg2);
+            d = r - func_0886E6F4((char *)D_08A62C7C, arg2);
             if (max < d) {
                 max = d;
             }

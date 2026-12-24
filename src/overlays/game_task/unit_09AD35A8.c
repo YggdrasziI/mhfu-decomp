@@ -1,6 +1,7 @@
 /* unit_09AD35A8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD35A8_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09AD35A8_game_task (game_task.ovl, ULES01213) */
@@ -14,7 +15,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern s32 D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -23,7 +24,7 @@ extern char D_09BB8B02_game_task[];
 extern char D_09BB8B58_game_task[];
 extern u8 D_09BCCA88_game_task[];
 
-extern u8 func_0887276C(s32, u8);
+extern u8 func_0887276C(Unk08A62C7C *, u8);
 extern f32 func_09AD84C0_game_task(UnkObj_A *self);
 extern s32 func_09AC9640_game_task(UnkObj_A *self, u8 flag);
 

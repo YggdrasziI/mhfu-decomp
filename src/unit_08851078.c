@@ -3,7 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -22,8 +22,8 @@ typedef struct {
     s32 unk414;
 } Obj;
 
-extern char *D_08A62C7C;
-extern Pair *func_08869880(char *);
+extern Unk08A62C7C *D_08A62C7C;
+extern Pair *func_08869880(Unk08A62C7C *);
 
 void func_08851078(Obj *arg0) {
     Pair *src;

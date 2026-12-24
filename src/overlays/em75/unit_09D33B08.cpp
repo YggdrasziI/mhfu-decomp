@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D33B08_em75.
  * Same code as func_09D28BC0_em01 (src/overlays/em01/unit_09D28BC0.cpp) with other symbols.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09D33B08_em75 (em01.ovl, ULES01213) */
@@ -48,10 +49,10 @@ struct Obj {
     virtual void v_88(s32, s32, s32);
 };
 
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern "C" f32 D_09BCC5A8[];
 
-extern "C" s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern "C" s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 
 extern "C" void func_09D33B08_em75(Obj *obj) {
     UnkObj_A *p = (UnkObj_A *)obj;

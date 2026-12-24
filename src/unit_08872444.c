@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -37,7 +38,7 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_088900C4(char *, s32);
 extern u16 func_0887265C(s32, char *);
 
-void func_08872444(char *arg0) {
+void func_08872444(Unk08A62C7C *arg0) {
     s32 i = 16;
     Rec *rec;
     s32 val;
@@ -51,25 +52,25 @@ void func_08872444(char *arg0) {
 
     for (rec = D_09CDE6C0; (id = rec->id) != 0xFF; rec++) {
         if (rec->bit == 0x80) {
-            if (*(u16 *)(arg0 + 0x350 + (u8)id * 2) == 0) {
+            if (arg0->unk350[(u8)id] == 0) {
                 continue;
             }
-            if (*(s32 *)(arg0 + 0x28) & 0x400000) {
+            if (arg0->unk28 & 0x400000) {
                 continue;
             }
         } else {
             mask = 1 << rec->bit;
-            f = *(u8 *)(arg0 + id + 0x5C2);
+            f = arg0->unk5C2[id];
             if (!(f & mask)) {
                 continue;
             }
-            f = *(u8 *)(arg0 + id + 0x61C);
+            f = arg0->unk61C[id];
             if (f & mask) {
                 continue;
             }
-            *(u8 *)(arg0 + id + 0x61C) = f | (u8)mask;
+            arg0->unk61C[id] = f | (u8)mask;
         }
-        v = rec->vals[*(s8 *)(*(char **)(arg0 + 0x4C) + 0x44)];
+        v = rec->vals[*(s8 *)(((char *)arg0->unk4C) + 0x44)];
         if (v == 0xFFFF) {
             continue;
         }

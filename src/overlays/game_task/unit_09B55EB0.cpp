@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B55EB0_game_task.
  */
+#include "unk_quest.h"
 
 /* func_09B55EB0_game_task (game_task.ovl, ULES01213): when the state at
  * 0x1D5 is 0, checks the object against D_08A62C7C (sets 0x1D4 to 2 when
@@ -60,8 +61,8 @@ struct VObj {
 
 extern "C" {
 
-extern char *D_08A62C7C;
-s32 func_0886A58C(char *arg0, char *arg1);
+extern Unk08A62C7C *D_08A62C7C;
+s32 func_0886A58C(Unk08A62C7C *arg0, char *arg1);
 void func_09AC8EE0_game_task(VObj *o, s32 idx, s32 a2, s32 a3);
 
 void func_09B55EB0_game_task(VObj *p) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_0886CFA0 (ULES01213) */
@@ -10,10 +11,10 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-extern char *func_0886CEA8(char *, UnkObj_A *);
-extern s32 func_0886D26C(char *, u16);
+extern char *func_0886CEA8(Unk08A62C7C *, UnkObj_A *);
+extern s32 func_0886D26C(Unk08A62C7C *, u16);
 
-u16 func_0886CFA0(char *arg0, UnkObj_A *arg1) {
+u16 func_0886CFA0(Unk08A62C7C *arg0, UnkObj_A *arg1) {
     char *e;
     u16 v;
 

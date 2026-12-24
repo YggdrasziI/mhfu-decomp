@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62C10_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_09A62C10_game_task: step state machine (state word at +0x44), each
@@ -56,17 +57,17 @@ extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Table *D_09A4F0D0;
 extern char *D_09A4F060;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 
 extern void func_088DDCF4(Table *, s32, s32);
 extern void func_088DDBD8(Table *, s32, u16, s32);
 extern s32 func_088DDF10(Table *, s32);
 extern void func_088C6DF8(char *, s32, u8);
-extern void func_08870E88(char *);
-extern s32 func_0887142C(char *);
+extern void func_08870E88(Unk08A62C7C *);
+extern s32 func_0887142C(Unk08A62C7C *);
 extern u8 func_08881970(char *);
-extern void func_0887221C(char *);
+extern void func_0887221C(Unk08A62C7C *);
 extern s32 func_09A637B0_game_task(char *);
 
 static inline u16 slot_id(Table *t, s32 i) {

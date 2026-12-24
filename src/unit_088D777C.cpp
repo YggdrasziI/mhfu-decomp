@@ -14,6 +14,7 @@
  * C++: bool conversion, an inline test of the object id against the global
  * one. The id is an `int` masked where it is used, as in unit_088D773C.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -32,11 +33,11 @@ typedef struct Pair {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern u8 D_0899D19B[];
 
 extern s16 func_088568AC(Unk089CC438 *, s32);
-extern s16 func_0886C768(char *, s32, s32);
+extern s16 func_0886C768(Unk08A62C7C *, s32, s32);
 extern s32 func_0886E578(char *, s32, u16);
 extern s16 func_0886E6F4(char *, s32);
 extern s16 func_088D72A4(UnkObj_A *, s32, s16, u8);
@@ -113,9 +114,9 @@ u16 func_088D7904(char *arg0, s32 arg1, s16 arg2) {
 
     best = 0;
     for (i = 0; i < 2; i++) {
-        a = func_0886E578(D_08A62C7C, arg1, i);
+        a = func_0886E578((char *)D_08A62C7C, arg1, i);
         if (a >= 0) {
-            d = a - func_0886E6F4(D_08A62C7C, arg1);
+            d = a - func_0886E6F4((char *)D_08A62C7C, arg1);
             if (best < d) {
                 best = d;
             }

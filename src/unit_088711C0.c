@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -10,16 +11,16 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F0D0;
 
 extern s32 func_088564F8(Unk089CC438 *);
 extern void func_088DE22C(char *, u8, s32);
-extern s32 *func_088697D4(char *, s32, s32, s8);
+extern s32 *func_088697D4(Unk08A62C7C *, s32, s32, s8);
 
-static inline s32 IsGroupA(char *obj, u16 id) {
-    if (!(*(s32 *)(obj + 0x28) & 0x1000010)) {
+static inline s32 IsGroupA(Unk08A62C7C *obj, u16 id) {
+    if (!(obj->unk28 & 0x1000010)) {
         if (id == 0x29 || id == 0xC2 || id == 0x36 || id == 0x94 || id == 0x10 ||
             id == 0x97 || id == 0x01 || id == 0x6E || id == 0x5C || id == 0x65 ||
             id == 0xCD || id == 0xE3) {
@@ -29,8 +30,8 @@ static inline s32 IsGroupA(char *obj, u16 id) {
     return 0;
 }
 
-static inline s32 IsGroupB(char *obj, u16 id) {
-    if (*(s32 *)(obj + 0x28) & 0x10) {
+static inline s32 IsGroupB(Unk08A62C7C *obj, u16 id) {
+    if (obj->unk28 & 0x10) {
         if (id == 0x15 || id == 0x8C || id == 0x97 || id == 0xA1 || id == 0x6E ||
             id == 0x62 || id == 0xF7) {
             return 1;
@@ -39,8 +40,8 @@ static inline s32 IsGroupB(char *obj, u16 id) {
     return 0;
 }
 
-void func_088711C0(char *arg0, s32 arg1) {
-    char *p;
+void func_088711C0(Unk08A62C7C *arg0, s32 arg1) {
+    Unk08A62C7C *p;
     s32 n;
     s32 *list;
     s32 i;
@@ -48,10 +49,10 @@ void func_088711C0(char *arg0, s32 arg1) {
 
     p = D_08A62C7C;
     n = 0;
-    if (*(s8 *)(p + 0x786) > 0) {
+    if (p->unk768[0].unk1E > 0) {
         n++;
     }
-    if (*(s8 *)(p + 0x7B2) > 0 && *(s8 *)(p + 0x77C) != *(s8 *)(p + 0x7A8)) {
+    if (p->unk768[1].unk1E > 0 && p->unk768[0].unk14[0] != p->unk768[1].unk14[0]) {
         n++;
     }
     id = arg1;
@@ -67,7 +68,7 @@ void func_088711C0(char *arg0, s32 arg1) {
         func_088DE22C(D_09A4F0D0, 0x4A, n);
         n++;
     }
-    list = func_088697D4(arg0, arg1, 0, *(s8 *)(arg0 + 0x20));
+    list = func_088697D4(arg0, arg1, 0, arg0->unk20);
     if (list != 0) {
         for (i = 0; i < 4; i++, list++) {
             if (*list != -1) {

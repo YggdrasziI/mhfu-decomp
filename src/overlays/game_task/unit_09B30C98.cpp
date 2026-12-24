@@ -9,6 +9,7 @@
  * 4-0x21), jtbl_09C0EAB0_game_task (18 words, kind 1, codes 0-0x11) and
  * jtbl_09C0EAF8_game_task (8 words, kinds 0-7), in that data order.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -138,7 +139,7 @@ struct VObj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A631A0;
 extern f32 D_09BCC5A8_game_task[];
 extern char *D_09C121B0_game_task;
@@ -152,7 +153,7 @@ extern u16 D_09CE5302;
 extern u16 D_09CE5360;
 extern u16 D_09CE536C;
 
-extern s32 func_0886A58C(char *, UnkObj_A *);
+extern s32 func_0886A58C(Unk08A62C7C *, UnkObj_A *);
 extern u16 func_088900C4(char *, s32);
 extern void func_09AB3460_game_task(char *, char *);
 extern void func_09AB9070_game_task(UnkObj_A *, Vec *);

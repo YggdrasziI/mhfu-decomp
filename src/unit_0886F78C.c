@@ -2,9 +2,10 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_quest.h"
 
 typedef int s32;
 
-s32 func_0886F78C(char *arg0) {
-    return *(s32 *)(arg0 + 0x5B0) + *(s32 *)(arg0 + 0x5B4);
+s32 func_0886F78C(Unk08A62C7C *arg0) {
+    return arg0->unk5B0[0] + arg0->unk5B0[1];
 }

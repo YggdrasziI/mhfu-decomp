@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AA7480_game_task.
  * C++ for the virtual call (slot 0xA0) on *D_09A4F060.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -46,7 +47,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62D8C;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A631A0;
 extern s32 D_09A1DAEC;
 extern VA0 **D_09A4F060;
@@ -58,7 +59,7 @@ extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_09A70210_game_task(Obj *);
 extern s32 func_08865C88(Obj *, s32);
-extern u8 func_08869504(char *);
+extern u8 func_08869504(Unk08A62C7C *);
 extern u8 func_09A6F138_game_task(Obj *);
 extern void func_09AA82F0_game_task(Obj *, u16);
 extern u8 func_09A6F2E0_game_task(Obj *);
@@ -68,7 +69,7 @@ extern s32 func_09A6F310_game_task(Obj *, u8);
 extern u8 func_09A6F278_game_task(Obj *, s32);
 extern s32 func_09A6EDE0_game_task(Obj *);
 extern u16 func_09AA6A18_game_task(Obj *, f32 *, u16 *, u8 *);
-extern s32 func_08872E2C(char *, s32);
+extern s32 func_08872E2C(Unk08A62C7C *, s32);
 extern u8 func_09A6FCE0_game_task(Obj *);
 extern u16 func_09AACFC8_game_task(Obj *);
 extern void func_088AB6D0(s32, s32, void *);

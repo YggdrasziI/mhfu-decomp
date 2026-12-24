@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -14,7 +15,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62CB4;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
@@ -22,10 +23,10 @@ extern char *D_09A0B544;
 extern s32 D_09A4F0C4;
 extern s32 D_09CFBBC8;
 
-extern s32 func_0886A30C(char *, s32);
+extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern char *func_088DCEBC(s32, s32);
 extern s32 memcmp(void *, void *, s32);
-extern s32 func_08873488(char *);
+extern s32 func_08873488(Unk08A62C7C *);
 extern char *func_08857C38(Unk089CC438 *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_09C267D0(s32, char *);
@@ -91,9 +92,9 @@ extern "C" void func_088795F4(char *arg0) {
     *(s16 *)(arg0 + 0xAA) = 0xE10;
     *(s16 *)(arg0 + 0xA8) = 10;
     if (func_0886A30C(D_08A62C7C, 1) == 1) {
-        *(s32 *)(D_08A62CB4 + 0x14) = *(s32 *)(*(char **)(D_08A62C7C + 0x4C) + 0x3C);
+        *(s32 *)(D_08A62CB4 + 0x14) = *(s32 *)(((char *)D_08A62C7C->unk4C) + 0x3C);
     } else {
-        *(s32 *)(D_08A62CB4 + 0x14) = *(s32 *)(*(char **)(D_08A62C7C + 0x4C) + 0x40);
+        *(s32 *)(D_08A62CB4 + 0x14) = *(s32 *)(((char *)D_08A62C7C->unk4C) + 0x40);
     }
     *(s32 *)(D_08A62CB4 + 0x18) = *(s32 *)(D_08A62CB4 + 0x14);
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -105,7 +106,7 @@ extern "C" void func_088795F4(char *arg0) {
     if ((bool)(*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
             n = *(s8 *)(D_09A0B544 + 0xBBD);
-            rec = D_08A62C7C;
+            rec = (char *)D_08A62C7C;
             flags = *(s32 *)(rec + 0x28);
             add = 0;
             if (flags & 0x10) {

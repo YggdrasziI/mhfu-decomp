@@ -6,6 +6,7 @@
  * Placeholder structs whose layout differs between functions carry the address of
  * the first function that uses them.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
 #pragma exceptions off
@@ -667,11 +668,11 @@ void func_09D20370_em54(char *p, u16 a1, u8 a2) {
 /*
  * Owns the jump table jtbl_09D43210_em54 (8 words).
  */
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern f32 D_09BCC5A8[];
 extern void func_09AD0FA8(UnkObj_A *p);
 extern void func_09AC73B0(char *, s32);
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
 extern void func_09D1F568_em54(UnkObj_A *p, u16 a1, u8 a2);
 void func_09D20478_em54(UnkObj_A *p, u16 a1, u16 a2, u8 a3) {
@@ -1032,8 +1033,8 @@ void func_09D20C60_em54(char *p) {
 }
 
 /* ---- unit_09D20CE8 ---- */
-extern u8 func_0887276C(char *, u8);
-extern void func_088727CC(char *arg0, char *arg1);
+extern u8 func_0887276C(Unk08A62C7C *, u8);
+extern void func_088727CC(Unk08A62C7C *arg0, char *arg1);
 extern s32 func_09AD7708(char *p, unsigned short arg1);
 extern void func_09AD3108(char *p, s32 bit);
 extern void func_09AC8EE0(char *o, s32 idx, s32 a2, s32 a3);

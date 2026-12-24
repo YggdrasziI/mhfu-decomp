@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -23,16 +24,16 @@ extern u16 D_089AC5B2;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62D8C;
 
-extern void func_0886E978(char *, s32);
-extern void func_0886E92C(char *, s32);
+extern void func_0886E978(Unk08A62C7C *, s32);
+extern void func_0886E92C(Unk08A62C7C *, s32);
 extern void func_088B87B0(char *, u8);
-extern void func_088707D4(char *, u8 *);
+extern void func_088707D4(Unk08A62C7C *, u8 *);
 extern char *func_088DCEBC(s32, u8);
-extern s32 func_0886C59C(char *, char *, s32, s16);
+extern s32 func_0886C59C(Unk08A62C7C *, char *, s32, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_0886E130(char *, s32, s32);
+extern void func_0886E130(Unk08A62C7C *, s32, s32);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -41,7 +42,7 @@ static inline char *get_entry(char *base, s32 i) {
     return *(char **)(base + 0x1220 + i * 4);
 }
 
-void func_088702F0(char *arg0, s32 arg1, u8 *arg2) {
+void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
     char *p;
     u8 k;
     char *f;
@@ -53,7 +54,7 @@ void func_088702F0(char *arg0, s32 arg1, u8 *arg2) {
 
     switch (*arg2) {
     case 2:
-        *(u32 *)(arg0 + 0x110) |= 1 << ((u8)arg1 + 8);
+        arg0->unk110 |= 1 << ((u8)arg1 + 8);
         func_0886E978(arg0, 0);
         break;
     case 4:
@@ -66,14 +67,14 @@ void func_088702F0(char *arg0, s32 arg1, u8 *arg2) {
     case 5:
         v = *(s16 *)(arg2 + 4);
         v = *(u16 *)(arg2 + 6) | ((v << 16) & 0xFFFF0000);
-        if (v < *(s32 *)(arg0 + 0x10)) {
-            *(s32 *)(arg0 + 0x10) = v;
+        if (v < arg0->unk10) {
+            arg0->unk10 = v;
         }
         break;
     case 6:
         v = *(s16 *)(arg2 + 4);
-        if (*(s8 *)(arg0 + 0x20) < v) {
-            *(s8 *)(arg0 + 0x20) = v;
+        if (arg0->unk20 < v) {
+            arg0->unk20 = v;
             p = D_09A4F0D0;
             *(s32 *)(p + 0x210) = *(s32 *)(p + 0x204);
             *(s32 *)(p + 0x20C) = *(s32 *)(p + 0x208);
@@ -100,23 +101,23 @@ void func_088702F0(char *arg0, s32 arg1, u8 *arg2) {
         func_0886E92C(arg0, 1);
         break;
     case 11:
-        *(u32 *)(arg0 + 0x110) |= 1 << ((u8)arg1 + 8);
+        arg0->unk110 |= 1 << ((u8)arg1 + 8);
         func_0886E978(arg0, 1);
         break;
     case 12:
         k = arg1;
-        *(u32 *)(arg0 + 0x110) |= 1 << k;
-        ((s8 *)(arg0 + 0x84))[k * 2] = *(s16 *)(arg2 + 4);
+        arg0->unk110 |= 1 << k;
+        (arg0->unk84[0])[k * 2] = *(s16 *)(arg2 + 4);
         break;
     case 13:
         k = arg1;
-        *(u32 *)(arg0 + 0x110) |= 1 << (k + 4);
-        *(u32 *)(arg0 + 0x10C) |= *(s16 *)(arg2 + 4) << 16;
-        *(u32 *)(arg0 + 0x10C) |= *(s16 *)(arg2 + 6);
+        arg0->unk110 |= 1 << (k + 4);
+        arg0->unk10C |= *(s16 *)(arg2 + 4) << 16;
+        arg0->unk10C |= *(s16 *)(arg2 + 6);
         break;
     case 14:
-        if (*(s8 *)(arg0 + 0x12D) != 0) {
-            *(s8 *)(arg0 + 0x12D) = 0;
+        if (arg0->unk12D != 0) {
+            arg0->unk12D = 0;
             func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089AC5B2));
             func_08883988(D_08A62D8C, 1, 0x77, 0, 0, 0, 0, 0, 0);
         }
@@ -125,11 +126,11 @@ void func_088702F0(char *arg0, s32 arg1, u8 *arg2) {
         w = *(s16 *)(arg2 + 4);
         w = *(u16 *)(arg2 + 6) | ((w << 16) & 0xFFFF0000);
         if (*(s16 *)(arg2 + 0xA) != -1) {
-            *(char **)(arg0 + 0x24) = 0;
+            *(char **)&arg0->unk24 = 0;
             for (j = 0; j < 20; j++) {
                 f = get_entry(D_09C121B0, j);
                 if (f != 0 && *(s16 *)(f + 0x4AC) == *(s16 *)(arg2 + 0xA)) {
-                    *(char **)(arg0 + 0x24) = f;
+                    *(char **)&arg0->unk24 = f;
                     break;
                 }
             }
@@ -138,26 +139,26 @@ void func_088702F0(char *arg0, s32 arg1, u8 *arg2) {
         break;
     case 15:
         v = *(s16 *)(arg2 + 4);
-        ((s32 *)(arg0 + 0x5B0))[(u8)arg1] = *(u16 *)(arg2 + 6) | ((v << 16) & 0xFFFF0000);
+        arg0->unk5B0[(u8)arg1] = *(u16 *)(arg2 + 6) | ((v << 16) & 0xFFFF0000);
         break;
     case 16:
         v = *(u16 *)(arg2 + 4);
-        *(u64 *)(arg0 + 0x5B8) |= (u64)(u32)v + (u32)((*(s16 *)(arg2 + 6) << 16) & 0xFFFF0000) + ((u64)*(u16 *)(arg2 + 8) << 32);
+        arg0->unk5B8 |= (u64)(u32)v + (u32)((*(s16 *)(arg2 + 6) << 16) & 0xFFFF0000) + ((u64)*(u16 *)(arg2 + 8) << 32);
         break;
     case 18:
         v = *(s16 *)(arg2 + 4);
-        if (*(s8 *)(arg0 + 0x724) < v) {
-            *(s8 *)(arg0 + 0x724) = v;
-            *(s32 *)(arg0 + 0x678) = -1;
+        if (arg0->unk724 < v) {
+            arg0->unk724 = v;
+            arg0->unk678 = -1;
         }
         break;
     case 19:
         *(s8 *)((char *)D_089CC438 + 0x418) = 1;
-        *(s32 *)(arg0 + 0x678) = 0x4650;
+        arg0->unk678 = 0x4650;
         break;
     case 21:
         k = arg1;
-        ((u8 (*)[44])(arg0 + 0x788))[*(s16 *)(arg2 + 4)][*(s16 *)(arg2 + 6)] |= (u8)(1 << k);
+        ((u8 (*)[44])((char *)arg0 + 0x788))[*(s16 *)(arg2 + 4)][*(s16 *)(arg2 + 6)] |= (u8)(1 << k);
         break;
     }
 }

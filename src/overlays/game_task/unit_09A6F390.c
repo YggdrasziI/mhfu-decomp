@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6F390_game_task.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 typedef unsigned short u16;
 typedef int s32;
@@ -19,8 +19,8 @@ typedef struct {
     u16 pad16;
 } Rec;
 
-extern char *D_08A62C7C;
-extern Rec *func_08869570(char *a, u16 b);
+extern Unk08A62C7C *D_08A62C7C;
+extern Rec *func_08869570(Unk08A62C7C *a, u16 b);
 
 s32 func_09A6F390_game_task(char *p, u16 *out, f32 *pos)
 {

@@ -2,15 +2,16 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62C7C;
-extern void func_0886C8AC(s32, s32);
-extern s32 func_08872F0C(s32);
+extern Unk08A62C7C *D_08A62C7C;
+extern void func_0886C8AC(Unk08A62C7C *, s32);
+extern s32 func_08872F0C(Unk08A62C7C *);
 extern int func_088966C0(Unk089CBBEC *, u16);
 extern u16 func_088D7904(s32, s32, s32);
 

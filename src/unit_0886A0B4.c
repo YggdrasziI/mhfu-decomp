@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* func_0886A0B4: picks a weighted random entry from a table. */
@@ -18,14 +19,14 @@ extern u16 **D_09CE470C[];
 extern int func_08856D60(char *o, u8 v);
 extern char *func_088DCEBC(s32, s32);
 
-static inline s32 func_sel(char *a0) {
+static inline s32 func_sel(Unk08A62C7C *a0) {
     if (D_089CC438->unk480 != 0) {
         return 0;
     }
-    return *(s8 *)(*(char **)(a0 + 0x4C) + 0x45);
+    return *(s8 *)(((char *)a0->unk4C) + 0x45);
 }
 
-void func_0886A0B4(char *arg0, s32 arg1) {
+void func_0886A0B4(Unk08A62C7C *arg0, s32 arg1) {
     u16 **tbls;
     u16 *p;
     u16 *q;
@@ -33,7 +34,7 @@ void func_0886A0B4(char *arg0, s32 arg1) {
     s32 r;
     s32 acc;
 
-    tbls = D_09CD3CF0[*(s8 *)(*(char **)(arg0 + 0x68) + 0x1C)];
+    tbls = D_09CD3CF0[*(s8 *)(((char *)arg0->unk68) + 0x1C)];
     if (func_sel(arg0) != 0) {
         if (func_sel(arg0) == 1) {
             if (func_08856D60((char *)D_089CC438, 0x1F) == 0) {
@@ -49,9 +50,9 @@ void func_0886A0B4(char *arg0, s32 arg1) {
             sum += *q;
         }
         if ((u16)arg1 == 0xFF) {
-            r = ((u8 *)(arg0 + 0x11D))[D_089CC438->unk28] % sum;
+            r = (arg0->unk11D)[D_089CC438->unk28] % sum;
         } else {
-            r = ((u8 *)(arg0 + 0x11D))[(u16)arg1] % sum;
+            r = (arg0->unk11D)[(u16)arg1] % sum;
         }
         acc = 0;
         q = p;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B4FD40_game_task.
  */
+#include "unk_quest.h"
 
 /* func_09B4FD40_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
@@ -47,9 +48,9 @@ static inline void copy_to(Vec *dst, Vec *src) {
 }
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 func_09AC92B0_game_task(Obj *, u8, s16);
-extern void func_0886AB7C(char *, Obj *o);
+extern void func_0886AB7C(Unk08A62C7C *, Obj *o);
 extern void func_09AD7868_game_task(Obj *o, f32 *p);
 extern void func_09B4E5F0_game_task(Obj *o, s32 a1);
 

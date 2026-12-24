@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC9180_game_task.
  */
+#include "unk_quest.h"
 
 /* func_09AC9180_game_task (game_task.ovl, ULES01213) */
 typedef signed char s8;
@@ -20,7 +21,7 @@ typedef struct Ent {
 
 extern "C" UnkRec1D0_A D_09BB89B0_game_task[];
 extern "C" Ent **D_09BC7E80_game_task[];
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 extern "C" f32 func_09AC9180_game_task(char *p) {
     u8 id = *(u8 *)(p + 0x1E8);
@@ -28,7 +29,7 @@ extern "C" f32 func_09AC9180_game_task(char *p) {
     bool f = id == 0x59;
     Ent *q;
 
-    q = D_09BC7E80_game_task[D_09BB89B0_game_task[id].unk14C[3]][*(s8 *)(D_08A62C7C + 0x116)];
+    q = D_09BC7E80_game_task[D_09BB89B0_game_task[id].unk14C[3]][D_08A62C7C->unk116];
     q += i;
     if (f == 1) {
         return q->f4 * *(f32 *)((char *)D_09BB89B0_game_task[89].unk1A8[1] + 0x44);

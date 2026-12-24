@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_save.h"
 
@@ -25,7 +26,7 @@ extern s32 D_08A62C50;
 extern s32 D_08A62C54;
 extern s32 D_08A62C60;
 extern s32 D_08A62C64;
-extern s32 D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A62CB4;
 extern s32 D_08A631A0;
 extern s32 D_08A631A8;

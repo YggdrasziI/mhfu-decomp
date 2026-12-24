@@ -7,7 +7,7 @@
  * the four arrays through pointers. The byte array is written last in the
  * loop body: written first, its pointer takes another saved register.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -26,7 +26,7 @@ extern void func_08880D64(s32, s32, u16, u16, u16, u8, s32);
 extern u8 func_08880D94(s32, u16 *, s8);
 extern void func_08880E50(s32, s16 (*)[2], u16 *, u16 *, u16 *, u8 *, s32, s32, s32);
 
-void func_0887221C(char *arg0) {
+void func_0887221C(Unk08A62C7C *arg0) {
     u16 a[4];
     u16 b[4];
     u16 c[4];
@@ -44,7 +44,7 @@ void func_0887221C(char *arg0) {
         b[j] = 0xFFFF;
         c[j] = 0xFFFF;
     }
-    for (i = *(s16 *)(arg0 + 0x5C0); i < 4; i++) {
+    for (i = arg0->unk5C0; i < 4; i++) {
         func_08880CF8(D_08A62D8C, i);
         rec = D_09A4F0D0 + i * 12;
         if (*(u16 *)(rec + 0x6C) & 3) {
@@ -66,6 +66,6 @@ void func_0887221C(char *arg0) {
         func_08880D94(D_08A62D8C, a, 0);
         func_08880D94(D_08A62D8C, b, 1);
         func_08880D94(D_08A62D8C, c, 2);
-        func_08880E50(D_08A62D8C, D_089A8278, a, b, c, ids, *(s16 *)(arg0 + 0x5C0) + count, 1, 0);
+        func_08880E50(D_08A62D8C, D_089A8278, a, b, c, ids, arg0->unk5C0 + count, 1, 0);
     }
 }

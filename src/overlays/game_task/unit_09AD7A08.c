@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD7A08_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -30,7 +31,7 @@ typedef struct {
 } Row;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 extern char *D_08A631A0;
 extern s32 D_09A4F0C4;
@@ -42,7 +43,7 @@ extern s32 D_09BCFBE0_game_task[];
 extern char *func_088DCEBC(s32, s32);
 extern u8 func_088D6A54(char *, u8);
 extern u16 func_088900C4(char *, s32);
-extern s32 func_0886CC24(void *, Ent *, void *);
+extern s32 func_0886CC24(Unk08A62C7C *, Ent *, void *);
 extern s32 func_08883988(char *, s32, s32, s32, s32, s32, s32, s32, u8);
 
 void func_09AD7A08_game_task(char *arg0, void *arg1, s32 arg2) {
@@ -61,10 +62,10 @@ void func_09AD7A08_game_task(char *arg0, void *arg1, s32 arg2) {
     }
     id = *(u8 *)(arg0 + 0x1E8);
     row = &D_09CD8FB0[id - 1];
-    if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
+    if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
-        mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
+        mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
     }
     switch (id) {
     case 0x3A:

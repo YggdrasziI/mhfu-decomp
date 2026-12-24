@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_0886BCD0 */
@@ -21,13 +22,13 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 func_088568AC(Unk089CC438 *, u16);
-extern void func_0886BBE4(char *);
+extern void func_0886BBE4(Unk08A62C7C *);
 
-void func_0886BCD0(char *arg0) {
+void func_0886BCD0(Unk08A62C7C *arg0) {
     Entry *e;
     s32 i;
 
-    e = (Entry *)(arg0 + 0x74C);
+    e = (Entry *)((char *)arg0 + 0x74C);
     for (i = 0; i < 2; i++, e++) {
         switch (e->state) {
         case 0:
@@ -36,8 +37,8 @@ void func_0886BCD0(char *arg0) {
             break;
         case 2:
             if (func_088568AC(D_089CC438, e->id) >= e->need) {
-                if (*(s8 *)(arg0 + 0x20) < e->level) {
-                    *(s8 *)(arg0 + 0x20) = e->level;
+                if (arg0->unk20 < e->level) {
+                    arg0->unk20 = e->level;
                     func_0886BBE4(arg0);
                 }
                 e->state = 0;

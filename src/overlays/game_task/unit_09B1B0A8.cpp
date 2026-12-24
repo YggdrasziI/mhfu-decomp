@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B1B0A8_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09B1B0A8_game_task: returns at once when the byte at +0x1D5 is set;
@@ -36,7 +37,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern f32 D_09BE0210_game_task[];
@@ -58,7 +59,7 @@ extern f32 D_09BE027C_game_task[];
 extern f32 D_09BE0280_game_task[];
 extern f32 D_09BE0284_game_task[];
 
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 }
 

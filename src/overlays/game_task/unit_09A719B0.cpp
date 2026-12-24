@@ -4,6 +4,7 @@
  * Owns the jump table jtbl_09C0C2D0_game_task (16 words, 0x40 bytes) in .rodata.
  * Packet layouts are bit-fields read from the instruction shapes (names unknown).
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -250,7 +251,7 @@ extern s32 D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 struct G { char pad[0x10]; s32 w10; };
-extern G *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 D_09C0BCF8_game_task[];
 
@@ -398,7 +399,7 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
         P2 *p = (P2 *)pkt;
         s32 k = (u8)idx;
         s32 v;
-        G *g;
+        Unk08A62C7C *g;
 
         o->w111C |= 2;
         if (D_09A1DAEC[k + 2] == 0) {
@@ -417,8 +418,8 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
             D_09A1DAEC[k + 2] = 1;
             v = p->a18;
             g = D_08A62C7C;
-            if (v < g->w10) {
-                g->w10 = v;
+            if (v < g->unk10) {
+                g->unk10 = v;
             }
         }
         break;

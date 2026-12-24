@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -37,14 +37,14 @@ extern char *D_089CC434;
 extern void func_088AB514(s32, s32, Msg *);
 extern void func_088B87B0(char *, u8);
 
-void func_0886BBE4(char *arg0) {
+void func_0886BBE4(Unk08A62C7C *arg0) {
     Msg m;
     Mgr *g;
     s32 i;
 
     m.type = 6;
     m.a = 0;
-    m.b = *(s8 *)(arg0 + 0x20);
+    m.b = arg0->unk20;
     m.c = 0;
     func_088AB514(D_09A1DAEC, 6, &m);
     g = D_09A4F0D0;

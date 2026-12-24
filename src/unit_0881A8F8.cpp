@@ -7,6 +7,7 @@
  *
  * C++: bool test.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -18,11 +19,11 @@ extern "C" {
 
 extern char D_08938588;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A631A8;
 
 extern char *func_088298E4(Unk089CBBEC *);
-extern s32 func_0886A35C(s32, s32);
+extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern void func_08891474(s32, s32, s32, char *, ...);
 
 void func_0881A8F8(Unk089CBBEC *arg0, s32 arg1, s32 arg2, u8 arg3) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A91A10_game_task.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -47,7 +48,7 @@ typedef struct Task {
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D90;
 extern char *D_08A631A0;
 extern char *D_09A44C5C;
@@ -62,12 +63,12 @@ extern void func_088D5C74(Task *, s32, s32, s32);
 extern void func_08865A64(Task *, s32);
 extern void func_08865CEC(Task *, s16);
 extern s32 func_09C556E0(Task *, s32, s32, f32 *, s32, s32);
-extern s32 func_0886B064(char *);
+extern s32 func_0886B064(Unk08A62C7C *);
 extern void func_08813CC8(char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
-extern void func_0886D28C(char *);
-extern void func_0886A2D8(char *);
+extern void func_0886D28C(Unk08A62C7C *);
+extern void func_0886A2D8(Unk08A62C7C *);
 extern void func_09A64EA0_game_task(char *);
 extern u8 func_08864348(f32, char *, s32);
 extern u16 func_088900C4(char *, s32);

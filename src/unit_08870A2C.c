@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -22,7 +23,7 @@ extern s32 D_09A1DAEC;
 
 extern void func_088AB514(s32, s32, void *);
 
-void func_08870A2C(s32 arg0, char *arg1, UnkObj_A *arg2) {
+void func_08870A2C(Unk08A62C7C *arg0, char *arg1, UnkObj_A *arg2) {
     Msg m;
 
     m.type = 7;

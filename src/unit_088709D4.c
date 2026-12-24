@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -24,7 +25,7 @@ extern s32 D_09A1DAEC;
 
 extern void func_088AB514(s32, s32, char *);
 
-void func_088709D4(char *arg0) {
+void func_088709D4(Unk08A62C7C *arg0) {
     Msg m;
 
     if (D_089CC438->unk422 != 0) {
@@ -33,7 +34,7 @@ void func_088709D4(char *arg0) {
     m.type = 5;
     m.zero = 0;
     {
-        s32 v = *(s32 *) (arg0 + 0x10);
+        s32 v = arg0->unk10;
         m.lo = v;
         m.hi = (u32) v >> 16;
     }

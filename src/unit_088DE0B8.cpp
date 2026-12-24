@@ -12,7 +12,7 @@
  *
  * Optimized for speed, as unit_088DD8A8.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -35,7 +35,7 @@ struct Table {
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_09BC8400[];
 extern u16 D_09BC8402[];
 extern u16 D_09BC8404[];
@@ -46,14 +46,14 @@ extern s32 func_088DDF94(Table *, u8);
 void func_088DE2D8(Table *arg0, u8 arg1);
 
 static inline s32 slot_count(void) {
-    char *g = D_08A62C7C;
+    Unk08A62C7C *g = D_08A62C7C;
     s32 n = 0;
 
-    if (*(s8 *)(g + 0x786) > 0) {
+    if (g->unk768[0].unk1E > 0) {
         n++;
     }
-    if (*(s8 *)(g + 0x7B2) > 0) {
-        if (*(s8 *)(g + 0x77C) != *(s8 *)(g + 0x7A8)) {
+    if (g->unk768[1].unk1E > 0) {
+        if (g->unk768[0].unk14[0] != g->unk768[1].unk14[0]) {
             n++;
         }
     }

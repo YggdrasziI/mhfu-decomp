@@ -4,6 +4,7 @@
  * D_09D2A3C0_em55, position from func_08865F24 with y from +0x2CC) and
  * stores the slot returned by func_0886CC24 at +0x7B6. One-iteration loop
  * over the key tables (same form as func_09D1AE80_em55). Offsets are raw. */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -35,11 +36,11 @@ typedef struct Key {
     s8 count;
 } Key;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Key D_09D2A3B8_em55[];
 extern f32 D_09D2A3C0_em55[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_0886CC24(void *, Ent *, Vec *);
+extern s32 func_0886CC24(Unk08A62C7C *, Ent *, Vec *);
 
 void func_09D1AD68_em55(UnkObj_A *p) {
     Vec pos;
@@ -50,10 +51,10 @@ void func_09D1AD68_em55(UnkObj_A *p) {
     s32 i;
     f32 *fp;
 
-    if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
+    if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
-        mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
+        mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
     }
     switch (mode) {
     case 1:

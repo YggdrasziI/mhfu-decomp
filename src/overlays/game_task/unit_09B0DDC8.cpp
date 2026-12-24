@@ -4,6 +4,7 @@
  * call at vtable +0x88) and func_09B0DE58_game_task (no label in the
  * original split; owns the jump table jtbl_09C0DF98_game_task, 8 words).
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09B0DDC8_game_task: picks the float at +0x4B0 from the byte at
@@ -59,7 +60,7 @@ struct VObj {
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09C121B0_game_task;
 
 extern void func_09AB3460_game_task(char *s, char *id);
@@ -68,7 +69,7 @@ extern void func_09B0E188_game_task(char *p, s32 a, u8 b);
 extern void func_09B0E220_game_task(char *p, s32 a, u8 b);
 extern void func_09B0E230_game_task(char *p, s32 a, u8 b);
 extern void func_09ACC8A0_game_task(UnkObj_A *p);
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 

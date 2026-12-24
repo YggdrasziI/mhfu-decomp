@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D3D608_em75.
  * Owns the jump table jtbl_09D62D68_em75 (8 words).
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -12,7 +13,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern f32 D_09BCC5A8[];
 
 extern void func_09AD0FA8(UnkObj_A *p);
@@ -28,7 +29,7 @@ extern void func_09ACC930(UnkObj_A *p);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AD3C70(UnkObj_A *p);
 extern void func_09AC73B0(UnkObj_A *p, s32 a1);
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
 extern void func_09D3C8D8_em75(UnkObj_A *p, u16 a1, u8 a2);
 extern void func_09D3CB18_em75(UnkObj_A *p, u16 a1, u8 a2);

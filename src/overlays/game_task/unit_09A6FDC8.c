@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09A6FDC8_game_task.
  */
+#include "unk_quest.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_08A62C7C;
-extern s32 func_08872E2C(char *, s32);
+extern Unk08A62C7C *D_08A62C7C;
+extern s32 func_08872E2C(Unk08A62C7C *, s32);
 
 s32 func_09A6FDC8_game_task(char *self) {
     char *p = *(char **)(self + 0x554);

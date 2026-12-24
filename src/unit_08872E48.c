@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 
 typedef int s32;
 
@@ -10,8 +11,8 @@ typedef struct {
     unsigned char flag : 1;
 } Bits;
 
-void func_08872E48(s32 arg0, s32 arg1) {
-    Bits *b = (Bits *)((char *)(arg0 + arg1) + 0x75C);
+void func_08872E48(Unk08A62C7C *arg0, s32 arg1) {
+    Bits *b = (Bits *)((char *)((s32)arg0 + arg1) + 0x75C);
     b->flag = 0;
     b->value = 0x7F;
 }

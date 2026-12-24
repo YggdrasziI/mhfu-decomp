@@ -4,6 +4,7 @@
  */
 
 /* func_09AD7F48_game_task (game_task.ovl, ULES01213) */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 #pragma optimize_for_size off
@@ -11,7 +12,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern u8 *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 void func_09AD8070_game_task(UnkObj_A *self, s32 bit);
 
@@ -22,5 +23,5 @@ void func_09AD7F48_game_task(UnkObj_A *self, s32 bit) {
         func_09AD8070_game_task(self, bit);
     }
     *(u16 *)&self->unk774 |= mask;
-    D_08A62C7C[self->unk1E8 + 0x5C2] |= mask;
+    D_08A62C7C->unk5C2[self->unk1E8] |= mask;
 }

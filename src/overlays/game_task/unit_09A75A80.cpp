@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A75A80_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_09A75A80_game_task: picks the next action of an object (calls
@@ -149,7 +150,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09A4F060;
 extern char *D_09D1A060;
 extern char *D_09CE470C[][2];
@@ -626,12 +627,12 @@ void func_09A75A80_game_task(Obj *p) {
             if (p->c13CC > 0) {
                 ok = 0;
             }
-            if (*(s8 *)(D_08A62C7C + 0x67D) >= 5) {
+            if (D_08A62C7C->unk67D >= 5) {
                 ok = 0;
             }
             if (ok == 1) {
                 p->h13C4 = 5400;
-                if (func_088900C4(D_08A631A0, 1) % 100 < p->c1208 - *(s8 *)(D_08A62C7C + 0x67D)) {
+                if (func_088900C4(D_08A631A0, 1) % 100 < p->c1208 - D_08A62C7C->unk67D) {
                     func_09A77750_game_task(p, 8);
                     return;
                 }

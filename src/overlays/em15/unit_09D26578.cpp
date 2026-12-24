@@ -1,6 +1,7 @@
 /* unit_09D26578: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26578_em15.
  */
+#include "unk_quest.h"
 #pragma exceptions off
 typedef int s32;
 typedef short s16;
@@ -54,17 +55,17 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 void func_09AC92B0(Obj *o, s32 a, s32 b);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_0886AB7C(char *, Obj *o);
+void func_0886AB7C(Unk08A62C7C *, Obj *o);
 u8 func_08864348(float, char *, s32);
 void func_09AC8DE0(Obj *o, s32 *q);
 void func_08865E40(Obj *o);
 s32 func_09AC93D8(Obj *o);
 s32 func_09AC9558(Obj *o);
-u8 func_0886A3AC(char *, Obj *o);
+u8 func_0886A3AC(Unk08A62C7C *, Obj *o);
 void func_09AC9608(Obj *o);
 void func_09D27C00_em15(Obj *o);
 void func_09D1EBE8_em15(Obj *p);

@@ -1,6 +1,7 @@
 /* unit_09D1F8B8: module em02 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F8B8_em02.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09D1F8B8_em02: frees the three effect slots at +0x7FC that are set
@@ -9,9 +10,9 @@
 typedef signed char s8;
 typedef int s32;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
-extern void func_0886CE10(char *, s32);
+extern void func_0886CE10(Unk08A62C7C *, s32);
 
 void func_09D1F8B8_em02(UnkObj_A *p) {
     s32 i;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_08869774: returns an offset into arg0 selected by arg1, or 0. */
@@ -11,8 +12,8 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_08869774(char *arg0, s32 arg1) {
-    char *p = *(char **)(arg0 + 0x71C);
+s32 func_08869774(Unk08A62C7C *arg0, s32 arg1) {
+    char *p = ((char *)arg0->unk71C);
     s32 v;
 
     if (arg1 == 0) {
@@ -26,5 +27,5 @@ s32 func_08869774(char *arg0, s32 arg1) {
     if (v == 0) {
         return 0;
     }
-    return v + *(s32 *)(arg0 + 0x50);
+    return v + arg0->unk50;
 }

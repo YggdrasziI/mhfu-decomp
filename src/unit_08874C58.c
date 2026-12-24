@@ -7,6 +7,7 @@
  * The switch table is emitted in the object's own data (the original is
  * jtbl_08931734, 36 words).
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -21,7 +22,7 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62CB4;
@@ -45,28 +46,28 @@ extern void func_088741D4(char *);
 extern void func_0884D790(char *, s16, s32);
 extern void func_088588BC(Unk089CC438 *, char *, s16, u16);
 extern void func_08879198(char *);
-extern s32 func_0886A30C(char *, s32);
+extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_08869424(char *);
 extern void func_088585E8(Unk089CC438 *, char *, s32, s32, s32);
 extern s32 func_088552E0(Unk089CC438 *);
-extern s32 func_08873488(char *);
+extern s32 func_08873488(Unk08A62C7C *);
 extern char *func_08857C38(Unk089CC438 *);
 extern void func_09C26AE0(s32, char *);
 extern s32 func_08874190(char *, s16);
 extern u8 func_0887CA08(char *);
 extern void func_0884FE10(char *, u16);
 extern void func_08857148(Unk089CC438 *, u16, s32);
-extern void func_0886F894(char *);
+extern void func_0886F894(Unk08A62C7C *);
 extern void func_08823DB0(Unk089CBBEC *);
 extern void func_088D8900(UnkObj_A *);
 extern void func_088765C0(char *);
-extern void func_08872980(char *);
+extern void func_08872980(Unk08A62C7C *);
 extern s32 func_08823E18(Unk089CBBEC *, s32);
 extern void func_08824B14(Unk089CBBEC *, s32);
 extern void func_08823DEC(Unk089CBBEC *);
-extern void func_088739A4(char *);
-extern void func_08873A0C(char *);
-extern void func_08873CC0(char *);
+extern void func_088739A4(Unk08A62C7C *);
+extern void func_08873A0C(Unk08A62C7C *);
+extern void func_08873CC0(Unk08A62C7C *);
 extern void func_0887D0B4(char *);
 extern s32 func_0887D65C(char *);
 extern void func_0887D884(char *);
@@ -185,16 +186,16 @@ s32 func_08874C58(char *arg0) {
             }
             *(s32 *)(arg0 + 0xA0) = 0x1B;
             func_0884D790(D_089CC01C, 1, 0);
-            func_088588BC(D_089CC438, D_08A62C7C + 0x684, 0,
-                          *(u16 *)(*(char **)(D_08A62C7C + 0x68) + 0x18));
+            func_088588BC(D_089CC438, (char *)&D_08A62C7C->unk684, 0,
+                          *(u16 *)(((char *)D_08A62C7C->unk68) + 0x18));
             return 0;
         }
         func_08879198(arg0);
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
             char *rec;
 
-            func_08869424(D_08A62C7C);
-            rec = *(char **)(D_08A62C7C + 0x68);
+            func_08869424((char *)D_08A62C7C);
+            rec = ((char *)D_08A62C7C->unk68);
             id = *(u16 *)(rec + 0x18);
             kind = 0xFF;
             if (id >= 10000 && id < 11000) {
@@ -235,7 +236,7 @@ s32 func_08874C58(char *arg0) {
                 n = *(u8 *)(s2 + 0x1E8);
                 val = *(u16 *)((char *)(n * 2) + (s32)(char *)D_089CC438 + 0x67D80);
                 if (val % 100 == 0) {
-                    func_088585E8(D_089CC438, D_08A62C7C + 0x684, 0x10, n, val / 100);
+                    func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x10, n, val / 100);
                 }
             }
             *(s32 *)(arg0 + 0x100) = func_088552E0(D_089CC438);
@@ -255,8 +256,8 @@ s32 func_08874C58(char *arg0) {
                     func_08857148(D_089CC438, m, *(s32 *)(arg0 + 0x128));
                 }
             }
-            if (*(s32 *)(D_08A62C7C + 0x28) & 0x10) {
-                *(u64 *)((char *)D_089CC438 + 0x677F8) |= *(u64 *)(D_08A62C7C + 0x5B8);
+            if (D_08A62C7C->unk28 & 0x10) {
+                *(u64 *)((char *)D_089CC438 + 0x677F8) |= D_08A62C7C->unk5B8;
             }
             func_0886F894(D_08A62C7C);
             {
@@ -271,14 +272,14 @@ s32 func_08874C58(char *arg0) {
             D_089CC438->unkD = 1;
             func_08823DB0(D_089CBBEC);
             *(s32 *)(arg0 + 0xA0) += 1;
-            func_088588BC(D_089CC438, D_08A62C7C + 0x684, 4,
-                          *(u16 *)(*(char **)(D_08A62C7C + 0x68) + 0x18));
+            func_088588BC(D_089CC438, (char *)&D_08A62C7C->unk684, 4,
+                          *(u16 *)(((char *)D_08A62C7C->unk68) + 0x18));
         } else {
             *(s32 *)(arg0 + 0xA0) = 0xC;
             func_088D8900((UnkObj_A *)s2);
             func_088765C0(arg0);
-            func_088588BC(D_089CC438, D_08A62C7C + 0x684, 1,
-                          *(u16 *)(*(char **)(D_08A62C7C + 0x68) + 0x18));
+            func_088588BC(D_089CC438, (char *)&D_08A62C7C->unk684, 1,
+                          *(u16 *)(((char *)D_08A62C7C->unk68) + 0x18));
         }
         func_08872980(D_08A62C7C);
         break;
@@ -316,8 +317,8 @@ s32 func_08874C58(char *arg0) {
         break;
     case 7:
         if (!busy()) {
-            if ((*(s32 *)(D_08A62C7C + 0x28) & 0x1000000) &&
-                       !(*(s32 *)(D_08A62C7C + 0x28) & 0x800000)) {
+            if ((D_08A62C7C->unk28 & 0x1000000) &&
+                       !(D_08A62C7C->unk28 & 0x800000)) {
                 func_0884D790(D_089CC01C, 0x10, 0);
                 func_0887D0B4(arg0);
                 *(s32 *)(arg0 + 0xA0) += 1;
@@ -407,7 +408,7 @@ s32 func_08874C58(char *arg0) {
         break;
     case 17:
         if (!busy()) {
-            if (*(s32 *)(D_08A62C7C + 0x28) & 0x10) {
+            if (D_08A62C7C->unk28 & 0x10) {
                 func_0887A838(arg0);
                 func_0884D790(D_089CC01C, 0x10, 0);
                 *(s32 *)(arg0 + 0xA0) += 1;
@@ -444,7 +445,7 @@ s32 func_08874C58(char *arg0) {
     case 20:
         if (func_0887CD04(arg0) != 0) {
             func_0884D790(D_089CC01C, 0x10, 1);
-            func_088585E8(D_089CC438, D_08A62C7C + 0x684, 0x1B,
+            func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x1B,
                           func_0884FCB0(D_089CC438), 0);
             *(s32 *)(arg0 + 0xA0) += 1;
         }
@@ -654,7 +655,7 @@ s32 func_08874C58(char *arg0) {
                     func_08850648(D_089CC438, func_08857294(D_089CC438, i));
                 }
             }
-            if (!(*(s32 *)(D_08A62C7C + 0x28) & 0x1000010)) {
+            if (!(D_08A62C7C->unk28 & 0x1000010)) {
                 if (D_089CC438->unk4A0.unk69248 - *(s32 *)(arg0 + 0x108) >= 5000) {
                     func_0884FAC4((char *)D_089CC438, 0xC8);
                 }

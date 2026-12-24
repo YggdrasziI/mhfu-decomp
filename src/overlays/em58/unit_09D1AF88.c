@@ -1,6 +1,7 @@
 /* unit_09D1AF88: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1AF88_em58.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09D1AF88_em58: picks an effect id from the quest mode (6 when flag
@@ -32,7 +33,7 @@ typedef struct {
     u16 pad1E;
 } Ent;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 typedef struct Key {
     s8 key;
     s8 count;
@@ -41,7 +42,7 @@ typedef struct Key {
 extern Key D_09D28E20_em58[];
 extern float D_09D28E28_em58[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_0886CC24(void *, Ent *, Vec *);
+extern s32 func_0886CC24(Unk08A62C7C *, Ent *, Vec *);
 
 void func_09D1AF88_em58(UnkObj_A *p) {
     Vec pos;
@@ -52,10 +53,10 @@ void func_09D1AF88_em58(UnkObj_A *p) {
     s32 i;
     float *fp;
 
-    if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
+    if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
-        mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
+        mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
     }
     switch (mode) {
     case 0:

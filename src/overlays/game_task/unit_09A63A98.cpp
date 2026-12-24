@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A63A98_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -48,7 +49,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Mgr *D_089CC434;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern s32 D_08A62D94;
@@ -57,7 +58,7 @@ extern char *D_09A4F06C;
 extern Pair D_09CE4848[];
 
 extern s32 func_088C6AD4(char *);
-extern s32 func_0886A30C(char *, s32);
+extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_08882B58(char *, s32, s32);
 extern s32 func_08882C90(char *, s32);
 extern void func_08882F58(char *, s32);
@@ -94,7 +95,7 @@ void func_09A63A98_game_task(Task *o) {
         r = func_0886A30C(D_08A62C7C, 1);
         if (r != 0) {
             if (r == 1) {
-                flags = *(u32 *)(D_08A62C7C + 0x28);
+                flags = D_08A62C7C->unk28;
                 if ((flags & 2) || (flags & 0x10) || (flags & 0x80004) == 0x80004) {
                     o->state = 15;
                     o->w0 = 0x50;

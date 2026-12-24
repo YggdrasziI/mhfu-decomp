@@ -11,6 +11,8 @@
  * tested with `!= 0` (lbu + move).
  */
 
+#include "unk_quest.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -223,14 +225,9 @@ typedef struct TblRow {
     char pad[0x1D0 - 4];
 } TblRow;
 
-typedef struct Glob {
-    char pad[0x28];
-    s32 f28;
-} Glob;
-
 extern "C" {
 
-extern Glob *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A631A0;
 extern TblRow D_09BB8ABC[];
 extern s8 D_089AA1C8[];
@@ -309,7 +306,7 @@ void func_09C43458_game_sub(Rec *rec, Atk *atk, Obj *obj, Arg3 *a3, Part *part, 
     f28 = 1.0f;
     f27 = 1.0f;
     f26 = 0.0f;
-    if (D_08A62C7C->f28 & 0x40000000) {
+    if (D_08A62C7C->unk28 & 0x40000000) {
         thr = 0.29f;
     } else {
         thr = 0.25f;

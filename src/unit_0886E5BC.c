@@ -4,6 +4,8 @@
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 
+#include "unk_quest.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -17,22 +19,17 @@ typedef struct {
     s16 count;
 } Ent;
 
-typedef struct {
-    char pad[0x728];
-    Ent ent[2];
-} Obj;
+extern void func_0886E0D8(Unk08A62C7C *, u16, s32);
+extern void func_08873044(Unk08A62C7C *, u8, s32, s32);
 
-extern void func_0886E0D8(Obj *, u16, s32);
-extern void func_08873044(Obj *, u8, s32, s32);
-
-s32 func_0886E5BC(Obj *obj, s32 arg1) {
+s32 func_0886E5BC(Unk08A62C7C *obj, s32 arg1) {
     Ent *e;
     s32 i;
     char *p;
     s32 ret;
 
     ret = 0;
-    e = obj->ent;
+    e = (Ent *)&obj->unk728;
     i = 0;
     p = (char *)obj;
     for (; i < 2; i++, e++, p += 8) {

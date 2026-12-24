@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADDAF8_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09ADDAF8_game_task (game_task.ovl, ULES01213) */
@@ -16,8 +17,8 @@ typedef float f32;
 #define H(o) (*(s16 *)(p + (o)))
 #define W(o) (*(s32 *)(p + (o)))
 
-extern s32 D_08A62C7C;
-void func_0886AD0C(s32 arg0, UnkObj_A *arg1);
+extern Unk08A62C7C *D_08A62C7C;
+void func_0886AD0C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 
 void func_09ADDAF8_game_task(char *p) {
     H(0x35E) = 5;

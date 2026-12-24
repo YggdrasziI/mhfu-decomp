@@ -6,6 +6,7 @@
  * count, and two formatted footer lines. Offsets are raw; bounds are a
  * hypothesis.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -24,7 +25,7 @@ typedef struct Entry {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A8;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_09A44C5C;
 extern s32 D_09A4F0C4;
 extern u16 D_089B5598;

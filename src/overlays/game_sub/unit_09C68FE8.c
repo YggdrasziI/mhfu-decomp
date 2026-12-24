@@ -2,6 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C68FE8_game_sub.
  */
+#include "unk_quest.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -29,10 +31,10 @@ typedef struct {
     u8 pad2C[0x34 - 0x2C];
 } Row;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Row D_09CD8FB0_game_sub[];
 extern void func_09C690A8_game_sub(char *, float *);
-extern s32 func_0886CC24(void *, Ent *, float *);
+extern s32 func_0886CC24(Unk08A62C7C *, Ent *, float *);
 
 void func_09C68FE8_game_sub(char *arg0) {
     Ent e;
@@ -42,10 +44,10 @@ void func_09C68FE8_game_sub(char *arg0) {
 
     row = &D_09CD8FB0_game_sub[*(u8 *)(*(char **)(arg0 + 0xC) + 0x1E8) - 1];
     e.kind = 2;
-    if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
+    if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
-        mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
+        mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
     }
     e.type = row->ids[mode];
     e.count = row->b2B;

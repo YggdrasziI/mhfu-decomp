@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 
 /* func_09A62878_game_task: step machine on the word at +0x44, each step
@@ -24,7 +25,7 @@ extern "C" {
 extern V38_0 *D_089CC434;
 extern char *D_09A4F0D0;
 extern char *D_09A4F0C4;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_08A62D8C;
@@ -33,7 +34,7 @@ extern void func_088DDBD8(char *, s32, u16, s32);
 extern s32 func_088DDF10(char *, s32);
 extern s32 func_088DBEE0(char *);
 extern void func_088DBE28(char *);
-extern s32 func_08873488(char *);
+extern s32 func_08873488(Unk08A62C7C *);
 extern void func_088DC1C8(char *);
 extern s32 func_088DC16C(char *);
 extern void func_088DB990(char *);
@@ -42,13 +43,13 @@ extern void func_088DC774(char *);
 extern s32 func_088DCA10(char *, s32);
 extern u8 func_09A62F50_game_task(char *);
 extern s32 func_0883F0CC(Unk089CBBEC *);
-extern u16 func_08871444(char *);
+extern u16 func_08871444(Unk08A62C7C *);
 extern void func_08890144(char *, s32, s32);
 extern s32 func_088901E0(char *, ...);
 extern void func_088901F8(char *, u16, s32);
-extern void func_08870D40(char *);
-extern s32 func_0887142C(char *);
-extern void func_08871DCC(char *);
+extern void func_08870D40(Unk08A62C7C *);
+extern s32 func_0887142C(Unk08A62C7C *);
+extern void func_08871DCC(Unk08A62C7C *);
 extern u8 func_08881970(char *);
 
 s32 func_09A62878_game_task(char *p)
@@ -87,10 +88,10 @@ s32 func_09A62878_game_task(char *p)
             goto fail;
         }
         func_088DB990(D_09A4F0C4);
-        *(u8 *)(D_08A62C7C + 0x70C) = 0;
+        D_08A62C7C->unk70C = 0;
         for (i = 0; i < 4; i++) {
             if (func_088DCEBC(D_09A4F0C4, i) != 0) {
-                (*(u8 *)(D_08A62C7C + 0x70C))++;
+                (D_08A62C7C->unk70C)++;
             }
         }
         if (func_08873488(D_08A62C7C) != 0) {

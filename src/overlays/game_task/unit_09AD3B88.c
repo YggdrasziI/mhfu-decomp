@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD3B88_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09AD3B88_game_task (game_task.ovl, ULES01213) */
@@ -15,7 +16,7 @@ typedef unsigned short u16;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern char **D_09BC7E80_game_task[];
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 /* The callee ignores its argument; e is passed (a0 copied in the jal slot). */
 extern u8 func_09AD8338_game_task(UnkObj_A *);
 
@@ -23,6 +24,6 @@ void func_09AD3B88_game_task(char *e, s32 i, s32 v) {
     if (func_09AD8338_game_task((UnkObj_A *)e) == 1 || (*(u16 *)(e + 0x572) & (1 << i)) != 0) {
         char **t = D_09BC7E80_game_task[D_09BB89B0_game_task[*(u8 *)(e + 0x1E8)].unk14C[3]];
         *(s16 *)((char *)(i * 8) + (s32)e + 0x580) =
-            v * *(float *)(t[*(s8 *)(D_08A62C7C + 0x116)] + *(s8 *)(e + 0x4BC) * 0x10 + 0xC);
+            v * *(float *)(t[D_08A62C7C->unk116] + *(s8 *)(e + 0x4BC) * 0x10 + 0xC);
     }
 }

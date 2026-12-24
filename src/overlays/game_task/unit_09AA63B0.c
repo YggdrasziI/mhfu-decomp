@@ -1,3 +1,4 @@
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -264,7 +265,7 @@ typedef struct Buf {
 } Buf;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62CB4;
 extern Unk089CBBEC *D_089CBBEC;
 extern f32 D_09BB77D0_game_task[];
@@ -275,8 +276,8 @@ extern s32 func_09AA6C70_game_task(Obj *);
 extern void func_09A67778_game_task(Obj *, u16, s32, s32);
 extern void func_088D64E0(Obj *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern s32 func_0886C914(char *, Obj *);
-extern s32 func_08872F0C(char *);
+extern s32 func_0886C914(Unk08A62C7C *, Obj *);
+extern s32 func_08872F0C(Unk08A62C7C *);
 extern s32 func_088966C0(Unk089CBBEC *, u16);
 extern s32 func_08874AB0(char *);
 

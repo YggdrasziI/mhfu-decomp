@@ -11,6 +11,7 @@
  * in unk171 of the session object, clears the bit and the record's active
  * flag and removes or resets the member's object.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -34,7 +35,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_09A4F0C4;
 extern u16 D_089ACF9C;
 extern Lobby *D_09A1DAEC;
@@ -48,7 +49,7 @@ void func_088DB534(s32, s32);
 void func_088DBE70(s32, s32);
 void func_08865D84(UnkObj_A *);
 u8 func_08865CB8(UnkObj_A *, s32, s32);
-s32 func_08872ED4(char *, s32);
+s32 func_08872ED4(Unk08A62C7C *, s32);
 void func_088AB6D0(Lobby *, s32, void *);
 
 inline bool clearBit(u8 *f, u8 n) {

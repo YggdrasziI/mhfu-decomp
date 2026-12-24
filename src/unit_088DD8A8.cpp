@@ -12,6 +12,7 @@
  * C++: virtual calls. Optimized for speed (unrolled loop; the loop over
  * entries 0x15-0x2A is written `i <= 42`).
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -61,7 +62,7 @@ extern "C" {
 
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_09A0B540;
 
 extern s32 func_08898694(s32, s32, s32);

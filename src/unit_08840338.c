@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -14,9 +15,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern char *D_08A631A0;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
-extern s32 func_0886A35C(char *, s32);
+extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, s32, s32, s32, s32);
 extern void func_0884054C(Unk089CBBEC *, s32, s32);
 

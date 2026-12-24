@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 
 /* func_0886CE10 */
 
@@ -16,9 +17,9 @@ typedef struct {
 } Entry;
 
 extern Entry *D_09A4F060;
-extern void func_0886D114(char *, s8);
+extern void func_0886D114(Unk08A62C7C *, s8);
 
-void func_0886CE10(char *arg0, s32 arg1) {
+void func_0886CE10(Unk08A62C7C *arg0, s32 arg1) {
     if (arg1 != -1) {
         D_09A4F060[arg1].unk14 = 0xFFFF;
         func_0886D114(arg0, arg1);

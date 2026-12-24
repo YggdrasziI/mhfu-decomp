@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -14,11 +15,11 @@ extern char *D_09C121B0;
 extern u16 D_09BC8400[][3];
 extern s32 D_089ABD18[][2];
 
-extern char *func_08869774(char *, s32);
+extern char *func_08869774(Unk08A62C7C *, s32);
 extern char *func_09AB2958(char *, char *);
 extern void func_09AB35F0(char *);
 
-void func_08871BC4(char *arg0) {
+void func_08871BC4(Unk08A62C7C *arg0) {
     char *p;
     char *obj;
     s32 count;
@@ -39,7 +40,7 @@ void func_08871BC4(char *arg0) {
             }
             obj = func_09AB2958(D_09C121B0, p);
             if (obj != 0 && *(s8 *)(p + 0x35) != 0) {
-                *(char **)(arg0 + 0x720) = obj;
+                *(char **)&arg0->unk720 = obj;
                 if (D_09BC8400[*(u8 *)(obj + 0x1E8)][0] == D_09BC8400[prev1E8][0]) {
                     x = *(s16 *)(obj + 0x5F4);
                     prev5F4 = x - prev5F4;

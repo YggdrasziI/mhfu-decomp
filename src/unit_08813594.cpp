@@ -9,6 +9,7 @@
  * In the 0x3A case the second func_08865CB8 call reuses a2 = 1 left by the
  * compare. C++ for the bool helpers.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -21,7 +22,7 @@ typedef int s32;
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern u8 D_089383E0[];
@@ -73,16 +74,16 @@ static inline u16 cur_id(char *g) {
 }
 
 extern "C" void func_08813594(char *arg0, s32 arg1) {
-    char *g = D_08A62C7C;
+    Unk08A62C7C *g = D_08A62C7C;
     UnkObj_A *p;
     s32 r;
     u8 k;
     u8 id;
     s32 v;
 
-    p = (UnkObj_A *)*(char **)(g + 0x24);
+    p = (UnkObj_A *)((char *)g->unk24);
     if (p == 0) {
-        p = (UnkObj_A *)*(char **)(g + 0x720);
+        p = g->unk720;
         if (p == 0) {
             return;
         }
@@ -92,7 +93,7 @@ extern "C" void func_08813594(char *arg0, s32 arg1) {
         }
     }
     k = p->unk1E8;
-    if (k != 2 && k != 0x24 && k != 0x47 && (*(s32 *)(g + 0x28) & 5) == 0) {
+    if (k != 2 && k != 0x24 && k != 0x47 && (g->unk28 & 5) == 0) {
         return;
     }
     if (p->unk29A != *(u16 *)((char *)D_089CC438 + 0x6AF0E)) {

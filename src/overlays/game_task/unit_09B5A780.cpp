@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B5A780_game_task.
  */
+#include "unk_quest.h"
 
 /* func_09B5A780_game_task (game_task.ovl, ULES01213): unless the flag at
  * 0x1D5 is set, asks func_0886A58C about the object; on success calls
@@ -50,8 +51,8 @@ struct VObj {
     u8 b1D5; /* 0x1D5 */
 };
 
-extern "C" char *D_08A62C7C;
-extern "C" s32 func_0886A58C(char *arg0, char *arg1);
+extern Unk08A62C7C *D_08A62C7C;
+extern "C" s32 func_0886A58C(Unk08A62C7C *arg0, char *arg1);
 extern "C" void func_09AC8EE0_game_task(VObj *o, s32 idx, s32 a2, s32 a3);
 
 extern "C" void func_09B5A780_game_task(VObj *p) {

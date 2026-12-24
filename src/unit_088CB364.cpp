@@ -8,6 +8,7 @@
  * Optimized for speed: `/ 7200` is a multiplication by 0x91A2B3C5
  * (notes/COMPILER.md, "Speed and space").
  */
+#include "unk_quest.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -24,10 +25,10 @@ typedef struct Obj {
 
 extern "C" {
 
-extern s32 D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_09C121B0;
-extern s32 func_0886A30C(s32, s32);
-extern s32 func_0886A35C(s32, s32);
+extern s32 func_0886A30C(Unk08A62C7C *, s32);
+extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern s32 func_09AB3B88(s32, s32, s32, s32);
 
 void func_088CB364(Obj *arg0) {

@@ -2,16 +2,17 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_quest.h"
 
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-void func_0886BE34(char *arg0) {
-    *(s32 *)(arg0 + 0x74C) = 0;
-    *(s16 *)(arg0 + 0x750) = 0;
-    *(s8 *)(arg0 + 0x752) = 0;
-    *(s32 *)(arg0 + 0x754) = 0;
-    *(s16 *)(arg0 + 0x758) = 0;
-    *(s8 *)(arg0 + 0x75A) = 0;
+void func_0886BE34(Unk08A62C7C *arg0) {
+    arg0->unk74C[0].unk0 = 0;
+    arg0->unk74C[0].unk4 = 0;
+    arg0->unk74C[0].unk6 = 0;
+    arg0->unk74C[1].unk0 = 0;
+    arg0->unk74C[1].unk4 = 0;
+    arg0->unk74C[1].unk6 = 0;
 }

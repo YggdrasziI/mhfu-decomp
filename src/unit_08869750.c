@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 
 /* func_08869750: returns the address of entry arg1 of an offset table
  * stored relative to the block whose offset is at arg0 + 0x50. */
@@ -10,7 +11,7 @@ typedef int s32;
 
 extern char *D_08A5C464;
 
-s32 func_08869750(char *arg0, s32 arg1) {
-    s32 off = *(s32 *)(arg0 + 0x50);
+s32 func_08869750(Unk08A62C7C *arg0, s32 arg1) {
+    s32 off = arg0->unk50;
     return (s32)(*(char **)(D_08A5C464 + off + arg1 * 4) + off);
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 
 /* func_0886D168 */
 #pragma optimize_for_size off
@@ -13,7 +14,7 @@ extern char *D_09C121B0;
 extern char D_08A62C9C;
 extern char *D_09A4F060;
 extern void func_09AD7C88(char *, s8);
-extern void func_0886CE10(char *, s32);
+extern void func_0886CE10(Unk08A62C7C *, s32);
 
 static inline char *get_entry(char *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -22,7 +23,7 @@ static inline char *get_entry(char *base, s32 i) {
     return *(char **)(base + 0x1220 + i * 4);
 }
 
-void func_0886D168(char *arg0) {
+void func_0886D168(Unk08A62C7C *arg0) {
     s32 i;
     s32 j;
     char *e;
@@ -33,7 +34,7 @@ void func_0886D168(char *arg0) {
             func_09AD7C88(e, *(s8 *)(e + 0x630));
         }
     }
-    for (j = *(s8 *)(arg0 + 0x21) - 1; j >= 0; j--) {
+    for (j = arg0->unk21 - 1; j >= 0; j--) {
         s8 k = *(&D_08A62C9C + j);
         if ((*(u8 *)(D_09A4F060 + k * 32 + 0x1E) & 1) == 0) {
             func_0886CE10(arg0, k);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 
 typedef signed char s8;
 typedef unsigned short u16;
@@ -14,13 +15,13 @@ typedef struct {
     s8 level;
 } Ent;
 
-extern void func_0886BBE4(char *);
+extern void func_0886BBE4(Unk08A62C7C *);
 
-void func_0886BD84(char *arg0, u16 arg1) {
+void func_0886BD84(Unk08A62C7C *arg0, u16 arg1) {
     Ent *e;
     s32 i;
 
-    e = (Ent *)(arg0 + 0x74C);
+    e = (Ent *)((char *)arg0 + 0x74C);
     for (i = 0; i < 2; i++, e++) {
         switch (e->active) {
         case 1:
@@ -30,8 +31,8 @@ void func_0886BD84(char *arg0, u16 arg1) {
         }
         if (e->id == arg1) {
             if (--e->count <= 0) {
-                if (e->level > *(s8 *)(arg0 + 0x20)) {
-                    *(s8 *)(arg0 + 0x20) = e->level;
+                if (e->level > arg0->unk20) {
+                    arg0->unk20 = e->level;
                     func_0886BBE4(arg0);
                 }
                 e->active = 0;

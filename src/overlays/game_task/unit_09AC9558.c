@@ -1,4 +1,5 @@
 /* func_09AC9558_game_task (game_task.ovl); unit bounds are a hypothesis. */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -13,11 +14,11 @@ typedef struct Vec {
 
 typedef struct E { char pad[0x16]; u16 n; char pad2[8]; } E;
 extern E *D_09A4F060;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 extern void func_09AC9608_game_task(UnkObj_A *p);
 extern void func_08865F24(UnkObj_A *, Vec *, short);
-void func_0886CE4C(char *, s32, char *);
+void func_0886CE4C(Unk08A62C7C *, s32, char *);
 
 s32 func_09AC9558_game_task(UnkObj_A *p) {
     s8 idx = p->unk510;

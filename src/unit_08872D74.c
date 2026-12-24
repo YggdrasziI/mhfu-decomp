@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_quest.h"
 
 typedef int s32;
 typedef struct { char b[8]; } E8;
 
-s32 func_08872D74(s32 arg0, s32 arg1) {
+s32 func_08872D74(Unk08A62C7C *arg0, s32 arg1) {
     s32 temp_a0;
 
-    temp_a0 = *(s32 *)((E8 *)((char *)arg0 + 0x738))[arg1].b;
+    temp_a0 = *(s32 *)((E8 *)(&arg0->unk738))[arg1].b;
     if (temp_a0 & 1) {
         return 2;
     }

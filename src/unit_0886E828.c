@@ -4,39 +4,29 @@
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
 
+#include "unk_quest.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct {
-    s32 flags;
-    s32 unk4;
-} Ent;
+extern void func_0886E92C(Unk08A62C7C *, s32);
+extern void func_0886E978(Unk08A62C7C *, s32);
 
-typedef struct {
-    char pad0[0x67C];
-    u8 mode;
-    char pad67D[0x728 - 0x67D];
-    Ent ent[2];
-} Obj;
-
-extern void func_0886E92C(Obj *, s32);
-extern void func_0886E978(Obj *, s32);
-
-s32 func_0886E828(Obj *arg0, s32 arg1) {
+s32 func_0886E828(Unk08A62C7C *arg0, s32 arg1) {
     s32 i;
     s32 mask;
     s32 flags;
 
     mask = 0;
     for (i = 0; i < 2; i++) {
-        flags = arg0->ent[i].flags;
+        flags = arg0->unk728[i].unk0;
         if (flags & 0x10) {
             if (flags & 0x20) {
                 mask |= 1 << i;
             }
             if ((flags & 0x440) == 0x40) {
-                arg0->ent[i].flags |= 0x400;
+                arg0->unk728[i].unk0 |= 0x400;
                 if (arg1 != 0) {
                     func_0886E92C(arg0, 0);
                 }
@@ -44,7 +34,7 @@ s32 func_0886E828(Obj *arg0, s32 arg1) {
             }
         }
     }
-    switch (arg0->mode) {
+    switch (*(u8 *)&arg0->unk67C) {
     case 1:
         if ((mask & 1) == 1) {
             if (arg1 != 0) {

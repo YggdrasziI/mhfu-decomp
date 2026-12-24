@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B61A80_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -31,12 +32,12 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Item18 D_0899D198[];
 
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_0886F79C(char *, char *, s32);
-extern void func_0886F7FC(char *, u16);
+extern void func_0886F7FC(Unk08A62C7C *, u16);
 extern s32 func_088D839C(char *, s16);
 
 void func_09B61A80_game_task(Self *self) {
@@ -57,7 +58,7 @@ void func_09B61A80_game_task(Self *self) {
             if (it->flags & 0x10) {
                 self->e[0].id = id;
                 self->e[0].qty = D_089CC438->unk6AEA6[i].unk2;
-                func_0886F79C(D_08A62C7C, obj, D_089CC438->unk6AEA6[i].unk2 * it->price);
+                func_0886F79C((char *)D_08A62C7C, obj, D_089CC438->unk6AEA6[i].unk2 * it->price);
                 func_0886F7FC(D_08A62C7C, id);
                 func_088D839C(obj, i);
                 self = (Self *)((char *)self + 4);

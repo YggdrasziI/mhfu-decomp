@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -25,7 +26,7 @@ extern s32 D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Obj *func_088DCEBC(s32, s32);
 
-s16 func_0886C768(s32 arg0, u16 arg1, s32 arg2) {
+s16 func_0886C768(Unk08A62C7C *arg0, u16 arg1, s32 arg2) {
     Obj *p;
     s32 i;
     s32 j;

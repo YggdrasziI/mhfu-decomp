@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -23,9 +24,9 @@ extern u8 D_0899D198[][24];
 extern s32 func_08898694(s32, s32, s32);
 extern void func_08898748(s32, s32);
 extern u16 func_088900C4(s32, s32);
-extern s32 func_08870AC4(char *, s32);
+extern s32 func_08870AC4(Unk08A62C7C *, s32);
 
-void func_08873A0C(char *arg0) {
+void func_08873A0C(Unk08A62C7C *arg0) {
     u16 *buf;
     s32 count;
     s32 i;
@@ -41,15 +42,15 @@ void func_08873A0C(char *arg0) {
     Entry *out;
     s32 k;
 
-    if (*(s32 *)(arg0 + 0x8A0) == 0) {
+    if (arg0->unk8A0 == 0) {
         return;
     }
-    buf = (u16 *)func_08898694(D_09A0B540, 0x19, *(s32 *)(arg0 + 0x8A0) * 2);
+    buf = (u16 *)func_08898694(D_09A0B540, 0x19, arg0->unk8A0 * 2);
     count = 0;
     i = 0;
-    q = arg0;
+    q = (char *)arg0;
     p = buf;
-    r = arg0;
+    r = (char *)arg0;
     while ((obj = *(char **)(q + 0x828)) != 0 && i < 20) {
         id = func_08870AC4(arg0, *(u16 *)(obj + 0x10) & 0x7FFF);
         if (id != 0 && !(D_0899D198[id][4] & 6)) {
@@ -82,5 +83,5 @@ void func_08873A0C(char *arg0) {
         out++;
     }
     func_08898748(D_09A0B540, 0x19);
-    *(s8 *)(arg0 + 0x680) += (s8)count;
+    arg0->unk680 += (s8)count;
 }

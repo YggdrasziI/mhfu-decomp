@@ -1,6 +1,7 @@
 /* unit_09D1DE08: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1DE08_em59.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09D1DE08_em59: monster state init: clears three flag bits, sets up the
@@ -13,10 +14,10 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
-extern u8 func_0887276C(char *, u8);
-extern void func_088727CC(char *arg0, UnkObj_A *arg1);
+extern u8 func_0887276C(Unk08A62C7C *, u8);
+extern void func_088727CC(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 extern void func_09AD3108(UnkObj_A *p, s32 bit);
 extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);

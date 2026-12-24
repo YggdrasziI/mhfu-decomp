@@ -1,6 +1,7 @@
 /* unit_09D1AE80: module em55 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1AE80_em55.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09D1AE80_em55: if the effect slot at +0x7B6 is set (not -1), fills
@@ -18,7 +19,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 typedef struct Key {
     s8 key;
     s8 pad;
@@ -27,9 +28,9 @@ typedef struct Key {
 extern Key D_09D2A3B8_em55[];
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_0886CE4C(char *, s32, Vec *);
-extern s32 func_0886CDF8(char *, s32);
-extern void func_0886CE10(char *, s32);
+extern void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
+extern s32 func_0886CDF8(Unk08A62C7C *, s32);
+extern void func_0886CE10(Unk08A62C7C *, s32);
 
 void func_09D1AE80_em55(UnkObj_A *p) {
     Vec v;

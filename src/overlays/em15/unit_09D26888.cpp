@@ -1,6 +1,7 @@
 /* unit_09D26888: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26888_em15.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -57,12 +58,12 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 extern f32 D_09BCC5A8[];
 
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 
 void func_09D26888_em15(Obj *p) {

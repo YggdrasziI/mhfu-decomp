@@ -9,7 +9,7 @@
  *
  * Optimized for speed: the search loop steps a pointer, tested at the bottom.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -17,7 +17,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned long long u64;
 
-void func_0886F7FC(char *arg0, u16 arg1) {
+void func_0886F7FC(Unk08A62C7C *arg0, u16 arg1) {
     /* Initialised local: D_089A8288 (70 bytes) in the original. */
     s16 tbl[35] = {
         0x4B1, 0x4CC, 0x48C, 0x463, 0x45C, 0x4B9, 0x4DD, 0x48D, 0x464, 0x45D,
@@ -29,7 +29,7 @@ void func_0886F7FC(char *arg0, u16 arg1) {
 
     for (i = 0; i < 35; i++) {
         if (arg1 == (u16) tbl[i]) {
-            *(u64 *)(arg0 + 0x5B8) |= (u64) 1 << i;
+            arg0->unk5B8 |= (u64) 1 << i;
             return;
         }
     }

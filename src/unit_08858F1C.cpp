@@ -6,6 +6,7 @@
  *
  * C++: bool test.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -14,7 +15,7 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 void func_08858F1C(Unk089CC438 *arg0, u16 arg1) {
     u16 ids[20] = {
@@ -28,7 +29,7 @@ void func_08858F1C(Unk089CC438 *arg0, u16 arg1) {
         u16 *p;
 
         if (ids[0] != 0) {
-            u16 id = *(u16 *)(D_08A62C7C + 0x682);
+            u16 id = D_08A62C7C->unk682;
 
             p = ids;
             do {
@@ -51,7 +52,7 @@ void func_08858F1C(Unk089CC438 *arg0, u16 arg1) {
             } while (*p != 0);
         }
         if (n < cur) {
-            *(u16 *)(D_08A62C7C + 0x682) = arg1;
+            D_08A62C7C->unk682 = arg1;
         }
     }
 }

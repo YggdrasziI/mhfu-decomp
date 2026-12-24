@@ -1,4 +1,5 @@
 /* func_09D24210_em02 (em02.ovl, ULES01213) */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -8,11 +9,11 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 void func_09AC92B0(UnkObj_A *o, s32 a, s32 b);
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-void func_0886AB7C(char *, UnkObj_A *o);
+void func_0886AB7C(Unk08A62C7C *, UnkObj_A *o);
 u8 func_08864348(float, char *, s32);
 void func_09AC8DE0(UnkObj_A *o, s32 *q);
 void func_08865E40(UnkObj_A *o);

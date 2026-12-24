@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA6C70_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_09AA6C70_game_task (game_task.ovl, ULES01213) */
@@ -15,7 +16,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09C121B0_game_task;
 
 static inline char *get_entry(char *base, s32 i) {
@@ -45,7 +46,7 @@ s32 func_09AA6C70_game_task(char *self) {
     if (D_089CC438->unk10 != 0) {
         return 0;
     }
-    if (*(u8 *)(D_08A62C7C + 0x767) == 0) {
+    if (D_08A62C7C->unk767 == 0) {
         return 0;
     }
     for (i = 0; i < 20; i++) {

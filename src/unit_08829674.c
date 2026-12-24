@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -9,10 +10,10 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 
-extern s32 func_08872D74(char *, s32);
+extern s32 func_08872D74(Unk08A62C7C *, s32);
 extern s32 func_0882981C(void);
 
 u8 func_08829674(Unk089CBBEC *arg0) {
@@ -21,7 +22,7 @@ u8 func_08829674(Unk089CBBEC *arg0) {
     s8 r;
 
     arg0->unk5E6 = 0;
-    flags = *(s32 *)(D_08A62C7C + 0x28);
+    flags = D_08A62C7C->unk28;
     if (flags & 0x40000) {
         switch (D_089CC438->unk6AF10) {
         case 1:
@@ -36,10 +37,10 @@ u8 func_08829674(Unk089CBBEC *arg0) {
         }
     } else if (flags & 4) {
         arg0->unk584 = 0;
-        if (*(s32 *)(D_08A62C7C + 0x28) & 0x200000) {
+        if (D_08A62C7C->unk28 & 0x200000) {
             arg0->unk5E6 |= 1;
         }
-        if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
+        if (D_08A62C7C->unk28 & 0x400000) {
             arg0->unk5E6 |= 4;
         }
     } else if (flags & 1) {

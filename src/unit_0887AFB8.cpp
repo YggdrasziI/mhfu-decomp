@@ -16,6 +16,7 @@
  * for the bar width) and both text widths through `n` (reused later for the
  * bar lengths): fresh locals or direct arguments swap registers.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -33,7 +34,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09A0B544;
 extern s32 D_09A44C5C;
 extern char D_089A8870;
@@ -62,7 +63,7 @@ extern char *func_09A63198(s32, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
-extern s32 func_0886A30C(char *, s32);
+extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_0887941C(char *, s32, char *);
 extern char *func_0886BEA4(char *, s32);
 extern void func_088912BC(char *, s16, s16, s32);
@@ -167,7 +168,7 @@ void func_0887AFB8(char *arg0) {
             sprintf(text, func_09A63198(D_09A44C5C, D_089B53C4));
         }
         func_0887941C(arg0, 0x30, text);
-        func_0887941C(arg0, pos[4], func_0886BEA4(D_08A62C7C, 0));
+        func_0887941C(arg0, pos[4], func_0886BEA4((char *)D_08A62C7C, 0));
     case 0:
         break;
     }

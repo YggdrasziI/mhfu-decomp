@@ -5,7 +5,7 @@
  *
  * C++: virtual call through D_089CC434 (method at 0x34).
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -17,7 +17,7 @@ typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual v
 extern "C" {
 
 extern V34 *D_089CC434;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A62D84;
 extern s32 D_09A4F0D0;
 
@@ -40,7 +40,7 @@ void func_08882014(char *arg0) {
     s32 v;
 
     if (*(s32 *)(blk + 0x28) != 0) {
-        i = *(s16 *)(D_08A62C7C + 0x5C0);
+        i = D_08A62C7C->unk5C0;
     }
     switch (*(s32 *)(arg0 + 0x8B98)) {
     case 0:

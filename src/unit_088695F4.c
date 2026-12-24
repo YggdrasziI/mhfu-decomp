@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -53,7 +54,7 @@ static inline float vec_dist2(Vec *a, Vec *b) {
     return r;
 }
 
-void func_088695F4(void *arg0, f32 *out, f32 *pos) {
+void func_088695F4(Unk08A62C7C *arg0, f32 *out, f32 *pos) {
     Vec base;
     Vec v;
     s32 n;

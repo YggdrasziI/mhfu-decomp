@@ -2,15 +2,16 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-extern int func_0886DD3C(s32, UnkObj_A *);
+extern int func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 
-void func_0886AD0C(s32 arg0, UnkObj_A *arg1) {
+void func_0886AD0C(Unk08A62C7C *arg0, UnkObj_A *arg1) {
     char *temp_v0;
 
     temp_v0 = (char *) (func_0886DD3C(arg0, arg1));

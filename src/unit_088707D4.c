@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -14,12 +15,12 @@ typedef unsigned short u16;
 
 extern char *D_09C121B0;
 
-extern char *func_0886DE78(char *, s32, s32);
+extern char *func_0886DE78(Unk08A62C7C *, s32, s32);
 extern void func_09AC9608(UnkObj_A *);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
-extern void func_0886AEEC(char *, UnkObj_A *);
-extern s32 func_0886AF2C(char *, s32);
-extern void func_0886BD84(char *, u16);
+extern void func_0886AEEC(Unk08A62C7C *, UnkObj_A *);
+extern s32 func_0886AF2C(Unk08A62C7C *, s32);
+extern void func_0886BD84(Unk08A62C7C *, u16);
 
 typedef struct {
     char pad[0x1220];
@@ -35,7 +36,7 @@ inline char *get(char *b, s32 i) {
 
 inline u8 test(char *p) { return (*(u32 *) (p + 4) & 1) != 0; }
 
-void func_088707D4(char *arg0, s16 *arg1) {
+void func_088707D4(Unk08A62C7C *arg0, s16 *arg1) {
     char *s;
     UnkObj_A *p;
     u16 lvl;

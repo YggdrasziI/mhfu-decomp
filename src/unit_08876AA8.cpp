@@ -11,6 +11,7 @@
  * bytes of padding). Same layout as func_0887A34C, with case 6 listed
  * beside `default`; the `(bool) (x & 1) == 1` test needs C++.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -28,7 +29,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
 extern char *D_08A631A8;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62CB4;
 extern s32 D_09A4F0C4;
 extern s32 D_09A44C5C;
@@ -68,7 +69,7 @@ extern char *func_09A63198(s32, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891474(char *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
-extern s32 func_0886A30C(char *, s32);
+extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_0887941C(char *, s32, char *);
 extern char *func_0886BEA4(char *, s32);
 extern void func_088912BC(char *, s16, s16, s32);
@@ -106,10 +107,10 @@ void func_08876AA8(char *arg0) {
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
             if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 1) {
                 if (func_0887CA08(arg0) == 1) {
-                    val = *(s32 *)(*(char **)(D_08A62C7C + 0x68) + 4);
+                    val = *(s32 *)(((char *)D_08A62C7C->unk68) + 4);
                 }
             } else {
-                val = *(s32 *)(*(char **)(D_08A62C7C + 0x68) + 4);
+                val = *(s32 *)(((char *)D_08A62C7C->unk68) + 4);
             }
         }
         func_0887D02C(0xF4, D_089A87E4, func_09A63198(D_09A44C5C, D_089B53BE), 0x10);
@@ -117,9 +118,9 @@ void func_08876AA8(char *arg0) {
     case 2:
         if (func_0886A30C(D_08A62C7C, 1) == 1) {
             if (!func_088D6A54((UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0x31)) {
-                val = *(s32 *)(D_08A62C7C + 0x14);
+                val = D_08A62C7C->unk14;
             } else {
-                val = *(s32 *)(D_08A62C7C + 0x14) * 2;
+                val = D_08A62C7C->unk14 * 2;
             }
         } else {
             val = 0;
@@ -133,7 +134,7 @@ void func_08876AA8(char *arg0) {
             sprintf(text, func_09A63198(D_09A44C5C, D_089B53C4));
         }
         func_0887941C(arg0, 0x30, text);
-        func_0887941C(arg0, D_089A87E0, func_0886BEA4(D_08A62C7C, 0));
+        func_0887941C(arg0, D_089A87E0, func_0886BEA4((char *)D_08A62C7C, 0));
     case 0:
         break;
     }

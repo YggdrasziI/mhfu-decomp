@@ -6,6 +6,7 @@
  * C++: virtual calls. Optimized for speed: divisions by a constant are
  * multiplications.
  */
+#include "unk_quest.h"
 #include "unk_save.h"
 #pragma optimize_for_size off
 
@@ -28,10 +29,10 @@ extern void func_08898748(s32, s32);
 extern s32 func_08898898(s32, s32);
 extern s32 func_088C2BE0(Unk09A44C60 *, char *, s32);
 
-u8 func_08870AEC(char *arg0, u16 arg1, char *arg2) {
+u8 func_08870AEC(Unk08A62C7C *arg0, u16 arg1, char *arg2) {
     u8 ret = 0;
 
-    switch (*(u8 *)(arg0 + 0x716)) {
+    switch (arg0->unk716) {
     case 0: {
         s32 id = arg1;
 
@@ -61,10 +62,10 @@ u8 func_08870AEC(char *arg0, u16 arg1, char *arg2) {
             row = *table;
             row += id % 100;
             file = *row;
-            if (*(u16 *)(arg0 + 0x714) != file) {
+            if (arg0->unk714 != file) {
                 D_089CC434->vfunc_34(file, func_08898694(D_09A0B540, 0x17, 0x6800), -1, 0, 0, 1);
-                *(u16 *)(arg0 + 0x714) = file;
-                (*(u8 *)(arg0 + 0x716))++;
+                arg0->unk714 = file;
+                (arg0->unk716)++;
             } else {
                 ret = 1;
             }
@@ -80,7 +81,7 @@ u8 func_08870AEC(char *arg0, u16 arg1, char *arg2) {
             }
             func_088C2BE0(D_09A44C60, arg2, func_08898898(D_09A0B540, 0x17));
             func_08898748(D_09A0B540, 0x17);
-            *(u8 *)(arg0 + 0x716) = 0;
+            arg0->unk716 = 0;
             ret = 1;
         }
         break;

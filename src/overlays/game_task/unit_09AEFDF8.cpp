@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AEFDF8_game_task.
  */
+#include "unk_quest.h"
 
 /* func_09AEFDF8_game_task: state machine on the byte at +0x1D5.
  * C++ for the virtual call at vtable +0x88. */
@@ -50,15 +51,15 @@ struct Obj {
     u8 unk6DB;
 };
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 extern "C" {
 s32 func_09AC92B0_game_task(Obj *o, u8 a, s16 b);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_0886AB7C(char *, Obj *o);
+void func_0886AB7C(Unk08A62C7C *, Obj *o);
 s32 func_09AC93D8_game_task(Obj *o);
 s32 func_09AC9558_game_task(Obj *o);
-u8 func_0886A3AC(char *, Obj *o);
+u8 func_0886A3AC(Unk08A62C7C *, Obj *o);
 void func_09AC9608_game_task(Obj *o);
 s32 func_09AE9430_game_task(Obj *o, s32 i);
 

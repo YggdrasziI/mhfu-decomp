@@ -1,6 +1,8 @@
 /* unit_09D2A088: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2A088_em54.
  */
+#include "unk_quest.h"
+
 /* func_09D2A088_em54: close to func_09D23B50_em59
  * (src/overlays/em59/unit_09D23B50.cpp), states 0 to 3, timer at +0x414. C++ for the
  * virtual call. */
@@ -50,17 +52,17 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_089CBBE4;
 
 void func_09AC92B0(Obj *o, s32 a, s32 b);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
-void func_0886AB7C(char *, Obj *o);
+void func_0886AB7C(Unk08A62C7C *, Obj *o);
 u8 func_08864348(float, char *, s32);
 s32 func_09AC93D8(Obj *o);
 s32 func_09AC9558(Obj *o);
-u8 func_0886A3AC(char *, Obj *o);
+u8 func_0886A3AC(Unk08A62C7C *, Obj *o);
 void func_09AC9608(Obj *o);
 
 void func_09D2A088_em54(Obj *o) {

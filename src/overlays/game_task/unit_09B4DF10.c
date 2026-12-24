@@ -5,6 +5,7 @@
  * 0, 1, 4 and 6 go to the shared final call, cases 2, 3 and 5 to their
  * bodies in order).
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -12,8 +13,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *D_08A62C7C;
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern Unk08A62C7C *D_08A62C7C;
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);

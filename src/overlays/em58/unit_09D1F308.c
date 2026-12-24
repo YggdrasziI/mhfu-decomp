@@ -1,6 +1,7 @@
 /* unit_09D1F308: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F308_em58.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* em58 overlay: monster state step, switch on the u8 state at +0x1D5. */
@@ -13,11 +14,11 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_089CBBE4;
 
 extern void func_09AC92B0(UnkObj_A *p, s32 a, s32 b);
-extern void func_0886AB7C(char *, UnkObj_A *);
+extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern s32 func_08813DD8(char *);

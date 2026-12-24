@@ -4,6 +4,7 @@
  * setting (`#pragma optimize_for_size off`) for the float constants stored
  * by `lui`/`ori` + `sw`.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -77,11 +78,11 @@ struct VObj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_09CE4808[];
 extern f32 D_09BCC5A8_game_task[];
 
-extern s32 func_0886A58C(char *arg0, char *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, char *arg1);
 extern void func_09AC8EE0_game_task(VObj *o, s32 idx, s32 a2, s32 a3);
 
 static inline u16 map_id(u8 b) {

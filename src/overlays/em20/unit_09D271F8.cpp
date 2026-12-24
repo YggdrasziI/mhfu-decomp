@@ -1,6 +1,6 @@
 /* func_09D271F8_em20: state machine on the byte at +0x1D5 (states 0 to 3),
  * timer at +0x414, effect slot at +0x790+0x39. C++ for the virtual call. */
-
+#include "unk_quest.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -49,7 +49,7 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_089CBBE4;
 
 void func_09AC92B0(Obj *o, s32 a, s32 b);
@@ -60,7 +60,7 @@ void func_08812F90(char *arg0, s32 arg1, Obj *arg2);
 s32 func_09AD82C8(Obj *o);
 void func_09D1C648_em20(Obj *p);
 void func_08865F24(Obj *, Vec *, s16);
-void func_0886CE4C(char *, s32, Vec *);
+void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
 void func_09ACB610(Obj *o, s32 a1, s32 a2, s32 a3);
 
 void func_09D271F8_em20(Obj *o, s32 mode) {

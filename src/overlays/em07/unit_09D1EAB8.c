@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1EAB8_em07.
  * Same code as func_09D1F7E0_em02 (src/overlays/em02/unit_09D1F7E0.c) with other symbols and constants.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09D1EAB8_em07: for each of the three effect slots at +0x7FC that is
@@ -24,13 +25,13 @@ typedef struct Key {
     s8 pad;
 } Key;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Key D_09D24900_em07[];
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_0886CE4C(char *, s32, Vec *);
-extern s32 func_0886CDF8(char *, s32);
-extern void func_0886CE10(char *, s32);
+extern void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
+extern s32 func_0886CDF8(Unk08A62C7C *, s32);
+extern void func_0886CE10(Unk08A62C7C *, s32);
 
 void func_09D1EAB8_em07(UnkObj_A *p) {
     Vec v;

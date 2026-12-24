@@ -1,3 +1,4 @@
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -24,11 +25,11 @@ typedef struct {
     float x, y, z, w;
 } Vec;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s8 D_09D24900_em07[][2];
 extern float D_09D24908_em07[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_0886CC24(void *, Ent *, float *);
+extern s32 func_0886CC24(Unk08A62C7C *, Ent *, float *);
 
 void func_09D1E930_em07(UnkObj_A *arg0) {
     Ent e;
@@ -40,10 +41,10 @@ void func_09D1E930_em07(UnkObj_A *arg0) {
     s8 *t;
 
     p = arg0->unk790;
-    if (*(s32 *)(D_08A62C7C + 0x28) & 0x400000) {
+    if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
-        mode = *(s8 *)(*(char **)(D_08A62C7C + 0x4C) + 0x44);
+        mode = *(s8 *)(((char *)D_08A62C7C->unk4C) + 0x44);
     }
     if (arg0->unk1E8 == 7) {
         switch (mode) {

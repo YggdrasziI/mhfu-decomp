@@ -5,6 +5,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -18,7 +19,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C50;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A631A0;
 extern s32 D_09A4F0C4;
 
@@ -49,7 +50,7 @@ void func_08879198(char *arg0) {
         }
     }
     for (j = 0; j <= 0x59; j++) {
-        i = *(u16 *)(D_08A62C7C + j * 2 + 0x29C) + *(u16 *)(D_08A62C7C + j * 2 + 0x350);
+        i = D_08A62C7C->unk29C[j] + D_08A62C7C->unk350[j];
 
         if (i != 0 && j != 0x1D) {
             u8 ids[24] = {3, 4, 5, 9, 0xC, 0xD, 0x10, 0x13, 0x17, 0x18, 0x19, 0x1E, 0x22, 0x23, 0x38, 0x39, 0x3D, 0x3E, 0x3F, 0x42, 0x45, 0x46, 0x49, 0};
@@ -72,15 +73,15 @@ void func_08879198(char *arg0) {
             total = have + i;
             if (total <= 0x270E) {
                 if (i + have % unit >= unit) {
-                    func_088585E8(D_089CC438, D_08A62C7C + 0x684, 0x15, j, unit / 10 * (total / unit));
+                    func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x15, j, unit / 10 * (total / unit));
                 }
             }
         }
-        if (*(u16 *)(D_08A62C7C + j * 2 + 0x29C) > 0) {
-            func_0884FEEC(D_089CC438, j, *(u16 *)(D_08A62C7C + j * 2 + 0x29C));
+        if (D_08A62C7C->unk29C[j] > 0) {
+            func_0884FEEC(D_089CC438, j, D_08A62C7C->unk29C[j]);
         }
-        if (*(u16 *)(D_08A62C7C + j * 2 + 0x350) > 0) {
-            func_0884FF80((char *)D_089CC438, j, *(u16 *)(D_08A62C7C + j * 2 + 0x350));
+        if (D_08A62C7C->unk350[j] > 0) {
+            func_0884FF80((char *)D_089CC438, j, D_08A62C7C->unk350[j]);
         }
     }
     func_08874454(arg0);

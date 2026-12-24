@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -29,7 +30,7 @@ typedef struct {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CBBEC *D_089CBBEC;
 
 extern u16 func_0884FFB8(Unk089CC438 *, u16);
@@ -82,7 +83,7 @@ void func_08874454(Obj *obj) {
     u16 *y;
     s32 i3;
     s32 t;
-    char *p;
+    Unk08A62C7C *p;
     s32 i2;
     u8 r;
     s32 i1;
@@ -106,8 +107,8 @@ void func_08874454(Obj *obj) {
         }
     }
     p = D_08A62C7C;
-    x = (u16 *)(p + 0x136);
-    y = (u16 *)(p + 0x1EA);
+    x = (u16 *)((char *)p + 0x136);
+    y = (u16 *)((char *)p + 0x1EA);
     for (i3 = 1; i3 <= 89; i3++, x++, y++) {
         if ((t = *x) != 0) {
             if (func_0884FFB8(D_089CC438, i3) < t) {
@@ -148,14 +149,14 @@ void func_08874454(Obj *obj) {
         if (d1) {
             v = func_0885028C(D_089CC438, i5, 0);
             if (v >= *(s16 *)(q + 4)) {
-                func_088585E8(D_089CC438, D_08A62C7C + 0x684, 8, i5,
+                func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 8, i5,
                               (u32)((func_08850238(D_089CC438, i5, v) + 0.05f) * 10.0f));
             }
         }
         if (d2) {
             v = func_08850338(D_089CC438, i5, 0);
             if (v <= *(s16 *)(q + 8)) {
-                func_088585E8(D_089CC438, D_08A62C7C + 0x684, 9, i5,
+                func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 9, i5,
                               (u32)((func_08850238(D_089CC438, i5, v) + 0.05f) * 10.0f));
             }
         }

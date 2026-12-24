@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -12,7 +13,7 @@ typedef unsigned short u16;
 typedef unsigned long long u64;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 extern u8 func_08854CCC(Unk089CC438 *);
 extern u8 func_08854D18(Unk089CC438 *);
@@ -36,7 +37,7 @@ extern s32 func_08856F04(Unk089CC438 *);
 extern u8 func_08856F7C(Unk089CC438 *);
 extern s32 func_08856FF4(Unk089CC438 *);
 extern u16 func_0884FF4C(Unk089CC438 *, u8);
-extern s32 func_0886A30C(char *, s32);
+extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern u8 func_0887CA4C(char *);
 extern u8 func_0887CAFC(char *);
 extern u8 func_0887CBAC(char *);
@@ -148,19 +149,19 @@ u64 func_0887BB48(char *arg0) {
     }
     if (func_08855278(D_089CC438, 0x20) == 0 && func_0886A30C(D_08A62C7C, 1) == 1
         && D_089CC438->unk6AF12 == 0xC9E
-        && ((u16 *)(D_08A62C7C + 0x29C))[*(u8 *)(*(char **)(D_08A62C7C + 0x720) + 0x1E8)] > 0) {
+        && D_08A62C7C->unk29C[D_08A62C7C->unk720->unk1E8] > 0) {
         func_088551F0(D_089CC438, 0x20);
         mask |= BIT(0x20);
     }
     if (func_08855278(D_089CC438, 0x21) == 0 && func_0886A30C(D_08A62C7C, 1) == 1
         && D_089CC438->unk6AF12 == 0xC9F
-        && ((u16 *)(D_08A62C7C + 0x29C))[*(u8 *)(*(char **)(D_08A62C7C + 0x720) + 0x1E8)] > 0) {
+        && D_08A62C7C->unk29C[D_08A62C7C->unk720->unk1E8] > 0) {
         func_088551F0(D_089CC438, 0x21);
         mask |= BIT(0x21);
     }
     if (func_08855278(D_089CC438, 0x22) == 0 && func_0886A30C(D_08A62C7C, 1) == 1
         && D_089CC438->unk6AF12 == 0xCA0
-        && ((u16 *)(D_08A62C7C + 0x29C))[*(u8 *)(*(char **)(D_08A62C7C + 0x720) + 0x1E8)] > 0) {
+        && D_08A62C7C->unk29C[D_08A62C7C->unk720->unk1E8] > 0) {
         func_088551F0(D_089CC438, 0x22);
         mask |= BIT(0x22);
     }

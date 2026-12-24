@@ -4,6 +4,7 @@
  * `#pragma opt_propagation off`: without it the early `return ret` is
  * folded to the constant -1 and two saved registers swap (98.97 %).
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -16,14 +17,14 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62C50;
 extern char *D_08A62D90;
 extern u16 D_089ACA8E;
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u16 func_09AAAA40_game_task(char *);
-extern u16 func_0886CFA0(char *, char *);
+extern u16 func_0886CFA0(Unk08A62C7C *, char *);
 extern void func_08858F1C(Unk089CC438 *, u16);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_08885E3C(char *, s16);

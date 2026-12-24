@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions, and one virtual call.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -36,7 +37,7 @@ extern char *D_089CC01C;
 extern V38 *D_089CC434;
 extern char *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A62D8C;
 extern char *D_08A62D90;
 extern char *D_08A631A0;
@@ -109,7 +110,7 @@ extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884D790(char *, s16, s32);
-extern s32 func_0886BF28(char *, u8 *);
+extern s32 func_0886BF28(Unk08A62C7C *, u8 *);
 extern void func_08882E24(char *, s32, s32, s32);
 extern void func_08882F58(char *, s32);
 extern void func_08885530(char *, s32);
@@ -238,11 +239,11 @@ s32 func_088CCDFC(char *arg0) {
     return 0;
 }
 
-static inline s32 get_unk45(char *p) {
+static inline s32 get_unk45(Unk08A62C7C *p) {
     if (D_089CC438->unk480 != 0) {
         return 0;
     }
-    return *(s8 *)(*(char **)(p + 0x4C) + 0x45);
+    return *(s8 *)(((char *)p->unk4C) + 0x45);
 }
 
 s32 func_088CD044(char *arg0) {

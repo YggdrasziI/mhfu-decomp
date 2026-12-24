@@ -4,7 +4,7 @@
  *
  * C++: virtual call.
  */
-
+#include "unk_quest.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -16,7 +16,7 @@ typedef struct V18_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A62D84;
 extern V18_0 *D_089CC434;
 extern u8 func_0887FE3C(s32, s32);
@@ -35,7 +35,7 @@ void func_08880E50(char *arg0, u32 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u8 *a
     u32 v;
 
     base = arg0 + 0xB6C + 0x7FF8;
-    for (i = *(s16 *)(D_08A62C7C + 0x5C0); i < arg6; i++) {
+    for (i = D_08A62C7C->unk5C0; i < arg6; i++) {
         found = 0;
         if (func_0887FE3C(D_08A62D84, arg1[i]) == 1) {
             found = 1;
@@ -72,7 +72,7 @@ void func_08880E50(char *arg0, u32 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u8 *a
     if (*(s32 *)(arg0 + 0x8B94) == 0 && arg6 > 0) {
         *(s32 *)(arg0 + 0x8B94) = 4;
         *(s32 *)(base + 0x24) = arg6;
-        *(s32 *)(base + 0x28) = *(s16 *)(D_08A62C7C + 0x5C0);
+        *(s32 *)(base + 0x28) = D_08A62C7C->unk5C0;
         func_088832F8(arg0, 1, arg1[*(s32 *)(base + 0x28)], arg1[arg6 - 1]);
     }
 }

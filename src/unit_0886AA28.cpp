@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_0886AA28: same id helpers as unit_08813594 / unit_088CC828, with the D_09CE5008
@@ -62,9 +63,9 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" u8 func_0886AA28(char *arg0, UnkObj_A *arg1) {
-    s32 base = *(s32 *)(arg0 + 0x50);
-    Ent *e = (Ent *)(*(char **)(*(char **)(arg0 + 0x4C) + 0x20) + base);
+extern "C" u8 func_0886AA28(Unk08A62C7C *arg0, UnkObj_A *arg1) {
+    s32 base = arg0->unk50;
+    Ent *e = (Ent *)(*(char **)(((char *)arg0->unk4C) + 0x20) + base);
     Pt *p;
 
     while (1) {

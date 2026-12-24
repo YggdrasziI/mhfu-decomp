@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B51D70_game_task, and its
  * jump table jtbl_09C0F660_game_task (6 words).
  */
+#include "unk_quest.h"
 
 /* func_09B51D70_game_task (game_task.ovl, ULES01213): resets the object
  * and its sub-block at 0x790; kind 0x4F scales the vector at 0x220 to 1.3,
@@ -124,15 +125,15 @@ struct VObj {
 };
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A631A0;
 extern s32 func_09AC9020_game_task(VObj *a0, s16 a1);
 extern void func_09ACF500_game_task(VObj *p);
 extern void func_09AC8EE0_game_task(VObj *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC7668_game_task(VObj *p);
 extern void func_09C64BD0(VObj *, s32);
-extern s32 func_0886A35C(char *, s32);
-extern u16 func_08872B2C(char *, u8);
+extern s32 func_0886A35C(Unk08A62C7C *, s32);
+extern u16 func_08872B2C(Unk08A62C7C *, u8);
 extern u16 func_088900C4(char *, s32);
 }
 

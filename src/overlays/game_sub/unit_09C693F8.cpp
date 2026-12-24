@@ -4,6 +4,7 @@
  * Owns two pointer-to-member constants {0, 0x24, 0} in its .data:
  * D_09CE9AF8_game_sub and D_09CE9B08_game_sub.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09C693F8_game_sub, overlay game_sub.ovl (ULES01213)
@@ -81,11 +82,11 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 
 extern "C" {
-extern char *D_08A62C7C;
-Ent *func_0886DD3C(char *, UnkObj_A *);
-void func_0886CE10(char *, s32);
-void func_0886CE4C(char *, s32, char *);
-s32 func_0886CDF8(char *, s32);
+extern Unk08A62C7C *D_08A62C7C;
+Ent *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
+void func_0886CE10(Unk08A62C7C *, s32);
+void func_0886CE4C(Unk08A62C7C *, s32, char *);
+s32 func_0886CDF8(Unk08A62C7C *, s32);
 char *func_08865F68(UnkObj_A *, s16);
 void func_09C69708_game_sub(Obj *);
 s32 func_09C68FE8_game_sub(Obj *);

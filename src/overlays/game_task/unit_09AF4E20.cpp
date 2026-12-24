@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF4E20_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -47,13 +48,13 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_09C121B0_game_task;
 
 extern void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 extern u8 func_08864348(float, char *, s32);
 extern void func_09AB3460_game_task(char *s, char *id);
-extern void func_0886C1E0(char *arg0, u16 arg1, s16 arg2);
+extern void func_0886C1E0(Unk08A62C7C *arg0, u16 arg1, s16 arg2);
 extern void func_09ADA340_game_task(Obj *p);
 
 /* func_09AF4E20_game_task (game_task.ovl, ULES01213) */

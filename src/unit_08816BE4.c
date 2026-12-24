@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -15,13 +16,13 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09A4F0C4;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern f32 D_08938A7C[];
 extern f32 D_0893887C[];
 extern f32 D_08938880[];
 extern char *func_088DCEBC(s32, s32);
 extern void func_0883D274(Unk089CBBEC *);
-extern s32 func_0886A35C(char *, s32);
+extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern u8 func_08829674(Unk089CBBEC *);
 extern void func_088306DC(Unk089CBBEC *);
 

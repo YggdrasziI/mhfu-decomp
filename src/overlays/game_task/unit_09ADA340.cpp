@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADA340_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
 
@@ -50,14 +51,14 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A4F060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE50BC;
 extern u16 D_09CE52D4;
 
-extern s32 func_0886A8AC(char *, char *);
+extern s32 func_0886A8AC(Unk08A62C7C *, char *);
 extern void func_09AC6A60_game_task(Obj *);
 
 static inline s32 cur_flag(char *g) {

@@ -1,6 +1,7 @@
 /* unit_09B3E118: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09B3E118_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -52,12 +53,12 @@ struct VObj {
     virtual void vfunc_88(s32, s32, s32);
 };
 
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern "C" Unk089CC438 *D_089CC438;
 extern "C" void func_09B327F0_game_task(UnkObj_A *p, u8 a1);
 extern "C" void func_09AD8708_game_task(UnkObj_A *p, int b);
-extern "C" void func_0886AD58(char *arg0, UnkObj_A *arg1);
-extern "C" u8 func_0886A3AC(char *arg0, UnkObj_A *arg1);
+extern "C" void func_0886AD58(Unk08A62C7C *arg0, UnkObj_A *arg1);
+extern "C" u8 func_0886A3AC(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern "C" void func_09ACC480_game_task(UnkObj_A *p);
 extern "C" void func_09AD86F8_game_task(UnkObj_A *p);
 extern "C" void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);

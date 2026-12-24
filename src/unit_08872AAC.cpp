@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -31,11 +32,11 @@ static inline bool is_own(UnkObj_A *obj) {
 }
 
 extern "C" {
-void func_08872AAC(char *arg0, UnkObj_A *arg1) {
+void func_08872AAC(Unk08A62C7C *arg0, UnkObj_A *arg1) {
     Msg msg;
 
     D_089CC438->unk418 = 1;
-    *(s32 *)(arg0 + 0x678) = 0x4650;
+    arg0->unk678 = 0x4650;
     if (is_own(arg1) == 1) {
         func_08813D40(D_089CBBE4);
         msg.unk0 = 0x13;

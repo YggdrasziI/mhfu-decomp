@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB14E8_game_task.
  */
+#include "unk_quest.h"
 
 /* func_09AB14E8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -15,7 +16,7 @@ typedef struct {
 
 #include "unk_records.h"
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern int func_0886A73C(char *o);
@@ -28,9 +29,9 @@ s32 func_09AB14E8_game_task(char *self, char *e) {
     p = self;
     do {
         if (*(char **)(p + 0x1220) == 0) {
-            if ((i < func_0886A73C(D_08A62C7C) &&
+            if ((i < func_0886A73C((char *)D_08A62C7C) &&
                  ((Flags *)D_09BB89B0_game_task[*(u8 *)(e + 0x1E8)].unk5C)->f2) ||
-                i >= func_0886A73C(D_08A62C7C)) {
+                i >= func_0886A73C((char *)D_08A62C7C)) {
                 *(char **)((char *)(i * 4) + (s32)self + 0x1220) = e;
                 *(u8 *)(e + 0x1E4) = i;
                 (*(s32 *)(self + 0x1270))++;

@@ -12,6 +12,7 @@
  * followed by the call after the loop adds a guard, a `beql` exit or a
  * jump to the test.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -35,9 +36,9 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern char *D_09C121B0;
 
-extern char *func_088697D4(char *, u16, s32, s8);
+extern char *func_088697D4(Unk08A62C7C *, u16, s32, s8);
 extern int func_09AB2958(char *, char *);
-extern u16 func_0886B8DC(char *);
+extern u16 func_0886B8DC(Unk08A62C7C *);
 extern void func_09AB2DD8(char *, s32, float *, s32);
 
 static inline V40 *get_obj(s32 i) {
@@ -49,22 +50,22 @@ static inline V40 *get_obj(s32 i) {
     return *(V40 **)(base + 0x1220 + i * 4);
 }
 
-static inline int in_first(char *p, u16 id) {
-    if (!(*(u32 *)(p + 0x28) & 0x1000010) && (id == 0x29 || id == 0xC2 || id == 0x36 || id == 0x94 || id == 0x10 || id == 0x97 || id == 0x1 ||
+static inline int in_first(Unk08A62C7C *p, u16 id) {
+    if (!(p->unk28 & 0x1000010) && (id == 0x29 || id == 0xC2 || id == 0x36 || id == 0x94 || id == 0x10 || id == 0x97 || id == 0x1 ||
         id == 0x6E || id == 0x5C || id == 0x65 || id == 0xCD || id == 0xE3)) {
         return 1;
     }
     return 0;
 }
 
-static inline int in_second(char *p, u16 id) {
-    if ((*(u32 *)(p + 0x28) & 0x10) && (id == 0x15 || id == 0x8C || id == 0x97 || id == 0xA1 || id == 0x6E || id == 0x62 || id == 0xF7)) {
+static inline int in_second(Unk08A62C7C *p, u16 id) {
+    if ((p->unk28 & 0x10) && (id == 0x15 || id == 0x8C || id == 0x97 || id == 0xA1 || id == 0x6E || id == 0x62 || id == 0xF7)) {
         return 1;
     }
     return 0;
 }
 
-void func_088714F8(char *arg0) {
+void func_088714F8(Unk08A62C7C *arg0) {
     Spot t1[7] = {
         {0x15, 0, {10238.0f, 41.0f, 10233.0f}, 0x5A39},
         {0x8C, 0, {7800.0f, 4720.0f, 13710.0f}, 0x717A},
@@ -115,7 +116,7 @@ void func_088714F8(char *arg0) {
             obj->vfunc_40();
         }
     }
-    e = func_088697D4(arg0, id, 1, *(s8 *)(arg0 + 0x20));
+    e = func_088697D4(arg0, id, 1, arg0->unk20);
     if (e != 0) {
         for (;;) {
             if (*(s16 *)e < 0) {

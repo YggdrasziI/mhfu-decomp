@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B0B1E8_game_task.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09B0B1E8_game_task (game_task.ovl, ULES01213) */
@@ -69,13 +70,13 @@ typedef struct KeyEnt {
     char pad4[4];
 } KeyEnt;
 
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern "C" u16 D_09CE5008[];
 extern "C" u16 D_09CE5220[];
 extern "C" Key D_09BDA768_game_task[];
 extern "C" KeyEnt D_09BDA76C_game_task[];
 
-extern "C" s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern "C" s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern "C" u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

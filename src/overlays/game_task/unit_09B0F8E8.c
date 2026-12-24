@@ -5,6 +5,7 @@
  * The order of the inline helpers' parameters and their nesting set the
  * registers and stack slots of the VFPU blocks.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -18,10 +19,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 extern void func_08865E40(UnkObj_A *);
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern void func_09ACC3A0_game_task(UnkObj_A *p);
 extern void func_09ACC558_game_task(UnkObj_A *p);

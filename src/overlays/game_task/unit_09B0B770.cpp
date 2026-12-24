@@ -3,7 +3,7 @@
  * Bounds (hypothesis): one function, func_09B0B770_game_task.
  * C++ for the virtual call.
  */
-
+#include "unk_quest.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -65,11 +65,11 @@ typedef struct Arg {
 } Arg;
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 s32 func_09AC92B0_game_task(Obj *o, u8 a, s16 b);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_0886AB7C(char *, Obj *o);
+void func_0886AB7C(Unk08A62C7C *, Obj *o);
 void func_08865E40(Obj *o);
 void func_09AC8DE0_game_task(Obj *o, s32 *q);
 

@@ -2,18 +2,19 @@
  * Bounds (hypothesis): one function, func_09D1D330_em55.
  * Step state machine on the byte at +0x1D5. Offsets are raw.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_089CBBE4;
 
 void func_09AC92B0(UnkObj_A *o, s32 a, s32 b);
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-void func_0886AB7C(char *, UnkObj_A *o);
+void func_0886AB7C(Unk08A62C7C *, UnkObj_A *o);
 void func_08813B34(char *);
 void func_09D1AD68_em55(UnkObj_A *o);
 void func_09D1AE80_em55(UnkObj_A *o);

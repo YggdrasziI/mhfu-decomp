@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -26,7 +27,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern V *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A62D8C;
 extern char *D_08A631A0;
 extern s32 D_09A0B540;
@@ -49,7 +50,7 @@ extern u8 func_088344FC(Unk089CBBEC *);
 extern void func_08834548(Unk089CBBEC *);
 extern u8 func_0883D4F0(Unk089CBBEC *, u16);
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern void func_08870D30(char *);
+extern void func_08870D30(Unk08A62C7C *);
 extern s32 func_08883988(s32, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_088855C4(s32, s32, s32, s32);
 extern void func_08898748(s32, s32);

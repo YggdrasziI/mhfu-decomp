@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB3CB0_game_task.
  */
+#include "unk_quest.h"
 #include "unk_nodes.h"
 
 /* func_09AB3CB0_game_task (game_task.ovl, ULES01213): C++ for the virtual
@@ -36,7 +37,7 @@ struct VObj {
 extern "C" {
 extern char *D_09A4F0D0;
 extern char *D_08A62C5C;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_089CBBE0;
 extern Unk09D19760 *D_09D19760;
 extern u32 D_09BB8830_game_task[];

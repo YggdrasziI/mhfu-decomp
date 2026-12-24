@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 extern s32 D_09A4F0C4;
 extern char *func_088DCEBC(s32, s32);
 
-void func_08871B34(s32 arg0, char *arg1) {
+void func_08871B34(Unk08A62C7C *arg0, char *arg1) {
     s32 j;
     s32 i;
     char *p;

@@ -1,6 +1,7 @@
 /* unit_09D1A208: module em02 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1A208_em02.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -34,10 +35,10 @@ struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
-u8 func_0887276C(char *, u8);
-void func_088727CC(char *arg0, UnkObj_A *arg1);
+u8 func_0887276C(Unk08A62C7C *, u8);
+void func_088727CC(Unk08A62C7C *arg0, UnkObj_A *arg1);
 s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 s32 func_09AC9020(UnkObj_A *o, s16 a1);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -18,7 +19,7 @@ typedef unsigned int u32;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s16 D_08A62C6C;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A62D8C;
 extern u8 D_0899D19B[][24];
 
@@ -109,7 +110,7 @@ void func_088476F4(Unk089CBBEC *arg0, char *arg1) {
                 *(u8 *)(arg1 + 0x55D) = c + 8;
             }
         }
-        if (*(s8 *)(D_08A62C7C + 0x12D) != 0) {
+        if (D_08A62C7C->unk12D != 0) {
             return;
         }
         c = *(u8 *)(arg1 + 0x55D);

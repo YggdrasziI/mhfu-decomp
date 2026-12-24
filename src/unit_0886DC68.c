@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* func_0886DC68 */
@@ -18,9 +19,9 @@ typedef struct {
 } Ent;
 
 extern Unk089CC438 *D_089CC438;
-extern void func_0886D5E4(char *arg0, char *arg1, s32 arg2);
+extern void func_0886D5E4(Unk08A62C7C *arg0, char *arg1, s32 arg2);
 
-void func_0886DC68(char *arg0, Ent **arg1, s32 arg2) {
+void func_0886DC68(Unk08A62C7C *arg0, Ent **arg1, s32 arg2) {
     char *p;
     Ent *e;
 
@@ -31,14 +32,14 @@ void func_0886DC68(char *arg0, Ent **arg1, s32 arg2) {
         if (D_089CC438->unk6AF12 == 0) {
             e = *arg1;
         } else {
-            e = (Ent *)((char *)*arg1 + *(s32 *)(arg0 + 0x50));
+            e = (Ent *)((char *)*arg1 + arg0->unk50);
         }
         for (;;) {
             if (e->unk8 == 0) {
                 break;
             }
             if (e->unkC != 0) {
-                p = (char *)e->unkC + *(s32 *)(arg0 + 0x50);
+                p = (char *)e->unkC + arg0->unk50;
                 for (;;) {
                     if (*(s16 *)p == -1) {
                         break;

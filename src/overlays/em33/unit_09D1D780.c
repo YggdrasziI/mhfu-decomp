@@ -4,14 +4,15 @@
  * fades the byte at +0x230 (meaning is a hypothesis); field names are raw
  * offsets.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_08A62C7C;
-extern void func_0886AD0C(char *, UnkObj_A *);
+extern Unk08A62C7C *D_08A62C7C;
+extern void func_0886AD0C(Unk08A62C7C *, UnkObj_A *);
 
 void func_09D1D780_em33(UnkObj_A *p) {
     switch (p->unk1D5) {

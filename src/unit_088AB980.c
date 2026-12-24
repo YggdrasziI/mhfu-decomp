@@ -11,6 +11,7 @@
  * typed `G *` local for D_089CC438 and a `u8` bit number used as
  * `bits[b / 32]` and `1 << (b % 32)`.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -40,7 +41,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_09A4F0C4;
 
 extern void func_088AB500(u8 *, u8 *, char *);
@@ -50,11 +51,11 @@ extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_0884853C(Unk089CBBEC *, s32, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern s32 func_08872E2C(char *, s32);
-extern void func_08872DF4(char *, s32, s32);
-extern u8 func_08872E84(char *, s32);
-extern void func_08872E48(char *, s32);
-extern void func_08872EA0(char *, char *);
+extern s32 func_08872E2C(Unk08A62C7C *, s32);
+extern void func_08872DF4(Unk08A62C7C *, s32, s32);
+extern u8 func_08872E84(Unk08A62C7C *, s32);
+extern void func_08872E48(Unk08A62C7C *, s32);
+extern void func_08872EA0(Unk08A62C7C *, char *);
 extern void func_09A6FE20(char *, s32);
 extern void func_09A70068(char *);
 

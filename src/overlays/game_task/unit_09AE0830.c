@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AE0830_game_task.
  * Owns the jump table jtbl_09C0D290_game_task (6 words).
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* func_09AE0830_game_task (game_task.ovl, ULES01213) */
@@ -17,9 +18,9 @@ typedef struct Ent {
     f32 b[3];
 } Ent;
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Ent D_09BD44E0_game_task[];
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ACC930_game_task(UnkObj_A *p);
 extern void func_09ACC8A0_game_task(UnkObj_A *p);
 extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);

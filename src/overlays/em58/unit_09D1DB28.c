@@ -1,6 +1,7 @@
 /* unit_09D1DB28: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1DB28_em58.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -22,11 +23,11 @@ typedef float f32;
 
 extern char *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 extern void func_08813024(char *, s32, UnkObj_A *, s8);
 extern u8 func_08864348(char *, s32, f32);
-extern void func_08869564(s32);
+extern void func_08869564(Unk08A62C7C *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1B788_em58(UnkObj_A *p);
 extern void func_09D20FE8_em58(UnkObj_A *p);

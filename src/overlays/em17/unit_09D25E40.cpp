@@ -1,6 +1,7 @@
 /* unit_09D25E40: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25E40_em17.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* State machine on the byte at +0x1D5 (states 0 to 3), timer at +0x414.
@@ -48,10 +49,10 @@ struct VObj {
     virtual void vfunc_88(s32, s32, s32);
 };
 
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern "C" void func_09AD8708(UnkObj_A *p, int b);
-extern "C" void func_0886AD58(char *arg0, UnkObj_A *arg1);
-extern "C" u8 func_0886A3AC(char *arg0, UnkObj_A *arg1);
+extern "C" void func_0886AD58(Unk08A62C7C *arg0, UnkObj_A *arg1);
+extern "C" u8 func_0886A3AC(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern "C" void func_09ACC480(UnkObj_A *p);
 extern "C" void func_09AD86F8(UnkObj_A *p);
 extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);

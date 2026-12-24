@@ -1,6 +1,8 @@
 /* unit_09D25920: module em21 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25920_em21.
  */
+#include "unk_quest.h"
+
 /* func_09D25920_em21: calls func_09AD8708(obj, 0), then steps the byte state
  * at +0x1D5 (states 0-3) with a countdown at +0x414 (1800 then 150 frames);
  * state 3 fades the byte at +0x230 (255 * t / 150) and, when the countdown
@@ -54,10 +56,10 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 void func_09AD8708(Obj *o, s32 b);
-void func_0886AD58(char *a0, Obj *o);
-u8 func_0886A3AC(char *a0, Obj *o);
+void func_0886AD58(Unk08A62C7C *a0, Obj *o);
+u8 func_0886A3AC(Unk08A62C7C *a0, Obj *o);
 void func_09AD86F8(Obj *o);
 void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AC73B0(Obj *o, s32 a1);

@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_quest.h"
 
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-s32 func_08872E2C(s32 arg0, s32 arg1) {
-    return ((u32) (*(u8 *)((char *)((arg0 + arg1)) + 0x75C) << 0x18) >> 0x1F) == 1;
+s32 func_08872E2C(Unk08A62C7C *arg0, s32 arg1) {
+    return ((u32) (*(u8 *)((char *)(((s32)arg0 + arg1)) + 0x75C) << 0x18) >> 0x1F) == 1;
 }

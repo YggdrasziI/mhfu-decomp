@@ -8,6 +8,7 @@
  * with parameters (b, dst, a) for its base registers; func_088C5364 is
  * called with (s16, u16) and func_09B64DF8 with a u16 last argument.
  */
+#include "unk_quest.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -51,7 +52,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern s32 D_08A62D8C;
 extern s32 D_09A4F060;
 extern Unk09C18FD0 *D_09C18FD0;
@@ -178,19 +179,19 @@ void func_09CBCBD8_game_sub(Obj *o) {
         o->b51++;
         v.z = 1300.0f - 1300.0f * ((f32)o->timer / 150.0f);
         if (o->timer >= 150) {
-            o->timer = *(s32 *)(D_08A62C7C + 0x678);
+            o->timer = D_08A62C7C->unk678;
             o->state = 5;
         }
         break;
     case 5:
-        if (o->timer < *(s32 *)(D_08A62C7C + 0x678)) {
+        if (o->timer < D_08A62C7C->unk678) {
             o->state = 1;
             o->timer = 0;
         } else {
             if (D_089CC438->unk418 == 0) {
                 o->state = 0;
             }
-            o->timer = *(s32 *)(D_08A62C7C + 0x678);
+            o->timer = D_08A62C7C->unk678;
         }
         break;
     }

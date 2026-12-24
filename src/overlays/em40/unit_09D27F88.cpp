@@ -1,6 +1,7 @@
 /* unit_09D27F88: module em40 (ULES01213)
  * Bounds (hypothesis): one function, func_09D27F88_em40.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 #pragma opt_rebuildconditionals off
 
@@ -55,10 +56,10 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern f32 D_09BCC5A8[];
 
-extern s32 func_0886A58C(char *arg0, UnkObj_A *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 
 void func_09D27F88_em40(Obj *p) {
     switch (B(p, 0x1D5)) {

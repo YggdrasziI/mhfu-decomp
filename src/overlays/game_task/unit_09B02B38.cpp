@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B02B38_game_task.
  * C++ for the virtual call.
  */
+#include "unk_quest.h"
 #include "unk_ui.h"
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -41,11 +42,11 @@ struct Obj {
 };
 
 extern "C" {
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CBBEC *D_089CBBEC;
 extern char *D_09C121B0_game_task;
 
-void func_0886AB7C(char *, Obj *o);
+void func_0886AB7C(Unk08A62C7C *, Obj *o);
 s32 func_088966C0(Unk089CBBEC *, u16);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 void func_09AB3460_game_task(char *s, char *id);

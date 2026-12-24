@@ -1,6 +1,7 @@
 /* unit_09D1F1D0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1F1D0_em58.
  */
+#include "unk_quest.h"
 #include "unk_objects.h"
 
 /* em58 0x09D1F1D0: monster state machine on the u8 at +0x1D5. */
@@ -11,8 +12,8 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern char *D_08A62C7C;
-extern void func_0886AB7C(char *, UnkObj_A *o);
+extern Unk08A62C7C *D_08A62C7C;
+extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *o);
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC92B0(UnkObj_A *o, s32 a, s32 b);
 extern void func_09D1AF88_em58(UnkObj_A *o);

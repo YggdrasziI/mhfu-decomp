@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A806C0_game_task.
  */
+#include "unk_quest.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -60,9 +61,9 @@ typedef struct Obj {
 
 extern "C" void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern "C" s32 func_09B66720_game_task(Unk09C18FD0 *, Obj *, s32);
-extern "C" void func_08873980(char *, Tgt *);
+extern "C" void func_08873980(Unk08A62C7C *, Tgt *);
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern "C" char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;

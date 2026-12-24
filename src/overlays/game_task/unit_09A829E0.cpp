@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A829E0_game_task.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 /* unit_09A829E0: overlay game_task.ovl (ULES01213)
@@ -139,7 +140,7 @@ struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C7C;
+extern Unk08A62C7C *D_08A62C7C;
 extern char *D_08A631A0;
 
 extern void func_09C60E48(Obj *, s32, u8, Vec *, f32);
@@ -257,7 +258,7 @@ void func_09A829E0_game_task(Obj *o) {
         if (o->f3B8[0] > 0) {
             f32 ta[9] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
             f32 tb[11] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.6f, 0.55f, 0.5f};
-            char *q = *(char **)(D_08A62C7C + 0x68);
+            char *q = ((char *)D_08A62C7C->unk68);
             u16 id = *(u16 *)(q + 0x18);
             f32 f;
             if (id >= 10000 && id < 12000) {
