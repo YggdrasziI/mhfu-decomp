@@ -20,6 +20,7 @@
  * Owns jtbl_089309D4, jtbl_089309F0 and the initialised local D_089385B8
  * once it matches.
  */
+#include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -56,7 +57,7 @@ typedef struct {
 } ItemRec;
 
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C54;
 extern Offs7 D_089385B8;
@@ -98,7 +99,7 @@ extern char *func_08820DBC(Unk089CBBEC *, u8 *, s32, u8 *);
 extern s32 func_0885C83C(char *, u8, u16);
 extern u8 func_0885CD18(char *, u8, u16);
 extern u8 func_088303A0(Unk089CBBEC *, u8);
-extern void func_08890E38(char *, s8);
+extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08820FB4(Unk089CBBEC *, u8 *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851578(Unk089CC438 *, u16);
@@ -109,22 +110,22 @@ extern char *func_088515FC(Unk089CC438 *, u16);
 extern char *func_088515D0(Unk089CC438 *, u16);
 extern char *func_088515A4(Unk089CC438 *, u16);
 extern char *func_0885C968(char *, u8, u16);
-extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern u8 *func_0885CA50(char *, u8 *);
 extern s16 func_0885CE38(char *, u8 *);
 extern s32 func_0885EAA4(char *, u8 *);
-extern void func_088915B0(char *, s16, s16, s8, char *, ...);
-extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_08892148(char *, s16, s16, s8, char *, ...);
-extern void func_08892004(char *, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
+extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
+extern void func_08892004(Unk08A631A8 *, char *, ...);
 extern void func_08821080(Unk089CBBEC *, s32, u8 *, s16, s16);
 extern void func_088232A0(Unk089CBBEC *, u8 *, u16, u16, u8 *);
 extern void func_08822210(Unk089CBBEC *, u8 *, u16, u16);
 extern void func_0882217C(Unk089CBBEC *, u8 *, u16, u16);
 extern u16 func_08820B74(Unk089CBBEC *, u8 *, u8 *, u8 *);
 extern void func_08831274(Unk089CBBEC *, s16, s16, u16 *, s16, s8 *);
-extern void func_08890E40(char *, s32);
-extern s32 func_08890E48(char *, char *);
+extern void func_08890E40(Unk08A631A8 *, s32);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_088226F0(Unk089CBBEC *, s32, u8 *, u16, u16, u8 *);
 extern void func_088229B8(Unk089CBBEC *, u8 *, u16, u16, u8);
 extern void func_0882148C(Unk089CBBEC *, u8 *, s16, s16, u8 *, u8);
@@ -137,7 +138,7 @@ extern void func_08821A10(Unk089CBBEC *, s32, u8 *);
 extern u32 func_088D7DE8(s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_08821924(Unk089CBBEC *, s32);
-extern void func_08890DFC(char *, s16, s16);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_08821D48(Unk089CBBEC *, s16, s16, u8 *, u32, u32, s32, u8);
 extern void func_0882232C(Unk089CBBEC *, u8 *, s32, u8 *, u16, u16);
 extern s32 func_088D7F34(s32);

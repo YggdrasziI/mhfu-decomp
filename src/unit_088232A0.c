@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -14,7 +15,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char *D_08A62C54;
 extern Unk089CC438 *D_089CC438;
 extern s8 D_08938608[];
@@ -23,7 +24,7 @@ extern u16 D_089AC966;
 extern u16 D_089AC968;
 extern u16 D_089AC9BC[];
 
-extern void func_08890DE8(char *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08821890(char *, s32);
 extern void func_08821A10(Unk089CBBEC *, s32, s32);
 extern void func_08823174(Unk089CBBEC *, s32, s32, s16 *, s16 *, s16 *);
@@ -34,8 +35,8 @@ extern void func_08821924(Unk089CBBEC *, s32);
 extern u8 func_08823960(Unk089CBBEC *, s32, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_08890DFC(char *, s32, s16);
-extern void func_08892004(char *, char *, ...);
+extern void func_08890DFC(Unk08A631A8 *, s32, s16);
+extern void func_08892004(Unk08A631A8 *, char *, ...);
 
 static inline s16 lowbit(u16 x) {
     u32 i;

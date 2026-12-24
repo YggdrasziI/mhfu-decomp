@@ -1,6 +1,7 @@
 /* unit_09A61260: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61260_install_task.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -30,16 +31,16 @@ extern u8 D_09A62320_install_task[][4];
 extern char *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 
 extern void func_09A61480_install_task(Task *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_09A618E8_install_task(Task *, s32, s32, s32);
-extern void func_08890E08(char *, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_08890DE8(char *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_088BA494(s32, s32, u16);
 extern char *func_08851680(Unk089CC438 *, u16);
-extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 
 void func_09A61260_install_task(Task *o) {
     s32 rate = (o->done >> 11) * 799 / (o->total >> 11);

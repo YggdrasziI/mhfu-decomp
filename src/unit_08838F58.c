@@ -4,6 +4,7 @@
  *
  * Optimized for speed: the 3-row loop steps its table and colour pointers.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -34,7 +35,7 @@ typedef struct {
 } Rect;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70;
 extern char D_0893B354;
@@ -52,15 +53,15 @@ extern void func_0883488C(Unk089CBBEC *, s32);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
-extern void func_08892148(char *, s32, s16, s8, char *, ...);
+extern void func_08892148(Unk08A631A8 *, s32, s16, s8, char *, ...);
 extern void func_09C240A0(u8, u8, u8, s32, s32, s32);
 extern void func_08833290(Unk089CBBEC *, u16, s32, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, Rect *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08829B58(Unk089CBBEC *, s32);
 extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
-extern void func_08890DE8(char *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 
 void func_08838F58(Unk089CBBEC *arg0) {
     Box box;

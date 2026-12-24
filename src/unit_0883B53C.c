@@ -1,4 +1,5 @@
 /* unit_0883B53C: 0x0883B53C-0x0883B870 (ULES01213) */
+#include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 
@@ -15,7 +16,7 @@ typedef struct {
 extern u8 *D_09A0B544;
 extern Rgb D_0893AF74[];
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 
 extern s32 func_0889DFAC(u8 *, s32);
 extern u8 func_0889E1BC(u8 *, s32);
@@ -23,9 +24,9 @@ extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern s32 func_0889D7E8(u8 *, u8 *);
 extern s32 func_0889D848(u8 *, u8 *);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
-extern void func_088912BC(char *, s16, s16, u8 *);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_088912BC(Unk08A631A8 *, s16, s16, u8 *);
 
 void func_0883B53C(Unk089CBBEC *p, s16 x, s16 y, s32 idx, s32 mode) {
     s16 tx;

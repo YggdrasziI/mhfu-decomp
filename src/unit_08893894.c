@@ -6,7 +6,7 @@
  * before `w`: without it the `lh` and the `lbu` of the store to p+0x18 swap
  * registers (99.92 %).
  */
-
+#include "unk_text.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -38,14 +38,14 @@ typedef struct {
 extern s32 D_089CBBE0;
 extern s32 D_08A62C40;
 extern u8 func_088125A4(s32, u8, Tex *);
-extern s32 func_08894988(char *);
-extern s32 func_088952E4(char *, u16);
+extern s32 func_08894988(Unk08A631A8 *);
+extern s32 func_088952E4(Unk08A631A8 *, u16);
 extern char *func_088597FC(s32);
 extern s32 func_0885981C(s32, u32);
 extern int func_088596C8(s32, char *, s32, s32);
 extern void func_0885980C(s32, char *);
 
-void func_08893894(char *arg0, u16 arg1, s32 arg2, Item *arg3) {
+void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Item *arg3) {
     Tex tex;
     u32 c;
     s16 off;
@@ -60,7 +60,7 @@ void func_08893894(char *arg0, u16 arg1, s32 arg2, Item *arg3) {
     u16 *ch;
     char *p;
 
-    ch = &((u16 *)(arg0 + 0x2628))[arg1];
+    ch = &((u16 *)(arg0->unk2628))[arg1];
     if (*ch == 0xFFFF) {
         return;
     }
@@ -68,15 +68,15 @@ void func_08893894(char *arg0, u16 arg1, s32 arg2, Item *arg3) {
         arg3->color = 0;
     }
     if (arg3->color < 0) {
-        c = *(u32 *)(arg0 + 0x164);
+        c = arg0->unk164;
     } else {
-        c = ((u32 *)(arg0 + 0x168))[arg3->color];
+        c = ((u32 *)(arg0->unk168))[arg3->color];
     }
     colA = (c & 0xFF000000) != 0;
     col = (c & 0xFFFFFF) | 0xFF000000;
-    u = *(u8 *)(arg0 + 0x118) * (*ch % *(u8 *)(arg0 + 0x11A));
-    v = *(u8 *)(arg0 + 0x119) * ((*ch / *(u8 *)(arg0 + 0x11A)) % *(u8 *)(arg0 + 0x11B));
-    func_088125A4(D_089CBBE0, *ch / *(u16 *)(arg0 + 0x11C) + 3, &tex);
+    u = arg0->unk118 * (*ch % arg0->unk11A);
+    v = arg0->unk119 * ((*ch / arg0->unk11A) % arg0->unk11B);
+    func_088125A4(D_089CBBE0, *ch / arg0->unk11C + 3, &tex);
     if (arg2 == 0 || arg2 == 2) {
         w = arg3->unk4;
     } else {
@@ -101,13 +101,13 @@ void func_08893894(char *arg0, u16 arg1, s32 arg2, Item *arg3) {
     p = func_088597FC(D_08A62C40);
     *(s32 *)(p + 0x0) = (v << 16) | u;
     *(s32 *)(p + 0x4) = col;
-    y = (s16 *)(arg0 + 0x128);
-    *(s32 *)(p + 0x8) = (*(s16 *)(arg0 + 0x126) & 0xFFFF) | ((*y + off) << 16);
-    *(s32 *)(p + 0xC) = *(u16 *)(arg0 + 0x12A);
-    *(s32 *)(p + 0x10) = ((v + *(u8 *)(arg0 + 0x119)) << 16) | (u + *(u8 *)(arg0 + 0x118));
+    y = &arg0->unk128;
+    *(s32 *)(p + 0x8) = (arg0->unk126 & 0xFFFF) | ((*y + off) << 16);
+    *(s32 *)(p + 0xC) = arg0->unk12A;
+    *(s32 *)(p + 0x10) = ((v + arg0->unk119) << 16) | (u + arg0->unk118);
     *(s32 *)(p + 0x14) = col;
-    *(s32 *)(p + 0x18) = ((arg3->unk5 + (*y + off)) << 16) | ((*(s16 *)(arg0 + 0x126) + w) & 0xFFFF);
-    *(s32 *)(p + 0x1C) = *(u16 *)(arg0 + 0x12A);
+    *(s32 *)(p + 0x18) = ((arg3->unk5 + (*y + off)) << 16) | ((arg0->unk126 + w) & 0xFFFF);
+    *(s32 *)(p + 0x1C) = arg0->unk12A;
     *(s32 *)(p + 0x20) = (((u32)p & 0xFF000000) >> 8) | 0x10000000;
     *(s32 *)(p + 0x24) = ((u32)p & 0xFFFFFF) | 0x01000000;
     *(s32 *)(p + 0x28) = 0xC2000000;

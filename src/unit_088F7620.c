@@ -21,6 +21,7 @@
  * details), `line` declared before them; the language is re-read into a
  * block local for the kind 0x10.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -58,7 +59,7 @@ typedef struct {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70;
 extern s32 D_089B81F8[];
@@ -110,11 +111,11 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern char *func_08851540(Unk089CC438 *, u16);
 extern char *func_0885156C(Unk089CC438 *, u16);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E08(char *, s8);
-extern void func_08890E38(char *, s8);
-extern void func_088912BC(char *, s16, s16, char *);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E08(Unk08A631A8 *, s8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 static inline void clear(char *q, u32 n) {

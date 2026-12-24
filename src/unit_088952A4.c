@@ -2,15 +2,16 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-u8 func_088952A4(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
+u8 func_088952A4(Unk08A631A8 *arg0, s32 arg1, s32 arg2, u8 arg3) {
     u8 ret;
 
-    if (*(u8 *)(arg0 + 0x130) == 0) {
+    if (arg0->unk130 == 0) {
         if (arg2 == 0) {
             ret = arg3;
         } else {

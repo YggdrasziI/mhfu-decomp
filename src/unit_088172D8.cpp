@@ -11,6 +11,7 @@
  * The table search is a `do { } while` (entered without a guard). The
  * coordinates read from u16 globals: lh when passed, lhu when summed.
  */
+#include "unk_text.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -41,7 +42,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char *D_08A62C50;
 extern u16 D_08938488[2];
 extern s32 D_0893848C;
@@ -86,14 +87,14 @@ extern Pair *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, s32);
 extern void func_0882FC50(char *, void *, char *, s32);
-extern void func_088915B0(char *, s32, s32, s8, char *, ...);
-extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s32, s32, s8, char *, ...);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern s32 func_088286E4(char *, u8, u16);
 extern void func_08818028(char *, s16, s16, u8, u16, u8);
 extern s32 func_0885B5B8(char *, s16, s16, s32, s32, s32);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_0882FA24(Box *, void *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
 extern s32 func_0885BE08(char *, s32, s32);

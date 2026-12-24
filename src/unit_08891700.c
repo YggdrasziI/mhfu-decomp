@@ -9,41 +9,32 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
+#include "unk_text.h"
 #include "libc/stdarg.h"
 
-typedef struct {
-    s16 x;
-    s16 y;
-    u8 unk4;
-    u8 unk5;
-    s8 unk6;
-    u8 unk7;
-    char *unk8;
-} Entry;
-
-extern void func_08890DFC(char *, s16, s16);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void memset(void *, s32, s32);
-extern s32 func_08893C6C(char *, char *, s32, char *, char *, u8);
-extern void func_08894754(char *, char *, s32);
+extern s32 func_08893C6C(Unk08A631A8 *, char *, s32, char *, char *, u8);
+extern void func_08894754(Unk08A631A8 *, char *, s32);
 
-void func_08891700(char *arg0, s16 arg1, s16 arg2, char *fmt, ...) {
+void func_08891700(Unk08A631A8 *arg0, s16 arg1, s16 arg2, char *fmt, ...) {
     char buf[0x300];
     char *ap;
     u8 idx;
-    Entry *e;
+    Unk08A631A8_228 *e;
 
-    idx = (arg0 + 0x134)[*(s8 *) (arg0 + 0x12F)];
+    idx = arg0->unk134[arg0->unk12F];
     if (idx < 0x80) {
         func_08890DFC(arg0, arg1, arg2);
-        e = &((Entry **) (arg0 + 0x140))[*(s8 *) (arg0 + 0x12F)][idx];
-        ((u8 *) (arg0 + 0x134))[*(s8 *) (arg0 + 0x12F)]++;
-        e->x = *(s16 *) (arg0 + 0x120);
-        e->y = *(s16 *) (arg0 + 0x122);
-        e->unk4 = *(u8 *) (arg0 + 0x12C);
-        e->unk5 = *(u8 *) (arg0 + 0x12D);
-        e->unk7 = *(u8 *) (arg0 + 0x15F);
-        e->unk6 = *(s8 *) (arg0 + 0x12E);
-        e->unk8 = arg0 + *(u16 *) (arg0 + 0x160) + 0x22CF8;
+        e = &arg0->unk140[arg0->unk12F][idx];
+        arg0->unk134[arg0->unk12F]++;
+        e->unk0 = arg0->unk120;
+        e->unk2 = arg0->unk122;
+        e->unk4 = arg0->unk12C;
+        e->unk5 = arg0->unk12D;
+        e->unk7 = arg0->unk15F;
+        e->unk6 = arg0->unk12E;
+        e->unk8 = (u16 *) (arg0->unk22CF8 + arg0->unk160);
         memset(buf, 0, 0x300);
         va_start(ap, fmt);
         func_08893C6C(arg0, buf, 0x300, fmt, ap, 0);

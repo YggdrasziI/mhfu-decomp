@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_text.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -13,30 +14,30 @@ extern char D_08A631E0;
 extern s32 D_08A8B1E0;
 extern s32 D_08A8B1E4;
 extern void func_08859AE4(char *, char *, s32);
-extern void func_088908FC(char *, u8, s32);
-extern void func_08892E7C(char *);
+extern void func_088908FC(Unk08A631A8 *, u8, s32);
+extern void func_08892E7C(Unk08A631A8 *);
 
-void func_088907D8(char *arg0) {
+void func_088907D8(Unk08A631A8 *arg0) {
     u8 temp_a1;
 
     func_08859AE4(&D_08A631B8, &D_08A631E0, 0x28000);
     D_08A8B1E0 = 0;
     D_08A8B1E4 = 0;
     func_08892E7C(arg0);
-    *(u8 *)(arg0 + 0x114) = (u8) *(u16 *)(arg0 + 0x5C);
-    *(u8 *)(arg0 + 0x114) = (u8) ((*(u8 *)(arg0 + 0x114) + 1) & ~1);
-    *(u8 *)(arg0 + 0x115) = (u8) *(u16 *)(arg0 + 0x5E);
-    *(u8 *)(arg0 + 0x115) = (u8) ((*(u8 *)(arg0 + 0x115) + 1) & ~1);
-    *(u8 *)(arg0 + 0x116) = 0U;
-    *(u8 *)(arg0 + 0x116) = (u8) ((*(u8 *)(arg0 + 0x116) + 1) & ~1);
-    *(u8 *)(arg0 + 0x117) = 2U;
-    *(u8 *)(arg0 + 0x117) = (u8) ((*(u8 *)(arg0 + 0x117) + 1) & ~1);
-    *(u8 *)(arg0 + 0x118) = (u8) (*(u8 *)(arg0 + 0x114) + *(u8 *)(arg0 + 0x116));
-    temp_a1 = *(u8 *)(arg0 + 0x115);
-    *(u8 *)(arg0 + 0x119) = (u8) (temp_a1 + *(u8 *)(arg0 + 0x117));
-    *(u8 *)(arg0 + 0x11A) = (u8) (0x100 / (s32) *(u8 *)(arg0 + 0x118));
-    *(u8 *)(arg0 + 0x11B) = (u8) (0x100 / (s32) *(u8 *)(arg0 + 0x119));
-    *(u16 *)(arg0 + 0x11C) = (u16) (*(u8 *)(arg0 + 0x11A) * *(u8 *)(arg0 + 0x11B));
-    *(s16 *)(arg0 + 0x11E) = (s16) (*(u16 *)(arg0 + 0x11C) * 3);
+    arg0->unk114 = (u8) arg0->unk5C;
+    arg0->unk114 = (u8) ((arg0->unk114 + 1) & ~1);
+    arg0->unk115 = (u8) arg0->unk5E;
+    arg0->unk115 = (u8) ((arg0->unk115 + 1) & ~1);
+    arg0->unk116 = 0U;
+    arg0->unk116 = (u8) ((arg0->unk116 + 1) & ~1);
+    arg0->unk117 = 2U;
+    arg0->unk117 = (u8) ((arg0->unk117 + 1) & ~1);
+    arg0->unk118 = (u8) (arg0->unk114 + arg0->unk116);
+    temp_a1 = arg0->unk115;
+    arg0->unk119 = (u8) (temp_a1 + arg0->unk117);
+    arg0->unk11A = (u8) (0x100 / (s32) arg0->unk118);
+    arg0->unk11B = (u8) (0x100 / (s32) arg0->unk119);
+    arg0->unk11C = (u16) (arg0->unk11A * arg0->unk11B);
+    arg0->unk11E = (s16) (arg0->unk11C * 3);
     func_088908FC(arg0, temp_a1, -2);
 }

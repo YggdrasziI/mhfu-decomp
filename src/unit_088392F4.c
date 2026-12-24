@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
 #include "unk_ui.h"
@@ -16,7 +17,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern s32 D_09CFB898;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern s32 D_09B23A98;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09CFBBC8;
@@ -25,12 +26,12 @@ extern u16 D_09B05300[];
 extern Unk09B22D70 *D_09B22D70;
 
 extern s32 func_09C1C108(s32);
-extern void func_08890DE8(char *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern char *func_09ADC408(s32, s32);
 extern void func_08814674(Unk089CBBE4 *, float *, float *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
-extern s32 func_08890E48(char *, char *);
-extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
+extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 
 static inline void mtx_identity(float *dst) {
     asm {

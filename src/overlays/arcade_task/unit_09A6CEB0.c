@@ -1,6 +1,8 @@
 /* unit_09A6CEB0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6CEB0_arcade_task.
  */
+#include "unk_text.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -9,11 +11,11 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
 /* Draws a title in the large font size. */
 void func_09A6CEB0_arcade_task(char *arg0, char *arg1) {

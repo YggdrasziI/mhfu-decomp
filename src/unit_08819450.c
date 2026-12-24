@@ -6,6 +6,7 @@
  * The two early "mode = 0" exits are one || guard; the 4-slot loop is a
  * do/while entered without a guard.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -37,7 +38,7 @@ typedef struct {
 } Pos;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Item D_0899D198[];
 extern Rec D_089779D4[];
 extern Pos D_0893AF54[];
@@ -51,13 +52,13 @@ extern char D_08938478;
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851534(Unk089CC438 *, u16);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
-extern void func_08890DFC(char *, s16, s16);
-extern void func_08892004(char *, char *, ...);
-extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_0889134C(char *, char *, ...);
-extern void func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
+extern void func_08892004(Unk08A631A8 *, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
+extern void func_0889134C(Unk08A631A8 *, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_08819450(Unk089CBBEC *arg0, u16 id, s16 x, s16 y, u8 mode) {
     Item *item;

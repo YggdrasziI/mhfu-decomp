@@ -6,6 +6,8 @@
  * follow the libfont SceFontCharInfo / SceFontGlyphImage layouts (hypothesis).
  */
 
+#include "unk_text.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -42,11 +44,11 @@ typedef struct {
 
 extern s32 D_089CBBE0;
 extern u8 func_088125A4(s32, u8, Surface *);
-extern s32 func_08894874(s32, s32);
+extern s32 func_08894874(Unk08A631A8 *, s32);
 extern s32 sceFontGetCharInfo(s32, s32, CharInfo *);
 extern s32 sceFontGetCharGlyphImage(s32, s32, GlyphImage *);
 
-void func_08893444(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void func_08893444(Unk08A631A8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     GlyphImage glyph;
     CharInfo info;
     Surface surf;
@@ -67,12 +69,12 @@ void func_08893444(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     glyph.bytesPerLine = 0x80;
     glyph.buffer = surf.unk8;
     p = (u8 *) (surf.unk8 + (arg3 / 2 + arg4 * 128));
-    for (i = 0; i < arg0[0x119]; i++) {
-        for (j = 0; j < (s32) ((u32) arg0[0x118] >> 1); j++) {
+    for (i = 0; i < arg0->unk119; i++) {
+        for (j = 0; j < (s32) ((u32) arg0->unk118 >> 1); j++) {
             *p = 0;
             p++;
         }
-        p += (0x100 - arg0[0x118]) / 2;
+        p += (0x100 - arg0->unk118) / 2;
     }
     if ((u16) arg1 == 0x20 || (u16) arg1 == 0xA0 || (u16) arg1 == 0x2002 || (u16) arg1 == 0x2003 ||
         (u16) arg1 == 0x3000) {
@@ -81,40 +83,40 @@ void func_08893444(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if ((u16) arg1 == 0x5C) {
         arg1 = 0x3035;
     }
-    if (sceFontGetCharInfo(*(s32 *) (arg0 + 8), arg1, &info) != 0) {
+    if (sceFontGetCharInfo(arg0->unk8, arg1, &info) != 0) {
         return;
     }
-    yb = (((u32) arg0[0x117] >> 1) << 6) + *(s32 *) (arg0 + 0x14);
-    sy = *(s32 *) (arg0 + 0x14) + ((arg4 + ((u32) arg0[0x117] >> 1)) << 6);
-    xb = (arg3 + ((u32) arg0[0x116] >> 1)) << 6;
+    yb = (((u32) arg0->unk117 >> 1) << 6) + arg0->unk14;
+    sy = arg0->unk14 + ((arg4 + ((u32) arg0->unk117 >> 1)) << 6);
+    xb = (arg3 + ((u32) arg0->unk116 >> 1)) << 6;
     sx = info.bitmapLeft << 6;
     dy = -(info.bitmapTop << 6);
-    if (func_08894874((s32) arg0, arg1) == 1 && arg0[0x130] == 0) {
-        sx = ((arg0[0x114] - info.bitmapWidth) >> 1) << 6;
+    if (func_08894874(arg0, arg1) == 1 && arg0->unk130 == 0) {
+        sx = ((arg0->unk114 - info.bitmapWidth) >> 1) << 6;
     }
-    if (*(s32 *) (arg0 + 4) == 0 && yb + dy < 0) {
-        sy = (arg4 + ((u32) arg0[0x117] >> 1)) << 6;
-        dy = (arg0[0x115] - info.bitmapHeight) << 6;
+    if (arg0->unk4 == 0 && yb + dy < 0) {
+        sy = (arg4 + ((u32) arg0->unk117 >> 1)) << 6;
+        dy = (arg0->unk115 - info.bitmapHeight) << 6;
     }
     if ((u16) arg1 == 0x2A || (u16) arg1 == 0xD7) {
-        sy = (arg4 + ((u32) arg0[0x117] >> 1)) << 6;
-        dy = ((arg0[0x115] - info.bitmapHeight) >> 1) << 6;
+        sy = (arg4 + ((u32) arg0->unk117 >> 1)) << 6;
+        dy = ((arg0->unk115 - info.bitmapHeight) >> 1) << 6;
     }
     if ((u16) arg1 == 0xC6 || (u16) arg1 == 0xD0 || (u16) arg1 == 0xD8) {
-        sy = (arg4 + ((u32) arg0[0x117] >> 1)) << 6;
-        dy = (arg0[0x115] - info.bitmapHeight) << 6;
+        sy = (arg4 + ((u32) arg0->unk117 >> 1)) << 6;
+        dy = (arg0->unk115 - info.bitmapHeight) << 6;
     }
     glyph.xPos64 = xb + sx;
     glyph.yPos64 = sy + dy;
-    if (sceFontGetCharGlyphImage(*(s32 *) (arg0 + 8), arg1, &glyph) != 0) {
+    if (sceFontGetCharGlyphImage(arg0->unk8, arg1, &glyph) != 0) {
         return;
     }
-    if (*(s32 *) (arg0 + 4) != 0) {
+    if (arg0->unk4 != 0) {
         return;
     }
-    if (func_08894874((s32) arg0, arg1) != 1) {
+    if (func_08894874(arg0, arg1) != 1) {
         return;
     }
     glyph.xPos64 -= 0x1F;
-    sceFontGetCharGlyphImage(*(s32 *) (arg0 + 8), arg1, &glyph);
+    sceFontGetCharGlyphImage(arg0->unk8, arg1, &glyph);
 }

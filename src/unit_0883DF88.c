@@ -14,6 +14,7 @@
  * subtraction and sets the saved registers. The row y is copied into an
  * s16 local at the top of each row. Declaration order sets the registers.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -52,7 +53,7 @@ typedef struct Rec {
 } Rec;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern s32 D_08A62C50;
 extern s32 D_09B23930;
 extern u16 D_089AC870;
@@ -69,10 +70,10 @@ extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
-extern void func_08890E38(char *, s8);
-extern void func_08890DFC(char *, s16, s16);
-extern void func_0889134C(char *, char *, ...);
-extern void func_08892004(char *, char *, ...);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
+extern void func_0889134C(Unk08A631A8 *, char *, ...);
+extern void func_08892004(Unk08A631A8 *, char *, ...);
 extern s32 func_0885C498(s32, u16);
 extern s32 func_09A92F88(s32, u16);
 

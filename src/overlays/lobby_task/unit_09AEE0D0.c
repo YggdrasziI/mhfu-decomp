@@ -1,6 +1,7 @@
 /* unit_09AEE0D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEE0D0_lobby_task.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -15,7 +16,7 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char D_09B0B378_lobby_task[];
 extern char D_09B0B398_lobby_task[];
 extern char D_09B0B3A4_lobby_task[];
@@ -27,8 +28,8 @@ extern s16 func_08850E58(Unk089CC438 *);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern void func_0882BBE8(Unk089CBBEC *, u16, u16, u8 *, s32);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, s32);
-extern void func_08890E38(char *, s32);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08890E38(Unk08A631A8 *, s32);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
 /* Page box with its two arrows and the "current/count" text, shown for two pages or more. */
 void func_09AEE0D0_lobby_task(s32 idx, u16 page, s32 color, s32 alpha) {

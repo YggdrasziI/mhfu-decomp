@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 
@@ -11,10 +12,10 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70;
 
-extern void func_08890E38(char *, s8);
+extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08821890(char *, s32);
 extern void func_09AE9780(char *, char *);
 extern u8 func_08826EF4(Unk089CBBEC *, char *, u8 *);

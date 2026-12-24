@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 function walking 6 entries of 0xC bytes at 0x112A.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
 typedef int s32;
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 
-extern void func_08890E08(char *, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832A9C(Unk089CBBEC *, s32);
 extern void func_0882A28C(Unk089CBBEC *, char *);

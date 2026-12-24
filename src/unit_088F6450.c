@@ -8,6 +8,7 @@
  *
  * Optimized for speed: the loops step pointers and are tested at the bottom.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -19,7 +20,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern s32 D_089B81DC[];
 extern s32 D_089B81F8[];
 extern char D_089B8588[];
@@ -31,9 +32,9 @@ extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_08832B98(Unk089CBBEC *, s32);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E08(char *, s8);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E08(Unk08A631A8 *, s8);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_088F69B4(char *, char *, s32);
 extern void func_088F7108(char *, char *, s32);
 extern void func_088F7620(char *, char *, s32);

@@ -4,6 +4,7 @@
  * Draws a box with a title, up to three coloured lines of text (0x1C-byte
  * entries) and two button captions.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 
@@ -20,7 +21,7 @@ typedef struct {
 } Line;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05596;
 extern u16 D_09B055B2;
@@ -35,11 +36,11 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
 extern void func_0882F580(Unk089CBBEC *, u16 *, char *, s32, s32, s32);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E08(char *, s8);
-extern void func_08890E38(char *, s8);
-extern void func_088912BC(char *, s32, s16, char *);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E08(Unk08A631A8 *, s8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_088912BC(Unk08A631A8 *, s32, s16, char *);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 void func_088F61B4(char *arg0, Line *arg1, s8 arg2) {

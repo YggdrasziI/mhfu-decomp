@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_text.h"
 
 typedef signed char s8;
 
-void func_08890E38(char *arg0, s8 arg1) {
-    *(s8 *)(arg0 + 0x12E) = arg1;
+void func_08890E38(Unk08A631A8 *arg0, s8 arg1) {
+    arg0->unk12E = arg1;
 }
 
-void func_08890E40(char *arg0, s8 arg1) {
-    *(s8 *)(arg0 + 0x15F) = arg1;
+void func_08890E40(Unk08A631A8 *arg0, s8 arg1) {
+    arg0->unk15F = arg1;
 }

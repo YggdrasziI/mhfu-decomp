@@ -1,3 +1,4 @@
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -26,16 +27,16 @@ typedef struct {
 extern Layout D_09B04AB0_lobby_task[];
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04DDE_lobby_task;
 
-extern void func_08890DE8(char *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08831338(Unk089CBBEC *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
-extern void func_088912F8(char *, s16, s16, s8, char *);
+extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
+extern void func_088912F8(Unk08A631A8 *, s16, s16, s8, char *);
 
 /* Draws the members (icon, label, name with its shadow). */
 void func_09A91330_lobby_task(char *self) {

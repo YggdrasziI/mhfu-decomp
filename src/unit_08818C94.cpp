@@ -13,6 +13,7 @@
  * `s8` here, `s32` in unit_0883488C: each is the only type that matches its
  * unit (the real prototype is not settled).
  */
+#include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -38,7 +39,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern s32 D_09A44C5C;
 extern u16 D_089AC850;
 extern char D_0893854C;
@@ -56,7 +57,7 @@ extern s32 func_0882A864(Unk089CBBEC *, s32);
 extern u8 func_09A6E5A8(char *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern char *func_09A63198(s32, u16);
-extern void func_088915B0(char *, s32, s16, s8, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 
 void func_08818C94(Unk089CBBEC *arg0, s32 arg1) {
     Box box;

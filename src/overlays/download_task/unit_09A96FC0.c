@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A96FC0_download_task.
  * Data: the jump table 0x09AA8800 (27 words).
  */
+#include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_save.h"
@@ -23,7 +24,7 @@ typedef struct Menu {
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern char D_09BA4D20_download_task[];
@@ -32,7 +33,7 @@ extern int sprintf(char *, char *, ...);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern char *func_08851680(Unk089CC438 *, u16);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_08890E38(char *, s8);
+extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA5BC(s32, s32, s32, s32);
 extern void func_088BA664(s32, s32);

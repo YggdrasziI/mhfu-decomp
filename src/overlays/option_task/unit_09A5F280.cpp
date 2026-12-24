@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5FB60, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_option_task.
  */
+#include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -30,7 +31,7 @@ extern char *D_08A62C64;
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09A44C60 *D_09A44C60;
 extern char *D_09C1B720;
 extern s32 D_09A1DB50;
@@ -53,7 +54,7 @@ extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern void func_088BFBEC(Unk09A44C60 *);
 extern u8 func_088574A4(Unk089CC438 *, s32);
-extern void func_08890E08(char *, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern s32 func_088BD75C(Unk09A44C60 *);
 extern void func_08880760(Unk08A62D8C *, s32);

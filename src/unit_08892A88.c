@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_text.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -21,14 +21,6 @@ typedef struct {
     u32 unk14;
 } Tex;
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 size;
-    u8 idx;
-    s8 color;
-} Item;
-
 extern s32 D_09A0B540;
 extern s32 D_08A62C40;
 extern u8 D_08931BFC[];
@@ -39,7 +31,7 @@ extern s32 func_0885981C(s32, u32);
 extern int func_088596C8(s32, char *, s32, s32);
 extern void func_0885980C(s32, char *);
 
-void func_08892A88(char *arg0, Item *arg1, u8 arg2, s32 arg3) {
+void func_08892A88(Unk08A631A8 *arg0, Unk08A631A8_22B18 *arg1, u8 arg2, s32 arg3) {
     Tex tex;
     char *p;
     u32 hi;
@@ -79,19 +71,19 @@ void func_08892A88(char *arg0, Item *arg1, u8 arg2, s32 arg3) {
         return;
     }
     for (; arg2 > 0; arg2--, arg1++) {
-        t = &D_08931BFC[arg1->idx * 4];
+        t = &D_08931BFC[arg1->unk6 * 4];
         t0 = t[0];
         t1 = t[1];
         t2 = t[2];
         t3 = t[3];
-        if ((u32)(arg1->idx - 10) < 2) {
-            if (arg1->color >= 0x30) {
-                arg1->color = 0;
+        if ((u32)(arg1->unk6 - 10) < 2) {
+            if (arg1->unk7 >= 0x30) {
+                arg1->unk7 = 0;
             }
-            if (arg1->color < 0) {
-                col = *(u32 *)(arg0 + 0x164);
+            if (arg1->unk7 < 0) {
+                col = arg0->unk164;
             } else {
-                col = *(u32 *)(arg0 + 0x168 + arg1->color * 4);
+                col = *(u32 *)((char *)arg0 + 0x168 + arg1->unk7 * 4);
             }
             col |= 0xFF000000;
         } else {
@@ -100,12 +92,12 @@ void func_08892A88(char *arg0, Item *arg1, u8 arg2, s32 arg3) {
         p = func_088597FC(D_08A62C40);
         *(s32 *)(p + 0x0) = (t1 << 16) | t0;
         *(s32 *)(p + 0x4) = col;
-        *(s32 *)(p + 0x8) = (arg1->y << 16) | (u16)arg1->x;
-        *(s32 *)(p + 0xC) = *(u16 *)(arg0 + 0x12A);
+        *(s32 *)(p + 0x8) = (arg1->unk2 << 16) | (u16)arg1->unk0;
+        *(s32 *)(p + 0xC) = arg0->unk12A;
         *(s32 *)(p + 0x10) = ((t1 + t3) << 16) | (t0 + t2);
         *(s32 *)(p + 0x14) = col;
-        *(s32 *)(p + 0x18) = ((arg1->y + arg1->size) << 16) | (u16)(arg1->x + arg1->size);
-        *(s32 *)(p + 0x1C) = *(u16 *)(arg0 + 0x12A);
+        *(s32 *)(p + 0x18) = ((arg1->unk2 + arg1->unk4) << 16) | (u16)(arg1->unk0 + arg1->unk4);
+        *(s32 *)(p + 0x1C) = arg0->unk12A;
         *(s32 *)(p + 0x20) = (((u32)p & 0xFF000000) >> 8) | 0x10000000;
         *(s32 *)(p + 0x24) = ((u32)p & 0xFFFFFF) | 0x01000000;
         *(s32 *)(p + 0x28) = 0x1E000001;

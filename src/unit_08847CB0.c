@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -27,7 +28,7 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AC854[];
 extern u16 D_089AC85A;
 extern u16 D_089AC85C;
@@ -52,9 +53,9 @@ extern void func_0882AF70(Unk089CBBEC *, u16, u16, s32, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern s16 func_088569F8(Unk089CC438 *, u16);
 extern s32 func_088568AC(Unk089CC438 *, s32);
-extern void func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern int sprintf(char *, char *, ...);
-extern s32 func_08890E48(char *, char *);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_08825ADC(Unk089CBBEC *, s32, u16, s32);
 
 static inline float sqrt_vfpu(float x) {

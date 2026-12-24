@@ -10,6 +10,7 @@
  * +0x26 of the header, 6 waits for the text entry of its name, 7 picks a
  * second cell to move the record to.
  */
+#include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -96,7 +97,7 @@ typedef struct {
 } Page;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C60;
 extern Unk08A62D8C *D_08A62D8C;
@@ -111,7 +112,7 @@ extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 extern void func_08868C04(char *, s32, s32, char *, char *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_08890E08(char *, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA664(s32, s32);
 extern void func_088F383C(Page *, u16, Record *);

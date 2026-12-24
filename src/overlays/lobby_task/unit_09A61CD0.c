@@ -1,6 +1,7 @@
 /* unit_09A61CD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61CD0_lobby_task.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -39,7 +40,7 @@ typedef struct {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern u16 D_09B01B58_lobby_task[];
 extern Tab D_09B02BD0_lobby_task[];
 extern char D_09B02C48_lobby_task[];
@@ -51,7 +52,7 @@ extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_08896D24(Unk089CBBEC *, Box *, char *, s32, s32, s32, s32);
 extern u8 func_09A5FB78_lobby_task(char *, Ent *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_088915B0(char *, s32, s16, s8, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 
 void func_09A61CD0_lobby_task(char *arg0) {
     Box box;

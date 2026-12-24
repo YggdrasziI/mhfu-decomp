@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 
 typedef int s32;
 typedef short s16;
@@ -9,11 +10,11 @@ typedef short s16;
 extern char D_089AD270[];
 extern char D_089AD26C[];
 
-extern s32 func_08890ED4(s32 arg0, char *arg1);
+extern s32 func_08890ED4(Unk08A631A8 *arg0, char *arg1);
 extern char *strstr(char *arg0, char *arg1);
-extern char *func_08894B0C(s32 arg0, char *arg1, s16 *arg2, s16 arg3, s32 arg4);
+extern char *func_08894B0C(Unk08A631A8 *arg0, char *arg1, s16 *arg2, s16 arg3, s32 arg4);
 
-s32 func_08891074(s32 arg0, char *arg1) {
+s32 func_08891074(Unk08A631A8 *arg0, char *arg1) {
     s32 total;
     char *end;
     char *p;

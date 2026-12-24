@@ -4,6 +4,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -23,13 +24,13 @@ extern char D_0893AA5C[];
 extern char D_0893B5F8;
 extern u8 D_0899D19E[];
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 
 extern int sprintf(char *, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern Slot *func_08856884(Unk089CC438 *, s32);
-extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
+extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 
 void func_08842D3C(Unk089CBBEC *arg0) {
     char text[0x10];

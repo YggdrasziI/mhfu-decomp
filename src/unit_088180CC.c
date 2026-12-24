@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -24,7 +25,7 @@ typedef struct Box {
 } Box;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AD118;
 extern char D_0893AFB4;
 
@@ -35,11 +36,11 @@ extern void func_0881A30C(Unk089CBBEC *);
 extern void func_08819E10(Unk089CBBEC *);
 extern char *func_08857C38(Unk089CC438 *);
 extern void func_08833290(Unk089CBBEC *, u16, s32, s32, s32);
-extern void func_08890E38(char *, s8);
-extern void func_08890DE8(char *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
 void func_088180CC(Unk089CBBEC *arg0) {
     Box box;

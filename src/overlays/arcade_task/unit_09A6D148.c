@@ -1,6 +1,7 @@
 /* unit_09A6D148: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6D148_arcade_task.
  */
+#include "unk_text.h"
 #include "unk_net.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -14,7 +15,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09A0B544 *D_09A0B544;
 extern u16 D_089B8120[];
 extern u16 D_089B812C[][2];
@@ -25,14 +26,14 @@ extern s8 D_09A6E9A8_arcade_task[];
 extern char D_09A6E9B0_arcade_task[];
 extern char D_09A6E9B8_arcade_task[];
 
-extern void func_08890E08(char *, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
 extern u32 func_0882E7B4(Unk089CBBEC *);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
-extern void func_0889198C(char *, s16, s16, s32, s8, char *, s16, s16);
+extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s8, char *, s16, s16);
 extern int sprintf(char *, char *, ...);
 extern char *func_09A6E348_arcade_task(char *, u16);
 

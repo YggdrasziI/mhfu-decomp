@@ -12,6 +12,7 @@
  * masked in place (`xx &= 0xFFFF`), copied into the u16 x before the text
  * call when it must survive that call.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -26,7 +27,7 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B04DE0;
 extern u16 D_09B054E0[];
@@ -46,10 +47,10 @@ extern void func_0881A9D8(Unk089CBBEC *, s8);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern void func_0882DCA0(Unk089CBBEC *, u16, s32, u16, u16, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890DFC(char *, s16, s16);
-extern void func_08890E38(char *, s8);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_09A7BF18(Unk09B22D70 *, s32, char *);
 

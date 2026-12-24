@@ -9,6 +9,7 @@
  *   local first, the font global is loaded before the sum instead of after.
  * - count is passed to the sprintf-like call (the andi a3, a3 in place).
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -27,13 +28,13 @@ typedef struct {
     /* 0x26 */ u16 titleY;
 } Box;
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char D_08938540;
 extern char D_08938478;
 
 extern int sprintf(char *, char *, ...);
-extern s32 func_08890E48(char *, char *);
-extern void func_088915B0(char *, s16, s16, s8, char *, ...);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_0882E604(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
 

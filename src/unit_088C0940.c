@@ -8,6 +8,7 @@
  * of func_08891474 and func_088912BC are the ones that schedule the argument
  * loads as in the original.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_save.h"
 #pragma optimize_for_size off
@@ -21,7 +22,7 @@ typedef unsigned short u16;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern s16 D_089B2DF0[][10];
 extern char D_089B4E3C;
 extern char D_089B4E58;
@@ -29,9 +30,9 @@ extern char D_089B4E58;
 extern char *func_08851680(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088BA5BC(s32, s32, s32, s32);
-extern void func_08891474(char *, s32, s16, char *, ...);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_088912BC(char *, s16, s32, char *);
+extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_088912BC(Unk08A631A8 *, s16, s32, char *);
 extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 
 void func_088C0940(Unk09A44C60 *arg0, Unk09A44C60_94C *arg1) {

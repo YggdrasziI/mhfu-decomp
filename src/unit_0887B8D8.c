@@ -4,6 +4,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -23,7 +24,7 @@ extern u16 D_089B53F0;
 extern u16 D_089B53F4;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern s32 D_09A44C5C;
 
 extern int sprintf(char *, char *, ...);
@@ -33,11 +34,11 @@ extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_08832548(Unk089CBBEC *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0887941C(s32, s32, char *);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890DFC(char *, s16, s16);
-extern void func_08890E08(s32, s8);
-extern void func_08890E38(char *, s8);
-extern void func_08892004(char *, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
+extern void func_08890E08(Unk08A631A8 *, s8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08892004(Unk08A631A8 *, char *, ...);
 extern char *func_09A63198(s32, u16);
 
 void func_0887B8D8(char *arg0) {
@@ -48,7 +49,7 @@ void func_0887B8D8(char *arg0) {
     s32 i;
 
     ((char *)g)[0x534] = 9;
-    func_08890E08((s32) D_08A631A8, 0);
+    func_08890E08(D_08A631A8, 0);
     func_08825DA8(g);
     func_08832548(D_089CBBEC, 0);
     func_0882DCA0(D_089CBBEC, 0x18, 0x30, 0x1B0, 0xB0, 0xFF);

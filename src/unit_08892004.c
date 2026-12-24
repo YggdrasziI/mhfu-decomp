@@ -3,13 +3,14 @@
  * Bounds (hypothesis): 1 variadic function between code still in assembly.
  */
 
+#include "unk_text.h"
 #include "libc/stdarg.h"
 
 extern void *memset(void *, int, unsigned int);
-extern int func_08893C6C(char *, char *, int, char *, va_list, unsigned char);
-extern void func_088921FC(char *, int, char *);
+extern int func_08893C6C(Unk08A631A8 *, char *, int, char *, va_list, unsigned char);
+extern void func_088921FC(Unk08A631A8 *, int, char *);
 
-void func_08892004(char *arg0, char *arg1, ...) {
+void func_08892004(Unk08A631A8 *arg0, char *arg1, ...) {
     char buf[0x300];
     va_list ap;
 

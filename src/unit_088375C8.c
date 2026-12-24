@@ -4,6 +4,7 @@
  *
  * .rodata: the jump table of the switch (jtbl_089310C0, 6 entries).
  */
+#include "unk_text.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
@@ -19,7 +20,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B04DE0;
 extern u16 D_09B04DF6;
@@ -29,14 +30,14 @@ extern char D_0893B224[];
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
-extern void func_08890E08(char *, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_08890E38(char *, s8);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890DFC(char *, s16, s16);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
-extern void func_08891474(char *, s16, s16, char *, ...);
-extern s32 func_08890E48(char *, char *);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, u8);
 extern void func_08838E0C(Unk089CBBEC *, s32, s32, s32, s32, s32);
 

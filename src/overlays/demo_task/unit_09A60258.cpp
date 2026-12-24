@@ -1,6 +1,7 @@
 /* unit_09A60258: 0x09A60258-0x09A60578, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A60258_demo_task.
  */
+#include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 
@@ -32,17 +33,17 @@ extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089ACBFC;
 extern char *D_09C1B720;
 extern s32 __ptmf_test(f32 *);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_08890E08(char *, s8);
-extern void func_08890DE8(char *, s8, u8);
+extern void func_08890E08(Unk08A631A8 *, s8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern s32 func_08891F1C(char *, char *);
-extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
+extern s32 func_08891F1C(Unk08A631A8 *, char *);
+extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 extern void func_09C19440(char *, s32);
 
 }

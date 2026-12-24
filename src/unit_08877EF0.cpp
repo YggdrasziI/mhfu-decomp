@@ -8,6 +8,7 @@
  * .data: the initializer of the local offset table (7 halfwords, then 2 bytes
  * of padding before the .data of unit_08879198).
  */
+#include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -25,7 +26,7 @@ extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern s32 D_09A44C5C;
 extern s16 D_089A8874;
 extern s16 D_089A8876;
@@ -56,9 +57,9 @@ extern u16 D_089B53B6;
 extern u16 D_089B53EC;
 
 extern char *func_0882FD68(Unk089CBBEC *, s32);
-extern void func_08890E38(char *, s8);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E08(char *, s8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832548(Unk089CBBEC *, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
@@ -73,9 +74,9 @@ extern float func_08850078(Unk089CC438 *, u8, s32);
 extern float func_08850158(Unk089CC438 *, u8, s32);
 extern u16 func_0885028C(Unk089CC438 *, u8, s32);
 extern u16 func_08850338(Unk089CC438 *, u8, s32);
-extern void func_08891474(char *, s32, s32, char *, ...);
+extern void func_08891474(Unk08A631A8 *, s32, s32, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
-extern void func_088920A8(char *, s32, s32, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s32, s32, char *, ...);
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882FE34(Unk089CBBEC *, u16, u16, u8, u8);
 extern s16 func_0881A7A4(Unk089CBBEC *, char *, s32, s32, s16);

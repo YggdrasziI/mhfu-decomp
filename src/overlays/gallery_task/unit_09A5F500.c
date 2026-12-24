@@ -1,6 +1,7 @@
 /* unit_09A5F500: 0x09A5F500-0x09A601B8, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F500_gallery_task.
  */
+#include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_save.h"
@@ -63,7 +64,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C74;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09A0B540;
 extern char *D_09C1B720;
@@ -78,7 +79,7 @@ extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_088574A4(Unk089CC438 *, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern void func_08898748(s32, s32);
-extern void func_08890E08(char *, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern s32 func_088BD75C(Unk09A44C60 *);
 extern void func_088BA860(Unk09A44C60 *);
@@ -91,16 +92,16 @@ extern int strcpy(char *, char *);
 extern void func_09C19440(char *, s32);
 extern void func_09C19838(char *);
 extern void func_09C19B10(char *, s32);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
-extern void func_08890E40(char *, s32);
-extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_08890E40(Unk08A631A8 *, s32);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08832B98(Unk089CBBEC *, s32);
 extern int memset(void *, s32, s32);
 extern s32 func_09A603F8_gallery_task(Task *, s32);

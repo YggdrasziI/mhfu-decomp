@@ -6,6 +6,7 @@
  * Optimized for speed: the 8-row loop counts down. Same family as
  * func_08818C94 (a Box, then one coloured line per row).
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -32,7 +33,7 @@ typedef struct {
 } Entry;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char *D_08A62C50;
 extern u16 D_089AC870[];
 extern u16 D_089AC876;
@@ -55,9 +56,9 @@ extern s32 func_08828F14(Unk089CBBEC *, u16);
 extern s32 func_08828F3C(Unk089CBBEC *, Entry *);
 extern u8 func_0885B3A0(char *, s16, s32, s32);
 extern s32 func_0885B5B8(char *, s32, s16, s32, s32, s32);
-extern void func_08890E38(char *, s8);
-extern void func_08890DFC(char *, s16, s16);
-extern void func_0889134C(char *, char *, ...);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
+extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_08819CF8(Unk089CBBEC *, u8);
 
 /* y is read before the row pointer is set, and the pointer is set in the

@@ -5,6 +5,7 @@
  * Draws a box (Dst layout of func_0882FA24) with the frame style picked by
  * byte 0x0B, sets colours and font, then prints an optional text.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -27,16 +28,16 @@ typedef struct {
     /* 0x10 */ u8 b10;
 } Box;
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char D_08938478[];
 
 extern void func_0882DCA0(Unk089CBBEC *, s32, u16, u16, u16, s32);
 extern void func_0882DCA8(Unk089CBBEC *, s32, u16, u16, u16, s32);
 extern void func_08832228(Unk089CBBEC *, u16, u16, u16, u16, s32);
-extern void func_08890DE8(char *, u8, u8);
-extern void func_08890E40(char *, s32);
-extern void func_08890E38(char *, s32);
-extern void func_088920A8(char *, s32, s32, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
+extern void func_08890E40(Unk08A631A8 *, s32);
+extern void func_08890E38(Unk08A631A8 *, s32);
+extern void func_088920A8(Unk08A631A8 *, s32, s32, char *, ...);
 
 void func_0882FC50(Unk089CBBEC *arg0, Box *box, char *text, s32 arg3)
 {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_text.h"
 
-void func_088930A0(void *arg0) {
+void func_088930A0(Unk08A631A8 *arg0) {
 }

@@ -2,18 +2,19 @@
  *
  * Bounds (hypothesis): 1 function, a text control-code parser.
  */
+#include "unk_text.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern void func_08894EE4(s32 arg0, char *arg1, s16 arg2, s32 arg3);
-extern s32 func_08890E48(s32 arg0, char *arg1);
-extern s32 func_08890F68(s32 arg0, char *arg1);
-extern s32 func_08891F1C(s32 arg0, char *arg1);
-extern s32 func_08891F88(s32 arg0, char *arg1);
+extern void func_08894EE4(Unk08A631A8 *arg0, char *arg1, s16 arg2, s32 arg3);
+extern s32 func_08890E48(Unk08A631A8 *arg0, char *arg1);
+extern s32 func_08890F68(Unk08A631A8 *arg0, char *arg1);
+extern s32 func_08891F1C(Unk08A631A8 *arg0, char *arg1);
+extern s32 func_08891F88(Unk08A631A8 *arg0, char *arg1);
 
-char *func_08894B0C(s32 arg0, char *arg1, s16 *arg2, s16 arg3, s32 arg4) {
+char *func_08894B0C(Unk08A631A8 *arg0, char *arg1, s16 *arg2, s16 arg3, s32 arg4) {
     char buf[0x300];
     s16 n;
     s16 d;

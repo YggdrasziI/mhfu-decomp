@@ -9,6 +9,8 @@
  * arg2 are not used (the callers pass three arguments).
  */
 
+#include "unk_text.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -18,12 +20,12 @@ typedef int s32;
 extern s32 D_089CBBE0;
 extern const u16 D_08931ABC[];
 extern s32 func_08811E18(s32, s32, s32, u16, u16, u16, s32);
-extern void func_08890B38(char *);
-extern void func_08890BBC(char *);
-extern void func_08890CE0(char *);
+extern void func_08890B38(Unk08A631A8 *);
+extern void func_08890BBC(Unk08A631A8 *);
+extern void func_08890CE0(Unk08A631A8 *);
 extern void func_08894B00();
 
-void func_088908FC(char *arg0, u8 arg1, s32 arg2) {
+void func_088908FC(Unk08A631A8 *arg0, u8 arg1, s32 arg2) {
     const u16 *src;
     u16 *dst;
     s32 i;
@@ -53,13 +55,13 @@ void func_088908FC(char *arg0, u8 arg1, s32 arg2) {
     for (i = 0; i < 0x40; i++) {
         *dst++ = *src++;
     }
-    *(char **)(arg0 + 0x140) = arg0 + 0x228;
-    *(char **)(arg0 + 0x144) = arg0 + 0x828;
-    *(char **)(arg0 + 0x148) = arg0 + 0xE28;
-    *(char **)(arg0 + 0x14C) = arg0 + 0x1428;
-    *(char **)(arg0 + 0x150) = arg0 + 0x1A28;
-    *(char **)(arg0 + 0x154) = arg0 + 0x2028;
-    *(u8 *)(arg0 + 0x130) = 0;
+    arg0->unk140[0] = arg0->unk228[0];
+    arg0->unk140[1] = arg0->unk228[1];
+    arg0->unk140[2] = arg0->unk228[2];
+    arg0->unk140[3] = arg0->unk228[3];
+    arg0->unk140[4] = arg0->unk228[4];
+    arg0->unk140[5] = arg0->unk228[5];
+    arg0->unk130 = 0;
     func_08890B38(arg0);
     func_08890BBC(arg0);
     func_08890CE0(arg0);

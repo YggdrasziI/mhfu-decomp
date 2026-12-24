@@ -8,6 +8,7 @@
  * #pragma optimize_for_size off: the loops step their coordinates and the
  * table offset instead of multiplying (notes/COMPILER.md, "Speed and space").
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -21,7 +22,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B0557E;
 extern u16 D_09B05582;
@@ -37,10 +38,10 @@ extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E08(char *, s8);
-extern void func_08890E38(char *, s8);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E08(Unk08A631A8 *, s8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_088FBE4C(char *, s32, s32, s32, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 

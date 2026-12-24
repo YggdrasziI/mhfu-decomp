@@ -5,6 +5,7 @@
  * +0x150 of arg1; an entry shows when its bit 0 is set or its 14-bit count is
  * not zero), with the frame, the captions and the page number.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 
@@ -15,7 +16,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05580;
 extern u16 D_09B05582;
@@ -30,10 +31,10 @@ extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882DAC0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E08(char *, s8);
-extern void func_08890E38(char *, s8);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E08(Unk08A631A8 *, s8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_088FC088(char *, s32, s32, char *, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 

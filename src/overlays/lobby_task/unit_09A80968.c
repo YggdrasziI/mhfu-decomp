@@ -1,6 +1,7 @@
 /* unit_09A80968: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A80968_lobby_task.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 
 /* Draws the lower window of the shop on the display list `arg1`. */
@@ -13,9 +14,9 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 
-extern void func_08890E08(char *, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_09A81080_lobby_task(char *);
 

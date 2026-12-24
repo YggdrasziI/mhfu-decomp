@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 function, a membership test on an id.
  */
+#include "unk_text.h"
 
 typedef int s32;
 typedef unsigned short u16;
 
-s32 func_088952E4(s32 arg0, u16 arg1) {
+s32 func_088952E4(Unk08A631A8 *arg0, u16 arg1) {
     s32 id = arg1;
     s32 ret;
 

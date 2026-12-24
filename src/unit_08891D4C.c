@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
+#include "unk_text.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
 extern u8 *D_089AD37C;
 
-void func_08891D4C(s32 arg0, char *src, char *dst) {
+void func_08891D4C(Unk08A631A8 *arg0, char *src, char *dst) {
     u8 *tbl;
     u8 *p;
     s32 c;

@@ -5,6 +5,7 @@
  * Draws the string D_089AD050 of the message table D_089CC438 right-aligned
  * at x = 0xF0 on line y.
  */
+#include "unk_text.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -13,12 +14,12 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AD050;
 
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern s32 func_08890F70(char *, char *);
-extern void func_08892148(char *, s16, s16, s8, char *, ...);
+extern s32 func_08890F70(Unk08A631A8 *, char *);
+extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_088BA664(s32 arg0, s32 y) {
     s32 x;

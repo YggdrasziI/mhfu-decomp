@@ -1,6 +1,7 @@
 /* unit_09A82090: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A82090_lobby_task.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 
 typedef signed char s8;
@@ -9,15 +10,15 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04E70_lobby_task;
 extern char D_09B04160_lobby_task[];
 
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
-extern s32 func_08890E48(char *, char *);
-extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 /* Draws a label centred on x = 0xF0, 0x70 lower when low is set. */

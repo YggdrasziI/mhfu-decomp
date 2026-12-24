@@ -2,30 +2,29 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_text.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern void func_08893444(s32, s32, s32, s32, s32);
+extern void func_08893444(Unk08A631A8 *, s32, s32, s32, s32);
 
-void func_08893390(char *arg0) {
+#pragma optimize_for_size off
+void func_08893390(Unk08A631A8 *arg0) {
     s32 var_s1;
     u16 temp_a1;
     u8 temp_a5;
-    char *var_s0;
 
     var_s1 = 0;
-    if ((s32) *(u16 *)(arg0 + 0x11E) > 0) {
-        var_s0 = arg0;
+    if ((s32) arg0->unk11E > 0) {
         do {
-            temp_a1 = *(u16 *)(var_s0 + 0x22608);
+            temp_a1 = arg0->unk22608[var_s1];
             if (temp_a1 != 0) {
-                temp_a5 = *(u8 *)(arg0 + 0x11A);
-                func_08893444((s32) arg0, (s32) temp_a1, var_s1 / (s32) *(u16 *)(arg0 + 0x11C), *(u8 *)(arg0 + 0x118) * (var_s1 % (s32) temp_a5), *(u8 *)(arg0 + 0x119) * ((s32) (var_s1 / (s32) temp_a5) % (s32) *(u8 *)(arg0 + 0x11B)));
+                temp_a5 = arg0->unk11A;
+                func_08893444(arg0, (s32) temp_a1, var_s1 / (s32) arg0->unk11C, arg0->unk118 * (var_s1 % (s32) temp_a5), arg0->unk119 * ((s32) (var_s1 / (s32) temp_a5) % (s32) arg0->unk11B));
             }
             var_s1 += 1;
-            var_s0 += 2;
-        } while (var_s1 < (s32) *(u16 *)(arg0 + 0x11E));
+        } while (var_s1 < (s32) arg0->unk11E);
     }
 }

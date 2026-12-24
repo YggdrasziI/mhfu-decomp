@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function. func_088930A8: clear a 0x360-byte block, then feed every printable
  * character of the current entry list's strings to func_08893198. */
-
+#include "unk_text.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -10,29 +10,23 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed char s8;
 
-typedef struct {
-    s32 unk0;
-    s32 unk4;
-    u16 *str;
-} Entry;
-
 extern void memset(void *, s32, s32);
-extern s32 func_08893198(char *, s32);
+extern s32 func_08893198(Unk08A631A8 *, s32);
 
-void func_088930A8(char *arg0) {
-    Entry *e;
+void func_088930A8(Unk08A631A8 *arg0) {
+    Unk08A631A8_228 *e;
     s32 i;
     s32 n;
     u16 *p;
     s32 c;
     s32 idx;
 
-    memset(arg0 + 0x22608, 0, 0x360);
-    idx = *(s8 *) (arg0 + 0x15D);
-    e = ((Entry **) (arg0 + 0x140))[idx];
-    n = ((u8 *) (arg0 + 0x134))[idx];
+    memset(arg0->unk22608, 0, 0x360);
+    idx = (s8)arg0->unk15D;
+    e = arg0->unk140[idx];
+    n = (arg0->unk134)[idx];
     for (i = 0; i < n; i++, e++) {
-        p = e->str;
+        p = e->unk8;
         while (1) {
             c = *p++;
             if (c == 0) {

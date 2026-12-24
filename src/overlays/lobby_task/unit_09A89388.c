@@ -1,3 +1,4 @@
+#include "unk_text.h"
 #pragma optimize_for_size off
 
 /* unit_09A89388: module lobby_task (ULES01213)
@@ -10,10 +11,10 @@ typedef signed short s16;
 typedef unsigned short u16;
 typedef signed int s32;
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 
-extern void func_08890DE8(char *, s8, u8);
-extern void func_088912F8(char *, s16, s16, s8, u16 *);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_088912F8(Unk08A631A8 *, s16, s16, s8, u16 *);
 
 /* Draws a text on two lines of 15 characters, each with its shadow. */
 void func_09A89388_lobby_task(char *self, u16 x, u16 y, u16 *str) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 #include "unk_net.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -61,7 +62,7 @@ extern u16 D_0899D152;
 extern u32 D_0899D154;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char D_0899D114[];
 extern char D_0899D118[];
 extern char D_0899D120[];
@@ -79,15 +80,15 @@ extern u16 D_089AD058[];
 extern Unk09A0B544 *D_09A0B544;
 
 extern void func_0882FC50(Unk089CBBEC *, Box *, s32, s32);
-extern void func_08890E38(char *, s8);
-extern void func_08890DE8(char *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, s32);
 extern char *func_08851598(Unk089CC438 *, s32);
-extern s32 func_08890E48(char *, char *);
-extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_088920A8(char *, s16, s16, char *, ...);
-extern void func_088912BC(char *, s16, s16, char *);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
+extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 
 void func_0885A23C(Banner *p) {
     Box box;

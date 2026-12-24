@@ -1,6 +1,7 @@
 /* unit_09A817B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A817B8_lobby_task.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -12,7 +13,7 @@ typedef int s32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AC588[];
 extern char D_09B04160_lobby_task[];
 extern u16 D_09B041C8_lobby_task;
@@ -28,7 +29,7 @@ extern char *strrchr(char *, s32);
 extern void func_0882FC50(Unk089CBBEC *, u16 *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern s16 func_08853064(Unk089CC438 *, char *, s16, s16);
-extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_09A81968_lobby_task(char *);
 
 typedef struct Item {

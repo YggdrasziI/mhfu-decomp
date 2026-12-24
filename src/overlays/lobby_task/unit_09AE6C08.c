@@ -1,6 +1,7 @@
 /* unit_09AE6C08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE6C08_lobby_task.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -37,7 +38,7 @@ extern Item D_0899D198[];
 extern const u16 D_089AC864;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern LayoutU D_09B0B008_lobby_task[];
 extern LayoutU D_09B0B00A_lobby_task[];
 extern LayoutU D_09B0B00C_lobby_task[];
@@ -55,9 +56,9 @@ extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern u8 func_088303A0(Unk089CBBEC *, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
-extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 static inline u8 has_flag(u32 x, u32 k) {

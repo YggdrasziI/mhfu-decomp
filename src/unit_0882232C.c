@@ -8,6 +8,7 @@
  * `w = c = 3` makes the colour a sign-extended copy of the compare constant
  * register ($a0).
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -20,7 +21,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AC97E;
 extern u16 D_089AC954[];
 extern u16 D_089AC9DC[];
@@ -29,13 +30,13 @@ extern char D_08938478;
 extern char D_089385EC;
 
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_08821890(char *, s32);
 extern void func_08821A10(Unk089CBBEC *, s32, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern int sprintf(char *, char *, ...);
 extern int strcpy(char *, char *);
-extern void func_08892148(char *, s16, s16, s32, char *, ...);
+extern void func_08892148(Unk08A631A8 *, s16, s16, s32, char *, ...);
 extern void func_08821924(Unk089CBBEC *, s32);
 
 void func_0882232C(Unk089CBBEC *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4, u16 y) {

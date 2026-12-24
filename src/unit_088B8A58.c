@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -79,7 +80,7 @@ typedef struct {
 extern List *D_08A62C40;
 extern s32 D_09A0B540;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
 extern s16 *D_089B2AD4[];
 extern s16 D_089B2AF0[];
@@ -90,13 +91,13 @@ extern s32 func_08898898(s32, s32);
 extern u8 func_08859848(List *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(List *, u32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);
-extern void func_08890E08(char *, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832B98(Unk089CBBEC *, s32);
 extern void func_08842F70(Unk089CBBEC *, u16, u16, f32, s32);
-extern s32 func_08890E48(char *, char *);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_0889198C(char *, s16, s16, s32, s32, char *, s16, s16);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 
 #define SUBMIT_BODY(J)                                                         \
     s32 i;                                                                     \

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
 
@@ -37,7 +38,7 @@ typedef struct {
 } Box;
 
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern s32 D_09A44C5C;
 extern char D_0893AFC8;
 extern char D_0893B758;
@@ -51,11 +52,11 @@ extern void func_0882FA24(Box *, char *, s32, s16, s16);
 extern char *func_09A63198(s32, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern void func_08890E38(char *, s8);
-extern s32 func_08890E48(char *, char *);
-extern s32 func_08890F70(char *, char *);
-extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
+extern s32 func_08890F70(Unk08A631A8 *, char *);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_0882E604(char *, u16, u16, u16, u8, u8, u8, u8);
 
 static inline float sin_vfpu(float x) {

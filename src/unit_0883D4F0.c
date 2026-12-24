@@ -4,6 +4,7 @@
  * Speed setting; the 6-byte key compare and the table search are
  * static inline helpers.
  */
+#include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #pragma optimize_for_size off
@@ -15,11 +16,11 @@ typedef unsigned short u16;
 
 extern Unk09A0B544 *D_09A0B544;
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0881C45C(s32, void *, s32, u8);
-extern void func_08890E08(s32, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(char *);
 extern void func_0883A07C(char *, s32, char *);
 

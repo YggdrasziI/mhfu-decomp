@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_text.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -16,15 +16,15 @@ extern char D_089AD274[];
 
 extern void strncpy(char *, char *, s32);
 extern void memset(void *, s32, s32);
-extern char *func_08894B0C(char *, char *, s16 *, s16, s32);
-extern void func_0889134C(char *, char *, ...);
-extern void func_08890DFC(char *, s16, s32);
-extern void func_08890E38(char *, s8);
-extern void func_08894EE4(char *, char *, s16, u8);
+extern char *func_08894B0C(Unk08A631A8 *, char *, s16 *, s16, s32);
+extern void func_0889134C(Unk08A631A8 *, char *, ...);
+extern void func_08890DFC(Unk08A631A8 *, s16, s32);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08894EE4(Unk08A631A8 *, char *, s16, u8);
 extern s32 func_088169FC(s32, char *);
 extern void strncat(char *, char *, s32);
-extern void func_08895220(char *, s16, s32, s16, s8, s16);
-extern s32 func_08891B5C(char *, char *);
+extern void func_08895220(Unk08A631A8 *, s16, s32, s16, s8, s16);
+extern s32 func_08891B5C(Unk08A631A8 *, char *);
 extern s32 func_08816930(s32, s32);
 
 static inline void clear(char *q, u32 n) {
@@ -35,7 +35,7 @@ static inline void clear(char *q, u32 n) {
     }
 }
 
-void func_088921FC(char *arg0, s32 arg1, char *arg2) {
+void func_088921FC(Unk08A631A8 *arg0, s32 arg1, char *arg2) {
     s16 code;
     char buf0[0x300];
     char buf1[0x300];
@@ -62,8 +62,8 @@ void func_088921FC(char *arg0, s32 arg1, char *arg2) {
     strncpy(buf0, arg2, 0x300);
     buf0[0x2FF] = 0;
     memset(buf1, 0, 0x300);
-    x0 = *(s16 *) (arg0 + 0x120);
-    y = *(s16 *) (arg0 + 0x122);
+    x0 = arg0->unk120;
+    y = arg0->unk122;
     len = 0;
     x = x0;
     for (;;) {
@@ -102,8 +102,8 @@ void func_088921FC(char *arg0, s32 arg1, char *arg2) {
                 p[0x2FF] = 0;
                 continue;
             case 0x400:
-                func_08895220(arg0, x, y, *(u8 *) (arg0 + 0x12D), *(s8 *) (arg0 + 0x12E), code & 0xFF);
-                x += *(u8 *) (arg0 + 0x12C);
+                func_08895220(arg0, x, y, arg0->unk12D, arg0->unk12E, code & 0xFF);
+                x += arg0->unk12C;
                 func_08890DFC(arg0, x, y);
                 if ((s16) arg1 > 0) {
                     arg1 = (s16) (arg1 - 1);
@@ -148,11 +148,11 @@ void func_088921FC(char *arg0, s32 arg1, char *arg2) {
             break;
         }
         if (kind == 0) {
-            x += *(u8 *) (arg0 + 0x12C);
+            x += arg0->unk12C;
         } else if (kind == 1) {
-            x += (s16) ((u32) *(u8 *) (arg0 + 0x12C) >> 1);
+            x += (s16) ((u32) arg0->unk12C >> 1);
         } else {
-            y = (s16) (y + *(u8 *) (arg0 + 0x15F));
+            y = (s16) (y + arg0->unk15F);
             x = x0;
             bufs[cur ^ 1][len - 1] = 0;
             func_0889134C(arg0, D_089AD274, bufs[cur ^ 1]);

@@ -13,6 +13,7 @@
  * fourth and s32 fifth (s32, u8 in unit_08838640): each is the only type
  * that orders or masks the arguments as the original.
  */
+#include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -40,7 +41,7 @@ typedef struct Box {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char *D_08A62C54;
 extern u16 D_089AC884;
 extern u16 D_089AC888;
@@ -69,14 +70,14 @@ extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
-extern void func_08890E38(char *, s8);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_08890DFC(char *, s16, s16);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_0881B384(Unk089CBBEC *, s16, s16, char *);
 extern void func_08832884(Unk089CBBEC *, s32, char *);
-extern void func_0889134C(char *, char *, ...);
-extern void func_088912BC(char *, s16, s16, char *);
+extern void func_0889134C(Unk08A631A8 *, char *, ...);
+extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern void func_08852E38(Unk089CC438 *, u8 *, u32 *, u32 *);
 extern u8 func_0885CD18(char *, u8, u16);
 extern s32 func_088DADD8(char *);

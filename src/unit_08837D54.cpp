@@ -11,6 +11,7 @@
  * the pointer is set through an integer cast; a plain `&D_08939850[0]` is
  * folded into each read (notes/MATCHING.md).
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -31,7 +32,7 @@ typedef struct Rect {
 extern "C" {
 
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B04E1E;
 extern char D_0893B278;
@@ -44,10 +45,10 @@ extern Rec12 D_08939850[];
 extern s32 func_08838004(Unk089CBBEC *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
-extern void func_08890DFC(char *, s16, s16);
-extern void func_0889134C(char *, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
+extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 
 static inline void draw_rect(Unk089CBBEC *a0, u16 x, u16 y, Rec12 *rec, u8 *c, s32 flag) {

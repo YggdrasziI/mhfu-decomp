@@ -1,4 +1,5 @@
 /* unit_088965D8: 0x088965D8-0x088966C0 (ULES01213) */
+#include "unk_text.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -17,14 +18,14 @@ typedef struct {
     u8 pad11[0x28 - 0x11];
 } Box;
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char D_089B167C[];
 
 extern s32 func_08896C58(Unk089CBBEC *, u8, u8);
 extern void func_08896EB8(Unk089CBBEC *, Box *, s32, s32, s32, s32);
-extern void func_08890E40(char *, s32);
+extern void func_08890E40(Unk08A631A8 *, s32);
 extern char *func_08896CA0(Unk089CBBEC *, u8, u8, u8);
-extern void func_08892148(char *, s32, s32, s8, char *, ...);
+extern void func_08892148(Unk08A631A8 *, s32, s32, s8, char *, ...);
 extern void func_0882DCA0(Unk089CBBEC *, u16, s32, s32, s32, s32);
 extern void func_0882FE34(Unk089CBBEC *, u16, u16, u16, u16);
 

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -55,13 +56,13 @@ extern u8 D_0893AEB8[];
 extern u16 D_089AC8E0;
 extern u16 D_089AC8E2;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char *D_08A62C54;
 
 extern void func_08831338(Unk089CBBEC *, s32, s16, u16, s32, s32, s32, s32, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_0885C968(char *, u8, u16);
-extern void func_088920A8(char *, s32, s16, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s32, s16, char *, ...);
 
 void func_0881B408(Unk089CBBEC *arg0, Big *arg1, s32 arg2) {
     s16 y;

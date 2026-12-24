@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_text.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -11,52 +11,42 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    u8 unk4;
-    u8 unk5;
-    s8 unk6;
-    u8 unk7;
-    u16 *unk8;
-} Entry;
-
-void func_088911A0(u8 *arg0, u16 *arg1) {
-    s8 idx = *(s8 *) (arg0 + 0x12F);
+void func_088911A0(Unk08A631A8 *arg0, u16 *arg1) {
+    s8 idx = arg0->unk12F;
     s32 wraps = 0;
     u8 *countp = (u8 *) (idx + (s32) arg0) + 0x134;
     u8 count = *countp;
-    Entry *e;
+    Unk08A631A8_228 *e;
     u16 *dst;
     u16 c;
 
     if (count < 0x80) {
-        e = ((Entry **) (arg0 + 0x140))[idx] + count;
+        e = arg0->unk140[idx] + count;
         *countp = count + 1;
-        e->unk0 = *(s16 *) (arg0 + 0x120);
-        e->unk2 = *(s16 *) (arg0 + 0x122);
-        e->unk4 = arg0[0x12C];
-        e->unk5 = arg0[0x12D];
-        e->unk7 = arg0[0x15F];
-        e->unk6 = *(s8 *) (arg0 + 0x12E);
-        dst = (u16 *) (arg0 + *(u16 *) (arg0 + 0x160) + 0x22CF8);
+        e->unk0 = arg0->unk120;
+        e->unk2 = arg0->unk122;
+        e->unk4 = arg0->unk12C;
+        e->unk5 = arg0->unk12D;
+        e->unk7 = arg0->unk15F;
+        e->unk6 = arg0->unk12E;
+        dst = (u16 *) (arg0->unk22CF8 + arg0->unk160);
         e->unk8 = dst;
         while ((c = *arg1) != 0) {
             *dst = c;
-            *(u16 *) (arg0 + 0x160) += 2;
+            arg0->unk160 += 2;
             dst++;
             arg1++;
-            if (*(u16 *) (arg0 + 0x160) >= 0x3000) {
-                *(u16 *) (arg0 + 0x160) = 0x2FFE;
-                dst = (u16 *) (arg0 + *(u16 *) (arg0 + 0x160) + 0x22CF8);
+            if (arg0->unk160 >= 0x3000) {
+                arg0->unk160 = 0x2FFE;
+                dst = (u16 *) (arg0->unk22CF8 + arg0->unk160);
                 wraps++;
             }
         }
         *dst = 0;
         if (wraps == 0) {
-            *(u16 *) (arg0 + 0x160) += 2;
-            if (*(u16 *) (arg0 + 0x160) >= 0x3000) {
-                *(u16 *) (arg0 + 0x160) = 0x2FFE;
+            arg0->unk160 += 2;
+            if (arg0->unk160 >= 0x3000) {
+                arg0->unk160 = 0x2FFE;
             }
         }
     }

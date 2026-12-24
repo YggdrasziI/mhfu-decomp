@@ -7,6 +7,7 @@
  * and the switch jump table (jtbl_08931188, 0x18 bytes) belong to this unit.
  * func_0884706C is defined `(void)` but is called with arg0 in a0.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -44,7 +45,7 @@ extern u16 D_089CBFF0[2];
 extern u16 D_089CBFF4[2];
 extern s8 D_089CBFF8;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 
 extern void func_08832B98(Unk089CBBEC *, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, u16, u16, u16, s32);
@@ -58,7 +59,7 @@ extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 extern void func_0884711C(Unk089CBBEC *, u16, u16, u16, u16);
 extern u16 func_088D7AD8(char *, u16, u8);
-extern void func_08890DE8(char *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern s32 func_088474DC(Unk089CBBEC *, u8, s16);
 extern void func_088471D8(Unk089CBBEC *, u16, u16, u16, u16, u8);
 

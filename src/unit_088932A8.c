@@ -1,4 +1,6 @@
 /* unit_088932A8: 0x088932A8-0x08893390 (ULES01213) */
+#include "unk_text.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,20 +17,20 @@ typedef struct {
     u16 unk2628[1];
 } Obj;
 
-u16 func_088932A8(u8 *arg0) {
+u16 func_088932A8(Unk08A631A8 *arg0) {
     Obj *obj = (Obj *)arg0;
     s32 n;
     s32 start;
     s32 i;
     s32 j;
 
-    n = *(u16 *)(arg0 + 0x11E);
-    if (*(u16 *)(arg0 + 0x15A) < n) {
-        return *(u16 *)(arg0 + 0x158);
+    n = arg0->unk11E;
+    if (arg0->unk15A < n) {
+        return arg0->unk158;
     }
-    start = *(u16 *)(arg0 + 0x162);
+    start = arg0->unk162;
     for (i = start; i < n; i++) {
-        if (arg0[i + 0x22968] == 0) {
+        if (arg0->unk22968[i] == 0) {
             for (j = 0; j < 0xFFF0; j++) {
                 if (obj->unk2628[j] == i) {
                     obj->unk2628[j] = 0xFFFF;
@@ -39,14 +41,14 @@ u16 func_088932A8(u8 *arg0) {
         }
     }
     if (start != 0) {
-        (*(u16 *)(arg0 + 0x162))--;
+        (arg0->unk162)--;
     }
-    start = *(u16 *)(arg0 + 0x162);
+    start = arg0->unk162;
     for (j = 0; j < 0xFFF0; j++) {
         if (obj->unk2628[j] == start) {
             obj->unk2628[j] = 0xFFFF;
             break;
         }
     }
-    return *(u16 *)(arg0 + 0x162);
+    return arg0->unk162;
 }

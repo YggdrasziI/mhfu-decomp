@@ -4,6 +4,8 @@
  * Opens a font through the sceLibFont imports (names from the import table).
  */
 
+#include "unk_text.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -25,17 +27,17 @@ extern s32 sceFontOpen(s32 lib, s32 index, s32 mode, s32 *err);
 extern s32 sceFontGetFontInfo(s32 font, void *info);
 extern void memset(void *, s32, s32);
 
-void func_08892E7C(s32 *arg0) {
+void func_08892E7C(Unk08A631A8 *arg0) {
     s32 err;
     FontStyle style;
 
-    arg0[0] = sceFontNewLib(D_089AD380, &err);
-    sceFontGetNumFontList(arg0[0], &err);
+    arg0->unk0 = sceFontNewLib(D_089AD380, &err);
+    sceFontGetNumFontList(arg0->unk0, &err);
     memset(&style, 0, sizeof(FontStyle));
     style.unk14 = 0;
     style.unk16 = 0;
     style.unk1A = 1;
-    arg0[1] = sceFontFindOptimumFont(arg0[0], &style, &err);
-    arg0[2] = sceFontOpen(arg0[0], arg0[1], 0, &err);
-    err = sceFontGetFontInfo(arg0[2], arg0 + 3);
+    arg0->unk4 = sceFontFindOptimumFont(arg0->unk0, &style, &err);
+    arg0->unk8 = sceFontOpen(arg0->unk0, arg0->unk4, 0, &err);
+    err = sceFontGetFontInfo(arg0->unk8, &arg0->unkC);
 }

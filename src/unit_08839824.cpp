@@ -2,6 +2,7 @@
  *
  * C++: flag tests keep their `sltu` (bool).
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -25,7 +26,7 @@ extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_0893B386;
 extern char D_0893B37C;
@@ -39,9 +40,9 @@ extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, char *, s32, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
-extern void func_08890E38(char *, s8);
-extern s32 func_08890E48(char *, char *);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 
 void func_08839824(Unk089CBBEC *arg0) {

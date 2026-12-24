@@ -1,6 +1,7 @@
 /* unit_09AF1840: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF1840_lobby_task.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 
@@ -18,14 +19,14 @@ typedef int s32;
 typedef float f32;
 
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B054C8_lobby_task[];
 extern char D_09B0D620_lobby_task[];
 
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08830FAC(Unk089CBBEC *, u16, u16, u16, u16);
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern u8 func_09AF1668_lobby_task(char *);

@@ -1,6 +1,7 @@
 /* unit_09C240A0: 0x09C240A0-0x09C24618, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C240A0_game_sub.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -47,7 +48,7 @@ typedef struct {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70;
 extern const Box D_09CD0610_game_sub;
@@ -70,8 +71,8 @@ extern void func_0882F580(Unk089CBBEC *, Out *, char *, s32, s32, s32);
 extern void func_0882E604(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_0882F4A4(Unk089CBBEC *, u16, u16, u16, u16, s32);
-extern void func_08890E38(char *, s8);
-extern void func_08891474(char *, s32, s16, char *, ...);
+extern void func_08890E38(Unk08A631A8 *, s8);
+extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
 extern char *func_0885151C(Unk089CC438 *, u16);
 
 void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag);

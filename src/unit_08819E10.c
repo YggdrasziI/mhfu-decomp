@@ -6,6 +6,7 @@
  * the second unused). func_08852FA0 takes an s32 count: a u8 parameter loads
  * the byte before the global.
  */
+#include "unk_text.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -40,7 +41,7 @@ typedef struct {
 } Entry;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
 extern Entry D_08930BDC[];
 extern u16 D_089AC60A;
@@ -64,11 +65,11 @@ extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern s32 func_08852F58(Unk089CC438 *);
 extern u8 func_08852FA0(Unk089CC438 *, s32);
-extern void func_088920A8(char *, s16, s16, char *, ...);
+extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern u16 func_08850520(Unk089CC438 *, u8);
-extern void func_08890E40(char *, s32);
+extern void func_08890E40(Unk08A631A8 *, s32);
 extern char *func_08851674(Unk089CC438 *, u16);
-extern void func_08891474(char *, s16, s16, char *, ...);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern u8 func_0886D644(Unk08A62C7C *, s16);
 extern u16 func_0885028C(Unk089CC438 *, u8, u8 *);
 extern u16 func_08850338(Unk089CC438 *, u8, u8 *);
@@ -76,7 +77,7 @@ extern float func_08850238(Unk089CC438 *, u8, u16);
 extern s16 func_0881A7A4(Unk089CBBEC *, Entry *, s16, s16, s16);
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, s32, s32, s32);
 extern void func_0882FE34(Unk089CBBEC *, u16, u16, u16, u8);
-extern void func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_08819E10(Unk089CBBEC *arg0) {
     Box box;

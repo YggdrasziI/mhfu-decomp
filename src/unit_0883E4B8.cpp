@@ -7,6 +7,7 @@
  * are one `||` guard; the instructions left dead after each `b` (blocks
  * whose first instruction fills a branch-likely slot) come with it.
  */
+#include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -72,7 +73,7 @@ extern u16 D_089AC84E;
 extern u16 D_089AC9FE;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C50;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern u16 D_09B04E06;
 extern Unk09B22D70 *D_09B22D70;
 
@@ -87,8 +88,8 @@ extern void func_0882FC50(Unk089CBBEC *, Frame *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_0885C3DC(char *, u16);
-extern s32 func_08890E48(char *, char *);
-extern void func_088915B0(char *, s32, s16, s8, char *, ...);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
+extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 }

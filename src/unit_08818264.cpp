@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_text.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -47,7 +48,7 @@ typedef struct Box {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_089AC7C4;
 extern u16 D_089AC7C6;
@@ -81,7 +82,7 @@ extern u16 D_0893B066;
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
-extern void func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern char *func_0886BEA4(char *, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
@@ -89,8 +90,8 @@ extern void func_08849D7C(Unk089CBBEC *);
 extern char *func_088298E4(Unk089CBBEC *);
 extern void func_0881A8E0(Unk089CBBEC *, s32, s16, s32);
 extern void func_0881A8F8(Unk089CBBEC *, s16, s16, u8);
-extern void func_08891474(char *, s16, s16, char *, ...);
-extern void func_08890DFC(char *, s16, s16);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_0881A9D8(Unk089CBBEC *, s32);
 
 void func_08818264(Unk089CBBEC *arg0) {

@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_text.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -34,7 +35,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern char *D_089CBBE0;
 extern char *D_089CC01C;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern char *D_08A62C5C;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -51,7 +52,7 @@ extern s32 D_09CFBBC8;
 extern s32 D_09CFBBF0;
 extern Unk09D19760 *D_09D19760;
 
-extern void func_08890E08(char *, s8);
+extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832548(Unk089CBBEC *, s32);
 extern void func_09C1ADE0(s32);

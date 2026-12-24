@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_text.h"
 
 typedef int s32;
 
 extern s32 D_08931B3C;
-extern void func_08890C94(s32, s32, s32, s32);
+extern void func_08890C94(Unk08A631A8 *, s32, s32, s32);
 
-void func_08890CE0(s32 arg0) {
+void func_08890CE0(Unk08A631A8 *arg0) {
     char *var_s2;
     s32 var_s1;
     s32 var_s1_2;

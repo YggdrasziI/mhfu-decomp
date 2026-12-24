@@ -4,12 +4,13 @@
  * assembly.
  * Its jump table (0x08931DAC-0x08931DC4) is linked from this unit.
  */
+#include "unk_text.h"
 
 typedef int s32;
 typedef signed char s8;
 
-s32 func_08894988(s8 *arg0) {
-    switch (arg0[0x15D]) {
+s32 func_08894988(Unk08A631A8 *arg0) {
+    switch (((s8 *)arg0)[0x15D]) {
     case 0:
     default:
         return 9;

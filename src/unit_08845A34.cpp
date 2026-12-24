@@ -4,6 +4,7 @@
  *
  * C++: `(bool) (x & 1) == 0` keeps the `sltu` before the flag tests.
  */
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -18,7 +19,7 @@ typedef struct Pair { u16 key; s16 val; } Pair;
 
 extern "C" {
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[][24];
 extern u16 D_0893B644;
@@ -32,12 +33,12 @@ extern void func_08845C68(Unk089CBBEC *);
 extern void func_08845EA8(Unk089CBBEC *);
 extern void func_08832B98(Unk089CBBEC *, s32);
 extern u8 func_0882693C(Unk089CBBEC *, s32);
-extern void func_08890DE8(char *, s8, u8);
-extern void func_08890E38(char *, s8);
+extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890E38(Unk08A631A8 *, s8);
 extern Pair *func_08856884(Unk089CC438 *, s32);
-extern void func_08891474(char *, s32, s32, char *, ...);
+extern void func_08891474(Unk08A631A8 *, s32, s32, char *, ...);
 extern char *func_08851528(Unk089CC438 *, u16);
-extern s32 func_08890E48(char *, char *);
+extern s32 func_08890E48(Unk08A631A8 *, char *);
 
 void func_08845A34(Unk089CBBEC *arg0) {
     char *s1;

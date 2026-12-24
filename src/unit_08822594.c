@@ -1,3 +1,4 @@
+#include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -8,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AC988;
 extern char D_08938478;
 extern u16 D_0893ACC4[];
@@ -17,7 +18,7 @@ extern u8 D_08930A34[];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
-extern void func_088915B0(char *, s16, s16, s8, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_08822594(Unk089CBBEC *arg0, char *arg1, u16 x, u16 y, s32 mask) {
     s32 i;

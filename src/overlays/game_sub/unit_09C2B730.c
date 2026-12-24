@@ -1,6 +1,7 @@
 /* unit_09C2B730: 0x09C2B730-0x09C2B994, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2B730_game_sub.
  */
+#include "unk_text.h"
 #include "unk_game.h"
 
 /* func_09C2B730_game_sub: sets up a text box record from a flag byte, a
@@ -32,13 +33,13 @@ typedef struct {
     s16 f18;
 } Box;
 
-extern char *D_08A631A8;
+extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_089AD050;
 
 extern char *strchr(char *, s32);
 extern void strncpy(char *, char *, s32);
-extern s32 func_08890F70(char *, char *);
+extern s32 func_08890F70(Unk08A631A8 *, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 
 void func_09C2B730_game_sub(Box *b, u8 flags, char *text, u8 size) {
