@@ -9,6 +9,8 @@
 /* func_09A84588_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 
+extern "C" {
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -76,7 +78,7 @@ static inline char *get_obj(s16 i) {
     return (char *)t->unk1220[i];
 }
 
-void func_09A84588_game_task(Unk09A652A0 *s) {
+void func_09A84588_game_task(Unk089BB330 *s) {
     s16 i;
     s32 j;
     s32 k;
@@ -177,4 +179,6 @@ void func_09A84588_game_task(Unk09A652A0 *s) {
             }
         }
     }
+}
+
 }

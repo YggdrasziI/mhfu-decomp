@@ -19,10 +19,10 @@ extern "C" {
 extern Unk09D1A060 *D_09D1A060;
 extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, char *, char *, f32 *, char *, s32);
 
-void func_09A86090_game_task(Unk09A652A0 *o);
+void func_09A86090_game_task(Unk089BB330 *o);
 }
 
-void func_09A86090_game_task(Unk09A652A0 *o)
+void func_09A86090_game_task(Unk089BB330 *o)
 {
     u16 id;
     s32 found;

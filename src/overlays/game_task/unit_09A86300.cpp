@@ -23,7 +23,7 @@ extern u8 func_088D6AC8(Unk09A652A0 *, s32);
 extern void func_09A703A8_game_task(Unk09A652A0 *);
 extern void func_09A6FB78_game_task(Unk09A652A0 *);
 
-void func_09A86300_game_task(Unk09A652A0 *o) {
+void func_09A86300_game_task(Unk089BB330 *o) {
     Unk09A652A0 *p = o->unk1214;
     if (o->unk29A != p->unk29A) {
         return;

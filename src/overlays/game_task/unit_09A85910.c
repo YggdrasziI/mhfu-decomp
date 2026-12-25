@@ -16,7 +16,7 @@ typedef struct Sub {
     u8 f299;
 } Sub;
 
-s8 func_09A85910_game_task(Unk09A652A0 *self)
+s8 func_09A85910_game_task(Unk089BB330 *self)
 {
     s8 r;
     u8 v;

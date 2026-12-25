@@ -7,6 +7,8 @@
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
+
+extern "C" {
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -24,7 +26,7 @@ extern Unk08A62C7C *D_08A62C7C;
 
 extern void func_09A84CE0_game_task(char *, UnkObj_A *, char *, Vec *);
 extern u8 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
-extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
+extern void func_09A75930_game_task(Unk089BB330 *p, s32 a, s32 b, s32 c);
 extern u8 func_09A87428_game_task(char *, UnkObj_A *);
 extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
@@ -41,7 +43,7 @@ static inline char *find_entry(Unk09C121B0 *base, s16 id) {
     return 0;
 }
 
-s32 func_09A812C0_game_task(Unk09A652A0 *self) {
+s32 func_09A812C0_game_task(Unk089BB330 *self) {
     s16 *flag;
     char *e;
     s32 r;
@@ -52,7 +54,7 @@ s32 func_09A812C0_game_task(Unk09A652A0 *self) {
     flag = (s16 *)((char *)self + 0x15FE);
     switch (self->unk120C) {
     case 0:
-        func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x40C, 4, 0);
+        func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x40C, 4, 0);
         self->unk15FC = 20;
         self->unk468 = 1000;
         self->unk120C = 1;
@@ -69,7 +71,7 @@ s32 func_09A812C0_game_task(Unk09A652A0 *self) {
     case 2:
         if (--self->unk15FC <= 0) {
             self->unk15FC = 150;
-            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x3F8, 4, 0);
+            func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x3F8, 4, 0);
             (D_08A62C7C->unk681)++;
             self->unk120C = 3;
         }
@@ -82,7 +84,7 @@ s32 func_09A812C0_game_task(Unk09A652A0 *self) {
             self->unk15FC = 30;
             self->unk120C = 4;
         } else if (--self->unk15FC <= 0) {
-            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x3F4, 4, 0);
+            func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x3F4, 4, 0);
             *flag = 0;
             self->unk15FC = 30;
             self->unk120C = 5;
@@ -93,7 +95,7 @@ s32 func_09A812C0_game_task(Unk09A652A0 *self) {
         break;
     case 4:
         if (--self->unk15FC <= 0) {
-            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x3F4, 4, 0);
+            func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x3F4, 4, 0);
             *flag = 0;
             self->unk15FC = 30;
             self->unk120C = 5;
@@ -117,4 +119,6 @@ s32 func_09A812C0_game_task(Unk09A652A0 *self) {
         break;
     }
     return r != 0;
+}
+
 }

@@ -72,7 +72,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_08841AB4(Unk089CBBEC *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {
+void func_08841AB4(Unk089CBBEC *arg0, Unk089BB330 *arg1, u16 arg2, u16 arg3) {
     u8 *col;
     s32 i;
     s32 found;

@@ -10,7 +10,7 @@ typedef int s32;
 typedef float f32;
 extern void func_09C416E0(UnkObj_A *, s32);
 typedef struct { f32 x, y, z, w; } Vec4;
-void func_09A85718_game_task(Unk09A652A0 *p) {
+void func_09A85718_game_task(Unk089BB330 *p) {
     Vec4 v;
     if (p->unk13CA == 1) {
         v = *(Vec4 *)&p->unk200;

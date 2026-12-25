@@ -162,11 +162,11 @@ static inline void mtx_rot(Mtx *m, Unk09A652A0 *p) {
 
 extern "C" {
 
-extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
-extern void func_09A77750_game_task(Unk09A652A0 *, u8);
+extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
+extern void func_09A77750_game_task(Unk089BB330 *, u8);
 extern u8 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
 
-void func_09A7AD08_game_task(Unk09A652A0 *o) {
+void func_09A7AD08_game_task(Unk089BB330 *o) {
     f32 d0;
     f32 d1;
     Unk09A652A0 *p;

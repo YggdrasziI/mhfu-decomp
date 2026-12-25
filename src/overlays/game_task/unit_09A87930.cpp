@@ -13,7 +13,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned long long u64;
 
-
 struct Link {
     char pad0[0xC];
     u8 bC;
@@ -27,11 +26,11 @@ extern "C" {
 extern s32 func_09A6CA50_game_task(Unk09A652A0 *, u16, u16);
 extern u8 func_088DAE98(Unk09A652A0 *, s32);
 
-u8 func_09A87930_game_task(Unk09A652A0 *p);
+u8 func_09A87930_game_task(Unk089BB330 *p);
 
 }
 
-u8 func_09A87930_game_task(Unk09A652A0 *p) {
+u8 func_09A87930_game_task(Unk089BB330 *p) {
     if (p->unk3B8 < 0) {
         p->unk13C8 = 0;
     }

@@ -7,7 +7,7 @@
 typedef unsigned long long u64;
 typedef int s32;
 
-s32 func_09A757E8_game_task(Unk09A652A0 *p) {
+s32 func_09A757E8_game_task(Unk089BB330 *p) {
     u64 f = p->unk11E0;
     if (f & 0x400) {
         return 1;

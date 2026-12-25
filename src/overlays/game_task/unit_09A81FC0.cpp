@@ -95,11 +95,11 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
 static inline f32 a2r(s32 a) { return 9.58738e-5f * (f32)(s32)(u16)a; }
 static inline f32 ang_rad(s32 a) { return 9.58738e-5f * (f32)(a & 0xFFFF); }
 extern "C" {
-extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
-extern void func_09A77750_game_task(Unk09A652A0 *, u8);
+extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
+extern void func_09A77750_game_task(Unk089BB330 *, u8);
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 
-void func_09A81FC0_game_task(Unk09A652A0 *o) {
+void func_09A81FC0_game_task(Unk089BB330 *o) {
     Vec in;
     Vec out;
     IVec ang;
@@ -109,7 +109,7 @@ void func_09A81FC0_game_task(Unk09A652A0 *o) {
 
     switch (o->unk120C) {
     case 0:
-        func_09A75930_game_task((Unk09A652A0 *)o, 0x45C, 4, 0);
+        func_09A75930_game_task((Unk089BB330 *)o, 0x45C, 4, 0);
         ang.x = 0;
         ang.y = o->unk360 + 0x8000;
         ang.z = 0;
@@ -159,17 +159,17 @@ void func_09A81FC0_game_task(Unk09A652A0 *o) {
                 o->unk248 = 0;
                 o->unk250 = 0;
                 o->unk258 = 0;
-                func_09A75930_game_task((Unk09A652A0 *)o, 0x40A, 6, 0);
+                func_09A75930_game_task((Unk089BB330 *)o, 0x40A, 6, 0);
                 o->unk120C = 3;
             } else {
-                func_09A75930_game_task((Unk09A652A0 *)o, 0x45C, 0, 0x1C);
+                func_09A75930_game_task((Unk089BB330 *)o, 0x45C, 0, 0x1C);
             }
         }
         break;
     case 3:
     default:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09A77750_game_task((Unk09A652A0 *)o, 0x11);
+            func_09A77750_game_task((Unk089BB330 *)o, 0x11);
         }
         break;
     }

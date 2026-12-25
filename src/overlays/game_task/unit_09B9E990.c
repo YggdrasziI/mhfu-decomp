@@ -11,7 +11,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-void func_09B9E990_game_task(char *p, Unk09A652A0 *o) {
+void func_09B9E990_game_task(char *p, Unk089BB330 *o) {
     o->unk13CC += 1;
     *(u8 *)(p + 0x8B) = 2;
 }

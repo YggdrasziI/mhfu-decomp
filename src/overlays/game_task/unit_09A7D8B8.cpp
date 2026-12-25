@@ -45,12 +45,12 @@ struct V4 {
 
 extern "C" {
 extern Unk09D1A060 *D_09D1A060;
-extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
+extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
 extern u8 func_09A85200_game_task(Unk09A652A0 *, V4 *, s32, u8);
-extern void func_09A85718_game_task(Unk09A652A0 *);
+extern void func_09A85718_game_task(Unk089BB330 *);
 extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, V4 *, u8 *, f32 *, u8 *, s32 *);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
-extern void func_09A77750_game_task(Unk09A652A0 *, u8);
+extern void func_09A77750_game_task(Unk089BB330 *, u8);
 }
 
 static inline void mtx_identity(Mtx *dst) {
@@ -170,8 +170,7 @@ static inline void mtx_from_ang(Mtx *m, s32 ax, s32 ay, s32 az) {
     mtx_euler(m, fv.x, fv.y, fv.z);
 }
 
-
-extern "C" void func_09A7D8B8_game_task(Unk09A652A0 *o) {
+extern "C" void func_09A7D8B8_game_task(Unk089BB330 *o) {
     s32 res;
     f32 d2;
     f32 d3;

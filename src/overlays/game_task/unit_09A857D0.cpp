@@ -13,10 +13,10 @@ extern "C" {
 extern Unk09D1A060 *D_09D1A060;
 extern s32 func_09C3E598(Unk09D1A060 *arg0, UnkObj_A *obj, void *pos, void *out, f32 *outH, s32 *outW,
                          s32 *outN);
-void func_09A857D0_game_task(Unk09A652A0 *obj);
+void func_09A857D0_game_task(Unk089BB330 *obj);
 }
 
-void func_09A857D0_game_task(Unk09A652A0 *obj) {
+void func_09A857D0_game_task(Unk089BB330 *obj) {
     func_09C3E598(D_09D1A060, obj, (char *)&obj->unk200, ((char *)obj + 0x290), (f32 *)&obj->unk2CC,
                   (s32 *)((char *)obj + 0x2A0), 0);
     if (obj->unk13CB == 1) {

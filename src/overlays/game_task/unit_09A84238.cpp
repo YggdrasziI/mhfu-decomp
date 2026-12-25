@@ -42,7 +42,7 @@ typedef struct Self {
 
 #define SLOTS(s) (((Self *)(s))->slots)
 
-void func_09A84238_game_task(Unk09A652A0 *self) {
+void func_09A84238_game_task(Unk089BB330 *self) {
     s32 k;
     bool f3;
     s32 j5;

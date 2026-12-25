@@ -5,6 +5,8 @@
 
 #include "unk_objects.h"
 
+extern "C" {
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -15,7 +17,7 @@ extern u8 func_088D6A1C(Unk09A652A0 *, u8);
 extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, s32, float);
 extern void func_09BB11B0_game_task(Unk09A652A0 *, u8, u8);
 
-void func_09A867F8_game_task(Unk09A652A0 *p) {
+void func_09A867F8_game_task(Unk089BB330 *p) {
     Unk09A652A0 *t;
     u32 *f;
     u8 c;
@@ -49,4 +51,6 @@ void func_09A867F8_game_task(Unk09A652A0 *p) {
             *f &= ~0x4000;
         }
     }
+}
+
 }

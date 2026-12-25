@@ -23,11 +23,11 @@ extern void func_09C558C0(Unk09A652A0 *, s32, s32);
 extern void func_09A8AAB8_game_task(Unk09A652A0 *, s32, s32);
 extern void func_09A8AB70_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A8AC40_game_task(Unk09A652A0 *, s32, char *);
-extern void func_09A8ACE0_game_task(Unk09A652A0 *, s32);
-void func_09A88338_game_task(Unk09A652A0 *o);
+extern void func_09A8ACE0_game_task(Unk089BB330 *, s32);
+void func_09A88338_game_task(Unk089BB330 *o);
 }
 
-void func_09A88338_game_task(Unk09A652A0 *o) {
+void func_09A88338_game_task(Unk089BB330 *o) {
     if ((u8)func_08865BAC(o) == 1) {
         o->unk40C = func_0888080C(D_08A62D8C, o->unk29A, 0);
     }

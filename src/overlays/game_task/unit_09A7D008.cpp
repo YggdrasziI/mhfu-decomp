@@ -13,6 +13,8 @@
  * Speed setting (the 2*pi constant is built with lui/ori).
  */
 #pragma optimize_for_size off
+
+extern "C" {
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -43,14 +45,14 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern s32 func_08865DD4(Unk09A652A0 *, s16);
-extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
-extern void func_09A77750_game_task(Unk09A652A0 *p, u8 a);
+extern void func_09A75930_game_task(Unk089BB330 *p, s32 a, s32 b, s32 c);
+extern void func_09A77750_game_task(Unk089BB330 *p, u8 a);
 
-void func_09A7D008_game_task(Unk09A652A0 *o)
+void func_09A7D008_game_task(Unk089BB330 *o)
 {
     switch (o->unk120C) {
     case 0:
-        func_09A75930_game_task((Unk09A652A0 *)(char *)o, 0x451, 0, 0);
+        func_09A75930_game_task((Unk089BB330 *)(char *)o, 0x451, 0, 0);
         o->unk120C = 1;
         break;
     case 1:
@@ -69,7 +71,7 @@ void func_09A7D008_game_task(Unk09A652A0 *o)
         break;
     case 2:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
-        func_09A75930_game_task((Unk09A652A0 *)(char *)o, 0x452, 0, 0);
+        func_09A75930_game_task((Unk089BB330 *)(char *)o, 0x452, 0, 0);
         o->unk120C = 3;
         break;
     case 3:
@@ -88,19 +90,21 @@ void func_09A7D008_game_task(Unk09A652A0 *o)
             o->unk254 = -5.0f;
             o->unk258 = 0.0f;
             o->unk280 = 0;
-            func_09A75930_game_task((Unk09A652A0 *)(char *)o, 0x44D, 4, 0);
+            func_09A75930_game_task((Unk089BB330 *)(char *)o, 0x44D, 4, 0);
             o->unk120C = 4;
         }
         break;
     case 4:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
-        func_09A75930_game_task((Unk09A652A0 *)(char *)o, 0x44F, 4, 0);
+        func_09A75930_game_task((Unk089BB330 *)(char *)o, 0x44F, 4, 0);
         o->unk120C = 5;
         break;
     case 5:
     default:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
-        func_09A77750_game_task((Unk09A652A0 *)(char *)o, 0x11);
+        func_09A77750_game_task((Unk089BB330 *)(char *)o, 0x11);
         break;
     }
+}
+
 }

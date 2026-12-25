@@ -171,19 +171,19 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060;
 
-extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
-extern void func_09A77750_game_task(Unk09A652A0 *, u8);
+extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
+extern void func_09A77750_game_task(Unk089BB330 *, u8);
 extern void func_09A87030_game_task(Unk09A652A0 *);
-extern void func_09A85BD8_game_task(Unk09A652A0 *);
-extern void func_09A85718_game_task(Unk09A652A0 *);
+extern void func_09A85BD8_game_task(Unk089BB330 *);
+extern void func_09A85718_game_task(Unk089BB330 *);
 extern u8 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
-extern u8 func_09A872D8_game_task(Unk09A652A0 *);
+extern u8 func_09A872D8_game_task(Unk089BB330 *);
 extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, char *, char *, f32 *, char *, s32 *);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_09C60E48(Unk09A652A0 *, s32, u8, Vec *, f32);
 extern void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, s32, f32);
 
-void func_09A7A228_game_task(Unk09A652A0 *o) {
+void func_09A7A228_game_task(Unk089BB330 *o) {
     f32 zero = 0.0f;
 
     switch (o->unk120C) {

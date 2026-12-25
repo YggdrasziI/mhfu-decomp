@@ -5,6 +5,8 @@
 #include "unk_objects.h"
 #include "unk_main.h"
 
+extern "C" {
+
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
@@ -15,7 +17,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern char *func_09A83460_game_task(Unk09A652A0 *, s32, s32, s32);
 extern char *func_09A83870_game_task(Unk09A652A0 *, s32, s32, s32);
 
-char *func_09A83318_game_task(Unk09A652A0 *self, s32 a, s32 b, s32 c) {
+char *func_09A83318_game_task(Unk089BB330 *self, s32 a, s32 b, s32 c) {
     char *result;
     char *e;
 
@@ -42,4 +44,6 @@ char *func_09A83318_game_task(Unk09A652A0 *self, s32 a, s32 b, s32 c) {
         }
     }
     return result;
+}
+
 }

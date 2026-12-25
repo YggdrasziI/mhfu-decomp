@@ -17,11 +17,11 @@ typedef unsigned long long u64;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-extern "C" void func_09A75930_game_task(Unk09A652A0 *p, s32 id, s32 a2, s32 a3);
+extern "C" void func_09A75930_game_task(Unk089BB330 *p, s32 id, s32 a2, s32 a3);
 extern "C" char *func_09B66720_game_task(Unk09C18FD0 *, Unk09A652A0 *, s32);
 extern "C" void func_08873980(Unk08A62C7C *arg0, UnkObj_A *arg1);
 
-extern "C" bool func_09A80510_game_task(Unk09A652A0 *p) {
+extern "C" bool func_09A80510_game_task(Unk089BB330 *p) {
     s32 r = 0;
     char *a;
 

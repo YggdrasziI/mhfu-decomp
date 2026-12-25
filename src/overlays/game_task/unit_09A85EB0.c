@@ -10,7 +10,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-void func_09A85EB0_game_task(Unk09A652A0 *p) {
+void func_09A85EB0_game_task(Unk089BB330 *p) {
     s16 i;
 
     if (p->unk13B6[1] > 0) p->unk13B6[1]--;

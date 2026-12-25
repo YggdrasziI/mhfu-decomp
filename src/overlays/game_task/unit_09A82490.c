@@ -11,14 +11,14 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
-extern void func_09A77750_game_task(Unk09A652A0 *, u8);
+extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
+extern void func_09A77750_game_task(Unk089BB330 *, u8);
 
-void func_09A82490_game_task(Unk09A652A0 *arg0, s32 arg1)
+void func_09A82490_game_task(Unk089BB330 *arg0, s32 arg1)
 {
     switch (arg0->unk120C) {
     case 0:
-        func_09A75930_game_task((Unk09A652A0 *)(char *)arg0, 0x45F, 0, 0);
+        func_09A75930_game_task((Unk089BB330 *)(char *)arg0, 0x45F, 0, 0);
         arg0->unk280 = 3;
         arg0->unk120C = 1;
         arg0->unk15FC = 0;
@@ -28,16 +28,16 @@ void func_09A82490_game_task(Unk09A652A0 *arg0, s32 arg1)
             break;
         }
         if (++arg0->unk15FC >= arg1) {
-            func_09A75930_game_task((Unk09A652A0 *)(char *)arg0, 0x460, 2, 0);
+            func_09A75930_game_task((Unk089BB330 *)(char *)arg0, 0x460, 2, 0);
             arg0->unk120C = 2;
         } else {
-            func_09A75930_game_task((Unk09A652A0 *)(char *)arg0, 0x45F, 0, 0x30);
+            func_09A75930_game_task((Unk089BB330 *)(char *)arg0, 0x45F, 0, 0x30);
         }
         break;
     case 2:
     default:
         if ((s32)((arg0->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09A77750_game_task((Unk09A652A0 *)(char *)arg0, 0x11);
+            func_09A77750_game_task((Unk089BB330 *)(char *)arg0, 0x11);
         }
         break;
     }

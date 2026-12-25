@@ -19,12 +19,6 @@ struct Unk089BAEFC : public UnkObj_A {
     /* 0x460 */ char pad460[0x30];
 };
 
-/* table D_089BB330 */
-struct Unk089BB330 : public Unk09A652A0 {
-    Unk089BB330(); /* func_09A72C50_game_task */
-    /* func_09A72C88_game_task */ virtual ~Unk089BB330();
-};
-
 /* table D_089BAFB8 */
 struct Unk089BAFB8 : public Unk088CE05C {
     /* func_09A60998_lobby_task */ virtual ~Unk089BAFB8();

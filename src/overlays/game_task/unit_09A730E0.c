@@ -8,7 +8,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 
-s16 func_09A730E0_game_task(Unk09A652A0 *p)
+s16 func_09A730E0_game_task(Unk089BB330 *p)
 {
     s16 v;
 

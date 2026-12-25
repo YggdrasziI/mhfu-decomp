@@ -14,10 +14,10 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_09A87428_game_task(char *a0, UnkObj_A *a1);
-u8 func_09A87328_game_task(Unk09A652A0 *a0, Unk09AC46B0 *a1);
+u8 func_09A87328_game_task(Unk089BB330 *a0, Unk09AC46B0 *a1);
 }
 
-u8 func_09A87328_game_task(Unk09A652A0 *a0, Unk09AC46B0 *a1) {
+u8 func_09A87328_game_task(Unk089BB330 *a0, Unk09AC46B0 *a1) {
     u8 r = 0;
     u8 k;
 

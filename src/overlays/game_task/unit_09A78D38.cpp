@@ -166,16 +166,16 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk09D1A060 *D_09D1A060;
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
-extern void func_09A77750_game_task(Unk09A652A0 *, u8);
-extern s8 func_09A850C0_game_task(Unk09A652A0 *, Q *);
+extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
+extern void func_09A77750_game_task(Unk089BB330 *, u8);
+extern s8 func_09A850C0_game_task(Unk089BB330 *, Q *);
 extern u8 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
 extern void func_088695F4(Unk08A62C7C *, f32 *, Q *);
 extern void func_088738D4(Unk08A62C7C *, Q *);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, char *, char *, f32 *, char *, s32);
 
-void func_09A78D38_game_task(Unk09A652A0 *p) {
+void func_09A78D38_game_task(Unk089BB330 *p) {
     f32 w[3];
     Vec v;
     Vec in;

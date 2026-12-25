@@ -14,7 +14,7 @@ typedef unsigned short u16;
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09A85848_game_task(Unk09A652A0 *p) {
+void func_09A85848_game_task(Unk089BB330 *p) {
     s32 t;
 
     if (((u8 *)p)[0x299] == 0x21) {

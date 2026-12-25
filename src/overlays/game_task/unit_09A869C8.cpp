@@ -20,7 +20,7 @@ typedef unsigned long long u64;
 extern "C" u8 func_088D6A1C(UnkObj_A *, u8);
 extern "C" u8 func_088DAE98(UnkObj_A *, s32);
 
-extern "C" void func_09A869C8_game_task(Unk09A652A0 *p) {
+extern "C" void func_09A869C8_game_task(Unk089BB330 *p) {
     s32 n;
 
     if (p->unk3D6 <= 0) {

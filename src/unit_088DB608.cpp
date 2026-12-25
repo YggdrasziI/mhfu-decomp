@@ -22,6 +22,9 @@
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_game.h"
+#include "unk_classes.h"
+
+#pragma exceptions off
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -66,10 +69,6 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern int memset(void *, s32, s32);
 extern Obj *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, Obj *);
-extern Obj *func_08864544(s32, Obj *);
-extern Obj *func_09AA9218(Obj *);
-extern Obj *func_088DCF3C(Obj *);
-extern Obj *func_09A652A0(Obj *);
 extern s32 func_088DB5D8(Unk09A4F0C4 *);
 extern s32 func_08867EC8(Unk08A62C5C *, Obj *, u8);
 extern s32 func_08868234(Unk08A62C5C *, Obj *, u8);
@@ -80,18 +79,15 @@ extern void func_088D3A84(Obj *);
 extern void func_088DB488(Unk09A4F0C4 *, Obj *, s32);
 extern void func_088DB49C(Unk09A4F0C4 *, s32);
 
-#define CREATE(var, size, ctor) \
+#define CREATE(var, size, T) \
     { \
         Unk08A62C5C *g = D_08A62C5C; \
         Obj *tmp = func_08859B44(&g->unk80000, size, 0x10); \
-        Obj *v; \
-        Obj *r; \
+        T *v; \
+        T *r; \
         if (tmp != 0) { \
             memset(tmp, 0, size); \
-            v = func_08864544(size, tmp); \
-            if (v != 0) { \
-                v = ctor(v); \
-            } \
+            v = new (tmp) T; \
             if (v == 0) { \
                 func_08859C40(&g->unk80000, tmp); \
             } \
@@ -99,7 +95,7 @@ extern void func_088DB49C(Unk09A4F0C4 *, s32);
         } else { \
             r = 0; \
         } \
-        var = r; \
+        var = (Obj *)r; \
     }
 
 static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
@@ -125,11 +121,11 @@ Obj *func_088DB608(Unk09A4F0C4 *arg0, s32 arg1) {
     }
     flags = D_089CC438->unk6AF14;
     if ((bool) (flags & 1) != 0) {
-        CREATE(obj, 0x1120, func_09AA9218);
+        CREATE(obj, 0x1120, Unk089BAF3C);
     } else if ((bool) (flags & 8) == 1 || (bool) (flags & 0x20) == 1 || (bool) (flags & 0x40) == 1) {
-        CREATE(obj, 0x10F0, func_088DCF3C);
+        CREATE(obj, 0x10F0, Unk089BAE28);
     } else {
-        CREATE(obj, 0x11C0, func_09A652A0);
+        CREATE(obj, 0x11C0, Unk09A652A0);
     }
     if (obj != 0) {
         g = D_08A62C5C;

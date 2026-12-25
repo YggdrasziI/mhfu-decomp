@@ -17,7 +17,7 @@ extern "C" void func_09CB23F0(Unk09A652A0 *, s32, s32);
  * 33 of the flags is set, sets it again, raises the halfword at +0x388 to at
  * least 10 (setting +0x452/+0x454 to 30 when it was 0) and calls
  * func_09CB23F0 with (1, 1). */
-extern "C" void func_09A86228_game_task(Unk09A652A0 *o)
+extern "C" void func_09A86228_game_task(Unk089BB330 *o)
 {
     o->unk114B = 0;
     switch (o->unk298) {

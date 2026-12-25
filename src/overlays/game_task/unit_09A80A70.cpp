@@ -14,6 +14,8 @@
  * Speed setting. Locals are declared in reverse order of their stack slots.
  */
 #pragma optimize_for_size off
+
+extern "C" {
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -40,7 +42,7 @@ extern Unk08A631A0 *D_08A631A0;
 
 extern void func_09A84CE0_game_task(char *, UnkObj_A *, char *, Vec *);
 extern u8 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
-extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
+extern void func_09A75930_game_task(Unk089BB330 *p, s32 a, s32 b, s32 c);
 extern u8 func_09A87428_game_task(char *, UnkObj_A *);
 extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
@@ -150,7 +152,7 @@ static inline char *find_entry(Unk09C121B0 *base, s16 id) {
     return 0;
 }
 
-s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
+s32 func_09A80A70_game_task(Unk089BB330 *self, u8 flag) {
     s16 *p;
     char *e;
     s32 r;
@@ -180,7 +182,7 @@ s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
     p = (s16 *)((char *)self + 0x15FE);
     switch (self->unk120C) {
     case 0:
-        func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x40C, 4, 0);
+        func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x40C, 4, 0);
         self->unk15FC = 20;
         self->unk468 = 1000;
         self->unk120C = 1;
@@ -196,13 +198,13 @@ s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
     case 2:
         if (--self->unk15FC <= 0) {
             if (flag == 0) {
-                func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x432, 4, 0);
+                func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x432, 4, 0);
                 self->unk120C = 6;
             } else {
                 self->unk15FC = 500;
                 self->unk15F5 = 0;
                 self->unk468 = 0;
-                func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x3F8, 4, 0);
+                func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x3F8, 4, 0);
                 self->unk120C = 3;
             }
         }
@@ -213,7 +215,7 @@ s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
             func_09A87428_game_task((char *)self, (UnkObj_A *)e) == 1 ||
             func_09A83C78_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1 ||
             func_09A83E58_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1) {
-            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x432, 4, 0);
+            func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x432, 4, 0);
             self->unk120C = 6;
             break;
         }
@@ -268,7 +270,7 @@ s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
                     break;
                 }
             }
-            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x432, 4, 0);
+            func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x432, 4, 0);
             self->unk120C = 6;
         }
         break;
@@ -278,7 +280,7 @@ s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
             func_09A87428_game_task((char *)self, (UnkObj_A *)e) == 1 ||
             func_09A83C78_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1 ||
             func_09A83E58_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1) {
-            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x432, 4, 0);
+            func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x432, 4, 0);
             self->unk120C = 6;
             break;
         }
@@ -303,7 +305,7 @@ s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
         if (func_09A85200_game_task((Unk09A652A0 *)(char *)self, (Vec *)(((char *)self->unk1214) + 0x200),
                                     (s32)(1536.0f * self->unk11D0), 1) == 1 ||
             --self->unk15FC <= 0) {
-            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x432, 4, 0);
+            func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x432, 4, 0);
             self->unk120C = 6;
         }
         break;
@@ -322,4 +324,6 @@ s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
         break;
     }
     return r != 0;
+}
+
 }

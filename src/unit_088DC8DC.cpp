@@ -54,7 +54,7 @@ extern s32 func_08880A70(Unk08A62D8C *, s32, u16 *, u16 *, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
 extern void func_088DB49C(Unk09A4F0C4 *, Unk09A652A0 *);
 extern void func_088DC76C(Unk09A4F0C4 *, Unk09A652A0 *);
-extern s32 func_09A730E0(Unk09A652A0 *);
+extern s32 func_09A730E0(Unk089BB330 *);
 
 static inline void unlink(Unk08A62C5C *g, Unk09A652A0 *obj) {
     Unk09A652A0 *next = NEXT(obj);
@@ -101,7 +101,7 @@ void func_088DC8DC(Unk09A4F0C4 *arg0) {
 s32 func_088DCA10(Unk09A4F0C4 *arg0, s32 arg1) {
     u16 a[2];
     u16 b[2];
-    s32 id = (s16) func_09A730E0((Unk09A652A0 *)arg0->unkC[1]);
+    s32 id = (s16) func_09A730E0((Unk089BB330 *)arg0->unkC[1]);
 
     switch (arg0->unk24[arg1]) {
     case 0:

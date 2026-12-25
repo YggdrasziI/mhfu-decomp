@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-int func_09A878E8_game_task(Unk09A652A0 *p)
+int func_09A878E8_game_task(Unk089BB330 *p)
 {
     if (((u8 *)p)[0x280] != 0 || (u32)(((u8 *)p)[0x298] - 2) < 3) {
         return -1;

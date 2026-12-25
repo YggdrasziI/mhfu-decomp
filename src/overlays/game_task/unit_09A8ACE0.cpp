@@ -19,10 +19,10 @@ extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-void func_09A8ACE0_game_task(Unk09A652A0 *p, s32 a);
+void func_09A8ACE0_game_task(Unk089BB330 *p, s32 a);
 }
 
-void func_09A8ACE0_game_task(Unk09A652A0 *p, s32 a) {
+void func_09A8ACE0_game_task(Unk089BB330 *p, s32 a) {
     s32 id;
     s8 c;
     s32 b;

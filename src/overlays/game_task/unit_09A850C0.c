@@ -66,7 +66,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return r;
 }
 
-s8 func_09A850C0_game_task(Unk09A652A0 *o, Q *q) {
+s8 func_09A850C0_game_task(Unk089BB330 *o, Q *q) {
     f32 d;
     Vec v;
 

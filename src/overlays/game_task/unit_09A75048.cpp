@@ -15,6 +15,8 @@
 
 #pragma optimize_for_size off
 
+extern "C" {
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -29,11 +31,11 @@ extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_0885821C(float *, Unk089CC438 *, int);
 extern char *func_08857C38(Unk089CC438 *);
-extern s16 func_09A730E0_game_task(Unk09A652A0 *);
-extern s32 func_09A757E8_game_task(Unk09A652A0 *);
+extern s16 func_09A730E0_game_task(Unk089BB330 *);
+extern s32 func_09A757E8_game_task(Unk089BB330 *);
 extern void func_09A758C8_game_task(Unk09A652A0 *, s16, s16, u8);
 
-void func_09A75048_game_task(Unk09A652A0 *a0) {
+void func_09A75048_game_task(Unk089BB330 *a0) {
     s32 j;
     s32 n;
     u8 *p;
@@ -133,4 +135,6 @@ void func_09A75048_game_task(Unk09A652A0 *a0) {
         *(u8 *)(((char *)a0->unk50.unk8) + p[8] * 16 + 3) = 0xFF;
         break;
     }
+}
+
 }

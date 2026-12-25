@@ -17,11 +17,11 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk08A62C7C *D_08A62C7C;
-extern "C" void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
-extern "C" void func_09A77750_game_task(Unk09A652A0 *, u8);
+extern "C" void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
+extern "C" void func_09A77750_game_task(Unk089BB330 *, u8);
 extern "C" void func_09C60CA0(Unk09A652A0 *, s32, s32, s32, s32, f32);
 
-extern "C" void func_09A79B00_game_task(Unk09A652A0 *p, u8 mode)
+extern "C" void func_09A79B00_game_task(Unk089BB330 *p, u8 mode)
 {
     switch (p->unk120C) {
     case 0:

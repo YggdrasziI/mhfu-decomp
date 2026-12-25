@@ -5,6 +5,8 @@
 
 #include "unk_objects.h"
 
+extern "C" {
+
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
@@ -13,10 +15,10 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-void func_09A7E718_game_task(Unk09A652A0 *p);
-void func_09A7E840_game_task(Unk09A652A0 *p, Unk09A652A0 *t);
-void func_09A7E8F0_game_task(Unk09A652A0 *p, Unk09A652A0 *t);
-void func_09A7E9A0_game_task(Unk09A652A0 *p, Vec *pos, u8 x);
+void func_09A7E718_game_task(Unk089BB330 *p);
+void func_09A7E840_game_task(Unk089BB330 *p, Unk09A652A0 *t);
+void func_09A7E8F0_game_task(Unk089BB330 *p, Unk09A652A0 *t);
+void func_09A7E9A0_game_task(Unk089BB330 *p, Vec *pos, u8 x);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -40,7 +42,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09A7C6C8_game_task(Unk09A652A0 *p) {
+void func_09A7C6C8_game_task(Unk089BB330 *p) {
     Vec a;
     Vec b;
     Vec *tpos = (Vec *)&p->unk1214->unk200;
@@ -122,4 +124,6 @@ void func_09A7C6C8_game_task(Unk09A652A0 *p) {
         }
         break;
     }
+}
+
 }

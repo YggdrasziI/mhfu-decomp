@@ -19,7 +19,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" s32 D_0893ABAC[];
 
 extern "C" Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern "C" void func_08841AB4(Unk089CBBEC *, Unk09A652A0 *, u16, u16);
+extern "C" void func_08841AB4(Unk089CBBEC *, Unk089BB330 *, u16, u16);
 extern "C" void func_08832B98(Unk089CBBEC *, s32);
 extern "C" void func_08845270(Unk089CBBEC *, s32, s16, s16, s32);
 
@@ -50,7 +50,7 @@ extern "C" void func_08841908(Unk089CBBEC *p) {
     lp = list;
     y = 0x38;
     for (i = n; i > 0; i--) {
-        func_08841AB4(p, (Unk09A652A0 *)(*lp), 8, y);
+        func_08841AB4(p, (Unk089BB330 *)(*lp), 8, y);
         lp++;
         y += 0x14;
     }

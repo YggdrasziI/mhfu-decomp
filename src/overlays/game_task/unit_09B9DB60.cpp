@@ -33,7 +33,7 @@ extern F2 D_09C0B6E8_game_task;
 extern f32 D_09C0B6F0_game_task;
 extern s32 __ptmf_test(f32 *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern s32 func_09A878E8_game_task(Unk09A652A0 *);
+extern s32 func_09A878E8_game_task(Unk089BB330 *);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, u8);
 extern void func_09B9DA48_game_task(char *, UnkObj_A *);
 extern void func_09C58C50(s32, s32, u8, Vec *, f32);
@@ -83,7 +83,7 @@ void func_09B9DB60_game_task(char *o) {
                 *(f32 *)(o + 0xA0) = 1.0f;
             }
         }
-        if (func_09A878E8_game_task((Unk09A652A0 *)owner) != 1) {
+        if (func_09A878E8_game_task((Unk089BB330 *)owner) != 1) {
             set_pmf1(o);
             return;
         }
@@ -97,7 +97,7 @@ void func_09B9DB60_game_task(char *o) {
             }
         }
     case 2:
-        if (++*(s16 *)(o + 0xC2) > 0x153 || func_09A878E8_game_task((Unk09A652A0 *)owner) != 1) {
+        if (++*(s16 *)(o + 0xC2) > 0x153 || func_09A878E8_game_task((Unk089BB330 *)owner) != 1) {
             if (*(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
                 func_09C752D0((Vec *)(o + 0x40), 0, 1.0f);
                 if (*(u8 *)(o + 0xD) == 1) {

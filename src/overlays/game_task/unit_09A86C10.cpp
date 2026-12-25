@@ -22,7 +22,7 @@ extern s32 func_08856E34(Unk089CC438 *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088DAE98(UnkObj_A *, s32);
 
-void func_09A86C10_game_task(Unk09A652A0 *arg0) {
+void func_09A86C10_game_task(Unk089BB330 *arg0) {
     s32 v;
     float f;
 

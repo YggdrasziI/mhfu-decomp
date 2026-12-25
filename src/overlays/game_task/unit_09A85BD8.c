@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-void func_09A85BD8_game_task(Unk09A652A0 *p)
+void func_09A85BD8_game_task(Unk089BB330 *p)
 {
     u16 flags = 0;
     u8 kind;

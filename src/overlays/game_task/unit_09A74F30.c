@@ -8,7 +8,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-void func_09A74F30_game_task(Unk09A652A0 *p)
+void func_09A74F30_game_task(Unk089BB330 *p)
 {
     if (p->unk298 == 3) {
         p->unk1602 = 3;

@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-u8 func_09A872D8_game_task(Unk09A652A0 *a0)
+u8 func_09A872D8_game_task(Unk089BB330 *a0)
 {
     u8 *p = ((u8 *)a0->unk1214);
     u8 ret = 0;

@@ -9,9 +9,9 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern "C" void func_09A87F28_game_task(Unk09A652A0 *o)
+extern "C" void func_09A87F28_game_task(Unk089BB330 *o)
 {
-    Unk09A652A0 *p = o;
+    Unk089BB330 *p = o;
     s32 lv = p->unk11D8;
     u16 t;
 

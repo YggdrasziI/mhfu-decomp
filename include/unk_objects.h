@@ -147,29 +147,28 @@ typedef struct Unk088CE05C {
 #endif
 
 /* elements of Unk09A652A0: the counts are those of the units, and each table ends where the next one starts */
-typedef struct Unk09A652A0_1224 {
+typedef struct Unk089BB330_1224 {
     /* 0x0 */ char *unk0;
     /* 0x4 */ unsigned char unk4;
     /* 0x5 */ unsigned char unk5;
     char pad6[0x2];
-} Unk09A652A0_1224;
+} Unk089BB330_1224;
 
-typedef struct Unk09A652A0_12C4 {
+typedef struct Unk089BB330_12C4 {
     /* 0x0 */ char *unk0;
     /* 0x4 */ unsigned char unk4;
     char pad5[0x3];
-} Unk09A652A0_12C4;
+} Unk089BB330_12C4;
 
 /* a position */
-typedef struct Unk09A652A0_13F0 {
+typedef struct Unk089BB330_13F0 {
     /* 0x0 */ float unk0;
     /* 0x4 */ float unk4;
     /* 0x8 */ float unk8;
     /* 0xC */ float unkC;
-} Unk09A652A0_13F0;
+} Unk089BB330_13F0;
 
-/* The character of game_task, 0x1610 bytes: allocated by func_088DC774, constructor
- * func_09A72C50, on top of func_09A652A0 and func_088CE05C. The other objects that start with
+/* A character of game_task, 0x11C0 bytes: allocated by func_088DB608, constructor func_09A652A0, on top of func_088CE05C. The other objects that start with
  * Unk088CE05C (lobby_task, 0x1110 bytes and more) have other fields from 0x10F0. */
 #ifdef __cplusplus
 struct Unk09A652A0 : public Unk088CE05C {
@@ -185,6 +184,26 @@ typedef struct Unk09A652A0 {
 #include "unk_obj_b.inc"
 #include "unk_obj_d.inc"
 } Unk09A652A0;
+#endif
+
+/* Another character of game_task, 0x1610 bytes: allocated by func_088DC774, constructor func_09A72C50 (hypothesis: the character that
+ * the player controls). 82 functions read its fields or hand it to one that does, nearly all between func_09A72C50 and
+ * func_09A8E580; no function with a Unk09A652A0 calls them. */
+#ifdef __cplusplus
+struct Unk089BB330 : public Unk09A652A0 {
+    Unk089BB330(); /* func_09A72C50_game_task */
+    /* func_09A72C88_game_task */ virtual ~Unk089BB330();
+#include "unk_obj_e.inc"
+};
+#else
+typedef struct Unk089BB330 {
+#include "unk_obj_v.inc"
+#include "unk_obj_base0.inc"
+#include "unk_obj_base.inc"
+#include "unk_obj_b.inc"
+#include "unk_obj_d.inc"
+#include "unk_obj_e.inc"
+} Unk089BB330;
 #endif
 
 #endif
