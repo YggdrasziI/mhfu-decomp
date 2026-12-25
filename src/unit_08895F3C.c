@@ -14,7 +14,7 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 func_088567B4(Unk089CC438 *);
+extern u8 func_088567B4(Unk089CC438 *);
 extern void func_088567C8(Unk089CC438 *);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern unsigned short func_088900C4(Unk08A631A0 *, s32);

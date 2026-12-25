@@ -12,7 +12,7 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 
 void func_09A79938_lobby_task(Unk09B22D70 *arg0) {
     arg0->unk0 = 0;

@@ -4,6 +4,7 @@
  */
 
 typedef unsigned char u8;
+typedef int s32;
 typedef unsigned short u16;
 
 typedef struct {
@@ -12,7 +13,7 @@ typedef struct {
     char rest[140 - 0x43];
 } Entry; /* 140 bytes */
 
-u8 func_088520A8(Entry *t, int i) {
+s32 func_088520A8(Entry *t, int i) {
     Entry *e = &t[i];
 
     return e->unk42;

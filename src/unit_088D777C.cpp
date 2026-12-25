@@ -36,7 +36,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern u8 D_0899D19B[];
 
-extern s16 func_088568AC(Unk089CC438 *, s32);
+extern s32 func_088568AC(Unk089CC438 *, s32);
 extern s16 func_0886C768(Unk08A62C7C *, s32, s32);
 extern s32 func_0886E578(Unk08A62C7C *, s32, u16);
 extern s16 func_0886E6F4(Unk08A62C7C *, s32);

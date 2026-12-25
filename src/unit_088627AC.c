@@ -5,7 +5,8 @@
 #include "unk_model.h"
 
 typedef unsigned short u16;
+typedef int s32;
 
-u16 func_088627AC(UnkObj_A_50_0 *arg0) {
+s32 func_088627AC(UnkObj_A_50_0 *arg0) {
     return arg0->unk1E;
 }

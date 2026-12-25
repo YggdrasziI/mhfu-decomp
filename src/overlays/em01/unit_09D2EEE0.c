@@ -17,10 +17,10 @@ typedef struct {
 
 extern Pair *D_09D35558_em01[];
 
-u8 func_09D2EEE0_em01(Unk09AC46B0 *self) {
+s32 func_09D2EEE0_em01(Unk09AC46B0 *self) {
     char *s = self->unk790;
     Pair *tbl = D_09D35558_em01[*(u8 *)((char *)self + 0x7F7)];
-    u8 r = 0;
+    s32 r = 0;
     f32 v;
     s32 i;
 

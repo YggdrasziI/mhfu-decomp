@@ -56,7 +56,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760_game_sub;
 
-extern s32 func_088DE060(Unk09A4F0D0 *, s32);
+extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08862354(Mtx *, char *);
 extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);

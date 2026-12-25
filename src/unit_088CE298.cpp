@@ -67,8 +67,8 @@ extern Unk09A4F060 *D_09A4F060;
 extern char D_09CE10A0[];
 
 extern s32 func_0885187C(Unk089CC438 *, s32, u32);
-extern s32 func_08851F20(Unk089CC438 *, s32);
-extern u8 func_0885CCD0(Unk08A62C54 *, u16);
+extern u16 func_08851F20(Unk089CC438 *, s32);
+extern s32 func_0885CCD0(Unk08A62C54 *, u16);
 extern u8 func_0885CDB8(Unk08A62C54 *, char *);
 extern u8 func_0885CE00(Unk08A62C54 *, u8);
 extern u8 func_0885CE1C(Unk08A62C54 *, u8);

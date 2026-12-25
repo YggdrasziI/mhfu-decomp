@@ -30,7 +30,7 @@ extern u16 D_09B05D06;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_0889D848(Unk09A0B544 *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern s32 memcmp(void *, void *, s32);
@@ -56,7 +56,7 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
         return;
     }
-    if (func_0884FB38(D_089CC438, 0x25) == 0) {
+    if (!func_0884FB38(D_089CC438, 0x25)) {
         func_088307BC(D_089CBBEC, func_09A7B790(D_09B22D70, D_09B05D0C));
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
         g->unk62C = 0x5A;

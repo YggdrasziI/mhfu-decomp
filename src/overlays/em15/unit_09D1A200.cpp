@@ -24,7 +24,7 @@ extern u16 D_09CE50C4;
 extern u16 D_09CE52DC;
 
 extern void func_09D1D798_em15(Unk09AC46B0 *p);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_09AC8AF0(Unk09AC46B0 *, Vec *, Vec *);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {

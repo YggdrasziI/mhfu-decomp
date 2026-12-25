@@ -10,12 +10,12 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern u16 func_0884FFB8(Unk089CC438 *, u16);
-extern u16 func_0885028C(Unk089CC438 *, s32, u8 *);
+extern s32 func_0885028C(Unk089CC438 *, s32, u8 *);
 extern float D_0899C760[];
 
 float func_08850078(Unk089CC438 *arg0, s32 arg1, s32 arg2) {
     u8 buf;
-    u32 v;
+    u16 v;
     float *p;
 
     if (arg2 == 0) {

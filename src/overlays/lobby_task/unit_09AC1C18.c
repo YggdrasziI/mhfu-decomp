@@ -202,7 +202,7 @@ extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);

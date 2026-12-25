@@ -12,10 +12,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern u16 func_08850520(Unk089CC438 *, u8);
+extern "C" u16 func_08850520(Unk089CC438 *, u8);
 extern u8 D_09CCF100_game_sub[];
 
-s32 func_09C1AAC0_game_sub(Unk09CFB798 *arg0)
+extern "C" bool func_09C1AAC0_game_sub(Unk09CFB798 *arg0)
 {
     s32 sum;
     s32 i;

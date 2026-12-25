@@ -15,7 +15,7 @@ extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 extern void (*D_09A9DA60_download_task[])(void);
 extern s64 sceKernelGetSystemTimeWide(void);
-extern s32 func_09A97748_download_task(s32, void *);
+extern void func_09A97748_download_task(s32, void *);
 
 void func_09A6BAA0_download_task(void) {
     s32 stat;

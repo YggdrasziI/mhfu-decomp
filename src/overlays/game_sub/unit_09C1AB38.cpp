@@ -14,11 +14,11 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 func_08850044(Unk089CC438 *, u8, s32);
+extern "C" u8 func_08850044(Unk089CC438 *, u8, s32);
 extern u8 D_09CCF110_game_sub[];
 extern u8 D_09CCF118_game_sub[];
 
-s32 func_09C1AB38_game_sub(Unk09CFB798 *arg0)
+extern "C" bool func_09C1AB38_game_sub(Unk09CFB798 *arg0)
 {
     s32 i;
     u8 *p;

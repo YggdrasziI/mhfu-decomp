@@ -27,14 +27,14 @@ typedef struct {
     u16 ids[1];
 } Rec;
 
-extern s8 func_0885EB34(Unk08A62C54 *arg0, Rec *arg1);
+extern u8 func_0885EB34(Unk08A62C54 *arg0, Rec *arg1);
 extern u8 *func_0885E834(Unk08A62C54 *, u16);
 
 s32 func_0885E748(Unk08A62C54 *arg0, Rec *arg1) {
     s32 n;
     s32 i;
     s32 sum;
-    s32 v;
+    s8 v;
 
     if (arg1->count > 6) {
         return 0;

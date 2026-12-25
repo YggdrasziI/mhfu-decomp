@@ -70,7 +70,7 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern u8 func_08865BAC(Unk09A652A0 *);
 extern char *func_08865F68(Unk09A652A0 *, s32);
-extern s32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088D1E40(Unk09A652A0 *);
 extern void func_088D2674(Unk09A652A0 *, float, s32, s32);
 extern u8 func_088D6A1C(Unk09A652A0 *, u8);
@@ -280,8 +280,8 @@ void func_09C45100_game_sub(Unk09A652A0 *o) {
         m = func_08865F68(o, 0xE);
         to_world(m, &pos, &world);
         vec_set(&scale, 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set(&rot1, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)((u16)func_088900C4(D_08A631A0, 1) & 0xAA) / 65536.0f / 360.0f), 0.0f);
-        vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
+        vec_set(&rot1, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(func_088900C4(D_08A631A0, 1) & 0xAA) / 65536.0f / 360.0f), 0.0f);
+        vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
         far = (char *)&base->unk19460[0];
         func_09CADE18_game_sub(0x100D, &base->unk19040[0], far, 0x4A, 0xF,

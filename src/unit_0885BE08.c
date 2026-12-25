@@ -37,7 +37,7 @@ extern u8 func_088D6A54(UnkObj_A *, u8);
 extern s32 func_088568AC(Unk089CC438 *, u16);
 extern u16 func_0885BD0C(Unk08A62C50 *, u16);
 
-s8 func_0885BE08(Unk08A62C50 *arg0, u8 *arg1, s32 arg2) {
+s32 func_0885BE08(Unk08A62C50 *arg0, u8 *arg1, s32 arg2) {
     s32 v;
     UnkObj_A *p;
     u32 i;
@@ -101,5 +101,5 @@ s8 func_0885BE08(Unk08A62C50 *arg0, u8 *arg1, s32 arg2) {
     if ((u8)v > 100) {
         v = 100;
     }
-    return v;
+    return (s8) v;
 }

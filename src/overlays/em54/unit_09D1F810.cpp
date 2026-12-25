@@ -1061,7 +1061,7 @@ extern u16 D_09CE5100;
 extern u16 D_09CE52A2;
 extern u16 D_09CE5302;
 extern u16 D_09CE5318;
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 static inline s32 cur_flag(char *g) {
     if (D_09CE4808[*(s32 *)(g + 0x284)] == 0xFFFF) {
         return 0;

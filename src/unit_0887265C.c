@@ -13,7 +13,7 @@ extern Unk08A631A0 *D_08A631A0;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-u16 func_0887265C(u16 *arg0, s16 *arg1) {
+s32 func_0887265C(u16 *arg0, s16 *arg1) {
     s32 stride;
     u16 total;
     u16 *p;

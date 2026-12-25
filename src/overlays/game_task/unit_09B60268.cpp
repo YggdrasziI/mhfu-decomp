@@ -33,7 +33,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09AC9810_game_task(Unk09AC46B0 *p);
 extern void func_09AD50E8_game_task(Unk09AC46B0 *p);
 extern void func_09AD4FC0_game_task(Unk09AC46B0 *p, u16 a, u16 b);

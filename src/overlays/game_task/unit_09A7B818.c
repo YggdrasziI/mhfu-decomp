@@ -105,7 +105,7 @@ static inline f32 a2r(s32 a) {
 
 extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
 extern void func_09A77750_game_task(Unk09A652A0 *p, u8 a);
-extern s32 func_09A85200_game_task(Unk09A652A0 *p, Vec *pos, s32 r, u8 f);
+extern u8 func_09A85200_game_task(Unk09A652A0 *p, Vec *pos, s32 r, u8 f);
 
 #define P(o) (*(char **)((o) + 0x1214))
 #define HP(o) ((*(s16 *)((o) + 0x41E) * (100 - *(s8 *)((o) + 0x11EA))) / 100)

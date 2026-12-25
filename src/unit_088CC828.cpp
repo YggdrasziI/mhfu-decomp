@@ -113,7 +113,7 @@ extern s32 sceKernelPowerTick(s32);
 extern void func_08813DAC(Unk089CBBE4 *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_0886BF28(Unk08A62C7C *, u8 *);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);

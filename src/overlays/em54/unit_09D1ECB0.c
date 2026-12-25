@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern u8 D_09D37670_em54[];
-extern s32 func_088DE060(Unk09A4F0D0 *, s32);
+extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 
 s16 func_09D1ECB0_em54(char *unused) {
     u8 *p;

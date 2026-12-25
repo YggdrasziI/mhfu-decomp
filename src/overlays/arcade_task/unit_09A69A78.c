@@ -62,7 +62,7 @@ void func_09A69A78_arcade_task(char *self, s8 idx) {
     func_08891474(D_08A631A8, 0x111, 0x60, func_09A6DFE0_arcade_task(self, (*(u16 **)(self + 0xD0))[idx], 1));
     func_08891474(D_08A631A8, 0x111, 0x80, func_09A6E348_arcade_task(self, D_089B7F6C));
     func_08891474(D_08A631A8, 0x111, 0x90, func_09A6DFE0_arcade_task(self, (*(u16 **)(self + 0xD0))[idx], 2));
-    if (func_0884FE80(D_089CC438, (*(u16 **)(self + 0xD0))[idx]) != 0) {
+    if (func_0884FE80(D_089CC438, (*(u16 **)(self + 0xD0))[idx])) {
         func_08890E38(D_08A631A8, 5);
         func_088920A8(D_08A631A8, 0x3A, 0xB8, func_09A6E348_arcade_task(self, D_089B7ED0));
     }

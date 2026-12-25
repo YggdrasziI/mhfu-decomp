@@ -61,7 +61,7 @@ extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Rec D_09CD3438_game_sub[];
-extern s32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C96F38_game_sub(Unk09D19760_19030_0 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -129,13 +129,13 @@ void func_09C95388_game_sub(Unk09D19760_19030_0 *o) {
             return;
         } else {
             vec_set(&v, 0.0f, 0.0f,
-                    (f32)((s32)(u16)func_088900C4(D_08A631A0, 1) % (s32)(0.5f * s->f30)), 0.0f);
-            rot_yp(&v, 6.2831855f * (360.0f * (f32)(u32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f));
+                    (f32)((s32)func_088900C4(D_08A631A0, 1) % (s32)(0.5f * s->f30)), 0.0f);
+            rot_yp(&v, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f));
             vec_add(&s->v10, &v, (Vec *)o->unk10);
             o->unk38 = 10;
             s->w58 = 0;
             s->w50 = 0;
-            s->w40 = s->w54 = ((u16)func_088900C4(D_08A631A0, 1) & 0xF) << 12;
+            s->w40 = s->w54 = (func_088900C4(D_08A631A0, 1) & 0xF) << 12;
             s->w44 = 0x20;
             s->w48 = 0;
             vec_set(&s->v20, 0.1f, 0.1f, 0.1f, 0.0f);
@@ -150,7 +150,7 @@ void func_09C95388_game_sub(Unk09D19760_19030_0 *o) {
         if ((f32)--o->unk38 <= 0.0f) {
             o->unk29 = 1;
             o->unk2A = 0;
-            o->unk38 = ((u16)func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
+            o->unk38 = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
             vec_set(&s->v20, rec->f8, rec->f8, rec->f8, 0.0f);
         }
         break;

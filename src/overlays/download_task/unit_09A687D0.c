@@ -38,7 +38,7 @@ typedef struct {
 
 extern s32 func_09A69B48_download_task(s32, s32);
 extern s32 func_09A69B50_download_task(s32, s32);
-extern s32 func_09A97748_download_task(s32, AllocArg *);
+extern void func_09A97748_download_task(s32, AllocArg *);
 extern void func_09A685C0_download_task(void);
 extern s32 D_09AA95E0_download_task;
 extern s32 D_09AA95D8_download_task;

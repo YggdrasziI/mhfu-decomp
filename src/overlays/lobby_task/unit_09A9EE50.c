@@ -16,7 +16,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_089AC8AC[];
 
-extern u16 func_0884FB6C(Unk089CC438 *);
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);

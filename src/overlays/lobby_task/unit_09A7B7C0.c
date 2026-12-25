@@ -7,8 +7,8 @@
 typedef int s32;
 typedef unsigned short u16;
 
-extern s32 func_09A7B720_lobby_task(Unk09B22D70 *, s32, u16);
+extern char *func_09A7B720_lobby_task(Unk09B22D70 *, s32, u16);
 
-void func_09A7B7C0_lobby_task(Unk09B22D70 *arg0, u16 arg1) {
-    func_09A7B720_lobby_task(arg0, 3, arg1);
+char *func_09A7B7C0_lobby_task(Unk09B22D70 *arg0, u16 arg1) {
+    return func_09A7B720_lobby_task(arg0, 3, arg1);
 }

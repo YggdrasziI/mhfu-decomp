@@ -48,7 +48,7 @@ extern void func_09A7C898_lobby_task(Unk09B23690 *);
 extern void func_08852A50(Unk089CC438 *);
 extern void func_08852A60(Unk089CC438 *);
 extern u8 func_09A794C8_lobby_task(Unk09A0FDC4 *);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 
 void func_09A6BFA8_lobby_task(Unk09A0FDC4 *arg0) {
     PMF pm;
@@ -68,7 +68,7 @@ void func_09A6BFA8_lobby_task(Unk09A0FDC4 *arg0) {
     D_089CC438->unk28 = 0;
     D_089CC438->unk47C = 0;
     if (func_09A794C8_lobby_task(arg0) == 1) {
-        if (func_0884FB38(D_089CC438, 0x63) == 0) {
+        if (!func_0884FB38(D_089CC438, 0x63)) {
             arg0->unk74 = 1;
         } else {
             arg0->unk74 = 3;

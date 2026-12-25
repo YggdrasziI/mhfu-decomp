@@ -59,7 +59,7 @@ extern void func_088669F4(Unk08A62C5C *);
 extern void func_088665A8(Unk08A62C5C *);
 extern void func_08880760(Unk08A62D8C *, s32);
 extern void func_08856C34(Unk089CC438 *);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_088577E0(Unk089CC438 *);
@@ -140,14 +140,14 @@ void func_09A5F280_cont_task(char *arg0) {
         func_08880760(D_08A62D8C, D_089CC438->unk6ADD9);
         func_08856C34(D_089CC438);
         g = (char *)D_089CC438;
-        if (func_0884FB38((Unk089CC438 *)g, 0xCA) == 0 && (*(u32 *)(g + 0x6ADF8) & 0x1000000)) {
+        if (!func_0884FB38((Unk089CC438 *)g, 0xCA) && (*(u32 *)(g + 0x6ADF8) & 0x1000000)) {
             func_0884FC0C((Unk089CC438 *)g, 0xBB8);
             func_0884FAC4((Unk089CC438 *)g, 0xCA);
         }
         func_088577E0(D_089CC438);
         D_089CC438->unk6AF14 &= ~0x20;
-        if (func_0884FB38(D_089CC438, 2) == 0) {
-        if (func_0884FB38(D_089CC438, 0x63) != 0) {
+        if (!func_0884FB38(D_089CC438, 2)) {
+        if (func_0884FB38(D_089CC438, 0x63)) {
             *(u8 *)(arg0 + 0x11) = 1;
             *(s32 *)(arg0 + 0x18) = 10;
         } else {

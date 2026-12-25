@@ -8,7 +8,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern s32 func_09A97748_download_task(s32, void *);
+extern void func_09A97748_download_task(s32, void *);
 
 s32 func_09A69B10_download_task(s32 size) {
     s32 req[2];

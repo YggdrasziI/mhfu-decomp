@@ -70,7 +70,7 @@ extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
-extern s32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Obj *func_09C31010(Unk09D19760 *);
 extern void func_09C56ED8(Obj *);
 extern u8 func_09AF6180_lobby_task(Obj *);
@@ -135,7 +135,7 @@ void func_09AF57C0_lobby_task(u8 kind, u16 life, Vec *pos, char *scaleKeys, char
             o->part = 0x10;
             o->ang.x = 0.0f;
             o->ang.y = 0.0f;
-            o->ang.z = ANG((u32)func_088900C4(D_08A631A0, 1));
+            o->ang.z = ANG(func_088900C4(D_08A631A0, 1));
             vec_set(&o->turn, 0.0f, 0.0f, 0.0f, 0.0f);
             vec_set(&o->speed, 0.0f, 0.0f, 0.0f, 0.0f);
             break;
@@ -149,23 +149,23 @@ void func_09AF57C0_lobby_task(u8 kind, u16 life, Vec *pos, char *scaleKeys, char
             o->part = 0;
             o->ang.x = 0.0f;
             o->ang.y = 0.0f;
-            o->ang.z = ANG((u32)func_088900C4(D_08A631A0, 1));
+            o->ang.z = ANG(func_088900C4(D_08A631A0, 1));
             vec_set(&o->turn, 0.0f, 0.0f, 0.0f, 0.0f);
             vec_set(&o->speed, 0.0f, 0.0f, 0.0f, 0.0f);
             break;
         case 4:
-            o->part = ((u16)func_088900C4(D_08A631A0, 1) & 1) ? 0x48 : 0x4A;
-            o->base.x += (f32)((u16)func_088900C4(D_08A631A0, 1) % 50) - 25.0f;
-            o->base.y += (f32)((u16)func_088900C4(D_08A631A0, 1) % 50) - 25.0f;
+            o->part = (func_088900C4(D_08A631A0, 1) & 1) ? 0x48 : 0x4A;
+            o->base.x += (f32)(func_088900C4(D_08A631A0, 1) % 50) - 25.0f;
+            o->base.y += (f32)(func_088900C4(D_08A631A0, 1) % 50) - 25.0f;
             vec_copy(&o->base, &o->pos);
             o->ang.x = 0.0f;
             o->ang.y = 0.0f;
-            o->ang.z = ANG((u32)func_088900C4(D_08A631A0, 1));
+            o->ang.z = ANG(func_088900C4(D_08A631A0, 1));
             o->turn.x = 0.0f;
             o->turn.y = 0.0f;
-            o->turn.z = D2R(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10 + 1));
+            o->turn.z = D2R(0.1f * (f32)(func_088900C4(D_08A631A0, 1) % 10 + 1));
             o->speed.x = 0.0f;
-            o->speed.y = (30.0f + (f32)((u16)func_088900C4(D_08A631A0, 1) % 20)) / (f32)o->life;
+            o->speed.y = (30.0f + (f32)(func_088900C4(D_08A631A0, 1) % 20)) / (f32)o->life;
             o->speed.z = 0.0f;
             break;
         }

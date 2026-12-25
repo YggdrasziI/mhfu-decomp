@@ -8,7 +8,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern s32 func_09A97748_download_task(s32, void *);
+extern void func_09A97748_download_task(s32, void *);
 extern s32 sceFontClose(s32);
 extern s32 sceFontDoneLib(s32);
 extern int printf(char *, ...);

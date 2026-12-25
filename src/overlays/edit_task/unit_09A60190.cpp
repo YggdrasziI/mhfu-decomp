@@ -55,7 +55,7 @@ extern void func_08815964(Unk089CBBE4 *);
 extern void func_0883D66C(Unk089CBBEC *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
 extern void func_08853C88(Unk089CC438 *);
 extern void func_08856C94(Unk089CC438 *);
@@ -228,7 +228,7 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
             func_0884FAC4(D_089CC438, 0x2C);
             func_09A65430_edit_task(arg0);
             func_0884FAC4(D_089CC438, 0xEB);
-            if (func_0884FB38(D_089CC438, 2) == 0) {
+            if (!func_0884FB38(D_089CC438, 2)) {
                 func_08850724(D_089CC438, 2, 0xF2, 0);
                 func_08850724(D_089CC438, 3, 0xED, 0);
                 func_08850724(D_089CC438, 4, 0xEC, 0);

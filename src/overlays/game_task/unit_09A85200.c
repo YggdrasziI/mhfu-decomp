@@ -143,11 +143,11 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-s32 func_09A85200_game_task(Unk09A652A0 *t, Vec *p, s32 step, u8 back) {
+u8 func_09A85200_game_task(Unk09A652A0 *t, Vec *p, s32 step, u8 back) {
     s32 cur;
     s32 tgt;
     s32 d;
-    s32 ret = 0;
+    u8 ret = 0;
     s32 mask;
     f32 a;
 

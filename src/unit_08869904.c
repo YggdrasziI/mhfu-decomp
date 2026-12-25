@@ -44,7 +44,7 @@ extern u8 D_08A62C85, D_08A62C86, D_08A62C87, D_08A62C88, D_08A62C89;
 extern void func_0886CA74(char *);
 extern void func_0886E23C(char *);
 extern void func_0886BE34(char *);
-extern s32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0886B7C0(char *);
 extern u16 func_0886B8DC(char *);
 extern u8 func_0884FCB0(Unk089CC438 *);

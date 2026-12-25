@@ -17,7 +17,7 @@ extern u16 D_09A67C10_edit_task[];
 extern u8 D_09A67C58_edit_task[];
 extern void func_0884FAC4(Unk089CC438 *, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
-extern s32 func_08850044(Unk089CC438 *, u8, s32);
+extern u8 func_08850044(Unk089CC438 *, u8, s32);
 
 void func_09A65258_edit_task(char *arg0) {
     s32 i;

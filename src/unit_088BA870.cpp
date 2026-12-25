@@ -49,7 +49,7 @@ extern void func_088BF858(Unk09A44C60 *, s32);
 extern void func_088BFE54(Unk09A44C60 *, s32);
 extern void func_088C0940(Unk09A44C60 *, Unk09A44C60_94C *);
 extern void func_088C0594(Unk09A44C60 *, char *);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_088C3054(Unk09A44C60 *);
@@ -258,7 +258,7 @@ s32 func_088BA870(Unk09A44C60 *p) {
             D_089CC438->unk6ADF4 |= p->unk94C->unk1C;
             D_089CC438->unk6ADF8 |= p->unk94C->unk20;
             q = (char *)D_089CC438;
-            if (func_0884FB38((Unk089CC438 *)q, 0xCA) == 0 && (*(s32 *)(q + 0x6ADF8) & 0x1000000)) {
+            if (!func_0884FB38((Unk089CC438 *)q, 0xCA) && (*(s32 *)(q + 0x6ADF8) & 0x1000000)) {
                 func_0884FC0C((Unk089CC438 *)q, 0xBB8);
                 func_0884FAC4((Unk089CC438 *)q, 0xCA);
             }

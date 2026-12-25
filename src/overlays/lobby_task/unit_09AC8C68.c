@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09A9F320_lobby_task(Unk09B22D70 *, u8);
 extern s32 func_09A9F480_lobby_task(Unk09B22D70 *, u16);
 extern void func_08813388(Unk089CBBE4 *, s32);
@@ -43,7 +43,7 @@ void func_09AC8C68_lobby_task(UnkObj_A *self) {
     case 0:
         t->unk1C = 2;
         func_0884FAC4(D_089CC438, 0x1AC);
-        if (func_0884FB38(D_089CC438, 0x1D) == 0) {
+        if (!func_0884FB38(D_089CC438, 0x1D)) {
             *(s32 *)&t->unk2C = func_09A9F320_lobby_task((Unk09B22D70 *)t, self->unk480);
             t->unk2C.unk10 = 5;
             t->unk2C.unk8 = 0;
@@ -62,7 +62,7 @@ void func_09AC8C68_lobby_task(UnkObj_A *self) {
         t->unk8 = 0;
         t->unk0 = 0;
         self->unk1D5++;
-        if (func_0884FB38(D_089CC438, 0x1D) == 0) {
+        if (!func_0884FB38(D_089CC438, 0x1D)) {
             func_0884FAC4(D_089CC438, 0x1D);
             func_09A7B178_lobby_task((Unk09B22D70 *)t, 0xE);
         }
@@ -74,7 +74,7 @@ void func_09AC8C68_lobby_task(UnkObj_A *self) {
         }
         break;
     }
-    if (func_0884FB38(D_089CC438, 0x1D) == 0) {
+    if (!func_0884FB38(D_089CC438, 0x1D)) {
         draw_help(t);
     }
 }

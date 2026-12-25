@@ -61,7 +61,7 @@ extern f32 D_09D61CF8_em75;
 extern F2 D_09D61D00_em75;
 extern f32 D_09D61D08_em75;
 extern s32 __ptmf_test(f32 *);
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Part *func_09B66C68(Unk09C18FD0 *);
 extern void func_09B67638(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);

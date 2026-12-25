@@ -51,7 +51,7 @@ struct Obj : Unk089BE1D0 {
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern s32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void vec_zero(Vec *dst) {
     asm {
@@ -86,18 +86,18 @@ void func_09CC5AA0_game_sub(Obj *o)
 {
     Range *r;
 
-    o->h3A = (u16)func_088900C4(D_08A631A0, 1) & 3;
+    o->h3A = func_088900C4(D_08A631A0, 1) & 3;
     r = o->range;
-    o->pos[0] = r->min[0] + (f32)((s32)r->span[0] & (u16)func_088900C4(D_08A631A0, 1));
+    o->pos[0] = r->min[0] + (f32)((s32)r->span[0] & func_088900C4(D_08A631A0, 1));
     r = o->range;
-    o->pos[1] = r->min[1] + (f32)((s32)r->span[1] & (u16)func_088900C4(D_08A631A0, 1));
+    o->pos[1] = r->min[1] + (f32)((s32)r->span[1] & func_088900C4(D_08A631A0, 1));
     r = o->range;
-    o->pos[2] = r->min[2] + (f32)((s32)r->span[2] & (u16)func_088900C4(D_08A631A0, 1));
+    o->pos[2] = r->min[2] + (f32)((s32)r->span[2] & func_088900C4(D_08A631A0, 1));
     o->h38 = 0;
     vec_zero(&o->v50);
-    vec_set(&o->v60, (f32)(u32)func_088900C4(D_08A631A0, 1),
-            (f32)(u32)func_088900C4(D_08A631A0, 1),
-            (f32)(u32)func_088900C4(D_08A631A0, 1), 0.0f);
+    vec_set(&o->v60, (f32)func_088900C4(D_08A631A0, 1),
+            (f32)func_088900C4(D_08A631A0, 1),
+            (f32)func_088900C4(D_08A631A0, 1), 0.0f);
     o->w3C = 0;
     o->w40 = 0;
     o->vfunc_18();

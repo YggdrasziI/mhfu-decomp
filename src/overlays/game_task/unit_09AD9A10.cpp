@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern "C" void func_09AD9B50_game_task(UnkObj_A *arg0, u16 arg1, u8 arg2);
+extern "C" u8 func_09AD9B50_game_task(UnkObj_A *arg0, u16 arg1, u8 arg2);
 extern "C" void func_09ACD460_game_task(UnkObj_A *arg0, void *arg1);
 
 static inline void apply(UnkObj_A *p, f32 *pv, u8 flags) {

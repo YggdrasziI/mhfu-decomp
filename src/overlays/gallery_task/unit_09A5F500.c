@@ -89,7 +89,7 @@ extern s32 func_088BD75C(Unk09A44C60 *);
 extern void func_088BA860(Unk09A44C60 *);
 extern void func_08880760(Unk08A62D8C *, s32);
 extern void func_09C19228(Unk09C1B720 *);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int strcpy(char *, char *);
@@ -281,7 +281,7 @@ void func_09A5F500_gallery_task(Task *p) {
                 D_089CC438->unk47C = 0;
                 D_089CC438->unk422 = 1;
                 h = D_09A61260_gallery_task[hh];
-                if (func_0884FB38(D_089CC438, *h) == 0) {
+                if (!func_0884FB38(D_089CC438, *h)) {
                     D_089CC438->unk423 = 1;
                 } else {
                     D_089CC438->unk423 = 0;

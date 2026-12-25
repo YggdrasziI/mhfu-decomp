@@ -29,7 +29,7 @@ typedef void (C::*PMF)();
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A631A0 *D_08A631A0;
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, s32, s32);
 }
 

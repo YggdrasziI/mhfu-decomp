@@ -50,7 +50,7 @@ static inline f32 dot3(Vec *a, Vec *b) {
     return r;
 }
 
-u16 func_09C3D860_game_sub(Unk09D1A060 *a0, Vec *v) {
+s32 func_09C3D860_game_sub(Unk09D1A060 *a0, Vec *v) {
     Vec up;
     f32 d;
 

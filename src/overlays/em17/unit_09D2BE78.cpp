@@ -10,6 +10,7 @@
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
 typedef int s32;
+typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -49,7 +50,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern UnkRec1D0_A D_09BB89B0[];
 
 extern f32 func_088526B4(Unk089CC438 *);
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

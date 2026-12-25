@@ -220,7 +220,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09A9F480_lobby_task(Unk09B22D70 *, u16);
 extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
 extern void func_09ABD368_lobby_task(Actor *, s32);
@@ -292,7 +292,7 @@ void func_09AC8130_lobby_task(Actor *self) {
         self->unk1F4 += (s16)(u16)(heading(&to, &self->unk200) - self->unk1F4) / 5;
         break;
     }
-    if (func_0884FB38(D_089CC438, 0x1D) == 0) {
+    if (!func_0884FB38(D_089CC438, 0x1D)) {
         draw_help(t);
     }
 }

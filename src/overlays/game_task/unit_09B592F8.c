@@ -69,7 +69,7 @@ extern void func_09AB9F78_game_task(Vec *, IVec *);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9D50_game_task(Mtx *, Mtx *, f32);
-extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
+extern u8 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
 extern void func_09B5B0F0_game_task(Unk09AC46B0 *);
 
 static void func_09B59570_game_task(Mtx *dst);

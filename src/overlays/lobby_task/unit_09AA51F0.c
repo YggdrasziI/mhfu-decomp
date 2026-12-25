@@ -24,7 +24,7 @@ extern u16 D_09B04EE4_lobby_task;
 extern u16 D_09B04EE6_lobby_task;
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_0885DD9C(Unk08A62C54 *, Unk089CC438_4C0 *);
-extern u8 func_0885E270(Unk08A62C54 *, s16, s32);
+extern s32 func_0885E270(Unk08A62C54 *, s16, s32);
 extern u8 func_09AA6678_lobby_task(Unk09B23698 *, u8, u16);
 extern void func_09AA5550_lobby_task(Unk09B23698 *);
 

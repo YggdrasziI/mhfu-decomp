@@ -48,7 +48,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_08813B3C(Unk089CBBE4 *, Unk09AC46B0 *);
 extern s32 func_09AC9810(Unk09AC46B0 *p);

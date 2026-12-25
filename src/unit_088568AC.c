@@ -10,7 +10,7 @@ typedef int s32;
 
 extern u16 *func_08856884(Unk089CC438 *, s32);
 
-s16 func_088568AC(Unk089CC438 *arg0, s32 arg1) {
+s32 func_088568AC(Unk089CC438 *arg0, s32 arg1) {
     s32 var_s1;
 
     var_s1 = 0;

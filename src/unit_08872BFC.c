@@ -15,10 +15,10 @@ extern char D_089A8054;
 extern Unk089CC438 *D_089CC438;
 extern s32 func_08856DA0(Unk089CC438 *, u8);
 extern u16 func_0886B8DC(Unk08A62C7C *);
-extern s32 func_08872CC0(Unk08A62C7C *, s8, s8);
+extern s8 func_08872CC0(Unk08A62C7C *, s8, s8);
 
 void func_08872BFC(Unk08A62C7C *arg0, s8 *arg1) {
-    s32 var_v0;
+    s8 var_v0;
 
     if (!(arg0->unk28 & 0x4000)) {
         if (func_08856DA0(D_089CC438, 0x1D) == 0) {

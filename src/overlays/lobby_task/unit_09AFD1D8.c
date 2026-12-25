@@ -49,7 +49,7 @@ typedef struct Obj {
 #define RND() func_088900C4(D_08A631A0, 1)
 
 extern Unk08A631A0 *D_08A631A0;
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09A4F060 *D_09A4F060;
 extern void func_088C5E9C(Unk09A4F060 *, u8, char *, s32, s16, Vec *, s32 *);
 

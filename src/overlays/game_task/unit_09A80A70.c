@@ -45,7 +45,7 @@ extern u8 func_09A87428_game_task(char *, UnkObj_A *);
 extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
 extern void func_09B667F0_game_task(Unk09C18FD0 *, Unk09A652A0 *, s32);
-extern s32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {

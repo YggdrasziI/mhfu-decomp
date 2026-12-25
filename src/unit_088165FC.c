@@ -11,7 +11,7 @@ typedef unsigned short u16;
 
 extern u16 D_08910968[];
 
-u16 func_088165FC(Unk089CBBE8 *arg0, s32 arg1) {
+s32 func_088165FC(Unk089CBBE8 *arg0, s32 arg1) {
     u16 r;
 
     if (arg1 == 0) {

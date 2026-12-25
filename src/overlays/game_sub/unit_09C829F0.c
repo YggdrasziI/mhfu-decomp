@@ -119,7 +119,7 @@ extern char D_09CED280_game_sub[];
 extern char D_09CED2A0_game_sub[];
 extern char D_09CED2C8_game_sub[];
 
-extern s32 func_088DE060(Unk09A4F0D0 *, u8);
+extern s8 func_088DE060(Unk09A4F0D0 *, u8);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);

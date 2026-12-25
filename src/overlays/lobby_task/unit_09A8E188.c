@@ -54,7 +54,7 @@ extern char D_08A5C440[];
 
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
-extern u16 func_0884FB6C(Unk089CC438 *);
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088DA1B0(char *);
 extern s32 func_08898898(Unk09A0B540 *, s32);
@@ -72,7 +72,7 @@ extern void func_09A7BF30_lobby_task(Unk09B22D70 *);
 extern void func_09A7BF70_lobby_task(Unk09B22D70 *);
 extern u8 func_09A7BFA8_lobby_task(Unk09B22D70 *);
 extern s32 func_09A9F320_lobby_task(Unk09B22D70 *, u8);
-extern s32 func_09A9F4B0_lobby_task(Unk09B22D70 *, s8);
+extern s8 func_09A9F4B0_lobby_task(Unk09B22D70 *, s8);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 extern u16 func_09A9F850_lobby_task(Unk09B22D70 *);
 extern s32 func_09A8EFB8_lobby_task(Unk09B22D70_A780 *);

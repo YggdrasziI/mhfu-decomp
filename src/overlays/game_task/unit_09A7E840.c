@@ -8,7 +8,7 @@ typedef signed int s32;
 typedef unsigned char u8;
 
 extern void func_09A75930_game_task(Unk09A652A0 *p, s32 id, s32 a2, s32 a3);
-extern s32 func_09A85200_game_task(Unk09A652A0 *p, char *target, s32 speed, u8 a3);
+extern u8 func_09A85200_game_task(Unk09A652A0 *p, char *target, s32 speed, u8 a3);
 
 void func_09A7E840_game_task(Unk09A652A0 *p, char *q) {
     switch (p->unk120C) {

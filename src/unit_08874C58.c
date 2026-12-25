@@ -616,7 +616,7 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
     case 31:
         if (!busy()) {
             if (!(D_089CC438->unk4A0.unk6A79D & 2) &&
-                func_0884FE80(D_089CC438, 0x290E) != 0) {
+                func_0884FE80(D_089CC438, 0x290E)) {
                 func_08878EEC(arg0);
                 arg0->unkA0 += 1;
                 func_0884D790(D_089CC01C, 0x10, 0);
@@ -645,7 +645,7 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
     case 33:
         if (!busy()) {
             if (!(D_089CC438->unk4A0.unk6A79D & 2) &&
-                func_0884FE80(D_089CC438, 0x290E) != 0) {
+                func_0884FE80(D_089CC438, 0x290E)) {
                 D_089CC438->unk4A0.unk6A79D |= 2;
             }
             arg0->unkA0 = 0x22;

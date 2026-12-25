@@ -29,7 +29,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Ent *D_09CD2F90_game_sub[][20];
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern u16 func_09C2ABC8_game_sub(Unk09CFBBF0 *);
 

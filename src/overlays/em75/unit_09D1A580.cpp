@@ -57,7 +57,7 @@ extern char D_09D51D20_em75[];
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08884CD4(Unk08A62D8C *);
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CACD60(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CAD6A8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);

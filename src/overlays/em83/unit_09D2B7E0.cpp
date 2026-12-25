@@ -13,6 +13,7 @@
  * Names are hypotheses read from the code.
  */
 typedef int s32;
+typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -67,7 +68,7 @@ extern char D_09D30830_em83[];
 extern char D_09D30868_em83[];
 
 extern f32 func_088526B4(Unk089CC438 *);
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);

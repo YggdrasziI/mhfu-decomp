@@ -49,7 +49,7 @@ s32 func_088DDF94(Unk09A4F0D0 *, s32);
 char *func_088B89B0(s32, s32);
 s32 func_088627AC(UnkObj_A_50_0 *);
 s32 func_08859B44(void *, s32, s32);
-s32 func_088DE060(Unk09A4F0D0 *, s32);
+s8 func_088DE060(Unk09A4F0D0 *, s32);
 s32 func_08812610(Unk089CBBE0 *, s32);
 u32 func_0886271C(UnkObj_A_50_0 *);
 void func_09AB4658_game_task(Unk09C121B0 *, s32, u32);

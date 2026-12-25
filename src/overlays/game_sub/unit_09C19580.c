@@ -22,8 +22,8 @@ extern u8 func_09C1A8B8_game_sub(Unk09CFB798 *, u8, s32);
 extern s32 func_09C1A900_game_sub(Unk09CFB798 *);
 extern s32 func_09C1A998_game_sub(Unk09CFB798 *);
 extern s32 func_09C1AA30_game_sub(Unk09CFB798 *, s32);
-extern s32 func_09C1AAC0_game_sub(Unk09CFB798 *);
-extern s32 func_09C1AB38_game_sub(Unk09CFB798 *);
+extern u8 func_09C1AAC0_game_sub(Unk09CFB798 *);
+extern u8 func_09C1AB38_game_sub(Unk09CFB798 *);
 extern s32 func_09C1ABE0_game_sub(void);
 
 s32 func_09C19580_game_sub(Unk09CFB798 *p, u16 id)

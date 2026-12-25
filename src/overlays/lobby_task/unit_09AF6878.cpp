@@ -40,7 +40,7 @@ extern void func_09C56ED8(Unk09D19760_19030_0 *);
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Unk08A631A0 *D_08A631A0;
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_09AF71E0_lobby_task(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

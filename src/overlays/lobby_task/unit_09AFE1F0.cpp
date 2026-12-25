@@ -59,7 +59,7 @@ struct Obj : C {
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

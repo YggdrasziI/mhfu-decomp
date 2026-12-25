@@ -12,7 +12,7 @@ typedef float f32;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09B0C520_game_task(Unk09AC46B0 *, u8);
-extern u8 func_09B0C5B0_game_task(Unk09AC46B0 *);
+extern s32 func_09B0C5B0_game_task(Unk09AC46B0 *);
 extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
 static inline s32 is_busy(Unk09AC46B0 *o)
@@ -22,7 +22,7 @@ static inline s32 is_busy(Unk09AC46B0 *o)
 
 void func_09B0C120_game_task(Unk09AC46B0 *o, s32 arg1)
 {
-    s32 flag = 0;
+    u8 flag = 0;
 
     switch (o->unk1D5) {
     case 0:

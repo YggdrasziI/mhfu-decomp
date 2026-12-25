@@ -9,7 +9,7 @@ typedef int s32;
 typedef float f32;
 
 extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
-extern void func_09A85200_game_task(Unk09A652A0 *, void *, s32, u8);
+extern u8 func_09A85200_game_task(Unk09A652A0 *, void *, s32, u8);
 
 void func_09A7E9A0_game_task(Unk09A652A0 *arg0, void *arg1, u8 arg2)
 {

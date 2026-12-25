@@ -15,7 +15,7 @@ typedef float f32;
 
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern u64 sceKernelGetSystemTimeWide(void);
-extern s32 func_09A97748_download_task(s32, void *);
+extern void func_09A97748_download_task(s32, void *);
 
 void func_09A840F0_download_task(Unk09B950F0 *o) {
     Unk09AAD6E0 *g;

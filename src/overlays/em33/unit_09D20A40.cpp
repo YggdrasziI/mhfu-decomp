@@ -42,7 +42,7 @@ extern char D_09D26458_em33[];
 extern char D_09D26490_em33[];
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_08852114(Unk089CC438 *, char *, char *, f32);
 extern void func_088522CC(Unk089CC438 *, char *, s32, char *);

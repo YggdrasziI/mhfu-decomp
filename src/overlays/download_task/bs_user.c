@@ -18,7 +18,7 @@ typedef struct {
     void *data;
 } FileArg;
 
-extern s32 func_09A97748_download_task(s32, void *);
+extern void func_09A97748_download_task(s32, void *);
 extern void *memset(void *, s32, u32);
 extern void *func_08908E2C(s32);
 extern s32 func_08908FA4(void *, void *, s32, s32);

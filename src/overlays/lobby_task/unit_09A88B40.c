@@ -30,7 +30,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
-extern u16 func_0884FB6C(Unk089CC438 *);
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern u32 func_0882E7B4(Unk089CBBEC *);
 extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
@@ -41,7 +41,7 @@ extern u8 func_09A892B0_lobby_task(Unk09B23820 *, char *);
 extern void memset(void *, s32, s32);
 
 u8 func_09A88B40_lobby_task(Unk09B23820 *p) {
-    s32 key = func_0884FB6C(D_089CC438);
+    u16 key = func_0884FB6C(D_089CC438);
     u32 blink = func_0882E7B4(D_089CBBEC);
     Table *t = &D_09B04898_lobby_task;
 

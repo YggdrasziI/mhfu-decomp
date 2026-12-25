@@ -52,7 +52,7 @@ typedef struct Obj {
 #define FRND() func_088526B4(D_089CC438)
 
 extern Unk08A631A0 *D_08A631A0;
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);

@@ -22,7 +22,7 @@ extern u16 D_09CE50F6;
 extern u16 D_09CE530E;
 
 extern void func_09D1B770_em40(Unk09AC46B0 *p);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
     if (D_09CE4808[g->unk284] == 0xFFFF) {

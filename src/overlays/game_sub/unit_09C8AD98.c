@@ -131,7 +131,7 @@ extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861C7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, u32 arg5);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, Col arg5);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern s32 func_088DE060(Unk09A4F0D0 *, s32);
+extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 
 static inline void vec_scale_t(Vec *src, f32 s, Vec *dst) {
     f32 *ps = &s;

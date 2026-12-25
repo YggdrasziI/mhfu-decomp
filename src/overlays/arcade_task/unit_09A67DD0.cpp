@@ -94,7 +94,7 @@ extern Ent D_089B80F2[];
 extern u16 D_09A6E860_arcade_task[];
 
 extern void func_08850FB8(Unk089CC438 *);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
@@ -182,7 +182,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
         reset(o);
         o->unk8D = 1;
     case 1:
-        if (func_0884FB38(D_089CC438, 4) != 0) {
+        if (func_0884FB38(D_089CC438, 4)) {
             if (D_08A62C6C & 0x10) {
                 if (--o->unk98 < 0) {
                     o->unk98 = 4;
@@ -480,7 +480,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
     case 7:
         func_09A6CA08_arcade_task(o);
         func_09A6CEB0_arcade_task(o, func_09A6E348_arcade_task(o, D_089B7F5A));
-        if (func_0884FB38(D_089CC438, 4) != 0) {
+        if (func_0884FB38(D_089CC438, 4)) {
             u16 id;
 
             list[0] = D_089B7F5E;

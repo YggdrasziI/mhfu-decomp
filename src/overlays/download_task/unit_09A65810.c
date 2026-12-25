@@ -18,7 +18,7 @@ typedef struct Entry {
     Flags flags;        /* 0x108 */
 } Entry;
 
-extern s32 func_09A940F8_download_task(char *, char *);
+extern void func_09A940F8_download_task(char *, char *);
 
 static inline void set(Entry *e, char *name) {
     func_09A940F8_download_task(e->name, name);

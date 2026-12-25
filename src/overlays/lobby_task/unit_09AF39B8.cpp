@@ -71,7 +71,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
 extern char D_09B0D888_lobby_task[];
 extern char D_09B0D8D0_lobby_task[];
-extern s32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Obj *func_09C30DA0(Unk09D19760 *);
 extern void func_09C56ED8(Obj *);
 extern u8 func_09AF4028_lobby_task(Obj *);
@@ -139,7 +139,7 @@ void func_09AF39B8_lobby_task(Vec *pos, u8 kind, u8 side, f32 grow) {
         o->pos.y += 20.0f;
         o->ang.x = 0.0f;
         o->ang.y = 0.0f;
-        o->ang.z = ANG((u32)func_088900C4(D_08A631A0, 1));
+        o->ang.z = ANG(func_088900C4(D_08A631A0, 1));
         vec_zero(&o->turn);
         vec_set(&o->scale, 0.4f, 0.4f, 1.0f, grow);
         if (o->b2B == 0) {

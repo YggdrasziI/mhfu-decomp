@@ -20,7 +20,7 @@ extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09B645E8_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09AC8DE0_game_task(UnkObj_A *, s32 *);
-extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
+extern u8 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
 extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
 static inline u8 is_flag(Unk09AC46B0 *o) {

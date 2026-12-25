@@ -46,7 +46,7 @@ struct V4 {
 extern "C" {
 extern Unk09D1A060 *D_09D1A060;
 extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
-extern s32 func_09A85200_game_task(Unk09A652A0 *, V4 *, s32, u8);
+extern u8 func_09A85200_game_task(Unk09A652A0 *, V4 *, s32, u8);
 extern void func_09A85718_game_task(Unk09A652A0 *);
 extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, V4 *, u8 *, f32 *, u8 *, s32 *);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);

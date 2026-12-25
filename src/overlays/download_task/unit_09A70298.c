@@ -135,7 +135,7 @@ extern void func_09A95BD8_download_task(void);
 extern s32 func_09A95C58_download_task(s32, s32);
 extern s32 func_09A95F88_download_task(char *, s16, s32);
 extern void func_09A96410_download_task(void);
-extern s32 func_09A97748_download_task(s32, void *);
+extern void func_09A97748_download_task(s32, void *);
 
 /* Defined below, used before. */
 static s8 func_09A73228_download_task(s32, s32, s32);

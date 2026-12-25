@@ -80,7 +80,7 @@ extern u8 D_09B05D78;
 extern u8 D_09B05D80;
 extern u8 D_09B05D88;
 extern u8 D_09B05D90;
-extern u16 func_0884FB6C(Unk089CC438 *);
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_09A7BA50(Unk09B22D70 *, s32);

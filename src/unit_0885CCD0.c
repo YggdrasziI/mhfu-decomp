@@ -9,6 +9,6 @@ typedef int s32;
 
 extern char D_08978488;
 
-u8 func_0885CCD0(Unk08A62C54 *arg0, s32 arg1) {
-    return *(&D_08978488 + (arg1 & 0xFFFF));
+s32 func_0885CCD0(Unk08A62C54 *arg0, s32 arg1) {
+    return (u8) (*(&D_08978488 + (arg1 & 0xFFFF)));
 }

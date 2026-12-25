@@ -38,7 +38,7 @@ extern Entry D_08930BDC[];
 extern Unk089CC438 *D_089CC438;
 
 extern u16 func_08850520(Unk089CC438 *, u8);
-extern u16 func_0885028C(Unk089CC438 *, s32, u8 *);
+extern s32 func_0885028C(Unk089CC438 *, s32, u8 *);
 extern u16 func_08850338(Unk089CC438 *, s32, u8 *);
 extern float func_08850238(Unk089CC438 *, u8, u16);
 extern s32 func_08852F1C(Unk089CC438 *, u8);

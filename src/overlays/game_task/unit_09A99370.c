@@ -42,7 +42,7 @@ extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern void func_09C6B460(Unk09A652A0 *, s32);
 extern u16 func_09A99FD0_game_task(Unk09A652A0 *);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
+extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_09A99ED8_game_task(Unk09A652A0 *);
 extern void func_088862A8(Unk08A62D90 *, s32);
 extern void func_08885E3C(Unk08A62D90 *, s32);

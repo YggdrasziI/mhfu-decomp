@@ -97,62 +97,62 @@ s32 func_088785CC(Unk08A62CB4 *arg0, s32 arg1) {
             }
             break;
         case 15:
-            if (func_0884FE80(D_089CC438, 0x3F7) != 0 && func_0884FF4C(D_089CC438, 0x8) > 4) {
+            if (func_0884FE80(D_089CC438, 0x3F7) && func_0884FF4C(D_089CC438, 0x8) > 4) {
                 return 1;
             }
             break;
         case 16:
-            if (func_0884FE80(D_089CC438, 0x4B9) != 0 && func_08850520(D_089CC438, 0x1) > 9) {
+            if (func_0884FE80(D_089CC438, 0x4B9) && func_08850520(D_089CC438, 0x1) > 9) {
                 return 1;
             }
             break;
         case 17:
-            if (func_0884FE80(D_089CC438, 0x845) != 0 && func_08850520(D_089CC438, 0x43) > 4) {
+            if (func_0884FE80(D_089CC438, 0x845) && func_08850520(D_089CC438, 0x43) > 4) {
                 return 1;
             }
             break;
         case 18:
-            if (func_0884FE80(D_089CC438, 0xC82) != 0 && func_0884FF4C(D_089CC438, 0x4B) > 9) {
+            if (func_0884FE80(D_089CC438, 0xC82) && func_0884FF4C(D_089CC438, 0x4B) > 9) {
                 return 1;
             }
             break;
         case 19:
-            if (func_0884FE80(D_089CC438, 0xBC1) != 0) {
+            if (func_0884FE80(D_089CC438, 0xBC1)) {
                 return 1;
             }
             break;
         case 20:
-            if (func_0884FE80(D_089CC438, 0xBCC) != 0) {
+            if (func_0884FE80(D_089CC438, 0xBCC)) {
                 return 1;
             }
             break;
         case 21:
-            if (func_0884FE80(D_089CC438, 0xBC4) != 0) {
+            if (func_0884FE80(D_089CC438, 0xBC4)) {
                 return 1;
             }
             break;
         case 22:
-            if (func_0884FE80(D_089CC438, 0xC1F) != 0) {
+            if (func_0884FE80(D_089CC438, 0xC1F)) {
                 return 1;
             }
             break;
         case 23:
-            if (func_0884FE80(D_089CC438, 0xC31) != 0) {
+            if (func_0884FE80(D_089CC438, 0xC31)) {
                 return 1;
             }
             break;
         case 24:
-            if (func_0884FE80(D_089CC438, 0xC22) != 0) {
+            if (func_0884FE80(D_089CC438, 0xC22)) {
                 return 1;
             }
             break;
         case 25:
-            if (func_0884FE80(D_089CC438, 0xC26) != 0) {
+            if (func_0884FE80(D_089CC438, 0xC26)) {
                 return 1;
             }
             break;
         case 26:
-            if (func_0884FE80(D_089CC438, 0xC8C) != 0) {
+            if (func_0884FE80(D_089CC438, 0xC8C)) {
                 return 1;
             }
             break;

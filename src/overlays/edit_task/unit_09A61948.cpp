@@ -26,7 +26,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09C1B720 *D_09C1B720;
 
 extern void func_0884FAC4(Unk089CC438 *, s32);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
 extern s32 func_08850868(Unk089CC438 *, u16);
@@ -71,7 +71,7 @@ extern "C" void func_09A61948_edit_task(char *arg0) {
     case 0:
         g = D_089CC438;
         func_08856BC8((Unk089CC438 *)g);
-        if (func_0884FB38((Unk089CC438 *)g, 0xCA) == 0 && (g->unk6ADF8 & 0x1000000)) {
+        if (!func_0884FB38((Unk089CC438 *)g, 0xCA) && (g->unk6ADF8 & 0x1000000)) {
             func_0884FC0C((Unk089CC438 *)g, 3000);
             func_0884FAC4((Unk089CC438 *)g, 0xCA);
         }
@@ -94,7 +94,7 @@ extern "C" void func_09A61948_edit_task(char *arg0) {
             func_088665A8(D_08A62C5C);
             func_09C19228(D_09C1B720);
             D_089CC438->unk6AF18 = -1;
-            if (func_0884FB38(D_089CC438, 0x63) != 0) {
+            if (func_0884FB38(D_089CC438, 0x63)) {
                 *(u8 *)(arg0 + 0x11) = 1;
                 *(s32 *)(arg0 + 0x18) = 10;
             } else {

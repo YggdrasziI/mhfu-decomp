@@ -9,7 +9,7 @@
 
 typedef unsigned short u16;
 
-int func_0884FB38(Unk089CC438 *arg0, int arg1) {
+extern "C" bool func_0884FB38(Unk089CC438 *arg0, int arg1) {
     u16 w = arg0->unk4A0.unk68[arg1 / 16];
     return (w & (1 << (arg1 & 0xF))) != 0;
 }

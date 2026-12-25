@@ -20,7 +20,7 @@ extern u8 func_088D6A54(UnkObj_A *, u8);
 extern void func_09B643B0_game_task(Unk09C18FD0 *, char *, char *, s32, u16);
 extern void func_09AA97D8_game_task(UnkObj_A *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
-extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
+extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 
 void func_09AAB080_game_task(Unk09A652A0 *p) {
     switch (p->unk694) {

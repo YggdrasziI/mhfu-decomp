@@ -30,7 +30,7 @@ extern Names D_09AAD728_download_task;
 extern s32 D_09AAD6F0_download_task;
 extern int memset(void *, s32, s32);
 extern int strcpy(char *, char *);
-extern s32 func_09A97748_download_task(s32, void *);
+extern void func_09A97748_download_task(s32, void *);
 extern void func_09A785E8_download_task(void);
 
 void func_09A6B988_download_task(void) {

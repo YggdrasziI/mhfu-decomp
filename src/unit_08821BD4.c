@@ -17,7 +17,7 @@ typedef struct {
 extern Unk08A62C54 *D_08A62C54;
 
 extern u16 func_0885DF38(Unk08A62C54 *, char *);
-extern u8 func_0885CCD0(Unk08A62C54 *, u16);
+extern s32 func_0885CCD0(Unk08A62C54 *, u16);
 extern u8 func_0885CE00(Unk08A62C54 *, u8);
 extern u8 func_0885CE1C(Unk08A62C54 *, u8);
 extern u8 func_0885CDB8(Unk08A62C54 *, char *);

@@ -51,7 +51,7 @@ extern void func_08823A50(Unk089CBBEC *);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
 extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08856E8C(Unk089CC438 *);
@@ -109,7 +109,7 @@ extern "C" void func_09A62C98_arcade_task(char *arg0) {
         *(s8 *)(arg0 + 0x8E) = 0;
         *(s8 *)(arg0 + 0x8D) = 1;
     case 1:
-        if (func_0884FB38(D_089CC438, 6) != 0) {
+        if (func_0884FB38(D_089CC438, 6)) {
             if (D_08A62C6C & 0x10) {
                 if (--*(s8 *)(arg0 + 0x98) < 0) {
                     *(s8 *)(arg0 + 0x98) = 5;
@@ -167,15 +167,15 @@ extern "C" void func_09A62C98_arcade_task(char *arg0) {
                     *(s8 *)(arg0 + 0x8D) = 0;
                     *(s8 *)(arg0 + 0x99) = 0;
                 } else if (sel == 5) {
-                    if (func_08856E8C(D_089CC438) != 0 && func_0884FB38(D_089CC438, 0x2E) == 0) {
+                    if (func_08856E8C(D_089CC438) != 0 && !func_0884FB38(D_089CC438, 0x2E)) {
                         *(s32 *)(arg0 + 0xD8) = 0;
                         *(s8 *)(arg0 + 0x8D) = 4;
                         *(s32 *)(arg0 + 0xE0) = 90;
-                    } else if (func_08856F04(D_089CC438) != 0 && func_0884FB38(D_089CC438, 0x2F) == 0) {
+                    } else if (func_08856F04(D_089CC438) != 0 && !func_0884FB38(D_089CC438, 0x2F)) {
                         *(s32 *)(arg0 + 0xD8) = 1;
                         *(s8 *)(arg0 + 0x8D) = 4;
                         *(s32 *)(arg0 + 0xE0) = 90;
-                    } else if (func_08856F7C(D_089CC438) && func_0884FB38(D_089CC438, 0xD1) == 0) {
+                    } else if (func_08856F7C(D_089CC438) && !func_0884FB38(D_089CC438, 0xD1)) {
                         *(s32 *)(arg0 + 0xD8) = 2;
                         *(s8 *)(arg0 + 0x8D) = 4;
                         *(s32 *)(arg0 + 0xE0) = 90;
@@ -287,7 +287,7 @@ extern "C" void func_09A62C98_arcade_task(char *arg0) {
     func_09A6B790_arcade_task(arg0, 0);
     func_09A6CA08_arcade_task(arg0);
     func_09A6CEB0_arcade_task(arg0, func_09A6E348_arcade_task(arg0, D_089B7EEC));
-    if (func_0884FB38(D_089CC438, 6) != 0) {
+    if (func_0884FB38(D_089CC438, 6)) {
         if (*(s16 *)(arg0 + 0x198) > 0) {
             names[0] = D_089B7E9A;
         } else {

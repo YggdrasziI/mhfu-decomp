@@ -48,7 +48,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09C121B0 *D_09C121B0;
 extern Unk09D19760 *D_09D19760;
 
-extern s32 func_088DE060(Unk09A4F0D0 *, u8);
+extern s8 func_088DE060(Unk09A4F0D0 *, u8);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);

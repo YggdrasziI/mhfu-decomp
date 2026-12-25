@@ -22,12 +22,12 @@ typedef struct Rec {
 } Rec;
 
 extern Unk08A62C54 *D_08A62C54;
-extern s32 func_0882747C(Unk089CBBEC *, char *, Rec *, s32);
-extern s8 func_0885CF9C(Unk08A62C54 *, char *, u8);
-extern s8 func_0885D1D4(Unk08A62C54 *, char *, u8);
-extern u8 func_088D6AC8(UnkObj_A *, s32);
+extern "C" bool func_0882747C(Unk089CBBEC *, char *, Rec *, s32);
+extern "C" s8 func_0885CF9C(Unk08A62C54 *, char *, u8);
+extern "C" s32 func_0885D1D4(Unk08A62C54 *, char *, u8);
+extern "C" u8 func_088D6AC8(UnkObj_A *, s32);
 
-s32 func_08827194(Unk089CBBEC *arg0, char *arg1, Rec *r, s32 arg3) {
+extern "C" bool func_08827194(Unk089CBBEC *arg0, char *arg1, Rec *r, s32 arg3) {
     Rec *e;
     s32 n;
     u32 i;

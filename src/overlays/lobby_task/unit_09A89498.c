@@ -14,7 +14,7 @@ typedef signed int s32;
 extern Unk089CC438 *D_089CC438;
 extern u16 *D_089B1EBC[];
 
-extern s32 func_0884FB38(Unk089CC438 *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
 extern s8 func_09A87680_lobby_task(Unk09B23820 *);
 extern u16 func_09A89DC0_lobby_task(Unk09B23820 *, s8, s32);

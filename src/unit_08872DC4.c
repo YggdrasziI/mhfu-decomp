@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef struct { char b[8]; } E8;
 
-u16 func_08872DC4(Unk08A62C7C *arg0, s32 arg1) {
+s32 func_08872DC4(Unk08A62C7C *arg0, s32 arg1) {
     return arg0->unk738[arg1].unk4;
 }
 
@@ -17,6 +17,6 @@ s16 func_08872DD4(Unk08A62C7C *arg0, s32 arg1) {
     return arg0->unk738[arg1].unk6;
 }
 
-s16 func_08872DE4(Unk08A62C7C *arg0, s32 arg1) {
+s32 func_08872DE4(Unk08A62C7C *arg0, s32 arg1) {
     return arg0->unk728[arg1].unk6;
 }

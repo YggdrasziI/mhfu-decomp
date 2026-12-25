@@ -115,7 +115,7 @@ extern Vec D_09D62550_em75[];
 extern Node *func_09B66C68(Unk09C18FD0 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09B67638(Obj *, s32);
 extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);

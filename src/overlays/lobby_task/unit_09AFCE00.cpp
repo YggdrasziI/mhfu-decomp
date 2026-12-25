@@ -60,7 +60,7 @@ struct Obj : C {
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern u32 func_088900C4(Unk08A631A0 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void set_pm(Obj *o) {

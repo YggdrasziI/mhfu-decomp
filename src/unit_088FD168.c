@@ -8,6 +8,6 @@
 typedef unsigned char u8;
 typedef int s32;
 
-u8 func_088FD168(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1) {
+s32 func_088FD168(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1) {
     return arg1->unk98;
 }

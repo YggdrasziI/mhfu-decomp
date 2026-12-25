@@ -19,7 +19,7 @@ extern Unk09AAD6E8 *D_09AAD6E8_download_task;
 extern void func_09A6CB90_download_task(void);
 extern s32 func_09A6F8F0_download_task(void);
 extern void func_09A6EE38_download_task(void);
-extern s32 func_09A97748_download_task(s32, void *);
+extern void func_09A97748_download_task(s32, void *);
 extern s32 func_09A6FDF0_download_task(void);
 
 void func_09A6C430_download_task(void) {
