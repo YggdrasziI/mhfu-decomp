@@ -68,8 +68,8 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: stage130_header, linker_section_order: .text }
       - [0x040, pad, pad_09D63040]
-      - [0x080, c, overlays/stage130/unit_09D63080]
-      - [0xB8, c, overlays/stage130/unit_09D630B8]
+      - [0x080, cpp, overlays/stage130/unit_09D63080]
+      - [0xB8, cpp, overlays/stage130/unit_09D630B8]
       - [0x118, cpp, overlays/stage130/unit_09D63118]
       - [0x278, c, overlays/stage130/unit_09D63278]
       - [0x288, c, overlays/stage130/unit_09D63288]
@@ -77,7 +77,7 @@ segments:
       - [0x2E8, c, overlays/stage130/unit_09D632E8]
       - [0x308, c, overlays/stage130/unit_09D63308]
       - [0x310, c, overlays/stage130/unit_09D63310]
-      - [0x320, c, overlays/stage130/unit_09D63320]
+      - [0x320, cpp, overlays/stage130/unit_09D63320]
       - [0x328, c, overlays/stage130/unit_09D63328]
       - [0x338, c, overlays/stage130/unit_09D63338]
       - [0x340, c, overlays/stage130/unit_09D63340]

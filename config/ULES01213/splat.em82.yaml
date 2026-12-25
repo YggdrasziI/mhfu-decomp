@@ -69,8 +69,8 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: em82_header, linker_section_order: .text }
       - [0x040, pad, pad_09D1A1C0]
-      - [0x080, c, overlays/em82/unit_09D1A200]
-      - [0xB8, c, overlays/em82/unit_09D1A238]
+      - [0x080, cpp, overlays/em82/unit_09D1A200]
+      - [0xB8, cpp, overlays/em82/unit_09D1A238]
       - [0x118, c, overlays/em82/unit_09D1A298]
       - [0x210, c, overlays/em82/unit_09D1A390]
       - [0x218, c, overlays/em82/unit_09D1A398]
@@ -238,7 +238,7 @@ segments:
       - [0x16578, cpp, overlays/em82/unit_09D306F8]
       - [0x165E8, c, overlays/em82/unit_09D30768]
       - [0x165F0, cpp, overlays/em82/unit_09D30770]
-      - [0x16638, c, overlays/em82/unit_09D307B8]
+      - [0x16638, cpp, overlays/em82/unit_09D307B8]
       - [0x16694, pad, pad_09D30814]
       - [0x16700, .data, overlays/em82/unit_09D30880]
       - [0x16BA0, .data, overlays/em82/unit_09D24420]  # initialised local arrays 0x09D30D20 (16 bytes) and 0x09D30D30 (8 bytes)

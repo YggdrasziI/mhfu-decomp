@@ -68,8 +68,8 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: em55_header, linker_section_order: .text }
       - [0x040, pad, pad_09D1A1C0]
-      - [0x080, c, overlays/em55/unit_09D1A200]
-      - [0xB8, c, overlays/em55/unit_09D1A238]
+      - [0x080, cpp, overlays/em55/unit_09D1A200]
+      - [0xB8, cpp, overlays/em55/unit_09D1A238]
       - [0x118, cpp, overlays/em55/unit_09D1A298]
       - [0x1C0, c, overlays/em55/unit_09D1A340]
       - [0x1C8, cpp, overlays/em55/unit_09D1A348]

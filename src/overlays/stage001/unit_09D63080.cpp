@@ -1,0 +1,9 @@
+/* unit_09D63080: module stage001 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D63080_stage001.
+ */
+#include "unk_areas.h"
+
+#pragma exceptions off
+
+Unk089BF6C4::Unk089BF6C4() {
+}
