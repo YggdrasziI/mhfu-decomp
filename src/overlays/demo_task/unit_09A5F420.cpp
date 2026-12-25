@@ -1,6 +1,7 @@
 /* unit_09A5F420: 0x09A5F420-0x09A5F670, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F420_demo_task.
  */
+#include "unk_demo.h"
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_sound.h"
@@ -29,10 +30,10 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 extern s32 __ptmf_test(f32 *);
 extern void func_088B96D8(Unk089CC434 *, s32, char *);
-extern u8 func_09C190F0(char *);
+extern u8 func_09C190F0(Unk09C1B720 *);
 extern s32 func_0885115C(Unk089CC438 *);
 extern void func_0888051C(Unk08A62D8C *);
 extern void func_08880660(Unk08A62D8C *);
@@ -87,7 +88,7 @@ void func_09A5F420_demo_task(char *arg0) {
         }
     }
     *(s32 *)(arg0 + 0x1C) = 0;
-    if (*(s32 *)(D_09C1B720 + 8) == 0) {
+    if (D_09C1B720->unk8 == 0) {
         F3 sp24;
 
         sp24.a = D_09A61B90_demo_task.a;

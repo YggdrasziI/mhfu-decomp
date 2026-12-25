@@ -1,6 +1,7 @@
 /* unit_09C19B10: 0x09C19B10-0x09C1A130, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C19B10_demo_sub.
  */
+#include "unk_demo.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_main.h"
@@ -91,7 +92,7 @@ extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
 static inline void submitC(Unk08A62C40 *list, PktC *pkt, s32 layer) { SUBMIT_BODY(10) }
 static inline void submitD(Unk08A62C40 *list, PktD *pkt, s32 layer) { SUBMIT_BODY(12) }
 
-void func_09C19B10_demo_sub(char *arg0, s32 arg1) {
+void func_09C19B10_demo_sub(Unk09C1B720 *arg0, s32 arg1) {
     Tex tex;
     PktD d;
     PktC c;

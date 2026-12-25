@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F8B0, overlay cont_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_cont_task.
  */
+#include "unk_demo.h"
 #include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_draw.h"
@@ -31,7 +32,7 @@ extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A44C60 *D_09A44C60;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 extern s32 D_09A5FA80_cont_task[];
 extern F2 D_09A5FC00_cont_task;
 extern f32 D_09A5FC08_cont_task;
@@ -51,7 +52,7 @@ extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern s32 func_088BC7F0(Unk09A44C60 *);
 extern void func_088BA860(Unk09A44C60 *);
 extern void func_088C13E8(Unk09A44C60 *);
-extern void func_09C19228(char *);
+extern void func_09C19228(Unk09C1B720 *);
 extern void func_08866D40(Unk08A62C5C *);
 extern void func_088669F4(Unk08A62C5C *);
 extern void func_088665A8(Unk08A62C5C *);
@@ -65,9 +66,9 @@ extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
 extern s32 func_08850868(Unk089CC438 *, u16);
 extern void func_08850910(Unk089CC438 *);
 extern void func_088607F8(Unk08A62C58 *);
-extern void func_09C19440(char *, s32);
-extern void func_09C19838(char *);
-extern void func_09C19B10(char *, s32);
+extern void func_09C19440(Unk09C1B720 *, s32);
+extern void func_09C19838(Unk09C1B720 *);
+extern void func_09C19B10(Unk09C1B720 *, s32);
 
 static inline s32 busy(void) {
     s32 st = D_089CC01C->unk1C;

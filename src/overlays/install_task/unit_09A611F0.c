@@ -1,6 +1,7 @@
 /* unit_09A611F0: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A611F0_install_task.
  */
+#include "unk_demo.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 
@@ -9,12 +10,12 @@ typedef int s32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_09C19440(char *, s32);
-extern void func_09C19838(char *);
-extern void func_09C19B10(char *, s32);
+extern void func_09C19440(Unk09C1B720 *, s32);
+extern void func_09C19838(Unk09C1B720 *);
+extern void func_09C19B10(Unk09C1B720 *, s32);
 
 void func_09A611F0_install_task(s32 arg0) {
     Unk089CBBEC *p = D_089CBBEC;

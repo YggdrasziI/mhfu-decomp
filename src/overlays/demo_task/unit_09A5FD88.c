@@ -1,6 +1,7 @@
 /* unit_09A5FD88: 0x09A5FD88-0x09A60058, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FD88_demo_task.
  */
+#include "unk_demo.h"
 #include "unk_task.h"
 
 /* func_09A5FD88_demo_task: state machine step of the demo task (state at +0x1C). */
@@ -20,10 +21,10 @@ extern F2 D_09A61C10_demo_task;
 extern f32 D_09A61C18_demo_task;
 extern Unk089CC01C *D_089CC01C;
 extern s32 D_08A62C6C;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 extern s32 __ptmf_test(f32 *);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
-extern void func_09C19440(char *, s32);
+extern void func_09C19440(Unk09C1B720 *, s32);
 
 static inline u8 busy(void) {
     s32 st = D_089CC01C->unk1C;

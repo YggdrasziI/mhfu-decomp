@@ -6,6 +6,7 @@
  *
  * C++: the flag test is a bool conversion.
  */
+#include "unk_demo.h"
 #include "unk_task.h"
 #include "unk_main.h"
 #include "unk_save.h"
@@ -28,7 +29,7 @@ extern float D_089A8A30;
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A44C60 *D_09A44C60;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 extern Unk08A631A0 *D_08A631A0;
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_08890144(Unk08A631A0 *, unsigned short, s32);

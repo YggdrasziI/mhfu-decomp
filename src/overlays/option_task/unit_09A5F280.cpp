@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5FB60, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_option_task.
  */
+#include "unk_demo.h"
 #include "unk_queue.h"
 #include "unk_pad.h"
 #include "unk_task.h"
@@ -34,7 +35,7 @@ extern s32 D_08A62C74;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09A44C60 *D_09A44C60;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 extern s32 D_09A1DB50;
 extern char D_09A60D80_option_task[];
 extern char D_09A60C00_option_task[];
@@ -61,9 +62,9 @@ extern s32 func_088BD75C(Unk09A44C60 *);
 extern void func_08880760(Unk08A62D8C *, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
 extern s32 func_088902A8(Unk08A631A0 *);
-extern void func_09C19228(char *);
-extern u8 func_09C190F0(char *);
-extern s32 func_09C1A130(char *);
+extern void func_09C19228(Unk09C1B720 *);
+extern u8 func_09C190F0(Unk09C1B720 *);
+extern s32 func_09C1A130(Unk09C1B720 *);
 extern s32 func_0885115C(Unk089CC438 *);
 extern void func_09A5FB60_option_task(char *, s32, s32);
 extern void func_09A5FD10_option_task(char *);

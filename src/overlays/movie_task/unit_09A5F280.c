@@ -7,6 +7,7 @@
  * func_09A5F280_movie_task and func_09A5F580_movie_task pass their second argument on to
  * func_088901E0 ($a1 is not set before the call).
  */
+#include "unk_demo.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -29,17 +30,17 @@ extern s32 D_09A5F700_movie_task;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09C1C0C8;
+extern Unk09C1C0C8 *D_09C1C0C8;
 extern s32 __ptmf_test(f32 *);
 extern s32 sceKernelSetEventFlag(s32, u32);
 extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, s32);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern u8 func_08890284(char *, u16, s32);
-extern void func_09C1A248(char *, s32);
-extern void func_09C1A2D0(char *);
-extern void func_09C1A308(char *, s32);
-extern void func_09C1A358(char *);
+extern void func_09C1A248(Unk09C1C0C8 *, s32);
+extern void func_09C1A2D0(Unk09C1C0C8 *);
+extern void func_09C1A308(Unk09C1C0C8 *, s32);
+extern void func_09C1A358(Unk09C1C0C8 *);
 
 void func_09A5F280_movie_task(char *arg0, s32 arg1) {
     F3 sp14;
@@ -105,13 +106,13 @@ void func_09A5F380_movie_task(char *arg0) {
         if (n < 0) {
             *(s32 *)(arg0 + 0x1C) = state + 1;
             if (*(u8 *)D_09C1C0C8 != 0) {
-                sceKernelSetEventFlag(*(s32 *)(D_09C1C0C8 + 0x830), 8);
+                sceKernelSetEventFlag(D_09C1C0C8->unk830, 8);
             }
         } else {
-            char *p = D_09C1C0C8;
+            Unk09C1C0C8 *p = D_09C1C0C8;
 
-            *(u32 *)(p + 0x984) = (u32)(*(s32 *)(p + 0x988) * n) >> 4;
-            *(s32 *)(p + 0x98C) = n;
+            p->unk984 = (u32)(p->unk988 * n) >> 4;
+            p->unk98C = n;
         }
         /* fall through */
     case 3:

@@ -1,6 +1,7 @@
 /* unit_09A61530: 0x09A61530-0x09A61B64, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A61530_demo_task.
  */
+#include "unk_demo.h"
 #include "unk_task.h"
 #include "unk_text.h"
 #include "unk_sound.h"
@@ -31,15 +32,15 @@ extern Unk08A631A8 *D_08A631A8;
 extern s32 D_08A62C74;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 extern u16 D_089ACAEC[];
 
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
-extern void func_09C19440(char *, s32);
-extern void func_09C19838(char *);
-extern void func_09C19B10(char *, s32);
+extern void func_09C19440(Unk09C1B720 *, s32);
+extern void func_09C19838(Unk09C1B720 *);
+extern void func_09C19B10(Unk09C1B720 *, s32);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
@@ -167,7 +168,7 @@ void func_09A61530_demo_task(char *arg0) {
         break;
     case 5:
         if (busy() == 0) {
-            *(s32 *)(D_09C1B720 + 0x8) = 1;
+            D_09C1B720->unk8 = 1;
             *(u8 *)(arg0 + 0x11) = 1;
             *(s32 *)(arg0 + 0x18) = 2;
         }

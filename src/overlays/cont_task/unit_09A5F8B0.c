@@ -1,6 +1,7 @@
 /* unit_09A5F8B0: 0x09A5F8B0-0x09A5FA5C, overlay cont_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F8B0_cont_task.
  */
+#include "unk_demo.h"
 #include "unk_game.h"
 
 /* func_09A5F8B0_cont_task: state machine step (state at +0x1C), same shape as
@@ -13,13 +14,13 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
-extern char *D_09C1C0C8;
+extern Unk09C1C0C8 *D_09C1C0C8;
 extern s32 D_09A5FD00_cont_task;
 extern s32 sceKernelSetEventFlag(s32, u32);
-extern void func_09C1A248(char *, s32);
-extern void func_09C1A2D0(char *);
-extern void func_09C1A308(char *, s32);
-extern void func_09C1A358(char *);
+extern void func_09C1A248(Unk09C1C0C8 *, s32);
+extern void func_09C1A2D0(Unk09C1C0C8 *);
+extern void func_09C1A308(Unk09C1C0C8 *, s32);
+extern void func_09C1A358(Unk09C1C0C8 *);
 
 void func_09A5F8B0_cont_task(char *arg0) {
     s32 state = *(s32 *)(arg0 + 0x1C);
@@ -52,13 +53,13 @@ void func_09A5F8B0_cont_task(char *arg0) {
         if (n < 0) {
             *(s32 *)(arg0 + 0x1C) = state + 1;
             if (*(u8 *)D_09C1C0C8 != 0) {
-                sceKernelSetEventFlag(*(s32 *)(D_09C1C0C8 + 0x830), 8);
+                sceKernelSetEventFlag(D_09C1C0C8->unk830, 8);
             }
         } else {
-            char *p = D_09C1C0C8;
+            Unk09C1C0C8 *p = D_09C1C0C8;
 
-            *(u32 *)(p + 0x984) = (u32)(*(s32 *)(p + 0x988) * n) >> 4;
-            *(s32 *)(p + 0x98C) = n;
+            p->unk984 = (u32)(p->unk988 * n) >> 4;
+            p->unk98C = n;
         }
         /* fall through */
     case 3:

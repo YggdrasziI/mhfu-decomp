@@ -1,6 +1,7 @@
 /* unit_09A5F500: 0x09A5F500-0x09A601B8, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F500_gallery_task.
  */
+#include "unk_demo.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_text.h"
@@ -69,7 +70,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09A44C60 *D_09A44C60;
 extern Unk09A0B540 *D_09A0B540;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 extern u16 D_089ACAF8[];
 extern u16 D_089ACB74[];
 extern u16 D_089ACBF0;
@@ -86,14 +87,14 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern s32 func_088BD75C(Unk09A44C60 *);
 extern void func_088BA860(Unk09A44C60 *);
 extern void func_08880760(Unk08A62D8C *, s32);
-extern void func_09C19228(char *);
+extern void func_09C19228(Unk09C1B720 *);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int strcpy(char *, char *);
-extern void func_09C19440(char *, s32);
-extern void func_09C19838(char *);
-extern void func_09C19B10(char *, s32);
+extern void func_09C19440(Unk09C1B720 *, s32);
+extern void func_09C19838(Unk09C1B720 *);
+extern void func_09C19B10(Unk09C1B720 *, s32);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);

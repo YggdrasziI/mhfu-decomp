@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_demo.h"
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_sound.h"
@@ -25,15 +26,15 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CC434 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, s32);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern u8 func_08890284(s32, u16, s32);
 extern void func_08882A74(Unk08A62D8C *, s32, s32);
-extern u8 func_09C190F0(char *);
-extern u8 func_09C19270(char *);
+extern u8 func_09C190F0(Unk09C1B720 *);
+extern u8 func_09C19270(Unk09C1B720 *);
 
 void func_088B9E90(char *arg0, s32 arg1) {
     T t;
@@ -79,7 +80,7 @@ void func_088B9E90(char *arg0, s32 arg1) {
         *(s32 *)(arg0 + 0x1C) += 1;
     case 6:
         func_08882A74(D_08A62D8C, 5, 1);
-        *(s32 *)(D_09C1B720 + 8) = 0;
+        D_09C1B720->unk8 = 0;
         *(s32 *)(arg0 + 0x1C) += 1;
     default:
         *(s32 *)(arg0 + 0x1C) = 0;

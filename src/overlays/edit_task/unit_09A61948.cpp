@@ -1,6 +1,7 @@
 /* unit_09A61948: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61948_edit_task.
  */
+#include "unk_demo.h"
 #include "unk_task.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -22,7 +23,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 
 extern void func_0884FAC4(char *, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
@@ -36,8 +37,8 @@ extern void func_088669F4(Unk08A62C5C *);
 extern void func_08866D40(Unk08A62C5C *);
 extern void func_08867048(Unk08A62C5C *, u8);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
-extern void func_09C19228(char *);
-extern void func_09C19440(char *, s32);
+extern void func_09C19228(Unk09C1B720 *);
+extern void func_09C19440(Unk09C1B720 *, s32);
 }
 
 static inline bool busy(void) {

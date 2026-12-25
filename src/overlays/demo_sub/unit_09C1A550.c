@@ -1,6 +1,7 @@
 /* unit_09C1A550: 0x09C1A550-0x09C1A6B8, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1A550_demo_sub.
  */
+#include "unk_demo.h"
 #include "unk_draw.h"
 
 /* Thread entry (an infinite loop, no return) started by func_09C1AAB0_demo_sub:
@@ -32,11 +33,11 @@ extern s32 sceMpegAtracDecode(char *, char *, s32, s32);
 extern int sceDisplaySetFrameBuf(s32, s32, s32, s32);
 extern s32 func_08897AE0(s32, s32, s32, s32);
 
-#define EVF(s) (*(s32 *)((s) + 0x830))
+#define EVF(s) ((s)->unk830)
 #define NOT_MATCH 0x800201AF
 
-void func_09C1A550_demo_sub(s32 args, char **argp) {
-    char *s;
+void func_09C1A550_demo_sub(s32 args, Unk09C1C0C8 **argp) {
+    Unk09C1C0C8 *s;
     s32 started;
     s32 n;
     s32 avail;
@@ -51,7 +52,7 @@ void func_09C1A550_demo_sub(s32 args, char **argp) {
             sceKernelSetEventFlag(EVF(s), 0x10);
             sceKernelExitThread(0);
         }
-        n = *(s32 *)(s + 0x814) - *(s32 *)(s + 0x80C);
+        n = *(s32 *)&s->unk814 - s->unk80C;
         if (n <= 0 || sceKernelPollEventFlag(EVF(s), 4, 0, 0) != NOT_MATCH) {
             if (!started) {
                 sceKernelSetEventFlag(EVF(s), 2);
@@ -61,7 +62,7 @@ void func_09C1A550_demo_sub(s32 args, char **argp) {
             sceKernelSetEventFlag(EVF(s), 0x10);
             sceKernelExitThread(0);
         }
-        avail = sceMpegRingbufferAvailableSize(s + 0x840);
+        avail = sceMpegRingbufferAvailableSize(s->unk840);
         if (avail > 0) {
             k = 0x20;
             if (avail < 0x20) {
@@ -70,7 +71,7 @@ void func_09C1A550_demo_sub(s32 args, char **argp) {
             if (n < k) {
                 k = n;
             }
-            *(s32 *)(s + 0x80C) += sceMpegRingbufferPut(s + 0x840, k, avail);
+            s->unk80C += sceMpegRingbufferPut(s->unk840, k, avail);
         } else if (!started) {
             sceKernelSetEventFlag(EVF(s), 2);
             started = 1;

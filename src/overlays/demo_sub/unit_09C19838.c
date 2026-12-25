@@ -1,6 +1,7 @@
 /* unit_09C19838: 0x09C19838-0x09C19B10, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C19838_demo_sub.
  */
+#include "unk_demo.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
 
@@ -37,7 +38,7 @@ extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 extern void func_0885980C(Unk08A62C40 *, u32 *);
 
-void func_09C19838_demo_sub(char *arg0) {
+void func_09C19838_demo_sub(Unk09C1B720 *arg0) {
     Tex tex;
     u32 *p;
     u32 off;

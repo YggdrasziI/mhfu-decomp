@@ -1,6 +1,7 @@
 /* unit_09A60590: 0x09A60590-0x09A609F0, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A60590_demo_task.
  */
+#include "unk_demo.h"
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_heap.h"
@@ -25,7 +26,7 @@ extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
 extern Unk09A0B540 *D_09A0B540;
 extern s32 D_09A1DB50;
-extern char *D_09C1B720;
+extern Unk09C1B720 *D_09C1B720;
 extern s32 D_09A61C60_demo_task[];
 extern F2 D_09A61C78_demo_task;
 extern f32 D_09A61C80_demo_task;
@@ -59,7 +60,7 @@ void func_09A60590_demo_task(char *arg0) {
 
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
-        if (*(s32 *)(D_09C1B720 + 8) != 0) {
+        if (D_09C1B720->unk8 != 0) {
             *(s32 *)(arg0 + 0x1C) = -1;
             return;
         }

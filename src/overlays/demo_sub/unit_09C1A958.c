@@ -1,6 +1,7 @@
 /* unit_09C1A958: 0x09C1A958-0x09C1AAB0, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1A958_demo_sub.
  */
+#include "unk_demo.h"
 #include "unk_draw.h"
 
 /* Thread entry (an infinite loop, no return) started by func_09C1AAB0_demo_sub:
@@ -32,11 +33,11 @@ extern s32 sceMpegAtracDecode(char *, char *, s32, s32);
 extern int sceDisplaySetFrameBuf(s32, s32, s32, s32);
 extern s32 func_08897AE0(s32, s32, s32, s32);
 
-#define EVF(s) (*(s32 *)((s) + 0x830))
+#define EVF(s) ((s)->unk830)
 #define NOT_MATCH 0x800201AF
 
-void func_09C1A958_demo_sub(s32 args, char **argp) {
-    char *s;
+void func_09C1A958_demo_sub(s32 args, Unk09C1C0C8 **argp) {
+    Unk09C1C0C8 *s;
     s32 out;
     u8 buf;
     s32 first;
@@ -52,18 +53,18 @@ void func_09C1A958_demo_sub(s32 args, char **argp) {
             sceKernelSetEventFlag(EVF(s), 0x20);
             sceKernelExitThread(0);
         }
-        r = sceMpegGetAtracAu(s + 0x83C, *(s32 *)(s + 0x8EC), s + 0x938, 0);
+        r = sceMpegGetAtracAu((char *)&s->unk83C, s->unk8EC, (char *)&s->unk938, 0);
         if (r == 0) {
-            out = *(s32 *)(s + 0x8E0) + (buf << 13);
-            sceMpegAtracDecode(s + 0x83C, s + 0x938, out, first);
-            v = *(s32 *)(s + 0x93C);
+            out = s->unk8E0 + (buf << 13);
+            sceMpegAtracDecode((char *)&s->unk83C, (char *)&s->unk938, out, first);
+            v = s->unk938.unk4;
             if (v != -1) {
-                *(s32 *)(s + 0x838) = v;
+                s->unk838 = v;
             } else {
-                *(s32 *)(s + 0x838) += 0x1054;
+                s->unk838 += 0x1054;
             }
             if (first == 0) {
-                func_08897AE0(0, *(s32 *)(s + 0x984), *(s32 *)(s + 0x984), out);
+                func_08897AE0(0, *(s32 *)&s->unk984, *(s32 *)&s->unk984, out);
                 buf ^= 1;
             }
             first = 0;

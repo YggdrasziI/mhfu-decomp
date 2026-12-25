@@ -1,6 +1,7 @@
 /* unit_09C1A130: 0x09C1A130-0x09C1A248, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1A130_demo_sub.
  */
+#include "unk_demo.h"
 #include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_main.h"
@@ -25,24 +26,24 @@ extern Unk09A0B540 *D_09A0B540;
 extern s32 func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08831188(Unk089CBBEC *);
 
-u8 func_09C1A130_demo_sub(char *arg0) {
+u8 func_09C1A130_demo_sub(Unk09C1B720 *arg0) {
     u8 r;
     u16 id;
 
     r = 0;
-    switch (*(s32 *)(arg0 + 0x4)) {
+    switch (arg0->unk4) {
     case 0:
         D_089CC434->vfunc_34(D_09C1AE80_demo_sub[D_08A631A0->unkF7A574], (void *)func_08898898(D_09A0B540, 0), -1, 0, 0, 1);
-        (*(s32 *)(arg0 + 0x4))++;
+        (arg0->unk4)++;
         break;
     case 1:
         if (D_089CC434->vfunc_38() == 0) {
-            (*(s32 *)(arg0 + 0x4))++;
+            (arg0->unk4)++;
         }
         break;
     case 2:
         if (func_08831188(D_089CBBEC) == 1) {
-            *(s32 *)(arg0 + 0x4) = 0;
+            arg0->unk4 = 0;
             r = 1;
         }
         break;
