@@ -411,7 +411,7 @@ extern "C" void func_09D1A318_em20(Unk09AC46B0 *p) {
             break;
         case 6:
             if (p->unk1E8 == 0x14 || p->unk1E8 == 0x27) {
-                if (q->b4B != 0 && p->unk5B2 >= 2) {
+                if (q->b4B != 0 && p->unk57C[6].unk6 >= 2) {
                     p->vfunc_88(4, 0x14, 2);
                     break;
                 }
@@ -424,7 +424,7 @@ extern "C" void func_09D1A318_em20(Unk09AC46B0 *p) {
             p->vfunc_88(4, 3, 2);
             break;
         default:
-            if (((Ent *)&p->unk580)[i].b2 >= 2) {
+            if (p->unk57C[i].unk6 >= 2) {
                 if (i != 3) {
                     p->vfunc_88(4, 5, 2);
                 } else {
@@ -448,7 +448,7 @@ extern "C" void func_09D1A318_em20(Unk09AC46B0 *p) {
     case 14:
         break;
     }
-    if ((p->unk1E8 == 6 || p->unk1E8 == 0x26) && p->unk5B2 >= 2) {
+    if ((p->unk1E8 == 6 || p->unk1E8 == 0x26) && p->unk57C[6].unk6 >= 2) {
         func_09AD7F48(p, 1);
     }
     if (D_089CC438->unk6AF12 == 0x277E && (u8)func_0884FB38(D_089CC438, 0x143) == 0) {

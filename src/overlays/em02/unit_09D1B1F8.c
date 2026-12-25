@@ -87,13 +87,13 @@ void func_09D1B1F8_em02(Unk09AC46B0 *p, s32 a1, s16 a2, UnkObj_A_50_8 *a3) {
         switch ((s16)a2) {
         case 0:
         case 1:
-            if (p->unk5AA >= 3) ((u8 *)a3)[3] = 0;
+            if (p->unk57C[5].unk6 >= 3) ((u8 *)a3)[3] = 0;
             break;
         case 2:
-            if (p->unk5AA >= 1) ((u8 *)a3)[3] = 0;
+            if (p->unk57C[5].unk6 >= 1) ((u8 *)a3)[3] = 0;
             break;
         case 3:
-            if (p->unk5AA >= 2) ((u8 *)a3)[3] = 0;
+            if (p->unk57C[5].unk6 >= 2) ((u8 *)a3)[3] = 0;
             break;
         }
         break;
@@ -101,29 +101,29 @@ void func_09D1B1F8_em02(Unk09AC46B0 *p, s32 a1, s16 a2, UnkObj_A_50_8 *a3) {
         switch ((s16)a2) {
         case 1:
         case 5:
-            if (p->unk5BA >= 5) v = 2; else v = 1;
+            if (p->unk57C[7].unk6 >= 5) v = 2; else v = 1;
             if (hi) v += 8;
             ((u8 *)a3)[8] = v;
             break;
         case 3:
         case 8:
-            if (p->unk582 >= 1) ((u8 *)a3)[3] = 0;
+            if (p->unk57C[0].unk6 >= 1) ((u8 *)a3)[3] = 0;
             break;
         }
         break;
     case 4:
         switch ((s16)a2) {
         case 1:
-            if (p->unk5AA < 3) ((u8 *)a3)[3] = 0;
+            if (p->unk57C[5].unk6 < 3) ((u8 *)a3)[3] = 0;
             break;
         case 2:
-            if (p->unk5AA >= 2 || p->unk5AA < 1) ((u8 *)a3)[3] = 0;
+            if (p->unk57C[5].unk6 >= 2 || p->unk57C[5].unk6 < 1) ((u8 *)a3)[3] = 0;
             break;
         case 3:
-            if (p->unk5AA < 2) ((u8 *)a3)[3] = 0;
+            if (p->unk57C[5].unk6 < 2) ((u8 *)a3)[3] = 0;
             break;
         case 0:
-            if (p->unk582 < 1) ((u8 *)a3)[3] = 0;
+            if (p->unk57C[0].unk6 < 1) ((u8 *)a3)[3] = 0;
             break;
         }
         break;

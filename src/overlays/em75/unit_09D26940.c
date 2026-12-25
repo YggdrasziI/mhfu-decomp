@@ -18,12 +18,6 @@ typedef struct Mtx {
     Vec row[4];
 } Mtx;
 
-typedef struct Ent {
-    char pad[0x3C];
-    u16 flags;
-    char pad2[2];
-} Ent;
-
 extern void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern Mtx *func_08865F68(Unk09AC46B0 *, s32);
 extern void func_09AD7A08(Unk09AC46B0 *o, void *p, s32 a);

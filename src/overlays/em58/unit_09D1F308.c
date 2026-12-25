@@ -18,7 +18,7 @@ typedef float f32;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_09AC92B0(UnkObj_A *p, s32 a, s32 b);
+extern void func_09AC92B0(Unk09AC46B0 *p, s32 a, s32 b);
 extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
@@ -32,7 +32,7 @@ extern void func_09D1B0C0_em58(Unk09AC46B0 *p);
 
 void func_09D1F308_em58(Unk09AC46B0 *p) {
     p->unk2BA = 5;
-    func_09AC92B0((UnkObj_A *)p, 0, 0);
+    func_09AC92B0(p, 0, 0);
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

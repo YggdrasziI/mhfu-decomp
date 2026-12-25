@@ -106,7 +106,7 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
                         break;
                     }
                     func_09AB9FC8((UnkObj_A *)s, s->unk542, &v0, 0);
-                    r = ((f32 *)((char *)s + 0x668))[s->unk542];
+                    r = ((f32 *)(s->unk668))[s->unk542];
                     if (r <= 1000.0f) {
                         if (v0.y <= s->unk204 + 50.0f) {
                             a1 = 8;
@@ -148,7 +148,7 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
                         break;
                     }
                     func_09AB9FC8((UnkObj_A *)s, s->unk542, &v1, 0);
-                    r = ((f32 *)((char *)s + 0x668))[s->unk542];
+                    r = ((f32 *)(s->unk668))[s->unk542];
                     if (r <= 1000.0f) {
                         if (v1.y <= s->unk204 + 50.0f) {
                             a1 = 0x10;

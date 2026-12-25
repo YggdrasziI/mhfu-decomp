@@ -13,25 +13,10 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Self {
-    char pad0[0x29A];
-    u16 group; /* 0x29A */
-    char pad29C[0x322 - 0x29C];
-    u16 counter; /* 0x322 */
-    char pad324[0x503 - 0x324];
-    u8 mask; /* 0x503 */
-    char pad504[0x511 - 0x504];
-    u8 sel; /* 0x511 */
-    char pad512[0x554 - 0x512];
-    s32 score[4]; /* 0x554 */
-    char pad564[0x658 - 0x564];
-    f32 val[4]; /* 0x658 */
-} Self;
-
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
+s32 func_09ABA3B0_game_task(Unk09AC46B0 *self, s32 ret) {
     s32 m;
     u8 buf[4];
     s32 i;
@@ -42,7 +27,7 @@ s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
     u8 flag;
     UnkObj_A *p;
 
-    if (self->mask != 0) {
+    if (self->unk503 != 0) {
         found = 0;
         for (i = 0; i < 4; i++) {
             p = func_088DCEBC(D_09A4F0C4, i);
@@ -50,25 +35,25 @@ s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
                 continue;
             }
             bit = 1 << i;
-            if ((self->mask & bit) && self->group == p->unk29A &&
+            if ((self->unk503 & bit) && self->unk29A == p->unk29A &&
                 (s32)((p->unk4 & 1) != 0) != 0) {
                 found |= (u8)bit;
             }
         }
         m = found;
         if (m == 0) {
-            self->sel = 0xFF;
+            self->unk511 = 0xFF;
             return ret;
         }
         for (i = 0, n = 0; i < 4; i++) {
-            if (self->score[i] >= 50000 && (m & (1 << i))) {
+            if (self->unk554[i] >= 50000 && (m & (1 << i))) {
                 buf[n++] = i;
             }
         }
         if (n >= 2) {
             best = buf[0];
             for (i = 1; i < n; i++) {
-                if (self->val[best] < self->val[buf[i]]) {
+                if (self->unk658[best] < self->unk658[buf[i]]) {
                     best = buf[i];
                 }
             }
@@ -76,7 +61,7 @@ s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
             best = buf[0];
         } else {
             for (i = 0, n = 0; i < 4; i++) {
-                if (self->score[i] >= 30000 && (m & (1 << i))) {
+                if (self->unk554[i] >= 30000 && (m & (1 << i))) {
                     buf[n++] = i;
                 }
             }
@@ -84,7 +69,7 @@ s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
             if (n >= 2) {
                 best = buf[0];
                 for (i = 1; i < n; i++) {
-                    if (self->val[best] < self->val[buf[i]]) {
+                    if (self->unk658[best] < self->unk658[buf[i]]) {
                         best = buf[i];
                     }
                 }
@@ -101,11 +86,11 @@ s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
                 } else if (n != 0) {
                     best = buf[0];
                     flag = 0;
-                    if (self->score[best] == 0) {
+                    if (self->unk554[best] == 0) {
                         flag = 1;
                     }
                     for (i = 1; i < n; i++) {
-                        if (self->score[best] < self->score[buf[i]]) {
+                        if (self->unk554[best] < self->unk554[buf[i]]) {
                             best = buf[i];
                             flag = 0;
                         }
@@ -117,7 +102,7 @@ s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
                             }
                         }
                         if (n != 0) {
-                            best = buf[self->counter % n];
+                            best = buf[self->unk322 % n];
                         } else {
                             best = 0xFF;
                         }
@@ -125,9 +110,9 @@ s32 func_09ABA3B0_game_task(Self *self, s32 ret) {
                 }
             }
         }
-        self->sel = best;
+        self->unk511 = best;
     } else {
-        self->sel = 0xFF;
+        self->unk511 = 0xFF;
     }
     return ret;
 }

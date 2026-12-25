@@ -35,7 +35,7 @@ void func_09ACCFF8_game_task(Unk09AC46B0 *p, s32 idx, s32 col, s32 kind) {
     }
     t = D_09BC8258_game_task[p->unk1E8];
     base = t->base;
-    slot = &((s32 *)&p->unk688)[(u8)idx];
+    slot = &((s32 *)p->unk688)[(u8)idx];
     if (*slot >= D_09BC7F60_game_task[p->unk6DA]) {
         return;
     }

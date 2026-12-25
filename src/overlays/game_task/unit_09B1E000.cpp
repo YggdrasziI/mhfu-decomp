@@ -215,7 +215,7 @@ extern "C" void func_09B1E000_game_task(Unk09AC46B0 *p) {
     }
     if (p->unk298 != 5) {
         if (p->unk1E8 == 0x43 || p->unk1E8 == 0x57) {
-            if (p->unk5AA > 0 || p->unk5B2 > 0) {
+            if (p->unk57C[5].unk6 > 0 || p->unk57C[6].unk6 > 0) {
                 if (!flag20(p)) {
                     func_09AD37F8_game_task(p, p->unk570);
                 } else {
@@ -322,7 +322,7 @@ extern "C" void func_09B1E000_game_task(Unk09AC46B0 *p) {
             case 0x57:
                 if (p->unk280 == 2) {
                     p->vfunc_88(4, 0xC, 2);
-                } else if (p->unk592 == 2) {
+                } else if (p->unk57C[2].unk6 == 2) {
                     p->vfunc_88(4, 5, 2);
                 } else {
                     p->vfunc_88(4, 0, 2);
@@ -352,7 +352,7 @@ extern "C" void func_09B1E000_game_task(Unk09AC46B0 *p) {
                 if (p->unk1E8 == 0x43 || p->unk1E8 == 0x57) {
                     t = 1;
                 }
-                if (p->unk5AA >= t) {
+                if (p->unk57C[5].unk6 >= t) {
                     switch (p->unk1E8) {
                     case 0x30:
                     case 0x56:
@@ -381,7 +381,7 @@ extern "C" void func_09B1E000_game_task(Unk09AC46B0 *p) {
                 if (p->unk1E8 == 0x43 || p->unk1E8 == 0x57) {
                     t = 1;
                 }
-                if (p->unk5B2 >= t) {
+                if (p->unk57C[6].unk6 >= t) {
                     switch (p->unk1E8) {
                     case 0x30:
                     case 0x56:
@@ -473,17 +473,17 @@ skip:
         p->unk4B7 = 0;
     }
     if (p->unk1E8 == 0x30 || p->unk1E8 == 0x56) {
-        if (p->unk5AA >= 2 && p->unk5B2 >= 2) {
+        if (p->unk57C[5].unk6 >= 2 && p->unk57C[6].unk6 >= 2) {
             func_09AD7F48_game_task(p, 2);
         }
     }
     if (p->unk1E8 == 0x43 || p->unk1E8 == 0x57) {
-        if (p->unk592 >= 2) {
+        if (p->unk57C[2].unk6 >= 2) {
             p->unk481 = 1;
         }
-        if (q->b6C != p->unk592) {
-            q->b6C = p->unk592;
-            if (p->unk592 == 2) {
+        if (q->b6C != p->unk57C[2].unk6) {
+            q->b6C = p->unk57C[2].unk6;
+            if (p->unk57C[2].unk6 == 2) {
                 if (q->b6B == 0) {
                     p->unk550 = 0x708;
                 }
@@ -502,17 +502,17 @@ skip:
                 }
             }
         }
-        if (p->unk5AA > 0 || p->unk5B2 > 0) {
+        if (p->unk57C[5].unk6 > 0 || p->unk57C[6].unk6 > 0) {
             if (p->unk1E8 == 0x43) {
                 func_09AD7F48_game_task(p, 4);
             } else {
                 func_09AD7F48_game_task(p, 2);
             }
         }
-        if (p->unk5AA > 0) {
+        if (p->unk57C[5].unk6 > 0) {
             p->unk2B8 |= 2;
         }
-        if (p->unk5B2 > 0) {
+        if (p->unk57C[6].unk6 > 0) {
             p->unk2B8 |= 4;
         }
     }

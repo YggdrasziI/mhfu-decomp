@@ -33,7 +33,7 @@ extern s32 func_09AB9FC8_game_task(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 extern s8 func_09ACCFA0_game_task(Unk09AC46B0 *self, s32 i);
 extern s32 *func_09AD2B18_game_task(UnkObj_A *self, u8 k, u8 i);
-extern void func_09AD29F8_game_task(UnkObj_A *self, s32 a, s32 b, u8 i);
+extern void func_09AD29F8_game_task(Unk09AC46B0 *self, s32 a, s32 b, u8 i);
 extern void func_09ACCFF8_game_task(Unk09AC46B0 *self, u8 i, s32 k, s32 m);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -94,45 +94,45 @@ void func_09ACCAF8_game_task(Unk09AC46B0 *self) {
         if (self->unk29A == e->unk29A && e->unk298 != 3) {
             row = D_09BC83C0_game_task[D_09BB89B0_game_task[self->unk1E8].unk14C[4]];
             func_09AB9FC8_game_task((UnkObj_A *)self, i, &t, 1);
-            *(f32 *)((char *)self + 0x658 + i * 4) = vec_dist((Vec *)&self->unk200, &t);
+            self->unk658[i] = vec_dist((Vec *)&self->unk200, &t);
             vec_set(&a, self->unk200, 0.0f, self->unk208, 1.0f);
             vec_set(&b, t.x, 0.0f, t.z, 1.0f);
-            *(f32 *)((char *)self + 0x668 + i * 4) = vec_dist(&a, &b);
-            *(u16 *)((char *)self + 0x698 + i * 2) = func_09AC8AF0_game_task((UnkObj_A *)self, &a, &b);
-            d = (f32 *)((char *)self + 0x658 + i * 4);
-            if (*d <= *(f32 *)(*(char **)((char *)self + 0x644) + 0x1C)) {
+            self->unk668[i] = vec_dist(&a, &b);
+            self->unk698[i] = func_09AC8AF0_game_task((UnkObj_A *)self, &a, &b);
+            d = &self->unk658[i];
+            if (*d <= *(f32 *)(self->unk644 + 0x1C)) {
                 bit = 1 << i;
                 self->unk6D8 |= (u8)bit;
                 k = (s8)func_09ACCFA0_game_task(self, i);
                 if (*d <= row[k]) {
-                    *(u8 *)((char *)self + 0x503) |= (u8)bit;
-                    *(s16 *)((char *)self + 0x514 + i * 2) =
+                    self->unk503 |= (u8)bit;
+                    self->unk514[i] =
                         D_09BB89B0_game_task[self->unk1E8].unk146;
                 }
-                if (self->unk678 >= *d && self->unk678 >= 0.0f) {
+                if (self->unk678[0] >= *d && self->unk678[0] >= 0.0f) {
                     s32 *r = func_09AD2B18_game_task((UnkObj_A *)self, 3, i);
-                    func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
+                    func_09AD29F8_game_task(self, r[0], r[1], i);
                     func_09ACCFF8_game_task(self, i, 0, k);
-                } else if (self->unk67C >= *d && self->unk67C >= 0.0f) {
+                } else if (self->unk678[1] >= *d && self->unk678[1] >= 0.0f) {
                     s32 *r = func_09AD2B18_game_task((UnkObj_A *)self, 4, i);
-                    func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
+                    func_09AD29F8_game_task(self, r[0], r[1], i);
                     func_09ACCFF8_game_task(self, i, 1, k);
-                } else if (self->unk680 >= *d && self->unk680 >= 0.0f) {
+                } else if (self->unk678[2] >= *d && self->unk678[2] >= 0.0f) {
                     s32 *r = func_09AD2B18_game_task((UnkObj_A *)self, 5, i);
-                    func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
+                    func_09AD29F8_game_task(self, r[0], r[1], i);
                     func_09ACCFF8_game_task(self, i, 2, k);
-                } else if (self->unk684 >= *d && self->unk684 >= 0.0f) {
+                } else if (self->unk678[3] >= *d && self->unk678[3] >= 0.0f) {
                     s32 *r = func_09AD2B18_game_task((UnkObj_A *)self, 6, i);
-                    func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
+                    func_09AD29F8_game_task(self, r[0], r[1], i);
                     func_09ACCFF8_game_task(self, i, 3, k);
                 }
             } else {
                 self->unk6D8 &= (u8)~(1 << i);
-                *(s32 *)((char *)self + 0x688 + i * 4) = 0;
+                self->unk688[i] = 0;
             }
         } else {
             self->unk6D8 &= (u8)~(1 << i);
-            *(s32 *)((char *)self + 0x688 + i * 4) = 0;
+            self->unk688[i] = 0;
         }
     } while (++i < 4);
 }

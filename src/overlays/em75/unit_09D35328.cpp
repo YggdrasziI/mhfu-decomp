@@ -368,7 +368,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
             case 6:
             case 7:
             default:
-                if (((Ent *)&p->unk580)[i].b2 >= 2) {
+                if (p->unk57C[i].unk6 >= 2) {
                     if (i == 6 || i == 7) {
                         p->vfunc_88(4, 5, 2);
                     } else {
@@ -395,7 +395,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
             case 6:
             case 7:
             default:
-                if (((Ent *)&p->unk580)[i].b2 >= 2) {
+                if (p->unk57C[i].unk6 >= 2) {
                     if (i == 6 || i == 7) {
                         p->vfunc_88(4, 5, 2);
                     } else {

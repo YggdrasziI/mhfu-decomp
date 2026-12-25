@@ -41,7 +41,7 @@ static inline void dist3(Vec *a, Vec *b, f32 *pr) {
     }
 }
 
-s32 func_09AD24A0_game_task(UnkObj_A *self) {
+s32 func_09AD24A0_game_task(Unk09AC46B0 *self) {
     s32 i;
     char *e;
     Vec a;

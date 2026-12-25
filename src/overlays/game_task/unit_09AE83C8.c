@@ -12,7 +12,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern void func_09AD0548_game_task(Unk09AC46B0 *self);
-extern s32 func_09AC92B0_game_task(UnkObj_A *p, u8 a, short b);
+extern s32 func_09AC92B0_game_task(Unk09AC46B0 *p, u8 a, short b);
 
 static inline u8 is_plain(u16 id) {
     if (id == 0xFFFF) {
@@ -51,7 +51,7 @@ void func_09AE83C8_game_task(Unk09AC46B0 *self) {
         switch (cur_id(self->unk29A)) {
         case 0x92:
         case 0x95:
-            func_09AC92B0_game_task((UnkObj_A *)self, 0, 0);
+            func_09AC92B0_game_task(self, 0, 0);
             self->unk523 = 1;
             self->unk4B4 = 5;
             self->unk35E = 5;

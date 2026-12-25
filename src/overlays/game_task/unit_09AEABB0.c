@@ -26,7 +26,7 @@ extern void func_09AF1808_game_task(Unk09AC46B0 *, f32);
 
 void func_09AEABB0_game_task(Unk09AC46B0 *o)
 {
-    char *p = (char *)o + 0x790;
+    char *p = o->unk790;
 
     switch (o->unk1D5) {
     case 0:

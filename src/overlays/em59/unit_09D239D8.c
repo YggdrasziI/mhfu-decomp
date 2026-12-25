@@ -15,7 +15,7 @@ typedef float f32;
 
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *o);
-void func_09AC92B0(UnkObj_A *o, s32 a, s32 b);
+void func_09AC92B0(Unk09AC46B0 *o, s32 a, s32 b);
 void func_09D1D8B8_em59(Unk09AC46B0 *a0);
 void func_09AC8CF8(UnkObj_A *o, s32 *q);
 
@@ -36,7 +36,7 @@ void func_09D239D8_em59(Unk09AC46B0 *o) {
         s[0x10] = 0;
         func_08865E40((UnkObj_A *)o);
         o->unk244 = 10.0f;
-        func_09AC92B0((UnkObj_A *)o, 0, 0);
+        func_09AC92B0(o, 0, 0);
         func_09D1D8B8_em59(o);
         break;
     case 1:

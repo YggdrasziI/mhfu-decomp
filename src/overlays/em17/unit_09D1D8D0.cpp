@@ -24,15 +24,15 @@ struct Obj {
 
 extern "C" {
 
-extern void func_09ACC3A0(UnkObj_A *p);
-extern void func_09ACC480(UnkObj_A *p);
+extern void func_09ACC3A0(Unk09AC46B0 *p);
+extern void func_09ACC480(Unk09AC46B0 *p);
 extern void func_09ACC558(Unk09AC46B0 *p);
 extern void func_09ACC640(Unk09AC46B0 *p);
 extern void func_09ACC7B8(Unk09AC46B0 *p);
 extern void func_09ACC930(Unk09AC46B0 *p);
-extern void func_09ACF5C8(UnkObj_A *p);
+extern void func_09ACF5C8(Unk09AC46B0 *p);
 extern void func_09ACF688(UnkObj_A *p);
-extern void func_09AC92B0(UnkObj_A *p, s32 a, s32 b);
+extern void func_09AC92B0(Unk09AC46B0 *p, s32 a, s32 b);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -55,10 +55,10 @@ void func_09D1D8D0_em17(Unk09AC46B0 *p, s32 a1, u8 a2) {
         }
         break;
     case 0x12:
-        func_09ACF5C8((UnkObj_A *)p);
+        func_09ACF5C8(p);
         break;
     case 0x14:
-        func_09ACC3A0((UnkObj_A *)p);
+        func_09ACC3A0(p);
         break;
     case 0x16:
         p->unk4B0 = 0.0f;
@@ -71,19 +71,19 @@ void func_09D1D8D0_em17(Unk09AC46B0 *p, s32 a1, u8 a2) {
         break;
     case 0x1A:
         p->unk4B0 = 0.0f;
-        func_09AC92B0((UnkObj_A *)p, 0, 0);
+        func_09AC92B0(p, 0, 0);
         break;
     case 0x1B:
-        func_09ACC480((UnkObj_A *)p);
+        func_09ACC480(p);
         break;
     case 0x1C:
         func_09ACC640(p);
         break;
     case 0x1D:
-        func_09ACC3A0((UnkObj_A *)p);
+        func_09ACC3A0(p);
         break;
     case 0x1F:
-        func_09ACC480((UnkObj_A *)p);
+        func_09ACC480(p);
         break;
     case 0x21:
         func_09ACC7B8(p);

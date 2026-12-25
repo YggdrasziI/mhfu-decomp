@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABD530_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ABD530_game_task (game_task.ovl, ULES01213)
  *
@@ -23,64 +24,44 @@ typedef struct Hdr {
     s16 h2;
 } Hdr;
 
-typedef struct Obj {
-    char pad_0[0x1E8];
-    u8 b1E8;
-    char pad_1E9[0xB1];
-    s16 h29A;
-    char pad_29C[0x225];
-    u8 b4C1;
-    char pad_4C2[0x16];
-    char *p4D8;
-    char pad_4DC[0x53];
-    u8 b52F;
-    u8 b530;
-    u8 b531;
-    u8 b532;
-    u8 b533;
-    s8 b534;
-    u8 b535;
-    u8 b536;
-} Obj;
-
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern void func_09AB73D0_game_task(char *self, u8 *p);
-extern Hdr *func_09AD1BB8_game_task(Obj *, char *, s32);
-extern char *func_09ABDA28_game_task(Obj *, u8);
+extern void func_09AB73D0_game_task(Unk09AC46B0 *self, u8 *p);
+extern Hdr *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s32);
+extern char *func_09ABDA28_game_task(Unk09AC46B0 *, u8);
 
-char *func_09ABD530_game_task(Obj *o, u8 *cmd) {
+char *func_09ABD530_game_task(Unk09AC46B0 *o, u8 *cmd) {
     char *tbl;
     Hdr *h;
     u8 n;
 
-    tbl = (char *)D_09BB89B0_game_task[o->b1E8].unk158;
-    o->b533 = 0;
-    o->b534 = -1;
-    o->b531 = cmd[0];
+    tbl = (char *)D_09BB89B0_game_task[o->unk1E8].unk158;
+    o->unk533 = 0;
+    o->unk534 = -1;
+    o->unk531 = cmd[0];
     n = cmd[1];
-    o->b532 = cmd[2];
-    o->b52F = cmd[3];
-    o->b530 = cmd[4];
-    func_09AB73D0_game_task((char *)o, cmd + 5);
-    o->b4C1 |= 1;
-    switch (o->b531) {
+    o->unk532 = cmd[2];
+    o->unk52F = cmd[3];
+    o->unk530 = cmd[4];
+    func_09AB73D0_game_task(o, cmd + 5);
+    o->unk4C1 |= 1;
+    switch (o->unk531) {
     case 0:
     case 1:
     case 2:
-        h = func_09AD1BB8_game_task(o, *(char **)(tbl + 4), o->h29A);
+        h = func_09AD1BB8_game_task(o, *(char **)(tbl + 4), *(s16 *)&o->unk29A);
         if (h == 0) {
-            o->b4C1 &= ~1;
+            o->unk4C1 &= ~1;
             return (char *)(cmd + 5);
         }
-        if (o->b531 != 1 && h->h2 < n) {
+        if (o->unk531 != 1 && h->h2 < n) {
             n = h->h2;
         }
-        o->b535 = n;
-        o->b536 = h->h2;
-        o->p4D8 = func_09ABDA28_game_task(o, o->b52F);
+        o->unk535 = n;
+        o->unk536 = h->h2;
+        *(char **)&o->unk4D8 = func_09ABDA28_game_task(o, o->unk52F);
         break;
     }
-    return o->p4D8;
+    return *(char **)&o->unk4D8;
 }

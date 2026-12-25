@@ -11,13 +11,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Ent {
-    char pad[0x3C];
-    u16 flags;
-    s8 b3E;
-    u8 b3F;
-} Ent;
-
 extern char D_09D586C8_em75[];
 
 extern void func_08865A9C(UnkObj_A *, s32);

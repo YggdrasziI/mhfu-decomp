@@ -25,7 +25,7 @@ u8 func_09AC45B0_game_task(Unk09AC46B0 *p, u16 mask) {
     i = 0;
     k = 0;
     do {
-        if (*(u8 *)((char *)p + 0x503) & (1 << i)) {
+        if (p->unk503 & (1 << i)) {
             o = func_088DCEBC(D_09A4F0C4, i);
             if (o != 0 && (s32)(p->unk29A == o->unk29A) != 0 &&
                 (mask & o->unk424)) {

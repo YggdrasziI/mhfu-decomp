@@ -68,10 +68,10 @@ void func_09D1B060_em15(Unk09AC46B0 *a0, s16 a1) {
                 if (!(a0->unk2B8 & 1)) e->unk0[3] = 0;
                 break;
             case 5:
-                if (a0->unk582 <= 0) e->unk0[3] = 0;
+                if (a0->unk57C[0].unk6 <= 0) e->unk0[3] = 0;
                 break;
             case 6:
-                if (a0->unk5B2 < 2) e->unk0[3] = 0;
+                if (a0->unk57C[6].unk6 < 2) e->unk0[3] = 0;
                 break;
             }
             break;

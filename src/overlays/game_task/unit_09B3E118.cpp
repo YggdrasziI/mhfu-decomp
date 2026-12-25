@@ -59,7 +59,7 @@ extern "C" void func_09B327F0_game_task(Unk09AC46B0 *p, u8 a1);
 extern "C" void func_09AD8708_game_task(UnkObj_A *p, int b);
 extern "C" void func_0886AD58(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern "C" u8 func_0886A3AC(Unk08A62C7C *arg0, UnkObj_A *arg1);
-extern "C" void func_09ACC480_game_task(UnkObj_A *p);
+extern "C" void func_09ACC480_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AD86F8_game_task(UnkObj_A *p);
 extern "C" void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern "C" u8 func_08864408(UnkObj_A_80 *, s32, f32);
@@ -88,7 +88,7 @@ extern "C" void func_09B3E118_game_task(Unk09AC46B0 *p) {
             p->unk414 = 0x708;
         }
         p->unk5F7 = 0;
-        func_09ACC480_game_task((UnkObj_A *)p);
+        func_09ACC480_game_task(p);
         func_09AD86F8_game_task((UnkObj_A *)p);
         break;
     case 1:

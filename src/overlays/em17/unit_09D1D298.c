@@ -24,7 +24,7 @@ extern void func_09AC73B0(UnkObj_A *p, s32 a1);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09ACC480(UnkObj_A *p);
+extern void func_09ACC480(Unk09AC46B0 *p);
 extern void func_09ACC558(Unk09AC46B0 *p);
 extern void func_09ACC640(Unk09AC46B0 *p);
 extern void func_09ACC728(Unk09AC46B0 *p);
@@ -148,7 +148,7 @@ void func_09D1D298_em17(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
     case 6:
         switch ((u16)a2) {
         case 4:
-            func_09ACC480((UnkObj_A *)p);
+            func_09ACC480(p);
             break;
         }
         p->unk4B0 = 1.0f;

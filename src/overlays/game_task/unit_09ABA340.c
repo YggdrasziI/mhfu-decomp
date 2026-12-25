@@ -13,7 +13,7 @@ s32 func_09ABA340_game_task(Unk09AC46B0 *p, s32 a1) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (*(u8 *)((char *)p + 0x503) & (1 << i)) {
+        if (p->unk503 & (1 << i)) {
             p->unk504 = i;
             p->unk511 = p->unk504;
         }

@@ -273,7 +273,7 @@ extern "C" void func_09D29A48_em01(Unk09AC46B0 *p) {
             p->vfunc_88(4, 3, 2);
             break;
         default:
-            if (((Ent *)&p->unk580)[i].b2 >= 2) {
+            if (p->unk57C[i].unk6 >= 2) {
                 if (i != 3) {
                     if (is_2A(p) == 1) {
                         if (p->unk322 & 1) {

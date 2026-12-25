@@ -99,8 +99,8 @@ void func_09ABAAC0_game_task(Unk09AC46B0 *p) {
     }
     p->unk4CC = func_09ABAA90_game_task((u8 *)p);
     *(s8 *)&p->unk534 = -1;
-    *(s8 *)((u8 *)p + 0x535) = -1;
-    *(s8 *)((u8 *)p + 0x53B) = -1;
+    p->unk535 = -1;
+    p->unk53B = -1;
     *(s8 *)&p->unk53A = -1;
     p->unk540 = 0xFFFF;
     p->unk53E = 0xFFFF;

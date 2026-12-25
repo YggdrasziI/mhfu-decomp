@@ -14,8 +14,8 @@ extern "C" void func_09AD0B88_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AD0548_game_task(Unk09AC46B0 *self) {
     Unk09AC46B0 *obj = (Unk09AC46B0 *)(char *)self;
 
-    *(s8 *)&self->unk534 = -1;
-    *(s8 *)((char *)self + 0x535) = -1;
+    self->unk534 = -1;
+    self->unk535 = -1;
     func_09AD0A38_game_task(self);
     func_09AD0B88_game_task(self);
     switch (self->unk1E8) {

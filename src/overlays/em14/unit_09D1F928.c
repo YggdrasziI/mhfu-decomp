@@ -10,7 +10,7 @@ extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 
 s32 func_09D1F928_em14(Unk09AC46B0 *p)
 {
-    if (p->unk5B2 >= 2) {
+    if (p->unk57C[6].unk6 >= 2) {
         return 0;
     }
     if (func_08864408(&p->unk80, 0, 60.0f) && (p->unk278 & 0xC0000003) &&

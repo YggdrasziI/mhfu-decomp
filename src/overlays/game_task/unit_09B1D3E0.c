@@ -30,22 +30,22 @@ void func_09B1D3E0_game_task(Unk09AC46B0 *self, s16 kind) {
         case 0:
             switch (i) {
             case 1:
-                if (self->unk5B2 >= 2) {
+                if (self->unk57C[6].unk6 >= 2) {
                     t[3] = 0;
                 }
                 break;
             case 2:
-                if (self->unk5AA >= 2) {
+                if (self->unk57C[5].unk6 >= 2) {
                     t[3] = 0;
                 }
                 break;
             case 3:
-                if (self->unk5B2 < 2) {
+                if (self->unk57C[6].unk6 < 2) {
                     t[3] = 0;
                 }
                 break;
             case 4:
-                if (self->unk5AA < 2) {
+                if (self->unk57C[5].unk6 < 2) {
                     t[3] = 0;
                 }
                 break;

@@ -1195,25 +1195,19 @@ void func_09D21200_em54(UnkObj_A *p, u8 a1) {
 #pragma optimize_for_size off
 
 /* ---- unit_09D21260 ---- */
-typedef struct Slot {
-    char pad0[2];
-    u8 b2;
-    char pad3[5];
-} Slot;
-
 extern void func_09AD76E8(Unk09AC46B0 *p, u16 n);
 void func_09D21260_em54(Unk09AC46B0 *p, s32 i) {
     if ((u32)(p->unk1E8 - 0x40) < 2) {
         switch ((s8)i) {
         case 0:
             if (p->unk2E4 < (s16)(0.6f * p->unk41E)) {
-                if (((Slot *)((char *)p + 0x580))[(s8)i].b2 >= 2 && (((u8 *)((char *)p + 0x3B0))[(s8)i] & 0x20)) {
+                if (p->unk57C[(s8)i].unk6 >= 2 && (((u8 *)((char *)p + 0x3B0))[(s8)i] & 0x20)) {
                     func_09AD76E8(p, 0);
                 }
             }
             break;
         case 5:
-            if (((Slot *)((char *)p + 0x580))[(s8)i].b2 >= 2) {
+            if (p->unk57C[(s8)i].unk6 >= 2) {
                 func_09AD76E8(p, 1);
             }
             break;
@@ -1222,13 +1216,13 @@ void func_09D21260_em54(Unk09AC46B0 *p, s32 i) {
         switch ((s8)i) {
         case 0:
             if (p->unk2E4 < (s16)(0.6f * p->unk41E)) {
-                if (((Slot *)((char *)p + 0x580))[(s8)i].b2 >= 2) {
+                if (p->unk57C[(s8)i].unk6 >= 2) {
                     func_09AD76E8(p, 0);
                 }
             }
             break;
         case 5:
-            if (((Slot *)((char *)p + 0x580))[(s8)i].b2 >= 2) {
+            if (p->unk57C[(s8)i].unk6 >= 2) {
                 func_09AD76E8(p, 1);
             }
             break;

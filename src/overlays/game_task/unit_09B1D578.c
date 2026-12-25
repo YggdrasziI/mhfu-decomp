@@ -46,23 +46,23 @@ void func_09B1D578_game_task(Unk09AC46B0 *arg0, s16 arg1) {
                 }
             case 2:
             c2:
-                if (arg0->unk5B2 > 0) {
+                if (arg0->unk57C[6].unk6 > 0) {
                     e->unk0[3] = 0;
                 }
                 break;
             case 5:
             c5:
-                if (arg0->unk5AA > 0) {
+                if (arg0->unk57C[5].unk6 > 0) {
                     e->unk0[3] = 0;
                 }
                 break;
             case 6:
-                if (arg0->unk5B2 <= 0) {
+                if (arg0->unk57C[6].unk6 <= 0) {
                     e->unk0[3] = 0;
                 }
                 break;
             case 7:
-                if (arg0->unk5AA <= 0) {
+                if (arg0->unk57C[5].unk6 <= 0) {
                     e->unk0[3] = 0;
                 }
                 break;
@@ -71,7 +71,7 @@ void func_09B1D578_game_task(Unk09AC46B0 *arg0, s16 arg1) {
         case 3:
             if (i != arg0->unk4AE) {
                 e->unk0[3] = 0;
-            } else if (arg0->unk592 >= 2) {
+            } else if (arg0->unk57C[2].unk6 >= 2) {
                 e->unk0[3] = 0;
             }
             break;

@@ -66,38 +66,38 @@ void func_09D3DDE8_em75(Unk09AC46B0 *p, s32 kind) {
         case 3:
             switch (i) {
             case 2:
-                if (p->unk582 >= 2) e->unk0[3] = 0;
+                if (p->unk57C[0].unk6 >= 2) e->unk0[3] = 0;
                 break;
             case 3:
-                if (p->unk582 < 2) e->unk0[3] = 0;
+                if (p->unk57C[0].unk6 < 2) e->unk0[3] = 0;
                 break;
             }
             break;
         case 4:
             switch (i) {
             case 2:
-                if (p->unk5B2 > 0) e->unk0[3] = 0;
+                if (p->unk57C[6].unk6 > 0) e->unk0[3] = 0;
                 break;
             case 4:
-                if (p->unk5A2 > 0) e->unk0[3] = 0;
+                if (p->unk57C[4].unk6 > 0) e->unk0[3] = 0;
                 break;
             case 6:
-                if (p->unk5B2 >= 2) e->unk0[3] = 0;
+                if (p->unk57C[6].unk6 >= 2) e->unk0[3] = 0;
                 break;
             case 8:
-                if (p->unk5A2 >= 2) e->unk0[3] = 0;
+                if (p->unk57C[4].unk6 >= 2) e->unk0[3] = 0;
                 break;
             case 3:
-                if (p->unk5B2 <= 0) e->unk0[3] = 0;
+                if (p->unk57C[6].unk6 <= 0) e->unk0[3] = 0;
                 break;
             case 5:
-                if (p->unk5A2 <= 0) e->unk0[3] = 0;
+                if (p->unk57C[4].unk6 <= 0) e->unk0[3] = 0;
                 break;
             case 7:
-                if (p->unk5B2 < 2) e->unk0[3] = 0;
+                if (p->unk57C[6].unk6 < 2) e->unk0[3] = 0;
                 break;
             case 9:
-                if (p->unk5A2 < 2) e->unk0[3] = 0;
+                if (p->unk57C[4].unk6 < 2) e->unk0[3] = 0;
                 break;
             }
             break;

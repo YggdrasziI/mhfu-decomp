@@ -289,7 +289,7 @@ extern "C" void func_09D2B328_em54(Unk09AC46B0 *p) {
             if (p->unk286 == 0) {
                 p->vfunc_88(4, 0xB, 2);
             } else if (p->unk1E8 == 0x36 || p->unk1E8 == 0x3C) {
-                if (!(((Ent *)&p->unk580)[p->unk286].b2 < 2)) {
+                if (!(p->unk57C[p->unk286].unk6 < 2)) {
                     p->vfunc_88(4, 0xB, 2);
                 } else {
                     p->vfunc_88(4, 2, 2);
@@ -310,7 +310,7 @@ extern "C" void func_09D2B328_em54(Unk09AC46B0 *p) {
                 p->vfunc_88(4, 0, 2);
                 break;
             default:
-                if (!(((Ent *)&p->unk580)[i].b2 < 2)) {
+                if (!(p->unk57C[i].unk6 < 2)) {
                     p->vfunc_88(4, 1, 2);
                 } else {
                     p->vfunc_88(4, 0, 2);

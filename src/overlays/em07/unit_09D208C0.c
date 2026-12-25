@@ -13,7 +13,7 @@ typedef short s16;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_09AC92B0(UnkObj_A *p, s32 a, s32 b);
+extern void func_09AC92B0(Unk09AC46B0 *p, s32 a, s32 b);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
@@ -27,7 +27,7 @@ void func_09D208C0_em07(Unk09AC46B0 *p) {
     u8 st;
 
     p->unk2BA = 5;
-    func_09AC92B0((UnkObj_A *)p, 0, 0);
+    func_09AC92B0(p, 0, 0);
     st = p->unk1D5;
     switch (st) {
     case 0:

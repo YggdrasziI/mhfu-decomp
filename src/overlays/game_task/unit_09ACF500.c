@@ -7,6 +7,6 @@
 /* func_09ACF500_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 
-void func_09ACF500_game_task(UnkObj_A *p) {
+void func_09ACF500_game_task(Unk09AC46B0 *p) {
     p->unk6DB = 1;
 }

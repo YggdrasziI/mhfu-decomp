@@ -19,7 +19,7 @@ extern f32 D_09BCC5A8[];
 extern void func_09AD0FA8(UnkObj_A *p);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09ACC3A0(UnkObj_A *p);
+extern void func_09ACC3A0(Unk09AC46B0 *p);
 extern void func_09ACC558(Unk09AC46B0 *p);
 extern void func_09ACC728(Unk09AC46B0 *p);
 extern void func_09ACC7B8(Unk09AC46B0 *p);
@@ -80,7 +80,7 @@ void func_09D1A288_em33(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
         case 7:
             break;
         case 8:
-            func_09ACC3A0((UnkObj_A *)p);
+            func_09ACC3A0(p);
             break;
         case 9:
             func_09ACC558(p);

@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern "C" void func_09D26E50_em17(Unk09AC46B0 *p) {
-    if (p->unk5B2 > 1) {
+    if (p->unk57C[6].unk6 > 1) {
         p->vfunc_88(4, 0, 2);
     } else {
         p->vfunc_88(4, 0xF, 2);

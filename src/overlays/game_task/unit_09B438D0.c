@@ -96,17 +96,17 @@ void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
                 case 0:
                     switch (i) {
                     case 0:
-                        if (p->unk582 >= 2) {
+                        if (p->unk57C[0].unk6 >= 2) {
                             e[3] = 0;
                         }
                         break;
                     case 3:
-                        if (p->unk592 >= 2) {
+                        if (p->unk57C[2].unk6 >= 2) {
                             e[3] = 0;
                         }
                         break;
                     case 4:
-                        if (p->unk59A >= 2) {
+                        if (p->unk57C[3].unk6 >= 2) {
                             e[3] = 0;
                         }
                         break;
@@ -116,7 +116,7 @@ void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
                     switch (i) {
                     case 0:
                     case 1:
-                        if (p->unk582 < 2) {
+                        if (p->unk57C[0].unk6 < 2) {
                             e[3] = 0;
                         }
                         break;
@@ -237,12 +237,12 @@ void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
                     }
                     break;
                 case 5:
-                    if (p->unk582 > 0) {
+                    if (p->unk57C[0].unk6 > 0) {
                         e[3] = 0;
                     }
                     break;
                 case 6:
-                    if (p->unk582 >= 2) {
+                    if (p->unk57C[0].unk6 >= 2) {
                         e[3] = 0;
                     }
                     break;

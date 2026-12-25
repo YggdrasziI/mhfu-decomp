@@ -64,7 +64,7 @@ void func_09B14E18_game_task(Unk09AC46B0 *self) {
     if (self->unk29A != g->unk6AF0E) {
         return;
     }
-    if (*(u8 *)((char *)self + 0x503) != 0) {
+    if (self->unk503 != 0) {
         return;
     }
     r = func_09AD1D08_game_task((UnkObj_A *)self,

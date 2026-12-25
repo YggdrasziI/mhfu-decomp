@@ -32,7 +32,7 @@ void func_09ACD2B0_game_task(Unk09AC46B0 *self)
     s8 i;
     char *p;
 
-    *(char **)&self->unk5C4 = 0;
+    self->unk5C4 = 0;
     switch (self->unk1E8) {
     case 0x10:
         k = 0x1B;
@@ -60,7 +60,7 @@ void func_09ACD2B0_game_task(Unk09AC46B0 *self)
         p = slot_get(base, i);
         if (p != 0 && k == *(u8 *)(p + 0x1E8) &&
             (s32)((*(s32 *)(p + 4) & 1) != 0) != 0) {
-            *(char **)&self->unk5C4 = p;
+            self->unk5C4 = p;
             return;
         }
     }

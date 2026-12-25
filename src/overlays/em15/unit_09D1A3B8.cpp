@@ -376,7 +376,7 @@ extern "C" void func_09D1A3B8_em15(Unk09AC46B0 *p) {
     case 16:
         break;
     }
-    if (p->unk582 > 0 && p->unk5B2 >= 2) {
+    if (p->unk57C[0].unk6 > 0 && p->unk57C[6].unk6 >= 2) {
         func_09AD7F48(p, 1);
     }
     if (D_089CC438->unk6AF12 == 0x27DB && func_0884FB38(D_089CC438, 0x149) == 0) {

@@ -40,22 +40,22 @@ void func_09D208C8_em55(Unk09AC46B0 *a0, s16 a1) {
         case 4:
             switch (i) {
             case 1:
-                if (a0->unk592 >= 2) e->unk0[3] = 0;
+                if (a0->unk57C[2].unk6 >= 2) e->unk0[3] = 0;
                 break;
             case 2:
-                if (a0->unk592 < 2) e->unk0[3] = 0;
+                if (a0->unk57C[2].unk6 < 2) e->unk0[3] = 0;
                 break;
             case 3:
-                if (a0->unk592 >= 4) e->unk0[3] = 0;
+                if (a0->unk57C[2].unk6 >= 4) e->unk0[3] = 0;
                 break;
             case 4:
-                if (a0->unk592 < 4) e->unk0[3] = 0;
+                if (a0->unk57C[2].unk6 < 4) e->unk0[3] = 0;
                 break;
             case 5:
-                if (a0->unk592 >= 4) e->unk0[3] = 0;
+                if (a0->unk57C[2].unk6 >= 4) e->unk0[3] = 0;
                 break;
             case 6:
-                if (a0->unk592 < 4) {
+                if (a0->unk57C[2].unk6 < 4) {
                     e->unk0[3] = 0;
                     e->unk0[3] = 0;
                 }

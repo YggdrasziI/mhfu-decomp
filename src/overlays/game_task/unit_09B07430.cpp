@@ -114,7 +114,7 @@ extern "C" void func_09B07430_game_task(Unk09AC46B0 *p) {
     switch (st) {
     case 1:
     case 2:
-        if (p->unk280 == 2 && st == 1 && (p->unk3B0 & 2)) {
+        if (p->unk280 == 2 && st == 1 && (p->unk3B0[0] & 2)) {
             a = p->unk360;
             d = (u16)(a - p->unk1F4);
             if (d >= 0x6000 && d < 0xA000) {

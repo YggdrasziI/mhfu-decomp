@@ -33,8 +33,8 @@ struct Obj {
 extern "C" {
 
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
-extern void func_09ACC3A0(UnkObj_A *p);
-extern void func_09ACC480(UnkObj_A *p);
+extern void func_09ACC3A0(Unk09AC46B0 *p);
+extern void func_09ACC480(Unk09AC46B0 *p);
 extern void func_09ACC7B8(Unk09AC46B0 *p);
 extern void func_09ACC558(Unk09AC46B0 *p);
 extern void func_09ACC640(Unk09AC46B0 *p);
@@ -110,10 +110,10 @@ void func_09D1DD58_em83(Unk09AC46B0 *p, s32 a1, u8 a2) {
     case 0x1C:
         switch ((u16)a1) {
         case 0x13:
-            func_09ACC3A0((UnkObj_A *)p);
+            func_09ACC3A0(p);
             break;
         case 0x14:
-            func_09ACC480((UnkObj_A *)p);
+            func_09ACC480(p);
             break;
         case 0x15:
             func_09ACC7B8(p);

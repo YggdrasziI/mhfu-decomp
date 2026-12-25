@@ -3,6 +3,7 @@
  * The id is passed to conv_id twice, as a u32 copy and as the u16 itself: with
  * one variable the two saved registers (s2/s5) are swapped.
  */
+#include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -44,35 +45,6 @@ typedef struct Hdr {
     Rec *recs;
 } Hdr;
 
-typedef struct Obj {
-    char pad_0[0x1E8];
-    u8 b1E8;
-    char pad_1E9[0x17];
-    Vec pos;
-    char pad_210[0x6C];
-    u16 h27C;
-    char pad_27E[0x1C];
-    u16 h29A;
-    char pad_29C[0x44];
-    u16 h2E0;
-    char pad_2E2[0x21A];
-    char *p4FC;
-    char pad_500[0x4];
-    u16 h504;
-    u16 h506;
-    u16 h508;
-    u16 h50A;
-    u16 h50C;
-    u16 h50E;
-    char pad_510[0x58];
-    u8 b568;
-    u8 b569;
-    s8 b56A;
-    u8 b56B;
-    char pad_56C[0xC];
-    u8 b578;
-} Obj;
-
 #include "unk_records.h"
 
 extern Unk09A4F060 *D_09A4F060;
@@ -83,8 +55,8 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern char *func_09AC32C8_game_task(Obj *, u8);
-extern Hdr *func_09AD1BB8_game_task(Obj *, char *, s32);
+extern char *func_09AC32C8_game_task(Unk09AC46B0 *, u8);
+extern Hdr *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s32);
 extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Vec *, Vec *, u16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -214,11 +186,11 @@ static inline u16 conv_id2(u16 id) {
 
 static inline u16 cur_map(Unk089CC438 *g) { return g->unk6AF0E; }
 
-static inline u8 get_b568(Obj *o) {
-    return o->b568;
+static inline u8 get_b568(Unk09AC46B0 *o) {
+    return o->unk568;
 }
 
-char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
+char *func_09ABBC90_game_task(Unk09AC46B0 *o, u8 *cmd) {
     char *tbl;
     u16 id;
     f32 h;
@@ -237,24 +209,24 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     Vec b;
     Vec a;
 
-    tbl = (char *)D_09BB89B0_game_task[o->b1E8].unk158;
+    tbl = (char *)D_09BB89B0_game_task[o->unk1E8].unk158;
     found = 0;
-    o->b56A = 0;
+    o->unk56A = 0;
     id = (u16)(cmd[0] << 8) | cmd[1];
     wide = id;
-    o->b578 = cmd[2];
+    o->unk578 = cmd[2];
     cmd += 3;
-    h = 10.0f * (f32)(u32)o->b578;
-    if (o->h29A == conv_id(wide, id)) {
+    h = 10.0f * (f32)(u32)o->unk578;
+    if (o->unk29A == conv_id(wide, id)) {
         return (char *)cmd;
     }
-    hdr = func_09AD1BB8_game_task(o, *(char **)(tbl + 0x18), (s16)o->h29A);
+    hdr = func_09AD1BB8_game_task(o, *(char **)(tbl + 0x18), (s16)o->unk29A);
     recs = hdr->recs;
     if (recs == 0) {
         return (char *)cmd;
     }
-    o->h2E0 = conv_id(wide, id);
-    if (o->h2E0 == 0xFFFF) {
+    o->unk2E0 = conv_id(wide, id);
+    if (o->unk2E0 == 0xFFFF) {
         best = -1.0f;
         for (i = 0; i < hdr->h2; i++, recs++) {
             items = recs->items;
@@ -263,7 +235,7 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
                 goto set;
             }
             vec_set(&v, items->x, items->y, items->z, 0.0f);
-            d = vec_dist_xz(&o->pos, &v);
+            d = vec_dist_xz((Vec *)&o->unk200, &v);
             if (best == -1.0f) {
                 best = d;
                 sel = i;
@@ -275,7 +247,7 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
         i = sel;
     } else {
         for (i = 0; i < hdr->h2; i++, recs++) {
-            if (o->h2E0 == conv_id2(recs->h0)) {
+            if (o->unk2E0 == conv_id2(recs->h0)) {
                 found = 1;
                 break;
             }
@@ -284,17 +256,17 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
             return (char *)cmd;
         }
     }
-    o->b568 = i;
+    o->unk568 = i;
     recs = hdr->recs;
     items = recs[get_b568(o)].items;
     found = 0;
-    if (o->h29A != cur_map(D_089CC438)) {
+    if (o->unk29A != cur_map(D_089CC438)) {
         sel = n = recs[get_b568(o)].h2;
         best = -100.0f;
         for (i = 0; n = recs[get_b568(o)].h2, i < n; i++, items++) {
             if (items->h10 != 0) {
                 vec_set(&v, items->x, items->y, items->z, 0.0f);
-                d = vec_dist_xz(&o->pos, &v);
+                d = vec_dist_xz((Vec *)&o->unk200, &v);
                 if (best < 0.0f) {
                     best = d;
                     sel = i;
@@ -313,9 +285,9 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     } else {
         for (sel = 0; sel < recs[get_b568(o)].h2; sel++, items++) {
             if (items->h10 != 0) {
-                vec_set(&a, o->pos.x, o->pos.y + h, o->pos.z, 0.0f);
+                vec_set(&a, o->unk200, o->unk204 + h, o->unk208, 0.0f);
                 vec_set(&b, items->x, items->y + h, items->z, 0.0f);
-                if ((u8)func_09C3E2D0(D_09D1A060, &a, &b, &hit, o->h27C) == 0) {
+                if ((u8)func_09C3E2D0(D_09D1A060, &a, &b, &hit, o->unk27C) == 0) {
                     found = 1;
                     break;
                 }
@@ -327,14 +299,14 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
         sel = recs[get_b568(o)].h2 - 1;
     }
 set:
-    o->b569 = sel;
-    o->h506 = 9;
-    o->h508 = get_b568(o);
-    o->h504 = o->b569;
-    o->h50A = o->h506;
-    o->h50C = o->h508;
-    o->h50E = o->h504;
-    o->p4FC = (char *)cmd;
-    o->b56B = items->h12;
-    return func_09AC32C8_game_task(o, o->b56B);
+    o->unk569 = sel;
+    o->unk506 = 9;
+    o->unk508 = get_b568(o);
+    o->unk504 = o->unk569;
+    o->unk50A = o->unk506;
+    o->unk50C = o->unk508;
+    o->unk50E = o->unk504;
+    o->unk4FC = (char *)cmd;
+    o->unk56B = items->h12;
+    return func_09AC32C8_game_task(o, o->unk56B);
 }

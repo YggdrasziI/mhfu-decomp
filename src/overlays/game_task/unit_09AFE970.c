@@ -7,7 +7,7 @@
 /* func_09AFE970_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09AD0F70_game_task(UnkObj_A *, u8, u8);
+extern void func_09AD0F70_game_task(Unk09AC46B0 *, u8, u8);
 
 void func_09AFE970_game_task(Unk09AC46B0 *p, u8 mode) {
     u8 *q = (u8 *)(p->unk790);
@@ -19,5 +19,5 @@ void func_09AFE970_game_task(Unk09AC46B0 *p, u8 mode) {
         }
         break;
     }
-    func_09AD0F70_game_task((UnkObj_A *)p, mode, 0x90);
+    func_09AD0F70_game_task(p, mode, 0x90);
 }

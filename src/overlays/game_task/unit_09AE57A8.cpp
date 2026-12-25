@@ -21,13 +21,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 pad3[5];
-} Ent580;
-
 #define B(p, o) (*(u8 *)((char *)(p) + (o)))
 #define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
@@ -267,7 +260,7 @@ extern "C" void func_09AE57A8_game_task(Unk09AC46B0 *p) {
                 p->vfunc_88(4, 3, 2);
                 break;
             default:
-                if ((s32)(((Ent580 *)&p->unk580)[p->unk286].b2 < 2) == 0) {
+                if ((s32)(p->unk57C[p->unk286].unk6 < 2) == 0) {
                     if (p->unk286 != 3) {
                         p->vfunc_88(4, 5, 2);
                     } else {

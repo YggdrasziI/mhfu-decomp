@@ -46,7 +46,7 @@ void func_09D1F568_em54(Unk09AC46B0 *o, s32 id, u8 a2) {
         break;
     case 9:
         func_09AD7CC0(o, 0);
-        o->unk582 = 0;
+        o->unk57C[0].unk6 = 0;
         func_09ACF5C8(o);
         func_09D1F3B8_em54(o, 0);
         break;
@@ -60,7 +60,7 @@ void func_09D1F568_em54(Unk09AC46B0 *o, s32 id, u8 a2) {
         break;
     case 5:
         func_09AD7CC0(o, 0);
-        o->unk582 = 0;
+        o->unk57C[0].unk6 = 0;
         func_09ACF510(o, (s32)(0.05f * (f32)o->unk41E));
         func_09ACF570(o, o->unk4A4);
         func_09AD4F08(o);

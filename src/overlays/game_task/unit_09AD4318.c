@@ -253,7 +253,7 @@ u8 func_09AD4318_game_task(Unk09AC46B0 *self, f32 range, f32 height, u16 ang) {
     }
     if (found != 0xFF) {
         self->unk542 = found;
-        *(char **)&self->unk2F4 = (char *)func_088DCEBC(D_09A4F0C4, self->unk542);
+        self->unk2F4 = (char *)func_088DCEBC(D_09A4F0C4, self->unk542);
         self->unk2C4 = best;
         e = ((char *)self->unk2F4);
         if (e != 0) {

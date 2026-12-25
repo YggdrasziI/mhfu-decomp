@@ -113,7 +113,7 @@ void func_09D1CD68_em82(Unk09AC46B0 *s, s32 a1, u8 a2) {
             *(s32 *)&s->unk76C = 0x451C4000;
             break;
         }
-        *(char **)&s->unk2F4 = (char *)p;
+        s->unk2F4 = (char *)p;
         func_09AB9FC8((UnkObj_A *)s, s->unk542, &v, 0);
         vec_set((Vec *)&s->unk5D0, v.x, v.y, v.z, 1.0f);
         d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0);

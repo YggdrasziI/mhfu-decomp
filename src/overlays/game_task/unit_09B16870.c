@@ -13,8 +13,8 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk08A631A0 *D_08A631A0;
-extern void func_09ACC3A0_game_task(UnkObj_A *p);
-extern void func_09ACC480_game_task(UnkObj_A *p);
+extern void func_09ACC3A0_game_task(Unk09AC46B0 *p);
+extern void func_09ACC480_game_task(Unk09AC46B0 *p);
 extern void func_09ACC558_game_task(Unk09AC46B0 *p);
 extern void func_09ACC640_game_task(Unk09AC46B0 *p);
 extern void func_09ACC7B8_game_task(Unk09AC46B0 *p);
@@ -28,7 +28,7 @@ void func_09B16870_game_task(Unk09AC46B0 *p, s32 id, u8 arg2) {
     case 1:
         if (p->unk4B9 == 1 && p->unk50A == 1 && p->unk50C == 0 &&
             (i = p->unk50E) != 0xFF && (s32)p->unk322 % 2 == 0 &&
-            ((f32 *)((char *)p + 0x658))[i] > p->unk650) {
+            ((f32 *)(p->unk658))[i] > p->unk650) {
             id = 5;
         }
         break;
@@ -37,12 +37,12 @@ void func_09B16870_game_task(Unk09AC46B0 *p, s32 id, u8 arg2) {
             ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || arg2 != 0) &&
             p->unk4B9 == 1 && p->unk50A == 1 && p->unk50C == 0 &&
             (i = p->unk50E) != 0xFF && (s32)p->unk322 % 2 == 0 &&
-            ((f32 *)((char *)p + 0x658))[i] > p->unk650) {
+            ((f32 *)(p->unk658))[i] > p->unk650) {
             id = 5;
         }
         break;
     case 7:
-        func_09ACC3A0_game_task((UnkObj_A *)p);
+        func_09ACC3A0_game_task(p);
         break;
     case 8:
         func_09ACC558_game_task(p);
@@ -51,7 +51,7 @@ void func_09B16870_game_task(Unk09AC46B0 *p, s32 id, u8 arg2) {
         func_09ACC7B8_game_task(p);
         break;
     case 0xD:
-        func_09ACC480_game_task((UnkObj_A *)p);
+        func_09ACC480_game_task(p);
         break;
     case 0xE:
         func_09ACC640_game_task(p);

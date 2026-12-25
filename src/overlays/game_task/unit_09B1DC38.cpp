@@ -123,7 +123,7 @@ extern "C" void func_09B1DC38_game_task(Unk09AC46B0 *p, s32 a1) {
         }
     }
     p->vfunc_F4();
-    sub->b6C = p->unk592;
+    sub->b6C = p->unk57C[2].unk6;
     p->unk2B8 = 0;
     switch (p->unk1E8) {
     case 0x30:

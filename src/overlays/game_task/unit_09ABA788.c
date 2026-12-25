@@ -19,13 +19,13 @@ typedef int s32;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern s32 func_09AC92B0_game_task(UnkObj_A *, u8, s16);
+extern s32 func_09AC92B0_game_task(Unk09AC46B0 *, u8, s16);
 
 u8 *func_09ABA788_game_task(Unk09AC46B0 *o, u8 *cmd) {
     if (*cmd == 0) {
-        func_09AC92B0_game_task((UnkObj_A *)o, 0, 0);
+        func_09AC92B0_game_task(o, 0, 0);
     } else {
-        func_09AC92B0_game_task((UnkObj_A *)o, 1, D_09BB89B0_game_task[o->unk1E8].unk148);
+        func_09AC92B0_game_task(o, 1, D_09BB89B0_game_task[o->unk1E8].unk148);
     }
     return cmd + 1;
 }

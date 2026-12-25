@@ -50,6 +50,6 @@ void func_09D1A208_em14(Unk09AC46B0 *p) {
     *(u8 *)(q + 0x1B) = 0;
     p->unk2A8 = 1000.0f;
     if (p->unk492 == 1) {
-        p->unk5B2 = 1;
+        p->unk57C[6].unk6 = 1;
     }
 }

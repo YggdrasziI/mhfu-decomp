@@ -23,7 +23,7 @@ u8 *func_09AC1908_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
         sel = self->unk511;
-        if (sel == 0xFF || ((s32 *)((char *)self + 0x554))[sel] < 30000) {
+        if (sel == 0xFF || ((s32 *)(self->unk554))[sel] < 30000) {
             for (;;) {
                 if (p[0] == 0x55 && p[1] == 1) {
                     break;

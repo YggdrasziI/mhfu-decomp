@@ -40,7 +40,7 @@ void func_09D1B360_em21(Unk09AC46B0 *a0, s16 a1) {
                 break;
             case 5:
             case 6:
-                if (a0->unk582 >= 2) e->unk0[3] = 0;
+                if (a0->unk57C[0].unk6 >= 2) e->unk0[3] = 0;
                 break;
             }
             break;
@@ -62,7 +62,7 @@ void func_09D1B360_em21(Unk09AC46B0 *a0, s16 a1) {
             switch (i) {
             case 0:
             case 1:
-                if (a0->unk582 < 2) e->unk0[3] = 0;
+                if (a0->unk57C[0].unk6 < 2) e->unk0[3] = 0;
                 break;
             }
             break;

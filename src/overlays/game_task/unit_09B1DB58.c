@@ -17,7 +17,7 @@ void func_09B1DB58_game_task(Unk09AC46B0 *self) {
     func_09AD0548_game_task(self);
     kind = self->unk1E8;
     if (kind == 0x43 || kind == 0x57) {
-        if (self->unk592 >= 2 && *(u8 *)(p + 0x6B) < 2) {
+        if (self->unk57C[2].unk6 >= 2 && *(u8 *)(p + 0x6B) < 2) {
             self->unk550 = 0x708;
         }
     }

@@ -22,9 +22,9 @@ extern s32 D_09BC7F50_game_task;
 extern void func_09ACC7B8_game_task(Unk09AC46B0 *);
 extern void func_09ACC640_game_task(Unk09AC46B0 *);
 extern void func_09ACC930_game_task(Unk09AC46B0 *);
-extern s32 func_09AC92B0_game_task(UnkObj_A *, u8, s16);
+extern s32 func_09AC92B0_game_task(Unk09AC46B0 *, u8, s16);
 
-void func_09ACC3A0_game_task(UnkObj_A *o) {
+void func_09ACC3A0_game_task(Unk09AC46B0 *o) {
     if (o->unk522 & 8) {
         func_09ACC7B8_game_task((Unk09AC46B0 *)o);
     }
@@ -34,18 +34,18 @@ void func_09ACC3A0_game_task(UnkObj_A *o) {
     if (o->unk522 & 0x10) {
         func_09ACC930_game_task((Unk09AC46B0 *)o);
     }
-    *(s32 *)((char *)o + 0x554) = 0;
-    o->unk688 = 0;
-    *(s32 *)&o->unk558 = 0;
-    *(s32 *)&o->unk68C = 0;
-    *(s32 *)((char *)o + 0x55C) = 0;
-    *(s32 *)&o->unk690 = 0;
-    *(s32 *)((char *)o + 0x560) = 0;
-    *(s32 *)&o->unk694 = 0;
+    o->unk554[0] = 0;
+    o->unk688[0] = 0;
+    o->unk554[1] = 0;
+    o->unk688[1] = 0;
+    o->unk554[2] = 0;
+    o->unk688[2] = 0;
+    o->unk554[3] = 0;
+    o->unk688[3] = 0;
     o->unk54A = 0;
     o->unk446 = 0;
     o->unk448 = 0;
-    *(s32 *)((char *)o + 0x49C) = D_09BC7F50_game_task;
+    o->unk49C = D_09BC7F50_game_task;
     o->unk3CF = 2;
     o->unk521 = 2;
     o->unk522 |= 2;

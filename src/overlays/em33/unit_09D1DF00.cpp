@@ -109,7 +109,7 @@ extern "C" void func_09D1DF00_em33(Unk09AC46B0 *p) {
     case 12:
     case 13:
         d = p->unk360 - p->unk1F4;
-        if ((u16)(d - 0x4000) < 0x8000 && p->unk580 > 0 && p->unk280 == 0) {
+        if ((u16)(d - 0x4000) < 0x8000 && p->unk57C[0].unk4 > 0 && p->unk280 == 0) {
             if ((u16)d < 0x8000) {
                 p->vfunc_88(4, 0, 2);
             } else {

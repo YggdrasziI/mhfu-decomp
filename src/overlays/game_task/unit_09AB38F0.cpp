@@ -25,7 +25,7 @@ extern "C" UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern "C" s32 *func_09AD2B18_game_task(UnkObj_A *, u8, s32);
-extern "C" void func_09AD29F8_game_task(UnkObj_A *, s32, s32, u8);
+extern "C" void func_09AD29F8_game_task(Unk09AC46B0 *, s32, s32, u8);
 extern "C" s32 func_09AB9FC8_game_task(UnkObj_A *, u8, Vec *, s32);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -86,7 +86,7 @@ extern "C" bool func_09AB38F0_game_task(Unk09C121B0 *self, char *arg) {
                 *(s16 *)(e + 0x514 + *(u8 *)(arg + 0x14) * 2) =
                     D_09BB89B0_game_task[*(u8 *)(e + 0x1E8)].unk146;
                 r = func_09AD2B18_game_task((UnkObj_A *)e, 7, *(u8 *)(arg + 0x14));
-                func_09AD29F8_game_task((UnkObj_A *)e, r[0], r[1], *(u8 *)(arg + 0x14));
+                func_09AD29F8_game_task((Unk09AC46B0 *)e, r[0], r[1], *(u8 *)(arg + 0x14));
                 func_09AB9FC8_game_task((UnkObj_A *)e, *(u8 *)(arg + 0x14), &v, 0);
                 if (xz_dist((Vec *)arg, &v) <= *(f32 *)(arg + 0x10)) {
                     found = 1;

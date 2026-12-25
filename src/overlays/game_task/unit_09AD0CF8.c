@@ -42,7 +42,7 @@ extern Idx D_09BB8B02_game_task[];
 extern Row D_09BCCA88_game_task[];
 
 extern s32 func_09AC9640_game_task(UnkObj_A *self, u8 flag);
-extern void func_09AD0F70_game_task(UnkObj_A *self, u8 a1, u8 a2);
+extern void func_09AD0F70_game_task(Unk09AC46B0 *self, u8 a1, u8 a2);
 
 /* An enumeration, not an integer: its conversion to s32 in base_id decides the register
  * of the flag. The third value only makes it 32 bits wide (names and values unknown). */
@@ -80,7 +80,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id);
 }
 
-void func_09AD0CF8_game_task(UnkObj_A *self) {
+void func_09AD0CF8_game_task(Unk09AC46B0 *self) {
     s16 *list;
     Row *r;
 
@@ -88,7 +88,7 @@ void func_09AD0CF8_game_task(UnkObj_A *self) {
     if (self->unk53D >= 0x80) {
         return;
     }
-    if (func_09AC9640_game_task(self, 0x80) != 0) {
+    if (func_09AC9640_game_task((UnkObj_A *)self, 0x80) != 0) {
         return;
     }
     if (list != 0 && self->unk4B9 == 1) {

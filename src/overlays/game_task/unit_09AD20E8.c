@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD20E8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_player.h"
@@ -47,26 +48,6 @@ typedef struct Pl {
     u16 h29A;
 } Pl;
 
-typedef struct Obj {
-    char pad_0[0x1E8];
-    u8 b1E8;
-    char pad_1E9[0x17];
-    Vec pos;
-    char pad_210[0x6C];
-    u16 h27C;
-    char pad_27E[0x2];
-    u8 b280;
-    char pad_281[0x19];
-    u16 h29A;
-    char pad_29C[0x1F8];
-    s32 w494;
-    char pad_498[0xB4];
-    u8 b54C;
-    u8 b54D;
-    char pad_54E[0x26];
-    u8 b574;
-} Obj;
-
 #include "unk_game.h"
 #include "unk_records.h"
 
@@ -92,7 +73,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-u8 func_09AD20E8_game_task(Obj *o) {
+u8 func_09AD20E8_game_task(Unk09AC46B0 *o) {
     f32 best;
     u8 found;
     u8 sel;
@@ -109,15 +90,15 @@ u8 func_09AD20E8_game_task(Obj *o) {
 
     best = -1.0f;
     found = 0;
-    t = &D_09BC7E90_game_task[D_09BB89B0_game_task[o->b1E8].unk14C[1]];
-    if (o->w494 <= t->w8 && o->b280 == 0) {
+    t = &D_09BC7E90_game_task[D_09BB89B0_game_task[o->unk1E8].unk14C[1]];
+    if (o->unk494 <= t->w8 && o->unk280 == 0) {
         n = 0;
         i = 0;
         do {
             p = (Pl *)func_088DCEBC(D_09A4F0C4, (u8)i);
             if (p != 0) {
                 n++;
-                if ((s32)((p->w4 & 1) != 0) == 0 || o->h29A != p->h29A) {
+                if ((s32)((p->w4 & 1) != 0) == 0 || o->unk29A != p->h29A) {
                     found++;
                 }
             }
@@ -130,8 +111,8 @@ u8 func_09AD20E8_game_task(Obj *o) {
             found = 0;
             do {
                 e = (Pt *)D_09C121B0_game_task->unk88[(u8)j];
-                if (e != 0 && e->h18 == o->h29A) {
-                    dist3(&e->pos, &o->pos, &d);
+                if (e != 0 && e->h18 == o->unk29A) {
+                    dist3(&e->pos, (Vec *)&o->unk200, &d);
                     if (!(d > e->r)) {
                         found = 1;
                         if (best == -1.0f) {
@@ -148,29 +129,29 @@ u8 func_09AD20E8_game_task(Obj *o) {
         }
     }
     if (found == 0) {
-        o->b54C = 0xFF;
-        o->b54D = 0xFF;
-        o->b574 = 0xFF;
+        o->unk54C = 0xFF;
+        o->unk54D = 0xFF;
+        o->unk574 = 0xFF;
         return 0;
     }
     e = (Pt *)D_09C121B0_game_task->unk88[sel];
-    a.x = o->pos.x;
-    a.y = o->pos.y;
-    a.z = o->pos.z;
-    a.w = o->pos.w;
+    a.x = o->unk200;
+    a.y = o->unk204;
+    a.z = o->unk208;
+    a.w = o->unk20C;
     if ((s32)((D_089CC438->unk6AF14 & 2) != 0) != 0) {
-        r = func_09C3E2D0(D_09D1A060, &a, e, &hit, o->h27C | 0x4000);
+        r = func_09C3E2D0(D_09D1A060, &a, e, &hit, o->unk27C | 0x4000);
     } else {
-        r = func_09C3E2D0(D_09D1A060, &a, e, &hit, o->h27C);
+        r = func_09C3E2D0(D_09D1A060, &a, e, &hit, o->unk27C);
     }
     if (r == 0) {
-        o->b54C = e->b14;
-        o->b54D = e->b15;
-        o->b574 = e->b16;
+        o->unk54C = e->b14;
+        o->unk54D = e->b15;
+        o->unk574 = e->b16;
         return 1;
     }
-    o->b54C = 0xFF;
-    o->b54D = 0xFF;
-    o->b574 = 0xFF;
+    o->unk54C = 0xFF;
+    o->unk54D = 0xFF;
+    o->unk574 = 0xFF;
     return 0;
 }

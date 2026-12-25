@@ -42,7 +42,7 @@ void func_09AE64E8_game_task(Unk09AC46B0 *self, s16 kind) {
                 break;
             case 5:
             case 6:
-                if (self->unk582 >= 2) {
+                if (self->unk57C[0].unk6 >= 2) {
                     q[3] = 0;
                 }
                 break;
@@ -67,7 +67,7 @@ void func_09AE64E8_game_task(Unk09AC46B0 *self, s16 kind) {
         case 4:
             switch (i) {
             case 0:
-                if (self->unk582 < 2) {
+                if (self->unk57C[0].unk6 < 2) {
                     q[3] = 0;
                 }
                 break;

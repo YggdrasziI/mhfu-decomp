@@ -28,6 +28,14 @@ typedef struct UnkObj_A {
 #include "unk_obj_a.inc"
 } UnkObj_A;
 
+/* A part of the body of a monster; 8 bytes */
+typedef struct Unk09AC46B0_57C {
+    char pad0[0x4];
+    /* 0x4 */ short unk4;
+    /* 0x6 */ unsigned char unk6;
+    char pad7[0x1];
+} Unk09AC46B0_57C;
+
 /* The monsters: constructor func_09AC46B0_game_task (it calls the one of UnkObj_A), table D_089BBF78; the 60 kinds are made by
  * func_09AB15D8_game_task, 0x7A0 to 0x820 bytes, each with its own table. The bytes from 0x790 depend on the kind.
  * The virtual functions are named after their offset in the table; their types are those of the calls, and those of the

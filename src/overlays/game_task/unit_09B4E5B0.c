@@ -11,7 +11,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 s32 func_09B4E5B0_game_task(Unk09AC46B0 *p) {
-    if (p->unk298 != 5 && (p->unk3B0 & 0x20)) {
+    if (p->unk298 != 5 && (p->unk3B0[0] & 0x20)) {
         return 1;
     }
     return 0;

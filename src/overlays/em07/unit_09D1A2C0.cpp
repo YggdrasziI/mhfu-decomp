@@ -126,14 +126,14 @@ extern "C" void func_09D1A2C0_em07(Unk09AC46B0 *p) {
             p->vfunc_88(4, 3, 2);
             break;
         case 2:
-            if (((Ent *)&p->unk580)[i].b2 >= 2) {
+            if (p->unk57C[i].unk6 >= 2) {
                 p->vfunc_88(4, 0, 2);
             } else {
                 p->vfunc_88(4, 3, 2);
             }
             break;
         case 3:
-            if (((Ent *)&p->unk580)[i].b2 >= 2) {
+            if (p->unk57C[i].unk6 >= 2) {
                 p->vfunc_88(4, 6, 2);
             } else {
                 p->vfunc_88(4, 3, 2);

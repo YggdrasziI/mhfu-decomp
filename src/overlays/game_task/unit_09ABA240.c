@@ -21,7 +21,7 @@ u8 *func_09ABA240_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p) {
     case 0:
         p++;
-        if (*(u8 *)((char *)self + 0x503) == 0) {
+        if (self->unk503 == 0) {
             self->unk511 = 0xFF;
             for (;;) {
                 if (p[0] == 2 && p[1] == 1) {

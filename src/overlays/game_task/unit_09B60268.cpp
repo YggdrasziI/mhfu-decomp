@@ -155,7 +155,7 @@ void func_09B60288_game_task(Unk09AC46B0 *p) {
         }
         break;
     case 12:
-        if (p->unk582 & 3) {
+        if (p->unk57C[0].unk6 & 3) {
             p->vfunc_88(4, 0, 2);
         } else {
             p->vfunc_88(4, 1, 2);

@@ -22,42 +22,42 @@ void func_09D1A768_em07(Unk09AC46B0 *a0, s16 a1) {
         case 2:
             switch (i) {
             case 0:
-                if (a0->unk5B2 >= 2) e->unk0[3] = 0;
+                if (a0->unk57C[6].unk6 >= 2) e->unk0[3] = 0;
                 break;
             case 1:
-                if (a0->unk5AA >= 2) e->unk0[3] = 0;
+                if (a0->unk57C[5].unk6 >= 2) e->unk0[3] = 0;
                 break;
             case 2:
-                if (a0->unk582 >= 2) e->unk0[3] = 0;
+                if (a0->unk57C[0].unk6 >= 2) e->unk0[3] = 0;
                 break;
             case 3:
-                if (a0->unk582 > 0) e->unk0[3] = 0;
+                if (a0->unk57C[0].unk6 > 0) e->unk0[3] = 0;
                 break;
             }
             break;
         case 4:
             switch (i) {
             case 0:
-                if (a0->unk5A2 >= 3) e->unk0[3] = 0;
+                if (a0->unk57C[4].unk6 >= 3) e->unk0[3] = 0;
                 break;
             }
             break;
         case 5:
             switch (i) {
             case 0:
-                if (a0->unk5B2 < 2) e->unk0[3] = 0;
+                if (a0->unk57C[6].unk6 < 2) e->unk0[3] = 0;
                 break;
             case 1:
-                if (a0->unk5AA < 2) e->unk0[3] = 0;
+                if (a0->unk57C[5].unk6 < 2) e->unk0[3] = 0;
                 break;
             case 2:
-                if (a0->unk582 < 2) e->unk0[3] = 0;
+                if (a0->unk57C[0].unk6 < 2) e->unk0[3] = 0;
                 break;
             case 3:
-                if (a0->unk582 <= 0) e->unk0[3] = 0;
+                if (a0->unk57C[0].unk6 <= 0) e->unk0[3] = 0;
                 break;
             case 4:
-                if (a0->unk5A2 < 3) e->unk0[3] = 0;
+                if (a0->unk57C[4].unk6 < 3) e->unk0[3] = 0;
                 break;
             }
             break;

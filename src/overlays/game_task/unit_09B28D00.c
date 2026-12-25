@@ -25,7 +25,7 @@ s32 func_09B28D00_game_task(Unk09AC46B0 *a0, u8 kind) {
     case 3:
         c = a0->unk1E8;
         if ((c == 0x43 || c == 0x57) &&
-            (a0->unk592 < 2 || *(u8 *)(p + 0x6B) >= 2)) {
+            (a0->unk57C[2].unk6 < 2 || *(u8 *)(p + 0x6B) >= 2)) {
             return 0;
         }
         return 1;
@@ -37,7 +37,7 @@ s32 func_09B28D00_game_task(Unk09AC46B0 *a0, u8 kind) {
         return 0;
     case 5:
         c = a0->unk1E8;
-        if ((c == 0x43 || c == 0x57) && a0->unk592 < 2) {
+        if ((c == 0x43 || c == 0x57) && a0->unk57C[2].unk6 < 2) {
             return 0;
         }
         return 1;

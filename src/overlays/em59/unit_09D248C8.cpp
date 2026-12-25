@@ -219,7 +219,7 @@ extern "C" void func_09D248C8_em59(Unk09AC46B0 *p) {
         case 1:
         case 2:
         case 5:
-            if (((Ent *)&p->unk580)[i].b2 >= 2) {
+            if (p->unk57C[i].unk6 >= 2) {
                 p->vfunc_88(4, 2, 2);
             } else {
                 p->vfunc_88(4, 1, 2);
@@ -227,7 +227,7 @@ extern "C" void func_09D248C8_em59(Unk09AC46B0 *p) {
             break;
         case 0:
         case 6:
-            if (((Ent *)&p->unk580)[i].b2 >= 2) {
+            if (p->unk57C[i].unk6 >= 2) {
                 p->vfunc_88(4, 2, 2);
             } else {
                 p->vfunc_88(4, 0, 2);
@@ -236,7 +236,7 @@ extern "C" void func_09D248C8_em59(Unk09AC46B0 *p) {
         case 3:
         case 4:
         default:
-            if (((Ent *)&p->unk580)[i].b2 >= 2) {
+            if (p->unk57C[i].unk6 >= 2) {
                 p->vfunc_88(4, 3, 2);
             } else {
                 p->vfunc_88(4, 1, 2);

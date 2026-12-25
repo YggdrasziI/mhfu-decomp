@@ -58,19 +58,19 @@ void func_09D20D28_em58(Unk09AC46B0 *a0, s16 a1) {
         case 10:
             switch (i) {
             case 0:
-                if (a0->unk5B2 >= 2) e->unk0[3] = 0;
+                if (a0->unk57C[6].unk6 >= 2) e->unk0[3] = 0;
                 break;
             case 1:
             case 2:
-                if (a0->unk5B2 >= 6) e->unk0[3] = 0;
+                if (a0->unk57C[6].unk6 >= 6) e->unk0[3] = 0;
                 break;
             case 3:
             case 4:
-                if (a0->unk5B2 >= 4) e->unk0[3] = 0;
+                if (a0->unk57C[6].unk6 >= 4) e->unk0[3] = 0;
                 break;
             case 5:
             case 6:
-                if (a0->unk5B2 >= 8) e->unk0[3] = 0;
+                if (a0->unk57C[6].unk6 >= 8) e->unk0[3] = 0;
                 break;
             }
             break;

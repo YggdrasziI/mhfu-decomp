@@ -428,7 +428,7 @@ extern "C" void func_09B3FFE8_game_task(Unk09AC46B0 *p) {
                 if (p->unk1E8 == 0x34 || p->unk1E8 == 0x55) {
                     switch (p->unk286) {
                     case 4:
-                        if (((Ent *)&p->unk580)[p->unk286].b2 >= 2) {
+                        if (p->unk57C[p->unk286].unk6 >= 2) {
                             if (func_09B31C18_game_task(p, 1) == 1) {
                                 p->vfunc_88(4, 0x16, 2);
                                 goto done;
@@ -445,14 +445,14 @@ extern "C" void func_09B3FFE8_game_task(Unk09AC46B0 *p) {
                         break;
                     }
                 }
-                sum += p->unk582;
-                sum += p->unk58A;
-                sum += p->unk592;
-                sum += p->unk59A;
-                sum += p->unk5A2;
-                sum += p->unk5AA;
-                sum += p->unk5B2;
-                sum += p->unk5BA;
+                sum += p->unk57C[0].unk6;
+                sum += p->unk57C[1].unk6;
+                sum += p->unk57C[2].unk6;
+                sum += p->unk57C[3].unk6;
+                sum += p->unk57C[4].unk6;
+                sum += p->unk57C[5].unk6;
+                sum += p->unk57C[6].unk6;
+                sum += p->unk57C[7].unk6;
                 if (sum < 4) {
                     p->vfunc_88(4, 0, 2);
                     break;
@@ -478,14 +478,14 @@ extern "C" void func_09B3FFE8_game_task(Unk09AC46B0 *p) {
                 }
             } else {
                 if (p->vfunc_54() == 0) {
-                    sum += p->unk582;
-                    sum += p->unk58A;
-                    sum += p->unk592;
-                    sum += p->unk59A;
-                    sum += p->unk5A2;
-                    sum += p->unk5AA;
-                    sum += p->unk5B2;
-                    sum += p->unk5BA;
+                    sum += p->unk57C[0].unk6;
+                    sum += p->unk57C[1].unk6;
+                    sum += p->unk57C[2].unk6;
+                    sum += p->unk57C[3].unk6;
+                    sum += p->unk57C[4].unk6;
+                    sum += p->unk57C[5].unk6;
+                    sum += p->unk57C[6].unk6;
+                    sum += p->unk57C[7].unk6;
                     if (sum < 4) {
                         p->vfunc_88(4, 0, 2);
                         break;

@@ -35,7 +35,7 @@ void func_09D1B3F0_em14(Unk09AC46B0 *a0, s16 a1) {
                 e->unk0[2] = (u16)(255.0f * g);
                 break;
             case 4:
-                if (a0->unk5B2 >= 2) e->unk0[3] = 0;
+                if (a0->unk57C[6].unk6 >= 2) e->unk0[3] = 0;
                 break;
             case 7:
                 e->unk0[3] = 0;
@@ -58,7 +58,7 @@ void func_09D1B3F0_em14(Unk09AC46B0 *a0, s16 a1) {
                 if (!(a0->unk2B8 & 1)) e->unk0[3] = 0;
                 break;
             case 6:
-                if (a0->unk5B2 < 2) e->unk0[3] = 0;
+                if (a0->unk57C[6].unk6 < 2) e->unk0[3] = 0;
                 break;
             }
             break;
