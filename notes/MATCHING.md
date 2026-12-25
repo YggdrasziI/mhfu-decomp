@@ -7385,7 +7385,7 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
 
 The functions of the virtual table of a monster kind are member functions of its class (`include/unk_kinds.h`, with their place in
 the table), named by address: `void Unk089BB894::func_09D1EF60_em33()`. A member function gives the same code as the free function
-that receives the object first: 267 of the 290 functions of the 17 `em` tables. The object holds a mangled name; `member_names`
+that receives the object first: 267 of the 294 functions of the 17 `em` tables. The object holds a mangled name; `member_names`
 in `decomp.toml` makes `compile.py` keep the name alone, so that the splits and objdiff do not change. All the files must agree on
 which of the two a function is: the link does not tell them apart.
 - From C to C++: a call at the end of a function is a jump (`j`) only with `#pragma exceptions off`.
