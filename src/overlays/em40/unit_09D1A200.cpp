@@ -47,18 +47,18 @@ static inline u16 base_id(Unk09A4F060 *g) {
     return map_id();
 }
 
-void func_09D1A200_em40(Unk089BB798 *p) {
-    func_09D1B770_em40(p);
-    p->vfunc_88(0, 1, 0);
+void Unk089BB798::func_09D1A200_em40() {
+    func_09D1B770_em40(this);
+    this->vfunc_88(0, 1, 0);
     if (D_089CC438->unk6AF12 == 0x2840) {
         if ((u8)func_0884FB38(D_089CC438, 0x157) == 0) {
-            p->unk29A = base_id(D_09A4F060);
-            W(p, 0x200) = 0x461D0C00;
-            W(p, 0x204) = 0x44820000;
-            W(p, 0x208) = 0x46032C00;
-            p->unk1F0 = 0;
-            p->unk1F4 = 0;
-            p->unk1F8 = 0;
+            this->unk29A = base_id(D_09A4F060);
+            W(this, 0x200) = 0x461D0C00;
+            W(this, 0x204) = 0x44820000;
+            W(this, 0x208) = 0x46032C00;
+            this->unk1F0 = 0;
+            this->unk1F4 = 0;
+            this->unk1F8 = 0;
         }
     }
 }

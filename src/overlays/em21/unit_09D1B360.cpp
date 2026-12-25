@@ -13,10 +13,9 @@ extern Unk089CC438 *D_089CC438;
 extern s32 *D_089CC000;
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
-void func_09D1B360_em21(Unk089BB990 *a0, s16 a1);
 }
 
-void func_09D1B360_em21(Unk089BB990 *a0, s16 a1) {
+void Unk089BB990::func_09D1B360_em21(s16 a1) {
     s32 n;
     u8 *p;
     s32 i;
@@ -28,11 +27,11 @@ void func_09D1B360_em21(Unk089BB990 *a0, s16 a1) {
         *D_089CC000 = (*(s32 *)&f >> 8) | 0x4B000000;
         D_089CC000 += 1;
     }
-    n = (u8)func_08862748(a0->unk50.unk0, a1);
-    p = func_08862768(a0->unk50.unk0, a1, 0);
+    n = (u8)func_08862748(this->unk50.unk0, a1);
+    p = func_08862768(this->unk50.unk0, a1, 0);
     for (i = 0; i < n; i++, p++) {
-        e = &a0->unk50.unk8[*p];
-        e->unk0[3] = a0->unk230;
+        e = &this->unk50.unk8[*p];
+        e->unk0[3] = this->unk230;
         switch (a1) {
         case 0:
             switch (i) {
@@ -40,18 +39,18 @@ void func_09D1B360_em21(Unk089BB990 *a0, s16 a1) {
                 e->unk0[3] = 0;
                 break;
             case 3:
-                if (!(a0->unk2B8 & 1)) e->unk0[3] = 0;
+                if (!(this->unk2B8 & 1)) e->unk0[3] = 0;
                 break;
             case 5:
             case 6:
-                if (a0->unk57C[0].unk6 >= 2) e->unk0[3] = 0;
+                if (this->unk57C[0].unk6 >= 2) e->unk0[3] = 0;
                 break;
             }
             break;
         case 1:
             switch (i) {
             case 2:
-                if (!(a0->unk2B8 & 1)) e->unk0[3] = 0;
+                if (!(this->unk2B8 & 1)) e->unk0[3] = 0;
                 break;
             }
             break;
@@ -66,7 +65,7 @@ void func_09D1B360_em21(Unk089BB990 *a0, s16 a1) {
             switch (i) {
             case 0:
             case 1:
-                if (a0->unk57C[0].unk6 < 2) e->unk0[3] = 0;
+                if (this->unk57C[0].unk6 < 2) e->unk0[3] = 0;
                 break;
             }
             break;

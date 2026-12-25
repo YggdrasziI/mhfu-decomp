@@ -9,8 +9,8 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern "C" s32 func_09D26A30_em59(Unk089BF0D8 *obj) {
-    if (obj->vfunc_64() == 1) {
+s32 Unk089BF0D8::func_09D26A30_em59() {
+    if (this->vfunc_64() == 1) {
         return 0;
     }
     return 0xFF;

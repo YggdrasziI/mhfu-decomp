@@ -16,7 +16,6 @@ extern u16 D_09CE5220[];
 
 extern void func_09AD0548(Unk09AC46B0 *);
 extern void func_09AC92B0(Unk09AC46B0 *p, s32 a, s32 b);
-void func_09D1D7C0_em17(Unk089BBB88 *p, s32 a1);
 }
 
 static inline s32 func_test(u16 id) {
@@ -47,15 +46,15 @@ static inline u16 get_id(Unk09AC46B0 *p) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D1D7C0_em17(Unk089BBB88 *p, s32 a1) {
-    func_09AD0548(p);
-    if (p->unk1E8 == 0x16) {
-        func_09AC92B0(p, 0, 0);
-    } else if (get_id(p) == 0xA8) {
-        func_09AC92B0(p, 0, 0);
-        p->unk523 = 1;
-        p->unk4B4 = 5;
-        p->unk35E = 5;
-        p->unk2BA = 5;
+void Unk089BBB88::func_09D1D7C0_em17(s32 a1) {
+    func_09AD0548(this);
+    if (this->unk1E8 == 0x16) {
+        func_09AC92B0(this, 0, 0);
+    } else if (get_id(this) == 0xA8) {
+        func_09AC92B0(this, 0, 0);
+        this->unk523 = 1;
+        this->unk4B4 = 5;
+        this->unk35E = 5;
+        this->unk2BA = 5;
     }
 }

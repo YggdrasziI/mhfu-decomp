@@ -31,66 +31,65 @@ extern void func_09D1CC00_em59(Unk089BF0D8 *arg0, s32 arg1, u8 arg2);
 extern void func_09D1CDF0_em59(Unk089BF0D8 *arg0, s32 arg1, u8 arg2);
 extern void func_09D1D1D0_em59(Unk089BF0D8 *arg0, s32 arg1, u8 arg2);
 extern void func_09D1D8B8_em59(Unk089BF0D8 *a0);
-void func_09D1D2E8_em59(Unk089BF0D8 *p, s32 a1, s32 a2, u8 a3);
 }
 
-void func_09D1D2E8_em59(Unk089BF0D8 *p, s32 a1, s32 a2, u8 a3) {
-    if (p->unk6DB != 0) {
-        func_09AD0FA8(p);
+void Unk089BF0D8::func_09D1D2E8_em59(s32 a1, s32 a2, u8 a3) {
+    if (this->unk6DB != 0) {
+        func_09AD0FA8(this);
     } else if (a3 == 3 || a3 == 4) {
         return;
     }
-    func_09AC73B0(p, 0);
+    func_09AC73B0(this, 0);
     switch ((u16)a1) {
     case 0:
-        func_09D1CA58_em59(p, a2, a3);
+        func_09D1CA58_em59(this, a2, a3);
         break;
     case 1:
-        func_09D1CC00_em59(p, a2, a3);
+        func_09D1CC00_em59(this, a2, a3);
         break;
     case 2:
-        func_09D1CDF0_em59(p, a2, a3);
+        func_09D1CDF0_em59(this, a2, a3);
         break;
     case 3:
-        func_09D1D1D0_em59(p, a2, a3);
+        func_09D1D1D0_em59(this, a2, a3);
         break;
     case 5:
         if ((u16)a2 == 3) {
-            if (func_0886A58C(D_08A62C7C, p) != 0) {
-                func_09ADA340(p);
+            if (func_0886A58C(D_08A62C7C, this) != 0) {
+                func_09ADA340(this);
             }
         }
-        p->unk4B0 = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        this->unk4B0 = 1.0f;
+        func_09AC8690(this, a1, a2, a3);
         break;
     case 4:
         switch ((u16)a2) {
         case 4:
-            p->unk579 += 1;
-            func_09AD3C70(p);
-            func_09AD0918(p);
-            func_09AD7F48(p, 1);
+            this->unk579 += 1;
+            func_09AD3C70(this);
+            func_09AD0918(this);
+            func_09AD7F48(this, 1);
             break;
         case 5:
-            func_09ACC8A0(p);
+            func_09ACC8A0(this);
             break;
         case 11:
-            func_09ACC728(p);
+            func_09ACC728(this);
             break;
         case 2:
         case 12:
         case 13:
         case 3:
-            func_09D1D8B8_em59(p);
+            func_09D1D8B8_em59(this);
             break;
         }
     case 7:
-        p->unk4B0 = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        this->unk4B0 = 1.0f;
+        func_09AC8690(this, a1, a2, a3);
         break;
     case 6:
-        p->unk4B0 = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        this->unk4B0 = 1.0f;
+        func_09AC8690(this, a1, a2, a3);
         break;
     }
 }

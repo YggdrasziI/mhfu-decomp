@@ -85,14 +85,14 @@ static inline u16 conv_id(u16 id, s32 e) {
     return base_id(g, id, id, e);
 }
 
-extern "C" void func_09D1FE08_em58(Unk089BEF04 *p) {
-    Unk089BEF04_790 *s = &p->unk790;
+void Unk089BEF04::func_09D1FE08_em58() {
+    Unk089BEF04_790 *s = &this->unk790;
     Vec buf;
     s32 out;
     s32 id;
 
     if (s->unk46 != -1) {
-        func_09D1ADA0_em58(p, &buf);
+        func_09D1ADA0_em58(this, &buf);
         func_0886CE4C(D_08A62C7C, s->unk46, &buf);
         s->unk47 = func_0886CDF8(D_08A62C7C, s->unk46);
         if (s->unk47 <= 0) {
@@ -100,100 +100,100 @@ extern "C" void func_09D1FE08_em58(Unk089BEF04 *p) {
             s->unk46 = -1;
         }
     }
-    if (p->unk1E8 == 0x48) {
-        p->unk4B6 = 2;
-    } else if (s->unk2 != 0 && p->unk298 != 6 && p->unk6DB != 0) {
+    if (this->unk1E8 == 0x48) {
+        this->unk4B6 = 2;
+    } else if (s->unk2 != 0 && this->unk298 != 6 && this->unk6DB != 0) {
         s->unk2--;
         if (s->unk2 <= 0) {
             s->unk2 = 0x96;
-            func_09ACD758(p, 2, 0, 0);
+            func_09ACD758(this, 2, 0, 0);
         }
     }
-    if (*(s8 *)&p->unk480 != 0) {
-        (*(s8 *)&p->unk480)--;
-        if (*(s8 *)&p->unk480 <= 0) {
-            p->unk480 = 0;
+    if (*(s8 *)&this->unk480 != 0) {
+        (*(s8 *)&this->unk480)--;
+        if (*(s8 *)&this->unk480 <= 0) {
+            this->unk480 = 0;
         }
     }
-    switch ((u8)func_09AC7908(p, &out)) {
+    switch ((u8)func_09AC7908(this, &out)) {
     case 1:
     case 2:
-        if (p->unk280 == 0) {
-            p->vfunc_88(5, 0, 2);
+        if (this->unk280 == 0) {
+            this->vfunc_88(5, 0, 2);
         } else {
-            p->vfunc_88(5, 1, 2);
+            this->vfunc_88(5, 1, 2);
         }
         break;
     case 17:
-        func_09ACC930(p);
+        func_09ACC930(this);
         break;
     case 5:
-        if (p->unk298 == 3 && (u32)(p->unk299 - 0x11) < 2) {
-            p->vfunc_88(4, 0xE, 2);
+        if (this->unk298 == 3 && (u32)(this->unk299 - 0x11) < 2) {
+            this->vfunc_88(4, 0xE, 2);
         } else {
-            p->vfunc_88(4, 0xF, 2);
+            this->vfunc_88(4, 0xF, 2);
         }
         break;
     case 12:
-        if (p->unk280 == 0) {
-            if (p->unk298 == 0 && p->unk299 == 2) {
-                p->vfunc_88(4, 8, 2);
+        if (this->unk280 == 0) {
+            if (this->unk298 == 0 && this->unk299 == 2) {
+                this->vfunc_88(4, 8, 2);
             } else if (s->unk3E != 2) {
                 switch (s->unk3E) {
                 case 0:
-                    p->vfunc_88(4, 9, 2);
+                    this->vfunc_88(4, 9, 2);
                     break;
                 case 1:
-                    p->vfunc_88(4, 0xA, 2);
+                    this->vfunc_88(4, 0xA, 2);
                     break;
                 }
             } else {
                 switch ((s8)s->unk44) {
                 case 0:
-                    p->vfunc_88(4, 0, 2);
+                    this->vfunc_88(4, 0, 2);
                     break;
                 case 1:
-                    p->vfunc_88(4, 0xC, 2);
+                    this->vfunc_88(4, 0xC, 2);
                     break;
                 case 2:
-                    p->vfunc_88(4, 0xB, 2);
+                    this->vfunc_88(4, 0xB, 2);
                     break;
                 }
             }
-        } else if (p->unk298 == 2 && p->unk299 == 1) {
-            p->vfunc_88(4, 0xD, 2);
+        } else if (this->unk298 == 2 && this->unk299 == 1) {
+            this->vfunc_88(4, 0xD, 2);
         } else {
             switch (s->unk3E) {
             case 0:
                 switch ((s8)s->unk44) {
                 case 0:
-                    p->vfunc_88(4, 3, 2);
+                    this->vfunc_88(4, 3, 2);
                     break;
                 case 1:
-                    p->vfunc_88(4, 3, 2);
+                    this->vfunc_88(4, 3, 2);
                     break;
                 case 2:
-                    p->vfunc_88(4, 2, 2);
+                    this->vfunc_88(4, 2, 2);
                     break;
                 }
                 break;
             case 1:
-                p->vfunc_88(4, 3, 2);
+                this->vfunc_88(4, 3, 2);
                 break;
             case 2:
                 switch ((s8)s->unk44) {
                 case 0:
-                    if (p->unk204 > 1100.0f + p->unk2CC) {
-                        p->vfunc_88(4, 1, 2);
+                    if (this->unk204 > 1100.0f + this->unk2CC) {
+                        this->vfunc_88(4, 1, 2);
                     } else {
-                        p->vfunc_88(4, 0, 2);
+                        this->vfunc_88(4, 0, 2);
                     }
                     break;
                 case 1:
-                    p->vfunc_88(4, 5, 2);
+                    this->vfunc_88(4, 5, 2);
                     break;
                 case 2:
-                    p->vfunc_88(4, 4, 2);
+                    this->vfunc_88(4, 4, 2);
                     break;
                 }
                 break;
@@ -216,29 +216,29 @@ extern "C" void func_09D1FE08_em58(Unk089BEF04 *p) {
     case 18:
         break;
     }
-    if (p->unk1E8 == 0x3A && (u8)func_0884FB38(D_089CC438, 0x162) == 0 &&
-        (id = p->unk29A, conv_id(p->unk29A, id)) == 0x79) {
+    if (this->unk1E8 == 0x3A && (u8)func_0884FB38(D_089CC438, 0x162) == 0 &&
+        (id = this->unk29A, conv_id(this->unk29A, id)) == 0x79) {
         if (id == D_089CC438->unk6AF0E) {
-            if ((u8)func_09AD7F00(p) == 1) {
-                p->vfunc_88(6, 0, 0);
+            if ((u8)func_09AD7F00(this) == 1) {
+                this->vfunc_88(6, 0, 0);
             }
         }
         goto skip;
     }
-    func_09AD8278(p);
+    func_09AD8278(this);
 skip:
-    func_09AD8248(p);
-    func_09D204A0_em58(p);
-    if (p->unk4B7 != 0) {
-        func_09D204A0_em58(p);
-        p->unk4B7 = 0;
+    func_09AD8248(this);
+    func_09D204A0_em58(this);
+    if (this->unk4B7 != 0) {
+        func_09D204A0_em58(this);
+        this->unk4B7 = 0;
     }
     if (s->unk48 != 0) {
-        p->unk4C0 = 2;
+        this->unk4C0 = 2;
     }
-    if ((u8)func_09D21448_em58(p) == 1) {
-        p->unk480 = 0;
+    if ((u8)func_09D21448_em58(this) == 1) {
+        this->unk480 = 0;
     } else {
-        p->unk480 = 5;
+        this->unk480 = 5;
     }
 }

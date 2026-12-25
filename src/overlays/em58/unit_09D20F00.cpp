@@ -18,12 +18,11 @@ extern f32 D_09D28E70_em58[2];
 extern f32 D_09D28E78_em58[2];
 extern f32 D_09D28E80_em58;
 extern void func_088606E0(UnkObj_A_80_110 *, f32, f32, f32);
-void func_09D20F00_em58(Unk089BEF04 *arg0);
 }
 
-void func_09D20F00_em58(Unk089BEF04 *arg0) {
-    Unk089BEF04_790 *work = &arg0->unk790;
-    UnkObj_A_80_110 *obj = arg0->unk80.unk110[0];
+void Unk089BEF04::func_09D20F00_em58() {
+    Unk089BEF04_790 *work = &this->unk790;
+    UnkObj_A_80_110 *obj = this->unk80.unk110[0];
     f32 scale;
 
     scale = work->unk30;

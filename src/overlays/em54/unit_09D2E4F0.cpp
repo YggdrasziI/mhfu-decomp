@@ -14,18 +14,17 @@ typedef short s16;
 extern "C" {
 void func_09D2E560_em54(Unk089BECA0 *e, s32 v);
 void func_09D2E770_em54(Unk089BECA0 *e, s32 v);
-void func_09D2E4F0_em54(Unk089BECA0 *e, int v);
 }
 
-void func_09D2E4F0_em54(Unk089BECA0 *e, int v) {
-    switch (((u8 *)e)[0x1E8]) {
+void Unk089BECA0::func_09D2E4F0_em54(int v) {
+    switch (((u8 *)this)[0x1E8]) {
     case 54:
     case 0x3C:
-        func_09D2E560_em54(e, (s16)v);
+        func_09D2E560_em54(this, (s16)v);
         break;
     case 0x41:
     case 0x40:
-        func_09D2E770_em54(e, (s16)v);
+        func_09D2E770_em54(this, (s16)v);
         break;
     }
 }

@@ -16,9 +16,9 @@ typedef unsigned char u8;
 extern "C" {
 void func_09D1A200_em21(Unk089BB990 *o);
 
-void func_09D1A318_em21(Unk089BB990 *obj, s32 arg1) {
-    func_09D1A200_em21(obj);
-    obj->unk280 = 4;
-    obj->vfunc_88(2, 0, 0);
+void Unk089BB990::func_09D1A318_em21(s32 arg1) {
+    func_09D1A200_em21(this);
+    this->unk280 = 4;
+    this->vfunc_88(2, 0, 0);
 }
 }

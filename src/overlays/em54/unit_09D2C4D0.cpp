@@ -9,14 +9,10 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern "C" {
-s32 func_09D2C4D0_em54(Unk089BECA0 *p);
-}
-
-s32 func_09D2C4D0_em54(Unk089BECA0 *p) {
-    switch (p->unk298) {
+s32 Unk089BECA0::func_09D2C4D0_em54() {
+    switch (this->unk298) {
     case 0:
-        switch (p->unk299) {
+        switch (this->unk299) {
         case 0x2:
         case 0x3:
         case 0x13:
@@ -24,7 +20,7 @@ s32 func_09D2C4D0_em54(Unk089BECA0 *p) {
         }
         break;
     case 1:
-        switch (p->unk299) {
+        switch (this->unk299) {
         case 0x3:
         case 0x8:
         case 0x17:
@@ -36,7 +32,7 @@ s32 func_09D2C4D0_em54(Unk089BECA0 *p) {
         }
         break;
     case 3:
-        switch (p->unk299) {
+        switch (this->unk299) {
         case 0x2:
         case 0xF:
         case 0x10:

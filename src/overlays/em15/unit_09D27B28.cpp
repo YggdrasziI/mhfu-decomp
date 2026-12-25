@@ -10,12 +10,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern "C" {
-void func_09D27B28_em15(Unk089BBC84 *a, u8 *b);
-}
-
-void func_09D27B28_em15(Unk089BBC84 *a, u8 *b)
-{
-    ((u8 *)a)[0x7E0] = b[0x1F];
-    ((u8 *)a)[0x7E1] = ((s8 *)b)[0x1E];
+void Unk089BBC84::func_09D27B28_em15(u8 *b) {
+    ((u8 *)this)[0x7E0] = b[0x1F];
+    ((u8 *)this)[0x7E1] = ((s8 *)b)[0x1E];
 }

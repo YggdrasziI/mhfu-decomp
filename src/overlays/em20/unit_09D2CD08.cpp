@@ -5,14 +5,10 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern "C" {
-s32 func_09D2CD08_em20(Unk089BBA8C *p);
-}
-
-s32 func_09D2CD08_em20(Unk089BBA8C *p) {
-    if (p->unk1E8 == 0x14 || p->unk1E8 == 0x27) {
-        if ((p->unk298 == 3 && p->unk299 == 4) ||
-            (p->unk298 == 3 && p->unk299 == 9)) {
+s32 Unk089BBA8C::func_09D2CD08_em20() {
+    if (this->unk1E8 == 0x14 || this->unk1E8 == 0x27) {
+        if ((this->unk298 == 3 && this->unk299 == 4) ||
+            (this->unk298 == 3 && this->unk299 == 9)) {
             return 1;
         }
     }

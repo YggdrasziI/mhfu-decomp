@@ -18,54 +18,53 @@ extern void func_09D1E850_em02(Unk089BE6B0 *arg0, s32 arg1, u8 arg2);
 extern void func_09D1E940_em02(Unk089BE6B0 *arg0, s32 arg1, u8 arg2);
 extern void func_09D1E9E0_em02(Unk089BE6B0 *arg0, s32 arg1, u8 arg2);
 extern void func_09D1ED68_em02(Unk089BE6B0 *arg0, s32 arg1, u8 arg2);
-void func_09D1E678_em02(Unk089BE6B0 *p, s32 a1, s32 a2, u8 a3);
 }
 
-void func_09D1E678_em02(Unk089BE6B0 *p, s32 a1, s32 a2, u8 a3) {
-    if (p->unk6DB != 0) {
-        func_09AD0FA8(p);
+void Unk089BE6B0::func_09D1E678_em02(s32 a1, s32 a2, u8 a3) {
+    if (this->unk6DB != 0) {
+        func_09AD0FA8(this);
     } else if (a3 == 3 || a3 == 4) {
         return;
     }
     switch ((u16)a1) {
     case 0:
-        func_09D1E850_em02(p, a2, a3);
+        func_09D1E850_em02(this, a2, a3);
         break;
     case 1:
-        func_09D1E940_em02(p, a2, a3);
+        func_09D1E940_em02(this, a2, a3);
         break;
     case 2:
-        func_09D1E9E0_em02(p, a2, a3);
+        func_09D1E9E0_em02(this, a2, a3);
         break;
     case 3:
-        func_09D1ED68_em02(p, a2, a3);
+        func_09D1ED68_em02(this, a2, a3);
         break;
     case 6:
         switch ((u16)a2) {
         case 1:
         case 3:
         case 4:
-            func_09AD8638(p);
+            func_09AD8638(this);
             break;
         case 0x99:
-            func_09ADA700(p);
+            func_09ADA700(this);
             break;
         }
     case 5:
-        p->unk4B0 = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        this->unk4B0 = 1.0f;
+        func_09AC8690(this, a1, a2, a3);
         break;
     case 4:
         switch ((u16)a2) {
         case 4:
-            func_09AD0918(p);
+            func_09AD0918(this);
             break;
         case 5:
-            func_09ACC728(p);
+            func_09ACC728(this);
             break;
         }
-        p->unk4B0 = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        this->unk4B0 = 1.0f;
+        func_09AC8690(this, a1, a2, a3);
         break;
     }
 }

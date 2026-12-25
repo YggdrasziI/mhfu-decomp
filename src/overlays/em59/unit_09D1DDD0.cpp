@@ -7,10 +7,9 @@
 extern "C" {
 extern void func_09AD0548(Unk09AC46B0 *self);
 extern void func_09D1D8A8_em59(Unk089BF0D8 *arg0);
-void func_09D1DDD0_em59(Unk089BF0D8 *p);
 }
 
-void func_09D1DDD0_em59(Unk089BF0D8 *p) {
-    func_09AD0548(p);
-    func_09D1D8A8_em59(p);
+void Unk089BF0D8::func_09D1DDD0_em59() {
+    func_09AD0548(this);
+    func_09D1D8A8_em59(this);
 }

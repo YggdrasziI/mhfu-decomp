@@ -13,18 +13,17 @@ typedef short s16;
 extern "C" {
 void func_09D2C178_em20(Unk089BBA8C *e, s32 v);
 void func_09D2C2F0_em20(Unk089BBA8C *e, s32 v);
-void func_09D2C108_em20(Unk089BBA8C *e, int v);
 }
 
-void func_09D2C108_em20(Unk089BBA8C *e, int v) {
-    switch (((u8 *)e)[0x1E8]) {
+void Unk089BBA8C::func_09D2C108_em20(int v) {
+    switch (((u8 *)this)[0x1E8]) {
     case 6:
     case 0x26:
-        func_09D2C178_em20(e, (s16)v);
+        func_09D2C178_em20(this, (s16)v);
         break;
     case 0x14:
     case 0x27:
-        func_09D2C2F0_em20(e, (s16)v);
+        func_09D2C2F0_em20(this, (s16)v);
         break;
     }
 }

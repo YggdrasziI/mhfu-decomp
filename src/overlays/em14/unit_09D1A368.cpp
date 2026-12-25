@@ -7,8 +7,8 @@ typedef unsigned char u8;
 
 extern "C" void func_09D1A208_em14(Unk089BBD80 *);
 
-extern "C" void func_09D1A368_em14(Unk089BBD80 *obj, s32 arg1) {
-    func_09D1A208_em14(obj);
-    obj->unk280 = 4;
-    obj->vfunc_88(2, 1, 0);
+void Unk089BBD80::func_09D1A368_em14(s32 arg1) {
+    func_09D1A208_em14(this);
+    this->unk280 = 4;
+    this->vfunc_88(2, 1, 0);
 }

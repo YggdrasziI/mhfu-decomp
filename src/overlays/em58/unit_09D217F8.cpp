@@ -12,7 +12,6 @@ typedef unsigned short u16;
 extern "C" {
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-u8 func_09D217F8_em58(Unk089BEF04 *p, u8 kind);
 }
 
 static inline s32 func_test(u16 id) {
@@ -43,13 +42,13 @@ static inline u16 get_id(Unk09AC46B0 *p) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-u8 func_09D217F8_em58(Unk089BEF04 *p, u8 kind) {
-    Unk089BEF04_790 *sub = &p->unk790;
+u8 Unk089BEF04::func_09D217F8_em58(u8 kind) {
+    Unk089BEF04_790 *sub = &this->unk790;
 
     if (kind != 1) {
         return sub->unk0;
     }
-    switch (get_id(p)) {
+    switch (get_id(this)) {
     case 0x53:
     case 0x7D:
         return 1;

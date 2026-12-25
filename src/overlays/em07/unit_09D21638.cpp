@@ -7,13 +7,9 @@
 /* func_09D21638_em07 (em07.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern "C" {
-void func_09D21638_em07(Unk089BE7F0 *p, u8 v);
-}
-
-void func_09D21638_em07(Unk089BE7F0 *p, u8 v) {
-    Unk089BE7F0_790 *q = &p->unk790;
-    if (p->unk6DB != 0) {
+void Unk089BE7F0::func_09D21638_em07(u8 v) {
+    Unk089BE7F0_790 *q = &this->unk790;
+    if (this->unk6DB != 0) {
         q->unk0 = v;
     }
 }

@@ -10,18 +10,14 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern "C" {
-s32 func_09D2E410_em54(Unk089BECA0 *p);
-}
-
-s32 func_09D2E410_em54(Unk089BECA0 *p) {
-    if (p->unk280 != 2 && p->unk280 != 1) {
-        if (p->unk1E8 == 0x36 || p->unk1E8 == 0x3C) {
-            if (p->unk2E4 <= (s16)(0.3f * p->unk41E) && p->unk579 == 0) {
+s32 Unk089BECA0::func_09D2E410_em54() {
+    if (this->unk280 != 2 && this->unk280 != 1) {
+        if (this->unk1E8 == 0x36 || this->unk1E8 == 0x3C) {
+            if (this->unk2E4 <= (s16)(0.3f * this->unk41E) && this->unk579 == 0) {
                 return 1;
             }
         } else {
-            if (p->unk2E4 <= (s16)(0.4f * p->unk41E) && p->unk579 < 2) {
+            if (this->unk2E4 <= (s16)(0.4f * this->unk41E) && this->unk579 < 2) {
                 return 1;
             }
         }

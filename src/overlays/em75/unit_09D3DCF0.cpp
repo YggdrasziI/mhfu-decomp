@@ -19,14 +19,14 @@ extern "C" {
 
 void func_09ABAEF0(Unk09AC46B0 *o);
 
-void func_09D3DCF0_em75(Unk089BB69C *o) {
-    if (o->unk1E8 == 0x4C || o->unk1E8 == 0x58) {
-        if (o->unk280 == 1) {
+void Unk089BB69C::func_09D3DCF0_em75() {
+    if (this->unk1E8 == 0x4C || this->unk1E8 == 0x58) {
+        if (this->unk280 == 1) {
             return;
         }
-        func_09ABAEF0(o);
+        func_09ABAEF0(this);
     }
-    o->vfunc_88(0, 0x15, 4);
+    this->vfunc_88(0, 0x15, 4);
 }
 
 }

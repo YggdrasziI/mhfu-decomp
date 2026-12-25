@@ -13,12 +13,11 @@ typedef int s32;
 extern "C" {
 extern void func_09C57BA0(u8 *obj, s32 arg1);
 extern void func_09C64BD0(Unk09AC46B0 *obj, s32 arg1);
-void func_09D1AD58_em58(Unk089BEF04 *obj);
 }
 
-void func_09D1AD58_em58(Unk089BEF04 *obj) {
-    func_09C57BA0((u8 *)obj, 3);
-    if (((u8 *)obj)[0x1E8] == 0x48) {
-        func_09C64BD0(obj, 5);
+void Unk089BEF04::func_09D1AD58_em58() {
+    func_09C57BA0((u8 *)this, 3);
+    if (((u8 *)this)[0x1E8] == 0x48) {
+        func_09C64BD0(this, 5);
     }
 }

@@ -10,11 +10,6 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern "C" {
-void func_09D1A200_em02(Unk089BE6B0 *a0);
-}
-
-void func_09D1A200_em02(Unk089BE6B0 *a0)
-{
-    a0->unk790.unk70 = 0;
+void Unk089BE6B0::func_09D1A200_em02() {
+    this->unk790.unk70 = 0;
 }

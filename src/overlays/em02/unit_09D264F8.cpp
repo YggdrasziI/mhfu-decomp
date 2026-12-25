@@ -20,17 +20,16 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
-void func_09D264F8_em02(Unk089BE6B0 *obj);
 }
 
 /* Every 60 counts of the global counter, requests effect 0x33 200 units up. */
-void func_09D264F8_em02(Unk089BE6B0 *obj) {
+void Unk089BE6B0::func_09D264F8_em02() {
     Vec pos;
 
     if (D_089CC438->unk1C % 60 == 0) {
         pos.x = 0.0f;
         pos.y = 200.0f;
         pos.z = 0.0f;
-        func_09C60E48(obj, 3, 0x33, &pos, 2.0f);
+        func_09C60E48(this, 3, 0x33, &pos, 2.0f);
     }
 }

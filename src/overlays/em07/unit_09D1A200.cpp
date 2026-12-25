@@ -16,30 +16,28 @@ extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern void func_09D1E7F8_em07(Unk089BE7F0 *o);
-void func_09D1A200_em07(Unk089BE7F0 *o);
 }
 
-void func_09D1A200_em07(Unk089BE7F0 *o)
-{
-    Unk089BE7F0_790 *p = &o->unk790;
+void Unk089BE7F0::func_09D1A200_em07() {
+    Unk089BE7F0_790 *p = &this->unk790;
     s16 v;
 
-    func_09AD3108(o, 2);
-    func_09AD3108(o, 3);
-    v = func_09AC9020(o, 0);
-    o->unk2E4 = v;
-    o->unk41E = v;
-    o->unk4B5 = 1;
-    o->unk4B6 = 1;
-    o->unk4B9 = 1;
-    o->unk4BA = 15;
-    func_09AC8EE0(o, 1, 0, 0);
-    func_09AC8630(o, 0, 1);
+    func_09AD3108(this, 2);
+    func_09AD3108(this, 3);
+    v = func_09AC9020(this, 0);
+    this->unk2E4 = v;
+    this->unk41E = v;
+    this->unk4B5 = 1;
+    this->unk4B6 = 1;
+    this->unk4B9 = 1;
+    this->unk4BA = 15;
+    func_09AC8EE0(this, 1, 0, 0);
+    func_09AC8630(this, 0, 1);
     p->unkC = 0x44BB8000;
     p->unk14 = 0;
     p->unk10 = 0;
     p->unk0 = 0;
     p->unk2 = 150;
     p->unk13 = 3;
-    func_09D1E7F8_em07(o);
+    func_09D1E7F8_em07(this);
 }

@@ -24,26 +24,25 @@ extern void func_09D1B988_em20(Unk089BBA8C *arg0, s32 arg1, u8 arg2);
 extern void func_09D1BC98_em20(Unk089BBA8C *arg0, s32 arg1, u8 arg2);
 extern void func_09D1C188_em20(Unk089BBA8C *arg0, s32 arg1, u8 arg2);
 extern void func_09D1C498_em20(Unk089BBA8C *arg0, s32 arg1, u8 arg2);
-void func_09D1B500_em20(Unk089BBA8C *p, s32 a1, s32 a2, u8 a3);
 }
 
-void func_09D1B500_em20(Unk089BBA8C *p, s32 a1, s32 a2, u8 a3) {
-    Unk089BBA8C_790 *q = &p->unk790;
+void Unk089BBA8C::func_09D1B500_em20(s32 a1, s32 a2, u8 a3) {
+    Unk089BBA8C_790 *q = &this->unk790;
 
-    if (p->unk6DB != 0) {
-        func_09AD0FA8(p);
+    if (this->unk6DB != 0) {
+        func_09AD0FA8(this);
     } else if (a3 == 3 || a3 == 4) {
         return;
     }
-    func_09AC73B0(p, 0);
+    func_09AC73B0(this, 0);
     q->unk38 = 0;
     if (q->unk39 != -1) {
         func_0886CE10(D_08A62C7C, q->unk39);
         q->unk39 = -1;
     }
-    if (p->unk6DB != 0) {
+    if (this->unk6DB != 0) {
         if ((u16)a1 != 5 && (u16)a1 != 4) {
-            if (func_08865CB8(p, 3, 9) != 0 || func_08865CB8(p, 3, 4) != 0) {
+            if (func_08865CB8(this, 3, 9) != 0 || func_08865CB8(this, 3, 4) != 0) {
                 a1 = 3;
                 a2 = 7;
             }
@@ -51,40 +50,40 @@ void func_09D1B500_em20(Unk089BBA8C *p, s32 a1, s32 a2, u8 a3) {
     }
     switch ((u16)a1) {
     case 0:
-        func_09D1B788_em20(p, a2, a3);
+        func_09D1B788_em20(this, a2, a3);
         break;
     case 1:
-        func_09D1B988_em20(p, a2, a3);
+        func_09D1B988_em20(this, a2, a3);
         break;
     case 2:
-        func_09D1BC98_em20(p, a2, a3);
+        func_09D1BC98_em20(this, a2, a3);
         break;
     case 3:
-        func_09D1C188_em20(p, a2, a3);
+        func_09D1C188_em20(this, a2, a3);
         break;
     case 4:
-        func_09D1C498_em20(p, a2, a3);
+        func_09D1C498_em20(this, a2, a3);
         break;
     case 5:
         if ((u16)a2 == 3) {
-            if (func_0886A58C(D_08A62C7C, p) != 0) {
-                func_09ADA340(p);
+            if (func_0886A58C(D_08A62C7C, this) != 0) {
+                func_09ADA340(this);
             }
         }
-        p->unk4B0 = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        this->unk4B0 = 1.0f;
+        func_09AC8690(this, a1, a2, a3);
         break;
     case 7:
         if ((u16)a2 == 0x10) {
-            p->unk280 = 2;
-            p->unk204 = D_09BCC5A8[p->unk29A];
+            this->unk280 = 2;
+            this->unk204 = D_09BCC5A8[this->unk29A];
         }
-        p->unk4B0 = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        this->unk4B0 = 1.0f;
+        func_09AC8690(this, a1, a2, a3);
         break;
     case 6:
-        p->unk4B0 = 1.0f;
-        func_09AC8690(p, a1, a2, a3);
+        this->unk4B0 = 1.0f;
+        func_09AC8690(this, a1, a2, a3);
         break;
     }
 }

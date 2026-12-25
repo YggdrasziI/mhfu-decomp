@@ -6,12 +6,8 @@
 
 typedef unsigned char u8;
 
-extern "C" {
-int func_09D28950_em21(Unk089BB990 *arg0, int arg1);
-}
-
-int func_09D28950_em21(Unk089BB990 *arg0, int arg1) {
-    Unk089BB990_790 *p = &arg0->unk790;
+int Unk089BB990::func_09D28950_em21(int arg1) {
+    Unk089BB990_790 *p = &this->unk790;
 
     switch ((u8)arg1) {
     case 0:

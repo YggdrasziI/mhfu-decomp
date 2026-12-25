@@ -11,10 +11,9 @@ typedef int s32;
 extern "C" {
 extern void func_09C898E0(Unk09AC46B0 *, s32, s32);
 extern void func_09C57BA0(char *, s32);
-void func_09D1A208_em01(Unk089BBE7C *ent);
 }
 
-void func_09D1A208_em01(Unk089BBE7C *ent) {
-    func_09C898E0(ent, 0x22, 0);
-    func_09C57BA0((char *)ent, 0);
+void Unk089BBE7C::func_09D1A208_em01() {
+    func_09C898E0(this, 0x22, 0);
+    func_09C57BA0((char *)this, 0);
 }

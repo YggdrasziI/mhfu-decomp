@@ -7,10 +7,6 @@
 
 typedef unsigned char u8;
 
-extern "C" {
-u8 func_09D20658_em55(Unk089BEE08 *arg0);
-}
-
-u8 func_09D20658_em55(Unk089BEE08 *arg0) {
-    return arg0->unk790.unk0;
+u8 Unk089BEE08::func_09D20658_em55() {
+    return this->unk790.unk0;
 }

@@ -22,17 +22,15 @@ typedef struct Vec {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
-void func_09D27B90_em15(Unk089BBC84 *arg0);
 }
 
-void func_09D27B90_em15(Unk089BBC84 *arg0)
-{
+void Unk089BBC84::func_09D27B90_em15() {
     Vec v;
 
     if (D_089CC438->unk1C % 60 == 0) {
         v.y = 100.0f;
         *(s32 *)&v.x = 0;
         *(s32 *)&v.z = 0;
-        func_09C60E48(arg0, 3, 0x22, &v, 2.0f);
+        func_09C60E48(this, 3, 0x22, &v, 2.0f);
     }
 }

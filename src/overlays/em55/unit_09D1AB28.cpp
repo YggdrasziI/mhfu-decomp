@@ -17,18 +17,17 @@ extern void func_09AD0548(Unk09AC46B0 *);
 extern void func_0886CE90(Unk08A62C7C *, s32, u16);
 extern void func_0886CE4C(Unk08A62C7C *, s32, char *);
 extern void func_09D1ABA8_em55(char *, char *);
-void func_09D1AB28_em55(Unk089BEE08 *arg0, s32 arg1);
 }
 
-void func_09D1AB28_em55(Unk089BEE08 *arg0, s32 arg1) {
-    Unk089BEE08_790 *p = &arg0->unk790;
+void Unk089BEE08::func_09D1AB28_em55(s32 arg1) {
+    Unk089BEE08_790 *p = &this->unk790;
     char buf[16];
 
-    func_09AD0548(arg0);
+    func_09AD0548(this);
     p->unk0 = 0;
     if (p->unk23 != -1) {
-        func_0886CE90(D_08A62C7C, p->unk23, arg0->unk29A);
-        func_09D1ABA8_em55((char *)arg0, buf);
+        func_0886CE90(D_08A62C7C, p->unk23, this->unk29A);
+        func_09D1ABA8_em55((char *)this, buf);
         func_0886CE4C(D_08A62C7C, p->unk23, buf);
     }
 }

@@ -9,18 +9,14 @@
  * (0x298, 0x299) state is (4, 12/13/17/18/19/20), when the byte at 0x280
  * is 2 or when the signed byte at 0x579 is set; 1 otherwise. */
 
-extern "C" {
-int func_09D27BC0_em17(Unk089BBB88 *self);
-}
-
-int func_09D27BC0_em17(Unk089BBB88 *self) {
-    if (!((self->unk298 == 4 && self->unk299 == 12) ||
-        (self->unk298 == 4 && self->unk299 == 13) ||
-        (self->unk298 == 4 && self->unk299 == 17) ||
-        (self->unk298 == 4 && self->unk299 == 18) ||
-        (self->unk298 == 4 && self->unk299 == 19) ||
-        (self->unk298 == 4 && self->unk299 == 20) ||
-        self->unk280 == 2 || self->unk579 != 0)) {
+int Unk089BBB88::func_09D27BC0_em17() {
+    if (!((this->unk298 == 4 && this->unk299 == 12) ||
+        (this->unk298 == 4 && this->unk299 == 13) ||
+        (this->unk298 == 4 && this->unk299 == 17) ||
+        (this->unk298 == 4 && this->unk299 == 18) ||
+        (this->unk298 == 4 && this->unk299 == 19) ||
+        (this->unk298 == 4 && this->unk299 == 20) ||
+        this->unk280 == 2 || this->unk579 != 0)) {
         return 1;
     }
     return 0;

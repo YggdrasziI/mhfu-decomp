@@ -51,6 +51,18 @@ typedef struct Unk089BBE7C_790 {
 #ifdef __cplusplus
 struct Unk089BBE7C : public Unk09AC46B0 {
     /* 0x790 */ Unk089BBE7C_790 unk790;
+    /* table +0x18 */ void func_09D2FCE8_em01();
+    /* table +0x40 */ void func_09D1A208_em01();
+    /* table +0x48 */ void func_09D1A200_em01(int arg1);
+    /* table +0x6C */ void func_09D2F598_em01(short a1);
+    /* table +0x74 */ void func_09D1A240_em01();
+    /* table +0x78 */ void func_09D1A280_em01(int arg1);
+    /* table +0x7C */ void func_09D29A48_em01();
+    /* table +0x88 */ void func_09D2F098_em01(int a1, int a2, unsigned char a3);
+    /* table +0xE0 */ int func_09D2D310_em01();
+    /* table +0xE4 */ void func_09D2F480_em01();
+    /* table +0xEC */ void func_09D2F578_em01();
+    /* table +0xF0 */ void func_09D2F420_em01();
 };
 #endif
 
@@ -90,6 +102,18 @@ typedef struct Unk089BE6B0_790 {
 #ifdef __cplusplus
 struct Unk089BE6B0 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BE6B0_790 unk790;
+    /* table +0x18 */ void func_09D266C0_em02();
+    /* table +0x40 */ void func_09D1AF58_em02();
+    /* table +0x48 */ void func_09D1E848_em02(int arg1);
+    /* table +0x6C */ void func_09D1AF60_em02(int a1);
+    /* table +0x74 */ void func_09D1A208_em02();
+    /* table +0x7C */ void func_09D1A440_em02();
+    /* table +0x88 */ void func_09D1E678_em02(int a1, int a2, unsigned char a3);
+    /* table +0x8C */ void func_09D1A200_em02();
+    /* table +0xE4 */ void func_09D26558_em02();
+    /* table +0xEC */ void func_09D26650_em02();
+    /* table +0xF0 */ void func_09D264F8_em02();
+    /* table +0xF8 */ void func_09D266B8_em02();
 };
 #endif
 
@@ -115,6 +139,28 @@ typedef struct Unk089BE7F0_790 {
 #ifdef __cplusplus
 struct Unk089BE7F0 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BE7F0_790 unk790;
+    /* table +0x18 */ void func_09D218C0_em07();
+    /* table +0x40 */ void func_09D1A760_em07();
+    /* table +0x48 */ void func_09D1E4A0_em07(int arg1);
+    /* table +0x6C */ void func_09D1A768_em07(short a1);
+    /* table +0x74 */ void func_09D1A200_em07();
+    /* table +0x7C */ void func_09D1A2C0_em07();
+    /* table +0x80 */ void func_09D1AC70_em07();
+    /* table +0x88 */ void func_09D1E350_em07(int a1, int a2, unsigned char a3);
+    /* table +0x94 */ void func_09D21638_em07(unsigned char v);
+    /* table +0x98 */ int func_09D21650_em07(unsigned char v);
+    /* table +0xAC */ void func_09D21668_em07(char *q);
+    /* table +0xB0 */ void func_09D21688_em07(char *q);
+    /* table +0xB4 */ void func_09D216A8_em07(char *q);
+    /* table +0xB8 */ void func_09D216C8_em07(char *q);
+    /* table +0xBC */ void func_09D216E8_em07(char *q);
+    /* table +0xC0 */ void func_09D21708_em07(char *q);
+    /* table +0xC4 */ void func_09D21728_em07(char *q);
+    /* table +0xC8 */ void func_09D21748_em07(char *p);
+    /* table +0xE4 */ void func_09D21848_em07();
+    /* table +0xEC */ void func_09D21850_em07();
+    /* table +0xF0 */ void func_09D217E8_em07();
+    /* table +0xF8 */ void func_09D218B8_em07();
 };
 #endif
 
@@ -154,6 +200,18 @@ typedef struct Unk089BBD80_790 {
 #ifdef __cplusplus
 struct Unk089BBD80 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BBD80_790 unk790;
+    /* table +0x18 */ void func_09D27190_em14();
+    /* table +0x40 */ void func_09D1B1C8_em14();
+    /* table +0x48 */ void func_09D1E9B8_em14(int arg1);
+    /* table +0x6C */ void func_09D1B200_em14(int arg1);
+    /* table +0x74 */ void func_09D1A368_em14(int arg1);
+    /* table +0x78 */ void func_09D1A3B0_em14(int arg1);
+    /* table +0x88 */ void func_09D1E468_em14(int a1, int a2, unsigned char a3);
+    /* table +0x8C */ void func_09D1A200_em14();
+    /* table +0xE0 */ int func_09D1B630_em14();
+    /* table +0xE4 */ void func_09D26F98_em14();
+    /* table +0xEC */ void func_09D27188_em14();
+    /* table +0xF0 */ void func_09D26F38_em14();
 };
 #endif
 
@@ -200,6 +258,29 @@ typedef struct Unk089BBC84_790 {
 #ifdef __cplusplus
 struct Unk089BBC84 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BBC84_790 unk790;
+    /* table +0x18 */ void func_09D27D30_em15();
+    /* table +0x40 */ void func_09D1B028_em15();
+    /* table +0x48 */ void func_09D1D848_em15(int arg1);
+    /* table +0x6C */ void func_09D1B060_em15(short a1);
+    /* table +0x74 */ void func_09D1A200_em15();
+    /* table +0x78 */ void func_09D1D840_em15();
+    /* table +0x7C */ void func_09D1A3B8_em15();
+    /* table +0x84 */ void func_09D1B240_em15();
+    /* table +0x88 */ void func_09D1D4D0_em15(int a1, int a2, unsigned char a3);
+    /* table +0x9C */ void func_09D27A28_em15(unsigned char v);
+    /* table +0xA0 */ int func_09D27A60_em15(unsigned char v);
+    /* table +0xA4 */ void func_09D27A78_em15(unsigned char v);
+    /* table +0xA8 */ int func_09D27AB0_em15(unsigned char v);
+    /* table +0xAC */ void func_09D27AC8_em15(unsigned char *a1);
+    /* table +0xB4 */ void func_09D27AE0_em15(unsigned char *a1);
+    /* table +0xB8 */ void func_09D27AF8_em15(unsigned char *a1);
+    /* table +0xBC */ void func_09D27B10_em15(unsigned char *b);
+    /* table +0xC4 */ void func_09D27B28_em15(unsigned char *b);
+    /* table +0xC8 */ void func_09D27B40_em15(char *src);
+    /* table +0xDC */ int func_09D279D0_em15(unsigned char kind);
+    /* table +0xE4 */ void func_09D27BF0_em15();
+    /* table +0xEC */ void func_09D27BF8_em15();
+    /* table +0xF0 */ void func_09D27B90_em15();
 };
 #endif
 
@@ -237,6 +318,18 @@ typedef struct Unk089BBB88_790 {
 #ifdef __cplusplus
 struct Unk089BBB88 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BBB88_790 unk790;
+    /* table +0x18 */ void func_09D27CC8_em17();
+    /* table +0x40 */ void func_09D1AB88_em17();
+    /* table +0x48 */ void func_09D1D7C0_em17(int a1);
+    /* table +0x6C */ void func_09D1ABC0_em17(short a1);
+    /* table +0x74 */ void func_09D1A200_em17();
+    /* table +0x78 */ void func_09D1D7B8_em17();
+    /* table +0x7C */ void func_09D1A2B0_em17();
+    /* table +0x88 */ void func_09D1D298_em17(int a1, int a2, unsigned char a3);
+    /* table +0xE0 */ int func_09D27BC0_em17();
+    /* table +0xE4 */ void func_09D27AC0_em17();
+    /* table +0xEC */ void func_09D27BB8_em17();
+    /* table +0xF0 */ void func_09D27A60_em17();
 };
 #endif
 
@@ -276,6 +369,19 @@ typedef struct Unk089BBA8C_790 {
 #ifdef __cplusplus
 struct Unk089BBA8C : public Unk09AC46B0 {
     /* 0x790 */ Unk089BBA8C_790 unk790;
+    /* table +0x18 */ void func_09D2CE08_em20();
+    /* table +0x40 */ void func_09D291C8_em20();
+    /* table +0x44 */ int func_09D2CD08_em20();
+    /* table +0x48 */ void func_09D22610_em20(int arg1);
+    /* table +0x6C */ void func_09D2C108_em20(int v);
+    /* table +0x74 */ void func_09D1A200_em20();
+    /* table +0x78 */ void func_09D1A240_em20(int arg1);
+    /* table +0x7C */ void func_09D1A318_em20();
+    /* table +0x84 */ void func_09D2C780_em20();
+    /* table +0x88 */ void func_09D1B500_em20(int a1, int a2, unsigned char a3);
+    /* table +0xE4 */ void func_09D2C680_em20();
+    /* table +0xEC */ void func_09D2C778_em20();
+    /* table +0xF0 */ void func_09D2C510_em20();
 };
 #endif
 
@@ -322,6 +428,19 @@ typedef struct Unk089BB990_790 {
 #ifdef __cplusplus
 struct Unk089BB990 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BB990_790 unk790;
+    /* table +0x18 */ void func_09D28988_em21();
+    /* table +0x40 */ void func_09D1B328_em21();
+    /* table +0x48 */ void func_09D1D5C0_em21(int arg1);
+    /* table +0x6C */ void func_09D1B360_em21(short a1);
+    /* table +0x74 */ void func_09D1A318_em21(int arg1);
+    /* table +0x78 */ void func_09D1A360_em21(int arg1);
+    /* table +0x7C */ void func_09D1A368_em21();
+    /* table +0x84 */ void func_09D1B540_em21();
+    /* table +0x88 */ void func_09D1D2F8_em21(int a1, int a2, unsigned char a3);
+    /* table +0xDC */ int func_09D28950_em21(int arg1);
+    /* table +0xE4 */ void func_09D28750_em21();
+    /* table +0xEC */ void func_09D288B8_em21();
+    /* table +0xF0 */ void func_09D286F0_em21();
 };
 #endif
 
@@ -388,6 +507,20 @@ typedef struct Unk089BB798_790 {
 #ifdef __cplusplus
 struct Unk089BB798 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BB798_790 unk790;
+    /* table +0x18 */ void func_09D2C488_em40();
+    /* table +0x40 */ void func_09D1ACB8_em40();
+    /* table +0x48 */ void func_09D1B768_em40(int arg1);
+    /* table +0x6C */ void func_09D1ADA0_em40(short a1);
+    /* table +0x74 */ void func_09D1A200_em40();
+    /* table +0x78 */ void func_09D1ACF0_em40();
+    /* table +0x7C */ void func_09D1A300_em40();
+    /* table +0x84 */ void func_09D1AFD8_em40();
+    /* table +0x88 */ void func_09D1B5A0_em40(int a1, int a2, unsigned char a3);
+    /* table +0xE0 */ int func_09D2C3A8_em40();
+    /* table +0xE4 */ void func_09D2C2A0_em40();
+    /* table +0xEC */ void func_09D2C398_em40();
+    /* table +0xF0 */ void func_09D2C240_em40();
+    /* table +0xF4 */ void func_09D2C3A0_em40(int arg1);
 };
 #endif
 
@@ -428,6 +561,24 @@ typedef struct Unk089BECA0_790 {
 #ifdef __cplusplus
 struct Unk089BECA0 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BECA0_790 unk790;
+    /* table +0x18 */ void func_09D2E9A8_em54();
+    /* table +0x40 */ void func_09D20C60_em54();
+    /* table +0x48 */ void func_09D20C58_em54(int arg1);
+    /* table +0x58 */ int func_09D1F3E8_em54();
+    /* table +0x5C */ int func_09D1F4A8_em54();
+    /* table +0x60 */ int func_09D2C4D0_em54();
+    /* table +0x6C */ void func_09D2E4F0_em54(int v);
+    /* table +0x74 */ void func_09D20E40_em54();
+    /* table +0x7C */ void func_09D2B328_em54();
+    /* table +0x84 */ void func_09D2E978_em54();
+    /* table +0x88 */ void func_09D20478_em54(unsigned short a1, unsigned short a2, unsigned char a3);
+    /* table +0xDC */ int func_09D2E980_em54(unsigned char kind);
+    /* table +0xE0 */ int func_09D2E410_em54();
+    /* table +0xE4 */ void func_09D1F270_em54();
+    /* table +0xE8 */ void func_09D21260_em54(int i);
+    /* table +0xEC */ void func_09D1F3B0_em54();
+    /* table +0xF0 */ void func_09D1F210_em54();
+    /* table +0xF8 */ void func_09D2EB90_em54();
 };
 #endif
 
@@ -458,6 +609,30 @@ typedef struct Unk089BEE08_790 {
 #ifdef __cplusplus
 struct Unk089BEE08 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BEE08_790 unk790;
+    /* table +0x18 */ void func_09D20F80_em55();
+    /* table +0x40 */ void func_09D1ABA0_em55();
+    /* table +0x48 */ void func_09D1AB28_em55(int arg1);
+    /* table +0x6C */ void func_09D208C8_em55(short a1);
+    /* table +0x74 */ void func_09D1AF68_em55();
+    /* table +0x80 */ void func_09D1E908_em55();
+    /* table +0x84 */ void func_09D20AA0_em55();
+    /* table +0x88 */ void func_09D1A9C0_em55(int a1, int a2, unsigned char a3);
+    /* table +0xAC */ void func_09D20BC0_em55(char *q);
+    /* table +0xB0 */ void func_09D20BE0_em55(char *q);
+    /* table +0xB4 */ void func_09D20C00_em55(char *q);
+    /* table +0xB8 */ void func_09D20C20_em55(char *q);
+    /* table +0xBC */ void func_09D20C40_em55(char *q);
+    /* table +0xC0 */ void func_09D20C60_em55(char *q);
+    /* table +0xC4 */ void func_09D20C80_em55(char *q);
+    /* table +0xC8 */ void func_09D20CA0_em55(char *p);
+    /* table +0xCC */ void func_09D20B90_em55(unsigned char v);
+    /* table +0xD0 */ int func_09D20BA8_em55(unsigned char v);
+    /* table +0xDC */ unsigned char func_09D20658_em55();
+    /* table +0xE0 */ int func_09D20B00_em55();
+    /* table +0xE4 */ void func_09D206C0_em55();
+    /* table +0xEC */ void func_09D206C8_em55();
+    /* table +0xF0 */ void func_09D20660_em55();
+    /* table +0xF8 */ void func_09D20DA0_em55();
 };
 #endif
 
@@ -503,6 +678,28 @@ typedef struct Unk089BEF04_790 {
 #ifdef __cplusplus
 struct Unk089BEF04 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BEF04_790 unk790;
+    /* table +0x18 */ void func_09D20FC0_em58();
+    /* table +0x40 */ void func_09D1AD58_em58();
+    /* table +0x48 */ void func_09D1ACE0_em58(int arg1);
+    /* table +0x74 */ void func_09D1B5E0_em58();
+    /* table +0x7C */ void func_09D1FE08_em58();
+    /* table +0x84 */ void func_09D20F00_em58();
+    /* table +0x88 */ void func_09D1AB28_em58(int a1, int a2, unsigned char a3);
+    /* table +0xAC */ void func_09D21970_em58(char *q);
+    /* table +0xB0 */ void func_09D21990_em58(char *q);
+    /* table +0xB4 */ void func_09D219B0_em58(char *q);
+    /* table +0xB8 */ void func_09D219D0_em58(char *q);
+    /* table +0xBC */ void func_09D219F0_em58(char *q);
+    /* table +0xC0 */ void func_09D21A10_em58(char *q);
+    /* table +0xC4 */ void func_09D21A30_em58(char *q);
+    /* table +0xC8 */ void func_09D21A50_em58(char *p);
+    /* table +0xD4 */ void func_09D21940_em58(unsigned char v);
+    /* table +0xD8 */ int func_09D21958_em58(unsigned char v);
+    /* table +0xDC */ unsigned char func_09D217F8_em58(unsigned char kind);
+    /* table +0xE4 */ void func_09D21930_em58();
+    /* table +0xEC */ void func_09D21938_em58();
+    /* table +0xF0 */ void func_09D218D0_em58();
+    /* table +0xF8 */ void func_09D21B50_em58();
 };
 #endif
 
@@ -544,6 +741,25 @@ typedef struct Unk089BF0D8_790 {
 #ifdef __cplusplus
 struct Unk089BF0D8 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BF0D8_790 unk790;
+    /* table +0x18 */ void func_09D1A800_em59();
+    /* table +0x30 */ int func_09D26A30_em59();
+    /* table +0x40 */ void func_09D1DE00_em59();
+    /* table +0x48 */ void func_09D1DDD0_em59();
+    /* table +0x64 */ int func_09D1D8C0_em59();
+    /* table +0x6C */ void func_09D26528_em59(short a1);
+    /* table +0x70 */ int func_09D26788_em59(short a1);
+    /* table +0x74 */ void func_09D1DF60_em59();
+    /* table +0x78 */ void func_09D1DFA0_em59(int arg1);
+    /* table +0x7C */ void func_09D248C8_em59();
+    /* table +0x84 */ void func_09D268A0_em59();
+    /* table +0x88 */ void func_09D1D2E8_em59(int a1, int a2, unsigned char a3);
+    /* table +0xDC */ int func_09D26400_em59(unsigned char kind);
+    /* table +0xE0 */ int func_09D26498_em59();
+    /* table +0xE4 */ void func_09D26908_em59();
+    /* table +0xE8 */ void func_09D252B8_em59(signed char i);
+    /* table +0xEC */ void func_09D26A00_em59();
+    /* table +0xF0 */ void func_09D268A8_em59();
+    /* table +0xF8 */ void func_09D26AC8_em59();
 };
 #endif
 
@@ -585,6 +801,20 @@ typedef struct Unk089BB69C_790 {
 #ifdef __cplusplus
 struct Unk089BB69C : public Unk09AC46B0 {
     /* 0x790 */ Unk089BB69C_790 unk790;
+    /* table +0x18 */ void func_09D3F338_em75();
+    /* table +0x40 */ void func_09D25F38_em75();
+    /* table +0x48 */ void func_09D25F30_em75(int arg1);
+    /* table +0x6C */ void func_09D3DD60_em75(int a1);
+    /* table +0x74 */ void func_09D25FD0_em75();
+    /* table +0x78 */ void func_09D26010_em75(int arg1);
+    /* table +0x80 */ void func_09D36C88_em75();
+    /* table +0x84 */ void func_09D3F3B0_em75();
+    /* table +0x88 */ void func_09D3D608_em75(int a1, unsigned short a2, unsigned char a3);
+    /* table +0x90 */ void func_09D3F580_em75();
+    /* table +0xE4 */ void func_09D3DBF8_em75();
+    /* table +0xE8 */ void func_09D3F3B8_em75(signed char i);
+    /* table +0xEC */ void func_09D3DCF0_em75();
+    /* table +0xF0 */ void func_09D3DB68_em75();
 };
 #endif
 
@@ -624,6 +854,19 @@ typedef struct Unk089BB5A0_790 {
 #ifdef __cplusplus
 struct Unk089BB5A0 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BB5A0_790 unk790;
+    /* table +0x18 */ void func_09D2D588_em82();
+    /* table +0x40 */ void func_09D29BA0_em82();
+    /* table +0x48 */ void func_09D22828_em82(int arg1);
+    /* table +0x6C */ void func_09D2C7F0_em82(short a1);
+    /* table +0x74 */ void func_09D1B4D8_em82();
+    /* table +0x78 */ void func_09D1B518_em82(int arg1);
+    /* table +0x7C */ void func_09D1B5E8_em82();
+    /* table +0x84 */ void func_09D2CBE0_em82();
+    /* table +0x88 */ void func_09D1C2D0_em82(int a1, int a2, unsigned char a3);
+    /* table +0xDC */ int func_09D2D428_em82(unsigned char arg1);
+    /* table +0xE4 */ void func_09D2CAE0_em82();
+    /* table +0xEC */ void func_09D2CBD8_em82();
+    /* table +0xF0 */ void func_09D2C970_em82();
 };
 #endif
 
@@ -671,6 +914,19 @@ typedef struct Unk089BB4A4_790 {
 #ifdef __cplusplus
 struct Unk089BB4A4 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BB4A4_790 unk790;
+    /* table +0x18 */ void func_09D296E0_em83();
+    /* table +0x40 */ void func_09D1B470_em83();
+    /* table +0x48 */ void func_09D1D988_em83(int arg1);
+    /* table +0x6C */ void func_09D1B4A8_em83(short a1);
+    /* table +0x74 */ void func_09D1A318_em83(int arg1);
+    /* table +0x78 */ void func_09D1A360_em83(int arg1);
+    /* table +0x7C */ void func_09D1A368_em83();
+    /* table +0x84 */ void func_09D1B738_em83();
+    /* table +0x88 */ void func_09D1D6E0_em83(int a1, int a2, unsigned char a3);
+    /* table +0xDC */ int func_09D28F00_em83(unsigned char flag);
+    /* table +0xE4 */ void func_09D28D00_em83();
+    /* table +0xEC */ void func_09D28E68_em83();
+    /* table +0xF0 */ void func_09D28CA0_em83();
 };
 #endif
 

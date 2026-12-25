@@ -13,11 +13,10 @@ typedef float f32;
 
 extern "C" {
 extern s32 func_09D1DAB0_em59(Unk089BF0D8 *p);
-s32 func_09D1D8C0_em59(Unk089BF0D8 *p);
 }
 
-s32 func_09D1D8C0_em59(Unk089BF0D8 *p) {
-    if (p->unk790.unk5C != 0xFFFF || (u8)func_09D1DAB0_em59(p) != 0) {
+s32 Unk089BF0D8::func_09D1D8C0_em59() {
+    if (this->unk790.unk5C != 0xFFFF || (u8)func_09D1DAB0_em59(this) != 0) {
         return 1;
     }
     return 0;

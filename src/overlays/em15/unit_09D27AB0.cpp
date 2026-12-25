@@ -8,10 +8,6 @@
 /* func_09D27AB0_em15 (em07.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern "C" {
-int func_09D27AB0_em15(Unk089BBC84 *p, u8 v);
-}
-
-int func_09D27AB0_em15(Unk089BBC84 *p, u8 v) {
-    return p->unk790.unk51 != v;
+int Unk089BBC84::func_09D27AB0_em15(u8 v) {
+    return this->unk790.unk51 != v;
 }

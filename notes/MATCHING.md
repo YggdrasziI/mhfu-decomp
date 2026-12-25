@@ -7381,6 +7381,23 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   em functions at 0x09D1A2B0-0x09D35328), a `const u16 &` parameter in
   map_id/base_id brings them to 99.8-99.9 %; none is exact.
 
+### Virtual functions as member functions (2026-12-25)
+
+The functions of the virtual table of a monster kind are member functions of its class (`include/unk_kinds.h`, with their place in
+the table), named by address: `void Unk089BB894::func_09D1EF60_em33()`. A member function gives the same code as the free function
+that receives the object first: 267 of the 290 functions of the 17 `em` tables. The object holds a mangled name; `member_names`
+in `decomp.toml` makes `compile.py` keep the name alone, so that the splits and objdiff do not change. All the files must agree on
+which of the two a function is: the link does not tell them apart.
+- From C to C++: a call at the end of a function is a jump (`j`) only with `#pragma exceptions off`.
+- Left as they were: large functions whose registers change with `this` (em01 09D2A8F0, em14 09D1A3B8, em17 09D1AED0...) and
+  destructors, that receive a `char **`.
+
+### Integer or pointer: the object does not tell (2026-12-25)
+
+An argument declared `s32` and one declared `void *` give the same code, so a wrong declaration builds. Decide from the use: a
+constant passed, a bit operation or a comparison with -1 is an integer; an address passed or a read through it is a pointer.
+Never from the declarations of the other files alone: one wrong `s32 *` had spread to 35 arguments of the sound library.
+
 ## Open symptoms
 
 - One inlined copy of a helper coloured differently from its identical

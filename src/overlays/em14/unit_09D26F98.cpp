@@ -26,30 +26,30 @@ extern UnkRec1D0_A D_09BB89B0[];
 u8 func_09AD8588(Unk09AC46B0 *);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void func_09D26F98_em14(Unk089BBD80 *obj) {
-    if (obj->unk280 == 4) {
+void Unk089BBD80::func_09D26F98_em14() {
+    if (this->unk280 == 4) {
         return;
     }
-    obj->unk4B6 = 10;
-    obj->unk4C4 = D_09BB89B0[obj->unk1E8].unk154;
-    func_09C97120(obj, 2, 0x22, 150.0f, 3.0f, obj->unk4C4);
-    if ((s32)(obj->unk6DB != 0) != 0 && func_09AD8588(obj) != 1 &&
-        (obj->unk522 & 8) == 0) {
-        if (obj->unk280 == 2) {
-            obj->unk4B5 = 0;
-            obj->vfunc_88(4, 9, 2);
+    this->unk4B6 = 10;
+    this->unk4C4 = D_09BB89B0[this->unk1E8].unk154;
+    func_09C97120(this, 2, 0x22, 150.0f, 3.0f, this->unk4C4);
+    if ((s32)(this->unk6DB != 0) != 0 && func_09AD8588(this) != 1 &&
+        (this->unk522 & 8) == 0) {
+        if (this->unk280 == 2) {
+            this->unk4B5 = 0;
+            this->vfunc_88(4, 9, 2);
         } else {
-            if (obj->unk298 == 2 ||
-                (obj->unk298 == 0 && obj->unk299 == 0x1C) ||
-                (obj->unk298 == 0 && obj->unk299 == 0x1D) ||
-                (obj->unk298 == 0 && obj->unk299 == 0x21) ||
-                (obj->unk298 == 4 && obj->unk299 == 0x6) ||
-                (obj->unk298 == 4 && obj->unk299 == 0xD) ||
-                (obj->unk298 == 4 && obj->unk299 == 0xE) ||
-                (obj->unk298 == 4 && obj->unk299 == 0x11) ||
-                (obj->unk298 == 4 && obj->unk299 == 0x12)) return;
-            obj->unk4B5 = 0;
-            obj->vfunc_88(4, 10, 2);
+            if (this->unk298 == 2 ||
+                (this->unk298 == 0 && this->unk299 == 0x1C) ||
+                (this->unk298 == 0 && this->unk299 == 0x1D) ||
+                (this->unk298 == 0 && this->unk299 == 0x21) ||
+                (this->unk298 == 4 && this->unk299 == 0x6) ||
+                (this->unk298 == 4 && this->unk299 == 0xD) ||
+                (this->unk298 == 4 && this->unk299 == 0xE) ||
+                (this->unk298 == 4 && this->unk299 == 0x11) ||
+                (this->unk298 == 4 && this->unk299 == 0x12)) return;
+            this->unk4B5 = 0;
+            this->vfunc_88(4, 10, 2);
         }
     }
 }

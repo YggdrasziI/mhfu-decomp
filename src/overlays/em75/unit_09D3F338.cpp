@@ -11,17 +11,16 @@ extern void func_09D40130_em75(Unk089BB69C *);
 extern void func_09D42C48_em75(Unk089BB69C *);
 extern void func_09D44D58_em75(Unk089BB69C *);
 extern void func_09D478C8_em75(Unk089BB69C *);
-void func_09D3F338_em75(Unk089BB69C *p);
 }
 
-void func_09D3F338_em75(Unk089BB69C *p) {
-    if (p->unk1E8 == 0x4B) {
-        func_09D40130_em75(p);
-    } else if (p->unk1E8 == 0x4C) {
-        func_09D42C48_em75(p);
-    } else if (p->unk1E8 == 0x51) {
-        func_09D44D58_em75(p);
-    } else if (p->unk1E8 == 0x58) {
-        func_09D478C8_em75(p);
+void Unk089BB69C::func_09D3F338_em75() {
+    if (this->unk1E8 == 0x4B) {
+        func_09D40130_em75(this);
+    } else if (this->unk1E8 == 0x4C) {
+        func_09D42C48_em75(this);
+    } else if (this->unk1E8 == 0x51) {
+        func_09D44D58_em75(this);
+    } else if (this->unk1E8 == 0x58) {
+        func_09D478C8_em75(this);
     }
 }

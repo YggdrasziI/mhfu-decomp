@@ -7,12 +7,11 @@ typedef float f32;
 
 extern "C" {
 void func_08860708(UnkObj_A_80_110 *arg0, f32 fparg0);
-void func_09D20AA0_em55(Unk089BEE08 *arg0);
 }
 
-void func_09D20AA0_em55(Unk089BEE08 *arg0) {
-    Unk089BEE08_790 *v = &arg0->unk790;
-    UnkObj_A_80_110 *base = arg0->unk80.unk110[0];
+void Unk089BEE08::func_09D20AA0_em55() {
+    Unk089BEE08_790 *v = &this->unk790;
+    UnkObj_A_80_110 *base = this->unk80.unk110[0];
 
     func_08860708(&base[11], v->unk10);
     func_08860708(&base[12], v->unk14);

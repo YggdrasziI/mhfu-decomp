@@ -11,13 +11,12 @@ typedef unsigned char u8;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-void func_09D219F0_em58(Unk089BEF04 *p, char *q);
 }
 
-void func_09D219F0_em58(Unk089BEF04 *p, char *q) {
+void Unk089BEF04::func_09D219F0_em58(char *q) {
     s8 b;
-    p->unk790.unk0 = *(u8 *)(q + 0x1F);
+    this->unk790.unk0 = *(u8 *)(q + 0x1F);
     b = *(s8 *)(q + 0x1E);
-    p->unk790.unk1 = b;
+    this->unk790.unk1 = b;
     D_089CC438->unk38F = b;
 }

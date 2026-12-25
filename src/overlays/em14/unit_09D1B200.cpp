@@ -11,19 +11,17 @@ typedef int s32;
 extern "C" {
 extern void func_09D1B268_em14(Unk089BBD80 *, s32);
 extern void func_09D1B3F0_em14(Unk089BBD80 *, s32);
-void func_09D1B200_em14(Unk089BBD80 *p, s32 arg1);
 }
 
-void func_09D1B200_em14(Unk089BBD80 *p, s32 arg1)
-{
-    switch (((u8 *)p)[0x1E8]) {
+void Unk089BBD80::func_09D1B200_em14(s32 arg1) {
+    switch (((u8 *)this)[0x1E8]) {
     case 0xE:
     case 0x2B:
-        func_09D1B268_em14(p, arg1);
+        func_09D1B268_em14(this, arg1);
         break;
     case 0x1A:
     case 0x2C:
-        func_09D1B3F0_em14(p, arg1);
+        func_09D1B3F0_em14(this, arg1);
         break;
     }
 }

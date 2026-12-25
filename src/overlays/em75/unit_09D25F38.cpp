@@ -15,20 +15,19 @@ extern "C" {
 extern void func_09C898E0(Unk09AC46B0 *, s32, s32);
 extern void func_09C57BA0(char *, s32);
 extern void func_09D21CA8_em75(Unk089BB69C *);
-void func_09D25F38_em75(Unk089BB69C *p);
 }
 
-void func_09D25F38_em75(Unk089BB69C *p) {
-    switch (p->unk1E8) {
+void Unk089BB69C::func_09D25F38_em75() {
+    switch (this->unk1E8) {
     case 0x51:
-        func_09D21CA8_em75(p);
+        func_09D21CA8_em75(this);
     case 0x4B:
-        func_09C898E0(p, 0x24, 0);
+        func_09C898E0(this, 0x24, 0);
         break;
     case 0x4C:
     case 0x58:
-        func_09C898E0(p, 0x20, 0);
+        func_09C898E0(this, 0x20, 0);
         break;
     }
-    func_09C57BA0((char *)p, 0);
+    func_09C57BA0((char *)this, 0);
 }

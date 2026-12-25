@@ -44,48 +44,48 @@ s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
-void func_09D1A208_em02(Unk089BE6B0 *p) {
-    Unk089BE6B0_790 *q = &p->unk790;
+void Unk089BE6B0::func_09D1A208_em02() {
+    Unk089BE6B0_790 *q = &this->unk790;
     s16 r;
 
     if (D_089CC438->unk6AF12 == 0) {
-        switch (p->unk29A) {
+        switch (this->unk29A) {
         case 0x19:
-            p->unk200 = 12000.0f - 300.0f * (f32)(u32)p->unk1E4;
-            p->unk204 = 0.0f;
-            p->unk208 = 16000.0f - 300.0f * (f32)(u32)p->unk1E4;
+            this->unk200 = 12000.0f - 300.0f * (f32)(u32)this->unk1E4;
+            this->unk204 = 0.0f;
+            this->unk208 = 16000.0f - 300.0f * (f32)(u32)this->unk1E4;
             break;
         }
     }
-    if ((u8)func_0887276C(D_08A62C7C, p->unk1E8) == 0xFF) {
-        r = func_09AC9020(p, 0);
-        p->unk2E4 = r;
-        p->unk41E = r;
+    if ((u8)func_0887276C(D_08A62C7C, this->unk1E8) == 0xFF) {
+        r = func_09AC9020(this, 0);
+        this->unk2E4 = r;
+        this->unk41E = r;
     } else {
-        func_088727CC(D_08A62C7C, p);
-        if ((u8)func_09AD7708(p, 2) == 1) {
-            p->unk57C[5].unk6 = 1;
+        func_088727CC(D_08A62C7C, this);
+        if ((u8)func_09AD7708(this, 2) == 1) {
+            this->unk57C[5].unk6 = 1;
         }
-        if ((u8)func_09AD7708(p, 1) == 1) {
-            p->unk57C[5].unk6 = 2;
+        if ((u8)func_09AD7708(this, 1) == 1) {
+            this->unk57C[5].unk6 = 2;
         }
-        if ((u8)func_09AD7708(p, 0) == 1) {
-            p->unk57C[5].unk6 = 3;
+        if ((u8)func_09AD7708(this, 0) == 1) {
+            this->unk57C[5].unk6 = 3;
         }
-        if ((u8)func_09AD7708(p, 3) == 1) {
-            p->unk57C[7].unk6 = 5;
+        if ((u8)func_09AD7708(this, 3) == 1) {
+            this->unk57C[7].unk6 = 5;
         }
-        if ((u8)func_09AD7708(p, 4) == 1) {
-            p->unk57C[0].unk6 = 1;
+        if ((u8)func_09AD7708(this, 4) == 1) {
+            this->unk57C[0].unk6 = 1;
         }
     }
-    q->unk6A = p->unk2E4;
-    p->unk4B6 = 0;
-    p->unk4BA = 15;
-    p->unk4B9 = 1;
-    func_09AC8EE0(p, 1, 0, 0);
-    p->unk280 = 0;
-    ((Obj *)p)->vfunc_88(0, 1, 0);
+    q->unk6A = this->unk2E4;
+    this->unk4B6 = 0;
+    this->unk4BA = 15;
+    this->unk4B9 = 1;
+    func_09AC8EE0(this, 1, 0, 0);
+    this->unk280 = 0;
+    ((Obj *)this)->vfunc_88(0, 1, 0);
     q->unk6F = -1;
 }
 }

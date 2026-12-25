@@ -10,12 +10,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 
-extern "C" {
-void func_09D216A8_em07(Unk089BE7F0 *p, char *q);
-}
-
-void func_09D216A8_em07(Unk089BE7F0 *p, char *q) {
-    *(u8 *)(q + 0x1F) = p->unk790.unk0;
-    *(s8 *)(q + 0x1E) = p->unk790.unk1;
-    p->unk790.unk2 = 0x96;
+void Unk089BE7F0::func_09D216A8_em07(char *q) {
+    *(u8 *)(q + 0x1F) = this->unk790.unk0;
+    *(s8 *)(q + 0x1E) = this->unk790.unk1;
+    this->unk790.unk2 = 0x96;
 }

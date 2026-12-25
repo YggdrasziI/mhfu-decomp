@@ -9,13 +9,9 @@ typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-extern "C" {
-s32 func_09D26498_em59(Unk089BF0D8 *p);
-}
-
-s32 func_09D26498_em59(Unk089BF0D8 *p) {
-    if (p->unk280 != 2 && p->unk2E4 <= (s16)(0.3 * p->unk41E) &&
-        p->unk579 == 0) {
+s32 Unk089BF0D8::func_09D26498_em59() {
+    if (this->unk280 != 2 && this->unk2E4 <= (s16)(0.3 * this->unk41E) &&
+        this->unk579 == 0) {
         return 1;
     }
     return 0;

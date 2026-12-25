@@ -31,42 +31,41 @@ extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern void func_09D1AE70_em58(Unk089BEF04 *);
-void func_09D1B5E0_em58(Unk089BEF04 *p);
 }
 
-void func_09D1B5E0_em58(Unk089BEF04 *p) {
-    Unk089BEF04_790 *q = &p->unk790;
+void Unk089BEF04::func_09D1B5E0_em58() {
+    Unk089BEF04_790 *q = &this->unk790;
     s16 r;
 
     if (D_089CC438->unk6AF12 == 0) {
         Vec *v = &D_09CE10A0[D_09A4F060->unk288];
-        p->unk200 = v->x;
-        p->unk204 = v->y;
-        p->unk208 = v->z;
+        this->unk200 = v->x;
+        this->unk204 = v->y;
+        this->unk208 = v->z;
     }
-    if (p->unk1E8 == 0x48) {
-        p->unk200 = D_09D27480_em58;
-        p->unk204 = D_09D27484_em58;
-        p->unk208 = D_09D27488_em58;
-        p->unk4B6 = 2;
-        p->unk4B9 = 1;
+    if (this->unk1E8 == 0x48) {
+        this->unk200 = D_09D27480_em58;
+        this->unk204 = D_09D27484_em58;
+        this->unk208 = D_09D27488_em58;
+        this->unk4B6 = 2;
+        this->unk4B9 = 1;
         q->unk47 = 0;
         q->unk46 = -1;
         q->unk48 = 1;
     } else {
-        p->unk4B9 = 1;
-        p->unk4BA = 0xF;
-        p->unk4B6 = 0;
+        this->unk4B9 = 1;
+        this->unk4BA = 0xF;
+        this->unk4B6 = 0;
         q->unk48 = 0;
         q->unk47 = 0x63;
-        func_09D1AE70_em58(p);
+        func_09D1AE70_em58(this);
     }
-    r = func_09AC9020(p, 0);
-    p->unk2E4 = r;
-    p->unk41E = r;
-    p->unk4B5 = 1;
-    func_09AC8EE0(p, 1, 0, 0);
-    func_09AC8630(p, 2, 0);
+    r = func_09AC9020(this, 0);
+    this->unk2E4 = r;
+    this->unk41E = r;
+    this->unk4B5 = 1;
+    func_09AC8EE0(this, 1, 0, 0);
+    func_09AC8630(this, 2, 0);
     q->unk3E = 0;
     q->unk0 = 0;
     q->unk43 = 0xF;
@@ -76,5 +75,5 @@ void func_09D1B5E0_em58(Unk089BEF04 *p) {
     q->unk34 = 1.0f;
     q->unk38 = 1.0f;
     q->unk2 = 0x96;
-    p->unk280 = 2;
+    this->unk280 = 2;
 }

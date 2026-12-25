@@ -56,30 +56,30 @@ static inline u16 cur_quest(void) {
     return (k != 0xFFFF) ? k : idx;
 }
 
-void func_09D1A200_em15(Unk089BBC84 *p) {
-    func_09D1D798_em15(p);
-    if (p->unk1E8 == 0xF || p->unk1E8 == 0x2D) {
+void Unk089BBC84::func_09D1A200_em15() {
+    func_09D1D798_em15(this);
+    if (this->unk1E8 == 0xF || this->unk1E8 == 0x2D) {
         switch (D_089CC438->unk6AF12) {
         case 0x27DB:
             if ((u8)func_0884FB38(D_089CC438, 0x149) == 0) {
-                p->unk29A = base_id(D_09A4F060);
-                *(s32 *)&p->unk200 = 0x463EF000;
-                *(s32 *)&p->unk204 = 0;
-                *(s32 *)&p->unk208 = 0x461E1C00;
-                *(s32 *)&p->unk5D0 = 0x46112800;
-                *(s32 *)&p->unk5D4 = 0;
-                *(s32 *)&p->unk5D8 = 0x461FF800;
-                p->unk1F0 = 0;
-                p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
-                p->unk1F8 = 0;
+                this->unk29A = base_id(D_09A4F060);
+                *(s32 *)&this->unk200 = 0x463EF000;
+                *(s32 *)&this->unk204 = 0;
+                *(s32 *)&this->unk208 = 0x461E1C00;
+                *(s32 *)&this->unk5D0 = 0x46112800;
+                *(s32 *)&this->unk5D4 = 0;
+                *(s32 *)&this->unk5D8 = 0x461FF800;
+                this->unk1F0 = 0;
+                this->unk1F4 = func_09AC8AF0(this, (Vec *)&this->unk200, (Vec *)&this->unk5D0);
+                this->unk1F8 = 0;
             }
             break;
         }
-        p->unk280 = 0;
+        this->unk280 = 0;
         if (cur_quest() == 0x16) {
-            p->vfunc_88(0, 0x29, 0);
+            this->vfunc_88(0, 0x29, 0);
         } else {
-            p->vfunc_88(0, 1, 0);
+            this->vfunc_88(0, 1, 0);
         }
     }
 }

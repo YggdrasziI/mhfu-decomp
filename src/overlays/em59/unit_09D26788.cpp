@@ -13,18 +13,17 @@ typedef float f32;
 
 extern "C" {
 extern s32 *D_089CC000;
-s32 func_09D26788_em59(Unk089BF0D8 *a0, s16 a1);
 }
 
-s32 func_09D26788_em59(Unk089BF0D8 *a0, s16 a1) {
-    Unk089BF0D8_790 *w = &a0->unk790;
+s32 Unk089BF0D8::func_09D26788_em59(s16 a1) {
+    Unk089BF0D8_790 *w = &this->unk790;
     f32 f;
 
     switch (a1) {
     default:
         return w->unk9 != 0;
     case 7:
-        if (a0->unk2B8 & 1) {
+        if (this->unk2B8 & 1) {
             return 0;
         }
         break;

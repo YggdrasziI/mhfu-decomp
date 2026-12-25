@@ -17,7 +17,6 @@ typedef struct Mtx {
 
 extern "C" {
 extern void func_088606D0(UnkObj_A_80_110 *, f32, f32, f32);
-void func_09D1B540_em21(Unk089BB990 *a0);
 }
 
 static inline void rot_x(Mtx *m, float ang) {
@@ -68,19 +67,19 @@ static inline void rot_y(Mtx *m, float ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D1B540_em21(Unk089BB990 *a0) {
-    UnkObj_A_80_110 *p = a0->unk80.unk110[0];
+void Unk089BB990::func_09D1B540_em21() {
+    UnkObj_A_80_110 *p = this->unk80.unk110[0];
 
     func_088606D0(&p[37], 1.0f, 1.0f, 1.0f);
     func_088606D0(&p[38], 1.0f, 1.0f, 1.0f);
     func_088606D0(&p[39], 1.0f, 1.0f, 1.0f);
     func_088606D0(&p[16], 1.0f, 1.0f, 1.0f);
-    rot_x((Mtx *)p[37].unk150[0].unk0, ANG(a0->unk790.unk5E[0][0]));
-    rot_x((Mtx *)p[38].unk150[0].unk0, ANG(a0->unk790.unk5E[1][0]));
-    rot_x((Mtx *)p[39].unk150[0].unk0, ANG(a0->unk790.unk5E[2][0]));
-    rot_x((Mtx *)p[16].unk150[0].unk0, ANG(a0->unk790.unk5E[3][0]));
-    rot_y((Mtx *)p[37].unk150[0].unk0, ANG(a0->unk790.unk5E[0][1]));
-    rot_y((Mtx *)p[38].unk150[0].unk0, ANG(a0->unk790.unk5E[1][1]));
-    rot_y((Mtx *)p[39].unk150[0].unk0, ANG(a0->unk790.unk5E[2][1]));
-    rot_y((Mtx *)p[16].unk150[0].unk0, ANG(a0->unk790.unk5E[3][1]));
+    rot_x((Mtx *)p[37].unk150[0].unk0, ANG(this->unk790.unk5E[0][0]));
+    rot_x((Mtx *)p[38].unk150[0].unk0, ANG(this->unk790.unk5E[1][0]));
+    rot_x((Mtx *)p[39].unk150[0].unk0, ANG(this->unk790.unk5E[2][0]));
+    rot_x((Mtx *)p[16].unk150[0].unk0, ANG(this->unk790.unk5E[3][0]));
+    rot_y((Mtx *)p[37].unk150[0].unk0, ANG(this->unk790.unk5E[0][1]));
+    rot_y((Mtx *)p[38].unk150[0].unk0, ANG(this->unk790.unk5E[1][1]));
+    rot_y((Mtx *)p[39].unk150[0].unk0, ANG(this->unk790.unk5E[2][1]));
+    rot_y((Mtx *)p[16].unk150[0].unk0, ANG(this->unk790.unk5E[3][1]));
 }

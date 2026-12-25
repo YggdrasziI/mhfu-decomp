@@ -8,10 +8,6 @@
 typedef int s32;
 
 /* Its only caller, func_0886E9F4, passes one argument. */
-extern "C" {
-s32 func_09D20B00_em55(Unk089BEE08 *arg0);
-}
-
-s32 func_09D20B00_em55(Unk089BEE08 *arg0) {
+s32 Unk089BEE08::func_09D20B00_em55() {
     return 0;
 }
