@@ -72,14 +72,8 @@ typedef struct Ent {
 } Ent;
 
 typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;            /* 0x24 */
-    char pad25[5];
-    u8 b2A;             /* 0x2A */
-    char pad2B;
-    char *mdl;          /* 0x2C */
-    char *unk30;        /* 0x30 */
-    char pad34[0x60 - 0x34];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Ent ent[1];         /* 0x60 */
 } Obj;
 
@@ -208,14 +202,14 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
     k = 1;
     order = 0;
     e = &arg0->ent[arg1->idx];
-    tbl = D_09CF7FC0_game_sub[arg0->kind];
+    tbl = D_09CF7FC0_game_sub[arg0->base.unk24];
     matsel = k;
-    if (arg0->kind == 10 && e->sub == 1) {
+    if (arg0->base.unk24 == 10 && e->sub == 1) {
         mode = e->b5;
     } else {
         mode = tbl[e->sub];
     }
-    switch (arg0->kind) {
+    switch (arg0->base.unk24) {
     case 0:
     case 4:
     case 17:
@@ -426,7 +420,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
         break;
     case 16:
         matsel = 1;
-        if (arg0->b2A == 0) {
+        if (arg0->base.unk2A == 0) {
             k = 2;
         } else {
             k = 3;
@@ -463,7 +457,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
     }
     *D_089CC000 = 0xE7000001;
     D_089CC000++;
-    func_08861D7C(arg0->mdl, arg0->unk30, &m, mode, k, e->col);
+    func_08861D7C(((char *)((char *)arg0->base.unk2C)), ((char *)((char *)arg0->base.unk30)), &m, mode, k, e->col);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

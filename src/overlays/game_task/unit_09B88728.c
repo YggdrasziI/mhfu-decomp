@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09B88728_game_task.
  * Owns the jump table 0x09C103C8 (9 words).
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -20,44 +22,10 @@ typedef struct Node {
     Vec pos;        /* 0x20 */
 } Node;
 
-typedef struct Obj {
-    char *vt;
-    char pad4[8];
-    u8 group;       /* 0x0C */
-    u8 kind;        /* 0x0D */
-    char padE[2];
-    char *owner;    /* 0x10 */
-    u8 b14;
-    char pad15[3];
-    u16 id;         /* 0x18 */
-    char pad1A[0x26];
-    Vec pos;        /* 0x40 */
-    char pad50[0x28];
-    s32 pm[3];      /* 0x78 */
-    Node *node;     /* 0x84 */
-    char pad88;
-    u8 state;       /* 0x89 */
-    u8 b8A;
-    u8 b8B;
-    char pad8C[4];
-    s32 rx;         /* 0x90 */
-    s32 ry;
-    s32 rz;
-    char pad9C[4];
-    f32 scale;      /* 0xA0 */
-    f32 velY;       /* 0xA4 */
-    f32 speed;      /* 0xA8 */
-    char padAC[8];
-    f32 accY;       /* 0xB4 */
-    char padB8[0xA];
-    s16 timer;      /* 0xC2 */
-    s16 hC4;
-} Obj;
-
-extern void func_09B87318_game_task(Obj *);
-extern void func_09B87720_game_task(Obj *);
-extern void func_09B87B08_game_task(Obj *);
-extern void func_09B88338_game_task(Obj *);
+extern void func_09B87318_game_task(Unk09C18FD0_502C *);
+extern void func_09B87720_game_task(Unk09C18FD0_502C *);
+extern void func_09B87B08_game_task(Unk09C18FD0_502C *);
+extern void func_09B88338_game_task(Unk09C18FD0_502C *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -66,8 +34,8 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09B88728_game_task(Obj *o) {
-    switch (o->kind) {
+void func_09B88728_game_task(Unk09C18FD0_502C *o) {
+    switch (o->unkD) {
     case 0:
     case 1:
     default:
@@ -87,8 +55,8 @@ void func_09B88728_game_task(Obj *o) {
         func_09B88338_game_task(o);
         break;
     }
-    if (o->node != 0) {
-        vec_copy(&o->pos, &o->node->pos);
-        o->node->flags &= ~4;
+    if (((Node *)o->unk84) != 0) {
+        vec_copy((Vec *)o->unk40, &((Node *)o->unk84)->pos);
+        ((Node *)o->unk84)->flags &= ~4;
     }
 }

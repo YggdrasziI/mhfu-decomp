@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB81F8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_draw.h"
 #include "unk_game.h"
 
@@ -49,17 +50,11 @@ typedef struct Bone {
 } Bone;
 
 typedef struct Obj {
-    char pad0[0xC];
-    char *owner;        /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[0x2C - 0x20];
-    char *mdl;          /* 0x2C */
-    char *unk30;        /* 0x30 */
-    char *unk34;        /* 0x34 */
-    char pad38[0x60 - 0x38];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     u16 ax;             /* 0x60 */
     u16 ay;             /* 0x62 */
-    char pad64[2];
+    char pad64[0x2];
     u8 kind;            /* 0x66 */
 } Obj;
 
@@ -177,9 +172,9 @@ void func_09CB81F8_game_sub(Obj *o) {
     Vec pos;
     Vec vel;
     Mtx m;
-    char *owner = o->owner;
+    char *owner = ((char *)((char *)o->base.unkC));
     s32 mode = 0;
-    Bone *bones = *(Bone **)(o->unk34 + 0x110);
+    Bone *bones = *(Bone **)(((char *)((char *)o->base.unk34)) + 0x110);
     s32 j;
     s32 i;
 
@@ -193,7 +188,7 @@ void func_09CB81F8_game_sub(Obj *o) {
     rot_x(&m, 6.2831855f * (360.0f * (f32)o->ax / 65536.0f / 360.0f));
     rot_y(&m, 6.2831855f * (360.0f * (f32)o->ay / 65536.0f / 360.0f));
     vec_xform(&vel, &m);
-    vec_copy(&o->pos, &pos);
+    vec_copy((Vec *)(f32 *)o->base.unk10, &pos);
     i = 2;
     for (j = 0; j < 32; j++) {
         if (!(j & 1)) {
@@ -233,10 +228,10 @@ void func_09CB81F8_game_sub(Obj *o) {
         col.r = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((D_089CC438->unk1C & 0xF) << 12) / 65536.0f / 360.0f))) + 0xB0;
         break;
     }
-    func_088629DC(o->mdl, mode & 0xFFFF, col.r, col.g, col.b);
-    func_08862800(o->mdl, mode & 0xFFFF, col.r, col.g, col.b);
-    func_08862BB8(o->mdl, mode & 0xFFFF, col.a);
-    func_0886477C(o->mdl, o->unk34, o->unk30, mode);
+    func_088629DC(((char *)((char *)o->base.unk2C)), mode & 0xFFFF, col.r, col.g, col.b);
+    func_08862800(((char *)((char *)o->base.unk2C)), mode & 0xFFFF, col.r, col.g, col.b);
+    func_08862BB8(((char *)((char *)o->base.unk2C)), mode & 0xFFFF, col.a);
+    func_0886477C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk34)), ((char *)((char *)o->base.unk30)), mode);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;
 }

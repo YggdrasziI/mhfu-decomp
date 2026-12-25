@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA8318_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -73,16 +74,8 @@ typedef struct Sub {
 } Sub;
 
 typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    char pad10[0x14];
-    u8 kind;
-    char pad25[7];
-    char *mdl;
-    char *unk30;
-    char pad34[4];
-    s16 h38;
-    char pad3A[0x26];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Sub sub;
 } Obj;
 
@@ -165,7 +158,7 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
     sub = &o->sub;
     rec = &sub->rec[idx];
     k = 1;
-    switch (o->kind) {
+    switch (o->base.unk24) {
     case 0:
         keys = D_09CF6118_game_sub[idx];
         rot.x = 0.0f;
@@ -177,7 +170,7 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
             rot.y = 0.0f;
         }
         rot.z = 0.0f;
-        func_08852114(D_089CC438, (f32)o->h38, keys, &scale);
+        func_08852114(D_089CC438, (f32)o->base.unk38, keys, &scale);
         vec_scale(&scale, &scale, sub->f40);
         func_08861E9C(&scale, &rot, &arg1->pos, 6, &m);
         if (arg1->idx == 1) {
@@ -186,10 +179,10 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
         } else {
             mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         }
-        func_088522CC(D_089CC438, keys2, o->h38, &col);
+        func_088522CC(D_089CC438, keys2, o->base.unk38, &col);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
-        func_08861D7C(o->mdl, o->unk30, &m, mode, 2, col);
+        func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, 2, col);
         break;
     case 1:
         switch (idx) {
@@ -239,11 +232,11 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
-        func_08861D7C(o->mdl, o->unk30, &m, mode, k, rec->c);
+        func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, rec->c);
         break;
     case 2:
     case 3:
-        if (o->kind == 3) {
+        if (o->base.unk24 == 3) {
             rot.y = 0.0f;
             rot.x = 1.5707964f;
         } else {
@@ -255,10 +248,10 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
         scale.y = 1.0f;
         scale.z = 1.0f;
         func_08861E9C(&scale, &rot, &arg1->pos, 6, &m);
-        func_08862354(&m, o->mdl + 0x10);
-        func_088629DC(o->mdl, 0x97, 0xFF, 0xFF, 0xFF);
-        func_08862800(o->mdl, 0x97, 0xFF, 0xFF, 0xFF);
-        func_0886171C(o->mdl, 0, o->unk30, 0x97);
+        func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+        func_088629DC(((char *)((char *)o->base.unk2C)), 0x97, 0xFF, 0xFF, 0xFF);
+        func_08862800(((char *)((char *)o->base.unk2C)), 0x97, 0xFF, 0xFF, 0xFF);
+        func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), 0x97);
         break;
     case 4:
         if (rec->b0 < 0) {
@@ -309,10 +302,10 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
         }
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
-        func_08861D7C(o->mdl, o->unk30, &m, mode, k, rec->c);
+        func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, rec->c);
         break;
     case 5:
-        if ((u8)func_08865BAC((UnkObj_A *)o->owner) == 0) {
+        if ((u8)func_08865BAC((UnkObj_A *)((char *)((char *)o->base.unkC))) == 0) {
             return;
         }
         switch (arg1->idx) {
@@ -343,7 +336,7 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
-        func_08861D7C(o->mdl, o->unk30, &m, mode, k, rec->c);
+        func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, rec->c);
         break;
     case 6:
         if (rec->b0 < 0 || rec->b0 >= 16) {
@@ -357,7 +350,7 @@ void func_09CA8318_game_sub(Obj *o, Obj2 *arg1) {
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
-        func_08861D7C(o->mdl, o->unk30, &m, mode, k, rec->c);
+        func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, rec->c);
         break;
     }
     *D_089CC000 = 0xE7000000;

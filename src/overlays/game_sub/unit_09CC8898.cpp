@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC8898_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CC8898_game_sub (game_sub.ovl, ULES01213)
@@ -26,14 +27,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 struct Range {
     char pad0[0x20];
@@ -43,17 +37,14 @@ struct Range {
     s32 nz;         /* 0x38 */
 };
 
-struct Obj : C {
-    char pad4[0x18];
-    PMF pm;         /* 0x1C */
-    char pad28[0xC];
+struct Obj : Unk089BE1D0 {
     Range *range;   /* 0x34 */
     s32 w38;        /* 0x38 */
     s32 w3C;        /* 0x3C */
     Vec v;          /* 0x40 */
-    char pad50[6];
+    char pad50[0x6];
     s16 h56;        /* 0x56 */
-    char pad58[2];
+    char pad58[0x2];
     u8 b5A;         /* 0x5A */
     u8 b5B;         /* 0x5B */
 };
@@ -72,9 +63,9 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 static inline void set_pm(Obj *o)
 {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        o->pm = pm;
+        o->unk1C = pm;
     }
 }
 
@@ -101,7 +92,7 @@ void func_09CC8898_game_sub(Obj *o)
     o->b5B = 0;
     o->h56 = 0;
     o->h56 = func_088900C4(D_08A631A0, 1) % 0x6000 - 0x3000;
-    o->v4();
+    o->vfunc_18();
     set_pm(o);
 }
 

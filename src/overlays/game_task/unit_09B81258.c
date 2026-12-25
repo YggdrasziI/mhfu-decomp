@@ -50,25 +50,25 @@ static inline char *make(char *mem) {
     return p;
 }
 
-static inline void init(char *p, char *o, s32 kind) {
+static inline void init(char *p, Unk09C18FD0_502C *o, s32 kind) {
     *(u8 *)(p + 0xC) = 9;
     *(u8 *)(p + 0xD) = kind;
-    *(u8 *)(p + 0x15) = *(u8 *)(o + 0x15);
-    *(u8 *)(p + 0xF) = *(u8 *)(o + 0xF);
-    *(s32 *)(p + 0x10) = *(s32 *)(o + 0x10);
-    *(u16 *)(p + 0x66) = *(u16 *)(o + 0x66);
-    *(u16 *)(p + 0x18) = *(u16 *)(o + 0x18);
+    *(u8 *)(p + 0x15) = o->unk15;
+    *(u8 *)(p + 0xF) = o->unkF;
+    *(s32 *)(p + 0x10) = (s32)o->unk10;
+    *(u16 *)(p + 0x66) = o->unk66;
+    *(u16 *)(p + 0x18) = o->unk18;
     *(u8 *)(p + 0x8A) = 0;
-    copy_q(o + 0x40, p + 0x40);
+    copy_q((char *)o->unk40, p + 0x40);
     link(p);
 }
 
-void func_09B81258_game_task(char *o) {
+void func_09B81258_game_task(Unk09C18FD0_502C *o) {
     s32 kind;
     char *mem;
     char *p;
 
-    switch (*(u8 *)(o + 0xD)) {
+    switch (o->unkD) {
     case 0:
     case 7:
     case 8:

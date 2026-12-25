@@ -15,6 +15,8 @@
  * C is a placeholder class; offsets are raw, meanings are hypotheses.
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
@@ -24,28 +26,19 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 typedef struct Rec {
     char pad0[0x10];
     Vec v[2];
 } Rec;
 
-typedef struct Obj {
-    char pad0[0x1C];
-    PMF pm;
-    char pad28[0xC];
+typedef struct Obj : Unk089BE1D0 {
     Rec *rec;
     u8 b38;
     u8 b39;
     u8 b3A;
-    char pad3B;
+    char pad3B[0x1];
     u16 h3C;
     u16 h3E;
     f32 amp;
@@ -127,9 +120,9 @@ void func_09CC7080_game_sub(Obj *o) {
     o->h3E++;
     o->b3A = o->b3A++ & 3;
     if ((u8)func_09C366C0_game_sub((f32 *)&o->cur, (f32 *)&o->rec->v[(u8)((o->b38 != 0) ^ 1)], 100.0f, -1.0f, -1.0f) == 1) {
-        PMF pm = &C::v3;
+        PMF pm = &Unk089BE1D0::vfunc_14;
         if (pm) {
-            o->pm = pm;
+            o->unk1C = pm;
         }
         return;
     }

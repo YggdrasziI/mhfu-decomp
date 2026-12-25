@@ -11,8 +11,7 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
@@ -38,15 +37,15 @@ extern void func_09B72DB8_game_task(char *);
 
 SET_STATE(set_E88, D_09BFEE88_game_task, D_09BFEE90_game_task)
 
-void func_09B6E690_game_task(char *o) {
-    *(u8 *)(o + 0x14) = 0;
-    set_E88(o);
-    if (*(char **)(o + 0x84) != 0) {
-        func_09B66CF8_game_task(D_09C18FD0_game_task, *(char **)(o + 0x84));
-        *(char **)(o + 0x84) = 0;
+void func_09B6E690_game_task(Unk09C18FD0_502C *o) {
+    o->unk14 = 0;
+    set_E88((char *)o);
+    if (((char *)o->unk84) != 0) {
+        func_09B66CF8_game_task(D_09C18FD0_game_task, ((char *)o->unk84));
+        *(char **)&o->unk84 = 0;
     }
-    if (*(u8 *)(o + 0x117) > 0) {
-        func_09B72DB8_game_task(o);
+    if (*(u8 *)((char *)o + 0x117) > 0) {
+        func_09B72DB8_game_task((char *)o);
     }
 }
 

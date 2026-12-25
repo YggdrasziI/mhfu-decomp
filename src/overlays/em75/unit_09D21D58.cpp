@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_draw.h"
 #pragma optimize_for_size off
 /* unit_09D21D58: module em75 (ULES01213)
@@ -36,12 +37,8 @@ typedef struct Mdl {
     Bone *bones;
 } Mdl;
 
-typedef struct Obj {
-    char pad0[0x2C];
-    char *part;
-    char *h30;
-    Mdl *mdl;
-    char pad38[0x168];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x148];
     Vec pts[2][20];
     u8 alpha;
     u8 on[2];
@@ -112,11 +109,11 @@ void func_09D21D58_em75(Obj *o) {
     D_089CC000++;
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    func_088629DC(o->part, 0, D_09D53950_em75, D_09D53951_em75, D_09D53952_em75);
-    func_08862BB8(o->part, 0, o->alpha);
+    func_088629DC(((char *)o->unk2C), 0, D_09D53950_em75, D_09D53951_em75, D_09D53952_em75);
+    func_08862BB8(((char *)o->unk2C), 0, o->alpha);
     for (i = 0; i < 2; i++) {
         if (o->on[i] != 0) {
-            Bone *p = &o->mdl->bones[3];
+            Bone *p = &((Mdl *)o->unk34)->bones[3];
             Bone *b = p;
             s32 j;
 
@@ -129,7 +126,7 @@ void func_09D21D58_em75(Obj *o) {
             }
             b->v1(&m, &m, 1.0f, 1.0f, 1.0f);
             func_08860648(b);
-            func_0886477C(o->part, o->mdl, o->h30, 0);
+            func_0886477C(((char *)o->unk2C), ((Mdl *)o->unk34), ((char *)o->unk30), 0);
         }
     }
     *D_089CC000 = 0xE7000000;

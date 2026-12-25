@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA8E60_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_camera.h"
@@ -20,15 +21,15 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_08814048(Unk089CBBE4 *, Unk09A652A0 *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09CA8E60_game_sub(char *obj) {
+void func_09CA8E60_game_sub(Unk09D19760_19030_0 *obj) {
     char *b;
     char *e;
     char *p;
     u8 i;
 
-    b = obj + 0x60;
+    b = (char *)obj + 0x60;
     e = b + 0x50;
-    switch (*(u8 *)(obj + 0x24)) {
+    switch (obj->unk24) {
     case 0:
         for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
             p = *(char **)(e + 0x10);
@@ -46,11 +47,11 @@ void func_09CA8E60_game_sub(char *obj) {
         }
         break;
     case 2:
-        if (*(char **)(obj + 0x44) != 0) {
-            p = *(char **)(obj + 0xC);
+        if (((char *)obj->unk44) != 0) {
+            p = ((char *)obj->unkC);
             if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
                 if ((u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)p) == 0) {
-                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)*(char **)(obj + 0x44), *(char **)(obj + 0x44) + 0x10, 0);
+                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)((char *)obj->unk44), ((char *)obj->unk44) + 0x10, 0);
                 }
             }
         }

@@ -15,6 +15,8 @@
  * the code.
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -29,17 +31,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Ent {
     char pad0[4];
@@ -70,24 +62,10 @@ typedef struct Sub {
     Src *src;           /* 0xC8 */
 } Sub;
 
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;        /* 0x0C */
-    char pad10[0x14];
-    u8 mode;            /* 0x24 */
-    char pad25[4];
-    u8 b29;             /* 0x29 */
-    char pad2A[0xE];
-    s16 h38;            /* 0x38 */
-    s16 h3A;            /* 0x3A */
-    char pad3C[5];
-    u8 b41;             /* 0x41 */
-    char pad42[6];
-    u32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     u8 b60;             /* 0x60 */
-    char pad61[3];
+    char pad61[0x3];
     f32 f64;            /* 0x64 */
     char *alt;          /* 0x68 */
     Sub sub;            /* 0x6C */
@@ -137,14 +115,14 @@ void func_09CB0D70_game_sub(Obj *o) {
     u8 i;
 
     sub = &o->sub;
-    o->flags |= 0x10;
+    o->unk48 |= 0x10;
     rec = sub->r;
-    switch (o->mode) {
+    switch (o->unk24) {
     case 0: case 2:
-        tgt = o->owner;
+        tgt = ((char *)o->unkC);
         break;
     case 1:
-        tgt = o->owner;
+        tgt = ((char *)o->unkC);
         if (*(u8 *)(tgt + 0x1E9) == 0) {
             tgt = o->alt;
         }
@@ -153,30 +131,30 @@ void func_09CB0D70_game_sub(Obj *o) {
 
     if (*(u16 *)(tgt + 0x324) != 0x424 || (u8)func_08864408(tgt + 0x80, 0, 40.0f) != 0) {
         if (*(u16 *)(tgt + 0x324) != 0x423) {
-            o->b29 = 1;
+            o->unk29 = 1;
         }
     }
 
-    if (o->h38 >= 30) {
-        if (o->b29 == 1 && (u8)func_09CB1390_game_sub(o) == 1) {
-            o->flags &= ~0x10;
+    if (o->unk38 >= 30) {
+        if (o->unk29 == 1 && (u8)func_09CB1390_game_sub(o) == 1) {
+            o->unk48 &= ~0x10;
             {
-                PMF pm = &C::v7;
+                PMF pm = &Unk09D19760_19030_0::vfunc_24;
                 if (pm) {
-                    o->pm = pm;
+                    o->unk4C = pm;
                 }
             }
             return;
         }
         if (o->b60 == 0) {
             o->b60 = 1;
-            o->b41 = 6;
+            o->unk41 = 6;
         }
     } else {
-        o->h38++;
+        o->unk38++;
     }
 
-    for (i = 0; i < o->b41; i++, rec++) {
+    for (i = 0; i < o->unk41; i++, rec++) {
         if (rec->e == 0) {
             continue;
         }
@@ -185,7 +163,7 @@ void func_09CB0D70_game_sub(Obj *o) {
             continue;
         }
         if (rec->timer >= 30) {
-            if (o->b29 == 1) {
+            if (o->unk29 == 1) {
                 continue;
             }
             func_09CB1218_game_sub(o, rec, i);
@@ -196,8 +174,8 @@ void func_09CB0D70_game_sub(Obj *o) {
                 e->pos.y = s->y;
                 e->pos.z = s->z;
             }
-            if (o->mode == 2) {
-                rec->e->pos.y = *(f32 *)(o->owner + 0x2CC);
+            if (o->unk24 == 2) {
+                rec->e->pos.y = *(f32 *)(((char *)o->unkC) + 0x2CC);
             }
             rec->timer = -5;
             continue;
@@ -218,7 +196,7 @@ void func_09CB0D70_game_sub(Obj *o) {
             } else {
                 v.y = 0.0f;
             }
-            rot_yp(&v, 6.2831855f * (360.0f * (f32)o->h3A / 65536.0f / 360.0f));
+            rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk3A / 65536.0f / 360.0f));
             rec->f10 -= 1.5f * o->f64;
             vec_add(&rec->e->pos, &v, &rec->e->pos);
             break;

@@ -7,6 +7,8 @@
  * model. Matching note: the position is passed as arguments of an inline
  * helper so its loads come before the identity matrix.
  */
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -20,16 +22,13 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
-    char pad0[0x28];
-    s32 flags;
-    char *mdl;
-    char *unk30;
-    char pad34[0x36 - 0x34];
+    Unk089BE1D0 base;
+    char pad34[0x2];
     s16 h36;
-    char pad38[0x44 - 0x38];
+    char pad38[0xC];
     s16 h44;
     u16 h46;
-    char pad48[0x50 - 0x48];
+    char pad48[0x8];
     f32 x, y, z;
 } Obj;
 
@@ -96,9 +95,9 @@ void func_09CBC100_game_sub(Obj *o) {
     Mtx m;
 
     mtx_translation(&m, o->x, o->y, o->z);
-    if (o->flags & 2) {
+    if (o->base.unk28 & 2) {
         rot_y(&m, 0.52359879f * sin_vfpu(ANG(o->h46 << 8)));
     }
-    func_08862354(&m, o->mdl + 0x10);
-    func_0886171C(o->mdl, 0, o->unk30, (u8)(o->h44 + o->h36));
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)(o->h44 + o->h36));
 }

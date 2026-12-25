@@ -216,6 +216,33 @@ typedef struct Unk09D19760_19030_0 {
 #endif
 } Unk09D19760_19030_0;
 
+/* Another base class of game_sub (table D_089BE1D0, destructor func_09CBABB0): func_09CBAB70 calls the pointer to member.
+ * 40 classes are made from it (tables D_089BE1B0 to D_089BE6xx); their fields come after it, from 0x34 or before. */
+typedef struct Unk089BE1D0 {
+#ifdef __cplusplus
+    virtual void vfunc_08(int);
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+#else
+    /* 0x0 */ void *unk0; /* table of virtual functions */
+#endif
+    /* 0x4 */ int unk4;
+    /* 0x8 */ int unk8;
+    /* 0xC */ int unkC;
+    char pad10[0xC];
+#ifdef __cplusplus
+    /* 0x1C */ void (Unk089BE1D0::*unk1C)();
+#else
+    /* 0x1C */ int unk1C[3]; /* a pointer to member function in the C++ units */
+#endif
+    /* 0x28 */ int unk28;
+    /* 0x2C */ char *unk2C;
+    /* 0x30 */ char *unk30;
+} Unk089BE1D0;
+
 /* The list: many units only match when its two members are read as one structure. */
 typedef struct Unk09D19760_19030 {
     /* 0x0 */ Unk09D19760_19030_0 *unk0; /* first element */

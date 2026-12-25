@@ -17,15 +17,15 @@ typedef short s16;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CE6360_game_sub[];
 extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
-extern void func_09C56F68_game_sub(char *);
+extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
-void func_09C5B450_game_sub(char *obj) {
+void func_09C5B450_game_sub(Unk09D19760_19030_0 *obj) {
     char *p;
     s16 i;
     s16 n;
 
-    p = obj + 0x60;
-    n = D_09CE6360_game_sub[*(u8 *)(obj + 0x24)];
+    p = (char *)obj + 0x60;
+    n = D_09CE6360_game_sub[obj->unk24];
     for (i = 0; i < n; i++, p += 0x30) {
         if (*(s32 *)p != 0) {
             func_09C33870_game_sub(D_09D19760_game_sub, *(s32 *)p, 1);

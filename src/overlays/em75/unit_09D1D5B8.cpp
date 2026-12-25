@@ -20,26 +20,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Obj : C {
-    char pad4[8];
-    char *owner;    /* 0x0C */
-    char pad10[0x1C];
-    char *w2C;      /* 0x2C */
-    char *w30;      /* 0x30 */
-    char pad34[0x18];
-    PMF pm;         /* 0x4C */
-    char pad58[8];
+struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     u8 b60;
     u8 b61;
     u8 b62;
@@ -68,10 +52,10 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
 
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -80,15 +64,15 @@ extern "C" {
 extern Unk09D19760 *D_09D19760;
 
 void func_09D1D5B8_em75(Obj *o) {
-    vec_set(&o->ang, 0.0f, ANG(*(s32 *)(o->owner + 0x1F4)), 0.0f, 0.0f);
+    vec_set(&o->ang, 0.0f, ANG(*(s32 *)(((char *)o->unkC) + 0x1F4)), 0.0f, 0.0f);
     o->b60 = 0;
     o->b61 = 0;
     o->b62 = 0;
-    o->wC0 = o->w2C;
+    o->wC0 = ((char *)o->unk2C);
     o->wC4 = D_09D19760->unk19040[0];
-    o->wC8 = o->w30;
+    o->wC8 = ((char *)o->unk30);
     o->wCC = D_09D19760->unk19460[0];
-    o->v6();
+    o->vfunc_20();
     set_pm(o);
 }
 

@@ -11,6 +11,8 @@
  * is read z, y, x into locals before the stores. Names and structures are hypotheses read from the code.
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -36,9 +38,7 @@ typedef struct Rec {
 } Rec;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     Rec *rec;
     u16 h38;
     u16 h3A;
@@ -99,6 +99,6 @@ void func_09CC3510_game_sub(Obj *o) {
         m.m[13] = y;
         m.m[14] = z;
     }
-    func_08862354(&m, o->mdl + 0x10);
-    func_0886171C(o->mdl, 0, o->unk30, o->rec->b0);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), o->rec->b0);
 }

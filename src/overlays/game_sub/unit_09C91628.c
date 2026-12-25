@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C91628_game_sub.
  * VFPU helpers as in unit_09C688C0.cpp / unit_09C893B0.c.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -124,32 +125,32 @@ typedef struct Obj2 {
     u8 idx;             /* 0x20 */
 } Obj2;
 
-void func_09C91628_game_sub(char *arg0, Obj2 *arg1) {
+void func_09C91628_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
     Mtx m;
     Mtx scl;
     Ent *e;
     s32 k;
 
-    e = (Ent *)(arg0 + arg1->idx * 0x50 + 0x60);
-    switch (*(u8 *)(arg0 + 0x24)) {
+    e = (Ent *)((char *)arg0 + arg1->idx * 0x50 + 0x60);
+    switch (arg0->unk24) {
     case 0:
         k = 0x2B;
-        func_088629DC(*(char **)(arg0 + 0x2C), k, 0xFF, 0xFF, 0xFF);
+        func_088629DC(((char *)arg0->unk2C), k, 0xFF, 0xFF, 0xFF);
         break;
     case 1:
     default:
         k = 0x29;
-        func_088629DC(*(char **)(arg0 + 0x2C), k, 0xFF, 0xFF, 0xFF);
+        func_088629DC(((char *)arg0->unk2C), k, 0xFF, 0xFF, 0xFF);
         break;
     case 2:
         k = 0x29;
-        func_088629DC(*(char **)(arg0 + 0x2C), k, 0xD0, 0x8E, 0x65);
+        func_088629DC(((char *)arg0->unk2C), k, 0xD0, 0x8E, 0x65);
         break;
     }
     mtx_scale(&scl, e->scale, e->scale, e->scale);
     mtx_trans(&m, e->x, e->y, e->z);
     mtx_euler(&m, ANG(e->ax), ANG(e->ay), ANG(e->az));
     mtx_mul3(&m, &m, &scl);
-    func_08862354(&m, *(char **)(arg0 + 0x2C) + 0x10);
-    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30), (u8)k);
+    func_08862354(&m, ((char *)arg0->unk2C) + 0x10);
+    func_0886171C(((char *)arg0->unk2C), 0, ((char *)arg0->unk30), (u8)k);
 }

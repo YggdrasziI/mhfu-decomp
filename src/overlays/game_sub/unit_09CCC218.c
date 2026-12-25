@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCC218_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 
 /* func_09CCC218_game_sub (game_sub.ovl, ULES01213)
@@ -25,11 +26,9 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     u8 *kind;
-    char pad38[6];
+    char pad38[0x6];
     u16 h3E;
     char pad40[0x10];
     f32 x, y, z;
@@ -122,8 +121,8 @@ void func_09CCC218_game_sub(Obj *o) {
     m.m[10] = 2.0f;
     apply_rot_y(&m, ANG((u32)o->h3E));
     v3_set(&m.m[12], o->x, o->y, o->z);
-    func_08862354(&m, o->mdl + 0x10);
-    func_0886171C(o->mdl, 0, o->unk30, *o->kind);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->kind);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;
 }

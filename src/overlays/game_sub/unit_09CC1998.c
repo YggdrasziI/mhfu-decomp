@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC1998_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_stage.h"
@@ -49,9 +50,9 @@ typedef struct Tbl {
 } Tbl;
 
 typedef struct Obj {
-    char pad00[0x34];
+    Unk089BE1D0 base;
     Info *info;         /* 0x34 */
-    char pad38[0x40 - 0x38];
+    char pad38[0x8];
     Vec pos;            /* 0x40 */
     Vec v50;            /* 0x50 */
     s16 a60;            /* 0x60 */

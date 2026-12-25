@@ -9,6 +9,8 @@
  * Names and structures are hypotheses read from the code.
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -17,7 +19,8 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
 typedef struct Obj {
-    char pad0[0x3A];
+    Unk089BE1D0 base;
+    char pad34[0x6];
     u16 h3A;
     u16 h3C;
     char pad3E[0x2];

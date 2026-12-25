@@ -11,6 +11,8 @@
  * hypotheses read from the code.
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -25,9 +27,7 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     s16 *frames;
     u16 mode;
     s16 t;
@@ -85,9 +85,9 @@ void func_09CC91C8_game_sub(Obj *o) {
     m.m[12] = ax;
     m.m[13] = ay;
     m.m[14] = az;
-    func_08862354(&m, o->mdl + 0x10);
-    func_08862BB8(o->mdl, (u16)frame, alpha);
-    func_0886171C(o->mdl, 0, o->unk30, (u8)frame);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_08862BB8(((char *)((char *)o->base.unk2C)), (u16)frame, alpha);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)frame);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;
     *D_089CC000 = 0xE7000000;

@@ -129,7 +129,7 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B9D758_game_task(char *o, char *node) {
+void func_09B9D758_game_task(Unk09C18FD0_502C *o, char *node) {
     Mtx m;
     char *mdl;
     char *pal;
@@ -141,12 +141,12 @@ void func_09B9D758_game_task(char *o, char *node) {
 
     mdl = D_09D19760->unk19040[0];
     pal = D_09D19760->unk19460[0];
-    if (same_id(*(u16 *)(o + 0x18), D_089CC438)) {
-        mtx_scale(&m, *(f32 *)(o + 0xA0), *(f32 *)(o + 0xA0), *(f32 *)(o + 0xA0));
+    if (same_id(o->unk18, D_089CC438)) {
+        mtx_scale(&m, o->unkA0[0], o->unkA0[0], o->unkA0[0]);
         v3_set(&m.m[12], *(f32 *)(node + 0x20), *(f32 *)(node + 0x24), *(f32 *)(node + 0x28));
-        rot_xyz(&m, 0.0f, ANG(*(s32 *)(o + 0x94)), 0.0f);
+        rot_xyz(&m, 0.0f, ANG(o->unk90[1]), 0.0f);
         func_08862354(&m, mdl + 0x10);
-        mode = D_09C0B6C0_game_task[*(u8 *)(o + 0xD)];
+        mode = D_09C0B6C0_game_task[o->unkD];
         if (mode == 0x37) {
             n = func_08862748(*(char **)mdl, mode);
             t = func_08862768(*(char **)mdl, mode, 0);

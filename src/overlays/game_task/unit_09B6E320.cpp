@@ -27,7 +27,7 @@ extern f32 D_09BFEE40_game_task;
 extern F2 D_09BFEE48_game_task;
 extern f32 D_09BFEE50_game_task;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B6F780_game_task(char *);
+extern void func_09B6F780_game_task(Unk09C18FD0_502C *);
 extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
 extern char *func_09B66C68_game_task(Unk09C18FD0 *);
 
@@ -54,7 +54,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 SET_STATE(set_E28, D_09BFEE28_game_task, D_09BFEE30_game_task)
 SET_STATE(set_E48, D_09BFEE48_game_task, D_09BFEE50_game_task)
 
-static inline void set_owner(char *n, char *o) {
+static inline void set_owner(char *n, Unk09C18FD0_502C *o) {
     F3 pmf;
     f32 *p = (f32 *)&pmf;
 
@@ -62,22 +62,22 @@ static inline void set_owner(char *n, char *o) {
     pmf.b = D_09BFEE38_game_task.b;
     pmf.c = D_09BFEE40_game_task;
     if (o != 0 && __ptmf_test(p) != 0) {
-        *(char **)(n + 0x30) = o;
+        *(char **)(n + 0x30) = (char *)o;
         *(PMF *)(n + 0x34) = *(PMF *)&pmf;
     }
 }
 
-void func_09B6E320_game_task(char *o) {
+void func_09B6E320_game_task(Unk09C18FD0_502C *o) {
     func_09B6F780_game_task(o);
-    func_09B671B8_game_task((Unk09C18FD0_502C *)o);
-    set_E28(o);
-    *(char **)(o + 0x84) = func_09B66C68_game_task(D_09C18FD0_game_task);
-    if (*(char **)(o + 0x84) != 0) {
-        *(s32 *)(*(char **)(o + 0x84) + 0x10) = -1;
-        vec_copy((Vec *)(o + 0x40), (Vec *)(*(char **)(o + 0x84) + 0x20));
-        set_owner(*(char **)(o + 0x84), o);
+    func_09B671B8_game_task((Unk09C18FD0_502C *)(char *)o);
+    set_E28((char *)o);
+    *(char **)&o->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
+    if (((char *)o->unk84) != 0) {
+        *(s32 *)(((char *)o->unk84) + 0x10) = -1;
+        vec_copy((Vec *)(o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
+        set_owner(((char *)o->unk84), o);
     } else {
-        set_E48(o);
+        set_E48((char *)o);
     }
 }
 

@@ -3,6 +3,7 @@
  * Per-frame step of an effect object: a state byte at +0x100 and a timer at
  * +0xC2. Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -17,8 +18,7 @@ typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 struct Sub {
     u8 state;
@@ -37,23 +37,8 @@ struct Part {
     Vec pos;
 };
 
-struct Obj {
-    char pad0[0xD];
-    u8 kind;
-    char padE[2];
-    char *owner;
-    char pad14[4];
-    u16 h18;
-    char pad1A[0x26];
-    Vec pos;
-    char pad50[0x28];
-    F3 step;
-    Part *part;
-    char pad88[2];
-    u8 b8A;
-    char pad8B[0x37];
-    s16 timer;
-    char padC4[0x3C];
+struct Obj : Unk09C18FD0_502C {
+    char padE0[0x20];
     Sub sub;
 };
 
@@ -72,7 +57,7 @@ extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09D1E0D8_em54(Obj *, Obj *, Vec *, u8);
+extern void func_09D1E0D8_em54(Obj *, Unk09C18FD0_502C *, Vec *, u8);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -96,7 +81,7 @@ static inline void set_pmf_end(Obj *o) {
     f.b = D_09D376A8_em54.b;
     f.c = D_09D376B0_em54;
     if (__ptmf_test((f32 *)&f) != 0) {
-        *(PMF *)&o->step = *(PMF *)&f;
+        o->unk78 = *(PMF *)&f;
     }
 }
 
@@ -107,7 +92,7 @@ static inline void set_pmf_none(Obj *o) {
     f.b = D_09D37698_em54.b;
     f.c = D_09D376A0_em54;
     if (__ptmf_test((f32 *)&f) != 0) {
-        *(PMF *)&o->step = *(PMF *)&f;
+        o->unk78 = *(PMF *)&f;
     }
 }
 
@@ -115,32 +100,32 @@ void func_09D1E840_em54(Obj *o) {
     Sub *sub = &o->sub;
     char *owner;
 
-    if (o->part == 0) {
+    if (((Part *)o->unk84) == 0) {
         set_pmf_none(o);
         return;
     }
-    if (++o->timer <= 0) {
+    if (++*(s16 *)&o->unkC2 <= 0) {
         return;
     }
-    if (o->timer > D_09D37588_em54[sub->state]) {
+    if (*(s16 *)&o->unkC2 > D_09D37588_em54[sub->state]) {
         switch (sub->state) {
         case 0:
-            o->timer = 1;
+            o->unkC2 = 1;
             sub->state = 1;
             if (sub->b3 == 0) {
-                if (o->h18 == cur_id(D_089CC438)) {
-                    owner = o->owner;
+                if (o->unk18 == cur_id(D_089CC438)) {
+                    owner = ((char *)o->unk10);
                     func_09ACB3E0((UnkObj_A *)owner, 0x24, D_089AA1C8[*(u8 *)(owner + 0x1E8)],
-                                  func_08866284((UnkObj_A *)owner), 0, &o->pos, 0xE);
+                                  func_08866284((UnkObj_A *)owner), 0, (Vec *)o->unk40, 0xE);
                 }
                 sub->b3++;
             }
-            if (o->kind != 4 && o->kind != 5 && o->b8A < 7) {
-                func_09D1E0D8_em54(o, o, &sub->v10, (u8)(f32)(o->b8A + 1));
+            if (o->unkD != 4 && o->unkD != 5 && o->unk8A < 7) {
+                func_09D1E0D8_em54(o, o, &sub->v10, (u8)(f32)(o->unk8A + 1));
             }
             break;
         case 1:
-            o->timer = 1;
+            o->unkC2 = 1;
             sub->state = 2;
             sub->ang = to_ang(360.0f * func_088526B4(D_089CC438));
             sub->spin = (s32)(0.5f + 65536.0f * (10.0f * func_088526F8(D_089CC438) / D_09D3758A_em54) / 360.0f);
@@ -159,12 +144,12 @@ void func_09D1E840_em54(Obj *o) {
             break;
         case 2:
             sub->ang += sub->spin;
-            o->pos.y += sub->speed;
+            o->unk40[1] += sub->speed;
             break;
         }
     }
-    vec_copy(&o->pos, &o->part->pos);
-    o->part->flags &= ~4;
+    vec_copy((Vec *)o->unk40, &((Part *)o->unk84)->pos);
+    ((Part *)o->unk84)->flags &= ~4;
 }
 
 }

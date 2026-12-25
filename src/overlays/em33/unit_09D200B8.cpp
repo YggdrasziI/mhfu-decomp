@@ -4,6 +4,7 @@
  * data tables; then increments the counter and, when the half-word at
  * +0x60 differs from +0x324 of the object at +0xC, sets the next step at
  * +0x4C (a pointer to member function tested by __ptmf_test). */
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef short s16;
@@ -11,8 +12,7 @@ typedef unsigned short u16;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Vec {
     f32 x, y, z, w;
@@ -57,54 +57,54 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_step(char *o) {
+static inline void set_step(Unk09D19760_19030_0 *o) {
     F3 sp34;
 
     sp34.a = D_09D263C8_em33.a;
     sp34.b = D_09D263C8_em33.b;
     sp34.c = D_09D263D0_em33;
     if (__ptmf_test((f32 *)&sp34) != 0) {
-        *(PMF *)(o + 0x4C) = *(PMF *)&sp34;
+        o->unk4C = *(PMF *)&sp34;
     }
 }
 
 #pragma optimize_for_size off
 
-void func_09D200B8_em33(char *o) {
+void func_09D200B8_em33(Unk09D19760_19030_0 *o) {
     Vec v;
 
-    if (*(s16 *)(o + 0x38) % 14 == 0) {
+    if (o->unk38 % 14 == 0) {
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE770(0x220C, *(s32 *)(o + 0xC), *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 0xB, 2, 0x17, &v,
-                      o + 0x70, D_09D26168_em33, D_09D26190_em33, D_09D261B8_em33);
+        func_09CAE770(0x220C, (s32)o->unkC, (s32)o->unk2C, (s32)o->unk30, 0xB, 2, 0x17, &v,
+                      (char *)o + 0x70, D_09D26168_em33, D_09D26190_em33, D_09D261B8_em33);
     }
-    if ((*(s16 *)(o + 0x38) - 8) % 14 == 0) {
+    if ((o->unk38 - 8) % 14 == 0) {
         vec_set(&v, -1.5707964f, 0.0f, 2.9670596f, 0.0f);
-        func_09CAE770(0x220C, *(s32 *)(o + 0xC), *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 0xB, 2, 0x17, &v,
-                      o + 0x70, D_09D261D0_em33, D_09D261F8_em33, D_09D26220_em33);
+        func_09CAE770(0x220C, (s32)o->unkC, (s32)o->unk2C, (s32)o->unk30, 0xB, 2, 0x17, &v,
+                      (char *)o + 0x70, D_09D261D0_em33, D_09D261F8_em33, D_09D26220_em33);
     }
-    if ((*(s16 *)(o + 0x38) - 4) % 14 == 0) {
+    if ((o->unk38 - 4) % 14 == 0) {
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE770(0x220C, *(s32 *)(o + 0xC), *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 0xC, 2, 0x17, &v,
-                      o + 0x70, D_09D26238_em33, D_09D26260_em33, D_09D26288_em33);
+        func_09CAE770(0x220C, (s32)o->unkC, (s32)o->unk2C, (s32)o->unk30, 0xC, 2, 0x17, &v,
+                      (char *)o + 0x70, D_09D26238_em33, D_09D26260_em33, D_09D26288_em33);
     }
-    if ((*(s16 *)(o + 0x38) - 12) % 14 == 0) {
+    if ((o->unk38 - 12) % 14 == 0) {
         vec_set(&v, -1.5707964f, 0.0f, 2.9670596f, 0.0f);
-        func_09CAE770(0x220C, *(s32 *)(o + 0xC), *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 0xB, 2, 0x17, &v,
-                      o + 0x70, D_09D262A0_em33, D_09D262C8_em33, D_09D262F0_em33);
+        func_09CAE770(0x220C, (s32)o->unkC, (s32)o->unk2C, (s32)o->unk30, 0xB, 2, 0x17, &v,
+                      (char *)o + 0x70, D_09D262A0_em33, D_09D262C8_em33, D_09D262F0_em33);
     }
-    if (*(s16 *)(o + 0x38) % 2 == 0) {
+    if (o->unk38 % 2 == 0) {
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE770(0x210D, *(s32 *)(o + 0xC), *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 6, 2, 0x17, &v,
-                      o + 0x70, D_09D26308_em33, D_09D26320_em33, D_09D26348_em33);
+        func_09CAE770(0x210D, (s32)o->unkC, (s32)o->unk2C, (s32)o->unk30, 6, 2, 0x17, &v,
+                      (char *)o + 0x70, D_09D26308_em33, D_09D26320_em33, D_09D26348_em33);
     }
-    if ((*(s16 *)(o + 0x38) - 2) % 2 == 0) {
+    if ((o->unk38 - 2) % 2 == 0) {
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE770(0x210D, *(s32 *)(o + 0xC), *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 6, 2, 0x17, &v,
-                      o + 0x70, D_09D26360_em33, D_09D26378_em33, D_09D263A0_em33);
+        func_09CAE770(0x210D, (s32)o->unkC, (s32)o->unk2C, (s32)o->unk30, 6, 2, 0x17, &v,
+                      (char *)o + 0x70, D_09D26360_em33, D_09D26378_em33, D_09D263A0_em33);
     }
-    *(s16 *)(o + 0x38) = *(s16 *)(o + 0x38) + 1;
-    if (*(s16 *)(o + 0x60) != *(u16 *)(*(char **)(o + 0xC) + 0x324)) {
+    o->unk38 = o->unk38 + 1;
+    if (*(s16 *)((char *)o + 0x60) != *(u16 *)(((char *)o->unkC) + 0x324)) {
         set_step(o);
     }
 }

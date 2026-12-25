@@ -1,6 +1,7 @@
 /* unit_09CCDAC0: overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09CCDAC0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_camera.h"
@@ -24,10 +25,10 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 typedef struct Obj {
-    char pad0[0x34];
+    Unk089BE1D0 base;
     u16 *flags;
     u16 count;
-    char pad3A[0x40 - 0x3A];
+    char pad3A[0x6];
     Vec pos;
 } Obj;
 

@@ -19,55 +19,32 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-struct Obj : C {
-    char pad04[0x1C];
-    u32 w20;
-    char pad24[5];
-    u8 b29;
-    char pad2A[0x17];
-    u8 b41;
-    char pad42[2];
-    char *p44;
-    s32 flags;
-    PMF pm;
-};
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
-void func_09C94BF0_game_sub(Obj *o) {
-    o->b29 = 0;
-    if ((o->p44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->w20 & 0xFF000000) >> 24, 0)) == 0) {
-        PMF pm = &C::v7;
+void func_09C94BF0_game_sub(Unk09D19760_19030_0 *o) {
+    o->unk29 = 0;
+    if ((*(char **)&o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0)) == 0) {
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
         return;
     }
     {
-        o->b41 = 1;
-        func_09C56DF8_game_sub(o->p44, o);
-        o->flags |= 0x10;
-        PMF pm = &C::v6;
+        o->unk41 = 1;
+        func_09C56DF8_game_sub(((char *)o->unk44), o);
+        o->unk48 |= 0x10;
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
-        o->v6();
+        o->vfunc_20();
     }
 }
 

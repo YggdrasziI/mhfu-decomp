@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -21,28 +22,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    Vec pos;
-    char pad20[0x18];
-    s16 frame;
-    s16 count;
-    char pad3C[0x10];
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     s32 h60;
     s32 h64;
     s32 h68;
@@ -111,9 +94,9 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -125,80 +108,80 @@ void func_09D2B7E0_em83(Obj *o) {
     s32 i;
 
     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-    if (o->frame == 0) {
-        vec_copy(&o->pos, &pos);
+    if (o->unk38 == 0) {
+        vec_copy((Vec *)o->unk10, &pos);
         pos.y += 12.0f;
         vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
         func_09CAE3D0(0x200C, o->h60, o->h68, 0x14, 0x4B, &pos, &ang, &scl,
                       D_09D30280_em83, D_09D302B8_em83);
-        o->count++;
+        o->unk3A++;
     }
     for (i = 0; i < 2; i++) {
-        if (o->frame == i * 8 + 4) {
-            vec_set(&ang, 0.0f, ANG(*(s32 *)(o->owner + 0x1F4)), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+        if (o->unk38 == i * 8 + 4) {
+            vec_set(&ang, 0.0f, ANG(*(s32 *)(((char *)o->unkC) + 0x1F4)), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 0.008726647f + 0.008726647f * func_088526B4(D_089CC438), 0.0f);
-            func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x14, &o->pos, &ang, &scl,
+            func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x14, (Vec *)o->unk10, &ang, &scl,
                           D_09D302E8_em83, &rot, D_09D30320_em83, D_09D30358_em83);
-            o->count++;
+            o->unk3A++;
         }
     }
     for (i = 0; i < 2; i++) {
-        if (o->frame == i * 8 + 8) {
-            vec_set(&ang, 0.0f, ANG(*(s32 *)(o->owner + 0x1F4)), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+        if (o->unk38 == i * 8 + 8) {
+            vec_set(&ang, 0.0f, ANG(*(s32 *)(((char *)o->unkC) + 0x1F4)), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 0.008726647f + 0.008726647f * func_088526B4(D_089CC438), 0.0f);
-            func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x14, &o->pos, &ang, &scl,
+            func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x14, (Vec *)o->unk10, &ang, &scl,
                           D_09D30380_em83, &rot, D_09D303B8_em83, D_09D303F0_em83);
-            o->count++;
+            o->unk3A++;
         }
     }
-    if (o->frame == 30) {
+    if (o->unk38 == 30) {
         vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CACF28(0x210E, o->h60, o->h68, 3, 0x14, &o->pos, &ang, &scl,
+        func_09CACF28(0x210E, o->h60, o->h68, 3, 0x14, (Vec *)o->unk10, &ang, &scl,
                       D_09D30418_em83, D_09D30460_em83, D_09D304B8_em83);
-        o->count++;
+        o->unk3A++;
     }
-    if (o->frame == 26) {
+    if (o->unk38 == 26) {
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
-        func_09CACF28(0x200C, o->h60, o->h68, 6, 0x14, &o->pos, &ang, &scl,
+        func_09CACF28(0x200C, o->h60, o->h68, 6, 0x14, (Vec *)o->unk10, &ang, &scl,
                       D_09D304E0_em83, D_09D30538_em83, D_09D30570_em83);
-        o->count++;
+        o->unk3A++;
     }
-    if (o->frame == 18) {
+    if (o->unk38 == 18) {
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, o->h60, o->h68, 0x13, 0xC, &o->pos, &ang, &scl,
+        func_09CAE3D0(0x200C, o->h60, o->h68, 0x13, 0xC, (Vec *)o->unk10, &ang, &scl,
                       D_09D30598_em83, D_09D305E0_em83);
-        o->count++;
+        o->unk3A++;
     }
-    if (o->frame == 22) {
+    if (o->unk38 == 22) {
         vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, o->h60, o->h68, 0x13, 0x1E, &o->pos, &ang, &scl,
+        func_09CAE3D0(0x200C, o->h60, o->h68, 0x13, 0x1E, (Vec *)o->unk10, &ang, &scl,
                       D_09D30608_em83, D_09D30660_em83);
-        o->count++;
+        o->unk3A++;
     }
-    if (o->frame == 32) {
+    if (o->unk38 == 32) {
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 0.0017453294f + 0.0017453294f * func_088526B4(D_089CC438), 0.0f);
-        func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x3C, &o->pos, &ang, &scl,
+        func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x3C, (Vec *)o->unk10, &ang, &scl,
                       D_09D306B0_em83, &rot, D_09D306E8_em83, D_09D30688_em83);
-        o->count++;
+        o->unk3A++;
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 0.0017453294f + 0.0017453294f * func_088526B4(D_089CC438), 0.0f);
-        func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x3C, &o->pos, &ang, &scl,
+        func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x3C, (Vec *)o->unk10, &ang, &scl,
                       D_09D30730_em83, &rot, D_09D30768_em83, D_09D30688_em83);
-        o->count++;
+        o->unk3A++;
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 0.0017453294f + 0.0017453294f * func_088526B4(D_089CC438), 0.0f);
-        func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x3C, &o->pos, &ang, &scl,
+        func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x3C, (Vec *)o->unk10, &ang, &scl,
                       D_09D307B0_em83, &rot, D_09D307E8_em83, D_09D30688_em83);
-        o->count++;
+        o->unk3A++;
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 0.0017453294f + 0.0017453294f * func_088526B4(D_089CC438), 0.0f);
-        func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x3C, &o->pos, &ang, &scl,
+        func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x3C, (Vec *)o->unk10, &ang, &scl,
                       D_09D30830_em83, &rot, D_09D30868_em83, D_09D30688_em83);
-        o->count++;
+        o->unk3A++;
     }
-    o->frame++;
-    if (o->count >= 13) {
+    o->unk38++;
+    if (o->unk3A >= 13) {
         set_pm(o);
     }
 }

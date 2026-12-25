@@ -1,6 +1,7 @@
 /* unit_09C89EE8: 0x09C89EE8-0x09C8A3CC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C89EE8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_village.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -36,17 +37,7 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Child {
     char pad0[4];
@@ -67,24 +58,6 @@ typedef struct Owner {
     char pad513[0x57A - 0x513];
     s8 b57A;            /* 0x57A */
 } Owner;
-
-typedef struct Obj {
-    char pad0[0xC];
-    Owner *owner;       /* 0x0C */
-    char pad10[0x14];
-    u8 kind;            /* 0x24 */
-    char pad25[4];
-    u8 b29;             /* 0x29 */
-    char pad2A;
-    u8 b2B;             /* 0x2B */
-    char pad2C[0xC];
-    s16 h38;            /* 0x38 */
-    s16 h3A;            /* 0x3A */
-    char pad3C[8];
-    Child *child;       /* 0x44 */
-    u32 flags;          /* 0x48 */
-    PMF pmf;            /* 0x4C */
-} Obj;
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -121,58 +94,58 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
     }
 }
 
-static inline void finish1(Obj *o) {
-    o->flags &= ~0x10;
+static inline void finish1(Unk09D19760_19030_0 *o) {
+    o->unk48 &= ~0x10;
     {
-        PMF pm = &C::v7;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pmf = pm;
+            o->unk4C = pm;
         }
     }
 }
 
-static inline void finish2(Obj *o) {
-    o->flags &= ~0x10;
+static inline void finish2(Unk09D19760_19030_0 *o) {
+    o->unk48 &= ~0x10;
     {
-        PMF pm = &C::v7;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pmf = pm;
+            o->unk4C = pm;
         }
     }
 }
 
-static inline void finish3(Obj *o) {
-    o->flags &= ~0x10;
+static inline void finish3(Unk09D19760_19030_0 *o) {
+    o->unk48 &= ~0x10;
     {
-        PMF pm = &C::v7;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pmf = pm;
+            o->unk4C = pm;
         }
     }
 }
 
-static inline void finish4(Obj *o) {
-    o->flags &= ~0x10;
+static inline void finish4(Unk09D19760_19030_0 *o) {
+    o->unk48 &= ~0x10;
     {
-        PMF pm = &C::v7;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pmf = pm;
+            o->unk4C = pm;
         }
     }
 }
 
-static inline void finish5(Obj *o) {
-    o->flags &= ~0x10;
+static inline void finish5(Unk09D19760_19030_0 *o) {
+    o->unk48 &= ~0x10;
     {
-        PMF pm = &C::v7;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pmf = pm;
+            o->unk4C = pm;
         }
     }
 }
 
-static inline bool test2(Obj *o) {
-    return (o->flags & 2) != 0;
+static inline bool test2(Unk09D19760_19030_0 *o) {
+    return (o->unk48 & 2) != 0;
 }
 
 static inline u8 get_mode(Owner *ow) {
@@ -201,7 +174,7 @@ extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_09C1C108_game_sub(Unk09CFB898 *);
 
-void func_09C89EE8_game_sub(Obj *o) {
+void func_09C89EE8_game_sub(Unk09D19760_19030_0 *o) {
     Vec pos;
     Vec v;
     Owner *ow;
@@ -215,48 +188,48 @@ void func_09C89EE8_game_sub(Obj *o) {
         finish1(o);
         return;
     }
-    if (o->owner->b1D4 == 2) {
+    if (((Owner *)o->unkC)->b1D4 == 2) {
         finish2(o);
         return;
     }
-    if (o->b2B != 0 && (ow = o->owner)->b298 == 3) {
+    if (o->unk2B != 0 && (ow = ((Owner *)o->unkC))->b298 == 3) {
         finish3(o);
         return;
     }
-    if (((D_089CC438->unk6AF14 & 1) != 0) == 1 && o->kind == 2
+    if (((D_089CC438->unk6AF14 & 1) != 0) == 1 && o->unk24 == 2
         && func_09C1C108_game_sub(D_09CFB898_game_sub) > 2) {
         finish4(o);
         return;
     }
     {
-        o->flags |= 0x10;
-        if (o->child != 0) {
-            o->child->flags |= 4;
+        o->unk48 |= 0x10;
+        if (((Child *)o->unk44) != 0) {
+            ((Child *)o->unk44)->flags |= 4;
         }
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-        if (o->b2B != 0) {
+        if (o->unk2B != 0) {
             mode = get_mode(ow);
             if (mode == 0) {
-                if (++o->h38 > 60 || o->b29 == 0) {
-                    o->h38 = 60;
-                    o->b29 = 0;
+                if (++o->unk38 > 60 || o->unk29 == 0) {
+                    o->unk38 = 60;
+                    o->unk29 = 0;
                     return;
                 }
-                t = o->h38;
+                t = o->unk38;
                 func_08852114(D_089CC438, D_09CEF188_game_sub, &v, (f32)(t > 15 ? 15 : t));
             } else {
-                o->b29 = mode;
-                o->h38 = 0;
+                o->unk29 = mode;
+                o->unk38 = 0;
             }
-            func_08865F24(ow, &pos, o->h3A);
-            m = func_08865F68(ow, o->h3A);
+            func_08865F24(ow, &pos, o->unk3A);
+            m = func_08865F68(ow, o->unk3A);
             ofs = D_09CEEF90_game_sub[ow->b1E8];
         } else {
-            if (++o->h38 > 60) {
+            if (++o->unk38 > 60) {
                 finish5(o);
                 return;
             }
-            func_08865F24(o->owner, &pos, o->h3A);
+            func_08865F24(((Owner *)o->unkC), &pos, o->unk3A);
             m = (Mtx *)D_089CBBE4->unkC80;
             ofs = D_09CEF108_game_sub;
         }
@@ -265,9 +238,9 @@ void func_09C89EE8_game_sub(Obj *o) {
         z = v.z;
         v.z = z + ofs->z;
         vec_xform(m, &v);
-        if (o->child != 0) {
-            vec_add(&v, &pos, &o->child->pos);
-            o->child->flags &= ~4;
+        if (((Child *)o->unk44) != 0) {
+            vec_add(&v, &pos, &((Child *)o->unk44)->pos);
+            ((Child *)o->unk44)->flags &= ~4;
         }
     }
 }

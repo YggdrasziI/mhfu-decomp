@@ -1,6 +1,7 @@
 /* unit_09C75A78: 0x09C75A78-0x09C766DC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C75A78_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 
@@ -63,18 +64,8 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    char pad2A[2];
-    char *mdl;
-    char *unk30;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-    f32 f3C;
-    char pad40[0x20];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Part parts[1];
 } Obj;
 
@@ -183,11 +174,11 @@ void func_09C75A78_game_sub(Obj *o, Obj2 *a1) {
     GE_PUT(0xE7000001);
     col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;
     col.c.b3 = (u32)(255.0f * p->a);
-    switch (o->kind) {
+    switch (o->base.unk24) {
     case 0:
     case 11:
     case 16:
-        scale.x = scale.y = o->f3C * p->v.y;
+        scale.x = scale.y = o->base.unk3C * p->v.y;
         scale.z = 1.0f;
         k = 2;
         switch (p->h34) {
@@ -226,21 +217,21 @@ void func_09C75A78_game_sub(Obj *o, Obj2 *a1) {
         order = 3;
         break;
     case 2:
-        scale.z = scale.y = scale.x = o->f3C;
+        scale.z = scale.y = scale.x = o->base.unk3C;
         mode = 0x15;
         k = 2;
-        col.c.b3 = (u32)(255.0f * (0.05f + 0.025f * (1.0f + sin_vfpu(6.2831855f * ((360.0f * ((f32)o->h38 / 16.0f) - 90.0f) / 360.0f)))));
+        col.c.b3 = (u32)(255.0f * (0.05f + 0.025f * (1.0f + sin_vfpu(6.2831855f * ((360.0f * ((f32)o->base.unk38 / 16.0f) - 90.0f) / 360.0f)))));
         break;
     case 3:
     case 6:
     case 12:
     case 14:
     case 15:
-        if (o->kind == 3 || o->kind == 6 || o->kind == 15) {
+        if (o->base.unk24 == 3 || o->base.unk24 == 6 || o->base.unk24 == 15) {
             vec_copy(&p->v, &scale);
-        } else if (o->kind == 12) {
+        } else if (o->base.unk24 == 12) {
             vec_scale(&p->v, p->s, &scale);
-        } else if (o->kind == 14) {
+        } else if (o->base.unk24 == 14) {
             scale.x = 2.0f * p->v.x;
             scale.y = 1.5f * p->v.y;
             scale.z = p->v.z;
@@ -252,7 +243,7 @@ void func_09C75A78_game_sub(Obj *o, Obj2 *a1) {
         GE_PUT((*(u32 *)&fu >> 8) | 0x4A000000);
         GE_PUT((*(u32 *)&fv >> 8) | 0x4B000000);
         k = 2;
-        if (o->kind != 15) {
+        if (o->base.unk24 != 15) {
             col.c.b0 = 0xFF;
             col.c.b2 = 0;
             col.c.b1 = 0x5F;
@@ -301,7 +292,7 @@ void func_09C75A78_game_sub(Obj *o, Obj2 *a1) {
         k = 2;
         break;
     case 8:
-        scale.x = scale.y = p->v.y * (o->f3C * p->s);
+        scale.x = scale.y = p->v.y * (o->base.unk3C * p->s);
         scale.z = 1.0f;
         if (!(p->h34 & 1)) {
             GE_TV(0.25f);
@@ -315,7 +306,7 @@ void func_09C75A78_game_sub(Obj *o, Obj2 *a1) {
     case 9:
     case 13:
         mode = 0x22;
-        scale.x = scale.y = (3.0f * o->f3C) * p->v.y;
+        scale.x = scale.y = (3.0f * o->base.unk3C) * p->v.y;
         scale.z = 1.0f;
         GE_TU(0.25f);
         k = 2;
@@ -327,19 +318,19 @@ void func_09C75A78_game_sub(Obj *o, Obj2 *a1) {
         scale.y = p->v.y;
         scale.z = p->v.z;
         mode = D_09CEB730_game_sub[p->h34];
-        b = o->b29;
+        b = o->base.unk29;
         cur = &D_09CEB738_game_sub[b * 4];
-        if (b != 0 && o->h3A < 16) {
+        if (b != 0 && o->base.unk3A < 16) {
             prev = &D_09CEB738_game_sub[(b - 1) * 4];
-            o->f3C = (f32)o->h3A / 16.0f;
+            o->base.unk3C = (f32)o->base.unk3A / 16.0f;
             d = cur[0] - prev[0];
-            col.c.b0 = prev[0] + d * o->f3C;
+            col.c.b0 = prev[0] + d * o->base.unk3C;
             d = cur[1] - prev[1];
-            col.c.b1 = prev[1] + d * o->f3C;
+            col.c.b1 = prev[1] + d * o->base.unk3C;
             d = cur[2] - prev[2];
-            col.c.b2 = prev[2] + d * o->f3C;
+            col.c.b2 = prev[2] + d * o->base.unk3C;
             d = cur[3] - prev[3];
-            col.c.b3 = p->a * (prev[3] + d * o->f3C);
+            col.c.b3 = p->a * (prev[3] + d * o->base.unk3C);
         } else {
             col.c.b0 = cur[0];
             col.c.b1 = cur[1];
@@ -350,7 +341,7 @@ void func_09C75A78_game_sub(Obj *o, Obj2 *a1) {
     }
     func_08861E9C(&scale, &rot, &a1->pos, order, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08861D7C(o->mdl, o->unk30, &m, mode, k, col);
+    func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, col);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);
     GE_PUT(0xE7000000);

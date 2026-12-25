@@ -5,6 +5,7 @@
  * draws the model at +0x2C with the first byte of the 2-byte entry
  * D_09CF8E50_game_sub[*(u8 *)(arg0 + 0x3C)].
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
@@ -26,18 +27,18 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-void func_09CC4EA8_game_sub(char *arg0) {
+void func_09CC4EA8_game_sub(Unk089BE1D0 *arg0) {
     Mtx m;
     f32 x, y, z;
 
-    z = *(f32 *)(arg0 + 0x48);
-    y = *(f32 *)(arg0 + 0x44);
-    x = *(f32 *)(arg0 + 0x40);
+    z = *(f32 *)((char *)arg0 + 0x48);
+    y = *(f32 *)((char *)arg0 + 0x44);
+    x = *(f32 *)((char *)arg0 + 0x40);
     mtx_identity(&m);
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, *(char **)(arg0 + 0x2C) + 0x10);
-    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30),
-                  D_09CF8E50_game_sub[*(u8 *)(arg0 + 0x3C)][0]);
+    func_08862354(&m, ((char *)arg0->unk2C) + 0x10);
+    func_0886171C(((char *)arg0->unk2C), 0, ((char *)arg0->unk30),
+                  D_09CF8E50_game_sub[*(u8 *)((char *)arg0 + 0x3C)][0]);
 }

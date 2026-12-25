@@ -15,17 +15,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 struct Ent {
     char *child;        /* 0x00 */
@@ -44,20 +34,10 @@ struct Ent {
     char pad46[0xA];
 };
 
-struct Obj {
-    char pad00[0x10];
-    f32 x, y, z;        /* 0x10 */
-    char pad1C[8];
-    u8 kind;            /* 0x24 */
-    char pad25[0x13];
-    s16 h38;            /* 0x38 */
-    char pad3A[2];
-    f32 f3C;            /* 0x3C */
-    char pad40[0xC];
-    PMF pm;             /* 0x4C */
-    char pad58[8];
+struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     Ent ent[1];         /* 0x60 */
-    char padB0[0x240 - 0xB0];
+    char padB0[0x190];
     f32 f240;           /* 0x240 */
     f32 f244;
     f32 f248;           /* 0x248 */
@@ -79,29 +59,29 @@ void func_09C67AB8_game_sub(Obj *obj) {
     f32 y;
     char *c;
 
-    obj->h38 = 0;
-    n = D_09CE95B0_game_sub[obj->kind];
+    obj->unk38 = 0;
+    n = D_09CE95B0_game_sub[obj->unk24];
     e = obj->ent;
-    switch (obj->kind) {
+    switch (obj->unk24) {
     case 0:
-        obj->y += 20.0f;
+        obj->unk10[1] += 20.0f;
         break;
     case 6:
-        y = obj->y;
-        obj->x = 0.0f;
-        obj->y = 0.0f;
-        obj->z = 0.0f;
+        y = obj->unk10[1];
+        obj->unk10[0] = 0.0f;
+        obj->unk10[1] = 0.0f;
+        obj->unk10[2] = 0.0f;
         break;
     }
     for (i = 0; i < n; i++, e++) {
         e->h3C = i;
         e->h42 = 0;
-        e->f34 = obj->f3C;
+        e->f34 = obj->unk3C;
         e->h44 = 0;
         e->f20 = 0.0f;
         e->f24 = 0.0f;
         e->f28 = 0.0f;
-        switch (obj->kind) {
+        switch (obj->unk24) {
         case 0:
             e->h3E = func_088900C4(D_08A631A0, 1);
             e->h40 = 0;
@@ -147,9 +127,9 @@ void func_09C67AB8_game_sub(Obj *obj) {
     }
     func_09C68310_game_sub(obj);
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            obj->pm = pm;
+            obj->unk4C = pm;
         }
     }
 }

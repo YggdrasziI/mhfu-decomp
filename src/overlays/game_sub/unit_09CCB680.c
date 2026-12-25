@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCB680_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 
 /* func_09CCB680_game_sub (game_sub.ovl, ULES01213), 0x09CCB680-0x09CCB918.
@@ -37,11 +38,12 @@ typedef struct {
     Vec pos;
 } Q;
 
-typedef struct {
-    char pad0[0x34];
+typedef struct Obj {
+    Unk089BE1D0 base;
     Q *q;
     u16 cnt;
     u8 flag;
+    char pad3B[0x1];
     f32 v;
     f32 dist;
     char pad44[0xC];

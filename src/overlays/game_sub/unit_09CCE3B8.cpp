@@ -10,6 +10,7 @@
  * at +0x60 by the vector at +0x50 turned by the angles (+0x3C, +0x3E, +0x40).
  * Field names are hypotheses.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
 
@@ -19,13 +20,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 typedef struct Vec {
     f32 x, y, z, w;
@@ -40,22 +35,19 @@ typedef struct Hdr {
     u16 n;              /* 0x02 */
 } Hdr;
 
-typedef struct Obj {
-    char pad0[0x1C];
-    PMF pmf;            /* 0x1C */
-    char pad28[0x34 - 0x28];
+typedef struct Obj : Unk089BE1D0 {
     Hdr *hdr;           /* 0x34 */
-    char pad38;
+    char pad38[0x1];
     u8 b39;             /* 0x39 */
     u8 b3A;             /* 0x3A */
-    char pad3B;
+    char pad3B[0x1];
     u16 az;             /* 0x3C */
     u16 ay;             /* 0x3E */
     u16 ax;             /* 0x40 */
     u16 h42;            /* 0x42 */
     u16 h44;            /* 0x44 */
     u16 h46;            /* 0x46 */
-    char pad48[8];
+    char pad48[0x8];
     Vec v50;            /* 0x50 */
     Vec pos;            /* 0x60 */
 } Obj;
@@ -143,9 +135,9 @@ static inline void vec_add(Vec *dst, Vec *a) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v3;
+    PMF pm = &Unk089BE1D0::vfunc_14;
     if (pm) {
-        o->pmf = pm;
+        o->unk1C = pm;
     }
 }
 

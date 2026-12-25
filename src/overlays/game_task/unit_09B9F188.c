@@ -140,11 +140,11 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline u8 is_here(char *o) {
-    return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
+static inline u8 is_here(Unk09C18FD0_502C *o) {
+    return o->unk18 == cur_id(D_089CC438);
 }
 
-void func_09B9F188_game_task(char *o, char *pos) {
+void func_09B9F188_game_task(Unk09C18FD0_502C *o, char *pos) {
     Mtx m;
     char *a;
     char *b;
@@ -159,14 +159,14 @@ void func_09B9F188_game_task(char *o, char *pos) {
     if (is_here(o)) {
         GE_PUT(0xDBFF0006);
         GE_PUT(0xE7000001);
-        sz = *(f32 *)(o + 0x108);
-        sy = *(f32 *)(o + 0x104);
-        sx = *(f32 *)(o + 0x100);
+        sz = *(f32 *)((char *)o + 0x108);
+        sy = *(f32 *)((char *)o + 0x104);
+        sx = *(f32 *)((char *)o + 0x100);
         mtx_identity(&m);
         m.m[0] = sx;
         m.m[5] = sy;
         m.m[10] = sz;
-        ang = ANG((u32)*(u16 *)(o + 0x120));
+        ang = ANG((u32)*(u16 *)((char *)o + 0x120));
         rot_x(&m, 0.0f);
         rot_y(&m, 0.0f);
         rot_z(&m, ang);

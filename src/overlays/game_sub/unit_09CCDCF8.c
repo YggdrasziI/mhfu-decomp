@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09CCDCF8_game_sub.
  * VFPU helpers as in unit_09C91628.c / unit_09CBA570.c.
  */
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -104,11 +106,9 @@ static inline void mtx_set_trans(Mtx *dst, float x, float y, float z) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;          /* 0x2C */
-    char *unk30;        /* 0x30 */
+    Unk089BE1D0 base;
     u8 *hdr;            /* 0x34 */
-    char pad38[4];
+    char pad38[0x4];
     u16 az;             /* 0x3C */
     u16 ay;             /* 0x3E */
     u16 ax;             /* 0x40 */
@@ -127,8 +127,8 @@ void func_09CCDCF8_game_sub(Obj *o) {
     mtx_euler(&m, ANG(o->az), ANG(o->ay), ANG(o->ax));
     mtx_mul(&m, &scl, &m);
     mtx_set_trans(&m, o->x, o->y, o->z);
-    func_08862354(&m, o->mdl + 0x10);
-    func_0886171C(o->mdl, 0, o->unk30, *o->hdr);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->hdr);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;
 }

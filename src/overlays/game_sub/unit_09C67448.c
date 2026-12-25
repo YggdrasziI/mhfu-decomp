@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C67448_game_sub.
  * Owns the jump table jtbl_09CF9C38_game_sub (11 words) in its .rodata.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 
 /* func_09C67448_game_sub (game_sub.ovl, ULES01213)
@@ -66,13 +67,8 @@ typedef struct Ent {
 } Ent;
 
 typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;
-    char pad25[6];
-    u8 b2B;
-    char *mdl;
-    char *unk30;
-    char pad34[0x2C];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Ent ent[6];
     Vec v240;
     Vec v250;
@@ -151,14 +147,14 @@ void func_09C67448_game_sub(Obj *arg0, Obj2 *arg1) {
     e = &arg0->ent[arg1->idx];
     k = 1;
     vec_mul(&e->v, &arg0->v240, &scale);
-    if (arg0->kind == 8) {
+    if (arg0->base.unk24 == 8) {
         scale.x = e->v.x;
         scale.z = e->v.z;
     }
     vec_zero(&rot);
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    switch (arg0->b2B) {
+    switch (arg0->base.unk2B) {
     case 0:
         b = g = r = 0xFF;
         break;
@@ -178,9 +174,9 @@ void func_09C67448_game_sub(Obj *arg0, Obj2 *arg1) {
         b = 0xBB;
         break;
     }
-    switch (arg0->kind) {
+    switch (arg0->base.unk24) {
     case 0:
-        if (arg0->b2B == 1) {
+        if (arg0->base.unk2B == 1) {
             k = 2;
         }
         mode = 0x5E;
@@ -195,7 +191,7 @@ void func_09C67448_game_sub(Obj *arg0, Obj2 *arg1) {
     case 8:
     case 9:
     case 10:
-        if (arg0->b2B == 1) {
+        if (arg0->base.unk2B == 1) {
             k = 2;
         }
         mode = 0x1A;
@@ -238,7 +234,7 @@ void func_09C67448_game_sub(Obj *arg0, Obj2 *arg1) {
     } else {
         col.w = e->col.w;
     }
-    func_08861D7C(arg0->mdl, arg0->unk30, &m, mode, k, col);
+    func_08861D7C(((char *)((char *)arg0->base.unk2C)), ((char *)((char *)arg0->base.unk30)), &m, mode, k, col);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;

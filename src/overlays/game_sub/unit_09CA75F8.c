@@ -12,6 +12,8 @@
  * local (two separate 360.0f loads, the first before the u32 conversion);
  * the matrices are declared m, v, rot (stack order).
  */
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -30,15 +32,11 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
-    char pad0[0x10];
-    f32 x, y, z;
-    char pad1C[0x10];
-    char *mdl;
-    char *unk30;
-    char pad34[0x2C];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     u16 kind;
     u16 mode;
-    char pad64[8];
+    char pad64[0x8];
     f32 scale;
     char pad70[0x10];
     f32 tx, ty, tz;
@@ -236,9 +234,9 @@ void func_09CA75F8_game_sub(Obj *obj) {
     f32 sc;
     f32 deg;
 
-    v.x = obj->x - obj->tx;
+    v.x = obj->base.unk10[0] - obj->tx;
     v.y = 0.0f;
-    v.z = obj->z - obj->tz;
+    v.z = obj->base.unk10[2] - obj->tz;
     v.w = 0.0f;
     vec_normalize(&v);
     ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
@@ -251,21 +249,21 @@ void func_09CA75F8_game_sub(Obj *obj) {
     deg = 360.0f * (f32)(u32)ang / 65536.0f;
     rot_y(&rot, 6.2831855f * (deg / 360.0f));
     mtx_mul3(&m, &rot, &m);
-    z = obj->z;
-    y = obj->y;
-    x = obj->x;
+    z = obj->base.unk10[2];
+    y = obj->base.unk10[1];
+    x = obj->base.unk10[0];
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, obj->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)obj->base.unk2C)) + 0x10);
     switch (obj->kind) {
     case 0xD:
-        func_088629DC(obj->mdl, obj->mode, 0xFF, 0xFF, 0xFF);
+        func_088629DC(((char *)((char *)obj->base.unk2C)), obj->mode, 0xFF, 0xFF, 0xFF);
         break;
     case 0x2E:
-        func_088629DC(obj->mdl, obj->mode, 0x40, 0x40, 0x40);
-        func_08862BB8(obj->mdl, obj->mode, 0xFF);
+        func_088629DC(((char *)((char *)obj->base.unk2C)), obj->mode, 0x40, 0x40, 0x40);
+        func_08862BB8(((char *)((char *)obj->base.unk2C)), obj->mode, 0xFF);
         break;
     }
-    func_0886171C(obj->mdl, 0, obj->unk30, (u8)obj->mode);
+    func_0886171C(((char *)((char *)obj->base.unk2C)), 0, ((char *)((char *)obj->base.unk30)), (u8)obj->mode);
 }

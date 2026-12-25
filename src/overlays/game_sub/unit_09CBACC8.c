@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBACC8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_draw.h"
 #include "unk_camera.h"
 
@@ -34,13 +35,10 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char pad0[0x28];
-    s32 flags;          /* 0x28 */
-    char *mdl;          /* 0x2C */
-    char *unk30;        /* 0x30 */
+    Unk089BE1D0 base;
     Part *part;         /* 0x34 */
     u16 h38;            /* 0x38 */
-    char pad3A[2];
+    char pad3A[0x2];
     f32 alpha;          /* 0x3C */
     f32 pos[3];         /* 0x40 */
 } Obj;
@@ -108,7 +106,7 @@ void func_09CBACC8_game_sub(Obj *o) {
     D_089CC000 = dl + 1;
     dl[1] = 0xDE000001;
     D_089CC000++;
-    if (!(o->flags & 2)) {
+    if (!(o->base.unk28 & 2)) {
         func_0884C7C0(D_089CBFFC, 1);
     }
     mtx_identity(&m);
@@ -117,16 +115,16 @@ void func_09CBACC8_game_sub(Obj *o) {
     m.m[10] = 1.25f;
     mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
     v3_set(&m.m[12], o->pos[0], o->pos[1], o->pos[2]);
-    func_08862354(&m, o->mdl + 0x10);
-    func_08862800(o->mdl, o->part->h14, 0xFF, 0xFF, 0xFF);
-    func_088629DC(o->mdl, o->part->h14, 0xFF, 0xFF, 0xFF);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_08862800(((char *)((char *)o->base.unk2C)), o->part->h14, 0xFF, 0xFF, 0xFF);
+    func_088629DC(((char *)((char *)o->base.unk2C)), o->part->h14, 0xFF, 0xFF, 0xFF);
     a = (u32)(255.0f * o->alpha);
-    if (o->flags & 1) {
+    if (o->base.unk28 & 1) {
         *D_089CC000 = 0xE0000000 | (a << 16) | (a << 8) | a;
         D_089CC000++;
-        func_088629DC(o->mdl, o->part->h14, a, a, a);
+        func_088629DC(((char *)((char *)o->base.unk2C)), o->part->h14, a, a, a);
     } else {
-        func_08862BB8(o->mdl, o->part->h14, a);
+        func_08862BB8(((char *)((char *)o->base.unk2C)), o->part->h14, a);
     }
     f = 0.0f;
     n = o->part->h16;
@@ -135,7 +133,7 @@ void func_09CBACC8_game_sub(Obj *o) {
         *D_089CC000 = (*(u32 *)&f >> 8) | 0x4A000000;
         D_089CC000++;
     }
-    func_0886171C(o->mdl, 0, o->unk30, o->part->h14);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), o->part->h14);
     *D_089CC000 = 0x4A000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

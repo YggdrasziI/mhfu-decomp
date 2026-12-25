@@ -32,16 +32,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Ent {
     u8 b0;
@@ -55,28 +46,12 @@ typedef struct Ent {
     f32 f10;
 } Ent;
 
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    char pad10[0x10];
-    u32 w20;
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    char pad2A[0xE];
-    s16 h38;
-    s16 h3A;
-    char pad3C[5];
-    u8 count;
-    char pad42[2];
-    s32 w44;
-    char pad48[4];
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     u8 b60;
-    char pad61[3];
+    char pad61[0x3];
     f32 f64;
-    char pad68[4];
+    char pad68[0x4];
     Ent ent[10];
     char *w134;
 } Obj;
@@ -102,9 +77,9 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -113,38 +88,38 @@ void func_09CB0A00_game_sub(Obj *o) {
     Ent *e;
     s16 i;
 
-    o->h38 = 0;
-    o->b29 = 0;
-    o->w44 = 0;
-    o->h3A = *(s32 *)(o->owner + 0x1F4);
+    o->unk38 = 0;
+    o->unk29 = 0;
+    *(s32 *)&o->unk44 = 0;
+    o->unk3A = *(s32 *)(((char *)o->unkC) + 0x1F4);
     o->b60 = 0;
     e = o->ent;
-    func_08865F24((UnkObj_A *)o->owner, &v, 1);
-    o->w134 = func_08865F68((UnkObj_A *)o->owner, 1);
-    switch (o->kind) {
+    func_08865F24((UnkObj_A *)((char *)o->unkC), &v, 1);
+    o->w134 = func_08865F68((UnkObj_A *)((char *)o->unkC), 1);
+    switch (o->unk24) {
     case 0:
         o->f64 = 1.0f;
-        o->count = 10;
+        o->unk41 = 10;
         break;
     case 1:
-        if (((u8 *)o->owner)[0x1E9] == 0) {
+        if (((u8 *)((char *)o->unkC))[0x1E9] == 0) {
             o->f64 = 0.25f;
         } else {
             o->f64 = 1.0f;
         }
-        o->count = 10;
+        o->unk41 = 10;
         break;
     case 2:
         o->f64 = 1.0f;
-        o->count = 6;
+        o->unk41 = 6;
         break;
     }
     for (i = 0; i < 10; i++, e++) {
         e->obj = 0;
-        if (i >= o->count) {
+        if (i >= o->unk41) {
             break;
         }
-        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->w20 & 0xFF000000) >> 24, 0);
+        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0);
         if (e->obj != 0) {
             switch (i) {
             case 0:

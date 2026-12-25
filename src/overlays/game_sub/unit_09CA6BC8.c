@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA6BC8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -64,20 +65,6 @@ typedef struct Mdl {
     char pad4[4];
     u8 *cols;
 } Mdl;
-
-typedef struct Obj {
-    char pad0[0x29];
-    u8 b29;
-    u8 b2A;
-    char pad2B;
-    Mdl *mdl;
-    char *unk30;
-    char pad34[4];
-    u16 h38;
-    char pad3A[2];
-    f32 f3C;
-    u8 b40;
-} Obj;
 
 typedef struct Obj2 {
     char pad0[0x10];
@@ -189,7 +176,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09CA6BC8_game_sub(Obj *o, Obj2 *t) {
+void func_09CA6BC8_game_sub(Unk09D19760_19030_0 *o, Obj2 *t) {
     U4 c;
     Col col;
     F1 sc;
@@ -205,41 +192,41 @@ void func_09CA6BC8_game_sub(Obj *o, Obj2 *t) {
     u8 *e;
 
     k = 0x96;
-    sc.f = o->f3C;
+    sc.f = o->unk3C;
     vec_set(&scale, sc.f, sc.f, sc.f, 0.0f);
-    vec_set(&rot, 0.0f, ANG((u32)o->h38), 0.0f, 0.0f);
+    vec_set(&rot, 0.0f, ANG((u32)*(u16 *)&o->unk38), 0.0f, 0.0f);
     rot.z = 0.0f;
     func_08861E9C(&scale, &rot, (V3 *)&t->pos, 2, &m);
-    func_08862354(&m, (char *)o->mdl + 0x10);
-    n = (u8)func_08862748(o->mdl->data, (s16)k);
-    p = func_08862768(o->mdl->data, (s16)k, 0);
+    func_08862354(&m, (char *)((Mdl *)o->unk2C) + 0x10);
+    n = (u8)func_08862748(((Mdl *)o->unk2C)->data, (s16)k);
+    p = func_08862768(((Mdl *)o->unk2C)->data, (s16)k, 0);
     for (i = 1; i < (u8)n; i++) {
-        e = o->mdl->cols + p[i] * 16;
-        if (i == ((u32)o->b40 >> 1) + 1) {
+        e = ((Mdl *)o->unk2C)->cols + p[i] * 16;
+        if (i == ((u32)o->unk40 >> 1) + 1) {
             e[3] = 0xFF;
         } else {
             e[3] = 0;
         }
     }
     h = k;
-    func_08862E00(o->mdl, h, D_09CE2151_game_sub[D_09A4F060->unk288 * 32]);
+    func_08862E00(((Mdl *)o->unk2C), h, D_09CE2151_game_sub[D_09A4F060->unk288 * 32]);
     c = *(U4 *)(D_09CE2154_game_sub + D_09A4F060->unk288 * 32);
-    func_088629DC((char *)o->mdl, h, c.c.b0, c.c.b1, c.c.b2);
-    func_08862800((char *)o->mdl, h, c.c.b0, c.c.b1, c.c.b2);
-    func_0886171C((char *)o->mdl, 0, o->unk30, k & 0xFF);
-    if (o->b29 != 0 && o->b2A == 0) {
+    func_088629DC((char *)((Mdl *)o->unk2C), h, c.c.b0, c.c.b1, c.c.b2);
+    func_08862800((char *)((Mdl *)o->unk2C), h, c.c.b0, c.c.b1, c.c.b2);
+    func_0886171C((char *)((Mdl *)o->unk2C), 0, ((char *)o->unk30), k & 0xFF);
+    if (o->unk29 != 0 && o->unk2A == 0) {
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         k = 2;
-        func_08852200(D_089CC438, (f32)(u32)o->b29, D_09CF5F58_game_sub, &scale);
-        func_088522CC(D_089CC438, D_09CF5F78_game_sub, o->b29, &col);
+        func_08852200(D_089CC438, (f32)(u32)o->unk29, D_09CF5F58_game_sub, &scale);
+        func_088522CC(D_089CC438, D_09CF5F78_game_sub, o->unk29, &col);
         cam_sub(&d, (Mtx *)D_089CBBE4->unkC80, &t->pos);
         vec_normalize(&d);
         vec_scale4(&d, &d, 400.0f);
         vec_add(&d, &d, &t->pos);
         func_08861E9C(&scale, &rot, (V3 *)&d, 0, &m);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-        func_08861D7C((char *)o->mdl, o->unk30, &m, 0x5B, k, col);
+        func_08861D7C((char *)((Mdl *)o->unk2C), ((char *)o->unk30), &m, 0x5B, k, col);
         *D_089CC000 = 0xDF000032;
         D_089CC000 += 1;
         *D_089CC000 = 0xE7000000;

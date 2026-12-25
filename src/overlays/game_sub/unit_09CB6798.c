@@ -11,6 +11,8 @@
  * position at +0x10) and draws the part. Field names are hypotheses.
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -40,17 +42,13 @@ typedef struct Mdl {
 } Mdl;
 
 typedef struct Obj {
-    char pad0[0x10];
-    V3 pos;
-    char pad1C[0x10];
-    Mdl *mdl;
-    char *unk30;
-    char pad34[0x2E];
+    Unk09D19760_19030_0 base;
+    char pad58[0xA];
     s16 h62;
     s8 b64;
-    char pad65[9];
+    char pad65[0x9];
     u16 h6E;
-    char pad70[8];
+    char pad70[0x8];
     f32 scale;
     char pad7C[0xC];
     u8 b88;
@@ -89,10 +87,10 @@ void func_09CB6798_game_sub(Obj *o) {
     s32 i;
     f32 s;
 
-    n = (u8)func_08862748(o->mdl->data, o->h62);
-    p = func_08862768(o->mdl->data, o->h62, 0);
+    n = (u8)func_08862748(((Mdl *)((char *)o->base.unk2C))->data, o->h62);
+    p = func_08862768(((Mdl *)((char *)o->base.unk2C))->data, o->h62, 0);
     for (i = 0; i < n; i++, p++) {
-        u8 *e = o->mdl->cols + *p * 16;
+        u8 *e = ((Mdl *)((char *)o->base.unk2C))->cols + *p * 16;
         if (i == 0 || i == o->b64) {
             e[3] = 0xFF;
         } else {
@@ -102,9 +100,9 @@ void func_09CB6798_game_sub(Obj *o) {
     s = o->scale;
     vec_set(&scale, s, s, s, 0.0f);
     vec_set(&rot, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h6E / 65536.0f / 360.0f), 0.0f, 0.0f);
-    func_08861E9C(&scale, &rot, &o->pos, 2, &m);
-    func_08862354(&m, (char *)o->mdl + 0x10);
-    func_08862800((char *)o->mdl, o->h62, o->b88, o->b89, o->b8A);
-    func_088629DC((char *)o->mdl, o->h62, o->b88, o->b89, o->b8A);
-    func_0886171C((char *)o->mdl, 0, o->unk30, (u8)o->h62);
+    func_08861E9C(&scale, &rot, (V3 *)(f32 *)o->base.unk10, 2, &m);
+    func_08862354(&m, (char *)((Mdl *)((char *)o->base.unk2C)) + 0x10);
+    func_08862800((char *)((Mdl *)((char *)o->base.unk2C)), o->h62, o->b88, o->b89, o->b8A);
+    func_088629DC((char *)((Mdl *)((char *)o->base.unk2C)), o->h62, o->b88, o->b89, o->b8A);
+    func_0886171C((char *)((Mdl *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)o->h62);
 }

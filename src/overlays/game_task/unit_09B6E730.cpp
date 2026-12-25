@@ -76,7 +76,7 @@ extern f32 D_09BFEF50_game_task;
 extern F2 D_09BFEF58_game_task;
 extern f32 D_09BFEF60_game_task;
 extern s32 __ptmf_test(f32 *);
-extern u8 func_09B72570_game_task(char *);
+extern u8 func_09B72570_game_task(Unk09C18FD0_502C *);
 extern void func_09B70CA8_game_task(char *);
 extern void func_09B72178_game_task(Unk09C18FD0_502C *, Rec *, f32);
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
@@ -184,14 +184,14 @@ SET_STATE(set_F38, D_09BFEF38_game_task, D_09BFEF40_game_task)
 SET_STATE(set_F48, D_09BFEF48_game_task, D_09BFEF50_game_task)
 SET_STATE(set_F58, D_09BFEF58_game_task, D_09BFEF60_game_task)
 
-static inline void move_node(char *o, char *e, Row *row) {
-    if (*(char **)(o + 0x84) != 0) {
+static inline void move_node(Unk09C18FD0_502C *o, char *e, Row *row) {
+    if (((char *)o->unk84) != 0) {
         if (row->b1 == 0x62) {
-            vec_copy((Vec *)(e + 0x10), (Vec *)(*(char **)(o + 0x84) + 0x20));
+            vec_copy((Vec *)(e + 0x10), (Vec *)(((char *)o->unk84) + 0x20));
         } else {
-            vec_copy((Vec *)(o + 0x40), (Vec *)(*(char **)(o + 0x84) + 0x20));
+            vec_copy((Vec *)(o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
         }
-        *(s32 *)(*(char **)(o + 0x84) + 4) &= ~4;
+        *(s32 *)(((char *)o->unk84) + 4) &= ~4;
     }
 }
 
@@ -199,12 +199,12 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline void hit_step(char *o, char *e) {
+static inline void hit_step(Unk09C18FD0_502C *o, char *e) {
     switch (*(u8 *)(e + 0x26)) {
     case 0:
         *(u8 *)(e + 0x26) += 1;
-        if (*(u8 *)(o + 0xE0) == 0 && *(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
-            func_09C859A8((Vec *)(o + 0x40), (s32 *)(o + 0x90), (Vec *)(o + 0x50), 4, 0);
+        if (*(u8 *)((char *)o + 0xE0) == 0 && o->unk18 == cur_id(D_089CC438)) {
+            func_09C859A8((Vec *)(o->unk40), (s32 *)(o->unk90), (Vec *)(o->unk50), 4, 0);
         }
         break;
     case 1:
@@ -220,7 +220,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09B6E730_game_task(char *o) {
+void func_09B6E730_game_task(Unk09C18FD0_502C *o) {
     Mtx inv;
     Vec t;
     Vec d;
@@ -229,98 +229,98 @@ void func_09B6E730_game_task(char *o) {
     Row *row;
     Mtx *m;
 
-    if (*(u8 *)(o + 0x8B) == 0xFE) {
+    if (o->unk8B == 0xFE) {
         if (func_09B72570_game_task(o) != 0) {
-            set_E98(o);
+            set_E98((char *)o);
             return;
         }
     }
-    e = o + 0xF0;
-    row = &D_09BFE6E0_game_task[*(u8 *)(o + 0xD)];
+    e = (char *)o + 0xF0;
+    row = &D_09BFE6E0_game_task[o->unkD];
     *(u8 *)(e + 2) = 0;
     hit_step(o, e);
     switch (row->b22) {
     default:
-        set_EA8(o);
+        set_EA8((char *)o);
         goto draw;
     case 1:
     case 3:
     case 4:
     case 5:
-        *(s16 *)(o + 0xC2) = 0;
-        *(u8 *)(o + 0x8A) += 1;
-        *(u8 *)(o + 0x14) = 0;
+        o->unkC2 = 0;
+        o->unk8A += 1;
+        o->unk14 = 0;
         *(u8 *)e += 1;
-        if (*(char **)(o + 0x68) == 0) {
-            set_EB8(o);
+        if (*(char **)&o->unk68 == 0) {
+            set_EB8((char *)o);
             return;
         }
-        if (*(u8 *)(o + 0x6C) == 0) {
-            if (func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x6D)) == 0) {
-                set_EC8(o);
+        if (o->unk6C == 0) {
+            if (func_088DCEBC(D_09A4F0C4, o->unk6D) == 0) {
+                set_EC8((char *)o);
                 return;
             }
-        } else if (*(u8 *)(o + 0x6C) == 1) {
-            if (get_entry(D_09C121B0_game_task, *(u8 *)(o + 0x6D)) == 0) {
-                set_ED8(o);
+        } else if (o->unk6C == 1) {
+            if (get_entry(D_09C121B0_game_task, o->unk6D) == 0) {
+                set_ED8((char *)o);
                 return;
             }
         }
-        if (*(s16 **)(o + 0x70) == 0) {
-            set_EE8(o);
+        if (*(s16 **)&o->unk70 == 0) {
+            set_EE8((char *)o);
             return;
         }
-        *(s16 *)(o + 0xC4) = **(s16 **)(o + 0x70);
-        m = func_08865F68((UnkObj_A *)*(char **)(o + 0x68), *(s16 *)(o + 0xC4));
+        o->unkC4 = **(s16 **)&o->unk70;
+        m = func_08865F68((UnkObj_A *)*(char **)&o->unk68, o->unkC4);
         t.x = m->r[3].x;
         t.y = m->r[3].y;
         t.z = m->r[3].z;
-        vec_add((Vec *)(o + 0x50), (Vec *)(o + 0x40), &mid);
+        vec_add((Vec *)(o->unk50), (Vec *)(o->unk40), &mid);
         vec_scale(&mid, 0.5f);
         d.x = mid.x - t.x;
         d.y = mid.y - t.y;
         d.z = mid.z - t.z;
         mtx_inverse(&inv, m);
-        vec_xform(&d, &inv, (Vec *)(o + 0xA0));
-        set_EF8(o);
+        vec_xform(&d, &inv, (Vec *)(o->unkA0));
+        set_EF8((char *)o);
         goto draw;
     case 8:
-        if (++*(u8 *)(o + 0x8A) < row->b23) {
+        if (++o->unk8A < row->b23) {
             *(u8 *)(e + 3) = 2;
         } else {
-            *(u8 *)(o + 0x14) = 0;
+            o->unk14 = 0;
         }
-        set_F08(o);
+        set_F08((char *)o);
         break;
     case 7:
-        func_09B72178_game_task((Unk09C18FD0_502C *)o, &D_09BFED48_game_task[row->b23], *(f32 *)(e + 0x2C));
-        *(u8 *)(o + 0x14) = 0;
-        set_F18(o);
+        func_09B72178_game_task((Unk09C18FD0_502C *)(char *)o, &D_09BFED48_game_task[row->b23], *(f32 *)(e + 0x2C));
+        o->unk14 = 0;
+        set_F18((char *)o);
         goto draw;
     case 6:
-        if (++*(u8 *)(o + 0x8A) < row->b23) {
+        if (++o->unk8A < row->b23) {
             *(u8 *)(e + 3) = 4;
         } else {
-            *(u8 *)(o + 0x14) = 0;
+            o->unk14 = 0;
         }
-        set_F28(o);
+        set_F28((char *)o);
         break;
     case 9:
-        set_F38(o);
+        set_F38((char *)o);
         break;
     case 10:
-        func_09C6BA08(o, 1, 1);
-        *(u8 *)(o + 0x14) = 0;
-        set_F48(o);
+        func_09C6BA08((char *)o, 1, 1);
+        o->unk14 = 0;
+        set_F48((char *)o);
         goto draw;
     }
-    *(s16 *)(o + 0xC2) += 1;
-    if (*(s16 *)(o + 0xC2) > 120) {
-        *(u8 *)(o + 0x1D) = 0;
-        set_F58(o);
+    *(s16 *)&o->unkC2 += 1;
+    if (*(s16 *)&o->unkC2 > 120) {
+        o->unk1D = 0;
+        set_F58((char *)o);
         return;
     }
-    func_09B70CA8_game_task(o);
+    func_09B70CA8_game_task((char *)o);
 draw:
     move_node(o, e, row);
 }

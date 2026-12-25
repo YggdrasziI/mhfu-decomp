@@ -23,17 +23,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Owner {
     char pad0[0x80];
@@ -43,14 +33,8 @@ typedef struct Owner {
     u16 act;
 } Owner;
 
-typedef struct Obj {
-    char pad0[0xC];
-    Owner *owner;
-    char pad10[0x10];
-    u32 f20;
-    char pad24[0x28];
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     f32 scale;
     char pad64[0xC];
     Vec ang;
@@ -114,9 +98,9 @@ static inline char *res_b(Unk09D19760 *g) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -125,7 +109,7 @@ void func_09D21288_em75(Obj *o) {
     Vec ang;
     Vec rot;
     Vec scl;
-    Owner *owner = o->owner;
+    Owner *owner = ((Owner *)o->unkC);
 
     vec_set(&ang, 0.0f, o->ang.y, 0.0f, 0.0f);
     vec_set(&scl, o->scale, o->scale, o->scale, 0.0f);
@@ -158,14 +142,14 @@ void func_09D21288_em75(Obj *o) {
         func_08865F24((UnkObj_A *)owner, &pos, 0x21);
         func_09CACF28(0x110D, res_a(D_09D19760), res_b(D_09D19760), 0x55, 0x12, &pos, &ang, &scl,
                       D_09D53830_em75, D_09D53858_em75, D_09D53880_em75);
-        func_09ACB3E0((UnkObj_A *)owner, 0x1C, D_089AA1C8[owner->kind], 0x60, (u8)((o->f20 & 0xFF000000) >> 24), &pos, 3);
+        func_09ACB3E0((UnkObj_A *)owner, 0x1C, D_089AA1C8[owner->kind], 0x60, (u8)((o->unk20 & 0xFF000000) >> 24), &pos, 3);
     }
     if ((u8)func_08864348(owner->anim, 0, 74.0f) == 1) {
         func_08865F24((UnkObj_A *)owner, &pos, 0x21);
         func_09CACF28(0x110D, res_a(D_09D19760), res_b(D_09D19760), 0x55, 0x12, &pos, &ang, &scl,
                       D_09D538A0_em75, D_09D538C8_em75, D_09D538F0_em75);
     }
-    if (o->owner->act != 0x410 && o->owner->act != 0x412) {
+    if (((Owner *)o->unkC)->act != 0x410 && ((Owner *)o->unkC)->act != 0x412) {
         set_pm(o);
     }
 }

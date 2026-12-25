@@ -13,12 +13,12 @@ typedef struct { char pad[0x34]; s32 h; char pad2[0x8]; } Slot;
 extern s16 D_09CF2160_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
-extern void func_09C56F68_game_sub(char *);
-void func_09C8FB58_game_sub(char *obj)
+extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
+void func_09C8FB58_game_sub(Unk09D19760_19030_0 *obj)
 {
-    Slot *p = (Slot *)(obj + 0x60);
+    Slot *p = (Slot *)((char *)obj + 0x60);
     s32 i = 0;
-    s32 n = D_09CF2160_game_sub[*(u8 *)(obj + 0x24)];
+    s32 n = D_09CF2160_game_sub[obj->unk24];
     if (n > 0) {
         do {
             if (p->h != 0) {

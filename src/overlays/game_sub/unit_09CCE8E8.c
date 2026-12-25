@@ -10,6 +10,8 @@
  * (func_0886171C) and writes a closing GE word. Field names are hypotheses
  * read from the code.
  */
+#include "unk_nodes.h"
+
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
@@ -20,13 +22,11 @@ typedef struct Mtx {
 } Mtx;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     u8 *unk34;
     char pad38[0x18];
     f32 x, y, z;        /* 0x50 */
-    char pad5C[4];
+    char pad5C[0x4];
     Mtx m;              /* 0x60 */
 } Obj;
 
@@ -46,8 +46,8 @@ void func_09CCE8E8_game_sub(Obj *o) {
     o->m.m[12] = x;
     o->m.m[13] = y;
     o->m.m[14] = z;
-    func_08862354(&o->m, o->mdl + 0x10);
-    func_0886171C(o->mdl, 0, o->unk30, *o->unk34);
+    func_08862354(&o->m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->unk34);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;
 }

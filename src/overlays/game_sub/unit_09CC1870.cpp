@@ -1,6 +1,7 @@
 /* unit_09CC1870: 0x09CC1870-0x09CC1998, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09CC1870_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_stage.h"
 
 /* func_09CC1870_game_sub: points +0x94 at the D_09CF8B80_game_sub record
@@ -19,14 +20,7 @@ typedef unsigned short u16;
 typedef short s16;
 typedef float f32;
 
-struct C {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 typedef struct Rec {
     s16 count;      /* 0x00 */
@@ -40,12 +34,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj {
-    char pad00[0x1C];
-    PMF pm;         /* 0x1C */
-    char pad28[0x34 - 0x28];
+typedef struct Obj : Unk089BE1D0 {
     char *src;      /* 0x34 */
-    char pad38[0x50 - 0x38];
+    char pad38[0x18];
     Vec v;          /* 0x50 */
     s16 h60;        /* 0x60 */
     s16 h62;        /* 0x62 */
@@ -87,9 +78,9 @@ void func_09CC1870_game_sub(Obj *o) {
     vec_zero(&o->v);
     o->h60 = 0;
     o->h62 = 0;
-    pm = &C::vfunc_18;
+    pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        o->pm = pm;
+        o->unk1C = pm;
     }
 }
 

@@ -14,7 +14,7 @@ typedef int s32;
 extern s16 D_09CED888_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
-extern void func_09C56F68_game_sub(char *);
+extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
 void func_09C85600_game_sub(char *p)
 {
@@ -31,5 +31,5 @@ void func_09C85600_game_sub(char *p)
             q += 0x10;
         } while (i < n);
     }
-    func_09C56F68_game_sub(p);
+    func_09C56F68_game_sub((Unk09D19760_19030_0 *)p);
 }

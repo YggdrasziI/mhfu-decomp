@@ -14,6 +14,8 @@
  * the loads come before vmidt.q).
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -28,16 +30,14 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;          /* 0x2C */
-    char *unk30;        /* 0x30 */
-    char pad34[0x40 - 0x34];
+    Unk089BE1D0 base;
+    char pad34[0xC];
     f32 pos[3];         /* 0x40 */
-    char pad4C[0x50 - 0x4C];
+    char pad4C[0x4];
     u16 mode;           /* 0x50 */
     s16 h52;            /* 0x52 */
     u16 ang;            /* 0x54 */
-    char pad56[2];
+    char pad56[0x2];
     f32 v58;            /* 0x58 */
 } Obj;
 
@@ -98,11 +98,11 @@ void func_09CCA148_game_sub(Obj *o) {
     D_089CC000++;
     mtx_trans(&m, o->pos[0], o->pos[1], o->pos[2]);
     rot_y(&m, (2.0f * 3.1415927f) * ((f32)o->ang / 360.0f));
-    func_08862354(&m, o->mdl + 0x10);
-    func_08862BB8(o->mdl, o->mode, (u8)(255 - (u8)(u32)(12.75f * (f32)o->h52)));
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_08862BB8(((char *)((char *)o->base.unk2C)), o->mode, (u8)(255 - (u8)(u32)(12.75f * (f32)o->h52)));
     *D_089CC000 = (*(u32 *)&o->v58 >> 8) | 0x4B000000;
     D_089CC000++;
-    func_0886171C(o->mdl, 0, o->unk30, (u8)o->mode);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)o->mode);
     *D_089CC000 = 0x4B000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

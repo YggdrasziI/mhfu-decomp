@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBA570_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 
 /* func_09CBA570_game_sub (game_sub.ovl, ULES01213)
@@ -42,9 +43,7 @@ typedef struct Prm {
 } Prm;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;          /* 0x2C */
-    char *unk30;        /* 0x30 */
+    Unk089BE1D0 base;
     Prm *prm;           /* 0x34 */
     u16 u;              /* 0x38 */
     u16 v;              /* 0x3A */
@@ -211,7 +210,7 @@ void func_09CBA570_game_sub(Obj *o) {
         rot_z(&m, o->prm->rot[2]);
     }
     v3_set(&m.m[12], o->prm->pos[0], o->prm->pos[1], o->prm->pos[2]);
-    func_08862354(&m, o->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
     if (o->prm->nu != 0) {
         fu = 1.0f / (f32)o->prm->nu * (f32)(u32)o->u;
         *D_089CC000 = (*(u32 *)&fu >> 8) | 0x4A000000;
@@ -222,7 +221,7 @@ void func_09CBA570_game_sub(Obj *o) {
         *D_089CC000 = (*(u32 *)&fv >> 8) | 0x4B000000;
         D_089CC000++;
     }
-    func_0886171C(o->mdl, 0, o->unk30, o->prm->mode);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), o->prm->mode);
     *D_089CC000 = 0x4A000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

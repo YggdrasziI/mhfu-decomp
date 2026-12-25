@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB8968_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09CB8968_game_sub: places an attached object on bone 14 of its owner:
@@ -30,13 +31,8 @@ typedef struct Tgt {
 } Tgt;
 
 typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    Vec pos;
-    char pad20[0x44 - 0x20];
-    Tgt *tgt;
-    u32 flags;
-    char pad4C[0x60 - 0x4C];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     s16 pitch;
     u16 yaw;
     s16 timer;
@@ -74,10 +70,10 @@ void func_09CB8968_game_sub(Obj *o) {
     Mtx *m;
     u16 yaw;
 
-    owner = o->owner;
-    o->flags &= ~0x10;
-    if ((u8)(((o->flags & 2) != 0) ^ 1)) {
-        if ((u8)func_08865BAC((UnkObj_A *)o->owner) != 0 && func_09BB6ED8((UnkObj_A *)owner, 0) != 0) {
+    owner = ((char *)((char *)o->base.unkC));
+    o->base.unk48 &= ~0x10;
+    if ((u8)(((o->base.unk48 & 2) != 0) ^ 1)) {
+        if ((u8)func_08865BAC((UnkObj_A *)((char *)((char *)o->base.unkC))) != 0 && func_09BB6ED8((UnkObj_A *)owner, 0) != 0) {
             if (++o->timer >= 24) {
                 o->frame++;
                 o->timer = 0;
@@ -90,15 +86,15 @@ void func_09CB8968_game_sub(Obj *o) {
             v.z = 0.0f;
             m = func_08865F68((UnkObj_A *)owner, 14);
             vec_xform(&v, m);
-            o->pos.x = m->r[3].x;
-            o->pos.y = m->r[3].y;
-            o->pos.z = m->r[3].z;
+            o->base.unk10[0] = m->r[3].x;
+            o->base.unk10[1] = m->r[3].y;
+            o->base.unk10[2] = m->r[3].z;
             yaw = (s32)(0.5f + 65536.0f * func_09CB8B68_game_sub(v.x, v.z) / 6.2831855f);
             o->pitch = (s32)(0.5f + 65536.0f * -func_09CB8B68_game_sub(v.y, func_09CB8B40_game_sub(v.x * v.x + v.z * v.z)) / 6.2831855f);
             o->yaw = yaw;
-            if (o->tgt != 0) {
-                vec_copy(&o->pos, &o->tgt->pos);
-                o->flags |= 0x10;
+            if (((Tgt *)((char *)o->base.unk44)) != 0) {
+                vec_copy((Vec *)(f32 *)o->base.unk10, &((Tgt *)((char *)o->base.unk44))->pos);
+                o->base.unk48 |= 0x10;
             }
         }
     }

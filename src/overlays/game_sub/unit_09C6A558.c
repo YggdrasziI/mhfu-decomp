@@ -39,10 +39,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -54,20 +50,6 @@ typedef struct Vec {
 typedef struct Col {
     u8 r, g, b, a;
 } Col;
-
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    V3 pos;
-    char pad1C[0x29 - 0x1C];
-    u8 b29;
-    u8 b2A;
-    u8 b2B;
-    char *mdl;
-    char *unk30;
-    char pad34[4];
-    s16 h38;
-} Obj;
 
 extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -222,7 +204,7 @@ static inline void draw2(char *mdl, char *tex, s32 mode, s16 k) {
     func_0886171C(mdl, 0, tex, (u8)mode);
 }
 
-void func_09C6A558_game_sub(Obj *o) {
+void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
     Col col;
     Mtx m;
     Vec s;
@@ -242,7 +224,7 @@ void func_09C6A558_game_sub(Obj *o) {
     D_089CC000 = dl + 1;
     dl[1] = 0xE7000001;
     D_089CC000++;
-    n = (s16)(o->h38 - 1);
+    n = (s16)(o->unk38 - 1);
     if (n <= 0) {
         n = 0;
     }
@@ -252,16 +234,16 @@ void func_09C6A558_game_sub(Obj *o) {
         s.y = s.x = 2.5f * n + 10.0f;
         s.z = 1.0f;
         mtx_scale(&m, s.x, s.y, s.z);
-        rot_z(&m, ANG(o->b29 << 8));
+        rot_z(&m, ANG(o->unk29 << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-        v3_set(&m.m[12], o->pos.x, o->pos.y, o->pos.z);
-        func_08862354(&m, o->mdl + 0x10);
+        v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
+        func_08862354(&m, ((char *)o->unk2C) + 0x10);
         set_col(&col, k);
-        func_08862800(o->mdl, (u16)mode, col.r, col.g, col.b);
-        func_088629DC(o->mdl, (u16)mode, col.r, col.g, col.b);
-        func_08862BB8(o->mdl, (u16)mode, col.a);
-        func_08862D34(o->mdl, (u16)mode, 2);
-        func_0886171C(o->mdl, 0, o->unk30, (u8)mode);
+        func_08862800(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_088629DC(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_08862BB8(((char *)o->unk2C), (u16)mode, col.a);
+        func_08862D34(((char *)o->unk2C), (u16)mode, 2);
+        func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
     }
     if ((s16)n >= 2 && (s16)n < 6) {
         mode = 0;
@@ -269,16 +251,16 @@ void func_09C6A558_game_sub(Obj *o) {
         s.y = 4.0f - (s16)((s16)n - 2);
         s.z = 1.0f;
         mtx_scale(&m, s.x, s.y, s.z);
-        rot_z(&m, ANG(o->b2A << 8));
+        rot_z(&m, ANG(o->unk2A << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-        v3_set(&m.m[12], o->pos.x, o->pos.y, o->pos.z);
-        func_08862354(&m, o->mdl + 0x10);
+        v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
+        func_08862354(&m, ((char *)o->unk2C) + 0x10);
         set_col(&col, 0);
-        func_08862800(o->mdl, (u16)mode, col.r, col.g, col.b);
-        func_088629DC(o->mdl, (u16)mode, col.r, col.g, col.b);
-        func_08862BB8(o->mdl, (u16)mode, col.a);
-        func_08862D34(o->mdl, (u16)mode, 2);
-        func_0886171C(o->mdl, 0, o->unk30, (u8)mode);
+        func_08862800(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_088629DC(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_08862BB8(((char *)o->unk2C), (u16)mode, col.a);
+        func_08862D34(((char *)o->unk2C), (u16)mode, 2);
+        func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
     }
     if ((s16)n >= 3 && (s16)n < 7) {
         mode = 0;
@@ -286,20 +268,20 @@ void func_09C6A558_game_sub(Obj *o) {
         s.y = 4.0f - (s16)((s16)n - 3);
         s.z = 1.0f;
         mtx_scale(&m, s.x, s.y, s.z);
-        rot_z(&m, ANG(o->b2B << 8));
+        rot_z(&m, ANG(o->unk2B << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-        v3_set(&m.m[12], o->pos.x, o->pos.y, o->pos.z);
-        func_08862354(&m, o->mdl + 0x10);
+        v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
+        func_08862354(&m, ((char *)o->unk2C) + 0x10);
         set_col(&col, 0);
-        func_08862800(o->mdl, (u16)mode, col.r, col.g, col.b);
-        func_088629DC(o->mdl, (u16)mode, col.r, col.g, col.b);
-        func_08862BB8(o->mdl, (u16)mode, col.a);
-        func_08862D34(o->mdl, (u16)mode, 2);
-        func_0886171C(o->mdl, 0, o->unk30, (u8)mode);
+        func_08862800(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_088629DC(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_08862BB8(((char *)o->unk2C), (u16)mode, col.a);
+        func_08862D34(((char *)o->unk2C), (u16)mode, 2);
+        func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
     }
     k = (s16)n;
     if (k >= 4 && k < 11) {
-        r = (s8)func_088DE060(D_09A4F0D0, *(u8 *)(o->owner + 0x1E8));
+        r = (s8)func_088DE060(D_09A4F0D0, *(u8 *)(((char *)o->unkC) + 0x1E8));
         w = D_09D19760_game_sub;
         idx = r;
         k = (s16)(k - 4);
@@ -315,12 +297,12 @@ void func_09C6A558_game_sub(Obj *o) {
         }
         mtx_scale(&m, s.x, s.y, s.z);
         {
-            s32 q = (u16)(o->b29 << 6) / 6;
+            s32 q = (u16)(o->unk29 << 6) / 6;
             u16 c = q * (s16)n;
-            rot_xyz(&m, ANG(o->b2A << 8), ANG(o->b2B << 8), (u16)(c + (u16)(o->b2A << 8)));
+            rot_xyz(&m, ANG(o->unk2A << 8), ANG(o->unk2B << 8), (u16)(c + (u16)(o->unk2A << 8)));
         }
-        v3_set(&m.m[12], o->pos.x, o->pos.y, o->pos.z);
-        func_08862354(&m, o->mdl + 0x10);
+        v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
+        func_08862354(&m, ((char *)o->unk2C) + 0x10);
         draw2(mdl, tex, mode2, k);
     }
     *D_089CC000 = 0xE7000001;

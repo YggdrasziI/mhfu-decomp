@@ -1,6 +1,7 @@
 /* unit_09C89A90: 0x09C89A90-0x09C89CE8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C89A90_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -30,20 +31,6 @@ typedef struct Vec {
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
-
-typedef struct Obj {
-    char pad0[0xC];
-    void *unkC;
-    char pad10[0x14];
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    char pad2A[2];
-    char *mdl;
-    char *unk30;
-    char pad34[4];
-    s16 h38;
-} Obj;
 
 typedef struct Obj2 {
     char pad0[0x10];
@@ -98,7 +85,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     }
 }
 
-void func_09C89A90_game_sub(Obj *o, Obj2 *a1) {
+void func_09C89A90_game_sub(Unk09D19760_19030_0 *o, Obj2 *a1) {
     Mtx m;
     Vec scale;
     f32 ax;
@@ -107,13 +94,13 @@ void func_09C89A90_game_sub(Obj *o, Obj2 *a1) {
     s16 mode;
     s16 t;
 
-    if ((u8)func_08865BAC((UnkObj_A *)o->unkC) != 0) {
-        switch (o->kind) {
+    if ((u8)func_08865BAC((UnkObj_A *)((char *)o->unkC)) != 0) {
+        switch (o->unk24) {
         case 0:
-            if (o->h38 > 0xF) {
+            if (o->unk38 > 0xF) {
                 t = 0xF;
             } else {
-                t = o->h38;
+                t = o->unk38;
             }
             func_08852114(D_089CC438, t, D_09CEF110_game_sub, &scale);
             scale.x *= 1.5f;
@@ -121,10 +108,10 @@ void func_09C89A90_game_sub(Obj *o, Obj2 *a1) {
             scale.z *= 1.5f;
             break;
         case 2:
-            func_08852114(D_089CC438, o->h38, D_09CEF268_game_sub, &scale);
+            func_08852114(D_089CC438, o->unk38, D_09CEF268_game_sub, &scale);
             break;
         default:
-            func_08852114(D_089CC438, o->h38, D_09CEF210_game_sub, &scale);
+            func_08852114(D_089CC438, o->unk38, D_09CEF210_game_sub, &scale);
             break;
         }
         az = scale.z;
@@ -141,13 +128,13 @@ void func_09C89A90_game_sub(Obj *o, Obj2 *a1) {
         m.m[13] = ay;
         m.m[14] = az;
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-        func_08862354(&m, o->mdl + 0x10);
+        func_08862354(&m, ((char *)o->unk2C) + 0x10);
         *D_089CC000 = 0xDBFF0006;
         D_089CC000 += 1;
-        mode = D_09CEF2C0_game_sub[o->b29];
-        func_08862BB8(o->mdl, (u16)mode, 0xFF);
-        func_088629DC(o->mdl, (u16)mode, 0xFF, 0xFF, 0xFF);
-        func_0886171C(o->mdl, 0, o->unk30, (u8)mode);
+        mode = D_09CEF2C0_game_sub[o->unk29];
+        func_08862BB8(((char *)o->unk2C), (u16)mode, 0xFF);
+        func_088629DC(((char *)o->unk2C), (u16)mode, 0xFF, 0xFF, 0xFF);
+        func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
         *D_089CC000 = 0xDBFF8007;
         D_089CC000 += 1;
     }

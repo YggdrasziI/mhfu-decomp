@@ -16,27 +16,9 @@ typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Obj {
-    char pad0[0x20];
-    u32 f20;
-    char pad24[0x1D];
-    u8 b41;
-    char pad42[2];
-    char *child;
-    u32 flags;
-    PMF pm;
+typedef struct Obj : Unk09D19760_19030_0 {
     char pad58[0x3C8];
     u8 b420;
     u8 b421[2];
@@ -49,27 +31,27 @@ extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(char *p, Obj *v);
 
 static inline bool test(Obj *o) {
-    return (o->flags & 2) != 0;
+    return (o->unk48 & 2) != 0;
 }
 
 static inline void set_pm1(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 static inline void set_pm2(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 static inline void set_pm3(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -78,11 +60,11 @@ void func_09D22020_em75(Obj *o) {
         set_pm1(o);
         return;
     }
-    o->child = func_09C336F0(D_09D19760, 1, (o->f20 & 0xFF000000) >> 24, 0);
-    if (o->child != 0) {
-        o->child[0x20] = 0;
-        o->b41 = 1;
-        func_09C56DF8(o->child, o);
+    *(char **)&o->unk44 = func_09C336F0(D_09D19760, 1, (o->unk20 & 0xFF000000) >> 24, 0);
+    if (((char *)o->unk44) != 0) {
+        ((char *)o->unk44)[0x20] = 0;
+        o->unk41 = 1;
+        func_09C56DF8(((char *)o->unk44), o);
     } else {
         set_pm2(o);
         return;
@@ -90,7 +72,7 @@ void func_09D22020_em75(Obj *o) {
     o->b421[0] = 1;
     o->b421[1] = 1;
     o->b420 = 0;
-    o->flags |= 0x10;
+    o->unk48 |= 0x10;
     set_pm3(o);
 }
 

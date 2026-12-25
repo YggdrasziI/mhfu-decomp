@@ -15,6 +15,8 @@
  * the mode test is written kind != 1 first; vec_sub and vec_len copy their
  * pointer arguments into locals (declaration order picks v1/v0).
  */
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -42,22 +44,10 @@ typedef union Col {
 } Col;
 
 typedef struct Obj {
-    char pad0[0xC];
-    s32 unkC;
-    char pad10[0x14];
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    char pad2A[2];
-    char *mdl;
-    char *unk30;
-    char pad34[6];
-    s16 h3A;
-    char pad3C[4];
-    u8 b40;
-    char pad41[0x57];
+    Unk09D19760_19030_0 base;
+    char pad58[0x40];
     f32 f98;
-    char pad9C[2];
+    char pad9C[0x2];
     u8 b9E;
     u8 b9F;
 } Obj;
@@ -321,37 +311,37 @@ void func_09C92438_game_sub(Obj *arg0, Obj2 *arg1) {
     m.m[0] = sc;
     m.m[5] = sc;
     m.m[10] = sc;
-    if (arg0->kind != 1) {
+    if (arg0->base.unk24 != 1) {
         mode = 0x71;
     } else {
         mode = 0x18;
     }
-    rot_y(&m, ANG(arg0->h3A));
+    rot_y(&m, ANG(arg0->base.unk3A));
     z = arg1->pos.z;
     y = arg1->pos.y;
     x = arg1->pos.x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, arg0->mdl + 0x10);
-    if (arg0->b40 & 0x80) {
+    func_08862354(&m, ((char *)((char *)arg0->base.unk2C)) + 0x10);
+    if (arg0->base.unk40 & 0x80) {
         col.w = D_09CF2458_game_sub;
     } else {
-        col.w = D_09CF2448_game_sub[arg0->b40];
+        col.w = D_09CF2448_game_sub[arg0->base.unk40];
     }
-    if (arg0->kind != 1 || arg0->b29 != 3) {
-        func_08862800(arg0->mdl, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
-        func_088629DC(arg0->mdl, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
-        func_08862BB8(arg0->mdl, (u16)mode, col.c.b3);
-        func_0886171C(arg0->mdl, 0, arg0->unk30, (u8)mode);
-        func_08862800(arg0->mdl, (u16)mode, 0xFF, 0xFF, 0xFF);
-        func_088629DC(arg0->mdl, (u16)mode, 0x80, 0x80, 0x80);
+    if (arg0->base.unk24 != 1 || arg0->base.unk29 != 3) {
+        func_08862800(((char *)((char *)arg0->base.unk2C)), (u16)mode, col.c.b0, col.c.b1, col.c.b2);
+        func_088629DC(((char *)((char *)arg0->base.unk2C)), (u16)mode, col.c.b0, col.c.b1, col.c.b2);
+        func_08862BB8(((char *)((char *)arg0->base.unk2C)), (u16)mode, col.c.b3);
+        func_0886171C(((char *)((char *)arg0->base.unk2C)), 0, ((char *)((char *)arg0->base.unk30)), (u8)mode);
+        func_08862800(((char *)((char *)arg0->base.unk2C)), (u16)mode, 0xFF, 0xFF, 0xFF);
+        func_088629DC(((char *)((char *)arg0->base.unk2C)), (u16)mode, 0x80, 0x80, 0x80);
     }
     if (arg0->b9E == 0) {
         return;
     }
     mode = 0x7F;
-    func_09C94218_game_sub(arg0, &t, arg0->unkC);
+    func_09C94218_game_sub(arg0, &t, *(s32 *)(char **)&arg0->base.unkC);
     vec_sub(&d, &arg1->pos, &t);
     pitch = atan2_vfpu(-d.z, sqrt_vfpu(d.x * d.x + d.y * d.y));
     yaw = atan2_vfpu(d.x, -d.y);
@@ -365,14 +355,14 @@ void func_09C92438_game_sub(Obj *arg0, Obj2 *arg1) {
     m.m[12] = t.x;
     m.m[13] = t.y;
     m.m[14] = t.z;
-    func_08862354(&m, arg0->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)arg0->base.unk2C)) + 0x10);
     fb = 0.03125f * (u32)arg0->b9F;
     *D_089CC000 = (*(s32 *)&fb >> 8) | 0x4B000000;
     D_089CC000 += 1;
-    func_088629DC(arg0->mdl, (u16)mode, 0xFF, 0xFF, 0xFF);
-    func_08862BB8(arg0->mdl, (u16)mode, 0xFF);
-    func_0886171C(arg0->mdl, 0, arg0->unk30, (u8)mode);
-    func_088629DC(arg0->mdl, (u16)mode, 0x80, 0x80, 0x80);
+    func_088629DC(((char *)((char *)arg0->base.unk2C)), (u16)mode, 0xFF, 0xFF, 0xFF);
+    func_08862BB8(((char *)((char *)arg0->base.unk2C)), (u16)mode, 0xFF);
+    func_0886171C(((char *)((char *)arg0->base.unk2C)), 0, ((char *)((char *)arg0->base.unk30)), (u8)mode);
+    func_088629DC(((char *)((char *)arg0->base.unk2C)), (u16)mode, 0x80, 0x80, 0x80);
     *D_089CC000 = 0x4B000000;
     D_089CC000 += 1;
 }

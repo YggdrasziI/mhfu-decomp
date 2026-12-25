@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC4D08_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 /* func_09CC4D08_game_sub (game_sub.ovl, ULES01213)
@@ -17,22 +18,22 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 
-void func_09CC4D08_game_sub(char *p)
+void func_09CC4D08_game_sub(Unk089BE1D0 *p)
 {
-    u32 flags = *(u32 *)(p + 0x28);
+    u32 flags = p->unk28;
 
     if (flags & 0x38) {
         if (flags & 0x40) {
             if ((s32)D_089CC438->unk1C % 2 == 0) {
-                *(u32 *)(p + 0x5C) += 1;
-                *(u32 *)(p + 0x60) += 1;
+                *(u32 *)((char *)p + 0x5C) += 1;
+                *(u32 *)((char *)p + 0x60) += 1;
             }
         } else {
-            *(u32 *)(p + 0x5C) += 1;
-            *(u32 *)(p + 0x60) += 1;
+            *(u32 *)((char *)p + 0x5C) += 1;
+            *(u32 *)((char *)p + 0x60) += 1;
         }
     } else {
-        *(u32 *)(p + 0x5C) = (*(u32 *)(p + 0x5C) + 1) % *(u32 *)(p + 0x50);
-        *(u32 *)(p + 0x60) = (*(u32 *)(p + 0x60) + 1) % *(u32 *)(p + 0x54);
+        *(u32 *)((char *)p + 0x5C) = (*(u32 *)((char *)p + 0x5C) + 1) % *(u32 *)((char *)p + 0x50);
+        *(u32 *)((char *)p + 0x60) = (*(u32 *)((char *)p + 0x60) + 1) % *(u32 *)((char *)p + 0x54);
     }
 }

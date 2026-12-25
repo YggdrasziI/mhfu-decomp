@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBB720_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CBB720_game_sub (game_sub.ovl, ULES01213)
@@ -25,14 +26,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 struct Range {
     char pad0[2];
@@ -41,12 +35,9 @@ struct Range {
     u16 span;       /* 0x06 */
 };
 
-struct Obj : C {
-    char pad4[0x18];
-    PMF pm;         /* 0x1C */
-    char pad28[0xC];
+struct Obj : Unk089BE1D0 {
     Range *range;   /* 0x34 */
-    char pad38[8];
+    char pad38[0x8];
     Vec v;          /* 0x40 */
     u16 h50;        /* 0x50 */
     u16 h52;        /* 0x52 */
@@ -75,9 +66,9 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 
 static inline void set_pm(Obj *o)
 {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        o->pm = pm;
+        o->unk1C = pm;
     }
 }
 
@@ -91,7 +82,7 @@ void func_09CBB720_game_sub(Obj *o)
     o->h56 = 0;
     o->h52 = 0;
     vec_set(&o->v, 0.0f, 0.0f, 0.0f, 0.0f);
-    o->v4();
+    o->vfunc_18();
     set_pm(o);
 }
 

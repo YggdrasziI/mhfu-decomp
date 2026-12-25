@@ -1,6 +1,7 @@
 /* unit_09AF2500: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF2500_lobby_task.
  */
+#include "unk_nodes.h"
 
 /* Constructor: base constructor, method table, then the four vertices of the sprite. */
 
@@ -23,20 +24,20 @@ typedef struct Vtx {
 } Vtx;
 
 typedef struct Obj {
-    char *vt;
-    char pad4[0x64];
+    Unk09D19760_19030_0 base;
+    char pad58[0x10];
     Vtx vtx[4];
 } Obj;
 
 extern char D_089BB074;
 extern Vtx D_09B0D6E0_lobby_task[];
-extern s32 func_09C56E00(Obj *);
+extern s32 func_09C56E00(Unk09D19760_19030_0 *);
 
 Obj *func_09AF2500_lobby_task(Obj *o) {
     s32 i;
 
-    func_09C56E00(o);
-    o->vt = &D_089BB074;
+    func_09C56E00((Unk09D19760_19030_0 *)o);
+    *(char **)&o->base.unk0 = &D_089BB074;
     for (i = 0; i < 4; i++) {
         o->vtx[i].u = D_09B0D6E0_lobby_task[i].u;
         o->vtx[i].v = D_09B0D6E0_lobby_task[i].v;

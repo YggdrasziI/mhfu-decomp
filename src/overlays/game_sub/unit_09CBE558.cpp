@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBE558_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 
@@ -17,19 +18,9 @@
 typedef unsigned char u8;
 typedef int s32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
-struct Obj : C {
-    char pad4[0x18];
-    PMF pm;
-    char pad28[0xC];
+struct Obj : Unk089BE1D0 {
     u8 b34;
     char pad35[0xF];
     char *w44;
@@ -42,9 +33,9 @@ extern s32 func_0884CBD8(Unk089CBFFC *, u8, UnkObj_A *, char *, s32);
 
 void func_09CBE558_game_sub(Obj *o)
 {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BE1D0::vfunc_18;
 
-    if ((u8)(o->pm == pm) == 1) {
+    if ((u8)(o->unk1C == pm) == 1) {
         func_0884CBD8(D_089CBFFC, o->b34, (UnkObj_A *)o, o->w44, 1);
     }
 }

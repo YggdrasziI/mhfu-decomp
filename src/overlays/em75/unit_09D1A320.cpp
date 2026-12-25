@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09D1A320: module em75 (ULES01213)
@@ -19,34 +20,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    char pad4[8];
-    UnkObj_A *owner;
-    Vec pos;
-    char pad20[0xC];
-    s32 h2C;
-    s32 h30;
-    char pad34[0x18];
-    PMF pm;
-    char pad58[8];
+struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     Vec ang;
 };
 
@@ -113,9 +90,9 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -124,19 +101,19 @@ void func_09D1A320_em75(Obj *o) {
     Vec off;
     Vec scl;
 
-    func_08865F24((UnkObj_A *)o->owner, &o->pos, 0x21);
+    func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 0x21);
     vec_copy(&D_09D51A80_em75, &off);
-    vec_rot_y(&off, ANG(o->owner->unk1F4));
-    vec_add3(&off, &o->pos, &o->pos);
-    vec_set(&o->ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
+    vec_rot_y(&off, ANG(((UnkObj_A *)o->unkC)->unk1F4));
+    vec_add3(&off, (Vec *)o->unk10, (Vec *)o->unk10);
+    vec_set(&o->ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
     vec_set(&off, 0.0f, -200.0f, 0.0f, 0.0f);
-    vec_add3(&off, &o->pos, &at);
-    if ((u8)func_08865BAC((UnkObj_A *)o->owner) == 1) {
-        func_09CAE3D0(0x100C, o->h2C, o->h30, 2, 0xD, &at, &o->ang, &scl,
+    vec_add3(&off, (Vec *)o->unk10, &at);
+    if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)o->unkC)) == 1) {
+        func_09CAE3D0(0x100C, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 2, 0xD, &at, &o->ang, &scl,
                       D_09D51AD0_em75, D_09D51AF8_em75);
     }
-    o->v6();
+    o->vfunc_20();
     set_pm(o);
 }
 

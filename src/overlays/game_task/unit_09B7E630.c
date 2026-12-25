@@ -8,6 +8,6 @@ typedef int s32;
 
 extern void func_09B672F8_game_task(Unk09C18FD0_502C *, s32);
 
-void func_09B7E630_game_task(s32 arg0, s32 arg1) {
-    func_09B672F8_game_task((Unk09C18FD0_502C *)arg0, arg1);
+void func_09B7E630_game_task(Unk09C18FD0_502C *arg0, s32 arg1) {
+    func_09B672F8_game_task((Unk09C18FD0_502C *)(s32)arg0, arg1);
 }

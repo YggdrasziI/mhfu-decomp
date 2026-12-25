@@ -42,28 +42,21 @@ typedef struct Col {
 } Col;
 
 typedef struct Obj {
-    char pad0[0xC];
-    char *owner;        /* 0x0C */
-    f32 pos[3];         /* 0x10 */
-    char pad1C[0x2C - 0x1C];
-    char *mdl;          /* 0x2C */
-    char *unk30;        /* 0x30 */
-    char pad34[4];
-    s16 h38;            /* 0x38 */
-    char pad3A[0x60 - 0x3A];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     u16 f60;            /* 0x60 */
-    char pad62[0x70 - 0x62];
+    char pad62[0xE];
     f32 rot[3];         /* 0x70 */
-    char pad7C[4];
+    char pad7C[0x4];
     f32 scale[3];       /* 0x80 */
-    char pad8C[4];
+    char pad8C[0x4];
     u16 f90;            /* 0x90 */
     u16 mode;           /* 0x92 */
-    char pad94[2];
+    char pad94[0x2];
     s16 h96;            /* 0x96 */
-    char pad98[0xB0 - 0x98];
+    char pad98[0x18];
     f32 rot2[3];        /* 0xB0 */
-    char padBC[0xFC - 0xBC];
+    char padBC[0x40];
     char *kcol;         /* 0xFC */
     char *kalpha;       /* 0x100 */
     char *ku;           /* 0x104 */
@@ -288,10 +281,10 @@ void func_09CAF468_game_sub(Obj *o) {
     mk_rot_z(&tmp, o->rot[2]);
     mul33(&r, &tmp, &r);
     if ((o->f60 & 0x1000) && (o->f90 & 0x200)) {
-        mul33(&r, &r, func_08865F68((UnkObj_A *)o->owner, o->h96));
+        mul33(&r, &r, func_08865F68((UnkObj_A *)((char *)((char *)o->base.unkC)), o->h96));
     }
     mul33(&m, &r, &m);
-    v3_set(&m.m[12], o->pos[0], o->pos[1], o->pos[2]);
+    v3_set(&m.m[12], o->base.unk10[0], o->base.unk10[1], o->base.unk10[2]);
     if (o->f60 & 2) {
         if (o->f60 & 0x200) {
             rot_zxy(&m, o->rot2[0], 0.0f, o->rot2[2]);
@@ -304,28 +297,28 @@ void func_09CAF468_game_sub(Obj *o) {
     } else if (o->f90 & 2) {
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkCC0);
     }
-    func_08862354(&m, o->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
     if (o->f60 & 8) {
-        func_088522CC(D_089CC438, o->kcol, o->h38, &col);
+        func_088522CC(D_089CC438, o->kcol, o->base.unk38, &col);
     }
     if (o->f90 & 0x20) {
         func_09C34320_game_sub(D_09D19760_game_sub, &col);
     }
     if (o->f60 & 0x10) {
-        func_08852618(D_089CC438, o->kalpha, &fa, (f32)o->h38);
+        func_08852618(D_089CC438, o->kalpha, &fa, (f32)o->base.unk38);
         col.a = (u32)(255.0f * fa);
     }
     if ((o->f60 & 8) || (o->f90 & 0x20)) {
-        func_08862800(o->mdl, o->mode, col.r, col.g, col.b);
-        func_088629DC(o->mdl, o->mode, col.r, col.g, col.b);
+        func_08862800(((char *)((char *)o->base.unk2C)), o->mode, col.r, col.g, col.b);
+        func_088629DC(((char *)((char *)o->base.unk2C)), o->mode, col.r, col.g, col.b);
     }
     if ((o->f60 & 8) || (o->f60 & 0x10)) {
-        func_08862BB8(o->mdl, o->mode, col.a);
+        func_08862BB8(((char *)((char *)o->base.unk2C)), o->mode, col.a);
     }
-    func_08862D34(o->mdl, o->mode, (u8)((o->f90 & 0xF000) >> 12));
+    func_08862D34(((char *)((char *)o->base.unk2C)), o->mode, (u8)((o->f90 & 0xF000) >> 12));
     if (o->f90 & 0x80) {
-        fu = 0.25f * (f32)(o->h38 % 4);
-        fv = 0.25f * (f32)(o->h38 / 4);
+        fu = 0.25f * (f32)(o->base.unk38 % 4);
+        fv = 0.25f * (f32)(o->base.unk38 / 4);
         *D_089CC000 = (*(u32 *)&fu >> 8) | 0x4A000000;
         dl = D_089CC000;
         D_089CC000 = dl + 1;
@@ -333,17 +326,17 @@ void func_09CAF468_game_sub(Obj *o) {
         D_089CC000++;
     } else {
         if (o->f60 & 0x20) {
-            func_08852618(D_089CC438, o->ku, &fu2, (f32)o->h38);
+            func_08852618(D_089CC438, o->ku, &fu2, (f32)o->base.unk38);
             *D_089CC000 = (*(u32 *)&fu2 >> 8) | 0x4A000000;
             D_089CC000++;
         }
         if (o->f60 & 0x40) {
-            func_08852618(D_089CC438, o->kv, &fv2, (f32)o->h38);
+            func_08852618(D_089CC438, o->kv, &fv2, (f32)o->base.unk38);
             *D_089CC000 = (*(u32 *)&fv2 >> 8) | 0x4B000000;
             D_089CC000++;
         }
     }
-    func_0886171C(o->mdl, 0, o->unk30, (u8)o->mode);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)o->mode);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

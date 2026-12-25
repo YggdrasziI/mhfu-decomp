@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCB5F0_game_sub.
  */
+#include "unk_nodes.h"
 
 /* unit_09CCB5F0: func_09CCB5F0_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -19,27 +20,20 @@
 typedef float f32;
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 extern "C" {
 
-void func_09CCB5F0_game_sub(char *arg0) {
+void func_09CCB5F0_game_sub(Unk089BE1D0 *arg0) {
     PMF pm;
     f32 f;
-    *(u16 *)(arg0 + 0x38) = 0;
-    *(u8 *)(arg0 + 0x3A) = 0;
-    *(f32 *)(arg0 + 0x3C) = *(f32 *)(*(char **)(arg0 + 0x34) + 0x4);
-    f = *(f32 *)(*(char **)(arg0 + 0x34) + 0xC);
-    *(f32 *)(arg0 + 0x40) = f * f;
-    pm = &C::v4;
+    *(u16 *)((char *)arg0 + 0x38) = 0;
+    *(u8 *)((char *)arg0 + 0x3A) = 0;
+    *(f32 *)((char *)arg0 + 0x3C) = *(f32 *)(*(char **)((char *)arg0 + 0x34) + 0x4);
+    f = *(f32 *)(*(char **)((char *)arg0 + 0x34) + 0xC);
+    *(f32 *)((char *)arg0 + 0x40) = f * f;
+    pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        *(PMF *)(arg0 + 0x1C) = pm;
+        arg0->unk1C = pm;
     }
 }
 }

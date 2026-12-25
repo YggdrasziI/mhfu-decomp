@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC7EE0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CC7EE0_game_sub (game_sub.ovl, ULES01213)
@@ -32,14 +33,7 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 typedef struct Param {
     char pad0[2];
@@ -48,10 +42,7 @@ typedef struct Param {
     Vec *pts;           /* 0x8 */
 } Param;
 
-struct Obj : C {
-    char pad4[0x18];
-    PMF pm;             /* 0x1C */
-    char pad28[0xC];
+struct Obj : Unk089BE1D0 {
     Param *prm;         /* 0x34 */
     u16 h38;            /* 0x38 */
     u16 h3A;            /* 0x3A */
@@ -105,11 +96,11 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 }
 
 static inline void finish(Obj *o) {
-    o->v4();
+    o->vfunc_18();
     {
-        PMF pm = &C::v4;
+        PMF pm = &Unk089BE1D0::vfunc_18;
         if (pm) {
-            o->pm = pm;
+            o->unk1C = pm;
         }
     }
 }

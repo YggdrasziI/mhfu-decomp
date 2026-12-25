@@ -3,6 +3,7 @@
  * .data: D_09CE7E10_game_sub (+ D_09CE7E18) and D_09CE7E20_game_sub
  * (+ D_09CE7E28). Names are placeholders.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -41,17 +42,7 @@ static inline void mtx_copy(Mtx *src, Mtx *dst) {
     }
 }
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct V3 { f32 x, y, z; } V3;
 typedef struct Rec {
@@ -62,18 +53,7 @@ typedef struct Rec {
     char pad1C[0x14];
 } Rec;
 
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    char pad10[0x14];
-    u8 mode;
-    char pad25[0x13];
-    s16 timer;
-    u16 id3A;
-    char pad3C[8];
-    Rec *recs;
-    s32 flags;
-    PMF pmf;
+typedef struct Obj : Unk09D19760_19030_0 {
     char pad58[0xA];
     u16 id62;
     char pad64[0xC];
@@ -96,34 +76,34 @@ void func_09C60310_game_sub(Obj *o) {
     Mtx m;
     Vec v;
 
-    owner = o->owner;
-    if (!(bool)(o->flags & 2) == false) {
-        o->flags &= ~0x10;
+    owner = ((char *)o->unkC);
+    if (!(bool)(o->unk48 & 2) == false) {
+        o->unk48 &= ~0x10;
         {
-            PMF pm = &C::v7;
+            PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->pmf = pm;
+                o->unk4C = pm;
             }
         }
         return;
     }
-    o->flags |= 0x10;
-    if (o->timer != -1) {
-        if (--o->timer <= 0 || (o->id3A != *(u16 *)(owner + 0x324) && o->id62 != *(u16 *)(owner + 0x324))) {
-            o->flags &= ~0x10;
+    o->unk48 |= 0x10;
+    if (o->unk38 != -1) {
+        if (--o->unk38 <= 0 || (*(u16 *)&o->unk3A != *(u16 *)(owner + 0x324) && o->id62 != *(u16 *)(owner + 0x324))) {
+            o->unk48 &= ~0x10;
             {
-                PMF pm = &C::v7;
+                PMF pm = &Unk09D19760_19030_0::vfunc_24;
                 if (pm) {
-                    o->pmf = pm;
+                    o->unk4C = pm;
                 }
             }
             return;
         }
     }
-    n = D_09CE7098_game_sub[o->mode];
+    n = D_09CE7098_game_sub[o->unk24];
     i = 0;
     if (n > 0) do {
-        o->recs[i].flags |= 4;
+        ((Rec *)o->unk44)[i].flags |= 4;
         j = 5;
         do {
             Mtx *d = &o->hist[j][i];
@@ -137,7 +117,7 @@ void func_09C60310_game_sub(Obj *o) {
         m.r[3].y += v.y;
         m.r[3].z += v.z;
         mtx_copy(&m, &o->hist[0][i]);
-        if (o->timer == -1) {
+        if (o->unk38 == -1) {
             if ((*(u16 *)(owner + 0x424) & 0x8000) == 0) {
                 if (*(u16 *)(owner + 0x324) != 0x3FB) continue;
                 if (func_08864408(owner + 0x80, 0, 22.0f)) continue;
@@ -151,8 +131,8 @@ void func_09C60310_game_sub(Obj *o) {
         if ((s32)((*(s32 *)(owner + 4) & 4) != 0) == 1) continue;
         if ((u8)func_08865BAC((UnkObj_A *)owner) == 0) continue;
         if (D_089CC438->unk422 == 1) continue;
-        o->recs[i].pos = *(V3 *)&o->hist[0][i].r[3];
-        o->recs[i].flags &= ~4;
+        ((Rec *)o->unk44)[i].pos = *(V3 *)&o->hist[0][i].r[3];
+        ((Rec *)o->unk44)[i].flags &= ~4;
     } while (++i < n);
 }
 }

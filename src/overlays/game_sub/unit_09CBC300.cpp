@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBC300_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -42,26 +43,17 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
-struct Obj : C {
-    char pad04[0x18];
-    PMF pm;             /* 0x1C */
-    char pad28[0xE];
+struct Obj : Unk089BE1D0 {
+    char pad34[0x2];
     s16 h36;            /* 0x36 */
-    char pad38[4];
+    char pad38[0x4];
     Vec *pos;           /* 0x3C */
-    char pad40[4];
+    char pad40[0x4];
     s16 h44;            /* 0x44 */
     s16 h46;            /* 0x46 */
-    char pad48[8];
+    char pad48[0x8];
     Vec v50;            /* 0x50 */
     s32 w60;            /* 0x60 */
 };
@@ -76,9 +68,9 @@ extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, char *, s32);
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        o->pm = pm;
+        o->unk1C = pm;
     }
 }
 
@@ -96,6 +88,6 @@ extern "C" void func_09CBC300_game_sub(Obj *o) {
     } else if (D_089CC438->unk6AF0E != 0x52) {
         o->w60 = func_088C6BCC(D_09A4F060, 6, 0x52, 0, 0x80, 0, (char *)&o->v50, 0x19);
     }
-    o->v4();
+    o->vfunc_18();
     set_pm(o);
 }

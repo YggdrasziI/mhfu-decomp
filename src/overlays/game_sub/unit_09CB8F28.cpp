@@ -28,28 +28,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;            /* 0x10 */
-    char pad20[4];
-    u8 kind;            /* 0x24 */
-    char pad25[0x13];
-    s16 h38;            /* 0x38 */
-    char pad3A[0x12];
-    PMF pm;             /* 0x4C */
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     u16 h60;            /* 0x60 */
 } Obj;
 
@@ -113,9 +95,9 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -131,20 +113,20 @@ void func_09CB8F28_game_sub(Obj *o) {
 
     vec_set(&zero, 0.0f, 0.0f, 0.0f, 0.0f);
     vec_set(&one, 1.0f, 1.0f, 1.0f, 0.0f);
-    if (o->kind == 1) {
+    if (o->unk24 == 1) {
         vec_set(&scale, 1.2f, 1.2f, 1.0f, 0.0f);
     } else {
         vec_copy(&one, &scale);
     }
 
-    if (o->h38 == 0) {
-        func_08897BD8(&pos, &o->pos, &D_09D1A100_game_sub);
+    if (o->unk38 == 0) {
+        func_08897BD8(&pos, (Vec *)o->unk10, &D_09D1A100_game_sub);
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
         base = D_09D19760_game_sub;
         far = base->unk19460[0];
         func_09CAE3D0_game_sub(0x210D, base->unk19040[0], far, 0x58, 0xA,
                                &pos, &rot, &one, D_09CF8178_game_sub, D_09CF81A0_game_sub);
-        func_08897BD8(&pos, &o->pos, &D_09D1A110_game_sub);
+        func_08897BD8(&pos, (Vec *)o->unk10, &D_09D1A110_game_sub);
         o->h60 = func_088900C4(D_08A631A0, 1);
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h60 / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
@@ -157,23 +139,23 @@ void func_09CB8F28_game_sub(Obj *o) {
         base = D_09D19760_game_sub;
         far = base->unk19460[0];
         func_09CADE18_game_sub(0x210D, base->unk19040[0], far, 0x3F, 6,
-                               &o->pos, &rot, &one, D_09CF8308_game_sub, &rot2, D_09CF8330_game_sub, D_09CF8358_game_sub);
+                               (Vec *)o->unk10, &rot, &one, D_09CF8308_game_sub, &rot2, D_09CF8330_game_sub, D_09CF8358_game_sub);
 
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 20) / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
         far = base->unk19460[0];
         func_09CADE18_game_sub(0x210D, base->unk19040[0], far, 0x3F, 4,
-                               &o->pos, &rot, &one, D_09CF8370_game_sub, &rot2, D_09CF8398_game_sub, D_09CF83C0_game_sub);
+                               (Vec *)o->unk10, &rot, &one, D_09CF8370_game_sub, &rot2, D_09CF8398_game_sub, D_09CF83C0_game_sub);
 
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 20) / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
         far = base->unk19460[0];
         func_09CADE18_game_sub(0x210D, base->unk19040[0], far, 0x3F, 4,
-                               &o->pos, &rot, &one, D_09CF83D8_game_sub, &rot2, D_09CF8400_game_sub, D_09CF8428_game_sub);
+                               (Vec *)o->unk10, &rot, &one, D_09CF83D8_game_sub, &rot2, D_09CF8400_game_sub, D_09CF8428_game_sub);
 
-        func_08897BD8(&pos, &o->pos, &D_09D1A150_game_sub);
+        func_08897BD8(&pos, (Vec *)o->unk10, &D_09D1A150_game_sub);
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 20) / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
@@ -181,30 +163,30 @@ void func_09CB8F28_game_sub(Obj *o) {
         func_09CAD4A8_game_sub(0x210D, base->unk19040[0], far, 0x26, 0xA,
                                &pos, &rot, &one, &zero, &rot2, D_09CF8440_game_sub, D_09CF8468_game_sub);
     }
-    if (o->h38 == 2) {
-        func_08897BD8(&pos, &o->pos, &D_09D1A120_game_sub);
+    if (o->unk38 == 2) {
+        func_08897BD8(&pos, (Vec *)o->unk10, &D_09D1A120_game_sub);
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h60 / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
         far = base->unk19460[0];
         func_09CAE3D0_game_sub(0x210D, base->unk19040[0], far, 0x1D, 2,
                                &pos, &rot, &scale, D_09CF8200_game_sub, D_09CF8238_game_sub);
     }
-    if (o->h38 == 4) {
-        func_08897BD8(&pos, &o->pos, &D_09D1A130_game_sub);
+    if (o->unk38 == 4) {
+        func_08897BD8(&pos, (Vec *)o->unk10, &D_09D1A130_game_sub);
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h60 / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
         far = base->unk19460[0];
         func_09CAE3D0_game_sub(0x210D, base->unk19040[0], far, 0x1E, 2,
                                &pos, &rot, &scale, D_09CF8258_game_sub, D_09CF8290_game_sub);
     }
-    if (o->h38 == 6) {
-        func_08897BD8(&pos, &o->pos, &D_09D1A140_game_sub);
+    if (o->unk38 == 6) {
+        func_08897BD8(&pos, (Vec *)o->unk10, &D_09D1A140_game_sub);
         vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h60 / 65536.0f / 360.0f), 0.0f);
         func_09CAE3D0_game_sub(0x210D, D_09D19760_game_sub->unk19040[0], D_09D19760_game_sub->unk19460[0], 0x1F, 2,
                                &pos, &rot, &scale, D_09CF82B0_game_sub, D_09CF82E8_game_sub);
         set_pm(o);
     }
-    o->h38++;
+    o->unk38++;
 }
 
 }

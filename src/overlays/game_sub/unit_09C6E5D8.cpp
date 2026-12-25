@@ -14,6 +14,7 @@
  * propagation keeps the key loads ahead of the float argument.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -33,17 +34,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 struct Child {
     char pad00[4];
@@ -67,17 +58,8 @@ struct Ent {
     char pad3A[6];
 };
 
-struct Obj {
-    char pad00[0x10];
-    Vec pos;            /* 0x10 */
-    char pad20[4];
-    u8 kind;            /* 0x24 */
-    char pad25[0x13];
-    s16 h38;            /* 0x38 */
-    char pad3A[0xE];
-    u32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-    char pad58[8];
+struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     Ent ent[1];         /* 0x60 */
 };
 
@@ -100,15 +82,15 @@ void func_09C6E5D8_game_sub(Obj *o) {
     s16 lim;
     f32 f;
 
-    o->flags |= 0x10;
+    o->unk48 |= 0x10;
     e = o->ent;
-    switch (o->kind) {
+    switch (o->unk24) {
     case 5:
     default:
         n = 5;
         lim = 0x7E;
         dur = 0x15;
-        if (o->h38 < 90 && o->h38 % 20 == 0) {
+        if (o->unk38 < 90 && o->unk38 % 20 == 0) {
             func_09C6EE58_game_sub(o, 1);
         }
         break;
@@ -118,12 +100,12 @@ void func_09C6E5D8_game_sub(Obj *o) {
         dur = lim;
         break;
     }
-    if (++o->h38 > lim) {
-        o->flags &= ~0x10;
+    if (++o->unk38 > lim) {
+        o->unk48 &= ~0x10;
         {
-            PMF pm = &C::v7;
+            PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->pm = pm;
+                o->unk4C = pm;
             }
         }
         return;
@@ -137,7 +119,7 @@ void func_09C6E5D8_game_sub(Obj *o) {
     }
     e = o->ent;
     for (i = 0; i < n; i++) {
-        switch (o->kind) {
+        switch (o->unk24) {
         case 5:
         default:
             sel = 0;
@@ -151,16 +133,16 @@ void func_09C6E5D8_game_sub(Obj *o) {
             continue;
         }
         if (e->h34 == 1) {
-            if (o->kind == 5) {
-                if (o->h38 < 50) {
-                    e->f24 = 4.0f + 4.0f * ((f32)o->h38 / 50.0f);
+            if (o->unk24 == 5) {
+                if (o->unk38 < 50) {
+                    e->f24 = 4.0f + 4.0f * ((f32)o->unk38 / 50.0f);
                 } else {
                     e->f24 = 8.0f;
                 }
-                if (o->h38 < 90) {
+                if (o->unk38 < 90) {
                     e->f2C = 1.0f;
                 } else {
-                    f = 1.0f - (f32)(o->h38 - 90) / 15.0f;
+                    f = 1.0f - (f32)(o->unk38 - 90) / 15.0f;
                     e->f2C = f;
                     if (f < 0.0f) {
                         e->f2C = 0.0f;
@@ -168,11 +150,11 @@ void func_09C6E5D8_game_sub(Obj *o) {
                 }
                 e->h36 = func_088900C4(D_08A631A0, 1);
                 e->h38 = 0xFFFF & (s32)(0.5f + 65536.0f * (0.002f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)) / 360.0f);
-                vec_copy(&o->pos, &e->pos);
+                vec_copy((Vec *)o->unk10, &e->pos);
             }
         } else if (e->h34 > dur) {
-            if (o->kind == 5) {
-                if (o->h38 < 105) {
+            if (o->unk24 == 5) {
+                if (o->unk38 < 105) {
                     e->h34 = -4;
                     e->h32 += 5;
                 }
@@ -185,7 +167,7 @@ void func_09C6E5D8_game_sub(Obj *o) {
         kk = D_09CE9E38_game_sub[(s16)(sel + 1)];
         func_08852618(D_089CC438, (f32)e->h34, kk, &e->f28);
         e->f28 *= e->f2C;
-        switch (o->kind) {
+        switch (o->unk24) {
         case 5:
         default:
             e->pos.y += 40.0f * e->f24 / 21.0f;

@@ -9,29 +9,24 @@
 
 typedef int s32;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-};
-
 extern "C" {
 
 extern void func_09B672F8(Unk09C18FD0_502C *, s32);
 
-void func_09D4C978_em75(Obj *obj) {
+void func_09D4C978_em75(Unk09C18FD0_502C *obj) {
     obj->vfunc_24();
 }
 
-void func_09D4C988_em75(Obj *obj) {
+void func_09D4C988_em75(Unk09C18FD0_502C *obj) {
     obj->vfunc_24();
 }
 
-void func_09D4C998_em75(Obj *obj) {
+void func_09D4C998_em75(Unk09C18FD0_502C *obj) {
     obj->vfunc_24();
 }
 
-void func_09D4C9A8_em75(s32 arg0, s32 arg1) {
-    func_09B672F8((Unk09C18FD0_502C *)arg0, arg1);
+void func_09D4C9A8_em75(Unk09C18FD0_502C *arg0, s32 arg1) {
+    func_09B672F8((Unk09C18FD0_502C *)(s32)arg0, arg1);
 }
 
 }

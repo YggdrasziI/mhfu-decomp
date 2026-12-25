@@ -23,34 +23,14 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Obj {
-    char pad0[0xC];
-    UnkObj_A *owner;
-    Vec pos;
-    char pad20[0xC];
-    char *h2C;
-    char *h30;
-    char pad34[6];
-    s16 count;
-    char pad3C[0x10];
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     s16 anim;
-    char pad62[2];
+    char pad62[0x2];
     f32 time;
-    char pad68[8];
+    char pad68[0x8];
     Vec ang;
 } Obj;
 
@@ -111,9 +91,9 @@ static inline u8 crossed(f32 cur, f32 spd, f32 t) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -122,61 +102,61 @@ void func_09D1BAA0_em75(Obj *o) {
     Vec rot;
     Vec scl;
 
-    func_08865F24((UnkObj_A *)o->owner, &o->pos, 0x13);
+    func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 0x13);
     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-    if (crossed(o->time, o->owner->unk94, 0.0f) == 1) {
+    if (crossed(o->time, ((UnkObj_A *)o->unkC)->unk94, 0.0f) == 1) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x14, &o->pos, &ang, &scl,
+        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x14, (Vec *)o->unk10, &ang, &scl,
                       D_09D51D58_em75, &rot, D_09D51D80_em75, D_09D51DA8_em75);
-        o->count++;
+        o->unk3A++;
     }
-    if (crossed(o->time, o->owner->unk94, 10.0f) == 1) {
+    if (crossed(o->time, ((UnkObj_A *)o->unkC)->unk94, 10.0f) == 1) {
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x14, &o->pos, &ang, &scl,
+        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x14, (Vec *)o->unk10, &ang, &scl,
                       D_09D51DC8_em75, &rot, D_09D51DF0_em75, D_09D51E18_em75);
-        o->count++;
+        o->unk3A++;
     }
-    if (crossed(o->time, o->owner->unk94, 52.0f) == 1) {
+    if (crossed(o->time, ((UnkObj_A *)o->unkC)->unk94, 52.0f) == 1) {
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x16, &o->pos, &ang, &scl,
+        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x16, (Vec *)o->unk10, &ang, &scl,
                       D_09D51E38_em75, &rot, D_09D51E70_em75, D_09D51EA8_em75);
-        o->count++;
+        o->unk3A++;
     }
-    if (crossed(o->time, o->owner->unk94, 66.0f) == 1) {
+    if (crossed(o->time, ((UnkObj_A *)o->unkC)->unk94, 66.0f) == 1) {
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x19, &o->pos, &ang, &scl,
+        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x4A, 0x19, (Vec *)o->unk10, &ang, &scl,
                       D_09D51EC8_em75, &rot, D_09D51F00_em75, D_09D51F38_em75);
-        o->count++;
+        o->unk3A++;
     }
-    if (crossed(o->time, o->owner->unk94, 12.0f) == 1) {
+    if (crossed(o->time, ((UnkObj_A *)o->unkC)->unk94, 12.0f) == 1) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x23, 0x7, &o->pos, &ang, &scl,
+        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x23, 0x7, (Vec *)o->unk10, &ang, &scl,
                       D_09D51F58_em75, &rot, D_09D51F80_em75, D_09D51FA8_em75);
-        o->count++;
+        o->unk3A++;
     }
-    if (crossed(o->time, o->owner->unk94, 76.0f) == 1) {
+    if (crossed(o->time, ((UnkObj_A *)o->unkC)->unk94, 76.0f) == 1) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG((u16)func_088900C4(D_08A631A0, 1) & 0x37F), 0.0f);
         vec_set(&ang, 0.0f, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x23, 0x7, &o->pos, &ang, &scl,
+        func_09CADA50(0x102D, get_a(D_09D19760), get_b(D_09D19760), 0x23, 0x7, (Vec *)o->unk10, &ang, &scl,
                       D_09D51FC0_em75, &rot, D_09D51FE8_em75, D_09D52010_em75);
-        o->count++;
+        o->unk3A++;
     }
-    if (crossed(o->time, o->owner->unk94, 66.0f) == 1) {
+    if (crossed(o->time, ((UnkObj_A *)o->unkC)->unk94, 66.0f) == 1) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        func_09CAD6A8(0x102C, o->h2C, o->h30, 0, 9, &o->pos, &o->ang, &scl,
+        func_09CAD6A8(0x102C, ((char *)o->unk2C), ((char *)o->unk30), 0, 9, (Vec *)o->unk10, &o->ang, &scl,
                       D_09D52028_em75, D_09D52060_em75, D_09D52098_em75);
-        o->count++;
+        o->unk3A++;
     }
-    o->time += o->owner->unk94;
-    if (o->count >= 7 || o->anim != o->owner->unk324) {
+    o->time += ((UnkObj_A *)o->unkC)->unk94;
+    if (o->unk3A >= 7 || o->anim != ((UnkObj_A *)o->unkC)->unk324) {
         set_pm(o);
     }
 }

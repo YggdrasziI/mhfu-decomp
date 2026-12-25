@@ -15,15 +15,15 @@ typedef unsigned char u8;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 D_09CF3480_game_sub[];
 extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
-extern void func_09C56F68_game_sub(char *);
+extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
-void func_09C9B9F0_game_sub(char *obj)
+void func_09C9B9F0_game_sub(Unk09D19760_19030_0 *obj)
 {
     char *e;
     u8 i;
 
-    e = obj + 0x60;
-    for (i = 0; i < D_09CF3480_game_sub[*(u8 *)(obj + 0x24)]; i++) {
+    e = (char *)obj + 0x60;
+    for (i = 0; i < D_09CF3480_game_sub[obj->unk24]; i++) {
         if (*(s32 *)(e + 0x48) != 0) {
             func_09C33870_game_sub(D_09D19760_game_sub, *(s32 *)(e + 0x48), 1);
         }

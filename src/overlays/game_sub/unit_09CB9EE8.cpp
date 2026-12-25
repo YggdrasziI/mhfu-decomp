@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB9EE8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_ground.h"
 #pragma optimize_for_size off /* speed: -9.8f built by lui/ori */
 
@@ -22,17 +23,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 struct Node {
     char pad0[4];
@@ -60,13 +51,8 @@ struct Part {
     s16 h3E;
 };
 
-struct Obj : C {
-    char pad4[0x34];
-    s16 h38;
-    char pad3A[0xE];
-    u32 flags;
-    PMF pm;
-    char pad58[8];
+struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     Part parts[10];
 };
 
@@ -83,15 +69,15 @@ void func_09CB9EE8_game_sub(Obj *o)
     f32 g;
 
     e = o->parts;
-    if (++o->h38 > 150) {
-        o->flags &= ~0x10;
-        PMF pm = &C::v7;
+    if (++o->unk38 > 150) {
+        o->unk48 &= ~0x10;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
         return;
     }
-    o->flags |= 0x10;
+    o->unk48 |= 0x10;
     done = 0;
     for (i = 0; i < 10; i++, e++) {
         if (e->n) {
@@ -122,10 +108,10 @@ void func_09CB9EE8_game_sub(Obj *o)
         }
     }
     if (done >= 10) {
-        o->flags &= ~0x10;
-        PMF pm2 = &C::v7;
+        o->unk48 &= ~0x10;
+        PMF pm2 = &Unk09D19760_19030_0::vfunc_24;
         if (pm2) {
-            o->pm = pm2;
+            o->unk4C = pm2;
         }
     }
 }

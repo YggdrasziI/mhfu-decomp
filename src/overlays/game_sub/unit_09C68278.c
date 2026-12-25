@@ -11,12 +11,12 @@ typedef unsigned char u8;
 extern s16 D_09CE95B0_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
-extern void func_09C56F68_game_sub(char *);
+extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
-void func_09C68278_game_sub(char *p) {
-    char *e = p + 0x60;
+void func_09C68278_game_sub(Unk09D19760_19030_0 *p) {
+    char *e = (char *)p + 0x60;
     s16 i;
-    s16 n = D_09CE95B0_game_sub[*(u8 *)(p + 0x24)];
+    s16 n = D_09CE95B0_game_sub[p->unk24];
 
     i = 0;
     if (n > 0) {

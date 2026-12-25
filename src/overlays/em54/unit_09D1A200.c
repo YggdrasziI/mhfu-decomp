@@ -17,12 +17,8 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char *vt;
-    char pad4[9];
-    u8 kind;
-    char padE[0x76];
-    char *node;
-    char pad88[0x78];
+    Unk09C18FD0_502C base;
+    char padE0[0x20];
     Part part[6];
 } Obj;
 
@@ -30,7 +26,7 @@ extern Unk09C18FD0 *D_09C18FD0;
 extern char D_089BEB90;
 extern s16 D_09D350A0_em54[];
 extern void func_09B66CF8(Unk09C18FD0 *, char *);
-extern void *func_09B67110(void *, s16);
+extern void *func_09B67110(Unk09C18FD0_502C *, s16);
 extern void func_09B67160(s32);
 
 Obj *func_09D1A200_em54(Obj *o, s16 flag) {
@@ -39,18 +35,18 @@ Obj *func_09D1A200_em54(Obj *o, s16 flag) {
     s16 n;
 
     if (o != 0) {
-        o->vt = &D_089BEB90;
+        *(char **)(char **)&o->base.unk0 = &D_089BEB90;
         e = o->part;
-        if (o->node != 0) {
-            func_09B66CF8(D_09C18FD0, o->node);
+        if (((char *)o->base.unk84) != 0) {
+            func_09B66CF8(D_09C18FD0, ((char *)o->base.unk84));
         }
-        n = D_09D350A0_em54[o->kind];
+        n = D_09D350A0_em54[o->base.unkD];
         for (i = 0; i < n; i++, e++) {
             if (e->node != 0) {
                 func_09B66CF8(D_09C18FD0, e->node);
             }
         }
-        func_09B67110(o, 0);
+        func_09B67110((Unk09C18FD0_502C *)o, 0);
         if (flag > 0) {
             func_09B67160((s32)o);
         }

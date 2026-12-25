@@ -4,6 +4,8 @@
  * VFPU helpers as in unit_09C572D0.c and unit_09C660A0.cpp.
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -23,11 +25,9 @@ typedef struct Src {
 } Src;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;          /* 0x2C */
-    char *unk30;        /* 0x30 */
+    Unk089BE1D0 base;
     Src *src;           /* 0x34 */
-    char pad38[2];
+    char pad38[0x2];
     s16 h3A;            /* 0x3A */
     u16 h3C;            /* 0x3C */
 } Obj;
@@ -158,7 +158,7 @@ void func_09CCA5D0_game_sub(Obj *o) {
             rot_x(&m, 6.2831855f * (360.0f * (f32)-o->h3A / 65536.0f / 360.0f));
         }
         rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)o->h3C / 65536.0f / 360.0f));
-        func_08862354(&m, o->mdl + 0x10);
-        func_0886171C(o->mdl, 0, o->unk30, o->src->ids[i * 2]);
+        func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+        func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), o->src->ids[i * 2]);
     }
 }

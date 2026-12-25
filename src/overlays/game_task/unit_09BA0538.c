@@ -11,7 +11,7 @@ typedef unsigned char u8;
 extern s16 D_09C0BA58_game_task[];
 extern Unk09D19760 *D_09D19760;
 extern void func_09C33870(Unk09D19760 *, s32, s32);
-extern void func_09C56F68(char *);
+extern void func_09C56F68(Unk09D19760_19030_0 *);
 
 void func_09BA0538_game_task(char *p) {
     s16 i;
@@ -31,5 +31,5 @@ void func_09BA0538_game_task(char *p) {
             q += 0x50;
         } while (i < n);
     }
-    func_09C56F68(p);
+    func_09C56F68((Unk09D19760_19030_0 *)p);
 }

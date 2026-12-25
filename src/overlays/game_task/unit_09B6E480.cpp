@@ -39,7 +39,7 @@ extern f32 D_09BFEE70_game_task;
 extern F2 D_09BFEE78_game_task;
 extern f32 D_09BFEE80_game_task;
 extern s32 __ptmf_test(f32 *);
-extern u8 func_09B72570_game_task(char *);
+extern u8 func_09B72570_game_task(Unk09C18FD0_502C *);
 extern void func_09B70CA8_game_task(char *);
 extern void func_09B72498_game_task(Unk09C18FD0_502C *);
 
@@ -90,7 +90,7 @@ void func_09B6E480_game_task(Unk09C18FD0_502C *o) {
     }
     row = &D_09BFE6E0_game_task[o->unkD];
     if (o->unk8B == 0xFE) {
-        if (func_09B72570_game_task((char *)o) != 0) {
+        if (func_09B72570_game_task(o) != 0) {
             set_E68((char *)o);
             return;
         }

@@ -49,11 +49,8 @@ typedef struct Sub {
 } Sub;
 
 typedef struct Obj {
-    char pad0[0x18];
-    u16 h18;
-    char pad1A[0xA8];
-    s16 timer;
-    char padC4[0x3C];
+    Unk09C18FD0_502C base;
+    char padE0[0x20];
     Sub sub;
 } Obj;
 
@@ -135,7 +132,7 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
     mdl = D_09D19760->unk19040[0];
     pal = D_09D19760->unk19460[0];
     k = 1;
-    if (o->h18 != cur_id(D_089CC438)) {
+    if (o->base.unk18 != cur_id(D_089CC438)) {
         return;
     }
     switch (sub->state) {
@@ -150,7 +147,7 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
         k = 2;
         keys = D_09D375E0_em54;
         keys2 = D_09D37608_em54;
-        t = o->timer;
+        t = *(s16 *)&o->base.unkC2;
         fa = 0.25f * (t & 3);
         fb = 0.25f * (t / 4);
         *D_089CC000 = (*(s32 *)&fa >> 8) | 0x4A000000;
@@ -174,12 +171,12 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = ANG(sub->ang);
-        func_08852114(D_089CC438, (f32)o->timer, keys, &scale);
+        func_08852114(D_089CC438, (f32)*(s16 *)&o->base.unkC2, keys, &scale);
         scale.x *= sub->scale;
         scale.y *= sub->scale;
         func_08861E9C(&scale, &rot, &arg1->pos, 3, &m);
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
-        func_088522CC(D_089CC438, keys2, o->timer, &col);
+        func_088522CC(D_089CC438, keys2, *(s16 *)&o->base.unkC2, &col);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         func_08861D7C(mdl, pal, &m, mode, k, col);

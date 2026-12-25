@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern void func_09B81258_game_task(char *);
+extern void func_09B81258_game_task(Unk09C18FD0_502C *);
 
 static inline void link(Unk09C18FD0_502C *p) {
     Unk09C18FD0 *g;
@@ -46,7 +46,7 @@ void func_09B81140_game_task(Unk09C18FD0_502C *o) {
     case 0x29:
     case 0x37:
     case 0x38:
-        func_09B81258_game_task((char *)o);
+        func_09B81258_game_task(o);
         break;
     }
     o->unk8A = 0;

@@ -39,22 +39,6 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    u8 b2A;
-    u8 b2B;
-    char *mdl;
-    char *unk30;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-    f32 scale;
-    u8 b40;
-} Obj;
-
 typedef struct Obj2 {
     char pad0[0x10];
     f32 x;
@@ -225,7 +209,7 @@ static inline void mtx_rot_z(Mtx *m, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
+void func_09C59438_game_sub(Unk09D19760_19030_0 *o, Obj2 *arg1) {
     u32 col;
     f32 fa;
     f32 fb;
@@ -249,7 +233,7 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
     k = 1;
     fa = 0.0f;
     fb = 0.0f;
-    switch (o->kind) {
+    switch (o->unk24) {
     case 0:
     case 1:
         *D_089CC000 = 0xDBFF8007;
@@ -257,14 +241,14 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
         scale.x = 1.0f;
         scale.y = 1.0f;
         scale.z = 1.0f;
-        if (o->kind == 0) {
+        if (o->unk24 == 0) {
             r = 0xFF;
             idx = -1;
             g = r;
             b = r;
         } else {
             func_09C56FB0_game_sub(o, &scale);
-            idx = func_09C34250_game_sub(D_09D19760_game_sub, o->b40);
+            idx = func_09C34250_game_sub(D_09D19760_game_sub, o->unk40);
         }
         az = scale.z;
         ay = scale.y;
@@ -273,25 +257,25 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
         m.m[0] = ax;
         m.m[5] = ay;
         m.m[10] = az;
-        t = o->kind;
-        rz = (o->b2A << 8) + o->b2B;
+        t = o->unk24;
+        rz = (o->unk2A << 8) + o->unk2B;
         rot_z(&m, ANG(rz));
-        rot_y(&m, ANG((u16)o->h3A));
-        mode = o->h38 / 2;
+        rot_y(&m, ANG((u16)o->unk3A));
+        mode = o->unk38 / 2;
         fa = 0.0f;
         fb = 0.125f * t;
         break;
     case 2:
         *D_089CC000 = 0xDBFF8007;
         D_089CC000 += 1;
-        ay = 0.7f * o->scale;
-        ax = 0.1f * o->scale;
+        ay = 0.7f * o->unk3C;
+        ax = 0.1f * o->unk3C;
         mtx_identity(&m);
         m.m[10] = ay;
         m.m[0] = ax;
         m.m[5] = ax;
-        rot_zxy(&m, ANG(o->b2A << 8), ANG(o->b2B << 8), ANG(o->h3A));
-        mode = o->h38 / 2;
+        rot_zxy(&m, ANG(o->unk2A << 8), ANG(o->unk2B << 8), ANG(o->unk3A));
+        mode = o->unk38 / 2;
         fa = 0.75f;
         r = 0xFF;
         fb = 0.25f;
@@ -302,32 +286,32 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
     case 3:
         *D_089CC000 = 0xDBFFC007;
         D_089CC000 += 1;
-        mode = o->h38 / 2 + 0x61;
-        scale.x = o->scale;
-        scale.y = o->scale;
-        scale.z = o->scale;
+        mode = o->unk38 / 2 + 0x61;
+        scale.x = o->unk3C;
+        scale.y = o->unk3C;
+        scale.z = o->unk3C;
         mtx_identity(&m);
         m.m[0] = scale.x;
         m.m[5] = scale.y;
         m.m[10] = scale.z;
-        rot_zxy(&m, ANG(o->b2B << 8), ANG(o->h3A), ANG(o->b2A << 8));
-        if (o->b29 == 0) {
+        rot_zxy(&m, ANG(o->unk2B << 8), ANG(o->unk3A), ANG(o->unk2A << 8));
+        if (o->unk29 == 0) {
             fa = 0.75f;
             fb = 0.25f;
         } else {
             fa = 0.0f;
             fb = 0.0f;
         }
-        idx = func_09C34250_game_sub(D_09D19760_game_sub, o->b40);
+        idx = func_09C34250_game_sub(D_09D19760_game_sub, o->unk40);
         break;
     case 4:
         *D_089CC000 = 0xDBFF0006;
         D_089CC000 += 1;
-        mode = o->h38 / 2 + 0x1B;
-        scale.x = o->scale;
-        scale.y = o->scale;
-        scale.z = o->scale;
-        if (o->b2A == 1) {
+        mode = o->unk38 / 2 + 0x1B;
+        scale.x = o->unk3C;
+        scale.y = o->unk3C;
+        scale.z = o->unk3C;
+        if (o->unk2A == 1) {
             r = 0xFF;
             fb = 0.0f;
             idx = -1;
@@ -337,7 +321,7 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
             fa = 0.125f;
         } else {
             func_09C56FB0_game_sub(o, &scale);
-            idx = func_09C34250_game_sub(D_09D19760_game_sub, o->b40);
+            idx = func_09C34250_game_sub(D_09D19760_game_sub, o->unk40);
             fa = 0.0f;
             fb = 0.0f;
         }
@@ -348,42 +332,42 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
         m.m[0] = ax;
         m.m[5] = ay;
         m.m[10] = az;
-        rot_z(&m, ANG(o->h3A));
+        rot_z(&m, ANG(o->unk3A));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         break;
     case 5:
     case 7:
         *D_089CC000 = 0xDBFF8007;
         D_089CC000 += 1;
-        if (o->kind == 5) {
+        if (o->unk24 == 5) {
             mode = 0x35;
             d = 24.0f;
         } else {
             mode = 0x4C;
             d = 24.0f;
         }
-        ax = o->scale;
+        ax = o->unk3C;
         mtx_identity(&m);
         m.m[0] = ax;
         m.m[5] = ax;
         m.m[10] = ax;
-        rot_y(&m, ANG(o->h3A));
+        rot_y(&m, ANG(o->unk3A));
         r = 0xFF;
         fa = 0.0f;
         idx = -1;
         g = r;
         b = r;
-        fb = o->h38 * (0.125f / d);
+        fb = o->unk38 * (0.125f / d);
         break;
     case 6:
         k = 2;
-        func_08852114(D_089CC438, o->h38 / 2.0f, D_09CE5558_game_sub, &scale);
-        scale.x *= o->scale;
-        scale.y *= o->scale;
-        scale.z *= o->scale;
+        func_08852114(D_089CC438, o->unk38 / 2.0f, D_09CE5558_game_sub, &scale);
+        scale.x *= o->unk3C;
+        scale.y *= o->unk3C;
+        scale.z *= o->unk3C;
         *D_089CC000 = 0xDBFF0006;
         D_089CC000 += 1;
-        mode = o->b2A + 0x20;
+        mode = o->unk2A + 0x20;
         az = scale.z;
         ay = scale.y;
         ax = scale.x;
@@ -403,7 +387,7 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
         mode = 0x27;
         *D_089CC000 = 0xDBFF0006;
         D_089CC000 += 1;
-        ax = o->scale;
+        ax = o->unk3C;
         mtx_identity(&m);
         m.m[0] = ax;
         m.m[5] = ax;
@@ -420,19 +404,19 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
     case 11:
         *D_089CC000 = 0xDBFF8007;
         D_089CC000 += 1;
-        ax = o->scale;
+        ax = o->unk3C;
         mtx_identity(&m);
         m.m[0] = ax;
         m.m[5] = ax;
         m.m[10] = ax;
-        rot_xyz(&m, ANG(o->b2B << 8), ANG(o->h3A), ANG(o->b2A << 8));
-        mode = o->h38 / 2 + 0x86;
+        rot_xyz(&m, ANG(o->unk2B << 8), ANG(o->unk3A), ANG(o->unk2A << 8));
+        mode = o->unk38 / 2 + 0x86;
         idx = -1;
-        if (o->kind == 9) {
+        if (o->unk24 == 9) {
             r = 0xFF;
             g = r;
             b = r;
-        } else if (o->kind == 10) {
+        } else if (o->unk24 == 10) {
             r = 0x5F;
             g = r;
             b = r;
@@ -447,12 +431,12 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
         D_089CC000 += 1;
         mode = 0;
         k = 2;
-        func_08852114(D_089CC438, o->h38 / 2.0f, D_09CE55A0_game_sub, &scale);
-        scale.x = o->scale;
-        scale.y = o->scale;
-        scale.z = o->scale;
+        func_08852114(D_089CC438, o->unk38 / 2.0f, D_09CE55A0_game_sub, &scale);
+        scale.x = o->unk3C;
+        scale.y = o->unk3C;
+        scale.z = o->unk3C;
         idx = -2;
-        func_088522CC(D_089CC438, D_09CE55C8_game_sub, (s32)(o->h38 / 2.0f), &col);
+        func_088522CC(D_089CC438, D_09CE55C8_game_sub, (s32)(o->unk38 / 2.0f), &col);
         az = scale.z;
         ay = scale.y;
         ax = scale.x;
@@ -487,16 +471,16 @@ void func_09C59438_game_sub(Obj *o, Obj2 *arg1) {
         }
         a = 0xFF;
     }
-    func_08862354(&m, o->mdl + 0x10);
-    func_08862D34(o->mdl, (u16)mode, (u8)k);
-    func_088629DC(o->mdl, (u16)mode, r, g, b);
-    func_08862BB8(o->mdl, (u16)mode, a);
-    func_0886171C(o->mdl, 0, o->unk30, (u8)mode);
-    if (o->kind == 0) {
+    func_08862354(&m, ((char *)o->unk2C) + 0x10);
+    func_08862D34(((char *)o->unk2C), (u16)mode, (u8)k);
+    func_088629DC(((char *)o->unk2C), (u16)mode, r, g, b);
+    func_08862BB8(((char *)o->unk2C), (u16)mode, a);
+    func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
+    if (o->unk24 == 0) {
         mtx_rot_z(&m2, 3.1415927f);
         mul33(&m, &m2, (char *)&m);
-        func_08862354(&m, o->mdl + 0x10);
-        func_0886171C(o->mdl, 0, o->unk30, (u8)mode);
+        func_08862354(&m, ((char *)o->unk2C) + 0x10);
+        func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
     }
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;

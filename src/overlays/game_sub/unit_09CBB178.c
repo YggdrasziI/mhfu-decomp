@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBB178_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_stage.h"
@@ -42,10 +43,10 @@ typedef struct Area {
 } Area;
 
 typedef struct Obj {
-    char pad0[0x34];
+    Unk089BE1D0 base;
     Area *area;     /* 0x34 */
     u16 t38;        /* 0x38 */
-    char pad3A[2];
+    char pad3A[0x2];
     f32 f3C;        /* 0x3C */
     Vec pos;        /* 0x40 */
 } Obj;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C5AEA8_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C5AEA8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -44,16 +45,16 @@ extern s32 *D_089CC000;
 extern volatile B4 D_09CE6368_game_sub;
 
 extern void func_08861D7C(s32 arg0, s32 arg1, Mtx *arg2, s32 arg3, s32 arg4, B4 arg5);
-extern void func_09C5B4E8_game_sub(char *arg0, Mtx *arg1, char *arg2, u8 arg3);
+extern void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *arg0, Mtx *arg1, char *arg2, u8 arg3);
 
-void func_09C5AEA8_game_sub(char *arg0, Ent *arg1) {
+void func_09C5AEA8_game_sub(Unk09D19760_19030_0 *arg0, Ent *arg1) {
     B4 col;
     Mtx m;
     f32 x;
     f32 y;
     f32 z;
 
-    func_09C5B4E8_game_sub(arg0, &m, arg0 + arg1->idx * 0x30 + 0x60, 1);
+    func_09C5B4E8_game_sub(arg0, &m, (char *)arg0 + arg1->idx * 0x30 + 0x60, 1);
     z = arg1->z;
     y = arg1->y;
     x = arg1->x;
@@ -63,7 +64,7 @@ void func_09C5AEA8_game_sub(char *arg0, Ent *arg1) {
     col = D_09CE6368_game_sub;
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    func_08861D7C(*(s32 *)(arg0 + 0x2C), *(s32 *)(arg0 + 0x30), &m, 0x3B, 1, col);
+    func_08861D7C((s32)arg0->unk2C, (s32)arg0->unk30, &m, 0x3B, 1, col);
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
 }

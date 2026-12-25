@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
 /* unit_09D2C018: module em17 (ULES01213)
@@ -18,17 +19,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Rec {
     s16 frame;
@@ -36,18 +27,8 @@ typedef struct Rec {
     f32 ang;
 } Rec;
 
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    char pad10[0x1C];
-    s32 h2C;
-    s32 h30;
-    char pad34[4];
-    s16 frame;
-    s16 count;
-    char pad3C[0x10];
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     f32 ang;
     char pad64[0xC];
     Vec scl;
@@ -83,9 +64,9 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -94,16 +75,16 @@ void func_09D2C018_em17(Obj *o) {
     u32 i;
 
     for (i = 0; i < 18; i++) {
-        if (o->frame == D_09D32120_em17[i].frame) {
+        if (o->unk38 == D_09D32120_em17[i].frame) {
             vec_set(&ang, 0.0f, o->ang + D_09D32120_em17[i].ang, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-            func_09CAD0F8(0x214D, o->h2C, o->h30, 0x11, &o->pos, &ang, &o->scl,
+            func_09CAD0F8(0x214D, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 0x11, &o->pos, &ang, &o->scl,
                           D_09D32030_em17, D_09D32088_em17, D_09D320C0_em17,
                           D_09D32118_em17[D_09D32120_em17[i].kind]);
-            o->count++;
+            o->unk3A++;
         }
     }
-    o->frame++;
-    if ((u32)o->count >= 18) {
+    o->unk38++;
+    if ((u32)o->unk3A >= 18) {
         set_pm(o);
     }
 }

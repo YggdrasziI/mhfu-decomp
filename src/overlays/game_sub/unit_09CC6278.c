@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC6278_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 
 /* func_09CC6278_game_sub (game_sub.ovl, ULES01213)
@@ -24,14 +25,12 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     u8 b34;
-    char pad35;
+    char pad35[0x1];
     s16 h36;
     s16 h38;
-    char pad3A[2];
+    char pad3A[0x2];
     f32 f3C;
     f32 x, y, z;
 } Obj;
@@ -124,7 +123,7 @@ void func_09CC6278_game_sub(Obj *o) {
     rot_z(&m, ANG(o->h38));
     v3_set(&m.m[12], o->x, o->y, o->z);
     mul33(&m, &m, b);
-    func_08862354(&m, o->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
     if (o->h36 < 4) {
         c = (u32)(255.0f * (o->h36 / 4.0f));
     } else {
@@ -137,7 +136,7 @@ void func_09CC6278_game_sub(Obj *o) {
     if (o->h36 < 6) {
         mode++;
     }
-    func_0886171C(o->mdl, 0, o->unk30, (u8)mode);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)mode);
     *D_089CC000 = 0xE0FFFFFF;
     D_089CC000 += 1;
     *D_089CC000 = 0xDBFF8007;

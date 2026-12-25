@@ -3,7 +3,7 @@
  * Bounds (hypothesis): one function, func_09CC7C20_game_sub.
  * VFPU helpers as in src/overlays/game_sub/unit_09C41B00.c and unit_09C572D0.c.
  */
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -97,26 +97,26 @@ static inline void mtx_mul3(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void func_09CC7C20_game_sub(char *o) {
+void func_09CC7C20_game_sub(Unk089BE1D0 *o) {
     Mtx m;
     Mtx r;
     u16 k;
     f32 x, y, z;
     f32 ax;
 
-    k = (*(u16 *)(o + 0x3A) >> 1) & 3;
-    z = *(f32 *)(o + 0x68);
-    y = *(f32 *)(o + 0x64);
-    x = *(f32 *)(o + 0x60);
+    k = (*(u16 *)((char *)o + 0x3A) >> 1) & 3;
+    z = *(f32 *)((char *)o + 0x68);
+    y = *(f32 *)((char *)o + 0x64);
+    x = *(f32 *)((char *)o + 0x60);
     mtx_identity(&m);
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)*(u16 *)(o + 0x3E) / 65536.0f / 360.0f));
-    ax = 6.2831855f * (360.0f * (f32)(u32)*(u16 *)(o + 0x3C) / 65536.0f / 360.0f);
+    rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)*(u16 *)((char *)o + 0x3E) / 65536.0f / 360.0f));
+    ax = 6.2831855f * (360.0f * (f32)(u32)*(u16 *)((char *)o + 0x3C) / 65536.0f / 360.0f);
     mtx_identity(&r);
     rot_x4(&r, ax);
     mtx_mul3(&m, &r, &m);
-    func_08862354(&m, *(char **)(o + 0x2C) + 0x10);
-    func_0886171C(*(char **)(o + 0x2C), 0, *(char **)(o + 0x30), (u8)(**(s16 **)(o + 0x34) + k));
+    func_08862354(&m, ((char *)o->unk2C) + 0x10);
+    func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)(**(s16 **)((char *)o + 0x34) + k));
 }

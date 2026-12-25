@@ -1,3 +1,5 @@
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 /* unit_09D1B990: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1B990_em75.
@@ -18,16 +20,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Owner {
     char pad0[0x94];
@@ -38,27 +31,12 @@ typedef struct Owner {
     u16 h324;
 } Owner;
 
-struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    char pad4[8];
-    Owner *owner;
-    Vec pos;
-    char pad20[0x1A];
-    s16 count;
-    char pad3C[0xC];
-    s32 flags;
-    PMF pm;
-    char pad58[8];
+struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     s16 anim;
-    char pad62[2];
+    char pad62[0x2];
     f32 time;
-    char pad68[8];
+    char pad68[0x8];
     Vec ang;
 };
 
@@ -81,19 +59,19 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 void func_09D1B990_em75(Obj *o) {
     o->time = 0.0f;
-    o->count = 0;
-    o->anim = o->owner->h324;
-    vec_set(&o->ang, 0.0f, ANG(o->owner->h1F4), 0.0f, 0.0f);
-    o->flags |= 0x10;
-    o->v6();
+    o->unk3A = 0;
+    o->anim = ((Owner *)o->unkC)->h324;
+    vec_set(&o->ang, 0.0f, ANG(((Owner *)o->unkC)->h1F4), 0.0f, 0.0f);
+    o->unk48 |= 0x10;
+    o->vfunc_20();
     set_pm(o);
 }
 

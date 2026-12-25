@@ -5,6 +5,7 @@
  * 3x3 part by the matrix at D_089CBBE4 + 0xC80 and draws the model.
  * Field names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 
 typedef unsigned char u8;
@@ -12,14 +13,6 @@ typedef int s32;
 typedef float f32;
 
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
-
-typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;      /* 0x2C */
-    char *unk30;    /* 0x30 */
-    char pad34[8];
-    f32 scale;      /* 0x3C */
-} Obj;
 
 typedef struct Obj2 {
     char pad0[0x10];
@@ -66,15 +59,15 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     }
 }
 
-void func_09C97258_game_sub(Obj *o, Obj2 *p) {
+void func_09C97258_game_sub(Unk09D19760_19030_0 *o, Obj2 *p) {
     Mtx m;
     s32 k;
     f32 sc, x, y, z;
 
     k = 0x76;
-    func_088629DC(o->mdl, k, 0xFF, 0xFF, 0xFF);
-    func_08862BB8(o->mdl, k, 0xFF);
-    sc = o->scale;
+    func_088629DC(((char *)o->unk2C), k, 0xFF, 0xFF, 0xFF);
+    func_08862BB8(((char *)o->unk2C), k, 0xFF);
+    sc = o->unk3C;
     mtx_identity(&m);
     m.m[0] = sc;
     m.m[5] = sc;
@@ -86,6 +79,6 @@ void func_09C97258_game_sub(Obj *o, Obj2 *p) {
     m.m[13] = y;
     m.m[14] = z;
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08862354(&m, o->mdl + 0x10);
-    func_0886171C(o->mdl, 0, o->unk30, (u8)k);
+    func_08862354(&m, ((char *)o->unk2C) + 0x10);
+    func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)k);
 }

@@ -6,6 +6,8 @@
  */
 
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -53,13 +55,11 @@ static inline void rot_y(float *m, float ang) {
 }
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *m2C;
-    char *m30;
+    Unk089BE1D0 base;
     s16 *m34;
-    char pad38[2];
+    char pad38[0x2];
     u8 b3A;
-    char pad3B;
+    char pad3B[0x1];
     u16 h3C;
     char pad3E[0x22];
     f32 x, y, z;
@@ -79,6 +79,6 @@ void func_09CC6B50_game_sub(Obj *o) {
     m[13] = y;
     m[14] = z;
     rot_y(m, 6.2831855f * (360.0f * (f32)o->h3C / 65536.0f / 360.0f));
-    func_08862354(m, o->m2C + 0x10);
-    func_0886171C(o->m2C, 0, o->m30, (u8)k);
+    func_08862354(m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)k);
 }

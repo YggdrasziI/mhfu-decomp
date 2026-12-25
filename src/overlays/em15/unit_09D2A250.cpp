@@ -10,34 +10,28 @@
 
 typedef int s32;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28();
-};
-
 extern "C" {
 
 extern void func_09B672F8(Unk09C18FD0_502C *, s32);
 
-void func_09D2A250_em15(Obj *obj) {
+void func_09D2A250_em15(Unk09C18FD0_502C *obj) {
     obj->vfunc_24();
 }
 
-void func_09D2A260_em15(Obj *obj) {
+void func_09D2A260_em15(Unk09C18FD0_502C *obj) {
     obj->vfunc_28();
 }
 
-void func_09D2A270_em15(Obj *obj) {
+void func_09D2A270_em15(Unk09C18FD0_502C *obj) {
     obj->vfunc_28();
 }
 
-void func_09D2A280_em15(Obj *obj) {
+void func_09D2A280_em15(Unk09C18FD0_502C *obj) {
     obj->vfunc_28();
 }
 
-void func_09D2A290_em15(s32 arg0, s32 arg1) {
-    func_09B672F8((Unk09C18FD0_502C *)arg0, arg1);
+void func_09D2A290_em15(Unk09C18FD0_502C *arg0, s32 arg1) {
+    func_09B672F8((Unk09C18FD0_502C *)(s32)arg0, arg1);
 }
 
 }

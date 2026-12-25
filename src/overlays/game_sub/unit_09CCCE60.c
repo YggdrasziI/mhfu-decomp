@@ -4,6 +4,8 @@
  * VFPU helpers as in unit_09C893B0.c.
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 typedef struct Mtx { float m[16]; } __attribute__((aligned(16))) Mtx;
 
@@ -54,13 +56,11 @@ static inline void rot_y(Mtx *m, float ang) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *p2C;
-    char *p30;
+    Unk089BE1D0 base;
     u16 ay;
-    char pad36[2];
+    char pad36[0x2];
     u32 f38;
-    char pad3C[4];
+    char pad3C[0x4];
     f32 x, y, z;
 } Obj;
 
@@ -78,8 +78,8 @@ void func_09CCCE60_game_sub(Obj *arg0) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(m.m, arg0->p2C + 0x10);
-    func_0886171C(arg0->p2C, 0, arg0->p30, 10);
+    func_08862354(m.m, ((char *)((char *)arg0->base.unk2C)) + 0x10);
+    func_0886171C(((char *)((char *)arg0->base.unk2C)), 0, ((char *)((char *)arg0->base.unk30)), 10);
     *D_089CC000 = 0x4B000000;
     D_089CC000 += 1;
 }

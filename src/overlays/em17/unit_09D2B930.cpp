@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -13,23 +14,10 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Obj {
-    char pad0[0x38];
-    s16 frame;
-    char pad3A[0x12];
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     f32 scale;
     f32 ang;
 } Obj;
@@ -45,18 +33,18 @@ extern f32 func_088526B4(Unk089CC438 *);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 void func_09D2B930_em17(Obj *o) {
-    o->frame = 0;
+    o->unk38 = 0;
     o->scale = 1.1f + 0.5f * func_088526B4(D_089CC438);
     o->ang = ANG(func_088900C4(D_08A631A0, 1));
     set_pm(o);
-    ((C *)o)->v6();
+    (o)->vfunc_20();
 }
 
 }

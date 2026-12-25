@@ -1,6 +1,7 @@
 /* unit_09B6A9A8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6A9A8_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 
@@ -21,26 +22,22 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char pad0[0xD];
-    u8 kind;
-    char padE[0x76];
-    char *node;     /* 0x84 */
-    char pad88[0x58];
+    Unk09C18FD0_502C base;
     Part parts[2];  /* 0xE0 */
 } Obj;
 
 extern Unk089CBFFC *D_089CBFFC;
 extern s8 D_09BFDF30_game_task[];
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
-extern void func_09B671B0_game_task(char *, s32);
+extern void func_09B671B0_game_task(Unk09C18FD0_502C *, s32);
 
 void func_09B6A9A8_game_task(Obj *o, s32 arg1) {
     Part *p;
     s32 i;
 
-    switch (D_09BFDF30_game_task[o->kind]) {
+    switch (D_09BFDF30_game_task[o->base.unkD]) {
     case 1:
-        switch (o->kind) {
+        switch (o->base.unkD) {
         case 0x16:
             p = o->parts;
             for (i = 0; i < 2; i++, p++) {
@@ -55,11 +52,11 @@ void func_09B6A9A8_game_task(Obj *o, s32 arg1) {
         }
         break;
     }
-    if (o->node != 0 && (s32)((*(s32 *)(o->node + 4) & 4) != 0) == 0) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)o->node, o->node + 0x20, 0);
+    if (((char *)o->base.unk84) != 0 && (s32)((*(s32 *)(((char *)o->base.unk84) + 4) & 4) != 0) == 0) {
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)((char *)o->base.unk84), ((char *)o->base.unk84) + 0x20, 0);
         if ((u8)arg1 == 0) {
-            *(s32 *)(o->node + 4) |= 4;
+            *(s32 *)(((char *)o->base.unk84) + 4) |= 4;
         }
     }
-    func_09B671B0_game_task((char *)o, arg1);
+    func_09B671B0_game_task((Unk09C18FD0_502C *)o, arg1);
 }

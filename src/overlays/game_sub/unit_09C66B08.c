@@ -9,13 +9,13 @@ typedef unsigned char u8;
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
-extern void func_09C56F68_game_sub(char *);
+extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
-void func_09C66B08_game_sub(char *p) {
-    char *q = p + 0x70;
+void func_09C66B08_game_sub(Unk09D19760_19030_0 *p) {
+    char *q = (char *)p + 0x70;
     s32 i;
 
-    switch (*(u8 *)(p + 0x24)) {
+    switch (p->unk24) {
     case 2:
         for (i = 0; i < 3; i++, q += 4) {
             if (*(s32 *)(q + 0x50) != 0) {

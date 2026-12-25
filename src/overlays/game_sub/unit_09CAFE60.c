@@ -15,14 +15,14 @@ typedef short s16;
 
 extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
-void func_09CAFE60_game_sub(char *o)
+void func_09CAFE60_game_sub(Unk09D19760_19030_0 *o)
 {
-    func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
-    *(s16 *)(o + 0x90) = 0;
-    *(s16 *)(o + 0x60) = 0;
-    *(s32 *)(o + 0xF0) = 0;
-    *(s32 *)(o + 0xF4) = 0;
-    *(s32 *)(o + 0xF8) = 0;
-    *(s32 *)(o + 0xFC) = 0;
-    *(s32 *)(o + 0x100) = 0;
+    func_09C56ED8_game_sub((Unk09D19760_19030_0 *)(char *)o);
+    *(s16 *)((char *)o + 0x90) = 0;
+    *(s16 *)((char *)o + 0x60) = 0;
+    *(s32 *)((char *)o + 0xF0) = 0;
+    *(s32 *)((char *)o + 0xF4) = 0;
+    *(s32 *)((char *)o + 0xF8) = 0;
+    *(s32 *)((char *)o + 0xFC) = 0;
+    *(s32 *)((char *)o + 0x100) = 0;
 }

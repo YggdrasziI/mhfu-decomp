@@ -6,6 +6,7 @@
  * Owns one pointer to virtual member {0, 0x20, 0} (C::v6) at 0x09D54798,
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 typedef int s32;
@@ -14,32 +15,9 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[0xC];
-    s32 h2C;
-    s32 h30;
-    char pad34[4];
-    s16 frame;
-    s16 count;
-    char pad3C[0x10];
-    PMF pm;
+typedef struct Obj : Unk09D19760_19030_0 {
     char pad58[0xC];
     f32 ang;
     s16 h68;
@@ -53,18 +31,18 @@ extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 void func_09D24650_em75(Obj *o) {
-    o->frame = 0;
-    o->count = 0;
+    o->unk38 = 0;
+    o->unk3A = 0;
     o->h68 = func_088900C4(D_08A631A0, 1) % 1 + 3;
     o->h6A = func_088900C4(D_08A631A0, 1) % 1 + 5;
-    ((C *)o)->v6();
+    (o)->vfunc_20();
     set_pm(o);
 }
 

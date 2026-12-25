@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBB840_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CBB840_game_sub (game_sub.ovl, ULES01213)
@@ -26,9 +27,9 @@ typedef struct Param {
 } Param;
 
 typedef struct Obj {
-    char pad0[0x34];
+    Unk089BE1D0 base;
     Param *prm;     /* 0x34 */
-    char pad38[0x50 - 0x38];
+    char pad38[0x18];
     u16 limit;      /* 0x50 */
     u16 count;      /* 0x52 */
     u16 h54;        /* 0x54 */

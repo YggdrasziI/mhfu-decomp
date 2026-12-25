@@ -7,60 +7,39 @@
  * func_09C76990_game_sub.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0x24];
-    u8 b24;
-    char pad25[4];
-    u8 b29;
-    u8 b2A;
-    char pad2B[0xD];
-    s16 h38;
-    char pad3A[0xE];
-    s32 flags;
-    PMF pm;
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-extern void func_09C76990_game_sub(Obj *o);
-extern void func_09C78C78_game_sub(Obj *o);
+extern void func_09C76990_game_sub(Unk09D19760_19030_0 *o);
+extern void func_09C78C78_game_sub(Unk09D19760_19030_0 *o);
 
-static inline bool test_flag(Obj *o) {
-    return (o->flags & 2) != 0;
+static inline bool test_flag(Unk09D19760_19030_0 *o) {
+    return (o->unk48 & 2) != 0;
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+static inline void set_pm(Unk09D19760_19030_0 *o) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
-void func_09C76838_game_sub(Obj *o) {
+void func_09C76838_game_sub(Unk09D19760_19030_0 *o) {
     if ((u8)!test_flag(o) == 0) {
         set_pm(o);
         return;
     } else {
-        o->b2A = 0;
-        o->b29 = 0;
-        o->h38 = 0;
-        if (o->b24 != 2) {
+        o->unk2A = 0;
+        o->unk29 = 0;
+        o->unk38 = 0;
+        if (o->unk24 != 2) {
             func_09C76990_game_sub(o);
         } else {
             func_09C78C78_game_sub(o);

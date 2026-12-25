@@ -17,17 +17,6 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
-typedef struct Obj {
-    char pad0[0x18];
-    u16 id;         /* 0x18 */
-    char pad1A[0x26];
-    Vec pos;        /* 0x40 */
-    char pad50[0x3A];
-    u8 b8A;
-    char pad8B[0x39];
-    s16 hC4;
-} Obj;
-
 typedef struct Part {
     char pad0[0x20];
     Vec pos;        /* 0x20 */
@@ -72,8 +61,8 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline u8 is_local(Obj *o) {
-    return o->id == cur_id(D_089CC438);
+static inline u8 is_local(Unk09C18FD0_502C *o) {
+    return o->unk18 == cur_id(D_089CC438);
 }
 
 static inline void ge_cmd(u32 w) {
@@ -99,7 +88,7 @@ static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
     m->m[10] = z;
 }
 
-void func_09B856F0_game_task(Obj *o, Part *p) {
+void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
     Mtx m;
     Vec s;
     Unk09A4F060_0 *q;
@@ -117,30 +106,30 @@ void func_09B856F0_game_task(Obj *o, Part *p) {
     v = 0.0f;
     mdl = q->unk1D0;
     tex = q->unk70;
-    switch (o->b8A) {
+    switch (o->unk8A) {
     case 0:
         break;
     case 1:
     case 2:
         s.x = 1.0f;
         s.z = 1.0f;
-        if (o->hC4 < 0xF) {
-            v = 1.0f - 0.3f * ((f32)o->hC4 / 15.0f);
-        } else if (o->hC4 < 0x1E) {
-            v = 0.7f - 0.2f * ((f32)(o->hC4 - 0xF) / 15.0f);
+        if (o->unkC4 < 0xF) {
+            v = 1.0f - 0.3f * ((f32)o->unkC4 / 15.0f);
+        } else if (o->unkC4 < 0x1E) {
+            v = 0.7f - 0.2f * ((f32)(o->unkC4 - 0xF) / 15.0f);
         } else {
             v = 0.5f;
         }
-        if (o->hC4 > 0x3D) {
+        if (o->unkC4 > 0x3D) {
             s.y = 0.16f;
-        } else if (o->hC4 > 0xF) {
-            s.y = 1.0f - 0.84f * sin_vfpu(1.5707964f * (f32)(o->hC4 - 0xF) / 46.0f);
+        } else if (o->unkC4 > 0xF) {
+            s.y = 1.0f - 0.84f * sin_vfpu(1.5707964f * (f32)(o->unkC4 - 0xF) / 46.0f);
         } else {
             s.y = 1.0f;
         }
         break;
     case 3:
-        k = 1.0f - (f32)o->hC4 / 5.0f;
+        k = 1.0f - (f32)o->unkC4 / 5.0f;
         s.x = k;
         s.z = k;
         s.y = 0.16f * k;
@@ -155,11 +144,11 @@ void func_09B856F0_game_task(Obj *o, Part *p) {
     case 6:
         s.y = 0.0f;
         s.z = 0.0f;
-        s.x = 1.0f - (f32)(5 - o->hC4) / 5.0f;
+        s.x = 1.0f - (f32)(5 - o->unkC4) / 5.0f;
         break;
     }
     n = D_09A4F060->unk0->vfunc_28()->unk14[0];
-    if (o->b8A < 3) {
+    if (o->unk8A < 3) {
         char *mdl2 = D_09D19760->unk19040[0];
         char *tex2 = D_09D19760->unk19460[0];
 
@@ -169,10 +158,10 @@ void func_09B856F0_game_task(Obj *o, Part *p) {
         func_08862354(&m, mdl2 + 0x10);
         func_0886171C(mdl2, 0, tex2, 0x74);
     }
-    if (o->b8A != 4 && o->b8A != 5 && o->b8A != 6) {
+    if (o->unk8A != 4 && o->unk8A != 5 && o->unk8A != 6) {
         ge_cmd(0xDBFF4007);
         mtx_scale(&m, s.x, s.y, s.z);
-        mtx_trans(&m, o->pos.x, 2.0f + o->pos.y, o->pos.z);
+        mtx_trans(&m, o->unk40[0], 2.0f + o->unk40[1], o->unk40[2]);
         t = v;
         ge_cmd((*(s32 *)&t >> 8) | 0x4B000000);
         func_08862354(&m, mdl + 0x10);
@@ -181,19 +170,19 @@ void func_09B856F0_game_task(Obj *o, Part *p) {
         func_08862BB8(mdl, n + 1, 0xFF);
         ge_cmd(0xDBFF8007);
         mtx_scale(&m, s.x, s.y, s.z);
-        mtx_trans(&m, o->pos.x, 2.0f + o->pos.y, o->pos.z);
+        mtx_trans(&m, o->unk40[0], 2.0f + o->unk40[1], o->unk40[2]);
         func_08862354(&m, mdl + 0x10);
         func_0886171C(mdl, 0, tex, (u8)(n + 1));
         ge_cmd(0x4B000000);
     }
     ge_cmd(0xDBFF8007);
-    if ((u32)(o->b8A - 3) < 4) {
+    if ((u32)(o->unk8A - 3) < 4) {
         mtx_identity(&m);
         k = 1.0f - s.x;
         m.m[0] = k;
         m.m[5] = k;
         m.m[10] = k;
-        mtx_trans(&m, o->pos.x, o->pos.y, o->pos.z);
+        mtx_trans(&m, o->unk40[0], o->unk40[1], o->unk40[2]);
         func_08862354(&m, mdl + 0x10);
         func_0886171C(mdl, 0, tex, (u8)(n + 2));
     }

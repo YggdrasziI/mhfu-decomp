@@ -1,4 +1,5 @@
 /* func_09C79E50_game_sub (game_sub.ovl, ULES01213) */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_camera.h"
@@ -16,21 +17,21 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_08814048(Unk089CBBE4 *, Unk09A652A0 *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09C79E50_game_sub(char *p) {
+void func_09C79E50_game_sub(Unk09D19760_19030_0 *p) {
     s32 n;
     char **slot;
     s32 i;
     char *e;
     u8 kind;
 
-    slot = (char **)(p + 0x60);
-    kind = *(u8 *)(p + 0x24);
+    slot = (char **)((char *)p + 0x60);
+    kind = p->unk24;
     n = D_09CEC118_game_sub[kind];
 
     if (kind == 2 || kind == 8 || kind == 9) {
-        if (*(u8 *)(p + 0x2B) == 1
-            && (s32)(*(u16 *)(*(char **)(p + 0xC) + 0x1E6) == D_089CC438->unk28) == 1
-            && (u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)*(char **)(p + 0xC)) == 1) {
+        if (p->unk2B == 1
+            && (s32)(*(u16 *)(((char *)p->unkC) + 0x1E6) == D_089CC438->unk28) == 1
+            && (u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)((char *)p->unkC)) == 1) {
             return;
         }
     }

@@ -24,19 +24,7 @@ typedef struct Sub {
 } Sub;
 
 typedef struct Obj {
-    char pad0[0xD];
-    u8 kind;        /* 0x0D */
-    char padE[0xA];
-    u16 id;         /* 0x18 */
-    char pad1A[0x76];
-    s32 rx;         /* 0x90 */
-    s32 ry;
-    s32 rz;
-    char pad9C[4];
-    Vec vel;        /* 0xA0 */
-    char padB0[0x12];
-    s16 timer;      /* 0xC2 */
-    char padC4[0x1C];
+    Unk09C18FD0_502C base;
     u8 bE0;
     char padE1[0xF];
     Sub sub;        /* 0xF0 */
@@ -272,14 +260,14 @@ static inline f32 sqrt_vfpu(f32 x) {
 
 #define TO_ANG(x) ((u16)(s32)(0.5f + 65536.0f * (x) / 6.2831855f))
 
-#define IS_LOCAL(o) ((o)->id == D_089CC438->unk6AF0E)
+#define IS_LOCAL(o) ((o)->unk18 == D_089CC438->unk6AF0E)
 
 static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
 static inline u8 is_local(Obj *o) {
-    return o->id == cur_id(D_089CC438);
+    return o->base.unk18 == cur_id(D_089CC438);
 }
 
 static inline void tex_scale(f32 v, f32 u) {
@@ -317,14 +305,14 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
             break;
         }
     }
-    t = &D_09BFE6E0_game_task[o->kind];
+    t = &D_09BFE6E0_game_task[o->base.unkD];
     if (t->mdl == 0xFF) {
         return;
     }
     mdl = D_09D19760->unk19040[0];
     tex = D_09D19760->unk19460[0];
     if (t->mdl == 0x62) {
-        if (o->timer > 0xE) {
+        if (*(s16 *)&o->base.unkC2 > 0xE) {
             return;
         }
         tex_scale(0.375f, 0.5f);
@@ -334,8 +322,8 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
         m.m[0] = 2.25f;
         m.m[5] = 2.25f;
         m.m[10] = 2.25f;
-        rot_z(&m, RAD(o->rz));
-        n = t->mdl + o->timer;
+        rot_z(&m, RAD(o->base.unk90[2]));
+        n = t->mdl + *(s16 *)&o->base.unkC2;
         dl[1] = 0xDBFF8007;
         D_089CC000++;
     } else {
@@ -343,13 +331,13 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
         n = t->mdl;
     }
     if (e->b0 == 0) {
-        pitch = atan2_vfpu(-o->vel.y, sqrt_vfpu(o->vel.x * o->vel.x + o->vel.z * o->vel.z));
-        yaw = atan2_vfpu(o->vel.x, o->vel.z);
-        o->rx = TO_ANG(pitch);
-        o->ry = TO_ANG(yaw);
+        pitch = atan2_vfpu(-o->base.unkA0[1], sqrt_vfpu(o->base.unkA0[0] * o->base.unkA0[0] + o->base.unkA0[2] * o->base.unkA0[2]));
+        yaw = atan2_vfpu(o->base.unkA0[0], o->base.unkA0[2]);
+        o->base.unk90[0] = TO_ANG(pitch);
+        o->base.unk90[1] = TO_ANG(yaw);
     }
-    rot_x(&m, RAD(o->rx));
-    rot_y(&m, RAD(o->ry));
+    rot_x(&m, RAD(o->base.unk90[0]));
+    rot_y(&m, RAD(o->base.unk90[1]));
     z = p->pos.z;
     y = p->pos.y;
     x = p->pos.x;

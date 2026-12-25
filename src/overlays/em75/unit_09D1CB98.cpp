@@ -27,36 +27,14 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Obj {
-    char pad0[0xC];
-    char *owner;    /* 0x0C */
-    Vec pos;        /* 0x10 */
-    char pad20[4];
-    u8 kind;        /* 0x24 */
-    char pad25[7];
-    char *w2C;      /* 0x2C */
-    char *w30;      /* 0x30 */
-    char pad34[4];
-    s16 frame;      /* 0x38 */
-    char pad3A[0x12];
-    PMF pm;         /* 0x4C */
-    char pad58[8];
+struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     s16 action;     /* 0x60 */
-    char pad62[2];
+    char pad62[0x2];
     f32 scale;      /* 0x64 */
-    char pad68[8];
+    char pad68[0x8];
     Vec off;        /* 0x70 */
     Vec off2;       /* 0x80 */
     Vec ang;        /* 0x90 */
@@ -155,10 +133,10 @@ static inline void vec_scale(Vec *v, f32 s) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
 
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -177,30 +155,30 @@ void func_09D1CB98_em75(Obj *o) {
     Vec scl;
     Mtx *m;
 
-    func_08865F24((UnkObj_A *)o->owner, &o->pos, D_09D52498_em75[o->kind]);
-    m = func_08865F68((UnkObj_A *)o->owner, (s16)D_09D52498_em75[o->kind]);
+    func_08865F24((UnkObj_A *)((char *)o->unkC), (Vec *)o->unk10, D_09D52498_em75[o->unk24]);
+    m = func_08865F68((UnkObj_A *)((char *)o->unkC), (s16)D_09D52498_em75[o->unk24]);
     vec_xform(m, &o->off, &off);
-    vec_add(&off, &o->pos, &o->pos);
+    vec_add(&off, (Vec *)o->unk10, (Vec *)o->unk10);
     vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
     vec_set(&scl, o->scale, o->scale, o->scale, 0.0f);
-    if (o->frame == 0) {
-        vec_add(&o->off2, &D_09D524C0_em75[o->kind], &off);
-        func_09CAE598(0x110D, (UnkObj_A *)o->owner, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x5C, 8,
-                      D_09D524A8_em75[o->kind], &off, &ang, &scl, D_09D520D8_em75, D_09D52100_em75);
+    if (o->unk38 == 0) {
+        vec_add(&o->off2, &D_09D524C0_em75[o->unk24], &off);
+        func_09CAE598(0x110D, (UnkObj_A *)((char *)o->unkC), get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x5C, 8,
+                      D_09D524A8_em75[o->unk24], &off, &ang, &scl, D_09D520D8_em75, D_09D52100_em75);
     }
-    if (o->frame == 2) {
-        vec_scale(&scl, D_09D524F0_em75[o->kind]);
-        func_09CAE3D0(0x100D, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x58, 8, &o->pos, &ang, &scl,
+    if (o->unk38 == 2) {
+        vec_scale(&scl, D_09D524F0_em75[o->unk24]);
+        func_09CAE3D0(0x100D, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x58, 8, (Vec *)o->unk10, &ang, &scl,
                       D_09D52120_em75, D_09D52158_em75);
         vec_set(&scl, o->scale, o->scale, o->scale, 0.0f);
-        vec_scale(&scl, D_09D52550_em75[o->kind]);
-        func_08865F24((UnkObj_A *)o->owner, &pos, D_09D52540_em75[o->kind]);
-        pos.y = 10.0f + *(f32 *)(o->owner + 0x2CC);
+        vec_scale(&scl, D_09D52550_em75[o->unk24]);
+        func_08865F24((UnkObj_A *)((char *)o->unkC), &pos, D_09D52540_em75[o->unk24]);
+        pos.y = 10.0f + *(f32 *)(((char *)o->unkC) + 0x2CC);
         func_09CAE3D0(0xC, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x2A, 8, &pos, &ang, &scl,
                       D_09D52290_em75, D_09D522B8_em75);
         vec_set(&scl, o->scale, o->scale, o->scale, 0.0f);
-        vec_scale(&scl, D_09D52560_em75[o->kind]);
-        pos.y = *(f32 *)(o->owner + 0x2CC);
+        vec_scale(&scl, D_09D52560_em75[o->unk24]);
+        pos.y = *(f32 *)(((char *)o->unkC) + 0x2CC);
         func_09CAD878(0x106D, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x84, 0xE, &pos, &ang, &scl,
                       D_09D522D8_em75, D_09D52398_em75, D_09D52438_em75, D_09D52470_em75);
         func_09CAD878(0x106D, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x84, 0xE, &pos, &ang, &scl,
@@ -210,24 +188,24 @@ void func_09D1CB98_em75(Obj *o) {
         func_09CAD878(0x106D, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x84, 0xE, &pos, &ang, &scl,
                       D_09D52360_em75, D_09D52410_em75, D_09D52438_em75, D_09D52470_em75);
     }
-    if ((o->frame - 6) % 10 == 0 && (o->frame - 6) / 10 < D_09D52500_em75[o->kind]) {
-        vec_scale(&scl, D_09D524F0_em75[o->kind]);
-        func_09CAE3D0(0x100D, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x58, 0xF, &o->pos, &ang, &scl,
+    if ((o->unk38 - 6) % 10 == 0 && (o->unk38 - 6) / 10 < D_09D52500_em75[o->unk24]) {
+        vec_scale(&scl, D_09D524F0_em75[o->unk24]);
+        func_09CAE3D0(0x100D, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x58, 0xF, (Vec *)o->unk10, &ang, &scl,
                       D_09D52178_em75, D_09D521B0_em75);
     }
-    if ((o->frame - 11) % 10 == 0 && (o->frame - 11) / 10 < D_09D52510_em75[o->kind]) {
-        vec_scale(&scl, D_09D524F0_em75[o->kind]);
+    if ((o->unk38 - 11) % 10 == 0 && (o->unk38 - 11) / 10 < D_09D52510_em75[o->unk24]) {
+        vec_scale(&scl, D_09D524F0_em75[o->unk24]);
         vec_set(&ang, 0.0f, o->ang.y, ANG(func_088900C4(D_08A631A0, 1) & 0xFFFF), 0.0f);
-        func_09CAE3D0(0x100D, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x23, 0xA, &o->pos, &ang, &scl,
+        func_09CAE3D0(0x100D, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x23, 0xA, (Vec *)o->unk10, &ang, &scl,
                       D_09D521D0_em75, D_09D52208_em75);
     }
-    if ((o->frame - 14) % 20 == 0 && (o->frame - 14) / 20 < D_09D52530_em75[o->kind]) {
-        vec_scale(&scl, D_09D524F0_em75[o->kind]);
-        func_09CAE3D0(0x100D, o->w2C, o->w30, (s16)D_09D52520_em75[o->kind], 0x14, &o->pos, &ang, &scl,
-                      D_09D52228_em75, D_09D52280_em75[o->kind]);
+    if ((o->unk38 - 14) % 20 == 0 && (o->unk38 - 14) / 20 < D_09D52530_em75[o->unk24]) {
+        vec_scale(&scl, D_09D524F0_em75[o->unk24]);
+        func_09CAE3D0(0x100D, ((char *)o->unk2C), ((char *)o->unk30), (s16)D_09D52520_em75[o->unk24], 0x14, (Vec *)o->unk10, &ang, &scl,
+                      D_09D52228_em75, D_09D52280_em75[o->unk24]);
     }
-    o->frame++;
-    if (o->action != *(u16 *)(o->owner + 0x324)) {
+    o->unk38++;
+    if (o->action != *(u16 *)(((char *)o->unkC) + 0x324)) {
         set_pm(o);
     }
 }

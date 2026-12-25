@@ -4,17 +4,13 @@
  * C++ for the virtual call.
  */
 
-#pragma exceptions off
+#include "unk_nodes.h"
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28();
-};
+#pragma exceptions off
 
 extern "C" {
 
-void func_09B9E5E0_game_task(Obj *obj) {
+void func_09B9E5E0_game_task(Unk09C18FD0_502C *obj) {
     obj->vfunc_28();
 }
 

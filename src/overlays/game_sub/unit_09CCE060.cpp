@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCE060_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CCE060_game_sub (game_sub.ovl, ULES01213)
@@ -31,14 +32,7 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 typedef struct Param {
     char pad0[4];
@@ -47,28 +41,26 @@ typedef struct Param {
     Vec *pts;           /* 0x08 */
 } Param;
 
-struct Obj : C {
-    char pad4[0x18];
-    PMF pm;             /* 0x1C */
-    char pad28[0xC];
+struct Obj : Unk089BE1D0 {
     Param *prm;         /* 0x34 */
     u8 idx;             /* 0x38 */
     u8 b39;             /* 0x39 */
     u8 b3A;             /* 0x3A */
-    char pad3B;
+    char pad3B[0x1];
     s16 h3C;            /* 0x3C */
     s16 h3E;            /* 0x3E */
     s16 h40;            /* 0x40 */
     s16 h42;            /* 0x42 */
     s16 h44;            /* 0x44 */
     s16 h46;            /* 0x46 */
-    char pad48[8];
+    char pad48[0x8];
     s32 w50;            /* 0x50 */
     s32 w54;            /* 0x54 */
     f32 f58;            /* 0x58 */
-    char pad5C[4];
+    char pad5C[0x4];
     Vec v;              /* 0x60 */
 };
+
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
         lv.q C000, 0(src)
@@ -185,9 +177,9 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        o->pm = pm;
+        o->unk1C = pm;
     }
 }
 
@@ -219,7 +211,7 @@ void func_09CCE060_game_sub(Obj *o) {
     o->f58 = 6.0f + 0.002f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
     o->h42 = 0;
     o->h44 = 0;
-    o->v4();
+    o->vfunc_18();
     set_pm(o);
 }
 }

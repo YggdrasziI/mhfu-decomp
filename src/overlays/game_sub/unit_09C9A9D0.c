@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9A9D0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 #pragma optimize_for_size off
@@ -17,16 +18,16 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 extern u8 D_09CF3480_game_sub[];
 
-void func_09C9A9D0_game_sub(char *p) {
+void func_09C9A9D0_game_sub(Unk09D19760_19030_0 *p) {
     char *s;
     s32 i;
     char *o;
 
-    s = p + 0x60;
-    for (i = 0; i < D_09CF3480_game_sub[*(u8 *)(p + 0x24)]; i++, s += 0x50) {
+    s = (char *)p + 0x60;
+    for (i = 0; i < D_09CF3480_game_sub[p->unk24]; i++, s += 0x50) {
         o = *(char **)(s + 0x48);
         if (o != 0 && (s32)((*(s32 *)(o + 4) & 4) != 0) == 0) {
-            if (*(u8 *)(p + 0x24) == 0 && i == 0) {
+            if (p->unk24 == 0 && i == 0) {
                 func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)o, o + 0x10, 0);
             } else {
                 func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)o, o + 0x10, 0);

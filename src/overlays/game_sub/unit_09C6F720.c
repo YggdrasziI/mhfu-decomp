@@ -61,16 +61,8 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;
-    char pad25[7];
-    char *mdl;
-    char *unk30;
-    char pad34[6];
-    s16 h3A;
-    char pad3C[4];
-    u8 b40;
-    char pad41[0x1F];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Part parts[1];
 } Obj;
 
@@ -206,7 +198,7 @@ void func_09C6F720_game_sub(Obj *o, Obj2 *a1) {
     p = &o->parts[a1->idx];
     k = 1;
     func_09C34320_game_sub(D_09D19760_game_sub, &col);
-    switch (o->kind) {
+    switch (o->base.unk24) {
     case 0:
         mode = 0x4A;
         vec_scale(&p->v, p->s, &scale);
@@ -294,19 +286,19 @@ void func_09C6F720_game_sub(Obj *o, Obj2 *a1) {
             mode = 0x40;
         }
         k = 2;
-        if (o->kind == 0x15) {
+        if (o->base.unk24 == 0x15) {
             col.w = 0xFFFFBFBF;
-        } else if (o->kind == 0x1D) {
+        } else if (o->base.unk24 == 0x1D) {
             col.w = 0xFF7F7FFF;
         } else if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
-            col.w = D_09CEABE8_game_sub[o->b40 * 3] |
-                    (D_09CEABE9_game_sub[o->b40 * 3] << 8) |
-                    (D_09CEABEA_game_sub[o->b40 * 3] << 16) | 0xFF000000;
+            col.w = D_09CEABE8_game_sub[o->base.unk40 * 3] |
+                    (D_09CEABE9_game_sub[o->base.unk40 * 3] << 8) |
+                    (D_09CEABEA_game_sub[o->base.unk40 * 3] << 16) | 0xFF000000;
         } else {
             col.w = -1;
         }
         vec_scale(&p->v, p->s, &scale);
-        rot.z = ANG(p->h3A + o->h3A);
+        rot.z = ANG(p->h3A + o->base.unk3A);
         func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         break;
@@ -376,7 +368,7 @@ void func_09C6F720_game_sub(Obj *o, Obj2 *a1) {
                 rot.y = 0.0f;
                 break;
             }
-            rot.y += ANG(o->h3A);
+            rot.y += ANG(o->base.unk3A);
             rot.z = ANG((u32)p->h3A);
             func_08861E9C(&scale, &rot, &a1->pos, 4, &m);
             apply_rot_z(&m, rot.z);
@@ -402,19 +394,19 @@ void func_09C6F720_game_sub(Obj *o, Obj2 *a1) {
         } else {
             rot.y = 1.30899692f;
         }
-        rot.y += ANG(o->h3A);
+        rot.y += ANG(o->base.unk3A);
         rot.z = ANG((u32)p->h3A);
         func_08861E9C(&scale, &rot, &a1->pos, 4, &m);
         apply_rot_z(&m, rot.z);
         break;
     }
-    func_08862354(&m, o->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
     GE_PUT(0xDBFF0006);
-    if ((u32)(o->kind - 1) < 2) {
-        func_08861C7C(o->mdl, o->unk30, &m, mode, k, (u32)(255.0f * p->a));
+    if ((u32)(o->base.unk24 - 1) < 2) {
+        func_08861C7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, (u32)(255.0f * p->a));
     } else {
         col.c.b3 = (u32)(255.0f * p->a);
-        func_08861D7C(o->mdl, o->unk30, &m, mode, k, col);
+        func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, col);
     }
     GE_PUT(0xE7000000);
 }

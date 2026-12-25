@@ -3,6 +3,7 @@
  * object at +0xC), an effect is spawned through func_09CADA50 or
  * func_09CAD6A8 and the counter at +0x3A goes up; then a member function
  * pointer is stored at +0x4C. Field names are hypotheses read from the code. */
+#include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -21,8 +22,7 @@ typedef struct Vec {
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Sub {
     char pad0[0x94];
@@ -35,18 +35,12 @@ typedef struct Sub {
     u16 f324;
 } Sub;
 
-typedef struct Obj {
-    char pad0[0xC];
-    Sub *c;
-    char pad10[0x3A - 0x10];
-    s16 f3A;
-    char pad3C[0x4C - 0x3C];
-    PMF f4C;
-    char pad58[0x60 - 0x58];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     s16 f60;
-    char pad62[0x64 - 0x62];
+    char pad62[0x2];
     f32 f64;
-    char pad68[0x70 - 0x68];
+    char pad68[0x8];
     Vec f70;
     s32 f80;
     s32 f84;
@@ -125,7 +119,7 @@ static inline void set_next(Obj *o) {
     pm.b = D_09D3B5F8_em40.b;
     pm.c = D_09D3B600_em40;
     if (__ptmf_test((f32 *)&pm) != 0) {
-        o->f4C = *(PMF *)&pm;
+        o->unk4C = *(PMF *)&pm;
     }
 }
 
@@ -134,73 +128,73 @@ void func_09D2F878_em40(Obj *o) {
     Vec rot1;
     Vec rot2;
 
-    func_08865F24(o->c, &world, 0x24);
-    world.y = o->c->f2CC;
-    if (crossed(o->f64, o->c->f94, 0.0f) == 1 || crossed(o->f64, o->c->f94, 68.0f) == 1) {
+    func_08865F24(((Sub *)o->unkC), &world, 0x24);
+    world.y = ((Sub *)o->unkC)->f2CC;
+    if (crossed(o->f64, ((Sub *)o->unkC)->f94, 0.0f) == 1 || crossed(o->f64, ((Sub *)o->unkC)->f94, 68.0f) == 1) {
         vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
         func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
                       D_09D3B068_em40, &rot2, D_09D3B0A0_em40, D_09D3B0D8_em40);
-        o->f3A++;
+        o->unk3A++;
     }
-    if (crossed(o->f64, o->c->f94, 0.0f) == 1 || crossed(o->f64, o->c->f94, 68.0f) == 1) {
+    if (crossed(o->f64, ((Sub *)o->unkC)->f94, 0.0f) == 1 || crossed(o->f64, ((Sub *)o->unkC)->f94, 68.0f) == 1) {
         vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
         func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
                       D_09D3B100_em40, &rot2, D_09D3B138_em40, D_09D3B170_em40);
-        o->f3A++;
+        o->unk3A++;
     }
-    if (crossed(o->f64, o->c->f94, 0.0f) == 1 || crossed(o->f64, o->c->f94, 68.0f) == 1) {
+    if (crossed(o->f64, ((Sub *)o->unkC)->f94, 0.0f) == 1 || crossed(o->f64, ((Sub *)o->unkC)->f94, 68.0f) == 1) {
         vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
         func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
                       D_09D3B198_em40, &rot2, D_09D3B1D0_em40, D_09D3B208_em40);
-        o->f3A++;
+        o->unk3A++;
     }
-    if (crossed(o->f64, o->c->f94, 0.0f) == 1 || crossed(o->f64, o->c->f94, 68.0f) == 1) {
+    if (crossed(o->f64, ((Sub *)o->unkC)->f94, 0.0f) == 1 || crossed(o->f64, ((Sub *)o->unkC)->f94, 68.0f) == 1) {
         vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
         func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
                       D_09D3B230_em40, &rot2, D_09D3B268_em40, D_09D3B2A0_em40);
-        o->f3A++;
+        o->unk3A++;
     }
-    if (crossed(o->f64, o->c->f94, 2.0f) == 1 || crossed(o->f64, o->c->f94, 68.0f) == 1) {
-        vec_set(&rot1, D2R(15.0f) * func_088526B4(D_089CC438), ANG(o->c->f1F4), 0.0f, 0.0f);
+    if (crossed(o->f64, ((Sub *)o->unkC)->f94, 2.0f) == 1 || crossed(o->f64, ((Sub *)o->unkC)->f94, 68.0f) == 1) {
+        vec_set(&rot1, D2R(15.0f) * func_088526B4(D_089CC438), ANG(((Sub *)o->unkC)->f1F4), 0.0f, 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 0.0f, 0.0f);
         func_09CADA50(0x102C, o->f80, o->f88, 5, 0x14, &world, &rot1, &o->f70,
                       D_09D3B2C8_em40, &rot2, D_09D3B330_em40, D_09D3B368_em40);
-        o->f3A++;
+        o->unk3A++;
     }
-    if (crossed(o->f64, o->c->f94, 13.0f) == 1) {
-        vec_set(&rot1, D2R(30.0f), ANG(o->c->f1F4), 0.0f, 0.0f);
+    if (crossed(o->f64, ((Sub *)o->unkC)->f94, 13.0f) == 1) {
+        vec_set(&rot1, D2R(30.0f), ANG(((Sub *)o->unkC)->f1F4), 0.0f, 0.0f);
         func_09CAD6A8(0x102C, o->f80, o->f88, 4, 0xC, &world, &rot1, &o->f70,
                       D_09D3B388_em40, D_09D3B3A0_em40, D_09D3B3E8_em40);
-        o->f3A++;
+        o->unk3A++;
     }
-    if (crossed(o->f64, o->c->f94, 14.0f) == 1) {
-        vec_set(&rot1, 0.0f, ANG(o->c->f1F4), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+    if (crossed(o->f64, ((Sub *)o->unkC)->f94, 14.0f) == 1) {
+        vec_set(&rot1, 0.0f, ANG(((Sub *)o->unkC)->f1F4), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(0.5f) + D2R(0.5f) * func_088526B4(D_089CC438), 0.0f);
         func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x28, &world, &rot1, &o->f70,
                       D_09D3B410_em40, &rot2, D_09D3B448_em40, D_09D3B490_em40);
-        o->f3A++;
+        o->unk3A++;
     }
-    if (crossed(o->f64, o->c->f94, 72.0f) == 1) {
-        vec_set(&rot1, D2R(30.0f), ANG(o->c->f1F4), 0.0f, 0.0f);
+    if (crossed(o->f64, ((Sub *)o->unkC)->f94, 72.0f) == 1) {
+        vec_set(&rot1, D2R(30.0f), ANG(((Sub *)o->unkC)->f1F4), 0.0f, 0.0f);
         func_09CAD6A8(0x102C, o->f80, o->f88, 4, 0xC, &world, &rot1, &o->f70,
                       D_09D3B4B8_em40, D_09D3B4D0_em40, D_09D3B518_em40);
-        o->f3A++;
+        o->unk3A++;
     }
-    if (crossed(o->f64, o->c->f94, 142.0f) == 1) {
-        vec_set(&rot1, 0.0f, ANG(o->c->f1F4), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+    if (crossed(o->f64, ((Sub *)o->unkC)->f94, 142.0f) == 1) {
+        vec_set(&rot1, 0.0f, ANG(((Sub *)o->unkC)->f1F4), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(0.5f) + D2R(0.5f) * func_088526B4(D_089CC438), 0.0f);
         func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x28, &world, &rot1, &o->f70,
                       D_09D3B540_em40, &rot2, D_09D3B578_em40, D_09D3B5C0_em40);
-        o->f3A++;
+        o->unk3A++;
     }
-    if (o->f3A >= 14 || o->f60 != o->c->f324) {
+    if (o->unk3A >= 14 || o->f60 != ((Sub *)o->unkC)->f324) {
         set_next(o);
     }
-    o->f64 += o->c->f94;
+    o->f64 += ((Sub *)o->unkC)->f94;
 }
 
 }

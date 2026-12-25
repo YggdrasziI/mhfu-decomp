@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -23,39 +24,17 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    Vec pos;
-    char pad20[0xC];
-    char *w2C;
-    char *w30;
-    char pad34[4];
-    s16 h38;
-    char pad3A[0xA];
-    char *node;
-    s32 flags;
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     u8 state;
-    char pad61;
+    char pad61[0x1];
     u16 anim;
     u16 timer;
-    char pad66[2];
+    char pad66[0x2];
     u32 col;
-    char pad6C[4];
+    char pad6C[0x4];
     Vec scale;
 } Obj;
 
@@ -133,10 +112,10 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 static inline void end_effect(Obj *o) {
     PMF pm;
 
-    o->flags &= ~0x10;
-    pm = &C::v7;
+    o->unk48 &= ~0x10;
+    pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -150,22 +129,22 @@ void func_09D263D8_em58(Obj *o) {
 
     switch (o->state) {
     case 0: {
-        u16 id = *(u16 *)(o->owner + 0x324);
+        u16 id = *(u16 *)(((char *)o->unkC) + 0x324);
         if (o->anim != id) {
             o->state = 1;
             break;
         }
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        if (o->h38 % 5 == 0) {
+        if (o->unk38 % 5 == 0) {
             vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&spin, 0.0f, 0.0f, 0.008726647f + 0.008726647f * func_088526B4(D_089CC438), 0.0f);
-            func_09CAE948(0x110D, o->owner, o->w2C, o->w30, 2, 0xF, 2, &rot, &scl,
+            func_09CAE948(0x110D, ((char *)o->unkC), ((char *)o->unk2C), ((char *)o->unk30), 2, 0xF, 2, &rot, &scl,
                           D_09D2A768_em58, &spin, D_09D2A7A0_em58, D_09D2A7D8_em58);
         }
-        if ((o->h38 - 3) % 5 == 0) {
+        if ((o->unk38 - 3) % 5 == 0) {
             vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&spin, 0.0f, 0.0f, 0.008726647f + 0.008726647f * func_088526B4(D_089CC438), 0.0f);
-            func_09CAE948(0x110D, o->owner, o->w2C, o->w30, 2, 0xD, 2, &rot, &scl,
+            func_09CAE948(0x110D, ((char *)o->unkC), ((char *)o->unk2C), ((char *)o->unk30), 2, 0xD, 2, &rot, &scl,
                           D_09D2A800_em58, &spin, D_09D2A838_em58, D_09D2A870_em58);
         }
         if (o->timer >= 20) {
@@ -180,13 +159,13 @@ void func_09D263D8_em58(Obj *o) {
         }
         break;
     }
-    func_08865F24((UnkObj_A *)o->owner, &o->pos, 2);
+    func_08865F24((UnkObj_A *)((char *)o->unkC), (Vec *)o->unk10, 2);
     vec_copy(&D_09D2A8A0_em58, &off);
-    vec_rot_y(&off, ANG(*(s32 *)(o->owner + 0x1F4)));
-    vec_add3(&off, &o->pos, (Vec *)(o->node + 0x10));
+    vec_rot_y(&off, ANG(*(s32 *)(((char *)o->unkC) + 0x1F4)));
+    vec_add3(&off, (Vec *)o->unk10, (Vec *)(((char *)o->unk44) + 0x10));
     func_08852114(D_089CC438, D_09D2A8B0_em58, &o->scale, (f32)(u32)o->timer);
     func_088522CC(D_089CC438, D_09D2A8F8_em58, o->timer, &o->col);
-    o->h38++;
+    o->unk38++;
     o->timer++;
 }
 

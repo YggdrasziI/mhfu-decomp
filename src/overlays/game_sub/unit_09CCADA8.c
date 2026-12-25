@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCADA8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_draw.h"
 #include "unk_camera.h"
 
@@ -30,12 +31,10 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     u8 *unk34;
     u16 h38;
-    char pad3A[2];
+    char pad3A[0x2];
     f32 f3C;
     char pad40[0x10];
     f32 x, y, z;
@@ -96,7 +95,7 @@ void func_09CCADA8_game_sub(Obj *o) {
     vec3_load(cm, &m.m[0]);
     vec3_load(cm + 4, &m.m[4]);
     vec3_load(cm + 8, &m.m[8]);
-    func_08862354(&m, o->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
     func_088144B4(D_089CBBE4, &proj, 0.87266469f, D_089CBBE4->unk8, D_089CBBE4->unk0, D_089CBBE4->unk4);
     *D_089CC000 = 0x3E000000;
     D_089CC000++;
@@ -135,10 +134,10 @@ void func_09CCADA8_game_sub(Obj *o) {
     fb = (f32)(u32)o->h38 / (f32)(u32)((u16 *)o->unk34)[1];
     *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4A000000;
     D_089CC000++;
-    func_08862800(o->mdl, *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
-    func_088629DC(o->mdl, *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
-    func_08862BB8(o->mdl, *(u16 *)o->unk34, (u32)(255.0f * o->f3C));
-    func_0886171C(o->mdl, 0, o->unk30, *o->unk34);
+    func_08862800(((char *)((char *)o->base.unk2C)), *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
+    func_088629DC(((char *)((char *)o->base.unk2C)), *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
+    func_08862BB8(((char *)((char *)o->base.unk2C)), *(u16 *)o->unk34, (u32)(255.0f * o->f3C));
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->unk34);
     cam = D_089CBBE4;
     *D_089CC000 = 0x3E000000;
     D_089CC000++;

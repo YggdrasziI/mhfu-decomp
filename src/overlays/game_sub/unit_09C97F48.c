@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C97F48_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -58,15 +59,8 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    u8 b2A;
-    u8 b2B;
-    char *mdl;
-    char *tex;
-    char pad34[0x2C];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Part parts[1];
 } Obj;
 
@@ -140,7 +134,7 @@ void func_09C97F48_game_sub(Obj *o, Obj2 *a1) {
     scale.y = p->s * p->v.y;
     scale.z = p->s * p->v.z;
     k = 1;
-    switch (o->kind) {
+    switch (o->base.unk24) {
     case 0:
         r = 0xFF;
         g = 0xFF;
@@ -193,7 +187,7 @@ void func_09C97F48_game_sub(Obj *o, Obj2 *a1) {
         mode = 0x48;
         rot.z = ANG(p->ang);
         order = 3;
-        idx = o->b2B;
+        idx = o->base.unk2B;
         r = D_09CF2BF0_game_sub[idx * 4];
         g = D_09CF2BF1_game_sub[idx * 4];
         b = D_09CF2BF2_game_sub[idx * 4];
@@ -247,11 +241,11 @@ void func_09C97F48_game_sub(Obj *o, Obj2 *a1) {
     case 5:
         mode = 0x81;
         order = 0;
-        fb = 0.0625f * (o->b29 >> 1);
-        fb2 = 0.0625f * (o->b29 & 1);
+        fb = 0.0625f * (o->base.unk29 >> 1);
+        fb2 = 0.0625f * (o->base.unk29 & 1);
         GE_PUT((*(s32 *)&fb >> 8) | 0x4A000000);
         GE_PUT((*(s32 *)&fb2 >> 8) | 0x4B000000);
-        func_088522CC(D_089CC438, D_09CF2F98_game_sub[o->b2A], p->key, &col);
+        func_088522CC(D_089CC438, D_09CF2F98_game_sub[o->base.unk2A], p->key, &col);
         break;
     case 6:
         switch (p->type) {
@@ -290,7 +284,7 @@ void func_09C97F48_game_sub(Obj *o, Obj2 *a1) {
     }
     func_08861E9C(&scale, &rot, &a1->pos, order, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08861D7C(o->mdl, o->tex, &m, mode, k, col);
+    func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, col);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);
 }

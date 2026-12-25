@@ -12,6 +12,8 @@
  * (12 bytes, split by splat as D_09CF8788_game_sub + D_09CF8790_game_sub).
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef float f32;
@@ -20,19 +22,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
-struct Obj : C {
-    char pad04[0x18];
-    PMF pm;             /* 0x1C */
-    char pad28[0x18];
+struct Obj : Unk089BE1D0 {
+    char pad34[0xC];
     Vec v40;            /* 0x40 */
     s16 h50;            /* 0x50 */
 };
@@ -52,15 +45,15 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        o->pm = pm;
+        o->unk1C = pm;
     }
 }
 
 extern "C" void func_09CBEE90_game_sub(Obj *o) {
     o->h50 = 0;
     vec_set(&o->v40, 0.0f, 0.0f, 0.0f, 0.0f);
-    o->v4();
+    o->vfunc_18();
     set_pm(o);
 }

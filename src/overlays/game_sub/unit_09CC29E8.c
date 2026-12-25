@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC29E8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 
 #pragma optimize_for_size off
@@ -29,13 +30,11 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     u8 *unk34;
-    char pad38[2];
+    char pad38[0x2];
     u16 h3A;
-    char pad3C[4];
+    char pad3C[0x4];
     f32 f40;
     char pad44[0xC];
     f32 x, y, z;
@@ -84,7 +83,7 @@ void func_09CC29E8_game_sub(Obj *o) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, o->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
     func_088144B4(D_089CBBE4, &proj, 0.87266469f, D_089CBBE4->unk8, D_089CBBE4->unk0, D_089CBBE4->unk4);
     *D_089CC000 = 0x3E000000;
     D_089CC000++;
@@ -123,15 +122,15 @@ void func_09CC29E8_game_sub(Obj *o) {
     fb = 1.0f - (f32)(u32)o->h3A / 256.0f;
     *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
     D_089CC000++;
-    func_08862BB8(o->mdl, *(u16 *)o->unk34, (u32)(255.0f * o->f40));
-    func_08862800(o->mdl, *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
-    func_088629DC(o->mdl, *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
-    func_0886171C(o->mdl, 0, o->unk30, *o->unk34);
+    func_08862BB8(((char *)((char *)o->base.unk2C)), *(u16 *)o->unk34, (u32)(255.0f * o->f40));
+    func_08862800(((char *)((char *)o->base.unk2C)), *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
+    func_088629DC(((char *)((char *)o->base.unk2C)), *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->unk34);
     if (o->h3A <= 0x80) {
         fb = 1.0f - (f32)(u32)o->h3A / 128.0f;
         *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
         D_089CC000++;
-        func_0886171C(o->mdl, 0, o->unk30, *o->unk34);
+        func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->unk34);
     }
     *D_089CC000 = 0x4B000000;
     D_089CC000++;

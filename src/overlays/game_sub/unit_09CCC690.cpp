@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCC690_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CCC690_game_sub (game_sub.ovl, ULES01213)
@@ -31,13 +32,7 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 typedef struct Box {
     char pad0[0x10];
@@ -45,15 +40,12 @@ typedef struct Box {
     Vec max;            /* 0x20 */
 } Box;
 
-struct Obj : C {
-    char pad4[0x18];
-    PMF pm;             /* 0x1C */
-    char pad28[0xC];
+struct Obj : Unk089BE1D0 {
     Box *box;           /* 0x34 */
     u8 s38;             /* 0x38 */
     u8 s39;             /* 0x39 */
     u8 s3A;             /* 0x3A */
-    char pad3B;
+    char pad3B[0x1];
     u16 t3C;            /* 0x3C */
     u16 a3E;            /* 0x3E */
     s16 t40;            /* 0x40 */
@@ -111,9 +103,9 @@ void func_09CCC690_game_sub(Obj *o) {
     if (o->v50.x < o->box->min.x || o->v50.x > o->box->max.x ||
         o->v50.y < o->box->min.y || o->v50.y > o->box->max.y ||
         o->v50.z < o->box->min.z || o->v50.z > o->box->max.z) {
-        pm = &C::v3;
+        pm = &Unk089BE1D0::vfunc_14;
         if (pm) {
-            o->pm = pm;
+            o->unk1C = pm;
         }
     }
 

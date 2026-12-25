@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC6668_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CC6668_game_sub, overlay game_sub.ovl (ULES01213): two-state
@@ -26,12 +27,12 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
 typedef struct Obj {
-    char pad0[0x34];
+    Unk089BE1D0 base;
     u8 sel;
     u8 state;
     s16 timer;
     s16 h38;
-    char pad3A[2];
+    char pad3A[0x2];
     f32 f3C;
     Vec pos;
 } Obj;

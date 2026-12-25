@@ -11,6 +11,8 @@
  * +4, index into the colour table D_09CD33F0_game_sub at +6).
  * Field and helper names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -38,20 +40,16 @@ typedef struct Rec {
 } Rec;
 
 typedef struct Obj {
-    char pad0[0x10];
-    f32 x, y, z;
-    char pad1C[0x10];
-    char *mdl;
-    char *unk30;
-    char pad34[0x4C];
+    Unk09D19760_19030_0 base;
+    char pad58[0x28];
     f32 sx, sy, sz;
     char pad8C[0x1C];
     s32 hA8;
-    char padAC[4];
+    char padAC[0x4];
     s32 hB0;
     s32 hB4;
     s32 hB8;
-    char padBC[4];
+    char padBC[0x4];
     s8 kind;
 } Obj;
 
@@ -175,16 +173,16 @@ void func_09C94878_game_sub(Obj *arg0) {
     rot_z(&m, az);
     rot_x(&m, ax);
     rot_y(&m, ay);
-    z = arg0->z;
-    y = arg0->y;
-    x = arg0->x;
+    z = arg0->base.unk10[2];
+    y = arg0->base.unk10[1];
+    x = arg0->base.unk10[0];
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, arg0->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)arg0->base.unk2C)) + 0x10);
     col.f = D_09CD33F0_game_sub[r->col];
-    func_08862800(arg0->mdl, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
-    func_088629DC(arg0->mdl, (u16)mode, D_09CF2548_game_sub, D_09CF2548_game_sub, D_09CF2548_game_sub);
-    func_08862BB8(arg0->mdl, (u16)mode, col.c.b3);
-    func_0886171C(arg0->mdl, 0, arg0->unk30, (u8)mode);
+    func_08862800(((char *)((char *)arg0->base.unk2C)), (u16)mode, col.c.b0, col.c.b1, col.c.b2);
+    func_088629DC(((char *)((char *)arg0->base.unk2C)), (u16)mode, D_09CF2548_game_sub, D_09CF2548_game_sub, D_09CF2548_game_sub);
+    func_08862BB8(((char *)((char *)arg0->base.unk2C)), (u16)mode, col.c.b3);
+    func_0886171C(((char *)((char *)arg0->base.unk2C)), 0, ((char *)((char *)arg0->base.unk30)), (u8)mode);
 }

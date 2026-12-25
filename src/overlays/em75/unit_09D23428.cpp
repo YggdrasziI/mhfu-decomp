@@ -19,63 +19,19 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Owner {
-    char pad0[0x94];
-    f32 step;
-    char pad98[0x1E8 - 0x98];
-    u8 kind;
-    char pad1E9[0x1F4 - 0x1E9];
-    s32 angle;
-    char pad1F8[0x2B8 - 0x1F8];
-    u8 flags;
-    char pad2B9[0x2CC - 0x2B9];
-    f32 ground;
-    char pad2D0[0x324 - 0x2D0];
-    u16 anim;
-} Owner;
-
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    Owner *owner;
-    Vec pos;
-    u32 id;
-    u8 state;
-    char pad25[7];
-    s32 w2C;
-    s32 w30;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-    char pad3C[5];
-    u8 b41;
-    char pad42[2];
-    char *node;
-    s32 flags;
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     u16 side;
-    char pad62[2];
+    char pad62[0x2];
     u32 col;
     f32 timer;
     f32 ang;
     f32 size;
     f32 speed;
     f32 yaw;
-    char pad7C[4];
+    char pad7C[0x4];
     Vec scale;
     Vec dir;
     Vec base;
@@ -104,44 +60,44 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 static inline void set_pm_fail(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 static inline void set_pm_run(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 void func_09D23428_em75(Obj *o) {
-    switch (o->state) {
+    switch (o->unk24) {
     case 0:
         o->timer = 0.0f;
         break;
     case 1:
-        o->h38 = 0;
+        o->unk38 = 0;
         o->side = 0;
         vec_copy(&D_09D53E50_em75, &o->dir);
         o->speed = 2.6f;
         o->ang = ANG(func_088900C4(D_08A631A0, 1));
         o->size = 1.0f + 0.4f * func_088526B4(D_089CC438);
-        o->node = func_09C336F0(D_09D19760, 1, (o->id & 0xFF000000) >> 24, 0);
-        if (o->node != 0) {
-            o->node[0x20] = 0;
-            o->b41 = 1;
-            func_09C56DF8(o->node, o);
+        *(char **)&o->unk44 = func_09C336F0(D_09D19760, 1, (o->unk20 & 0xFF000000) >> 24, 0);
+        if (((char *)o->unk44) != 0) {
+            ((char *)o->unk44)[0x20] = 0;
+            o->unk41 = 1;
+            func_09C56DF8(((char *)o->unk44), o);
         } else {
             set_pm_fail(o);
             return;
         }
-        o->flags |= 0x10;
+        o->unk48 |= 0x10;
         break;
     }
-    ((C *)o)->v6();
+    (o)->vfunc_20();
     set_pm_run(o);
 }
 

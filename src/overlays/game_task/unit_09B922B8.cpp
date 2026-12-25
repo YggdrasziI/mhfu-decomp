@@ -13,29 +13,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual u8 v54();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 #define U8(p, k) (*(u8 *)((char *)(p) + (k)))
 #define U16(p, k) (*(u16 *)((char *)(p) + (k)))
@@ -56,7 +34,7 @@ extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *)
 
 static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
     if (pm) {
-        *(PMF *)&o->unk78 = pm;
+        o->unk78 = pm;
     }
 }
 
@@ -69,7 +47,7 @@ static inline char *get_entry(char *base, s32 i) {
 
 void func_09B922B8_game_task(Unk09C18FD0_502C *o) {
     o->unk14 = 0;
-    set_pm(o, (PMF)&C::v38);
+    set_pm(o, (PMF)&Unk09C18FD0_502C::vfunc_38);
     if (((char *)o->unk84) != 0) {
         func_09B66CF8_game_task(D_09C18FD0_game_task, ((char *)o->unk84));
         *(char **)&o->unk84 = 0;

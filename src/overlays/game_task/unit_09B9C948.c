@@ -1,6 +1,7 @@
 /* unit_09B9C948: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9C948_game_task.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -117,36 +118,36 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09B9C948_game_task(char *o) {
+void func_09B9C948_game_task(Unk09C18FD0_502C *o) {
     Mtx m;
     Mtx rot;
     Vec v;
     Vec r;
 
-    mtx_copy(&m, (Mtx *)(o + 0xE0));
+    mtx_copy(&m, (Mtx *)((char *)o + 0xE0));
     mtx_ident(&rot);
     mtx_euler(&rot, 0.0628318563f, -0.541052103f, -3.0473452f);
     mtx_mul(&rot, &m, &rot);
     v.w = 0.0f;
-    v.x = *(f32 *)(*(char **)(o + 0x34) + 0x10);
-    v.y = *(f32 *)(*(char **)(o + 0x34) + 0x14);
-    v.z = *(f32 *)(*(char **)(o + 0x34) + 0x18);
+    v.x = *(f32 *)(*(char **)&o->unk34 + 0x10);
+    v.y = *(f32 *)(*(char **)&o->unk34 + 0x14);
+    v.z = *(f32 *)(*(char **)&o->unk34 + 0x18);
     vec_xform(&rot, &v, &r);
-    *(f32 *)(o + 0x50) = m.r[3].x;
-    *(f32 *)(o + 0x54) = m.r[3].y;
-    *(f32 *)(o + 0x58) = m.r[3].z;
-    *(f32 *)(o + 0x50) += r.x;
-    *(f32 *)(o + 0x54) += r.y;
-    *(f32 *)(o + 0x58) += r.z;
+    o->unk50[0] = m.r[3].x;
+    o->unk50[1] = m.r[3].y;
+    o->unk50[2] = m.r[3].z;
+    o->unk50[0] += r.x;
+    o->unk50[1] += r.y;
+    o->unk50[2] += r.z;
     v.w = 0.0f;
-    v.x = *(f32 *)(*(char **)(o + 0x34) + 0x1C);
-    v.y = *(f32 *)(*(char **)(o + 0x34) + 0x20);
-    v.z = *(f32 *)(*(char **)(o + 0x34) + 0x24);
+    v.x = *(f32 *)(*(char **)&o->unk34 + 0x1C);
+    v.y = *(f32 *)(*(char **)&o->unk34 + 0x20);
+    v.z = *(f32 *)(*(char **)&o->unk34 + 0x24);
     vec_xform(&rot, &v, &r);
-    *(f32 *)(o + 0x40) = m.r[3].x;
-    *(f32 *)(o + 0x44) = m.r[3].y;
-    *(f32 *)(o + 0x48) = m.r[3].z;
-    *(f32 *)(o + 0x40) += r.x;
-    *(f32 *)(o + 0x44) += r.y;
-    *(f32 *)(o + 0x48) += r.z;
+    o->unk40[0] = m.r[3].x;
+    o->unk40[1] = m.r[3].y;
+    o->unk40[2] = m.r[3].z;
+    o->unk40[0] += r.x;
+    o->unk40[1] += r.y;
+    o->unk40[2] += r.z;
 }

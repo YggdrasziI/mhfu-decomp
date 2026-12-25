@@ -3,8 +3,7 @@
  * Bounds (hypothesis): one function, func_09CC8490_game_sub.
  * VFPU helpers as in src/unit_088C8AE0.c.
  */
-
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -76,7 +75,7 @@ static inline void rot_z(float *m, float ang) {
 
 extern const f32 D_09CF8FD0_game_sub;
 
-void func_09CC8490_game_sub(char *arg0) {
+void func_09CC8490_game_sub(Unk089BE1D0 *arg0) {
     float m[16] __attribute__((aligned(16)));
     f32 s;
     f32 x, y, z;
@@ -87,34 +86,34 @@ void func_09CC8490_game_sub(char *arg0) {
     m[0] = s;
     m[5] = s;
     m[10] = s;
-    a = 6.2831855f * (360.0f * (f32)*(u16 *)(arg0 + 0x56) / 65536.0f / 360.0f);
+    a = 6.2831855f * (360.0f * (f32)*(u16 *)((char *)arg0 + 0x56) / 65536.0f / 360.0f);
     rot_z(m, a);
-    a = 6.2831855f * (360.0f * (f32)*(u16 *)(arg0 + 0x54) / 65536.0f / 360.0f);
+    a = 6.2831855f * (360.0f * (f32)*(u16 *)((char *)arg0 + 0x54) / 65536.0f / 360.0f);
     rot_y(m, a);
-    z = *(f32 *)(arg0 + 0x48);
-    y = *(f32 *)(arg0 + 0x44);
-    x = *(f32 *)(arg0 + 0x40);
+    z = *(f32 *)((char *)arg0 + 0x48);
+    y = *(f32 *)((char *)arg0 + 0x44);
+    x = *(f32 *)((char *)arg0 + 0x40);
     m[12] = x;
     m[13] = y;
     m[14] = z;
-    func_08862354(m, *(char **)(arg0 + 0x2C) + 0x10);
-    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30), *(u8 *)(*(char **)(arg0 + 0x34) + 0x40));
+    func_08862354(m, ((char *)arg0->unk2C) + 0x10);
+    func_0886171C(((char *)arg0->unk2C), 0, ((char *)arg0->unk30), *(u8 *)(*(char **)((char *)arg0 + 0x34) + 0x40));
 
     s = D_09CF8FD0_game_sub;
     mtx_identity(m);
     m[0] = s;
     m[5] = s;
     m[10] = s;
-    a = -(6.2831855f * (360.0f * (f32)*(u16 *)(arg0 + 0x56) / 65536.0f / 360.0f));
+    a = -(6.2831855f * (360.0f * (f32)*(u16 *)((char *)arg0 + 0x56) / 65536.0f / 360.0f));
     rot_z(m, a);
-    a = 6.2831855f * (360.0f * (f32)*(u16 *)(arg0 + 0x54) / 65536.0f / 360.0f);
+    a = 6.2831855f * (360.0f * (f32)*(u16 *)((char *)arg0 + 0x54) / 65536.0f / 360.0f);
     rot_y(m, a);
-    z = *(f32 *)(arg0 + 0x48);
-    y = *(f32 *)(arg0 + 0x44);
-    x = *(f32 *)(arg0 + 0x40);
+    z = *(f32 *)((char *)arg0 + 0x48);
+    y = *(f32 *)((char *)arg0 + 0x44);
+    x = *(f32 *)((char *)arg0 + 0x40);
     m[12] = x;
     m[13] = y;
     m[14] = z;
-    func_08862354(m, *(char **)(arg0 + 0x2C) + 0x10);
-    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30), (u8)(*(s16 *)(*(char **)(arg0 + 0x34) + 0x40) + 1));
+    func_08862354(m, ((char *)arg0->unk2C) + 0x10);
+    func_0886171C(((char *)arg0->unk2C), 0, ((char *)arg0->unk30), (u8)(*(s16 *)(*(char **)((char *)arg0 + 0x34) + 0x40) + 1));
 }

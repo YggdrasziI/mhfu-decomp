@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC2840_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CC2840_game_sub (game_sub.ovl, ULES01213)
@@ -32,9 +33,9 @@ typedef struct Ent {
 } Ent;
 
 typedef struct Obj {
-    char pad00[0x34];
+    Unk089BE1D0 base;
     Info *info;
-    char pad38[0x50 - 0x38];
+    char pad38[0x18];
     Ent ent[2];
 } Obj;
 

@@ -12,6 +12,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
+#include "unk_nodes.h"
 #include "unk_records.h"
 
 typedef struct Vec {
@@ -35,35 +36,10 @@ typedef struct Owner {
     s32 flags638;
 } Owner;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    char pad4[8];
-    Owner *owner;   /* 0x0C */
-    Vec pos;        /* 0x10 */
-    char pad20[0x18];
-    s16 h38;
-    s16 h3A;
-    char pad3C[0x10];
-    PMF pm;         /* 0x4C */
-    char pad58[8];
+struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     Vec scale;      /* 0x60 */
 };
 
@@ -96,9 +72,9 @@ static inline void vec_scale(Vec *v, f32 s) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -106,16 +82,16 @@ void func_09D22830_em75(Obj *o) {
     Owner *owner;
     f32 s;
 
-    o->pos.y = o->owner->f2CC;
-    o->h38 = 0;
-    o->h3A = 0;
-    owner = o->owner;
+    o->unk10[1] = ((Owner *)o->unkC)->f2CC;
+    o->unk38 = 0;
+    o->unk3A = 0;
+    owner = ((Owner *)o->unkC);
     s = owner->scale / D_09BB89B0[owner->b1E8].unk40[0];
     vec_set(&o->scale, s, s, s, 0.0f);
     if (owner->b2B8 & 1) {
         vec_scale(&o->scale, 0.8f);
     }
-    o->v6();
+    o->vfunc_20();
     set_pm(o);
 }
 

@@ -12,17 +12,17 @@ typedef unsigned char u8;
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
-extern void func_09C56F68_game_sub(char *);
+extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
-void func_09CAC9A8_game_sub(char *obj) {
+void func_09CAC9A8_game_sub(Unk09D19760_19030_0 *obj) {
     char *b;
     char *e;
     s32 p;
     u8 i;
 
-    b = obj + 0x60;
+    b = (char *)obj + 0x60;
     e = b + 0x50;
-    switch (*(u8 *)(obj + 0x24)) {
+    switch (obj->unk24) {
     case 0:
         for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
             p = *(s32 *)(e + 0x10);

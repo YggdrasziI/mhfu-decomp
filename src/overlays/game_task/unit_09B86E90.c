@@ -106,11 +106,11 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline u8 is_local(char *o) {
-    return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
+static inline u8 is_local(Unk09C18FD0_502C *o) {
+    return o->unk18 == cur_id(D_089CC438);
 }
 
-void func_09B86E90_game_task(char *o, char *pos) {
+void func_09B86E90_game_task(Unk09C18FD0_502C *o, char *pos) {
     f32 m[16] __attribute__((aligned(16)));
     char *mdl = D_09D19760->unk19040[0];
     char *pal = D_09D19760->unk19460[0];
@@ -123,7 +123,7 @@ void func_09B86E90_game_task(char *o, char *pos) {
     f32 ang;
 
     if (is_local(o)) {
-        s = *(f32 *)(o + 0xA0);
+        s = o->unkA0[0];
         mtx_identity(m);
         m[0] = s;
         m[5] = s;
@@ -134,12 +134,12 @@ void func_09B86E90_game_task(char *o, char *pos) {
         m[12] = x;
         m[13] = y;
         m[14] = z;
-        ang = 6.2831855f * (360.0f * (f32)*(s32 *)(o + 0x94) / 65536.0f / 360.0f);
+        ang = 6.2831855f * (360.0f * (f32)o->unk90[1] / 65536.0f / 360.0f);
         rot_x(m, 0.0f);
         rot_y(m, ang);
         rot_z(m, 0.0f);
         func_08862354(m, mdl + 0x10);
-        id = D_09C03C58_game_task[*(u8 *)(o + 0xD)];
+        id = D_09C03C58_game_task[o->unkD];
         if (id == 0x37) {
             n = func_08862748(*(char **)mdl, id);
             p = func_08862768(*(char **)mdl, id, 0);

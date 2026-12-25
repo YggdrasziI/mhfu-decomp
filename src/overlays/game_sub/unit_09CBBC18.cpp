@@ -5,6 +5,7 @@
  * to member at 0x1C. C is a placeholder class; its member resolves to
  * func_09CBBCA8_game_sub through the aliases.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 typedef int s32;
@@ -16,11 +17,11 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CBBC18_game_sub(char *o) {
-    *(s16 *)(o + 0x38) = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
+void func_09CBBC18_game_sub(Unk089BE1D0 *o) {
+    *(s16 *)((char *)o + 0x38) = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
     PMF pm = &C::func_09CBBCA8_game_sub;
     if (pm) {
-        *(PMF *)(o + 0x1C) = pm;
+        *(PMF *)((char *)o + 0x1C) = pm;
     }
 }
 }

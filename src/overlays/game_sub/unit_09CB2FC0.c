@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB2FC0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_camera.h"
@@ -21,20 +22,20 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_08814048(Unk089CBBE4 *, Unk09A652A0 *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09CB2FC0_game_sub(char *p) {
+void func_09CB2FC0_game_sub(Unk09D19760_19030_0 *p) {
     s32 n;
     char *slot;
     s32 i;
     char *e;
     u8 kind;
 
-    slot = p + 0x60;
-    kind = *(u8 *)(p + 0x24);
+    slot = (char *)p + 0x60;
+    kind = p->unk24;
     n = D_09CF7F20_game_sub[kind];
 
-    if (kind == 12 && *(u8 *)(p + 0x2A) == 1) {
-        if ((s32)(*(u16 *)(*(char **)(p + 0xC) + 0x1E6) == D_089CC438->unk28) == 1
-            && (u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)*(char **)(p + 0xC)) == 1) {
+    if (kind == 12 && p->unk2A == 1) {
+        if ((s32)(*(u16 *)(((char *)p->unkC) + 0x1E6) == D_089CC438->unk28) == 1
+            && (u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)((char *)p->unkC)) == 1) {
             return;
         }
     }

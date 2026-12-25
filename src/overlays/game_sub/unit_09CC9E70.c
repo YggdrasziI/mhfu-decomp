@@ -29,8 +29,8 @@ typedef struct {
     Vec *vecs;
 } Def;
 
-typedef struct {
-    char pad0[0x34];
+typedef struct Obj {
+    Unk089BE1D0 base;
     Def *def;
     s16 h38;
     s16 h3A;

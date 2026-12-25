@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC4C88_game_sub.
  */
+#include "unk_nodes.h"
 
 /* unit_09CC4C88: func_09CC4C88_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -14,22 +15,15 @@
  */
 
 typedef int s32;
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 extern "C" {
-void func_09CC4C88_game_sub(C *arg0) {
+void func_09CC4C88_game_sub(Unk089BE1D0 *arg0) {
     *(s32 *)((char *)arg0 + 0x5C) = 0;
     *(s32 *)((char *)arg0 + 0x60) = 0;
-    arg0->v4();
-    PMF pm = &C::v4;
+    arg0->vfunc_18();
+    PMF pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        *(PMF *)((char *)arg0 + 0x1C) = pm;
+        arg0->unk1C = pm;
     }
 }
 }

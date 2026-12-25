@@ -4,6 +4,7 @@
  * Owns the jump tables jtbl_09CF9BD8_game_sub and jtbl_09CF9BF0_game_sub
  * (6 words each) in its .rodata.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -57,21 +58,8 @@ typedef union Col {
 } Col;
 
 typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    char pad10[0x14];
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    u8 b2A;
-    u8 b2B;
-    char *mdl;
-    char *unk30;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-    f32 f3C;
-    char pad40[0x20];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     u16 h60;
 } Obj;
 
@@ -263,33 +251,33 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
     s16 n;
     u16 k;
 
-    owner = o->owner;
+    owner = ((char *)((char *)o->base.unkC));
     k = 1;
-    switch (o->kind) {
+    switch (o->base.unk24) {
     case 0:
         mtx_identity(&m);
         col.c.b0 = 0xFF;
         col.c.b1 = 0xFF;
         col.c.b2 = 0xFF;
         col.c.b3 = 0xFF;
-        switch (o->b29) {
+        switch (o->base.unk29) {
         case 1:
             n = 10;
             src = func_08865F68((UnkObj_A *)owner, 2);
             mtx33_copy(&m, src);
-            rot_xyz(&m, ANG(o->h3A), ANG(o->b2A << 8), ANG(o->b2B << 8));
+            rot_xyz(&m, ANG(o->base.unk3A), ANG(o->base.unk2A << 8), ANG(o->base.unk2B << 8));
             break;
         case 2:
             n = 12;
-            fb = 0.1875f * (o->h38 / (f32)n);
+            fb = 0.1875f * (o->base.unk38 / (f32)n);
             *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
             D_089CC000 += 1;
             m2 = 8;
             src = func_08865F68((UnkObj_A *)owner, 2);
             mtx_copy(&m, src);
-            func_08862354(&m, o->mdl + 0x10);
-            func_088629DC(o->mdl, (u16)m2, col.c.b0, col.c.b1, col.c.b2);
-            func_0886171C(o->mdl, 0, o->unk30, (u8)m2);
+            func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+            func_088629DC(((char *)((char *)o->base.unk2C)), (u16)m2, col.c.b0, col.c.b1, col.c.b2);
+            func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)m2);
             mtx_identity(&m);
             src = func_08865F68((UnkObj_A *)owner, 0x17);
             mtx33_copy(&m, src);
@@ -297,15 +285,15 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
         default:
             return;
         }
-        fb = 0.1875f * (o->h38 / (f32)n);
+        fb = 0.1875f * (o->base.unk38 / (f32)n);
         *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
         D_089CC000 += 1;
-        mode = o->b29 - 1;
+        mode = o->base.unk29 - 1;
         break;
     case 1:
         mode = 2;
         k = 2;
-        mtx_scale(&m, o->f3C, o->f3C, o->f3C);
+        mtx_scale(&m, o->base.unk3C, o->base.unk3C, o->base.unk3C);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         col.c.b0 = 0xFF;
         col.c.b1 = 0xFF;
@@ -316,15 +304,15 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
         k = 2;
         switch (arg1->idx) {
         case 0:
-            if (o->h3A == 0) {
+            if (o->base.unk3A == 0) {
                 a = 1.0f;
-            } else if (o->h3A == 15) {
+            } else if (o->base.unk3A == 15) {
                 a = 0.0f;
             } else {
-                a = 1.0f - o->h3A / 15.0f;
+                a = 1.0f - o->base.unk3A / 15.0f;
             }
             mode = 0x40;
-            scale.x = scale.y = scale.z = D_09CE91A0_game_sub[o->h38 & 1];
+            scale.x = scale.y = scale.z = D_09CE91A0_game_sub[o->base.unk38 & 1];
             col.c.b0 = 0xA0;
             col.c.b1 = 0xA0;
             col.c.b2 = 0xFF;
@@ -332,36 +320,36 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
             ang = 0;
             break;
         case 1:
-            if (o->h3A == 0) {
+            if (o->base.unk3A == 0) {
                 a = 0.0f;
-            } else if (o->h3A == 15) {
+            } else if (o->base.unk3A == 15) {
                 a = 1.0f;
             } else {
-                a = o->h3A / 15.0f;
+                a = o->base.unk3A / 15.0f;
             }
-            scale.x = scale.y = scale.z = D_09CE91A8_game_sub[o->h38 & 1];
+            scale.x = scale.y = scale.z = D_09CE91A8_game_sub[o->base.unk38 & 1];
             col.c.b0 = 0xFF;
             col.c.b1 = 0xFF;
             col.c.b2 = 0xFF;
             col.c.b3 = 0xFF;
             mode = 0x51;
-            ang = o->h38 << 11;
+            ang = o->base.unk38 << 11;
             break;
         case 2:
             a = 1.0f;
             mode = 0x51;
-            func_08852200(D_089CC438, o->b2A, D_09CE91B0_game_sub, (V3 *)&scale);
-            func_088522CC(D_089CC438, D_09CE91D0_game_sub, o->b2A, &col);
+            func_08852200(D_089CC438, o->base.unk2A, D_09CE91B0_game_sub, (V3 *)&scale);
+            func_088522CC(D_089CC438, D_09CE91D0_game_sub, o->base.unk2A, &col);
             ang = 0;
             break;
         default:
             return;
         }
-        scale.x *= o->f3C * *(f32 *)(owner + 0x220);
-        scale.y *= o->f3C * *(f32 *)(owner + 0x224);
-        scale.z *= o->f3C * *(f32 *)(owner + 0x228);
+        scale.x *= o->base.unk3C * *(f32 *)(owner + 0x220);
+        scale.y *= o->base.unk3C * *(f32 *)(owner + 0x224);
+        scale.z *= o->base.unk3C * *(f32 *)(owner + 0x228);
         a = a * (*(u8 *)(owner + 0x230) / 255.0f);
-        a = a * (-1.0f + 2.0f * o->f3C);
+        a = a * (-1.0f + 2.0f * o->base.unk3C);
         if (a < 0.0f) {
             a = 0.0f;
         }
@@ -373,44 +361,44 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
         D_089CC000 += 1;
         break;
     case 3:
-        if (o->b2B == 0) {
+        if (o->base.unk2B == 0) {
             return;
         }
         mtx_identity(&m);
         rot_x(&m, ANG(o->h60));
-        rot_y(&m, ANG(o->h3A));
-        mode = o->b2B - 1;
+        rot_y(&m, ANG(o->base.unk3A));
+        mode = o->base.unk2B - 1;
         col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;
         col.c.b3 = *(u8 *)(owner + 0x230);
         break;
     case 4:
         src = func_08865F68((UnkObj_A *)owner, 0xB);
         mtx_copy(&m, src);
-        mode = o->b2B - 1;
+        mode = o->base.unk2B - 1;
         col.c.b0 = col.c.b1 = col.c.b2 = 0xFF;
         col.c.b3 = *(u8 *)(owner + 0x230);
         break;
     case 5:
         k = 2;
-        mtx_scale(&m, o->f3C, o->f3C, o->f3C);
+        mtx_scale(&m, o->base.unk3C, o->base.unk3C, o->base.unk3C);
         rot_z(&m, ANG(o->h60));
         mode = 0;
         col.w = -1;
         break;
     }
     v3_set(&m.m[12], arg1->pos.x, arg1->pos.y, arg1->pos.z);
-    switch (o->kind) {
+    switch (o->base.unk24) {
     case 0:
     case 5:
     default:
-        func_08862354(&m, o->mdl + 0x10);
-        func_0886171C(o->mdl, 0, o->unk30, (u8)mode);
+        func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+        func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)mode);
         break;
     case 1:
     case 2:
     case 3:
     case 4:
-        func_08861D7C(o->mdl, o->unk30, &m, mode, k, col);
+        func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, col);
         break;
     }
     *D_089CC000 = 0x4B000000;

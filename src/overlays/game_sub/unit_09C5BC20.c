@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C5BC20_game_sub.
  * Owns its jump tables at 0x09CF9980 (6 words) and 0x09CF9998 (14 words).
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -71,14 +72,8 @@ typedef struct Ent {
 } Ent;
 
 typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;
-    char pad25[7];
-    char *mdl;
-    char *unk30;
-    char pad34[4];
-    s16 h38;
-    char pad3A[0x26];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Ent ent[1];
 } Obj;
 
@@ -260,7 +255,7 @@ void func_09C5BC20_game_sub(Obj *arg0, Obj2 *arg1) {
     e = &arg0->ent[arg1->idx];
     vec_scale(&scale, &e->v, e->f4C);
     matsel = k;
-    switch (arg0->kind) {
+    switch (arg0->base.unk24) {
     case 0:
     case 10:
     case 11:
@@ -353,8 +348,8 @@ void func_09C5BC20_game_sub(Obj *arg0, Obj2 *arg1) {
         }
         func_08861E9C(&scale, &rot, &arg1->pos, order, &m);
         func_088522CC(D_089CC438, keys, e->h42, &col);
-        if (arg0->h38 < 20) {
-            ratio = arg0->h38 / 20.0f;
+        if (arg0->base.unk38 < 20) {
+            ratio = arg0->base.unk38 / 20.0f;
             col.c.b3 = col.c.b3 * ratio;
         }
         break;
@@ -539,11 +534,11 @@ void func_09C5BC20_game_sub(Obj *arg0, Obj2 *arg1) {
         break;
     }
     if (e->b50 != 0) {
-        func_08861D7C(arg0->mdl, arg0->unk30, &m, mode, k, col);
+        func_08861D7C(((char *)((char *)arg0->base.unk2C)), ((char *)((char *)arg0->base.unk30)), &m, mode, k, col);
     } else {
-        func_088629DC(arg0->mdl, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
-        func_08862354(&m, arg0->mdl + 0x10);
-        func_0886171C(arg0->mdl, 0, arg0->unk30, (u8)mode);
+        func_088629DC(((char *)((char *)arg0->base.unk2C)), (u16)mode, col.c.b0, col.c.b1, col.c.b2);
+        func_08862354(&m, ((char *)((char *)arg0->base.unk2C)) + 0x10);
+        func_0886171C(((char *)((char *)arg0->base.unk2C)), 0, ((char *)((char *)arg0->base.unk30)), (u8)mode);
     }
     *D_089CC000 = 0x4B000000;
     D_089CC000 += 1;

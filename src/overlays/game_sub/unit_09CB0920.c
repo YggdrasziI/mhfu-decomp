@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB0920_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 
@@ -25,12 +26,12 @@ typedef struct Ent {
     char pad08[0xC];
 } Ent;
 
-void func_09CB0920_game_sub(char *p)
+void func_09CB0920_game_sub(Unk09D19760_19030_0 *p)
 {
-    Ent *e = (Ent *)(p + 0x6C);
+    Ent *e = (Ent *)((char *)p + 0x6C);
     u8 i;
 
-    for (i = 0; i < *(u8 *)(p + 0x41); i++, e++) {
+    for (i = 0; i < p->unk41; i++, e++) {
         char *o = e->obj;
         if (o != 0) {
             if ((s32)((*(s32 *)(o + 4) & 4) != 0) == 1) {

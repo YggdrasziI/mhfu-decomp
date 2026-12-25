@@ -13,6 +13,7 @@
  * projection from D_089CBBE4 + 0xC00 and writes the closing GE words.
  * Field names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_draw.h"
 #include "unk_camera.h"
 
@@ -30,14 +31,12 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     u8 *unk34;
     u16 h38;
-    char pad3A[6];
+    char pad3A[0x6];
     f32 x, y, z;
-    char pad4C[4];
+    char pad4C[0x4];
     f32 f50;
 } Obj;
 
@@ -86,12 +85,12 @@ void func_09CBD1A8_game_sub(Obj *o) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, o->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
     fb = (1.0f / 1024.0f) * (f32)(o->h38 & 0x3FF);
     *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4A000000;
     D_089CC000++;
-    func_088629DC(o->mdl, *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
-    func_08862BB8(o->mdl, *(u16 *)o->unk34, (u32)(255.0f * o->f50));
+    func_088629DC(((char *)((char *)o->base.unk2C)), *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
+    func_08862BB8(((char *)((char *)o->base.unk2C)), *(u16 *)o->unk34, (u32)(255.0f * o->f50));
     func_088144B4(D_089CBBE4, &proj, 0.87266469f, D_089CBBE4->unk8, D_089CBBE4->unk0, D_089CBBE4->unk4);
     *D_089CC000 = 0x3E000000;
     D_089CC000++;
@@ -127,7 +126,7 @@ void func_09CBD1A8_game_sub(Obj *o) {
     D_089CC000++;
     *D_089CC000 = (*(u32 *)&proj.m[15] >> 8) | 0x3F000000;
     D_089CC000++;
-    func_0886171C(o->mdl, 0, o->unk30, *o->unk34);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->unk34);
     cam = D_089CBBE4;
     *D_089CC000 = 0x3E000000;
     D_089CC000++;

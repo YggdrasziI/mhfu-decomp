@@ -6,6 +6,7 @@
  * the position to the object pointed to by +0x44.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -29,17 +30,12 @@ typedef struct Anchor {
 } Anchor;
 
 typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[9];
-    u8 state;
-    char pad2A[0x1A];
-    Link *link;
-    char pad48[0x18];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Anchor anchor;
 } Obj;
 
-extern void func_09C95388_game_sub(Obj *);
+extern void func_09C95388_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C956F8_game_sub(Obj *);
 extern void func_09C95D18_game_sub(Obj *);
 extern void func_09C96A48_game_sub(Obj *);
@@ -96,9 +92,9 @@ void func_09C94D10_game_sub(Obj *obj) {
     Vec d;
     f32 len;
 
-    switch (obj->state) {
+    switch (obj->base.unk29) {
     case 0:
-        func_09C95388_game_sub(obj);
+        func_09C95388_game_sub((Unk09D19760_19030_0 *)obj);
         break;
     case 1:
         func_09C956F8_game_sub(obj);
@@ -113,16 +109,16 @@ void func_09C94D10_game_sub(Obj *obj) {
         func_09C96E30_game_sub(obj);
         break;
     }
-    if (obj->state < 3) {
-        vec_sub(&d, &obj->pos, &an->pos);
+    if (obj->base.unk29 < 3) {
+        vec_sub(&d, (Vec *)(f32 *)obj->base.unk10, &an->pos);
         d.y = 0.0f;
         len = vec_len(&d);
         if (len > an->radius) {
             vec_normalize(&d);
-            obj->pos.x = an->pos.x + d.x * an->radius;
-            obj->pos.y = an->pos.y + d.y * an->radius;
-            obj->pos.z = an->pos.z + d.z * an->radius;
+            obj->base.unk10[0] = an->pos.x + d.x * an->radius;
+            obj->base.unk10[1] = an->pos.y + d.y * an->radius;
+            obj->base.unk10[2] = an->pos.z + d.z * an->radius;
         }
     }
-    vec_copy(&obj->pos, &obj->link->pos);
+    vec_copy((Vec *)(f32 *)obj->base.unk10, &((Link *)((char *)obj->base.unk44))->pos);
 }

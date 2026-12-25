@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBA398_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 
@@ -11,12 +12,12 @@ typedef unsigned int u32;
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09CBA398_game_sub(char *a0) {
+void func_09CBA398_game_sub(Unk09D19760_19030_0 *a0) {
     char **list;
     s32 i;
     char *e;
 
-    list = (char **)(a0 + 0x60);
+    list = (char **)((char *)a0 + 0x60);
     for (i = 0; i < 10; i++, list += 16) {
         e = *list;
         if (e != 0) {

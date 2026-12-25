@@ -11,22 +11,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 struct Part {
     char pad0[0x30];
@@ -34,15 +19,8 @@ struct Part {
     char pad34[0x1C];
 };
 
-struct Obj {
-    char pad0[0xD];
-    u8 bD;
-    char padE[6];
-    u8 b14;
-    char pad15[0x63];
-    PMF pmf;        /* 0x78 */
-    s32 node;       /* 0x84 */
-    char pad88[0x78];
+struct Obj : Unk09C18FD0_502C {
+    char padE0[0x20];
     Part parts[1];  /* 0x100 */
 };
 
@@ -55,10 +33,10 @@ extern void func_09B66CF8(Unk09C18FD0 *, s32);
 extern void func_08884CD4(Unk08A62D8C *);
 
 static inline void set_pmf(Obj *o) {
-    PMF pm = &C::v12;
+    PMF pm = &Unk09C18FD0_502C::vfunc_38;
 
     if (pm) {
-        o->pmf = pm;
+        o->unk78 = pm;
     }
 }
 
@@ -67,12 +45,12 @@ void func_09D1C2E0_em54(Obj *o) {
     s16 i;
     s16 n;
 
-    o->b14 = 0;
-    if (o->node != 0) {
-        func_09B66CF8(D_09C18FD0, o->node);
-        o->node = 0;
+    o->unk14 = 0;
+    if (*(s32 *)&o->unk84 != 0) {
+        func_09B66CF8(D_09C18FD0, *(s32 *)&o->unk84);
+        *(s32 *)&o->unk84 = 0;
     }
-    n = D_09D350A0_em54[o->bD];
+    n = D_09D350A0_em54[o->unkD];
     for (i = 0; i < n; i++, p++) {
         if (p->node != 0) {
             func_09B66CF8(D_09C18FD0, p->node);

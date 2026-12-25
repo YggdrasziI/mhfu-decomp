@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC9558_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 
@@ -34,10 +35,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Vec3 {
-    f32 x, y, z;
-} Vec3;
-
 typedef struct Ent {
     Vec pos;
     f32 r;
@@ -52,11 +49,11 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char pad0[0x34];
+    Unk089BE1D0 base;
     Part *part;
     u16 state;
     s16 timer;
-    char pad3C[4];
+    char pad3C[0x4];
     Vec v40;
     Vec v50;
 } Obj;

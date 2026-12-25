@@ -25,30 +25,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Obj {
-    char pad0[0xC];
-    UnkObj_A *owner;
-    Vec pos;
-    char pad20[0xC];
-    s32 h2C;
-    s32 h30;
-    char pad34[4];
-    s16 frame;
-    char pad3A[0x12];
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     Vec ang;
 } Obj;
 
@@ -143,9 +123,9 @@ static inline f32 spread(f32 d) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -156,92 +136,92 @@ void func_09D1A580_em75(Obj *o) {
     Vec scl;
     f32 s;
 
-    if ((u8)func_08865BAC((UnkObj_A *)o->owner) == 1) {
-        if (o->frame % 5 == 0 && o->frame < 16) {
+    if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)o->unkC)) == 1) {
+        if (o->unk38 % 5 == 0 && o->unk38 < 16) {
             vec_set(&ang, o->ang.x, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             s = 0.5f + 0.1f * ((u16)func_088900C4(D_08A631A0, 1) % 10);
             vec_set(&scl, s, s, s, 0.0f);
-            func_09CAE3D0(0x100E, o->h2C, o->h30, 0, 0xF, &o->pos, &ang, &scl,
+            func_09CAE3D0(0x100E, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 0, 0xF, (Vec *)o->unk10, &ang, &scl,
                           D_09D51A90_em75, D_09D51AB8_em75);
         }
-        if (o->frame == 23) {
+        if (o->unk38 == 23) {
             vec_set(&off, 0.0f, -200.0f, 0.0f, 0.0f);
-            vec_add3(&off, &o->pos, &pos);
+            vec_add3(&off, (Vec *)o->unk10, &pos);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAE3D0(0x100C, o->h2C, o->h30, 2, 0xD, &pos, &o->ang, &scl,
+            func_09CAE3D0(0x100C, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 2, 0xD, &pos, &o->ang, &scl,
                           D_09D51B10_em75, D_09D51B38_em75);
         }
-        if ((o->frame - 24) % 5 == 0 && o->frame >= 24 && o->frame < 80) {
+        if ((o->unk38 - 24) % 5 == 0 && o->unk38 >= 24 && o->unk38 < 80) {
             vec_set(&ang, o->ang.x, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAE3D0(0x100C, o->h2C, o->h30, 1, 0xA, &o->pos, &ang, &scl,
+            func_09CAE3D0(0x100C, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 1, 0xA, (Vec *)o->unk10, &ang, &scl,
                           D_09D51B50_em75, D_09D51B78_em75);
         }
-        if (o->frame == 24) {
+        if (o->unk38 == 24) {
             vec_set(&off, 0.0f, 0.0f, 300.0f, 0.0f);
-            vec_rot_y(&off, ANG(o->owner->unk1F4));
-            vec_add3(&off, &o->pos, &pos);
+            vec_rot_y(&off, ANG(((UnkObj_A *)o->unkC)->unk1F4));
+            vec_add3(&off, (Vec *)o->unk10, &pos);
             vec_set(&ang, o->ang.x, o->ang.y,
                     ANG(spread(10.0f)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CACD60(0x102C, o->h2C, o->h30, 3, 0x30, &pos, &ang, &scl,
+            func_09CACD60(0x102C, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 3, 0x30, &pos, &ang, &scl,
                           D_09D51B90_em75, D_09D51BC8_em75);
         }
-        if (o->frame == 74) {
+        if (o->unk38 == 74) {
             vec_set(&off, 0.0f, 0.0f, 300.0f, 0.0f);
-            vec_rot_y(&off, ANG(o->owner->unk1F4));
-            vec_add3(&off, &o->pos, &pos);
+            vec_rot_y(&off, ANG(((UnkObj_A *)o->unkC)->unk1F4));
+            vec_add3(&off, (Vec *)o->unk10, &pos);
             vec_set(&ang, o->ang.x, o->ang.y,
                     ANG(spread(10.0f)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CACD60(0x102C, o->h2C, o->h30, 3, 0x30, &pos, &ang, &scl,
+            func_09CACD60(0x102C, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 3, 0x30, &pos, &ang, &scl,
                           D_09D51B90_em75, D_09D51BF0_em75);
         }
-        if (o->frame == 30) {
+        if (o->unk38 == 30) {
             vec_set(&off, 0.0f, 0.0f, 300.0f, 0.0f);
-            vec_rot_y(&off, ANG(o->owner->unk1F4));
-            vec_add3(&off, &o->pos, &pos);
-            pos.y = 50.0f + o->owner->unk2CC;
-            vec_set(&ang, 0.0f, ANG(o->owner->unk1F4 + 0xE39), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+            vec_rot_y(&off, ANG(((UnkObj_A *)o->unkC)->unk1F4));
+            vec_add3(&off, (Vec *)o->unk10, &pos);
+            pos.y = 50.0f + ((UnkObj_A *)o->unkC)->unk2CC;
+            vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4 + 0xE39), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             func_09CAD6A8(0x1028, get_a(D_09D19760), get_b(D_09D19760), 0x8B, 0x18, &pos, &ang, &scl,
                           D_09D51C18_em75, D_09D51C70_em75, D_09D51C98_em75);
             vec_set(&off, 0.0f, 0.0f, 300.0f, 0.0f);
-            vec_rot_y(&off, ANG(o->owner->unk1F4));
-            vec_add3(&off, &o->pos, &pos);
-            pos.y = 50.0f + o->owner->unk2CC;
-            vec_set(&ang, 0.0f, ANG(o->owner->unk1F4 - 0xE39), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+            vec_rot_y(&off, ANG(((UnkObj_A *)o->unkC)->unk1F4));
+            vec_add3(&off, (Vec *)o->unk10, &pos);
+            pos.y = 50.0f + ((UnkObj_A *)o->unkC)->unk2CC;
+            vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4 - 0xE39), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             func_09CAD6A8(0x1028, get_a(D_09D19760), get_b(D_09D19760), 0x8B, 0x18, &pos, &ang, &scl,
                           D_09D51C18_em75, D_09D51C70_em75, D_09D51C98_em75);
         }
-        if ((o->frame - 48) % 10 == 0 && o->frame >= 48 && o->frame < 79) {
+        if ((o->unk38 - 48) % 10 == 0 && o->unk38 >= 48 && o->unk38 < 79) {
             vec_set(&off, 0.0f, 0.0f, 100.0f + (u16)func_088900C4(D_08A631A0, 1) % 300, 0.0f);
-            vec_rot_y(&off, ANG(o->owner->unk1F4));
-            vec_add3(&off, &o->pos, &pos);
-            pos.y = 50.0f + o->owner->unk2CC;
+            vec_rot_y(&off, ANG(((UnkObj_A *)o->unkC)->unk1F4));
+            vec_add3(&off, (Vec *)o->unk10, &pos);
+            pos.y = 50.0f + ((UnkObj_A *)o->unkC)->unk2CC;
             vec_set(&ang, 0.0f,
-                    ANG(o->owner->unk1F4 - to_ang(15.0f + 0.1f * ((u16)func_088900C4(D_08A631A0, 1) % 100))),
+                    ANG(((UnkObj_A *)o->unkC)->unk1F4 - to_ang(15.0f + 0.1f * ((u16)func_088900C4(D_08A631A0, 1) % 100))),
                     ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             func_09CAD6A8(0x1028, get_a(D_09D19760), get_b(D_09D19760), 0x8B, 0xF, &pos, &ang, &scl,
                           D_09D51CB0_em75, D_09D51CF8_em75, D_09D51D20_em75);
         }
-        if ((o->frame - 52) % 10 == 0 && o->frame >= 52 && o->frame < 83) {
+        if ((o->unk38 - 52) % 10 == 0 && o->unk38 >= 52 && o->unk38 < 83) {
             vec_set(&off, 0.0f, 0.0f, 100.0f + (u16)func_088900C4(D_08A631A0, 1) % 300, 0.0f);
-            vec_rot_y(&off, ANG(o->owner->unk1F4));
-            vec_add3(&off, &o->pos, &pos);
-            pos.y = 50.0f + o->owner->unk2CC;
+            vec_rot_y(&off, ANG(((UnkObj_A *)o->unkC)->unk1F4));
+            vec_add3(&off, (Vec *)o->unk10, &pos);
+            pos.y = 50.0f + ((UnkObj_A *)o->unkC)->unk2CC;
             vec_set(&ang, 0.0f,
-                    ANG(o->owner->unk1F4 + to_ang(15.0f + 0.1f * ((u16)func_088900C4(D_08A631A0, 1) % 100))),
+                    ANG(((UnkObj_A *)o->unkC)->unk1F4 + to_ang(15.0f + 0.1f * ((u16)func_088900C4(D_08A631A0, 1) % 100))),
                     ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             func_09CAD6A8(0x1028, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x8B, 0xF, &pos, &ang, &scl,
                           D_09D51CB0_em75, D_09D51CF8_em75, D_09D51D20_em75);
         }
     }
-    o->frame++;
-    if (o->frame >= 86 || o->owner->unk324 != 0x41F) {
+    o->unk38++;
+    if (o->unk38 >= 86 || ((UnkObj_A *)o->unkC)->unk324 != 0x41F) {
         func_08884CD4(D_08A62D8C);
         set_pm(o);
     }

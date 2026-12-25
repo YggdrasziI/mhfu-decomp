@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBDF08_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 #pragma optimize_for_size off
 /* func_09CBDF08_game_sub (game_sub.ovl, ULES01213)
@@ -30,20 +31,17 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
-    char pad0[0x28];
-    u32 flags;
-    char *mdl;
-    char *unk30;
-    char pad34[2];
+    Unk089BE1D0 base;
+    char pad34[0x2];
     u16 h36;
     u16 h38;
     u16 h3A;
     u16 h3C;
-    char pad3E[6];
+    char pad3E[0x6];
     V3 *trans;
     V3 *scale;
     u8 b4C;
-    char pad4D;
+    char pad4D[0x1];
     u16 h4E;
     u16 h50;
     u16 h52;
@@ -128,7 +126,7 @@ void func_09CBDF08_game_sub(Obj *o) {
 
     *D_089CC000 = 0xDBFF0006;
     D_089CC000 += 1;
-    if (o->flags & 0x40) {
+    if (o->base.unk28 & 0x40) {
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
     }
@@ -155,14 +153,14 @@ void func_09CBDF08_game_sub(Obj *o) {
         m.m[13] = y;
         m.m[14] = z;
     }
-    if (o->flags & 0x2) {
+    if (o->base.unk28 & 0x2) {
         rot_y2(&m, o->h4E, o->h3A);
     }
-    if (o->flags & 0x20) {
+    if (o->base.unk28 & 0x20) {
         mul33(&m, &m, (char *)D_089CBBE4->unkCC0);
     }
-    func_08862354(&m, o->mdl + 0x10);
-    if (o->flags & 0x4) {
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    if (o->base.unk28 & 0x4) {
         if (o->h36 != 0) {
             fa = (f32)o->h50 / (f32)o->h36;
             *D_089CC000 = (*(u32 *)&fa >> 8) | 0x4A000000;
@@ -174,7 +172,7 @@ void func_09CBDF08_game_sub(Obj *o) {
             D_089CC000 += 1;
         }
     }
-    if (o->flags & 0x8) {
+    if (o->base.unk28 & 0x8) {
         if (o->h36 != 0) {
             fc = 1.0f - (f32)o->h50 / (f32)o->h36;
             *D_089CC000 = (*(u32 *)&fc >> 8) | 0x4A000000;
@@ -185,7 +183,7 @@ void func_09CBDF08_game_sub(Obj *o) {
             *D_089CC000 = (*(u32 *)&fd >> 8) | 0x4B000000;
             D_089CC000 += 1;
         }
-    } else if (o->flags & 0x10) {
+    } else if (o->base.unk28 & 0x10) {
         fe = 0.25f * (f32)((o->h50 >> 1) & 3);
         ff = 0.25f * (f32)((o->h52 >> 3) & 3);
         *D_089CC000 = (*(u32 *)&fe >> 8) | 0x4A000000;
@@ -193,12 +191,12 @@ void func_09CBDF08_game_sub(Obj *o) {
         *D_089CC000 = (*(u32 *)&ff >> 8) | 0x4B000000;
         D_089CC000 += 1;
     }
-    if (o->flags & 0x81) {
-        func_08862BB8(o->mdl, o->h3C, o->b4C);
+    if (o->base.unk28 & 0x81) {
+        func_08862BB8(((char *)((char *)o->base.unk2C)), o->h3C, o->b4C);
     }
-    func_08862800(o->mdl, o->h3C, 0xFF, 0xFF, 0xFF);
-    func_088629DC(o->mdl, o->h3C, 0xFF, 0xFF, 0xFF);
-    func_0886171C(o->mdl, 0, o->unk30, (u8)o->h3C);
+    func_08862800(((char *)((char *)o->base.unk2C)), o->h3C, 0xFF, 0xFF, 0xFF);
+    func_088629DC(((char *)((char *)o->base.unk2C)), o->h3C, 0xFF, 0xFF, 0xFF);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)o->h3C);
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4A000000;

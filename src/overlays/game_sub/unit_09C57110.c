@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C57110_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* game_sub.ovl 0x09C57110 */
@@ -12,7 +13,7 @@ typedef float f32;
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09C57110_game_sub(void *p, f32 *out, s32 n) {
+void func_09C57110_game_sub(Unk09D19760_19030_0 *p, f32 *out, s32 n) {
     s32 h;
 
     h = n >> 1;

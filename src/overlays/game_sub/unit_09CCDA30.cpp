@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCDA30_game_sub.
  */
+#include "unk_nodes.h"
 
 /* unit_09CCDA30: func_09CCDA30_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -19,14 +20,7 @@ typedef unsigned short u16;
 typedef struct {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 static inline void vec_zero(Vec *dst) {
     asm {
@@ -37,14 +31,14 @@ static inline void vec_zero(Vec *dst) {
 
 extern "C" {
 
-void func_09CCDA30_game_sub(C *arg0) {
+void func_09CCDA30_game_sub(Unk089BE1D0 *arg0) {
     PMF pm;
     vec_zero((Vec *)((char *)arg0 + 0x40));
     *(u16 *)((char *)arg0 + 0x38) = 0;
-    arg0->v4();
-    pm = &C::v4;
+    arg0->vfunc_18();
+    pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        *(PMF *)((char *)arg0 + 0x1C) = pm;
+        arg0->unk1C = pm;
     }
 }
 }

@@ -71,25 +71,8 @@ typedef struct Owner {
 } Owner;
 
 typedef struct Obj {
-    char pad0[0xD];
-    u8 kind;
-    char padE[2];
-    Owner *owner;   /* 0x10 */
-    char pad14[4];
-    u16 h18;
-    char pad1A[0x26];
-    Vec pos;        /* 0x40 */
-    Vec old;        /* 0x50 */
-    char pad60[0x2A];
-    u8 b8A;
-    u8 b8B;
-    char pad8C[4];
-    s32 angX, angY, angZ, pad9C;
-    Vec vel;        /* 0xA0 */
-    char padB0[0x12];
-    s16 hC2;
-    u8 bC4;
-    char padC5[0x4D];
+    Unk09C18FD0_502C base;
+    char padE0[0x32];
     u8 b112, b113;
     char pad114[0x1C];
     Part part[1];   /* 0x130 */
@@ -344,7 +327,7 @@ static inline void set_pos(Mtx *m, f32 x, f32 y, f32 z) {
 }
 
 static inline u8 same_id(Unk089CC438 *g, Obj *q) {
-    return q->h18 == g->unk6AF0E;
+    return q->base.unk18 == g->unk6AF0E;
 }
 
 static inline char *get_a(Unk09D19760 *g, s32 i) {
@@ -416,7 +399,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
     r = 0;
     g = 0;
     b = 0;
-    switch (o->kind) {
+    switch (o->base.unkD) {
     case 9:
     case 0x10:
     case 0x14:
@@ -429,7 +412,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
     case 0x29:
         break;
     default:
-        id = func_088DE060(D_09A4F0D0, o->bC4);
+        id = func_088DE060(D_09A4F0D0, *(u8 *)&o->base.unkC4);
         if (id == -1) {
             return;
         }
@@ -438,13 +421,13 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         break;
     }
     GE_PUT(0xDBFF0006);
-    mode = D_09C00F10_game_task[o->kind];
-    switch (o->kind) {
+    mode = D_09C00F10_game_task[o->base.unkD];
+    switch (o->base.unkD) {
     case 0:
     case 0xB:
     case 0xC: {
-        s16 end = D_09C00E08_game_task[o->kind];
-        if (o->kind == 0) {
+        s16 end = D_09C00E08_game_task[o->base.unkD];
+        if (o->base.unkD == 0) {
             span = 6;
             life = 0x1E;
             n = 3;
@@ -453,7 +436,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             cr = 0xFF;
             cg = 0xCB;
             cb = 0x79;
-        } else if (o->kind == 0xB) {
+        } else if (o->base.unkD == 0xB) {
             span = 6;
             life = 0x1E;
             n = 3;
@@ -471,10 +454,10 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             cg = 0xF3;
             cb = 0xDF;
         }
-        if (o->hC2 < life) {
+        if (*(s16 *)&o->base.unkC2 < life) {
             alpha = 0xFF;
         } else {
-            fade = 1.0f / (f32)span * (f32)(end - o->hC2);
+            fade = 1.0f / (f32)span * (f32)(end - *(s16 *)&o->base.unkC2);
             alpha = (u8)(u32)(255.0f * fade);
         }
         switch (nd->id) {
@@ -482,7 +465,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             GE_PUT(0xE7000001);
             for (i = 0; i < n; i++, p++) {
                 vec_set(&rot, ANGU(p->h14), ANGU(p->h16), ANGU(p->h18), 0.0f);
-                if (o->hC2 < life) {
+                if (*(s16 *)&o->base.unkC2 < life) {
                     vec_copy(&scl, &p->scale);
                 } else {
                     vec_scale(&scl, &p->scale, 3.5f - 2.5f * fade);
@@ -493,17 +476,17 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                 POS();
                 if (p->b10 == 0) {
                     md = 0;
-                    u = 0.125f * (f32)(u32)o->b8A;
+                    u = 0.125f * (f32)(u32)o->base.unk8A;
                     GE_U(u);
                     mul33(CAM, &m, &m);
                     t = 2;
-                    func_09B80AF8_game_task(o, key, o->b8A, &col);
+                    func_09B80AF8_game_task(o, key, o->base.unk8A, &col);
                 } else {
                     md = 1;
                     if (p->b10 == 2) {
                         t = 2;
                     }
-                    func_09B80AF8_game_task(o, key, o->hC2 % 9, &col);
+                    func_09B80AF8_game_task(o, key, *(s16 *)&o->base.unkC2 % 9, &col);
                 }
                 c.w = col.w;
                 c.c.b3 = alpha;
@@ -532,14 +515,14 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
     case 1:
         t = 2;
         mtx_identity(&m);
-        rot_xyz(&m, ANG(o->angX), ANG(o->angY), 0.0f);
-        func_09B80A00_game_task(o, &m, &o->old);
+        rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
+        func_09B80A00_game_task(o, &m, (Vec *)(f32 *)o->base.unk50);
         SCALE_ROW(0, p->scale.x);
         SCALE_ROW(1, p->scale.y);
         SCALE_ROW(2, p->scale.z);
         POS();
         GE_PUT(0xE7000001);
-        v = 0.1f * (f32)(o->hC2 % 10);
+        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 10);
         GE_V(v);
         func_09B80E20_game_task(o, mdl, tex, &m, -1, t, mode);
         break;
@@ -625,11 +608,11 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             break;
         }
         vec_copy(&scl, &p->scale);
-        switch (o->kind) {
+        switch (o->base.unkD) {
         case 0x18:
-            scl.x *= D_09C015E8_game_task[o->b8B];
-            scl.y *= D_09C015E8_game_task[o->b8B];
-            scl.z *= D_09C015E8_game_task[o->b8B];
+            scl.x *= D_09C015E8_game_task[o->base.unk8B];
+            scl.y *= D_09C015E8_game_task[o->base.unk8B];
+            scl.z *= D_09C015E8_game_task[o->base.unk8B];
         case 9:
         case 0x16:
         case 0x17:
@@ -669,7 +652,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             tex0 = tex;
             break;
         }
-        switch (o->kind) {
+        switch (o->base.unkD) {
         case 2:
             key = D_09C007D0_game_task;
             break;
@@ -715,7 +698,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     default:
                         continue;
                     }
-                    switch (o->owner->b1E8) {
+                    switch (((Owner *)((char *)o->base.unk10))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 0;
@@ -727,14 +710,14 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                         return;
                     }
                     key = (Key *)D_09C00850_game_task;
-                    v = 1.0f - 0.125f * (f32)(o->hC2 & 7);
+                    v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
                     GE_V(v);
                     func_09B80AF8_game_task(o, key, p->h12, &col);
                     break;
                 case 1:
                     switch (p->b10) {
                     case 0:
-                        switch (o->owner->b1E8) {
+                        switch (((Owner *)((char *)o->base.unk10))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 7;
@@ -748,7 +731,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                         flag = 1;
                         break;
                     case 1:
-                        switch (o->owner->b1E8) {
+                        switch (((Owner *)((char *)o->base.unk10))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 0;
@@ -759,11 +742,11 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     default:
                         return;
                     }
-                        v = 1.0f - 0.125f * (f32)(o->hC2 & 7);
+                        v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
                         GE_V(v);
                         break;
                     case 2:
-                        switch (o->owner->b1E8) {
+                        switch (((Owner *)((char *)o->base.unk10))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 1;
@@ -774,7 +757,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     default:
                         return;
                     }
-                        v = 0.1f * (f32)(o->hC2 % 10);
+                        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 10);
                         GE_V(v);
                         break;
                     default:
@@ -787,7 +770,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     flag2 = 0;
                     switch (p->b10) {
                     case 1:
-                        switch (o->owner->b1E8) {
+                        switch (((Owner *)((char *)o->base.unk10))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 0;
@@ -798,14 +781,14 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     default:
                         return;
                     }
-                        v = 1.0f - 0.125f * (f32)(o->hC2 & 7);
+                        v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
                         GE_V(v);
                         if (o->b112 == 3) {
                             flag2 = 1;
                         }
                         break;
                     case 2:
-                        switch (o->owner->b1E8) {
+                        switch (((Owner *)((char *)o->base.unk10))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 1;
@@ -816,7 +799,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     default:
                         return;
                     }
-                        v = 0.1f * (f32)(o->hC2 % 5);
+                        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 5);
                         GE_V(v);
                         break;
                     default:
@@ -836,7 +819,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     mul33(CAM, &m, &m);
                 } else {
                     mtx_scale(&m, p->scale.x, p->scale.y, 4.0f);
-                    rot_zxy(&m, ANGU(p->h18), ANG(o->angX), ANG(o->angY));
+                    rot_zxy(&m, ANGU(p->h18), ANG(o->base.unk90[0]), ANG(o->base.unk90[1]));
                 }
                 POS();
                 func_09B80E20_game_task(o, mdl, tex, &m, col.w, 2, md);
@@ -871,8 +854,8 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                 switch (nd->id) {
                 case 0:
                     mtx_identity(&m);
-                    rot_xyz(&m, ANG(o->angX), ANG(o->angY), 0.0f);
-                    func_09B80A00_game_task(o, &m, &o->pos);
+                    rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
+                    func_09B80A00_game_task(o, &m, (Vec *)(f32 *)o->base.unk40);
                     SCALE_ROW(0, p->scale.x);
                     SCALE_ROW(1, p->scale.y);
                     SCALE_ROW(2, p->scale.z);
@@ -886,7 +869,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     SCALE(&m, scl);
                     switch (p->b10) {
                     case 3:
-                        rot.y = ANG(o->angY);
+                        rot.y = ANG(o->base.unk90[1]);
                         rot.z = ANGU(p->h18);
                         rot_z(&m, rot.z);
                         rot_y(&m, rot.y);
@@ -917,8 +900,8 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             switch (p->b10) {
             case 0:
                 mtx_identity(&m);
-                rot_xyz(&m, ANG(o->angX), ANG(o->angY), 0.0f);
-                func_09B80A00_game_task(o, &m, &o->pos);
+                rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
+                func_09B80A00_game_task(o, &m, (Vec *)(f32 *)o->base.unk40);
                 SCALE_ROW(0, p->scale.x);
                 SCALE_ROW(2, 2.0f);
                 mode = 5;
@@ -947,7 +930,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             md = D_09C014C0_game_task[o->b113];
             t = 2;
             SCALE(&m, p->scale);
-            if (o->b8A & 1) {
+            if (o->base.unk8A & 1) {
                 rot_y(&m, 3.1415927f);
             }
             POS();
@@ -967,21 +950,21 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         GE_PUT(0xE7000001);
         t = 2;
         SCALE(&m, p->scale);
-        rot_xyz(&m, ANG(o->angX), ANG(o->angY), 0.0f);
+        rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
         POS();
         col.w = -1;
-        u = (f32)(o->hC2 & 0xF) / 16.0f;
+        u = (f32)(*(s16 *)&o->base.unkC2 & 0xF) / 16.0f;
         v = 1.0f;
         GE_PUT((*(u32 *)&u >> 8) | 0x4A000000);
         GE_V(v);
         func_09B80E20_game_task(o, mdl, tex, &m, col.w, t, mode);
         break;
     case 0x14:
-        if (o->kind == 0x14 && p->b10 != 0) {
+        if (o->base.unkD == 0x14 && p->b10 != 0) {
             mode = 0x49;
         }
     case 0x10:
-        if (o->owner->b1E8 == 0x54) {
+        if (((Owner *)((char *)o->base.unk10))->b1E8 == 0x54) {
             func_09C34320(D_09D19760, &col2);
         } else {
             col2.w = -1;
@@ -993,8 +976,8 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
     case 0x29:
         func_09C34320(D_09D19760, &col2);
     draw:
-        if (o->owner->b1E8 == 0x54) {
-            id = func_088DE060(D_09A4F0D0, o->bC4);
+        if (((Owner *)((char *)o->base.unk10))->b1E8 == 0x54) {
+            id = func_088DE060(D_09A4F0D0, *(u8 *)&o->base.unkC4);
             if (id == -1) {
                 return;
             }
@@ -1014,7 +997,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         break;
     case 0xF:
     case 0x11:
-        if (o->owner->b1E8 == 0x54) {
+        if (((Owner *)((char *)o->base.unk10))->b1E8 == 0x54) {
             func_09C34320(D_09D19760, &col2);
         } else {
             col2.w = -1;
@@ -1039,12 +1022,12 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             Mat *mat;
             SCALE(&m, p->scale);
             POS();
-            h = o->pos.y - nd->pos.y;
+            h = o->base.unk40[1] - nd->pos.y;
             num = func_08862748(mdl0->w0, 0x32);
             idx = func_08862768(mdl0->w0, 0x32, 0);
             for (j = 0; j < num; j++, idx++) {
                 mat = mdl0->mat + *idx;
-                if (o->vel.y >= 0.0f) {
+                if (o->base.unkA0[1] >= 0.0f) {
                     mat->c0.b3 = 0;
                 } else if (h >= 3500.0f) {
                     mat->c0.b3 = 0;
@@ -1062,10 +1045,10 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
     case 0x12:
         t = 2;
         SCALE(&m, p->scale);
-        rot_zxy2(&m, ANG(o->angX), ANG(o->angY), ANGU(p->h18));
+        rot_zxy2(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), ANGU(p->h18));
         POS();
         GE_PUT(0xE7000001);
-        v = 0.1f * (f32)(o->hC2 % 10);
+        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 10);
         GE_V(v);
         col.w = -1;
         func_09B80E20_game_task(o, mdl, tex, &m, col.w, t, mode);
@@ -1093,7 +1076,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     }
                     md = 0;
                     key = (Key *)D_09C00CB0_game_task;
-                    v = 1.0f - 0.125f * (f32)(o->hC2 & 7);
+                    v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
                     GE_V(v);
                     func_09B80AF8_game_task(o, key, p->h12, &col);
                     break;
@@ -1106,11 +1089,11 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                         break;
                     case 1:
                         md = 0;
-                        v = 1.0f - 0.125f * (f32)(o->hC2 & 7);
+                        v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
                         break;
                     case 2:
                         md = 1;
-                        v = 0.1f * (f32)(o->hC2 % 10);
+                        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 10);
                         break;
                     default:
                         continue;
@@ -1124,14 +1107,14 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     switch (p->b10) {
                     case 1:
                         md = 0;
-                        v = 1.0f - 0.125f * (f32)(o->hC2 & 7);
+                        v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
                         if (o->b112 == 3) {
                             flag2 = 1;
                         }
                         break;
                     case 2:
                         md = 1;
-                        v = 0.1f * (f32)(o->hC2 % 5);
+                        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 5);
                         break;
                     default:
                         continue;
@@ -1147,19 +1130,19 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     continue;
                 }
                 if (flag) {
-                    if (o->b8B == 1) {
+                    if (o->base.unk8B == 1) {
                         mtx_scale(&m, 0.5f * p->scale.x, 0.5f * p->scale.y, p->scale.z);
                     } else {
                         SCALE(&m, p->scale);
                     }
                     mul33(CAM, &m, &m);
                 } else {
-                    if (o->b8B == 1) {
+                    if (o->base.unk8B == 1) {
                         mtx_scale(&m, 0.5f * p->scale.x, 0.5f * p->scale.y, 4.0f);
                     } else {
                         mtx_scale(&m, p->scale.x, p->scale.y, 4.0f);
                     }
-                    rot_zxy(&m, ANGU(p->h18), ANG(o->angX), ANG(o->angY));
+                    rot_zxy(&m, ANGU(p->h18), ANG(o->base.unk90[0]), ANG(o->base.unk90[1]));
                 }
                 POS();
                 func_09B80E20_game_task(o, mdl, tex, &m, col.w, 2, md);

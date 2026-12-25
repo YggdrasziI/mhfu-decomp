@@ -1,6 +1,7 @@
 /* unit_09B70118: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B70118_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -21,11 +22,11 @@ static inline u8 is_local(char *owner) {
     return *(u16 *)(owner + 0x1E6) == D_089CC438->unk28;
 }
 
-void func_09B70118_game_task(char *o) {
-    char *owner = *(char **)(o + 0x10);
-    char *sub = o + 0xF0;
+void func_09B70118_game_task(Unk09C18FD0_502C *o) {
+    char *owner = ((char *)o->unk10);
+    char *sub = (char *)o + 0xF0;
 
-    *(u16 *)(o + 0x126) = 0;
+    *(u16 *)((char *)o + 0x126) = 0;
     if (func_088D6A1C((UnkObj_A *)owner, 0x37) == 1 || func_088D6A1C((UnkObj_A *)owner, 0xD2) == 1) {
         *(u16 *)(sub + 0x36) |= 1;
     }

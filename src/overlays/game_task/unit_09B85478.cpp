@@ -3,23 +3,13 @@
  * vtable +0x28) and func_09B85488_game_task (empty).
  * C++ for the virtual call.
  */
-#pragma exceptions off
+#include "unk_nodes.h"
 
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-};
+#pragma exceptions off
 
 extern "C" {
 
-void func_09B85478_game_task(Obj *o) {
+void func_09B85478_game_task(Unk09C18FD0_502C *o) {
     o->vfunc_28();
 }
 

@@ -30,17 +30,8 @@ typedef struct Ent {
 } Ent;
 
 typedef struct Obj {
-    char pad0[0x18];
-    u16 id;         /* 0x18 */
-    char pad1A[0x26];
-    Vec pos;        /* 0x40 */
-    Vec old;        /* 0x50 */
-    char pad60[0x34];
-    s32 ry;         /* 0x94 */
-    s32 rz;         /* 0x98 */
-    char pad9C[4];
-    Vec vel;        /* 0xA0 */
-    char padB0[0x7C];
+    Unk09C18FD0_502C base;
+    char padE0[0x4C];
     u8 b12C;        /* 0x12C */
 } Obj;
 
@@ -313,7 +304,7 @@ static inline u16 cur_id(Unk089CC438 *g) {
 }
 
 static inline u8 is_local(Obj *o) {
-    return o->id == cur_id(D_089CC438);
+    return o->base.unk18 == cur_id(D_089CC438);
 }
 
 static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
@@ -367,16 +358,16 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     mdl = D_09D19760->unk19040[0];
     tex = D_09D19760->unk19460[0];
     if (o->b12C == 1) {
-        o->rz = 0;
+        o->base.unk90[2] = 0;
     }
     n = 0x98;
     white = -1;
     mtx_identity(&m);
-    pitch = -1.0f * func_08897CA8(o->vel.y / sqrt_vfpu(o->vel.z * o->vel.z + o->vel.x * o->vel.x));
-    z = o->old.z;
-    pz = o->pos.z;
-    x = o->old.x;
-    px = o->pos.x;
+    pitch = -1.0f * func_08897CA8(o->base.unkA0[1] / sqrt_vfpu(o->base.unkA0[2] * o->base.unkA0[2] + o->base.unkA0[0] * o->base.unkA0[0]));
+    z = o->base.unk50[2];
+    pz = o->base.unk40[2];
+    x = o->base.unk50[0];
+    px = o->base.unk40[0];
     d.x = px - x;
     d.y = 0.0f;
     d.z = pz - z;
@@ -386,9 +377,9 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     rot_y(&m, RAD(yaw));
     mtx_identity(&m2);
     mtx_scale(&m2, 1.0f, 1.0f, 1.0f);
-    mtx_pos(&m2, &o->pos);
-    rot_y(&m2, RAD(o->ry));
-    rot_z(&m2, RAD(o->rz));
+    mtx_pos(&m2, (Vec *)(f32 *)o->base.unk40);
+    rot_y(&m2, RAD(o->base.unk90[1]));
+    rot_z(&m2, RAD(o->base.unk90[2]));
     mtx_mul3(&m2, &m2, &m);
     col.w = white;
     func_08862800(mdl, (u16)n, col.c.r, col.c.g, col.c.b);

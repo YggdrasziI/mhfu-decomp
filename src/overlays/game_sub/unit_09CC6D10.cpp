@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC6D10_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CC6D10_game_sub (game_sub.ovl, ULES01213)
@@ -29,34 +30,24 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 typedef struct Param {
     char pad0[0x10];
     Vec pt[2];          /* 0x10 */
 } Param;
 
-struct Obj : C {
-    char pad4[0x18];
-    PMF pm;             /* 0x1C */
-    char pad28[0xC];
+struct Obj : Unk089BE1D0 {
     Param *prm;         /* 0x34 */
     u8 idx;             /* 0x38 */
     u8 b39;             /* 0x39 */
-    char pad3A[2];
+    char pad3A[0x2];
     u16 ang;            /* 0x3C */
     u16 h3E;            /* 0x3E */
     f32 f40;            /* 0x40 */
     char pad44[0xC];
     Vec v;              /* 0x50 */
-    char pad60[4];
+    char pad60[0x4];
     f32 f64;            /* 0x64 */
 };
 
@@ -219,11 +210,11 @@ void func_09CC6D10_game_sub(Obj *o) {
     vec_normalize(&v);
     o->ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
     o->b39 = (func_088900C4(D_08A631A0, 1) & 0x1F) + 0x30;
-    o->v4();
+    o->vfunc_18();
     {
-        PMF pm = &C::v4;
+        PMF pm = &Unk089BE1D0::vfunc_18;
         if (pm) {
-            o->pm = pm;
+            o->unk1C = pm;
         }
     }
 }

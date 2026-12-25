@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBE880_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 
 /* func_09CBE880_game_sub (game_sub.ovl, ULES01213)
@@ -38,15 +39,13 @@ typedef struct Desc {
 } Desc;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     Desc *desc;
-    char pad38[8];
+    char pad38[0x8];
     f32 f40;
-    char pad44[4];
+    char pad44[0x4];
     f32 f48;
-    char pad4C[4];
+    char pad4C[0x4];
     u16 h50;
 } Obj;
 
@@ -150,7 +149,7 @@ void func_09CBE880_game_sub(Obj *o) {
                     m.m[13] = y;
                     m.m[14] = z;
                 }
-                func_08862354(&m, o->mdl + 0x10);
+                func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
                 d = o->desc;
                 base = d->base;
                 tbl = d->tbl;
@@ -161,10 +160,10 @@ void func_09CBE880_game_sub(Obj *o) {
                         continue;
                     }
                     if (tbl[idx] != 0) {
-                        func_0886171C(o->mdl, 0, o->unk30, (u8)(s16)(base + (s16)tbl[idx]));
+                        func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)(s16)(base + (s16)tbl[idx]));
                     }
                 } else {
-                    func_0886171C(o->mdl, 0, o->unk30, (u8)(s16)(base + i));
+                    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)(s16)(base + i));
                 }
                 pos[2] += o->desc->f10;
             }

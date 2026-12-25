@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCC478_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CCC478_game_sub (game_sub.ovl, ULES01213)
@@ -18,14 +19,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 typedef struct Src {
     char pad0[0x10];
@@ -38,15 +32,12 @@ typedef struct Src {
     f32 rz;
 } Src;
 
-typedef struct Obj {
-    char pad0[0x1C];
-    PMF pmf;
-    char pad28[0xC];
+typedef struct Obj : Unk089BE1D0 {
     Src *src;
     u8 b38;
     u8 b39;
     u8 b3A;
-    char pad3B;
+    char pad3B[0x1];
     u16 h3C;
     u16 h3E;
     u16 h40;
@@ -55,7 +46,7 @@ typedef struct Obj {
     f32 x;
     f32 y;
     f32 z;
-    char pad5C[4];
+    char pad5C[0x4];
     f32 f60;
     f32 f64;
     f32 f68;
@@ -80,9 +71,9 @@ void func_09CCC478_game_sub(Obj *o) {
     o->f68 = 0.5f;
     o->h40 = (u32)func_088900C4(D_08A631A0, 1) % 32;
     o->h42 = 0;
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        o->pmf = pm;
+        o->unk1C = pm;
     }
 }
 

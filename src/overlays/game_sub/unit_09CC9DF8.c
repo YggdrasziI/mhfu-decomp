@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC9DF8_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09CC9DF8_game_sub: 0x09CC9DF8-0x09CC9E6C, overlay game_sub.ovl (ULES01213)
  * Sets a halfword to 300, then copies a pointer to member read from data
@@ -18,14 +19,14 @@ extern F2 D_09CF9058_game_sub;
 extern f32 D_09CF9060_game_sub;
 extern s32 __ptmf_test(f32 *);
 
-void func_09CC9DF8_game_sub(char *arg0) {
+void func_09CC9DF8_game_sub(Unk089BE1D0 *arg0) {
     F3 sp14;
 
-    *(s16 *)(arg0 + 0x38) = 0x12C;
+    *(s16 *)((char *)arg0 + 0x38) = 0x12C;
     sp14.a = D_09CF9058_game_sub.a;
     sp14.b = D_09CF9058_game_sub.b;
     sp14.c = D_09CF9060_game_sub;
     if (__ptmf_test((f32 *)&sp14) != 0) {
-        *(F3 *)(arg0 + 0x1C) = sp14;
+        *(F3 *)&arg0->unk1C[0] = sp14;
     }
 }

@@ -12,35 +12,21 @@
  * Structure and member names are hypotheses read from the code.
  */
 
+#include "unk_nodes.h"
+
 typedef short s16;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
-
-struct Obj : C {
-    char pad4[0x34];
-    s16 h38;
-    char pad3A[0x12];
-    PMF pm;
-};
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-void func_09CB8EA8_game_sub(Obj *o)
+void func_09CB8EA8_game_sub(Unk09D19760_19030_0 *o)
 {
-    o->h38 = 0;
-    o->v6();
-    PMF pm = &C::v6;
+    o->unk38 = 0;
+    o->vfunc_20();
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 

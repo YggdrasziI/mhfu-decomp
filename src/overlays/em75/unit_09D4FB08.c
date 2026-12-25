@@ -31,17 +31,8 @@ typedef struct Sub {
 } Sub;
 
 typedef struct Obj {
-    char pad0[0xD];
-    u8 kind;        /* 0x0D */
-    char padE[7];
-    u8 owner;       /* 0x15 */
-    char pad16[0x2A];
-    f32 pos[3];     /* 0x40 */
-    char pad4C[4];
-    f32 pos2[3];    /* 0x50 */
-    char pad5C[0x66];
-    s16 timer;      /* 0xC2 */
-    char padC4[0x2C];
+    Unk09C18FD0_502C base;
+    char padE0[0x10];
     Sub sub;        /* 0xF0 */
 } Obj;
 
@@ -213,22 +204,22 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
     s8 idx;
     f32 t;
 
-    e = get_entry(D_09C121B0, o->owner);
+    e = get_entry(D_09C121B0, o->base.unk15);
     idx = func_088DE060(D_09A4F0D0, *(u8 *)(e + 0x1E8));
     mdl = get_a(D_09D19760, idx);
     tex = get_b(D_09D19760, idx);
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    switch (o->kind) {
+    switch (o->base.unkD) {
     case 1: {
         Sub *sub = &o->sub;
 
         mtx_scale(&m, sub->scl[0], sub->scl[1], sub->scl[2]);
         set_rot_x(&r, -0.08726647f);
-        mtx_rot_z(&r, 0.08726647f * (f32)o->timer);
+        mtx_rot_z(&r, 0.08726647f * (f32)*(s16 *)&o->base.unkC2);
         mul33(&r, &r, func_08865F68((UnkObj_A *)e, 0x1F));
         mul33(&m, &m, &r);
-        v3_set(&m.m[12], o->pos2[0], o->pos2[1], o->pos2[2]);
+        v3_set(&m.m[12], o->base.unk50[0], o->base.unk50[1], o->base.unk50[2]);
         func_08862354(&m, mdl + 0x10);
         *D_089CC000 = 0xE7000001;
         dl = D_089CC000;
@@ -254,7 +245,7 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
             mtx_scale(&m, sub->scale, sub->scale, sub->scale);
             mtx_rot_y(&m, sub->ry);
             mtx_rot_z(&m, sub->rz);
-            v3_set(&m.m[12], o->pos[0], o->pos[1], o->pos[2]);
+            v3_set(&m.m[12], o->base.unk40[0], o->base.unk40[1], o->base.unk40[2]);
             func_08862354(&m, mdl + 0x10);
             func_088629DC(mdl, 3, 0xFF, 0xFF, 0xFF);
             func_08862BB8(mdl, 3, sub->alpha);
@@ -268,7 +259,7 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
             v3_set(&m.m[12], arg1->pos[0], arg1->pos[1], arg1->pos[2]);
             func_08862354(&m, mdl + 0x10);
             func_088629DC(mdl, 0x32, 0xFF, 0xFF, 0xFF);
-            t = (o->pos[1] - arg1->pos[1]) / 8000.0f;
+            t = (o->base.unk40[1] - arg1->pos[1]) / 8000.0f;
             if (t > 0.9f) {
                 t = 0.9f;
             }

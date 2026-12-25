@@ -3,8 +3,7 @@
  * Bounds (hypothesis): one function, func_09C572D0_game_sub.
  * VFPU helpers as in src/unit_088C8AE0.c.
  */
-
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -97,17 +96,17 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void func_09C572D0_game_sub(char *arg0, char *arg1) {
+void func_09C572D0_game_sub(Unk09D19760_19030_0 *arg0, char *arg1) {
     float m[16] __attribute__((aligned(16)));
     char *e;
     s32 k;
     f32 x, y, z;
     f32 ax, ay, az;
 
-    e = arg0 + *(u8 *)(arg1 + 0x20) * 0x60 + 0x60;
-    if (*(u8 *)(arg0 + 0x2B) == 0) {
+    e = (char *)arg0 + *(u8 *)(arg1 + 0x20) * 0x60 + 0x60;
+    if (arg0->unk2B == 0) {
         k = 0x20;
-    } else if (*(u8 *)(arg0 + 0x2B) == 1) {
+    } else if (arg0->unk2B == 1) {
         k = 0x2B;
     } else {
         k = 0x49;
@@ -125,6 +124,6 @@ void func_09C572D0_game_sub(char *arg0, char *arg1) {
     rot_x(m, ax);
     rot_y(m, ay);
     rot_z(m, az);
-    func_08862354(m, *(char **)(arg0 + 0x2C) + 0x10);
-    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30), (u8)k);
+    func_08862354(m, ((char *)arg0->unk2C) + 0x10);
+    func_0886171C(((char *)arg0->unk2C), 0, ((char *)arg0->unk30), (u8)k);
 }

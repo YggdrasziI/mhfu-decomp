@@ -1,6 +1,7 @@
 /* unit_09CC0648: 0x09CC0648-0x09CC0B50, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09CC0648_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_main.h"
@@ -37,11 +38,8 @@ typedef struct Seg {
 } Seg;
 
 typedef struct Obj {
-    char pad00[4];
-    u32 w04;            /* 0x04 */
-    char pad08[0x20];
-    u32 w28;            /* 0x28 */
-    char pad2C[0x14];
+    Unk089BE1D0 base;
+    char pad34[0xC];
     Vec v40;            /* 0x40 */
     Vec *p50;           /* 0x50 */
     u32 w54;            /* 0x54 */
@@ -160,7 +158,7 @@ void func_09CC0648_game_sub(Obj *o) {
     }
     if (o->h6A != 0) {
         if (--o->h6E == 0) {
-            o->w04 &= ~1;
+            o->base.unk4 &= ~1;
             return;
         }
     }
@@ -173,7 +171,7 @@ void func_09CC0648_game_sub(Obj *o) {
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {
         return;
     }
-    if (o->w28 & 2) {
+    if (o->base.unk28 & 2) {
         pos.x = D_089CBBE4->unkC80[12];
         pos.y = D_089CBBE4->unkC80[13];
         pos.z = D_089CBBE4->unkC80[14];
@@ -221,7 +219,7 @@ void func_09CC0648_game_sub(Obj *o) {
         func_08884748(D_08A62D8C, o->w54, 0, o->w60, o->w64, &o->v40, o->w5C, 0, 0);
         break;
     }
-    if (o->w28 & 1) {
+    if (o->base.unk28 & 1) {
         o->h6C = o->h68 + (s16)((func_088900C4(D_08A631A0, 0) & 0x1F) - 0x10);
     } else {
         o->h6C = o->h68;

@@ -41,17 +41,7 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Link {
     char pad0[4];
@@ -74,18 +64,8 @@ typedef struct Ent {
     char pad38[8];
 } Ent;
 
-typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[9];
-    u8 b29;
-    char pad2A[0xE];
-    s16 h38;
-    s16 h3A;
-    char pad3C[0xC];
-    u32 flags;
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     Ent ent[3];
 } Obj;
 
@@ -151,19 +131,19 @@ void func_09C6C878_game_sub(Obj *o) {
     u8 flag;
     u8 a;
 
-    o->h3A++;
+    o->unk3A++;
     e = o->ent;
-    if ((s32)((o->flags & 8) != 0) == 1) {
-        o->flags &= ~0x10;
+    if ((s32)((o->unk48 & 8) != 0) == 1) {
+        o->unk48 &= ~0x10;
         {
-            PMF pm = &C::v7;
+            PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->pm = pm;
+                o->unk4C = pm;
             }
         }
         return;
     }
-    o->flags |= 0x10;
+    o->unk48 |= 0x10;
     for (i = 0; i < 3; i++) {
         e->b30++;
         if (e->link != 0) {
@@ -172,31 +152,31 @@ void func_09C6C878_game_sub(Obj *o) {
         e++;
     }
     e = o->ent;
-    switch (o->b29) {
+    switch (o->unk29) {
     case 0:
         flag = 0;
-        if (++o->h38 >= 120) {
+        if (++o->unk38 >= 120) {
             flag = 1;
-            o->b29++;
-            o->h38 = 0;
+            o->unk29++;
+            o->unk38 = 0;
         }
         break;
     case 1:
         flag = 1;
-        if (++o->h38 >= 450) {
+        if (++o->unk38 >= 450) {
             flag = 0;
-            o->b29++;
-            o->h38 = 120;
+            o->unk29++;
+            o->unk38 = 120;
         }
         break;
     case 2:
         flag = 0;
-        if (--o->h38 <= 0) {
-            o->flags &= ~0x10;
+        if (--o->unk38 <= 0) {
+            o->unk48 &= ~0x10;
             {
-                PMF pm2 = &C::v7;
+                PMF pm2 = &Unk09D19760_19030_0::vfunc_24;
                 if (pm2) {
-                    o->pm = pm2;
+                    o->unk4C = pm2;
                 }
             }
             return;
@@ -208,7 +188,7 @@ void func_09C6C878_game_sub(Obj *o) {
     cp.x = cam->unkC80[12];
     cp.y = cam->unkC80[13];
     cp.z = cam->unkC80[14];
-    vec_sub(&diff, &cp, &o->pos);
+    vec_sub(&diff, &cp, (Vec *)o->unk10);
     d2 = vec_dot(&diff, &diff);
     if (d2 > 3610000.0f) {
         for (i = 0; i < 2; i++) {
@@ -218,13 +198,13 @@ void func_09C6C878_game_sub(Obj *o) {
             v.z = 400.0f * (f32)i;
             vec_xform((Mtx *)D_089CBBE4->unkC80, &v, &v);
             if (flag == 0) {
-                e->f28 = (f32)o->h38 / 120.0f;
+                e->f28 = (f32)o->unk38 / 120.0f;
             } else {
                 e->f28 = 1.0f;
             }
             if (e->link != 0) {
                 e->h32 = i + 1;
-                vec_add(&v, &o->pos, &e->link->pos);
+                vec_add(&v, (Vec *)o->unk10, &e->link->pos);
                 e->link->flags &= ~4;
             }
             e++;
@@ -235,7 +215,7 @@ void func_09C6C878_game_sub(Obj *o) {
     v2.y = 0.0f;
     v2.z = -1.1f * cam->unk0;
     vec_xform(m, &v2, &v);
-    a = flag == 0 ? (u32)(2.125f * (f32)o->h38) : 0xFF;
+    a = flag == 0 ? (u32)(2.125f * (f32)o->unk38) : 0xFF;
     p = (s8 *)D_09D19760_game_sub;
     if (p[0] == 0) {
         p[1] = a;

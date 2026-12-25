@@ -61,12 +61,8 @@ typedef struct Ent {
 } Ent;
 
 typedef struct Obj {
-    char pad0[0x24];
-    u8 flag;
-    char pad25[7];
-    char *mdl;
-    char *unk30;
-    char pad34[0x2C];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Ent ent[1];
 } Obj;
 
@@ -123,7 +119,7 @@ void func_09C69968_game_sub(Obj *arg0, Obj2 *arg1) {
     scale.x = e->f34 * e->vx;
     scale.y = e->f34 * e->vy;
     scale.z = e->f34 * e->vz;
-    switch (arg0->flag) {
+    switch (arg0->base.unk24) {
     case 0:
         mode = 0x4A;
         rot.z = ANG((u32)e->h3C);
@@ -133,5 +129,5 @@ void func_09C69968_game_sub(Obj *arg0, Obj2 *arg1) {
     }
     func_08861E9C(&scale, &rot, &arg1->pos, order, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08861D7C(arg0->mdl, arg0->unk30, &m, mode, k, col);
+    func_08861D7C(((char *)((char *)arg0->base.unk2C)), ((char *)((char *)arg0->base.unk30)), &m, mode, k, col);
 }

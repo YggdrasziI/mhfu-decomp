@@ -14,6 +14,7 @@
  * func_088522CC after setting them; `k = 1` before vec_scale; in the kind 2
  * record case 1 the mode is computed first.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -59,12 +60,8 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;
-    char pad25[7];
-    char *mdl;
-    char *unk30;
-    char pad34[0x2C];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Part parts[1];
 } Obj;
 
@@ -138,7 +135,7 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
     p = &o->parts[a1->idx];
     k = 1;
     vec_scale(&p->v, p->s, &scale);
-    switch (o->kind) {
+    switch (o->base.unk24) {
     case 0:
         switch (p->h3A) {
         case 0:
@@ -170,7 +167,7 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
         mode = 0x48;
         rot.z = ANG((u32)p->h36);
         order = 3;
-        func_088522CC(D_089CC438, o->kind == 1 ? D_09CEBCB8_game_sub : D_09CEC078_game_sub, p->h34, &col);
+        func_088522CC(D_089CC438, o->base.unk24 == 1 ? D_09CEBCB8_game_sub : D_09CEC078_game_sub, p->h34, &col);
         break;
     case 2:
         switch (p->h3A) {
@@ -204,14 +201,14 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
     case 7:
     case 8:
     case 9:
-        if (o->kind == 8) {
+        if (o->base.unk24 == 8) {
             k = 3;
         } else {
             k = 2;
         }
         if (p->h3A == 0) {
             mode = 0x42;
-            if (o->kind == 3 || (u32)(o->kind - 8) < 2) {
+            if (o->base.unk24 == 3 || (u32)(o->base.unk24 - 8) < 2) {
                 fa = 0.25f;
                 fb = 0.75f;
             } else {
@@ -220,7 +217,7 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
             }
         } else {
             mode = 0x4B;
-            if (o->kind == 3 || (u32)(o->kind - 8) < 2) {
+            if (o->base.unk24 == 3 || (u32)(o->base.unk24 - 8) < 2) {
                 fa = 0.0f;
                 fb = 0.046875f * (f32)p->h34;
             } else {
@@ -239,7 +236,7 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
     case 5:
         switch (p->h3A) {
         case 0:
-            if (o->kind == 5) {
+            if (o->base.unk24 == 5) {
                 return;
             }
             fa = 0.125f;
@@ -269,7 +266,7 @@ void func_09C79660_game_sub(Obj *o, Obj2 *a1) {
     }
     func_08861E9C(&scale, &rot, &a1->pos, order, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08861D7C(o->mdl, o->unk30, &m, mode, k, col);
+    func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, col);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);
     GE_PUT(0xE7000000);

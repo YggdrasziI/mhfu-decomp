@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C57D08_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
@@ -56,19 +57,6 @@ struct Actor {
     virtual s32 v10();
     virtual void v11(f32 *, f32 *);
 };
-
-typedef struct Obj {
-    char pad0[0xC];
-    Actor *actor;
-    f32 x;
-    f32 y;
-    f32 z;
-    char pad1C[8];
-    u8 kind;
-    char pad25[7];
-    char *mdl;
-    char *unk30;
-} Obj;
 
 typedef struct Obj2 {
     char pad0[0x10];
@@ -277,20 +265,20 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-static inline void draw(Obj *o, Mtx *m, s32 mode, u8 c) {
-    func_08862354(m, o->mdl + 0x10);
-    func_08862BB8(o->mdl, mode & 0xFFFF, c);
-    func_0886171C(o->mdl, 0, o->unk30, mode & 0xFF);
+static inline void draw(Unk09D19760_19030_0 *o, Mtx *m, s32 mode, u8 c) {
+    func_08862354(m, ((char *)o->unk2C) + 0x10);
+    func_08862BB8(((char *)o->unk2C), mode & 0xFFFF, c);
+    func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), mode & 0xFF);
 }
 
-static inline void draw_white(Obj *o, Mtx *mtx, s32 mode, u8 c) {
-    func_08862354(mtx, o->mdl + 0x10);
-    func_08862BB8(o->mdl, mode & 0xFFFF, c);
-    func_088629DC(o->mdl, mode & 0xFFFF, 0xFF, 0xFF, 0xFF);
-    func_0886171C(o->mdl, 0, o->unk30, mode & 0xFF);
+static inline void draw_white(Unk09D19760_19030_0 *o, Mtx *mtx, s32 mode, u8 c) {
+    func_08862354(mtx, ((char *)o->unk2C) + 0x10);
+    func_08862BB8(((char *)o->unk2C), mode & 0xFFFF, c);
+    func_088629DC(((char *)o->unk2C), mode & 0xFFFF, 0xFF, 0xFF, 0xFF);
+    func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), mode & 0xFF);
 }
 
-void func_09C57D08_game_sub(Obj *arg0, Obj2 *arg1) {
+void func_09C57D08_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
     f32 sx;
     f32 sy;
     f32 ang;
@@ -315,9 +303,9 @@ void func_09C57D08_game_sub(Obj *arg0, Obj2 *arg1) {
     D_089CC000 += 1;
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    c = arg0->actor->v10();
-    arg0->actor->v11(&sx, &sy);
-    switch (arg0->kind) {
+    c = ((Actor *)arg0->unkC)->v10();
+    ((Actor *)arg0->unkC)->v11(&sx, &sy);
+    switch (arg0->unk24) {
     case 0:
     case 3:
         a = sy / 3.0f;
@@ -327,9 +315,9 @@ void func_09C57D08_game_sub(Obj *arg0, Obj2 *arg1) {
         world.m[10] = a;
         world.m[5] = 1.0f;
         world.m[0] = b;
-        z = arg0->z;
-        y = 3.0f + arg0->y;
-        x = arg0->x;
+        z = arg0->unk10[2];
+        y = 3.0f + arg0->unk10[1];
+        x = arg0->unk10[0];
         world.m[12] = x;
         world.m[14] = z;
         world.m[13] = y;
@@ -343,25 +331,25 @@ void func_09C57D08_game_sub(Obj *arg0, Obj2 *arg1) {
         scale.m[10] = 1.0f;
         for (i = 0; i < 2; i++) {
             if (i == 0) {
-                p = func_08865F68((UnkObj_A *)arg0->actor, 5);
+                p = func_08865F68((UnkObj_A *)((Actor *)arg0->unkC), 5);
                 pos.x = *(f32 *)(p + 0x30);
                 pos.y = *(f32 *)(p + 0x34);
                 pos.z = *(f32 *)(p + 0x38);
             } else {
-                p = func_08865F68((UnkObj_A *)arg0->actor, 8);
+                p = func_08865F68((UnkObj_A *)((Actor *)arg0->unkC), 8);
                 pos.x = *(f32 *)(p + 0x30);
                 pos.y = *(f32 *)(p + 0x34);
                 pos.z = *(f32 *)(p + 0x38);
             }
-            if (*((u8 *)arg0->actor + 0x1E9) == 0) {
-                if ((u8)func_088DAC58((UnkObj_A *)arg0->actor) == 1) {
+            if (*((u8 *)((Actor *)arg0->unkC) + 0x1E9) == 0) {
+                if ((u8)func_088DAC58((UnkObj_A *)((Actor *)arg0->unkC)) == 1) {
                     pos.y = pos.y - 13.0f;
                     y = func_09C3DA00_game_sub(D_09D1A060_game_sub, &pos);
                     if (y >= pos.y) {
                         y = pos.y;
                     }
                 } else {
-                    y = *(f32 *)((char *)arg0->actor + 0x2CC);
+                    y = *(f32 *)((char *)((Actor *)arg0->unkC) + 0x2CC);
                 }
             } else {
                 y = pos.y - 12.0f;
@@ -372,8 +360,8 @@ void func_09C57D08_game_sub(Obj *arg0, Obj2 *arg1) {
             }
             d.y = 0.0f;
             d.w = 0.0f;
-            d.x = *(f32 *)((char *)arg0->actor + 0x200) - cam.x;
-            d.z = *(f32 *)((char *)arg0->actor + 0x208) - cam.z;
+            d.x = *(f32 *)((char *)((Actor *)arg0->unkC) + 0x200) - cam.x;
+            d.z = *(f32 *)((char *)((Actor *)arg0->unkC) + 0x208) - cam.z;
             vec_normalize(&d, &d);
             ai = (s32)(0.5f + 65536.0f * atan2_vfpu(-d.z, d.x) / 6.2831855f);
             ang = 6.2831855f * (360.0f * (s32)(u16)(ai + 0x4000) / 65536.0f / 360.0f);
@@ -410,9 +398,9 @@ void func_09C57D08_game_sub(Obj *arg0, Obj2 *arg1) {
         scale.m[10] = a;
         scale.m[5] = 1.0f;
         scale.m[0] = b;
-        z = arg0->z;
-        y = 3.0f + arg0->y;
-        x = arg0->x;
+        z = arg0->unk10[2];
+        y = 3.0f + arg0->unk10[1];
+        x = arg0->unk10[0];
         mtx_identity(&world);
         world.m[12] = x;
         world.m[13] = y;

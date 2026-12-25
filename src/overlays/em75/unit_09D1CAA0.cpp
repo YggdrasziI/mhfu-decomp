@@ -1,3 +1,5 @@
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 /* unit_09D1CAA0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1CAA0_em75.
@@ -18,23 +20,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Obj : C {
-    char pad4[8];
-    char *owner;    /* 0x0C */
-    char pad10[0x3C];
-    PMF pm;         /* 0x4C */
-    char pad58[8];
+struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     s16 action;     /* 0x60 */
     char pad62[0x2E];
     Vec ang;        /* 0x90 */
@@ -57,19 +46,19 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
 
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 extern "C" {
 
 void func_09D1CAA0_em75(Obj *o) {
-    vec_set(&o->ang, 0.0f, ANG(*(s32 *)(o->owner + 0x1F4)), 0.0f, 0.0f);
-    o->action = *(u16 *)(o->owner + 0x324);
-    o->v6();
+    vec_set(&o->ang, 0.0f, ANG(*(s32 *)(((char *)o->unkC) + 0x1F4)), 0.0f, 0.0f);
+    o->action = *(u16 *)(((char *)o->unkC) + 0x324);
+    o->vfunc_20();
     set_pm(o);
 }
 

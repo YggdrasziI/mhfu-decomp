@@ -60,19 +60,8 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char pad0[0x24];
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    u8 b2A;
-    char pad2B;
-    char *mdl;
-    char *unk30;
-    char pad34[6];
-    s16 h3A;
-    char pad3C[4];
-    u8 b40;
-    char pad41[0x1F];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Part parts[1];
 } Obj;
 
@@ -182,12 +171,12 @@ void func_09C7BF28_game_sub(Obj *o, Obj2 *a1) {
     col.c.b2 = col.c.b1 = col.c.b0 = 0xFF;
     k = 1;
     p = &o->parts[a1->idx];
-    switch (o->kind) {
+    switch (o->base.unk24) {
     case 0:
     case 16:
         GE_PUT(0xE7000001);
         rot.z = ANG((u32)p->h3C);
-        n = o->b29 & 0xF;
+        n = o->base.unk29 & 0xF;
         t = p->s * D_09CEC5A0_game_sub[n];
         scale.x = p->v.x * t;
         scale.y = p->v.y * t;
@@ -200,7 +189,7 @@ void func_09C7BF28_game_sub(Obj *o, Obj2 *a1) {
         fu = 0.125f * (f32)(p->h40 & 1);
         fv = 0.125f * (f32)(p->h40 >> 1);
         GE_UV();
-        idx = func_09C34250_game_sub(D_09D19760_game_sub, o->b40);
+        idx = func_09C34250_game_sub(D_09D19760_game_sub, o->base.unk40);
         col.c.b0 = D_09CD3388_game_sub[idx * 4];
         col.c.b1 = D_09CD3389_game_sub[idx * 4];
         col.c.b2 = D_09CD338A_game_sub[idx * 4];
@@ -216,17 +205,17 @@ void func_09C7BF28_game_sub(Obj *o, Obj2 *a1) {
         scale.y = p->s * p->v.y;
         scale.z = p->s * p->v.z;
         if (a1->idx == 0) {
-            if ((o->b29 & 0xF0) == 0x20) {
+            if ((o->base.unk29 & 0xF0) == 0x20) {
                 return;
             }
-            rot.z = ANG(o->h3A);
+            rot.z = ANG(o->base.unk3A);
             mode = 0;
         } else {
             rot.z = ANG((u32)p->h3C);
             mode = p->h3A + 0x20;
         }
         GE_PUT(0xE7000001);
-        if (o->b2A == 1) {
+        if (o->base.unk2A == 1) {
             col.c.b2 = col.c.b1 = col.c.b0 = 0xFF;
             k = 2;
             if (a1->idx == 0) {
@@ -238,7 +227,7 @@ void func_09C7BF28_game_sub(Obj *o, Obj2 *a1) {
             }
         } else {
             func_09C56FB0_game_sub(o, &scale);
-            idx = func_09C34250_game_sub(D_09D19760_game_sub, o->b40);
+            idx = func_09C34250_game_sub(D_09D19760_game_sub, o->base.unk40);
             fu = 0.0f;
             fv = 0.0f;
             col.c.b0 = D_09CD3388_game_sub[idx * 4];
@@ -259,7 +248,7 @@ void func_09C7BF28_game_sub(Obj *o, Obj2 *a1) {
         } else {
             mode = p->h3A + 0x1F;
         }
-        if (o->b2A == 1) {
+        if (o->base.unk2A == 1) {
             col.c.b2 = col.c.b1 = col.c.b0 = 0xFF;
             k = 2;
             if (p->h3A == 0) {
@@ -271,7 +260,7 @@ void func_09C7BF28_game_sub(Obj *o, Obj2 *a1) {
             }
         } else {
             func_09C56FB0_game_sub(o, &scale);
-            idx = func_09C34250_game_sub(D_09D19760_game_sub, o->b40);
+            idx = func_09C34250_game_sub(D_09D19760_game_sub, o->base.unk40);
             fu = 0.0f;
             fv = 0.0f;
             col.c.b0 = D_09CD3388_game_sub[idx * 4];
@@ -317,7 +306,7 @@ void func_09C7BF28_game_sub(Obj *o, Obj2 *a1) {
     case 13:
     case 17:
         GE_PUT(0xE7000001);
-        switch (o->kind) {
+        switch (o->base.unk24) {
         case 9:
         case 17:
             f = 0.5f;
@@ -331,7 +320,7 @@ void func_09C7BF28_game_sub(Obj *o, Obj2 *a1) {
         }
         vec_scale(&p->v, f * p->s, &scale);
         rot.z = ANG((u32)p->h3C);
-        if (o->kind == 12) {
+        if (o->base.unk24 == 12) {
             mode = 0x4A;
         } else {
             if (!(p->h3A & 1)) {
@@ -361,11 +350,11 @@ void func_09C7BF28_game_sub(Obj *o, Obj2 *a1) {
         col.c.b2 = D_09CD338A_game_sub[0];
         break;
     }
-    if (o->kind != 14) {
+    if (o->base.unk24 != 14) {
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     }
     col.c.b3 = p->h3E;
-    func_08861D7C(o->mdl, o->unk30, &m, mode, k, col);
+    func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, col);
     GE_PUT(0xE7000000);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);

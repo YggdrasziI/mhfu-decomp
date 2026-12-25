@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB05B0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -57,16 +58,10 @@ typedef struct Rec {
 } Rec;
 
 typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    char pad10[0x14];
-    u8 kind;
-    char pad25[7];
-    char *mdl;
-    char *unk30;
-    char pad34[0x30];
+    Unk09D19760_19030_0 base;
+    char pad58[0xC];
     f32 f64;
-    char pad68[4];
+    char pad68[0x4];
     Rec rec[10];
 } Obj;
 
@@ -163,13 +158,13 @@ void func_09CB05B0_game_sub(Obj *o, Obj2 *arg1) {
     case 3:
     case 4:
     case 5:
-        switch (o->kind) {
+        switch (o->base.unk24) {
         case 0:
             mode = 7;
             keys2 = D_09CF6A00_game_sub;
             break;
         case 1:
-            if (*(u8 *)(o->owner + 0x1E9) == 0) {
+            if (*(u8 *)(((char *)((char *)o->base.unkC)) + 0x1E9) == 0) {
                 mode = 8;
             } else {
                 mode = 7;
@@ -209,7 +204,7 @@ void func_09CB05B0_game_sub(Obj *o, Obj2 *arg1) {
     D_089CC000 += 1;
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    func_08861D7C(o->mdl, o->unk30, &m, mode, k, col);
+    func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, col);
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;

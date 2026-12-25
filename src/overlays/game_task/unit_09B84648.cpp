@@ -32,16 +32,16 @@ extern "C" {
 
 extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 
-void func_09B84648_game_task(char *o) {
-    switch (*(u8 *)(o + 0x8B)) {
+void func_09B84648_game_task(Unk09C18FD0_502C *o) {
+    switch (o->unk8B) {
     case 1:
-        ((C *)o)->v48(*(s32 *)(o + 0x10));
+        ((C *)(char *)o)->v48((s32)o->unk10);
         break;
     case 2:
-        ((C *)o)->v50(*(s32 *)(o + 0x10));
+        ((C *)(char *)o)->v50((s32)o->unk10);
         break;
     }
-    func_09B672F8_game_task((Unk09C18FD0_502C *)o);
+    func_09B672F8_game_task((Unk09C18FD0_502C *)(char *)o);
 }
 
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C5F860_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_draw.h"
 
 /* func_09C5F860_game_sub (game_sub.ovl, ULES01213)
@@ -51,17 +52,8 @@ typedef struct Wt {
 } Wt;
 
 typedef struct Obj {
-    char pad0[0xC];
-    char *p0C;
-    char pad10[0x24 - 0x10];
-    u8 kind;
-    char pad25[0x2C - 0x25];
-    char *mdl;
-    char *unk30;
-    char *unk34;
-    char pad38[4];
-    f32 f3C;
-    char pad40[0x70 - 0x40];
+    Unk09D19760_19030_0 base;
+    char pad58[0x18];
     Mtx mats[8][2];
 } Obj;
 
@@ -214,8 +206,8 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
     s32 j;
 
     k = 1;
-    base = *(char **)(o->unk34 + 0x110);
-    n = *(s32 *)(o->unk34 + 0x124);
+    base = *(char **)(((char *)((char *)o->base.unk34)) + 0x110);
+    n = *(s32 *)(((char *)((char *)o->base.unk34)) + 0x124);
     func_09C60B50_game_sub(o, &v, arg->sel);
     func_09C60728_game_sub(o, &m, arg->sel);
     vec_xform(&m, &v, &v);
@@ -260,9 +252,9 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
         }
     }
 end:
-    func_088641C0(o->unk34);
-    mode = D_09CE7088_game_sub[o->kind];
-    switch (o->kind) {
+    func_088641C0(((char *)((char *)o->base.unk34)));
+    mode = D_09CE7088_game_sub[o->base.unk24];
+    switch (o->base.unk24) {
     case 0:
     default:
         r = D_09CD3388_game_sub[0];
@@ -287,29 +279,29 @@ end:
         a = r;
         break;
     case 5:
-        q = o->p0C;
+        q = ((char *)((char *)o->base.unkC));
         k = 2;
         if (*(s16 *)(q + 0x1140) < 60) {
-            o->f3C = 0.0f;
+            o->base.unk3C = 0.0f;
         } else {
-            o->f3C = (f32)(*(s16 *)(q + 0x1140) - 60) / 60.000004f;
+            o->base.unk3C = (f32)(*(s16 *)(q + 0x1140) - 60) / 60.000004f;
         }
-        if (o->f3C > 1.0f) {
-            o->f3C = 1.0f;
+        if (o->base.unk3C > 1.0f) {
+            o->base.unk3C = 1.0f;
         }
         r = 0xFF;
-        t = (u32)(204.0f * o->f3C);
+        t = (u32)(204.0f * o->base.unk3C);
         g = 0xFF - t;
         b = g;
         if (*(s16 *)(q + 0x1140) < 20) {
-            o->f3C = 0.0f;
+            o->base.unk3C = 0.0f;
         } else {
-            o->f3C = (f32)(*(s16 *)(q + 0x1140) - 20) / 20.0f;
+            o->base.unk3C = (f32)(*(s16 *)(q + 0x1140) - 20) / 20.0f;
         }
-        if (o->f3C > 1.0f) {
-            o->f3C = 1.0f;
+        if (o->base.unk3C > 1.0f) {
+            o->base.unk3C = 1.0f;
         }
-        a = (u32)(255.0f * o->f3C);
+        a = (u32)(255.0f * o->base.unk3C);
         break;
     case 6:
         k = 2;
@@ -324,12 +316,12 @@ end:
     D_089CC000 = dl + 1;
     dl[1] = 0xDBFF0006;
     D_089CC000++;
-    func_08862D34(o->mdl, mode & 0xFFFF, (u8)k);
-    func_088629DC(o->mdl, (u16)(s32)mode, r, g, b);
-    func_08862BB8(o->mdl, (u16)mode, a);
+    func_08862D34(((char *)((char *)o->base.unk2C)), mode & 0xFFFF, (u8)k);
+    func_088629DC(((char *)((char *)o->base.unk2C)), (u16)(s32)mode, r, g, b);
+    func_08862BB8(((char *)((char *)o->base.unk2C)), (u16)mode, a);
     mtx_identity(&m);
     func_0884CDE4(D_089CBFFC, &m);
-    func_0886477C(o->mdl, o->unk34, o->unk30, mode);
+    func_0886477C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk34)), ((char *)((char *)o->base.unk30)), mode);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

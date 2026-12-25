@@ -10,6 +10,8 @@
  * unit_09C59438. Field names are hypotheses.
  */
 
+#include "unk_nodes.h"
+
 typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
@@ -24,11 +26,9 @@ typedef struct Info {
 } Info;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     Info *info;
-    char pad38[8];
+    char pad38[0x8];
     f32 x;
     f32 y;
     f32 z;
@@ -64,6 +64,6 @@ void func_09CBF8B8_game_sub(Obj *o) {
     m.m[12] = ax;
     m.m[13] = ay;
     m.m[14] = az;
-    func_08862354(&m, o->mdl + 0x10);
-    func_0886171C(o->mdl, 0, o->unk30, o->info->b10);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), o->info->b10);
 }

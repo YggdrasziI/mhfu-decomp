@@ -1,6 +1,8 @@
 /* unit_09B9EDB0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9EDB0_game_task.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -22,17 +24,17 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 extern void func_09B9EE18_game_task(char *);
 
-void func_09B9EDB0_game_task(char *o) {
+void func_09B9EDB0_game_task(Unk09C18FD0_502C *o) {
     char *p;
 
-    switch (*(u8 *)(o + 0xD)) {
+    switch (o->unkD) {
     case 0:
-        func_09B9EE18_game_task(o);
+        func_09B9EE18_game_task((char *)o);
         break;
     }
-    p = *(char **)(o + 0x84);
+    p = ((char *)o->unk84);
     if (p != 0) {
-        vec_copy((Vec *)(o + 0x40), (Vec *)(p + 0x20));
-        *(s32 *)(*(char **)(o + 0x84) + 4) &= ~4;
+        vec_copy((Vec *)(o->unk40), (Vec *)(p + 0x20));
+        *(s32 *)(((char *)o->unk84) + 4) &= ~4;
     }
 }

@@ -11,6 +11,8 @@
  * Field names are hypotheses read from the code.
  */
 
+#include "unk_nodes.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -18,17 +20,15 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     u8 *unk34;
-    char pad38[2];
+    char pad38[0x2];
     u16 h3A;
     char pad3C[0x34];
     f32 x;
     f32 y;
     f32 z;
-    char pad7C[4];
+    char pad7C[0x4];
     f32 m[12];
     f32 px;
     f32 py;
@@ -55,8 +55,8 @@ void func_09CC5928_game_sub(Obj *o) {
     o->px = ax;
     o->py = ay;
     o->pz = az;
-    func_08862354(o->m, o->mdl + 0x10);
-    func_0886171C(o->mdl, 0, o->unk30, *o->unk34);
+    func_08862354(o->m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->unk34);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;
 }

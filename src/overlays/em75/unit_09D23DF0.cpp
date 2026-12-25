@@ -18,52 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    UnkObj_A *owner;
-    Vec pos;
-    u32 id;
-    u8 state;
-    char pad25[7];
-    s32 w2C;
-    s32 w30;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-    char pad3C[5];
-    u8 b41;
-    char pad42[2];
-    char *node;
-    s32 flags;
-    PMF pm;
-    char pad58[8];
-    u16 side;
-    char pad62[2];
-    u32 col;
-    f32 timer;
-    f32 ang;
-    f32 size;
-    f32 speed;
-    f32 yaw;
-    char pad7C[4];
-    Vec scale;
-    Vec dir;
-    Vec base;
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define D2R(d) (6.2831855f * ((d) / 360.0f))
@@ -106,66 +61,66 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+static inline void set_pm(Unk09D19760_19030_0 *o) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
-void func_09D23DF0_em75(Obj *o) {
+void func_09D23DF0_em75(Unk09D19760_19030_0 *o) {
     Vec pos;
     Vec ang;
     Vec spin;
     Vec scl;
     UnkObj_A *e;
 
-    e = o->owner;
-    if (o->h38 == 3) {
+    e = ((UnkObj_A *)o->unkC);
+    if (o->unk38 == 3) {
         if ((e->unk2B8 & 1) == 0) {
             func_08865F24((UnkObj_A *)e, &pos, 2);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
-            func_09CADC38(0x100C, o->w2C, o->w30, D_09D53EF8_em75[o->state], 0xA, &pos, &ang, &scl,
-                          D_09D53F70_em75[o->state], D_09D53FE8_em75[o->state], D_09D53FF0_em75, D_09D54028_em75);
+            vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
+            func_09CADC38(0x100C, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, D_09D53EF8_em75[o->unk24], 0xA, &pos, &ang, &scl,
+                          D_09D53F70_em75[o->unk24], D_09D53FE8_em75[o->unk24], D_09D53FF0_em75, D_09D54028_em75);
         }
-        o->h3A++;
+        o->unk3A++;
     }
-    if (o->h38 == 0) {
-        func_08865F24((UnkObj_A *)o->owner, &pos, 2);
+    if (o->unk38 == 0) {
+        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &pos, 2);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
+        vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         char *b = D_09D19760->unk19460[0];
         char *a = D_09D19760->unk19040[0];
         func_09CADA50(0x112D, a, b, 0x4A, 0x1E, &pos, &ang, &scl,
-                      D_09D540B8_em75[o->state], &spin, D_09D540C0_em75, D_09D540F8_em75);
-        o->h3A++;
+                      D_09D540B8_em75[o->unk24], &spin, D_09D540C0_em75, D_09D540F8_em75);
+        o->unk3A++;
     }
-    if (o->h38 == 2) {
-        func_08865F24((UnkObj_A *)o->owner, &pos, 2);
+    if (o->unk38 == 2) {
+        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &pos, 2);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
+        vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         char *b = D_09D19760->unk19460[0];
         char *a = D_09D19760->unk19040[0];
         func_09CADA50(0x112D, a, b, 0x4A, 0x1E, &pos, &ang, &scl,
-                      D_09D54190_em75[o->state], &spin, D_09D54198_em75, D_09D541D0_em75);
-        o->h3A++;
+                      D_09D54190_em75[o->unk24], &spin, D_09D54198_em75, D_09D541D0_em75);
+        o->unk3A++;
     }
-    if (o->h38 == 4) {
-        func_08865F24((UnkObj_A *)o->owner, &pos, 2);
+    if (o->unk38 == 4) {
+        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &pos, 2);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), 0.0f, 0.0f);
+        vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         func_09CADA50(0x112D, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x4A, 0x1E, &pos, &ang, &scl,
-                      D_09D54268_em75[o->state], &spin, D_09D54270_em75, D_09D542A8_em75);
-        o->h3A++;
+                      D_09D54268_em75[o->unk24], &spin, D_09D54270_em75, D_09D542A8_em75);
+        o->unk3A++;
     }
-    if (o->h3A >= 4) {
+    if (o->unk3A >= 4) {
         set_pm(o);
     }
-    o->h38++;
+    o->unk38++;
 }
 
 }

@@ -15,6 +15,7 @@
  * the bool result of the PMF compare is tested against true.
  */
 
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_stage.h"
@@ -22,27 +23,20 @@
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09CBD948_game_sub(char *arg0) {
+void func_09CBD948_game_sub(Unk089BE1D0 *arg0) {
     s16 h = D_09A4F060->unk0->unk3A0;
     bool f = h == 1 || h == 2;
     if ((u8)f != 1) {
-        PMF pm = &C::v4;
-        bool eq = *(PMF *)(arg0 + 0x1C) == pm;
+        PMF pm = &Unk089BE1D0::vfunc_18;
+        bool eq = arg0->unk1C == pm;
         if (eq == true) {
-            func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)arg0, arg0 + 0x40, 0);
+            func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)(char *)arg0, (char *)arg0 + 0x40, 0);
         }
     }
 }

@@ -12,22 +12,22 @@ typedef unsigned char u8;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CEEE10_game_sub[];
 extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
-extern void func_09C56F68_game_sub(char *);
+extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
-void func_09C89708_game_sub(char *obj) {
+void func_09C89708_game_sub(Unk09D19760_19030_0 *obj) {
     s16 n;
     s16 i;
     char *a;
     char *b;
 
-    a = obj + 0xD0;
+    a = (char *)obj + 0xD0;
     b = a;
-    n = D_09CEEE10_game_sub[*(u8 *)(obj + 0x24)];
+    n = D_09CEEE10_game_sub[obj->unk24];
 
     if (n != 0) {
         i = 0;
         if (i < n) do {
-            if (*(u8 *)(obj + 0x24) == 4) {
+            if (obj->unk24 == 4) {
                 if (*(s32 *)(b + 4) != 0) {
                     func_09C33870_game_sub(D_09D19760_game_sub, *(s32 *)(b + 4), 1);
                 }

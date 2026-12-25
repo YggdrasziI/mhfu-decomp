@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CCBCC8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CCBCC8_game_sub, overlay game_sub.ovl (ULES01213)
@@ -21,29 +22,18 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
-typedef struct Obj {
-    char pad00[0x1C];
-    PMF pmf;             /* 0x1C */
-    s32 flags;           /* 0x28 */
-    char pad2C[0x34 - 0x2C];
+typedef struct Obj : Unk089BE1D0 {
     u8 b34;              /* 0x34 */
     u8 b35;              /* 0x35 */
     u8 b36;              /* 0x36 */
-    char pad37[0x3A - 0x37];
+    char pad37[0x3];
     s16 h3A;             /* 0x3A */
     s16 h3C;             /* 0x3C */
-    char pad3E[0x40 - 0x3E];
+    char pad3E[0x2];
     f32 f40;             /* 0x40 */
-    char pad44[0x50 - 0x44];
+    char pad44[0xC];
     Vec v50;             /* 0x50 */
     Vec v60;             /* 0x60 */
     f32 f70;             /* 0x70 */
@@ -74,7 +64,7 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
 void func_09CCBCC8_game_sub(Obj *o) {
     PMF pm;
     Vec t __attribute__((aligned(16)));
-    if (o->flags & 4) {
+    if (o->unk28 & 4) {
         t.x = (f32)((u16)func_088900C4(D_08A631A0, 1) % (s32)o->f70) - 0.5f * o->f70;
         t.y = (f32)((u16)func_088900C4(D_08A631A0, 1) % (s32)o->f74) - 0.5f * o->f74;
         t.z = (f32)((u16)func_088900C4(D_08A631A0, 1) % (s32)o->f78) - 0.5f * o->f78;
@@ -88,9 +78,9 @@ void func_09CCBCC8_game_sub(Obj *o) {
     o->b35 = (u16)func_088900C4(D_08A631A0, 1) & 1;
     o->b36 = (u16)func_088900C4(D_08A631A0, 1) & 1;
     o->f40 = 1.0f;
-    pm = &C::v4;
+    pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        o->pmf = pm;
+        o->unk1C = pm;
     }
 }
 }

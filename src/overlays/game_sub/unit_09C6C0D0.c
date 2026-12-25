@@ -10,7 +10,7 @@ typedef unsigned char u8;
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
-extern void func_09C56F68_game_sub(char *);
+extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
 static inline s16 count(u8 k) {
     switch (k) {
@@ -26,10 +26,10 @@ static inline s16 count(u8 k) {
     return 0;
 }
 
-void func_09C6C0D0_game_sub(char *p) {
-    char *e = p + 0x60;
+void func_09C6C0D0_game_sub(Unk09D19760_19030_0 *p) {
+    char *e = (char *)p + 0x60;
     s16 i;
-    s16 n = count(*(u8 *)(p + 0x24));
+    s16 n = count(p->unk24);
 
     i = 0;
     if (n > 0) {

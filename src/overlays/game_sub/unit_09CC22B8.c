@@ -11,6 +11,8 @@
  * fades in and out over a frame range, and the draw call. Field names are
  * hypotheses read from the code.
  */
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -45,10 +47,7 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char pad0[0x28];
-    u32 flags;
-    char *mdl;
-    char *unk30;
+    Unk089BE1D0 base;
     Hdr *hdr;
     char pad38[0x18];
     Part parts[2];
@@ -93,9 +92,9 @@ void func_09CC22B8_game_sub(Obj *o) {
     p = o->parts;
     for (i = 0; i < 2; i++, p++) {
         vec_copy(&o->hdr->pos[p->idx], &v);
-        if (o->flags & 1) {
+        if (o->base.unk28 & 1) {
             v.x += (f32)(u32)p->t * (o->hdr->len / (f32)(u32)p->end);
-        } else if (o->flags & 2) {
+        } else if (o->base.unk28 & 2) {
             v.z += (f32)(u32)p->t * (o->hdr->len / (f32)(u32)p->end);
         }
         z = v.z;
@@ -105,7 +104,7 @@ void func_09CC22B8_game_sub(Obj *o) {
         m.m[12] = x;
         m.m[13] = y;
         m.m[14] = z;
-        func_08862354(&m, o->mdl + 0x10);
+        func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
         h = o->hdr;
         if (p->t < h->frames) {
             a = (u8)(u32)(255.0f * ((f32)p->t * (1.0f / (f32)(u32)h->frames)));
@@ -116,8 +115,8 @@ void func_09CC22B8_game_sub(Obj *o) {
                 a = 0xFF;
             }
         }
-        func_08862BB8(o->mdl, h->colour, a);
-        func_0886171C(o->mdl, 0, o->unk30, *(u8 *)&o->hdr->colour);
+        func_08862BB8(((char *)((char *)o->base.unk2C)), h->colour, a);
+        func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *(u8 *)&o->hdr->colour);
     }
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;

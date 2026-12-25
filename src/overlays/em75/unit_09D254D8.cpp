@@ -12,34 +12,17 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Owner {
     char pad0[0x324];
     u16 h324;
 } Owner;
 
-typedef struct Obj {
-    char pad0[0xC];
-    Owner *owner;
-    char pad10[0x1C];
-    s32 h2C;
-    s32 h30;
-    char pad34[6];
-    s16 count;
-    char pad3C[0x10];
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     u16 h60;
+    char pad62[0x2];
     s32 h64;
     char *h68;
     s32 h6C;
@@ -51,21 +34,21 @@ extern "C" {
 extern Unk09D19760 *D_09D19760;
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v6;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 void func_09D254D8_em75(Obj *o) {
-    o->count = 0;
-    o->h60 = o->owner->h324;
-    o->h64 = o->h2C;
-    o->h6C = o->h30;
+    o->unk3A = 0;
+    o->h60 = ((Owner *)o->unkC)->h324;
+    o->h64 = *(s32 *)&o->unk2C;
+    o->h6C = *(s32 *)&o->unk30;
     o->h68 = D_09D19760->unk19040[0];
     o->h70 = D_09D19760->unk19460[0];
     set_pm(o);
-    ((C *)o)->v6();
+    (o)->vfunc_20();
 }
 
 }

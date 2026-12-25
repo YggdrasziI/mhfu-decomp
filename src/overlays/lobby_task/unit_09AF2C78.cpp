@@ -5,6 +5,7 @@
 /* Places the sprite above its owner, with a size and an offset that follow the camera distance.
  * Owns one pointer to a virtual member: D_09B0D760 {0, 0x24, 0}. */
 
+#include "unk_nodes.h"
 #include "unk_camera.h"
 
 #pragma optimize_for_size off
@@ -21,17 +22,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Mtx {
     f32 m[16];
@@ -112,20 +103,10 @@ typedef struct Node {
     Vec pos;
 } Node;
 
-typedef struct Obj {
-    char pad0[0xC];
-    Owner *owner;
-    char pad10[0x28];
-    s16 h38;
-    char pad3A[2];
-    f32 f3C;
-    char pad40[4];
-    Node *obj;
-    s32 flags;
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     u8 alpha;
-    char pad61[3];
+    char pad61[0x3];
     s32 w64;
     Vtx vtx[4];
 } Obj;
@@ -163,17 +144,17 @@ void func_09AF2C78_lobby_task(Obj *o) {
     Vtx *q;
     s32 i;
 
-    p = o->owner;
-    o->h38 = (o->h38 + 1) % 32;
+    p = ((Owner *)o->unkC);
+    o->unk38 = (o->unk38 + 1) % 32;
     if (is_on(p) == 0) {
-        o->flags &= ~0x10;
-        PMF pm = &C::v7;
+        o->unk48 &= ~0x10;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
         return;
     }
-    o->alpha = o->owner->alpha;
+    o->alpha = ((Owner *)o->unkC)->alpha;
     vec_set(&v, 20.0f, D_09B0D6C8_lobby_task[p->kind], 80.0f, 0.0f);
     if (p->kind == 1 && (p->b480 == 4 || p->b480 == 5)) {
         v.y += 70.0f;
@@ -186,32 +167,32 @@ void func_09AF2C78_lobby_task(Obj *o) {
         r = d / D_09B0D770_lobby_task;
         o->w64 = 2;
         r = 1.0f - r;
-        o->f3C = 1.0f - 0.75f * r;
+        o->unk3C = 1.0f - 0.75f * r;
     } else if (d < D_09B0D778_lobby_task) {
         r2 = (d - D_09B0D770_lobby_task) / (D_09B0D778_lobby_task - D_09B0D770_lobby_task);
         o->w64 = r2 < 0.25f ? 2 : 1;
-        o->f3C = 1.0f;
+        o->unk3C = 1.0f;
     } else {
         r3 = d / D_09B0D778_lobby_task;
         o->w64 = 1;
         r3 = r3 - 1.0f;
-        o->f3C = 1.0f + 0.75f * r3;
+        o->unk3C = 1.0f + 0.75f * r3;
     }
-    s = (o->h38 & 0x10) ? 0.8f : 1.0f;
-    size = o->f3C * s;
-    vec_scale(&t, &v, o->f3C);
+    s = (o->unk38 & 0x10) ? 0.8f : 1.0f;
+    size = o->unk3C * s;
+    vec_scale(&t, &v, o->unk3C);
     v.y = t.y;
     vec_xform((Mtx *)D_089CBBE4->unkCC0, &v, &v);
-    vec_add(&p->pos, &v, &o->obj->pos);
+    vec_add(&p->pos, &v, &((Node *)o->unk44)->pos);
     e = o->vtx;
     q = D_09B0D6E0_lobby_task;
     for (i = 0; i < 4; i++, q++, e++) {
         vec_set(&w, q->x, q->y, q->z, 0.0f);
         vec_xform((Mtx *)D_089CBBE4->unkC80, &w, &w);
         vec_scale(&w, &w, size);
-        e->x = o->obj->pos.x + w.x;
-        e->y = o->obj->pos.y + w.y;
-        e->z = o->obj->pos.z + w.z;
+        e->x = ((Node *)o->unk44)->pos.x + w.x;
+        e->y = ((Node *)o->unk44)->pos.y + w.y;
+        e->z = ((Node *)o->unk44)->pos.z + w.z;
         e->a = o->alpha;
     }
 }

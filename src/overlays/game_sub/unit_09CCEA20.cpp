@@ -9,6 +9,7 @@
  * the unit's .data) at +0x1C if __ptmf_test accepts it.
  * Field names are hypotheses.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 typedef int s32;
@@ -21,14 +22,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
 typedef struct Rec {
     char pad0[0x10];
@@ -36,17 +30,13 @@ typedef struct Rec {
     f32 range[3];       /* 0x20 */
 } Rec;
 
-typedef struct Obj {
-    void *vtbl;
-    char pad4[0x1C - 4];
-    PMF pmf;            /* 0x1C */
-    char pad28[0x34 - 0x28];
+typedef struct Obj : Unk089BE1D0 {
     Rec *rec;           /* 0x34 */
     u8 b38;             /* 0x38 */
     u8 b39;             /* 0x39 */
     u16 h3A;            /* 0x3A */
     u16 h3C;            /* 0x3C */
-    char pad3E[2];
+    char pad3E[0x2];
     Vec v40;            /* 0x40 */
     Vec v50;            /* 0x50 */
 } Obj;
@@ -78,9 +68,9 @@ static inline void vec_zero(Vec *dst) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        o->pmf = pm;
+        o->unk1C = pm;
     }
 }
 
@@ -94,7 +84,7 @@ void func_09CCEA20_game_sub(Obj *o) {
     o->v50.x = o->rec->base[0] + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)o->rec->range[0]);
     o->v50.y = o->rec->base[1] + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)o->rec->range[1]);
     o->v50.z = o->rec->base[2] + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)o->rec->range[2]);
-    ((C *)o)->v4();
+    (o)->vfunc_18();
     set_pm(o);
 }
 

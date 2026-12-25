@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC04C0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_main.h"
@@ -26,20 +27,10 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
-struct Obj : C {
-    char pad04[0x18];
-    PMF pm;             /* 0x1C */
-    u32 w28;            /* 0x28 */
-    char pad2C[0x14];
+struct Obj : Unk089BE1D0 {
+    char pad34[0xC];
     char v40[0x14];     /* 0x40 */
     u32 w54;
     s32 w58;            /* 0x58 */
@@ -65,9 +56,9 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s3
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        o->pm = pm;
+        o->unk1C = pm;
     }
 }
 
@@ -75,7 +66,7 @@ extern "C" void func_09CC04C0_game_sub(Obj *o) {
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {
         func_08885494(D_08A62D8C, o->w54, o->w60, o->w64, 0);
     } else {
-        if (o->w28 & 1) {
+        if (o->unk28 & 1) {
             o->h6C = o->h68 + (s16)((func_088900C4(D_08A631A0, 0) & 0x1F) - 0x10);
         } else {
             o->h6C = o->h68;

@@ -13,10 +13,10 @@ typedef int s32;
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
-extern void func_09C56F68_game_sub(char *);
+extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
-void func_09CBA410_game_sub(char *self) {
-    s32 *p = (s32 *)(self + 0x60);
+void func_09CBA410_game_sub(Unk09D19760_19030_0 *self) {
+    s32 *p = (s32 *)((char *)self + 0x60);
     s16 i;
 
     for (i = 0; i < 10; i++) {

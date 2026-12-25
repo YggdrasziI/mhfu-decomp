@@ -3,7 +3,7 @@
  * Bounds (hypothesis): one function, func_09CBF070_game_sub.
  * VFPU helpers as in unit_09C572D0.c and unit_09C41B00.c.
  */
-
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -118,29 +118,29 @@ static inline void mtx_mul3(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void func_09CBF070_game_sub(char *arg0) {
+void func_09CBF070_game_sub(Unk089BE1D0 *arg0) {
     Mtx m;
     f32 s;
     f32 x, y, z;
 
-    s = *(f32 *)(*(char **)(arg0 + 0x34) + 8);
+    s = *(f32 *)(*(char **)((char *)arg0 + 0x34) + 8);
     mtx_identity(&m);
     m.m[0] = s;
     m.m[5] = s;
     m.m[10] = s;
-    rot_y4(&m, 6.2831855f * (360.0f * (f32)*(u16 *)(arg0 + 0x3A) / 65536.0f / 360.0f));
-    if (*(u8 *)(arg0 + 0x38) == 0) {
+    rot_y4(&m, 6.2831855f * (360.0f * (f32)*(u16 *)((char *)arg0 + 0x3A) / 65536.0f / 360.0f));
+    if (*(u8 *)((char *)arg0 + 0x38) == 0) {
         rot_y(&m, 1.5707964f);
     } else {
         rot_y(&m, 4.712389f);
     }
-    z = *(f32 *)(arg0 + 0x48);
-    y = *(f32 *)(arg0 + 0x44);
-    x = *(f32 *)(arg0 + 0x40);
+    z = *(f32 *)((char *)arg0 + 0x48);
+    y = *(f32 *)((char *)arg0 + 0x44);
+    x = *(f32 *)((char *)arg0 + 0x40);
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    if (*(u8 *)(arg0 + 0x38) == 0) {
+    if (*(u8 *)((char *)arg0 + 0x38) == 0) {
         Mtx r;
         mtx_identity(&r);
         rot_z4(&r, -0.17453294f);
@@ -151,6 +151,6 @@ void func_09CBF070_game_sub(char *arg0) {
         rot_z4(&r, 0.17453294f);
         mtx_mul3(&m, &r, &m);
     }
-    func_08862354(&m, *(char **)(arg0 + 0x2C) + 0x10);
-    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30), *(u8 *)*(char **)(arg0 + 0x34));
+    func_08862354(&m, ((char *)arg0->unk2C) + 0x10);
+    func_0886171C(((char *)arg0->unk2C), 0, ((char *)arg0->unk30), *(u8 *)*(char **)((char *)arg0 + 0x34));
 }

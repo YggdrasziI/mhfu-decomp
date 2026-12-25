@@ -15,6 +15,7 @@
  * it; the group byte is kept as an `s32`. Field and helper names are
  * hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_pad.h"
 #include "unk_draw.h"
 #include "unk_game.h"
@@ -54,16 +55,10 @@ typedef struct Model {
     u8 b230;            /* 0x230 */
 } Model;
 
-typedef struct Obj {
-    char pad0[0xC];
-    Model *model;       /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[0x18];
-    s16 h38;            /* 0x38 */
-    u16 h3A;            /* 0x3A */
-    char pad3C[0x2A];
+typedef struct Obj : Unk09D19760_19030_0 {
+    char pad58[0xE];
     s8 b66;             /* 0x66 */
-    char pad67;
+    char pad67[0x1];
     u8 b68;             /* 0x68 */
     s8 b69;             /* 0x69 */
 } Obj;
@@ -254,7 +249,7 @@ void func_09C688C0_game_sub(Obj *o, Obj2 *arg1) {
     Vec v;
     Vec rot;
 
-    model = o->model;
+    model = ((Model *)o->unkC);
     grp = o->b69;
     part = &model->part;
     mdl = &model->mdl;
@@ -265,38 +260,38 @@ void func_09C688C0_game_sub(Obj *o, Obj2 *arg1) {
     switch (o->b66) {
     case 0:
         if (o->b68 == 1) {
-            func_08852618(D_089CC438, D_09CE9640_game_sub, &v.x, (f32)o->h38);
-            func_08852618(D_089CC438, D_09CE9668_game_sub, &v.y, (f32)o->h38);
-            func_08852618(D_089CC438, D_09CE9790_game_sub, &v.z, (f32)o->h38);
+            func_08852618(D_089CC438, D_09CE9640_game_sub, &v.x, (f32)o->unk38);
+            func_08852618(D_089CC438, D_09CE9668_game_sub, &v.y, (f32)o->unk38);
+            func_08852618(D_089CC438, D_09CE9790_game_sub, &v.z, (f32)o->unk38);
             v.x *= model->sx;
             v.y *= model->sy;
             v.z *= model->sz;
-            vec_rot_y(&v, ANG(o->h3A));
-            vec_add(&v, &o->pos, &pos);
+            vec_rot_y(&v, ANG(*(u16 *)&o->unk3A));
+            vec_add(&v, (Vec *)o->unk10, &pos);
             mtx_scale(&scl, model->sx, model->sy, model->sz);
             mtx_trans(&world, pos.x, pos.y, pos.z);
-            rot_y(&world, ANG(o->h3A));
+            rot_y(&world, ANG(*(u16 *)&o->unk3A));
             mtx_mul3(&world, &world, &scl);
-            func_08852114(D_089CC438, (f32)o->h38, D_09CE9820_game_sub, &rot);
+            func_08852114(D_089CC438, (f32)o->unk38, D_09CE9820_game_sub, &rot);
             mtx_euler((Mtx *)((char *)bones + 0x530), DEG_TO_RAD(rot.x), DEG_TO_RAD(rot.y), DEG_TO_RAD(rot.z));
             goto end;
         }
     }
     mtx_scale(&scl, model->sx, model->sy, model->sz);
     mtx_trans(&world, arg1->x, arg1->y, arg1->z);
-    rot_y(&world, ANG(o->h3A));
+    rot_y(&world, ANG(*(u16 *)&o->unk3A));
     mtx_mul3(&world, &world, &scl);
 end:
     mtx_identity(&ident);
     bones->vfunc_0C(&world, &ident, 1.0f, 1.0f, 1.0f);
     func_08860648(bones);
-    if (o->model->b230 != 0xFF) {
+    if (((Model *)o->unkC)->b230 != 0xFF) {
         *D_089CC000 = 0xDF000032;
         D_089CC000++;
         *D_089CC000 = 0xDBFF0006;
         D_089CC000++;
     }
-    func_08862BB8(part, grp, o->model->b230);
+    func_08862BB8(part, grp, ((Model *)o->unkC)->b230);
     func_0884CDE4(D_089CBFFC, &world);
     func_0886477C(part, mdl, p70, grp);
     func_08860C54(D_08A62C58);

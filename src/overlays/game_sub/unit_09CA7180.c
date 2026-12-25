@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA7180_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_stage.h"
@@ -33,20 +34,6 @@ typedef struct Entry {
     char pad1[0xF];
     Vec pos;
 } Entry;
-
-typedef struct Obj {
-    char pad0[0x29];
-    u8 b29;
-    u8 b2A;
-    char pad2B[0x38 - 0x2B];
-    s16 h38;
-    s16 h3A;
-    f32 f3C;
-    u8 b40;
-    char pad41[3];
-    char *p44;
-    u32 w48;
-} Obj;
 
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
@@ -91,42 +78,42 @@ static inline u8 is_active(void) {
     return 0;
 }
 
-void func_09CA7180_game_sub(Obj *o) {
+void func_09CA7180_game_sub(Unk09D19760_19030_0 *o) {
     Vec base;
     Vec out;
     f32 ang;
 
     if (is_active() == 1 && D_089CC438->unk422 == 0) {
-        o->w48 |= 0x10;
+        o->unk48 |= 0x10;
     } else {
-        o->w48 &= ~0x10;
+        o->unk48 &= ~0x10;
         return;
     }
-    o->h38 += 0x12;
-    o->h3A += 5;
-    o->b40++;
-    if (o->b40 > 5) {
-        o->b40 = 0;
+    o->unk38 += 0x12;
+    o->unk3A += 5;
+    o->unk40++;
+    if (o->unk40 > 5) {
+        o->unk40 = 0;
     }
-    ang = 6.2831855f * ((f32)o->h3A * 360.0f / 65536.0f / 360.0f);
+    ang = 6.2831855f * ((f32)o->unk3A * 360.0f / 65536.0f / 360.0f);
     vec_load(&base, &D_09CE2150_game_sub[D_09A4F060->unk288].pos);
     out.x = base.x + 1400.0f * vsinf(3.0f * ang);
     out.y = base.y + 1400.0f * vsinf(4.0f * ang);
     out.z = base.z + 1400.0f * vsinf(5.0f * ang);
     vec_copy(&out, (Vec *)(D_09A4F060->unkA2D0));
-    o->f3C = 0.7f * base.w;
-    if (o->b29 == 0) {
+    o->unk3C = 0.7f * base.w;
+    if (o->unk29 == 0) {
         if (*(u16 *)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x10F6) != 0) {
-            o->b29 = 1;
+            o->unk29 = 1;
         }
     } else {
-        o->b29++;
-        if (o->b29 > 13) {
-            if (++o->b2A > 13) {
-                o->b29 = 0;
-                o->b2A = 0;
+        o->unk29++;
+        if (o->unk29 > 13) {
+            if (++o->unk2A > 13) {
+                o->unk29 = 0;
+                o->unk2A = 0;
             }
         }
     }
-    vec_copy(&out, (Vec *)(o->p44 + 0x10));
+    vec_copy(&out, (Vec *)(((char *)o->unk44) + 0x10));
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC32A8_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09CC32A8_game_sub: clears the fields at +0x38/+0x3A/+0x40, sets the
  * halfword at +0x3C to 0x4B0, calls the fifth virtual function of the
@@ -15,26 +16,19 @@
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 extern "C" {
 
-void func_09CC32A8_game_sub(C *arg0) {
+void func_09CC32A8_game_sub(Unk089BE1D0 *arg0) {
     PMF pm;
     *(u8 *)((char *)arg0 + 0x38) = 0;
     *(s16 *)((char *)arg0 + 0x3A) = 0;
     *(s16 *)((char *)arg0 + 0x3C) = 0x4B0;
     *(s32 *)((char *)arg0 + 0x40) = 0;
-    arg0->v4();
-    pm = &C::v4;
+    arg0->vfunc_18();
+    pm = &Unk089BE1D0::vfunc_18;
     if (pm) {
-        *(PMF *)((char *)arg0 + 0x1C) = pm;
+        arg0->unk1C = pm;
     }
 }
 }

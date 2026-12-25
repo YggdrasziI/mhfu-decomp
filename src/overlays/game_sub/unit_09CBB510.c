@@ -12,6 +12,8 @@
  * Names and structures are hypotheses read from the code.
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -32,13 +34,11 @@ typedef struct Prm {
 } Prm;
 
 typedef struct Obj {
-    char pad0[0x2C];
-    char *mdl;          /* 0x2C */
-    char *unk30;        /* 0x30 */
+    Unk089BE1D0 base;
     Prm *prm;           /* 0x34 */
-    char pad38[8];
+    char pad38[0x8];
     f32 pos[3];         /* 0x40 */
-    char pad4C[6];
+    char pad4C[0x6];
     u16 frame;          /* 0x52 */
     s16 ofs;            /* 0x54 */
 } Obj;
@@ -75,11 +75,11 @@ void func_09CBB510_game_sub(Obj *o) {
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
     mtx_trans(&m, o->pos[0], o->pos[1], o->pos[2]);
-    func_08862354(&m, o->mdl + 0x10);
+    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
     fv = (f32)(u32)o->frame / (f32)(u32)o->prm->period;
     *D_089CC000 = (*(u32 *)&fv >> 8) | 0x4B000000;
     D_089CC000++;
-    func_0886171C(o->mdl, 0, o->unk30, (u8)a);
+    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)a);
     *D_089CC000 = 0xDBFF8007;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

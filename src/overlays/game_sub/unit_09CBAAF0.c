@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBAAF0_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09CBAAF0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -13,8 +14,8 @@
 typedef unsigned short u16;
 typedef short s16;
 
-void func_09CBAAF0_game_sub(char *p)
+void func_09CBAAF0_game_sub(Unk089BE1D0 *p)
 {
-    *(u16 *)(p + 0x38) = (*(u16 *)(p + 0x38) + 1) % *(s16 *)(*(char **)(p + 0x34) + 0x40);
-    *(u16 *)(p + 0x3A) = (*(u16 *)(p + 0x3A) + 1) % *(s16 *)(*(char **)(p + 0x34) + 0x42);
+    *(u16 *)((char *)p + 0x38) = (*(u16 *)((char *)p + 0x38) + 1) % *(s16 *)(*(char **)((char *)p + 0x34) + 0x40);
+    *(u16 *)((char *)p + 0x3A) = (*(u16 *)((char *)p + 0x3A) + 1) % *(s16 *)(*(char **)((char *)p + 0x34) + 0x42);
 }

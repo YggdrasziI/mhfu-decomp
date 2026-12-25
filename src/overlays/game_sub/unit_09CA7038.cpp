@@ -23,66 +23,38 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-struct Obj : C {
-    char pad04[0x1C];
-    u32 w20;            /* 0x20 */
-    char pad24[5];
-    u8 b29;             /* 0x29 */
-    u8 b2A;             /* 0x2A */
-    u8 b2B;             /* 0x2B */
-    char pad2C[0xC];
-    s16 h38;            /* 0x38 */
-    s16 h3A;            /* 0x3A */
-    char pad3C[4];
-    u8 b40;             /* 0x40 */
-    char pad41[3];
-    char *rec;          /* 0x44 */
-    u32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-};
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760_game_sub;
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
-void func_09CA7038_game_sub(Obj *o) {
-    o->b29 = 0;
-    o->b2A = 0;
-    o->b2B = 0;
-    o->h38 = 0;
-    o->h3A = 0;
-    o->b40 = 0;
-    o->rec = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->w20 & 0xFF000000) >> 24, (o->flags & 4) != 0);
-    if (o->rec != 0) {
-        o->rec[0x20] = 0;
-        func_09C56DF8_game_sub(o->rec, o);
+void func_09CA7038_game_sub(Unk09D19760_19030_0 *o) {
+    o->unk29 = 0;
+    o->unk2A = 0;
+    o->unk2B = 0;
+    o->unk38 = 0;
+    o->unk3A = 0;
+    o->unk40 = 0;
+    *(char **)&o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, (o->unk48 & 4) != 0);
+    if (((char *)o->unk44) != 0) {
+        ((char *)o->unk44)[0x20] = 0;
+        func_09C56DF8_game_sub(((char *)o->unk44), o);
         D_09A4F060->unkA2C8 = 1;
     } else {
-        PMF pm = &C::v7;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
         return;
     }
-    o->v6();
+    o->vfunc_20();
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
     }
 }

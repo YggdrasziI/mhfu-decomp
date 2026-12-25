@@ -4,6 +4,7 @@
  * Owns two pointer-to-member constants {0, 0x24, 0} in its .data:
  * D_09CE9AF8_game_sub and D_09CE9B08_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 
@@ -24,17 +25,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 struct Ent {
     char pad00[4];
@@ -43,23 +34,11 @@ struct Ent {
     s16 h2E;
 };
 
-struct Obj {
-    char pad00[0xC];
-    char *owner;        /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[0xB];
-    u8 b2B;             /* 0x2B */
-    char pad2C[0xC];
-    s16 h38;            /* 0x38 */
-    s16 h3A;            /* 0x3A */
-    char pad3C[8];
-    char *dst;          /* 0x44 */
-    u32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-    char pad58[8];
+struct Obj : Unk09D19760_19030_0 {
+    char pad58[0x8];
     u16 h60;            /* 0x60 */
     s16 h62;            /* 0x62 */
-    char pad64[2];
+    char pad64[0x2];
     s8 b66;             /* 0x66 */
     s8 b67;             /* 0x67 */
     u8 b68;             /* 0x68 */
@@ -97,60 +76,60 @@ void func_09C693F8_game_sub(Obj *p) {
     char *m;
     s32 r;
 
-    char *o = p->owner;
-    p->flags |= 0x10;
+    char *o = ((char *)p->unkC);
+    p->unk48 |= 0x10;
     e = func_0886DD3C(D_08A62C7C, (UnkObj_A *)o);
     if (e != 0 && p->b67 > e->b4 && e->h2E == 2) {
-        p->flags &= ~0x10;
-        { PMF pm = &C::v7; if (pm) { p->pm = pm; } }
-        if (p->b2B != 0xFF) {
-            func_0886CE10(D_08A62C7C, p->b2B);
+        p->unk48 &= ~0x10;
+        { PMF pm = &Unk09D19760_19030_0::vfunc_24; if (pm) { p->unk4C = pm; } }
+        if (p->unk2B != 0xFF) {
+            func_0886CE10(D_08A62C7C, p->unk2B);
         }
         return;
     }
-    if (!(u8)(((p->flags & 2) != 0) ^ 1)) {
-        p->flags &= ~0x10;
-        { PMF pm2 = &C::v7; if (pm2) { p->pm = pm2; } }
-        if (p->b2B != 0xFF) {
-            func_0886CE10(D_08A62C7C, p->b2B);
+    if (!(u8)(((p->unk48 & 2) != 0) ^ 1)) {
+        p->unk48 &= ~0x10;
+        { PMF pm2 = &Unk09D19760_19030_0::vfunc_24; if (pm2) { p->unk4C = pm2; } }
+        if (p->unk2B != 0xFF) {
+            func_0886CE10(D_08A62C7C, p->unk2B);
         }
         return;
     }
     switch (p->b66) {
     case 0:
-        p->h38 += 2;
+        p->unk38 += 2;
         if (p->b68 == 1) {
-            vec_copy(&p->pos, (Vec *)(p->owner + 0x200));
-            p->h3A = *(s32 *)(p->owner + 0x1F4);
+            vec_copy((Vec *)p->unk10, (Vec *)(((char *)p->unkC) + 0x200));
+            p->unk3A = *(s32 *)(((char *)p->unkC) + 0x1F4);
         }
-        if (p->h38 > p->h60) {
+        if (p->unk38 > p->h60) {
             if (p->b68 == 0) {
-                m = func_08865F68((UnkObj_A *)p->owner, p->h62);
-                p->pos.x = *(f32 *)(m + 0x30);
-                p->pos.y = *(f32 *)(m + 0x34);
-                p->pos.z = *(f32 *)(m + 0x38);
+                m = func_08865F68((UnkObj_A *)((char *)p->unkC), p->h62);
+                p->unk10[0] = *(f32 *)(m + 0x30);
+                p->unk10[1] = *(f32 *)(m + 0x34);
+                p->unk10[2] = *(f32 *)(m + 0x38);
             }
             func_09C69708_game_sub(p);
             r = func_09C68FE8_game_sub(p);
             if (r == -1) {
-                p->b2B = 0xFF;
+                p->unk2B = 0xFF;
                 p->b66 = 2;
             } else {
-                p->b2B = r;
+                p->unk2B = r;
                 p->b66 = 1;
             }
         }
         break;
     case 1:
         func_09C69708_game_sub(p);
-        if (p->b2B != 0xFF) {
+        if (p->unk2B != 0xFF) {
             char buf[0x18];
             func_09C690A8_game_sub(p, buf);
-            func_0886CE4C(D_08A62C7C, p->b2B, buf);
-            if (func_0886CDF8(D_08A62C7C, p->b2B) == 0) {
+            func_0886CE4C(D_08A62C7C, p->unk2B, buf);
+            if (func_0886CDF8(D_08A62C7C, p->unk2B) == 0) {
                 p->b66 = 2;
-                func_0886CE10(D_08A62C7C, p->b2B);
-                p->b2B = 0xFF;
+                func_0886CE10(D_08A62C7C, p->unk2B);
+                p->unk2B = 0xFF;
             }
         } else {
             p->b66 = 2;
@@ -160,6 +139,6 @@ void func_09C693F8_game_sub(Obj *p) {
         func_09C69708_game_sub(p);
         break;
     }
-    vec_copy2(&p->pos, (Vec *)(p->dst + 0x10));
+    vec_copy2((Vec *)p->unk10, (Vec *)(((char *)p->unk44) + 0x10));
 }
 }

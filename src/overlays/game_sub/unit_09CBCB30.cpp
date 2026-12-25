@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBCB30_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 
@@ -18,19 +19,10 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BE1D0::*PMF)();
 
-struct Obj {
-    char pad00[0x1C];
-    PMF pm;             /* 0x1C */
-    char pad28[0x50 - 0x28];
+struct Obj : Unk089BE1D0 {
+    char pad34[0x1C];
     u8 b50;             /* 0x50 */
     u8 b51;             /* 0x51 */
     s16 h52;            /* 0x52 */
@@ -50,9 +42,9 @@ void func_09CBCB30_game_sub(Obj *o) {
         o->b50 = 5;
     }
     {
-        PMF pm = &C::v4;
+        PMF pm = &Unk089BE1D0::vfunc_18;
         if (pm) {
-            o->pm = pm;
+            o->unk1C = pm;
         }
     }
 }

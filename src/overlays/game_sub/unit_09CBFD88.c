@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09CBFD88_game_sub.
  * VFPU helpers as in unit_09C91628.c.
  */
+#include "unk_nodes.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -85,13 +86,13 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 
 extern s32 *D_089CC000;
 
-void func_09CBFD88_game_sub(char *arg0) {
+void func_09CBFD88_game_sub(Unk089BE1D0 *arg0) {
     Mtx m;
 
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;
-    mtx_trans(&m, *(f32 *)(arg0 + 0x50), *(f32 *)(arg0 + 0x54), *(f32 *)(arg0 + 0x58));
-    mtx_euler(&m, *(f32 *)(arg0 + 0x40), *(f32 *)(*(char **)(arg0 + 0x34) + 8), 0.0f);
-    func_08862354(&m, *(char **)(arg0 + 0x2C) + 0x10);
-    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30), *(u8 *)(arg0 + 0x3C));
+    mtx_trans(&m, *(f32 *)((char *)arg0 + 0x50), *(f32 *)((char *)arg0 + 0x54), *(f32 *)((char *)arg0 + 0x58));
+    mtx_euler(&m, *(f32 *)((char *)arg0 + 0x40), *(f32 *)(*(char **)((char *)arg0 + 0x34) + 8), 0.0f);
+    func_08862354(&m, ((char *)arg0->unk2C) + 0x10);
+    func_0886171C(((char *)arg0->unk2C), 0, ((char *)arg0->unk30), *(u8 *)((char *)arg0 + 0x3C));
 }

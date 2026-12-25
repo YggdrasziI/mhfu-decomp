@@ -1,23 +1,15 @@
 /* unit_09D1FFC8: module em33 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1FFC8_em33.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Vec {
     f32 x, y, z, w;
@@ -30,7 +22,7 @@ extern UnkRec1D0_A D_09BB89B0[];
 extern F2 D_09D263B8_em33;
 extern f32 D_09D263C0_em33;
 extern s32 __ptmf_test(f32 *);
-void func_09D1FFC8_em33(C *arg0);
+void func_09D1FFC8_em33(Unk09D19760_19030_0 *arg0);
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -47,26 +39,26 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pmf(char *o) {
+static inline void set_pmf(Unk09D19760_19030_0 *o) {
     F3 sp14;
 
     sp14.a = D_09D263B8_em33.a;
     sp14.b = D_09D263B8_em33.b;
     sp14.c = D_09D263C0_em33;
     if (__ptmf_test((f32 *)&sp14) != 0) {
-        *(PMF *)(o + 0x4C) = *(PMF *)&sp14;
+        o->unk4C = *(PMF *)&sp14;
     }
 }
 
-void func_09D1FFC8_em33(C *arg0) {
-    char *o = (char *)arg0;
+void func_09D1FFC8_em33(Unk09D19760_19030_0 *arg0) {
+    Unk09D19760_19030_0 *o = arg0;
     char *p;
     f32 s;
 
-    *(short *)(o + 0x38) = 0;
-    p = *(char **)(o + 0xC);
+    o->unk38 = 0;
+    p = ((char *)o->unkC);
     s = *(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0];
-    vec_set((Vec *)(o + 0x70), s, s, s, 0.0f);
+    vec_set((Vec *)((char *)o + 0x70), s, s, s, 0.0f);
     set_pmf(o);
-    arg0->v6();
+    arg0->vfunc_20();
 }
