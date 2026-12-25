@@ -3,25 +3,26 @@
  * Sparse switch on obj->b299 dispatching to per-state functions.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
 extern "C" {
-void func_09D23008_em14(Unk09AC46B0 *obj);
-void func_09D230B8_em14(Unk09AC46B0 *obj);
-void func_09D23148_em14(Unk09AC46B0 *obj);
-void func_09D23240_em14(Unk09AC46B0 *obj);
-void func_09D233A0_em14(Unk09AC46B0 *obj);
-void func_09D234E0_em14(Unk09AC46B0 *obj);
-void func_09D23620_em14(Unk09AC46B0 *obj);
-void func_09D236D0_em14(Unk09AC46B0 *obj);
-void func_09D23750_em14(Unk09AC46B0 *obj);
-void func_09D23800_em14(Unk09AC46B0 *obj);
-void func_09D23880_em14(Unk09AC46B0 *obj);
-void func_09D26860_em14(Unk09AC46B0 *obj);
+void func_09D23008_em14(Unk089BBD80 *obj);
+void func_09D230B8_em14(Unk089BBD80 *obj);
+void func_09D23148_em14(Unk089BBD80 *obj);
+void func_09D23240_em14(Unk089BBD80 *obj);
+void func_09D233A0_em14(Unk089BBD80 *obj);
+void func_09D234E0_em14(Unk089BBD80 *obj);
+void func_09D23620_em14(Unk089BBD80 *obj);
+void func_09D236D0_em14(Unk089BBD80 *obj);
+void func_09D23750_em14(Unk089BBD80 *obj);
+void func_09D23800_em14(Unk089BBD80 *obj);
+void func_09D23880_em14(Unk089BBD80 *obj);
+void func_09D26860_em14(Unk089BBD80 *obj);
 }
 
-void func_09D26860_em14(Unk09AC46B0 *obj) {
+void func_09D26860_em14(Unk089BBD80 *obj) {
     switch (obj->unk299) {
     case 0:
         func_09D23008_em14(obj);

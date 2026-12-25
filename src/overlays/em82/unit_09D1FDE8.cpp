@@ -20,7 +20,7 @@ extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D22358_em82(Unk089BB5A0 *, u8);
 extern u8 func_09D22558_em82(Unk089BB5A0 *);
-extern void func_09D1D140_em82(UnkObj_A *);
+extern void func_09D1D140_em82(Unk089BB5A0 *);
 void func_09D1FDE8_em82(Unk089BB5A0 *p);
 }
 

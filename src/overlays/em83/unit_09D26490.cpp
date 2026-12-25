@@ -35,14 +35,14 @@ extern void func_09AC5520(Unk09AC46B0 *, s32, s32, s32, s32);
 extern void func_09AC8CF8(Unk09AC46B0 *, s32 *);
 extern void func_09AD8638(Unk09AC46B0 *);
 extern void func_09B63E40(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32, s32);
-extern void func_09D1E850_em83(Unk09AC46B0 *, s32);
-extern void func_09D28618_em83(Unk09AC46B0 *, s32);
-extern void func_09D29000_em83(Unk09AC46B0 *, s8);
-extern void func_09D290A0_em83(Unk09AC46B0 *);
-extern void func_09D292A0_em83(Unk09AC46B0 *, s8);
-extern void func_09D29348_em83(Unk09AC46B0 *);
-extern void func_09D2B638_em83(Unk09AC46B0 *, Vec *);
-extern void func_09D2C540_em83(Unk09AC46B0 *);
+extern void func_09D1E850_em83(Unk089BB4A4 *, s32);
+extern void func_09D28618_em83(Unk089BB4A4 *, s32);
+extern void func_09D29000_em83(Unk089BB4A4 *, s8);
+extern void func_09D290A0_em83(Unk089BB4A4 *);
+extern void func_09D292A0_em83(Unk089BB4A4 *, s8);
+extern void func_09D29348_em83(Unk089BB4A4 *);
+extern void func_09D2B638_em83(Unk089BB4A4 *, Vec *);
+extern void func_09D2C540_em83(Unk089BB4A4 *);
 void func_09D26490_em83(Unk089BB4A4 *o);
 }
 

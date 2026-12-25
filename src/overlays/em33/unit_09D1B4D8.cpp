@@ -3,6 +3,7 @@
  * Same code as func_09ADC608_game_task (src/overlays/game_task/unit_09ADC608.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1B4D8_em33: three-step sequence driven by the byte at
  * +0x1D5. Step 0 advances and calls func_09AC5228(p, 0x16, 0, 0);
@@ -20,11 +21,11 @@ typedef float f32;
 extern "C" {
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
-extern void func_09D1E330_em33(Unk09AC46B0 *p);
-void func_09D1B4D8_em33(Unk09AC46B0 *p);
+extern void func_09D1E330_em33(Unk089BB894 *p);
+void func_09D1B4D8_em33(Unk089BB894 *p);
 }
 
-void func_09D1B4D8_em33(Unk09AC46B0 *p) {
+void func_09D1B4D8_em33(Unk089BB894 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

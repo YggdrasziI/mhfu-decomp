@@ -2,6 +2,7 @@
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -19,14 +20,14 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 extern void func_08813B34(Unk089CBBE4 *);
-extern void func_09D1E930_em07(Unk09AC46B0 *p);
-extern void func_09D1EAB8_em07(Unk09AC46B0 *p);
-extern void func_09D1EB90_em07(Unk09AC46B0 *p);
-extern void func_09D1EC00_em07(Unk09AC46B0 *p);
-void func_09D208C0_em07(Unk09AC46B0 *p);
+extern void func_09D1E930_em07(Unk089BE7F0 *p);
+extern void func_09D1EAB8_em07(Unk089BE7F0 *p);
+extern void func_09D1EB90_em07(Unk089BE7F0 *p);
+extern void func_09D1EC00_em07(Unk089BE7F0 *p);
+void func_09D208C0_em07(Unk089BE7F0 *p);
 }
 
-void func_09D208C0_em07(Unk09AC46B0 *p) {
+void func_09D208C0_em07(Unk089BE7F0 *p) {
     u8 st;
 
     p->unk2BA = 5;

@@ -3,31 +3,32 @@
  * Dispatches on the state byte at 0x299 (jump table, 43 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
 extern "C" {
-void func_09D280A0_em75(Unk09AC46B0 *);
-void func_09D28170_em75(Unk09AC46B0 *);
-void func_09D28288_em75(Unk09AC46B0 *, s32);
-void func_09D28370_em75(Unk09AC46B0 *);
-void func_09D28738_em75(Unk09AC46B0 *, s32);
-void func_09D28A38_em75(Unk09AC46B0 *);
-void func_09D28BC0_em75(Unk09AC46B0 *, s32);
-void func_09D28CB8_em75(Unk09AC46B0 *);
-void func_09D29208_em75(Unk09AC46B0 *, s32, s32);
-void func_09D29778_em75(Unk09AC46B0 *, s8);
-void func_09D29940_em75(Unk09AC46B0 *, s8);
-void func_09D29AD8_em75(Unk09AC46B0 *, s8);
-void func_09D29D10_em75(Unk09AC46B0 *);
-void func_09D29E90_em75(Unk09AC46B0 *);
-void func_09D2A080_em75(Unk09AC46B0 *);
-void func_09D340F8_em75(Unk09AC46B0 *obj);
+void func_09D280A0_em75(Unk089BB69C *);
+void func_09D28170_em75(Unk089BB69C *);
+void func_09D28288_em75(Unk089BB69C *, s32);
+void func_09D28370_em75(Unk089BB69C *);
+void func_09D28738_em75(Unk089BB69C *, s32);
+void func_09D28A38_em75(Unk089BB69C *);
+void func_09D28BC0_em75(Unk089BB69C *, s32);
+void func_09D28CB8_em75(Unk089BB69C *);
+void func_09D29208_em75(Unk089BB69C *, s32, s32);
+void func_09D29778_em75(Unk089BB69C *, s8);
+void func_09D29940_em75(Unk089BB69C *, s8);
+void func_09D29AD8_em75(Unk089BB69C *, s8);
+void func_09D29D10_em75(Unk089BB69C *);
+void func_09D29E90_em75(Unk089BB69C *);
+void func_09D2A080_em75(Unk089BB69C *);
+void func_09D340F8_em75(Unk089BB69C *obj);
 }
 
-void func_09D340F8_em75(Unk09AC46B0 *obj) {
+void func_09D340F8_em75(Unk089BB69C *obj) {
     switch (obj->unk299) {
     case 0:
         func_09D280A0_em75(obj);

@@ -3,6 +3,7 @@
  * Same code as func_09B1F628_game_task (src/overlays/game_task/unit_09B1F628.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1A9C0_em33 (em33.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -18,11 +19,11 @@ typedef struct Vec {
 extern "C" {
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E330_em33(Unk09AC46B0 *);
-void func_09D1A9C0_em33(Unk09AC46B0 *self);
+extern void func_09D1E330_em33(Unk089BB894 *);
+void func_09D1A9C0_em33(Unk089BB894 *self);
 }
 
-void func_09D1A9C0_em33(Unk09AC46B0 *self) {
+void func_09D1A9C0_em33(Unk089BB894 *self) {
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;

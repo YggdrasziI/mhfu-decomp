@@ -28,7 +28,7 @@ typedef struct {
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-extern void func_09D1E728_em07(Unk09AC46B0 *, Vec *);
+extern void func_09D1E728_em07(Unk089BE7F0 *, Vec *);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, Vec *);
 void func_09D1E7F8_em07(Unk089BE7F0 *p);
 }

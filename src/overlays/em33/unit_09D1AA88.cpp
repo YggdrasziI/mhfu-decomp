@@ -1,6 +1,7 @@
 /* unit_09D1AA88: module em33 (ULES01213) */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -14,7 +15,7 @@ extern "C" {
 void func_09AD8778(Unk09AC46B0 *o, s32 a);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
-void func_09D1AA88_em33(Unk09AC46B0 *obj) {
+void func_09D1AA88_em33(Unk089BB894 *obj) {
     func_09AD8778(obj, 2);
     obj->unk4B6 = 2;
     switch (obj->unk1D5) {

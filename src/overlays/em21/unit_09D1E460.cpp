@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1E460_em21.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /*
  * func_09D1E460_em21: stores the mode byte at +0x280, then calls
@@ -13,10 +14,10 @@ typedef int s32;
 
 extern "C" {
 void func_09AC73B0(UnkObj_A *o, s32 i);
-void func_09D1E460_em21(Unk09AC46B0 *o, u8 mode, u8 flag);
+void func_09D1E460_em21(Unk089BB990 *o, u8 mode, u8 flag);
 }
 
-void func_09D1E460_em21(Unk09AC46B0 *o, u8 mode, u8 flag)
+void func_09D1E460_em21(Unk089BB990 *o, u8 mode, u8 flag)
 {
     s32 n;
 

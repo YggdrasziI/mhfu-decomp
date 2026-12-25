@@ -1,5 +1,6 @@
 /* func_09D23290_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -18,7 +19,7 @@ void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865A64(Unk09AC46B0 *o, s32 a);
 void func_09B658B8(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32);
 
-void func_09D23290_em02(Unk09AC46B0 *o) {
+void func_09D23290_em02(Unk089BE6B0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

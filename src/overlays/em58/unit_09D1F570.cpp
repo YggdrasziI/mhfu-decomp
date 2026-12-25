@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1F570_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -95,7 +96,7 @@ static inline void leave(Unk09AC46B0 *p) {
     p->vfunc_88(2, 0x14, 4);
 }
 
-extern "C" void func_09D1F570_em58(Unk09AC46B0 *p) {
+extern "C" void func_09D1F570_em58(Unk089BEF04 *p) {
     u8 st;
     f32 d;
 

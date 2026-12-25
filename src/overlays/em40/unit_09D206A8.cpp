@@ -17,7 +17,7 @@ typedef float f32;
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1C880_em40(Unk089BB798 *, s32);
-extern void func_09D1CDD8_em40(Unk09AC46B0 *, u8);
+extern void func_09D1CDD8_em40(Unk089BB798 *, u8);
 void func_09D206A8_em40(Unk089BB798 *o);
 }
 

@@ -3,6 +3,7 @@
  * Same code as func_09D23148_em14 (src/overlays/em14/unit_09D23148.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -12,11 +13,11 @@ typedef short s16;
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865CEC(UnkObj_A *, s16);
-extern void func_09D25690_em82(Unk09AC46B0 *);
-void func_09D24328_em82(Unk09AC46B0 *p);
+extern void func_09D25690_em82(Unk089BB5A0 *);
+void func_09D24328_em82(Unk089BB5A0 *p);
 }
 
-void func_09D24328_em82(Unk09AC46B0 *p) {
+void func_09D24328_em82(Unk089BB5A0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

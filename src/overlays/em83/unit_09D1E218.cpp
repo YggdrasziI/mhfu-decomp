@@ -25,7 +25,7 @@ typedef unsigned short u16;
 extern "C" {
 void func_09AD9508(Unk09AC46B0 *o);
 void func_09AC8690(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3);
-s32 func_09D28EA0_em83(Unk09AC46B0 *o, u8 flag);
+s32 func_09D28EA0_em83(Unk089BB4A4 *o, u8 flag);
 
 void func_09D1E218_em83(Unk089BB4A4 *o, s32 id, u8 arg) {
     Unk089BB4A4_790 *sub = &o->unk790;

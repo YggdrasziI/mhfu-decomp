@@ -28,7 +28,7 @@ void func_09AC8CF8(Unk09AC46B0 *o, s32 *q);
 void func_09AC8DE0(Unk09AC46B0 *o, s32 *q);
 void func_09D28A78_em83(Unk09AC46B0 *o, s32 a1);
 void func_09ACD390(Unk09AC46B0 *o, s32 a1, Vec *v, f32 f);
-void func_09D28420_em83(Unk09AC46B0 *o, s32 a1, s32 a2);
+void func_09D28420_em83(Unk089BB4A4 *o, s32 a1, s32 a2);
 
 void func_09D25160_em83(Unk089BB4A4 *obj) {
     Unk089BB4A4_790 *q;

@@ -3,6 +3,7 @@
  * Same code as func_09D26120_em02 (src/overlays/em02/unit_09D26120.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D21128_em07 (em02.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -11,11 +12,11 @@ typedef short s16;
 typedef int s32;
 
 extern "C" {
-extern void func_09D1EC00_em07(Unk09AC46B0 *p);
-void func_09D21128_em07(Unk09AC46B0 *p);
+extern void func_09D1EC00_em07(Unk089BE7F0 *p);
+void func_09D21128_em07(Unk089BE7F0 *p);
 }
 
-void func_09D21128_em07(Unk09AC46B0 *p) {
+void func_09D21128_em07(Unk089BE7F0 *p) {
     p->unk4B4 = 5;
     p->unk35E = 5;
     switch (p->unk1D5) {

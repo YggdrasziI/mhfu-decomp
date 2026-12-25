@@ -11,6 +11,7 @@
  * virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -25,7 +26,7 @@ void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0(Unk09AC46B0 *o);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void func_09D30990_em75(Unk09AC46B0 *obj) {
+void func_09D30990_em75(Unk089BB69C *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;

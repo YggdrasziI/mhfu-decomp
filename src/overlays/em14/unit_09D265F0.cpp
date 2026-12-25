@@ -1,21 +1,22 @@
 /* func_09D265F0_em14 (em14.ovl, ULES01213): dispatches on the
  * state byte at 0x299 (jump table jtbl_09D30750_em14, 11 words). */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 extern "C" {
-void func_09D21308_em14(Unk09AC46B0 *self);
-void func_09D213D0_em14(Unk09AC46B0 *self);
-void func_09D213D8_em14(Unk09AC46B0 *self);
-void func_09D214D8_em14(Unk09AC46B0 *self);
-void func_09D21580_em14(Unk09AC46B0 *self);
-void func_09D216C8_em14(Unk09AC46B0 *self);
-void func_09D21770_em14(Unk09AC46B0 *self);
-void func_09D21838_em14(Unk09AC46B0 *self);
-void func_09D21968_em14(Unk09AC46B0 *self);
-void func_09D265F0_em14(Unk09AC46B0 *self);
+void func_09D21308_em14(Unk089BBD80 *self);
+void func_09D213D0_em14(Unk089BBD80 *self);
+void func_09D213D8_em14(Unk089BBD80 *self);
+void func_09D214D8_em14(Unk089BBD80 *self);
+void func_09D21580_em14(Unk089BBD80 *self);
+void func_09D216C8_em14(Unk089BBD80 *self);
+void func_09D21770_em14(Unk089BBD80 *self);
+void func_09D21838_em14(Unk089BBD80 *self);
+void func_09D21968_em14(Unk089BBD80 *self);
+void func_09D265F0_em14(Unk089BBD80 *self);
 }
 
-void func_09D265F0_em14(Unk09AC46B0 *self) {
+void func_09D265F0_em14(Unk089BBD80 *self) {
     switch (self->unk299) {
     case 0:
         func_09D21308_em14(self);

@@ -10,6 +10,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -17,9 +18,9 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-extern "C" void func_09D1E418_em21(Unk09AC46B0 *obj);
+extern "C" void func_09D1E418_em21(Unk089BB990 *obj);
 
-void func_09D1E418_em21(Unk09AC46B0 *obj)
+void func_09D1E418_em21(Unk089BB990 *obj)
 {
     obj->unk4B0 = 1.0f;
     obj->unk280 = 4;

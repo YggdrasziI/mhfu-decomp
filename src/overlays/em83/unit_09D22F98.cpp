@@ -25,13 +25,13 @@ typedef float f32;
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0;
 
-extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
+extern void func_09D1E958_em83(Unk089BB4A4 *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8DE0(UnkObj_A *, char *);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, u16, s32);
 extern void func_09D28A78_em83(Unk09AC46B0 *, s32);
-extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
+extern void func_09D1E8D0_em83(Unk089BB4A4 *, s32);
 void func_09D22F98_em83(Unk089BB4A4 *o, s32 kind);
 }
 

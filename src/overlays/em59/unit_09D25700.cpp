@@ -29,11 +29,11 @@ extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09B66058(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
 extern void func_09C8A430(UnkObj_A *, s32, s32, f32);
-extern void func_09D25310_em59(Unk09AC46B0 *p, s32 k, u8 type, f32 scale);
-extern void func_09D25390_em59(Unk09AC46B0 *p, s16 k, u8 type, f32 scale, Vec *offset);
-extern void func_09D254D8_em59(Unk09AC46B0 *p, s32 k, u8 type, f32 scale, s32 flag);
-extern void func_09D25550_em59(Unk09AC46B0 *p, u8 a, u8 b, f32 scale, s32 flag);
-extern void func_09D255D8_em59(Unk09AC46B0 *p, s16 id);
+extern void func_09D25310_em59(Unk089BF0D8 *p, s32 k, u8 type, f32 scale);
+extern void func_09D25390_em59(Unk089BF0D8 *p, s16 k, u8 type, f32 scale, Vec *offset);
+extern void func_09D254D8_em59(Unk089BF0D8 *p, s32 k, u8 type, f32 scale, s32 flag);
+extern void func_09D25550_em59(Unk089BF0D8 *p, u8 a, u8 b, f32 scale, s32 flag);
+extern void func_09D255D8_em59(Unk089BF0D8 *p, s16 id);
 void func_09D25700_em59(Unk089BF0D8 *p);
 }
 

@@ -3,6 +3,7 @@
  * Same code as func_09AAEBA0_game_task (src/overlays/game_task/unit_09AAEBA0.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 /* func_09D21CA8_em75: allocates an object with func_09C31BB0 from the
@@ -18,10 +19,10 @@ extern "C" {
 extern Unk09D19760 *D_09D19760;
 extern char *func_09C31BB0(Unk09D19760 *p, u8 arg1);
 extern void func_09C56ED8(Unk09D19760_19030_0 *);
-void func_09D21CA8_em75(Unk09AC46B0 *arg0);
+void func_09D21CA8_em75(Unk089BB69C *arg0);
 }
 
-void func_09D21CA8_em75(Unk09AC46B0 *arg0) {
+void func_09D21CA8_em75(Unk089BB69C *arg0) {
     Unk09D19760_19030_0 *o;
     Unk09D19760 *p;
 

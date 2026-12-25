@@ -3,6 +3,7 @@
  * Owns the jump table at 0x09D2AAB0 (8 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -19,7 +20,7 @@ extern "C" {
 extern f32 func_09AD84C0(UnkObj_A *self);
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09D1CC00_em59(Unk09AC46B0 *p, s32 a1, u8 a2);
+void func_09D1CC00_em59(Unk089BF0D8 *p, s32 a1, u8 a2);
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -55,7 +56,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1CC00_em59(Unk09AC46B0 *p, s32 a1, u8 a2) {
+void func_09D1CC00_em59(Unk089BF0D8 *p, s32 a1, u8 a2) {
     f32 r;
 
     p->unk280 = 0;

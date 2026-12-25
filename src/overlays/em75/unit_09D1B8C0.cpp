@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1B8C0_em75: if the entity passes func_08865BAC, allocates an
  * object (func_09C2FF28), initialises it (func_09C56ED8), stores the entity
@@ -19,10 +20,10 @@ extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk09D19760_19030_0 *func_09C2FF28(Unk09D19760 *);
 extern void func_09C56ED8(Unk09D19760_19030_0 *);
-void func_09D1B8C0_em75(Unk09AC46B0 *ent);
+void func_09D1B8C0_em75(Unk089BB69C *ent);
 }
 
-void func_09D1B8C0_em75(Unk09AC46B0 *ent) {
+void func_09D1B8C0_em75(Unk089BB69C *ent) {
     Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 

@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* Three-step sequence on the byte at +0x1D5. Names are hypotheses. */
 #pragma optimize_for_size off
@@ -26,10 +27,10 @@ extern void func_09AD86F8(UnkObj_A *p);
 extern void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 extern void func_09AC73B0(UnkObj_A *p, s32 a1);
 extern void func_09ACD390(f32, UnkObj_A *, s32, Vec *);
-void func_09D29410_em54(Unk09AC46B0 *p);
+void func_09D29410_em54(Unk089BECA0 *p);
 }
 
-void func_09D29410_em54(Unk09AC46B0 *p) {
+void func_09D29410_em54(Unk089BECA0 *p) {
     Vec v;
     u8 st;
 

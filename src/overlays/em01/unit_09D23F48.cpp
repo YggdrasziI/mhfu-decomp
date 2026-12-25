@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D23F48_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D23F48_em01: state machine on the u8 at +0x1D5. */
 typedef unsigned char u8;
@@ -13,11 +14,11 @@ typedef unsigned int u32;
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865CEC(UnkObj_A *, s16);
-extern void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
-void func_09D23F48_em01(Unk09AC46B0 *p);
+extern void func_09D1A350_em01(Unk089BBE7C *, s16, s32);
+void func_09D23F48_em01(Unk089BBE7C *p);
 }
 
-void func_09D23F48_em01(Unk09AC46B0 *p) {
+void func_09D23F48_em01(Unk089BBE7C *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1A200_em40.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
@@ -21,7 +22,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE50F6;
 extern u16 D_09CE530E;
 
-extern void func_09D1B770_em40(Unk09AC46B0 *p);
+extern void func_09D1B770_em40(Unk089BB798 *p);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
@@ -46,7 +47,7 @@ static inline u16 base_id(Unk09A4F060 *g) {
     return map_id();
 }
 
-void func_09D1A200_em40(Unk09AC46B0 *p) {
+void func_09D1A200_em40(Unk089BB798 *p) {
     func_09D1B770_em40(p);
     p->vfunc_88(0, 1, 0);
     if (D_089CC438->unk6AF12 == 0x2840) {

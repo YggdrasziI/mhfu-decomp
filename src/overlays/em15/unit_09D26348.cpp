@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D26348_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* Same shape as func_09D260F0_em15 (src/overlays/em15/unit_09D260F0.cpp), with
@@ -25,9 +26,9 @@ s32 func_09AC93D8(Unk09AC46B0 *o);
 s32 func_09AC9558(Unk09AC46B0 *o);
 u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_09AC9608(Unk09AC46B0 *o);
-void func_09D1EBE8_em15(Unk09AC46B0 *p);
+void func_09D1EBE8_em15(Unk089BBC84 *p);
 
-void func_09D26348_em15(Unk09AC46B0 *o) {
+void func_09D26348_em15(Unk089BBC84 *o) {
     u8 st;
 
     o->unk5F0 = 5;

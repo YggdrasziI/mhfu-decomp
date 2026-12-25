@@ -3,6 +3,7 @@
  * Same code as func_09D1D148_em20 (src/overlays/em20/unit_09D1D148.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -10,17 +11,17 @@ typedef unsigned short u16;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern void func_09D1CDC8_em40(Unk09AC46B0 *p);
-extern void func_09D1CE38_em40(Unk09AC46B0 *p, s32 a1);
-extern void func_09D2BE38_em40(Unk09AC46B0 *p, s32 a1, s32 a2, s32 a3, u8 a4);
-void func_09D1D108_em40(Unk09AC46B0 *p);
+extern void func_09D1CDC8_em40(Unk089BB798 *p);
+extern void func_09D1CE38_em40(Unk089BB798 *p, s32 a1);
+extern void func_09D2BE38_em40(Unk089BB798 *p, s32 a1, s32 a2, s32 a3, u8 a4);
+void func_09D1D108_em40(Unk089BB798 *p);
 }
 
 static inline s32 is_set(Unk09AC46B0 *p, s32 i) {
     return (p->unk80.unk10[i].unk2C & 1) ? 1 : 0;
 }
 
-void func_09D1D108_em40(Unk09AC46B0 *p) {
+void func_09D1D108_em40(Unk089BB798 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;

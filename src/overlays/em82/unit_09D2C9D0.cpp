@@ -3,6 +3,7 @@
  * Same code as func_09D2C570_em20 (src/overlays/em20/unit_09D2C570.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D2C9D0_em82 (em20.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -22,10 +23,10 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 s32 func_08866284(UnkObj_A *);
 void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-void func_09D2C9D0_em82(Unk09AC46B0 *p, s32 frame, s32 id, s32 node, u8 flag);
+void func_09D2C9D0_em82(Unk089BB5A0 *p, s32 frame, s32 id, s32 node, u8 flag);
 }
 
-void func_09D2C9D0_em82(Unk09AC46B0 *p, s32 frame, s32 id, s32 node, u8 flag) {
+void func_09D2C9D0_em82(Unk089BB5A0 *p, s32 frame, s32 id, s32 node, u8 flag) {
     f32 t = (f32)frame;
     Vec v;
     UnkObj_A_80_110 *m;

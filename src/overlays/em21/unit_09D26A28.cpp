@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D26A28_em21.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* State machine on the byte at +0x1D5 (states 0 to 3), timer at +0x414.
@@ -28,7 +29,7 @@ s32 func_09AC9558(Unk09AC46B0 *o);
 u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_09AC9608(Unk09AC46B0 *o);
 
-void func_09D26A28_em21(Unk09AC46B0 *o) {
+void func_09D26A28_em21(Unk089BB990 *o) {
     u8 st;
 
     o->unk5F0 = 5;

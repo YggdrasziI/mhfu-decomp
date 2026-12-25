@@ -29,7 +29,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern u8 func_09D288F0_em21(Unk09AC46B0 *p, u8 flag);
+extern u8 func_09D288F0_em21(Unk089BB990 *p, u8 flag);
 extern void func_09AD4FC0(Unk09AC46B0 *p, s32 a, s32 b);
 extern s32 func_09AC9810(Unk09AC46B0 *p);
 extern void func_09AD3128(Unk09AC46B0 *p);
@@ -46,7 +46,7 @@ extern void func_09AC9A90(Unk09AC46B0 *p);
 extern void func_09AC9A58(Unk09AC46B0 *p);
 extern void func_09AD8278(Unk09AC46B0 *p);
 extern void func_09AD8248(Unk09AC46B0 *p);
-extern void func_09D1D230_em21(Unk09AC46B0 *p);
+extern void func_09D1D230_em21(Unk089BB990 *p);
 }
 
 static inline bool is_plain(u16 id) {

@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D22DA0_em21 (em21.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -14,17 +15,17 @@ typedef unsigned short u16;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E460_em21(Unk09AC46B0 *, u8, u8);
+extern void func_09D1E460_em21(Unk089BB990 *, u8, u8);
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09B63E40(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32, s32);
-extern void func_09D28560_em21(Unk09AC46B0 *, float);
-extern void func_09D1E418_em21(Unk09AC46B0 *);
+extern void func_09D28560_em21(Unk089BB990 *, float);
+extern void func_09D1E418_em21(Unk089BB990 *);
 
 extern Unk09C18FD0 *D_09C18FD0;
-void func_09D22DA0_em21(Unk09AC46B0 *p);
+void func_09D22DA0_em21(Unk089BB990 *p);
 }
 
-void func_09D22DA0_em21(Unk09AC46B0 *p) {
+void func_09D22DA0_em21(Unk089BB990 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

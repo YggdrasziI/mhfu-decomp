@@ -3,6 +3,7 @@
  * Same code as func_09D260F0_em15 without state 0x63.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 
@@ -34,7 +35,7 @@ s32 func_09AC9558(Unk09AC46B0 *o);
 u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_09AC9608(Unk09AC46B0 *o);
 
-void func_09D26018_em17(Unk09AC46B0 *o) {
+void func_09D26018_em17(Unk089BBB88 *o) {
     u8 st;
 
     o->unk2BA = 5;

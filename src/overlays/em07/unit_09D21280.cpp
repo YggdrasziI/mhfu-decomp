@@ -1,5 +1,6 @@
 /* func_09D21280_em07 (em07.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
@@ -16,7 +17,7 @@ extern u16 D_09CE5220[];
 
 extern void func_09C58D68(char *, s32, s32, s32, Vec *, f32);
 extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
-void func_09D21280_em07(Unk09AC46B0 *p);
+void func_09D21280_em07(Unk089BE7F0 *p);
 }
 
 static inline s32 func_test(u16 id) {
@@ -47,7 +48,7 @@ static inline u16 get_id(Unk09AC46B0 *p) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D21280_em07(Unk09AC46B0 *p) {
+void func_09D21280_em07(Unk089BE7F0 *p) {
     Vec v;
 
     switch (get_id(p)) {

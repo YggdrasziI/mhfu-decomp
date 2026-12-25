@@ -3,6 +3,7 @@
  * Same code as func_09D1F098_em20 (src/overlays/em20/unit_09D1F098.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -14,11 +15,11 @@ extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
-extern void func_09D1D140_em82(UnkObj_A *);
-void func_09D1F250_em82(Unk09AC46B0 *p);
+extern void func_09D1D140_em82(Unk089BB5A0 *);
+void func_09D1F250_em82(Unk089BB5A0 *p);
 }
 
-void func_09D1F250_em82(Unk09AC46B0 *p) {
+void func_09D1F250_em82(Unk089BB5A0 *p) {
     u16 a;
     u16 d;
     s32 r;

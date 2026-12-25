@@ -3,6 +3,7 @@
  * Same code as func_09D20618_em14 (src/overlays/em14/unit_09D20618.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -12,11 +13,11 @@ typedef unsigned int u32;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1CDC8_em40(Unk09AC46B0 *);
-void func_09D1D338_em40(Unk09AC46B0 *p);
+extern void func_09D1CDC8_em40(Unk089BB798 *);
+void func_09D1D338_em40(Unk089BB798 *p);
 }
 
-void func_09D1D338_em40(Unk09AC46B0 *p) {
+void func_09D1D338_em40(Unk089BB798 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {

@@ -5,6 +5,7 @@
  * countdown on the word at +0x414; the second argument selects the state
  * passed to the virtual call at vtable +0x88 (C++ for that call). */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -21,7 +22,7 @@ void func_09ACD3F0(Unk09AC46B0 *o, s32 a1);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 void func_09AD09E8(Unk09AC46B0 *o);
 
-void func_09D24EC8_em17(Unk09AC46B0 *o, u8 kind) {
+void func_09D24EC8_em17(Unk089BBB88 *o, u8 kind) {
     if (kind == 0) {
         func_09AD8778(o, 4);
         func_09ACD3F0(o, 2);

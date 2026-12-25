@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1E380_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1E380_em59: state +0x1D5: starts an action, waits for bit 0 of +0xBC to
  * clear, then for +0x6DB, and ends with func_09D1DFA8_em59. */
@@ -14,11 +15,11 @@ typedef int s32;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1DFA8_em59(Unk09AC46B0 *);
-void func_09D1E380_em59(Unk09AC46B0 *p);
+extern void func_09D1DFA8_em59(Unk089BF0D8 *);
+void func_09D1E380_em59(Unk089BF0D8 *p);
 }
 
-void func_09D1E380_em59(Unk09AC46B0 *p) {
+void func_09D1E380_em59(Unk089BF0D8 *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;

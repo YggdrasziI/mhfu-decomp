@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D21F18_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -10,15 +11,15 @@ typedef float f32;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1DFA8_em59(Unk09AC46B0 *);
-extern s32 func_09D1DD28_em59(Unk09AC46B0 *);
-extern void func_09D1E090_em59(Unk09AC46B0 *, char *);
+extern void func_09D1DFA8_em59(Unk089BF0D8 *);
+extern s32 func_09D1DD28_em59(Unk089BF0D8 *);
+extern void func_09D1E090_em59(Unk089BF0D8 *, char *);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
-extern void func_09D25310_em59(Unk09AC46B0 *, s32, u8, f32);
-void func_09D21F18_em59(Unk09AC46B0 *p, u8 skip);
+extern void func_09D25310_em59(Unk089BF0D8 *, s32, u8, f32);
+void func_09D21F18_em59(Unk089BF0D8 *p, u8 skip);
 }
 
-void func_09D21F18_em59(Unk09AC46B0 *p, u8 skip) {
+void func_09D21F18_em59(Unk089BF0D8 *p, u8 skip) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2E338_em54.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -22,7 +23,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_09C59258(Vec *vec, u8 kind, u16 val);
 extern void func_09C7BE20(Vec *pos, s32 a, f32 f, s32 b);
-void func_09D2E338_em54(Unk09AC46B0 *p);
+void func_09D2E338_em54(Unk089BECA0 *p);
 }
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
@@ -37,7 +38,7 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09D2E338_em54(Unk09AC46B0 *p) {
+void func_09D2E338_em54(Unk089BECA0 *p) {
     Vec pos;
     Vec off;
     Mtx *m;

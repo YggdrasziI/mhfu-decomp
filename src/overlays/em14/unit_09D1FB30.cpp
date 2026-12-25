@@ -6,6 +6,7 @@
  * beqz over `b epilogue`.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -15,7 +16,7 @@ typedef float f32;
 extern "C" {
 void func_09AC8630(UnkObj_A *, s32, s32);
 
-void func_09D1FB30_em14(Unk09AC46B0 *obj, u8 flag)
+void func_09D1FB30_em14(Unk089BBD80 *obj, u8 flag)
 {
     obj->unk4B5 = 1;
     obj->unk4B0 = 1.0f;

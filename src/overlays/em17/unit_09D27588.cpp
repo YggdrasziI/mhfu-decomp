@@ -3,34 +3,35 @@
  * Owns the jump table at 0x09D324A0 (24 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
 extern "C" {
-void func_09D24190_em17(Unk09AC46B0 *self);
-void func_09D24228_em17(Unk09AC46B0 *self);
-void func_09D242C0_em17(Unk09AC46B0 *self);
-void func_09D24358_em17(Unk09AC46B0 *self);
-void func_09D243F0_em17(Unk09AC46B0 *self);
-void func_09D24578_em17(Unk09AC46B0 *self);
-void func_09D24620_em17(Unk09AC46B0 *self);
-void func_09D246C8_em17(Unk09AC46B0 *self);
-void func_09D247B0_em17(Unk09AC46B0 *self);
-void func_09D24928_em17(Unk09AC46B0 *self);
-void func_09D24AA8_em17(Unk09AC46B0 *self);
-void func_09D24B40_em17(Unk09AC46B0 *self);
-void func_09D24C40_em17(Unk09AC46B0 *self);
-void func_09D24D88_em17(Unk09AC46B0 *self);
-void func_09D24EC8_em17(Unk09AC46B0 *self, u8 arg1);
-void func_09D25078_em17(Unk09AC46B0 *self);
-void func_09D25110_em17(Unk09AC46B0 *self);
-void func_09D25270_em17(Unk09AC46B0 *self);
-void func_09D252D8_em17(Unk09AC46B0 *self);
-void func_09D253D0_em17(Unk09AC46B0 *self);
-void func_09D27588_em17(Unk09AC46B0 *self);
+void func_09D24190_em17(Unk089BBB88 *self);
+void func_09D24228_em17(Unk089BBB88 *self);
+void func_09D242C0_em17(Unk089BBB88 *self);
+void func_09D24358_em17(Unk089BBB88 *self);
+void func_09D243F0_em17(Unk089BBB88 *self);
+void func_09D24578_em17(Unk089BBB88 *self);
+void func_09D24620_em17(Unk089BBB88 *self);
+void func_09D246C8_em17(Unk089BBB88 *self);
+void func_09D247B0_em17(Unk089BBB88 *self);
+void func_09D24928_em17(Unk089BBB88 *self);
+void func_09D24AA8_em17(Unk089BBB88 *self);
+void func_09D24B40_em17(Unk089BBB88 *self);
+void func_09D24C40_em17(Unk089BBB88 *self);
+void func_09D24D88_em17(Unk089BBB88 *self);
+void func_09D24EC8_em17(Unk089BBB88 *self, u8 arg1);
+void func_09D25078_em17(Unk089BBB88 *self);
+void func_09D25110_em17(Unk089BBB88 *self);
+void func_09D25270_em17(Unk089BBB88 *self);
+void func_09D252D8_em17(Unk089BBB88 *self);
+void func_09D253D0_em17(Unk089BBB88 *self);
+void func_09D27588_em17(Unk089BBB88 *self);
 }
 
-void func_09D27588_em17(Unk09AC46B0 *self) {
+void func_09D27588_em17(Unk089BBB88 *self) {
     switch (self->unk299) {
     case 0:
         func_09D24190_em17(self);

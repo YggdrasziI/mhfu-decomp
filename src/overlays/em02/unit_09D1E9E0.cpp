@@ -1,5 +1,6 @@
 /* func_09D1E9E0_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -81,7 +82,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 
-void func_09D1E9E0_em02(Unk09AC46B0 *o, s32 id, u8 a2) {
+void func_09D1E9E0_em02(Unk089BE6B0 *o, s32 id, u8 a2) {
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 2:

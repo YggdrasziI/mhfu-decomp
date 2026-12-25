@@ -20,9 +20,9 @@ void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
 void func_09AC8CF8(Unk09AC46B0 *o, s32 *q);
 void func_09AC8DE0(Unk09AC46B0 *o, s32 *q);
-void func_09D28560_em21(Unk09AC46B0 *o, f32 f);
+void func_09D28560_em21(Unk089BB990 *o, f32 f);
 void func_09ACD390(Unk09AC46B0 *o, s32 a1, Vec *v, f32 f);
-void func_09D27D70_em21(Unk09AC46B0 *o, s32 a1, s32 a2);
+void func_09D27D70_em21(Unk089BB990 *o, s32 a1, s32 a2);
 
 void func_09D254B8_em21(Unk089BB990 *obj) {
     Unk089BB990_790 *q;

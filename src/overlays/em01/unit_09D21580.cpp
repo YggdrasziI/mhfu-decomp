@@ -22,8 +22,8 @@ extern void func_09D2EC88_em01(Unk089BBE7C *, u8);
 extern u8 func_09AD9B50(Unk09AC46B0 *, u16, s32);
 extern s32 func_09D2EFC8_em01(Unk089BBE7C *);
 extern void func_09D2EB80_em01(Unk089BBE7C *, s32);
-extern void func_09D2A6F0_em01(Unk09AC46B0 *p, s32 frame, s32 arg2, s32 arg3);
-extern void func_09D1A3D0_em01(Unk09AC46B0 *, u8);
+extern void func_09D2A6F0_em01(Unk089BBE7C *p, s32 frame, s32 arg2, s32 arg3);
+extern void func_09D1A3D0_em01(Unk089BBE7C *, u8);
 void func_09D21580_em01(Unk089BBE7C *p);
 }
 

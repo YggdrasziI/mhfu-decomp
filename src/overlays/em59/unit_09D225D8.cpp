@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D225D8_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -17,11 +18,11 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
 extern void func_09B65B58(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
-extern void func_09D1DFA8_em59(Unk09AC46B0 *);
-void func_09D225D8_em59(Unk09AC46B0 *p, u8 arg);
+extern void func_09D1DFA8_em59(Unk089BF0D8 *);
+void func_09D225D8_em59(Unk089BF0D8 *p, u8 arg);
 }
 
-void func_09D225D8_em59(Unk09AC46B0 *p, u8 arg) {
+void func_09D225D8_em59(Unk089BF0D8 *p, u8 arg) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1EC00_em07.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1EC00_em07: sets the float at +0x4B0 to 1.0f, clears bit 1 of the
  * word at +0x410, sets the byte at +0x4B5, then toggles the byte at +0x280
@@ -15,7 +16,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern "C" {
-void func_09D1EC00_em07(Unk09AC46B0 *obj) {
+void func_09D1EC00_em07(Unk089BE7F0 *obj) {
     obj->unk4B0 = 1.0f;
     obj->unk410 &= ~2;
     *((u8 *)obj + 0x4B5) = 1;

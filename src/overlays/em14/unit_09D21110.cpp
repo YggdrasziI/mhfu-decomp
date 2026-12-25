@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D21110_em14.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -22,9 +23,9 @@ void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC73B0(Unk09AC46B0 *o, s32 i);
 void func_09ACD390(Unk09AC46B0 *o, s32 a1, Vec3 *v, f32 f);
 u8 func_09D1F9A8_em14(Unk09AC46B0 *o);
-void func_09D26CA0_em14(Unk09AC46B0 *o, s32 a1, s32 a2);
+void func_09D26CA0_em14(Unk089BBD80 *o, s32 a1, s32 a2);
 
-void func_09D21110_em14(Unk09AC46B0 *obj) {
+void func_09D21110_em14(Unk089BBD80 *obj) {
     Vec3 v;
 
     func_09AD8778(obj, 2);

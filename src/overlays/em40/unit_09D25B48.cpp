@@ -1,6 +1,7 @@
 /* func_09D25B48_em40 (em40.ovl, ULES01213) */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -14,14 +15,14 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09AD7A08(Unk09AC46B0 *, char *, s32);
-extern void func_09D1C988_em40(Unk09AC46B0 *, u8);
-extern u8 func_09D1CCA0_em40(Unk09AC46B0 *);
-extern void func_09D1CDC8_em40(Unk09AC46B0 *);
-extern void func_09D2C1A8_em40(Unk09AC46B0 *);
-void func_09D25B48_em40(Unk09AC46B0 *p);
+extern void func_09D1C988_em40(Unk089BB798 *, u8);
+extern u8 func_09D1CCA0_em40(Unk089BB798 *);
+extern void func_09D1CDC8_em40(Unk089BB798 *);
+extern void func_09D2C1A8_em40(Unk089BB798 *);
+void func_09D25B48_em40(Unk089BB798 *p);
 }
 
-void func_09D25B48_em40(Unk09AC46B0 *p) {
+void func_09D25B48_em40(Unk089BB798 *p) {
     s32 done = 0;
 
     p->unk4C0 = 2;

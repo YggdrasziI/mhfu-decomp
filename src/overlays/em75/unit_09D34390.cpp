@@ -3,35 +3,36 @@
  * Dispatches on the state byte at 0x299 (jump table, 25 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
 extern "C" {
-void func_09D2A140_em75(Unk09AC46B0 *, u8);
-void func_09D2A2B8_em75(Unk09AC46B0 *, s32);
-void func_09D2A608_em75(Unk09AC46B0 *);
-void func_09D2A740_em75(Unk09AC46B0 *);
-void func_09D2A8C0_em75(Unk09AC46B0 *);
-void func_09D2A970_em75(Unk09AC46B0 *);
-void func_09D2AB60_em75(Unk09AC46B0 *);
-void func_09D2AEB0_em75(Unk09AC46B0 *);
-void func_09D2B0A0_em75(Unk09AC46B0 *);
-void func_09D2B2A8_em75(Unk09AC46B0 *);
-void func_09D2B550_em75(Unk09AC46B0 *);
-void func_09D2B908_em75(Unk09AC46B0 *);
-void func_09D2B9C8_em75(Unk09AC46B0 *);
-void func_09D2BA98_em75(Unk09AC46B0 *, s32);
-void func_09D2BC08_em75(Unk09AC46B0 *);
-void func_09D2BDB8_em75(Unk09AC46B0 *);
-void func_09D2C000_em75(Unk09AC46B0 *);
-void func_09D2C168_em75(Unk09AC46B0 *);
-void func_09D2C348_em75(Unk09AC46B0 *);
-void func_09D34390_em75(Unk09AC46B0 *obj);
+void func_09D2A140_em75(Unk089BB69C *, u8);
+void func_09D2A2B8_em75(Unk089BB69C *, s32);
+void func_09D2A608_em75(Unk089BB69C *);
+void func_09D2A740_em75(Unk089BB69C *);
+void func_09D2A8C0_em75(Unk089BB69C *);
+void func_09D2A970_em75(Unk089BB69C *);
+void func_09D2AB60_em75(Unk089BB69C *);
+void func_09D2AEB0_em75(Unk089BB69C *);
+void func_09D2B0A0_em75(Unk089BB69C *);
+void func_09D2B2A8_em75(Unk089BB69C *);
+void func_09D2B550_em75(Unk089BB69C *);
+void func_09D2B908_em75(Unk089BB69C *);
+void func_09D2B9C8_em75(Unk089BB69C *);
+void func_09D2BA98_em75(Unk089BB69C *, s32);
+void func_09D2BC08_em75(Unk089BB69C *);
+void func_09D2BDB8_em75(Unk089BB69C *);
+void func_09D2C000_em75(Unk089BB69C *);
+void func_09D2C168_em75(Unk089BB69C *);
+void func_09D2C348_em75(Unk089BB69C *);
+void func_09D34390_em75(Unk089BB69C *obj);
 }
 
-void func_09D34390_em75(Unk09AC46B0 *obj) {
+void func_09D34390_em75(Unk089BB69C *obj) {
     switch (obj->unk299) {
     case 0:
         func_09D2A140_em75(obj, 0);

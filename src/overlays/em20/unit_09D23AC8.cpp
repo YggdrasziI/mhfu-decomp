@@ -2,6 +2,7 @@
  * C++ for the virtual call at vtable +0x88. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -17,7 +18,7 @@ void func_09AC92B0(Unk09AC46B0 *o, s32 a, s32 b);
 s32 func_09AD82C8(Unk09AC46B0 *o);
 void func_09AD7A08(Unk09AC46B0 *o, void *p, s32 a);
 
-void func_09D23AC8_em20(Unk09AC46B0 *o) {
+void func_09D23AC8_em20(Unk089BBA8C *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

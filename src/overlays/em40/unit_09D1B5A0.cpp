@@ -1,6 +1,7 @@
 /* func_09D1B5A0_em40 (em40.ovl, ULES01213) */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -15,15 +16,15 @@ extern void func_09AC73B0(UnkObj_A *, s32);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09D1B828_em40(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1B9F8_em40(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1BC90_em40(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1BFD0_em40(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1C6A0_em40(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-void func_09D1B5A0_em40(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3);
+extern void func_09D1B828_em40(Unk089BB798 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1B9F8_em40(Unk089BB798 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1BC90_em40(Unk089BB798 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1BFD0_em40(Unk089BB798 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1C6A0_em40(Unk089BB798 *arg0, s32 arg1, u8 arg2);
+void func_09D1B5A0_em40(Unk089BB798 *p, s32 a1, s32 a2, u8 a3);
 }
 
-void func_09D1B5A0_em40(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
+void func_09D1B5A0_em40(Unk089BB798 *p, s32 a1, s32 a2, u8 a3) {
     if (p->unk6DB != 0) {
         func_09AD0FA8(p);
     } else if (a3 == 3 || a3 == 4) {

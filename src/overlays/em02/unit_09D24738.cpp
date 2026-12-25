@@ -1,29 +1,30 @@
 /* func_09D24738_em02 (em02.ovl, ULES01213): dispatch on the byte at 0x299. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
-extern void func_09D21920_em02(Unk09AC46B0 *p, s32 a1);
-extern void func_09D219C0_em02(Unk09AC46B0 *p);
-extern void func_09D21A40_em02(Unk09AC46B0 *p);
-extern void func_09D21B10_em02(Unk09AC46B0 *p);
-extern void func_09D21BE0_em02(Unk09AC46B0 *p, s32 arg);
-extern void func_09D21D48_em02(Unk09AC46B0 *p, u8 arg1);
-extern void func_09D21F88_em02(Unk09AC46B0 *p);
-extern void func_09D220B8_em02(Unk09AC46B0 *p);
-extern void func_09D22208_em02(Unk09AC46B0 *p);
-extern void func_09D222C8_em02(Unk09AC46B0 *p);
-extern void func_09D22500_em02(Unk09AC46B0 *p);
-extern void func_09D22698_em02(Unk09AC46B0 *p);
-extern void func_09D22CA8_em02(Unk09AC46B0 *p, s32 on);
-extern void func_09D22F00_em02(Unk09AC46B0 *p);
-extern void func_09D23290_em02(Unk09AC46B0 *p);
-void func_09D24738_em02(Unk09AC46B0 *p);
+extern void func_09D21920_em02(Unk089BE6B0 *p, s32 a1);
+extern void func_09D219C0_em02(Unk089BE6B0 *p);
+extern void func_09D21A40_em02(Unk089BE6B0 *p);
+extern void func_09D21B10_em02(Unk089BE6B0 *p);
+extern void func_09D21BE0_em02(Unk089BE6B0 *p, s32 arg);
+extern void func_09D21D48_em02(Unk089BE6B0 *p, u8 arg1);
+extern void func_09D21F88_em02(Unk089BE6B0 *p);
+extern void func_09D220B8_em02(Unk089BE6B0 *p);
+extern void func_09D22208_em02(Unk089BE6B0 *p);
+extern void func_09D222C8_em02(Unk089BE6B0 *p);
+extern void func_09D22500_em02(Unk089BE6B0 *p);
+extern void func_09D22698_em02(Unk089BE6B0 *p);
+extern void func_09D22CA8_em02(Unk089BE6B0 *p, s32 on);
+extern void func_09D22F00_em02(Unk089BE6B0 *p);
+extern void func_09D23290_em02(Unk089BE6B0 *p);
+void func_09D24738_em02(Unk089BE6B0 *p);
 }
 
-void func_09D24738_em02(Unk09AC46B0 *p) {
+void func_09D24738_em02(Unk089BE6B0 *p) {
     switch (p->unk299) {
     case 0: func_09D21920_em02(p, 0); break;
     case 1: func_09D219C0_em02(p); break;

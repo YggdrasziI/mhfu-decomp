@@ -8,6 +8,7 @@
  */
 #include "unk_player.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -18,11 +19,11 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern void func_09D1B788_em58(Unk09AC46B0 *obj);
-void func_09D1CC58_em58(Unk09AC46B0 *p);
+extern void func_09D1B788_em58(Unk089BEF04 *obj);
+void func_09D1CC58_em58(Unk089BEF04 *p);
 }
 
-void func_09D1CC58_em58(Unk09AC46B0 *p)
+void func_09D1CC58_em58(Unk089BEF04 *p)
 {
     s32 i;
     Unk088CE05C *e;

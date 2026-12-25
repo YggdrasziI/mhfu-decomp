@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1DF00_em33.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -41,7 +42,7 @@ extern void func_09AC9A58(Unk09AC46B0 *p);
 extern void func_09ACC930(Unk09AC46B0 *p);
 extern void func_09AD8278(Unk09AC46B0 *p);
 extern void func_09AD8248(Unk09AC46B0 *p);
-extern void func_09D1E278_em33(Unk09AC46B0 *p);
+extern void func_09D1E278_em33(Unk089BB894 *p);
 }
 
 static inline u16 map_id(s32 id, const u16 &d, u16 e) {
@@ -78,7 +79,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id, id, id);
 }
 
-extern "C" void func_09D1DF00_em33(Unk09AC46B0 *p) {
+extern "C" void func_09D1DF00_em33(Unk089BB894 *p) {
     s32 out;
     s32 d;
 

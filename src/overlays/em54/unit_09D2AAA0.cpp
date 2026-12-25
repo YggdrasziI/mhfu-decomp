@@ -4,33 +4,34 @@
  * Owns the jump table jtbl_09D43390_em54 (31 words + 1 padding word).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
 extern "C" {
-extern void func_09D22910_em54(Unk09AC46B0 *obj);
-extern void func_09D229B8_em54(Unk09AC46B0 *obj);
-extern void func_09D22AB0_em54(Unk09AC46B0 *obj);
-extern void func_09D22B60_em54(Unk09AC46B0 *obj);
-extern void func_09D22D60_em54(Unk09AC46B0 *obj);
-extern void func_09D22E78_em54(Unk09AC46B0 *obj, s32 kind);
-extern void func_09D23050_em54(Unk09AC46B0 *obj);
-extern void func_09D23118_em54(Unk09AC46B0 *obj);
-extern void func_09D23218_em54(Unk09AC46B0 *obj, s8 kind);
-extern void func_09D23390_em54(Unk09AC46B0 *obj, s32 kind);
-extern void func_09D235A8_em54(Unk09AC46B0 *obj);
+extern void func_09D22910_em54(Unk089BECA0 *obj);
+extern void func_09D229B8_em54(Unk089BECA0 *obj);
+extern void func_09D22AB0_em54(Unk089BECA0 *obj);
+extern void func_09D22B60_em54(Unk089BECA0 *obj);
+extern void func_09D22D60_em54(Unk089BECA0 *obj);
+extern void func_09D22E78_em54(Unk089BECA0 *obj, s32 kind);
+extern void func_09D23050_em54(Unk089BECA0 *obj);
+extern void func_09D23118_em54(Unk089BECA0 *obj);
+extern void func_09D23218_em54(Unk089BECA0 *obj, s8 kind);
+extern void func_09D23390_em54(Unk089BECA0 *obj, s32 kind);
+extern void func_09D235A8_em54(Unk089BECA0 *obj);
 extern void func_09D236E8_em54(Unk09AC46B0 *obj, s32 kind);
-extern void func_09D23980_em54(Unk09AC46B0 *obj, s32 kind);
-extern void func_09D23AF0_em54(Unk09AC46B0 *obj);
+extern void func_09D23980_em54(Unk089BECA0 *obj, s32 kind);
+extern void func_09D23AF0_em54(Unk089BECA0 *obj);
 extern void func_09D23D30_em54(Unk09AC46B0 *obj);
-extern void func_09D23EB0_em54(Unk09AC46B0 *obj, s32 kind);
-extern void func_09D23FC8_em54(Unk09AC46B0 *obj);
-void func_09D2AAA0_em54(Unk09AC46B0 *obj);
+extern void func_09D23EB0_em54(Unk089BECA0 *obj, s32 kind);
+extern void func_09D23FC8_em54(Unk089BECA0 *obj);
+void func_09D2AAA0_em54(Unk089BECA0 *obj);
 }
 
-void func_09D2AAA0_em54(Unk09AC46B0 *obj) {
+void func_09D2AAA0_em54(Unk089BECA0 *obj) {
     switch (obj->unk299) {
     case 0:
         func_09D22910_em54(obj);

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1A440_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1A440_em01 (em01.ovl, ULES01213) */
 typedef int s32;
@@ -14,10 +15,10 @@ typedef struct {
 
 extern "C" {
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
-void func_09D1A440_em01(Unk09AC46B0 *self, s32 i);
+void func_09D1A440_em01(Unk089BBE7C *self, s32 i);
 }
 
-void func_09D1A440_em01(Unk09AC46B0 *self, s32 i) {
+void func_09D1A440_em01(Unk089BBE7C *self, s32 i) {
     if ((s32)((((Entry *)&self->unk80.unk10[0].unk2C)[i].flags & 1) != 0) != 0) {
         return;
     }

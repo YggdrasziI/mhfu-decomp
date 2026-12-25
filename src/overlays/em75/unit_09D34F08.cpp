@@ -3,45 +3,46 @@
  * Dispatches on the state byte at 0x299 (jump table, 32 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
 extern "C" {
-void func_09D2F5C8_em75(Unk09AC46B0 *);
-void func_09D2F668_em75(Unk09AC46B0 *);
-void func_09D2F708_em75(Unk09AC46B0 *);
-void func_09D2F7A8_em75(Unk09AC46B0 *);
-void func_09D2F848_em75(Unk09AC46B0 *);
-void func_09D2FA78_em75(Unk09AC46B0 *, s32);
-void func_09D2FBF0_em75(Unk09AC46B0 *);
-void func_09D2FD38_em75(Unk09AC46B0 *);
-void func_09D2FDD8_em75(Unk09AC46B0 *, s32);
-void func_09D30010_em75(Unk09AC46B0 *);
-void func_09D300B0_em75(Unk09AC46B0 *);
-void func_09D301B0_em75(Unk09AC46B0 *);
-void func_09D302E0_em75(Unk09AC46B0 *);
-void func_09D30408_em75(Unk09AC46B0 *);
-void func_09D30508_em75(Unk09AC46B0 *);
-void func_09D30588_em75(Unk09AC46B0 *);
-void func_09D30678_em75(Unk09AC46B0 *);
-void func_09D307A0_em75(Unk09AC46B0 *);
-void func_09D30898_em75(Unk09AC46B0 *);
-void func_09D30990_em75(Unk09AC46B0 *);
-void func_09D30B20_em75(Unk09AC46B0 *);
-void func_09D30C48_em75(Unk09AC46B0 *);
-void func_09D30D48_em75(Unk09AC46B0 *);
-void func_09D30E98_em75(Unk09AC46B0 *);
-void func_09D30F78_em75(Unk09AC46B0 *);
-void func_09D30FF0_em75(Unk09AC46B0 *);
-void func_09D310E8_em75(Unk09AC46B0 *);
-void func_09D31178_em75(Unk09AC46B0 *);
-void func_09D31188_em75(Unk09AC46B0 *);
-void func_09D34F08_em75(Unk09AC46B0 *obj);
+void func_09D2F5C8_em75(Unk089BB69C *);
+void func_09D2F668_em75(Unk089BB69C *);
+void func_09D2F708_em75(Unk089BB69C *);
+void func_09D2F7A8_em75(Unk089BB69C *);
+void func_09D2F848_em75(Unk089BB69C *);
+void func_09D2FA78_em75(Unk089BB69C *, s32);
+void func_09D2FBF0_em75(Unk089BB69C *);
+void func_09D2FD38_em75(Unk089BB69C *);
+void func_09D2FDD8_em75(Unk089BB69C *, s32);
+void func_09D30010_em75(Unk089BB69C *);
+void func_09D300B0_em75(Unk089BB69C *);
+void func_09D301B0_em75(Unk089BB69C *);
+void func_09D302E0_em75(Unk089BB69C *);
+void func_09D30408_em75(Unk089BB69C *);
+void func_09D30508_em75(Unk089BB69C *);
+void func_09D30588_em75(Unk089BB69C *);
+void func_09D30678_em75(Unk089BB69C *);
+void func_09D307A0_em75(Unk089BB69C *);
+void func_09D30898_em75(Unk089BB69C *);
+void func_09D30990_em75(Unk089BB69C *);
+void func_09D30B20_em75(Unk089BB69C *);
+void func_09D30C48_em75(Unk089BB69C *);
+void func_09D30D48_em75(Unk089BB69C *);
+void func_09D30E98_em75(Unk089BB69C *);
+void func_09D30F78_em75(Unk089BB69C *);
+void func_09D30FF0_em75(Unk089BB69C *);
+void func_09D310E8_em75(Unk089BB69C *);
+void func_09D31178_em75(Unk089BB69C *);
+void func_09D31188_em75(Unk089BB69C *);
+void func_09D34F08_em75(Unk089BB69C *obj);
 }
 
-void func_09D34F08_em75(Unk09AC46B0 *obj) {
+void func_09D34F08_em75(Unk089BB69C *obj) {
     switch (obj->unk299) {
     case 0:
         func_09D2F5C8_em75(obj);

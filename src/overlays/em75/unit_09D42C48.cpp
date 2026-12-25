@@ -22,7 +22,7 @@ extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB888(Unk09AC46B0 *p, s32 n, s32 a, s32 b, s32 c);
 extern s32 func_09ACB9C8(Unk09AC46B0 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 extern s32 func_09ACBBA8(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
-extern void func_09D36BF0_em75(Unk09AC46B0 *p, s32 frame, s32 arg2, s32 arg3);
+extern void func_09D36BF0_em75(Unk089BB69C *p, s32 frame, s32 arg2, s32 arg3);
 void func_09D42C48_em75(Unk089BB69C *p);
 }
 

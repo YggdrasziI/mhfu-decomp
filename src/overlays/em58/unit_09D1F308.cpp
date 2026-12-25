@@ -4,6 +4,7 @@
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* em58 overlay: monster state step, switch on the u8 state at +0x1D5. */
 #pragma optimize_for_size off
@@ -26,14 +27,14 @@ extern void func_08865E40(UnkObj_A *);
 extern s32 func_08813DD8(Unk089CBBE4 *);
 extern void func_08813DAC(Unk089CBBE4 *);
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
-extern void func_09D1A200_em58(Unk09AC46B0 *p, s32 a1);
-extern u8 func_09D1A530_em58(Unk09AC46B0 *p);
-extern void func_09D1AF88_em58(Unk09AC46B0 *p);
-extern void func_09D1B0C0_em58(Unk09AC46B0 *p);
-void func_09D1F308_em58(Unk09AC46B0 *p);
+extern void func_09D1A200_em58(Unk089BEF04 *p, s32 a1);
+extern u8 func_09D1A530_em58(Unk089BEF04 *p);
+extern void func_09D1AF88_em58(Unk089BEF04 *p);
+extern void func_09D1B0C0_em58(Unk089BEF04 *p);
+void func_09D1F308_em58(Unk089BEF04 *p);
 }
 
-void func_09D1F308_em58(Unk09AC46B0 *p) {
+void func_09D1F308_em58(Unk089BEF04 *p) {
     p->unk2BA = 5;
     func_09AC92B0(p, 0, 0);
     switch (p->unk1D5) {

@@ -28,7 +28,7 @@ void func_08865E40(Unk09AC46B0 *o);
 void func_09AC8CF8(Unk09AC46B0 *o, s32 *q);
 u8 func_09AD9B50(Unk09AC46B0 *o, u16 a1, s32 a2);
 void func_09ACF980(Unk09AC46B0 *o, s32 *q, f32 a, f32 b);
-void func_09D1DFE8_em59(Unk09AC46B0 *o, u8 kind);
+void func_09D1DFE8_em59(Unk089BF0D8 *o, u8 kind);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

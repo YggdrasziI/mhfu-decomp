@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -15,14 +16,14 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
-extern void func_09D1C988_em40(Unk09AC46B0 *, u8);
-extern s32 func_09D1CCA0_em40(Unk09AC46B0 *);
-extern void func_09D1CDC8_em40(Unk09AC46B0 *);
-extern void func_09D2C1A8_em40(Unk09AC46B0 *);
-void func_09D1EA80_em40(Unk09AC46B0 *p);
+extern void func_09D1C988_em40(Unk089BB798 *, u8);
+extern s32 func_09D1CCA0_em40(Unk089BB798 *);
+extern void func_09D1CDC8_em40(Unk089BB798 *);
+extern void func_09D2C1A8_em40(Unk089BB798 *);
+void func_09D1EA80_em40(Unk089BB798 *p);
 }
 
-void func_09D1EA80_em40(Unk09AC46B0 *p) {
+void func_09D1EA80_em40(Unk089BB798 *p) {
     u8 st = p->unk1D5;
     s32 r = 0;
 

@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D28BC0_em01 (em01.ovl, ULES01213) */
 
@@ -17,7 +18,7 @@ extern "C" f32 D_09BCC5A8[];
 
 extern "C" s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 
-extern "C" void func_09D28BC0_em01(Unk09AC46B0 *obj) {
+extern "C" void func_09D28BC0_em01(Unk089BBE7C *obj) {
     UnkObj_A *p = obj;
 
     switch (p->unk1D5) {

@@ -3,6 +3,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -15,7 +16,7 @@ void func_09ABAEF0(Unk09AC46B0 *o);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09ACD3F0(Unk09AC46B0 *o, s32 a);
 
-void func_09D1D100_em33(Unk09AC46B0 *o) {
+void func_09D1D100_em33(Unk089BB894 *o) {
     func_09AD8778(o, 4);
     switch (o->unk1D5) {
     case 0:

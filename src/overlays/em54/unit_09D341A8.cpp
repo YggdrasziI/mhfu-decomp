@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
@@ -13,7 +14,7 @@ extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk09D19760_19030_0 *func_09C313B0(Unk09D19760 *, u8);
 extern void func_09C56ED8(Unk09D19760_19030_0 *);
-void func_09D341A8_em54(Unk09AC46B0 *ent, s16 arg1, s16 arg2);
+void func_09D341A8_em54(Unk089BECA0 *ent, s16 arg1, s16 arg2);
 }
 
 static inline u8 is_kind(Unk09AC46B0 *ent) {
@@ -25,7 +26,7 @@ static inline u8 is_kind(Unk09AC46B0 *ent) {
     return r;
 }
 
-void func_09D341A8_em54(Unk09AC46B0 *ent, s16 arg1, s16 arg2) {
+void func_09D341A8_em54(Unk089BECA0 *ent, s16 arg1, s16 arg2) {
     Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 

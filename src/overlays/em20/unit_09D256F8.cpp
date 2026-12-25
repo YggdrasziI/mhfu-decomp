@@ -1,40 +1,41 @@
 /* func_09D256F8_em20 (em20.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
-extern void func_09D258F0_em20(Unk09AC46B0 *);
-extern void func_09D25988_em20(Unk09AC46B0 *);
-extern void func_09D25A20_em20(Unk09AC46B0 *);
-extern void func_09D25AB8_em20(Unk09AC46B0 *);
-extern void func_09D25B50_em20(Unk09AC46B0 *);
-extern void func_09D25B58_em20(Unk09AC46B0 *);
-extern void func_09D25C80_em20(Unk09AC46B0 *);
-extern void func_09D25DA8_em20(Unk09AC46B0 *);
-extern void func_09D25E98_em20(Unk09AC46B0 *);
-extern void func_09D26010_em20(Unk09AC46B0 *);
-extern void func_09D26198_em20(Unk09AC46B0 *);
-extern void func_09D26230_em20(Unk09AC46B0 *);
-extern void func_09D26338_em20(Unk09AC46B0 *);
-extern void func_09D26468_em20(Unk09AC46B0 *);
-extern void func_09D265A8_em20(Unk09AC46B0 *);
-extern void func_09D266B0_em20(Unk09AC46B0 *);
-extern void func_09D26790_em20(Unk09AC46B0 *);
-extern void func_09D26878_em20(Unk09AC46B0 *);
-extern void func_09D269B8_em20(Unk09AC46B0 *);
-extern void func_09D26AB0_em20(Unk09AC46B0 *);
-extern void func_09D26BA8_em20(Unk09AC46B0 *);
-extern void func_09D26CF0_em20(Unk09AC46B0 *);
-extern void func_09D26E80_em20(Unk09AC46B0 *);
-extern void func_09D26FA8_em20(Unk09AC46B0 *);
-extern void func_09D270A8_em20(Unk09AC46B0 *);
-extern void func_09D271F8_em20(Unk09AC46B0 *, s32);
-void func_09D256F8_em20(Unk09AC46B0 *arg0);
+extern void func_09D258F0_em20(Unk089BBA8C *);
+extern void func_09D25988_em20(Unk089BBA8C *);
+extern void func_09D25A20_em20(Unk089BBA8C *);
+extern void func_09D25AB8_em20(Unk089BBA8C *);
+extern void func_09D25B50_em20(Unk089BBA8C *);
+extern void func_09D25B58_em20(Unk089BBA8C *);
+extern void func_09D25C80_em20(Unk089BBA8C *);
+extern void func_09D25DA8_em20(Unk089BBA8C *);
+extern void func_09D25E98_em20(Unk089BBA8C *);
+extern void func_09D26010_em20(Unk089BBA8C *);
+extern void func_09D26198_em20(Unk089BBA8C *);
+extern void func_09D26230_em20(Unk089BBA8C *);
+extern void func_09D26338_em20(Unk089BBA8C *);
+extern void func_09D26468_em20(Unk089BBA8C *);
+extern void func_09D265A8_em20(Unk089BBA8C *);
+extern void func_09D266B0_em20(Unk089BBA8C *);
+extern void func_09D26790_em20(Unk089BBA8C *);
+extern void func_09D26878_em20(Unk089BBA8C *);
+extern void func_09D269B8_em20(Unk089BBA8C *);
+extern void func_09D26AB0_em20(Unk089BBA8C *);
+extern void func_09D26BA8_em20(Unk089BBA8C *);
+extern void func_09D26CF0_em20(Unk089BBA8C *);
+extern void func_09D26E80_em20(Unk089BBA8C *);
+extern void func_09D26FA8_em20(Unk089BBA8C *);
+extern void func_09D270A8_em20(Unk089BBA8C *);
+extern void func_09D271F8_em20(Unk089BBA8C *, s32);
+void func_09D256F8_em20(Unk089BBA8C *arg0);
 }
 
-void func_09D256F8_em20(Unk09AC46B0 *arg0) {
+void func_09D256F8_em20(Unk089BBA8C *arg0) {
     switch (arg0->unk299) {
     case 0:
         func_09D258F0_em20(arg0);

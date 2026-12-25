@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D202B0_em14.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D202B0_em14: same shape as func_09D1CFA8_em20 (src/overlays/em20/unit_09D1CFA8.c),
  * the second state only calls a function, without advancing the state.
@@ -13,11 +14,11 @@ typedef unsigned int u32;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1FAB0_em14(Unk09AC46B0 *);
-void func_09D202B0_em14(Unk09AC46B0 *p);
+extern void func_09D1FAB0_em14(Unk089BBD80 *);
+void func_09D202B0_em14(Unk089BBD80 *p);
 }
 
-void func_09D202B0_em14(Unk09AC46B0 *p) {
+void func_09D202B0_em14(Unk089BBD80 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {

@@ -3,6 +3,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -17,9 +18,9 @@ typedef float f32;
 extern "C" {
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_08864348(f32, UnkObj_A_80 *, s32);
-void func_09D26158_em75(Unk09AC46B0 *o, s16 a1, s32 a2);
+void func_09D26158_em75(Unk089BB69C *o, s16 a1, s32 a2);
 
-void func_09D2DE18_em75(Unk09AC46B0 *o, s32 kind) {
+void func_09D2DE18_em75(Unk089BB69C *o, s32 kind) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

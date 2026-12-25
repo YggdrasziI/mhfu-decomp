@@ -3,6 +3,7 @@
  * Same shape as func_09D1C108_em01 (src/overlays/em01/unit_09D1C108.cpp), plus a call to func_09AD7A08.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -14,10 +15,10 @@ extern "C" {
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern void func_09AC73B0(Unk09AC46B0 *, s32);
 extern void func_09AD7A08(Unk09AC46B0 *, void *, s32);
-void func_09D1FCF8_em17(Unk09AC46B0 *o);
+void func_09D1FCF8_em17(Unk089BBB88 *o);
 }
 
-void func_09D1FCF8_em17(Unk09AC46B0 *o)
+void func_09D1FCF8_em17(Unk089BBB88 *o)
 {
     switch (o->unk1D5) {
     case 0:

@@ -6,6 +6,7 @@
  * virtual call at vtable +0x88. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -15,9 +16,9 @@ typedef int s32;
 
 extern "C" {
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-void func_09D1DFA8_em59(Unk09AC46B0 *o);
+void func_09D1DFA8_em59(Unk089BF0D8 *o);
 
-void func_09D1E5C0_em59(Unk09AC46B0 *obj) {
+void func_09D1E5C0_em59(Unk089BF0D8 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;

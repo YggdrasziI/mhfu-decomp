@@ -12,6 +12,7 @@
  * C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -25,7 +26,7 @@ void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AD09E8(Unk09AC46B0 *o);
 void func_09ACD3F0(Unk09AC46B0 *o, s32 a1);
 
-void func_09D30408_em75(Unk09AC46B0 *obj) {
+void func_09D30408_em75(Unk089BB69C *obj) {
     obj->unk5F0 = 5;
     func_09AD8778(obj, 4);
     switch (obj->unk1D5) {

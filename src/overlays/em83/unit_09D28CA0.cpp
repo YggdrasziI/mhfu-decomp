@@ -3,6 +3,7 @@
  * Same code as func_09AF19E0_game_task (src/overlays/game_task/unit_09AF19E0.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -21,10 +22,10 @@ typedef struct Vec {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
-void func_09D28CA0_em83(Unk09AC46B0 *arg0);
+void func_09D28CA0_em83(Unk089BB4A4 *arg0);
 }
 
-void func_09D28CA0_em83(Unk09AC46B0 *arg0)
+void func_09D28CA0_em83(Unk089BB4A4 *arg0)
 {
     Vec v;
 

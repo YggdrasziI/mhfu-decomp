@@ -69,9 +69,9 @@ extern u8 func_09AD9B50(Unk09AC46B0 *, u16, s32);
 extern void func_09ACF980(Unk09AC46B0 *, char *, f32, f32);
 extern void func_09AC8CF8(Unk09AC46B0 *, char *);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
-extern void func_09D1F928_em02(Unk09AC46B0 *p, s32 a1, s32 a2);
-extern void func_09D1F998_em02(Unk09AC46B0 *p, s32 a1, s32 a2);
-extern void func_09D1FA78_em02(Unk09AC46B0 *p);
+extern void func_09D1F928_em02(Unk089BE6B0 *p, s32 a1, s32 a2);
+extern void func_09D1F998_em02(Unk089BE6B0 *p, s32 a1, s32 a2);
+extern void func_09D1FA78_em02(Unk089BE6B0 *p);
 extern void func_08865E40(Unk09AC46B0 *);
 }
 

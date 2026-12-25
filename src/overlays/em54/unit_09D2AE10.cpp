@@ -3,6 +3,7 @@
  * Owns jtbl_09D43458_em54 (36 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* Dispatch on the byte at +0x299. */
 
@@ -10,25 +11,25 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern "C" {
-extern void func_09D25D70_em54(Unk09AC46B0 *p);
-extern void func_09D25E58_em54(Unk09AC46B0 *p);
-extern void func_09D25F40_em54(Unk09AC46B0 *p);
+extern void func_09D25D70_em54(Unk089BECA0 *p);
+extern void func_09D25E58_em54(Unk089BECA0 *p);
+extern void func_09D25F40_em54(Unk089BECA0 *p);
 extern void func_09D26078_em54(Unk09AC46B0 *p, s32 arg1);
 extern void func_09D261E0_em54(Unk09AC46B0 *p, s32 arg1);
 extern void func_09D263D8_em54(Unk09AC46B0 *p, s32 arg1);
-extern void func_09D26770_em54(Unk09AC46B0 *p);
+extern void func_09D26770_em54(Unk089BECA0 *p);
 extern void func_09D267F8_em54(Unk09AC46B0 *p);
 extern void func_09D26948_em54(Unk09AC46B0 *p);
 extern void func_09D26B30_em54(Unk09AC46B0 *p, s32 arg1);
 extern void func_09D26D40_em54(Unk09AC46B0 *p, s32 arg1);
-extern void func_09D26F90_em54(Unk09AC46B0 *p);
-extern void func_09D27028_em54(Unk09AC46B0 *p, s32 arg1);
-extern void func_09D27168_em54(Unk09AC46B0 *p, s32 arg1);
-extern void func_09D275F8_em54(Unk09AC46B0 *p);
-void func_09D2AE10_em54(Unk09AC46B0 *p);
+extern void func_09D26F90_em54(Unk089BECA0 *p);
+extern void func_09D27028_em54(Unk089BECA0 *p, s32 arg1);
+extern void func_09D27168_em54(Unk089BECA0 *p, s32 arg1);
+extern void func_09D275F8_em54(Unk089BECA0 *p);
+void func_09D2AE10_em54(Unk089BECA0 *p);
 }
 
-void func_09D2AE10_em54(Unk09AC46B0 *p) {
+void func_09D2AE10_em54(Unk089BECA0 *p) {
     switch (p->unk299) {
     case 0:
         func_09D25D70_em54(p);

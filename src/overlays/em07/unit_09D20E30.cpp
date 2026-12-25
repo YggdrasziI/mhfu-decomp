@@ -1,5 +1,6 @@
 /* func_09D20E30_em07 (em07.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -19,7 +20,7 @@ extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
-void func_09D20E30_em07(Unk09AC46B0 *o);
+void func_09D20E30_em07(Unk089BE7F0 *o);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -55,7 +56,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D20E30_em07(Unk09AC46B0 *o) {
+void func_09D20E30_em07(Unk089BE7F0 *o) {
     u8 st;
 
     o->unk4B4 = 5;

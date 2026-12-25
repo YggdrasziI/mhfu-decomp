@@ -3,6 +3,7 @@
  * Same code as func_09D2D1A0_em01 (src/overlays/em01/unit_09D2D1A0.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D24E38_em20: distance to the point of func_09AB9FC8; returns 1 when
  * the u16 at +0x324 is 0x415, or when the distance is within
@@ -24,7 +25,7 @@ typedef struct Vec {
 extern "C" {
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-s32 func_09D24E38_em20(Unk09AC46B0 *p);
+s32 func_09D24E38_em20(Unk089BBA8C *p);
 }
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -45,7 +46,7 @@ static inline f32 dist_vfpu(Vec *a, Vec *b) {
     return r;
 }
 
-s32 func_09D24E38_em20(Unk09AC46B0 *p) {
+s32 func_09D24E38_em20(Unk089BBA8C *p) {
     u8 id;
     f32 dist;
     Vec pos;

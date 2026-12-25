@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D29E10: module em54 (ULES01213)
@@ -23,11 +24,11 @@ extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09CB03F0(Unk09AC46B0 *, u8);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D211F8_em54(Unk09AC46B0 *, s32, s32);
-void func_09D29E10_em54(Unk09AC46B0 *o);
+extern void func_09D211F8_em54(Unk089BECA0 *, s32, s32);
+void func_09D29E10_em54(Unk089BECA0 *o);
 }
 
-void func_09D29E10_em54(Unk09AC46B0 *o) {
+void func_09D29E10_em54(Unk089BECA0 *o) {
     u8 st;
 
     o->unk4B4 = 5;

@@ -10,6 +10,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -23,7 +24,7 @@ extern "C" u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern "C" void func_08865A64(Unk09AC46B0 *o, s32);
 extern "C" void func_08865A9C(Unk09AC46B0 *o, s32);
 
-extern "C" void func_09D23340_em15(Unk09AC46B0 *o) {
+extern "C" void func_09D23340_em15(Unk089BBC84 *o) {
     o->unk529 = 5;
     o->unk204 = o->unk2A0;
     switch (o->unk1D5) {

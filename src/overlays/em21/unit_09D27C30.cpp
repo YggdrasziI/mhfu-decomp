@@ -3,19 +3,20 @@
  * Same code as func_09ADF658_game_task (src/overlays/game_task/unit_09ADF658.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
 extern "C" {
-extern void func_09D26810_em21(Unk09AC46B0 *p);
-extern void func_09D26A28_em21(Unk09AC46B0 *p);
-extern void func_09D26C18_em21(Unk09AC46B0 *p);
-extern void func_09D27090_em21(Unk09AC46B0 *p);
-extern void func_09D272E0_em21(Unk09AC46B0 *p);
-void func_09D27C30_em21(Unk09AC46B0 *p);
+extern void func_09D26810_em21(Unk089BB990 *p);
+extern void func_09D26A28_em21(Unk089BB990 *p);
+extern void func_09D26C18_em21(Unk089BB990 *p);
+extern void func_09D27090_em21(Unk089BB990 *p);
+extern void func_09D272E0_em21(Unk089BB990 *p);
+void func_09D27C30_em21(Unk089BB990 *p);
 }
 
-void func_09D27C30_em21(Unk09AC46B0 *p)
+void func_09D27C30_em21(Unk089BB990 *p)
 {
     switch (p->unk299) {
     case 0:

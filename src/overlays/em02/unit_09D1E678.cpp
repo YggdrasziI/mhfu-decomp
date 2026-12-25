@@ -1,5 +1,6 @@
 /* func_09D1E678_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -13,14 +14,14 @@ extern void func_09AD8638(UnkObj_A *);
 extern void func_09ADA700(Unk09AC46B0 *);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09ACC728(Unk09AC46B0 *p);
-extern void func_09D1E850_em02(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1E940_em02(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1E9E0_em02(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1ED68_em02(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-void func_09D1E678_em02(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3);
+extern void func_09D1E850_em02(Unk089BE6B0 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1E940_em02(Unk089BE6B0 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1E9E0_em02(Unk089BE6B0 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1ED68_em02(Unk089BE6B0 *arg0, s32 arg1, u8 arg2);
+void func_09D1E678_em02(Unk089BE6B0 *p, s32 a1, s32 a2, u8 a3);
 }
 
-void func_09D1E678_em02(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
+void func_09D1E678_em02(Unk089BE6B0 *p, s32 a1, s32 a2, u8 a3) {
     if (p->unk6DB != 0) {
         func_09AD0FA8(p);
     } else if (a3 == 3 || a3 == 4) {

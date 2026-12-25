@@ -4,6 +4,7 @@
  * (19 words + 1 zero word). C++ for the virtual calls.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma exceptions off
 
@@ -28,8 +29,8 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern s32 func_09D28EA0_em83(Unk09AC46B0 *p, u8 flag);
-extern s32 func_09D296A8_em83(Unk09AC46B0 *p);
+extern s32 func_09D28EA0_em83(Unk089BB4A4 *p, u8 flag);
+extern s32 func_09D296A8_em83(Unk089BB4A4 *p);
 extern void func_09AD4FC0(Unk09AC46B0 *p, s32 a, s32 b);
 extern s32 func_09AC9810(Unk09AC46B0 *p);
 extern void func_09AD3128(Unk09AC46B0 *p);
@@ -45,7 +46,7 @@ extern void func_09AC9A90(Unk09AC46B0 *p);
 extern void func_09AC9A58(Unk09AC46B0 *p);
 extern void func_09AD8278(Unk09AC46B0 *p);
 extern void func_09AD8248(Unk09AC46B0 *p);
-extern void func_09D1D618_em83(Unk09AC46B0 *p);
+extern void func_09D1D618_em83(Unk089BB4A4 *p);
 }
 
 static inline s32 flag40(Unk09AC46B0 *p) {
@@ -83,7 +84,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" void func_09D1A368_em83(Unk09AC46B0 *p) {
+extern "C" void func_09D1A368_em83(Unk089BB4A4 *p) {
     s32 out;
     u8 i;
     u16 id;

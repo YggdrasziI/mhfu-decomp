@@ -7,13 +7,14 @@
  * C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 
 extern "C" {
-void func_09D26018_em75(Unk09AC46B0 *obj);
+void func_09D26018_em75(Unk089BB69C *obj);
 
-void func_09D25FD0_em75(Unk09AC46B0 *obj) {
+void func_09D25FD0_em75(Unk089BB69C *obj) {
     func_09D26018_em75(obj);
     obj->vfunc_88(0, 1, 0);
 }

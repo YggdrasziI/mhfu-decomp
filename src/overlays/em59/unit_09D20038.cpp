@@ -39,7 +39,7 @@ extern void func_09AD10A0(Unk09AC46B0 *, char *);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09AD8880(Unk09AC46B0 *, s32, char *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1DFE8_em59(Unk09AC46B0 *, u8);
+extern void func_09D1DFE8_em59(Unk089BF0D8 *, u8);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {

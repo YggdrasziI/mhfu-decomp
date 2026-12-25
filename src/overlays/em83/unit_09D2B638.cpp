@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D2B638_em83: if the entity passes func_08865BAC, allocates an
  * object with func_09C32A18 (type byte at +0x1E8 of the entity), initialises
@@ -24,7 +25,7 @@ extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk09D19760_19030_0 *func_09C32A18(Unk09D19760 *, u8);
 extern void func_09C56ED8(Unk09D19760_19030_0 *);
-void func_09D2B638_em83(Unk09AC46B0 *ent, Vec *v);
+void func_09D2B638_em83(Unk089BB4A4 *ent, Vec *v);
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -34,7 +35,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09D2B638_em83(Unk09AC46B0 *ent, Vec *v) {
+void func_09D2B638_em83(Unk089BB4A4 *ent, Vec *v) {
     Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 

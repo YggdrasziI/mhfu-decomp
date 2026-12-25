@@ -7,6 +7,7 @@
  * func_09ACD390(obj, 0x33, {0, 100, 200}, 1.6). C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -25,7 +26,7 @@ void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_08864408(f32, UnkObj_A_80 *, s32);
 void func_09ACD390(Unk09AC46B0 *, s32, Vec *, f32);
 
-void func_09D1FD50_em02(Unk09AC46B0 *obj) {
+void func_09D1FD50_em02(Unk089BE6B0 *obj) {
     Vec v __attribute__((aligned(16)));
 
     func_09AD8778(obj, 2);

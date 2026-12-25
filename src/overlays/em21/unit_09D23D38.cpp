@@ -15,9 +15,9 @@ extern "C" {
 void func_09ABAEF0(Unk09AC46B0 *o);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC8DE0(Unk09AC46B0 *o, s32 *q);
-void func_09D1E460_em21(Unk09AC46B0 *o, u8 a, u8 b);
-void func_09D1E418_em21(Unk09AC46B0 *o);
-u8 func_09D288F0_em21(Unk09AC46B0 *o, u8 a);
+void func_09D1E460_em21(Unk089BB990 *o, u8 a, u8 b);
+void func_09D1E418_em21(Unk089BB990 *o);
+u8 func_09D288F0_em21(Unk089BB990 *o, u8 a);
 
 void func_09D23D38_em21(Unk089BB990 *o) {
     Unk089BB990_790 *s;

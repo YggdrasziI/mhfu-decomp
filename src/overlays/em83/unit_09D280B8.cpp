@@ -3,39 +3,40 @@
  * Same code as func_09D27A28_em21 (src/overlays/em21/unit_09D27A28.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D280B8_em83 (em21.ovl, ULES01213): dispatches on the
  * state byte at 0x299 (jump table jtbl_09D310F8_em83, 29 words). */
 
 
 extern "C" {
-void func_09D232D0_em83(Unk09AC46B0 *obj);
-void func_09D233C0_em83(Unk09AC46B0 *obj);
-void func_09D23458_em83(Unk09AC46B0 *obj);
-void func_09D234F0_em83(Unk09AC46B0 *obj);
-void func_09D23588_em83(Unk09AC46B0 *obj);
-void func_09D236A8_em83(Unk09AC46B0 *obj, short arg);
-void func_09D239C0_em83(Unk09AC46B0 *obj);
-void func_09D23B78_em83(Unk09AC46B0 *obj);
-void func_09D23D08_em83(Unk09AC46B0 *obj);
-void func_09D23E48_em83(Unk09AC46B0 *obj);
-void func_09D24008_em83(Unk09AC46B0 *obj);
-void func_09D240A8_em83(Unk09AC46B0 *obj);
-void func_09D241B0_em83(Unk09AC46B0 *obj);
-void func_09D242E0_em83(Unk09AC46B0 *obj);
-void func_09D24420_em83(Unk09AC46B0 *obj, unsigned char arg);
-void func_09D24600_em83(Unk09AC46B0 *obj);
-void func_09D249F0_em83(Unk09AC46B0 *obj);
-void func_09D24AE8_em83(Unk09AC46B0 *obj);
-void func_09D24D58_em83(Unk09AC46B0 *obj);
-void func_09D24FB8_em83(Unk09AC46B0 *obj);
-void func_09D250B8_em83(Unk09AC46B0 *obj);
-void func_09D25160_em83(Unk09AC46B0 *obj);
-void func_09D25470_em83(Unk09AC46B0 *obj);
-void func_09D280B8_em83(Unk09AC46B0 *obj);
+void func_09D232D0_em83(Unk089BB4A4 *obj);
+void func_09D233C0_em83(Unk089BB4A4 *obj);
+void func_09D23458_em83(Unk089BB4A4 *obj);
+void func_09D234F0_em83(Unk089BB4A4 *obj);
+void func_09D23588_em83(Unk089BB4A4 *obj);
+void func_09D236A8_em83(Unk089BB4A4 *obj, short arg);
+void func_09D239C0_em83(Unk089BB4A4 *obj);
+void func_09D23B78_em83(Unk089BB4A4 *obj);
+void func_09D23D08_em83(Unk089BB4A4 *obj);
+void func_09D23E48_em83(Unk089BB4A4 *obj);
+void func_09D24008_em83(Unk089BB4A4 *obj);
+void func_09D240A8_em83(Unk089BB4A4 *obj);
+void func_09D241B0_em83(Unk089BB4A4 *obj);
+void func_09D242E0_em83(Unk089BB4A4 *obj);
+void func_09D24420_em83(Unk089BB4A4 *obj, unsigned char arg);
+void func_09D24600_em83(Unk089BB4A4 *obj);
+void func_09D249F0_em83(Unk089BB4A4 *obj);
+void func_09D24AE8_em83(Unk089BB4A4 *obj);
+void func_09D24D58_em83(Unk089BB4A4 *obj);
+void func_09D24FB8_em83(Unk089BB4A4 *obj);
+void func_09D250B8_em83(Unk089BB4A4 *obj);
+void func_09D25160_em83(Unk089BB4A4 *obj);
+void func_09D25470_em83(Unk089BB4A4 *obj);
+void func_09D280B8_em83(Unk089BB4A4 *obj);
 }
 
-void func_09D280B8_em83(Unk09AC46B0 *obj) {
+void func_09D280B8_em83(Unk089BB4A4 *obj) {
     switch (obj->unk299) {
     case 0:
         func_09D232D0_em83(obj);

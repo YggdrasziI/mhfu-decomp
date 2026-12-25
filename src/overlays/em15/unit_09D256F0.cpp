@@ -5,6 +5,7 @@
  * +0x1D5 (three states). C++ for the virtual call at vtable +0x88. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -16,7 +17,7 @@ extern "C" {
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AD09E8(Unk09AC46B0 *o);
 
-void func_09D256F0_em15(Unk09AC46B0 *o) {
+void func_09D256F0_em15(Unk089BBC84 *o) {
     o->unk5F0 = 5;
     switch (o->unk1D5) {
     case 0:

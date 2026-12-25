@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -7,13 +8,13 @@ typedef int s32;
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
-extern void func_09D1C5D0_em20(Unk09AC46B0 *);
-extern void func_09D1EA68_em20(Unk09AC46B0 *, s32);
-extern void func_09D2C570_em20(Unk09AC46B0 *, s32, s32, s32, u8);
-void func_09D1CE08_em20(Unk09AC46B0 *p);
+extern void func_09D1C5D0_em20(Unk089BBA8C *);
+extern void func_09D1EA68_em20(Unk089BBA8C *, s32);
+extern void func_09D2C570_em20(Unk089BBA8C *, s32, s32, s32, u8);
+void func_09D1CE08_em20(Unk089BBA8C *p);
 }
 
-void func_09D1CE08_em20(Unk09AC46B0 *p) {
+void func_09D1CE08_em20(Unk089BBA8C *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

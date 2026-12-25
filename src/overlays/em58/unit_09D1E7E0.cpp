@@ -4,6 +4,7 @@
  * fall until the height at 0x2CC is reached, then end through vfunc_88.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -19,10 +20,10 @@ extern void func_08865E94(Unk09AC46B0 *);
 extern void func_09ABAEF0(Unk09AC46B0 *);
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern void func_09AD7A08(Unk09AC46B0 *, void *, s32);
-void func_09D1E7E0_em58(Unk09AC46B0 *o);
+void func_09D1E7E0_em58(Unk089BEF04 *o);
 }
 
-void func_09D1E7E0_em58(Unk09AC46B0 *o)
+void func_09D1E7E0_em58(Unk089BEF04 *o)
 {
     switch (o->unk1D5) {
     case 0:

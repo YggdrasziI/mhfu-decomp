@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1F138_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* State 0 starts animation 0x23; state 1 turns +0x1F4 toward the point at +0x5D0
  * by at most 0x40, lowers the distance at +0x76C, and ends with the timer at
@@ -15,11 +16,11 @@ extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09ACD460(UnkObj_A *, void *);
-extern void func_09D1DFA8_em59(Unk09AC46B0 *);
-void func_09D1F138_em59(Unk09AC46B0 *p);
+extern void func_09D1DFA8_em59(Unk089BF0D8 *);
+void func_09D1F138_em59(Unk089BF0D8 *p);
 }
 
-void func_09D1F138_em59(Unk09AC46B0 *p) {
+void func_09D1F138_em59(Unk089BF0D8 *p) {
     f32 v[4];
     s32 d;
 

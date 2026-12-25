@@ -1,5 +1,6 @@
 /* func_09D21328_em21 (em21.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -25,11 +26,11 @@ extern Unk089CC438 *D_089CC438;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865CB8(Tgt *, s32, s32);
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
-extern s32 func_09D21298_em21(Unk09AC46B0 *, Tgt *);
-extern u8 func_09D1E4C8_em21(Unk09AC46B0 *, Tgt *);
-extern void func_09D1E460_em21(Unk09AC46B0 *, u8, u8);
-extern void func_09D1E418_em21(Unk09AC46B0 *);
-void func_09D21328_em21(Unk09AC46B0 *o);
+extern s32 func_09D21298_em21(Unk089BB990 *, Tgt *);
+extern u8 func_09D1E4C8_em21(Unk089BB990 *, Tgt *);
+extern void func_09D1E460_em21(Unk089BB990 *, u8, u8);
+extern void func_09D1E418_em21(Unk089BB990 *);
+void func_09D21328_em21(Unk089BB990 *o);
 }
 
 static inline s32 is_local(Tgt *p)
@@ -42,7 +43,7 @@ static inline s32 is_active(Tgt *p)
     return (p->flags & 1) != 0;
 }
 
-void func_09D21328_em21(Unk09AC46B0 *o)
+void func_09D21328_em21(Unk089BB990 *o)
 {
     Tgt *p = (Tgt *)func_088DCEBC(D_09A4F0C4, o->unk542);
 

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D26978_em17.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -52,7 +53,7 @@ static inline u16 base_id(Unk09A4F060 *g) {
     return map_id();
 }
 
-void func_09D26978_em17(Unk09AC46B0 *p) {
+void func_09D26978_em17(Unk089BBB88 *p) {
     s32 idx;
     u16 k;
 

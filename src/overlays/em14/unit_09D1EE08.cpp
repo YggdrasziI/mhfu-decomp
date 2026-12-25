@@ -1,5 +1,6 @@
 /* func_09D1EE08_em14 (em14.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -45,7 +46,7 @@ static inline f32 dist_pos(Vec *a, Vec *b) {
     return dist_vfpu(a, b);
 }
 
-void func_09D1EE08_em14(Unk09AC46B0 *o, s32 id, u8 a2) {
+void func_09D1EE08_em14(Unk089BBD80 *o, s32 id, u8 a2) {
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 0:

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1FCF8_em14.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1FCF8_em14: steps the byte state at +0x1D5: state 0 advances,
  * clears the byte at +0x280 and bit 1 of the word at +0x410 and calls
@@ -17,9 +18,9 @@ typedef unsigned char u8;
 
 extern "C" {
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-void func_09D1FAB0_em14(Unk09AC46B0 *o);
+void func_09D1FAB0_em14(Unk089BBD80 *o);
 
-void func_09D1FCF8_em14(Unk09AC46B0 *obj) {
+void func_09D1FCF8_em14(Unk089BBD80 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;

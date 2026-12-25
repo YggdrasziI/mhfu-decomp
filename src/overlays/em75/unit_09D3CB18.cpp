@@ -3,6 +3,7 @@
  * Owns the jump table jtbl_09D62B70_em75 (43 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -16,10 +17,10 @@ extern "C" {
 extern f32 func_09AD84C0(UnkObj_A *self);
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
-void func_09D3CB18_em75(Unk09AC46B0 *p, u16 a1, u8 a2);
+void func_09D3CB18_em75(Unk089BB69C *p, u16 a1, u8 a2);
 }
 
-void func_09D3CB18_em75(Unk09AC46B0 *p, u16 a1, u8 a2) {
+void func_09D3CB18_em75(Unk089BB69C *p, u16 a1, u8 a2) {
     f32 rate;
 
     p->unk280 = 0;

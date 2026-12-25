@@ -5,6 +5,7 @@
 #include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -30,13 +31,13 @@ extern void func_09ACC7B8(Unk09AC46B0 *p);
 extern void func_09ACC8A0(Unk09AC46B0 *p);
 extern void func_09ACC930(Unk09AC46B0 *p);
 extern void func_09AD0918(UnkObj_A *p);
-extern void func_09D1D850_em15(Unk09AC46B0 *p, s32 a1, u8 a2);
+extern void func_09D1D850_em15(Unk089BBC84 *p, s32 a1, u8 a2);
 /* The definition takes a u16 (its code needs it); with u16 here the call would
  * add an `andi 0xffff` that the original does not have. */
-extern void func_09D1DAD8_em15(Unk09AC46B0 *p, s32 a1, u8 a2);
+extern void func_09D1DAD8_em15(Unk089BBC84 *p, s32 a1, u8 a2);
 extern void func_09D1DD40_em15(Unk09AC46B0 *p, s32 a1, u8 a2);
-extern void func_09D1E2C8_em15(Unk09AC46B0 *p, s32 a1, u8 a2);
-void func_09D1D4D0_em15(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3);
+extern void func_09D1E2C8_em15(Unk089BBC84 *p, s32 a1, u8 a2);
+void func_09D1D4D0_em15(Unk089BBC84 *p, s32 a1, s32 a2, u8 a3);
 }
 
 static inline u16 cur_quest(void) {
@@ -45,7 +46,7 @@ static inline u16 cur_quest(void) {
     return (k != 0xFFFF) ? k : idx;
 }
 
-void func_09D1D4D0_em15(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
+void func_09D1D4D0_em15(Unk089BBC84 *p, s32 a1, s32 a2, u8 a3) {
     if (p->unk6DB != 0) {
         func_09AD0FA8(p);
     } else if (a3 == 3 || a3 == 4) {

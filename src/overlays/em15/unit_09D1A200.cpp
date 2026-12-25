@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1A200_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
@@ -23,7 +24,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE50C4;
 extern u16 D_09CE52DC;
 
-extern void func_09D1D798_em15(Unk09AC46B0 *p);
+extern void func_09D1D798_em15(Unk089BBC84 *p);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_09AC8AF0(Unk09AC46B0 *, Vec *, Vec *);
 
@@ -55,7 +56,7 @@ static inline u16 cur_quest(void) {
     return (k != 0xFFFF) ? k : idx;
 }
 
-void func_09D1A200_em15(Unk09AC46B0 *p) {
+void func_09D1A200_em15(Unk089BBC84 *p) {
     func_09D1D798_em15(p);
     if (p->unk1E8 == 0xF || p->unk1E8 == 0x2D) {
         switch (D_089CC438->unk6AF12) {

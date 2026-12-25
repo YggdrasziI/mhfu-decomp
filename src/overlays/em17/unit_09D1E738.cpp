@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1E738_em17.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -21,10 +22,10 @@ extern Unk089CC438 *D_089CC438;
 
 extern void func_09ACD390(char *, s32, Vec *, f32);
 extern void func_09ACB610(UnkObj_A *, s32, s32, s32);
-void func_09D1E738_em17(Unk09AC46B0 *p);
+void func_09D1E738_em17(Unk089BBB88 *p);
 }
 
-void func_09D1E738_em17(Unk09AC46B0 *p) {
+void func_09D1E738_em17(Unk089BBB88 *p) {
     Vec v;
 
     v.y = 10.0f;

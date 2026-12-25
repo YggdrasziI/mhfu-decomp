@@ -11,6 +11,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_records.h"
 
 extern "C" {
@@ -19,7 +20,7 @@ extern UnkRec1D0_A D_09BB89B0[];
 u8 func_09AD8588(Unk09AC46B0 *);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void func_09D1F270_em54(Unk09AC46B0 *obj) {
+void func_09D1F270_em54(Unk089BECA0 *obj) {
     obj->unk4B6 = 10;
     obj->unk4C4 = D_09BB89B0[obj->unk1E8].unk154;
     if ((u32)(obj->unk1E8 - 0x40) < 2) {

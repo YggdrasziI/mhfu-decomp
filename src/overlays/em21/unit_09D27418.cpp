@@ -1,29 +1,30 @@
 /* func_09D27418_em21: dispatch on the byte at +0x299. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
-extern void func_09D1E5B0_em21(Unk09AC46B0 *self);
-extern void func_09D1E690_em21(Unk09AC46B0 *self);
-extern void func_09D1E790_em21(Unk09AC46B0 *self);
-extern void func_09D1E860_em21(Unk09AC46B0 *self, u8 kind);
-extern void func_09D1E9B0_em21(Unk09AC46B0 *self, s32 alt);
-extern void func_09D1EB40_em21(Unk09AC46B0 *self);
-extern void func_09D1EC20_em21(Unk09AC46B0 *self);
-extern void func_09D1ECA8_em21(Unk09AC46B0 *self);
-extern void func_09D1EE00_em21(Unk09AC46B0 *self);
-extern void func_09D1EF58_em21(Unk09AC46B0 *self);
-extern void func_09D1F090_em21(Unk09AC46B0 *self);
-extern void func_09D1F200_em21(Unk09AC46B0 *self);
-extern void func_09D1F2E0_em21(Unk09AC46B0 *self);
-extern void func_09D1F450_em21(Unk09AC46B0 *self);
-extern void func_09D1F5B0_em21(Unk09AC46B0 *self);
-void func_09D27418_em21(Unk09AC46B0 *self);
+extern void func_09D1E5B0_em21(Unk089BB990 *self);
+extern void func_09D1E690_em21(Unk089BB990 *self);
+extern void func_09D1E790_em21(Unk089BB990 *self);
+extern void func_09D1E860_em21(Unk089BB990 *self, u8 kind);
+extern void func_09D1E9B0_em21(Unk089BB990 *self, s32 alt);
+extern void func_09D1EB40_em21(Unk089BB990 *self);
+extern void func_09D1EC20_em21(Unk089BB990 *self);
+extern void func_09D1ECA8_em21(Unk089BB990 *self);
+extern void func_09D1EE00_em21(Unk089BB990 *self);
+extern void func_09D1EF58_em21(Unk089BB990 *self);
+extern void func_09D1F090_em21(Unk089BB990 *self);
+extern void func_09D1F200_em21(Unk089BB990 *self);
+extern void func_09D1F2E0_em21(Unk089BB990 *self);
+extern void func_09D1F450_em21(Unk089BB990 *self);
+extern void func_09D1F5B0_em21(Unk089BB990 *self);
+void func_09D27418_em21(Unk089BB990 *self);
 }
 
-void func_09D27418_em21(Unk09AC46B0 *self) {
+void func_09D27418_em21(Unk089BB990 *self) {
     switch (self->unk299) {
     case 0x00: func_09D1E5B0_em21(self); break;
     case 0x01: func_09D1E690_em21(self); break;

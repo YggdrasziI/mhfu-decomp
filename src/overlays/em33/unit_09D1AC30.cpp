@@ -3,6 +3,7 @@
  * Same code as func_09B1F9B0_game_task (src/overlays/game_task/unit_09B1F9B0.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -10,8 +11,8 @@ typedef unsigned short u16;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E330_em33(Unk09AC46B0 *);
-void func_09D1AC30_em33(Unk09AC46B0 *o);
+extern void func_09D1E330_em33(Unk089BB894 *);
+void func_09D1AC30_em33(Unk089BB894 *o);
 }
 
 /* func_09D1AC30_em33 (em33.ovl, ULES01213): two-state step on
@@ -19,7 +20,7 @@ void func_09D1AC30_em33(Unk09AC46B0 *o);
  * wait on the flag at 0xBC before clearing the byte at 0x523 and calling
  * func_09D1E330_em33.
  */
-void func_09D1AC30_em33(Unk09AC46B0 *o)
+void func_09D1AC30_em33(Unk089BB894 *o)
 {
     switch (o->unk1D5) {
     case 0:

@@ -3,6 +3,7 @@
  * Same code as func_09D20428_em83 (src/overlays/em83/unit_09D20428.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D278C0_em83: byte state at +0x1D5. State 0 advances, clears bit 1
  * of the word at +0x410, calls func_09AC5228(p, 0x64, 0, 0) and
@@ -16,12 +17,12 @@ typedef unsigned int u32;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
-extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
-void func_09D278C0_em83(Unk09AC46B0 *p);
+extern void func_09D1E958_em83(Unk089BB4A4 *, u8, u8);
+extern void func_09D1E8D0_em83(Unk089BB4A4 *, s32);
+void func_09D278C0_em83(Unk089BB4A4 *p);
 }
 
-void func_09D278C0_em83(Unk09AC46B0 *p) {
+void func_09D278C0_em83(Unk089BB4A4 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {

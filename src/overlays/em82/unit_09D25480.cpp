@@ -1,6 +1,7 @@
 /* func_09D25480_em82 (em82.ovl, ULES01213) */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,15 +16,15 @@ extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, u16, s32);
-extern void func_09D1D140_em82(UnkObj_A *);
+extern void func_09D1D140_em82(Unk089BB5A0 *);
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern u16 D_09D329A8_em82;
 extern u16 D_09D329AA_em82;
-void func_09D25480_em82(Unk09AC46B0 *p);
+void func_09D25480_em82(Unk089BB5A0 *p);
 }
 
-void func_09D25480_em82(Unk09AC46B0 *p) {
+void func_09D25480_em82(Unk089BB5A0 *p) {
     f32 t;
 
     switch (p->unk1D5) {

@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-s32 func_09D27C10_em15(Unk09AC46B0 *self, u16 id);
+s32 func_09D27C10_em15(Unk089BBC84 *self, u16 id);
 s32 func_09D279D0_em15(Unk089BBC84 *self, u8 kind);
 }
 

@@ -6,6 +6,7 @@
  * func_09C64BD0 twice and func_09C57BA0). C++ for the virtual call.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -18,7 +19,7 @@ extern "C" {
 void func_09C64BD0(Unk09AC46B0 *obj, s32 arg);
 void func_09C57BA0(void *obj, s32 arg);
 
-void func_09D1E330_em33(Unk09AC46B0 *obj) {
+void func_09D1E330_em33(Unk089BB894 *obj) {
     obj->unk4B0 = 1.0f;
     obj->unk280 = 0;
     obj->unk410 &= ~2;
@@ -26,7 +27,7 @@ void func_09D1E330_em33(Unk09AC46B0 *obj) {
     obj->vfunc_88(0, 1, 0);
 }
 
-void func_09D1E370_em33(Unk09AC46B0 *obj) {
+void func_09D1E370_em33(Unk089BB894 *obj) {
     func_09C64BD0(obj, 0);
     func_09C64BD0(obj, 1);
     func_09C57BA0((void *)obj, 4);

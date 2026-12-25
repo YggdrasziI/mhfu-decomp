@@ -5,6 +5,7 @@
  * state at +0x1D5 (animation 0x60, virtual method at vtable +0x88). */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -20,7 +21,7 @@ typedef float f32;
 extern "C" {
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
-void func_09D24D88_em17(Unk09AC46B0 *obj) {
+void func_09D24D88_em17(Unk089BBB88 *obj) {
     obj->unk5F0 = 5;
     switch (obj->unk1D5) {
     case 0:

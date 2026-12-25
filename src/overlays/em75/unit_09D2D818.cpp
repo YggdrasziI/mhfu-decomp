@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -34,8 +35,8 @@ extern void func_09B664A0(f32, Unk09C18FD0 *, Unk09AC46B0 *, Vec *, s32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_09D1C910_em75(f32, UnkObj_A *, s32, s32);
-extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
-void func_09D2D818_em75(Unk09AC46B0 *o, s32 arg1);
+extern void func_09D26158_em75(Unk089BB69C *, s16, s32);
+void func_09D2D818_em75(Unk089BB69C *o, s32 arg1);
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -81,7 +82,7 @@ static inline void vec_add(Vec *a, Vec *b) {
     }
 }
 
-void func_09D2D818_em75(Unk09AC46B0 *o, s32 arg1) {
+void func_09D2D818_em75(Unk089BB69C *o, s32 arg1) {
     Vec pos;
     Vec v;
     s8 *e;

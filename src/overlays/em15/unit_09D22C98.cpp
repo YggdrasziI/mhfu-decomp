@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D22C98_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D22C98_em15: byte state machine at +0x1D5 (states 0 and 1), the
  * height at +0x204 held at the one stored at +0x2A0.
@@ -14,11 +15,11 @@ typedef float f32;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1EC28_em15(Unk09AC46B0 *);
-void func_09D22C98_em15(Unk09AC46B0 *p);
+extern void func_09D1EC28_em15(Unk089BBC84 *);
+void func_09D22C98_em15(Unk089BBC84 *p);
 }
 
-void func_09D22C98_em15(Unk09AC46B0 *p) {
+void func_09D22C98_em15(Unk089BBC84 *p) {
     p->unk529 = 5;
     p->unk204 = p->unk2A0;
     switch (p->unk1D5) {

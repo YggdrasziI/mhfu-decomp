@@ -5,6 +5,7 @@
  * call. Owns jtbl_09D2F1A8_em21 (6 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 #pragma exceptions off
 
@@ -26,7 +27,7 @@ s32 func_09AC9558(Unk09AC46B0 *o);
 u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_09AC9608(Unk09AC46B0 *o);
 
-void func_09D27090_em21(Unk09AC46B0 *o) {
+void func_09D27090_em21(Unk089BB990 *o) {
     u8 st;
 
     o->unk2BA = 5;

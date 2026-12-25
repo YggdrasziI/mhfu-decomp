@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1F270_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -18,8 +19,8 @@ extern char D_09D297B0_em59[];
 extern void func_09AD9DD0(UnkObj_A *, char *);
 extern u8 func_09AD9DE0(UnkObj_A *, char *);
 extern void func_08865A9C(UnkObj_A *, u32);
-extern void func_09D1DFA8_em59(Unk09AC46B0 *p);
-void func_09D1F270_em59(Unk09AC46B0 *p, s32 arg1);
+extern void func_09D1DFA8_em59(Unk089BF0D8 *p);
+void func_09D1F270_em59(Unk089BF0D8 *p, s32 arg1);
 }
 
 static inline void vec_rot_y(Vec *v, f32 a) {
@@ -44,7 +45,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(u32)(x) / 65536.0f / 360.0f))
 
-void func_09D1F270_em59(Unk09AC46B0 *p, s32 arg1) {
+void func_09D1F270_em59(Unk089BF0D8 *p, s32 arg1) {
     u8 st = p->unk1D5;
     Vec v;
 

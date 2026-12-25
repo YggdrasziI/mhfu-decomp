@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D228D0_em15: byte state machine at +0x1D5 (states 0 to 4): descent
  * to the floor height at +0x2CC, the height at +0x204 clamped to it at the end.
@@ -20,14 +21,14 @@ extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1E608_em15(Unk09AC46B0 *, u8);
-extern u8 func_09D1EB18_em15(Unk09AC46B0 *);
-extern void func_09D1EBE8_em15(Unk09AC46B0 *);
-extern void func_09D27C00_em15(Unk09AC46B0 *);
-void func_09D228D0_em15(Unk09AC46B0 *p);
+extern void func_09D1E608_em15(Unk089BBC84 *, u8);
+extern u8 func_09D1EB18_em15(Unk089BBC84 *);
+extern void func_09D1EBE8_em15(Unk089BBC84 *);
+extern void func_09D27C00_em15(Unk089BBC84 *);
+void func_09D228D0_em15(Unk089BBC84 *p);
 }
 
-void func_09D228D0_em15(Unk09AC46B0 *p) {
+void func_09D228D0_em15(Unk089BBC84 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

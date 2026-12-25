@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D22838_em17: three-state machine on the u8 at +0x1D5. */
 typedef int s32;
@@ -17,11 +18,11 @@ extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B63E40(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32, s32);
-extern void func_09D1E7B8_em17(Unk09AC46B0 *);
-void func_09D22838_em17(Unk09AC46B0 *p);
+extern void func_09D1E7B8_em17(Unk089BBB88 *);
+void func_09D22838_em17(Unk089BBB88 *p);
 }
 
-void func_09D22838_em17(Unk09AC46B0 *p) {
+void func_09D22838_em17(Unk089BBB88 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

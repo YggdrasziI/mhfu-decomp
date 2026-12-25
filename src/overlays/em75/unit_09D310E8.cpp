@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D310E8_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* Two-step sequence on the byte at +0x1D5. */
 typedef int s32;
@@ -14,11 +15,11 @@ typedef float f32;
 extern "C" {
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
-void func_09D310E8_em75(Unk09AC46B0 *p);
+extern void func_09D26158_em75(Unk089BB69C *, s16, s32);
+void func_09D310E8_em75(Unk089BB69C *p);
 }
 
-void func_09D310E8_em75(Unk09AC46B0 *p) {
+void func_09D310E8_em75(Unk089BB69C *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

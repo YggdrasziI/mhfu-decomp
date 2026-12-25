@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1E4C0_em58 (em58.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 3), state 2 turns +0x1F4 by 0x44 per call for +0x414 calls,
@@ -22,14 +23,14 @@ extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B65808(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
-extern void func_09D1B788_em58(Unk09AC46B0 *p);
-extern void func_09D216F8_em58(UnkObj_A *p, s8 a1, s32 a2, f32 f);
-extern void func_09D217C8_em58(UnkObj_A *p);
-extern void func_09D25E40_em58(Unk09AC46B0 *ent);
-void func_09D1E4C0_em58(Unk09AC46B0 *p, s32 dir);
+extern void func_09D1B788_em58(Unk089BEF04 *p);
+extern void func_09D216F8_em58(Unk089BEF04 *p, s8 a1, s32 a2, f32 f);
+extern void func_09D217C8_em58(Unk089BEF04 *p);
+extern void func_09D25E40_em58(Unk089BEF04 *ent);
+void func_09D1E4C0_em58(Unk089BEF04 *p, s32 dir);
 }
 
-void func_09D1E4C0_em58(Unk09AC46B0 *p, s32 dir) {
+void func_09D1E4C0_em58(Unk089BEF04 *p, s32 dir) {
     u8 s = p->unk1D5;
 
     switch (s) {

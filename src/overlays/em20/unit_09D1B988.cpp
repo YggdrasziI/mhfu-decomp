@@ -1,5 +1,6 @@
 /* func_09D1B988_em20 (em20.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -12,10 +13,10 @@ extern "C" {
 extern f32 func_09AD84C0(UnkObj_A *self);
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09D1B988_em20(Unk09AC46B0 *p, s32 a1, u8 a2);
+void func_09D1B988_em20(Unk089BBA8C *p, s32 a1, u8 a2);
 }
 
-void func_09D1B988_em20(Unk09AC46B0 *p, s32 a1, u8 a2) {
+void func_09D1B988_em20(Unk089BBA8C *p, s32 a1, u8 a2) {
     s16 cur;
 
     p->unk280 = 0;

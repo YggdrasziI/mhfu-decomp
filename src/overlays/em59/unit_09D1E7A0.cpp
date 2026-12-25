@@ -3,6 +3,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1E7A0_em59: state 0 starts animation 0x31 and sets the repeat count at
  * +0x414 (3 when `kind` is 1, else 1). State 1 fires an effect at frame 36 (for
@@ -38,9 +39,9 @@ extern void func_09AD4F08(UnkObj_A *);
 extern void func_09AD4F18(UnkObj_A *);
 extern void func_09AD8778(UnkObj_A *, s32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
-extern void func_09D1DFA8_em59(Unk09AC46B0 *);
-extern void func_09D25310_em59(Unk09AC46B0 *p, s32 k, u8 type, f32 scale);
-void func_09D1E7A0_em59(Unk09AC46B0 *p, u8 kind);
+extern void func_09D1DFA8_em59(Unk089BF0D8 *);
+extern void func_09D25310_em59(Unk089BF0D8 *p, s32 k, u8 type, f32 scale);
+void func_09D1E7A0_em59(Unk089BF0D8 *p, u8 kind);
 }
 
 static inline void rot_yp(f32 *pa, Vec *v) {
@@ -68,7 +69,7 @@ static inline void rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D1E7A0_em59(Unk09AC46B0 *p, u8 kind) {
+void func_09D1E7A0_em59(Unk089BF0D8 *p, u8 kind) {
     Vec pos;
     Vec off;
 

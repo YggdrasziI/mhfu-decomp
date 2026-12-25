@@ -3,6 +3,7 @@
  * Same code as func_09D20750_em15 (src/overlays/em15/unit_09D20750.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1F380_em82 (em15.ovl, ULES01213) */
 typedef int s32;
@@ -12,11 +13,11 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1D140_em82(UnkObj_A *);
-void func_09D1F380_em82(Unk09AC46B0 *p);
+extern void func_09D1D140_em82(Unk089BB5A0 *);
+void func_09D1F380_em82(Unk089BB5A0 *p);
 }
 
-void func_09D1F380_em82(Unk09AC46B0 *p) {
+void func_09D1F380_em82(Unk089BB5A0 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {

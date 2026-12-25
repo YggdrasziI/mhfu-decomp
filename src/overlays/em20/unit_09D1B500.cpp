@@ -19,10 +19,10 @@ extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09D1B788_em20(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1B988_em20(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1B788_em20(Unk089BBA8C *arg0, s32 arg1, u8 arg2);
+extern void func_09D1B988_em20(Unk089BBA8C *arg0, s32 arg1, u8 arg2);
 extern void func_09D1BC98_em20(Unk089BBA8C *arg0, s32 arg1, u8 arg2);
-extern void func_09D1C188_em20(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1C188_em20(Unk089BBA8C *arg0, s32 arg1, u8 arg2);
 extern void func_09D1C498_em20(Unk089BBA8C *arg0, s32 arg1, u8 arg2);
 void func_09D1B500_em20(Unk089BBA8C *p, s32 a1, s32 a2, u8 a3);
 }

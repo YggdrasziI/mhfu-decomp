@@ -1,5 +1,6 @@
 /* func_09D1F1A8_em14 (em14.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,7 +16,7 @@ typedef struct Vec {
 extern "C" {
 extern void func_09AD9508(Unk09AC46B0 *);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
-void func_09D1F1A8_em14(Unk09AC46B0 *s, u16 a1, u8 a2);
+void func_09D1F1A8_em14(Unk089BBD80 *s, u16 a1, u8 a2);
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -51,7 +52,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1F1A8_em14(Unk09AC46B0 *s, u16 a1, u8 a2) {
+void func_09D1F1A8_em14(Unk089BBD80 *s, u16 a1, u8 a2) {
     f32 d;
 
     s->unk4B0 = 1.0f;

@@ -6,6 +6,7 @@
  * to 2, then steps the byte state at +0x1D5. C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -16,9 +17,9 @@ typedef unsigned short u16;
 extern "C" {
 void func_09AD8778(Unk09AC46B0 *o, s32 a);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-void func_09D1E958_em83(Unk09AC46B0 *o, u8 a, u8 b);
+void func_09D1E958_em83(Unk089BB4A4 *o, u8 a, u8 b);
 
-void func_09D1F2C8_em83(Unk09AC46B0 *obj) {
+void func_09D1F2C8_em83(Unk089BB4A4 *obj) {
     func_09AD8778(obj, 2);
     obj->unk4B6 = 2;
     switch (obj->unk1D5) {

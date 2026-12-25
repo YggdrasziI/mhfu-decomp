@@ -5,6 +5,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -30,14 +31,14 @@ extern void func_09ACC930(Unk09AC46B0 *p);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AD3C70(UnkObj_A *p);
 extern void func_09AD7F48(UnkObj_A *p, s32 a);
-extern void func_09D2D3F0_em01(Unk09AC46B0 *p, s32 a1, u8 a2);
-extern void func_09D2D5C0_em01(Unk09AC46B0 *p, s32 a1, u8 a2);
-extern void func_09D2D818_em01(Unk09AC46B0 *p, s32 a1, u8 a2);
-extern void func_09D2DC08_em01(Unk09AC46B0 *p, s32 a1, u8 a2);
-void func_09D2F098_em01(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3);
+extern void func_09D2D3F0_em01(Unk089BBE7C *p, s32 a1, u8 a2);
+extern void func_09D2D5C0_em01(Unk089BBE7C *p, s32 a1, u8 a2);
+extern void func_09D2D818_em01(Unk089BBE7C *p, s32 a1, u8 a2);
+extern void func_09D2DC08_em01(Unk089BBE7C *p, s32 a1, u8 a2);
+void func_09D2F098_em01(Unk089BBE7C *p, s32 a1, s32 a2, u8 a3);
 }
 
-void func_09D2F098_em01(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
+void func_09D2F098_em01(Unk089BBE7C *p, s32 a1, s32 a2, u8 a3) {
     if (p->unk6DB != 0) {
         func_09AD0FA8(p);
         if (p->unk280 == 0) {

@@ -1,5 +1,6 @@
 /* func_09D206D8_em07: five-state step on the byte at +0x1D5. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -10,11 +11,11 @@ extern "C" {
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0(UnkObj_A *o);
 u8 func_08864408(UnkObj_A_80 *, s32, f32);
-void func_09D1EC00_em07(Unk09AC46B0 *o);
-void func_09D206D8_em07(Unk09AC46B0 *o);
+void func_09D1EC00_em07(Unk089BE7F0 *o);
+void func_09D206D8_em07(Unk089BE7F0 *o);
 }
 
-void func_09D206D8_em07(Unk09AC46B0 *o) {
+void func_09D206D8_em07(Unk089BE7F0 *o) {
     u8 st = o->unk1D5;
 
     switch (st) {

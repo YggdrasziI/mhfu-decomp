@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 /* unit_09D26780: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26780_em75.
@@ -13,12 +14,12 @@ typedef float f32;
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
-extern void func_09D1C910_em75(Unk09AC46B0 *, s32, s32, f32);
-extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
-void func_09D26780_em75(Unk09AC46B0 *p);
+extern void func_09D1C910_em75(Unk089BB69C *, s32, s32, f32);
+extern void func_09D26158_em75(Unk089BB69C *, s16, s32);
+void func_09D26780_em75(Unk089BB69C *p);
 }
 
-void func_09D26780_em75(Unk09AC46B0 *p) {
+void func_09D26780_em75(Unk089BB69C *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1B240_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,19 +16,19 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC7378(UnkObj_A *, s32);
 extern void func_09AC73B0(UnkObj_A *, s32);
-extern void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
+extern void func_09D1A350_em01(Unk089BBE7C *, s16, s32);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09ACF510(UnkObj_A *, s32);
 extern void func_09ACF548(UnkObj_A *, s32);
 extern void func_09AD4F18(UnkObj_A *);
 extern void func_09AD8778(UnkObj_A *, s32);
-extern void func_09D2A658_em01(Unk09AC46B0 *, s32, s32);
-void func_09D1B240_em01(Unk09AC46B0 *p);
+extern void func_09D2A658_em01(Unk089BBE7C *, s32, s32);
+void func_09D1B240_em01(Unk089BBE7C *p);
 }
 
 #define KEY(k) func_08864348(&p->unk80, 0, k)
 
-void func_09D1B240_em01(Unk09AC46B0 *p) {
+void func_09D1B240_em01(Unk089BBE7C *p) {
     func_09AD8778(p, 3);
     switch (p->unk1D5) {
     case 0:

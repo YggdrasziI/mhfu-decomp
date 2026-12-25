@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D20FE8_em58 (em58.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -28,7 +29,7 @@ extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
 extern void func_08813024(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 
 extern Unk089CBBE4 *D_089CBBE4;
-void func_09D20FE8_em58(Unk09AC46B0 *p);
+void func_09D20FE8_em58(Unk089BEF04 *p);
 }
 
 static inline s32 func_test(u16 id) {
@@ -59,7 +60,7 @@ static inline u16 get_id(Unk09AC46B0 *p) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D20FE8_em58(Unk09AC46B0 *p) {
+void func_09D20FE8_em58(Unk089BEF04 *p) {
     Vec v;
 
     switch (get_id(p)) {

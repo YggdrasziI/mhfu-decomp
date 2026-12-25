@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1DE90_em17.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -41,7 +42,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09D1DE90_em17(Unk09AC46B0 *o, s32 id, u8 a2) {
+void func_09D1DE90_em17(Unk089BBB88 *o, s32 id, u8 a2) {
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 0:

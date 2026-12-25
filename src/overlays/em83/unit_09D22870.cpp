@@ -3,6 +3,7 @@
  * Close to func_09D1FA10_em21 (src/overlays/em21/unit_09D1FA10.c).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /*
  * func_09D22870_em83: sets the byte at +0x4C0 to 2, then runs a two-step state
@@ -16,12 +17,12 @@ typedef unsigned short u16;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
-extern void func_09D1E958_em83(Unk09AC46B0 *self, u8 mode, u8 flag);
-void func_09D22870_em83(Unk09AC46B0 *self);
+extern void func_09D1E8D0_em83(Unk089BB4A4 *, s32);
+extern void func_09D1E958_em83(Unk089BB4A4 *self, u8 mode, u8 flag);
+void func_09D22870_em83(Unk089BB4A4 *self);
 }
 
-void func_09D22870_em83(Unk09AC46B0 *self) {
+void func_09D22870_em83(Unk089BB4A4 *self) {
     self->unk4C0 = 2;
     switch (self->unk1D5) {
     case 0:

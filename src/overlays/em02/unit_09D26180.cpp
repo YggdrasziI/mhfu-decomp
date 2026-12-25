@@ -1,22 +1,23 @@
 /* func_09D26180_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-extern void func_09D24A60_em02(Unk09AC46B0 *p);
-extern void func_09D24C10_em02(Unk09AC46B0 *p);
-extern void func_09D251B8_em02(Unk09AC46B0 *p);
-extern void func_09D25338_em02(Unk09AC46B0 *p);
-extern void func_09D25850_em02(Unk09AC46B0 *p);
-extern void func_09D25DF0_em02(Unk09AC46B0 *p);
-extern void func_09D25FA0_em02(Unk09AC46B0 *p);
-extern void func_09D26120_em02(Unk09AC46B0 *p);
-void func_09D26180_em02(Unk09AC46B0 *p);
+extern void func_09D24A60_em02(Unk089BE6B0 *p);
+extern void func_09D24C10_em02(Unk089BE6B0 *p);
+extern void func_09D251B8_em02(Unk089BE6B0 *p);
+extern void func_09D25338_em02(Unk089BE6B0 *p);
+extern void func_09D25850_em02(Unk089BE6B0 *p);
+extern void func_09D25DF0_em02(Unk089BE6B0 *p);
+extern void func_09D25FA0_em02(Unk089BE6B0 *p);
+extern void func_09D26120_em02(Unk089BE6B0 *p);
+void func_09D26180_em02(Unk089BE6B0 *p);
 }
 
-void func_09D26180_em02(Unk09AC46B0 *p) {
+void func_09D26180_em02(Unk089BE6B0 *p) {
     p->unk4B0 = 1.0f;
     switch (p->unk299) {
     case 0:

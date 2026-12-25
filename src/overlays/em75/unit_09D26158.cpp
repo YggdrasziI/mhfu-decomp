@@ -3,6 +3,7 @@
  */
 /* C++ for the virtual call at vtable +0x88. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -13,7 +14,7 @@ typedef float f32;
 
 extern "C" {
 
-void func_09D26158_em75(Unk09AC46B0 *obj, s16 mode, s32) {
+void func_09D26158_em75(Unk089BB69C *obj, s16 mode, s32) {
     obj->unk4B5 = 1;
     if (obj->unk280 == 0) {
         switch (mode) {

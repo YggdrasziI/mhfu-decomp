@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D25028_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D25028_em15: steps the byte state at +0x1D5 (four states): state 0
  * caps the float at +0x244 at -50 and sets +0x250..+0x258, state 1 waits for
@@ -18,12 +19,12 @@ extern void func_09ABAEF0(UnkObj_A *o);
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC8DE0(UnkObj_A *o, s32 *q);
 extern void func_08865E40(UnkObj_A *o);
-extern void func_09D27C00_em15(Unk09AC46B0 *o);
-extern void func_09D1EBE8_em15(Unk09AC46B0 *o);
-void func_09D25028_em15(Unk09AC46B0 *o);
+extern void func_09D27C00_em15(Unk089BBC84 *o);
+extern void func_09D1EBE8_em15(Unk089BBC84 *o);
+void func_09D25028_em15(Unk089BBC84 *o);
 }
 
-void func_09D25028_em15(Unk09AC46B0 *o) {
+void func_09D25028_em15(Unk089BBC84 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

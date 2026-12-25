@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1ACD8_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -11,22 +12,22 @@ typedef unsigned short u16;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern void func_09D1A350_em01(Unk09AC46B0 *p, s16 a1, s32 a2);
-extern void func_09D1A4D0_em01(Unk09AC46B0 *p, s32 a1);
-extern void func_09D1A440_em01(Unk09AC46B0 *p, s32 a1);
-extern void func_09D2A788_em01(Unk09AC46B0 *p, s32 a1, s32 a2, s32 a3, u8 a4);
+extern void func_09D1A350_em01(Unk089BBE7C *p, s16 a1, s32 a2);
+extern void func_09D1A4D0_em01(Unk089BBE7C *p, s32 a1);
+extern void func_09D1A440_em01(Unk089BBE7C *p, s32 a1);
+extern void func_09D2A788_em01(Unk089BBE7C *p, s32 a1, s32 a2, s32 a3, u8 a4);
 extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern void func_09B62F08(Unk09C18FD0 *arg0, Unk09AC46B0 *ent, s32 arg2);
 
 extern Unk09C18FD0 *D_09C18FD0;
-void func_09D1ACD8_em01(Unk09AC46B0 *p);
+void func_09D1ACD8_em01(Unk089BBE7C *p);
 }
 
 static inline s32 is_set(Unk09AC46B0 *p, s32 i) {
     return (p->unk80.unk10[i].unk2C & 1) ? 1 : 0;
 }
 
-void func_09D1ACD8_em01(Unk09AC46B0 *p) {
+void func_09D1ACD8_em01(Unk089BBE7C *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;

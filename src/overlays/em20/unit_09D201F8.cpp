@@ -25,7 +25,7 @@ extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09D22238_em20(Unk089BBA8C *, s32);
 extern void func_08865E40(UnkObj_A *);
-extern void func_09D1C5D8_em20(Unk09AC46B0 *, u8);
+extern void func_09D1C5D8_em20(Unk089BBA8C *, u8);
 void func_09D201F8_em20(Unk089BBA8C *o);
 }
 

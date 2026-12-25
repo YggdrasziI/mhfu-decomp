@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1DFE8_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1DFE8_em59: same reset as func_09D1DFA8_em59 with state 2, then the
  * virtual method at vtable +0x88 with (2, 2 / 15 / 3, 0) for kind 0 / 1 / 2.
@@ -27,7 +28,7 @@ struct Obj {
 };
 
 extern "C" {
-void func_09D1DFE8_em59(Unk09AC46B0 *p, u8 kind) {
+void func_09D1DFE8_em59(Unk089BF0D8 *p, u8 kind) {
     p->unk410 &= ~2;
     p->unk4B5 = 1;
     p->unk4B0 = 1.0f;

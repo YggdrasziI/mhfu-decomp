@@ -1,5 +1,6 @@
 /* func_09D25338_em02: state machine on the byte at +0x1D5 (cases 0-13, jump table), then a func_09AD7EA8 check that resets the position and calls the virtual method at vtable +0x88. C++ for the virtual call. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
@@ -20,9 +21,9 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern u16 func_09AC8AF0(Unk09AC46B0 *, Vec *, Vec *);
-extern s32 func_09D1F3D0_em02(Unk09AC46B0 *);
-extern void func_09D1F108_em02(Unk09AC46B0 *, s32);
-extern void func_09D1FA78_em02(Unk09AC46B0 *);
+extern s32 func_09D1F3D0_em02(Unk089BE6B0 *);
+extern void func_09D1F108_em02(Unk089BE6B0 *, s32);
+extern void func_09D1FA78_em02(Unk089BE6B0 *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 
 extern u8 func_09AD7EA8(Unk09AC46B0 *);
@@ -62,7 +63,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09D25338_em02(Unk09AC46B0 *p) {
+extern "C" void func_09D25338_em02(Unk089BE6B0 *p) {
     u8 st;
 
     p->unk4B4 = 5;

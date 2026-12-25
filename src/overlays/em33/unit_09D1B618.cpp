@@ -3,6 +3,7 @@
  * halfword at +0xBC between steps, then calls func_09D1E330_em33. */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -12,11 +13,11 @@ extern "C" {
 extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern s32 func_09B63140(Unk09C18FD0 *, UnkObj_A *, s32);
-extern void func_09D1E330_em33(Unk09AC46B0 *);
-void func_09D1B618_em33(Unk09AC46B0 *p);
+extern void func_09D1E330_em33(Unk089BB894 *);
+void func_09D1B618_em33(Unk089BB894 *p);
 }
 
-void func_09D1B618_em33(Unk09AC46B0 *p) {
+void func_09D1B618_em33(Unk089BB894 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

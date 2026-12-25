@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -18,8 +19,8 @@ extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern void func_09C58D68(UnkObj_A *, s32, s32, s32, Vec *, f32);
-extern void func_09D27448_em20(Unk09AC46B0 *);
-void func_09D26BA8_em20(Unk09AC46B0 *p);
+extern void func_09D27448_em20(Unk089BBA8C *);
+void func_09D26BA8_em20(Unk089BBA8C *p);
 }
 
 static inline void mtx_copy(Mtx *dst, char *src) {
@@ -47,7 +48,7 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09D26BA8_em20(Unk09AC46B0 *p) {
+void func_09D26BA8_em20(Unk089BBA8C *p) {
     Mtx m;
     Vec off;
     Vec pos;

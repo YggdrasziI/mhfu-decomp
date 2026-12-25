@@ -3,6 +3,7 @@
  * Same code as func_09D22150_em59 (src/overlays/em59/unit_09D22150.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -10,11 +11,11 @@ typedef unsigned short u16;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1DFA8_em59(Unk09AC46B0 *);
-void func_09D221C8_em59(Unk09AC46B0 *p);
+extern void func_09D1DFA8_em59(Unk089BF0D8 *);
+void func_09D221C8_em59(Unk089BF0D8 *p);
 }
 
-void func_09D221C8_em59(Unk09AC46B0 *p) {
+void func_09D221C8_em59(Unk089BF0D8 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

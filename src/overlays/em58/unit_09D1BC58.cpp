@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1BC58_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1BC58_em58: state machine on the byte at +0x1D5. State 0 starts the
  * motion 0x16. State 1 turns the angle at +0x1F4 by at most 0x40 per call
@@ -18,11 +19,11 @@ extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09ACD460(UnkObj_A *arg0, void *arg1);
-extern void func_09D1B748_em58(Unk09AC46B0 *);
-void func_09D1BC58_em58(Unk09AC46B0 *p);
+extern void func_09D1B748_em58(Unk089BEF04 *);
+void func_09D1BC58_em58(Unk089BEF04 *p);
 }
 
-void func_09D1BC58_em58(Unk09AC46B0 *p) {
+void func_09D1BC58_em58(Unk089BEF04 *p) {
     f32 v[4];
     u8 s = p->unk1D5;
     s32 d;

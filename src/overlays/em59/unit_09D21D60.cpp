@@ -34,7 +34,7 @@ void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
 u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
 void func_09AC8CF8(UnkObj_A *p, char *q);
-void func_09D1DFE8_em59(Unk09AC46B0 *p, u8 a);
+void func_09D1DFE8_em59(Unk089BF0D8 *p, u8 a);
 
 void func_09D21D60_em59(Unk089BF0D8 *p) {
     Unk089BF0D8_790 *q = &p->unk790;

@@ -6,6 +6,7 @@
  * the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -16,7 +17,7 @@ typedef float f32;
 
 extern "C" {
 
-void func_09D1A3D0_em01(Unk09AC46B0 *obj, u8 mode) {
+void func_09D1A3D0_em01(Unk089BBE7C *obj, u8 mode) {
     obj->unk4B5 = 1;
     obj->unk4B0 = 1.0f;
     switch (mode) {

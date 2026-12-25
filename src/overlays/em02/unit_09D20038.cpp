@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20038_em02.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D20038_em02 (em02.ovl, ULES01213) */
 typedef int s32;
@@ -14,11 +15,11 @@ extern char D_09D29FA0_em02[];
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09AD9DD0(UnkObj_A *, char *);
 extern u8 func_09AD9DE0(UnkObj_A *, char *);
-extern void func_09D1FA78_em02(Unk09AC46B0 *);
-void func_09D20038_em02(Unk09AC46B0 *p);
+extern void func_09D1FA78_em02(Unk089BE6B0 *);
+void func_09D20038_em02(Unk089BE6B0 *p);
 }
 
-void func_09D20038_em02(Unk09AC46B0 *p) {
+void func_09D20038_em02(Unk089BE6B0 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {

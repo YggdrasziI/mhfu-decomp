@@ -2,6 +2,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
@@ -20,8 +21,8 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, u16, s32);
-extern void func_09D1CDC8_em40(Unk09AC46B0 *);
-void func_09D23650_em40(Unk09AC46B0 *self);
+extern void func_09D1CDC8_em40(Unk089BB798 *);
+void func_09D23650_em40(Unk089BB798 *self);
 }
 
 static inline s32 is_state_28(Unk09AC46B0 *p) {
@@ -32,7 +33,7 @@ static inline u16 deg_to_angle(f32 deg) {
     return (s32)(0.5f + 65536.0f * deg / 360.0f);
 }
 
-void func_09D23650_em40(Unk09AC46B0 *self) {
+void func_09D23650_em40(Unk089BB798 *self) {
     u8 s;
 
     s = self->unk1D5;

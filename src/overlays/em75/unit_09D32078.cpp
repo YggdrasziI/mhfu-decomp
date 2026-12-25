@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D32078_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 /* State machine on the byte at +0x1D5 (cases 0-6, jump table), skipped when
@@ -21,11 +22,11 @@ extern u8 func_09AD7EA8(Unk09AC46B0 *);
 extern void func_09AC8EE0(Unk09AC46B0 *, s32, s32, s32);
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D23210_em75(Unk09AC46B0 *);
-extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
+extern void func_09D23210_em75(Unk089BB69C *);
+extern void func_09D26158_em75(Unk089BB69C *, s16, s32);
 }
 
-extern "C" void func_09D32078_em75(Unk09AC46B0 *p) {
+extern "C" void func_09D32078_em75(Unk089BB69C *p) {
     u8 st;
 
     p->unk4B4 = 5;

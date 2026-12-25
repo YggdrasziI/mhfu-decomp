@@ -3,6 +3,7 @@
  * Same code as func_09D2A658_em01 (src/overlays/em01/unit_09D2A658.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -18,10 +19,10 @@ extern s8 D_089AA1C8[];
 UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 s32 func_08866284(UnkObj_A *);
 void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-void func_09D36B58_em75(Unk09AC46B0 *arg0, s32 arg1, s32 arg2);
+void func_09D36B58_em75(Unk089BB69C *arg0, s32 arg1, s32 arg2);
 }
 
-void func_09D36B58_em75(Unk09AC46B0 *arg0, s32 arg1, s32 arg2) {
+void func_09D36B58_em75(Unk089BB69C *arg0, s32 arg1, s32 arg2) {
     Vec v;
     UnkObj_A_80_110 *m;
 

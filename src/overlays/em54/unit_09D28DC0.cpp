@@ -3,6 +3,7 @@
  */
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,8 +22,8 @@ extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AD8638(UnkObj_A *);
-extern void func_09D211F8_em54(Unk09AC46B0 *, s32, s32);
-void func_09D28DC0_em54(Unk09AC46B0 *p);
+extern void func_09D211F8_em54(Unk089BECA0 *, s32, s32);
+void func_09D28DC0_em54(Unk089BECA0 *p);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -58,7 +59,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D28DC0_em54(Unk09AC46B0 *p) {
+void func_09D28DC0_em54(Unk089BECA0 *p) {
     f32 d;
 
     p->unk4B4 = 5;

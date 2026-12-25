@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -16,11 +17,11 @@ extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B66058(Unk09C18FD0 *, Unk09AC46B0 *, s32);
-extern void func_09D1DFA8_em59(Unk09AC46B0 *p);
-void func_09D1F410_em59(Unk09AC46B0 *p, s32 arg1);
+extern void func_09D1DFA8_em59(Unk089BF0D8 *p);
+void func_09D1F410_em59(Unk089BF0D8 *p, s32 arg1);
 }
 
-void func_09D1F410_em59(Unk09AC46B0 *p, s32 arg1) {
+void func_09D1F410_em59(Unk089BF0D8 *p, s32 arg1) {
     u8 st = p->unk1D5;
 
     switch (st) {

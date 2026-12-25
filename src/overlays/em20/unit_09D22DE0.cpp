@@ -2,6 +2,7 @@
  * C++ for the virtual call (vtable +0x88).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -13,10 +14,10 @@ typedef short s16;
 extern "C" {
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern u8 func_08864348(float, UnkObj_A_80 *, s32);
-void func_09D22DE0_em20(Unk09AC46B0 *o);
+void func_09D22DE0_em20(Unk089BBA8C *o);
 }
 
-void func_09D22DE0_em20(Unk09AC46B0 *o)
+void func_09D22DE0_em20(Unk089BBA8C *o)
 {
     switch (o->unk1D5) {
     case 0:

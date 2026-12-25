@@ -3,6 +3,7 @@
  * Close to func_09D20568_em07 (src/overlays/em07/unit_09D20568.c).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D20600_em07: three-state step on the byte at +0x1D5. */
 
@@ -13,11 +14,11 @@ typedef unsigned short u16;
 extern "C" {
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0(UnkObj_A *o);
-void func_09D1EC00_em07(Unk09AC46B0 *o);
-void func_09D20600_em07(Unk09AC46B0 *o);
+void func_09D1EC00_em07(Unk089BE7F0 *o);
+void func_09D20600_em07(Unk089BE7F0 *o);
 }
 
-void func_09D20600_em07(Unk09AC46B0 *o) {
+void func_09D20600_em07(Unk089BE7F0 *o) {
     u8 st = o->unk1D5;
 
     switch (st) {

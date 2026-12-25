@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2F848_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma optimize_for_size off
 
@@ -20,7 +21,7 @@ void func_09ABAEF0(Unk09AC46B0 *o);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_08864408(f32, UnkObj_A_80 *, s32);
 
-void func_09D2F848_em75(Unk09AC46B0 *o) {
+void func_09D2F848_em75(Unk089BB69C *o) {
     u8 st;
 
     o->unk35E = 5;

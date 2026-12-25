@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20590_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D20590_em83: sets the byte at +0x4C0 to 2 when a1 is 1, then runs
  * the byte state at +0x1D5. State 0 advances, clears bit 1 of the word at
@@ -17,12 +18,12 @@ extern char D_09D2EA74_em83[];
 
 extern void func_09AD9DD0(UnkObj_A *, char *);
 extern u8 func_09AD9DE0(UnkObj_A *, char *);
-extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
-extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
-void func_09D20590_em83(Unk09AC46B0 *p, s32 a1);
+extern void func_09D1E958_em83(Unk089BB4A4 *, u8, u8);
+extern void func_09D1E8D0_em83(Unk089BB4A4 *, s32);
+void func_09D20590_em83(Unk089BB4A4 *p, s32 a1);
 }
 
-void func_09D20590_em83(Unk09AC46B0 *p, s32 a1) {
+void func_09D20590_em83(Unk089BB4A4 *p, s32 a1) {
     u8 s;
 
     if (a1 == 1) {

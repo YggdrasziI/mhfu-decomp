@@ -13,7 +13,7 @@ extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09D1F000_em02(Unk089BE6B0 *p, s32 idx);
-extern void func_09D1FAA0_em02(Unk09AC46B0 *p, s32 a1);
+extern void func_09D1FAA0_em02(Unk089BE6B0 *p, s32 a1);
 void func_09D20838_em02(Unk089BE6B0 *p, s32 arg1);
 }
 

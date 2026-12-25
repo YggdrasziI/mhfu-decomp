@@ -3,6 +3,7 @@
  * (src/overlays/em14/unit_09D256C0.cpp) with other calls and constants. */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -19,14 +20,14 @@ extern Unk089CC438 *D_089CC438;
 void func_09AC92B0(Unk09AC46B0 *o, s32 a, s32 b);
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 void func_0886AB7C(Unk08A62C7C *, UnkObj_A *o);
-void func_09D1F578_em02(Unk09AC46B0 *o);
-void func_09D1F7E0_em02(Unk09AC46B0 *o);
-void func_09D1F8B8_em02(Unk09AC46B0 *o);
-void func_09D1FA78_em02(Unk09AC46B0 *o);
-void func_09D24028_em02(Unk09AC46B0 *o);
+void func_09D1F578_em02(Unk089BE6B0 *o);
+void func_09D1F7E0_em02(Unk089BE6B0 *o);
+void func_09D1F8B8_em02(Unk089BE6B0 *o);
+void func_09D1FA78_em02(Unk089BE6B0 *o);
+void func_09D24028_em02(Unk089BE6B0 *o);
 }
 
-void func_09D24028_em02(Unk09AC46B0 *o) {
+void func_09D24028_em02(Unk089BE6B0 *o) {
     u8 st;
 
     o->unk2BA = 5;

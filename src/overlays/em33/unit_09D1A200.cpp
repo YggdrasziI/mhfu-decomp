@@ -4,6 +4,7 @@
  * +0x88 (0, 1, 0). C++ for the virtual calls. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -17,7 +18,7 @@ extern "C" {
 s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 void func_09AC8EE0(Unk09AC46B0 *o, s32 a1, s32 a2, s32 a3);
 
-void func_09D1A200_em33(Unk09AC46B0 *obj) {
+void func_09D1A200_em33(Unk089BB894 *obj) {
     s16 v;
     obj->unk4B6 = 0;
     obj->unk280 = 0;

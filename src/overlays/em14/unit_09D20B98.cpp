@@ -13,6 +13,7 @@
  * byte at +0x6DB is set. C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -29,7 +30,7 @@ void func_09AC73B0(Unk09AC46B0 *o, s32 i);
 void func_09ACF510(Unk09AC46B0 *o, s32 a);
 void func_09AD4E58(Unk09AC46B0 *o);
 
-void func_09D20B98_em14(Unk09AC46B0 *obj) {
+void func_09D20B98_em14(Unk089BBD80 *obj) {
     func_09AD8778(obj, 2);
     obj->unk4B6 = 2;
     switch (obj->unk1D5) {

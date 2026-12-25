@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1E7B8_em17.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -10,7 +11,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-void func_09D1E7B8_em17(Unk09AC46B0 *obj)
+void func_09D1E7B8_em17(Unk089BBB88 *obj)
 {
     obj->unk4B5 = 1;
     obj->unk4B0 = 1.0f;

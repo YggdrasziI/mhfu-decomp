@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D27968_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* em83 0x09D27968: runs the handler of the current action (byte +0x299). */
 
@@ -9,27 +10,27 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern "C" {
-extern void func_09D1E9C0_em83(Unk09AC46B0 *self);
-extern void func_09D1EAA0_em83(Unk09AC46B0 *self);
-extern void func_09D1EBA0_em83(Unk09AC46B0 *self);
-extern void func_09D1EC78_em83(Unk09AC46B0 *self);
-extern void func_09D1ED18_em83(Unk09AC46B0 *self, s32 alt);
-extern void func_09D1EEA8_em83(Unk09AC46B0 *self);
-extern void func_09D1EF88_em83(Unk09AC46B0 *self);
-extern void func_09D1F018_em83(Unk09AC46B0 *self);
-extern void func_09D1F170_em83(Unk09AC46B0 *self);
-extern void func_09D1F2C8_em83(Unk09AC46B0 *self);
-extern void func_09D1F400_em83(Unk09AC46B0 *self);
-extern void func_09D1F570_em83(Unk09AC46B0 *self);
-extern void func_09D1F650_em83(Unk09AC46B0 *self);
-extern void func_09D1F7C0_em83(Unk09AC46B0 *self);
-extern void func_09D1F920_em83(Unk09AC46B0 *self);
-extern void func_09D1FA00_em83(Unk09AC46B0 *self);
-extern void func_09D1FAA0_em83(Unk09AC46B0 *self);
-void func_09D27968_em83(Unk09AC46B0 *self);
+extern void func_09D1E9C0_em83(Unk089BB4A4 *self);
+extern void func_09D1EAA0_em83(Unk089BB4A4 *self);
+extern void func_09D1EBA0_em83(Unk089BB4A4 *self);
+extern void func_09D1EC78_em83(Unk089BB4A4 *self);
+extern void func_09D1ED18_em83(Unk089BB4A4 *self, s32 alt);
+extern void func_09D1EEA8_em83(Unk089BB4A4 *self);
+extern void func_09D1EF88_em83(Unk089BB4A4 *self);
+extern void func_09D1F018_em83(Unk089BB4A4 *self);
+extern void func_09D1F170_em83(Unk089BB4A4 *self);
+extern void func_09D1F2C8_em83(Unk089BB4A4 *self);
+extern void func_09D1F400_em83(Unk089BB4A4 *self);
+extern void func_09D1F570_em83(Unk089BB4A4 *self);
+extern void func_09D1F650_em83(Unk089BB4A4 *self);
+extern void func_09D1F7C0_em83(Unk089BB4A4 *self);
+extern void func_09D1F920_em83(Unk089BB4A4 *self);
+extern void func_09D1FA00_em83(Unk089BB4A4 *self);
+extern void func_09D1FAA0_em83(Unk089BB4A4 *self);
+void func_09D27968_em83(Unk089BB4A4 *self);
 }
 
-void func_09D27968_em83(Unk09AC46B0 *self) {
+void func_09D27968_em83(Unk089BB4A4 *self) {
     switch (self->unk299) {
     case 0:
         func_09D1E9C0_em83(self);

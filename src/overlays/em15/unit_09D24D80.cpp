@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D24D80_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -14,9 +15,9 @@ extern "C" {
 void func_09ABAEF0(Unk09AC46B0 *o);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
-void func_09D1EBE8_em15(Unk09AC46B0 *o);
+void func_09D1EBE8_em15(Unk089BBC84 *o);
 
-void func_09D24D80_em15(Unk09AC46B0 *o, u8 kind) {
+void func_09D24D80_em15(Unk089BBC84 *o, u8 kind) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

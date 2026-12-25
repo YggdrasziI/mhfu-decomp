@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1DB60_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1DB60_em83 (em83.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -16,10 +17,10 @@ extern "C" {
 extern f32 func_09AD84C0(UnkObj_A *self);
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09D1DB60_em83(Unk09AC46B0 *p, s32 a1, u8 a2);
+void func_09D1DB60_em83(Unk089BB4A4 *p, s32 a1, u8 a2);
 }
 
-void func_09D1DB60_em83(Unk09AC46B0 *p, s32 a1, u8 a2) {
+void func_09D1DB60_em83(Unk089BB4A4 *p, s32 a1, u8 a2) {
     s16 cur;
 
     p->unk280 = 0;

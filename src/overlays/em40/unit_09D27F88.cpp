@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma opt_rebuildconditionals off
 
 typedef int s32;
@@ -19,7 +20,7 @@ extern f32 D_09BCC5A8[];
 
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 
-void func_09D27F88_em40(Unk09AC46B0 *p) {
+void func_09D27F88_em40(Unk089BB798 *p) {
     switch (p->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, p) != 0) {

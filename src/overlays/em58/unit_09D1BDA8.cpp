@@ -18,8 +18,8 @@ typedef int s32;
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
-extern void func_09D1B748_em58(Unk09AC46B0 *);
-extern void func_09D1B788_em58(Unk09AC46B0 *);
+extern void func_09D1B748_em58(Unk089BEF04 *);
+extern void func_09D1B788_em58(Unk089BEF04 *);
 void func_09D1BDA8_em58(Unk089BEF04 *o, s32 mode);
 }
 

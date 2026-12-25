@@ -4,6 +4,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D2C118_em40 (em40.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -16,10 +17,10 @@ extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
-void func_09D2C118_em40(Unk09AC46B0 *p, s32 frame, s32 id);
+void func_09D2C118_em40(Unk089BB798 *p, s32 frame, s32 id);
 }
 
-void func_09D2C118_em40(Unk09AC46B0 *p, s32 frame, s32 id) {
+void func_09D2C118_em40(Unk089BB798 *p, s32 frame, s32 id) {
     f32 t = (f32)frame;
 
     if (p->unk4B0 != 1.0f && t == 2.0f) {

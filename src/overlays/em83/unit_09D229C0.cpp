@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /*
  * func_09D229C0_em83: two-step state at +0x1D5. Step 0 clears bit 1 of +0x410
@@ -23,13 +24,13 @@ extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09B63E40(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32, s32);
-extern void func_09D1E850_em83(Unk09AC46B0 *, s32);
-extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
-extern void func_09D2C540_em83(Unk09AC46B0 *);
-void func_09D229C0_em83(Unk09AC46B0 *p, s32 a1, s32 a2);
+extern void func_09D1E850_em83(Unk089BB4A4 *, s32);
+extern void func_09D1E958_em83(Unk089BB4A4 *, u8, u8);
+extern void func_09D2C540_em83(Unk089BB4A4 *);
+void func_09D229C0_em83(Unk089BB4A4 *p, s32 a1, s32 a2);
 }
 
-void func_09D229C0_em83(Unk09AC46B0 *p, s32 a1, s32 a2) {
+void func_09D229C0_em83(Unk089BB4A4 *p, s32 a1, s32 a2) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

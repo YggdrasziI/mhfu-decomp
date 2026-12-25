@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1E998_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* em58 overlay, 0x09D1E998: monster state machine on the byte at 0x1D5
  * (descent until a timer or a height limit, then landing), with a clamp of
@@ -55,10 +56,10 @@ void func_08865E40(UnkObj_A *);
 void func_08865E94(UnkObj_A *);
 void func_09ABAEF0(UnkObj_A *);
 void func_09AC5228(UnkObj_A *, s32, s32, s32);
-void func_09D1A200_em58(Unk09AC46B0 *p, s32 a1);
-u8 func_09D1A530_em58(Unk09AC46B0 *p);
+void func_09D1A200_em58(Unk089BEF04 *p, s32 a1);
+u8 func_09D1A530_em58(Unk089BEF04 *p);
 
-void func_09D1E998_em58(Unk09AC46B0 *self) {
+void func_09D1E998_em58(Unk089BEF04 *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5++;

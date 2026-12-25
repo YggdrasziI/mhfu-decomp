@@ -5,6 +5,7 @@
 #include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
 
@@ -51,7 +52,7 @@ static inline u16 base_id(Unk09A4F060 *g) {
     return map_id();
 }
 
-void func_09D27E08_em82(Unk09AC46B0 *p) {
+void func_09D27E08_em82(Unk089BB5A0 *p) {
     s32 idx;
     u16 k;
 

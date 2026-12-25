@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D22B08_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 typedef unsigned char u8;
@@ -20,14 +21,14 @@ extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09B63E40(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32, s32);
-extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
-extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
+extern void func_09D1E8D0_em83(Unk089BB4A4 *, s32);
+extern void func_09D1E958_em83(Unk089BB4A4 *, u8, u8);
 extern void func_09D28A78_em83(Unk09AC46B0 *, s32);
-extern void func_09D2C540_em83(Unk09AC46B0 *);
-void func_09D22B08_em83(Unk09AC46B0 *p, s32 a1);
+extern void func_09D2C540_em83(Unk089BB4A4 *);
+void func_09D22B08_em83(Unk089BB4A4 *p, s32 a1);
 }
 
-void func_09D22B08_em83(Unk09AC46B0 *p, s32 a1) {
+void func_09D22B08_em83(Unk089BB4A4 *p, s32 a1) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;

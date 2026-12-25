@@ -6,6 +6,7 @@
  * method at vtable +0x88 with (0, 7, 4). C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -15,7 +16,7 @@ typedef unsigned char u8;
 
 extern "C" {
 
-void func_09D28E68_em83(Unk09AC46B0 *obj) {
+void func_09D28E68_em83(Unk089BB4A4 *obj) {
     if (obj->unk280 == 0) {
         obj->vfunc_88(0, 7, 4);
     }

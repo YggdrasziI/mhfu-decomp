@@ -3,15 +3,16 @@
  * Same code as func_09ADB978_game_task (src/overlays/game_task/unit_09ADB978.cpp) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
-extern "C" void func_09D1E330_em33(Unk09AC46B0 *p);
+extern "C" void func_09D1E330_em33(Unk089BB894 *p);
 
-extern "C" void func_09D1A870_em33(Unk09AC46B0 *p) {
+extern "C" void func_09D1A870_em33(Unk089BB894 *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;

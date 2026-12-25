@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -13,10 +14,10 @@ extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk09D19760_19030_0 *func_09C32728(Unk09D19760 *, u8);
 extern void func_09C56ED8(Unk09D19760_19030_0 *);
-void func_09D2F630_em40(Unk09AC46B0 *ent);
+void func_09D2F630_em40(Unk089BB798 *ent);
 }
 
-void func_09D2F630_em40(Unk09AC46B0 *ent) {
+void func_09D2F630_em40(Unk089BB798 *ent) {
     Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 

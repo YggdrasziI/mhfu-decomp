@@ -18,7 +18,7 @@ extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09B66378(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, f32, f32, u16, s32);
-extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
+extern void func_09D26158_em75(Unk089BB69C *, s16, s32);
 void func_09D2E228_em75(Unk089BB69C *p, s32 kind, s32 wide, s32 a3);
 }
 

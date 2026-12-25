@@ -11,6 +11,7 @@
  * call while the byte at +0x6DB is set. C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -22,9 +23,9 @@ typedef unsigned char u8;
 extern "C" {
 void func_09AD8778(Unk09AC46B0 *o, s32 a);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-void func_09D1E460_em21(Unk09AC46B0 *o, u8 a, u8 b);
+void func_09D1E460_em21(Unk089BB990 *o, u8 a, u8 b);
 
-void func_09D1F090_em21(Unk09AC46B0 *obj) {
+void func_09D1F090_em21(Unk089BB990 *obj) {
     func_09AD8778(obj, 2);
     obj->unk4B6 = 2;
     switch (obj->unk1D5) {

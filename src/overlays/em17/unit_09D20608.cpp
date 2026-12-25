@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20608_em17.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -13,7 +14,7 @@ typedef unsigned short u16;
 extern "C" {
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
-void func_09D20608_em17(Unk09AC46B0 *obj) {
+void func_09D20608_em17(Unk089BBB88 *obj) {
     obj->unk575 = 2;
     obj->unk276 = 2;
     obj->unk4B6 = 2;

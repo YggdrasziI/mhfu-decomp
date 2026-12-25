@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1E738_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1E738_em15: looks for the nearest of four points (from
  * func_09AD1D08) to the position at +0x200, writes the point of index + 1
@@ -29,7 +30,7 @@ extern "C" {
 extern UnkRec1D0_A D_09BB89B0[];
 
 Vec3 *func_09AD1D08(UnkObj_A *p, s32 id);
-s32 func_09D1E738_em15(Unk09AC46B0 *p, Vec3 *out);
+s32 func_09D1E738_em15(Unk089BBC84 *p, Vec3 *out);
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -79,7 +80,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-s32 func_09D1E738_em15(Unk09AC46B0 *p, Vec3 *out) {
+s32 func_09D1E738_em15(Unk089BBC84 *p, Vec3 *out) {
     Vec3 *v;
     Vec pt;
     f32 d[4];

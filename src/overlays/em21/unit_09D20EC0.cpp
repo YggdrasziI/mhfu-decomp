@@ -14,14 +14,14 @@ typedef struct Vec {
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
 
 extern "C" {
-extern void func_09D1E460_em21(Unk09AC46B0 *, u8, u8);
+extern void func_09D1E460_em21(Unk089BB990 *, u8, u8);
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern void func_08865E40(Unk09AC46B0 *);
 extern u16 func_09AC8AF0(Unk09AC46B0 *, Vec *, Vec *);
 extern void func_09AC8DE0(Unk09AC46B0 *, s32 *);
-extern u8 func_09D288F0_em21(Unk09AC46B0 *, u8);
-extern void func_09D28560_em21(Unk09AC46B0 *, f32);
-extern void func_09D1E418_em21(Unk09AC46B0 *);
+extern u8 func_09D288F0_em21(Unk089BB990 *, u8);
+extern void func_09D28560_em21(Unk089BB990 *, f32);
+extern void func_09D1E418_em21(Unk089BB990 *);
 void func_09D20EC0_em21(Unk089BB990 *o, u8 a1);
 }
 

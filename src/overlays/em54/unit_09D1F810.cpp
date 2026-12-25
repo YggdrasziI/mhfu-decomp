@@ -642,7 +642,7 @@ extern void func_09AD0FA8(UnkObj_A *p);
 extern void func_09AC73B0(UnkObj_A *, s32);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
-extern void func_09D1F568_em54(Unk09AC46B0 *p, u16 a1, u8 a2);
+extern void func_09D1F568_em54(Unk089BECA0 *p, u16 a1, u8 a2);
 void func_09D20478_em54(Unk089BECA0 *p, u16 a1, u16 a2, u8 a3) {
     Unk089BECA0_790 *q = &((Unk089BECA0 *)p)->unk790;
     s32 flag = 0;

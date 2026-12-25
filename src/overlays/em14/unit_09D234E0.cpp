@@ -13,6 +13,7 @@
  * the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -24,10 +25,10 @@ typedef unsigned char u8;
 extern "C" {
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_09AD9A10(Unk09AC46B0 *o, s32 arg1, u8 flags);
-s32 func_09D1F928_em14(Unk09AC46B0 *o);
-void func_09D1FAB0_em14(Unk09AC46B0 *o);
+s32 func_09D1F928_em14(Unk089BBD80 *o);
+void func_09D1FAB0_em14(Unk089BBD80 *o);
 
-void func_09D234E0_em14(Unk09AC46B0 *obj) {
+void func_09D234E0_em14(Unk089BBD80 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;

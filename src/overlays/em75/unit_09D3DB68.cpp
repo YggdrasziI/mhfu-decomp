@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D3DB68_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -19,10 +20,10 @@ typedef struct Vec {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
-void func_09D3DB68_em75(Unk09AC46B0 *p);
+void func_09D3DB68_em75(Unk089BB69C *p);
 }
 
-void func_09D3DB68_em75(Unk09AC46B0 *p) {
+void func_09D3DB68_em75(Unk089BB69C *p) {
     Vec v;
     s32 kind;
 

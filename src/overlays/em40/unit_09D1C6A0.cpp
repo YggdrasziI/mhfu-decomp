@@ -1,5 +1,6 @@
 /* func_09D1C6A0_em40 (em40.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -18,10 +19,10 @@ extern void func_09ACC930(Unk09AC46B0 *p);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AD3C70(UnkObj_A *p);
 extern void func_09AD7F48(UnkObj_A *p, s32 a);
-void func_09D1C6A0_em40(Unk09AC46B0 *p, s32 a1, u8 a2);
+void func_09D1C6A0_em40(Unk089BB798 *p, s32 a1, u8 a2);
 }
 
-void func_09D1C6A0_em40(Unk09AC46B0 *p, s32 a1, u8 a2) {
+void func_09D1C6A0_em40(Unk089BB798 *p, s32 a1, u8 a2) {
     p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 4:

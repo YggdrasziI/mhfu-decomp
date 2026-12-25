@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* Four-step sequence on p[0x1D5] with a countdown at +0x414, the last step
  * fading the byte at +0x230; below step 3, an effect call each frame and a
@@ -63,9 +64,9 @@ extern "C" void func_09AD86F8(UnkObj_A *p);
 extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 extern "C" void func_09AC73B0(UnkObj_A *p, s32 a1);
 extern "C" void func_09ACD390(UnkObj_A *p, s32 a1, Vec *v, f32 f);
-extern "C" void func_09D36B58_em75(Unk09AC46B0 *p, s32 a1, s32 a2);
+extern "C" void func_09D36B58_em75(Unk089BB69C *p, s32 a1, s32 a2);
 
-extern "C" void func_09D31B88_em75(Unk09AC46B0 *p) {
+extern "C" void func_09D31B88_em75(Unk089BB69C *p) {
     u8 st;
 
     func_09AD8708(p, 0);

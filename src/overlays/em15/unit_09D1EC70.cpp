@@ -4,6 +4,7 @@
 /* func_09D1EC70_em15: stores the common fields, then tail-calls the method at
  * vtable +0x88 with (2, 0xE, 0). */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -11,7 +12,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
-extern "C" void func_09D1EC70_em15(Unk09AC46B0 *o)
+extern "C" void func_09D1EC70_em15(Unk089BBC84 *o)
 {
     o->unk4B5 = 1;
     o->unk4B0 = 1.0f;

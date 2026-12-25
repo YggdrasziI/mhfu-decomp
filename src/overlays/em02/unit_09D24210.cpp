@@ -22,7 +22,7 @@ void func_08865E40(UnkObj_A *o);
 void func_09D1F578_em02(Unk089BE6B0 *o);
 void func_09D1F7E0_em02(Unk089BE6B0 *o);
 void func_09D1F8B8_em02(Unk089BE6B0 *o);
-void func_09D1FA78_em02(Unk09AC46B0 *o);
+void func_09D1FA78_em02(Unk089BE6B0 *o);
 void func_09D24210_em02(Unk089BE6B0 *o);
 }
 

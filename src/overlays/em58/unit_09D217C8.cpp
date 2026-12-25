@@ -15,10 +15,10 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-void func_09D217C8_em58(UnkObj_A *self);
+void func_09D217C8_em58(Unk089BEF04 *self);
 }
 
-void func_09D217C8_em58(UnkObj_A *self) {
+void func_09D217C8_em58(Unk089BEF04 *self) {
     Unk089BEF04_790 *work = &((Unk089BEF04 *)self)->unk790;
 
     if (work->unk58 > 0) {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D23898_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -10,16 +11,16 @@ typedef float f32;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1EBE8_em15(Unk09AC46B0 *);
+extern void func_09D1EBE8_em15(Unk089BBC84 *);
 extern void func_08865E40(UnkObj_A *);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
-extern void func_09D1E608_em15(Unk09AC46B0 *, u8);
-extern u8 func_09D1EB18_em15(Unk09AC46B0 *);
-void func_09D23898_em15(Unk09AC46B0 *p, s32 mode);
+extern void func_09D1E608_em15(Unk089BBC84 *, u8);
+extern u8 func_09D1EB18_em15(Unk089BBC84 *);
+void func_09D23898_em15(Unk089BBC84 *p, s32 mode);
 }
 
-void func_09D23898_em15(Unk09AC46B0 *p, s32 mode) {
+void func_09D23898_em15(Unk089BBC84 *p, s32 mode) {
     s32 done = 0;
     f32 floor;
 

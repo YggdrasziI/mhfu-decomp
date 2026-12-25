@@ -3,6 +3,7 @@
  * Same code as func_09ADD620_game_task (src/overlays/game_task/unit_09ADD620.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1D1F8_em33 (em33.ovl, ULES01213): steps the byte state
  * at +0x1D5: state 0 advances, calls func_09AC5228(p, 0x41, 0, 0)
@@ -16,11 +17,11 @@ typedef unsigned char u8;
 extern "C" {
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E330_em33(Unk09AC46B0 *);
-void func_09D1D1F8_em33(Unk09AC46B0 *p);
+extern void func_09D1E330_em33(Unk089BB894 *);
+void func_09D1D1F8_em33(Unk089BB894 *p);
 }
 
-void func_09D1D1F8_em33(Unk09AC46B0 *p) {
+void func_09D1D1F8_em33(Unk089BB894 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

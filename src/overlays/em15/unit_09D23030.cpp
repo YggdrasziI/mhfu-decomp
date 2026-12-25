@@ -63,7 +63,7 @@ extern "C" {
 void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 void func_09AD10A0(Unk09AC46B0 *, char *);
 u8 func_09AD9B50(Unk09AC46B0 *, u16, s32);
-void func_09D1EC28_em15(Unk09AC46B0 *);
+void func_09D1EC28_em15(Unk089BBC84 *);
 
 void func_09D23030_em15(Unk089BBC84 *o) {
     Unk089BBC84_790 *q;

@@ -1,33 +1,34 @@
 /* func_09D22618_em20: dispatch on the byte at +0x299. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern void func_09D229D0_em20(Unk09AC46B0 *o);
-extern void func_09D22A80_em20(Unk09AC46B0 *o);
-extern void func_09D22B00_em20(Unk09AC46B0 *o);
-extern void func_09D22D50_em20(Unk09AC46B0 *o);
-extern void func_09D22DE0_em20(Unk09AC46B0 *o);
-extern void func_09D22F20_em20(Unk09AC46B0 *o);
-extern void func_09D23018_em20(Unk09AC46B0 *o);
-extern void func_09D230B8_em20(Unk09AC46B0 *o);
-extern void func_09D23AC8_em20(Unk09AC46B0 *o);
-extern void func_09D23BF8_em20(Unk09AC46B0 *o);
-extern void func_09D23CA8_em20(Unk09AC46B0 *o);
-extern void func_09D23DE8_em20(Unk09AC46B0 *o);
+extern void func_09D229D0_em20(Unk089BBA8C *o);
+extern void func_09D22A80_em20(Unk089BBA8C *o);
+extern void func_09D22B00_em20(Unk089BBA8C *o);
+extern void func_09D22D50_em20(Unk089BBA8C *o);
+extern void func_09D22DE0_em20(Unk089BBA8C *o);
+extern void func_09D22F20_em20(Unk089BBA8C *o);
+extern void func_09D23018_em20(Unk089BBA8C *o);
+extern void func_09D230B8_em20(Unk089BBA8C *o);
+extern void func_09D23AC8_em20(Unk089BBA8C *o);
+extern void func_09D23BF8_em20(Unk089BBA8C *o);
+extern void func_09D23CA8_em20(Unk089BBA8C *o);
+extern void func_09D23DE8_em20(Unk089BBA8C *o);
 extern void func_09D23F38_em20(Unk09AC46B0 *o);
-extern void func_09D249F0_em20(Unk09AC46B0 *o);
-extern void func_09D24AD0_em20(Unk09AC46B0 *o);
-extern void func_09D24BB0_em20(Unk09AC46B0 *o);
-extern void func_09D24C58_em20(Unk09AC46B0 *o);
-extern void func_09D24D98_em20(Unk09AC46B0 *o);
-extern void func_09D24850_em20(Unk09AC46B0 *o, int a, u16 b);
-void func_09D22618_em20(Unk09AC46B0 *o);
+extern void func_09D249F0_em20(Unk089BBA8C *o);
+extern void func_09D24AD0_em20(Unk089BBA8C *o);
+extern void func_09D24BB0_em20(Unk089BBA8C *o);
+extern void func_09D24C58_em20(Unk089BBA8C *o);
+extern void func_09D24D98_em20(Unk089BBA8C *o);
+extern void func_09D24850_em20(Unk089BBA8C *o, int a, u16 b);
+void func_09D22618_em20(Unk089BBA8C *o);
 }
 
-void func_09D22618_em20(Unk09AC46B0 *o) {
+void func_09D22618_em20(Unk089BBA8C *o) {
     switch (o->unk299) {
     case 0:
         func_09D229D0_em20(o);

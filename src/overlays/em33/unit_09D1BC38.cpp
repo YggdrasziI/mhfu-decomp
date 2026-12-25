@@ -1,6 +1,7 @@
 /* func_09D1BC38_em33 (em33.ovl, ULES01213) */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -14,11 +15,11 @@ extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern s32 func_09B63140(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
-extern void func_09D1E330_em33(Unk09AC46B0 *);
-void func_09D1BC38_em33(Unk09AC46B0 *p);
+extern void func_09D1E330_em33(Unk089BB894 *);
+void func_09D1BC38_em33(Unk089BB894 *p);
 }
 
-void func_09D1BC38_em33(Unk09AC46B0 *p) {
+void func_09D1BC38_em33(Unk089BB894 *p) {
     u8 st = p->unk1D5;
 
     switch (st) {

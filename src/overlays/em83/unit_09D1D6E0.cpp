@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1D6E0_em83 (em83.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -29,14 +30,14 @@ extern void func_09ACC930(Unk09AC46B0 *p);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AB9070(Unk09AC46B0 *p, char *v);
 extern void func_09AD7F48(UnkObj_A *p, s32 a);
-extern void func_09D1D990_em83(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1DB60_em83(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1DD58_em83(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1E218_em83(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-void func_09D1D6E0_em83(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3);
+extern void func_09D1D990_em83(Unk089BB4A4 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1DB60_em83(Unk089BB4A4 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1DD58_em83(Unk089BB4A4 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1E218_em83(Unk089BB4A4 *arg0, s32 arg1, u8 arg2);
+void func_09D1D6E0_em83(Unk089BB4A4 *p, s32 a1, s32 a2, u8 a3);
 }
 
-void func_09D1D6E0_em83(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
+void func_09D1D6E0_em83(Unk089BB4A4 *p, s32 a1, s32 a2, u8 a3) {
     p->unk410 |= 1;
     p->unk638 &= ~0x800;
     if (p->unk6DB != 0) {

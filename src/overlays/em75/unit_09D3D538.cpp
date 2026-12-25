@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-extern s32 func_09D3D318_em75(Unk09AC46B0 *p);
+extern s32 func_09D3D318_em75(Unk089BB69C *p);
 extern s32 func_09D3D320_em75(Unk089BB69C *p);
 extern s32 func_09D3D450_em75(Unk089BB69C *p);
 extern void func_09AC8DE0(UnkObj_A *, char *);

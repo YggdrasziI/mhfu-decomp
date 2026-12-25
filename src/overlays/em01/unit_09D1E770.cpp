@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -18,14 +19,14 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
-extern void func_09D2EC88_em01(Unk09AC46B0 *, u8);
-extern s32 func_09D2EFC8_em01(Unk09AC46B0 *);
-extern void func_09D2D120_em01(Unk09AC46B0 *);
-extern void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
-void func_09D1E770_em01(Unk09AC46B0 *p);
+extern void func_09D2EC88_em01(Unk089BBE7C *, u8);
+extern s32 func_09D2EFC8_em01(Unk089BBE7C *);
+extern void func_09D2D120_em01(Unk089BBE7C *);
+extern void func_09D1A350_em01(Unk089BBE7C *, s16, s32);
+void func_09D1E770_em01(Unk089BBE7C *p);
 }
 
-void func_09D1E770_em01(Unk09AC46B0 *p) {
+void func_09D1E770_em01(Unk089BBE7C *p) {
     s32 done = 0;
 
     switch (p->unk1D5) {

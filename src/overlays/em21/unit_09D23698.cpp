@@ -3,6 +3,7 @@
  * Same code as func_09AEDF40_game_task (src/overlays/game_task/unit_09AEDF40.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -11,15 +12,15 @@ typedef unsigned short u16;
 extern "C" {
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E3D8_em21(Unk09AC46B0 *);
-void func_09D23698_em21(Unk09AC46B0 *p);
+extern void func_09D1E3D8_em21(Unk089BB990 *);
+void func_09D23698_em21(Unk089BB990 *p);
 }
 
 static inline s32 is_set(char *e) {
     return *(u16 *)(e + 0xBC) & 1;
 }
 
-void func_09D23698_em21(Unk09AC46B0 *p) {
+void func_09D23698_em21(Unk089BB990 *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;

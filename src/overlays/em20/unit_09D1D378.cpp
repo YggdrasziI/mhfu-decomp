@@ -5,6 +5,7 @@
  * func_09ACF548 step (+0xDE, clamped to +0x4A0) is written inline.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1D378_em20 (em20.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -24,13 +25,13 @@ extern void func_09AC73B0(UnkObj_A *, s32);
 extern void func_09ACB610(UnkObj_A *, s32, s32, s32);
 extern void func_09ACF510(UnkObj_A *, s32);
 extern void func_09AD8778(UnkObj_A *, s32);
-extern void func_09D1C5D0_em20(Unk09AC46B0 *);
-void func_09D1D378_em20(Unk09AC46B0 *p);
+extern void func_09D1C5D0_em20(Unk089BBA8C *);
+void func_09D1D378_em20(Unk089BBA8C *p);
 }
 
 #define KEY(k) func_08864348(&p->unk80, 0, k)
 
-void func_09D1D378_em20(Unk09AC46B0 *p) {
+void func_09D1D378_em20(Unk089BBA8C *p) {
     u8 st;
 
     func_09AD8778(p, 3);

@@ -6,6 +6,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -60,7 +61,7 @@ extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 extern "C" void func_09AC73B0(UnkObj_A *p, s32 a1);
 
 
-extern "C" void func_09D254E8_em14(Unk09AC46B0 *p) {
+extern "C" void func_09D254E8_em14(Unk089BBD80 *p) {
     u8 st;
 
     func_09AD8708(p, 1);

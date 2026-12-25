@@ -19,7 +19,7 @@ extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB520(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 extern s32 func_09ACB888(Unk09AC46B0 *self, s32 n, s32 a, s32 b, s32 c);
 extern s32 func_09ACB9C8(Unk09AC46B0 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-extern void func_09D20ED8_em55(Unk09AC46B0 *o, s32 n, s32 a2, s32 a3, s32 a4);
+extern void func_09D20ED8_em55(Unk089BEE08 *o, s32 n, s32 a2, s32 a3, s32 a4);
 void func_09D20F80_em55(Unk089BEE08 *p);
 }
 

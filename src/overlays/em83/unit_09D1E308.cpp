@@ -3,6 +3,7 @@
  * Same code as func_09D1DE90_em21 (src/overlays/em21/unit_09D1DE90.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1E308_em83 (em21.ovl, ULES01213): picks the nearest of four
  * points (from func_09AD1D08) to the position at +0x200, writes the next
@@ -29,7 +30,7 @@ extern "C" {
 extern UnkRec1D0_A D_09BB89B0[];
 
 Vec3 *func_09AD1D08(UnkObj_A *p, s32 id);
-s32 func_09D1E308_em83(Unk09AC46B0 *p, Vec3 *out);
+s32 func_09D1E308_em83(Unk089BB4A4 *p, Vec3 *out);
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -79,7 +80,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-s32 func_09D1E308_em83(Unk09AC46B0 *p, Vec3 *out) {
+s32 func_09D1E308_em83(Unk089BB4A4 *p, Vec3 *out) {
     Vec3 *v;
     Vec pt;
     f32 d[4];

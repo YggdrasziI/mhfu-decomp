@@ -4,6 +4,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D21D60_em40 (em40.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -26,13 +27,13 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
-extern void func_09D1CDC8_em40(Unk09AC46B0 *);
-void func_09D21D60_em40(Unk09AC46B0 *self, u8 dir);
+extern void func_09D1CDC8_em40(Unk089BB798 *);
+void func_09D21D60_em40(Unk089BB798 *self, u8 dir);
 }
 
 #define ANGLE(self) ((u16)(s32)(0.5f + 65536.0f * (f32)((*(u16 *)((self) + 0x322) & 1) * 2) / 360.0f))
 
-void func_09D21D60_em40(Unk09AC46B0 *self, u8 dir) {
+void func_09D21D60_em40(Unk089BB798 *self, u8 dir) {
     u8 s;
 
     s = self->unk1D5;

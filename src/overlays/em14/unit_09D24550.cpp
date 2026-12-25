@@ -6,6 +6,7 @@
  * at vtable +0x88. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -17,7 +18,7 @@ void func_09ABAEF0(Unk09AC46B0 *o);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09ACD3F0(Unk09AC46B0 *o, s32 a);
 
-void func_09D24550_em14(Unk09AC46B0 *o) {
+void func_09D24550_em14(Unk089BBD80 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

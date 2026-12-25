@@ -1,6 +1,7 @@
 /* func_09D238E8_em02 (em02.ovl, ULES01213) */
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -12,11 +13,11 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09ABAEF0(UnkObj_A *);
-extern void func_09D1FA78_em02(Unk09AC46B0 *);
-void func_09D238E8_em02(Unk09AC46B0 *p);
+extern void func_09D1FA78_em02(Unk089BE6B0 *);
+void func_09D238E8_em02(Unk089BE6B0 *p);
 }
 
-void func_09D238E8_em02(Unk09AC46B0 *p) {
+void func_09D238E8_em02(Unk089BE6B0 *p) {
     func_09AD0918(p);
     switch (p->unk1D5) {
     case 0:

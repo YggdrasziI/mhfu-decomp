@@ -3,26 +3,27 @@
  * Same code as func_09AF6168_game_task (src/overlays/game_task/unit_09AF6168.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
 extern "C" {
-extern void func_09D22400_em21(Unk09AC46B0 *p);
-extern void func_09D22498_em21(Unk09AC46B0 *p);
-extern void func_09D22590_em21(Unk09AC46B0 *p);
-extern void func_09D22690_em21(Unk09AC46B0 *p);
-extern void func_09D227B8_em21(Unk09AC46B0 *p);
-extern void func_09D228E0_em21(Unk09AC46B0 *p);
-extern void func_09D22BE0_em21(Unk09AC46B0 *p);
-extern void func_09D22C78_em21(Unk09AC46B0 *p);
-extern void func_09D22DA0_em21(Unk09AC46B0 *p);
-extern void func_09D22EC8_em21(Unk09AC46B0 *p);
-extern void func_09D230A8_em21(Unk09AC46B0 *p);
-extern void func_09D231D8_em21(Unk09AC46B0 *p);
-void func_09D27930_em21(Unk09AC46B0 *p);
+extern void func_09D22400_em21(Unk089BB990 *p);
+extern void func_09D22498_em21(Unk089BB990 *p);
+extern void func_09D22590_em21(Unk089BB990 *p);
+extern void func_09D22690_em21(Unk089BB990 *p);
+extern void func_09D227B8_em21(Unk089BB990 *p);
+extern void func_09D228E0_em21(Unk089BB990 *p);
+extern void func_09D22BE0_em21(Unk089BB990 *p);
+extern void func_09D22C78_em21(Unk089BB990 *p);
+extern void func_09D22DA0_em21(Unk089BB990 *p);
+extern void func_09D22EC8_em21(Unk089BB990 *p);
+extern void func_09D230A8_em21(Unk089BB990 *p);
+extern void func_09D231D8_em21(Unk089BB990 *p);
+void func_09D27930_em21(Unk089BB990 *p);
 }
 
-void func_09D27930_em21(Unk09AC46B0 *p) {
+void func_09D27930_em21(Unk089BB990 *p) {
     switch (p->unk299) {
     case 0:
         func_09D22400_em21(p);

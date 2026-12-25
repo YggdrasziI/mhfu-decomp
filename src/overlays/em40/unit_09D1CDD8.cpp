@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef signed int s32;
 typedef unsigned char u8;
@@ -6,10 +7,10 @@ typedef float f32;
 
 extern "C" {
 extern void func_09AC8630(UnkObj_A *, s32, s32);
-void func_09D1CDD8_em40(Unk09AC46B0 *p, u8 mode);
+void func_09D1CDD8_em40(Unk089BB798 *p, u8 mode);
 }
 
-void func_09D1CDD8_em40(Unk09AC46B0 *p, u8 mode) {
+void func_09D1CDD8_em40(Unk089BB798 *p, u8 mode) {
     p->unk280 = 2;
     p->unk4B5 = 1;
     p->unk4B0 = 1.0f;

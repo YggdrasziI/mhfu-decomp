@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D204D0_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D204D0_em83 (em83.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 and 1). */
@@ -12,14 +13,14 @@ typedef unsigned int u32;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
+extern void func_09D1E958_em83(Unk089BB4A4 *, u8, u8);
 extern void func_09AD0A38(Unk09AC46B0 *);
 extern void func_09AD0B88(Unk09AC46B0 *);
-extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
-void func_09D204D0_em83(Unk09AC46B0 *p);
+extern void func_09D1E8D0_em83(Unk089BB4A4 *, s32);
+void func_09D204D0_em83(Unk089BB4A4 *p);
 }
 
-void func_09D204D0_em83(Unk09AC46B0 *p) {
+void func_09D204D0_em83(Unk089BB4A4 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {

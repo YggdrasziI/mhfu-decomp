@@ -3,6 +3,7 @@
  * Same code as func_09AEE028_game_task (src/overlays/game_task/unit_09AEE028.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D23780_em21 (em21.ovl, ULES01213): two-step state at
  * 0x1D5. Step 0 advances, clears bit 1 of 0x410, calls
@@ -18,11 +19,11 @@ typedef unsigned char u8;
 extern "C" {
 extern void func_09ABAEF0(UnkObj_A *self);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E3D8_em21(Unk09AC46B0 *self);
-void func_09D23780_em21(Unk09AC46B0 *self);
+extern void func_09D1E3D8_em21(Unk089BB990 *self);
+void func_09D23780_em21(Unk089BB990 *self);
 }
 
-void func_09D23780_em21(Unk09AC46B0 *self) {
+void func_09D23780_em21(Unk089BB990 *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;

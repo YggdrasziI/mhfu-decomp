@@ -24,7 +24,7 @@ u8 func_08864408(f32, UnkObj_A_80 *, s32);
 void func_09ACB610(Unk09AC46B0 *o, s32 a1, s32 a2, s32 a3);
 void func_09AC8DE0(Unk09AC46B0 *o, char *a1);
 u8 func_09AD9B50(Unk09AC46B0 *o, u16 a1, s32 a2);
-void func_09D1D140_em82(Unk09AC46B0 *o);
+void func_09D1D140_em82(Unk089BB5A0 *o);
 }
 
 static inline void play(Unk09AC46B0 *obj, s32 a2, s32 a3, s32 base) {

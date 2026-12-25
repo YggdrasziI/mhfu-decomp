@@ -2,6 +2,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,11 +22,11 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
-extern void func_09D1CDC8_em40(Unk09AC46B0 *);
-void func_09D23B18_em40(Unk09AC46B0 *self);
+extern void func_09D1CDC8_em40(Unk089BB798 *);
+void func_09D23B18_em40(Unk089BB798 *self);
 }
 
-void func_09D23B18_em40(Unk09AC46B0 *self) {
+void func_09D23B18_em40(Unk089BB798 *self) {
     u8 s;
 
     s = self->unk1D5;

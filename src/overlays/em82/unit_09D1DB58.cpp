@@ -3,6 +3,7 @@
  * Same code as func_09D1D378_em20 (src/overlays/em20/unit_09D1D378.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1DB58_em82 (em20.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -22,13 +23,13 @@ extern void func_09AC73B0(UnkObj_A *, s32);
 extern void func_09ACB610(UnkObj_A *, s32, s32, s32);
 extern void func_09ACF510(UnkObj_A *, s32);
 extern void func_09AD8778(UnkObj_A *, s32);
-extern void func_09D1D140_em82(UnkObj_A *);
-void func_09D1DB58_em82(Unk09AC46B0 *p);
+extern void func_09D1D140_em82(Unk089BB5A0 *);
+void func_09D1DB58_em82(Unk089BB5A0 *p);
 }
 
 #define KEY(k) func_08864348(&p->unk80, 0, k)
 
-void func_09D1DB58_em82(Unk09AC46B0 *p) {
+void func_09D1DB58_em82(Unk089BB5A0 *p) {
     u8 st;
 
     func_09AD8778(p, 3);

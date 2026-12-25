@@ -3,16 +3,17 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
 
-extern void func_09D1D6F8_em17(Unk09AC46B0 *p);
+extern void func_09D1D6F8_em17(Unk089BBB88 *p);
 extern void func_09AC8EE0(Unk09AC46B0 *p, s32 a1, s32 a2, s32 a3);
 
-void func_09D1A200_em17(Unk09AC46B0 *p) {
+void func_09D1A200_em17(Unk089BBB88 *p) {
     func_09D1D6F8_em17(p);
     if (p->unk1E8 == 0x11 || p->unk1E8 == 0x2F) {
         func_09AC8EE0(p, 1, 0, 0);

@@ -22,7 +22,7 @@ extern "C" {
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1B788_em58(Unk09AC46B0 *);
+extern void func_09D1B788_em58(Unk089BEF04 *);
 void func_09D1CD28_em58(Unk089BEF04 *o);
 }
 

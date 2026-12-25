@@ -2,41 +2,42 @@
  * Bounds (hypothesis): one function, func_09D26FD8_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D26FD8_em15 (em15.ovl, ULES01213): dispatches on the
  * state byte at 0x299 (jump table jtbl_09D31BA0_em15, 42 words). */
 
 extern "C" {
-void func_09D1ED40_em15(Unk09AC46B0 *self);
-void func_09D1EDF0_em15(Unk09AC46B0 *self);
-void func_09D1EE78_em15(Unk09AC46B0 *self);
-void func_09D1EF40_em15(Unk09AC46B0 *self);
-void func_09D1F008_em15(Unk09AC46B0 *self);
-void func_09D1F088_em15(Unk09AC46B0 *self);
-void func_09D1F160_em15(Unk09AC46B0 *self);
-void func_09D1F1E0_em15(Unk09AC46B0 *self);
-void func_09D1F270_em15(Unk09AC46B0 *self);
-void func_09D1F300_em15(Unk09AC46B0 *self);
-void func_09D1F408_em15(Unk09AC46B0 *self);
-void func_09D1F528_em15(Unk09AC46B0 *self);
-void func_09D1F8A0_em15(Unk09AC46B0 *self);
-void func_09D1F920_em15(Unk09AC46B0 *self);
-void func_09D1FA30_em15(Unk09AC46B0 *self);
-void func_09D1FAE8_em15(Unk09AC46B0 *self);
-void func_09D1FC60_em15(Unk09AC46B0 *self);
-void func_09D1FD98_em15(Unk09AC46B0 *self);
-void func_09D1FF08_em15(Unk09AC46B0 *self);
-void func_09D1FF78_em15(Unk09AC46B0 *self);
-void func_09D20058_em15(Unk09AC46B0 *self);
-void func_09D20138_em15(Unk09AC46B0 *self);
-void func_09D20288_em15(Unk09AC46B0 *self);
-void func_09D203C0_em15(Unk09AC46B0 *self);
-void func_09D20520_em15(Unk09AC46B0 *self);
-void func_09D20680_em15(Unk09AC46B0 *self);
-void func_09D26FD8_em15(Unk09AC46B0 *self);
+void func_09D1ED40_em15(Unk089BBC84 *self);
+void func_09D1EDF0_em15(Unk089BBC84 *self);
+void func_09D1EE78_em15(Unk089BBC84 *self);
+void func_09D1EF40_em15(Unk089BBC84 *self);
+void func_09D1F008_em15(Unk089BBC84 *self);
+void func_09D1F088_em15(Unk089BBC84 *self);
+void func_09D1F160_em15(Unk089BBC84 *self);
+void func_09D1F1E0_em15(Unk089BBC84 *self);
+void func_09D1F270_em15(Unk089BBC84 *self);
+void func_09D1F300_em15(Unk089BBC84 *self);
+void func_09D1F408_em15(Unk089BBC84 *self);
+void func_09D1F528_em15(Unk089BBC84 *self);
+void func_09D1F8A0_em15(Unk089BBC84 *self);
+void func_09D1F920_em15(Unk089BBC84 *self);
+void func_09D1FA30_em15(Unk089BBC84 *self);
+void func_09D1FAE8_em15(Unk089BBC84 *self);
+void func_09D1FC60_em15(Unk089BBC84 *self);
+void func_09D1FD98_em15(Unk089BBC84 *self);
+void func_09D1FF08_em15(Unk089BBC84 *self);
+void func_09D1FF78_em15(Unk089BBC84 *self);
+void func_09D20058_em15(Unk089BBC84 *self);
+void func_09D20138_em15(Unk089BBC84 *self);
+void func_09D20288_em15(Unk089BBC84 *self);
+void func_09D203C0_em15(Unk089BBC84 *self);
+void func_09D20520_em15(Unk089BBC84 *self);
+void func_09D20680_em15(Unk089BBC84 *self);
+void func_09D26FD8_em15(Unk089BBC84 *self);
 }
 
-void func_09D26FD8_em15(Unk09AC46B0 *self) {
+void func_09D26FD8_em15(Unk089BBC84 *self) {
     switch (self->unk299) {
     case 0:
         func_09D1ED40_em15(self);

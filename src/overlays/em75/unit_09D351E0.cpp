@@ -2,22 +2,23 @@
  * Bounds (hypothesis): one function, func_09D351E0_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
 extern "C" {
-extern void func_09D31228_em75(Unk09AC46B0 *);
-extern void func_09D31538_em75(Unk09AC46B0 *);
-extern void func_09D31838_em75(Unk09AC46B0 *);
-extern void func_09D31B88_em75(Unk09AC46B0 *);
-extern void func_09D31EA0_em75(Unk09AC46B0 *);
-extern void func_09D32078_em75(Unk09AC46B0 *);
-extern void func_09D32490_em75(Unk09AC46B0 *);
-extern void func_09D32FA0_em75(Unk09AC46B0 *);
-void func_09D351E0_em75(Unk09AC46B0 *p);
+extern void func_09D31228_em75(Unk089BB69C *);
+extern void func_09D31538_em75(Unk089BB69C *);
+extern void func_09D31838_em75(Unk089BB69C *);
+extern void func_09D31B88_em75(Unk089BB69C *);
+extern void func_09D31EA0_em75(Unk089BB69C *);
+extern void func_09D32078_em75(Unk089BB69C *);
+extern void func_09D32490_em75(Unk089BB69C *);
+extern void func_09D32FA0_em75(Unk089BB69C *);
+void func_09D351E0_em75(Unk089BB69C *p);
 }
 
-void func_09D351E0_em75(Unk09AC46B0 *p) {
+void func_09D351E0_em75(Unk089BB69C *p) {
     switch (p->unk299) {
     case 0:
         func_09D31228_em75(p);

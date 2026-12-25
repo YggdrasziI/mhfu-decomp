@@ -5,6 +5,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D28A30_em20: four-step sequence on p[0x1D5] with a countdown at
  * +0x414 (1800 then 150 frames); the last step fades the byte at +0x230
@@ -73,7 +74,7 @@ typedef struct Vec3 {
 extern "C" void func_09ACD390(UnkObj_A *p, s32 a1, Vec3 *v, f32 f);
 extern "C" void func_09ACB610(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 
-extern "C" void func_09D28A30_em20(Unk09AC46B0 *p) {
+extern "C" void func_09D28A30_em20(Unk089BBA8C *p) {
     u8 st;
     Vec3 v;
 

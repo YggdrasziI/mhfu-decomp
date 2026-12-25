@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* Action request dispatcher; relative of func_09D1D6E0_em83
  * (src/overlays/em83/unit_09D1D6E0.c). */
@@ -25,15 +26,15 @@ extern void func_09ACC8A0(Unk09AC46B0 *p);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AD3C70(UnkObj_A *p);
 extern void func_09AD7F48(UnkObj_A *p, s32 a);
-extern void func_09D1CA58_em59(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1CC00_em59(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1CDF0_em59(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1D1D0_em59(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1D8B8_em59(Unk09AC46B0 *a0);
-void func_09D1D2E8_em59(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3);
+extern void func_09D1CA58_em59(Unk089BF0D8 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1CC00_em59(Unk089BF0D8 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1CDF0_em59(Unk089BF0D8 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1D1D0_em59(Unk089BF0D8 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1D8B8_em59(Unk089BF0D8 *a0);
+void func_09D1D2E8_em59(Unk089BF0D8 *p, s32 a1, s32 a2, u8 a3);
 }
 
-void func_09D1D2E8_em59(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
+void func_09D1D2E8_em59(Unk089BF0D8 *p, s32 a1, s32 a2, u8 a3) {
     if (p->unk6DB != 0) {
         func_09AD0FA8(p);
     } else if (a3 == 3 || a3 == 4) {

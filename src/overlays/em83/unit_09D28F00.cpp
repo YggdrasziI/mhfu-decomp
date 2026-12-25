@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D28F00_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma exceptions off
 
 typedef unsigned char u8;
@@ -46,7 +47,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" s32 func_09D28F00_em83(Unk09AC46B0 *p, u8 flag) {
+extern "C" s32 func_09D28F00_em83(Unk089BB4A4 *p, u8 flag) {
     if (flag != 0) {
         return 0;
     }

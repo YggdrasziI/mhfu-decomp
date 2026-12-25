@@ -33,7 +33,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_09D1E728_em07(Unk09AC46B0 *, Vec *);
+extern void func_09D1E728_em07(Unk089BE7F0 *, Vec *);
 extern void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
 extern s32 func_0886CDF8(Unk08A62C7C *, s32);
 extern void func_0886CE10(Unk08A62C7C *, s32);
@@ -46,7 +46,7 @@ extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_08813B3C(Unk089CBBE4 *, Unk09AC46B0 *);
 extern void func_09AD8278(Unk09AC46B0 *p);
 extern void func_09AD8248(Unk09AC46B0 *p);
-extern void func_09D1E298_em07(Unk09AC46B0 *p);
+extern void func_09D1E298_em07(Unk089BE7F0 *p);
 }
 
 extern "C" void func_09D1A2C0_em07(Unk089BE7F0 *p) {

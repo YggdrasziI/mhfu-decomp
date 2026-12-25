@@ -2,16 +2,17 @@
  * Bounds (hypothesis): one function, func_09D1A4D0_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned short u16;
 
 extern "C" {
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
-void func_09D1A4D0_em01(Unk09AC46B0 *self, s32 i);
+void func_09D1A4D0_em01(Unk089BBE7C *self, s32 i);
 }
 
-void func_09D1A4D0_em01(Unk09AC46B0 *self, s32 i) {
+void func_09D1A4D0_em01(Unk089BBE7C *self, s32 i) {
     switch (i) {
     case 0:
         if (self->unk324 == 0x405) {

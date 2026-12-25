@@ -34,7 +34,7 @@ s32 func_09AC93D8(Unk09AC46B0 *o);
 s32 func_09AC9558(Unk09AC46B0 *o);
 u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_09AC9608(Unk09AC46B0 *o);
-void func_09D28560_em21(Unk09AC46B0 *o, f32 f);
+void func_09D28560_em21(Unk089BB990 *o, f32 f);
 
 void func_09D26C18_em21(Unk089BB990 *o) {
     Unk089BB990_790 *s;

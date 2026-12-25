@@ -3,6 +3,7 @@
  * Same code as func_09D25B58_em20 (src/overlays/em20/unit_09D25B58.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D250E0_em40: four-step state machine on the byte at +0x1D5,
  * timer at +0x414 (same shape as func_09AEEB38_game_task). */
@@ -14,8 +15,8 @@ typedef unsigned char u8;
 extern "C" {
 extern void func_09ABAEF0(UnkObj_A *self);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1CDC8_em40(Unk09AC46B0 *self);
-void func_09D250E0_em40(Unk09AC46B0 *self);
+extern void func_09D1CDC8_em40(Unk089BB798 *self);
+void func_09D250E0_em40(Unk089BB798 *self);
 }
 
 static inline s32 is_busy(Unk09AC46B0 *o)
@@ -23,7 +24,7 @@ static inline s32 is_busy(Unk09AC46B0 *o)
     return (o->unk80.unk10[0].unk2C & 1) ? 1 : 0;
 }
 
-void func_09D250E0_em40(Unk09AC46B0 *self) {
+void func_09D250E0_em40(Unk089BB798 *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;

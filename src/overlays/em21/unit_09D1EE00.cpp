@@ -7,6 +7,7 @@
  * virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -24,10 +25,10 @@ extern "C" {
 void func_09AD8778(Unk09AC46B0 *o, s32 a);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09ACD390(Unk09AC46B0 *o, s32 a1, Vec *v, f32 f);
-void func_09D1E460_em21(Unk09AC46B0 *o, u8 a, u8 b);
-void func_09D27D70_em21(Unk09AC46B0 *o, s32 a1, s32 a2);
+void func_09D1E460_em21(Unk089BB990 *o, u8 a, u8 b);
+void func_09D27D70_em21(Unk089BB990 *o, s32 a1, s32 a2);
 
-void func_09D1EE00_em21(Unk09AC46B0 *obj) {
+void func_09D1EE00_em21(Unk089BB990 *obj) {
     Vec v;
 
     func_09AD8778(obj, 2);

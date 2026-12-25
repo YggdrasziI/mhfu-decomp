@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D31838_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* Scripted sequence on the byte at +0x1D5 (0 to 5), left early when
  * func_09AD7EA8 returns 1. VObj is a placeholder class. */
@@ -61,8 +62,8 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
-extern void func_09D1A260_em75(Unk09AC46B0 *);
-extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
+extern void func_09D1A260_em75(Unk089BB69C *);
+extern void func_09D26158_em75(Unk089BB69C *, s16, s32);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -98,7 +99,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09D31838_em75(Unk09AC46B0 *p) {
+extern "C" void func_09D31838_em75(Unk089BB69C *p) {
     p->unk4B4 = 5;
     p->unk35E = 5;
     if (func_09AD7EA8(p) == 1) {

@@ -19,10 +19,10 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
+extern void func_09D1E958_em83(Unk089BB4A4 *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
-extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
+extern void func_09D1E8D0_em83(Unk089BB4A4 *, s32);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 void func_09D212F0_em83(Unk089BB4A4 *o);

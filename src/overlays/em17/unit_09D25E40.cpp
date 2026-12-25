@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* State machine on the byte at +0x1D5 (states 0 to 3), timer at +0x414.
  * C++ for the virtual call. Names are hypotheses. */
@@ -58,7 +59,7 @@ extern "C" void func_09AD86F8(UnkObj_A *p);
 extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 extern "C" void func_09AC73B0(UnkObj_A *p, s32 a1);
 
-extern "C" void func_09D25E40_em17(Unk09AC46B0 *p) {
+extern "C" void func_09D25E40_em17(Unk089BBB88 *p) {
     u8 st;
 
     func_09AD8708(p, 1);

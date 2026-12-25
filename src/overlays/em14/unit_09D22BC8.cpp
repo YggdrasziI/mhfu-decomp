@@ -1,5 +1,6 @@
 /* func_09D22BC8_em14 (ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -13,11 +14,11 @@ extern s8 D_09D2A850_em14[];
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
-extern void func_09D1FAB0_em14(Unk09AC46B0 *);
-void func_09D22BC8_em14(Unk09AC46B0 *p, u8 idx);
+extern void func_09D1FAB0_em14(Unk089BBD80 *);
+void func_09D22BC8_em14(Unk089BBD80 *p, u8 idx);
 }
 
-void func_09D22BC8_em14(Unk09AC46B0 *p, u8 idx) {
+void func_09D22BC8_em14(Unk089BBD80 *p, u8 idx) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

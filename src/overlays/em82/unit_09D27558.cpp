@@ -3,6 +3,7 @@
  * +0x88 with 3, 0x30 and 1. C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -12,9 +13,9 @@ typedef unsigned short u16;
 
 extern "C" {
 
-void func_09D1D140_em82(Unk09AC46B0 *p);
+void func_09D1D140_em82(Unk089BB5A0 *p);
 
-void func_09D27558_em82(Unk09AC46B0 *obj) {
+void func_09D27558_em82(Unk089BB5A0 *obj) {
     if (obj->unk322 % 100 < 10) {
         func_09D1D140_em82(obj);
         obj->unk4B5 = 0;

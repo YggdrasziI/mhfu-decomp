@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2A788_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -15,10 +16,10 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, char *, s32);
-void func_09D2A788_em01(Unk09AC46B0 *p, s32 frame, s32 arg2, s32 arg3, u8 arg4);
+void func_09D2A788_em01(Unk089BBE7C *p, s32 frame, s32 arg2, s32 arg3, u8 arg4);
 }
 
-void func_09D2A788_em01(Unk09AC46B0 *p, s32 frame, s32 arg2, s32 arg3, u8 arg4) {
+void func_09D2A788_em01(Unk089BBE7C *p, s32 frame, s32 arg2, s32 arg3, u8 arg4) {
     f32 t = (f32)frame;
 
     if (p->unk4B0 != 1.0f && t == 2.0f) {

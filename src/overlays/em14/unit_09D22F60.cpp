@@ -3,6 +3,7 @@
  * Same code as func_09D22D28_em14 (src/overlays/em14/unit_09D22D28.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D22F60_em14 (em14.ovl, ULES01213) */
 typedef int s32;
@@ -15,11 +16,11 @@ extern char D_09D2AFD8_em14[];
 
 extern void func_09AD9DD0(UnkObj_A *, char *);
 extern u8 func_09AD9DE0(UnkObj_A *, char *);
-extern void func_09D1FAF0_em14(Unk09AC46B0 *);
-void func_09D22F60_em14(Unk09AC46B0 *p);
+extern void func_09D1FAF0_em14(Unk089BBD80 *);
+void func_09D22F60_em14(Unk089BBD80 *p);
 }
 
-void func_09D22F60_em14(Unk09AC46B0 *p) {
+void func_09D22F60_em14(Unk089BBD80 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {

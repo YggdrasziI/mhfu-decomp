@@ -3,6 +3,7 @@
  * Same code as func_09D1EE78_em15 (src/overlays/em15/unit_09D1EE78.cpp) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1EF40_em15 (em15.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 2); C++ for the virtual call at vtable +0x88. */
@@ -14,10 +15,10 @@ typedef unsigned short u16;
 
 extern "C" {
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
-void func_09D1EF40_em15(Unk09AC46B0 *o);
+void func_09D1EF40_em15(Unk089BBC84 *o);
 }
 
-void func_09D1EF40_em15(Unk09AC46B0 *o)
+void func_09D1EF40_em15(Unk089BBC84 *o)
 {
     switch (o->unk1D5) {
     case 0:

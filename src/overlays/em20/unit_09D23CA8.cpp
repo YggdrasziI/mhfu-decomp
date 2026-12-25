@@ -1,6 +1,7 @@
 /* func_09D23CA8_em20 (em20.ovl, ULES01213) */
 #include "unk_player.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -10,13 +11,13 @@ extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1C5D0_em20(Unk09AC46B0 *);
+extern void func_09D1C5D0_em20(Unk089BBA8C *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09D254A8_em20(Unk09AC46B0 *, char *);
-void func_09D23CA8_em20(Unk09AC46B0 *o);
+extern void func_09D254A8_em20(Unk089BBA8C *, char *);
+void func_09D23CA8_em20(Unk089BBA8C *o);
 }
 
-void func_09D23CA8_em20(Unk09AC46B0 *o) {
+void func_09D23CA8_em20(Unk089BBA8C *o) {
     char *q;
 
     switch (o->unk1D5) {

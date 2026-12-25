@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D23FF8_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* func_09D23FF8_em59: state 0 of the byte at +0x1D5 places the object at a
@@ -22,7 +23,7 @@ extern Unk08A62C7C *D_08A62C7C;
 
 s32 func_0886A58C(Unk08A62C7C *, Unk09AC46B0 *o);
 
-void func_09D23FF8_em59(Unk09AC46B0 *o) {
+void func_09D23FF8_em59(Unk089BF0D8 *o) {
     switch (o->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, o) != 0) {

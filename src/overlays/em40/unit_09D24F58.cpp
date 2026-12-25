@@ -6,6 +6,7 @@
  * C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -21,7 +22,7 @@ void func_09ABAEF0(Unk09AC46B0 *o);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_08864408(f32, UnkObj_A_80 *, s32);
 
-void func_09D24F58_em40(Unk09AC46B0 *o) {
+void func_09D24F58_em40(Unk089BB798 *o) {
     u8 st;
 
     o->unk35E = 5;

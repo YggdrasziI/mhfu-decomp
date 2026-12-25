@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2E5D8_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D2E5D8_em01 (em01.ovl, ULES01213): picks the farthest of four
  * points (from func_09AD1D08) from the target point of func_09AB9FC8 and
@@ -82,7 +83,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09D2E5D8_em01(Unk09AC46B0 *p) {
+extern "C" void func_09D2E5D8_em01(Unk089BBE7C *p) {
     char *tbl;
     Vec3 *v;
     Vec target;

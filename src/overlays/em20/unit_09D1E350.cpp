@@ -5,6 +5,7 @@
  * +0x494.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1E350_em20 (em20.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -21,11 +22,11 @@ extern void func_09AC7378(UnkObj_A *, s32);
 extern void func_09AC73B0(UnkObj_A *, s32);
 extern void func_09ACF510(UnkObj_A *, s32);
 extern void func_09AD8778(UnkObj_A *, s32);
-extern void func_09D1C5D0_em20(Unk09AC46B0 *);
-void func_09D1E350_em20(Unk09AC46B0 *p);
+extern void func_09D1C5D0_em20(Unk089BBA8C *);
+void func_09D1E350_em20(Unk089BBA8C *p);
 }
 
-void func_09D1E350_em20(Unk09AC46B0 *p) {
+void func_09D1E350_em20(Unk089BBA8C *p) {
     u8 st;
 
     func_09AD8778(p, 3);

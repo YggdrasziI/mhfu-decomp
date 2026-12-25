@@ -3,6 +3,7 @@
  * Same code as func_09AEA710_game_task (src/overlays/game_task/unit_09AEA710.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1FA30_em15 (em15.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -15,11 +16,11 @@ extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC7378(UnkObj_A *, s32);
 extern void func_09AC73B0(UnkObj_A *, s32);
-extern void func_09D1EBE8_em15(Unk09AC46B0 *);
-void func_09D1FA30_em15(Unk09AC46B0 *p);
+extern void func_09D1EBE8_em15(Unk089BBC84 *);
+void func_09D1FA30_em15(Unk089BBC84 *p);
 }
 
-void func_09D1FA30_em15(Unk09AC46B0 *p) {
+void func_09D1FA30_em15(Unk089BBC84 *p) {
     u8 st;
 
     st = p->unk1D5;

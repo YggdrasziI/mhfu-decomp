@@ -30,7 +30,7 @@ void func_09AC8CF8(UnkObj_A *p, char *q);
 s32 func_09C40040(u16 idx, char *pos);
 void func_09ACFE38(Unk09AC46B0 *p);
 void func_08844390(Unk089CBBEC *a, Unk09AC46B0 *p);
-void func_09D1A3D0_em01(Unk09AC46B0 *p, u8 a1);
+void func_09D1A3D0_em01(Unk089BBE7C *p, u8 a1);
 void func_09D1E2C0_em01(Unk089BBE7C *p);
 }
 

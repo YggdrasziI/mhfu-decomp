@@ -36,7 +36,7 @@ void func_09AD86F8(Unk09AC46B0 *o);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC73B0(Unk09AC46B0 *o, s32 a1);
 void func_09ACD390(Unk09AC46B0 *o, s32 a1, Vec *v, f32 f);
-void func_09D27D70_em21(Unk09AC46B0 *o, s32 a1, s32 a2);
+void func_09D27D70_em21(Unk089BB990 *o, s32 a1, s32 a2);
 
 void func_09D25920_em21(Unk089BB990 *obj) {
     Vec v;

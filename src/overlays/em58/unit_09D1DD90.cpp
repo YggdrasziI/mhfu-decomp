@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /*
  * em58 overlay, func_09D1DD90_em58 (0x09D1DD90-0x09D1DF70): monster state
@@ -24,11 +25,11 @@ extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_08865E94(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1B748_em58(Unk09AC46B0 *);
-void func_09D1DD90_em58(Unk09AC46B0 *p);
+extern void func_09D1B748_em58(Unk089BEF04 *);
+void func_09D1DD90_em58(Unk089BEF04 *p);
 }
 
-void func_09D1DD90_em58(Unk09AC46B0 *p) {
+void func_09D1DD90_em58(Unk089BEF04 *p) {
     p->unk4C0 = 5;
     switch (p->unk1D5) {
     case 0:

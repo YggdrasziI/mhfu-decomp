@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -24,7 +25,7 @@ extern f32 D_09BCC5A8[];
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
-void func_09D26888_em15(Unk09AC46B0 *p) {
+void func_09D26888_em15(Unk089BBC84 *p) {
     s32 idx;
     u16 k;
 

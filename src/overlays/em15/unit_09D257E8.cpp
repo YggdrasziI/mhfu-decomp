@@ -3,6 +3,7 @@
  * Same shape as func_09D24CA8_em14 (src/overlays/em14/unit_09D24CA8.cpp) with other callees and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -19,10 +20,10 @@ extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern void func_08865A64(Unk09AC46B0 *, s32);
 extern void func_08865A9C(Unk09AC46B0 *, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
-void func_09D257E8_em15(Unk09AC46B0 *o);
+void func_09D257E8_em15(Unk089BBC84 *o);
 }
 
-void func_09D257E8_em15(Unk09AC46B0 *o) {
+void func_09D257E8_em15(Unk089BBC84 *o) {
     func_09AD8768(o);
     switch (o->unk1D5) {
     case 0:

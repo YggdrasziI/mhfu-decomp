@@ -3,6 +3,7 @@
  * Same code as func_09D27810_em20 (src/overlays/em20/unit_09D27810.cpp) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* func_09AEFB60_game_task: state machine on the byte at +0x1D5 (states 0
@@ -29,9 +30,9 @@ s32 func_09AC93D8(Unk09AC46B0 *o);
 s32 func_09AC9558(Unk09AC46B0 *o);
 u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_09AC9608(Unk09AC46B0 *o);
-void func_09D1CDC8_em40(Unk09AC46B0 *p);
+void func_09D1CDC8_em40(Unk089BB798 *p);
 
-void func_09D27A38_em40(Unk09AC46B0 *o) {
+void func_09D27A38_em40(Unk089BB798 *o) {
     u8 st;
 
     o->unk2BA = 5;

@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -16,13 +17,13 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
-extern void func_09D1E608_em15(Unk09AC46B0 *, u8);
-extern u8 func_09D1EB18_em15(Unk09AC46B0 *);
-extern void func_09D1EBE8_em15(Unk09AC46B0 *);
-void func_09D21450_em15(Unk09AC46B0 *p);
+extern void func_09D1E608_em15(Unk089BBC84 *, u8);
+extern u8 func_09D1EB18_em15(Unk089BBC84 *);
+extern void func_09D1EBE8_em15(Unk089BBC84 *);
+void func_09D21450_em15(Unk089BBC84 *p);
 }
 
-void func_09D21450_em15(Unk09AC46B0 *p) {
+void func_09D21450_em15(Unk089BBC84 *p) {
     s32 ok = 0;
 
     switch (p->unk1D5) {

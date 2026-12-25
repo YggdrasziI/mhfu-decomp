@@ -32,7 +32,7 @@ extern "C" {
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
 u8 func_09AD9B50(UnkObj_A *p, u16 a1, s32 a2);
-void func_09D1DFE8_em59(Unk09AC46B0 *p, u8 a1);
+void func_09D1DFE8_em59(Unk089BF0D8 *p, u8 a1);
 
 void func_09D21218_em59(Unk089BF0D8 *p) {
     Unk089BF0D8_790 *s = &p->unk790;

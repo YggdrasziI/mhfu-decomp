@@ -3,6 +3,7 @@
 #include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -32,11 +33,11 @@ extern void func_09AD3C70(UnkObj_A *p);
 extern void func_09AD7F48(UnkObj_A *p, s32 a);
 extern u8 func_08865BAC(UnkObj_A *);
 extern float func_09C3DA00(Unk09D1A060 *, char *);
-extern void func_09D1E9C0_em14(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1EB38_em14(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1EE08_em14(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-extern void func_09D1F1A8_em14(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
-void func_09D1E468_em14(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3);
+extern void func_09D1E9C0_em14(Unk089BBD80 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1EB38_em14(Unk089BBD80 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1EE08_em14(Unk089BBD80 *arg0, s32 arg1, u8 arg2);
+extern void func_09D1F1A8_em14(Unk089BBD80 *arg0, s32 arg1, u8 arg2);
+void func_09D1E468_em14(Unk089BBD80 *p, s32 a1, s32 a2, u8 a3);
 }
 
 static inline u16 quest_id(void) {
@@ -45,7 +46,7 @@ static inline u16 quest_id(void) {
     return (k != 0xFFFF) ? k : idx;
 }
 
-void func_09D1E468_em14(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
+void func_09D1E468_em14(Unk089BBD80 *p, s32 a1, s32 a2, u8 a3) {
     if (p->unk6DB != 0) {
         func_09AD0FA8(p);
     } else if (a3 == 3 || a3 == 4) {

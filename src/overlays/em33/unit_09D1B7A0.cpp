@@ -1,5 +1,6 @@
 /* func_09D1B7A0_em33 (em33.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -13,12 +14,12 @@ typedef struct Vec Vec;
 extern "C" {
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E330_em33(Unk09AC46B0 *);
+extern void func_09D1E330_em33(Unk089BB894 *);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
-void func_09D1B7A0_em33(Unk09AC46B0 *p);
+void func_09D1B7A0_em33(Unk089BB894 *p);
 }
 
-void func_09D1B7A0_em33(Unk09AC46B0 *p) {
+void func_09D1B7A0_em33(Unk089BB894 *p) {
     u32 a;
     u32 v;
     u32 d;

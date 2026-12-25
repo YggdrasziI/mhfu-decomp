@@ -3,6 +3,7 @@
  * Same code as func_09D251B8_em02 (src/overlays/em02/unit_09D251B8.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D25FA0_em02 (em02.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -15,13 +16,13 @@ typedef float f32;
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
-extern void func_09D1F000_em02(Unk09AC46B0 *p, s32 idx);
-extern void func_09D1F928_em02(Unk09AC46B0 *p, s32 a1, s32 a2);
-extern void func_09D1F998_em02(Unk09AC46B0 *p, s32 a1, s32 a2);
-void func_09D25FA0_em02(Unk09AC46B0 *p);
+extern void func_09D1F000_em02(Unk089BE6B0 *p, s32 idx);
+extern void func_09D1F928_em02(Unk089BE6B0 *p, s32 a1, s32 a2);
+extern void func_09D1F998_em02(Unk089BE6B0 *p, s32 a1, s32 a2);
+void func_09D25FA0_em02(Unk089BE6B0 *p);
 }
 
-void func_09D25FA0_em02(Unk09AC46B0 *p) {
+void func_09D25FA0_em02(Unk089BE6B0 *p) {
     p->unk4B4 = 5;
     p->unk35E = 5;
     switch (p->unk1D5) {

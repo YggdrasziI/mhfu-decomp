@@ -7,6 +7,7 @@
  * (0, 1, 0) or (0, 3, 0). C++ for the virtual calls. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -15,7 +16,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-void func_09D1E850_em83(Unk09AC46B0 *obj, s32 arg1) {
+void func_09D1E850_em83(Unk089BB4A4 *obj, s32 arg1) {
     obj->unk4B0 = 1.0f;
     obj->unk410 &= ~2;
     obj->unk4B5 = 1;

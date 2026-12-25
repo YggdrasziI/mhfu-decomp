@@ -3,6 +3,7 @@
  * Same code as func_09ADD158_game_task (src/overlays/game_task/unit_09ADD158.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1C298_em33 (em33.ovl, ULES01213) */
 typedef int s32;
@@ -11,15 +12,15 @@ typedef unsigned char u8;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E330_em33(Unk09AC46B0 *);
-void func_09D1C298_em33(Unk09AC46B0 *p);
+extern void func_09D1E330_em33(Unk089BB894 *);
+void func_09D1C298_em33(Unk089BB894 *p);
 }
 
 static inline u8 is_flag_set(Unk09AC46B0 *p) {
     return (p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
-void func_09D1C298_em33(Unk09AC46B0 *p) {
+void func_09D1C298_em33(Unk089BB894 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

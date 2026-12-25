@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1FD98_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -16,7 +17,7 @@ void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC73B0(Unk09AC46B0 *o, s32 i);
 s32 func_09ACF618(Unk09AC46B0 *o, s32 step, s32 max, s32 period);
 
-void func_09D1FD98_em15(Unk09AC46B0 *obj) {
+void func_09D1FD98_em15(Unk089BBC84 *obj) {
     func_09AD8778(obj, 2);
     obj->unk4B6 = 2;
     switch (obj->unk1D5) {

@@ -4,6 +4,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -21,13 +22,13 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
-extern void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
-void func_09D237C8_em01(Unk09AC46B0 *p);
+extern void func_09D1A350_em01(Unk089BBE7C *, s16, s32);
+void func_09D237C8_em01(Unk089BBE7C *p);
 }
 
 #define ANGLE(k) ((u16)(s32)(0.5f + 65536.0f * (f32)((p->unk322 & 1) * 2 + (k)) / 360.0f))
 
-void func_09D237C8_em01(Unk09AC46B0 *p) {
+void func_09D237C8_em01(Unk089BBE7C *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

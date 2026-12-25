@@ -36,7 +36,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern void func_09D1ADA0_em58(Unk09AC46B0 *, Vec *);
+extern void func_09D1ADA0_em58(Unk089BEF04 *, Vec *);
 extern void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
 extern s32 func_0886CDF8(Unk08A62C7C *, s32);
 extern void func_0886CE10(Unk08A62C7C *, s32);
@@ -47,8 +47,8 @@ extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09AD7F00(Unk09AC46B0 *p);
 extern void func_09AD8278(Unk09AC46B0 *p);
 extern void func_09AD8248(Unk09AC46B0 *p);
-extern void func_09D204A0_em58(Unk09AC46B0 *p);
-extern s32 func_09D21448_em58(Unk09AC46B0 *p);
+extern void func_09D204A0_em58(Unk089BEF04 *p);
+extern s32 func_09D21448_em58(Unk089BEF04 *p);
 }
 
 static inline u16 map_id(s32 id, const u16 & d, s32 e) {

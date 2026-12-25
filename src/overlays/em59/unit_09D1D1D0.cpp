@@ -3,6 +3,7 @@
  */
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* Action request filter, group 3; relative of func_09D1C188_em20. */
 
@@ -20,10 +21,10 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09D1D1D0_em59(Unk09AC46B0 *s, s32 a1, u8 a2);
+void func_09D1D1D0_em59(Unk089BF0D8 *s, s32 a1, u8 a2);
 }
 
-void func_09D1D1D0_em59(Unk09AC46B0 *s, s32 a1, u8 a2) {
+void func_09D1D1D0_em59(Unk089BF0D8 *s, s32 a1, u8 a2) {
     Vec v;
 
     s->unk4B0 = 1.0f;

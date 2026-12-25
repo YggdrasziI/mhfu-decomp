@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D23B50_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* func_09D23B50_em59: same shape as func_09D256C0_em14
@@ -22,7 +23,7 @@ extern Unk08A62C7C *D_08A62C7C;
 
 void func_09AC92B0(Unk09AC46B0 *o, s32 a, s32 b);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-void func_09D1D8B8_em59(Unk09AC46B0 *a0);
+void func_09D1D8B8_em59(Unk089BF0D8 *a0);
 void func_0886AB7C(Unk08A62C7C *, Unk09AC46B0 *o);
 u8 func_08864348(float, UnkObj_A_80 *, s32);
 s32 func_09AC93D8(Unk09AC46B0 *o);
@@ -30,7 +31,7 @@ s32 func_09AC9558(Unk09AC46B0 *o);
 u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_09AC9608(Unk09AC46B0 *o);
 
-void func_09D23B50_em59(Unk09AC46B0 *o) {
+void func_09D23B50_em59(Unk089BF0D8 *o) {
     u8 st;
 
     o->unk2BA = 5;

@@ -51,7 +51,7 @@ extern void func_09AC9A58(Unk09AC46B0 *p);
 extern void func_09AD37F8(Unk09AC46B0 *p, s16 n);
 extern void func_09AD8278(Unk09AC46B0 *p);
 extern void func_09AD8248(Unk09AC46B0 *p);
-extern void func_09D2A508_em01(Unk09AC46B0 *p);
+extern void func_09D2A508_em01(Unk089BBE7C *p);
 }
 
 static inline u16 quest_kind(u8 c) {

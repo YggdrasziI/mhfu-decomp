@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D22608_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D22608_em83: four-step state routine on the byte at 0x1D5; each step
  * waits for bit 0 of the halfword at 0xBC to clear. */
@@ -12,12 +13,12 @@ typedef unsigned char u8;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern void func_09D1E850_em83(Unk09AC46B0 *o, s32 a1);
-extern void func_09D1E958_em83(Unk09AC46B0 *o, u8 a1, u8 a2);
-void func_09D22608_em83(Unk09AC46B0 *o);
+extern void func_09D1E850_em83(Unk089BB4A4 *o, s32 a1);
+extern void func_09D1E958_em83(Unk089BB4A4 *o, u8 a1, u8 a2);
+void func_09D22608_em83(Unk089BB4A4 *o);
 }
 
-void func_09D22608_em83(Unk09AC46B0 *o) {
+void func_09D22608_em83(Unk089BB4A4 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

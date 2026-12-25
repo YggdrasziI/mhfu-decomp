@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D25938: module em15 (ULES01213)
@@ -24,10 +25,10 @@ extern u16 func_09AC8AF0(Unk09AC46B0 *, Vec *, Vec *);
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D1E608_em15(Unk09AC46B0 *, u8);
-extern u8 func_09D1EB18_em15(Unk09AC46B0 *);
-extern void func_09D1EBE8_em15(Unk09AC46B0 *);
-void func_09D25938_em15(Unk09AC46B0 *o);
+extern void func_09D1E608_em15(Unk089BBC84 *, u8);
+extern u8 func_09D1EB18_em15(Unk089BBC84 *);
+extern void func_09D1EBE8_em15(Unk089BBC84 *);
+void func_09D25938_em15(Unk089BBC84 *o);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -63,7 +64,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D25938_em15(Unk09AC46B0 *o) {
+void func_09D25938_em15(Unk089BBC84 *o) {
     u8 st;
     f32 d;
 

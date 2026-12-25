@@ -1,6 +1,7 @@
 /* func_09D1A288_em33 (em33.ovl, ULES01213) */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -27,7 +28,7 @@ extern void func_09ACC7B8(Unk09AC46B0 *p);
 extern f32 func_09AD9820(UnkObj_A *s, f32 v);
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09ADA340(UnkObj_A *p);
-void func_09D1A288_em33(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3);
+void func_09D1A288_em33(Unk089BB894 *p, s32 a1, s32 a2, u8 a3);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -67,7 +68,7 @@ static inline u8 is_clear(Unk09AC46B0 *p) {
     return (p->unk6DB != 0) ^ 1;
 }
 
-void func_09D1A288_em33(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
+void func_09D1A288_em33(Unk089BB894 *p, s32 a1, s32 a2, u8 a3) {
     u16 m;
     f32 b;
     f32 d;

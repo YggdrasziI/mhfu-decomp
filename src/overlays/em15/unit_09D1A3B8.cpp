@@ -41,7 +41,7 @@ extern u16 D_09CE5220[];
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_08865A9C(Unk09AC46B0 *, s32);
 extern s32 func_09C400D0(Unk09D1A060 *a0, char *pos, f32 *out, void *rec);
-extern s32 func_09D27C10_em15(Unk09AC46B0 *p, u16 id);
+extern s32 func_09D27C10_em15(Unk089BBC84 *p, u16 id);
 extern void func_09AD4FC0(Unk09AC46B0 *p, s32 a, s32 b);
 extern void func_09AD3128(Unk09AC46B0 *p);
 extern s32 func_09AC9810(Unk09AC46B0 *p);
@@ -63,7 +63,7 @@ extern void func_09AD81B0(Unk09AC46B0 *p);
 extern void func_09AD7F48(Unk09AC46B0 *p, s32 bit);
 extern void func_09AD8278(Unk09AC46B0 *p);
 extern void func_09AD8248(Unk09AC46B0 *p);
-extern void func_09D1AF60_em15(Unk09AC46B0 *p);
+extern void func_09D1AF60_em15(Unk089BBC84 *p);
 }
 
 static inline u16 quest_kind(u8 c) {

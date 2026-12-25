@@ -6,6 +6,7 @@
  * method at vtable +0x88 with (0, 1, 0) or (2, 2, 0) by the byte at +0x280. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -14,7 +15,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
-void func_09D1CD70_em40(Unk09AC46B0 *obj) {
+void func_09D1CD70_em40(Unk089BB798 *obj) {
     obj->unk4B5 = 1;
     if (obj->unk280 == 0) {
         obj->vfunc_88(0, 1, 0);

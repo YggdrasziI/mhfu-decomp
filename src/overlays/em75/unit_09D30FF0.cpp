@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D30FF0_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* State machine on the byte at +0x1D5 (0 to 2) with a countdown at +0x414.
  * VObj is a placeholder class. */
@@ -54,7 +55,7 @@ extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09ACD3F0(UnkObj_A *, s32);
 
-void func_09D30FF0_em75(Unk09AC46B0 *p) {
+void func_09D30FF0_em75(Unk089BB69C *p) {
     func_09AD8778(p, 4);
     switch (p->unk1D5) {
     case 0:

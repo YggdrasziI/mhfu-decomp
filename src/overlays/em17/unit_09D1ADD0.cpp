@@ -1,0 +1,54 @@
+/* unit_09D1ADD0: module em17 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D1ADD0_em17.
+ */
+#include "unk_objects.h"
+#include "unk_kinds.h"
+
+typedef short s16;
+typedef unsigned char u8;
+
+extern "C" {
+void func_09D1ADD0_em17(Unk089BBB88 *p, s16 a1, s16 a2, u8 *e);
+}
+
+void func_09D1ADD0_em17(Unk089BBB88 *p, s16 a1, s16 a2, u8 *e) {
+    switch (a1) {
+    case 0:
+        switch (a2) {
+        case 2:
+            e[3] = 0;
+            break;
+        }
+        break;
+    case 1:
+        switch (a2) {
+        case 1:
+            if (!(p->unk2B8 & 1)) e[3] = 0;
+            break;
+        }
+        break;
+    case 2:
+        switch (a2) {
+        case 4:
+            if (p->unk57C[6].unk6 > 0) e[3] = 0;
+            break;
+        case 5:
+            e[3] = 0;
+            break;
+        case 6:
+            if (!(p->unk2B8 & 1)) e[3] = 0;
+            break;
+        }
+        break;
+    case 3:
+        switch (a2) {
+        case 0:
+            if (p->unk57C[6].unk6 < 2) e[3] = 0;
+            break;
+        case 1:
+            if (p->unk57C[6].unk6 == 0) e[3] = 0;
+            break;
+        }
+        break;
+    }
+}

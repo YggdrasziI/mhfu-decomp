@@ -3,6 +3,7 @@
  * Same code as func_09D202B0_em14 (src/overlays/em14/unit_09D202B0.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1EF98_em17: same shape as func_09D1CFA8_em20 (src/overlays/em20/unit_09D1CFA8.c),
  * the second state only calls a function, without advancing the state.
@@ -14,11 +15,11 @@ typedef unsigned int u32;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E7B8_em17(Unk09AC46B0 *);
-void func_09D1EF98_em17(Unk09AC46B0 *p);
+extern void func_09D1E7B8_em17(Unk089BBB88 *);
+void func_09D1EF98_em17(Unk089BBB88 *p);
 }
 
-void func_09D1EF98_em17(Unk09AC46B0 *p) {
+void func_09D1EF98_em17(Unk089BBB88 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {

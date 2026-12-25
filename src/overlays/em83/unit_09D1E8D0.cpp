@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1E8D0_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* em83 overlay: 0x09D1E8D0-0x09D1E958. */
 
@@ -50,7 +51,7 @@ public:
     virtual void vfunc_88(s32 a, s32 b, s32 c);
 };
 
-extern "C" void func_09D1E8D0_em83(Unk09AC46B0 *obj, s32 arg1) {
+extern "C" void func_09D1E8D0_em83(Unk089BB4A4 *obj, s32 arg1) {
     obj->unk4B0 = 1.0f;
     obj->unk280 = 4;
     obj->unk410 &= ~2;

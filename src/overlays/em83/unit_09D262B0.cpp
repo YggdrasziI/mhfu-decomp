@@ -3,6 +3,7 @@
  * Same code as func_09D26630_em21 (src/overlays/em21/unit_09D26630.cpp) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* func_09D262B0_em83: calls func_09AD8708(obj, 1), then steps the byte state
@@ -29,9 +30,9 @@ u8 func_0886A3AC(Unk08A62C7C *a0, Unk09AC46B0 *o);
 void func_09ACC480(Unk09AC46B0 *o);
 void func_09AD86F8(Unk09AC46B0 *o);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-void func_09D1E958_em83(Unk09AC46B0 *o, u8 a, u8 b);
+void func_09D1E958_em83(Unk089BB4A4 *o, u8 a, u8 b);
 
-void func_09D262B0_em83(Unk09AC46B0 *obj) {
+void func_09D262B0_em83(Unk089BB4A4 *obj) {
     u8 st;
 
     func_09AD8708(obj, 1);

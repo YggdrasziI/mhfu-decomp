@@ -13,13 +13,13 @@ typedef int s32;
 typedef float f32;
 
 extern "C" {
-extern void func_09D1E460_em21(Unk09AC46B0 *, u8, u8);
+extern void func_09D1E460_em21(Unk089BB990 *, u8, u8);
 extern void func_08865E40(Unk09AC46B0 *);
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern void func_09AC8DE0(Unk09AC46B0 *, s32 *);
-extern void func_09D28560_em21(Unk09AC46B0 *, f32);
-extern u8 func_09D288F0_em21(Unk09AC46B0 *, u8);
-extern void func_09D1E418_em21(Unk09AC46B0 *);
+extern void func_09D28560_em21(Unk089BB990 *, f32);
+extern u8 func_09D288F0_em21(Unk089BB990 *, u8);
+extern void func_09D1E418_em21(Unk089BB990 *);
 }
 
 extern "C" void func_09D231D8_em21(Unk089BB990 *p) {

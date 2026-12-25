@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D3DCF0_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -18,7 +19,7 @@ extern "C" {
 
 void func_09ABAEF0(Unk09AC46B0 *o);
 
-void func_09D3DCF0_em75(Unk09AC46B0 *o) {
+void func_09D3DCF0_em75(Unk089BB69C *o) {
     if (o->unk1E8 == 0x4C || o->unk1E8 == 0x58) {
         if (o->unk280 == 1) {
             return;

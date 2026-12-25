@@ -3,6 +3,7 @@
  * Same code as func_09D23A88_em15 (src/overlays/em15/unit_09D23A88.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -16,12 +17,12 @@ typedef struct {
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AD7A08(Unk09AC46B0 *, Vec4 *, s32);
-extern void func_09D1EC28_em15(Unk09AC46B0 *);
-void func_09D24928_em15(Unk09AC46B0 *p);
+extern void func_09D1EC28_em15(Unk089BBC84 *);
+void func_09D24928_em15(Unk089BBC84 *p);
 }
 
 /* func_09D24928_em15 (em15.ovl, ULES01213) */
-void func_09D24928_em15(Unk09AC46B0 *p) {
+void func_09D24928_em15(Unk089BBC84 *p) {
     Vec4 pos;
 
     p->unk529 = 5;

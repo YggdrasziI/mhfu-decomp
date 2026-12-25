@@ -20,7 +20,7 @@ extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern void func_09AC8CF8(Unk09AC46B0 *, s32 *);
 extern void func_09AC8DE0(Unk09AC46B0 *, s32 *);
 extern void func_09ACD3F0(Unk09AC46B0 *, s32);
-extern void func_09D28560_em21(Unk09AC46B0 *, f32);
+extern void func_09D28560_em21(Unk089BB990 *, f32);
 }
 
 extern "C" void func_09D250B0_em21(Unk089BB990 *p) {

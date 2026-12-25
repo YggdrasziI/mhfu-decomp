@@ -7,6 +7,7 @@
  * virtual method at vtable +0x88 with (2, 0, 0). C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -14,9 +15,9 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern "C" {
-void func_09D1A200_em83(Unk09AC46B0 *o, s32 a);
+void func_09D1A200_em83(Unk089BB4A4 *o, s32 a);
 
-void func_09D1A318_em83(Unk09AC46B0 *obj, s32 arg1) {
+void func_09D1A318_em83(Unk089BB4A4 *obj, s32 arg1) {
     func_09D1A200_em83(obj, arg1);
     obj->unk280 = 4;
     obj->vfunc_88(2, 0, 0);

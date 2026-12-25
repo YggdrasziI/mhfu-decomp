@@ -7,6 +7,7 @@
  * a matching device, not evidence of the original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
@@ -32,7 +33,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern void func_09D1F4A0_em02(Unk09AC46B0 *p);
+extern void func_09D1F4A0_em02(Unk089BE6B0 *p);
 extern void func_09AD3128(Unk09AC46B0 *p);
 extern void func_09AD4FC0(Unk09AC46B0 *p, s32 a, s32 b);
 extern void func_09AD37F8(Unk09AC46B0 *p, s16 n);
@@ -47,7 +48,7 @@ extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_08813B3C(Unk089CBBE4 *, Unk09AC46B0 *);
 extern void func_09AD8278(Unk09AC46B0 *p);
 extern void func_09AD8248(Unk09AC46B0 *p);
-extern void func_09D1E5B0_em02(Unk09AC46B0 *p);
+extern void func_09D1E5B0_em02(Unk089BE6B0 *p);
 }
 
 static inline s32 flag20(Unk09AC46B0 *p) {
@@ -119,7 +120,7 @@ static inline u16 conv_id2(u16 id) {
     return base_id2(id);
 }
 
-extern "C" void func_09D1A440_em02(Unk09AC46B0 *p) {
+extern "C" void func_09D1A440_em02(Unk089BE6B0 *p) {
     s32 out;
     u8 i;
     u16 id;

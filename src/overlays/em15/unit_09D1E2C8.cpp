@@ -3,6 +3,7 @@
  */
 #include "unk_player.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -23,7 +24,7 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09D1E2C8_em15(Unk09AC46B0 *p, s32 a1, u8 a2);
+void func_09D1E2C8_em15(Unk089BBC84 *p, s32 a1, u8 a2);
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -73,7 +74,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1E2C8_em15(Unk09AC46B0 *p, s32 a1, u8 a2) {
+void func_09D1E2C8_em15(Unk089BBC84 *p, s32 a1, u8 a2) {
     Vec v;
     f32 d;
 

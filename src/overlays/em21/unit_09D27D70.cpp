@@ -3,6 +3,7 @@
  * Same code as func_09ADF818_game_task (src/overlays/game_task/unit_09ADF818.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -18,10 +19,10 @@ extern s8 D_089AA1C8[];
 UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 s32 func_08866284(UnkObj_A *);
 void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-void func_09D27D70_em21(Unk09AC46B0 *arg0, s32 arg1, s32 arg2);
+void func_09D27D70_em21(Unk089BB990 *arg0, s32 arg1, s32 arg2);
 }
 
-void func_09D27D70_em21(Unk09AC46B0 *arg0, s32 arg1, s32 arg2) {
+void func_09D27D70_em21(Unk089BB990 *arg0, s32 arg1, s32 arg2) {
     Vec v;
     UnkObj_A_80_110 *m;
 

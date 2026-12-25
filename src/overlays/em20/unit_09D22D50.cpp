@@ -3,6 +3,7 @@
  * Same code as func_09D230B8_em14 (src/overlays/em14/unit_09D230B8.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D22D50_em20: two-state machine on the u8 at +0x1D5. */
 typedef unsigned char u8;
@@ -12,11 +13,11 @@ typedef unsigned int u32;
 
 extern "C" {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D24E30_em20(Unk09AC46B0 *);
-void func_09D22D50_em20(Unk09AC46B0 *p);
+extern void func_09D24E30_em20(Unk089BBA8C *);
+void func_09D22D50_em20(Unk089BBA8C *p);
 }
 
-void func_09D22D50_em20(Unk09AC46B0 *p) {
+void func_09D22D50_em20(Unk089BBA8C *p) {
     u8 s = p->unk1D5;
 
     switch (s) {

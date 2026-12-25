@@ -3,34 +3,35 @@
  * Dispatches on the state byte at 0x299 (jump table, 108 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
 extern "C" {
-void func_09D2C470_em75(Unk09AC46B0 *);
-void func_09D2C550_em75(Unk09AC46B0 *);
-void func_09D2C688_em75(Unk09AC46B0 *);
-void func_09D2C958_em75(Unk09AC46B0 *);
-void func_09D2CA90_em75(Unk09AC46B0 *, s8);
-void func_09D2CC10_em75(Unk09AC46B0 *);
-void func_09D2CCD8_em75(Unk09AC46B0 *);
-void func_09D2CD60_em75(Unk09AC46B0 *);
-void func_09D2CDE8_em75(Unk09AC46B0 *, s32);
-void func_09D2D0F8_em75(Unk09AC46B0 *);
-void func_09D2D228_em75(Unk09AC46B0 *, s32);
-void func_09D2D5C0_em75(Unk09AC46B0 *);
-void func_09D2D818_em75(Unk09AC46B0 *, s32);
-void func_09D2DC40_em75(Unk09AC46B0 *, s32);
-void func_09D2DE18_em75(Unk09AC46B0 *, s32);
-void func_09D2E088_em75(Unk09AC46B0 *, s32, s8);
-void func_09D2E228_em75(Unk09AC46B0 *, s32, s32, s32);
-void func_09D2E4A8_em75(Unk09AC46B0 *, s32, s32, s32, s32);
-void func_09D34528_em75(Unk09AC46B0 *obj);
+void func_09D2C470_em75(Unk089BB69C *);
+void func_09D2C550_em75(Unk089BB69C *);
+void func_09D2C688_em75(Unk089BB69C *);
+void func_09D2C958_em75(Unk089BB69C *);
+void func_09D2CA90_em75(Unk089BB69C *, s8);
+void func_09D2CC10_em75(Unk089BB69C *);
+void func_09D2CCD8_em75(Unk089BB69C *);
+void func_09D2CD60_em75(Unk089BB69C *);
+void func_09D2CDE8_em75(Unk089BB69C *, s32);
+void func_09D2D0F8_em75(Unk089BB69C *);
+void func_09D2D228_em75(Unk089BB69C *, s32);
+void func_09D2D5C0_em75(Unk089BB69C *);
+void func_09D2D818_em75(Unk089BB69C *, s32);
+void func_09D2DC40_em75(Unk089BB69C *, s32);
+void func_09D2DE18_em75(Unk089BB69C *, s32);
+void func_09D2E088_em75(Unk089BB69C *, s32, s8);
+void func_09D2E228_em75(Unk089BB69C *, s32, s32, s32);
+void func_09D2E4A8_em75(Unk089BB69C *, s32, s32, s32, s32);
+void func_09D34528_em75(Unk089BB69C *obj);
 }
 
-void func_09D34528_em75(Unk09AC46B0 *obj) {
+void func_09D34528_em75(Unk089BB69C *obj) {
     switch (obj->unk299) {
     case 0:
         func_09D2C470_em75(obj);

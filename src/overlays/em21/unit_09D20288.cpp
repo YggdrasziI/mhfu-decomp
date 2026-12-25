@@ -12,6 +12,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -24,9 +25,9 @@ extern char D_09D2B8C8_em21[];
 extern "C" {
 void func_09AD9DD0(Unk09AC46B0 *o, char *a1);
 u8 func_09AD9DE0(Unk09AC46B0 *o, char *a1);
-void func_09D1E460_em21(Unk09AC46B0 *o, u8 a, u8 b);
+void func_09D1E460_em21(Unk089BB990 *o, u8 a, u8 b);
 
-void func_09D20288_em21(Unk09AC46B0 *o) {
+void func_09D20288_em21(Unk089BB990 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

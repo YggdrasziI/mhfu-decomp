@@ -2,27 +2,28 @@
  * Bounds (hypothesis): one function, func_09D27650_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* Dispatches on the state byte at 0x299 (jump table jtbl_09D31D20_em15, 22 words). */
 
 
 extern "C" {
-void func_09D24A40_em15(Unk09AC46B0 *obj);
-void func_09D24AD8_em15(Unk09AC46B0 *obj);
-void func_09D24C50_em15(Unk09AC46B0 *obj);
-void func_09D24CE8_em15(Unk09AC46B0 *obj);
-void func_09D24D80_em15(Unk09AC46B0 *obj, unsigned char arg);
-void func_09D25028_em15(Unk09AC46B0 *obj);
-void func_09D251A0_em15(Unk09AC46B0 *obj);
-void func_09D252E0_em15(Unk09AC46B0 *obj);
-void func_09D253E0_em15(Unk09AC46B0 *obj);
-void func_09D25528_em15(Unk09AC46B0 *obj, unsigned char arg);
-void func_09D256F0_em15(Unk09AC46B0 *obj);
-void func_09D257E8_em15(Unk09AC46B0 *obj);
-void func_09D27650_em15(Unk09AC46B0 *obj);
+void func_09D24A40_em15(Unk089BBC84 *obj);
+void func_09D24AD8_em15(Unk089BBC84 *obj);
+void func_09D24C50_em15(Unk089BBC84 *obj);
+void func_09D24CE8_em15(Unk089BBC84 *obj);
+void func_09D24D80_em15(Unk089BBC84 *obj, unsigned char arg);
+void func_09D25028_em15(Unk089BBC84 *obj);
+void func_09D251A0_em15(Unk089BBC84 *obj);
+void func_09D252E0_em15(Unk089BBC84 *obj);
+void func_09D253E0_em15(Unk089BBC84 *obj);
+void func_09D25528_em15(Unk089BBC84 *obj, unsigned char arg);
+void func_09D256F0_em15(Unk089BBC84 *obj);
+void func_09D257E8_em15(Unk089BBC84 *obj);
+void func_09D27650_em15(Unk089BBC84 *obj);
 }
 
-void func_09D27650_em15(Unk09AC46B0 *obj) {
+void func_09D27650_em15(Unk089BBC84 *obj) {
     switch (obj->unk299) {
     case 0:
         func_09D24A40_em15(obj);

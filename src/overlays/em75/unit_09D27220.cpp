@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D27220_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -15,7 +16,7 @@ extern "C" {
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC73B0(Unk09AC46B0 *o, s32 i);
 
-void func_09D27220_em75(Unk09AC46B0 *obj, s32 a1) {
+void func_09D27220_em75(Unk089BB69C *obj, s32 a1) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;
