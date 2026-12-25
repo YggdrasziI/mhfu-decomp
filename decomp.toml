@@ -1815,7 +1815,9 @@ section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 [compiler]
 name = "mwccpsp_3.0.1_219"
 exe = "mwccpsp.exe"
-flags = "-O4 -opt nointrinsics -sdatathreshold 0 -inline bottomup"
+# -RTTI off: the first word of the virtual tables of the monsters and of their base classes is 0, and
+# with RTTI the compiler puts the address of the type there.
+flags = "-O4 -opt nointrinsics -sdatathreshold 0 -inline bottomup -RTTI off"
 # The virtual functions of the C++ classes are member functions, named by address like the
 # rest (Unk089BB894::func_09D1EF60_em33): their symbol gets that name without the class and
 # the types (compile.py --plain-members), as the splits, the symbols and objdiff have it.

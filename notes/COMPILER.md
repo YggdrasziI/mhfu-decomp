@@ -499,6 +499,12 @@ regression (1970 functions, no NonMatching unit changed). The choice of
 `bottomup` over `level=3` is not proven; a function whose inline chain is
 deeper than the level would tell them apart.
 
+### No RTTI (2026-12-25)
+
+The first word of the virtual tables of the monsters and of their base classes (`D_089BAB44`, `D_089BBF78`, the 35 tables of
+the kinds) is 0. With its default flags the compiler puts the address of the type (`__RTTI__<class>`) there; with `-RTTI off`
+the word is 0. The build flags carry it since: every object keeps its code.
+
 ## Variable arguments (2026-11-22)
 
 mwccpsp 3.0.1 ships no `stdarg.h`. Its executable holds the names
