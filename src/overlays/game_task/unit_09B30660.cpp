@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B30660_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B30660_game_task: forwards to func_09AD0548_game_task (tail call). */
 #pragma optimize_for_size off
@@ -10,6 +11,6 @@
 
 extern "C" void func_09AD0548_game_task(Unk09AC46B0 *self);
 
-extern "C" void func_09B30660_game_task(Unk09AC46B0 *self) {
-    func_09AD0548_game_task(self);
+void Unk089BCC44::func_09B30660_game_task() {
+    func_09AD0548_game_task(this);
 }

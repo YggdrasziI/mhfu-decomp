@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_kinds.h"
 
 /* func_09AE57A8_game_task (game_task.ovl, ULES01213)
  *
@@ -76,214 +77,214 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" void func_09AE57A8_game_task(Unk09AC46B0 *p) {
+void Unk089BC26C::func_09AE57A8_game_task() {
     s32 out;
     u16 id;
     f32 t;
 
-    func_09AC9810_game_task(p);
-    func_09AD3128_game_task(p);
-    if ((u8)func_08865BAC(p) == 1) {
-        if ((s32)((p->unk410 & 0x40) != 0) == 0 && p->unk280 == 4) {
-            if ((u8)func_09AE8C80_game_task(p) == 0) {
-                func_09AE93A8_game_task(p);
+    func_09AC9810_game_task(this);
+    func_09AD3128_game_task(this);
+    if ((u8)func_08865BAC(this) == 1) {
+        if ((s32)((this->unk410 & 0x40) != 0) == 0 && this->unk280 == 4) {
+            if ((u8)func_09AE8C80_game_task(this) == 0) {
+                func_09AE93A8_game_task(this);
             }
-        } else if ((s32)((bool)(p->unk410 & 0x40)) == 0 && p->unk280 == 0) {
-            if ((u8)func_09AE8C80_game_task(p) == 1) {
-                func_09AE93E8_game_task(p);
+        } else if ((s32)((bool)(this->unk410 & 0x40)) == 0 && this->unk280 == 0) {
+            if ((u8)func_09AE8C80_game_task(this) == 1) {
+                func_09AE93E8_game_task(this);
             }
         }
     }
-    if (p->unk52D != 1 && (s32)((p->unk638 & 0x20) != 0) == 0 && p->unk1E8 == 8 &&
-        p->unk4AE != 1) {
-        func_09AD35A8_game_task(p);
+    if (this->unk52D != 1 && (s32)((this->unk638 & 0x20) != 0) == 0 && this->unk1E8 == 8 &&
+        this->unk4AE != 1) {
+        func_09AD35A8_game_task(this);
     }
-    switch ((u8)func_09AC7908_game_task(p, &out)) {
+    switch ((u8)func_09AC7908_game_task(this, &out)) {
     case 1:
     case 2:
-        if (p->unk5F0 != 0) {
-            p->vfunc_88(5, 1, 2);
+        if (this->unk5F0 != 0) {
+            this->vfunc_88(5, 1, 2);
             break;
         }
-        switch (p->unk280) {
+        switch (this->unk280) {
         case 4:
         case 1:
-            p->vfunc_88(5, 2, 2);
+            this->vfunc_88(5, 2, 2);
             break;
         case 2:
-            if (p->unk204 >= p->unk2A0) {
-                p->vfunc_88(5, 5, 2);
+            if (this->unk204 >= this->unk2A0) {
+                this->vfunc_88(5, 5, 2);
             } else {
-                p->vfunc_88(5, 2, 2);
+                this->vfunc_88(5, 2, 2);
             }
             break;
         case 0:
         default:
-            p->vfunc_88(5, 0, 2);
+            this->vfunc_88(5, 0, 2);
             break;
         }
         break;
     case 17:
-        if (p->unk280 == 4) {
-            func_09ACC930_game_task(p);
+        if (this->unk280 == 4) {
+            func_09ACC930_game_task(this);
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 0x16) {
+        if (this->unk298 == 4 && this->unk299 == 0x16) {
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 0x17) {
+        if (this->unk298 == 4 && this->unk299 == 0x17) {
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 6) {
+        if (this->unk298 == 4 && this->unk299 == 6) {
             break;
         }
-        func_09AD8550_game_task(p);
-        if ((u16)(p->unk360 - p->unk1F4) > 0x8000) {
-            p->vfunc_88(4, 0x16, 2);
+        func_09AD8550_game_task(this);
+        if ((u16)(this->unk360 - this->unk1F4) > 0x8000) {
+            this->vfunc_88(4, 0x16, 2);
         } else {
-            p->vfunc_88(4, 0x17, 2);
+            this->vfunc_88(4, 0x17, 2);
         }
         break;
     case 18:
-        func_09AD81B0_game_task(p);
-        p->vfunc_88(4, 0x15, 2);
+        func_09AD81B0_game_task(this);
+        this->vfunc_88(4, 0x15, 2);
         break;
     case 15:
-        if (p->unk280 == 4) {
-            p->vfunc_88(4, 0x12, 2);
+        if (this->unk280 == 4) {
+            this->vfunc_88(4, 0x12, 2);
         }
         break;
     case 5:
-        if (p->unk298 == 4 && p->unk299 == 6) {
+        if (this->unk298 == 4 && this->unk299 == 6) {
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 0x11) {
+        if (this->unk298 == 4 && this->unk299 == 0x11) {
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 0x12) {
+        if (this->unk298 == 4 && this->unk299 == 0x12) {
             break;
         }
-        p->vfunc_88(4, 6, 2);
+        this->vfunc_88(4, 6, 2);
         break;
     case 6:
-        if (!(p->unk298 == 4 && p->unk299 == 0xB) && !(p->unk298 == 4 && p->unk299 == 6) &&
-            !(p->unk298 == 4 && p->unk299 == 7) && p->unk280 == 1) {
-            func_09AC9A20_game_task(p);
-            p->vfunc_88(4, 7, 2);
+        if (!(this->unk298 == 4 && this->unk299 == 0xB) && !(this->unk298 == 4 && this->unk299 == 6) &&
+            !(this->unk298 == 4 && this->unk299 == 7) && this->unk280 == 1) {
+            func_09AC9A20_game_task(this);
+            this->vfunc_88(4, 7, 2);
             break;
         }
-        if (!(p->unk298 == 4 && p->unk299 == 0xB) && !(p->unk298 == 4 && p->unk299 == 6) &&
-            !(p->unk298 == 4 && p->unk299 == 7) && p->unk280 == 0) {
-            func_09AC9A20_game_task(p);
-            p->vfunc_88(4, 0xB, 2);
+        if (!(this->unk298 == 4 && this->unk299 == 0xB) && !(this->unk298 == 4 && this->unk299 == 6) &&
+            !(this->unk298 == 4 && this->unk299 == 7) && this->unk280 == 0) {
+            func_09AC9A20_game_task(this);
+            this->vfunc_88(4, 0xB, 2);
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 6) {
+        if (this->unk298 == 4 && this->unk299 == 6) {
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 0x11) {
+        if (this->unk298 == 4 && this->unk299 == 0x11) {
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 0x12) {
+        if (this->unk298 == 4 && this->unk299 == 0x12) {
             break;
         }
-        if (p->unk280 == 4) {
-            func_09AC9A20_game_task(p);
-            p->vfunc_88(4, 0x11, 2);
+        if (this->unk280 == 4) {
+            func_09AC9A20_game_task(this);
+            this->vfunc_88(4, 0x11, 2);
         }
         break;
     case 7:
-        p->vfunc_88(6, 2, 2);
+        this->vfunc_88(6, 2, 2);
         break;
     case 8:
-        if (!(p->unk298 == 4 && p->unk299 == 6) && !(p->unk298 == 4 && p->unk299 == 0x11) &&
-            !(p->unk298 == 4 && p->unk299 == 0x12) && p->unk280 == 4) {
-            p->vfunc_88(4, 0x11, 2);
+        if (!(this->unk298 == 4 && this->unk299 == 6) && !(this->unk298 == 4 && this->unk299 == 0x11) &&
+            !(this->unk298 == 4 && this->unk299 == 0x12) && this->unk280 == 4) {
+            this->vfunc_88(4, 0x11, 2);
             break;
         }
-        if (!(p->unk298 == 0 && p->unk299 == 0xE) && !(p->unk298 == 4 && p->unk299 == 6) &&
-            p->unk280 == 1) {
-            func_09AC9A58_game_task(p);
-            p->vfunc_88(0, 0xE, 2);
+        if (!(this->unk298 == 0 && this->unk299 == 0xE) && !(this->unk298 == 4 && this->unk299 == 6) &&
+            this->unk280 == 1) {
+            func_09AC9A58_game_task(this);
+            this->vfunc_88(0, 0xE, 2);
             break;
         }
-        if (p->unk298 == 0 && p->unk299 == 5) {
+        if (this->unk298 == 0 && this->unk299 == 5) {
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 6) {
+        if (this->unk298 == 4 && this->unk299 == 6) {
             break;
         }
-        if (p->unk280 == 0) {
-            func_09AC9A58_game_task(p);
-            p->vfunc_88(0, 5, 2);
+        if (this->unk280 == 0) {
+            func_09AC9A58_game_task(this);
+            this->vfunc_88(0, 5, 2);
         }
         break;
     case 10:
-        switch (p->unk299) {
+        switch (this->unk299) {
         case 5:
-            p->vfunc_88(0, 6, 2);
-            p->unk4B5 = 0;
+            this->vfunc_88(0, 6, 2);
+            this->unk4B5 = 0;
             break;
         case 0xE:
-            p->vfunc_88(0, 0xF, 2);
-            p->unk4B5 = 0;
+            this->vfunc_88(0, 0xF, 2);
+            this->unk4B5 = 0;
             break;
         case 0x12:
-            p->vfunc_88(0, 0x13, 2);
-            p->unk4B5 = 0;
+            this->vfunc_88(0, 0x13, 2);
+            this->unk4B5 = 0;
             break;
         case 0x29:
-            p->vfunc_88(0, 0x2A, 2);
-            p->unk4B5 = 0;
+            this->vfunc_88(0, 0x2A, 2);
+            this->unk4B5 = 0;
             break;
         }
         break;
     case 12:
     case 16:
-        switch (p->unk280) {
+        switch (this->unk280) {
         case 0:
         case 3:
-            switch (p->unk286) {
+            switch (this->unk286) {
             case 0:
             case 7:
-                p->vfunc_88(4, 0, 2);
+                this->vfunc_88(4, 0, 2);
                 break;
             case 5:
             case 6:
-                p->vfunc_88(4, 2, 2);
+                this->vfunc_88(4, 2, 2);
                 break;
             case 1:
             case 2:
-                p->vfunc_88(4, 3, 2);
+                this->vfunc_88(4, 3, 2);
                 break;
             default:
-                if ((s32)(p->unk57C[p->unk286].unk6 < 2) == 0) {
-                    if (p->unk286 != 3) {
-                        p->vfunc_88(4, 5, 2);
+                if ((s32)(this->unk57C[this->unk286].unk6 < 2) == 0) {
+                    if (this->unk286 != 3) {
+                        this->vfunc_88(4, 5, 2);
                     } else {
-                        p->vfunc_88(4, 0x14, 2);
+                        this->vfunc_88(4, 0x14, 2);
                     }
                 } else {
-                    p->vfunc_88(4, 1, 2);
+                    this->vfunc_88(4, 1, 2);
                 }
                 break;
             }
             break;
         case 1:
-            p->vfunc_88(4, 4, 2);
+            this->vfunc_88(4, 4, 2);
             break;
         case 2:
-            p->vfunc_88(4, 6, 2);
+            this->vfunc_88(4, 6, 2);
             break;
         case 4:
-            p->vfunc_88(4, 0x11, 2);
+            this->vfunc_88(4, 0x11, 2);
             break;
         }
         break;
     case 13:
-        if (p->unk280 != 2) {
-            p->vfunc_88(4, 0, 2);
-            p->unk4B5 = 0;
+        if (this->unk280 != 2) {
+            this->vfunc_88(4, 0, 2);
+            this->unk4B5 = 0;
         }
         break;
     case 0:
@@ -295,42 +296,42 @@ extern "C" void func_09AE57A8_game_task(Unk09AC46B0 *p) {
         break;
     }
     if (D_089CC438->unk6AF12 == 0x2784 && (u8)func_0884FB38(D_089CC438, 0x144) == 0 &&
-        conv_id(p->unk29A) == 0x91) {
-        id = p->unk29A;
-        if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && p->unk298 != 6) {
-            if (p->unk1E8 == 8) {
-                p->vfunc_88(6, 0, 1);
+        conv_id(this->unk29A) == 0x91) {
+        id = this->unk29A;
+        if (id == D_089CC438->unk6AF0E && D_089CC438->unk422 == 1 && this->unk298 != 6) {
+            if (this->unk1E8 == 8) {
+                this->vfunc_88(6, 0, 1);
             } else {
-                p->vfunc_88(6, 1, 1);
+                this->vfunc_88(6, 1, 1);
             }
         }
     } else {
-        func_09AD8278_game_task(p);
+        func_09AD8278_game_task(this);
     }
-    func_09AD8248_game_task(p);
-    func_09AE63E8_game_task(p);
-    if (p->unk4B7 != 0) {
-        func_09AE63E8_game_task(p);
-        p->unk4B7 = 0;
+    func_09AD8248_game_task(this);
+    func_09AE63E8_game_task(this);
+    if (this->unk4B7 != 0) {
+        func_09AE63E8_game_task(this);
+        this->unk4B7 = 0;
     }
-    if ((s32)((p->unk410 & 0x40) != 0) != 0 || (s32)((p->unk410 & 0x20) != 0) != 0) {
-        if (p->unk29A == D_089CC438->unk6AF0E) {
-            if (p->unk280 == 4) {
-                if (p->unk204 > p->unk2A0 - p->unk2A8) {
-                    p->unk204 = p->unk2A0 - p->unk2A8;
+    if ((s32)((this->unk410 & 0x40) != 0) != 0 || (s32)((this->unk410 & 0x20) != 0) != 0) {
+        if (this->unk29A == D_089CC438->unk6AF0E) {
+            if (this->unk280 == 4) {
+                if (this->unk204 > this->unk2A0 - this->unk2A8) {
+                    this->unk204 = this->unk2A0 - this->unk2A8;
                 }
-                t = p->unk2A0 - 1000.0f;
-                if (p->unk2CC >= t) {
-                    p->unk2CC = t;
+                t = this->unk2A0 - 1000.0f;
+                if (this->unk2CC >= t) {
+                    this->unk2CC = t;
                 }
-                if (p->unk204 < p->unk2CC) {
-                    p->unk204 = p->unk2CC;
+                if (this->unk204 < this->unk2CC) {
+                    this->unk204 = this->unk2CC;
                 }
             }
-            if (p->unk280 == 0) {
-                p->unk2CC = p->unk2A0;
-                if (p->unk204 < p->unk2CC) {
-                    p->unk204 = p->unk2CC;
+            if (this->unk280 == 0) {
+                this->unk2CC = this->unk2A0;
+                if (this->unk204 < this->unk2CC) {
+                    this->unk204 = this->unk2CC;
                 }
             }
         }

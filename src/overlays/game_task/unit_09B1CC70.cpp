@@ -23,24 +23,24 @@ extern void func_09AD8248_game_task(Unk09AC46B0 *p);
 extern void func_09B1CD58_game_task(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09B1CC70_game_task(Unk089BCA4C *p) {
+void Unk089BCA4C::func_09B1CC70_game_task() {
     s32 out;
 
-    p->unk4B6 = 2;
-    if (p->unk790.unk4 != 0) {
-        p->unk4C0 = 10;
+    this->unk4B6 = 2;
+    if (this->unk790.unk4 != 0) {
+        this->unk4C0 = 10;
     }
-    switch ((u8)func_09AC7908_game_task(p, &out)) {
+    switch ((u8)func_09AC7908_game_task(this, &out)) {
     case 1:
-        func_09AC8630_game_task(p, 5, 0);
+        func_09AC8630_game_task(this, 5, 0);
         break;
     case 12:
     case 13:
-        func_09AC8630_game_task(p, 4, 0);
-        func_09AD3B10_game_task(p, 0);
+        func_09AC8630_game_task(this, 4, 0);
+        func_09AD3B10_game_task(this, 0);
         break;
     case 17:
-        func_09ACC930_game_task(p);
+        func_09ACC930_game_task(this);
         break;
     case 0:
     case 2:
@@ -59,11 +59,11 @@ extern "C" void func_09B1CC70_game_task(Unk089BCA4C *p) {
     case 18:
         break;
     }
-    func_09AD8278_game_task(p);
-    func_09AD8248_game_task(p);
-    func_09B1CD58_game_task(p);
-    if (p->unk4B7 != 0) {
-        func_09B1CD58_game_task(p);
-        p->unk4B7 = 0;
+    func_09AD8278_game_task(this);
+    func_09AD8248_game_task(this);
+    func_09B1CD58_game_task(this);
+    if (this->unk4B7 != 0) {
+        func_09B1CD58_game_task(this);
+        this->unk4B7 = 0;
     }
 }

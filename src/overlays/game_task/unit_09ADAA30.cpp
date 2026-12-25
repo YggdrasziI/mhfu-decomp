@@ -34,6 +34,7 @@ typedef unsigned int u32;
 
 #include "unk_game.h"
 #include "unk_records.h"
+#include "unk_kinds.h"
 
 typedef struct {
     u8 pad0 : 2;
@@ -105,7 +106,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id, id, id);
 }
 
-extern "C" void func_09ADAA30_game_task(Unk09AC46B0 *p) {
+void Unk089BC074::func_09ADAA30_game_task() {
     u8 hit;
     u8 down;
     u8 near;
@@ -118,12 +119,12 @@ extern "C" void func_09ADAA30_game_task(Unk09AC46B0 *p) {
     hit = 0;
     down = 0;
     near = 0;
-    func_09AC9810_game_task(p);
-    if (p->unk544 != 1) {
-        if (p->unk298 != 6) {
+    func_09AC9810_game_task(this);
+    if (this->unk544 != 1) {
+        if (this->unk298 != 6) {
             for (i = 0; i < 20; i++) {
                 e = get_entry(D_09C121B0_game_task, i);
-                if (e != 0 && (s32)(p->unk29A == e->unk29A) != 0) {
+                if (e != 0 && (s32)(this->unk29A == e->unk29A) != 0) {
                     if (((Flags *)D_09BB89B0_game_task[e->unk1E8].unk5C)->f2) {
                         if (e->unk4B9 == 1) {
                             hit = 1;
@@ -139,54 +140,54 @@ extern "C" void func_09ADAA30_game_task(Unk09AC46B0 *p) {
                 }
             }
             if (hit != 0 || (near != 0 && down != 0)) {
-                func_09AD0F70_game_task(p, 1, 0x90);
-                func_09ABAEF0_game_task(p);
-                p->unk4B5 = 1;
+                func_09AD0F70_game_task(this, 1, 0x90);
+                func_09ABAEF0_game_task(this);
+                this->unk4B5 = 1;
             }
         }
     }
-    switch ((u8)func_09AC7908_game_task(p, &out)) {
+    switch ((u8)func_09AC7908_game_task(this, &out)) {
     case 1:
     case 2:
-        p->vfunc_88(5, 0, 2);
+        this->vfunc_88(5, 0, 2);
         break;
     case 6:
-        func_09AC9A20_game_task(p);
-        p->vfunc_88(4, 3, 2);
+        func_09AC9A20_game_task(this);
+        this->vfunc_88(4, 3, 2);
         break;
     case 8:
-        func_09AC9A58_game_task(p);
-        p->vfunc_88(0, 8, 2);
+        func_09AC9A58_game_task(this);
+        this->vfunc_88(0, 8, 2);
         break;
     case 10:
-        p->vfunc_88(4, 5, 2);
+        this->vfunc_88(4, 5, 2);
         break;
     case 12:
     case 13:
-        d = p->unk360 - p->unk1F4;
-        if ((u16)(d - 0x4000) < 0x8000 && p->unk57C[0].unk4 > 0 && p->unk280 == 0) {
+        d = this->unk360 - this->unk1F4;
+        if ((u16)(d - 0x4000) < 0x8000 && this->unk57C[0].unk4 > 0 && this->unk280 == 0) {
             if ((u16)d < 0x8000) {
-                p->vfunc_88(4, 0, 2);
+                this->vfunc_88(4, 0, 2);
             } else {
-                p->vfunc_88(4, 1, 2);
+                this->vfunc_88(4, 1, 2);
             }
         } else {
-            p->vfunc_88(4, 2, 2);
+            this->vfunc_88(4, 2, 2);
         }
         break;
     case 14:
-        if (p->unk280 == 0) {
-            d = (u16)(p->unk360 - p->unk1F4);
-            p->unk4B5 = 0;
+        if (this->unk280 == 0) {
+            d = (u16)(this->unk360 - this->unk1F4);
+            this->unk4B5 = 0;
             if (d < 0x8000) {
-                p->vfunc_88(4, 0, 2);
+                this->vfunc_88(4, 0, 2);
             } else {
-                p->vfunc_88(4, 1, 2);
+                this->vfunc_88(4, 1, 2);
             }
         }
         break;
     case 17:
-        func_09ACC930_game_task(p);
+        func_09ACC930_game_task(this);
         break;
     case 0:
     case 3:
@@ -200,24 +201,24 @@ extern "C" void func_09ADAA30_game_task(Unk09AC46B0 *p) {
     case 18:
         break;
     }
-    if (p->unk544 != 1 && (u8)func_09AD41B8_game_task(p) == 1) {
-        func_09AD0F70_game_task(p, 2, 0x90);
-        func_09ABAEF0_game_task(p);
-        p->unk4B5 = 1;
+    if (this->unk544 != 1 && (u8)func_09AD41B8_game_task(this) == 1) {
+        func_09AD0F70_game_task(this, 2, 0x90);
+        func_09ABAEF0_game_task(this);
+        this->unk4B5 = 1;
     }
     switch (D_089CC438->unk6AF12) {
     case 0x2BC1:
         if ((u8)func_0884FB38(D_089CC438, 0x166) == 0) {
-            id = p->unk29A;
+            id = this->unk29A;
             if (conv_id(id) == 0xFC && id == D_089CC438->unk6AF0E) {
                 if (D_089CC438->unk422 == 1) {
-                    if (p->unk298 != 6) {
-                        switch (p->unk492) {
+                    if (this->unk298 != 6) {
+                        switch (this->unk492) {
                         case 2:
-                            p->vfunc_88(6, 3, 0);
+                            this->vfunc_88(6, 3, 0);
                             break;
                         case 3:
-                            p->vfunc_88(6, 4, 0);
+                            this->vfunc_88(6, 4, 0);
                             break;
                         }
                     }
@@ -227,12 +228,12 @@ extern "C" void func_09ADAA30_game_task(Unk09AC46B0 *p) {
         }
         break;
     }
-    func_09AD8278_game_task(p);
+    func_09AD8278_game_task(this);
 skip:
-    func_09AD8248_game_task(p);
-    func_09ADB770_game_task(p);
-    if (p->unk4B7 != 0) {
-        func_09ADB770_game_task(p);
-        p->unk4B7 = 0;
+    func_09AD8248_game_task(this);
+    func_09ADB770_game_task(this);
+    if (this->unk4B7 != 0) {
+        func_09ADB770_game_task(this);
+        this->unk4B7 = 0;
     }
 }

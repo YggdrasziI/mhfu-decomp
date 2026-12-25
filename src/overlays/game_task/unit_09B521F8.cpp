@@ -32,7 +32,6 @@ extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
 extern void func_09B52478_game_task(Unk09AC46B0 *p);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340_game_task(UnkObj_A *p);
-void func_09B521F8_game_task(Unk089BCE3C *o, s32 a1, s32 a2, u8 a3);
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -67,80 +66,80 @@ static inline f32 xz_dist(Vec *p, Vec *q) {
 }
 
 /* func_09B521F8_game_task (game_task.ovl, ULES01213) */
-void func_09B521F8_game_task(Unk089BCE3C *o, s32 a1, s32 a2, u8 a3) {
+void Unk089BCE3C::func_09B521F8_game_task(s32 a1, s32 a2, u8 a3) {
     Unk089BCE3C_790 *p;
 
-    o->unk790.unkE = 0;
-    p = &o->unk790;
+    this->unk790.unkE = 0;
+    p = &this->unk790;
     switch ((u16)a1) {
     case 0:
-        ((char *)o)[0x280] = 0;
+        ((char *)this)[0x280] = 0;
         switch ((u16)a2) {
         case 8:
-            ((char *)o)[0x4B5] = 0;
-            ((char *)o)[0x4B4] = 5;
+            ((char *)this)[0x4B5] = 0;
+            ((char *)this)[0x4B4] = 5;
             break;
         case 0xB:
-            func_09ACC930_game_task(o);
+            func_09ACC930_game_task(this);
             break;
         case 0xD:
-            func_09ACC7B8_game_task(o);
+            func_09ACC7B8_game_task(this);
             break;
         case 9:
-            func_09ACC3A0_game_task(o);
+            func_09ACC3A0_game_task(this);
             break;
         case 0xA:
-            func_09ACC558_game_task(o);
+            func_09ACC558_game_task(this);
             break;
         }
         break;
     case 1:
-        ((char *)o)[0x280] = 0;
-        func_09AD10A0_game_task(o, (char *)o + 0x5D0);
+        ((char *)this)[0x280] = 0;
+        func_09AD10A0_game_task(this, (char *)this + 0x5D0);
     case 2:
-        switch (o->unk299) {
+        switch (this->unk299) {
         case 1:
-            func_09AD10A0_game_task(o, (char *)o + 0x5D0);
+            func_09AD10A0_game_task(this, (char *)this + 0x5D0);
             break;
         case 2:
-            func_09AD10A0_game_task(o, (char *)o + 0x5D0);
-            ((char *)o)[0x637] = 1;
-            o->unk76C = xz_dist((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0));
+            func_09AD10A0_game_task(this, (char *)this + 0x5D0);
+            ((char *)this)[0x637] = 1;
+            this->unk76C = xz_dist((Vec *)((char *)this + 0x200), (Vec *)((char *)this + 0x5D0));
             break;
         }
         break;
     case 3:
-        ((char *)o)[0x280] = 0;
+        ((char *)this)[0x280] = 0;
         if ((u32)((u16)a2 - 0xC) < 3) {
             if ((s8)p->unk52 == 0) {
-                func_09B52478_game_task(o);
+                func_09B52478_game_task(this);
                 return;
             }
         }
         break;
     case 4:
-        ((char *)o)[0x280] = 0;
+        ((char *)this)[0x280] = 0;
         switch ((u16)a2) {
         case 5:
-            func_09ACC8A0_game_task(o);
+            func_09ACC8A0_game_task(this);
             break;
         case 3:
-            func_09ACC728_game_task(o);
+            func_09ACC728_game_task(this);
             break;
         case 1:
-            func_09ACC558_game_task(o);
+            func_09ACC558_game_task(this);
             break;
         }
         break;
     case 5:
         if ((u16)a2 == 2) {
-            if (func_0886A58C(D_08A62C7C, o) != 0) {
-                func_09ADA340_game_task(o);
+            if (func_0886A58C(D_08A62C7C, this) != 0) {
+                func_09ADA340_game_task(this);
             }
         }
         break;
     case 6:
         break;
     }
-    func_09AC8690_game_task(o, a1, a2, a3);
+    func_09AC8690_game_task(this, a1, a2, a3);
 }

@@ -29,96 +29,96 @@ extern void func_09AD8248_game_task(Unk09AC46B0 *p);
 extern void func_09AE39A0_game_task(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09AE3580_game_task(Unk089BC170 *p) {
+void Unk089BC170::func_09AE3580_game_task() {
     s32 out;
     Unk089BC170_790 *s;
 
-    s = &p->unk790;
+    s = &this->unk790;
     if (s->unk1C != 0) {
         s->unk1C--;
     }
-    switch ((u8)func_09AC7908_game_task(p, &out)) {
+    switch ((u8)func_09AC7908_game_task(this, &out)) {
     case 1:
     case 2:
-        if (p->unk280 == 2) {
-            p->vfunc_88(5, 0, 2);
+        if (this->unk280 == 2) {
+            this->vfunc_88(5, 0, 2);
         } else {
-            p->vfunc_88(5, 1, 2);
+            this->vfunc_88(5, 1, 2);
         }
         break;
     case 5:
-        if (p->unk298 == 4 && p->unk299 == 1) {
+        if (this->unk298 == 4 && this->unk299 == 1) {
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 2) {
+        if (this->unk298 == 4 && this->unk299 == 2) {
             break;
         }
-        p->vfunc_88(4, 2, 2);
+        this->vfunc_88(4, 2, 2);
         break;
     case 6:
-        if (p->unk298 == 4 && p->unk299 == 1) {
+        if (this->unk298 == 4 && this->unk299 == 1) {
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 2) {
+        if (this->unk298 == 4 && this->unk299 == 2) {
             break;
         }
-        func_09AC9A20_game_task(p);
-        p->vfunc_88(4, 3, 2);
+        func_09AC9A20_game_task(this);
+        this->vfunc_88(4, 3, 2);
         break;
     case 7:
-        p->vfunc_88(4, 2, 2);
+        this->vfunc_88(4, 2, 2);
         break;
     case 8:
-        if (p->unk298 == 4 && p->unk299 == 1) {
+        if (this->unk298 == 4 && this->unk299 == 1) {
             break;
         }
-        if (p->unk298 == 4 && p->unk299 == 2) {
+        if (this->unk298 == 4 && this->unk299 == 2) {
             break;
         }
-        func_09AC9A58_game_task(p);
-        p->vfunc_88(0, 10, 2);
+        func_09AC9A58_game_task(this);
+        this->vfunc_88(0, 10, 2);
         break;
     case 10:
-        p->unk4B6 = 0;
-        func_09ACC558_game_task(p);
-        if (p->unk280 == 2) {
-            p->vfunc_88(4, 2, 2);
+        this->unk4B6 = 0;
+        func_09ACC558_game_task(this);
+        if (this->unk280 == 2) {
+            this->vfunc_88(4, 2, 2);
         } else {
-            p->vfunc_88(4, 1, 2);
+            this->vfunc_88(4, 1, 2);
         }
         break;
     case 12:
-        if (p->unk280 == 2) {
-            p->vfunc_88(4, 2, 2);
-        } else if (func_08865CB8(p, 4, 0) != 0) {
-            p->vfunc_88(4, 1, 2);
+        if (this->unk280 == 2) {
+            this->vfunc_88(4, 2, 2);
+        } else if (func_08865CB8(this, 4, 0) != 0) {
+            this->vfunc_88(4, 1, 2);
         } else {
-            p->vfunc_88(4, 0, 2);
+            this->vfunc_88(4, 0, 2);
         }
         break;
     case 13:
-        if (p->unk280 == 2) {
-            p->vfunc_88(4, 2, 2);
+        if (this->unk280 == 2) {
+            this->vfunc_88(4, 2, 2);
         } else {
-            p->vfunc_88(4, 1, 2);
+            this->vfunc_88(4, 1, 2);
         }
-        func_09AD3B10_game_task(p, 0);
+        func_09AD3B10_game_task(this, 0);
         break;
     case 17:
-        if (p->unk1E8 == 5) {
-            if (p->unk298 == 4 && p->unk299 == 5) {
+        if (this->unk1E8 == 5) {
+            if (this->unk298 == 4 && this->unk299 == 5) {
                 break;
             }
-            if (p->unk298 == 4 && p->unk299 == 1) {
+            if (this->unk298 == 4 && this->unk299 == 1) {
                 break;
             }
-            if (p->unk298 == 4 && p->unk299 == 2) {
+            if (this->unk298 == 4 && this->unk299 == 2) {
                 break;
             }
-            func_09AD8550_game_task(p);
-            p->vfunc_88(4, 5, 2);
+            func_09AD8550_game_task(this);
+            this->vfunc_88(4, 5, 2);
         } else {
-            func_09ACC930_game_task(p);
+            func_09ACC930_game_task(this);
         }
         break;
     case 0:
@@ -132,11 +132,11 @@ extern "C" void func_09AE3580_game_task(Unk089BC170 *p) {
     case 18:
         break;
     }
-    func_09AD8278_game_task(p);
-    func_09AD8248_game_task(p);
-    func_09AE39A0_game_task(p);
-    if (p->unk4B7 != 0) {
-        func_09AE39A0_game_task(p);
-        p->unk4B7 = 0;
+    func_09AD8278_game_task(this);
+    func_09AD8248_game_task(this);
+    func_09AE39A0_game_task(this);
+    if (this->unk4B7 != 0) {
+        func_09AE39A0_game_task(this);
+        this->unk4B7 = 0;
     }
 }

@@ -18,10 +18,9 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
-void func_09B0E460_game_task(Unk089BC65C *self, s16 id);
 }
 
-void func_09B0E460_game_task(Unk089BC65C *self, s16 id) {
+void Unk089BC65C::func_09B0E460_game_task(s16 id) {
     s16 mode;
     s32 n;
     u8 *p;
@@ -29,16 +28,16 @@ void func_09B0E460_game_task(Unk089BC65C *self, s16 id) {
     UnkObj_A_50_8 *e;
     u16 h;
 
-    if (self->unk790.unk82 != 0) {
+    if (this->unk790.unk82 != 0) {
         mode = 0;
     } else {
         mode = D_089CC438->unk1C % 98;
     }
-    n = func_08862748(self->unk50.unk0, id) & 0xFF;
-    p = func_08862768(self->unk50.unk0, id, 0);
+    n = func_08862748(this->unk50.unk0, id) & 0xFF;
+    p = func_08862768(this->unk50.unk0, id, 0);
     for (i = 0; i < n; i++, p++) {
-        e = &self->unk50.unk8[*p];
-        e->unk0[3] = self->unk230;
+        e = &this->unk50.unk8[*p];
+        e->unk0[3] = this->unk230;
         if (i == 5) {
             e->unk0[3] = 0;
         }
@@ -86,7 +85,7 @@ void func_09B0E460_game_task(Unk089BC65C *self, s16 id) {
             break;
         }
         if (i == 9) {
-            h = self->unk324;
+            h = this->unk324;
             if (h != 0x410 && h != 0x415) {
                 e->unk0[3] = 0;
             }

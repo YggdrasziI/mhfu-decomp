@@ -10,18 +10,17 @@ typedef unsigned char u8;
 
 extern "C" {
 void func_09AE3AA0_game_task(Unk089BC170 *arg0);
-void func_09AE3A58_game_task(Unk089BC170 *arg0);
 }
 
-void func_09AE3A58_game_task(Unk089BC170 *arg0) {
-    Unk089BC170_790 *p = &arg0->unk790;
+void Unk089BC170::func_09AE3A58_game_task() {
+    Unk089BC170_790 *p = &this->unk790;
 
     switch (p->unk10) {
     case 0:
         p->unk10 = p->unk10 + 1;
         break;
     case 1:
-        func_09AE3AA0_game_task(arg0);
+        func_09AE3AA0_game_task(this);
         break;
     }
 }

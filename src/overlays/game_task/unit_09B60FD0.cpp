@@ -13,17 +13,16 @@ typedef short s16;
 extern "C" {
 extern void func_09B61028_game_task(Unk09AC46B0 *);
 extern void func_09B617D8_game_task(Unk09AC46B0 *);
-void func_09B60FD0_game_task(Unk089BD130 *p);
 }
 
-void func_09B60FD0_game_task(Unk089BD130 *p) {
-    p->unk35E = 99;
-    p->unk2BA = 99;
-    p->unk790.unk6B = 0;
-    func_09B61028_game_task(p);
-    if (p->unk4B7 != 0) {
-        func_09B61028_game_task(p);
-        p->unk4B7 = 0;
+void Unk089BD130::func_09B60FD0_game_task() {
+    this->unk35E = 99;
+    this->unk2BA = 99;
+    this->unk790.unk6B = 0;
+    func_09B61028_game_task(this);
+    if (this->unk4B7 != 0) {
+        func_09B61028_game_task(this);
+        this->unk4B7 = 0;
     }
-    func_09B617D8_game_task(p);
+    func_09B617D8_game_task(this);
 }

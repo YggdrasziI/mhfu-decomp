@@ -94,47 +94,47 @@ void func_09B0DDC8_game_task(Unk089BC65C *p) {
     ((VObj *)p)->v88(0, 1, 0);
 }
 
-void func_09B0DE58_game_task(Unk089BC65C *p, s32 a1, s32 a2, u8 a3) {
-    Unk089BC65C_790 *s = &p->unk790;
+void Unk089BC65C::func_09B0DE58_game_task(s32 a1, s32 a2, u8 a3) {
+    Unk089BC65C_790 *s = &this->unk790;
 
-    if (p->unk790.unk6E != 0) {
+    if (this->unk790.unk6E != 0) {
         func_09AB3460_game_task(D_09C121B0_game_task, &s->unk40);
         s->unk6E = 0;
     }
     switch ((u16)a1) {
     case 0:
-        func_09B0E008_game_task(p, a2, a3);
+        func_09B0E008_game_task(this, a2, a3);
         break;
     case 1:
-        func_09B0E188_game_task(p, a2, a3);
+        func_09B0E188_game_task(this, a2, a3);
         break;
     case 2:
-        func_09B0E220_game_task(p, a2, a3);
+        func_09B0E220_game_task(this, a2, a3);
         break;
     case 3:
-        func_09B0E230_game_task(p, a2, a3);
+        func_09B0E230_game_task(this, a2, a3);
         break;
     case 6:
-        func_09AC8690_game_task(p, a1, a2, a3);
+        func_09AC8690_game_task(this, a1, a2, a3);
         break;
     case 5:
         if ((u16)a2 == 4) {
-            if (func_0886A58C(D_08A62C7C, p) != 0) {
-                func_09ADA340_game_task(p);
+            if (func_0886A58C(D_08A62C7C, this) != 0) {
+                func_09ADA340_game_task(this);
             }
         }
-        func_09AC8690_game_task(p, a1, a2, a3);
+        func_09AC8690_game_task(this, a1, a2, a3);
         break;
     case 4:
         switch ((u16)a2) {
         case 8:
-            func_09ACC8A0_game_task(p);
+            func_09ACC8A0_game_task(this);
             break;
         }
-        func_09AC8690_game_task(p, a1, a2, a3);
+        func_09AC8690_game_task(this, a1, a2, a3);
         break;
     case 7:
-        func_09AC8690_game_task(p, a1, a2, a3);
+        func_09AC8690_game_task(this, a1, a2, a3);
         break;
     }
 }

@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_kinds.h"
 
 /* func_09B5B488_game_task: every 60 frames (halfword +0x1C of D_089CC438),
  * spawns effect (3, 0x13) at offset (0, 25, 45) with scale 0.7. */
@@ -20,16 +21,15 @@ typedef struct Vec {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
-void func_09B5B488_game_task(Unk09AC46B0 *arg0);
 }
 
-void func_09B5B488_game_task(Unk09AC46B0 *arg0) {
+void Unk089BCF38::func_09B5B488_game_task() {
     Vec v;
 
     if (D_089CC438->unk1C % 60 == 0) {
         v.y = 25.0f;
         v.z = 45.0f;
         *(s32 *)&v.x = 0;
-        func_09C60E48(arg0, 3, 0x13, &v, 0.7f);
+        func_09C60E48(this, 3, 0x13, &v, 0.7f);
     }
 }

@@ -23,6 +23,7 @@ typedef float f32;
 extern "C" {
 #include "unk_objects.h"
 #include "unk_records.h"
+#include "unk_kinds.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
@@ -30,23 +31,23 @@ u8 func_09AD8588_game_task(Unk09AC46B0 *);
 u8 func_08865CB8(Unk09AC46B0 *, s32, s32);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void func_09B56E60_game_task(Unk09AC46B0 *obj) {
-    obj->unk4C4 = D_09BB89B0_game_task[obj->unk1E8].unk154;
-    obj->unk4B6 = 10;
-    if (obj->unk1E8 == 79) {
-        func_09C97120(obj, 2, 11, 70.0f, 1.5f, obj->unk4C4);
+void Unk089BCE3C::func_09B56E60_game_task() {
+    this->unk4C4 = D_09BB89B0_game_task[this->unk1E8].unk154;
+    this->unk4B6 = 10;
+    if (this->unk1E8 == 79) {
+        func_09C97120(this, 2, 11, 70.0f, 1.5f, this->unk4C4);
     } else {
-        func_09C97120(obj, 2, 11, 30.0f, 1.0f, obj->unk4C4);
+        func_09C97120(this, 2, 11, 30.0f, 1.0f, this->unk4C4);
     }
-    if ((s32)(obj->unk6DB != 0) != 0 && func_09AD8588_game_task(obj) != 1 &&
-        (obj->unk522 & 8) == 0 && obj->unk298 != 4 && obj->unk298 != 5 &&
-        obj->unk298 != 6 && (u8)func_08865CB8(obj, 4, 2) == 0 &&
-        (u8)func_08865CB8(obj, 4, 4) == 0) {
-        obj->unk4B5 = 0;
-        if (obj->unk280 == 2) {
-            obj->vfunc_88(4, 4, 2);
+    if ((s32)(this->unk6DB != 0) != 0 && func_09AD8588_game_task(this) != 1 &&
+        (this->unk522 & 8) == 0 && this->unk298 != 4 && this->unk298 != 5 &&
+        this->unk298 != 6 && (u8)func_08865CB8(this, 4, 2) == 0 &&
+        (u8)func_08865CB8(this, 4, 4) == 0) {
+        this->unk4B5 = 0;
+        if (this->unk280 == 2) {
+            this->vfunc_88(4, 4, 2);
         } else {
-            obj->vfunc_88(4, 2, 2);
+            this->vfunc_88(4, 2, 2);
         }
     }
 }

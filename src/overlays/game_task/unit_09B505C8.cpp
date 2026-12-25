@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_kinds.h"
 
 /* func_09B505C8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -19,16 +20,15 @@ typedef struct Vec {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
-void func_09B505C8_game_task(Unk09AC46B0 *self);
 }
 
-void func_09B505C8_game_task(Unk09AC46B0 *self) {
+void Unk089BCD40::func_09B505C8_game_task() {
     Vec v;
 
     if (D_089CC438->unk1C % 60 == 0) {
         *(s32 *)&v.x = 0;
         v.y = 50.0f;
         *(s32 *)&v.z = 0;
-        func_09C60E48(self, 3, 0, &v, 1.0f);
+        func_09C60E48(this, 3, 0, &v, 1.0f);
     }
 }

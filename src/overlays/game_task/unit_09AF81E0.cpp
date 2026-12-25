@@ -18,22 +18,21 @@ typedef unsigned char u8;
 extern "C" {
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
-void func_09AF81E0_game_task(Unk089BC368 *a0, s16 a1);
 }
 
-void func_09AF81E0_game_task(Unk089BC368 *a0, s16 a1) {
+void Unk089BC368::func_09AF81E0_game_task(s16 a1) {
     Unk089BC368_790 *s;
     s32 n;
     u8 *p;
     s32 i;
     UnkObj_A_50_8 *e;
 
-    s = &a0->unk790;
-    n = (u8)func_08862748(a0->unk50.unk0, a1);
-    p = func_08862768(a0->unk50.unk0, a1, 0);
+    s = &this->unk790;
+    n = (u8)func_08862748(this->unk50.unk0, a1);
+    p = func_08862768(this->unk50.unk0, a1, 0);
     for (i = 0; i < n; i++, p++) {
-        e = &a0->unk50.unk8[*p];
-        e->unk0[3] = a0->unk230;
+        e = &this->unk50.unk8[*p];
+        e->unk0[3] = this->unk230;
         switch (a1) {
         case 0:
         case 1:

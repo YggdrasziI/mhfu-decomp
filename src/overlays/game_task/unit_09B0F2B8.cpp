@@ -10,6 +10,7 @@
  * (0, 1, 0). VObj is a placeholder class.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -19,18 +20,18 @@ extern "C" {
 void func_09B0F188_game_task(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09B0F2B8_game_task(Unk09AC46B0 *p) {
-    func_09B0F188_game_task(p);
-    if (p->unk1E8 == 0x50) {
-        if (p->unk492 == 0) {
-            p->vfunc_88(0, 1, 0);
+void Unk089BC854::func_09B0F2B8_game_task() {
+    func_09B0F188_game_task(this);
+    if (this->unk1E8 == 0x50) {
+        if (this->unk492 == 0) {
+            this->vfunc_88(0, 1, 0);
             return;
         }
-        p->unk4B5 = 0;
-        p->unk523 = 1;
-        p->unk280 = 2;
-        p->vfunc_88(2, 0xE, 0);
+        this->unk4B5 = 0;
+        this->unk523 = 1;
+        this->unk280 = 2;
+        this->vfunc_88(2, 0xE, 0);
     } else {
-        p->vfunc_88(0, 1, 0);
+        this->vfunc_88(0, 1, 0);
     }
 }

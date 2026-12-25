@@ -27,7 +27,6 @@ extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
 extern void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09ADA340_game_task(UnkObj_A *p);
-void func_09B04840_game_task(Unk089BC560 *p, s32 a, s32 b);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -63,8 +62,8 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09B04840_game_task(Unk089BC560 *p, s32 a, s32 b) {
-    Unk089BC560_790 *s = &p->unk790;
+void Unk089BC560::func_09B04840_game_task(s32 a, s32 b) {
+    Unk089BC560_790 *s = &this->unk790;
 
     switch ((u16)a) {
     case 0:
@@ -76,30 +75,30 @@ void func_09B04840_game_task(Unk089BC560 *p, s32 a, s32 b) {
     case 1:
         switch ((u16)b) {
         case 0:
-            vec_copy((Vec *)((char *)p + 0x5D0), (Vec *)&s->unk10);
-            ((char *)p)[0x637] = 1;
-            p->unk76C = dist_xz((Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
+            vec_copy((Vec *)((char *)this + 0x5D0), (Vec *)&s->unk10);
+            ((char *)this)[0x637] = 1;
+            this->unk76C = dist_xz((Vec *)((char *)this + 0x200), (Vec *)((char *)this + 0x5D0));
             break;
         case 4:
             break;
         case 5:
         case 8:
-            func_09AD9860_game_task(p, 1000.0f, 200.0f, 2);
-            if (p->unk76C > 5000.0f) {
-                p->unk76C = 5000.0f;
+            func_09AD9860_game_task(this, 1000.0f, 200.0f, 2);
+            if (this->unk76C > 5000.0f) {
+                this->unk76C = 5000.0f;
             }
             break;
         case 9:
-            vec_copy((Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
-            vec_copy((Vec *)((char *)p + 0x210), (Vec *)((char *)p + 0x5D0));
+            vec_copy((Vec *)((char *)this + 0x200), (Vec *)((char *)this + 0x5D0));
+            vec_copy((Vec *)((char *)this + 0x210), (Vec *)((char *)this + 0x5D0));
             break;
         }
         break;
     case 5:
-        if ((u16)b == 3 && func_0886A58C(D_08A62C7C, p) != 0) {
-            func_09ADA340_game_task(p);
+        if ((u16)b == 3 && func_0886A58C(D_08A62C7C, this) != 0) {
+            func_09ADA340_game_task(this);
         }
         break;
     }
-    func_09AC8630_game_task(p, a, b);
+    func_09AC8630_game_task(this, a, b);
 }

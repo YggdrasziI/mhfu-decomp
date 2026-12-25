@@ -15,22 +15,18 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define ST(k) (p->unk298 == 4 && p->unk299 == (k))
+#define ST(k) (this->unk298 == 4 && this->unk299 == (k))
 
-extern "C" {
-s32 func_09D3C738_em75(Unk089BB69C *p);
-}
-
-s32 func_09D3C738_em75(Unk089BB69C *p) {
-    if (p->unk1E8 == 0x4C || p->unk1E8 == 0x58) {
-        if (p->unk2E4 > (s16)(0.25f * (f32)p->unk41E)) {
+s32 Unk089BB69C::func_09D3C738_em75() {
+    if (this->unk1E8 == 0x4C || this->unk1E8 == 0x58) {
+        if (this->unk2E4 > (s16)(0.25f * (f32)this->unk41E)) {
             return 0;
         }
     }
     if (!(ST(0xC) || ST(0xD) || ST(0xE) || ST(0x11) || ST(0x12) || ST(0x13) || ST(0x18) || ST(0x1A) ||
-          p->unk280 == 2 || p->unk579 != 0)) {
-        if (p->unk1E8 == 0x51) {
-            if (p->unk57C[3].unk6 > 3 && (s32)((p->unk638 & 0x20) != 0) != 0) {
+          this->unk280 == 2 || this->unk579 != 0)) {
+        if (this->unk1E8 == 0x51) {
+            if (this->unk57C[3].unk6 > 3 && (s32)((this->unk638 & 0x20) != 0) != 0) {
                 return 1;
             }
         } else {

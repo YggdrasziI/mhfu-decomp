@@ -15,21 +15,20 @@ extern "C" {
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
 extern void func_09ACF500_game_task(Unk09AC46B0 *p);
-void func_09B0E840_game_task(Unk089BC758 *p);
 }
 
-void func_09B0E840_game_task(Unk089BC758 *p) {
-    func_09AC5228_game_task(p, 1, 0, 0);
-    p->unk280 = 0;
-    func_09AC8630_game_task(p, 0, 1);
-    p->unk2E4 = 50;
-    p->unk41E = 50;
-    p->unk4B5 = 1;
-    p->unk790.unkC = 0;
-    p->unk790.unkE = 0;
-    p->unk790.unk10 = p->unk200;
-    p->unk790.unk14 = 0;
-    p->unk790.unk18 = p->unk204;
-    func_09ACF500_game_task(p);
-    p->unk4B4 = 5;
+void Unk089BC758::func_09B0E840_game_task() {
+    func_09AC5228_game_task(this, 1, 0, 0);
+    this->unk280 = 0;
+    func_09AC8630_game_task(this, 0, 1);
+    this->unk2E4 = 50;
+    this->unk41E = 50;
+    this->unk4B5 = 1;
+    this->unk790.unkC = 0;
+    this->unk790.unkE = 0;
+    this->unk790.unk10 = this->unk200;
+    this->unk790.unk14 = 0;
+    this->unk790.unk18 = this->unk204;
+    func_09ACF500_game_task(this);
+    this->unk4B4 = 5;
 }

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AF3DC0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AF3DC0_game_task: calls func_09AF3CB0_game_task, then the virtual
  * method at vtable +0x88 with (0, 1, 0) when the s16 at +0x4AE is 12 or
@@ -19,7 +20,6 @@ extern "C" {
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 void func_09AF3CB0_game_task(Unk09AC46B0 *o);
-void func_09AF3DC0_game_task(Unk09AC46B0 *o);
 }
 
 static inline bool is_plain(u16 id) {
@@ -53,24 +53,24 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-void func_09AF3DC0_game_task(Unk09AC46B0 *o) {
+void Unk089BC368::func_09AF3DC0_game_task() {
     s16 st;
     u16 id;
 
-    func_09AF3CB0_game_task(o);
-    st = o->unk4AE;
+    func_09AF3CB0_game_task(this);
+    st = this->unk4AE;
     if (st == 12) {
-        o->vfunc_88(0, 1, 0);
+        this->vfunc_88(0, 1, 0);
         return;
     }
-    id = o->unk29A;
+    id = this->unk29A;
     if (cur_id(id) == 0x94 || cur_id(id) == 0xC4 || cur_id(id) == 0xDD) {
         if (st != 0) {
-            o->unk35E = 10;
-            o->unk2BA = 10;
+            this->unk35E = 10;
+            this->unk2BA = 10;
         }
-        o->vfunc_88(0, 1, 0);
+        this->vfunc_88(0, 1, 0);
     } else {
-        o->vfunc_88(1, 8, 0);
+        this->vfunc_88(1, 8, 0);
     }
 }

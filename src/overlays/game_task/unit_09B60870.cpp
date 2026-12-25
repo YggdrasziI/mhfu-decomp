@@ -28,93 +28,92 @@ extern void func_09C6F370(float, UnkObj_A *, s32, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09B60DA8_game_task(Unk09AC46B0 *, s16);
-void func_09B60870_game_task(Unk089BD034 *p);
 }
 
-#define KEY(k) func_08864348(&p->unk80, 0, k)
+#define KEY(k) func_08864348(&this->unk80, 0, k)
 
-void func_09B60870_game_task(Unk089BD034 *p) {
-    Unk089BD034_790 *q = &p->unk790;
+void Unk089BD034::func_09B60870_game_task() {
+    Unk089BD034_790 *q = &this->unk790;
     f32 t;
     Vec v;
 
-    if (p->unk324 != p->unk790.unk16) {
-        q->unk16 = p->unk324;
+    if (this->unk324 != this->unk790.unk16) {
+        q->unk16 = this->unk324;
     }
-    func_09B60DA8_game_task(p, q->unk16);
+    func_09B60DA8_game_task(this, q->unk16);
     switch (q->unk16) {
     case 0x3F6:
         if (KEY(66.0f)) {
-            func_09C6F370(0.7f, p, 6, 3);
+            func_09C6F370(0.7f, this, 6, 3);
         }
         break;
     case 0x3F7:
         if (KEY(16.0f)) {
-            func_09C6F370(2.0f, p, 4, 3);
+            func_09C6F370(2.0f, this, 4, 3);
         }
         if (KEY(30.0f)) {
-            func_09C6F370(3.5f, p, 0x11, 3);
+            func_09C6F370(3.5f, this, 0x11, 3);
         }
         break;
     case 0x3F8:
         if (KEY(10.0f) || KEY(14.0f)) {
-            func_09C6F370(1.2f, p, 6, 3);
-            func_09C6F370(1.2f, p, 9, 3);
+            func_09C6F370(1.2f, this, 6, 3);
+            func_09C6F370(1.2f, this, 9, 3);
         }
         break;
     case 0x3FA:
     case 0x3FB:
-        if (p->unk1E8 == 0x44) {
-            if ((KEY(54.0f) || KEY(168.0f)) && func_08865BAC(p) != 0) {
-                func_08865F24(p, &v, 10);
-                v.y = p->unk2CC;
-                func_09C6F5E8(&v, 7, 0.8f * p->unk220);
+        if (this->unk1E8 == 0x44) {
+            if ((KEY(54.0f) || KEY(168.0f)) && func_08865BAC(this) != 0) {
+                func_08865F24(this, &v, 10);
+                v.y = this->unk2CC;
+                func_09C6F5E8(&v, 7, 0.8f * this->unk220);
             }
         }
         break;
     case 0x3FD:
-        if (p->unk1E8 == 0x44) {
-            if (KEY(34.0f) && func_08865BAC(p) != 0) {
-                func_08865F24(p, &v, 6);
-                v.y = p->unk2CC;
-                func_09C6F5E8(&v, 4, 2.4f * p->unk220);
+        if (this->unk1E8 == 0x44) {
+            if (KEY(34.0f) && func_08865BAC(this) != 0) {
+                func_08865F24(this, &v, 6);
+                v.y = this->unk2CC;
+                func_09C6F5E8(&v, 4, 2.4f * this->unk220);
             }
         }
         break;
     case 0x3FE:
-        if (p->unk1E8 == 0x44) {
+        if (this->unk1E8 == 0x44) {
             if (KEY(24.0f) || KEY(94.0f) || KEY(154.0f)) {
-                func_09C8A430(0.5f * p->unk220, p, 2, 0x2E);
+                func_09C8A430(0.5f * this->unk220, this, 2, 0x2E);
             }
             if (KEY(62.0f) || KEY(118.0f) || KEY(178.0f)) {
-                func_09C8A430(0.5f * p->unk220, p, 3, 0x2D);
+                func_09C8A430(0.5f * this->unk220, this, 3, 0x2D);
             }
-            if (KEY(234.0f) && func_08865BAC(p) != 0) {
-                func_08865F24(p, &v, 3);
-                v.y = p->unk2CC;
-                func_09C6F5E8(&v, 7, p->unk220);
+            if (KEY(234.0f) && func_08865BAC(this) != 0) {
+                func_08865F24(this, &v, 3);
+                v.y = this->unk2CC;
+                func_09C6F5E8(&v, 7, this->unk220);
             }
         }
         break;
     case 0x3FF:
-        if (p->unk1E8 == 0x44) {
+        if (this->unk1E8 == 0x44) {
             if (KEY(24.0f)) {
-                func_09C8A430(0.25f * p->unk220, p, 0xB, 0);
+                func_09C8A430(0.25f * this->unk220, this, 0xB, 0);
             }
         }
         break;
     case 0x427:
         t = 2.0f;
-        if (p->unk4B0 != 1.0f) {
-            t *= p->unk4B0;
+        if (this->unk4B0 != 1.0f) {
+            t *= this->unk4B0;
         }
         if (KEY(t)) {
-            func_09C6F370(0.8f, p, 2, 7);
+            func_09C6F370(0.8f, this, 2, 7);
         }
         break;
     case 0x42F:
         if (KEY(34.0f)) {
-            func_09C6F370(1.0f, p, 2, 6);
+            func_09C6F370(1.0f, this, 2, 6);
         }
         break;
     }

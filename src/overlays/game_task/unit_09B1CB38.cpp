@@ -31,38 +31,38 @@ void func_09AC8630_game_task(Unk09AC46B0 *p, s32 a, s32 b);
 void func_09AC7668_game_task(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09B1CB38_game_task(Unk089BCA4C *p) {
+void Unk089BCA4C::func_09B1CB38_game_task() {
     Unk089BCA4C_790 *sub;
     Ent *e;
 
-    sub = &p->unk790;
-    e = &D_09BE6AC8_game_task[p->unk4AE];
-    p->unk4B6 = 2;
-    p->unk4B4 = 5;
-    p->unk410 &= ~1;
-    func_09ACF500_game_task(p);
-    func_09AC8EE0_game_task(p, 1, 0, 0);
-    p->unk280 = 2;
-    func_09AC8630_game_task(p, 0, 1);
+    sub = &this->unk790;
+    e = &D_09BE6AC8_game_task[this->unk4AE];
+    this->unk4B6 = 2;
+    this->unk4B4 = 5;
+    this->unk410 &= ~1;
+    func_09ACF500_game_task(this);
+    func_09AC8EE0_game_task(this, 1, 0, 0);
+    this->unk280 = 2;
+    func_09AC8630_game_task(this, 0, 1);
     if (e->h2 <= 0) {
         sub->unk4 = 1;
-        p->unk41E = p->unk2E4 = 4000;
+        this->unk41E = this->unk2E4 = 4000;
     } else {
         sub->unk4 = 0;
-        p->unk41E = p->unk2E4 = e->h2;
+        this->unk41E = this->unk2E4 = e->h2;
     }
-    p->unk270 = p->unk220 = p->unk224 = p->unk228 = e->f4;
-    func_09AC7668_game_task(p);
-    p->unk2FF = 0;
-    p->unk300 = 0;
-    p->unk301 = 0;
-    p->unk302 = 0;
-    p->unk303 = 0;
-    ((u8 *)&p->unk2FF)[e->h0] = 1;
-    if (p->unk4AE == 7) {
-        p->unk481 = 1;
+    this->unk270 = this->unk220 = this->unk224 = this->unk228 = e->f4;
+    func_09AC7668_game_task(this);
+    this->unk2FF = 0;
+    this->unk300 = 0;
+    this->unk301 = 0;
+    this->unk302 = 0;
+    this->unk303 = 0;
+    ((u8 *)&this->unk2FF)[e->h0] = 1;
+    if (this->unk4AE == 7) {
+        this->unk481 = 1;
     } else {
-        p->unk481 = 0;
+        this->unk481 = 0;
     }
-    p->vfunc_F4();
+    this->vfunc_F4();
 }

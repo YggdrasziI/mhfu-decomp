@@ -20,12 +20,11 @@ extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09B4DF10_game_task(Unk089BCD40 *p, s32 a1, s32 a2, u8 a3);
 }
 
-void func_09B4DF10_game_task(Unk089BCD40 *p, s32 a1, s32 a2, u8 a3) {
-    p->unk790.unk3B = 0;
-    p->unk220 = p->unk224 = p->unk228 = p->unk790.unk1C;
+void Unk089BCD40::func_09B4DF10_game_task(s32 a1, s32 a2, u8 a3) {
+    this->unk790.unk3B = 0;
+    this->unk220 = this->unk224 = this->unk228 = this->unk790.unk1C;
     switch ((u16)a1) {
     case 0:
         break;
@@ -38,13 +37,13 @@ void func_09B4DF10_game_task(Unk089BCD40 *p, s32 a1, s32 a2, u8 a3) {
         case 2:
         case 6:
         case 7:
-            func_09AD10A0_game_task(p, (char *)p + 0x5D0);
+            func_09AD10A0_game_task(this, (char *)this + 0x5D0);
             break;
         case 10:
-            p->unk523 = 1;
-            *(s32 *)&p->unk228 = 0;
-            *(s32 *)&p->unk224 = 0;
-            *(s32 *)&p->unk220 = 0;
+            this->unk523 = 1;
+            *(s32 *)&this->unk228 = 0;
+            *(s32 *)&this->unk224 = 0;
+            *(s32 *)&this->unk220 = 0;
             break;
         }
         break;
@@ -53,14 +52,14 @@ void func_09B4DF10_game_task(Unk089BCD40 *p, s32 a1, s32 a2, u8 a3) {
         case 0:
         case 1:
         case 2:
-            func_09AD10A0_game_task(p, (char *)p + 0x5D0);
+            func_09AD10A0_game_task(this, (char *)this + 0x5D0);
             break;
         }
         break;
     case 5:
         if ((u16)a2 == 2) {
-            if (func_0886A58C(D_08A62C7C, p) != 0) {
-                func_09ADA340_game_task(p);
+            if (func_0886A58C(D_08A62C7C, this) != 0) {
+                func_09ADA340_game_task(this);
             }
         }
         break;
@@ -69,5 +68,5 @@ void func_09B4DF10_game_task(Unk089BCD40 *p, s32 a1, s32 a2, u8 a3) {
     case 6:
         break;
     }
-    func_09AC8690_game_task(p, a1, a2, a3);
+    func_09AC8690_game_task(this, a1, a2, a3);
 }

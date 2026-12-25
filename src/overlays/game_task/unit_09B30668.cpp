@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B30668_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B30668_game_task: calls func_09C57BA0 with kind 0 when the virtual
  * method at vtable +0x54 returns true, else kind 3; then calls
@@ -17,10 +18,10 @@ typedef unsigned char u8;
 extern "C" void func_09C57BA0(char *, s32);
 extern "C" void func_09AAEBA0_game_task(Unk09AC46B0 *arg0);
 
-extern "C" void func_09B30668_game_task(Unk09AC46B0 *self) {
-    Unk09AC46B0 *p = self;
+void Unk089BCC44::func_09B30668_game_task() {
+    Unk09AC46B0 *p = this;
 
-    if (self->vfunc_54() == 0) {
+    if (this->vfunc_54() == 0) {
         func_09C57BA0((char *)p, 3);
     } else {
         func_09C57BA0((char *)p, 0);

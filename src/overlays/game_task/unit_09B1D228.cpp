@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -18,11 +19,9 @@ typedef struct Vec {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
-void func_09B1D228_game_task(Unk09AC46B0 *arg0);
 }
 
-void func_09B1D228_game_task(Unk09AC46B0 *arg0)
-{
+void Unk089BCB48::func_09B1D228_game_task() {
     Vec v;
     f32 f;
     u8 n;
@@ -30,7 +29,7 @@ void func_09B1D228_game_task(Unk09AC46B0 *arg0)
     if (D_089CC438->unk1C % 60 != 0) {
         return;
     }
-    switch (arg0->unk1E8) {
+    switch (this->unk1E8) {
     case 0x30:
     case 0x56:
     case 0x43:
@@ -50,5 +49,5 @@ void func_09B1D228_game_task(Unk09AC46B0 *arg0)
         f = 1.0f;
         break;
     }
-    func_09C60E48(arg0, 3, n, &v, f);
+    func_09C60E48(this, 3, n, &v, f);
 }

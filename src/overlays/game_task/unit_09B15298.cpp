@@ -7,6 +7,7 @@
  * placeholder class.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 
@@ -14,10 +15,9 @@ extern "C" {
 
 void func_09B167F0_game_task(Unk09AC46B0 *o);
 
-void func_09B15298_game_task(Unk09AC46B0 *o)
-{
-    func_09B167F0_game_task(o);
-    o->vfunc_88(0, 1, 0);
+void Unk089BC950::func_09B15298_game_task() {
+    func_09B167F0_game_task(this);
+    this->vfunc_88(0, 1, 0);
 }
 
 }

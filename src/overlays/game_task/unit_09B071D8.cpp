@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_main.h"
+#include "unk_kinds.h"
 
 /* func_09B071D8_game_task: calls func_09B07060_game_task, then
  * func_09AC5228_game_task(o, 1, 0, rand & 0xE). If the byte at +0x492 is 1,
@@ -24,29 +25,28 @@ u16 func_088900C4(Unk08A631A0 *, s32);
 void func_09B07060_game_task(Unk09AC46B0 *o);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_09AB36D0_game_task(Unk09C121B0 *p);
-void func_09B071D8_game_task(Unk09AC46B0 *o);
 }
 
-void func_09B071D8_game_task(Unk09AC46B0 *o) {
-    func_09B07060_game_task(o);
-    func_09AC5228_game_task(o, 1, 0, func_088900C4(D_08A631A0, 1) & 0xE);
-    switch (o->unk492) {
+void Unk089BC65C::func_09B071D8_game_task() {
+    func_09B07060_game_task(this);
+    func_09AC5228_game_task(this, 1, 0, func_088900C4(D_08A631A0, 1) & 0xE);
+    switch (this->unk492) {
     case 1:
-        o->vfunc_88(0, 10, 0);
+        this->vfunc_88(0, 10, 0);
         break;
     default:
     switch (func_09AB36D0_game_task(D_09C121B0_game_task) & 3) {
     case 0:
-        o->vfunc_88(0, 0x11, 0);
+        this->vfunc_88(0, 0x11, 0);
         break;
     case 1:
-        o->vfunc_88(0, 0x12, 0);
+        this->vfunc_88(0, 0x12, 0);
         break;
     case 2:
-        o->vfunc_88(0, 0x13, 0);
+        this->vfunc_88(0, 0x13, 0);
         break;
     default:
-        o->vfunc_88(0, 0x14, 0);
+        this->vfunc_88(0, 0x14, 0);
         break;
     }
     }

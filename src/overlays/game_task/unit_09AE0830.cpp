@@ -5,6 +5,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AE0830_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -27,19 +28,18 @@ extern void func_09ACC8A0_game_task(Unk09AC46B0 *p);
 extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-void func_09AE0830_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3);
 }
 
-void func_09AE0830_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
+void Unk089BC170::func_09AE0830_game_task(s32 a1, s32 a2, u8 a3) {
     Ent *e;
 
-    p->unk4B0 = 1.0f;
+    this->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0:
         switch ((u16)a2) {
         case 1:
-            if (p->unk4B9 == 1) {
-                if (p->unk1E8 == 4) {
+            if (this->unk4B9 == 1) {
+                if (this->unk1E8 == 4) {
                     a2 = 0xC;
                 } else {
                     a2 = 6;
@@ -47,8 +47,8 @@ void func_09AE0830_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
             }
             break;
         case 0xD:
-            func_09ACC930_game_task(p);
-            p->unk523 = 1;
+            func_09ACC930_game_task(this);
+            this->unk523 = 1;
             break;
         }
         break;
@@ -57,66 +57,66 @@ void func_09AE0830_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
         case 1:
         case 2:
         case 3:
-            p->unk414 = 0x708;
-            func_09AD10A0_game_task(p, (char *)&p->unk5D0);
+            this->unk414 = 0x708;
+            func_09AD10A0_game_task(this, (char *)&this->unk5D0);
             break;
         case 4:
-            p->unk414 = 0x258;
-            e = &D_09BD44E0_game_task[p->unk4AE];
-            p->unk200 = e->a[0];
-            p->unk204 = e->a[1];
-            p->unk208 = e->a[2];
-            p->unk5D0 = e->b[0];
-            p->unk5D4 = e->b[1];
-            p->unk5D8 = e->b[2];
+            this->unk414 = 0x258;
+            e = &D_09BD44E0_game_task[this->unk4AE];
+            this->unk200 = e->a[0];
+            this->unk204 = e->a[1];
+            this->unk208 = e->a[2];
+            this->unk5D0 = e->b[0];
+            this->unk5D4 = e->b[1];
+            this->unk5D8 = e->b[2];
             break;
         }
         break;
     case 3:
-        func_09AD10A0_game_task(p, (char *)&p->unk5D0);
+        func_09AD10A0_game_task(this, (char *)&this->unk5D0);
         switch ((u16)a2) {
         case 0:
-            p->unk414 = 0x5A;
-            *(s32 *)&p->unk4B0 = 0x3F4CCCCD; /* 0.8f */
+            this->unk414 = 0x5A;
+            *(s32 *)&this->unk4B0 = 0x3F4CCCCD; /* 0.8f */
             break;
         case 1:
-            p->unk414 = 0x5A;
-            *(s32 *)&p->unk4B0 = 0x3F4CCCCD; /* 0.8f */
+            this->unk414 = 0x5A;
+            *(s32 *)&this->unk4B0 = 0x3F4CCCCD; /* 0.8f */
             break;
         case 2:
-            p->unk414 = 0x5A;
-            p->unk4B0 = 1.0f;
+            this->unk414 = 0x5A;
+            this->unk4B0 = 1.0f;
             break;
         case 3:
-            p->unk414 = 0x78;
-            p->unk4B0 = 1.0f;
+            this->unk414 = 0x78;
+            this->unk4B0 = 1.0f;
             break;
         case 4:
-            p->unk414 = 0x1E;
-            *(s32 *)&p->unk4B0 = 0x3F4CCCCD; /* 0.8f */
+            this->unk414 = 0x1E;
+            *(s32 *)&this->unk4B0 = 0x3F4CCCCD; /* 0.8f */
             break;
         case 5:
-            p->unk414 = 0x2D;
-            *(s32 *)&p->unk4B0 = 0x3F4CCCCD; /* 0.8f */
+            this->unk414 = 0x2D;
+            *(s32 *)&this->unk4B0 = 0x3F4CCCCD; /* 0.8f */
             break;
         }
         break;
     case 4:
         switch ((u16)a2) {
         case 5:
-            if (p->unk1E8 == 5) {
-                func_09ACC8A0_game_task(p);
+            if (this->unk1E8 == 5) {
+                func_09ACC8A0_game_task(this);
             }
             break;
         }
         break;
     case 5:
         if ((u16)a2 == 2) {
-            if (func_0886A58C(D_08A62C7C, p) != 0) {
-                func_09ADA340_game_task(p);
+            if (func_0886A58C(D_08A62C7C, this) != 0) {
+                func_09ADA340_game_task(this);
             }
         }
         break;
     }
-    func_09AC8690_game_task(p, a1, a2, a3);
+    func_09AC8690_game_task(this, a1, a2, a3);
 }

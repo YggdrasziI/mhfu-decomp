@@ -8,12 +8,8 @@
 /* func_09B1D180_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern "C" {
-void func_09B1D180_game_task(Unk089BCA4C *e);
-}
-
-void func_09B1D180_game_task(Unk089BCA4C *e) {
-    Unk089BCA4C_790 *p = &e->unk790;
+void Unk089BCA4C::func_09B1D180_game_task() {
+    Unk089BCA4C_790 *p = &this->unk790;
 
     switch (p->unk0) {
     case 0:

@@ -11,6 +11,7 @@
  * other values: only the virtual call). VObj is a placeholder class.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -22,32 +23,32 @@ void func_09B51D70_game_task(Unk09AC46B0 *o);
 void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 }
 
-extern "C" void func_09B51FF0_game_task(Unk09AC46B0 *p) {
-    func_09B51D70_game_task(p);
-    if (p->unk1E8 == 0x4F) {
-        if (p->unk492 == 0) {
-            func_09AC8EE0_game_task(p, 1, 0, 0);
-            p->vfunc_88(0, 1, 0);
+void Unk089BCE3C::func_09B51FF0_game_task() {
+    func_09B51D70_game_task(this);
+    if (this->unk1E8 == 0x4F) {
+        if (this->unk492 == 0) {
+            func_09AC8EE0_game_task(this, 1, 0, 0);
+            this->vfunc_88(0, 1, 0);
         } else {
-            func_09AC8EE0_game_task(p, 15, 0, 0);
-            p->vfunc_88(0, 8, 0);
+            func_09AC8EE0_game_task(this, 15, 0, 0);
+            this->vfunc_88(0, 8, 0);
         }
     } else {
-    switch (p->unk4AE) {
+    switch (this->unk4AE) {
     case 0:
     case 1:
     case 4:
     case 5:
-        func_09AC8EE0_game_task(p, 15, 0, 0);
-        p->vfunc_88(0, 8, 0);
+        func_09AC8EE0_game_task(this, 15, 0, 0);
+        this->vfunc_88(0, 8, 0);
         break;
     case 2:
     case 3:
-        func_09AC8EE0_game_task(p, 1, 0, 0);
-        p->vfunc_88(0, 1, 0);
+        func_09AC8EE0_game_task(this, 1, 0, 0);
+        this->vfunc_88(0, 1, 0);
         break;
     default:
-        p->vfunc_88(1, 8, 0);
+        this->vfunc_88(1, 8, 0);
         break;
     }
     }

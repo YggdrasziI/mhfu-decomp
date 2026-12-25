@@ -45,7 +45,6 @@ extern s32 func_09AB34A0_game_task(Unk09C121B0 *list, Unk09C121B0_0 *item);
 extern void func_09AD8278_game_task(Unk09AC46B0 *p);
 extern void func_09AD8248_game_task(Unk09AC46B0 *p);
 extern void func_09AF7EF0_game_task(Unk09AC46B0 *p);
-void func_09AF7880_game_task(Unk09AC46B0 *o);
 }
 
 static inline bool is_plain(u16 id) {
@@ -93,8 +92,8 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09AF7880_game_task(Unk09AC46B0 *o) {
-    Unk09AC46B0 *b = o;
+void Unk089BC368::func_09AF7880_game_task() {
+    Unk09AC46B0 *b = this;
     Unk089BC368_790 *p = &((Unk089BC368 *)b)->unk790;
     s32 r;
     s32 st;
@@ -111,11 +110,11 @@ void func_09AF7880_game_task(Unk09AC46B0 *o) {
         p->unk4C = p->unk4C - 1;
     }
     if (b->unk4B9 == 1 && (s32)((b->unk638 & 0x20) != 0) == 1) {
-        func_09AD37F8_game_task(o, b->unk570 / 1800);
+        func_09AD37F8_game_task(this, b->unk570 / 1800);
     }
-    r = (u8)func_09AC76C8_game_task(o, &p->unk20);
+    r = (u8)func_09AC76C8_game_task(this, &p->unk20);
     if (p->unk5B == 0 && b->unk280 == 0 && b->unk4B9 == 0 &&
-        r != 0 && func_09AC9640_game_task(o, 4) == 0) {
+        r != 0 && func_09AC9640_game_task(this, 4) == 0) {
         b->unk4BB |= 4;
         p->unk5B = 2;
         b->unk4B6 = 1;
@@ -124,50 +123,50 @@ void func_09AF7880_game_task(Unk09AC46B0 *o) {
         func_09AB3460_game_task(D_09C121B0_game_task, &p->unk20);
         p->unk5B = 2;
     }
-    st = (u8)func_09AC7908_game_task(o, &out);
+    st = (u8)func_09AC7908_game_task(this, &out);
     switch (st) {
     case 1:
     case 2:
-        o->vfunc_88(5, 1, 2);
+        this->vfunc_88(5, 1, 2);
         break;
     case 5:
-        if ((u8)func_08865CB8(o, 4, 1) == 0) {
-            o->vfunc_88(4, 1, 2);
-            func_09AD3B10_game_task(o, 0);
+        if ((u8)func_08865CB8(this, 4, 1) == 0) {
+            this->vfunc_88(4, 1, 2);
+            func_09AD3B10_game_task(this, 0);
         }
         break;
     case 6:
-        if ((u8)func_08865CB8(o, 4, 1) == 0) {
-            func_09AC9A20_game_task(o);
-            o->vfunc_88(4, 3, 2);
+        if ((u8)func_08865CB8(this, 4, 1) == 0) {
+            func_09AC9A20_game_task(this);
+            this->vfunc_88(4, 3, 2);
         }
         break;
     case 7:
-        o->vfunc_88(4, 1, 2);
-        func_09AD3B10_game_task(o, 0);
+        this->vfunc_88(4, 1, 2);
+        func_09AD3B10_game_task(this, 0);
         break;
     case 8:
-        if ((u8)func_08865CB8(o, 4, 1) == 0) {
-            func_09AC9A58_game_task(o);
-            o->vfunc_88(0, 12, 2);
+        if ((u8)func_08865CB8(this, 4, 1) == 0) {
+            func_09AC9A58_game_task(this);
+            this->vfunc_88(0, 12, 2);
         }
         break;
     case 10:
         b->unk4B6 = 0;
-        func_09ACC558_game_task(o);
-        o->vfunc_88(4, 1, 2);
+        func_09ACC558_game_task(this);
+        this->vfunc_88(4, 1, 2);
         break;
     case 12:
     case 13:
-        o->vfunc_88(4, 1, 2);
-        func_09AD3B10_game_task(o, 0);
+        this->vfunc_88(4, 1, 2);
+        func_09AD3B10_game_task(this, 0);
         break;
     case 14:
         if (b->unk280 == 2) {
-            o->vfunc_88(4, 1, 2);
-            func_09AD3B10_game_task(o, 0);
+            this->vfunc_88(4, 1, 2);
+            func_09AD3B10_game_task(this, 0);
         } else {
-            o->vfunc_88(4, 0, 2);
+            this->vfunc_88(4, 0, 2);
         }
         b->unk4B5 = 0;
         break;
@@ -178,8 +177,8 @@ void func_09AF7880_game_task(Unk09AC46B0 *o) {
         if (b->unk298 == 4 && b->unk299 == 1) {
             break;
         }
-        func_09AD8550_game_task(o);
-        o->vfunc_88(4, 4, 2);
+        func_09AD8550_game_task(this);
+        this->vfunc_88(4, 4, 2);
         break;
     case 0:
     case 3:
@@ -204,11 +203,11 @@ void func_09AF7880_game_task(Unk09AC46B0 *o) {
             p->unk5B = 1;
         }
     }
-    func_09AD8278_game_task(o);
-    func_09AD8248_game_task(o);
-    func_09AF7EF0_game_task(o);
+    func_09AD8278_game_task(this);
+    func_09AD8248_game_task(this);
+    func_09AF7EF0_game_task(this);
     if (b->unk4B7 != 0) {
-        func_09AF7EF0_game_task(o);
+        func_09AF7EF0_game_task(this);
         b->unk4B7 = 0;
     }
 }

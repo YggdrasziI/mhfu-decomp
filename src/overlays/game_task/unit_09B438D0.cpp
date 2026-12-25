@@ -21,7 +21,6 @@ extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern s32 func_09B32228_game_task(Unk089BCC44 *p);
 extern u8 func_09AD7708_game_task(UnkObj_A *p, u16 arg1);
 extern u8 func_09B31C18_game_task(Unk089BCC44 *p, u16 kind);
-void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode);
 }
 
 static inline s32 func_test(u16 id) {
@@ -31,8 +30,8 @@ static inline s32 func_test(u16 id) {
     return D_09CE5008[id] == 0;
 }
 
-void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
-    Unk089BCC44_790 *s = &p->unk790;
+void Unk089BCC44::func_09B438D0_game_task(s16 mode) {
+    Unk089BCC44_790 *s = &this->unk790;
     s32 n;
     u8 *list;
     u8 r;
@@ -40,25 +39,25 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
     u8 *e;
     f32 f;
 
-    n = (u8)func_08862748(p->unk50.unk0, mode);
-    list = func_08862768(p->unk50.unk0, mode, 0);
-    r = func_09B32228_game_task(p);
+    n = (u8)func_08862748(this->unk50.unk0, mode);
+    list = func_08862768(this->unk50.unk0, mode, 0);
+    r = func_09B32228_game_task(this);
     for (i = 0; i < n; i++, list++) {
-        e = (u8 *)((char *)p->unk50.unk8 + *list * 16);
-        e[3] = p->unk230;
-        switch (p->unk1E8) {
+        e = (u8 *)((char *)this->unk50.unk8 + *list * 16);
+        e[3] = this->unk230;
+        switch (this->unk1E8) {
         case 0x33:
         case 0x54:
             switch (mode) {
             case 0:
                 switch (i) {
                 case 4:
-                    if (p->unk579 > 0) {
+                    if (this->unk579 > 0) {
                         e[3] = 0;
                     }
                     break;
                 case 5:
-                    if (func_09AD7708_game_task(p, 2) == 1) {
+                    if (func_09AD7708_game_task(this, 2) == 1) {
                         e[3] = 0;
                     }
                     break;
@@ -75,7 +74,7 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
                     e[2] = s->unk59;
                     break;
                 case 1:
-                    if (!(u8)func_test(p->unk29A) && p->unk298 != 5) {
+                    if (!(u8)func_test(this->unk29A) && this->unk298 != 5) {
                         e[3] = 0;
                     }
                     break;
@@ -84,7 +83,7 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
             case 1:
                 switch (i) {
                 case 0:
-                    if ((u8)func_test(p->unk29A) == 1 || p->unk298 == 5) {
+                    if ((u8)func_test(this->unk29A) == 1 || this->unk298 == 5) {
                         e[3] = 0;
                     }
                     break;
@@ -95,22 +94,22 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
         case 0x34:
         case 0x55:
         case 0x3E:
-            if (p->unk1E8 == 0x34 || p->unk1E8 == 0x55) {
+            if (this->unk1E8 == 0x34 || this->unk1E8 == 0x55) {
                 switch (mode) {
                 case 0:
                     switch (i) {
                     case 0:
-                        if (p->unk57C[0].unk6 >= 2) {
+                        if (this->unk57C[0].unk6 >= 2) {
                             e[3] = 0;
                         }
                         break;
                     case 3:
-                        if (p->unk57C[2].unk6 >= 2) {
+                        if (this->unk57C[2].unk6 >= 2) {
                             e[3] = 0;
                         }
                         break;
                     case 4:
-                        if (p->unk57C[3].unk6 >= 2) {
+                        if (this->unk57C[3].unk6 >= 2) {
                             e[3] = 0;
                         }
                         break;
@@ -120,7 +119,7 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
                     switch (i) {
                     case 0:
                     case 1:
-                        if (p->unk57C[0].unk6 < 2) {
+                        if (this->unk57C[0].unk6 < 2) {
                             e[3] = 0;
                         }
                         break;
@@ -137,31 +136,31 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
                 case 5:
                     break;
                 case 6:
-                    if (func_09B31C18_game_task(p, 0) == 0 && func_09B31C18_game_task(p, 1) == 0 &&
-                        func_09B31C18_game_task(p, 2) == 0 && r != 1) {
+                    if (func_09B31C18_game_task(this, 0) == 0 && func_09B31C18_game_task(this, 1) == 0 &&
+                        func_09B31C18_game_task(this, 2) == 0 && r != 1) {
                         e[3] = 0;
                     }
                     break;
                 case 7:
-                    if (func_09B31C18_game_task(p, 0) == 1 || func_09B31C18_game_task(p, 1) == 1 ||
-                        func_09B31C18_game_task(p, 2) == 1 || r == 1) {
+                    if (func_09B31C18_game_task(this, 0) == 1 || func_09B31C18_game_task(this, 1) == 1 ||
+                        func_09B31C18_game_task(this, 2) == 1 || r == 1) {
                         e[3] = 0;
                     }
                     break;
                 case 8:
                     switch (i) {
                     case 0:
-                        if (func_09B31C18_game_task(p, 0) == 0 || r != 0) {
+                        if (func_09B31C18_game_task(this, 0) == 0 || r != 0) {
                             e[3] = 0;
                         }
                         break;
                     case 1:
-                        if (func_09B31C18_game_task(p, 1) == 0 && r != 1) {
+                        if (func_09B31C18_game_task(this, 1) == 0 && r != 1) {
                             e[3] = 0;
                         }
                         break;
                     case 2:
-                        if (func_09B31C18_game_task(p, 2) == 0 || r != 0) {
+                        if (func_09B31C18_game_task(this, 2) == 0 || r != 0) {
                             e[3] = 0;
                         }
                         break;
@@ -192,8 +191,8 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
             case 0:
                 switch (i) {
                 case 1:
-                    if ((s32)(p->unk1E8 == 0x55) == 1) {
-                        if ((s32)((p->unk638 & 0x20) != 0) == 0) {
+                    if ((s32)(this->unk1E8 == 0x55) == 1) {
+                        if ((s32)((this->unk638 & 0x20) != 0) == 0) {
                             e[0] = 0x7A;
                             e[2] = e[1] = 0x94;
                             e[4] = 0x2D;
@@ -212,14 +211,14 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
                     e[3] = 0xFF;
                     break;
                 case 7:
-                    if (!(u8)func_test(p->unk29A) && p->unk298 != 5) {
+                    if (!(u8)func_test(this->unk29A) && this->unk298 != 5) {
                         e[3] = 0;
                     }
                     break;
                 }
                 break;
             case 3:
-                if ((u8)func_test(p->unk29A) == 1 || p->unk298 == 5) {
+                if ((u8)func_test(this->unk29A) == 1 || this->unk298 == 5) {
                     e[3] = 0;
                 }
                 break;
@@ -231,7 +230,7 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
             case 0:
                 switch (i) {
                 case 1:
-                    if ((s32)(p->unk1E8 == 0x35) == 1) {
+                    if ((s32)(this->unk1E8 == 0x35) == 1) {
                         f = 1.0f - s->unk4E / 15.0f;
                     } else {
                         f = 0.0f;
@@ -241,33 +240,33 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
                     }
                     break;
                 case 5:
-                    if (p->unk57C[0].unk6 > 0) {
+                    if (this->unk57C[0].unk6 > 0) {
                         e[3] = 0;
                     }
                     break;
                 case 6:
-                    if (p->unk57C[0].unk6 >= 2) {
+                    if (this->unk57C[0].unk6 >= 2) {
                         e[3] = 0;
                     }
                     break;
                 }
                 break;
             case 2:
-                if (p->unk579 > 0) {
+                if (this->unk579 > 0) {
                     e[3] = 0;
                 }
                 break;
             case 3:
                 switch (i) {
                 case 0:
-                    if (p->unk579 <= 0) {
+                    if (this->unk579 <= 0) {
                         e[3] = 0;
                     }
                     break;
                 case 1:
-                    if (p->unk579 <= 0) {
+                    if (this->unk579 <= 0) {
                         e[3] = 0;
-                    } else if ((s32)(p->unk1E8 == 0x35) == 1) {
+                    } else if ((s32)(this->unk1E8 == 0x35) == 1) {
                         f = s->unk4E / 15.0f;
                         e[3] = (u32)((u32)e[3] * f);
                     }
@@ -275,7 +274,7 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
                 }
                 break;
             case 4:
-                if ((s32)(p->unk1E8 == 0x35) == 1) {
+                if ((s32)(this->unk1E8 == 0x35) == 1) {
                     f = s->unk4E / 15.0f;
                         e[3] = (u32)((u32)e[3] * f);
                 }
@@ -283,14 +282,14 @@ void func_09B438D0_game_task(Unk089BCC44 *p, s16 mode) {
             case 5:
                 switch (i) {
                 case 0:
-                    if ((s32)(p->unk1E8 == 0x35) == 1) {
+                    if ((s32)(this->unk1E8 == 0x35) == 1) {
                         f = s->unk4E / 15.0f;
                         e[3] = (u32)((u32)e[3] * f);
                     }
                     break;
                 case 1:
-                    if (func_09B31C18_game_task(p, 6) == 1) {
-                        if ((s32)(p->unk1E8 == 0x35) == 1) {
+                    if (func_09B31C18_game_task(this, 6) == 1) {
+                        if ((s32)(this->unk1E8 == 0x35) == 1) {
                             f = s->unk4E / 15.0f;
                             e[3] = (u32)((u32)e[3] * f);
                         }

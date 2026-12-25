@@ -32,7 +32,6 @@ extern void func_09ACC728_game_task(Unk09AC46B0 *p);
 extern void func_09ACC7B8_game_task(Unk09AC46B0 *p);
 extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
 extern void func_09ADA340_game_task(UnkObj_A *p);
-void func_09B580A8_game_task(Unk089BCF38 *o, s32 a1, s32 a2, u8 a3);
 }
 
 static inline void copy_to(Vec *dst, Vec *src) {
@@ -76,25 +75,25 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 #pragma optimize_for_size off
 
-void func_09B580A8_game_task(Unk089BCF38 *o, s32 a1, s32 a2, u8 a3) {
+void Unk089BCF38::func_09B580A8_game_task(s32 a1, s32 a2, u8 a3) {
     Unk089BCF38_790 *p;
     f32 step;
 
-    p = &o->unk790;
+    p = &this->unk790;
     switch ((u16)a1) {
     case 2:
         switch ((u16)a2) {
         case 0xA:
-            p->unk3C = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            p->unk3C = func_09AC8AF0_game_task(this, (Vec *)&this->unk200, (Vec *)&this->unk5D0);
             break;
         case 0x12:
-            p->unk3C = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&p->unk20);
-            if (dist_xz((Vec *)&o->unk200, (Vec *)&p->unk20) >= 1200.0f) {
-                o->unk5D0 = p->unk20;
-                o->unk5D4 = p->unk24;
-                o->unk5D8 = p->unk28;
-                func_09AD10A0_game_task(o, (char *)(Vec *)&o->unk5D0);
-                p->unk3C = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            p->unk3C = func_09AC8AF0_game_task(this, (Vec *)&this->unk200, (Vec *)&p->unk20);
+            if (dist_xz((Vec *)&this->unk200, (Vec *)&p->unk20) >= 1200.0f) {
+                this->unk5D0 = p->unk20;
+                this->unk5D4 = p->unk24;
+                this->unk5D8 = p->unk28;
+                func_09AD10A0_game_task(this, (char *)(Vec *)&this->unk5D0);
+                p->unk3C = func_09AC8AF0_game_task(this, (Vec *)&this->unk200, (Vec *)&this->unk5D0);
             }
             break;
         case 2:
@@ -104,15 +103,15 @@ void func_09B580A8_game_task(Unk089BCF38 *o, s32 a1, s32 a2, u8 a3) {
         case 0xF:
             step = 300.0f;
         common:
-            if (o->unk50A == 0) {
+            if (this->unk50A == 0) {
                 p->unk3F = 0;
-                o->unk414 = (o->unk322 % 120 + 180) / 2;
+                this->unk414 = (this->unk322 % 120 + 180) / 2;
                 p->unk38 = 1000.0f;
             } else {
                 p->unk3F = 1;
-                p->unk38 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
-                if (o->unk50A == 1 && o->unk50C == 0) {
-                    if (o->unk542 == 0xFF) {
+                p->unk38 = dist_xz((Vec *)&this->unk200, (Vec *)&this->unk5D0);
+                if (this->unk50A == 1 && this->unk50C == 0) {
+                    if (this->unk542 == 0xFF) {
                         p->unk3F = 0;
                         p->unk38 = 1000.0f;
                         break;
@@ -122,57 +121,57 @@ void func_09B580A8_game_task(Unk089BCF38 *o, s32 a1, s32 a2, u8 a3) {
                         p->unk38 = 0.0f;
                     }
                 }
-                if (o->unk50A == 7) {
+                if (this->unk50A == 7) {
                     p->unk38 -= step;
                     if (p->unk38 <= 0.0f) {
                         p->unk38 = 0.0f;
                     }
                 }
-                o->unk414 = (s32)p->unk38 / 7;
+                this->unk414 = (s32)p->unk38 / 7;
             }
             break;
         case 0x13:
             p->unk3F = 0;
             p->unk38 = 600.0f;
-            o->unk414 = (s32)p->unk38 / 7;
+            this->unk414 = (s32)p->unk38 / 7;
             break;
         case 0xC:
-            o->unk414 = ((o->unk322 & 3) + 1) * 30;
+            this->unk414 = ((this->unk322 & 3) + 1) * 30;
             break;
         case 0xD:
-            o->unk414 = 120;
-            if (o->unk50A == 0) {
-                o->unk5D4 = o->unk204;
-                o->unk5D4 += (f32)(func_088900C4(D_08A631A0, 1) % 200) - 50.0f;
+            this->unk414 = 120;
+            if (this->unk50A == 0) {
+                this->unk5D4 = this->unk204;
+                this->unk5D4 += (f32)(func_088900C4(D_08A631A0, 1) % 200) - 50.0f;
             }
             break;
         case 0xE:
-            func_09ACC7B8_game_task(o);
+            func_09ACC7B8_game_task(this);
             break;
         case 0x11:
-            copy_to((Vec *)&o->unk5D0, (Vec *)&p->unk20);
-            o->unk5D4 += 20.0f;
-            p->unk38 = dist_3d((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            copy_to((Vec *)&this->unk5D0, (Vec *)&p->unk20);
+            this->unk5D4 += 20.0f;
+            p->unk38 = dist_3d((Vec *)&this->unk200, (Vec *)&this->unk5D0);
             break;
         case 0x1A:
-            o->unk5D4 = 500.0f + o->unk2CC;
+            this->unk5D4 = 500.0f + this->unk2CC;
             break;
         }
         break;
     case 5:
         if ((u16)a2 == 1) {
-            if (func_0886A58C(D_08A62C7C, o) != 0) {
-                func_09ADA340_game_task(o);
+            if (func_0886A58C(D_08A62C7C, this) != 0) {
+                func_09ADA340_game_task(this);
             }
         }
         break;
     case 4:
         switch ((u16)a2) {
         case 3:
-            func_09ACC728_game_task(o);
+            func_09ACC728_game_task(this);
             break;
         }
         break;
     }
-    func_09AC8690_game_task(o, a1, a2, a3);
+    func_09AC8690_game_task(this, a1, a2, a3);
 }

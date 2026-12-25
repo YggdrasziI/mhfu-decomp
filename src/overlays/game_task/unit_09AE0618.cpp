@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_monsters.h"
+#include "unk_kinds.h"
 
 /* func_09AE0618_game_task: calls func_09AE06A0_game_task, then the virtual
  * method at vtable +0x88 with (0, 3, 0) when bit 0 of
@@ -17,14 +18,13 @@ extern "C" {
 extern Unk09C121B0 *D_09C121B0_game_task;
 void func_09AE06A0_game_task(Unk09AC46B0 *o);
 u8 func_09AB36D0_game_task(Unk09C121B0 *p);
-void func_09AE0618_game_task(Unk09AC46B0 *o);
 }
 
-void func_09AE0618_game_task(Unk09AC46B0 *o) {
-    func_09AE06A0_game_task(o);
+void Unk089BC170::func_09AE0618_game_task() {
+    func_09AE06A0_game_task(this);
     if ((func_09AB36D0_game_task(D_09C121B0_game_task) & 1) != 1) {
-        o->vfunc_88(0, 0, 0);
+        this->vfunc_88(0, 0, 0);
     } else {
-        o->vfunc_88(0, 3, 0);
+        this->vfunc_88(0, 3, 0);
     }
 }

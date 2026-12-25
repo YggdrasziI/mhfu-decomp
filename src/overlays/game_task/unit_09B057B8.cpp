@@ -48,14 +48,14 @@ static inline u16 cur_id(Unk09AC46B0 *p) {
     return base_id(id);
 }
 
-extern "C" s32 func_09B057B8_game_task(Unk089BC560 *p, u8 mode) {
-    Unk089BC560_790 *q = &p->unk790;
+s32 Unk089BC560::func_09B057B8_game_task(u8 mode) {
+    Unk089BC560_790 *q = &this->unk790;
 
     switch (mode) {
     default:
         return 0;
     case 0:
-        switch (cur_id(p)) {
+        switch (cur_id(this)) {
         case 0x22: case 0x24: case 0x25: case 0x27: case 0x5D: case 0x5E:
         case 0x5F: case 0x60: case 0x61: case 0x63: case 0x64: case 0x6F:
         case 0x71: case 0x75: case 0x76: case 0x77: case 0x78: case 0x7A:
@@ -66,13 +66,13 @@ extern "C" s32 func_09B057B8_game_task(Unk089BC560 *p, u8 mode) {
         case 0x21:
             return 2;
         case 0x70:
-            return (p->unk492 == 0) ? 1 : 3;
+            return (this->unk492 == 0) ? 1 : 3;
         }
         break;
     case 1:
         return q->unk51;
     case 2:
-        return (unsigned)(p->unk324 - 0x427) < 2;
+        return (unsigned)(this->unk324 - 0x427) < 2;
     }
     return 0;
 }

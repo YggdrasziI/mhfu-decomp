@@ -8,14 +8,10 @@
 typedef unsigned short u16;
 typedef short s16;
 
-extern "C" {
-void func_09B50570_game_task(Unk089BCD40 *p);
-}
-
-void func_09B50570_game_task(Unk089BCD40 *p) {
-    Unk089BCD40_790 *q = &p->unk790;
-    u16 v = p->unk324;
-    if (v != p->unk790.unk42) {
+void Unk089BCD40::func_09B50570_game_task() {
+    Unk089BCD40_790 *q = &this->unk790;
+    u16 v = this->unk324;
+    if (v != this->unk790.unk42) {
         q->unk42 = v;
     }
 }

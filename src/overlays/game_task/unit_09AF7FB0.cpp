@@ -11,23 +11,19 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern "C" {
-void func_09AF7FB0_game_task(Unk089BC368 *p);
-}
+void Unk089BC368::func_09AF7FB0_game_task() {
+    Unk089BC368_790 *s = &this->unk790;
 
-void func_09AF7FB0_game_task(Unk089BC368 *p) {
-    Unk089BC368_790 *s = &p->unk790;
-
-    switch (((u8 *)p)[0x7D0]) {
+    switch (((u8 *)this)[0x7D0]) {
     case 0:
-        s->unk40 = ((u8 *)p)[0x7D0] + 1;
-        s->unk54 = p->unk322 & 0xF;
+        s->unk40 = ((u8 *)this)[0x7D0] + 1;
+        s->unk54 = this->unk322 & 0xF;
         break;
     case 1:
-        if ((u32)(((u8 *)p)[0x298] - 4) < 2) {
+        if ((u32)(((u8 *)this)[0x298] - 4) < 2) {
             s->unk5A = 3;
             s->unk54 = 2;
-        } else if (p->unk324 != 0x42B) {
+        } else if (this->unk324 != 0x42B) {
             s->unk54++;
             switch ((s->unk54 >> 1) % 20) {
             case 1:

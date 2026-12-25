@@ -14,18 +14,17 @@ typedef float f32;
 
 extern "C" {
 extern u8 func_09ADA1B8_game_task(Unk09AC46B0 *self, u16 id, f32 range, s32 mode);
-u8 func_09B56FF0_game_task(Unk089BCE3C *self, u8 flag);
 }
 
-u8 func_09B56FF0_game_task(Unk089BCE3C *self, u8 flag) {
+u8 Unk089BCE3C::func_09B56FF0_game_task(u8 flag) {
     switch (flag) {
     case 1:
-        if (func_09ADA1B8_game_task(self, 0x3B, 2000.0f, 1) == 1) {
+        if (func_09ADA1B8_game_task(this, 0x3B, 2000.0f, 1) == 1) {
             return 1;
         }
         break;
     case 2:
-        if ((s8)self->unk790.unk52 != 0) {
+        if ((s8)this->unk790.unk52 != 0) {
             return 1;
         }
         break;
