@@ -38,7 +38,7 @@ extern s32 strncmp(char *, char *, u32);
 extern char *strstr(char *, char *);
 extern s32 strlen(char *);
 
-s32 func_09A873A0_download_task(u8 **pos, TagList *list, void *arg) {
+s32 func_09A873A0_download_task(u8 **pos, TagList *list, Unk09AAE4D0 *arg) {
     char name[0x10];
     Tag *tag;
     s32 n;
@@ -65,7 +65,7 @@ s32 func_09A873A0_download_task(u8 **pos, TagList *list, void *arg) {
                     D_09AAE4D0_download_task->unkC = 1;
                 }
                 *pos += tag->len - 1;
-                if (tag->read(pos, arg) < 0) {
+                if (tag->read(pos, (void *)arg) < 0) {
                     return -1;
                 }
                 if (D_09AAE4D0_download_task->unk8 == 2 || D_09AAE4D0_download_task->unk8 == 0x12 ||
@@ -100,7 +100,7 @@ s32 func_09A873A0_download_task(u8 **pos, TagList *list, void *arg) {
                     D_09AAE4D0_download_task->unkC = 1;
                 }
                 *pos += tag->len - 1;
-                if (tag->read(pos, arg) < 0) {
+                if (tag->read(pos, (void *)arg) < 0) {
                     return -1;
                 }
                 if (D_09AAE4D0_download_task->unk8 == 2 || D_09AAE4D0_download_task->unk8 == 0x1A) {

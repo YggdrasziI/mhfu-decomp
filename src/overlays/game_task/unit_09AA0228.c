@@ -31,29 +31,29 @@ void func_09AA0228_game_task(UnkObj_A *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        func_09A6F4C0_game_task(p, 0, 0, 0);
-        func_088D5C74(p, 0x19E, 0, 0x42);
-        func_08865CEC(p, 0);
+        func_09A6F4C0_game_task((UnkObj_A *)p, 0, 0, 0);
+        func_088D5C74((UnkObj_A *)p, 0x19E, 0, 0x42);
+        func_08865CEC((UnkObj_A *)p, 0);
         p->unk414 = 60;
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
             if (func_088568AC(D_089CC438, 0x369) == 0) {
                 return;
             }
         }
-        func_088D72A4(p, 0x369, -1, 0);
-        func_09B64CF8_game_task(D_09C18FD0_game_task, p, 0);
+        func_088D72A4((UnkObj_A *)p, 0x369, -1, 0);
+        func_09B64CF8_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 0);
         break;
     case 1:
     default:
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
             if (--p->unk414 == 0) {
                 if (func_088568AC(D_089CC438, 0x369) > 0) {
-                    func_09A67778_game_task(p, 0, 0x7A, 0xC);
+                    func_09A67778_game_task((UnkObj_A *)p, 0, 0x7A, 0xC);
                 } else {
                     if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
-                        func_09AAD0F0_game_task(p);
+                        func_09AAD0F0_game_task((UnkObj_A *)p);
                     }
-                    func_09A677F8_game_task(p, 0, 6, 0);
+                    func_09A677F8_game_task((UnkObj_A *)p, 0, 6, 0);
                 }
             }
         }

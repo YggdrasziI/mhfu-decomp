@@ -29,5 +29,5 @@ void func_09BA66D0_game_task(Unk09A652A0 *o) {
             func_09A6A270_game_task(o, -1);
         }
     }
-    func_09BA62B0_game_task(o);
+    func_09BA62B0_game_task((Unk09A652A0 *)o);
 }

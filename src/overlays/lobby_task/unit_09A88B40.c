@@ -36,8 +36,8 @@ extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern u8 func_09A7B100_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
-extern u8 func_09A891D8_lobby_task(char *, char *);
-extern u8 func_09A892B0_lobby_task(char *, char *);
+extern u8 func_09A891D8_lobby_task(Unk09B23820 *, char *);
+extern u8 func_09A892B0_lobby_task(Unk09B23820 *, char *);
 extern void memset(void *, s32, s32);
 
 u8 func_09A88B40_lobby_task(Unk09B23820 *p) {
@@ -142,7 +142,7 @@ u8 func_09A88B40_lobby_task(Unk09B23820 *p) {
             t->row[3].color = blink;
             break;
         case 3:
-            if (func_09A891D8_lobby_task((char *)p, (char *)p + 0x8CC) == 1) {
+            if (func_09A891D8_lobby_task(p, p->unk8CC) == 1) {
                 p->unk3 -= 1;
             }
             t->row[3].color = blink;
@@ -195,7 +195,7 @@ u8 func_09A88B40_lobby_task(Unk09B23820 *p) {
             t->row[5].color = blink;
             break;
         case 6:
-            if (func_09A892B0_lobby_task((char *)p, (char *)p + 0x8DE) == 1) {
+            if (func_09A892B0_lobby_task(p, p->unk8DE) == 1) {
                 func_088530C4(D_089CC438, (char *)p->unk16, 1);
                 p->unk3 -= 1;
             }

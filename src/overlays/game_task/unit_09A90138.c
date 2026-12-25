@@ -18,9 +18,9 @@ void func_09A90138_game_task(UnkObj_A *p, s32 flag) {
     case 0:
         (p->unk1D5)++;
         p->unk410 &= ~8;
-        func_088D5C74(p, 0x1A, 6, 0);
-        func_08865CEC(p, 0);
-        func_09A6F4C0_game_task(p, 0, 0, 1);
+        func_088D5C74((UnkObj_A *)p, 0x1A, 6, 0);
+        func_08865CEC((UnkObj_A *)p, 0);
+        func_09A6F4C0_game_task((UnkObj_A *)p, 0, 0, 1);
         if (!flag) {
             p->unk414 = 0x28;
         } else {
@@ -30,7 +30,7 @@ void func_09A90138_game_task(UnkObj_A *p, s32 flag) {
     case 1:
     default:
         if (--p->unk414 <= 0) {
-            func_09A677F8_game_task(p, 0, 0xC, 0);
+            func_09A677F8_game_task((UnkObj_A *)p, 0, 0xC, 0);
         }
         break;
     }

@@ -57,7 +57,7 @@ void func_08852C20(Unk089CC438 *arg0, s32 arg1) {
         p = D_08A631A0;
         p->unkF7A574 = v;
         D_09A1DB50 = v;
-        func_088902A8(p);
+        func_088902A8((Unk08A631A0 *)p);
     } else {
         arg0->unk6ADD8 = old;
     }

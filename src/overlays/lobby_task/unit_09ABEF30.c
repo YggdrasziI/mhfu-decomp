@@ -189,10 +189,10 @@ void func_09ABEF30_lobby_task(UnkObj_A *o, s32 kind) {
         ++o->unk1D5;
         switch ((s8)kind) {
         case 0:
-            func_09ABD0A0_lobby_task(o, 2, 4, 0);
+            func_09ABD0A0_lobby_task((UnkObj_A *)o, 2, 4, 0);
             break;
         case 1:
-            func_09ABD0A0_lobby_task(o, 0x2A4, 4, 0);
+            func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x2A4, 4, 0);
             break;
         }
         break;
@@ -210,7 +210,7 @@ void func_09ABEF30_lobby_task(UnkObj_A *o, s32 kind) {
             dist *= -1.0f;
         }
         if (dist <= 50.0f) {
-            func_09ABEBF0_lobby_task(o, 1);
+            func_09ABEBF0_lobby_task((UnkObj_A *)o, 1);
         }
         break;
     }

@@ -31,7 +31,7 @@ extern u8 func_09A65D40_lobby_task(Unk09B22D70_DAE0 *, u16, s8);
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 
 void func_09A68210_lobby_task(Unk09B22D70_DAE0 *p) {
-    u16 id = ((Ent *)((char *)p + 0x160))[p->unkC].id;
+    u16 id = ((Ent *)(&p->unk160))[p->unkC].id;
     Pt pos[3] = { { 0xDD, 0x40 }, { 0xDE, 0x30 }, { 0xDE, 0x50 } };
     Spr *spr = &D_08939904;
 

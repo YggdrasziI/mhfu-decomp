@@ -30,7 +30,7 @@ extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, s32);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
-extern u8 func_08890284(void *, u16, s32);
+extern u8 func_08890284(Unk08A631A0 *, u16, s32);
 
 void func_088A713C(char *arg0, s32 arg1) {
     T t;
@@ -52,7 +52,7 @@ void func_088A713C(char *arg0, s32 arg1) {
         *(s32 *)(arg0 + 0x1C) += 1;
 
     case 2:
-        if ((func_08890284((char *)D_08A631A0, 0x4C, 2) & 0xFF) == 0) {
+        if ((func_08890284(D_08A631A0, 0x4C, 2) & 0xFF) == 0) {
             func_08890144(D_08A631A0, 0x4C, 2);
             *(s32 *)(arg0 + 0x1C) += 1;
         } else {

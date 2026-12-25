@@ -48,7 +48,7 @@ extern s32 func_0885E270(Unk08A62C54 *, s16, s32);
 extern s32 func_0885E2E4(Unk08A62C54 *, s16);
 extern s32 func_0885E664(Unk08A62C54 *, u8, u16, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern u8 func_09A800E0_lobby_task(char *, u32);
+extern u8 func_09A800E0_lobby_task(Unk09B23698 *, u32);
 extern s32 func_09AA48F8_lobby_task(Unk09B23698 *, u16, s32);
 extern s32 func_09AA65D0_lobby_task(Unk09B23698 *, u8, u16);
 extern s32 func_09AA65F8_lobby_task(Unk09B23698 *, u8, u16);
@@ -103,7 +103,7 @@ void func_09AA3C00_lobby_task(Unk09B23698 *o) {
                     e->unk8 = 1;
                 }
             }
-            if (func_09A800E0_lobby_task((char *)o, e->unk0) == 0) {
+            if (func_09A800E0_lobby_task(o, e->unk0) == 0) {
                 e->unk8 = 1;
             }
             e++;
@@ -134,7 +134,7 @@ void func_09AA3C00_lobby_task(Unk09B23698 *o) {
                     e->unk8 = 1;
                 }
             }
-            if (func_09A800E0_lobby_task((char *)o, e->unk0) == 0) {
+            if (func_09A800E0_lobby_task(o, e->unk0) == 0) {
                 e->unk8 = 1;
             }
             e++;
@@ -159,7 +159,7 @@ void func_09AA3C00_lobby_task(Unk09B23698 *o) {
             e->unkA = type;
             e->unkC = id;
             e->unkE = 0;
-            if (func_09A800E0_lobby_task((char *)o, e->unk0) == 0) {
+            if (func_09A800E0_lobby_task(o, e->unk0) == 0) {
                 e->unk8 = 1;
             }
             e++;
@@ -204,7 +204,7 @@ void func_09AA3C00_lobby_task(Unk09B23698 *o) {
                 flag_clear(o, j, 0x20);
             }
         }
-        if (func_09A800E0_lobby_task((char *)o, e[0].unk0) == 0) {
+        if (func_09A800E0_lobby_task(o, e[0].unk0) == 0) {
             e[0].unk8 = 1;
         }
         if ((u8)func_09AA6638_lobby_task(o, type, id) == 1) {
@@ -248,7 +248,7 @@ void func_09AA3C00_lobby_task(Unk09B23698 *o) {
                 flag_clear(o, j + 1, 0x80);
             }
         }
-        if (func_09A800E0_lobby_task((char *)o, e[1].unk0) == 0) {
+        if (func_09A800E0_lobby_task(o, e[1].unk0) == 0) {
             e[1].unk8 = 1;
         }
         r = func_0885E270(D_08A62C54, idx, 0x40);
@@ -268,7 +268,7 @@ void func_09AA3C00_lobby_task(Unk09B23698 *o) {
             e[2].unkE = 5;
             flag_set(o, j + 2, 0x40);
         }
-        if (func_09A800E0_lobby_task((char *)o, e[2].unk0) == 0) {
+        if (func_09A800E0_lobby_task(o, e[2].unk0) == 0) {
             e[2].unk8 = 1;
         }
         o->unk48 = j + 3;

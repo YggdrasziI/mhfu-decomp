@@ -84,13 +84,13 @@ extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, s32);
 extern void func_09A7BA50(Unk09B22D70 *, s32);
-extern u8 func_09C27528_game_sub(char *);
+extern u8 func_09C27528_game_sub(Unk09CFBBC8 *);
 extern s32 func_09C1F368_game_sub(Unk09CFB898 *);
-extern s32 func_09C20888_game_sub(char *);
-extern void func_09C235F0_game_sub(char *);
+extern s32 func_09C20888_game_sub(Unk09CFBBC8 *);
+extern void func_09C235F0_game_sub(Unk09CFBBC8 *);
 
 s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
-    char *obj = (char *)arg0;
+    Unk09CFBBC8 *obj = arg0;
     s32 ret;
     u16 btn;
     s32 n;
@@ -107,7 +107,7 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
         arg0->unk151 = 1;
         arg0->unk153 = 0;
         arg0->unk16E = -1;
-        *(s8 *)(obj + 0x156) = -1;
+        *(s8 *)((char *)obj + 0x156) = -1;
         arg0->unk306 = 0;
         for (i = 0; i < 3; i++) {
             *(Rec *)&arg0->unk0[i] = *(Rec *)((char *)D_089CC438 + i * 0x70 + 0x69BEC);
@@ -299,14 +299,14 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
                 func_09A7BA50(D_09B22D70, 0);
                 if (arg0->unk153 == 1) {
                     arg0->unk157 |= 0x20;
-                    *(s8 *)(obj + 0x156) = -1;
+                    *(s8 *)((char *)obj + 0x156) = -1;
                 }
             } else {
                 func_09A7BA50(D_09B22D70, 7);
             }
             if (arg0->unk153 == 5) {
                 arg0->unk157 = 1;
-                *(s8 *)(obj + 0x156) = -1;
+                *(s8 *)((char *)obj + 0x156) = -1;
                 arg0->unk1F9 = 0;
                 arg0->unk1FA = 0x14;
                 arg0->unk166 = 1;

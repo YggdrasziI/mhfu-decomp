@@ -150,7 +150,7 @@ void func_09A60590_demo_task(char *arg0) {
             q = D_08A631A0;
             q->unkF7A574 = v;
             D_09A1DB50 = v;
-            func_088902A8(q);
+            func_088902A8((Unk08A631A0 *)q);
             (*(s32 *)(arg0 + 0x1C))++;
         } else {
             func_09A609F0_demo_task(arg0);

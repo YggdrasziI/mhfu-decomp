@@ -25,7 +25,7 @@ void func_09D27D38_em75(UnkObj_A *p) {
         p->unk1D5++;
         p->unk280 = 1;
         p->unk410 &= ~2;
-        func_09AC5228(p, 0x5C, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0x5C, 0, 0);
         p->unk414 = 60;
         break;
     case 1:
@@ -36,7 +36,7 @@ void func_09D27D38_em75(UnkObj_A *p) {
     case 2:
         if ((s32)(p->unk6DB != 0) != 0) {
             p->unk1D5++;
-            func_09D26208_em75(p);
+            func_09D26208_em75((UnkObj_A *)p);
         }
         break;
     }

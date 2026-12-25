@@ -12,7 +12,7 @@ void func_09ABEE98_lobby_task(UnkObj_A *o) {
     switch (o->unk1D5) {
     case 0:
         ++o->unk1D5;
-        func_09ABD0A0_lobby_task(o, 0x293, 8, 0);
+        func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x293, 8, 0);
         break;
     case 1:
         break;

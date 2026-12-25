@@ -21,7 +21,7 @@ void func_09B4E7A0_game_task(UnkObj_A *p) {
         break;
     case 1:
         if (--p->unk414 <= 0) {
-            func_09B4E740_game_task(p);
+            func_09B4E740_game_task((UnkObj_A *)p);
         }
         break;
     }

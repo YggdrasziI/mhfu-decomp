@@ -65,27 +65,27 @@ extern "C" void func_09B1BD08_game_task(UnkObj_A *p) {
     u8 st;
     char *q = p->unk790;
 
-    func_09AD8708_game_task(p, 1);
+    func_09AD8708_game_task((UnkObj_A *)p, 1);
     st = p->unk1D5;
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        func_09AC5228_game_task(p, 0x2B, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0x2B, 0, 0);
         p->unk414 = 0x708;
-        func_09ACC480_game_task(p);
-        func_09AD86F8_game_task(p);
+        func_09ACC480_game_task((UnkObj_A *)p);
+        func_09AD86F8_game_task((UnkObj_A *)p);
         p->unk280 = 0;
         *(u8 *)(q + 0x66) = 1;
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09AC5228_game_task(p, 0x2C, 0, 0);
-            func_0886AD58(D_08A62C7C, p);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x2C, 0, 0);
+            func_0886AD58(D_08A62C7C, (UnkObj_A *)p);
         }
         break;
     case 2:
-        if (func_0886A3AC(D_08A62C7C, p)) {
+        if (func_0886A3AC(D_08A62C7C, (UnkObj_A *)p)) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
                 p->unk414 = 0x96;

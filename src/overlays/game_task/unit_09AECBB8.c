@@ -18,14 +18,14 @@ void func_09AECBB8_game_task(UnkObj_A *p)
     case 0:
         p->unk1D5++;
         p->unk410 &= ~2;
-        func_09AC5228_game_task(p, 0x64, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0x64, 0, 0);
         p->unk280 = 4;
         p->unk414 = 14;
         break;
     case 1:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            func_09AE93E8_game_task(p);
+            func_09AE93E8_game_task((UnkObj_A *)p);
         }
         break;
     }

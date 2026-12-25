@@ -30,7 +30,7 @@ extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 s32 func_09A65E48_lobby_task(Unk09B22D70_DAE0 *o) {
     Unk09B22D70_DAE0_160 *e = &o->unk160[o->unkC];
     u16 pad = func_0884FB6C(D_089CC438);
-    s16 n = func_09A66410_lobby_task(o);
+    s16 n = func_09A66410_lobby_task((Unk09B22D70_DAE0 *)o);
 
     if (pad & 0x2000) {
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
@@ -52,7 +52,7 @@ s32 func_09A65E48_lobby_task(Unk09B22D70_DAE0 *o) {
         return 1;
     } else if (func_0881C2E4(D_089CBBEC, (u8 *)&o->unk5, pad, n) == 0) {
         if (func_0881C45C(D_089CBBEC, (u8 *)&o->unk8, pad, o->unkA) != 0) {
-            s32 last = func_09A66410_lobby_task(o) - 1;
+            s32 last = func_09A66410_lobby_task((Unk09B22D70_DAE0 *)o) - 1;
             if (o->unk5 > last) {
                 o->unk5 = last;
             }

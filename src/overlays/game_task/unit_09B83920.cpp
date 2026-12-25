@@ -151,7 +151,7 @@ void func_09B83920_game_task(Obj *o) {
         if (o->b3C != 0) {
             if (o->b76 == 0) {
                 Unk09A4F0C4 *m = D_09A4F0C4;
-                VObj *p = (VObj *)func_088DCEBC(m, D_089CC438->unk28);
+                VObj *p = (VObj *)func_088DCEBC((Unk09A4F0C4 *)m, D_089CC438->unk28);
                 p->v54(9, 0, o, 0);
             }
             set_pm(o, &C::v28);

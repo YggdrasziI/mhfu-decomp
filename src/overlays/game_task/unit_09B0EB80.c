@@ -20,7 +20,7 @@ void func_09B0EB80_game_task(UnkObj_A *self) {
     case 0:
         (self->unk1D5)++;
         if (self->unk324 != 0x3EA) {
-            func_09AC5228_game_task(self, 2, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)self, 2, 0, 0);
         }
         self->unk414 = 600;
         break;

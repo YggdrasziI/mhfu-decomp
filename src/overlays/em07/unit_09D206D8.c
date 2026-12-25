@@ -19,13 +19,13 @@ void func_09D206D8_em07(UnkObj_A *o) {
         o->unk1D5 = st + 1;
         o->unk410 &= ~2;
         o->unk280 = 1;
-        func_09AC5228(o, 0x44, 0, 0);
-        func_09ABAEF0(o);
+        func_09AC5228((UnkObj_A *)o, 0x44, 0, 0);
+        func_09ABAEF0((UnkObj_A *)o);
         break;
     case 1:
         if (func_08864408((char *)o->unk80, 0, 28.0f)) {
             o->unk1D5++;
-            func_09AC5228(o, 0x3C, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x3C, 0, 0);
         }
         break;
     case 2:
@@ -36,12 +36,12 @@ void func_09D206D8_em07(UnkObj_A *o) {
     case 3:
         if (--o->unk414 > 0) break;
         o->unk1D5++;
-        func_09AC5228(o, 0x3D, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 0x3D, 0, 0);
         break;
     case 4:
         if ((s32)((o->unkBC & 1) != 0) != 0) break;
         o->unk1D5 = st + 1;
-        func_09D1EC00_em07(o);
+        func_09D1EC00_em07((UnkObj_A *)o);
         break;
     }
 }

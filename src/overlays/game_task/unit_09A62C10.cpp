@@ -63,11 +63,11 @@ s32 func_09A62C10_game_task(Unk09A44C5C *arg0) {
             u16 id = v + 0x16B0;
             u16 cur = slot_id(t, 0x15);
             if (cur == id) {
-                func_088DDCF4(t, 0, 0x15);
+                func_088DDCF4((Unk09A4F0D0 *)t, 0, 0x15);
                 goto next;
             }
         }
-        func_088DDBD8(t, 0, v + 0x16B0, 0);
+        func_088DDBD8((Unk09A4F0D0 *)t, 0, v + 0x16B0, 0);
     next:
         (arg0->unk44)++;
     case 1:

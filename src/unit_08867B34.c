@@ -29,7 +29,7 @@ void func_08867B34(Unk08A62C5C *a0, char *a1, u8 a2)
     s32 n;
     float x, y, z;
 
-    slot = &((s32 *)((char *)a0 + 0x80258))[(u8)(a2 + 8)];
+    slot = &((s32 *)(a0->unk80258))[(u8)(a2 + 8)];
     p = func_088B89B0(*slot, 0);
     n = *(u16 *)(p + 0x1C);
     r = func_08859B44(&a0->unk80000, (s32)((char *)(func_088627AC(p) * 16) + n * 8), 16);

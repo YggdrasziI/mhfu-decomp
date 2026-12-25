@@ -28,12 +28,12 @@ static inline void play(u8 id) {
     Unk09A4F0D0 *t = D_09A4F0D0;
 
     if (t->unk214) {
-        if (func_088DDFE8(t, id)) {
-            func_088DDE20(t, id);
+        if (func_088DDFE8((Unk09A4F0D0 *)t, id)) {
+            func_088DDE20((Unk09A4F0D0 *)t, id);
             return;
         }
     }
-    func_088DE0B8(t, id, 0, -1);
+    func_088DE0B8((Unk09A4F0D0 *)t, id, 0, -1);
 }
 
 static inline int in_first(Unk08A62C7C *p, u16 id) {

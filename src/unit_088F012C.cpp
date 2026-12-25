@@ -209,7 +209,7 @@ s32 func_088F012C(Unk09A5242C *arg0, u16 arg1) {
             ret = 0x2000;
             SND(0x14);
         }
-        func_088F4A7C(arg0);
+        func_088F4A7C((Unk09A5242C *)arg0);
         return ret;
     case 2:
         if (arg1 & 0x100) {
@@ -232,9 +232,9 @@ s32 func_088F012C(Unk09A5242C *arg0, u16 arg1) {
             arg0->unkD--;
             SND(0x14);
         } else {
-            func_088F383C(arg0, arg1, &arg0->unkABB0);
+            func_088F383C((Unk09A5242C *)arg0, arg1, &arg0->unkABB0);
         }
-        func_088F6450(arg0, &arg0->unkABB0, arg0->unkE);
+        func_088F6450((Unk09A5242C *)arg0, &arg0->unkABB0, arg0->unkE);
         break;
     case 3:
         if (arg1 & 0x80) {
@@ -251,14 +251,14 @@ s32 func_088F012C(Unk09A5242C *arg0, u16 arg1) {
             arg0->unkD = 4;
             memset(arg0->unkA730[IDX(arg0)], 0, 0x1078);
             memset(arg0->unkA8B0[IDX(arg0)], 0, 0x28);
-            func_08901A60(arg0);
+            func_08901A60((Unk09A5242C *)arg0);
             func_089030D8(arg0);
             SND(0x13);
         } else if (((arg1 & 0x4000) && arg0->unk25 == 0) || (arg1 & 0x2000)) {
             arg0->unkD = 1;
             SND(0x14);
         }
-        func_088F4A7C(arg0);
+        func_088F4A7C((Unk09A5242C *)arg0);
         temp = D_089CBBEC;
         temp->unk534 = 0xE;
         func_08890E08(D_08A631A8, 5);
@@ -272,7 +272,7 @@ s32 func_088F012C(Unk09A5242C *arg0, u16 arg1) {
             arg0->unkD = 1;
             SND(0x13);
         }
-        func_088F4A7C(arg0);
+        func_088F4A7C((Unk09A5242C *)arg0);
         temp = D_089CBBEC;
         temp->unk534 = 0xE;
         func_08890E08(D_08A631A8, 5);
@@ -298,7 +298,7 @@ s32 func_088F012C(Unk09A5242C *arg0, u16 arg1) {
         }
         q = &arg0->unkA8B0[IDX(arg0)]->unk26;
         *q = *q < 0 ? 0x18 : *q > 0x18 ? 0 : *q;
-        func_088F4A7C(arg0);
+        func_088F4A7C((Unk09A5242C *)arg0);
         return 0;
     case 6:
         if (D_08A62C60->unk74 == 0) {
@@ -306,7 +306,7 @@ s32 func_088F012C(Unk09A5242C *arg0, u16 arg1) {
             memcpy(arg0->unkA8B0[IDX(arg0)]->unk4, &D_09A5E6F8, 0x22);
             func_088530C4(D_089CC438, arg0->unkA8B0[IDX(arg0)]->unk4, 1);
         }
-        func_088F4A7C(arg0);
+        func_088F4A7C((Unk09A5242C *)arg0);
         return 0;
     case 7:
         if (arg1 & 0x10) {
@@ -327,7 +327,7 @@ s32 func_088F012C(Unk09A5242C *arg0, u16 arg1) {
         if (arg1 & 0xC000) {
             if (count_used() >= IDX(arg0)) {
                 arg0->unkD = 1;
-                func_08901FDC(arg0, arg0->unk12 + arg0->unk13 * 8, arg0->unk11 + arg0->unk14 * 8);
+                func_08901FDC((Unk09A5242C *)arg0, arg0->unk12 + arg0->unk13 * 8, arg0->unk11 + arg0->unk14 * 8);
                 func_089030D8(arg0);
                 SND(0x13);
             } else {
@@ -337,7 +337,7 @@ s32 func_088F012C(Unk09A5242C *arg0, u16 arg1) {
             arg0->unkD = 1;
             SND(0x14);
         }
-        func_088F4A7C(arg0);
+        func_088F4A7C((Unk09A5242C *)arg0);
         return 0;
     }
     return arg1 & 8;

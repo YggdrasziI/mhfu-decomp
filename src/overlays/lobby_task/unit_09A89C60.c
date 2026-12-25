@@ -13,7 +13,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern u16 *D_089B1F40;
-extern s32 func_09A8A778_lobby_task(char *, u16);
+extern s32 func_09A8A778_lobby_task(Unk09B23820 *, u16);
 
 void func_09A89C60_lobby_task(Unk09B23820 *o) {
     s32 i;
@@ -39,7 +39,7 @@ void func_09A89C60_lobby_task(Unk09B23820 *o) {
         if (*src == 0) {
             break;
         }
-        if (func_09A8A778_lobby_task((char *)o, *src) != 1) {
+        if (func_09A8A778_lobby_task(o, *src) != 1) {
             o->unk80[0][n] = *src;
             n++;
         }

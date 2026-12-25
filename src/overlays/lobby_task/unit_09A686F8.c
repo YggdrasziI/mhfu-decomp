@@ -28,7 +28,7 @@ extern s32 func_0885C75C(Unk08A62C50 *, u16 *, s32, void *);
 extern void func_08823DB0(Unk089CBBEC *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern s32 func_09A7BE60_lobby_task(Unk09B22D70 *, s32, s32);
-extern void func_09A6A7E8_lobby_task(s8 *);
+extern void func_09A6A7E8_lobby_task(Unk09B22D70_DA88 *);
 
 void func_09A686F8_lobby_task(Unk09B22D70_DA88 *p) {
     s8 *obj = (s8 *)p;
@@ -72,7 +72,7 @@ void func_09A686F8_lobby_task(Unk09B22D70_DA88 *p) {
                 break;
             case 4:
                 if (D_089CC438->unk4A0.unk69254.unk238 == 2) {
-                    func_09A6A7E8_lobby_task(obj);
+                    func_09A6A7E8_lobby_task((Unk09B22D70_DA88 *)obj);
                     func_08823DB0(D_089CBBEC);
                     ok = 1;
                 }

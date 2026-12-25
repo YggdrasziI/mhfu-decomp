@@ -118,7 +118,7 @@ void func_088EFC14(Obj *self, Mtx *arg1, Mtx *arg2) {
     mtx_mul(&self->unkD0, arg1, &self->unk90);
     mtx_mul(&self->unk90, arg2, &self->unk90);
     if ((u32) (self->unk116 - 0x21) < 4) {
-        tbl = *(Table **)((char *)D_09C121B0 + 0x1220);
+        tbl = *(Table **)(&D_09C121B0->unk1220);
         if (tbl != 0) {
             rot_y(&self->unkD0, TO_RAD((float) tbl->unk5FC[0x24 - self->unk116]));
             rot_y(&self->unk90, TO_RAD((float) tbl->unk5FC[0x24 - self->unk116]));

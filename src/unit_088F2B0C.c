@@ -153,7 +153,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
             arg0->unkD = 1;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         } else {
-            func_088F383C(arg0, arg1, (Unk089CC438_4A58 *)(SLOT(arg0, CUR(arg0)) + 0x18));
+            func_088F383C((Unk09A5242C *)arg0, arg1, (Unk089CC438_4A58 *)(SLOT(arg0, CUR(arg0)) + 0x18));
         }
         break;
     case 3:
@@ -220,7 +220,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
         func_08891474(D_08A631A8, 0x12F, 0xAA, func_09A7B790(D_09B22D70, D_09B0559C));
         break;
     case 2:
-        func_088F6450(arg0, (Unk089CC438_4A58 *)(SLOT(arg0, CUR(arg0)) + 0x18), arg0->unkE);
+        func_088F6450((Unk09A5242C *)arg0, (Unk089CC438_4A58 *)(SLOT(arg0, CUR(arg0)) + 0x18), arg0->unkE);
         break;
     case 3:
         func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);

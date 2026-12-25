@@ -125,9 +125,9 @@ void func_09AE2470_game_task(UnkObj_A *p) {
         p->unk280 = 2;
         cur = p->unk1F4;
         if ((u16)(p->unk360 - cur) < 0x8000) {
-            func_09AC5228_game_task(p, 0x3E, 0, 10);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x3E, 0, 10);
         } else {
-            func_09AC5228_game_task(p, 0x43, 0, 10);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x43, 0, 10);
         }
         ang.x = 0;
         ang.y = p->unk360 + 0x8000;
@@ -142,34 +142,34 @@ void func_09AE2470_game_task(UnkObj_A *p) {
         in.y = 8.0f;
         in.z = -21.0f;
         vec_xform(&m, &in, &out);
-        func_08865E64(p);
+        func_08865E64((UnkObj_A *)p);
         p->unk240 = out.x;
         p->unk244 = out.y;
         p->unk248 = out.z;
         p->unk254 = -1.09f;
         p->unk258 = 0.28f;
-        func_09ABAEF0_game_task(p);
+        func_09ABAEF0_game_task((UnkObj_A *)p);
         break;
     case 1:
         if (p->unk248 * p->unk258 >= 0.0f) {
             p->unk258 = 0.0f;
         }
-        if (func_09AD4BD0_game_task(p)) {
+        if (func_09AD4BD0_game_task((UnkObj_A *)p)) {
             p->unk1D5++;
             p->unk280 = 0;
-            func_09AC5228_game_task(p, 0x3F, 6, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x3F, 6, 0);
             p->unk414 = 0x96;
         }
         break;
     case 2:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            func_09AC5228_game_task(p, 0x42, 6, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x42, 6, 0);
         }
         break;
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
-            func_09AE0AD0_game_task(p);
+            func_09AE0AD0_game_task((UnkObj_A *)p);
         }
         break;
     }

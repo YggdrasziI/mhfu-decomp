@@ -164,15 +164,15 @@ extern "C" void func_08813594(Unk089CBBE4 *arg0, s32 arg1) {
         r = 0x17;
         break;
     case 0x3A:
-        if (func_08865CB8(p, 5, 0) == 1) {
+        if (func_08865CB8((UnkObj_A *)p, 5, 0) == 1) {
             r = 0x19;
-        } else if (func_08865CB8(p, 5, 1) == 1) {
+        } else if (func_08865CB8((UnkObj_A *)p, 5, 1) == 1) {
             r = 0x18;
         }
         break;
     case 0x43:
     case 0x57:
-        if (func_08865CB8(p, 5, 2) == 1 ||
+        if (func_08865CB8((UnkObj_A *)p, 5, 2) == 1 ||
             (r = D_089383E0[func_0884FC74(D_089CC438, p->unk1E8)]) == 0xFF) {
             return;
         }
@@ -202,7 +202,7 @@ extern "C" void func_08813594(Unk089CBBE4 *arg0, s32 arg1) {
         }
         func_08813DAC(arg0);
     }
-    func_08813560(arg0, r, p, 0);
+    func_08813560(arg0, r, (UnkObj_A *)p, 0);
     arg0->unkB0[5].unk13A = 1;
     D_089CBBEC->unk528 |= 0x20;
 }

@@ -18,13 +18,13 @@ void func_09D1EFE0_em07(UnkObj_A *self) {
         self->unk410 &= ~2;
         self->unk280 = 1;
         if (self->unk324 != 0x3E9) {
-            func_09AC5520(self, 0x3E9, 10, 0, 0);
+            func_09AC5520((UnkObj_A *)self, 0x3E9, 10, 0, 0);
         }
         if (self->unk326 != 0x4B1) {
-            func_09AC5520(self, 0x4B1, 10, 0, 1);
+            func_09AC5520((UnkObj_A *)self, 0x4B1, 10, 0, 1);
         }
         if (self->unk328 != 0x579) {
-            func_09AC5520(self, 0x579, 10, 0, 2);
+            func_09AC5520((UnkObj_A *)self, 0x579, 10, 0, 2);
         }
         self->unk414 = 30;
         break;
@@ -35,7 +35,7 @@ void func_09D1EFE0_em07(UnkObj_A *self) {
             }
         }
         (self->unk1D5)++;
-        func_09D1EC00_em07(self);
+        func_09D1EC00_em07((UnkObj_A *)self);
         break;
     }
 }

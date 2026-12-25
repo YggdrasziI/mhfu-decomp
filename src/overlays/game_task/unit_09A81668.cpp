@@ -121,7 +121,7 @@ void func_09A81668_game_task(Unk09A652A0 *o) {
 
     switch (o->unk120C) {
     case 0:
-        func_09A75930_game_task(o, 0x425, 4, 0);
+        func_09A75930_game_task((Unk09A652A0 *)o, 0x425, 4, 0);
         ang.x = 0;
         ang.y = o->unk360 + 0x8000;
         ang.z = 0;
@@ -150,7 +150,7 @@ void func_09A81668_game_task(Unk09A652A0 *o) {
                 o->unk280 = 3;
             }
             if ((s32)((o->unkBC & 1) != 0) == 0) {
-                func_09A75930_game_task(o, 0x426, 4, 0);
+                func_09A75930_game_task((Unk09A652A0 *)o, 0x426, 4, 0);
                 o->unk120C = 2;
                 o->unk240 = 0;
                 o->unk248 = 0;
@@ -162,7 +162,7 @@ void func_09A81668_game_task(Unk09A652A0 *o) {
         break;
     case 2:
         if (--o->unk15FC <= 0) {
-            func_09A75930_game_task(o, 0x427, 4, 0);
+            func_09A75930_game_task((Unk09A652A0 *)o, 0x427, 4, 0);
             o->unk120C = 3;
         }
         break;
@@ -170,7 +170,7 @@ void func_09A81668_game_task(Unk09A652A0 *o) {
     default:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk35E = 0;
-            func_09A77750_game_task(o, 0x11);
+            func_09A77750_game_task((Unk09A652A0 *)o, 0x11);
         }
         break;
     }

@@ -323,7 +323,7 @@ void func_09ABB6B8_lobby_task(Obj *self) {
     if ((self->unk4E9 & 0x10) != 0 || (self->unk4E9 & 0x20) != 0) {
         Unk09A4F0C4 *mgr = D_09A4F0C4;
 
-        player = (char *)func_088DCEBC(mgr, D_089CC438->unk28);
+        player = (char *)func_088DCEBC((Unk09A4F0C4 *)mgr, D_089CC438->unk28);
         if (player != 0) {
             dist = vec_dist(&self->unk200, (Vec *)(player + 0x200));
             if ((self->unk4E9 & 0x10) != 0) {

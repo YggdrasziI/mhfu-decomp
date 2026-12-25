@@ -92,7 +92,7 @@ void func_09A91030_game_task(UnkObj_A *p) {
             func_09A677F8_game_task(p, 0, 4, 0);
             break;
         }
-        func_08865F24(c, (char *)&p->unk200, 0x1D);
+        func_08865F24((UnkObj_A *)c, (char *)&p->unk200, 0x1D);
         if (c->unk324 == 0x3EB) {
             func_09A67778_game_task(p, 4, 1, 2);
         }

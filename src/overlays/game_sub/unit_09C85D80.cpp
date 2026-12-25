@@ -284,7 +284,7 @@ void func_09C85D80_game_sub(Obj *o) {
         tmp.x = -10.0f;
         tmp.y = -15.0f;
         tmp.z = 87.0f;
-        { UnkObj_A *ow = o->owner; mp = func_08865F68(ow, o->h3A); }
+        { UnkObj_A *ow = o->owner; mp = func_08865F68((UnkObj_A *)ow, o->h3A); }
         o->pos.x = mp->r[3].x;
         o->pos.y = mp->r[3].y;
         o->pos.z = mp->r[3].z;

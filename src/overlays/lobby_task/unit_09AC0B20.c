@@ -68,7 +68,7 @@ void func_09AC0B20_lobby_task(Npc *p) {
         break;
     case 2:
         p->h482 = 1;
-        if (func_09A9F6B0_lobby_task(talk, p) == 1) {
+        if (func_09A9F6B0_lobby_task((Unk09B22D70 *)talk, p) == 1) {
             p->timer = 0x10;
             p->step++;
         }

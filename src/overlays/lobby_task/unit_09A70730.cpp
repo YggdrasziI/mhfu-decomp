@@ -200,7 +200,7 @@ extern "C" void func_09A70730_lobby_task(Unk09A0FDC4 *arg0) {
             STATE(arg0) = 0x1E;
             play_se(0x14);
         }
-        func_09A78F30_lobby_task(arg0, D_089CC438->unk6AF0A);
+        func_09A78F30_lobby_task((Unk09A0FDC4 *)arg0, D_089CC438->unk6AF0A);
         break;
     case 6:
         func_0889990C(D_09A0B544, D_089CC438->unk6AF0A);
@@ -306,5 +306,5 @@ extern "C" void func_09A70730_lobby_task(Unk09A0FDC4 *arg0) {
         }
         break;
     }
-    func_09A6C180_lobby_task(arg0);
+    func_09A6C180_lobby_task((Unk09A0FDC4 *)arg0);
 }

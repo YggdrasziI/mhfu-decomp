@@ -42,7 +42,7 @@ extern Unk08A62C5C *D_08A62C5C;
 
 extern s32 func_08859B44(void *, s32, s32);
 extern void func_08862510(char *, s32, s32, s32);
-extern void func_088626D0(char *, s32, s32);
+extern void func_088626D0(char *, Unk08A62C5C *, s32);
 extern s32 func_08862710(s32);
 extern s32 func_0886271C(s32);
 extern s32 func_088627AC(s32);
@@ -94,7 +94,7 @@ void func_088DC1F0(Unk09A4F0C4 *arg0, char *arg1) {
                   *(float *)(arg1 + 0x60), *(float *)(arg1 + 0x64), *(float *)(arg1 + 0x68));
 
     part = func_088B89B0(res, 2);
-    func_088626D0(arg1, func_08859B44((char *)&D_08A62C5C->unk80000, *(s32 *)(part + 8) << 5, 0x10), part);
+    func_088626D0(arg1, (Unk08A62C5C *)(func_08859B44((char *)&D_08A62C5C->unk80000, *(s32 *)(part + 8) << 5, 0x10)), part);
     *(s32 *)(arg1 + 0x1AC) = func_088B89B0(res, 3);
 }
 

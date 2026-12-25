@@ -151,7 +151,7 @@ extern "C" void func_09B0B1E8_game_task(Obj *obj, int arg1) {
 
     switch (p->unk1D5) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, p) != 0) {
+        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
             i = find_ent(p);
             e = D_09BDA76C_game_task[i].ent;
             if (e != 0 && i != -1) {
@@ -166,7 +166,7 @@ extern "C" void func_09B0B1E8_game_task(Obj *obj, int arg1) {
                         vec_set((Vec *)&p->unk200, ((f32 *)d)[0], ((f32 *)d)[1], ((f32 *)d)[2], 1.0f);
                         vec_copy((Vec *)&p->unk200, (Vec *)((char *)p + 0x210));
                         vec_set(&b, ((f32 *)d)[3], ((f32 *)d)[4], ((f32 *)d)[5], 1.0f);
-                        p->unk1F4 = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, &b);
+                        p->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, &b);
                     }
                 } else if (e->type == 1) {
                     d = e->data + r * 16;

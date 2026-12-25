@@ -16,13 +16,13 @@ u8 func_0888D888(void) {
     UnkObj_A *p = D_089CBBE4->unkA84;
     u8 v;
 
-    if (func_08865CB8(p, 0, 0x65) == 1 || func_08865CB8(p, 0, 0x66) == 1) {
+    if (func_08865CB8((UnkObj_A *)p, 0, 0x65) == 1 || func_08865CB8((UnkObj_A *)p, 0, 0x66) == 1) {
         return 1;
     }
     if (func_088DACA4((char *)p) == 1) {
         return 2;
     }
-    if (func_08865CB8(p, 8, 0xF) == 1) {
+    if (func_08865CB8((UnkObj_A *)p, 8, 0xF) == 1) {
         return 3;
     }
     v = p->unk1E8;

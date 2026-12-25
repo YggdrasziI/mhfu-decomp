@@ -80,13 +80,13 @@ void func_088707D4(Unk08A62C7C *arg0, s16 *arg1) {
             }
         }
         if (p->unk1D4 >= 2 || p->unk298 == 5) {
-            func_09AC9608(p);
+            func_09AC9608((UnkObj_A *)p);
         }
-        func_09AC8630(p, 5, 0);
+        func_09AC8630((UnkObj_A *)p, 5, 0);
         p->unk230 = 0xFF;
         *(s16 *) (s + 0x2E) = 2;
         p->unk2E4 = 0;
-        func_0886AEEC(arg0, p);
+        func_0886AEEC(arg0, (UnkObj_A *)p);
         return;
     }
     if (*(s8 *) (s + 4) > lvl) {

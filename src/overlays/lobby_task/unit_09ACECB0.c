@@ -392,14 +392,14 @@ void func_09ACECB0_lobby_task(char *self) {
             func_09ABD108_lobby_task((UnkObj_A *)self, 0x433, 4, 0, 0);
             STEP(self) = 0x68;
         }
-        if (func_09A9F6B0_lobby_task(obj, (UnkObj_A *)self) == 1) {
+        if (func_09A9F6B0_lobby_task((Unk09B22D70 *)obj, (UnkObj_A *)self) == 1) {
             *(s32 *)(self + 0x414) = 0x10;
             STEP(self) = 0x6E;
         }
         break;
     case 0x67:
         if (!FLAG_BC(self)) {
-            if (func_09A9F6B0_lobby_task(obj, (UnkObj_A *)self) == 1) {
+            if (func_09A9F6B0_lobby_task((Unk09B22D70 *)obj, (UnkObj_A *)self) == 1) {
                 *(s32 *)(self + 0x414) = 0x10;
                 STEP(self) = 0x6E;
             }
@@ -414,7 +414,7 @@ void func_09ACECB0_lobby_task(char *self) {
             *(s32 *)(self + 0x414) = 8;
             STEP(self) = 0x6A;
         } else if (!FLAG_BC(self)) {
-            if (func_09A9F6B0_lobby_task(obj, (UnkObj_A *)self) == 1) {
+            if (func_09A9F6B0_lobby_task((Unk09B22D70 *)obj, (UnkObj_A *)self) == 1) {
                 *(s32 *)(self + 0x414) = 0x10;
                 STEP(self) = 0x6E;
             }
@@ -518,7 +518,7 @@ void func_09ACECB0_lobby_task(char *self) {
     case 0x74:
         if (!FLAG_BC(self)) {
             STEP(self) -= 1;
-        } else if (func_09A9F6B0_lobby_task(obj, (UnkObj_A *)self) == 1) {
+        } else if (func_09A9F6B0_lobby_task((Unk09B22D70 *)obj, (UnkObj_A *)self) == 1) {
             STEP(self) = 0xCD;
         }
         break;
@@ -543,7 +543,7 @@ void func_09ACECB0_lobby_task(char *self) {
         break;
     case 0x7A:
         func_08865A64((UnkObj_A *)self, 0x20000);
-        if (func_09A9F6B0_lobby_task(obj, (UnkObj_A *)self) == 1) {
+        if (func_09A9F6B0_lobby_task((Unk09B22D70 *)obj, (UnkObj_A *)self) == 1) {
             *(s32 *)(self + 0x414) = 0x10;
             STEP(self) += 1;
             func_08865A9C((UnkObj_A *)self, 0x20000);
@@ -562,7 +562,7 @@ void func_09ACECB0_lobby_task(char *self) {
         }
         break;
     case 0x82:
-        if (func_09A9F6B0_lobby_task(obj, (UnkObj_A *)self) == 1) {
+        if (func_09A9F6B0_lobby_task((Unk09B22D70 *)obj, (UnkObj_A *)self) == 1) {
             STEP(self) = 0xCD;
         }
         break;

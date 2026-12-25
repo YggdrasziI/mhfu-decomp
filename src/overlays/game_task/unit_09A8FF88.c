@@ -49,6 +49,6 @@ void func_09A8FF88_game_task(Unk09A652A0 *p, s32 a1) {
     p->unk1D5 += 1;
 check:
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-        func_09A90900_game_task(p, 0);
+        func_09A90900_game_task((Unk09A652A0 *)p, 0);
     }
 }

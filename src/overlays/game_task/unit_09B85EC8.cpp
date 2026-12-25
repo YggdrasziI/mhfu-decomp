@@ -251,7 +251,7 @@ void func_09B85EC8_game_task(Obj *o) {
             r = 1;
             if (o->b76 == 0) {
                 Unk09A4F0C4 *m = D_09A4F0C4;
-                VObj *q = (VObj *)func_088DCEBC(m, D_089CC438->unk28);
+                VObj *q = (VObj *)func_088DCEBC((Unk09A4F0C4 *)m, D_089CC438->unk28);
                 q->v54(9, 0, o, 0);
             }
         } else {

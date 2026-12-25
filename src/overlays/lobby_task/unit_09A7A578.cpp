@@ -218,19 +218,19 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         }
         break;
     case 3:
-        func_09A7E5E8_lobby_task(&p->unk40);
+        func_09A7E5E8_lobby_task((Unk09B23698 *)(&p->unk40));
         break;
     case 0xA:
-        func_09A9FAC8_lobby_task(&p->unk40);
+        func_09A9FAC8_lobby_task((Unk09B23698 *)(&p->unk40));
         break;
     case 0xB:
-        func_09AA1A18_lobby_task(&p->unk40);
+        func_09AA1A18_lobby_task((Unk09B23698 *)(&p->unk40));
         break;
     case 9:
         func_09AEF4D0_lobby_task((Unk09B22D70_D80C *)(&p->unkD80C));
         break;
     case 2:
-        func_09A862D0_lobby_task(&p->unk9E5C);
+        func_09A862D0_lobby_task((Unk09B23820 *)(&p->unk9E5C));
         break;
     case 0x23:
         func_09A639F0_lobby_task((Unk09B22D70_DAE0 *)(&p->unkDAE0));

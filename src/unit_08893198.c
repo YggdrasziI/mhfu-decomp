@@ -18,7 +18,7 @@ s32 func_08893198(Unk08A631A8 *arg0, u16 arg1) {
     if (arg1 >= 0xFFF0) {
         return 0;
     }
-    slot = &((u16 *)((char *)arg0 + 0x2628))[arg1];
+    slot = &((u16 *)(arg0->unk2628))[arg1];
     idx = *slot;
     if (idx != 0xFFFF) {
         arg0->unk22968[idx] = 2;

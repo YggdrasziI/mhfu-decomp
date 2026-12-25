@@ -263,7 +263,7 @@ void func_09A5F280_option_task(char *arg0) {
         q = D_08A631A0;
         q->unkF7A574 = c;
         D_09A1DB50 = c;
-        func_088902A8(q);
+        func_088902A8((Unk08A631A0 *)q);
         *(s32 *)(arg0 + 0x1C) = 0xA;
         break;
     }

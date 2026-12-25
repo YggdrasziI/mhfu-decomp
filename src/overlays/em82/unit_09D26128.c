@@ -26,26 +26,26 @@ void func_09D26128_em82(UnkObj_A *self) {
         self->unk1D5 += 1;
         ((char *)self)[0x280] = 0;
         self->unk410 &= ~2;
-        func_09ABAEF0(self);
-        func_09AC5228(self, 0x4A, 0, 0);
+        func_09ABAEF0((UnkObj_A *)self);
+        func_09AC5228((UnkObj_A *)self, 0x4A, 0, 0);
         break;
     case 1:
         if (!is_busy(self)) {
             self->unk1D5 += 1;
             self->unk414 = 0;
-            func_09AC5228(self, 0x4B, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 0x4B, 0, 0);
         }
         break;
     case 2:
         if (++self->unk414 >= 0x78) {
             self->unk1D5 += 1;
-            func_09AC5228(self, 0x48, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 0x48, 0, 0);
         }
         break;
     case 3:
         if (!is_busy(self)) {
             self->unk1D5 += 1;
-            func_09D1D140_em82(self);
+            func_09D1D140_em82((UnkObj_A *)self);
             self->unk460 = self->unk298;
             self->unk461 = self->unk299;
         }

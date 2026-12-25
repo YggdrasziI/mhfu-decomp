@@ -93,7 +93,7 @@ extern s32 func_08901664(Unk09A5242C *, s8, s8);
     }
 
 static inline s32 test_flag(Unk089CC438 *g, u32 n) {
-    return ((u32 *)((char *)g + 0x479C))[n >> 5] & (1 << (n & 0x1F));
+    return ((u32 *)(g->unk4A0.unk42FC))[n >> 5] & (1 << (n & 0x1F));
 }
 
 void func_088FD170(Unk09A5242C *arg0) {

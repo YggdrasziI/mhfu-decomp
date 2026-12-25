@@ -49,7 +49,7 @@ s32 func_088F1664(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
     ret = 0;
     switch (arg0->unkD) {
     case 0:
-        func_088FD170(arg0);
+        func_088FD170((Unk09A5242C *)arg0);
         arg0->unkD = 1;
     case 1:
         if (arg0->unk10 < 3) {
@@ -209,7 +209,7 @@ s32 func_088F1664(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
             arg0->unk1E = 0;
             arg0->unkF = 0;
         } else {
-            func_088F383C(arg0, arg1, arg2);
+            func_088F383C((Unk09A5242C *)arg0, arg1, arg2);
         }
         break;
     }
@@ -222,19 +222,19 @@ s32 func_088F1664(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
     switch (arg0->unkD) {
     case 0:
     case 1:
-        func_088F56B8(arg0, arg2, arg0->unk10);
+        func_088F56B8((Unk09A5242C *)arg0, arg2, arg0->unk10);
         break;
     case 10:
     case 15:
-        func_088F5C88(arg0, (u32 *)D_089CC438->unk4A0.unk6A064);
-        func_088F56B8(arg0, arg2, arg0->unk10);
+        func_088F5C88((Unk09A5242C *)arg0, (u32 *)D_089CC438->unk4A0.unk6A064);
+        func_088F56B8((Unk09A5242C *)arg0, arg2, arg0->unk10);
         break;
     case 20:
-        func_088F56B8(arg0, arg2, arg0->unk10);
+        func_088F56B8((Unk09A5242C *)arg0, arg2, arg0->unk10);
         break;
     default:
     case 30:
-        func_088F6450(arg0, arg2, arg0->unkE);
+        func_088F6450((Unk09A5242C *)arg0, arg2, arg0->unkE);
         break;
     }
     if (D_08A62C60->unk74 != 0) {

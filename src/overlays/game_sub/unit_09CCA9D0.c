@@ -104,7 +104,7 @@ void func_09CCA9D0_game_sub(Obj *o) {
         if (e == 0) {
             continue;
         }
-        if ((u8)func_08865BAC(e) != 1) {
+        if ((u8)func_08865BAC((UnkObj_A *)e) != 1) {
             continue;
         }
         flags = D_089CC438->unk6AF14;

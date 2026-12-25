@@ -21,7 +21,7 @@ void func_09B04650_game_task(UnkObj_A *p) {
     case 0:
         p->unk1D5 = st + 1;
         p->unk410 &= ~2;
-        func_09AC5228_game_task(p, 0xD, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0xD, 0, 0);
         p->unk414 = 100;
         break;
     case 1:
@@ -30,7 +30,7 @@ void func_09B04650_game_task(UnkObj_A *p) {
         }
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09B049F0_game_task(p);
+            func_09B049F0_game_task((UnkObj_A *)p);
             p->unk4B4 = 0;
             p->unk230 = 0xFF;
         }

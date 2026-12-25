@@ -49,7 +49,7 @@ void func_08842BE4(Unk089CBBEC *arg0, u8 arg1) {
         y = D_0893B5F2;
         break;
     case 2:
-        if (func_088DAB94(p, *(s16 *)((char *)p + 0x10F2)) == 0) {
+        if (func_088DAB94((UnkObj_A *)p, *(s16 *)((char *)p + 0x10F2)) == 0) {
             g = (u8)(b = 0);
         }
         x = D_0893B5F4;

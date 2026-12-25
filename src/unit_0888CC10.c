@@ -147,7 +147,7 @@ u8 func_0888CC10(Obj *arg0) {
     k = arg0->unkE0;
     e = &D_0893843C[arg0->unk13C];
     if (e->flags & 2) {
-        func_088140C4(g, &tmp50);
+        func_088140C4((Unk089CBBE4 *)g, &tmp50);
         vec_copy(&tmp50, cam);
     }
     while (k->frame >= 0) {

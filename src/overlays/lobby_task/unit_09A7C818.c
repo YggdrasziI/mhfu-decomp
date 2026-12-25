@@ -11,6 +11,6 @@ extern void func_09A7C898_lobby_task(Unk09B23690 *);
 
 Unk09B23690 *func_09A7C818_lobby_task(Unk09B23690 *arg0) {
     D_09B23690_lobby_task = arg0;
-    func_09A7C898_lobby_task(arg0);
+    func_09A7C898_lobby_task((Unk09B23690 *)arg0);
     return arg0;
 }

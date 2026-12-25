@@ -219,7 +219,7 @@ extern "C" void func_09A73660_lobby_task(Unk09A0FDC4 *arg0) {
         break;
     }
     if (draw == 0) {
-        func_09A6C180_lobby_task(arg0);
+        func_09A6C180_lobby_task((Unk09A0FDC4 *)arg0);
     } else {
         func_09ADB208_lobby_task((char *)D_09B23A98_lobby_task);
         func_09ADB240_lobby_task(D_09B23A98_lobby_task);

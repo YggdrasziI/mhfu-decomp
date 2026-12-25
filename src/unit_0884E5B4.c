@@ -23,12 +23,12 @@ void func_0884E5B4(s32 argc, void *argp) {
 
     for (;;) {
         sceKernelWaitEventFlag(p->unk2FBC0, 1, 0, 0, 0);
-        if (!(func_0884E7FC(p, p->unk2FBC8) != 0) == 0) {
+        if (!(func_0884E7FC((Unk089CC434 *)p, p->unk2FBC8) != 0) == 0) {
             if (p->unk2FBC8->unk1B != 0) {
-                func_0884E998(p, p->unk2FBC8);
+                func_0884E998((Unk089CC434 *)p, p->unk2FBC8);
             }
             if (p->unk2FBC8->unk1C != 0) {
-                func_0884E884(p, p->unk2FBC8);
+                func_0884E884((Unk089CC434 *)p, p->unk2FBC8);
             }
         }
         sceKernelClearEventFlag(p->unk2FBC0, -2);
@@ -42,7 +42,7 @@ void func_0884E678(s32 argc, void *argp) {
 
     for (;;) {
         sceKernelWaitEventFlag(p->unk2FBE8, 1, 0, 0, 0);
-        if (!(func_0884E7FC(p, p->unk2FBC8) != 0) == 0) {
+        if (!(func_0884E7FC((Unk089CC434 *)p, p->unk2FBC8) != 0) == 0) {
             r = p->unk2FBC8;
             memcpy((void *)(r->unk4 + r->unkC), p->unk9300, r->unk8);
             sceKernelDcacheWritebackAll();

@@ -34,7 +34,7 @@ u8 func_09A8F870_lobby_task(Unk09B22D70_A780 *arg0) {
             arg0->unk104 = 0;
         }
         func_09A8F830_lobby_task(arg0);
-        if (*(u16 *)((char *)arg0 + 0xA2) == 0) {
+        if (*(u16 *)(arg0->unkA2) == 0) {
             arg0->unk105 = 0;
         } else {
             arg0->unk105 = 1;

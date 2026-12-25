@@ -98,9 +98,9 @@ void func_09A62300_game_task(Unk09A44C5C *p)
         func_088DDF50(D_09A4F0D0, 0);
         func_09C2BF00(D_09D19760);
         e = D_09A4F0D0;
-        func_088DDF50(e, 13);
-        func_088DDF50(e, 14);
-        func_088DDF50(e, 15);
+        func_088DDF50((Unk09A4F0D0 *)e, 13);
+        func_088DDF50((Unk09A4F0D0 *)e, 14);
+        func_088DDF50((Unk09A4F0D0 *)e, 15);
         func_09A63090_game_task(p);
         func_088DDF50(D_09A4F0D0, 7);
         func_08866D40(D_08A62C5C);

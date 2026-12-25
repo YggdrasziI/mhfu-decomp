@@ -34,10 +34,10 @@ void func_09D26CF8_em15(UnkObj_A *o) {
         o->unk410 &= ~2;
         o->unk1F0 = 0;
         o->unk1F8 = 0;
-        func_09AC5228(o, 0xF, 0, 0);
-        func_08865E40(o);
+        func_09AC5228((UnkObj_A *)o, 0xF, 0, 0);
+        func_08865E40((UnkObj_A *)o);
         o->unk244 = -10.0f;
-        func_09D27C00_em15(o);
+        func_09D27C00_em15((UnkObj_A *)o);
         d = o->unk204 - (1000.0f + o->unk2CC);
         if (d > 0.0f) {
             do {
@@ -48,7 +48,7 @@ void func_09D26CF8_em15(UnkObj_A *o) {
         }
         break;
     case 1:
-        func_09AC8CF8(o, (s32 *)&o->unk1F0);
+        func_09AC8CF8((UnkObj_A *)o, (s32 *)&o->unk1F0);
         if (o->unk244 < -10.0f) {
             o->unk244 += 0.75f;
         }
@@ -56,7 +56,7 @@ void func_09D26CF8_em15(UnkObj_A *o) {
             if (func_08864348(10.0f, (char *)o->unk80, 0) || func_08864348(86.0f, (char *)o->unk80, 0) ||
                 func_08864348(160.0f, (char *)o->unk80, 0)) {
                 o->unk1D5++;
-                func_09AC5228(o, 0xB, 0, 0);
+                func_09AC5228((UnkObj_A *)o, 0xB, 0, 0);
                 v = (o->unk2CC - o->unk204) / 30.0f;
                 o->unk244 = v;
                 if (v >= 0.0f) {
@@ -67,21 +67,21 @@ void func_09D26CF8_em15(UnkObj_A *o) {
         }
         break;
     case 2:
-        func_09AC8CF8(o, (s32 *)&o->unk1F0);
+        func_09AC8CF8((UnkObj_A *)o, (s32 *)&o->unk1F0);
         if (--o->unk414 < 0) {
             o->unk1D5++;
-            func_09AC5228(o, 0x13, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x13, 0, 0);
             o->unk204 = o->unk2CC;
             o->unk1F0 = 0;
             o->unk1F8 = 0;
             o->unk280 = 0;
-            func_08812F90(D_089CBBE4, 1, o);
+            func_08812F90(D_089CBBE4, 1, (UnkObj_A *)o);
         }
         break;
     case 3:
         if ((s32)((o->unkBC & 1) != 0) != 0) break;
         o->unk1D5 = st + 1;
-        func_09D1EBE8_em15(o);
+        func_09D1EBE8_em15((UnkObj_A *)o);
         break;
     }
     if (o->unk204 < o->unk2CC) {

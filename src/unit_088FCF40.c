@@ -16,7 +16,7 @@ typedef struct {
 } Entry;
 
 s32 func_088FCF40(Unk09A5242C *arg0, s32 arg1) {
-    Entry *e = (Entry *)((char *)arg0 + 0x2C);
+    Entry *e = (Entry *)(&arg0->unk2C);
     s32 count = 0;
     s32 i;
 

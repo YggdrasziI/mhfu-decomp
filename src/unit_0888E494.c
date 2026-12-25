@@ -20,13 +20,13 @@ s32 func_0888E494(char *arg0) {
     char *s0 = arg0 + 0xA0;
     UnkObj_A *s1 = D_089CBBE4->unkA84;
 
-    if (func_088DA324(s1, s1) == 1 && *(u8 *)(s0 + 0x8C) != 0) {
+    if (func_088DA324((UnkObj_A *)s1, (UnkObj_A *)s1) == 1 && *(u8 *)(s0 + 0x8C) != 0) {
         return 1;
     }
     if (func_0884FA5C(D_089CC438, 1) == 1 || *(u8 *)((char *)s1 + 0x552) != 0) {
         return 0;
     }
-    if (func_09A6ED48(s1) == 1) {
+    if (func_09A6ED48((UnkObj_A *)s1) == 1) {
         return 1;
     }
     if (s1->unk1E8 == 10) {

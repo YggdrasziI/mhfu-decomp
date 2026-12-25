@@ -31,8 +31,8 @@ void func_09D29850_em82(UnkObj_A *p, s32 arg1) {
         p->unk410 &= ~2;
         p->unk1F0 = 0;
         p->unk1F8 = 0;
-        func_09AC5228(p, 0xF, 0, 0);
-        func_08865E40(p);
+        func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
+        func_08865E40((UnkObj_A *)p);
         *(s32 *)&p->unk244 = 0xC1200000;
         d = p->unk204 - (1000.0f + p->unk2CC);
         if (d > 0.0f) {
@@ -48,7 +48,7 @@ void func_09D29850_em82(UnkObj_A *p, s32 arg1) {
         break;
     case 1:
         *(s32 *)(q + 0x14) = p->unk1F4;
-        func_09AC8CF8(p, q + 0x10);
+        func_09AC8CF8((UnkObj_A *)p, q + 0x10);
         if (p->unk244 < -10.0f) {
             p->unk244 += 0.75f;
         }
@@ -56,7 +56,7 @@ void func_09D29850_em82(UnkObj_A *p, s32 arg1) {
             if (func_08864348(p->unk80, 0, 10.0f) || func_08864348(p->unk80, 0, 86.0f) ||
                 func_08864348(p->unk80, 0, 160.0f)) {
                 p->unk1D5 += 1;
-                func_09AC5228(p, 0xB, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0xB, 0, 0);
                 v = (p->unk2CC - p->unk204) / 30.0f;
                 p->unk244 = v;
                 if (v >= 0.0f) {
@@ -70,21 +70,21 @@ void func_09D29850_em82(UnkObj_A *p, s32 arg1) {
         *(s32 *)(q + 0x10) = 0;
         *(s32 *)(q + 0x14) = p->unk1F4;
         *(s32 *)(q + 0x18) = 0;
-        func_09AC8CF8(p, q + 0x10);
+        func_09AC8CF8((UnkObj_A *)p, q + 0x10);
         if (--p->unk414 < 0) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x13, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x13, 0, 0);
             p->unk204 = p->unk2CC;
             p->unk1F0 = 0;
             p->unk1F8 = 0;
             ((char *)p)[0x280] = 0;
-            func_08812F90(D_089CBBE4, 1, p);
+            func_08812F90(D_089CBBE4, 1, (UnkObj_A *)p);
         }
         break;
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1D140_em82(p, arg1);
+            func_09D1D140_em82((UnkObj_A *)p, arg1);
         }
         break;
     }

@@ -43,7 +43,7 @@ u32 func_08840C24(Unk089CBBEC *arg0, s32 arg1) {
     f32 c;
 
     if (*(u16 *)((char *)p + 0x624) == 0) {
-        k = func_088D6AC8(p, 0x30);
+        k = func_088D6AC8((UnkObj_A *)p, 0x30);
         if (k != 0x7B) {
             if ((u8)func_088DAE98((char *)p, 0x100) == 0) {
                 switch (k) {

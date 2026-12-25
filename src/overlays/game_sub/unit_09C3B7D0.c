@@ -53,7 +53,7 @@ typedef struct Rec {
     u8 b91;
 } Rec;
 
-extern s32 func_09C3BEF0_game_sub(void *obj, Vec *p, Vec *tri);
+extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *obj, Vec *p, Vec *tri);
 extern f32 func_09C35790_game_sub(Vec *out, Vec *a, Vec *b, Vec *p);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

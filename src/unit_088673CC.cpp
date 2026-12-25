@@ -30,7 +30,7 @@ s32 func_088673CC(Unk08A62C5C *arg0, u16 arg1, u16 arg2) {
         return 1;
     }
     ent = (Ent *)((char *)arg0 + arg2 * 8 + 0x800A8);
-    st = &((u8 *)((char *)arg0 + 0x803D8))[arg2];
+    st = &((u8 *)(arg0->unk803D8))[arg2];
     switch (*st) {
     case 0:
         size = D_089CC434->vfunc_18(arg1);

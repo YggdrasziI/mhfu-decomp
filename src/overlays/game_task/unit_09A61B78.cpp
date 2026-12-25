@@ -148,9 +148,9 @@ void func_09A61B78_game_task(Unk09A44C5C *arg0) {
         {
             Unk09A4F0D0 *t = D_09A4F0D0;
 
-            func_088DDF50(t, 0xD);
-            func_088DDF50(t, 0xE);
-            func_088DDF50(t, 0xF);
+            func_088DDF50((Unk09A4F0D0 *)t, 0xD);
+            func_088DDF50((Unk09A4F0D0 *)t, 0xE);
+            func_088DDF50((Unk09A4F0D0 *)t, 0xF);
         }
         func_09A63090_game_task(arg0);
         if (func_08873488(D_08A62C7C) != 0 && (s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 && arg0->unk5D == 0) {

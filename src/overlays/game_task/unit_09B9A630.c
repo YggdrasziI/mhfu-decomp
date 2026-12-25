@@ -89,7 +89,7 @@ void func_09B9A630_game_task(Obj *o, Ent *e)
     f32 scale;
     UnkObj_A *p = o->own;
 
-    m = func_08865F68(p, D_09C0AAB0_game_task[o->kind]);
+    m = func_08865F68((UnkObj_A *)p, D_09C0AAB0_game_task[o->kind]);
     v.x = D_09C0AAC8_game_task[o->kind].f;
     v.y = D_09C0AACC_game_task[o->kind].f;
     v.z = D_09C0AAD0_game_task[o->kind].f;

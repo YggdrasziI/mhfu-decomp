@@ -45,7 +45,7 @@ void func_09A940A8_lobby_task(Unk09B22D70_12B58 *arg0) {
 
     *(char **)(m + 4) = func_09A9F420_lobby_task(D_09B22D70_lobby_task, *(u16 *)(m + 0x10));
     w = func_09A9F480_lobby_task(D_09B22D70_lobby_task, *(u16 *)(m + 0x10));
-    id = ((Ent *)((char *)arg0 + 0x10))[arg0->unk2].id;
+    id = ((Ent *)(&arg0->unk10))[arg0->unk2].id;
     strcpy(D_09B23950_lobby_task, D_09B04D18_lobby_task);
     strcat(D_09B23950_lobby_task, *(char **)(m + 4));
     strcpy(D_09B23950_lobby_task, *(char **)(m + 4));

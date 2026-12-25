@@ -28,7 +28,7 @@ extern s32 func_088623DC(char *, s32, char *, s32);
 extern s32 func_08862518(char *, s32, char *, u8);
 extern void func_088CAEC8(Unk09A4F060_0 *, char *);
 extern void func_08814A14(Unk089CBBE4 *, char *);
-extern void func_09C386E8(char *, char *);
+extern void func_09C386E8(Unk09D1A060 *, char *);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(s32, char *, s32);
 
@@ -82,7 +82,7 @@ void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
         func_08814A14(D_089CBBE4, func_088B89B0(arg1, 4));
         r = func_088B89B0(arg1, 5);
         if (r != 0) {
-            func_09C386E8((char *)D_09D1A060, r);
+            func_09C386E8(D_09D1A060, r);
         }
     }
     arg0->unkA3E8 = 1;

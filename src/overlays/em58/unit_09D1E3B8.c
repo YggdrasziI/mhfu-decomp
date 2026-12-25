@@ -21,25 +21,25 @@ void func_09D1E3B8_em58(UnkObj_A *self) {
         self->unk410 &= ~2;
         self->unk280 = 2;
         self->unk414 = 0x78;
-        func_09AC5228(self, 0x2B, 0, 0);
+        func_09AC5228((UnkObj_A *)self, 0x2B, 0, 0);
         break;
     case 1:
         if (--self->unk414 <= 0) {
             (self->unk1D5)++;
             self->unk414 = 0xC8;
-            func_09AC5228(self, 0x2C, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 0x2C, 0, 0);
         }
         break;
     case 2:
         if (--self->unk414 <= 0) {
             (self->unk1D5)++;
-            func_09AC5228(self, 0x2D, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 0x2D, 0, 0);
         }
         break;
     case 3:
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             (self->unk1D5)++;
-            func_09D1B788_em58(self);
+            func_09D1B788_em58((UnkObj_A *)self);
         }
         break;
     }

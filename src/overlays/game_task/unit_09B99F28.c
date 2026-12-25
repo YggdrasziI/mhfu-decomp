@@ -113,7 +113,7 @@ void func_09B99F28_game_task(Obj *o, Ent *e)
         if ((r >> 1) & 1) {
             e->h58 = -e->h58;
         }
-        func_09ACB3E0_game_task(p, 0x1A, D_089AA1C8[p->unk1E8], func_08866284(p), 0, &e->pos, 1);
+        func_09ACB3E0_game_task((UnkObj_A *)p, 0x1A, D_089AA1C8[p->unk1E8], func_08866284((UnkObj_A *)p), 0, &e->pos, 1);
         break;
     }
 }

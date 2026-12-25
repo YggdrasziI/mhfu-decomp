@@ -208,7 +208,7 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    mul33(&m, &m, (char *)D_089CBBE4 + 0xC80);
+    mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     col.c.b0 = D_09CE9E48_game_sub[o->b2A * 4];
     col.c.b1 = D_09CE9E49_game_sub[o->b2A * 4];
     col.c.b2 = D_09CE9E4A_game_sub[o->b2A * 4];

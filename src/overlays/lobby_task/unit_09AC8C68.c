@@ -32,8 +32,8 @@ extern void func_09C97E70(UnkObj_A *, u8, f32);
 
 static inline void draw_help(Unk09B22D70 *t) {
     t->unk2C.unk8 = -1;
-    *(char **)&t->unk2C.unk4 = func_09A9F420_lobby_task(t, t->unk2C.unk10);
-    t->unk2C.unkE = func_0883095C(D_089CBBEC, ((char *)t->unk2C.unk4), t->unk2C.unk8, func_09A9F480_lobby_task(t, t->unk2C.unk10), t->unk2C.unkC);
+    *(char **)&t->unk2C.unk4 = func_09A9F420_lobby_task((Unk09B22D70 *)t, t->unk2C.unk10);
+    t->unk2C.unkE = func_0883095C(D_089CBBEC, ((char *)t->unk2C.unk4), t->unk2C.unk8, func_09A9F480_lobby_task((Unk09B22D70 *)t, t->unk2C.unk10), t->unk2C.unkC);
 }
 
 void func_09AC8C68_lobby_task(UnkObj_A *self) {
@@ -44,7 +44,7 @@ void func_09AC8C68_lobby_task(UnkObj_A *self) {
         t->unk1C = 2;
         func_0884FAC4((char *)D_089CC438, 0x1AC);
         if (func_0884FB38(D_089CC438, 0x1D) == 0) {
-            *(s32 *)&t->unk2C = func_09A9F320_lobby_task(t, self->unk480);
+            *(s32 *)&t->unk2C = func_09A9F320_lobby_task((Unk09B22D70 *)t, self->unk480);
             t->unk2C.unk10 = 5;
             t->unk2C.unk8 = 0;
             t->unk2C.unkC = 0;
@@ -64,7 +64,7 @@ void func_09AC8C68_lobby_task(UnkObj_A *self) {
         self->unk1D5++;
         if (func_0884FB38(D_089CC438, 0x1D) == 0) {
             func_0884FAC4((char *)D_089CC438, 0x1D);
-            func_09A7B178_lobby_task(t, 0xE);
+            func_09A7B178_lobby_task((Unk09B22D70 *)t, 0xE);
         }
         break;
     case 2:

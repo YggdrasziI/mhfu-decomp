@@ -33,11 +33,11 @@ extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0885C75C(Unk08A62C50 *, u16 *, s32, void *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A7B928_lobby_task(Unk09B22D70 *);
-extern void func_09A93DE8_lobby_task(char *);
-extern s32 func_09A93E48_lobby_task(char *);
-extern void func_09A93F80_lobby_task(char *);
-extern void func_09A94020_lobby_task(char *);
-extern void func_09A940A8_lobby_task(char *);
+extern void func_09A93DE8_lobby_task(Unk09B22D70_12B58 *);
+extern s32 func_09A93E48_lobby_task(Unk09B22D70_12B58 *);
+extern void func_09A93F80_lobby_task(Unk09B22D70_12B58 *);
+extern void func_09A94020_lobby_task(Unk09B22D70_12B58 *);
+extern void func_09A940A8_lobby_task(Unk09B22D70_12B58 *);
 extern void func_09A95C08_lobby_task(Unk09B22D70 *, char *);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
@@ -51,30 +51,30 @@ void func_09A93B60_lobby_task(Unk09B22D70_12B58 *arg0) {
 
     switch (*(s8 *)obj) {
     case 0:
-        func_09A95C08_lobby_task(menu, npc);
+        func_09A95C08_lobby_task((Unk09B22D70 *)menu, npc);
         *(s32 *)(obj + 0xC) = func_0885C75C(D_08A62C50, D_09B04D08_lobby_task, 7, obj + 0x10);
         if (func_0884FB38(D_089CC438, 0x40) == 1) {
-            func_09A9F840_lobby_task(menu, 0xD, 0);
+            func_09A9F840_lobby_task((Unk09B22D70 *)menu, 0xD, 0);
             *(s8 *)obj = 4;
         } else {
-            func_09A9F840_lobby_task(menu, 5, 0);
+            func_09A9F840_lobby_task((Unk09B22D70 *)menu, 5, 0);
             *(s8 *)obj = 1;
         }
         break;
     case 1:
-        switch (func_09A9F0C0_lobby_task(menu, 0)) {
+        switch (func_09A9F0C0_lobby_task((Unk09B22D70 *)menu, 0)) {
         case 0:
             if (*(s32 *)(obj + 0xC) <= 0) {
-                func_09A9F840_lobby_task(menu, 0xA, 0);
+                func_09A9F840_lobby_task((Unk09B22D70 *)menu, 0xA, 0);
                 *(s8 *)obj = 4;
             } else {
-                func_09A9F840_lobby_task(menu, 8, 0);
+                func_09A9F840_lobby_task((Unk09B22D70 *)menu, 8, 0);
                 *(s8 *)(obj + 2) = 0;
                 *(s8 *)obj = 2;
             }
             break;
         case 3:
-            func_09A9F840_lobby_task(menu, 9, 0);
+            func_09A9F840_lobby_task((Unk09B22D70 *)menu, 9, 0);
             *(s8 *)obj = 4;
             break;
         }
@@ -82,37 +82,37 @@ void func_09A93B60_lobby_task(Unk09B22D70_12B58 *arg0) {
     case 2:
         *(char **)&menu->unk2C.unk4 = func_09A9F420_lobby_task(D_09B22D70_lobby_task, menu->unk2C.unk10);
         func_0883095C(D_089CBBEC, ((char *)menu->unk2C.unk4), -1, 0, 0);
-        switch (func_09A93E48_lobby_task(obj)) {
+        switch (func_09A93E48_lobby_task((Unk09B22D70_12B58 *)obj)) {
         case 0:
-            func_09A9F840_lobby_task(menu, 0xB, 0);
+            func_09A9F840_lobby_task((Unk09B22D70 *)menu, 0xB, 0);
             *(s8 *)obj = 3;
             break;
         case 3:
-            func_09A9F840_lobby_task(menu, 9, 0);
+            func_09A9F840_lobby_task((Unk09B22D70 *)menu, 9, 0);
             *(s8 *)obj = 4;
             break;
         }
         break;
     case 3:
-        func_09A940A8_lobby_task(obj);
-        if (func_09A9F4B0_lobby_task(menu, 0) != 0) {
+        func_09A940A8_lobby_task((Unk09B22D70_12B58 *)obj);
+        if (func_09A9F4B0_lobby_task((Unk09B22D70 *)menu, 0) != 0) {
             if (menu->unk2C.unkC == 0) {
-                func_09A93F80_lobby_task(obj);
+                func_09A93F80_lobby_task((Unk09B22D70_12B58 *)obj);
                 *(s8 *)obj = 5;
             } else {
-                func_09A9F840_lobby_task(menu, 8, 0);
+                func_09A9F840_lobby_task((Unk09B22D70 *)menu, 8, 0);
                 *(s8 *)obj = 2;
             }
         }
         break;
     case 4:
-        if (func_09A9F0C0_lobby_task(menu, 0) == 0) {
-            func_09A93DE8_lobby_task(obj);
+        if (func_09A9F0C0_lobby_task((Unk09B22D70 *)menu, 0) == 0) {
+            func_09A93DE8_lobby_task((Unk09B22D70_12B58 *)obj);
         }
         break;
     case 5:
-        func_09A7B928_lobby_task(menu);
+        func_09A7B928_lobby_task((Unk09B22D70 *)menu);
         break;
     }
-    func_09A94020_lobby_task(obj);
+    func_09A94020_lobby_task((Unk09B22D70_12B58 *)obj);
 }

@@ -158,7 +158,7 @@ s32 func_09B943B0_game_task(Obj *self) {
             self->state++;
             self->b14 = 0;
         } else {
-            m = func_08865F68(owner, 0x25);
+            m = func_08865F68((UnkObj_A *)owner, 0x25);
             v.x = D_09C0AAC8_game_task[self->kind].x;
             v.y = D_09C0AACC_game_task[self->kind].x;
             v.z = D_09C0AAD0_game_task[self->kind].x;
@@ -212,7 +212,7 @@ s32 func_09B943B0_game_task(Obj *self) {
             if (p->time == 0) {
                 if (sub->hA02 != 0) {
                     if (alive(owner) != 0 || owner->unk1D4 != 3) {
-                        func_08865F24(owner, &p->pos, 0x25);
+                        func_08865F24((UnkObj_A *)owner, &p->pos, 0x25);
                     } else {
                         sub->hA02 = 0;
                         p->time = 30;
@@ -236,7 +236,7 @@ s32 func_09B943B0_game_task(Obj *self) {
     }
     if (moved != 0) {
         if (self->time % 10 == 0) {
-            func_09ACB3E0_game_task(owner, 0x42, D_089AA1C8[owner->unk1E8], func_08866284(owner), 0, &self->pos, 3);
+            func_09ACB3E0_game_task((UnkObj_A *)owner, 0x42, D_089AA1C8[owner->unk1E8], func_08866284((UnkObj_A *)owner), 0, &self->pos, 3);
         }
     }
     return 0;

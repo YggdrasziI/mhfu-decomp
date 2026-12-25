@@ -45,7 +45,7 @@ u32 func_08840F30(Unk089CBBEC *arg0, s16 arg1) {
     col = 0xFFF0F000;
     d = 0;
     if (*(u16 *)((char *)p + 0x626) == 0) {
-        k = func_088D6AC8(p, 0x31);
+        k = func_088D6AC8((UnkObj_A *)p, 0x31);
         if (k != 0x7F) {
             if ((u8)func_088DAE98((char *)p, 0x80) == 0) {
                 switch (k) {

@@ -21,7 +21,7 @@ void func_09A81EA0_game_task(Unk09A652A0 *arg0)
 {
     switch (arg0->unk120C) {
     case 0:
-        func_09A75930_game_task(arg0, 0x42B, 4, 0);
+        func_09A75930_game_task((Unk09A652A0 *)arg0, 0x42B, 4, 0);
         arg0->unk1D7 = 5;
         arg0->unk442 = 0;
         arg0->unk440 = 0;
@@ -37,14 +37,14 @@ void func_09A81EA0_game_task(Unk09A652A0 *arg0)
         }
         if (arg0->unk1D7 == 0) {
             func_09A908D8_game_task((char *)arg0);
-            func_09A75930_game_task(arg0, 0x427, 4, 0);
+            func_09A75930_game_task((Unk09A652A0 *)arg0, 0x427, 4, 0);
             arg0->unk120C = 2;
         }
         break;
     case 2:
     default:
         if ((s32)((arg0->unkBC & 1) != 0) == 0) {
-            func_09A77750_game_task(arg0, 0x11);
+            func_09A77750_game_task((Unk09A652A0 *)arg0, 0x11);
         }
         break;
     }

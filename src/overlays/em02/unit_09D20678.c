@@ -38,30 +38,30 @@ void func_09D20678_em02(UnkObj_A *p) {
         ((char *)p)[0x280] = 2;
         *(s32 *)(q + 0x54) = 0x100;
         if (p->unk324 != 0x3F2) {
-            func_09AC5520(p, 0x3F2, 0, 0, 0);
+            func_09AC5520((UnkObj_A *)p, 0x3F2, 0, 0, 0);
         }
         if (p->unk326 != 0x4BA) {
-            func_09AC5520(p, 0x4BA, 0, 0, 1);
+            func_09AC5520((UnkObj_A *)p, 0x4BA, 0, 0, 1);
         }
         if (p->unk328 != 0x582) {
-            func_09AC5520(p, 0x582, 0, 0, 2);
+            func_09AC5520((UnkObj_A *)p, 0x582, 0, 0, 2);
         }
         q[0x18] = 0;
         vec_set((Vec *)(q + 0x30), p->unk200, p->unk204,
                 p->unk208, 1.0f);
         break;
     case 1:
-        func_09D1F000_em02(p, 1);
+        func_09D1F000_em02((UnkObj_A *)p, 1);
         if (p->unk204 >= *(f32 *)(q + 0x34)) {
             p->unk204 = *(f32 *)(q + 0x34);
         }
         if (--p->unk414 <= 0) {
             (p->unk1D5)++;
-            func_09D1FAA0_em02(p, 0);
+            func_09D1FAA0_em02((UnkObj_A *)p, 0);
         }
         break;
     case 2:
-        func_09D1F000_em02(p, 1);
+        func_09D1F000_em02((UnkObj_A *)p, 1);
         if (p->unk204 >= *(f32 *)(q + 0x34)) {
             p->unk204 = *(f32 *)(q + 0x34);
         }

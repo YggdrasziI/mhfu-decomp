@@ -235,7 +235,7 @@ void func_09AC04F0_lobby_task(Npc *p) {
         p->h482 = 1;
         if ((p->animBusy & 1) == 0) {
             func_09ABD108_lobby_task(p, 0x406, 8, 0, 0);
-        } else if (func_09A9F6B0_lobby_task(talk, p) == 1) {
+        } else if (func_09A9F6B0_lobby_task((Unk09B22D70 *)talk, p) == 1) {
             p->timer = 0x10;
             p->step++;
         }

@@ -37,9 +37,9 @@ static inline void destroy(Unk08A62C5C *g, Obj *p) {
 }
 
 extern "C" void func_09A85A48_lobby_task(Unk09B23698 *arg0) {
-    char *obj = (char *)arg0;
-    func_08868778(D_08A62C5C, *(char **)(obj + 0x9E0C));
-    destroy(D_08A62C5C, *(Obj **)(obj + 0x9E0C));
-    *(Obj **)(obj + 0x9E0C) = 0;
+    Unk09B23698 *obj = arg0;
+    func_08868778(D_08A62C5C, ((char *)obj->unk9E0C));
+    destroy(D_08A62C5C, ((Obj *)obj->unk9E0C));
+    *(Obj **)&obj->unk9E0C = 0;
     func_088DB534(D_09A4F0C4, 1);
 }

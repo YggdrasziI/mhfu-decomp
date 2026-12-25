@@ -29,7 +29,7 @@ s32 func_088676D8(Unk08A62C5C *arg0, char *arg1, s32 arg2) {
     s32 n;
     float x, y, z;
 
-    ent = &((s32 *)((char *)arg0 + 0x80258))[(u8)((u8)arg2 << 3)];
+    ent = &((s32 *)(arg0->unk80258))[(u8)((u8)arg2 << 3)];
     p = func_088B89B0(*ent, 0);
     a = *(u16 *)(p + 0x1C);
     a = func_08859B44(&arg0->unk80000, (s32)((char *)(func_088627AC(p) << 4) + (a << 3)), 0x10);

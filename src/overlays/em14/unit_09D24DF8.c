@@ -65,7 +65,7 @@ void func_09D24DF8_em14(UnkObj_A *o) {
     st = o->unk1D5;
     switch (st) {
     case 0:
-        func_09AD8638(o);
+        func_09AD8638((UnkObj_A *)o);
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk200 = 6660.0f;
@@ -74,25 +74,25 @@ void func_09D24DF8_em14(UnkObj_A *o) {
         o->unk1F0 = 0;
         o->unk1F4 = 0x2400;
         o->unk1F8 = 0;
-        func_09AC5228(o, 1, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 1, 0, 0);
         o->unk414 = 300;
         break;
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
-            func_09AC5228(o, 0x33, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x33, 0, 0);
         }
         break;
     case 2:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 = st + 1;
-            func_09AC5228(o, 0x6F, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x6F, 0, 0);
         }
         break;
     case 3:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 = st + 1;
-            func_09AC5228(o, 0x67, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x67, 0, 0);
         }
         break;
     case 4:
@@ -106,25 +106,25 @@ void func_09D24DF8_em14(UnkObj_A *o) {
             o->unk5D0 = 11000.0f;
             o->unk5D4 = 50.0f;
             o->unk5D8 = 8813.0f;
-            o->unk1F4 = func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0);
+            o->unk1F4 = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk5D0);
             o->unk414 = 300;
-            func_09AC5228(o, 0x11, 0, 100);
+            func_09AC5228((UnkObj_A *)o, 0x11, 0, 100);
         }
         break;
     case 5:
         d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
         if ((o->unk414 & 7) == 0) {
-            func_09D26CA0_em14(o, 0x22, 0x23);
+            func_09D26CA0_em14((UnkObj_A *)o, 0x22, 0x23);
         }
         if (--o->unk414 <= 0 || d <= 200.0f) {
             o->unk1D5 += 1;
-            func_09AC5228(o, 1, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 1, 0, 0);
         }
         break;
     case 6:
         if (func_0884FB38(D_089CC438, 0x14D) == 1) {
             o->unk1D5 += 1;
-            func_09D1FAF0_em14(o);
+            func_09D1FAF0_em14((UnkObj_A *)o);
         }
         break;
     }

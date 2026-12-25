@@ -74,5 +74,5 @@ extern "C" void func_09A728E8_lobby_task(Unk09A0FDC4 *arg0) {
         }
         break;
     }
-    func_09A6C180_lobby_task(arg0);
+    func_09A6C180_lobby_task((Unk09A0FDC4 *)arg0);
 }

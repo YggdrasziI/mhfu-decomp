@@ -254,7 +254,7 @@ void func_09ACB498_lobby_task(Npc *self) {
         break;
     case 3:
         self->b482 = 1;
-        if (func_09A9F6B0_lobby_task(g, self) == 1) {
+        if (func_09A9F6B0_lobby_task((Unk09B22D70 *)g, self) == 1) {
             self->w414 = 16;
             self->b1D5++;
         }

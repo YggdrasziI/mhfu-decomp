@@ -228,8 +228,8 @@ extern void func_09ABD368_lobby_task(Actor *, s32);
 
 static inline void draw_help(Unk09B22D70 *t) {
     t->unk2C.unk8 = -1;
-    *(char **)&t->unk2C.unk4 = func_09A9F420_lobby_task(t, t->unk2C.unk10);
-    t->unk2C.unkE = func_0883095C(D_089CBBEC, ((char *)t->unk2C.unk4), t->unk2C.unk8, func_09A9F480_lobby_task(t, t->unk2C.unk10), t->unk2C.unkC);
+    *(char **)&t->unk2C.unk4 = func_09A9F420_lobby_task((Unk09B22D70 *)t, t->unk2C.unk10);
+    t->unk2C.unkE = func_0883095C(D_089CBBEC, ((char *)t->unk2C.unk4), t->unk2C.unk8, func_09A9F480_lobby_task((Unk09B22D70 *)t, t->unk2C.unk10), t->unk2C.unkC);
 }
 
 void func_09AC8130_lobby_task(Actor *self) {

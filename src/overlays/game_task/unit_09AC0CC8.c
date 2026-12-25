@@ -58,8 +58,8 @@ u8 *func_09AC0CC8_game_task(char *self, u8 *p) {
                     found = 0;
                     break;
                 }
-                if (func_08865C88(o, 0x80000) != 0
-                    && (u8)func_09C33678(D_09D19760, o) == 1) {
+                if (func_08865C88((UnkObj_A *)o, 0x80000) != 0
+                    && (u8)func_09C33678(D_09D19760, (UnkObj_A *)o) == 1) {
                     found = 1;
                     *bp++ = i;
                     n++;

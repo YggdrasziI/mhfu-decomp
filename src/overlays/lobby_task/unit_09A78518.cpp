@@ -136,9 +136,9 @@ extern "C" void func_09A78518_lobby_task(Unk09A0FDC4 *arg0) {
         func_09ADB508_lobby_task(D_09B23A98_lobby_task);
         func_088DBB5C(D_09A4F0C4);
         t = D_09A4F0D0;
-        func_088DDF50(t, 0xD);
-        func_088DDF50(t, 0xE);
-        func_088DDF50(t, 0xF);
+        func_088DDF50((Unk09A4F0D0 *)t, 0xD);
+        func_088DDF50((Unk09A4F0D0 *)t, 0xE);
+        func_088DDF50((Unk09A4F0D0 *)t, 0xF);
         func_09C2BF00(D_09D19760);
         func_088DDF50(D_09A4F0D0, 7);
         func_08866D40(D_08A62C5C);

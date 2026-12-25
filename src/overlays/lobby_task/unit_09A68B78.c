@@ -45,7 +45,7 @@ void func_09A68B78_lobby_task(Unk09B22D70_DA88 *p) {
             p->unk2 = 0;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         } else if (keys & 0x4000) {
-            if (p->unk12 < p->unk24 && func_09A6BF60_lobby_task(p, p->unk28[p->unk12].unk0) >= 0) {
+            if (p->unk12 < p->unk24 && func_09A6BF60_lobby_task((Unk09B22D70_DA88 *)p, p->unk28[p->unk12].unk0) >= 0) {
                 p->unk14 = p->unk28[p->unk12].unk0;
                 p->unk16 = 1;
                 p->unk18 = p->unk28[p->unk12].unk2 + p->unk28[p->unk12].unk4;
@@ -108,7 +108,7 @@ void func_09A68B78_lobby_task(Unk09B22D70_DA88 *p) {
         } else if (keys & 0x4000) {
             Ent *e = &*(Ent *)&D_089CC438->unk4A0.unk69254.unk8[p->unkC[p->unk9]].unk0;
 
-            p->unk1A = func_09A6A5F0_lobby_task(p, e->unk3, p->unk14, p->unk16);
+            p->unk1A = func_09A6A5F0_lobby_task((Unk09B22D70_DA88 *)p, e->unk3, p->unk14, p->unk16);
             if (D_089CC438->unk4A0.unk69250 >= p->unk1A) {
                 p->unk2++;
                 p->unkA = 0;
@@ -140,7 +140,7 @@ void func_09A68B78_lobby_task(Unk09B22D70_DA88 *p) {
             if (p->unkA == 0) {
                 p->unk0 = 2;
                 p->unk1 = 0;
-                func_09A6A690_lobby_task(p, p->unk9);
+                func_09A6A690_lobby_task((Unk09B22D70_DA88 *)p, p->unk9);
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 8);
             } else {
                 p->unk2--;

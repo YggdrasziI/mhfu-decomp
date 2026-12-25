@@ -30,7 +30,7 @@ extern s32 func_08812610(Unk089CBBE0 *, s32);
 extern u8 func_08812144(Unk089CBBE0 *, u8, s32, s32);
 extern s32 func_08859B44(void *, s32, s32);
 extern void func_08862510(char *, s32, s32, s32);
-extern void func_088626D0(char *, s32, s32);
+extern void func_088626D0(char *, Unk08A62C5C *, s32);
 extern s32 func_08862710(s32);
 extern s32 func_0886271C(s32);
 extern s32 func_088627AC(s32);
@@ -88,7 +88,7 @@ void func_09ADB550_lobby_task(Unk09B23A98 *arg0, char *arg1, u8 arg2) {
     func_09ADB7E0_lobby_task(arg1 + 0x80, func_08859B44(&D_08A62C5C->unk80000, node_count(tmp) * 0x250, 0x10), tmp,
                              xf->x, xf->y, xf->z);
     part2 = func_088B89B0(res, 2);
-    func_088626D0(arg1, func_08859B44(&D_08A62C5C->unk80000, *(s32 *)(part2 + 8) << 5, 0x10), part2);
+    func_088626D0(arg1, (Unk08A62C5C *)(func_08859B44(&D_08A62C5C->unk80000, *(s32 *)(part2 + 8) << 5, 0x10)), part2);
     part3 = func_088B89B0(res, 3);
     if (part3 != 0) {
         *(s32 *)(arg1 + 0x1AC) = part3;

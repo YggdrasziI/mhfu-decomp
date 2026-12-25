@@ -140,7 +140,7 @@ void func_09A90858_lobby_task(Unk09B22D70_A780 *self) {
         y = v[4].y;
         DRAW(x, y, 0, TXT(D_09B04DE6_lobby_task[*(s8 *)&self->unk105]));
         func_08890DE8(D_08A631A8, 0x10, 0x10);
-        func_09A89388_lobby_task(D_09B23820_lobby_task, t[10].x, t[10].y, (u16 *)((char *)self + 0xA2));
+        func_09A89388_lobby_task(D_09B23820_lobby_task, t[10].x, t[10].y, (u16 *)(self->unkA2));
         break;
     case 1:
         x = t[4].x;

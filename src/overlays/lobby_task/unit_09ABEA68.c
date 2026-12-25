@@ -35,42 +35,42 @@ void func_09ABEA68_lobby_task(UnkObj_A *o) {
     if (o->unk1E8 == 0) {
         switch (o->unk481) {
         case 0:
-            func_09ABF8B8_lobby_task(o);
+            func_09ABF8B8_lobby_task((UnkObj_A *)o);
             break;
         case 1:
         case 2:
         case 3:
         case 4:
         case 5:
-            func_09ABECA0_lobby_task(o);
+            func_09ABECA0_lobby_task((UnkObj_A *)o);
             break;
         }
     } else {
         switch (o->unk481) {
         case 4:
-            func_09ABFFF0_lobby_task(o);
+            func_09ABFFF0_lobby_task((UnkObj_A *)o);
             break;
         case 1:
-            func_09ABFBD8_lobby_task(o);
+            func_09ABFBD8_lobby_task((UnkObj_A *)o);
             break;
         case 0:
-            func_09AC0970_lobby_task(o);
+            func_09AC0970_lobby_task((UnkObj_A *)o);
             break;
         case 2:
         case 3:
-            func_09AC04B0_lobby_task(o);
+            func_09AC04B0_lobby_task((UnkObj_A *)o);
             break;
         case 5:
-            func_09AC0D48_lobby_task(o);
+            func_09AC0D48_lobby_task((UnkObj_A *)o);
             break;
         case 7:
-            func_09ACB2A0_lobby_task(o);
+            func_09ACB2A0_lobby_task((UnkObj_A *)o);
             break;
         case 8:
-            func_09ACB910_lobby_task(o);
+            func_09ACB910_lobby_task((UnkObj_A *)o);
             break;
         case 6:
-            func_09AC78F8_lobby_task(o);
+            func_09AC78F8_lobby_task((UnkObj_A *)o);
             break;
         }
     }
@@ -79,7 +79,7 @@ void func_09ABEA68_lobby_task(UnkObj_A *o) {
         pt = &path[o->unk4D6];
         time = pt->time;
         if (time != 0 && ++o->unk4DC >= time) {
-            func_09ABEBF0_lobby_task(o, 1);
+            func_09ABEBF0_lobby_task((UnkObj_A *)o, 1);
         }
     }
 }

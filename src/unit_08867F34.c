@@ -47,12 +47,12 @@ s32 func_08867F34(Unk08A62C5C *arg0, char *arg1, u8 arg2, u8 arg3) {
     s32 n;
 
     idx = arg3 + arg2 * 8;
-    slot = &((s32 *)((char *)arg0 + 0x80258))[idx];
+    slot = &((s32 *)(arg0->unk80258))[idx];
     r = func_088B89B0(*slot, 0);
     b = *(u16 *)(r + 0x1C);
     size = func_088627AC(r) * 16;
     a = func_08859B44(&arg0->unk80000, size + b * 8, 16);
-    if (((u8 (*)[8])((char *)arg0 + 0x800A8))[idx][0] == 1) {
+    if (((u8 (*)[8])(&arg0->unk800A8))[idx][0] == 1) {
         dst = func_08866B8C(arg0, arg2, arg3);
         size = func_0886271C(r);
         sceKernelDcacheWritebackInvalidateAll();

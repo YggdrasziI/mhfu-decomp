@@ -167,12 +167,12 @@ void func_08889CAC(char *arg0) {
     case 0:
         if ((u8)func_09A8B8F8((char *)p) == 0) {
             copy_q((char *)p + 0x200, s + 0x40);
-            copy_m((char *)func_08865F68(p, 0xE), s);
+            copy_m((char *)func_08865F68((UnkObj_A *)p, 0xE), s);
             *(f32 *)(s + 0x34) += 20.0f;
         } else {
             copy_q((char *)p + 0x200, s + 0x40);
             r = (char *)func_09A8B998((char *)p);
-            mul_m((char *)func_08865F68(p, 0), r, s);
+            mul_m((char *)func_08865F68((UnkObj_A *)p, 0), r, s);
             *(f32 *)(s + 0x34) += 20.0f;
         }
         *(f32 *)(arg0 + 0x88) = *(f32 *)(s + 0x5C);

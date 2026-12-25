@@ -27,7 +27,7 @@ extern s32 func_08862518(char *, char *, char *, u8);
 s32 func_08868234(Unk08A62C5C *arg0, char *arg1, u8 arg2) {
     u8 idx = arg2;
     s32 slot = (u8)(idx * 8 + 6);
-    char **ent = (char **)((char *)arg0 + 0x80258) + slot;
+    char **ent = (char **)(arg0->unk80258) + slot;
     char *res;
     char *buf;
     char *dst;
@@ -45,7 +45,7 @@ s32 func_08868234(Unk08A62C5C *arg0, char *arg1, u8 arg2) {
     cnt = *(u16 *)(res + 0x1C);
     size = func_088627AC(res);
     buf = func_08859B44(&arg0->unk80000, size * 16 + cnt * 8, 0x10);
-    if (*((u8 (*)[8])((char *)arg0 + 0x800A8))[(u8)slot] == 1) {
+    if (*((u8 (*)[8])(&arg0->unk800A8))[(u8)slot] == 1) {
         dst = func_08866B8C(arg0, idx, 6);
         size = func_0886271C(res);
         sceKernelDcacheWritebackInvalidateAll();

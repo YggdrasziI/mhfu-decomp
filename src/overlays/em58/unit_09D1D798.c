@@ -17,19 +17,19 @@ void func_09D1D798_em58(UnkObj_A *o) {
         o->unk1D5++;
         o->unk410 &= ~2;
         o->unk280 = 2;
-        func_09AC5228(o, 0x26, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 0x26, 0, 0);
         o->unk414 = 0xC8;
         break;
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            func_09AC5228(o, 0x27, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x27, 0, 0);
         }
         break;
     case 2:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5++;
-            func_09D1B788_em58(o);
+            func_09D1B788_em58((UnkObj_A *)o);
         }
         break;
     }
