@@ -12,7 +12,7 @@ typedef unsigned short u16;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-void func_09B92B20_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2, s32 arg3) {
+void func_09B92B20_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, u8 arg2, u8 arg3) {
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 

@@ -175,7 +175,7 @@ static inline void destroy(Unk09C18FD0 *m, Obj *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B82110_game_task(Obj *o, UnkObj_A *owner, Vec *pos, s32 kind, s32 id) {
+void func_09B82110_game_task(Obj *o, UnkObj_A *owner, Vec *pos, s32 kind, u16 id) {
     Vec v;
     Sub *sub;
 

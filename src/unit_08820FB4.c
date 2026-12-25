@@ -15,7 +15,7 @@ typedef union {
 extern Unk08A62C54 *D_08A62C54;
 
 extern s32 func_0885C83C(Unk08A62C54 *, u8, u16);
-extern u32 func_08830354(Unk089CBBEC *, u8, s32, s32);
+extern u32 func_08830354(Unk089CBBEC *, u8, u8, s32);
 extern s32 func_0883029C(Unk089CBBEC *, u8 *, s32);
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 

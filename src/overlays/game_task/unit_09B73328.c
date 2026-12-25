@@ -16,7 +16,7 @@ typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09B77BE8_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, s32);
 
-void func_09B73328_game_task(char *p, Unk09AC46B0 *o, s32 part, s32 kind, s32 b8B, s32 angX, s32 angY) {
+void func_09B73328_game_task(char *p, Unk09AC46B0 *o, s32 part, s32 kind, s32 b8B, u16 angX, u16 angY) {
     func_08865F24((UnkObj_A *)o, (Vec *)(p + 0x40), part);
     *(u16 *)(p + 0xC2) = part;
     *(u16 *)(p + 0xC4) = o->unk1E8;

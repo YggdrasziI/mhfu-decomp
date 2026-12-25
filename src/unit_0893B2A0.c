@@ -5,6 +5,7 @@
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
+typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed char s8;
@@ -129,7 +130,7 @@ UnkRecC_B D_0893B3B0 = {
     0x00F8, 0x0098, 0x00E0, 0x0070, 0x0E, 0x0E, 0x05, 0x00,
 };
 
-u16 D_0893B3BC[1] = {
+s16 D_0893B3BC[1] = {
     0x0104,
 };
 

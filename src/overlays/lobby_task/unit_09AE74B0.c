@@ -24,7 +24,7 @@ static inline s32 is_used(Unk089CC438_4C0 *e) {
     return e->unk0 != 0;
 }
 
-char *func_09AE74B0_lobby_task(Unk09B22D70_A888 *self, s32 kind) {
+char *func_09AE74B0_lobby_task(Unk09B22D70_A888 *self, u8 kind) {
     char *obj = (char *)self;
     s32 i;
     Unk089CC438_4A0 *save = &D_089CC438->unk4A0;

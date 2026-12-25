@@ -64,7 +64,7 @@ void func_088A6628(s32 a, s32 b, s32 c) {
     func_088A5B50(1, &m, sizeof(M14));
 }
 
-s32 func_088A6690(R *arg0, s32 arg1) {
+s32 func_088A6690(R *arg0, u16 arg1) {
     char buf[0x10];
     R r;
     s32 h;

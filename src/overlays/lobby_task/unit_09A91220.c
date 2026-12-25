@@ -23,7 +23,7 @@ typedef struct {
 
 extern Layout D_09B04AB0_lobby_task[];
 extern u16 D_09B04ABC_lobby_task;
-extern u16 D_09B04ABE_lobby_task;
+extern s16 D_09B04ABE_lobby_task;
 extern u16 D_09B04AC0_lobby_task;
 extern u16 D_09B04AC2_lobby_task;
 extern u16 D_09B04B1C_lobby_task;
@@ -34,7 +34,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09B23820 *D_09B23820_lobby_task;
 
-extern void func_0882AF70(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882AF70(Unk089CBBEC *, s32, u16, s32, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
 extern s8 func_09A884C8_lobby_task(Unk09B23820 *, char *);

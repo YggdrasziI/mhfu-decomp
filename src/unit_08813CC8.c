@@ -9,7 +9,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_08813560(Unk089CBBE4 *, s8, UnkObj_A *, s8);
+extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 
 void func_08813CC8(Unk089CBBE4 *arg0) {
     if (arg0->unkA8D != 2) {

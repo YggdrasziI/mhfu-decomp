@@ -14,7 +14,7 @@ extern u8 D_09A20609;
 extern int memcpy(void *, void *, s32);
 extern int memset(void *, s32, s32);
 
-void func_088AEEB8(char *arg0, s32 arg1) {
+void func_088AEEB8(char *arg0, u16 arg1) {
     s32 temp_a0;
 
     memset(arg0 + 0x18, 0, 0x300);

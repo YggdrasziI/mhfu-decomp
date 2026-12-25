@@ -51,7 +51,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C58D68_game_sub(UnkObj_A *owner, s16 a1, u8 kind, u8 b, Vec *vec, f32 scale) {
+void func_09C58D68_game_sub(UnkObj_A *owner, s32 a1, u8 kind, u8 b, Vec *vec, f32 scale) {
     Obj *o;
     Unk09D19760 *w;
 

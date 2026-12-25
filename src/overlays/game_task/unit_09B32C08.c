@@ -33,7 +33,7 @@ extern u16 D_09CE5220[];
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s32);
+extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s16);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern f32 func_09AD84C0_game_task(UnkObj_A *);
 

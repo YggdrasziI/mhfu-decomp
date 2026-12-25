@@ -91,7 +91,7 @@ extern void func_088D66F4(Obj *);
 extern void func_088D897C(Obj *);
 extern void func_088DA2C4(Obj *);
 extern void func_088DAD58(Obj *, u16);
-extern s32 func_088DB4C8(Unk09A4F0C4 *, s32, s32, u8, u16, s32, u8, s32);
+extern s32 func_088DB4C8(Unk09A4F0C4 *, u8, s32, u8, u16, s32, u8, s32);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DB5C0(Unk09A4F0C4 *, u8, u8);
 extern void func_088DB5CC(Unk09A4F0C4 *, u8);

@@ -159,7 +159,7 @@ void func_088B7004(void) {
     } while (i < 0xB);
 }
 
-void func_088B7078(State *arg0, u8 arg1, u16 arg2) {
+void func_088B7078(State *arg0, s32 arg1, u16 arg2) {
     Res r;
 
     memset(&r, 0, sizeof(r));

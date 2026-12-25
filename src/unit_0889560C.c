@@ -6,8 +6,9 @@
 #include "unk_task.h"
 
 typedef int s32;
+typedef unsigned char u8;
 
-s32 func_0889560C(Unk08A8B1E8 *arg0, s32 arg1) {
+s32 func_0889560C(Unk08A8B1E8 *arg0, u8 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg1 & 0xFF;

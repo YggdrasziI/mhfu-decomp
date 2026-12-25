@@ -39,7 +39,7 @@ typedef struct Hdr {
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s32);
+extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s16);
 extern Pt *func_09AD1D08_game_task(UnkObj_A *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

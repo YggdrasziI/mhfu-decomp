@@ -6,11 +6,12 @@
 #include "unk_ui.h"
 
 typedef int s32;
+typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern void func_08832B98(Unk089CBBEC *, s32);
-extern void func_0882AF70(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, s32, s32);
 
 void func_08832548(Unk089CBBEC *arg0, u32 arg1) {
     u32 old;

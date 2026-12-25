@@ -19,7 +19,7 @@ typedef unsigned int u32;
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern void func_08813560(Unk089CBBE4 *, signed char, UnkObj_A *, signed char);
+extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, signed char);
 extern s32 func_088CD2D4(Unk09A4F06C *, Unk09A4F06C_4 *);
 
 void func_088CDBF4(Unk09A4F06C *arg0, s32 arg1) {

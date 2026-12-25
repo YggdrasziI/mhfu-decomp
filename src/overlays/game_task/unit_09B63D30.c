@@ -11,6 +11,7 @@
  * it to func_09B73328_game_task with the remaining arguments. */
 
 typedef int s32;
+typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
@@ -20,7 +21,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern s32 func_09B67078_game_task(Unk09C18FD0_502C *);
-extern void func_09B73328_game_task(char *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
+extern void func_09B73328_game_task(char *, Unk09AC46B0 *, s32, s32, s32, u16, u16);
 
 static inline char *make(char *mem) {
     char *p;
@@ -33,7 +34,7 @@ static inline char *make(char *mem) {
 }
 
 void func_09B63D30_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *ent, s32 a2, s32 a3, s32 a4,
-                             s32 a5, s32 a6) {
+                             u16 a5, u16 a6) {
     char *mem;
     char *p;
 

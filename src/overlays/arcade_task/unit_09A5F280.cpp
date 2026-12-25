@@ -91,7 +91,7 @@ extern void *memset(void *, int, unsigned int);
 extern void func_088306DC(Unk089CBBEC *);
 extern void func_0884B284(Unk089CBFFC *);
 extern void func_08852A50(Unk089CC438 *);
-extern void func_08860A04(Unk08A62C58 *, s16);
+extern void func_08860A04(Unk08A62C58 *, s32);
 extern void func_088664F8(Unk08A62C5C *);
 extern void func_0886691C(Unk08A62C5C *, s32 *);
 extern void func_08866C04(Unk08A62C5C *, s32, s32);

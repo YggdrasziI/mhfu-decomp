@@ -7,7 +7,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-void func_088D8DA4(s32 arg0, u8 arg1, u8 *arg2, s8 arg3, s8 arg4) {
+void func_088D8DA4(s32 arg0, u8 arg1, u8 *arg2, s32 arg3, s8 arg4) {
     u8 temp_v1;
 
     temp_v1 = *arg2;

@@ -32,7 +32,7 @@ extern Unk08A62C54 *D_08A62C54;
 extern s8 func_0885CF9C(Unk08A62C54 *, char *, s32);
 extern s8 func_0885D1D4(Unk08A62C54 *, char *, s32);
 extern s16 func_0885D300(Unk08A62C54 *, Unk09A652A0 *, u8, u8);
-extern s32 func_088568AC(Unk089CC438 *, s32);
+extern s32 func_088568AC(Unk089CC438 *, u16);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088DAE98(UnkObj_A *, s32);

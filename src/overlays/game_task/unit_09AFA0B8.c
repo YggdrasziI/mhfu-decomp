@@ -47,7 +47,7 @@ extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern u8 func_09A702C8_game_task(Unk09A652A0 *);
 extern Ent *func_09AFBF28_game_task(char *);
-extern s32 func_088568AC(Unk089CC438 *, s32);
+extern s32 func_088568AC(Unk089CC438 *, u16);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088569F8(Unk089CC438 *, u16);

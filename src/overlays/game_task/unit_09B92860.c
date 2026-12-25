@@ -7,7 +7,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern void func_09B92B90_game_task(char *, UnkObj_A *, s32, s32);
+extern void func_09B92B90_game_task(char *, UnkObj_A *, u8, u8);
 
 void func_09B92860_game_task(char *p, UnkObj_A *o, u16 arg2, s32 arg3, s32 arg4) {
     func_09B92B90_game_task(p, o, 8, 0);

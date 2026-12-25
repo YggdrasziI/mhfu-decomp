@@ -27,7 +27,7 @@ typedef struct {
 
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
-u16 func_08850724(Unk089CC438 *arg0, u8 arg1, s16 arg2, s16 arg3) {
+u16 func_08850724(Unk089CC438 *arg0, u8 arg1, u16 arg2, s16 arg3) {
     Unk089CC438_4A0 *p = &arg0->unk4A0;
     s16 n;
     s16 i;

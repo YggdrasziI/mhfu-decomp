@@ -18,12 +18,12 @@ typedef struct {
 extern s32 func_088AFE78(void);
 extern void memset(void *, s32, s32);
 extern void func_088B01BC(unsigned char, s32);
-extern void func_088AEEB8(s32, s32);
+extern void func_088AEEB8(s32, u16);
 extern void func_088AFFBC(s32, u16);
 extern void func_088AFFD0(s32);
 extern s32 func_088B012C(s32);
 
-void func_088AEE04(s32 arg0, s32 arg1) {
+void func_088AEE04(s32 arg0, u16 arg1) {
     s32 h;
     Id id;
 

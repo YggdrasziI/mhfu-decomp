@@ -88,7 +88,7 @@ extern void *memset(void *, int, unsigned int);
 extern u16 func_088506A4(Unk089CC438 *);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern char *func_0885CB98(Unk08A62C54 *, u8, u16);
-extern s32 func_0885CCD0(Unk08A62C54 *, s32);
+extern s32 func_0885CCD0(Unk08A62C54 *, u16);
 extern s32 func_0885DC30(Unk08A62C54 *, Rec *);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);

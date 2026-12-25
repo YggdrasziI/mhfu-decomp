@@ -28,7 +28,7 @@ extern Unk09C1B720 *D_09C1B720;
 extern void func_0884FAC4(Unk089CC438 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
-extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
+extern u16 func_08850724(Unk089CC438 *, u8, u16, s16);
 extern s32 func_08850868(Unk089CC438 *, u16);
 extern void func_08850910(Unk089CC438 *);
 extern void func_08856BC8(Unk089CC438 *);

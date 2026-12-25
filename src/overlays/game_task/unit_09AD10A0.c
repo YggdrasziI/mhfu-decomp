@@ -89,7 +89,7 @@ typedef struct Obj {
     char pad1F8[0x200 - 0x1F8];
     Vec3 pos;               /* 0x200 */
     char pad20C[0x29A - 0x20C];
-    s16 h29A;               /* 0x29A */
+    u16 h29A;               /* 0x29A */
     char pad29C[0x2E0 - 0x29C];
     u16 h2E0;               /* 0x2E0 */
     char pad2E2[0x2F4 - 0x2E2];
@@ -238,7 +238,7 @@ extern Area D_09CDEF40[];
 extern char *func_088DCEBC(s32, s32);
 extern s32 func_09AB9FC8_game_task(Obj *, u8, Vec3 *, s32);
 extern Vec3 *func_09AD1D08_game_task(Obj *, char *);
-extern List *func_09AD1BB8_game_task(Obj *, char *, s32);
+extern List *func_09AD1BB8_game_task(Obj *, char *, s16);
 extern u16 func_09AC8AF0_game_task(Obj *, Vec *, Vec3 *);
 extern void func_09AB9F78_game_task(Vec *, IVec *);
 /* Copy of the function of unit_09AC8CF8.c, not in the image twice: the build removes it

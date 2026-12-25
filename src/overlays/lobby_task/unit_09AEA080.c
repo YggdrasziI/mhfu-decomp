@@ -55,7 +55,7 @@ extern Color D_09B0B228_lobby_task;
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, u8, s32, s32, s32);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
-extern void func_08831338(Unk089CBBEC *, s32, s16, u16, u16, s32, s32, s32, u8);
+extern void func_08831338(Unk089CBBEC *, s16, s16, u16, u16, s32, s32, u8, u8);
 extern u8 func_08850C9C(Unk089CC438 *, s32);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_08890E38(Unk08A631A8 *, s8);

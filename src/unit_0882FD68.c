@@ -9,7 +9,7 @@ typedef int s32;
 
 extern char D_08930BDC;
 
-char *func_0882FD68(Unk089CBBEC *arg0, s32 arg1) {
+char *func_0882FD68(Unk089CBBEC *arg0, u8 arg1) {
     char *var_v0;
     s32 var_a1;
 

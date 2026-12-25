@@ -17,7 +17,7 @@ typedef unsigned char u8;
 /* Quest detail panel: frame, separators, captions, values and the quest title. */
 
 extern u16 D_09B048D4_lobby_task;
-extern u16 D_09B048D6_lobby_task;
+extern s16 D_09B048D6_lobby_task;
 extern u16 D_09B048D8_lobby_task;
 extern u16 D_09B048DA_lobby_task;
 extern u16 D_09B048E0_lobby_task;
@@ -75,7 +75,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 
-extern void func_0882AF70(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_0882AF70(Unk089CBBEC *, s32, u16, s32, s32, s32);
 extern void func_0882E604(Unk089CBBEC *, u16, u16, s32, u8, u8, u8, u8);
 extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 extern void func_0882E86C(Unk089CBBEC *, u16, u16, u16, u16, u32);

@@ -23,7 +23,7 @@ typedef unsigned int u32;
 
 extern "C" {
 
-s32 func_088DDF94(Unk09A4F0D0 *arg0, s32 arg1) {
+s32 func_088DDF94(Unk09A4F0D0 *arg0, u8 arg1) {
     Unk09A4F0D0_0 *e;
     s32 i;
     u32 id;

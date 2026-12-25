@@ -19,7 +19,7 @@ typedef struct Hdr {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s32);
+extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s16);
 
 static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {

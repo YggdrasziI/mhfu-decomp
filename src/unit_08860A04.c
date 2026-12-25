@@ -12,7 +12,7 @@ typedef int s32;
 extern int memset(char *, s32, s32);
 extern void func_08860848(Unk08A62C58 *, char *, s16, unsigned short);
 
-void func_08860A04(Unk08A62C58 *arg0, s16 arg1) {
+void func_08860A04(Unk08A62C58 *arg0, s32 arg1) {
     s32 i;
     char *p;
 

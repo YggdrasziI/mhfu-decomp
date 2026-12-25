@@ -61,7 +61,7 @@ extern "C" Item18 D_0899D198[];
 
 extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern "C" u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern "C" s32 func_088568AC(Unk089CC438 *, s32);
+extern "C" s32 func_088568AC(Unk089CC438 *, u16);
 extern "C" s32 func_08856920(Unk089CC438 *, u16);
 extern "C" s32 func_088D722C(UnkObj_A *);
 extern "C" char *func_0885151C(Unk089CC438 *, u16);

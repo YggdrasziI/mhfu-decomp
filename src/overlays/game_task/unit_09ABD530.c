@@ -28,7 +28,7 @@ typedef struct Hdr {
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern void func_09AB73D0_game_task(Unk09AC46B0 *self, u8 *p);
-extern Hdr *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s32);
+extern Hdr *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s16);
 extern char *func_09ABDA28_game_task(Unk09AC46B0 *, u8);
 
 char *func_09ABD530_game_task(Unk09AC46B0 *o, u8 *cmd) {

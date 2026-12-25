@@ -11,9 +11,9 @@ typedef int s32;
 typedef void (*Hook)(u16 *, void *);
 
 extern Hook D_09A0FD80;
-extern s32 func_088A6690(u16 *arg0, s32 arg1);
+extern s32 func_088A6690(u16 *arg0, u16 arg1);
 
-s32 func_088A6088(void *arg0, u16 *arg1, u16 arg2) {
+s32 func_088A6088(void *arg0, u16 *arg1, s32 arg2) {
     u16 v = *(u16 *)((char *)arg0 + 4);
 
     if (v & 2) {

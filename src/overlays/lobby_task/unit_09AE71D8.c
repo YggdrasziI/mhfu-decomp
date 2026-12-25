@@ -32,10 +32,10 @@ typedef struct Equip {
 extern Unk089CC438 *D_089CC438;
 
 extern s16 func_08850EC4(Unk089CC438 *);
-extern char *func_09AE74B0_lobby_task(Unk09B22D70_A888 *, s32);
+extern char *func_09AE74B0_lobby_task(Unk09B22D70_A888 *, u8);
 extern u16 func_09AE87A0_lobby_task(Unk09B22D70_A888 *, char *, Equip *);
 
-void func_09AE71D8_lobby_task(Unk09B22D70_A888 *self, s32 kind) {
+void func_09AE71D8_lobby_task(Unk09B22D70_A888 *self, u8 kind) {
     char *save = (char *)&D_089CC438->unk4A0;
     char *list = func_09AE74B0_lobby_task(self, kind);
     s32 n = func_08850EC4(D_089CC438);

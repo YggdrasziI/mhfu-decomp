@@ -11,10 +11,10 @@ typedef int s32;
 
 extern s32 func_08813C8C(Unk089CBBE4 *arg0);
 extern void func_08813DAC(Unk089CBBE4 *arg0);
-extern void func_08813560(Unk089CBBE4 *arg0, s8 arg1, UnkObj_A *arg2, s8 arg3);
+extern void func_08813560(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2, s8 arg3);
 
 void func_08813B3C(Unk089CBBE4 *arg0, UnkObj_A *arg1) {
-    s8 k;
+    s32 k;
 
     if ((u8)func_08813C8C(arg0) == 1) {
         func_08813DAC(arg0);

@@ -56,7 +56,7 @@ extern u16 D_09CE5220[];
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern char *func_09AC32C8_game_task(Unk09AC46B0 *, u8);
-extern Hdr *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s32);
+extern Hdr *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s16);
 extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Vec *, Vec *, u16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

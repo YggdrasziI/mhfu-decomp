@@ -58,7 +58,7 @@ extern u16 D_089B53B0;
 extern u16 D_089B53B6;
 extern u16 D_089B53EC;
 
-extern char *func_0882FD68(Unk089CBBEC *, s32);
+extern char *func_0882FD68(Unk089CBBEC *, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);

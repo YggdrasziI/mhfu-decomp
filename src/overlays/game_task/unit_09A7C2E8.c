@@ -26,7 +26,7 @@ extern u8 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
 extern u8 func_09A87328_game_task(Unk09A652A0 *, UnkObj_A *);
 extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk09A652A0 *, u8);
-extern void func_088D8DA4(char *, u8, u8 *, s8, s8);
+extern void func_088D8DA4(char *, u8, u8 *, s32, s8);
 
 static inline char *find_entry(Unk09C121B0 *base, s16 id) {
     s32 i;

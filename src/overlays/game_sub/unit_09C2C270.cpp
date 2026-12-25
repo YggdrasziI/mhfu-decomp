@@ -91,7 +91,7 @@ extern void func_09C79178_game_sub(s32, s32, s32, char *, float);
 extern void func_09CB22E8_game_sub(s32, s32, float);
 extern void func_09CB8DD0_game_sub(s32, s32);
 extern void func_09C7BBA8_game_sub(UnkObj_A *, s32, u8, u8, float, s16, u8);
-extern void func_09C58D68_game_sub(UnkObj_A *, s16, u8, u8, s32, float);
+extern void func_09C58D68_game_sub(UnkObj_A *, s32, u8, u8, s32, float);
 extern void func_09C58FA0_game_sub(UnkObj_A *, s16, u8, u8, s32, float);
 extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, s32, float);
 extern void func_08865F24(UnkObj_A *, s32, s16);

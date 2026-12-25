@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b, c; } F3;
 
-extern s32 func_0889560C(Unk08A8B1E8 *, s32);
+extern s32 func_0889560C(Unk08A8B1E8 *, u8);
 extern void *func_08859B44(void *, s32, s32);
 extern char *func_08897290(s32, void *);
 extern char *func_0885A994(char *);
@@ -54,7 +54,7 @@ extern s32 __ptmf_test(f32 *);
     }                                                                   \
     break;
 
-void func_08895644(Unk08A8B1E8 *arg0, s32 arg1, s32 arg2) {
+void func_08895644(Unk08A8B1E8 *arg0, u8 arg1, s32 arg2) {
     void *mem;
     char *p;
     Unk08A8B1E8_0 *q;

@@ -63,7 +63,7 @@ extern s32 D_09A66D80_edit_task;
 
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
-extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
+extern u16 func_08850724(Unk089CC438 *, u8, u16, s16);
 extern s32 func_08850868(Unk089CC438 *, u16);
 extern void func_08850910(Unk089CC438 *);
 extern void func_08855ED0(Unk089CC438 *);

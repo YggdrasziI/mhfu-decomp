@@ -42,7 +42,7 @@ extern Info D_0899D198[];
 extern Kind D_08960B9C[];
 extern u8 D_08978488[];
 
-extern s32 func_088568AC(Unk089CC438 *, s32);
+extern s32 func_088568AC(Unk089CC438 *, u16);
 extern void func_088D897C(UnkObj_A *);
 extern s32 func_088D7D6C(UnkObj_A *);
 
