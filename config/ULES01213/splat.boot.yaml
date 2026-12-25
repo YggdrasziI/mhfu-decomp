@@ -277,7 +277,7 @@ segments:
       - [0x16818, cpp, unit_08818264]
       - [0x16E5C, c, unit_088188A8]
       - [0x16E68, c, unit_088188B4]
-      - [0x16F04, asm, text_08818950]
+      - [0x16F04, cpp, unit_08818950]
       - [0x17248, cpp, unit_08818C94]
       - [0x17528, c, unit_08818F74]
       - [0x17640, c, unit_0881908C]

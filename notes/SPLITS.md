@@ -565,6 +565,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_08818264` | 0x08818264-0x088188A8 | 1 function (C++, box copied from D_0893B040, text and list) | 100 % |
 | `unit_088188A8` | 0x088188A8-0x088188B4 | 1 small function (forwarder to func_0881AAA4) | 100 % |
 | `unit_088188B4` | 0x088188B4-0x08818950 | 1 small function (draws a box and a label) | 100 % |
+| `unit_08818950` | 0x08818950-0x08818C94 | 1 function (C++, speed: same shape as func_0883E4B8 without its last window; the first test is `<= 2`, `< 3` gives other registers) | 100 % |
 | `unit_08818C94` | 0x08818C94-0x08818F74 | 1 function (C++, speed: draws a 6-entry list with marks, page from the byte at +0x57D divided by 6; calls func_0883488C in the other mode) | 100 % |
 | `unit_08818F74` | 0x08818F74-0x0881908C | 1 function (draws a box and a label, flag test on +0xF7A57C) | 100 % |
 | `unit_0881908C` | 0x0881908C-0x08819128 | 1 small function (picks the entry id, tail call to func_08819128) | 100 % |
