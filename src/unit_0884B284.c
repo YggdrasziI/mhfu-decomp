@@ -30,12 +30,12 @@ typedef union {
 extern Unk089CBBE4 *D_089CBBE4;
 extern u32 *D_089CC000;
 extern Unk08A62C40 *D_08A62C40;
-extern void func_0884BB00(s32);
-extern s32 func_0884C89C(s32, u8);
-extern void func_0884C7C0(s32, u8);
-extern void func_0884C914(s32);
+extern void func_0884BB00(Unk089CBFFC *);
+extern s32 func_0884C89C(Unk089CBFFC *, u8);
+extern void func_0884C7C0(Unk089CBFFC *, u8);
+extern void func_0884C914(Unk089CBFFC *);
 
-void func_0884B284(s32 arg0) {
+void func_0884B284(Unk089CBFFC *arg0) {
     Col8 t;
     Col col;
     FBits far;

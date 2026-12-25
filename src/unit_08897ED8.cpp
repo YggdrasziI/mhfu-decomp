@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_empty.h"
 #include "unk_result.h"
@@ -49,13 +50,13 @@ extern Unk09A44C60 *D_09A44C60;
 extern Unk09A4F06C *D_09A4F06C;
 extern char func_088129B8;
 extern int func_08816B6C(Unk089CBBEC *, s16);
-extern int func_0884B234(s32, s16);
+extern int func_0884B234(Unk089CBFFC *, s16);
 extern int func_0884FA0C(s32, s16);
 extern void func_08859C40(char *, char **);
 extern int func_088607A8(s32, s16);
 extern int func_088664A8(Unk08A62C5C *, s16);
 extern int func_08880498(Unk08A62D8C *, s16);
-extern int func_08898540(s32, s16);
+extern int func_08898540(Unk09A0B540 *, s16);
 extern int func_088DD7E8(Unk09A4F0D0 *, s16);
 extern int func_0890BE54(s32, char *, s32, s32);
 extern void func_0890BFA4(char *);
@@ -139,8 +140,8 @@ Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
         if ((temp_v0_12 != 0) && (temp_v0_12 != 0)) {
             D_08A631A8 = 0;
         }
-        func_08898540((int) &arg0->unk6A7590, -1);
-        func_0884B234((int) &arg0->unk6A7368, -1);
+        func_08898540((Unk09A0B540 *)(&arg0->unk6A7590), -1);
+        func_0884B234((Unk089CBFFC *)(&arg0->unk6A7368), -1);
         func_088664A8((Unk08A62C5C *)(&arg0->unk626F00), -1);
         func_08880498((Unk08A62D8C *)(&arg0->unkC4A80), -1);
         temp_v0_13 = (int) &arg0->unkC3E00;

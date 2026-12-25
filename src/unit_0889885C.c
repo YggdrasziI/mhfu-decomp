@@ -2,23 +2,18 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_heap.h"
 
 typedef int s32;
 
-s32 func_0889885C(char *arg0) {
-    s32 var_v0;
-    char *var_a0;
+#pragma optimize_for_size off
+s32 func_0889885C(Unk09A0B540 *arg0) {
+    s32 i;
 
-    var_a0 = arg0;
-    var_v0 = 0;
-loop_1:
-    if (*(s32 *)((char *)var_a0 + 0x83C030) == -1) {
-        return var_v0;
+    for (i = 0; i < 0x200; i++) {
+        if (arg0->unk83C030[i].unk0 == -1) {
+            return i;
+        }
     }
-    var_v0 += 1;
-    var_a0 += 0xC;
-    if (var_v0 >= 0x200) {
-        return -1;
-    }
-    goto loop_1;
+    return -1;
 }

@@ -3,6 +3,7 @@
  *
  * Services the page browser asks of the game: memory, sounds, save data.
  */
+#include "unk_heap.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -47,7 +48,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D94 *D_08A62D94;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern s32 D_09BA4CF0_download_task;
@@ -61,8 +62,8 @@ extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_08898694(s32, s32, s32);
-extern void func_088987D4(s32, s32);
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern void func_088987D4(Unk09A0B540 *, s32);
 extern void func_088BF858(Unk09A44C60 *, s32);
 extern void func_088BFE54(Unk09A44C60 *, s32);
 extern void func_088BFEF8(Unk09A44C60 *, char *);

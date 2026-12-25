@@ -22,10 +22,10 @@ typedef struct Fog {
 } Fog;
 
 extern s32 *D_089CC000;
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern Unk08A62C40 *D_08A62C40;
-extern s32 func_0884C89C(s32, u8);
-extern void func_0884C914(s32);
+extern s32 func_0884C89C(Unk089CBFFC *, u8);
+extern void func_0884C914(Unk089CBFFC *);
 
 void func_088CAB98(Unk09A4F060_0 *arg0) {
     Fog *fog;

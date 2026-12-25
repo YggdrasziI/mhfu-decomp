@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F8B0, overlay cont_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_cont_task.
  */
+#include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_text.h"
 #include "unk_player.h"
@@ -20,7 +21,7 @@ typedef struct { f32 a, b, c; } F3;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern char *D_089CC01C;
 extern Unk08A631A8 *D_08A631A8;
 extern char *D_08A62C58;
@@ -36,7 +37,7 @@ extern f32 D_09A5FC08_cont_task;
 extern s32 __ptmf_test(f32 *);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_0884B284(char *);
+extern void func_0884B284(Unk089CBFFC *);
 extern void func_08860A04(char *, s16);
 extern void func_0884D790(char *, s16, s32);
 extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);

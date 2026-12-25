@@ -6,6 +6,7 @@
  * same file. Each function's types live in a namespace of its own and its
  * pragmas are scoped with push/pop.
  */
+#include "unk_draw.h"
 #include "unk_files.h"
 #include "unk_main.h"
 #include "unk_camera.h"
@@ -2706,9 +2707,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CF5BA8_game_sub[];
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09CA4D90_game_sub(char *obj) {
     s32 i;
@@ -2746,9 +2747,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CF5BA8_game_sub[];
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09CA4E28_game_sub(char *obj) {
     s32 i;

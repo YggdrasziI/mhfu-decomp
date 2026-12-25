@@ -1,6 +1,7 @@
 /* unit_09A8E188: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8E188_lobby_task.
  */
+#include "unk_heap.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
@@ -57,7 +58,7 @@ extern u16 D_09B052DC_lobby_task;
 extern u16 D_09B052DE_lobby_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09CFBC28;
 extern Unk08A62C7C *D_08A62C7C;
@@ -72,8 +73,8 @@ extern void *memcpy(void *, const void *, unsigned int);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088DA1B0(char *);
-extern s32 func_08898898(s32, s32);
-extern char *func_08898694(s32, s32, s32);
+extern s32 func_08898898(Unk09A0B540 *, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern char *func_08899E80(char *, u8);
 extern char *func_08899D9C(Unk09A0B544 *, s32, char *);
 extern void func_0889A008(Unk09A0B544 *);

@@ -20,6 +20,7 @@
  * `ident` is set and never read; `one` holds 1.0f for the whole function and
  * is a separate local from `scale` (the original keeps both in registers).
  */
+#include "unk_draw.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -72,12 +73,12 @@ typedef struct VFx { virtual void vfunc_08(); virtual void vfunc_0C(char *, Mtx 
 extern "C" {
 
 extern s32 *D_089CC000;
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern float D_089AD628[][6];
 extern Vec D_089AFB00[][9];
 extern Vec D_089AFC50[][5];
 
-extern void func_0884CDE4(s32, char *);
+extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_08860648(Bone *);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);

@@ -1,6 +1,7 @@
 /* unit_09A61820: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61820_arcade_task.
  */
+#include "unk_heap.h"
 #include "unk_text.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -55,7 +56,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
 extern char D_08A5C440[];
 extern s16 D_08939904[];
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09CFBC28;
@@ -84,9 +85,9 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
-extern s32 func_08898694(s32, s32, s32);
-extern void func_08898748(s32, s32);
-extern s32 func_08898898(s32, s32);
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
+extern s32 func_08898898(Unk09A0B540 *, s32);
 extern void func_08899BCC(Unk09A0B544 *);
 extern s32 func_08899D00(Unk09A0B544 *, char *, char *);
 extern void func_08899F30(Unk09A0B544 *, char *);

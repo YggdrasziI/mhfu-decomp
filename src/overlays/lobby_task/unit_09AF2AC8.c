@@ -1,6 +1,7 @@
 /* unit_09AF2AC8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF2AC8_lobby_task.
  */
+#include "unk_draw.h"
 #include "unk_camera.h"
 
 /* Submits the sprite when it is visible and at least 10 units in front of the camera. */
@@ -10,8 +11,8 @@ typedef int s32;
 typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 typedef struct Vec {
     f32 x, y, z, w;

@@ -17,6 +17,7 @@
  * - The last sprite packet takes its x / y from the s32 at arg0 + 0x2C.
  */
 
+#include "unk_heap.h"
 #include "unk_draw.h"
 
 typedef signed char s8;
@@ -58,9 +59,9 @@ typedef struct {
 } PktD;
 
 extern Unk08A62C40 *D_08A62C40;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 
-extern s32 func_08898898(s32, s32);
+extern s32 func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);

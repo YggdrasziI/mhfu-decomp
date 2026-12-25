@@ -1,6 +1,8 @@
 /* unit_09AF3FC8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF3FC8_lobby_task.
  */
+#include "unk_draw.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -46,9 +48,9 @@ typedef struct Obj {
     char *colKeys;
 } Obj;
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s32 D_09CFB898;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 extern s32 func_09C1C108(s32);
 
 void func_09AF3FC8_lobby_task(Obj *o) {

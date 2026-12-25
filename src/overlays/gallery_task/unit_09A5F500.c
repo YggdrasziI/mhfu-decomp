@@ -1,6 +1,7 @@
 /* unit_09A5F500: 0x09A5F500-0x09A601B8, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F500_gallery_task.
  */
+#include "unk_heap.h"
 #include "unk_text.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
@@ -66,7 +67,7 @@ extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09A44C60 *D_09A44C60;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern char *D_09C1B720;
 extern u16 D_089ACAF8[];
 extern u16 D_089ACB74[];
@@ -78,7 +79,7 @@ extern void func_0884D790(char *, s16, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_088574A4(Unk089CC438 *, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
-extern void func_08898748(s32, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern s32 func_088BD75C(Unk09A44C60 *);

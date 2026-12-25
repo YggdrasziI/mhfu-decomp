@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 #include "unk_camera.h"
 
 typedef int s32;
@@ -10,7 +11,7 @@ typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_088160E8(Unk089CBBE4 *, float *, f32);
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 static inline void vec_set(float *dst, float x, float y, float z, float w) {
     float *px = &x;
@@ -26,7 +27,7 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
     }
 }
 
-void func_0884C9B8(s32 arg0, s32 arg1, char *arg2, s32 arg3) {
+void func_0884C9B8(Unk089CBFFC *arg0, s32 arg1, char *arg2, s32 arg3) {
     float v[4] __attribute__((aligned(16)));
     f32 r;
     *(s32 *)(arg2 + 4) = (s32)(*(s32 *)(arg2 + 4) & ~2);

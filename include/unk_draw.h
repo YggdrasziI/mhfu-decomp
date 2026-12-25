@@ -42,4 +42,18 @@ typedef struct Unk089CBBE0 {
     char padC5C[0x24];
 } Unk089CBBE0;
 
+/* Object of D_089CBFFC: what must be drawn, a list of objects for each of the 20 layers. It is the
+ * part 0x6A7368 of Unk08A631A0, constructor func_0884B19C. */
+typedef struct Unk089CBFFC {
+    /* 0x0 */ void *unk0[0x6F]; /* first object of each list; the next one is at 0x8 */
+    /* 0x1BC */ void **unk1BC[20]; /* lists of each layer, in unk0; D_0893B7BC gives their number */
+    /* 0x20C */ unsigned char unk20C; /* commands are being written */
+    /* 0x20D */ unsigned char unk20D; /* their layer */
+    /* 0x210 */ int unk210; /* their start */
+    /* 0x214 */ unsigned char unk214; /* the frame must be copied, func_0884C128 */
+    /* 0x215 */ unsigned char unk215; /* layer of the copy */
+    /* 0x218 */ unsigned int unk218; /* address of the copy */
+    char pad21C[0xC];
+} Unk089CBFFC;
+
 #endif

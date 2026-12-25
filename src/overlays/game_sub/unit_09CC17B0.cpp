@@ -15,6 +15,7 @@
  * the bool result of the PMF compare is tested against true.
  */
 
+#include "unk_draw.h"
 #include "unk_stage.h"
 
 typedef int s32;
@@ -30,8 +31,8 @@ struct C {
 typedef void (C::*PMF)();
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09CC17B0_game_sub(char *arg0) {
     s16 h = D_09A4F060->unk0->unk3A0;

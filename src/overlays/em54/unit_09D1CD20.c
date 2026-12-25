@@ -1,6 +1,7 @@
 /* unit_09D1CD20: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1CD20_em54.
  */
+#include "unk_draw.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -22,9 +23,9 @@ typedef struct Obj {
     Part parts[1];  /* 0x100 */
 } Obj;
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09D350A0_em54[];
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 extern void func_09B671B0(char *, s32);
 
 void func_09D1CD20_em54(Obj *o, s32 arg1) {

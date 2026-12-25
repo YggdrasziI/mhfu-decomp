@@ -1,6 +1,8 @@
 /* unit_09AEE810: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEE810_lobby_task.
  */
+#include "unk_heap.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -10,9 +12,9 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef float f32;
 
-extern s32 D_09A0B540;
-extern s32 func_08898694(s32, s32, s32);
-extern void func_08898748(s32, s32);
+extern Unk09A0B540 *D_09A0B540;
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
 extern void memcpy(void *, void *, s32);
 extern s32 sceWlanGetSwitchState(void);
 extern s32 sceNetAdhocDiscoverInitStart(void *);

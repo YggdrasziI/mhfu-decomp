@@ -1,6 +1,7 @@
 /* unit_09AB5790: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB5790_lobby_task.
  */
+#include "unk_draw.h"
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
@@ -71,7 +72,7 @@ typedef struct Vtx {
 extern "C" {
 
 extern u32 *D_089CC000;
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
 extern Kind D_09B07CD0_lobby_task[];
@@ -92,7 +93,7 @@ extern void func_088140C4(Unk089CBBE4 *, Vec *);
 extern void func_088140E4(Unk089CBBE4 *, Vec *);
 extern void func_08814104(Unk089CBBE4 *, Vec *);
 extern void func_08814268(Unk089CBBE4 *, Vec *, Vec *, Vec *);
-extern void func_0884CDE4(s32, Mtx *);
+extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 extern u8 func_08862748(char *, s32);

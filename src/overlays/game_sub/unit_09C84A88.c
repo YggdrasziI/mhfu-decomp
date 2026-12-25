@@ -1,6 +1,7 @@
 /* unit_09C84A88: 0x09C84A88-0x09C84B20, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C84A88_game_sub.
  */
+#include "unk_draw.h"
 
 /* func_09C84A88_game_sub: for each of the D_09CED888_game_sub[kind]
  * slots (0x40 bytes apart from obj + 0x60), calls
@@ -13,9 +14,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CED888_game_sub[];
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09C84A88_game_sub(char *obj) {
     char *p;

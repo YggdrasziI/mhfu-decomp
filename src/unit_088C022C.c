@@ -10,6 +10,7 @@
  * blocks at +0x142300 (their names into +0x9B0, 0x28 bytes each, by
  * func_088C03CC).
  */
+#include "unk_heap.h"
 #include "unk_main.h"
 #include "unk_save.h"
 
@@ -18,15 +19,15 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern u8 D_089B2C94[];
 extern u8 D_089B4DF8[];
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
 extern s32 memcmp(void *, void *, s32);
 extern void strcpy(char *, char *);
-extern char *func_08898694(s32, s32, s32);
-extern void func_08898748(s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
 extern s32 func_088C2BE0(Unk09A44C60 *, char *, char *);
 extern void func_088C2D74(Unk09A44C60 *, char *, s32, u8 *, s32);
 extern s32 func_089040A0(char *, s32, u8 *);

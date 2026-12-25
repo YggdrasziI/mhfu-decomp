@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C5F860_game_sub.
  */
+#include "unk_draw.h"
 
 /* func_09C5F860_game_sub (game_sub.ovl, ULES01213)
  *
@@ -70,7 +71,7 @@ typedef struct Arg {
 } Arg;
 
 extern s32 *D_089CC000;
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern Wt D_09CE7000_game_sub[];
 extern Vec3 D_09CE6FB8_game_sub[];
 extern s16 D_09CE7088_game_sub[];
@@ -85,7 +86,7 @@ extern void func_088641C0(char *);
 extern void func_08862D34(char *, u16, u8);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862BB8(char *, u16, u8);
-extern void func_0884CDE4(s32, Mtx *);
+extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
 extern void func_0886477C(char *, char *, char *, s32);
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {

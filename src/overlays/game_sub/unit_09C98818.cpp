@@ -1,6 +1,7 @@
 /* unit_09C98818: 0x09C98818-0x09C988FC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C98818_game_sub.
  */
+#include "unk_draw.h"
 
 /* func_09C98818_game_sub: when the member pointer at obj + 0x4C equals a
  * virtual member constant (vtable offset 0x20, the unit's .data
@@ -30,8 +31,8 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern s16 D_09CF3348_game_sub[];
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09C98818_game_sub(char *obj) {
     PMF pm = &C::m;

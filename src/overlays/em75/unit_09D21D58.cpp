@@ -1,3 +1,4 @@
+#include "unk_draw.h"
 #pragma optimize_for_size off
 /* unit_09D21D58: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D21D58_em75.
@@ -49,12 +50,12 @@ typedef struct Obj {
 extern "C" {
 
 extern u32 *D_089CC000;
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern u8 D_09D53950_em75;
 extern u8 D_09D53951_em75;
 extern u8 D_09D53952_em75;
 
-extern void func_0884CDE4(s32, Mtx *);
+extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
 extern void func_08860648(Bone *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862BB8(char *, u16, u8);

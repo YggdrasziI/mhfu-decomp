@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_heap.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 
@@ -22,8 +23,8 @@ extern "C" {
 extern u16 D_0893B208[];
 extern V38_0 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A0B540;
-extern s32 func_08898694(s32, s32, s32);
+extern Unk09A0B540 *D_09A0B540;
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 
 s32 func_0883104C(Unk089CBBEC *arg0) {
     u16 id;

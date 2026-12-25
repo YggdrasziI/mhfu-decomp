@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB0920_game_sub.
  */
+#include "unk_draw.h"
 
 /* func_09CB0920_game_sub (game_sub.ovl, ULES01213)
  *
@@ -14,8 +15,8 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 typedef struct Ent {
     s32 e00;

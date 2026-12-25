@@ -1,6 +1,7 @@
 /* unit_09A96768: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A96768_download_task.
  */
+#include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
@@ -59,7 +60,7 @@ extern Unk08A62C40 *D_08A62C40;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern char D_09AA80C0_download_task[];
@@ -80,8 +81,8 @@ extern void func_08882F58(Unk08A62D8C *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088906A8(Unk08A631A0 *);
 extern void func_088906DC(Unk08A631A0 *);
-extern s32 func_08898694(s32, s32, s32);
-extern void func_08898748(s32, s32);
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
 extern void func_088ADDBC(Unk09A1FDDC *);
 extern s32 func_088ADE38(Unk09A1FDDC *);
 extern void func_088ADE7C(Unk09A1FDDC *);

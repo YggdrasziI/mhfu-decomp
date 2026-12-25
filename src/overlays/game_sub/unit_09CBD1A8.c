@@ -13,6 +13,7 @@
  * projection from D_089CBBE4 + 0xC00 and writes the closing GE words.
  * Field names are hypotheses read from the code.
  */
+#include "unk_draw.h"
 #include "unk_camera.h"
 
 #pragma optimize_for_size off
@@ -42,9 +43,9 @@ typedef struct Obj {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 
-extern void func_0884C7C0(s32, u8);
+extern void func_0884C7C0(Unk089CBFFC *, u8);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862BB8(char *, u16, u32);

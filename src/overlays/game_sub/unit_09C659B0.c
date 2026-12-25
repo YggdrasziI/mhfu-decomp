@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C659B0_game_sub.
  * Owns the jump table jtbl_09CF9C08_game_sub (6 words) in its .rodata.
  */
+#include "unk_draw.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -11,8 +12,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 
 void func_09C659B0_game_sub(char *a0) {

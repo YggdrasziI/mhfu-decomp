@@ -1,6 +1,7 @@
 /* unit_09C1AAB0: 0x09C1AAB0-0x09C1AD28, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1AAB0_demo_sub.
  */
+#include "unk_heap.h"
 
 /* func_09C1AAB0_demo_sub: MPEG player set-up. Allocates the buffers, builds
  * the ring buffer and the decoder, registers the two streams and starts the
@@ -10,14 +11,14 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern char D_09C1B5C0_demo_sub[];
 extern char D_09C1B5D0_demo_sub[];
 extern char D_09C1B5E0_demo_sub[];
 extern void func_09C1A6B8_demo_sub(s32, char **);
 extern void func_09C1A958_demo_sub(s32, char **);
 extern char D_09C1C0C8_demo_sub[];
-extern s32 func_08898694(s32, s32, s32);
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 extern s32 func_09C1A510_demo_sub();
 extern void func_09C1A550_demo_sub(s32, char **);
 extern s32 sceMpegInit(void);

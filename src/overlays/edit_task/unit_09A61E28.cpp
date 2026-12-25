@@ -3,6 +3,7 @@
  * Draws the character edit screen; the switch on the step at +0x1C draws the
  * window of the current step.
  */
+#include "unk_draw.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
@@ -72,7 +73,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE8 *D_089CBBE8;
-extern char *D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern Unk08A631A8 *D_08A631A8;
 extern char *D_08A62C58;
 extern u16 D_089ACAC0[];
@@ -145,8 +146,8 @@ extern void func_0882E604(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
 extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_08832684(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_08832C60(Unk089CBBEC *, s32);
-extern void func_0884C22C(char *);
-extern void func_0884C9B8(char *, s32, Model *, s32);
+extern void func_0884C22C(Unk089CBFFC *);
+extern void func_0884C9B8(Unk089CBFFC *, s32, Model *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088607F8(char *);

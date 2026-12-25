@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09A7B5A0_lobby_task.
  */
 
+#include "unk_heap.h"
 #include "unk_lobby.h"
 
 typedef signed int s32;
@@ -20,11 +21,11 @@ typedef struct V34 {
 extern "C" {
 
 extern V34 *D_089CC434;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 
-extern s32 func_08898898(s32, s32);
-extern void func_08898748(s32, s32);
-extern s32 func_08898694(s32, s32, s32);
+extern s32 func_08898898(Unk09A0B540 *, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 
 u8 func_09A7B5A0_lobby_task(Unk09B22D70 *p) {
     u8 r;

@@ -2,13 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09C6ED50_game_sub.
  */
+#include "unk_draw.h"
+
 /* func_09C6ED50_game_sub: 0x09C6ED50-0x09C6EDF0 (ULES01213, game_sub.ovl) */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09C6ED50_game_sub(char *arg0) {
     char *p;

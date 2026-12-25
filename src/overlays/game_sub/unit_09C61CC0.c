@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C61CC0_game_sub.
  */
+#include "unk_draw.h"
 
 /* func_09C61CC0_game_sub: 0x09C61CC0-0x09C61D58 (ULES01213, game_sub.ovl)
  * Walks the 0x40-byte slots at +0x60 (count from the s16 table
@@ -13,9 +14,9 @@ typedef signed int s32;
 typedef signed short s16;
 typedef unsigned char u8;
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CE8F10_game_sub[];
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09C61CC0_game_sub(char *p) {
     char *s;

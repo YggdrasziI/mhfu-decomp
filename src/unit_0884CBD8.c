@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 #include "unk_camera.h"
 
 /* func_0884CBD8: 0x0884CBD8-0x0884CDBC (ULES01213)
@@ -25,7 +26,7 @@ typedef struct Node {
 extern Unk089CBBE4 *D_089CBBE4;
 extern s8 D_0893B7BC[];
 
-s32 func_0884CBD8(char *arg0, s32 arg1, Node *arg2, f32 *arg3, s32 arg4) {
+s32 func_0884CBD8(Unk089CBFFC *arg0, s32 arg1, Node *arg2, f32 *arg3, s32 arg4) {
     s32 i = (u8)arg1;
     f32 d;
     f32 t;

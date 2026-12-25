@@ -3,6 +3,7 @@
  * Owns a pointer to virtual member at 0x09D53958 ({0, 0x20, 0} = C::v6),
  * 12 bytes, 8-aligned (split as D_09D53958_em75 + D_09D53960_em75).
  */
+#include "unk_draw.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -22,9 +23,9 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09D21F78_em75(char *o) {
     PMF pm = &C::v6;

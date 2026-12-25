@@ -2,13 +2,15 @@
  * Bounds (hypothesis): one function, func_09B9FDA0_game_task.
  * Same code as func_09C70950_game_sub (src/overlays/game_sub/unit_09C70950.c) with other symbols.
  */
+#include "unk_draw.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09C0BA58_game_task[];
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09B9FDA0_game_task(char *p) {
     char *e;

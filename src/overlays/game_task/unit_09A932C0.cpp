@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A932C0_game_task.
  */
+#include "unk_draw.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -55,7 +56,7 @@ typedef struct VFx { virtual void vfunc_08(); virtual void vfunc_0C(char *, Mtx 
 extern "C" {
 
 extern s32 *D_089CC000;
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CC438 *D_089CC438;
 extern float D_089AD418[][6];
 extern float D_089AD520[][6];
@@ -148,7 +149,7 @@ extern char D_089AF90C[];
 extern char D_089AF934[];
 extern char D_089AF95C[];
 
-extern void func_0884CDE4(s32, char *);
+extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_08860648(Bone *);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);

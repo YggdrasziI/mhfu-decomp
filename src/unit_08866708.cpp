@@ -4,14 +4,15 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_draw.h"
 #include "unk_models.h"
 
 typedef int s32;
 
 extern "C" {
 
-extern s32 D_089CBFFC;
-extern void func_0884C9B8(s32, s32, s32, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern void func_0884C9B8(Unk089CBFFC *, s32, s32, s32);
 
 void func_08866708(Unk08A62C5C *arg0, s32 arg1) {
     s32 temp_a1;

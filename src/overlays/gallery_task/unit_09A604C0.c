@@ -1,6 +1,7 @@
 /* unit_09A604C0: 0x09A604C0-0x09A60DE8, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A604C0_gallery_task.
  */
+#include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -54,11 +55,11 @@ typedef struct {
 } PktS;
 
 extern Unk08A62C40 *D_08A62C40;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 
-extern s32 func_08898898(s32, s32);
+extern s32 func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);

@@ -1,6 +1,7 @@
 /* unit_09A5F6E0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6E0_edit_task.
  */
+#include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_sound.h"
@@ -51,7 +52,7 @@ struct VObj {
 
 extern "C" {
 
-extern char *D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern char *D_089CC01C;
 extern VObj *D_089CC434;
 extern Unk089CC438 *D_089CC438;
@@ -64,7 +65,7 @@ extern s32 D_09A66C00_edit_task[];
 
 extern void memset(void *, s32, s32);
 extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);
-extern void func_0884B284(char *);
+extern void func_0884B284(Unk089CBFFC *);
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void func_08860A04(char *, s16);

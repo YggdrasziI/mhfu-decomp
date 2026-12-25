@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -27,12 +28,12 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern s8 D_0893B7BC[];
-extern s32 func_0884C89C(char *, u8);
-extern void func_0884C914(char *);
-extern void func_0884C128(char *);
+extern s32 func_0884C89C(Unk089CBFFC *, u8);
+extern void func_0884C914(Unk089CBFFC *);
+extern void func_0884C128(Unk089CBFFC *);
 extern void func_088CACD4(Unk09A4F060_0 *);
 
-void func_0884BB58(char *arg0) {
+void func_0884BB58(Unk089CBFFC *arg0) {
     s32 i;
     s32 j;
     s8 *cnt;
@@ -87,7 +88,7 @@ void func_0884BB58(char *arg0) {
         }
         cnt = &D_0893B7BC[i];
         for (j = 0; j < *cnt; j++) {
-            n = (*(Node ***)(arg0 + 0x1BC + i * 4))[j];
+            n = (Node *)arg0->unk1BC[i][j];
             while (n != 0) {
                 n->vfunc_0C();
                 n = n->next;
@@ -99,9 +100,9 @@ void func_0884BB58(char *arg0) {
         }
         func_0884C914(arg0);
     }
-    if (*(u8 *)(arg0 + 0x214) == 1) {
+    if (arg0->unk214 == 1) {
         func_0884C128(arg0);
-        *(u8 *)(arg0 + 0x214) = 0;
+        arg0->unk214 = 0;
     }
 }
 

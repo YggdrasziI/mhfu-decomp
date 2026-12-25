@@ -1,14 +1,16 @@
 /* unit_09C85568: 0x09C85568-0x09C85600, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C85568_game_sub.
  */
+#include "unk_draw.h"
+
 /* func_09C85568_game_sub: 0x09C85568-0x09C85600 (ULES01213, game_sub.ovl) */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CED888_game_sub[];
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09C85568_game_sub(char *arg0) {
     char **p;

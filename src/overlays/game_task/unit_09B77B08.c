@@ -2,13 +2,15 @@
  * Bounds (hypothesis): one function, func_09B77B08_game_task.
  * Draws the parts at +0x84 and +0x114, then calls the base method.
  */
+#include "unk_draw.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 extern void func_09B671B0_game_task(char *, s32);
 
 void func_09B77B08_game_task(char *arg0, s32 arg1) {

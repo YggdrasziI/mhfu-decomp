@@ -1,6 +1,7 @@
 /* unit_09C190F0: 0x09C190F0-0x09C19228, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C190F0_demo_sub.
  */
+#include "unk_heap.h"
 #include "unk_main.h"
 
 /* func_09C190F0_demo_sub: load step (state at +0x4), bit 0 of the byte
@@ -17,9 +18,9 @@ extern "C" {
 
 extern V38_0 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern u16 D_09C1AE90_demo_sub[];
-extern s32 func_08898694(s32, s32, s32);
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 
 s32 func_09C190F0_demo_sub(u8 *arg0) {
     s32 buf;

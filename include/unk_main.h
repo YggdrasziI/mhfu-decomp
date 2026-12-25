@@ -9,6 +9,7 @@
 #include "unk_result.h"
 #include "unk_empty.h"
 #include "unk_draw.h"
+#include "unk_heap.h"
 #include "unk_net.h"
 #include "unk_nodes.h"
 #include "unk_quest.h"
@@ -31,8 +32,8 @@ typedef struct Unk08A631A0 {
     /* 0xC3E00 */ Unk089CBBE0 unkC3E00; /* D_089CBBE0 */
     /* 0xC4A80 */ Unk08A62D8C unkC4A80; /* D_08A62D8C, func_08880498 */
     /* 0x626F00 */ Unk08A62C5C unk626F00; /* D_08A62C5C */
-    /* 0x6A7368 */ char unk6A7368[0x228]; /* func_0884B234 */
-    /* 0x6A7590 */ char unk6A7590[0x83D830]; /* func_08898540 */
+    /* 0x6A7368 */ Unk089CBFFC unk6A7368; /* D_089CBFFC */
+    /* 0x6A7590 */ Unk09A0B540 unk6A7590; /* D_09A0B540 */
     /* 0xEE4DC0 */ Unk08A631A8 unkEE4DC0; /* D_08A631A8 */
     /* 0xF0AAB8 */ Unk089CBBE8 unkF0AAB8; /* D_089CBBE8 */
     char padF0AAB9[0x3];

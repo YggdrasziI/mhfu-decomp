@@ -1,7 +1,7 @@
 /* unit_09AB83B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB83B0_lobby_task.
  */
-
+#include "unk_draw.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -18,10 +18,10 @@ typedef struct Mat {
 extern "C" {
 
 extern s32 *D_089CC000;
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s32 D_08A62C58;
 
-extern void func_0884CDE4(s32, char *);
+extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_08860A78(s32, char *);
 extern void func_08860C54(s32);
 extern void func_08860EC0(s32, char *);

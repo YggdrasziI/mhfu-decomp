@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C60028_game_sub.
  */
+#include "unk_draw.h"
 
 /* func_09C60028_game_sub: 0x09C60028-0x09C600B4 (ULES01213, game_sub.ovl)
  * Walks the 0x30-byte entries at +0x44 (count byte at +0x41) and calls
@@ -10,8 +11,8 @@
 typedef signed int s32;
 typedef unsigned char u8;
 
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09C60028_game_sub(char *p) {
     s32 i;

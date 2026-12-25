@@ -1,6 +1,7 @@
 /* unit_09AEEC58: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEEC58_lobby_task.
  */
+#include "unk_heap.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -21,9 +22,9 @@ typedef struct {
 } Peer; /* 0x98 */
 
 extern "C" {
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern char *D_09CFBBC8;
-extern Peer *func_08898694(s32, s32, s32);
+extern Peer *func_08898694(Unk09A0B540 *, s32, s32);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_09C28A50(char *, char *);
 extern void memcpy(void *, void *, s32);

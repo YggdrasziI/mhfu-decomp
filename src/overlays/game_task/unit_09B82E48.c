@@ -1,6 +1,8 @@
 /* unit_09B82E48: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B82E48_game_task.
  */
+#include "unk_draw.h"
+
 typedef signed int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -24,8 +26,8 @@ typedef struct Obj {
     Part part[3];   /* 0x104 */
 } Obj;
 
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 extern void func_09B671B0_game_task(int, int);
 
 void func_09B82E48_game_task(Obj *o, s32 arg1) {

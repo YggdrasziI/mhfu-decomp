@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9A9D0_game_sub.
  */
-
+#include "unk_draw.h"
 #pragma optimize_for_size off
 /* func_09C9A9D0_game_sub: for each of the D_09CF3480_game_sub[+0x24] slots
  * (0x50 bytes apart from +0x60), calls func_0884CBD8 with mode 5 for the
@@ -12,8 +12,8 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 extern u8 D_09CF3480_game_sub[];
 
 void func_09C9A9D0_game_sub(char *p) {

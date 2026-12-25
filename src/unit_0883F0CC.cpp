@@ -5,6 +5,7 @@
  *
  * C++: virtual calls.
  */
+#include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -20,11 +21,11 @@ extern s32 D_0893B49C[];
 extern Unk089CBBE0 *D_089CBBE0;
 extern V38_0 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern u8 func_0881263C(Unk089CBBE0 *, s32, s32, s32, s32, s32);
-extern s32 func_08898694(s32, s32, s32);
-extern void func_08898748(s32, s32);
-extern s32 func_08898898(s32, s32);
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
+extern s32 func_08898898(Unk09A0B540 *, s32);
 
 s32 func_0883F0CC(Unk089CBBEC *arg0) {
     s32 id;

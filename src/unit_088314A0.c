@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_ui.h"
 
@@ -50,10 +51,10 @@ typedef struct {
     u32 tail[2];
 } Cmd;
 
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern Unk08A62C40 *D_08A62C40;
 extern Unk089CBBE0 *D_089CBBE0;
-extern s32 func_08898898(s32, s32);
+extern s32 func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern u8 func_088125A4(Unk089CBBE0 *, u8, Surface *);

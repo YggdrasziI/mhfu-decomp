@@ -45,7 +45,7 @@ static inline void mtx_mul(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void func_0884CDE4(s32 arg0, Mtx *arg1) {
+void func_0884CDE4(Unk089CBFFC *arg0, Mtx *arg1) {
     Mtx m;
     f32 s;
     u32 *p;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC9D58_game_sub.
  */
+#include "unk_draw.h"
 
 /* func_09CC9D58_game_sub (game_sub.ovl, ULES01213)
  *
@@ -27,8 +28,8 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09CC9D58_game_sub(char *arg0) {
     PMF pm = &C::v4;

@@ -1,7 +1,7 @@
 /* unit_09A6DE38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6DE38_arcade_task.
  */
-
+#include "unk_heap.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -20,10 +20,10 @@ typedef struct {
     char *base[14];
 } Files;
 
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern s32 D_08A5C440[];
 
-extern s32 func_08898898(s32, s32);
+extern s32 func_08898898(Unk09A0B540 *, s32);
 
 /* Finds the record `id`: in file 0x10, or in the extra records (ids from 60000). */
 char *func_09A6DE38_arcade_task(Files *arg0, u16 id) {

@@ -9,6 +9,7 @@
  * the local initialised PMF (compiled as @N; only its name differs).
  * C is a placeholder class; structure and member names are hypotheses.
  */
+#include "unk_draw.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -43,9 +44,9 @@ typedef struct Obj {
 
 extern "C" {
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09C97368_game_sub(Obj *o) {
     s32 i;

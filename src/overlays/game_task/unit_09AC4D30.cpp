@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC4D30_game_task.
  */
-
+#include "unk_draw.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -47,13 +47,13 @@ typedef struct Obj {
 extern "C" {
 
 extern s32 *D_089CC000;
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s32 D_08A62C58;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern void func_08860A78(s32, char *);
 extern void func_08860EC0(s32, char *);
-extern void func_0884CDE4(s32, char *);
+extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_088641C0(char *);
 extern void func_0886477C(char *, char *, char *, s32);
 extern void func_08860C54(s32);

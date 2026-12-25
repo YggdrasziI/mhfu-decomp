@@ -5,6 +5,8 @@
  * {0, -1, func_09C771A8_game_sub} and D_09CEBAC8_game_sub
  * {0, -1, func_09C78D90_game_sub} in its .data.
  */
+#include "unk_draw.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -33,9 +35,9 @@ typedef struct Obj {
 } Obj;
 
 extern "C" {
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CEB830_game_sub[];
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09C766E0_game_sub(Obj *o) {
     PMF p = &C::func_09C771A8_game_sub;

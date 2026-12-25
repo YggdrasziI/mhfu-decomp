@@ -1,6 +1,7 @@
 /* unit_09C19B10: 0x09C19B10-0x09C1A130, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C19B10_demo_sub.
  */
+#include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_main.h"
 
@@ -45,11 +46,11 @@ typedef struct {
 } PktD;
 
 extern Unk08A62C40 *D_08A62C40;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern Unk08A631A0 *D_08A631A0;
 extern u8 ** const D_09C1B588_demo_sub[];
 
-extern s32 func_08898898(s32, s32);
+extern s32 func_08898898(Unk09A0B540 *, s32);
 extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);

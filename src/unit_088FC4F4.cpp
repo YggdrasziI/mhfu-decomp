@@ -8,6 +8,7 @@
  *
  * C++: virtual calls.
  */
+#include "unk_heap.h"
 #include "unk_draw.h"
 
 typedef signed char s8;
@@ -38,9 +39,9 @@ extern "C" {
 
 extern Mgr *D_089CC434;
 extern Unk089CBBE0 *D_089CBBE0;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 
-extern s32 func_08898694(s32, s32, s32);
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 extern u8 func_0881263C(Unk089CBBE0 *, s32, s32, s32, s32, s32);
 
 struct Work { s32 unk0; s32 state; s32 buf; u8 unkC; };

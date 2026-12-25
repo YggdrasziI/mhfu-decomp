@@ -8,6 +8,7 @@
  * func_088CAEC8 reads a kind (1 or 2) and the parts that follow it.
  */
 
+#include "unk_draw.h"
 #include "unk_stage.h"
 
 typedef unsigned char u8;
@@ -17,8 +18,8 @@ typedef int s32;
 extern "C" {
 
 extern s32 *D_089CC000;
-extern s32 D_089CBFFC;
-extern void func_0884C7C0(s32, u8);
+extern Unk089CBFFC *D_089CBFFC;
+extern void func_0884C7C0(Unk089CBFFC *, u8);
 extern void func_088CBD20(Unk09A4F060_0 *);
 extern u16 *func_088CC128(Unk09A4F060_0 *, u16 *);
 extern u16 *func_088CC190(Unk09A4F060_0 *, u16 *);

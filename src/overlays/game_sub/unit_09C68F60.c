@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C68F60_game_sub.
  */
+#include "unk_draw.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -13,8 +14,8 @@ typedef signed int s32;
  * byte +0x230 of the record at +0xC is 0xFF, else mode 7. */
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 
 void func_09C68F60_game_sub(char *arg0) {
     if (*(u16 *)(arg0 + 0x64) == D_089CC438->unk6AF0E) {

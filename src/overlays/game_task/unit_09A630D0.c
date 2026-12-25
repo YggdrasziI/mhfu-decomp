@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): one function, func_09A630D0_game_task.
  */
+#include "unk_heap.h"
 
 typedef int s32;
 
-extern s32 D_09A0B540;
-extern s32 func_08898898(s32, s32);
+extern Unk09A0B540 *D_09A0B540;
+extern s32 func_08898898(Unk09A0B540 *, s32);
 
 /* Returns the address of entry arg1 of an offset table (offsets from the
  * block start, table at +8) in the block returned by func_08898898. */

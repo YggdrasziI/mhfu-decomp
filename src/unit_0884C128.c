@@ -28,7 +28,7 @@ extern Unk08A62C40 *D_08A62C40;
 extern u8 func_088125A4(Unk089CBBE0 *, u8, Surface *);
 extern s32 func_08859480(Unk08A62C40 *, u32 *, s32, s32);
 
-void func_0884C128(char *arg0) {
+void func_0884C128(Unk089CBFFC *arg0) {
     Surface surf;
     u32 cmd[16];
 
@@ -36,8 +36,8 @@ void func_0884C128(char *arg0) {
     cmd[0] = 0xCC000000;
     cmd[1] = (surf.unk8 & 0xFFFFFF) | 0xB2000000;
     cmd[2] = ((surf.unk8 & 0xFF000000) >> 8) | 0xB3000100;
-    cmd[3] = (*(u32 *)(arg0 + 0x218) & 0xFFFFFF) | 0xB4000000;
-    cmd[4] = ((*(u32 *)(arg0 + 0x218) & 0xFF000000) >> 8) | 0xB5000100;
+    cmd[3] = (arg0->unk218 & 0xFFFFFF) | 0xB4000000;
+    cmd[4] = ((arg0->unk218 & 0xFF000000) >> 8) | 0xB5000100;
     cmd[5] = 0xEB000000;
     cmd[6] = 0xEC000000;
     cmd[7] = 0xEE043CFF;
@@ -45,5 +45,5 @@ void func_0884C128(char *arg0) {
     cmd[9] = 0xCC000000;
     cmd[10] = 0x10000000;
     cmd[11] = 0x08000000;
-    func_08859480(D_08A62C40, cmd, 12, *(u8 *)(arg0 + 0x215));
+    func_08859480(D_08A62C40, cmd, 12, arg0->unk215);
 }

@@ -1,6 +1,7 @@
 /* unit_09A61600: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61600_edit_task.
  */
+#include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_text.h"
@@ -28,7 +29,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern char *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
@@ -39,8 +40,8 @@ extern Unk09A44C60 *D_09A44C60;
 extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_0884C22C(char *);
-extern void func_0884C9B8(char *, s32, char *, s32);
+extern void func_0884C22C(Unk089CBFFC *);
+extern void func_0884C9B8(Unk089CBFFC *, s32, char *, s32);
 extern void func_0884D790(char *, s16, s32);
 extern void func_088607F8(char *);
 extern void func_088665A8(Unk08A62C5C *);

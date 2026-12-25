@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_parts.h"
 #include "unk_models.h"
@@ -43,7 +44,7 @@ extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A44C60 *D_09A44C60;
 extern Unk09A4F060 *D_09A4F060;
@@ -63,7 +64,7 @@ extern void func_09C1ADE0(s32);
 extern void func_09C1F6B8(s32);
 extern void func_09C28BE8(s32);
 extern void func_08855428(Unk089CC438 *);
-extern void func_08898748(s32, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
 extern void func_088C349C(Unk09A4F060 *);
 extern void func_088C7064(Unk09A4F060 *);
 extern void func_088C6A90(Unk09A4F060 *);

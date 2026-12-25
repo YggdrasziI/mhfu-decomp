@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_heap.h"
 #include "unk_models.h"
 
 #pragma optimize_for_size off
@@ -11,9 +12,9 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-extern s32 D_09A0B540;
-extern char *func_08898694(s32, s32, s32);
-extern void func_08898748(s32, s32);
+extern Unk09A0B540 *D_09A0B540;
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
 extern void memcpy(void *, void *, unsigned int);
 
 #define HW(i) (arg0->unk80408[i])

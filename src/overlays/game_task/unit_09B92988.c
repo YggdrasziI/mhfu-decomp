@@ -1,6 +1,7 @@
 /* unit_09B92988: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B92988_game_task.
  */
+#include "unk_draw.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -27,9 +28,9 @@ typedef struct PartB {  /* 0xA0 bytes, array at +0xE0 */
     char pad34[0x6C];
 } PartB;
 
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09C0A8A8_game_task[];
-extern s32 func_0884CBD8(s32, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 extern void func_09B671B0_game_task(char *, s32);
 
 void func_09B92988_game_task(char *o, s32 arg1) {

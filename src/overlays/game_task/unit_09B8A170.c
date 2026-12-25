@@ -1,11 +1,13 @@
 /* unit_09B8A170: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8A170_game_task.
  */
+#include "unk_draw.h"
+
 typedef signed int s32;
 typedef unsigned char u8;
 
-extern s32 D_089CBFFC;
-extern s32 func_0884CBD8(s32, u8, char *, char *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, u8, char *, char *, s32);
 extern void func_09B671B0_game_task(char *, s32);
 
 void func_09B8A170_game_task(char *arg0, s32 arg1) {

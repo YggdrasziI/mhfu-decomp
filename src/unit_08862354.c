@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 
 typedef int s32;
 
-extern s32 D_089CBFFC;
-extern void func_0884CDE4(s32, char *);
+extern Unk089CBFFC *D_089CBFFC;
+extern void func_0884CDE4(Unk089CBFFC *, char *);
 
 void func_08862354(float *arg0, float *arg1) {
     float s[16];

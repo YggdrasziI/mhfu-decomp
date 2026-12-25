@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_parts.h"
 #include "unk_files.h"
@@ -21,11 +22,11 @@ extern V44 *D_089CC434;
 extern char D_089AD230[];
 extern Unk089CBBE0 *D_089CBBE0;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern Unk08A62C40 *D_08A62C40;
 extern char *D_08A62C64;
 extern Unk08A631A8 *D_08A631A8;
-extern char *D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
@@ -45,10 +46,10 @@ extern void func_08890020(void);
 extern void func_08811C84(Unk089CBBE0 *);
 extern void func_08858FF4(Unk08A62C40 *);
 extern void func_08868F0C(char *);
-extern void func_08898590(char *, s32);
+extern void func_08898590(Unk09A0B540 *, s32);
 extern void func_088DD838(Unk09A4F0D0 *);
 extern void func_08859174(Unk08A62C40 *);
-extern void func_0884B284(char *);
+extern void func_0884B284(Unk089CBFFC *);
 extern void func_088907D8(Unk08A631A8 *);
 extern void func_08812A08(Unk089CBBE4 *);
 extern void func_088ADD3C(Unk09A1FDDC *);

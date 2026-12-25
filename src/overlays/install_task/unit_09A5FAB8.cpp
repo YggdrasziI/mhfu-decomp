@@ -1,6 +1,7 @@
 /* unit_09A5FAB8: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FAB8_install_task.
  */
+#include "unk_heap.h"
 #include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -147,7 +148,7 @@ extern Files *D_089CC434;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09A0B540;
+extern Unk09A0B540 *D_09A0B540;
 extern Unk09A44C60 *D_09A44C60;
 
 extern void *memset(void *, s32, u32);
@@ -160,8 +161,8 @@ extern void func_08804678(s32, void (*)(s32, struct Task *), struct Task *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_08898694(s32, s32, s32);
-extern void func_08898748(s32, s32);
+extern char *func_08898694(Unk09A0B540 *, s32, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
 extern void func_088B96D8(Files *, s32, s32);
 extern void func_088B97A0(Files *);
 extern void func_088BA2E0(s32, s32, s32, s32);

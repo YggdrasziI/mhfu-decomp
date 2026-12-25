@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB81F8_game_sub.
  */
+#include "unk_draw.h"
 #include "unk_game.h"
 
 /* func_09CB81F8_game_sub (game_sub.ovl, ULES01213)
@@ -63,12 +64,12 @@ typedef struct Obj {
 } Obj;
 
 extern s32 *D_089CC000;
-extern s32 D_089CBFFC;
+extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CC438 *D_089CC438;
 
 extern void func_09BB70C8(char *, s32, Vec *, f32 *, s16 *);
 extern void func_08860648(Bone *);
-extern void func_0884CDE4(s32, Mtx *);
+extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862800(char *, s32, u8, u8, u8);
 extern void func_08862BB8(char *, s32, u8);

@@ -5,6 +5,7 @@
 
 /* unit_08867260: 0x08867260-0x088673CC (ULES01213) */
 
+#include "unk_heap.h"
 #include "unk_models.h"
 
 typedef unsigned char u8;
@@ -12,9 +13,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_09A0B540;
-extern s32 func_08898694(s32, s32, s32);
-extern void func_08898748(s32, s32);
+extern Unk09A0B540 *D_09A0B540;
+extern s32 func_08898694(Unk09A0B540 *, s32, s32);
+extern void func_08898748(Unk09A0B540 *, s32);
 extern void memcpy(void *, void *, u32);
 
 void func_08867260(Unk08A62C5C *arg0, s32 arg1, s32 arg2) {
