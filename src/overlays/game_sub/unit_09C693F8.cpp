@@ -100,11 +100,11 @@ void func_09C693F8_game_sub(Obj *p) {
         p->unk38 += 2;
         if (p->b68 == 1) {
             vec_copy((Vec *)p->unk10, (Vec *)(((char *)p->unkC) + 0x200));
-            p->unk3A = *(s32 *)(((char *)p->unkC) + 0x1F4);
+            p->unk3A = p->unkC->unk1F4;
         }
         if (p->unk38 > p->h60) {
             if (p->b68 == 0) {
-                m = func_08865F68((UnkObj_A *)((char *)p->unkC), p->h62);
+                m = func_08865F68(p->unkC, p->h62);
                 p->unk10[0] = *(f32 *)(m + 0x30);
                 p->unk10[1] = *(f32 *)(m + 0x34);
                 p->unk10[2] = *(f32 *)(m + 0x38);
@@ -139,6 +139,6 @@ void func_09C693F8_game_sub(Obj *p) {
         func_09C69708_game_sub(p);
         break;
     }
-    vec_copy2((Vec *)p->unk10, (Vec *)(((char *)p->unk44) + 0x10));
+    vec_copy2((Vec *)p->unk10, (Vec *)(p->unk44 + 0x10));
 }
 }

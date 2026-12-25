@@ -151,7 +151,7 @@ void func_09D1BAA0_em75(Obj *o) {
     }
     if (crossed(o->time, ((UnkObj_A *)o->unkC)->unk94, 66.0f) == 1) {
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        func_09CAD6A8(0x102C, ((char *)o->unk2C), ((char *)o->unk30), 0, 9, (Vec *)o->unk10, &o->ang, &scl,
+        func_09CAD6A8(0x102C, (o->unk2C), (o->unk30), 0, 9, (Vec *)o->unk10, &o->ang, &scl,
                       D_09D52028_em75, D_09D52060_em75, D_09D52098_em75);
         o->unk3A++;
     }

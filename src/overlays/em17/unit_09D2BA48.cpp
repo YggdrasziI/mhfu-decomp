@@ -95,8 +95,8 @@ void func_09D2BA48_em17(Obj *o) {
     p = D_09D31FA8_em17;
     while (p->frame != -1) {
         if (p->frame == o->unk38) {
-            vec_copy(&((Owner *)o->unkC)->pos, &pos);
-            pos.y = ((Owner *)o->unkC)->h2CC;
+            vec_copy((Vec *)&o->unkC->unk200, &pos);
+            pos.y = o->unkC->unk2CC;
             vec_set(&ang, 0.0f, p->ang + o->ang, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 0.008726647f * func_088526F8(D_089CC438), 0.0f);
             vec_set(&scl, o->scale, o->scale, 1.0f, 0.0f);
@@ -108,7 +108,7 @@ void func_09D2BA48_em17(Obj *o) {
         p++;
     }
     o->unk38++;
-    if (((Owner *)o->unkC)->h298 != 3 || p->frame == -1) {
+    if (o->unkC->unk298 != 3 || p->frame == -1) {
         set_pm(o);
     }
 }

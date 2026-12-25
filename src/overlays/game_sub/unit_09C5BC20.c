@@ -534,11 +534,11 @@ void func_09C5BC20_game_sub(Obj *arg0, Obj2 *arg1) {
         break;
     }
     if (e->b50 != 0) {
-        func_08861D7C(((char *)((char *)arg0->base.unk2C)), ((char *)((char *)arg0->base.unk30)), &m, mode, k, col);
+        func_08861D7C(((char *)(arg0->base.unk2C)), ((char *)(arg0->base.unk30)), &m, mode, k, col);
     } else {
-        func_088629DC(((char *)((char *)arg0->base.unk2C)), (u16)mode, col.c.b0, col.c.b1, col.c.b2);
-        func_08862354(&m, ((char *)((char *)arg0->base.unk2C)) + 0x10);
-        func_0886171C(((char *)((char *)arg0->base.unk2C)), 0, ((char *)((char *)arg0->base.unk30)), (u8)mode);
+        func_088629DC(((char *)(arg0->base.unk2C)), (u16)mode, col.c.b0, col.c.b1, col.c.b2);
+        func_08862354(&m, ((char *)(arg0->base.unk2C)) + 0x10);
+        func_0886171C(((char *)(arg0->base.unk2C)), 0, ((char *)(arg0->base.unk30)), (u8)mode);
     }
     *D_089CC000 = 0x4B000000;
     D_089CC000 += 1;

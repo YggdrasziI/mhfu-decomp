@@ -109,8 +109,8 @@ void func_09D21D58_em75(Obj *o) {
     D_089CC000++;
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    func_088629DC(((char *)o->unk2C), 0, D_09D53950_em75, D_09D53951_em75, D_09D53952_em75);
-    func_08862BB8(((char *)o->unk2C), 0, o->alpha);
+    func_088629DC((o->unk2C), 0, D_09D53950_em75, D_09D53951_em75, D_09D53952_em75);
+    func_08862BB8((o->unk2C), 0, o->alpha);
     for (i = 0; i < 2; i++) {
         if (o->on[i] != 0) {
             Bone *p = &((Mdl *)o->unk34)->bones[3];
@@ -126,7 +126,7 @@ void func_09D21D58_em75(Obj *o) {
             }
             b->v1(&m, &m, 1.0f, 1.0f, 1.0f);
             func_08860648(b);
-            func_0886477C(((char *)o->unk2C), ((Mdl *)o->unk34), ((char *)o->unk30), 0);
+            func_0886477C((o->unk2C), ((Mdl *)o->unk34), (o->unk30), 0);
         }
     }
     *D_089CC000 = 0xE7000000;

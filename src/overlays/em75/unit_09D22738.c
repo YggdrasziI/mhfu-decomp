@@ -27,7 +27,7 @@ void func_09D22738_em75(Unk09AC46B0 *ent) {
         o = func_09C32148(D_09D19760, ent->unk1E8);
         if (o != 0) {
             func_09C56ED8((Unk09D19760_19030_0 *)o);
-            *(char **)&o->unkC = (char *)ent;
+            o->unkC = (UnkObj_A *)ent;
             func_08865F24((UnkObj_A *)ent, (Vec *)o->unk10, 0x2B);
             func_08865F24((UnkObj_A *)ent, (Vec *)((char *)o + 0x70), 0x29);
             o->unk10[1] = ent->unk2CC;

@@ -115,5 +115,5 @@ void func_09CA7180_game_sub(Unk09D19760_19030_0 *o) {
             }
         }
     }
-    vec_copy(&out, (Vec *)(((char *)o->unk44) + 0x10));
+    vec_copy(&out, (Vec *)((o->unk44) + 0x10));
 }

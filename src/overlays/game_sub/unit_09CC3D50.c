@@ -146,11 +146,11 @@ void func_09CC3D50_game_sub(Obj *o) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
     fa = (f32)(u32)o->h38 / (f32)(u32)*(u16 *)(o->p34 + 2);
     *D_089CC000 = (*(u32 *)&fa >> 8) | 0x4A000000;
     D_089CC000 += 1;
-    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->p34);
+    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), *o->p34);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;
 }

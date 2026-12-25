@@ -28,7 +28,7 @@ void func_09B80FE8_game_task(Unk09C18FD0_502C *o, UnkObj_A *e, char *pos, s32 ki
     if (e->unk1E9 == 0) {
         if (kind != 2 && kind != 0x16 && kind != 0x23 && kind != 0x29 && kind != 0x38) {
             o->unk15 = e->unk1E6;
-            *(char **)&o->unk10 = (char *)e;
+            o->unk10 = (UnkObj_A *)e;
             o->unk66 = e->unk1F4;
             o->unk18 = e->unk29A;
         } else {
@@ -37,7 +37,7 @@ void func_09B80FE8_game_task(Unk09C18FD0_502C *o, UnkObj_A *e, char *pos, s32 ki
         }
     } else {
         o->unk15 = e->unk1E6;
-        *(char **)&o->unk10 = (char *)e;
+        o->unk10 = (UnkObj_A *)e;
         o->unk66 = e->unk1F4;
         o->unk18 = e->unk29A;
     }

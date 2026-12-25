@@ -104,14 +104,14 @@ void func_09D22960_em75(Obj *o) {
     char *pal;
 
     if (o->unk38 == 0) {
-        vec_set(&rot, 0.0f, ANG(((Owner *)o->unkC)->ang), 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, ((char *)o->unk2C), ((char *)o->unk30), 4, 0x10, (Vec *)o->unk10, &rot, &o->scale,
+        vec_set(&rot, 0.0f, ANG(o->unkC->unk1F4), 0.0f, 0.0f);
+        func_09CAD6A8(0x102C, (o->unk2C), (o->unk30), 4, 0x10, (Vec *)o->unk10, &rot, &o->scale,
                       D_09D539C0_em75, D_09D539E8_em75, D_09D53A30_em75);
         o->unk3A++;
     }
     if (o->unk38 == 0) {
         vec_set(&rot, 0.0f, 0.0f, (D2R(130.0f) + D2R(20.0f) * func_088526B4(D_089CC438)) / 18.0f, 0.0f);
-        func_09CAD6A8(0x102C, ((char *)o->unk2C), ((char *)o->unk30), 5, 0x12, (Vec *)o->unk10, &rot, &o->scale,
+        func_09CAD6A8(0x102C, (o->unk2C), (o->unk30), 5, 0x12, (Vec *)o->unk10, &rot, &o->scale,
                       D_09D53A58_em75, D_09D53AB0_em75, D_09D53AE8_em75);
         o->unk3A++;
     }

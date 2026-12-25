@@ -89,11 +89,11 @@ void func_09CBBA00_game_sub(Obj *o) {
     m.m[13] = y;
     m.m[14] = z;
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
     t = 1.0f - (f32)o->h38 / (f32)(u32)*(u16 *)(o->rec + 2);
     *D_089CC000 = ((u32)*(s32 *)&t >> 8) | 0x4B000000;
     D_089CC000 += 1;
-    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), o->rec[0]);
+    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), o->rec[0]);
     *D_089CC000 = 0x4B000000;
     D_089CC000 += 1;
 }

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09CB22F8_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 
 /* func_09CB22F8_game_sub: allocates an object (func_09C308E0_game_sub),
  * initialises it (func_09C56ED8_game_sub), copies a vector into it, stores
@@ -37,7 +38,7 @@ void func_09CB22F8_game_sub(Vec *pos, s32 a, s32 b, f32 f, char *ent) {
     if (o != 0) {
         func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
         vec_copy((Vec *)o->unk10, pos);
-        *(char **)&o->unkC = ent;
+        o->unkC = (UnkObj_A *)ent;
         o->unk24 = a;
         o->unk3C = f;
         o->unk2A = b;

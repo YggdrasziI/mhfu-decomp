@@ -83,7 +83,7 @@ void func_09AF6878_lobby_task(s32 kind, s32 time, s32 step, Vec *pos, char *keys
     o->unk24 = kind;
     *(u16 *)((char *)o + 0x62) = time;
     o->unk28 = step;
-    *(char **)&o->unkC = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    o->unkC = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     *(u16 *)((char *)o + 0x60) = 0x5E;
     vec_copy(pos, (Vec *)o->unk10);
     vec_copy(pos, (Vec *)((char *)o + 0x70));

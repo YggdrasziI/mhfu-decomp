@@ -129,7 +129,7 @@ void func_09D263D8_em58(Obj *o) {
 
     switch (o->state) {
     case 0: {
-        u16 id = *(u16 *)(((char *)o->unkC) + 0x324);
+        u16 id = o->unkC->unk324;
         if (o->anim != id) {
             o->state = 1;
             break;
@@ -138,13 +138,13 @@ void func_09D263D8_em58(Obj *o) {
         if (o->unk38 % 5 == 0) {
             vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&spin, 0.0f, 0.0f, 0.008726647f + 0.008726647f * func_088526B4(D_089CC438), 0.0f);
-            func_09CAE948(0x110D, ((char *)o->unkC), ((char *)o->unk2C), ((char *)o->unk30), 2, 0xF, 2, &rot, &scl,
+            func_09CAE948(0x110D, ((char *)o->unkC), o->unk2C, o->unk30, 2, 0xF, 2, &rot, &scl,
                           D_09D2A768_em58, &spin, D_09D2A7A0_em58, D_09D2A7D8_em58);
         }
         if ((o->unk38 - 3) % 5 == 0) {
             vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&spin, 0.0f, 0.0f, 0.008726647f + 0.008726647f * func_088526B4(D_089CC438), 0.0f);
-            func_09CAE948(0x110D, ((char *)o->unkC), ((char *)o->unk2C), ((char *)o->unk30), 2, 0xD, 2, &rot, &scl,
+            func_09CAE948(0x110D, ((char *)o->unkC), o->unk2C, o->unk30, 2, 0xD, 2, &rot, &scl,
                           D_09D2A800_em58, &spin, D_09D2A838_em58, D_09D2A870_em58);
         }
         if (o->timer >= 20) {
@@ -159,10 +159,10 @@ void func_09D263D8_em58(Obj *o) {
         }
         break;
     }
-    func_08865F24((UnkObj_A *)((char *)o->unkC), (Vec *)o->unk10, 2);
+    func_08865F24(o->unkC, (Vec *)o->unk10, 2);
     vec_copy(&D_09D2A8A0_em58, &off);
-    vec_rot_y(&off, ANG(*(s32 *)(((char *)o->unkC) + 0x1F4)));
-    vec_add3(&off, (Vec *)o->unk10, (Vec *)(((char *)o->unk44) + 0x10));
+    vec_rot_y(&off, ANG(o->unkC->unk1F4));
+    vec_add3(&off, (Vec *)o->unk10, (Vec *)(o->unk44 + 0x10));
     func_08852114(D_089CC438, D_09D2A8B0_em58, &o->scale, (f32)(u32)o->timer);
     func_088522CC(D_089CC438, D_09D2A8F8_em58, o->timer, &o->col);
     o->unk38++;

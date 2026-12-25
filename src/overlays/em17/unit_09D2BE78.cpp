@@ -85,9 +85,9 @@ void func_09D2BE78_em17(Obj *o) {
     o->unk38 = 0;
     o->unk3A = 0;
     s = 0.8f + 0.3f * func_088526B4(D_089CC438);
-    s = s * (((Owner *)o->unkC)->size / D_09BB89B0[((Owner *)o->unkC)->kind].unk40[0]);
+    s = s * (o->unkC->unk220 / D_09BB89B0[o->unkC->unk1E8].unk40[0]);
     vec_set(&o->scl, s, s, s, 0.0f);
-    vec_copy(&o->pos, &((Owner *)o->unkC)->pos);
+    vec_copy(&o->pos, (Vec *)&o->unkC->unk200);
     o->ang = ANG(func_088900C4(D_08A631A0, 1));
     set_pm(o);
     (o)->vfunc_20();

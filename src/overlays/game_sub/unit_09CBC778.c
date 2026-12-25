@@ -142,8 +142,8 @@ void func_09CBC778_game_sub(Obj *o) {
         break;
     }
     rot_y(&m, ANG(a));
-    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
-    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), o->info->b2);
+    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), o->info->b2);
     *D_089CC000 = 0x4B000000;
     D_089CC000 += 1;
 }

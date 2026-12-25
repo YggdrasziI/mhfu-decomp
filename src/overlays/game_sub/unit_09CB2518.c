@@ -457,7 +457,7 @@ void func_09CB2518_game_sub(Obj *arg0, Obj2 *arg1) {
     }
     *D_089CC000 = 0xE7000001;
     D_089CC000++;
-    func_08861D7C(((char *)((char *)arg0->base.unk2C)), ((char *)((char *)arg0->base.unk30)), &m, mode, k, e->col);
+    func_08861D7C(((char *)(arg0->base.unk2C)), ((char *)(arg0->base.unk30)), &m, mode, k, e->col);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

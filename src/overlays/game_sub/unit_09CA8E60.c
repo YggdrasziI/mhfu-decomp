@@ -47,11 +47,11 @@ void func_09CA8E60_game_sub(Unk09D19760_19030_0 *obj) {
         }
         break;
     case 2:
-        if (((char *)obj->unk44) != 0) {
+        if (obj->unk44 != 0) {
             p = ((char *)obj->unkC);
             if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
                 if ((u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)p) == 0) {
-                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)((char *)obj->unk44), ((char *)obj->unk44) + 0x10, 0);
+                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(obj->unk44), obj->unk44 + 0x10, 0);
                 }
             }
         }

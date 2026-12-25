@@ -28,7 +28,7 @@ void func_09C69870_game_sub(char *ent, s32 a, s32 b, f32 f) {
         o = func_09C2E208_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
-            *(char **)&o->unkC = ent;
+            o->unkC = (UnkObj_A *)ent;
             o->unk24 = a;
             o->unk2B = b;
             o->unk3C = f;

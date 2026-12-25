@@ -237,13 +237,13 @@ void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
         rot_z(&m, ANG(o->unk29 << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
-        func_08862354(&m, ((char *)o->unk2C) + 0x10);
+        func_08862354(&m, (o->unk2C) + 0x10);
         set_col(&col, k);
-        func_08862800(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
-        func_088629DC(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
-        func_08862BB8(((char *)o->unk2C), (u16)mode, col.a);
-        func_08862D34(((char *)o->unk2C), (u16)mode, 2);
-        func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
+        func_08862800((o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_088629DC((o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_08862BB8((o->unk2C), (u16)mode, col.a);
+        func_08862D34((o->unk2C), (u16)mode, 2);
+        func_0886171C((o->unk2C), 0, (o->unk30), (u8)mode);
     }
     if ((s16)n >= 2 && (s16)n < 6) {
         mode = 0;
@@ -254,13 +254,13 @@ void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
         rot_z(&m, ANG(o->unk2A << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
-        func_08862354(&m, ((char *)o->unk2C) + 0x10);
+        func_08862354(&m, (o->unk2C) + 0x10);
         set_col(&col, 0);
-        func_08862800(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
-        func_088629DC(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
-        func_08862BB8(((char *)o->unk2C), (u16)mode, col.a);
-        func_08862D34(((char *)o->unk2C), (u16)mode, 2);
-        func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
+        func_08862800((o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_088629DC((o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_08862BB8((o->unk2C), (u16)mode, col.a);
+        func_08862D34((o->unk2C), (u16)mode, 2);
+        func_0886171C((o->unk2C), 0, (o->unk30), (u8)mode);
     }
     if ((s16)n >= 3 && (s16)n < 7) {
         mode = 0;
@@ -271,17 +271,17 @@ void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
         rot_z(&m, ANG(o->unk2B << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
-        func_08862354(&m, ((char *)o->unk2C) + 0x10);
+        func_08862354(&m, (o->unk2C) + 0x10);
         set_col(&col, 0);
-        func_08862800(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
-        func_088629DC(((char *)o->unk2C), (u16)mode, col.r, col.g, col.b);
-        func_08862BB8(((char *)o->unk2C), (u16)mode, col.a);
-        func_08862D34(((char *)o->unk2C), (u16)mode, 2);
-        func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
+        func_08862800((o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_088629DC((o->unk2C), (u16)mode, col.r, col.g, col.b);
+        func_08862BB8((o->unk2C), (u16)mode, col.a);
+        func_08862D34((o->unk2C), (u16)mode, 2);
+        func_0886171C((o->unk2C), 0, (o->unk30), (u8)mode);
     }
     k = (s16)n;
     if (k >= 4 && k < 11) {
-        r = (s8)func_088DE060(D_09A4F0D0, *(u8 *)(((char *)o->unkC) + 0x1E8));
+        r = (s8)func_088DE060(D_09A4F0D0, o->unkC->unk1E8);
         w = D_09D19760_game_sub;
         idx = r;
         k = (s16)(k - 4);
@@ -302,7 +302,7 @@ void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
             rot_xyz(&m, ANG(o->unk2A << 8), ANG(o->unk2B << 8), (u16)(c + (u16)(o->unk2A << 8)));
         }
         v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
-        func_08862354(&m, ((char *)o->unk2C) + 0x10);
+        func_08862354(&m, (o->unk2C) + 0x10);
         draw2(mdl, tex, mode2, k);
     }
     *D_089CC000 = 0xE7000001;

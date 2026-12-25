@@ -120,5 +120,5 @@ void func_09C94D10_game_sub(Obj *obj) {
             obj->base.unk10[2] = an->pos.z + d.z * an->radius;
         }
     }
-    vec_copy((Vec *)(f32 *)obj->base.unk10, &((Link *)((char *)obj->base.unk44))->pos);
+    vec_copy((Vec *)(f32 *)obj->base.unk10, &((Link *)(obj->base.unk44))->pos);
 }

@@ -55,7 +55,7 @@ static inline void init(char *p, Unk09C18FD0_502C *o, s32 kind) {
     *(u8 *)(p + 0xD) = kind;
     *(u8 *)(p + 0x15) = o->unk15;
     *(u8 *)(p + 0xF) = o->unkF;
-    *(s32 *)(p + 0x10) = (s32)o->unk10;
+    *(s32 *)(p + 0x10) = (s32)(char *)o->unk10;
     *(u16 *)(p + 0x66) = o->unk66;
     *(u16 *)(p + 0x18) = o->unk18;
     *(u8 *)(p + 0x8A) = 0;

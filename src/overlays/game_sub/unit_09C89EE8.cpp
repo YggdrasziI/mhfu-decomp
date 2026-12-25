@@ -188,7 +188,7 @@ void func_09C89EE8_game_sub(Unk09D19760_19030_0 *o) {
         finish1(o);
         return;
     }
-    if (((Owner *)o->unkC)->b1D4 == 2) {
+    if (o->unkC->unk1D4 == 2) {
         finish2(o);
         return;
     }

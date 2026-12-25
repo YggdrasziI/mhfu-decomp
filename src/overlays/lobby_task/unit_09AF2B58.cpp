@@ -31,7 +31,7 @@ void func_09AF2B58_lobby_task(Unk09D19760_19030_0 *o) {
         return;
     }
     o->unk41 = 1;
-    func_09C56DF8(((char *)o->unk44), o);
+    func_09C56DF8((o->unk44), o);
     o->unk48 |= 0x10;
     o->vfunc_20();
     PMF pm2 = &Unk09D19760_19030_0::vfunc_20;

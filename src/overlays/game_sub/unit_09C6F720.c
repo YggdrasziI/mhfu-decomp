@@ -400,13 +400,13 @@ void func_09C6F720_game_sub(Obj *o, Obj2 *a1) {
         apply_rot_z(&m, rot.z);
         break;
     }
-    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
     GE_PUT(0xDBFF0006);
     if ((u32)(o->base.unk24 - 1) < 2) {
-        func_08861C7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, (u32)(255.0f * p->a));
+        func_08861C7C(((char *)(o->base.unk2C)), ((char *)(o->base.unk30)), &m, mode, k, (u32)(255.0f * p->a));
     } else {
         col.c.b3 = (u32)(255.0f * p->a);
-        func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, col);
+        func_08861D7C(((char *)(o->base.unk2C)), ((char *)(o->base.unk30)), &m, mode, k, col);
     }
     GE_PUT(0xE7000000);
 }

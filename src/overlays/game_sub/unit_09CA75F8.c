@@ -255,15 +255,15 @@ void func_09CA75F8_game_sub(Obj *obj) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, ((char *)((char *)obj->base.unk2C)) + 0x10);
+    func_08862354(&m, ((char *)(obj->base.unk2C)) + 0x10);
     switch (obj->kind) {
     case 0xD:
-        func_088629DC(((char *)((char *)obj->base.unk2C)), obj->mode, 0xFF, 0xFF, 0xFF);
+        func_088629DC(((char *)(obj->base.unk2C)), obj->mode, 0xFF, 0xFF, 0xFF);
         break;
     case 0x2E:
-        func_088629DC(((char *)((char *)obj->base.unk2C)), obj->mode, 0x40, 0x40, 0x40);
-        func_08862BB8(((char *)((char *)obj->base.unk2C)), obj->mode, 0xFF);
+        func_088629DC(((char *)(obj->base.unk2C)), obj->mode, 0x40, 0x40, 0x40);
+        func_08862BB8(((char *)(obj->base.unk2C)), obj->mode, 0xFF);
         break;
     }
-    func_0886171C(((char *)((char *)obj->base.unk2C)), 0, ((char *)((char *)obj->base.unk30)), (u8)obj->mode);
+    func_0886171C(((char *)(obj->base.unk2C)), 0, ((char *)(obj->base.unk30)), (u8)obj->mode);
 }

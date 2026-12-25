@@ -91,18 +91,18 @@ void func_09CB0A00_game_sub(Obj *o) {
     o->unk38 = 0;
     o->unk29 = 0;
     *(s32 *)&o->unk44 = 0;
-    o->unk3A = *(s32 *)(((char *)o->unkC) + 0x1F4);
+    o->unk3A = o->unkC->unk1F4;
     o->b60 = 0;
     e = o->ent;
-    func_08865F24((UnkObj_A *)((char *)o->unkC), &v, 1);
-    o->w134 = func_08865F68((UnkObj_A *)((char *)o->unkC), 1);
+    func_08865F24(o->unkC, &v, 1);
+    o->w134 = func_08865F68(o->unkC, 1);
     switch (o->unk24) {
     case 0:
         o->f64 = 1.0f;
         o->unk41 = 10;
         break;
     case 1:
-        if (((u8 *)((char *)o->unkC))[0x1E9] == 0) {
+        if (((u8 *)(o->unkC))[0x1E9] == 0) {
             o->f64 = 0.25f;
         } else {
             o->f64 = 1.0f;

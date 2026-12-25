@@ -87,10 +87,10 @@ void func_09CB6798_game_sub(Obj *o) {
     s32 i;
     f32 s;
 
-    n = (u8)func_08862748(((Mdl *)((char *)o->base.unk2C))->data, o->h62);
-    p = func_08862768(((Mdl *)((char *)o->base.unk2C))->data, o->h62, 0);
+    n = (u8)func_08862748(((Mdl *)(o->base.unk2C))->data, o->h62);
+    p = func_08862768(((Mdl *)(o->base.unk2C))->data, o->h62, 0);
     for (i = 0; i < n; i++, p++) {
-        u8 *e = ((Mdl *)((char *)o->base.unk2C))->cols + *p * 16;
+        u8 *e = ((Mdl *)(o->base.unk2C))->cols + *p * 16;
         if (i == 0 || i == o->b64) {
             e[3] = 0xFF;
         } else {
@@ -101,8 +101,8 @@ void func_09CB6798_game_sub(Obj *o) {
     vec_set(&scale, s, s, s, 0.0f);
     vec_set(&rot, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h6E / 65536.0f / 360.0f), 0.0f, 0.0f);
     func_08861E9C(&scale, &rot, (V3 *)(f32 *)o->base.unk10, 2, &m);
-    func_08862354(&m, (char *)((Mdl *)((char *)o->base.unk2C)) + 0x10);
-    func_08862800((char *)((Mdl *)((char *)o->base.unk2C)), o->h62, o->b88, o->b89, o->b8A);
-    func_088629DC((char *)((Mdl *)((char *)o->base.unk2C)), o->h62, o->b88, o->b89, o->b8A);
-    func_0886171C((char *)((Mdl *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)o->h62);
+    func_08862354(&m, (char *)((Mdl *)(o->base.unk2C)) + 0x10);
+    func_08862800((char *)((Mdl *)(o->base.unk2C)), o->h62, o->b88, o->b89, o->b8A);
+    func_088629DC((char *)((Mdl *)(o->base.unk2C)), o->h62, o->b88, o->b89, o->b8A);
+    func_0886171C((char *)((Mdl *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)o->h62);
 }

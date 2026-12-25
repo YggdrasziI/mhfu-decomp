@@ -51,8 +51,8 @@ void func_09C6B268_game_sub(Unk09D19760_19030_0 *o) {
         }
     } else {
         o->unk48 |= 0x10;
-        func_08865F24((UnkObj_A *)((char *)o->unkC), (Vec *)o->unk10, 10);
-        vec_copy((Vec *)o->unk10, (Vec *)(((char *)o->unk44) + 0x10));
+        func_08865F24(o->unkC, (Vec *)o->unk10, 10);
+        vec_copy((Vec *)o->unk10, (Vec *)((o->unk44) + 0x10));
     }
 }
 

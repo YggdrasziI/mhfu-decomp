@@ -81,13 +81,13 @@ void func_09D26AF0_em58(Unk09D19760_19030_0 *o) {
             vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
             vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
-            func_09CAE948(0x114D, (s32)o->unkC, (s32)o->unk2C, (s32)o->unk30, 0x4D, 0x1E, 2, &ang, &scl,
+            func_09CAE948(0x114D, (s32)(char *)o->unkC, (s32)o->unk2C, (s32)o->unk30, 0x4D, 0x1E, 2, &ang, &scl,
                           D_09D2A968_em58, &rot, D_09D2A9A0_em58, D_09D2A9D8_em58);
             (o->unk3A)++;
         }
     }
     if (o->unk38 == 3) {
-        func_08865F24((UnkObj_A *)((char *)o->unkC), &pos, 2);
+        func_08865F24(o->unkC, &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
@@ -96,7 +96,7 @@ void func_09D26AF0_em58(Unk09D19760_19030_0 *o) {
         (o->unk3A)++;
     }
     if (o->unk38 == 3) {
-        func_08865F24((UnkObj_A *)((char *)o->unkC), &pos, 2);
+        func_08865F24(o->unkC, &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
@@ -105,7 +105,7 @@ void func_09D26AF0_em58(Unk09D19760_19030_0 *o) {
         (o->unk3A)++;
     }
     if (o->unk38 == 3) {
-        func_08865F24((UnkObj_A *)((char *)o->unkC), &pos, 2);
+        func_08865F24(o->unkC, &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
@@ -114,7 +114,7 @@ void func_09D26AF0_em58(Unk09D19760_19030_0 *o) {
         (o->unk3A)++;
     }
     if (o->unk38 == 3) {
-        func_08865F24((UnkObj_A *)((char *)o->unkC), &pos, 2);
+        func_08865F24(o->unkC, &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);

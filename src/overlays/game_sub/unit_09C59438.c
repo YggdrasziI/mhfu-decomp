@@ -471,16 +471,16 @@ void func_09C59438_game_sub(Unk09D19760_19030_0 *o, Obj2 *arg1) {
         }
         a = 0xFF;
     }
-    func_08862354(&m, ((char *)o->unk2C) + 0x10);
-    func_08862D34(((char *)o->unk2C), (u16)mode, (u8)k);
-    func_088629DC(((char *)o->unk2C), (u16)mode, r, g, b);
-    func_08862BB8(((char *)o->unk2C), (u16)mode, a);
-    func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
+    func_08862354(&m, (o->unk2C) + 0x10);
+    func_08862D34((o->unk2C), (u16)mode, (u8)k);
+    func_088629DC((o->unk2C), (u16)mode, r, g, b);
+    func_08862BB8((o->unk2C), (u16)mode, a);
+    func_0886171C((o->unk2C), 0, (o->unk30), (u8)mode);
     if (o->unk24 == 0) {
         mtx_rot_z(&m2, 3.1415927f);
         mul33(&m, &m2, (char *)&m);
-        func_08862354(&m, ((char *)o->unk2C) + 0x10);
-        func_0886171C(((char *)o->unk2C), 0, ((char *)o->unk30), (u8)mode);
+        func_08862354(&m, (o->unk2C) + 0x10);
+        func_0886171C((o->unk2C), 0, (o->unk30), (u8)mode);
     }
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;

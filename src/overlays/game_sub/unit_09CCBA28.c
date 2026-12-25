@@ -105,12 +105,12 @@ void func_09CCBA28_game_sub(Obj *o) {
     m.m[13] = ay;
     m.m[14] = az;
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
     alpha = (u32)(255.0f * o->scale);
-    func_08862800(((char *)((char *)o->base.unk2C)), o->frame, 0xFF, 0xFF, 0xFF);
-    func_088629DC(((char *)((char *)o->base.unk2C)), o->frame, 0xFF, 0xFF, 0xFF);
-    func_08862BB8(((char *)((char *)o->base.unk2C)), o->frame, alpha);
-    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)o->frame);
+    func_08862800(((char *)(o->base.unk2C)), o->frame, 0xFF, 0xFF, 0xFF);
+    func_088629DC(((char *)(o->base.unk2C)), o->frame, 0xFF, 0xFF, 0xFF);
+    func_08862BB8(((char *)(o->base.unk2C)), o->frame, alpha);
+    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)o->frame);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;
     *D_089CC000 = 0xE7000000;

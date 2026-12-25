@@ -21,10 +21,10 @@ extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09C68F60_game_sub(Unk09D19760_19030_0 *arg0) {
     if (*(u16 *)((char *)arg0 + 0x64) == D_089CC438->unk6AF0E) {
-        if (*(u8 *)(((char *)arg0->unkC) + 0x230) == 0xFF) {
-            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)((char *)arg0->unk44), ((char *)arg0->unk44) + 0x10, 0);
+        if (arg0->unkC->unk230 == 0xFF) {
+            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(arg0->unk44), (arg0->unk44) + 0x10, 0);
         } else {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)((char *)arg0->unk44), ((char *)arg0->unk44) + 0x10, 0);
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(arg0->unk44), (arg0->unk44) + 0x10, 0);
         }
     }
 }

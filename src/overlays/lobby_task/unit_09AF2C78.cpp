@@ -154,7 +154,7 @@ void func_09AF2C78_lobby_task(Obj *o) {
         }
         return;
     }
-    o->alpha = ((Owner *)o->unkC)->alpha;
+    o->alpha = o->unkC->unk230;
     vec_set(&v, 20.0f, D_09B0D6C8_lobby_task[p->kind], 80.0f, 0.0f);
     if (p->kind == 1 && (p->b480 == 4 || p->b480 == 5)) {
         v.y += 70.0f;

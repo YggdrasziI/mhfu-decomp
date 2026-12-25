@@ -46,7 +46,7 @@ void func_09D1C910_em75(Unk09AC46B0 *owner, f32 scale, Vec *a, Vec *b) {
         o = func_09C30090(D_09D19760, owner->unk1E8);
         if (o != 0) {
             func_09C56ED8((Unk09D19760_19030_0 *)o);
-            *(char **)&o->unkC = (char *)owner;
+            o->unkC = (UnkObj_A *)owner;
             *(f32 *)((char *)o + 0x64) = scale;
             switch (owner->unk1E8) {
             case 0x4B:

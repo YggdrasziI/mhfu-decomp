@@ -58,7 +58,7 @@ void func_09C8ABE8_game_sub(char *ent, s32 a, s32 kind, s32 b, f32 scale, Vec *p
         func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
         *(s32 *)((char *)o + 0x2E0) = a;
         o->unk24 = kind;
-        *(char **)&o->unkC = ent;
+        o->unkC = (UnkObj_A *)ent;
         o->unk3C = scale;
         if (ent != 0) {
             o->unk3C = o->unk3C * *(f32 *)(ent + 0x220);

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF2600_lobby_task.
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -19,7 +20,7 @@ void func_09AF2600_lobby_task(char *arg0) {
         return;
     }
     func_09C56ED8((Unk09D19760_19030_0 *)o);
-    *(char **)&o->unkC = arg0;
+    o->unkC = (UnkObj_A *)arg0;
     p = D_09D19760;
     o->unk8 = 0;
     o->unk4 = 0;

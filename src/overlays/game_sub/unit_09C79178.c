@@ -45,7 +45,7 @@ void func_09C79178_game_sub(Vec *pos, s32 a, s32 h, char *ent, f32 f) {
             vec_copy((Vec *)o->unk10, pos);
             o->unk3A = h;
             o->unk2B = 0;
-            *(char **)&o->unkC = ent;
+            o->unkC = (UnkObj_A *)ent;
             o->unk3C = f;
             g = D_09D19760_game_sub;
             o->unk8 = 0;

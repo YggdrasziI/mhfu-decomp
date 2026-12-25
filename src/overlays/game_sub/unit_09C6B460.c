@@ -204,7 +204,7 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
     }
     func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
     o->unk24 = kind;
-    *(char **)&o->unkC = (char *)owner;
+    o->unkC = (UnkObj_A *)owner;
     *(u16 *)((char *)o + 0x200) = owner->unk29A;
     o->unk3A = owner->unk1F4;
     w = D_09D19760_game_sub;
@@ -228,7 +228,7 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
         o->unk10[1] += off.y;
         o->unk10[2] += off.z;
         o->unk48 |= 4;
-        o->unk40 = *(u16 *)(((char *)o->unkC) + 0x1E6);
+        o->unk40 = o->unkC->unk1E6;
         g = D_089CC438;
         if ((s32)(owner->unk1E6 == g->unk28) == 1) {
             g->unk38D++;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C899B8_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 
 /* func_09C899B8_game_sub: when the object is set, takes a node from the pool
  * at D_09D19760_game_sub (func_09C2ED18_game_sub), initialises it, stores the
@@ -33,7 +34,7 @@ void func_09C899B8_game_sub(void *obj, s16 h, u8 b) {
     n->unk24 = b;
     n->unk2B = 0;
     n->unk3A = h;
-    *(char **)&n->unkC = obj;
+    n->unkC = (UnkObj_A *)obj;
     g = D_09D19760_game_sub;
     n->unk8 = 0;
     n->unk4 = 0;

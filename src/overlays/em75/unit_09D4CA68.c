@@ -131,7 +131,7 @@ void func_09D4CA68_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 key, s32 kind, u16
     p->unkD = kind;
     p->unk15 = o->unk1E6;
     p->unkF = o->unk1E9;
-    *(char **)&p->unk10 = (char *)o;
+    p->unk10 = (UnkObj_A *)o;
     p->unk66 = o->unk1F4;
     p->unk90[0] = ax;
     p->unk90[1] = o->unk1F4 + ay;

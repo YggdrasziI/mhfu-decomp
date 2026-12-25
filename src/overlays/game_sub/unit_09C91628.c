@@ -135,22 +135,22 @@ void func_09C91628_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
     switch (arg0->unk24) {
     case 0:
         k = 0x2B;
-        func_088629DC(((char *)arg0->unk2C), k, 0xFF, 0xFF, 0xFF);
+        func_088629DC((arg0->unk2C), k, 0xFF, 0xFF, 0xFF);
         break;
     case 1:
     default:
         k = 0x29;
-        func_088629DC(((char *)arg0->unk2C), k, 0xFF, 0xFF, 0xFF);
+        func_088629DC((arg0->unk2C), k, 0xFF, 0xFF, 0xFF);
         break;
     case 2:
         k = 0x29;
-        func_088629DC(((char *)arg0->unk2C), k, 0xD0, 0x8E, 0x65);
+        func_088629DC((arg0->unk2C), k, 0xD0, 0x8E, 0x65);
         break;
     }
     mtx_scale(&scl, e->scale, e->scale, e->scale);
     mtx_trans(&m, e->x, e->y, e->z);
     mtx_euler(&m, ANG(e->ax), ANG(e->ay), ANG(e->az));
     mtx_mul3(&m, &m, &scl);
-    func_08862354(&m, ((char *)arg0->unk2C) + 0x10);
-    func_0886171C(((char *)arg0->unk2C), 0, ((char *)arg0->unk30), (u8)k);
+    func_08862354(&m, (arg0->unk2C) + 0x10);
+    func_0886171C((arg0->unk2C), 0, (arg0->unk30), (u8)k);
 }

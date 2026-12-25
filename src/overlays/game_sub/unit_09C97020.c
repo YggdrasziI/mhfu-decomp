@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C97020_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 
 /* func_09C97020_game_sub: when owner is set, calls func_09C97CE8_game_sub(owner),
  * allocates an object with func_09C2F330_game_sub, initialises it
@@ -30,7 +31,7 @@ void func_09C97020_game_sub(char *owner, u8 kind) {
         o = func_09C2F330_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
-            *(char **)&o->unkC = owner;
+            o->unkC = (UnkObj_A *)owner;
             o->unk40 = *(u16 *)(owner + 0x1E6);
             o->unk24 = kind;
             o->unk10[0] = 0.0f;

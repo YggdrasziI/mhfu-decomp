@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C6BCC8_game_sub.
  */
 #include "unk_monsters.h"
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -107,7 +108,7 @@ void func_09C6BCC8_game_sub(Ent *ent, u8 a, s32 b) {
         if (o != 0) {
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
             o->unk24 = a;
-            *(Ent **)&o->unkC = ent;
+            o->unkC = (UnkObj_A *)ent;
             o->unk2A = b;
             *(u16 *)((char *)o + 0x200) = ent->h29A;
             o->unk3A = ent->w1F4;
@@ -121,19 +122,19 @@ void func_09C6BCC8_game_sub(Ent *ent, u8 a, s32 b) {
             o->unk10[2] += v.z;
             o->unk48 |= 4;
             if (a == 3) {
-                o->unk40 = ((Ent *)o->unkC)->h1E6;
+                o->unk40 = o->unkC->unk1E6;
                 h = D_089CC438;
                 if ((s32)(ent->h1E6 == ((u8 *)h)[0x28]) == 1) {
                     ((u8 *)h)[0x38D]++;
                 }
                 *(s32 *)((char *)o + 0x1F0) = 0x459C4000;
                 vec_set((Vec *)((char *)o + 0x1E0), o->unk10[0], o->unk10[1], o->unk10[2], 0.0f);
-                *(u8 *)((char *)o + 0x1F4) = ((Ent *)o->unkC)->h1E6;
-                *(u8 *)((char *)o + 0x1F5) = D_089CC438->unk30[((Ent *)o->unkC)->h1E6].unkB++;
+                *(u8 *)((char *)o + 0x1F4) = o->unkC->unk1E6;
+                *(u8 *)((char *)o + 0x1F5) = D_089CC438->unk30[o->unkC->unk1E6].unkB++;
                 *(u8 *)((char *)o + 0x1F7) = 0;
                 *(u8 *)((char *)o + 0x1F6) = o->unk2A;
                 *(s16 *)((char *)o + 0x1FC) = D_09CE9D30_game_sub[o->unk2A];
-                *(u16 *)((char *)o + 0x1F8) = ((Ent *)o->unkC)->h29A;
+                *(u16 *)((char *)o + 0x1F8) = o->unkC->unk29A;
                 func_09AB36E8(D_09C121B0, (Rec *)((char *)o + 0x1E0));
             }
             g = D_09D19760_game_sub;

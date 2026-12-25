@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C5ADD0_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 
 /* func_09C5ADD0_game_sub: for a non-null entity, allocates an object
  * (func_09C2D8E8_game_sub), initialises it (func_09C56ED8_game_sub), stores
@@ -28,7 +29,7 @@ void func_09C5ADD0_game_sub(char *ent, s32 a) {
         if (o != 0) {
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
             o->unk24 = a;
-            *(char **)&o->unkC = ent;
+            o->unkC = (UnkObj_A *)ent;
             o->unk40 = *(u16 *)(ent + 0x1E6);
             o->unk48 |= 4;
             g = D_09D19760_game_sub;

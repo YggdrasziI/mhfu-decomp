@@ -118,7 +118,7 @@ void func_09C7B588_game_sub(UnkObj_A *ent, u8 node, u8 kind, u8 mode, Vec *pos, 
             g->unk19030.unk4 += 1;
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
             o->unk24 = kind;
-            *(char **)&o->unkC = (char *)ent;
+            o->unkC = (UnkObj_A *)ent;
             o->unk3C = f;
             o->unk40 = 0;
             *(u8 *)((char *)o + 0x330) = b330;

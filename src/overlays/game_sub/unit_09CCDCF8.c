@@ -127,8 +127,8 @@ void func_09CCDCF8_game_sub(Obj *o) {
     mtx_euler(&m, ANG(o->az), ANG(o->ay), ANG(o->ax));
     mtx_mul(&m, &scl, &m);
     mtx_set_trans(&m, o->x, o->y, o->z);
-    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
-    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->hdr);
+    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), *o->hdr);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;
 }

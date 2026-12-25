@@ -42,7 +42,7 @@ void func_09C97368_game_sub(Obj *o) {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
 
     if ((u8)(o->unk4C == pm) == 1) {
-        if ((u8)func_08865BAC((UnkObj_A *)((char *)o->unkC)) == 1) {
+        if ((u8)func_08865BAC(o->unkC) == 1) {
             for (i = 0; i < 5; i++) {
                 e = o->ent[i];
                 if (e != 0 && (s32)((e->flags & 4) != 0) == 0) {

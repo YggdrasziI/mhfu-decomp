@@ -125,7 +125,7 @@ void func_09C9B4C0_game_sub(Obj *o) {
 
     e = o->ent;
     done = 0;
-    if (((char *)o->unkC) == 0) {
+    if ((o->unkC) == 0) {
         finish1(o);
         return;
     }
@@ -173,7 +173,7 @@ void func_09C9B4C0_game_sub(Obj *o) {
         case 1:
             if (e->h6 > 0) {
                 if (e->h6 == 1) {
-                    func_08865F24((UnkObj_A *)((char *)o->unkC), &v, 2);
+                    func_08865F24(o->unkC, &v, 2);
                     e->pos.x += v.x;
                     e->pos.y += v.y - 50.0f;
                     e->pos.z += v.z;

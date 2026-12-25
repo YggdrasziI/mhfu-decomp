@@ -176,7 +176,7 @@ void func_09B6EF50_game_task(Unk09C18FD0_502C *arg0) {
         old = ((char *)o->unk10);
         o->unk15 = *(u16 *)(*(char **)&o->unk68 + 0x1E6);
         o->unkF = *(u8 *)(*(char **)&o->unk68 + 0x1E9);
-        *(char **)&o->unk10 = *(char **)&o->unk68;
+        o->unk10 = (UnkObj_A *)*(char **)&o->unk68;
         func_09B67638_game_task(arg0, 0x1200);
         func_09B674C0_game_task(arg0, (UnkObj_A *)*(char **)&o->unk68, 0x22, D_09BFE6D8_game_task);
         o->unk34 = D_09BFE370_game_task[o->unk26];

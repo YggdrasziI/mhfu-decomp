@@ -367,7 +367,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         func_08861D7C(mdl, tex, &m, 0x4A, k, col);
         break;
     case 25:
-        r = func_088DE060(D_09A4F0D0, ((Sub *)((char *)o->base.unkC))->id);
+        r = func_088DE060(D_09A4F0D0, ((Sub *)(o->base.unkC))->id);
         if (r < 0) {
             return;
         }
@@ -468,7 +468,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         break;
     case 26:
     case 31:
-        r = func_088DE060(D_09A4F0D0, ((Sub *)((char *)o->base.unkC))->id);
+        r = func_088DE060(D_09A4F0D0, ((Sub *)(o->base.unkC))->id);
         if (r < 0) {
             return;
         }

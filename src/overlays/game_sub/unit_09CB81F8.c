@@ -172,9 +172,9 @@ void func_09CB81F8_game_sub(Obj *o) {
     Vec pos;
     Vec vel;
     Mtx m;
-    char *owner = ((char *)((char *)o->base.unkC));
+    char *owner = ((char *)(o->base.unkC));
     s32 mode = 0;
-    Bone *bones = *(Bone **)(((char *)((char *)o->base.unk34)) + 0x110);
+    Bone *bones = *(Bone **)(((char *)(o->base.unk34)) + 0x110);
     s32 j;
     s32 i;
 
@@ -228,10 +228,10 @@ void func_09CB81F8_game_sub(Obj *o) {
         col.r = (u8)(u32)(63.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(s32)((D_089CC438->unk1C & 0xF) << 12) / 65536.0f / 360.0f))) + 0xB0;
         break;
     }
-    func_088629DC(((char *)((char *)o->base.unk2C)), mode & 0xFFFF, col.r, col.g, col.b);
-    func_08862800(((char *)((char *)o->base.unk2C)), mode & 0xFFFF, col.r, col.g, col.b);
-    func_08862BB8(((char *)((char *)o->base.unk2C)), mode & 0xFFFF, col.a);
-    func_0886477C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk34)), ((char *)((char *)o->base.unk30)), mode);
+    func_088629DC(((char *)(o->base.unk2C)), mode & 0xFFFF, col.r, col.g, col.b);
+    func_08862800(((char *)(o->base.unk2C)), mode & 0xFFFF, col.r, col.g, col.b);
+    func_08862BB8(((char *)(o->base.unk2C)), mode & 0xFFFF, col.a);
+    func_0886477C(((char *)(o->base.unk2C)), ((char *)(o->base.unk34)), ((char *)(o->base.unk30)), mode);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;
 }

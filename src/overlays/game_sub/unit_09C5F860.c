@@ -206,8 +206,8 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
     s32 j;
 
     k = 1;
-    base = *(char **)(((char *)((char *)o->base.unk34)) + 0x110);
-    n = *(s32 *)(((char *)((char *)o->base.unk34)) + 0x124);
+    base = *(char **)(((char *)(o->base.unk34)) + 0x110);
+    n = *(s32 *)(((char *)(o->base.unk34)) + 0x124);
     func_09C60B50_game_sub(o, &v, arg->sel);
     func_09C60728_game_sub(o, &m, arg->sel);
     vec_xform(&m, &v, &v);
@@ -252,7 +252,7 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
         }
     }
 end:
-    func_088641C0(((char *)((char *)o->base.unk34)));
+    func_088641C0(((char *)(o->base.unk34)));
     mode = D_09CE7088_game_sub[o->base.unk24];
     switch (o->base.unk24) {
     case 0:
@@ -279,7 +279,7 @@ end:
         a = r;
         break;
     case 5:
-        q = ((char *)((char *)o->base.unkC));
+        q = ((char *)(o->base.unkC));
         k = 2;
         if (*(s16 *)(q + 0x1140) < 60) {
             o->base.unk3C = 0.0f;
@@ -316,12 +316,12 @@ end:
     D_089CC000 = dl + 1;
     dl[1] = 0xDBFF0006;
     D_089CC000++;
-    func_08862D34(((char *)((char *)o->base.unk2C)), mode & 0xFFFF, (u8)k);
-    func_088629DC(((char *)((char *)o->base.unk2C)), (u16)(s32)mode, r, g, b);
-    func_08862BB8(((char *)((char *)o->base.unk2C)), (u16)mode, a);
+    func_08862D34(((char *)(o->base.unk2C)), mode & 0xFFFF, (u8)k);
+    func_088629DC(((char *)(o->base.unk2C)), (u16)(s32)mode, r, g, b);
+    func_08862BB8(((char *)(o->base.unk2C)), (u16)mode, a);
     mtx_identity(&m);
     func_0884CDE4(D_089CBFFC, &m);
-    func_0886477C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk34)), ((char *)((char *)o->base.unk30)), mode);
+    func_0886477C(((char *)(o->base.unk2C)), ((char *)(o->base.unk34)), ((char *)(o->base.unk30)), mode);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

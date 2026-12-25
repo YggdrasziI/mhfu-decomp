@@ -65,7 +65,7 @@ typedef struct Unk09C18FD0_502C {
     /* 0xD */ unsigned char unkD;
     /* 0xE */ unsigned char unkE;
     /* 0xF */ unsigned char unkF;
-    /* 0x10 */ char *unk10; /* what made it */
+    /* 0x10 */ struct UnkObj_A *unk10; /* what made it */
     /* 0x14 */ unsigned char unk14;
     /* 0x15 */ unsigned char unk15;
     /* 0x16 */ unsigned char unk16;
@@ -174,6 +174,8 @@ typedef struct Unk09D19760_19BC0 {
 
 /* The base of the elements of the list (constructor func_09C56E00, table D_089BDB38). The classes made from it add fields
  * after it (sizes 0x60 to 0x470). */
+struct UnkObj_A;
+
 typedef struct Unk09D19760_19030_0 {
 #ifdef __cplusplus
     virtual void vfunc_08(int);
@@ -189,7 +191,7 @@ typedef struct Unk09D19760_19030_0 {
 #endif
     /* 0x4 */ struct Unk09D19760_19030_0 *unk4; /* next */
     /* 0x8 */ struct Unk09D19760_19030_0 *unk8; /* previous */
-    /* 0xC */ char *unkC;
+    /* 0xC */ struct UnkObj_A *unkC;
     /* 0x10 */ float unk10[4];
     /* 0x20 */ int unk20; /* a number from unk1902C, and the kind in the high byte */
     /* 0x24 */ unsigned char unk24;

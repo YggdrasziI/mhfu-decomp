@@ -23,7 +23,7 @@ void func_09D210A8_em75(char *ent, f32 scale) {
         o = func_09C304F8(D_09D19760);
         if (o != 0) {
             func_09C56ED8((Unk09D19760_19030_0 *)o);
-            *(char **)&o->unkC = ent;
+            o->unkC = (UnkObj_A *)ent;
             *(f32 *)((char *)o + 0x60) = scale;
             g = D_09D19760;
             o->unk8 = 0;

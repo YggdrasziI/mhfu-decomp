@@ -118,7 +118,7 @@ void func_09D2B7E0_em83(Obj *o) {
     }
     for (i = 0; i < 2; i++) {
         if (o->unk38 == i * 8 + 4) {
-            vec_set(&ang, 0.0f, ANG(*(s32 *)(((char *)o->unkC) + 0x1F4)), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+            vec_set(&ang, 0.0f, ANG(o->unkC->unk1F4), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 0.008726647f + 0.008726647f * func_088526B4(D_089CC438), 0.0f);
             func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x14, (Vec *)o->unk10, &ang, &scl,
                           D_09D302E8_em83, &rot, D_09D30320_em83, D_09D30358_em83);
@@ -127,7 +127,7 @@ void func_09D2B7E0_em83(Obj *o) {
     }
     for (i = 0; i < 2; i++) {
         if (o->unk38 == i * 8 + 8) {
-            vec_set(&ang, 0.0f, ANG(*(s32 *)(((char *)o->unkC) + 0x1F4)), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+            vec_set(&ang, 0.0f, ANG(o->unkC->unk1F4), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 0.008726647f + 0.008726647f * func_088526B4(D_089CC438), 0.0f);
             func_09CADE18(0x110D, o->h64, o->h6C, 0x4A, 0x14, (Vec *)o->unk10, &ang, &scl,
                           D_09D30380_em83, &rot, D_09D303B8_em83, D_09D303F0_em83);

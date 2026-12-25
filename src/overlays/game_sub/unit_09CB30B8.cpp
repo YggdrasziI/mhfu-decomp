@@ -230,7 +230,7 @@ void func_09CB30B8_game_sub(Obj *o) {
         break;
     case 6:
         func_08865F24(((Owner *)o->unkC), (Vec *)o->unk10, 10);
-        o->unk10[1] = ((Owner *)o->unkC)->f2CC + 30.0f * o->unk3C;
+        o->unk10[1] = o->unkC->unk2CC + 30.0f * o->unk3C;
         r = func_088900C4(D_08A631A0, 1);
         o->unk29 = o->unk2A;
         switch (o->unk2A) {
@@ -253,11 +253,11 @@ void func_09CB30B8_game_sub(Obj *o) {
         r = func_088900C4(D_08A631A0, 1);
         break;
     case 10:
-        vec_copy(&((Owner *)o->unkC)->v200, (Vec *)o->unk10);
+        vec_copy((Vec *)&o->unkC->unk200, (Vec *)o->unk10);
         vec_set(&v, 25.0f, 0.0f, 120.0f, 0.0f);
-        rot_yp(&v, 6.2831855f * (360.0f * (f32)((Owner *)o->unkC)->w1F4 / 65536.0f / 360.0f));
+        rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unkC->unk1F4 / 65536.0f / 360.0f));
         vec_add((Vec *)o->unk10, &v, (Vec *)o->unk10);
-        o->h362 = ((Owner *)o->unkC)->w1F4;
+        o->h362 = o->unkC->unk1F4;
         break;
     case 11:
         o->unk2A = func_09BB0DA8(owner);
@@ -303,7 +303,7 @@ void func_09CB30B8_game_sub(Obj *o) {
                 break;
             case 4:
                 p->b7 = 0;
-                p->pos.y = ((Owner *)o->unkC)->f2CC;
+                p->pos.y = o->unkC->unk2CC;
                 break;
             default:
             case 5:
@@ -336,7 +336,7 @@ void func_09CB30B8_game_sub(Obj *o) {
             case 3:
                 p->kind = 4;
                 p->b7 = 0;
-                p->pos.y = ((Owner *)o->unkC)->f2CC;
+                p->pos.y = o->unkC->unk2CC;
                 break;
             }
             break;

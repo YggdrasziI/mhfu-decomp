@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B810E0_game_task.
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -21,7 +22,7 @@ static inline void copy_q(char *d, char *s) {
 void func_09B810E0_game_task(Unk09C18FD0_502C *o, char *e, char *pos, s32 kind, s32 arg4, s32 arg5) {
     o->unkD = kind;
     o->unk15 = *(u16 *)(e + 0x1E6);
-    *(char **)&o->unk10 = e;
+    o->unk10 = (UnkObj_A *)e;
     o->unkF = *(u8 *)(e + 0x1E9);
     o->unk18 = arg4;
     copy_q((char *)o->unk40, pos);

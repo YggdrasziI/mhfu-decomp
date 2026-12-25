@@ -149,7 +149,7 @@ void func_09D21288_em75(Obj *o) {
         func_09CACF28(0x110D, res_a(D_09D19760), res_b(D_09D19760), 0x55, 0x12, &pos, &ang, &scl,
                       D_09D538A0_em75, D_09D538C8_em75, D_09D538F0_em75);
     }
-    if (((Owner *)o->unkC)->act != 0x410 && ((Owner *)o->unkC)->act != 0x412) {
+    if (o->unkC->unk324 != 0x410 && o->unkC->unk324 != 0x412) {
         set_pm(o);
     }
 }

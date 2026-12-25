@@ -113,8 +113,8 @@ void func_09C9A0E0_game_sub(Unk09D19760_19030_0 *arg0, Pos *arg1) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, ((char *)arg0->unk2C) + 0x10);
-    func_08862800(((char *)arg0->unk2C), 0x86, 0xFF, 0, 0);
-    func_0886171C(((char *)arg0->unk2C), 0, ((char *)arg0->unk30), 0x86);
-    func_08862800(((char *)arg0->unk2C), 0x86, 0xFD, 0xFD, 0xFE);
+    func_08862354(&m, arg0->unk2C + 0x10);
+    func_08862800(arg0->unk2C, 0x86, 0xFF, 0, 0);
+    func_0886171C(arg0->unk2C, 0, arg0->unk30, 0x86);
+    func_08862800(arg0->unk2C, 0x86, 0xFD, 0xFD, 0xFE);
 }

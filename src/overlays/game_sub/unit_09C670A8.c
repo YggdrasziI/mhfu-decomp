@@ -51,7 +51,7 @@ void func_09C670A8_game_sub(Vec *pos, s32 a, s32 b, f32 f, Vec *v) {
     o = func_09C2DFC8_game_sub(D_09D19760_game_sub);
     if (o != 0) {
         func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
-        *(char **)&o->unkC = 0;
+        o->unkC = 0;
         o->unk24 = a;
         o->unk2B = b;
         o->unk3C = f;

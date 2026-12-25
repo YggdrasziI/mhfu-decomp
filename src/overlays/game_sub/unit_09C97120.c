@@ -4,6 +4,7 @@
  * list at D_09D19760_game_sub + 0x19030 (count at +0x19034).
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -23,7 +24,7 @@ void func_09C97120_game_sub(char *ent, s32 a, s32 b, f32 x, f32 y, s32 c) {
         o = func_09C2F330_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
-            *(char **)&o->unkC = ent;
+            o->unkC = (UnkObj_A *)ent;
             o->unk40 = *(u16 *)(ent + 0x1E6);
             o->unk24 = a;
             o->unk38 = c;

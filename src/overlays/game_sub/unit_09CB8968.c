@@ -70,10 +70,10 @@ void func_09CB8968_game_sub(Obj *o) {
     Mtx *m;
     u16 yaw;
 
-    owner = ((char *)((char *)o->base.unkC));
+    owner = ((char *)(o->base.unkC));
     o->base.unk48 &= ~0x10;
     if ((u8)(((o->base.unk48 & 2) != 0) ^ 1)) {
-        if ((u8)func_08865BAC((UnkObj_A *)((char *)((char *)o->base.unkC))) != 0 && func_09BB6ED8((UnkObj_A *)owner, 0) != 0) {
+        if ((u8)func_08865BAC((UnkObj_A *)((char *)(o->base.unkC))) != 0 && func_09BB6ED8((UnkObj_A *)owner, 0) != 0) {
             if (++o->timer >= 24) {
                 o->frame++;
                 o->timer = 0;
@@ -92,8 +92,8 @@ void func_09CB8968_game_sub(Obj *o) {
             yaw = (s32)(0.5f + 65536.0f * func_09CB8B68_game_sub(v.x, v.z) / 6.2831855f);
             o->pitch = (s32)(0.5f + 65536.0f * -func_09CB8B68_game_sub(v.y, func_09CB8B40_game_sub(v.x * v.x + v.z * v.z)) / 6.2831855f);
             o->yaw = yaw;
-            if (((Tgt *)((char *)o->base.unk44)) != 0) {
-                vec_copy((Vec *)(f32 *)o->base.unk10, &((Tgt *)((char *)o->base.unk44))->pos);
+            if (((Tgt *)(o->base.unk44)) != 0) {
+                vec_copy((Vec *)(f32 *)o->base.unk10, &((Tgt *)(o->base.unk44))->pos);
                 o->base.unk48 |= 0x10;
             }
         }

@@ -22,7 +22,7 @@ void func_09C584F8_game_sub(Unk09D19760_19030_0 *arg0) {
     if (arg0->unk41 > 0) {
         off = 0;
         do {
-            e = ((char *)arg0->unk44) + off;
+            e = (arg0->unk44) + off;
             if ((s32)((*(s32 *)(e + 4) & 4) != 0) != 1) {
                 func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)e, e + 0x10, 0);
             }

@@ -34,7 +34,7 @@ void func_09B8F8E8_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2) {
     p->unk15 = o->unk1E6;
     p->unkF = o->unk1E9;
     p->unkC2 = o->unk324;
-    *(char **)&p->unk10 = (char *)o;
+    p->unk10 = (UnkObj_A *)o;
     switch (arg2) {
     case 9:
     case 0x12:

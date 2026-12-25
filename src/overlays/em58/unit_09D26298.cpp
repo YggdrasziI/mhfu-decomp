@@ -31,7 +31,7 @@ void func_09D26298_em58(Unk09D19760_19030_0 *o) {
     if (p != 0) {
         *(u8 *)(p + 0x20) = 0;
         o->unk41 = 1;
-        func_09C56DF8(((char *)o->unk44), (char *)o);
+        func_09C56DF8(o->unk44, (char *)o);
     } else {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {

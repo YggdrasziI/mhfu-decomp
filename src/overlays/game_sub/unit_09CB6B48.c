@@ -543,5 +543,5 @@ void func_09CB6B48_game_sub(Obj *obj) {
         break;
     }
     func_09CB7E30_game_sub(obj);
-    vec_copy((Vec *)(f32 *)obj->base.unk10, &((Link *)((char *)obj->base.unk44))->pos);
+    vec_copy((Vec *)(f32 *)obj->base.unk10, &((Link *)(obj->base.unk44))->pos);
 }

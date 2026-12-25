@@ -35,7 +35,7 @@ void func_09C79370_game_sub(void *obj, u8 a, u8 b, float f) {
     func_09C56ED8_game_sub((Unk09D19760_19030_0 *)n);
     n->unk24 = a;
     n->unk2B = b;
-    *(char **)&n->unkC = obj;
+    n->unkC = (UnkObj_A *)obj;
     n->unk3C = f;
     g = D_09D19760_game_sub;
     n->unk8 = 0;

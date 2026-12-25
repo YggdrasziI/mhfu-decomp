@@ -33,7 +33,7 @@ void func_09B6D278_game_task(Unk09C18FD0_502C *o, UnkObj_A *owner, s32 kind, s16
     o->unkC4 = life;
     o->unk15 = owner->unk1E6;
     o->unkF = owner->unk1E9;
-    *(char **)&o->unk10 = (char *)owner;
+    o->unk10 = (UnkObj_A *)owner;
     o->unk66 = owner->unk1F4;
     o->unkD0 = owner->unk322;
     o->unk8B = 0;

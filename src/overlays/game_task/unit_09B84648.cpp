@@ -35,10 +35,10 @@ extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 void func_09B84648_game_task(Unk09C18FD0_502C *o) {
     switch (o->unk8B) {
     case 1:
-        ((C *)(char *)o)->v48((s32)o->unk10);
+        ((C *)(char *)o)->v48((s32)(char *)o->unk10);
         break;
     case 2:
-        ((C *)(char *)o)->v50((s32)o->unk10);
+        ((C *)(char *)o)->v50((s32)(char *)o->unk10);
         break;
     }
     func_09B672F8_game_task((Unk09C18FD0_502C *)(char *)o);

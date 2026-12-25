@@ -45,7 +45,7 @@ void func_09C8A430_game_sub(void *owner, s32 a, s32 b, f32 f) {
     if (n == 0) return;
     func_09C56ED8_game_sub((Unk09D19760_19030_0 *)n);
     n->unk24 = a;
-    *(char **)&n->unkC = owner;
+    n->unkC = (UnkObj_A *)owner;
     n->unk3C = f;
     vec_copy(&v, (Vec *)n->unk10);
     n->unk2B = b;

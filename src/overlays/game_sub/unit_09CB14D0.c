@@ -87,7 +87,7 @@ void func_09CB14D0_game_sub(s32 a, char *owner, Vec *pos, f32 x, f32 y, s32 c,
     if (o != 0) {
         func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
         *(s32 *)((char *)o + 0x60) = a;
-        *(char **)&o->unkC = owner;
+        o->unkC = (UnkObj_A *)owner;
         vec_copy((Vec *)((char *)o + 0x70), pos);
         *(f32 *)((char *)o + 0x64) = x;
         *(f32 *)((char *)o + 0x68) = y;

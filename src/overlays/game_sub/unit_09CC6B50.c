@@ -79,6 +79,6 @@ void func_09CC6B50_game_sub(Obj *o) {
     m[13] = y;
     m[14] = z;
     rot_y(m, 6.2831855f * (360.0f * (f32)o->h3C / 65536.0f / 360.0f));
-    func_08862354(m, ((char *)((char *)o->base.unk2C)) + 0x10);
-    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)k);
+    func_08862354(m, ((char *)(o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)k);
 }

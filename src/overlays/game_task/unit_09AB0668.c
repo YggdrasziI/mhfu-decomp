@@ -40,7 +40,7 @@ void func_09AB0668_game_task(char *ent, Vec *v) {
         o = func_09C32D08(D_09D19760, *(u8 *)(ent + 0x1E8));
         if (o != 0) {
             func_09C56ED8((Unk09D19760_19030_0 *)o);
-            *(char **)&o->unkC = ent;
+            o->unkC = (UnkObj_A *)ent;
             vec_copy((Vec *)o->unk10, v);
             g = D_09D19760;
             o->unk8 = 0;

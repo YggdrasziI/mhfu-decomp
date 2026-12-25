@@ -53,7 +53,7 @@ void func_09C68728_game_sub(char *ent, s16 a, Vec *pos, s16 ang, u8 b, s16 c, u8
             }
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
             o->unk48 |= 4;
-            *(char **)&o->unkC = ent;
+            o->unkC = (UnkObj_A *)ent;
             *(s16 *)((char *)o + 0x64) = a;
             *(u8 *)((char *)o + 0x68) = b;
             *(s16 *)((char *)o + 0x60) = c;

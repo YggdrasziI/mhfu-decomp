@@ -99,6 +99,6 @@ void func_09CC3510_game_sub(Obj *o) {
         m.m[13] = y;
         m.m[14] = z;
     }
-    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
-    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), o->rec->b0);
+    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), o->rec->b0);
 }

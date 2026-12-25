@@ -55,8 +55,8 @@ void func_09CC5928_game_sub(Obj *o) {
     o->px = ax;
     o->py = ay;
     o->pz = az;
-    func_08862354(o->m, ((char *)((char *)o->base.unk2C)) + 0x10);
-    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), *o->unk34);
+    func_08862354(o->m, ((char *)(o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), *o->unk34);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;
 }

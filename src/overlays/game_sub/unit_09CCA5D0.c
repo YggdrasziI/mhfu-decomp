@@ -158,7 +158,7 @@ void func_09CCA5D0_game_sub(Obj *o) {
             rot_x(&m, 6.2831855f * (360.0f * (f32)-o->h3A / 65536.0f / 360.0f));
         }
         rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)o->h3C / 65536.0f / 360.0f));
-        func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
-        func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), o->src->ids[i * 2]);
+        func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+        func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), o->src->ids[i * 2]);
     }
 }

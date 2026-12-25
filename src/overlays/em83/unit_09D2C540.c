@@ -21,7 +21,7 @@ void func_09D2C540_em83(Unk09AC46B0 *ent) {
         o = func_09C32FD0(D_09D19760, ent->unk1E8);
         if (o != 0) {
             func_09C56ED8((Unk09D19760_19030_0 *)o);
-            *(char **)&o->unkC = (char *)ent;
+            o->unkC = (UnkObj_A *)ent;
             g = D_09D19760;
             o->unk8 = 0;
             o->unk4 = 0;

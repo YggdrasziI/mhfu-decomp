@@ -30,7 +30,7 @@ void func_09C9BF10_game_sub(char *e, s32 b, s32 c, s32 d, f32 f) {
         o = func_09C2F810_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
-            *(char **)&o->unkC = e;
+            o->unkC = (UnkObj_A *)e;
             o->unk24 = b;
             o->unk3C = f;
             o->unk3A = d;

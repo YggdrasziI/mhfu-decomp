@@ -251,7 +251,7 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
     s16 n;
     u16 k;
 
-    owner = ((char *)((char *)o->base.unkC));
+    owner = ((char *)(o->base.unkC));
     k = 1;
     switch (o->base.unk24) {
     case 0:
@@ -275,9 +275,9 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
             m2 = 8;
             src = func_08865F68((UnkObj_A *)owner, 2);
             mtx_copy(&m, src);
-            func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
-            func_088629DC(((char *)((char *)o->base.unk2C)), (u16)m2, col.c.b0, col.c.b1, col.c.b2);
-            func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)m2);
+            func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+            func_088629DC(((char *)(o->base.unk2C)), (u16)m2, col.c.b0, col.c.b1, col.c.b2);
+            func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)m2);
             mtx_identity(&m);
             src = func_08865F68((UnkObj_A *)owner, 0x17);
             mtx33_copy(&m, src);
@@ -391,14 +391,14 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
     case 0:
     case 5:
     default:
-        func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
-        func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)mode);
+        func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+        func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)mode);
         break;
     case 1:
     case 2:
     case 3:
     case 4:
-        func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, col);
+        func_08861D7C(((char *)(o->base.unk2C)), ((char *)(o->base.unk30)), &m, mode, k, col);
         break;
     }
     *D_089CC000 = 0x4B000000;

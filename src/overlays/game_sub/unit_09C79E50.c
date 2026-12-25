@@ -30,8 +30,8 @@ void func_09C79E50_game_sub(Unk09D19760_19030_0 *p) {
 
     if (kind == 2 || kind == 8 || kind == 9) {
         if (p->unk2B == 1
-            && (s32)(*(u16 *)(((char *)p->unkC) + 0x1E6) == D_089CC438->unk28) == 1
-            && (u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)((char *)p->unkC)) == 1) {
+            && (s32)(p->unkC->unk1E6 == D_089CC438->unk28) == 1
+            && (u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)(p->unkC)) == 1) {
             return;
         }
     }

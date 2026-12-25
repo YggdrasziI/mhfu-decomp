@@ -74,7 +74,7 @@ void func_09B90380_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, u8 arg2, u8 arg3)
     p->unk15 = o->unk1E6;
     p->unkF = 0;
     p->unkC2 = 0;
-    *(char **)&p->unk10 = (char *)o;
+    p->unk10 = (UnkObj_A *)o;
     p->unk18 = o->unk29A;
     p->unk90[1] = 0;
     p->unk90[2] = 0xF000;

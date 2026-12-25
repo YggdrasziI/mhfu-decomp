@@ -50,17 +50,17 @@ void func_09C97440_game_sub(Unk09D19760_19030_0 *o) {
         break;
     case 1:
         *(s16 *)((char *)o + 0x76) = o->unk38;
-        *(s16 *)((char *)o + 0x70) = *(u8 *)(((char *)o->unkC) + 0x298);
-        *(s16 *)((char *)o + 0x72) = *(u8 *)(((char *)o->unkC) + 0x299);
+        *(s16 *)((char *)o + 0x70) = o->unkC->unk298;
+        *(s16 *)((char *)o + 0x72) = o->unkC->unk299;
         break;
     case 2:
         *(s16 *)((char *)o + 0x76) = o->unk38;
-        *(s16 *)((char *)o + 0x70) = *(u8 *)(((char *)o->unkC) + 0x298);
-        *(s16 *)((char *)o + 0x72) = *(u8 *)(((char *)o->unkC) + 0x299);
+        *(s16 *)((char *)o + 0x70) = o->unkC->unk298;
+        *(s16 *)((char *)o + 0x72) = o->unkC->unk299;
         break;
     case 3:
-        *(s16 *)((char *)o + 0x70) = *(u8 *)(((char *)o->unkC) + 0x298);
-        *(s16 *)((char *)o + 0x72) = *(u8 *)(((char *)o->unkC) + 0x299);
+        *(s16 *)((char *)o + 0x70) = o->unkC->unk298;
+        *(s16 *)((char *)o + 0x72) = o->unkC->unk299;
         break;
     }
     *(s16 *)((char *)o + 0x74) = o->unk3A;

@@ -34,8 +34,8 @@ void func_09CB2FC0_game_sub(Unk09D19760_19030_0 *p) {
     n = D_09CF7F20_game_sub[kind];
 
     if (kind == 12 && p->unk2A == 1) {
-        if ((s32)(*(u16 *)(((char *)p->unkC) + 0x1E6) == D_089CC438->unk28) == 1
-            && (u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)((char *)p->unkC)) == 1) {
+        if ((s32)(p->unkC->unk1E6 == D_089CC438->unk28) == 1
+            && (u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)(p->unkC)) == 1) {
             return;
         }
     }

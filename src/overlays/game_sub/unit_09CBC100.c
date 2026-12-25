@@ -98,6 +98,6 @@ void func_09CBC100_game_sub(Obj *o) {
     if (o->base.unk28 & 2) {
         rot_y(&m, 0.52359879f * sin_vfpu(ANG(o->h46 << 8)));
     }
-    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
-    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)(o->h44 + o->h36));
+    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)(o->h44 + o->h36));
 }

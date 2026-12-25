@@ -159,7 +159,7 @@ void func_09CBDF08_game_sub(Obj *o) {
     if (o->base.unk28 & 0x20) {
         mul33(&m, &m, (char *)D_089CBBE4->unkCC0);
     }
-    func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
     if (o->base.unk28 & 0x4) {
         if (o->h36 != 0) {
             fa = (f32)o->h50 / (f32)o->h36;
@@ -192,11 +192,11 @@ void func_09CBDF08_game_sub(Obj *o) {
         D_089CC000 += 1;
     }
     if (o->base.unk28 & 0x81) {
-        func_08862BB8(((char *)((char *)o->base.unk2C)), o->h3C, o->b4C);
+        func_08862BB8(((char *)(o->base.unk2C)), o->h3C, o->b4C);
     }
-    func_08862800(((char *)((char *)o->base.unk2C)), o->h3C, 0xFF, 0xFF, 0xFF);
-    func_088629DC(((char *)((char *)o->base.unk2C)), o->h3C, 0xFF, 0xFF, 0xFF);
-    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)o->h3C);
+    func_08862800(((char *)(o->base.unk2C)), o->h3C, 0xFF, 0xFF, 0xFF);
+    func_088629DC(((char *)(o->base.unk2C)), o->h3C, 0xFF, 0xFF, 0xFF);
+    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)o->h3C);
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4A000000;

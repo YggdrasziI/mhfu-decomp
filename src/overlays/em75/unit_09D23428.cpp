@@ -86,10 +86,10 @@ void func_09D23428_em75(Obj *o) {
         o->ang = ANG(func_088900C4(D_08A631A0, 1));
         o->size = 1.0f + 0.4f * func_088526B4(D_089CC438);
         *(char **)&o->unk44 = func_09C336F0(D_09D19760, 1, (o->unk20 & 0xFF000000) >> 24, 0);
-        if (((char *)o->unk44) != 0) {
-            ((char *)o->unk44)[0x20] = 0;
+        if ((o->unk44) != 0) {
+            (o->unk44)[0x20] = 0;
             o->unk41 = 1;
-            func_09C56DF8(((char *)o->unk44), o);
+            func_09C56DF8((o->unk44), o);
         } else {
             set_pm_fail(o);
             return;

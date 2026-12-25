@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF6B10_lobby_task.
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -70,7 +71,7 @@ void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale,
     }
     func_09C56ED8((Unk09D19760_19030_0 *)o);
     o->unk24 = kind;
-    *(char **)&o->unkC = ent;
+    o->unkC = (UnkObj_A *)ent;
     o->unk28 = 0;
     *(u16 *)((char *)o + 0x60) = id;
     vec_copy(pos, (Vec *)o->unk10);

@@ -30,7 +30,7 @@ void func_09B72E88_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, f32 *v, u8 arg3) 
     p->unk15 = o->unk1E6;
     p->unkF = o->unk1E9;
     p->unkC2 = o->unk324;
-    p->unk10 = (char *)o;
+    p->unk10 = (UnkObj_A *)o;
     p->unk66 = o->unk1F4;
     vec4_copy((f32 *)(p->unk40), v);
     p->unk90[0] = o->unk1F0;

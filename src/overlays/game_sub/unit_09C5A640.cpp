@@ -116,7 +116,7 @@ void func_09C5A640_game_sub(Unk09D19760_19030_0 *o) {
         return;
     }
     o->unk41 = 1;
-    func_09C56DF8_game_sub(((char *)o->unk44), o);
+    func_09C56DF8_game_sub(o->unk44, o);
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {

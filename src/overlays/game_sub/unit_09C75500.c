@@ -40,7 +40,7 @@ void func_09C75500_game_sub(Vec *pos, u8 a, char *ent, f32 f) {
         if (o != 0) {
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
             o->unk24 = a;
-            *(char **)&o->unkC = ent;
+            o->unkC = (UnkObj_A *)ent;
             o->unk3C = f;
             vec_copy((Vec *)o->unk10, pos);
             if (a < 5) {

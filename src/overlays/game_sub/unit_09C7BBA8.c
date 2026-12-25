@@ -42,7 +42,7 @@ void func_09C7BBA8_game_sub(UnkObj_A *ent, f32 *pos, u8 a, u8 kind, f32 f, s16 i
             g->unk19030.unk4++;
             func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
             o->unk24 = a;
-            *(char **)&o->unkC = (char *)ent;
+            o->unkC = (UnkObj_A *)ent;
             o->unk40 = 0;
             *(u8 *)((char *)o + 0x330) = c;
             switch (kind) {

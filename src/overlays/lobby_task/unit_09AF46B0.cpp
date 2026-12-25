@@ -4,6 +4,7 @@
  * virtual member at 0x09B0DA00 ({0, 0x24, 0} (C::v7)), 12 bytes.
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -118,7 +119,7 @@ void func_09AF46B0_lobby_task(u8 kind, Vec *pos, Mtx *mtx, char *owner, s16 dela
         o->unk24 = kind;
         *(u16 *)((char *)o + 0x60) = 0x37;
         *(u16 *)((char *)o + 0x62) = 30;
-        *(char **)&o->unkC = owner;
+        o->unkC = (UnkObj_A *)owner;
         o->unk3A = delay;
         if (mtx != 0) {
             mtx_copy(mtx, (Mtx *)((char *)o + 0xA0));

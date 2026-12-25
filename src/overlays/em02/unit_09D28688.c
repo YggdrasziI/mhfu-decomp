@@ -6,6 +6,7 @@
  * Offsets are raw.
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -25,7 +26,7 @@ void func_09D28688_em02(Unk09C18FD0_502C *p, char *a, s32 arg2)
     p->unk15 = *(u16 *)(o + 0x1E6);
     p->unkF = *(u8 *)(o + 0x1E9);
     p->unkC2 = *(u16 *)(o + 0x324);
-    p->unk10 = o;
+    p->unk10 = (UnkObj_A *)o;
     p->unk66 = *(s32 *)(o + 0x1F4);
     p->unk90[0] = *(s32 *)(o + 0x1F0);
     p->unk90[1] = *(s32 *)(o + 0x1F4);

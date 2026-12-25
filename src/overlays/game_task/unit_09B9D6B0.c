@@ -23,7 +23,7 @@ void func_09B9D6B0_game_task(Unk09C18FD0_502C *p, Unk09A652A0 *o, s32 kind) {
     p->unkD = kind;
     p->unk15 = o->unk1E6;
     p->unkF = o->unk1E9;
-    p->unk10 = (char *)o;
+    p->unk10 = (UnkObj_A *)o;
     p->unk66 = o->unk1F4;
     p->unk18 = o->unk29A;
     func_09B9DA48_game_task(p, (UnkObj_A *)o);

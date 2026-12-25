@@ -7,6 +7,7 @@
  * Names are hypotheses read from the code.
  */
 #include "unk_nodes.h"
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -67,7 +68,7 @@ void func_09D1A4A0_em54(char *o, Unk09C18FD0_502C *s, s32 kind, s32 b8B) {
             p->unk15 = s->unk15;
             p->unkF = s->unkF;
             p->unkC4 = s->unkC4;
-            *(char **)&p->unk10 = ((char *)s->unk10);
+            p->unk10 = (UnkObj_A *)((char *)s->unk10);
             p->unk66 = s->unk90[1];
             p->unk90[0] = s->unk90[0];
             p->unk90[1] = s->unk90[1];

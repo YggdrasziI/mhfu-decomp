@@ -284,7 +284,7 @@ void func_09C97F48_game_sub(Obj *o, Obj2 *a1) {
     }
     func_08861E9C(&scale, &rot, &a1->pos, order, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08861D7C(((char *)((char *)o->base.unk2C)), ((char *)((char *)o->base.unk30)), &m, mode, k, col);
+    func_08861D7C(((char *)(o->base.unk2C)), ((char *)(o->base.unk30)), &m, mode, k, col);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);
 }

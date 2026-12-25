@@ -149,7 +149,7 @@ void func_09CBE880_game_sub(Obj *o) {
                     m.m[13] = y;
                     m.m[14] = z;
                 }
-                func_08862354(&m, ((char *)((char *)o->base.unk2C)) + 0x10);
+                func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
                 d = o->desc;
                 base = d->base;
                 tbl = d->tbl;
@@ -160,10 +160,10 @@ void func_09CBE880_game_sub(Obj *o) {
                         continue;
                     }
                     if (tbl[idx] != 0) {
-                        func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)(s16)(base + (s16)tbl[idx]));
+                        func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)(s16)(base + (s16)tbl[idx]));
                     }
                 } else {
-                    func_0886171C(((char *)((char *)o->base.unk2C)), 0, ((char *)((char *)o->base.unk30)), (u8)(s16)(base + i));
+                    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)(s16)(base + i));
                 }
                 pos[2] += o->desc->f10;
             }
