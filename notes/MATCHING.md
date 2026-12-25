@@ -7419,6 +7419,25 @@ character of `game_task` (`func_09A652D8_game_task`) are written so; `virtual ~U
 - `{0, 0x10, 0}` in `.data` beside a call of `__ptmf_test` is a pointer to a virtual member function, here `&UnkObj_A::vfunc_10`, tested then
   stored at 0x3FC (func_08864440, func_08864554): the unit writes the constant itself, in its `.data`.
 
+- Other families: the areas of the map (`include/unk_areas.h`, 267 classes on `Unk09A4F060_0`), the two lists of `game_task` and `game_sub`
+  (`include/unk_lists.h`, 127 classes on `Unk09C18FD0_502C` and `Unk09D19760_19030_0`), the others (`include/unk_classes.h`). Each family has its own
+  empty `operator delete`. A destructor that clears a global after its own table is the inline destructor of a second base class.
+
+### Constructors and placement new (2026-12-26)
+
+A block taken from a heap, cleared, given to `func_08864544` (09B67158 and 09C56EC8 for the lists) with its size, then a base constructor
+and a table stored at 0x0 when the result is not 0: `new (mem) T`, with the constructor of T inline or implicit. 158 functions are written so.
+- **The result goes to a pointer of the class itself.** `T *o = new (mem) T;` gives the original code (32 functions of `game_sub`);
+  `char *o = (char *)new (mem) T;` or a pointer to the base class keeps the value in v0 up to the end of the constructor when that one is a call.
+- The size given to `operator new` is `sizeof(T)`: it gives the exact size of each class. The sizes found before for the 35 kinds of monsters
+  from their fields were all right.
+- One function that makes many classes (func_09AB15D8_game_task) is a template: `alloc_make<Unk089BBE7C>()`. With the template inlined twice, or the
+  allocation written in the function itself, the registers of the block and of the object swap (func_09A85428_lobby_task).
+- Sizes separate classes: `Unk09A652A0` is allocated with 0x11C0 bytes, `Unk089BB330`, made from it, with 0x1610. The functions that read a field after 0x11C0
+  form a closed set (no function that holds the base class calls them), so the split is proven by the code.
+- In C++, handing a derived pointer to a function that takes the base class can add a register copy. Where the original has none, the
+  variable has the type of the parameter: 27 functions told so when the derived class was given to too many of them.
+
 ### Integer or pointer: the object does not tell (2026-12-25)
 
 An argument declared `s32` and one declared `void *` give the same code, so a wrong declaration builds. Decide from the use: a
