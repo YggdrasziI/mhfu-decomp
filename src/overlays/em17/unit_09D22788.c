@@ -9,14 +9,14 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
+extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E7B8_em17(Unk09AC46B0 *);
 
 void func_09D22788_em17(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
-        if (func_09AD95B8((UnkObj_A *)o, 0xE38, 2, 6, 5) != 0) {
+        if (func_09AD95B8(o, 0xE38, 2, 6, 5) != 0) {
             o->unk1D5 += 1;
             o->unk280 = 0;
             o->unk410 &= ~2;

@@ -55,7 +55,7 @@ struct VObj {
 };
 
 extern "C" {
-extern u8 func_09AD7EA8(UnkObj_A *);
+extern u8 func_09AD7EA8(Unk09AC46B0 *);
 extern void func_09AC8EE0(Unk09AC46B0 *, s32, s32, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
@@ -101,7 +101,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 extern "C" void func_09D31838_em75(Unk09AC46B0 *p) {
     p->unk4B4 = 5;
     p->unk35E = 5;
-    if (func_09AD7EA8((UnkObj_A *)p) == 1) {
+    if (func_09AD7EA8(p) == 1) {
         p->unk200 = 7499.2f;
         p->unk204 = 0.0f;
         p->unk208 = 7608.1f;

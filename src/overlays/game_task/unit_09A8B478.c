@@ -15,6 +15,6 @@ extern u16 func_088147C8(Unk089CBBE4 *);
 
 void func_09A8B478_game_task(Unk09A652A0 *arg0) {
     if ((u8)func_08813158(D_089CBBE4) != 1) {
-        *(u16 *)((char *)arg0 + 0x320) = *(u16 *)((char *)arg0 + 0x49C) + func_088147C8(D_089CBBE4);
+        arg0->unk320 = arg0->unk49C + func_088147C8(D_089CBBE4);
     }
 }

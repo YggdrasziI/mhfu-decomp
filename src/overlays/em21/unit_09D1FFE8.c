@@ -12,11 +12,11 @@ typedef float f32;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8DE0(UnkObj_A *, s32 *);
-extern void func_09D1E460_em21(UnkObj_A *, u8, u8);
+extern void func_09D1E460_em21(Unk09AC46B0 *, u8, u8);
 extern void func_09D1E418_em21(Unk09AC46B0 *);
-extern void func_09D28560_em21(UnkObj_A *, float);
+extern void func_09D28560_em21(Unk09AC46B0 *, float);
 
-void func_09D1FFE8_em21(UnkObj_A *p)
+void func_09D1FFE8_em21(Unk09AC46B0 *p)
 {
     u8 st = p->unk1D5;
     s32 *s = (s32 *)p->unk790;
@@ -26,8 +26,8 @@ void func_09D1FFE8_em21(UnkObj_A *p)
         p->unk1D5 = st + 1;
         p->unk410 &= ~2;
         func_09D1E460_em21(p, 4, 0);
-        func_09AC5228(p, 0x68, 0, 0);
-        func_08865E40(p);
+        func_09AC5228((UnkObj_A *)p, 0x68, 0, 0);
+        func_08865E40((UnkObj_A *)p);
         p->unk248 = 20.0f;
         p->unk244 = 2.0f;
         p->unk254 = 4.0f;
@@ -36,7 +36,7 @@ void func_09D1FFE8_em21(UnkObj_A *p)
         break;
     case 1:
         s[9] = p->unk1F4;
-        func_09AC8DE0(p, s + 8);
+        func_09AC8DE0((UnkObj_A *)p, s + 8);
         if (p->unk244 > 50.0f) {
             p->unk244 = 50.0f;
             p->unk254 = 0.0f;
@@ -44,14 +44,14 @@ void func_09D1FFE8_em21(UnkObj_A *p)
         if (p->unk204 > p->unk2A0) {
             p->unk204 = p->unk2A0;
             p->unk1D5++;
-            func_09AC5228(p, 0x86, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x86, 0, 0);
             func_09D28560_em21(p, 8.0f);
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09D1E418_em21((Unk09AC46B0 *)p);
+            func_09D1E418_em21((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

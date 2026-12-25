@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACC2B8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACC2B8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -12,16 +13,16 @@ typedef unsigned char u8;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-void func_09ACC2B8_game_task(char *p, s32 v) {
-    s16 *e = &D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk110[5];
+void func_09ACC2B8_game_task(Unk09AC46B0 *p, s32 v) {
+    s16 *e = &D_09BB89B0_game_task[p->unk1E8].unk110[5];
 
-    if (v != 0 && *(s16 *)(p + 0x566) > 0) {
-        if (!(*(u8 *)(p + 0x522) & 0x10)) {
-            *(s16 *)(p + 0x440) = *(s16 *)(p + 0x440) + v;
-            *(s16 *)(p + 0x442) = e[1];
+    if (v != 0 && *(s16 *)&p->unk566 > 0) {
+        if (!(p->unk522 & 0x10)) {
+            p->unk440 = p->unk440 + v;
+            p->unk442 = e[1];
         }
-        if (*(s16 *)(p + 0x440) >= *(s16 *)(p + 0x566)) {
-            *(u8 *)(p + 0x522) |= 0x10;
+        if (p->unk440 >= *(s16 *)&p->unk566) {
+            p->unk522 |= 0x10;
         }
     }
 }

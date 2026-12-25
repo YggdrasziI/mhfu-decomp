@@ -32,8 +32,8 @@ extern "C" {
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 u8 func_09AD9B50(UnkObj_A *p, u16 a1, s32 a2);
-void func_09D1C880_em40(UnkObj_A *p, s32 idx);
-void func_09D1CDD8_em40(UnkObj_A *p, u8 a1);
+void func_09D1C880_em40(Unk09AC46B0 *p, s32 idx);
+void func_09D1CDD8_em40(Unk09AC46B0 *p, u8 a1);
 
 }
 
@@ -52,18 +52,18 @@ extern "C" void func_09D1F1A0_em40(Unk09AC46B0 *p) {
         *(u8 *)(s + 0x18) = 0;
         break;
     case 1:
-        func_09D1C880_em40((UnkObj_A *)p, 1);
+        func_09D1C880_em40(p, 1);
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
             ((Obj *)(UnkObj_A *)p)->v88(2, 1, 1);
         }
         func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x44), 1);
         if (p->unk414 == 300) {
-            func_09D1CDD8_em40((UnkObj_A *)p, 0);
+            func_09D1CDD8_em40(p, 0);
         }
         break;
     case 2:
-        func_09D1C880_em40((UnkObj_A *)p, 1);
+        func_09D1C880_em40(p, 1);
         func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x44), 1);
         break;
     }

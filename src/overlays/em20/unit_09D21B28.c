@@ -40,7 +40,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09D21B28_em20(UnkObj_A *p) {
+void func_09D21B28_em20(Unk09AC46B0 *p) {
     char *s = p->unk790;
     f32 d;
 
@@ -62,7 +62,7 @@ void func_09D21B28_em20(UnkObj_A *p) {
         if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
             p->unk1D5 += 1;
             func_08865E40((UnkObj_A *)p);
-            func_09D1C5D8_em20((Unk09AC46B0 *)p, 0);
+            func_09D1C5D8_em20((Unk09AC46B0 *)(UnkObj_A *)p, 0);
         }
         break;
     }

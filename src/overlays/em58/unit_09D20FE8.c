@@ -51,12 +51,12 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(UnkObj_A *p) {
+static inline u16 get_id(Unk09AC46B0 *p) {
     u16 id = p->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D20FE8_em58(UnkObj_A *p) {
+void func_09D20FE8_em58(Unk09AC46B0 *p) {
     Vec v;
 
     switch (get_id(p)) {
@@ -71,10 +71,10 @@ void func_09D20FE8_em58(UnkObj_A *p) {
         v.z = 12400.0f;
         break;
     }
-    func_09ACB3E0(p, 0x45, D_089AA1C8[p->unk1E8], func_08866284(p), 0, &v, 0xA);
-    func_09ACB3E0(p, 0x44, D_089AA1C8[p->unk1E8], func_08866284(p), 0, &v, 0xA);
+    func_09ACB3E0((UnkObj_A *)p, 0x45, D_089AA1C8[p->unk1E8], func_08866284((UnkObj_A *)p), 0, &v, 0xA);
+    func_09ACB3E0((UnkObj_A *)p, 0x44, D_089AA1C8[p->unk1E8], func_08866284((UnkObj_A *)p), 0, &v, 0xA);
     func_09C58D68((char *)p, 0, 9, 0, &v, 3.0f);
     func_09C58D68((char *)p, 0, 9, 1, &v, 3.0f);
-    func_09C6F590(p, &v, 0x22, 30.0f);
-    func_08813024(D_089CBBE4, 2, p, 2);
+    func_09C6F590((UnkObj_A *)p, &v, 0x22, 30.0f);
+    func_08813024(D_089CBBE4, 2, (UnkObj_A *)p, 2);
 }

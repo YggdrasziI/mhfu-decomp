@@ -107,7 +107,7 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
         func_09A67778_game_task(o, 0, 6, 0);
         return;
     }
-    if ((s32)((o->unk111C & 0x100) != 0) == 1 && (u16)(W(o, 0x2C0) - o->unk1F4 + 0x2000) > 0x4000) {
+    if ((s32)((o->unk111C & 0x100) != 0) == 1 && (u16)(o->unk2C0 - o->unk1F4 + 0x2000) > 0x4000) {
         func_09A67778_game_task(o, 0, 0x20, 0);
         return;
     }
@@ -139,7 +139,7 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
         } else {
             func_09AA5170_game_task(o, 0, 0);
         }
-        if (B(o, 0x1E0) != 0) {
+        if (o->unk1E0 != 0) {
             o->vfunc_6C(0, 0x3B, 0);
         }
     }

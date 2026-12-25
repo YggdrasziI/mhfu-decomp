@@ -16,18 +16,18 @@ extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09D1EC70_em15(Unk09AC46B0 *);
 
-void func_09D21EA0_em15(UnkObj_A *p) {
+void func_09D21EA0_em15(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        func_09AC5228(p, 0xB, 0, 0);
-        func_08865E40(p);
+        func_09AC5228((UnkObj_A *)p, 0xB, 0, 0);
+        func_08865E40((UnkObj_A *)p);
         p->unk244 = 10.0f;
         break;
     case 1:
-        func_09AC8CF8(p, (char *)&p->unk1F0);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&p->unk1F0);
         if (p->unk204 > 500.0f + p->unk2CC) {
             if (p->unk244 < 100.0f) {
                 p->unk244 += 0.75f;
@@ -35,13 +35,13 @@ void func_09D21EA0_em15(UnkObj_A *p) {
         }
         if (p->unk204 >= D_09BCC5A8[p->unk29A]) {
             p->unk1D5 += 1;
-            func_08865E40(p);
+            func_08865E40((UnkObj_A *)p);
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1EC70_em15((Unk09AC46B0 *)p);
+            func_09D1EC70_em15((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

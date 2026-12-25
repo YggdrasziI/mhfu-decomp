@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 extern void func_09ABAEF0(UnkObj_A *self);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1CDC8_em40(UnkObj_A *self);
+extern void func_09D1CDC8_em40(Unk09AC46B0 *self);
 
 static inline s32 is_busy(Unk09AC46B0 *o)
 {
@@ -45,7 +45,7 @@ void func_09D250E0_em40(Unk09AC46B0 *self) {
     case 3:
         if (!is_busy(self)) {
             self->unk1D5 += 1;
-            func_09D1CDC8_em40((UnkObj_A *)self);
+            func_09D1CDC8_em40(self);
             self->unk460 = self->unk298;
             self->unk461 = self->unk299;
         }

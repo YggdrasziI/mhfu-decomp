@@ -11,5 +11,5 @@ u32 func_08865C88(UnkObj_A *arg0, u32 arg1) {
     if (arg1 & 0x80000000) {
         return *(u32 *)((char *)arg0 + 0x28C) & (arg1 & 0x7FFFFFFF);
     }
-    return *(u32 *)((char *)arg0 + 0x288) & arg1;
+    return arg0->unk288 & arg1;
 }

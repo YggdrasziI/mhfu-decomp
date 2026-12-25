@@ -14,7 +14,7 @@ typedef struct Vec {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern void func_09AD9508(UnkObj_A *);
+extern void func_09AD9508(Unk09AC46B0 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_09D25288_em20(Unk09AC46B0 *);
@@ -80,20 +80,20 @@ void func_09D1C188_em20(Unk09AC46B0 *s, u16 a1, u8 a2) {
     case 33: case 34: case 35: case 36: case 37: case 38: case 39: case 40:
     case 46: case 47: case 48: case 49: case 50: case 51: case 52: case 53:
     case 57: case 58: case 59:
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 41: case 42: case 43: case 44: case 45:
     case 54: case 55: case 56:
         if (s->unk274 < 0x33) {
             a1 += 5;
         }
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 4: case 9:
         s->unk414 = 0x708;
         break;
     case 2:
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         p = func_088DCEBC(D_09A4F0C4, s->unk542);
         if (p == 0) {
             *(s32 *)&s->unk76C = 0x451C4000;

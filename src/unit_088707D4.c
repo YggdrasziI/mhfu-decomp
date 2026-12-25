@@ -58,7 +58,7 @@ void func_088707D4(Unk08A62C7C *arg0, s16 *arg1) {
         if (p->unk1E6 != *(s8 *) (s + 0x34)) {
             continue;
         }
-        if (*(s16 *)((char *)p + 0x4AC) != *(u8 *) (s + 0x2C)) {
+        if (p->unk4AC != *(u8 *) (s + 0x2C)) {
             continue;
         }
         if (p->unk1E8 != *(s16 *) s) {

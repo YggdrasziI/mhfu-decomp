@@ -13,20 +13,20 @@ void func_09D27A38_em40(Unk09AC46B0 *self);
 void func_09D27C70_em40(Unk09AC46B0 *self);
 void func_09D27F88_em40(Unk09AC46B0 *self);
 
-void func_09D28C48_em40(char *self) {
-    *(short *)(self + 0x2BA) = 5;
-    switch (*(unsigned char *)(self + 0x299)) {
+void func_09D28C48_em40(Unk09AC46B0 *self) {
+    self->unk2BA = 5;
+    switch (self->unk299) {
     case 0:
-        func_09D277E0_em40((Unk09AC46B0 *)self);
+        func_09D277E0_em40((Unk09AC46B0 *)(char *)self);
         break;
     case 1:
-        func_09D27A38_em40((Unk09AC46B0 *)self);
+        func_09D27A38_em40((Unk09AC46B0 *)(char *)self);
         break;
     case 2:
-        func_09D27C70_em40((Unk09AC46B0 *)self);
+        func_09D27C70_em40((Unk09AC46B0 *)(char *)self);
         break;
     case 3:
-        func_09D27F88_em40((Unk09AC46B0 *)self);
+        func_09D27F88_em40((Unk09AC46B0 *)(char *)self);
         break;
     }
 }

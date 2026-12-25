@@ -34,8 +34,8 @@ void func_09A8FF88_game_task(Unk09A652A0 *p, s32 a1) {
             func_09A908D8_game_task(p);
             func_09A908F0_game_task(p);
             p->unk1146 = 0x384;
-            *(s16 *)((char *)p + 0x468) = 0;
-            *(s16 *)((char *)p + 0x620) = 0;
+            p->unk468 = 0;
+            p->unk620 = 0;
             p->unk414 = 15;
         } else {
             p->unk414 = 0;

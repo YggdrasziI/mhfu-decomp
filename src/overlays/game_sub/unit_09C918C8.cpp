@@ -4,6 +4,7 @@
  * Owns the pointer-to-member constant D_09CF2408_game_sub {0, 0x20, 0} in
  * its .data (12 bytes, 0x09CF2408-0x09CF2414).
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 
 typedef int s32;
@@ -34,7 +35,7 @@ typedef struct Obj {
 
 extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09C918C8_game_sub(Obj *o) {
     PMF p = &C::v_6;
@@ -45,7 +46,7 @@ void func_09C918C8_game_sub(Obj *o) {
         e = o->ent;
         for (i = 0; i < 3; i++, e++) {
             if (e->e != 0 && (s32)((*(s32 *)(e->e + 4) & 4) != 0) == 0) {
-                func_0884CBD8(D_089CBFFC, 7, e->e, e->e + 0x10, 0);
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e->e, e->e + 0x10, 0);
             }
         }
     }

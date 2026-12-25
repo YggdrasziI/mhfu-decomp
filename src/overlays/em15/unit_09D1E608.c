@@ -9,7 +9,7 @@ typedef unsigned char u8;
 
 extern void func_08865E40(UnkObj_A *);
 
-void func_09D1E608_em15(UnkObj_A *p, u8 a1) {
+void func_09D1E608_em15(Unk09AC46B0 *p, u8 a1) {
     char *q = p->unk790;
 
     *(u8 *)(q + 4) = 0;
@@ -74,5 +74,5 @@ void func_09D1E608_em15(UnkObj_A *p, u8 a1) {
     case 0x7:
         break;
     }
-    func_08865E40(p);
+    func_08865E40((UnkObj_A *)p);
 }

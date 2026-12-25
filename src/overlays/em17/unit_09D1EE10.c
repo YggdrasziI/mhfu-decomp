@@ -10,7 +10,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern s32 func_09ACB798(UnkObj_A *, s32, s32, s32, s32);
+extern s32 func_09ACB798(Unk09AC46B0 *, s32, s32, s32, s32);
 extern void func_09D1E7B8_em17(Unk09AC46B0 *);
 extern void func_09D1E838_em17(Unk09AC46B0 *, s32);
 
@@ -31,5 +31,5 @@ void func_09D1EE10_em17(Unk09AC46B0 *p) {
     }
     func_09D1E838_em17(p, 0);
     func_09D1E838_em17(p, 2);
-    func_09ACB798((UnkObj_A *)p, 4, 0x55, 0x23, 1);
+    func_09ACB798(p, 4, 0x55, 0x23, 1);
 }

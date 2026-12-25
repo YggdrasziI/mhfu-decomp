@@ -69,7 +69,7 @@ void func_09BA14D8_game_task(Unk09A652A0 *obj, s32 kind) {
     case 0:
         obj->unk1D5 += 1;
         func_09A6F4C0_game_task((UnkObj_A *)obj, 0, 1, 0);
-        *(s16 *)((char *)obj + 0x468) = 0x3C;
+        obj->unk468 = 0x3C;
         obj->unk410 |= 8;
         obj->unk614 |= 0x800;
         switch (kind) {
@@ -89,14 +89,14 @@ void func_09BA14D8_game_task(Unk09A652A0 *obj, s32 kind) {
         case 5: {
             s32 a = obj->unk1F4 + 0x2000;
             obj->unk1F4 = a & 0xFFFF;
-            *(s16 *)((char *)obj + 0x320) = a;
+            obj->unk320 = a;
             func_088D5C74((UnkObj_A *)obj, 0x590, 0, 0);
             break;
         }
         case 6: {
             s32 a = obj->unk1F4 - 0x2000;
             obj->unk1F4 = a & 0xFFFF;
-            *(s16 *)((char *)obj + 0x320) = a;
+            obj->unk320 = a;
             func_088D5C74((UnkObj_A *)obj, 0x592, 0, 0);
             break;
         }

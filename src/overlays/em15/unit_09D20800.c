@@ -16,7 +16,7 @@ extern void func_09AD9DD0(UnkObj_A *, char *);
 extern u8 func_09AD9DE0(UnkObj_A *, char *);
 extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 
-void func_09D20800_em15(UnkObj_A *p) {
+void func_09D20800_em15(Unk09AC46B0 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {
@@ -24,13 +24,13 @@ void func_09D20800_em15(UnkObj_A *p) {
         p->unk1D5 = s + 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AD9DD0(p, D_09D2F708_em15);
+        func_09AD9DD0((UnkObj_A *)p, D_09D2F708_em15);
         break;
     case 1:
-        if ((u8)func_09AD9DE0(p, D_09D2F708_em15) == 1) {
+        if ((u8)func_09AD9DE0((UnkObj_A *)p, D_09D2F708_em15) == 1) {
             p->unk1D5 += 1;
-            func_08865A9C(p, 0x20000);
-            func_09D1EBE8_em15((Unk09AC46B0 *)p);
+            func_08865A9C((UnkObj_A *)p, 0x20000);
+            func_09D1EBE8_em15((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

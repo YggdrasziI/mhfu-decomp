@@ -24,7 +24,7 @@ extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09AD9508(char *);
+extern void func_09AD9508(Unk09AC46B0 *);
 extern s32 func_09AB9FC8(char *p, u8 id, Vec *out, s32 flag);
 extern u16 func_09AC8AF0(Unk09AC46B0 *o, Vec *a, Vec *b);
 extern void func_09AC8690(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3);
@@ -204,7 +204,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 0: case 1: case 7:
-        func_09AD9508((char *)o);
+        func_09AD9508(o);
         break;
     case 6:
         if (o->unk6DB != 0) {
@@ -230,7 +230,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
         }
         break;
     case 2:
-        func_09AD9508((char *)o);
+        func_09AD9508(o);
         if (t == 0) {
             o->unk76C = 2500.0f;
             break;
@@ -252,7 +252,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
                 if (o->unk50A == 1 && o->unk50C == 0) {
                     if (t == 0) {
                         s[0x1A] = 1;
-                        func_09AD9508((char *)o);
+                        func_09AD9508(o);
                         break;
                     }
                     func_09AB9FC8((char *)o, o->unk542, &v1, 0);
@@ -287,7 +287,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
         }
     case 23: case 24: case 25: case 37: case 38:
         s[0x1A] = 1;
-        func_09AD9508((char *)o);
+        func_09AD9508(o);
         break;
     case 39:
         if (o->unk6DB != 0) {
@@ -308,7 +308,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
             }
         }
         s[0x1A] = 1;
-        func_09AD9508((char *)o);
+        func_09AD9508(o);
         break;
     case 8: case 21:
         if (o->unk6DB != 0) {

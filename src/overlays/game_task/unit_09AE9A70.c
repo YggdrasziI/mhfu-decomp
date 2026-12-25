@@ -11,40 +11,40 @@ typedef unsigned short u16;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AE93A8_game_task(Unk09AC46B0 *);
 
-static inline s32 is_busy(UnkObj_A *obj) {
+static inline s32 is_busy(Unk09AC46B0 *obj) {
     return (s32)((obj->unkBC & 1) != 0);
 }
 
-void func_09AE9A70_game_task(UnkObj_A *obj, u8 arg1) {
+void func_09AE9A70_game_task(Unk09AC46B0 *obj, u8 arg1) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5 += 1;
         obj->unk280 = 0;
         obj->unk410 &= ~2;
         if (arg1 != 1) {
-            func_09AC5228_game_task(obj, 0x79, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)obj, 0x79, 0, 0);
         } else {
-            func_09AC5228_game_task(obj, 0x7B, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)obj, 0x7B, 0, 0);
         }
         break;
     case 1:
         if (is_busy(obj) == 0) {
             obj->unk1D5 += 1;
             obj->unk280 = 1;
-            func_09AC5228_game_task(obj, 0x7A, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)obj, 0x7A, 0, 0);
         }
         break;
     case 2:
         if (is_busy(obj) == 0) {
             obj->unk1D5 += 1;
             obj->unk280 = 0;
-            func_09AC5228_game_task(obj, 0x7C, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)obj, 0x7C, 0, 0);
         }
         break;
     case 3:
         if (is_busy(obj) == 0) {
             obj->unk1D5 += 1;
-            func_09AE93A8_game_task((Unk09AC46B0 *)obj);
+            func_09AE93A8_game_task((Unk09AC46B0 *)(UnkObj_A *)obj);
         }
         break;
     }

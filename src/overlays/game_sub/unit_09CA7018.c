@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA7018_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 
 /* func_09CA7018_game_sub: tail call of func_0884CBD8 with D_089CBFFC, 5,
@@ -10,12 +11,12 @@
 typedef int s32;
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09CA7018_game_sub(char *p)
 {
     char *o;
 
     o = *(char **)(p + 0x44);
-    func_0884CBD8(D_089CBFFC, 5, o, o + 0x10, 0);
+    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)o, o + 0x10, 0);
 }

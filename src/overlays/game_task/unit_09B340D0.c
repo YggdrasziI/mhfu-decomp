@@ -25,7 +25,7 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B31A10_game_task(Unk09AC46B0 *p, s32 a1, s32 a2);
 extern u8 func_08864348(char *, s32, float);
 extern s32 func_09AB34A0_game_task(Unk09C121B0 *list, char *item);
-extern void func_09AD37F8_game_task(UnkObj_A *p, s16 v);
+extern void func_09AD37F8_game_task(Unk09AC46B0 *p, s16 v);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -75,7 +75,7 @@ void func_09B340D0_game_task(Unk09AC46B0 *p, u8 mode) {
                 break;
             }
             p->unk523 = 1;
-            func_09AD37F8_game_task((UnkObj_A *)p, p->unk570);
+            func_09AD37F8_game_task(p, p->unk570);
             if (p->unk4C4 > 0) {
                 p->unk4C4 = 1;
             }

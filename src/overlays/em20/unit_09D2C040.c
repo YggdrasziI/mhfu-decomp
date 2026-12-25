@@ -6,12 +6,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
-extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B63E40(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 
 extern Unk09C18FD0 *D_09C18FD0;
 
-void func_09D2C040_em20(UnkObj_A *p, u16 type, s32 a2, s32 a3, s32 a4) {
+void func_09D2C040_em20(Unk09AC46B0 *p, u16 type, s32 a2, s32 a3, s32 a4) {
     s32 kind;
     u8 state = p->unk1E8;
 

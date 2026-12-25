@@ -34,7 +34,7 @@ extern s8 D_09D28E88_em58[4][2];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern float func_09C3DA00(Unk09D1A060 *, Vec *);
 
-void func_09D211D0_em58(UnkObj_A *self) {
+void func_09D211D0_em58(Unk09AC46B0 *self) {
     Vec pos;
     s32 i;
     s32 j;
@@ -45,7 +45,7 @@ void func_09D211D0_em58(UnkObj_A *self) {
             if (self->unk29A != D_089CC438->unk6AF0E) {
                 sub->above[i][j] = 0;
             } else {
-                func_08865F24(self, &pos, D_09D28E88_em58[i][j]);
+                func_08865F24((UnkObj_A *)self, &pos, D_09D28E88_em58[i][j]);
                 if (pos.y <= func_09C3DA00(D_09D1A060, &pos)) {
                     sub->above[i][j] = 0;
                 } else {

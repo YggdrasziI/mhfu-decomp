@@ -20,35 +20,35 @@ extern void func_09AD8778(UnkObj_A *, s32);
 extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 
 /* State machine on the byte at +0x1D5. */
-void func_09D20138_em15(UnkObj_A *p) {
+void func_09D20138_em15(Unk09AC46B0 *p) {
     u8 st;
 
-    func_09AD8778(p, 3);
+    func_09AD8778((UnkObj_A *)p, 3);
     st = p->unk1D5;
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228(p, 0x4F, 0, 0);
-        func_09AC7378(p, 1);
-        func_09AC73B0(p, 1);
+        func_09AC5228((UnkObj_A *)p, 0x4F, 0, 0);
+        func_09AC7378((UnkObj_A *)p, 1);
+        func_09AC73B0((UnkObj_A *)p, 1);
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09AC5228(p, 0x3B, 0, 0);
-            func_09ACF570(p, p->unk4A4);
-            func_09AD4F08(p);
-            func_09ACF510(p, (s32)(0.05f * (f32)p->unk41E));
+            func_09AC5228((UnkObj_A *)p, 0x3B, 0, 0);
+            func_09ACF570((UnkObj_A *)p, p->unk4A4);
+            func_09AD4F08((UnkObj_A *)p);
+            func_09ACF510((UnkObj_A *)p, (s32)(0.05f * (f32)p->unk41E));
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09AC7378(p, 0);
-            func_09AC73B0(p, 0);
-            func_09D1EBE8_em15((Unk09AC46B0 *)p);
+            func_09AC7378((UnkObj_A *)p, 0);
+            func_09AC73B0((UnkObj_A *)p, 0);
+            func_09D1EBE8_em15((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

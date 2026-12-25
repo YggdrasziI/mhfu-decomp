@@ -42,7 +42,7 @@ extern "C" void func_09AF65E0_game_task(Unk09AC46B0 *p) {
         p->unk1D5 = st + 1;
         func_09AC5228_game_task((UnkObj_A *)p, 0xF, 0, 0);
         p->unk3F8 = 0;
-        *(s32 *)&p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (p->unk299 == 3) {
             p->unk414 = 0x78;
             *(s32 *)q = func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 7);
@@ -73,10 +73,10 @@ extern "C" void func_09AF65E0_game_task(Unk09AC46B0 *p) {
             break;
         }
         if (p->unk299 == 3) {
-            *(s32 *)&p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         }
-        *(s32 *)&p->unk464 = *(u16 *)&p->unk464;
-        diff = (u16)(*(s32 *)&p->unk464 - p->unk1F4);
+        p->unk464 = *(u16 *)&p->unk464;
+        diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x800;
         if (diff >= 0x8000) {
             abs = (u16)-diff;

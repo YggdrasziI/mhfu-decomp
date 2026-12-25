@@ -19,11 +19,11 @@ extern void func_08865CEC(UnkObj_A *, s16);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AE93A8_game_task(Unk09AC46B0 *);
 
-static inline u8 is_busy(UnkObj_A *p) {
+static inline u8 is_busy(Unk09AC46B0 *p) {
     return (p->unkBC & 1) != 0;
 }
 
-void func_09AED070_game_task(UnkObj_A *p) {
+void func_09AED070_game_task(Unk09AC46B0 *p) {
     u8 st;
 
     st = p->unk1D5;
@@ -32,8 +32,8 @@ void func_09AED070_game_task(UnkObj_A *p) {
         p->unk1D5 = st + 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228_game_task(p, 0x2B, 0, 0);
-        func_08865CEC(p, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0x2B, 0, 0);
+        func_08865CEC((UnkObj_A *)p, 0);
         break;
     case 1:
         p->unk1F4 -= 0x200;
@@ -41,7 +41,7 @@ void func_09AED070_game_task(UnkObj_A *p) {
             break;
         }
         p->unk1D5 += 1;
-        func_09AC5228_game_task(p, 0x2B, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0x2B, 0, 0);
         break;
     case 2:
         p->unk1F4 -= 0x200;
@@ -49,7 +49,7 @@ void func_09AED070_game_task(UnkObj_A *p) {
             break;
         }
         p->unk1D5 += 1;
-        func_09AE93A8_game_task((Unk09AC46B0 *)p);
+        func_09AE93A8_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         break;
     }
 }

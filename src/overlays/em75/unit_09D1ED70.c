@@ -28,15 +28,15 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C30380(Unk09D19760 *, u8);
 extern void func_09C56ED8(Obj *);
 
-void func_09D1ED70_em75(u8 *ent, u8 arg1) {
+void func_09D1ED70_em75(Unk09AC46B0 *ent, u8 arg1) {
     Obj *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
-        o = func_09C30380(D_09D19760, ent[0x1E8]);
+        o = func_09C30380(D_09D19760, ((u8 *)ent)[0x1E8]);
         if (o != 0) {
             func_09C56ED8(o);
-            o->ent = ent;
+            o->ent = (u8 *)ent;
             o->b24 = arg1;
             g = D_09D19760;
             o->prev = 0;

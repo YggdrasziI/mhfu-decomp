@@ -20,7 +20,7 @@ void func_09A85B38_game_task(Unk09A652A0 *p, s16 n, u8 flag) {
     v = p->unk41E;
     if (v < p->unk2E4) {
         p->unk2E4 = v;
-        *(s16 *)((char *)p + 0x41C) = v;
+        p->unk41C = v;
     }
     if (flag == 0) {
         p->unk1142 += n;

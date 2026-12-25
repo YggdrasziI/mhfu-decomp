@@ -46,10 +46,10 @@ void func_09A8CCC0_game_task(Unk09A652A0 *p) {
     p->unk614 &= ~2;
     p->unk614 &= ~0x200;
     p->unk552 = 0;
-    *(s16 *)((char *)p + 0x468) = 0;
+    p->unk468 = 0;
     func_08865A9C((UnkObj_A *)p, 0x80000);
     if (p->unk1E8 != 9) {
-        *(s16 *)((char *)p + 0x672) = 0;
+        p->unk672 = 0;
     }
     if (p->unk1138 != 0) {
         p->unk1138 = 0;

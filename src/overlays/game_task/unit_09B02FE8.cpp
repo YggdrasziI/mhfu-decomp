@@ -32,7 +32,7 @@ void func_09B02FE8_game_task(Unk09AC46B0 *obj) {
     char *p;
     u8 k;
 
-    *(u16 *)((char *)b + 0x2BA) = 5;
+    b->unk2BA = 5;
     if ((D_089CC438->unk1C & 3) == 0) {
         func_09B04AD0_game_task(0.6f);
     }

@@ -27,7 +27,7 @@ extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8DE0(UnkObj_A *, char *);
-extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, u16, s32);
+extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, u16, s32);
 extern void func_09D28A78_em83(Unk09AC46B0 *, s32);
 extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
 
@@ -79,9 +79,9 @@ void func_09D22F98_em83(Unk09AC46B0 *o, s32 kind) {
             }
             pitch += o->unk322 & 3;
             ang = ANG(pitch);
-            func_09B63D30(D_09C18FD0, (UnkObj_A *)o, 1, 0x24, 0, ang, 0);
-            func_09B63D30(D_09C18FD0, (UnkObj_A *)o, 1, 0x24, 0, ang, ANG(spread));
-            func_09B63D30(D_09C18FD0, (UnkObj_A *)o, 1, 0x24, 0, ang, ANG(-spread));
+            func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, 0);
+            func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, ANG(spread));
+            func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, ANG(-spread));
             o->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)o, 0xA0, 0, 0);
             o->unk1F4 = (o->unk1F4 + 0x7FFF + 1) & 0xFFFF;

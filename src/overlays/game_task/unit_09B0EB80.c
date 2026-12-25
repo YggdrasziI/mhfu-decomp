@@ -26,7 +26,7 @@ void func_09B0EB80_game_task(UnkObj_A *self) {
         break;
     case 1:
         self->unk1F4 += 0x70;
-        self->unk1F4 = *(u16 *)((char *)self + 0x1F4);
+        self->unk1F4 = *(u16 *)&self->unk1F4;
         if (--self->unk414 <= 0) {
             self->unk4B5 = 1;
         }

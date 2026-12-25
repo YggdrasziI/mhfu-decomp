@@ -99,7 +99,7 @@ static inline void fsqrt(f32 *src, f32 *dst) {
     }
 }
 
-void func_09ADA730_game_task(UnkObj_A *p) {
+void func_09ADA730_game_task(Unk09AC46B0 *p) {
     Param prm;
     f32 sq;
     f32 d;
@@ -115,7 +115,7 @@ void func_09ADA730_game_task(UnkObj_A *p) {
     prm.h2 = 1;
     prm.h32 = -1;
     prm.h30 = 100;
-    prm.b5 = *(s8 *)((char *)p + 0x4BC);
+    prm.b5 = p->unk4BC;
     prm.h2C = -1;
     prm.b6 = 1;
     c = func_09AB2958_game_task(D_09C121B0_game_task, &prm);
@@ -129,7 +129,7 @@ void func_09ADA730_game_task(UnkObj_A *p) {
     w.f[2] = 0.0f;
     w.f[5] = 0.0f;
     w.f[8] = 0.0f;
-    mtx_copy(&m, func_08865F68(p, 0x22));
+    mtx_copy(&m, func_08865F68((UnkObj_A *)p, 0x22));
     vec_xform(&m, &w.v, &w.v);
     vec_add(&w.v, &m.r[3], (Vec *)(c + 0x200));
     sq = m.r[3].x * m.r[3].x + m.r[3].z * m.r[3].z;

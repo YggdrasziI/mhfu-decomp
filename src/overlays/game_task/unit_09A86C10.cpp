@@ -22,35 +22,35 @@ extern s32 func_08856E34(Unk089CC438 *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088DAE98(UnkObj_A *, s32);
 
-void func_09A86C10_game_task(char *arg0) {
+void func_09A86C10_game_task(Unk09A652A0 *arg0) {
     s32 v;
     float f;
 
-    if (*(u16 *)(arg0 + 0x3DA) <= 0) {
-        *(s8 *)(arg0 + 0x3D8) = 0;
+    if (arg0->unk3DA <= 0) {
+        arg0->unk3D8 = 0;
     }
-    v = (s32) *(float *)(arg0 + 0x11CC);
-    if (*(s32 *)(arg0 + 0x11D8) == 5) {
+    v = (s32) arg0->unk11CC;
+    if (arg0->unk11D8 == 5) {
         v += 0x14;
     }
-    v += *(s8 *)(arg0 + 0x38B);
-    v += *(s8 *)(arg0 + 0x3D8);
-    if ((bool) (*(u64 *)(arg0 + 0x11E0) & 0x800000LL) == 1) {
+    v += arg0->unk38B;
+    v += *(s8 *)&arg0->unk3D8;
+    if ((bool) (arg0->unk11E0 & 0x800000LL) == 1) {
         v += 0x1E;
     }
-    if ((float) *(s16 *)(arg0 + 0x2E4) / (float) *(s16 *)(arg0 + 0x41E) <= 0.4f) {
-        if (*(s16 *)(arg0 + 0x2E4) > 0) {
+    if ((float) arg0->unk2E4 / (float) arg0->unk41E <= 0.4f) {
+        if (arg0->unk2E4 > 0) {
             v += 0x3C;
         }
     }
-    if ((u8) func_088D6A1C((UnkObj_A *)*(char **)(arg0 + 0x1214), 0xC1) == 1) {
+    if ((u8) func_088D6A1C((UnkObj_A *)((char *)arg0->unk1214), 0xC1) == 1) {
         v += 0x3C;
     }
-    if ((bool) (*(u64 *)(arg0 + 0x11E0) & 0x100000000LL) == 1) {
+    if ((bool) (arg0->unk11E0 & 0x100000000LL) == 1) {
         v += 0x32;
     }
     if ((u8) func_088DAE98((UnkObj_A *)arg0, 4) == 1) {
-        switch (*(u8 *)(arg0 + 0x5F9)) {
+        switch (arg0->unk5F9) {
         case 1:
             v = 1.15f * v;
             break;
@@ -63,16 +63,16 @@ void func_09A86C10_game_task(char *arg0) {
             break;
         }
     }
-    *(u16 *)(arg0 + 0x422) = v;
+    arg0->unk422 = v;
     if ((u8) func_08856E34(D_089CC438) == 1) {
-        if (*(s16 *)(arg0 + 0x110E) > 0) {
-            *(u16 *)(arg0 + 0x422) = *(u16 *)(arg0 + 0x422) >> 1;
+        if (arg0->unk110E > 0) {
+            arg0->unk422 = arg0->unk422 >> 1;
         }
     }
-    f = (float) (u32) *(u16 *)(arg0 + 0x422) / 2.0f;
-    *(float *)(arg0 + 0x384) = f;
+    f = (float) (u32) arg0->unk422 / 2.0f;
+    arg0->unk384 = f;
     if (f < 1.0f) {
-        *(float *)(arg0 + 0x384) = 1.0f;
+        arg0->unk384 = 1.0f;
     }
 }
 

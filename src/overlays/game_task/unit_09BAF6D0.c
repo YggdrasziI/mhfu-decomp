@@ -19,7 +19,7 @@ extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
 
 void func_09BAF6D0_game_task(Unk09A652A0 *p, s32 kind) {
-    *(u16 *)((char *)p + 0x468) = 2;
+    p->unk468 = 2;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 = p->unk1D5 + 1;

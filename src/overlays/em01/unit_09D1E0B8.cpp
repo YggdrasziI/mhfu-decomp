@@ -35,7 +35,7 @@ extern char D_09D355A0_em01[];
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
 u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
-void func_09AD8880(UnkObj_A *p, s32 id, char *tbl);
+void func_09AD8880(Unk09AC46B0 *p, s32 id, char *tbl);
 void func_09AC8CF8(UnkObj_A *p, char *q);
 
 }
@@ -94,7 +94,7 @@ extern "C" void func_09D1E0B8_em01(Unk09AC46B0 *p) {
     case 1:
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
-        func_09AD8880((UnkObj_A *)p, 0xE5, D_09D355A0_em01);
+        func_09AD8880(p, 0xE5, D_09D355A0_em01);
         *(s32 *)(s + 0x40) = p->unk1F0;
         *(s32 *)(s + 0x44) = p->unk1F4;
         *(s32 *)(s + 0x48) = 0;

@@ -198,11 +198,11 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
     case 0:
         o->unk482 = 1;
         if (*(s8 *)&o->unk4EA == 1) {
-            *(s16 *)&o->unk504 = 0;
+            o->unk504 = 0;
             *(s16 *)((char *)o + 0x320) = 0;
             o->unk502 = 0;
         } else {
-            *(s16 *)&o->unk504 = 10;
+            o->unk504 = 10;
             p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             pos.x = p->unk200;
             pos.y = p->unk204;
@@ -243,9 +243,9 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
         o->unk482 = 1;
         if (--o->unk414 <= 0) {
             if (*(s8 *)&o->unk4EA == 1) {
-                *(s16 *)&o->unk504 = 0;
+                o->unk504 = 0;
             } else {
-                *(s16 *)&o->unk504 = 10;
+                o->unk504 = 10;
             }
             switch (o->unk324) {
             case 0x295:

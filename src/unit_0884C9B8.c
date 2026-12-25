@@ -12,7 +12,7 @@ typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_088160E8(Unk089CBBE4 *, float *, f32);
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 static inline void vec_set(float *dst, float x, float y, float z, float w) {
     float *px = &x;
@@ -50,7 +50,7 @@ void func_0884C9B8(Unk089CBFFC *arg0, s32 arg1, UnkObj_A *arg2, s32 arg3) {
     if (arg2->unk230 != 0xFF && (arg1 & 0xFF) == 5) {
         arg1 = 7;
     }
-    if ((func_0884CBD8(arg0, arg1, (char *)arg2, (char *)arg2 + 0x200, arg3) & 0xFF) == 1) {
+    if ((func_0884CBD8(arg0, arg1, arg2, (char *)arg2 + 0x200, arg3) & 0xFF) == 1) {
         arg2->unk4 = (s32)(arg2->unk4 | 2);
     }
 }

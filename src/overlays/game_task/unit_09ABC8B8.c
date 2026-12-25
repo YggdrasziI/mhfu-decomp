@@ -7,7 +7,7 @@ typedef int s32;
 typedef short s16;
 typedef signed char s8;
 
-extern u8 *func_09AC32F8_game_task(char *, u8);
+extern u8 *func_09AC32F8_game_task(Unk09AC46B0 *, u8);
 extern void func_09ABAEF0_game_task(UnkObj_A *self);
 
 s32 func_09ABC8B8_game_task(Unk09AC46B0 *p, s32 ret) {
@@ -36,7 +36,7 @@ s32 func_09ABC8B8_game_task(Unk09AC46B0 *p, s32 ret) {
     case 1:
         v = *(s8 *)&p->unk534;
         if (v == -1 || v >= p->unk536) {
-            *(s8 *)&p->unk534 = *func_09AC32F8_game_task((char *)p, p->unk532);
+            *(s8 *)&p->unk534 = *func_09AC32F8_game_task(p, p->unk532);
         }
         break;
     case 2:

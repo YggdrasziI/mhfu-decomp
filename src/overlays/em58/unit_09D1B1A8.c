@@ -166,7 +166,7 @@ static inline void hsub(Vec *d, f32 ax, f32 az, f32 bx, f32 bz) {
     d->w = 0.0f;
 }
 
-void func_09D1B1A8_em58(UnkObj_A *p) {
+void func_09D1B1A8_em58(Unk09AC46B0 *p) {
     char *q;
     f32 dist;
     Vec v;

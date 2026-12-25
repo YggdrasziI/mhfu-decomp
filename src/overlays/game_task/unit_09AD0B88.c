@@ -35,7 +35,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern Rec D_09BB8B70_game_task[];
 
-extern void func_09AD0B48_game_task(UnkObj_A *p);
+extern void func_09AD0B48_game_task(Unk09AC46B0 *p);
 
 /* An enumeration, not an integer: its conversion to s32 in base_id decides the register
  * of the flag. The third value only makes it 32 bits wide (names and values unknown). */
@@ -73,7 +73,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id);
 }
 
-void func_09AD0B88_game_task(UnkObj_A *self) {
+void func_09AD0B88_game_task(Unk09AC46B0 *self) {
     Ent *e;
     s8 skip;
     s16 id;

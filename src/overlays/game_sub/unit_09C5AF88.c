@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C5AF88_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 
 /* game_sub.ovl 0x09C5AF88 */
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 
 extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CE6360_game_sub[];
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09C5AF88_game_sub(char *p) {
     s32 i;
@@ -25,7 +26,7 @@ void func_09C5AF88_game_sub(char *p) {
         do {
             if (*(s16 *)(e + 0x22) & 1) {
                 if (*(char **)e != 0) {
-                    func_0884CBD8(D_089CBFFC, 7, *(char **)e, *(char **)e + 0x10, 0);
+                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(*(char **)e), *(char **)e + 0x10, 0);
                 }
             }
             i++;

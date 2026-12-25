@@ -71,7 +71,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id);
 }
 
-void func_09AD0A38_game_task(UnkObj_A *self) {
+void func_09AD0A38_game_task(Unk09AC46B0 *self) {
     Ent *e;
 
     for (e = D_09BB8B6C_game_task[self->unk1E8].tbl; e->id != -1; e++) {

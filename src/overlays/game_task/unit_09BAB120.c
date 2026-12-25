@@ -68,7 +68,7 @@ void func_09BAB120_game_task(Unk09A652A0 *p, s32 arg1, s32 arg2) {
             p->unk111C &= ~4;
             func_09A6F4C0_game_task((UnkObj_A *)p, 0, 1, 0);
             func_08865CEC((UnkObj_A *)p, 0);
-            *(s16 *)((char *)p + 0x468) = 0x28;
+            p->unk468 = 0x28;
         }
         switch (arg1) {
         case 0:

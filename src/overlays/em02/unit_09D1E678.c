@@ -9,7 +9,7 @@ typedef float f32;
 extern void func_09AD0FA8(UnkObj_A *p);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern void func_09AD8638(UnkObj_A *);
-extern void func_09ADA700(UnkObj_A *);
+extern void func_09ADA700(Unk09AC46B0 *);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09ACC728(Unk09AC46B0 *p);
 extern void func_09D1E850_em02(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
@@ -44,7 +44,7 @@ void func_09D1E678_em02(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
             func_09AD8638((UnkObj_A *)p);
             break;
         case 0x99:
-            func_09ADA700((UnkObj_A *)p);
+            func_09ADA700(p);
             break;
         }
     case 5:

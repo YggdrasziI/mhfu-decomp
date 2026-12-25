@@ -25,7 +25,7 @@ typedef struct Vec {
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1B1A8_em58(UnkObj_A *p);
+extern void func_09D1B1A8_em58(Unk09AC46B0 *p);
 extern void func_09D1B788_em58(Unk09AC46B0 *p);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -81,7 +81,7 @@ static inline f32 abs_vfpu(f32 x) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D1C1B0_em58(UnkObj_A *p, s32 kind) {
+void func_09D1C1B0_em58(Unk09AC46B0 *p, s32 kind) {
     char *q = p->unk790;
     Vec a;
     Vec b;
@@ -91,7 +91,7 @@ void func_09D1C1B0_em58(UnkObj_A *p, s32 kind) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        func_08865E40(p);
+        func_08865E40((UnkObj_A *)p);
         p->unk76C = dist_vfpu((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         func_09D1B1A8_em58(p);
         if (p->unk50A == 0) {
@@ -103,14 +103,14 @@ void func_09D1C1B0_em58(UnkObj_A *p, s32 kind) {
         switch (kind) {
         case 1:
             *(u8 *)(q + 0x48) = 1;
-            func_09AC5228(p, 0x16, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x16, 0, 0);
             *(s8 *)(q + 0xB) = 0x1E;
             break;
         case 2:
             *(u8 *)(q + 0x48) = 1;
         case 0:
         case 3:
-            func_09AC5228(p, 0x16, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x16, 0, 0);
             p->unk1D5 += 1;
             break;
         }
@@ -118,7 +118,7 @@ void func_09D1C1B0_em58(UnkObj_A *p, s32 kind) {
     case 1:
         if (--*(s8 *)(q + 0xB) <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x17, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x17, 0, 0);
         }
     case 2:
         switch (kind) {
@@ -135,7 +135,7 @@ void func_09D1C1B0_em58(UnkObj_A *p, s32 kind) {
         }
         p->unk414 += 1;
         func_09D1B1A8_em58(p);
-        func_09AC8CF8(p, q + 0x10);
+        func_09AC8CF8((UnkObj_A *)p, q + 0x10);
         vec_copy(&a, (Vec *)&p->unk200);
         vec_copy(&b, (Vec *)&p->unk5D0);
         a.y = 0.0f;
@@ -151,14 +151,14 @@ void func_09D1C1B0_em58(UnkObj_A *p, s32 kind) {
         if (p->unk76C <= 0.0f) {
             p->unk1D5 = 3;
             if (kind == 1) {
-                func_09AC5228(p, 0x18, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0x18, 0, 0);
             }
         }
         break;
     case 3:
         if (!(u8)((p->unkBC & 1) != 0)) {
             p->unk1D5 += 1;
-            func_09D1B788_em58((Unk09AC46B0 *)p);
+            func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

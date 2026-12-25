@@ -7,12 +7,12 @@
 /* func_09D27D38_em21 (em21.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09D27368_em21(UnkObj_A *p);
+extern void func_09D27368_em21(Unk09AC46B0 *p);
 
-void func_09D27D38_em21(char *p) {
-    switch (*(u8 *)(p + 0x299)) {
+void func_09D27D38_em21(Unk09AC46B0 *p) {
+    switch (p->unk299) {
     case 0x10:
-        func_09D27368_em21((UnkObj_A *)p);
+        func_09D27368_em21(p);
         break;
     }
 }

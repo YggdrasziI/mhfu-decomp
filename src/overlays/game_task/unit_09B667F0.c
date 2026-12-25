@@ -20,9 +20,9 @@ extern s32 func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, s32);
 extern char *func_09B9D600_game_task(Unk09C18FD0_502C *);
-extern void func_09B9D6B0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32);
+extern void func_09B9D6B0_game_task(Unk09C18FD0_502C *, Unk09A652A0 *, s32);
 
-void func_09B667F0_game_task(Unk09C18FD0 *arg0, void *ent, s32 arg2)
+void func_09B667F0_game_task(Unk09C18FD0 *arg0, Unk09A652A0 *ent, s32 arg2)
 {
     s32 mem;
     char *o;
@@ -41,7 +41,7 @@ void func_09B667F0_game_task(Unk09C18FD0 *arg0, void *ent, s32 arg2)
             t = 0;
         }
         if (t != 0) {
-            func_09B9D6B0_game_task((Unk09C18FD0_502C *)t, (UnkObj_A *)ent, arg2);
+            func_09B9D6B0_game_task((Unk09C18FD0_502C *)t, ent, arg2);
         }
     }
 }

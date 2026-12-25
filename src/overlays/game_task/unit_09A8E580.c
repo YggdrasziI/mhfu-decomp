@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A8E580_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_game.h"
 
@@ -220,66 +221,29 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-typedef struct Task {
-    char pad0[0xBC];
-    u16 unkBC;
-    char padBE[0x1D5 - 0xBE];
-    u8 unk1D5;
-    u8 unk1D6;
-    char pad1D7[0x1E6 - 0x1D7];
-    u16 unk1E6;
-    u8 unk1E8;
-    char pad1E9[0x1F4 - 0x1E9];
-    s32 unk1F4;
-    char pad1F8[0x200 - 0x1F8];
-    Vec pos;
-    char pad210[0x240 - 0x210];
-    f32 unk240;
-    f32 unk244;
-    f32 unk248;
-    char pad24C[0x254 - 0x24C];
-    f32 unk254;
-    char pad258[0x280 - 0x258];
-    u8 unk280;
-    char pad281[0x29C - 0x281];
-    u8 unk29C;
-    char pad29D[0x2CC - 0x29D];
-    f32 unk2CC;
-    char pad2D0[0x2E4 - 0x2D0];
-    s16 unk2E4;
-    char pad2E6[0x320 - 0x2E6];
-    u16 unk320;
-    char pad322[0x324 - 0x322];
-    u16 unk324;
-    char pad326[0x35E - 0x326];
-    u16 unk35E;
-    char pad360[0x410 - 0x360];
-    u32 unk410;
-} Task;
-
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk089CC438 *D_089CC438;
 
-extern void func_088D5C74(Task *, s32, s32, s32);
-extern void func_08865F24(Task *, Vec *, s16);
-extern void func_09A6F4C0_game_task(Task *, s32, s16, s16);
-extern void func_08865E64(Task *);
-extern u8 func_08865BAC(Task *);
-extern void func_08865E94(Task *);
-extern s32 func_08866284(Task *);
-extern s32 func_08865F8C(Task *, s32, s32, s32, s32, Vec *, s32, s32, s32);
-extern void func_09C55FA0(Task *, s32);
-extern void func_09A677F8_game_task(Task *, s32, s32, s32);
-extern void func_09A90C20_game_task(Task *);
-extern u8 func_09A90D98_game_task(Task *, u8, f32);
-extern void func_09A67778_game_task(Task *, u16, s32, s32);
-extern void func_08865A64(Task *, s32);
+extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
+extern void func_08865F24(Unk09A652A0 *, Vec *, s16);
+extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
+extern void func_08865E64(Unk09A652A0 *);
+extern u8 func_08865BAC(Unk09A652A0 *);
+extern void func_08865E94(Unk09A652A0 *);
+extern s32 func_08866284(Unk09A652A0 *);
+extern s32 func_08865F8C(Unk09A652A0 *, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern void func_09C55FA0(Unk09A652A0 *, s32);
+extern void func_09A677F8_game_task(Unk09A652A0 *, s32, s32, s32);
+extern void func_09A90C20_game_task(Unk09A652A0 *);
+extern u8 func_09A90D98_game_task(Unk09A652A0 *, u8, f32);
+extern void func_09A67778_game_task(Unk09A652A0 *, u16, s32, s32);
+extern void func_08865A64(Unk09A652A0 *, s32);
 
-static inline Task *get_entry(Unk09C121B0 *base, s32 i) {
+static inline Unk09A652A0 *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (Task *)base->unk1220[i];
+    return (Unk09A652A0 *)base->unk1220[i];
 }
 
 static inline void mtx_rot(Mtx *m, Vec *r) {
@@ -296,7 +260,7 @@ static inline f32 vec_yaw(Vec *v) {
     return atan2_vfpu(-v->z, v->x);
 }
 
-void func_09A8E580_game_task(Task *t, s32 mode) {
+void func_09A8E580_game_task(Unk09A652A0 *t, s32 mode) {
     Vec a;
     Vec out;
     IVec ang;
@@ -306,7 +270,7 @@ void func_09A8E580_game_task(Task *t, s32 mode) {
     Vec r;
     s32 found;
     s32 i;
-    Task *e;
+    Unk09A652A0 *e;
     u32 y;
 
     switch (t->unk1D5) {
@@ -325,8 +289,8 @@ void func_09A8E580_game_task(Task *t, s32 mode) {
             func_088D5C74(t, 0xDB, 0, 0);
         }
         func_08865F24(t, &a, 2);
-        if (t->pos.y < a.y) {
-            t->pos.y = a.y;
+        if (t->unk204 < a.y) {
+            t->unk204 = a.y;
         }
         func_09A6F4C0_game_task(t, 2, 0, 1);
         t->unk29C = 0;
@@ -341,9 +305,9 @@ void func_09A8E580_game_task(Task *t, s32 mode) {
                 if ((u8)func_08865BAC(e) != 0 && e->unk1E8 == 0x3A) {
                     found = 1;
                     func_08865F24(e, &p, 0x24);
-                    d.x = t->pos.x - p.x;
+                    d.x = t->unk200 - p.x;
                     d.y = 0.0f;
-                    d.z = t->pos.z - p.z;
+                    d.z = t->unk208 - p.z;
                     d.w = 0.0f;
                     y = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000;
                     t->unk1F4 = y;
@@ -375,9 +339,9 @@ void func_09A8E580_game_task(Task *t, s32 mode) {
             t->unk244 = 20.0f;
             t->unk254 = -0.72727275f;
         } else {
-            out.x = (p.x - t->pos.x) / 50.0f;
-            out.y = (p.y - t->pos.y) / 50.0f;
-            out.z = (p.z - t->pos.z) / 50.0f;
+            out.x = (p.x - t->unk200) / 50.0f;
+            out.y = (p.y - t->unk204) / 50.0f;
+            out.z = (p.z - t->unk208) / 50.0f;
             t->unk240 = out.x;
             t->unk248 = out.z;
             if (out.y <= 15.0f) {
@@ -401,15 +365,15 @@ void func_09A8E580_game_task(Task *t, s32 mode) {
             }
         }
         func_08865E94(t);
-        if (t->unk244 <= 0.0f && t->pos.y <= 63.0f + t->unk2CC) {
+        if (t->unk244 <= 0.0f && t->unk204 <= 63.0f + t->unk2CC) {
             if (mode == 2) {
                 t->unk35E = 2;
             }
             t->unk1D5++;
-            func_08865F8C(t, 0x42, 0, func_08866284(t), 0, &t->pos, 1, 0, 0);
+            func_08865F8C(t, 0x42, 0, func_08866284(t), 0, (Vec *)&t->unk200, 1, 0, 0);
             func_09C55FA0(t, 2);
             func_088D5C74(t, 0xD7, 0, 0);
-            t->pos.y = t->unk2CC;
+            t->unk204 = t->unk2CC;
             t->unk280 = 3;
         }
         break;

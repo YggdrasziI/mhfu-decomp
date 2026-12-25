@@ -16,24 +16,24 @@ extern Unk08A62C7C *D_08A62C7C;
 extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *o);
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC92B0(UnkObj_A *o, s32 a, s32 b);
-extern void func_09D1AF88_em58(UnkObj_A *o);
-extern void func_09D1B0C0_em58(UnkObj_A *o);
-extern void func_09D1B160_em58(UnkObj_A *o);
+extern void func_09D1AF88_em58(Unk09AC46B0 *o);
+extern void func_09D1B0C0_em58(Unk09AC46B0 *o);
+extern void func_09D1B160_em58(Unk09AC46B0 *o);
 extern void func_09D1B748_em58(Unk09AC46B0 *o);
 
 #pragma optimize_for_size off
 
-void func_09D1F1D0_em58(UnkObj_A *o) {
+void func_09D1F1D0_em58(Unk09AC46B0 *o) {
     o->unk2BA = 5;
-    func_09AC92B0(o, 0, 0);
+    func_09AC92B0((UnkObj_A *)o, 0, 0);
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
-        func_09AC5228(o, 0x3F, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 0x3F, 0, 0);
         o->unk414 = 0;
         o->unk410 &= ~2;
         o->unk280 = 3;
-        func_0886AB7C(D_08A62C7C, o);
+        func_0886AB7C(D_08A62C7C, (UnkObj_A *)o);
         o->unk200 = 9674.0f;
         o->unk208 = 10182.0f;
         o->unk1F4 = 0xC000;
@@ -52,7 +52,7 @@ void func_09D1F1D0_em58(UnkObj_A *o) {
         o->unk1D5++;
         func_09D1B160_em58(o);
         o->unk2E4 = 0x3415;
-        func_09D1B748_em58((Unk09AC46B0 *)o);
+        func_09D1B748_em58((Unk09AC46B0 *)(UnkObj_A *)o);
         break;
     }
 }

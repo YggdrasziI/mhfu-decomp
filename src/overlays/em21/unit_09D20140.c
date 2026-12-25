@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_09D1E460_em21(UnkObj_A *, u8, u8);
+extern void func_09D1E460_em21(Unk09AC46B0 *, u8, u8);
 extern void func_09D1E418_em21(Unk09AC46B0 *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
@@ -21,7 +21,7 @@ void func_09D20140_em21(Unk09AC46B0 *p)
     case 0:
         p->unk1D5 = st + 1;
         p->unk410 &= ~2;
-        func_09D1E460_em21((UnkObj_A *)p, 4, 0);
+        func_09D1E460_em21(p, 4, 0);
         func_09AC5228((UnkObj_A *)p, 0x69, 0, 0);
         func_08865E40((UnkObj_A *)p);
         p->unk248 = 20.0f;

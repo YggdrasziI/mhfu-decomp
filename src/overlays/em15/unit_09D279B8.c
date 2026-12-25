@@ -9,6 +9,6 @@ typedef int s32;
 
 extern void func_09C8A430(float, char *, s32, s32);
 
-void func_09D279B8_em15(UnkObj_A *p) {
+void func_09D279B8_em15(Unk09AC46B0 *p) {
     func_09C8A430(1.0f, (char *)p, 0xB, 0);
 }

@@ -41,7 +41,7 @@ extern s32 func_088DE060(Unk09A4F0D0 *, u8);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 extern s32 func_09CAEB30(s32, UnkObj_A *, char *, char *, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern s32 func_09CAE598(s32, UnkObj_A *, char *, char *, s32, s32, s16, Vec *, Vec *, Vec *, char *, char *);
 extern void func_09D1EBE8_em15(Unk09AC46B0 *);
@@ -68,7 +68,7 @@ static inline char *get_b(Unk09D19760 *g, u8 i) {
     return g->unk19A20[i];
 }
 
-void func_09D23D98_em15(UnkObj_A *p, s32 kind) {
+void func_09D23D98_em15(Unk09AC46B0 *p, s32 kind) {
     Vec pos;
     Vec ang;
     Vec scl;
@@ -80,24 +80,24 @@ void func_09D23D98_em15(UnkObj_A *p, s32 kind) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228(p, 0x2F, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0x2F, 0, 0);
         break;
     case 1:
         p->unk1D5 += 1;
     case 2:
-        if (kind == 1 && func_08865BAC(p) == 1 && func_08864348(p->unk80, 0, 10.0f)) {
+        if (kind == 1 && func_08865BAC((UnkObj_A *)p) == 1 && func_08864348(p->unk80, 0, 10.0f)) {
             idx = func_088DE060(D_09A4F0D0, p->unk1E8);
             if (idx >= 0) {
                 s = p->unk220 / D_09BB89B0[p->unk1E8].unk40[0];
                 vec_set(&scl, s, s, s, 0.0f);
-                func_08865F68(p, 0xC);
+                func_08865F68((UnkObj_A *)p, 0xC);
                 vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
                 vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-                func_09CAEB30(0x224C, p, get_a(D_09D19760, idx), get_b(D_09D19760, idx),
+                func_09CAEB30(0x224C, (UnkObj_A *)p, get_a(D_09D19760, idx), get_b(D_09D19760, idx),
                               0xC, 0x10, 0x22, &pos, &ang, &scl, D_09D305F0_em15, D_09D30608_em15, D_09D30618_em15);
                 vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
                 vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
-                func_09CAE598(0x214D, p, get_a(D_09D19760, idx), get_b(D_09D19760, idx),
+                func_09CAE598(0x214D, (UnkObj_A *)p, get_a(D_09D19760, idx), get_b(D_09D19760, idx),
                               0, 7, 0x22, &pos, &ang, &scl, D_09D30640_em15, D_09D306A8_em15);
             }
         }
@@ -121,13 +121,13 @@ void func_09D23D98_em15(UnkObj_A *p, s32 kind) {
         }
         if (func_08864348(p->unk80, 0, 254.0f)) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x73, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x73, 0, 0);
         }
         break;
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1EBE8_em15((Unk09AC46B0 *)p);
+            func_09D1EBE8_em15((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

@@ -18,18 +18,18 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
 
-extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
+extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern u8 func_08864348(char *, s32, float);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
-extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
-extern void func_09D1CDC8_em40(UnkObj_A *);
+extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
+extern void func_09D1CDC8_em40(Unk09AC46B0 *);
 
 #define ANGLE(self) ((u16)(s32)(0.5f + 65536.0f * (f32)((*(u16 *)((self) + 0x322) & 1) * 2) / 360.0f))
 
-void func_09D21D60_em40(UnkObj_A *self, u8 dir) {
+void func_09D21D60_em40(Unk09AC46B0 *self, u8 dir) {
     u8 s;
 
     s = self->unk1D5;
@@ -42,18 +42,18 @@ void func_09D21D60_em40(UnkObj_A *self, u8 dir) {
         if (func_09AD95B8(self, 0xE38, 3, 6, 5)) {
             (self->unk1D5)++;
             self->unk410 &= ~2;
-            func_09AC5228(self, 0x69, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 0x69, 0, 0);
         }
         break;
     case 2:
         if (func_08864408(256.0f, self->unk80, 0) && !func_08864408(316.0f, self->unk80, 0)) {
             if ((D_089CC438->unk1C & 3) == 0) {
-                func_09C8A430(1.0f, self, 0x1A, 1);
+                func_09C8A430(1.0f, (UnkObj_A *)self, 0x1A, 1);
             }
         }
         if (func_08864348(self->unk80, 0, 78.0f)) {
-            func_09C7F280(self, 0x24, 1, 0);
-            func_09C7F280(self, 0x24, 2, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
             switch (dir) {
             case 0: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x5B0, 0); break;
             case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE((char *)self), 0); break;
@@ -64,8 +64,8 @@ void func_09D21D60_em40(UnkObj_A *self, u8 dir) {
             }
         }
         if (func_08864348(self->unk80, 0, 120.0f)) {
-            func_09C7F280(self, 0x24, 1, 0);
-            func_09C7F280(self, 0x24, 2, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
             switch (dir) {
             case 0: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x4FA, 0xF1C8); break;
             case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE((char *)self), 0xF1C8); break;
@@ -76,8 +76,8 @@ void func_09D21D60_em40(UnkObj_A *self, u8 dir) {
             }
         }
         if (func_08864348(self->unk80, 0, 164.0f)) {
-            func_09C7F280(self, 0x24, 1, 0);
-            func_09C7F280(self, 0x24, 2, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
             switch (dir) {
             case 0: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x444, 0x9F5); break;
             case 1: func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, ANGLE((char *)self), 0x9F5); break;

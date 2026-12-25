@@ -20,7 +20,7 @@ extern Unk09CFB798 *D_09CFB798;
 
 extern void *memset(void *, int, unsigned int);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
-extern void func_09A959A8_lobby_task(Unk09B22D70 *, char *, s32);
+extern void func_09A959A8_lobby_task(Unk09B22D70 *, UnkObj_A *, s32);
 extern void func_088131FC(Unk089CBBE4 *, char *, u8);
 extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern u8 func_09C19580(Unk09CFB798 *, u16);
@@ -41,7 +41,7 @@ void func_09A95790_lobby_task(Unk09B22D70 *p, char *a1) {
     }
     func_09ABD3B8_lobby_task((UnkObj_A *)a1, 0, 0x64);
     *(u8 *)(a1 + 0x484) = 0;
-    func_09A959A8_lobby_task(p, a1, 0);
+    func_09A959A8_lobby_task(p, (UnkObj_A *)a1, 0);
     switch (*(u8 *)(a1 + 0x480)) {
     case 0:
     case 1:

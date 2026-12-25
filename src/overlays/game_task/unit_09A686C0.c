@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A686C0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 
 /* func_09A686C0_game_task (game_task.ovl, ULES01213) */
@@ -155,23 +156,23 @@ static inline u16 vec_angle(Vec *v) {
     return (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v->z, v->x) / 6.2831855f);
 }
 
-void func_09A686C0_game_task(char *self) {
+void func_09A686C0_game_task(Unk09A652A0 *self) {
     u8 mask;
     s16 i;
     char *e;
     Vec v;
     u8 t;
 
-    mask = 1 << *(u16 *)(self + 0x1E6);
-    *(u8 *)(self + 0x68A) = *(u8 *)(self + 0x566);
-    *(u8 *)(self + 0x566) = 0;
-    *(u32 *)(self + 0x111C) &= ~0x100;
+    mask = 1 << self->unk1E6;
+    self->unk68A = self->unk566;
+    self->unk566 = 0;
+    self->unk111C &= ~0x100;
     for (i = 0; i < 20; i++) {
         e = get_entry(D_09C121B0_game_task, i);
         if (e == 0) {
             continue;
         }
-        if (*(u16 *)(e + 0x29A) != *(u16 *)(self + 0x29A)) {
+        if (*(u16 *)(e + 0x29A) != self->unk29A) {
             continue;
         }
         if ((s32)((*(u32 *)(e + 0x638) & 8) != 0) == 0) {
@@ -187,24 +188,24 @@ void func_09A686C0_game_task(char *self) {
             continue;
         }
         *(u8 *)(e + 0x4BA) |= mask;
-        *(char **)(self + 0x2F4) = e;
+        *(char **)&self->unk2F4 = e;
         v.y = 0.0f;
         v.w = 0.0f;
-        v.x = *(f32 *)(e + 0x200) - *(f32 *)(self + 0x200);
-        v.z = *(f32 *)(e + 0x208) - *(f32 *)(self + 0x208);
+        v.x = *(f32 *)(e + 0x200) - self->unk200;
+        v.z = *(f32 *)(e + 0x208) - self->unk208;
         vec_normalize(&v);
-        *(s32 *)(self + 0x2C0) = (u16)(vec_angle(&v) + 0x4000);
+        self->unk2C0 = (u16)(vec_angle(&v) + 0x4000);
         t = *(u8 *)(e + 0x1E8);
         if (t != 0xF && t != 0x2D) {
-            *(u8 *)(self + 0x566) = 1;
+            self->unk566 = 1;
         }
-        *(u32 *)(self + 0x111C) |= 0x100;
+        self->unk111C |= 0x100;
         t = *(u8 *)(e + 0x1E8);
         if (t == 0x1B || t == 0x1C || t == 0x1F || t == 0x4D || t == 0xF || t == 0x2D) {
-            *(u32 *)(self + 0x111C) |= 1;
+            self->unk111C |= 1;
         }
-        if ((u16)(*(s32 *)(self + 0x2C0) - *(s32 *)(self + 0x1F4) + 0x3555) < 0x6AAC) {
-            *(u32 *)(self + 0x111C) |= 1;
+        if ((u16)(self->unk2C0 - self->unk1F4 + 0x3555) < 0x6AAC) {
+            self->unk111C |= 1;
         }
     }
 }

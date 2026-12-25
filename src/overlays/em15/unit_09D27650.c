@@ -20,7 +20,7 @@ void func_09D256F0_em15(Unk09AC46B0 *obj);
 void func_09D257E8_em15(Unk09AC46B0 *obj);
 
 void func_09D27650_em15(Unk09AC46B0 *obj) {
-    switch (*(unsigned char *)((char *)obj + 0x299)) {
+    switch (obj->unk299) {
     case 0:
         func_09D24A40_em15(obj);
         break;

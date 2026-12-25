@@ -29,9 +29,9 @@ extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_0885821C(float *, Unk089CC438 *, int);
 extern char *func_08857C38(Unk089CC438 *);
-extern s16 func_09A730E0_game_task(char *);
+extern s16 func_09A730E0_game_task(Unk09A652A0 *);
 extern s32 func_09A757E8_game_task(Unk09A652A0 *);
-extern void func_09A758C8_game_task(char *, s16, s16, u8);
+extern void func_09A758C8_game_task(Unk09A652A0 *, s16, s16, u8);
 
 void func_09A75048_game_task(Unk09A652A0 *a0) {
     s32 j;
@@ -66,7 +66,7 @@ void func_09A75048_game_task(Unk09A652A0 *a0) {
         a0->unk614 |= 0x400;
     }
 
-    id = (s16)func_09A730E0_game_task((char *)a0);
+    id = (s16)func_09A730E0_game_task(a0);
     sel = func_09A757E8_game_task(a0);
     p = func_08862768(((char *)a0->unk50), id, 0);
     e = ((u8 *)a0->unk58) + p[1] * 16;
@@ -88,32 +88,32 @@ void func_09A75048_game_task(Unk09A652A0 *a0) {
         e[3] = 0xFF;
     }
 
-    switch (*(u8 *)((char *)a0 + 0x1602)) {
+    switch (a0->unk1602) {
     case 0:
     default:
-        func_09A758C8_game_task((char *)a0, 0, 2, 0);
-        func_09A758C8_game_task((char *)a0, 0, 3, 0);
-        func_09A758C8_game_task((char *)a0, 0, 4, 0);
+        func_09A758C8_game_task(a0, 0, 2, 0);
+        func_09A758C8_game_task(a0, 0, 3, 0);
+        func_09A758C8_game_task(a0, 0, 4, 0);
         break;
     case 1:
-        func_09A758C8_game_task((char *)a0, 0, 1, 0);
-        func_09A758C8_game_task((char *)a0, 0, 3, 0);
-        func_09A758C8_game_task((char *)a0, 0, 4, 0);
+        func_09A758C8_game_task(a0, 0, 1, 0);
+        func_09A758C8_game_task(a0, 0, 3, 0);
+        func_09A758C8_game_task(a0, 0, 4, 0);
         break;
     case 2:
-        func_09A758C8_game_task((char *)a0, 0, 1, 0);
-        func_09A758C8_game_task((char *)a0, 0, 2, 0);
-        func_09A758C8_game_task((char *)a0, 0, 4, 0);
+        func_09A758C8_game_task(a0, 0, 1, 0);
+        func_09A758C8_game_task(a0, 0, 2, 0);
+        func_09A758C8_game_task(a0, 0, 4, 0);
         break;
     case 3:
-        func_09A758C8_game_task((char *)a0, 0, 1, 0);
-        func_09A758C8_game_task((char *)a0, 0, 2, 0);
-        func_09A758C8_game_task((char *)a0, 0, 3, 0);
+        func_09A758C8_game_task(a0, 0, 1, 0);
+        func_09A758C8_game_task(a0, 0, 2, 0);
+        func_09A758C8_game_task(a0, 0, 3, 0);
         break;
     }
 
     p = func_08862768(((char *)a0->unk50), 0, 0);
-    switch (*(s8 *)((char *)a0 + 0x11EE)) {
+    switch (a0->unk11EE) {
     case 0:
         *(u8 *)(((char *)a0->unk58) + p[5] * 16 + 3) = 0;
         *(u8 *)(((char *)a0->unk58) + p[6] * 16 + 3) = 0;

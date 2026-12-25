@@ -1,6 +1,7 @@
 /* unit_09AA9910: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA9910_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_lobby_parts.h"
 #include "unk_stage.h"
 #include "unk_nodes.h"
@@ -70,7 +71,7 @@ extern void func_08862354(f32 *, char *);
 extern void func_08862800(char *, u16, u8, u8, u8);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
-extern void func_088D168C(char *);
+extern void func_088D168C(Unk09A652A0 *);
 
 void func_09AA9910_lobby_task(Obj *o) {
     Color col;
@@ -140,7 +141,7 @@ void func_09AA9910_lobby_task(Obj *o) {
             break;
         default:
             *D_089CC000++ = 0x17000001;
-            func_088D168C((char *)o);
+            func_088D168C((Unk09A652A0 *)o);
             return;
         }
         break;
@@ -165,7 +166,7 @@ void func_09AA9910_lobby_task(Obj *o) {
             break;
         default:
             *D_089CC000++ = 0x17000001;
-            func_088D168C((char *)o);
+            func_088D168C((Unk09A652A0 *)o);
             return;
         }
         break;

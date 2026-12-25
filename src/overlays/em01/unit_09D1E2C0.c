@@ -23,7 +23,7 @@ void func_09ACFC00(Unk09AC46B0 *p, char *out);
 u8 func_09AD9B50(UnkObj_A *p, u16 a1, s32 a2);
 void func_09D2EB80_em01(Unk09AC46B0 *p, s32 idx);
 u16 func_09AC8AF0(UnkObj_A *p, char *a, char *b);
-void func_09AD8880(UnkObj_A *p, s32 id, char *tbl);
+void func_09AD8880(Unk09AC46B0 *p, s32 id, char *tbl);
 void func_09AC8CF8(UnkObj_A *p, char *q);
 s32 func_09C40040(u16 idx, char *pos);
 void func_09ACFE38(Unk09AC46B0 *p);
@@ -61,7 +61,7 @@ void func_09D1E2C0_em01(Unk09AC46B0 *p) {
     case 3:
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
-        func_09AD8880((UnkObj_A *)p, 0x4E1, D_09D355A0_em01);
+        func_09AD8880(p, 0x4E1, D_09D355A0_em01);
         *(s32 *)(s + 0x40) = p->unk1F0;
         *(s32 *)(s + 0x44) = p->unk1F4;
         *(s32 *)(s + 0x48) = 0;

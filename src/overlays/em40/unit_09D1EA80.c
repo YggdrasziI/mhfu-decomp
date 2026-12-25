@@ -14,10 +14,10 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
-extern void func_09D1C988_em40(UnkObj_A *, u8);
-extern s32 func_09D1CCA0_em40(UnkObj_A *);
-extern void func_09D1CDC8_em40(UnkObj_A *);
-extern void func_09D2C1A8_em40(UnkObj_A *);
+extern void func_09D1C988_em40(Unk09AC46B0 *, u8);
+extern s32 func_09D1CCA0_em40(Unk09AC46B0 *);
+extern void func_09D1CDC8_em40(Unk09AC46B0 *);
+extern void func_09D2C1A8_em40(Unk09AC46B0 *);
 
 void func_09D1EA80_em40(Unk09AC46B0 *p) {
     u8 st = p->unk1D5;
@@ -34,35 +34,35 @@ void func_09D1EA80_em40(Unk09AC46B0 *p) {
         if ((u8)func_09AD9A10((UnkObj_A *)p, 0x40, 1) == 1) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x29, 4, 0x54);
-            func_09D1C988_em40((UnkObj_A *)p, 0xA);
+            func_09D1C988_em40(p, 0xA);
         }
         break;
     case 2:
         if (func_08864408(94.0f, p->unk80, 0)) {
             ((char *)p)[0x280] = 2;
-            r = (u8)func_09D1CCA0_em40((UnkObj_A *)p);
+            r = (u8)func_09D1CCA0_em40(p);
         }
         if (r != 0 && p->unk204 <= p->unk2CC + 372.0f) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x2D, 0, 0);
-            func_09D1C988_em40((UnkObj_A *)p, 0xB);
+            func_09D1C988_em40(p, 0xB);
         }
         break;
     case 3:
-        func_09D1CCA0_em40((UnkObj_A *)p);
+        func_09D1CCA0_em40(p);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x57, 0, 0);
             ((char *)p)[0x280] = 0;
             p->unk204 = p->unk2CC;
-            func_09D2C1A8_em40((UnkObj_A *)p);
+            func_09D2C1A8_em40(p);
             func_08812F90(D_089CBBE4, 2, (UnkObj_A *)p);
         }
         break;
     case 4:
         if ((u8)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09D1CDC8_em40((UnkObj_A *)p);
+            func_09D1CDC8_em40(p);
         }
         break;
     }

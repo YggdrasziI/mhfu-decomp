@@ -11,7 +11,7 @@ typedef int s32;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1B788_em58(Unk09AC46B0 *);
 
-void func_09D1D798_em58(UnkObj_A *o) {
+void func_09D1D798_em58(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -29,7 +29,7 @@ void func_09D1D798_em58(UnkObj_A *o) {
     case 2:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5++;
-            func_09D1B788_em58((Unk09AC46B0 *)o);
+            func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)o);
         }
         break;
     }

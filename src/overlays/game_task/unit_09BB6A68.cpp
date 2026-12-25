@@ -45,7 +45,7 @@ static inline u8 limit(Unk09A652A0 *p) {
 }
 
 u8 func_09BB6A68_game_task(Unk09A652A0 *p) {
-    s16 v = S16((char *)p, 0x672);
+    s16 v = p->unk672;
     u8 n;
     u8 max;
 

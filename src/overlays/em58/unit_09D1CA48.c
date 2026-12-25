@@ -11,11 +11,11 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
-extern void func_09D1A200_em58(UnkObj_A *p, s32 a1);
-extern u8 func_09D1A530_em58(UnkObj_A *p);
+extern void func_09D1A200_em58(Unk09AC46B0 *p, s32 a1);
+extern u8 func_09D1A530_em58(Unk09AC46B0 *p);
 extern void func_09D1B788_em58(Unk09AC46B0 *p);
 
-void func_09D1CA48_em58(UnkObj_A *p, s32 arg1) {
+void func_09D1CA48_em58(Unk09AC46B0 *p, s32 arg1) {
     char *s;
 
     s = p->unk790;
@@ -24,7 +24,7 @@ void func_09D1CA48_em58(UnkObj_A *p, s32 arg1) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 2;
-        func_09AC5228(p, 6, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 6, 0, 0);
         func_09D1A200_em58(p, 5);
         if (arg1 != 0) {
             *(u8 *)(s + 0x48) = 1;
@@ -34,7 +34,7 @@ void func_09D1CA48_em58(UnkObj_A *p, s32 arg1) {
         func_09D1A530_em58(p);
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1B788_em58((Unk09AC46B0 *)p);
+            func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

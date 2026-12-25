@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBC250_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_game.h"
 
@@ -29,14 +30,14 @@ typedef void (C::*PMF)();
 extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CC438 *D_089CC438;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09CBC250_game_sub(char *arg0) {
     PMF pm = &C::v4;
     bool eq = *(PMF *)(arg0 + 0x1C) == pm;
     if (eq == true) {
         if ((*(s32 *)(arg0 + 0x28) & 4) == 0 || (D_089CC438->unk419 & 1) == 0) {
-            func_0884CBD8(D_089CBFFC, 5, arg0, arg0 + 0x50, 0);
+            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)arg0, arg0 + 0x50, 0);
         }
     }
 }

@@ -20,7 +20,7 @@ extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D1C5D0_em20(UnkObj_A *p);
+extern void func_09D1C5D0_em20(Unk09AC46B0 *p);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -55,7 +55,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D28578_em20(UnkObj_A *self) {
+void func_09D28578_em20(Unk09AC46B0 *self) {
     char *sub = self->unk790;
     u8 s;
 
@@ -166,7 +166,7 @@ void func_09D28578_em20(UnkObj_A *self) {
             self->unk1D5++;
             self->unk4B4 = 0;
             self->unk35E = 0;
-            func_09D1C5D0_em20((UnkObj_A *)self);
+            func_09D1C5D0_em20(self);
         }
         break;
     }

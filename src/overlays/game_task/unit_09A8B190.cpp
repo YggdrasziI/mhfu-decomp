@@ -24,11 +24,11 @@ extern void func_09A8BB90_game_task(Unk09A652A0 *);
 s32 func_09A8B190_game_task(Unk09A652A0 *arg0) {
     u16 a;
 
-    if (*(s16 *)((char *)arg0 + 0x55A) >= 0x4B) {
-    if (*(u32 *)((char *)arg0 + 0x480) & 0xF00000) {
-        a = *(u16 *)((char *)arg0 + 0x49C) + 0x2000;
+    if (arg0->unk55A >= 0x4B) {
+    if (*(u32 *)&arg0->unk480 & 0xF00000) {
+        a = arg0->unk49C + 0x2000;
         if (D_089CC438->unk6ADE4 == 1) {
-            a = a - (*(s32 *)((char *)arg0 + 0x1F4) - 0x4000 - func_088147C8(D_089CBBE4));
+            a = a - (arg0->unk1F4 - 0x4000 - func_088147C8(D_089CBBE4));
         }
         if (a < 0x6000) {
             arg0->vfunc_6C(0, 0x6C, 4);

@@ -16,7 +16,7 @@ typedef struct Key {
 extern Key *D_09D32070_em20[];
 extern void func_09AC8CF8(UnkObj_A *o, char *ang);
 
-void func_09D22238_em20(UnkObj_A *p, s32 idx) {
+void func_09D22238_em20(Unk09AC46B0 *p, s32 idx) {
     Key *k;
     char *s;
     f32 t;
@@ -52,5 +52,5 @@ void func_09D22238_em20(UnkObj_A *p, s32 idx) {
     *(s32 *)(s + 0x10) = 0;
     *(s32 *)(s + 0x14) = p->unk1F4;
     *(s32 *)(s + 0x18) = 0;
-    func_09AC8CF8(p, s + 0x10);
+    func_09AC8CF8((UnkObj_A *)p, s + 0x10);
 }

@@ -1,6 +1,7 @@
 /* unit_09BA4388: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BA4388_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -23,7 +24,7 @@ extern Row D_08931238[];
 
 
 
-s32 func_09BA4388_game_task(char *p, u32 m) {
+s32 func_09BA4388_game_task(Unk09A652A0 *p, u32 m) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
@@ -31,7 +32,7 @@ s32 func_09BA4388_game_task(char *p, u32 m) {
             if (i >= 0x16) {
                 return 0;
             }
-            if (D_08931238[i].mask & (1 << U8(p, 0x55C))) {
+            if (D_08931238[i].mask & (1 << p->unk55C)) {
                 return 1;
             }
         }

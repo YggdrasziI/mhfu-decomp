@@ -14,19 +14,19 @@ typedef struct Ent {
 } Ent;
 
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern void func_09D1C5D0_em20(UnkObj_A *p);
-extern void func_09D1EA68_em20(UnkObj_A *p, s32 a1);
+extern void func_09D1C5D0_em20(Unk09AC46B0 *p);
+extern void func_09D1EA68_em20(Unk09AC46B0 *p, s32 a1);
 
-static inline s32 is_set(UnkObj_A *p, s32 i) {
+static inline s32 is_set(Unk09AC46B0 *p, s32 i) {
     return (((Ent *)p->unk80)[i].flags & 1) ? 1 : 0;
 }
 
-void func_09D1CF10_em20(UnkObj_A *p) {
+void func_09D1CF10_em20(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;
         p->unk280 = 0;
-        func_09AC5228(p, 0x19, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0x19, 0, 0);
         break;
     case 1:
         if (!is_set(p, 1)) {

@@ -83,9 +83,9 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
         if ((s32)((*(s32 *)((char *)obj + 4) & 1) != 0) != 1) {
             goto next;
         }
-        if (*(u8 *)((char *)obj + 0x480) == 0x1C) {
+        if (obj->unk480 == 0x1C) {
             rec = (char *)&D_089CC438->unk4A0.unk69254.unk8[obj->unk1E6];
-        } else if (*(u8 *)((char *)obj + 0x480) == 0x20) {
+        } else if (obj->unk480 == 0x20) {
             if (arg0->unk1190 != 0) {
                 rec = (char *)&D_09CFBBC8->unk0[obj->unk1E6];
             } else {
@@ -103,7 +103,7 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
         if ((u32)out[2] > 0xFFFF) {
             goto next;
         }
-        if (*(u8 *)((char *)obj + 0x480) == 0x1C) {
+        if (obj->unk480 == 0x1C) {
             s8 v = *(s8 *)(rec + 3);
             if (v >= 9) col = 2;
             else if (v >= 7) col = 7;

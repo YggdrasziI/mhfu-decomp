@@ -30,7 +30,7 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern void func_09C6F4B8(Vec *, s32, f32);
 
-void func_09D212C0_em58(UnkObj_A *p) {
+void func_09D212C0_em58(Unk09AC46B0 *p) {
     Vec v;
     s32 i;
     s32 j;
@@ -43,7 +43,7 @@ void func_09D212C0_em58(UnkObj_A *p) {
     if (p->unk29A == D_089CC438->unk6AF0E) {
         for (i = 0, t = D_09D28E88_em58[0]; i < 4; i++) {
             for (j = 0; j < 2; j++) {
-                func_08865F24(p, &v, t[j]);
+                func_08865F24((UnkObj_A *)p, &v, t[j]);
                 h = func_09C3DA00(D_09D1A060, &v);
                 switch (q->state[j]) {
                 case 0:

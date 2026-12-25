@@ -11,8 +11,8 @@ typedef unsigned short u16;
 void func_09A74F30_game_task(Unk09A652A0 *p)
 {
     if (p->unk298 == 3) {
-        *(u8 *)((char *)p + 0x1602) = 3;
-        *(u16 *)((char *)p + 0x1600) = 2;
+        p->unk1602 = 3;
+        p->unk1600 = 2;
     } else {
         switch (p->unk324) {
         case 0x408:
@@ -26,26 +26,26 @@ void func_09A74F30_game_task(Unk09A652A0 *p)
         case 0x45C:
         case 0x45F:
         case 0x462:
-            *(u8 *)((char *)p + 0x1602) = 3;
-            *(u16 *)((char *)p + 0x1600) = 2;
+            p->unk1602 = 3;
+            p->unk1600 = 2;
             break;
         case 0x431:
-            *(u8 *)((char *)p + 0x1602) = 2;
-            *(u16 *)((char *)p + 0x1600) = 0;
+            p->unk1602 = 2;
+            p->unk1600 = 0;
             break;
         default: {
             s32 r;
-            *(u16 *)((char *)p + 0x1600) = *(u16 *)((char *)p + 0x1600) + 1;
-            r = (*(u16 *)((char *)p + 0x1600) >> 1) % 20;
+            p->unk1600 = p->unk1600 + 1;
+            r = (p->unk1600 >> 1) % 20;
             switch (r) {
             case 1:
-                *(u8 *)((char *)p + 0x1602) = 1;
+                p->unk1602 = 1;
                 break;
             case 2:
-                *(u8 *)((char *)p + 0x1602) = 2;
+                p->unk1602 = 2;
                 break;
             default:
-                *(u8 *)((char *)p + 0x1602) = 0;
+                p->unk1602 = 0;
                 break;
             }
             break;

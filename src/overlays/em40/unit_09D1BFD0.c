@@ -15,7 +15,7 @@ typedef struct Vec {
 
 extern Unk08A631A0 *D_08A631A0;
 
-extern void func_09AD9508(UnkObj_A *);
+extern void func_09AD9508(Unk09AC46B0 *);
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
 
@@ -64,26 +64,26 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
     s->unk4B0 = 1.0f;
     switch (a1) {
     case 0: case 3: case 5:
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 20:
         s->unk4B0 = 1.33f;
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 29:
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
     case 28:
         s->unk4B0 = 1.28f;
         break;
     case 8: case 9: case 10: case 15: case 19: case 21: case 22: case 23:
     case 24: case 25: case 30: case 31: case 34:
         *(u8 *)(w + 0x1A) = 1;
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 27:
         s->unk4B0 = 1.25f;
         *(u8 *)(w + 0x1A) = 1;
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 4:
         if (s->unk542 == 0xFF) {
@@ -102,7 +102,7 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (s->unk50A == 1 && s->unk50C == 0) {
                     if (s->unk542 == 0xFF) {
-                        func_09AD9508((UnkObj_A *)s);
+                        func_09AD9508(s);
                         break;
                     }
                     func_09AB9FC8((UnkObj_A *)s, s->unk542, &v0, 0);
@@ -135,7 +135,7 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
                 }
             }
         }
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 16:
         s->unk4B0 = 1.25f;
@@ -144,7 +144,7 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (s->unk50A == 1 && s->unk50C == 0) {
                     if (s->unk542 == 0xFF) {
-                        func_09AD9508((UnkObj_A *)s);
+                        func_09AD9508(s);
                         break;
                     }
                     func_09AB9FC8((UnkObj_A *)s, s->unk542, &v1, 0);
@@ -177,17 +177,17 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
                 }
             }
         }
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 17: case 18:
         *(u8 *)(w + 0x1A) = 1;
         if (s->unk6DB == 0) goto c1;
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0 && (u8)a2 == 0) goto c1;
         if (s->unk50A != 1) goto c1;
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     c1:
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 35: case 40:
         s->unk4B0 = 1.28f;
@@ -195,10 +195,10 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
         if (s->unk6DB == 0) goto c2;
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0 && (u8)a2 == 0) goto c2;
         if (s->unk50A != 1) goto c2;
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     c2:
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 36:
         s->unk4B0 = 1.28f;
@@ -206,10 +206,10 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
         if (s->unk6DB == 0) goto c3;
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0 && (u8)a2 == 0) goto c3;
         if (s->unk50A != 1) goto c3;
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     c3:
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     }
     func_09AC8690((UnkObj_A *)s, 3, a1, a2);

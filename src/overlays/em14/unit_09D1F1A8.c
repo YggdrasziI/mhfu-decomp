@@ -12,7 +12,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 
-extern void func_09AD9508(UnkObj_A *);
+extern void func_09AD9508(Unk09AC46B0 *);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -54,7 +54,7 @@ void func_09D1F1A8_em14(Unk09AC46B0 *s, u16 a1, u8 a2) {
     s->unk4B0 = 1.0f;
     switch (a1) {
     case 0: case 0x1B: case 0x1D:
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 3: case 6: case 0x23: case 7: case 0x24:
         break;

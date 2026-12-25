@@ -8,24 +8,24 @@
 #pragma optimize_for_size off
 typedef unsigned char u8;
 
-extern void func_09D26568_em40(UnkObj_A *p);
+extern void func_09D26568_em40(Unk09AC46B0 *p);
 extern void func_09D26F30_em40(Unk09AC46B0 *p);
 extern void func_09D273D0_em40(Unk09AC46B0 *p);
 extern void func_09D27608_em40(Unk09AC46B0 *p);
 
-void func_09D28CD8_em40(char *p) {
-    switch (*(u8 *)(p + 0x299)) {
+void func_09D28CD8_em40(Unk09AC46B0 *p) {
+    switch (p->unk299) {
     case 0:
-        func_09D26568_em40((UnkObj_A *)p);
+        func_09D26568_em40(p);
         break;
     case 1:
-        func_09D26F30_em40((Unk09AC46B0 *)p);
+        func_09D26F30_em40((Unk09AC46B0 *)(char *)p);
         break;
     case 4:
-        func_09D273D0_em40((Unk09AC46B0 *)p);
+        func_09D273D0_em40((Unk09AC46B0 *)(char *)p);
         break;
     case 5:
-        func_09D27608_em40((Unk09AC46B0 *)p);
+        func_09D27608_em40((Unk09AC46B0 *)(char *)p);
         break;
     }
 }

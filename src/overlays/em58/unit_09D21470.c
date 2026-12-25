@@ -13,14 +13,14 @@ typedef float f32;
 
 extern u8 func_08864408(f32, char *, s32);
 
-static inline s32 in_range(UnkObj_A *p, f32 lo, f32 hi) {
+static inline s32 in_range(Unk09AC46B0 *p, f32 lo, f32 hi) {
     if (func_08864408(lo, p->unk80, 0) != 0 && func_08864408(hi, p->unk80, 0) == 0) {
         return 1;
     }
     return 0;
 }
 
-void func_09D21470_em58(UnkObj_A *p, s32 dir) {
+void func_09D21470_em58(Unk09AC46B0 *p, s32 dir) {
     if (in_range(p, 2.0f, 22.0f)) {
         switch ((s8)dir) {
         case 0:

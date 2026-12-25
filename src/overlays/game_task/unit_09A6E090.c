@@ -36,28 +36,28 @@ void func_09A6E090_game_task(Unk09A652A0 *o)
     if (func_08865CB8((UnkObj_A *)o, 2, 0x13) == 1) {
         f |= 8;
     }
-    if (*(s8 *)((char *)o + 0x38A) + *(s8 *)((char *)o + 0x3D4) > 0) {
+    if (o->unk38A + *(s8 *)&o->unk3D4 > 0) {
         f |= 0x10;
     }
     if (o->unk1E8 == 7 && o->unk610 != 0) {
         f |= 0x10;
     }
-    if (*(s8 *)((char *)o + 0x38B) + *(s8 *)((char *)o + 0x3D8) > 0) {
+    if (o->unk38B + *(s8 *)&o->unk3D8 > 0) {
         f |= 0x20;
     }
     if (func_09A6E5A8_game_task(o) == 1) {
         f |= 0x40;
     }
-    if (*(u16 *)((char *)o + 0x624) > 0) {
+    if (o->unk624 > 0) {
         f |= 0x80;
     }
-    if (*(u16 *)((char *)o + 0x626) > 0) {
+    if (o->unk626 > 0) {
         f |= 0x100;
     }
     if (o->unk10FA > 0) {
         f |= 0x200;
     }
-    if (*(u16 *)((char *)o + 0x628) > 0) {
+    if (o->unk628 > 0) {
         f |= 0x400;
     }
     if (o->unk110E > 0) {

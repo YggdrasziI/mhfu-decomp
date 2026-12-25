@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C68F60_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_game.h"
 
@@ -15,14 +16,14 @@ typedef signed int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09C68F60_game_sub(char *arg0) {
     if (*(u16 *)(arg0 + 0x64) == D_089CC438->unk6AF0E) {
         if (*(u8 *)(*(char **)(arg0 + 0xC) + 0x230) == 0xFF) {
-            func_0884CBD8(D_089CBFFC, 5, *(char **)(arg0 + 0x44), *(char **)(arg0 + 0x44) + 0x10, 0);
+            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)*(char **)(arg0 + 0x44), *(char **)(arg0 + 0x44) + 0x10, 0);
         } else {
-            func_0884CBD8(D_089CBFFC, 7, *(char **)(arg0 + 0x44), *(char **)(arg0 + 0x44) + 0x10, 0);
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)*(char **)(arg0 + 0x44), *(char **)(arg0 + 0x44) + 0x10, 0);
         }
     }
 }

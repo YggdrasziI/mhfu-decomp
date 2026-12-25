@@ -130,7 +130,7 @@ void func_09A8EED0_game_task(Unk09A652A0 *o, s32 flag)
         }
         func_09A6F4C0_game_task((UnkObj_A *)o, 0, 0, 1);
         ang.x = 0;
-        ang.y = UH((char *)o, 0x320);
+        ang.y = o->unk320;
         ang.z = 0;
         ang.w = 0;
         fv.x = a2r(ang.x);

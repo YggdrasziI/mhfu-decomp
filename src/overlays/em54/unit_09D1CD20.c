@@ -1,6 +1,7 @@
 /* unit_09D1CD20: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1CD20_em54.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 #pragma optimize_for_size off
 
@@ -25,7 +26,7 @@ typedef struct Obj {
 
 extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09D350A0_em54[];
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 extern void func_09B671B0(char *, s32);
 
 void func_09D1CD20_em54(Obj *o, s32 arg1) {
@@ -42,7 +43,7 @@ void func_09D1CD20_em54(Obj *o, s32 arg1) {
             case 0:
             case 2:
                 if ((s32)((*(s32 *)(p->node + 4) & 4) != 0) == 0) {
-                    func_0884CBD8(D_089CBFFC, 7, p->node, p->node + 0x20, 0);
+                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p->node, p->node + 0x20, 0);
                     if ((u8)arg1 == 0) {
                         *(s32 *)(p->node + 4) |= 4;
                     }
@@ -52,7 +53,7 @@ void func_09D1CD20_em54(Obj *o, s32 arg1) {
         }
     }
     if (o->node != 0 && (s32)((*(s32 *)(o->node + 4) & 4) != 0) == 0) {
-        func_0884CBD8(D_089CBFFC, 7, o->node, o->node + 0x20, 0);
+        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)o->node, o->node + 0x20, 0);
         if ((u8)arg1 == 0) {
             *(s32 *)(o->node + 4) |= 4;
         }

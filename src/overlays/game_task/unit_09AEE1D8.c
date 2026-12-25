@@ -20,36 +20,36 @@ extern void func_09ABAEF0_game_task(UnkObj_A *self);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AE93A8_game_task(Unk09AC46B0 *self);
 
-static inline s32 is_busy(char *o)
+static inline s32 is_busy(Unk09AC46B0 *o)
 {
-    return (*(u16 *)(o + 0xBC) & 1) ? 1 : 0;
+    return (o->unkBC & 1) ? 1 : 0;
 }
 
-void func_09AEE1D8_game_task(char *self) {
-    switch (*(u8 *)(self + 0x1D5)) {
+void func_09AEE1D8_game_task(Unk09AC46B0 *self) {
+    switch (self->unk1D5) {
     case 0:
-        *(u8 *)(self + 0x1D5) += 1;
-        *(u32 *)(self + 0x410) &= ~2;
-        self[0x280] = 0;
+        self->unk1D5 += 1;
+        self->unk410 &= ~2;
+        ((char *)self)[0x280] = 0;
         func_09ABAEF0_game_task((UnkObj_A *)self);
         func_09AC5228_game_task((UnkObj_A *)self, 0x4B, 0, 0);
         break;
     case 1:
         if (!is_busy(self)) {
-            *(u8 *)(self + 0x1D5) += 1;
+            self->unk1D5 += 1;
             func_09AC5228_game_task((UnkObj_A *)self, 0x80, 0, 0);
         }
         break;
     case 2:
         if (!is_busy(self)) {
-            *(u8 *)(self + 0x1D5) += 1;
+            self->unk1D5 += 1;
             func_09AC5228_game_task((UnkObj_A *)self, 0x7C, 0, 0);
         }
         break;
     case 3:
         if (!is_busy(self)) {
-            *(u8 *)(self + 0x1D5) += 1;
-            func_09AE93A8_game_task((Unk09AC46B0 *)self);
+            self->unk1D5 += 1;
+            func_09AE93A8_game_task((Unk09AC46B0 *)(char *)self);
         }
         break;
     }

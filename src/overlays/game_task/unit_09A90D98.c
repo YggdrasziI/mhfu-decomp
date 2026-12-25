@@ -11,7 +11,7 @@ typedef float f32;
 
 extern u8 func_08864408(char *, s32, f32);
 extern u8 func_09A90C98_game_task(Unk09A652A0 *);
-extern void func_09A90CF0_game_task(char *);
+extern void func_09A90CF0_game_task(Unk09A652A0 *);
 
 u8 func_09A90D98_game_task(Unk09A652A0 *p, u8 flag, f32 t)
 {
@@ -27,7 +27,7 @@ u8 func_09A90D98_game_task(Unk09A652A0 *p, u8 flag, f32 t)
     }
     if (flag == 1) {
         if (func_08864408(p->unk80, 0, t - 20.0f) != 0) {
-            func_09A90CF0_game_task((char *)p);
+            func_09A90CF0_game_task(p);
         }
     }
     return flag;

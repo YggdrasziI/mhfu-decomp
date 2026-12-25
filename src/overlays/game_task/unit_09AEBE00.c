@@ -21,20 +21,20 @@ extern void func_08865E40(UnkObj_A *);
 extern u8 func_08864348(char *, s32, float);
 extern void func_09AE93E8_game_task(Unk09AC46B0 *);
 
-void func_09AEBE00_game_task(UnkObj_A *o) {
+void func_09AEBE00_game_task(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
         o->unk410 &= ~2;
         o->unk280 = 4;
-        func_09AC5228_game_task(o, 0x79, 0, 0);
-        func_08865E40(o);
+        func_09AC5228_game_task((UnkObj_A *)o, 0x79, 0, 0);
+        func_08865E40((UnkObj_A *)o);
         o->unk204 = o->unk2A0 - o->unk2A8;
         break;
     case 1:
         if (func_08864348(o->unk80, 0, 10.0f)) {
             o->unk1D5 += 1;
-            func_09AE93E8_game_task((Unk09AC46B0 *)o);
+            func_09AE93E8_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
         }
         break;
     }

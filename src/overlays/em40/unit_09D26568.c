@@ -24,13 +24,13 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern void func_08865E40(UnkObj_A *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D1CDC8_em40(UnkObj_A *p);
+extern void func_09D1CDC8_em40(Unk09AC46B0 *p);
 extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864408(char *, s32, float);
 extern u8 func_08864348(char *, s32, float);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
-extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -64,7 +64,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     tb.y = 0.0f;
     return vec_dist(&ta, &tb);
 }
-void func_09D26568_em40(UnkObj_A *self) {
+void func_09D26568_em40(Unk09AC46B0 *self) {
     char *q;
     u8 s;
 
@@ -196,42 +196,42 @@ void func_09D26568_em40(UnkObj_A *self) {
     case 8:
         if (func_08864408(self->unk80, 0, 256.0f) && !func_08864408(self->unk80, 0, 316.0f)) {
             if ((D_089CC438->unk1C & 3) == 0) {
-                func_09C8A430(1.0f, self, 0x1A, 1);
+                func_09C8A430(1.0f, (UnkObj_A *)self, 0x1A, 1);
             }
         }
         if ((s32)(self->unk1E8 == 0x28) == 1) {
             if (func_08864348(self->unk80, 0, 78.0f)) {
                 func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
                 func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)self, 0x22, 0, 0, 0x5B0, 0);
+                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x5B0, 0);
             }
             if (func_08864348(self->unk80, 0, 120.0f)) {
                 func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
                 func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)self, 0x22, 0, 0, 0x4FA, 0xF1C8);
+                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x4FA, 0xF1C8);
             }
             if (func_08864348(self->unk80, 0, 164.0f)) {
                 func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
                 func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)self, 0x22, 0, 0, 0x444, 0x9F5);
+                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0x444, 0x9F5);
             }
         } else {
             if (func_08864348(self->unk80, 0, 78.0f)) {
                 func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
                 func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)self, 0x22, 0, 0,
+                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
                               (u16)(s32)(0.5f + 65536.0f * (f32)((self->unk322 & 1) * 2) / 360.0f), 0);
             }
             if (func_08864348(self->unk80, 0, 120.0f)) {
                 func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
                 func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)self, 0x22, 0, 0,
+                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
                               (u16)(s32)(0.5f + 65536.0f * (f32)((self->unk322 & 1) * 2) / 360.0f), 0xF1C8);
             }
             if (func_08864348(self->unk80, 0, 164.0f)) {
                 func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
                 func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)self, 0x22, 0, 0,
+                func_09B63D30(D_09C18FD0, self, 0x22, 0, 0,
                               (u16)(s32)(0.5f + 65536.0f * (f32)((self->unk322 & 1) * 2) / 360.0f), 0x9F5);
             }
         }
@@ -245,7 +245,7 @@ void func_09D26568_em40(UnkObj_A *self) {
             self->unk1D5++;
             self->unk4B4 = 0;
             self->unk35E = 0;
-            func_09D1CDC8_em40((UnkObj_A *)self);
+            func_09D1CDC8_em40(self);
         }
         break;
     }

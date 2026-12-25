@@ -22,10 +22,10 @@ extern char D_09D2DB80_em17[];
 extern char D_09D2DB82_em17[];
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
-extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
+extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
-extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
+extern void func_09B63E40(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32, s32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09D1E7B8_em17(Unk09AC46B0 *);
 extern void func_09D2B860_em17(Unk09AC46B0 *);
@@ -54,7 +54,7 @@ void func_09D22C00_em17(Unk09AC46B0 *p, s32 idx) {
         p->unk280 = 0;
         break;
     case 1:
-        if (func_09AD95B8((UnkObj_A *)p, 0xE38, 2, 6, 5) != 0) {
+        if (func_09AD95B8(p, 0xE38, 2, 6, 5) != 0) {
             if (p->unk1E8 == 0x16) {
                 p->unk1D5 = 3;
             } else {
@@ -73,7 +73,7 @@ void func_09D22C00_em17(Unk09AC46B0 *p, s32 idx) {
         }
         if (func_08864348(136.0f, p->unk80, 0)) {
             func_09D2B860_em17(p);
-            func_09B63E40(D_09C18FD0, (UnkObj_A *)p, 0x22, 4, 1, 0, 0, 8);
+            func_09B63E40(D_09C18FD0, p, 0x22, 4, 1, 0, 0, 8);
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk410 &= ~2;
@@ -83,7 +83,7 @@ void func_09D22C00_em17(Unk09AC46B0 *p, s32 idx) {
         break;
     case 3:
         if (p->unk1E8 == 0x16 && frame_scaled(p, (f32)(u32)*(u16 *)(D_09D2DB80_em17 + idx * 4))) {
-            func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0xD, 0, *(u16 *)(D_09D2DB82_em17 + idx * 4), 0);
+            func_09B63D30(D_09C18FD0, p, 0x22, 0xD, 0, *(u16 *)(D_09D2DB82_em17 + idx * 4), 0);
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk410 &= ~2;

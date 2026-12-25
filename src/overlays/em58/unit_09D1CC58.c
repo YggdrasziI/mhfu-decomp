@@ -19,7 +19,7 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09D1B788_em58(Unk09AC46B0 *obj);
 
-void func_09D1CC58_em58(UnkObj_A *p)
+void func_09D1CC58_em58(Unk09AC46B0 *p)
 {
     s32 i;
     UnkObj_A *e;
@@ -29,7 +29,7 @@ void func_09D1CC58_em58(UnkObj_A *p)
         p->unk1D5++;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        func_09AC5228(p, 1, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 1, 0, 0);
         break;
     case 1:
         if (p->unk6DB != 0) {
@@ -37,7 +37,7 @@ void func_09D1CC58_em58(UnkObj_A *p)
             do {
                 e = func_088DCEBC(D_09A4F0C4, i);
                 if (e != 0 && p->unk29A == e->unk29A) {
-                    func_09D1B788_em58((Unk09AC46B0 *)p);
+                    func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)p);
                     break;
                 }
                 i++;

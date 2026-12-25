@@ -14,7 +14,7 @@ typedef struct Vec {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern void func_09AD9508(UnkObj_A *);
+extern void func_09AD9508(Unk09AC46B0 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
 extern void func_09D25AE8_em82(Unk09AC46B0 *);
@@ -79,23 +79,23 @@ void func_09D1CD68_em82(Unk09AC46B0 *s, s32 a1, u8 a2) {
     case 41: case 42: case 43: case 44: case 45: case 46: case 47:
     case 50: case 51: case 52: case 53: case 54: case 55: case 56:
     case 57: case 58: case 59: case 60: case 61: case 62:
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 7:
         *(u8 *)(w + 0x39) = 0;
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 8: case 14: case 20: case 26:
         *(u8 *)(w + 0x39) = 1;
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 9: case 15: case 21: case 27:
         *(u8 *)(w + 0x39) = 2;
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 10: case 16: case 22: case 28:
         *(u8 *)(w + 0x39) = 3;
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         break;
     case 11: case 17: case 23: case 29:
         *(u8 *)(w + 0x39) = 3;
@@ -107,7 +107,7 @@ void func_09D1CD68_em82(Unk09AC46B0 *s, s32 a1, u8 a2) {
         *(u8 *)(w + 0x39) = 1;
         break;
     case 2:
-        func_09AD9508((UnkObj_A *)s);
+        func_09AD9508(s);
         p = func_088DCEBC(D_09A4F0C4, s->unk542);
         if (p == 0) {
             *(s32 *)&s->unk76C = 0x451C4000;

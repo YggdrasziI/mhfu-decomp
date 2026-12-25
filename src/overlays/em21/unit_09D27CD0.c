@@ -11,16 +11,16 @@ extern void func_09D25920_em21(Unk09AC46B0 *p);
 extern void func_09D25B48_em21(Unk09AC46B0 *p);
 extern void func_09D26630_em21(Unk09AC46B0 *p);
 
-void func_09D27CD0_em21(char *p) {
-    switch (*(u8 *)(p + 0x299)) {
+void func_09D27CD0_em21(Unk09AC46B0 *p) {
+    switch (p->unk299) {
     case 0:
-        func_09D25920_em21((Unk09AC46B0 *)p);
+        func_09D25920_em21((Unk09AC46B0 *)(char *)p);
         break;
     case 1:
-        func_09D25B48_em21((Unk09AC46B0 *)p);
+        func_09D25B48_em21((Unk09AC46B0 *)(char *)p);
         break;
     case 2:
-        func_09D26630_em21((Unk09AC46B0 *)p);
+        func_09D26630_em21((Unk09AC46B0 *)(char *)p);
         break;
     }
 }

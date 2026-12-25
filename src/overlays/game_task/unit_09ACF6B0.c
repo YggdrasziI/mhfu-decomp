@@ -190,7 +190,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 extern s32 func_09AB9FC8_game_task(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 
-void func_09ACF6B0_game_task(UnkObj_A *self, s32 *out, f32 dy, f32 dx) {
+void func_09ACF6B0_game_task(Unk09AC46B0 *self, s32 *out, f32 dy, f32 dx) {
     Vec t;
     Vec a;
     Vec b;
@@ -203,7 +203,7 @@ void func_09ACF6B0_game_task(UnkObj_A *self, s32 *out, f32 dy, f32 dx) {
     if (self->unk542 == 0xFF) {
         return;
     }
-    func_09AB9FC8_game_task(self, self->unk542, &t, 0);
+    func_09AB9FC8_game_task((UnkObj_A *)self, self->unk542, &t, 0);
     vec_copy(&a, (Vec *)((char *)self + 0x200));
     vec_copy(&b, &t);
     a.y = 0.0f;

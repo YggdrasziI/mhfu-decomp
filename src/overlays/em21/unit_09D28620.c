@@ -28,7 +28,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09D28620_em21(UnkObj_A *obj, f32 f) {
+void func_09D28620_em21(Unk09AC46B0 *obj, f32 f) {
     Vec v;
 
     if (obj->unk29A == D_089CC438->unk6AF0E) {

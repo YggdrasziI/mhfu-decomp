@@ -13,7 +13,7 @@ typedef float f32;
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0[];
-extern void func_09AD0B88(UnkObj_A *p);
+extern void func_09AD0B88(Unk09AC46B0 *p);
 extern u8 func_09AD8338(UnkObj_A *p);
 extern void func_09ACC640(Unk09AC46B0 *p);
 extern void func_09ACF688(UnkObj_A *p);
@@ -30,7 +30,7 @@ void func_09D1A950_em58(Unk09AC46B0 *p, s32 a1, u8 a2) {
     case 0:
         p->unk2B8 = 0;
         *(u8 *)(q + 0) = 3;
-        func_09AD0B88((UnkObj_A *)p);
+        func_09AD0B88(p);
         p->unk414 = 600;
         /* fallthrough */
     case 1:
@@ -57,7 +57,7 @@ void func_09D1A950_em58(Unk09AC46B0 *p, s32 a1, u8 a2) {
         *(u8 *)(q + 0x44) = 0;
         *(u8 *)(q + 0x3E) = 0;
         *(u8 *)(q + 0) = 3;
-        func_09AD0B88((UnkObj_A *)p);
+        func_09AD0B88(p);
         p->unk414 = 600;
         r = (char *)&D_09BB89B0[p->unk1E8].unk110[15];
         if (func_09AD8338((UnkObj_A *)p) == 1) {

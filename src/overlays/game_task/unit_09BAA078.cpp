@@ -127,7 +127,7 @@ void func_09BAA078_game_task(Unk09A652A0 *p, s32 arg1) {
                 }
                 if ((p->unk484 & 0x4000) && p->unk55A >= 0x4B) {
                     if (*(u32 *)&p->unk480 & 0xF00000) {
-                        a = *(u16 *)((char *)p + 0x49C) + 0x4000;
+                        a = p->unk49C + 0x4000;
                         if (D_089CC438->unk6ADE4 == 1) {
                             a = a - (p->unk1F4 - 0x4000 - func_088147C8(D_089CBBE4));
                         }
@@ -152,13 +152,13 @@ void func_09BAA078_game_task(Unk09A652A0 *p, s32 arg1) {
                 case 1: {
                     s32 v = p->unk1F4 + 0x2000;
                     p->unk1F4 = v;
-                    *(s16 *)((char *)p + 0x320) = v;
+                    p->unk320 = v;
                     break;
                 }
                 case 2: {
                     s32 v = p->unk1F4 - 0x2000;
                     p->unk1F4 = v;
-                    *(s16 *)((char *)p + 0x320) = v;
+                    p->unk320 = v;
                     break;
                 }
                 }

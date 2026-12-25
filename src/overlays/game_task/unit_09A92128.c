@@ -22,7 +22,7 @@ typedef unsigned int u32;
 
 extern u8 func_08864408(float, char *, s32);
 
-s16 func_09A92128_game_task(UnkObj_A *p, s32 a1) {
+s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
     s16 ret = 2;
 
     switch (p->unk1E8) {

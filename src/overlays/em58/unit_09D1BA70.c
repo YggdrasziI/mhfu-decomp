@@ -6,29 +6,29 @@
 
 typedef unsigned char u8;
 
-extern void func_09D1B7C8_em58(void *p);
-extern void func_09D1B7D0_em58(UnkObj_A *p);
+extern void func_09D1B7C8_em58(Unk09AC46B0 *p);
+extern void func_09D1B7D0_em58(Unk09AC46B0 *p);
 extern void func_09D1B850_em58(void *p);
 extern void func_09D1B918_em58(void *p);
-extern void func_09D1B9F0_em58(UnkObj_A *p);
+extern void func_09D1B9F0_em58(Unk09AC46B0 *p);
 
-void func_09D1BA70_em58(void *p)
+void func_09D1BA70_em58(Unk09AC46B0 *p)
 {
-    switch (*(u8 *) ((char *) p + 0x299)) {
+    switch (p->unk299) {
     case 0:
         func_09D1B7C8_em58(p);
         break;
     case 1:
-        func_09D1B7D0_em58((UnkObj_A *)p);
+        func_09D1B7D0_em58(p);
         break;
     case 2:
-        func_09D1B850_em58(p);
+        func_09D1B850_em58((void *)p);
         break;
     case 3:
-        func_09D1B918_em58(p);
+        func_09D1B918_em58((void *)p);
         break;
     case 4:
-        func_09D1B9F0_em58((UnkObj_A *)p);
+        func_09D1B9F0_em58(p);
         break;
     }
 }

@@ -44,7 +44,7 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09D26BA8_em20(UnkObj_A *p) {
+void func_09D26BA8_em20(Unk09AC46B0 *p) {
     Mtx m;
     Vec off;
     Vec pos;
@@ -54,22 +54,22 @@ void func_09D26BA8_em20(UnkObj_A *p) {
         (p->unk1D5)++;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09ABAEF0(p);
-        func_09AC5228(p, 0x3F, 0, 0);
+        func_09ABAEF0((UnkObj_A *)p);
+        func_09AC5228((UnkObj_A *)p, 0x3F, 0, 0);
         off.y = 90.0f;
         off.x = 0.0f;
         off.z = 0.0f;
-        mtx_copy(&m, func_08865F68(p, 0x27));
+        mtx_copy(&m, func_08865F68((UnkObj_A *)p, 0x27));
         vec_xform(&m, &off, &off);
         pos.x = m.m[12] + off.x;
         pos.y = m.m[13] + off.y;
         pos.z = m.m[14] + off.z;
-        func_09C58D68(p, 0, 10, 0, &pos, 1.0f);
+        func_09C58D68((UnkObj_A *)p, 0, 10, 0, &pos, 1.0f);
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             (p->unk1D5)++;
-            func_09D27448_em20((Unk09AC46B0 *)p);
+            func_09D27448_em20((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

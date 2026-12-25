@@ -44,7 +44,7 @@ extern float D_09D28E28_em58[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, Vec *);
 
-void func_09D1AF88_em58(UnkObj_A *p) {
+void func_09D1AF88_em58(Unk09AC46B0 *p) {
     Vec pos;
     Ent e;
     s8 mode;
@@ -84,7 +84,7 @@ void func_09D1AF88_em58(UnkObj_A *p) {
         e.v18 = p->unk29A;
         e.v1A = 1;
         e.v1C = 0;
-        func_08865F24(p, &pos, k->key);
+        func_08865F24((UnkObj_A *)p, &pos, k->key);
         pos.y = p->unk2CC;
         e.kind = 2;
         e.count = k->count;

@@ -24,7 +24,7 @@ extern void func_09AC8DE0_game_task(UnkObj_A *, s32 *);
 extern void func_09AF1808_game_task(UnkObj_A *, f32);
 extern void func_09AE93E8_game_task(Unk09AC46B0 *);
 
-void func_09AEB160_game_task(UnkObj_A *p)
+void func_09AEB160_game_task(Unk09AC46B0 *p)
 {
     Sub *s = (Sub *)p->unk790;
     u8 st = p->unk1D5;
@@ -34,8 +34,8 @@ void func_09AEB160_game_task(UnkObj_A *p)
         p->unk1D5 = st + 1;
         p->unk410 &= ~2;
         p->unk280 = 4;
-        func_09AC5228_game_task(p, 0x68, 0, 0);
-        func_08865E40(p);
+        func_09AC5228_game_task((UnkObj_A *)p, 0x68, 0, 0);
+        func_08865E40((UnkObj_A *)p);
         p->unk248 = 20.0f;
         p->unk244 = 2.0f;
         p->unk254 = 4.0f;
@@ -44,7 +44,7 @@ void func_09AEB160_game_task(UnkObj_A *p)
         break;
     case 1:
         s->f24 = p->unk1F4;
-        func_09AC8DE0_game_task(p, &s->f20);
+        func_09AC8DE0_game_task((UnkObj_A *)p, &s->f20);
         if (p->unk244 > 50.0f) {
             p->unk244 = 50.0f;
             p->unk254 = 0.0f;
@@ -54,15 +54,15 @@ void func_09AEB160_game_task(UnkObj_A *p)
             if (p->unk204 > d) {
                 p->unk204 = d;
                 p->unk1D5++;
-                func_09AC5228_game_task(p, 0x86, 0, 0);
-                func_09AF1808_game_task(p, 8.0f);
+                func_09AC5228_game_task((UnkObj_A *)p, 0x86, 0, 0);
+                func_09AF1808_game_task((UnkObj_A *)p, 8.0f);
             }
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09AE93E8_game_task((Unk09AC46B0 *)p);
+            func_09AE93E8_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

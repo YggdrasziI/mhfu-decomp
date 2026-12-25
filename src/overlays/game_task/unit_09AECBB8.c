@@ -12,7 +12,7 @@ typedef unsigned int u32;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AE93E8_game_task(Unk09AC46B0 *);
 
-void func_09AECBB8_game_task(UnkObj_A *p)
+void func_09AECBB8_game_task(Unk09AC46B0 *p)
 {
     switch (p->unk1D5) {
     case 0:
@@ -25,7 +25,7 @@ void func_09AECBB8_game_task(UnkObj_A *p)
     case 1:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            func_09AE93E8_game_task((Unk09AC46B0 *)p);
+            func_09AE93E8_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

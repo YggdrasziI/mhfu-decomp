@@ -25,7 +25,7 @@ extern void func_09D1A3D0_em01(Unk09AC46B0 *, u8);
 extern void func_09AD10A0(Unk09AC46B0 *, char *);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
-extern void func_09AD8880(UnkObj_A *, s32, char *);
+extern void func_09AD8880(Unk09AC46B0 *, s32, char *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -102,7 +102,7 @@ void func_09D1D908_em01(Unk09AC46B0 *o) {
         }
         o->unk76A = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
-        func_09AD8880((UnkObj_A *)o, 0xE1, D_09D355A0_em01);
+        func_09AD8880(o, 0xE1, D_09D355A0_em01);
         *(s32 *)(p + 0x40) = o->unk1F0;
         *(s32 *)(p + 0x44) = o->unk1F4;
         *(s32 *)(p + 0x48) = 0;

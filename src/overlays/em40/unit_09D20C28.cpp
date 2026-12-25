@@ -20,8 +20,8 @@ extern "C" {
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
-void func_09D1C988_em40(UnkObj_A *p, u8 a);
-s32 func_09D1CCA0_em40(UnkObj_A *p);
+void func_09D1C988_em40(Unk09AC46B0 *p, u8 a);
+s32 func_09D1CCA0_em40(Unk09AC46B0 *p);
 
 void func_09D20C28_em40(Unk09AC46B0 *p) {
     char *q = p->unk790;
@@ -33,7 +33,7 @@ void func_09D20C28_em40(Unk09AC46B0 *p) {
         ((char *)p)[0x280] = 2;
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x5A, 0, 0);
-        func_09D1C988_em40((UnkObj_A *)p, 9);
+        func_09D1C988_em40(p, 9);
         q[0x18] = 0;
         break;
     case 1:
@@ -55,7 +55,7 @@ void func_09D20C28_em40(Unk09AC46B0 *p) {
             }
             p->unk1F8 = *(u16 *)&p->unk1F8;
         }
-        if ((u8)func_09D1CCA0_em40((UnkObj_A *)p)) {
+        if ((u8)func_09D1CCA0_em40(p)) {
             p->unk1D5 += 1;
             func_08865E40((UnkObj_A *)p);
             p->unk414 = 300;

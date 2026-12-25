@@ -45,9 +45,9 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1C880_em40(UnkObj_A *, s32);
+extern void func_09D1C880_em40(Unk09AC46B0 *, s32);
 extern void func_08865E40(UnkObj_A *);
-extern void func_09D1CDD8_em40(UnkObj_A *, u8);
+extern void func_09D1CDD8_em40(Unk09AC46B0 *, u8);
 
 static inline f32 dist_xz(Vec *a, Vec *b) {
     Vec ta;
@@ -60,7 +60,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1FB28_em40(UnkObj_A *o) {
+void func_09D1FB28_em40(Unk09AC46B0 *o) {
     char *p = o->unk790;
     u8 st = o->unk1D5;
     f32 d;
@@ -80,12 +80,12 @@ void func_09D1FB28_em40(UnkObj_A *o) {
         *(s32 *)(p + 0x38) = 0;
         func_09ACF980((UnkObj_A *)o, p + 0x30, 0.0f, 0.0f);
         func_09AC8CF8((UnkObj_A *)o, p + 0x30);
-        func_09D1C880_em40((UnkObj_A *)o, 1);
+        func_09D1C880_em40(o, 1);
         d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
         if (--o->unk414 <= 0 || d <= 10.0f * o->unk248) {
             o->unk1D5 += 1;
             func_08865E40((UnkObj_A *)o);
-            func_09D1CDD8_em40((UnkObj_A *)o, 0);
+            func_09D1CDD8_em40(o, 0);
         }
         break;
     }

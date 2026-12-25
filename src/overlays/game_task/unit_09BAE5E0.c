@@ -65,7 +65,7 @@ void func_09BAE5E0_game_task(Unk09A652A0 *p, s32 kind, s32 mode) {
     s32 i;
     Range *r;
 
-    *(u16 *)((char *)p + 0x468) = 2;
+    p->unk468 = 2;
     if (p->unk1D7 > 0) {
         p->unk1D7 = p->unk1D7 - 1;
     }

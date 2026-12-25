@@ -16,26 +16,26 @@ extern void func_09AC7378(UnkObj_A *, s32);
 extern void func_09AC73B0(UnkObj_A *, s32);
 extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 
-void func_09D1FA30_em15(UnkObj_A *p) {
+void func_09D1FA30_em15(Unk09AC46B0 *p) {
     u8 st;
 
     st = p->unk1D5;
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        func_09AC7378(p, 0);
-        func_09AC73B0(p, 0);
+        func_09AC7378((UnkObj_A *)p, 0);
+        func_09AC73B0((UnkObj_A *)p, 0);
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09AC5228(p, 0x3B, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x3B, 0, 0);
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09D1EBE8_em15((Unk09AC46B0 *)p);
+            func_09D1EBE8_em15((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

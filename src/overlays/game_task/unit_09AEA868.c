@@ -16,24 +16,24 @@ extern void func_09AE93A8_game_task(Unk09AC46B0 *);
  *
  * Three-step state machine on the byte at +0x1D5 (meaning is a hypothesis).
  */
-void func_09AEA868_game_task(UnkObj_A *obj) {
+void func_09AEA868_game_task(Unk09AC46B0 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5 += 1;
         obj->unk410 &= ~2;
         obj->unk280 = 0;
-        func_09AC5228_game_task(obj, 4, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)obj, 4, 0, 0);
         break;
     case 1:
-        if (func_09AD9A10_game_task(obj, 0x40, 0) == 1) {
+        if (func_09AD9A10_game_task((UnkObj_A *)obj, 0x40, 0) == 1) {
             obj->unk1D5 += 1;
-            func_09AC5228_game_task(obj, 0x85, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)obj, 0x85, 0, 0);
         }
         break;
     case 2:
         if ((s32)((obj->unkBC & 1) != 0) == 0) {
             obj->unk1D5 += 1;
-            func_09AE93A8_game_task((Unk09AC46B0 *)obj);
+            func_09AE93A8_game_task((Unk09AC46B0 *)(UnkObj_A *)obj);
         }
         break;
     }

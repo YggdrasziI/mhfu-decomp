@@ -142,7 +142,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {
                 continue;
             }
             if ((bool)(e->unk638 & 4) == 1 && e->unk50A == 1 &&
-                *(u16 *)((char *)e + 0x50C) == 0 && arg1->unk1E6 == e->unk50E &&
+                e->unk50C == 0 && arg1->unk1E6 == e->unk50E &&
                 e->unk4B9 == 1) {
                 found = 1;
                 break;

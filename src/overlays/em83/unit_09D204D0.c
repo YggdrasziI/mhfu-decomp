@@ -12,8 +12,8 @@ typedef unsigned int u32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
-extern void func_09AD0A38(UnkObj_A *);
-extern void func_09AD0B88(UnkObj_A *);
+extern void func_09AD0A38(Unk09AC46B0 *);
+extern void func_09AD0B88(Unk09AC46B0 *);
 extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
 
 void func_09D204D0_em83(Unk09AC46B0 *p) {
@@ -25,8 +25,8 @@ void func_09D204D0_em83(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x64, 0, 0);
         func_09D1E958_em83(p, 4, 0);
-        func_09AD0A38((UnkObj_A *)p);
-        func_09AD0B88((UnkObj_A *)p);
+        func_09AD0A38(p);
+        func_09AD0B88(p);
         break;
     case 1:
         if (p->unk6DB != 0) {

@@ -30,11 +30,11 @@ void func_09A79CD0_game_task(Unk09A652A0 *p) {
         }
         if (++p->unk15FC >= 2) {
             func_09A75930_game_task((Unk09A652A0 *)(char *)p, 0x45E, 2, 0);
-            *(s16 *)((char *)p + 0x13C0) += 0x1518;
+            p->unk13C0 += 0x1518;
             D_08A62C7C->unk67E += 1;
             p->unk120C = 2;
-            *(u8 *)((char *)p + 0x3D4) = 10;
-            *(s16 *)((char *)p + 0x3D6) = 0x1518;
+            p->unk3D4 = 10;
+            p->unk3D6 = 0x1518;
             func_09C60CA0((char *)p, 0, 2, 10, 0, 4.0f);
             *(u8 *)(((char *)p->unk1214) + 0x3D4) = 10;
             *(s16 *)(((char *)p->unk1214) + 0x3D6) = 0x1518;

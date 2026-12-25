@@ -46,7 +46,7 @@ extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09C97368_game_sub(Obj *o) {
     s32 i;
@@ -58,7 +58,7 @@ void func_09C97368_game_sub(Obj *o) {
             for (i = 0; i < 5; i++) {
                 e = o->ent[i];
                 if (e != 0 && (s32)((e->flags & 4) != 0) == 0) {
-                    func_0884CBD8(D_089CBFFC, 5, (char *)e, (char *)e + 0x10, 0);
+                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)e, (char *)e + 0x10, 0);
                 }
             }
         }

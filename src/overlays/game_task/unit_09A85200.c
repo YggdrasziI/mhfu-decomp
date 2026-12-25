@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09A85200_game_task.
  */
 
+#include "unk_objects.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -141,18 +143,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-typedef struct Task {
-    char pad0[0x1F4];
-    s32 unk1F4;
-    char pad1F8[0x200 - 0x1F8];
-    f32 unk200;
-    f32 unk204;
-    f32 unk208;
-    char pad20C[0x320 - 0x20C];
-    u16 unk320;
-} Task;
-
-s32 func_09A85200_game_task(Task *t, Vec *p, s32 step, u8 back) {
+s32 func_09A85200_game_task(Unk09A652A0 *t, Vec *p, s32 step, u8 back) {
     s32 cur;
     s32 tgt;
     s32 d;

@@ -79,13 +79,13 @@ extern "C" void func_09BA8350_game_task(Unk09A652A0 *p, s32 kind) {
             p->unk1D5 = 2;
             func_088D5C74((UnkObj_A *)p, 0x57C, 2, 0);
             func_09B62E48_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 0x16, 0);
-            SH((char *)p, 0x468) = 0x3C;
+            p->unk468 = 0x3C;
             break;
         case 1:
             p->unk1D5++;
             p->unk410 |= 8;
             func_088D5C74((UnkObj_A *)p, 0x3F2, 2, 0);
-            SH((char *)p, 0x468) = 0x3C;
+            p->unk468 = 0x3C;
             break;
         case 2:
             p->unk1D5 = 2;

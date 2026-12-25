@@ -1,6 +1,7 @@
 /* unit_09C98818: 0x09C98818-0x09C988FC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C98818_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 
 /* func_09C98818_game_sub: when the member pointer at obj + 0x4C equals a
@@ -32,7 +33,7 @@ extern "C" {
 
 extern s16 D_09CF3348_game_sub[];
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09C98818_game_sub(char *obj) {
     PMF pm = &C::m;
@@ -48,7 +49,7 @@ void func_09C98818_game_sub(char *obj) {
             h = *(char **)p;
             if (h != 0) {
                 if ((s32)((*(s32 *)(h + 4) & 4) != 0) == 0) {
-                    func_0884CBD8(D_089CBFFC, 7, h, h + 0x10, 0);
+                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)h, h + 0x10, 0);
                 }
             }
         }

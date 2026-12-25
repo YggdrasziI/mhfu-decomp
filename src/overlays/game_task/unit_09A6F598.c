@@ -14,16 +14,16 @@ extern u8 D_08960BA7[];
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D27F4(UnkObj_A *);
 
-s32 func_09A6F598_game_task(u8 *p, s32 idx)
+s32 func_09A6F598_game_task(Unk09A652A0 *p, s32 idx)
 {
     s32 n;
 
-    if (p[0x4E9] != 6) {
+    if (((u8 *)p)[0x4E9] != 6) {
         return 2;
     }
     n = D_089786B4[(u8)idx * 2];
     if ((u8)func_088D6A1C((UnkObj_A *)p, 0xD9) == 0) {
-        n -= D_08960BA7[*(u16 *)(p + 0x4EA) * 28];
+        n -= D_08960BA7[p->unk4EA * 28];
         if ((u8)func_088D27F4((UnkObj_A *)p) == 1) {
             n -= 1;
         }

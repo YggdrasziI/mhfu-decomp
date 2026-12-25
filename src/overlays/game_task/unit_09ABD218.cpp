@@ -89,16 +89,16 @@ extern "C" u8 *func_09ABD218_game_task(Unk09AC46B0 *p, u8 *q) {
     if (n > 0) do {
         switch (k) {
         case 1:
-            *(u8 *)((char *)p + 0x4B6) = v;
+            p->unk4B6 = v;
             break;
         case 2:
-            *(u8 *)((char *)p + 0x52B) = v;
+            p->unk52B = v;
             break;
         case 3:
             *(s8 *)((char *)p + 0x4B4) = (s8)v;
             break;
         case 4:
-            *(u8 *)((char *)p + 0x52E) = v;
+            p->unk52E = v;
             break;
         case 5:
             ((VObj *)(char *)p)->vfunc_94(v);

@@ -1,6 +1,7 @@
 /* unit_09C38988: 0x09C38988-0x09C38A58, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C38988_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 
 /*
@@ -24,14 +25,14 @@ extern Rec5 D_09CD37B0_game_sub;
 extern Rec5 D_09CD37D0_game_sub;
 void func_09AB1420(Unk09C121B0 *base, u8 id, void *a, Rec5 *out);
 
-void func_09C38988_game_sub(char *p, void *a, Rec5 *out)
+void func_09C38988_game_sub(UnkObj_A *p, void *a, Rec5 *out)
 {
-    switch ((u8)p[0x1E9]) {
+    switch ((u8)((char *)p)[0x1E9]) {
     case 0:
         *out = D_09CD37B0_game_sub;
         break;
     case 1:
-        func_09AB1420(D_09C121B0, (u8)p[0x1E8], a, out);
+        func_09AB1420(D_09C121B0, (u8)((char *)p)[0x1E8], a, out);
         break;
     case 2:
         *out = D_09CD37D0_game_sub;

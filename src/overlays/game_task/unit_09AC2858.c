@@ -7,9 +7,9 @@
 /* func_09AC2858_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-extern void func_09AD0B88_game_task(UnkObj_A *a, s32 b);
+extern void func_09AD0B88_game_task(Unk09AC46B0 *a, s32 b);
 
 s32 func_09AC2858_game_task(Unk09AC46B0 *a, s32 b) {
-    func_09AD0B88_game_task((UnkObj_A *)a, b);
+    func_09AD0B88_game_task(a, b);
     return b;
 }

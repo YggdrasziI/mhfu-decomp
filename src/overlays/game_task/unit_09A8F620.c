@@ -32,7 +32,7 @@ void func_09A8F620_game_task(Unk09A652A0 *arg0)
         arg0->unk1D5 = arg0->unk1D5 + 1;
         func_08865CEC((UnkObj_A *)arg0, 0);
         arg0->unk410 &= ~8;
-        *(s16 *)((char *)arg0 + 0x468) = 0;
+        arg0->unk468 = 0;
         func_088D5C74((UnkObj_A *)arg0, 0x1A, 4, 0);
         func_09A6F4C0_game_task((UnkObj_A *)arg0, 0, 0, 1);
         arg0->unk414 = 300;
@@ -44,7 +44,7 @@ void func_09A8F620_game_task(Unk09A652A0 *arg0)
             func_09C9A5F0(0, arg0);
         }
         func_09A908F0_game_task(arg0);
-        *(s16 *)((char *)arg0 + 0x320) = arg0->unk1F4;
+        arg0->unk320 = arg0->unk1F4;
         func_09C97020(arg0, 0);
         return;
     case 1:

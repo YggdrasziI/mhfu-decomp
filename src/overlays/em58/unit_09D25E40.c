@@ -20,11 +20,11 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C32B90(Unk09D19760 *, u8);
 extern void func_09C56ED8(Obj *);
 
-void func_09D25E40_em58(UnkObj_A *ent) {
+void func_09D25E40_em58(Unk09AC46B0 *ent) {
     Obj *o;
     Unk09D19760 *g;
 
-    if ((u8)func_08865BAC(ent) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C32B90(D_09D19760, ent->unk1E8);
         if (o != 0) {
             func_09C56ED8(o);

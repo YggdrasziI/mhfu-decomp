@@ -12,7 +12,7 @@ typedef struct Vec {
 
 extern Unk089CC438 *D_089CC438;
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
-extern void func_09D27D70_em21(UnkObj_A *p, s32 a1, s32 a2);
+extern void func_09D27D70_em21(Unk09AC46B0 *p, s32 a1, s32 a2);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -28,7 +28,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09D28470_em21(UnkObj_A *p, f32 f) {
+void func_09D28470_em21(Unk09AC46B0 *p, f32 f) {
     Unk089CC438 *g = D_089CC438;
     Vec v;
 

@@ -23,12 +23,12 @@ char *func_08864440(UnkObj_A *arg0) {
     *(char **)arg0 = &D_089BAB44;
     *(s32 *)((char *)arg0 + 0x1C4) = 0;
     *(s32 *)((char *)arg0 + 0x1C8) = 0;
-    *(s8 *)((char *)arg0 + 0x1D7) = 0;
-    *(s8 *)((char *)arg0 + 0x1D6) = 0;
-    *(s8 *)((char *)arg0 + 0x1D5) = 0;
-    *(s8 *)((char *)arg0 + 0x1D4) = 0;
+    arg0->unk1D7 = 0;
+    arg0->unk1D6 = 0;
+    arg0->unk1D5 = 0;
+    arg0->unk1D4 = 0;
     arg0->unk414 = 0;
-    *(s8 *)((char *)arg0 + 0x1E9) = 3;
+    arg0->unk1E9 = 3;
     arg0->unk410 = 0;
     sp14.a = D_089A6048.a;
     sp14.b = D_089A6048.b;

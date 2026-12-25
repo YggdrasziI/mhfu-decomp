@@ -31,11 +31,11 @@ extern u8 func_08864348(char *, s32, f32);
 extern void func_08869564(Unk08A62C7C *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1B788_em58(Unk09AC46B0 *p);
-extern void func_09D20FE8_em58(UnkObj_A *p);
-extern void func_09D211D0_em58(UnkObj_A *p);
-extern void func_09D212C0_em58(UnkObj_A *p);
+extern void func_09D20FE8_em58(Unk09AC46B0 *p);
+extern void func_09D211D0_em58(Unk09AC46B0 *p);
+extern void func_09D212C0_em58(Unk09AC46B0 *p);
 
-void func_09D1DB28_em58(UnkObj_A *p, s32 kind) {
+void func_09D1DB28_em58(Unk09AC46B0 *p, s32 kind) {
     char *q = p->unk790;
 
     switch (p->unk1D5) {
@@ -45,10 +45,10 @@ void func_09D1DB28_em58(UnkObj_A *p, s32 kind) {
         p->unk280 = 2;
         func_09AC5228((UnkObj_A *)p, 0x24, 0, 0);
         p->unk414 = 450;
-        func_09D211D0_em58((UnkObj_A *)p);
+        func_09D211D0_em58(p);
         break;
     case 1:
-        func_09D212C0_em58((UnkObj_A *)p);
+        func_09D212C0_em58(p);
         if (func_08864348(p->unk80, 0, 170.0f)) {
             if (kind == 0) {
                 func_08813024(D_089CBBE4, 2, (UnkObj_A *)p, 2);
@@ -60,7 +60,7 @@ void func_09D1DB28_em58(UnkObj_A *p, s32 kind) {
                     }
                     D_089CC438->unk38F = *(s8 *)(q + 1);
                 }
-                func_09D20FE8_em58((UnkObj_A *)p);
+                func_09D20FE8_em58(p);
             }
         }
         if (--p->unk414 <= 0) {
@@ -69,10 +69,10 @@ void func_09D1DB28_em58(UnkObj_A *p, s32 kind) {
         }
         break;
     case 2:
-        func_09D212C0_em58((UnkObj_A *)p);
+        func_09D212C0_em58(p);
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             (p->unk1D5)++;
-            func_09D1B788_em58((Unk09AC46B0 *)p);
+            func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

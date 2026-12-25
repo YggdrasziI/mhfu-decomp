@@ -6,13 +6,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void func_09ABAEF0(UnkObj_A *);
-extern void func_09D1CDC8_em40(UnkObj_A *);
+extern void func_09D1CDC8_em40(Unk09AC46B0 *);
 
-void func_09D26000_em40(UnkObj_A *o) {
+void func_09D26000_em40(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        func_09ABAEF0(o);
+        func_09ABAEF0((UnkObj_A *)o);
         break;
     case 1:
         if ((s32)((o->unkBC & 1) != 0) == 0) {

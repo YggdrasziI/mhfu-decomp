@@ -38,7 +38,7 @@ void func_09AA48F0_game_task(Unk09A652A0 *o)
         func_09A6F4C0_game_task(o, 0, 0, 0);
         func_08865CEC(o, 0);
         if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
-            func_09AAB080_game_task(o);
+            func_09AAB080_game_task((Unk09A652A0 *)o);
         }
         func_09AAD280_game_task(o);
         break;

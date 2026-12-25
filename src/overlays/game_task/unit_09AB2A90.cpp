@@ -24,7 +24,7 @@ extern "C" s32 func_09AB14E8_game_task(Unk09C121B0 *, UnkObj_A *);
 extern "C" char *func_0886A87C(char *, u8);
 extern "C" void func_09AB2CC8_game_task(Unk09C121B0 *, UnkObj_A *, char *);
 extern "C" s32 func_088855D0(Unk08A62D8C *, s32);
-extern "C" s32 func_09ACBF40_game_task(char *);
+extern "C" s32 func_09ACBF40_game_task(UnkObj_A *);
 extern "C" void func_09AC4CA8_game_task(Unk09AC46B0 *);
 
 extern "C" void func_09AB2A90_game_task(Unk09C121B0 *a, UnkObj_A *p) {
@@ -37,7 +37,7 @@ extern "C" void func_09AB2A90_game_task(Unk09C121B0 *a, UnkObj_A *p) {
     e[0x34] = p->unk1E6;
     func_09AB2CC8_game_task(a, p, e);
     p->unk5F6 = func_088855D0(D_08A62D8C, p->unk1E8);
-    p->unk5F4 = func_09ACBF40_game_task((char *)p);
+    p->unk5F4 = func_09ACBF40_game_task(p);
     func_09AC4CA8_game_task((Unk09AC46B0 *)p);
     p->unk4 |= 4;
 }

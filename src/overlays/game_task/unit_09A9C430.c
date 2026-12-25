@@ -121,7 +121,7 @@ void func_09A9C430_game_task(Unk09A652A0 *o, s32 kind)
         if (o->unk244 < 0.0f) {
             if (func_09AA8CB0_game_task((UnkObj_A *)o, &tmp, 55.0f, 180.0f, 30.0f) != 0
                 && o->unk2E4 > 0 && SB((char *)o, 0x675) < 0x15) {
-                UH((char *)o, 0x320) = o->unk1F4;
+                o->unk320 = o->unk1F4;
                 func_09A67778_game_task((UnkObj_A *)o, 0, 0x1B, 4);
             } else if (o->unk2CC >= o->unk204) {
                 o->unk204 = o->unk2CC;

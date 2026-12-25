@@ -22,7 +22,7 @@ extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(Ent *, s32, f32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
-extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 extern void func_09D2EC88_em01(Unk09AC46B0 *, u8);
 extern u8 func_08864408(Ent *, s32, f32);
 extern s32 func_09D2EFC8_em01(Unk09AC46B0 *);
@@ -69,7 +69,7 @@ void func_09D22128_em01(Unk09AC46B0 *p, s32 dir) {
         if (func_08864348((Ent *)p->unk80, 0, 90.0f)) {
             func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
             func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
-            func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0, 2, 0x2222, 0);
+            func_09B63D30(D_09C18FD0, p, 0x22, 0, 2, 0x2222, 0);
         }
         if (func_08864408((Ent *)p->unk80, 0, 76.0f)) {
             p->unk280 = 2;

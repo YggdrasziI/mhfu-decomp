@@ -51,7 +51,7 @@ void func_09A90348_game_task(Unk09A652A0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
-        if (B((char *)o, 0x4E0) == 0) {
+        if (o->unk4E0 == 0) {
             func_088D5C74((UnkObj_A *)o, 0x35, 4, 0);
         } else {
             func_088D5C74((UnkObj_A *)o, 0x3B, 4, 0);

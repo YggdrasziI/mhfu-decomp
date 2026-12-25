@@ -63,7 +63,7 @@ void func_09A9F7E8_game_task(Unk09A652A0 *p, s32 arg1) {
     case 0:
         p->unk1D5 = p->unk1D5 + 1;
         p->unk1D6 = 0;
-        *(s16 *)((char *)p + 0x468) = 0;
+        p->unk468 = 0;
         func_09A8B618_game_task((UnkObj_A *)p, 6);
         func_09A6F4C0_game_task((UnkObj_A *)p, 0, 0, 0);
         func_09A6A498_game_task((UnkObj_A *)p, -0x4B);
@@ -120,12 +120,12 @@ void func_09A9F7E8_game_task(Unk09A652A0 *p, s32 arg1) {
                     if (p->unk1D6 == 2) {
                         s32 v = p->unk1F4 + 0x2000;
                         p->unk1F4 = v;
-                        *(s16 *)((char *)p + 0x320) = v;
+                        p->unk320 = v;
                     }
                     if (p->unk1D6 == 3) {
                         s32 v = p->unk1F4 - 0x2000;
                         p->unk1F4 = v;
-                        *(s16 *)((char *)p + 0x320) = v;
+                        p->unk320 = v;
                     }
                     if (p->unk1E8 == 4) {
                         func_09BA8ED0_game_task(p);

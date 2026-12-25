@@ -3,6 +3,7 @@
  * Same code as func_09CBCAA8_game_sub (src/overlays/game_sub/unit_09CBCAA8.cpp)
  * with other symbols.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 
 /* func_09D639E8_stage210: compares the member-function pointer at 0x1C with
@@ -26,7 +27,7 @@ extern F2 D_09D64E50_stage210;
 extern f32 D_09D64E58_stage210;
 extern s32 __ptmf_cmpr(char *, f32 *);
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09D639E8_stage210(char *arg0) {
     PMF pm;
@@ -38,7 +39,7 @@ void func_09D639E8_stage210(char *arg0) {
     p->c = D_09D64E58_stage210;
     eq = *(PMF *)(arg0 + 0x1C) == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, arg0, arg0 + 0x40, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)arg0, arg0 + 0x40, 0);
     }
 }
 }

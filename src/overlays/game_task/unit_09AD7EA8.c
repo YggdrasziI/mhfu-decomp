@@ -13,7 +13,7 @@ typedef unsigned char u8;
 extern Unk09A4F06C *D_09A4F06C;
 extern u8 func_088CDA74(Unk09A4F06C *);
 
-s32 func_09AD7EA8_game_task(UnkObj_A *arg0) {
+s32 func_09AD7EA8_game_task(Unk09AC46B0 *arg0) {
     if (arg0->unk6DB != 0 && arg0->unk1D5 > 0) {
         if (func_088CDA74(D_09A4F06C) == 1) {
             return 1;

@@ -25,7 +25,7 @@ extern "C" void func_09A87068_game_task(Unk09A652A0 *p) {
         if (p->unk11B4 == 0) {
             p->unk11B4 = 9000;
             if (*(u16 *)(((char *)p->unk1214) + 0x10F8) <= 0) {
-                if (func_088900C4(D_08A631A0, 1) % 100 < *(s8 *)((char *)p + 0x120A)) {
+                if (func_088900C4(D_08A631A0, 1) % 100 < p->unk120A) {
                     p->unk10F8 = 300;
                 }
             }

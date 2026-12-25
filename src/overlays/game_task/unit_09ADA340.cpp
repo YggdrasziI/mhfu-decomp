@@ -28,7 +28,7 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE50BC;
 extern u16 D_09CE52D4;
 
-extern s32 func_0886A8AC(Unk08A62C7C *, char *);
+extern s32 func_0886A8AC(Unk08A62C7C *, Unk09AC46B0 *);
 extern void func_09AC6A60_game_task(Unk09AC46B0 *);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
@@ -57,7 +57,7 @@ void func_09ADA340_game_task(Unk09AC46B0 *p) {
     s32 idx;
     u16 k;
 
-    func_0886A8AC(D_08A62C7C, (char *)p);
+    func_0886A8AC(D_08A62C7C, (Unk09AC46B0 *)p);
     func_09AC6A60_game_task((Unk09AC46B0 *)p);
     p->vfunc_78();
     B(p, 0x4B5) = 0;

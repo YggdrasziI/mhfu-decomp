@@ -70,7 +70,7 @@ void func_09A91030_game_task(UnkObj_A *p) {
             c = (UnkObj_A *)func_09AB2958_game_task(D_09C121B0_game_task, &prm);
             if (c != 0) {
                 *(s32 *)((char *)c + 0x7B4) = p->unk1E6;
-                *(s16 *)((char *)c + 0x4AE) = 0xFF;
+                c->unk4AE = 0xFF;
                 *(char **)((char *)p + 0x560) = (char *)c;
                 r = c->unk1E8;
             }

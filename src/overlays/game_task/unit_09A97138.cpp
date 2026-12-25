@@ -37,9 +37,9 @@ extern Unk09D19760 *D_09D19760;
 extern void func_08862BB8(char *, u16, u8);
 extern u8 func_08864408(char *, s32, float);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
-extern void func_088D168C(char *arg0);
+extern void func_088D168C(Unk09A652A0 *arg0);
 extern void func_088D18F0(char *arg0, float *arg1, s32 arg2);
-extern void func_088D1978(char *arg0, u16 arg1);
+extern void func_088D1978(Unk09A652A0 *arg0, u16 arg1);
 extern void func_09A97F70_game_task(Unk09A652A0 *, float *, u8, s16);
 extern void func_09A981D8_game_task(Unk09A652A0 *, u16);
 extern void func_09A98A10_game_task(Unk09A652A0 *, s32);
@@ -215,7 +215,7 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
         return;
     case 0x32A:
         if (func_08864408(arg0->unk80, 0, 22.0f) == 0) {
-            func_088D1978((char *)arg0, 0x32A);
+            func_088D1978(arg0, 0x32A);
         }
         return;
     case 0x3F1:
@@ -296,7 +296,7 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
         func_088D18F0((char *)arg0, mtx, 0x95);
         return;
     default:
-        func_088D168C((char *)arg0);
+        func_088D168C(arg0);
         return;
     }
 }

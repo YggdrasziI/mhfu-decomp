@@ -23,7 +23,7 @@ s32 func_0888E494(char *arg0) {
     if (func_088DA324((UnkObj_A *)s1, (UnkObj_A *)s1) == 1 && *(u8 *)(s0 + 0x8C) != 0) {
         return 1;
     }
-    if (func_0884FA5C(D_089CC438, 1) == 1 || *(u8 *)((char *)s1 + 0x552) != 0) {
+    if (func_0884FA5C(D_089CC438, 1) == 1 || s1->unk552 != 0) {
         return 0;
     }
     if (func_09A6ED48((UnkObj_A *)s1) == 1) {

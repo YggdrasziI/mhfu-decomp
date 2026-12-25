@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACBF40_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACBF40_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -12,15 +13,15 @@ typedef unsigned short u16;
 extern s32 D_089ABD18[][2];
 extern s32 D_089ABD1C[][2];
 
-s32 func_09ACBF40_game_task(char *obj) {
-    s32 idx = *(u8 *)(obj + 0x1E8);
+s32 func_09ACBF40_game_task(UnkObj_A *obj) {
+    s32 idx = obj->unk1E8;
     s32 b = D_089ABD1C[idx][0];
     s32 r = 0;
     s32 v;
     u16 w;
 
     if (b != 0) {
-        v = *(u16 *)(obj + 0x274);
+        v = obj->unk274;
         if (v == 0) {
             r = 0;
         } else {

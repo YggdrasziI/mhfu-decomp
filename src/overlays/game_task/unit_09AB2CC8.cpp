@@ -33,7 +33,7 @@ void func_09AB2CC8_game_task(Unk09C121B0 *arg0, UnkObj_A *obj, char *arg2) {
     } else {
         o->unk29A = D_089CC438->unk6AF0E;
     }
-    *(s32 *)((char *)o + 0x494) = *(s32 *)(arg2 + 0xC);
+    o->unk494 = *(s32 *)(arg2 + 0xC);
     o->unk498 = *(s32 *)(arg2 + 0x10);
     *(s32 *)((char *)o + 0x49C) = *(s32 *)(arg2 + 0x14);
     *(s8 *)((char *)o + 0x492) = *(s8 *)(arg2 + 0x6);

@@ -106,7 +106,7 @@ void func_09A77750_game_task(Unk09A652A0 *s, u8 mode) {
     s->unk298 = 0;
     s->unk280 = 0;
     s->unk120C = 0;
-    *(s16 *)((char *)s + 0x468) = 0;
+    s->unk468 = 0;
     s->unk15FE = 0;
     s->unk35E = 0;
     s->unk2BA = 0;

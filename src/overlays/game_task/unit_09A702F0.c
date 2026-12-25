@@ -10,19 +10,19 @@ typedef unsigned char u8;
 
 extern s32 func_09A8B888_game_task(UnkObj_A *);
 
-void func_09A702F0_game_task(char *p)
+void func_09A702F0_game_task(Unk09A652A0 *p)
 {
-    if (*(u32 *)(p + 0x484) & 0x200) {
-        *(u32 *)(p + 0x11B0) = 0;
-        *(u32 *)(p + 0x111C) &= ~0x2000;
-    } else if (*(u32 *)(p + 0x480) & 0x200) {
-        if ((s32)((*(u32 *)(p + 0x410) & 8) != 0) == 1 && (u8)func_09A8B888_game_task((UnkObj_A *)p) == 0) {
-            if (++*(u32 *)(p + 0x11B0) >= 10) {
-                *(u32 *)(p + 0x11B0) = 10;
-                *(u32 *)(p + 0x111C) &= ~0x2000;
+    if (p->unk484 & 0x200) {
+        p->unk11B0 = 0;
+        p->unk111C &= ~0x2000;
+    } else if (*(u32 *)&p->unk480 & 0x200) {
+        if ((s32)((p->unk410 & 8) != 0) == 1 && (u8)func_09A8B888_game_task((UnkObj_A *)p) == 0) {
+            if (++p->unk11B0 >= 10) {
+                p->unk11B0 = 10;
+                p->unk111C &= ~0x2000;
             }
         } else {
-            *(u32 *)(p + 0x11B0) = 0;
+            p->unk11B0 = 0;
         }
     }
 }

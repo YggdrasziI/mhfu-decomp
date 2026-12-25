@@ -39,7 +39,7 @@ void func_09BA1F60_game_task(Unk09A652A0 *p, s32 idx) {
     f32 hi;
     s32 v;
 
-    S16((char *)p, 0x468) = 2;
+    p->unk468 = 2;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
@@ -48,7 +48,7 @@ void func_09BA1F60_game_task(Unk09A652A0 *p, s32 idx) {
         func_09A6F4C0_game_task((UnkObj_A *)p, 0, 1, 0);
         p->unk410 |= 8;
         p->unk614 |= 0x800;
-        S16((char *)p, 0x672) = 0;
+        p->unk672 = 0;
         U8((char *)p, 0x60E) = 0;
         p->unk414 = 0x5A;
         if ((u8)func_088D6A1C((UnkObj_A *)p, 0xD7) == 1) {
@@ -151,7 +151,7 @@ void func_09BA1F60_game_task(Unk09A652A0 *p, s32 idx) {
                 }
                 if (p->unk1D6 == 0) {
                     p->unk69C = 0.5f;
-                    S16((char *)p, 0x672) += 1;
+                    p->unk672 += 1;
                     if (--p->unk414 <= 0) {
                         p->unk1D6 = 1;
                     }

@@ -14,9 +14,9 @@ extern char D_09D326D8_em20[];
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09AD9DD0(UnkObj_A *, char *);
 extern u8 func_09AD9DE0(UnkObj_A *, char *);
-extern void func_09D1C5D0_em20(UnkObj_A *);
+extern void func_09D1C5D0_em20(Unk09AC46B0 *);
 
-void func_09D1EDD0_em20(UnkObj_A *p) {
+void func_09D1EDD0_em20(Unk09AC46B0 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {
@@ -24,12 +24,12 @@ void func_09D1EDD0_em20(UnkObj_A *p) {
         p->unk1D5 = s + 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AD9DD0(p, D_09D326D8_em20);
+        func_09AD9DD0((UnkObj_A *)p, D_09D326D8_em20);
         break;
     case 1:
-        if ((u8)func_09AD9DE0(p, D_09D326D8_em20) == 1) {
+        if ((u8)func_09AD9DE0((UnkObj_A *)p, D_09D326D8_em20) == 1) {
             p->unk1D5 += 1;
-            func_08865A9C(p, 0x20000);
+            func_08865A9C((UnkObj_A *)p, 0x20000);
             func_09D1C5D0_em20(p);
         }
         break;

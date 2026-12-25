@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A96FB8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A96FB8_game_task (game_task.ovl, ULES01213)
  *
@@ -42,8 +43,8 @@ static inline void vec_set(float *dst, float x, float y, float z) {
     }
 }
 
-void func_09A96FB8_game_task(char *arg0, Key4 *arg1, float *arg2) {
-    float t = 10.0f - (float)*(s16 *)(arg0 + 0x610);
+void func_09A96FB8_game_task(Unk09A652A0 *arg0, Key4 *arg1, float *arg2) {
+    float t = 10.0f - (float)arg0->unk610;
     for (;; arg1++) {
         if (is_end(arg1->t)) {
             vec_set(arg2, arg1->x, arg1->y, arg1->z);

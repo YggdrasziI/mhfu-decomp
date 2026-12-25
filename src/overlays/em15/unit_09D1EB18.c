@@ -10,12 +10,12 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_09D1E730_em15(UnkObj_A *);
-extern u8 func_09D1E900_em15(UnkObj_A *);
-extern u8 func_09D1EA30_em15(UnkObj_A *);
+extern s32 func_09D1E730_em15(Unk09AC46B0 *);
+extern u8 func_09D1E900_em15(Unk09AC46B0 *);
+extern u8 func_09D1EA30_em15(Unk09AC46B0 *);
 extern void func_09AC8DE0(UnkObj_A *, char *);
 
-u8 func_09D1EB18_em15(UnkObj_A *p) {
+u8 func_09D1EB18_em15(Unk09AC46B0 *p) {
     char *s = (char *)p + 0x790;
     u8 r = 0;
     s16 *h;
@@ -31,11 +31,11 @@ u8 func_09D1EB18_em15(UnkObj_A *p) {
     }
     h = (s16 *)(s + 8);
     *h = *h + (s32)*(f32 *)((char *)p + 0x94);
-    if (*(u8 *)((char *)p + 0x280) == 2) {
+    if (p->unk280 == 2) {
         *(s32 *)(s + 0x20) = 0;
-        *(s32 *)(s + 0x24) = *(s32 *)((char *)p + 0x1F4);
+        *(s32 *)(s + 0x24) = p->unk1F4;
         *(s32 *)(s + 0x28) = 0;
-        func_09AC8DE0(p, s + 0x20);
+        func_09AC8DE0((UnkObj_A *)p, s + 0x20);
     }
     return r;
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A84238_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_main.h"
 
@@ -41,7 +42,7 @@ typedef struct Self {
 
 #define SLOTS(s) (((Self *)(s))->slots)
 
-void func_09A84238_game_task(char *self) {
+void func_09A84238_game_task(Unk09A652A0 *self) {
     s32 k;
     bool f3;
     s32 j5;
@@ -61,7 +62,7 @@ void func_09A84238_game_task(char *self) {
         if (e == 0) {
             continue;
         }
-        if ((s32)(*(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A)) != 1) {
+        if ((s32)(self->unk29A == *(u16 *)(e + 0x29A)) != 1) {
             continue;
         }
         if (*(u8 *)(e + 0x298) == 5) {
@@ -70,7 +71,7 @@ void func_09A84238_game_task(char *self) {
         if (*(u8 *)(e + 0x3CF) == 2) {
             found = 1;
             for (j1 = 0; j1 < 20; j1++) {
-                if (SLOTS(self)[j1].p == e && SLOTS(self)[j1].a == 1) {
+                if (SLOTS((char *)self)[j1].p == e && SLOTS((char *)self)[j1].a == 1) {
                     found = 0;
                     break;
                 }
@@ -80,13 +81,13 @@ void func_09A84238_game_task(char *self) {
             }
             f2 = 0;
             for (j2 = 0; j2 < 20; j2++) {
-                if (SLOTS(self)[j2].p == e) {
-                    if ((s32)(func_088900C4(D_08A631A0, 1) % 100) < *(s8 *)(self + 0x11F9)) {
-                        SLOTS(self)[j2].b = 1;
+                if (SLOTS((char *)self)[j2].p == e) {
+                    if ((s32)(func_088900C4(D_08A631A0, 1) % 100) < self->unk11F9) {
+                        SLOTS((char *)self)[j2].b = 1;
                     } else {
-                        SLOTS(self)[j2].b = 0;
+                        SLOTS((char *)self)[j2].b = 0;
                     }
-                    SLOTS(self)[j2].a = 1;
+                    SLOTS((char *)self)[j2].a = 1;
                     f2 = 1;
                     break;
                 }
@@ -95,22 +96,22 @@ void func_09A84238_game_task(char *self) {
                 continue;
             }
             for (j3 = 0; j3 < 20; j3++) {
-                if (SLOTS(self)[j3].p == 0) {
-                    if ((s32)(func_088900C4(D_08A631A0, 1) % 100) < *(s8 *)(self + 0x11F9)) {
-                        SLOTS(self)[j3].b = 1;
+                if (SLOTS((char *)self)[j3].p == 0) {
+                    if ((s32)(func_088900C4(D_08A631A0, 1) % 100) < self->unk11F9) {
+                        SLOTS((char *)self)[j3].b = 1;
                     } else {
-                        SLOTS(self)[j3].b = 0;
+                        SLOTS((char *)self)[j3].b = 0;
                     }
-                    SLOTS(self)[j3].p = e;
-                    SLOTS(self)[j3].a = 1;
+                    SLOTS((char *)self)[j3].p = e;
+                    SLOTS((char *)self)[j3].a = 1;
                     break;
                 }
             }
         } else {
             f3 = 0;
             for (j4 = 0; j4 < 20; j4++) {
-                if (SLOTS(self)[j4].p == e) {
-                    SLOTS(self)[j4].a = 0;
+                if (SLOTS((char *)self)[j4].p == e) {
+                    SLOTS((char *)self)[j4].a = 0;
                     f3 = 1;
                     break;
                 }
@@ -119,9 +120,9 @@ void func_09A84238_game_task(char *self) {
                 continue;
             }
             for (j5 = 0; j5 < 20; j5++) {
-                if (SLOTS(self)[j5].p == 0) {
-                    SLOTS(self)[j5].p = e;
-                    SLOTS(self)[j5].a = 0;
+                if (SLOTS((char *)self)[j5].p == 0) {
+                    SLOTS((char *)self)[j5].p = e;
+                    SLOTS((char *)self)[j5].a = 0;
                     break;
                 }
             }
@@ -129,7 +130,7 @@ void func_09A84238_game_task(char *self) {
     }
 
     for (k = 0; k < 20; k++) {
-        char *p = SLOTS(self)[k].p;
+        char *p = SLOTS((char *)self)[k].p;
         if (p == 0) {
             continue;
         }
@@ -137,7 +138,7 @@ void func_09A84238_game_task(char *self) {
         for (j6 = 0; j6 < 20; j6++) {
             e = get_entry(D_09C121B0_game_task, j6);
             if (p == e) {
-                if ((s32)(*(u16 *)(self + 0x29A) == *(u16 *)(e + 0x29A)) == 1 &&
+                if ((s32)(self->unk29A == *(u16 *)(e + 0x29A)) == 1 &&
                     *(u8 *)(e + 0x298) != 5) {
                     f4 = 0;
                     break;
@@ -145,7 +146,7 @@ void func_09A84238_game_task(char *self) {
             }
         }
         if (f4 == 1) {
-            SLOTS(self)[k].p = 0;
+            SLOTS((char *)self)[k].p = 0;
         }
     }
 }

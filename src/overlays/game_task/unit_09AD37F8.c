@@ -27,7 +27,7 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern u8 func_09AD7708_game_task(UnkObj_A *p, unsigned short arg1);
 
-void func_09AD37F8_game_task(UnkObj_A *p, s16 v) {
+void func_09AD37F8_game_task(Unk09AC46B0 *p, s16 v) {
     Ent *e = (Ent *)D_09BB89B0_game_task[p->unk1E8].unk1A8[1];
     f32 r;
     s32 lvl;
@@ -36,7 +36,7 @@ void func_09AD37F8_game_task(UnkObj_A *p, s16 v) {
         if (p->unk1E8 == 0x34 || p->unk1E8 == 0x55) {
             r = (f32)(p->unk494 * 100 / p->unk4A4);
         } else if (p->unk1E8 == 0x35) {
-            if ((u8)func_09AD7708_game_task(p, 2) == 1) {
+            if ((u8)func_09AD7708_game_task((UnkObj_A *)p, 2) == 1) {
                 return;
             }
             r = (f32)(p->unk2E4 * 100 / p->unk41E);
@@ -67,12 +67,12 @@ void func_09AD37F8_game_task(UnkObj_A *p, s16 v) {
             lvl = 10;
         }
         if (p->unk1E8 == 0x36 || p->unk1E8 == 0x3C) {
-            if ((u8)func_09AD7708_game_task(p, 0) == 1) {
+            if ((u8)func_09AD7708_game_task((UnkObj_A *)p, 0) == 1) {
                 v += v;
             }
         }
         if ((u32)(p->unk1E8 - 0x40) < 2) {
-            if ((u8)func_09AD7708_game_task(p, 0) == 1) {
+            if ((u8)func_09AD7708_game_task((UnkObj_A *)p, 0) == 1) {
                 v += v;
             }
         }

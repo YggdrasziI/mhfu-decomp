@@ -30,7 +30,7 @@ void func_09A68600_game_task(Unk09A652A0 *p) {
     p->unk410 &= ~2;
     p->unk614 &= ~0x800;
     if (p->unk1E8 != 9) {
-        H((void *)p, 0x672) = 0;
+        p->unk672 = 0;
     }
     H((void *)p, 0x1138) = 0;
     p->unk94 = 2.0f;

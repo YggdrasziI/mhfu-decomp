@@ -19,21 +19,21 @@ extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B65808(Unk09C18FD0 *, UnkObj_A *, s32);
+extern void func_09B65808(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
 extern void func_09D1B788_em58(Unk09AC46B0 *p);
 extern void func_09D216F8_em58(UnkObj_A *p, s8 a1, s32 a2, f32 f);
 extern void func_09D217C8_em58(UnkObj_A *p);
-extern void func_09D25E40_em58(UnkObj_A *ent);
+extern void func_09D25E40_em58(Unk09AC46B0 *ent);
 
-void func_09D1E4C0_em58(UnkObj_A *p, s32 dir) {
+void func_09D1E4C0_em58(Unk09AC46B0 *p, s32 dir) {
     u8 s = p->unk1D5;
 
     switch (s) {
     case 0:
         p->unk1D5 = s + 1;
         p->unk414 = 240;
-        func_09AC5228(p, 0x28, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0x28, 0, 0);
         break;
     case 1:
         if ((u8)func_08864348(94.0f, p->unk80, 0) == 1) {
@@ -41,7 +41,7 @@ void func_09D1E4C0_em58(UnkObj_A *p, s32 dir) {
         }
         if (func_08864408(130.0f, p->unk80, 0)) {
             p->unk1D5 += 1;
-            func_09B658B8(D_09C18FD0, p, 0, 0, 0, 0);
+            func_09B658B8(D_09C18FD0, (UnkObj_A *)p, 0, 0, 0, 0);
             func_09B65808(D_09C18FD0, p, 0x10);
         }
         break;
@@ -57,15 +57,15 @@ void func_09D1E4C0_em58(UnkObj_A *p, s32 dir) {
         p->unk414 -= 1;
         if (p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x29, 0, 0);
-            func_09D216F8_em58(p, 2, 0x2D, 10000.0f);
+            func_09AC5228((UnkObj_A *)p, 0x29, 0, 0);
+            func_09D216F8_em58((UnkObj_A *)p, 2, 0x2D, 10000.0f);
         }
         break;
     case 3:
-        func_09D217C8_em58(p);
+        func_09D217C8_em58((UnkObj_A *)p);
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1B788_em58((Unk09AC46B0 *)p);
+            func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

@@ -7,13 +7,13 @@ typedef unsigned char u8;
 
 extern Unk09C18FD0 *D_09C18FD0;
 
-extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
 
 void func_09D1F998_em02(Unk09AC46B0 *p, s32 a, s32 b) {
     if (p->unk1E8 == 0x47) {
         func_09B658B8(D_09C18FD0, (UnkObj_A *)p, 0xD, 0, a, b);
     } else {
-        func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x33, 0xB, 0, a, b);
+        func_09B63D30(D_09C18FD0, p, 0x33, 0xB, 0, a, b);
     }
 }

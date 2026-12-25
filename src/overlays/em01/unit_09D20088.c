@@ -11,7 +11,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
+extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
 
@@ -21,7 +21,7 @@ void func_09D20088_em01(Unk09AC46B0 *p) {
 
     switch (st) {
     case 0:
-        if (func_09AD95B8((UnkObj_A *)p, 0xE38, 3, 6, 5) != 0) {
+        if (func_09AD95B8(p, 0xE38, 3, 6, 5) != 0) {
             p->unk1D5 += 1;
             p->unk280 = 0;
             p->unk410 &= ~2;

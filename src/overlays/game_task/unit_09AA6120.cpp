@@ -81,7 +81,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-extern "C" s32 func_09AA6120_game_task(UnkObj_A *self) {
+extern "C" s32 func_09AA6120_game_task(Unk09A652A0 *self) {
     s32 i;
     UnkObj_A *e;
     f32 d;
@@ -120,11 +120,11 @@ extern "C" s32 func_09AA6120_game_task(UnkObj_A *self) {
             continue;
         }
         if (func_088568AC(D_089CC438, e->unk5CA) == 0) {
-            if (func_088D722C(self) & 0xFF) {
+            if (func_088D722C((UnkObj_A *)self) & 0xFF) {
                 self->unk5CA = e->unk5CA;
                 self->unk5CC = e->unk5CC;
-                ((VObj *)self)->vfunc_54(7, e->unk1E6, 0, 0);
-                func_09A67778_game_task(self, 0, 0x68, 0);
+                ((VObj *)(UnkObj_A *)self)->vfunc_54(7, e->unk1E6, 0, 0);
+                func_09A67778_game_task((UnkObj_A *)self, 0, 0x68, 0);
                 return 1;
             }
             func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA8C));
@@ -133,9 +133,9 @@ extern "C" s32 func_09AA6120_game_task(UnkObj_A *self) {
             if (func_08856920(D_089CC438, e->unk5CA) >= e->unk5CC) {
                 self->unk5CA = e->unk5CA;
                 self->unk5CC = e->unk5CC;
-                ((VObj *)self)->vfunc_54(7, e->unk1E6, 0, 0);
+                ((VObj *)(UnkObj_A *)self)->vfunc_54(7, e->unk1E6, 0, 0);
                 self->unk5EE = D_089CC438->unk420;
-                func_09A67778_game_task(self, 0, 0x68, 0);
+                func_09A67778_game_task((UnkObj_A *)self, 0, 0x68, 0);
                 return 1;
             }
             func_08830728(D_089CBBEC, 1, 0xF, *(s16 *)&e->unk5CA);

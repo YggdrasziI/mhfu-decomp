@@ -17,7 +17,7 @@ extern void func_09AD7A08(Unk09AC46B0 *, Vec4 *, s32);
 extern void func_09D1EC28_em15(Unk09AC46B0 *);
 
 /* func_09D23A88_em15 (em15.ovl, ULES01213) */
-void func_09D23A88_em15(UnkObj_A *p) {
+void func_09D23A88_em15(Unk09AC46B0 *p) {
     Vec4 pos;
 
     p->unk529 = 5;
@@ -27,21 +27,21 @@ void func_09D23A88_em15(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        func_09AC5228(p, 0x6E, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0x6E, 0, 0);
         break;
     case 1:
         if ((s32)((p->unkFC & 1) != 0) == 0) {
             pos = *(Vec4 *)&p->unk200;
             pos.v[1] = p->unk2CC;
-            func_09AD7A08((Unk09AC46B0 *)p, &pos, 0);
+            func_09AD7A08((Unk09AC46B0 *)(UnkObj_A *)p, &pos, 0);
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x6F, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x6F, 0, 0);
         }
         break;
     case 2:
         if ((s32)((p->unkFC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1EC28_em15((Unk09AC46B0 *)p);
+            func_09D1EC28_em15((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

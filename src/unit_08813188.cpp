@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++ (notes/COMPILER.md).
  */
+#include "unk_objects.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -15,8 +16,8 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-void func_08813188(Unk089CBBE4 *arg0, char *arg1) {
-    if ((*(u16 *)(arg1 + 0x1E6) == D_089CC438->unk28) == 1) {
+void func_08813188(Unk089CBBE4 *arg0, Unk09A652A0 *arg1) {
+    if ((arg1->unk1E6 == D_089CC438->unk28) == 1) {
         arg0->unkA81 = 1;
     }
 }

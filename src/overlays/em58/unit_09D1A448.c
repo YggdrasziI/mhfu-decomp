@@ -17,7 +17,7 @@ typedef struct {
 
 extern Pair *D_09D28DE8_em58[];
 
-u8 func_09D1A448_em58(UnkObj_A *self) {
+u8 func_09D1A448_em58(Unk09AC46B0 *self) {
     char *s = self->unk790;
     Pair *tbl = D_09D28DE8_em58[*(u8 *)((char *)self + 0x7CF)];
     u8 r = 0;

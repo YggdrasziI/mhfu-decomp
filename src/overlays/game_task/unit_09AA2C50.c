@@ -93,7 +93,7 @@ void func_09AA2C50_game_task(Unk09A652A0 *arg0, s32 arg1) {
             }
             arg0->unk1D6 = 0;
         }
-        *(u8 *)((char *)arg0 + 0x55E) = 0;
+        arg0->unk55E = 0;
         if ((s32)(arg0->unk1E6 == D_089CC438->unk28) == 1) {
             func_08883988(D_08A62D8C, 0, 0x23, 0, 0, 0, 0, 0, 0);
         }

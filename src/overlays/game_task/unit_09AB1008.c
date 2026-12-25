@@ -12,7 +12,7 @@ typedef unsigned char u8;
 
 extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09AB1008_game_task(char *self) {
     char *owner = *(char **)(self + 0xC);
@@ -22,6 +22,6 @@ void func_09AB1008_game_task(char *self) {
     }
     if ((u8)func_08865BAC((UnkObj_A *)owner) == 1) {
         char *p = *(char **)(self + 0x44);
-        func_0884CBD8(D_089CBFFC, 7, p, p + 0x10, 0);
+        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 0);
     }
 }

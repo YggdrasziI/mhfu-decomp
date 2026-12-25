@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA6B88_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_game.h"
 
@@ -37,7 +38,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-s32 func_09AA6B88_game_task(char *self) {
+s32 func_09AA6B88_game_task(Unk09A652A0 *self) {
     s32 i;
     char *e;
     f32 d;
@@ -56,7 +57,7 @@ s32 func_09AA6B88_game_task(char *self) {
         if (*(u8 *)(e + 0x790) != 1) {
             continue;
         }
-        dist3((Vec *)(e + 0x200), (Vec *)(self + 0x200), &d);
+        dist3((Vec *)(e + 0x200), (Vec *)((char *)self + 0x200), &d);
         if (d <= 300.0f) {
             return 1;
         }

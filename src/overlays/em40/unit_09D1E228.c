@@ -9,15 +9,15 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1CDC8_em40(UnkObj_A *);
+extern void func_09D1CDC8_em40(Unk09AC46B0 *);
 
-void func_09D1E228_em40(UnkObj_A *self) {
+void func_09D1E228_em40(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;
         self->unk280 = 0;
         self->unk410 &= ~2;
-        func_09AC5228(self, 0x64, 0, 0);
+        func_09AC5228((UnkObj_A *)self, 0x64, 0, 0);
         break;
     case 1:
         if ((s32)((self->unkFC & 1) != 0) == 0) {

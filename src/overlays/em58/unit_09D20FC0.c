@@ -21,7 +21,7 @@ typedef struct {
 extern void func_09D21B58_em58(Unk09AC46B0 *self);
 
 void func_09D20FC0_em58(Unk09AC46B0 *self) {
-    Sub790 *sub = (Sub790 *)((u8 *)self + 0x790);
+    Sub790 *sub = (Sub790 *)(self->unk790);
 
     if (self->unk324 != sub->unk8) {
         sub->unkA = 0;

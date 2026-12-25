@@ -32,7 +32,7 @@ extern "C" {
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 u8 func_09AD9B50(UnkObj_A *p, u16 a1, s32 a2);
-void func_09D22238_em20(UnkObj_A *p, s32 idx);
+void func_09D22238_em20(Unk09AC46B0 *p, s32 idx);
 void func_09D1C5D8_em20(Unk09AC46B0 *p, u8 a1);
 
 }
@@ -52,7 +52,7 @@ extern "C" void func_09D1F870_em20(Unk09AC46B0 *p) {
         *(u8 *)(s + 0x48) = 0;
         break;
     case 1:
-        func_09D22238_em20((UnkObj_A *)p, 1);
+        func_09D22238_em20(p, 1);
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
             ((Obj *)(UnkObj_A *)p)->v88(2, 1, 1);
@@ -63,7 +63,7 @@ extern "C" void func_09D1F870_em20(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        func_09D22238_em20((UnkObj_A *)p, 1);
+        func_09D22238_em20(p, 1);
         func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x24), 1);
         break;
     }

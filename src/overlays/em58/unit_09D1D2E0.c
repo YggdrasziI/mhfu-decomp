@@ -25,7 +25,7 @@ typedef struct Motion {
 
 extern Key *D_09D27540_em58[];
 
-s32 func_09D1D2E0_em58(UnkObj_A *self, s32 idx) {
+s32 func_09D1D2E0_em58(Unk09AC46B0 *self, s32 idx) {
     Motion *m;
     s32 ret;
     s32 i;

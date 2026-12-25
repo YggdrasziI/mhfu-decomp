@@ -25,7 +25,7 @@ extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09D21F78_em75(char *o) {
     PMF pm = &C::v6;
@@ -35,7 +35,7 @@ void func_09D21F78_em75(char *o) {
         if ((u8)func_08865BAC((UnkObj_A *)*(char **)(o + 0xC)) == 1 && *(u8 *)(o + 0x420) != 0) {
             char *p = *(char **)(o + 0x44);
 
-            func_0884CBD8(D_089CBFFC, 7, p, p + 0x10, 1);
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 1);
         }
     }
 }

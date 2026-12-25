@@ -1,6 +1,7 @@
 /* unit_09AF51C8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF51C8_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 
 typedef int s32;
@@ -49,10 +50,10 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09AF51C8_lobby_task(Obj *o) {
     if (o->h38 <= o->life) {
-        func_0884CBD8(D_089CBFFC, 5, o->node, o->node + 0x10, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)o->node, o->node + 0x10, 0);
     }
 }

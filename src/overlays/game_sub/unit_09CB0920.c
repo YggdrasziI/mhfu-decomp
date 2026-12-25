@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB0920_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 
 /* func_09CB0920_game_sub (game_sub.ovl, ULES01213)
@@ -16,7 +17,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 typedef struct Ent {
     s32 e00;
@@ -37,10 +38,10 @@ void func_09CB0920_game_sub(char *p)
             }
             switch (i) {
             case 0: case 1: case 2: case 3: case 4: case 5:
-                func_0884CBD8(D_089CBFFC, 6, o, o + 0x10, 0);
+                func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)o, o + 0x10, 0);
                 break;
             case 6: case 7: case 8: case 9:
-                func_0884CBD8(D_089CBFFC, 7, o, o + 0x10, 0);
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)o, o + 0x10, 0);
                 break;
             }
         }

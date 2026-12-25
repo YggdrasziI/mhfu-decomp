@@ -59,6 +59,6 @@ extern "C" void func_09BA8E40_game_task(Unk09A652A0 *p) {
     } else if (p->unk1120 == 4) {
         func_09AA6D70_game_task((char *)p, 2);
         func_09AA7480_game_task(p, 0);
-        B((char *)p, 0x674) |= 1;
+        p->unk674 |= 1;
     }
 }

@@ -9,7 +9,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-void func_09ADA700_game_task(UnkObj_A *p) {
+void func_09ADA700_game_task(Unk09AC46B0 *p) {
     p->unk638 |= 0x8000;
     p->unk575 = 0;
     p->unk276 = 0;

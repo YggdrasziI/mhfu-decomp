@@ -38,7 +38,7 @@ void func_09AFE9B8_game_task(UnkObj_A *self) {
                 continue;
             }
             if (p->unk1E8 == 0x46
-                && *(s16 *)((char *)p + 0x4AE) == 2
+                && p->unk4AE == 2
                 && (unsigned)(p->unk298 - 4) < 2) {
                 *(u8 *)(sub + 0x51) = 1;
                 return;

@@ -19,7 +19,7 @@ extern u8 func_09B31D38_game_task(UnkObj_A *p);
 extern void func_09B31A10_game_task(Unk09AC46B0 *p, s32 a1, s32 a2);
 extern void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern u8 func_08864348(float, char *, s32);
-extern void func_09B63E40_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
+extern void func_09B63E40_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32, s32);
 
 void func_09B39C08_game_task(Unk09AC46B0 *p, s32 arg) {
     if ((u8)func_09B31D38_game_task((UnkObj_A *)p) == 0) {
@@ -38,10 +38,10 @@ void func_09B39C08_game_task(Unk09AC46B0 *p, s32 arg) {
             switch ((u8)arg) {
             case 0:
             default:
-                func_09B63E40_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 1, 0x15, 0, 0, 0, 0x28);
+                func_09B63E40_game_task(D_09C18FD0_game_task, p, 1, 0x15, 0, 0, 0, 0x28);
                 break;
             case 1:
-                func_09B63E40_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 1, 0x15, 1, 0x38E, 0, 0x28);
+                func_09B63E40_game_task(D_09C18FD0_game_task, p, 1, 0x15, 1, 0x38E, 0, 0x28);
                 break;
             }
         }

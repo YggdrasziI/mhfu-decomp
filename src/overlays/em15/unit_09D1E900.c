@@ -17,7 +17,7 @@ typedef struct Key {
 
 extern Key *D_09D2F4A0_em15[];
 
-u8 func_09D1E900_em15(UnkObj_A *p) {
+u8 func_09D1E900_em15(Unk09AC46B0 *p) {
     Key *k;
     char *s;
     f32 t;

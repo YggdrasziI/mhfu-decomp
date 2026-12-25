@@ -1,6 +1,7 @@
 /* unit_09AF8158: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF8158_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 
 typedef signed char s8;
@@ -38,13 +39,13 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void func_09AF8158_lobby_task(char *arg0) {
     PMF pm = &C::v4;
     bool eq = *(PMF *)(arg0 + 0x1C) == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, arg0, *(char **)(arg0 + 0x34) + 0x10, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)arg0, *(char **)(arg0 + 0x34) + 0x10, 0);
     }
 }
 

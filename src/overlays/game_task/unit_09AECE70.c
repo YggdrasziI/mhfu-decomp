@@ -18,22 +18,22 @@ typedef struct Ent {
 extern void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AE93A8_game_task(Unk09AC46B0 *p);
 
-static inline s32 is_set(UnkObj_A *p, s32 i) {
+static inline s32 is_set(Unk09AC46B0 *p, s32 i) {
     return (((Ent *)p->unk80)[i].flags & 1) ? 1 : 0;
 }
 
-void func_09AECE70_game_task(UnkObj_A *p) {
+void func_09AECE70_game_task(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;
         p->unk410 &= ~2;
         p->unk280 = 0;
-        func_09AC5228_game_task(p, 0x24, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0x24, 0, 0);
         break;
     case 1:
         if (!is_set(p, 0)) {
             p->unk1D5++;
-            func_09AE93A8_game_task((Unk09AC46B0 *)p);
+            func_09AE93A8_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

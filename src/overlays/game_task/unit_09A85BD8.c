@@ -27,13 +27,13 @@ void func_09A85BD8_game_task(Unk09A652A0 *p)
     if (kind == 0x24) {
         flags |= 8;
     }
-    if (*(s8 *)((u8 *)p + 0x38A) + *(s8 *)((u8 *)p + 0x3D4) > 0) {
+    if (p->unk38A + *(s8 *)&p->unk3D4 > 0) {
         flags |= 0x10;
     }
-    if (*(s8 *)((u8 *)p + 0x15CD) > 0) {
+    if (p->unk15CD > 0) {
         flags |= 0x10;
     }
-    if (*(s8 *)((u8 *)p + 0x38B) + *(s8 *)((u8 *)p + 0x3D8) > 0) {
+    if (p->unk38B + *(s8 *)&p->unk3D8 > 0) {
         flags |= 0x20;
     }
     if (p->unk110E > 0) {

@@ -9,21 +9,21 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1C5D0_em20(UnkObj_A *);
+extern void func_09D1C5D0_em20(Unk09AC46B0 *);
 
-void func_09D1CB60_em20(char *p) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09D1CB60_em20(Unk09AC46B0 *p) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        p[0x280] = 0;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        ((char *)p)[0x280] = 0;
+        p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x6A, 0, 0);
         break;
     case 1:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(s32 *)(p + 0x410) &= ~2;
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09D1C5D0_em20((UnkObj_A *)p);
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk410 &= ~2;
+            p->unk1D5 += 1;
+            func_09D1C5D0_em20(p);
         }
         break;
     }

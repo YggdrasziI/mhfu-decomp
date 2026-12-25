@@ -67,7 +67,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-char *func_09A83460_game_task(char *self, u32 a0, u32 b, s32 c) {
+char *func_09A83460_game_task(Unk09A652A0 *self, u32 a0, u32 b, s32 c) {
     u32 a;
     char *best;
     Vec v;
@@ -90,12 +90,12 @@ char *func_09A83460_game_task(char *self, u32 a0, u32 b, s32 c) {
         if ((s32)((*(u32 *)(e + 0x638) & 4) != 0) != 0) {
             continue;
         }
-        if (func_09A83C78_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1) {
+        if (func_09A83C78_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1) {
             continue;
         }
         found = 0;
         for (j = 0; j < 20; j++) {
-            if (e == *(char **)(self + 0x1364 + j * 4)) {
+            if (e == *(char **)((char *)self + 0x1364 + j * 4)) {
                 found = 1;
             }
         }
@@ -104,21 +104,21 @@ char *func_09A83460_game_task(char *self, u32 a0, u32 b, s32 c) {
         }
         if (c == 0) {
             for (m = 0; m < 20; m++) {
-                if (e == *(char **)(self + 0x12C4 + m * 8)) {
+                if (e == *(char **)((char *)self + 0x12C4 + m * 8)) {
                     break;
                 }
             }
-            if (m < 20 && *(u8 *)(self + 0x12C8 + m * 8) == 1) {
+            if (m < 20 && *(u8 *)((char *)self + 0x12C8 + m * 8) == 1) {
                 continue;
             }
         }
-        r = func_09A84AF0_game_task((Unk09A652A0 *)self, e);
+        r = func_09A84AF0_game_task((Unk09A652A0 *)(char *)self, e);
         if (r == 0) {
             continue;
         }
-        func_09A84CE0_game_task(self, (UnkObj_A *)e, r, &v);
-        d = dist_xz((Vec *)(self + 0x200), &v) - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220);
-        k = func_09A87428_game_task(self, (UnkObj_A *)e);
+        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, r, &v);
+        d = dist_xz((Vec *)((char *)self + 0x200), &v) - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220);
+        k = func_09A87428_game_task((char *)self, (UnkObj_A *)e);
         if (k == 1) {
             if (d < (f32)a) {
                 best = e;
@@ -126,7 +126,7 @@ char *func_09A83460_game_task(char *self, u32 a0, u32 b, s32 c) {
             }
         } else if (*(u8 *)(e + 0x280) == 2) {
             if (d < (f32)b &&
-                v.y - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220) < 300.0f + *(f32 *)(self + 0x204) &&
+                v.y - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220) < 300.0f + self->unk204 &&
                 d < (f32)a) {
                 best = e;
                 a = (u32)d;

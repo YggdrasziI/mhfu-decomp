@@ -9,9 +9,9 @@
  */
 typedef unsigned char u8;
 
-extern void func_09D1C5D0_em20(UnkObj_A *);
+extern void func_09D1C5D0_em20(Unk09AC46B0 *);
 
-void func_09D1ECF8_em20(UnkObj_A *p) {
+void func_09D1ECF8_em20(Unk09AC46B0 *p) {
     p->unk1D5 += 1;
     func_09D1C5D0_em20(p);
 }

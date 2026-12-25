@@ -21,7 +21,7 @@ extern s32 func_09AB9FC8_game_task(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 extern void func_08865C2C(UnkObj_A *self, Vec *out, u16 idx, Vec *base);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 
-void func_09AD9508_game_task(UnkObj_A *self) {
+void func_09AD9508_game_task(Unk09AC46B0 *self) {
     Vec b;
     Vec a;
     UnkObj_A *p;
@@ -37,8 +37,8 @@ void func_09AD9508_game_task(UnkObj_A *self) {
         self->unk464 = self->unk322;
         return;
     }
-    *(char **)((char *)self + 0x2F4) = (char *)p;
-    func_09AB9FC8_game_task(self, self->unk542, &b, 0);
-    func_08865C2C(self, &a, p->unk29A, &b);
-    self->unk464 = func_09AC8AF0_game_task(self, (Vec *)&self->unk260, &a);
+    *(char **)&self->unk2F4 = (char *)p;
+    func_09AB9FC8_game_task((UnkObj_A *)self, self->unk542, &b, 0);
+    func_08865C2C((UnkObj_A *)self, &a, p->unk29A, &b);
+    self->unk464 = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)&self->unk260, &a);
 }

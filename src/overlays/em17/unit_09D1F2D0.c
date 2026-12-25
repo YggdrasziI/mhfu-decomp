@@ -11,7 +11,7 @@ typedef int s32;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E7B8_em17(Unk09AC46B0 *);
 extern void func_09D1E838_em17(Unk09AC46B0 *, s32);
-extern s32 func_09ACB798(UnkObj_A *, s32, s32, s32, s32);
+extern s32 func_09ACB798(Unk09AC46B0 *, s32, s32, s32, s32);
 
 void func_09D1F2D0_em17(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
@@ -30,6 +30,6 @@ void func_09D1F2D0_em17(Unk09AC46B0 *self) {
     }
     func_09D1E838_em17(self, 0);
     func_09D1E838_em17(self, 2);
-    func_09ACB798((UnkObj_A *)self, 2, 0x20, 0x23, 1);
-    func_09ACB798((UnkObj_A *)self, 0x4A, 0x1F, 0x23, 1);
+    func_09ACB798(self, 2, 0x20, 0x23, 1);
+    func_09ACB798(self, 0x4A, 0x1F, 0x23, 1);
 }

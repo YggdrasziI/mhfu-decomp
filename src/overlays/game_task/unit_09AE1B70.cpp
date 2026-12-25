@@ -177,7 +177,7 @@ extern "C" void func_09AE1B70_game_task(Unk09AC46B0 *s, s32 mode) {
         vec_xform(&in, &m, &out);
         s->unk5D0 += out.x;
         s->unk5D8 += out.z;
-        *(s32 *)&s->unk464 = func_09AC8AF0_game_task((UnkObj_A *)s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        s->unk464 = func_09AC8AF0_game_task((UnkObj_A *)s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
         break;
     case 1:
         dist3((Vec *)&s->unk5D0, (Vec *)&s->unk200, &d);
@@ -188,7 +188,7 @@ extern "C" void func_09AE1B70_game_task(Unk09AC46B0 *s, s32 mode) {
             break;
         }
         v = *(u16 *)&s->unk464;
-        *(s32 *)&s->unk464 = v;
+        s->unk464 = v;
         diff = (u16)(v - s->unk1F4);
         step = 0x200;
         if (diff >= 0x8000) {

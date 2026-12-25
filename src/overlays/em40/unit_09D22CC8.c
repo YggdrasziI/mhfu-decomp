@@ -18,14 +18,14 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
 
-extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
+extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern u8 func_08864348(char *, s32, float);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
-extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
-extern void func_09D1CDC8_em40(UnkObj_A *);
+extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
+extern void func_09D1CDC8_em40(Unk09AC46B0 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -47,7 +47,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 
 #define ANG(d) (u16)(s32)(0.5f + 65536.0f * (f32)(d) / 360.0f)
 
-void func_09D22CC8_em40(UnkObj_A *self) {
+void func_09D22CC8_em40(Unk09AC46B0 *self) {
     f32 d;
     u8 s;
 
@@ -61,19 +61,19 @@ void func_09D22CC8_em40(UnkObj_A *self) {
         if (func_09AD95B8(self, 0xE38, 3, 6, 5)) {
             (self->unk1D5)++;
             self->unk410 &= ~2;
-            func_09AC5228(self, 0x69, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 0x69, 0, 0);
         }
         break;
     case 2:
         d = vec_dist((Vec *)&self->unk200, (Vec *)&self->unk5D0);
         if (func_08864408(256.0f, self->unk80, 0) && !func_08864408(316.0f, self->unk80, 0)) {
             if ((D_089CC438->unk1C & 3) == 0) {
-                func_09C8A430(1.0f, self, 0x1A, 1);
+                func_09C8A430(1.0f, (UnkObj_A *)self, 0x1A, 1);
             }
         }
         if (func_08864348(self->unk80, 0, 78.0f)) {
-            func_09C7F280(self, 0x24, 1, 0);
-            func_09C7F280(self, 0x24, 2, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
             if ((s32)(self->unk1E8 == 0x28) == 1) {
                 if (d <= 1800.0f) {
                     func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFA51, ANG((self->unk322 & 1) * 2));
@@ -89,8 +89,8 @@ void func_09D22CC8_em40(UnkObj_A *self) {
             }
         }
         if (func_08864348(self->unk80, 0, 120.0f)) {
-            func_09C7F280(self, 0x24, 1, 0);
-            func_09C7F280(self, 0x24, 2, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
             if ((s32)(self->unk1E8 == 0x28) == 1) {
                 if (d <= 1800.0f) {
                     func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFA51, ANG((self->unk322 & 1) * 2));
@@ -106,8 +106,8 @@ void func_09D22CC8_em40(UnkObj_A *self) {
             }
         }
         if (func_08864348(self->unk80, 0, 164.0f)) {
-            func_09C7F280(self, 0x24, 1, 0);
-            func_09C7F280(self, 0x24, 2, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 1, 0);
+            func_09C7F280((UnkObj_A *)self, 0x24, 2, 0);
             if ((s32)(self->unk1E8 == 0x28) == 1) {
                 if (d <= 1800.0f) {
                     func_09B63D30(D_09C18FD0, self, 0x22, 0, 0, 0xFA51, ANG((self->unk322 & 1) * 2));

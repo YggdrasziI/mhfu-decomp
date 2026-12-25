@@ -63,7 +63,7 @@ extern "C" void func_09AD86F8(UnkObj_A *p);
 extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 extern "C" void func_09AC73B0(UnkObj_A *p, s32 a1);
 extern "C" void func_09ACD390(UnkObj_A *p, s32 a1, Vec *v, f32 f);
-extern "C" void func_09D36B58_em75(UnkObj_A *p, s32 a1, s32 a2);
+extern "C" void func_09D36B58_em75(Unk09AC46B0 *p, s32 a1, s32 a2);
 
 extern "C" void func_09D31B88_em75(Unk09AC46B0 *p) {
     u8 st;
@@ -114,18 +114,18 @@ extern "C" void func_09D31B88_em75(Unk09AC46B0 *p) {
         func_09ACD390((UnkObj_A *)p, 0x25, &v, 1.6f);
         if (p->unk1E8 == 0x4B) {
             if (++p->unk1D6 % 0x87 == 0) {
-                func_09D36B58_em75((UnkObj_A *)p, 0x55, 0x25);
+                func_09D36B58_em75(p, 0x55, 0x25);
             }
         } else if (p->unk1E8 == 0x51) {
             if (++p->unk1D6 % 0x87 == 0) {
-                func_09D36B58_em75((UnkObj_A *)p, 0x57, 0x25);
+                func_09D36B58_em75(p, 0x57, 0x25);
             }
             if (++p->unk1D6 % 0x87 == 0x44) {
-                func_09D36B58_em75((UnkObj_A *)p, 0x4F, 0x25);
+                func_09D36B58_em75(p, 0x4F, 0x25);
             }
         } else {
             if (++p->unk1D6 % 0x87 == 0) {
-                func_09D36B58_em75((UnkObj_A *)p, 0x57, 0x25);
+                func_09D36B58_em75(p, 0x57, 0x25);
             }
         }
     }

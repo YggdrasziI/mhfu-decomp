@@ -19,7 +19,7 @@ extern void func_09AC8CF8(UnkObj_A *, char *);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D1EBE8_em15(Unk09AC46B0 *);
-extern void func_09D27C00_em15(UnkObj_A *);
+extern void func_09D27C00_em15(Unk09AC46B0 *);
 
 /* Same shape as func_09D1F578_em20 (src/overlays/em20/unit_09D1F578.c). */
 void func_09D20C18_em15(Unk09AC46B0 *p) {
@@ -36,7 +36,7 @@ void func_09D20C18_em15(Unk09AC46B0 *p) {
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         func_08865E40((UnkObj_A *)p);
         *(s32 *)&p->unk244 = 0xC1200000;
-        func_09D27C00_em15((UnkObj_A *)p);
+        func_09D27C00_em15(p);
         d = p->unk204 - (1000.0f + p->unk2CC);
         if (d > 0.0f) {
             do {

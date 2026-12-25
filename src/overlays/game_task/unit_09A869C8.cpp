@@ -23,10 +23,10 @@ extern "C" u8 func_088DAE98(UnkObj_A *, s32);
 extern "C" void func_09A869C8_game_task(Unk09A652A0 *p) {
     s32 n;
 
-    if (*(u16 *)((char *)p + 0x3D6) <= 0) {
-        *(s8 *)((char *)p + 0x3D4) = 0;
+    if (p->unk3D6 <= 0) {
+        p->unk3D4 = 0;
     }
-    n = (s32)p->unk11C8 + *(s8 *)((char *)p + 0x38A);
+    n = (s32)p->unk11C8 + p->unk38A;
     n += *(s8 *)((char *)p + 0x3D4);
     if (p->unk11D8 == 5) {
         n += 20;
@@ -38,7 +38,7 @@ extern "C" void func_09A869C8_game_task(Unk09A652A0 *p) {
         n += 30;
     }
     if ((bool)(p->unk11E0 & 0x80000000) == 1) {
-        n += *(s8 *)((char *)p + 0x15CD) * 10;
+        n += p->unk15CD * 10;
     }
     if ((u8)func_088D6A1C((UnkObj_A *)((char *)p->unk1214), 0xC0) == 1) {
         n += 40;
@@ -47,7 +47,7 @@ extern "C" void func_09A869C8_game_task(Unk09A652A0 *p) {
         n += 50;
     }
     if ((u8)func_088DAE98((UnkObj_A *)p, 2) == 1) {
-        switch (*(u8 *)((char *)p + 0x5F8)) {
+        switch (p->unk5F8) {
         case 1:
             n = (s32)(1.1f * (f32)n);
             break;
@@ -63,6 +63,6 @@ extern "C" void func_09A869C8_game_task(Unk09A652A0 *p) {
     if (n <= 0) {
         n = 1;
     }
-    *(u16 *)((char *)p + 0x420) = n;
-    p->unk380 = (f32)*(u16 *)((char *)p + 0x420) / 100.0f;
+    p->unk420 = n;
+    p->unk380 = (f32)p->unk420 / 100.0f;
 }

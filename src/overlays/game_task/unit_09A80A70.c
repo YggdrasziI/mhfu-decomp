@@ -44,7 +44,7 @@ extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
 extern u8 func_09A87428_game_task(char *, UnkObj_A *);
 extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
-extern void func_09B667F0_game_task(Unk09C18FD0 *, char *, s32);
+extern void func_09B667F0_game_task(Unk09C18FD0 *, Unk09A652A0 *, s32);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_08864348(float, char *, s32);
 
@@ -150,7 +150,7 @@ static inline char *find_entry(Unk09C121B0 *base, s16 id) {
     return 0;
 }
 
-s32 func_09A80A70_game_task(char *self, u8 flag) {
+s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
     s16 *p;
     char *e;
     s32 r;
@@ -177,64 +177,64 @@ s32 func_09A80A70_game_task(char *self, u8 flag) {
     Vec b3;
 
     r = 0;
-    p = (s16 *)(self + 0x15FE);
-    switch (*(u8 *)(self + 0x120C)) {
+    p = (s16 *)((char *)self + 0x15FE);
+    switch (self->unk120C) {
     case 0:
-        func_09A75930_game_task((Unk09A652A0 *)self, 0x40C, 4, 0);
-        *(s16 *)(self + 0x15FC) = 20;
-        *(s16 *)(self + 0x468) = 1000;
-        *(u8 *)(self + 0x120C) = 1;
+        func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x40C, 4, 0);
+        self->unk15FC = 20;
+        self->unk468 = 1000;
+        self->unk120C = 1;
         break;
     case 1:
-        if (--*(s16 *)(self + 0x15FC) <= 0) {
-            *(s16 *)(self + 0x15FC) = 60;
+        if (--self->unk15FC <= 0) {
+            self->unk15FC = 60;
             *p = 1;
-            *(u8 *)(self + 0x120C) = 2;
+            self->unk120C = 2;
             func_09B667F0_game_task(D_09C18FD0_game_task, self, 2);
         }
         break;
     case 2:
-        if (--*(s16 *)(self + 0x15FC) <= 0) {
+        if (--self->unk15FC <= 0) {
             if (flag == 0) {
-                func_09A75930_game_task((Unk09A652A0 *)self, 0x432, 4, 0);
-                *(u8 *)(self + 0x120C) = 6;
+                func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x432, 4, 0);
+                self->unk120C = 6;
             } else {
-                *(s16 *)(self + 0x15FC) = 500;
-                *(u8 *)(self + 0x15F5) = 0;
-                *(s16 *)(self + 0x468) = 0;
-                func_09A75930_game_task((Unk09A652A0 *)self, 0x3F8, 4, 0);
-                *(u8 *)(self + 0x120C) = 3;
+                self->unk15FC = 500;
+                self->unk15F5 = 0;
+                self->unk468 = 0;
+                func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x3F8, 4, 0);
+                self->unk120C = 3;
             }
         }
         break;
     case 3:
-        e = find_entry(D_09C121B0_game_task, *(s16 *)(self + 0x1218));
-        if (--*(s16 *)(self + 0x15FC) <= 0 || e == 0 || *(s16 *)(e + 0x2E4) == 0 ||
-            func_09A87428_game_task(self, (UnkObj_A *)e) == 1 ||
-            func_09A83C78_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1 ||
-            func_09A83E58_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1) {
-            func_09A75930_game_task((Unk09A652A0 *)self, 0x432, 4, 0);
-            *(u8 *)(self + 0x120C) = 6;
+        e = find_entry(D_09C121B0_game_task, self->unk1218);
+        if (--self->unk15FC <= 0 || e == 0 || *(s16 *)(e + 0x2E4) == 0 ||
+            func_09A87428_game_task((char *)self, (UnkObj_A *)e) == 1 ||
+            func_09A83C78_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1 ||
+            func_09A83E58_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1) {
+            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x432, 4, 0);
+            self->unk120C = 6;
             break;
         }
-        func_09A84CE0_game_task(self, (UnkObj_A *)e, *(s32 *)(self + 0x121C), &v120);
-        vec_copy((Vec *)(self + 0x200), &a1);
+        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, (s32)self->unk121C, &v120);
+        vec_copy((Vec *)((char *)self + 0x200), &a1);
         vec_copy(&v120, &b1);
         a1.y = 0.0f;
         b1.y = 0.0f;
         dist3(&b1, &a1, &dd);
         d = dd;
         if (d < 300.0f) {
-            *(u8 *)(self + 0x120C) = 4;
+            self->unk120C = 4;
             break;
         }
-        hit = func_09A85200_game_task((Unk09A652A0 *)self, &v120, (s32)(1536.0f * *(f32 *)(self + 0x11D0)), 0);
-        if (*(s16 *)(self + 0x13B4) > 0) {
-            hit = func_09A85200_game_task((Unk09A652A0 *)self, &v120, (s32)(2048.0f * *(f32 *)(self + 0x11D0)), 0);
+        hit = func_09A85200_game_task((Unk09A652A0 *)(char *)self, &v120, (s32)(1536.0f * self->unk11D0), 0);
+        if (self->unk13B4 > 0) {
+            hit = func_09A85200_game_task((Unk09A652A0 *)(char *)self, &v120, (s32)(2048.0f * self->unk11D0), 0);
         }
         if (d <= 480.0f && d >= 300.0f && hit == 1) {
             ang.x = 0;
-            ang.y = *(s32 *)(self + 0x1F4);
+            ang.y = self->unk1F4;
             ang.z = 0;
             ang.w = 0;
             fv.x = a2r(ang.x);
@@ -247,76 +247,76 @@ s32 func_09A80A70_game_task(char *self, u8 flag) {
             in.y = 0.0f;
             in.z = 480.0f;
             vec_xform(&in, &m, &out);
-            pp = (Vec *)(*(char **)(self + 0x1214) + 0x200);
-            dst.x = *(f32 *)(self + 0x200) + out.x;
-            dst.y = *(f32 *)(self + 0x204) + out.y;
-            dst.z = *(f32 *)(self + 0x208) + out.z;
+            pp = (Vec *)(((char *)self->unk1214) + 0x200);
+            dst.x = self->unk200 + out.x;
+            dst.y = self->unk204 + out.y;
+            dst.z = self->unk208 + out.z;
             vec_copy(&dst, &a2);
             vec_copy(pp, &b2);
             a2.y = 0.0f;
             b2.y = 0.0f;
             dist3(&b2, &a2, &d2);
             if (d2 < 300.0f) {
-                (*(u8 *)(self + 0x15F5))++;
-                if (*(u8 *)(self + 0x15F5) < 5) {
-                    if ((u16)func_088900C4(D_08A631A0, 1) % 100 < *(s8 *)(self + 0x11FC)) {
-                        *(u8 *)(self + 0x120C) = 4;
+                (self->unk15F5)++;
+                if (self->unk15F5 < 5) {
+                    if ((u16)func_088900C4(D_08A631A0, 1) % 100 < self->unk11FC) {
+                        self->unk120C = 4;
                         break;
                     }
                 } else {
-                    *(u8 *)(self + 0x120C) = 5;
+                    self->unk120C = 5;
                     break;
                 }
             }
-            func_09A75930_game_task((Unk09A652A0 *)self, 0x432, 4, 0);
-            *(u8 *)(self + 0x120C) = 6;
+            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x432, 4, 0);
+            self->unk120C = 6;
         }
         break;
     case 4:
-        e = find_entry(D_09C121B0_game_task, *(s16 *)(self + 0x1218));
-        if (--*(s16 *)(self + 0x15FC) <= 0 || e == 0 || *(s16 *)(e + 0x2E4) == 0 ||
-            func_09A87428_game_task(self, (UnkObj_A *)e) == 1 ||
-            func_09A83C78_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1 ||
-            func_09A83E58_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1) {
-            func_09A75930_game_task((Unk09A652A0 *)self, 0x432, 4, 0);
-            *(u8 *)(self + 0x120C) = 6;
+        e = find_entry(D_09C121B0_game_task, self->unk1218);
+        if (--self->unk15FC <= 0 || e == 0 || *(s16 *)(e + 0x2E4) == 0 ||
+            func_09A87428_game_task((char *)self, (UnkObj_A *)e) == 1 ||
+            func_09A83C78_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1 ||
+            func_09A83E58_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1) {
+            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x432, 4, 0);
+            self->unk120C = 6;
             break;
         }
-        func_09A84CE0_game_task(self, (UnkObj_A *)e, *(s32 *)(self + 0x121C), &v90);
- vec_copy((Vec *)(self + 0x200), &a3);
+        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, (s32)self->unk121C, &v90);
+ vec_copy((Vec *)((char *)self + 0x200), &a3);
         vec_copy(&v90, &b3);
         a3.y = 0.0f;
         b3.y = 0.0f;
         dist3(&b3, &a3, &d4);
-        d5 = d4 - *(f32 *)(*(char **)(self + 0x121C) + 0xC) * *(f32 *)(e + 0x220);
-        if (*(s16 *)(self + 0x13B4) > 0) {
-            func_09A85200_game_task((Unk09A652A0 *)self, &v90, (s32)(2048.0f * *(f32 *)(self + 0x11D0)), 0);
-            *(u8 *)(self + 0x120C) = 3;
+        d5 = d4 - *(f32 *)(((char *)self->unk121C) + 0xC) * *(f32 *)(e + 0x220);
+        if (self->unk13B4 > 0) {
+            func_09A85200_game_task((Unk09A652A0 *)(char *)self, &v90, (s32)(2048.0f * self->unk11D0), 0);
+            self->unk120C = 3;
         }
         if (d5 > 480.0f) {
-            *(u8 *)(self + 0x120C) = 3;
+            self->unk120C = 3;
         } else {
-            func_09A85200_game_task((Unk09A652A0 *)self, &v90, (s32)(1536.0f * *(f32 *)(self + 0x11D0)), 1);
+            func_09A85200_game_task((Unk09A652A0 *)(char *)self, &v90, (s32)(1536.0f * self->unk11D0), 1);
         }
         break;
     case 5:
-        if (func_09A85200_game_task((Unk09A652A0 *)self, (Vec *)(*(char **)(self + 0x1214) + 0x200),
-                                    (s32)(1536.0f * *(f32 *)(self + 0x11D0)), 1) == 1 ||
-            --*(s16 *)(self + 0x15FC) <= 0) {
-            func_09A75930_game_task((Unk09A652A0 *)self, 0x432, 4, 0);
-            *(u8 *)(self + 0x120C) = 6;
+        if (func_09A85200_game_task((Unk09A652A0 *)(char *)self, (Vec *)(((char *)self->unk1214) + 0x200),
+                                    (s32)(1536.0f * self->unk11D0), 1) == 1 ||
+            --self->unk15FC <= 0) {
+            func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x432, 4, 0);
+            self->unk120C = 6;
         }
         break;
     case 6:
-        if (func_08864348(48.0f, self + 0x80, 0)) {
+        if (func_08864348(48.0f, self->unk80, 0)) {
             *p = 0;
-            *(u8 *)(self + 0x120C) = 7;
+            self->unk120C = 7;
         }
         break;
     case 7:
     default:
-        if ((s32)((*(u16 *)(self + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(self + 0x120C) = 0;
+        if ((s32)((self->unkBC & 1) != 0) == 0) {
+            self->unk120C = 0;
             r = 1;
         }
         break;

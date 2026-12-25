@@ -7,13 +7,13 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
+extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1C5D0_em20(UnkObj_A *);
+extern void func_09D1C5D0_em20(Unk09AC46B0 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09D254A8_em20(UnkObj_A *, char *);
+extern void func_09D254A8_em20(Unk09AC46B0 *, char *);
 
-void func_09D23CA8_em20(UnkObj_A *o) {
+void func_09D23CA8_em20(Unk09AC46B0 *o) {
     char *q;
 
     switch (o->unk1D5) {
@@ -22,7 +22,7 @@ void func_09D23CA8_em20(UnkObj_A *o) {
             o->unk1D5 += 1;
             o->unk280 = 0;
             o->unk410 &= ~2;
-            func_09AC5228(o, 0x66, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x66, 0, 0);
             o->unk33D = 0;
         }
         break;

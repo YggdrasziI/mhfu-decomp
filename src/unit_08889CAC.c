@@ -102,7 +102,7 @@ void func_08889CAC(char *arg0) {
     p = g->unkA84;
     s = arg0 + 0xA0;
     arg0[0x91] = 0;
-    if ((s32)((*(u32 *)&p->unk614 & 0x1000) != 0) == 0) {
+    if ((s32)((p->unk614 & 0x1000) != 0) == 0) {
         *(s32 *)(arg0 + 0x98) = 0;
         return;
     }

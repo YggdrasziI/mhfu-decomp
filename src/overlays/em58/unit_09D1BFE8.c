@@ -8,20 +8,20 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-extern void func_09D1BB10_em58(UnkObj_A *obj);
-extern void func_09D1BC58_em58(UnkObj_A *obj);
-extern void func_09D1BDA8_em58(UnkObj_A *obj, s32 arg1);
+extern void func_09D1BB10_em58(Unk09AC46B0 *obj);
+extern void func_09D1BC58_em58(Unk09AC46B0 *obj);
+extern void func_09D1BDA8_em58(Unk09AC46B0 *obj, s32 arg1);
 
-void func_09D1BFE8_em58(u8 *obj) {
-    switch (obj[0x299]) {
+void func_09D1BFE8_em58(Unk09AC46B0 *obj) {
+    switch (((u8 *)obj)[0x299]) {
     case 0:
-        func_09D1BB10_em58((UnkObj_A *)obj);
+        func_09D1BB10_em58(obj);
         break;
     case 1:
-        func_09D1BC58_em58((UnkObj_A *)obj);
+        func_09D1BC58_em58(obj);
         break;
     case 2:
-        func_09D1BDA8_em58((UnkObj_A *)obj, 0);
+        func_09D1BDA8_em58(obj, 0);
         break;
     }
 }

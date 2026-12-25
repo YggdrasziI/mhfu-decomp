@@ -13,7 +13,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern u8 func_08864348(char *, s32, float);
-extern void func_09B63D30_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09B63D30_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
@@ -33,11 +33,11 @@ void func_09B08DC0_game_task(Unk09AC46B0 *p, s32 a1, s32 mode) {
     case 1:
         if (mode != 1) {
             if (KEY(80.0f)) {
-                func_09B63D30_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 0xF, 9, 0, 0xF8E5, 0);
+                func_09B63D30_game_task(D_09C18FD0_game_task, p, 0xF, 9, 0, 0xF8E5, 0);
             }
         } else {
             if (KEY(80.0f)) {
-                func_09B63D30_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 0xF, 9, 2, 0xF8E5, 0);
+                func_09B63D30_game_task(D_09C18FD0_game_task, p, 0xF, 9, 2, 0xF8E5, 0);
             }
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
