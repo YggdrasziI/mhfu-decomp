@@ -108,7 +108,7 @@ static inline s32 has_flag_200(char *p) {
 }
 
 void func_09D1DD40_em15(char *p, s32 a1, u8 a2) {
-    Unk089BBC84_790 *q = (Unk089BBC84_790 *)((char *)p + 0x790);
+    Unk089BBC84_790 *q = &((Unk089BBC84 *)p)->unk790;
     u16 rec[4];
     f32 h;
     Vec pt;

@@ -16,11 +16,11 @@ extern "C" {
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
-void func_09D1D540_em59(Unk09AC46B0 *p, s32 a);
-s32 func_09D1D7D8_em59(Unk09AC46B0 *p);
+void func_09D1D540_em59(Unk089BF0D8 *p, s32 a);
+s32 func_09D1D7D8_em59(Unk089BF0D8 *p);
 
-void func_09D21688_em59(Unk09AC46B0 *p) {
-    Unk089BF0D8_790 *q = (Unk089BF0D8_790 *)p->unk790;
+void func_09D21688_em59(Unk089BF0D8 *p) {
+    Unk089BF0D8_790 *q = &p->unk790;
     s32 v;
 
     switch (p->unk1D5) {

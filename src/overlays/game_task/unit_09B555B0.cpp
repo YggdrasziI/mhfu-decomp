@@ -18,8 +18,8 @@ extern "C" void func_08865E40(UnkObj_A *p);
 extern "C" void func_09AC8DE0_game_task(UnkObj_A *p, char *q);
 extern "C" void func_09B52478_game_task(Unk09AC46B0 *p);
 
-extern "C" void func_09B555B0_game_task(Unk09AC46B0 *self) {
-    Unk089BCE3C_790 *w = (Unk089BCE3C_790 *)self->unk790;
+extern "C" void func_09B555B0_game_task(Unk089BCE3C *self) {
+    Unk089BCE3C_790 *w = &self->unk790;
 
     switch (self->unk1D5) {
     case 0:

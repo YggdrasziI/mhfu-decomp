@@ -104,8 +104,8 @@ static inline u16 conv_id(u16 id, s32 e) {
     return base_id(g, id, id, e);
 }
 
-extern "C" void func_09B1E000_game_task(Unk09AC46B0 *p) {
-    Unk089BCB48_790 *q = (Unk089BCB48_790 *)p->unk790;
+extern "C" void func_09B1E000_game_task(Unk089BCB48 *p) {
+    Unk089BCB48_790 *q = &p->unk790;
     s32 out;
     Buf buf;
     f32 scale;

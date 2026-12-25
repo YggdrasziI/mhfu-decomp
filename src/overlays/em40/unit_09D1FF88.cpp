@@ -68,10 +68,10 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09D1FF88_em40(Unk09AC46B0 *o) {
+void func_09D1FF88_em40(Unk089BB798 *o) {
     Unk089BB798_790 *s;
 
-    s = (Unk089BB798_790 *)o->unk790;
+    s = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

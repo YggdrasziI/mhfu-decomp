@@ -29,11 +29,11 @@ extern void func_09AD8248_game_task(Unk09AC46B0 *p);
 extern void func_09AE39A0_game_task(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09AE3580_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09AE3580_game_task(Unk089BC170 *p) {
     s32 out;
     Unk089BC170_790 *s;
 
-    s = (Unk089BC170_790 *)p->unk790;
+    s = &p->unk790;
     if (s->unk1C != 0) {
         s->unk1C--;
     }

@@ -144,7 +144,7 @@ void func_09D1F810_em54(Unk09AC46B0 *p, u16 id, u8 a2) {
     f32 r;
 
     p->unk4B0 = 1.0f;
-    s = (Unk089BECA0_790 *)p->unk790;
+    s = &((Unk089BECA0 *)p)->unk790;
     switch ((u16)id) {
     case 0:
     case 1:
@@ -466,7 +466,7 @@ void func_09D1FDB8_em54(Unk09AC46B0 *o, u16 id, u8 a2) {
     Unk089BECA0_790 *s;
 
     o->unk4B0 = 1.0f;
-    s = (Unk089BECA0_790 *)o->unk790;
+    s = &((Unk089BECA0 *)o)->unk790;
     switch ((u16)id) {
     case 17:
         if (o->unk6DB != 0) {
@@ -644,7 +644,7 @@ extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
 extern void func_09D1F568_em54(Unk09AC46B0 *p, u16 a1, u8 a2);
 void func_09D20478_em54(Unk09AC46B0 *p, u16 a1, u16 a2, u8 a3) {
-    Unk089BECA0_790 *q = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *q = &((Unk089BECA0 *)p)->unk790;
     s32 flag = 0;
 
     if (p->unk6DB != 0) {
@@ -818,7 +818,7 @@ void func_09D208F0_em54(char *p, u8 mode) {
     *(u8 *)(p + 0x7E7) = 0;
     *(u8 *)(p + 0x7E8) = 0;
     *(u8 *)(p + 0x796) = mode;
-    s = (Unk089BECA0_790 *)((char *)p + 0x790);
+    s = &((Unk089BECA0 *)p)->unk790;
     switch (*(u8 *)(p + 0x796)) {
     case 0:
         s->unk57 = 1;
@@ -866,7 +866,7 @@ u8 func_09D20968_em54(char *p) {
     s32 i;
     u8 r;
 
-    s = (Unk089BECA0_790 *)((char *)p + 0x790);
+    s = &((Unk089BECA0 *)p)->unk790;
     k = D_09D3AA18_em54[*(u8 *)(p + 0x796)];
     r = 0;
     if (k == 0) {
@@ -921,7 +921,7 @@ typedef struct Pair {
 
 extern Pair *D_09D3AA28_em54[];
 u8 func_09D20A98_em54(char *self) {
-    Unk089BECA0_790 *s = (Unk089BECA0_790 *)((char *)self + 0x790);
+    Unk089BECA0_790 *s = &((Unk089BECA0 *)self)->unk790;
     Pair *tbl = D_09D3AA28_em54[*(u8 *)(self + 0x796)];
     u8 r = 0;
     f32 v;
@@ -953,7 +953,7 @@ u8 func_09D20A98_em54(char *self) {
 /* ---- unit_09D20B80 ---- */
 extern void func_09AC8DE0(UnkObj_A *, char *);
 u8 func_09D20B80_em54(char *p) {
-    Unk089BECA0_790 *q = (Unk089BECA0_790 *)((char *)p + 0x790);
+    Unk089BECA0_790 *q = &((Unk089BECA0 *)p)->unk790;
     u8 r = 0;
     s16 *h;
 
@@ -1008,7 +1008,7 @@ extern void func_09AD3108(char *p, s32 bit);
 extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern s32 func_09AC9020(char *o, s16 a1);
 void func_09D20CE8_em54(char *p) {
-    Unk089BECA0_790 *q = (Unk089BECA0_790 *)((char *)p + 0x790);
+    Unk089BECA0_790 *q = &((Unk089BECA0 *)p)->unk790;
     s16 r;
 
     func_09AD3108(p, 3);
@@ -2073,7 +2073,7 @@ static inline s32 in_window(UnkObj_A *p) {
 }
 
 void func_09D22B60_em54(UnkObj_A *p) {
-    Unk089BECA0_790 *sub = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *sub = &((Unk089BECA0 *)p)->unk790;
     s32 d;
 
     switch (p->unk1D5) {
@@ -2484,7 +2484,7 @@ extern void func_08865E64(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 void func_09D23980_em54(UnkObj_A *p, s32 kind) {
-    Unk089BECA0_790 *q = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *q = &((Unk089BECA0 *)p)->unk790;
     s32 arg;
 
     switch (p->unk1D5) {
@@ -2531,7 +2531,7 @@ void func_09D23980_em54(UnkObj_A *p, s32 kind) {
 
 /* ---- unit_09D23AF0 ---- */
 void func_09D23AF0_em54(UnkObj_A *p) {
-    Unk089BECA0_790 *q = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *q = &((Unk089BECA0 *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -2598,7 +2598,7 @@ static inline void turn_09D23D30(char *p, u16 target, s32 step) {
 }
 
 void func_09D23D30_em54(char *p) {
-    Unk089BECA0_790 *q = (Unk089BECA0_790 *)((char *)p + 0x790);
+    Unk089BECA0_790 *q = &((Unk089BECA0 *)p)->unk790;
 
     switch (*(u8 *)(p + 0x1D5)) {
     case 0:
@@ -2690,7 +2690,7 @@ void func_09D23FC8_em54(UnkObj_A *o) {
 /* ---- unit_09D240B0 ---- */
 /* func_09D240B0_em54: state machine on the byte at +0x1D5 (states 0 to 3). */
 void func_09D240B0_em54(UnkObj_A *p) {
-    Unk089BECA0_790 *q = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *q = &((Unk089BECA0 *)p)->unk790;
     u8 st = p->unk1D5;
 
     switch (st) {
@@ -2736,7 +2736,7 @@ void func_09D240B0_em54(UnkObj_A *p) {
 extern Unk089CBBE4 *D_089CBBE4;
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 void func_09D24228_em54(UnkObj_A *p, s32 arg1) {
-    Unk089BECA0_790 *q = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *q = &((Unk089BECA0 *)p)->unk790;
     f32 d;
     f32 v;
     u8 st = p->unk1D5;
@@ -2810,7 +2810,7 @@ void func_09D24228_em54(UnkObj_A *p, s32 arg1) {
  */
 /* func_09D244B0_em54 (em01.ovl, ULES01213) */
 void func_09D244B0_em54(UnkObj_A *p) {
-    Unk089BECA0_790 *s = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *s = &((Unk089BECA0 *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -2838,7 +2838,7 @@ void func_09D244B0_em54(UnkObj_A *p) {
  */
 /* func_09D24570_em54 (em01.ovl, ULES01213) */
 void func_09D24570_em54(UnkObj_A *p) {
-    Unk089BECA0_790 *s = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *s = &((Unk089BECA0 *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -2868,7 +2868,7 @@ void func_09D24570_em54(UnkObj_A *p) {
 /* ---- unit_09D24640 ---- */
 /* func_09D24640_em54: turns towards the target until it is near or the timer ends. */
 void func_09D24640_em54(UnkObj_A *o) {
-    Unk089BECA0_790 *p = (Unk089BECA0_790 *)o->unk790;
+    Unk089BECA0_790 *p = &((Unk089BECA0 *)o)->unk790;
     f32 d;
 
     switch (o->unk1D5) {
@@ -2909,7 +2909,7 @@ static inline f32 vec_dist_09D247A0(Vec *a, Vec *b) {
 }
 
 void func_09D247A0_em54(UnkObj_A *p) {
-    Unk089BECA0_790 *s = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *s = &((Unk089BECA0 *)p)->unk790;
     f32 d;
 
     switch (p->unk1D5) {
@@ -2942,7 +2942,7 @@ void func_09D247A0_em54(UnkObj_A *p) {
 /* ---- unit_09D248F8 ---- */
 /* func_09D248F8_em54: state machine on the byte at +0x1D5 (states 0 and 1). */
 void func_09D248F8_em54(UnkObj_A *p) {
-    Unk089BECA0_790 *q = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *q = &((Unk089BECA0 *)p)->unk790;
     u8 st = p->unk1D5;
 
     switch (st) {
@@ -2973,7 +2973,7 @@ void func_09D248F8_em54(UnkObj_A *p) {
 /* ---- unit_09D24A08 ---- */
 /* func_09D24A08_em54: turns towards the target until it faces it or the timer ends. */
 void func_09D24A08_em54(UnkObj_A *p) {
-    Unk089BECA0_790 *s = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *s = &((Unk089BECA0 *)p)->unk790;
     s32 r;
 
     switch (p->unk1D5) {
@@ -3015,7 +3015,7 @@ extern void func_08844390(Unk089CBBEC *a, char *p);
 void func_09D24B10_em54(Unk09AC46B0 *o) {
     Unk089BECA0_790 *s;
 
-    s = (Unk089BECA0_790 *)o->unk790;
+    s = &((Unk089BECA0 *)o)->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -3091,7 +3091,7 @@ static inline void vec_copy_09D24D88(Vec *src, Vec *dst) {
 void func_09D24D88_em54(Unk09AC46B0 *o) {
     Unk089BECA0_790 *s;
 
-    s = (Unk089BECA0_790 *)o->unk790;
+    s = &((Unk089BECA0 *)o)->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -3179,7 +3179,7 @@ extern "C" void func_09D25068_em54(Unk09AC46B0 *p) {
     Unk089BECA0_790 *s;
     char *e;
 
-    s = (Unk089BECA0_790 *)p->unk790;
+    s = &((Unk089BECA0 *)p)->unk790;
     e = D_09CDEF40 + p->unk29A * 32;
     Vec *v;
 
@@ -3268,7 +3268,7 @@ extern "C" void func_09D25068_em54(Unk09AC46B0 *p) {
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
 extern char D_09D3A7B8_em54[];
 extern "C" void func_09D25430_em54(Unk09AC46B0 *p) {
-    Unk089BECA0_790 *s = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *s = &((Unk089BECA0 *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -3324,7 +3324,7 @@ extern "C" void func_09D25430_em54(Unk09AC46B0 *p) {
 /* ---- unit_09D25688 ---- */
 /* func_09D25688_em54 (em54.ovl, ULES01213): byte state machine at +0x1D5 (states 0 and 1). */
 void func_09D25688_em54(UnkObj_A *p) {
-    Unk089BECA0_790 *s = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *s = &((Unk089BECA0 *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -3369,7 +3369,7 @@ void func_09D25688_em54(UnkObj_A *p) {
 /* ---- unit_09D257E0 ---- */
 /* func_09D257E0_em54 (em54.ovl, ULES01213) */
 void func_09D257E0_em54(UnkObj_A *o) {
-    Unk089BECA0_790 *p = (Unk089BECA0_790 *)o->unk790;
+    Unk089BECA0_790 *p = &((Unk089BECA0 *)o)->unk790;
     u8 st = o->unk1D5;
 
     switch (st) {
@@ -3458,7 +3458,7 @@ static inline u16 conv_id(u16 id) {
 }
 
 extern "C" void func_09D25A88_em54(UnkObj_A *p, s32 mode) {
-    Unk089BECA0_790 *s = (Unk089BECA0_790 *)p->unk790;
+    Unk089BECA0_790 *s = &((Unk089BECA0 *)p)->unk790;
     s32 done = 0;
 
     switch (p->unk1D5) {
@@ -3712,7 +3712,7 @@ static inline u8 at_frame(char *p, f32 t) {
 }
 
 void func_09D263D8_em54(char *p, s32 kind) {
-    Unk089BECA0_790 *sub = (Unk089BECA0_790 *)((char *)p + 0x790);
+    Unk089BECA0_790 *sub = &((Unk089BECA0 *)p)->unk790;
     char *t;
 
     switch (STATE(p)) {

@@ -22,8 +22,8 @@ extern u8 func_09D288F0_em21(Unk09AC46B0 *, u8);
 extern void func_09D1E418_em21(Unk09AC46B0 *);
 }
 
-extern "C" void func_09D231D8_em21(Unk09AC46B0 *p) {
-    Unk089BB990_790 *q = (Unk089BB990_790 *)p->unk790;
+extern "C" void func_09D231D8_em21(Unk089BB990 *p) {
+    Unk089BB990_790 *q = &p->unk790;
 
     switch (p->unk1D5) {
     case 0:

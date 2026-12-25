@@ -27,9 +27,9 @@ extern void func_09AC8DE0(Unk09AC46B0 *, s32 *);
 extern s32 func_09AB9FC8(Unk09AC46B0 *, u8, Vec *, s32);
 extern u16 func_09AC8AF0(Unk09AC46B0 *, Vec *, Vec *);
 extern void func_09AC8CF8(Unk09AC46B0 *, s32 *);
-extern void func_09D2EB80_em01(Unk09AC46B0 *, s32);
+extern void func_09D2EB80_em01(Unk089BBE7C *, s32);
 extern void func_09D1A3D0_em01(Unk09AC46B0 *, u8);
-void func_09D217C0_em01(Unk09AC46B0 *o);
+void func_09D217C0_em01(Unk089BBE7C *o);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -118,8 +118,8 @@ static inline s32 stop_frames(Unk09AC46B0 *o) {
     return (s32)((vsqrt(2.0f * o->unk258 * o->unk2C4 + o->unk248 * o->unk248) - o->unk248) / o->unk258) + 1;
 }
 
-void func_09D217C0_em01(Unk09AC46B0 *o) {
-    Unk089BBE7C_790 *s = (Unk089BBE7C_790 *)o->unk790;
+void func_09D217C0_em01(Unk089BBE7C *o) {
+    Unk089BBE7C_790 *s = &o->unk790;
 
     o->unk4B0 = 1.0f;
     switch (o->unk1D5) {

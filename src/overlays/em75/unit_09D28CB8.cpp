@@ -88,7 +88,7 @@ void func_09D28CB8_em75(Unk09AC46B0 *p) {
     Mtx m;
     Ang ang;
     Vec rad;
-    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *sub = &((Unk089BB69C *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -399,7 +399,7 @@ static inline u8 in_range(Unk09AC46B0 *o, f32 from, f32 to) {
 }
 
 void func_09D29208_em75(Unk09AC46B0 *o, s32 side, s32 kind) {
-    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)o->unk790;
+    Unk089BB69C_790 *sub = &((Unk089BB69C *)o)->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -580,7 +580,7 @@ void func_09D29778_em75(Unk09AC46B0 *o, s8 flag) {
  * virtual calls. */
 
 void func_09D29940_em75(Unk09AC46B0 *o, s8 flag) {
-    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)o->unk790;
+    Unk089BB69C_790 *sub = &((Unk089BB69C *)o)->unk790;
     s32 done;
 
     if (flag != 0) {
@@ -635,7 +635,7 @@ extern void func_09D36B58_em75(Unk09AC46B0 *, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, void *);
 
 void func_09D29AD8_em75(Unk09AC46B0 *o, s8 arg1) {
-    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)o->unk790;
+    Unk089BB69C_790 *sub = &((Unk089BB69C *)o)->unk790;
     s32 flag = arg1 & 1;
 
     if (flag != 0) {
@@ -834,7 +834,7 @@ extern s32 func_09D3D538_em75(Unk09AC46B0 *);
 extern void func_09D26230_em75(Unk09AC46B0 *, u8);
 
 void func_09D2A140_em75(Unk09AC46B0 *o, u8 skip) {
-    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)o->unk790;
+    Unk089BB69C_790 *sub = &((Unk089BB69C *)o)->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -880,7 +880,7 @@ void func_09D2A140_em75(Unk09AC46B0 *o, u8 skip) {
 extern void func_09D3D158_em75(Unk09AC46B0 *, s32);
 
 void func_09D2A2B8_em75(Unk09AC46B0 *p, s32 arg1) {
-    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *q = &((Unk089BB69C *)p)->unk790;
     f32 floor;
     f32 d;
     f32 v;
@@ -977,7 +977,7 @@ void func_09D2A2B8_em75(Unk09AC46B0 *p, s32 arg1) {
 void func_09D2A608_em75(Unk09AC46B0 *p) {
     Unk089BB69C_790 *s;
 
-    s = (Unk089BB69C_790 *)p->unk790;
+    s = &((Unk089BB69C *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1051,7 +1051,7 @@ void func_09D2A740_em75(Unk09AC46B0 *self) {
     Unk089BB69C_790 *q;
     f32 d;
 
-    q = (Unk089BB69C_790 *)self->unk790;
+    q = &((Unk089BB69C *)self)->unk790;
     switch (self->unk1D5) {
     case 0:
         self->unk1D5++;
@@ -1112,7 +1112,7 @@ void func_09D2A8C0_em75(Unk09AC46B0 *p) {
 #pragma optimize_for_size off
 
 void func_09D2A970_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
     f32 dist;
 
     switch (p->unk1D5) {
@@ -1166,7 +1166,7 @@ extern void func_08844390(Unk089CBBEC *, Unk09AC46B0 *);
 extern void func_09AB9070(Unk09AC46B0 *, void *);
 
 void func_09D2AB60_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1254,7 +1254,7 @@ void func_09D2AB60_em75(Unk09AC46B0 *p) {
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
 
 void func_09D2AEB0_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
     f32 dist;
 
     switch (p->unk1D5) {
@@ -1306,7 +1306,7 @@ void func_09D2AEB0_em75(Unk09AC46B0 *p) {
 void func_09D2B0A0_em75(Unk09AC46B0 *p) {
     Unk089BB69C_790 *s;
 
-    s = (Unk089BB69C_790 *)p->unk790;
+    s = &((Unk089BB69C *)p)->unk790;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
@@ -1370,7 +1370,7 @@ extern void func_09D2B2A8_em75(Unk09AC46B0 *);
 
 void func_09D2B2A8_em75(Unk09AC46B0 *o)
 {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)o->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)o)->unk790;
     u8 st = o->unk1D5;
 
     switch (st) {
@@ -1438,7 +1438,7 @@ void func_09D2B550_em75(Unk09AC46B0 *p) {
     Unk089BB69C_790 *s;
     char *e;
 
-    s = (Unk089BB69C_790 *)p->unk790;
+    s = &((Unk089BB69C *)p)->unk790;
     e = D_09CDEF40 + p->unk29A * 32;
     Vec *v;
 
@@ -1527,7 +1527,7 @@ void func_09D2B550_em75(Unk09AC46B0 *p) {
 /* func_09D2B908_em75 (em01.ovl, ULES01213) */
 
 void func_09D2B908_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1554,7 +1554,7 @@ void func_09D2B908_em75(Unk09AC46B0 *p) {
 /* func_09D2B9C8_em75 (em01.ovl, ULES01213) */
 
 void func_09D2B9C8_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1582,7 +1582,7 @@ void func_09D2B9C8_em75(Unk09AC46B0 *p) {
 #pragma optimize_for_size off
 
 void func_09D2BA98_em75(Unk09AC46B0 *p, s32 arg1) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
     s32 r;
 
     switch (p->unk1D5) {
@@ -1620,7 +1620,7 @@ void func_09D2BA98_em75(Unk09AC46B0 *p, s32 arg1) {
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
 
 void func_09D2BC08_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *q = &((Unk089BB69C *)p)->unk790;
     s32 v;
 
     switch (p->unk1D5) {
@@ -1673,7 +1673,7 @@ void func_09D2BC08_em75(Unk09AC46B0 *p) {
 extern char D_09D58668_em75[];
 
 void func_09D2BDB8_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1725,7 +1725,7 @@ void func_09D2BDB8_em75(Unk09AC46B0 *p) {
 }
 
 void func_09D2C000_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *q = &((Unk089BB69C *)p)->unk790;
     s32 v;
 
     switch (p->unk1D5) {
@@ -1772,7 +1772,7 @@ void func_09D2C000_em75(Unk09AC46B0 *p) {
 }
 
 void func_09D2C168_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1825,7 +1825,7 @@ void func_09D2C168_em75(Unk09AC46B0 *p) {
 }
 
 void func_09D2C348_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1882,7 +1882,7 @@ void func_09D2C470_em75(Unk09AC46B0 *p) {
 #pragma optimize_for_size off
 
 void func_09D2C550_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1925,7 +1925,7 @@ static inline u8 in_frames(Unk09AC46B0 *p, f32 lo, f32 hi) {
 }
 
 void func_09D2C688_em75(Unk09AC46B0 *p) {
-    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
+    Unk089BB69C_790 *s = &((Unk089BB69C *)p)->unk790;
 
     switch (p->unk1D5) {
     case 0:

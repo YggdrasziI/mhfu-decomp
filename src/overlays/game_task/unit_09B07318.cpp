@@ -27,11 +27,11 @@ void func_09ACF500_game_task(Unk09AC46B0 *p);
 void func_09ACD2B0_game_task(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09B07318_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09B07318_game_task(Unk089BC65C *p) {
     Unk089BC65C_790 *sub;
     s16 v;
 
-    sub = (Unk089BC65C_790 *)p->unk790;
+    sub = &p->unk790;
     func_09AC6A60_game_task(p);
     func_09AC8EE0_game_task(p, 1, 0, 0);
     p->unk280 = 0;

@@ -80,11 +80,11 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return dist_vfpu(&ta, &tb);
 }
 
-void func_09D2D818_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
+void func_09D2D818_em01(Unk089BBE7C *o, s32 id, u8 a2) {
     Unk089BBE7C_790 *s;
 
     o->unk4B0 = 1.0f;
-    s = (Unk089BBE7C_790 *)o->unk790;
+    s = &o->unk790;
     switch ((u16)id) {
     case 1:
         if (o->unk6DB != 0) {

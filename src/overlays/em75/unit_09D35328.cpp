@@ -123,7 +123,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
     s32 out;
     u8 i;
 
-    q = (Unk089BB69C_790 *)p->unk790;
+    q = &((Unk089BB69C *)p)->unk790;
     func_09AD84C0(p);
     if (p->unk1E8 == 0x4B || p->unk1E8 == 0x51) {
         func_09AC9810(p);

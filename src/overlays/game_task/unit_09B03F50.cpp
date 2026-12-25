@@ -45,13 +45,13 @@ static inline bool isHeld(Unk09AC46B0 *p) {
     return (bool)(p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
-void func_09B03F50_game_task(Unk09AC46B0 *p) {
+void func_09B03F50_game_task(Unk089BC560 *p) {
     Unk089BC560_790 *sub;
 
     p->unk4B4 = 5;
     p->unk35E = 5;
     p->unk2BA = 5;
-    sub = (Unk089BC560_790 *)p->unk790;
+    sub = &p->unk790;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;

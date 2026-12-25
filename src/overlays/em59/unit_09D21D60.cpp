@@ -36,8 +36,8 @@ u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
 void func_09AC8CF8(UnkObj_A *p, char *q);
 void func_09D1DFE8_em59(Unk09AC46B0 *p, u8 a);
 
-void func_09D21D60_em59(Unk09AC46B0 *p) {
-    Unk089BF0D8_790 *q = (Unk089BF0D8_790 *)p->unk790;
+void func_09D21D60_em59(Unk089BF0D8 *p) {
+    Unk089BF0D8_790 *q = &p->unk790;
     Vec v; /* passed without being written, as in the original */
 
     if (p->unk299 == 0x1A) {

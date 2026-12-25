@@ -65,9 +65,9 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09B17958_game_task(Unk09AC46B0 *s) {
+extern "C" void func_09B17958_game_task(Unk089BC950 *s) {
     Vec v;
-    Unk089BC950_790 *p = (Unk089BC950_790 *)s->unk790;
+    Unk089BC950_790 *p = &s->unk790;
 
     switch (s->unk1D5) {
     case 0:

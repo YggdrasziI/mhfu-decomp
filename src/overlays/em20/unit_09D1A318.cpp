@@ -109,8 +109,8 @@ static inline u16 conv_id(u16 id, s32 e) {
     return base_id(g, id, id, e);
 }
 
-extern "C" void func_09D1A318_em20(Unk09AC46B0 *p) {
-    Unk089BBA8C_790 *q = (Unk089BBA8C_790 *)p->unk790;
+extern "C" void func_09D1A318_em20(Unk089BBA8C *p) {
+    Unk089BBA8C_790 *q = &p->unk790;
     s32 out;
     u8 i;
     u16 r;

@@ -56,7 +56,7 @@ static inline void next_move(Unk09AC46B0 *obj, s32 far, s32 alt, s32 base) {
 }
 
 extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt, s32 opts) {
-    Unk089BB69C_790 *q = (Unk089BB69C_790 *)obj->unk790;
+    Unk089BB69C_790 *q = &((Unk089BB69C *)obj)->unk790;
     f32 speed[2] = {80.0f, 160.0f};
     u16 turn[2][2] = {{0x38E, 0x1555}, {0x38E, 0x11C7}};
 

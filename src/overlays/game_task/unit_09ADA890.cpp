@@ -26,14 +26,14 @@ extern "C" void func_09AC7668_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern "C" void func_09AC5520_game_task(Unk09AC46B0 *self, s32 id, s32 a2, s32 a3, s32 i);
 
-extern "C" void func_09ADA890_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09ADA890_game_task(Unk089BC074 *p) {
     Unk089BC074_790 *sub;
     s16 v;
 
     p->unk4B6 = 0;
     p->unk280 = 0;
     p->unk4B0 = 1.0f;
-    sub = (Unk089BC074_790 *)p->unk790;
+    sub = &p->unk790;
     v = func_09AC9020_game_task(p, 0);
     p->unk2E4 = v;
     p->unk41E = v;

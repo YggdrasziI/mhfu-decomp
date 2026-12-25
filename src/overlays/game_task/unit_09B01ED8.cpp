@@ -52,10 +52,10 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09AFE970_game_task(Unk09AC46B0 *p, u8 mode);
+void func_09AFE970_game_task(Unk089BC560 *p, u8 mode);
 
-void func_09B01ED8_game_task(Unk09AC46B0 *b) {
-    Unk089BC560_790 *s = (Unk089BC560_790 *)b->unk790;
+void func_09B01ED8_game_task(Unk089BC560 *b) {
+    Unk089BC560_790 *s = &b->unk790;
     Vec v;
 
     switch (b->unk1D5) {

@@ -61,9 +61,9 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
-extern void func_09D1F108_em02(Unk09AC46B0 *p, s32 a1);
-extern s32 func_09D1F3D0_em02(Unk09AC46B0 *p);
-extern void func_09D1F000_em02(Unk09AC46B0 *p, s32 idx);
+extern void func_09D1F108_em02(Unk089BE6B0 *p, s32 a1);
+extern s32 func_09D1F3D0_em02(Unk089BE6B0 *p);
+extern void func_09D1F000_em02(Unk089BE6B0 *p, s32 idx);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_09AD9B50(Unk09AC46B0 *, u16, s32);
 extern void func_09ACF980(Unk09AC46B0 *, char *, f32, f32);
@@ -75,8 +75,8 @@ extern void func_09D1FA78_em02(Unk09AC46B0 *p);
 extern void func_08865E40(Unk09AC46B0 *);
 }
 
-extern "C" void func_09D24C10_em02(Unk09AC46B0 *p) {
-    Unk089BE6B0_790 *s = (Unk089BE6B0_790 *)p->unk790;
+extern "C" void func_09D24C10_em02(Unk089BE6B0 *p) {
+    Unk089BE6B0_790 *s = &p->unk790;
     u8 st;
 
     p->unk4B4 = 5;

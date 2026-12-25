@@ -50,7 +50,7 @@ static inline void start_fall(Unk09AC46B0 *o, Unk089BC26C_790 *s) {
 void func_09AEBEB8_game_task(Unk09AC46B0 *o) {
     Unk089BC26C_790 *s;
 
-    s = (Unk089BC26C_790 *)o->unk790;
+    s = &((Unk089BC26C *)o)->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

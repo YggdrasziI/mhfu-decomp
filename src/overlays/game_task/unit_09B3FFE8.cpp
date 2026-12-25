@@ -6,6 +6,7 @@
  * device, not evidence of the original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_monsters.h"
 #include "unk_monsters.h"
 #include "unk_stage.h"
@@ -157,7 +158,7 @@ static inline u16 conv_id(u16 id) {
 
 
 extern "C" void func_09B3FFE8_game_task(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)(p->unk790);
+    Sub *q = (Sub *)&((Unk089BCC44 *)p)->unk790;
     s32 out;
     u8 saved;
     s16 sum;

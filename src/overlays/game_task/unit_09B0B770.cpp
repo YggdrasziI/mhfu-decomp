@@ -25,7 +25,7 @@ void func_0886AB7C(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_08865E40(Unk09AC46B0 *o);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 
-void func_09B0B770_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *q) {
+void func_09B0B770_game_task(Unk089BC65C *o, Unk089BC65C_790 *q) {
     u8 st;
 
     o->unk575 = 2;

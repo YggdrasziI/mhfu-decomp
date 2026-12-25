@@ -62,9 +62,9 @@ extern "C" void func_09AD86F8_game_task(UnkObj_A *p);
 extern "C" void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 
 
-extern "C" void func_09B1BD08_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09B1BD08_game_task(Unk089BC950 *p) {
     u8 st;
-    Unk089BC950_790 *q = (Unk089BC950_790 *)p->unk790;
+    Unk089BC950_790 *q = &p->unk790;
 
     func_09AD8708_game_task((UnkObj_A *)p, 1);
     st = p->unk1D5;

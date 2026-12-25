@@ -66,8 +66,8 @@ typedef struct Vec3 {
 extern "C" void func_09ACD390(UnkObj_A *p, s32 a1, Vec3 *v, f32 f);
 extern "C" void func_09ACB610(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 
-extern "C" void func_09D25CE0_em15(Unk09AC46B0 *p) {
-    Unk089BBC84_790 *sub = (Unk089BBC84_790 *)p->unk790;
+extern "C" void func_09D25CE0_em15(Unk089BBC84 *p) {
+    Unk089BBC84_790 *sub = &p->unk790;
     u8 st;
     Vec3 v;
 

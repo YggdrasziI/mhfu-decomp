@@ -79,7 +79,7 @@ extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09D28560_em21(Unk09AC46B0 *, f32);
 extern void func_08813D9C(Unk089CBBE4 *, Unk09AC46B0 *);
-void func_09D21560_em21(Unk09AC46B0 *p);
+void func_09D21560_em21(Unk089BB990 *p);
 }
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
@@ -113,7 +113,7 @@ static inline void vec_dist(f32 *pr, Vec *a, Vec *b) {
     }
 }
 
-void func_09D21560_em21(Unk09AC46B0 *p) {
+void func_09D21560_em21(Unk089BB990 *p) {
     f32 d;
     Vec off;
     Vec res;
@@ -125,7 +125,7 @@ void func_09D21560_em21(Unk09AC46B0 *p) {
     Unk089BB990_790 *q;
     UnkObj_A *t;
 
-    q = (Unk089BB990_790 *)p->unk790;
+    q = &p->unk790;
     t = func_088DCEBC(D_09A4F0C4, p->unk542);
     p->unk4C0 = 5;
     if (t == 0) {

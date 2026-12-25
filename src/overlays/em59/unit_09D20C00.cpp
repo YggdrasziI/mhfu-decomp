@@ -80,12 +80,12 @@ void func_09ACFE38(Unk09AC46B0 *o);
 void func_09AB9070(Unk09AC46B0 *o, Vec *v);
 void func_08844390(Unk089CBBEC *a, Unk09AC46B0 *o);
 
-void func_09D20C00_em59(Unk09AC46B0 *o) {
+void func_09D20C00_em59(Unk089BF0D8 *o) {
     Ent *e;
     Unk089BF0D8_790 *s;
     f32 *v;
 
-    s = (Unk089BF0D8_790 *)o->unk790;
+    s = &o->unk790;
     e = &D_09CDEF40[o->unk29A];
     switch (o->unk1D5) {
     case 0:

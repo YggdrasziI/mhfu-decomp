@@ -28,12 +28,12 @@ s32 func_088966C0(Unk089CBBEC *, u16);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *id);
 
-void func_09B02B38_game_task(Unk09AC46B0 *o) {
+void func_09B02B38_game_task(Unk089BC560 *o) {
     Unk089BC560_790 *p;
 
     o->unk35E = 10;
     o->unk2BA = 10;
-    p = (Unk089BC560_790 *)o->unk790;
+    p = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         func_0886AB7C(D_08A62C7C, o);

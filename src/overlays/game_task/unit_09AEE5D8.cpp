@@ -26,14 +26,14 @@ extern "C" {
 void func_09ABAEF0_game_task(Unk09AC46B0 *o);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
-void func_09AEE5D8_game_task(Unk09AC46B0 *o);
+void func_09AEE5D8_game_task(Unk089BC26C *o);
 }
 
-void func_09AEE5D8_game_task(Unk09AC46B0 *o)
+void func_09AEE5D8_game_task(Unk089BC26C *o)
 {
     Unk089BC26C_790 *s;
 
-    s = (Unk089BC26C_790 *)o->unk790;
+    s = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

@@ -48,8 +48,8 @@ void func_09AB9070(Unk09AC46B0 *p, Vec *v);
 
 }
 
-extern "C" void func_09D1DDC8_em01(Unk09AC46B0 *p) {
-    Unk089BBE7C_790 *s = (Unk089BBE7C_790 *)p->unk790;
+extern "C" void func_09D1DDC8_em01(Unk089BBE7C *p) {
+    Unk089BBE7C_790 *s = &p->unk790;
 
     switch (p->unk1D5) {
     case 0:

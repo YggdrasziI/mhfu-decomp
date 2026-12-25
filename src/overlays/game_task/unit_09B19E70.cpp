@@ -27,8 +27,8 @@ void func_09ABAEF0_game_task(Unk09AC46B0 *o);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 u8 func_08864408(f32, UnkObj_A_80 *, s32);
 
-void func_09B19E70_game_task(Unk09AC46B0 *o) {
-    Unk089BC950_790 *s = (Unk089BC950_790 *)o->unk790;
+void func_09B19E70_game_task(Unk089BC950 *o) {
+    Unk089BC950_790 *s = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

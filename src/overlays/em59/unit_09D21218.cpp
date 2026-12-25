@@ -34,8 +34,8 @@ u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
 u8 func_09AD9B50(UnkObj_A *p, u16 a1, s32 a2);
 void func_09D1DFE8_em59(Unk09AC46B0 *p, u8 a1);
 
-void func_09D21218_em59(Unk09AC46B0 *p) {
-    Unk089BF0D8_790 *s = (Unk089BF0D8_790 *)p->unk790;
+void func_09D21218_em59(Unk089BF0D8 *p) {
+    Unk089BF0D8_790 *s = &p->unk790;
     s32 done;
 
     if (p->unk299 == 0x1B) {

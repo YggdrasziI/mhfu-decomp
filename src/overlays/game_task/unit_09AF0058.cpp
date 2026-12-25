@@ -42,11 +42,11 @@ s32 func_09AC9558_game_task(Unk09AC46B0 *o);
 u8 func_0886A3AC(Unk08A62C7C *arg0, Unk09AC46B0 *arg1);
 void func_09AC9608_game_task(Unk09AC46B0 *o);
 
-void func_09AF0058_game_task(Unk09AC46B0 *o) {
+void func_09AF0058_game_task(Unk089BC26C *o) {
     Unk089BC26C_790 *s;
     u8 st;
 
-    s = (Unk089BC26C_790 *)o->unk790;
+    s = &o->unk790;
     if (o->unk1E8 == 0x22) {
         o->unk35E = 10;
     }

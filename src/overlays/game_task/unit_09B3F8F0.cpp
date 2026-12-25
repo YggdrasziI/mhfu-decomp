@@ -41,7 +41,7 @@ void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 
 void func_09B3F8F0_game_task(Obj *p) {
     char *b = (char *)p;
-    Unk089BCC44_790 *q = (Unk089BCC44_790 *)((char *)b + 0x790);
+    Unk089BCC44_790 *q = &((Unk089BCC44 *)b)->unk790;
 
     switch (F(u8, 0x1D5)) {
     case 0:

@@ -79,8 +79,8 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" void func_09B152D8_game_task(Unk09AC46B0 *p) {
-    Unk089BC950_790 *q = (Unk089BC950_790 *)p->unk790;
+extern "C" void func_09B152D8_game_task(Unk089BC950 *p) {
+    Unk089BC950_790 *q = &p->unk790;
     s32 r;
     s32 st;
     s32 out;

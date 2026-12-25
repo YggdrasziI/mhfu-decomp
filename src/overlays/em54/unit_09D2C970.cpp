@@ -107,7 +107,7 @@ static inline u8 frame_scaled(char *p, f32 t) {
 #define NEAR(p) (*(f32 *)((p) + 0x204) <= 1000.0f + *(f32 *)((p) + 0x2CC))
 
 void func_09D2C970_em54(char *p) {
-    Unk089BECA0_790 *s = (Unk089BECA0_790 *)((char *)p + 0x790);
+    Unk089BECA0_790 *s = &((Unk089BECA0 *)p)->unk790;
     Vec w;
     Vec v;
 

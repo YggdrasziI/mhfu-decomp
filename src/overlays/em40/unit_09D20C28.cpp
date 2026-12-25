@@ -21,11 +21,11 @@ extern "C" {
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
-void func_09D1C988_em40(Unk09AC46B0 *p, u8 a);
-s32 func_09D1CCA0_em40(Unk09AC46B0 *p);
+void func_09D1C988_em40(Unk089BB798 *p, u8 a);
+s32 func_09D1CCA0_em40(Unk089BB798 *p);
 
-void func_09D20C28_em40(Unk09AC46B0 *p) {
-    Unk089BB798_790 *q = (Unk089BB798_790 *)p->unk790;
+void func_09D20C28_em40(Unk089BB798 *p) {
+    Unk089BB798_790 *q = &p->unk790;
     s32 v;
 
     switch (p->unk1D5) {

@@ -191,7 +191,7 @@ static inline u16 angle_to(f32 y, f32 x) {
     return (s32)(0.5f + 65536.0f * atan2_vfpu(y, x) / 6.2831855f);
 }
 
-void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
+void func_09D2DC08_em01(Unk089BBE7C *o, s32 id, u8 a2) {
     Unk089BBE7C_790 *s;
     char *t;
     Vec v0;
@@ -200,7 +200,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
     f32 r;
     s32 k;
 
-    s = (Unk089BBE7C_790 *)o->unk790;
+    s = &o->unk790;
     t = (char *)func_088DCEBC(D_09A4F0C4, o->unk542);
     o->unk4B0 = 1.0f;
     switch ((u16)id) {

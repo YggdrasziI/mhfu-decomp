@@ -22,19 +22,19 @@ extern void func_09B4E5F0_game_task(Unk09AC46B0 *o, s32 a1);
 extern void func_09ACC930_game_task(Unk09AC46B0 *o);
 extern void func_09AD8278_game_task(Unk09AC46B0 *o);
 extern void func_09AD8248_game_task(Unk09AC46B0 *o);
-extern void func_09B504B0_game_task(Unk09AC46B0 *o);
-extern void func_09B4E128_game_task(Unk09AC46B0 *o);
-extern void func_09B4E260_game_task(Unk09AC46B0 *o);
+extern void func_09B504B0_game_task(Unk089BCD40 *o);
+extern void func_09B4E128_game_task(Unk089BCD40 *o);
+extern void func_09B4E260_game_task(Unk089BCD40 *o);
 
-void func_09B501F8_game_task(Unk09AC46B0 *o);
+void func_09B501F8_game_task(Unk089BCD40 *o);
 }
 
-void func_09B501F8_game_task(Unk09AC46B0 *o) {
+void func_09B501F8_game_task(Unk089BCD40 *o) {
     Unk089BCD40_790 *s;
     s32 tmp;
 
     o->unk4B0 = 1.0f;
-    s = (Unk089BCD40_790 *)o->unk790;
+    s = &o->unk790;
     func_09AC9810_game_task(o);
     switch (func_09AC7908_game_task(o, &tmp)) {
     case 0:

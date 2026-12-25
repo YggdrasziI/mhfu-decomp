@@ -18,14 +18,14 @@ extern void func_09AC8DE0(Unk09AC46B0 *, s32 *);
 extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
 extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
 extern s32 func_09D28EA0_em83(Unk09AC46B0 *, u8);
-void func_09D239C0_em83(Unk09AC46B0 *o);
+void func_09D239C0_em83(Unk089BB4A4 *o);
 }
 
-void func_09D239C0_em83(Unk09AC46B0 *o)
+void func_09D239C0_em83(Unk089BB4A4 *o)
 {
     Unk089BB4A4_790 *w;
 
-    w = (Unk089BB4A4_790 *)o->unk790;
+    w = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

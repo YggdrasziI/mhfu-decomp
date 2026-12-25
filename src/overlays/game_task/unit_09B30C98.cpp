@@ -252,7 +252,7 @@ void func_09B30C98_game_task(VObj *o, s32 a1, u16 a2, u8 a3) {
     f32 f;
     u16 v;
 
-    p = (Unk089BCC44_790 *)((char *)o + 0x790);
+    p = &((Unk089BCC44 *)o)->unk790;
     save = 0;
     if (o->b7DD != 0) {
         func_09AB3460_game_task(D_09C121B0_game_task, &p->unk20);

@@ -19,11 +19,11 @@ extern "C" {
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
-void func_09D2EC88_em01(Unk09AC46B0 *p, u8 a);
-s32 func_09D2EFC8_em01(Unk09AC46B0 *p);
+void func_09D2EC88_em01(Unk089BBE7C *p, u8 a);
+s32 func_09D2EFC8_em01(Unk089BBE7C *p);
 
-void func_09D1F218_em01(Unk09AC46B0 *p) {
-    Unk089BBE7C_790 *q = (Unk089BBE7C_790 *)p->unk790;
+void func_09D1F218_em01(Unk089BBE7C *p) {
+    Unk089BBE7C_790 *q = &p->unk790;
     s32 v;
 
     switch (p->unk1D5) {

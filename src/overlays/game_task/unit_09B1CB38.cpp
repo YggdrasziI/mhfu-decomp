@@ -31,11 +31,11 @@ void func_09AC8630_game_task(Unk09AC46B0 *p, s32 a, s32 b);
 void func_09AC7668_game_task(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09B1CB38_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09B1CB38_game_task(Unk089BCA4C *p) {
     Unk089BCA4C_790 *sub;
     Ent *e;
 
-    sub = (Unk089BCA4C_790 *)p->unk790;
+    sub = &p->unk790;
     e = &D_09BE6AC8_game_task[p->unk4AE];
     p->unk4B6 = 2;
     p->unk4B4 = 5;

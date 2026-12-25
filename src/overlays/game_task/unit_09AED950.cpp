@@ -32,11 +32,11 @@ void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
 void func_09AE93E8_game_task(Unk09AC46B0 *o);
 
 #pragma opt_propagation off
-void func_09AED950_game_task(Unk09AC46B0 *o, s32 mode) {
+void func_09AED950_game_task(Unk089BC26C *o, s32 mode) {
     Unk089BC26C_790 *s;
     s32 t;
 
-    s = (Unk089BC26C_790 *)o->unk790;
+    s = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

@@ -59,7 +59,7 @@ extern u16 D_09CE5220[];
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09AFE9B8_game_task(Unk09AC46B0 *p);
-extern void func_09AFE970_game_task(Unk09AC46B0 *p, u8 k);
+extern void func_09AFE970_game_task(Unk089BC560 *p, u8 k);
 extern s32 func_09AC76C8_game_task(Unk09AC46B0 *p, Unk09C121B0_0 *v);
 extern void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *v);
 extern s32 func_09AB34A0_game_task(Unk09C121B0 *s, Unk09C121B0_0 *v);
@@ -129,7 +129,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id, id, id);
 }
 
-extern "C" void func_09AFEA90_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09AFEA90_game_task(Unk089BC560 *p) {
     Unk089BC560_790 *s;
     u8 hit;
     u8 down;
@@ -142,7 +142,7 @@ extern "C" void func_09AFEA90_game_task(Unk09AC46B0 *p) {
     s32 out;
     u16 id;
 
-    s = (Unk089BC560_790 *)p->unk790;
+    s = &p->unk790;
     hit = 0;
     down = 0;
     near = 0;

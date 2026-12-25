@@ -34,8 +34,8 @@ void func_09ABAEF0_game_task(Unk09AC46B0 *p);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, IVec *ang);
 
-void func_09B19CE8_game_task(Unk09AC46B0 *p) {
-    Unk089BC950_790 *a = (Unk089BC950_790 *)p->unk790;
+void func_09B19CE8_game_task(Unk089BC950 *p) {
+    Unk089BC950_790 *a = &p->unk790;
 
     switch (p->unk1D5) {
     case 0:

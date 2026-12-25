@@ -33,15 +33,15 @@ extern "C" {
 
 void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 u8 func_09AD9B50(UnkObj_A *p, u16 a1, s32 a2);
-void func_09D22450_em82(Unk09AC46B0 *p, s32 idx);
+void func_09D22450_em82(Unk089BB5A0 *p, s32 idx);
 void func_09D1D148_em82(Unk09AC46B0 *p, u8 a1);
 
 }
 
-extern "C" void func_09D1FA08_em82(Unk09AC46B0 *p) {
+extern "C" void func_09D1FA08_em82(Unk089BB5A0 *p) {
     Unk089BB5A0_790 *s;
 
-    s = (Unk089BB5A0_790 *)p->unk790;
+    s = &p->unk790;
 
     switch (p->unk1D5) {
     case 0:

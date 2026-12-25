@@ -23,11 +23,11 @@ extern void func_09AD8248_game_task(Unk09AC46B0 *p);
 extern void func_09B1CD58_game_task(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09B1CC70_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09B1CC70_game_task(Unk089BCA4C *p) {
     s32 out;
 
     p->unk4B6 = 2;
-    if (((Unk089BCA4C_790 *)p->unk790)->unk4 != 0) {
+    if (p->unk790.unk4 != 0) {
         p->unk4C0 = 10;
     }
     switch ((u8)func_09AC7908_game_task(p, &out)) {

@@ -20,8 +20,8 @@ void func_08865A64(Unk09AC46B0 *o, s32 a);
 void func_09AC8CF8(Unk09AC46B0 *o, char *q);
 void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
 
-void func_09D214D8_em02(Unk09AC46B0 *o) {
-    Unk089BE6B0_790 *sub = (Unk089BE6B0_790 *)o->unk790;
+void func_09D214D8_em02(Unk089BE6B0 *o) {
+    Unk089BE6B0_790 *sub = &o->unk790;
 
     switch (o->unk1D5) {
     case 0:

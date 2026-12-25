@@ -83,12 +83,12 @@ static inline u16 conv_id(u16 id) {
 
 extern "C" {
 
-void func_09B60268_game_task(Unk09AC46B0 *p) {
+void func_09B60268_game_task(Unk089BD034 *p) {
     p->vfunc_88(0, 1, 0);
 }
 
-void func_09B60288_game_task(Unk09AC46B0 *p) {
-    Unk089BD034_790 *q = (Unk089BD034_790 *)p->unk790;
+void func_09B60288_game_task(Unk089BD034 *p) {
+    Unk089BD034_790 *q = &p->unk790;
     s32 out;
     u16 id;
 

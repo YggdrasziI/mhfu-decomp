@@ -17,12 +17,12 @@ typedef float f32;
 extern "C" {
 u8 func_08864348(f32, UnkObj_A_80 *, s32);
 void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
-void func_09D1D540_em59(Unk09AC46B0 *, s32);
-s32 func_09D1D7D8_em59(Unk09AC46B0 *);
+void func_09D1D540_em59(Unk089BF0D8 *, s32);
+s32 func_09D1D7D8_em59(Unk089BF0D8 *);
 void func_09D1DFE8_em59(Unk09AC46B0 *, u8);
 
-void func_09D1FA88_em59(Unk09AC46B0 *o) {
-    Unk089BF0D8_790 *s = (Unk089BF0D8_790 *)o->unk790;
+void func_09D1FA88_em59(Unk089BF0D8 *o) {
+    Unk089BF0D8_790 *s = &o->unk790;
 
     if (o->unk299 == 0x19) {
         o->unk35E = 5;

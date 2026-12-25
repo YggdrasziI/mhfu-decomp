@@ -17,16 +17,16 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern s32 func_09AC92B0_game_task(Unk09AC46B0 *, u8, s16);
 extern void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-extern void func_09AF4558_game_task(Unk09AC46B0 *o, Unk089BC368_790 *p);
+extern void func_09AF4558_game_task(Unk089BC368 *o, Unk089BC368_790 *p);
 extern void func_0886AB7C(Unk08A62C7C *, Unk09AC46B0 *o);
 extern void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *id);
 extern void func_09AD7868_game_task(Unk09AC46B0 *o, float *p);
 
-void func_09AF7498_game_task(Unk09AC46B0 *o);
+void func_09AF7498_game_task(Unk089BC368 *o);
 }
 
-void func_09AF7498_game_task(Unk09AC46B0 *o) {
-    Unk089BC368_790 *s = (Unk089BC368_790 *)o->unk790;
+void func_09AF7498_game_task(Unk089BC368 *o) {
+    Unk089BC368_790 *s = &o->unk790;
 
     o->unk35E = 10;
     o->unk2BA = 10;

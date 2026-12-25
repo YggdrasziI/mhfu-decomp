@@ -24,7 +24,7 @@ extern Unk08A62C7C *D_08A62C7C;
 
 void func_09AC92B0(Unk09AC46B0 *o, s32 a, s32 b);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-void func_09D1D8B8_em59(Unk09AC46B0 *a0);
+void func_09D1D8B8_em59(Unk089BF0D8 *a0);
 void func_09AC8DE0(Unk09AC46B0 *o, s32 *q);
 void func_08865E40(Unk09AC46B0 *o);
 void func_0886AB7C(Unk08A62C7C *, Unk09AC46B0 *o);
@@ -33,12 +33,12 @@ s32 func_09AC9558(Unk09AC46B0 *o);
 u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_09AC9608(Unk09AC46B0 *o);
 
-void func_09D23D60_em59(Unk09AC46B0 *o) {
+void func_09D23D60_em59(Unk089BF0D8 *o) {
     Unk089BF0D8_790 *s;
     u8 st;
 
     o->unk2BA = 5;
-    s = (Unk089BF0D8_790 *)o->unk790;
+    s = &o->unk790;
     func_09AC92B0(o, 0, 0);
     st = o->unk1D5;
     switch (st) {

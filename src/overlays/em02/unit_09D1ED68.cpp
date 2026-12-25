@@ -54,11 +54,11 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1ED68_em02(Unk09AC46B0 *o, s32 id, u8 a2) {
+void func_09D1ED68_em02(Unk089BE6B0 *o, s32 id, u8 a2) {
     Unk089BE6B0_790 *sub;
     f32 d;
 
-    sub = (Unk089BE6B0_790 *)o->unk790;
+    sub = &o->unk790;
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 0: case 1: case 2: case 3: case 4: case 7: case 8:

@@ -36,8 +36,8 @@ extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D1DFA8_em59(Unk09AC46B0 *);
 
-void func_09D1FCA8_em59(Unk09AC46B0 *p) {
-    Unk089BF0D8_790 *q = (Unk089BF0D8_790 *)p->unk790;
+void func_09D1FCA8_em59(Unk089BF0D8 *p) {
+    Unk089BF0D8_790 *q = &p->unk790;
     f32 d;
     f32 v;
 

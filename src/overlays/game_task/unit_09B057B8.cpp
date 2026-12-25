@@ -48,8 +48,8 @@ static inline u16 cur_id(Unk09AC46B0 *p) {
     return base_id(id);
 }
 
-extern "C" s32 func_09B057B8_game_task(Unk09AC46B0 *p, u8 mode) {
-    Unk089BC560_790 *q = (Unk089BC560_790 *)p->unk790;
+extern "C" s32 func_09B057B8_game_task(Unk089BC560 *p, u8 mode) {
+    Unk089BC560_790 *q = &p->unk790;
 
     switch (mode) {
     default:

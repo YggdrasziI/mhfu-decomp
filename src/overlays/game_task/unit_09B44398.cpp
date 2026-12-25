@@ -66,7 +66,7 @@ static inline u8 same_id(Unk09AC46B0 *a, char *b) {
 }
 
 u8 func_09B44398_game_task(Unk09AC46B0 *self, u8 kind) {
-    Unk089BCC44_790 *sub = (Unk089BCC44_790 *)self->unk790;
+    Unk089BCC44_790 *sub = &((Unk089BCC44 *)self)->unk790;
     s16 i;
     char *e;
 

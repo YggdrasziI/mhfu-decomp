@@ -13,8 +13,8 @@ typedef unsigned short u16;
 extern "C" {
 extern u8 func_09AD7708_game_task(UnkObj_A *p, u16 arg1);
 
-bool func_09B31C18_game_task(Unk09AC46B0 *p, u16 kind) {
-    Unk089BCC44_790 *q = (Unk089BCC44_790 *)p->unk790;
+bool func_09B31C18_game_task(Unk089BCC44 *p, u16 kind) {
+    Unk089BCC44_790 *q = &p->unk790;
     switch (kind) {
     case 0:
         if (q->unk54 != 0) {

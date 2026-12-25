@@ -25,8 +25,8 @@ extern "C" {
 void func_09AD8778_game_task(Unk09AC46B0 *o, u8 a);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
-void func_09B17338_game_task(Unk09AC46B0 *obj, s32 alt) {
-    Unk089BC950_790 *sub = (Unk089BC950_790 *)obj->unk790;
+void func_09B17338_game_task(Unk089BC950 *obj, s32 alt) {
+    Unk089BC950_790 *sub = &obj->unk790;
 
     func_09AD8778_game_task(obj, 2);
     obj->unk4B6 = 2;

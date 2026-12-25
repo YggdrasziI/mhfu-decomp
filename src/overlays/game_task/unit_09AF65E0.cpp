@@ -28,7 +28,7 @@ extern "C" void func_09AD0F70_game_task(Unk09AC46B0 *, u8, u8);
 extern "C" void func_09AF4090_game_task(Unk09AC46B0 *);
 extern "C" void func_09AF4288_game_task(Unk09AC46B0 *);
 
-extern "C" void func_09AF65E0_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09AF65E0_game_task(Unk089BC368 *p) {
     Unk089BC368_790 *q;
     char *e;
     s32 diff;
@@ -37,7 +37,7 @@ extern "C" void func_09AF65E0_game_task(Unk09AC46B0 *p) {
     u8 st;
 
     st = p->unk1D5;
-    q = (Unk089BC368_790 *)p->unk790;
+    q = &p->unk790;
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;

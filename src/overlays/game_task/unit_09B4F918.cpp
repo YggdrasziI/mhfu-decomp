@@ -49,14 +49,14 @@ static inline f32 sin_vfpu(f32 x) {
     return r;
 }
 
-void func_09B4F918_game_task(Unk09AC46B0 *self) {
+void func_09B4F918_game_task(Unk089BCD40 *self) {
     Unk089BCD40_790 *s;
     f32 sc;
     Vec v;
 
     ((char *)self)[0x7CC] = 1;
     ((char *)self)[0x7CA] = 2;
-    s = (Unk089BCD40_790 *)self->unk790;
+    s = &self->unk790;
     switch (self->unk1D5) {
     case 0:
         ((char *)self)[0x280] = 2;

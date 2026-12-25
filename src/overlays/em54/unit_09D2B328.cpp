@@ -139,8 +139,8 @@ static inline void setup(Unk09AC46B0 *p, u16 k) {
         }
     }
 
-extern "C" void func_09D2B328_em54(Unk09AC46B0 *p) {
-    Unk089BECA0_790 *q = (Unk089BECA0_790 *)p->unk790;
+extern "C" void func_09D2B328_em54(Unk089BECA0 *p) {
+    Unk089BECA0_790 *q = &p->unk790;
     s32 out;
     s32 k;
     u8 i;

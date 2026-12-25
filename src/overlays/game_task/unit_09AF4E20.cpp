@@ -43,7 +43,7 @@ void func_09AF4E20_game_task(Unk09AC46B0 *o) {
         b->unk35E = 10;
         b->unk2BA = 10;
         if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
-            p = (Unk089BC368_790 *)b->unk790;
+            p = &((Unk089BC368 *)b)->unk790;
             if (*(u8 *)((char *)b + 0x7EB) == 1) {
                 func_09AB3460_game_task(D_09C121B0_game_task, &p->unk20);
                 p->unk5B = 2;

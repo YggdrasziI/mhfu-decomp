@@ -34,8 +34,8 @@ void func_09B653C8_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
 
-void func_09B365A0_game_task(Unk09AC46B0 *o, u8 kind) {
-    Unk089BCC44_790 *q = (Unk089BCC44_790 *)o->unk790;
+void func_09B365A0_game_task(Unk089BCC44 *o, u8 kind) {
+    Unk089BCC44_790 *q = &o->unk790;
 
     if (func_09B31D00_game_task(o) == 0) {
         func_09B31A10_game_task((Unk09AC46B0 *)o, 0, 0);

@@ -28,13 +28,13 @@ void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_08864348(float, UnkObj_A_80 *, s32);
 void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
 s32 func_09AD82C8(Unk09AC46B0 *o);
-void func_09D1C648_em20(Unk09AC46B0 *p);
+void func_09D1C648_em20(Unk089BBA8C *p);
 void func_08865F24(Unk09AC46B0 *, Vec *, s16);
 void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
 void func_09ACB610(Unk09AC46B0 *o, s32 a1, s32 a2, s32 a3);
 
-void func_09D271F8_em20(Unk09AC46B0 *o, s32 mode) {
-    Unk089BBA8C_790 *sub = (Unk089BBA8C_790 *)o->unk790;
+void func_09D271F8_em20(Unk089BBA8C *o, s32 mode) {
+    Unk089BBA8C_790 *sub = &o->unk790;
     Vec v;
     u8 st;
 

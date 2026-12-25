@@ -587,7 +587,7 @@ void func_09B217F0_game_task(char *o) {
     *(u8 *)(o + 0x613) = 1;
     *(s16 *)(o + 0x2BA) = 2;
     *(u8 *)(o + 0x4C0) = 2;
-    t = (Unk089BCB48_790 *)((char *)o + 0x790);
+    t = &((Unk089BCB48 *)o)->unk790;
     switch (*(u8 *)(o + 0x1D5)) {
     case 0:
         *(u8 *)(o + 0x1D5) = *(u8 *)(o + 0x1D5) + 1;
@@ -1418,7 +1418,7 @@ void func_09B23240_game_task(VObj *o, s32 a1) {
     o->h2BA = 2;
     o->b4C0 = 2;
     o->b523 = 1;
-    t = (Unk089BCB48_790 *)((char *)o + 0x790);
+    t = &((Unk089BCB48 *)o)->unk790;
     st = o->b1D5;
     switch (st) {
     case 0:
@@ -2937,7 +2937,7 @@ void func_09B265C8_game_task(VObj *o, s32 a1, s32 a2, u8 a3) {
     f32 f;
     u8 sel;
 
-    p = (Unk089BCB48_790 *)((char *)o + 0x790);
+    p = &((Unk089BCB48 *)o)->unk790;
     if (!is_off(o) == 1) {
         func_09AD0FA8_game_task((UnkObj_A *)o);
     } else if (a3 == 3 || a3 == 4) {

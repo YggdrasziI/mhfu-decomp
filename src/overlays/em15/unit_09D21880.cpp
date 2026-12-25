@@ -36,10 +36,10 @@ void func_09ACFE38(Unk09AC46B0 *o);
 void func_08844390(Unk089CBBEC *a, Unk09AC46B0 *o);
 void func_09AB9070(Unk09AC46B0 *o, Vec *v);
 
-void func_09D21880_em15(Unk09AC46B0 *o) {
+void func_09D21880_em15(Unk089BBC84 *o) {
     Unk089BBC84_790 *s;
 
-    s = (Unk089BBC84_790 *)o->unk790;
+    s = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

@@ -49,8 +49,8 @@ extern void func_09AD8248(Unk09AC46B0 *p);
 extern void func_09D1E298_em07(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09D1A2C0_em07(Unk09AC46B0 *p) {
-    Unk089BE7F0_790 *s = (Unk089BE7F0_790 *)p->unk790;
+extern "C" void func_09D1A2C0_em07(Unk089BE7F0 *p) {
+    Unk089BE7F0_790 *s = &p->unk790;
     s32 out;
     Vec buf;
     s32 i;

@@ -23,8 +23,8 @@ extern void func_09ACD3F0(Unk09AC46B0 *, s32);
 extern void func_09D28A78_em83(Unk09AC46B0 *, s32);
 }
 
-extern "C" void func_09D24D58_em83(Unk09AC46B0 *p) {
-    Unk089BB4A4_790 *q = (Unk089BB4A4_790 *)p->unk790;
+extern "C" void func_09D24D58_em83(Unk089BB4A4 *p) {
+    Unk089BB4A4_790 *q = &p->unk790;
 
     func_09AD8778(p, 4);
     switch (p->unk1D5) {

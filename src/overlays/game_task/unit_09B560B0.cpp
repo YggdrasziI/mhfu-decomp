@@ -34,8 +34,8 @@ extern void func_09AD8248_game_task(Unk09AC46B0 *p);
 extern void func_09B563B0_game_task(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09B560B0_game_task(Unk09AC46B0 *p) {
-    Unk089BCE3C_790 *q = (Unk089BCE3C_790 *)p->unk790;
+extern "C" void func_09B560B0_game_task(Unk089BCE3C *p) {
+    Unk089BCE3C_790 *q = &p->unk790;
     s32 out;
 
     func_09AC9810_game_task(p);

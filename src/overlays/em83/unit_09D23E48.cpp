@@ -20,8 +20,8 @@ extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
 extern s32 func_09D28EA0_em83(Unk09AC46B0 *p, u8 flag);
 }
 
-extern "C" void func_09D23E48_em83(Unk09AC46B0 *p) {
-    Unk089BB4A4_790 *w = (Unk089BB4A4_790 *)p->unk790;
+extern "C" void func_09D23E48_em83(Unk089BB4A4 *p) {
+    Unk089BB4A4_790 *w = &p->unk790;
 
     p->unk4B6 = 2;
     switch (p->unk1D5) {

@@ -52,12 +52,12 @@ static inline void play(Unk09AC46B0 *obj, s32 a2, s32 a3, s32 base) {
     }
 }
 
-extern "C" void func_09D24420_em82(Unk09AC46B0 *obj, s32 a1, s32 a2, s32 a3) {
+extern "C" void func_09D24420_em82(Unk089BB5A0 *obj, s32 a1, s32 a2, s32 a3) {
     f32 t[2][2] = {{60.0f, 130.0f}, {40.0f, 80.0f}};
     f32 t2[2] = {35.0f, 60.0f};
     f32 deg;
     f32 spd;
-    Unk089BB5A0_790 *q = (Unk089BB5A0_790 *)obj->unk790;
+    Unk089BB5A0_790 *q = &obj->unk790;
 
     switch (obj->unk1D5) {
     case 0:

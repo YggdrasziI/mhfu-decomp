@@ -52,7 +52,7 @@ extern void func_09AC9A58_game_task(Unk09AC46B0 *p);
 extern void func_09AD8550_game_task(Unk09AC46B0 *p);
 extern void func_09AD8278_game_task(Unk09AC46B0 *p);
 extern void func_09AD8248_game_task(Unk09AC46B0 *p);
-extern void func_09B07D28_game_task(Unk09AC46B0 *p, Unk089BC65C_790 *q);
+extern void func_09B07D28_game_task(Unk089BC65C *p, Unk089BC65C_790 *q);
 }
 
 static inline u16 map_id(s32 id, const u16 & d, s32 e) {
@@ -89,7 +89,7 @@ static inline u16 conv_id(u16 id, s32 e) {
     return base_id(g, id, id, e);
 }
 
-extern "C" void func_09B07430_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09B07430_game_task(Unk089BC65C *p) {
     Unk089BC65C_790 *q;
     s32 r;
     s32 st;
@@ -99,7 +99,7 @@ extern "C" void func_09B07430_game_task(Unk09AC46B0 *p) {
     s32 id;
 
     *(s32 *)&p->unk4B0 = 0x3F99999A; /* 1.2f */
-    q = (Unk089BC65C_790 *)p->unk790;
+    q = &p->unk790;
     if (p->unk4B4 != 0) {
         p->unk35E = 5;
     }

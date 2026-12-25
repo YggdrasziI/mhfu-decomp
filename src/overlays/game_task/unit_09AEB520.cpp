@@ -116,7 +116,7 @@ extern "C" void func_09AEB520_game_task(VObj *s) {
     Unk089BC26C_790 *q;
     f32 lim;
 
-    q = (Unk089BC26C_790 *)((char *)s + 0x790);
+    q = &((Unk089BC26C *)s)->unk790;
     switch (s->b1D5) {
     case 0:
         B(s, 0x280) = 4;

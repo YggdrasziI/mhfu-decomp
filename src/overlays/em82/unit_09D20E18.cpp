@@ -72,12 +72,12 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09D20E18_em82(Unk09AC46B0 *o) {
+void func_09D20E18_em82(Unk089BB5A0 *o) {
     Unk089BB5A0_790 *s;
     Ent *t;
     f32 *r;
 
-    s = (Unk089BB5A0_790 *)o->unk790;
+    s = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

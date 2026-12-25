@@ -1,0 +1,73 @@
+/* unit_09B32938: 0x09B32938-0x09B32A68, overlay game_task.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09B32938_game_task.
+ */
+#include "unk_objects.h"
+#include "unk_kinds.h"
+
+/* func_09B32938_game_task (game_task.ovl, ULES01213) */
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+typedef float f32;
+
+typedef struct Key {
+    f32 t;
+    f32 v;
+} Key;
+
+extern "C" {
+extern Key *D_09BF4568_game_task[];
+u8 func_09B32938_game_task(Unk089BCC44 *p);
+}
+
+u8 func_09B32938_game_task(Unk089BCC44 *p) {
+    Key *k;
+    Unk089BCC44_790 *s;
+    f32 t;
+    f32 v;
+    s32 i;
+    u8 r;
+
+    s = &p->unk790;
+    k = D_09BF4568_game_task[p->unk790.unk4B];
+    r = 0;
+    if (k == 0) {
+        return r;
+    }
+    {
+        t = (f32)s->unk46;
+        if (0.0f == t) {
+            goto end;
+        }
+        if (1.0f == t) {
+            goto end;
+        }
+        i = 1;
+        do {
+            v = k[i].t;
+            if (t > v && v > 0.0f) {
+                i++;
+                continue;
+            }
+            if (0.0f == v) {
+                r = 2;
+                if (!(p->unk244 > -50.0f)) {
+                    goto end;
+                }
+                p->unk244 -= 1.0f;
+                goto end;
+            } else if (v < 0.0f) {
+                s->unk46 = 0;
+                p->unk244 = 0.0f;
+                r = 2;
+                goto end;
+            } else {
+                p->unk244 = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk80.unk10[0].unk4);
+                i = 0;
+            }
+        } while (i != 0);
+    }
+end:
+    return r;
+}

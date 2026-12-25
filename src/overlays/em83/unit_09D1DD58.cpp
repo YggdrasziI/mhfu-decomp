@@ -83,8 +83,8 @@ static inline s32 is_busy(Unk09AC46B0 *p) {
     return (p->unk410 & 0x40) ? 1 : 0;
 }
 
-void func_09D1DD58_em83(Unk09AC46B0 *p, s32 a1, u8 a2) {
-    Unk089BB4A4_790 *q = (Unk089BB4A4_790 *)p->unk790;
+void func_09D1DD58_em83(Unk089BB4A4 *p, s32 a1, u8 a2) {
+    Unk089BB4A4_790 *q = &p->unk790;
     Vec pt;
     u16 d;
 

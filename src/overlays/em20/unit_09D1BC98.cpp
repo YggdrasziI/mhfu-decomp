@@ -87,11 +87,11 @@ static inline u16 quest_id(void) {
     return (k != 0xFFFF) ? k : idx;
 }
 
-void func_09D1BC98_em20(Unk09AC46B0 *o, s32 id, u8 a2) {
+void func_09D1BC98_em20(Unk089BBA8C *o, s32 id, u8 a2) {
     Unk089BBA8C_790 *s;
 
     o->unk4B0 = 1.0f;
-    s = (Unk089BBA8C_790 *)o->unk790;
+    s = &o->unk790;
     switch ((u16)id) {
     case 1:
         if (o->unk6DB != 0) {

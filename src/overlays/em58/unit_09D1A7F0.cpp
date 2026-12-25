@@ -21,8 +21,8 @@ extern void func_088854C4(Unk08A62D8C *arg0, s32 arg1, s32 arg2);
 extern void func_09AC8690(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3);
 extern void func_09ADA700(Unk09AC46B0 *o);
 
-void func_09D1A7F0_em58(Unk09AC46B0 *o, s32 id, u8 a2) {
-    Unk089BEF04_790 *sub = (Unk089BEF04_790 *)o->unk790;
+void func_09D1A7F0_em58(Unk089BEF04 *o, s32 id, u8 a2) {
+    Unk089BEF04_790 *sub = &o->unk790;
 
     o->unk4B0 = 1.0f;
     switch ((u16)id) {

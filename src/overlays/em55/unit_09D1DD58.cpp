@@ -145,7 +145,7 @@ static inline u16 get_id(VObj *p) {
 }
 
 extern "C" void func_09D1DD58_em55(VObj *p) {
-    Unk089BEE08_790 *s = (Unk089BEE08_790 *)((char *)p + 0x790);
+    Unk089BEE08_790 *s = &((Unk089BEE08 *)p)->unk790;
     Vec buf;
     s32 out;
     s32 i;

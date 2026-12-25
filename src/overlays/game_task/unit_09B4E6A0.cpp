@@ -20,10 +20,10 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern "C" {
-void func_09B4E600_game_task(Unk09AC46B0 *obj);
+void func_09B4E600_game_task(Unk089BCD40 *obj);
 
-void func_09B4E6A0_game_task(Unk09AC46B0 *obj) {
-    Unk089BCD40_790 *q = (Unk089BCD40_790 *)obj->unk790;
+void func_09B4E6A0_game_task(Unk089BCD40 *obj) {
+    Unk089BCD40_790 *q = &obj->unk790;
 
     func_09B4E600_game_task(obj);
     if (obj->unk492 & 1) {

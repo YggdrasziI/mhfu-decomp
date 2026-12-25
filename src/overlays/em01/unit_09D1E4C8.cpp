@@ -23,7 +23,7 @@ extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 extern u16 func_09AC8AF0(Unk09AC46B0 *, Vec *, Vec *);
 extern void func_09AD8880(Unk09AC46B0 *, s32, char *);
 extern void func_09AC8CF8(Unk09AC46B0 *, s32 *);
-void func_09D1E4C8_em01(Unk09AC46B0 *o);
+void func_09D1E4C8_em01(Unk089BBE7C *o);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -59,9 +59,9 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1E4C8_em01(Unk09AC46B0 *o)
+void func_09D1E4C8_em01(Unk089BBE7C *o)
 {
-    Unk089BBE7C_790 *s = (Unk089BBE7C_790 *)o->unk790;
+    Unk089BBE7C_790 *s = &o->unk790;
     u8 st = o->unk1D5;
 
     switch (st) {

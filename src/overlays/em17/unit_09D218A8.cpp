@@ -27,11 +27,11 @@ extern "C" {
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
-extern void func_09D1E1C8_em17(Unk09AC46B0 *, s32);
+extern void func_09D1E1C8_em17(Unk089BBB88 *, s32);
 extern void func_09D1E7F8_em17(Unk09AC46B0 *);
 
-void func_09D218A8_em17(Unk09AC46B0 *p) {
-    Unk089BBB88_790 *q = (Unk089BBB88_790 *)p->unk790;
+void func_09D218A8_em17(Unk089BBB88 *p) {
+    Unk089BBB88_790 *q = &p->unk790;
 
     switch (p->unk1D5) {
     case 0:

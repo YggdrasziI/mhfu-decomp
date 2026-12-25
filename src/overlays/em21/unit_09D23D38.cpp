@@ -19,11 +19,11 @@ void func_09D1E460_em21(Unk09AC46B0 *o, u8 a, u8 b);
 void func_09D1E418_em21(Unk09AC46B0 *o);
 u8 func_09D288F0_em21(Unk09AC46B0 *o, u8 a);
 
-void func_09D23D38_em21(Unk09AC46B0 *o) {
+void func_09D23D38_em21(Unk089BB990 *o) {
     Unk089BB990_790 *s;
     u8 st;
 
-    s = (Unk089BB990_790 *)o->unk790;
+    s = &o->unk790;
     st = o->unk1D5;
     switch (st) {
     case 0:

@@ -38,9 +38,9 @@ void func_09AC73B0(Unk09AC46B0 *o, s32 a1);
 void func_09ACD390(Unk09AC46B0 *o, s32 a1, Vec *v, f32 f);
 void func_09D27D70_em21(Unk09AC46B0 *o, s32 a1, s32 a2);
 
-void func_09D25920_em21(Unk09AC46B0 *obj) {
+void func_09D25920_em21(Unk089BB990 *obj) {
     Vec v;
-    Unk089BB990_790 *sub = (Unk089BB990_790 *)obj->unk790;
+    Unk089BB990_790 *sub = &obj->unk790;
 
     func_09AD8708(obj, 0);
     switch (obj->unk1D5) {

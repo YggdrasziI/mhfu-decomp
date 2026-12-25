@@ -107,7 +107,7 @@ static inline s32 find_ent(UnkObj_A *p) {
     return i;
 }
 
-extern "C" void func_09B0B1E8_game_task(Unk09AC46B0 *obj, Unk089BC65C_790 *arg1) {
+extern "C" void func_09B0B1E8_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg1) {
     UnkObj_A *p = (UnkObj_A *)obj;
     Ent *e;
     s32 i;

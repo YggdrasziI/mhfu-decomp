@@ -33,10 +33,10 @@ void func_09AF18D8_game_task(Unk09AC46B0 *o, f32 f);
 void func_09AF1990_game_task(Unk09AC46B0 *o, s32 a1);
 void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
 
-void func_09AECC50_game_task(Unk09AC46B0 *o) {
+void func_09AECC50_game_task(Unk089BC26C *o) {
     Unk089BC26C_790 *s;
 
-    s = (Unk089BC26C_790 *)o->unk790;
+    s = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

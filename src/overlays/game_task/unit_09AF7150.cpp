@@ -20,8 +20,8 @@ extern "C" void func_09ACC7B8_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AF4288_game_task(Unk09AC46B0 *p);
 
 /* func_09AF7150_game_task (game_task.ovl, ULES01213) */
-extern "C" void func_09AF7150_game_task(Unk09AC46B0 *p) {
-    Unk089BC368_790 *s = (Unk089BC368_790 *)p->unk790;
+extern "C" void func_09AF7150_game_task(Unk089BC368 *p) {
+    Unk089BC368_790 *s = &p->unk790;
 
     if (p->unk414 > 0) {
         p->unk414 -= 1;

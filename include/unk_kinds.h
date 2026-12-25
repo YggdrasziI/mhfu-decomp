@@ -2,12 +2,14 @@
 #define UNK_KINDS_H
 
 #include "unk_monsters.h"
+#include "unk_objects.h"
 
 /* The part of a monster that depends on its kind, from 0x790 (Unk09AC46B0, unk_objects.h) to the end of the object. The
  * kinds, the sizes and the tables of virtual functions are those of func_09AB15D8_game_task; each type is named after its
  * table. The overlay is the one that holds the functions of the table;
  * those of the last types are in game_task, each kind in its own range of addresses. In a unit:
- * s = (Unk089BB5A0_790 *)o->unk790. The signedness of a field is the most frequent one, not proven. */
+ * s = &o->unk790, where o is of the class of the kind (Unk089BB5A0). The classes are for the C++ units: they derive from
+ * Unk09AC46B0, whose constructor is called by theirs. A C unit writes s = (Unk089BB5A0_790 *)o->unk790. The signedness of a field is the most frequent one, not proven. */
 
 /* overlay em01: kinds 1, 11, 37, 41, 42, 49; table D_089BBE7C, object of 0x800 bytes */
 typedef struct Unk089BBE7C_790 {
@@ -46,6 +48,12 @@ typedef struct Unk089BBE7C_790 {
     char pad6C[0x4];
 } Unk089BBE7C_790;
 
+#ifdef __cplusplus
+struct Unk089BBE7C : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BBE7C_790 unk790;
+};
+#endif
+
 /* overlay em02: kinds 2, 36, 71; table D_089BE6B0, object of 0x810 bytes */
 typedef struct Unk089BE6B0_790 {
     char pad0[0x2];
@@ -79,6 +87,12 @@ typedef struct Unk089BE6B0_790 {
     char pad71[0xF];
 } Unk089BE6B0_790;
 
+#ifdef __cplusplus
+struct Unk089BE6B0 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BE6B0_790 unk790;
+};
+#endif
+
 /* overlay em07: kinds 7, 50; table D_089BE7F0, object of 0x7B0 bytes */
 typedef struct Unk089BE7F0_790 {
     /* 0x0 */ unsigned char unk0;
@@ -97,6 +111,12 @@ typedef struct Unk089BE7F0_790 {
     /* 0x16 */ signed char unk16[3];
     char pad19[0x7];
 } Unk089BE7F0_790;
+
+#ifdef __cplusplus
+struct Unk089BE7F0 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BE7F0_790 unk790;
+};
+#endif
 
 /* overlay em14: kinds 14, 26, 43, 44; table D_089BBD80, object of 0x800 bytes */
 typedef struct Unk089BBD80_790 {
@@ -130,6 +150,12 @@ typedef struct Unk089BBD80_790 {
     /* 0x68 */ unsigned char unk68;
     char pad69[0x7];
 } Unk089BBD80_790;
+
+#ifdef __cplusplus
+struct Unk089BBD80 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BBD80_790 unk790;
+};
+#endif
 
 /* overlay em15: kinds 15, 45; table D_089BBC84, object of 0x800 bytes */
 typedef struct Unk089BBC84_790 {
@@ -171,6 +197,12 @@ typedef struct Unk089BBC84_790 {
     char pad54[0x1C];
 } Unk089BBC84_790;
 
+#ifdef __cplusplus
+struct Unk089BBC84 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BBC84_790 unk790;
+};
+#endif
+
 /* overlay em17: kinds 17, 22, 47; table D_089BBB88, object of 0x800 bytes */
 typedef struct Unk089BBB88_790 {
     char pad0[0x2];
@@ -201,6 +233,12 @@ typedef struct Unk089BBB88_790 {
     /* 0x68 */ short unk68;
     char pad6A[0x6];
 } Unk089BBB88_790;
+
+#ifdef __cplusplus
+struct Unk089BBB88 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BBB88_790 unk790;
+};
+#endif
 
 /* overlay em20: kinds 6, 20, 38, 39; table D_089BBA8C, object of 0x7F0 bytes */
 typedef struct Unk089BBA8C_790 {
@@ -234,6 +272,12 @@ typedef struct Unk089BBA8C_790 {
     /* 0x5C */ short unk5C;
     char pad5E[0x2];
 } Unk089BBA8C_790;
+
+#ifdef __cplusplus
+struct Unk089BBA8C : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BBA8C_790 unk790;
+};
+#endif
 
 /* overlay em21: kinds 21, 46; table D_089BB990, object of 0x810 bytes */
 typedef struct Unk089BB990_790 {
@@ -275,6 +319,12 @@ typedef struct Unk089BB990_790 {
     char pad7B[0x5];
 } Unk089BB990_790;
 
+#ifdef __cplusplus
+struct Unk089BB990 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BB990_790 unk790;
+};
+#endif
+
 /* overlay em33: kind 33; table D_089BB894, object of 0x7B0 bytes */
 typedef struct Unk089BB894_790 {
     /* 0x0 */ int unk0;
@@ -286,6 +336,12 @@ typedef struct Unk089BB894_790 {
     /* 0x16 */ short unk16;
     char pad18[0x8];
 } Unk089BB894_790;
+
+#ifdef __cplusplus
+struct Unk089BB894 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BB894_790 unk790;
+};
+#endif
 
 /* overlay em40: kinds 40, 78; table D_089BB798, object of 0x7F0 bytes */
 typedef struct Unk089BB798_790 {
@@ -317,6 +373,12 @@ typedef struct Unk089BB798_790 {
     /* 0x57 */ unsigned char unk57;
     char pad58[0x8];
 } Unk089BB798_790;
+
+#ifdef __cplusplus
+struct Unk089BB798 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BB798_790 unk790;
+};
+#endif
 
 /* overlay em54: kinds 54, 60, 64, 65; table D_089BECA0, object of 0x800 bytes */
 typedef struct Unk089BECA0_790 {
@@ -352,6 +414,12 @@ typedef struct Unk089BECA0_790 {
     char pad59[0x17];
 } Unk089BECA0_790;
 
+#ifdef __cplusplus
+struct Unk089BECA0 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BECA0_790 unk790;
+};
+#endif
+
 /* overlay em55: kind 55; table D_089BEE08, object of 0x800 bytes */
 typedef struct Unk089BEE08_790 {
     /* 0x0 */ unsigned char unk0;
@@ -375,6 +443,12 @@ typedef struct Unk089BEE08_790 {
     /* 0x29 */ signed char unk29[4];
     char pad2D[0x43];
 } Unk089BEE08_790;
+
+#ifdef __cplusplus
+struct Unk089BEE08 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BEE08_790 unk790;
+};
+#endif
 
 /* overlay em58: kind 58; table D_089BEF04, object of 0x7F0 bytes */
 typedef struct Unk089BEF04_790 {
@@ -415,6 +489,12 @@ typedef struct Unk089BEF04_790 {
     char pad5A[0x6];
 } Unk089BEF04_790;
 
+#ifdef __cplusplus
+struct Unk089BEF04 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BEF04_790 unk790;
+};
+#endif
+
 /* overlay em59: kind 59; table D_089BF0D8, object of 0x800 bytes */
 typedef struct Unk089BF0D8_790 {
     char pad0[0x2];
@@ -449,6 +529,12 @@ typedef struct Unk089BF0D8_790 {
     /* 0x5E */ short unk5E;
     char pad60[0x10];
 } Unk089BF0D8_790;
+
+#ifdef __cplusplus
+struct Unk089BF0D8 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BF0D8_790 unk790;
+};
+#endif
 
 /* overlay em75: kinds 75, 76, 81, 88; table D_089BB69C, object of 0x810 bytes */
 typedef struct Unk089BB69C_790 {
@@ -485,6 +571,12 @@ typedef struct Unk089BB69C_790 {
     char pad72[0xE];
 } Unk089BB69C_790;
 
+#ifdef __cplusplus
+struct Unk089BB69C : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BB69C_790 unk790;
+};
+#endif
+
 /* overlay em82: kind 82; table D_089BB5A0, object of 0x7F0 bytes */
 typedef struct Unk089BB5A0_790 {
     char pad0[0x10];
@@ -517,6 +609,12 @@ typedef struct Unk089BB5A0_790 {
     /* 0x5C */ short unk5C;
     /* 0x5E */ short unk5E;
 } Unk089BB5A0_790;
+
+#ifdef __cplusplus
+struct Unk089BB5A0 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BB5A0_790 unk790;
+};
+#endif
 
 /* overlay em83: kind 83; table D_089BB4A4, object of 0x810 bytes */
 typedef struct Unk089BB4A4_790 {
@@ -559,6 +657,12 @@ typedef struct Unk089BB4A4_790 {
     char pad7B[0x5];
 } Unk089BB4A4_790;
 
+#ifdef __cplusplus
+struct Unk089BB4A4 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BB4A4_790 unk790;
+};
+#endif
+
 /* game_task: kinds 3, 69; table D_089BC074, object of 0x7C0 bytes */
 typedef struct Unk089BC074_790 {
     char pad0[0x6];
@@ -571,6 +675,12 @@ typedef struct Unk089BC074_790 {
     /* 0x25 */ unsigned char unk25;
     char pad26[0xA];
 } Unk089BC074_790;
+
+#ifdef __cplusplus
+struct Unk089BC074 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BC074_790 unk790;
+};
+#endif
 
 /* game_task: kinds 4, 5; table D_089BC170, object of 0x7C0 bytes */
 typedef struct Unk089BC170_790 {
@@ -586,6 +696,12 @@ typedef struct Unk089BC170_790 {
     /* 0x1E */ short unk1E;
     char pad20[0x10];
 } Unk089BC170_790;
+
+#ifdef __cplusplus
+struct Unk089BC170 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BC170_790 unk790;
+};
+#endif
 
 /* game_task: kinds 8, 34; table D_089BC26C, object of 0x810 bytes */
 typedef struct Unk089BC26C_790 {
@@ -627,6 +743,12 @@ typedef struct Unk089BC26C_790 {
     char pad76[0xA];
 } Unk089BC26C_790;
 
+#ifdef __cplusplus
+struct Unk089BC26C : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BC26C_790 unk790;
+};
+#endif
+
 /* game_task: kinds 9, 23; table D_089BC368, object of 0x800 bytes */
 typedef struct Unk089BC368_790 {
     /* 0x0 */ int unk0;
@@ -654,6 +776,12 @@ typedef struct Unk089BC368_790 {
     char pad5C[0x14];
 } Unk089BC368_790;
 
+#ifdef __cplusplus
+struct Unk089BC368 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BC368_790 unk790;
+};
+#endif
+
 /* game_task: kind 10; table D_089BC464, object of 0x7E0 bytes */
 typedef struct Unk089BC464_790 {
     /* 0x0 */ signed char unk0;
@@ -661,6 +789,12 @@ typedef struct Unk089BC464_790 {
     /* 0x40 */ unsigned short unk40;
     char pad42[0xE];
 } Unk089BC464_790;
+
+#ifdef __cplusplus
+struct Unk089BC464 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BC464_790 unk790;
+};
+#endif
 
 /* game_task: kinds 13, 16, 30, 35; table D_089BC65C, object of 0x820 bytes */
 typedef struct Unk089BC65C_790 {
@@ -694,6 +828,12 @@ typedef struct Unk089BC65C_790 {
     char pad83[0xD];
 } Unk089BC65C_790;
 
+#ifdef __cplusplus
+struct Unk089BC65C : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BC65C_790 unk790;
+};
+#endif
+
 /* game_task: kind 18; table D_089BC758, object of 0x7C0 bytes */
 typedef struct Unk089BC758_790 {
     char pad0[0x6];
@@ -708,6 +848,12 @@ typedef struct Unk089BC758_790 {
     /* 0x24 */ int unk24;
     char pad28[0x8];
 } Unk089BC758_790;
+
+#ifdef __cplusplus
+struct Unk089BC758 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BC758_790 unk790;
+};
+#endif
 
 /* game_task: kinds 19, 24, 80; table D_089BC854, object of 0x800 bytes */
 typedef struct Unk089BC854_790 {
@@ -735,6 +881,12 @@ typedef struct Unk089BC854_790 {
     /* 0x50 */ short unk50;
     char pad52[0x1E];
 } Unk089BC854_790;
+
+#ifdef __cplusplus
+struct Unk089BC854 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BC854_790 unk790;
+};
+#endif
 
 /* game_task: kinds 27, 28, 31, 77; table D_089BC950, object of 0x800 bytes */
 typedef struct Unk089BC950_790 {
@@ -764,6 +916,12 @@ typedef struct Unk089BC950_790 {
     char pad68[0x8];
 } Unk089BC950_790;
 
+#ifdef __cplusplus
+struct Unk089BC950 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BC950_790 unk790;
+};
+#endif
+
 /* game_task: kind 74; table D_089BD130, object of 0x810 bytes */
 typedef struct Unk089BD130_790 {
     /* 0x0 */ signed char unk0;
@@ -777,6 +935,12 @@ typedef struct Unk089BD130_790 {
     /* 0x70 */ int unk70;
     char pad74[0xC];
 } Unk089BD130_790;
+
+#ifdef __cplusplus
+struct Unk089BD130 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BD130_790 unk790;
+};
+#endif
 
 /* game_task: kinds 12, 25, 70; table D_089BC560, object of 0x800 bytes */
 typedef struct Unk089BC560_790 {
@@ -802,6 +966,12 @@ typedef struct Unk089BC560_790 {
     char pad6C[0x4];
 } Unk089BC560_790;
 
+#ifdef __cplusplus
+struct Unk089BC560 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BC560_790 unk790;
+};
+#endif
+
 /* game_task: kind 29; table D_089BCA4C, object of 0x7A0 bytes */
 typedef struct Unk089BCA4C_790 {
     /* 0x0 */ unsigned char unk0;
@@ -809,6 +979,12 @@ typedef struct Unk089BCA4C_790 {
     /* 0x4 */ short unk4;
     char pad6[0xA];
 } Unk089BCA4C_790;
+
+#ifdef __cplusplus
+struct Unk089BCA4C : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BCA4C_790 unk790;
+};
+#endif
 
 /* game_task: kinds 48, 66, 67, 73, 86, 87; table D_089BCB48, object of 0x800 bytes */
 typedef struct Unk089BCB48_790 {
@@ -826,6 +1002,12 @@ typedef struct Unk089BCB48_790 {
     /* 0x6D */ unsigned char unk6D;
     char pad6E[0x2];
 } Unk089BCB48_790;
+
+#ifdef __cplusplus
+struct Unk089BCB48 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BCB48_790 unk790;
+};
+#endif
 
 /* game_task: kinds 51, 52, 53, 61, 62, 84, 85, 89; table D_089BCC44, object of 0x800 bytes */
 typedef struct Unk089BCC44_790 {
@@ -862,6 +1044,12 @@ typedef struct Unk089BCC44_790 {
     char pad61[0xF];
 } Unk089BCC44_790;
 
+#ifdef __cplusplus
+struct Unk089BCC44 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BCC44_790 unk790;
+};
+#endif
+
 /* game_task: kind 56; table D_089BCD40, object of 0x800 bytes */
 typedef struct Unk089BCD40_790 {
     char pad0[0x6];
@@ -883,6 +1071,12 @@ typedef struct Unk089BCD40_790 {
     /* 0x42 */ short unk42;
     char pad44[0x2C];
 } Unk089BCD40_790;
+
+#ifdef __cplusplus
+struct Unk089BCD40 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BCD40_790 unk790;
+};
+#endif
 
 /* game_task: kinds 57, 79; table D_089BCE3C, object of 0x800 bytes */
 typedef struct Unk089BCE3C_790 {
@@ -911,6 +1105,12 @@ typedef struct Unk089BCE3C_790 {
     char pad53[0x1D];
 } Unk089BCE3C_790;
 
+#ifdef __cplusplus
+struct Unk089BCE3C : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BCE3C_790 unk790;
+};
+#endif
+
 /* game_task: kind 63; table D_089BCF38, object of 0x800 bytes */
 typedef struct Unk089BCF38_790 {
     char pad0[0x6];
@@ -936,6 +1136,12 @@ typedef struct Unk089BCF38_790 {
     char pad4C[0x24];
 } Unk089BCF38_790;
 
+#ifdef __cplusplus
+struct Unk089BCF38 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BCF38_790 unk790;
+};
+#endif
+
 /* game_task: kind 68; table D_089BD034, object of 0x800 bytes */
 typedef struct Unk089BD034_790 {
     /* 0x0 */ float unk0;
@@ -951,5 +1157,11 @@ typedef struct Unk089BD034_790 {
     /* 0x32 */ unsigned char unk32;
     char pad33[0x3D];
 } Unk089BD034_790;
+
+#ifdef __cplusplus
+struct Unk089BD034 : public Unk09AC46B0 {
+    /* 0x790 */ Unk089BD034_790 unk790;
+};
+#endif
 
 #endif

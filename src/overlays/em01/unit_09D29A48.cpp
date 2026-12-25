@@ -67,8 +67,8 @@ static inline s32 is_2A(Unk09AC46B0 *p) {
     return (s32)(p->unk1E8 == 0x2A);
 }
 
-extern "C" void func_09D29A48_em01(Unk09AC46B0 *p) {
-    Unk089BBE7C_790 *q = (Unk089BBE7C_790 *)p->unk790;
+extern "C" void func_09D29A48_em01(Unk089BBE7C *p) {
+    Unk089BBE7C_790 *q = &p->unk790;
     s32 out;
     u8 i;
 

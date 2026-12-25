@@ -53,8 +53,8 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-void func_09B589F8_game_task(Unk09AC46B0 *o, s8 mode) {
-    Unk089BCF38_790 *s = (Unk089BCF38_790 *)o->unk790;
+void func_09B589F8_game_task(Unk089BCF38 *o, s8 mode) {
+    Unk089BCF38_790 *s = &o->unk790;
     u16 d;
     f32 dist;
 

@@ -65,12 +65,12 @@ void func_09AD10A0(Unk09AC46B0 *, char *);
 u8 func_09AD9B50(Unk09AC46B0 *, u16, s32);
 void func_09D1EC28_em15(Unk09AC46B0 *);
 
-void func_09D231B8_em15(Unk09AC46B0 *o) {
+void func_09D231B8_em15(Unk089BBC84 *o) {
     Unk089BBC84_790 *q;
 
     P(o, 0x529, u8) = 5;
     P(o, 0x204, f32) = P(o, 0x2A0, f32);
-    q = (Unk089BBC84_790 *)o->unk790;
+    q = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         P(o, 0x280, u8) = 2;

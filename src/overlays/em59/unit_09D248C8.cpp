@@ -55,9 +55,9 @@ extern void func_09AD7668(Unk09AC46B0 *p);
 extern void func_09AD8550(Unk09AC46B0 *p);
 extern void func_09AD8278(Unk09AC46B0 *p);
 extern void func_09AD8248(Unk09AC46B0 *p);
-extern s32 func_09D1D900_em59(Unk09AC46B0 *p);
+extern s32 func_09D1D900_em59(Unk089BF0D8 *p);
 extern s32 func_09D1DAB0_em59(Unk09AC46B0 *p);
-extern void func_09D1D910_em59(Unk09AC46B0 *p);
+extern void func_09D1D910_em59(Unk089BF0D8 *p);
 extern void func_09D251F0_em59(Unk09AC46B0 *p);
 }
 
@@ -104,14 +104,14 @@ static inline u16 conv_id(u16 id, s32 e) {
     return base_id(g, id, id, e);
 }
 
-extern "C" void func_09D248C8_em59(Unk09AC46B0 *p) {
+extern "C" void func_09D248C8_em59(Unk089BF0D8 *p) {
     Unk089BF0D8_790 *q;
     s32 out;
     u8 i;
     s32 d;
     s32 id;
 
-    q = (Unk089BF0D8_790 *)p->unk790;
+    q = &p->unk790;
     func_09AC9810(p);
     func_09AD3128(p);
     if (p->unk52D != 1 && !flag20(p)) {

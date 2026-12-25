@@ -535,4 +535,6 @@
     /* 0x780 */ short unk780;
     /* 0x782 */ short unk782;
     char pad784[0xC];
+#ifndef __cplusplus
     /* 0x790 */ char unk790[0x10];
+#endif

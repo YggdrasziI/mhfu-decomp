@@ -52,10 +52,10 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09D202F0_em59(Unk09AC46B0 *o) {
+void func_09D202F0_em59(Unk089BF0D8 *o) {
     Unk089BF0D8_790 *s;
 
-    s = (Unk089BF0D8_790 *)o->unk790;
+    s = &o->unk790;
     if (o->unk299 == 0x1C) {
         o->unk35E = 5;
     }

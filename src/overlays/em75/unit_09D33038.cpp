@@ -35,12 +35,12 @@ void func_08865A64(Unk09AC46B0 *o, u32 a);
 void func_09D36B58_em75(Unk09AC46B0 *o, s32 a1, s32 a2);
 void func_09D26158_em75(Unk09AC46B0 *p, s16 a1, s32 a2);
 
-void func_09D33038_em75(Unk09AC46B0 *o) {
+void func_09D33038_em75(Unk089BB69C *o) {
     Unk089BB69C_790 *q;
     u8 st;
 
     o->unk2BA = 5;
-    q = (Unk089BB69C_790 *)o->unk790;
+    q = &o->unk790;
     func_09AC92B0(o, 0, 0);
     st = o->unk1D5;
     switch (st) {

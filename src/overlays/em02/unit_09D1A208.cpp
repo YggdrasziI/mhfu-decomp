@@ -44,8 +44,8 @@ s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
-void func_09D1A208_em02(Unk09AC46B0 *p) {
-    Unk089BE6B0_790 *q = (Unk089BE6B0_790 *)p->unk790;
+void func_09D1A208_em02(Unk089BE6B0 *p) {
+    Unk089BE6B0_790 *q = &p->unk790;
     s16 r;
 
     if (D_089CC438->unk6AF12 == 0) {

@@ -61,8 +61,8 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09D20A68_em07(Unk09AC46B0 *p) {
-    Unk089BE7F0_790 *s = (Unk089BE7F0_790 *)p->unk790;
+extern "C" void func_09D20A68_em07(Unk089BE7F0 *p) {
+    Unk089BE7F0_790 *s = &p->unk790;
     Vec v;
     u8 st;
 

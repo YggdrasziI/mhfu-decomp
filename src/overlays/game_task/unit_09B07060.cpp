@@ -30,11 +30,11 @@ void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 s32 func_09AC92B0_game_task(Unk09AC46B0 *o, u8 a, s16 b);
 }
 
-extern "C" void func_09B07060_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09B07060_game_task(Unk089BC65C *p) {
     Unk089BC65C_790 *sub;
     s16 v;
 
-    sub = (Unk089BC65C_790 *)p->unk790;
+    sub = &p->unk790;
     switch (p->unk1E8) {
     case 0xD:
         p->unk4B0 = 1.2f;

@@ -35,7 +35,7 @@ s32 func_09AC93D8_game_task(Unk09AC46B0 *o);
 s32 func_09AC9558_game_task(Unk09AC46B0 *o);
 void func_09AC9608_game_task(Unk09AC46B0 *o);
 
-void func_09B0AA18_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *a) {
+void func_09B0AA18_game_task(Unk089BC65C *o, Unk089BC65C_790 *a) {
     u8 st;
 
     func_09AC92B0_game_task(o, 0, 0);

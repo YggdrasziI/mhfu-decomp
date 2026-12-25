@@ -98,7 +98,7 @@ static inline u16 conv_id(u16 id) {
 }
 
 extern "C" void func_09D1A3B8_em14(Unk09AC46B0 *p) {
-    Unk089BBD80_790 *q = (Unk089BBD80_790 *)p->unk790;
+    Unk089BBD80_790 *q = &((Unk089BBD80 *)p)->unk790;
     s32 out;
     u8 i;
     u16 id;

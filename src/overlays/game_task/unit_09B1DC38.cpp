@@ -53,7 +53,7 @@ static inline u16 lookup(u16 i) {
     return r;
 }
 
-extern "C" void func_09B1DC38_game_task(Unk09AC46B0 *p, s32 a1) {
+extern "C" void func_09B1DC38_game_task(Unk089BCB48 *p, s32 a1) {
     Unk089BCB48_790 *sub;
     s16 v;
     u16 n;
@@ -61,7 +61,7 @@ extern "C" void func_09B1DC38_game_task(Unk09AC46B0 *p, s32 a1) {
 
     p->unk4B6 = 0;
     p->unk280 = 0;
-    sub = (Unk089BCB48_790 *)p->unk790;
+    sub = &p->unk790;
     v = func_09AC9020_game_task(p, 0);
     p->unk2E4 = v;
     p->unk41E = v;

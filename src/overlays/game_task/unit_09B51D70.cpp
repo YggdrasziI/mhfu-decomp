@@ -33,7 +33,7 @@ extern u16 func_08872B2C(Unk08A62C7C *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 }
 
-extern "C" void func_09B51D70_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09B51D70_game_task(Unk089BCE3C *p) {
     Unk089BCE3C_790 *sub;
     s16 v;
     f32 total;
@@ -41,7 +41,7 @@ extern "C" void func_09B51D70_game_task(Unk09AC46B0 *p) {
     u16 chance;
 
     p->unk4B6 = 0;
-    sub = (Unk089BCE3C_790 *)p->unk790;
+    sub = &p->unk790;
     func_09ACF500_game_task(p);
     func_09AC8EE0_game_task(p, 1, 0, 0);
     p->unk280 = 0;

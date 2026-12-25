@@ -22,7 +22,7 @@ extern void func_09AC8DE0(Unk09AC46B0 *, s32 *);
 extern u8 func_09D288F0_em21(Unk09AC46B0 *, u8);
 extern void func_09D28560_em21(Unk09AC46B0 *, f32);
 extern void func_09D1E418_em21(Unk09AC46B0 *);
-void func_09D20EC0_em21(Unk09AC46B0 *o, u8 a1);
+void func_09D20EC0_em21(Unk089BB990 *o, u8 a1);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -64,11 +64,11 @@ static inline void set_accel(Unk09AC46B0 *o, s32 n)
     o->unk258 = (o->unk76C - (f32)o->unk414 * o->unk248) / (f32)(o->unk414 * o->unk414 / 2);
 }
 
-void func_09D20EC0_em21(Unk09AC46B0 *o, u8 a1)
+void func_09D20EC0_em21(Unk089BB990 *o, u8 a1)
 {
     Unk089BB990_790 *w;
 
-    w = (Unk089BB990_790 *)o->unk790;
+    w = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

@@ -18,13 +18,13 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern "C" void func_09AF4288_game_task(Unk09AC46B0 *p) {
+extern "C" void func_09AF4288_game_task(Unk089BC368 *p) {
     Unk089BC368_790 *sub;
     u16 v;
 
     p->unk4B0 = 1.0f;
     p->unk4B5 = 1;
-    sub = (Unk089BC368_790 *)p->unk790;
+    sub = &p->unk790;
     v = (u16)sub->unk4E;
     p->vfunc_88(0, 1, 0);
     sub->unk4E = v;

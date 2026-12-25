@@ -24,13 +24,13 @@ extern "C" {
 
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
-void func_09D22140_em20(Unk09AC46B0 *o, u8 a);
-u8 func_09D22340_em20(Unk09AC46B0 *o);
+void func_09D22140_em20(Unk089BBA8C *o, u8 a);
+u8 func_09D22340_em20(Unk089BBA8C *o);
 
-void func_09D215B8_em20(Unk09AC46B0 *o) {
+void func_09D215B8_em20(Unk089BBA8C *o) {
     Unk089BBA8C_790 *s;
 
-    s = (Unk089BBA8C_790 *)o->unk790;
+    s = &o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;

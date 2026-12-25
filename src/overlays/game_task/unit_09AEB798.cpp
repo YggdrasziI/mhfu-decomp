@@ -38,7 +38,7 @@ u8 func_09AD9B50_game_task(Unk09AC46B0 *o, u16 a1, u8 a2);
 void func_09ACF980_game_task(Unk09AC46B0 *o, u32 *out, f32 dy, f32 dd);
 void func_09AC8CF8_game_task(Unk09AC46B0 *o, u32 *ang);
 void func_09AF1808_game_task(Unk09AC46B0 *o, f32 f);
-void func_09AEB798_game_task(Unk09AC46B0 *o);
+void func_09AEB798_game_task(Unk089BC26C *o);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -75,9 +75,9 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09AEB798_game_task(Unk09AC46B0 *o)
+void func_09AEB798_game_task(Unk089BC26C *o)
 {
-    Unk089BC26C_790 *s = (Unk089BC26C_790 *)o->unk790;
+    Unk089BC26C_790 *s = &o->unk790;
     f32 lim;
 
     switch (o->unk1D5) {
