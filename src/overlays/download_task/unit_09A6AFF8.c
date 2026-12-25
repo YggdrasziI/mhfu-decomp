@@ -1,6 +1,7 @@
 /* unit_09A6AFF8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6AFF8_download_task.
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 #pragma optimize_for_size off
 
@@ -28,8 +29,8 @@ extern char D_09B8C6D8_download_task[];
 extern char D_09B8C6A8_download_task[];
 extern char D_09B8C628_download_task[];
 extern char D_09AA8E68_download_task[];
-extern char *D_09AAD6E8_download_task;
-extern s32 D_09AAD8A8_download_task[];
+extern Unk09AAD6E8 *D_09AAD6E8_download_task;
+extern Unk09B950F0 *D_09AAD8A8_download_task[];
 
 extern void strncpy(char *, char *, s32);
 extern void func_09A97748_download_task(s32, s32 *);
@@ -60,7 +61,7 @@ void func_09A6AFF8_download_task(char *arg0, u8 arg1) {
     func_09A96428_download_task();
     memset(D_09B8C6A8_download_task, 0, 0x2C);
     G = D_09B8C6D8_download_task;
-    D_09AAD6E8_download_task = D_09B8C6A8_download_task;
+    D_09AAD6E8_download_task = (Unk09AAD6E8 *)D_09B8C6A8_download_task;
     memset(D_09B8C628_download_task, 0, 0x80);
     func_09A6CD88_download_task();
     for (i = 0; i < 0x2F7; i++) {

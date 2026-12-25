@@ -1,6 +1,8 @@
 /* unit_09A7F9C8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7F9C8_download_task.
  */
+#include "unk_download.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -37,7 +39,7 @@ extern char *func_09A96750_download_task(s8);
 extern void func_09A79008_download_task(s32, char *, s16, s16, s16, s16, s16, s16, s16, s16);
 extern void func_09A7E1D0_download_task(s8, s16, s16, s16);
 extern s32 D_09AAE4F0_download_task;
-extern u8 *D_09AAD6E8_download_task;
+extern Unk09AAD6E8 *D_09AAD6E8_download_task;
 extern char D_09A9DE08_download_task[];
 
 void func_09A7F9C8_download_task(Win *win) {
@@ -82,7 +84,7 @@ void func_09A7F9C8_download_task(Win *win) {
     func_09A79008_download_task(-1, func_09A96750_download_task(0), 160, 7.0f + (185.0f + win->y), 24, 24, 128, 0, 160, 32);
     func_09A7B568_download_task(192.0f, 3.0f + (7.0f + (185.0f + win->y)), 13, -1, 1, 17, D_09A9DE08_download_task);
     func_09A7B568_download_task(209.0f, 3.0f + (7.0f + (185.0f + win->y)), 13, -1, 1, 17, *func_09A93D80_download_task(7, 2));
-    n = D_09AAD6E8_download_task[4] - 1;
+    n = D_09AAD6E8_download_task->unk4 - 1;
     func_09A7E1D0_download_task(win->state, win->x - 1.0f + n / 3 * 240, n % 3 * 32 + 120, 240);
     func_09A79198_download_task();
 }

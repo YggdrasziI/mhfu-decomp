@@ -1,6 +1,7 @@
 /* unit_09A6BFD8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6BFD8_download_task.
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 
 #pragma optimize_for_size off
@@ -14,18 +15,7 @@ typedef long long s64;
 
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
-typedef struct Element {
-    u8 used;          /* 0x00 */
-    char pad1;
-    u8 type;          /* 0x02 */
-    char pad3[0x5 - 0x3];
-    u8 unk5;          /* 0x05 */
-    char pad6[0x40 - 0x6];
-    char *name;       /* 0x40 */
-    char *value;      /* 0x44 */
-} Element;
-
-extern Element *D_09AAD8A8_download_task[];
+extern Unk09B950F0 *D_09AAD8A8_download_task[];
 
 extern void func_09A6EC50_download_task(void);
 extern void func_09A6FC60_download_task(void);
@@ -49,17 +39,17 @@ void func_09A6BFD8_download_task(void) {
     D_09AAD6E0_download_task->unk30 = 0x10;
     D_09AAD6E0_download_task->unk738 = 3;
     for (i = 0; i < 0x2F7; i++) {
-        Element *e = D_09AAD8A8_download_task[i];
+        Unk09B950F0 *e = D_09AAD8A8_download_task[i];
         s32 used;
 
         if (e == 0) {
             break;
         }
-        used = e->used;
+        used = e->unk0;
         if (used == 0) {
             break;
         }
-        if (e->type == 0xD && (u8)used == 1) {
+        if (e->unk2 == 0xD && (u8)used == 1) {
             D_09AAD6E0_download_task->unk738 = 1;
             break;
         }

@@ -1,6 +1,7 @@
 /* unit_09A82C70: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A82C70_download_task.
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 
 typedef signed char s8;
@@ -11,106 +12,82 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Obj {
-    /* 0x00 */ u8 pad00[5];
-    /* 0x05 */ u8 type;
-    /* 0x06 */ u8 tex;
-    /* 0x07 */ u8 pad07;
-    /* 0x08 */ u8 flip;
-    /* 0x09 */ s8 next;
-    /* 0x0A */ s8 step;
-    /* 0x0B */ u8 pad0B;
-    /* 0x0C */ s16 frame;
-    /* 0x0E */ s16 timer;
-    /* 0x10 */ s16 both;
-    /* 0x12 */ s16 speed;
-    /* 0x14 */ u8 pad14[0x10];
-    /* 0x24 */ f32 x;
-    /* 0x28 */ f32 y;
-    /* 0x2C */ f32 z;
-    /* 0x30 */ f32 w;
-    /* 0x34 */ f32 h;
-    /* 0x38 */ u8 pad38[0x15];
-    /* 0x4D */ u8 wait;
-    /* 0x4E */ u8 back;
-} Obj;
-
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G D_09AAD6E0_download_task
 extern s32 rand(void);
 extern double func_089064F8(s32);
 extern double func_08905E9C(double, double);
 
-void func_09A82C70_download_task(Obj *obj) {
-    switch (obj->next) {
+void func_09A82C70_download_task(Unk09B950F0 *obj) {
+    switch (obj->unk9) {
         case 1:
-            obj->step = 0;
-            switch (obj->type) {
+            obj->unkA = 0;
+            switch (obj->unk5) {
                 case 0:
                     return;
                 case 1:
                     return;
                 case 2:
-                    obj->next = 2;
+                    obj->unk9 = 2;
                     break;
                 case 3:
-                    obj->next = 3;
+                    obj->unk9 = 3;
                     break;
             }
             break;
         case 3:
-            obj->step = 0;
+            obj->unkA = 0;
             break;
         case 2:
-            obj->step = 1;
-            if (obj->flip != 0) {
-                obj->x += obj->speed / 10.0;
-                if (obj->x > 480.0f) {
-                    if (obj->both != 0) {
+            obj->unkA = 1;
+            if (obj->unk8 != 0) {
+                obj->unk24 += obj->unk12 / 10.0;
+                if (obj->unk24 > 480.0f) {
+                    if (obj->unk10 != 0) {
                         if (rand() & 1) {
-                            obj->flip = 1;
-                            obj->x = -obj->w - rand() % 300;
+                            obj->unk8 = 1;
+                            obj->unk24 = -obj->unk30 - rand() % 300;
                         } else {
-                            obj->flip = 0;
-                            obj->x = rand() % 300 + 480;
+                            obj->unk8 = 0;
+                            obj->unk24 = rand() % 300 + 480;
                         }
                     } else {
-                        obj->x = -obj->w - rand() % 300;
+                        obj->unk24 = -obj->unk30 - rand() % 300;
                     }
-                    if (obj->h < 272.0f) {
-                        obj->y = rand() % (272 - (s16)obj->h);
+                    if (obj->unk34 < 272.0f) {
+                        obj->unk28 = rand() % (272 - (s16)obj->unk34);
                     }
                 }
             } else {
-                obj->x -= obj->speed / 10.0;
-                if (obj->x < -obj->w) {
-                    if (obj->both != 0) {
+                obj->unk24 -= obj->unk12 / 10.0;
+                if (obj->unk24 < -obj->unk30) {
+                    if (obj->unk10 != 0) {
                         if (rand() & 1) {
-                            obj->flip = 1;
-                            obj->x = -obj->w - rand() % 300;
+                            obj->unk8 = 1;
+                            obj->unk24 = -obj->unk30 - rand() % 300;
                         } else {
-                            obj->flip = 0;
-                            obj->x = rand() % 300 + 480;
+                            obj->unk8 = 0;
+                            obj->unk24 = rand() % 300 + 480;
                         }
                     } else {
-                        obj->x = rand() % 300 + 480;
+                        obj->unk24 = rand() % 300 + 480;
                     }
-                    if (obj->h < 272.0f) {
-                        obj->y = rand() % (272 - (s16)obj->h);
+                    if (obj->unk34 < 272.0f) {
+                        obj->unk28 = rand() % (272 - (s16)obj->unk34);
                     }
                 }
             }
-            if (obj->timer++ > obj->wait) {
-                if ((u32)G->unk694[obj->tex] < obj->w * (obj->frame + 2)) {
-                    obj->frame = 0;
+            if (obj->unkE++ > obj->unk4D) {
+                if ((u32)G->unk694[obj->unk6] < obj->unk30 * (obj->unkC + 2)) {
+                    obj->unkC = 0;
                 } else {
-                    obj->frame++;
+                    obj->unkC++;
                 }
-                obj->timer = 0;
+                obj->unkE = 0;
             }
             break;
         case 4:
-            obj->step = 99;
+            obj->unkA = 99;
             break;
     }
 }

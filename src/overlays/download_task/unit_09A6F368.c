@@ -3,6 +3,7 @@
  * static: func_09A6F8F0, their only caller, keeps $a0 across its calls to them.
  * Checksum, XOR decoding and flag test of downloaded bonus data.
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 
 #pragma optimize_for_size off
@@ -16,23 +17,7 @@ typedef float f32;
 
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
-typedef struct Element {
-    u8 used;          /* 0x00 */
-    char pad1;
-    u8 type;          /* 0x02 */
-    char pad3[0x5 - 0x3];
-    u8 unk5;          /* 0x05 */
-    u8 unk6;          /* 0x06 */
-    char pad7[0x24 - 0x7];
-    f32 x;            /* 0x24 */
-    f32 y;            /* 0x28 */
-    char pad2C[0x40 - 0x2C];
-    char *name;       /* 0x40 */
-    char *value;      /* 0x44 */
-    char *unk48;      /* 0x48 */
-} Element;
-
-extern Element *D_09AAD8A8_download_task[];
+extern Unk09B950F0 *D_09AAD8A8_download_task[];
 
 typedef struct Result {
     s32 *data;        /* 0x0 */

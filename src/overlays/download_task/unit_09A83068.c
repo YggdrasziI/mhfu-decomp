@@ -1,6 +1,7 @@
 /* unit_09A83068: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A83068_download_task.
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 
 #pragma optimize_for_size off
@@ -13,39 +14,15 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Obj {
-    /* 0x00 */ u8 pad00[5];
-    /* 0x05 */ u8 type;
-    /* 0x06 */ u8 tex;
-    /* 0x07 */ u8 pad07;
-    /* 0x08 */ u8 flip;
-    /* 0x09 */ s8 next;
-    /* 0x0A */ s8 step;
-    /* 0x0B */ u8 pad0B;
-    /* 0x0C */ s16 frame;
-    /* 0x0E */ s16 timer;
-    /* 0x10 */ s16 both;
-    /* 0x12 */ s16 speed;
-    /* 0x14 */ u8 pad14[0x10];
-    /* 0x24 */ f32 x;
-    /* 0x28 */ f32 y;
-    /* 0x2C */ f32 z;
-    /* 0x30 */ f32 w;
-    /* 0x34 */ f32 h;
-    /* 0x38 */ u8 pad38[0x15];
-    /* 0x4D */ u8 wait;
-    /* 0x4E */ u8 back;
-} Obj;
-
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G D_09AAD6E0_download_task
-extern void func_09A96610_download_task(Obj *);
+extern void func_09A96610_download_task(Unk09B950F0 *);
 extern void func_09A79008_download_task(s32, s32, s16, s16, s16, s16, s16, s16, s16, s16);
 
-void func_09A83068_download_task(Obj *obj) {
+void func_09A83068_download_task(Unk09B950F0 *obj) {
     s32 tex;
 
-    switch (obj->step) {
+    switch (obj->unkA) {
         case 0:
             return;
         case 1:
@@ -55,15 +32,15 @@ void func_09A83068_download_task(Obj *obj) {
             G->unk643++;
             return;
     }
-    tex = G->unk644[obj->tex];
+    tex = G->unk644[obj->unk6];
     if (tex == 0) {
         return;
     }
-    if (obj->flip != 0) {
-        func_09A79008_download_task(-1, tex, obj->x, obj->y, obj->w, obj->h, obj->w * (obj->frame + 1), 0,
-                                    obj->w * obj->frame, obj->h);
+    if (obj->unk8 != 0) {
+        func_09A79008_download_task(-1, tex, obj->unk24, obj->unk28, obj->unk30, obj->unk34, obj->unk30 * (obj->unkC + 1), 0,
+                                    obj->unk30 * obj->unkC, obj->unk34);
     } else {
-        func_09A79008_download_task(-1, tex, obj->x, obj->y, obj->w, obj->h, obj->w * obj->frame, 0,
-                                    obj->w * (obj->frame + 1), obj->h);
+        func_09A79008_download_task(-1, tex, obj->unk24, obj->unk28, obj->unk30, obj->unk34, obj->unk30 * obj->unkC, 0,
+                                    obj->unk30 * (obj->unkC + 1), obj->unk34);
     }
 }

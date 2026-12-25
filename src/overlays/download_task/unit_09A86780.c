@@ -1,6 +1,7 @@
 /* unit_09A86780: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A86780_download_task.
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 
 #pragma optimize_for_size off
@@ -36,23 +37,12 @@ typedef struct Task {
 
 /* State of the page browser. */
 /* Cursor and menu entry. */
-typedef struct Page {
-    char pad0[0x4];
-    u8 cursor;            /* 0x04 */
-    char pad5[0x12 - 0x5];
-    s16 x;                /* 0x12 */
-    s16 y;                /* 0x14 */
-    char pad16[0x24 - 0x16];
-    s32 unk24;            /* 0x24: element of the open list */
-    u8 unk28;             /* 0x28 */
-} Page;
-
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
-extern Page *D_09AAD6E8_download_task;
+extern Unk09AAD6E8 *D_09AAD6E8_download_task;
 
 void func_09A86780_download_task(Task *t) {
     if (D_09AAD6E8_download_task->unk28 != 0) {
-        D_09AAD6E8_download_task->cursor = D_09AAD6E8_download_task->unk28;
+        D_09AAD6E8_download_task->unk4 = D_09AAD6E8_download_task->unk28;
         D_09AAD6E8_download_task->unk28 = 0;
     }
     switch (D_09AAD6E0_download_task->unk740) {

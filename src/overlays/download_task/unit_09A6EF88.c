@@ -3,6 +3,7 @@
  * The volatile element pointer in the second loop is a matching device (the
  * original loads the pointer again between two byte stores).
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 
 #pragma optimize_for_size off
@@ -16,23 +17,7 @@ typedef float f32;
 
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
-typedef struct Element {
-    u8 used;          /* 0x00 */
-    char pad1;
-    u8 type;          /* 0x02 */
-    char pad3[0x5 - 0x3];
-    u8 unk5;          /* 0x05 */
-    u8 unk6;          /* 0x06 */
-    char pad7[0x24 - 0x7];
-    f32 x;            /* 0x24 */
-    f32 y;            /* 0x28 */
-    char pad2C[0x40 - 0x2C];
-    char *name;       /* 0x40 */
-    char *value;      /* 0x44 */
-    char *unk48;      /* 0x48 */
-} Element;
-
-extern Element *D_09AAD8A8_download_task[];
+extern Unk09B950F0 *D_09AAD8A8_download_task[];
 
 typedef struct Result {
     s32 *data;        /* 0x0 */
@@ -54,29 +39,29 @@ s32 func_09A6EF88_download_task(void) {
     s32 j;
 
     for (i = 0; i < 0x2F7; i++) {
-        if (D_09AAD8A8_download_task[i] == 0 || D_09AAD8A8_download_task[i]->used == 0) {
+        if (D_09AAD8A8_download_task[i] == 0 || D_09AAD8A8_download_task[i]->unk0 == 0) {
             break;
         }
-        if (D_09AAD8A8_download_task[i]->type == 0xD) {
+        if (D_09AAD8A8_download_task[i]->unk2 == 0xD) {
             n++;
             if (D_09AAD8A8_download_task[i]->unk5 == 1) {
                 Result *r;
 
-                func_09A94128_download_task((char *)&url, (int)D_09AAD8A8_download_task[i]->value);
+                func_09A94128_download_task((char *)&url, (int)D_09AAD8A8_download_task[i]->unk44);
                 r = func_09A68228_download_task(&url);
                 if (r != 0) {
                     if (r->data == 0) {
                         func_09A6EF80_download_task(r->result);
                         D_09AAD8A8_download_task[i]->unk5 = 3;
                     } else {
-                        Element **e = &D_09AAD8A8_download_task[i];
+                        Unk09B950F0 **e = &D_09AAD8A8_download_task[i];
 
                         (*e)->unk5 = 2;
                         (*e)->unk6 = D_09AAD6E0_download_task->unk85F;
                         D_09AAD6E0_download_task->unk644[D_09AAD6E0_download_task->unk85F] = *r->data;
                         D_09AAD6E0_download_task->unk694[D_09AAD6E0_download_task->unk85F] = r->h6;
                         D_09AAD6E0_download_task->unk6BC[D_09AAD6E0_download_task->unk85F] = r->h8;
-                        D_09AAD6E0_download_task->unk6E4[D_09AAD6E0_download_task->unk85F] = (*e)->value;
+                        D_09AAD6E0_download_task->unk6E4[D_09AAD6E0_download_task->unk85F] = (*e)->unk44;
                         D_09AAD6E0_download_task->unk85F++;
                     }
                 }
@@ -88,19 +73,19 @@ s32 func_09A6EF88_download_task(void) {
         return 1;
     }
     for (i = 0; i < 0x2F7; i++) {
-        if (D_09AAD8A8_download_task[i] == 0 || D_09AAD8A8_download_task[i]->used == 0) {
+        if (D_09AAD8A8_download_task[i] == 0 || D_09AAD8A8_download_task[i]->unk0 == 0) {
             break;
         }
-        if (D_09AAD8A8_download_task[i]->type == 0xD) {
+        if (D_09AAD8A8_download_task[i]->unk2 == 0xD) {
             switch (D_09AAD8A8_download_task[i]->unk5) {
             case 3:
                 for (j = 0; j < 0x14; j++) {
                     if (D_09AAD6E0_download_task->unk6E4[j] == 0) {
                         break;
                     }
-                    if (strcmp(D_09AAD6E0_download_task->unk6E4[j], D_09AAD8A8_download_task[i]->value) == 0) {
+                    if (strcmp(D_09AAD6E0_download_task->unk6E4[j], D_09AAD8A8_download_task[i]->unk44) == 0) {
                         D_09AAD8A8_download_task[i]->unk6 = j;
-                        (*(Element *volatile *)&D_09AAD8A8_download_task[i])->unk5 = 2;
+                        (*(Unk09B950F0 *volatile *)&D_09AAD8A8_download_task[i])->unk5 = 2;
                         break;
                     }
                 }

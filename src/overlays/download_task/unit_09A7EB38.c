@@ -1,6 +1,7 @@
 /* unit_09A7EB38: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7EB38_download_task.
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 
 #pragma optimize_for_size off
@@ -13,30 +14,20 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef float f32;
 
-typedef struct Ent {
-    u8 unk0;
-    u8 unk1;
-    u8 kind;      /* 0x02 */
-    char pad3[0x3D];
-    char *name;   /* 0x40 */
-    char *text;   /* 0x44 */
-    char *text2;  /* 0x48 */
-} Ent;
-
 extern void memset(void *, s32, s32);
 extern void strncpy(char *, char *, s32);
 extern int strcmp(char *, char *);
 extern int strcpy(char *, char *);
 extern u32 strlen(char *);
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
-extern Ent *D_09AAD8A8_download_task[];
+extern Unk09B950F0 *D_09AAD8A8_download_task[];
 extern char D_09A9DDF8_download_task[];
 extern s8 D_09AB6910_download_task;
 
 void func_09A7EB38_download_task(u8 *out) {
     u8 buf[256];
     u8 *s;
-    Ent *e;
+    Unk09B950F0 *e;
     s32 i;
     s32 j;
     u8 type;
@@ -44,17 +35,17 @@ void func_09A7EB38_download_task(u8 *out) {
     memset(buf, 0, 0x100);
     if (D_09AAD6E0_download_task->unk642 == 4) {
         e = D_09AAD8A8_download_task[D_09AAD6E0_download_task->unk734];
-        if (e->kind == 2) {
-            strncpy((char *)buf, e->text, 0x100);
-        } else if (e->kind == 13) {
+        if (e->unk2 == 2) {
+            strncpy((char *)buf, e->unk44, 0x100);
+        } else if (e->unk2 == 13) {
             if (e->unk0 == 3 || e->unk0 == 5) {
-                strncpy((char *)buf, e->text2, 0x100);
+                strncpy((char *)buf, e->unk48, 0x100);
             }
         }
     } else {
         for (i = D_09AAD6E0_download_task->unk734; i > 0; i--) {
             e = D_09AAD8A8_download_task[i];
-            if (e == 0 || e->unk0 == 0 || e->kind == 14) {
+            if (e == 0 || e->unk0 == 0 || e->unk2 == 14) {
                 break;
             }
         }
@@ -63,16 +54,16 @@ void func_09A7EB38_download_task(u8 *out) {
             if (e == 0 || (type = e->unk0) == 0) {
                 break;
             }
-            if (e->kind == 2 || (e->kind == 13 && type == 3)) {
-                if (strcmp(D_09AAD8A8_download_task[i]->name, e->name) == 0) {
+            if (e->unk2 == 2 || (e->unk2 == 13 && type == 3)) {
+                if (strcmp(D_09AAD8A8_download_task[i]->unk40, e->unk40) == 0) {
                     break;
                 }
             }
         }
-        if (strlen(D_09AAD8A8_download_task[j]->text) == 0) {
+        if (strlen(D_09AAD8A8_download_task[j]->unk44) == 0) {
             strcpy((char *)buf, D_09A9DDF8_download_task);
         } else {
-            strcpy((char *)buf, D_09AAD8A8_download_task[j]->text);
+            strcpy((char *)buf, D_09AAD8A8_download_task[j]->unk44);
             s = buf;
             for (;;) {
                 if (*s == 0) {

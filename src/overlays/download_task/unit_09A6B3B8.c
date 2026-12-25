@@ -1,6 +1,7 @@
 /* unit_09A6B3B8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6B3B8_download_task.
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 
 typedef signed char s8;
@@ -19,10 +20,10 @@ extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define S32(o) (*(s32 *)(G + (o)))
 #define PTR(o) (*(char **)(G + (o)))
 
-extern char *D_09AAD8A8_download_task[];
+extern Unk09B950F0 *D_09AAD8A8_download_task[];
 
 char *func_09A6B3B8_download_task(void) {
-    s8 *p = *(s8 **)(D_09AAD8A8_download_task[S16(0x8878)] + 0x40);
+    s8 *p = (s8 *)D_09AAD8A8_download_task[S16(0x8878)]->unk40;
 
     for (;; p++) {
         if (*p == 0) {

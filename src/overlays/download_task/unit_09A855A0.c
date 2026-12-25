@@ -1,6 +1,7 @@
 /* unit_09A855A0: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A855A0_download_task.
  */
+#include "unk_download.h"
 #include "unk_browser.h"
 
 typedef signed char s8;
@@ -10,57 +11,19 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Obj {
-    u8 unk0;                  /* 0x00 */
-    u8 used;                  /* 0x01 */
-    u8 pad2[0x9 - 0x2];
-    s8 next;                  /* 0x09 */
-    s8 step;                  /* 0x0A */
-    u8 padB;
-    s16 unkC;                 /* 0x0C */
-    s16 unkE;                 /* 0x0E */
-    s16 unk10;                /* 0x10 */
-    s16 unk12;                /* 0x12 */
-    void (*update)(struct Obj *); /* 0x14 */
-    void (*render)(struct Obj *); /* 0x18 */
-    u8 pad1C[0x24 - 0x1C];
-    f32 x;                    /* 0x24 */
-    f32 y;                    /* 0x28 */
-    f32 z;                    /* 0x2C */
-    f32 w;                    /* 0x30 */
-    f32 h;                    /* 0x34 */
-} Obj;
-
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
-typedef struct Page {
-    u8 unk0;                  /* 0x00 */
-    u8 step;                  /* 0x01 */
-    u8 pad2[0x4 - 0x2];
-    u8 cursor;                /* 0x04 */
-    u8 pad5[0x24 - 0x5];
-    s32 unk24;                /* 0x24: element being edited */
-} Page;
+extern Unk09AAD6E8 *D_09AAD6E8_download_task;
 
-extern Page *D_09AAD6E8_download_task;
+extern Unk09B950F0 *D_09AAD8A8_download_task[];
 
-typedef struct Element {
-    u8 pad0[0x5];
-    u8 unk5;                  /* 0x05 */
-    u8 pad6[0x40 - 0x6];
-    char *name;               /* 0x40 */
-    char *value;              /* 0x44 */
-} Element;
-
-extern Element *D_09AAD8A8_download_task[];
-
-extern void func_09A96610_download_task(Obj *);
+extern void func_09A96610_download_task(Unk09B950F0 *);
 extern void func_09A79980_download_task(u8, f32, f32, f32, f32, s32);
 extern void func_09A7B4A8_download_task(u8, s32, u8, s32, char *, f32, f32);
 extern void func_09A79198_download_task(void);
 
-void func_09A855A0_download_task(Obj *obj) {
-    switch (obj->next) {
+void func_09A855A0_download_task(Unk09B950F0 *obj) {
+    switch (obj->unk9) {
     case 0:
         return;
     case 1:
@@ -73,12 +36,12 @@ void func_09A855A0_download_task(Obj *obj) {
         return;
     }
     if ((D_09AAD6E0_download_task->unk20 & 4) >> 2) {
-        func_09A79980_download_task(6, obj->x, obj->y, obj->w, obj->h, 0);
+        func_09A79980_download_task(6, obj->unk24, obj->unk28, obj->unk30, obj->unk34, 0);
         if (D_09AAD6E0_download_task->unk73F != 1) {
-            if (D_09AAD8A8_download_task[0] != 0 && D_09AAD8A8_download_task[0]->name != 0) {
-                func_09A7B4A8_download_task(14, 0xFF000001, 0, 20, D_09AAD8A8_download_task[0]->name, obj->x, obj->y);
+            if (D_09AAD8A8_download_task[0] != 0 && D_09AAD8A8_download_task[0]->unk40 != 0) {
+                func_09A7B4A8_download_task(14, 0xFF000001, 0, 20, D_09AAD8A8_download_task[0]->unk40, obj->unk24, obj->unk28);
             }
-            if (D_09AAD6E8_download_task->step == 0) {
+            if (D_09AAD6E8_download_task->unk1 == 0) {
                 func_09A79198_download_task();
             }
         }
