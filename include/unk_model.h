@@ -136,7 +136,12 @@ typedef struct UnkObj_A_80_10 {
 /* State of the animations of an object; 0x140 bytes. A class of its own (table D_089BAB28, destructor func_0886159C):
  * func_088614DC sets its table at 0x80 of UnkObj_A and clears 0x140 bytes. */
 typedef struct UnkObj_A_80 {
+#ifdef __cplusplus
+    UnkObj_A_80();
+    /* func_0886159C */ virtual ~UnkObj_A_80() {}
+#else
     /* 0x0 */ void *unk0; /* table of virtual functions */
+#endif
     char pad4[0xC];
     /* 0x10 */ UnkObj_A_80_10 unk10[4];
     /* 0x110 */ UnkObj_A_80_110 *unk110[4]; /* the nodes */
@@ -148,5 +153,29 @@ typedef struct UnkObj_A_80 {
     /* 0x130 */ unsigned short unk130[4];
     /* 0x138 */ unsigned short unk138[4];
 } UnkObj_A_80;
+
+#ifdef __cplusplus
+/* in the constructors of the objects that hold one; out of line in func_088CE1AC */
+inline UnkObj_A_80::UnkObj_A_80() {
+    unk110[0] = 0;
+    unk110[1] = 0;
+    unk110[2] = 0;
+    unk110[3] = 0;
+    unk128[0] = 0;
+    unk130[0] = 0;
+    unk138[0] = 0;
+    unk128[1] = 0;
+    unk130[1] = 0;
+    unk138[1] = 0;
+    unk128[2] = 0;
+    unk130[2] = 0;
+    unk138[2] = 0;
+    unk128[3] = 0;
+    unk130[3] = 0;
+    unk138[3] = 0;
+    unk120 = 0;
+    unk122 = 0;
+}
+#endif
 
 #endif

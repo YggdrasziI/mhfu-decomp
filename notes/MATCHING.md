@@ -7407,8 +7407,17 @@ character of `game_task` (`func_09A652D8_game_task`) are written so; `virtual ~U
   The tables are data of BOOT.BIN here: `config/ULES01213/member_symbols.txt` gives the names of the destructors, of the
   tables and of `operator delete`, and `compile.py --symbol-names` removes the emitted table (`extern`).
 - `#pragma exceptions off` is needed, as for a call at the end of a function.
-- Left in C: func_088644E8 (`UnkObj_A`; its own base, func_08861604, stores three tables) and func_088CE208 (`Unk088CE05C`: members with
-  a destructor and an array of five objects of 0x140 bytes).
+- The base classes (`include/unk_objects.h`), constructors and destructors, all the same bytes: `Unk089BAB34` (abstract, inline destructor),
+  `Unk089BAB18` (0x0-0x1C0), `UnkObj_A`, then the monsters (`Unk09AC46B0`) and the characters (`Unk088CE05C`). The three tables that
+  func_08861604 stores in a row are its own, the one of its member `UnkObj_A_80` and the one of its base. A member or an array of
+  `UnkObj_A_80` is built and destroyed by the compiler (`__construct_array`, `__destroy_arr`): `Unk088CE05C::~Unk088CE05C() {}`.
+- The out-of-line copy of an inline constructor follows the function that needs it: func_088CE1AC comes from the unit of
+  func_088CE05C. The inline destructors func_0886159C and func_088615E4 follow func_088614DC in the same way; they are still units of their own.
+- `operator delete` of `UnkObj_A` is a member of the class and does nothing (func_0886454C), the one of `Unk089BAB18` too (func_088626DC);
+  `operator new` takes the address (func_08864544). So the game writes `delete obj;` and then gives the block back to its heap. The
+  global `operator delete` is func_0890BFA4 (`free`).
+- `{0, 0x10, 0}` in `.data` beside a call of `__ptmf_test` is a pointer to a virtual member function, here `&UnkObj_A::vfunc_10`, tested then
+  stored at 0x3FC (func_08864440, func_08864554): the unit writes the constant itself, in its `.data`.
 
 ### Integer or pointer: the object does not tell (2026-12-25)
 

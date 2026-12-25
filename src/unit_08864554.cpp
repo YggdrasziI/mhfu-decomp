@@ -4,22 +4,16 @@
  */
 #include "unk_objects.h"
 
-typedef unsigned char u8;
-typedef unsigned short u16;
+typedef void (UnkObj_A::*Unk3FC)();
 typedef int s32;
-typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 
-extern F2 D_089A6050;
-extern f32 D_089A6058;
-extern f32 D_089A605C;
-extern s32 __ptmf_test(f32 *);
+extern "C" {
 extern int memset(void *, s32, s32);
 extern void func_088626E4(void *);
+}
 
-void func_08864554(UnkObj_A *arg0) {
-    F3 sp14;
+extern "C" void func_08864554(UnkObj_A *arg0) {
+    Unk3FC f;
 
     func_088626E4(arg0);
     memset((void *) ((s32)arg0 + 0x1F0), 0, 0x10);
@@ -38,10 +32,8 @@ void func_08864554(UnkObj_A *arg0) {
     arg0->unk2BA = 0;
     arg0->unk2BC = 0;
     arg0->unk230 = 0xFF;
-    sp14.a = D_089A6050.b;
-    sp14.b = D_089A6058;
-    sp14.c = D_089A605C;
-    if (__ptmf_test((float *) (&sp14)) != 0) {
-        *(F3 *)((char *)arg0 + 0x3FC) = sp14;
+    f = (Unk3FC)&UnkObj_A::vfunc_38;
+    if (f != 0) {
+        *(Unk3FC *)((char *)arg0 + 0x3FC) = f;
     }
 }

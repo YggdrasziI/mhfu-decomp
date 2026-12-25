@@ -28,9 +28,28 @@
  * 0x790 holds a smaller object, only seen here through its address. 0x1F0, 0x200, 0x220, 0x240, 0x250 and 0x5D0
  * are the starts of vectors: (Vec *)&p->unk200. */
 #ifdef __cplusplus
-struct UnkObj_A {
+/* table D_089BAB34 */
+struct Unk089BAB34 {
+    /* func_088615E4 */ virtual ~Unk089BAB34() {}
+    virtual void vfunc_0C(void *, void *, float, float, float) = 0;
+    static void operator delete(void *) {}
+};
+
+/* table D_089BAB18; constructor func_088614DC */
+struct Unk089BAB18 : public Unk089BAB34 {
+    Unk089BAB18();
+    /* func_08861604 */ virtual ~Unk089BAB18();
+    /* table +0x0C: func_0886167C */ virtual void vfunc_0C(void *, void *, float, float, float);
+#include "unk_obj_base0.inc"
+    static void operator delete(void *); /* func_088626DC */
+};
+
+struct UnkObj_A : public Unk089BAB18 {
+    UnkObj_A(); /* func_08864440 */
 #include "unk_obj_v.inc"
 #include "unk_obj_base.inc"
+    static void *operator new(unsigned int, void *); /* func_08864544 */
+    static void operator delete(void *); /* func_0886454C */
     /* table +0x18 */ void func_088646A4();
     /* table +0x1C */ void func_088646AC();
     /* table +0x2C */ void func_08865EC0();
@@ -39,6 +58,7 @@ struct UnkObj_A {
 #else
 typedef struct UnkObj_A {
 #include "unk_obj_v.inc"
+#include "unk_obj_base0.inc"
 #include "unk_obj_base.inc"
 #include "unk_obj_a.inc"
 } UnkObj_A;
@@ -115,6 +135,7 @@ struct Unk09AC46B0 : public UnkObj_A {
 #else
 typedef struct Unk09AC46B0 {
 #include "unk_obj_v.inc"
+#include "unk_obj_base0.inc"
 #include "unk_obj_base.inc"
 #include "unk_obj_c.inc"
 } Unk09AC46B0;
@@ -125,6 +146,7 @@ typedef struct Unk09AC46B0 {
  * gives the parts it clears or builds: 0x8D0 is five objects of 0x140. */
 #ifdef __cplusplus
 struct Unk088CE05C : public UnkObj_A {
+    Unk088CE05C(); /* func_088CE05C */
     /* func_088CE208 */ virtual ~Unk088CE05C();
 #include "unk_obj_v_b.inc"
 #include "unk_obj_b.inc"
@@ -132,6 +154,7 @@ struct Unk088CE05C : public UnkObj_A {
 #else
 typedef struct Unk088CE05C {
 #include "unk_obj_v.inc"
+#include "unk_obj_base0.inc"
 #include "unk_obj_base.inc"
 #include "unk_obj_b.inc"
 } Unk088CE05C;
@@ -170,6 +193,7 @@ struct Unk09A652A0 : public Unk088CE05C {
 #else
 typedef struct Unk09A652A0 {
 #include "unk_obj_v.inc"
+#include "unk_obj_base0.inc"
 #include "unk_obj_base.inc"
 #include "unk_obj_b.inc"
 #include "unk_obj_d.inc"

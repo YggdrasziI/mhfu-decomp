@@ -1,6 +1,22 @@
 # Names of the symbols of the C++ classes that no source can name (tools/psp/compile.py --symbol-names):
 # destructors, virtual tables (data of BOOT.BIN) and operator delete, named by address like the rest.
-__dl__FPv func_0886454C
+__dl__FPv func_0890BFA4
+__nw__8UnkObj_AFUiPv func_08864544
+__dl__8UnkObj_AFPv func_0886454C
+__dl__11Unk089BAB18FPv func_088626DC
+__construct_array func_0890BEC0
+__destroy_arr func_0890BE54
+# written in every object that needs their address (inline functions)
+__ct__11UnkObj_A_80Fv func_088CE1AC
+__dt__11UnkObj_A_80Fv func_0886159C extern
+__vt__11UnkObj_A_80 D_089BAB28 extern
+__dt__11Unk089BAB34Fv func_088615E4 extern
+__vt__11Unk089BAB34 D_089BAB34 extern
+__ct__11Unk089BAB18Fv func_088614DC
+__dt__11Unk089BAB18Fv func_08861604
+__vt__11Unk089BAB18 D_089BAB18 extern
+__ct__8UnkObj_AFv func_08864440
+__ct__11Unk088CE05CFv func_088CE05C
 __dt__8UnkObj_AFv func_088644E8
 __vt__8UnkObj_A D_089BAB44 extern
 __dt__11Unk088CE05CFv func_088CE208

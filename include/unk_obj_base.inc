@@ -1,10 +1,4 @@
-/* The fields of the common base of the monsters and of the characters (unk_objects.h), up to 0x460. */
-    /* 0x4 */ int unk4;
-    char pad8[0x8];
-    /* 0x10 */ float unk10[16]; /* matrix */
-    /* 0x50 */ UnkObj_A_50 unk50;
-    /* 0x70 */ UnkObj_A_70 unk70;
-    /* 0x80 */ UnkObj_A_80 unk80;
+/* The fields of the common base of the monsters and of the characters (unk_objects.h), from 0x1C0 up to 0x460. */
     /* 0x1C0 */ int unk1C0;
     /* 0x1C4 */ char *unk1C4;
     /* 0x1C8 */ char *unk1C8;
