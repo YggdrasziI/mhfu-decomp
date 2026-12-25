@@ -54,7 +54,7 @@ extern char D_08A5C440[];
 
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
-extern s32 func_0884FB6C(Unk089CC438 *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088DA1B0(char *);
 extern s32 func_08898898(Unk09A0B540 *, s32);

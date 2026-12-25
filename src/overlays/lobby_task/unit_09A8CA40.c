@@ -82,7 +82,7 @@ extern u16 D_089ACC44[];
 extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
+extern s32 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern int sprintf(char *, char *, ...);
 extern int strcat(char *, char *);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);

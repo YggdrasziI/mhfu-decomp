@@ -28,7 +28,7 @@ extern f32 D_09D621E0_em75;
 extern F2 D_09D621E8_em75;
 extern f32 D_09D621F0_em75;
 extern s32 __ptmf_test(f32 *);
-extern s32 func_088DE060(Unk09A4F0D0 *, u8);
+extern s8 func_088DE060(Unk09A4F0D0 *, u8);
 extern void func_09B67638(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(Unk09C18FD0_502C *);
@@ -43,7 +43,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
 void func_09D4F100_em75(Unk09C18FD0_502C *arg0) {
     Unk09C18FD0_502C *o = arg0;
     UnkObj_A *e;
-    u8 idx;
+    s8 idx;
 
     e = (UnkObj_A *)get_entry(D_09C121B0, o->unk15);
     if (e == 0) {
@@ -61,9 +61,9 @@ void func_09D4F100_em75(Unk09C18FD0_502C *arg0) {
         o->unk34 = D_09D61DE8_em75[o->unk26];
         o->unk38 = 0;
         o->unk18 = e->unk29A;
-        idx = (s8)func_088DE060(D_09A4F0D0, e->unk1E8);
-        *(char **)((char *)o + 0xE4) = (char *)&D_09D19760->unk194A0[idx];
-        *(char **)((char *)o + 0xE8) = (char *)&D_09D19760->unk19A20[idx];
+        idx = func_088DE060(D_09A4F0D0, e->unk1E8);
+        *(char **)((char *)o + 0xE4) = (char *)&D_09D19760->unk194A0[(u8)idx];
+        *(char **)((char *)o + 0xE8) = (char *)&D_09D19760->unk19A20[(u8)idx];
         func_09B671B8(arg0);
         arg0->vfunc_24();
         {

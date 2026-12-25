@@ -29,7 +29,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern s32 func_0884FB6C(Unk089CC438 *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_09A92E68_lobby_task(Unk09B22D70_12BB0 *);
 extern u8 func_09A91E08_lobby_task(Unk09B22D70_12BB0 *, u16);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);

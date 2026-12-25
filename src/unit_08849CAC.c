@@ -29,7 +29,7 @@ extern char D_0893B650[];
 extern char *func_09A63198(Unk09A44C5C *, u16);
 extern void func_0882FC50(Unk089CBBEC *, u16 *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
+extern s32 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 
 void func_08849CAC(Unk089CBBEC *arg0) {

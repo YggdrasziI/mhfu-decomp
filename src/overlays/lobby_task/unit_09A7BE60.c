@@ -8,7 +8,7 @@ typedef int s32;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_0884FB6C(Unk089CC438 *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 
 /* Moves a menu cursor with the pad (0x10: up, 0x40: down), wrapping at count. */

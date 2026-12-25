@@ -30,7 +30,7 @@ extern Unk09B22D70 *D_09B22D70;
 extern u8 D_09CD0258_game_sub[][6];
 extern u8 D_09CD0110_game_sub[];
 
-extern s32 func_0884FB6C(Unk089CC438 *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern u8 func_09C25E70_game_sub(Unk09CFBBC8 *, u64);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, s32);
 extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, u8);

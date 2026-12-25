@@ -67,7 +67,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern u8 D_09CF9430_game_sub[];
 extern u16 D_09B05300[];
 extern u16 D_09B05480[];
-extern s32 func_0884FB6C(char *p);
+extern u16 func_0884FB6C(char *p);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_09A7BA50(Unk09B22D70 *, s32);

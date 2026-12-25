@@ -10,7 +10,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern void func_08834548(Unk089CBBEC *p);
-extern int func_0884FB6C(Unk089CC438 *p);
+extern u16 func_0884FB6C(Unk089CC438 *p);
 
 u8 func_088344FC(Unk089CBBEC *p) {
     if (p->unk111D == 0) {

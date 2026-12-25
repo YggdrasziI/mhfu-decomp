@@ -37,7 +37,7 @@ extern void func_08890DFC(Unk08A631A8 *, s32, s16);
 extern void func_08892004(Unk08A631A8 *, char *, ...);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int strcpy(char *, char *);
-extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
+extern s32 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_08831F3C(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);

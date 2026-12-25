@@ -22,7 +22,7 @@ extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
 extern char *func_09C56EC8_game_sub(s32, char *);
 extern char *func_09D23BF8(char *);
-extern s32 func_088DE060(Unk09A4F0D0 *, s32);
+extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09C56EB8_game_sub(Unk09D19760_19030_0 *, UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *);
 
 static inline char *alloc_obj(void) {
@@ -47,14 +47,14 @@ static inline char *alloc_obj(void) {
 char *func_09C32438_game_sub(Unk09D19760 *p, s32 arg1) {
     char *o = alloc_obj();
     u32 n;
-    u32 idx;
+    s8 idx;
 
     if (o != 0) {
         n = p->unk1902C;
         p->unk1902C = n + 1;
         *(u32 *)(o + 0x20) = (n << 8 >> 8) | 0x3E000000;
-        idx = (u8)(s8)func_088DE060(D_09A4F0D0, arg1);
-        func_09C56EB8_game_sub((Unk09D19760_19030_0 *)o, &p->unk194A0[idx], &p->unk19520[idx], &p->unk19A20[idx]);
+        idx = func_088DE060(D_09A4F0D0, arg1);
+        func_09C56EB8_game_sub((Unk09D19760_19030_0 *)o, &p->unk194A0[(u8)idx], &p->unk19520[(u8)idx], &p->unk19A20[(u8)idx]);
         return o;
     }
     return 0;

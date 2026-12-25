@@ -27,13 +27,13 @@ extern Pos D_09B04728_lobby_task[];
 extern s16 D_09B04740_lobby_task;
 extern s16 D_09B04742_lobby_task;
 extern s16 D_09B04744_lobby_task;
-extern u16 D_09B04746_lobby_task;
+extern s16 D_09B04746_lobby_task;
 extern u16 D_09B047AC_lobby_task;
 extern u16 D_09B047AE_lobby_task;
 extern u16 D_09B047B0_lobby_task;
 extern u16 D_09B047B2_lobby_task;
 
-extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, s32, s32);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);

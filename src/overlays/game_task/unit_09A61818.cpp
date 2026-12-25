@@ -36,7 +36,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09CFBC28 *D_09CFBC28;
-extern s32 func_0884FB6C(Unk089CC438 *);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_088ADE7C(Unk09A1FDDC *);
