@@ -9,13 +9,13 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_09D25D70_em54(char *p);
-extern void func_09D25E58_em54(char *p);
+extern void func_09D25D70_em54(Unk09AC46B0 *p);
+extern void func_09D25E58_em54(Unk09AC46B0 *p);
 extern void func_09D25F40_em54(Unk09AC46B0 *p);
 extern void func_09D26078_em54(Unk09AC46B0 *p, s32 arg1);
 extern void func_09D261E0_em54(Unk09AC46B0 *p, s32 arg1);
 extern void func_09D263D8_em54(Unk09AC46B0 *p, s32 arg1);
-extern void func_09D26770_em54(char *p);
+extern void func_09D26770_em54(Unk09AC46B0 *p);
 extern void func_09D267F8_em54(Unk09AC46B0 *p);
 extern void func_09D26948_em54(Unk09AC46B0 *p);
 extern void func_09D26B30_em54(Unk09AC46B0 *p, s32 arg1);
@@ -28,10 +28,10 @@ extern void func_09D275F8_em54(Unk09AC46B0 *p);
 void func_09D2AE10_em54(Unk09AC46B0 *p) {
     switch (p->unk299) {
     case 0:
-        func_09D25D70_em54((char *)p);
+        func_09D25D70_em54(p);
         break;
     case 1:
-        func_09D25E58_em54((char *)p);
+        func_09D25E58_em54(p);
         break;
     case 2:
         func_09D25F40_em54(p);
@@ -46,7 +46,7 @@ void func_09D2AE10_em54(Unk09AC46B0 *p) {
         func_09D263D8_em54(p, 0);
         break;
     case 6:
-        func_09D26770_em54((char *)p);
+        func_09D26770_em54(p);
         break;
     case 7:
         func_09D263D8_em54(p, 1);
@@ -116,10 +116,10 @@ void func_09D2AE10_em54(Unk09AC46B0 *p) {
     case 29:
         break;
     case 30:
-        func_09D25D70_em54((char *)p);
+        func_09D25D70_em54(p);
         break;
     case 31:
-        func_09D25E58_em54((char *)p);
+        func_09D25E58_em54(p);
         break;
     case 32:
         func_09D261E0_em54(p, 1);

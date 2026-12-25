@@ -6,6 +6,7 @@
  * base_id, which takes `const s32 &`, with opt_dead_assignments off: found by
  * search, a matching device, not evidence of the original source.
  */
+#include "unk_objects.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -25,40 +26,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct VObj {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(s32 a, s32 b, s32 c);
-    char pad004[0x1E8 - 0x4];
-    u8 b1E8; /* 0x1E8 */
-    char pad1E9[0x204 - 0x1E9];
-    f32 f204; /* 0x204 */
-    char pad208[0x280 - 0x208];
-    u8 b280; /* 0x280 */
-    char pad281[0x298 - 0x281];
-    u8 b298; /* 0x298 */
-    u8 b299; /* 0x299 */
-    u16 h29A; /* 0x29A */
-    char pad29C[0x2CC - 0x29C];
-    f32 f2CC; /* 0x2CC */
-    char pad2D0[0x480 - 0x2D0];
-    s8 b480; /* 0x480 */
-    char pad481[0x4B6 - 0x481];
-    u8 b4B6; /* 0x4B6 */
-    u8 b4B7; /* 0x4B7 */
-    char pad4B8[0x4C0 - 0x4B8];
-    u8 b4C0; /* 0x4C0 */
-    char pad4C1[0x6DB - 0x4C1];
-    u8 b6DB; /* 0x6DB */
-    char pad6DC[0x790 - 0x6DC];
-};
 
 struct Sub {
     char pad00[0x2];
@@ -83,19 +50,19 @@ extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern void func_09D1ADA0_em58(VObj *, Vec *);
+extern void func_09D1ADA0_em58(Unk09AC46B0 *, Vec *);
 extern void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
 extern s32 func_0886CDF8(Unk08A62C7C *, s32);
 extern void func_0886CE10(Unk08A62C7C *, s32);
-extern void func_09ACD758(VObj *, s32, s32, s32);
-extern s32 func_09AC7908(VObj *p, s32 *out);
-extern void func_09ACC930(VObj *p);
+extern void func_09ACD758(Unk09AC46B0 *, s32, s32, s32);
+extern s32 func_09AC7908(Unk09AC46B0 *p, s32 *out);
+extern void func_09ACC930(Unk09AC46B0 *p);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
-extern s32 func_09AD7F00(VObj *p);
-extern void func_09AD8278(VObj *p);
-extern void func_09AD8248(VObj *p);
-extern void func_09D204A0_em58(VObj *p);
-extern s32 func_09D21448_em58(VObj *p);
+extern s32 func_09AD7F00(Unk09AC46B0 *p);
+extern void func_09AD8278(Unk09AC46B0 *p);
+extern void func_09AD8248(Unk09AC46B0 *p);
+extern void func_09D204A0_em58(Unk09AC46B0 *p);
+extern s32 func_09D21448_em58(Unk09AC46B0 *p);
 }
 
 static inline u16 map_id(s32 id, const u16 & d, s32 e) {
@@ -132,8 +99,8 @@ static inline u16 conv_id(u16 id, s32 e) {
     return base_id(g, id, id, e);
 }
 
-extern "C" void func_09D1FE08_em58(VObj *p) {
-    Sub *s = (Sub *)((char *)p + 0x790);
+extern "C" void func_09D1FE08_em58(Unk09AC46B0 *p) {
+    Sub *s = (Sub *)(p->unk790);
     Vec buf;
     s32 out;
     s32 id;
@@ -147,100 +114,100 @@ extern "C" void func_09D1FE08_em58(VObj *p) {
             s->b46 = -1;
         }
     }
-    if (p->b1E8 == 0x48) {
-        p->b4B6 = 2;
-    } else if (s->h02 != 0 && p->b298 != 6 && p->b6DB != 0) {
+    if (p->unk1E8 == 0x48) {
+        p->unk4B6 = 2;
+    } else if (s->h02 != 0 && p->unk298 != 6 && p->unk6DB != 0) {
         s->h02--;
         if (s->h02 <= 0) {
             s->h02 = 0x96;
             func_09ACD758(p, 2, 0, 0);
         }
     }
-    if (p->b480 != 0) {
-        p->b480--;
-        if (p->b480 <= 0) {
-            p->b480 = 0;
+    if (*(s8 *)&p->unk480 != 0) {
+        (*(s8 *)&p->unk480)--;
+        if (*(s8 *)&p->unk480 <= 0) {
+            p->unk480 = 0;
         }
     }
     switch ((u8)func_09AC7908(p, &out)) {
     case 1:
     case 2:
-        if (p->b280 == 0) {
-            p->v88(5, 0, 2);
+        if (p->unk280 == 0) {
+            p->vfunc_88(5, 0, 2);
         } else {
-            p->v88(5, 1, 2);
+            p->vfunc_88(5, 1, 2);
         }
         break;
     case 17:
         func_09ACC930(p);
         break;
     case 5:
-        if (p->b298 == 3 && (u32)(p->b299 - 0x11) < 2) {
-            p->v88(4, 0xE, 2);
+        if (p->unk298 == 3 && (u32)(p->unk299 - 0x11) < 2) {
+            p->vfunc_88(4, 0xE, 2);
         } else {
-            p->v88(4, 0xF, 2);
+            p->vfunc_88(4, 0xF, 2);
         }
         break;
     case 12:
-        if (p->b280 == 0) {
-            if (p->b298 == 0 && p->b299 == 2) {
-                p->v88(4, 8, 2);
+        if (p->unk280 == 0) {
+            if (p->unk298 == 0 && p->unk299 == 2) {
+                p->vfunc_88(4, 8, 2);
             } else if (s->b3E != 2) {
                 switch (s->b3E) {
                 case 0:
-                    p->v88(4, 9, 2);
+                    p->vfunc_88(4, 9, 2);
                     break;
                 case 1:
-                    p->v88(4, 0xA, 2);
+                    p->vfunc_88(4, 0xA, 2);
                     break;
                 }
             } else {
                 switch (s->b44) {
                 case 0:
-                    p->v88(4, 0, 2);
+                    p->vfunc_88(4, 0, 2);
                     break;
                 case 1:
-                    p->v88(4, 0xC, 2);
+                    p->vfunc_88(4, 0xC, 2);
                     break;
                 case 2:
-                    p->v88(4, 0xB, 2);
+                    p->vfunc_88(4, 0xB, 2);
                     break;
                 }
             }
-        } else if (p->b298 == 2 && p->b299 == 1) {
-            p->v88(4, 0xD, 2);
+        } else if (p->unk298 == 2 && p->unk299 == 1) {
+            p->vfunc_88(4, 0xD, 2);
         } else {
             switch (s->b3E) {
             case 0:
                 switch (s->b44) {
                 case 0:
-                    p->v88(4, 3, 2);
+                    p->vfunc_88(4, 3, 2);
                     break;
                 case 1:
-                    p->v88(4, 3, 2);
+                    p->vfunc_88(4, 3, 2);
                     break;
                 case 2:
-                    p->v88(4, 2, 2);
+                    p->vfunc_88(4, 2, 2);
                     break;
                 }
                 break;
             case 1:
-                p->v88(4, 3, 2);
+                p->vfunc_88(4, 3, 2);
                 break;
             case 2:
                 switch (s->b44) {
                 case 0:
-                    if (p->f204 > 1100.0f + p->f2CC) {
-                        p->v88(4, 1, 2);
+                    if (p->unk204 > 1100.0f + p->unk2CC) {
+                        p->vfunc_88(4, 1, 2);
                     } else {
-                        p->v88(4, 0, 2);
+                        p->vfunc_88(4, 0, 2);
                     }
                     break;
                 case 1:
-                    p->v88(4, 5, 2);
+                    p->vfunc_88(4, 5, 2);
                     break;
                 case 2:
-                    p->v88(4, 4, 2);
+                    p->vfunc_88(4, 4, 2);
                     break;
                 }
                 break;
@@ -263,11 +230,11 @@ extern "C" void func_09D1FE08_em58(VObj *p) {
     case 18:
         break;
     }
-    if (p->b1E8 == 0x3A && (u8)func_0884FB38(D_089CC438, 0x162) == 0 &&
-        (id = p->h29A, conv_id(p->h29A, id)) == 0x79) {
+    if (p->unk1E8 == 0x3A && (u8)func_0884FB38(D_089CC438, 0x162) == 0 &&
+        (id = p->unk29A, conv_id(p->unk29A, id)) == 0x79) {
         if (id == D_089CC438->unk6AF0E) {
             if ((u8)func_09AD7F00(p) == 1) {
-                p->v88(6, 0, 0);
+                p->vfunc_88(6, 0, 0);
             }
         }
         goto skip;
@@ -276,16 +243,16 @@ extern "C" void func_09D1FE08_em58(VObj *p) {
 skip:
     func_09AD8248(p);
     func_09D204A0_em58(p);
-    if (p->b4B7 != 0) {
+    if (p->unk4B7 != 0) {
         func_09D204A0_em58(p);
-        p->b4B7 = 0;
+        p->unk4B7 = 0;
     }
     if (s->b48 != 0) {
-        p->b4C0 = 2;
+        p->unk4C0 = 2;
     }
     if ((u8)func_09D21448_em58(p) == 1) {
-        p->b480 = 0;
+        p->unk480 = 0;
     } else {
-        p->b480 = 5;
+        p->unk480 = 5;
     }
 }

@@ -22,7 +22,7 @@ extern u8 func_08864348(f32, char *, s32);
 extern u8 func_08864408(f32, char *, s32);
 extern void func_09CB03F0(Unk09AC46B0 *, u8);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
+extern void func_09D211F8_em54(Unk09AC46B0 *, s32, s32);
 
 void func_09D29E10_em54(Unk09AC46B0 *o) {
     u8 st;
@@ -89,7 +89,7 @@ void func_09D29E10_em54(Unk09AC46B0 *o) {
             o->unk1D5++;
             o->unk4B4 = 0;
             o->unk35E = 0;
-            func_09D211F8_em54((UnkObj_A *)o, 0, 0);
+            func_09D211F8_em54(o, 0, 0);
         }
         break;
     }

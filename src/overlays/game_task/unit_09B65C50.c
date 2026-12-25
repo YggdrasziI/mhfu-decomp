@@ -20,9 +20,9 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern char *func_09D1D798(char *);
-extern void func_09D1D830(char *, char *, s32);
+extern void func_09D1D830(char *, Unk09AC46B0 *, s32);
 
-void func_09B65C50_game_task(Unk09C18FD0 *arg0, char *ent, s32 arg2) {
+void func_09B65C50_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *ent, s32 arg2) {
     char *mem;
     char *p;
 

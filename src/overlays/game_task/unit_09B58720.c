@@ -8,7 +8,7 @@
 typedef int s32;
 typedef short s16;
 
-void func_09B58720_game_task(UnkObj_A *self) {
+void func_09B58720_game_task(Unk09AC46B0 *self) {
     *(s16 *)((char *)self + 0x7DA) = 0;
     *(s32 *)((char *)self + 0x7D0) = 0;
     *(s32 *)((char *)self + 0x7D4) = 0;

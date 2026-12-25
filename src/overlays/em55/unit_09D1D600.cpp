@@ -16,10 +16,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-#define F(o) (*(f32 *)((char *)p + (o)))
-#define W(o) (*(s32 *)((char *)p + (o)))
-#define B(o) (*(u8 *)((char *)p + (o)))
-#define H(o) (*(u16 *)((char *)p + (o)))
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -76,48 +72,48 @@ extern "C" void func_09D1D600_em55(Unk09AC46B0 *p) {
     Vec v;
     u8 st;
 
-    B(0x4B4) = 5;
-    H(0x35E) = 5;
+    p->unk4B4 = 5;
+    p->unk35E = 5;
     st = p->unk1D5;
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        B(0x280) = 1;
+        p->unk280 = 1;
         func_09AC5228(p, 3, 0, 0);
-        W(0x414) = 0x96;
-        F(0x200) = 5875.0f;
-        F(0x204) = -266.0f;
-        F(0x208) = 10253.0f;
-        F(0x5D0) = 7127.0f;
-        F(0x5D4) = -266.0f;
-        F(0x5D8) = 10005.0f;
-        W(0x1F4) = (u16)(func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0x8000);
-        F(0x76C) = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        B(0x4B5) = 0;
+        p->unk414 = 0x96;
+        p->unk200 = 5875.0f;
+        p->unk204 = -266.0f;
+        p->unk208 = 10253.0f;
+        p->unk5D0 = 7127.0f;
+        p->unk5D4 = -266.0f;
+        p->unk5D8 = 10005.0f;
+        p->unk1F4 = (u16)(func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0x8000);
+        p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk4B5 = 0;
         break;
     case 1:
         func_09ACD460(p, &v);
-        F(0x76C) += v.z;
-        if (F(0x76C) <= 0.0f) {
+        p->unk76C += v.z;
+        if (p->unk76C <= 0.0f) {
             p->unk1D5++;
-            F(0x200) = 9907.0f;
-            F(0x204) = -266.0f;
-            F(0x208) = 9164.0f;
-            F(0x5D0) = 12961.0f;
-            F(0x5D4) = -266.0f;
-            F(0x5D8) = 10152.0f;
-            W(0x1F4) = (u16)(func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0x8000);
-            F(0x76C) = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+            p->unk200 = 9907.0f;
+            p->unk204 = -266.0f;
+            p->unk208 = 9164.0f;
+            p->unk5D0 = 12961.0f;
+            p->unk5D4 = -266.0f;
+            p->unk5D8 = 10152.0f;
+            p->unk1F4 = (u16)(func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) + 0x8000);
+            p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         }
         break;
     case 2:
         func_09ACD460(p, &v);
-        F(0x76C) += v.z;
-        if (F(0x76C) <= 0.0f) {
+        p->unk76C += v.z;
+        if (p->unk76C <= 0.0f) {
             p->unk1D5++;
-            F(0x5D0) = 11711.0f;
-            F(0x5D4) = -266.0f;
-            F(0x5D8) = 12920.0f;
+            p->unk5D0 = 11711.0f;
+            p->unk5D4 = -266.0f;
+            p->unk5D8 = 12920.0f;
             func_09AD9DD8(p, D_09D2A360_em55);
         }
         break;
@@ -125,12 +121,12 @@ extern "C" void func_09D1D600_em55(Unk09AC46B0 *p) {
         if (func_09AD9DE0(p, D_09D2A360_em55) == 1) {
             p->unk1D5++;
             func_08865A9C(p, 0x20000);
-            W(0x414) = 300;
+            p->unk414 = 300;
             func_09AC5228(p, 0xD, 0, 0);
         }
         break;
     case 4:
-        if (--W(0x414) < 0) {
+        if (--p->unk414 < 0) {
             p->unk1D5++;
             func_09AC5228(p, 0xE, 0, 0);
         }
@@ -147,11 +143,11 @@ extern "C" void func_09D1D600_em55(Unk09AC46B0 *p) {
         break;
     }
     if (func_09AD7EA8(p) == 1) {
-        F(0x200) = 12984.1f;
-        F(0x204) = -266.8f;
-        F(0x208) = 10159.3f;
-        W(0x1F4) = 0x6E9F;
-        B(0x280) = 0;
+        p->unk200 = 12984.1f;
+        p->unk204 = -266.8f;
+        p->unk208 = 10159.3f;
+        p->unk1F4 = 0x6E9F;
+        p->unk280 = 0;
         func_09AC8EE0(p, 1, 0, 0);
         p->vfunc_88(6, 0x99, 4);
     }

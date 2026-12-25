@@ -15,29 +15,27 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-#define U8(o) (*(u8 *)(self + (o)))
-#define S16(o) (*(s16 *)(self + (o)))
-#define U16(o) (*(u16 *)(self + (o)))
-#define S32(o) (*(s32 *)(self + (o)))
-#define F32(o) (*(f32 *)(self + (o)))
+#define S16(o) (*(s16 *)((char *)self + (o)))
+#define S32(o) (*(s32 *)((char *)self + (o)))
+#define F32(o) (*(f32 *)((char *)self + (o)))
 
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
 
-void func_09ACE940_lobby_task(char *self) {
-    switch (U8(0x1D5)) {
+void func_09ACE940_lobby_task(UnkObj_A *self) {
+    switch (self->unk1D5) {
     case 0:
-        func_09ABD108_lobby_task((UnkObj_A *)self, 0x436, 4, 0, 0);
-        U8(0x1D5)++;
+        func_09ABD108_lobby_task((UnkObj_A *)(char *)self, 0x436, 4, 0, 0);
+        self->unk1D5++;
         break;
     case 1:
-        if (!(U16(0xBC) & 1)) {
-            U8(0x1D5)++;
+        if (!(self->unkBC & 1)) {
+            self->unk1D5++;
         }
         break;
     case 2:
-        if (!(U16(0xBC) & 1)) {
-            func_09ABEBF0_lobby_task((UnkObj_A *)self, 1);
+        if (!(self->unkBC & 1)) {
+            func_09ABEBF0_lobby_task((UnkObj_A *)(char *)self, 1);
         }
         break;
     }

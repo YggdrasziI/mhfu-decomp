@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09A86FC0_game_task.
  */
+#include "unk_objects.h"
 
 typedef unsigned short u16;
 
 extern void func_09CB24D0(void *);
 
-void func_09A86FC0_game_task(char *a0)
+void func_09A86FC0_game_task(Unk09A652A0 *a0)
 {
-    if (*(u16 *)(a0 + 0x424) & 0x800) {
-        func_09CB24D0(a0);
+    if (a0->unk424 & 0x800) {
+        func_09CB24D0((char *)a0);
     }
 }

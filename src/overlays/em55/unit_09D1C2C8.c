@@ -41,8 +41,8 @@ static inline u16 conv_id(u16 id, u16 *a, u16 *b) {
     return (v != 0xFFFF) ? v : id;
 }
 
-static inline u8 is_busy(char *p) {
-    return (*(u16 *)(p + 0xBC) & 1) != 0;
+static inline u8 is_busy(UnkObj_A *p) {
+    return (p->unkBC & 1) != 0;
 }
 
 void func_09D1C2C8_em55(UnkObj_A *p, s32 mode) {
@@ -87,7 +87,7 @@ void func_09D1C2C8_em55(UnkObj_A *p, s32 mode) {
                 break;
             }
         }
-        if (!is_busy((char *)p)) {
+        if (!is_busy(p)) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
                 func_09AC5228((UnkObj_A *)p, 0x2D, 0, 0);
@@ -95,7 +95,7 @@ void func_09D1C2C8_em55(UnkObj_A *p, s32 mode) {
         }
         break;
     case 3:
-        if (!is_busy((char *)p)) {
+        if (!is_busy(p)) {
             p->unk1D5 += 1;
             func_09D1B0F0_em55((Unk09AC46B0 *)p);
         }

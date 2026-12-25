@@ -148,7 +148,7 @@ void func_09A81FC0_game_task(Unk09A652A0 *o) {
         o->unk120C = 1;
         break;
     case 1:
-        if (func_08864348(24.0f, (char *)o + 0x80, 0)) {
+        if (func_08864348(24.0f, o->unk80, 0)) {
             o->unk280 = 3;
             o->unk120C = 2;
         }

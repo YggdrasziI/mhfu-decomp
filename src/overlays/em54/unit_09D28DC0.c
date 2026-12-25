@@ -20,7 +20,7 @@ extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AD8638(UnkObj_A *);
-extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
+extern void func_09D211F8_em54(Unk09AC46B0 *, s32, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -125,7 +125,7 @@ void func_09D28DC0_em54(Unk09AC46B0 *p) {
                 p->unk1D5 += 1;
                 p->unk4B4 = 0;
                 p->unk35E = 0;
-                func_09D211F8_em54((UnkObj_A *)p, 0, 0);
+                func_09D211F8_em54(p, 0, 0);
             }
         }
         break;

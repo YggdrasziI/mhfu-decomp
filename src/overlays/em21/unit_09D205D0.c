@@ -73,8 +73,8 @@ void func_09D205D0_em21(UnkObj_A *o) {
         o->unk1D5 += 1;
         o->unk1D7 = 0;
         o->unk410 &= ~2;
-        *(s32 *)((char *)o + 0x240) = 0;
-        *(s32 *)((char *)o + 0x244) = 0;
+        *(s32 *)&o->unk240 = 0;
+        *(s32 *)&o->unk244 = 0;
         func_08865E64((UnkObj_A *)o);
         if (o->unk248 <= 50.0f) {
             o->unk248 = 50.0f;

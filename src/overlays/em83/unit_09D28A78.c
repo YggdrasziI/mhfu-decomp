@@ -1,6 +1,7 @@
 /* unit_09D28A78: module em83 (ULES01213)
  * Bounds (hypothesis): one function, func_09D28A78_em83.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -15,7 +16,7 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C7F4F0(Vec *, s32, s32, f32, u16, s32);
 extern void func_09C7F568(Vec *, u8, u8, f32, u8);
-void func_09D28420_em83(char *arg0, s32 arg1, s32 arg2);
+void func_09D28420_em83(UnkObj_A *arg0, s32 arg1, s32 arg2);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -55,6 +56,6 @@ void func_09D28A78_em83(char *self, s32 mode) {
         func_09C7F568(&v, 0x20, ID, 1.0f, 1);
         func_09C7F568(&v, 0x20, ID, 1.0f, 2);
         func_09C7F568(&v, 0x20, ID, 1.0f, 3);
-        func_09D28420_em83(self, 0x1E, 6);
+        func_09D28420_em83((UnkObj_A *)self, 0x1E, 6);
     }
 }

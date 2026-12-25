@@ -13,7 +13,7 @@ typedef float f32;
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(f32, char *, s32);
-extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
+extern void func_09D211F8_em54(Unk09AC46B0 *, s32, s32);
 
 static inline s32 in_frames(Unk09AC46B0 *p, f32 lo, f32 hi) {
     s32 r;
@@ -47,7 +47,7 @@ void func_09D27E50_em54(Unk09AC46B0 *p) {
             p->unk1F4 -= (u16)(630.0f * p->unk4B0);
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
-            func_09D211F8_em54((UnkObj_A *)p, 0, 0);
+            func_09D211F8_em54(p, 0, 0);
         }
         break;
     }

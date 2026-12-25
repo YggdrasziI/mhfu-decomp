@@ -18,8 +18,8 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern u8 func_08864408(float, char *, s32);
-extern void func_09AC5228_game_task(char *, s32, s32, s32);
-extern void func_09ABAEF0_game_task(char *);
+extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09ABAEF0_game_task(UnkObj_A *);
 extern void func_09B049F0_game_task(Unk09AC46B0 *);
 
 static inline void vec_rot_y(Vec *v, f32 ang) {
@@ -49,9 +49,9 @@ void func_09B01928_game_task(char *p) {
     switch (((u8 *)p)[0x1D5]) {
     case 0:
         p[0x1D5] = ((u8 *)p)[0x1D5] + 1;
-        func_09AC5228_game_task(p, 0x3D, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0x3D, 0, 0);
         q[0xA] = 0;
-        func_09ABAEF0_game_task(p);
+        func_09ABAEF0_game_task((UnkObj_A *)p);
         break;
     case 1:
         if ((u8)func_08864408(22.0f, p + 0x80, 0) == 0 && p[0xBE] == 0) {

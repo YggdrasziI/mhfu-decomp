@@ -171,8 +171,8 @@ static inline s32 heading(Vec *p, Vec *q) {
 }
 
 /* Waypoint selected by the index at +0x4D6. */
-static inline void waypoint(char *self, Vec *out) {
-    f32 *p = (f32 *)(*(char **)(self + 0x4E0) + *(s16 *)(self + 0x4D6) * 20);
+static inline void waypoint(UnkObj_A *self, Vec *out) {
+    f32 *p = (f32 *)(*(char **)((char *)self + 0x4E0) + self->unk4D6 * 20);
 
     out->x = p[0];
     out->y = p[1];
@@ -180,31 +180,29 @@ static inline void waypoint(char *self, Vec *out) {
     out->w = 0.0f;
 }
 
-#define U8(o) (*(u8 *)(self + (o)))
-#define S16(o) (*(s16 *)(self + (o)))
-#define U16(o) (*(u16 *)(self + (o)))
-#define S32(o) (*(s32 *)(self + (o)))
-#define F32(o) (*(f32 *)(self + (o)))
+#define S16(o) (*(s16 *)((char *)self + (o)))
+#define U16(o) (*(u16 *)((char *)self + (o)))
+#define F32(o) (*(f32 *)((char *)self + (o)))
 
 extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
 
-void func_09ACE9D8_lobby_task(char *self) {
+void func_09ACE9D8_lobby_task(UnkObj_A *self) {
     Vec target;
 
-    switch (U8(0x1D5)) {
+    switch (self->unk1D5) {
     case 0:
-        U8(0x482) = 1;
-        S16(0x504) = 10;
+        self->unk482 = 1;
+        self->unk504 = 10;
         waypoint(self, &target);
-        S16(0x320) = heading(&target, (Vec *)(self + 0x200)) - S32(0x1F4);
-        S16(0x502) = S16(0x320) / 10;
-        U8(0x1D5)++;
+        S16(0x320) = heading(&target, (Vec *)((char *)self + 0x200)) - self->unk1F4;
+        self->unk502 = S16(0x320) / 10;
+        self->unk1D5++;
         break;
     case 1:
-        U8(0x482) = 1;
-        S32(0x1F4) += S16(0x502);
-        if (--S16(0x504) <= 0) {
-            func_09ABEBF0_lobby_task((UnkObj_A *)self, 1);
+        self->unk482 = 1;
+        self->unk1F4 += self->unk502;
+        if (--*(s16 *)&self->unk504 <= 0) {
+            func_09ABEBF0_lobby_task((UnkObj_A *)(char *)self, 1);
         }
         break;
     }

@@ -23,7 +23,7 @@ void func_09B5E0B0_game_task(Unk09AC46B0 *p) {
     s32 step;
     Vec *b;
 
-    b = (Vec *)((char *)p + 0x790);
+    b = (Vec *)(p->unk790);
 
     switch (p->unk1D5) {
     case 0:

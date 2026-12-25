@@ -15,7 +15,7 @@ typedef int s32;
 typedef float f32;
 
 extern void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern void func_09B58720_game_task(UnkObj_A *);
+extern void func_09B58720_game_task(Unk09AC46B0 *);
 extern void func_09B585A0_game_task(Unk09AC46B0 *);
 
 static inline f32 vfabs(f32 x) {
@@ -41,7 +41,7 @@ void func_09B59180_game_task(Unk09AC46B0 *self, s8 flag) {
         self->unk280 = 2;
         if (self->unk324 != 0x3E9) {
             func_09AC5228_game_task((UnkObj_A *)self, 1, 0, 0);
-            func_09B58720_game_task((UnkObj_A *)self);
+            func_09B58720_game_task(self);
         }
         break;
     case 1:

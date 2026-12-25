@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A828F0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A828F0_game_task (game_task.ovl, ULES01213) */
 
@@ -40,8 +41,8 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09A828F0_game_task(char *self) {
-    char *o = *(char **)(self + 0x190);
+void func_09A828F0_game_task(Unk09A652A0 *self) {
+    char *o = ((char *)self->unk190);
     Vec m1;
     Vec m2;
     Vec a;
@@ -63,6 +64,6 @@ void func_09A828F0_game_task(char *self) {
     b.z = *(f32 *)(o + 0x1138);
     vec_add(&b, &a, &m2);
     vec_scale(&m2, &m2, 0.5f);
-    vec_copy((Vec *)(self + 0x4A0), &m1);
-    vec_copy((Vec *)(self + 0x4C0), &m2);
+    vec_copy((Vec *)((char *)self + 0x4A0), &m1);
+    vec_copy((Vec *)((char *)self + 0x4C0), &m2);
 }

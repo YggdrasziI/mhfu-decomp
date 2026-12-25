@@ -21,25 +21,21 @@ extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B31A10_game_task(Unk09AC46B0 *, s32, s32);
 
-#define B(o) (*(u8 *)(p + (o)))
-#define H(o) (*(u16 *)(p + (o)))
-#define W(o) (*(s32 *)(p + (o)))
-#define F(o) (*(f32 *)(p + (o)))
 
-static inline s32 in_window(char *p, f32 a, f32 b) {
-    if ((u8)func_08864408(a, p + 0x80, 0) != 0 && (u8)func_08864408(b, p + 0x80, 0) == 0) {
+static inline s32 in_window(Unk09AC46B0 *p, f32 a, f32 b) {
+    if ((u8)func_08864408(a, p->unk80, 0) != 0 && (u8)func_08864408(b, p->unk80, 0) == 0) {
         return 1;
     }
     return 0;
 }
 
-void func_09B34278_game_task(char *p, s32 dir) {
+void func_09B34278_game_task(Unk09AC46B0 *p, s32 dir) {
     u16 step = 0;
 
-    switch (B(0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        B(0x1D5)++;
-        B(0x280) = 0;
+        p->unk1D5++;
+        p->unk280 = 0;
         switch ((u8)dir) {
         case 0:
         default:
@@ -52,15 +48,15 @@ void func_09B34278_game_task(char *p, s32 dir) {
         break;
     case 1:
         if (in_window(p, 102.0f, 202.0f)) {
-            step = (u32)(-327.68f * F(0x4B0));
+            step = (u32)(-327.68f * p->unk4B0);
         } else if (in_window(p, 402.0f, 452.0f)) {
-            step = (u32)(655.36f * F(0x4B0));
+            step = (u32)(655.36f * p->unk4B0);
         }
         step = (u8)dir != 1 ? step : (u16)-step;
-        W(0x1F4) += step;
-        if ((s32)((H(0xBC) & 1) != 0) == 0) {
-            B(0x1D5)++;
-            func_09B31A10_game_task((Unk09AC46B0 *)p, 0, 0);
+        p->unk1F4 += step;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5++;
+            func_09B31A10_game_task((Unk09AC46B0 *)(char *)p, 0, 0);
         }
         break;
     }

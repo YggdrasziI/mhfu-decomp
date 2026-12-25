@@ -44,7 +44,7 @@ void func_09AEBB10_game_task(UnkObj_A *o) {
             func_09AE93E8_game_task((Unk09AC46B0 *)o);
         }
         o->unk1F4 -= 0x1F0;
-        o->unk1F4 = *(u16 *)((char *)o + 0x1F4);
+        o->unk1F4 = *(u16 *)&o->unk1F4;
         func_09ACF980_game_task((UnkObj_A *)o, (u32 *)(p + 0x20), 0.0f, 0.0f);
         *(s32 *)(p + 0x24) = o->unk1F4;
         *(s32 *)(p + 0x28) = 0;

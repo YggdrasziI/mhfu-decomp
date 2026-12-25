@@ -20,10 +20,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-#define B(o) (*(u8 *)(p + (o)))
-#define UH(o) (*(u16 *)(p + (o)))
-#define W(o) (*(s32 *)(p + (o)))
-#define F(o) (*(f32 *)(p + (o)))
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
@@ -50,26 +46,26 @@ static inline void vabs1(f32 *px, f32 *pr) {
     }
 }
 
-static inline void step(char *p, char *q) {
-    B(0x1D5) = B(0x1D5) + 1;
-    switch (B(0x1D5)) {
+static inline void step(Unk09AC46B0 *p, char *q) {
+    p->unk1D5 = p->unk1D5 + 1;
+    switch (p->unk1D5) {
     case 2:
-        F(0x76C) = 700.0f;
+        p->unk76C = 700.0f;
         break;
     case 3:
     default:
-        F(0x76C) = 0.3f * *(f32 *)(q + 0x70);
+        p->unk76C = 0.3f * *(f32 *)(q + 0x70);
         break;
     case 4:
-        F(0x76C) = 0.7f * *(f32 *)(q + 0x70);
+        p->unk76C = 0.7f * *(f32 *)(q + 0x70);
         break;
     }
-    if (B(0x1D5) > 4) {
-        func_09B27728_game_task((Unk09AC46B0 *)p);
+    if (p->unk1D5 > 4) {
+        func_09B27728_game_task((Unk09AC46B0 *)(char *)p);
     }
 }
 
-void func_09B20CF0_game_task(char *p, s32 mode) {
+void func_09B20CF0_game_task(Unk09AC46B0 *p, s32 mode) {
     char *q;
     s32 lim;
     u16 ang;
@@ -81,11 +77,11 @@ void func_09B20CF0_game_task(char *p, s32 mode) {
     f32 f;
     u8 st;
 
-    q = p + 0x790;
-    st = B(0x1D5);
+    q = p->unk790;
+    st = p->unk1D5;
     switch (st) {
     case 0:
-        B(0x1D5) = st + 1;
+        p->unk1D5 = st + 1;
         if (mode == 0 || mode == 2 || mode == 4) {
             func_09AC5228_game_task((UnkObj_A *)p, 0x14, 0, 0);
         } else {
@@ -94,32 +90,32 @@ void func_09B20CF0_game_task(char *p, s32 mode) {
         switch (mode) {
         case 0:
         case 1:
-            B(0x769) = 0x32;
+            p->unk769 = 0x32;
             break;
         case 2:
         case 3:
         case 4:
         case 5:
-            if (B(0x1E8) == 0x42 || B(0x1E8) == 0x49) {
-                B(0x769) = 200;
+            if (p->unk1E8 == 0x42 || p->unk1E8 == 0x49) {
+                p->unk769 = 200;
             } else {
-                B(0x769) = 100;
+                p->unk769 = 100;
             }
             break;
         }
-        f = F(0x76C);
+        f = p->unk76C;
         *(f32 *)(q + 0x70) = f;
         if (f < 700.0f) {
             *(f32 *)(q + 0x70) = 700.0f;
         }
-        F(0x76C) = 700.0f;
+        p->unk76C = 700.0f;
         break;
     case 1:
     case 2:
     case 3:
     case 4:
-        if (B(0x637) != 0) {
-            if (B(0x1E8) == 0x42 || B(0x1E8) == 0x49) {
+        if (p->unk637 != 0) {
+            if (p->unk1E8 == 0x42 || p->unk1E8 == 0x49) {
                 lim = 0x400;
             } else {
                 switch (st) {
@@ -137,29 +133,29 @@ lim = mode >= 2 ? 0x800 : 0x600;
                 }
             }
             if (mode == 0 || mode == 2) {
-                ang = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) + 0x4000;
+                ang = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0)) + 0x4000;
             } else {
-                ang = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0)) + 0xC000;
+                ang = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0)) + 0xC000;
             }
-            d = ang - W(0x1F4);
+            d = ang - p->unk1F4;
             if (d <= 0x8000) {
                 if (d < (u16)lim) {
-                    W(0x1F4) += d;
+                    p->unk1F4 += d;
                 } else {
-                    W(0x1F4) += (u16)lim;
+                    p->unk1F4 += (u16)lim;
                 }
             } else {
                 if (d > 0x10000 - (u16)lim) {
-                    W(0x1F4) += d;
+                    p->unk1F4 += d;
                 } else {
-                    W(0x1F4) -= (u16)lim;
+                    p->unk1F4 -= (u16)lim;
                 }
             }
         }
-        if ((B(0x1E8) == 0x42 || B(0x1E8) == 0x49) && UH(0x50A) == 1 && UH(0x50C) == 0) {
-            dist3((Vec *)(p + 0x5D0), (Vec *)(p + 0x200), &dist);
+        if ((p->unk1E8 == 0x42 || p->unk1E8 == 0x49) && p->unk50A == 1 && p->unk50C == 0) {
+            dist3((Vec *)((char *)p + 0x5D0), (Vec *)((char *)p + 0x200), &dist);
             if (!(dist < 200.0f)) {
-                if (--W(0x414) > 0) {
+                if (--p->unk414 > 0) {
                     break;
                 }
             }
@@ -171,8 +167,8 @@ lim = mode >= 2 ? 0x800 : 0x600;
             }
             x = v.x;
             vabs1(&x, &r);
-            F(0x76C) = F(0x76C) - r;
-            if (F(0x76C) <= 0.0f) {
+            p->unk76C = p->unk76C - r;
+            if (p->unk76C <= 0.0f) {
                 step(p, q);
             }
         }

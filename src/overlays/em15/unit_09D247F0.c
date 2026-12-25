@@ -20,7 +20,7 @@ extern u8 func_09AD9A10(UnkObj_A *, s32, u8);
 extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 
 void func_09D247F0_em15(UnkObj_A *p) {
-    *(u8 *)((char *)p + 0x79B) = 2;
+    p->unk790[11] = 2;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

@@ -16,10 +16,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-#define F(o) (*(f32 *)((char *)p + (o)))
-#define W(o) (*(s32 *)((char *)p + (o)))
-#define B(o) (*(u8 *)((char *)p + (o)))
-#define H(o) (*(u16 *)((char *)p + (o)))
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -75,110 +71,110 @@ extern "C" void func_09D25850_em02(Unk09AC46B0 *p) {
     char *s = p->unk790;
     u8 st;
 
-    B(0x4B4) = 5;
-    H(0x35E) = 5;
+    p->unk4B4 = 5;
+    p->unk35E = 5;
     st = p->unk1D5;
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        B(0x280) = 2;
-        F(0x200) = 3038.0f;
-        F(0x204) = 4680.0f;
-        F(0x208) = 5782.0f;
-        F(0x5D0) = 14022.0f;
-        F(0x5D4) = 4680.0f;
-        F(0x5D8) = 22144.0f;
-        W(0x1F0) = 0;
-        W(0x1F4) = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        W(0x1F8) = 0;
-        F(0x76C) = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk280 = 2;
+        p->unk200 = 3038.0f;
+        p->unk204 = 4680.0f;
+        p->unk208 = 5782.0f;
+        p->unk5D0 = 14022.0f;
+        p->unk5D4 = 4680.0f;
+        p->unk5D8 = 22144.0f;
+        p->unk1F0 = 0;
+        p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk1F8 = 0;
+        p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         func_09AC5228(p, 0x28, 0, 0);
         func_09D1F108_em02(p, 4);
-        W(0x414) = 0x96;
-        W(0x638) &= ~0x8000;
-        B(0x575) = 2;
-        B(0x276) = 2;
+        p->unk414 = 0x96;
+        p->unk638 &= ~0x8000;
+        p->unk575 = 2;
+        p->unk276 = 2;
         break;
     case 1:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            W(0x414) = 0x96;
-            W(0x638) |= 0x8000;
-            B(0x575) = 0;
-            B(0x276) = 0;
+            p->unk414 = 0x96;
+            p->unk638 |= 0x8000;
+            p->unk575 = 0;
+            p->unk276 = 0;
         }
         break;
     case 2:
         func_09D1F3D0_em02(p);
-        p->unk76C -= F(0x248);
+        p->unk76C -= p->unk248;
         if (--p->unk414 <= 0 || p->unk76C <= 0.0f) {
             p->unk1D5++;
-            F(0x200) = 10463.0f;
-            F(0x204) = 2000.0f;
-            F(0x208) = 10184.0f;
-            W(0x1F4) = 0x4000;
+            p->unk200 = 10463.0f;
+            p->unk204 = 2000.0f;
+            p->unk208 = 10184.0f;
+            p->unk1F4 = 0x4000;
             s[0x18] = 0;
             *(s32 *)(s + 0x40) = 0;
             *(s32 *)(s + 0x48) = 0;
             func_08865E40(p);
-            F(0x244) = -10.0f;
+            p->unk244 = -10.0f;
             func_09AC8EE0(p, 0xA, 0, 0);
-            W(0x414) = 0x96;
+            p->unk414 = 0x96;
         }
         break;
     case 3:
         func_09AC8CF8(p, s + 0x40);
-        if (--p->unk414 <= 0 || F(0x204) < 1500.0f + F(0x2CC)) {
+        if (--p->unk414 <= 0 || p->unk204 < 1500.0f + p->unk2CC) {
             p->unk1D5++;
             func_09AC5228(p, 0xB, 0, 0);
-            W(0x414) = 0x96;
+            p->unk414 = 0x96;
         }
         break;
     case 4:
         func_09AC8CF8(p, s + 0x40);
-        if (--p->unk414 <= 0 || F(0x204) < F(0x2CC)) {
+        if (--p->unk414 <= 0 || p->unk204 < p->unk2CC) {
             p->unk1D5++;
-            F(0x204) = F(0x2CC);
+            p->unk204 = p->unk2CC;
             func_09AC5228(p, 0xC, 0, 0);
             func_08865E40(p);
-            W(0x414) = 0x5A;
+            p->unk414 = 0x5A;
         }
         break;
     case 5:
-        if ((s32)((H(0xBC) & 1) != 0) == 0) {
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             func_09AC8EE0(p, 1, 0, 0);
-            W(0x414) = 0x96;
+            p->unk414 = 0x96;
         }
         break;
     case 6:
         if ((u8)func_08864408(200.0f, p->unk80, 0) != 0) {
             p->unk1D5++;
-            W(0x638) |= 0x20;
-            H(0x56C) = 0x708;
+            p->unk638 |= 0x20;
+            p->unk56C = 0x708;
             func_09AC8EE0(p, 0x1E, 0, 0);
-            W(0x414) = 0x96;
+            p->unk414 = 0x96;
         }
         break;
     case 7:
-        if (--p->unk414 <= 0 || (s32)((H(0xBC) & 1) != 0) == 0) {
+        if (--p->unk414 <= 0 || (s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5++;
             func_09AC8EE0(p, 0x20, 0, 0);
         }
         break;
     case 8:
         if ((p->unk324 == 0x408 && (u8)func_08864408(60.0f, p->unk80, 0) != 0) || p->unk324 != 0x408) {
-            if (B(0x1D7)++ % 10 == 0) {
-                func_09B658B8(D_09C18FD0, p, 0xC, B(0x1D6)++, 0, 0);
+            if (p->unk1D7++ % 10 == 0) {
+                func_09B658B8(D_09C18FD0, p, 0xC, p->unk1D6++, 0, 0);
             }
         }
-        if ((s32)((H(0xBC) & 1) != 0) == 0) {
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
             func_09AC8EE0(p, 1, 0, 0);
         }
-        if (B(0x1D6) >= 15) {
+        if (p->unk1D6 >= 15) {
             p->unk1D5++;
-            W(0x638) &= ~0x20;
-            H(0x56C) = 0;
+            p->unk638 &= ~0x20;
+            p->unk56C = 0;
         }
         break;
     case 9:
@@ -190,11 +186,11 @@ extern "C" void func_09D25850_em02(Unk09AC46B0 *p) {
         break;
     }
     if (func_09AD7EA8(p) == 1) {
-        F(0x200) = 10867.4f;
-        F(0x204) = 0.0f;
-        F(0x208) = 10184.0f;
-        W(0x1F4) = 0x4000;
-        B(0x280) = 0;
+        p->unk200 = 10867.4f;
+        p->unk204 = 0.0f;
+        p->unk208 = 10184.0f;
+        p->unk1F4 = 0x4000;
+        p->unk280 = 0;
         func_09AC8EE0(p, 1, 0, 0);
         p->vfunc_88(6, 0x99, 4);
     }

@@ -14,7 +14,7 @@ typedef float f32;
 
 extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk09A652A0 *, u8);
-extern void func_09A908D8_game_task(char *);
+extern void func_09A908D8_game_task(Unk09A652A0 *);
 extern void func_09C97120(UnkObj_A *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
 void func_09A81EA0_game_task(Unk09A652A0 *arg0)
@@ -36,7 +36,7 @@ void func_09A81EA0_game_task(Unk09A652A0 *arg0)
             arg0->unk15FC = 0x3C;
         }
         if (arg0->unk1D7 == 0) {
-            func_09A908D8_game_task((char *)arg0);
+            func_09A908D8_game_task(arg0);
             func_09A75930_game_task((Unk09A652A0 *)arg0, 0x427, 4, 0);
             arg0->unk120C = 2;
         }

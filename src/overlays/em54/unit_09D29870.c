@@ -30,7 +30,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, s32 *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
+extern void func_09D211F8_em54(Unk09AC46B0 *, s32, s32);
 extern void func_08865E64(UnkObj_A *);
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09D208F0_em54(Unk09AC46B0 *, u8);
@@ -191,7 +191,7 @@ void func_09D29870_em54(Unk09AC46B0 *o) {
         if (func_0884FB38(D_089CC438, 0x148) == 1) {
             o->unk4B4 = 0;
             o->unk35E = 0;
-            func_09D211F8_em54((UnkObj_A *)o, 0, 0);
+            func_09D211F8_em54(o, 0, 0);
         }
         break;
     }

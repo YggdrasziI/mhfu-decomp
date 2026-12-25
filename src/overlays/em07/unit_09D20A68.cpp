@@ -15,10 +15,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-#define F(o) (*(f32 *)((char *)p + (o)))
-#define W(o) (*(s32 *)((char *)p + (o)))
-#define B(o) (*(u8 *)((char *)p + (o)))
-#define H(o) (*(u16 *)((char *)p + (o)))
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -69,80 +65,80 @@ extern "C" void func_09D20A68_em07(Unk09AC46B0 *p) {
     Vec v;
     u8 st;
 
-    B(0x4B4) = 5;
-    H(0x35E) = 5;
+    p->unk4B4 = 5;
+    p->unk35E = 5;
     st = p->unk1D5;
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        B(0x280) = 1;
+        p->unk280 = 1;
         func_09AC5228(p, 1, 0, 0);
-        W(0x414) = 0xF0;
-        F(0x200) = 8150.0f;
-        F(0x204) = 0.0f;
-        F(0x208) = 9310.0f;
-        F(0x5D0) = 10660.0f;
-        F(0x5D4) = 0.0f;
-        F(0x5D8) = 9250.0f;
-        W(0x1F4) = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        F(0x76C) = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk414 = 0xF0;
+        p->unk200 = 8150.0f;
+        p->unk204 = 0.0f;
+        p->unk208 = 9310.0f;
+        p->unk5D0 = 10660.0f;
+        p->unk5D4 = 0.0f;
+        p->unk5D8 = 9250.0f;
+        p->unk1F4 = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         *(u8 *)s = 1;
-        B(0x4B5) = 0;
+        p->unk4B5 = 0;
         break;
     case 1:
-        if (--W(0x414) <= 0) {
+        if (--p->unk414 <= 0) {
             p->unk1D5++;
             func_09AC5228(p, 3, 0, 0);
         }
         break;
     case 2:
         func_09ACD460(p, &v);
-        F(0x76C) -= v.z;
-        if (F(0x76C) <= 0.0f) {
+        p->unk76C -= v.z;
+        if (p->unk76C <= 0.0f) {
             p->unk1D5++;
-            F(0x200) = 13600.0f;
-            F(0x204) = 0.0f;
-            F(0x208) = 10750.0f;
-            W(0x1F4) = 0x25E0;
+            p->unk200 = 13600.0f;
+            p->unk204 = 0.0f;
+            p->unk208 = 10750.0f;
+            p->unk1F4 = 0x25E0;
             func_09AC5228(p, 8, 0, 0);
         }
         break;
     case 3:
-        if ((s32)((H(0xBC) & 1) != 0) == 0) {
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             func_09AC5228(p, 0xC, 0, 0);
         }
         break;
     case 4:
-        if ((s32)((H(0xBC) & 1) != 0) == 0) {
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             func_09AC5228(p, 0xD, 0, 0);
         }
         break;
     case 5:
-        if ((s32)((H(0xBC) & 1) != 0) == 0) {
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             func_09AC5228(p, 0xF, 0, 0);
         }
         break;
     case 6:
-        if (B(0x1E8) == 7) {
+        if (p->unk1E8 == 7) {
             if (func_0884FB38(D_089CC438, 0x158) == 1) {
                 p->unk1D5++;
-                F(0x200) = 12489.7f;
-                F(0x204) = -266.8f;
-                F(0x208) = 9921.2f;
-                W(0x1F4) = 0x25E0;
+                p->unk200 = 12489.7f;
+                p->unk204 = -266.8f;
+                p->unk208 = 9921.2f;
+                p->unk1F4 = 0x25E0;
                 func_09D1EC00_em07(p);
                 return;
             }
         } else {
             if (func_0884FB38(D_089CC438, 0x159) == 1) {
                 p->unk1D5++;
-                F(0x200) = 12489.7f;
-                F(0x204) = -266.8f;
-                F(0x208) = 9921.2f;
-                W(0x1F4) = 0x25E0;
+                p->unk200 = 12489.7f;
+                p->unk204 = -266.8f;
+                p->unk208 = 9921.2f;
+                p->unk1F4 = 0x25E0;
                 func_09D1EC00_em07(p);
                 return;
             }
@@ -150,10 +146,10 @@ extern "C" void func_09D20A68_em07(Unk09AC46B0 *p) {
         break;
     }
     if (func_09AD7EA8(p) == 1) {
-        F(0x200) = 12489.7f;
-        F(0x204) = -266.8f;
-        F(0x208) = 9921.2f;
-        W(0x1F4) = 0x25E0;
+        p->unk200 = 12489.7f;
+        p->unk204 = -266.8f;
+        p->unk208 = 9921.2f;
+        p->unk1F4 = 0x25E0;
         func_09AC8EE0(p, 1, 0, 0);
         p->vfunc_88(6, 0x99, 4);
     }

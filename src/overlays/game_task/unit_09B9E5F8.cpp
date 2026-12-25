@@ -107,7 +107,7 @@ static inline void link(Unk09C18FD0 *m, Obj *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B9E5F8_game_task(Obj *o, UnkObj_A *owner, Vec *pos, s32 kind, u16 id) {
+void func_09B9E5F8_game_task(Obj *o, Unk09A652A0 *owner, Vec *pos, s32 kind, u16 id) {
     Vec v;
 
     o->bC = 0x32;

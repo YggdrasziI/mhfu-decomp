@@ -14,25 +14,25 @@ typedef unsigned int u32;
 extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk09A652A0 *, u8);
 
-void func_09A81938_game_task(char *arg0)
+void func_09A81938_game_task(Unk09A652A0 *arg0)
 {
-    switch (*(u8 *)(arg0 + 0x120C)) {
+    switch (arg0->unk120C) {
     case 0:
-        func_09A75930_game_task((Unk09A652A0 *)arg0, 0x450, 4, 0);
-        *(s32 *)(arg0 + 0x240) = 0;
-        *(s32 *)(arg0 + 0x244) = 0;
-        *(s32 *)(arg0 + 0x248) = 0;
-        *(s32 *)(arg0 + 0x250) = 0;
-        *(s32 *)(arg0 + 0x258) = 0;
-        *(s16 *)(arg0 + 0x35E) = 30000;
-        *(u8 *)(arg0 + 0x280) = 3;
-        *(u8 *)(arg0 + 0x120C) = 1;
+        func_09A75930_game_task((Unk09A652A0 *)(char *)arg0, 0x450, 4, 0);
+        *(s32 *)&arg0->unk240 = 0;
+        *(s32 *)&arg0->unk244 = 0;
+        *(s32 *)&arg0->unk248 = 0;
+        *(s32 *)&arg0->unk250 = 0;
+        *(s32 *)&arg0->unk258 = 0;
+        arg0->unk35E = 30000;
+        arg0->unk280 = 3;
+        arg0->unk120C = 1;
         break;
     case 1:
     default:
-        if ((s32)((*(u16 *)(arg0 + 0xBC) & 1) != 0) == 0) {
-            *(s16 *)(arg0 + 0x35E) = 0;
-            func_09A77750_game_task((Unk09A652A0 *)arg0, 0x11);
+        if ((s32)((arg0->unkBC & 1) != 0) == 0) {
+            arg0->unk35E = 0;
+            func_09A77750_game_task((Unk09A652A0 *)(char *)arg0, 0x11);
         }
         break;
     }

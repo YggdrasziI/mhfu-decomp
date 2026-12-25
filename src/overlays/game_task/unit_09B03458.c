@@ -19,60 +19,55 @@ typedef struct Vec {
     f32 x, y, z;
 } Vec;
 
-#define B(o) (*(u8 *)(p + (o)))
-#define H(o) (*(s16 *)(p + (o)))
-#define UH(o) (*(u16 *)(p + (o)))
-#define W(o) (*(s32 *)(p + (o)))
-#define F(o) (*(f32 *)(p + (o)))
 
 extern Unk08A62C7C *D_08A62C7C;
-void func_0886AD0C(Unk08A62C7C *arg0, UnkObj_A *arg1);
+void func_0886AD0C(Unk08A62C7C *arg0, Unk09AC46B0 *arg1);
 extern u8 func_08864408(float, char *, s32);
 extern void func_09AD8638_game_task(UnkObj_A *self);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
-void func_09B03458_game_task(char *p) {
-    B(0x4B4) = 5;
-    H(0x35E) = 5;
-    switch (B(0x1D5)) {
+void func_09B03458_game_task(Unk09AC46B0 *p) {
+    p->unk4B4 = 5;
+    p->unk35E = 5;
+    switch (p->unk1D5) {
     case 0:
-        B(0x1D5) = B(0x1D5) + 1;
+        p->unk1D5 = p->unk1D5 + 1;
         func_09AD8638_game_task((UnkObj_A *)p);
-        W(0x410) = W(0x410) & ~2;
-        B(0x280) = 0;
-        switch (H(0x4AE)) {
+        p->unk410 = p->unk410 & ~2;
+        p->unk280 = 0;
+        switch (p->unk4AE) {
         case 3:
             func_09AC5228_game_task((UnkObj_A *)p, 4, 0, 0);
-            F(0x200) = 10300.0f;
-            F(0x204) = 0.0f;
-            F(0x208) = 6200.0f;
-            W(0x1F4) = 0x1555;
+            p->unk200 = 10300.0f;
+            p->unk204 = 0.0f;
+            p->unk208 = 6200.0f;
+            p->unk1F4 = 0x1555;
             break;
         case 2:
             func_09AC5228_game_task((UnkObj_A *)p, 6, 0, 0);
-            F(0x200) = 11100.0f;
-            F(0x204) = 0.0f;
-            F(0x208) = 5700.0f;
-            W(0x1F4) = 0xAAAB;
+            p->unk200 = 11100.0f;
+            p->unk204 = 0.0f;
+            p->unk208 = 5700.0f;
+            p->unk1F4 = 0xAAAB;
             break;
         default:
             func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
-            F(0x200) = 10800.0f;
-            F(0x204) = 0.0f;
-            F(0x208) = 5000.0f;
-            W(0x1F4) = 0xD555;
+            p->unk200 = 10800.0f;
+            p->unk204 = 0.0f;
+            p->unk208 = 5000.0f;
+            p->unk1F4 = 0xD555;
             break;
         }
-        W(0x414) = 0x78;
+        p->unk414 = 0x78;
         break;
     case 1:
-        W(0x414) = W(0x414) - 1;
-        if (W(0x414) > 0) {
+        p->unk414 = p->unk414 - 1;
+        if (p->unk414 > 0) {
             break;
         }
-        B(0x1D5) = B(0x1D5) + 1;
-        switch (H(0x4AE)) {
+        p->unk1D5 = p->unk1D5 + 1;
+        switch (p->unk4AE) {
         case 3:
             func_09AC5228_game_task((UnkObj_A *)p, 4, 0, 0);
             break;
@@ -83,81 +78,81 @@ void func_09B03458_game_task(char *p) {
             func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
             break;
         }
-        W(0x414) = 0x78;
+        p->unk414 = 0x78;
         break;
     case 2:
-        if (UH(0x324) != 0x3E9) {
-            if ((s32)((UH(0xBC) & 1) != 0) == 0) {
+        if (p->unk324 != 0x3E9) {
+            if ((s32)((p->unkBC & 1) != 0) == 0) {
                 func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
             }
         }
-        W(0x414) = W(0x414) - 1;
-        if (W(0x414) > 0) {
+        p->unk414 = p->unk414 - 1;
+        if (p->unk414 > 0) {
             break;
         }
-        B(0x1D5) = B(0x1D5) + 1;
+        p->unk1D5 = p->unk1D5 + 1;
         func_09AC5228_game_task((UnkObj_A *)p, 5, 0, 0);
-        W(0x414) = 0x28;
+        p->unk414 = 0x28;
         break;
     case 3:
-        W(0x414) = W(0x414) - 1;
-        if (W(0x414) > 0) {
+        p->unk414 = p->unk414 - 1;
+        if (p->unk414 > 0) {
             break;
         }
-        B(0x1D5) = B(0x1D5) + 1;
+        p->unk1D5 = p->unk1D5 + 1;
         func_09AC5228_game_task((UnkObj_A *)p, 0x15, 1, 0);
-        W(0x414) = 100;
-        if (H(0x4AE) == 3) {
-            W(0x1F4) = 0x38E4;
+        p->unk414 = 100;
+        if (p->unk4AE == 3) {
+            p->unk1F4 = 0x38E4;
         }
         break;
     case 4:
-        if (func_08864408(42.0f, p + 0x80, 0)) {
-            if (!func_08864408(170.0f, p + 0x80, 0)) {
-                W(0x1F4) = W(0x1F4) + (u16)(u32)(256.0f * F(0x4B0));
+        if (func_08864408(42.0f, p->unk80, 0)) {
+            if (!func_08864408(170.0f, p->unk80, 0)) {
+                p->unk1F4 = p->unk1F4 + (u16)(u32)(256.0f * p->unk4B0);
             }
         }
-        W(0x414) = W(0x414) - 1;
-        if (W(0x414) > 0) {
+        p->unk414 = p->unk414 - 1;
+        if (p->unk414 > 0) {
             break;
         }
-        B(0x1D5) = B(0x1D5) + 1;
+        p->unk1D5 = p->unk1D5 + 1;
         func_09AC5228_game_task((UnkObj_A *)p, 0xD, 1, 0);
-        switch (H(0x4AE)) {
+        switch (p->unk4AE) {
         case 3:
-            F(0x5D0) = 10400.0f;
-            F(0x5D4) = 0.0f;
-            F(0x5D8) = 2500.0f;
+            p->unk5D0 = 10400.0f;
+            p->unk5D4 = 0.0f;
+            p->unk5D8 = 2500.0f;
             break;
         case 2:
-            F(0x5D0) = 10400.0f;
-            F(0x5D4) = 0.0f;
-            F(0x5D8) = 3000.0f;
+            p->unk5D0 = 10400.0f;
+            p->unk5D4 = 0.0f;
+            p->unk5D8 = 3000.0f;
             break;
         default:
-            F(0x5D0) = 10600.0f;
-            F(0x5D4) = 0.0f;
-            F(0x5D8) = 2400.0f;
+            p->unk5D0 = 10600.0f;
+            p->unk5D4 = 0.0f;
+            p->unk5D8 = 2400.0f;
             break;
         }
-        W(0x1F4) = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-        W(0x414) = 0xDC;
+        p->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
+        p->unk414 = 0xDC;
         break;
     case 5:
-        W(0x414) = W(0x414) - 1;
-        if (W(0x414) > 0) {
+        p->unk414 = p->unk414 - 1;
+        if (p->unk414 > 0) {
             break;
         }
-        B(0x1D5) = B(0x1D5) + 1;
-        W(0x414) = 100;
+        p->unk1D5 = p->unk1D5 + 1;
+        p->unk414 = 100;
         break;
     case 6:
-        W(0x414) = W(0x414) - 1;
-        B(0x230) = (u32)(255.0f * ((f32)W(0x414) / 100.0f));
-        if (W(0x414) <= 0) {
-            func_0886AD0C(D_08A62C7C, (UnkObj_A *)p);
-            B(0x1D4) = B(0x1D4) + 1;
-            W(0x638) = W(0x638) & 0xFFFF7FFF;
+        p->unk414 = p->unk414 - 1;
+        p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 100.0f));
+        if (p->unk414 <= 0) {
+            func_0886AD0C(D_08A62C7C, p);
+            p->unk1D4 = p->unk1D4 + 1;
+            p->unk638 = p->unk638 & 0xFFFF7FFF;
         }
         break;
     }
