@@ -21,9 +21,10 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct V0C_0 { virtual void vfunc_08(s32); } V0C_0;
+typedef struct V0C_0 { virtual ~V0C_0(); } V0C_0;
 
 typedef struct Node : V0C_0 {
+    virtual ~Node();
     char pad4[0xC];
     struct Node *prev;
     struct Node *next;
@@ -82,9 +83,7 @@ void func_088C7184(Unk09A4F060 *arg0, Node *arg1) {
         arg1->prev->next = next;
         arg1->next->prev = arg1->prev;
     }
-    if (arg1 != 0) {
-        arg1->vfunc_08(1);
-    }
+    delete arg1;
     func_08859C40(&arg0->unkA28C, arg1);
 }
 

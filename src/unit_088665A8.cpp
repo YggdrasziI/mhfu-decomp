@@ -9,7 +9,7 @@
 typedef int s32;
 
 struct Obj {
-    virtual void vfunc_08(s32);
+    virtual ~Obj();
 };
 
 extern "C" {
@@ -27,15 +27,11 @@ void func_088665A8(Unk08A62C5C *arg0) {
         o = *(Obj **)(p + 0x80028);
         if (o != 0) {
             next = *(Obj **)((char *)o + 0x1C4);
-            if (o != 0) {
-                o->vfunc_08(1);
-            }
+            delete o;
             func_08859C40(&arg0->unk80000, o);
             if (next != 0) do {
                 o = *(Obj **)((char *)next + 0x1C4);
-                if (next != 0) {
-                    next->vfunc_08(1);
-                }
+                delete next;
                 func_08859C40(&arg0->unk80000, next);
                 next = o;
             } while (o != 0);

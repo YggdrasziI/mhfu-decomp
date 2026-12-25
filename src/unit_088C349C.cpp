@@ -12,7 +12,7 @@
 typedef int s32;
 
 typedef struct Obj {
-    virtual void vfunc_08(s32);
+    virtual ~Obj();
     s32 flags;
     char pad8[0xC];
     Obj *next;
@@ -30,9 +30,7 @@ void func_088C349C(Unk09A4F060 *arg0) {
     if (o != 0) {
         do {
             next = o->next;
-            if (o != 0) {
-                o->vfunc_08(1);
-            }
+            delete o;
             func_08859C40((char *)&arg0->unkA28C, o);
             o = next;
         } while (next != 0);

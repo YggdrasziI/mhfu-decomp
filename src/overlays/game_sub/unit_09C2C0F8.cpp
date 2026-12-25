@@ -18,7 +18,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 struct Node {
-    virtual void vfunc_08(s32);
+    virtual ~Node();
     Node *next;
     Node *prev;
     char pad[0x48 - 0xC];
@@ -73,9 +73,7 @@ void func_09C2C0F8_game_sub(Unk09D19760 *p) {
         }
         COUNT--;
     del:
-        if (node != 0) {
-            node->vfunc_08(1);
-        }
+        delete node;
         func_08859C40(&p->unk19004, node);
     next_node:
         node = next;

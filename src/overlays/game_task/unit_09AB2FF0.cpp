@@ -13,7 +13,7 @@ typedef unsigned char u8;
 typedef int s32;
 
 struct Obj {
-    virtual void vfunc_08(s32);
+    virtual ~Obj();
 };
 
 #define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
@@ -79,9 +79,7 @@ void func_09AB2FF0_game_task(Unk09C121B0 *arg0) {
             unlink(*(Obj **)(p + 0x1220), D_08A62C5C);
             obj = *(Obj **)(p + 0x1220);
             g = D_08A62C5C;
-            if (obj != 0) {
-                obj->vfunc_08(1);
-            }
+            delete obj;
             func_08859C40(&g->unk80000, obj);
             *(Obj **)(p + 0x1220) = 0;
         }

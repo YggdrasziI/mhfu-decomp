@@ -23,7 +23,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 struct Obj {
-    virtual void vfunc_08(s32);
+    virtual ~Obj();
     virtual void vfunc_0C();
     virtual void vfunc_10();
     virtual void vfunc_14();
@@ -109,9 +109,7 @@ void func_088DBA0C(Unk09A4F0C4 *arg0, s32 arg1) {
     func_08868680(D_08A62C5C, obj);
     unlink(D_08A62C5C, obj);
     g = D_08A62C5C;
-    if (obj != 0) {
-        obj->vfunc_08(1);
-    }
+    delete obj;
     func_08859C40(&g->unk80000, obj);
 }
 

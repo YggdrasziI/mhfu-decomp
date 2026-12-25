@@ -6,7 +6,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 typedef struct Obj {
-    virtual void vfunc_08(s32);
+    virtual ~Obj();
     virtual void vfunc_0C();
     char pad04[0xD];
     u8 unk11;
@@ -34,9 +34,7 @@ void func_08895538(Unk08A8B1E8 *arg0) {
         }
         if (obj->unk11 == 1) {
             obj = obj->unk18;
-            if (*p != 0) {
-                (*p)->vfunc_08(1);
-            }
+            delete *p;
             func_08859C40(&arg0->unk14010, *p);
             *p = 0;
             if (obj != 0) {

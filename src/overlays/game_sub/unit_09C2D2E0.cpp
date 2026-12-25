@@ -13,7 +13,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 struct Obj {
-    virtual void vfunc_08(s32);
+    virtual ~Obj();
     virtual void vfunc_0C();
     Obj *next;
     Obj *prev;
@@ -65,9 +65,7 @@ void func_09C2D2E0_game_sub(Unk09D19760 *arg0) {
         }
         arg0->unk19030.unk4--;
     destroy:
-        if (o != 0) {
-            o->vfunc_08(1);
-        }
+        delete o;
         func_08859C40(&arg0->unk19004, o);
     } while (cur != 0);
 }

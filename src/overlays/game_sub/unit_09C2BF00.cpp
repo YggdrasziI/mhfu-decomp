@@ -16,7 +16,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 struct Node {
-    virtual void vfunc_08(s32);
+    virtual ~Node();
     Node *next;
     Node *prev;
 };
@@ -65,7 +65,7 @@ void func_09C2BF00_game_sub(Unk09D19760 *p) {
         if (n != 0) do {
             next = n->next;
             unlink((List *)&p->unk19030, n);
-            if (n != 0) n->vfunc_08(1);
+            delete n;
             func_08859C40(&p->unk19004, n);
         } while ((n = next) != 0);
     }
