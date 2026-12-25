@@ -80,7 +80,7 @@ void func_09AA93C8_lobby_task(UnkObj_A *o) {
     o->unk204 = o->unk2CC;
     o->unk614 &= ~0x40;
     if (o->unk1E6 == D_089CC438->unk28) {
-        func_09AAF190_lobby_task(o);
+        func_09AAF190_lobby_task((UnkObj_A *)o);
     }
     if (func_09AA9650_lobby_task(o) == 0) {
         o->unk614 &= ~0x400;

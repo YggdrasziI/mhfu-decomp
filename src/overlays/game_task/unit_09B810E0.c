@@ -19,11 +19,11 @@ static inline void copy_q(char *d, char *s) {
     }
 }
 
-void func_09B810E0_game_task(Unk09C18FD0_502C *o, char *e, char *pos, s32 kind, s32 arg4, s32 arg5) {
+void func_09B810E0_game_task(Unk09C18FD0_502C *o, Unk09A652A0 *e, char *pos, s32 kind, s32 arg4, s32 arg5) {
     o->unkD = kind;
-    o->unk15 = *(u16 *)(e + 0x1E6);
+    o->unk15 = e->unk1E6;
     o->unk10 = (UnkObj_A *)e;
-    o->unkF = *(u8 *)(e + 0x1E9);
+    o->unkF = e->unk1E9;
     o->unk18 = arg4;
     copy_q((char *)o->unk40, pos);
     func_09B81140_game_task(o);

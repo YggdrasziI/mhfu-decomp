@@ -32,7 +32,7 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
-extern char *func_09A84AF0_game_task(Unk09A652A0 *, char *);
+extern char *func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
 extern void func_09A84CE0_game_task(char *, UnkObj_A *, char *, Vec *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -103,7 +103,7 @@ void func_09A84588_game_task(Unk09A652A0 *s) {
                 }
                 continue;
             }
-            p = func_09A84AF0_game_task(s, o);
+            p = func_09A84AF0_game_task(s, (Unk09A652A0 *)o);
             if (p == 0) {
                 continue;
             }
@@ -146,7 +146,7 @@ void func_09A84588_game_task(Unk09A652A0 *s) {
                 }
                 continue;
             }
-            p = func_09A84AF0_game_task(s, o);
+            p = func_09A84AF0_game_task(s, (Unk09A652A0 *)o);
             if (p == 0) {
                 continue;
             }

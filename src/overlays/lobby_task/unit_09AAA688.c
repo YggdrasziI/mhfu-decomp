@@ -137,7 +137,7 @@ void func_09AAA688_lobby_task(UnkObj_A *p) {
         func_09AAB2E8_lobby_task(p);
         break;
     case 5:
-        func_09AAB3B8_lobby_task(p);
+        func_09AAB3B8_lobby_task((UnkObj_A *)p);
         break;
     case 6:
         func_09AAB5C0_lobby_task(p);

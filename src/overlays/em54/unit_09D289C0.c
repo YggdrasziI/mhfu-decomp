@@ -48,11 +48,11 @@ void func_09D289C0_em54(Unk09AC46B0 *o) {
         if (func_08864348(&o->unk80, 0, 48.0f)) {
             o->unk1D5 += 1;
             o->unk280 = 2;
-            func_09D20B80_em54(o);
+            func_09D20B80_em54((Unk09AC46B0 *)o);
         }
         break;
     case 4:
-        func_09D20B80_em54(o);
+        func_09D20B80_em54((Unk09AC46B0 *)o);
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             *(s32 *)(q + 0x34) = 0x100;

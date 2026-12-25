@@ -12,7 +12,7 @@ extern void func_09D26260_em14(Unk09AC46B0 *p);
 void func_09D26C68_em14(Unk09AC46B0 *p) {
     switch (p->unk299) {
     case 0x10:
-        func_09D26260_em14(p);
+        func_09D26260_em14((Unk09AC46B0 *)p);
         break;
     }
 }

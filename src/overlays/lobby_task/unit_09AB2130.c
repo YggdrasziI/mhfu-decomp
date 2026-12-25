@@ -53,7 +53,7 @@ void func_09AB2130_lobby_task(UnkObj_A *o) {
         func_09AB2BD0_lobby_task(o);
         break;
     case 6:
-        func_09AB2C98_lobby_task(o);
+        func_09AB2C98_lobby_task((UnkObj_A *)o);
         break;
     case 7:
         func_09AB2E70_lobby_task(o);

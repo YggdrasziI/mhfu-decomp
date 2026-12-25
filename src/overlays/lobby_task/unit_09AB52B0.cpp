@@ -1,6 +1,8 @@
 /* unit_09AB52B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB52B0_lobby_task.
  */
+#include "unk_objects.h"
+
 /* Same shape as func_08864554 (src/unit_08864554.c), with a pointer to a
  * virtual member {0, 0x38, 0} (vtable slot 0x38). C and v08..v38 are
  * placeholders. */
@@ -45,10 +47,10 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     }
 }
 
-static inline void set_handler(char *o) {
+static inline void set_handler(Unk09A652A0 *o) {
     PMF pm = &C::v38;
     if (pm) {
-        *(PMF *)(o + 0x3FC) = pm;
+        *(PMF *)((char *)o + 0x3FC) = pm;
     }
 }
 
@@ -56,24 +58,24 @@ extern "C" {
 extern void *memset(void *, s32, u32);
 extern void func_088626E4(char *);
 
-void func_09AB52B0_lobby_task(char *arg0) {
-    func_088626E4(arg0);
-    memset(arg0 + 0x1F0, 0, 0x10);
-    memset(arg0 + 0x200, 0, 0x10);
-    memset(arg0 + 0x210, 0, 0x10);
-    *(s32 *)(arg0 + 0x228) = 0x3F800000;
-    *(s32 *)(arg0 + 0x224) = 0x3F800000;
-    *(s32 *)(arg0 + 0x220) = 0x3F800000;
-    *(u16 *)(arg0 + 0x32A) = 0;
-    *(u16 *)(arg0 + 0x328) = 0;
-    *(u16 *)(arg0 + 0x326) = 0;
-    *(u16 *)(arg0 + 0x324) = 0;
-    *(s32 *)(arg0 + 0x2AC) = -1;
-    *(s32 *)(arg0 + 0x2B0) = -1;
-    *(s32 *)(arg0 + 0x2B4) = -1;
-    *(u8 *)(arg0 + 0x10FC) = 0;
-    *(u8 *)(arg0 + 0x230) = 0xFF;
-    vec_set((Vec *)(arg0 + 0x1100), 0.0f, 0.0f, 0.0f, 0.0f);
+void func_09AB52B0_lobby_task(Unk09A652A0 *arg0) {
+    func_088626E4((char *)arg0);
+    memset((char *)arg0 + 0x1F0, 0, 0x10);
+    memset((char *)arg0 + 0x200, 0, 0x10);
+    memset((char *)arg0 + 0x210, 0, 0x10);
+    *(s32 *)&arg0->unk228 = 0x3F800000;
+    *(s32 *)&arg0->unk224 = 0x3F800000;
+    *(s32 *)&arg0->unk220 = 0x3F800000;
+    arg0->unk32A = 0;
+    arg0->unk328 = 0;
+    arg0->unk326 = 0;
+    arg0->unk324 = 0;
+    arg0->unk2AC = -1;
+    arg0->unk2B0 = -1;
+    arg0->unk2B4 = -1;
+    *(u8 *)&arg0->unk10FC = 0;
+    arg0->unk230 = 0xFF;
+    vec_set((Vec *)((char *)arg0 + 0x1100), 0.0f, 0.0f, 0.0f, 0.0f);
     set_handler(arg0);
 }
 }

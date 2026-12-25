@@ -57,7 +57,7 @@ void func_09D1D4D0_em15(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
         func_09D1DAD8_em15(p, a2, a3);
         break;
     case 2:
-        func_09D1DD40_em15(p, a2, a3);
+        func_09D1DD40_em15((Unk09AC46B0 *)p, a2, a3);
         break;
     case 3:
         func_09D1E2C8_em15(p, a2, a3);

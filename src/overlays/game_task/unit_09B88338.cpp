@@ -25,7 +25,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_09AB9FC8_game_task(UnkObj_A *, u8, Vec *, s32);
-extern s32 func_09B52158_game_task(char *);
+extern s32 func_09B52158_game_task(UnkObj_A *);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, s32);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09B87180_game_task(Unk09C18FD0_502C *, UnkObj_A *);
@@ -68,7 +68,7 @@ void func_09B88338_game_task(Unk09C18FD0_502C *o) {
     case 0:
         o->unk89++;
         o->unkC2 = 300;
-        if (func_09B52158_game_task(e) == -1 || func_09B52158_game_task(e) == 1) {
+        if (func_09B52158_game_task((UnkObj_A *)e) == -1 || func_09B52158_game_task((UnkObj_A *)e) == 1) {
             set_pm(o, &Unk09C18FD0_502C::vfunc_28);
             return;
         }

@@ -18,7 +18,7 @@ void func_09D28360_em83(Unk09AC46B0 *self) {
         func_09D255C0_em83((Unk09AC46B0 *)(UnkObj_A *)self);
         break;
     case 1:
-        func_09D257E8_em83(self);
+        func_09D257E8_em83((Unk09AC46B0 *)self);
         break;
     case 2:
         func_09D262B0_em83((Unk09AC46B0 *)(UnkObj_A *)self);

@@ -80,9 +80,9 @@ void func_088D2C14(Unk088CE05C *arg0) {
     id = arg0->unk53A;
     p = 0;
     if ((u8) func_08851C3C(D_089CC438, arg0->unk1E6, 2) == 1) {
-        tbl = D_089B70B4[*(u8 *)((char *)arg0 + 0x4E0)];
+        tbl = D_089B70B4[arg0->unk4E0];
     } else {
-        tbl = D_089B70AC[*(u8 *)((char *)arg0 + 0x4E0)];
+        tbl = D_089B70AC[arg0->unk4E0];
     }
     for (; tbl->key != -1; tbl++) {
         if (tbl->key == (u16) id) {

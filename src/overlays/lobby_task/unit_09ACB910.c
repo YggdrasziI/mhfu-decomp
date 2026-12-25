@@ -122,7 +122,7 @@ void func_09ACB910_lobby_task(UnkObj_A *self) {
         func_09ACE9D8_lobby_task(self);
         break;
     case 0x64:
-        func_09ACECB0_lobby_task(self);
+        func_09ACECB0_lobby_task((UnkObj_A *)self);
         break;
     case 0x65:
         func_09ABF7E8_lobby_task(self);

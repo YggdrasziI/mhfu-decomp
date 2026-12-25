@@ -22,7 +22,7 @@ void func_09D3DD60_em75(Unk09AC46B0 *p, s32 a1) {
         func_09D3DDE8_em75(p, a1);
         break;
     case 0x4c:
-        func_09D3E0E0_em75(p, a1);
+        func_09D3E0E0_em75((Unk09AC46B0 *)p, a1);
         break;
     case 0x51:
         func_09D3EC08_em75(p, a1);

@@ -266,7 +266,7 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
         if (--*(s16 *)&o->unk504 <= 0) {
             path = *(Point * *)((char *)o + 0x4E0);
             if (path != 0) {
-                pt = &path[*(s16 *)&o->unk4D6];
+                pt = &path[o->unk4D6];
                 func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, pt->next);
             } else {
                 func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, 0x66);

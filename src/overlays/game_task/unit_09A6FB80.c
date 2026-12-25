@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6FB80_game_task.
  */
+#include "unk_objects.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -15,10 +16,10 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C7C *D_08A62C7C;
 extern int func_088966C0(Unk089CBBEC *, u16);
 
-void func_09A6FB80_game_task(char *p)
+void func_09A6FB80_game_task(Unk09A652A0 *p)
 {
-    if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
-        switch (*(u16 *)(p + 0x29A)) {
+    if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
+        switch (p->unk29A) {
         case 0x63:
         case 0x6C:
             func_088966C0(D_089CBBEC, 5);

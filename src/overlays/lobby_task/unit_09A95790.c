@@ -28,21 +28,21 @@ extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_09A9F320_lobby_task(Unk09B22D70 *, u8);
 extern u16 func_09A9F850_lobby_task(Unk09B22D70 *);
 
-void func_09A95790_lobby_task(Unk09B22D70 *p, char *a1) {
+void func_09A95790_lobby_task(Unk09B22D70 *p, UnkObj_A *a1) {
     memset((s32 *)&p->unk2C, 0, 0x14);
-    if (*(u8 *)(a1 + 0x480) == 0x1D && p->unk1C != 0) {
+    if (a1->unk480 == 0x1D && p->unk1C != 0) {
         return;
     }
     p->unk8 = 1;
-    if ((u32)(*(u8 *)(a1 + 0x299) - 0x70) < 2) {
+    if ((u32)(a1->unk299 - 0x70) < 2) {
         p->unk0 = 6;
     } else {
         p->unk0 = 5;
     }
-    func_09ABD3B8_lobby_task((UnkObj_A *)a1, 0, 0x64);
-    *(u8 *)(a1 + 0x484) = 0;
-    func_09A959A8_lobby_task(p, (UnkObj_A *)a1, 0);
-    switch (*(u8 *)(a1 + 0x480)) {
+    func_09ABD3B8_lobby_task((UnkObj_A *)(char *)a1, 0, 0x64);
+    *(u8 *)&a1->unk484 = 0;
+    func_09A959A8_lobby_task(p, (UnkObj_A *)(char *)a1, 0);
+    switch (a1->unk480) {
     case 0:
     case 1:
     case 2:
@@ -66,26 +66,26 @@ void func_09A95790_lobby_task(Unk09B22D70 *p, char *a1) {
     case 30:
     case 31:
     case 32:
-        func_088131FC(D_089CBBE4, a1, 0);
-        func_09ABE3A8_lobby_task((UnkObj_A *)a1);
+        func_088131FC(D_089CBBE4, (char *)a1, 0);
+        func_09ABE3A8_lobby_task((UnkObj_A *)(char *)a1);
         break;
     case 26:
         if (func_09C19580(D_09CFB798, 0x5F) == 0) {
-            func_088131FC(D_089CBBE4, a1, 0);
+            func_088131FC(D_089CBBE4, (char *)a1, 0);
         }
         break;
     case 29:
         if (p->unk1C == 0) {
             if (func_0884FB38(D_089CC438, 0x1D) == 0) {
-                *(s32 *)&p->unk2C = func_09A9F320_lobby_task(p, *(u8 *)(a1 + 0x480));
+                *(s32 *)&p->unk2C = func_09A9F320_lobby_task(p, a1->unk480);
                 p->unk2C.unk10 = 4;
                 p->unk2C.unk8 = 0;
                 p->unk2C.unkC = 0;
-                p->unk2C.unkF = *(u8 *)(a1 + 0x480);
+                p->unk2C.unkF = a1->unk480;
                 p->unk2C.unk12 = func_09A9F850_lobby_task(p);
             }
             p->unk0 = 0xE;
-            func_088131FC(D_089CBBE4, a1, 0);
+            func_088131FC(D_089CBBE4, (char *)a1, 0);
         }
         break;
     case 8:

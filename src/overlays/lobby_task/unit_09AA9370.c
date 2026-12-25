@@ -21,14 +21,14 @@ typedef struct Obj {
 
 extern Unk09A0FDC4 *D_09A0FDC4;
 
-extern void func_088CE5D4(char *);
+extern void func_088CE5D4(UnkObj_A *);
 extern void func_088DA940(UnkObj_A *, char *);
 extern void func_09AAEFD0_lobby_task(UnkObj_A *);
 extern void func_088DAAA0(UnkObj_A *);
 extern u8 func_088DAB94(UnkObj_A *, s16);
 
 void func_09AA9370_lobby_task(Obj *o) {
-    func_088CE5D4((char *)o);
+    func_088CE5D4((UnkObj_A *)o);
     func_088DA940((UnkObj_A *)o, (char *)&D_09A0FDC4->unk40);
     func_09AAEFD0_lobby_task((UnkObj_A *)o);
     func_088DAAA0((UnkObj_A *)o);

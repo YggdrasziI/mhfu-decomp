@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A87748_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09A87748_game_task (game_task.ovl, ULES01213) */
@@ -44,7 +45,7 @@ static inline void dist3p(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-u8 func_09A87748_game_task(char *self) {
+u8 func_09A87748_game_task(Unk09A652A0 *self) {
     Node *n;
     u8 r;
     Vec a, b;
@@ -60,16 +61,16 @@ u8 func_09A87748_game_task(char *self) {
             if (n->type == 10) {
                 k = n->kind;
                 if (k == 0 || k == 1 || k == 6 || k == 7) {
-                    vec_copy((Vec *)(self + 0x200), &a);
+                    vec_copy((Vec *)((char *)self + 0x200), &a);
                     vec_copy(&n->pos, &b);
                     a.y = 0.0f;
                     b.y = 0.0f;
                     dist3p(&b, &a, &d);
                     dd = d;
-                    if (*(f32 *)(self + 0x204) > n->pos.y) {
-                        dy = *(f32 *)(self + 0x204) - n->pos.y;
+                    if (self->unk204 > n->pos.y) {
+                        dy = self->unk204 - n->pos.y;
                     } else {
-                        dy = n->pos.y - *(f32 *)(self + 0x204);
+                        dy = n->pos.y - self->unk204;
                     }
                     k = n->kind;
                     if ((k == 0 && dd <= 500.0f && dy <= 500.0f) ||

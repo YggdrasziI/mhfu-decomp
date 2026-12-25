@@ -13,7 +13,7 @@ typedef int s32;
 
 extern s32 func_09D296A8(UnkObj_A *);
 extern s32 func_09B31FB0(UnkObj_A *);
-extern s32 func_09D1E6E0(UnkObj_A *);
+extern s32 func_09D1E6E0(Unk09AC46B0 *);
 
 s32 func_08844EA0(Unk089CBBEC *arg0, UnkObj_A *arg1) {
     u8 k = arg1->unk1E8;
@@ -32,7 +32,7 @@ s32 func_08844EA0(Unk089CBBEC *arg0, UnkObj_A *arg1) {
     case 0x2D:
         return *(s8 *)&arg1->unk529 != 0;
     case 0x16:
-        return func_09D1E6E0(arg1);
+        return func_09D1E6E0((Unk09AC46B0 *)arg1);
     case 0x1A:
     case 0x2C:
     case 0xE:

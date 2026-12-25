@@ -26,7 +26,7 @@ void func_09AAE270_lobby_task(UnkObj_A *p) {
         if (*(s32 *)D_09B22D70_lobby_task == 0x18 || (u8)func_09A60FC8_lobby_task(D_09B0FF80_lobby_task) == 1) {
             func_09AAF5D8_lobby_task(p);
         } else if (D_09B22D70_lobby_task->unk8 == 0) {
-            func_09AAD250_lobby_task(p);
+            func_09AAD250_lobby_task((UnkObj_A *)p);
         }
     }
 }

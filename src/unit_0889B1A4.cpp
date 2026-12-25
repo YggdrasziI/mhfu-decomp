@@ -67,7 +67,7 @@ extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_088D8900(UnkObj_A *);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_09AB0928(char *, char *);
-extern void func_09AB0B10(char *, char *);
+extern void func_09AB0B10(UnkObj_A *, char *);
 extern void func_09AB0E60(char *, char *, char *);
 extern void func_09AB0EF8(char *, char *);
 extern void func_09AB0FD0(char *, char *, char *);
@@ -310,7 +310,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
     case 10:
         q = find_peer((u8 *) buf);
         if (q != 0) {
-            func_09AB0B10(q, m);
+            func_09AB0B10((UnkObj_A *)q, m);
         }
         break;
     case 11:

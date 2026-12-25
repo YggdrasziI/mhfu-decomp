@@ -53,9 +53,9 @@ static inline void pick(UnkObj_A *arg0, char *base, Unk09A4F060_0_28_28 *z) {
     d = dist_vfpu(&v, (char *)arg0 + 0x200);
     if (d <= z->unk10) {
         if (d <= z->unkC) {
-            *(char **)&arg0->unk1DC = base + z->unk14 * 32;
+            arg0->unk1DC = base + z->unk14 * 32;
         } else {
-            *(char **)&arg0->unk1DC = base + z->unk16 * 32;
+            arg0->unk1DC = base + z->unk16 * 32;
         }
     }
 }
@@ -70,7 +70,7 @@ void func_08866050(UnkObj_A *arg0) {
     u8 e;
     u8 *p;
 
-    *(char **)&arg0->unk1DC = 0;
+    arg0->unk1DC = 0;
     o = D_09A4F060->unk0;
     if (o == 0) {
         return;

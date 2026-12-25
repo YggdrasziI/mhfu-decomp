@@ -32,7 +32,7 @@ typedef struct Rec {
 } Rec;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern void func_09C38658(char *e, Rec **prec);
+extern void func_09C38658(Unk09A652A0 *e, Rec **prec);
 extern void func_09A84CE0_game_task(char *, UnkObj_A *, Rec *, Vec *);
 extern u8 func_09A87428_game_task(char *, UnkObj_A *);
 
@@ -69,14 +69,14 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-Rec *func_09A84AF0_game_task(Unk09A652A0 *self, char *e) {
+Rec *func_09A84AF0_game_task(Unk09A652A0 *self, Unk09A652A0 *e) {
     f32 best_d = 200000.0f;
     Rec *rec;
     Rec *best;
     Vec v;
     f32 d;
 
-    rec = (Rec *)D_09BB89B0_game_task[*(u8 *)(e + 0x1E8)].unk50;
+    rec = (Rec *)D_09BB89B0_game_task[e->unk1E8].unk50;
     best = 0;
     while (rec->id != -1) {
         if (rec->id == 0x7D) {
@@ -84,8 +84,8 @@ Rec *func_09A84AF0_game_task(Unk09A652A0 *self, char *e) {
         } else if (!(rec->f8 & 4) && !(rec->f9 & 0xE) && !(rec->fA & 0xF) && !(rec->fB & 1)) {
             func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, rec, &v);
             if (func_09A87428_game_task((char *)self, (UnkObj_A *)e) != 0 ||
-                !(v.y - rec->fC * *(f32 *)(e + 0x220) > 300.0f + self->unk204)) {
-                d = dist_xz((Vec *)((char *)self + 0x200), &v) - rec->fC * *(f32 *)(e + 0x220);
+                !(v.y - rec->fC * e->unk220 > 300.0f + self->unk204)) {
+                d = dist_xz((Vec *)((char *)self + 0x200), &v) - rec->fC * e->unk220;
                 if (d < best_d) {
                     best = rec;
                     best_d = d;

@@ -11,7 +11,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern u8 func_09A87428_game_task(char *, UnkObj_A *);
-extern u8 func_09D1E6E0(UnkObj_A *);
+extern u8 func_09D1E6E0(Unk09AC46B0 *);
 extern u8 func_09D26A08(UnkObj_A *);
 
 u8 func_09A83E58_game_task(char *self, UnkObj_A *e)
@@ -46,7 +46,7 @@ u8 func_09A83E58_game_task(char *self, UnkObj_A *e)
         }
     }
     if (e->unk1E8 == 0x16) {
-        if (func_09D1E6E0((UnkObj_A *)(char *)e) == 1) {
+        if (func_09D1E6E0((Unk09AC46B0 *)((char *)e)) == 1) {
             goto set;
         }
     }

@@ -25,7 +25,7 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09C59158(UnkObj_A *, u8, u8, f32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09A8B328_game_task(UnkObj_A *, u16, u16);
-extern void func_09AA4CD0_game_task(UnkObj_A *);
+extern void func_09AA4CD0_game_task(Unk09A652A0 *);
 extern void func_09AA5170_game_task(Unk09A652A0 *, s32, s32);
 
 static inline s32 is_self(UnkObj_A *o)
@@ -135,7 +135,7 @@ void func_09A9B0E0_game_task(UnkObj_A *o, s32 a1)
     switch (o->unk1E8) {
     case 1:
     case 5:
-        func_09AA4CD0_game_task(o);
+        func_09AA4CD0_game_task((Unk09A652A0 *)o);
         break;
     }
     if (a1 == 1) {

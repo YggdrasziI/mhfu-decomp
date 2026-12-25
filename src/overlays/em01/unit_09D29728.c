@@ -49,7 +49,7 @@ void func_09D29728_em01(Unk09AC46B0 *self) {
         func_09D25AE0_em01((Unk09AC46B0 *)(char *)self);
         break;
     case 5:
-        func_09D25C68_em01(self);
+        func_09D25C68_em01((Unk09AC46B0 *)self);
         break;
     case 6:
         func_09D25D98_em01(self, 0);
@@ -82,7 +82,7 @@ void func_09D29728_em01(Unk09AC46B0 *self) {
         func_09D26978_em01(self);
         break;
     case 16:
-        func_09D269E0_em01(self);
+        func_09D269E0_em01((Unk09AC46B0 *)self);
         break;
     case 17:
         func_09D26B10_em01((Unk09AC46B0 *)(char *)self);

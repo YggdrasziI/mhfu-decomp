@@ -43,7 +43,7 @@ UnkObj_A *func_09AB2958_game_task(Unk09C121B0 *arg0, char *arg1) {
         *(char **)&base->unk80028[3] = (char *)self;
     } else {
         *(char **)(((char *)base->unk80064[3]) + 0x1C4) = (char *)self;
-        *(char * *)((char *)self + 0x1C8) = ((char *)base->unk80064[3]);
+        self->unk1C8 = ((char *)base->unk80064[3]);
     }
     self->unk1C0 = 3;
     *(char **)&base->unk80064[3] = (char *)self;

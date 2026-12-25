@@ -9,18 +9,18 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern s32 func_09BB0E30_game_task(UnkObj_A *);
+extern s32 func_09BB0E30_game_task(Unk09A652A0 *);
 
-s32 func_09BB0EE0_game_task(char *o) {
-    s32 r = (s16)func_09BB0E30_game_task((UnkObj_A *)o);
+s32 func_09BB0EE0_game_task(Unk09A652A0 *o) {
+    s32 r = (s16)func_09BB0E30_game_task(o);
 
     if (r != 0) {
         return r;
     }
-    if (*(u8 *)(o + 0x298) != 1) {
+    if (o->unk298 != 1) {
         return 0;
     }
-    switch (*(u8 *)(o + 0x299)) {
+    switch (o->unk299) {
     case 0xF:
     case 0x10:
     case 0x11:

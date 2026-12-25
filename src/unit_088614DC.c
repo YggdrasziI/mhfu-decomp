@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
@@ -10,32 +12,32 @@ typedef int s32;
 extern char D_089BAB18;
 extern char D_089BAB28;
 extern char D_089BAB34;
-extern int memset(char *, s32, s32);
+extern int memset(void *, s32, s32);
 
-char *func_088614DC(char *arg0) {
+UnkObj_A *func_088614DC(UnkObj_A *arg0) {
     *(char **)arg0 = &D_089BAB34;
     *(char **)arg0 = &D_089BAB18;
-    *(char **)(arg0 + 0x80) = &D_089BAB28;
-    *(s32 *)(arg0 + 0x190) = 0;
-    *(s32 *)(arg0 + 0x194) = 0;
-    *(s32 *)(arg0 + 0x198) = 0;
-    *(s32 *)(arg0 + 0x19C) = 0;
-    *(s8 *)(arg0 + 0x1A8) = 0;
-    *(s16 *)(arg0 + 0x1B0) = 0;
-    *(s16 *)(arg0 + 0x1B8) = 0;
-    *(s8 *)(arg0 + 0x1A9) = 0;
-    *(s16 *)(arg0 + 0x1B2) = 0;
-    *(s16 *)(arg0 + 0x1BA) = 0;
-    *(s8 *)(arg0 + 0x1AA) = 0;
-    *(s16 *)(arg0 + 0x1B4) = 0;
-    *(s16 *)(arg0 + 0x1BC) = 0;
-    *(s8 *)(arg0 + 0x1AB) = 0;
-    *(s16 *)(arg0 + 0x1B6) = 0;
-    *(s16 *)(arg0 + 0x1BE) = 0;
-    *(s16 *)(arg0 + 0x1A0) = 0;
-    *(s16 *)(arg0 + 0x1A2) = 0;
-    memset(arg0 + 0x50, 0, 0x20);
-    memset(arg0 + 0x80, 0, 0x140);
-    memset(arg0 + 0x70, 0, 0x10);
+    arg0->unk80.unk0 = &D_089BAB28;
+    arg0->unk80.unk110[0] = 0;
+    arg0->unk80.unk110[1] = 0;
+    arg0->unk80.unk110[2] = 0;
+    arg0->unk80.unk110[3] = 0;
+    arg0->unk80.unk128[0] = 0;
+    arg0->unk80.unk130[0] = 0;
+    arg0->unk80.unk138[0] = 0;
+    arg0->unk80.unk128[1] = 0;
+    arg0->unk80.unk130[1] = 0;
+    arg0->unk80.unk138[1] = 0;
+    arg0->unk80.unk128[2] = 0;
+    arg0->unk80.unk130[2] = 0;
+    arg0->unk80.unk138[2] = 0;
+    arg0->unk80.unk128[3] = 0;
+    arg0->unk80.unk130[3] = 0;
+    arg0->unk80.unk138[3] = 0;
+    arg0->unk80.unk120 = 0;
+    arg0->unk80.unk122 = 0;
+    memset(&arg0->unk50, 0, sizeof(arg0->unk50));
+    memset(&arg0->unk80, 0, sizeof(arg0->unk80));
+    memset(&arg0->unk70, 0, sizeof(arg0->unk70));
     return arg0;
 }

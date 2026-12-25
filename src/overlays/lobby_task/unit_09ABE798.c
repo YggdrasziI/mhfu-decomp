@@ -1,6 +1,7 @@
 /* unit_09ABE798: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABE798_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_village.h"
 
 typedef int s32;
@@ -13,9 +14,9 @@ extern s32 func_09C1B600(Unk09CFB898 *);
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern u8 func_09C275C8(Unk09CFBBC8 *);
 
-s32 func_09ABE798_lobby_task(char *o, s32 id) {
-    if ((u8)func_09C275C8(D_09CFBBC8) > 1 && *(u8 *)(o + 0x1E8) == 3 && (*(u8 *)(o + 0x485) & 2)) {
-        switch (*(u16 *)(o + 0x324)) {
+s32 func_09ABE798_lobby_task(UnkObj_A *o, s32 id) {
+    if ((u8)func_09C275C8(D_09CFBBC8) > 1 && o->unk1E8 == 3 && (*(u8 *)((char *)o + 0x485) & 2)) {
+        switch (o->unk324) {
         case 0x44C:
         case 0x44D:
         case 0x44E:
@@ -36,7 +37,7 @@ s32 func_09ABE798_lobby_task(char *o, s32 id) {
         }
     }
     if (func_09C1B600(D_09CFB898) >= 2 && (func_09C1C108(D_09CFB898) == 1 || func_09C1C108(D_09CFB898) == 3)) {
-        if (*(u16 *)(o + 0x324) == 0x442 || *(u16 *)(o + 0x324) == 0x443) {
+        if (o->unk324 == 0x442 || o->unk324 == 0x443) {
             if (id == 0x4B) {
                 id = 0x85;
             }

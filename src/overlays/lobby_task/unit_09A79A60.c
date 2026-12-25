@@ -23,7 +23,7 @@ extern Unk09B23A98 *D_09B23A98_lobby_task;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
-extern u8 func_09A79DF0_lobby_task(Unk09B22D70 *, char *, UnkObj_A *, char **, f32, u32);
+extern u8 func_09A79DF0_lobby_task(Unk09B22D70 *, UnkObj_A *, UnkObj_A *, char **, f32, u32);
 extern s32 func_09A7A508_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 
@@ -75,7 +75,7 @@ void func_09A79A60_lobby_task(Unk09B22D70 *arg0) {
             if ((id == 0x8B || id == 0x42) && o->unk1E8 == 4 && arg0->unk1C != 0) {
                 continue;
             }
-            n += func_09A79DF0_lobby_task(arg0, p, (UnkObj_A *)o, &list, range, 0x2AAB);
+            n += func_09A79DF0_lobby_task(arg0, (UnkObj_A *)p, (UnkObj_A *)o, &list, range, 0x2AAB);
         }
     } while (++i < 0x14);
     for (i = 0; i < 4; i++) {
@@ -83,7 +83,7 @@ void func_09A79A60_lobby_task(Unk09B22D70 *arg0) {
 
         if (o != 0 && (o->unk4 & 1) && o->unk1E6 != D_089CC438->unk28 &&
             func_09A7A508_lobby_task(arg0, (UnkObj_A *)o) != 0) {
-            n += func_09A79DF0_lobby_task(arg0, p, (UnkObj_A *)o, &list, 300.0f, 0x238E);
+            n += func_09A79DF0_lobby_task(arg0, (UnkObj_A *)p, (UnkObj_A *)o, &list, 300.0f, 0x238E);
         }
     }
     if (list == 0) {

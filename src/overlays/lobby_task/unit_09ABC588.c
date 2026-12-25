@@ -212,7 +212,7 @@ void func_09ABC588_lobby_task(UnkObj_A *self) {
     if (self->unk33C != 0) {
         return;
     }
-    func_088652DC(self);
+    func_088652DC((UnkObj_A *)self);
     if (self->unk1E8 < 2u) {
         if (self->unk1E8 == 1) {
             UnkObj_A_80_110 *model = self->unk80.unk110[0];

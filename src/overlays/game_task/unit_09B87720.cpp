@@ -44,7 +44,7 @@ extern void func_09AB9F78_game_task(Vec *, IVec *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern s32 func_09AB9FC8_game_task(UnkObj_A *, u8, Vec *, s32);
 extern s32 func_09AF42F8_game_task(Unk09AC46B0 *);
-extern s32 func_09B52158_game_task(char *);
+extern s32 func_09B52158_game_task(UnkObj_A *);
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 extern void func_09C6BBE0(Vec *, s32, s32, s32);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, s32);
@@ -205,14 +205,14 @@ void func_09B87B08_game_task(Unk09C18FD0_502C *o) {
             o->unk89++;
             o->unkA0[0] = 1.0f;
         }
-        if (func_09B52158_game_task(e) != 1) {
+        if (func_09B52158_game_task((UnkObj_A *)e) != 1) {
             set_pm(o, &Unk09C18FD0_502C::vfunc_28);
             return;
         }
         func_09B87180_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)e);
         break;
     case 1:
-        switch (func_09B52158_game_task(e)) {
+        switch (func_09B52158_game_task((UnkObj_A *)e)) {
         case 0:
             o->unk89++;
             switch (o->unkD) {

@@ -111,7 +111,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern u16 func_088147C8(Unk089CBBE4 *);
 extern s32 func_09AA5EB0_game_task(UnkObj_A *);
 
-void func_09BB07F8_game_task(char *o, Unk09A652A0 *step, f32 dist) {
+void func_09BB07F8_game_task(Unk09A652A0 *o, Unk09A652A0 *step, f32 dist) {
     IVec r;
     Vec in;
     Vec out;
@@ -121,24 +121,24 @@ void func_09BB07F8_game_task(char *o, Unk09A652A0 *step, f32 dist) {
     if (func_09AA5EB0_game_task((UnkObj_A *)o) <= 0) {
         return;
     }
-    t = (u16)(*(u16 *)(o + 0x49C) + func_088147C8(D_089CBBE4));
-    d = t - *(s32 *)(o + 0x1F4);
+    t = (u16)(o->unk49C + func_088147C8(D_089CBBE4));
+    d = t - o->unk1F4;
     if (d + (s16)(s32)step < (s16)(s32)step * 2) {
-        *(s32 *)(o + 0x1F4) = t;
+        o->unk1F4 = t;
     } else if (d < 0x8000) {
-        *(s32 *)(o + 0x1F4) += (s16)(s32)step;
+        o->unk1F4 += (s16)(s32)step;
     } else {
-        *(s32 *)(o + 0x1F4) -= (s16)(s32)step;
+        o->unk1F4 -= (s16)(s32)step;
     }
-    *(s16 *)(o + 0x320) = *(s32 *)(o + 0x1F4);
+    o->unk320 = o->unk1F4;
     r.x = 0;
-    r.y = *(s32 *)(o + 0x1F4);
+    r.y = o->unk1F4;
     r.z = 0;
-    mtx_rot((Mtx *)(o + 0x10), &r);
+    mtx_rot((Mtx *)((char *)o + 0x10), &r);
     in.x = 0.0f;
     in.y = 0.0f;
     in.z = dist;
-    vec_xform((Mtx *)(o + 0x10), &in, &out);
-    *(f32 *)(o + 0x200) += out.x;
-    *(f32 *)(o + 0x208) += out.z;
+    vec_xform((Mtx *)((char *)o + 0x10), &in, &out);
+    o->unk200 += out.x;
+    o->unk208 += out.z;
 }

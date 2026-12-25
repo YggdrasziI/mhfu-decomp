@@ -12,7 +12,7 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_09BB0E30_game_task(UnkObj_A *o) {
+s32 func_09BB0E30_game_task(Unk09A652A0 *o) {
     if ((s32)(o->unk1E6 == D_089CC438->unk28) == 0) {
         return 0;
     }

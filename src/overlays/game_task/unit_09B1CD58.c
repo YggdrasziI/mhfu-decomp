@@ -30,7 +30,7 @@ void func_09B1CD58_game_task(Unk09AC46B0 *p) {
         func_09B1CEB8_game_task(p);
         break;
     case 5:
-        func_09B1CF80_game_task(p);
+        func_09B1CF80_game_task((Unk09AC46B0 *)p);
         break;
     case 6:
         func_09B1CEB8_game_task(p);

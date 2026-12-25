@@ -84,7 +84,7 @@ extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060;
-extern s32 func_09B52158_game_task(char *);
+extern s32 func_09B52158_game_task(UnkObj_A *);
 extern void func_09B9F548_game_task(Obj *, UnkObj_A *);
 extern void func_09B9F6D0_game_task(Obj *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
@@ -104,7 +104,7 @@ void func_09B9EE18_game_task(Obj *o) {
     owner = o->owner;
     switch (o->state) {
     case 0:
-        switch (func_09B52158_game_task(owner)) {
+        switch (func_09B52158_game_task((UnkObj_A *)owner)) {
         case 0:
             o->state++;
             func_09B9F548_game_task(o, (UnkObj_A *)owner);
