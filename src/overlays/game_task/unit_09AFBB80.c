@@ -17,7 +17,7 @@ extern void func_09AFAAB0_game_task(Unk09AC46B0 *, u8, u16, u16);
 extern u8 func_09AF9DB0_game_task(Unk09AC46B0 *);
 
 static inline u8 test_bc(Unk09AC46B0 *p) {
-    return (p->unkBC & 1) != 0;
+    return (p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09AFBB80_game_task(Unk09AC46B0 *p) {

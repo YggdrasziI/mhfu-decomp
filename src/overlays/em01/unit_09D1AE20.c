@@ -25,7 +25,7 @@ void func_09D1AE20_em01(Unk09AC46B0 *p) {
         }
         break;
     case 1:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09D1A350_em01((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }
         break;

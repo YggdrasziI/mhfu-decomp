@@ -49,7 +49,7 @@ extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
 extern s32 func_09A85200_game_task(Unk09A652A0 *, V4 *, s32, u8);
 extern void func_09A85718_game_task(Unk09A652A0 *);
 extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, V4 *, u8 *, f32 *, u8 *, s32 *);
-extern u8 func_08864408(u8 *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_09A77750_game_task(Unk09A652A0 *, u8);
 }
 
@@ -203,7 +203,7 @@ extern "C" void func_09A7D8B8_game_task(Unk09A652A0 *o) {
             func_09C3E598(D_09D1A060, o, (V4 *)&o->unk200, (u8 *)&o->unk290, &o->unk2CC, (u8 *)&o->unk2A0, 0);
             o->unk204 = o->unk2CC;
         }
-        if ((s32)((o->unkBC & 1) != 0) != 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         o->unk276 = 1;
@@ -338,14 +338,14 @@ extern "C" void func_09A7D8B8_game_task(Unk09A652A0 *o) {
         o->unk120C = 5;
         break;
     case 5:
-        if (func_08864408((u8 *)o->unk80, 0, 28.0f)) {
+        if (func_08864408(&o->unk80, 0, 28.0f)) {
             o->unk13CB = 1;
         }
         if (o->unk15C4 > 0) {
             o->unk120C = 0;
             break;
         }
-        if ((s32)((o->unkBC & 1) != 0) != 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         o->unk254 = -5.0f;
@@ -359,7 +359,7 @@ extern "C" void func_09A7D8B8_game_task(Unk09A652A0 *o) {
             o->unk120C = 0;
             break;
         }
-        if ((s32)((o->unkBC & 1) != 0) != 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         func_09A75930_game_task(o, 0x44E, 4, 0);
@@ -370,7 +370,7 @@ extern "C" void func_09A7D8B8_game_task(Unk09A652A0 *o) {
             o->unk120C = 0;
             break;
         }
-        if ((s32)((o->unkBC & 1) != 0) != 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         func_09A75930_game_task(o, 0x44F, 0, 0);
@@ -381,7 +381,7 @@ extern "C" void func_09A7D8B8_game_task(Unk09A652A0 *o) {
             o->unk120C = 0;
             break;
         }
-        if ((s32)((o->unkBC & 1) != 0) != 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         o->unk35E = 0;

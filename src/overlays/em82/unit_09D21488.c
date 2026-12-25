@@ -83,7 +83,7 @@ void func_09D21488_em82(Unk09AC46B0 *p) {
         *(u8 *)(s + 0x48) = 1;
         break;
     case 1:
-        if (p->unk1D7 == 0 && (s32)((p->unkBC & 1) != 0) == 0) {
+        if (p->unk1D7 == 0 && (s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D7 += 1;
             func_09AC5228((UnkObj_A *)p, 0xE, 0, 0);
         }

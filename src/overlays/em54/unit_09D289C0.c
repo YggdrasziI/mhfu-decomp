@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC92B0(UnkObj_A *, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
@@ -32,20 +32,20 @@ void func_09D289C0_em54(Unk09AC46B0 *o) {
         *(u8 *)(q + 0x49) = 0;
         break;
     case 1:
-        if (func_08864348(o->unk80, 0, 104.0f)) {
+        if (func_08864348(&o->unk80, 0, 104.0f)) {
             o->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)o, 0x3E, 0, 0);
         }
         break;
     case 2:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)o, 0xA, 0, 0);
             func_09D208F0_em54(o, 0);
         }
         break;
     case 3:
-        if (func_08864348(o->unk80, 0, 48.0f)) {
+        if (func_08864348(&o->unk80, 0, 48.0f)) {
             o->unk1D5 += 1;
             o->unk280 = 2;
             func_09D20B80_em54(o);
@@ -53,7 +53,7 @@ void func_09D289C0_em54(Unk09AC46B0 *o) {
         break;
     case 4:
         func_09D20B80_em54(o);
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             *(s32 *)(q + 0x34) = 0x100;
             func_09AC5228((UnkObj_A *)o, 0xB, 0, 0);

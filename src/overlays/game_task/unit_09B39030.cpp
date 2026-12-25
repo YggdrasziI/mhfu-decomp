@@ -23,8 +23,8 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 u8 func_09B31D00_game_task(Unk09AC46B0 *o);
 void func_09B31A10_game_task(Unk09AC46B0 *o, s32 a1, s32 a2);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-u8 func_08864408(f32, char *, s32);
-u8 func_08864348(f32, char *, s32);
+u8 func_08864408(f32, UnkObj_A_80 *, s32);
+u8 func_08864348(f32, UnkObj_A_80 *, s32);
 void func_09B653C8_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 void func_09B63C58_game_task(Unk09C18FD0 *, Unk09AC46B0 *, char *, s32);
 void func_09B658B8_game_task(Unk09C18FD0 *, void *, s32, s32, s32, s32);
@@ -42,13 +42,13 @@ void func_09B39030_game_task(Unk09AC46B0 *o, s32 flag) {
         func_09AC5228_game_task(o, 0x29, 0, 0);
         break;
     case 1:
-        if (func_08864348(26.0f, (char *)o->unk80, 0)) {
+        if (func_08864348(26.0f, &o->unk80, 0)) {
             func_09B653C8_game_task(D_09C18FD0_game_task, o, 0x1F);
         }
         {
             bool b;
-            if (func_08864408(170.0f, (char *)o->unk80, 0) != 0 &&
-                func_08864408(180.0f, (char *)o->unk80, 0) == 0) {
+            if (func_08864408(170.0f, &o->unk80, 0) != 0 &&
+                func_08864408(180.0f, &o->unk80, 0) == 0) {
                 b = 1;
             } else {
                 b = 0;
@@ -58,12 +58,12 @@ void func_09B39030_game_task(Unk09AC46B0 *o, s32 flag) {
             }
         }
         if (o->vfunc_54() == 0) {
-            if (func_08864348(200.0f, (char *)o->unk80, 0)) {
+            if (func_08864348(200.0f, &o->unk80, 0)) {
                 func_09B63C58_game_task(D_09C18FD0_game_task, o, (char *)&o->unk200, 0x10);
                 func_08812F90(D_089CBBE4, 5, o);
             }
         }
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x50, 0, 0);
             if ((u8)flag) {
@@ -72,7 +72,7 @@ void func_09B39030_game_task(Unk09AC46B0 *o, s32 flag) {
         }
         break;
     case 2:
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5++;
             func_09B31A10_game_task((Unk09AC46B0 *)o, 0, 0);
         }

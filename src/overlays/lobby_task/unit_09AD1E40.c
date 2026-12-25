@@ -76,7 +76,7 @@ void func_09AD1E40_lobby_task(UnkObj_A *self, s32 mode) {
         }
         break;
     case 2:
-        if (!(self->unkBC & 1)) {
+        if (!(self->unk80.unk10[0].unk2C & 1)) {
             func_09C1C048(D_09CFB898);
             self->unk1D5++;
         }

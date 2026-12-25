@@ -31,7 +31,7 @@ void func_09D23398_em17(Unk09AC46B0 *p) {
         } else {
             p->unk1F4 -= 0x200;
         }
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             if (p->unk1E8 == 0x16) {
                 func_09AC5228((UnkObj_A *)p, 0x2A, 0, 0);
@@ -46,7 +46,7 @@ void func_09D23398_em17(Unk09AC46B0 *p) {
         } else {
             p->unk1F4 -= 0x200;
         }
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09D1E7B8_em17((Unk09AC46B0 *)(UnkObj_A *)p);
         }

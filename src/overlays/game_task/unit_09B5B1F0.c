@@ -40,7 +40,7 @@ u8 func_09B5B1F0_game_task(Unk09AC46B0 *self) {
                     break;
                 } else {
                     self->unk244 =
-                        (e[1] - e[-1]) / ((e[0] - e[-2]) / self->unk94);
+                        (e[1] - e[-1]) / ((e[0] - e[-2]) / self->unk80.unk10[0].unk4);
                     i = 0;
                 }
             } while (i != 0);

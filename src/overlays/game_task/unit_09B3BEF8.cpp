@@ -43,7 +43,7 @@ void func_09B3BEF8_game_task(Unk09AC46B0 *obj, s32 alt) {
         if (*(s8 *)&obj->unk5F0 < 5) {
             obj->unk5F0 = 5;
         }
-        if ((s32)((obj->unkBC & 1) != 0) == 0) {
+        if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             obj->unk1D5++;
             if (alt == 0) {
                 obj->vfunc_88(4, 6, 3);

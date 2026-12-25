@@ -15,7 +15,7 @@ typedef float f32;
 
 typedef struct Vec Vec;
 
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
@@ -54,15 +54,15 @@ void func_09B209F8_game_task(Unk09AC46B0 *p, s32 dir) {
         }
         break;
     case 1:
-        if (p->unkBE != 0) {
+        if (p->unk80.unk10[0].unk2E != 0) {
             break;
         }
-        if (func_08864408(6.0f, p->unk80, 0) == 0) {
+        if (func_08864408(6.0f, &p->unk80, 0) == 0) {
             break;
         }
         step = (u32)(564.9655f * p->unk4B0);
         diff = (u16)(p->unk76A - *(u16 *)&p->unk1F4);
-        if ((s32)((p->unkBC & 1) != 0) == 0 || func_08864408(64.0f, p->unk80, 0)) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0 || func_08864408(64.0f, &p->unk80, 0)) {
             if ((u16)(diff + step) < step * 2) {
                 p->unk1D5 += 1;
                 func_08865A9C((UnkObj_A *)p, 0x20000);

@@ -17,7 +17,7 @@ typedef unsigned char u8;
 extern "C" {
 void func_09ABAEF0(Unk09AC46B0 *o);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-u8 func_08864348(char *, s32, float);
+u8 func_08864348(UnkObj_A_80 *, s32, float);
 
 void func_09D26790_em20(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
@@ -31,13 +31,13 @@ void func_09D26790_em20(Unk09AC46B0 *o) {
         break;
     case 1:
         o->unk35E = 5;
-        if (func_08864348((char *)o->unk80, 0, 350.0f)) {
+        if (func_08864348(&o->unk80, 0, 350.0f)) {
             o->unk1D5++;
         }
         break;
     case 2:
         o->unk35E = 5;
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->vfunc_88(3, 9, 4);
         }
         break;

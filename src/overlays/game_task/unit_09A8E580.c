@@ -355,7 +355,7 @@ void func_09A8E580_game_task(Unk09A652A0 *t, s32 mode) {
         if (mode != 2) {
             t->unk35E = 2;
         }
-        if (!(t->unkBC & 1)) {
+        if (!(t->unk80.unk10[0].unk2C & 1)) {
             if (t->unk324 == 0xD5 || t->unk324 == 0xDB) {
                 if (mode == 0 || mode == 2) {
                     func_088D5C74(t, 0xD6, 0, 0);
@@ -379,7 +379,7 @@ void func_09A8E580_game_task(Unk09A652A0 *t, s32 mode) {
         break;
     case 2:
         t->unk35E = 2;
-        if (!(t->unkBC & 1)) {
+        if (!(t->unk80.unk10[0].unk2C & 1)) {
             if (t->unk2E4 > 0) {
                 t->unk1D5++;
                 y = t->unk1F4 + 0x8000;
@@ -397,7 +397,7 @@ void func_09A8E580_game_task(Unk09A652A0 *t, s32 mode) {
     case 3:
     default:
         t->unk35E = 2;
-        if (!(t->unkBC & 1)) {
+        if (!(t->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task(t, 0, 8, 0);
             func_09A90C20_game_task(t);
         } else {

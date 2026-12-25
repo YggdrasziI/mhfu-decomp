@@ -29,7 +29,7 @@ void func_09D1ED40_em15(Unk09AC46B0 *obj) {
         obj->unk414 = 30;
         break;
     case 1:
-        if (obj->unk6DB && ((bool) (obj->unkBC & 1) == 0 || --obj->unk414 <= 0)) {
+        if (obj->unk6DB && ((bool) (obj->unk80.unk10[0].unk2C & 1) == 0 || --obj->unk414 <= 0)) {
             obj->unk1D5++;
             func_09D1EBE8_em15((Unk09AC46B0 *)(UnkObj_A *)obj);
         }

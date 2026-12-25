@@ -28,7 +28,7 @@ extern void func_09AE93A8_game_task(Unk09AC46B0 *);
 
 static inline u8 test_bit0(Unk09AC46B0 *p)
 {
-    return (p->unkBC & 1) ? 1 : 0;
+    return (p->unk80.unk10[0].unk2C & 1) ? 1 : 0;
 }
 
 void func_09AEEC20_game_task(Unk09AC46B0 *p, s32 mode)

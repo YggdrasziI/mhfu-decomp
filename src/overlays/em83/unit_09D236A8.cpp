@@ -35,7 +35,7 @@ void func_09D236A8_em83(Unk09AC46B0 *obj, s16 arg) {
         switch (arg) {
         case 2:
         case 3:
-            func_09C97120(obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk9C / 2.0f));
+            func_09C97120(obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
             func_09AD7A08(obj, (char *)&obj->unk200, 0);
             break;
         default:
@@ -44,7 +44,7 @@ void func_09D236A8_em83(Unk09AC46B0 *obj, s16 arg) {
         }
         break;
     case 1:
-        if ((bool)(obj->unkBC & 1) != 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         obj->unk1D5++;
@@ -60,7 +60,7 @@ void func_09D236A8_em83(Unk09AC46B0 *obj, s16 arg) {
             }
             break;
         default:
-            if ((bool)(obj->unkBC & 1) == 0) {
+            if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
                 if (--obj->unk414 <= 0) {
                     obj->unk1D7 = 1;
                 }
@@ -73,7 +73,7 @@ void func_09D236A8_em83(Unk09AC46B0 *obj, s16 arg) {
         }
         break;
     case 3:
-        if ((bool)(obj->unkBC & 1) != 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         obj->unk1D5++;
@@ -81,7 +81,7 @@ void func_09D236A8_em83(Unk09AC46B0 *obj, s16 arg) {
         func_09AC5228(obj, (s16)((arg & 1) == 0 ? 0x7C : 0x47), 0, 0);
         break;
     case 4:
-        if ((bool)(obj->unkBC & 1) != 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         obj->unk460 = obj->unk298;

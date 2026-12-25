@@ -25,7 +25,7 @@ void func_09A8C1D0_game_task(UnkObj_A *obj) {
         func_09A6F4C0_game_task(obj, 0, 0, 0);
         break;
     case 1:
-        if (!(obj->unkBC & 1)) {
+        if (!(obj->unk80.unk10[0].unk2C & 1)) {
             obj->unk1D5 += 1;
             func_08865A64(obj, 0x20000);
             func_088D5C74(obj, 0xCF, -4, 0x3C);
@@ -34,7 +34,7 @@ void func_09A8C1D0_game_task(UnkObj_A *obj) {
     case 2:
     default:
         func_08865A64(obj, 0x20000);
-        if (!(obj->unkBC & 1)) {
+        if (!(obj->unk80.unk10[0].unk2C & 1)) {
             func_08865A9C(obj, 0x20000);
             func_09A677F8_game_task(obj, 0, 4, 0);
         }

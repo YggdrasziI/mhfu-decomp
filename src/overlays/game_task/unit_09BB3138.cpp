@@ -29,8 +29,8 @@ extern s32 func_09A8B4D0_game_task(Unk09A652A0 *, s32);
 extern s32 func_09A8B160_game_task(Unk09A652A0 *);
 extern s32 func_09A8B798_game_task(Unk09A652A0 *, s32);
 extern void func_09A8BB90_game_task(Unk09A652A0 *);
-extern u8 func_08864408(f32, char *, s32);
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08865BAC(Unk09A652A0 *);
 extern void func_09C85BB0(Unk09A652A0 *, s16);
 extern void func_09CA7F28(Unk09A652A0 *, s32);
@@ -42,7 +42,7 @@ extern void func_09BB4DA0_game_task(Unk09A652A0 *);
 }
 
 static inline s32 in_range(Unk09A652A0 *o, f32 lo, f32 hi) {
-    if ((u8)func_08864408(lo, (char *)o->unk80, 0) != 0 && (u8)func_08864408(hi, (char *)o->unk80, 0) == 0) {
+    if ((u8)func_08864408(lo, &o->unk80, 0) != 0 && (u8)func_08864408(hi, &o->unk80, 0) == 0) {
         return 1;
     }
     return 0;
@@ -71,7 +71,7 @@ extern "C" void func_09BB3138_game_task(Unk09A652A0 *o, s32 mode) {
         }
         break;
     case 1:
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             switch (mode) {
             case 3:
             case 4:
@@ -94,18 +94,18 @@ extern "C" void func_09BB3138_game_task(Unk09A652A0 *o, s32 mode) {
     case 2:
     default:
         if (mode == 4) {
-            if (o->unk1D7 == 0 && o->unkBE == 0) {
+            if (o->unk1D7 == 0 && o->unk80.unk10[0].unk2E == 0) {
                 o->unk1D7 += 1;
                 func_09BB4D20_game_task(o);
                 func_09BB4DA0_game_task(o);
                 o->unk414 = 0;
             }
         }
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task(o, 0, 6, 0);
             break;
         }
-        if ((u8)func_08864348(2.0f, (char *)o->unk80, 0) != 0) {
+        if ((u8)func_08864348(2.0f, &o->unk80, 0) != 0) {
             if ((u8)func_08865BAC(o) == 1) {
                 func_09C85BB0(o, mode);
                 switch (o->unk5F5 % 3) {
@@ -150,7 +150,7 @@ extern "C" void func_09BB3138_game_task(Unk09A652A0 *o, s32 mode) {
                 } else {
                     func_09A67778_game_task(o, 1, id, 0xC);
                 }
-            } else if ((u8)func_08864408(30.0f, (char *)o->unk80, 0) != 0) {
+            } else if ((u8)func_08864408(30.0f, &o->unk80, 0) != 0) {
                 if (o->unk1120 == 2) {
                     switch (mode) {
                     case 0:
@@ -163,7 +163,7 @@ extern "C" void func_09BB3138_game_task(Unk09A652A0 *o, s32 mode) {
                     case 2:
                     case 5:
                     case 6:
-                        if ((u8)func_08864408(40.0f, (char *)o->unk80, 0) != 0) {
+                        if ((u8)func_08864408(40.0f, &o->unk80, 0) != 0) {
                             if (o->unk49E >= 0x78 && (u8)func_09A8B798_game_task(o, 0) == 1) {
                                 o->vfunc_6C(1, 0x1D, 0xC);
                             } else {

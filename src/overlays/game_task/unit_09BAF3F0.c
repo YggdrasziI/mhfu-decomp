@@ -16,7 +16,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08865CEC(UnkObj_A *, s16);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
@@ -35,7 +35,7 @@ static inline u8 pressed(UnkObj_A *p) {
 
 /* 1 when the animation frame is between lo and hi. */
 static inline s32 in_frames(UnkObj_A *p, f32 lo, f32 hi) {
-    if (func_08864408(lo, p->unk80, 0) != 0 && func_08864408(hi, p->unk80, 0) == 0) {
+    if (func_08864408(lo, &p->unk80, 0) != 0 && func_08864408(hi, &p->unk80, 0) == 0) {
         return 1;
     }
     return 0;
@@ -52,7 +52,7 @@ void func_09BAF3F0_game_task(UnkObj_A *p, s32 kind) {
         *(u16 *)((char *)p + 0x468) = 0x1E;
         break;
     case 1:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             p->unk1D5 = p->unk1D5 + 1;
             func_088D5C74(p, 0x57C, 0, 0xC);
             func_08865CEC(p, 0);
@@ -64,7 +64,7 @@ void func_09BAF3F0_game_task(UnkObj_A *p, s32 kind) {
         if ((u8)func_09BB0A10_game_task(p) == 1) {
             break;
         }
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task(p, 0, 6, 0);
         } else if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
             if (kind == 0) {

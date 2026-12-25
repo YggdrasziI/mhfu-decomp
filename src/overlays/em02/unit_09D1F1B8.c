@@ -59,7 +59,7 @@ s32 func_09D1F1B8_em02(Unk09AC46B0 *p) {
                 r = 2;
                 goto end;
             } else {
-                p->unk244 = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk94);
+                p->unk244 = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk80.unk10[0].unk4);
                 i = 0;
             }
         } while (i != 0);

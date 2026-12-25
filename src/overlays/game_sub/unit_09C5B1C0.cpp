@@ -68,7 +68,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s16 D_09CE6360_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09C5B808_game_sub(Unk09D19760_19030_0 *o, Vec *v, Elem *e);
 extern void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *o, Mtx *m, Elem *e, u8 k);
 
@@ -95,10 +95,10 @@ void func_09C5B1C0_game_sub(Unk09D19760_19030_0 *o) {
     if (*(u8 *)(owner + 0x298) == 2 || *(u8 *)(owner + 0x298) == 6) return;
     if ((*(u16 *)(owner + 0x424) & 0x8000) == 0) {
         if (*(u16 *)(owner + 0x324) != 0x3FB) return;
-        if (func_08864408(22.0f, owner + 0x80, 0)) return;
+        if (func_08864408(22.0f, (UnkObj_A_80 *)(owner + 0x80), 0)) return;
     }
     if (*(u16 *)(owner + 0x324) == 0x3FA) {
-        if (!func_08864408(32.0f, owner + 0x80, 0)) return;
+        if (!func_08864408(32.0f, (UnkObj_A_80 *)(owner + 0x80), 0)) return;
     }
     if (*(u16 *)(owner + 0x324) == 0x3C) goto end;
     else if (*(u16 *)(owner + 0x324) == 0x3D) {

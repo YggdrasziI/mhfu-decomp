@@ -19,7 +19,7 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09A8B690_game_task(UnkObj_A *, u32);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09C6B460(Unk09A652A0 *, s32);
 extern void func_09BAAD38_game_task(Unk09A652A0 *, s32, s32);
 
@@ -54,7 +54,7 @@ void func_09BA9DC0_game_task(Unk09A652A0 *p, s32 arg1) {
         break;
     case 1:
     default:
-        if (p->unk1D6 == 0 && (u8)func_08864408(50.0f, p->unk80, 0) != 0) {
+        if (p->unk1D6 == 0 && (u8)func_08864408(50.0f, &p->unk80, 0) != 0) {
             if (p->unk1120 == 2) {
                 p->unk1D6 = 1;
                 if ((u8)func_09A8B690_game_task((UnkObj_A *)p, 0x800000) == 1) {
@@ -66,12 +66,12 @@ void func_09BA9DC0_game_task(Unk09A652A0 *p, s32 arg1) {
                 p->unk1D6 = 4;
             }
         }
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             p->unk468 = 0;
             func_09A677F8_game_task((UnkObj_A *)p, 0, 2, 0);
         } else if (arg1 != 1) {
             p->unk468 = 2;
-            if (is_own(p) == 1 && (u8)func_08864408(60.0f, p->unk80, 0) != 0) {
+            if (is_own(p) == 1 && (u8)func_08864408(60.0f, &p->unk80, 0) != 0) {
                 if (p->unk1D6 == 1) {
                 switch (p->unk414) {
                 case 1: {

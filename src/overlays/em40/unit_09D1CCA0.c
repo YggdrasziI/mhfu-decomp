@@ -28,7 +28,7 @@ s32 func_09D1CCA0_em40(Unk09AC46B0 *p) {
     if (*(u8 *)(q + 0x56) != 0) {
         r = (u8)(r | func_09D1CBB8_em40(p));
     }
-    *(s16 *)(q + 0x14) += (s16)p->unk94;
+    *(s16 *)(q + 0x14) += (s16)p->unk80.unk10[0].unk4;
     if (p->unk280 == 2) {
         *(s32 *)(q + 0x30) = 0;
         *(s32 *)(q + 0x34) = p->unk1F4;

@@ -27,8 +27,8 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
 extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A8B328_game_task(Unk09A652A0 *, u16, u16);
-extern u8 func_08864408(f32, char *, s32);
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09CA8190(Unk09A652A0 *);
 extern void func_09A8B2F0_game_task(Unk09A652A0 *);
 extern s32 func_09A8B690_game_task(Unk09A652A0 *, u32);
@@ -82,11 +82,11 @@ void func_09BB3938_game_task(Unk09A652A0 *p) {
         break;
     case 1:
         p->unk468 = 2;
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             p->unk1D5++;
             func_09A8B328_game_task(p, 0x58B, 0x58C);
             func_088D5C74(p, 0x58A, 0, 0);
-        } else if (func_08864408(42.0f, (char *)p->unk80, 0) != 0) {
+        } else if (func_08864408(42.0f, &p->unk80, 0) != 0) {
             if (p->unk1D6 == 0) {
                 p->unk1D6++;
                 func_09CA8190(p);
@@ -117,10 +117,10 @@ void func_09BB3938_game_task(Unk09A652A0 *p) {
         break;
     case 3:
     default:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task(p, 0, 6, 0);
         } else {
-            if (func_08864348(2.0f, (char *)p->unk80, 0) != 0) {
+            if (func_08864348(2.0f, &p->unk80, 0) != 0) {
                 func_09C85BB0(p, 3);
                 func_09CA7F28(p, 3);
                 func_09B65EA0_game_task(D_09C18FD0_game_task, p, 4);
@@ -132,7 +132,7 @@ void func_09BB3938_game_task(Unk09A652A0 *p) {
                     p->unk672 = 0xE10;
                 }
             }
-            if (func_08864408(120.0f, (char *)p->unk80, 0) == 0) {
+            if (func_08864408(120.0f, &p->unk80, 0) == 0) {
                 vec_set(&v, 0.0f, 0.0f, -5.0f, 0.0f);
                 vec_xform((Vec *)p->unk10, &v, &v);
                 p->unk200 += v.x;

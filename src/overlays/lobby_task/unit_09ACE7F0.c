@@ -46,7 +46,7 @@ void func_09ACE7F0_lobby_task(UnkObj_A *self) {
         self->unk1D5++;
         break;
     case 2:
-        if (!(self->unkBC & 1)) {
+        if (!(self->unk80.unk10[0].unk2C & 1)) {
             if (--S16(0x4F6) <= 0) {
                 func_09ABEBF0_lobby_task((UnkObj_A *)(char *)self, 1);
             } else {

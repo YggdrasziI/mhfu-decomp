@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A72D48_game_task.
  */
+#include "unk_objects.h"
 #include "unk_pad.h"
 #include "unk_draw.h"
 #include "unk_camera.h"
@@ -47,7 +48,7 @@ extern s32 func_08814114(Unk089CBBE4 *arg0, u8 *arg1, char *arg2);
 extern void func_08860A78(Unk08A62C58 *, char *);
 extern void func_08860EC0(Unk08A62C58 *, char *);
 extern void func_0884CDE4(Unk089CBFFC *, char *);
-extern void func_088641C0(char *);
+extern void func_088641C0(UnkObj_A_80 *);
 extern void func_09A75048_game_task(char *);
 extern void func_0886477C(char *, char *, char *, s32);
 extern s16 func_09A730E0_game_task(char *);
@@ -86,7 +87,7 @@ void func_09A72D48_game_task(char *o) {
     func_08860A78(D_08A62C58, o);
     func_08860EC0(D_08A62C58, o);
     func_0884CDE4(D_089CBFFC, o + 0x10);
-    func_088641C0(o + 0x80);
+    func_088641C0((UnkObj_A_80 *)(o + 0x80));
     func_09A75048_game_task(o);
     switch (*(s8 *)(o + 0x11EE)) {
     case 0:

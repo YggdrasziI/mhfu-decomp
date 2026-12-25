@@ -10,11 +10,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned long long u64;
 
-extern "C" u8 func_08864348(char *, s32, float);
+extern "C" u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern "C" void func_09C60CA0(char *, s32, s32, s32, s32, float);
 
 extern "C" void func_09A87118_game_task(Unk09A652A0 *p) {
-    if (p->unk15D0 == 1 && p->unk324 == 0x44C && func_08864348(p->unk80, 0, 15.0f)) {
+    if (p->unk15D0 == 1 && p->unk324 == 0x44C && func_08864348(&p->unk80, 0, 15.0f)) {
         p->unk15CB = 0;
         p->unk15D0 = 0;
         if ((bool)(p->unk11E0 & 0x80000000LL) == 1 && p->unk15CD < 8) {

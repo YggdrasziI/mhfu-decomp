@@ -17,7 +17,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern void func_09C558C0(Unk09A652A0 *, s32, s32);
 extern void func_09A8AAB8_game_task(Unk09A652A0 *, s32, s32);
 extern void func_09A8AB70_game_task(Unk09A652A0 *, s32, s32, s32);
@@ -288,7 +288,7 @@ void func_09A88338_game_task(Unk09A652A0 *o) {
         func_09A8ACE0_game_task(o, 0x3A);
         break;
     case 0x411:
-        if (func_08864348(76.0f, o->unk80, 0) && (func_088900C4(D_08A631A0, 1) & 3) == 0) {
+        if (func_08864348(76.0f, &o->unk80, 0) && (func_088900C4(D_08A631A0, 1) & 3) == 0) {
             func_09A8AC40_game_task(o, 0x26, (char *)&o->unk200);
         }
         break;

@@ -86,7 +86,7 @@ void func_09A9B0E0_game_task(UnkObj_A *o, s32 a1)
         }
         break;
     case 0x15:
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             func_088D5C74((UnkObj_A *)(char *)o, 5, 4, 0x90);
         }
         break;
@@ -108,7 +108,7 @@ void func_09A9B0E0_game_task(UnkObj_A *o, s32 a1)
         }
         break;
     case 6:
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task((UnkObj_A *)(char *)o, 0, 6, 0);
         }
         break;

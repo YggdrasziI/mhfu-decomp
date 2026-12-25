@@ -31,7 +31,7 @@ void func_09BA77D8_game_task(Unk09A652A0 *o, s32 mode) {
     case 1:
     default:
         func_09A6A270_game_task(o, -2);
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             if (mode == 0 && o->unk1D6 == 0) {
                 func_09A67778_game_task(o, 1, 0xE, 0);
             } else {

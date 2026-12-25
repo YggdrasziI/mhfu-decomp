@@ -29,7 +29,7 @@ void func_09AEEEB8_game_task(Unk09AC46B0 *self) {
         func_09ABAEF0_game_task((UnkObj_A *)self);
         break;
     case 1:
-        if ((s32)((self->unkBC & 1) != 0) == 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             self->unk1D5 += 1;
             func_09AE93A8_game_task((Unk09AC46B0 *)(char *)self);
         }

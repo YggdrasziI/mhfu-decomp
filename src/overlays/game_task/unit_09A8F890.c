@@ -43,7 +43,7 @@ void func_09A8F890_game_task(Unk09A652A0 *arg0)
         arg0->unk3F4 = 0;
         break;
     case 1:
-        if ((arg0->unkBC & 1) == 0) {
+        if ((arg0->unk80.unk10[0].unk2C & 1) == 0) {
             (arg0->unk1D5)++;
             arg0->unk414 = 0xF0;
             if (func_088D6A1C((UnkObj_A *)arg0, 4) == 1) {
@@ -86,7 +86,7 @@ void func_09A8F890_game_task(Unk09A652A0 *arg0)
         break;
     case 3:
     default:
-        if ((arg0->unkBC & 1) == 0) {
+        if ((arg0->unk80.unk10[0].unk2C & 1) == 0) {
             func_09A677F8_game_task((UnkObj_A *)arg0, 0, 4, 0);
         }
         break;

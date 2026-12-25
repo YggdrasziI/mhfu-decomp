@@ -39,7 +39,7 @@ void func_09D1F1D0_em58(Unk09AC46B0 *o) {
         o->unk1F4 = 0xC000;
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09D1AF88_em58(o);
             o->unk410 &= ~1;

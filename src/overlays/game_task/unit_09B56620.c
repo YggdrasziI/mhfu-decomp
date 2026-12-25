@@ -24,7 +24,7 @@ typedef struct Vec {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
@@ -57,10 +57,10 @@ static inline u8 key_scaled(Unk09AC46B0 *o, f32 f) {
     if (o->unk4B0 != 1.0f && f == 2.0f) {
         f *= o->unk4B0;
     }
-    return func_08864348(o->unk80, 0, f);
+    return func_08864348(&o->unk80, 0, f);
 }
 
-#define KEY(k) func_08864348(o->unk80, 0, k)
+#define KEY(k) func_08864348(&o->unk80, 0, k)
 
 void func_09B56620_game_task(Unk09AC46B0 *o) {
     char *s;

@@ -30,7 +30,7 @@ extern Unk09C18FD0 *D_09C18FD0;
 extern f32 D_09D28D00_em02;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09B63270(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09D1F108_em02(Unk09AC46B0 *p, s32 a1);
 extern s32 func_09D1F3D0_em02(Unk09AC46B0 *p);
@@ -72,7 +72,7 @@ void func_09D22698_em02(Unk09AC46B0 *p) {
         p->unk1F0 += 0x1A8;
         func_09D1F3D0_em02(p);
         *(f32 *)(q + 0x10) -= p->unk248;
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             p->unk280 = 2;
             func_09AC5228((UnkObj_A *)p, 0x26, 0, 0);
@@ -98,7 +98,7 @@ void func_09D22698_em02(Unk09AC46B0 *p) {
         }
         break;
     case 3:
-        if ((u8)func_08864408(15.0f, p->unk80, 0) == 0) {
+        if ((u8)func_08864408(15.0f, &p->unk80, 0) == 0) {
             p->unk1F0 -= 0x6A2;
         }
         *(s32 *)(q + 0x40) = p->unk1F0;
@@ -122,7 +122,7 @@ void func_09D22698_em02(Unk09AC46B0 *p) {
             p->unk208 += out.z;
         }
         p->unk204 -= 50.0f;
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x24, 0, 0);
             p->unk1F0 = 0;
@@ -130,13 +130,13 @@ void func_09D22698_em02(Unk09AC46B0 *p) {
         }
         break;
     case 4:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = s + 1;
             func_09AC5228((UnkObj_A *)p, 8, 0, 0);
         }
         break;
     case 5:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = s + 1;
             func_09D1FA78_em02((Unk09AC46B0 *)(UnkObj_A *)p);
         }
@@ -358,18 +358,12 @@ void func_09D22C58_em02(f32 *arg0, u16 *arg1) {
 
 #pragma optimize_for_size reset
 
-typedef struct Ent {
-    char pad[0x3C];
-    u16 flags;
-    char pad2[2];
-} Ent;
-
 extern s8 *D_09D29F78_em02;
-extern u8 func_08864348(Ent *e, s32 a1, f32 t);
+extern u8 func_08864348(UnkObj_A_80 *e, s32 a1, f32 t);
 extern void func_09D1FA08_em02(Unk09AC46B0 *p, s32 a);
 
 static inline s32 is_set(Unk09AC46B0 *p, s32 i) {
-    return (((Ent *)p->unk80)[i].flags & 1) ? 1 : 0;
+    return (p->unk80.unk10[i].unk2C & 1) ? 1 : 0;
 }
 
 void func_09D22CA8_em02(Unk09AC46B0 *p, s32 on) {
@@ -382,9 +376,9 @@ void func_09D22CA8_em02(Unk09AC46B0 *p, s32 on) {
         break;
     case 1:
         if ((u8)on) {
-            if (func_08864348((Ent *)p->unk80, 0, 80.0f) || func_08864348((Ent *)p->unk80, 0, 140.0f) ||
-                func_08864348((Ent *)p->unk80, 0, 200.0f) || func_08864348((Ent *)p->unk80, 0, 260.0f) ||
-                func_08864348((Ent *)p->unk80, 0, 320.0f)) {
+            if (func_08864348(&p->unk80, 0, 80.0f) || func_08864348(&p->unk80, 0, 140.0f) ||
+                func_08864348(&p->unk80, 0, 200.0f) || func_08864348(&p->unk80, 0, 260.0f) ||
+                func_08864348(&p->unk80, 0, 320.0f)) {
                 func_09D1FA08_em02(p, ((s8 *)(s32)D_09D29F78_em02)[p->unk1D6]);
                 p->unk1D6++;
             }
@@ -396,9 +390,9 @@ void func_09D22CA8_em02(Unk09AC46B0 *p, s32 on) {
         break;
     case 2:
         if ((u8)on) {
-            if (func_08864348((Ent *)p->unk80, 0, 80.0f) || func_08864348((Ent *)p->unk80, 0, 140.0f) ||
-                func_08864348((Ent *)p->unk80, 0, 200.0f) || func_08864348((Ent *)p->unk80, 0, 260.0f) ||
-                func_08864348((Ent *)p->unk80, 0, 320.0f)) {
+            if (func_08864348(&p->unk80, 0, 80.0f) || func_08864348(&p->unk80, 0, 140.0f) ||
+                func_08864348(&p->unk80, 0, 200.0f) || func_08864348(&p->unk80, 0, 260.0f) ||
+                func_08864348(&p->unk80, 0, 320.0f)) {
                 func_09D1FA08_em02(p, ((s8 *)(s32)D_09D29F78_em02)[p->unk1D6]);
                 p->unk1D6++;
             }
@@ -433,7 +427,7 @@ void func_09D22F00_em02(Unk09AC46B0 *p) {
         p->unk1F0 += 0x1A8;
         func_09D1F3D0_em02(p);
         *(f32 *)(q + 0x10) -= p->unk248;
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             p->unk280 = 2;
             func_09AC5228((UnkObj_A *)p, 0x26, 0, 0);
@@ -459,7 +453,7 @@ void func_09D22F00_em02(Unk09AC46B0 *p) {
         }
         break;
     case 3:
-        if ((u8)func_08864408(15.0f, p->unk80, 0) == 0) {
+        if ((u8)func_08864408(15.0f, &p->unk80, 0) == 0) {
             p->unk1F0 -= 0x6A2;
         }
         *(s32 *)(q + 0x40) = p->unk1F0;
@@ -483,7 +477,7 @@ void func_09D22F00_em02(Unk09AC46B0 *p) {
             p->unk208 += out.z;
         }
         p->unk204 -= 50.0f;
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x24, 0, 0);
             p->unk1F0 = 0;
@@ -491,13 +485,13 @@ void func_09D22F00_em02(Unk09AC46B0 *p) {
         }
         break;
     case 4:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = s + 1;
             func_09AC5228((UnkObj_A *)p, 8, 0, 0);
         }
         break;
     case 5:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = s + 1;
             func_09D1FA78_em02((Unk09AC46B0 *)(UnkObj_A *)p);
         }

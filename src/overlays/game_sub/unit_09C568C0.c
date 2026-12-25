@@ -9,12 +9,12 @@ typedef signed int s32;
 typedef unsigned char u8;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern s32 func_09C56938_game_sub(UnkObj_A *, s32);
 
 s32 func_09C568C0_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2) {
     if (func_08865BAC((UnkObj_A *)(char *)arg0) == 1) {
-        if (func_08864348((float)arg1, arg0->unk80, 0)) {
+        if (func_08864348((float)arg1, &arg0->unk80, 0)) {
             func_09C56938_game_sub(arg0, arg2);
         }
     }

@@ -25,7 +25,7 @@ void func_09D25110_em17(Unk09AC46B0 *o) {
         o->unk410 &= ~2;
         func_09ABAEF0(o);
         func_09AC5228(o, 0x74, 0, 0);
-        func_09C97120(o, 1, 0x22, 150.0f, 3.0f, (s32)(o->unk414 + o->unk9C / 2.0f));
+        func_09C97120(o, 1, 0x22, 150.0f, 3.0f, (s32)(o->unk414 + o->unk80.unk10[0].unkC / 2.0f));
         break;
     case 1:
         if (--o->unk414 <= 0) {
@@ -34,7 +34,7 @@ void func_09D25110_em17(Unk09AC46B0 *o) {
         }
         break;
     case 2:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->vfunc_88(0, 0x23, 4);
         }

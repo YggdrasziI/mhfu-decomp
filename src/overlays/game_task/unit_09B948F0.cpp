@@ -159,7 +159,7 @@ extern void func_088522CC(Unk089CC438 *, char *, s32, Vec *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(Owner *);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern s32 func_08866284(Owner *);
@@ -479,7 +479,7 @@ void func_09B948F0_game_task(Obj *o) {
         switch (o->b8A) {
         case 0:
             if (!is_on(owner) || owner->b1D4 == 3 || differ(st->h0, owner->h324) ||
-                func_08864408(owner->anim, 0, 235.0f)) {
+                func_08864408((UnkObj_A_80 *)owner->anim, 0, 235.0f)) {
                 o->b14 = 0;
                 o->b1D = 0;
                 o->b8A = 0xFF;
@@ -622,11 +622,11 @@ void func_09B948F0_game_task(Obj *o) {
                 flag = 1;
             } else if (st->h6 < 0) {
                 if (owner->b299 == 0x16) {
-                    if (func_08864408(owner->anim, 0, 168.0f)) {
+                    if (func_08864408((UnkObj_A_80 *)owner->anim, 0, 168.0f)) {
                         flag = 1;
                     }
                 } else {
-                    if (func_08864408(owner->anim, 0, 334.0f)) {
+                    if (func_08864408((UnkObj_A_80 *)owner->anim, 0, 334.0f)) {
                         flag = 1;
                     }
                 }

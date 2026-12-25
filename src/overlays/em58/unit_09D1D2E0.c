@@ -52,7 +52,7 @@ s32 func_09D1D2E0_em58(Unk09AC46B0 *self, s32 idx) {
                 break;
             } else {
                 step = (s32)((f32)(keys[i].angle - keys[i - 1].angle) /
-                             ((f32)(keys[i].frame - keys[i - 1].frame) / self->unk94));
+                             ((f32)(keys[i].frame - keys[i - 1].frame) / self->unk80.unk10[0].unk4));
                 i = 0;
             }
         } while (i != 0);

@@ -35,7 +35,7 @@ void func_09D25528_em15(Unk09AC46B0 *o, u8 kind) {
         o->unk523 = 1;
         func_09ABAEF0(o);
         if (kind == 1) {
-            func_09C97120(o, 1, 0x22, 150.0f, 3.0f, (s32)(o->unk414 + o->unk9C / 2.0f));
+            func_09C97120(o, 1, 0x22, 150.0f, 3.0f, (s32)(o->unk414 + o->unk80.unk10[0].unkC / 2.0f));
         }
         break;
     case 1:

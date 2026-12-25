@@ -23,7 +23,7 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B31A10_game_task(Unk09AC46B0 *p, s32 a1, s32 a2);
-extern u8 func_08864348(char *, s32, float);
+extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern s32 func_09AB34A0_game_task(Unk09C121B0 *list, char *item);
 extern void func_09AD37F8_game_task(Unk09AC46B0 *p, s16 v);
 
@@ -59,7 +59,7 @@ void func_09B340D0_game_task(Unk09AC46B0 *p, u8 mode) {
             if (p->unk579 > 0) {
                 break;
             }
-            if (!func_08864348(p->unk80, 0, 120.0f)) {
+            if (!func_08864348(&p->unk80, 0, 120.0f)) {
                 break;
             }
             vec_set((Vec *)(e + 0x20), p->unk200, p->unk204,
@@ -71,7 +71,7 @@ void func_09B340D0_game_task(Unk09AC46B0 *p, u8 mode) {
             *(u8 *)(e + 0x4D) = 1;
             break;
         case 2:
-            if (!func_08864348(p->unk80, 0, 50.0f)) {
+            if (!func_08864348(&p->unk80, 0, 50.0f)) {
                 break;
             }
             p->unk523 = 1;
@@ -81,7 +81,7 @@ void func_09B340D0_game_task(Unk09AC46B0 *p, u8 mode) {
             }
             break;
         }
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         p->unk523 = 0;

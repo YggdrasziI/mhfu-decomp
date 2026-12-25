@@ -30,7 +30,7 @@ void func_09D1EF40_em15(Unk09AC46B0 *o)
         func_09AC5228(o, 0x64, 0, 0);
         break;
     case 1:
-        if ((s32)((o->unkFC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->vfunc_88(0, 3, 4);
         }

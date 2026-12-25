@@ -28,8 +28,8 @@ extern "C" {
 void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0_game_task(UnkObj_A *p);
 void func_09B049F0_game_task(Unk09AC46B0 *p);
-u8 func_08864408(f32, char *, s32);
-u8 func_08864348(f32, char *, s32);
+u8 func_08864408(f32, UnkObj_A_80 *, s32);
+u8 func_08864348(f32, UnkObj_A_80 *, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -73,7 +73,7 @@ void func_09B01ED8_game_task(Unk09AC46B0 *b) {
         func_09ABAEF0_game_task((UnkObj_A *)b);
         break;
     case 1:
-        if (func_08864408(22.0f, b->unk80, 0) == 0 && b->unkBE == 0) {
+        if (func_08864408(22.0f, &b->unk80, 0) == 0 && b->unk80.unk10[0].unk2E == 0) {
             if (*(u8 *)(s + 0xA) == 0) {
                 v.x = 10.909091f * b->unk220;
             } else {
@@ -85,7 +85,7 @@ void func_09B01ED8_game_task(Unk09AC46B0 *b) {
             b->unk200 = b->unk200 + v.x;
             b->unk208 = b->unk208 + v.z;
         }
-        if ((bool)(b->unkBC & 1) == 0) {
+        if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
             b->unk1D5 = b->unk1D5 + 1;
             b->unk414 = b->unk4C4;
             func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)b);

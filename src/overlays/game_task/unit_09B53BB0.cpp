@@ -22,7 +22,7 @@ typedef struct Vec {
 extern "C" {
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 
 void func_09B53BB0_game_task(Unk09AC46B0 *self) {
     ((char *)self)[0x575] = 2;
@@ -39,11 +39,11 @@ void func_09B53BB0_game_task(Unk09AC46B0 *self) {
         func_09AC5228_game_task((UnkObj_A *)self, 0x44, 0, 0);
         break;
     case 1:
-        if (func_08864348(self->unk80, 0, 220.0f)) {
+        if (func_08864348(&self->unk80, 0, 220.0f)) {
             ((char *)self)[0x7E3] = 1;
             ((char *)self)[0x230] = 0;
         }
-        if ((bool)(self->unkBC & 1) == 0) {
+        if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             (self->unk1D5)++;
             ((Unk09AC46B0 *)(char *)self)->vfunc_88(2, 1, 4);
         }

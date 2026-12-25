@@ -39,7 +39,7 @@ u8 func_09D22740_em82(Unk09AC46B0 *self) {
                     r = 4;
                     break;
                 }
-                self->unk248 = (e->b - e[-1].b) / ((e->a - e[-1].a) / self->unk94);
+                self->unk248 = (e->b - e[-1].b) / ((e->a - e[-1].a) / self->unk80.unk10[0].unk4);
                 i = 0;
             }
         } while (i != 0);

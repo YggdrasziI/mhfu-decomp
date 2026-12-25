@@ -61,7 +61,7 @@ extern f32 D_09BCC5A8_game_task[];
 void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 
 static inline u8 busy(Unk09AC46B0 *o) {
-    return (o->unkBC & 1) != 0;
+    return (o->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09AD8880_game_task(Unk09AC46B0 *o, s32 flags, Param *p) {

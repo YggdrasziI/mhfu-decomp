@@ -27,13 +27,13 @@ typedef struct {
     s32 w18;
 } Arg;
 
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
 static inline u8 in_range(UnkObj_A *p, f32 lo, f32 hi) {
-    if ((u8)func_08864408(p->unk80, 0, lo) != 0 && (u8)func_08864408(p->unk80, 0, hi) == 0) {
+    if ((u8)func_08864408(&p->unk80, 0, lo) != 0 && (u8)func_08864408(&p->unk80, 0, hi) == 0) {
         return 1;
     }
     return 0;
@@ -45,11 +45,11 @@ s32 func_09AD9DE0_game_task(UnkObj_A *p, Arg *a) {
     s32 hit;
     f32 half;
 
-    if (p->unkBE != 0) {
+    if (p->unk80.unk10[0].unk2E != 0) {
         return 0;
     }
     if (a->x0 == 0.0f && a->x4 == 0.0f) {
-        step = (u32)(p->unk4B0 * ((f32)(u32)a->hC / (p->unk9C / 2.0f))
+        step = (u32)(p->unk4B0 * ((f32)(u32)a->hC / (p->unk80.unk10[0].unkC / 2.0f))
                      * (f32)(p->unk769 + 100) / 100.0f);
     } else {
         half = (a->x4 - a->x0) / 2.0f;
@@ -60,9 +60,9 @@ s32 func_09AD9DE0_game_task(UnkObj_A *p, Arg *a) {
     if (a->x8 <= 0.0f) {
         hit = 0;
     } else {
-        hit = (u8)func_08864408(p->unk80, 0, a->x8);
+        hit = (u8)func_08864408(&p->unk80, 0, a->x8);
     }
-    if ((s32)((p->unkBC & 1) != 0) == 0 || hit != 0) {
+    if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0 || hit != 0) {
         if ((u16)(diff + step) < step * 2) {
             return 1;
         }

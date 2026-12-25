@@ -16,7 +16,7 @@ typedef struct {
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 
 void func_09D1FB88_em14(Unk09AC46B0 *self, s32 i) {
-    if ((s32)((((Entry *)&self->unkBC)[i].flags & 1) != 0) != 0) {
+    if ((s32)((((Entry *)&self->unk80.unk10[0].unk2C)[i].flags & 1) != 0) != 0) {
         return;
     }
     switch (i) {

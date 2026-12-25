@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
@@ -35,10 +35,10 @@ void func_09D200E0_em02(Unk09AC46B0 *p) {
         }
         break;
     case 1:
-        if (p->unkBE != 0) {
+        if (p->unk80.unk10[0].unk2E != 0) {
             break;
         }
-        if ((u8)((p->unkBC & 1) != 0) == 0) {
+        if ((u8)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_08865A9C((UnkObj_A *)p, 0x20000);
             func_09D1FA78_em02((Unk09AC46B0 *)(UnkObj_A *)p);
@@ -52,7 +52,7 @@ void func_09D200E0_em02(Unk09AC46B0 *p) {
             } else {
                 p->unk1F4 = (u16)(p->unk1F4 - step);
             }
-        } else if ((u8)func_08864408(89.0f, p->unk80, 0) == 0) {
+        } else if ((u8)func_08864408(89.0f, &p->unk80, 0) == 0) {
             step = p->unk4B0 * 372.0f;
             d = *(u16 *)(s + 0x14) - (u16)p->unk1F4;
             if ((u16)(d + step) < step * 2) {

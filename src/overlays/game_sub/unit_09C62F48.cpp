@@ -236,7 +236,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_088DAC58(UnkObj_A *);
 extern u32 func_088DAEA8(UnkObj_A *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern u8 func_08864408(char *, s32, float);
+extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088140C4(Unk089CBBE4 *, Vec *);
 extern void func_088140E4(Unk089CBBE4 *, Vec *);
@@ -389,7 +389,7 @@ void func_09C62F48_game_sub(Obj *o) {
     if (o->mode == 6) {
         if (o->b2B != 0xFF) {
             if (D_089CC438->unk6AF0E == 0x2E) {
-                if ((u8)func_08865CB8((UnkObj_A *)o->owner, 8, 10) != 1 || (*(u16 *)(o->owner + 0x324) != 0x731 && (*(u16 *)(o->owner + 0x324) != 0x732 || func_08864408(o->owner + 0x80, 0, 8.0f)))) {
+                if ((u8)func_08865CB8((UnkObj_A *)o->owner, 8, 10) != 1 || (*(u16 *)(o->owner + 0x324) != 0x731 && (*(u16 *)(o->owner + 0x324) != 0x732 || func_08864408((UnkObj_A_80 *)(o->owner + 0x80), 0, 8.0f)))) {
                     o->b2B = 0xFF;
                 }
             } else {

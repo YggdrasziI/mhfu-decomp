@@ -26,8 +26,8 @@ typedef struct Entry {
 extern Entry *D_09BF56E0_game_task[];
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864408(float, char *, s32);
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09B66990_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32, u16, f32);
 extern void func_09B52478_game_task(Unk09AC46B0 *);
@@ -89,7 +89,7 @@ void func_09B549E0_game_task(Unk09AC46B0 *o, s16 kind) {
         o->unk464 = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         break;
     case 1:
-        if (!func_08864408(50.0f, o->unk80, 0)) {
+        if (!func_08864408(50.0f, &o->unk80, 0)) {
             step = (u32)((f32)(u32)*(u16 *)(s + 0x50) / 25.0f * o->unk4B0);
             o->unk464 = *(u16 *)&o->unk464;
             diff = (u16)(o->unk464 - o->unk1F4);
@@ -112,7 +112,7 @@ void func_09B549E0_game_task(Unk09AC46B0 *o, s16 kind) {
         if (sp != 1.0f && f == 2.0f) {
             f *= sp;
         }
-        if (func_08864348(f, o->unk80, 0)) {
+        if (func_08864348(f, &o->unk80, 0)) {
             func_09B66990_game_task(D_09C18FD0_game_task, o, 0, *(u16 *)(s + 0x48), *(f32 *)(s + 0x4C));
             (*(s8 *)(s + 0x45))++;
             e = D_09BF56E0_game_task[*(s8 *)(s + 0x44)] + *(s8 *)(s + 0x45);
@@ -122,24 +122,24 @@ void func_09B549E0_game_task(Unk09AC46B0 *o, s16 kind) {
                 *(f32 *)(s + 0x4C) = e->val;
             }
         }
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (o->unk1D5)++;
             func_09AC5228_game_task((UnkObj_A *)o, 0x48, 0, 0);
         }
         break;
     case 2:
-        if (func_08864348(60.0f, o->unk80, 0)) {
+        if (func_08864348(60.0f, &o->unk80, 0)) {
             if ((s32)((o->unk638 & 0x20) != 0) == 0) {
                 *(u8 *)(s + 0x52) = 0;
             }
         }
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (o->unk1D5)++;
             func_09AC5228_game_task((UnkObj_A *)o, 0x49, 0, 0);
         }
         break;
     case 3:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (o->unk1D5)++;
             func_09B52478_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
         }

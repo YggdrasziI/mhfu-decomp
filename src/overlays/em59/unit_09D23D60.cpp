@@ -67,7 +67,7 @@ void func_09D23D60_em59(Unk09AC46B0 *o) {
         }
         break;
     case 2:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk414 = 0x708;
         o->unk1D5++;
         o->unk1D5 = 4;

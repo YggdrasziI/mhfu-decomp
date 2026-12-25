@@ -40,7 +40,7 @@ void func_09D1EFC8_em58(Obj *o) {
         func_09ABAEF0(o);
         break;
     case 1:
-        if ((bool)(p->unkBC & 1) == 0) {
+        if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk1D5 += 1;
             o->v88(2, 1, 4);
         }

@@ -240,7 +240,7 @@ void func_09AACCD0_lobby_task(UnkObj_A *p) {
         break;
     case 2:
     default:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             func_09AAF0B0_lobby_task(p, 0, 8, 0);
             if (p->unk69A != 2 && p->unk69A != 4) {
                 func_08813388(D_089CBBE4, 0);

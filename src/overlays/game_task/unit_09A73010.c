@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09A73010_game_task.
  */
 
+#include "unk_objects.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -21,7 +22,7 @@ extern Vec D_09BB75C0_game_task;
 extern Vec D_09BB75D0_game_task;
 extern Vec D_09BB75E0_game_task;
 
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern void func_088D18F0(char *arg0, float *arg1, s32 arg2);
 
@@ -34,7 +35,7 @@ void func_09A73010_game_task(char *arg0) {
         func_088D18F0(arg0, mtx, 0x13);
         break;
     case 0x45E:
-        if (!func_08864408(72.0f, arg0 + 0x80, 0)) {
+        if (!func_08864408(72.0f, (UnkObj_A_80 *)(arg0 + 0x80), 0)) {
             func_08865044(arg0, mtx, 6, &D_09BB75C0_game_task, &D_09BB75D0_game_task, &D_09BB75E0_game_task);
             func_088D18F0(arg0, mtx, 0x13);
         }

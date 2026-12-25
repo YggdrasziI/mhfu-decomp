@@ -48,13 +48,13 @@ extern "C" void func_09B555B0_game_task(Unk09AC46B0 *self) {
         }
         break;
     case 2:
-        if ((bool)(self->unkBC & 1) == 0) {
+        if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D5 = self->unk1D5 + 1;
             func_09AC5228_game_task((UnkObj_A *)self, 0x40, 0, 0);
         }
         break;
     case 3:
-        if ((bool)(self->unkBC & 1) == 0) {
+        if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D5 = self->unk1D5 + 1;
             func_09B52478_game_task((Unk09AC46B0 *)(UnkObj_A *)self);
             func_08865E40((UnkObj_A *)self);

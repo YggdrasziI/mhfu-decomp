@@ -33,7 +33,7 @@ void func_09AB47A8_lobby_task(UnkObj_A *p) {
         p->unk1D5++;
         break;
     case 1:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             D_09CFBBF0->unk8 = 5;
             p->unk1D5++;
         }

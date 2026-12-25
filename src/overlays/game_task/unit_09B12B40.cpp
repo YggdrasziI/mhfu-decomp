@@ -27,7 +27,7 @@ typedef struct Vec {
 extern "C" {
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E94(Unk09AC46B0 *o);
-u8 func_08864408(f32, char *, s32);
+u8 func_08864408(f32, UnkObj_A_80 *, s32);
 u16 func_09AC8AF0_game_task(Unk09AC46B0 *o, Vec *a, Vec *b);
 
 static inline void rot_yp(Vec *v, f32 a) {
@@ -76,7 +76,7 @@ void func_09B12B40_game_task(Unk09AC46B0 *obj) {
         } else if (y > 1000.0f + g) {
             b->unk204 = y - 20.0f;
         }
-        if (func_08864408(96.0f, b->unk80, 0)) {
+        if (func_08864408(96.0f, &b->unk80, 0)) {
             b->unk1D5 = b->unk1D5 + 1;
             if ((u16)(func_09AC8AF0_game_task(obj, (Vec *)&b->unk200, (Vec *)&b->unk5D0) - b->unk1F4) < 0x8000) {
                 b->unk1D6 = 0;

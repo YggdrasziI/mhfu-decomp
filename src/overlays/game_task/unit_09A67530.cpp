@@ -83,8 +83,8 @@ void func_09A67530_game_task(UnkObj_A *p, u16 a1, u8 a2, s32 a3) {
     func_08865CEC(p, 0);
     p->unk288 &= 0x80100;
     p->unk28C = 0;
-    p->unk94 = 2.0f;
-    *(f32 *)((char *)p + 0xD4) = 2.0f;
+    p->unk80.unk10[0].unk4 = 2.0f;
+    p->unk80.unk10[1].unk4 = 2.0f;
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
         if (!(flags & 2)) {
             if (flags & 0x10) {

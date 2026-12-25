@@ -69,7 +69,7 @@ extern F2 D_09B08630_lobby_task;
 extern F2 D_09B08638_lobby_task;
 extern u32 D_09B08640_lobby_task[][2];
 
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865044(char *, Mtx *, s32, Vec *, Vec *, Vec *);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
@@ -390,7 +390,7 @@ static inline void rot_xyz(Mtx *m, f32 x, f32 y, f32 z) {
 }
 
 static inline s32 frame_in(Obj *o, f32 from, f32 to) {
-    if (func_08864408(from, o->anim, 0) != 0 && func_08864408(to, o->anim, 0) == 0) {
+    if (func_08864408(from, (UnkObj_A_80 *)o->anim, 0) != 0 && func_08864408(to, (UnkObj_A_80 *)o->anim, 0) == 0) {
         return 1;
     }
     return 0;
@@ -457,7 +457,7 @@ void func_09AB8780_lobby_task(Obj *o) {
             } else {
                 switch (o->id) {
                 case 0x40C:
-                    if (!func_08864408(62.0f, o->anim, 0)) {
+                    if (!func_08864408(62.0f, (UnkObj_A_80 *)o->anim, 0)) {
                         break;
                     }
                 case 0x3F8:
@@ -569,7 +569,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                 }
             }
         } else if (D_089CC438->unk6AF0E == 0x11) {
-            if (o->id == 0x444 && func_08864408(48.0f, o->anim, 0)) {
+            if (o->id == 0x444 && func_08864408(48.0f, (UnkObj_A_80 *)o->anim, 0)) {
                 Vec rot;
                 Vec pos;
                 Vec scale;
@@ -691,7 +691,7 @@ void func_09AB8780_lobby_task(Obj *o) {
             part = o->b1D6 + 0x1A;
             switch (o->id) {
             case 0x3FA:
-                if (func_08864408(71.0f, o->anim, 0)) {
+                if (func_08864408(71.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     if (o->h4F6 == 0) {
                         vec_set(&pos, -8.0f, 21.0f, -16.0f, 0.0f);
                         j = func_08865F68((UnkObj_A *)o, (u8)bone);
@@ -704,11 +704,11 @@ void func_09AB8780_lobby_task(Obj *o) {
                     } else {
                         part = -1;
                     }
-                } else if (func_08864408(24.0f, o->anim, 0)) {
+                } else if (func_08864408(24.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     vec_set(&pos, -8.0f, 21.0f, -16.0f, 0.0f);
-                } else if (func_08864408(17.0f, o->anim, 0)) {
+                } else if (func_08864408(17.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     vec_set(&pos, 17.0f, 43.0f, -15.0f, 0.0f);
-                } else if (func_08864408(13.0f, o->anim, 0)) {
+                } else if (func_08864408(13.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     vec_set(&pos, 28.0f, 6.0f, -15.0f, 0.0f);
                 } else {
                     o->h4F6 = 0;
@@ -716,7 +716,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                 }
                 break;
             case 0x3FB:
-                if (func_08864408(75.0f, o->anim, 0)) {
+                if (func_08864408(75.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     if (o->h4F6 == 0) {
                         vec_set(&pos, -7.0f, 13.0f, -12.0f, 0.0f);
                         j = func_08865F68((UnkObj_A *)o, (u8)bone);
@@ -729,11 +729,11 @@ void func_09AB8780_lobby_task(Obj *o) {
                     } else {
                         part = -1;
                     }
-                } else if (func_08864408(28.0f, o->anim, 0)) {
+                } else if (func_08864408(28.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     vec_set(&pos, -7.0f, 13.0f, -12.0f, 0.0f);
-                } else if (func_08864408(17.0f, o->anim, 0)) {
+                } else if (func_08864408(17.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     vec_set(&pos, 13.0f, 33.0f, -16.0f, 0.0f);
-                } else if (func_08864408(10.0f, o->anim, 0)) {
+                } else if (func_08864408(10.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     vec_set(&pos, 20.0f, 0.0f, -14.0f, 0.0f);
                 } else {
                     o->h4F6 = 0;
@@ -741,7 +741,7 @@ void func_09AB8780_lobby_task(Obj *o) {
                 }
                 break;
             case 0x3FC:
-                if (func_08864408(76.0f, o->anim, 0)) {
+                if (func_08864408(76.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     if (o->h4F6 == 0) {
                         vec_set(&pos, -17.0f, 21.0f, 2.0f, 0.0f);
                         j = func_08865F68((UnkObj_A *)o, (u8)bone);
@@ -754,13 +754,13 @@ void func_09AB8780_lobby_task(Obj *o) {
                     } else {
                         part = -1;
                     }
-                } else if (func_08864408(48.0f, o->anim, 0)) {
+                } else if (func_08864408(48.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     vec_set(&pos, -17.0f, 21.0f, 2.0f, 0.0f);
-                } else if (func_08864408(24.0f, o->anim, 0)) {
+                } else if (func_08864408(24.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     vec_set(&pos, -16.0f, 22.0f, -4.0f, 0.0f);
-                } else if (func_08864408(17.0f, o->anim, 0)) {
+                } else if (func_08864408(17.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     vec_set(&pos, 18.0f, 35.0f, -6.0f, 0.0f);
-                } else if (func_08864408(13.0f, o->anim, 0)) {
+                } else if (func_08864408(13.0f, (UnkObj_A_80 *)o->anim, 0)) {
                     vec_set(&pos, 29.0f, 5.0f, 0.0f, 0.0f);
                 } else {
                     o->h4F6 = 0;

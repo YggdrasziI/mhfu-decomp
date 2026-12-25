@@ -31,7 +31,7 @@ extern f32 D_09C07240_game_task;
 extern F2 D_09C07248_game_task;
 extern f32 D_09C07250_game_task;
 extern s32 __ptmf_test(f32 *);
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -90,7 +90,7 @@ void func_09B8F4A8_game_task(Unk09C18FD0_502C *o) {
         if (*(u16 *)(e + 0x324) == 0x3F9) {
             o->unk1D = 0x63;
         } else if (*(u16 *)(e + 0x324) == 0x3F3) {
-            if ((u8)func_08864408(e + 0x80, 0, 4.0f) != 0) {
+            if ((u8)func_08864408((UnkObj_A_80 *)(e + 0x80), 0, 4.0f) != 0) {
                 if (o->unk8A == 0) {
                     o->unk8A += 1;
                     if (o->unkD == 0xB) {

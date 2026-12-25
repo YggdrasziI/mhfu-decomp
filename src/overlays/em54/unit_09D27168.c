@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09D211F8_em54(Unk09AC46B0 *, s32, s32);
 extern void func_09D21200_em54(Unk09AC46B0 *, u8);
 extern void func_09C9BF10(f32, UnkObj_A *, s32, s32, s32);
@@ -36,13 +36,13 @@ void func_09D27168_em54(Unk09AC46B0 *p, s32 arg) {
     case 1:
         idx = arg & 0xF;
         if (idx == 0) {
-            if (func_08864348(40.0f, p->unk80, 0)) {
+            if (func_08864348(40.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
                 p->unk414 = D_09D3A719_em54[idx * 2];
                 func_09AC5228((UnkObj_A *)p, 0x33, 0, 0);
             }
         } else {
-            if (func_08864348(106.0f, p->unk80, 0)) {
+            if (func_08864348(106.0f, &p->unk80, 0)) {
                 if (--p->unk414 <= 0) {
                     p->unk1D5 += 1;
                     p->unk414 = D_09D3A719_em54[idx * 2];
@@ -52,7 +52,7 @@ void func_09D27168_em54(Unk09AC46B0 *p, s32 arg) {
         }
         break;
     case 2:
-        if (func_08864348(20.0f, p->unk80, 0)) {
+        if (func_08864348(20.0f, &p->unk80, 0)) {
             if (p->unk1E8 == 0x36 || p->unk1E8 == 0x3C) {
                 switch (arg & 0xF) {
                 case 0:
@@ -96,7 +96,7 @@ void func_09D27168_em54(Unk09AC46B0 *p, s32 arg) {
                 }
             }
         }
-        if (func_08864348(46.0f, p->unk80, 0)) {
+        if (func_08864348(46.0f, &p->unk80, 0)) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
                 func_09AC5228((UnkObj_A *)p, 0x2D, 0, 0);
@@ -104,7 +104,7 @@ void func_09D27168_em54(Unk09AC46B0 *p, s32 arg) {
         }
         break;
     case 3:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             if (arg & 0x10) {
                 func_09D21200_em54(p, 0);

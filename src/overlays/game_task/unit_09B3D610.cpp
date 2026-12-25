@@ -49,7 +49,7 @@ void func_09B3D610_game_task(Unk09AC46B0 *o) {
         break;
     case 1:
         o->unk5F0 = 5;
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk1D5++;
         func_09AC93D8_game_task(o);
         o->unk410 &= ~1;

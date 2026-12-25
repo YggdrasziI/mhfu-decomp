@@ -150,7 +150,7 @@ void func_09A7B818_game_task(Unk09A652A0 *o)
             func_09A77750_game_task((Unk09A652A0 *)(char *)o, 0x11);
             break;
         }
-        if (o->unkBE != 0) break;
+        if (o->unk80.unk10[0].unk2E != 0) break;
         if (--o->unk15FC > 0) break;
         func_09A75930_game_task((Unk09A652A0 *)(char *)o, 0x409, 4, 0);
         o->unk280 = 1;
@@ -182,7 +182,7 @@ void func_09A7B818_game_task(Unk09A652A0 *o)
         } else if (id == 0x409) {
             func_09A85200_game_task(o, &pos, (s32)(1536.0f * o->unk11D0), 0);
         }
-        if (!(*(f32 *)&o->unk80[16] >= 46.0f)) break;
+        if (!(o->unk80.unk10[0].unk0 >= 46.0f)) break;
         if (o->unk2E4 <= HP((char *)o)) {
             func_09A75930_game_task((Unk09A652A0 *)(char *)o, 0x40A, 4, 0);
             o->unk280 = 0;
@@ -209,17 +209,17 @@ void func_09A7B818_game_task(Unk09A652A0 *o)
         }
         break;
     case 3:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         func_09A75930_game_task((Unk09A652A0 *)(char *)o, 0x446, 4, 0);
         o->unk120C = 4;
         break;
     case 4:
     default:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         func_09A77750_game_task((Unk09A652A0 *)(char *)o, 0x11);
         break;
     case 5:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         func_09A75930_game_task((Unk09A652A0 *)(char *)o, 0x3E9, 4, 0);
         o->unk15FC = 0x5A;
         o->unk120C = 6;

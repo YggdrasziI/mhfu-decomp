@@ -49,7 +49,7 @@ void func_09AEAD98_game_task(Unk09AC46B0 *p)
             p->unk1D5 = 10;
             func_09AE93E8_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
-        if (bit0(p->unkBC) == 0) {
+        if (bit0(p->unk80.unk10[0].unk2C) == 0) {
             p->unk1D5++;
             func_09AC5228_game_task((UnkObj_A *)p, 0x66, 0, 0);
         }

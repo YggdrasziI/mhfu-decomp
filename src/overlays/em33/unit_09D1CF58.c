@@ -59,7 +59,7 @@ void func_09D1CF58_em33(Unk09AC46B0 *p, s16 arg1) {
         }
         break;
     case 3:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09D1E330_em33((Unk09AC46B0 *)(char *)p);
         }

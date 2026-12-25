@@ -8,6 +8,7 @@
  * helper so that its address is recomputed from the counter.
  */
 
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -71,7 +72,7 @@ extern Alt D_09BD38E8_game_task[];
 extern Rec D_09BD38F0_game_task[];
 
 extern void func_09AC5200_game_task(Obj *);
-extern void func_08863E70(char *, s32, s32, s32, s32);
+extern void func_08863E70(UnkObj_A_80 *, s32, s32, s32, s32);
 
 static inline bool bit1(Obj *o, s32 i) {
     return (o->unkBC[i].unk0 & 1) != 0;
@@ -180,7 +181,7 @@ void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3) {
         o->unk32C[i] = a3;
         r = o->vfunc_20(id);
         if (r != 0) {
-            func_08863E70(o->unk80, r, o->unk32C[i], o->unk334[i], i);
+            func_08863E70((UnkObj_A_80 *)o->unk80, r, o->unk32C[i], o->unk334[i], i);
         }
     }
     o->unk63C = o->unk640[idx].b7;

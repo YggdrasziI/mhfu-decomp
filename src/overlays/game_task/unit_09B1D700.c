@@ -14,7 +14,7 @@ typedef float f32;
 
 extern f32 func_09B1DFB0_game_task(Unk09AC46B0 *);
 extern void func_088606D0(char *, f32, f32, f32);
-extern char *func_0886421C(char *, s32);
+extern char *func_0886421C(UnkObj_A_80 *, s32);
 
 static inline void mtx_identity(float *dst) {
     asm {
@@ -108,7 +108,7 @@ void func_09B1D700_game_task(Unk09AC46B0 *p) {
     f32 d, e, g;
     s32 f;
 
-    s = ((char *)p->unk190);
+    s = ((char *)p->unk80.unk110[0]);
     if (p->unk1E8 == 0x43 || p->unk1E8 == 0x57) {
         t = func_09B1DFB0_game_task(p);
         mtx_identity(m);
@@ -138,7 +138,7 @@ void func_09B1D700_game_task(Unk09AC46B0 *p) {
             rot_y(m, 0.0f);
             rot_z(m, 0.0f);
         }
-        q = func_0886421C(p->unk80, 6);
+        q = func_0886421C(&p->unk80, 6);
         *(f32 *)(q + 0x150) = m[0];
         *(f32 *)(q + 0x154) = m[1];
         *(f32 *)(q + 0x158) = m[2];
@@ -148,7 +148,7 @@ void func_09B1D700_game_task(Unk09AC46B0 *p) {
         *(f32 *)(q + 0x170) = m[8];
         *(f32 *)(q + 0x174) = m[9];
         *(f32 *)(q + 0x178) = m[10];
-        q = func_0886421C(p->unk80, 10);
+        q = func_0886421C(&p->unk80, 10);
         *(f32 *)(q + 0x150) = m[0];
         *(f32 *)(q + 0x154) = m[1];
         *(f32 *)(q + 0x158) = m[2];

@@ -23,7 +23,7 @@ u8 func_088D1BA8(Unk09A652A0 *);
 s32 func_088D1CA8(Unk09A652A0 *);
 s32 func_088D286C(Unk09A652A0 *);
 u8 func_08865CB8(Unk09A652A0 *, s32, s32);
-u8 func_08864408(char *, s32, f32);
+u8 func_08864408(UnkObj_A_80 *, s32, f32);
 void func_09A70498_game_task(Unk09A652A0 *p, s32 mode);
 }
 
@@ -112,14 +112,14 @@ void func_09A70498_game_task(Unk09A652A0 *p, s32 mode)
         switch (p->unk324) {
         case 0x3EA:
         case 0x3F2:
-            if ((u8)func_08864408((char *)p->unk80, 0, 36.0f) == 1) {
+            if ((u8)func_08864408(&p->unk80, 0, 36.0f) == 1) {
                 p->unk612 = 1;
             } else {
                 p->unk612 = 0;
             }
             break;
         case 0x3EB:
-            if ((u8)func_08864408((char *)p->unk80, 0, 24.0f) == 1) {
+            if ((u8)func_08864408(&p->unk80, 0, 24.0f) == 1) {
                 p->unk612 = 0;
             } else {
                 p->unk612 = 1;

@@ -24,14 +24,14 @@ void func_09D22590_em21(Unk09AC46B0 *p) {
         break;
     case 1:
         p->unk1F4 -= 0x200;
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x2B, 0, 0);
         }
         break;
     case 2:
         p->unk1F4 -= 0x200;
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09D1E3D8_em21((Unk09AC46B0 *)(UnkObj_A *)p);
         }

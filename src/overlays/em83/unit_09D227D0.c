@@ -8,18 +8,12 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Ent {
-    char pad[0x3C];
-    u16 flags;
-    char pad2[2];
-} Ent;
-
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09D1E958_em83(Unk09AC46B0 *p, u8 a1, u8 a2);
 extern void func_09D1E8D0_em83(Unk09AC46B0 *p, s32 a1);
 
 static inline s32 is_set(Unk09AC46B0 *p, s32 i) {
-    return (((Ent *)p->unk80)[i].flags & 1) ? 1 : 0;
+    return (p->unk80.unk10[i].unk2C & 1) ? 1 : 0;
 }
 
 void func_09D227D0_em83(Unk09AC46B0 *p) {

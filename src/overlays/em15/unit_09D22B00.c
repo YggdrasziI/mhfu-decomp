@@ -12,7 +12,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
@@ -27,7 +27,7 @@ void func_09D22B00_em15(Unk09AC46B0 *p, s32 arg1) {
         p->unk280 = 0;
         break;
     case 1:
-        if (func_08864348(p->unk80, 0, 112.0f)) {
+        if (func_08864348(&p->unk80, 0, 112.0f)) {
             p->unk1D5 += 1;
             p->unk280 = 2;
             func_08865E40((UnkObj_A *)p);
@@ -54,7 +54,7 @@ void func_09D22B00_em15(Unk09AC46B0 *p, s32 arg1) {
         break;
     case 3:
         p->unk529 = 5;
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09D1EC28_em15((Unk09AC46B0 *)(UnkObj_A *)p);
         }

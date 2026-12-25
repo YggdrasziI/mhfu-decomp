@@ -72,7 +72,7 @@ void func_09A9DFE0_game_task(UnkObj_A *o)
         break;
     case 1:
     default:
-        if (o->unkBC & 1) break;
+        if (o->unk80.unk10[0].unk2C & 1) break;
         func_09A677F8_game_task((UnkObj_A *)(char *)o, 0, 6, 0);
         break;
     }

@@ -31,7 +31,7 @@ void func_09D25900_em40(Unk09AC46B0 *obj) {
         obj->unk523 = 1;
         break;
     case 1:
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             func_09AC5228(obj, 0x60, 0, 0);
         }
         if (--obj->unk77A <= 0) {
@@ -41,7 +41,7 @@ void func_09D25900_em40(Unk09AC46B0 *obj) {
         }
         break;
     case 2:
-        if ((bool)(obj->unkBC & 1) == 0 && obj->unk6DB != 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0 && obj->unk6DB != 0) {
             func_09AC5228(obj, 0x60, 0, 0);
             obj->vfunc_88(2, 0x17, 4);
         }

@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef int s32;
 typedef float f32;
@@ -79,7 +81,7 @@ static inline void vec_tfm4(Vec *dst, Vec *src, Mtx *mtx) {
     }
 }
 
-void func_08863B70(char *arg0, Vec *out, Mtx *mtx) {
+void func_08863B70(UnkObj_A_80 *arg0, Vec *out, Mtx *mtx) {
     Vec r;
     Vec a;
     Vec b;
@@ -92,21 +94,21 @@ void func_08863B70(char *arg0, Vec *out, Mtx *mtx) {
     vec_zero(out);
     mtx_copy(&m, mtx);
     vec_zero((Vec *)&m.m[12]);
-    h = *(s32 *)(*(char **)(arg0 + 0x110) + 0x14C);
+    h = *(s32 *)(arg0->unk110[0] + 0x14C);
     p = (char *)h + 0x150;
-    if (*(s8 *)(arg0 + 0x3E) != 0) {
-        func_0885F8E8(h, (s32)&a, 0, *(f32 *)(arg0 + 0x10), *(f32 *)(arg0 + 0x10) + *(f32 *)(arg0 + 0x14));
-        f = func_08862FE0(p, *(f32 *)(arg0 + 0x34), 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f);
+    if (arg0->unk10[0].unk2E != 0) {
+        func_0885F8E8(h, (s32)&a, 0, arg0->unk10[0].unk0, arg0->unk10[0].unk0 + arg0->unk10[0].unk4);
+        f = func_08862FE0(p, arg0->unk10[0].unk24, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f);
         g = 1.0f - f;
-        func_0885F8E8(*(s32 *)(*(char **)(arg0 + 0x110) + 0x14C), (s32)&b, 1, *(f32 *)(arg0 + 0x20), *(f32 *)(arg0 + 0x20) + *(f32 *)(arg0 + 0x14));
+        func_0885F8E8(*(s32 *)(arg0->unk110[0] + 0x14C), (s32)&b, 1, arg0->unk10[0].unk10, arg0->unk10[0].unk10 + arg0->unk10[0].unk4);
         vec_blend(&b, &a, &r, f, g);
-        if (*(s8 *)(arg0 + 0x3E) > 0) {
+        if (arg0->unk10[0].unk2E > 0) {
             vec_tfm4(out, &r, &m);
         } else {
             vec_set(out, 0.0f, 0.0f, 0.0f, 1.0f);
         }
     } else {
-        func_0885F8E8(h, (s32)&r, 0, *(f32 *)(arg0 + 0x10) - *(f32 *)(arg0 + 0x14), *(f32 *)(arg0 + 0x10));
+        func_0885F8E8(h, (s32)&r, 0, arg0->unk10[0].unk0 - arg0->unk10[0].unk4, arg0->unk10[0].unk0);
         vec_tfm4(out, &r, &m);
     }
 }

@@ -59,7 +59,7 @@ struct VObj {
 extern "C" void func_09AD8638_game_task(UnkObj_A *self);
 extern "C" void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern "C" void func_09AC5520_game_task(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
-extern "C" u8 func_08864348(f32, char *, s32);
+extern "C" u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern "C" void func_08865E40(UnkObj_A *);
 extern "C" void func_09AC8CF8_game_task(UnkObj_A *o, char *ang);
 extern "C" void func_09B05A60_game_task(char *, s8, s8);
@@ -142,7 +142,7 @@ extern "C" void func_09B038F8_game_task(char *o) {
         break;
     case 5:
         H(q, 4)++;
-        if (!func_08864348(40.0f, o + 0x80, 0)) {
+        if (!func_08864348(40.0f, (UnkObj_A_80 *)(o + 0x80), 0)) {
             break;
         }
         B(o, 0x1D5)++;

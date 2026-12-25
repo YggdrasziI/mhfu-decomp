@@ -8,7 +8,7 @@ extern void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 extern void func_09D1FA78_em02(Unk09AC46B0 *p);
 
 static inline u8 flag_bc(Unk09AC46B0 *p) {
-    return (p->unkBC & 1) != 0;
+    return (p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09D22208_em02(Unk09AC46B0 *p) {

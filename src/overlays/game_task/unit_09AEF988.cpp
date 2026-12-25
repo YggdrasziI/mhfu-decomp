@@ -78,7 +78,7 @@ extern "C" void func_09AEF988_game_task(Unk09AC46B0 *p) {
         func_09AC73B0_game_task((UnkObj_A *)p, 1);
         break;
     case 1:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             func_09AC5228_game_task((UnkObj_A *)p, 0x22, 0, 0);
         }

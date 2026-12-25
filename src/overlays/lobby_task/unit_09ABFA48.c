@@ -24,7 +24,7 @@ void func_09ABFA48_lobby_task(UnkObj_A *o) {
         break;
     case 1:
         o->unk482 = 1;
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x28C, 2, 0);
         }
         if (func_09A9F6B0_lobby_task((Unk09B22D70 *)pl, (UnkObj_A *)o) == 1) {
@@ -38,7 +38,7 @@ void func_09ABFA48_lobby_task(UnkObj_A *o) {
         break;
     case 3:
         o->unk482 = 1;
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x28A, 8, 0);
             o->unk414 = 16;
             ++o->unk1D5;

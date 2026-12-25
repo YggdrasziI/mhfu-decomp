@@ -28,13 +28,13 @@ extern Turn D_09D58700_em75;
 
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AD9DD0(UnkObj_A *, char *);
 extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 
 static inline u8 in_range(Unk09AC46B0 *p, f32 a, f32 b) {
-    if (func_08864408(a, p->unk80, 0) != 0 && func_08864408(b, p->unk80, 0) == 0) {
+    if (func_08864408(a, &p->unk80, 0) != 0 && func_08864408(b, &p->unk80, 0) == 0) {
         return 1;
     }
     return 0;
@@ -59,15 +59,15 @@ void func_09D28370_em75(Unk09AC46B0 *p) {
         func_09AD9DD0((UnkObj_A *)p, (char *)t);
         break;
     case 1:
-        if (p->unkBE != 0) {
+        if (p->unk80.unk10[0].unk2E != 0) {
             break;
         }
         if (p->unk324 == 0x3EA) {
-            step = p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f * ((f32)(u32)t->hE / (p->unk9C / 2.0f));
+            step = p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f * ((f32)(u32)t->hE / (p->unk80.unk10[0].unkC / 2.0f));
         } else {
             step = (f32)(u32)t->hC / ((t->end - t->start) / 2.0f) * (p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f);
         }
-        flag = (s32)((p->unkBC & 1) != 0);
+        flag = (s32)((p->unk80.unk10[0].unk2C & 1) != 0);
         d = (u16)(p->unk76A - *(u16 *)&p->unk1F4);
         if (flag == 0) {
             if ((u16)(d + step) < step * 2) {

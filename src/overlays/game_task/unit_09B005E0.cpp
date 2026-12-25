@@ -23,8 +23,8 @@ extern "C" {
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_09AD4318_game_task(Unk09AC46B0 *o, f32 range, f32 height, u16 ang);
 void func_09B049F0_game_task(Unk09AC46B0 *o);
-u8 func_08864408(f32, char *, s32);
-u8 func_08864348(f32, char *, s32);
+u8 func_08864408(f32, UnkObj_A_80 *, s32);
+u8 func_08864348(f32, UnkObj_A_80 *, s32);
 
 void func_09B005E0_game_task(Unk09AC46B0 *obj) {
     UnkObj_A *b = (UnkObj_A *)obj;
@@ -40,7 +40,7 @@ void func_09B005E0_game_task(Unk09AC46B0 *obj) {
         func_09AC5228_game_task(obj, 0x1E, 0, 0);
         break;
     case 1:
-        if ((bool)(b->unkBC & 1) == 0) {
+        if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
             if (func_09AD4318_game_task(obj, 700.0f, 300.0f, 0x78E4) != 0xFF) {
                 d = (u16)(b->unk464 - b->unk1F4);
                 if (d < 0x3000) {
@@ -65,7 +65,7 @@ void func_09B005E0_game_task(Unk09AC46B0 *obj) {
         }
         break;
     case 2:
-        if (b->unkBE == 0) {
+        if (b->unk80.unk10[0].unk2E == 0) {
             b->unk1D5 = b->unk1D5 + 1;
             b->unk414 = (b->unk322 & 3) * 30 + 210;
         }
@@ -77,7 +77,7 @@ void func_09B005E0_game_task(Unk09AC46B0 *obj) {
                 obj->vfunc_88(3, 0, 4);
             } else {
                 b->unk414 = b->unk414 - 1;
-                if (func_08864408(14.0f, b->unk80, 0)) {
+                if (func_08864408(14.0f, &b->unk80, 0)) {
                     if (d < 0x8000) {
                         if (b->unk414 <= 0) {
                             b->unk1D5 = b->unk1D5 + 1;
@@ -103,13 +103,13 @@ void func_09B005E0_game_task(Unk09AC46B0 *obj) {
         }
         break;
     case 4:
-        if ((bool)(b->unkBC & 1) == 0) {
+        if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
             b->unk1D5 = 2;
             func_09AC5228_game_task(obj, 0x20, 0, 0);
         } else {
-            if (func_08864348(6.0f, b->unk80, 0)) {
+            if (func_08864348(6.0f, &b->unk80, 0)) {
                 sub[0xA] = sub[0xA] + 1;
-            } else if (func_08864348(122.0f, b->unk80, 0)) {
+            } else if (func_08864348(122.0f, &b->unk80, 0)) {
                 sub[0xA] = 0;
             }
             if (sub[0xA] != 0) {
@@ -122,7 +122,7 @@ void func_09B005E0_game_task(Unk09AC46B0 *obj) {
         }
         break;
     case 5:
-        if ((bool)(b->unkBC & 1) == 0) {
+        if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
             func_09B049F0_game_task(obj);
         }
         break;

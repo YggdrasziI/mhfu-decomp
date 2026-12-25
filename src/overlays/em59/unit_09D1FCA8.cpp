@@ -85,7 +85,7 @@ void func_09D1FCA8_em59(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        if ((bool)(p->unkBC & 1) == 0) {
+        if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk1D5 += 1;
             if (p->unk299 == 0x1D) {
                 ((Obj *)(UnkObj_A *)p)->vfunc_88(0, 0x23, 1);

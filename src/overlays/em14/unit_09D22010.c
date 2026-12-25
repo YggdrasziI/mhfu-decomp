@@ -8,7 +8,7 @@ typedef int s32;
 typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09D1F4A8_em14(Unk09AC46B0 *, s32);
 extern s32 func_09D1F7F0_em14(Unk09AC46B0 *);
 extern void func_09D1FB30_em14(Unk09AC46B0 *, u8);
@@ -26,7 +26,7 @@ void func_09D22010_em14(Unk09AC46B0 *p) {
         q[0x18] = 0;
         break;
     case 1:
-        if (func_08864348(p->unk80, 0, 70.0f)) {
+        if (func_08864348(&p->unk80, 0, 70.0f)) {
             p->unk1D5 += 1;
             ((char *)p)[0x280] = 2;
             func_09D1F7F0_em14(p);

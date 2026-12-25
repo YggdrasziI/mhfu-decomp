@@ -32,10 +32,10 @@ void func_09D26CF0_em20(Unk09AC46B0 *obj) {
         obj->unk410 &= ~2;
         func_09ABAEF0(obj);
         func_09AC5228(obj, 0x45, 0, 0);
-        func_09C97120(obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk9C / 2.0f));
+        func_09C97120(obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
         break;
     case 1:
-        if ((bool)(obj->unkBC & 1) != 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         obj->unk1D5++;
@@ -48,7 +48,7 @@ void func_09D26CF0_em20(Unk09AC46B0 *obj) {
         }
         break;
     case 3:
-        if ((bool)(obj->unkBC & 1) != 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         obj->unk1D5++;

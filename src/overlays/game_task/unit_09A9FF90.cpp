@@ -75,7 +75,7 @@ void func_09A9FF90_game_task(Unk09A652A0 *p, s32 a1) {
                 return;
             }
             if (a1 == 0) {
-                if (!(p->unkBC & 1)) {
+                if (!(p->unk80.unk10[0].unk2C & 1)) {
                     func_09AAA290_game_task(p, *(s8 *)&p->unk1D7);
                 }
             } else {

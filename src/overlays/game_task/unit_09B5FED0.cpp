@@ -101,7 +101,7 @@ extern "C" void func_09B5FED0_game_task(Unk09AC46B0 *self) {
         break;
     case 3:
         self->unk1F4 += 0x26A;
-        if ((bool)(self->unkBC & 1) == 0) {
+        if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D5 += 1;
             func_09AC5228_game_task((UnkObj_A *)self, 0xE, 6, 0);
             *(s32 *)&self->unk5D0 = 0x461AC400;
@@ -113,7 +113,7 @@ extern "C" void func_09B5FED0_game_task(Unk09AC46B0 *self) {
         v = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
         t = self->unk1F4;
         self->unk1F4 = t + ((v - t) >> 4);
-        if ((bool)(self->unkBC & 1) == 0) {
+        if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D5 += 1;
             func_09AC5228_game_task((UnkObj_A *)self, 0xF, 10, 0);
             self->unk414 = 0x5A;

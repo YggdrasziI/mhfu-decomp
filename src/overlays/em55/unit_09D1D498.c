@@ -31,7 +31,7 @@ void func_09D1D498_em55(UnkObj_A *self) {
         func_08813B34(D_089CBBE4);
         break;
     case 1:
-        if ((s32)((self->unkBC & 1) != 0) == 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (self->unk1D5)++;
             self->unk280 = 3;
             func_09D1AD68_em55(self);

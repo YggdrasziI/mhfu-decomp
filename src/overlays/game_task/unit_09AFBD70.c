@@ -13,8 +13,8 @@ typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
 
-extern u8 func_08864348(char *, s32, f32);
-extern char *func_0886421C(char *, s32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
+extern char *func_0886421C(UnkObj_A_80 *, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, Vec3 *, s32, s32, s32);
 
@@ -25,8 +25,8 @@ void func_09AFBD70_game_task(Unk09AC46B0 *o, s32 n, s32 id, s32 node) {
     if (o->unk4B0 != 1.0f && f == 2.0f) {
         f *= o->unk4B0;
     }
-    if (func_08864348(o->unk80, 0, f)) {
-        Vec3 *src = (Vec3 *)(func_0886421C(o->unk80, node) + 0x100);
+    if (func_08864348(&o->unk80, 0, f)) {
+        Vec3 *src = (Vec3 *)(func_0886421C(&o->unk80, node) + 0x100);
         v[0] = src->x;
         v[1] = src->y;
         v[2] = src->z;

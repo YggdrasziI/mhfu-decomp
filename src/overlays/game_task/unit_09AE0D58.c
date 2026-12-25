@@ -46,7 +46,7 @@ void func_09AE0D58_game_task(Unk09AC46B0 *p, s32 count) {
         } else {
             p->unk1F4 += step;
         }
-        if (!(u8)((p->unkBC & 1) != 0)) {
+        if (!(u8)((p->unk80.unk10[0].unk2C & 1) != 0)) {
             if (--p->unk414 <= 0) {
                 func_09AE0AD0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
             }

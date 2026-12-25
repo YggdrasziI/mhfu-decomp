@@ -21,8 +21,8 @@ typedef struct Vec {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern u8 func_08864348(char *, s32, float);
-extern u8 func_08864408(char *, s32, float);
+extern u8 func_08864348(UnkObj_A_80 *, s32, float);
+extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C6F370(float, UnkObj_A *, s32, s32);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
@@ -33,7 +33,7 @@ extern void func_09AF1728_game_task(Unk09AC46B0 *, u8);
 extern void func_09AF17F0_game_task(Unk09AC46B0 *);
 extern void func_09AF1990_game_task(Unk09AC46B0 *, s32);
 
-#define KEY(k) func_08864348(p->unk80, 0, k)
+#define KEY(k) func_08864348(&p->unk80, 0, k)
 #define RND() (0.0005f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))
 
 void func_09AE6BA0_game_task(Unk09AC46B0 *p) {
@@ -98,7 +98,7 @@ void func_09AE6BA0_game_task(Unk09AC46B0 *p) {
             func_09AF1990_game_task(p, 6);
         }
         if ((s32)((p->unk638 & 0x20) != 0) != 0) {
-            if (func_08864408(p->unk80, 0, 2.0f) != 0 && func_08864408(p->unk80, 0, 78.0f) == 0) {
+            if (func_08864408(&p->unk80, 0, 2.0f) != 0 && func_08864408(&p->unk80, 0, 78.0f) == 0) {
                 b = 1;
             } else {
                 b = 0;
@@ -121,7 +121,7 @@ void func_09AE6BA0_game_task(Unk09AC46B0 *p) {
             func_09AF1990_game_task(p, 8);
         }
         if ((s32)((p->unk638 & 0x20) != 0) != 0) {
-            if (func_08864408(p->unk80, 0, 2.0f) != 0 && func_08864408(p->unk80, 0, 78.0f) == 0) {
+            if (func_08864408(&p->unk80, 0, 2.0f) != 0 && func_08864408(&p->unk80, 0, 78.0f) == 0) {
                 b = 1;
             } else {
                 b = 0;
@@ -219,7 +219,7 @@ void func_09AE6BA0_game_task(Unk09AC46B0 *p) {
             func_09AF1990_game_task(p, 0x10);
         }
         if ((s32)((p->unk638 & 0x20) != 0) != 0) {
-            if (func_08864408(p->unk80, 0, 6.0f) != 0 && func_08864408(p->unk80, 0, 38.0f) == 0) {
+            if (func_08864408(&p->unk80, 0, 6.0f) != 0 && func_08864408(&p->unk80, 0, 38.0f) == 0) {
                 b = 1;
             } else {
                 b = 0;

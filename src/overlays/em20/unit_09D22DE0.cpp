@@ -12,7 +12,7 @@ typedef short s16;
 
 extern "C" {
 extern void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 void func_09D22DE0_em20(Unk09AC46B0 *o);
 }
 
@@ -28,7 +28,7 @@ void func_09D22DE0_em20(Unk09AC46B0 *o)
         break;
     case 1:
         o->unk35E = 5;
-        if (func_08864348(350.0f, o->unk80, 0)) {
+        if (func_08864348(350.0f, &o->unk80, 0)) {
             o->unk1D5++;
         }
         break;

@@ -39,7 +39,7 @@ void func_09AA3F90_game_task(UnkObj_A *arg0) {
     case 1:
         break;
     }
-    if ((arg0->unkBC & 1) == 0) {
+    if ((arg0->unk80.unk10[0].unk2C & 1) == 0) {
         func_09A677F8_game_task(arg0, 0, 6, 0);
     }
 }

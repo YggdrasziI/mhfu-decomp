@@ -36,7 +36,7 @@ void func_09D23290_em02(Unk09AC46B0 *o) {
                 o->unk414 = 10;
             }
         }
-        if ((u8)((o->unkBC & 1) != 0) == 0) {
+        if ((u8)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228(o, 0x20, 0, 0);
             o->unk414 = 10;
@@ -50,7 +50,7 @@ void func_09D23290_em02(Unk09AC46B0 *o) {
                 o->unk414 = 10;
             }
         }
-        if ((u8)((o->unkBC & 1) != 0) == 0) {
+        if ((u8)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228(o, 0x20, 0, 0);
             o->unk414 = 10;
@@ -64,7 +64,7 @@ void func_09D23290_em02(Unk09AC46B0 *o) {
                 o->unk414 = 10;
             }
         }
-        if ((u8)((o->unkBC & 1) != 0) == 0) {
+        if ((u8)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->vfunc_88(2, 0xF, 4);
         }

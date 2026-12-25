@@ -28,7 +28,7 @@ void func_09A9D9D0_game_task(UnkObj_A *p) {
         break;
     default:
     case 1:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
                 func_09A67778_game_task(p, 0, 0x18, 0xC);
             } else {

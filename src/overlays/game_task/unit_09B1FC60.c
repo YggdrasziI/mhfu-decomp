@@ -22,7 +22,7 @@ void func_09B1FC60_game_task(Unk09AC46B0 *e) {
         func_09AC73B0_game_task((UnkObj_A *)e, 0);
         break;
     case 1:
-        if ((s32)((e->unkBC & 1) != 0) != 0) {
+        if ((s32)((e->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         (e->unk1D5)++;

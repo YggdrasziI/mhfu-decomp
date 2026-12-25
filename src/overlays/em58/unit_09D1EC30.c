@@ -28,7 +28,7 @@ void func_09D1EC30_em58(Unk09AC46B0 *o, s32 flag) {
         func_09ABAEF0((UnkObj_A *)o);
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             if (flag == 0) {
                 func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)o);
             } else {

@@ -18,12 +18,12 @@ extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
 extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09A677F8_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_08812F90(Unk089CBBE4 *, s32, Unk09A652A0 *);
 
 static inline s32 in_range(char *anim, f32 from, f32 to) {
-    if (func_08864408(from, anim, 0) != 0 && func_08864408(to, anim, 0) == 0) {
+    if (func_08864408(from, (UnkObj_A_80 *)anim, 0) != 0 && func_08864408(to, (UnkObj_A_80 *)anim, 0) == 0) {
         return 1;
     }
     return 0;
@@ -44,17 +44,17 @@ void func_09BB44A0_game_task(Unk09A652A0 *p) {
     case 1:
     default:
         if (p->unk1D6 != 0) {
-            if (func_08864408(42.0f, (char *)p->unk80, 0) != 0) {
+            if (func_08864408(42.0f, &p->unk80, 0) != 0) {
                 p->vfunc_6C(1, 0xB, 0xC);
             }
-        } else if ((u8)in_range((char *)p->unk80, 10.0f, 40.0f)) {
+        } else if ((u8)in_range((char *)&p->unk80, 10.0f, 40.0f)) {
             if (p->unk1D6 == 0 && flag614(p, 1) == 0) {
                 if ((u32)(p->unk1120 - 1) < 3) {
                     p->unk1D6 = 1;
                 }
             }
         }
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task(p, 0, 4, 0);
         }
         break;

@@ -13,14 +13,14 @@ typedef float f32;
 
 extern "C" {
 
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
 extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A677F8_game_task(Unk09A652A0 *, s32, s32, s32);
 
 static inline s32 in_frames(Unk09A652A0 *o, f32 lo, f32 hi) {
     s32 r;
-    if (func_08864408(lo, (char *)o->unk80, 0) != 0 && func_08864408(hi, (char *)o->unk80, 0) == 0) {
+    if (func_08864408(lo, &o->unk80, 0) != 0 && func_08864408(hi, &o->unk80, 0) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -39,7 +39,7 @@ void func_09BA5FE0_game_task(Unk09A652A0 *o) {
     case 1:
     default:
         if (o->unk1D6 != 0) {
-            if (func_08864408(32.0f, (char *)o->unk80, 0) != 0) {
+            if (func_08864408(32.0f, &o->unk80, 0) != 0) {
                 o->vfunc_6C(1, 0x12, 0xC);
             }
         } else if ((u8)in_frames(o, 2.0f, 60.0f) && o->unk1D6 == 0 && (s32)((o->unk614 & 1) != 0) == 0) {
@@ -47,7 +47,7 @@ void func_09BA5FE0_game_task(Unk09A652A0 *o) {
                 o->unk1D6 = 1;
             }
         }
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task(o, 0, 0xA, 0);
         }
         break;

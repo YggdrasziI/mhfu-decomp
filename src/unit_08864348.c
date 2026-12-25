@@ -3,38 +3,28 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    char pad0[0x10];
-    float unk10;
-    float unk14;
-    float unk18;
-    float unk1C;
-    char pad20[0x1C];
-    u16 unk3C;
-    s8 unk3E;
-    char pad3F[1];
-} Entry;
-
-u8 func_08864348(Entry *arg0, s32 arg1, float arg2) {
+u8 func_08864348(UnkObj_A_80 *arg0, s32 arg1, float arg2) {
     float lo;
     float end;
     float lim;
     s32 wrapped = 0;
 
-    if (arg0->unk3E != 0) {
+    if (arg0->unk10[0].unk2E != 0) {
         return 0;
     }
-    lo = arg0[arg1].unk10;
-    end = lo + arg0[arg1].unk14;
-    lim = arg0[arg1].unk1C;
+    lo = arg0->unk10[arg1].unk0;
+    end = lo + arg0->unk10[arg1].unk4;
+    lim = arg0->unk10[arg1].unkC;
     if (end > lim) {
-        if (arg0[arg1].unk3C & 2) {
-            end = arg0[arg1].unk18 + (end - lim);
+        if (arg0->unk10[arg1].unk2C & 2) {
+            end = arg0->unk10[arg1].unk8 + (end - lim);
             wrapped = 1;
         } else {
             end = lim;

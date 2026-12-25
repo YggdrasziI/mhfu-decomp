@@ -34,7 +34,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern void func_088D18F0(char *arg0, float *arg1, s32 arg2);
 extern void func_088D1978(Unk09A652A0 *arg0, u16 arg1);
@@ -100,7 +100,7 @@ void func_088D168C(Unk09A652A0 *arg0) {
         return;
     }
     case 0x1A2:
-        if (!func_08864408(118.0f, arg0->unk80, 0)) {
+        if (!func_08864408(118.0f, &arg0->unk80, 0)) {
             VecC *pr = &rot;
             pr->setyz(3.1415927f);
             VecC *pp = &pos;

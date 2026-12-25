@@ -318,7 +318,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
         }
         break;
     case 4:
-        if ((s32)((func_088DCEBC(D_09A4F0C4, 5)->unkBC & 1) != 0) == 0) {
+        if ((s32)((func_088DCEBC(D_09A4F0C4, 5)->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_0884D790(D_089CC01C, 0x10, 1);
             func_08882B68(D_08A62D8C, 0x10);
             o->unk8D = 5;

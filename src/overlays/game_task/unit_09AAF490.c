@@ -50,7 +50,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 
-extern u8 func_08864408(char *, s32, float);
+extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern s32 func_09CAE770(s32, s32, s32, s32, s32, s32, s16, Vec *, char *, char *, char *, char *);
@@ -78,7 +78,7 @@ static inline void vec_zero(Vec *dst) {
 }
 
 static inline u8 in_window(char *anim, f32 a, f32 b) {
-    if ((u8)func_08864408(anim, 0, a) != 0 && (u8)func_08864408(anim, 0, b) == 0) {
+    if ((u8)func_08864408((UnkObj_A_80 *)anim, 0, a) != 0 && (u8)func_08864408((UnkObj_A_80 *)anim, 0, b) == 0) {
         return 1;
     }
     return 0;

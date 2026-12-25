@@ -224,7 +224,7 @@ static inline u8 flag1000(UnkObj_A *p) {
 }
 
 static inline u8 playing(UnkObj_A *p) {
-    return (p->unkBC & 1) != 0;
+    return (p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09AC4938_lobby_task(UnkObj_A *obj) {

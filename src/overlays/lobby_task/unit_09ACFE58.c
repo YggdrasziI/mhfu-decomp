@@ -180,7 +180,7 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 2:
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             Vec d;
             f32 z;
 
@@ -216,7 +216,7 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 5:
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             Vec d;
             f32 z;
 
@@ -240,7 +240,7 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 7:
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             Vec d;
             f32 z;
 
@@ -356,13 +356,13 @@ void func_09ACFE58_lobby_task(UnkObj_A *o) {
         }
         break;
     case 15:
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             func_09ABD108_lobby_task((UnkObj_A *)o, 0x442, 4, 0, 0);
             o->unk1D5++;
         }
         break;
     case 16:
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             func_09C1C048(D_09CFB898);
             o->unk1D5++;
         }

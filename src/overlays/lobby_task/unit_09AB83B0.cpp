@@ -30,7 +30,7 @@ extern void func_08860EC0(Unk08A62C58 *, char *);
 extern void func_08861184(Unk08A62C58 *, s8);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern void func_088641C0(char *);
+extern void func_088641C0(UnkObj_A_80 *);
 extern void func_0886477C(char *, char *, char *, s32);
 extern void func_09AB8780_lobby_task(UnkObj_A *);
 extern void func_09ABACF8_lobby_task(UnkObj_A *, Mat *, s16);
@@ -77,7 +77,7 @@ void func_09AB83B0_lobby_task(char *arg0) {
     Mat *m;
     s32 n;
 
-    func_088641C0(arg0 + 0x80);
+    func_088641C0((UnkObj_A_80 *)(arg0 + 0x80));
     if ((s32)((*(s32 *)(arg0 + 4) & 3) != 0) == 0 || *(u8 *)(arg0 + 0x230) == 0) {
         return;
     }

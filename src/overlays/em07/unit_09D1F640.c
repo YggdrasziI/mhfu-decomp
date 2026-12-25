@@ -60,7 +60,7 @@ void func_09D1F640_em07(Unk09AC46B0 *o) {
         ang[1] = o->unk1F4;
         ang[2] = 0;
         func_09AC8CF8((UnkObj_A *)o, (char *)ang);
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             func_09D1EC00_em07((Unk09AC46B0 *)(UnkObj_A *)o);
         }

@@ -20,8 +20,8 @@ extern Unk09C18FD0 *D_09C18FD0;
 extern UnkRec1D0_A D_09BB89B0[];
 extern char D_09D2DB80_em17[];
 extern char D_09D2DB82_em17[];
-extern u8 func_08864348(f32, char *, s32);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
@@ -32,7 +32,7 @@ extern void func_09D2B860_em17(Unk09AC46B0 *);
 
 static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
     s32 r;
-    if (func_08864408(a, p->unk80, 0) != 0 && func_08864408(b, p->unk80, 0) == 0) {
+    if (func_08864408(a, &p->unk80, 0) != 0 && func_08864408(b, &p->unk80, 0) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -44,7 +44,7 @@ static inline u8 frame_scaled(Unk09AC46B0 *p, f32 t) {
     if (p->unk4B0 != 1.0f && t == 2.0f) {
         t *= p->unk4B0;
     }
-    return func_08864348(t, p->unk80, 0);
+    return func_08864348(t, &p->unk80, 0);
 }
 
 void func_09D22C00_em17(Unk09AC46B0 *p, s32 idx) {
@@ -71,11 +71,11 @@ void func_09D22C00_em17(Unk09AC46B0 *p, s32 idx) {
         if (window(p, 208.0f, 268.0f) && (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(p->unk220 / D_09BB89B0[p->unk1E8].unk40[0], (UnkObj_A *)p, 0x1A, 1);
         }
-        if (func_08864348(136.0f, p->unk80, 0)) {
+        if (func_08864348(136.0f, &p->unk80, 0)) {
             func_09D2B860_em17(p);
             func_09B63E40(D_09C18FD0, p, 0x22, 4, 1, 0, 0, 8);
         }
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x72, 0, 0);
@@ -85,7 +85,7 @@ void func_09D22C00_em17(Unk09AC46B0 *p, s32 idx) {
         if (p->unk1E8 == 0x16 && frame_scaled(p, (f32)(u32)*(u16 *)(D_09D2DB80_em17 + idx * 4))) {
             func_09B63D30(D_09C18FD0, p, 0x22, 0xD, 0, *(u16 *)(D_09D2DB82_em17 + idx * 4), 0);
         }
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;
             p->unk1D5 += 1;
             func_09D1E7B8_em17((Unk09AC46B0 *)(UnkObj_A *)p);

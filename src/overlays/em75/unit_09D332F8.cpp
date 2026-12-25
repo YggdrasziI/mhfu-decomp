@@ -57,7 +57,7 @@ void func_09D332F8_em75(Unk09AC46B0 *o) {
         break;
     case 1:
         o->unk5F0 = 5;
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk1D5++;
         func_09AC93D8(o);
         o->unk410 &= ~1;
@@ -87,7 +87,7 @@ void func_09D332F8_em75(Unk09AC46B0 *o) {
         }
         break;
     case 0x63:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk280 = 0;
         func_09D26158_em75(o, 0, 0);
         o->unk460 = o->unk298;

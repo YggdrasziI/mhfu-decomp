@@ -4,6 +4,7 @@
 /* Poses the bones of a menu model by kind (+0x10F1), then updates its
  * matrices. Names are hypotheses. */
 
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -115,8 +116,8 @@ extern V4 D_09B08480_lobby_task[];
 extern V4 D_09B08520_lobby_task[];
 
 extern void func_088D2E18(char *, char *, Mtx *, Mtx *);
-extern void func_088640F8(char *, char *, f32, f32, f32);
-extern void func_088641C0(char *);
+extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
+extern void func_088641C0(UnkObj_A_80 *);
 
 void func_09AB7428_lobby_task(char *o) {
     Vec pos;
@@ -238,8 +239,8 @@ void func_09AB7428_lobby_task(char *o) {
         }
         break;
     }
-    func_088640F8(mdl, 0, 1.0f, 1.0f, 1.0f);
-    func_088641C0(mdl);
+    func_088640F8((UnkObj_A_80 *)mdl, 0, 1.0f, 1.0f, 1.0f);
+    func_088641C0((UnkObj_A_80 *)mdl);
 }
 
 }

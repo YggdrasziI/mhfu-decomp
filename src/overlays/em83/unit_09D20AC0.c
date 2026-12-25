@@ -53,7 +53,7 @@ void func_09D20AC0_em83(Unk09AC46B0 *o) {
         }
         break;
     case 2:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             func_09D1E8D0_em83(o, 0);
         }

@@ -43,7 +43,7 @@ s32 func_09B0C678_game_task(Unk09AC46B0 *self, char *arg1) {
                     }
                     break;
                 }
-                self->unk244 = (p[1] - p[-1]) / ((cur - p[-2]) / self->unk94);
+                self->unk244 = (p[1] - p[-1]) / ((cur - p[-2]) / self->unk80.unk10[0].unk4);
                 i = 0;
             }
         } while (i != 0);

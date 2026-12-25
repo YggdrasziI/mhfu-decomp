@@ -37,7 +37,7 @@ typedef struct Mtx {
 
 extern Unk09D19760 *D_09D19760;
 
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_088D18F0(char *, float *, s32);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern char *func_08865F68(UnkObj_A *, s32);
@@ -306,25 +306,25 @@ void func_09A981D8_game_task(Unk09A652A0 *o, u16 mode) {
     n = 1;
     switch (mode) {
     case 0x320:
-        if (!func_08864408(26.0f, (char *)o->unk80, 0)) {
+        if (!func_08864408(26.0f, &o->unk80, 0)) {
             return;
         }
         flag = 0;
         break;
     case 0x321:
-        if (func_08864408(106.0f, (char *)o->unk80, 0)) {
+        if (func_08864408(106.0f, &o->unk80, 0)) {
             return;
         }
-        if (func_08864408(96.0f, (char *)o->unk80, 0)) {
+        if (func_08864408(96.0f, &o->unk80, 0)) {
             n = 0;
         }
         flag = 1;
         break;
     case 0x322:
-        if (func_08864408(100.0f, (char *)o->unk80, 0)) {
+        if (func_08864408(100.0f, &o->unk80, 0)) {
             return;
         }
-        if (func_08864408(70.0f, (char *)o->unk80, 0)) {
+        if (func_08864408(70.0f, &o->unk80, 0)) {
             n = 2;
         }
         flag = 1;

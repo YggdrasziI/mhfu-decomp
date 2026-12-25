@@ -8,7 +8,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, char *, s32, s32, s32);
 
@@ -16,7 +16,7 @@ s32 func_09C558C0_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2) {
     s32 var_s0;
 
     var_s0 = 0;
-    if (func_08864348((float)arg1, arg0->unk80, 0)) {
+    if (func_08864348((float)arg1, &arg0->unk80, 0)) {
         var_s0 = func_08865F8C((UnkObj_A *)(char *)arg0, arg2, 0, func_08866284((UnkObj_A *)(char *)arg0), 0, (char *)arg0 + 0x200, 0x10,
                                arg0->unk40C, 0);
     }

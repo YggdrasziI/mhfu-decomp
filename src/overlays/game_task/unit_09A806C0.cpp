@@ -101,7 +101,7 @@ extern "C" s32 func_09A806C0_game_task(Unk09A652A0 *o) {
                 o->unk13CB = 1;
                 o->unk204 = o->unk2CC;
             }
-            if ((bool)(o->unkBC & 1) == 0) {
+            if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
                 o->unk240 = 0.0f;
                 o->unk248 = 0.0f;
                 o->unk250 = 0.0f;
@@ -120,7 +120,7 @@ extern "C" s32 func_09A806C0_game_task(Unk09A652A0 *o) {
                 o->unk13CB = 1;
                 o->unk204 = o->unk2CC;
             }
-            if ((bool)(o->unkBC & 1) == 0) {
+            if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
                 o->unk240 = 0.0f;
                 o->unk248 = 0.0f;
                 o->unk250 = 0.0f;
@@ -133,7 +133,7 @@ extern "C" s32 func_09A806C0_game_task(Unk09A652A0 *o) {
         }
         break;
     case 3:
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk120C = 0;
             done = 1;
         }
@@ -146,7 +146,7 @@ extern "C" s32 func_09A806C0_game_task(Unk09A652A0 *o) {
                 o->unk13CB = 1;
                 o->unk204 = o->unk2CC;
             }
-            if ((bool)(o->unkBC & 1) == 0) {
+            if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
                 o->unk120C = 0;
                 done = 1;
             }

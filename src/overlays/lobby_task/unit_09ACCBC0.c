@@ -35,7 +35,7 @@ void func_09ACCBC0_lobby_task(UnkObj_A *self) {
         self->unk1D6 += 1;
         break;
     case 2:
-        if ((self->unkBC & 1) == 0) {
+        if ((self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D6 -= 1;
         }
         break;

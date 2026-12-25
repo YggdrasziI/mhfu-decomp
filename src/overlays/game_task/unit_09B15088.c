@@ -16,7 +16,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern u8 func_08864348(char *, s32, float);
+extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09B64480_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 
 void func_09B15088_game_task(Unk09AC46B0 *p) {
@@ -27,7 +27,7 @@ void func_09B15088_game_task(Unk09AC46B0 *p) {
     }
     switch (*(s16 *)(s + 6)) {
     case 0x3F2:
-        if (func_08864348(p->unk80, 0, 12.0f)) {
+        if (func_08864348(&p->unk80, 0, 12.0f)) {
             if (p->unk1E8 == 0x50) {
                 func_09B64480_game_task(D_09C18FD0_game_task, p, 0x14);
             } else {

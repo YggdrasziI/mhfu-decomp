@@ -17,7 +17,7 @@ extern s32 D_09B0866C_lobby_task[3];
 extern s32 D_09B08678_lobby_task;
 extern s32 D_09B0867C_lobby_task;
 extern s32 func_08858184(Unk089CC438 *, s32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
@@ -29,7 +29,7 @@ void func_09ABE560_lobby_task(char *o, UnkObj_A *a1, f32 frame) {
     s32 id;
     s32 kind;
 
-    if (func_08864348(o + 0x80, 0, frame) && func_08865BAC((UnkObj_A *)o) == 1) {
+    if (func_08864348((UnkObj_A_80 *)(o + 0x80), 0, frame) && func_08865BAC((UnkObj_A *)o) == 1) {
         if (D_089CC438->unk4A0.unk69CFC == 2) {
             if (*(u8 *)(rec + 0x2C) == 1) {
                 kind = D_09B08678_lobby_task;

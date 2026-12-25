@@ -19,7 +19,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk09A652A0 *, u8);
@@ -39,7 +39,7 @@ void func_09A81CF0_game_task(Unk09A652A0 *arg0)
         arg0->unk15FC = 0xF0;
         break;
     case 1:
-        if (func_08864348(arg0->unk80, 0, 168.0f)) {
+        if (func_08864348(&arg0->unk80, 0, 168.0f)) {
             arg0->unk120C = 2;
         }
         break;
@@ -64,7 +64,7 @@ void func_09A81CF0_game_task(Unk09A652A0 *arg0)
     }
     case 3:
     default:
-        if ((s32)((arg0->unkBC & 1) != 0) == 0) {
+        if ((s32)((arg0->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09A77750_game_task((Unk09A652A0 *)arg0, 0x11);
         }
         break;

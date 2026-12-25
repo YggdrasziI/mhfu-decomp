@@ -54,7 +54,7 @@ void func_09AC8A48_lobby_task(UnkObj_A *self) {
         func_09C97E60((UnkObj_A *)self, 0);
         break;
     case 1:
-        if ((self->unkBC & 1) == 0) {
+        if ((self->unk80.unk10[0].unk2C & 1) == 0) {
             func_09ABD108_lobby_task((UnkObj_A *)self, 0x3EF, 6, 0, 0);
             self->unk1D5++;
             self->unk414 = 100;
@@ -75,7 +75,7 @@ void func_09AC8A48_lobby_task(UnkObj_A *self) {
         }
         break;
     case 3:
-        if ((self->unkBC & 1) == 0) {
+        if ((self->unk80.unk10[0].unk2C & 1) == 0) {
             func_09ABD3B8_lobby_task((UnkObj_A *)self, 0, 0x8D);
             self->unk4F2 = 0x10;
         }

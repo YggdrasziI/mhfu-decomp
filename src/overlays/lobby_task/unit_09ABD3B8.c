@@ -38,6 +38,6 @@ void func_09ABD3B8_lobby_task(UnkObj_A *self, s32 a, u16 b) {
     self->unk1D6 = 0;
     self->unk1D7 = 0;
     func_09ABD480_lobby_task(self, 0);
-    self->unk94 = 2.0f;
-    *(f32 *)((char *)self + 0xD4) = 2.0f;
+    self->unk80.unk10[0].unk4 = 2.0f;
+    self->unk80.unk10[1].unk4 = 2.0f;
 }

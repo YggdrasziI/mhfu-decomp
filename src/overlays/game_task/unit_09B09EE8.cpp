@@ -32,7 +32,7 @@ struct Arg {
 extern "C" {
 
 void func_08865E40(Unk09AC46B0 *p);
-u8 func_08864408(f32, char *, s32);
+u8 func_08864408(f32, UnkObj_A_80 *, s32);
 void func_09ABAEF0_game_task(Unk09AC46B0 *p);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, IVec *ang);
@@ -52,7 +52,7 @@ void func_09B09EE8_game_task(Unk09AC46B0 *p, Arg *a) {
         func_09ABAEF0_game_task(p);
         break;
     case 1:
-        if (func_08864408(10.0f, (char *)p->unk80, 0)) {
+        if (func_08864408(10.0f, &p->unk80, 0)) {
             p->unk280 = 2;
             func_09AC8DE0_game_task(p, &a->ang);
             if (p->unk204 <= p->unk2CC) {
@@ -63,7 +63,7 @@ void func_09B09EE8_game_task(Unk09AC46B0 *p, Arg *a) {
         }
         break;
     case 2:
-        if (((p->unkBC & 1) != 0) == 0) {
+        if (((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->vfunc_88(0, 6, 0);
         }
         break;

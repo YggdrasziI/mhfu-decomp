@@ -88,7 +88,7 @@ void func_09AAB890_lobby_task(UnkObj_A *p) {
         } else {
             func_09AB13C0_lobby_task(p);
         }
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             func_09AAEE70_lobby_task(p, 0, 0xA, 0);
         }
         break;

@@ -25,14 +25,14 @@ extern "C" void func_09D1B360_em33(Unk09AC46B0 *p) {
         func_09AC5228((UnkObj_A *)p, 0xD, 0, 0);
         break;
     case 1:
-        if ((bool)(p->unkBC & 1) != 0) {
+        if ((bool)(p->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         p->unk1D5 = p->unk1D5 + 1;
         func_09AC5228((UnkObj_A *)p, 0xE, 0, 0x1A);
         break;
     case 2:
-        if ((bool)(p->unkBC & 1) != 0) {
+        if ((bool)(p->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         p->unk1D5 = p->unk1D5 + 1;

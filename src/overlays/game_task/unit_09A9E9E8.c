@@ -35,7 +35,7 @@ void func_09A9E9E8_game_task(UnkObj_A *obj) {
         break;
     case 3:
     default:
-        if (!(obj->unkBC & 1)) {
+        if (!(obj->unk80.unk10[0].unk2C & 1)) {
             func_09A6A1D0_game_task((UnkObj_A *)obj, obj->unk62E);
             func_09A677F8_game_task((UnkObj_A *)obj, 0, 6, 0);
         }

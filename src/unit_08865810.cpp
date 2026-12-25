@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -30,7 +31,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern void func_08863DF4(Anim *, s32, u32, s32, float);
+extern void func_08863DF4(UnkObj_A_80 *, s32, u32, s32, float);
 
 void func_08865810(Obj *arg0, s32 arg1, s32 arg2, s32 arg3, float arg4) {
     u32 i;
@@ -38,10 +39,10 @@ void func_08865810(Obj *arg0, s32 arg1, s32 arg2, s32 arg3, float arg4) {
     if (arg3 == -1) {
         for (i = 0; i < arg0->unk1A2; i++) {
             arg2 = arg0->vfunc_20(arg1 + (s32) (i * 200));
-            func_08863DF4(&arg0->unk80, arg2, (u32) arg4, i, 0.0f);
+            func_08863DF4((UnkObj_A_80 *)&arg0->unk80, arg2, (u32) arg4, i, 0.0f);
         }
     } else {
-        func_08863DF4(&arg0->unk80, arg2, (u32) arg4, arg3, 0.0f);
+        func_08863DF4((UnkObj_A_80 *)&arg0->unk80, arg2, (u32) arg4, arg3, 0.0f);
     }
 }
 

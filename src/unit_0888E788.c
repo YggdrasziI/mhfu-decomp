@@ -45,7 +45,7 @@ void func_0888E788(char *arg0, Vec *out, s32 *src) {
     switch (*(u8 *)(arg0 + 0xE9)) {
     case 2:
     {
-        char *b = *(char * *)&g->unk190;
+        char *b = *(char * *)&g->unk80.unk110[0];
         s32 i = *(u8 *)(sub + 0x4B);
 
         xform(out, b + i * 0x250 + 0xD0);

@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern s32 func_09B28E50(UnkObj_A *);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 
 typedef struct Obj {
     char pad0[0xC];
@@ -36,7 +36,7 @@ s32 func_09CACB38_game_sub(Obj *o)
 
     if (((u8)func_09B28E50((UnkObj_A *)own) == 1 && hit == 1)
         || ((s32)((*(u32 *)(own + 0x638) & 0x20) != 0) == 0 && *(u16 *)(own + 0x324) == 0x40F
-            && (u8)func_08864408(70.0f, own + 0x80, 0) == 0)
+            && (u8)func_08864408(70.0f, (UnkObj_A_80 *)(own + 0x80), 0) == 0)
         || ((s32)((*(u32 *)(own + 0x638) & 0x20) != 0) == 1 && hit == 1))
         return 1;
     return 0;

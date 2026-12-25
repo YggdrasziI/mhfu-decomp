@@ -18,8 +18,8 @@ typedef float f32;
 extern "C" {
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
-u8 func_08864348(f32, char *, s32);
-u8 func_08864408(f32, char *, s32);
+u8 func_08864348(f32, UnkObj_A_80 *, s32);
+u8 func_08864408(f32, UnkObj_A_80 *, s32);
 void func_09ACB610(Unk09AC46B0 *o, s32 a1, s32 a2, s32 a3);
 void func_09AC8DE0(Unk09AC46B0 *o, char *a1);
 u8 func_09AD9B50(Unk09AC46B0 *o, u16 a1, s32 a2);
@@ -76,13 +76,13 @@ extern "C" void func_09D24420_em82(Unk09AC46B0 *obj, s32 a1, s32 a2, s32 a3) {
         }
         break;
     case 1:
-        if (func_08864348(52.0f, (char *)obj->unk80, 0)) {
+        if (func_08864348(52.0f, &obj->unk80, 0)) {
             func_09ACB610(obj, 0x5C, 0x23, 0);
         }
-        if (func_08864408(30.0f, (char *)obj->unk80, 0)) {
+        if (func_08864408(30.0f, &obj->unk80, 0)) {
             func_09AC8DE0(obj, (char *)&obj->unk1F0);
         }
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             switch (*(s8 *)(q + 0x39)) {
             case 0:
                 obj->unk1D5 = 0xA;
@@ -109,7 +109,7 @@ extern "C" void func_09D24420_em82(Unk09AC46B0 *obj, s32 a1, s32 a2, s32 a3) {
     case 5:
     case 7:
         func_09AD9B50(obj, *(u16 *)(q + 0x24), 2);
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             deg = t[1][a2];
             spd = obj->unk4B0 * (f32)(obj->unk769 + 100) / 100.0f;
@@ -121,10 +121,10 @@ extern "C" void func_09D24420_em82(Unk09AC46B0 *obj, s32 a1, s32 a2, s32 a3) {
     case 4:
     case 6:
     case 8:
-        if (func_08864408(10.0f, (char *)obj->unk80, 0)) {
+        if (func_08864408(10.0f, &obj->unk80, 0)) {
             func_09AC8DE0(obj, (char *)&obj->unk1F0);
         }
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             s8 n = --*(s8 *)(q + 0x39);
             switch (n) {
             case 0:
@@ -151,7 +151,7 @@ extern "C" void func_09D24420_em82(Unk09AC46B0 *obj, s32 a1, s32 a2, s32 a3) {
         obj->unk1D5++;
         func_09AC5228(obj, 0x71, 0, 0);
     case 0xB:
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk410 &= ~2;
             obj->unk1D5++;
             func_09D1D140_em82(obj);

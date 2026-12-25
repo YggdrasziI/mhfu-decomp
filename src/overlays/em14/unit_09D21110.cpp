@@ -46,12 +46,12 @@ void func_09D21110_em14(Unk09AC46B0 *obj) {
         func_09AC73B0(obj, 1);
         break;
     case 1:
-        if (obj->unkBE) {
+        if (obj->unk80.unk10[0].unk2E) {
             obj->unk280 = 4;
         } else {
             obj->unk280 = 0;
         }
-        if ((s32)((obj->unkBC & 1) != 0) == 0) {
+        if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             obj->unk280 = 0;
             obj->unk1D5++;
             func_09AC5228(obj, 0x61, 0, 0);

@@ -34,7 +34,7 @@ void func_09D30B20_em75(Unk09AC46B0 *obj) {
         func_09AC5228(obj, 0x61, 0, 0);
         func_09ABAEF0(obj);
         obj->unk523 = 1;
-        func_09C97120(obj, 1, 0x23, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk9C / 2.0f));
+        func_09C97120(obj, 1, 0x23, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
         break;
     case 1:
         if (--obj->unk414 <= 0) {

@@ -22,13 +22,13 @@ void func_09D1B088_em33(Unk09AC46B0 *p) {
         func_09B63140(D_09C18FD0, (UnkObj_A *)p, 0x10);
         p->unk1D5 += 1;
     case 2:
-        if ((u8)func_09AD9A10((UnkObj_A *)p, 0x40, 0) == 1 && (u8)((p->unkBC & 1) != 0) == 0) {
+        if ((u8)func_09AD9A10((UnkObj_A *)p, 0x40, 0) == 1 && (u8)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0xE, 4, 0);
         }
         break;
     case 3:
-        if ((u8)((p->unkBC & 1) != 0) == 0) {
+        if ((u8)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09D1E330_em33((Unk09AC46B0 *)(UnkObj_A *)p);
         }

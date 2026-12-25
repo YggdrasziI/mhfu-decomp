@@ -42,7 +42,7 @@ void func_09B136E8_game_task(Unk09AC46B0 *obj) {
         break;
     case 1:
         func_09AD8778_game_task(obj, 4);
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             func_09AC5228_game_task(obj, 0x10, 0, 0);
         }

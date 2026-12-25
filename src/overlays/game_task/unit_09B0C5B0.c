@@ -33,7 +33,7 @@ s32 func_09B0C5B0_game_task(Unk09AC46B0 *p)
     if (((u8 *)s)[0x6A]) {
         r = (u8)(r | func_09B0C790_game_task(p, s));
     }
-    *(s16 *)(s + 0x6C) += (s16)p->unk94;
+    *(s16 *)(s + 0x6C) += (s16)p->unk80.unk10[0].unk4;
     if (((u8 *)p)[0x280] == 2) {
         *(s32 *)(s + 0x30) = 0;
         *(s32 *)(s + 0x34) = p->unk1F4;

@@ -25,14 +25,14 @@ void func_09AABEC8_lobby_task(UnkObj_A *p) {
         func_088D5C74(p, 0x102, 6, 0);
         break;
     case 1:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk1D5 += 1;
             func_088D5C74(p, 0xD8, 4, 0x36);
         }
         break;
     case 2:
     default:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             func_09AAEE70_lobby_task(p, 0, 0xC, 0);
         } else {
             func_09AAFB20_lobby_task(p);

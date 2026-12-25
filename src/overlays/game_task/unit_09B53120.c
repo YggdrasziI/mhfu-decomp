@@ -37,7 +37,7 @@ void func_09B53120_game_task(Unk09AC46B0 *p, s32 arg1) {
         p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
         break;
     case 2:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             if (--p->unk414 <= 0) {
                 func_09B52478_game_task((Unk09AC46B0 *)(char *)p);
             } else {

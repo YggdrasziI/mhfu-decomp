@@ -22,7 +22,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-u8 func_08864348(float, char *, s32);
+u8 func_08864348(float, UnkObj_A_80 *, s32);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0_game_task(Unk09AC46B0 *o);
 
@@ -36,7 +36,7 @@ void func_09B5A100_game_task(Unk09AC46B0 *obj, s32 flag) {
         obj->unk244 = 10.0f;
         break;
     case 1:
-        if (func_08864348(66.0f, (char *)obj->unk80, 0) != 0) {
+        if (func_08864348(66.0f, &obj->unk80, 0) != 0) {
             obj->unk244 = 40.0f;
         }
         obj->unk204 -= obj->unk244;
@@ -48,7 +48,7 @@ void func_09B5A100_game_task(Unk09AC46B0 *obj, s32 flag) {
         }
         break;
     case 2:
-        if ((s32)((obj->unkBC & 1) != 0) == 0) {
+        if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             obj->unk1D5++;
             if ((u8)flag == 0) {
                 obj->vfunc_88(4, 2, 3);

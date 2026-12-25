@@ -19,7 +19,7 @@ void func_09D1CDF8_em55(UnkObj_A *o) {
         func_09ABAEF0((UnkObj_A *)o);
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             o->unk414 = 900;
             o->unk280 = 1;
@@ -34,7 +34,7 @@ void func_09D1CDF8_em55(UnkObj_A *o) {
         }
         break;
     case 3:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             func_09D1B0F0_em55((Unk09AC46B0 *)o);
         }

@@ -27,7 +27,7 @@ extern RowF D_0893123C[];
 extern RowB D_08931240[];
 extern RowB D_08931241[];
 
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 
 typedef struct { u16 v; u16 pad; } Row4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
@@ -36,7 +36,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_09A67910_game_task(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_09CA8098(char *, s32);
 extern void func_088130C4(Unk089CBBE4 *, s32, UnkObj_A *);
@@ -92,7 +92,7 @@ void func_09BA33A0_game_task(UnkObj_A *p, s32 a, s32 b) {
     case 1:
     default:
     case 2:
-        if (func_08864348(8.0f, p->unk80, 1) && p->unk1D5 == 1) {
+        if (func_08864348(8.0f, &p->unk80, 1) && p->unk1D5 == 1) {
             p->unk1D5 += 1;
             if (is_cur(p) == 1) {
                 func_088130C4(D_089CBBE4, 1, p);
@@ -124,10 +124,10 @@ void func_09BA33A0_game_task(UnkObj_A *p, s32 a, s32 b) {
                 U8((char *)p, 0x644) = U8((char *)p, 0x67C);
             }
         }
-        if (func_08864348(28.0f, p->unk80, 0)) {
+        if (func_08864348(28.0f, &p->unk80, 0)) {
             func_09CA8098((char *)p, 2);
         }
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_09A8B328_game_task(p, 0x3ED, 0x3EE);
             func_09A67910_game_task((UnkObj_A *)(char *)p, 0, 0, 0);
         } else if (p->unk1D7 > 1) {
@@ -137,7 +137,7 @@ void func_09BA33A0_game_task(UnkObj_A *p, s32 a, s32 b) {
             } else {
                 t = 26.0f;
             }
-            if ((u8)func_08864408(p->unk80, 0, t) != 0) {
+            if ((u8)func_08864408(&p->unk80, 0, t) != 0) {
                 p->unk1D5 = 1;
                 p->unk1D7 -= 1;
                 more = (u8)(p->unk1D7 > 1);

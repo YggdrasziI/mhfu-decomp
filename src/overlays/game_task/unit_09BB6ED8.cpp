@@ -19,7 +19,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 
 static inline bool is_self(UnkObj_A *p) {
     return p->unk1E6 == D_089CC438->unk28;
@@ -51,7 +51,7 @@ s32 func_09BB6ED8_game_task(UnkObj_A *p, u16 arg1) {
             return 0;
         }
         if (p->unk324 == 0x57D) {
-            if ((u8)func_08864408(p->unk80, 0, 30.0f) != 0) {
+            if ((u8)func_08864408(&p->unk80, 0, 30.0f) != 0) {
                 return 1;
             }
             return 0;
@@ -63,7 +63,7 @@ s32 func_09BB6ED8_game_task(UnkObj_A *p, u16 arg1) {
             if (guard(p) == 0) {
                 return 0;
             }
-            if (p->unkBE == 1) {
+            if (p->unk80.unk10[0].unk2E == 1) {
                 return 0;
             }
         }

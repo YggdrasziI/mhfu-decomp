@@ -45,13 +45,13 @@ void func_09D247B0_em17(Unk09AC46B0 *p)
         }
         break;
     case 2:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             func_09AC5228((UnkObj_A *)p, 0x76, 6, 0);
         }
         break;
     case 3:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             func_09D1E7B8_em17((Unk09AC46B0 *)(UnkObj_A *)p);
             func_08865E40((UnkObj_A *)p);

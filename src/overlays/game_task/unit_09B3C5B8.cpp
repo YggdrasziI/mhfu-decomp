@@ -32,7 +32,7 @@ void func_09B3C5B8_game_task(Unk09AC46B0 *obj) {
         obj->unk523 = 1;
         break;
     case 1:
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             func_09AC5228_game_task(obj, 0x4A, 0, 0);
         }
         if (--obj->unk77A <= 0) {
@@ -45,7 +45,7 @@ void func_09B3C5B8_game_task(Unk09AC46B0 *obj) {
         if (obj->unk6DB) {
             obj->vfunc_88(0, 0xE, 4);
         }
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             func_09AC5228_game_task(obj, 0x4A, 0, 0);
         }
         break;

@@ -13,7 +13,7 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
 static inline u8 test_bit(Unk09AC46B0 *o) {
-    return (o->unkBC & 1) != 0;
+    return (o->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09B086A8_game_task(Unk09AC46B0 *o, s32 arg1) {

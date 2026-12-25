@@ -22,7 +22,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
@@ -86,17 +86,17 @@ void func_09D1F9C8_em58(Unk09AC46B0 *p) {
         p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) - 500.0f;
         break;
     case 1:
-        if (!(u8)((p->unkBC & 1) != 0)) {
+        if (!(u8)((p->unk80.unk10[0].unk2C & 1) != 0)) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x41, 0, 0);
         }
         break;
     case 2:
-        if (p->unkBE != 0) {
-            if (!func_08864408(64.0f, p->unk80, 0)) {
+        if (p->unk80.unk10[0].unk2E != 0) {
+            if (!func_08864408(64.0f, &p->unk80, 0)) {
                 p->unk1F4 += 0x210;
             }
-            if (!(u8)((p->unkBC & 1) != 0)) {
+            if (!(u8)((p->unk80.unk10[0].unk2C & 1) != 0)) {
                 p->unk1D5 += 1;
                 func_09AC5228((UnkObj_A *)p, 3, 0, 0);
                 func_09AC5228((UnkObj_A *)p, 0x42, 0, 0);
@@ -104,7 +104,7 @@ void func_09D1F9C8_em58(Unk09AC46B0 *p) {
         }
         break;
     case 3:
-        if (!(u8)((p->unkFC & 1) != 0)) {
+        if (!(u8)((p->unk80.unk10[1].unk2C & 1) != 0)) {
             if (p->unk326 == 0x4F2) {
                 func_09AC5520((UnkObj_A *)p, 0x4B3, 0, 0, 1);
             }

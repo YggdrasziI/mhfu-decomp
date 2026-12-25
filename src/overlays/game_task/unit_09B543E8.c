@@ -32,13 +32,13 @@ void func_09B543E8_game_task(Unk09AC46B0 *o)
         func_09AC5228_game_task(o, 0xA, 0, 0);
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x16, 0, 0);
         }
         break;
     case 2:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->unk280 = 2;
             func_09AC5228_game_task(o, 0x1B, 0, 0);
@@ -67,7 +67,7 @@ void func_09B543E8_game_task(Unk09AC46B0 *o)
         }
         break;
     case 5:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->unk280 = 0;
             o->unk204 = o->unk2CC;

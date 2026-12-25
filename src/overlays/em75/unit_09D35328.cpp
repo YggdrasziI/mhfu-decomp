@@ -50,7 +50,7 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern s32 func_0884FB38(Unk089CC438 *, s32);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865A9C(Unk09AC46B0 *, s32);
 extern void func_09ABAEF0(Unk09AC46B0 *p);
 extern s32 func_09AC7908(Unk09AC46B0 *p, s32 *out);
@@ -88,7 +88,7 @@ static inline s32 flag20(Unk09AC46B0 *p) {
 
 /* Frame 0 reached, frame 150 not reached. */
 static inline u8 in_first_150(Unk09AC46B0 *p) {
-    if (func_08864408(0.0f, (char *)p->unk80, 0) != 0 && func_08864408(150.0f, (char *)p->unk80, 0) == 0) {
+    if (func_08864408(0.0f, &p->unk80, 0) != 0 && func_08864408(150.0f, &p->unk80, 0) == 0) {
         return 1;
     }
     return 0;

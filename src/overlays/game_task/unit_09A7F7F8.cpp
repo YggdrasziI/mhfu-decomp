@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7F7F8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_monsters.h"
 
@@ -213,7 +214,7 @@ extern void func_09A85200_game_task(Obj *, Vec *, s32, u8);
 extern u8 func_09A872D8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
 extern s32 func_09C3E598(Unk09D1A060 *, Obj *, char *, char *, f32 *, char *, s32 *);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09A84CE0_game_task(Obj *, Obj *, s32, Vec *);
 extern void func_09A7E9A0_game_task(Obj *p, Vec *pos, s32 x);
 extern void func_09A7C6C8_game_task(Obj *p);
@@ -431,7 +432,7 @@ void func_09A7F7F8_game_task(Obj *o, s32 mode) {
         o->state = 6;
         break;
     case 6:
-        if (func_08864408(28.0f, o->sub80, 0)) {
+        if (func_08864408(28.0f, (UnkObj_A_80 *)o->sub80, 0)) {
             o->u13CB = 1;
         }
         if ((s32)((o->uBC & 1) != 0) == 0) {

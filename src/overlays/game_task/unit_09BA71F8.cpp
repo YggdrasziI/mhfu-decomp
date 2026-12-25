@@ -103,7 +103,7 @@ void func_09BA71F8_game_task(Unk09A652A0 *o, s32 mode) {
         o->unk414 = 0x52;
         break;
     case 1:
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             o->unk1D5++;
             func_088D5C74(o, 0x57A, 0, 4);
             func_09B62E48_game_task(D_09C18FD0_game_task, o, 0x11, 0);

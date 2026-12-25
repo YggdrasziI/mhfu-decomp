@@ -34,7 +34,7 @@ static inline void mtx_copy(char *src, char *dst) {
 }
 
 void func_09AC58D0_game_task(Unk09AC46B0 *p) {
-    char *q = p->unk80;
+    char *q = (char *)&p->unk80;
     u8 st = p->unk1E8;
     s16 n;
     s16 i;
@@ -45,7 +45,7 @@ void func_09AC58D0_game_task(Unk09AC46B0 *p) {
             i = 0;
             if (n > 0) {
                 do {
-                    mtx_copy(((char *)p->unk190) + i * 0x250 + 0xD0,
+                    mtx_copy(((char *)p->unk80.unk110[0]) + i * 0x250 + 0xD0,
                              (char *)D_09C121B0_game_task + i * 0x40 + 0x210);
                     i++;
                 } while (i < n);

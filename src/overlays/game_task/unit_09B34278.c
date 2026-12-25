@@ -17,13 +17,13 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B31A10_game_task(Unk09AC46B0 *, s32, s32);
 
 
 static inline s32 in_window(Unk09AC46B0 *p, f32 a, f32 b) {
-    if ((u8)func_08864408(a, p->unk80, 0) != 0 && (u8)func_08864408(b, p->unk80, 0) == 0) {
+    if ((u8)func_08864408(a, &p->unk80, 0) != 0 && (u8)func_08864408(b, &p->unk80, 0) == 0) {
         return 1;
     }
     return 0;
@@ -54,7 +54,7 @@ void func_09B34278_game_task(Unk09AC46B0 *p, s32 dir) {
         }
         step = (u8)dir != 1 ? step : (u16)-step;
         p->unk1F4 += step;
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5++;
             func_09B31A10_game_task((Unk09AC46B0 *)(char *)p, 0, 0);
         }

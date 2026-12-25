@@ -20,12 +20,12 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern u8 func_08864348(char *, s32, float);
+extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09C6F220(UnkObj_A *, s32, s32);
 extern void func_09ACD390_game_task(char *, s32, Vec *, f32);
 extern void func_09B64778_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 
-#define KEY(k) func_08864348(p + 0x80, 0, k)
+#define KEY(k) func_08864348((UnkObj_A_80 *)(p + 0x80), 0, k)
 
 void func_09B15F10_game_task(char *p) {
     char *s = p + 0x790;

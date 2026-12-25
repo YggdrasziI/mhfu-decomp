@@ -21,7 +21,7 @@ extern void func_09AC5228(UnkObj_A *o, s32 a, s32 b, s32 c);
 extern void func_09D1E850_em83(Unk09AC46B0 *o, s32 a);
 
 static inline u8 entry_on(Unk09AC46B0 *o, s32 i) {
-    return (((Entry *)&o->unkBC)[i].flags & 1) != 0;
+    return (((Entry *)&o->unk80.unk10[0].unk2C)[i].flags & 1) != 0;
 }
 
 void func_09D232D0_em83(Unk09AC46B0 *o) {

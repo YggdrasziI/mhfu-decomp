@@ -18,6 +18,7 @@
  */
 
 
+#include "unk_objects.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -56,9 +57,9 @@ extern "C" {
 extern char *func_08860758(s32, Node *);
 extern void func_0886005C(Node *, Block *);
 extern void func_0886053C(Node *, float *);
-extern void func_088640F8(Model *, char *, float, float, float);
-extern void func_088641C0(Model *);
-extern void func_088642FC(Model *);
+extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
+extern void func_088641C0(UnkObj_A_80 *);
+extern void func_088642FC(UnkObj_A_80 *);
 extern Block *func_09AB42C8_game_task(Node *, Block *);
 extern void func_09AB42D8_game_task(Node *, Node *);
 extern void func_09AB42E0_game_task(Node *, Node *);
@@ -86,7 +87,7 @@ s32 func_09AB3FE8_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, flo
     s32 m;
 
     if (arg0 != 0) {
-        func_088642FC(arg0);
+        func_088642FC((UnkObj_A_80 *)arg0);
         n = func_09AB4340_game_task(arg2);
         arg0->total = n;
         for (i = 0; i < n; i++) {
@@ -126,8 +127,8 @@ s32 func_09AB3FE8_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, flo
         for (m = 0; m < arg0->count; m++) {
             func_0886053C(arg0->node[m], mtx);
         }
-        func_088640F8(arg0, 0, 1.0f, 1.0f, 1.0f);
-        func_088641C0(arg0);
+        func_088640F8((UnkObj_A_80 *)arg0, 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0((UnkObj_A_80 *)arg0);
         return 1;
     }
     return 0;
@@ -207,7 +208,7 @@ s32 func_09AB4368_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, flo
     s32 m;
 
     if (arg0 != 0) {
-        func_088642FC(arg0);
+        func_088642FC((UnkObj_A_80 *)arg0);
         n = func_09AB4340_game_task(arg2);
         arg0->total = n;
         for (i = 0; i < n; i++) {
@@ -247,8 +248,8 @@ s32 func_09AB4368_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, flo
         for (m = 0; m < arg0->count; m++) {
             func_0886053C(arg0->node[m], mtx);
         }
-        func_088640F8(arg0, 0, 1.0f, 1.0f, 1.0f);
-        func_088641C0(arg0);
+        func_088640F8((UnkObj_A_80 *)arg0, 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0((UnkObj_A_80 *)arg0);
         return 1;
     }
     return 0;

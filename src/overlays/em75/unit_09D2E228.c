@@ -14,12 +14,12 @@ typedef float f32;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09B66378(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, f32, f32, u16, s32);
 extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 
 static inline s32 is_busy(Unk09AC46B0 *o) {
-    return (o->unkBC & 1) ? 1 : 0;
+    return (o->unk80.unk10[0].unk2C & 1) ? 1 : 0;
 }
 
 void func_09D2E228_em75(Unk09AC46B0 *p, s32 kind, s32 wide, s32 a3) {
@@ -46,12 +46,12 @@ void func_09D2E228_em75(Unk09AC46B0 *p, s32 kind, s32 wide, s32 a3) {
         break;
     case 1:
         if (wide == 0) {
-            if ((u8)func_08864348(44.0f, p->unk80, 0) != 0) {
+            if ((u8)func_08864348(44.0f, &p->unk80, 0) != 0) {
                 p->unk1D5 += 1;
                 func_09AC5228((UnkObj_A *)p, 0x6A, 4, 0);
             }
         } else {
-            if ((u8)func_08864348(98.0f, p->unk80, 0) == 1) {
+            if ((u8)func_08864348(98.0f, &p->unk80, 0) == 1) {
                 *(u8 *)(q + 9) = 1;
             }
             if (!is_busy(p)) {
@@ -61,7 +61,7 @@ void func_09D2E228_em75(Unk09AC46B0 *p, s32 kind, s32 wide, s32 a3) {
         }
         break;
     case 2:
-        if ((u8)func_08864348(46.0f, p->unk80, 0) == 1) {
+        if ((u8)func_08864348(46.0f, &p->unk80, 0) == 1) {
             switch (kind) {
             case 0:
                 pitch = 0x2AAB;

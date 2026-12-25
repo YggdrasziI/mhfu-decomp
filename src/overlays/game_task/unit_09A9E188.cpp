@@ -78,7 +78,7 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
         } else {
             func_088D5C74(o, 3, 4, 0x1E);
         }
-        o->unk94 = 2.5f;
+        o->unk80.unk10[0].unk4 = 2.5f;
         F(o, 0xD4) = 2.5f;
         H(o, 0x320) = o->unk1F4;
         func_09AA5170_game_task(o, 0, 0);
@@ -87,7 +87,7 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
     case 1:
         break;
     }
-    o->unk94 = 2.5f;
+    o->unk80.unk10[0].unk4 = 2.5f;
     F(o, 0xD4) = 2.5f;
     func_09A6A380_game_task(o, -1);
     if (o->unk55A < 0x4C) {

@@ -20,7 +20,7 @@ s32 func_09A8B8F8_game_task(UnkObj_A *p) {
     case 0x57C:
         return 1;
     case 0x3E9:
-        if (p->unkBE != 1) {
+        if (p->unk80.unk10[0].unk2E != 1) {
             break;
         }
         return 1;

@@ -440,7 +440,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
         }
         break;
     case 10: {
-        bool on = (func_088DCEBC(D_09A4F0C4, 5)->unkBC & 1) != 0;
+        bool on = (func_088DCEBC(D_09A4F0C4, 5)->unk80.unk10[0].unk2C & 1) != 0;
 
         if (!on) {
             func_0884D790(D_089CC01C, 0x10, 1);

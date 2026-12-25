@@ -21,7 +21,7 @@ void func_09A82838_game_task(Unk09A652A0 *p) {
         p->unk120C = 1;
         break;
     case 1:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         func_09A75930_game_task((Unk09A652A0 *)(char *)p, 0x428, 0, 0);
@@ -29,7 +29,7 @@ void func_09A82838_game_task(Unk09A652A0 *p) {
         break;
     case 2:
     default:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         func_09A77750_game_task((Unk09A652A0 *)(char *)p, 0x11);

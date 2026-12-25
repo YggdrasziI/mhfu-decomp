@@ -30,8 +30,8 @@ extern const struct { f32 v; char pad[12]; } D_09B08888_lobby_task[];
 extern const struct { f32 v; char pad[12]; } D_09B0888C_lobby_task[];
 extern const struct { f32 v; char pad[12]; } D_09B08890_lobby_task[];
 extern const struct { u16 v; char pad[14]; } D_09B08894_lobby_task[];
-extern u8 func_08864348(char *, s32, f32);
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
@@ -93,7 +93,7 @@ static inline void rot_y(Vec *v, f32 a) {
 
 static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
     s32 r;
-    if (func_08864408(p->unk80, 0, a) != 0 && func_08864408(p->unk80, 0, b) == 0) {
+    if (func_08864408(&p->unk80, 0, a) != 0 && func_08864408(&p->unk80, 0, b) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -139,7 +139,7 @@ void func_09AC7228_lobby_task(UnkObj_A *obj) {
         break;
     case 5:
         if (obj->unk324 == 0x450) {
-            if (!(obj->unkBC & 1)) {
+            if (!(obj->unk80.unk10[0].unk2C & 1)) {
                 func_09ABD108_lobby_task(obj, 0x451, 4, 0, 0);
                 obj->unk1D6++;
             }
@@ -159,7 +159,7 @@ void func_09AC7228_lobby_task(UnkObj_A *obj) {
             } else {
                 obj->unk4EE = 3;
             }
-            if (!(obj->unkBC & 1)) {
+            if (!(obj->unk80.unk10[0].unk2C & 1)) {
                 func_09ABD108_lobby_task(obj, 0x450, 4, 0, 0);
                 obj->unk4EE = 3;
                 obj->unk1D6--;
@@ -169,7 +169,7 @@ void func_09AC7228_lobby_task(UnkObj_A *obj) {
     case 3:
         if (obj->unk324 == 0x44C) {
             for (i = 0; D_09B08838_lobby_task[i] >= 0.0f; i++) {
-                if ((u8)func_08864348(obj->unk80, 0, D_09B08838_lobby_task[i]) == 1) {
+                if ((u8)func_08864348(&obj->unk80, 0, D_09B08838_lobby_task[i]) == 1) {
                     func_08865F24(obj, &pos, 10);
                     vec_copy(&off, &D_09B087C0_lobby_task);
                     rot_y(&off, 6.2831855f * (360.0f * (f32)obj->unk1F4 / 65536.0f / 360.0f));

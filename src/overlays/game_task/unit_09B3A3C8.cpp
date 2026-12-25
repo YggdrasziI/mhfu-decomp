@@ -42,8 +42,8 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 void func_09B31A10_game_task(Obj *o, s32 a1, s32 a2);
 void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-u8 func_08864348(f32, char *, s32);
-u8 func_08864408(f32, char *, s32);
+u8 func_08864348(f32, UnkObj_A_80 *, s32);
+u8 func_08864408(f32, UnkObj_A_80 *, s32);
 void func_09B653C8_game_task(Unk09C18FD0 *, Obj *, s32);
 void func_09B63C58_game_task(Unk09C18FD0 *, Obj *, char *, s32);
 void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
@@ -59,20 +59,20 @@ void func_09B3A3C8_game_task(Obj *o, s32 kind) {
         func_09AC5228_game_task(o, 0x29, 0, 0);
         break;
     case 1:
-        if (func_08864348(26.0f, (char *)&o->sub80, 0)) {
+        if (func_08864348(26.0f, (UnkObj_A_80 *)&o->sub80, 0)) {
             func_09B653C8_game_task(D_09C18FD0_game_task, o, 0x1F);
         }
-        if (func_08864348(102.0f, (char *)&o->sub80, 0)) {
+        if (func_08864348(102.0f, (UnkObj_A_80 *)&o->sub80, 0)) {
             o->state++;
             func_09AC5228_game_task(o, 0x29, 8, 0x16);
         }
         break;
     case 2:
-        if (func_08864348(26.0f, (char *)&o->sub80, 0)) {
+        if (func_08864348(26.0f, (UnkObj_A_80 *)&o->sub80, 0)) {
             func_09B653C8_game_task(D_09C18FD0_game_task, o, 0x1F);
         }
-        if ((u8)func_08864408(170.0f, (char *)&o->sub80, 0) != 0) {
-            if ((u8)func_08864408(180.0f, (char *)&o->sub80, 0) != 0) {
+        if ((u8)func_08864408(170.0f, (UnkObj_A_80 *)&o->sub80, 0) != 0) {
+            if ((u8)func_08864408(180.0f, (UnkObj_A_80 *)&o->sub80, 0) != 0) {
                 goto zero;
             }
             flag = 1;
@@ -84,7 +84,7 @@ void func_09B3A3C8_game_task(Obj *o, s32 kind) {
             o->w1F4 += 0xCCC;
         }
         if (o->vfunc_54() == 0) {
-            if (func_08864348(200.0f, (char *)&o->sub80, 0)) {
+            if (func_08864348(200.0f, (UnkObj_A_80 *)&o->sub80, 0)) {
                 func_09B63C58_game_task(D_09C18FD0_game_task, o, (char *)o + 0x200, 0x10);
                 func_08812F90(D_089CBBE4, 5, o);
             }

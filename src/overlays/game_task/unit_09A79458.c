@@ -51,7 +51,7 @@ void func_09A79458_game_task(Unk09A652A0 *p) {
         (D_08A62C7C->unk67F)++;
         break;
     case 1:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         func_09A75930_game_task((Unk09A652A0 *)(char *)p, 0x411, 4, 0);
@@ -73,7 +73,7 @@ void func_09A79458_game_task(Unk09A652A0 *p) {
                 break;
             }
         }
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         if (--p->unk15FC > 0) {
@@ -84,13 +84,13 @@ void func_09A79458_game_task(Unk09A652A0 *p) {
         }
         break;
     case 3:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         func_09A77750_game_task((Unk09A652A0 *)(char *)p, 0x11);
         break;
     case 4:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         p->unk1F4 = (u16)(p->unk1F4 - 0x4000);
@@ -115,7 +115,7 @@ void func_09A79458_game_task(Unk09A652A0 *p) {
                 break;
             }
         }
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         if (--p->unk15FC > 0) {
@@ -127,13 +127,13 @@ void func_09A79458_game_task(Unk09A652A0 *p) {
         }
         break;
     case 6:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         func_09A77750_game_task((Unk09A652A0 *)(char *)p, 0x11);
         break;
     case 7:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         if (--p->unk15FC > 0) {
@@ -147,7 +147,7 @@ void func_09A79458_game_task(Unk09A652A0 *p) {
         break;
     case 8:
     default:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         func_09A77750_game_task((Unk09A652A0 *)(char *)p, 0x11);

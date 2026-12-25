@@ -156,7 +156,7 @@ void func_09D1C1B0_em58(Unk09AC46B0 *p, s32 kind) {
         }
         break;
     case 3:
-        if (!(u8)((p->unkBC & 1) != 0)) {
+        if (!(u8)((p->unk80.unk10[0].unk2C & 1) != 0)) {
             p->unk1D5 += 1;
             func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)p);
         }

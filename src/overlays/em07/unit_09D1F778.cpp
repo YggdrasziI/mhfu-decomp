@@ -61,7 +61,7 @@ extern "C" void func_09D1F778_em07(Unk09AC46B0 *p) {
         ang.y = p->unk1F4;
         ang.z = 0;
         func_09AC8CF8((UnkObj_A *)p, (s32 *)&ang);
-        if ((bool) (p->unkBC & 1) == 0) {
+        if ((bool) (p->unk80.unk10[0].unk2C & 1) == 0) {
             (p->unk1D5)++;
             func_09D1EC00_em07((Unk09AC46B0 *)(UnkObj_A *)p);
         }

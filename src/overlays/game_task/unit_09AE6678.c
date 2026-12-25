@@ -64,7 +64,7 @@ static inline void rot_y(Mtx *m, float ang) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 void func_09AE6678_game_task(Unk09AC46B0 *a0) {
-    char *p = ((char *)a0->unk190);
+    char *p = ((char *)a0->unk80.unk110[0]);
 
     func_088606D0(p + 0x5590, 1.0f, 1.0f, 1.0f);
     func_088606D0(p + 0x57E0, 1.0f, 1.0f, 1.0f);

@@ -33,7 +33,7 @@ void func_09D23698_em21(Unk09AC46B0 *p) {
         if ((s32)(is_set((char *)p + 0x40) != 0) == 0) {
             func_09AC5228((UnkObj_A *)p, 1, 0, 0);
         }
-        if ((s32)(is_set(p->unk80) != 0) == 0) {
+        if ((s32)(is_set((char *)&p->unk80) != 0) == 0) {
             func_09AC5228((UnkObj_A *)p, 1, 0, 0);
         }
         break;

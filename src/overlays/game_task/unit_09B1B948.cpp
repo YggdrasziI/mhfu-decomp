@@ -19,7 +19,7 @@ typedef struct Vec {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
@@ -93,13 +93,13 @@ extern "C" void func_09B1B948_game_task(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        if (!((bool)(p->unkBC & 1) != 0)) {
+        if (!((bool)(p->unk80.unk10[0].unk2C & 1) != 0)) {
             p->unk1D5 += 1;
             func_09AC5228_game_task((UnkObj_A *)p, 0x32, 0, 0);
         }
         break;
     case 3:
-        if (!((bool)(p->unkBC & 1) != 0)) {
+        if (!((bool)(p->unk80.unk10[0].unk2C & 1) != 0)) {
             p->unk1D5 += 1;
             p->unk5D0 = 9150.0f;
             p->unk5D4 = 0.0f;
@@ -108,7 +108,7 @@ extern "C" void func_09B1B948_game_task(Unk09AC46B0 *p) {
         }
         break;
     case 4:
-        if (func_08864408(p->unk80, 0, 10.0f)) {
+        if (func_08864408(&p->unk80, 0, 10.0f)) {
             p->unk1D5 += 1;
             p->unk280 = 2;
             func_08865E40((UnkObj_A *)p);
@@ -133,13 +133,13 @@ extern "C" void func_09B1B948_game_task(Unk09AC46B0 *p) {
         }
         break;
     case 6:
-        if (!((bool)(p->unkBC & 1) != 0)) {
+        if (!((bool)(p->unk80.unk10[0].unk2C & 1) != 0)) {
             p->unk1D5 += 1;
             func_09AC5228_game_task((UnkObj_A *)p, 0x33, 0, 0);
         }
         break;
     case 7:
-        if (!((bool)(p->unkBC & 1) != 0)) {
+        if (!((bool)(p->unk80.unk10[0].unk2C & 1) != 0)) {
             p->unk1D5 += 1;
             func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
         }

@@ -3,27 +3,29 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-void func_088642FC(char *arg0) {
-    *(s32 *)(arg0 + 0x110) = 0;
-    *(s32 *)(arg0 + 0x114) = 0;
-    *(s32 *)(arg0 + 0x118) = 0;
-    *(s32 *)(arg0 + 0x11C) = 0;
-    *(s8 *)(arg0 + 0x128) = 0;
-    *(s16 *)(arg0 + 0x130) = 0;
-    *(s16 *)(arg0 + 0x138) = 0;
-    *(s8 *)(arg0 + 0x129) = 0;
-    *(s16 *)(arg0 + 0x132) = 0;
-    *(s16 *)(arg0 + 0x13A) = 0;
-    *(s8 *)(arg0 + 0x12A) = 0;
-    *(s16 *)(arg0 + 0x134) = 0;
-    *(s16 *)(arg0 + 0x13C) = 0;
-    *(s8 *)(arg0 + 0x12B) = 0;
-    *(s16 *)(arg0 + 0x136) = 0;
-    *(s16 *)(arg0 + 0x13E) = 0;
-    *(s16 *)(arg0 + 0x120) = 0;
-    *(s16 *)(arg0 + 0x122) = 0;
+void func_088642FC(UnkObj_A_80 *arg0) {
+    arg0->unk110[0] = 0;
+    arg0->unk110[1] = 0;
+    arg0->unk110[2] = 0;
+    arg0->unk110[3] = 0;
+    arg0->unk128[0] = 0;
+    arg0->unk130[0] = 0;
+    arg0->unk138[0] = 0;
+    arg0->unk128[1] = 0;
+    arg0->unk130[1] = 0;
+    arg0->unk138[1] = 0;
+    arg0->unk128[2] = 0;
+    arg0->unk130[2] = 0;
+    arg0->unk138[2] = 0;
+    arg0->unk128[3] = 0;
+    arg0->unk130[3] = 0;
+    arg0->unk138[3] = 0;
+    arg0->unk120 = 0;
+    arg0->unk122 = 0;
 }

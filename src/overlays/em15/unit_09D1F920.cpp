@@ -22,7 +22,7 @@ void func_09AD8778(Unk09AC46B0 *o, s32 a);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC7378(Unk09AC46B0 *o, s32 i);
 void func_09AC73B0(Unk09AC46B0 *o, s32 i);
-u8 func_08864348(float, char *, s32);
+u8 func_08864348(float, UnkObj_A_80 *, s32);
 
 void func_09D1F920_em15(Unk09AC46B0 *obj) {
     func_09AD8778(obj, 3);
@@ -36,7 +36,7 @@ void func_09D1F920_em15(Unk09AC46B0 *obj) {
         func_09AC73B0(obj, 1);
         break;
     case 1:
-        if (func_08864348(200.0f, (char *)obj->unk80, 0)) {
+        if (func_08864348(200.0f, &obj->unk80, 0)) {
             obj->unk1D5++;
             obj->vfunc_88(0, 0x28, 4);
         }

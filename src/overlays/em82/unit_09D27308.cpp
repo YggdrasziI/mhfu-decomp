@@ -27,7 +27,7 @@ void func_09D27308_em82(Unk09AC46B0 *o) {
         o->unk523 = 1;
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09AC5228(o, 0x60, 0, 0);
         }
         if (--o->unk77A <= 0) {

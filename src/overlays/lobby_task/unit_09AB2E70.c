@@ -22,7 +22,7 @@ extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08885E3C(Unk08A62D90 *, s16);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
@@ -39,7 +39,7 @@ void func_09AB2E70_lobby_task(UnkObj_A *o) {
         break;
     case 1:
     default:
-        if (func_08864348(o->unk80, 0, 120.0f)) {
+        if (func_08864348(&o->unk80, 0, 120.0f)) {
             if (o->unk690 == 0) {
                 func_08885E3C(D_08A62D90, 0x18F9);
                 D_089CC438->unk4A0.unk69D98.unk7 -= 1;
@@ -48,7 +48,7 @@ void func_09AB2E70_lobby_task(UnkObj_A *o) {
                 func_08830728(D_089CBBEC, 0, 0xD, 0);
             }
         }
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             D_09B22D70_lobby_task->unk0 = 0;
             func_09AAF0B0_lobby_task(o, 0, 2, 0);
         }

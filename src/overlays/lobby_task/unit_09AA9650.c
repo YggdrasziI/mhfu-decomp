@@ -19,7 +19,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09CFB898 *D_09CFB898;
 
 extern s32 func_09C1C108(Unk09CFB898 *);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 
 u8 func_09AA9650_lobby_task(UnkObj_A *o) {
     if (D_089CC438->unk6AF0E == 0xD && (u32)(func_09C1C108(D_09CFB898) - 2) < 2) {
@@ -33,7 +33,7 @@ u8 func_09AA9650_lobby_task(UnkObj_A *o) {
         default:
             break;
         case 9:
-            if (o->unk324 == 0x1AA && (u8)func_08864408(144.0f, (char *)o->unk80, 0) == 1) {
+            if (o->unk324 == 0x1AA && (u8)func_08864408(144.0f, &o->unk80, 0) == 1) {
                 return 0;
             }
             break;

@@ -12,7 +12,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
@@ -24,7 +24,7 @@ void func_09A8ACE0_game_task(Unk09A652A0 *p, s32 a) {
     s8 c;
     s32 b;
 
-    if (func_08865BAC((UnkObj_A *)p) == 1 && func_08864348((float)a, p->unk80, 0)) {
+    if (func_08865BAC((UnkObj_A *)p) == 1 && func_08864348((float)a, &p->unk80, 0)) {
         id = p->unk1E6 + 2;
         c = p->unk11EE;
         b = (func_088900C4(D_08A631A0, 1) & 1);

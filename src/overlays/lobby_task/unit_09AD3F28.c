@@ -22,7 +22,7 @@ typedef struct Vec {
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09CFB898 *D_09CFB898;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_088C5E9C(Unk09A4F060 *, s32, s32, s32, s32, s32, s32);
 extern void func_09C1C048(Unk09CFB898 *);
@@ -43,18 +43,18 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
             p->unk2CC -= 100.0f;
             break;
         case 1:
-            if ((p->unkBC & 1) == 0) {
+            if ((p->unk80.unk10[0].unk2C & 1) == 0) {
                 func_09ABD108_lobby_task(p, 0x442, 2, 0, 0);
                 p->unk1D5 += 1;
                 p->unk204 = 74.0f;
             }
             break;
         case 2:
-            if (func_08864348(94.0f, p->unk80, 0)) {
+            if (func_08864348(94.0f, &p->unk80, 0)) {
                 q = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 2);
                 q->unk1D5 += 1;
             }
-            if (func_08864348(109.0f, p->unk80, 0)) {
+            if (func_08864348(109.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
                 p->unk4 |= 4;
                 func_09C1C048(D_09CFB898);
@@ -89,7 +89,7 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
             break;
         case 3:
         case 6:
-            if (func_08864348(30.0f, p->unk80, 0)) {
+            if (func_08864348(30.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
                 q = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 2);
                 q->unk1D5 += 1;
@@ -97,16 +97,16 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
             }
             break;
         case 9:
-            if (func_08864348(84.0f, p->unk80, 0)) {
+            if (func_08864348(84.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
                 func_09ABD108_lobby_task(p, 0x442, 4, 0, 0);
             }
             break;
         case 10:
-            if (func_08864348(50.0f, p->unk80, 0)) {
+            if (func_08864348(50.0f, &p->unk80, 0)) {
                 func_088C5E9C(D_09A4F060, 0xB, (s32)p, 0, 8, 0, 0);
             }
-            if (func_08864348(120.0f, p->unk80, 0)) {
+            if (func_08864348(120.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
                 p->unk1D6 = 0x1E;
             }
@@ -159,7 +159,7 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
             }
             break;
         case 6:
-            if (func_08864348(180.0f, p->unk80, 0)) {
+            if (func_08864348(180.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
                 func_09ABD158_lobby_task(p, 0x41A, 0, 0xC4, 0);
                 func_09ABD158_lobby_task((UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1), 0x40B, 0, 0xA, 0);
@@ -168,7 +168,7 @@ void func_09AD3F28_lobby_task(UnkObj_A *p) {
         case 7:
         case 10:
         case 13:
-            if (func_08864348(198.0f, p->unk80, 0)) {
+            if (func_08864348(198.0f, &p->unk80, 0)) {
                 p->unk1D5 += 1;
                 q = (UnkObj_A *)func_09ADC408_lobby_task(D_09B23A98_lobby_task, 1);
                 q->unk1D5 += 1;

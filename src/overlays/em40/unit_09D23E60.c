@@ -16,8 +16,8 @@ extern Unk09C18FD0 *D_09C18FD0;
 
 extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864408(char *, s32, float);
-extern u8 func_08864348(char *, s32, float);
+extern u8 func_08864408(UnkObj_A_80 *, s32, float);
+extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09C7F280(UnkObj_A *, s16, s32, s32);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, u16, s32);
@@ -43,32 +43,32 @@ void func_09D23E60_em40(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        if (func_08864408(p->unk80, 0, 256.0f) && !func_08864408(p->unk80, 0, 316.0f) &&
+        if (func_08864408(&p->unk80, 0, 256.0f) && !func_08864408(&p->unk80, 0, 316.0f) &&
             (D_089CC438->unk1C & 3) == 0) {
             func_09C8A430(1.0f, (UnkObj_A *)p, 0x1A, 1);
         }
-        if (func_08864348(p->unk80, 0, 78.0f)) {
+        if (func_08864348(&p->unk80, 0, 78.0f)) {
             s32 t;
             func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
             func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
             t = (p->unk322 & 1) * 2;
             func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, DEG(t + 42), DEG(t));
         }
-        if (func_08864348(p->unk80, 0, 120.0f)) {
+        if (func_08864348(&p->unk80, 0, 120.0f)) {
             s32 t;
             func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
             func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
             t = (p->unk322 & 1) * 2;
             func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, DEG(t + 42), DEG(t - 20));
         }
-        if (func_08864348(p->unk80, 0, 164.0f)) {
+        if (func_08864348(&p->unk80, 0, 164.0f)) {
             s32 t;
             func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
             func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
             t = (p->unk322 & 1) * 2;
             func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, DEG(t + 42), DEG(t + 14));
         }
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;
             p->unk1D5 += 1;
             if (--*(s8 *)(q + 0x1A) <= 0) {

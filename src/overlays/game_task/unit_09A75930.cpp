@@ -14,18 +14,18 @@ typedef float f32;
 
 extern "C" void func_08865A64(UnkObj_A *, s32);
 extern "C" void func_08865A9C(UnkObj_A *, s32);
-extern "C" void func_08863E70(char *, s32, s32, s32, s32);
+extern "C" void func_08863E70(UnkObj_A_80 *, s32, s32, s32, s32);
 
 extern "C" void func_09A75930_game_task(Unk09A652A0 *p, s32 id, s32 a2, s32 a3) {
     s32 r;
 
     if (id == 0x3F3 || id == 0x3F4 || id == 0x3F7 || id == 0x3F6 || id == 0x3F8 ||
         (p->unk299 == 1 && (u32)(id - 0x455) < 2)) {
-        p->unk94 = 2.0f * p->unk11D0;
-        *(f32 *)((char *)p + 0xD4) = 2.0f * p->unk11D0;
+        p->unk80.unk10[0].unk4 = 2.0f * p->unk11D0;
+        p->unk80.unk10[1].unk4 = 2.0f * p->unk11D0;
     } else {
-        p->unk94 = 2.0f;
-        *(f32 *)((char *)p + 0xD4) = 2.0f;
+        p->unk80.unk10[0].unk4 = 2.0f;
+        p->unk80.unk10[1].unk4 = 2.0f;
     }
     if (id == 0x3F9) {
         func_08865A64((UnkObj_A *)p, 0x20000);
@@ -37,5 +37,5 @@ extern "C" void func_09A75930_game_task(Unk09A652A0 *p, s32 id, s32 a2, s32 a3) 
     p->unk32C = a3;
     p->unk614 &= ~0x180;
     r = ((Unk09A652A0 *)(char *)p)->vfunc_20(p->unk324);
-    func_08863E70(p->unk80, r, p->unk32C, p->unk334, 0);
+    func_08863E70(&p->unk80, r, p->unk32C, p->unk334, 0);
 }

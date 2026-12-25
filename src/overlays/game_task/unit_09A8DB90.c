@@ -79,7 +79,7 @@ void func_09A8DB90_game_task(Unk09A652A0 *p, s32 a1) {
     case 3:
     case 9:
     case 4:
-        if (p->unk324 == 0x3ED && !(p->unkBC & 1)) {
+        if (p->unk324 == 0x3ED && !(p->unk80.unk10[0].unk2C & 1)) {
             func_088D5C74((UnkObj_A *)p, 0x3EE, 2, 0);
         }
         if (p->unk3F4 > 0x12) {

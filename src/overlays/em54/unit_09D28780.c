@@ -26,20 +26,20 @@ void func_09D28780_em54(Unk09AC46B0 *p)
         func_09ABAEF0((UnkObj_A *)p);
         break;
     case 1:
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5++;
             p->unk280 = 1;
             func_09AC5228((UnkObj_A *)p, 0x1B, 0, 0);
         }
         break;
     case 2:
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5++;
             func_09AC5228((UnkObj_A *)p, 0xB, 0, 0x1C);
         }
         break;
     case 3:
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5++;
             func_09D211F8_em54(p, 0, 0);
         }

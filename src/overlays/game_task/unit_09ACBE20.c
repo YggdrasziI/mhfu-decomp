@@ -19,7 +19,7 @@ typedef struct {
 
 extern Unk08A62D8C *D_08A62D8C;
 extern s8 D_089AA1C8[];
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
@@ -34,7 +34,7 @@ s32 func_09ACBE20_game_task(Unk09AC46B0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32
     if (s != 1.0f && f == 2.0f) {
         f *= s;
     }
-    if (func_08864348(f, arg0->unk80, 0)) {
+    if (func_08864348(f, &arg0->unk80, 0)) {
         func_08865F24((UnkObj_A *)arg0, &v, arg3);
         if (func_08865BAC((UnkObj_A *)arg0) == 1) {
             r = func_08883DE4(D_08A62D8C, arg0->unk5F6, arg2,

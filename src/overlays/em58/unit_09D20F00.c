@@ -18,7 +18,7 @@ extern void func_088606E0(char *, f32, f32, f32);
 
 void func_09D20F00_em58(Unk09AC46B0 *arg0) {
     char *work = arg0->unk790;
-    char *obj = ((char *)arg0->unk190);
+    char *obj = ((char *)arg0->unk80.unk110[0]);
     f32 scale;
 
     scale = *(f32 *)(work + 0x30);

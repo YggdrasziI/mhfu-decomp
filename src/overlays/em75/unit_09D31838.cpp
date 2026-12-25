@@ -59,8 +59,8 @@ extern u8 func_09AD7EA8(Unk09AC46B0 *);
 extern void func_09AC8EE0(Unk09AC46B0 *, s32, s32, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
-extern u8 func_08864348(char *, s32, f32);
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_09D1A260_em75(Unk09AC46B0 *);
 extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 }
@@ -139,7 +139,7 @@ extern "C" void func_09D31838_em75(Unk09AC46B0 *p) {
     case 2:
         p->unk575 = 2;
         p->unk276 = 2;
-        if (func_08864408(p->unk80, 0, 70.0f)) {
+        if (func_08864408(&p->unk80, 0, 70.0f)) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 3, 1, 0x18);
             p->unk1F4 = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
@@ -159,16 +159,16 @@ extern "C" void func_09D31838_em75(Unk09AC46B0 *p) {
         }
         break;
     case 4:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x37, 0, 0);
         }
         break;
     case 5:
-        if ((u8)func_08864348(p->unk80, 0, 150.0f) == 1) {
+        if ((u8)func_08864348(&p->unk80, 0, 150.0f) == 1) {
             func_09D1A260_em75(p);
         }
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09D26158_em75((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }

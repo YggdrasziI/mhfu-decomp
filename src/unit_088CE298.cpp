@@ -73,7 +73,7 @@ extern u8 func_0885CDB8(Unk08A62C54 *, char *);
 extern u8 func_0885CE00(Unk08A62C54 *, u8);
 extern u8 func_0885CE1C(Unk08A62C54 *, u8);
 extern void func_08860CB0(char *, Unk08A62C58 *, char *, s32);
-extern void func_08863E70(char *, s32, s32, s32, s32);
+extern void func_08863E70(UnkObj_A_80 *, s32, s32, s32, s32);
 extern void func_08864554(UnkObj_A *);
 extern void func_088CF210(Unk088CE05C *, u8);
 extern void func_088D2894(char *);
@@ -184,8 +184,8 @@ void func_088CE5D4(char *arg0) {
         ((u16 *)(arg0 + 0x1B0))[i] = 0;
     }
     *(u8 *)(arg0 + 0x67E) = 0;
-    func_08863E70(arg0 + 0x80, ((V20 *) arg0)->vfunc_20(*(u16 *)(arg0 + 0x324)), *(u16 *)(arg0 + 0x32C), 0, 0);
-    func_08863E70(arg0 + 0x80, ((V20 *) arg0)->vfunc_20(*(u16 *)(arg0 + 0x326)), *(u16 *)(arg0 + 0x32E), 0, 1);
+    func_08863E70((UnkObj_A_80 *)(arg0 + 0x80), ((V20 *) arg0)->vfunc_20(*(u16 *)(arg0 + 0x324)), *(u16 *)(arg0 + 0x32C), 0, 0);
+    func_08863E70((UnkObj_A_80 *)(arg0 + 0x80), ((V20 *) arg0)->vfunc_20(*(u16 *)(arg0 + 0x326)), *(u16 *)(arg0 + 0x32E), 0, 1);
     func_088D2894(arg0);
 }
 

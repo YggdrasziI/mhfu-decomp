@@ -72,14 +72,14 @@ void func_09B0AA18_game_task(Unk09AC46B0 *o, Arg *a) {
         }
         break;
     case 2:
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5 = st + 1;
             func_09AC5228_game_task(o, 0x2E, 0, 0);
             o->unk410 &= ~1;
         }
         break;
     case 3:
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5 = st + 1;
             func_09AC5228_game_task(o, 0x29, 0, 0);
             o->unk414 = 300;

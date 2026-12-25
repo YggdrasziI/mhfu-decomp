@@ -217,7 +217,7 @@ extern "C" void func_09AE1B70_game_task(Unk09AC46B0 *s, s32 mode) {
         }
         break;
     case 2:
-        if (!((bool)(s->unkBC & 1) != 0)) {
+        if (!((bool)(s->unk80.unk10[0].unk2C & 1) != 0)) {
             func_09AE0AD0_game_task((Unk09AC46B0 *)(UnkObj_A *)s);
         }
         break;

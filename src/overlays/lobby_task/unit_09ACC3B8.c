@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
 void func_09ACC3B8_lobby_task(UnkObj_A *self) {
@@ -27,7 +27,7 @@ void func_09ACC3B8_lobby_task(UnkObj_A *self) {
         self->unk1D6 += 1;
         break;
     case 2:
-        if (func_08864348(self->unk80, 0, 42.0f)) {
+        if (func_08864348(&self->unk80, 0, 42.0f)) {
             func_09ABD108_lobby_task(self, 0x43C, 14, 8, 0);
             self->unk414 = 20;
             self->unk4D4 = -(0x1555 / self->unk414);
@@ -39,13 +39,13 @@ void func_09ACC3B8_lobby_task(UnkObj_A *self) {
             self->unk1F4 += self->unk4D4;
             self->unk414 -= 1;
         }
-        if (func_08864348(self->unk80, 0, 62.0f)) {
+        if (func_08864348(&self->unk80, 0, 62.0f)) {
             func_09ABD108_lobby_task(self, 0x41E, 14, 0x2C, 0);
             self->unk1D6 += 1;
         }
         break;
     case 4:
-        if (func_08864348(self->unk80, 0, 80.0f)) {
+        if (func_08864348(&self->unk80, 0, 80.0f)) {
             func_09ABD108_lobby_task(self, 0x43C, 14, 8, 0);
             self->unk414 = 20;
             self->unk4D4 = 0x2AAB / self->unk414;
@@ -57,13 +57,13 @@ void func_09ACC3B8_lobby_task(UnkObj_A *self) {
             self->unk1F4 += self->unk4D4;
             self->unk414 -= 1;
         }
-        if (func_08864348(self->unk80, 0, 62.0f)) {
+        if (func_08864348(&self->unk80, 0, 62.0f)) {
             func_09ABD108_lobby_task(self, 0x41E, 14, 0x52, 0);
             self->unk1D6 += 1;
         }
         break;
     case 6:
-        if (func_08864348(self->unk80, 0, 142.0f)) {
+        if (func_08864348(&self->unk80, 0, 142.0f)) {
             func_09ABD108_lobby_task(self, 0x43C, 14, 8, 0);
             self->unk414 = 20;
             self->unk4D4 = -0x1555 / self->unk414;
@@ -75,13 +75,13 @@ void func_09ACC3B8_lobby_task(UnkObj_A *self) {
             self->unk1F4 += self->unk4D4;
             self->unk414 -= 1;
         }
-        if (func_08864348(self->unk80, 0, 62.0f)) {
+        if (func_08864348(&self->unk80, 0, 62.0f)) {
             func_09ABD108_lobby_task(self, 0x41E, 14, 0x90, 0);
             self->unk1D6 += 1;
         }
         break;
     case 8:
-        if ((self->unkBC & 1) == 0) {
+        if ((self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk200 = self->unk4B0;
             self->unk204 = *(f32 *)&self->unk4B4;
             self->unk208 = *(f32 *)((char *)self + 0x4B8);

@@ -28,12 +28,12 @@ void func_09D23F80_em14(Unk09AC46B0 *obj) {
         obj->unk523 = 1;
         break;
     case 1:
-        if (obj->unkBE != 0) {
+        if (obj->unk80.unk10[0].unk2E != 0) {
             obj->unk280 = 4;
         } else {
             obj->unk280 = 0;
         }
-        if ((bool) (obj->unkBC & 1) == 0) {
+        if ((bool) (obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk280 = 0;
             func_09AC5228(obj, 0x60, 0, 0);
             obj->unk77A = 0xD0;
@@ -42,7 +42,7 @@ void func_09D23F80_em14(Unk09AC46B0 *obj) {
         }
         break;
     case 2:
-        if ((bool) (obj->unkBC & 1) == 0) {
+        if ((bool) (obj->unk80.unk10[0].unk2C & 1) == 0) {
             func_09AC5228(obj, 0x60, 0, 0);
         }
         if (--obj->unk77A <= 0) {
@@ -55,7 +55,7 @@ void func_09D23F80_em14(Unk09AC46B0 *obj) {
         if (obj->unk6DB) {
             obj->vfunc_88(2, 0x17, 4);
         }
-        if ((bool) (obj->unkBC & 1) == 0) {
+        if ((bool) (obj->unk80.unk10[0].unk2C & 1) == 0) {
             func_09AC5228(obj, 0x60, 0, 0);
         }
         break;

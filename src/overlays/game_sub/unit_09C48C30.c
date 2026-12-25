@@ -39,7 +39,7 @@ extern F2 D_09CD3880_game_sub;
 extern F2 D_09CD3888_game_sub;
 
 extern s32 func_08851F20(Unk089CC438 *, s32);
-extern u8 func_08864348(char *, s32, float);
+extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, void *, s32, s32, s32, u8);
@@ -521,10 +521,10 @@ void func_09C48C30_game_sub(UnkObj_A *o) {
         func_09C55F28_game_sub(o, 0x1B2, 3);
         col.a = D_09CD3880_game_sub;
         col.b = D_09CD3888_game_sub;
-        if (func_08864348((char *)o->unk80, 0, 124.0f) == 1 || func_08864348((char *)o->unk80, 0, 224.0f) == 1) {
+        if (func_08864348(&o->unk80, 0, 124.0f) == 1 || func_08864348(&o->unk80, 0, 224.0f) == 1) {
             func_08883B54(D_08A62D8C, 3, 0x1D, 0, 0x80, 8, &col, 2, 0, 0, 0);
         }
-        if (func_08864348((char *)o->unk80, 0, 98.0f) == 1 || func_08864348((char *)o->unk80, 0, 200.0f) == 1) {
+        if (func_08864348(&o->unk80, 0, 98.0f) == 1 || func_08864348(&o->unk80, 0, 200.0f) == 1) {
             func_08883B54(D_08A62D8C, 3, 0x16, 0, func_08866284((UnkObj_A *)o), 0, &col, o->unk408, o->unk40C, 0, 0);
         }
         break;
@@ -1228,7 +1228,7 @@ void func_09C48C30_game_sub(UnkObj_A *o) {
     case 0x381:
         break;
     case 0x4C7:
-        if (func_08864348((char *)o->unk80, 0, 10.0f)) {
+        if (func_08864348(&o->unk80, 0, 10.0f)) {
             func_08883B54(D_08A62D8C, 3, 0x37, 0, func_08866284((UnkObj_A *)o), 0, (char *)o + 0x200, 1, 0, 0, 0);
         }
         break;

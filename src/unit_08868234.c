@@ -18,10 +18,10 @@ extern char *func_08862710(char *);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(char *, char *, s32);
 extern s32 func_088623DC(char *, char *, char *, char *);
-extern void func_088642FC(char *);
+extern void func_088642FC(UnkObj_A_80 *);
 extern void func_0886789C(char *, char *, char *, f32, f32, f32);
-extern void func_088640F8(char *, char *, f32, f32, f32);
-extern void func_088641C0(char *);
+extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
+extern void func_088641C0(UnkObj_A_80 *);
 extern s32 func_08862518(char *, char *, char *, u8);
 
 s32 func_08868234(Unk08A62C5C *arg0, char *arg1, u8 arg2) {
@@ -69,10 +69,10 @@ s32 func_08868234(Unk08A62C5C *arg0, char *arg1, u8 arg2) {
     x = *(f32 *)(arg1 + 0xF70);
     model = arg1 + 0xF80;
     if (model != 0) {
-        func_088642FC(model);
+        func_088642FC((UnkObj_A_80 *)model);
         func_0886789C(model, (char *)hdr, buf, x, y, z);
-        func_088640F8(model, 0, 1.0f, 1.0f, 1.0f);
-        func_088641C0(model);
+        func_088640F8((UnkObj_A_80 *)model, 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0((UnkObj_A_80 *)model);
     }
 
     hdr = (s32 *)func_088B89B0(*ent, 2);

@@ -73,7 +73,7 @@ void func_09A98A10_game_task(Unk09A652A0 *a0, s32 a1) {
     s32 i;
     F2 f;
 
-    if (func_08865CB8((UnkObj_A *)a0, 5, 9) != 0 && a0->unk324 == 0x33 && a0->unkBE != 0) {
+    if (func_08865CB8((UnkObj_A *)a0, 5, 9) != 0 && a0->unk324 == 0x33 && a0->unk80.unk10[0].unk2E != 0) {
         return;
     }
     e = func_09C343B0(D_09D19760, a1);

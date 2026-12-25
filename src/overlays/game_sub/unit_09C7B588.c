@@ -178,7 +178,7 @@ void func_09C7B588_game_sub(UnkObj_A *ent, u8 node, u8 kind, u8 mode, Vec *pos, 
                     o->unk10[1] = 0.0f;
                     o->unk10[2] = 0.0f;
                 } else {
-                    mtx_copy(&m, (Mtx *)((s32)((char *)ent->unk190) + o->unk2B * 0x250 + 0xD0));
+                    mtx_copy(&m, (Mtx *)((s32)((char *)ent->unk80.unk110[0]) + o->unk2B * 0x250 + 0xD0));
                     t.x = m.r[3].x;
                     t.y = m.r[3].y;
                     t.z = m.r[3].z;

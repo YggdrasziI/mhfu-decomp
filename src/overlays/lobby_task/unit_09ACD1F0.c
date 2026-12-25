@@ -38,7 +38,7 @@ void func_09ACD1F0_lobby_task(UnkObj_A *self) {
         self->unk1D6 += 1;
         break;
     case 2:
-        if ((self->unkBC & 1) == 0) {
+        if ((self->unk80.unk10[0].unk2C & 1) == 0) {
             switch (func_088900C4(D_08A631A0, 1) & 3) {
             case 0:
             case 3:
@@ -58,7 +58,7 @@ void func_09ACD1F0_lobby_task(UnkObj_A *self) {
         self->unk1D6 += 1;
         break;
     case 11:
-        if ((self->unkBC & 1) == 0) {
+        if ((self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D6 = 1;
         }
         break;
@@ -67,7 +67,7 @@ void func_09ACD1F0_lobby_task(UnkObj_A *self) {
         self->unk1D6 += 1;
         break;
     case 21:
-        if ((self->unkBC & 1) == 0) {
+        if ((self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D6 = 1;
         }
         break;

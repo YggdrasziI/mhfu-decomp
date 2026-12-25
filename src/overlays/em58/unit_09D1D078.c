@@ -14,7 +14,7 @@ typedef float f32;
 
 extern Unk09C121B0 *D_09C121B0;
 
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08865E40(UnkObj_A *p);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
@@ -29,7 +29,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
 }
 
 static inline s32 in_range(Unk09AC46B0 *p, f32 lo, f32 hi) {
-    if (func_08864408(p->unk80, 0, lo) != 0 && func_08864408(p->unk80, 0, hi) == 0) {
+    if (func_08864408(&p->unk80, 0, lo) != 0 && func_08864408(&p->unk80, 0, hi) == 0) {
         return 1;
     }
     return 0;
@@ -81,7 +81,7 @@ void func_09D1D078_em58(Unk09AC46B0 *p) {
         if (in_range(p, 10.0f, 80.0f)) {
             func_09AC8CF8((UnkObj_A *)p, (char *)&p->unk1F0);
         }
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)p);
         }

@@ -30,7 +30,7 @@ void func_09D1E120_em20(Unk09AC46B0 *o)
         break;
     case 1:
         o->unk4B6 = 2;
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->unk4B6 = 0;
             o->vfunc_88(0, 25, 4);

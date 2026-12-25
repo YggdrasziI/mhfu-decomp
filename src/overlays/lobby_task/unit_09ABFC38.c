@@ -50,7 +50,7 @@ void func_09ABFC38_lobby_task(UnkObj_A *o) {
             ++o->unk1D6;
             break;
         case 1:
-            if ((o->unkBC & 1) == 0) {
+            if ((o->unk80.unk10[0].unk2C & 1) == 0) {
                 o->unk1D5 = 0;
                 o->unk1D6 = 0;
             }
@@ -64,7 +64,7 @@ void func_09ABFC38_lobby_task(UnkObj_A *o) {
             ++o->unk1D6;
             break;
         case 1:
-            if ((o->unkBC & 1) == 0) {
+            if ((o->unk80.unk10[0].unk2C & 1) == 0) {
                 o->unk1D5 = 0;
                 o->unk1D6 = 0;
             }

@@ -37,14 +37,14 @@ void func_09D1D330_em55(UnkObj_A *o)
         func_08813B34(D_089CBBE4);
         break;
     case 1:
-        if ((u8) ((o->unkBC & 1) != 0) != 0) {
+        if ((u8) ((o->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         o->unk1D5 += 1;
         func_09AC5228(o, 0x3B, 0, 200);
         break;
     case 2:
-        if ((u8) ((o->unkBC & 1) != 0) != 0) {
+        if ((u8) ((o->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         o->unk1D5 += 1;

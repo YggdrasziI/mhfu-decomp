@@ -26,7 +26,7 @@ typedef struct Sub {
 } Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
@@ -41,10 +41,10 @@ static inline u8 frame_scaled(char *p, f32 t) {
     if (*(f32 *)(p + 0x4B0) != 1.0f) {
         t *= *(f32 *)(p + 0x4B0);
     }
-    return func_08864348(t, p + 0x80, 0);
+    return func_08864348(t, (UnkObj_A_80 *)(p + 0x80), 0);
 }
 
-#define FRAME(t) func_08864348(t, p + 0x80, 0)
+#define FRAME(t) func_08864348(t, (UnkObj_A_80 *)(p + 0x80), 0)
 #define SCALE (*(f32 *)(p + 0x220))
 
 void func_09D20560_em58(char *p) {

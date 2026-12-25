@@ -26,7 +26,7 @@ extern void func_09ABAEF0_game_task(Unk09AC46B0 *);
 extern void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 extern void func_0886AB7C(Unk08A62C7C *, Unk09AC46B0 *o);
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
 extern s32 func_09AC93D8_game_task(Unk09AC46B0 *o);
 extern s32 func_09AC9558_game_task(Unk09AC46B0 *o);
@@ -68,7 +68,7 @@ void func_09AF0480_game_task(Unk09AC46B0 *o) {
         }
         break;
     case 2:
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x44, 0, 0);
             o->unk410 &= ~2;
@@ -77,10 +77,10 @@ void func_09AF0480_game_task(Unk09AC46B0 *o) {
         }
         break;
     case 3:
-        if (func_08864348(212.0f, o->unk80, 0)) {
+        if (func_08864348(212.0f, &o->unk80, 0)) {
             func_08812F90(D_089CBBE4, 2, o);
         }
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5++;
             if (o->unk1E8 == 8) {
                 o->unk414 = 0x708;

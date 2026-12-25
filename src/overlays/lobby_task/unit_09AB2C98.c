@@ -21,7 +21,7 @@ extern void func_08865ADC(char *, s32, s32, s32);
 extern void func_08865A64(char *, s32);
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern s16 func_08831FF8(Unk089CBBEC *, char *, u16, s32, u8, s32);
 extern void func_088D8900(char *);
 extern void func_08885E3C(Unk08A62D90 *, s16);
@@ -44,14 +44,14 @@ void func_09AB2C98_lobby_task(char *o) {
         func_088D5C74(o, 0x70F, 2, 0);
         break;
     case 1:
-        if (func_08864348(o + 0x80, 0, 118.0f)) {
+        if (func_08864348((UnkObj_A_80 *)(o + 0x80), 0, 118.0f)) {
             *(u8 *)(o + 0x1D5) += 1;
             func_088D5C74(o, 0x710, 2, 0);
         }
         break;
     case 2:
     default:
-        if (func_08864348(o + 0x80, 0, 120.0f)) {
+        if (func_08864348((UnkObj_A_80 *)(o + 0x80), 0, 120.0f)) {
             func_08830728(D_089CBBEC, 1, 0xB, *(s16 *)(o + 0x692));
             func_08885E3C(D_08A62D90, 0x18F6);
             D_089CC438->unk4A0.unk69D98.unk7 -= 1;

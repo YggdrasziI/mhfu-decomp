@@ -19,7 +19,7 @@ typedef float f32;
 extern "C" {
 void func_09ABAEF0(Unk09AC46B0 *o);
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-u8 func_08864408(f32, char *, s32);
+u8 func_08864408(f32, UnkObj_A_80 *, s32);
 
 void func_09D23B60_em14(Unk09AC46B0 *o) {
     u8 st;
@@ -35,12 +35,12 @@ void func_09D23B60_em14(Unk09AC46B0 *o) {
         func_09AC5228(o, 0x41, 0, 0);
         break;
     case 1:
-        if (func_08864408(52.0f, (char *)o->unk80, 0)) {
-            if (!func_08864408(122.0f, (char *)o->unk80, 0)) {
+        if (func_08864408(52.0f, &o->unk80, 0)) {
+            if (!func_08864408(122.0f, &o->unk80, 0)) {
                 o->unk1F4 -= (u16)(936.0f * o->unk4B0);
             }
         }
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk1D5++;
         o->unk1F4 -= 8;
         o->vfunc_88(4, 0xF, 3);

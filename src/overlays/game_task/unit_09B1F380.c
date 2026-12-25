@@ -35,7 +35,7 @@ void func_09B1F380_game_task(Unk09AC46B0 *p, s32 mode) {
         func_09AC5228_game_task((UnkObj_A *)p, 0x37, 0, 0);
         break;
     case 1:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             if (mode == 1) {
                 func_09ACF510_game_task((UnkObj_A *)p, (s32)(0.05f * (f32)p->unk41E));

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BB3FA8_game_task.
  */
 
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -26,7 +27,7 @@ typedef struct Obj {
 
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 extern void func_088D5C74(Obj *, s32, s32, s32);
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
 extern void func_09CA8098(Obj *, s32);
 
@@ -46,7 +47,7 @@ void func_09BB3FA8_game_task(Obj *p, s32 mode) {
     default:
         if (!(p->hBC & 1)) {
             func_09A677F8_game_task(p, 0, 4, 0);
-        } else if (func_08864348(44.0f, p->anim, 0) != 0) {
+        } else if (func_08864348(44.0f, (UnkObj_A_80 *)p->anim, 0) != 0) {
             func_09CA8098(p, 3);
         }
         break;

@@ -27,7 +27,7 @@ s32 func_09D1E208_em21(Unk09AC46B0 *p) {
     if (tbl == 0) {
         return ret;
     }
-    if (p->unkBE != 0) {
+    if (p->unk80.unk10[0].unk2E != 0) {
         x = 0.0f;
     } else {
         x = *(s16 *)(q + 0x4C);
@@ -50,7 +50,7 @@ s32 func_09D1E208_em21(Unk09AC46B0 *p) {
                 goto end;
             }
             i = 0;
-            p->unk248 = (e[1] - e[-1]) / ((v - e[-2]) / p->unk94);
+            p->unk248 = (e[1] - e[-1]) / ((v - e[-2]) / p->unk80.unk10[0].unk4);
         }
     } while (i != 0);
 end:

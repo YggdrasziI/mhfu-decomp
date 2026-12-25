@@ -254,7 +254,7 @@ void func_09A7AD08_game_task(Unk09A652A0 *o) {
             func_09A77750_game_task(o, 0x11);
             return;
         }
-        if (o->unkBE != 0) return;
+        if (o->unk80.unk10[0].unk2E != 0) return;
         k = 0xFFFF;
         mtx_rot(&m2, p);
         in2.x = 0.0f;
@@ -290,7 +290,7 @@ void func_09A7AD08_game_task(Unk09A652A0 *o) {
             o->unk120C = 6;
             return;
         }
-        if ((s32)((o->unkBC & 1) != 0) != 0) return;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) return;
         func_09A75930_game_task(o, 0x411, 4, 0);
         o->unk120C = 4;
         return;
@@ -316,17 +316,17 @@ void func_09A7AD08_game_task(Unk09A652A0 *o) {
             o->unk120C = 6;
             return;
         }
-        if ((s32)((o->unkBC & 1) != 0) != 0) return;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) return;
         func_09A75930_game_task(o, o->unk324, 0, 0);
         return;
     case 5:
-        if ((s32)((o->unkBC & 1) != 0) != 0) return;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) return;
         func_09A75930_game_task(o, 0x446, 4, 0);
         o->unk120C = 6;
         return;
     case 6:
     default:
-        if ((s32)((o->unkBC & 1) != 0) != 0) return;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) return;
         func_09A77750_game_task(o, 0x11);
         return;
     }

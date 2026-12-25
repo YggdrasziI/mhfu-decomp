@@ -12,7 +12,7 @@ typedef float f32;
 extern Unk089CBBE4 *D_089CBBE4;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D1C988_em40(Unk09AC46B0 *, u8);
 extern s32 func_09D1CCA0_em40(Unk09AC46B0 *);
@@ -38,7 +38,7 @@ void func_09D1EA80_em40(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        if (func_08864408(94.0f, p->unk80, 0)) {
+        if (func_08864408(94.0f, &p->unk80, 0)) {
             ((char *)p)[0x280] = 2;
             r = (u8)func_09D1CCA0_em40(p);
         }
@@ -60,7 +60,7 @@ void func_09D1EA80_em40(Unk09AC46B0 *p) {
         }
         break;
     case 4:
-        if ((u8)((p->unkBC & 1) != 0) == 0) {
+        if ((u8)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             func_09D1CDC8_em40(p);
         }

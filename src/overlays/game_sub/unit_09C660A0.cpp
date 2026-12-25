@@ -167,7 +167,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u8 func_09B4E5E8(UnkObj_A *);
 
 void func_09C660A0_game_sub(Obj *o) {
@@ -280,7 +280,7 @@ void func_09C660A0_game_sub(Obj *o) {
         switch (o->unk29) {
         case 0:
             if (own->unk324 == 0x3F7 ||
-                (own->unk324 == 0x3F6 && (u8)func_08864408((char *)own->unk80, 0, 32.0f) == 0)) {
+                (own->unk324 == 0x3F6 && (u8)func_08864408(&own->unk80, 0, 32.0f) == 0)) {
                 mtx_copy(func_08865F68((UnkObj_A *)own, 0xB), &sub->m);
                 vec_xform(&sub->m, &D_09CE91F0_game_sub[o->unk2B], &v);
                 vec_add(&v, &sub->m.r[3], (Vec *)o->unk10);

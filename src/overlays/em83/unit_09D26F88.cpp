@@ -45,7 +45,7 @@ void func_09D26F88_em83(Unk09AC46B0 *o) {
         func_0886AB7C(D_08A62C7C, o);
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk414 = 0x708;
         o->unk1D5++;
         func_09AC93D8(o);

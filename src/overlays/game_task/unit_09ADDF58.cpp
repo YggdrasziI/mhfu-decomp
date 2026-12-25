@@ -44,7 +44,7 @@ void func_09AC8DE0_game_task(Unk09AC46B0 *o, IVec *ang);
 void func_08865E40(Unk09AC46B0 *p);
 
 static inline bool isHeld(Unk09AC46B0 *p) {
-    return (bool)(p->unkBC & 1) != 0;
+    return (bool)(p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09ADDF58_game_task(Unk09AC46B0 *p) {

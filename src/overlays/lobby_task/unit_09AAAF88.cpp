@@ -72,14 +72,14 @@ void func_09AAAF88_lobby_task(UnkObj_A *p) {
             if (p->unk324 != 0x27) {
                 func_088D5C74(p, 0x27, 4, 0);
             }
-            p->unk94 = 2.0f;
-            *(f32 *)((char *)p + 0xD4) = 2.0f;
+            p->unk80.unk10[0].unk4 = 2.0f;
+            p->unk80.unk10[1].unk4 = 2.0f;
         } else {
             if (p->unk324 != 3) {
                 func_088D5C74(p, 3, 0, 0x3A);
             }
-            p->unk94 = 2.5f;
-            *(f32 *)((char *)p + 0xD4) = 2.5f;
+            p->unk80.unk10[0].unk4 = 2.5f;
+            p->unk80.unk10[1].unk4 = 2.5f;
         }
         *(u16 *)((char *)p + 0x320) = p->unk1F4;
         break;

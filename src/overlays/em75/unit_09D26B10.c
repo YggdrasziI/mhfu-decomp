@@ -39,7 +39,7 @@ void func_09D26B10_em75(Unk09AC46B0 *p, u8 kind) {
         func_09AC5520((UnkObj_A *)p, 0x579, 10, 0, 2);
         break;
     case 1:
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5++;
             func_09D26158_em75((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }

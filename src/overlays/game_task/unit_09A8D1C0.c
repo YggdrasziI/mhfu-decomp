@@ -27,7 +27,7 @@ extern s32 func_08866284(Unk09A652A0 *);
 extern s32 func_08865F8C(Unk09A652A0 *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
 extern void func_08865A64(Unk09A652A0 *, s32);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09A67778_game_task(Unk09A652A0 *, u16, s32, s32);
 extern void func_09A677F8_game_task(Unk09A652A0 *, s32, s32, s32);
 
@@ -91,11 +91,11 @@ void func_09A8D1C0_game_task(Unk09A652A0 *o, s32 a1) {
     if (a1 == 0) {
         v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 0.0f;
         if (o->unk1E8 == 0) {
-            if ((u8)func_08864408(30.0f, (char *)o->unk80, 0) == 0) {
-                v.z = -20.0f * cos_vfpu(6.2831855f * (90.0f * (*(f32 *)&o->unk80[16] / 32.0f) / 360.0f));
+            if ((u8)func_08864408(30.0f, &o->unk80, 0) == 0) {
+                v.z = -20.0f * cos_vfpu(6.2831855f * (90.0f * (o->unk80.unk10[0].unk0 / 32.0f) / 360.0f));
             }
         } else {
-            v.z = -20.0f * cos_vfpu(6.2831855f * (90.0f * ((*(f32 *)&o->unk80[16] - 48.0f) / 40.0f) / 360.0f));
+            v.z = -20.0f * cos_vfpu(6.2831855f * (90.0f * ((o->unk80.unk10[0].unk0 - 48.0f) / 40.0f) / 360.0f));
         }
         vec_xform((Mtx *)o->unk10, &v, &out);
         o->unk200 += out.x;
@@ -106,18 +106,18 @@ void func_09A8D1C0_game_task(Unk09A652A0 *o, s32 a1) {
         case 3:
         case 9:
         case 1:
-            if ((u8)func_08864408(90.0f, (char *)o->unk80, 0) == 0) {
-                v.z = -16.0f * cos_vfpu(6.2831855f * (90.0f * (*(f32 *)&o->unk80[16] / 104.0f) / 360.0f));
+            if ((u8)func_08864408(90.0f, &o->unk80, 0) == 0) {
+                v.z = -16.0f * cos_vfpu(6.2831855f * (90.0f * (o->unk80.unk10[0].unk0 / 104.0f) / 360.0f));
             }
             break;
         case 0:
-            if ((u8)func_08864408(104.0f, (char *)o->unk80, 0) == 0) {
-                v.z = -22.0f * cos_vfpu(6.2831855f * (90.0f * (*(f32 *)&o->unk80[16] / 104.0f) / 360.0f));
+            if ((u8)func_08864408(104.0f, &o->unk80, 0) == 0) {
+                v.z = -22.0f * cos_vfpu(6.2831855f * (90.0f * (o->unk80.unk10[0].unk0 / 104.0f) / 360.0f));
             }
             break;
         case 4:
-            if ((u8)func_08864408(94.0f, (char *)o->unk80, 0) == 0) {
-                v.z = -18.0f * cos_vfpu(6.2831855f * (90.0f * (*(f32 *)&o->unk80[16] / 94.0f) / 360.0f));
+            if ((u8)func_08864408(94.0f, &o->unk80, 0) == 0) {
+                v.z = -18.0f * cos_vfpu(6.2831855f * (90.0f * (o->unk80.unk10[0].unk0 / 94.0f) / 360.0f));
             }
             break;
         }
@@ -126,7 +126,7 @@ void func_09A8D1C0_game_task(Unk09A652A0 *o, s32 a1) {
         o->unk208 += out.z;
     }
 
-    if (!(o->unkBC & 1)) {
+    if (!(o->unk80.unk10[0].unk2C & 1)) {
         switch (o->unk1E8) {
         case 3:
         case 9:

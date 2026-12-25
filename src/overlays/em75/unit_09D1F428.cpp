@@ -111,7 +111,7 @@ extern char D_09D53538_em75[];
 extern char D_09D53560_em75[];
 extern char *D_09D535D8_em75[];
 
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CADA50(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
@@ -166,7 +166,7 @@ static inline s32 frame_scaled(Owner *p, f32 t) {
     if (p->speed != 1.0f && t == 2.0f) {
         t *= p->speed;
     }
-    return func_08864348(p->anim, 0, t);
+    return func_08864348((UnkObj_A_80 *)p->anim, 0, t);
 }
 
 static inline s32 res_a(Unk09D19760 *g) { return (s32)(g->unk19040[0]); }
@@ -179,7 +179,7 @@ static inline void set_pm(Obj *o) {
     }
 }
 
-#define FRAME(t) ((u8)func_08864348(p->anim, 0, t) == 1)
+#define FRAME(t) ((u8)func_08864348((UnkObj_A_80 *)p->anim, 0, t) == 1)
 #define RND() func_088900C4(D_08A631A0, 1)
 
 /* spin angle, then step angle of n tenths of a unit at most */

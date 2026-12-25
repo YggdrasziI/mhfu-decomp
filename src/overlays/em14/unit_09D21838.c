@@ -11,7 +11,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09D1FAB0_em14(Unk09AC46B0 *);
@@ -37,12 +37,12 @@ void func_09D21838_em14(Unk09AC46B0 *p) {
         } else {
             p->unk1F4 = (u16)(p->unk1F4 - 0x200);
         }
-        if (func_08864408(60.0f, p->unk80, 0)) {
+        if (func_08864408(60.0f, &p->unk80, 0)) {
             p->unk1D5 += 1;
         }
         break;
     case 2:
-        if ((u8)((p->unkFC & 1) != 0) == 0) {
+        if ((u8)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09D1FAB0_em14((Unk09AC46B0 *)(UnkObj_A *)p);
         }

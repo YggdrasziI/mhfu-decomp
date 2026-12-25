@@ -14,7 +14,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ACF510_game_task(UnkObj_A *, s32);
 extern void func_09ACF570_game_task(UnkObj_A *, s32);
@@ -22,7 +22,7 @@ extern void func_09AD4F08_game_task(UnkObj_A *);
 extern void func_09AD8778_game_task(UnkObj_A *, u8);
 extern void func_09B31A10_game_task(Unk09AC46B0 *, s32, s32);
 
-#define KEY(k) func_08864408(k, p->unk80, 0)
+#define KEY(k) func_08864408(k, &p->unk80, 0)
 
 static inline s32 in(Unk09AC46B0 *p, f32 a, f32 b) {
     if (KEY(a) != 0 && KEY(b) == 0) return 1;
@@ -54,7 +54,7 @@ void func_09B34648_game_task(Unk09AC46B0 *p, u8 mode) {
                 d = (u32)(-712.34784f * p->unk4B0);
         }
         p->unk1F4 += d;
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (p->unk1D5)++;
             if (mode == 0) {
                 func_09ACF510_game_task((UnkObj_A *)p, (s32)(0.05f * (f32)p->unk41E));

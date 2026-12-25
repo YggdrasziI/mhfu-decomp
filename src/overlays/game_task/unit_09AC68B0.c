@@ -51,10 +51,10 @@ void func_09AC68B0_game_task(Unk09AC46B0 *o) {
     func_09AD51E0_game_task(o);
     func_09AD2960_game_task((char *)o);
     func_09AD2DC0_game_task(o);
-    o->unk94 = 2.0f * o->unk4B0;
-    *(f32 *)((char *)o + 0xD4) = 2.0f * o->unk4B0;
-    o->unk114 = 2.0f * o->unk4B0;
-    o->unk154 = 2.0f * o->unk4B0;
+    o->unk80.unk10[0].unk4 = 2.0f * o->unk4B0;
+    o->unk80.unk10[1].unk4 = 2.0f * o->unk4B0;
+    o->unk80.unk10[2].unk4 = 2.0f * o->unk4B0;
+    o->unk80.unk10[3].unk4 = 2.0f * o->unk4B0;
     func_09AC5200_game_task(o);
     func_09C416E0((UnkObj_A *)o, 0);
     func_09C3ED98(D_09D1A060, (UnkObj_A *)o, (char *)o + 0x200, (char *)o + 0x290, (char *)o + 0x2CC, (char *)o + 0x2A0);

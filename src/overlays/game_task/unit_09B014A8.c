@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 
-extern u8 func_08864408(char *, s32, float);
+extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B049F0_game_task(Unk09AC46B0 *);
 
@@ -25,12 +25,12 @@ void func_09B014A8_game_task(Unk09AC46B0 *p) {
         func_09AC5228_game_task((UnkObj_A *)p, 0x25, 0, 0);
         break;
     case 1:
-        if (!func_08864408(p->unk80, 0, 128.0f)) {
-            if (p->unkBE == 0) {
+        if (!func_08864408(&p->unk80, 0, 128.0f)) {
+            if (p->unk80.unk10[0].unk2E == 0) {
                 p->unk1F4 += 0x1C7;
             }
         }
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;

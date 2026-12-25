@@ -57,7 +57,7 @@ void func_09D25920_em21(Unk09AC46B0 *obj) {
         sub->tick = 0;
         break;
     case 1:
-        if ((s32)((obj->unkBC & 1) != 0) == 0) {
+        if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             obj->unk1D5++;
             func_0886AD58(D_08A62C7C, obj);
             obj->unk414 = 0x708;

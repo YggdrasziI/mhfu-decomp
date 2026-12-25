@@ -15,10 +15,10 @@ extern s32 func_088627AC(char *);
 extern s32 func_08859B44(void *, s32, s32);
 extern s32 func_08862710(char *);
 extern s32 func_088623DC(char *, s32, char *, s32);
-extern void func_088642FC(char *);
+extern void func_088642FC(UnkObj_A_80 *);
 extern void func_0886789C(char *, char *, s32, float, float, float);
-extern void func_088640F8(char *, char *, float, float, float);
-extern void func_088641C0(char *);
+extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
+extern void func_088641C0(UnkObj_A_80 *);
 extern s32 func_08862518(char *, s32, char *, u8);
 
 void func_08867B34(Unk08A62C5C *a0, char *a1, u8 a2)
@@ -45,10 +45,10 @@ void func_08867B34(Unk08A62C5C *a0, char *a1, u8 a2)
     y = *(float *)(a1 + 0x64);
     x = *(float *)(a1 + 0x60);
     if (a1 + 0x80 != 0) {
-        func_088642FC(a1 + 0x80);
+        func_088642FC((UnkObj_A_80 *)(a1 + 0x80));
         func_0886789C((a1 + 0x80), p, r, x, y, z);
-        func_088640F8(a1 + 0x80, 0, 1.0f, 1.0f, 1.0f);
-        func_088641C0(a1 + 0x80);
+        func_088640F8((UnkObj_A_80 *)(a1 + 0x80), 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0((UnkObj_A_80 *)(a1 + 0x80));
     }
 
     p = func_088B89B0(*slot, 2);

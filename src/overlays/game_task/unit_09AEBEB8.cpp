@@ -68,7 +68,7 @@ void func_09AEBEB8_game_task(Unk09AC46B0 *o) {
         func_08865E40(o);
         break;
     case 1:
-        if ((bool)(o->unkBC & 1) != 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         o->unk1D5++;

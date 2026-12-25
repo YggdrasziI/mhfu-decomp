@@ -35,7 +35,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760;
 
 extern void func_08862BB8(char *, u16, u8);
-extern u8 func_08864408(char *, s32, float);
+extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern void func_088D168C(Unk09A652A0 *arg0);
 extern void func_088D18F0(char *arg0, float *arg1, s32 arg2);
@@ -68,7 +68,7 @@ struct VecC {
 
 static inline s32 in_range(Unk09A652A0 *arg0, float a, float b) {
     s32 r;
-    if (func_08864408(arg0->unk80, 0, a) != 0 && func_08864408(arg0->unk80, 0, b) == 0) {
+    if (func_08864408(&arg0->unk80, 0, a) != 0 && func_08864408(&arg0->unk80, 0, b) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -109,7 +109,7 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
         func_09A981D8_game_task(arg0, id);
         return;
     case 0x1A0:
-        if (!((arg0->unkBE != 0 && arg0->unk1D7 != 0) || (func_08864408(arg0->unk80, 0, 16.0f) && !func_08864408(arg0->unk80, 0, 164.0f)))) {
+        if (!((arg0->unk80.unk10[0].unk2E != 0 && arg0->unk1D7 != 0) || (func_08864408(&arg0->unk80, 0, 16.0f) && !func_08864408(&arg0->unk80, 0, 164.0f)))) {
             return;
         }
         switch (arg0->unk694) {
@@ -163,15 +163,15 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
     case 0x1A6:
         switch (id) {
         case 0x1A3:
-            if (!func_08864408(arg0->unk80, 0, 26.0f)) {
+            if (!func_08864408(&arg0->unk80, 0, 26.0f)) {
                 return;
             }
-            if (func_08864408(arg0->unk80, 0, 248.0f)) {
+            if (func_08864408(&arg0->unk80, 0, 248.0f)) {
                 return;
             }
             break;
         case 0x1A6:
-            if (func_08864408(arg0->unk80, 0, 20.0f) == 0) {
+            if (func_08864408(&arg0->unk80, 0, 20.0f) == 0) {
                 return;
             }
             break;
@@ -184,11 +184,11 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
     case 0x1A4:
     case 0x1A5:
         if (id == 0x1A4) {
-            if (!func_08864408(arg0->unk80, 0, 6.0f)) {
+            if (!func_08864408(&arg0->unk80, 0, 6.0f)) {
                 return;
             }
         } else if (id == 0x1A5) {
-            if (func_08864408(arg0->unk80, 0, 34.0f)) {
+            if (func_08864408(&arg0->unk80, 0, 34.0f)) {
                 return;
             }
         }
@@ -200,11 +200,11 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
     case 0x1A8:
     case 0x1A9:
         if (id == 0x1A8) {
-            if (arg0->unkBE != 0) {
+            if (arg0->unk80.unk10[0].unk2E != 0) {
                 return;
             }
         } else {
-            if (func_08864408(arg0->unk80, 0, 58.0f)) {
+            if (func_08864408(&arg0->unk80, 0, 58.0f)) {
                 return;
             }
         }
@@ -214,7 +214,7 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
         func_088D18F0((char *)arg0, mtx, 0x53);
         return;
     case 0x32A:
-        if (func_08864408(arg0->unk80, 0, 22.0f) == 0) {
+        if (func_08864408(&arg0->unk80, 0, 22.0f) == 0) {
             func_088D1978(arg0, 0x32A);
         }
         return;
@@ -229,13 +229,13 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
         switch (id) {
         case 0x3F4:
             t = 6.0f;
-            if (!func_08864408(arg0->unk80, 0, t)) {
+            if (!func_08864408(&arg0->unk80, 0, t)) {
                 return;
             }
             break;
         case 0x3F5:
             t = 4.0f;
-            if (!func_08864408(arg0->unk80, 0, t)) {
+            if (!func_08864408(&arg0->unk80, 0, t)) {
                 return;
             }
             break;
@@ -247,7 +247,7 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
         scale.y = 1.0f;
         id = arg0->unk324;
         if ((id == 0x3F4 || id == 0x3F5 || id == 0x57D || id == 0x58A) && in_range(arg0, t, t + 12.0f)) {
-            scale.z = 0.5f * (*(float *)&arg0->unk80[16] - t) / 12.0f;
+            scale.z = 0.5f * (arg0->unk80.unk10[0].unk0 - t) / 12.0f;
         } else {
             scale.z = scale.x;
         }
@@ -266,25 +266,25 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
         }
         switch (id) {
         case 0x3F6:
-            if (!func_08864408(arg0->unk80, 0, 12.0f)) {
+            if (!func_08864408(&arg0->unk80, 0, 12.0f)) {
                 return;
             }
             break;
         case 0x583:
-            if (func_08864408(arg0->unk80, 0, 76.0f)) {
+            if (func_08864408(&arg0->unk80, 0, 76.0f)) {
                 return;
             }
             break;
         case 0x585:
-            if (!func_08864408(arg0->unk80, 0, 12.0f)) {
+            if (!func_08864408(&arg0->unk80, 0, 12.0f)) {
                 return;
             }
-            if (func_08864408(arg0->unk80, 0, 98.0f)) {
+            if (func_08864408(&arg0->unk80, 0, 98.0f)) {
                 return;
             }
             break;
         case 0x586:
-            if (func_08864408(arg0->unk80, 0, 100.0f)) {
+            if (func_08864408(&arg0->unk80, 0, 100.0f)) {
                 return;
             }
             break;

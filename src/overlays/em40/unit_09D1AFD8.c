@@ -12,7 +12,7 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 extern f32 func_09AD84C0(UnkObj_A *self);
-extern char *func_0886421C(char *, s32);
+extern char *func_0886421C(UnkObj_A_80 *, s32);
 
 static inline void mtx_identity(f32 *dst) {
     asm {
@@ -123,28 +123,28 @@ void func_09D1AFD8_em40(Unk09AC46B0 *p) {
     }
 
     mtx_identity(m);
-    node = func_0886421C(p->unk80, 0x25);
+    node = func_0886421C(&p->unk80, 0x25);
     m[12] = *(f32 *)(node + 0x180);
     m[13] = *(f32 *)(node + 0x184);
     m[14] = *(f32 *)(node + 0x188);
     rot_x(m, -1.3089969f + 0.04363323f * (f32)*(u8 *)(w + 4));
-    mtx_copy((f32 *)(func_0886421C(p->unk80, 0x25) + 0x150), m);
+    mtx_copy((f32 *)(func_0886421C(&p->unk80, 0x25) + 0x150), m);
 
     mtx_identity(m);
-    node = func_0886421C(p->unk80, 0x26);
+    node = func_0886421C(&p->unk80, 0x26);
     m[12] = *(f32 *)(node + 0x180);
     m[13] = *(f32 *)(node + 0x184);
     m[14] = *(f32 *)(node + 0x188);
     rot_y(m, 0.5235988f - 0.017453292f * (f32)*(u8 *)(w + 4));
     rot_z(m, 0.87266469f - 0.072722055f * (f32)*(u8 *)(w + 4));
-    mtx_copy((f32 *)(func_0886421C(p->unk80, 0x26) + 0x150), m);
+    mtx_copy((f32 *)(func_0886421C(&p->unk80, 0x26) + 0x150), m);
 
     mtx_identity(m);
-    node = func_0886421C(p->unk80, 0x27);
+    node = func_0886421C(&p->unk80, 0x27);
     m[12] = *(f32 *)(node + 0x180);
     m[13] = *(f32 *)(node + 0x184);
     m[14] = *(f32 *)(node + 0x188);
     rot_y(m, -0.5235988f + 0.017453292f * (f32)*(u8 *)(w + 4));
     rot_z(m, -0.87266469f + 0.072722055f * (f32)*(u8 *)(w + 4));
-    mtx_copy((f32 *)(func_0886421C(p->unk80, 0x27) + 0x150), m);
+    mtx_copy((f32 *)(func_0886421C(&p->unk80, 0x27) + 0x150), m);
 }

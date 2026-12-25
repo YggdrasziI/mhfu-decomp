@@ -16,7 +16,7 @@ typedef float f32;
 #define W(o, k) (*(s32 *)((char *)(o) + (k)))
 
 extern "C" {
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865E40(Unk09AC46B0 *);
 extern void func_08865E94(Unk09AC46B0 *);
 extern void func_09ABAEF0(Unk09AC46B0 *);
@@ -42,7 +42,7 @@ void func_09D1E7E0_em58(Unk09AC46B0 *o)
         o->unk258 = 0.0f;
         break;
     case 1:
-        if (func_08864408(54.0f, o->unk80, 0)) {
+        if (func_08864408(54.0f, &o->unk80, 0)) {
             o->unk1D5++;
         }
         break;
@@ -58,7 +58,7 @@ void func_09D1E7E0_em58(Unk09AC46B0 *o)
         }
         break;
     case 3:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_08865E40(o);
             o->vfunc_88(0, 2, 4);

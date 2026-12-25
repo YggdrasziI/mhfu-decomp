@@ -25,7 +25,7 @@ typedef struct {
     s32 angle;
 } Work;
 
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -88,16 +88,16 @@ void func_09D20158_em83(Unk09AC46B0 *p, s32 kind) {
         break;
     case 1:
     case 2:
-        if (p->unkBE == 0) {
-            if (func_08864408(p->unk80, 0, 48.0f)) {
+        if (p->unk80.unk10[0].unk2E == 0) {
+            if (func_08864408(&p->unk80, 0, 48.0f)) {
                 p->unk1F4 = (p->unk1F4 + w->angle) & 0xFFFF;
             }
             if (kind == 0 || p->unk1D5 == 2) {
-                if ((s32)((p->unkBC & 1) != 0) == 0) {
+                if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
                     p->unk1D5 = 3;
                     func_09D1E850_em83((Unk09AC46B0 *)(UnkObj_A *)p, 1);
                 }
-            } else if ((s32)((p->unkBC & 1) != 0) == 0) {
+            } else if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
                 p->unk1D5 += 1;
             }
         }

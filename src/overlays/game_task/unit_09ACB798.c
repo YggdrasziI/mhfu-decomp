@@ -19,7 +19,7 @@ typedef struct Vec {
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_08866284(UnkObj_A *);
 s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, char *, s32);
@@ -32,7 +32,7 @@ s32 func_09ACB798_game_task(Unk09AC46B0 *o, s32 n, s32 a2, s32 a3, u8 key) {
     if (o->unk4B0 != 1.0f && f == 2.0f) {
         f *= o->unk4B0;
     }
-    if (func_08864348(f, o->unk80, key)) {
+    if (func_08864348(f, &o->unk80, key)) {
         func_08865F24((UnkObj_A *)o, &v, a3);
         ret = func_09ACB3E0_game_task((UnkObj_A *)o, a2, D_089AA1C8[o->unk1E8],
                                       func_08866284((UnkObj_A *)o), 0, (char *)&v,

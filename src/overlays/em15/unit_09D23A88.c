@@ -30,7 +30,7 @@ void func_09D23A88_em15(Unk09AC46B0 *p) {
         func_09AC5228((UnkObj_A *)p, 0x6E, 0, 0);
         break;
     case 1:
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             pos = *(Vec4 *)&p->unk200;
             pos.v[1] = p->unk2CC;
             func_09AD7A08((Unk09AC46B0 *)(UnkObj_A *)p, &pos, 0);
@@ -39,7 +39,7 @@ void func_09D23A88_em15(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09D1EC28_em15((Unk09AC46B0 *)(UnkObj_A *)p);
         }

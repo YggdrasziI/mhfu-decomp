@@ -62,7 +62,7 @@ void func_09BB5BC8_game_task(UnkObj_A *p, s32 kind) {
         if (p->unk414 <= 0) {
             p->unk1D5 += 1;
         }
-        if (p->unkBE == 0 && is_self(p) == 1) {
+        if (p->unk80.unk10[0].unk2E == 0 && is_self(p) == 1) {
             func_09BB6C98_game_task((char *)p, 0);
             if (kind == 1) {
                 func_09BB67C8_game_task((Unk09A652A0 *)p, 1);

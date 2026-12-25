@@ -112,7 +112,7 @@ void func_09D24600_em83(Unk09AC46B0 *o)
         }
         break;
     case 3:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09AD7A08(o, (Vec *)&o->unk200, 0);
             o->unk2E4 -= 100;
             if (o->unk6DB != 0 && o->unk2E4 <= 0) {
@@ -132,19 +132,19 @@ void func_09D24600_em83(Unk09AC46B0 *o)
         }
         break;
     case 5:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228(o, 0x80, 0, 0);
         }
         break;
     case 6:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228(o, 0x7C, 0, 0);
         }
         break;
     case 7:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AD37F8(o, o->unk570);
             func_09D1E850_em83(o, 0);

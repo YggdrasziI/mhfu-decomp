@@ -27,7 +27,7 @@ void func_09D24BB8_em14(Unk09AC46B0 *o) {
         break;
     case 1:
         o->unk4B6 = 2;
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->unk4B6 = 0;
             func_09AD09E8(o);

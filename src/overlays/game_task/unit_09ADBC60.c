@@ -21,7 +21,7 @@ void func_09ADBC60_game_task(Unk09AC46B0 *p) {
         func_09ACC7B8_game_task(p);
         break;
     case 1:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         p->unk523 = 0;

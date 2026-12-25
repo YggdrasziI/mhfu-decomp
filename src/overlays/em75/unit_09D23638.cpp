@@ -173,13 +173,13 @@ void func_09D23638_em75(Obj *o) {
     case 0:
         func_08865F24((UnkObj_A *)o->owner, &o->pos, 0x21);
         o->pos.y = o->owner->unk2CC;
-        if (crossed(o->timer, o->owner->unk94, (f32)((s32)(o->timer + o->owner->unk94) / 10 * 10)) == 1) {
+        if (crossed(o->timer, o->owner->unk80.unk10[0].unk4, (f32)((s32)(o->timer + o->owner->unk80.unk10[0].unk4) / 10 * 10)) == 1) {
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), D2R(20.0f) * func_088526F8(D_089CC438), 0.0f);
             func_09CAE3D0(0x100C, o->w2C, o->w30, 6, 0xD, &o->pos, &ang, &scl,
                           D_09D53DD0_em75, D_09D53E28_em75);
         }
-        if (crossed(o->timer, o->owner->unk94, (f32)((s32)(o->timer + o->owner->unk94) / 8 * 8)) == 1) {
+        if (crossed(o->timer, o->owner->unk80.unk10[0].unk4, (f32)((s32)(o->timer + o->owner->unk80.unk10[0].unk4) / 8 * 8)) == 1) {
             c = func_09C322C0(D_09D19760, o->owner->unk1E8);
             if (c != 0) {
                 func_09C56ED8(c);
@@ -200,7 +200,7 @@ void func_09D23638_em75(Obj *o) {
                 g->unk19030.unk4++;
             }
         }
-        o->timer += o->owner->unk94;
+        o->timer += o->owner->unk80.unk10[0].unk4;
         if (o->owner->unk324 != 0x43C && o->owner->unk324 != 0x43F) {
             set_pm_anim(o);
         }

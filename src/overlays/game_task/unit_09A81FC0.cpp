@@ -97,7 +97,7 @@ static inline f32 ang_rad(s32 a) { return 9.58738e-5f * (f32)(a & 0xFFFF); }
 extern "C" {
 extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk09A652A0 *, u8);
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 
 void func_09A81FC0_game_task(Unk09A652A0 *o) {
     Vec in;
@@ -148,12 +148,12 @@ void func_09A81FC0_game_task(Unk09A652A0 *o) {
         o->unk120C = 1;
         break;
     case 1:
-        if (func_08864348(24.0f, o->unk80, 0)) {
+        if (func_08864348(24.0f, &o->unk80, 0)) {
             o->unk280 = 3;
             o->unk120C = 2;
         }
     case 2:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             if (++o->unk15FC >= 4) {
                 o->unk240 = 0;
                 o->unk248 = 0;
@@ -168,7 +168,7 @@ void func_09A81FC0_game_task(Unk09A652A0 *o) {
         break;
     case 3:
     default:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09A77750_game_task((Unk09A652A0 *)o, 0x11);
         }
         break;

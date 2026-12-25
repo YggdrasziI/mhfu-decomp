@@ -48,12 +48,12 @@ void func_09B3D328_game_task(Unk09AC46B0 *o) {
         o->unk280 = 3;
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk1D5 = st + 1;
         func_09AC5228_game_task(o, 0x47, 0, 0);
         break;
     case 2:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk1D5 = st + 1;
         o->unk410 &= ~1;
         if (o->vfunc_54() == 1) {

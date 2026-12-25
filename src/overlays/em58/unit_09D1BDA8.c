@@ -87,7 +87,7 @@ void func_09D1BDA8_em58(Unk09AC46B0 *o, s32 mode) {
         }
         break;
     case 2:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             switch (mode) {
             case 0:

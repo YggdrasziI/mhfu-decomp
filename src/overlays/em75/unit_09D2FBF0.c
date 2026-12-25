@@ -16,7 +16,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 
 static inline s32 is_busy(Unk09AC46B0 *o) {
-    return (o->unkBC & 1) ? 1 : 0;
+    return (o->unk80.unk10[0].unk2C & 1) ? 1 : 0;
 }
 
 void func_09D2FBF0_em75(Unk09AC46B0 *p) {

@@ -50,7 +50,7 @@ void func_09D1E0E0_em58(Obj *o) {
         break;
     case 1:
         func_09D217C8_em58(p);
-        if ((bool)(p->unkBC & 1) == 0) {
+        if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
                 if ((u16)(func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0) - p->unk1F4) < 0x8000) {

@@ -26,12 +26,12 @@ void func_09D22B98_em59(Unk09AC46B0 *obj, u8 arg) {
         func_09AC5228(obj, 0x49, 0, 0);
         switch (arg) {
         case 1:
-            func_09C97120(obj, 1, 0x25, 150.0f, 3.5f, (s32)(obj->unk414 + obj->unk9C / 2.0f));
+            func_09C97120(obj, 1, 0x25, 150.0f, 3.5f, (s32)(obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
             break;
         }
         break;
     case 1:
-        if ((s32)((obj->unkBC & 1) != 0) == 0) {
+        if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             obj->unk1D5++;
             if (arg != 1) {
                 obj->unk414 = 240;
@@ -46,7 +46,7 @@ void func_09D22B98_em59(Unk09AC46B0 *obj, u8 arg) {
         }
         break;
     case 3:
-        if ((s32)((obj->unkBC & 1) != 0) == 0) {
+        if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             switch (arg) {
             case 0:
             default:

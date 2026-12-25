@@ -15,7 +15,7 @@ typedef float f32;
 
 extern "C" void func_09AD8778_game_task(Unk09AC46B0 *o, u8 a);
 extern "C" void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-extern "C" u8 func_08864348(f32, char *, s32);
+extern "C" u8 func_08864348(f32, UnkObj_A_80 *, s32);
 
 extern "C" void func_09B34A30_game_task(Unk09AC46B0 *o, s32 arg) {
     u8 m = arg;
@@ -43,7 +43,7 @@ extern "C" void func_09B34A30_game_task(Unk09AC46B0 *o, s32 arg) {
         if (o->unk4B0 != 1.0f && f == 2.0f) {
             f *= o->unk4B0;
         }
-        if (func_08864348(f, (char *)o->unk80, 0)) {
+        if (func_08864348(f, &o->unk80, 0)) {
             o->unk1D5++;
             o->vfunc_88(0, 0x22, 4);
         }

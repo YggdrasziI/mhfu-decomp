@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef float f32;
 
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
@@ -30,7 +30,7 @@ void func_09D21998_em83(Unk09AC46B0 *o) {
         func_09D28A78_em83(o, 0);
         /* fallthrough */
     case 2:
-        if (func_08864348((char *)o->unk80, 0, 10.0f)) {
+        if (func_08864348(&o->unk80, 0, 10.0f)) {
             o->unk1D5++;
             func_09D1E8D0_em83(o, 0);
         }

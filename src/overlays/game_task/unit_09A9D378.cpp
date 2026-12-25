@@ -139,7 +139,7 @@ extern "C" void func_09A9D378_game_task(UnkObj_A *o, s32 mode)
         o->unk414 = 0;
         break;
     case 1:
-        if (o->unkBC & 1) {
+        if (o->unk80.unk10[0].unk2C & 1) {
             break;
         }
         o->unk1D5 = st + 1;
@@ -194,7 +194,7 @@ extern "C" void func_09A9D378_game_task(UnkObj_A *o, s32 mode)
         break;
     default:
     case 3:
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task((UnkObj_A *)(char *)o, 0, 3, 0);
         }
         break;

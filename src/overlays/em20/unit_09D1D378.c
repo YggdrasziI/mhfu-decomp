@@ -15,7 +15,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern u8 func_08864348(char *, s32, float);
+extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09C8A430(float, UnkObj_A *, s32, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC7378(UnkObj_A *, s32);
@@ -25,7 +25,7 @@ extern void func_09ACF510(UnkObj_A *, s32);
 extern void func_09AD8778(UnkObj_A *, s32);
 extern void func_09D1C5D0_em20(Unk09AC46B0 *);
 
-#define KEY(k) func_08864348(p->unk80, 0, k)
+#define KEY(k) func_08864348(&p->unk80, 0, k)
 
 void func_09D1D378_em20(Unk09AC46B0 *p) {
     u8 st;
@@ -64,14 +64,14 @@ void func_09D1D378_em20(Unk09AC46B0 *p) {
         if (KEY(192.0f)) {
             func_09C8A430(1.0f, (UnkObj_A *)p, 0x10, 0);
         }
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (p->unk1D5)++;
             func_09AC5228((UnkObj_A *)p, 0x3B, 0, 0);
             func_09ACF510((UnkObj_A *)p, (s32)(0.05f * (f32)p->unk41E));
         }
         break;
     case 2:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
             p->unk3CF = 0;
             func_09AC7378((UnkObj_A *)p, 0);

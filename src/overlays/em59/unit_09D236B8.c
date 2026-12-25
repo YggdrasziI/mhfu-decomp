@@ -12,7 +12,7 @@ typedef float f32;
 
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC92B0(UnkObj_A *, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
@@ -36,13 +36,13 @@ void func_09D236B8_em59(Unk09AC46B0 *o) {
         func_09D1D8B8_em59(o);
         break;
     case 1:
-        if (func_08864348(o->unk80, 0, 96.0f)) {
+        if (func_08864348(&o->unk80, 0, 96.0f)) {
             o->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)o, 0x3E, 0, 0);
         }
         break;
     case 2:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             o->unk280 = 0;
             o->unk410 &= ~2;
@@ -51,14 +51,14 @@ void func_09D236B8_em59(Unk09AC46B0 *o) {
         }
         break;
     case 3:
-        if (func_08864348(o->unk80, 0, 58.0f)) {
+        if (func_08864348(&o->unk80, 0, 58.0f)) {
             o->unk1D5 += 1;
             o->unk280 = 2;
         }
         break;
     case 4:
         func_09D1D7D8_em59(o);
-        if (func_08864348(o->unk80, 0, 72.0f)) {
+        if (func_08864348(&o->unk80, 0, 72.0f)) {
             o->unk1D5 += 1;
         }
         break;
@@ -69,7 +69,7 @@ void func_09D236B8_em59(Unk09AC46B0 *o) {
             func_09AC5228((UnkObj_A *)o, 0x13, 0, 0);
         }
     case 6:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)o, 0x12, 0, 0);
             *(u8 *)(q + 0x10) = 0;

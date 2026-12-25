@@ -35,7 +35,7 @@ void func_09AE9550_game_task(Unk09AC46B0 *self) {
         }
         break;
     case 1:
-        if (self->unk6DB != 0 && (s32)((self->unkBC & 1) != 0) == 0) {
+        if (self->unk6DB != 0 && (s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             self->unk1D5 += 1;
             func_09AE93A8_game_task((Unk09AC46B0 *)(char *)self);
         }

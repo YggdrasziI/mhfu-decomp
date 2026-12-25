@@ -11,7 +11,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABD158_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
@@ -22,7 +22,7 @@ void func_09AD2BE8_lobby_task(UnkObj_A *p) {
         p->unk1D5 += 1;
         break;
     case 1:
-        if (func_08864348(190.0f, p->unk80, 0)) {
+        if (func_08864348(190.0f, &p->unk80, 0)) {
             func_09ABD158_lobby_task(p, 0x416, 2, 0xA7, 0);
         }
         break;

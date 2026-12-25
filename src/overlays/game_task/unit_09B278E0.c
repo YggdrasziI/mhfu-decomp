@@ -25,8 +25,8 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern u8 func_08864348(char *, s32, float);
-extern u8 func_08864408(char *, s32, float);
+extern u8 func_08864348(UnkObj_A_80 *, s32, float);
+extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C6F5E8(char *, s32, f32);
 extern void func_09C8A430(float, char *, s32, s32);
@@ -35,8 +35,8 @@ extern void func_09B27860_game_task(void *, s32, u8, f32);
 extern void func_09B63C58_game_task(Unk09C18FD0 *, UnkObj_A *, char *, s32);
 extern void func_09B65300_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 
-#define KEY(k) func_08864348(p + 0x80, 0, k)
-#define KEY2(k) func_08864408(p + 0x80, 0, k)
+#define KEY(k) func_08864348((UnkObj_A_80 *)(p + 0x80), 0, k)
+#define KEY2(k) func_08864408((UnkObj_A_80 *)(p + 0x80), 0, k)
 #define SPD(p) (*(f32 *)((p) + 0x220))
 #define FX(n) func_09B65300_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, n)
 #define SE(f, a, b) func_09C8A430(f, p, a, b)

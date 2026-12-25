@@ -25,7 +25,7 @@ void func_09AAFF20_lobby_task(UnkObj_A *o) {
         func_08865ADC(o, 0, 0, 0);
         break;
     case 1:
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             o->unk1D5 += 1;
             func_08865A64(o, 0x20000);
             func_088D5C74(o, 0xCF, -4, 0x3C);
@@ -34,7 +34,7 @@ void func_09AAFF20_lobby_task(UnkObj_A *o) {
     case 2:
     default:
         func_08865A64(o, 0x20000);
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             func_08865A9C(o, 0x20000);
             func_09AAF0B0_lobby_task(o, 0, 4, 0);
         }

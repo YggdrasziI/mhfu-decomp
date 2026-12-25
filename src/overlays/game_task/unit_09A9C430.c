@@ -148,7 +148,7 @@ void func_09A9C430_game_task(Unk09A652A0 *o, s32 kind)
         break;
     case 2:
     default:
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             if (o->unk1D7 == 0) {
                 func_09A677F8_game_task((UnkObj_A *)o, 0, 8, 0);
             } else if ((s32)((o->unk111C & 0x100) != 0) == 0) {

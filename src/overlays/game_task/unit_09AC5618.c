@@ -14,7 +14,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *func_0886421C(char *, int);
+extern char *func_0886421C(UnkObj_A_80 *, int);
 
 static inline void mtx_copy(char *dst, char *src) {
     asm {
@@ -34,11 +34,11 @@ static inline void node_copy(char *dst, char *src) {
 }
 
 void func_09AC5618_game_task(Unk09AC46B0 *arg0) {
-    char *s0 = arg0->unk80;
+    char *s0 = (char *)&arg0->unk80;
     char *r;
     char *o;
 
-    if (((char *)arg0->unk194) == 0) {
+    if (((char *)arg0->unk80.unk110[1]) == 0) {
         return;
     }
     switch (arg0->unk1E8) {
@@ -47,16 +47,16 @@ void func_09AC5618_game_task(Unk09AC46B0 *arg0) {
     case 0x3C:
     case 0x41:
     case 0x40:
-        r = func_0886421C(s0, 0x11);
+        r = func_0886421C((UnkObj_A_80 *)s0, 0x11);
         break;
     case 0x4C:
     case 0x58:
-        r = func_0886421C(s0, 0x30);
+        r = func_0886421C((UnkObj_A_80 *)s0, 0x30);
         break;
     case 0x4B:
     case 0x51:
     default:
-        r = func_0886421C(s0, 0x2B);
+        r = func_0886421C((UnkObj_A_80 *)s0, 0x2B);
         break;
     }
     o = *(char **)(s0 + 0x114);

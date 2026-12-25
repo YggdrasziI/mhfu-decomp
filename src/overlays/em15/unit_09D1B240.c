@@ -13,11 +13,11 @@ typedef struct Node {
     f32 m[4][4]; /* 0x150 */
 } Node;
 
-extern char *func_0886421C(char *, s32);
+extern char *func_0886421C(UnkObj_A_80 *, s32);
 
 void func_09D1B240_em15(Unk09AC46B0 *self) {
-    f32(*src)[4] = ((Node *)func_0886421C(self->unk80, 0x23))->m;
-    Node *dst = (Node *)func_0886421C(self->unk80, 0x25);
+    f32(*src)[4] = ((Node *)func_0886421C(&self->unk80, 0x23))->m;
+    Node *dst = (Node *)func_0886421C(&self->unk80, 0x25);
 
     dst->m[0][0] = src[0][0];
     dst->m[0][1] = src[1][0];

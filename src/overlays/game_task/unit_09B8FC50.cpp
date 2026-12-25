@@ -67,9 +67,9 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 
-#define AT(t) func_08864408(e + 0x80, 0, t)
+#define AT(t) func_08864408((UnkObj_A_80 *)(e + 0x80), 0, t)
 
 static inline s32 between(char *e, f32 a, f32 b) {
     if (AT(a) != 0 && AT(b) == 0) {

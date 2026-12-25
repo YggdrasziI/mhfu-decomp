@@ -38,7 +38,7 @@ void func_09D280A0_em75(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        if (p->unkBE == 0) {
+        if (p->unk80.unk10[0].unk2E == 0) {
             func_09D26158_em75((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }
         break;

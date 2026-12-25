@@ -29,7 +29,7 @@ void func_09D1B170_em55(UnkObj_A *self) {
         }
         break;
     case 1:
-        if ((s32)((self->unkBC & 1) != 0) == 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (self->unk1D5)++;
             func_09D1B0F0_em55((Unk09AC46B0 *)self);
         }

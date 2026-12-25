@@ -26,7 +26,7 @@ u8 func_09AAD280_game_task(UnkObj_A *p) {
             break;
         default:
             p->unk69C = 2.0f;
-            p->unk94 = 2.0f * p->unk69C;
+            p->unk80.unk10[0].unk4 = 2.0f * p->unk69C;
             F((char *)p, 0xD4) = 2.0f * p->unk69C;
             return 1;
         }

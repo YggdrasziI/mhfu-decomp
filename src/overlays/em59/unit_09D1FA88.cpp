@@ -14,7 +14,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-u8 func_08864348(f32, char *, s32);
+u8 func_08864348(f32, UnkObj_A_80 *, s32);
 void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
 void func_09D1D540_em59(Unk09AC46B0 *, s32);
 s32 func_09D1D7D8_em59(Unk09AC46B0 *);
@@ -39,14 +39,14 @@ void func_09D1FA88_em59(Unk09AC46B0 *o) {
         }
         break;
     case 1:
-        if (func_08864348(58.0f, (char *)o->unk80, 0)) {
+        if (func_08864348(58.0f, &o->unk80, 0)) {
             o->unk1D5++;
             o->unk280 = 2;
         }
         break;
     case 2:
         func_09D1D7D8_em59(o);
-        if (func_08864348(72.0f, (char *)o->unk80, 0)) {
+        if (func_08864348(72.0f, &o->unk80, 0)) {
             o->unk1D5++;
         }
         break;
@@ -58,7 +58,7 @@ void func_09D1FA88_em59(Unk09AC46B0 *o) {
         }
         break;
     case 4:
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5++;
             if (o->unk299 == 0x19) {
                 o->vfunc_88(2, 0x1A, 1);

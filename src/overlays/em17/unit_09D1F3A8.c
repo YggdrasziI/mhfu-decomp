@@ -13,13 +13,13 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern s32 func_09AD95B8(Unk09AC46B0 *, u16, u16, u16, u16);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09D1E7B8_em17(Unk09AC46B0 *);
 
 /* 1 when the first distance test passes and the second one fails */
 static inline s32 inRange(Unk09AC46B0 *p, f32 a, f32 b) {
-    if ((u8)func_08864408(a, p->unk80, 0) != 0 && (u8)func_08864408(b, p->unk80, 0) == 0) {
+    if ((u8)func_08864408(a, &p->unk80, 0) != 0 && (u8)func_08864408(b, &p->unk80, 0) == 0) {
         return 1;
     }
     return 0;
@@ -48,14 +48,14 @@ void func_09D1F3A8_em17(Unk09AC46B0 *p) {
                 func_09C8A430(1.0f, (UnkObj_A *)p, 0x1A, 0);
             }
         }
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x72, 0, 0);
         }
         break;
     case 3:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;
             p->unk1D5 += 1;
             func_09D1E7B8_em17((Unk09AC46B0 *)(UnkObj_A *)p);

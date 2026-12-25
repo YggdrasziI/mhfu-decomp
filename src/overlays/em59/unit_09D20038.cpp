@@ -94,7 +94,7 @@ extern "C" void func_09D20038_em59(Unk09AC46B0 *p) {
         break;
     case 1:
         if (p->unk1D7 == 0) {
-            if ((bool)(p->unkBC & 1) == 0) {
+            if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
                 p->unk1D7 += 1;
                 func_09AC5228((UnkObj_A *)p, 0xC, 0, 0);
             }

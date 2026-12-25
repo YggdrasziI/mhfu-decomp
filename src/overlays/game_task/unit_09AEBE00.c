@@ -18,7 +18,7 @@ typedef float f32;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
-extern u8 func_08864348(char *, s32, float);
+extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09AE93E8_game_task(Unk09AC46B0 *);
 
 void func_09AEBE00_game_task(Unk09AC46B0 *o) {
@@ -32,7 +32,7 @@ void func_09AEBE00_game_task(Unk09AC46B0 *o) {
         o->unk204 = o->unk2A0 - o->unk2A8;
         break;
     case 1:
-        if (func_08864348(o->unk80, 0, 10.0f)) {
+        if (func_08864348(&o->unk80, 0, 10.0f)) {
             o->unk1D5 += 1;
             func_09AE93E8_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
         }

@@ -9,7 +9,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09D20DA8_em55(Unk09AC46B0 *, s32, s32, s32);
 
 void func_09D20ED8_em55(Unk09AC46B0 *o, s32 n, s32 a2, s32 a3, s32 a4) {
@@ -19,7 +19,7 @@ void func_09D20ED8_em55(Unk09AC46B0 *o, s32 n, s32 a2, s32 a3, s32 a4) {
     if (s != 1.0f && f == 2.0f) {
         f *= s;
     }
-    if (func_08864348(o->unk80, 0, f)) {
+    if (func_08864348(&o->unk80, 0, f)) {
         func_09D20DA8_em55(o, a2, a3, a4);
     }
 }

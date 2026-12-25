@@ -45,7 +45,7 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_0886421C(char *, int);
+extern char *func_0886421C(UnkObj_A_80 *, int);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
@@ -77,7 +77,7 @@ void func_09C5A640_game_sub(Unk09D19760_19030_0 *o) {
         v.x = 0.010000000707805157f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
         v.y = 5.0f + 0.010000000707805157f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
         v.z = 0.0f;
-        r = func_0886421C(((char *)o->unkC) + 0x80, o->unk29);
+        r = func_0886421C((UnkObj_A_80 *)(((char *)o->unkC) + 0x80), o->unk29);
         vec_xform(&v, (Mtx *)(r + 0xD0));
         o->unk10[0] = *(f32 *)(r + 0x100);
         o->unk10[1] = *(f32 *)(r + 0x104);

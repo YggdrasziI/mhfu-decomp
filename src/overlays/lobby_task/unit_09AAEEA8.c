@@ -37,8 +37,8 @@ void func_09AAEEA8_lobby_task(UnkObj_A *p, s32 a1, s32 a2) {
     func_08865CEC(p, 0);
     p->unk288 &= 0x100100;
     p->unk28C = 0;
-    p->unk94 = 2.0f;
-    *(f32 *)((char *)p + 0xD4) = 2.0f;
+    p->unk80.unk10[0].unk4 = 2.0f;
+    p->unk80.unk10[1].unk4 = 2.0f;
     if (p->unk1E6 != D_089CC438->unk28) {
         if (func_08865CB8(p, 0, 0) == 0) {
             return;

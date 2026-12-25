@@ -6,14 +6,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Ent {
-    char pad[0x3C];
-    u16 flags;
-    char pad2[2];
-} Ent;
-
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern u8 func_08864348(Ent *e, s32 a1, f32 t);
+extern u8 func_08864348(UnkObj_A_80 *e, s32 a1, f32 t);
 extern void func_09D1F108_em02(Unk09AC46B0 *p, s32 a1);
 extern s32 func_09D1F3D0_em02(Unk09AC46B0 *p);
 extern void func_09D1F928_em02(Unk09AC46B0 *p, s32 a1, s32 a2);
@@ -21,7 +15,7 @@ extern void func_09D1F998_em02(Unk09AC46B0 *p, s32 a1, s32 a2);
 extern void func_09D1FAA0_em02(Unk09AC46B0 *p, s32 a1);
 
 static inline s32 is_set(Unk09AC46B0 *p, s32 i) {
-    return (((Ent *)p->unk80)[i].flags & 1) ? 1 : 0;
+    return (p->unk80.unk10[i].unk2C & 1) ? 1 : 0;
 }
 
 void func_09D220B8_em02(Unk09AC46B0 *p) {
@@ -34,14 +28,14 @@ void func_09D220B8_em02(Unk09AC46B0 *p) {
         func_09D1F108_em02(p, 3);
         break;
     case 1:
-        if (func_08864348((Ent *)p->unk80, 0, 70.0f)) {
+        if (func_08864348(&p->unk80, 0, 70.0f)) {
             p->unk1D5++;
             p->unk280 = 2;
             func_09D1F3D0_em02(p);
         }
         break;
     case 2:
-        if (func_08864348((Ent *)p->unk80, 0, 94.0f)) {
+        if (func_08864348(&p->unk80, 0, 94.0f)) {
             func_09D1F928_em02(p, 0, 0);
             func_09D1F998_em02(p, 0x38E4, 0);
         }

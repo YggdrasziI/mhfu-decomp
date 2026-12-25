@@ -47,7 +47,7 @@ s32 func_09B16C68_game_task(Unk09AC46B0 *self) {
                 goto end;
             }
             self->unk244 = (tbl[i * 2 + 1] - tbl[i * 2 - 1]) /
-                                     ((x - tbl[i * 2 - 2]) / self->unk94);
+                                     ((x - tbl[i * 2 - 2]) / self->unk80.unk10[0].unk4);
             i = 0;
         }
     } while (i != 0);

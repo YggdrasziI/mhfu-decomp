@@ -19,11 +19,11 @@ extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09A652A0 *arg2);
 extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
 extern void func_09A677F8_game_task(Unk09A652A0 *, s32, s32, s32);
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 
 /* 1 when func_08864408 holds for a and no longer for b. */
 static inline s32 in_range(Unk09A652A0 *o, f32 a, f32 b) {
-    if ((u8)func_08864408((char *)o->unk80, 0, a) != 0 && (u8)func_08864408((char *)o->unk80, 0, b) == 0) {
+    if ((u8)func_08864408(&o->unk80, 0, a) != 0 && (u8)func_08864408(&o->unk80, 0, b) == 0) {
         return 1;
     }
     return 0;
@@ -44,14 +44,14 @@ void func_09BA79F0_game_task(Unk09A652A0 *o) {
     case 1:
     default:
         if (o->unk1D6 != 0) {
-            if ((u8)func_08864408((char *)o->unk80, 0, 42.0f) != 0) {
+            if ((u8)func_08864408(&o->unk80, 0, 42.0f) != 0) {
                 o->vfunc_6C(1, 0xB, 0xC);
             }
         } else if ((u8)in_range(o, 10.0f, 60.0f) != 0 && o->unk1D6 == 0 && is_locked(o) == 0
                    && (u32)(o->unk1120 - 1) < 3) {
             o->unk1D6 = 1;
         }
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task(o, 0, 4, 0);
         }
         break;

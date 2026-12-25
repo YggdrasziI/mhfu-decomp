@@ -32,7 +32,7 @@ extern "C" void func_09B5DBD0_game_task(Unk09AC46B0 *p, int arg1) {
         break;
     case 1:
         p->unk4B6 = 2;
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         p->unk1D5++;

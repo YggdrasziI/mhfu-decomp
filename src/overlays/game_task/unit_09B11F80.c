@@ -28,7 +28,7 @@ u8 func_09B11F80_game_task(Unk09AC46B0 *self) {
     if (*(u8 *)(sub + 0x42)) {
         r |= func_09B11E90_game_task(self, sub);
     }
-    *(s16 *)(sub + 0x44) += (s16)self->unk94;
+    *(s16 *)(sub + 0x44) += (s16)self->unk80.unk10[0].unk4;
     if (self->unk280 == 2) {
         *(s32 *)(sub + 0x30) = 0;
         *(s32 *)(sub + 0x34) = self->unk1F4;

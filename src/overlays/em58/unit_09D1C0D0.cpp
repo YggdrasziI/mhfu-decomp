@@ -41,7 +41,7 @@ void func_09D1C0D0_em58(Obj *o) {
         func_09AC5228(o, 0xE, 0, 0);
         break;
     case 1:
-        if ((bool)(p->unkBC & 1) == 0) {
+        if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
             if (--*(s8 *)(sub + 0x43) <= 0) {
                 p->unk1D5 += 1;
                 o->v88(2, 0x12, 4);

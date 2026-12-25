@@ -21,7 +21,7 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1DFA8_em59(Unk09AC46B0 *p);
 extern void func_09D1F810_em59(f32 *dst, f32 *src, f32 ang);
@@ -72,7 +72,7 @@ void func_09D1F648_em59(Unk09AC46B0 *p) {
         func_09AC5228((UnkObj_A *)p, 9, 0, 0);
         break;
     case 1:
-        if ((u8)func_08864408(44.0f, p->unk80, 0) != 0 && (u8)func_08864408(82.0f, p->unk80, 0) == 0) {
+        if ((u8)func_08864408(44.0f, &p->unk80, 0) != 0 && (u8)func_08864408(82.0f, &p->unk80, 0) == 0) {
             p->unk280 = 2;
             rot.x = 0;
             rot.y = p->unk1F4;
@@ -89,7 +89,7 @@ void func_09D1F648_em59(Unk09AC46B0 *p) {
         } else {
             p->unk280 = 0;
         }
-        if ((s32)((p->unkFC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk280 = 0;
             p->unk1D5 += 1;
             func_09D1DFA8_em59((Unk09AC46B0 *)(UnkObj_A *)p);

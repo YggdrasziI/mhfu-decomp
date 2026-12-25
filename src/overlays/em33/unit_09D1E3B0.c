@@ -21,7 +21,7 @@ typedef struct Vec3 {
 } Vec3;
 
 extern Unk089CC438 *D_089CC438;
-extern char *func_0886421C(char *, s32);
+extern char *func_0886421C(UnkObj_A_80 *, s32);
 
 static inline void mtx_identity(f32 *dst) {
     asm {
@@ -70,7 +70,7 @@ void func_09D1E3B0_em33(Unk09AC46B0 *a0) {
     f32 *dst;
 
     mtx_identity(tmp.m);
-    p = func_0886421C(a0->unk80, 0x18);
+    p = func_0886421C(&a0->unk80, 0x18);
     dst = (f32 *)(p + 0x150);
     tmp.m[12] = *(f32 *)(p + 0x180);
     tmp.m[13] = *(f32 *)(p + 0x184);
@@ -81,7 +81,7 @@ void func_09D1E3B0_em33(Unk09AC46B0 *a0) {
     copy3x3(dst, &tmp);
 
     mtx_identity(tmp.m);
-    p = func_0886421C(a0->unk80, 0x19);
+    p = func_0886421C(&a0->unk80, 0x19);
     dst = (f32 *)(p + 0x150);
     tmp.m[12] = *(f32 *)(p + 0x180);
     tmp.m[13] = *(f32 *)(p + 0x184);

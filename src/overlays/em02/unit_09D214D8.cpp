@@ -58,13 +58,13 @@ void func_09D214D8_em02(Unk09AC46B0 *o) {
         }
         break;
     case 3:
-        if ((u8)((o->unkBC & 1) != 0) == 0) {
+        if ((u8)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228(o, 8, 0, 0);
         }
         break;
     case 4:
-        if ((u8)((o->unkBC & 1) != 0) == 0) {
+        if ((u8)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->vfunc_88(3, 0x15, 4);
         }

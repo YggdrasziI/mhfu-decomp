@@ -46,19 +46,19 @@ void func_09AF7498_game_task(Unk09AC46B0 *o) {
         func_0886AB7C(D_08A62C7C, o);
         break;
     case 1:
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x40, 0, 0);
         }
         break;
     case 2:
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x11, 0, 0);
         }
         break;
     case 3:
-        if ((bool)(o->unkBC & 1) == 0) {
+        if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             if (s->b5B == 1) {
                 func_09AB3460_game_task(D_09C121B0_game_task, s->s20);
                 s->b5B = 2;

@@ -25,7 +25,7 @@ void func_09AB1C08_lobby_task(UnkObj_A *o) {
         break;
     case 1:
     default:
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             func_09C1BF90(D_09CFB898);
             func_09AAF0B0_lobby_task(o, 0, 4, 0);
         }

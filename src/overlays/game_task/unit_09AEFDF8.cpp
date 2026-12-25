@@ -45,7 +45,7 @@ void func_09AEFDF8_game_task(Unk09AC46B0 *o) {
         func_0886AB7C(D_08A62C7C, o);
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 = state + 1;
             if (o->unk1E8 == 8) {
                 o->unk414 = 0x708;
@@ -80,7 +80,7 @@ void func_09AEFDF8_game_task(Unk09AC46B0 *o) {
         }
         break;
     case 0x63:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk280 = 0;
             func_09AE9430_game_task(o, 0xFF);
             o->unk460 = o->unk298;

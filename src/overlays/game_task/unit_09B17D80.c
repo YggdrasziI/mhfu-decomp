@@ -11,13 +11,13 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09B16BD0_game_task(Unk09AC46B0 *, u8);
 extern s32 func_09B16E90_game_task(Unk09AC46B0 *);
 extern void func_09B16F60_game_task(Unk09AC46B0 *, s32, s32);
 
 static inline u8 flag_bc(Unk09AC46B0 *p) {
-    return (p->unkBC & 1) != 0;
+    return (p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09B17D80_game_task(Unk09AC46B0 *p) {
@@ -33,7 +33,7 @@ void func_09B17D80_game_task(Unk09AC46B0 *p) {
         ((char *)p)[0x523] = 1;
         break;
     case 1:
-        if (func_08864408(10.0f, p->unk80, 0)) {
+        if (func_08864408(10.0f, &p->unk80, 0)) {
             ((char *)p)[0x280] = 2;
             r = func_09B16E90_game_task(p);
         }

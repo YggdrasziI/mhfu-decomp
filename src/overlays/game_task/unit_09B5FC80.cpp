@@ -58,7 +58,7 @@ void func_09B5FC80_game_task(Unk09AC46B0 *obj) {
         obj->unk280 = 0;
         break;
     case 1:
-        if (!((bool)(obj->unkBC & 1) != 0)) {
+        if (!((bool)(obj->unk80.unk10[0].unk2C & 1) != 0)) {
             obj->unk1D5++;
             func_0886AD58(D_08A62C7C, obj);
             *(s32 *)&obj->unk4B0 = 0;

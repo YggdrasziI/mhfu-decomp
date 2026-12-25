@@ -19,7 +19,7 @@ typedef float f32;
 extern Unk09CFBBF0 *D_09CFBBF0;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864348(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 
 #define W(o, k) (*(s32 *)((o) + (k)))
@@ -47,13 +47,13 @@ void func_09AB4AA8_lobby_task(UnkObj_A *p) {
         p->unk1D5++;
         break;
     case 1:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_088D5C74(p, 0x646, 0, 0);
             p->unk1D5++;
         }
         break;
     case 2:
-        if ((u8)func_08864348(60.0f, p->unk80, 0) == 1) {
+        if ((u8)func_08864348(60.0f, &p->unk80, 0) == 1) {
             D_09CFBBF0->unk8 = 1;
             func_088D5C74(p, 0x647, 4, 0);
             p->unk1D5++;
@@ -61,7 +61,7 @@ void func_09AB4AA8_lobby_task(UnkObj_A *p) {
         break;
     case 3:
     default:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_09AAF0B0_lobby_task(p, 0, 4, 0);
         }
         break;

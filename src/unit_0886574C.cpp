@@ -6,6 +6,7 @@
 /* func_0886574C: with -1 as the slot, one id per slot (200 apart), each
  * stored at +0x324; otherwise the id goes to the given slot. */
 
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -35,7 +36,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern void func_08863D58(Anim *, s32, s32, float);
+extern void func_08863D58(UnkObj_A_80 *, s32, s32, float);
 
 void func_0886574C(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 i;
@@ -43,11 +44,11 @@ void func_0886574C(Obj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 == -1) {
         for (i = 0; i < arg0->unk1A2; i++) {
             arg2 = arg0->vfunc_20(arg1 + (s32) (i * 200));
-            func_08863D58(&arg0->unk80, arg2, i, 0.0f);
+            func_08863D58((UnkObj_A_80 *)&arg0->unk80, arg2, i, 0.0f);
             arg0->unk324[i] = arg1;
         }
     } else {
-        func_08863D58(&arg0->unk80, arg2, arg3, 0.0f);
+        func_08863D58((UnkObj_A_80 *)&arg0->unk80, arg2, arg3, 0.0f);
     }
 }
 

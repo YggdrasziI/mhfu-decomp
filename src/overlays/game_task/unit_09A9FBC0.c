@@ -45,7 +45,7 @@ void func_09A9FBC0_game_task(Unk09A652A0 *p)
         break;
     case 1:
     default:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_09A67778_game_task((UnkObj_A *)p, 0, 0x34, 0);
         }
         break;

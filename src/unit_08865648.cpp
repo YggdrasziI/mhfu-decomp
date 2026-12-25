@@ -24,9 +24,9 @@ extern "C" {
 
 extern s32 func_08865C88(UnkObj_A *, s32);
 extern void func_088652DC(UnkObj_A *);
-extern void func_08863B70(char *, void *, char *);
+extern void func_08863B70(UnkObj_A_80 *, void *, char *);
 extern void func_0885F9A0(s32, s32, s32, s32);
-extern s32 func_088637C4(char *);
+extern s32 func_088637C4(UnkObj_A_80 *);
 
 static inline void vadd_t(float *src, float *dst) {
     asm {
@@ -43,7 +43,7 @@ void func_08865648(char *arg0) {
 
     if (func_08865C88((UnkObj_A *)arg0, 0x20000) == 0) {
         func_088652DC((UnkObj_A *)arg0);
-        func_08863B70(arg0 + 0x80, v, arg0 + 0x10);
+        func_08863B70((UnkObj_A_80 *)(arg0 + 0x80), v, arg0 + 0x10);
         vadd_t(v, (float *)(arg0 + 0x200));
     }
     for (i = 0; i < *(u16 *)(arg0 + 0x1A2); i++) {
@@ -53,7 +53,7 @@ void func_08865648(char *arg0) {
                           ((Obj *)arg0)->vfunc_20(*(u16 *)(arg0 + i * 2 + 0x1B8)), i, 1);
         }
     }
-    func_088637C4(arg0 + 0x80);
+    func_088637C4((UnkObj_A_80 *)(arg0 + 0x80));
 }
 
 }

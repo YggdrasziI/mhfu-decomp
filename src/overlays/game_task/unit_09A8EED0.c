@@ -101,7 +101,7 @@ static inline f32 a2r(s32 a) {
 extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_08865E78(char *);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
@@ -147,10 +147,10 @@ void func_09A8EED0_game_task(Unk09A652A0 *o, s32 flag)
         break;
     case 1:
     default:
-        if ((u8)func_08864408(16.0f, o->unk80, 0) == 0) {
+        if ((u8)func_08864408(16.0f, &o->unk80, 0) == 0) {
             func_08865E78((char *)o);
         }
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task((UnkObj_A *)o, 0, 6, 0);
         }
         break;

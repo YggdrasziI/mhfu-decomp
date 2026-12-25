@@ -34,8 +34,8 @@ extern Unk09D19760 *D_09D19760;
 extern Vec D_09D58A00_em75;
 extern char D_09D58A10_em75[];
 extern char D_09D58A58_em75[];
-extern u8 func_08864348(char *, s32, f32);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern signed char func_088DE060(Unk09A4F0D0 *, u8);
@@ -110,7 +110,7 @@ static inline s32 frame_scaled(char *p, f32 t) {
     if (*(f32 *)(p + 0x4B0) != 1.0f && t == 2.0f) {
         t *= *(f32 *)(p + 0x4B0);
     }
-    return func_08864348(p + 0x80, 0, t);
+    return func_08864348((UnkObj_A_80 *)(p + 0x80), 0, t);
 }
 
 static inline s32 flag20(char *p) {
@@ -126,8 +126,8 @@ static inline char *tbl_19A20(Unk09D19760 *g, u8 idx) {
 }
 
 #define KIND(p) (*(u8 *)((p) + 0x1E8))
-#define AT(t) func_08864348(p + 0x80, 0, t)
-#define AT1(t) ((u8)func_08864348(p + 0x80, 0, t) == 1)
+#define AT(t) func_08864348((UnkObj_A_80 *)(p + 0x80), 0, t)
+#define AT1(t) ((u8)func_08864348((UnkObj_A_80 *)(p + 0x80), 0, t) == 1)
 
 void func_09D39948_em75(char *p, Sub *s) {
     Vec v;
@@ -436,7 +436,7 @@ void func_09D39948_em75(char *p, Sub *s) {
             if (AT1(134.0f)) {
                 func_09C8A430(1.2f, p, 0, 0);
             }
-            if (*(u8 *)(p + 0x298) == 0 && *(u8 *)(p + 0x299) == 0x1F && func_08864408(360.0f, p + 0x80, 0)) {
+            if (*(u8 *)(p + 0x298) == 0 && *(u8 *)(p + 0x299) == 0x1F && func_08864408(360.0f, (UnkObj_A_80 *)(p + 0x80), 0)) {
                 Vec t = {0.0f, 130.0f, 200.0f, 0.0f};
                 func_09ACD390(p, 0x21, &t, 1.6f);
             }
@@ -444,7 +444,7 @@ void func_09D39948_em75(char *p, Sub *s) {
             if (AT(140.0f)) {
                 func_09C8A430(1.0f, p, 0, 0);
             }
-            if (*(u8 *)(p + 0x298) == 0 && *(u8 *)(p + 0x299) == 0x1F && func_08864408(360.0f, p + 0x80, 0)) {
+            if (*(u8 *)(p + 0x298) == 0 && *(u8 *)(p + 0x299) == 0x1F && func_08864408(360.0f, (UnkObj_A_80 *)(p + 0x80), 0)) {
                 Vec t = {0.0f, 80.0f, 150.0f, 0.0f};
                 func_09ACD390(p, 0x25, &t, 1.6f);
             }

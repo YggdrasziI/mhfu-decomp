@@ -24,7 +24,7 @@ void func_09AC1A90_lobby_task(UnkObj_A *p) {
         func_09ABD108_lobby_task(p, 0x421, 4, 0, 0);
         p->unk1D5++;
     case 1:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             switch (func_088900C4(D_08A631A0, 1) & 3) {
             case 0:
                 break;
@@ -40,7 +40,7 @@ void func_09AC1A90_lobby_task(UnkObj_A *p) {
         }
         break;
     case 2:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             func_09ABD108_lobby_task(p, 0x421, 4, 0x82, 0);
             p->unk1D5 = 1;
         }

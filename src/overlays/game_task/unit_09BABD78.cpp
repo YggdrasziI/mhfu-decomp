@@ -45,11 +45,11 @@ extern "C" {
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 
 static inline s32 in_frames(Unk09A652A0 *p, f32 lo, f32 hi) {
     s32 r;
-    if ((u8)func_08864408(lo, p->unk80, 0) != 0 && (u8)func_08864408(hi, p->unk80, 0) == 0) {
+    if ((u8)func_08864408(lo, &p->unk80, 0) != 0 && (u8)func_08864408(hi, &p->unk80, 0) == 0) {
         r = 1;
     } else {
         r = 0;
@@ -71,7 +71,7 @@ void func_09BABD78_game_task(Unk09A652A0 *p) {
         break;
     }
     if (p->unk1D6 != 0) {
-        if ((u8)func_08864408(22.0f, p->unk80, 0) != 0) {
+        if ((u8)func_08864408(22.0f, &p->unk80, 0) != 0) {
             ((Obj *)(UnkObj_A *)p)->vfunc_6C(1, 0x11, 4);
         }
     } else if ((u8)in_frames(p, 2.0f, 30.0f) && p->unk1D6 == 0 && (s32)((p->unk614 & 1) != 0) == 0) {
@@ -80,7 +80,7 @@ void func_09BABD78_game_task(Unk09A652A0 *p) {
             p->unk1D7 = 0;
         }
     }
-    if (!(p->unkBC & 1)) {
+    if (!(p->unk80.unk10[0].unk2C & 1)) {
         func_09A677F8_game_task((UnkObj_A *)p, 0, 0xA, 0);
     }
 }

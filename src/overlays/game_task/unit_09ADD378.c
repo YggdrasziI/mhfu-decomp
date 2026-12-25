@@ -71,7 +71,7 @@ void func_09ADD378_game_task(Unk09AC46B0 *p, s16 mode) {
         }
         break;
     case 3:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             ((char *)p)[0x4B6] = 0;
             func_09ADC010_game_task((Unk09AC46B0 *)(char *)p);
         }

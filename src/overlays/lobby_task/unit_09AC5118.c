@@ -40,8 +40,8 @@ extern char D_09B08730_lobby_task[];
 extern char D_09B08768_lobby_task[];
 extern char D_09B08790_lobby_task[];
 
-extern u8 func_08864348(f32, char *, s32);
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_08866284(UnkObj_A *);
@@ -293,8 +293,8 @@ static inline char *tbl_b(Unk09D19760 *g) {
 #define CLOCK (D_089CC438->unk1C)
 #define RND() ((u16)func_088900C4(D_08A631A0, 1))
 #define KIND ((s8)(D_09B239D8_lobby_task->unk4 % 3))
-#define AT(f) func_08864348(f, p + 0x80, 0)
-#define AFTER(f) func_08864408(p + 0x80, 0, f)
+#define AT(f) func_08864348(f, (UnkObj_A_80 *)(p + 0x80), 0)
+#define AFTER(f) func_08864408((UnkObj_A_80 *)(p + 0x80), 0, f)
 #define EFFECT(k, f) func_09C670A8(&pos, k, 0, f, 0)
 
 static inline void set_goal(Vec *v, f32 x, f32 y, f32 z) {

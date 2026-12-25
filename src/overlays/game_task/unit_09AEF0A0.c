@@ -128,9 +128,9 @@ void func_09AEF0A0_game_task(Unk09AC46B0 *o)
         }
         break;
     case 2:
-        step = (u32)(o->unk4B0 * (32768.0f / (o->unk9C / 2.0f)));
+        step = (u32)(o->unk4B0 * (32768.0f / (o->unk80.unk10[0].unkC / 2.0f)));
         d = (u16)(s->h0A - (u16)o->unk1F4);
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x66, 0, 0);
         } else if ((u16)(d + step) < step * 2) {
@@ -158,9 +158,9 @@ void func_09AEF0A0_game_task(Unk09AC46B0 *o)
         func_09AF1808_game_task(o, 8.0f);
         break;
     case 4:
-        step = (u32)(o->unk4B0 * (32768.0f / (o->unk9C / 2.0f)));
+        step = (u32)(o->unk4B0 * (32768.0f / (o->unk80.unk10[0].unkC / 2.0f)));
         d = (u16)(s->h0A - (u16)o->unk1F4);
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x66, 0, 0);
         } else if ((u16)(d + step) < step * 2) {
@@ -211,27 +211,27 @@ void func_09AEF0A0_game_task(Unk09AC46B0 *o)
         }
         break;
     case 8:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->unk280 = 1;
             func_09AC5228_game_task(o, 0x7A, 0, 0);
         }
         break;
     case 9:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->unk280 = 0;
             func_09AC5228_game_task(o, 0x7C, 0, 0);
         }
         break;
     case 10:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x19, 0, 0);
         }
         break;
     case 11:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 1, 0, 0);
         }

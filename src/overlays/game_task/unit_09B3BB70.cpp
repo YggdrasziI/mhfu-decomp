@@ -25,7 +25,7 @@ void func_09B31A10_game_task(Unk09AC46B0 *o, s32 a1, s32 a2);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
 static inline u8 busy(Unk09AC46B0 *o) {
-    return (o->unkBC & 1) != 0;
+    return (o->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09B3BB70_game_task(Unk09AC46B0 *obj, u8 kind) {
@@ -41,7 +41,7 @@ void func_09B3BB70_game_task(Unk09AC46B0 *obj, u8 kind) {
         switch (kind) {
         case 2:
         case 3:
-            func_09C97120(obj, 1, 0x11, 100.0f, 2.0f, (s32)((f32)obj->unk414 + obj->unk9C / 2.0f));
+            func_09C97120(obj, 1, 0x11, 100.0f, 2.0f, (s32)((f32)obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
             break;
         }
         func_09ABAEF0_game_task(obj);

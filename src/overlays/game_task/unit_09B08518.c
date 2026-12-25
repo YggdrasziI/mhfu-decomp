@@ -25,7 +25,7 @@ void func_09B08518_game_task(Unk09AC46B0 *o, s32 arg1) {
         }
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk4B5 = 1;
         }
         break;

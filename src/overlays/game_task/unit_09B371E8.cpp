@@ -38,7 +38,7 @@ extern "C" {
 
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
-u8 func_08864408(char *, s32, f32);
+u8 func_08864408(UnkObj_A_80 *, s32, f32);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 void func_09B32C08_game_task(Unk09AC46B0 *o);
 void func_09ACFE38_game_task(Unk09AC46B0 *o);
@@ -75,7 +75,7 @@ void func_09B371E8_game_task(Unk09AC46B0 *o) {
             f = 48.0f;
             break;
         }
-        if (func_08864408((char *)o->unk80, 0, f)) {
+        if (func_08864408(&o->unk80, 0, f)) {
             o->unk1D5++;
             o->unk523 = 1;
             o->unk280 = 2;

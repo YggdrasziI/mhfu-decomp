@@ -16,7 +16,7 @@ typedef struct Vec {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -74,17 +74,17 @@ void func_09D20E30_em07(Unk09AC46B0 *o) {
         o->unk76C = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) - 500.0f;
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 = st + 1;
             func_09AC5228((UnkObj_A *)o, 0x41, 0, 0);
         }
         break;
     case 2:
-        if (o->unkBE == 0) {
-            if (!func_08864408(64.0f, o->unk80, 0)) {
+        if (o->unk80.unk10[0].unk2E == 0) {
+            if (!func_08864408(64.0f, &o->unk80, 0)) {
                 o->unk1F4 += 0x210;
             }
-            if ((s32)((o->unkBC & 1) != 0) == 0) {
+            if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
                 o->unk1D5 += 1;
                 func_09AC5228((UnkObj_A *)o, 3, 0, 0);
                 func_09AC5228((UnkObj_A *)o, 0x42, 0, 0);
@@ -92,7 +92,7 @@ void func_09D20E30_em07(Unk09AC46B0 *o) {
         }
         break;
     case 3:
-        if ((s32)((o->unkFC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             if (o->unk326 == 0x4F2) {
                 func_09AC5520((UnkObj_A *)o, 0x4B3, 0, 0, 1);
             }

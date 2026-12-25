@@ -29,7 +29,7 @@ void func_09D1EFE0_em07(Unk09AC46B0 *self) {
         self->unk414 = 30;
         break;
     case 1:
-        if ((s32)((self->unkBC & 1) != 0) != 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             if (--self->unk414 > 0) {
                 break;
             }

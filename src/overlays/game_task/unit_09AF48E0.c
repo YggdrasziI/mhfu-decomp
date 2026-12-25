@@ -11,7 +11,7 @@ extern void func_09C97120(UnkObj_A *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 extern void func_09AF4288_game_task(Unk09AC46B0 *);
 
 static inline u8 is_busy(Unk09AC46B0 *o) {
-    return (o->unkBC & 1) != 0;
+    return (o->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09AF48E0_game_task(Unk09AC46B0 *o) {

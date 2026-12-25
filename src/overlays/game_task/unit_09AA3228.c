@@ -19,7 +19,7 @@ extern s32 func_088268E0(Unk089CBBEC *, u16 *);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AAD280_game_task(UnkObj_A *);
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 
 #define W(o, k) (*(s32 *)((o) + (k)))
@@ -41,7 +41,7 @@ void func_09AA3228_game_task(UnkObj_A *o)
         break;
     default:
     case 1:
-        if (func_08864348(20.0f, o->unk80, 0) != 0) {
+        if (func_08864348(20.0f, &o->unk80, 0) != 0) {
             if ((s32)(o->unk1E6 == D_089CC438->unk28) == 1) {
                 func_09A67778_game_task((UnkObj_A *)(char *)o, 0, 0x14, 0xC);
             } else {

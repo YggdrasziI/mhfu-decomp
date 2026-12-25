@@ -69,20 +69,20 @@ void func_09B3EDF8_game_task(Unk09AC46B0 *self, s32 arg1) {
         }
         break;
     case 2:
-        if ((s32)((self->unkBC & 1) != 0) == 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             self->unk1D5 += 1;
             func_09AC5228_game_task((UnkObj_A *)self, 0x33, 0, 0);
         }
         break;
     case 3:
-        if ((s32)((self->unkBC & 1) != 0) == 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             self->unk1D5 += 1;
             self->unk1D7 = 0;
             func_09AC5228_game_task((UnkObj_A *)self, 0x34, 0, 0);
         }
         break;
     case 4:
-        if ((s32)((self->unkBC & 1) != 0) == 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             if (self->unk1D7 == 0) {
                 self->unk1D7 = 1;
                 func_09AC5228_game_task((UnkObj_A *)self, 0x33, 0, 0);

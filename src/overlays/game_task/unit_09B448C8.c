@@ -18,6 +18,6 @@ void func_09B448C8_game_task(Unk09AC46B0 *self) {
 
     if (kind == 0x35 || kind == 0x59) {
         t = *(s16 *)((char *)self + 0x7DE) / 15.0f;
-        func_088606D0(((char *)self->unk190) + 0x22B0, 1.0f + 6.0f * t, 1.0f + 10.0f * t, 1.0f);
+        func_088606D0(((char *)self->unk80.unk110[0]) + 0x22B0, 1.0f + 6.0f * t, 1.0f + 10.0f * t, 1.0f);
     }
 }

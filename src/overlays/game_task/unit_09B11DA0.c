@@ -46,7 +46,7 @@ u8 func_09B11DA0_game_task(Unk09AC46B0 *self, char *obj) {
                     ret = 2;
                     break;
                 }
-                self->unk244 = (p->y - p[-1].y) / ((p->x - p[-1].x) / self->unk94);
+                self->unk244 = (p->y - p[-1].y) / ((p->x - p[-1].x) / self->unk80.unk10[0].unk4);
                 i = 0;
             } while (i != 0);
         }

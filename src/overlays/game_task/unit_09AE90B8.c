@@ -29,7 +29,7 @@ s32 func_09AE90B8_game_task(Unk09AC46B0 *self) {
     if (tbl == 0) {
         return ret;
     }
-    if (self->unkBE != 0) {
+    if (self->unk80.unk10[0].unk2E != 0) {
         v = 0.0f;
     } else {
         v = *(s16 *)(sub + 0x4C);
@@ -49,7 +49,7 @@ s32 func_09AE90B8_game_task(Unk09AC46B0 *self) {
                     }
                     break;
                 }
-                d = (x - tbl[i * 2 - 2]) / self->unk94;
+                d = (x - tbl[i * 2 - 2]) / self->unk80.unk10[0].unk4;
                 self->unk244 = (tbl[i * 2 + 1] - tbl[i * 2 - 1]) / d;
                 i = 0;
             }

@@ -19,7 +19,7 @@ typedef struct Range {
 
 extern Unk089CC438 *D_089CC438;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09CB1C58(f32, UnkObj_A *, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
@@ -38,7 +38,7 @@ static inline u8 pressed(Unk09A652A0 *p) {
 
 /* 1 when the animation frame is between lo and hi. */
 static inline s32 in_frames(Unk09A652A0 *p, f32 lo, f32 hi) {
-    if (func_08864408(lo, p->unk80, 0) != 0 && func_08864408(hi, p->unk80, 0) == 0) {
+    if (func_08864408(lo, &p->unk80, 0) != 0 && func_08864408(hi, &p->unk80, 0) == 0) {
         return 1;
     }
     return 0;
@@ -100,13 +100,13 @@ void func_09BAE5E0_game_task(Unk09A652A0 *p, s32 kind, s32 mode) {
         func_09A6F4C0_game_task((UnkObj_A *)p, 0, 1, 0);
         break;
     case 1:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             p->unk1D5 = p->unk1D5 + 1;
             func_088D5C74((UnkObj_A *)p, 0x594, 0, 8);
         }
         break;
     case 2:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             p->unk1D5 = p->unk1D5 + 1;
             func_088D5C74((UnkObj_A *)p, 0x57F, 0, 0);
         }

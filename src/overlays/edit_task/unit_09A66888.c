@@ -3,6 +3,7 @@
  * VFPU helpers as in src/overlays/game_sub/unit_09C572D0.c.
  */
 
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -31,8 +32,8 @@ typedef struct Obj {
 } Obj;
 
 extern void func_08865648(Obj *);
-extern void func_088640F8(char *, char *, f32, f32, f32);
-extern void func_088641C0(char *);
+extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
+extern void func_088641C0(UnkObj_A_80 *);
 extern void func_09A66B20_edit_task(Obj *);
 
 static inline void mtx_identity(float *dst) {
@@ -149,6 +150,6 @@ void func_09A66888_edit_task(Obj *arg0) {
     arg0->mtx[12] = x;
     arg0->mtx[13] = y;
     arg0->mtx[14] = z;
-    func_088640F8(arg0->unk80, 0, 1.0f, 1.0f, 1.0f);
-    func_088641C0(arg0->unk80);
+    func_088640F8((UnkObj_A_80 *)arg0->unk80, 0, 1.0f, 1.0f, 1.0f);
+    func_088641C0((UnkObj_A_80 *)arg0->unk80);
 }

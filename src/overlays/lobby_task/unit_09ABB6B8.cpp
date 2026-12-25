@@ -270,7 +270,7 @@ extern char D_09B08B90_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
-extern void func_08863E70(char *, s32, s32, s32, s32);
+extern void func_08863E70(UnkObj_A_80 *, s32, s32, s32, s32);
 extern void func_08865648(Obj *);
 extern void func_08865BD0(Obj *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -293,7 +293,7 @@ static inline void play(Obj *self, s32 i) {
     s32 data;
 
     if ((data = self->vfunc_20(self->unk324[i])) != 0) {
-        func_08863E70(self->unk80, data, self->unk32C[i], self->unk334[i], i);
+        func_08863E70((UnkObj_A_80 *)self->unk80, data, self->unk32C[i], self->unk334[i], i);
     }
 }
 

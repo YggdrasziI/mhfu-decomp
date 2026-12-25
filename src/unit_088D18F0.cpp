@@ -31,7 +31,7 @@ extern Unk09D19760 *D_09D19760;
 extern void func_0886171C(char *, s32, char *, u8);
 extern void func_08862354(float *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
@@ -58,42 +58,42 @@ void func_088D1978(Unk09A652A0 *arg0, u16 arg1) {
 
     switch (arg1) {
     case 0x327:
-        if (!func_08864408(20.0f, arg0->unk80, 0)) {
+        if (!func_08864408(20.0f, &arg0->unk80, 0)) {
             id = 0x44;
-        } else if (!func_08864408(30.0f, arg0->unk80, 0)) {
+        } else if (!func_08864408(30.0f, &arg0->unk80, 0)) {
             id = 0x83;
         } else {
             id = 0x82;
         }
         break;
     case 0x328:
-        if (!func_08864408(20.0f, arg0->unk80, 0)) {
+        if (!func_08864408(20.0f, &arg0->unk80, 0)) {
             id = 0x83;
-        } else if (!func_08864408(26.0f, arg0->unk80, 0)) {
+        } else if (!func_08864408(26.0f, &arg0->unk80, 0)) {
             id = 0x82;
-        } else if (!func_08864408(28.0f, arg0->unk80, 0)) {
+        } else if (!func_08864408(28.0f, &arg0->unk80, 0)) {
             id = 0x83;
         } else {
             id = 0x44;
         }
         break;
     case 0x329:
-        if (!func_08864408(36.0f, arg0->unk80, 0)) {
+        if (!func_08864408(36.0f, &arg0->unk80, 0)) {
             id = 0x83;
-        } else if (!func_08864408(40.0f, arg0->unk80, 0)) {
+        } else if (!func_08864408(40.0f, &arg0->unk80, 0)) {
             id = 0x82;
-        } else if (!func_08864408(42.0f, arg0->unk80, 0)) {
+        } else if (!func_08864408(42.0f, &arg0->unk80, 0)) {
             id = 0x83;
         } else {
             id = 0x44;
         }
         break;
     case 0x32A:
-        if (!func_08864408(20.0f, arg0->unk80, 0)) {
+        if (!func_08864408(20.0f, &arg0->unk80, 0)) {
             id = 0x83;
-        } else if (func_08864408(22.0f, arg0->unk80, 0)) {
+        } else if (func_08864408(22.0f, &arg0->unk80, 0)) {
             id = 0x82;
-        } else if (func_08864408(24.0f, arg0->unk80, 0)) {
+        } else if (func_08864408(24.0f, &arg0->unk80, 0)) {
             id = 0x83;
         } else {
             id = 0x44;
@@ -167,7 +167,7 @@ s32 func_088D1CA8(UnkObj_A *arg0) {
     }
     switch (arg0->unk324) {
     case 0x584:
-        if (func_08864408(72.0f, arg0->unk80, 0) == 0 || arg0->unkBE != 0) {
+        if (func_08864408(72.0f, &arg0->unk80, 0) == 0 || arg0->unk80.unk10[0].unk2E != 0) {
             r = 0;
         }
         break;

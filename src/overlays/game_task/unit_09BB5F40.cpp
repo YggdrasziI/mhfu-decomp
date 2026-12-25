@@ -32,8 +32,8 @@ extern void func_08865CEC(UnkObj_A *, s16);
 extern void func_09A8B618_game_task(UnkObj_A *, s32);
 extern void func_09AA9128_game_task(UnkObj_A *);
 extern void func_09A6A498_game_task(UnkObj_A *, s32);
-extern u8 func_08864408(char *, s32, f32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
 static inline bool is_self(UnkObj_A *p) {
@@ -52,7 +52,7 @@ static inline u8 guard(UnkObj_A *p) {
 }
 
 static inline u8 between(char *p, f32 a, f32 b) {
-    if ((u8)func_08864408(p, 0, a) != 0 && (u8)func_08864408(p, 0, b) == 0) {
+    if ((u8)func_08864408((UnkObj_A_80 *)p, 0, a) != 0 && (u8)func_08864408((UnkObj_A_80 *)p, 0, b) == 0) {
         return 1;
     }
     return 0;
@@ -101,21 +101,21 @@ void func_09BB5F40_game_task(UnkObj_A *p, s32 kind) {
         func_09A6A498_game_task(p, -0x4B);
         break;
     case 1:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             p->unk1D5 += 1;
             func_088D5C74(p, 0x3EE, 0, 0xE);
         }
         break;
     case 2:
     default:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             if (guard(p) != 0) {
                 func_09A67778_game_task(p, 1, 5, 4);
             } else {
                 func_09A677F8_game_task(p, 0, 4, 0);
             }
         } else if (is_self(p) == 1) {
-            if (between(p->unk80, 14.0f, 34.0f) == 1) {
+            if (between((char *)&p->unk80, 14.0f, 34.0f) == 1) {
                 v.x = 0.0f;
                 v.y = 0.0f;
                 v.z = -6.0f;
@@ -127,12 +127,12 @@ void func_09BB5F40_game_task(UnkObj_A *p, s32 kind) {
                 p->unk200 += out.x;
                 p->unk208 += out.z;
             }
-            if (between(p->unk80, 32.0f, 42.0f) != 0) {
+            if (between((char *)&p->unk80, 32.0f, 42.0f) != 0) {
                 if ((p->unk484 & 0x4000) && p->unk1D6 == 0) {
                     p->unk1D6 = 1;
                 }
             }
-            if ((u8)func_08864348(p->unk80, 0, 42.0f) != 0 && p->unk1D6 != 0 && p->unk55A >= 0x4B) {
+            if ((u8)func_08864348(&p->unk80, 0, 42.0f) != 0 && p->unk1D6 != 0 && p->unk55A >= 0x4B) {
                 func_09A67778_game_task(p, 1, 0xA, 4);
             }
         }

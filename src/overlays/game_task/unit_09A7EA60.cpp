@@ -14,6 +14,7 @@
  * then the parameters of nested inlines (mtx_euler). The two list searches
  * use different counters (i, j) to keep their register assignment.
  */
+#include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_monsters.h"
 
@@ -226,7 +227,7 @@ extern u8 func_09A85200_game_task(Obj *, Vec *, s32, u8);
 extern u8 func_09A872D8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
 extern s32 func_09C3E598(Unk09D1A060 *, Obj *, char *, char *, f32 *, char *, s32 *);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09A84CE0_game_task(Obj *, Obj *, Rec *, Vec *);
 extern u8 func_09A87748_game_task(Obj *);
 extern u8 func_09A87428_game_task(Obj *, Obj *);
@@ -471,7 +472,7 @@ void func_09A7EA60_game_task(Obj *o, u8 mode) {
         o->state = 7;
         break;
     case 7:
-        if (func_08864408(28.0f, o->sub80, 0)) {
+        if (func_08864408(28.0f, (UnkObj_A_80 *)o->sub80, 0)) {
             o->u13CB = 1;
         }
         if ((s32)((o->uBC & 1) != 0) == 0) {

@@ -17,7 +17,7 @@ void func_09AB1EF8_lobby_task(UnkObj_A *o) {
         o->unk1D5 += 1;
         break;
     case 1:
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             func_088D5C74(o, 0x4BA, 4, 0xA4);
             o->unk1D5 += 1;
         }

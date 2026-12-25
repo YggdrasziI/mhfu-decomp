@@ -37,7 +37,7 @@ void func_09D24C40_em17(Unk09AC46B0 *o) {
             o->unk5F0 = 5;
         }
         o->unk4B6 = 2;
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             o->unk4B6 = 0;
             o->vfunc_88(4, 0xD, 3);

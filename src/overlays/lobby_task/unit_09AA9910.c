@@ -65,7 +65,7 @@ extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern Vec D_09B23A00_lobby_task;
 extern Vec D_09B07B90_lobby_task;
 
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865044(char *, f32 *, s32, Vec *, Vec *, Vec *);
 extern void func_08862354(f32 *, char *);
 extern void func_08862800(char *, u16, u8, u8, u8);
@@ -148,12 +148,12 @@ void func_09AA9910_lobby_task(Obj *o) {
     case 0x11:
         switch (o->h324) {
         case 0xFA:
-            if ((u8)func_08864408(228.0f, o->c80, 0) == 0) {
+            if ((u8)func_08864408(228.0f, (UnkObj_A_80 *)o->c80, 0) == 0) {
                 id = 0x46;
                 bone = 0xE;
                 vec_set(&rot, 0.36651915f, 0.17453294f, 1.3613569f, 0.0f);
                 vec_set(&pos, 17.0f, 0.9f, 22.0f, 0.0f);
-            } else if ((u8)func_08864408(320.0f, o->c80, 0) == 1) {
+            } else if ((u8)func_08864408(320.0f, (UnkObj_A_80 *)o->c80, 0) == 1) {
                 alt = 1;
                 id = 0x29;
                 bone = 0x12;

@@ -19,7 +19,7 @@ void func_09B52748_game_task(Unk09AC46B0 *p) {
         func_09AC5228_game_task((UnkObj_A *)p, 0xA, 0, 0);
         break;
     case 1:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         func_09B52478_game_task((Unk09AC46B0 *)(UnkObj_A *)p);

@@ -18,7 +18,7 @@ void func_09D1FE88_em02(Unk09AC46B0 *p) {
         func_09AC5228((UnkObj_A *)p, 8, 0, 0);
         break;
     case 1:
-        if ((u8) ((p->unkBC & 1) != 0) == 0) {
+        if ((u8) ((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             p->unk4B6 = 0;
             func_09D1FA78_em02((Unk09AC46B0 *)(UnkObj_A *)p);

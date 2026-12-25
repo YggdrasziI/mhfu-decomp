@@ -95,7 +95,7 @@ void func_09B3FAE8_game_task(Unk09AC46B0 *o) {
         }
         break;
     case 2:
-        if (!((bool)(o->unkBC & 1) != 0)) {
+        if (!((bool)(o->unk80.unk10[0].unk2C & 1) != 0)) {
             o->unk1D5++;
             o->vfunc_88(2, 0x13, 1);
         }

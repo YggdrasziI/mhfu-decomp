@@ -90,7 +90,7 @@ void func_09AABFA8_lobby_task(UnkObj_A *p, s32 mode) {
         }
         break;
     case 1:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk414 = 0x3C;
             p->unk1D5 += 1;
             func_088D5C74(p, 0x261, 4, 0);

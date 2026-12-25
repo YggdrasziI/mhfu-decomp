@@ -53,19 +53,19 @@ void func_09D25918_em14(Unk09AC46B0 *o) {
         o->unk410 &= ~2;
         break;
     case 1:
-        if (o->unkBE != 0) {
+        if (o->unk80.unk10[0].unk2E != 0) {
             o->unk280 = 4;
         } else {
             o->unk280 = 3;
         }
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk280 = 3;
         func_0886AB7C(D_08A62C7C, o);
         o->unk1D5++;
         func_09AC5228(o, 0x61, 0, 0);
         break;
     case 2:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk414 = 0x708;
         o->unk1D5++;
         func_09AC93D8(o);

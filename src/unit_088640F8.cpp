@@ -5,6 +5,8 @@
 
 #pragma optimize_for_size off
 
+#include "unk_objects.h"
+
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
@@ -16,12 +18,6 @@ typedef struct Mtx {
 struct Node {
     virtual void vfunc_08();
     virtual void vfunc_0C(Mtx *a, Mtx *b, f32 x, f32 y, f32 z);
-};
-
-struct Owner {
-    char pad[0x110];
-    Node *child[4];
-    u16 count;
 };
 
 extern "C" {
@@ -36,7 +32,7 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-void func_088640F8(Owner *arg0, Mtx *arg1, f32 x, f32 y, f32 z) {
+void func_088640F8(UnkObj_A_80 *arg0, Mtx *arg1, f32 x, f32 y, f32 z) {
     Mtx tmp;
     s32 i;
 
@@ -44,8 +40,8 @@ void func_088640F8(Owner *arg0, Mtx *arg1, f32 x, f32 y, f32 z) {
     if (arg1 == 0) {
         arg1 = &tmp;
     }
-    for (i = 0; i < arg0->count; i++) {
-        arg0->child[i]->vfunc_0C(arg1, &tmp, x, y, z);
+    for (i = 0; i < arg0->unk120; i++) {
+        ((Node *)arg0->unk110[i])->vfunc_0C(arg1, &tmp, x, y, z);
     }
 }
 

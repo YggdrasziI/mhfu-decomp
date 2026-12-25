@@ -34,10 +34,10 @@ void func_09B525D0_game_task(Unk09AC46B0 *p, s32 mode) {
         if (mode != 2) {
             switch (mode) {
             case 1:
-                f = p->unkBC;
+                f = p->unk80.unk10[0].unk2C;
                 break;
             default:
-                f = p->unkBC;
+                f = p->unk80.unk10[0].unk2C;
                 break;
             }
             if ((s32)((f & 1) != 0) == 0) {

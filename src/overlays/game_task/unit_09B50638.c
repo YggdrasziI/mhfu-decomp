@@ -14,7 +14,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *func_0886421C(char *, s32);
+extern char *func_0886421C(UnkObj_A_80 *, s32);
 
 static inline void mtx_identity(float *dst) {
     asm {
@@ -103,7 +103,7 @@ void func_09B50638_game_task(Unk09AC46B0 *p) {
     f32 a;
 
     mtx_identity(m);
-    q = func_0886421C(p->unk80, 2);
+    q = func_0886421C(&p->unk80, 2);
     m[12] = *(f32 *)(q + 0x180);
     m[13] = *(f32 *)(q + 0x184);
     m[14] = *(f32 *)(q + 0x188);

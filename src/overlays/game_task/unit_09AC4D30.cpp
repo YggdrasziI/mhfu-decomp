@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC4D30_game_task.
  */
+#include "unk_objects.h"
 #include "unk_pad.h"
 #include "unk_draw.h"
 #pragma optimize_for_size off
@@ -55,7 +56,7 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern void func_08860A78(Unk08A62C58 *, char *);
 extern void func_08860EC0(Unk08A62C58 *, char *);
 extern void func_0884CDE4(Unk089CBFFC *, char *);
-extern void func_088641C0(char *);
+extern void func_088641C0(UnkObj_A_80 *);
 extern void func_0886477C(char *, char *, char *, s32);
 extern void func_08860C54(Unk08A62C58 *);
 extern void func_08861184(Unk08A62C58 *, s8);
@@ -74,7 +75,7 @@ void func_09AC4D30_game_task(char *o) {
     func_08860A78(D_08A62C58, o);
     func_08860EC0(D_08A62C58, o);
     func_0884CDE4(D_089CBFFC, o + 0x10);
-    func_088641C0(o + 0x80);
+    func_088641C0((UnkObj_A_80 *)(o + 0x80));
     list = (s8 *)&D_09BB89B0_game_task[*(u8 *)(o + 0x1E8)].unk56;
     c = *list;
     for (i = 0; i < *(u16 *)(*(char **)(o + 0x50) + 0x1C); i++) {

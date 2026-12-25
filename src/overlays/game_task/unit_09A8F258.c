@@ -24,7 +24,7 @@ typedef struct Mtx {
 extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
 extern void func_08865CEC(Unk09A652A0 *, s16);
 extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09A677F8_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_09C6EF18(Unk09A652A0 *, s32, s32);
 
@@ -67,13 +67,13 @@ void func_09A8F258_game_task(Unk09A652A0 *o, s32 a1) {
         func_09A6F4C0_game_task(o, 0, 0, 1);
         break;
     case 1:
-        if ((u8)func_08864408(28.0f, (char *)o->unk80, 0) != 0 && a1 == 1) {
+        if ((u8)func_08864408(28.0f, &o->unk80, 0) != 0 && a1 == 1) {
             o->unk1D5 = 3;
             func_088D5C74(o, 0xE2, 6, 0x14);
-        } else if ((u8)func_08864408(40.0f, (char *)o->unk80, 0) == 0) {
+        } else if ((u8)func_08864408(40.0f, &o->unk80, 0) == 0) {
             v.x = 0.0f;
             v.y = 0.0f;
-            v.z = -18.0f * cos_vfpu(6.2831855f * (90.0f * (*(f32 *)&o->unk80[16] / 42.0f) / 360.0f));
+            v.z = -18.0f * cos_vfpu(6.2831855f * (90.0f * (o->unk80.unk10[0].unk0 / 42.0f) / 360.0f));
             vec_xform((Mtx *)o->unk10, &v, &out);
             o->unk200 += out.x;
             o->unk208 += out.z;
@@ -86,7 +86,7 @@ void func_09A8F258_game_task(Unk09A652A0 *o, s32 a1) {
         }
         break;
     case 2:
-        if ((u8)func_08864408(44.0f, (char *)o->unk80, 0) != 0) {
+        if ((u8)func_08864408(44.0f, &o->unk80, 0) != 0) {
             o->unk1D6++;
             if (a1 == 1 || (a1 == 0 && o->unk1D6 >= 2)) {
                 o->unk1D5++;
@@ -96,7 +96,7 @@ void func_09A8F258_game_task(Unk09A652A0 *o, s32 a1) {
         break;
     case 3:
     default:
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task(o, 0, 0xC, 0);
         }
         break;

@@ -217,7 +217,7 @@ void func_09CAFFA0_game_sub(Obj *o) {
         }
         if (o->h60 & 0x1000) {
             vec_add(&v, &o->vD0, &v);
-            b = ((Bone *)((UnkObj_A *)o->unkC)->unk190);
+            b = ((Bone *)((UnkObj_A *)o->unkC)->unk80.unk110[0]);
             vec_xform(&b[o->h96].m, &v, &v);
         }
         if (o->h90 & 0x40) {

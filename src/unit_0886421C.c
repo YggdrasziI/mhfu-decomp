@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function between unrelated code.
  */
 
-char *func_0886421C(char *o, int i) {
-    return *(char **)(o + 0x110) + i * 0x250;
+#include "unk_objects.h"
+
+char *func_0886421C(UnkObj_A_80 *o, int i) {
+    return o->unk110[0] + i * 0x250;
 }

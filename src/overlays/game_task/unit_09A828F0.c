@@ -42,7 +42,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 void func_09A828F0_game_task(Unk09A652A0 *self) {
-    char *o = ((char *)self->unk190);
+    char *o = ((char *)self->unk80.unk110[0]);
     Vec m1;
     Vec m2;
     Vec a;

@@ -50,20 +50,20 @@ extern "C" bool func_09A80510_game_task(Unk09A652A0 *p) {
             }
             break;
         }
-        if ((bool)(p->unkBC & 1) == 0) {
+        if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk120C = 0;
             r = 1;
         }
         break;
     case 2:
-        if ((bool)(p->unkBC & 1) == 0) {
+        if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk120C = 0;
             r = 1;
         }
         break;
     case 3:
     default:
-        if ((bool)(p->unkBC & 1) == 0) {
+        if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk120C = 0;
             r = 1;
         }

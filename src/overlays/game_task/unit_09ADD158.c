@@ -13,7 +13,7 @@ extern void func_09ADBF50_game_task(Unk09AC46B0 *, s32, s32, s32);
 extern void func_09ADC010_game_task(Unk09AC46B0 *);
 
 static inline u8 is_flag_set(Unk09AC46B0 *p) {
-    return (p->unkBC & 1) != 0;
+    return (p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09ADD158_game_task(Unk09AC46B0 *p) {

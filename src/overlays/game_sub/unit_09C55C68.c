@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D1A060 *D_09D1A060_game_sub;
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
@@ -43,7 +43,7 @@ s32 func_09C55C68_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2) {
     r = 0;
     v = 0;
     if (func_08865BAC((UnkObj_A *)(char *)arg0) == 1) {
-        if (func_08864348((float)arg1, arg0->unk80, 0)) {
+        if (func_08864348((float)arg1, &arg0->unk80, 0)) {
             k = arg0->unk1E6;
             if (k == D_089CC438->unk28) {
                 if (arg0->unk278 & 0xE0000007) {

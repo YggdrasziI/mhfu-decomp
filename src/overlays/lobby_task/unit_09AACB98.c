@@ -33,20 +33,20 @@ void func_09AACB98_lobby_task(UnkObj_A *p) {
         func_088D5C74(p, 0x25C, 0, 0);
         break;
     case 1:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk1D5 += 1;
             func_088D5C74(p, 0x32A, 4, 0x2C);
         }
         break;
     case 2:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk1D5 += 1;
             func_088D5C74(p, 0xD8, 6, 0x24);
         }
         break;
     case 3:
     default:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             func_09AAF0B0_lobby_task(p, 0, 8, 0);
             func_08813388(D_089CBBE4, 0);
             D_09B22D70_lobby_task->unk8 = 0;

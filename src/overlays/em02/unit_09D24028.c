@@ -39,7 +39,7 @@ void func_09D24028_em02(Unk09AC46B0 *o) {
         func_0886AB7C(D_08A62C7C, (UnkObj_A *)o);
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk414 = 0x1C2;
         o->unk1D5++;
         func_09D1F578_em02(o);
@@ -58,7 +58,7 @@ void func_09D24028_em02(Unk09AC46B0 *o) {
         }
         break;
     case 0x63:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk280 = 0;
         func_09D1FA78_em02((Unk09AC46B0 *)(UnkObj_A *)o);
         o->unk460 = o->unk298;

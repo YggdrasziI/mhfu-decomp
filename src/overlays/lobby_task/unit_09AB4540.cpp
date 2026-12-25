@@ -105,14 +105,14 @@ void func_09AB4540_lobby_task(UnkObj_A *p) {
         p->unk1D5++;
         break;
     case 1:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_088D5C74(p, 0x72A, 4, 0);
             p->unk1D5++;
         }
         break;
     case 2:
     default:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             i = D_09B23940_lobby_task->unk6;
             func_08882E24(D_08A62D8C, 1, D_09B07CB0_lobby_task[i][0], D_09B07CB2_lobby_task[i][0]);
             D_09CFBBF0->unk8 = 3;

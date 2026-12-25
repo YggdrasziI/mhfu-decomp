@@ -8,7 +8,7 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern void func_08863B70(char *, void *, Mtx *);
+extern void func_08863B70(UnkObj_A_80 *, void *, Mtx *);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -30,5 +30,5 @@ void func_09ACD460_game_task(UnkObj_A *arg0, void *arg1) {
     m.m[0] = x;
     m.m[5] = y;
     m.m[10] = z;
-    func_08863B70(arg0->unk80, arg1, &m);
+    func_08863B70(&arg0->unk80, arg1, &m);
 }

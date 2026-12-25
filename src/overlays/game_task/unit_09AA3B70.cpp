@@ -63,7 +63,7 @@ void func_09AA3B70_game_task(UnkObj_A *p, s32 arg1) {
         func_088D5C74(p, 8, 2, 0);
         return;
     case 1:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             p->unk1D5++;
             func_088D5C74(p, 8, 6, 0);
             func_09AAA058_game_task(p, 8);

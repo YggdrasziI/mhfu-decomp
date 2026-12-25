@@ -31,7 +31,7 @@ void func_09AD2640_lobby_task(UnkObj_A *p) {
         p->unk1D5 += 1;
         break;
     case 1:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             s32 pick = func_088900C4(D_08A631A0, 1) & 1;
             s32 i = 0;
             s32 n = 0;

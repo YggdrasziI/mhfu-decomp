@@ -46,7 +46,7 @@ extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
 extern void func_09B667F0_game_task(Unk09C18FD0 *, Unk09A652A0 *, s32);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -308,14 +308,14 @@ s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
         }
         break;
     case 6:
-        if (func_08864348(48.0f, self->unk80, 0)) {
+        if (func_08864348(48.0f, &self->unk80, 0)) {
             *p = 0;
             self->unk120C = 7;
         }
         break;
     case 7:
     default:
-        if ((s32)((self->unkBC & 1) != 0) == 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             self->unk120C = 0;
             r = 1;
         }

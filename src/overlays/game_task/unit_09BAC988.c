@@ -13,8 +13,8 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern u8 func_08864348(f32, char *, s32);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865CEC(UnkObj_A *, s16);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
@@ -29,7 +29,7 @@ extern void func_09CB1C58(UnkObj_A *, s32, f32);
 
 /* the frame is past `from` and not yet past `to` */
 static inline s32 in_window(UnkObj_A *p, f32 from, f32 to) {
-    if (func_08864408(from, (char *)p->unk80, 0) != 0 && func_08864408(to, (char *)p->unk80, 0) == 0) {
+    if (func_08864408(from, &p->unk80, 0) != 0 && func_08864408(to, &p->unk80, 0) == 0) {
         return 1;
     }
     return 0;
@@ -68,7 +68,7 @@ void func_09BAC988_game_task(UnkObj_A *p, s32 mode) {
                 break;
             case 1:
             default:
-                if (!(p->unkBC & 1)) {
+                if (!(p->unk80.unk10[0].unk2C & 1)) {
                     p->unk1D5++;
                     func_088D5C74(p, 0x57E, 0, 0x18);
                     func_08865CEC(p, 0);
@@ -83,11 +83,11 @@ void func_09BAC988_game_task(UnkObj_A *p, s32 mode) {
         break;
     case 1:
     default:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task(p, 0, 4, 0);
             return;
         }
-        if (func_08864348(28.0f, (char *)p->unk80, 0) != 0) {
+        if (func_08864348(28.0f, &p->unk80, 0) != 0) {
             func_09C5F6E0(p, 8, 6, 0);
         }
         if (p->unk1D7 == 0xFF) {
@@ -96,7 +96,7 @@ void func_09BAC988_game_task(UnkObj_A *p, s32 mode) {
                 p->unk1D7 = func_09BAD8E8_game_task((Unk09A652A0 *)p, 6, p->unk1D7, 1);
             }
         }
-        if (func_08864408(44.0f, (char *)p->unk80, 0) != 0 && p->unk1D7 != 0xFF) {
+        if (func_08864408(44.0f, &p->unk80, 0) != 0 && p->unk1D7 != 0xFF) {
             func_09BAD8E8_game_task((Unk09A652A0 *)p, 6, p->unk1D7, 0);
             return;
         }

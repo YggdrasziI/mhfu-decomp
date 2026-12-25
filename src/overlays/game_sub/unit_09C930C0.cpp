@@ -176,8 +176,8 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 
 extern s32 func_08865C88(Owner *, s32);
-extern u8 func_08864408(char *, s32, f32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern u8 func_08865BAC(Owner *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -283,7 +283,7 @@ void func_09C930C0_game_sub(Obj *o) {
             func_09C93ED0_game_sub(o);
             break;
         case 0x329:
-            if (func_08864408(ow->x80, 0, 26.0f)) {
+            if (func_08864408((UnkObj_A_80 *)ow->x80, 0, 26.0f)) {
                 o->unk40 &= 0x7F;
                 o->h60 = 1;
                 func_09C93ED0_game_sub(o);
@@ -326,7 +326,7 @@ void func_09C930C0_game_sub(Obj *o) {
         case 0x327:
             break;
         case 0x328:
-            if (func_08864348(ow->x80, 0, 16.0f)) {
+            if (func_08864348((UnkObj_A_80 *)ow->x80, 0, 16.0f)) {
                 o->h60 = 0;
                 func_09C93ED0_game_sub(o);
                 func_09C94650_game_sub(o, (Vec *)o->unk10, o->f90, k, 2);

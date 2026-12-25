@@ -87,7 +87,7 @@ void func_09D1E998_em58(Unk09AC46B0 *self) {
         break;
     case 2:
         func_09D1A530_em58(self);
-        if ((s32)((self->unkBC & 1) != 0) == 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             self->unk1D5++;
             func_08865E40((UnkObj_A *)self);
             ((VObj *)(UnkObj_A *)self)->vfunc_88(2, 1, 4);

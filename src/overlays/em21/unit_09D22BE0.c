@@ -26,7 +26,7 @@ void func_09D22BE0_em21(Unk09AC46B0 *self) {
         func_09AC5228((UnkObj_A *)self, 0x88, 0, 0);
         break;
     case 1:
-        if ((s32)((self->unkBC & 1) != 0) == 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             self->unk1D5 += 1;
             func_09D1E3D8_em21((Unk09AC46B0 *)(UnkObj_A *)self);
         }

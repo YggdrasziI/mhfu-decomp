@@ -25,7 +25,7 @@ void func_09D20568_em07(Unk09AC46B0 *o) {
         func_09ABAEF0((UnkObj_A *)o);
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk1D5 = st + 1;
         func_09D1EC00_em07((Unk09AC46B0 *)(UnkObj_A *)o);
         break;

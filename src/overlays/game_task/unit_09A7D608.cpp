@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7D608_game_task.
  */
+#include "unk_objects.h"
 #include "unk_ground.h"
 
 /* func_09A7D608_game_task: places the object 160 units in front of its
@@ -121,59 +122,16 @@ static inline f32 a2r(s32 a) {
     return 9.58738e-5f * (f32)(s32)(u16)a;
 }
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-};
-
-struct Obj {
-    void *vt;
-    char pad4[0x1F0];
-    s32 u1F4;
-    char pad1F8[0x8];
-    Vec pos;
-    Vec old;
-    char pad220[0x20];
-    f32 f240;
-    f32 f244;
-    f32 f248;
-    char pad24C[0x44];
-    char c290[0x8];
-    u8 u298;
-    char pad299;
-    u16 u29A;
-    char pad29C[0x4];
-    char c2A0[0x2C];
-    f32 f2CC;
-    char pad2D0[0xF44];
-    struct Obj *parent;
-    char pad1218[0x3AC];
-    s32 u15C4;
-};
-
 extern "C" {
 
 extern Unk09D1A060 *D_09D1A060;
 
-extern void func_09A75930_game_task(Obj *, s32, s32, s32);
-extern void func_09A77750_game_task(Obj *, u8);
-extern void func_09A85718_game_task(Obj *);
-extern s32 func_09C3E598(Unk09D1A060 *, Obj *, char *, char *, f32 *, char *, s32 *);
+extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
+extern void func_09A77750_game_task(Unk09A652A0 *, u8);
+extern void func_09A85718_game_task(Unk09A652A0 *);
+extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, char *, char *, f32 *, char *, s32 *);
 
-void func_09A7D608_game_task(Obj *o) {
+void func_09A7D608_game_task(Unk09A652A0 *o) {
     s32 n;
     Vec in;
     Vec out;
@@ -181,9 +139,9 @@ void func_09A7D608_game_task(Obj *o) {
     Mtx m;
     Vec fv;
 
-    o->u29A = o->parent->u29A;
+    o->unk29A = o->unk1214->unk29A;
     ang.x = 0;
-    ang.y = o->parent->u1F4 + 0x5000;
+    ang.y = o->unk1214->unk1F4 + 0x5000;
     ang.z = 0;
     ang.w = 0;
     fv.x = a2r(ang.x);
@@ -196,24 +154,24 @@ void func_09A7D608_game_task(Obj *o) {
     in.y = 0.0f;
     in.z = 160.0f;
     vec_xform(&in, &m, &out);
-    o->pos.x = o->parent->pos.x + out.x;
-    o->pos.z = o->parent->pos.z + out.z;
-    o->pos.y = o->parent->pos.y;
-    o->old = o->parent->pos;
-    o->f240 = o->pos.x - o->old.x;
-    o->f248 = o->pos.z - o->old.z;
+    o->unk200 = o->unk1214->unk200 + out.x;
+    o->unk208 = o->unk1214->unk208 + out.z;
+    o->unk204 = o->unk1214->unk204;
+    *(Vec *)((char *)o + 0x210) = *(Vec *)&o->unk1214->unk200;
+    o->unk240 = o->unk200 - o->unk210;
+    o->unk248 = o->unk208 - o->unk218;
     func_09A85718_game_task(o);
-    func_09C3E598(D_09D1A060, o, (char *)&o->pos, o->c290, &o->f2CC, o->c2A0, &n);
+    func_09C3E598(D_09D1A060, o, (char *)(Vec *)&o->unk200, (char *)&o->unk290, &o->unk2CC, (char *)&o->unk2A0, &n);
     if (n >= 2) {
-        o->pos.x = o->parent->pos.x;
-        o->pos.y = o->parent->pos.y;
-        o->pos.z = o->parent->pos.z;
-        o->old = o->pos;
+        o->unk200 = o->unk1214->unk200;
+        o->unk204 = o->unk1214->unk204;
+        o->unk208 = o->unk1214->unk208;
+        *(Vec *)&o->unk210 = *(Vec *)&o->unk200;
     }
-    ((VObj *)o)->vfunc_40();
-    o->u15C4 = 0;
+    ((Unk09A652A0 *)o)->vfunc_40();
+    o->unk15C4 = 0;
     func_09A75930_game_task(o, 0x3E9, 0, 0);
-    o->u298 = 0;
+    o->unk298 = 0;
     func_09A77750_game_task(o, 0x11);
 }
 

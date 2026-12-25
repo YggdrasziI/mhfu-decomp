@@ -23,7 +23,7 @@ void func_09D1EE58_em58(Unk09AC46B0 *o) {
         func_09ABAEF0((UnkObj_A *)o);
         break;
     case 1:
-        if ((s32)((o->unkBC & 1) != 0) == 0) {
+        if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)o);
         }

@@ -13,7 +13,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E330_em33(Unk09AC46B0 *);
 
 static inline u8 is_flag_set(Unk09AC46B0 *p) {
-    return (p->unkBC & 1) != 0;
+    return (p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09D1C298_em33(Unk09AC46B0 *p) {

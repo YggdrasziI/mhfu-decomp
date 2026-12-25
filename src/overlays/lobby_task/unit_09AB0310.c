@@ -26,7 +26,7 @@ void func_09AB0310_lobby_task(UnkObj_A *o, s32 idx) {
         break;
     case 1:
     default:
-        if (!(o->unkBC & 1)) {
+        if (!(o->unk80.unk10[0].unk2C & 1)) {
             func_09AAF0B0_lobby_task(o, 0, D_09B07C72_lobby_task[idx * 2], 0);
         }
         break;

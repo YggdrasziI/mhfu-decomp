@@ -33,7 +33,7 @@ void func_09A68600_game_task(Unk09A652A0 *p) {
         p->unk672 = 0;
     }
     H((void *)p, 0x1138) = 0;
-    p->unk94 = 2.0f;
+    p->unk80.unk10[0].unk4 = 2.0f;
     F((void *)p, 0xD4) = 2.0f;
     p->unk69C = 1.0f;
 }

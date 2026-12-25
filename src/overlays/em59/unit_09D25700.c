@@ -24,7 +24,7 @@ typedef struct Sub {
 } Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -38,7 +38,7 @@ extern void func_09D254D8_em59(Unk09AC46B0 *p, s32 k, u8 type, f32 scale, s32 fl
 extern void func_09D25550_em59(Unk09AC46B0 *p, u8 a, u8 b, f32 scale, s32 flag);
 extern void func_09D255D8_em59(Unk09AC46B0 *p, s16 id);
 
-#define FRAME(t) func_08864348(p->unk80, 0, t)
+#define FRAME(t) func_08864348(&p->unk80, 0, t)
 
 void func_09D25700_em59(Unk09AC46B0 *p) {
     Sub *sub = (Sub *)(p->unk790);

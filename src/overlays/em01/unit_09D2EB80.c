@@ -28,10 +28,10 @@ void func_09D2EB80_em01(Unk09AC46B0 *p, s32 idx) {
     if (k == 0) {
         return;
     }
-    if (p->unkBE != 0) {
+    if (p->unk80.unk10[0].unk2E != 0) {
         return;
     }
-    t = *(f32 *)&p->unk80[16];
+    t = p->unk80.unk10[0].unk0;
     if (0.0f == t || 1.0f == t) {
         p->unk244 = k[0].v;
     } else {
@@ -45,7 +45,7 @@ void func_09D2EB80_em01(Unk09AC46B0 *p, s32 idx) {
             if (0.0f == v) {
                 break;
             }
-            p->unk244 = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk94);
+            p->unk244 = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk80.unk10[0].unk4);
             i = 0;
         } while (i != 0);
     }

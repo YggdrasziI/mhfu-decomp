@@ -18,25 +18,25 @@ void func_09ADC748_game_task(Unk09AC46B0 *p) {
         func_09ADBF50_game_task(p, 0xC, 0, 0);
         break;
     case 1:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (p->unk1D5)++;
             func_09ADBF50_game_task(p, 0xD, 0, 0);
         }
         break;
     case 2:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (p->unk1D5)++;
             func_09ADBF50_game_task(p, 0xC, 0, 0);
         }
         break;
     case 3:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (p->unk1D5)++;
             func_09ADBF50_game_task(p, 0xD, 0, 0);
         }
         break;
     case 4:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (p->unk1D5)++;
             func_09ADC010_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }

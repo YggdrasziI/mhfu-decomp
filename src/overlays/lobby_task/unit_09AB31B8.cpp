@@ -63,7 +63,7 @@ extern u16 D_09B05286_lobby_task;
 extern "C" {
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09C60CA0(UnkObj_A *, s32, s32, s32, s32, f32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -87,16 +87,16 @@ extern "C" void func_09AB31B8_lobby_task(UnkObj_A *o) {
 
     switch (o->unk1D5) {
     case 0:
-        o->unk94 = 2.0f;
-        *(f32 *)((char *)o + 0xD4) = 2.0f;
+        o->unk80.unk10[0].unk4 = 2.0f;
+        o->unk80.unk10[1].unk4 = 2.0f;
         func_088D5C74(o, 0x731, 6, 0);
         *(u16 *)(((char *)o + 0x672)) = 0;
         o->unk1D5 += 1;
         break;
     case 1:
-        if ((u8)func_08864348(o->unk80, 0, 44.0f) == 1) {
-            o->unk94 = D_09B07C98_lobby_task[D_09B23938_lobby_task->unk3];
-            *(f32 *)((char *)o + 0xD4) = D_09B07C98_lobby_task[D_09B23938_lobby_task->unk3];
+        if ((u8)func_08864348(&o->unk80, 0, 44.0f) == 1) {
+            o->unk80.unk10[0].unk4 = D_09B07C98_lobby_task[D_09B23938_lobby_task->unk3];
+            o->unk80.unk10[1].unk4 = D_09B07C98_lobby_task[D_09B23938_lobby_task->unk3];
             func_09C60CA0(o, 6, 0, 2, 0, 4.0f);
             o->unk1D6 = 3;
             o->unk1D5 += 1;
@@ -117,10 +117,10 @@ extern "C" void func_09AB31B8_lobby_task(UnkObj_A *o) {
         } else {
             *(u16 *)(((char *)o + 0x672)) = 0;
         }
-        if ((o->unkBC & 1) == 0) {
+        if ((o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D6 = 0;
-            o->unk94 = D_09B07C98_lobby_task[D_09B23938_lobby_task->unk3];
-            *(f32 *)((char *)o + 0xD4) = D_09B07C98_lobby_task[D_09B23938_lobby_task->unk3];
+            o->unk80.unk10[0].unk4 = D_09B07C98_lobby_task[D_09B23938_lobby_task->unk3];
+            o->unk80.unk10[1].unk4 = D_09B07C98_lobby_task[D_09B23938_lobby_task->unk3];
             if (o->unk324 == 0x731) {
                 func_088D5C74(o, 0x732, 2, 0);
             } else {
@@ -151,8 +151,8 @@ extern "C" void func_09AB31B8_lobby_task(UnkObj_A *o) {
                 }
             }
             D_09B23938_lobby_task->unk4 = sel;
-            o->unk94 = 2.0f;
-            *(f32 *)((char *)o + 0xD4) = 2.0f;
+            o->unk80.unk10[0].unk4 = 2.0f;
+            o->unk80.unk10[1].unk4 = 2.0f;
             switch (sel) {
             case 0:
                 ((Obj *)o)->vfunc_6C(8, 13, 0);

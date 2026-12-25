@@ -201,7 +201,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088652DC(UnkObj_A *);
-extern void func_088640F8(char *, char *, f32, f32, f32);
+extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
 
 void func_09ABC588_lobby_task(UnkObj_A *self) {
     char *bone;
@@ -215,13 +215,13 @@ void func_09ABC588_lobby_task(UnkObj_A *self) {
     func_088652DC(self);
     if (self->unk1E8 < 2u) {
         if (self->unk1E8 == 1) {
-            char *model = ((char *)self->unk190);
+            char *model = ((char *)self->unk80.unk110[0]);
 
             limit = 10.0f;
             bone = model + 0x1BC0;
             bone += 0x150;
         } else {
-            char *model = ((char *)self->unk190);
+            char *model = ((char *)self->unk80.unk110[0]);
 
             limit = 20.0f;
             bone = model + 0x2BF0;
@@ -249,5 +249,5 @@ void func_09ABC588_lobby_task(UnkObj_A *self) {
             self->unk4D8 = cur;
         }
     }
-    func_088640F8(self->unk80, (char *)self->unk10, 1.0f, 1.0f, 1.0f);
+    func_088640F8(&self->unk80, (char *)self->unk10, 1.0f, 1.0f, 1.0f);
 }

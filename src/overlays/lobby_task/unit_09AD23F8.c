@@ -39,7 +39,7 @@ void func_09AD23F8_lobby_task(UnkObj_A *self) {
         break;
     case 1:
         func_08884748(D_08A62D8C, 3, 0, 10, self->unk1E6, (Vec *)((char *)self + 0x200), 2, 0, 0);
-        if (!(self->unkBC & 1)) {
+        if (!(self->unk80.unk10[0].unk2C & 1)) {
             if (self->unk324 == 0x43F) {
                 func_09ABD108_lobby_task((UnkObj_A *)(char *)self, 0x440, 4, 0, 0);
             } else {

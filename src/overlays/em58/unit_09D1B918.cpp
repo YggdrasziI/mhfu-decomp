@@ -25,7 +25,7 @@ public:
 };
 
 static inline u8 flag_bc(UnkObj_A *p) {
-    return (p->unkBC & 1) != 0;
+    return (p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 extern "C" {

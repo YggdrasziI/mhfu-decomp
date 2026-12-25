@@ -43,7 +43,7 @@ void func_09D20660_em83(Unk09AC46B0 *p) {
         if ((u8)func_09AD9A10((UnkObj_A *)p, 0x40, 2) == 1) {
             func_09D1E8D0_em83(p, 0);
         }
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x66, 0, 0);
         }

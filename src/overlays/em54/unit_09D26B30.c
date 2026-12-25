@@ -15,7 +15,7 @@ typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D211F8_em54(UnkObj_A *p, s32 a1, s32 a2);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09D269E0_em54(char *p);
 
 static inline f32 sin_v(f32 a) {
@@ -43,7 +43,7 @@ void func_09D26B30_em54(char *p, s32 kind) {
         *(u8 *)(p + 0x280) = 1;
         break;
     case 1:
-        if (func_08864348(p + 0x80, 0, 40.0f)) {
+        if (func_08864348((UnkObj_A_80 *)(p + 0x80), 0, 40.0f)) {
             if (--*(s32 *)(p + 0x414) <= 0) {
                 STATE(p) += 1;
                 *(s32 *)(p + 0x414) = 1;

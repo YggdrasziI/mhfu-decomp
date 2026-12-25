@@ -50,7 +50,7 @@ void func_09BA3BD8_game_task(Unk09A652A0 *p, s32 kind) {
         }
         break;
     case 1:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             p->unk1D5 += 1;
             func_09A8B328_game_task((UnkObj_A *)p, 0x586, 0x587);
             func_088D5C74((UnkObj_A *)p, 0x57C, 0, 0x1E);
@@ -70,7 +70,7 @@ void func_09BA3BD8_game_task(Unk09A652A0 *p, s32 kind) {
         break;
     case 2:
     default:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_09A67910_game_task((UnkObj_A *)p, 0, 0, 0);
         }
         break;

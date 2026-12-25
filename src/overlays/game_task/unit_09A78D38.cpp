@@ -172,7 +172,7 @@ extern s8 func_09A850C0_game_task(Unk09A652A0 *, Q *);
 extern void func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
 extern void func_088695F4(Unk08A62C7C *, f32 *, Q *);
 extern void func_088738D4(Unk08A62C7C *, Q *);
-extern u8 func_08864408(float, char *, s32);
+extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern s32 func_09C3E598(Unk09D1A060 *, Unk09A652A0 *, char *, char *, f32 *, char *, s32);
 
 void func_09A78D38_game_task(Unk09A652A0 *p) {
@@ -216,7 +216,7 @@ void func_09A78D38_game_task(Unk09A652A0 *p) {
         }
         break;
     case 2:
-        if ((s32)((p->unkBC & 1) != 0) != 0) break;
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         p->unk276 = 1;
         p->unk13C9 = 0;
         p->unk13CA = 0;
@@ -276,10 +276,10 @@ void func_09A78D38_game_task(Unk09A652A0 *p) {
         p->unk120C = 5;
         break;
     case 5:
-        if (func_08864408(28.0f, (char *)p->unk80, 0)) {
+        if (func_08864408(28.0f, &p->unk80, 0)) {
             p->unk13CB = 1;
         }
-        if ((s32)((p->unkBC & 1) != 0) != 0) break;
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         p->unk244 = 0.0f;
         p->unk254 = -5.0f;
         p->unk2BA = 0;
@@ -288,17 +288,17 @@ void func_09A78D38_game_task(Unk09A652A0 *p) {
         p->unk120C = 6;
         break;
     case 6:
-        if ((s32)((p->unkBC & 1) != 0) != 0) break;
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         func_09A75930_game_task(p, 0x44E, 4, 0);
         p->unk120C = 7;
         break;
     case 7:
-        if ((s32)((p->unkBC & 1) != 0) != 0) break;
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         func_09A75930_game_task(p, 0x44F, 0, 0);
         p->unk120C = 8;
         break;
     case 8:
-        if ((s32)((p->unkBC & 1) != 0) != 0) break;
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         p->unk35E = 0;
         if (((Q *)p->unk1220)->h12 <= 0) {
             func_09A77750_game_task(p, 0x11);
@@ -309,13 +309,13 @@ void func_09A78D38_game_task(Unk09A652A0 *p) {
         break;
     case 9:
         p->unk2BA = 2;
-        if ((s32)((p->unkBC & 1) != 0) != 0) break;
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         func_09A75930_game_task(p, 0x456, 0, 0);
         p->unk120C = 10;
         break;
     case 10:
         p->unk2BA = 2;
-        if ((s32)((p->unkBC & 1) != 0) != 0) break;
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         p->unk13B6[8] = 300;
         if (((Q *)p->unk1220)->h12 > 0) {
             func_088738D4(D_08A62C7C, ((Q *)p->unk1220));

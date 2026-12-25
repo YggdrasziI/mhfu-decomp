@@ -98,8 +98,8 @@ extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern void func_088640F8(Mdl *, char *, float, float, float);
-extern void func_088641C0(Mdl *);
+extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
+extern void func_088641C0(UnkObj_A_80 *);
 extern void func_0886477C(Part *, Mdl *, char *, s32);
 extern void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2);
 extern void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3);
@@ -473,8 +473,8 @@ void func_09AB5790_lobby_task(char *arg0) {
     if (MODE == 5 || MODE == 6) {
         func_088CF2C8((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), 0x20);
     }
-    func_088640F8(mdl, 0, 1.0f, 1.0f, 1.0f);
-    func_088641C0(mdl);
+    func_088640F8((UnkObj_A_80 *)mdl, 0, 1.0f, 1.0f, 1.0f);
+    func_088641C0((UnkObj_A_80 *)mdl);
     part = (Part *)((MODE < 5) ? arg0 + 0x50 : arg0 + 0xF60);
     for (k = 0; k < ((Grp *)part)->hdr->count; k++) {
         n = func_08862748(part->unk0, k);
@@ -633,8 +633,8 @@ void func_09AB5790_lobby_task(char *arg0) {
         func_0884CDE4(D_089CBFFC, &ident);
         mtx_copy(MTX, &bone2->unk150);
         func_088CF2C8((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), 0x20);
-        func_088640F8(mdl, 0, 1.0f, 1.0f, 1.0f);
-        func_088641C0(mdl);
+        func_088640F8((UnkObj_A_80 *)mdl, 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0((UnkObj_A_80 *)mdl);
         for (k = 0; k < *(u16 *)(part->unk0 + 0x1C); k++) {
             if (k > 0 && (*(Hdr **)(arg0 + 0x7F4))->unk5 != 1) {
                 break;

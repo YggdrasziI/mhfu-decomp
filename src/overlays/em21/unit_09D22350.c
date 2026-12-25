@@ -20,7 +20,7 @@ void func_09D22350_em21(Unk09AC46B0 *p) {
         break;
     case 1:
         p->unk4B6 = 2;
-        if ((u8) ((p->unkBC & 1) != 0) == 0) {
+        if ((u8) ((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             p->unk4B6 = 0;
             func_09D1E418_em21((Unk09AC46B0 *)(UnkObj_A *)p);

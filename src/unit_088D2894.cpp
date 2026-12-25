@@ -28,7 +28,7 @@ typedef struct Bone {
 
 extern "C" {
 
-extern void func_088640F8(char *, char *, float, float, float);
+extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088652DC(UnkObj_A *);
 extern char *func_088D2BEC(Unk088CE05C *, s16);
 
@@ -90,7 +90,7 @@ static inline void rot_z(float *m, float ang) {
 void func_088D2894(char *arg0) {
     func_088652DC((UnkObj_A *)arg0);
     func_088D28DC((UnkObj_A *)arg0);
-    func_088640F8(arg0 + 0x80, arg0 + 0x10, 1.0f, 1.0f, 1.0f);
+    func_088640F8((UnkObj_A_80 *)(arg0 + 0x80), arg0 + 0x10, 1.0f, 1.0f, 1.0f);
 }
 
 void func_088D28DC(UnkObj_A *arg0) {
@@ -102,15 +102,15 @@ void func_088D28DC(UnkObj_A *arg0) {
     if (v == 0) {
         return;
     }
-    m = get_bone(((char *)arg0->unk190), 9)->mtx;
+    m = get_bone(((char *)arg0->unk80.unk110[0]), 9)->mtx;
     rot_y(m, 0.3f * TO_RAD((s16) v));
     w = arg0->unk41A;
     rot_z(m, TO_RAD(w));
-    m = get_bone(((char *)arg0->unk190), 10)->mtx;
+    m = get_bone(((char *)arg0->unk80.unk110[0]), 10)->mtx;
     rot_y(m, 0.3f * TO_RAD(*(s16 *)&arg0->unk68C));
-    m = get_bone(((char *)arg0->unk190), 19)->mtx;
+    m = get_bone(((char *)arg0->unk80.unk110[0]), 19)->mtx;
     rot_y(m, 0.3f * TO_RAD(*(s16 *)&arg0->unk68C));
-    m = get_bone(((char *)arg0->unk190), 20)->mtx;
+    m = get_bone(((char *)arg0->unk80.unk110[0]), 20)->mtx;
     rot_y(m, 0.1f * TO_RAD(*(s16 *)&arg0->unk68C));
 }
 

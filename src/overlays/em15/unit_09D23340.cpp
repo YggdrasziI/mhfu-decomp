@@ -19,7 +19,7 @@ extern char D_09D2F75C_em15[];
 
 extern "C" void func_09AD9DD0(Unk09AC46B0 *o, char *a1);
 extern "C" u8 func_09AD9DE0(Unk09AC46B0 *o, char *a1);
-extern "C" u8 func_08864408(char *, s32, f32);
+extern "C" u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern "C" void func_08865A64(Unk09AC46B0 *o, s32);
 extern "C" void func_08865A9C(Unk09AC46B0 *o, s32);
 
@@ -35,7 +35,7 @@ extern "C" void func_09D23340_em15(Unk09AC46B0 *o) {
         func_09AD9DD0(o, D_09D2F75C_em15);
         break;
     case 1:
-        if (!func_08864408((char *)o->unk80, 0, 8.0f)) {
+        if (!func_08864408(&o->unk80, 0, 8.0f)) {
             break;
         }
         o->unk1D5++;

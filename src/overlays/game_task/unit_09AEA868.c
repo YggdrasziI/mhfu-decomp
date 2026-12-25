@@ -31,7 +31,7 @@ void func_09AEA868_game_task(Unk09AC46B0 *obj) {
         }
         break;
     case 2:
-        if ((s32)((obj->unkBC & 1) != 0) == 0) {
+        if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             obj->unk1D5 += 1;
             func_09AE93A8_game_task((Unk09AC46B0 *)(UnkObj_A *)obj);
         }

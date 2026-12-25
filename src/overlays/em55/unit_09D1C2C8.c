@@ -14,7 +14,7 @@ extern Unk09C18FD0 *D_09C18FD0;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5020, D_09CE5238, D_09CE516A, D_09CE5382, D_09CE516C, D_09CE5384;
 
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
 extern void func_09B659B8(Unk09C18FD0 *, UnkObj_A *, u16, s32, s32);
@@ -42,7 +42,7 @@ static inline u16 conv_id(u16 id, u16 *a, u16 *b) {
 }
 
 static inline u8 is_busy(UnkObj_A *p) {
-    return (p->unkBC & 1) != 0;
+    return (p->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 void func_09D1C2C8_em55(UnkObj_A *p, s32 mode) {
@@ -66,7 +66,7 @@ void func_09D1C2C8_em55(UnkObj_A *p, s32 mode) {
         }
         break;
     case 2:
-        if (func_08864348(4.0f, p->unk80, 0)) {
+        if (func_08864348(4.0f, &p->unk80, 0)) {
             switch (mode) {
             case 0:
                 if (p->unk29A != CONV(0xC, D_09CE5020, D_09CE5238)) {

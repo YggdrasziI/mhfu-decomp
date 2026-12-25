@@ -41,7 +41,7 @@ extern char D_09D26438_em33[];
 extern char D_09D26458_em33[];
 extern char D_09D26490_em33[];
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CACF28(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_08852114(Unk089CC438 *, char *, char *, f32);
@@ -101,7 +101,7 @@ void func_09D20A40_em33(char *o) {
         set_pm1(o);
         return;
     }
-    if ((u8)func_08864408(*(char **)(o + 0xC) + 0x80, 0, 90.0f) == 0) {
+    if ((u8)func_08864408((UnkObj_A_80 *)(*(char **)(o + 0xC) + 0x80), 0, 90.0f) == 0) {
         vec_copy((char *)e + 0x200, o + 0x10);
     }
     if (*(s16 *)(o + 0x3A) < 6) {
@@ -128,7 +128,7 @@ void func_09D20A40_em33(char *o) {
         *(s16 *)(o + 0x60) = 12;
     }
     q = *(char **)(o + 0xC);
-    if (*(u16 *)(q + 0x324) != 0x40F || (u8)func_08864408(q + 0x80, 0, 134.0f) == 1) {
+    if (*(u16 *)(q + 0x324) != 0x40F || (u8)func_08864408((UnkObj_A_80 *)(q + 0x80), 0, 134.0f) == 1) {
         set_pm2(o);
     }
 }

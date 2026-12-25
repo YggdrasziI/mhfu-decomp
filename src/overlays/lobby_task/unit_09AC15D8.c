@@ -45,7 +45,7 @@ typedef struct Npc {
 
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 
 void func_09AC15D8_lobby_task(Npc *p) {
@@ -64,7 +64,7 @@ void func_09AC15D8_lobby_task(Npc *p) {
         p->step++;
         break;
     case 2:
-        if (func_08864348(p->anim, 0, 42.0f)) {
+        if (func_08864348((UnkObj_A_80 *)p->anim, 0, 42.0f)) {
             func_09ABD108_lobby_task(p, 0x43C, 0xE, 8, 0);
             p->timer = 20;
             p->h4D4 = -(0x1555 / p->timer);
@@ -76,13 +76,13 @@ void func_09AC15D8_lobby_task(Npc *p) {
             p->angle += p->h4D4;
             p->timer--;
         }
-        if (func_08864348(p->anim, 0, 62.0f)) {
+        if (func_08864348((UnkObj_A_80 *)p->anim, 0, 62.0f)) {
             func_09ABD108_lobby_task(p, 0x41E, 0xE, 0x2C, 0);
             p->step++;
         }
         break;
     case 4:
-        if (func_08864348(p->anim, 0, 80.0f)) {
+        if (func_08864348((UnkObj_A_80 *)p->anim, 0, 80.0f)) {
             func_09ABD108_lobby_task(p, 0x43C, 0xE, 8, 0);
             p->timer = 20;
             p->h4D4 = 0x2AAB / p->timer;
@@ -94,13 +94,13 @@ void func_09AC15D8_lobby_task(Npc *p) {
             p->angle += p->h4D4;
             p->timer--;
         }
-        if (func_08864348(p->anim, 0, 62.0f)) {
+        if (func_08864348((UnkObj_A_80 *)p->anim, 0, 62.0f)) {
             func_09ABD108_lobby_task(p, 0x41E, 0xE, 0x52, 0);
             p->step++;
         }
         break;
     case 6:
-        if (func_08864348(p->anim, 0, 142.0f)) {
+        if (func_08864348((UnkObj_A_80 *)p->anim, 0, 142.0f)) {
             func_09ABD108_lobby_task(p, 0x43C, 0xE, 8, 0);
             p->timer = 20;
             p->h4D4 = -0x1555 / p->timer;
@@ -112,7 +112,7 @@ void func_09AC15D8_lobby_task(Npc *p) {
             p->angle += p->h4D4;
             p->timer--;
         }
-        if (func_08864348(p->anim, 0, 62.0f)) {
+        if (func_08864348((UnkObj_A_80 *)p->anim, 0, 62.0f)) {
             if ((func_088900C4(D_08A631A0, 1) & 7) == 0) {
                 p->step = 20;
             } else {

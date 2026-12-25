@@ -108,7 +108,7 @@ void func_09B1BED8_game_task(Unk09AC46B0 *p) {
         }
         break;
     case 5:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09AC5228_game_task((UnkObj_A *)p, 0xB, 0, 0);
         }

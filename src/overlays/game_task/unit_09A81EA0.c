@@ -43,7 +43,7 @@ void func_09A81EA0_game_task(Unk09A652A0 *arg0)
         break;
     case 2:
     default:
-        if ((s32)((arg0->unkBC & 1) != 0) == 0) {
+        if ((s32)((arg0->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09A77750_game_task((Unk09A652A0 *)arg0, 0x11);
         }
         break;

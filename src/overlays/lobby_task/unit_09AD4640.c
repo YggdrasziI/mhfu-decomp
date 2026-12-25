@@ -23,8 +23,8 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09CFB898 *D_09CFB898;
 extern Unk09A4F060 *D_09A4F060;
 extern f32 func_088526F8(Unk089CC438 *);
-extern u8 func_08864348(char *, s32, f32);
-extern u8 func_08864408(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_088C5B74(Unk09A4F060 *, s32, char *, s32, Vec *, s32);
@@ -51,7 +51,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-#define AT(p, t) func_08864348((p) + 0x80, 0, t)
+#define AT(p, t) func_08864348((UnkObj_A_80 *)((p) + 0x80), 0, t)
 #define COUNT(p) (*(u16 *)((p) + 0x4FC))
 
 void func_09AD4640_lobby_task(char *p) {
@@ -91,7 +91,7 @@ void func_09AD4640_lobby_task(char *p) {
 
                 func_088C5B74(D_09A4F060, 0, p, 0x27, &pos, 0);
             }
-            if (func_08864408(p + 0x80, 0, 98.0f)) {
+            if (func_08864408((UnkObj_A_80 *)(p + 0x80), 0, 98.0f)) {
                 if ((COUNT(p) - 0x31) % 4 == 0) {
                     Vec pos = {4.96e+03f, 1e+02f, 4908.0f, 0.0f};
 

@@ -65,7 +65,7 @@ void func_09AF6878_game_task(Unk09AC46B0 *o) {
         break;
     case 1:
         func_08865E94(o);
-        if ((bool)(b->unkBC & 1) == 0) {
+        if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
             if (b->unk204 - 50.0f <= b->unk2CC) {
                 if (b->unk33D == 0) {
                     b->unk1D5 = b->unk1D5 + 1;
@@ -90,7 +90,7 @@ void func_09AF6878_game_task(Unk09AC46B0 *o) {
                 func_08865E94(o);
             }
         }
-        if ((bool)(b->unkBC & 1) == 0) {
+        if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
             b->unk204 = b->unk2CC;
             b->unk280 = 0;
             if (b->unk1D7 != 0) {

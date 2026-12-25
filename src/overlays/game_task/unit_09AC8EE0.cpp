@@ -6,6 +6,7 @@
  * i * 200 term and the +0x324 element address are strength reduced).
  */
 
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -68,7 +69,7 @@ extern "C" {
 
 extern Rec *D_09BD3780_game_task[];
 
-extern void func_08863E70(char *, s32, s32, s32, s32);
+extern void func_08863E70(UnkObj_A_80 *, s32, s32, s32, s32);
 
 void func_09AC8EE0_game_task(Obj *o, s32 idx, s32 a2, s32 a3) {
     Rec *tbl;
@@ -96,7 +97,7 @@ void func_09AC8EE0_game_task(Obj *o, s32 idx, s32 a2, s32 a3) {
         o->unk334[i] = 0;
         o->unk32C[i] = 0;
         r = o->vfunc_20(id);
-        func_08863E70(o->unk80, r, o->unk32C[i], o->unk334[i], i);
+        func_08863E70((UnkObj_A_80 *)o->unk80, r, o->unk32C[i], o->unk334[i], i);
     }
     o->unk63C = tbl[idx].b7;
 }

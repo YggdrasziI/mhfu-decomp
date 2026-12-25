@@ -86,7 +86,7 @@ void func_09AB3DF0_lobby_task(UnkObj_A *p) {
         break;
     case 2:
     default:
-        if (!(p->unkBC & 1)) {
+        if (!(p->unk80.unk10[0].unk2C & 1)) {
             ((Obj *)(char *)p)->v6C(8, 0xF, 0);
         }
         break;

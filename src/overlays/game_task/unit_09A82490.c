@@ -24,7 +24,7 @@ void func_09A82490_game_task(Unk09A652A0 *arg0, s32 arg1)
         arg0->unk15FC = 0;
         break;
     case 1:
-        if ((s32)((arg0->unkBC & 1) != 0) != 0) {
+        if ((s32)((arg0->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         if (++arg0->unk15FC >= arg1) {
@@ -36,7 +36,7 @@ void func_09A82490_game_task(Unk09A652A0 *arg0, s32 arg1)
         break;
     case 2:
     default:
-        if ((s32)((arg0->unkBC & 1) != 0) == 0) {
+        if ((s32)((arg0->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09A77750_game_task((Unk09A652A0 *)(char *)arg0, 0x11);
         }
         break;

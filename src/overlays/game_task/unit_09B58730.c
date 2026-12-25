@@ -16,7 +16,7 @@ typedef float f32;
 #pragma optimize_for_size off
 
 extern f32 D_09BF6860_game_task[];
-extern u8 func_08864348(float, char *, s32);
+extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 
 void func_09B58730_game_task(Unk09AC46B0 *p) {
     char *q = p->unk790;
@@ -29,7 +29,7 @@ void func_09B58730_game_task(Unk09AC46B0 *p) {
             if (p->unk4B0 != 1.0f && f == 2.0f) {
                 f *= p->unk4B0;
             }
-            if (func_08864348(f, p->unk80, 0) != 0) {
+            if (func_08864348(f, &p->unk80, 0) != 0) {
                 *(s16 *)(q + 0x4A) = 0x22;
                 *(f32 *)(q + 0x40) = 14.0f;
                 *(f32 *)(q + 0x44) =

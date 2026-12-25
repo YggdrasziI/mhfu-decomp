@@ -29,7 +29,7 @@ void func_09D20428_em83(Unk09AC46B0 *p) {
         break;
     case 1:
         if (p->unk6DB) {
-            if ((s32)((p->unkBC & 1) != 0) == 0) {
+            if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
                 p->unk1D5 = s + 1;
                 func_09D1E8D0_em83(p, 0);
             }

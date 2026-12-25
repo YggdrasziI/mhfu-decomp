@@ -10,11 +10,11 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern u8 func_08864348(char *, s32, float);
+extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B049F0_game_task(Unk09AC46B0 *);
 
-#define KEY(k) func_08864348(p->unk80, 0, k)
+#define KEY(k) func_08864348(&p->unk80, 0, k)
 
 void func_09B00AE0_game_task(Unk09AC46B0 *p) {
     u8 *w = (u8 *)(p->unk790);
@@ -26,7 +26,7 @@ void func_09B00AE0_game_task(Unk09AC46B0 *p) {
         w[0xA] = 0;
         break;
     case 1:
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
             w[0xA] = 0;
             break;

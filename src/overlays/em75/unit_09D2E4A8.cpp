@@ -37,8 +37,8 @@ extern Unk09C18FD0 *D_09C18FD0;
 
 void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
-u8 func_08864348(f32, char *, s32);
-u8 func_08864408(f32, char *, s32);
+u8 func_08864348(f32, UnkObj_A_80 *, s32);
+u8 func_08864408(f32, UnkObj_A_80 *, s32);
 u16 func_09AC8AF0(Unk09AC46B0 *o, char *a, char *b);
 void func_09AC8DE0(Unk09AC46B0 *o, s32 *q);
 u8 func_09AD9B50(Unk09AC46B0 *o, u16 a1, s32 a2);
@@ -47,7 +47,7 @@ void func_09D26158_em75(Unk09AC46B0 *p, s16 a1, s32 a2);
 }
 
 static inline bool frame_between(Unk09AC46B0 *obj, f32 from, f32 to) {
-    if (func_08864408(from, (char *)obj->unk80, 0) != 0 && func_08864408(to, (char *)obj->unk80, 0) == 0) {
+    if (func_08864408(from, &obj->unk80, 0) != 0 && func_08864408(to, &obj->unk80, 0) == 0) {
         return true;
     }
     return false;
@@ -150,10 +150,10 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
             func_09AD9B50(obj, 0x200, 2);
         }
         if (q->count <= 1) {
-            if ((u8)func_08864348(72.0f, (char *)obj->unk80, 0) != 1) {
+            if ((u8)func_08864348(72.0f, &obj->unk80, 0) != 1) {
                 break;
             }
-        } else if ((bool)(obj->unkBC & 1) != 0) {
+        } else if ((bool)(obj->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         obj->unk1D5 = 3;
@@ -178,10 +178,10 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
             func_09B661E8(D_09C18FD0, obj, 0x16);
         }
     case 3:
-        if (func_08864408(12.0f, (char *)obj->unk80, 0) == 1) {
+        if (func_08864408(12.0f, &obj->unk80, 0) == 1) {
             q->bA = 0;
         }
-        if ((u8)func_08864348(12.0f, (char *)obj->unk80, 0) == 1) {
+        if ((u8)func_08864348(12.0f, &obj->unk80, 0) == 1) {
             if (q->side == 0) {
                 obj->unk1F4 += turn[far][0];
                 q->ang[1] += turn[far][1];
@@ -190,10 +190,10 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                 q->ang[1] -= turn[far][1];
             }
         }
-        if (func_08864408(12.0f, (char *)obj->unk80, 0) == 1) {
+        if (func_08864408(12.0f, &obj->unk80, 0) == 1) {
             func_09AC8DE0(obj, q->ang);
         }
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             obj->unk280 = 0;
             q->count--;
@@ -206,7 +206,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         break;
     case 4:
         if (q->count <= 0) {
-            if ((u8)func_08864348(28.0f, (char *)obj->unk80, 0) == 1) {
+            if ((u8)func_08864348(28.0f, &obj->unk80, 0) == 1) {
                 if (alt == 0) {
                     obj->unk1D5 = 0x14;
                     if (q->side == 0) {
@@ -219,7 +219,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                     obj->vfunc_88(1, 0x26, 4);
                 }
             }
-        } else if ((bool)(obj->unkBC & 1) == 0) {
+        } else if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             if (q->count <= 1) {
                 if (q->side == 0) {
                     obj->unk1D5 = 0x1F;
@@ -240,14 +240,14 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         }
         break;
     case 5:
-        if (obj->unkBE == 0) {
+        if (obj->unk80.unk10[0].unk2E == 0) {
             obj->unk1D5++;
             func_08865E40(obj);
             obj->unk248 = speed[far];
         }
         break;
     case 6:
-        if ((u8)func_08864348(12.0f, (char *)obj->unk80, 0) == 1) {
+        if ((u8)func_08864348(12.0f, &obj->unk80, 0) == 1) {
             if (q->side == 0) {
                 obj->unk1F4 -= (u16)(turn[far][0] * 2);
                 q->ang[1] -= (u16)(turn[far][1] * 2);
@@ -256,10 +256,10 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                 q->ang[1] += (u16)(turn[far][1] * 2);
             }
         }
-        if (func_08864408(12.0f, (char *)obj->unk80, 0) == 1) {
+        if (func_08864408(12.0f, &obj->unk80, 0) == 1) {
             func_09AC8DE0(obj, q->ang);
         }
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             obj->unk280 = 0;
             q->count--;
@@ -272,7 +272,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         break;
     case 7:
         if (q->count <= 0) {
-            if (func_08864408(28.0f, (char *)obj->unk80, 0) == 1) {
+            if (func_08864408(28.0f, &obj->unk80, 0) == 1) {
                 if (alt == 0) {
                     obj->unk1D5 = 0x14;
                     if (q->side == 0) {
@@ -285,7 +285,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                     obj->vfunc_88(1, 0x26, 4);
                 }
             }
-        } else if ((bool)(obj->unkBC & 1) == 0) {
+        } else if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             if (q->side == 0) {
                 obj->unk1D5 = 0x23;
                 next_move(obj, far, alt, 0x58);
@@ -296,14 +296,14 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         }
         break;
     case 8:
-        if (obj->unkBE == 0) {
+        if (obj->unk80.unk10[0].unk2E == 0) {
             obj->unk1D5++;
             func_08865E40(obj);
             obj->unk248 = speed[far];
         }
         break;
     case 9:
-        if ((u8)func_08864348(12.0f, (char *)obj->unk80, 0) == 1) {
+        if ((u8)func_08864348(12.0f, &obj->unk80, 0) == 1) {
             if (q->side == 0) {
                 obj->unk1F4 += (u16)(turn[far][0] * 2);
                 q->ang[1] += (u16)(turn[far][1] * 2);
@@ -312,10 +312,10 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                 q->ang[1] -= (u16)(turn[far][1] * 2);
             }
         }
-        if (func_08864408(12.0f, (char *)obj->unk80, 0) == 1) {
+        if (func_08864408(12.0f, &obj->unk80, 0) == 1) {
             func_09AC8DE0(obj, q->ang);
         }
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             obj->unk280 = 0;
             q->count--;
@@ -327,7 +327,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         }
         break;
     case 10:
-        if (func_08864408(28.0f, (char *)obj->unk80, 0) == 1) {
+        if (func_08864408(28.0f, &obj->unk80, 0) == 1) {
             if (alt == 0) {
                 obj->unk1D5 = 0x14;
                 if (q->side == 0) {
@@ -342,7 +342,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         }
         break;
     case 0x14:
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             func_09D26158_em75(obj, 0, 0);
         }

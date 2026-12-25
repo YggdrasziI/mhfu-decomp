@@ -99,7 +99,7 @@ static inline void fade_resume(void) {
 }
 
 static inline s32 loading(void) {
-    return (func_088DCEBC(D_09A4F0C4, 5)->unkBC & 1) != 0;
+    return (func_088DCEBC(D_09A4F0C4, 5)->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 static inline s32 online(void) {

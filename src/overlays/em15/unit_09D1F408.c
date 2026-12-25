@@ -28,7 +28,7 @@ void func_09D1F408_em15(Unk09AC46B0 *self) {
         }
         break;
     case 1:
-        if ((s32)((self->unkFC & 1) != 0) == 0) {
+        if ((s32)((self->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             (self->unk1D5)++;
             func_09D1EBE8_em15((Unk09AC46B0 *)(UnkObj_A *)self);
         }

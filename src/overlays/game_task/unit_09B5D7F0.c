@@ -25,7 +25,7 @@ void func_09B5D7F0_game_task(Unk09AC46B0 *self, s32 count) {
         break;
     case 1:
         func_09AD9B50_game_task((UnkObj_A *)self, 0x200, 0);
-        if ((s32)((self->unkBC & 1) != 0) != 0) {
+        if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         n = self->unk414 - 1;

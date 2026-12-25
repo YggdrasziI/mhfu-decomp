@@ -21,13 +21,13 @@ void func_09AD3510_lobby_task(UnkObj_A *p) {
         p->unk1D5 += 1;
         break;
     case 1:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             func_09ABD108_lobby_task(p, 0x449, 2, 0xC, 0);
             p->unk1D5 += 1;
         }
         break;
     case 2:
-        if ((p->unkBC & 1) == 0) {
+        if ((p->unk80.unk10[0].unk2C & 1) == 0) {
             func_09ABD108_lobby_task(p, 0x3F7, 2, 0xA, 0);
             p->unk1D5 += 1;
         }

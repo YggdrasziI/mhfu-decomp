@@ -23,7 +23,7 @@ extern void func_09ABAEF0_game_task(UnkObj_A *);
 
 static inline int is_set(Unk09AC46B0 *o)
 {
-    return (o->unkBC & 1) != 0;
+    return (o->unk80.unk10[0].unk2C & 1) != 0;
 }
 
 extern "C" void func_09B01720_game_task(Unk09AC46B0 *o)

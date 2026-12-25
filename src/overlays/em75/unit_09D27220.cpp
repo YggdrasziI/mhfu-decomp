@@ -30,7 +30,7 @@ void func_09D27220_em75(Unk09AC46B0 *obj, s32 a1) {
         break;
     case 1:
         obj->unk4B6 = 2;
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             obj->unk4B6 = 0;
             if (a1 == 0) {

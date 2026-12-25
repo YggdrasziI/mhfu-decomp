@@ -87,8 +87,8 @@ extern char D_09B07C20_lobby_task[];
 extern char D_09B07C40_lobby_task[];
 extern char D_09B07C50_lobby_task[];
 
-extern u8 func_08864348(f32, char *, s32);
-extern u8 func_08864408(f32, char *, s32);
+extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
+extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088C6234(Unk09A4F060 *, s32, s32, f32, f32 *);
@@ -116,7 +116,7 @@ void func_09AA9FE0_lobby_task(Obj *o) {
 
     switch (o->h684) {
     case 0x587:
-        if (func_08864348(50.0f, o->c80, 0) && func_08865BAC((UnkObj_A *)o) == 1) {
+        if (func_08864348(50.0f, (UnkObj_A_80 *)o->c80, 0) && func_08865BAC((UnkObj_A *)o) == 1) {
             vec_set(&pos, 0.0f, 0.0f, 120.0f, 0.0f);
             vec_xform(&o->mtx, &pos, &tmp);
             vec_add(&tmp, &o->pos, &pos);
@@ -124,12 +124,12 @@ void func_09AA9FE0_lobby_task(Obj *o) {
         }
         break;
     case 0x58A:
-        if (func_08864348(36.0f, o->c80, 0)) {
+        if (func_08864348(36.0f, (UnkObj_A_80 *)o->c80, 0)) {
             func_09C6F068(0.3f, (char *)o, 0x12, 0x18, 0, 0);
         }
         break;
     case 0xFA:
-        if (func_08864348(98.0f, o->c80, 0) == 1 || func_08864348(198.0f, o->c80, 0) == 1) {
+        if (func_08864348(98.0f, (UnkObj_A_80 *)o->c80, 0) == 1 || func_08864348(198.0f, (UnkObj_A_80 *)o->c80, 0) == 1) {
             func_09C59258((Vec *)&D_09B07BA0_lobby_task, 7, o->h1F4);
             n = func_088900C4(D_08A631A0, 1) % 3 + 7;
             for (i = 0; i < n; i++) {
@@ -150,10 +150,10 @@ void func_09AA9FE0_lobby_task(Obj *o) {
                               D_09B07BC0_lobby_task, &rot, D_09B07BE8_lobby_task, D_09B07C20_lobby_task);
             }
         }
-        if (func_08864348(446.0f, o->c80, 0) == 1) {
+        if (func_08864348(446.0f, (UnkObj_A_80 *)o->c80, 0) == 1) {
             func_09C6F068(0.5f, (char *)o, 0x12, 0x15, 0, D_09B07C40_lobby_task);
         }
-        if ((u8)func_08864408(360.0f, o->c80, 0) == 1 && (D_089CC438->unk1C & 0x17) == 0) {
+        if ((u8)func_08864408(360.0f, (UnkObj_A_80 *)o->c80, 0) == 1 && (D_089CC438->unk1C & 0x17) == 0) {
             func_09C60CA0(0.8f, (char *)o, 2, 0xF, 0x12, D_09B07C50_lobby_task);
         }
         break;

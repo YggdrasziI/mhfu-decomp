@@ -22,7 +22,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk08A62D8C *D_08A62D8C;
-extern u8 func_08864348(char *, s32, f32);
+extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_08866284(UnkObj_A *);
@@ -89,7 +89,7 @@ void func_09D1E7A0_em59(Unk09AC46B0 *p, u8 kind) {
         }
         break;
     case 1:
-        if (func_08864348(p->unk80, 0, 36.0f)) {
+        if (func_08864348(&p->unk80, 0, 36.0f)) {
             if (kind != 1) {
                 func_09D25310_em59(p, 0x29, 0x14, 4.0f);
             } else {
@@ -107,7 +107,7 @@ void func_09D1E7A0_em59(Unk09AC46B0 *p, u8 kind) {
                 }
             }
         }
-        if ((s32)((p->unkBC & 1) != 0) == 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
                 func_09ACF510((UnkObj_A *)p, (s32)(0.05f * (f32)p->unk41E));

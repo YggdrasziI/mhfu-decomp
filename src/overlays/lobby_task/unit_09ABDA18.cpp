@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09ABDA18_lobby_task.
  */
 
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -49,7 +50,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern void func_08863DF4(Anim *, s32, u32, s32, float);
+extern void func_08863DF4(UnkObj_A_80 *, s32, u32, s32, float);
 
 void func_09ABDA18_lobby_task(Obj *self, s32 id, s32 data, s32 slot, float frame) {
     u32 i;
@@ -61,10 +62,10 @@ void func_09ABDA18_lobby_task(Obj *self, s32 id, s32 data, s32 slot, float frame
             } else {
                 data = self->vfunc_20(id + (s32) (i * 200));
             }
-            func_08863DF4(&self->unk80, data, (u32) frame, i, 0.0f);
+            func_08863DF4((UnkObj_A_80 *)&self->unk80, data, (u32) frame, i, 0.0f);
         }
     } else {
-        func_08863DF4(&self->unk80, data, (u32) frame, slot, 0.0f);
+        func_08863DF4((UnkObj_A_80 *)&self->unk80, data, (u32) frame, slot, 0.0f);
     }
     self->unk324[0] = id;
 }

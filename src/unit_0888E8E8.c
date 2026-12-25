@@ -45,7 +45,7 @@ void func_0888E8E8(char *arg0, Vec *arg1, s32 *arg2) {
     arg1->z = 0.000244140625f * (f32)arg2[3];
     switch (*(u8 *)(arg0 + 0xEA)) {
     case 2:
-        m = *(char * *)&pl->unk190;
+        m = *(char * *)&pl->unk80.unk110[0];
         m += *(u8 *)(c + 0x4C) * 0x250;
         to_world(m + 0xD0, arg1);
         break;

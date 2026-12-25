@@ -31,13 +31,13 @@ void func_09D23B78_em83(Unk09AC46B0 *obj) {
         func_09ABAEF0(obj);
         break;
     case 1:
-        if ((s32)((obj->unkBC & 1) != 0) == 0) {
+        if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             obj->unk1D5++;
             func_09AC5228(obj, 0x80, 0, 0);
         }
         break;
     case 2:
-        if ((s32)((obj->unkBC & 1) != 0) == 0) {
+        if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             obj->unk1D5++;
             func_09AC5228(obj, 0x8A, 0, 0);
         }

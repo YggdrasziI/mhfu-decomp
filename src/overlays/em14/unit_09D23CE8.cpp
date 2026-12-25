@@ -35,12 +35,12 @@ void func_09D23CE8_em14(Unk09AC46B0 *obj, u8 arg) {
         switch (arg) {
         case 2:
         case 3:
-            func_09C97120(obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk9C / 2.0f));
+            func_09C97120(obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
             break;
         }
         break;
     case 1:
-        if ((bool)(obj->unkBC & 1) != 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         obj->unk1D5 = st + 1;
@@ -70,7 +70,7 @@ void func_09D23CE8_em14(Unk09AC46B0 *obj, u8 arg) {
         }
         break;
     case 3:
-        if ((bool)(obj->unkBC & 1) != 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         obj->unk460 = obj->unk298;

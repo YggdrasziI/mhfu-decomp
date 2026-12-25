@@ -33,7 +33,7 @@ void func_09D27360_em75(Unk09AC46B0 *obj) {
         func_09AC73B0(obj, 1);
         break;
     case 1:
-        if ((bool)(obj->unkBC & 1) == 0) {
+        if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             func_09AC5228(obj, 0x22, 0, 0);
         }

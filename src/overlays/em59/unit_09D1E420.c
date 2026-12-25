@@ -21,7 +21,7 @@ void func_09D1E420_em59(Unk09AC46B0 *p) {
         func_09AC5228((UnkObj_A *)p, 0x1F, 0, 0);
         break;
     case 1:
-        if ((s32)((p->unkBC & 1) != 0) != 0) {
+        if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) != 0) {
             break;
         }
         p->unk1D5 += 1;
