@@ -1,6 +1,7 @@
 /* unit_09A63568: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A63568_edit_task.
  */
+#include "unk_empty.h"
 #include "unk_main.h"
 #include "unk_save.h"
 
@@ -66,7 +67,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A44C60 *D_09A44C60;
-extern char *D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern Unk08A631A0 *D_08A631A0;
 extern char D_0894932C[];
 extern char D_0893B818[];
@@ -77,7 +78,7 @@ extern u16 D_09A67AD0_edit_task[0x37];
 
 extern void memcpy(void *, void *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
-extern s32 func_0885C818(char *, s32);
+extern s32 func_0885C818(Unk08A62C50 *, s32);
 extern s32 func_088530C4(Unk089CC438 *, char *, s32);
 extern void func_088900A0(Unk08A631A0 *);
 extern void func_08857CF0(Unk089CC438_4A0 *, u16);

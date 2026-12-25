@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_0885CD18: returns a byte for (kind arg1, id arg2): ids above 0x5DC read
  * D_089A5597 directly; kind 5 / kind 6 map the id through the first u16 of
@@ -29,7 +30,7 @@ extern UnkRec24 D_08959FCC[];
 extern UnkRec28 D_08960B9C[];
 extern u8 D_08978488[];
 
-u8 func_0885CD18(s32 arg0, u8 arg1, u16 arg2) {
+u8 func_0885CD18(Unk08A62C54 *arg0, u8 arg1, u16 arg2) {
     if (arg2 > 0x5DC) {
         return D_089A5597[arg2];
     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_0885E878: looks up the entry func_0885E834(arg0, arg2) and tests its
  * flag byte (offset 1) against the kind byte of arg1: kind 6 tests bit 1,
@@ -20,10 +21,10 @@ typedef struct {
     s16 id;
 } Key;
 
-extern u8 *func_0885E834(s32, s32);
-extern u8 *func_0885CB68(s32, u8, s16);
+extern u8 *func_0885E834(Unk08A62C54 *, s32);
+extern u8 *func_0885CB68(Unk08A62C54 *, u8, s16);
 
-s32 func_0885E878(s32 arg0, Key *arg1, s32 arg2) {
+s32 func_0885E878(Unk08A62C54 *arg0, Key *arg1, s32 arg2) {
     u8 *p = func_0885E834(arg0, arg2);
 
     if (p == 0) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_0885DF38: returns the first u16 of the D_08959FCC (24-byte) or
  * D_08960B9C (28-byte) entry indexed by arg1+2, depending on arg1[1]
@@ -25,7 +26,7 @@ typedef struct {
 extern Ent24 D_08959FCC[];
 extern Ent28 D_08960B9C[];
 
-u16 func_0885DF38(s32 arg0, u8 *arg1) {
+u16 func_0885DF38(Unk08A62C54 *arg0, u8 *arg1) {
     if (arg1[1] == 5) {
         return D_08959FCC[*(u16 *)(arg1 + 2)].v;
     } else if (arg1[1] == 6) {

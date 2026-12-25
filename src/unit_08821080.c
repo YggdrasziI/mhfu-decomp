@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Needs the speed setting (float constant 0.2f built with lui/ori).
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -22,7 +23,7 @@ typedef union {
     Color c;
 } ColorU;
 
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk08A631A8 *D_08A631A8;
 extern u8 D_08978488[];
 extern s16 *D_0897923C[];
@@ -31,7 +32,7 @@ extern s16 D_08939A54[];
 extern s16 D_08939A40;
 extern char D_089385D8[];
 
-extern char *func_0885CA50(char *, char *);
+extern char *func_0885CA50(Unk08A62C54 *, char *);
 extern void func_08821890(char *, s32);
 extern void func_08821A10(Unk089CBBEC *, s32, char *);
 extern s32 func_088213E4(Unk089CBBEC *, s32, s32);

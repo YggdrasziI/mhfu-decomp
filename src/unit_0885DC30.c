@@ -4,6 +4,7 @@
  * unit_0885DD38. Its jump table (0x08931568-0x08931584) is linked from this
  * unit.
  */
+#include "unk_empty.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -20,7 +21,7 @@ extern E40 D_0896B818[];
 extern E40 D_0896F850[];
 extern E40 D_08973838[];
 
-s32 func_0885DC30(s32 arg0, u8 *arg1) {
+s32 func_0885DC30(Unk08A62C54 *arg0, u8 *arg1) {
     switch (arg1[1]) {
     case 1:
         return (D_08963258 + *(u16 *)(arg1 + 2))->unk0 & 0xF;

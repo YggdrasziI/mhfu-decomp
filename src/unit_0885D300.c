@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 /* func_0885D300: copies six 12-byte entries (from arg1 + 0x4E8, or from
@@ -54,14 +55,14 @@ extern s8 D_08973843[];
 extern s8 D_08973844[];
 extern s8 D_08973845[];
 
-extern s16 func_0885CE38(s32, Unk089CC438_4C0 *);
-extern s32 func_0885EAA4(s32, Unk089CC438_4C0 *);
-extern s16 func_0885DB70(s32, u16, u16, u16);
-extern s16 func_0885DBD0(s32, u16, u16, u16);
+extern s16 func_0885CE38(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern s32 func_0885EAA4(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern s16 func_0885DB70(Unk08A62C54 *, u16, u16, u16);
+extern s16 func_0885DBD0(Unk08A62C54 *, u16, u16, u16);
 
 #define COPY(d, s) ((d)->unk0 = (s)->unk0, (d)->unk1 = (s)->unk1, (d)->unk2 = (s)->unk2, (d)->unk4 = (s)->unk4, (d)->unk6 = (s)->unk6)
 
-s16 func_0885D300(s32 arg0, char *arg1, u8 arg2, u8 arg3) {
+s16 func_0885D300(Unk08A62C54 *arg0, char *arg1, u8 arg2, u8 arg3) {
     Unk089CC438_4C0 buf[6];
     s16 val;
     s32 i;

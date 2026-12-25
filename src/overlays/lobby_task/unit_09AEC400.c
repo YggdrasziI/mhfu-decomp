@@ -1,6 +1,7 @@
 /* unit_09AEC400: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC400_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -15,8 +16,8 @@ typedef struct { char pad[0x2C]; Unk089CC438_4C0 equip[5]; char pad68[0x40]; Unk
 typedef struct { u16 weapon; u16 armor[5]; u8 color[5][4]; } Set;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C54;
-extern u8 *func_0885CA50(char *, u8 *);
+extern Unk08A62C54 *D_08A62C54;
+extern u8 *func_0885CA50(Unk08A62C54 *, u8 *);
 
 static inline u8 type_mask(u8 type) {
     if (type == 5) {

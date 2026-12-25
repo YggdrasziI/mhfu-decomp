@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -13,13 +14,13 @@ typedef struct {
     s16 x, y, z;
 } Vec3s;
 
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 
-extern u16 func_0885DF38(s32, char *);
-extern u8 func_0885CCD0(s32, u16);
-extern u8 func_0885CE00(s32, u8);
-extern u8 func_0885CE1C(s32, u8);
-extern u8 func_0885CDB8(s32, char *);
+extern u16 func_0885DF38(Unk08A62C54 *, char *);
+extern u8 func_0885CCD0(Unk08A62C54 *, u16);
+extern u8 func_0885CE00(Unk08A62C54 *, u8);
+extern u8 func_0885CE1C(Unk08A62C54 *, u8);
+extern u8 func_0885CDB8(Unk08A62C54 *, char *);
 extern void func_088DAAA0(UnkObj_A *);
 extern u8 func_088DAB94(UnkObj_A *, s16);
 

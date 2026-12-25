@@ -7,6 +7,7 @@
  * func_08823AE4 takes (p, p[0x58D]): its second argument stays in a1
  * from the compare (the callee masks a1 with 0xFF).
  */
+#include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -21,13 +22,13 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09B22D70 *D_09B22D70;
 
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u8 func_08823AE4(char *, u8);
-extern s32 func_0885C3DC(char *, u16);
+extern s32 func_0885C3DC(Unk08A62C50 *, u16);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0881C098(Unk089CBBEC *, char *, u16, u8);
 extern s16 func_08826734(Unk089CBBEC *, s32);

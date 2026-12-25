@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -16,7 +17,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk08A631A8 *D_08A631A8;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk089CC438 *D_089CC438;
 extern s8 D_08938608[];
 extern u16 D_089AC954[];
@@ -28,8 +29,8 @@ extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08821890(char *, s32);
 extern void func_08821A10(Unk089CBBEC *, s32, s32);
 extern void func_08823174(Unk089CBBEC *, s32, s32, s16 *, s16 *, s16 *);
-extern s32 func_0885F7D4(char *, s32);
-extern char *func_0885F82C(char *, s32);
+extern s32 func_0885F7D4(Unk08A62C54 *, s32);
+extern char *func_0885F82C(Unk08A62C54 *, s32);
 extern s16 func_088DA740(UnkObj_A *, u16, s32);
 extern void func_08821924(Unk089CBBEC *, s32);
 extern u8 func_08823960(Unk089CBBEC *, s32, s16);

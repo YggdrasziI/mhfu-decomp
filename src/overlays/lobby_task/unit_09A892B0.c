@@ -1,6 +1,7 @@
 /* unit_09A892B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A892B0_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_parts.h"
 
 typedef unsigned char u8;
@@ -9,10 +10,10 @@ typedef unsigned short u16;
 typedef signed int s32;
 
 extern Unk08A62C60 *D_08A62C60;
-extern char *D_089CBBE8;
+extern Unk089CBBE8 *D_089CBBE8;
 
 extern void func_08868C04(Unk08A62C60 *, s32, s32, char *, char *, s32, s32);
-extern s32 func_088167F4(char *, char *);
+extern s32 func_088167F4(Unk089CBBE8 *, char *);
 extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
 

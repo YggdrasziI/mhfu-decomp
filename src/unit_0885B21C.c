@@ -2,10 +2,11 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_empty.h"
 
 typedef int s32;
 
-s32 func_0885B21C(s32 arg0, s32 arg1) {
+s32 func_0885B21C(Unk08A62C50 *arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = arg1 & 0xFFFF;

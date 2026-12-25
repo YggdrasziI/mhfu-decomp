@@ -7,6 +7,7 @@
 #include "unk_models.h"
 #include "unk_parts.h"
 #include "unk_result.h"
+#include "unk_empty.h"
 #include "unk_net.h"
 #include "unk_nodes.h"
 #include "unk_quest.h"
@@ -32,7 +33,8 @@ typedef struct Unk08A631A0 {
     /* 0x6A7368 */ char unk6A7368[0x228]; /* func_0884B234 */
     /* 0x6A7590 */ char unk6A7590[0x83D830]; /* func_08898540 */
     /* 0xEE4DC0 */ Unk08A631A8 unkEE4DC0; /* D_08A631A8 */
-    /* 0xF0AAB8 */ char unkF0AAB8[0x4]; /* D_089CBBE8 */
+    /* 0xF0AAB8 */ Unk089CBBE8 unkF0AAB8; /* D_089CBBE8 */
+    char padF0AAB9[0x3];
     /* 0xF0AABC */ Unk08A62C60 unkF0AABC; /* D_08A62C60 */
     /* 0xF0AB38 */ Unk09A1FDDC unkF0AB38; /* D_09A1FDDC */
     /* 0xF0AB48 */ Unk09A0B544 unkF0AB48; /* D_09A0B544 */
@@ -43,8 +45,9 @@ typedef struct Unk08A631A0 {
     /* 0xF786A0 */ Unk089CBBEC unkF786A0; /* D_089CBBEC */
     /* 0xF798C0 */ Unk08A62C7C unkF798C0; /* D_08A62C7C */
     /* 0xF7A168 */ Unk08A62CB4 unkF7A168; /* D_08A62CB4 */
-    /* 0xF7A298 */ char unkF7A298[0x1]; /* D_08A62C50 */
-    /* 0xF7A299 */ char unkF7A299[0x3]; /* D_08A62C54 */
+    /* 0xF7A298 */ Unk08A62C50 unkF7A298; /* D_08A62C50 */
+    /* 0xF7A299 */ Unk08A62C54 unkF7A299; /* D_08A62C54 */
+    char padF7A29A[0x2];
     /* 0xF7A29C */ Unk09A4F06C unkF7A29C; /* D_09A4F06C */
     /* 0xF7A33C */ Unk09A4F0D0 unkF7A33C; /* D_09A4F0D0 */
     /* 0xF7A554 */ int unkF7A554; /* frames drawn, func_0888FD38 */

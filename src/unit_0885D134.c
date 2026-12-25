@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern u8 *func_0885E834(s32, s32);
+extern u8 *func_0885E834(Unk08A62C54 *, s32);
 
-s8 func_0885D134(s32 arg0, s32 arg1, u8 arg2) {
+s8 func_0885D134(Unk08A62C54 *arg0, s32 arg1, u8 arg2) {
     s8 r = 0;
     u8 *p = func_0885E834(arg0, arg1);
     if (p != 0) {

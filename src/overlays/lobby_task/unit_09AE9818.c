@@ -1,6 +1,7 @@
 /* unit_09AE9818: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9818_lobby_task.
  */
+#include "unk_empty.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -24,9 +25,9 @@ typedef struct {
     Slots slots;
 } Equip; /* 0xC */
 
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 
-extern s8 func_0885CF9C(char *, Equip *, s32);
+extern s8 func_0885CF9C(Unk08A62C54 *, Equip *, s32);
 
 /* Points of one skill given by a set, with the doubling pieces. */
 s8 func_09AE9818_lobby_task(char *self, s32 skill, Equip *set, Equip *weapon) {

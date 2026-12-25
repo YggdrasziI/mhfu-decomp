@@ -14,6 +14,7 @@
  * masked id), and the +0x648 field read as `s16` for the `u16` parameter of
  * func_0885C580 (as `u16` its load comes after the load of D_08A62C50).
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -32,14 +33,14 @@ typedef struct Pair {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern u8 D_0899D198[];
 extern u8 D_0899D19B[];
 
 extern Pair *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088568AC(Unk089CC438 *, u16);
-extern void func_0885ACA0(char *, u16);
-extern u8 *func_0885C580(char *, u16);
+extern void func_0885ACA0(Unk08A62C50 *, u16);
+extern u8 *func_0885C580(Unk08A62C50 *, u16);
 extern u16 func_088D7AD8(char *, u16, u8);
 extern void func_088D8000(char *);
 extern u16 func_088D81FC(char *, u16, u8);

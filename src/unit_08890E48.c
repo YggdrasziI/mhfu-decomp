@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned short u16;
 
-extern s32 D_089CBBE8;
-extern u16 func_08816460(s32, s32 *);
+extern Unk089CBBE8 *D_089CBBE8;
+extern u16 func_08816460(Unk089CBBE8 *, s32 *);
 extern s32 func_08894874(Unk08A631A8 *, u16);
 
 s32 func_08890E48(Unk08A631A8 *arg0, s32 arg1) {

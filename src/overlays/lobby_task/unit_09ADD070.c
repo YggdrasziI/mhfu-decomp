@@ -1,6 +1,7 @@
 /* unit_09ADD070: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADD070_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -50,7 +51,7 @@ typedef struct Menu {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern ItemData D_0899D198[];
-extern s32 D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
@@ -58,7 +59,7 @@ extern void func_0881C098(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_088292AC(Unk089CBBEC *, u8);
 extern s16 func_08850EC4(Unk089CC438 *);
 extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
-extern s32 func_0885C498(s32, s32);
+extern s32 func_0885C498(Unk08A62C50 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088D893C(char *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);

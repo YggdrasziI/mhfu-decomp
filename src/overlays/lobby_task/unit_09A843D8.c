@@ -1,6 +1,7 @@
 /* unit_09A843D8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A843D8_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -40,7 +41,7 @@ typedef struct {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
-extern char *D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern Unk089CC438 *D_089CC438;
 extern Item D_0899D198[];
 extern Rec26 D_0894E628[];
@@ -70,9 +71,9 @@ extern u8 func_088303A0(Unk089CBBEC *, u8);
 extern void func_088380B4(Unk089CBBEC *, s16, s16, s16, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851534(Unk089CC438 *, u16);
-extern s32 func_0885AED0(char *, u16);
-extern s32 func_0885C33C(char *, u16);
-extern s32 func_0885C3DC(char *, u16);
+extern s32 func_0885AED0(Unk08A62C50 *, u16);
+extern s32 func_0885C33C(Unk08A62C50 *, u16);
+extern s32 func_0885C3DC(Unk08A62C50 *, u16);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);

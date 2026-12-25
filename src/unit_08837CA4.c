@@ -1,4 +1,5 @@
 /* unit_08837CA4: 0x08837CA4-0x08837D54 (ULES01213) */
+#include "unk_empty.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -21,9 +22,9 @@ typedef struct State {
 } State;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 
-extern char *func_0885CA50(char *, char *);
+extern char *func_0885CA50(Unk08A62C54 *, char *);
 
 s32 func_08837CA4(Unk089CBBEC *arg0, char *arg1) {
     State *s;

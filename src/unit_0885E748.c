@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_0885E748: if arg1->count (byte 1) is below 7, takes n =
  * func_0885EB34(arg0, arg1) clamped to 3 (0 when not positive), sums the
@@ -26,10 +27,10 @@ typedef struct {
     u16 ids[1];
 } Rec;
 
-extern s8 func_0885EB34(s32 arg0, Rec *arg1);
-extern u8 *func_0885E834(s32, u16);
+extern s8 func_0885EB34(Unk08A62C54 *arg0, Rec *arg1);
+extern u8 *func_0885E834(Unk08A62C54 *, u16);
 
-s32 func_0885E748(s32 arg0, Rec *arg1) {
+s32 func_0885E748(Unk08A62C54 *arg0, Rec *arg1) {
     s32 n;
     s32 i;
     s32 sum;

@@ -11,6 +11,7 @@
  * va_arg is `*(*(T **) &ap)++`: taking the address of ap gives the frame
  * size and the saved registers.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #pragma optimize_for_size off
 
@@ -30,9 +31,9 @@ extern int sprintf(char *, char *, ...);
 extern int strcpy(char *, char *);
 extern s32 strlen(char *);
 extern int strcat(char *, char *);
-extern s32 func_088169FC(s32, char *);
-extern s32 func_08816930(s32, s32);
-extern s32 D_089CBBE8;
+extern s32 func_088169FC(Unk089CBBE8 *, char *);
+extern s32 func_08816930(Unk089CBBE8 *, s32);
+extern Unk089CBBE8 *D_089CBBE8;
 
 s32 func_08893C6C(Unk08A631A8 *arg0, char *buf, s32 size, char *fmt, va_list ap, u8 mode) {
     char out[0x300];

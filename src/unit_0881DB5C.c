@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -36,7 +37,7 @@ typedef struct Pair {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern s32 D_08A62C74;
 extern Unk08A62D90 *D_08A62D90;
 
@@ -49,17 +50,17 @@ extern s32 func_088286E4(Unk089CBBEC *, u8, u16);
 extern s32 func_08828784(Unk089CBBEC *, u8, u8);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
 extern s32 func_08857558(Unk089CC438 *, u16);
-extern s32 func_0885B7D0(char *, s32, s32);
+extern s32 func_0885B7D0(Unk08A62C50 *, s32, s32);
 extern s16 func_088569F8(Unk089CC438 *, s32);
 extern void func_08829EEC(Unk089CBBEC *, s32);
-extern s16 func_0885B82C(char *, char *, char *, s32, s32, s32);
+extern s16 func_0885B82C(Unk08A62C50 *, char *, char *, s32, s32, s32);
 extern void func_08826688(Unk089CBBEC *);
-extern void func_0885C0F0(char *, s32);
+extern void func_0885C0F0(Unk08A62C50 *, s32);
 extern s16 func_08831FF8(Unk089CBBEC *, UnkObj_A *, s32, s32, u8, u8);
 extern void func_088860A0(Unk08A62D90 *, u16);
 extern void func_08885E3C(Unk08A62D90 *, s16);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-extern s32 func_0885B5B8(char *, s32, s32, s32, s32, s32);
+extern s32 func_0885B5B8(Unk08A62C50 *, s32, s32, s32, s32, s32);
 
 u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
 {

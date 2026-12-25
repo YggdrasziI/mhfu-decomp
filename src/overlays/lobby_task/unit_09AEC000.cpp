@@ -1,6 +1,7 @@
 /* unit_09AEC000: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC000_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -17,8 +18,8 @@ typedef struct { char pad[0x2C]; Unk089CC438_4C0 equip[5]; char pad68[0x40]; Unk
 typedef struct { u16 weapon; u16 armor[5]; u8 color[5][4]; } Set;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C54;
-extern u8 *func_0885CA50(char *, u8 *);
+extern Unk08A62C54 *D_08A62C54;
+extern u8 *func_0885CA50(Unk08A62C54 *, u8 *);
 
 u8 func_09AEC000_lobby_task(char *self, Set *out, Set *in) {
     Unk089CC438_4A0 *st = &D_089CC438->unk4A0;

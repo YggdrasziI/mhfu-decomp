@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 /* func_0885F434: clears bits 1 and 5 (& 0xDD) of three contiguous byte
@@ -22,7 +23,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 
-void func_0885F434(char *arg0) {
+void func_0885F434(Unk08A62C54 *arg0) {
     S *p = (S *)&D_089CC438->unk4A0;
     s32 i;
 

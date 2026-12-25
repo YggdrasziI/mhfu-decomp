@@ -3,14 +3,15 @@
  * Bounds (hypothesis): 1 function between two functions still in assembly.
  * Its jump table (0x08931584-0x089315A0) is linked from this unit.
  */
+#include "unk_empty.h"
 
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 func_0885EBC8(s32, u8 *);
-extern s32 func_0885ECF4(s32, u8 *);
+extern s32 func_0885EBC8(Unk08A62C54 *, u8 *);
+extern s32 func_0885ECF4(Unk08A62C54 *, u8 *);
 
-s32 func_0885DD38(s32 arg0, u8 *arg1) {
+s32 func_0885DD38(Unk08A62C54 *arg0, u8 *arg1) {
     s32 ret;
 
     switch (arg1[1]) {

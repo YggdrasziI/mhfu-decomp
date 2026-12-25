@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_08816460 (ULES01213): reads one UTF-8 character from *arg1 and
  * advances the pointer; invalid lead bytes and characters rejected by
@@ -13,9 +14,9 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern s32 func_088167E0(s32 arg0, u32 arg1);
+extern s32 func_088167E0(Unk089CBBE8 *arg0, u32 arg1);
 
-u16 func_08816460(s32 arg0, u8 **arg1) {
+u16 func_08816460(Unk089CBBE8 *arg0, u8 **arg1) {
     u8 *p;
     u32 c;
     u32 mask;

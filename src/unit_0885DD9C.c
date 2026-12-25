@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between unit_0885DD38 and code still in
  * assembly. Its jump table (0x089315A0-0x089315BC) is linked from this unit.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -21,7 +22,7 @@ extern E40 D_0896F850[];
 extern E40 D_08973838[];
 extern Unk089CC438 *D_089CC438;
 
-s32 func_0885DD9C(s32 arg0, u8 *arg1) {
+s32 func_0885DD9C(Unk08A62C54 *arg0, u8 *arg1) {
     Unk089CC438_4A0 *p = &D_089CC438->unk4A0;
     u8 mask = 0;
 

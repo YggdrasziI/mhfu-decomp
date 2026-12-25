@@ -4,6 +4,7 @@
  * `#pragma opt_propagation off`: without it the early `return ret` is
  * folded to the constant -1 and two saved registers swap (98.97 %).
  */
+#include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -19,7 +20,7 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern Unk08A62D90 *D_08A62D90;
 extern u16 D_089ACA8E;
 
@@ -32,9 +33,9 @@ extern void func_08885E3C(Unk08A62D90 *, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern s16 func_08831FF8(Unk089CBBEC *, char *, u16, s32, u8, s32);
-extern s32 func_0885B21C(char *, u16);
+extern s32 func_0885B21C(Unk08A62C50 *, u16);
 extern u16 *func_08856884(Unk089CC438 *, s32);
-extern u8 *func_0885C580(char *, s32);
+extern u8 *func_0885C580(Unk08A62C50 *, s32);
 extern u16 func_088D81FC(char *, u16, u8);
 
 #pragma opt_propagation off

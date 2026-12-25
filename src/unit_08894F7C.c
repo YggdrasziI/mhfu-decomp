@@ -6,6 +6,7 @@
  * guard. #pragma opt_rebuildconditionals off: keeps the `ret == 2` if/else
  * as branches (otherwise folded into xori / sltiu).
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
@@ -15,8 +16,8 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern s32 D_089CBBE8;
-extern s32 func_08816930(s32 arg0, s32 arg1);
+extern Unk089CBBE8 *D_089CBBE8;
+extern s32 func_08816930(Unk089CBBE8 *arg0, s32 arg1);
 extern s32 func_08891B5C(Unk08A631A8 *arg0, s8 *arg1);
 
 s16 func_08894F7C(Unk08A631A8 *arg0, s16 arg1, s8 *arg2, s8 **arg3, u8 arg4) {

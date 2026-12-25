@@ -1,6 +1,7 @@
 /* unit_09AA8DF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA8DF0_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_lobby.h"
 
 typedef signed char s8;
@@ -73,14 +74,14 @@ typedef struct {
     Entry ent2[0x4ED]; /* 0x4F3C */
 } Menu;
 
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04EC6_lobby_task;
 extern u16 D_09B04F0C_lobby_task;
 
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_0885E950(char *, Equip *, u16);
-extern s32 func_0885DD9C(char *, Equip *);
+extern void func_0885E950(Unk08A62C54 *, Equip *, u16);
+extern s32 func_0885DD9C(Unk08A62C54 *, Equip *);
 
 static inline void equip_copy(Equip *d, Equip *s) {
     d->unk0 = s->unk0;

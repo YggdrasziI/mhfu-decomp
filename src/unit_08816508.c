@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_08816508: encodes a code point as a UTF-8 style byte sequence. */
 
@@ -10,9 +11,9 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern s32 func_088167EC(s32 arg0, u32 arg1);
+extern s32 func_088167EC(Unk089CBBE8 *arg0, u32 arg1);
 
-void func_08816508(s32 arg0, u8 **arg1, u32 arg2) {
+void func_08816508(Unk089CBBE8 *arg0, u8 **arg1, u32 arg2) {
     u8 *p;
     u8 *end;
     u8 *q;

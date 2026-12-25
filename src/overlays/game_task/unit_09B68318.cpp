@@ -6,6 +6,7 @@
  * member ({0, 0x24, 0} = &Obj::vfunc_24), 12 bytes of .data at 0x09BFC950 (split
  * as D_09BFC950 + D_09BFC958). Names are hypotheses read from the code.
  */
+#include "unk_empty.h"
 #include "unk_player.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -70,7 +71,7 @@ struct Obj {
 extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern char D_09BFC948_game_task[];
 extern s16 *D_09BFBEA8_game_task[];
 
@@ -79,8 +80,8 @@ extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern s16 func_088DA398(UnkObj_A *, u8);
 extern s16 func_088DA740(UnkObj_A *, u16, s16);
-extern s32 func_0885F7D4(s32, u8 *);
-extern u16 *func_0885F82C(s32, s32);
+extern s32 func_0885F7D4(Unk08A62C54 *, u8 *);
+extern u16 *func_0885F82C(Unk08A62C54 *, s32);
 extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
 extern s32 func_09B67638_game_task(Obj *, s32);
 extern void func_09B67BF8_game_task(Obj *, u8, u8);

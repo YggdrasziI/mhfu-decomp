@@ -3,13 +3,14 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Returns one of several string pointers by the kind of two records.
  */
+#include "unk_empty.h"
 #include "unk_ui.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern char D_0893AC30[];
 extern char D_0893AC38[];
 extern char D_0893AC3C[];
@@ -24,8 +25,8 @@ extern char D_0893AC74[];
 extern char D_0893AC7C[];
 extern char D_0893AC84[];
 
-extern s32 func_0885E718(s32 arg0, u8 *arg1);
-extern u8 func_0885CD18(s32 arg0, u8 arg1, u16 arg2);
+extern s32 func_0885E718(Unk08A62C54 *arg0, u8 *arg1);
+extern u8 func_0885CD18(Unk08A62C54 *arg0, u8 arg1, u16 arg2);
 
 char *func_08820DBC(Unk089CBBEC *arg0, u8 *p, s32 flags, u8 *q) {
     s32 f;

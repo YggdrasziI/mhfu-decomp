@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_0881629C: decode one Shift-JIS character (hypothesis). */
 
@@ -10,7 +11,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-u16 func_0881629C(s32 arg0, u8 **arg1) {
+u16 func_0881629C(Unk089CBBE8 *arg0, u8 **arg1) {
     u8 *p;
     u32 c;
     s32 flag;

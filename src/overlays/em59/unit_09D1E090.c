@@ -1,6 +1,7 @@
 /* unit_09D1E090: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E090_em59.
  */
+#include "unk_empty.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
@@ -20,13 +21,13 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern Unk089CBBEC *D_089CBBEC;
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern char *func_08856884(Unk089CC438 *, s32);
-extern char *func_0885C580(char *, s32);
+extern char *func_0885C580(Unk08A62C50 *, s32);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u8 func_09A6EE40(char *, u16);

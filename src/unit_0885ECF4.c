@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_empty.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,15 +19,15 @@ typedef struct {
     char pad[20];
 } E24;
 
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern E28 D_08960BA0[];
 extern E24 D_08959FD0[];
 
-extern u8 func_0885CD18(s32 arg0, u8 arg1, u16 arg2);
-extern s32 func_0885E664(s32 arg0, u8 arg1, u16 arg2, s32 arg3);
-extern s32 func_0885EE48(s32 arg0, char *arg1);
+extern u8 func_0885CD18(Unk08A62C54 *arg0, u8 arg1, u16 arg2);
+extern s32 func_0885E664(Unk08A62C54 *arg0, u8 arg1, u16 arg2, s32 arg3);
+extern s32 func_0885EE48(Unk08A62C54 *arg0, char *arg1);
 
-s32 func_0885ECF4(s32 arg0, char *arg1) {
+s32 func_0885ECF4(Unk08A62C54 *arg0, char *arg1) {
     u32 v;
     u16 n;
     s32 i;

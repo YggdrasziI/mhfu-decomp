@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 /* func_0885F354: tests a 4-bit flag nibble in one of three tables at
@@ -18,7 +19,7 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_0885F354(s32 arg0, u8 kind, u16 idx, u8 mask) {
+s32 func_0885F354(Unk08A62C54 *arg0, u8 kind, u16 idx, u8 mask) {
     Unk089CC438_4A0 *base = &D_089CC438->unk4A0;
     u8 *tbl;
     u16 n;

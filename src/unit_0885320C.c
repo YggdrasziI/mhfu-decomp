@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
@@ -10,9 +11,9 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_089CBBE8;
-extern u16 *func_08816818(char *, u16 *, u16 *);
-extern int func_088167F4(char *, u16 *);
+extern Unk089CBBE8 *D_089CBBE8;
+extern u16 *func_08816818(Unk089CBBE8 *, u16 *, u16 *);
+extern int func_088167F4(Unk089CBBE8 *, u16 *);
 extern u8 func_088534E8(Unk089CC438 *, u16);
 
 s32 func_0885320C(Unk089CC438 *arg0, u16 *arg1, u16 *arg2, u16 *arg3, s32 arg4, s8 arg5) {

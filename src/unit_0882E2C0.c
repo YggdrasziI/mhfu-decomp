@@ -12,6 +12,7 @@
  *   label group.
  * - k > 0x14 (not k >= 0x15) for the slti at test.
  */
+#include "unk_empty.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -37,12 +38,12 @@ extern Entry D_0899D198[];
 extern u8 D_0893AA5C[];
 extern u8 D_0893AA5D[];
 extern u8 D_0893AA5E[];
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 
 extern void func_08832B98(Unk089CBBEC *, s32);
 extern s32 func_088303B8(Unk089CBBEC *, s32, s32);
 extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, s32, s32);
-extern u8 func_0885CD18(s32, u8, u16);
+extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern s32 func_088D7D6C(char *);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_0885D1D4: when func_0885CF9C accepts arg1 + 0x50C, multiplies that
  * result by 1 plus the number of the six items at arg1 + 0x500, 0x50C,
@@ -12,9 +13,9 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern s8 func_0885CF9C(char *, char *, s32);
+extern s8 func_0885CF9C(Unk08A62C54 *, char *, s32);
 
-s32 func_0885D1D4(char *arg0, char *arg1, s32 arg2) {
+s32 func_0885D1D4(Unk08A62C54 *arg0, char *arg1, s32 arg2) {
     s32 r;
     s8 n;
 

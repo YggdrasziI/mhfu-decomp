@@ -9,6 +9,7 @@
  * the result as an unsigned integer; 0 for other kinds or a negative index.
  */
 
+#include "unk_empty.h"
 #include "unk_tables.h"
 
 typedef int s32;
@@ -24,9 +25,9 @@ typedef struct {
 extern F8 D_08979720[];
 extern F8 D_08979724[];
 
-extern s32 func_0885F068(s32 arg0, u8 *arg1);
+extern s32 func_0885F068(Unk08A62C54 *arg0, u8 *arg1);
 
-u32 func_0885F194(s32 arg0, u8 *arg1) {
+u32 func_0885F194(Unk08A62C54 *arg0, u8 *arg1) {
     float v;
     s8 i;
     UnkRec40 *rec;

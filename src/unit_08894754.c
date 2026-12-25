@@ -1,14 +1,15 @@
 /* unit_08894754: 0x08894754-0x08894874 (ULES01213) */
+#include "unk_empty.h"
 #include "unk_text.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_089CBBE8;
-extern s32 func_08816460(s32, u8 **);
-extern s32 func_0881629C(s32, u8 **);
-extern s32 func_088165FC(s32, u16);
+extern Unk089CBBE8 *D_089CBBE8;
+extern s32 func_08816460(Unk089CBBE8 *, u8 **);
+extern s32 func_0881629C(Unk089CBBE8 *, u8 **);
+extern s32 func_088165FC(Unk089CBBE8 *, u16);
 
 void func_08894754(Unk08A631A8 *arg0, u8 *arg1, s32 arg2) {
     u16 *dst;

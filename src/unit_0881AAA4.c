@@ -13,6 +13,7 @@
  * fourth and s32 fifth (s32, u8 in unit_08838640): each is the only type
  * that orders or masks the arguments as the original.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -42,7 +43,7 @@ typedef struct Box {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern u16 D_089AC884;
 extern u16 D_089AC888;
 extern u16 D_089AC8A0[];
@@ -79,7 +80,7 @@ extern void func_08832884(Unk089CBBEC *, s32, char *);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern void func_08852E38(Unk089CC438 *, u8 *, u32 *, u32 *);
-extern u8 func_0885CD18(char *, u8, u16);
+extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern s32 func_088DADD8(char *);
 extern void func_0881B7F0(Unk089CBBEC *, char *, char *, s32, s16, s16);
 extern void func_0881B408(Unk089CBBEC *, char *, s32);

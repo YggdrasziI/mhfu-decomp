@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 /* func_0885E528: when func_0885E244(arg0, arg1) holds, sets (arg2 == 0) or
@@ -15,9 +16,9 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-extern u8 func_0885E244(s32 arg0, s32 arg1);
+extern u8 func_0885E244(Unk08A62C54 *arg0, s32 arg1);
 
-void func_0885E528(s32 arg0, s32 arg1, s32 arg2) {
+void func_0885E528(Unk08A62C54 *arg0, s32 arg1, s32 arg2) {
     Unk089CC438_4A0 *t = &D_089CC438->unk4A0;
 
     if (func_0885E244(arg0, arg1) != 0) {

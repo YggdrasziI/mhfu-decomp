@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 /* func_0885E270: returns 0xFF when func_0885E244 refuses entry arg1, else
@@ -18,11 +19,11 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-extern u8 func_0885E244(s32 arg0, s16 arg1);
+extern u8 func_0885E244(Unk08A62C54 *arg0, s16 arg1);
 
 #pragma opt_rebuildconditionals off
 
-u8 func_0885E270(s32 arg0, s16 arg1, s32 arg2) {
+u8 func_0885E270(Unk08A62C54 *arg0, s16 arg1, s32 arg2) {
     Unk089CC438_4A0 *p = &D_089CC438->unk4A0;
     u16 v;
 

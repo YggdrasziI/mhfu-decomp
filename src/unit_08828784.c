@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -15,10 +16,10 @@ typedef struct Pair {
 } Pair;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern Pair *func_08856884(Unk089CC438 *, s32);
-extern char *func_0885B5B8(char *, s32, s32, s32, s32, s32);
-extern u8 func_0885B718(char *, char *, s32, s32);
+extern char *func_0885B5B8(Unk08A62C50 *, s32, s32, s32, s32, s32);
+extern u8 func_0885B718(Unk08A62C50 *, char *, s32, s32);
 
 s32 func_08828784(Unk089CBBEC *arg0, u8 arg1, u8 arg2) {
     s32 id;

@@ -7,6 +7,7 @@
  * branches. The 1/0 result goes through an s32 local before the s16 `ret`,
  * which places the `seh` at the join of the if/else.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
@@ -15,12 +16,12 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern s32 D_089CBBE8;
+extern Unk089CBBE8 *D_089CBBE8;
 
 extern char *func_08894B0C(Unk08A631A8 *arg0, char *arg1, s16 *arg2, s16 arg3, s32 arg4);
 extern void func_08894EE4(Unk08A631A8 *arg0, char *arg1, s16 arg2, u8 arg3);
 extern s16 func_08894F7C(Unk08A631A8 *arg0, s16 arg1, char *arg2, char **arg3, u8 arg4);
-extern s32 func_08816930(s32 arg0, s32 arg1);
+extern s32 func_08816930(Unk089CBBE8 *arg0, s32 arg1);
 extern s32 func_08891B5C(Unk08A631A8 *arg0, u8 *arg1);
 
 s16 func_08892708(Unk08A631A8 *arg0, s16 limit, char *dst, char *arg3, char **out) {

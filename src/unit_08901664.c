@@ -10,6 +10,7 @@
  *
  * Optimized for speed: guarded loops tested at the bottom.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -21,13 +22,13 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern u16 *D_089B9100[];
 extern u8 D_089B9140[];
 extern u16 D_089B9150[];
 
 extern s16 func_08850E58(Unk089CC438 *);
-extern s32 func_0885C83C(char *, u8, u16);
+extern s32 func_0885C83C(Unk08A62C54 *, u8, u16);
 
 s32 func_08901664(s32 arg0, s8 arg1, s8 arg2)
 {

@@ -1,6 +1,7 @@
 /* unit_09A81388: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A81388_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 
@@ -28,13 +29,13 @@ typedef struct Item {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Item D_08959F08[];
 
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
 extern void func_08831338(Unk089CBBEC *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_0885F354(s32, u8, u16, u8);
+extern s32 func_0885F354(Unk08A62C54 *, u8, u16, u8);
 
 #define OWNED(kind) \
     ((u8)func_0885F354(D_08A62C54, kind, e->idx, 2) == 1 && (D_08A631A0->unkF7A554 & 0x10) != 0)

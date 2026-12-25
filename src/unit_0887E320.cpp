@@ -9,6 +9,7 @@
  * read before being set, as in the original. Each insertion loop has its own
  * counters (register allocation).
  */
+#include "unk_empty.h"
 #include "unk_result.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -22,10 +23,10 @@ typedef unsigned short u16;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk08A631A0 *D_08A631A0;
 
-extern u8 func_0885CD18(s32, u8, u16);
+extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern s32 func_0887EB80(Unk08A62CB4 *);
 
 s32 func_0887E320(Unk08A62CB4 *arg0) {

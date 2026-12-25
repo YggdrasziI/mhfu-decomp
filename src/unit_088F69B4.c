@@ -5,6 +5,7 @@
  * six icons with their names, up to 48 two-byte glyphs on a grid of 24
  * columns, a gauge and two counters.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -27,7 +28,7 @@ typedef struct {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B0556A;
@@ -58,7 +59,7 @@ extern char *func_088515C4(Unk089CC438 *, u16);
 extern char *func_088515F0(Unk089CC438 *, u16);
 extern char *func_0885161C(Unk089CC438 *, u16);
 extern char *func_08851648(Unk089CC438 *, u16);
-extern char *func_0885C968(char *, u8, u16);
+extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08890E38(Unk08A631A8 *, s8);

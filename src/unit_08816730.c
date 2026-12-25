@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_08816730: decode up to n - 1 characters of a string into a u16
  * buffer, terminated by 0; returns the number of characters stored. */
@@ -10,9 +11,9 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u16 func_08816460(s32, u8 **);
+extern u16 func_08816460(Unk089CBBE8 *, u8 **);
 
-s32 func_08816730(s32 arg0, u16 *out, s32 n, u8 *src) {
+s32 func_08816730(Unk089CBBE8 *arg0, u16 *out, s32 n, u8 *src) {
     s32 count;
     u16 c;
 

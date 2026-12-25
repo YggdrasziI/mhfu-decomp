@@ -4,6 +4,7 @@
  * func_08821774 lists up to 9 (value, result) byte pairs for which
  * func_0885CF9C accepts arg1, then clears the remaining pairs.
  */
+#include "unk_empty.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -11,8 +12,8 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef int s32;
 
-extern char *D_08A62C54;
-extern s8 func_0885CF9C(char *, char *, u8);
+extern Unk08A62C54 *D_08A62C54;
+extern s8 func_0885CF9C(Unk08A62C54 *, char *, u8);
 
 void func_08821774(Unk089CBBEC *arg0, char *arg1, u8 *arg2) {
     s32 n;

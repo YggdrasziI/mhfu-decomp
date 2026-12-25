@@ -20,6 +20,7 @@
  * Owns jtbl_089309D4, jtbl_089309F0 and the initialised local D_089385B8
  * once it matches.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -59,7 +60,7 @@ typedef struct {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Offs7 D_089385B8;
 extern u16 D_089385C8[];
 extern u16 D_089385CA[];
@@ -96,8 +97,8 @@ extern u16 D_089AC964;
 extern u16 D_089AC974[];
 
 extern char *func_08820DBC(Unk089CBBEC *, u8 *, s32, u8 *);
-extern s32 func_0885C83C(char *, u8, u16);
-extern u8 func_0885CD18(char *, u8, u16);
+extern s32 func_0885C83C(Unk08A62C54 *, u8, u16);
+extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern u8 func_088303A0(Unk089CBBEC *, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08820FB4(Unk089CBBEC *, u8 *, s32, s32, s32);
@@ -109,11 +110,11 @@ extern char *func_08851628(Unk089CC438 *, u16);
 extern char *func_088515FC(Unk089CC438 *, u16);
 extern char *func_088515D0(Unk089CC438 *, u16);
 extern char *func_088515A4(Unk089CC438 *, u16);
-extern char *func_0885C968(char *, u8, u16);
+extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
-extern u8 *func_0885CA50(char *, u8 *);
-extern s16 func_0885CE38(char *, u8 *);
-extern s32 func_0885EAA4(char *, u8 *);
+extern u8 *func_0885CA50(Unk08A62C54 *, u8 *);
+extern s16 func_0885CE38(Unk08A62C54 *, u8 *);
+extern s32 func_0885EAA4(Unk08A62C54 *, u8 *);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);

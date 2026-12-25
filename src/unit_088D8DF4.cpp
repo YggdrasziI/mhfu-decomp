@@ -12,6 +12,7 @@
  * C++: bool conversions, an inline test of the object id against the
  * global one.
  */
+#include "unk_empty.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -26,11 +27,11 @@ typedef unsigned int u32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 
-extern s8 func_0885CF9C(char *, char *, s32);
-extern s8 func_0885D1D4(char *, char *, s32);
-extern s16 func_0885D300(char *, char *, u8, u8);
+extern s8 func_0885CF9C(Unk08A62C54 *, char *, s32);
+extern s8 func_0885D1D4(Unk08A62C54 *, char *, s32);
+extern s16 func_0885D300(Unk08A62C54 *, char *, u8, u8);
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);

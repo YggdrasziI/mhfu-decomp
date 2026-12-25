@@ -1,6 +1,7 @@
 /* unit_09A85510: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85510_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_models.h"
 #include "unk_game.h"
 
@@ -26,7 +27,7 @@ typedef struct { s32 unk0; char *name; s16 type; u8 kind; u8 unkB; u16 id; u16 u
 extern "C" {
 extern s32 D_089B7E54;
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk08A62C5C *D_08A62C5C;
 extern char *D_09B23690_lobby_task;
 
@@ -34,7 +35,7 @@ extern s32 func_088516A4(Unk089CC438 *, u8, s32, u16, u8);
 extern u8 func_08851E54(Unk089CC438 *, s32, s32);
 extern u16 func_08851EC8(Unk089CC438 *, u8, u16);
 extern s32 func_08856CA0(Unk089CC438 *, u8);
-extern s32 func_0885CCD0(char *, s32);
+extern s32 func_0885CCD0(Unk08A62C54 *, s32);
 extern void func_08867B34(Unk08A62C5C *, char *, s32);
 extern void func_08867D10(Unk08A62C5C *, char *);
 extern void func_08868778(Unk08A62C5C *, char *);

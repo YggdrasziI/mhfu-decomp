@@ -14,6 +14,7 @@
  * C++: bool conversions, an inline test of the object id against the
  * global one. Optimized for speed (float constants as immediates).
  */
+#include "unk_empty.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -28,9 +29,9 @@ typedef unsigned int u32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 
-extern s16 func_0885D300(char *, char *, u8, u8);
+extern s16 func_0885D300(Unk08A62C54 *, char *, u8, u8);
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern s32 func_08856E34(Unk089CC438 *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);

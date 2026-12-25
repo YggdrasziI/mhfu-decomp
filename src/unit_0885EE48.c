@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_empty.h"
 
 typedef unsigned short u16;
 typedef int s32;
 
 extern char D_0899D198;
 
-s32 func_0885EE48(s32 arg0, char *arg1) {
+s32 func_0885EE48(Unk08A62C54 *arg0, char *arg1) {
     s32 var_a3;
     s32 var_v0;
     u16 temp_a2;

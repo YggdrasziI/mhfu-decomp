@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 /* func_0885ACA8: adds arg2 to the count of item arg1 in the 24 (id, count)
@@ -24,11 +25,11 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[][24];
 
-extern s32 func_0885AED0(char *, u16);
-extern void func_0885ACA0(char *, u16);
-extern s32 func_0885AFF8(char *, s16);
+extern s32 func_0885AED0(Unk08A62C50 *, u16);
+extern void func_0885ACA0(Unk08A62C50 *, u16);
+extern s32 func_0885AFF8(Unk08A62C50 *, s16);
 
-u16 func_0885ACA8(char *arg0, u16 arg1, s16 arg2) {
+u16 func_0885ACA8(Unk08A62C50 *arg0, u16 arg1, s16 arg2) {
     s16 j;
     s32 r;
     u8 *ent;

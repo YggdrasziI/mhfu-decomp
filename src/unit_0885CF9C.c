@@ -4,6 +4,7 @@
  * Its jump table (0x08931514-0x08931530) is linked from this unit.
  */
 
+#include "unk_empty.h"
 #include "unk_tables.h"
 
 typedef int s32;
@@ -11,9 +12,9 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s8 func_0885D134(char *, u16, s32);
+extern s8 func_0885D134(Unk08A62C54 *, u16, s32);
 
-s8 func_0885CF9C(char *arg0, u8 *arg1, s32 arg2) {
+s8 func_0885CF9C(Unk08A62C54 *arg0, u8 *arg1, s32 arg2) {
     s8 sum;
     UnkRec40 *rec;
     u16 id = *(u16 *)(arg1 + 2);

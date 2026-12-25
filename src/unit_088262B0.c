@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -27,9 +28,9 @@ typedef struct {
     u8 bA;
 } Page;
 
-extern s32 D_08A62C50;
-extern Entry *func_0885C13C(s32, u8 *, s32, u16 *, u16 *, s32);
-extern u8 func_0885B718(s32, Entry *, s32, s32);
+extern Unk08A62C50 *D_08A62C50;
+extern Entry *func_0885C13C(Unk08A62C50 *, u8 *, s32, u16 *, u16 *, s32);
+extern u8 func_0885B718(Unk08A62C50 *, Entry *, s32, s32);
 
 s32 func_088262B0(Unk089CBBEC *arg0) {
     Page *pg;

@@ -1,4 +1,5 @@
 /* unit_0882217C: 0x0882217C-0x08822210 (ULES01213) */
+#include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -8,13 +9,13 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AC9D4[];
 extern char D_08938478;
 
-extern u8 func_0885CDB8(s32, char *);
+extern u8 func_0885CDB8(Unk08A62C54 *, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08892148(Unk08A631A8 *, s16, s16, signed char, char *, ...);
 

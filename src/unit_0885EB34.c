@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_0885EB34: returns a byte of the record selected by arg1: kinds 5 and 6
  * index D_08959FDE (24-byte entries) and D_08960BA8 (28-byte entries);
@@ -31,7 +32,7 @@ extern u8 D_08959FDE[];
 extern u8 D_08960BA8[];
 extern E40 *D_08978474[];
 
-u8 func_0885EB34(s32 arg0, Item *arg1) {
+u8 func_0885EB34(Unk08A62C54 *arg0, Item *arg1) {
     u8 k = arg1->kind;
     u8 r;
 

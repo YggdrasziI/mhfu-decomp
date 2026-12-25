@@ -4,6 +4,7 @@
  * C++: the unroll guard flag of the copy loop is a one-byte bool
  * (`andi 0xFF`), which C does not give.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #pragma optimize_for_size off
 
@@ -13,10 +14,10 @@ typedef unsigned char u8;
 
 extern "C" {
 
-extern s32 D_089CBBE8;
+extern Unk089CBBE8 *D_089CBBE8;
 extern const u8 D_08931C2C[][3];
 
-extern s32 func_08816930(s32 arg0, s32 arg1);
+extern s32 func_08816930(Unk089CBBE8 *arg0, s32 arg1);
 
 void func_08891BC8(Unk08A631A8 *arg0, s8 *src, s8 *dst) {
     s32 n;

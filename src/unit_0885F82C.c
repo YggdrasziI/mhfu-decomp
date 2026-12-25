@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_empty.h"
 
 typedef int s32;
 
 extern char D_08979758;
 
-char *func_0885F82C(s32 arg0, s32 arg1) {
+char *func_0885F82C(Unk08A62C54 *arg0, s32 arg1) {
     return &D_08979758 + (arg1 * 0xA);
 }

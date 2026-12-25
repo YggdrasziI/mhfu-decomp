@@ -3,6 +3,7 @@
  * Draws the character edit screen; the switch on the step at +0x1C draws the
  * window of the current step.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -70,7 +71,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_089CBBE8;
+extern Unk089CBBE8 *D_089CBBE8;
 extern char *D_089CBFFC;
 extern Unk08A631A8 *D_08A631A8;
 extern char *D_08A62C58;
@@ -135,7 +136,7 @@ extern char D_09A67E00_edit_task[];
 extern char D_09A67E08_edit_task[];
 
 extern int sprintf(char *, char *, ...);
-extern s32 func_088167F4(char *, u16 *);
+extern s32 func_088167F4(Unk089CBBE8 *, u16 *);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);

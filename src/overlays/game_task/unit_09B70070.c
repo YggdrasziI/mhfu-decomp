@@ -1,6 +1,8 @@
 /* unit_09B70070: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B70070_game_task.
  */
+#include "unk_empty.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -9,10 +11,10 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern u8 D_08960B9F[];
 extern char *D_08979448[];
-extern u8 func_0885CCE8(char *, char *);
+extern u8 func_0885CCE8(Unk08A62C54 *, char *);
 
 void func_09B70070_game_task(char *o) {
     char *owner = *(char **)(o + 0x10);

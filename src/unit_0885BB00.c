@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -26,7 +27,7 @@ extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[][24];
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
-s16 func_0885BB00(char *arg0, u16 arg1, s16 arg2, u16 arg3) {
+s16 func_0885BB00(Unk08A62C50 *arg0, u16 arg1, s16 arg2, u16 arg3) {
     Unk089CC438_4A0 *box = &D_089CC438->unk4A0;
     s16 rem;
     s16 n;

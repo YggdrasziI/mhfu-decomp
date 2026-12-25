@@ -1,6 +1,7 @@
 /* unit_09AA0268: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA0268_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -65,7 +66,7 @@ typedef struct {
 } Rec; /* 0xC */
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04E6A_lobby_task;
 
@@ -74,8 +75,8 @@ extern s32 func_08850704(char *, s32);
 extern u8 func_08850C9C(Unk089CC438 *, s32);
 extern s16 func_08850E58(Unk089CC438 *);
 extern s16 func_08850EC4(Unk089CC438 *);
-extern char *func_0885C968(s32, u8, u16);
-extern char *func_0885DD38(s32, Rec *);
+extern char *func_0885C968(Unk08A62C54 *, u8, u16);
+extern char *func_0885DD38(Unk08A62C54 *, Rec *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 /* Fills the list (+0x6C) with the equipment of the box. */

@@ -1,6 +1,7 @@
 /* unit_09AA7478: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA7478_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -56,14 +57,14 @@ typedef struct {
 } Menu;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 
 extern void *memset(void *, int, unsigned int);
 extern s16 func_08850EC4(Unk089CC438 *);
 extern s32 func_08850704(char *, s32);
-extern s32 func_0885E748(char *, Unk089CC438_4C0 *);
-extern s32 func_0885E718(char *, Unk089CC438_4C0 *);
-extern char *func_0885C968(char *, u8, u16);
+extern s32 func_0885E748(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern s32 func_0885E718(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern s16 func_08850E58(Unk089CC438 *);
 
 static inline void equip_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {

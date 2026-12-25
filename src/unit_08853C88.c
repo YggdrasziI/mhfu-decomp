@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -15,11 +16,11 @@ extern void memcpy(void *, void *, s32);
 extern s32 sceWlanGetEtherAddr(u8 *);
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern int func_08816730(s32, char *, s32, char *);
+extern int func_08816730(Unk089CBBE8 *, char *, s32, char *);
 extern void func_08853E20(Unk089CC438 *);
 extern Unk08A631A0 *D_08A631A0;
 extern u16 D_089ACAE8;
-extern s32 D_089CBBE8;
+extern Unk089CBBE8 *D_089CBBE8;
 
 void func_08853C88(Unk089CC438 *arg0) {
     u8 mac[8];

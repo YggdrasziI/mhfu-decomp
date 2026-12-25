@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 /* func_0885C498: for item arg1 (low 16 bits; -1 for item 0), walks the
@@ -29,7 +30,7 @@ extern u8 D_0899D19B[];
 
 extern s16 func_08850EC4(Unk089CC438 *arg0);
 
-s32 func_0885C498(s32 arg0, s32 arg1) {
+s32 func_0885C498(Unk08A62C50 *arg0, s32 arg1) {
     Unk089CC438_4A0 *p;
     s32 max;
     Unk089CC438_390 *e;

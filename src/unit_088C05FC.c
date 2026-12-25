@@ -20,6 +20,7 @@
  * D_089B4E12, D_089B4E16+0x2 / +0x4 for D_089B4E18 / D_089B4E1A, and the ids
  * initializer @N for D_089B4E28 (0x14 bytes).
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_save.h"
@@ -42,7 +43,7 @@ typedef struct {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern const Layout D_089B4E10[];
 typedef struct {
     u16 tx;
@@ -56,7 +57,7 @@ extern u16 D_089AC8E2;
 
 extern void func_08831338(Unk089CBBEC *, s16, s32, u16, u16, s32, s32, s32, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern char *func_0885C968(char *, u8, u16);
+extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_08851598(Unk089CC438 *, u16);
 extern char *func_088515C4(Unk089CC438 *, u16);

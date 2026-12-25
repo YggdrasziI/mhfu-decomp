@@ -6,7 +6,7 @@
  * The initialised array of func_0885E664 (0x089A5B80-0x089A5B90, in .data) is
  * linked from this unit.
  */
-
+#include "unk_empty.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,9 +14,9 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 func_0885CB98(s32, u8, u16);
+extern s32 func_0885CB98(Unk08A62C54 *, u8, u16);
 
-s32 func_0885E664(s32 arg0, u8 arg1, u16 arg2, s32 arg3) {
+s32 func_0885E664(Unk08A62C54 *arg0, u8 arg1, u16 arg2, s32 arg3) {
     s32 factors[4] = {2, 3, 8, 15};
     u32 n;
 

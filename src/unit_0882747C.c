@@ -4,6 +4,7 @@
  * Stores six flags from func_0885CF9C tests; returns 0 when all are clear.
  * arg3 is unused: the caller func_08827194 passes it in $a3 (same code).
  */
+#include "unk_empty.h"
 #include "unk_ui.h"
 
 typedef unsigned char u8;
@@ -24,8 +25,8 @@ typedef struct Rec {
     u8 unkA;
 } Rec;
 
-extern char *D_08A62C54;
-extern s8 func_0885CF9C(char *, char *, u8);
+extern Unk08A62C54 *D_08A62C54;
+extern s8 func_0885CF9C(Unk08A62C54 *, char *, u8);
 
 s32 func_0882747C(Unk089CBBEC *arg0, char *arg1, Rec *arg2, s32 arg3) {
     arg2->unk4 = func_0885CF9C(D_08A62C54, arg1 + 0x4E8, arg2->unk3) > 0;

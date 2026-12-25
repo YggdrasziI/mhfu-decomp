@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_ui.h"
 
 /* func_08830550: matched. */
@@ -10,8 +11,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_08A62C54;
-extern s32 func_0885E718(s32 arg0, u8 *arg1);
+extern Unk08A62C54 *D_08A62C54;
+extern s32 func_0885E718(Unk08A62C54 *arg0, u8 *arg1);
 
 u16 func_08830550(Unk089CBBEC *arg0, u8 *arg1, s32 arg2, u8 *arg3) {
     s32 found;

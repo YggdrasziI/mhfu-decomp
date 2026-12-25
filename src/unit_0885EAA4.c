@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_0885EAA4: for an item (kind unk1, index unk2), returns the byte at
  * +0xC of the 40-byte record D_08978474[kind][index] plus twice
@@ -29,9 +30,9 @@ typedef struct {
 
 extern UnkRec40 *D_08978474[];
 
-extern u8 func_0885EF20(s32 arg0, Item *arg1);
+extern u8 func_0885EF20(Unk08A62C54 *arg0, Item *arg1);
 
-s32 func_0885EAA4(s32 arg0, Item *arg1) {
+s32 func_0885EAA4(Unk08A62C54 *arg0, Item *arg1) {
     UnkRec40 *rec;
     u8 n;
     u8 r;

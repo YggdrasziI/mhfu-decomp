@@ -5,6 +5,7 @@
  * One step of the box sale: picks a slot, asks the quantity, confirms and
  * pays the price of the sold item or equipment.
  */
+#include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -67,15 +68,15 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern u8 D_0899D19B[][24];
 extern s32 D_0899D1A8[][6];
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_0884FBA4(Unk089CC438 *, u32);
 extern s32 func_088507F4(Unk089CC438 *, s32);
-extern s32 func_0885DD38(s32, Unk089CC438_4C0 *);
-extern s32 func_0885E718(s32, Unk089CC438_4C0 *);
+extern s32 func_0885DD38(Unk08A62C54 *, Unk089CC438_4C0 *);
+extern s32 func_0885E718(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
 extern u8 func_09AE7E30_lobby_task(Menu *, u16);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 /* func_0885AF28: looks up arg1 in the 24 (id, val) pairs at
@@ -24,7 +25,7 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[];
 
-s32 func_0885AF28(s32 arg0, s32 arg1) {
+s32 func_0885AF28(Unk08A62C50 *arg0, s32 arg1) {
     s16 i;
     s16 n;
     Unk089CC438_4A0 *base;

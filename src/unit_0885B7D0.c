@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_game.h"
 
 /* func_0885B7D0 */
@@ -11,9 +12,9 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 
-extern char *func_0885B5B8(s32, s32, s32, s32, s32, s32);
+extern char *func_0885B5B8(Unk08A62C50 *, s32, s32, s32, s32, s32);
 
-s32 func_0885B7D0(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_0885B7D0(Unk08A62C50 *arg0, s32 arg1, s32 arg2) {
     char *e = func_0885B5B8(arg0, arg1, arg2, 0, 0, 0);
     u8 id;
     u8 b;

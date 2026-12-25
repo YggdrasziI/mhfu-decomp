@@ -10,6 +10,7 @@
  * byte 4 of the record). func_088DAC58 tells whether the state pair at
  * +0x298 / +0x299 is one of three.
  */
+#include "unk_empty.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -20,13 +21,13 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern u8 D_08959FD4[];
 extern u8 D_08959FD5[];
 extern s16 *D_0897923C[];
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern u8 func_0885CCE8(char *, char *);
+extern u8 func_0885CCE8(Unk08A62C54 *, char *);
 
 void func_088DAAA0(UnkObj_A *arg0) {
     arg0->unk60C = D_08959FD5[arg0->unk4EA * 0x18] * 50 + 0x96;

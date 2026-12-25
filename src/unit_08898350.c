@@ -6,6 +6,7 @@
  * assembly for now.
  */
 
+#include "unk_empty.h"
 #include "unk_result.h"
 #include "unk_parts.h"
 #include "unk_text.h"
@@ -14,9 +15,9 @@
 #include "unk_save.h"
 
 extern char *D_089CBBE0;
-extern char *D_089CBBE8;
-extern char *D_08A62C50;
-extern char *D_08A62C54;
+extern Unk089CBBE8 *D_089CBBE8;
+extern Unk08A62C50 *D_08A62C50;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk08A62C60 *D_08A62C60;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62CB4 *D_08A62CB4;
@@ -37,12 +38,12 @@ Unk09A4F06C *func_08898360(Unk09A4F06C *p) {
     return p;
 }
 
-char *func_08898370(char *p) {
+Unk08A62C54 *func_08898370(Unk08A62C54 *p) {
     D_08A62C54 = p;
     return p;
 }
 
-char *func_08898380(char *p) {
+Unk08A62C50 *func_08898380(Unk08A62C50 *p) {
     D_08A62C50 = p;
     return p;
 }
@@ -80,7 +81,7 @@ Unk08A62C60 *func_088983E8(Unk08A62C60 *p) {
     return p;
 }
 
-char *func_088983FC(char *p) {
+Unk089CBBE8 *func_088983FC(Unk089CBBE8 *p) {
     D_089CBBE8 = p;
     return p;
 }

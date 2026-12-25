@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_ui.h"
 
 /* func_08831338 (ULES01213)
@@ -30,9 +31,9 @@ typedef struct {
     u8 pad[8];
 } Item;
 
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 
-extern s32 func_0885C83C(char *, u8, u16);
+extern s32 func_0885C83C(Unk08A62C54 *, u8, u16);
 extern u32 func_08830354(Unk089CBBEC *, s32, s32, s32);
 extern s32 func_0883029C(Unk089CBBEC *, Item *, s32);
 extern void func_0882C11C(Unk089CBBEC *, s32, s32, s16, s16, s32, s32, u8, u8, s32);

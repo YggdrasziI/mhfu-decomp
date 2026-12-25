@@ -1,6 +1,8 @@
 /* unit_09ADF5B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADF5B8_lobby_task.
  */
+#include "unk_empty.h"
+
 typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
@@ -14,10 +16,10 @@ typedef struct {
     u8 unknown;   /* 0x98 */
 } Menu;
 
-extern s32 D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 
-extern char *func_0885B5B8(s32, s16, s16, s32, s32, s32);
-extern u8 func_0885B718(s32, char *, s32, s32);
+extern char *func_0885B5B8(Unk08A62C50 *, s16, s16, s32, s32, s32);
+extern u8 func_0885B718(Unk08A62C50 *, char *, s32, s32);
 
 /* Looks up the recipe of two items and the item it gives. */
 u8 func_09ADF5B8_lobby_task(Menu *m, u16 a, u16 b) {

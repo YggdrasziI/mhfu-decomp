@@ -16,6 +16,7 @@
  * for the bar width) and both text widths through `n` (reused later for the
  * bar lengths): fresh locals or direct arguments swap registers.
  */
+#include "unk_empty.h"
 #include "unk_result.h"
 #include "unk_text.h"
 #include "unk_net.h"
@@ -33,7 +34,7 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CBBE8;
+extern Unk089CBBE8 *D_089CBBE8;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
@@ -73,7 +74,7 @@ extern char *func_0886BEA4(char *, s32);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, s32);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern s32 func_08890F70(Unk08A631A8 *, char *);
-extern int func_088167F4(char *, char *);
+extern int func_088167F4(Unk089CBBE8 *, char *);
 extern void func_08832684(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
 

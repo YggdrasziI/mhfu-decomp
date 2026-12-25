@@ -1,3 +1,4 @@
+#include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -10,7 +11,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern u16 D_089AC97C;
 extern char D_08938478;
 extern u8 D_089B7E18[][3];
@@ -18,7 +19,7 @@ extern u8 D_0893ACE0[][4];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
-extern u8 func_0885CDB8(char *, char *);
+extern u8 func_0885CDB8(Unk08A62C54 *, char *);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, u8, u8, s32);
 
 void func_08822210(Unk089CBBEC *arg0, char *arg1, u16 x, s32 y) {

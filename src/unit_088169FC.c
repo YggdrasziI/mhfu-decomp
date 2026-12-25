@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 
 /* func_088169FC: sum of func_08816930 over a string, stepping by its result.
  *
@@ -14,9 +15,9 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern s32 func_08816930(s32, s32);
+extern s32 func_08816930(Unk089CBBE8 *, s32);
 
-s32 func_088169FC(s32 arg0, u8 *str) {
+s32 func_088169FC(Unk089CBBE8 *arg0, u8 *str) {
     s32 len = 0;
     s32 n;
 

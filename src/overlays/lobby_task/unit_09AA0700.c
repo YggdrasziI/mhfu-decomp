@@ -1,6 +1,7 @@
 /* unit_09AA0700: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA0700_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_lobby.h"
 
 typedef signed char s8;
@@ -55,12 +56,12 @@ typedef struct {
     Entry unk6C[0x4ED];
 } Menu;
 
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04E68_lobby_task;
 extern u16 D_09B0520C_lobby_task;
 
-extern s32 func_0885DD9C(s32, u8 *);
+extern s32 func_0885DD9C(Unk08A62C54 *, u8 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09AA16F8_lobby_task(Menu *, u8);
 extern void func_09AA17C8_lobby_task(Menu *, u8, u16, u16);

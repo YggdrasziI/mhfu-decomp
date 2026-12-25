@@ -1,6 +1,7 @@
 /* unit_09AE8A88: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE8A88_lobby_task.
  */
+#include "unk_empty.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -24,13 +25,13 @@ typedef struct {
     Slots slots;
 } Equip; /* 0xC */
 
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern u32 D_09B0B0D8_lobby_task[];
 extern u32 D_09B0B0F8_lobby_task[];
 
-extern u8 *func_0885CA50(s32, u8 *);
-extern u8 func_0885CD18(s32, u8, u16);
-extern s32 func_0885E718(s32, u16 *);
+extern u8 *func_0885CA50(Unk08A62C54 *, u8 *);
+extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
+extern s32 func_0885E718(Unk08A62C54 *, u16 *);
 
 /* Sort key of an equipment: kind, rarity, colour, slots, id. */
 u32 func_09AE8A88_lobby_task(char *self, Equip *e) {

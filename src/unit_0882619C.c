@@ -5,6 +5,7 @@
  * Copy propagation is off: the sub-record address (+0x5BC) is kept in a
  * saved register across the call instead of being folded into the load.
  */
+#include "unk_empty.h"
 #include "unk_ui.h"
 #pragma opt_propagation off
 
@@ -18,10 +19,10 @@ typedef struct {
     u8 b8;
 } Sub5BC;
 
-extern s32 D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern s32 D_08A62C68;
 extern void func_088264F4(Unk089CBBEC *, u16);
-extern u8 func_0885B718(s32, char *, s32, s32);
+extern u8 func_0885B718(Unk08A62C50 *, char *, s32, s32);
 
 void func_0882619C(Unk089CBBEC *arg0, u16 arg1) {
     if (((char *)arg0->unk5A8) != 0) {

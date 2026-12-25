@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_empty.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-s32 func_0885EEA4(s32 arg0, char *arg1, char *arg2) {
+s32 func_0885EEA4(Unk08A62C54 *arg0, char *arg1, char *arg2) {
     if (*(u8 *)(arg1 + 1) != *(u8 *)(arg2 + 1)) {
         return 0;
     }

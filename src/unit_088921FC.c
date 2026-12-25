@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_empty.h"
 #include "unk_text.h"
 #pragma optimize_for_size off
 
@@ -11,7 +12,7 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_089CBBE8;
+extern Unk089CBBE8 *D_089CBBE8;
 extern char D_089AD274[];
 
 extern void strncpy(char *, char *, s32);
@@ -21,11 +22,11 @@ extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_08890DFC(Unk08A631A8 *, s16, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08894EE4(Unk08A631A8 *, char *, s16, u8);
-extern s32 func_088169FC(s32, char *);
+extern s32 func_088169FC(Unk089CBBE8 *, char *);
 extern void strncat(char *, char *, s32);
 extern void func_08895220(Unk08A631A8 *, s16, s32, s16, s8, s16);
 extern s32 func_08891B5C(Unk08A631A8 *, char *);
-extern s32 func_08816930(s32, s32);
+extern s32 func_08816930(Unk089CBBE8 *, s32);
 
 static inline void clear(char *q, u32 n) {
     if (q != 0) {

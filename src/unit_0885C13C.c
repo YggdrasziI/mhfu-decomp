@@ -4,7 +4,7 @@
  * Compiled for speed (pragma below); the (s16)(u16) cast keeps the `seh`
  * of the loaded byte.
  */
-
+#include "unk_empty.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -19,9 +19,9 @@ typedef struct {
 
 extern Pair D_089A5864[];
 
-extern s32 func_0885B5B8(s32, s16, s16, s32, s32, s32);
+extern s32 func_0885B5B8(Unk08A62C50 *, s16, s16, s32, s32, s32);
 
-s32 func_0885C13C(s32 arg0, u8 *arg1, s32 step, u16 *out0, u16 *out1, s32 arg5) {
+s32 func_0885C13C(Unk08A62C50 *arg0, u8 *arg1, s32 step, u16 *out0, u16 *out1, s32 arg5) {
     s32 s;
     s32 r;
     s32 n;

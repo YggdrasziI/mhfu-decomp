@@ -6,6 +6,7 @@
  * the compared constant 1 as the returned value. The five-slot searches are
  * do/while loops (no jump to the test) that break to the shared return 1.
  */
+#include "unk_empty.h"
 #include "unk_ui.h"
 
 typedef int s32;
@@ -14,11 +15,11 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 
-extern u8 func_0885CD18(char *arg0, u8 arg1, u16 arg2);
-extern u8 func_0885CE1C(char *arg0, u8 arg1);
-extern char *func_0885CA50(char *, char *);
+extern u8 func_0885CD18(Unk08A62C54 *arg0, u8 arg1, u16 arg2);
+extern u8 func_0885CE1C(Unk08A62C54 *arg0, u8 arg1);
+extern char *func_0885CA50(Unk08A62C54 *, char *);
 extern s32 func_088D7DE8(char *arg0);
 
 bool func_0882822C(Unk089CBBEC *arg0, char *arg1, u8 arg2, u8 *arg3) {

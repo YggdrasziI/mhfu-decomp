@@ -10,6 +10,7 @@
  * C++: bool conversion, an inline test of the object id against the global
  * one.
  */
+#include "unk_empty.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -38,13 +39,13 @@ typedef struct Rec {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_08A62C50;
+extern Unk08A62C50 *D_08A62C50;
 extern Rec D_08960BAC[];
 extern u8 D_089786F8[][0x20];
 extern Info D_0899D1A0[];
 
 extern Pair *func_08856884(Unk089CC438 *, s32);
-extern char *func_0885C580(char *, s32);
+extern char *func_0885C580(Unk08A62C50 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_088D81E4(char *);
 extern void func_088D81F0(char *);

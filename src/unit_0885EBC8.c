@@ -15,6 +15,7 @@
  */
 
 #pragma optimize_for_size off
+#include "unk_empty.h"
 #include "unk_tables.h"
 
 typedef unsigned char u8;
@@ -35,11 +36,11 @@ typedef struct {
     S16x3 unk6;
 } Item;
 
-extern u8 func_0885EF20(s32 arg0, Item *arg1);
-extern s32 func_0885F194(s32 arg0, Item *arg1);
-extern s32 func_0885EE48(s32 arg0, Item *arg1);
+extern u8 func_0885EF20(Unk08A62C54 *arg0, Item *arg1);
+extern s32 func_0885F194(Unk08A62C54 *arg0, Item *arg1);
+extern s32 func_0885EE48(Unk08A62C54 *arg0, Item *arg1);
 
-s32 func_0885EBC8(s32 arg0, Item *arg1) {
+s32 func_0885EBC8(Unk08A62C54 *arg0, Item *arg1) {
     u32 sum;
     s32 n;
     Item tmp;

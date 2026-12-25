@@ -1,6 +1,7 @@
 /* unit_09AA3958: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA3958_lobby_task.
  */
+#include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -76,14 +77,14 @@ static inline void slot_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
 }
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62C54;
+extern Unk08A62C54 *D_08A62C54;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04EB8_lobby_task;
 extern u16 D_09B04EBA_lobby_task;
 extern u16 D_09B04EC6_lobby_task;
 extern u16 D_09B04EEA_lobby_task;
 
-extern s32 func_0885DD9C(s32, u8 *);
+extern s32 func_0885DD9C(Unk08A62C54 *, u8 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09AA16F8_lobby_task(Forge *, u8);
 extern void func_09AA17C8_lobby_task(Forge *, u8, u16, u16);
