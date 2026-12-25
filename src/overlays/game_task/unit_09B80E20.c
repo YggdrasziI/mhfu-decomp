@@ -19,7 +19,7 @@ typedef union {
 } ColorWord;
 
 extern void func_08862354(char *, char *);
-extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);

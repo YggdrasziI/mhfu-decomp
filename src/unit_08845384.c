@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
+extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 
 static inline float sqrt_vfpu(float x) {
     float r;

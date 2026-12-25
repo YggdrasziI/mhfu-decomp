@@ -21,7 +21,7 @@ typedef struct Box {
     s16 x;
     s16 y;
     s16 w;
-    s16 h;
+    u16 h;
     s32 step;
 } Box;
 
@@ -59,7 +59,7 @@ extern u16 D_09B05198_lobby_task[];
 extern u16 D_09B0519C_lobby_task[];
 extern u32 func_0882E7B4(Unk089CBBEC *);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
-extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, s32, s32);
 extern void func_0882B94C(Unk089CBBEC *, u16, u16, u8, u8, u8, u8, s32);
 extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);

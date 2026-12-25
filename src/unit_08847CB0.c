@@ -46,9 +46,9 @@ extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
 extern void func_08832B98(Unk089CBBEC *, s32);
-extern s32 func_088303B8(Unk089CBBEC *, u8, s32);
-extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, u8, u8, s32);
-extern void func_0882C11C(Unk089CBBEC *, s32, s32, s32, s32, s32, u8, u8, s32, s32);
+extern s32 func_088303B8(Unk089CBBEC *, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, s32, s32, s32, s32, s32, s32, u8, s32, s32);
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, s32, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern s16 func_088569F8(Unk089CC438 *, u16);
@@ -116,7 +116,7 @@ void func_08847CB0(Unk089CBBEC *arg0) {
                 u8 *col;
                 s32 alpha;
                 s32 r;
-                s32 c5;
+                u8 c5;
                 if (v > 255.0f) {
                     v = 255.0f;
                 }

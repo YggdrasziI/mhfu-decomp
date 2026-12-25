@@ -5,9 +5,10 @@
 #include "unk_ui.h"
 
 typedef signed char s8;
+typedef short s16;
 
 extern void func_0883488C(Unk089CBBEC *p, int a);
-extern void func_0883A758(Unk089CBBEC *p, int a, int b, int c, int d);
+extern void func_0883A758(Unk089CBBEC *p, s16 a, int b, int c, int d);
 
 void func_0883AB4C(Unk089CBBEC *p) {
     func_0883488C(p, 1);

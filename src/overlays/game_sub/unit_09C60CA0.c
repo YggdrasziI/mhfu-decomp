@@ -13,6 +13,7 @@
  * 0x19030 (count at +0x19034). */
 
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
@@ -38,8 +39,8 @@ typedef struct Obj {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern void func_08865F24(UnkObj_A *, Vec *, s32);
-extern Obj *func_09C647B8_game_sub(UnkObj_A *, s32, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern Obj *func_09C647B8_game_sub(UnkObj_A *, u8, s32);
 extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -63,7 +64,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09C60CA0_game_sub(UnkObj_A *owner, s32 kind, s32 a2, s32 a3, f32 scale, Vec *col) {
+void func_09C60CA0_game_sub(UnkObj_A *owner, u8 kind, s32 a2, s16 a3, f32 scale, Vec *col) {
     Obj *o;
     Unk09D19760 *w;
 

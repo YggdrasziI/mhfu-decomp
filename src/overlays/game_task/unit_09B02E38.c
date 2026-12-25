@@ -42,13 +42,13 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
 }
 
 extern Unk089CC438 *D_089CC438;
-extern void func_09B04AD0_game_task(float);
+extern void func_09B04AD0_game_task(Unk09AC46B0 *, float);
 
 void func_09B02E38_game_task(char *p) {
     Vec v;
 
     if ((D_089CC438->unk1C & 3) == 0) {
-        func_09B04AD0_game_task(0.8f);
+        func_09B04AD0_game_task((Unk09AC46B0 *)p, 0.8f);
     }
     *(s16 *)(p + 0x2BA) = 5;
     switch (((u8 *)p)[0x1D5]) {

@@ -30,14 +30,14 @@ extern Unk08A631A8 *D_08A631A8;
 extern char *D_0893AF70;
 extern char D_0893B3D4;
 
-extern void func_0882FA24(Box *, char *, char *, s32, s32);
+extern void func_0882FA24(Box *, char *, char *, s16, s32);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void func_0883B53C(Unk089CBBEC *, s16, s32, s32, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s32, char *, ...);
 
-void func_0883A758(Unk089CBBEC *p, s32 a, s32 b, s32 c, s32 e) {
+void func_0883A758(Unk089CBBEC *p, s16 a, s32 b, s32 c, s32 e) {
     Box box;
     s32 sel;
     s32 i;

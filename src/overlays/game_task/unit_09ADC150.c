@@ -6,9 +6,10 @@
 
 /* func_09ADC150_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
+typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 func_09AD9A10_game_task(UnkObj_A *p, s32 arg1, u8 flags);
+extern u8 func_09AD9A10_game_task(UnkObj_A *p, u16 arg1, u8 flags);
 extern void func_09ADBF50_game_task(Unk09AC46B0 *, s32, s32, s32);
 extern void func_09ADC010_game_task(Unk09AC46B0 *);
 

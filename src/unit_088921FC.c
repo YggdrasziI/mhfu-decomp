@@ -17,7 +17,7 @@ extern char D_089AD274[];
 
 extern void strncpy(char *, char *, s32);
 extern void memset(void *, s32, s32);
-extern char *func_08894B0C(Unk08A631A8 *, char *, s16 *, s16, s32);
+extern char *func_08894B0C(Unk08A631A8 *, char *, s16 *, s16, u8);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_08890DFC(Unk08A631A8 *, s16, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);

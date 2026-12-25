@@ -19,7 +19,7 @@ typedef struct {
     u16 w;
     u16 h;
     u8 unk8[4];
-    s16 tx;      /* 0x0C */
+    u16 tx;      /* 0x0C */
     s16 ty;      /* 0x0E */
     s16 step;    /* 0x10 */
     u8 unk12[0x16];
@@ -35,7 +35,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *func_09A7B7C0_lobby_task(Unk09B22D70 *, u16);
 extern void func_08896D24(Unk089CBBEC *, Box *, char *, s8, u8, u8, s32);
 extern u8 func_09A5FAB8_lobby_task(Unk09B22D70_12B10 *, s32);
-extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_09A61BD0_lobby_task(Unk09B22D70_12B10 *arg0) {
     Box box;

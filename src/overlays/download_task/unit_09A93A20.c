@@ -49,7 +49,7 @@ typedef struct Node {
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
 extern u8 *func_09A90B00_download_task(void);
-extern void func_09A82138_download_task(s32 x, s32 y, s32 x2, s32 y2, s32 a, s32 b, s32 c, u8 *p);
+extern void func_09A82138_download_task(u16 x, u16 y, s32 x2, s32 y2, u8 a, s32 b, s32 c, u8 *p);
 
 void func_09A93A20_download_task(Node *e) {
     Node *row;

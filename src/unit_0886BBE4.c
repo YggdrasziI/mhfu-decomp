@@ -24,7 +24,7 @@ typedef struct {
 extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk089CC434 *D_089CC434;
-extern void func_088AB514(Unk09A1DAEC *, s32, Msg *);
+extern void func_088AB514(Unk09A1DAEC *, u8, Msg *);
 extern void func_088B87B0(Unk089CC434 *, u8);
 
 void func_0886BBE4(Unk08A62C7C *arg0) {

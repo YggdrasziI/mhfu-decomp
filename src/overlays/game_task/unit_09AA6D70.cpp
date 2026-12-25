@@ -32,7 +32,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_09AA6B88_game_task(Unk09A652A0 *);
 extern s32 func_09AA6C70_game_task(Unk09A652A0 *);
 extern s32 func_09A6F390_game_task(Unk09A652A0 *, s16 *, Vec *);
-extern void func_09AA73A8_game_task(Unk09A652A0 *, s32);
+extern void func_09AA73A8_game_task(Unk09A652A0 *, u8);
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_0886CF78(Unk08A62C7C *, Unk09A652A0 *);
@@ -166,7 +166,7 @@ static inline f32 vec_yaw(Vec *v) {
     return atan2_vfpu(-v->z, v->x);
 }
 
-void func_09AA6D70_game_task(Unk09A652A0 *o, s32 a1) {
+void func_09AA6D70_game_task(Unk09A652A0 *o, u8 a1) {
     s16 kind;
     Vec pos;
     Vec d;

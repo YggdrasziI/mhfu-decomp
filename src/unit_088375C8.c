@@ -39,7 +39,7 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, u8);
-extern void func_08838E0C(Unk089CBBEC *, s32, s32, s32, s32, s32);
+extern void func_08838E0C(Unk089CBBEC *, u16, u16, s32, s32, s32);
 
 void func_088375C8(Unk089CBBEC *arg0, u32 arg1) {
     UnkObj_A *p;

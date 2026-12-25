@@ -85,7 +85,7 @@ extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, s32 arg4, Col arg5);
 
 static inline void vec_mul(Vec *b, Vec *a, Vec *dst) {
     asm {
@@ -140,8 +140,8 @@ void func_09C67448_game_sub(Obj *arg0, Obj2 *arg1) {
     Vec scale;
     Vec rot;
     u8 r, g, b;
-    s16 mode;
-    u16 k;
+    s32 mode;
+    s32 k;
     Ent *e;
 
     e = &arg0->ent[arg1->idx];

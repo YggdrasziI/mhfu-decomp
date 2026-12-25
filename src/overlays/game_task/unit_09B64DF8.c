@@ -10,6 +10,7 @@
  * initialises it with func_09B89870_game_task(obj, arg1..arg4, index). */
 
 typedef int s32;
+typedef unsigned short u16;
 typedef short s16;
 typedef unsigned char u8;
 
@@ -18,7 +19,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern char *func_09B89268_game_task(Unk09C18FD0_502C *);
-extern void func_09B89870_game_task(Unk09C18FD0_502C *, s32, u8, s32, s32, s16);
+extern void func_09B89870_game_task(Unk09C18FD0_502C *, s32, u8, s32, u16, s16);
 
 static inline char *make(char *mem) {
     char *p;
@@ -30,7 +31,7 @@ static inline char *make(char *mem) {
     return p;
 }
 
-void func_09B64DF8_game_task(Unk09C18FD0 *arg0, s32 arg1, u8 arg2, s32 arg3, s32 arg4) {
+void func_09B64DF8_game_task(Unk09C18FD0 *arg0, s32 arg1, u8 arg2, s32 arg3, u16 arg4) {
     s16 i;
     char *mem;
     char *obj;

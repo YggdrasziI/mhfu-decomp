@@ -15,7 +15,7 @@ typedef float f32;
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
-extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, s32, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 
 static inline f32 sin_vfpu(f32 x) {
     f32 r;
@@ -31,7 +31,7 @@ static inline f32 sin_vfpu(f32 x) {
     return r;
 }
 
-void func_09AEDFA8_lobby_task(s16 x, s16 y, u16 w, u16 h, s32 a) {
+void func_09AEDFA8_lobby_task(s16 x, s16 y, u16 w, u16 h, u8 a) {
     u16 t = (D_08A631A0->unkF7A554 & 0x1F) << 11;
     f32 s = sin_vfpu(9.58738e-5f * (u32)t);
     func_0882C11C(D_089CBBEC, x, y, w, h, (s8)(s32)(108.0f * s) + 0x8C, (s8)(s32)(6.0f * s) + 0xF8,

@@ -16,7 +16,7 @@ typedef unsigned short u16;
 
 extern Unk09C121B0 *D_09C121B0;
 
-extern char *func_0886DE78(Unk08A62C7C *, s32, s32);
+extern char *func_0886DE78(Unk08A62C7C *, s32, u16);
 extern void func_09AC9608(UnkObj_A *);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern void func_0886AEEC(Unk08A62C7C *, UnkObj_A *);

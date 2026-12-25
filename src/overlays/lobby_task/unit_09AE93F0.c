@@ -57,7 +57,7 @@ extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0881B9A0(Unk089CBBEC *, s16, s16, u8, u8, s32, u8);
-extern void func_08838894(Unk089CBBEC *, char *, char *, s32, s32);
+extern void func_08838894(Unk089CBBEC *, char *, char *, s32, s16);
 extern void func_09AE9A20_lobby_task(Unk09B22D70_A888 *, s32, s32, s32);
 
 /* Skill window of an equipment: title, page number, arrows, skills and points. */

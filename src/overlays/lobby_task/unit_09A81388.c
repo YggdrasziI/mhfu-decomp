@@ -34,8 +34,8 @@ extern Unk08A62C54 *D_08A62C54;
 extern Item D_08959F08[];
 
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
-extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
-extern void func_08831338(Unk089CBBEC *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, u8);
+extern void func_08831338(Unk089CBBEC *, s32, s16, s32, s32, s32, s32, s32, u8);
 extern s32 func_0885F354(Unk08A62C54 *, u8, u16, u8);
 
 #define OWNED(kind) \

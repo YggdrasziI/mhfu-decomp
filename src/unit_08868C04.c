@@ -14,10 +14,10 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk08A62C64 *D_08A62C64;
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_088689FC(Unk08A62C60 *);
-extern void func_08868CE8(Unk08A62C60 *, s32, s32, s32, s32, s32, s32);
+extern void func_08868CE8(Unk08A62C60 *, u8, s32, s32, s32, s32, s32);
 extern s32 sceUtilityOskInitStart(char *);
 
-void func_08868C04(Unk08A62C60 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+void func_08868C04(Unk08A62C60 *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     D_08A62C64->unk17 = 1;
     arg0->unk74 = 1;
     func_088689FC(arg0);

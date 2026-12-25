@@ -15,10 +15,10 @@ typedef unsigned char u8;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern int func_0890BEC0(UnkObj_A_80 *, char *, char *, s32, s32);
 extern void func_08859AE4(void *, char *, s32);
-extern void func_09C2BDC8_game_sub(void);
-extern void func_09C2BD80_game_sub(void);
-extern void func_09C2BD38_game_sub(void);
-extern void func_09C2BD08_game_sub(void);
+extern void *func_09C2BDC8_game_sub(void *);
+extern void *func_09C2BD80_game_sub(void *, short);
+extern void *func_09C2BD38_game_sub(void *p);
+extern void *func_09C2BD08_game_sub(void *p);
 
 Unk09D19760 *func_09C2BBD8_game_sub(Unk09D19760 *p) {
     D_09D19760_game_sub = p;

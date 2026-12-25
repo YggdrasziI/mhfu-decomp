@@ -26,7 +26,7 @@ typedef struct {
 typedef struct {
     u16 x, y, w, h;
     u8 b8, b9, bA, bB;
-    s16 hC;
+    u16 hC;
     u16 hE;
     u16 h10, h12;
     s32 w14;
@@ -55,7 +55,7 @@ extern void func_0882FA24(Dst *, Src *, s32, s16, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
-extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern s32 func_09A63848_lobby_task(char *, u8);
 extern s32 func_09A63908_lobby_task(char *, u8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);

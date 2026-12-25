@@ -49,7 +49,7 @@ typedef struct Obj {
     char pad63C[0x64A - 0x63C];
     s16 h64A;
     char pad64C[0x692 - 0x64C];
-    s16 h692;
+    u16 h692;
     u16 h694;
 } Obj;
 
@@ -65,9 +65,9 @@ extern void func_088D5C74(Obj *, s32, s32, s32);
 extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088D72A4(Obj *, u16, s16, u8);
-extern u8 func_08830728(Unk089CBBEC *, s8, s16, s32);
-extern s16 func_08831FF8(Unk089CBBEC *, Obj *, u16, s32, u8, s32);
-extern void func_08885E3C(Unk08A62D90 *, s16);
+extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
+extern s16 func_08831FF8(Unk089CBBEC *, Obj *, u16, s32, u8, s16);
+extern void func_08885E3C(Unk08A62D90 *, s32);
 extern void func_088862A8(Unk08A62D90 *, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);

@@ -54,7 +54,7 @@ typedef struct {
 
 extern const u8 D_09CD37F0_game_sub[];
 
-extern u8 func_09C3CF18_game_sub(Unk09D1A060 *o, Query *q, Vec *acc, s32 id, u8 *out);
+extern u8 func_09C3CF18_game_sub(Unk09D1A060 *o, Query *q, Vec *acc, s8 id, u8 *out);
 extern void func_09C3D200_game_sub(Unk09D1A060 *o, Vec *acc, Vec *sum, f32 r);
 
 static inline void len3(Vec *v, f32 *pr) {
@@ -198,7 +198,7 @@ s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Query *q, Vec *c, u8 *out) {
     f32 len;
     s8 cnt;
     Vec *va3;
-    s32 id5;
+    s8 id5;
     s32 k;
     s32 i4;
     s32 i;

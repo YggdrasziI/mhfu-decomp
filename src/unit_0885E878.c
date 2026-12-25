@@ -12,6 +12,7 @@
  */
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
@@ -21,10 +22,10 @@ typedef struct {
     s16 id;
 } Key;
 
-extern u8 *func_0885E834(Unk08A62C54 *, s32);
+extern u8 *func_0885E834(Unk08A62C54 *, u16);
 extern u8 *func_0885CB68(Unk08A62C54 *, u8, s16);
 
-s32 func_0885E878(Unk08A62C54 *arg0, Key *arg1, s32 arg2) {
+s32 func_0885E878(Unk08A62C54 *arg0, Key *arg1, u16 arg2) {
     u8 *p = func_0885E834(arg0, arg2);
 
     if (p == 0) {

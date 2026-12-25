@@ -33,7 +33,7 @@ extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A4F060 *D_09A4F060;
 
 extern Entry *func_08856884(Unk089CC438 *, s32);
-extern void func_09AA8270_game_task(Unk09A652A0 *, s32);
+extern void func_09AA8270_game_task(Unk09A652A0 *, u8);
 extern u8 func_09A6F308_game_task(Unk09A652A0 *);
 extern void func_09A67778_game_task(Unk09A652A0 *, u16, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -46,20 +46,20 @@ extern u8 func_09A6F2E0_game_task(Unk09A652A0 *);
 extern u8 func_08852A44(Unk089CC438 *);
 extern s32 func_09A6F098_game_task(Unk09A652A0 *, u8);
 extern s32 func_09A6F310_game_task(Unk09A652A0 *, u8);
-extern u8 func_09A6F278_game_task(Unk09A652A0 *, s32);
+extern u8 func_09A6F278_game_task(Unk09A652A0 *, u8);
 extern s32 func_09A6EDE0_game_task(Unk09A652A0 *);
 extern u16 func_09AA6A18_game_task(Unk09A652A0 *, f32 *, u16 *, u8 *);
 extern s32 func_08872E2C(Unk08A62C7C *, s32);
 extern u8 func_09A6FCE0_game_task(Unk09A652A0 *);
 extern u16 func_09AACFC8_game_task(Unk09A652A0 *);
-extern void func_088AB6D0(Unk09A1DAEC *, s32, void *);
+extern void func_088AB6D0(Unk09A1DAEC *, u8, void *);
 extern void func_088D64E0(Unk09A652A0 *, s32);
 extern u8 func_09A6EE30_game_task(Unk09A652A0 *);
 extern u8 func_088DA168(Unk09A652A0 *);
 
 #define SND(n) func_08883988(D_08A62D8C, 0, (n), 0, 0, 0, 0, 0, 0)
 
-void func_09AA7480_game_task(Unk09A652A0 *p, s32 a1) {
+void func_09AA7480_game_task(Unk09A652A0 *p, u8 a1) {
     u8 msg[8];
     f32 pos[5];
     u16 h;

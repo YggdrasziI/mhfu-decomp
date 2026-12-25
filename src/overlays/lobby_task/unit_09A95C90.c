@@ -30,7 +30,7 @@ extern void func_09A9DD60_lobby_task(Unk09B22D70 *);
 extern void func_09A9DEC8_lobby_task(Unk09B22D70 *, UnkObj_A *, s32);
 extern void func_09A9E498_lobby_task(Unk09B22D70 *, UnkObj_A *, s32);
 extern void func_09A9E898_lobby_task(Unk09B22D70 *, UnkObj_A *, s32);
-extern void func_09A9EA38_lobby_task(Unk09B22D70 *, UnkObj_A *);
+extern void func_09A9EA38_lobby_task(Unk09B22D70 *, UnkObj_A *, s32 a2);
 extern void func_09A95EE8_lobby_task(Unk09B22D70 *, UnkObj_A *);
 
 void func_09A95C90_lobby_task(Unk09B22D70 *p, UnkObj_A *a1, s32 a2) {
@@ -93,7 +93,7 @@ void func_09A95C90_lobby_task(Unk09B22D70 *p, UnkObj_A *a1, s32 a2) {
         func_09A9E898_lobby_task(p, a1, a2);
         break;
     case 32:
-        func_09A9EA38_lobby_task(p, a1);
+        func_09A9EA38_lobby_task(p, a1, a2);
         break;
     default:
         func_09A95EE8_lobby_task(p, a1);

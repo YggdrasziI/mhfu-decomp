@@ -16,7 +16,7 @@ typedef int s32;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_088D72A4(UnkObj_A *, s32, s16, u8);
+extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_088D8900(UnkObj_A *);
 
 void func_08828884(Unk089CBBEC *arg0) {
@@ -30,7 +30,7 @@ void func_08828884(Unk089CBBEC *arg0) {
         do {
             temp_a1 = *(u16 *)(var_s1 + 0x5AC);
             if (temp_a1 != 0xFFFF) {
-                func_088D72A4((UnkObj_A *)arg0->unk530, (s32) temp_a1, 1, 0);
+                func_088D72A4((UnkObj_A *)arg0->unk530, temp_a1, 1, 0);
             }
             var_s2 += 1;
             var_s1 += 2;

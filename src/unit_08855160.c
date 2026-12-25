@@ -10,7 +10,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 func_0884FE80(Unk089CC438 *, s32);
+extern s32 func_0884FE80(Unk089CC438 *, u16);
 
 u8 func_08855160(Unk089CC438 *arg0) {
     u16 ids[30] = {
@@ -19,7 +19,7 @@ u8 func_08855160(Unk089CC438 *arg0) {
         0xC34, 0xC35, 0xC36, 0xC90, 0xC91, 0xC92, 0xC93, 0xC94, 0xC95, 0,
     };
     u16 *p = ids;
-    s32 id = *p;
+    u16 id = *p;
 
     if (id != 0) {
         do {

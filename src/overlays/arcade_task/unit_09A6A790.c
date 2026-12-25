@@ -13,7 +13,7 @@ typedef unsigned int u32;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
-extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, u8);
 extern char *func_09A6DF80_arcade_task(char *, u16);
 
 typedef struct {

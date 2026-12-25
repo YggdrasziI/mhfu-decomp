@@ -8,6 +8,7 @@
 /* func_09B12628_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 typedef int s32;
+typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
@@ -15,7 +16,7 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B64480_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
-extern u8 func_09AD9A10_game_task(UnkObj_A *, s32, u8);
+extern u8 func_09AD9A10_game_task(UnkObj_A *, u16, u8);
 extern void func_09B0FF10_game_task(Unk09AC46B0 *);
 
 void func_09B12628_game_task(Unk09AC46B0 *p) {

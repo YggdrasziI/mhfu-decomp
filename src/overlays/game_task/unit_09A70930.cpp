@@ -231,11 +231,11 @@ extern Unk08A62C7C *D_08A62C7C;
 extern s32 func_088C7774(Unk09A4F060 *, u16);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern u8 func_088D6A1C(Unk09A652A0 *, u8);
-extern void func_088AB4DC(u8, s32, s32, s32, Msg *);
+extern void func_088AB4DC(u8, u8, u8, u8, Msg *);
 
-void func_09A70930_game_task(Unk09A652A0 *o, s32 type, u16 flags, Arg *arg, s32 arg4) {
+void func_09A70930_game_task(Unk09A652A0 *o, u8 type, u16 flags, Arg *arg, u8 arg4) {
     Msg msg;
-    s32 size;
+    u8 size;
     s32 n;
 
     if ((bool)(D_08A631A0->unkF7A57C & 1) == 0) {

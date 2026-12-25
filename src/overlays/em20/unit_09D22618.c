@@ -2,6 +2,7 @@
 #include "unk_objects.h"
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 
 extern void func_09D229D0_em20(Unk09AC46B0 *o);
 extern void func_09D22A80_em20(Unk09AC46B0 *o);
@@ -21,7 +22,7 @@ extern void func_09D24AD0_em20(Unk09AC46B0 *o);
 extern void func_09D24BB0_em20(Unk09AC46B0 *o);
 extern void func_09D24C58_em20(Unk09AC46B0 *o);
 extern void func_09D24D98_em20(Unk09AC46B0 *o);
-extern void func_09D24850_em20(Unk09AC46B0 *o, int a, int b);
+extern void func_09D24850_em20(Unk09AC46B0 *o, int a, u16 b);
 
 void func_09D22618_em20(Unk09AC46B0 *o) {
     switch (o->unk299) {

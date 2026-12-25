@@ -11,7 +11,7 @@ typedef short s16;
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern u8 func_09AD8338_game_task(void);
+extern u8 func_09AD8338_game_task(UnkObj_A *);
 
 void func_09ACC930_game_task(Unk09AC46B0 *e) {
     s16 *t;
@@ -23,7 +23,7 @@ void func_09ACC930_game_task(Unk09AC46B0 *e) {
     e->unk523 = 0;
     e->unk3CF = 0;
     if (e->unk521 & 5) {
-        if (func_09AD8338_game_task() == 1) {
+        if (func_09AD8338_game_task((UnkObj_A *)e) == 1) {
             if (e->unk528 < 6) {
                 e->unk528 += 1;
                 *(s16 *)&e->unk566 += t[4];

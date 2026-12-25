@@ -12,6 +12,7 @@
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
+typedef short s16;
 typedef int s32;
 typedef float f32;
 
@@ -20,7 +21,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C6F5E8(Vec *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -50,7 +51,7 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09B564E8_game_task(Unk09AC46B0 *p, s32 a1, u8 a2, f32 scale, Vec *off) {
+void func_09B564E8_game_task(Unk09AC46B0 *p, s16 a1, u8 a2, f32 scale, Vec *off) {
     Vec w;
     Vec v;
 

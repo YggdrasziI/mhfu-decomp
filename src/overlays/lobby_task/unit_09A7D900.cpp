@@ -77,7 +77,7 @@ extern u8 func_0885205C(Unk089CC438 *);
 extern void func_08852A60(Unk089CC438 *);
 extern s32 func_08866F6C(Unk08A62C5C *, u8, s32);
 extern void func_08867058(Unk08A62C5C *, s32, s32, s32);
-extern s32 func_08867EC8(Unk08A62C5C *, Obj *, s32);
+extern s32 func_08867EC8(Unk08A62C5C *, Obj *, u8);
 extern s32 func_08868234(Unk08A62C5C *, Obj *, u8);
 extern void func_08868498(Unk08A62C5C *, Obj *);
 extern void func_08868680(Unk08A62C5C *, Obj *);
@@ -93,8 +93,8 @@ extern void func_088DA2C4(Obj *);
 extern void func_088DAD58(Obj *, u16);
 extern s32 func_088DB4C8(Unk09A4F0C4 *, s32, s32, u8, u16, s32, u8, s32);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
-extern void func_088DB5C0(Unk09A4F0C4 *, s32, u8);
-extern void func_088DB5CC(Unk09A4F0C4 *, s32);
+extern void func_088DB5C0(Unk09A4F0C4 *, u8, u8);
+extern void func_088DB5CC(Unk09A4F0C4 *, u8);
 extern void func_09A7D420_lobby_task(Unk09B23690 *);
 
 static inline u16 loaded_file(Unk08A62C5C *g, s32 idx) {

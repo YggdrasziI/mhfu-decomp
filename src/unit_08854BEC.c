@@ -10,7 +10,7 @@ typedef int s32;
 
 extern char D_089B1E90;
 extern char D_089B1EBC;
-extern s32 func_0884FE80(Unk089CC438 *, s32);
+extern s32 func_0884FE80(Unk089CC438 *, u16);
 
 u8 func_08854BEC(Unk089CC438 *arg0, s32 arg1) {
     char *var_s0;
@@ -20,7 +20,7 @@ u8 func_08854BEC(Unk089CC438 *arg0, s32 arg1) {
     var_a1 = *(u16 *)var_s0;
     if (var_a1 != 0) {
 loop_1:
-        if (!(func_0884FE80(arg0, (s32) var_a1) & 0xFF)) {
+        if (!(func_0884FE80(arg0, var_a1) & 0xFF)) {
             return 0;
         }
         var_s0 += 2;
@@ -42,7 +42,7 @@ u8 func_08854C5C(Unk089CC438 *arg0, s32 arg1) {
     var_a1 = *(u16 *)var_s0;
     if (var_a1 != 0) {
 loop_1:
-        if (!(func_0884FE80(arg0, (s32) var_a1) & 0xFF)) {
+        if (!(func_0884FE80(arg0, var_a1) & 0xFF)) {
             return 0;
         }
         var_s0 += 2;

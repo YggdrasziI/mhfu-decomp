@@ -44,8 +44,8 @@ struct Obj {
 
 extern "C" {
 extern void func_09A8BB90_game_task(Unk09A652A0 *);
-extern void func_09AA6D70_game_task(Unk09A652A0 *, s32);
-extern void func_09AA7480_game_task(Unk09A652A0 *, s32);
+extern void func_09AA6D70_game_task(Unk09A652A0 *, u8);
+extern void func_09AA7480_game_task(Unk09A652A0 *, u8);
 }
 
 extern "C" void func_09BA8E40_game_task(Unk09A652A0 *p) {

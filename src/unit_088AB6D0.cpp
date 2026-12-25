@@ -39,11 +39,11 @@ typedef struct {
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern void func_088AB4DC(u8, s32, s32, s32, Msg *);
+extern void func_088AB4DC(u8, u8, u8, s32, Msg *);
 
-void func_088AB6D0(Unk09A1DAEC *arg0, s32 arg1, void *arg2) {
+void func_088AB6D0(Unk09A1DAEC *arg0, u8 arg1, void *arg2) {
     Msg msg;
-    s32 size;
+    u8 size;
 
     if ((bool) (D_08A631A0->unkF7A57C & 1) == 0) {
         return;

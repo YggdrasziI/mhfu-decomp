@@ -980,9 +980,9 @@ u8 func_09D20B80_em54(char *p) {
 /*
  * Same code as func_08813558 (src/unit_08813558.c) with other symbols.
  */
-extern void func_09AD0548(Unk09AC46B0 *, s32);
+extern void func_09AD0548(Unk09AC46B0 *);
 void func_09D20C58_em54(Unk09AC46B0 *arg0, s32 arg1) {
-    func_09AD0548(arg0, arg1);
+    func_09AD0548(arg0);
 }
 
 /* ---- unit_09D20C60 ---- */

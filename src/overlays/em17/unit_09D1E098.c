@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern void func_09AD9508(Unk09AC46B0 *);
-extern s32 func_09AD8338(void);
+extern u8 func_09AD8338(Unk09AC46B0 *p);
 extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 void func_09D1E098_em17(Unk09AC46B0 *p, s32 id, u8 a2) {
@@ -30,7 +30,7 @@ void func_09D1E098_em17(Unk09AC46B0 *p, s32 id, u8 a2) {
         func_09AD9508(p);
         break;
     case 17:
-        if ((u8)func_09AD8338() == 1) {
+        if ((u8)func_09AD8338(p) == 1) {
             p->unk4B0 = 1.13f;
         }
         break;

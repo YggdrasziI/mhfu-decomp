@@ -11,14 +11,14 @@ typedef unsigned short u16;
 typedef signed char s8;
 
 extern void memset(void *, s32, s32);
-extern s32 func_08893198(Unk08A631A8 *, s32);
+extern s32 func_08893198(Unk08A631A8 *, u16);
 
 void func_088930A8(Unk08A631A8 *arg0) {
     Unk08A631A8_228 *e;
     s32 i;
     s32 n;
     u16 *p;
-    s32 c;
+    u16 c;
     s32 idx;
 
     memset(arg0->unk22608, 0, 0x360);

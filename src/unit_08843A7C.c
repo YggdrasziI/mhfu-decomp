@@ -40,7 +40,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern void func_088444A4(Unk089CBBEC *, Unk09A652A0 *);
 extern void func_0884469C(Unk089CBBEC *);
 extern void func_08832B98(Unk089CBBEC *, s32);
-extern void func_0884558C(Unk089CBBEC *, s16, s16, s32, s32, s16, s16, s16, s16, u8);
+extern void func_0884558C(Unk089CBBEC *, s16, s16, s16, s16, s16, s16, s16, s16, u8);
 extern s32 func_088446CC(Unk089CBBEC *, u16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern u8 func_08844578(Unk089CBBEC *, UnkObj_A *);
@@ -111,7 +111,7 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     } else {
         dx = 5.0f * scale * (ox - ix);
     }
-    func_0884558C(arg0, arg1 - dx, arg2 - (s16)(5.0f * scale * (oy - iy)), (s32)(152.0f * scale), (s32)(152.0f * scale), ix, iy, ix2, iy2, 0xA0);
+    func_0884558C(arg0, arg1 - dx, arg2 - (s16)(5.0f * scale * (oy - iy)), (152.0f * scale), (152.0f * scale), ix, iy, ix2, iy2, 0xA0);
     bx = arg1 - dx;
     by = arg2 - (s16)(5.0f * scale * (oy - iy));
     func_08832B98(arg0, 1);

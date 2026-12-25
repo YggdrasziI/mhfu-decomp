@@ -94,7 +94,7 @@ extern char *D_09CEEE00_game_sub[];
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08852740(Unk089CC438 *, Mtx *, Vec *);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, Col arg5);
 
 static inline void vec_scale(Vec *src, f32 s, Vec *dst) {
     f32 *ps = &s;
@@ -154,7 +154,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     D_089CC000++
 
 void func_09C87638_game_sub(Obj *o, Obj2 *a1) {
-    s16 mode;
+    s32 mode;
     u16 k;
     Part *p;
     Col col;

@@ -108,10 +108,10 @@ extern void func_08890E40(Unk08A631A8 *, s32);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08832B98(Unk089CBBEC *, s32);
 extern int memset(void *, s32, s32);
-extern s32 func_09A603F8_gallery_task(Task *, s32);
+extern s32 func_09A603F8_gallery_task(Task *, s8);
 extern void func_09A60478_gallery_task(Task *, s8);
 extern void func_09A604C0_gallery_task(Task *, s32, s32, s32, s32, s32, s32);
-extern void func_09A60DE8_gallery_task(Task *, s32, s32, s32, s32);
+extern void func_09A60DE8_gallery_task(Task *, s32, s32, u16, u16);
 
 static inline u8 busy(void) {
     s32 s = D_089CC01C->unk1C;

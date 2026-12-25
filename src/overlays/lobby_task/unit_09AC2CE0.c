@@ -232,7 +232,7 @@ extern s32 func_08866284(Npc *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09AB5038_lobby_task(Npc *);
 extern void func_09AB5058_lobby_task(Npc *);
-extern void func_09AF4958_lobby_task(Npc *, s32, u8);
+extern void func_09AF4958_lobby_task(Npc *, s16, u8);
 extern void func_09A95C08_lobby_task(Unk09B22D70 *, Npc *);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);

@@ -31,13 +31,13 @@ extern Unk089CC438 *D_089CC438;
 
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
-extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, u8, u8, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
 extern Slot *func_08856884(Unk089CC438 *, s32);
 
 void func_088471D8(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 idx) {
     Rect *l = &D_08939370;
     Rect *r = &D_08939388;
-    u32 color;
+    s32 color;
 
     if (idx == 0xFF) {
         color = 0xFF808080;

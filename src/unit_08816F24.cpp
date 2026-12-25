@@ -53,7 +53,7 @@ extern char D_0893B0E0;
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern s32 func_08829928(Unk089CBBEC *);
-extern s32 func_08829A48(Unk089CBBEC *, s32);
+extern s32 func_08829A48(Unk089CBBEC *, u16);
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
@@ -61,7 +61,7 @@ extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern void func_08829B58(Unk089CBBEC *, s32);
 extern void func_08832E34(Unk089CBBEC *, s16, s16, s32, s32, s32);
-extern void func_088197A0(Unk089CBBEC *, u8, s32, s32, s32);
+extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
 extern void func_0882F4A4(Unk089CBBEC *, u16, u16, u16, u16, s32);
 
 void func_08816F24(Unk089CBBEC *arg0) {
@@ -70,7 +70,7 @@ void func_08816F24(Unk089CBBEC *arg0) {
     s32 color;
     s32 flags;
     s32 kind;
-    s32 idx;
+    u8 idx;
 
     idx = arg0->unk586;
     flags = 0;

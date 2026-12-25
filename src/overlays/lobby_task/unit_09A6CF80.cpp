@@ -60,7 +60,7 @@ extern void func_088C349C(Unk09A4F060 *);
 extern void func_088C6A3C(Unk09A4F060 *);
 extern u16 func_088C6AF8(Unk09A4F060 *);
 extern void func_088C6B84(Unk09A4F060 *);
-extern void func_088C6DF8(Unk09A4F060 *, char *, s32);
+extern void func_088C6DF8(Unk09A4F060 *, char *, u8);
 extern void func_088CAB98(Unk09A4F060_0 *);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
@@ -136,7 +136,7 @@ extern "C" void func_09A6CF80_lobby_task(Unk09A0FDC4 *arg0) {
         STATE(arg0)++;
         break;
     case 2: {
-        s32 flag;
+        u8 flag;
 
         if (func_088DDF10(D_09A4F0D0, 0) != 0) {
             break;

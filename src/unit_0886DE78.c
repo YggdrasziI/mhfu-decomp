@@ -17,9 +17,9 @@ typedef struct {
     s32 unkC;
 } Entry;
 
-extern char *func_088697D4(Unk08A62C7C *, s32, s32, s8);
+extern char *func_088697D4(Unk08A62C7C *, u16, s32, s8);
 
-char *func_0886DE78(Unk08A62C7C *arg0, s32 arg1, s32 arg2) {
+char *func_0886DE78(Unk08A62C7C *arg0, s32 arg1, u16 arg2) {
     s32 i;
     char *p;
     Entry *e;

@@ -36,7 +36,7 @@ extern void func_08821A10(Unk089CBBEC *, s32, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern int sprintf(char *, char *, ...);
 extern int strcpy(char *, char *);
-extern void func_08892148(Unk08A631A8 *, s16, s16, s32, char *, ...);
+extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_08821924(Unk089CBBEC *, s32);
 
 void func_0882232C(Unk089CBBEC *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4, u16 y) {
@@ -45,7 +45,7 @@ void func_0882232C(Unk089CBBEC *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4, u1
     s32 n;
     s32 i;
     s8 c;
-    s32 w;
+    s8 w;
     char *label;
     s16 x = arg4;
     s16 x2;

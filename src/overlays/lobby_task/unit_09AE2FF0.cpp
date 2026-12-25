@@ -30,7 +30,7 @@ extern s32 D_0899D1A8[][6];
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_0884FBA4(Unk089CC438 *, u32);
-extern s32 func_088507F4(Unk089CC438 *, s32);
+extern s32 func_088507F4(Unk089CC438 *, u16);
 extern s32 func_0885DD38(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern s32 func_0885E718(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);

@@ -5,6 +5,7 @@
 #include "unk_sound.h"
 
 typedef unsigned short u16;
+typedef int s32;
 typedef short s16;
 
 typedef struct {
@@ -14,7 +15,7 @@ typedef struct {
 
 extern Entry D_0899D1A2[];
 
-extern void func_08885E3C(Unk08A62D90 *arg0, s16 arg1);
+extern void func_08885E3C(Unk08A62D90 *arg0, s32 arg1);
 
 void func_088860A0(Unk08A62D90 *arg0, u16 arg1) {
     switch (D_0899D1A2[arg1].unk0) {

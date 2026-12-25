@@ -187,7 +187,7 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern void func_088AB500(u8 *, u8 *, Pkt *);
-extern u16 func_088C77D8(s32, s32);
+extern u16 func_088C77D8(s32, u8);
 extern void func_09AD10A0_game_task(Unk09AC46B0 *, u8 *);
 extern void func_09AD6150_game_task(UnkObj_A *);
 extern void func_09ACF570_game_task(UnkObj_A *, s32);

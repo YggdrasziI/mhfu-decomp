@@ -18,9 +18,9 @@ typedef struct {
     u16 hA;
 } Entry;
 
-extern u8 func_08850C9C(Unk089CC438 *, u16);
+extern u8 func_08850C9C(Unk089CC438 *, s32);
 
-s32 func_088507F4(Unk089CC438 *arg0, s32 arg1) {
+s32 func_088507F4(Unk089CC438 *arg0, u16 arg1) {
     char *base = (char *)&arg0->unk4A0;
     Entry *e;
 

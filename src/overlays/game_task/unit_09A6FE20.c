@@ -12,12 +12,12 @@ typedef float f32;
 
 extern Unk09A1DAEC *D_09A1DAEC;
 
-u16 func_09A6FEE0_game_task(UnkObj_A *, f32 *, u16 *, u8 *, s32);
+u16 func_09A6FEE0_game_task(UnkObj_A *, f32 *, u16 *, u8 *, u8);
 void func_088D64E0(UnkObj_A *, s32);
 void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
-void func_088AB6D0(Unk09A1DAEC *, s32, void *);
+void func_088AB6D0(Unk09A1DAEC *, u8, void *);
 
-void func_09A6FE20_game_task(UnkObj_A *p, s32 a1) {
+void func_09A6FE20_game_task(UnkObj_A *p, u8 a1) {
     u8 msg[8];
     f32 pos[5];
     u16 h;

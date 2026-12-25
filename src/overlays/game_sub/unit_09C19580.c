@@ -16,7 +16,7 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
-extern s32 func_08850044(Unk089CC438 *, s32, s32);
+extern s32 func_08850044(Unk089CC438 *, u8, s32);
 extern s32 func_09C1A820_game_sub(Unk09CFB798 *, u8, u8);
 extern u8 func_09C1A8B8_game_sub(Unk09CFB798 *, u8, s32);
 extern s32 func_09C1A900_game_sub(Unk09CFB798 *);

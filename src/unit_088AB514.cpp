@@ -74,11 +74,11 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern void func_088AB4DC(u8, s32, s32, s32, Msg *);
+extern void func_088AB4DC(u8, u8, u8, s32, Msg *);
 
-void func_088AB514(Unk09A1DAEC *arg0, s32 arg1, void *arg2) {
+void func_088AB514(Unk09A1DAEC *arg0, u8 arg1, void *arg2) {
     Msg msg;
-    s32 size;
+    u8 size;
     u8 idx;
 
     if ((bool) (*(s32 *)(D_08A631A0 + 0xF7A57C) & 1) == 0) {

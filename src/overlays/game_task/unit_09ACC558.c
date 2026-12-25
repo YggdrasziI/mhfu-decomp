@@ -12,7 +12,7 @@ typedef unsigned char u8;
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern u8 func_09AD8338_game_task(void);
+extern u8 func_09AD8338_game_task(UnkObj_A *);
 
 void func_09ACC558_game_task(Unk09AC46B0 *p)
 {
@@ -23,7 +23,7 @@ void func_09ACC558_game_task(Unk09AC46B0 *p)
     p->unk523 = 0;
     p->unk54A = 0;
     if (p->unk521 & 2) {
-        if (func_09AD8338_game_task() == 1) {
+        if (func_09AD8338_game_task((UnkObj_A *)p) == 1) {
             if (p->unk524 < 6) {
                 p->unk524 += 1;
                 p->unk444 += e[4];

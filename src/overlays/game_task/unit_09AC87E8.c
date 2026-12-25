@@ -8,10 +8,10 @@
 #pragma optimize_for_size off
 typedef unsigned char u8;
 
-extern void func_09AC8818_game_task(UnkObj_A *self);
+extern void func_09AC8818_game_task(UnkObj_A *, int, int);
 
 void func_09AC87E8_game_task(UnkObj_A *self, int arg1, int arg2) {
     self->unk769 = 0;
-    func_09AC8818_game_task(self);
+    func_09AC8818_game_task(self, arg1, arg2);
     self->unk4B7 = 1;
 }

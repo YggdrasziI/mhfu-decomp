@@ -16,7 +16,7 @@ typedef unsigned int u32;
 extern Unk09C121B0 *D_09C121B0;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern void func_09AB46A8(Unk09C121B0 *, u8);
-extern void func_088DE3D4(Unk09A4F0D0 *, u8);
+extern void func_088DE3D4(Unk09A4F0D0 *, s32);
 extern void func_09AB2B40(Unk09C121B0 *, u8);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
@@ -29,7 +29,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
 void func_0886A648(Unk08A62C7C *arg0) {
     s32 i;
     u8 a;
-    u8 b;
+    s32 b;
 
     for (i = 0; i < 2; i++) {
         if (get_entry(D_09C121B0, i) == 0) {

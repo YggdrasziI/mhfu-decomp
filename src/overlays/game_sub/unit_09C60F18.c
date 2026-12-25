@@ -23,12 +23,12 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern f32 D_09CE8FE8_game_sub[];
 extern UnkRec1D0_A D_09BB89B0[];
 extern u8 func_08865BAC(UnkObj_A *);
-extern char *func_09C647B8_game_sub(UnkObj_A *, s32, s32);
+extern char *func_09C647B8_game_sub(UnkObj_A *, u8, s32);
 extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern void func_08865F24(UnkObj_A *, char *, s16);
-extern void func_09C60CA0_game_sub(UnkObj_A *, s32, s32, s32, s32, f32);
+extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, s32, f32);
 
-void func_09C60F18_game_sub(UnkObj_A *p, s32 a, s32 b) {
+void func_09C60F18_game_sub(UnkObj_A *p, u8 a, s32 b) {
     char *o;
     Unk09D19760 *g;
 

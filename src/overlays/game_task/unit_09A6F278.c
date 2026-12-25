@@ -14,9 +14,9 @@ typedef signed int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 func_088564F8(Unk089CC438 *);
-extern u8 func_09A6F168_game_task(s32, s32);
+extern u8 func_09A6F168_game_task(s32, u8);
 
-u8 func_09A6F278_game_task(s32 arg0, s32 arg1) {
+u8 func_09A6F278_game_task(s32 arg0, u8 arg1) {
     u16 id = D_089CC438->unk6AF0E;
     if (id == func_088564F8(D_089CC438)) {
         return 0;

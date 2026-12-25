@@ -272,16 +272,16 @@ extern void func_09B66FE0_game_task(Unk09C18FD0 *);
 extern void func_09A6D0F0_game_task(Obj *);
 extern void func_09A70160_game_task(Obj *);
 extern void func_09A6CF28_game_task(Obj *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, u8);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865CB8(Obj *, s32, s32);
-extern s32 func_088568AC(Unk089CC438 *, u16);
+extern s32 func_088568AC(Unk089CC438 *, s32);
 extern s32 func_088D777C(Obj *, s32, s16);
 extern s32 func_088D72A4(Obj *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_09B66D50_game_task(Unk09C18FD0 *, u8, u8, u16, Vec4 *);
 extern void func_09B66E30_game_task(Unk09C18FD0 *, u8, u8, u16, Vec4 *);
-extern void func_09BB11B0_game_task(Obj *, s32, u8);
-extern void func_09BB0CD8_game_task(Obj *, s32);
+extern void func_09BB11B0_game_task(Obj *, u8, u8);
+extern void func_09BB0CD8_game_task(Obj *, u8);
 
 void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
     u8 type;
@@ -592,7 +592,7 @@ void func_09A719B0_game_task(Obj *o, char *pkt, s32 idx) {
     case 10: {
         P10 *p = (P10 *)pkt;
         Obj *t;
-        s32 c;
+        u8 c;
 
         o->h424 = p->h18;
         if (!(o->h424 & 0x2000)) {

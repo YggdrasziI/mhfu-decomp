@@ -93,12 +93,12 @@ extern void func_09CB8DD0_game_sub(s32, s32);
 extern void func_09C7BBA8_game_sub(UnkObj_A *, s32, u8, u8, float, s16, u8);
 extern void func_09C58D68_game_sub(UnkObj_A *, s16, u8, u8, s32, float);
 extern void func_09C58FA0_game_sub(UnkObj_A *, s16, u8, u8, s32, float);
-extern void func_09C60CA0_game_sub(UnkObj_A *, s32, s32, s32, s32, float);
+extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, s32, float);
 extern void func_08865F24(UnkObj_A *, s32, s16);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_09C60F18_game_sub(UnkObj_A *, s32, s32);
-extern void func_09CB1C58_game_sub(UnkObj_A *, s32, float);
+extern void func_09C60F18_game_sub(UnkObj_A *, u8, s32);
+extern void func_09CB1C58_game_sub(UnkObj_A *, u8, float);
 extern void func_09C6A498_game_sub(UnkObj_A *);
 
 void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, char *src, UnkObj_A *obj, s32 h)

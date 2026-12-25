@@ -17,7 +17,7 @@ typedef float f32;
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G D_09AAD6E0_download_task
 extern void func_09A96610_download_task(Unk09B950F0 *);
-extern void func_09A7A5B8_download_task(s32, f32, f32, f32, f32, s32, s32);
+extern void func_09A7A5B8_download_task(u16, f32, f32, f32, f32, s32, s32);
 
 void func_09A82A60_download_task(Unk09B950F0 *obj) {
     f32 x;

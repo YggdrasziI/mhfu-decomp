@@ -15,7 +15,7 @@ typedef struct Vec Vec;
 
 u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
-u8 func_09AD9A10_game_task(UnkObj_A *, s32, u8);
+u8 func_09AD9A10_game_task(UnkObj_A *, u16, u8);
 void func_09B4E4C8_game_task(Unk09AC46B0 *o, u8 k);
 void func_09B4E768_game_task(Unk09AC46B0 *o);
 s16 func_09B4E2F0_game_task(Unk09AC46B0 *o);

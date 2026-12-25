@@ -23,7 +23,7 @@ extern s32 func_09A87C58_download_task(u16);
 extern void func_09A81018_download_task(void);
 extern void func_09A82480_download_task(u16, char *, char *, char *, u8);
 extern void func_09A82560_download_task(u16, u16);
-extern void func_09A81BC8_download_task(u8 *, s32, s32, s32, s32, s32, s32, s32, s16);
+extern void func_09A81BC8_download_task(u8 *, s32, s32, s32, s32, s32, s32, s16, s16);
 
 /* Reads the page `text` in several calls. Returns 0 or 1 while it works, 2 at the end. */
 s32 func_09A88130_download_task(char *text, u16 arg1, s32 arg2) {

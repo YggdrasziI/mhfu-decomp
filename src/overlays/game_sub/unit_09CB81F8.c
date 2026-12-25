@@ -61,7 +61,7 @@ extern void func_09BB70C8(char *, s32, Vec *, f32 *, s16 *);
 extern void func_08860648(UnkObj_A_80_110 *);
 extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
-extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
 extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s16);
 
@@ -224,7 +224,7 @@ void func_09CB81F8_game_sub(Obj *o) {
         break;
     }
     func_088629DC(o->base.unk2C, mode & 0xFFFF, col.r, col.g, col.b);
-    func_08862800(o->base.unk2C, mode & 0xFFFF, col.r, col.g, col.b);
+    func_08862800(o->base.unk2C, mode, col.r, col.g, col.b);
     func_08862BB8(o->base.unk2C, mode & 0xFFFF, col.a);
     func_0886477C(o->base.unk2C, o->base.unk34, o->base.unk30, mode);
     *D_089CC000 = 0xDBFF8007;

@@ -22,7 +22,7 @@ typedef struct {
 
 extern Unk09A1DAEC *D_09A1DAEC;
 
-extern void func_088AB514(Unk09A1DAEC *, s32, void *);
+extern void func_088AB514(Unk09A1DAEC *, u8, void *);
 
 void func_08870A2C(Unk08A62C7C *arg0, char *arg1, UnkObj_A *arg2) {
     Msg m;

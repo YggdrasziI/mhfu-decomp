@@ -12,7 +12,7 @@ typedef int s32;
 
 extern "C" {
 
-extern void func_09B672F8_game_task(Unk09C18FD0_502C *, s32);
+extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 
 void func_09B69988_game_task(Unk09C18FD0_502C *obj) {
     obj->vfunc_24();
@@ -31,7 +31,7 @@ void func_09B699B8_game_task(Unk09C18FD0_502C *obj) {
 }
 
 void func_09B699C8_game_task(Unk09C18FD0_502C *arg0, s32 arg1) {
-    func_09B672F8_game_task((Unk09C18FD0_502C *)(s32)arg0, arg1);
+    func_09B672F8_game_task((Unk09C18FD0_502C *)(s32)arg0);
 }
 
 }

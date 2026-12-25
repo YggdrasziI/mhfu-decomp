@@ -11,12 +11,12 @@ typedef unsigned char u8;
 extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
-extern u8 func_09AD8338_game_task(void);
+extern u8 func_09AD8338_game_task(UnkObj_A *);
 
 u8 *func_09ABB328_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
-        if (func_09AD8338_game_task() != 1) {
+        if (func_09AD8338_game_task((UnkObj_A *)self) != 1) {
             for (;;) {
                 if (p[0] == 0x43 && p[1] == 1) {
                     break;

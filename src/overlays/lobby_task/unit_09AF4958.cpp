@@ -28,7 +28,7 @@ extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
-extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Unk09D19760_19030_0 *func_09C30ED8(Unk09D19760 *);
 extern void func_09C56ED8(Unk09D19760_19030_0 *);
 extern u8 func_09AF5210_lobby_task(Unk09D19760_19030_0 *);
@@ -102,7 +102,7 @@ static inline void link(Unk09D19760 *g, Unk09D19760_19030_0 *o) {
     g->unk19030.unk4++;
 }
 
-void func_09AF4958_lobby_task(char *src, s32 joint, u8 kind) {
+void func_09AF4958_lobby_task(char *src, s16 joint, u8 kind) {
     Unk09D19760_19030_0 *o;
 
     o = func_09C30ED8(D_09D19760);

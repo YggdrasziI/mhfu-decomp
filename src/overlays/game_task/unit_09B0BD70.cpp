@@ -13,6 +13,7 @@
 #pragma exceptions off
 
 typedef unsigned char u8;
+typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 typedef float f32;
@@ -26,7 +27,7 @@ typedef struct Vec {
 
 extern "C" {
 extern void func_09AC5228_game_task(Unk09AC46B0 *, s32, s32, s32);
-extern u8 func_09AD9A10_game_task(Unk09AC46B0 *, s32, u8);
+extern u8 func_09AD9A10_game_task(Unk09AC46B0 *, u16, u8);
 extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 }
 

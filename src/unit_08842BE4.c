@@ -25,15 +25,15 @@ extern u16 D_0893B5F4;
 extern u16 D_0893B5F6;
 
 extern u8 func_088DAB94(UnkObj_A *, s16);
-extern void func_0882B624(Unk089CBBEC *, u16, u16, s32, s32, s32, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 
 void func_08842BE4(Unk089CBBEC *arg0, u8 arg1) {
     UnkObj_A *p = arg0->unk530;
-    s32 r;
+    u8 r;
     u16 x;
     u16 y;
-    s32 g;
-    s32 b;
+    u8 g;
+    u8 b;
     s32 n;
     s32 sel;
     s32 mode;

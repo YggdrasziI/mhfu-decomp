@@ -45,7 +45,7 @@ extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_09A99ED8_game_task(Unk09A652A0 *);
 extern void func_088862A8(Unk08A62D90 *, s32);
-extern void func_08885E3C(Unk08A62D90 *, s16);
+extern void func_08885E3C(Unk08A62D90 *, s32);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 

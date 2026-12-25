@@ -26,10 +26,10 @@ extern void func_08821A10(Unk089CBBEC *, s32, s32);
 extern s8 func_088D8DF4(char *, s32);
 extern u8 func_09AE99E8(Unk09B22D70_A888 *, u8);
 extern s8 func_09AE9818(Unk09B22D70_A888 *, u8, char *, char *);
-extern void func_0881B5F8(Unk089CBBEC *, char *, s32, s32, u8 *);
+extern void func_0881B5F8(Unk089CBBEC *, char *, s32, s16, u8 *);
 extern void func_08821924(Unk089CBBEC *, s32);
 
-void func_08838894(Unk089CBBEC *arg0, char *arg1, u8 *arg2, s32 arg3, s32 arg4) {
+void func_08838894(Unk089CBBEC *arg0, char *arg1, u8 *arg2, s32 arg3, s16 arg4) {
     u8 buf[6];
     s32 i;
     u8 *e;

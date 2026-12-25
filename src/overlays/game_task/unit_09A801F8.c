@@ -18,7 +18,7 @@ typedef struct {
 extern void func_09A77750_game_task(Unk09A652A0 *, u8);
 extern s32 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
 extern s8 func_09A85910_game_task(Unk09A652A0 *);
-extern void func_09A7E9A0_game_task(Unk09A652A0 *p, Vec *pos, s32 x);
+extern void func_09A7E9A0_game_task(Unk09A652A0 *p, Vec *pos, u8 x);
 extern s32 func_09A7C9F8_game_task(Unk09A652A0 *);
 extern s32 func_09A806C0_game_task(Unk09A652A0 *);
 

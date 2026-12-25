@@ -22,7 +22,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A1DAEC *D_09A1DAEC;
 
 void func_0884860C(Unk089CBBEC *arg0, char *arg1);
-void func_088AB6D0(Unk09A1DAEC *, s32, void *);
+void func_088AB6D0(Unk09A1DAEC *, u8, void *);
 s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 void func_0884853C(Unk089CBBEC *, s32, s32);
 

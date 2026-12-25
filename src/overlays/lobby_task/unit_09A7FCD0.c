@@ -6,8 +6,8 @@
 
 typedef int s32;
 
-extern s32 func_09A80440_lobby_task(Unk09B23698 *, s32);
+extern char *func_09A80440_lobby_task(Unk09B23698 *);
 
-void func_09A7FCD0_lobby_task(Unk09B23698 *arg0, s32 arg1) {
-    func_09A80440_lobby_task(arg0, arg1);
+char *func_09A7FCD0_lobby_task(Unk09B23698 *arg0) {
+    return func_09A80440_lobby_task(arg0);
 }

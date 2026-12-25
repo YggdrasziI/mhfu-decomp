@@ -70,7 +70,7 @@ extern u8 D_09CE9E49_game_sub[];
 extern u8 D_09CE9E4A_game_sub[];
 
 extern void func_088144B4(Unk089CBBE4 *arg0, Mtx *arg1, float, float, float, float);
-extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, s32 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, s32 arg4, Col arg5);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -141,7 +141,7 @@ void func_09C6CD50_game_sub(Obj *o, Obj2 *arg1) {
     Mtx m;
     Mtx proj;
     Part *part;
-    s16 mode;
+    s32 mode;
     f32 s;
     Unk089CBBE4 *cam;
     Unk089CC438 *g;

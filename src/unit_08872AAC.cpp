@@ -26,7 +26,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A1DAEC *D_09A1DAEC;
 extern void func_08813D40(Unk089CBBE4 *);
-extern void func_088AB514(Unk09A1DAEC *, s32, Msg *);
+extern void func_088AB514(Unk09A1DAEC *, u8, Msg *);
 }
 
 static inline bool is_own(UnkObj_A *obj) {

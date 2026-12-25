@@ -22,9 +22,9 @@ extern void func_088AFE90(s32, u16);
 extern void func_088AFFD0(s32);
 extern s32 func_088B012C(s32);
 extern void func_088B01BC(u8, char *);
-extern void func_088B0010(s32, u16);
+extern void func_088B0010(s32, s32);
 
-void func_088B25B4(Id *arg0, char *arg1, u16 arg2) {
+void func_088B25B4(Id *arg0, char *arg1, s32 arg2) {
     s32 h;
     Id id;
 

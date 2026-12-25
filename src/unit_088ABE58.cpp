@@ -45,7 +45,7 @@ void func_088DBE70(Unk09A4F0C4 *, s32);
 void func_08865D84(UnkObj_A *);
 u8 func_08865CB8(UnkObj_A *, s32, s32);
 s32 func_08872ED4(Unk08A62C7C *, s32);
-void func_088AB6D0(Unk09A1DAEC *, s32, void *);
+void func_088AB6D0(Unk09A1DAEC *, u8, void *);
 
 inline bool clearBit(u8 *f, u8 n) {
     bool set = (*f & (1 << n)) != 0;

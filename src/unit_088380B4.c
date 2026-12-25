@@ -34,7 +34,7 @@ extern char D_0893B310[];
 extern s32 func_0885AED0(Unk08A62C50 *, u16);
 extern s32 func_0885C33C(Unk08A62C50 *, u16);
 extern s32 func_0885C3DC(Unk08A62C50 *, u16);
-extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_08892004(Unk08A631A8 *, char *, ...);

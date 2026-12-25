@@ -32,14 +32,14 @@ typedef struct {
 
 typedef struct {
     s32 len;
-    s16 size;
+    u16 size;
     char *data;
 } Buf;
 
 extern Peer D_09A1FC5C[16];
 extern Buf D_09A1FC50;
 
-extern s32 func_088AAF28(s32, u8 *, u16 *, void *, s32);
+extern s32 func_088AAF28(s32, u8 *, u16 *, void *, s16);
 extern u32 func_088AD12C(u32);
 extern int memcmp(void *, void *, int);
 extern void memcpy(void *, const void *, s32);

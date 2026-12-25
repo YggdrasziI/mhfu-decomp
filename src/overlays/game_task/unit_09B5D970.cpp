@@ -31,7 +31,7 @@ extern "C" {
 void func_09AD8778_game_task(Unk09AC46B0 *o, u8 a);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09ACD390_game_task(Unk09AC46B0 *o, s32 a1, Vec *v, f32 f);
-s32 func_09ACF618_game_task(Unk09AC46B0 *o, s32 step, s32 max, s16 period);
+s32 func_09ACF618_game_task(Unk09AC46B0 *o, s32 step, s16 max, s16 period);
 void func_09AD4E58_game_task(Unk09AC46B0 *o);
 
 void func_09B5D970_game_task(Unk09AC46B0 *obj, u16 kind) {
@@ -51,7 +51,7 @@ void func_09B5D970_game_task(Unk09AC46B0 *obj, u16 kind) {
     case 1:
         func_09ACD390_game_task(obj, 11, &v, 1.0f);
         if (kind == 2) {
-            func_09ACF618_game_task(obj, 1, (s32)(0.6f * (f32)obj->unk41E), 10);
+            func_09ACF618_game_task(obj, 1, (0.6f * (f32)obj->unk41E), 10);
         }
         if (--obj->unk414 <= 0) {
             obj->unk1D5++;

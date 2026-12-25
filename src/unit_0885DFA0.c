@@ -46,7 +46,7 @@ extern Rec D_0894E628[];
 extern Unk08A62C50 *D_08A62C50;
 extern Unk089CC438 *D_089CC438;
 
-extern u8 func_0885C5CC(Unk08A62C50 *, s32);
+extern u8 func_0885C5CC(Unk08A62C50 *, u16);
 extern s32 func_0885AED0(Unk08A62C50 *, u16);
 extern s32 func_0885C33C(Unk08A62C50 *, u16);
 extern s32 func_08857A80(Unk089CC438 *, u16);

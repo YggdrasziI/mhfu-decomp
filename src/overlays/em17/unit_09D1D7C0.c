@@ -12,7 +12,7 @@ typedef int s32;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern void func_09AD0548(Unk09AC46B0 *, s32);
+extern void func_09AD0548(Unk09AC46B0 *);
 extern void func_09AC92B0(Unk09AC46B0 *p, s32 a, s32 b);
 
 static inline s32 func_test(u16 id) {
@@ -44,7 +44,7 @@ static inline u16 get_id(Unk09AC46B0 *p) {
 }
 
 void func_09D1D7C0_em17(Unk09AC46B0 *p, s32 a1) {
-    func_09AD0548(p, a1);
+    func_09AD0548(p);
     if (p->unk1E8 == 0x16) {
         func_09AC92B0(p, 0, 0);
     } else if (get_id(p) == 0xA8) {

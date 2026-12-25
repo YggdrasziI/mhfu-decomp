@@ -36,7 +36,7 @@ extern void func_08821924(Unk089CBBEC *, s32);
 extern u8 func_08823960(Unk089CBBEC *, s32, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_08890DFC(Unk08A631A8 *, s32, s16);
+extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_08892004(Unk08A631A8 *, char *, ...);
 
 static inline s16 lowbit(u16 x) {
@@ -50,7 +50,7 @@ static inline s16 lowbit(u16 x) {
     return -1;
 }
 
-void func_088232A0(Unk089CBBEC *arg0, s32 arg1, s16 arg2, u16 arg3, s32 arg4) {
+void func_088232A0(Unk089CBBEC *arg0, s32 arg1, u16 arg2, u16 arg3, s32 arg4) {
     s32 s3;
     char *e;
     s32 idx;

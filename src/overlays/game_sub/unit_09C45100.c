@@ -78,7 +78,7 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09C343B0_game_sub(Unk09D19760 *, u16);
 extern void func_09C59258_game_sub(Vec *, u8, s32);
 extern void func_09C5F6E0_game_sub(Unk09A652A0 *, s16, u8, s16);
-extern void func_09C60CA0_game_sub(Unk09A652A0 *, s32, s32, s32, void *, float);
+extern void func_09C60CA0_game_sub(Unk09A652A0 *, u8, s32, s16, void *, float);
 extern void func_09C6B460_game_sub(Unk09A652A0 *, s32);
 extern void func_09C6EF18_game_sub(Unk09A652A0 *, s32, s32);
 extern void func_09C6F068_game_sub(float, Unk09A652A0 *, s32, s32, s32, s32);
@@ -86,7 +86,7 @@ extern void func_09C6F668_game_sub(Unk09A652A0 *, s32, float);
 extern void func_09C75620_game_sub(Unk09A652A0 *, u8, s32, float);
 extern void func_09C8A668_game_sub(Unk09A652A0 *, u8, u8, float);
 extern s32 func_09CADE18_game_sub(s32, UnkObj_A_50 *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
-extern void func_09CB1C58_game_sub(Unk09A652A0 *, s32, float);
+extern void func_09CB1C58_game_sub(Unk09A652A0 *, u8, float);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

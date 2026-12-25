@@ -12,8 +12,8 @@ typedef struct {
     u16 x;
     u16 y;
     u8 pad4[0x24 - 0x1C];
-    s16 tx;
-    s16 ty;
+    u16 tx;
+    u16 ty;
     u8 font;
     u8 pad11[0x28 - 0x11];
 } Box;
@@ -25,7 +25,7 @@ extern s32 func_08896C58(Unk089CBBEC *, u8, u8);
 extern void func_08896EB8(Unk089CBBEC *, Box *, s32, s32, s32, s32);
 extern void func_08890E40(Unk08A631A8 *, s32);
 extern char *func_08896CA0(Unk089CBBEC *, u8, u8, u8);
-extern void func_08892148(Unk08A631A8 *, s32, s32, s8, char *, ...);
+extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_0882DCA0(Unk089CBBEC *, u16, s32, s32, s32, s32);
 extern void func_0882FE34(Unk089CBBEC *, u16, u16, u16, u16);
 

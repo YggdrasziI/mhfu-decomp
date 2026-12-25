@@ -214,7 +214,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_09C85818_game_sub(Obj *);
 extern void func_09C85760_game_sub(Obj *);
-extern void func_09C60E48_game_sub(s32 a, s32 b, u8 c, Vec *pos, f32 f);
+extern void func_09C60E48_game_sub(s32 a, u8 b, u8 c, Vec *pos, f32 f);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 

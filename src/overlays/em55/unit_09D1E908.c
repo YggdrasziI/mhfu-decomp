@@ -30,8 +30,8 @@ extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09C9BAF0(UnkObj_A *p, s32 b, f32 f);
 extern void func_09C9BD10(Vec *pos, s32 a, s32 b, f32 f, s32 c);
 extern void func_09D1E560_em55(Unk09AC46B0 *p);
-extern void func_09D1E6E0_em55(Unk09AC46B0 *p, s32 k, u8 type, f32 scale, s32 flags);
-extern void func_09D1E888_em55(Unk09AC46B0 *p, s32 a);
+extern void func_09D1E6E0_em55(Unk09AC46B0 *p, s16 k, u8 type, f32 scale, s32 flags);
+extern void func_09D1E888_em55(Unk09AC46B0 *p, s16 a);
 
 static inline void rot_yp(float *pa, Vec *v) {
     asm {

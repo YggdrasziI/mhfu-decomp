@@ -62,7 +62,7 @@ extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_0884D7C8(Unk089CC01C *, s16, s32);
-extern void func_08882BB8(Unk08A62D8C *, s32, s32);
+extern void func_08882BB8(Unk08A62D8C *, s32, s16);
 extern void func_08882E24(Unk08A62D8C *, s32, u16, s32);
 extern s32 func_08882F64(Unk08A62D8C *, s32);
 extern u16 func_08886048(Unk08A62D90 *);

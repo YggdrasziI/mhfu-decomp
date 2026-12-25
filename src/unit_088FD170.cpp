@@ -69,7 +69,7 @@ extern s32 memcmp(void *, void *, s32);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_0884FF4C(Unk089CC438 *, u8);
-extern s32 func_08850044(Unk089CC438 *, s32, s32);
+extern s32 func_08850044(Unk089CC438 *, u8, s32);
 extern u8 func_08854BEC(Unk089CC438 *, s32);
 extern u8 func_08854C5C(Unk089CC438 *, s32);
 extern u8 func_08855038(Unk089CC438 *);

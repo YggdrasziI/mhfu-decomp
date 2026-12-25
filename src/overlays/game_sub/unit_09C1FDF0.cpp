@@ -82,7 +82,7 @@ extern u8 D_09B05D88;
 extern u8 D_09B05D90;
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
-extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, s32);
+extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_09A7BA50(Unk09B22D70 *, s32);
 extern u8 func_09C27528_game_sub(Unk09CFBBC8 *);
 extern s32 func_09C1F368_game_sub(Unk09CFB898 *);
@@ -93,7 +93,7 @@ s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
     Unk09CFBBC8 *obj = arg0;
     s32 ret;
     u16 btn;
-    s32 n;
+    u8 n;
     u8 c;
     u8 t;
     u32 i;

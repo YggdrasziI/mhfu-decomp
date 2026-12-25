@@ -169,7 +169,7 @@ extern s32 func_09A83460_game_task(Obj *, s32, s32, s32);
 extern s32 func_09A83870_game_task(Obj *, s32, s32, s32);
 extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u8 func_09A84A10_game_task(Obj *);
-extern u8 func_09A6F278_game_task(Obj *, s32);
+extern u8 func_09A6F278_game_task(Obj *, u8);
 extern u8 func_09C411A8(Unk09D1A060 *, Vec *);
 extern Ent *func_09A84AF0_game_task(Obj *, Obj *);
 extern u8 func_09A87328_game_task(Obj *, Obj *);

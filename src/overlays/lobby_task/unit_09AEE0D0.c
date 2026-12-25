@@ -28,11 +28,11 @@ extern s16 func_08850E58(Unk089CC438 *);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern void func_0882BBE8(Unk089CBBEC *, u16, u16, u8 *, s32);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, s32);
-extern void func_08890E38(Unk08A631A8 *, s32);
+extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
 /* Page box with its two arrows and the "current/count" text, shown for two pages or more. */
-void func_09AEE0D0_lobby_task(s32 idx, u16 page, s32 color, s32 alpha) {
+void func_09AEE0D0_lobby_task(s32 idx, u16 page, s8 color, s32 alpha) {
     u8 col[4];
     u16 *px;
     u16 *py;

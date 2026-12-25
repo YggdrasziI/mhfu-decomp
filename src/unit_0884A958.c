@@ -21,7 +21,7 @@ extern void func_0884AE14(Unk089CBBEC *, s16);
 extern void func_08832B98(Unk089CBBEC *, s32);
 extern void func_0884AAD0(Unk089CBBEC *, s32, s32, s32, f32, u8);
 extern void func_0884AB78(Unk089CBBEC *, s32, s32, s32, f32, u8);
-extern void func_0884AC20(Unk089CBBEC *, u16, u16, s16, f32, u8);
+extern void func_0884AC20(Unk089CBBEC *, s16, s16, s16, f32, u8);
 
 void func_0884A958(Unk089CBBEC *arg0) {
     f32 scale;

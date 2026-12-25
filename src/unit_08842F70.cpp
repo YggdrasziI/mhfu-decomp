@@ -56,7 +56,7 @@ extern u8 func_08844578(Unk089CBBEC *, UnkObj_A *);
 extern void func_0882900C(Unk089CBBEC *, f32 *, f32 *, f32 *, u16);
 extern void func_0884424C(Unk089CBBEC *, s32, f32, f32, f32);
 extern s32 func_08844654(Unk089CBBEC *, UnkObj_A *);
-extern void func_0882C11C(Unk089CBBEC *, u16, u16, s32, s32, s32, s32, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
 extern void func_0884558C(Unk089CBBEC *, s16, s16, s16, s16, s16, s16, s16, s16, u8);
 extern s32 func_088446CC(Unk089CBBEC *, u16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
@@ -137,10 +137,10 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
     if ((u8)func_08844654(arg0, (UnkObj_A *)p) == 1) {
         if (arg3 == 0) {
             func_08832B98(arg0, 0);
-            func_0882C11C(arg0, bx, by, (s32)(152.0f * scale), (s32)(152.0f * scale), 0xFF, 0xFF, 0xFF, 0xC8, D_0893B5FC[arg0->unk578]);
+            func_0882C11C(arg0, bx, by, (152.0f * scale), (152.0f * scale), 0xFF, 0xFF, 0xFF, 0xC8, D_0893B5FC[arg0->unk578]);
             func_08832B98(arg0, 1);
         } else {
-            func_0882C11C(arg0, bx, by, (s32)(152.0f * scale), (s32)(152.0f * scale), 0xFF, 0xFF, 0xFF, 0xC8, D_0893B608[arg0->unk578]);
+            func_0882C11C(arg0, bx, by, (152.0f * scale), (152.0f * scale), 0xFF, 0xFF, 0xFF, 0xC8, D_0893B608[arg0->unk578]);
         }
     } else {
         x = 150.0f * (p->unk260 * arg0->unk564);

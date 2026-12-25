@@ -70,7 +70,7 @@ extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern s32 func_09B62818_game_task(Unk09AC46B0 *);
 extern s32 func_09B62848_game_task(Unk09AC46B0 *);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
-extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, u8);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);

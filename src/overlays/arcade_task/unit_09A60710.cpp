@@ -112,7 +112,7 @@ extern void func_09A6B790_arcade_task(C *, s32);
 extern void func_09A6CA08_arcade_task(C *);
 extern void func_09A6CA70_arcade_task(C *, char *);
 extern void func_09A6CC38_arcade_task(C *);
-extern void func_09A6D7A8_arcade_task(C *);
+extern void func_09A6D7A8_arcade_task(void);
 extern s32 func_09A6D818_arcade_task(C *);
 extern void func_09A6DC80_arcade_task(C *, s32, s32, s32, s32, s32, u16 *);
 extern char *func_09A6E348_arcade_task(C *, u16);
@@ -149,7 +149,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
     s32 half;
     s8 *cur;
 
-    func_09A6D7A8_arcade_task(self);
+    func_09A6D7A8_arcade_task();
     if (self->state != 6 && func_09A6D818_arcade_task(self) != 0) {
         return;
     }

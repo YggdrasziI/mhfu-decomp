@@ -12,8 +12,8 @@ typedef short s16;
 typedef unsigned short u16;
 
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
-extern void func_09B5AE00_game_task(UnkObj_A *, s32, s32, float);
-extern void func_09B5AD80_game_task(UnkObj_A *, s32, s32, float);
+extern void func_09B5AE00_game_task(UnkObj_A *, s32, u8, float);
+extern void func_09B5AD80_game_task(UnkObj_A *, s32, u8, float);
 
 #define KEY(k) func_08864348((UnkObj_A_80 *)(p + 0x80), 0, k)
 

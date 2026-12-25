@@ -16,7 +16,7 @@ typedef struct {
 void func_09A7E718_game_task(Unk09A652A0 *p);
 void func_09A7E840_game_task(Unk09A652A0 *p, Unk09A652A0 *t);
 void func_09A7E8F0_game_task(Unk09A652A0 *p, Unk09A652A0 *t);
-void func_09A7E9A0_game_task(Unk09A652A0 *p, Vec *pos, s32 x);
+void func_09A7E9A0_game_task(Unk09A652A0 *p, Vec *pos, u8 x);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

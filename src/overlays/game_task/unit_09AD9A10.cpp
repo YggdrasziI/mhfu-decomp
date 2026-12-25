@@ -6,10 +6,11 @@
 
 /* func_09AD9A10_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
+typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern "C" void func_09AD9B50_game_task(UnkObj_A *arg0, s32 arg1, u8 arg2);
+extern "C" void func_09AD9B50_game_task(UnkObj_A *arg0, u16 arg1, u8 arg2);
 extern "C" void func_09ACD460_game_task(UnkObj_A *arg0, void *arg1);
 
 static inline void apply(UnkObj_A *p, f32 *pv, u8 flags) {
@@ -22,7 +23,7 @@ static inline void apply(UnkObj_A *p, f32 *pv, u8 flags) {
     }
 }
 
-extern "C" bool func_09AD9A10_game_task(UnkObj_A *p, s32 arg1, u8 flags) {
+extern "C" bool func_09AD9A10_game_task(UnkObj_A *p, u16 arg1, u8 flags) {
     f32 buf[4];
 
     if (p->unk637 != 0) {

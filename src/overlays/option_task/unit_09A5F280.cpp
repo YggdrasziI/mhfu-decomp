@@ -70,7 +70,7 @@ extern s32 func_0885115C(Unk089CC438 *);
 extern void func_09A5FB60_option_task(char *, s32, s32);
 extern void func_09A5FD10_option_task(char *);
 extern u8 func_09A60448_option_task(char *);
-extern s32 func_09A604A0_option_task(void);
+extern s32 func_09A604A0_option_task(char *p);
 
 static inline s32 busy(void) {
     s32 st = D_089CC01C->unk1C;
@@ -221,7 +221,7 @@ void func_09A5F280_option_task(char *arg0) {
         }
         break;
     case 6:
-        if ((u8)func_09A604A0_option_task() == 1 && (u8)func_088574A4(D_089CC438, 1) == 1) {
+        if ((u8)func_09A604A0_option_task(arg0) == 1 && (u8)func_088574A4(D_089CC438, 1) == 1) {
             func_0884D790(D_089CC01C, 0x10, 1);
             *(s32 *)(arg0 + 0x1C) = 9;
             break;

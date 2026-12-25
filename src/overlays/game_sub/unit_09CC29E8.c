@@ -46,7 +46,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern void func_08862354(Mtx *, char *);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
-extern void func_08862BB8(UnkObj_A_50 *, u16, u32);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088144B4(Unk089CBBE4 *arg0, Mtx *arg1, float, float, float, float);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
@@ -122,7 +122,7 @@ void func_09CC29E8_game_sub(Obj *o) {
     fb = 1.0f - (f32)(u32)o->h3A / 256.0f;
     *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
     D_089CC000++;
-    func_08862BB8(o->base.unk2C, *(u16 *)o->unk34, (u32)(255.0f * o->f40));
+    func_08862BB8(o->base.unk2C, *(u16 *)o->unk34, (255.0f * o->f40));
     func_08862800(o->base.unk2C, *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
     func_088629DC(o->base.unk2C, *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
     func_0886171C(o->base.unk2C, 0, o->base.unk30, *o->unk34);

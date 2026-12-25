@@ -21,7 +21,7 @@ typedef unsigned char u8;
 extern "C" {
 void func_09AD8778_game_task(Unk09AC46B0 *o, u8 a);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-s32 func_09ACF618_game_task(Unk09AC46B0 *o, s32 step, s32 max, s16 period);
+s32 func_09ACF618_game_task(Unk09AC46B0 *o, s32 step, s16 max, s16 period);
 void func_09AD4E58_game_task(Unk09AC46B0 *o);
 
 void func_09B1F6F0_game_task(Unk09AC46B0 *obj, s32 mode) {
@@ -43,7 +43,7 @@ void func_09B1F6F0_game_task(Unk09AC46B0 *obj, s32 mode) {
         break;
     case 2:
         if (mode == 1) {
-            func_09ACF618_game_task(obj, 1, (s32)(0.5f * obj->unk41E), 10);
+            func_09ACF618_game_task(obj, 1, (0.5f * obj->unk41E), 10);
         }
         if (--obj->unk414 <= 0) {
             obj->unk1D5++;

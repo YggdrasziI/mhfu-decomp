@@ -54,13 +54,13 @@ extern u8 func_09A91E08_lobby_task(Unk09B22D70_12BB0 *, u16);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
-extern void func_088915B0(Unk08A631A8 *, s16, s16, s32, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_09A92560_lobby_task(Unk09B22D70_12BB0 *o) {
     Unk089CC438_6A238 *b = &D_089CC438->unk4A0.unk69D98;
     Unk089CBBEC *ui = D_089CBBEC;
     char *s;
-    s32 color;
+    s8 color;
     s32 i;
     u16 x;
     s16 y;

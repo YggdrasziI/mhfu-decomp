@@ -78,7 +78,7 @@ extern Row D_09B0DC10_lobby_task[12];
 extern void func_088144B4(Unk089CBBE4 *, Mtx *, float, float, float, float);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_08862BB8(UnkObj_A_50 *, s32, u32);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
 extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
@@ -298,7 +298,7 @@ void func_09AF91C0_lobby_task(Obj *o) {
             func_08862354(&m, o->mdl + 0x10);
             k = (u16)n;
             func_08862D34((UnkObj_A_50 *)o->mdl, k, 2);
-            func_08862BB8((UnkObj_A_50 *)o->mdl, k, (u32)(255.0f * o->alpha));
+            func_08862BB8((UnkObj_A_50 *)o->mdl, k, (255.0f * o->alpha));
             func_08862800((UnkObj_A_50 *)o->mdl, k, 0xFF, 0xFF, 0xFF);
             func_088629DC((UnkObj_A_50 *)o->mdl, k, 0xFF, 0xFF, 0xFF);
             *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4A000000;

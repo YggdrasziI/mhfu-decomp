@@ -9,10 +9,10 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern void func_08819128(Unk089CBBEC *, s32, s32, s32);
+extern void func_08819128(Unk089CBBEC *, u8, s32, s32);
 
 void func_0881908C(Unk089CBBEC *p) {
-    s32 mode = p->unk5FE;
+    u8 mode = p->unk5FE;
     s32 id = p->unk5FC;
 
     if (mode == 3) {

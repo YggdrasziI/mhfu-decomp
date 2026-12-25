@@ -12,7 +12,7 @@ typedef int s32;
 
 extern "C" {
 
-extern void func_09B672F8(Unk09C18FD0_502C *, s32);
+extern void func_09B672F8(Unk09C18FD0_502C *);
 
 void func_09D29AD0_em14(Unk09C18FD0_502C *obj) {
     obj->vfunc_24();
@@ -31,7 +31,7 @@ void func_09D29B00_em14(Unk09C18FD0_502C *obj) {
 }
 
 void func_09D29B10_em14(Unk09C18FD0_502C *arg0, s32 arg1) {
-    func_09B672F8((Unk09C18FD0_502C *)(s32)arg0, arg1);
+    func_09B672F8((Unk09C18FD0_502C *)(s32)arg0);
 }
 
 }

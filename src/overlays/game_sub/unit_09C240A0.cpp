@@ -34,7 +34,7 @@ typedef struct {
     u16 y;
     u16 w;
     u16 r6[3];
-    s16 tx;
+    u16 tx;
     s16 ty;
     s16 step;
     u16 r16[5];
@@ -72,7 +72,7 @@ extern void func_0882E604(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_0882F4A4(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_0885151C(Unk089CC438 *, u16);
 
 void func_09C240A0_game_sub(u8 mode, u8 col, u8 lv, s8 sel, s8 kind, u8 flag);

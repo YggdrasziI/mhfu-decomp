@@ -61,7 +61,7 @@ extern u8 func_088303A0(Unk089CBBEC *, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851534(Unk089CC438 *, u16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
-extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
+extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, u8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_09A80100_lobby_task(Unk09B23698 *, u16);
 extern u8 func_09A80130_lobby_task(Unk09B23698 *, u16);

@@ -52,7 +52,7 @@ extern char *func_09A63198(Unk09A44C5C *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern void func_0881A8F8(Unk089CBBEC *, s16, s32, u8);
+extern void func_0881A8F8(Unk089CBBEC *, s16, s16, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851528(Unk089CC438 *, s32);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
@@ -62,7 +62,7 @@ extern s32 func_08872D74(Unk08A62C7C *, s32);
 extern s32 func_08872DC4(Unk08A62C7C *, s32);
 extern s16 func_08872DD4(Unk08A62C7C *, s32);
 extern s32 func_08872DE4(Unk08A62C7C *, s32);
-extern s16 func_0886C768(Unk08A62C7C *, s32, s32);
+extern s16 func_0886C768(Unk08A62C7C *, u16, s32);
 extern s32 func_0886E578(Unk08A62C7C *, s32, u16);
 extern int sprintf(char *, char *, ...);
 extern s32 func_0886F78C(Unk08A62C7C *);
@@ -177,7 +177,7 @@ void func_08849D7C(Unk089CBBEC *arg0) {
         break;
     }
     case 2: {
-        s32 n3;
+        u16 n3;
         y = 0x70;
         for (i1 = 0; i1 < 2; i1++) {
             if (func_08872D74(D_08A62C7C, i1) == 1) {

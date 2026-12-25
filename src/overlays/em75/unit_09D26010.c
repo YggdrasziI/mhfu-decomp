@@ -6,8 +6,8 @@
 
 typedef int s32;
 
-extern void func_09D26018_em75(Unk09AC46B0 *, s32);
+extern void func_09D26018_em75(Unk09AC46B0 *);
 
 void func_09D26010_em75(Unk09AC46B0 *arg0, s32 arg1) {
-    func_09D26018_em75(arg0, arg1);
+    func_09D26018_em75(arg0);
 }

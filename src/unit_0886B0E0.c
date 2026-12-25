@@ -37,7 +37,7 @@ extern u16 D_089AC5B4;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0886CADC(char *);
-extern void func_088AB514(Unk09A1DAEC *, s32, Msg *);
+extern void func_088AB514(Unk09A1DAEC *, u8, Msg *);
 extern void func_0886E36C(char *);
 extern s32 func_0886E828(char *, s32);
 extern void func_08872B7C(char *);

@@ -40,7 +40,7 @@ extern char *func_08851528(Unk089CC438 *, u16);
 extern u8 func_09A7FCD8_lobby_task(Unk09B23698 *);
 extern s32 func_09A80100_lobby_task(Unk09B23698 *, s32);
 extern u8 func_09A80130_lobby_task(Unk09B23698 *, s32);
-extern u8 func_0885C5CC(Unk08A62C50 *, s32);
+extern u8 func_0885C5CC(Unk08A62C50 *, u16);
 extern u8 func_09A800E0_lobby_task(Unk09B23698 *, u32);
 extern u8 func_09A7F960_lobby_task(Unk09B23698 *, u16, s8);
 extern s32 func_0885C498(Unk08A62C50 *, s32);

@@ -22,9 +22,9 @@ extern void func_08865A64(char *, s32);
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
-extern s16 func_08831FF8(Unk089CBBEC *, char *, u16, s32, u8, s32);
+extern s16 func_08831FF8(Unk089CBBEC *, char *, u16, s32, u8, s16);
 extern void func_088D8900(char *);
-extern void func_08885E3C(Unk08A62D90 *, s16);
+extern void func_08885E3C(Unk08A62D90 *, s32);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s32);
 
 /* Two animations; gives the item +0x692 at frame 120, then goes back to idle. */

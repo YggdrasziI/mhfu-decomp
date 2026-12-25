@@ -38,8 +38,8 @@ extern u16 D_089B650C[][6];
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088516A4(Unk089CC438 *, u8, u8, u16, u8);
 extern u16 func_088D6388(u8, u8, u16, u8, u8);
-extern void func_088DB5C0(Unk09A4F0C4 *, s32, u8);
-extern s32 func_088DB4C8(Unk09A4F0C4 *, s32, u8, u8, u16, s32, u8, u8);
+extern void func_088DB5C0(Unk09A4F0C4 *, u8, u8);
+extern s32 func_088DB4C8(Unk09A4F0C4 *, s32, u8, u8, u16, s32, u8, s32);
 extern void func_09A7D420_lobby_task(Unk09B23690 *);
 
 static inline u16 loaded_file(Unk08A62C5C *g, s32 idx) {
@@ -63,7 +63,7 @@ void func_09A7E1F8_lobby_task(Unk09B23690 *arg0) {
     s32 id;
     u16 cur;
     u16 id2;
-    u8 mode;
+    s32 mode;
 
     obj = (char *)func_088DCEBC(D_09A4F0C4, 0);
     info = (Info *)((Queue *)arg0)->pad8;

@@ -33,7 +33,7 @@ extern u8 func_08830850(Unk089CBBEC *, char *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0886F79C(Unk08A62C7C *, char *, s32);
 extern void func_088862A8(Unk08A62D90 *, s32);
-extern void func_08885E3C(Unk08A62D90 *, s16);
+extern void func_08885E3C(Unk08A62D90 *, s32);
 
 s32 func_09A70068_game_task(char *arg0) {
     char buf[64];

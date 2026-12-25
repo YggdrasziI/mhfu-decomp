@@ -10,6 +10,7 @@
 /* func_0881B384: draws the name text of an entry at (x, y). */
 
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -27,9 +28,9 @@ extern char D_08938478[];
 
 extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_08891474(Unk08A631A8 *, s32, s32, char *, ...);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
-void func_0881B384(Unk089CBBEC *arg0, s32 x, s32 y, Item *it)
+void func_0881B384(Unk089CBBEC *arg0, s16 x, s16 y, Item *it)
 {
     func_08891474(D_08A631A8, x, y, D_08938478,
                   func_0885151C(D_089CC438,

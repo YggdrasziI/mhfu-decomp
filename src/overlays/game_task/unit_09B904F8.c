@@ -46,9 +46,9 @@ extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, char *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
-extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
-extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
-extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern f32 func_08897CA8(f32);
 
 static inline void vec_normalize(Vec *v) {
@@ -347,7 +347,7 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     Col col;
     char *mdl;
     UnkObj_A_70 *tex;
-    s32 n;
+    s16 n;
     s32 white;
     f32 pitch;
     u32 yaw;
@@ -382,9 +382,9 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     rot_z(&m2, RAD(o->base.unk90[2]));
     mtx_mul3(&m2, &m2, &m);
     col.w = white;
-    func_08862800((UnkObj_A_50 *)mdl, (u16)n, col.c.r, col.c.g, col.c.b);
+    func_08862800((UnkObj_A_50 *)mdl, n, col.c.r, col.c.g, col.c.b);
     func_088629DC((UnkObj_A_50 *)mdl, (u16)n, col.c.r, col.c.g, col.c.b);
-    func_08862BB8((UnkObj_A_50 *)mdl, (u16)n, col.c.a);
+    func_08862BB8((UnkObj_A_50 *)mdl, n, col.c.a);
     mtx_pos(&m2, &p->pos);
     func_08862354(&m2, mdl + 0x10);
     touch_parts(mdl, n);

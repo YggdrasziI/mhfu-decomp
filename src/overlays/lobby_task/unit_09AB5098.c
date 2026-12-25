@@ -100,7 +100,7 @@ extern Unk08A631A8 *D_08A631A8;
 extern void func_08814674(Unk089CBBE4 *, float *, float *);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_08832940(Unk089CBBEC *, s32, s32, u32);
+extern void func_08832940(Unk089CBBEC *, s16, s16, u32);
 
 void func_09AB5098_lobby_task(UnkObj_A *o) {
     Mtx m;
@@ -120,6 +120,6 @@ void func_09AB5098_lobby_task(UnkObj_A *o) {
         ((char *)g)[0x534] = 9;
         func_08890E08(D_08A631A8, 0);
         func_08825DA8((Unk089CBBEC *)g);
-        func_08832940(D_089CBBEC, (s32)out.x, (s32)out.y, 0xF0FF0000);
+        func_08832940(D_089CBBEC, out.x, out.y, 0xF0FF0000);
     }
 }

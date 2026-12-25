@@ -27,7 +27,7 @@ typedef unsigned short u16;
 
 typedef struct Box {
     u8 unk0[0xC];
-    s16 x;
+    u16 x;
     u16 y;
     u16 h;
     u8 unk12[6];
@@ -55,7 +55,7 @@ extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
-extern void func_088915B0(Unk08A631A8 *, s32, s16, s32, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s32, char *, ...);
 
 void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {
     Box box;

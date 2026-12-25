@@ -24,7 +24,7 @@ typedef struct Rec {
     B7 unkB;
 } Rec;
 
-extern "C" u8 func_08827194(char *, s32, Rec *);
+extern "C" u8 func_08827194(char *, s32, Rec *, char *);
 
 extern "C" void func_088275B0(char *arg0, s32 arg1, u8 arg2, char *arg3) {
     Rec rec;
@@ -35,7 +35,7 @@ extern "C" void func_088275B0(char *arg0, s32 arg1, u8 arg2, char *arg3) {
     s32 j;
 
     rec.unk3 = arg2;
-    if (func_08827194(arg0, arg1, &rec) != 1) {
+    if (func_08827194(arg0, arg1, &rec, arg3) != 1) {
         return;
     }
     e = (Rec *)(arg0 + 0x684);

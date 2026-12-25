@@ -9,13 +9,14 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 
 extern Unk09A0B544 *D_09A0B544;
 
 extern void func_0883488C(Unk089CBBEC *, s32);
-extern void func_0883A758(Unk089CBBEC *p, int a, int b, int c, int d);
+extern void func_0883A758(Unk089CBBEC *p, s16 a, int b, int c, int d);
 extern void func_0883A07C(Unk089CBBEC *, s32, u8 *);
 
 static inline s32 cmp6(u8 *a, Unk089CBBEC *obj) {

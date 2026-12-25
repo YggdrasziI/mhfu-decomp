@@ -17,7 +17,7 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Unk09D19760_19030_0 *func_09C647B8_game_sub(UnkObj_A *, s32, s32);
+extern Unk09D19760_19030_0 *func_09C647B8_game_sub(UnkObj_A *, u8, s32);
 extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -27,7 +27,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C60E48_game_sub(s32 a, s32 b, u8 c, Vec *pos, f32 f) {
+void func_09C60E48_game_sub(s32 a, u8 b, u8 c, Vec *pos, f32 f) {
     Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 

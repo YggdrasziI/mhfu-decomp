@@ -26,7 +26,7 @@ extern Unk09A1DAEC *D_09A1DAEC;
 extern s32 func_0886E08C(Unk08A62C7C *, s32);
 extern int func_088966C0(Unk089CBBEC *, unsigned short);
 extern s32 func_0886E828(Unk08A62C7C *, s32);
-extern void func_088AB514(Unk09A1DAEC *, s32, Msg *);
+extern void func_088AB514(Unk09A1DAEC *, u8, Msg *);
 
 void func_0886E130(Unk08A62C7C *arg0, s32 arg1, s32 arg2) {
     Msg m;

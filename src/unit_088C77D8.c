@@ -12,6 +12,6 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern char D_09CE4708;
 
-u16 func_088C77D8(Unk09A4F060 *arg0, s32 arg1) {
+u16 func_088C77D8(Unk09A4F060 *arg0, u8 arg1) {
     return *(s32 *)((*(s32 *)((char *)((&D_09CE4708 + (D_089CC438->unk6AF10 * 8))) + 4) + ((arg1 & 0xFF) * 2)));
 }

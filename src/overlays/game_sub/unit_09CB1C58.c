@@ -29,7 +29,7 @@ extern Unk09D1A060 *D_09D1A060_game_sub;
 s32 func_09C397D8_game_sub(Unk09D1A060 *, f32 *, Vec *);
 extern void func_09C670A8_game_sub(Vec *, s32, s32, f32, Vec *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-void func_09CB1ED8_game_sub(void *owner, s32 kind, s32 b2A, f32 f3C, s32 b360);
+void func_09CB1ED8_game_sub(void *owner, u8 kind, s32 b2A, f32 f3C, s32 b360);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -83,7 +83,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09CB1C58_game_sub(UnkObj_A *obj, s32 kind, f32 arg2) {
+void func_09CB1C58_game_sub(UnkObj_A *obj, u8 kind, f32 arg2) {
     Vec pos;
     Vec ofs;
     f32 h;

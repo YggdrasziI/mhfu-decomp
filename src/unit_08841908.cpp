@@ -21,7 +21,7 @@ extern "C" s32 D_0893ABAC[];
 extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern "C" void func_08841AB4(Unk089CBBEC *, Unk09A652A0 *, u16, u16);
 extern "C" void func_08832B98(Unk089CBBEC *, s32);
-extern "C" void func_08845270(Unk089CBBEC *, s32, s16, s32, s32);
+extern "C" void func_08845270(Unk089CBBEC *, s32, s16, s16, s32);
 
 extern "C" void func_08841908(Unk089CBBEC *p) {
     char *list[4];
@@ -31,7 +31,7 @@ extern "C" void func_08841908(Unk089CBBEC *p) {
     s32 y;
     UnkObj_A *e;
     u16 idx;
-    s32 v;
+    s16 v;
 
     if (p->unk1194 & 0x20) return;
     list[0] = ((char *)p->unk530);

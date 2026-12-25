@@ -76,7 +76,7 @@ extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern void func_09AAF0A0_game_task(Obj *);
-extern void func_09AAF490_game_task(Obj *);
+extern void func_09AAF490_game_task(Obj *, s32);
 extern void func_09AAFA10_game_task(Obj *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -137,7 +137,7 @@ void func_09AAEDB8_game_task(Obj *o) {
         if (found < 0) {
             func_09AAF0A0_game_task(o);
         } else {
-            func_09AAF490_game_task(o);
+            func_09AAF490_game_task(o, found);
         }
         func_09AAFA10_game_task(o);
         o->h38++;

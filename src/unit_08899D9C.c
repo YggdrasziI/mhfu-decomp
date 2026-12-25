@@ -6,11 +6,12 @@
 #include "unk_net.h"
 
 typedef int s32;
+typedef unsigned char u8;
 
-extern s32 func_08899E80(Unk09A0B544 *, s32);
+extern s32 func_08899E80(Unk09A0B544 *, u8);
 extern void func_0889E47C(void *, void *, s32);
 
-s32 func_08899D9C(Unk09A0B544 *arg0, s32 arg1, s32 arg2) {
+s32 func_08899D9C(Unk09A0B544 *arg0, u8 arg1, s32 arg2) {
     func_08899E80(arg0, arg1);
     func_0889E47C(&arg0->unk1B00, arg0->unk12C8, arg2);
     return (s32)arg0->unk12C8;

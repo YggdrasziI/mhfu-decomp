@@ -15,12 +15,12 @@ extern u8 *D_09C05F38_game_task[];
 extern u16 D_09C05F78_game_task[];
 extern s8 D_09C05F8C_game_task[];
 extern s16 func_088DA398(UnkObj_A *, u8);
-extern void func_09B8C5F8_game_task(char *, Unk09A652A0 *, u16, u8, u8, s32, s16);
+extern void func_09B8C5F8_game_task(char *, Unk09A652A0 *, u16, u8, u8, u8, s16);
 
 void func_09B8C468_game_task(char *o, Unk09A652A0 *owner, s16 kind) {
     u16 k;
     s16 s;
-    s32 lv;
+    u8 lv;
     u8 *p;
     s32 i;
     s8 *q;

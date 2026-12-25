@@ -9,7 +9,7 @@ typedef int s32;
 
 extern "C" {
 
-extern void func_088D9EB8(char *, s32, float);
+extern void func_088D9EB8(char *, s16, float);
 extern void func_088DA008(char *);
 extern u8 func_088DA150(char *, s16);
 
@@ -17,7 +17,7 @@ extern s16 D_09BB7648_game_task[];
 
 void func_09A86E78_game_task(char *arg0) {
     s32 i;
-    s32 k;
+    s16 k;
     s16 *p;
 
     *(float *)(arg0 + 0x39C) = 0.0f;

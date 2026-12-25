@@ -33,12 +33,12 @@ extern const s16 D_08938702;
 extern const s16 D_08938704;
 extern s16 D_08938706;
 
-extern void func_0882C11C(Unk089CBBEC *, u16, u16, s32, s32, s32, s32, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
 extern void func_0882CC9C(Unk089CBBEC *, s16 *, u8, u8, u8, s32);
 
 void func_0882A43C(Unk089CBBEC *arg0, Obj *o) {
     s16 pts[8];
-    s32 w;
+    u16 w;
 
     switch (o->state) {
     case 0:
@@ -71,7 +71,7 @@ void func_0882A43C(Unk089CBBEC *arg0, Obj *o) {
         } else {
             o->unkA -= D_08938700;
             w = o->unk9;
-            func_0882C11C(arg0, o->x - (w >> 1), o->y - (w >> 1), (s16)w, (s16)w,
+            func_0882C11C(arg0, o->x - (w >> 1), o->y - (w >> 1), (s16)w, w,
                           0xF0, 0xF0, 0x80, o->unkA, 0x81);
             pts[0] = o->x - (o->unkB >> 1);
             pts[1] = o->y;

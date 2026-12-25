@@ -72,7 +72,7 @@ static inline void submitC(Unk08A62C40 *list, PacketC *pkt, s32 layer) {
     }
 }
 
-void func_0882C7B4(Unk089CBBEC *arg0, s32 x, s32 y, s16 w, s16 h, s32 r, s32 g, s32 b, s32 a, s32 idx, s32 mode) {
+void func_0882C7B4(Unk089CBBEC *arg0, u16 x, u16 y, s16 w, s16 h, u8 r, u8 g, u8 b, u8 a, s32 idx, s32 mode) {
     PacketC pkt;
     Sprite *spr;
 
@@ -89,42 +89,42 @@ void func_0882C7B4(Unk089CBBEC *arg0, s32 x, s32 y, s16 w, s16 h, s32 r, s32 g, 
     pkt.w[9] = 0xC9000100;
     pkt.w[3] = 0;
     pkt.w[7] = 0;
-    pkt.w[1] = (r & 0xFF) | ((g & 0xFF) << 8) | ((b & 0xFF) << 16) | ((a & 0xFF) << 24);
-    pkt.w[5] = (r & 0xFF) | ((g & 0xFF) << 8) | ((b & 0xFF) << 16) | ((a & 0xFF) << 24);
+    pkt.w[1] = r | (g << 8) | (b << 16) | (a << 24);
+    pkt.w[5] = r | (g << 8) | (b << 16) | (a << 24);
     switch (mode & 0xFF) {
     case 0:
-        pkt.w[2] = ((y & 0xFFFF) << 16) | (x & 0xFFFF);
-        pkt.w[6] = (((y & 0xFFFF) + (s16)h) << 16) | (((x & 0xFFFF) + (s16)w) & 0xFFFF);
+        pkt.w[2] = (y << 16) | x;
+        pkt.w[6] = ((y + (s16)h) << 16) | ((x + (s16)w) & 0xFFFF);
         pkt.w[0] = (spr->y << 16) | spr->x;
         pkt.w[4] = ((spr->y + spr->h) << 16) | (spr->x + spr->w);
         break;
     case 1:
-        pkt.w[2] = ((y & 0xFFFF) << 16) | (x & 0xFFFF);
-        pkt.w[6] = (((y & 0xFFFF) + (s16)h) << 16) | (((x & 0xFFFF) + (s16)w) & 0xFFFF);
+        pkt.w[2] = (y << 16) | x;
+        pkt.w[6] = ((y + (s16)h) << 16) | ((x + (s16)w) & 0xFFFF);
         pkt.w[0] = (spr->y << 16) | (spr->x + spr->w);
         pkt.w[4] = ((spr->y + spr->h) << 16) | spr->x;
         break;
     case 2:
-        pkt.w[2] = (((y & 0xFFFF) + (s16)h) << 16) | (x & 0xFFFF);
-        pkt.w[6] = ((y & 0xFFFF) << 16) | (((x & 0xFFFF) + (s16)w) & 0xFFFF);
+        pkt.w[2] = ((y + (s16)h) << 16) | x;
+        pkt.w[6] = (y << 16) | ((x + (s16)w) & 0xFFFF);
         pkt.w[0] = (spr->y << 16) | spr->x;
         pkt.w[4] = ((spr->y + spr->h) << 16) | (spr->x + spr->w);
         break;
     case 3:
-        pkt.w[2] = (((y & 0xFFFF) + (s16)h) << 16) | (x & 0xFFFF);
-        pkt.w[6] = ((y & 0xFFFF) << 16) | (((x & 0xFFFF) + (s16)w) & 0xFFFF);
+        pkt.w[2] = ((y + (s16)h) << 16) | x;
+        pkt.w[6] = (y << 16) | ((x + (s16)w) & 0xFFFF);
         pkt.w[0] = (spr->y << 16) | (spr->x + spr->w);
         pkt.w[4] = ((spr->y + spr->h) << 16) | spr->x;
         break;
     case 4:
-        pkt.w[2] = ((y & 0xFFFF) << 16) | (x & 0xFFFF);
-        pkt.w[6] = (((y & 0xFFFF) + (s16)h) << 16) | (((x & 0xFFFF) + (s16)w) & 0xFFFF);
+        pkt.w[2] = (y << 16) | x;
+        pkt.w[6] = ((y + (s16)h) << 16) | ((x + (s16)w) & 0xFFFF);
         pkt.w[0] = ((spr->y + spr->h) << 16) | spr->x;
         pkt.w[4] = (spr->y << 16) | (spr->x + spr->w);
         break;
     case 5:
-        pkt.w[2] = ((y & 0xFFFF) << 16) | (x & 0xFFFF);
-        pkt.w[6] = (((y & 0xFFFF) + (s16)h) << 16) | (((x & 0xFFFF) + (s16)w) & 0xFFFF);
+        pkt.w[2] = (y << 16) | x;
+        pkt.w[6] = ((y + (s16)h) << 16) | ((x + (s16)w) & 0xFFFF);
         pkt.w[0] = ((spr->y + spr->h) << 16) | (spr->x + spr->w);
         pkt.w[4] = (spr->y << 16) | spr->x;
         break;

@@ -34,7 +34,7 @@ typedef struct Obj {
     char pad34[0xC];
     f32 pos[3];         /* 0x40 */
     char pad4C[0x4];
-    u16 mode;           /* 0x50 */
+    s16 mode;           /* 0x50 */
     s16 h52;            /* 0x52 */
     u16 ang;            /* 0x54 */
     char pad56[0x2];
@@ -44,7 +44,7 @@ typedef struct Obj {
 extern s32 *D_089CC000;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {

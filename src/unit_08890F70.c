@@ -5,13 +5,14 @@
 #include "unk_text.h"
 
 typedef int s32;
+typedef unsigned char u8;
 typedef short s16;
 
 extern char D_089AD26C;
 
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern char *strstr(char *, char *);
-extern char *func_08894B0C(Unk08A631A8 *, char *, s16 *, s16, s32);
+extern char *func_08894B0C(Unk08A631A8 *, char *, s16 *, s16, u8);
 
 s32 func_08890F70(Unk08A631A8 *arg0, void *arg1) {
     s32 total;

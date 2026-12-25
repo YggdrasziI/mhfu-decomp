@@ -10,7 +10,7 @@ typedef unsigned int u32;
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 extern int strcpy(char *, char *);
 extern int strcat(char *, char *);
-extern void func_09A823D8_download_task(char *, s32, char *, char *);
+extern void func_09A823D8_download_task(char *, u8, char *, char *);
 extern char D_09A9FC08_download_task[];
 extern char D_09A9FC18_download_task[];
 extern char D_09A9FC20_download_task[];

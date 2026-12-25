@@ -6,7 +6,7 @@
 #include "unk_game.h"
 
 /* func_09B02FE8_game_task: sets the halfword at +0x2BA to 5, calls
- * func_09B04AD0_game_task(0.6f) when the low two bits of the halfword at
+ * func_09B04AD0_game_task(obj, 0.6f) when the low two bits of the halfword at
  * +0x1C of D_089CC438 are clear, then steps the byte state at +0x1D5: state 0
  * advances, calls func_09AC5228_game_task(obj, 0x40, 0, 0) unless the
  * halfword at +0x324 is 0x428, and sets the byte at +0x523; state 1 reads the
@@ -24,7 +24,7 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-void func_09B04AD0_game_task(f32 a);
+void func_09B04AD0_game_task(Unk09AC46B0 *, f32);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
 void func_09B02FE8_game_task(Unk09AC46B0 *obj) {
@@ -34,7 +34,7 @@ void func_09B02FE8_game_task(Unk09AC46B0 *obj) {
 
     b->unk2BA = 5;
     if ((D_089CC438->unk1C & 3) == 0) {
-        func_09B04AD0_game_task(0.6f);
+        func_09B04AD0_game_task(obj, 0.6f);
     }
     switch (b->unk1D5) {
     case 0:

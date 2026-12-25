@@ -24,7 +24,7 @@ typedef struct {
 extern Rec D_08939850;
 
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
-extern void func_0882C11C(Unk089CBBEC *, u16, u16, s32, s16, u8, u8, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 
 void func_0882E604(Unk089CBBEC *arg0, u16 x, u16 y, u16 dx, u8 r, u8 g, u8 b, u8 a) {
     Rec *p = (Rec *)(s32)&D_08939850;

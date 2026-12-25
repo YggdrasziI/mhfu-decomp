@@ -17,7 +17,7 @@ typedef struct {
 } Key;
 
 extern s32 func_0883029C(Unk089CBBEC *, Key *, s32);
-extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
 
 void func_08831418(Unk089CBBEC *arg0, u8 arg1, u16 arg2, u16 x, u16 y, u8 *col) {
     Key k;

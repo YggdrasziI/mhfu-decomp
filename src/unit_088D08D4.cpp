@@ -56,7 +56,7 @@ extern u8 D_089AF9C8[][2];
 
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
-extern void func_08862BB8(UnkObj_A_50 *, u16, u32);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern s32 func_088CF094(char *arg0, u8 *arg1, u8 arg2);
 extern u8 func_088D1BA8(UnkObj_A *);
 
@@ -204,7 +204,7 @@ void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
                 }
             }
             if (flags & 0x20) {
-                func_08862BB8(p, item->unk1, (u32) (255.0f * state->f));
+                func_08862BB8(p, item->unk1, (255.0f * state->f));
                 *D_089CC000 = 0x21000001;
                 D_089CC000++;
                 *D_089CC000 = 0xDF000032;

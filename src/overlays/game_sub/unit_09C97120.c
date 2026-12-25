@@ -7,16 +7,17 @@
 #include "unk_objects.h"
 
 typedef int s32;
+typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern s32 func_09C97D50_game_sub(char *, s32);
+extern s32 func_09C97D50_game_sub(char *, s16);
 extern Unk09D19760_19030_0 *func_09C2F330_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
-void func_09C97120_game_sub(char *ent, s32 a, s32 b, f32 x, f32 y, s32 c) {
+void func_09C97120_game_sub(char *ent, s32 a, s32 b, f32 x, f32 y, s16 c) {
     Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 

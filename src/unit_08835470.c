@@ -64,7 +64,7 @@ extern s32 func_09A7BFA8(Unk09B22D70 *);
 extern char *func_088298E4(Unk089CBBEC *);
 extern s8 func_09A884C8(Unk09B23820 *, char *);
 extern u8 func_0889E1BC(Unk09A0B544 *, s32);
-extern void func_0882B624(Unk089CBBEC *, s32, s32, u8, u8, u8, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 
 static inline void mtx_identity(float *m) {
     asm {
@@ -77,7 +77,7 @@ static inline void mtx_identity(float *m) {
 }
 
 static inline void put_icon(Sz *p, Rgb *c, float *out, s32 h, s32 k) {
-    func_0882B624(D_089CBBEC, (u32)(out[0] - (float)(p->w >> 1)), (u32)(out[1] - (float)h),
+    func_0882B624(D_089CBBEC, (out[0] - (float)(p->w >> 1)), (out[1] - (float)h),
                   c->c[0], c->c[1], c->c[2], k, 0);
 }
 

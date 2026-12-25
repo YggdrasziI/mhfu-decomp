@@ -31,7 +31,7 @@ extern u8 D_09A28878;
 
 extern char *func_088AFE78(void);
 extern s32 func_088B6BC4(void);
-extern void func_088B1CA8(Res14 *, char *, u16, u8);
+extern void func_088B1CA8(Res14 *, char *, s32, u8);
 extern char *func_088B6BFC(Res14 *, void (*)(s32), s32);
 extern void func_088B1C34(s32);
 

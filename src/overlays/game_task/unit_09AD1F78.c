@@ -14,6 +14,7 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef short s16;
 typedef signed char s8;
 typedef float f32;
 
@@ -27,7 +28,7 @@ typedef struct Vec3 {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern void func_08865F24(UnkObj_A *, Vec *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -41,7 +42,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-s32 func_09AD1F78_game_task(char *o, s32 bone, Vec3 *out) {
+s32 func_09AD1F78_game_task(char *o, s16 bone, Vec3 *out) {
     f32 best;
     f32 none;
     s32 i;
