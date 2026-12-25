@@ -16,6 +16,7 @@
  * before the y locals, and the locals are reused across loops in the
  * declaration order below (found by a scripted search).
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -96,7 +97,7 @@ static inline void draw_digits(u32 *p, s32 x0, s32 y) {
     }
 }
 
-void func_088FB2B0(char *arg0, char *arg1, s32 arg2) {
+void func_088FB2B0(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     s32 row;
     s32 line;
     s32 *col;
@@ -134,17 +135,17 @@ void func_088FB2B0(char *arg0, char *arg1, s32 arg2) {
     ang = 9.58737992e-05f * (float) ang;
     s = sin_vfpu(ang);
     blink = (s8) (48.0f * s) + 0xAF;
-    *(s8 *)(arg0 + 0x21) = 0;
+    arg0->unk21 = 0;
     mask = 0;
     for (y2 = 0; y2 < 20; y2++) {
-        if (*(u32 *)(arg1 + 0x2AC + y2 * 0x14) >> 15) {
+        if (*(u32 *)((char *)arg1 + 0x2AC + y2 * 0x14) >> 15) {
             mask |= 1 << y2;
-            (*(s8 *)(arg0 + 0x21))++;
+            (arg0->unk21)++;
         }
     }
     sel = 0;
     func_08890E38(D_08A631A8, 0);
-    if (*(s8 *)(arg0 + 0x21) <= 0) {
+    if (arg0->unk21 <= 0) {
         n = 0;
         func_0882B94C(D_089CBBEC, 0x16, 0x39, 0xFF, 0xFF, 0xFF, 0x66, 0x159);
         for (n++; n <= 9; n++) {
@@ -158,7 +159,7 @@ void func_088FB2B0(char *arg0, char *arg1, s32 arg2) {
         y = 0x39;
         y2 = 0x3B;
         for (; k < 20; k++) {
-            n = (*(s8 *)(arg0 + 0xA72A) + k) % 20;
+            n = (arg0->unkA72A + k) % 20;
             if (mask & (1 << n)) {
                 j = 0;
                 func_0882B94C(D_089CBBEC, 0x16, y, 0xFF, 0xFF, 0xFF, 0x66, 0x159);
@@ -167,7 +168,7 @@ void func_088FB2B0(char *arg0, char *arg1, s32 arg2) {
                 }
                 func_0882B94C(D_089CBBEC, j * 16 + 0x16, y, 0xFF, 0xFF, 0xFF, 0x66, 0x15B);
                 func_08891474(D_08A631A8, 0x1C, y2, func_09A7B790(D_09B22D70, D_09B056A0[n]));
-                if (rows == *(s8 *)(arg0 + 0x10)) {
+                if (rows == arg0->unk10) {
                     sel = n;
                 }
                 y += 0x12;
@@ -178,12 +179,12 @@ void func_088FB2B0(char *arg0, char *arg1, s32 arg2) {
                 break;
             }
         }
-        if (*(s8 *)(arg0 + 0x21) > 10) {
+        if (arg0->unk21 > 10) {
             func_0882B624(D_089CBBEC, 0x68, 0x28, 0, 0xC0, 0x40, 0x9D, 0);
             func_0882B624(D_089CBBEC, 0x68, 0xEE, 0, 0xC0, 0x40, 0x9D, 2);
         }
     }
-    y2 = *(s8 *)(arg0 + 0x10) * 18 + 0x39;
+    y2 = arg0->unk10 * 18 + 0x39;
     func_0882BE60(D_089CBBEC, 0x16, y2, 0xB0, 2, 0x20, blink, 0x20, 0x105);
     func_0882BE60(D_089CBBEC, 0x16, y2 + 0xE, 0xB0, 2, 0x20, blink, 0x20, 0x105);
     func_0882BE60(D_089CBBEC, 0x16, y2 + 2, 2, 0xC, 0x20, blink, 0x20, 0x106);
@@ -199,28 +200,28 @@ void func_088FB2B0(char *arg0, char *arg1, s32 arg2) {
         func_08890E38(D_08A631A8, 0);
     }
     func_08890DE8(D_08A631A8, 0xE, 0xE);
-    if (*(s8 *)(arg0 + 0x21) <= 0) {
+    if (arg0->unk21 <= 0) {
         for (i = 0; i < 5; i++) {
             func_0887D02C(0x160, 0x58 + i * 0x24, D_089B86D8, 0xE);
             func_0887D02C(0x1B6, 0x58 + i * 0x24, D_089B86E0, 0xE);
         }
         return;
     }
-    a = (u32 *)(arg1 + sel * 0x14 + 0x2AC);
-    b = (u32 *)(arg1 + sel * 0x14 + 0x498);
+    a = (u32 *)((char *)arg1 + sel * 0x14 + 0x2AC);
+    b = (u32 *)((char *)arg1 + sel * 0x14 + 0x498);
     for (row = 0; row < 5; row++) {
         if (*a >> 15) {
             draw_digits(a, 0x11F, row * 0x24 + 0x46);
             t = *a >> 15;
-            sprintf(arg0 + 0x88, D_089B86C8, t / 60, t % 60);
-            func_0887D02C(0x160, row * 0x24 + 0x58, arg0 + 0x88, 0xE);
+            sprintf(arg0->unk88, D_089B86C8, t / 60, t % 60);
+            func_0887D02C(0x160, row * 0x24 + 0x58, arg0->unk88, 0xE);
         } else {
             func_0887D02C(0x160, row * 0x24 + 0x58, D_089B86D8, 0xE);
         }
         if (*b >> 15) {
             draw_digits(b, 0x176, row * 0x24 + 0x46);
-            sprintf(arg0 + 0x88, D_089B86D4, *b >> 15);
-            func_0887D02C(0x1B6, row * 0x24 + 0x58, arg0 + 0x88, 0xE);
+            sprintf(arg0->unk88, D_089B86D4, *b >> 15);
+            func_0887D02C(0x1B6, row * 0x24 + 0x58, arg0->unk88, 0xE);
         } else {
             func_0887D02C(0x1B6, row * 0x24 + 0x58, D_089B86E0, 0xE);
         }

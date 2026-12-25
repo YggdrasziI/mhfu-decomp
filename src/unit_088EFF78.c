@@ -3,11 +3,11 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
-typedef int s32;
+#include "unk_cards.h"
 
-extern s32 D_09A5242C;
+extern Unk09A5242C *D_09A5242C;
 
-s32 func_088EFF78(s32 arg0) {
+Unk09A5242C *func_088EFF78(Unk09A5242C *arg0) {
     D_09A5242C = arg0;
     return arg0;
 }

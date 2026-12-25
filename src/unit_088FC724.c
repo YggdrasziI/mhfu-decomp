@@ -6,30 +6,23 @@
  *
  * #pragma optimize_for_size off: the loop is tested at the bottom.
  */
-
+#include "unk_cards.h"
 #pragma optimize_for_size off
 
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    /* 0x00 */ u16 type;
-    /* 0x02 */ u16 value;
-    char pad4[0x12];
-    /* 0x16 */ char id[6];
-} Entry; /* size 0x1C */
-
 extern s32 memcmp(void *, void *, s32);
 
-void func_088FC724(char *arg0, char *id, u16 value) {
-    Entry *e;
+void func_088FC724(Unk09A5242C *arg0, char *id, u16 value) {
+    Unk09A5242C_2C *e;
     s32 i;
 
-    e = (Entry *)(arg0 + 0x2C);
+    e = arg0->unk2C;
     for (i = 0; i < 3; i++, e++) {
-        if (e->type == 2 && memcmp(e->id, id, 6) == 0) {
-            e->value = value;
+        if (e->unk0 == 2 && memcmp(e->unk16, id, 6) == 0) {
+            e->unk2 = value;
             return;
         }
     }

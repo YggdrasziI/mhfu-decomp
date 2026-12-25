@@ -12,6 +12,7 @@
  * is loaded again at the top of each pass (no form without volatile gave it).
  */
 
+#include "unk_cards.h"
 #include "unk_net.h"
 
 #pragma optimize_for_size off
@@ -28,7 +29,7 @@ extern void *func_0889C518(void *);
 extern int memcmp(void *, void *, int);
 extern void memcpy(void *, void *, s32);
 
-void func_088FC62C(s32 arg0, char *arg1)
+void func_088FC62C(Unk09A5242C *arg0, char *arg1)
 {
     s32 i;
     Unk09A0B544_57C *entry;

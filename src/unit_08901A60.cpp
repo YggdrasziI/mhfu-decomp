@@ -11,6 +11,7 @@
  * #pragma optimize_for_size off: the loops step pointers, tested at the
  * bottom behind a guard.
  */
+#include "unk_cards.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -101,7 +102,7 @@ static inline s32 is_used(Record *r) {
     return *(u16 *)r != 0;
 }
 
-void func_08901A60(void *arg0) {
+void func_08901A60(Unk09A5242C *arg0) {
     s32 i;
     Record *rec;
     Record *rec2;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_cards.h"
 #include "unk_lobby_parts.h"
 #include "unk_box.h"
 #include "unk_shop.h"
@@ -40,7 +41,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09A5242C;
+extern Unk09A5242C *D_09A5242C;
 extern Unk09CFBBC8 *D_09CFBBC8;
 extern Unk09CFBC28 *D_09CFBC28;
 extern u16 D_09B052EC_lobby_task;
@@ -63,7 +64,7 @@ extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08898748(Unk09A0B540 *, s32);
 extern void func_0889A008(Unk09A0B544 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern s32 func_088F0020(char *);
+extern s32 func_088F0020(Unk09A5242C *);
 extern void func_09C1F860(Unk09CFBBC8 *);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09C2B998(Unk09CFBC28 *);
@@ -111,8 +112,8 @@ static inline s32 flag(s32 *f, s32 k) {
     return (*f & k) != 0;
 }
 
-static inline s32 count_out(char *p) {
-    char *e = p + 0x188;
+static inline s32 count_out(Unk09A5242C *p) {
+    char *e = (char *)&p->unk188;
     s32 n = 0;
     s32 i;
 
@@ -125,8 +126,8 @@ static inline s32 count_out(char *p) {
 }
 
 static inline s32 all_out(void) {
-    char *p = D_09A5242C;
-    s32 r = *(u8 *)(p + 0xA728);
+    Unk09A5242C *p = D_09A5242C;
+    s32 r = *(u8 *)&p->unkA728;
 
     if (r != 0) {
         r = count_out(p);

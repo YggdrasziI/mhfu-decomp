@@ -10,6 +10,8 @@
  * initialiser does not give that copy, so they are read as externs through a
  * float view and stay in the data piece.
  */
+#include "unk_game.h"
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -75,7 +77,7 @@ extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, s32);
 
-void func_088F7108(char *arg0, char *arg1, s32 arg2) {
+void func_088F7108(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     Color col[11];
     union {
         float f;
@@ -106,8 +108,8 @@ void func_088F7108(char *arg0, char *arg1, s32 arg2) {
     scale[1].f = D_089B85D0.b;
     scale[2].f = D_089B85D8;
     scale[3].f = D_089B85DC;
-    max = scale[*(s8 *) (arg0 + 0x10)].u;
-    val = (u16 *) (arg1 + 0x628);
+    max = scale[arg0->unk10].u;
+    val = (u16 *) ((char *)arg1 + 0x628);
     temp = D_089CBBEC;
     temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
@@ -116,18 +118,18 @@ void func_088F7108(char *arg0, char *arg1, s32 arg2) {
     func_08890E38(D_08A631A8, 5);
     func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70, D_09B055CE), 0xE, 0x10);
     func_08890E38(D_08A631A8, 0);
-    if (*(s8 *) (arg0 + 0x1D) != 0) {
+    if (arg0->unk1D != 0) {
         func_0882DCB0(D_089CBBEC, 0x150, 0x2E, 0x80, 0x18, 0xFF, D_089B81F8[arg2]);
         func_0882A9DC(D_089CBBEC, 0x156, 0x32, 0x35);
         func_08891474(D_08A631A8, 0x16A, 0x34, func_09A7B790(D_09B22D70, D_09B05582));
-        func_08891474(D_08A631A8, 0x1B4, 0x34, D_089B8588, *(s8 *) (arg0 + 0x10) + 1, *(s8 *) (arg0 + 0x1D) + 1);
+        func_08891474(D_08A631A8, 0x1B4, 0x34, D_089B8588, arg0->unk10 + 1, arg0->unk1D + 1);
     }
     func_0882DCB0(D_089CBBEC, 0x10, 0x4C, 0x1C0, 0xA8, 0xFF, D_089B81F8[arg2]);
     func_08890DE8(D_08A631A8, 0xC, 0xC);
     func_0882D6F0(D_089CBBEC, 0x32, 0x63, 0x19A, 1, 0xFF, 0, 0);
     func_08891474(D_08A631A8, 0x14, 0x5F, D_089B85A0, max);
-    if (*(s8 *) (arg0 + 0x10)) {
-        for (i = 0; i < *(s8 *) (arg0 + 0x10); i++) {
+    if (arg0->unk10) {
+        for (i = 0; i < arg0->unk10; i++) {
             y = 0xEF - (u16) (scale[i].u * 0x8C / max);
             if (y < 0xE5) {
                 func_0882D6F0(D_089CBBEC, 0x32, y, 0x19A, 1, 0xFF, 0, 0);
@@ -147,7 +149,7 @@ void func_088F7108(char *arg0, char *arg1, s32 arg2) {
         }
         c = &col[i];
         x = D_089B83B8[i].column * 0x25 + 0x38;
-        func_0882D6F0(D_089CBBEC, x + *(s8 *) (arg0 + 0x10) * 2, y, 0x18 - *(s8 *) (arg0 + 0x10) * 4, h,
+        func_0882D6F0(D_089CBBEC, x + arg0->unk10 * 2, y, 0x18 - arg0->unk10 * 4, h,
                       c->b[2], c->b[1], c->b[0]);
         func_0882BE60(D_089CBBEC, x + 4, 0xF6, 0x10, 0x10, c->b[2], c->b[1], c->b[0],
                       D_089B83B8[i].icon);

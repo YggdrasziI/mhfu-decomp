@@ -9,6 +9,7 @@
  * (seven offsets and 2 bytes of padding, then seven rows of five offsets and
  * 2 bytes of padding).
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -80,10 +81,10 @@ typedef struct {
 } Menu;
 
 #define M ((Menu *) arg0)
-#define ITEMS ((char **) (arg0 + 0xA8B0))
-#define NAMES ((char **) (arg0 + 0xA730))
+#define ITEMS ((char **) arg0->unkA8B0)
+#define NAMES ((char **) arg0->unkA730)
 
-void func_088F4A7C(char *arg0) {
+void func_088F4A7C(Unk09A5242C *arg0) {
     s8 colors[5];
     Unk089CBBEC *temp;
     s32 idx;
@@ -95,13 +96,13 @@ void func_088F4A7C(char *arg0) {
     s8 mode;
 
     colors[0] = colors[1] = colors[2] = colors[3] = colors[4] = 5;
-    if (*(s8 *)(arg0 + 0x16)) {
-        colors[*(s8 *)(arg0 + 0x16)] = 4;
+    if (arg0->unk16) {
+        colors[arg0->unk16] = 4;
     }
-    mode = *(s8 *)(arg0 + 0xD);
+    mode = arg0->unkD;
     if (mode == 7) {
-        if (*(s8 *)(arg0 + 0x14) == *(s8 *)(arg0 + 0x13)) {
-            func_0882F4A4(D_089CBBEC, D_089B8438, (*(s8 *)(arg0 + 0x12) << 4) + 0x3B, D_089B843C, 0x10, 0x400000);
+        if (arg0->unk14 == arg0->unk13) {
+            func_0882F4A4(D_089CBBEC, D_089B8438, (arg0->unk12 << 4) + 0x3B, D_089B843C, 0x10, 0x400000);
         }
         D_089B843A = 0x39;
         D_089B843E = 4;
@@ -118,8 +119,8 @@ void func_088F4A7C(char *arg0) {
     temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
     func_08825DA8(temp);
-    func_0882F580(D_089CBBEC, &D_089B841C, func_09A7B790(D_09B22D70, D_09B0558A), *(s8 *)(arg0 + 0x11), 0xFF, 3);
-    func_08891474(D_08A631A8, D_089B841C + 0x119, D_089B841E + 8, &D_089B849C, *(s8 *)(arg0 + 0x14) + 1, 0xC);
+    func_0882F580(D_089CBBEC, &D_089B841C, func_09A7B790(D_09B22D70, D_09B0558A), arg0->unk11, 0xFF, 3);
+    func_08891474(D_08A631A8, D_089B841C + 0x119, D_089B841E + 8, &D_089B849C, arg0->unk14 + 1, 0xC);
     func_08890E38(D_08A631A8, colors[0]);
     func_08891474(D_08A631A8, D_089B841C + 0xC, D_089B841E + 0x18, func_09A7B790(D_09B22D70, D_09B0558C));
     func_08890E38(D_08A631A8, colors[1]);
@@ -133,10 +134,10 @@ void func_088F4A7C(char *arg0) {
     func_0882D6F0(D_089CBBEC, D_089B841C + 7, D_089B841E + 0x27, 0x1AE, 1, 0x80, 0x80, 0x80);
     func_0882D6F0(D_089CBBEC, D_089B841C + 7, D_089B841E + 0xAE, 0x1AE, 1, 0x80, 0x80, 0x80);
     func_0882E6F0(D_089CBBEC, D_089B841C, D_089B841E + 8, 0x1AC, 0xF0);
-    if (*(s8 *)(arg0 + 0xD) == 5) {
-        func_0882E6F0(D_089CBBEC, D_089B8428 + 0x1C, D_089B842A + D_089B842C * *(s8 *)(arg0 + 0x11), 0x62, 0xF0);
+    if (arg0->unkD == 5) {
+        func_0882E6F0(D_089CBBEC, D_089B8428 + 0x1C, D_089B842A + D_089B842C * arg0->unk11, 0x62, 0xF0);
     }
-    idx = *(s8 *)(arg0 + 0x14) * 8;
+    idx = arg0->unk14 * 8;
     name = NAMES[idx];
     item = ITEMS[idx];
     func_08890E38(D_08A631A8, 0);
@@ -200,11 +201,11 @@ void func_088F4A7C(char *arg0) {
     func_0882DCA8(D_089CBBEC, 0x130, 0xD8, 0x70, 0x20, 0xFF);
     func_0882A9DC(D_089CBBEC, 0x138, 0xE0, 0x36);
     func_0882A9DC(D_089CBBEC, 0x188, 0xE0, 0x37);
-    if (*(s8 *)(arg0 + 0x16) == 0) {
+    if (arg0->unk16 == 0) {
         func_0882A9DC(D_089CBBEC, D_089B841C + 0xC, D_089B841E + 0xAF, 0x35);
         func_08891474(D_08A631A8, D_089B841C + 0x1C, D_089B841E + 0xB1, func_09A7B790(D_09B22D70, D_09B055D6));
     }
-    item = ITEMS[*(s8 *)(arg0 + 0x11) + *(s8 *)(arg0 + 0x14) * 8];
+    item = ITEMS[arg0->unk11 + arg0->unk14 * 8];
     if (item != 0) {
         if (*(u16 *)(item + 4) != 0) {
             func_0882DCA0(D_089CBBEC, 0x10, 0xD8, 0xEE, 0x20, 0xFF);

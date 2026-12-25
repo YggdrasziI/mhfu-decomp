@@ -13,6 +13,7 @@
  * here (the `seh` before the `jal`); func_08858840's third parameter is s32
  * (the byte argument is read before the global).
  */
+#include "unk_cards.h"
 #include "unk_task.h"
 #include "unk_village.h"
 #include "unk_player.h"
@@ -38,7 +39,7 @@ typedef struct { f32 v[2]; } F2;
 typedef struct { F3 a; F2 b; } Rec;
 
 extern char *D_089CC438;
-extern s32 D_09A5242C;
+extern Unk09A5242C *D_09A5242C;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A0FDC4 *D_09A0FDC4;
@@ -54,9 +55,9 @@ extern char D_089B16DC[];
 extern void func_088B09A4(char *);
 extern char *func_0889C518(Unk09A0B544 *);
 extern s32 memcmp(void *, void *, s32);
-extern s32 func_088FC810(char *, char *, char *, char *, s32, s32, s32, s32);
+extern s32 func_088FC810(Unk09A5242C *, char *, char *, char *, s32, s32, s32, s32);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
-extern void func_088FC724(char *, char *, s32);
+extern void func_088FC724(Unk09A5242C *, char *, s32);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AAEE70(char *, s32, s32, s32);
@@ -187,7 +188,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         if (mode == 5) {
             break;
         }
-        v0[0] = func_088FC810((char *) D_09A5242C, buf, m + 0xC, m + 0x14,
+        v0[0] = func_088FC810(D_09A5242C, buf, m + 0xC, m + 0x14,
                               *(s32 *) (m + 0x2F8), *(s32 *) (m + 0x2F4), 0, 0);
         v0[2] = *(s32 *) (m + 0x2F8);
         v0[1] = *(s32 *) (m + 0x2F4);
@@ -199,7 +200,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
             v1[1] = *(s32 *) (m + 0x10);
             func_0889D8A8(D_09A0B544, buf, 0, v1);
         } else {
-            func_088FC724((char *) D_09A5242C, buf, *(s32 *) (m + 0xC));
+            func_088FC724(D_09A5242C, buf, *(s32 *) (m + 0xC));
         }
         break;
     case 2:
@@ -214,7 +215,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         if (mode == 5) {
             break;
         }
-        v2[0] = func_088FC810((char *) D_09A5242C, buf, m + 0xC, m + 0x14,
+        v2[0] = func_088FC810(D_09A5242C, buf, m + 0xC, m + 0x14,
                               *(s32 *) (m + 0x2F8), *(s32 *) (m + 0x2F4), 1,
                               *(s32 *) m == 16);
         v2[2] = *(s32 *) (m + 0x2F8);
@@ -236,7 +237,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
             v3[1] = *(s32 *) (m + 0x10);
             func_0889D8A8((Unk09A0B544 *)p, buf, 2, v3);
         } else {
-            func_088FC724((char *) D_09A5242C, buf, *(s32 *) (m + 0xC));
+            func_088FC724(D_09A5242C, buf, *(s32 *) (m + 0xC));
         }
         break;
     case 4:

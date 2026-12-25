@@ -3,6 +3,7 @@
  * Owns 0x09B033D0 (.data, 12 bytes): pointer to member {0, -1, func_09A6D7E0_lobby_task};
  * jump table 0x09B0E728 (6 words).
  */
+#include "unk_cards.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_lobby.h"
@@ -32,7 +33,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A1FDDC *D_09A1FDDC;
-extern char *D_09A5242C;
+extern Unk09A5242C *D_09A5242C;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_08852A60(Unk089CC438 *);
 extern void func_08853E20(Unk089CC438 *);
@@ -41,7 +42,7 @@ extern void func_0889942C(Unk09A0B544 *, char *);
 extern void func_08899954(Unk09A0B544 *, char *, char *, s32);
 extern void func_08899BB0(Unk09A0B544 *);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
-extern void func_088EFFD8(char *);
+extern void func_088EFFD8(Unk09A5242C *);
 extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7C4E0_lobby_task(Unk09B22D70 *);
 
@@ -109,7 +110,7 @@ extern "C" void func_09A6D540_lobby_task(Unk09A0FDC4 *arg0) {
     default:
         func_08853E20(D_089CC438);
         func_088EFFD8(D_09A5242C);
-        *(s32 *)(D_09A5242C + 4) = 0;
+        D_09A5242C->unk4 = 0;
         if (online()) {
             s32 msg[2];
 

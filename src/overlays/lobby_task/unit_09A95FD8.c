@@ -1,6 +1,7 @@
 /* unit_09A95FD8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A95FD8_lobby_task.
  */
+#include "unk_cards.h"
 #include "unk_village.h"
 #include "unk_empty.h"
 #include "unk_objects.h"
@@ -21,7 +22,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_09A5242C;
+extern Unk09A5242C *D_09A5242C;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk09CFB798 *D_09CFB798;
 extern Unk09CFB898 *D_09CFB898;
@@ -47,7 +48,7 @@ extern s16 func_0885B9E0(Unk08A62C50 *, u16, s16);
 extern s32 func_0885C33C(Unk08A62C50 *, u16);
 extern void func_088D893C(char *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern s32 func_088FD168(s32, char *);
+extern s32 func_088FD168(Unk09A5242C *, Unk089CC438_4A58 *);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
@@ -385,7 +386,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                             }
                             break;
                         case 0x34:
-                            switch (func_088FD168(D_09A5242C, (char *)&D_089CC438->unk4A0.unk672B8)) {
+                            switch (func_088FD168(D_09A5242C, (Unk089CC438_4A58 *)(&D_089CC438->unk4A0.unk672B8))) {
                                 case 0:
                                 case 1:
                                 default:

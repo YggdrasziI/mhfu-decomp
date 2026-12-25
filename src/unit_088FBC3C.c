@@ -4,6 +4,7 @@
  * Draws the caption of entry idx (24-byte records of D_0899D198) with a
  * separator line.
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -35,7 +36,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851534(Unk089CC438 *, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 
-void func_088FBC3C(s32 arg0, s32 x, s32 y, s32 idx, s32 kind)
+void func_088FBC3C(Unk09A5242C *arg0, s32 x, s32 y, s32 idx, s32 kind)
 {
     u8 *entry;
 

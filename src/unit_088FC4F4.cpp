@@ -8,6 +8,7 @@
  *
  * C++: virtual calls.
  */
+#include "unk_cards.h"
 #include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
@@ -28,22 +29,20 @@ extern Unk09A0B540 *D_09A0B540;
 extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 extern u8 func_0881263C(Unk089CBBE0 *, s32, s32, s32, s32, s32);
 
-struct Work { s32 unk0; s32 state; s32 buf; u8 unkC; };
-
-s32 func_088FC4F4(Work *arg0) {
+s32 func_088FC4F4(Unk09A5242C *arg0) {
     s32 buf;
 
-    switch (arg0->state) {
+    switch (arg0->unk4) {
     case 0:
         buf = func_08898694(D_09A0B540, 0xD, D_089CC434->vfunc_18(0x4F));
-        arg0->buf = buf;
+        arg0->unk8 = buf;
         D_089CC434->vfunc_34(0x4F, (void *)buf, -1, 0, 0, 1);
-        arg0->state++;
+        arg0->unk4++;
         break;
     case 1:
         if (D_089CC434->vfunc_38() == 0) {
-            arg0->unkC = func_0881263C(D_089CBBE0, 0xFF, arg0->buf, 0, 0, 0);
-            arg0->state++;
+            arg0->unkC = func_0881263C(D_089CBBE0, 0xFF, arg0->unk8, 0, 0, 0);
+            arg0->unk4++;
             break;
         }
         return 0;

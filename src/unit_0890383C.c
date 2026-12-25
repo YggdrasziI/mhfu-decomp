@@ -7,6 +7,7 @@
  * comparison callee is undeclared elsewhere in src/; its prototype is a
  * hypothesis (two pointers, int result).
  */
+#include "unk_cards.h"
 #include "unk_lobby.h"
 #pragma optimize_for_size off
 
@@ -21,7 +22,7 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int strcpy(char *, char *);
 extern int strcmp(char *, char *);
 
-s32 func_0890383C(char *arg0) {
+s32 func_0890383C(Unk09A5242C *arg0) {
     char buf[128];
     s32 n = 0;
     s32 i;

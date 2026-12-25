@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_cards.h"
 
-void func_088F0018(char *arg0) {
+void func_088F0018(Unk09A5242C *arg0) {
 }

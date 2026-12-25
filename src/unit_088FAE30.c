@@ -9,6 +9,7 @@
  * #pragma optimize_for_size off: the loop steps its pointers instead of
  * indexing (notes/COMPILER.md, "Speed and space").
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -67,7 +68,7 @@ extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
-void func_088FAE30(char *arg0, Save *arg1, s32 arg2) {
+void func_088FAE30(Unk09A5242C *arg0, Save *arg1, s32 arg2) {
     Unk089CBBEC *temp;
     s32 shown;
     s32 first;
@@ -91,7 +92,7 @@ void func_088FAE30(char *arg0, Save *arg1, s32 arg2) {
     func_08827918(D_089CBBEC, 0x118, 0x30, func_09A7B790(D_09B22D70, D_09B055C2), 0xE, 0x10);
     func_08827918(D_089CBBEC, 0x18B, 0x30, func_09A7B790(D_09B22D70, D_09B055C4), 0xE, 0x10);
     shown = 0;
-    first = *(s8 *)(arg0 + 0x10) * 9;
+    first = arg0->unk10 * 9;
     for (i = 0; i < 0x17; i++) {
         time = &arg1->times[i];
         count = &arg1->counts[i];
@@ -100,11 +101,11 @@ void func_088FAE30(char *arg0, Save *arg1, s32 arg2) {
                 if (shown < first + 9) {
                     y = (shown - first) * 0x12 + 0x44;
                     func_08891474(D_08A631A8, 0x26, y, func_09A7B790(D_09B22D70, D_09B05670[i]));
-                    sprintf(arg0 + 0x88, D_089B86C8, time->value / 60, time->value % 60);
-                    func_0887D02C(0x124, y, arg0 + 0x88, 0xE);
+                    sprintf(arg0->unk88, D_089B86C8, time->value / 60, time->value % 60);
+                    func_0887D02C(0x124, y, arg0->unk88, 0xE);
                     func_0882A9DC(D_089CBBEC, 0x12A, y, D_0893AE68[time->icon % 12U]);
-                    sprintf(arg0 + 0x88, D_089B86D4, count->value);
-                    func_0887D02C(0x19E, y, arg0 + 0x88, 0xE);
+                    sprintf(arg0->unk88, D_089B86D4, count->value);
+                    func_0887D02C(0x19E, y, arg0->unk88, 0xE);
                     func_0882A9DC(D_089CBBEC, 0x1A4, y, D_0893AE68[count->icon % 12U]);
                 }
             }
@@ -112,7 +113,7 @@ void func_088FAE30(char *arg0, Save *arg1, s32 arg2) {
         }
     }
     if (shown == 0) {
-        if (*(s8 *)(arg0 + 0x10) == 0) {
+        if (arg0->unk10 == 0) {
             func_08891474(D_08A631A8, 0x26, 0x44, func_0885151C(D_089CC438, D_089AC8E4));
             func_0887D02C(0x124, 0x44, D_089B86D8, 0xE);
             func_0887D02C(0x19E, 0x44, D_089B86E0, 0xE);
@@ -122,6 +123,6 @@ void func_088FAE30(char *arg0, Save *arg1, s32 arg2) {
         func_0882A9DC(D_089CBBEC, 0x14A, 0xE8, 0x35);
         func_08891474(D_08A631A8, 0x162, 0xEA, func_09A7B790(D_09B22D70, D_09B05582));
         func_08890E38(D_08A631A8, 5);
-        func_08891474(D_08A631A8, 0x1A8, 0xEA, D_089B8588, *(s8 *)(arg0 + 0x10) + 1, *(s8 *)(arg0 + 0x20));
+        func_08891474(D_08A631A8, 0x1A8, 0xEA, D_089B8588, arg0->unk10 + 1, arg0->unk20);
     }
 }

@@ -4,6 +4,7 @@
  * Draws a box with a title and the lines of the three records at +0x2C of
  * arg0 (stride 0x1C) whose kind is 2 and whose group is arg1.
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -22,7 +23,7 @@ extern u16 D_09B05568;
 
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern s32 func_088FCF40(char *, s32);
+extern s32 func_088FCF40(Unk09A5242C *, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, u16, s32, u16, s32);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
@@ -30,7 +31,7 @@ extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern void func_088BA664(s32, s32);
 
-void func_088FCF84(char *arg0, s32 arg1) {
+void func_088FCF84(Unk09A5242C *arg0, s32 arg1) {
     u16 title;
     char *p;
     s32 y;
@@ -67,7 +68,7 @@ void func_088FCF84(char *arg0, s32 arg1) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08827918(D_089CBBEC, 0xF0, y, func_09A7B790(D_09B22D70, (&D_09B05568)[title]), 0xE, 0x10);
     y += extra << 4;
-    p = arg0 + 0x2C;
+    p = (char *)&arg0->unk2C;
     func_08890DE8(D_08A631A8, 0x10, 0xE);
     for (i = 0; i < 3; i++) {
         if (*(u16 *)p == 2 && *(u16 *)(p + 2) == arg1) {

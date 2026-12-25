@@ -9,6 +9,7 @@
  * Optimized for speed (divisions by 10 as multiplications). The entry is
  * re-indexed as base->ents[idx] at each access.
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -51,7 +52,7 @@ extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891700(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 
-void func_088FC088(char *buf, s32 x, s32 y, Base *base, s32 idx) {
+void func_088FC088(Unk09A5242C *buf, s32 x, s32 y, Base *base, s32 idx) {
     char *s;
     s32 id;
 
@@ -62,10 +63,10 @@ void func_088FC088(char *buf, s32 x, s32 y, Base *base, s32 idx) {
             func_08891474(D_08A631A8, x, y, func_0885151C(D_089CC438, D_089AC8E4));
         }
         if (base->ents[idx].count > 0) {
-            sprintf(buf + 0x88, D_089B86E8, base->ents[idx].a / 10, base->ents[idx].a % 10);
-            func_0887D02C(x + 0x12A, y, buf + 0x88, 0xE);
-            sprintf(buf + 0x88, D_089B86E8, base->ents[idx].b / 10, base->ents[idx].b % 10);
-            func_0887D02C(x + 0xC4, y, buf + 0x88, 0xE);
+            sprintf(buf->unk88, D_089B86E8, base->ents[idx].a / 10, base->ents[idx].a % 10);
+            func_0887D02C(x + 0x12A, y, buf->unk88, 0xE);
+            sprintf(buf->unk88, D_089B86E8, base->ents[idx].b / 10, base->ents[idx].b % 10);
+            func_0887D02C(x + 0xC4, y, buf->unk88, 0xE);
             func_08891700(D_08A631A8, 0xF6, y, D_089B86F0);
         } else {
             s = func_0885151C(D_089CC438, D_089AC8E4);
@@ -73,8 +74,8 @@ void func_088FC088(char *buf, s32 x, s32 y, Base *base, s32 idx) {
             func_0887D02C(x + 0xC4, y, s, 0xE);
             func_08891700(D_08A631A8, 0xF6, y, D_089B86F0);
         }
-        sprintf(buf + 0x88, D_089B8670, base->ents[idx].count);
-        func_0887D02C(x + 0x178, y, buf + 0x88, 0xE);
+        sprintf(buf->unk88, D_089B8670, base->ents[idx].count);
+        func_0887D02C(x + 0x178, y, buf->unk88, 0xE);
         if (base->ents[idx].count > 0) {
             if (base->ents[idx].k1 >= 2) {
                 id = (base->ents[idx].k1 != 2) ? 0x1A4 : 0x1A5;

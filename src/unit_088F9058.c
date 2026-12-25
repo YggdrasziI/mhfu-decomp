@@ -13,6 +13,7 @@
  * Optimized for speed: guarded loops tested at the bottom, `/ 6` is a
  * multiplication (the `%` stay divisions).
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -92,7 +93,7 @@ static inline s32 bit_of(u32 m) {
     return D_09CD0258[(u8) (m / 6)][(u8) (m % 6)];
 }
 
-void func_088F9058(char *arg0, char *arg1, s32 arg2) {
+void func_088F9058(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     s16 a[7][3] = { { 0, 0, 0 }, { 0x2C, 0x17, 2 }, { 0x32, 8, 1 }, { 0x2C, -5, -0x28 }, { 0x2B, 0xF, -6 }, { 8, 0xF, 1 }, { 0, 0, 0 } };
     s16 b[7][3] = { { 0xA4, 0x9C, 0xB4 }, { 0xA4, 0x9C, 0xB4 }, { 0xA4, 0x9C, 0xB4 }, { 0xA4, 0x9C, 0xB4 }, { 0xA4, 0x9C, 0xB4 }, { 0x9C, 0x9C, 0xB4 }, { 0xA4, 0x9C, 0xB4 } };
     s16 c[7] = { 0x60, 0x60, 0x60, 0x60, 0x60, 0x6C, 0x60 };
@@ -129,39 +130,39 @@ void func_088F9058(char *arg0, char *arg1, s32 arg2) {
     func_0882DCB0(D_089CBBEC, 0x10, 0x28, 0xC0, 0xE0, 0xFF, *frame);
     func_0882DCB0(D_089CBBEC, 0xD8, 0x38, 0xF8, 0xC0, 0xFF, *frame);
     func_0882D6F0(D_089CBBEC, 0xE0, 0x70, 0xE7, 1, 0x80, 0x80, 0x80);
-    if (lang == 5 && (u32) *(s8 *)(arg0 + 0x10) < 2) {
-        func_08827918(D_089CBBEC, 0x156, 0x40, func_09A7B790(D_09B22D70, (&D_09B05568)[(u32) (*(s8 *)(arg0 + 0x10) + 0x3C)]), 0xE, 0x10);
+    if (lang == 5 && (u32) arg0->unk10 < 2) {
+        func_08827918(D_089CBBEC, 0x156, 0x40, func_09A7B790(D_09B22D70, (&D_09B05568)[(u32) (arg0->unk10 + 0x3C)]), 0xE, 0x10);
     } else {
-        func_08827918(D_089CBBEC, 0x158, 0x40, func_09A7B790(D_09B22D70, (&D_09B05568)[(u32) (*(s8 *)(arg0 + 0x10) + 0x3C)]), 0xE, 0x10);
+        func_08827918(D_089CBBEC, 0x158, 0x40, func_09A7B790(D_09B22D70, (&D_09B05568)[(u32) (arg0->unk10 + 0x3C)]), 0xE, 0x10);
     }
     func_08890E38(D_08A631A8, 0);
     func_0882A9DC(D_089CBBEC, 0x148, 0xE2, 0x35);
     func_08891474(D_08A631A8, 0x158, 0xE4, func_09A7B790(D_09B22D70, D_09B05582));
     func_08890E38(D_08A631A8, 5);
-    func_08891474(D_08A631A8, 0x1B0, 0xE4, D_089B8668, *(s8 *)(arg0 + 0x10) + 1);
+    func_08891474(D_08A631A8, 0x1B0, 0xE4, D_089B8668, arg0->unk10 + 1);
     func_08890E38(D_08A631A8, 0);
     func_08891474(D_08A631A8, 0xEE, 0x60, func_09A7B790(D_09B22D70, D_09B055E6));
     func_08891474(D_08A631A8, 0x138, 0x60, func_09A7B790(D_09B22D70, D_09B0558E));
     off = 0;
-    switch (*(s8 *)(arg0 + 0x10)) {
+    switch (arg0->unk10) {
     case 1:
         off = a[lang][1];
-        count = *(u16 *)(arg1 + 0x1074);
-        list = arg1 + 0xED0;
+        count = arg1->unk1074;
+        list = (char *)&arg1->unkED0;
         func_08891474(D_08A631A8, b[lang][1] + 0xD8, 0x60, func_09A7B790(D_09B22D70, D_09B055F4));
         func_08891474(D_08A631A8, b[lang][2] + 0xD8, 0x60, func_09A7B790(D_09B22D70, D_09B055E8));
         break;
     case 2:
         off = a[lang][2];
-        count = *(u8 *)(arg1 + 0x1076);
-        list = arg1 + 0xF5C;
+        count = arg1->unk1076;
+        list = (char *)&arg1->unkF5C;
         func_08891474(D_08A631A8, b[lang][1] + 0xD8, 0x60, func_09A7B790(D_09B22D70, D_09B055F4));
         func_08891474(D_08A631A8, b[lang][2] + 0xD8, 0x60, func_09A7B790(D_09B22D70, D_09B055EA));
         break;
     case 0:
         off = a[lang][0];
-        count = *(u8 *)(arg1 + 0x1077);
-        list = arg1 + 0xFE8;
+        count = arg1->unk1077;
+        list = (char *)&arg1->unkFE8;
         func_08891474(D_08A631A8, b[lang][0] + 0xD8, 0x60, func_0885151C(D_089CC438, D_089AD108));
         break;
     }
@@ -172,7 +173,7 @@ void func_088F9058(char *arg0, char *arg1, s32 arg2) {
             y = (row + 1) * 0x10 + 0x64;
             func_08891474(D_08A631A8, 0xE0, y, D_089B84B8, *(u8 *)(list + 4), *(u8 *)(list + 5), *(u16 *)(list + 6) % 100);
             func_08891474(D_08A631A8, 0x122, y, func_09A7B790(D_09B22D70, D_09B05300[*(u8 *)list]));
-            if (*(s8 *)(arg0 + 0x10) == 0) {
+            if (arg0->unk10 == 0) {
                 for (x = 0, j = 0; j < *(u8 *)(list + 1); j++, x += 0x10) {
                     func_0882A9DC(D_089CBBEC, x + 0x17C, y, 0x1D3);
                 }
@@ -183,7 +184,7 @@ void func_088F9058(char *arg0, char *arg1, s32 arg2) {
             }
         }
     }
-    func_08891474(D_08A631A8, 0x158 - off, 0xC4, func_09A7B790(D_09B22D70, (&D_09B05568)[(u32) (*(s8 *)(arg0 + 0x10) + 0x42)]));
+    func_08891474(D_08A631A8, 0x158 - off, 0xC4, func_09A7B790(D_09B22D70, (&D_09B05568)[(u32) (arg0->unk10 + 0x42)]));
     if (lang == 3) {
         func_08891474(D_08A631A8, 0x162, 0xD4, D_089B8670, count);
         func_08891474(D_08A631A8, 0x180, 0xD4, func_09A7B790(D_09B22D70, D_09B055F2));
@@ -191,14 +192,14 @@ void func_088F9058(char *arg0, char *arg1, s32 arg2) {
         func_08891474(D_08A631A8, 0x16C, 0xD4, D_089B8670, count);
         func_08891474(D_08A631A8, 0x188, 0xD4, func_09A7B790(D_09B22D70, D_09B055F2));
     }
-    pages = *(s8 *)(arg0 + 0x22);
+    pages = arg0->unk22;
     if (pages != 0) {
         if ((s8) pages > 1) {
             func_0882E6F0(D_089CBBEC, 0x16, 0x2E, 0x9C, 0xF0);
         }
         func_08890E38(D_08A631A8, 5);
         func_08891474(D_08A631A8, 0x24, 0x2E, func_0885151C(D_089CC438, D_089AD11E));
-        func_08891474(D_08A631A8, 0x8C, 0x2E, D_089B849C, *(s8 *)(arg0 + 0x1E) + 1, *(s8 *)(arg0 + 0x22));
+        func_08891474(D_08A631A8, 0x8C, 0x2E, D_089B849C, arg0->unk1E + 1, arg0->unk22);
         func_08890DE8(D_08A631A8, 0xC, 0xC);
         func_0882BE60(D_089CBBEC, 0x18, 0x42, 0x18, 0x18, 0xFF, 0xFF, 0xFF, 0xEF);
         func_08891474(D_08A631A8, 0x18, 0x5E, func_0885151C(D_089CC438, D_089AD104));
@@ -219,7 +220,7 @@ void func_088F9058(char *arg0, char *arg1, s32 arg2) {
         func_0882D6F0(D_089CBBEC, 0x12, 0xC4, 0xBC, 1, 0, 0, 0);
         func_08891474(D_08A631A8, 0x18, 0xCA, func_0885151C(D_089CC438, D_089AD110));
         func_08890E38(D_08A631A8, 0);
-        e = arg1 + 0xB90 + *(s8 *)(arg0 + 0x1E) * 0x40;
+        e = (char *)arg1 + 0xB90 + arg0->unk1E * 0x40;
         if (*(s8 *)e & 2) {
             func_0882AF70(D_089CBBEC, 0x7E, 0x3E, 0x4C, 0x4C, 0x1D4);
         }

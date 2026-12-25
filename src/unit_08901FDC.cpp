@@ -5,6 +5,7 @@
  * slot `to`, shifting the records in between, together with the 0x28-byte
  * header (+0x687D0) and the word (+0x6A384) of each record.
  */
+#include "unk_cards.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -69,7 +70,7 @@ extern Unk089CC438 *D_089CC438;
 #define HDR(i) (*(Header *) ((char *)D_089CC438 + (i) * 0x28 + 0x687D0))
 #define WORD(i) (((s32 *) ((char *)D_089CC438 + 0x6A384))[i])
 
-void func_08901FDC(void *arg0, u32 from, u32 to) {
+void func_08901FDC(Unk09A5242C *arg0, u32 from, u32 to) {
     Record rec;
     Header hdr;
     s32 word;

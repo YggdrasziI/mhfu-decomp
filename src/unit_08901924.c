@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_cards.h"
 #include "unk_lobby.h"
 
 typedef signed char s8;
@@ -15,7 +16,7 @@ extern Unk09B22D70 *D_09B22D70;
 extern int strcat(s8 *, char *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
-void func_08901924(s32 arg0, s8 *arg1, char *arg2) {
+void func_08901924(Unk09A5242C *arg0, s8 *arg1, char *arg2) {
     u16 temp_v1;
 
     if (arg2 != 0) {

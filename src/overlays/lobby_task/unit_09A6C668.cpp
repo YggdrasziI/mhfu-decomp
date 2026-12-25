@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_cards.h"
 #include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_queue.h"
@@ -55,7 +56,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern char *D_09A5242C;
+extern Unk09A5242C *D_09A5242C;
 extern Pos D_09CE14C0[];
 extern Pos D_09CE1950[];
 extern char *D_09CE470C[][2];
@@ -94,8 +95,8 @@ extern s32 func_088DBEE0(Unk09A4F0C4 *);
 extern s32 func_088DC16C(Unk09A4F0C4 *);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
-extern void func_088EFFD8(char *);
-extern s32 func_088FC4F4(char *);
+extern void func_088EFFD8(Unk09A5242C *);
+extern s32 func_088FC4F4(Unk09A5242C *);
 extern void func_09C19340(Unk09CFB798 *);
 extern void func_09C1E7A0(Unk09CFB898 *);
 extern void func_09C1E820(Unk09CFB898 *);
@@ -272,7 +273,7 @@ extern "C" void func_09A6C668_lobby_task(Unk09A0FDC4 *arg0) {
             break;
         }
         func_088EFFD8(D_09A5242C);
-        *(s32 *)(D_09A5242C + 4) = 0;
+        D_09A5242C->unk4 = 0;
         STATE(arg0)++;
     case 20:
         if (func_088FC4F4(D_09A5242C) == 0) {

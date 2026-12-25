@@ -1,6 +1,7 @@
 /* unit_09A6C328: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6C328_lobby_task.
  */
+#include "unk_cards.h"
 #include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_net.h"
@@ -16,7 +17,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A5242C;
+extern Unk09A5242C *D_09A5242C;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk08A62D8C *D_08A62D8C;
@@ -31,7 +32,7 @@ static inline s32 online(u8 t) {
 }
 
 static inline s32 check_a(void) {
-    char *e = D_09A5242C + 0x188;
+    char *e = (char *)&D_09A5242C->unk188;
     s32 n = 0;
     s32 i;
 

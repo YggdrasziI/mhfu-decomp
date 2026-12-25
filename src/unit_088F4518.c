@@ -6,6 +6,7 @@
  * bottom half moved down by arg3. Each band is two vertices and nine
  * display-list commands, copied to the display list of D_08A62C40.
  */
+#include "unk_cards.h"
 #include "unk_draw.h"
 #include "unk_ui.h"
 
@@ -74,7 +75,7 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
     }
 }
 
-void func_088F4518(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void func_088F4518(Unk09A5242C *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Packet pkt;
     /* x, y, w, h, u, v read as words through a cast: a Sprite pointer, or an
      * s16 array, folds the address into each load of the first block. */

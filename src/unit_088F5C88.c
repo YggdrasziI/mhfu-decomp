@@ -9,6 +9,7 @@
  *
  * Optimized for speed: the loops step pointers and are tested at the bottom.
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -101,7 +102,7 @@ typedef struct {
 #define M ((Menu *) arg0)
 #define ENTRIES(p) ((Entry *) ((p) + 0xBC28))
 
-void func_088F5C88(char *arg0, u32 *arg1) {
+void func_088F5C88(Unk09A5242C *arg0, u32 *arg1) {
     Box box;
     u32 idx;
     s32 j;
@@ -136,10 +137,10 @@ void func_088F5C88(char *arg0, u32 *arg1) {
     box.unk24 = D_089B8550;
     box.unk26 = D_089B8552;
     count = 0;
-    idx = *(s8 *)(arg0 + 0x14) * 7;
-    if (*(s8 *)(arg0 + 0x10) != 1) {
+    idx = arg0->unk14 * 7;
+    if (arg0->unk10 != 1) {
         for (j = 0; j < 7; j++, idx++, count++) {
-            id = *(u16 *)(arg0 + idx * 4 + 0xBC28);
+            id = arg0->unkBC28[idx].unk0;
             if (id == 0x1A2) {
                 break;
             }
@@ -152,7 +153,7 @@ void func_088F5C88(char *arg0, u32 *arg1) {
         }
     } else {
         for (k = 0; k < 7; k++, idx++) {
-            if (idx < *(u32 *)(arg0 + 0x18)) {
+            if (idx < arg0->unk18) {
                 names[count] = D_09B05A18[idx];
                 count++;
             }
@@ -164,12 +165,12 @@ void func_088F5C88(char *arg0, u32 *arg1) {
     temp->unk534 = 0xC;
     func_08890E08(D_08A631A8, 3);
     func_08825DA8(temp);
-    func_0882F580(D_089CBBEC, &box, func_09A7B790(D_09B22D70, D_09B055A2), *(s8 *)(arg0 + 0x11), 0xFF, 1);
-    func_08891474(D_08A631A8, box.x + 0x3F, box.y + 8, &D_089B8554, *(s8 *)(arg0 + 0x14) + 1, *(s8 *)(arg0 + 0x1C));
-    if (*(s8 *)(arg0 + 0x1C) > 1) {
+    func_0882F580(D_089CBBEC, &box, func_09A7B790(D_09B22D70, D_09B055A2), arg0->unk11, 0xFF, 1);
+    func_08891474(D_08A631A8, box.x + 0x3F, box.y + 8, &D_089B8554, arg0->unk14 + 1, arg0->unk1C);
+    if (arg0->unk1C > 1) {
         func_0882E6F0(D_089CBBEC, box.x, (u16) (box.y + 8), 0x6C, 0xF0);
     }
-    if (*(s8 *)(arg0 + 0x10) == 1) {
+    if (arg0->unk10 == 1) {
         return;
     }
     if (D_08A631A0->unkF7A554 & 0x10) {
@@ -179,11 +180,11 @@ void func_088F5C88(char *arg0, u32 *arg1) {
             }
         }
     }
-    idx = *(s8 *)(arg0 + 0x11) + *(s8 *)(arg0 + 0x14) * 7;
+    idx = arg0->unk11 + arg0->unk14 * 7;
     if (idx >= 0x1A2) {
         return;
     }
-    if (ENTRIES(arg0)[idx].id == 0x1A2) {
+    if (ENTRIES((char *)arg0)[idx].id == 0x1A2) {
         return;
     }
     if (M->entries[idx].count != 0) {

@@ -8,6 +8,8 @@
  *
  * Optimized for speed: the loops step pointers and are tested at the bottom.
  */
+#include "unk_game.h"
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -35,18 +37,18 @@ extern void func_08832B98(Unk089CBBEC *, s32);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
-extern void func_088F69B4(char *, char *, s32);
-extern void func_088F7108(char *, char *, s32);
-extern void func_088F7620(char *, char *, s32);
-extern void func_088F9058(char *, char *, s32);
-extern void func_088F9EF4(char *, char *, s32);
-extern void func_088FA6D8(char *, char *, s32);
-extern void func_088FAB0C(char *, char *, s32);
-extern void func_088FAE30(char *, char *, s32);
-extern void func_088FB2B0(char *, char *, s32);
-extern s32 func_088FD168(char *, char *);
+extern void func_088F69B4(Unk09A5242C *, Unk089CC438_4A58 *, s32);
+extern void func_088F7108(Unk09A5242C *, Unk089CC438_4A58 *, s32);
+extern void func_088F7620(Unk09A5242C *, Unk089CC438_4A58 *, s32);
+extern void func_088F9058(Unk09A5242C *, Unk089CC438_4A58 *, s32);
+extern void func_088F9EF4(Unk09A5242C *, Unk089CC438_4A58 *, s32);
+extern void func_088FA6D8(Unk09A5242C *, Unk089CC438_4A58 *, s32);
+extern void func_088FAB0C(Unk09A5242C *, Unk089CC438_4A58 *, s32);
+extern void func_088FAE30(Unk09A5242C *, Unk089CC438_4A58 *, s32);
+extern void func_088FB2B0(Unk09A5242C *, Unk089CC438_4A58 *, s32);
+extern s32 func_088FD168(Unk09A5242C *, Unk089CC438_4A58 *);
 
-void func_088F6450(char *arg0, char *arg1, u32 arg2) {
+void func_088F6450(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, u32 arg2) {
     s32 kind;
     Unk089CBBEC *temp;
     s32 i;
@@ -71,51 +73,51 @@ void func_088F6450(char *arg0, char *arg1, u32 arg2) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08891474(D_08A631A8, 0x18A, 0x12, D_089B8588, arg2 + 1, 9);
     func_0882DCB0(D_089CBBEC, 0x10, 0xC, 0x10C, 0x18, 0xFF, D_089B81F8[kind]);
-    if (*(u8 *)(arg0 + 0xA72C) == 0) {
-        *(s8 *)(arg0 + 0x1F) = 0;
+    if (*(u8 *)&arg0->unkA72C == 0) {
+        arg0->unk1F = 0;
         for (i = 0; i < 0x1F; i++) {
-            if ((*(u8 *)(arg1 + 0x150 + i * 8) & 1) || (*(u16 *)(arg1 + 0x152 + i * 8) & 0x3FFF) > 0) {
-                (*(s8 *)(arg0 + 0x1F))++;
+            if ((*(u8 *)((char *)arg1 + 0x150 + i * 8) & 1) || (*(u16 *)((char *)arg1 + 0x152 + i * 8) & 0x3FFF) > 0) {
+                (arg0->unk1F)++;
             }
         }
-        *(s8 *)(arg0 + 0x1F) = (*(s8 *)(arg0 + 0x1F) + 8) / 9;
-        if (arg2 == 6 && *(s8 *)(arg0 + 0x10) >= *(s8 *)(arg0 + 0x1F)) {
-            *(s8 *)(arg0 + 0x10) = 0;
+        arg0->unk1F = (arg0->unk1F + 8) / 9;
+        if (arg2 == 6 && arg0->unk10 >= arg0->unk1F) {
+            arg0->unk10 = 0;
         }
-        *(s8 *)(arg0 + 0x20) = 0;
+        arg0->unk20 = 0;
         for (i = 0; i < 0x17; i++) {
-            if (*(u32 *)(arg1 + 0x250 + i * 4) >> 15) {
-                (*(s8 *)(arg0 + 0x20))++;
+            if (*(u32 *)((char *)arg1 + 0x250 + i * 4) >> 15) {
+                (arg0->unk20)++;
             }
         }
-        *(s8 *)(arg0 + 0x20) = (*(s8 *)(arg0 + 0x20) + 8) / 9;
-        if (arg2 == 7 && *(s8 *)(arg0 + 0x10) >= *(s8 *)(arg0 + 0x20)) {
-            *(s8 *)(arg0 + 0x10) = 0;
+        arg0->unk20 = (arg0->unk20 + 8) / 9;
+        if (arg2 == 7 && arg0->unk10 >= arg0->unk20) {
+            arg0->unk10 = 0;
         }
-        *(s8 *)(arg0 + 0x21) = 0;
-        *(u8 *)(arg0 + 0xA72A) = 0;
+        arg0->unk21 = 0;
+        arg0->unkA72A = 0;
         for (i = 0; i < 0x14; i++) {
-            if (*(u32 *)(arg1 + 0x2AC + i * 0x14) >> 15) {
-                if (*(s8 *)(arg0 + 0x21) == 0) {
-                    *(u8 *)(arg0 + 0xA72A) = i;
+            if (*(u32 *)((char *)arg1 + 0x2AC + i * 0x14) >> 15) {
+                if (arg0->unk21 == 0) {
+                    arg0->unkA72A = i;
                 }
-                (*(s8 *)(arg0 + 0x21))++;
+                (arg0->unk21)++;
             }
         }
-        *(s8 *)(arg0 + 0x22) = 0;
+        arg0->unk22 = 0;
         for (i = 0; i < 0xD; i++) {
-            if (*(s8 *)(arg1 + 0xB90 + i * 0x40) != 0) {
-                (*(s8 *)(arg0 + 0x22))++;
+            if (*(s8 *)((char *)arg1 + 0xB90 + i * 0x40) != 0) {
+                (arg0->unk22)++;
             }
         }
-        *(s8 *)(arg0 + 0x23) = 0;
-        *(u8 *)(arg0 + 0xA72C) = 1;
+        arg0->unk23 = 0;
+        arg0->unkA72C = 1;
     }
-    if (arg2 == 8 && *(u8 *)(arg0 + 0xA72B) != arg2) {
-        *(u8 *)(arg0 + 0xA72A) = 0;
+    if (arg2 == 8 && *(u8 *)&arg0->unkA72B != arg2) {
+        arg0->unkA72A = 0;
         for (i = 0; i < 0x14; i++) {
-            if ((*(u32 *)(arg1 + 0x2AC + i * 0x14) >> 15) != 0) {
-                *(u8 *)(arg0 + 0xA72A) = i;
+            if ((*(u32 *)((char *)arg1 + 0x2AC + i * 0x14) >> 15) != 0) {
+                arg0->unkA72A = i;
                 break;
             }
         }
@@ -149,5 +151,5 @@ void func_088F6450(char *arg0, char *arg1, u32 arg2) {
         func_088FB2B0(arg0, arg1, kind);
         break;
     }
-    *(u8 *)(arg0 + 0xA72B) = arg2;
+    arg0->unkA72B = arg2;
 }

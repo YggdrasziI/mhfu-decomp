@@ -9,6 +9,7 @@
  *
  * arg7 is not used here; func_0889B1A4 passes it in $t3.
  */
+#include "unk_cards.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -71,14 +72,6 @@ typedef struct {
     /* 0x18 */ Record rec;
 } Slot; /* 0x1090 */
 
-typedef struct {
-    /* 0x0000 */ char pad0[0x188];
-    /* 0x0188 */ Slot slot[10];
-    /* 0xA728 */ s8 unkA728;
-    /* 0xA729 */ char padA729[3];
-    /* 0xA72C */ s8 unkA72C;
-} Box;
-
 extern Unk089CC438 *D_089CC438;
 
 extern s32 memcmp(void *, void *, s32);
@@ -86,7 +79,7 @@ extern void func_08854BAC(char *, char *);
 extern void func_0885128C(char *, s32);
 extern void memcpy(void *, void *, s32);
 
-s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+s32 func_088FC810(Unk09A5242C *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     Slot *p;
     s32 i;
     s32 j;
@@ -101,18 +94,18 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
         return 0;
     }
     for (i = 0; i < 10; i++) {
-        if (memcmp(arg0->slot[i].key, arg2, 8) == 0 && arg0->slot[i].unk14 == arg5) {
-            flags = &((Slot *)arg0->slot)[i].flags;
+        if (memcmp(arg0->unk188[i].unk6, arg2, 8) == 0 && arg0->unk188[i].unk14 == arg5) {
+            flags = &((Slot *)arg0->unk188)[i].flags;
             if ((*flags & 0x3F) != 0x3F) {
-                rec = (char *)&arg0->slot[i].rec;
+                rec = (char *)&arg0->unk188[i].unk18;
                 if (arg4 == 0) {
                     *flags = 0;
                 }
                 *flags |= (u16)(1 << arg4);
                 memcpy(rec + arg4 * 0x2E0, arg3, arg4 != 5 ? 0x2E0 : 0x218);
-                arg0->slot[i].timer = 300;
+                arg0->unk188[i].unkE = 300;
                 if ((*flags & 0x3F) == 0x3F) {
-                    s = &arg0->slot[i];
+                    s = (Slot *)&arg0->unk188[i];
                     for (j = 0; j < 0x60; j++) {
                         if (memcmp(D_089CC438->unk4A0.unk45B8[j].unk248, arg2, 8) == 0) {
                             *(Record *)((char *)D_089CC438 + j * 0x1078 + 0x4A58) = s->rec;
@@ -129,8 +122,8 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
                     }
                     for (m = 0; m < 10; m++) {
                         if (m != i) {
-                            if (memcmp(arg0->slot[m].key, arg0->slot[i].key, 8) == 0 && (arg0->slot[m].flags & 0x3F) == 0x3F) {
-                                arg0->slot[m].flags = 0;
+                            if (memcmp(arg0->unk188[m].unk6, arg0->unk188[i].unk6, 8) == 0 && (arg0->unk188[m].unk10 & 0x3F) == 0x3F) {
+                                arg0->unk188[m].unk10 = 0;
                             }
                         }
                     }
@@ -141,7 +134,7 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
             return 0;
         }
     }
-    p = arg0->slot;
+    p = (Slot *)arg0->unk188;
     n = 0;
     for (i = 0; i < 10; i++, p++) {
         if ((p->flags & 0x3F) == 0x3F) {
@@ -150,17 +143,17 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
     }
     if (n < 10) {
         for (k = 0; k < 10; k++) {
-            if ((arg0->slot[k].flags & 0x3F) == 0) {
-                rec = (char *)&arg0->slot[k].rec;
+            if ((arg0->unk188[k].unk10 & 0x3F) == 0) {
+                rec = (char *)&arg0->unk188[k].unk18;
                 if (arg4 == 0) {
-                    arg0->slot[k].flags = 0;
+                    arg0->unk188[k].unk10 = 0;
                 }
-                arg0->slot[k].flags |= (u16)(1 << arg4);
+                arg0->unk188[k].unk10 |= (u16)(1 << arg4);
                 rec += arg4 * 0x2E0;
-                memcpy(arg0->slot[k].key, arg2, 8);
-                memcpy(arg0->slot[k].unk0, arg1, 6);
-                arg0->slot[k].unk14 = arg5;
-                arg0->slot[k].timer = 300;
+                memcpy(arg0->unk188[k].unk6, arg2, 8);
+                memcpy(arg0->unk188[k].unk0, arg1, 6);
+                arg0->unk188[k].unk14 = arg5;
+                arg0->unk188[k].unkE = 300;
                 memcpy(rec, arg3, arg4 != 5 ? 0x2E0 : 0x218);
                 return 2;
             }

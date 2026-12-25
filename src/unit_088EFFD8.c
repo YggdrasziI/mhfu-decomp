@@ -3,13 +3,15 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_cards.h"
+
 typedef signed char s8;
 typedef int s32;
 
 extern int memset(void *, s32, s32);
 
-void func_088EFFD8(char *arg0) {
-    memset(arg0 + 0x188, 0, 0xA5A0);
-    *(s8 *)(arg0 + 0xA728) = 0;
-    *(s8 *)arg0 = 0;
+void func_088EFFD8(Unk09A5242C *arg0) {
+    memset(arg0->unk188, 0, 0xA5A0);
+    arg0->unkA728 = 0;
+    arg0->unk0 = 0;
 }

@@ -21,6 +21,7 @@
  * details), `line` declared before them; the language is re-read into a
  * block local for the kind 0x10.
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -132,14 +133,14 @@ static inline void clear(char *q, u32 n) {
 #pragma opt_unroll_loops off
 
 #define R (&((Big *) arg1)->recs[i])
-#define TOP (*(s8 *)(arg0 + 0x23))
+#define TOP (arg0->unk23)
 #define VISIBLE(l) ((l) < TOP + 13 && (l) >= TOP)
 #define Y(l) (((l) - TOP) * 16 + 0x2D)
 #define STR(d) func_09A7B790(D_09B22D70, d)
 #define LANG (D_08A631A0->unkF7A574)
 #define PUT(l, x) func_08891474(D_08A631A8, widths[lang] + (x), Y(l), buf)
 
-void func_088F7620(char *arg0, char *arg1, s32 arg2) {
+void func_088F7620(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     s16 widths[7];
     char buf[0x100];
     Unk089CBBEC *temp;
@@ -250,8 +251,8 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
                         func_08890E38(D_08A631A8, 2);
                         len = 0;
                         if (R->a[j] == 0) {
-                            func_088912BC(D_08A631A8, widths[lang] + 0x30, Y(line), arg1);
-                            p = (u16 *) arg1;
+                            func_088912BC(D_08A631A8, widths[lang] + 0x30, Y(line), (char *)arg1);
+                            p = (u16 *) (char *)arg1;
                         } else {
                             func_088912BC(D_08A631A8, widths[lang] + 0x30, Y(line), R->names[R->a[j] - 1]);
                             p = (u16 *) R->names[R->a[j] - 1];
@@ -515,11 +516,11 @@ void func_088F7620(char *arg0, char *arg1, s32 arg2) {
             break;
         }
     }
-    *(s8 *)(arg0 + 0x24) = line;
+    arg0->unk24 = line;
     if (TOP != 0) {
         func_0882C7B4(D_089CBBEC, 0x1B8, 0x25, 0x10, 0x10, 0, 0xC0, 0x40, 0xFF, 0x9D, 0);
     }
-    if (TOP + 13 < *(s8 *)(arg0 + 0x24)) {
+    if (TOP + 13 < arg0->unk24) {
         func_0882C7B4(D_089CBBEC, 0x1B8, 0xF5, 0x10, 0x10, 0, 0xC0, 0x40, 0xFF, 0x9D, 4);
     }
 }

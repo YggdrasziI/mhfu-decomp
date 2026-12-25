@@ -17,6 +17,8 @@
  * the row offsets, the colour pointer and the first text column are left to
  * the compiler (strength reduction and hoisting).
  */
+#include "unk_game.h"
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -63,10 +65,10 @@ extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
-extern void func_088FBC3C(char *, s32, s32, s32, s32);
+extern void func_088FBC3C(Unk09A5242C *, s32, s32, s32, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
-void func_088F9EF4(char *arg0, char *arg1, s32 arg2) {
+void func_088F9EF4(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     s32 line;
     s32 band;
     u16 *name;
@@ -125,12 +127,12 @@ void func_088F9EF4(char *arg0, char *arg1, s32 arg2) {
         for (col = 0; col < 5; col++) {
             mask = 1;
             mask <<= (s64) (col + row * 5);
-            if (*(u64 *)(arg1 + 0xA0) & mask) {
+            if (arg1->unkA0 & mask) {
                 func_0882E2C0(D_089CBBEC, D_089B826C[row][col], col * 0x22 + 0x20, row * 0x1D + 0x32, 0x18, 0x18, 1, 0xFF);
             }
         }
     }
-    func_0882A9DC(D_089CBBEC, (*(s8 *)(arg0 + 0x10) % 5) * 0x22 + 0x20, (*(s8 *)(arg0 + 0x10) / 5) * 0x1D + 0x31, 0x49);
+    func_0882A9DC(D_089CBBEC, (arg0->unk10 % 5) * 0x22 + 0x20, (arg0->unk10 / 5) * 0x1D + 0x31, 0x49);
     func_08890E38(D_08A631A8, 0);
     {
         s16 widths2[7] = { 0, 0, 0, 5, -1, 0xA, 0 };
@@ -138,8 +140,8 @@ void func_088F9EF4(char *arg0, char *arg1, s32 arg2) {
         for (line = 0, name = D_089B8678, y = 0x34; line < 7; name++, y += 0x10, line++) {
             func_08827918(D_089CBBEC, 0x110 - widths2[lang], y, func_09A7B790(D_09B22D70, D_09B056D0[*name]), 0xE, 0x10);
             func_08891474(D_08A631A8, 0x138, y, D_089B84A8, func_09A7B790(D_09B22D70, D_09B04DE0));
-            if (*(s8 *)(arg1 + 0xC4 + line * 0x12) != 0) {
-                func_088912BC(D_08A631A8, 0x13E, y, arg1 + 0xC4 + line * 0x12);
+            if (*(s8 *)((char *)arg1 + 0xC4 + line * 0x12) != 0) {
+                func_088912BC(D_08A631A8, 0x13E, y, (char *)arg1 + 0xC4 + line * 0x12);
             }
             part = 0;
             func_0882C11C(D_089CBBEC, 0x18B, line * 0x10 + 0x33, 0x10, 0xE, 0xFF, 0xFF, 0xFF, 0x66, 0x159);
@@ -147,24 +149,24 @@ void func_088F9EF4(char *arg0, char *arg1, s32 arg2) {
                 func_0882C11C(D_089CBBEC, part * 0x10 + 0x18B, line * 0x10 + 0x33, 0x10, 0xE, 0xFF, 0xFF, 0xFF, 0x66, 0x15A);
             }
             func_0882C11C(D_089CBBEC, part * 0x10 + 0x18B, line * 0x10 + 0x33, 0x10, 0xE, 0xFF, 0xFF, 0xFF, 0x66, 0x15B);
-            if (*(u32 *)(arg1 + 0xA8 + line * 4) >= D_089B839C[line]) {
+            if (*(u32 *)((char *)arg1 + 0xA8 + line * 4) >= D_089B839C[line]) {
                 func_08890E38(D_08A631A8, 7);
-            } else if (*(u32 *)(arg1 + 0xA8 + line * 4) >= D_089B8688[line]) {
+            } else if (*(u32 *)((char *)arg1 + 0xA8 + line * 4) >= D_089B8688[line]) {
                 func_08890E38(D_08A631A8, 0xB);
             }
-            sprintf(arg0 + 0x88, D_089B86C4, *(u32 *)(arg1 + 0xA8 + line * 4));
-            func_0887D02C(0x1C4, y, arg0 + 0x88, 0xE);
+            sprintf(arg0->unk88, D_089B86C4, *(u32 *)((char *)arg1 + 0xA8 + line * 4));
+            func_0887D02C(0x1C4, y, arg0->unk88, 0xE);
             func_08890E38(D_08A631A8, 0);
-            if (*(u32 *)(arg1 + 0xA8 + line * 4) >= D_089B839C[line]) {
+            if (*(u32 *)((char *)arg1 + 0xA8 + line * 4) >= D_089B839C[line]) {
                 func_0882A9DC(D_089CBBEC, 0x17A, y, 0x20);
-            } else if (*(u32 *)(arg1 + 0xA8 + line * 4) >= D_089B8688[line]) {
+            } else if (*(u32 *)((char *)arg1 + 0xA8 + line * 4) >= D_089B8688[line]) {
                 func_0882A9DC(D_089CBBEC, 0x17A, y, 0x1F);
             }
         }
     }
-    sel = *(s8 *)(arg0 + 0x10);
+    sel = arg0->unk10;
     icon = -1;
-    if (*(u64 *)(arg1 + 0xA0) & ((u64) 1 << sel)) {
+    if (arg1->unkA0 & ((u64) 1 << sel)) {
         icon = D_089B826C[sel / 5][sel % 5];
     }
     func_088FBC3C(arg0, 0xE0, 0xB0, icon, arg2);

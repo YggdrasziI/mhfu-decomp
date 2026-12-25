@@ -4,6 +4,7 @@
  * Counts the entries of a three-entry table (0x1C bytes each,
  * at +0x2C of arg0) whose first halfword is 2 and second halfword is arg1.
  */
+#include "unk_cards.h"
 
 typedef unsigned short u16;
 typedef int s32;
@@ -14,8 +15,8 @@ typedef struct {
     char pad4[0x18];
 } Entry;
 
-s32 func_088FCF40(char *arg0, s32 arg1) {
-    Entry *e = (Entry *)(arg0 + 0x2C);
+s32 func_088FCF40(Unk09A5242C *arg0, s32 arg1) {
+    Entry *e = (Entry *)((char *)arg0 + 0x2C);
     s32 count = 0;
     s32 i;
 

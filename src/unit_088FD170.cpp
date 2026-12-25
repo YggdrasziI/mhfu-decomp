@@ -22,6 +22,7 @@
  * unrolled by 8. One variable (sum) holds every sum and count, as in the
  * original register allocation.
  */
+#include "unk_cards.h"
 #include "unk_empty.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -76,15 +77,15 @@ extern void func_088551F0(Unk089CC438 *, s32);
 extern u8 func_08855278(Unk089CC438 *, s32);
 extern s32 func_088581C0(Unk089CC438 *, u16);
 extern u16 func_0885B048(Unk08A62C50 *, u8);
-extern s8 func_089015F8(char *);
-extern s32 func_08901664(char *, s8, s8);
+extern s8 func_089015F8(Unk09A5242C *);
+extern s32 func_08901664(Unk09A5242C *, s8, s8);
 
 #define SET(n) (flags[(u32)(n) >> 5] |= 1u << ((n) & 0x1F))
 #define TEST(n) (flags[(n) >> 5] & (1u << ((n) & 0x1F)))
 #define U8(o) (*(u8 *)((char *)D_089CC438 + (o)))
 #define U32(o) (*(u32 *)((char *)D_089CC438 + (o)))
 #define S32(o) (*(s32 *)((char *)D_089CC438 + (o)))
-#define COUNT (*(u16 *)(arg0 + 0xC2B0))
+#define COUNT (arg0->unkC2B0)
 #define AWARD(n)                                        \
     if (!func_08855278(D_089CC438, (n))) {              \
         func_088551F0(D_089CC438, (n));                 \
@@ -95,7 +96,7 @@ static inline s32 test_flag(char *g, u32 n) {
     return ((u32 *)(g + 0x479C))[n >> 5] & (1 << (n & 0x1F));
 }
 
-void func_088FD170(char *arg0) {
+void func_088FD170(Unk09A5242C *arg0) {
     u32 *flags;
     char *s6;
     char *p;
@@ -534,12 +535,12 @@ void func_088FD170(char *arg0) {
     COUNT = 0;
     for (i = 0; i < 0x1A2; i++) {
         if (test_flag((char *)D_089CC438, ((Entry *)D_089B8770)[i].id)) {
-            ((Obj *)arg0)->list[COUNT] = ((Entry *)D_089B8770)[i];
+            arg0->unkBC28[COUNT] = ((Unk09A5242C_BC28 *)D_089B8770)[i];
             COUNT = COUNT + 1;
         }
     }
     for (i = COUNT; i < 0x1A2; i++) {
-        *(u16 *)(arg0 + i * 4 + 0xBC28) = 0x1A2;
+        arg0->unkBC28[i].unk0 = 0x1A2;
     }
 
 }

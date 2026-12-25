@@ -4,6 +4,7 @@
  * Draws a box with a title, up to three coloured lines of text (0x1C-byte
  * entries) and two button captions.
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -43,7 +44,7 @@ extern void func_088912BC(Unk08A631A8 *, s32, s16, char *);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
-void func_088F61B4(char *arg0, Line *arg1, s8 arg2) {
+void func_088F61B4(Unk09A5242C *arg0, Line *arg1, s8 arg2) {
     Unk089CBBEC *temp;
     s32 i;
 

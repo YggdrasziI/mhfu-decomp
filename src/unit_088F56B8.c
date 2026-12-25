@@ -10,6 +10,7 @@
  *
  * Optimized for speed: the division by 24 is a multiplication.
  */
+#include "unk_cards.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -55,7 +56,7 @@ extern void func_088912BC(Unk08A631A8 *, s16, s16, u16 *);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
-void func_088F56B8(char *arg0, char *arg1, s32 arg2) {
+void func_088F56B8(Unk09A5242C *arg0, char *arg1, s32 arg2) {
     Rect rects[4] = {
         { 0x0C, 0x2F, 0x69, 0x10 },
         { 0x7C, 0x2F, 0x38, 0x10 },

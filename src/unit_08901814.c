@@ -12,6 +12,7 @@
  * inlined only with the build flag `-inline bottomup` (`-inline level=2`
  * leaves a call; notes/COMPILER.md, "Inlining depth").
  */
+#include "unk_cards.h"
 #include "unk_net.h"
 #pragma optimize_for_size off
 
@@ -57,8 +58,8 @@ static inline char *find_data(u8 *id) {
     return 0;
 }
 
-void func_08901814(char *arg0) {
-    char *p = arg0 + 0x188;
+void func_08901814(Unk09A5242C *arg0) {
+    char *p = (char *)&arg0->unk188;
     s32 i;
     for (i = 0; i < 10; i++, p += 0x1090) {
         u16 f = *(u16 *) (p + 0x10) & 0x3F;
