@@ -53,8 +53,6 @@ typedef struct Obj {
     u16 h694;
 } Obj;
 
-#define B(o, k) (*(u8 *)((char *)(o) + (k)))
-
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D90 *D_08A62D90;

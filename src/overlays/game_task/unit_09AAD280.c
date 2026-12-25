@@ -11,7 +11,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-#define H(p, o) (*(u16 *)((char *)(p) + (o)))
 #define F(p, o) (*(f32 *)((char *)(p) + (o)))
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);

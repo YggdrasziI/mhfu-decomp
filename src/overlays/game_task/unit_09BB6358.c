@@ -13,7 +13,6 @@ typedef float f32;
 
 #define U8(p, o) (*(u8 *)((p) + (o)))
 #define U16(p, o) (*(u16 *)((p) + (o)))
-#define F32(p, o) (*(f32 *)((p) + (o)))
 
 extern Unk089CC438 *D_089CC438;
 extern s16 D_0899D1A0[][12];

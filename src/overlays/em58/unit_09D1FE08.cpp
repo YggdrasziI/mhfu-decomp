@@ -40,8 +40,6 @@ struct Sub {
     u8 b48; /* 0x48 */
 };
 
-#define UH(p, o) (*(u16 *)((char *)(p) + (o)))
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;

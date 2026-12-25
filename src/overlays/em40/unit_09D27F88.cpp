@@ -12,12 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-#define B(o, off) (*(u8 *)((char *)(o) + (off)))
-#define H(o, off) (*(s16 *)((char *)(o) + (off)))
-#define UH(o, off) (*(u16 *)((char *)(o) + (off)))
-#define W(o, off) (*(s32 *)((char *)(o) + (off)))
-#define F(o, off) (*(f32 *)((char *)(o) + (off)))
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;

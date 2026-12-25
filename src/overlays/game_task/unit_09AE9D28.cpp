@@ -9,8 +9,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
-#define B(o, k) (*(u8 *)((char *)(o) + (k)))
-#define UH(o, k) (*(u16 *)((char *)(o) + (k)))
 
 extern "C" {
 extern void func_09AC5228_game_task(Unk09AC46B0 *, s32, s32, s32);

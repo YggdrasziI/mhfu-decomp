@@ -13,11 +13,7 @@ typedef unsigned int u32;
 /* The module's main state block, reached by raw offsets. */
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G (char *)D_09AAD6E0_download_task
-#define U8(o) (*(u8 *)(G + (o)))
 #define S8(o) (*(s8 *)(G + (o)))
-#define S16(o) (*(s16 *)(G + (o)))
-#define S32(o) (*(s32 *)(G + (o)))
-#define PTR(o) (*(char **)(G + (o)))
 
 extern u8 D_09AB6920_download_task;
 extern void (*D_09A9DA30_download_task[])(void);

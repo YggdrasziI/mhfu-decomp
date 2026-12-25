@@ -55,10 +55,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, s32, s32);
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define F(o, k) (*(f32 *)((o) + (k)))
 #define UH(o, k) (*(u16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
 
 void func_09AB3DF0_lobby_task(UnkObj_A *p) {
     switch (p->unk1D5) {

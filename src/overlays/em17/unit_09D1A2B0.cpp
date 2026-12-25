@@ -32,9 +32,7 @@ struct Sub {
     s8 b18; /* 0x18 */
 };
 
-#define B(p, o) (*(u8 *)((char *)(p) + (o)))
 #define SB(p, o) (*(s8 *)((char *)(p) + (o)))
-#define UH(p, o) (*(u16 *)((char *)(p) + (o)))
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;

@@ -12,9 +12,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define B(o, k) (*(u8 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
-
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);

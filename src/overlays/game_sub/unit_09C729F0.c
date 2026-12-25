@@ -92,7 +92,6 @@ static inline void rot_yp(Vec *v, f32 a) {
 }
 
 #define ANGLE(e) (6.2831855f * (360.0f * (f32)*(s32 *)((e) + 0x1F4) / 65536.0f / 360.0f))
-#define F(e, o) (*(f32 *)((e) + (o)))
 
 s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs, s32 arg5) {
     Vec tmp;

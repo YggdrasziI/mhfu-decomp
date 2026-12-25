@@ -11,12 +11,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 /* VObj: placeholder class; the method at vtable offset 0x6C is called. */
-#define F(o, k) (*(f32 *)((char *)(o) + (k)))
 #define W(o, k) (*(s32 *)((char *)(o) + (k)))
-#define UW(o, k) (*(u32 *)((char *)(o) + (k)))
-#define H(o, k) (*(s16 *)((char *)(o) + (k)))
 #define UH(o, k) (*(u16 *)((char *)(o) + (k)))
-#define B(o, k) (*(u8 *)((char *)(o) + (k)))
 extern "C" {
 extern void func_09A6F4C0_game_task(Unk09A652A0 *obj, s32 arg1, s16 a, s16 b);
 extern void func_08865A64(Unk09A652A0 *, s32);

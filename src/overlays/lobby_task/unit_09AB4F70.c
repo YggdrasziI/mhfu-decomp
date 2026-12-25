@@ -13,10 +13,6 @@ typedef float f32;
 
 extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
-#define SB(o, k) (*(s8 *)((o) + (k)))
-
 void func_09AB4F70_lobby_task(UnkObj_A *p) {
     switch (p->unk299) {
     case 5:

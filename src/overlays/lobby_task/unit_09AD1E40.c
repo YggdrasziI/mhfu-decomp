@@ -19,8 +19,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-#define S16(o) (*(s16 *)((char *)self + (o)))
-
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);

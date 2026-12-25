@@ -174,10 +174,7 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
 #define S16(p, o) (*(s16 *)((p) + (o)))
-#define U16(p, o) (*(u16 *)((p) + (o)))
-#define S32(p, o) (*(s32 *)((p) + (o)))
 #define F32(p, o) (*(f32 *)((p) + (o)))
 #define VEC(p, o) ((Vec *)((p) + (o)))
 

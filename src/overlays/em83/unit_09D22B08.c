@@ -12,10 +12,6 @@ typedef float f32;
 
 /* Action step: start an animation, then time its events until it ends. */
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
-#define U16(p, o) (*(u16 *)((p) + (o)))
-#define S32(p, o) (*(s32 *)((p) + (o)))
-
 extern Unk09C18FD0 *D_09C18FD0;
 
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);

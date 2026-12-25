@@ -14,10 +14,6 @@ typedef unsigned int u32;
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G (char *)D_09AAD6E0_download_task
 #define U8(o) (*(u8 *)(G + (o)))
-#define S8(o) (*(s8 *)(G + (o)))
-#define S16(o) (*(s16 *)(G + (o)))
-#define S32(o) (*(s32 *)(G + (o)))
-#define PTR(o) (*(char **)(G + (o)))
 
 extern void (*jtbl_09A9DA50_download_task[])(void);
 

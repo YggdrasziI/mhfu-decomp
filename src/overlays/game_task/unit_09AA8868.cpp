@@ -18,9 +18,6 @@ extern s32 func_09AA8CB0_game_task(UnkObj_A *, s32 *, f32, f32, f32);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 }
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
-
 extern "C" void func_09AA8868_game_task(Unk09A652A0 *o)
 {
     s32 tmp;

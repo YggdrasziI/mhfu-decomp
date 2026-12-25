@@ -37,12 +37,8 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-#define U8(p, k) (*(u8 *)((char *)(p) + (k)))
 #define U16(p, k) (*(u16 *)((char *)(p) + (k)))
 #define S16(p, k) (*(s16 *)((char *)(p) + (k)))
-#define S32(p, k) (*(s32 *)((char *)(p) + (k)))
-#define F32(p, k) (*(f32 *)((char *)(p) + (k)))
-#define PTR(p, k) (*(char **)((char *)(p) + (k)))
 
 extern "C" {
 

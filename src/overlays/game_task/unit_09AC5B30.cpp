@@ -34,8 +34,6 @@ typedef struct Vec {
 #include "unk_game.h"
 #include "unk_records.h"
 
-#define B(o, x) (*(u8 *)((char *)(o) + (x)))
-#define W(o, x) (*(s32 *)((char *)(o) + (x)))
 #define F(o, x) (*(f32 *)((char *)(o) + (x)))
 
 extern "C" {

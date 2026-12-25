@@ -43,10 +43,6 @@ struct Obj {
 
 #define VCALL(p, a, b, c) ((Obj *)(p))->v_25(a, b, c)
 
-#define B(o, k) (*(u8 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
-#define W(o, k) (*(s32 *)((o) + (k)))
-
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);

@@ -40,8 +40,6 @@ extern void func_09AE37F8_lobby_task(char *);
 }
 
 #define SOUND(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)
-#define U8(k) (*(u8 *)(obj + (k)))
-#define U16(k) (*(u16 *)(obj + (k)))
 #define FLAGS (*(s32 *)(obj + 0x30))
 
 extern "C" s32 func_09ADCBD0_lobby_task(Unk09B22D70_A888 *arg0) {

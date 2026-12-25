@@ -177,11 +177,9 @@ static inline s32 heading(Vec *p, Vec *q) {
 }
 
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
 #define S8(p, o) (*(s8 *)((p) + (o)))
 #define S16(p, o) (*(s16 *)((p) + (o)))
 #define U16(p, o) (*(u16 *)((p) + (o)))
-#define S32(p, o) (*(s32 *)((p) + (o)))
 #define F32(p, o) (*(f32 *)((p) + (o)))
 #define VEC(p, o) ((Vec *)((p) + (o)))
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))

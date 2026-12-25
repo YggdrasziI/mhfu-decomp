@@ -59,7 +59,6 @@ extern void func_09AB5098_lobby_task(UnkObj_A *);
 #define H(o, k) (*(s16 *)((o) + (k)))
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
-#define SB(o, k) (*(s8 *)((o) + (k)))
 
 static inline f32 flip(f32 d) {
     if (D_089CC438->unk6ADDF == 2) {

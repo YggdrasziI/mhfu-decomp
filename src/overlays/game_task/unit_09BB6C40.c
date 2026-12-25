@@ -9,8 +9,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
-
 extern Unk089CC438 *D_089CC438;
 extern s16 D_0899D1A0[][12];
 

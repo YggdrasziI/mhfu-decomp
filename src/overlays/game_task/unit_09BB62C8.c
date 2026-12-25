@@ -8,9 +8,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
-#define U16(p, o) (*(u16 *)((p) + (o)))
-
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);

@@ -181,8 +181,6 @@ static inline void waypoint(UnkObj_A *self, Vec *out) {
 }
 
 #define S16(o) (*(s16 *)((char *)self + (o)))
-#define U16(o) (*(u16 *)((char *)self + (o)))
-#define F32(o) (*(f32 *)((char *)self + (o)))
 
 extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
 

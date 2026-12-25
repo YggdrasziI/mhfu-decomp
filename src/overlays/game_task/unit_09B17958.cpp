@@ -21,9 +21,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-#define B(p, o) (*(u8 *)((char *)(p) + (o)))
 #define H(p, o) (*(s16 *)((char *)(p) + (o)))
-#define W(p, o) (*(s32 *)((char *)(p) + (o)))
 #define F(p, o) (*(f32 *)((char *)(p) + (o)))
 
 extern "C" {

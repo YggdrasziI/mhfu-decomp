@@ -15,9 +15,6 @@ struct Vec {
     s32 x, y, z, w;
 };
 
-#define UH(o, off) (*(u16 *)((char *)(o) + (off)))
-#define B(o, off) (*(u8 *)((char *)(o) + (off)))
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;

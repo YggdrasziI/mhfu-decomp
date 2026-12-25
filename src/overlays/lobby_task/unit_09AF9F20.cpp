@@ -74,7 +74,6 @@ struct C {
     virtual void v4();
 };
 typedef void (C::*PMF)();
-#define F(T, p, o) (*(T *)((char *)(p) + (o)))
 
 static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
     f32 *ps = &s;

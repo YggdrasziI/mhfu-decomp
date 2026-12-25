@@ -39,10 +39,6 @@ struct Sub {
     s8 b10; /* 0x10 */
 };
 
-#define B(p, o) (*(u8 *)((char *)(p) + (o)))
-#define UH(p, o) (*(u16 *)((char *)(p) + (o)))
-#define W(p, o) (*(s32 *)((char *)(p) + (o)))
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;

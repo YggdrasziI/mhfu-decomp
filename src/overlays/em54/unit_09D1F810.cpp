@@ -1052,7 +1052,6 @@ void func_09D20CE8_em54(char *p) {
 #pragma exceptions on
 
 /* ---- unit_09D20E40 ---- */
-#define UH(o, off) (*(u16 *)((char *)(o) + (off)))
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];

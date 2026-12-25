@@ -15,7 +15,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-#define U8(p, o) (*(u8 *)((char *)(p) + (o)))
 #define F32(p, o) (*(f32 *)((char *)(p) + (o)))
 
 typedef struct Vec {

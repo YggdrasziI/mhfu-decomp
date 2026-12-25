@@ -13,7 +13,6 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-#define U16(p, o) (*(u16 *)((char *)(p) + (o)))
 #define SOUND(a, n) func_08883988(D_08A62D8C, a, n, 0, 0, 0, 0, 0, 0)
 #define HELP(n) (D_089CBBEC->unk5FC = (n))
 #define SET(p) ((Set *)((char *)D_089CC438 + p->unk7F * 0x20 + 0x47D4))

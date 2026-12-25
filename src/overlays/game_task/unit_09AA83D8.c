@@ -36,7 +36,6 @@ extern void func_09A8B478_game_task(Unk09A652A0 *);
 #define W(p, o) (*(s32 *)((p) + (o)))
 #define UW(p, o) (*(u32 *)((p) + (o)))
 #define H(p, o) (*(s16 *)((p) + (o)))
-#define B(p, o) (*(u8 *)((p) + (o)))
 #define TST(p, o, m) ((s32)((UW(p, o) & (m)) != 0))
 
 void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {

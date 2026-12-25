@@ -62,11 +62,8 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
 extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, s32, s32);
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define F(o, k) (*(f32 *)((o) + (k)))
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
-#define SB(o, k) (*(s8 *)((o) + (k)))
 
 void func_09AB4540_lobby_task(UnkObj_A *p) {
     s32 i;

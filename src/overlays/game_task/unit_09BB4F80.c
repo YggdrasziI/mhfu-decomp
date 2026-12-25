@@ -14,9 +14,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define B(p, k) (*(u8 *)((char *)(p) + (k)))
-#define SB(p, k) (*(s8 *)((char *)(p) + (k)))
-
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;

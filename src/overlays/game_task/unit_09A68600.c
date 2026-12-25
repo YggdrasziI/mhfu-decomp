@@ -9,7 +9,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-#define B(o, off) (*(u8 *)((char *)(o) + (off)))
 #define H(o, off) (*(s16 *)((char *)(o) + (off)))
 #define W(o, off) (*(s32 *)((char *)(o) + (off)))
 #define F(o, off) (*(f32 *)((char *)(o) + (off)))

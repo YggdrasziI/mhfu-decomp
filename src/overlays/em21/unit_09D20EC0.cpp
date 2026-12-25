@@ -11,10 +11,6 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
-#define F(k) (*(f32 *)((char *)o + (k)))
-#define W(k) (*(s32 *)((char *)o + (k)))
-#define H(k) (*(u16 *)((char *)o + (k)))
-#define B(k) (*(u8 *)((char *)o + (k)))
 
 extern "C" {
 extern void func_09D1E460_em21(Unk09AC46B0 *, u8, u8);

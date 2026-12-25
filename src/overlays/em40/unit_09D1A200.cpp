@@ -11,7 +11,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-#define UH(o, off) (*(u16 *)((char *)(o) + (off)))
 #define W(o, off) (*(s32 *)((char *)(o) + (off)))
 
 extern "C" {

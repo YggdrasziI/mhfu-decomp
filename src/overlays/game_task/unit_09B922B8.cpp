@@ -15,13 +15,6 @@ typedef float f32;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-#define U8(p, k) (*(u8 *)((char *)(p) + (k)))
-#define U16(p, k) (*(u16 *)((char *)(p) + (k)))
-#define S16(p, k) (*(s16 *)((char *)(p) + (k)))
-#define S32(p, k) (*(s32 *)((char *)(p) + (k)))
-#define F32(p, k) (*(f32 *)((char *)(p) + (k)))
-#define PTR(p, k) (*(char **)((char *)(p) + (k)))
-
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;

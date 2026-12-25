@@ -105,10 +105,6 @@ extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_08865E78(char *);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
-#define F(o, k) (*(f32 *)((o) + (k)))
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
 
 void func_09A8EED0_game_task(Unk09A652A0 *o, s32 flag)
 {

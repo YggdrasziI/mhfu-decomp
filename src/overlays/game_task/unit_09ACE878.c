@@ -181,9 +181,6 @@ typedef union Pkt {
     P5 p5;
 } Pkt;
 
-#define B(p, o) (*(u8 *)((char *)(p) + (o)))
-#define H(p, o) (*(u16 *)((char *)(p) + (o)))
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09C121B0 *D_09C121B0_game_task;

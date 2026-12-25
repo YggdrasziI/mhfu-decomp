@@ -19,10 +19,6 @@ struct Tgt {
     u8 b5F0;           /* 0x5F0 */
 };
 
-#define B(o, k) (*(u8 *)((char *)(o) + (k)))
-#define H(o, k) (*(u16 *)((char *)(o) + (k)))
-#define W(o, k) (*(s32 *)((char *)(o) + (k)))
-
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;

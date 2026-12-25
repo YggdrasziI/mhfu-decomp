@@ -37,8 +37,6 @@ extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
 
 void func_09AB3BE0_lobby_task(UnkObj_A *p) {

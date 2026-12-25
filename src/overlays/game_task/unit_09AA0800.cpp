@@ -14,7 +14,6 @@ typedef unsigned short u16;
 /* VObj: placeholder class; the method at vtable offset 0x6C is called. */
 #define W(o, k) (*(s32 *)((char *)(o) + (k)))
 #define H(o, k) (*(s16 *)((char *)(o) + (k)))
-#define B(o, k) (*(u8 *)((char *)(o) + (k)))
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;

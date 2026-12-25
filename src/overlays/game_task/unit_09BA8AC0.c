@@ -12,10 +12,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define B(o, k) (*(u8 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
-#define W(o, k) (*(s32 *)((o) + (k)))
-
 extern Unk089CBBE4 *D_089CBBE4;
 extern void func_08812F90(Unk089CBBE4 *, s32, UnkObj_A *);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);

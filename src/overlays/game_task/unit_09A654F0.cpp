@@ -22,10 +22,6 @@ typedef struct {
     s16 b;
 } Pair;
 
-#define RB(o, off) (*(u8 *)((char *)(o) + (off)))
-#define RUH(o, off) (*(u16 *)((char *)(o) + (off)))
-#define RW(o, off) (*(s32 *)((char *)(o) + (off)))
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;

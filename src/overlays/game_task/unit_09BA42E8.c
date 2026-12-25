@@ -11,13 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
-#define S8(p, o) (*(s8 *)((p) + (o)))
-#define U16(p, o) (*(u16 *)((p) + (o)))
-#define S16(p, o) (*(s16 *)((p) + (o)))
-#define S32(p, o) (*(s32 *)((p) + (o)))
-#define F32(p, o) (*(f32 *)((p) + (o)))
-
 extern u32 func_09BA4330_game_task(Unk09A652A0 *);
 extern s32 func_09BA4388_game_task(Unk09A652A0 *, u32);
 

@@ -11,11 +11,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-#define U8(p, o) (*(u8 *)((p) + (o)))
-#define S8(p, o) (*(s8 *)((p) + (o)))
-#define U16(p, o) (*(u16 *)((p) + (o)))
 #define U32(p, o) (*(u32 *)((p) + (o)))
-#define S32(p, o) (*(s32 *)((p) + (o)))
 
 extern "C" {
 

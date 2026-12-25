@@ -32,10 +32,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define H(o, k) (*(s16 *)((o) + (k)))
 #define UH(o, k) (*(u16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
 
 void func_09AB4E40_lobby_task(UnkObj_A *p) {
     char *q = (char *)&D_089CC438->unk4A0.unk69D98;

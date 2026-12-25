@@ -12,11 +12,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 #define U8(p, o) (*(u8 *)((p) + (o)))
-#define S8(p, o) (*(s8 *)((p) + (o)))
 #define U16(p, o) (*(u16 *)((p) + (o)))
-#define S16(p, o) (*(s16 *)((p) + (o)))
-#define S32(p, o) (*(s32 *)((p) + (o)))
-#define F32(p, o) (*(f32 *)((p) + (o)))
 
 typedef struct { u16 id; char pad[2]; u32 mask; } Ent;
 typedef struct { u32 mask; f32 f; u8 b8; u8 b9; char pad[2]; } Row;

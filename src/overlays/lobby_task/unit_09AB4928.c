@@ -18,10 +18,6 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
-
 void func_09AB4928_lobby_task(UnkObj_A *p) {
     if (D_09CFBBF0->unk8 == 4) {
         func_088D5C74(p, 0x72D, 0, 0x42);

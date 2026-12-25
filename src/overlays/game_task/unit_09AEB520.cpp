@@ -64,7 +64,6 @@ struct VObj {
 #define B(p, o) (*(u8 *)((char *)(p) + (o)))
 #define H(p, o) (*(u16 *)((char *)(p) + (o)))
 #define W(p, o) (*(s32 *)((char *)(p) + (o)))
-#define F(p, o) (*(f32 *)((char *)(p) + (o)))
 
 extern "C" {
 extern void func_08865E64(VObj *);

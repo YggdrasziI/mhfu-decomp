@@ -22,10 +22,6 @@ extern u8 func_09AAD280_game_task(UnkObj_A *);
 extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
-
 void func_09AA3228_game_task(UnkObj_A *o)
 {
     if ((s32)(o->unk1E6 == D_089CC438->unk28) == 1) {

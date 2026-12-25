@@ -46,11 +46,7 @@ extern s32 func_09AA8CB0_game_task(UnkObj_A *, s32 *, f32, f32, f32);
 extern void func_09A6CE38_game_task(Unk09A652A0 *);
 extern s32 func_09AA5EB0_game_task(UnkObj_A *);
 
-#define F(o, k) (*(f32 *)((o) + (k)))
 #define W(o, k) (*(s32 *)((o) + (k)))
-#define H(o, k) (*(s16 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
 #define SB(o, k) (*(s8 *)((o) + (k)))
 
 void func_09A9C430_game_task(Unk09A652A0 *o, s32 kind)

@@ -8,9 +8,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-#define B(p, o) (*(u8 *)((char *)(p) + (o)))
-#define UH(p, o) (*(u16 *)((char *)(p) + (o)))
-
 extern "C" {
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];

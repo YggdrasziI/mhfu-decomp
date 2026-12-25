@@ -12,8 +12,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-#define U8(o, k) (*(u8 *)((char *)(o) + (k)))
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0_game_task;

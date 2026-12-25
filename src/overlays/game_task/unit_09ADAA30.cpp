@@ -41,9 +41,6 @@ typedef struct {
     u8 pad1 : 5;
 } Flags;
 
-#define B(p, o) (*(u8 *)((char *)(p) + (o)))
-#define UH(p, o) (*(u16 *)((char *)(p) + (o)))
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;

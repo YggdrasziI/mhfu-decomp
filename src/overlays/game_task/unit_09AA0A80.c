@@ -45,11 +45,7 @@ extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 
-#define F(o, k) (*(f32 *)((o) + (k)))
 #define W(o, k) (*(s32 *)((o) + (k)))
-#define H(o, k) (*(s16 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
 
 static inline u8 flag_check(UnkObj_A *o)
 {

@@ -21,7 +21,6 @@ typedef struct Vec {
 #define U8(p, o) (*(u8 *)((p) + (o)))
 #define U16(p, o) (*(u16 *)((p) + (o)))
 #define S32(p, o) (*(s32 *)((p) + (o)))
-#define F32(p, o) (*(f32 *)((p) + (o)))
 
 extern "C" {
 

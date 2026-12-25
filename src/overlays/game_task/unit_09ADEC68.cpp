@@ -28,11 +28,6 @@ extern "C" void func_08865A64(UnkObj_A *, u32);
 extern "C" void func_08865A9C(UnkObj_A *, u32);
 extern "C" void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 
-#define F(o, k) (*(f32 *)((o) + (k)))
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define H(o, k) (*(s16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
-
 extern "C" void func_09ADEC68_game_task(Unk09AC46B0 *o) {
     u8 st;
 

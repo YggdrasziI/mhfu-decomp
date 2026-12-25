@@ -7,8 +7,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;
 
-#define U32(p, o) (*(u32 *)((p) + (o)))
-
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09BB6C40_game_task(Unk09A652A0 *);
 

@@ -13,8 +13,6 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern u8 func_09A6A708_game_task(UnkObj_A *p);
 
-#define SH(p, o) (*(s16 *)((p) + (o)))
-
 void func_09A6A638_game_task(Unk09A652A0 *p, s16 d)
 {
     if ((s32)(p->unk1E6 == D_089CC438->unk28) != 0) {

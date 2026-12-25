@@ -27,9 +27,6 @@ struct Sub {
     u16 h1C; /* 0x1C */
 };
 
-#define B(p, o) (*(u8 *)((char *)(p) + (o)))
-#define UH(p, o) (*(u16 *)((char *)(p) + (o)))
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];

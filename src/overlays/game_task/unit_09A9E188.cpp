@@ -31,11 +31,7 @@ static inline void vec_xform(char *m, Vec *src, Vec *dst) {
 
 /* VObj: placeholder class; the method at vtable offset 0x6C is called. */
 #define F(o, k) (*(f32 *)((char *)(o) + (k)))
-#define W(o, k) (*(s32 *)((char *)(o) + (k)))
-#define UW(o, k) (*(u32 *)((char *)(o) + (k)))
 #define H(o, k) (*(s16 *)((char *)(o) + (k)))
-#define UH(o, k) (*(u16 *)((char *)(o) + (k)))
-#define B(o, k) (*(u8 *)((char *)(o) + (k)))
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;

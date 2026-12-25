@@ -19,10 +19,6 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 
-#define W(o, k) (*(s32 *)((o) + (k)))
-#define UH(o, k) (*(u16 *)((o) + (k)))
-#define B(o, k) (*(u8 *)((o) + (k)))
-
 void func_09AB4C30_lobby_task(UnkObj_A *p) {
     if (D_09CFBBF0->unk8 == 2) {
         func_09AAF0B0_lobby_task(p, 0, 0, 0);
