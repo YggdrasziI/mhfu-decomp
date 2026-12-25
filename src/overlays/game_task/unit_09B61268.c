@@ -6,6 +6,7 @@
 #include "unk_sound.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B61268_game_task (game_task.ovl, ULES01213)
  *
@@ -177,7 +178,7 @@ void func_09B61268_game_task(Unk09AC46B0 *self) {
         self->unk1D5 += 1;
         self->unk280 = 0;
         func_09AC5228_game_task((UnkObj_A *)self, 7, 8, 0);
-        *(u8 *)((char *)self + 0x7F6) = 0;
+        ((Unk089BD130_790 *)self->unk790)->unk66 = 0;
         v.x = self->unk200 - p->unk200;
         v.y = 0.0f;
         v.z = self->unk208 - p->unk208;
@@ -185,7 +186,7 @@ void func_09B61268_game_task(Unk09AC46B0 *self) {
         vec_normalize(&v);
         self->unk320 = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - 0x4000;
         func_08883988(D_08A62D8C, self->unk5F6, 0x1E, D_089AA212, 0, 0, 0, 0, 0);
-        switch (*(s32 *)((char *)self + 0x800)) {
+        switch (((Unk089BD130_790 *)self->unk790)->unk70) {
         case 0:
             func_09B61A18_game_task(self, 0);
             break;
@@ -198,7 +199,7 @@ void func_09B61268_game_task(Unk09AC46B0 *self) {
         }
         break;
     case 1:
-        *(u8 *)((char *)self + 0x7F6) = 0;
+        ((Unk089BD130_790 *)self->unk790)->unk66 = 0;
         func_09B61C20_game_task(self);
         if (p->unk552 == 0) {
             if (!func_0884FA5C(D_089CC438, 1)) {

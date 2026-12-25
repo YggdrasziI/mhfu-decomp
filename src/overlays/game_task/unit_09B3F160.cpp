@@ -4,6 +4,7 @@
  * Owns the jump table jtbl_09C0EED0_game_task (10 words, cases 0 to 9).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -26,13 +27,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x10];
-    s32 w10;
-    s32 w14;
-    s32 w18;
-};
 
 /* Placeholder struct; field names are their offsets. */
 static inline void copy_vec(Vec *src, Vec *dst) {
@@ -59,11 +53,11 @@ u8 func_0884FB38(Unk089CC438 *, s32);
 void func_09B31A10_game_task(Unk09AC46B0 *o, s32 a1, s32 a2);
 
 void func_09B3F160_game_task(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BCC44_790 *s;
 
     o->unk4B4 = 5;
     o->unk35E = 5;
-    s = (Sub *)o->unk790;
+    s = (Unk089BCC44_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk638 &= ~0x8000;
@@ -96,16 +90,16 @@ void func_09B3F160_game_task(Unk09AC46B0 *o) {
         *(s32 *)&o->unk244 = 0x42D20000;
         *(s32 *)&o->unk248 = 0x41F00000;
         *(s32 *)&o->unk254 = 0xC0CCCCCD;
-        s->w10 = o->unk1F0;
-        s->w14 = o->unk1F4;
-        s->w18 = 0;
+        s->unk10 = o->unk1F0;
+        s->unk14 = o->unk1F4;
+        s->unk18 = 0;
         o->unk414 = 0x2C;
         o->unk1D6 = 0;
         break;
     case 2:
         o->unk575 = 2;
         o->unk276 = 2;
-        func_09AC8DE0_game_task(o, &s->w10);
+        func_09AC8DE0_game_task(o, &s->unk10);
         if (o->unk1D6 == 0 && o->unk244 <= 0.0f) {
             func_09AC5228_game_task(o, 0x12, 0, 0);
             o->unk1D6++;

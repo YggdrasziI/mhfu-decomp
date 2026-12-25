@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B4F918_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 /* func_09B4F918_game_task (game_task.ovl, ULES01213): C++ for the virtual
@@ -49,21 +50,21 @@ static inline f32 sin_vfpu(f32 x) {
 }
 
 void func_09B4F918_game_task(Unk09AC46B0 *self) {
-    char *s;
+    Unk089BCD40_790 *s;
     f32 sc;
     Vec v;
 
     ((char *)self)[0x7CC] = 1;
     ((char *)self)[0x7CA] = 2;
-    s = self->unk790;
+    s = (Unk089BCD40_790 *)self->unk790;
     switch (self->unk1D5) {
     case 0:
         ((char *)self)[0x280] = 2;
         (self->unk1D5)++;
         func_08865E40((UnkObj_A *)self);
         self->unk414 = 20;
-        *(f32 *)(s + 0x14) = 1.0f;
-        *(s16 *)(s + 0x40) = 0;
+        s->unk14 = 1.0f;
+        s->unk40 = 0;
         break;
     case 1:
         func_09B4E4C8_game_task(self, 1);
@@ -75,7 +76,7 @@ void func_09B4F918_game_task(Unk09AC46B0 *self) {
             if (self->unk76C > 1600.0f) {
                 self->unk76C = 1600.0f;
             }
-            *(f32 *)(s + 0x14) = 0.0f;
+            s->unk14 = 0.0f;
         }
         break;
     case 2:
@@ -94,10 +95,10 @@ void func_09B4F918_game_task(Unk09AC46B0 *self) {
         }
         break;
     }
-    sc = sin_vfpu(9.58738019e-05f * (f32)*(s16 *)(s + 0x40));
-    sc = *(f32 *)(s + 0x1C) * (1.0f + 0.4f * sc);
+    sc = sin_vfpu(9.58738019e-05f * (f32)s->unk40);
+    sc = s->unk1C * (1.0f + 0.4f * sc);
     self->unk220 = self->unk224 = self->unk228 = sc;
-    *(s16 *)(s + 0x40) += 0x777;
+    s->unk40 += 0x777;
     func_09B4E2F0_game_task(self);
 }
 

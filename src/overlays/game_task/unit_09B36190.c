@@ -4,6 +4,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -57,7 +58,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09B36190_game_task(Unk09AC46B0 *o, s32 mode) {
-    char *sub = o->unk790;
+    Unk089BCC44_790 *sub = (Unk089BCC44_790 *)o->unk790;
     f32 f;
 
     switch (o->unk1D5) {
@@ -122,20 +123,20 @@ void func_09B36190_game_task(Unk09AC46B0 *o, s32 mode) {
                     break;
                 }
             }
-            *(s32 *)(sub + 0x10) = o->unk1F0;
-            *(s32 *)(sub + 0x14) = o->unk1F4;
-            *(s32 *)(sub + 0x18) = 0;
+            sub->unk10 = o->unk1F0;
+            sub->unk14 = o->unk1F4;
+            sub->unk18 = 0;
         }
         break;
     case 2:
-        func_09AC8DE0_game_task((UnkObj_A *)o, sub + 0x10);
+        func_09AC8DE0_game_task((UnkObj_A *)o, (char *)&sub->unk10);
         if (o->unk244 <= 0.0f) {
             func_09AC5228_game_task((UnkObj_A *)o, 0x12, 0, 0);
             o->unk1D5 += 1;
         }
         break;
     case 3:
-        func_09AC8DE0_game_task((UnkObj_A *)o, sub + 0x10);
+        func_09AC8DE0_game_task((UnkObj_A *)o, (char *)&sub->unk10);
         if (o->unk204 <= o->unk2CC) {
             o->unk204 = o->unk2CC;
             o->unk1D5 += 1;

@@ -5,6 +5,7 @@
  * Offsets are raw; bounds are a hypothesis.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -15,12 +16,12 @@ extern s32 func_08866284(UnkObj_A *);
 s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, char *, s32);
 
 void func_09B44AE8_game_task(Unk09AC46B0 *arg0) {
-    char *p = arg0->unk790;
+    Unk089BCC44_790 *p = (Unk089BCC44_790 *)arg0->unk790;
 
-    if (*(u8 *)((char *)arg0 + 0x7EB) == 0) {
+    if (((Unk089BCC44_790 *)arg0->unk790)->unk5B == 0) {
         func_09ACB3E0_game_task((UnkObj_A *)arg0, 0x1B,
                                 D_089AA1C8[arg0->unk1E8],
                                 func_08866284((UnkObj_A *)arg0), 0, (char *)arg0 + 0x200, 3);
-        p[0x5B] = 0x1E;
+        p->unk5B = 0x1E;
     }
 }

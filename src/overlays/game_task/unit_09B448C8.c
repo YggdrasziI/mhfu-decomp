@@ -4,6 +4,7 @@
  */
 #include "unk_model.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B448C8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -18,7 +19,7 @@ void func_09B448C8_game_task(Unk09AC46B0 *self) {
     f32 t;
 
     if (kind == 0x35 || kind == 0x59) {
-        t = *(s16 *)((char *)self + 0x7DE) / 15.0f;
+        t = ((Unk089BCC44_790 *)self->unk790)->unk4E / 15.0f;
         func_088606D0((UnkObj_A_80_110 *)(&self->unk80.unk110[0][15]), 1.0f + 6.0f * t, 1.0f + 10.0f * t, 1.0f);
     }
 }

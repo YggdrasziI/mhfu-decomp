@@ -4,6 +4,7 @@
  * jump table jtbl_09C0F660_game_task (6 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 
@@ -19,19 +20,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-struct Sub {
-    char pad00[0xC];
-    s16 hC;   /* 0xC */
-    s16 hE;   /* 0xE */
-    f32 f10;  /* 0x10 */
-    s32 w14;  /* 0x14 */
-    f32 f18;  /* 0x18 */
-    char pad1C[0x43 - 0x1C];
-    u8 b43;   /* 0x43 */
-    char pad44[0x52 - 0x44];
-    u8 b52;   /* 0x52 */
-};
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
@@ -46,31 +34,31 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 }
 
 extern "C" void func_09B51D70_game_task(Unk09AC46B0 *p) {
-    Sub *sub;
+    Unk089BCE3C_790 *sub;
     s16 v;
     f32 total;
     f32 ratio;
     u16 chance;
 
     p->unk4B6 = 0;
-    sub = (Sub *)p->unk790;
+    sub = (Unk089BCE3C_790 *)p->unk790;
     func_09ACF500_game_task(p);
     func_09AC8EE0_game_task(p, 1, 0, 0);
     p->unk280 = 0;
     v = func_09AC9020_game_task(p, 0);
     p->unk2E4 = v;
     p->unk41E = v;
-    sub->hE = 0;
-    sub->hC = 0;
-    sub->f10 = p->unk200;
-    sub->w14 = 0;
-    sub->f18 = p->unk208;
-    sub->b43 = 0;
+    sub->unkE = 0;
+    sub->unkC = 0;
+    sub->unk10 = p->unk200;
+    sub->unk14 = 0;
+    sub->unk18 = p->unk208;
+    sub->unk43 = 0;
     p->unk3D0 = 0;
     if (p->unk1E8 == 0x4F) {
         *(s32 *)&p->unk270 = *(s32 *)&p->unk220 = *(s32 *)&p->unk224 = *(s32 *)&p->unk228 = 0x3FA66666;
         func_09AC7668_game_task(p);
-        sub->b52 = 1;
+        sub->unk52 = 1;
     } else {
         switch (p->unk4AE) {
         case 1:

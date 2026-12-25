@@ -5,6 +5,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B47E70_game_task: refreshes the word at +0x40C when
  * func_08865BAC returns 1, then, per motion id at +0x790+0x44, registers
@@ -28,7 +29,7 @@ extern s32 func_09ACBBA8_game_task(Unk09AC46B0 *p, s32 x, s32 id, s32 arg3);
 
 
 void func_09B47E70_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BCC44_790 *s = (Unk089BCC44_790 *)p->unk790;
 
     if (func_08865BAC((UnkObj_A *)p) == 1) {
         if (p->unk1E8 == 0x34 || p->unk1E8 == 0x55) {
@@ -37,7 +38,7 @@ void func_09B47E70_game_task(Unk09AC46B0 *p) {
             p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
         }
     }
-    switch (*(s16 *)(s + 0x44)) {
+    switch (s->unk44) {
     case 0x3E9:
         func_09ACB520_game_task(p, 0x30, 0x53, 0x13);
         func_09ACB520_game_task(p, 0xa0, 0x3f, 0x13);

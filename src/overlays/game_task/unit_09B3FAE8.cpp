@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B3FAE8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 
 /* func_09B3FAE8_game_task: steps the byte state at +0x1D5 (states 0 to 3);
@@ -25,13 +26,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct Sub {
-    char pad00[0x10];
-    s32 w10;
-    s32 w14;
-    s32 w18;
-};
-
 /* Placeholder class; field names are their offsets. */
 
 extern Unk089CBBE4 *D_089CBBE4;
@@ -46,10 +40,10 @@ void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
 
 void func_09B3FAE8_game_task(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BCC44_790 *s;
     u16 h;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BCC44_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -61,9 +55,9 @@ void func_09B3FAE8_game_task(Unk09AC46B0 *o) {
         *(s32 *)&o->unk244 = 0xC1F00000;
         o->unk248 = 0.0f;
         *(s32 *)&o->unk254 = 0xC0966666;
-        s->w10 = o->unk1F0;
-        s->w14 = o->unk1F4;
-        s->w18 = 0;
+        s->unk10 = o->unk1F0;
+        s->unk14 = o->unk1F4;
+        s->unk18 = 0;
         if (o->unk1E8 == 0x33 || o->unk1E8 == 0x54 || o->unk1E8 == 0x35 || o->unk1E8 == 0x59) {
             h = o->unk53E;
             func_09ABAEF0_game_task(o);
@@ -71,7 +65,7 @@ void func_09B3FAE8_game_task(Unk09AC46B0 *o) {
         }
         break;
     case 1:
-        func_09AC8DE0_game_task(o, &s->w10);
+        func_09AC8DE0_game_task(o, &s->unk10);
         if (o->unk204 <= o->unk2CC) {
             o->unk204 = o->unk2CC;
             o->unk1D5++;

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B4E260_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B4E260_game_task: eases the float at +0x790+0x18 toward +0x14
  * while the byte at +0x280 is 2 (else clears it), integrates +0x10 into
@@ -15,16 +16,16 @@ typedef float f32;
 
 void func_09B4E260_game_task(Unk09AC46B0 *o)
 {
-    char *s = o->unk790;
+    Unk089BCD40_790 *s = (Unk089BCD40_790 *)o->unk790;
 
     if (o->unk280 == 2) {
-        *(f32 *)(s + 0x18) = *(f32 *)(s + 0x18) + 0.25f * (*(f32 *)(s + 0x14) - *(f32 *)(s + 0x18));
+        s->unk18 = s->unk18 + 0.25f * (s->unk14 - s->unk18);
     } else {
-        *(f32 *)(s + 0x18) = 0.0f;
+        s->unk18 = 0.0f;
     }
-    *(f32 *)(s + 0xC) += *(f32 *)(s + 0x10);
-    *(f32 *)(s + 0x8) += *(f32 *)(s + 0xC);
-    o->unk204 += *(f32 *)(s + 0xC) * *(f32 *)(s + 0x18);
+    s->unkC += s->unk10;
+    s->unk8 += s->unkC;
+    o->unk204 += s->unkC * s->unk18;
     if (o->unk204 < o->unk2CC) {
         o->unk204 = o->unk2CC;
     }

@@ -5,6 +5,7 @@
  * func_09B5AD80_game_task with 2.0f. Offsets are raw; bounds are a hypothesis.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -18,12 +19,12 @@ extern void func_09B5AD80_game_task(UnkObj_A *, s32, u8, float);
 #define KEY(k) func_08864348((UnkObj_A_80 *)(p + 0x80), 0, k)
 
 void func_09B5AE40_game_task(char *p) {
-    char *q = p + 0x790;
+    Unk089BCF38_790 *q = (Unk089BCF38_790 *)((char *)p + 0x790);
 
     if (*(u16 *)(p + 0x324) != *(s16 *)(p + 0x796)) {
-        *(s16 *)(q + 6) = *(u16 *)(p + 0x324);
+        q->unk6 = *(u16 *)(p + 0x324);
     }
-    switch (*(s16 *)(q + 6)) {
+    switch (q->unk6) {
     case 0x3E9:
         if (KEY(4.0f) || KEY(84.0f) || KEY(156.0f)) {
             func_09B5AE00_game_task((UnkObj_A *)p, 1, 7, 2.0f);

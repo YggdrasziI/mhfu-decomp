@@ -5,6 +5,7 @@
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B580A8_game_task: message handler of an object (names are
  * hypotheses): switches on the message kind a1 and its code a2, then passes
@@ -17,17 +18,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-/* Sub-record at +0x790; field names are their offsets. */
-typedef struct Sub {
-    char pad00[0x20];
-    Vec v20;            /* 0x20 */
-    char pad30[0x38 - 0x30];
-    f32 f38;            /* 0x38 */
-    u16 h3C;            /* 0x3C */
-    u8 b3E;             /* 0x3E */
-    u8 b3F;             /* 0x3F */
-} Sub;
 
 /* Placeholder object; field names are their offsets. */
 extern Unk08A62C7C *D_08A62C7C;
@@ -84,24 +74,24 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 #pragma optimize_for_size off
 
 void func_09B580A8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
-    Sub *p;
+    Unk089BCF38_790 *p;
     f32 step;
 
-    p = (Sub *)o->unk790;
+    p = (Unk089BCF38_790 *)o->unk790;
     switch ((u16)a1) {
     case 2:
         switch ((u16)a2) {
         case 0xA:
-            p->h3C = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            p->unk3C = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
             break;
         case 0x12:
-            p->h3C = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, &p->v20);
-            if (dist_xz((Vec *)&o->unk200, &p->v20) >= 1200.0f) {
-                o->unk5D0 = p->v20.x;
-                o->unk5D4 = p->v20.y;
-                o->unk5D8 = p->v20.z;
+            p->unk3C = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&p->unk20);
+            if (dist_xz((Vec *)&o->unk200, (Vec *)&p->unk20) >= 1200.0f) {
+                o->unk5D0 = p->unk20;
+                o->unk5D4 = p->unk24;
+                o->unk5D8 = p->unk28;
                 func_09AD10A0_game_task(o, (char *)(Vec *)&o->unk5D0);
-                p->h3C = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+                p->unk3C = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
             }
             break;
         case 2:
@@ -112,36 +102,36 @@ void func_09B580A8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
             step = 300.0f;
         common:
             if (o->unk50A == 0) {
-                p->b3F = 0;
+                p->unk3F = 0;
                 o->unk414 = (o->unk322 % 120 + 180) / 2;
-                p->f38 = 1000.0f;
+                p->unk38 = 1000.0f;
             } else {
-                p->b3F = 1;
-                p->f38 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+                p->unk3F = 1;
+                p->unk38 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
                 if (o->unk50A == 1 && o->unk50C == 0) {
                     if (o->unk542 == 0xFF) {
-                        p->b3F = 0;
-                        p->f38 = 1000.0f;
+                        p->unk3F = 0;
+                        p->unk38 = 1000.0f;
                         break;
                     }
-                    p->f38 -= step;
-                    if (p->f38 <= 0.0f) {
-                        p->f38 = 0.0f;
+                    p->unk38 -= step;
+                    if (p->unk38 <= 0.0f) {
+                        p->unk38 = 0.0f;
                     }
                 }
                 if (o->unk50A == 7) {
-                    p->f38 -= step;
-                    if (p->f38 <= 0.0f) {
-                        p->f38 = 0.0f;
+                    p->unk38 -= step;
+                    if (p->unk38 <= 0.0f) {
+                        p->unk38 = 0.0f;
                     }
                 }
-                o->unk414 = (s32)p->f38 / 7;
+                o->unk414 = (s32)p->unk38 / 7;
             }
             break;
         case 0x13:
-            p->b3F = 0;
-            p->f38 = 600.0f;
-            o->unk414 = (s32)p->f38 / 7;
+            p->unk3F = 0;
+            p->unk38 = 600.0f;
+            o->unk414 = (s32)p->unk38 / 7;
             break;
         case 0xC:
             o->unk414 = ((o->unk322 & 3) + 1) * 30;
@@ -157,9 +147,9 @@ void func_09B580A8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
             func_09ACC7B8_game_task(o);
             break;
         case 0x11:
-            copy_to((Vec *)&o->unk5D0, &p->v20);
+            copy_to((Vec *)&o->unk5D0, (Vec *)&p->unk20);
             o->unk5D4 += 20.0f;
-            p->f38 = dist_3d((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            p->unk38 = dist_3d((Vec *)&o->unk200, (Vec *)&o->unk5D0);
             break;
         case 0x1A:
             o->unk5D4 = 500.0f + o->unk2CC;

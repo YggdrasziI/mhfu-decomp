@@ -5,6 +5,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma optimize_for_size off
 
@@ -26,7 +27,7 @@ extern "C" void func_09B1CC70_game_task(Unk09AC46B0 *p) {
     s32 out;
 
     p->unk4B6 = 2;
-    if (*(s16 *)&p->unk790[4] != 0) {
+    if (((Unk089BCA4C_790 *)p->unk790)->unk4 != 0) {
         p->unk4C0 = 10;
     }
     switch ((u8)func_09AC7908_game_task(p, &out)) {

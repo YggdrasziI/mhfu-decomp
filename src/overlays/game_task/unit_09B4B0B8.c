@@ -6,6 +6,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B4B0B8_game_task: refreshes +0x40C when func_08865BAC accepts the
  * entity, then dispatches func_09ACB520_game_task (and related) calls on the
@@ -30,12 +31,12 @@ extern s32 func_09ACBE20_game_task(Unk09AC46B0 *arg0, s32 arg1, s32 arg2, s32 ar
 #define PICK(a, b, c, d) func_0888553C(D_08A62D8C, a, b, c, d)
 
 void func_09B4B0B8_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BCC44_790 *s = (Unk089BCC44_790 *)p->unk790;
 
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
-    switch (*(s16 *)(s + 0x44)) {
+    switch (s->unk44) {
     case 0x3E9:
     case 0x3EA:
         break;

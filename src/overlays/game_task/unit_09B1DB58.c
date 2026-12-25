@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B1DB58_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B1DB58_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
@@ -11,13 +12,13 @@ typedef short s16;
 extern void func_09AD0548_game_task(Unk09AC46B0 *self);
 
 void func_09B1DB58_game_task(Unk09AC46B0 *self) {
-    char *p = self->unk790;
+    Unk089BCB48_790 *p = (Unk089BCB48_790 *)self->unk790;
     u8 kind;
 
     func_09AD0548_game_task(self);
     kind = self->unk1E8;
     if (kind == 0x43 || kind == 0x57) {
-        if (self->unk57C[2].unk6 >= 2 && *(u8 *)(p + 0x6B) < 2) {
+        if (self->unk57C[2].unk6 >= 2 && p->unk6B < 2) {
             self->unk550 = 0x708;
         }
     }

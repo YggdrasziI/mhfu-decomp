@@ -5,6 +5,7 @@
 #include "unk_main.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AE6BA0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -37,17 +38,17 @@ extern void func_09AF1990_game_task(Unk09AC46B0 *, s32);
 #define RND() (0.0005f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))
 
 void func_09AE6BA0_game_task(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BC26C_790 *q = (Unk089BC26C_790 *)p->unk790;
     f32 t;
     s32 b;
     Vec v0;
     Vec v1;
     Vec v2;
 
-    if (p->unk324 != *(s16 *)(q + 4)) {
-        *(s16 *)(q + 4) = p->unk324;
+    if (p->unk324 != q->unk4) {
+        q->unk4 = p->unk324;
     }
-    switch (*(s16 *)(q + 4)) {
+    switch (q->unk4) {
     case 0x3E9:
         func_09AF1728_game_task(p, 3);
         break;

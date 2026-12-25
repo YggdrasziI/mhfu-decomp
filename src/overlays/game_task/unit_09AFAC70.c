@@ -6,6 +6,7 @@
 #include "unk_main.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AFAC70_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -30,7 +31,7 @@ void func_09AFAC70_game_task(Unk09AC46B0 *self) {
     s32 t;
 
     if (func_09AF9DB0_game_task(self) == 1 && ent->unk552 != 0) {
-        self->unk790[0] = 0;
+        ((Unk089BC464_790 *)self->unk790)->unk0 = 0;
         func_09AC8630_game_task((UnkObj_A *)self, 0, 3);
         return;
     }

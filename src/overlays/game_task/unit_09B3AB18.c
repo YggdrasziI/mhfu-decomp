@@ -6,6 +6,7 @@
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -31,13 +32,13 @@ extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09AB0020_game_task(Unk09AC46B0 *ent, char *v);
 
 void func_09B3AB18_game_task(Unk09AC46B0 *p) {
-    char *q;
+    Unk089BCC44_790 *q;
 
     if ((u8)func_09B31D38_game_task((UnkObj_A *)p) == 0) {
         func_09B31A10_game_task((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         return;
     }
-    q = p->unk790;
+    q = (Unk089BCC44_790 *)p->unk790;
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
@@ -59,13 +60,13 @@ void func_09B3AB18_game_task(Unk09AC46B0 *p) {
             p->unk244 = 105.0f;
             p->unk248 = 30.0f;
             p->unk254 = -6.4f;
-            *(s32 *)(q + 0x10) = p->unk1F0;
-            *(s32 *)(q + 0x14) = p->unk1F4;
-            *(s32 *)(q + 0x18) = 0;
+            q->unk10 = p->unk1F0;
+            q->unk14 = p->unk1F4;
+            q->unk18 = 0;
         }
         break;
     case 3:
-        func_09AC8DE0_game_task((UnkObj_A *)p, q + 0x10);
+        func_09AC8DE0_game_task((UnkObj_A *)p, (char *)&q->unk10);
         if (p->unk244 <= 0.0f) {
             func_09AC5228_game_task((UnkObj_A *)p, 0x12, 0, 0);
             (p->unk1D5)++;
@@ -87,8 +88,8 @@ void func_09B3AB18_game_task(Unk09AC46B0 *p) {
         break;
     case 5:
         func_09AD9B50_game_task((UnkObj_A *)p, 0x44, 2);
-        *(s32 *)(q + 0x14) = p->unk1F4;
-        func_09AC8DE0_game_task((UnkObj_A *)p, q + 0x10);
+        q->unk14 = p->unk1F4;
+        func_09AC8DE0_game_task((UnkObj_A *)p, (char *)&q->unk10);
         if (p->unk204 <= p->unk2CC) {
             func_09AC5228_game_task((UnkObj_A *)p, 0x5B, 0, 0);
             p->unk414 = 2;
@@ -109,7 +110,7 @@ void func_09B3AB18_game_task(Unk09AC46B0 *p) {
         }
         break;
     case 7:
-        func_09AC8DE0_game_task((UnkObj_A *)p, q + 0x10);
+        func_09AC8DE0_game_task((UnkObj_A *)p, (char *)&q->unk10);
         if (p->unk204 <= p->unk2CC) {
             p->unk204 = p->unk2CC;
             (p->unk1D5)++;

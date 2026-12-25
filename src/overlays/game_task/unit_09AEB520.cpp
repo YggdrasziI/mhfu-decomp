@@ -9,6 +9,8 @@
  * VObj is a placeholder class; fields are read at raw offsets.
  */
 
+#include "unk_kinds.h"
+
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -111,10 +113,10 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 extern "C" void func_09AEB520_game_task(VObj *s) {
-    u8 *q;
+    Unk089BC26C_790 *q;
     f32 lim;
 
-    q = (u8 *)s + 0x790;
+    q = (Unk089BC26C_790 *)((char *)s + 0x790);
     switch (s->b1D5) {
     case 0:
         B(s, 0x280) = 4;
@@ -136,7 +138,7 @@ extern "C" void func_09AEB520_game_task(VObj *s) {
     case 1:
         if (dist_xz((Vec *)((char *)s + 0x200), (Vec *)((char *)s + 0x5D0)) <= 300.0f ||
             --W(s, 0x414) <= 0) {
-            if (--q[7] <= 0) {
+            if (--q->unk7 <= 0) {
                 s->b1D5 += 1;
                 func_09AE93E8_game_task(s);
             } else {
@@ -148,9 +150,9 @@ extern "C" void func_09AEB520_game_task(VObj *s) {
         }
         func_09AD9B50_game_task(s, 0x200, 0);
         func_09ACF980_game_task(s, (char *)q + 0x20, 0.0f, 0.0f);
-        W(q, 0x24) = W(s, 0x1F4);
-        W(q, 0x28) = 0;
-        func_09AC8CF8_game_task(s, (char *)&q[0x20]);
+        W((u8 *)q, 0x24) = W(s, 0x1F4);
+        W((u8 *)q, 0x28) = 0;
+        func_09AC8CF8_game_task(s, (char *)(u8 *)&q->unk20);
         func_09AF1808_game_task(s, 8.0f);
         break;
     }

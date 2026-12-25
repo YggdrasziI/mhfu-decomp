@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B01ED8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B01ED8_game_task: steps the byte state at +0x1D5. State 0 picks a
  * set-up sequence from the flag at +0x322 and records the side in the byte
@@ -54,7 +55,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 void func_09AFE970_game_task(Unk09AC46B0 *p, u8 mode);
 
 void func_09B01ED8_game_task(Unk09AC46B0 *b) {
-    char *s = b->unk790;
+    Unk089BC560_790 *s = (Unk089BC560_790 *)b->unk790;
     Vec v;
 
     switch (b->unk1D5) {
@@ -62,10 +63,10 @@ void func_09B01ED8_game_task(Unk09AC46B0 *b) {
         b->unk1D5 = b->unk1D5 + 1;
         if (b->unk322 & 1) {
             func_09AC5228_game_task((UnkObj_A *)b, 0x3D, 0, 0);
-            *(u8 *)(s + 0xA) = 0;
+            s->unkA = 0;
         } else {
             func_09AC5228_game_task((UnkObj_A *)b, 0x3E, 0, 0);
-            *(u8 *)(s + 0xA) = 1;
+            s->unkA = 1;
         }
         if (b->unk544 != 1) {
             func_09AFE970_game_task(b, 4);
@@ -74,7 +75,7 @@ void func_09B01ED8_game_task(Unk09AC46B0 *b) {
         break;
     case 1:
         if (func_08864408(22.0f, &b->unk80, 0) == 0 && b->unk80.unk10[0].unk2E == 0) {
-            if (*(u8 *)(s + 0xA) == 0) {
+            if (s->unkA == 0) {
                 v.x = 10.909091f * b->unk220;
             } else {
                 v.x = -10.909091f * b->unk220;

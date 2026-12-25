@@ -8,6 +8,7 @@
  * device, not evidence of the original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_monsters.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -44,19 +45,6 @@ typedef struct {
 typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
-
-typedef struct {
-    char pad00[0x30];
-    Vec v;      /* 0x30 */
-    f32 f40;    /* 0x40 */
-    char pad44[0x46 - 0x44];
-    u8 b46;     /* 0x46 */
-    char pad47[0x48 - 0x47];
-    u16 h48;    /* 0x48 */
-    char pad4A[0x50 - 0x4A];
-    u8 b50;     /* 0x50 */
-    u8 b51;     /* 0x51 */
-} Sub790;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -142,7 +130,7 @@ static inline u16 conv_id(u16 id) {
 }
 
 extern "C" void func_09AFEA90_game_task(Unk09AC46B0 *p) {
-    Sub790 *s;
+    Unk089BC560_790 *s;
     u8 hit;
     u8 down;
     u8 near;
@@ -154,23 +142,23 @@ extern "C" void func_09AFEA90_game_task(Unk09AC46B0 *p) {
     s32 out;
     u16 id;
 
-    s = (Sub790 *)(p->unk790);
+    s = (Unk089BC560_790 *)p->unk790;
     hit = 0;
     down = 0;
     near = 0;
     done = 0;
     func_09AFE9B8_game_task(p);
-    r = (u8)func_09AC76C8_game_task(p, &s->v);
-    if (s->b50 == 0 && r != 0) {
+    r = (u8)func_09AC76C8_game_task(p, (Vec *)&s->unk30);
+    if (s->unk50 == 0 && r != 0) {
         p->unk4BB |= 4;
-        s->b50 = 2;
+        s->unk50 = 2;
         if (p->unk544 != 1) {
             func_09AFE970_game_task(p, 2);
         }
     }
-    if (s->b50 == 1) {
-        func_09AB3460_game_task(D_09C121B0_game_task, &s->v);
-        s->b50 = 2;
+    if (s->unk50 == 1) {
+        func_09AB3460_game_task(D_09C121B0_game_task, (Vec *)&s->unk30);
+        s->unk50 = 2;
     }
     if (p->unk544 != 1) {
         if (p->unk298 != 6 && p->unk298 != 7) {
@@ -278,17 +266,17 @@ extern "C" void func_09AFEA90_game_task(Unk09AC46B0 *p) {
         }
         if (done) {
             if (p->unk1E8 == 0x46 && p->unk4AE != 2) {
-                s->b51 = 1;
+                s->unk51 = 1;
             } else if (p->unk544 != 1) {
                 func_09AFE970_game_task(p, 2);
             }
-            if (s->b50 == 0) {
-                vec_set(&s->v, p->unk200, p->unk204, p->unk208, 0.0f);
-                s->f40 = 2000.0f;
-                s->h48 = p->unk29A;
-                s->b46 = 2;
-                func_09AB34A0_game_task(D_09C121B0_game_task, &s->v);
-                s->b50 = 1;
+            if (s->unk50 == 0) {
+                vec_set((Vec *)&s->unk30, p->unk200, p->unk204, p->unk208, 0.0f);
+                s->unk40 = 2000.0f;
+                s->unk48 = p->unk29A;
+                s->unk46 = 2;
+                func_09AB34A0_game_task(D_09C121B0_game_task, (Vec *)&s->unk30);
+                s->unk50 = 1;
             }
         }
     }

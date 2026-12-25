@@ -6,6 +6,7 @@
  */
 #include "unk_player.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -22,6 +23,6 @@ void func_09B61A18_game_task(Unk09AC46B0 *p, s32 a) {
     p->unk46E = 0;
     p->unk470 = a;
     p->unk472 = 0;
-    *(u8 *)((char *)p + 0x7FA) = 1;
-    *(s16 *)((char *)p + 0x7F8) = 0;
+    ((Unk089BD130_790 *)p->unk790)->unk6A = 1;
+    ((Unk089BD130_790 *)p->unk790)->unk68 = 0;
 }

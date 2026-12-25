@@ -4,6 +4,7 @@
  */
 #include "unk_monsters.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B17090_game_task (game_task.ovl, ULES01213)
  *
@@ -47,7 +48,7 @@ static inline u8 flag_bc(Unk09AC46B0 *o) {
 }
 
 void func_09B17090_game_task(Unk09AC46B0 *o) {
-    char *s = o->unk790;
+    Unk089BC950_790 *s = (Unk089BC950_790 *)o->unk790;
     u8 st = o->unk1D5;
 
     switch (st) {
@@ -58,18 +59,18 @@ void func_09B17090_game_task(Unk09AC46B0 *o) {
         break;
     case 1:
         if (func_08864408(40.0f, &o->unk80, 0)) {
-            vec_set((Vec *)(s + 0x30), o->unk200, o->unk204,
+            vec_set((Vec *)((char *)s + 0x30), o->unk200, o->unk204,
                     o->unk208, 0.0f);
-            *(s32 *)(s + 0x40) = 0x447A0000; /* 1000.0f */
-            *(u16 *)(s + 0x48) = o->unk29A;
-            *(u8 *)(s + 0x46) = 0;
-            func_09AB34A0_game_task(D_09C121B0_game_task, s + 0x30);
-            *(u8 *)(s + 0x67) = 1;
+            s->unk40 = 0x447A0000; /* 1000.0f */
+            s->unk48 = o->unk29A;
+            s->unk46 = 0;
+            func_09AB34A0_game_task(D_09C121B0_game_task, (char *)s + 0x30);
+            s->unk67 = 1;
         }
         if (!flag_bc(o)) {
-            if (*(u8 *)(s + 0x67) != 0) {
-                func_09AB3460_game_task(D_09C121B0_game_task, s + 0x30);
-                *(u8 *)(s + 0x67) = 0;
+            if (s->unk67 != 0) {
+                func_09AB3460_game_task(D_09C121B0_game_task, (char *)s + 0x30);
+                s->unk67 = 0;
             }
             o->unk1D5 = o->unk1D5 + 1;
             func_09B16F60_game_task((Unk09AC46B0 *)(UnkObj_A *)o, 0, 0);

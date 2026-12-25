@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B19CE8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B19CE8_game_task (game_task.ovl, ULES01213): steps the byte state
  * at 0x1D5 (states 0 to 2) with a record at 0x790 holding an angle vector
@@ -25,11 +26,6 @@ typedef struct IVec {
     s32 x, y, z;
 } IVec;
 
-struct Arg { /* record at 0x790 */
-    char pad00[0x20];
-    IVec ang; /* 0x20 */
-};
-
 extern "C" {
 
 void func_08865E40(Unk09AC46B0 *p);
@@ -39,15 +35,15 @@ void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, IVec *ang);
 
 void func_09B19CE8_game_task(Unk09AC46B0 *p) {
-    Arg *a = (Arg *)(p->unk790);
+    Unk089BC950_790 *a = (Unk089BC950_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;
         func_09AC5228_game_task(p, 0x25, 0, 0);
-        a->ang.x = 0;
-        a->ang.y = (p->unk1F4 - 0x4000) & 0xFFFF;
-        a->ang.z = 0;
+        a->unk20 = 0;
+        a->unk24 = (p->unk1F4 - 0x4000) & 0xFFFF;
+        a->unk28 = 0;
         func_08865E40(p);
         p->unk244 = 23.35f;
         p->unk248 = -27.0f;
@@ -57,7 +53,7 @@ void func_09B19CE8_game_task(Unk09AC46B0 *p) {
     case 1:
         if (func_08864408(10.0f, &p->unk80, 0)) {
             p->unk280 = 2;
-            func_09AC8DE0_game_task(p, &a->ang);
+            func_09AC8DE0_game_task(p, (IVec *)&a->unk20);
             if (p->unk204 <= p->unk2CC) {
                 p->unk1D5++;
                 p->unk280 = 0;

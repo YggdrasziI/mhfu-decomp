@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B1BD08_game_task: four-step sequence on p[0x1D5] with a countdown
  * at +0x414 (1800 then 150 frames); the last step fades the byte at +0x230
@@ -63,7 +64,7 @@ extern "C" void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 
 extern "C" void func_09B1BD08_game_task(Unk09AC46B0 *p) {
     u8 st;
-    char *q = p->unk790;
+    Unk089BC950_790 *q = (Unk089BC950_790 *)p->unk790;
 
     func_09AD8708_game_task((UnkObj_A *)p, 1);
     st = p->unk1D5;
@@ -75,7 +76,7 @@ extern "C" void func_09B1BD08_game_task(Unk09AC46B0 *p) {
         func_09ACC480_game_task(p);
         func_09AD86F8_game_task((UnkObj_A *)p);
         p->unk280 = 0;
-        *(u8 *)(q + 0x66) = 1;
+        q->unk66 = 1;
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {

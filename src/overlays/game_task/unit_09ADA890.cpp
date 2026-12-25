@@ -10,6 +10,7 @@
  * placeholder class.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma optimize_for_size off
 
@@ -19,11 +20,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-struct Sub {
-    char pad00[0x25];
-    u8 b25; /* 0x25 */
-};
-
 extern "C" s32 func_09AC9020_game_task(Unk09AC46B0 *a0, s16 a1);
 extern "C" void func_09ACF500_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AC7668_game_task(Unk09AC46B0 *p);
@@ -31,13 +27,13 @@ extern "C" void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3)
 extern "C" void func_09AC5520_game_task(Unk09AC46B0 *self, s32 id, s32 a2, s32 a3, s32 i);
 
 extern "C" void func_09ADA890_game_task(Unk09AC46B0 *p) {
-    Sub *sub;
+    Unk089BC074_790 *sub;
     s16 v;
 
     p->unk4B6 = 0;
     p->unk280 = 0;
     p->unk4B0 = 1.0f;
-    sub = (Sub *)p->unk790;
+    sub = (Unk089BC074_790 *)p->unk790;
     v = func_09AC9020_game_task(p, 0);
     p->unk2E4 = v;
     p->unk41E = v;
@@ -62,8 +58,8 @@ extern "C" void func_09ADA890_game_task(Unk09AC46B0 *p) {
     }
     p->vfunc_F4();
     if (p->unk492 != 1) {
-        sub->b25 = 0;
+        sub->unk25 = 0;
     } else {
-        sub->b25 = 1;
+        sub->unk25 = 1;
     }
 }

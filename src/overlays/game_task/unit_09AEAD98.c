@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AEAD98_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -25,7 +26,7 @@ extern void func_09AE93E8_game_task(Unk09AC46B0 *);
 
 void func_09AEAD98_game_task(Unk09AC46B0 *p)
 {
-    char *s = (char *)p->unk790;
+    Unk089BC26C_790 *s = (Unk089BC26C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -38,10 +39,10 @@ void func_09AEAD98_game_task(Unk09AC46B0 *p)
         p->unk258 = 1.0f;
         break;
     case 1:
-        func_09ACF980_game_task((UnkObj_A *)p, s + 0x20, 0.0f, 0.0f);
-        *(s32 *)(s + 0x24) = p->unk1F4;
-        *(s32 *)(s + 0x28) = 0;
-        func_09AC8CF8_game_task((UnkObj_A *)p, s + 0x20);
+        func_09ACF980_game_task((UnkObj_A *)p, (char *)&s->unk20, 0.0f, 0.0f);
+        s->unk24 = p->unk1F4;
+        s->unk28 = 0;
+        func_09AC8CF8_game_task((UnkObj_A *)p, (char *)&s->unk20);
         if (p->unk248 >= 50.0f) {
             p->unk248 = 50.0f;
         }
@@ -55,10 +56,10 @@ void func_09AEAD98_game_task(Unk09AC46B0 *p)
         }
         break;
     case 2:
-        func_09ACF980_game_task((UnkObj_A *)p, s + 0x20, 0.0f, 0.0f);
-        *(s32 *)(s + 0x24) = p->unk1F4;
-        *(s32 *)(s + 0x28) = 0;
-        func_09AC8CF8_game_task((UnkObj_A *)p, s + 0x20);
+        func_09ACF980_game_task((UnkObj_A *)p, (char *)&s->unk20, 0.0f, 0.0f);
+        s->unk24 = p->unk1F4;
+        s->unk28 = 0;
+        func_09AC8CF8_game_task((UnkObj_A *)p, (char *)&s->unk20);
         if (p->unk248 >= 50.0f) {
             p->unk248 = 50.0f;
         }

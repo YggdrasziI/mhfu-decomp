@@ -4,6 +4,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -31,12 +32,12 @@ void func_09B55B60_game_task(Unk09AC46B0 *o);
 }
 
 void func_09B55B60_game_task(Unk09AC46B0 *o) {
-    s32 *s;
+    Unk089BCE3C_790 *s;
     u8 st;
 
     o->unk35E = 10;
     o->unk2BA = 10;
-    s = (s32 *)o->unk790;
+    s = (Unk089BCE3C_790 *)o->unk790;
     func_09AC92B0_game_task(o, 0, 0);
     st = o->unk1D5;
     switch (st) {
@@ -52,14 +53,14 @@ void func_09B55B60_game_task(Unk09AC46B0 *o) {
         *(s32 *)&o->unk250 = 0;
         o->unk254 = -1.0f;
         *(s32 *)&o->unk258 = 0;
-        s[8] = 0;
-        s[10] = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         func_0886AB7C(D_08A62C7C, (UnkObj_A *)o);
         o->unk4B0 = 1.0f;
         break;
     case 1:
-        s[9] = o->unk1F4;
-        func_09AC8DE0_game_task((UnkObj_A *)o, &s[8]);
+        s->unk24 = o->unk1F4;
+        func_09AC8DE0_game_task((UnkObj_A *)o, &s->unk20);
         if (o->unk204 <= o->unk2CC) {
             o->unk1D5++;
             o->unk204 = o->unk2CC;

@@ -4,19 +4,13 @@
  * Obj is a placeholder layout; field names are their offsets.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Sub {
-    char pad0[0x20];
-    s32 f20;
-    s32 f24;
-    s32 f28;
-} Sub;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
@@ -26,7 +20,7 @@ extern void func_09AE93E8_game_task(Unk09AC46B0 *);
 
 void func_09AEB160_game_task(Unk09AC46B0 *p)
 {
-    Sub *s = (Sub *)p->unk790;
+    Unk089BC26C_790 *s = (Unk089BC26C_790 *)p->unk790;
     u8 st = p->unk1D5;
 
     switch (st) {
@@ -39,12 +33,12 @@ void func_09AEB160_game_task(Unk09AC46B0 *p)
         p->unk248 = 20.0f;
         p->unk244 = 2.0f;
         p->unk254 = 4.0f;
-        s->f20 = 0;
-        s->f28 = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
-        s->f24 = p->unk1F4;
-        func_09AC8DE0_game_task((UnkObj_A *)p, &s->f20);
+        s->unk24 = p->unk1F4;
+        func_09AC8DE0_game_task((UnkObj_A *)p, &s->unk20);
         if (p->unk244 > 50.0f) {
             p->unk244 = 50.0f;
             p->unk254 = 0.0f;

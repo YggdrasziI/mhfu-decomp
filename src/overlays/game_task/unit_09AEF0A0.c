@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AEF0A0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 /* func_09AEF0A0_game_task (game_task.ovl, ULES01213)
@@ -24,17 +25,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[0xA];
-    u16 h0A; /* 0x0A */
-    char pad0C[0x20 - 0xC];
-    s32 w20; /* 0x20 */
-    s32 w24; /* 0x24 */
-    s32 w28; /* 0x28 */
-    char pad2C[0x40 - 0x2C];
-    f32 f40; /* 0x40 */
-} Sub;
 
 extern Unk089CC438 *D_089CC438;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
@@ -84,12 +74,12 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 void func_09AEF0A0_game_task(Unk09AC46B0 *o)
 {
-    Sub *s;
+    Unk089BC26C_790 *s;
     u32 step;
     u32 d;
     u16 a;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BC26C_790 *)o->unk790;
     o->unk4B4 = 5;
     o->unk35E = 5;
     switch (o->unk1D5) {
@@ -105,36 +95,36 @@ void func_09AEF0A0_game_task(Unk09AC46B0 *o)
         o->unk1F0 = 0;
         o->unk1F4 = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         o->unk1F8 = 0;
-        s->f40 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        s->unk40 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
         func_08865E40(o);
         o->unk248 = 50.0f;
         func_09AC5228_game_task(o, 0x66, 0, 0);
-        s->w20 = 0;
-        s->w28 = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
         func_09AD9B50_game_task(o, 0x40, 0);
-        s->w24 = o->unk1F4;
-        func_09AC8CF8_game_task(o, &s->w20);
-        s->f40 -= o->unk248;
-        if (s->f40 <= 0.0f) {
+        s->unk24 = o->unk1F4;
+        func_09AC8CF8_game_task(o, &s->unk20);
+        s->unk40 -= o->unk248;
+        if (s->unk40 <= 0.0f) {
             o->unk1D5++;
             *(s32 *)&o->unk5D0 = 0x4627F400;
             o->unk5D4 = -o->unk2A8;
             *(s32 *)&o->unk5D8 = 0x45BBA800;
-            s->h0A = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
-            s->f40 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            s->unkA = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            s->unk40 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
             func_09AC5228_game_task(o, 0x6B, 0, 0);
         }
         break;
     case 2:
         step = (u32)(o->unk4B0 * (32768.0f / (o->unk80.unk10[0].unkC / 2.0f)));
-        d = (u16)(s->h0A - (u16)o->unk1F4);
+        d = (u16)(s->unkA - (u16)o->unk1F4);
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x66, 0, 0);
         } else if ((u16)(d + step) < step * 2) {
-            o->unk1F4 = s->h0A;
+            o->unk1F4 = s->unkA;
         } else if (d < 0x8000) {
             o->unk1F4 = (u16)(o->unk1F4 + step);
         } else {
@@ -143,28 +133,28 @@ void func_09AEF0A0_game_task(Unk09AC46B0 *o)
         break;
     case 3:
         func_09AD9B50_game_task(o, 0x40, 0);
-        s->w24 = o->unk1F4;
-        func_09AC8CF8_game_task(o, &s->w20);
-        s->f40 -= o->unk248;
-        if (s->f40 <= 0.0f) {
+        s->unk24 = o->unk1F4;
+        func_09AC8CF8_game_task(o, &s->unk20);
+        s->unk40 -= o->unk248;
+        if (s->unk40 <= 0.0f) {
             o->unk1D5++;
             *(s32 *)&o->unk5D0 = 0x467E2C00;
             o->unk5D4 = -o->unk2A8;
             *(s32 *)&o->unk5D8 = 0x4608A800;
-            s->h0A = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
-            s->f40 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            s->unkA = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            s->unk40 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
             func_09AC5228_game_task(o, 0x6A, 0, 0);
         }
         func_09AF1808_game_task(o, 8.0f);
         break;
     case 4:
         step = (u32)(o->unk4B0 * (32768.0f / (o->unk80.unk10[0].unkC / 2.0f)));
-        d = (u16)(s->h0A - (u16)o->unk1F4);
+        d = (u16)(s->unkA - (u16)o->unk1F4);
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
             func_09AC5228_game_task(o, 0x66, 0, 0);
         } else if ((u16)(d + step) < step * 2) {
-            o->unk1F4 = s->h0A;
+            o->unk1F4 = s->unkA;
         } else if (d < 0x8000) {
             o->unk1F4 = (u16)(o->unk1F4 + step);
         } else {
@@ -173,10 +163,10 @@ void func_09AEF0A0_game_task(Unk09AC46B0 *o)
         break;
     case 5:
         func_09AD9B50_game_task(o, 0x40, 0);
-        s->w24 = o->unk1F4;
-        func_09AC8CF8_game_task(o, &s->w20);
-        s->f40 -= o->unk248;
-        if (s->f40 <= 0.0f) {
+        s->unk24 = o->unk1F4;
+        func_09AC8CF8_game_task(o, &s->unk20);
+        s->unk40 -= o->unk248;
+        if (s->unk40 <= 0.0f) {
             o->unk1D5++;
             *(s32 *)&o->unk5D0 = 0x46897400;
             o->unk5D4 = 0.0f;
@@ -189,8 +179,8 @@ void func_09AEF0A0_game_task(Unk09AC46B0 *o)
         func_09AF1808_game_task(o, 8.0f);
         break;
     case 6:
-        s->w24 = o->unk1F4;
-        func_09AC8CF8_game_task(o, &s->w20);
+        s->unk24 = o->unk1F4;
+        func_09AC8CF8_game_task(o, &s->unk20);
         if (o->unk204 >= o->unk2A0 - o->unk2A8) {
             o->unk1D5++;
             o->unk280 = 2;
@@ -200,8 +190,8 @@ void func_09AEF0A0_game_task(Unk09AC46B0 *o)
         }
         break;
     case 7:
-        s->w24 = o->unk1F4;
-        func_09AC8DE0_game_task(o, &s->w20);
+        s->unk24 = o->unk1F4;
+        func_09AC8DE0_game_task(o, &s->unk20);
         if (o->unk244 < 0.0f && o->unk204 < o->unk2CC) {
             o->unk1D5++;
             o->unk204 = o->unk2CC;

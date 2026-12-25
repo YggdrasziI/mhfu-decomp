@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B526B8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -17,7 +18,7 @@ void func_09B526B8_game_task(Unk09AC46B0 *p) {
         (p->unk1D5)++;
         func_09AC5228_game_task((UnkObj_A *)p, 9, 0, 0);
         if ((s32)((p->unk638 & 0x20) != 0) != 0) {
-            *(u8 *)((char *)p + 0x7E2) = 1;
+            ((Unk089BCE3C_790 *)p->unk790)->unk52 = 1;
         }
         break;
     case 1:

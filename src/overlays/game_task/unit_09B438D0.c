@@ -4,6 +4,7 @@
  * table jtbl_09C0F100_game_task (0x09C0F100, 9 words + 1 zero pad word).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -28,7 +29,7 @@ static inline s32 func_test(u16 id) {
 }
 
 void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
-    char *s = p->unk790;
+    Unk089BCC44_790 *s = (Unk089BCC44_790 *)p->unk790;
     s32 n;
     u8 *list;
     u8 r;
@@ -66,9 +67,9 @@ void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
             case 0:
                 switch (i) {
                 case 0:
-                    e[0] = *(u8 *)(s + 0x57);
-                    e[1] = *(u8 *)(s + 0x58);
-                    e[2] = *(u8 *)(s + 0x59);
+                    e[0] = s->unk57;
+                    e[1] = s->unk58;
+                    e[2] = s->unk59;
                     break;
                 case 1:
                     if (!(u8)func_test(p->unk29A) && p->unk298 != 5) {
@@ -195,15 +196,15 @@ void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
                             e[4] = 0x2D;
                             e[6] = e[5] = 0x46;
                         } else {
-                            e[0] = *(u8 *)(s + 0x57);
-                            e[1] = *(u8 *)(s + 0x58);
-                            e[2] = *(u8 *)(s + 0x59);
+                            e[0] = s->unk57;
+                            e[1] = s->unk58;
+                            e[2] = s->unk59;
                             e[6] = e[5] = e[4] = 0x80;
                         }
                     } else {
-                        e[0] = *(u8 *)(s + 0x57);
-                        e[1] = *(u8 *)(s + 0x58);
-                        e[2] = *(u8 *)(s + 0x59);
+                        e[0] = s->unk57;
+                        e[1] = s->unk58;
+                        e[2] = s->unk59;
                     }
                     e[3] = 0xFF;
                     break;
@@ -228,7 +229,7 @@ void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
                 switch (i) {
                 case 1:
                     if ((s32)(p->unk1E8 == 0x35) == 1) {
-                        f = 1.0f - *(s16 *)(s + 0x4E) / 15.0f;
+                        f = 1.0f - s->unk4E / 15.0f;
                     } else {
                         f = 0.0f;
                     }
@@ -264,7 +265,7 @@ void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
                     if (p->unk579 <= 0) {
                         e[3] = 0;
                     } else if ((s32)(p->unk1E8 == 0x35) == 1) {
-                        f = *(s16 *)(s + 0x4E) / 15.0f;
+                        f = s->unk4E / 15.0f;
                         e[3] = (u32)((u32)e[3] * f);
                     }
                     break;
@@ -272,7 +273,7 @@ void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
                 break;
             case 4:
                 if ((s32)(p->unk1E8 == 0x35) == 1) {
-                    f = *(s16 *)(s + 0x4E) / 15.0f;
+                    f = s->unk4E / 15.0f;
                         e[3] = (u32)((u32)e[3] * f);
                 }
                 break;
@@ -280,14 +281,14 @@ void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
                 switch (i) {
                 case 0:
                     if ((s32)(p->unk1E8 == 0x35) == 1) {
-                        f = *(s16 *)(s + 0x4E) / 15.0f;
+                        f = s->unk4E / 15.0f;
                         e[3] = (u32)((u32)e[3] * f);
                     }
                     break;
                 case 1:
                     if (func_09B31C18_game_task(p, 6) == 1) {
                         if ((s32)(p->unk1E8 == 0x35) == 1) {
-                            f = *(s16 *)(s + 0x4E) / 15.0f;
+                            f = s->unk4E / 15.0f;
                             e[3] = (u32)((u32)e[3] * f);
                         }
                     } else {

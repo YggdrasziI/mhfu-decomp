@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AF51C8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AF51C8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -35,13 +36,13 @@ void func_09AF51C8_game_task(Unk09AC46B0 *p) {
     s32 abs;
     s32 step;
     f32 d;
-    char *s = p->unk790;
+    Unk089BC368_790 *s = (Unk089BC368_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk414 = 300;
-        *(u16 *)(s + 0x44) = 0x8A;
+        s->unk44 = 0x8A;
         func_09AC5228_game_task((UnkObj_A *)p, 0xC, 0, 0);
         break;
     case 1:

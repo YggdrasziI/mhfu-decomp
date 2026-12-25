@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 /* unit_09B01928: 0x09B01928-0x09B01A98, overlay game_task.ovl (ULES01213)
  *
@@ -44,13 +45,13 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
 
 void func_09B01928_game_task(char *p) {
     Vec v;
-    char *q = p + 0x790;
+    Unk089BC560_790 *q = (Unk089BC560_790 *)((char *)p + 0x790);
 
     switch (((u8 *)p)[0x1D5]) {
     case 0:
         p[0x1D5] = ((u8 *)p)[0x1D5] + 1;
         func_09AC5228_game_task((UnkObj_A *)p, 0x3D, 0, 0);
-        q[0xA] = 0;
+        q->unkA = 0;
         func_09ABAEF0_game_task((UnkObj_A *)p);
         break;
     case 1:

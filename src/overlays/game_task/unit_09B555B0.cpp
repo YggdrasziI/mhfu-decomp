@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B555B0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B555B0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -18,7 +19,7 @@ extern "C" void func_09AC8DE0_game_task(UnkObj_A *p, char *q);
 extern "C" void func_09B52478_game_task(Unk09AC46B0 *p);
 
 extern "C" void func_09B555B0_game_task(Unk09AC46B0 *self) {
-    char *w = self->unk790;
+    Unk089BCE3C_790 *w = (Unk089BCE3C_790 *)self->unk790;
 
     switch (self->unk1D5) {
     case 0:
@@ -33,12 +34,12 @@ extern "C" void func_09B555B0_game_task(Unk09AC46B0 *self) {
         *(s32 *)&self->unk250 = 0;
         self->unk254 = -1.0f;
         *(s32 *)&self->unk258 = 0;
-        *(s32 *)(w + 0x20) = 0;
-        *(s32 *)(w + 0x28) = 0;
+        w->unk20 = 0;
+        w->unk28 = 0;
         break;
     case 1:
-        *(s32 *)(w + 0x24) = self->unk1F4;
-        func_09AC8DE0_game_task((UnkObj_A *)self, w + 0x20);
+        w->unk24 = self->unk1F4;
+        func_09AC8DE0_game_task((UnkObj_A *)self, (char *)&w->unk20);
         if (self->unk204 <= self->unk2CC) {
             self->unk1D5 = self->unk1D5 + 1;
             self->unk204 = self->unk2CC;

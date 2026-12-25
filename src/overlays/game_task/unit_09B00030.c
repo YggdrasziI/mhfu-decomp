@@ -5,6 +5,7 @@
 #include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B00030_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -23,7 +24,7 @@ extern void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
 void func_09B00030_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BC560_790 *s = (Unk089BC560_790 *)p->unk790;
 
     p->unk35E = 10;
     p->unk2BA = 10;
@@ -43,9 +44,9 @@ void func_09B00030_game_task(Unk09AC46B0 *p) {
         }
         if (p->unk414 <= 0) {
             p->unk1D5 = p->unk1D5 + 1;
-            if (*(u8 *)(s + 0x50) == 1) {
-                func_09AB3460_game_task(D_09C121B0_game_task, s + 0x30);
-                *(u8 *)(s + 0x50) = 0;
+            if (s->unk50 == 1) {
+                func_09AB3460_game_task(D_09C121B0_game_task, (char *)&s->unk30);
+                s->unk50 = 0;
             }
             func_0886AD0C(D_08A62C7C, p);
             p->unk1D4 = p->unk1D4 + 1;

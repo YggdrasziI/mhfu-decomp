@@ -7,6 +7,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -118,7 +119,7 @@ static inline void vec_normalize(Vec *v) {
 }
 
 void func_09B0F8E8_game_task(Unk09AC46B0 *a0, s32 a1, s32 a2, u8 a3) {
-    char *p = a0->unk790;
+    Unk089BC854_790 *p = (Unk089BC854_790 *)a0->unk790;
     u16 m;
     Vec dir;
 
@@ -138,7 +139,7 @@ void func_09B0F8E8_game_task(Unk09AC46B0 *a0, s32 a1, s32 a2, u8 a3) {
         case 0:
             if (a0->unk506 == 0) {
                 a0->unk637 = 1;
-                vec_copy((Vec *)&a0->unk5D0, (Vec *)(p + 0x20));
+                vec_copy((Vec *)&a0->unk5D0, (Vec *)&p->unk20);
                 a0->unk76C = 600.0f + dist_xz((Vec *)&a0->unk200, (Vec *)&a0->unk5D0);
             } else {
                 a0->unk637 = 1;
@@ -213,7 +214,7 @@ void func_09B0F8E8_game_task(Unk09AC46B0 *a0, s32 a1, s32 a2, u8 a3) {
             break;
         case 9:
             func_08865E40((UnkObj_A *)a0);
-            vec_copy((Vec *)&a0->unk5D0, (Vec *)(p + 0x20));
+            vec_copy((Vec *)&a0->unk5D0, (Vec *)&p->unk20);
             a0->unk5D4 += 20.0f;
             a0->unk76C = dist3((Vec *)&a0->unk200, (Vec *)&a0->unk5D0);
             *(s32 *)&a0->unk240 = 0;

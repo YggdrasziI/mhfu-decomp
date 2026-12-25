@@ -6,6 +6,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B44BC0_game_task: refreshes +0x40C, then dispatches
  * func_09ACB520_game_task / func_09ACB888_game_task / func_09ACB6A8_game_task
@@ -26,7 +27,7 @@ extern s32 func_09ACB6A8_game_task(Unk09AC46B0 *o, s32 frame, s32 id, s32 node);
 extern s32 func_09ACB888_game_task(Unk09AC46B0 *self, s32 n, s32 a, s32 b, s32 c);
 
 void func_09B44BC0_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BCC44_790 *s = (Unk089BCC44_790 *)p->unk790;
 
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         if (p->unk1E8 == 0x33 || p->unk1E8 == 0x54) {
@@ -35,7 +36,7 @@ void func_09B44BC0_game_task(Unk09AC46B0 *p) {
             p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
         }
     }
-    switch (*(s16 *)(s + 0x44)) {
+    switch (s->unk44) {
     case 0x3E9:
     case 0x3EA:
         break;

@@ -7,6 +7,7 @@
  * order (4, 1, 2, 3 instead of 2, 3, 4, 1).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AF81E0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -18,13 +19,13 @@ extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
 void func_09AF81E0_game_task(Unk09AC46B0 *a0, s16 a1) {
-    char *s;
+    Unk089BC368_790 *s;
     s32 n;
     u8 *p;
     s32 i;
     UnkObj_A_50_8 *e;
 
-    s = a0->unk790;
+    s = (Unk089BC368_790 *)a0->unk790;
     n = (u8)func_08862748(a0->unk50.unk0, a1);
     p = func_08862768(a0->unk50.unk0, a1, 0);
     for (i = 0; i < n; i++, p++) {
@@ -33,7 +34,7 @@ void func_09AF81E0_game_task(Unk09AC46B0 *a0, s16 a1) {
         switch (a1) {
         case 0:
         case 1:
-            switch (*(u8 *)(s + 0x5A)) {
+            switch (s->unk5A) {
             case 0:
             default:
                 switch (i) {

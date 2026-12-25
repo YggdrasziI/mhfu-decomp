@@ -7,16 +7,12 @@
 
 /* func_09B501F8_game_task (game_task.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef int s32;
 typedef short s16;
 typedef float f32;
-
-struct Sub {
-    char pad0[0x6];
-    s16 h6;                 /* 0x6 */
-};
 
 extern "C" {
 extern s32 func_09AC9810_game_task(Unk09AC46B0 *o);
@@ -34,11 +30,11 @@ void func_09B501F8_game_task(Unk09AC46B0 *o);
 }
 
 void func_09B501F8_game_task(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BCD40_790 *s;
     s32 tmp;
 
     o->unk4B0 = 1.0f;
-    s = (Sub *)o->unk790;
+    s = (Unk089BCD40_790 *)o->unk790;
     func_09AC9810_game_task(o);
     switch (func_09AC7908_game_task(o, &tmp)) {
     case 0:
@@ -94,10 +90,10 @@ void func_09B501F8_game_task(Unk09AC46B0 *o) {
         func_09ACC930_game_task(o);
         break;
     }
-    if (s->h6 > 0) {
-        s->h6--;
+    if (s->unk6 > 0) {
+        s->unk6--;
     }
-    if (s->h6 == 0) {
+    if (s->unk6 == 0) {
         switch (o->unk298) {
         case 0:
         case 1:

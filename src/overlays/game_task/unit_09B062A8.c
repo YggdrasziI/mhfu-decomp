@@ -4,6 +4,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B062A8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -19,20 +20,20 @@ extern s32 func_09ACBBA8_game_task(Unk09AC46B0 *p, s32 x, s32 id, s32 arg3);
 extern s32 func_09B05678_game_task(Unk09AC46B0 *p, s32 x, s32 y, s32 k);
 
 void func_09B062A8_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BC560_790 *s = (Unk089BC560_790 *)p->unk790;
 
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
     }
-    switch (*(u8 *)s) {
+    switch (s->unk0) {
     case 0:
-        (*(u8 *)s)++;
+        (s->unk0)++;
         break;
     case 1:
-        if (p->unk324 != *(s16 *)(s + 6)) {
-            *(s16 *)(s + 6) = p->unk324;
+        if (p->unk324 != s->unk6) {
+            s->unk6 = p->unk324;
         }
-        switch (*(s16 *)(s + 6)) {
+        switch (s->unk6) {
     case 0x3E9:
         func_09B05678_game_task(p, 0x100, 9, 0x10);
         break;

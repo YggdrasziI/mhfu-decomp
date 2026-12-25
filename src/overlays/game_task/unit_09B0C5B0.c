@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B0C5B0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
@@ -21,24 +22,24 @@ static inline s32 inl(Unk09AC46B0 *p)
 
 s32 func_09B0C5B0_game_task(Unk09AC46B0 *p)
 {
-    char *s = p->unk790;
+    Unk089BC65C_790 *s = (Unk089BC65C_790 *)p->unk790;
     s32 r = 0;
 
     if (((u8 *)p)[0x7F8]) {
         r = (u8)(r | inl(p));
     }
     if (((u8 *)s)[0x69]) {
-        r = (u8)(r | func_09B0C678_game_task(p, s));
+        r = (u8)(r | func_09B0C678_game_task(p, (char *)s));
     }
     if (((u8 *)s)[0x6A]) {
-        r = (u8)(r | func_09B0C790_game_task(p, s));
+        r = (u8)(r | func_09B0C790_game_task(p, (char *)s));
     }
-    *(s16 *)(s + 0x6C) += (s16)p->unk80.unk10[0].unk4;
+    s->unk6C += (s16)p->unk80.unk10[0].unk4;
     if (((u8 *)p)[0x280] == 2) {
-        *(s32 *)(s + 0x30) = 0;
-        *(s32 *)(s + 0x34) = p->unk1F4;
-        *(s32 *)(s + 0x38) = 0;
-        func_09AC8DE0_game_task((UnkObj_A *)p, s + 0x30);
+        s->unk30 = 0;
+        s->unk34 = p->unk1F4;
+        s->unk38 = 0;
+        func_09AC8DE0_game_task((UnkObj_A *)p, (char *)&s->unk30);
     }
     return r;
 }

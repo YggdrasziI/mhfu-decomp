@@ -9,16 +9,12 @@
  * by 0x4AE, and calls virtual slot 0xF4. VObj is a placeholder class.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef float f32;
-
-struct Sub {
-    char pad00[0x4];
-    s16 h4;            /* 0x4 */
-};
 
 struct Ent {
     s16 h0;            /* 0x0 */
@@ -36,10 +32,10 @@ void func_09AC7668_game_task(Unk09AC46B0 *p);
 }
 
 extern "C" void func_09B1CB38_game_task(Unk09AC46B0 *p) {
-    Sub *sub;
+    Unk089BCA4C_790 *sub;
     Ent *e;
 
-    sub = (Sub *)p->unk790;
+    sub = (Unk089BCA4C_790 *)p->unk790;
     e = &D_09BE6AC8_game_task[p->unk4AE];
     p->unk4B6 = 2;
     p->unk4B4 = 5;
@@ -49,10 +45,10 @@ extern "C" void func_09B1CB38_game_task(Unk09AC46B0 *p) {
     p->unk280 = 2;
     func_09AC8630_game_task(p, 0, 1);
     if (e->h2 <= 0) {
-        sub->h4 = 1;
+        sub->unk4 = 1;
         p->unk41E = p->unk2E4 = 4000;
     } else {
-        sub->h4 = 0;
+        sub->unk4 = 0;
         p->unk41E = p->unk2E4 = e->h2;
     }
     p->unk270 = p->unk220 = p->unk224 = p->unk228 = e->f4;

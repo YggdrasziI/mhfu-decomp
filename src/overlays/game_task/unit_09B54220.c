@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B54220_game_task: five-step state machine on the byte at +0x1D5. */
 typedef int s32;
@@ -18,7 +19,7 @@ extern void func_09B646B0_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09B52478_game_task(Unk09AC46B0 *);
 
 void func_09B54220_game_task(Unk09AC46B0 *o, s32 kind) {
-    char *p = o->unk790;
+    Unk089BCE3C_790 *p = (Unk089BCE3C_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -34,7 +35,7 @@ void func_09B54220_game_task(Unk09AC46B0 *o, s32 kind) {
     case 2:
         if (func_08864348(45.0f, &o->unk80, 0)) {
             o->unk1D5 += 1;
-            *(s16 *)(p + 0xE) = 1;
+            p->unkE = 1;
             switch ((u8)kind) {
             case 0:
                 func_09B646B0_game_task(D_09C18FD0_game_task, (UnkObj_A *)o, 4);
@@ -54,7 +55,7 @@ void func_09B54220_game_task(Unk09AC46B0 *o, s32 kind) {
     case 3:
         if (func_08864348(94.0f, &o->unk80, 0)) {
             o->unk1D5 += 1;
-            *(s16 *)(p + 0xE) = 0;
+            p->unkE = 0;
         }
     case 4:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {

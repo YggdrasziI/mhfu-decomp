@@ -5,6 +5,7 @@
  * zero word at 0x09C0F87C after it stays in data).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B560B0_game_task (game_task.ovl, ULES01213)
  *
@@ -34,14 +35,14 @@ extern void func_09B563B0_game_task(Unk09AC46B0 *p);
 }
 
 extern "C" void func_09B560B0_game_task(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BCE3C_790 *q = (Unk089BCE3C_790 *)p->unk790;
     s32 out;
 
     func_09AC9810_game_task(p);
     func_09AD50E8_game_task(p);
     func_09AD4FC0_game_task(p, 0, 1);
-    if (*(u16 *)(q + 0xC) != 0) {
-        *(u16 *)(q + 0xC) -= 1;
+    if (q->unkC != 0) {
+        q->unkC -= 1;
     }
     switch ((u8)func_09AC7908_game_task(p, &out)) {
     case 1:

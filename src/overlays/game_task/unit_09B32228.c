@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B32228_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B32228_game_task: 1 or 2 from the byte at +0x790+0x5E when the
  * bytes at +0x298/+0x299 are 6/2; otherwise 1 when the state at +0x324 is
@@ -23,10 +24,10 @@ static inline s32 win(Unk09AC46B0 *p) {
 }
 
 s32 func_09B32228_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BCC44_790 *s = (Unk089BCC44_790 *)p->unk790;
 
     if (p->unk298 == 6 && p->unk299 == 2) {
-        return (*(u8 *)(s + 0x5E) != 0) ? 1 : 2;
+        return (s->unk5E != 0) ? 1 : 2;
     }
     switch (p->unk324) {
     case 0x421:

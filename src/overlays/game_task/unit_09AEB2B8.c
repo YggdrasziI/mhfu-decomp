@@ -4,6 +4,7 @@
  * Obj is a placeholder layout; field names are their offsets.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -23,7 +24,7 @@ static inline u8 test_bit0(Unk09AC46B0 *p)
 void func_09AEB2B8_game_task(Unk09AC46B0 *p)
 {
     u8 st = p->unk1D5;
-    s32 *s = (s32 *)p->unk790;
+    Unk089BC26C_790 *s = (Unk089BC26C_790 *)p->unk790;
 
     switch (st) {
     case 0:
@@ -35,12 +36,12 @@ void func_09AEB2B8_game_task(Unk09AC46B0 *p)
         p->unk248 = 20.0f;
         p->unk244 = -2.0f;
         p->unk254 = -4.0f;
-        s[8] = 0;
-        s[10] = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
-        s[9] = p->unk1F4;
-        func_09AC8DE0_game_task((UnkObj_A *)p, s + 8);
+        s->unk24 = p->unk1F4;
+        func_09AC8DE0_game_task((UnkObj_A *)p, (s32 *)&s->unk20);
         if (p->unk244 < -50.0f) {
             p->unk244 = -50.0f;
             p->unk254 = 0.0f;

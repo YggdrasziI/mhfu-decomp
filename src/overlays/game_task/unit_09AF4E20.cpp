@@ -5,6 +5,7 @@
 #include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -25,7 +26,7 @@ extern void func_09ADA340_game_task(Unk09AC46B0 *p);
 /* func_09AF4E20_game_task (game_task.ovl, ULES01213) */
 void func_09AF4E20_game_task(Unk09AC46B0 *o) {
     UnkObj_A *b = (UnkObj_A *)o;
-    char *p;
+    Unk089BC368_790 *p;
     s16 id;
 
     switch (b->unk1D5) {
@@ -42,14 +43,14 @@ void func_09AF4E20_game_task(Unk09AC46B0 *o) {
         b->unk35E = 10;
         b->unk2BA = 10;
         if ((bool)(b->unk80.unk10[0].unk2C & 1) == 0) {
-            p = b->unk790;
+            p = (Unk089BC368_790 *)b->unk790;
             if (*(u8 *)((char *)b + 0x7EB) == 1) {
-                func_09AB3460_game_task(D_09C121B0_game_task, p + 0x20);
-                *(u8 *)(p + 0x5B) = 2;
+                func_09AB3460_game_task(D_09C121B0_game_task, (char *)&p->unk20);
+                p->unk5B = 2;
             }
-            id = *(s16 *)(p + 0x56);
+            id = p->unk56;
             if (id != -1) {
-                func_0886C1E0(D_08A62C7C, id, *(s16 *)(p + 0x58));
+                func_0886C1E0(D_08A62C7C, id, p->unk58);
             }
             func_09ADA340_game_task(o);
             o->vfunc_88(0, 1, 0);

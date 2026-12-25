@@ -5,6 +5,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -64,10 +65,10 @@ static inline f32 xz_dist(Vec *p, Vec *q) {
 
 /* func_09B521F8_game_task (game_task.ovl, ULES01213) */
 void func_09B521F8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
-    char *p;
+    Unk089BCE3C_790 *p;
 
-    *(s16 *)&o->unk790[14] = 0;
-    p = o->unk790;
+    ((Unk089BCE3C_790 *)o->unk790)->unkE = 0;
+    p = (Unk089BCE3C_790 *)o->unk790;
     switch ((u16)a1) {
     case 0:
         ((char *)o)[0x280] = 0;
@@ -108,7 +109,7 @@ void func_09B521F8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
     case 3:
         ((char *)o)[0x280] = 0;
         if ((u32)((u16)a2 - 0xC) < 3) {
-            if (*(s8 *)(p + 0x52) == 0) {
+            if ((s8)p->unk52 == 0) {
                 func_09B52478_game_task(o);
                 return;
             }

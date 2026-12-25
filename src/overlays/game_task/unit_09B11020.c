@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B11020_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B11020_game_task: four-step state machine on the byte at +0x1D5.
  * Step 0 sets a vector at +0x240 from the flags at +0x322, rotates it
@@ -56,7 +57,7 @@ extern void func_09B0FF38_game_task(Unk09AC46B0 *);
 
 void func_09B11020_game_task(Unk09AC46B0 *o)
 {
-    char *sub = o->unk790;
+    Unk089BC854_790 *sub = (Unk089BC854_790 *)o->unk790;
     f32 v;
     f32 y;
     f32 lo;
@@ -82,7 +83,7 @@ void func_09B11020_game_task(Unk09AC46B0 *o)
         rot_yp((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
         vec_copy((Vec *)((char *)o + 0x250), (Vec *)((char *)o + 0x240));
         o->unk414 = 3;
-        *(s16 *)(sub + 0x50) = 3;
+        sub->unk50 = 3;
         break;
     case 1:
         func_08865E94((UnkObj_A *)o);

@@ -5,6 +5,7 @@
 #include "unk_player.h"
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 /* func_09AF9F38_game_task (game_task.ovl, ULES01213) */
@@ -47,7 +48,7 @@ void func_09AF9F38_game_task(Unk09AC46B0 *self) {
         sum += (s16)p->weight;
         if (sum >= r) {
             if (func_088569F8(D_089CC438, p->id) > 0) {
-                *(u16 *)((char *)self + 0x7D0) = p->id;
+                ((Unk089BC464_790 *)self->unk790)->unk40 = p->id;
                 self->unk470 = 9;
                 func_09AC8630_game_task((UnkObj_A *)self, 0, 9);
             } else {

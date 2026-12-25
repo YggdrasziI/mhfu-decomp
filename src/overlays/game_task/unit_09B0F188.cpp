@@ -10,6 +10,7 @@
  * placeholder class.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma optimize_for_size off
 
@@ -17,16 +18,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef float f32;
-
-struct Sub {
-    char pad00[0xC];
-    s16 h0C;           /* 0x0C */
-    s16 h0E;           /* 0x0E */
-    char pad10[0x20 - 0x10];
-    f32 f20;           /* 0x20 */
-    s32 w24;           /* 0x24 */
-    f32 f28;           /* 0x28 */
-};
 
 extern "C" f32 D_09BDB678_game_task[];
 
@@ -37,10 +28,10 @@ extern "C" void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3)
 extern "C" void func_09ACD2B0_game_task(Unk09AC46B0 *p);
 
 extern "C" void func_09B0F188_game_task(Unk09AC46B0 *p) {
-    Sub *sub;
+    Unk089BC854_790 *sub;
     s16 v;
 
-    sub = (Sub *)p->unk790;
+    sub = (Unk089BC854_790 *)p->unk790;
     func_09AC8EE0_game_task(p, 1, 0, 0);
     p->unk280 = 0;
     v = func_09AC9020_game_task(p, p->unk4AE);
@@ -56,11 +47,11 @@ extern "C" void func_09B0F188_game_task(Unk09AC46B0 *p) {
     }
     p->unk4B5 = 1;
     p->unk4B6 = 0;
-    sub->h0C = 0;
-    sub->h0E = 0;
-    sub->f20 = p->unk200;
-    sub->w24 = 0;
-    sub->f28 = p->unk208;
+    sub->unkC = 0;
+    sub->unkE = 0;
+    sub->unk20 = p->unk200;
+    sub->unk24 = 0;
+    sub->unk28 = p->unk208;
     p->unk210 = p->unk200;
     p->unk214 = p->unk204;
     p->unk218 = p->unk208;

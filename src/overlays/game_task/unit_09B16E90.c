@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B16E90_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B16E90_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -16,24 +17,24 @@ extern s32 func_09B16D80_game_task(Unk09AC46B0 *p);
 extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
 
 s32 func_09B16E90_game_task(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BC950_790 *q = (Unk089BC950_790 *)p->unk790;
     s32 r = 0;
 
-    if (*(u8 *)((char *)p + 0x7E8) != 0) {
+    if (((Unk089BC950_790 *)p->unk790)->unk58 != 0) {
         r = (u8)func_09B16C60_game_task(p);
     }
-    if (*(u8 *)(q + 0x59) != 0) {
+    if (q->unk59 != 0) {
         r = (u8)(r | func_09B16C68_game_task(p));
     }
-    if (*(u8 *)(q + 0x5A) != 0) {
+    if (q->unk5A != 0) {
         r = (u8)(r | func_09B16D80_game_task(p));
     }
-    *(s16 *)(q + 0x56) += (s16)p->unk80.unk10[0].unk4;
+    q->unk56 += (s16)p->unk80.unk10[0].unk4;
     if (p->unk280 == 2) {
-        *(s32 *)(q + 0x20) = 0;
-        *(s32 *)(q + 0x24) = p->unk1F4;
-        *(s32 *)(q + 0x28) = 0;
-        func_09AC8DE0_game_task((UnkObj_A *)p, q + 0x20);
+        q->unk20 = 0;
+        q->unk24 = p->unk1F4;
+        q->unk28 = 0;
+        func_09AC8DE0_game_task((UnkObj_A *)p, (char *)&q->unk20);
     }
     return r;
 }

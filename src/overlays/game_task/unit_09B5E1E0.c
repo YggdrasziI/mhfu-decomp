@@ -6,6 +6,7 @@
  * bit 0 of +0xBC is set. Offsets are raw; bounds are a hypothesis.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -20,7 +21,7 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B5D6B0_game_task(Unk09AC46B0 *);
 
 void func_09B5E1E0_game_task(Unk09AC46B0 *p, s32 fast) {
-    char *q = p->unk790;
+    Unk089BD034_790 *q = (Unk089BD034_790 *)p->unk790;
     u8 st = p->unk1D5;
     u16 d;
     s16 t;
@@ -31,26 +32,26 @@ void func_09B5E1E0_game_task(Unk09AC46B0 *p, s32 fast) {
         d = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         d = d - p->unk1F4;
         if (d < 0x8000) {
-            *(u8 *)(q + 0x32) = 0;
+            q->unk32 = 0;
         } else {
-            *(u8 *)(q + 0x32) = 1;
+            q->unk32 = 1;
             d = 0x10000 - d;
         }
         if ((u8)fast == 0) {
-            *(s16 *)(q + 0x30) = 0x135;
+            q->unk30 = 0x135;
         } else {
             if (d < 0x2000) {
                 d = 0x2000;
             } else if (d > 0x6000) {
                 d = 0x6000;
             }
-            *(s16 *)(q + 0x30) = d / 53;
+            q->unk30 = d / 53;
         }
-        func_09AC5228_game_task((UnkObj_A *)p, 5 - *(u8 *)(q + 0x32), 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 5 - q->unk32, 0, 0);
         break;
     case 1:
         t = 0x135;
-        if (*(u8 *)(q + 0x32)) {
+        if (q->unk32) {
             t = -0x135;
         }
         p->unk1F4 += t;

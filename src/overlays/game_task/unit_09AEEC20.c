@@ -4,6 +4,7 @@
  * Obj is a placeholder layout; field names are their offsets.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AEEC20_game_task (game_task.ovl, ULES01213): eight-step state at
  * 0x1D5 (jump table jtbl_09C0D560_game_task). Step 0 sets up the move
@@ -34,7 +35,7 @@ static inline u8 test_bit0(Unk09AC46B0 *p)
 void func_09AEEC20_game_task(Unk09AC46B0 *p, s32 mode)
 {
     u8 st = p->unk1D5;
-    s32 *s = (s32 *)p->unk790;
+    Unk089BC26C_790 *s = (Unk089BC26C_790 *)p->unk790;
     f32 v[4];
 
     switch (st) {
@@ -46,8 +47,8 @@ void func_09AEEC20_game_task(Unk09AC46B0 *p, s32 mode)
         func_08865E40((UnkObj_A *)p);
         p->unk244 = 100.0f;
         p->unk254 = -2.75f;
-        s[8] = 0;
-        s[10] = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         if (p->unk1E8 == 8 && (u8)mode == 1) {
             v[0] = p->unk200;
             v[1] = p->unk2A0;
@@ -56,21 +57,21 @@ void func_09AEEC20_game_task(Unk09AC46B0 *p, s32 mode)
         }
         break;
     case 1:
-        s[9] = p->unk1F4;
+        s->unk24 = p->unk1F4;
         if (p->unk204 >= p->unk2A0 - p->unk2A8) {
             p->unk280 = 2;
             p->unk244 = 80.0f;
-            func_09AC8DE0_game_task((UnkObj_A *)p, s + 8);
+            func_09AC8DE0_game_task((UnkObj_A *)p, (s32 *)&s->unk20);
             p->unk1D5++;
             func_09AF18D8_game_task((UnkObj_A *)p, 8.0f);
         } else {
             p->unk280 = 4;
-            func_09AC8CF8_game_task((UnkObj_A *)p, s + 8);
+            func_09AC8CF8_game_task((UnkObj_A *)p, (s32 *)&s->unk20);
         }
         break;
     case 2:
-        s[9] = p->unk1F4;
-        func_09AC8DE0_game_task((UnkObj_A *)p, s + 8);
+        s->unk24 = p->unk1F4;
+        func_09AC8DE0_game_task((UnkObj_A *)p, (s32 *)&s->unk20);
         if (p->unk204 < p->unk2A0 && p->unk244 < 0.0f) {
             p->unk1D5++;
             p->unk280 = 0;

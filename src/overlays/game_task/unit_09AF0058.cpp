@@ -4,6 +4,7 @@
  * Owns the jump table jtbl_09C0D5B8_game_task (7 words + 1 pad word).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 
@@ -21,13 +22,6 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-struct Sub {
-    char pad00[0x20];
-    s32 w20;
-    s32 w24;
-    s32 w28;
-};
 
 extern "C" {
 
@@ -49,10 +43,10 @@ u8 func_0886A3AC(Unk08A62C7C *arg0, Unk09AC46B0 *arg1);
 void func_09AC9608_game_task(Unk09AC46B0 *o);
 
 void func_09AF0058_game_task(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BC26C_790 *s;
     u8 st;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BC26C_790 *)o->unk790;
     if (o->unk1E8 == 0x22) {
         o->unk35E = 10;
     }
@@ -68,24 +62,24 @@ void func_09AF0058_game_task(Unk09AC46B0 *o) {
         func_08865E40(o);
         *(s32 *)&o->unk244 = 0x42C80000;
         *(s32 *)&o->unk254 = 0xC0300000;
-        s->w20 = 0;
-        s->w28 = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
-        s->w24 = o->unk1F4;
+        s->unk24 = o->unk1F4;
         if (o->unk204 >= o->unk2A0 - o->unk2A8) {
             o->unk280 = 2;
             *(s32 *)&o->unk244 = 0x42A00000;
-            func_09AC8DE0_game_task(o, &s->w20);
+            func_09AC8DE0_game_task(o, &s->unk20);
             o->unk1D5++;
         } else {
             o->unk280 = 4;
-            func_09AC8CF8_game_task(o, &s->w20);
+            func_09AC8CF8_game_task(o, &s->unk20);
         }
         break;
     case 2:
-        s->w24 = o->unk1F4;
-        func_09AC8DE0_game_task(o, &s->w20);
+        s->unk24 = o->unk1F4;
+        func_09AC8DE0_game_task(o, &s->unk20);
         if (o->unk204 < o->unk2A0 && o->unk244 < 0.0f) {
             o->unk1D5++;
             o->unk280 = 0;

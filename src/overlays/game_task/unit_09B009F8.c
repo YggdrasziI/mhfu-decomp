@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B009F8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B009F8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -15,26 +16,26 @@ extern void func_09B049F0_game_task(Unk09AC46B0 *);
 
 void func_09B009F8_game_task(Unk09AC46B0 *o) {
     u8 s = o->unk1D5;
-    char *p = o->unk790;
+    Unk089BC560_790 *p = (Unk089BC560_790 *)o->unk790;
 
     switch (s) {
     case 0:
         o->unk1D5 = s + 1;
         func_09AC5228_game_task((UnkObj_A *)o, 0x15, 0, 0);
-        *(u8 *)(p + 0xA) = 0;
+        p->unkA = 0;
         break;
     case 1:
         if ((u8) ((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
-            *(u8 *)(p + 0xA) = 0;
+            p->unkA = 0;
             break;
         }
         if (func_08864348(42.0f, &o->unk80, 0)) {
-            *(u8 *)(p + 0xA) += 1;
+            p->unkA += 1;
         } else if (func_08864348(170.0f, &o->unk80, 0)) {
-            *(u8 *)(p + 0xA) = 0;
+            p->unkA = 0;
         }
-        if (*(u8 *)(p + 0xA) != 0) {
+        if (p->unkA != 0) {
             o->unk1F4 += 0x100;
         }
         break;

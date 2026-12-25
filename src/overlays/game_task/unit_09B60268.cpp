@@ -6,6 +6,7 @@
  * jtbl_09C0FB78_game_task (0x09C0FB78, 19 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 /* func_09B60288_game_task (game_task.ovl, ULES01213)
@@ -21,11 +22,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-struct Sub {
-    char pad000[0x1C - 0x0];
-    u16 h1C; /* 0x1C */
-};
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -92,12 +88,12 @@ void func_09B60268_game_task(Unk09AC46B0 *p) {
 }
 
 void func_09B60288_game_task(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)p->unk790;
+    Unk089BD034_790 *q = (Unk089BD034_790 *)p->unk790;
     s32 out;
     u16 id;
 
-    if (q->h1C != 0) {
-        q->h1C--;
+    if (q->unk1C != 0) {
+        q->unk1C--;
     }
     func_09AC9810_game_task(p);
     func_09AD50E8_game_task(p);

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B1DC38_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -21,16 +22,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-struct Sub {
-    char pad00[0x49];
-    u8 b49;            /* 0x49 */
-    char pad4A[0x68 - 0x4A];
-    s16 h68;           /* 0x68 */
-    char pad6A[0x6B - 0x6A];
-    u8 b6B;            /* 0x6B */
-    u8 b6C;            /* 0x6C */
-};
 
 extern "C" Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
@@ -63,20 +54,20 @@ static inline u16 lookup(u16 i) {
 }
 
 extern "C" void func_09B1DC38_game_task(Unk09AC46B0 *p, s32 a1) {
-    Sub *sub;
+    Unk089BCB48_790 *sub;
     s16 v;
     u16 n;
     s32 k;
 
     p->unk4B6 = 0;
     p->unk280 = 0;
-    sub = (Sub *)p->unk790;
+    sub = (Unk089BCB48_790 *)p->unk790;
     v = func_09AC9020_game_task(p, 0);
     p->unk2E4 = v;
     p->unk41E = v;
-    sub->b49 = 0;
-    sub->h68 = 0;
-    sub->b6B = 0;
+    sub->unk49 = 0;
+    sub->unk68 = 0;
+    sub->unk6B = 0;
     p->unk4B5 = 1;
     p->unk2A0 = 1500.0f;
     p->unk4B0 = 1.0f;
@@ -123,7 +114,7 @@ extern "C" void func_09B1DC38_game_task(Unk09AC46B0 *p, s32 a1) {
         }
     }
     p->vfunc_F4();
-    sub->b6C = p->unk57C[2].unk6;
+    sub->unk6C = p->unk57C[2].unk6;
     p->unk2B8 = 0;
     switch (p->unk1E8) {
     case 0x30:

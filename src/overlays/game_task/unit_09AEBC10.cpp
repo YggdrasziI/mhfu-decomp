@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AEBC10_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 
 /* func_09AEBC10_game_task (game_task.ovl, ULES01213): steps the byte state
@@ -22,11 +23,6 @@ typedef struct IVec {
     s32 x, y, z;
 } IVec;
 
-struct Sub {
-    char pad00[0x20];
-    IVec ang; /* 0x20 */
-};
-
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
@@ -39,9 +35,9 @@ void func_09AF18D8_game_task(Unk09AC46B0 *o, f32 f);
 void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
 
 void func_09AEBC10_game_task(Unk09AC46B0 *p, s32 flag) {
-    Sub *sub;
+    Unk089BC26C_790 *sub;
 
-    sub = (Sub *)p->unk790;
+    sub = (Unk089BC26C_790 *)p->unk790;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;
@@ -51,12 +47,12 @@ void func_09AEBC10_game_task(Unk09AC46B0 *p, s32 flag) {
         func_09AC5228_game_task(p, 0x77, 0, 0);
         p->unk244 = 132.0f;
         p->unk248 = 60.0f;
-        sub->ang.x = 0;
-        sub->ang.z = 0;
+        sub->unk20 = 0;
+        sub->unk28 = 0;
         break;
     case 1:
-        sub->ang.y = p->unk1F4;
-        func_09AC8CF8_game_task(p, &sub->ang);
+        sub->unk24 = p->unk1F4;
+        func_09AC8CF8_game_task(p, (IVec *)&sub->unk20);
         if (p->unk204 >= p->unk2A0 - p->unk2A8) {
             p->unk1D5++;
             p->unk280 = 2;
@@ -69,8 +65,8 @@ void func_09AEBC10_game_task(Unk09AC46B0 *p, s32 flag) {
         }
         break;
     case 2:
-        sub->ang.y = p->unk1F4;
-        func_09AC8DE0_game_task(p, &sub->ang);
+        sub->unk24 = p->unk1F4;
+        func_09AC8DE0_game_task(p, (IVec *)&sub->unk20);
         if (p->unk244 < 0.0f && p->unk204 < p->unk2CC) {
             p->unk1D5++;
             p->unk204 = p->unk2CC;

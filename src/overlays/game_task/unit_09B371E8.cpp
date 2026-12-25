@@ -11,6 +11,7 @@
  * C++ for the virtual call at vtable +0x88. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -26,13 +27,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct Sub {
-    char pad00[0x10];
-    s32 w10;
-    s32 w14;
-    s32 w18;
-};
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -45,10 +39,10 @@ void func_09ACFE38_game_task(Unk09AC46B0 *o);
 void func_09AB9070_game_task(Unk09AC46B0 *o, Vec *v);
 
 void func_09B371E8_game_task(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BCC44_790 *s;
     f32 f;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BCC44_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -82,14 +76,14 @@ void func_09B371E8_game_task(Unk09AC46B0 *o) {
             o->unk244 = 230.0f;
             o->unk248 = 70.0f;
             *(s32 *)&o->unk254 = 0xBFC66666;
-            s->w10 = o->unk1F0;
-            s->w14 = o->unk1F4;
-            s->w18 = 0;
+            s->unk10 = o->unk1F0;
+            s->unk14 = o->unk1F4;
+            s->unk18 = 0;
             o->unk414 = 150;
         }
         break;
     case 2:
-        func_09AC8DE0_game_task(o, &s->w10);
+        func_09AC8DE0_game_task(o, &s->unk10);
         if (--o->unk414 > 0) {
             break;
         }

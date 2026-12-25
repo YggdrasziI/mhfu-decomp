@@ -13,6 +13,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -26,11 +27,6 @@ typedef float f32;
 typedef struct IVec {
     s32 x, y, z;
 } IVec;
-
-struct Sub {
-    char pad00[0x10];
-    IVec ang; /* 0x10 */
-};
 
 extern "C" {
 void func_09AD8638_game_task(Unk09AC46B0 *p);
@@ -48,13 +44,13 @@ static inline bool isHeld(Unk09AC46B0 *p) {
 }
 
 void func_09ADDF58_game_task(Unk09AC46B0 *p) {
-    Sub *sub;
+    Unk089BC074_790 *sub;
 
     p->unk4B4 = 5;
     p->unk35E = 5;
     p->unk2BA = 5;
     p->unk410 &= ~1;
-    sub = (Sub *)p->unk790;
+    sub = (Unk089BC074_790 *)p->unk790;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;
@@ -184,7 +180,7 @@ void func_09ADDF58_game_task(Unk09AC46B0 *p) {
             *(s32 *)&p->unk204 = 0;
             *(s32 *)&p->unk208 = 0x4634CDAD;
             p->unk1F4 = 0x111;
-            sub->ang.y = 0x111;
+            sub->unk14 = 0x111;
             func_09AC5520_game_task(p, 0x3F3, 0, 0, 0);
             func_09AC5520_game_task(p, 0x4BB, 0, 0, 1);
             func_09AC5520_game_task(p, 0x583, 0, 0, 2);
@@ -196,7 +192,7 @@ void func_09ADDF58_game_task(Unk09AC46B0 *p) {
         p->unk414--;
         func_08865A64(p, 0x20000);
         func_09ADF958_game_task(p);
-        func_09AC8CF8_game_task(p, &sub->ang);
+        func_09AC8CF8_game_task(p, (IVec *)&sub->unk10);
         if (p->unk414 <= 0) {
             p->unk1D5++;
             *(s32 *)&p->unk200 = 0x464A0D98;
@@ -254,9 +250,9 @@ void func_09ADDF58_game_task(Unk09AC46B0 *p) {
             func_09AC5520_game_task(p, 0x426, 0, 0, 0);
             func_09AC5520_game_task(p, 0x4EE, 0, 0, 1);
             func_09AC5520_game_task(p, 0x5B6, 0, 0, 2);
-            sub->ang.z = 0;
-            sub->ang.x = 0;
-            sub->ang.y = p->unk1F4;
+            sub->unk18 = 0;
+            sub->unk10 = 0;
+            sub->unk14 = p->unk1F4;
             func_09ADF8A8_game_task(p, 0);
             p->unk280 = 2;
             p->unk414 = 0x2D;
@@ -265,7 +261,7 @@ void func_09ADDF58_game_task(Unk09AC46B0 *p) {
     case 16:
         p->unk414--;
         func_09ADF958_game_task(p);
-        func_09AC8CF8_game_task(p, &sub->ang);
+        func_09AC8CF8_game_task(p, (IVec *)&sub->unk10);
         if (p->unk414 <= 0) {
             p->unk1D5++;
             func_09AC5520_game_task(p, 0x427, 2, 0, 0);
@@ -316,15 +312,15 @@ void func_09ADDF58_game_task(Unk09AC46B0 *p) {
             *(s32 *)&p->unk254 = 0xC0A66666;
             *(s32 *)&p->unk258 = 0xC0200000;
             p->unk280 = 2;
-            sub->ang.z = 0;
-            sub->ang.x = 0;
-            sub->ang.y = p->unk1F4;
+            sub->unk18 = 0;
+            sub->unk10 = 0;
+            sub->unk14 = p->unk1F4;
         }
         break;
     case 20:
         func_08865A64(p, 0x20000);
-        sub->ang.y = p->unk1F4;
-        func_09AC8DE0_game_task(p, &sub->ang);
+        sub->unk14 = p->unk1F4;
+        func_09AC8DE0_game_task(p, (IVec *)&sub->unk10);
         if (*(f32 *)(s32 *)&p->unk248 * *(f32 *)(s32 *)&p->unk258 >= 0.0f) {
             *(f32 *)(s32 *)&p->unk258 = 0.0f;
         }

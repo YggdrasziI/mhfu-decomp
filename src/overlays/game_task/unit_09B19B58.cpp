@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B19B58_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B19B58_game_task: steps the byte state at +0x1D5 (three cases),
  * same shape as func_09B0A030_game_task with its work block at +0x790.
@@ -28,15 +29,15 @@ u8 func_08864408(f32, UnkObj_A_80 *, s32);
 
 void func_09B19B58_game_task(Unk09AC46B0 *obj) {
     UnkObj_A *b = (UnkObj_A *)obj;
-    char *arg = b->unk790;
+    Unk089BC950_790 *arg = (Unk089BC950_790 *)b->unk790;
 
     switch (b->unk1D5) {
     case 0:
         b->unk1D5 = b->unk1D5 + 1;
         func_09AC5228_game_task(obj, 0x21, 0, 0);
-        *(s32 *)(arg + 0x20) = 0;
-        *(s32 *)(arg + 0x24) = (u16)(b->unk1F4 + 0x8000);
-        *(s32 *)(arg + 0x28) = 0;
+        arg->unk20 = 0;
+        arg->unk24 = (u16)(b->unk1F4 + 0x8000);
+        arg->unk28 = 0;
         func_08865E40(obj);
         *(s32 *)((char *)b + 0x244) = 0x41BACCCD; /* 23.35f */
         *(s32 *)((char *)b + 0x248) = 0xC1D80000; /* -27.0f */
@@ -46,7 +47,7 @@ void func_09B19B58_game_task(Unk09AC46B0 *obj) {
     case 1:
         if (func_08864408(10.0f, &b->unk80, 0)) {
             b->unk280 = 2;
-            func_09AC8DE0_game_task(obj, arg + 0x20);
+            func_09AC8DE0_game_task(obj, (char *)&arg->unk20);
             if (b->unk204 <= b->unk2CC) {
                 b->unk1D5 = b->unk1D5 + 1;
                 b->unk280 = 0;

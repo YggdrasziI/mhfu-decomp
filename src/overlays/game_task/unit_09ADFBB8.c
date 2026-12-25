@@ -4,6 +4,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09ADFBB8_game_task: refreshes the state copy at +0x790+6 from +0x324
  * and dispatches func_09ACB520_game_task calls per state. Offsets are raw. */
@@ -20,15 +21,15 @@ extern s32 func_09ACB520_game_task(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 extern void func_09ADF8A0_game_task(Unk09AC46B0 *);
 
 void func_09ADFBB8_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BC074_790 *s = (Unk089BC074_790 *)p->unk790;
 
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
     }
-    if (p->unk324 != *(s16 *)(s + 6)) {
-        *(s16 *)(s + 6) = p->unk324;
+    if (p->unk324 != s->unk6) {
+        s->unk6 = p->unk324;
     }
-    switch (*(s16 *)(s + 6)) {
+    switch (s->unk6) {
     case 0x3E9:
         break;
     case 0x3EA:

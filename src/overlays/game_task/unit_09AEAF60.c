@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AEAF60_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AEAF60_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -22,7 +23,7 @@ extern void func_09AE93E8_game_task(Unk09AC46B0 *obj);
 extern void func_09AF1808_game_task(UnkObj_A *obj, f32 x);
 
 void func_09AEAF60_game_task(Unk09AC46B0 *self, u8 flag) {
-    char *w = self->unk790;
+    Unk089BC26C_790 *w = (Unk089BC26C_790 *)self->unk790;
 
     if (flag == 1) {
         self->unk523 = 1;
@@ -42,10 +43,10 @@ void func_09AEAF60_game_task(Unk09AC46B0 *self, u8 flag) {
         break;
     case 1:
         if (func_08864408(&self->unk80, 0, 30.0f)) {
-            func_09ACF980_game_task((UnkObj_A *)self, w + 0x20, 0.0f, 0.0f);
-            *(s32 *)(w + 0x24) = self->unk1F4;
-            *(s32 *)(w + 0x28) = 0;
-            func_09AC8CF8_game_task((UnkObj_A *)self, w + 0x20);
+            func_09ACF980_game_task((UnkObj_A *)self, (char *)&w->unk20, 0.0f, 0.0f);
+            w->unk24 = self->unk1F4;
+            w->unk28 = 0;
+            func_09AC8CF8_game_task((UnkObj_A *)self, (char *)&w->unk20);
             if (self->unk248 >= 100.0f) {
                 self->unk248 = 100.0f;
             }

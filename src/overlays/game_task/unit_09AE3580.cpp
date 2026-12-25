@@ -7,17 +7,13 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    char pad0[0x1C];
-    u16 h1C; /* 0x7AC */
-} Sub790;
 
 extern "C" {
 extern u8 func_08865CB8(Unk09AC46B0 *, s32, s32);
@@ -35,11 +31,11 @@ extern void func_09AE39A0_game_task(Unk09AC46B0 *p);
 
 extern "C" void func_09AE3580_game_task(Unk09AC46B0 *p) {
     s32 out;
-    Sub790 *s;
+    Unk089BC170_790 *s;
 
-    s = (Sub790 *)p->unk790;
-    if (s->h1C != 0) {
-        s->h1C--;
+    s = (Unk089BC170_790 *)p->unk790;
+    if (s->unk1C != 0) {
+        s->unk1C--;
     }
     switch ((u8)func_09AC7908_game_task(p, &out)) {
     case 1:

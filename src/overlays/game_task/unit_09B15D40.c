@@ -4,6 +4,7 @@
  * Owns the jump table jtbl_09C0E218_game_task (8 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 /* func_09B15D40_game_task (game_task.ovl, ULES01213) */
@@ -25,7 +26,7 @@ void func_09B15D40_game_task(Unk09AC46B0 *self, s16 id) {
     UnkObj_A_50_8 *e;
     u16 h;
 
-    if (*(u8 *)((char *)self + 0x7F6) != 0) {
+    if (((Unk089BC950_790 *)self->unk790)->unk66 != 0) {
         mode = 0;
     } else {
         mode = D_089CC438->unk1C % 98;

@@ -4,6 +4,7 @@
  * table jtbl_09C0F640_game_task (8 words) in .rodata.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
@@ -17,8 +18,8 @@ extern void func_09B50038_game_task(Unk09AC46B0 *);
 extern void func_09B501B0_game_task(Unk09AC46B0 *);
 
 void func_09B504B0_game_task(Unk09AC46B0 *p) {
-    *(u8 *)((char *)p + 0x7CC) = 0;
-    *(u8 *)((char *)p + 0x7CA) = 0;
+    ((Unk089BCD40_790 *)p->unk790)->unk3C = 0;
+    ((Unk089BCD40_790 *)p->unk790)->unk3A = 0;
     switch (p->unk298) {
     case 0:
         func_09B4E810_game_task(p);

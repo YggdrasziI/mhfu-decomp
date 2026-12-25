@@ -34,6 +34,7 @@
  * func_09B585A0_game_task. Names are hypotheses read from the code.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -52,13 +53,6 @@ typedef struct Mtx {
 typedef struct IVec {
     s32 x, y, z;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Sub {
-    char pad00[0x38];
-    f32 f38;            /* 0x38 */
-    char pad3C[0x3F - 0x3C];
-    u8 b3F;             /* 0x3F */
-} Sub;
 
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
@@ -106,7 +100,7 @@ void func_09B592F8_game_task(Unk09AC46B0 *o) {
     Mtx m;
     Vec fa;
     u16 d;
-    Sub *s = (Sub *)o->unk790;
+    Unk089BCF38_790 *s = (Unk089BCF38_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -118,7 +112,7 @@ void func_09B592F8_game_task(Unk09AC46B0 *o) {
         }
         break;
     case 1:
-        if (s->b3F != 0) {
+        if (s->unk3F != 0) {
             d = (u16)(func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0) - o->unk1F4);
             if (d < 0x8001) {
                 if (d < 0x280) {
@@ -153,7 +147,7 @@ void func_09B592F8_game_task(Unk09AC46B0 *o) {
                 func_09B585A0_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
             }
         } else {
-            if ((s->f38 -= in.z) <= 0.0f) {
+            if ((s->unk38 -= in.z) <= 0.0f) {
                 o->unk1D5++;
                 func_09B585A0_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
             }

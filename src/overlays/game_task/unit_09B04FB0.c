@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B04FB0_game_task: steps the state byte at +0x790 (0 -> 1), then
  * refreshes the state copy at +0x796 from +0x324 and dispatches keyed
@@ -33,20 +34,20 @@ extern void func_09B64480_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 #define KEY(k) func_08864348(&p->unk80, 0, k)
 
 void func_09B04FB0_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BC560_790 *s = (Unk089BC560_790 *)p->unk790;
     Vec v0;
     Vec v1;
     Vec v2;
 
-    switch (*(u8 *)s) {
+    switch (s->unk0) {
     case 0:
-        *(u8 *)s = *(u8 *)s + 1;
+        s->unk0 = s->unk0 + 1;
         break;
     case 1:
-        if (p->unk324 != *(s16 *)(s + 6)) {
-            *(s16 *)(s + 6) = p->unk324;
+        if (p->unk324 != s->unk6) {
+            s->unk6 = p->unk324;
         }
-        switch (*(s16 *)(s + 6)) {
+        switch (s->unk6) {
         case 0x3E9:
         case 0x3EA:
         case 0x3EC:

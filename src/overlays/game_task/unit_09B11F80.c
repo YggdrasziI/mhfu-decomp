@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B11F80_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B11F80_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -16,24 +17,24 @@ extern u8 func_09B11E90_game_task(Unk09AC46B0 *self, char *sub);
 extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
 
 u8 func_09B11F80_game_task(Unk09AC46B0 *self) {
-    char *sub = self->unk790;
+    Unk089BC854_790 *sub = (Unk089BC854_790 *)self->unk790;
     u8 r = 0;
 
-    if (*(u8 *)((char *)self + 0x7D0)) {
+    if (((Unk089BC854_790 *)self->unk790)->unk40) {
         r = func_09B11D98_game_task(self);
     }
-    if (*(u8 *)(sub + 0x41)) {
-        r |= func_09B11DA0_game_task(self, sub);
+    if (sub->unk41) {
+        r |= func_09B11DA0_game_task(self, (char *)sub);
     }
-    if (*(u8 *)(sub + 0x42)) {
-        r |= func_09B11E90_game_task(self, sub);
+    if (sub->unk42) {
+        r |= func_09B11E90_game_task(self, (char *)sub);
     }
-    *(s16 *)(sub + 0x44) += (s16)self->unk80.unk10[0].unk4;
+    sub->unk44 += (s16)self->unk80.unk10[0].unk4;
     if (self->unk280 == 2) {
-        *(s32 *)(sub + 0x30) = 0;
-        *(s32 *)(sub + 0x34) = self->unk1F4;
-        *(s32 *)(sub + 0x38) = 0;
-        func_09AC8DE0_game_task((UnkObj_A *)self, sub + 0x30);
+        sub->unk30 = 0;
+        sub->unk34 = self->unk1F4;
+        sub->unk38 = 0;
+        func_09AC8DE0_game_task((UnkObj_A *)self, (char *)&sub->unk30);
     }
     return r;
 }

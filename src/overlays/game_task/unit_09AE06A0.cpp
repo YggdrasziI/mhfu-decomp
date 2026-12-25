@@ -10,6 +10,7 @@
  * 0xF4. VObj is a placeholder class.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma optimize_for_size off
 
@@ -19,15 +20,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-struct Sub {
-    f32 f0;    /* 0x00 */
-    s32 w4;    /* 0x04 */
-    f32 f8;    /* 0x08 */
-    char pad0C[0x1C - 0xC];
-    s16 h1C;   /* 0x1C */
-    s16 h1E;   /* 0x1E */
-};
-
 extern "C" void func_09ACF500_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern "C" void func_09AC8630_game_task(Unk09AC46B0 *p, s32 a, s32 b);
@@ -36,11 +28,11 @@ extern "C" void func_09ACD2B0_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AC7668_game_task(Unk09AC46B0 *p);
 
 extern "C" void func_09AE06A0_game_task(Unk09AC46B0 *p) {
-    Sub *sub;
+    Unk089BC170_790 *sub;
     s16 v;
 
     p->unk4B6 = 1;
-    sub = (Sub *)p->unk790;
+    sub = (Unk089BC170_790 *)p->unk790;
     func_09ACF500_game_task(p);
     func_09AC5228_game_task(p, 1, 0, 0);
     p->unk280 = 0;
@@ -84,10 +76,10 @@ extern "C" void func_09AE06A0_game_task(Unk09AC46B0 *p) {
         }
     }
     func_09AC7668_game_task(p);
-    sub->h1C = 0;
-    sub->h1E = 0;
-    sub->f0 = p->unk200;
-    sub->w4 = 0;
-    sub->f8 = p->unk208;
+    sub->unk1C = 0;
+    sub->unk1E = 0;
+    sub->unk0 = p->unk200;
+    sub->unk4 = 0;
+    sub->unk8 = p->unk208;
     p->vfunc_F4();
 }

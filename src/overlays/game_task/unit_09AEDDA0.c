@@ -5,6 +5,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -30,7 +31,7 @@ static inline u8 test_bit0(Unk09AC46B0 *p)
 void func_09AEDDA0_game_task(Unk09AC46B0 *p)
 {
     u8 st = p->unk1D5;
-    s32 *s = (s32 *)p->unk790;
+    Unk089BC26C_790 *s = (Unk089BC26C_790 *)p->unk790;
 
     switch (st) {
     case 0:
@@ -42,8 +43,8 @@ void func_09AEDDA0_game_task(Unk09AC46B0 *p)
         p->unk244 = 16.0f;
         p->unk248 = 100.0f;
         p->unk254 = -0.8f;
-        s[8] = 0;
-        s[10] = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         func_08812F90(D_089CBBE4, 3, (UnkObj_A *)p);
         break;
     case 1:
@@ -57,8 +58,8 @@ void func_09AEDDA0_game_task(Unk09AC46B0 *p)
                 p->unk254 = 0.0f;
             }
         }
-        s[9] = p->unk1F4;
-        func_09AC8DE0_game_task((UnkObj_A *)p, s + 8);
+        s->unk24 = p->unk1F4;
+        func_09AC8DE0_game_task((UnkObj_A *)p, (s32 *)&s->unk20);
         if (p->unk248 <= 0.0f) {
             p->unk248 = 0.0f;
             p->unk258 = 0.0f;

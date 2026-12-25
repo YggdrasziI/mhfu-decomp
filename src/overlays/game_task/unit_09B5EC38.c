@@ -10,6 +10,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
@@ -27,7 +28,7 @@ extern void func_09B65D18_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09B5D6B0_game_task(Unk09AC46B0 *);
 
 void func_09B5EC38_game_task(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BD034_790 *q = (Unk089BD034_790 *)p->unk790;
     u16 d;
     s16 a;
     s32 ok;
@@ -37,22 +38,22 @@ void func_09B5EC38_game_task(Unk09AC46B0 *p) {
         p->unk1D5 = p->unk1D5 + 1;
         d = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4;
         if (d < 0x4000) {
-            *(u8 *)(q + 0x32) = 0;
+            q->unk32 = 0;
         } else if (d < 0x8000) {
-            *(u8 *)(q + 0x32) = 2;
+            q->unk32 = 2;
         } else if (d < 0xC000) {
-            *(u8 *)(q + 0x32) = 3;
+            q->unk32 = 3;
         } else {
-            *(u8 *)(q + 0x32) = 1;
+            q->unk32 = 1;
         }
-        func_09AC5228_game_task((UnkObj_A *)p, (*(u8 *)(q + 0x32) & 1) + 0x12, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, (q->unk32 & 1) + 0x12, 0, 0);
         break;
     case 1:
         p->unk1D5 = p->unk1D5 + 1;
         func_09B65D18_game_task(D_09C18FD0_game_task, p, 1);
     case 2:
         a = 0xE6;
-        if (*(u8 *)(q + 0x32) & 1) {
+        if (q->unk32 & 1) {
             a = -0xE6;
         }
         p->unk1F4 += a;
@@ -67,8 +68,8 @@ void func_09B5EC38_game_task(Unk09AC46B0 *p) {
             ok = 0;
         }
         if (ok) {
-            a = ((*(u8 *)(q + 0x32) & 2) == 0) ? 0x35C : 0x92E;
-            if (*(u8 *)(q + 0x32) & 1) {
+            a = ((q->unk32 & 2) == 0) ? 0x35C : 0x92E;
+            if (q->unk32 & 1) {
                 a = -a;
             }
             p->unk1F4 += a;

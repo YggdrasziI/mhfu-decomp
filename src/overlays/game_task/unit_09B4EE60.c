@@ -5,6 +5,7 @@
  * 0x244/0x254 (names are hypotheses). Built for speed.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -37,7 +38,7 @@ static inline f32 vfabs(f32 x) {
 void func_09B4EE60_game_task(Unk09AC46B0 *o) {
     s32 t;
 
-    *(u8 *)((char *)o + 0x7CA) = 1;
+    ((Unk089BCD40_790 *)o->unk790)->unk3A = 1;
     switch (o->unk1D5) {
     case 0:
         if (o->unk280 == 0) {

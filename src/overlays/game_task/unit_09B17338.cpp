@@ -12,6 +12,7 @@
  * virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -20,17 +21,12 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-struct Sub {
-    char pad000[0x66];
-    u8 b66; /* 0x66 */
-};
-
 extern "C" {
 void func_09AD8778_game_task(Unk09AC46B0 *o, u8 a);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
 void func_09B17338_game_task(Unk09AC46B0 *obj, s32 alt) {
-    Sub *sub = (Sub *)obj->unk790;
+    Unk089BC950_790 *sub = (Unk089BC950_790 *)obj->unk790;
 
     func_09AD8778_game_task(obj, 2);
     obj->unk4B6 = 2;
@@ -39,7 +35,7 @@ void func_09B17338_game_task(Unk09AC46B0 *obj, s32 alt) {
         obj->unk1D5++;
         obj->unk280 = 0;
         func_09AC5228_game_task(obj, 0x2B, 0, 0);
-        sub->b66 = 1;
+        sub->unk66 = 1;
         break;
     case 1:
         if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {

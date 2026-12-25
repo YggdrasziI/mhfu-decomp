@@ -4,6 +4,7 @@
  */
 #include "unk_ground.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -29,7 +30,7 @@ static inline s32 is_busy(Unk09AC46B0 *o)
 
 void func_09ADCBC8_game_task(Unk09AC46B0 *o)
 {
-    char *s = o->unk790;
+    Unk089BC074_790 *s = (Unk089BC074_790 *)o->unk790;
     s32 flag = 0;
 
     switch (o->unk1D5) {
@@ -41,15 +42,15 @@ void func_09ADCBC8_game_task(Unk09AC46B0 *o)
         o->unk244 = 75.0f;
         o->unk254 = -10.0f;
         o->unk248 = 50.0f;
-        *(s32 *)(s + 0x10) = 0;
-        *(s32 *)(s + 0x18) = 0;
+        s->unk10 = 0;
+        s->unk18 = 0;
         break;
     case 1:
         if (func_08864408(26.0f, &o->unk80, 0)) {
             o->unk280 = 2;
-            *(s32 *)(s + 0x14) = o->unk1F4;
+            s->unk14 = o->unk1F4;
             flag = 1;
-            func_09AC8DE0_game_task((UnkObj_A *)o, s + 0x10);
+            func_09AC8DE0_game_task((UnkObj_A *)o, (char *)&s->unk10);
         }
         if (func_08864408(36.0f, &o->unk80, 0)) {
             o->unk4B0 = 0.0f;

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B1DFB0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B1DFB0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -11,9 +12,9 @@ typedef short s16;
 typedef float f32;
 
 f32 func_09B1DFB0_game_task(Unk09AC46B0 *self) {
-    char *p = self->unk790;
+    Unk089BCB48_790 *p = (Unk089BCB48_790 *)self->unk790;
     if ((s32)((self->unk638 & 0x20) != 0) == 0) {
-        return *(s16 *)(p + 0x4A) / 8.0f;
+        return p->unk4A / 8.0f;
     }
-    return *(s16 *)(p + 0x4A) / 5.0f;
+    return p->unk4A / 5.0f;
 }

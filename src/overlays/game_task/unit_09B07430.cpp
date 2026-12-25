@@ -10,6 +10,7 @@
  * original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -89,7 +90,7 @@ static inline u16 conv_id(u16 id, s32 e) {
 }
 
 extern "C" void func_09B07430_game_task(Unk09AC46B0 *p) {
-    char *q;
+    Unk089BC65C_790 *q;
     s32 r;
     s32 st;
     s32 out;
@@ -98,11 +99,11 @@ extern "C" void func_09B07430_game_task(Unk09AC46B0 *p) {
     s32 id;
 
     *(s32 *)&p->unk4B0 = 0x3F99999A; /* 1.2f */
-    q = p->unk790;
+    q = (Unk089BC65C_790 *)p->unk790;
     if (p->unk4B4 != 0) {
         p->unk35E = 5;
     }
-    r = (u8)func_09AC76C8_game_task(p, q + 0x40);
+    r = (u8)func_09AC76C8_game_task(p, (char *)q + 0x40);
     if (p->unk4B4 == 0 && p->unk4B9 == 0 && r != 0 && func_09AC9640_game_task(p, 4) == 0) {
         p->unk4BB |= 4;
     }
@@ -261,9 +262,9 @@ extern "C" void func_09B07430_game_task(Unk09AC46B0 *p) {
     func_09AD8278_game_task(p);
 skip:
     func_09AD8248_game_task(p);
-    func_09B07D28_game_task(p, q);
+    func_09B07D28_game_task(p, (char *)q);
     if (p->unk4B7 != 0) {
-        func_09B07D28_game_task(p, q);
+        func_09B07D28_game_task(p, (char *)q);
         p->unk4B7 = 0;
     }
 }

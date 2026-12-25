@@ -7,6 +7,7 @@
 #include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B0DDC8_game_task: picks the float at +0x4B0 from the byte at
  * +0x1E8 (0x1E -> 1.1f, 0x23 and 0x10 -> 1.0f, 0xD -> 1.2f, else unchanged),
@@ -94,11 +95,11 @@ void func_09B0DDC8_game_task(Unk09AC46B0 *p) {
 }
 
 void func_09B0DE58_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
-    char *s = p->unk790;
+    Unk089BC65C_790 *s = (Unk089BC65C_790 *)p->unk790;
 
-    if (*(u8 *)((char *)p + 0x7FE) != 0) {
-        func_09AB3460_game_task(D_09C121B0_game_task, s + 0x40);
-        *(u8 *)(s + 0x6E) = 0;
+    if (((Unk089BC65C_790 *)p->unk790)->unk6E != 0) {
+        func_09AB3460_game_task(D_09C121B0_game_task, (char *)s + 0x40);
+        s->unk6E = 0;
     }
     switch ((u16)a1) {
     case 0:

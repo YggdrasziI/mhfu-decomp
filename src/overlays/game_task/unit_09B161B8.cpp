@@ -4,6 +4,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B161B8_game_task (game_task.ovl, ULES01213)
  *
@@ -104,7 +105,7 @@ extern "C" void func_09B161B8_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
     Vec b;
     u16 i;
 
-    *(u8 *)((char *)p + 0x7F6) = 0;
+    ((Unk089BC950_790 *)p->unk790)->unk66 = 0;
     switch ((u16)a1) {
     case 0:
         func_09B16870_game_task(p, a2, a3);

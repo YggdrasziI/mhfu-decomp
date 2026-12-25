@@ -5,6 +5,7 @@
  * constants built by lui/ori.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
@@ -16,11 +17,6 @@ typedef struct Vec {
     f32 x, y, z;
 } Vec;
 
-typedef struct Sub {
-    char pad0[0x14];
-    f32 f14; /* 0x14 */
-} Sub;
-
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09B4E4C8_game_task(Unk09AC46B0 *, u8);
@@ -30,14 +26,14 @@ extern s16 func_09B4E2F0_game_task(Unk09AC46B0 *);
 #pragma optimize_for_size off
 
 void func_09B4EAB8_game_task(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BCD40_790 *s = (Unk089BCD40_790 *)p->unk790;
 
-    *(u8 *)((char *)p + 0x7CA) = 1;
+    ((Unk089BCD40_790 *)p->unk790)->unk3A = 1;
     switch (p->unk1D5) {
     case 0:
         p->unk280 = 2;
         p->unk1D5 += 1;
-        s->f14 = 0.6f;
+        s->unk14 = 0.6f;
         p->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76C = -800.0f;
         p->unk258 = -0.421f;
@@ -55,7 +51,7 @@ void func_09B4EAB8_game_task(Unk09AC46B0 *p) {
         break;
     case 2:
         if (p->unk248 - p->unk258 >= 0.0f) {
-            s->f14 = 1.0f;
+            s->unk14 = 1.0f;
             func_08865E40((UnkObj_A *)p);
             func_09B4E768_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
             return;

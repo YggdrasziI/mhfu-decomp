@@ -6,22 +6,14 @@
  * read inside the conditions: with locals the compare is scheduled early.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Motion {
-    f32 pad0[2];
-    f32 x;
-    f32 c;
-    f32 d;
-    f32 scale;
-    f32 e;
-} Motion;
-
 void func_09B4E090_game_task(Unk09AC46B0 *self) {
-    Motion *m = (Motion *)(self->unk790);
+    Unk089BCD40_790 *m = (Unk089BCD40_790 *)self->unk790;
     u16 flags = self->unk322;
     f32 v = (f32)(-15 - ((flags >> 8) & 3) * 3);
 
@@ -32,9 +24,9 @@ void func_09B4E090_game_task(Unk09AC46B0 *self) {
             v = -v;
         }
     }
-    m->x = v;
-    m->d = 0.0f;
-    m->c = 0.0f;
-    m->scale = 1.0f;
-    m->e = 0.0f;
+    m->unk8 = v;
+    m->unk10 = 0.0f;
+    m->unkC = 0.0f;
+    m->unk14 = 1.0f;
+    m->unk18 = 0.0f;
 }

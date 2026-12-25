@@ -9,6 +9,7 @@
  * 0x298/0x299 to 0x460/0x461. VObj is a placeholder class.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma optimize_for_size off
 
@@ -17,21 +18,16 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-struct Sub {
-    char pad00[0x4E];
-    u16 h4E;           /* 0x4E */
-};
-
 extern "C" void func_09AF4288_game_task(Unk09AC46B0 *p) {
-    Sub *sub;
+    Unk089BC368_790 *sub;
     u16 v;
 
     p->unk4B0 = 1.0f;
     p->unk4B5 = 1;
-    sub = (Sub *)p->unk790;
-    v = sub->h4E;
+    sub = (Unk089BC368_790 *)p->unk790;
+    v = (u16)sub->unk4E;
     p->vfunc_88(0, 1, 0);
-    sub->h4E = v;
+    sub->unk4E = v;
     p->unk460 = p->unk298;
     p->unk461 = p->unk299;
 }

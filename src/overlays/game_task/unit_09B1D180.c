@@ -3,16 +3,17 @@
  * Bounds (hypothesis): one function, func_09B1D180_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B1D180_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
 void func_09B1D180_game_task(Unk09AC46B0 *e) {
-    u8 *p = (u8 *)(e->unk790);
+    Unk089BCA4C_790 *p = (Unk089BCA4C_790 *)e->unk790;
 
-    switch (*p) {
+    switch (p->unk0) {
     case 0:
-        *p = *p + 1;
+        p->unk0 = p->unk0 + 1;
         break;
     case 1:
         break;

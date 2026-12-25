@@ -3,13 +3,14 @@
  * Bounds (hypothesis): one function, func_09B58720_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B58720_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef short s16;
 
 void func_09B58720_game_task(Unk09AC46B0 *self) {
-    *(s16 *)((char *)self + 0x7DA) = 0;
-    *(s32 *)((char *)self + 0x7D0) = 0;
-    *(s32 *)((char *)self + 0x7D4) = 0;
+    ((Unk089BCF38_790 *)self->unk790)->unk4A = 0;
+    ((Unk089BCF38_790 *)self->unk790)->unk40 = 0;
+    ((Unk089BCF38_790 *)self->unk790)->unk44 = 0;
 }

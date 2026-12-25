@@ -4,6 +4,7 @@
  * table jtbl_09C0F760_game_task (0x09C0F760, 6 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -24,7 +25,7 @@ extern void func_09B52478_game_task(Unk09AC46B0 *);
 
 void func_09B543E8_game_task(Unk09AC46B0 *o)
 {
-    char *p = o->unk790;
+    Unk089BCE3C_790 *p = (Unk089BCE3C_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -72,8 +73,8 @@ void func_09B543E8_game_task(Unk09AC46B0 *o)
             o->unk280 = 0;
             o->unk204 = o->unk2CC;
             func_09B52478_game_task((Unk09AC46B0 *)o);
-            if (p[0x52] == 0 && (s32)((o->unk638 & 0x20) != 0) == 0) {
-                p[0x52] = 1;
+            if ((s8)p->unk52 == 0 && (s32)((o->unk638 & 0x20) != 0) == 0) {
+                p->unk52 = 1;
             }
         }
         break;

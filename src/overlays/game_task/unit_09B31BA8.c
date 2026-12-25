@@ -5,21 +5,23 @@
 /* func_09B31BA8_game_task: sets one of three flag bytes of the block at
  * 0x790 (0x54, 0x55 or 0x56) chosen by a 16-bit index (0, 1 or 2).
  */
+#include "unk_kinds.h"
+
 typedef unsigned short u16;
 typedef unsigned char u8;
 
 void func_09B31BA8_game_task(char *self, u16 idx) {
-    char *p = self + 0x790;
+    Unk089BCC44_790 *p = (Unk089BCC44_790 *)((char *)self + 0x790);
 
     switch (idx) {
     case 0:
-        *(u8 *)(p + 0x54) = 1;
+        p->unk54 = 1;
         break;
     case 1:
-        *(u8 *)(p + 0x55) = 1;
+        p->unk55 = 1;
         break;
     case 2:
-        *(u8 *)(p + 0x56) = 1;
+        p->unk56 = 1;
         break;
     }
 }

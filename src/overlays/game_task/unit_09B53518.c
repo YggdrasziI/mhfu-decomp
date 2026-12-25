@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B53518_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -24,7 +25,7 @@ void func_09B53518_game_task(Unk09AC46B0 *p, u8 mode) {
     s32 diff;
     s32 abs;
     s32 step;
-    char *t = p->unk790;
+    Unk089BCE3C_790 *t = (Unk089BCE3C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -48,7 +49,7 @@ void func_09B53518_game_task(Unk09AC46B0 *p, u8 mode) {
             func_09B52478_game_task((Unk09AC46B0 *)(char *)p);
             break;
         }
-        p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)((char *)p + 0x200), (Vec *)(t + 0x10));
+        p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)((char *)p + 0x200), (Vec *)&t->unk10);
         p->unk464 = *(u16 *)&p->unk464;
         diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x100;

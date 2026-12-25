@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -15,7 +16,7 @@ extern void func_09B646B0_game_task(Unk09C18FD0 *arg0, UnkObj_A *arg1, s32 arg2)
 extern void func_09AF4288_game_task(Unk09AC46B0 *arg0);
 
 void func_09AF4F48_game_task(Unk09AC46B0 *arg0) {
-    char *p = arg0->unk790;
+    Unk089BC368_790 *p = (Unk089BC368_790 *)arg0->unk790;
 
     switch (arg0->unk1D5) {
     case 0:
@@ -27,7 +28,7 @@ void func_09AF4F48_game_task(Unk09AC46B0 *arg0) {
         if (--arg0->unk414 <= 0) {
             arg0->unk1D5 += 1;
             arg0->unk414 = 0x6E;
-            *(s16 *)(p + 0x4E) = 1;
+            p->unk4E = 1;
             func_09B646B0_game_task(D_09C18FD0_game_task, (UnkObj_A *)arg0, 1);
         }
         break;

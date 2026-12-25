@@ -7,6 +7,7 @@
  * difference swap a1/a2). The `old - -step` form gives `addu old, step`.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
@@ -53,7 +54,7 @@ static inline f32 vfsin(f32 x) {
 /* func_09B322F8_game_task (game_task.ovl, ULES01213) */
 void func_09B322F8_game_task(Unk09AC46B0 *o) {
     u8 col[3];
-    u8 *p;
+    Unk089BCC44_790 *p;
     s16 i;
     s16 hp;
     s16 d;
@@ -62,7 +63,7 @@ void func_09B322F8_game_task(Unk09AC46B0 *o) {
     u8 k;
 
     k = o->unk1E8;
-    p = (u8 *)((char *)o + 0x790);
+    p = (Unk089BCC44_790 *)o->unk790;
     switch (k) {
     case 0x33:
     case 0x54:
@@ -88,14 +89,14 @@ void func_09B322F8_game_task(Unk09AC46B0 *o) {
             col[2] = 0xC3;
         }
         for (i = 0; i < 3; i++) {
-            u8 old = (u8)p[0x57 + i];
+            u8 old = (u8)((u8 *)p)[0x57 + i];
             d = col[i] - old;
             if (vfabs((f32)d) <= 12.0f) {
-                p[0x57 + i] = col[i];
+                ((u8 *)p)[0x57 + i] = col[i];
             } else if (d < 0) {
-                p[0x57 + i] = old - 12;
+                ((u8 *)p)[0x57 + i] = old - 12;
             } else {
-                p[0x57 + i] = old + 12;
+                ((u8 *)p)[0x57 + i] = old + 12;
             }
         }
         break;
@@ -114,21 +115,21 @@ void func_09B322F8_game_task(Unk09AC46B0 *o) {
         }
         for (i = 0; i < 3; i++) {
             if ((u8)func_09B32788_game_task(o) == 1) {
-                p[0x57 + i] = col[i];
+                ((u8 *)p)[0x57 + i] = col[i];
                 continue;
             }
-            d = col[i] - (u8)p[0x57 + i];
+            d = col[i] - (u8)((u8 *)p)[0x57 + i];
             if ((s32)((o->unk638 & 0x20) != 0) != 0) {
                 step = 12;
             } else {
                 step = 6;
             }
             if (vfabs((f32)d) <= (f32)step) {
-                p[0x57 + i] = col[i];
+                ((u8 *)p)[0x57 + i] = col[i];
             } else if (d < 0) {
-                p[0x57 + i] = p[0x57 + i] - step;
+                ((u8 *)p)[0x57 + i] = ((u8 *)p)[0x57 + i] - step;
             } else {
-                p[0x57 + i] = p[0x57 + i] - -step;
+                ((u8 *)p)[0x57 + i] = ((u8 *)p)[0x57 + i] - -step;
             }
         }
         break;

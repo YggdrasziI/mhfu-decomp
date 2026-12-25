@@ -13,6 +13,7 @@
  * hypotheses read from the code.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 typedef signed char s8;
@@ -25,13 +26,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[0x38];
-    f32 f38;            /* 0x38 */
-    char pad3C[0x3F - 0x3C];
-    u8 b3F;             /* 0x3F */
-} Sub;
 
 /* Placeholder class: only virtual slot 0x88 is called. */
 #pragma optimize_for_size off
@@ -60,7 +54,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 }
 
 void func_09B589F8_game_task(Unk09AC46B0 *o, s8 mode) {
-    Sub *s = (Sub *)o->unk790;
+    Unk089BCF38_790 *s = (Unk089BCF38_790 *)o->unk790;
     u16 d;
     f32 dist;
 
@@ -76,7 +70,7 @@ void func_09B589F8_game_task(Unk09AC46B0 *o, s8 mode) {
         func_08865E40(o);
         o->unk248 = 45.0f;
     case 1:
-        if (s->b3F != 0) {
+        if (s->unk3F != 0) {
             d = (u16)(func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0) -
                       o->unk1F4);
             if (d < 0x8001) {
@@ -101,8 +95,8 @@ void func_09B589F8_game_task(Unk09AC46B0 *o, s8 mode) {
                 break;
             }
         } else {
-            s->f38 -= o->unk248;
-            if (s->f38 <= 0.0f) {
+            s->unk38 -= o->unk248;
+            if (s->unk38 <= 0.0f) {
                 o->unk1D5++;
                 func_09AC5228_game_task(o, 4, 0, 0);
                 o->unk248 *= 0.8f;

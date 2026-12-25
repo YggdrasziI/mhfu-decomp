@@ -25,6 +25,7 @@
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -579,22 +580,22 @@ static void func_09B217D8_game_task(Mtx *dst) {
  * func_09B277C0_game_task when it runs out. Names are hypotheses.
  */
 void func_09B217F0_game_task(char *o) {
-    char *t;
+    Unk089BCB48_790 *t;
 
     *(u8 *)(o + 0x575) = 2;
     *(u8 *)(o + 0x276) = 2;
     *(u8 *)(o + 0x613) = 1;
     *(s16 *)(o + 0x2BA) = 2;
     *(u8 *)(o + 0x4C0) = 2;
-    t = o + 0x790;
+    t = (Unk089BCB48_790 *)((char *)o + 0x790);
     switch (*(u8 *)(o + 0x1D5)) {
     case 0:
         *(u8 *)(o + 0x1D5) = *(u8 *)(o + 0x1D5) + 1;
         func_09AC5228_game_task((UnkObj_A *)o, 0x23, 0, 0);
-        *(s16 *)(t + 4) = 90;
+        t->unk4 = 90;
         break;
     case 1:
-        if (--*(s16 *)(t + 4) <= 0) {
+        if (--t->unk4 <= 0) {
             func_09B277C0_game_task((UnkObj_A *)o);
         }
         break;
@@ -1409,7 +1410,7 @@ void func_09B23240_game_task(VObj *o, s32 a1) {
     IVec ang;
     Mtx m;
     Vec fa;
-    char *t;
+    Unk089BCB48_790 *t;
     u8 k;
     u8 st;
     s32 i;
@@ -1417,13 +1418,13 @@ void func_09B23240_game_task(VObj *o, s32 a1) {
     o->h2BA = 2;
     o->b4C0 = 2;
     o->b523 = 1;
-    t = (char *)o + 0x790;
+    t = (Unk089BCB48_790 *)((char *)o + 0x790);
     st = o->b1D5;
     switch (st) {
     case 0:
         o->b1D5 = st + 1;
         o->b1D6 = 0;
-        vec_copy(&o->v200, (Vec *)(t + 0x50));
+        vec_copy(&o->v200, (Vec *)((char *)t + 0x50));
         func_09AC5228_game_task((UnkObj_A *)o, 0x30, 0, 0);
         o->b575 = 2;
         o->b276 = 2;
@@ -1440,13 +1441,13 @@ void func_09B23240_game_task(VObj *o, s32 a1) {
         }
         o->b1D6++;
         if (o->b1D6 >= 5 || a1 == 2) {
-            vec_copy((Vec *)(t + 0x50), &o->v200);
+            vec_copy((Vec *)((char *)t + 0x50), &o->v200);
             func_09B277C0_game_task((UnkObj_A *)o);
             break;
         }
         o->b1D5++;
         o->w414 = 4;
-        vec_copy((Vec *)(t + 0x50), &o->v200);
+        vec_copy((Vec *)((char *)t + 0x50), &o->v200);
         i = a1 * 5 * 2;
         i += o->b1D6 * 2;
         ang.x = 0;
@@ -2932,11 +2933,11 @@ void func_09B265C8_game_task(VObj *o, s32 a1, s32 a2, u8 a3) {
     Vec3 b;
     Vec3 a;
     Vec3 r;
-    u8 *p;
+    Unk089BCB48_790 *p;
     f32 f;
     u8 sel;
 
-    p = (u8 *)o + 0x790;
+    p = (Unk089BCB48_790 *)((char *)o + 0x790);
     if (!is_off(o) == 1) {
         func_09AD0FA8_game_task((UnkObj_A *)o);
     } else if (a3 == 3 || a3 == 4) {
@@ -3207,7 +3208,7 @@ void func_09B265C8_game_task(VObj *o, s32 a1, s32 a2, u8 a3) {
             }
             break;
         case 4:
-            if (p[0x6D] == 0 && (o->b6DB != 0) == 1) {
+            if (p->unk6D == 0 && (o->b6DB != 0) == 1) {
                 o->v88(0, 0x13, 1);
                 return;
             }
@@ -3276,7 +3277,7 @@ void func_09B265C8_game_task(VObj *o, s32 a1, s32 a2, u8 a3) {
             o->h4AE = 2;
         set:
             o->b592 = 0;
-            p[0x6C] = o->b592;
+            p->unk6C = o->b592;
             o->b2B8 &= 0xFE;
             func_09AD3B10_game_task(o, 2);
             break;

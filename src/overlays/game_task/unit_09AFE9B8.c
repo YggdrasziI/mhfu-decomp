@@ -4,6 +4,7 @@
  */
 #include "unk_monsters.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AFE9B8_game_task, overlay game_task.ovl (ULES01213). */
 #pragma optimize_for_size off
@@ -24,7 +25,7 @@ static inline char *slot_get(Unk09C121B0 *base, s16 i)
 }
 
 void func_09AFE9B8_game_task(UnkObj_A *self) {
-    char *sub = self->unk790;
+    Unk089BC560_790 *sub = (Unk089BC560_790 *)self->unk790;
     s16 i;
     UnkObj_A *p;
 
@@ -40,7 +41,7 @@ void func_09AFE9B8_game_task(UnkObj_A *self) {
             if (p->unk1E8 == 0x46
                 && p->unk4AE == 2
                 && (unsigned)(p->unk298 - 4) < 2) {
-                *(u8 *)(sub + 0x51) = 1;
+                sub->unk51 = 1;
                 return;
             }
         }

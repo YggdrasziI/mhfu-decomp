@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B4F6D8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 /* func_09B4F6D8_game_task: state machine on the byte at +0x1D5 (four
@@ -40,25 +41,25 @@ extern s16 func_09B4E2F0_game_task(Unk09AC46B0 *o);
 extern void func_09B4E768_game_task(Unk09AC46B0 *o);
 
 void func_09B4F6D8_game_task(Unk09AC46B0 *o, u8 k) {
-    char *s = o->unk790;
+    Unk089BCD40_790 *s = (Unk089BCD40_790 *)o->unk790;
     Pair *p;
     s32 m;
 
-    *(u8 *)((char *)o + 0x7CC) = 1;
-    *(u8 *)((char *)o + 0x7CA) = 2;
+    ((Unk089BCD40_790 *)o->unk790)->unk3C = 1;
+    ((Unk089BCD40_790 *)o->unk790)->unk3A = 2;
     switch (o->unk1D5) {
     case 0:
         o->unk280 = 2;
         (o->unk1D5)++;
         func_08865E40((UnkObj_A *)o);
         o->unk414 = 10;
-        *(f32 *)(s + 0x14) = 1.0f;
+        s->unk14 = 1.0f;
         break;
     case 1:
         func_09B4E4C8_game_task(o, 1);
         if (--o->unk414 <= 0) {
             (o->unk1D5)++;
-            *(u8 *)(s + 0x3B) = 1;
+            s->unk3B = 1;
             m = 0;
             if ((o->unk322 & 0x1F) < D_09BF54E0_game_task[o->unk4AE]) {
                 m = 2;
@@ -72,7 +73,7 @@ void func_09B4F6D8_game_task(Unk09AC46B0 *o, u8 k) {
                 o->unk76C = p->a;
             }
             o->unk258 = p->b;
-            *(s32 *)(s + 0x14) = 0;
+            s->unk14 = 0;
             *(s32 *)&o->unk254 = 0;
         }
         break;
@@ -80,16 +81,16 @@ void func_09B4F6D8_game_task(Unk09AC46B0 *o, u8 k) {
         o->unk244 *= 0.6f;
         o->unk76C -= o->unk248;
         if (o->unk76C < 0.0f) {
-            *(u8 *)(s + 0x3B) = 0;
-            *(u8 *)(s + 0x3C) = 0;
+            s->unk3B = 0;
+            s->unk3C = 0;
             o->unk258 = 0.025f * -o->unk248;
             (o->unk1D5)++;
         }
         break;
     case 3:
-        *(u8 *)(s + 0x3C) = 0;
+        s->unk3C = 0;
         if (o->unk248 - o->unk258 <= 0.0f) {
-            *(f32 *)(s + 0x14) = 1.0f;
+            s->unk14 = 1.0f;
             func_08865E40((UnkObj_A *)o);
             func_09B4E768_game_task((Unk09AC46B0 *)(char *)o);
             return;

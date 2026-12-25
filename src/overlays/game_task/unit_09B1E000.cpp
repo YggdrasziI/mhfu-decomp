@@ -7,6 +7,7 @@
  * original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -23,18 +24,6 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } Vec;
 typedef struct Buf { f32 v[7]; } Buf;
-
-struct Sub {
-    char pad000[0x49 - 0x0];
-    u8 b49; /* 0x49 */
-    s16 h4A; /* 0x4A */
-    char pad04C[0x68 - 0x4C];
-    s16 h68; /* 0x68 */
-    u8 b6A; /* 0x6A */
-    u8 b6B; /* 0x6B */
-    u8 b6C; /* 0x6C */
-    u8 b6D; /* 0x6D */
-};
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -116,7 +105,7 @@ static inline u16 conv_id(u16 id, s32 e) {
 }
 
 extern "C" void func_09B1E000_game_task(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)p->unk790;
+    Unk089BCB48_790 *q = (Unk089BCB48_790 *)p->unk790;
     s32 out;
     Buf buf;
     f32 scale;
@@ -126,40 +115,40 @@ extern "C" void func_09B1E000_game_task(Unk09AC46B0 *p) {
     s32 id2;
     s32 v;
 
-    if (q->h68 > 0) {
-        q->h68--;
+    if (q->unk68 > 0) {
+        q->unk68--;
     }
     func_09AC9810_game_task(p);
     if (p->unk1E8 == 0x43 || p->unk1E8 == 0x57) {
-        if (q->b6A != (v = (p->unk638 & 0x20) != 0)) {
+        if (q->unk6A != (v = (p->unk638 & 0x20) != 0)) {
             if (v == 0) {
-                q->h4A = 8;
+                q->unk4A = 8;
             } else {
-                q->h4A = 5;
+                q->unk4A = 5;
                 func_08865F24(p, (Vec *)&buf, 10);
                 func_09ACB3E0_game_task(p, 0x2E, D_089AA1C8[p->unk1E8], func_08866284(p), 0, (Vec *)&buf, 3);
             }
-        } else if (q->h4A > 0) {
-            if (v != 0 && q->h4A == 2) {
+        } else if (q->unk4A > 0) {
+            if (v != 0 && q->unk4A == 2) {
                 func_08865F24(p, (Vec *)&buf, 6);
                 func_09ACB3E0_game_task(p, 0x2E, D_089AA1C8[p->unk1E8], func_08866284(p), 0, (Vec *)&buf, 3);
             }
-            q->h4A--;
+            q->unk4A--;
         }
-        q->b6A = (p->unk638 & 0x20) != 0;
+        q->unk6A = (p->unk638 & 0x20) != 0;
     }
     if (p->unk1E8 != 0x42 && p->unk1E8 != 0x49) {
         if (p->unk1E8 == 0x43 || p->unk1E8 == 0x57) {
             if (p->unk29A == D_089CC438->unk6AF0E) {
-                q->b6D = func_09C400D0(D_09D1A060, (char *)p + 0x200, (char *)p + 0x2A0, (char *)q + 0x60);
+                q->unk6D = func_09C400D0(D_09D1A060, (char *)p + 0x200, (char *)p + 0x2A0, (char *)q + 0x60);
             } else if ((u8)func_09B28EE8_game_task(p, p->unk29A) == 1) {
-                q->b6D = 1;
+                q->unk6D = 1;
                 *(s32 *)&p->unk2A0 = 0x44BB8000; /* 1500.0f */
             } else {
-                q->b6D = 0;
+                q->unk6D = 0;
             }
         } else {
-            q->b6D = 0;
+            q->unk6D = 0;
         }
         func_09AD3128_game_task(p);
         func_09AD4FC0_game_task(p, 0, 1);
@@ -202,9 +191,9 @@ extern "C" void func_09B1E000_game_task(Unk09AC46B0 *p) {
             }
         }
         if (p->unk2E4 < (s16)(p->unk41E * scale)) {
-            q->b49 = 1;
+            q->unk49 = 1;
         } else {
-            q->b49 = 0;
+            q->unk49 = 0;
         }
     }
     if (p->unk298 != 5) {
@@ -410,7 +399,7 @@ extern "C" void func_09B1E000_game_task(Unk09AC46B0 *p) {
         if (p->unk1E8 == 0x30 || p->unk1E8 == 0x56) {
             if (p->unk634 != 0) {
                 func_09ACB3E0_game_task(p, 0x2D, D_089AA1C8[p->unk1E8], func_08866284(p), 0, (Vec *)((char *)p + 0x200), 3);
-                q->h68 = 30;
+                q->unk68 = 30;
             }
         }
         if (p->unk1E8 == 0x30 || p->unk1E8 == 0x56 || p->unk1E8 == 0x43 || p->unk1E8 == 0x57) {
@@ -475,13 +464,13 @@ skip:
         if (p->unk57C[2].unk6 >= 2) {
             p->unk481 = 1;
         }
-        if (q->b6C != p->unk57C[2].unk6) {
-            q->b6C = p->unk57C[2].unk6;
+        if (q->unk6C != p->unk57C[2].unk6) {
+            q->unk6C = p->unk57C[2].unk6;
             if (p->unk57C[2].unk6 == 2) {
-                if (q->b6B == 0) {
+                if (q->unk6B == 0) {
                     p->unk550 = 0x708;
                 }
-                q->b6B++;
+                q->unk6B++;
                 p->unk2B8 |= 1;
                 switch (p->unk4AE) {
                 case 0:

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B4F370_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B4F370_game_task: three-step state machine on the byte at +0x1D5.
  * Step 0 sets up timers and angles, rotates the vector at +0x240 about X;
@@ -57,7 +58,7 @@ static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
 
 void func_09B4F370_game_task(Unk09AC46B0 *o)
 {
-    char *s = o->unk790;
+    Unk089BCD40_790 *s = (Unk089BCD40_790 *)o->unk790;
     f32 f;
 
     switch (o->unk1D5) {
@@ -65,9 +66,9 @@ void func_09B4F370_game_task(Unk09AC46B0 *o)
         o->unk523 = 1;
         o->unk280 = 2;
         o->unk1D5 += 1;
-        *(s32 *)(s + 0x14) = 0;
+        s->unk14 = 0;
         o->unk414 = (o->unk322 & 3) * 3 + 15;
-        *(s16 *)(s + 0x3E) = o->unk414;
+        s->unk3E = o->unk414;
         o->unk1F0 += (o->unk322 & 0xF00) + 0x600;
         o->unk1F4 += ((o->unk322 >> 4) & 0xF00) - 0x780;
         func_08865E40((UnkObj_A *)o);
@@ -79,23 +80,23 @@ void func_09B4F370_game_task(Unk09AC46B0 *o)
     case 1:
         func_09B4E4C8_game_task(o, 0);
         o->unk2BA = 5;
-        *(u8 *)(s + 0x3A) = 1;
-        f = *(f32 *)(s + 0x1C) * (f32)(*(s16 *)(s + 0x3E) - o->unk414) / (f32)*(s16 *)(s + 0x3E);
+        s->unk3A = 1;
+        f = s->unk1C * (f32)(s->unk3E - o->unk414) / (f32)s->unk3E;
         o->unk228 = f;
         o->unk224 = f;
         o->unk220 = f;
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
             vec_scale((Vec *)((char *)o + 0x240), (Vec *)((char *)o + 0x250), -0.025f);
-            f = *(f32 *)(s + 0x1C);
+            f = s->unk1C;
             o->unk228 = f;
             o->unk224 = f;
             o->unk220 = f;
-            *(f32 *)(s + 0x14) = 1.0f;
+            s->unk14 = 1.0f;
         }
         break;
     case 2:
-        *(u8 *)(s + 0x3A) = 1;
+        s->unk3A = 1;
         if (o->unk248 - o->unk258 <= 0.0f) {
             o->unk1D5 += 1;
             o->unk523 = 0;

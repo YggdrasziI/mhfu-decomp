@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AEC2C0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -22,15 +23,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Sub {
-    char pad00[0x20];
-    s32 w20; /* 0x20 */
-    s32 w24; /* 0x24 */
-    s32 w28; /* 0x28 */
-    char pad2C[0x40 - 0x2C];
-    f32 f40; /* 0x40 */
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -45,7 +37,7 @@ void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 void func_09AF18D8_game_task(Unk09AC46B0 *o, f32 f);
 void func_09AE93E8_game_task(Unk09AC46B0 *o);
 
-static inline void start_fall(Unk09AC46B0 *o, Sub *s) {
+static inline void start_fall(Unk09AC46B0 *o, Unk089BC26C_790 *s) {
 
     if (o->unk204 < o->unk2A0 - o->unk2A8) {
         o->unk1D5++;
@@ -54,16 +46,16 @@ static inline void start_fall(Unk09AC46B0 *o, Sub *s) {
         o->unk244 = 0.0f;
         o->unk254 = 0.0f;
         func_09AC5228_game_task(o, 0x67, 10, 0);
-        s->f40 = 1000.0f;
+        s->unk40 = 1000.0f;
         o->unk414 = 60;
-        o->unk258 = (s->f40 - (f32)o->unk414 * o->unk248) / (f32)(o->unk414 * o->unk414 / 2);
+        o->unk258 = (s->unk40 - (f32)o->unk414 * o->unk248) / (f32)(o->unk414 * o->unk414 / 2);
         func_09AF18D8_game_task(o, 8.0f);
     }
 }
 
 /* Same as start_fall with the +0x204 store before the +0x280 store (the
  * original orders them differently on its two paths). */
-static inline void start_fall2(Unk09AC46B0 *o, Sub *s) {
+static inline void start_fall2(Unk09AC46B0 *o, Unk089BC26C_790 *s) {
 
     if (o->unk204 < o->unk2A0 - o->unk2A8) {
         o->unk1D5++;
@@ -72,17 +64,17 @@ static inline void start_fall2(Unk09AC46B0 *o, Sub *s) {
         o->unk244 = 0.0f;
         o->unk254 = 0.0f;
         func_09AC5228_game_task(o, 0x67, 10, 0);
-        s->f40 = 1000.0f;
+        s->unk40 = 1000.0f;
         o->unk414 = 60;
-        o->unk258 = (s->f40 - (f32)o->unk414 * o->unk248) / (f32)(o->unk414 * o->unk414 / 2);
+        o->unk258 = (s->unk40 - (f32)o->unk414 * o->unk248) / (f32)(o->unk414 * o->unk414 / 2);
         func_09AF18D8_game_task(o, 8.0f);
     }
 }
 
 void func_09AEC2C0_game_task(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BC26C_790 *s;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BC26C_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -93,12 +85,12 @@ void func_09AEC2C0_game_task(Unk09AC46B0 *o) {
         o->unk244 = 100.0f;
         o->unk248 = 60.0f;
         o->unk254 = -8.0f;
-        s->w20 = 0;
-        s->w28 = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
-        s->w24 = o->unk1F4;
-        func_09AC8CF8_game_task(o, &s->w20);
+        s->unk24 = o->unk1F4;
+        func_09AC8CF8_game_task(o, &s->unk20);
         if (o->unk204 > o->unk2A0 - o->unk2A8) {
             o->unk280 = 2;
             func_09AF18D8_game_task(o, 8.0f);
@@ -107,8 +99,8 @@ void func_09AEC2C0_game_task(Unk09AC46B0 *o) {
         }
         break;
     case 2:
-        s->w24 = o->unk1F4;
-        func_09AC8DE0_game_task(o, &s->w20);
+        s->unk24 = o->unk1F4;
+        func_09AC8DE0_game_task(o, &s->unk20);
         if (o->unk204 < o->unk2A0 - o->unk2A8) {
             o->unk280 = 4;
         }
@@ -128,10 +120,10 @@ void func_09AEC2C0_game_task(Unk09AC46B0 *o) {
         }
         break;
     case 3:
-        s->w24 = o->unk1F4;
-        func_09AC8DE0_game_task(o, &s->w20);
-        s->f40 -= o->unk248;
-        if (s->f40 <= 0.0f || o->unk248 <= 0.0f) {
+        s->unk24 = o->unk1F4;
+        func_09AC8DE0_game_task(o, &s->unk20);
+        s->unk40 -= o->unk248;
+        if (s->unk40 <= 0.0f || o->unk248 <= 0.0f) {
             o->unk1D5++;
             func_09AE93E8_game_task(o);
         }

@@ -7,6 +7,7 @@
  * Offsets are raw; bounds are a hypothesis.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,7 +22,7 @@ extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09B5D6B0_game_task(Unk09AC46B0 *);
 
 void func_09B5E338_game_task(Unk09AC46B0 *p, s32 flag) {
-    char *q = p->unk790;
+    Unk089BD034_790 *q = (Unk089BD034_790 *)p->unk790;
     u16 a;
 
     switch (p->unk1D5) {
@@ -29,7 +30,7 @@ void func_09B5E338_game_task(Unk09AC46B0 *p, s32 flag) {
         p->unk1D5 = p->unk1D5 + 1;
         func_09AC5228_game_task((UnkObj_A *)p, 0x15, 0, 0);
         if ((u8)flag == 0) {
-            *(s16 *)(q + 0x30) = 0x26A;
+            q->unk30 = 0x26A;
         } else {
             a = (u16)(func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4);
             if (a < 0x4000) {
@@ -37,11 +38,11 @@ void func_09B5E338_game_task(Unk09AC46B0 *p, s32 flag) {
             } else if (a > 0xA000) {
                 a = 0xA000;
             }
-            *(s16 *)(q + 0x30) = (s32)a / 53;
+            q->unk30 = (s32)a / 53;
         }
         break;
     case 1:
-        p->unk1F4 += *(s16 *)(q + 0x30);
+        p->unk1F4 += q->unk30;
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             func_09B5D6B0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }

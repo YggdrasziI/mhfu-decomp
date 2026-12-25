@@ -4,6 +4,7 @@
  * C++ for the virtual call at vtable +0x88.
  */
 #include "unk_camera.h"
+#include "unk_kinds.h"
 
 /* func_09B3F8F0_game_task (game_task.ovl, ULES01213) */
 #pragma exceptions off
@@ -40,7 +41,7 @@ void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Obj *arg2);
 
 void func_09B3F8F0_game_task(Obj *p) {
     char *b = (char *)p;
-    char *q = b + 0x790;
+    Unk089BCC44_790 *q = (Unk089BCC44_790 *)((char *)b + 0x790);
 
     switch (F(u8, 0x1D5)) {
     case 0:
@@ -53,12 +54,12 @@ void func_09B3F8F0_game_task(Obj *p) {
         F(f32, 0x244) = -30.0f;
         F(f32, 0x248) = 0.0f;
         F(f32, 0x254) = -4.7f;
-        *(s32 *)(q + 0x10) = F(s32, 0x1F0);
-        *(s32 *)(q + 0x14) = F(s32, 0x1F4);
-        *(s32 *)(q + 0x18) = 0;
+        q->unk10 = F(s32, 0x1F0);
+        q->unk14 = F(s32, 0x1F4);
+        q->unk18 = 0;
         break;
     case 1:
-        func_09AC8DE0_game_task(p, (s32 *)(q + 0x10));
+        func_09AC8DE0_game_task(p, &q->unk10);
         if (F(f32, 0x204) <= F(f32, 0x2CC)) {
             F(f32, 0x204) = F(f32, 0x2CC);
             F(u8, 0x1D5)++;

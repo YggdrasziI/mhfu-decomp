@@ -4,6 +4,7 @@
  */
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -44,15 +45,15 @@ extern void func_09B65300_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 #define KIND (*(u8 *)(p + 0x1E8))
 
 void func_09B278E0_game_task(char *p) {
-    char *s = p + 0x790;
+    Unk089BCB48_790 *s = (Unk089BCB48_790 *)((char *)p + 0x790);
     Vec v;
     f32 f;
     f32 sc;
 
-    if (*(u16 *)(p + 0x324) != *(s16 *)(s + 6)) {
-        *(s16 *)(s + 6) = *(u16 *)(p + 0x324);
+    if (*(u16 *)(p + 0x324) != s->unk6) {
+        s->unk6 = *(u16 *)(p + 0x324);
     }
-    switch (*(s16 *)(s + 6)) {
+    switch (s->unk6) {
     case 0x3E9:
     case 0x3EA:
     case 0x3EB:

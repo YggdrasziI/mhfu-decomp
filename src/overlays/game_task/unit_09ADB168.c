@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09ADB168_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 /* func_09ADB168_game_task (game_task.ovl, ULES01213) */
@@ -25,14 +26,14 @@ extern void func_09ACD390_game_task(char *, s32, Vec *, f32);
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 void func_09ADB168_game_task(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BC074_790 *q = (Unk089BC074_790 *)p->unk790;
     u8 b;
     Vec v;
 
-    if (p->unk324 != *(s16 *)(q + 6)) {
-        *(s16 *)(q + 6) = p->unk324;
+    if (p->unk324 != q->unk6) {
+        q->unk6 = p->unk324;
     }
-    switch (*(s16 *)(q + 6)) {
+    switch (q->unk6) {
     case 0x3F2:
         if (func_08864348(&p->unk80, 0, 4.0f)) {
             func_09C6F370(0.6f, (UnkObj_A *)p, 0x15, 3);
@@ -51,7 +52,7 @@ void func_09ADB168_game_task(Unk09AC46B0 *p) {
         break;
     case 0x3F4:
     case 0x3F5:
-        if (*(s16 *)(q + 6) == 0x3F7) {
+        if (q->unk6 == 0x3F7) {
             if (func_08864348(&p->unk80, 0, 12.0f)) {
                 func_09C6F370(0.9f, (UnkObj_A *)p, 0x15, 3);
             }
@@ -77,7 +78,7 @@ void func_09ADB168_game_task(Unk09AC46B0 *p) {
         break;
     case 0x3F7:
     case 0x3FE:
-        if (*(s16 *)(q + 6) == 0x3F7) {
+        if (q->unk6 == 0x3F7) {
             if (func_08864348(&p->unk80, 0, 34.0f)) {
                 func_09C6F370(0.6f, (UnkObj_A *)p, 0x15, 3);
             }

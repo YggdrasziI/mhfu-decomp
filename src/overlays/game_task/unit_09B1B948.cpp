@@ -5,6 +5,7 @@
  */
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -62,12 +63,12 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 extern "C" void func_09B1B948_game_task(Unk09AC46B0 *p) {
-    char *q;
+    Unk089BC950_790 *q;
     f32 d;
 
     p->unk4B4 = 5;
     p->unk35E = 5;
-    q = p->unk790;
+    q = (Unk089BC950_790 *)p->unk790;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
@@ -116,14 +117,14 @@ extern "C" void func_09B1B948_game_task(Unk09AC46B0 *p) {
             p->unk254 = -5.0f;
             p->unk248 = 69.0f;
             p->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
-            *(s32 *)(q + 0x20) = 0;
-            *(s32 *)(q + 0x28) = 0;
+            q->unk20 = 0;
+            q->unk28 = 0;
             p->unk410 &= ~1;
         }
         break;
     case 5:
-        *(s32 *)(q + 0x24) = p->unk1F4;
-        func_09AC8DE0_game_task((UnkObj_A *)p, q + 0x20);
+        q->unk24 = p->unk1F4;
+        func_09AC8DE0_game_task((UnkObj_A *)p, (char *)&q->unk20);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
             p->unk280 = 0;

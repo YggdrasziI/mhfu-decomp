@@ -17,21 +17,8 @@ typedef int s32;
 typedef float f32;
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_records.h"
-
-struct Sub {
-    char pad00[0x10];
-    f32 f10;           /* 0x10 */
-    s32 w14;           /* 0x14 */
-    f32 f18;           /* 0x18 */
-    char pad1C[0x4C - 0x1C];
-    s16 h4C;           /* 0x4C */
-    s16 h4E;           /* 0x4E */
-    char pad50[0x56 - 0x50];
-    s16 h56;           /* 0x56 */
-    char pad58[0x5B - 0x58];
-    u8 b5B;            /* 0x5B */
-};
 
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
@@ -43,24 +30,24 @@ s32 func_09AC92B0_game_task(Unk09AC46B0 *o, u8 a, s16 b);
 }
 
 extern "C" void func_09AF3CB0_game_task(Unk09AC46B0 *p) {
-    Sub *sub;
+    Unk089BC368_790 *sub;
     s16 v;
 
     p->unk4B6 = 0;
-    sub = (Sub *)p->unk790;
+    sub = (Unk089BC368_790 *)p->unk790;
     func_09ACF500_game_task(p);
     func_09AC8EE0_game_task(p, 1, 0, 0);
     p->unk280 = 0;
     v = func_09AC9020_game_task(p, 0);
     p->unk2E4 = v;
     p->unk41E = v;
-    sub->h4E = 0;
-    sub->h4C = 0;
-    sub->f10 = p->unk200;
-    sub->w14 = 0;
-    sub->f18 = p->unk208;
-    sub->b5B = 0;
-    sub->h56 = -1;
+    sub->unk4E = 0;
+    sub->unk4C = 0;
+    sub->unk10 = p->unk200;
+    sub->unk14 = 0;
+    sub->unk18 = p->unk208;
+    sub->unk5B = 0;
+    sub->unk56 = -1;
     p->unk3D0 = 0;
     if (p->unk4AE & 0x80) {
         p->unk228 = 10.0f;

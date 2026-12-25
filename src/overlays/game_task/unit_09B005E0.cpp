@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B005E0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B005E0_game_task: steps the byte state at +0x1D5 (jump table
  * jtbl_09C0DBD8_game_task, six cases). States 1 and 3 test a target with
@@ -28,7 +29,7 @@ u8 func_08864348(f32, UnkObj_A_80 *, s32);
 
 void func_09B005E0_game_task(Unk09AC46B0 *obj) {
     UnkObj_A *b = (UnkObj_A *)obj;
-    u8 *sub = (u8 *)((char *)b + 0x790);
+    Unk089BC560_790 *sub = (Unk089BC560_790 *)b->unk790;
     s32 d;
 
     switch (b->unk1D5) {
@@ -47,12 +48,12 @@ void func_09B005E0_game_task(Unk09AC46B0 *obj) {
                     b->unk1D5 = 4;
                     func_09AC5228_game_task(obj, 0x22, 0, 0);
                     b->unk1D7 = 0;
-                    sub[0xA] = 0;
+                    sub->unkA = 0;
                 } else if (d > 0xD000) {
                     b->unk1D5 = 4;
                     func_09AC5228_game_task(obj, 0x21, 0, 0);
                     b->unk1D7 = 1;
-                    sub[0xA] = 0;
+                    sub->unkA = 0;
                 } else if (d > 0x5400 && d < 0xA600) {
                     obj->vfunc_88(3, 0, 4);
                 } else {
@@ -83,7 +84,7 @@ void func_09B005E0_game_task(Unk09AC46B0 *obj) {
                             b->unk1D5 = b->unk1D5 + 1;
                             func_09AC5228_game_task(obj, 0x22, 0, 0);
                             b->unk1D7 = 0;
-                            sub[0xA] = 0;
+                            sub->unkA = 0;
                         }
                         b->unk1F4 = b->unk1F4 - 0x42;
                     } else {
@@ -91,7 +92,7 @@ void func_09B005E0_game_task(Unk09AC46B0 *obj) {
                             b->unk1D5 = b->unk1D5 + 1;
                             func_09AC5228_game_task(obj, 0x21, 0, 0);
                             b->unk1D7 = 1;
-                            sub[0xA] = 0;
+                            sub->unkA = 0;
                         }
                         b->unk1F4 = b->unk1F4 + 0x42;
                     }
@@ -108,11 +109,11 @@ void func_09B005E0_game_task(Unk09AC46B0 *obj) {
             func_09AC5228_game_task(obj, 0x20, 0, 0);
         } else {
             if (func_08864348(6.0f, &b->unk80, 0)) {
-                sub[0xA] = sub[0xA] + 1;
+                sub->unkA = sub->unkA + 1;
             } else if (func_08864348(122.0f, &b->unk80, 0)) {
-                sub[0xA] = 0;
+                sub->unkA = 0;
             }
-            if (sub[0xA] != 0) {
+            if (sub->unkA != 0) {
                 if (b->unk1D7 == 0) {
                     b->unk1F4 = b->unk1F4 - 0x1D7;
                 } else {

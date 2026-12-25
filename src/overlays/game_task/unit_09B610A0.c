@@ -10,6 +10,7 @@
 #include "unk_main.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -35,7 +36,7 @@ void func_09B610A0_game_task(Unk09AC46B0 *p) {
 
     if ((u8)func_09B61950_game_task(p) == 1 && r->unk552 != 0) {
         *(u8 *)p->unk790 = 0;
-        *(s32 *)((char *)p + 0x800) = (u8)func_09B61870_game_task(p);
+        ((Unk089BD130_790 *)p->unk790)->unk70 = (u8)func_09B61870_game_task(p);
         func_09B61A80_game_task(p);
         func_09AC8630_game_task((UnkObj_A *)p, 0, 1);
         return;
@@ -47,7 +48,7 @@ void func_09B610A0_game_task(Unk09AC46B0 *p) {
         if (p->unk324 != 0x3E9) {
             func_09AC5228_game_task((UnkObj_A *)p, 1, 2, 0);
         }
-        *(u8 *)((char *)p + 0x7F6) = 0;
+        ((Unk089BD130_790 *)p->unk790)->unk66 = 0;
         break;
     case 1:
         if (--p->unk414 > 0) {

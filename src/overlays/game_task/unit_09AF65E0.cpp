@@ -5,6 +5,7 @@
 #include "unk_player.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AF65E0_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -28,7 +29,7 @@ extern "C" void func_09AF4090_game_task(Unk09AC46B0 *);
 extern "C" void func_09AF4288_game_task(Unk09AC46B0 *);
 
 extern "C" void func_09AF65E0_game_task(Unk09AC46B0 *p) {
-    char *q;
+    Unk089BC368_790 *q;
     char *e;
     s32 diff;
     s32 abs;
@@ -36,7 +37,7 @@ extern "C" void func_09AF65E0_game_task(Unk09AC46B0 *p) {
     u8 st;
 
     st = p->unk1D5;
-    q = p->unk790;
+    q = (Unk089BC368_790 *)p->unk790;
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
@@ -45,11 +46,11 @@ extern "C" void func_09AF65E0_game_task(Unk09AC46B0 *p) {
         p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (p->unk299 == 3) {
             p->unk414 = 0x78;
-            *(s32 *)q = func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 7);
+            q->unk0 = func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 7);
             *(s32 *)&p->unk4B0 = 0x3F99999A;
         } else {
             p->unk414 = 0x3C;
-            *(s32 *)q = func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 2);
+            q->unk0 = func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 2);
             p->unk4B0 = 1.0f;
         }
         break;
@@ -60,7 +61,7 @@ extern "C" void func_09AF65E0_game_task(Unk09AC46B0 *p) {
                 e == (char *)func_088DCEBC(D_09A4F0C4, *(u16 *)(e + 0x1E6)) &&
                 *(u8 *)(p->unk2EC + 0xC) == 2 &&
                 (bool)(*(s32 *)(e + 4) & 1) != 0) {
-                func_09AF4340_game_task(p, e, q);
+                func_09AF4340_game_task(p, e, (char *)q);
                 func_09AD0F70_game_task(p, 1, 0x90);
                 p->unk1D5 += 1;
                 func_09AC5228_game_task((UnkObj_A *)p, 0x17, 0, 0);

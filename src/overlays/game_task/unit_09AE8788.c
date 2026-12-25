@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AE8788_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -60,11 +61,11 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 void func_09AE8788_game_task(Unk09AC46B0 *p, s32 next, u8 arg2) {
     u16 mode;
     s32 ang;
-    char *q;
+    Unk089BC26C_790 *q;
     Vec tgt;
 
     mode = next;
-    q = p->unk790;
+    q = (Unk089BC26C_790 *)p->unk790;
     p->unk4B0 = 1.0f;
     switch (mode) {
     case 0: case 1: case 2: case 3: case 7: case 8: case 9:
@@ -104,7 +105,7 @@ void func_09AE8788_game_task(Unk09AC46B0 *p, s32 next, u8 arg2) {
         break;
     case 10:
     case 11:
-        q[7] = 4;
+        q->unk7 = 4;
         if (p->unk6DB != 0) {
         p->unk504 = func_09AE8A90_game_task(p, &tgt);
         p->unk506 = 2;

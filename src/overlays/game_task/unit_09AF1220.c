@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AF1220_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AF1220_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -22,44 +23,44 @@ extern u16 D_09BD6048_game_task[];
 #define ST(b, i) (((u8 (*)[2])((b) + 0x57))[i][0])
 
 void func_09AF1220_game_task(Unk09AC46B0 *self, s32 i) {
-    char *b = self->unk790;
-    u8 *st = &ST(b, i);
+    Unk089BC26C_790 *b = (Unk089BC26C_790 *)self->unk790;
+    u8 *st = &ST((char *)b, i);
 
     switch (*st) {
     case 0: {
-        u8 m = b[0xF];
+        u8 m = (s8)b->unkF;
         if (m == 2 || m == 3) {
-            if (VAL(b, i) != D_09BD6048_game_task[i]) {
+            if (VAL((char *)b, i) != D_09BD6048_game_task[i]) {
                 *st = 2;
-                CNT(b, i) = 20;
+                CNT((char *)b, i) = 20;
             }
         } else if (m == 1) {
-            if (VAL(b, i) != 0) {
+            if (VAL((char *)b, i) != 0) {
                 *st = 1;
-                CNT(b, i) = 20;
+                CNT((char *)b, i) = 20;
             }
         }
         break;
     }
     case 1: {
-        s8 *c = &CNT(b, i);
+        s8 *c = &CNT((char *)b, i);
         if (--*c <= 0) {
-            VAL(b, i) = 0;
+            VAL((char *)b, i) = 0;
             *st = 0;
         } else {
-            Val *pv = &((Val *)(b + 0x5E))[i];
+            Val *pv = &((Val *)&b->unk5E[0][0])[i];
             u16 v = pv->v;
             pv->v = v + (u16)((0x10000 - v) / *c);
         }
         break;
     }
     case 2: {
-        s8 *c = &CNT(b, i);
+        s8 *c = &CNT((char *)b, i);
         if (--*c <= 0) {
-            VAL(b, i) = D_09BD6048_game_task[i];
+            VAL((char *)b, i) = D_09BD6048_game_task[i];
             *st = 0;
         } else {
-            Val *pv = &((Val *)(b + 0x5E))[i];
+            Val *pv = &((Val *)&b->unk5E[0][0])[i];
             u16 d = D_09BD6048_game_task[i];
             u16 v = pv->v;
             pv->v = v - (u16)((u16)(0x10000 - (d - v)) / *c);

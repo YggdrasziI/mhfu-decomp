@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B32788_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B32788_game_task: compares the s16 at +0x790+0x4E with a value
  * chosen by the kind byte at +0x1E8. Offsets are raw. */
@@ -12,7 +13,7 @@ typedef short s16;
 typedef int s32;
 
 s32 func_09B32788_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BCC44_790 *s = (Unk089BCC44_790 *)p->unk790;
     s16 v;
 
     switch (p->unk1E8) {
@@ -32,5 +33,5 @@ s32 func_09B32788_game_task(Unk09AC46B0 *p) {
         }
         break;
     }
-    return *(s16 *)(s + 0x4E) == v;
+    return s->unk4E == v;
 }

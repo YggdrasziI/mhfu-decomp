@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AE3A58_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AE3A58_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
@@ -10,11 +11,11 @@ typedef unsigned char u8;
 void func_09AE3AA0_game_task(Unk09AC46B0 *arg0);
 
 void func_09AE3A58_game_task(Unk09AC46B0 *arg0) {
-    char *p = arg0->unk790;
+    Unk089BC170_790 *p = (Unk089BC170_790 *)arg0->unk790;
 
-    switch (*(u8 *)(p + 0x10)) {
+    switch (p->unk10) {
     case 0:
-        *(u8 *)(p + 0x10) = *(u8 *)(p + 0x10) + 1;
+        p->unk10 = p->unk10 + 1;
         break;
     case 1:
         func_09AE3AA0_game_task(arg0);

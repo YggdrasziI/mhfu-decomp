@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B5B1F0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B5B1F0_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -14,19 +15,19 @@ extern f32 *D_09BF6738_game_task[];
 
 u8 func_09B5B1F0_game_task(Unk09AC46B0 *self) {
     f32 *tbl;
-    char *sub;
+    Unk089BCF38_790 *sub;
     f32 t;
     f32 *e;
     s32 i;
     u8 ret;
 
-    sub = self->unk790;
-    tbl = D_09BF6738_game_task[*(u8 *)((char *)self + 0x7C3)];
+    sub = (Unk089BCF38_790 *)self->unk790;
+    tbl = D_09BF6738_game_task[((Unk089BCF38_790 *)self->unk790)->unk33];
     ret = 0;
     if (tbl == 0) {
         return ret;
     } else {
-        t = *(s16 *)(sub + 0x34);
+        t = sub->unk34;
         if (t == 0.0f || t == 1.0f) {
             self->unk244 = tbl[1];
         } else {

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AE3AA0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AE3AA0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -17,13 +18,13 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09C6F370(float, UnkObj_A *, s32, s32);
 
 void func_09AE3AA0_game_task(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BC170_790 *q = (Unk089BC170_790 *)p->unk790;
     f32 t;
 
-    if (p->unk324 != *(s16 *)(q + 0x16)) {
-        *(s16 *)(q + 0x16) = p->unk324;
+    if (p->unk324 != q->unk16) {
+        q->unk16 = p->unk324;
     }
-    switch (*(s16 *)(q + 0x16)) {
+    switch (q->unk16) {
     case 0x3F6:
         if (func_08864348(&p->unk80, 0, 66.0f)) {
             func_09C6F370(0.7f, (UnkObj_A *)p, 6, 3);

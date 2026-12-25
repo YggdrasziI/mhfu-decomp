@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B193A0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 /* func_09B193A0_game_task: three-step state machine on the byte at +0x1D5.
@@ -68,7 +69,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 void func_09B193A0_game_task(Unk09AC46B0 *o)
 {
-    char *sub = o->unk790;
+    Unk089BC950_790 *sub = (Unk089BC950_790 *)o->unk790;
     s32 flag = 0;
 
     switch (o->unk1D5) {
@@ -91,14 +92,14 @@ void func_09B193A0_game_task(Unk09AC46B0 *o)
                 (1000.0f + o->unk5D4 - o->unk204) / (f32)o->unk414
                 - o->unk254 * (f32)o->unk414 / 2.0f;
         }
-        *(s32 *)(sub + 0x20) = 0;
-        *(s32 *)(sub + 0x28) = 0;
-        *(s32 *)(sub + 0x0) = 0;
-        *(s32 *)(sub + 0x4) = 0;
-        *(s32 *)(sub + 0x8) = 0;
-        *(s32 *)(sub + 0x10) = 0;
-        *(s32 *)(sub + 0x14) = 0;
-        *(s32 *)(sub + 0x18) = 0;
+        sub->unk20 = 0;
+        sub->unk28 = 0;
+        sub->unk0 = 0;
+        sub->unk4 = 0;
+        sub->unk8 = 0;
+        sub->unk10 = 0;
+        sub->unk14 = 0;
+        sub->unk18 = 0;
         break;
     case 1:
         if (func_08864348(40.0f, &o->unk80, 0)) {
@@ -106,16 +107,16 @@ void func_09B193A0_game_task(Unk09AC46B0 *o)
         }
         if (func_08864408(22.0f, &o->unk80, 0)) {
             o->unk280 = 2;
-            *(s32 *)(sub + 0x24) = o->unk1F4;
+            sub->unk24 = o->unk1F4;
             flag = 1;
             if (o->unk278 & 0xF000000F) {
-                *(f32 *)(sub + 0x8) = o->unk248;
+                sub->unk8 = o->unk248;
                 *(s32 *)&o->unk248 = 0;
             }
-            func_09AC8DE0_game_task((UnkObj_A *)o, sub + 0x20);
-            if (*(f32 *)(sub + 0x8) != 0.0f) {
-                o->unk248 = *(f32 *)(sub + 0x8);
-                *(f32 *)(sub + 0x8) = 0.0f;
+            func_09AC8DE0_game_task((UnkObj_A *)o, (char *)&sub->unk20);
+            if (sub->unk8 != 0.0f) {
+                o->unk248 = sub->unk8;
+                sub->unk8 = 0.0f;
             }
             if (o->unk248 < 10.0f) {
                 o->unk248 = 10.0f;

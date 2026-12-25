@@ -7,6 +7,7 @@
  */
 #include "unk_monsters.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -65,13 +66,13 @@ static inline u8 same_id(Unk09AC46B0 *a, char *b) {
 }
 
 u8 func_09B44398_game_task(Unk09AC46B0 *self, u8 kind) {
-    char *sub = self->unk790;
+    Unk089BCC44_790 *sub = (Unk089BCC44_790 *)self->unk790;
     s16 i;
     char *e;
 
     switch (kind) {
     case 0:
-        return *(u8 *)(sub + 0x4C) >= 4;
+        return sub->unk4C >= 4;
     case 1:
         switch (cur_id(self->unk29A)) {
         case 0x30:
@@ -101,7 +102,7 @@ u8 func_09B44398_game_task(Unk09AC46B0 *self, u8 kind) {
     case 2:
         return func_09B31FB0_game_task((UnkObj_A *)self) == 1;
     case 3:
-        return *(u8 *)(sub + 0x5A);
+        return sub->unk5A;
     case 4:
         for (i = 0; i < 20; i++) {
             e = get_entry(D_09C121B0_game_task, i);

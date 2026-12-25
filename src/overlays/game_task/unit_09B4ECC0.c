@@ -6,6 +6,7 @@
  * lui/ori).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -36,7 +37,7 @@ static inline f32 vfabs(f32 x) {
 
 /* func_09B4ECC0_game_task (game_task.ovl, ULES01213) */
 void func_09B4ECC0_game_task(Unk09AC46B0 *o) {
-    *(u8 *)((char *)o + 0x7CA) = 1;
+    ((Unk089BCD40_790 *)o->unk790)->unk3A = 1;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;

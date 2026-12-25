@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B02500_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_ui.h"
@@ -28,12 +29,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x30];
-    char s30[0x20]; /* 0x30 */
-    u8 b50; /* 0x50 */
-};
 
 extern "C" {
 
@@ -74,10 +69,10 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 void func_09B02500_game_task(Unk09AC46B0 *o, s32 flag) {
     Vec v;
-    Sub *s;
+    Unk089BC560_790 *s;
     s32 t;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BC560_790 *)o->unk790;
     func_09AC92B0_game_task(o, 0, 0);
     switch (o->unk1D5) {
     case 0:
@@ -181,9 +176,9 @@ void func_09B02500_game_task(Unk09AC46B0 *o, s32 flag) {
             o->unk230 = (u32)(255.0f * ((f32)t / 100.0f));
         }
         if (o->unk414 <= 0) {
-            if (s->b50 == 1) {
-                func_09AB3460_game_task(D_09C121B0_game_task, s->s30);
-                s->b50 = 0;
+            if (s->unk50 == 1) {
+                func_09AB3460_game_task(D_09C121B0_game_task, (char *)&s->unk30);
+                s->unk50 = 0;
             }
             o->unk638 &= ~0x8000;
             o->vfunc_88(5, 3, 4);

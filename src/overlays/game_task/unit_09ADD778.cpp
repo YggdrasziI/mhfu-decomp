@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09ADD778_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* func_09ADD778_game_task: sets the halfwords at +0x35E and +0x2BA to 10,
@@ -19,13 +20,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Sub {
-    char pad00[0x10];
-    s32 w10;
-    s32 w14;
-    s32 w18;
-};
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
@@ -40,11 +34,11 @@ s32 func_09AC9558_game_task(Unk09AC46B0 *o);
 void func_09AC9608_game_task(Unk09AC46B0 *o);
 
 void func_09ADD778_game_task(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BC074_790 *s;
 
     o->unk35E = 10;
     o->unk2BA = 10;
-    s = (Sub *)o->unk790;
+    s = (Unk089BC074_790 *)o->unk790;
     func_09AC92B0_game_task(o, 0, 0);
     switch (o->unk1D5) {
     case 0:
@@ -60,12 +54,12 @@ void func_09ADD778_game_task(Unk09AC46B0 *o) {
         *(s32 *)&o->unk258 = 0x3DA3D70A;
         o->unk280 = 2;
         func_0886AB7C(D_08A62C7C, o);
-        s->w10 = 0;
-        s->w18 = 0;
+        s->unk10 = 0;
+        s->unk18 = 0;
         break;
     case 1:
-        s->w14 = o->unk1F4;
-        func_09AC8DE0_game_task(o, &s->w10);
+        s->unk14 = o->unk1F4;
+        func_09AC8DE0_game_task(o, &s->unk10);
         if (o->unk248 * o->unk258 >= 0.0f) {
             o->unk258 = 0.0f;
         }

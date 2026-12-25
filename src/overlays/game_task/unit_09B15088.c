@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B15088_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 /* func_09B15088_game_task: refreshes the state copy at +0x796 from +0x324;
@@ -20,12 +21,12 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_09B64480_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 
 void func_09B15088_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BC854_790 *s = (Unk089BC854_790 *)p->unk790;
 
-    if (p->unk324 != *(s16 *)(s + 6)) {
-        *(s16 *)(s + 6) = p->unk324;
+    if (p->unk324 != s->unk6) {
+        s->unk6 = p->unk324;
     }
-    switch (*(s16 *)(s + 6)) {
+    switch (s->unk6) {
     case 0x3F2:
         if (func_08864348(&p->unk80, 0, 12.0f)) {
             if (p->unk1E8 == 0x50) {

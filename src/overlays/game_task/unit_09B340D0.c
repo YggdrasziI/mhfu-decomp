@@ -4,6 +4,7 @@
  */
 #include "unk_monsters.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B340D0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -42,7 +43,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 void func_09B340D0_game_task(Unk09AC46B0 *p, u8 mode) {
-    char *e = p->unk790;
+    Unk089BCC44_790 *e = (Unk089BCC44_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -62,13 +63,13 @@ void func_09B340D0_game_task(Unk09AC46B0 *p, u8 mode) {
             if (!func_08864348(&p->unk80, 0, 120.0f)) {
                 break;
             }
-            vec_set((Vec *)(e + 0x20), p->unk200, p->unk204,
+            vec_set((Vec *)((char *)e + 0x20), p->unk200, p->unk204,
                     p->unk208, 1.0f);
-            *(f32 *)(e + 0x30) = 3000.0f;
-            *(u16 *)(e + 0x38) = p->unk29A;
-            *(u8 *)(e + 0x36) = 3;
-            func_09AB34A0_game_task(D_09C121B0_game_task, e + 0x20);
-            *(u8 *)(e + 0x4D) = 1;
+            e->unk30 = 3000.0f;
+            e->unk38 = p->unk29A;
+            e->unk36 = 3;
+            func_09AB34A0_game_task(D_09C121B0_game_task, (char *)e + 0x20);
+            e->unk4D = 1;
             break;
         case 2:
             if (!func_08864348(&p->unk80, 0, 50.0f)) {

@@ -1,5 +1,6 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 /* unit_09B04840: overlay game_task.ovl (ULES01213)
  *
@@ -60,7 +61,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09B04840_game_task(Unk09AC46B0 *p, s32 a, s32 b) {
-    char *s = p->unk790;
+    Unk089BC560_790 *s = (Unk089BC560_790 *)p->unk790;
 
     switch ((u16)a) {
     case 0:
@@ -72,7 +73,7 @@ void func_09B04840_game_task(Unk09AC46B0 *p, s32 a, s32 b) {
     case 1:
         switch ((u16)b) {
         case 0:
-            vec_copy((Vec *)((char *)p + 0x5D0), (Vec *)(s + 0x10));
+            vec_copy((Vec *)((char *)p + 0x5D0), (Vec *)&s->unk10);
             ((char *)p)[0x637] = 1;
             p->unk76C = dist_xz((Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
             break;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF0480_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 
@@ -10,13 +11,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
-
-struct Sub790 {
-    char pad0[0x20];
-    s32 w20;                /* 0x20 */
-    s32 w24;                /* 0x24 */
-    s32 w28;                /* 0x28 */
-};
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
@@ -37,7 +31,7 @@ void func_09AF0480_game_task(Unk09AC46B0 *o);
 }
 
 void func_09AF0480_game_task(Unk09AC46B0 *o) {
-    Sub790 *s = (Sub790 *)o->unk790;
+    Unk089BC26C_790 *s = (Unk089BC26C_790 *)o->unk790;
 
     if (o->unk1E8 == 0x22) {
         o->unk35E = 10;
@@ -54,12 +48,12 @@ void func_09AF0480_game_task(Unk09AC46B0 *o) {
         o->unk254 = -3.0f;
         *(s32 *)&o->unk250 = 0;
         *(s32 *)&o->unk258 = 0;
-        s->w20 = 0;
-        s->w28 = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
-        s->w24 = o->unk1F4;
-        func_09AC8DE0_game_task(o, &s->w20);
+        s->unk24 = o->unk1F4;
+        func_09AC8DE0_game_task(o, &s->unk20);
         if (o->unk204 < o->unk2CC) {
             o->unk1D5++;
             o->unk280 = 0;

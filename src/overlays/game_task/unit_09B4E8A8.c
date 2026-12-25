@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B4E8A8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -22,15 +23,15 @@ s16 func_09B4E2F0_game_task(Unk09AC46B0 *o);
 void func_08865E40(UnkObj_A *);
 
 void func_09B4E8A8_game_task(Unk09AC46B0 *o, s16 arg1) {
-    char *p = o->unk790;
+    Unk089BCD40_790 *p = (Unk089BCD40_790 *)o->unk790;
     f32 f;
 
-    *(u8 *)((char *)o + 0x7CA) = 1;
+    ((Unk089BCD40_790 *)o->unk790)->unk3A = 1;
     switch (o->unk1D5) {
     case 0:
         o->unk280 = 2;
         o->unk1D5 += 1;
-        *(f32 *)(p + 0x14) = 0.6f;
+        p->unk14 = 0.6f;
         o->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         if (arg1 == 0) {
             o->unk258 = 0.345f;
@@ -65,7 +66,7 @@ void func_09B4E8A8_game_task(Unk09AC46B0 *o, s16 arg1) {
     case 2:
         o->unk244 *= 0.7f;
         if (o->unk248 - o->unk258 <= 0.0f) {
-            *(f32 *)(p + 0x14) = 1.0f;
+            p->unk14 = 1.0f;
             func_08865E40((UnkObj_A *)o);
             func_09B4E768_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
             return;

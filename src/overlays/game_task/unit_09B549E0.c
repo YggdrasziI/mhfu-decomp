@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
@@ -51,7 +52,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 }
 
 void func_09B549E0_game_task(Unk09AC46B0 *o, s16 kind) {
-    char *s = o->unk790;
+    Unk089BCE3C_790 *s = (Unk089BCE3C_790 *)o->unk790;
     Entry *e;
     f32 f;
     f32 sp;
@@ -64,33 +65,33 @@ void func_09B549E0_game_task(Unk09AC46B0 *o, s16 kind) {
         (o->unk1D5)++;
         func_09AC5228_game_task((UnkObj_A *)o, 0x47, 0, 0);
         if (vec_dist((Vec *)&o->unk200, (Vec *)&o->unk5D0) <= 700.0f) {
-            *(s8 *)(s + 0x44) = o->unk322 & 1;
+            s->unk44 = o->unk322 & 1;
         } else {
-            *(s8 *)(s + 0x44) = (o->unk322 & 1) + 2;
+            s->unk44 = (o->unk322 & 1) + 2;
         }
-        *(s8 *)(s + 0x45) = 0;
-        e = D_09BF56E0_game_task[*(s8 *)(s + 0x44)] + *(s8 *)(s + 0x45);
+        s->unk45 = 0;
+        e = D_09BF56E0_game_task[s->unk44] + s->unk45;
         if (e != 0) {
-            *(s16 *)(s + 0x46) = e->frame;
-            *(u16 *)(s + 0x48) = e->kind;
-            *(f32 *)(s + 0x4C) = e->val;
+            s->unk46 = e->frame;
+            s->unk48 = e->kind;
+            s->unk4C = e->val;
         }
         switch (kind) {
         case 0:
-            *(u16 *)(s + 0x50) = 0x4000;
+            s->unk50 = 0x4000;
             break;
         case 1:
-            *(u16 *)(s + 0x50) = 0x5555;
+            s->unk50 = 0x5555;
             break;
         case 2:
-            *(u16 *)(s + 0x50) = 0x6AAB;
+            s->unk50 = 0x6AAB;
             break;
         }
         o->unk464 = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         break;
     case 1:
         if (!func_08864408(50.0f, &o->unk80, 0)) {
-            step = (u32)((f32)(u32)*(u16 *)(s + 0x50) / 25.0f * o->unk4B0);
+            step = (u32)((f32)(u32)s->unk50 / 25.0f * o->unk4B0);
             o->unk464 = *(u16 *)&o->unk464;
             diff = (u16)(o->unk464 - o->unk1F4);
             if (diff >= 0x8000) {
@@ -107,19 +108,19 @@ void func_09B549E0_game_task(Unk09AC46B0 *o, s16 kind) {
                 o->unk1F4 += step;
             }
         }
-        f = *(s16 *)(s + 0x46);
+        f = s->unk46;
         sp = o->unk4B0;
         if (sp != 1.0f && f == 2.0f) {
             f *= sp;
         }
         if (func_08864348(f, &o->unk80, 0)) {
-            func_09B66990_game_task(D_09C18FD0_game_task, o, 0, *(u16 *)(s + 0x48), *(f32 *)(s + 0x4C));
-            (*(s8 *)(s + 0x45))++;
-            e = D_09BF56E0_game_task[*(s8 *)(s + 0x44)] + *(s8 *)(s + 0x45);
+            func_09B66990_game_task(D_09C18FD0_game_task, o, 0, s->unk48, s->unk4C);
+            (s->unk45)++;
+            e = D_09BF56E0_game_task[s->unk44] + s->unk45;
             if (e != 0) {
-                *(s16 *)(s + 0x46) = e->frame;
-                *(u16 *)(s + 0x48) = e->kind;
-                *(f32 *)(s + 0x4C) = e->val;
+                s->unk46 = e->frame;
+                s->unk48 = e->kind;
+                s->unk4C = e->val;
             }
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
@@ -130,7 +131,7 @@ void func_09B549E0_game_task(Unk09AC46B0 *o, s16 kind) {
     case 2:
         if (func_08864348(60.0f, &o->unk80, 0)) {
             if ((s32)((o->unk638 & 0x20) != 0) == 0) {
-                *(u8 *)(s + 0x52) = 0;
+                s->unk52 = 0;
             }
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {

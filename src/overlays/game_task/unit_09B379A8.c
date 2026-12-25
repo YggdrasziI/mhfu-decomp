@@ -5,6 +5,7 @@
 #include "unk_monsters.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B379A8_game_task: when func_09B31CC8_game_task returns 0 calls
  * func_09B31A10_game_task(o, 0, 0); else steps the byte state at +0x1D5:
@@ -50,7 +51,7 @@ static inline void vec_set(char *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 void func_09B379A8_game_task(Unk09AC46B0 *o) {
-    char *p;
+    Unk089BCC44_790 *p;
     f32 t;
 
     if (func_09B31CC8_game_task((UnkObj_A *)o) == 0) {
@@ -67,13 +68,13 @@ void func_09B379A8_game_task(Unk09AC46B0 *o) {
         o->unk2BA = 2;
         func_09AC5228_game_task((UnkObj_A *)o, 4, 0, 0);
         if (o->unk579 <= 0) {
-            p = o->unk790;
-            vec_set(p + 0x20, o->unk200, o->unk204, o->unk208, 1.0f);
-            *(f32 *)((char *)o + 0x7C0) = 6000.0f;
-            *(u16 *)((char *)o + 0x7C8) = o->unk29A;
-            *(u8 *)((char *)o + 0x7C6) = 3;
-            func_09AB34A0_game_task(D_09C121B0_game_task, p + 0x20);
-            *(u8 *)(p + 0x4D) = 1;
+            p = (Unk089BCC44_790 *)o->unk790;
+            vec_set((char *)p + 0x20, o->unk200, o->unk204, o->unk208, 1.0f);
+            ((Unk089BCC44_790 *)o->unk790)->unk30 = 6000.0f;
+            ((Unk089BCC44_790 *)o->unk790)->unk38 = o->unk29A;
+            ((Unk089BCC44_790 *)o->unk790)->unk36 = 3;
+            func_09AB34A0_game_task(D_09C121B0_game_task, (char *)p + 0x20);
+            p->unk4D = 1;
         }
         break;
     case 1:

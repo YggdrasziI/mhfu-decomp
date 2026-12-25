@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AF4BC8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -16,7 +17,7 @@ extern void func_09B646B0_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09AF4288_game_task(Unk09AC46B0 *);
 
 void func_09AF4BC8_game_task(Unk09AC46B0 *o) {
-    char *p = o->unk790;
+    Unk089BC368_790 *p = (Unk089BC368_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -28,7 +29,7 @@ void func_09AF4BC8_game_task(Unk09AC46B0 *o) {
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
             o->unk414 = 110;
-            *(s16 *)(p + 0x4E) = 1;
+            p->unk4E = 1;
             func_09B646B0_game_task(D_09C18FD0_game_task, (UnkObj_A *)o, 0);
         }
         break;

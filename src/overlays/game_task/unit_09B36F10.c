@@ -6,6 +6,7 @@
 #include "unk_camera.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B36F10_game_task: calls func_088DCEBC, then when
  * func_09B31CC8_game_task returns 0 calls func_09B31A10_game_task(o, 0, 0);
@@ -59,7 +60,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 void func_09B36F10_game_task(Unk09AC46B0 *o, s32 a1) {
-    char *p = o->unk790;
+    Unk089BCC44_790 *p = (Unk089BCC44_790 *)o->unk790;
     Unk089CC438 *g;
     Vec v;
 
@@ -82,12 +83,12 @@ void func_09B36F10_game_task(Unk09AC46B0 *o, s32 a1) {
         } else {
             o->unk248 = 100.0f;
         }
-        *(s32 *)(p + 0x10) = o->unk1F0;
-        *(s32 *)(p + 0x14) = o->unk1F4;
-        *(s32 *)(p + 0x18) = 0;
+        p->unk10 = o->unk1F0;
+        p->unk14 = o->unk1F4;
+        p->unk18 = 0;
         break;
     case 1:
-        func_09AC8DE0_game_task((UnkObj_A *)o, p + 0x10);
+        func_09AC8DE0_game_task((UnkObj_A *)o, (char *)&p->unk10);
         func_09AD9A10_game_task((UnkObj_A *)o, 0x10, 2);
         if ((D_089CC438->unk1C & 7) == 0) {
             func_08812F90(D_089CBBE4, 5, (UnkObj_A *)o);

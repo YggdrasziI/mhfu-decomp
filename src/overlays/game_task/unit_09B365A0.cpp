@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B365A0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_nodes.h"
 
@@ -34,7 +35,7 @@ void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
 
 void func_09B365A0_game_task(Unk09AC46B0 *o, u8 kind) {
-    s32 *q = (s32 *)o->unk790;
+    Unk089BCC44_790 *q = (Unk089BCC44_790 *)o->unk790;
 
     if (func_09B31D00_game_task(o) == 0) {
         func_09B31A10_game_task((Unk09AC46B0 *)o, 0, 0);
@@ -93,9 +94,9 @@ void func_09B365A0_game_task(Unk09AC46B0 *o, u8 kind) {
                 o->unk254 = -5.5f;
                 break;
             }
-            q[4] = o->unk1F0;
-            q[5] = o->unk1F4;
-            q[6] = 0;
+            q->unk10 = o->unk1F0;
+            q->unk14 = o->unk1F4;
+            q->unk18 = 0;
             o->unk523 = 1;
         }
         break;
@@ -107,7 +108,7 @@ void func_09B365A0_game_task(Unk09AC46B0 *o, u8 kind) {
                 func_09B653C8_game_task(D_09C18FD0_game_task, o, 0x2B);
             }
         }
-        func_09AC8DE0_game_task(o, q + 4);
+        func_09AC8DE0_game_task(o, (s32 *)&q->unk10);
         if (o->unk204 <= o->unk2CC) {
             o->unk204 = o->unk2CC;
             o->unk1D5++;

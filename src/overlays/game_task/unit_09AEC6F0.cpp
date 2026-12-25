@@ -11,6 +11,7 @@
  * their offsets. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -20,15 +21,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Sub {
-    char pad00[0x20];
-    s32 w20; /* 0x20 */
-    s32 w24; /* 0x24 */
-    s32 w28; /* 0x28 */
-    char pad2C[0x40 - 0x2C];
-    f32 f40; /* 0x40 */
-};
-
 extern "C" {
 
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
@@ -37,9 +29,9 @@ void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 void func_09AF18D8_game_task(Unk09AC46B0 *o, f32 f);
 
 void func_09AEC6F0_game_task(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BC26C_790 *s;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BC26C_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -61,10 +53,10 @@ void func_09AEC6F0_game_task(Unk09AC46B0 *o) {
         func_09AF18D8_game_task(o, 8.0f);
         break;
     case 2:
-        s->w20 = 0;
-        s->w24 = o->unk1F4;
-        s->w28 = 0;
-        func_09AC8DE0_game_task(o, &s->w20);
+        s->unk20 = 0;
+        s->unk24 = o->unk1F4;
+        s->unk28 = 0;
+        func_09AC8DE0_game_task(o, &s->unk20);
         if (o->unk244 < 0.0f) {
             if (o->unk204 < o->unk2CC) {
                 o->unk1D5++;

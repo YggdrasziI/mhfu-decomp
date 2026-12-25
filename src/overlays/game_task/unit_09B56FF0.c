@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B56FF0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B56FF0_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -21,7 +22,7 @@ u8 func_09B56FF0_game_task(Unk09AC46B0 *self, u8 flag) {
         }
         break;
     case 2:
-        if (*(s8 *)((char *)self + 0x7E2) != 0) {
+        if ((s8)((Unk089BCE3C_790 *)self->unk790)->unk52 != 0) {
             return 1;
         }
         break;

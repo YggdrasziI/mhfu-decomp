@@ -13,6 +13,7 @@
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -246,16 +247,16 @@ static inline void parts(VObj *o) {
 #pragma optimize_for_size off
 
 void func_09B30C98_game_task(VObj *o, s32 a1, u16 a2, u8 a3) {
-    u8 *p;
+    Unk089BCC44_790 *p;
     u8 save;
     f32 f;
     u16 v;
 
-    p = (u8 *)o + 0x790;
+    p = (Unk089BCC44_790 *)((char *)o + 0x790);
     save = 0;
     if (o->b7DD != 0) {
         func_09AB3460_game_task(D_09C121B0_game_task, (char *)p + 0x20);
-        p[0x4D] = 0;
+        p->unk4D = 0;
     }
     if (o->b6DB != 0) {
         func_09AD0FA8_game_task((UnkObj_A *)o);
@@ -269,7 +270,7 @@ void func_09B30C98_game_task(VObj *o, s32 a1, u16 a2, u8 a3) {
         switch ((u16)a2) {
         case 1:
             if (a3 == 0) {
-                save = p[0x4C];
+                save = p->unk4C;
             }
             if (o->b4B9 != 0) {
                 a2 = 6;
@@ -316,16 +317,16 @@ void func_09B30C98_game_task(VObj *o, s32 a1, u16 a2, u8 a3) {
         case 0x21:
             switch ((u16)a2) {
             case 0x1C:
-                p[0x5A] = 1;
+                p->unk5A = 1;
                 break;
             case 0x1D:
-                p[0x5A] = 2;
+                p->unk5A = 2;
                 break;
             case 0x1E:
-                p[0x5A] = 3;
+                p->unk5A = 3;
                 break;
             case 0x1F:
-                p[0x5A] = 4;
+                p->unk5A = 4;
                 break;
             }
             parts(o);
@@ -364,9 +365,9 @@ void func_09B30C98_game_task(VObj *o, s32 a1, u16 a2, u8 a3) {
         case 0x10:
         case 0x11:
             if (func_09AD8848_game_task(o, a3) != 0) {
-                p[0x4C]++;
+                p->unk4C++;
             }
-            save = p[0x4C];
+            save = p->unk4C;
             break;
         case 8:
             if (o->b6DB != 0 && o->h50A != 3) {
@@ -591,7 +592,7 @@ void func_09B30C98_game_task(VObj *o, s32 a1, u16 a2, u8 a3) {
         }
         break;
     }
-    p[0x4C] = save;
+    p->unk4C = save;
     func_09AC8690_game_task((UnkObj_A *)o, a1, a2, a3);
 }
 

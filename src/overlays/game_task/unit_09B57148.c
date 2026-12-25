@@ -4,6 +4,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B57148_game_task: refreshes +0x40C when func_08865BAC accepts the
  * object, copies the state at +0x324 to +0x790+6 and dispatches
@@ -24,15 +25,15 @@ extern s32 func_09ACB520_game_task(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 #define PICK(a, b, c, d) func_0888553C(D_08A62D8C, a, b, c, d)
 
 void func_09B57148_game_task(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BCF38_790 *s = (Unk089BCF38_790 *)p->unk790;
 
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
     }
-    if (p->unk324 != *(s16 *)(s + 6)) {
-        *(s16 *)(s + 6) = p->unk324;
+    if (p->unk324 != s->unk6) {
+        s->unk6 = p->unk324;
     }
-    switch (*(s16 *)(s + 6)) {
+    switch (s->unk6) {
     case 0x3E9:
         func_09ACB520_game_task(p, 0x40, PICK(11, 2, 11, 2), 0x15);
         func_09ACB520_game_task(p, 0x48, 0x1C, 0x8);

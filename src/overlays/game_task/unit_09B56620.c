@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B56620_game_task (game_task.ovl, ULES01213): copies the motion id
  * at +0x324 to +0x796, then fires the effects of that motion at given
@@ -63,16 +64,16 @@ static inline u8 key_scaled(Unk09AC46B0 *o, f32 f) {
 #define KEY(k) func_08864348(&o->unk80, 0, k)
 
 void func_09B56620_game_task(Unk09AC46B0 *o) {
-    char *s;
+    Unk089BCE3C_790 *s;
     Vec p;
     Vec v;
     f32 sc;
 
-    s = o->unk790;
-    if (o->unk324 != *(s16 *)&o->unk790[6]) {
-        *(s16 *)(s + 6) = o->unk324;
+    s = (Unk089BCE3C_790 *)o->unk790;
+    if (o->unk324 != ((Unk089BCE3C_790 *)o->unk790)->unk6) {
+        s->unk6 = o->unk324;
     }
-    switch (*(s16 *)(s + 6)) {
+    switch (s->unk6) {
     case 0x3EF:
     case 0x3F0:
         if (KEY(8.0f)) {

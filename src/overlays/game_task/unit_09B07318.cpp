@@ -11,25 +11,13 @@
  * VObj is a placeholder class.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef float f32;
-
-struct Sub {
-    char pad00[0x20];
-    f32 f20;           /* 0x20 */
-    f32 f24;           /* 0x24 */
-    f32 f28;           /* 0x28 */
-    char pad2C[0x6E - 0x2C];
-    u8 b6E;            /* 0x6E */
-    char pad6F[0x74 - 0x6F];
-    s32 w74;           /* 0x74 */
-    char pad78[0x82 - 0x78];
-    u8 b82;            /* 0x82 */
-};
 
 extern "C" {
 void func_09AC6A60_game_task(Unk09AC46B0 *p);
@@ -40,10 +28,10 @@ void func_09ACD2B0_game_task(Unk09AC46B0 *p);
 }
 
 extern "C" void func_09B07318_game_task(Unk09AC46B0 *p) {
-    Sub *sub;
+    Unk089BC65C_790 *sub;
     s16 v;
 
-    sub = (Sub *)p->unk790;
+    sub = (Unk089BC65C_790 *)p->unk790;
     func_09AC6A60_game_task(p);
     func_09AC8EE0_game_task(p, 1, 0, 0);
     p->unk280 = 0;
@@ -52,10 +40,10 @@ extern "C" void func_09B07318_game_task(Unk09AC46B0 *p) {
     p->unk2E4 = v;
     p->unk41E = v;
     p->unk4B6 = 0;
-    sub->b6E = 0;
+    sub->unk6E = 0;
     p->vfunc_F4();
     func_09ACF500_game_task(p);
-    sub->b82 = 0;
+    sub->unk82 = 0;
     switch (p->unk492) {
     case 1:
         p->unk4B4 = 5;
@@ -63,12 +51,12 @@ extern "C" void func_09B07318_game_task(Unk09AC46B0 *p) {
         p->vfunc_88(0, 10, 0);
         break;
     }
-    p->unk200 = sub->f20;
-    p->unk204 = sub->f24;
-    p->unk208 = sub->f28;
+    p->unk200 = sub->unk20;
+    p->unk204 = sub->unk24;
+    p->unk208 = sub->unk28;
     p->unk210 = p->unk200;
     p->unk214 = p->unk204;
     p->unk218 = p->unk208;
-    p->unk1F4 = sub->w74;
+    p->unk1F4 = sub->unk74;
     p->unk4B5 = 0;
 }

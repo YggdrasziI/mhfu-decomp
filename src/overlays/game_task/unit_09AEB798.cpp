@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AEB798_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09AEB798_game_task (game_task.ovl, ULES01213)
  *
@@ -76,7 +77,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 void func_09AEB798_game_task(Unk09AC46B0 *o)
 {
-    char *s = o->unk790;
+    Unk089BC26C_790 *s = (Unk089BC26C_790 *)o->unk790;
     f32 lim;
 
     switch (o->unk1D5) {
@@ -101,7 +102,7 @@ void func_09AEB798_game_task(Unk09AC46B0 *o)
         if (!(dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) <= 300.0f) && --o->unk414 > 0) {
             goto move;
         }
-        if (--*(u8 *)(s + 7) <= 0) {
+        if (--s->unk7 <= 0) {
             o->unk1D5++;
             func_09AE93E8_game_task(o);
         } else {
@@ -112,10 +113,10 @@ void func_09AEB798_game_task(Unk09AC46B0 *o)
         }
     move:
         func_09AD9B50_game_task(o, 0x200, 0);
-        func_09ACF980_game_task(o, (u32 *)(s + 0x20), 0.0f, 0.0f);
-        *(s32 *)(s + 0x24) = o->unk1F4;
-        *(s32 *)(s + 0x28) = 0;
-        func_09AC8CF8_game_task(o, (u32 *)(s + 0x20));
+        func_09ACF980_game_task(o, (u32 *)&s->unk20, 0.0f, 0.0f);
+        s->unk24 = o->unk1F4;
+        s->unk28 = 0;
+        func_09AC8CF8_game_task(o, (u32 *)&s->unk20);
         func_09AF1808_game_task(o, 8.0f);
         break;
     }

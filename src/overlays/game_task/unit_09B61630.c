@@ -7,6 +7,7 @@
 #include "unk_player.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -24,7 +25,7 @@ extern s32 func_09B61C20_game_task(Unk09AC46B0 *);
 void func_09B61630_game_task(Unk09AC46B0 *p) {
     UnkObj_A *r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
-    *(u8 *)((char *)p + 0x7F6) = 0;
+    ((Unk089BD130_790 *)p->unk790)->unk66 = 0;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 = p->unk1D5 + 1;
