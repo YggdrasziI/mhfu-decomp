@@ -212,7 +212,7 @@ static inline u16 conv_id2(u16 id) {
     return base_id2(id);
 }
 
-static inline u16 cur_map(char *g) { return *(u16 *)(g + 0x6AF0E); }
+static inline u16 cur_map(Unk089CC438 *g) { return g->unk6AF0E; }
 
 static inline u8 get_b568(Obj *o) {
     return o->b568;
@@ -288,7 +288,7 @@ char *func_09ABBC90_game_task(Obj *o, u8 *cmd) {
     recs = hdr->recs;
     items = recs[get_b568(o)].items;
     found = 0;
-    if (o->h29A != cur_map((char *)D_089CC438)) {
+    if (o->h29A != cur_map(D_089CC438)) {
         sel = n = recs[get_b568(o)].h2;
         best = -100.0f;
         for (i = 0; n = recs[get_b568(o)].h2, i < n; i++, items++) {

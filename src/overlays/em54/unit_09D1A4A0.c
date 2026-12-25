@@ -71,8 +71,8 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 void func_09D1A4A0_em54(char *o, Obj *s, s32 kind, s32 b8B) {
@@ -81,7 +81,7 @@ void func_09D1A4A0_em54(char *o, Obj *s, s32 kind, s32 b8B) {
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 
-    if ((s32)(s->h18 == cur_id((char *)D_089CC438)) != 0) {
+    if ((s32)(s->h18 == cur_id(D_089CC438)) != 0) {
         mem = func_08859B44(&D_09C18FD0->unk5000, 0x2E0, 0x10);
         p = (Obj *)(mem != 0 ? make(mem) : 0);
         if (p != 0) {

@@ -195,15 +195,15 @@ static inline void move_node(char *o, char *e, Row *row) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline void hit_step(char *o, char *e) {
     switch (*(u8 *)(e + 0x26)) {
     case 0:
         *(u8 *)(e + 0x26) += 1;
-        if (*(u8 *)(o + 0xE0) == 0 && *(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) {
+        if (*(u8 *)(o + 0xE0) == 0 && *(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
             func_09C859A8((Vec *)(o + 0x40), (s32 *)(o + 0x90), (Vec *)(o + 0x50), 4, 0);
         }
         break;

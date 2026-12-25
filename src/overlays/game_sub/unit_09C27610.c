@@ -54,7 +54,7 @@ void func_09C27610_game_sub(void)
     s32 k;
     u64 v;
 
-    rec = (char *)D_089CC438 + 0x69BEC;
+    rec = (char *)&D_089CC438->unk4A0.unk6974C;
     i = 0;
     do {
         if (D_089CC438->unk4A0.unk69D08[i] != 0) {
@@ -65,7 +65,7 @@ void func_09C27610_game_sub(void)
                 g = D_089CC438;
                 v = *(u64 *)(k + (s32)g);
                 if ((v & mask) != 0) {
-                    sprintf(buf, func_09A7B790(D_09B22D70, D_09B05D02), func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]), func_0885151C(g, D_089AD120[j]));
+                    sprintf(buf, func_09A7B790(D_09B22D70, D_09B05D02), func_09A7B790(D_09B22D70, D_09B05300[(u8)rec[1]]), func_0885151C((Unk089CC438 *)g, D_089AD120[j]));
                     func_08830850(D_089CBBEC, buf);
                 }
                 j++;

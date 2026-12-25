@@ -84,7 +84,7 @@ void func_08847CB0(Unk089CBBEC *arg0) {
         } else {
             mask = -1;
         }
-        func_0882FC50(arg0, D_0893B6FC, func_0885151C(g, D_089AC854[0]), 0xFF);
+        func_0882FC50(arg0, D_0893B6FC, func_0885151C((Unk089CC438 *)g, D_089AC854[0]), 0xFF);
         for (i = 0; i < 32; i++) {
             func_0882D6F0(arg0, (i & 7) * 28 + 0xE8, (i >> 3) * 24 + 0x38, 0x16, 0x16, 0, 0, 0);
         }

@@ -111,8 +111,8 @@ static inline void set_pm(Obj *o, PMF pm) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -220,7 +220,7 @@ void func_09B87720_game_task(Obj *o) {
         o->velY += o->accY;
         y = func_09C3DA00(D_09D1A060, &o->pos);
         if (--o->timer <= 0 || o->pos.y < y) {
-            if (o->id == cur_id((char *)D_089CC438)) {
+            if (o->id == cur_id(D_089CC438)) {
                 func_09C752D0(&o->pos, 0, 1.0f);
                 func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);
             }
@@ -307,7 +307,7 @@ void func_09B87B08_game_task(Obj *o) {
         o->velY += o->accY;
         y = func_09C3DA00(D_09D1A060, &o->pos);
         if (--o->timer <= 0 || o->pos.y < y) {
-            if (o->id == cur_id((char *)D_089CC438)) {
+            if (o->id == cur_id(D_089CC438)) {
                 switch (o->kind) {
                 case 4:
                     func_09C752D0(&o->pos, 0, 1.0f);
@@ -333,7 +333,7 @@ void func_09B87B08_game_task(Obj *o) {
         break;
     case 3:
         if (--o->timer <= 0) {
-            if (o->id == cur_id((char *)D_089CC438)) {
+            if (o->id == cur_id(D_089CC438)) {
                 if (o->kind == 6) {
                     func_09C752D0(&o->pos, 0, 1.0f);
                     func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);
@@ -349,7 +349,7 @@ void func_09B87B08_game_task(Obj *o) {
     case 4:
         func_09AB9FC8_game_task((UnkObj_A *)e, *(u8 *)(e + 0x542), &target, 0);
         if (vec_dist(&o->pos, &target) <= 150.0f) {
-            if (o->id == cur_id((char *)D_089CC438)) {
+            if (o->id == cur_id(D_089CC438)) {
                 if (o->kind == 8) {
                     func_09C752D0(&o->pos, 0, 1.0f);
                     func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);
@@ -361,7 +361,7 @@ void func_09B87B08_game_task(Obj *o) {
             set_pm(o, &Obj::v8);
             return;
         } else if (--o->timer <= 0) {
-            if (o->id == cur_id((char *)D_089CC438)) {
+            if (o->id == cur_id(D_089CC438)) {
                 if (o->kind == 8) {
                     func_09C752D0(&o->pos, 0, 1.0f);
                     func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);

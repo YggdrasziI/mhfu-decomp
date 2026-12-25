@@ -84,7 +84,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_08890E38(Unk08A631A8 *, s32);
 extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
-extern void func_09A6BC48_lobby_task(char *, char *);
+extern void func_09A6BC48_lobby_task(char *, Unk089CC438 *);
 extern void func_09A6BC60_lobby_task(char *);
 extern void func_09C23B20(Unk09CFBBC8 *, s8, s8, u8);
 
@@ -99,11 +99,11 @@ static inline s8 find_free2(char *t) {
     return -1;
 }
 
-static inline s8 find_free(char *g) {
+static inline s8 find_free(Unk089CC438 *g) {
     u8 i;
 
     for (i = 0; i < 13; i++) {
-        if (*(s8 *)(g + i * 0x70 + 0x69BEC) == 0) {
+        if (*(s8 *)((char *)g + i * 0x70 + 0x69BEC) == 0) {
             return i;
         }
     }
@@ -129,14 +129,14 @@ void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
         y = box.y;
         ids = D_09B05D90_lobby_task;
         for (i = 0; i < 2; i++, y += box.h, ids++) {
-            if (i == 0 && find_free2((char *)D_089CC438 + 0x69BEC) == -1) {
+            if (i == 0 && find_free2((char *)&D_089CC438->unk4A0.unk6974C) == -1) {
                 col = 9;
             } else {
                 col = 0;
             }
             func_088915B0(D_08A631A8, box.x, y, col, func_09A7B790_lobby_task(D_09B22D70_lobby_task, *ids));
         }
-        if (*(s8 *)(obj + 9) == 0 && find_free((char *)D_089CC438) == -1) {
+        if (*(s8 *)(obj + 9) == 0 && find_free(D_089CC438) == -1) {
             func_09A6BBC8_lobby_task(obj, 0x13, 0);
             return;
         }
@@ -172,7 +172,7 @@ void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
         for (j = 0; j < *(s8 *)(obj + 4); j++, y2 += box.h) {
             func_08891474(D_08A631A8, box.x, y2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(obj + j + 0xC)].unk1]));
         }
-        func_09A6BC48_lobby_task(obj, (char *)&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(*(s8 *)(obj + 8) + (s32)obj + 0xC)]);
+        func_09A6BC48_lobby_task(obj, (Unk089CC438 *)(&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(*(s8 *)(obj + 8) + (s32)obj + 0xC)]));
         func_09A6BC60_lobby_task(obj);
         if (*(u8 *)(obj + 0xB) & 4) {
             if (*(s8 *)(obj + 9) == 0) {

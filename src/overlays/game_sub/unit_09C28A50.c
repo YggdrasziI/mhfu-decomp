@@ -23,7 +23,7 @@ s32 func_09C28A50_game_sub(Unk09CFBBC8 *a0, char *e)
     s32 j;
     char *q;
 
-    p = (char *)D_089CC438 + 0x69BEC;
+    p = (char *)&D_089CC438->unk4A0.unk6974C;
     i = 0;
     do {
         if (*(s8 *)p != 0 && memcmp(p + 0x60, e + 0x60, 0x10) == 0) {
@@ -32,7 +32,7 @@ s32 func_09C28A50_game_sub(Unk09CFBBC8 *a0, char *e)
         i++;
         p += 0x70;
     } while (i < 13);
-    q = (char *)D_089CC438 + 0x696FC;
+    q = (char *)&D_089CC438->unk4A0.unk69254.unk8;
     j = 0;
     do {
         if (*(s8 *)q != 0 && memcmp(q + 0x60, e + 0x60, 0x10) == 0) {

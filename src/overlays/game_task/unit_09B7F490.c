@@ -60,8 +60,8 @@ static inline s32 is_own(char *self) {
     return *(u16 *)(self + 0x18) == g->unk6AF0E;
 }
 
-static inline u16 own_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 own_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline void play(char *o, s32 id, s32 a4, Vec *pos, s32 a6) {
@@ -346,7 +346,7 @@ void func_09B7F490_game_task(char *self, s32 arg1, Vec *pos) {
         if (is_own(self)) {
             play(OWNER, 0x25, 0, POS, 0xE);
         }
-        if ((s32)(*(u16 *)(self + 0x18) == own_id((char *)D_089CC438)) == 1) {
+        if ((s32)(*(u16 *)(self + 0x18) == own_id(D_089CC438)) == 1) {
             switch (KIND) {
             case 36:
             case 37:

@@ -83,8 +83,8 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     }
 }
 
-static inline u8 is_cur(u16 id, char *g) {
-    return id == *(u16 *)(g + 0x6AF0E);
+static inline u8 is_cur(u16 id, Unk089CC438 *g) {
+    return id == g->unk6AF0E;
 }
 
 void func_09B6AAF0_game_task(char *o, char *arg1) {
@@ -101,7 +101,7 @@ void func_09B6AAF0_game_task(char *o, char *arg1) {
     u16 k;
     s16 id;
 
-    if (is_cur(*(u16 *)(o + 0x18), (char *)D_089CC438) == 0) {
+    if (is_cur(*(u16 *)(o + 0x18), D_089CC438) == 0) {
         return;
     }
     mdl = D_09D19760->unk19040[0];

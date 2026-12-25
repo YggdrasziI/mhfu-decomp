@@ -90,7 +90,7 @@ extern "C" void func_09A61818_game_task(Unk09A44C5C *arg0) {
                 if ((bool)(q->unk6AF14 & 4) != 0) {
                     *((char *)q + 0x70000 - 0x515C) = 1;
                     func_0887EA88(D_08A62CB4);
-                } else if (func_08855410(q) != 0) {
+                } else if (func_08855410((Unk089CC438 *)q) != 0) {
                     func_0887EB20(D_08A62CB4);
                 } else {
                     func_088741D4(D_08A62CB4);

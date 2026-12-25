@@ -69,7 +69,7 @@ extern u8 func_09C1E2C0_game_sub(Unk09CFB898 *, s32);
 
 s32 func_09C1B8C0_game_sub(Unk09CFB898 *a0, Rec *a1, s32 a2)
 {
-    Tbl *s = (Tbl *)((char *)D_089CC438 + 0x696F4);
+    Tbl *s = (Tbl *)(&D_089CC438->unk4A0.unk69254);
     s32 n = func_09C1F2A0_game_sub(a0);
     s32 i;
 

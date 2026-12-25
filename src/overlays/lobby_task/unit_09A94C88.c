@@ -24,7 +24,7 @@ extern u16 func_09C2ABC8(Unk09CFBBF0 *);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 
 void func_09A94C88_lobby_task(Unk09B22D70_12C5C *arg0) {
-    char *p = (char *)D_089CC438 + 0x6A360;
+    char *p = (char *)&D_089CC438->unk4A0.unk69EC0;
     s32 pts;
     s8 r;
     s32 i;

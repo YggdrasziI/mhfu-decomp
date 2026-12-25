@@ -128,8 +128,8 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline f32 abs_vfpu(f32 x) {
@@ -240,7 +240,7 @@ void func_09D50308_em75(Obj *o) {
     o->hC2 = 0;
     switch (o->kind) {
     case 1:
-        if ((s32)(o->h18 == cur_id((char *)D_089CC438)) == 1) {
+        if ((s32)(o->h18 == cur_id(D_089CC438)) == 1) {
             o->u.hit.h2 = 0;
             o->u.hit.b4 = 0;
             o->u.hit.h0 = e->unk324;

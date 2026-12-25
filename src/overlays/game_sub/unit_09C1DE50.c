@@ -1,6 +1,7 @@
 /* unit_09C1DE50: 0x09C1DE50-0x09C1DFD0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1DE50_game_sub.
  */
+#include "unk_game.h"
 #include "unk_village.h"
 #include "unk_main.h"
 
@@ -20,7 +21,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern s8 D_09CCF528_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -39,7 +40,7 @@ void func_09C1DE50_game_sub(Unk09CFB898 *p)
 
     n = 0;
     for (i = 0, off = 0, q = (u8 *)p; i < 5; i++, off += 0x70, q += 0xC) {
-        r = D_089CC438 + off + 0x696FC;
+        r = (char *)((char *)D_089CC438) + off + 0x696FC;
         if (q[0xC] == 1) {
             if (r[3] < 4) {
                 lv = r[0xA];
@@ -59,8 +60,8 @@ void func_09C1DE50_game_sub(Unk09CFB898 *p)
                     t++;
                 } while (j < 3);
                 if (j >= 3) j = 2;
-                D_089CC438[n + 0x70000 - 0x66BE] = r[7 + j];
-                D_089CC438[n + 0xA9] = r[7 + j];
+                D_089CC438->unk4A0.unk69254.unk24E[n] = r[7 + j];
+                D_089CC438->unk30[0].unk79[n] = r[7 + j];
                 p->unkDD[n] = i;
                 n++;
             }

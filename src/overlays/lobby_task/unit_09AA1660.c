@@ -20,7 +20,7 @@ extern s16 func_08850EC4(Unk089CC438 *);
 s32 func_09AA1660_lobby_task(Unk09B23698 *arg0, u16 arg1, u16 arg2) {
     Unk089CC438 *g = D_089CC438;
     Unk089CC438_4C0 *p = (Unk089CC438_4C0 *)g->unk4A0.unkA8;
-    s32 n = func_08850EC4(g);
+    s32 n = func_08850EC4((Unk089CC438 *)g);
     s32 count = 0;
     s32 i;
 

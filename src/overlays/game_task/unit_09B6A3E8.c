@@ -119,8 +119,8 @@ static inline void rot_xyz(Mtx *m, f32 x, f32 y, f32 z) {
     rot_z(m, z);
 }
 
-static inline u8 is_cur(u16 id, char *g) {
-    return id == *(u16 *)(g + 0x6AF0E);
+static inline u8 is_cur(u16 id, Unk089CC438 *g) {
+    return id == g->unk6AF0E;
 }
 
 static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
@@ -142,7 +142,7 @@ void func_09B6A3E8_game_task(char *o, char *arg1) {
     u8 *p;
     u8 *e;
 
-    if (is_cur(*(u16 *)(o + 0x18), (char *)D_089CC438) == 0) {
+    if (is_cur(*(u16 *)(o + 0x18), D_089CC438) == 0) {
         return;
     }
     w = D_09D19760->unk19040[0];

@@ -99,7 +99,7 @@ extern void func_088988EC(Unk09A0B544 *);
 extern void func_08898948(Unk09A0B544 *);
 extern void func_08899874(Unk09A0B544 *, s32);
 extern void func_0889990C(Unk09A0B544 *, s8);
-extern void func_08899954(Unk09A0B544 *, char *, char *, s32);
+extern void func_08899954(Unk09A0B544 *, Unk089CC438 *, char *, s32);
 extern void func_08899BB0(Unk09A0B544 *);
 extern void func_08899BCC(Unk09A0B544 *);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
@@ -279,7 +279,7 @@ extern "C" void func_09A60710_arcade_task(C *self) {
         }
         break;
     case 7:
-        func_08899954(D_09A0B544, (char *)&D_089CC438->unk4A0, (char *)D_089CC438 + 0x40, 0x7C);
+        func_08899954(D_09A0B544, (Unk089CC438 *)(&D_089CC438->unk4A0), (char *)D_089CC438->unk30[0].unk10, 0x7C);
         self->stateNext = 8;
         break;
     case 8:

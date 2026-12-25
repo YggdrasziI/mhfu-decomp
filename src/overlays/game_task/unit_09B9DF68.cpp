@@ -80,8 +80,8 @@ static inline void set_pmf3(char *o) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -171,7 +171,7 @@ void func_09B9DF68_game_task(char *o) {
         *(f32 *)(o + 0xA4) += *(f32 *)(o + 0xB4);
         ground = func_09C3DA00(D_09D1A060, (Vec *)(o + 0x40));
         if (--*(s16 *)(o + 0xC2) <= 0 || *(f32 *)(o + 0x44) < ground) {
-            if (*(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) {
+            if (*(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
                 func_09C752D0((Vec *)(o + 0x40), 0, 1.0f);
                 func_09B642D0_game_task(D_09C18FD0_game_task, *(char **)(o + 0x10), (Vec *)(o + 0x40), 0x37,
                                         *(u16 *)(o + 0x18), *(u8 *)(o + 0xE0));

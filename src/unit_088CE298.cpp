@@ -139,7 +139,7 @@ void func_088CE298(char *arg0) {
     func_09C57BA0(arg0, 1);
     func_088D897C(arg0);
     if ((*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 1) {
-        func_088DA974((Unk088CE05C *)arg0, (char *)D_089CC438 + 0x6AC3E, 0xFF);
+        func_088DA974((Unk088CE05C *)arg0, (char *)&D_089CC438->unk4A0.unk6A79E, 0xFF);
     } else {
         func_088DA974((Unk088CE05C *)arg0, p->unk15, 0xFF);
     }

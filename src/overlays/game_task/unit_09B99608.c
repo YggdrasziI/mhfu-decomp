@@ -39,8 +39,8 @@ extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
 extern void func_09C8AAF8(Vec *, s32, s32, f32);
 
-static inline u8 same_id(char *g, u16 id) {
-    return id == *(u16 *)(g + 0x6AF0E);
+static inline u8 same_id(Unk089CC438 *g, u16 id) {
+    return id == g->unk6AF0E;
 }
 
 #define EFFECT(n, v, k) func_09ACB3E0_game_task((UnkObj_A *)p, n, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284((UnkObj_A *)p), 0, v, k)
@@ -52,7 +52,7 @@ void func_09B99608_game_task(char *o, s32 mode, Vec *v)
 {
     char *p = OWNER;
 
-    if (same_id((char *)D_089CC438, *(u16 *)(o + 0x18))) {
+    if (same_id(D_089CC438, *(u16 *)(o + 0x18))) {
         switch (*(u8 *)(o + 0xD)) {
         case 2:
             EFFECT(0xF, v, 3);

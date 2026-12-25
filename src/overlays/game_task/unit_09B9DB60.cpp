@@ -61,8 +61,8 @@ static inline void set_pmf2(char *o) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 void func_09B9DB60_game_task(char *o) {
@@ -92,13 +92,13 @@ void func_09B9DB60_game_task(char *o) {
         if (*(s16 *)(o + 0xC2) >= 0x3C) {
             *(u8 *)(o + 0x89) += 1;
             *(u8 *)(o + 0x8A) = 0xF;
-            if (*(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) {
+            if (*(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
                 func_08883B54(D_08A62D8C, 1, 0x24, 0, *(u8 *)(o + 0xC), 0, (Vec *)(o + 0x40), 1, 0, 0, 0);
             }
         }
     case 2:
         if (++*(s16 *)(o + 0xC2) > 0x153 || func_09A878E8_game_task(owner) != 1) {
-            if (*(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) {
+            if (*(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
                 func_09C752D0((Vec *)(o + 0x40), 0, 1.0f);
                 if (*(u8 *)(o + 0xD) == 1) {
                     func_09B642D0_game_task(D_09C18FD0_game_task, *(char **)(o + 0x10), (Vec *)(o + 0x40), 0x38,
@@ -120,7 +120,7 @@ void func_09B9DB60_game_task(char *o) {
         } else if (--*(u8 *)(o + 0x8B) == 0) {
             *(s16 *)(o + 0xC4) = 0x140 - *(s16 *)(o + 0xC2);
         }
-        if (*(u16 *)(o + 0x18) == cur_id((char *)D_089CC438) && *(s16 *)(o + 0xC2) >= 0x3C) {
+        if (*(u16 *)(o + 0x18) == cur_id(D_089CC438) && *(s16 *)(o + 0xC2) >= 0x3C) {
             if (*(s16 *)(o + 0xC2) & 1) {
                 func_09C58C50(0xC000, 0, 2, (Vec *)(o + 0x40), 1.0f);
             }

@@ -308,12 +308,12 @@ static inline u16 heading(Vec *d) {
 
 #define RAD(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline u8 is_local(Obj *o) {
-    return o->id == cur_id((char *)D_089CC438);
+    return o->id == cur_id(D_089CC438);
 }
 
 static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {

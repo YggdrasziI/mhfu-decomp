@@ -93,14 +93,14 @@ static inline u8 busy(void) {
 }
 
 /* 1 when the entry is the one selected by the byte at +0x6992F. */
-static inline u8 is_selected(char *g, char *e) {
-    if (*(u8 *)(g + 0x6992C) == 1 && *(s8 *)e != 0) {
-        u8 b = *(u8 *)(g + 0x6992F);
+static inline u8 is_selected(Unk089CC438 *g, char *e) {
+    if (g->unk4A0.unk69254.unk238 == 1 && *(s8 *)e != 0) {
+        u8 b = g->unk4A0.unk69254.unk23B;
 
         if ((s8)b == -1) {
             return 0;
         }
-        if (memcmp(g + b * 0x70 + 0x6975C, e + 0x60, 0x10) == 0) {
+        if (memcmp((char *)g + b * 0x70 + 0x6975C, e + 0x60, 0x10) == 0) {
             return 1;
         }
     }
@@ -175,7 +175,7 @@ extern "C" void func_09A73660_lobby_task(Unk09A0FDC4 *arg0) {
 
             for (i = 0; i < 5; i++) {
                 if (D_089CC438->unk4A0.unk69254.unk8[i].unk0 == 4) {
-                    if (is_selected((char *)D_089CC438, (char *)&D_089CC438->unk4A0.unk69254.unk8[i]) == 1) {
+                    if (is_selected(D_089CC438, (char *)&D_089CC438->unk4A0.unk69254.unk8[i]) == 1) {
                         func_088571E8(D_089CC438);
                     }
                     func_088571F8(D_089CC438, (s8 *)&D_089CC438->unk4A0.unk69254.unk8[i]);

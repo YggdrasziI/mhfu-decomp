@@ -120,7 +120,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 void func_09C6BCC8_game_sub(Ent *ent, u8 a, s32 b) {
     Obj *o;
     Unk09D19760 *g;
-    u8 *h;
+    Unk089CC438 *h;
     Vec v;
 
     if (ent != 0) {
@@ -143,9 +143,9 @@ void func_09C6BCC8_game_sub(Ent *ent, u8 a, s32 b) {
             o->flags |= 4;
             if (a == 3) {
                 o->b40 = o->ent->h1E6;
-                h = (u8 *)D_089CC438;
-                if ((s32)(ent->h1E6 == h[0x28]) == 1) {
-                    h[0x38D]++;
+                h = D_089CC438;
+                if ((s32)(ent->h1E6 == ((u8 *)h)[0x28]) == 1) {
+                    ((u8 *)h)[0x38D]++;
                 }
                 o->rec.f1F0 = 0x459C4000;
                 vec_set(&o->rec.pos, o->pos.x, o->pos.y, o->pos.z, 0.0f);

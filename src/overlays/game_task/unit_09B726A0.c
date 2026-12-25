@@ -21,15 +21,15 @@ extern s32 func_09A6F598_game_task(u8 *, s32);
 extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern s32 func_09C556E0(char *, s32, s32, f32 *, s32, s32);
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 void func_09B726A0_game_task(char *p, s16 arg1) {
     char *owner = *(char **)(p + 0x10);
     s16 base;
 
-    if (*(u16 *)(p + 0x18) == cur_id((char *)D_089CC438)) {
+    if (*(u16 *)(p + 0x18) == cur_id(D_089CC438)) {
         switch (arg1) {
         case 0:
             switch (*(u8 *)(p + 0xD)) {

@@ -23,7 +23,7 @@ extern u16 D_09B04EC4_lobby_task;
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_0885C83C(Unk08A62C54 *, u8, u16);
 extern void func_088588BC(Unk089CC438 *, Record *, s16, u16);
-extern void func_08858904(char *, Record *);
+extern void func_08858904(Unk089CC438 *, Record *);
 extern void func_08858E48(Unk089CC438 *, Unk089CC438_4C0 *);
 extern u8 func_08850C9C(Unk089CC438 *, s32);
 extern s32 func_08851F94(Unk089CC438 *, char *);
@@ -57,7 +57,7 @@ s32 func_09AA5FD8_lobby_task(Unk09B23698 *o) {
                     func_088588BC(D_089CC438, &rec, 6, 0);
                     rec.kind = e->unkA;
                     rec.id = e->unkC;
-                    func_08858904((char *)D_089CC438, &rec);
+                    func_08858904(D_089CC438, &rec);
                 }
             }
         }
@@ -96,7 +96,7 @@ s32 func_09AA5FD8_lobby_task(Unk09B23698 *o) {
                     func_088588BC(D_089CC438, &rec, 6, 0);
                     rec.kind = e->unkA;
                     rec.id = e->unkC;
-                    func_08858904((char *)D_089CC438, &rec);
+                    func_08858904(D_089CC438, &rec);
                 }
                 {
                     Unk089CC438_4C0 eq;
@@ -119,7 +119,7 @@ s32 func_09AA5FD8_lobby_task(Unk09B23698 *o) {
                 func_088588BC(D_089CC438, &rec, 6, 0);
                 rec.kind = e->unkA;
                 rec.id = e->unkC;
-                func_08858904((char *)D_089CC438, &rec);
+                func_08858904(D_089CC438, &rec);
             }
             {
                 Unk089CC438_4C0 eq;

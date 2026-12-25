@@ -123,8 +123,8 @@ static inline void v3_set(f32 *d, f32 x, f32 y, f32 z) {
     d[2] = z;
 }
 
-static inline u8 same_id(u16 id, char *g) {
-    return id == *(u16 *)(g + 0x6AF0E);
+static inline u8 same_id(u16 id, Unk089CC438 *g) {
+    return id == g->unk6AF0E;
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -141,7 +141,7 @@ void func_09B9D758_game_task(char *o, char *node) {
 
     mdl = D_09D19760->unk19040[0];
     pal = D_09D19760->unk19460[0];
-    if (same_id(*(u16 *)(o + 0x18), (char *)D_089CC438)) {
+    if (same_id(*(u16 *)(o + 0x18), D_089CC438)) {
         mtx_scale(&m, *(f32 *)(o + 0xA0), *(f32 *)(o + 0xA0), *(f32 *)(o + 0xA0));
         v3_set(&m.m[12], *(f32 *)(node + 0x20), *(f32 *)(node + 0x24), *(f32 *)(node + 0x28));
         rot_xyz(&m, 0.0f, ANG(*(s32 *)(o + 0x94)), 0.0f);

@@ -49,7 +49,7 @@ void func_09A6B4B0_arcade_task(char *arg0) {
             p->unk1C = *(s32 *)((char *)p + 0x30);
         }
         func_088B97A0(D_089CC434);
-        memcpy((char *)D_089CC438 + 0x69942, arg0 + 0xB4, 5);
+        memcpy(D_089CC438->unk4A0.unk69254.unk24E, arg0 + 0xB4, 5);
         D_089CC438->unk4A0.unk69254.unk244 = *(s16 *)(arg0 + 0xBA);
         D_089CC438->unk4A0.unk69254.unk246 = *(s8 *)(arg0 + 0xBC);
         D_089CC438->unk4A0.unk69254.unk247 = *(s8 *)(arg0 + 0xBD);

@@ -19,7 +19,7 @@ extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, unsig
 
 void func_08834400(Unk089CBBEC *arg0) {
     if (D_09B22D70->unk0 != 0xC) {
-        *(s8 *)((char *)D_089CC438 + 0x10) = 1;
+        D_089CC438->unk10 = 1;
         D_09B22D70->unk0 = 0xC;
         func_0883448C(arg0);
         arg0->unk111D = 1;

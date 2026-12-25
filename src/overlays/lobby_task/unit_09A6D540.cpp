@@ -39,7 +39,7 @@ extern void func_08852A60(Unk089CC438 *);
 extern void func_08853E20(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0889942C(Unk09A0B544 *, char *);
-extern void func_08899954(Unk09A0B544 *, char *, char *, s32);
+extern void func_08899954(Unk09A0B544 *, Unk089CC438 *, char *, s32);
 extern void func_08899BB0(Unk09A0B544 *);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern void func_088EFFD8(Unk09A5242C *);
@@ -90,7 +90,7 @@ extern "C" void func_09A6D540_lobby_task(Unk09A0FDC4 *arg0) {
         STATE(arg0)++;
     case 2:
         func_08852A60(D_089CC438);
-        func_08899954(D_09A0B544, (char *)&D_089CC438->unk4A0, (char *)D_089CC438 + 0x40, 0x7C);
+        func_08899954(D_09A0B544, (Unk089CC438 *)(&D_089CC438->unk4A0), (char *)D_089CC438->unk30[0].unk10, 0x7C);
         func_0889942C(D_09A0B544, (char *)&arg0->unk50);
         STATE(arg0)++;
         break;

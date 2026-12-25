@@ -18,11 +18,11 @@ extern void func_0884B284(Unk089CBFFC *);
 void func_0885100C(Unk089CC438 *arg0) {
     s32 temp_a1;
 
-    *(s16 *)((char *)arg0 + 0x1C) = 0;
-    *(s8 *)((char *)arg0 + 0x28) = 0;
-    *(s8 *)((char *)arg0 + 0xC) = 0;
-    *(s8 *)((char *)arg0 + 0xD) = 0;
-    *(s16 *)((char *)arg0 + 0x6AF12) = 1;
+    arg0->unk1C = 0;
+    arg0->unk28 = 0;
+    arg0->unkC = 0;
+    arg0->unkD = 0;
+    arg0->unk6AF12 = 1;
     temp_a1 = arg0->unk6AF14;
     arg0->unk6AF14 = (s32) (temp_a1 & ~1);
     func_08812A08(D_089CBBE4);

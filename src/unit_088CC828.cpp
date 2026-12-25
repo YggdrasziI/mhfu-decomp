@@ -333,8 +333,8 @@ static inline u16 base_id(u16 id) {
     return map_id(id);
 }
 
-static inline u16 cur_id(char *g) {
-    u16 id = *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    u16 id = g->unk6AF0E;
 
     if (id == 0xFFFF) {
         return id;
@@ -352,7 +352,7 @@ s32 func_088CD2D4(char *arg0, char *arg1) {
         *(s32 *)arg1 = 0;
         return -1;
     }
-    id = cur_id((char *)D_089CC438);
+    id = cur_id(D_089CC438);
     if (id != (*(Rec **)(arg1 + 0x1C))->unk2) {
         return 0;
     }

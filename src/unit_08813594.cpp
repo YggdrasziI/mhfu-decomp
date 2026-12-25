@@ -65,8 +65,8 @@ static inline u16 base_id(u16 id) {
     return map_id(id);
 }
 
-static inline u16 cur_id(char *g) {
-    u16 id = *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    u16 id = g->unk6AF0E;
 
     if (id == 0xFFFF) {
         return id;
@@ -97,13 +97,13 @@ extern "C" void func_08813594(Unk089CBBE4 *arg0, s32 arg1) {
     if (k != 2 && k != 0x24 && k != 0x47 && (g->unk28 & 5) == 0) {
         return;
     }
-    if (p->unk29A != *(u16 *)((char *)D_089CC438 + 0x6AF0E)) {
+    if (p->unk29A != D_089CC438->unk6AF0E) {
         return;
     }
     switch (k) {
     case 7:
     case 0x32:
-        if (cur_id((char *)D_089CC438) != 0xC) {
+        if (cur_id(D_089CC438) != 0xC) {
             return;
         }
         if (p->unk2E4 > 0) {
@@ -124,7 +124,7 @@ extern "C" void func_08813594(Unk089CBBE4 *arg0, s32 arg1) {
         v = D_09CE4808[id];
         v = (v != 0xFFFF) ? v : id;
         if ((u16)v == 1) {
-            if (cur_id((char *)D_089CC438) != 0xC) {
+            if (cur_id(D_089CC438) != 0xC) {
                 return;
             }
         }

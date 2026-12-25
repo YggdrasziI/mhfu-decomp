@@ -274,12 +274,12 @@ static inline f32 sqrt_vfpu(f32 x) {
 
 #define IS_LOCAL(o) ((o)->id == D_089CC438->unk6AF0E)
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline u8 is_local(Obj *o) {
-    return o->id == cur_id((char *)D_089CC438);
+    return o->id == cur_id(D_089CC438);
 }
 
 static inline void tex_scale(f32 v, f32 u) {

@@ -164,12 +164,12 @@ static inline void set_pmf_next(char *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline u8 is_current(char *o) {
-    return *(u16 *)(o + 0x18) == cur_id((char *)D_089CC438);
+    return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
 }
 
 void func_09D4C2F0_em75(V24 *arg0) {

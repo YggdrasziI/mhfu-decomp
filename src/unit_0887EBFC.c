@@ -35,7 +35,7 @@ extern void func_0884FAC4(char *, u32);
 extern void memcpy(void *, void *, s32);
 extern char *func_0886BEA4(char *, s32);
 extern int sprintf(char *, char *, ...);
-extern void func_08858904(char *, char *);
+extern void func_08858904(Unk089CC438 *, char *);
 
 void func_0887EBFC(Unk08A62CB4 *arg0) {
     UnkObj_A *r;
@@ -177,5 +177,5 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
         }
     }
     sprintf((char *)D_08A62C7C + 0x6DE, func_0886BEA4((char *)D_08A62C7C, 0));
-    func_08858904((char *)D_089CC438, (char *)&D_08A62C7C->unk684);
+    func_08858904(D_089CC438, (char *)&D_08A62C7C->unk684);
 }

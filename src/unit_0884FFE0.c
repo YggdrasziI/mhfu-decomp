@@ -12,7 +12,7 @@ void func_0884FFE0(Unk089CC438 *arg0, u16 arg1, u16 arg2) {
     s32 temp_v1_i;
 
     temp_v1_i = (arg1 & 0xFFFF);
-    if ((s32) *(u16 *) &((E2 *) ((char *)arg0 + 0x4580))[temp_v1_i] < (arg2 & 0xFFFF)) {
-        *(u16 *) &((E2 *) ((char *)arg0 + 0x4580))[temp_v1_i] = arg2;
+    if ((s32) *(u16 *) &((E2 *) (arg0->unk4A0.unk40E0))[temp_v1_i] < (arg2 & 0xFFFF)) {
+        *(u16 *) &((E2 *) (arg0->unk4A0.unk40E0))[temp_v1_i] = arg2;
     }
 }

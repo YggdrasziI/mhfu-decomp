@@ -38,8 +38,8 @@ static inline char *make(char *mem) {
     return p;
 }
 
-static inline u8 is_cur(u16 id, char *g) {
-    return id == *(u16 *)(g + 0x6AF0E);
+static inline u8 is_cur(u16 id, Unk089CC438 *g) {
+    return id == g->unk6AF0E;
 }
 
 static inline void link(Unk09C18FD0 *g, char *p) {
@@ -100,7 +100,7 @@ void func_09B6A158_game_task(char *self, UnkObj_A *owner, s32 kind, s32 n) {
             *(u8 *)(p + 0x75) = 0;
             break;
         }
-        if (*(u8 *)(p + 0xD) == 0x16 && is_cur(*(u16 *)(p + 0x18), (char *)D_089CC438) == 1) {
+        if (*(u8 *)(p + 0xD) == 0x16 && is_cur(*(u16 *)(p + 0x18), D_089CC438) == 1) {
             func_08883B54(D_08A62D8C, 1, 0x91, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)self), 0, self + 0x40, 1, 0, 0, 0);
         }
         *(f32 *)(p + 0xA0) = 0.0f;

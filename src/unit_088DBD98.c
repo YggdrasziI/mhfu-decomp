@@ -24,6 +24,6 @@ void func_088DBD98(Unk09A4F0C4 *arg0, s32 arg1) {
     Unk089CC438 *g = D_089CC438;
 
     if (*(u8 *)((char *)g + arg1 * 0x8C + 0x30) != 0) {
-        func_088DDBD8(D_09A4F0D0, arg1 + 1, D_089B6540[(u8) func_0885CCD0(D_08A62C54, func_08851F20(g, arg1))], 0);
+        func_088DDBD8(D_09A4F0D0, arg1 + 1, D_089B6540[(u8) func_0885CCD0(D_08A62C54, func_08851F20((Unk089CC438 *)g, arg1))], 0);
     }
 }

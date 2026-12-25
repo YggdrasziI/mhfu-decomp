@@ -65,7 +65,7 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
     *(s32 *)&g->unk5D8 = -1;
     free = 0;
     found = 0;
-    p = (char *)D_089CC438 + 0x696FC;
+    p = (char *)&D_089CC438->unk4A0.unk69254.unk8;
     for (i = 0; i < 5; i++, p += 0x70) {
         if (*(s8 *)p != 0) {
             if (memcmp(key, p + 0x60, 0x10) == 0) {
@@ -73,7 +73,7 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
             }
         }
     }
-    p = (char *)D_089CC438 + 0x69BEC;
+    p = (char *)&D_089CC438->unk4A0.unk6974C;
     for (j = 0; j < 13; j++, p += 0x70) {
         if (*(s8 *)p != 0) {
             if (memcmp(key, p + 0x60, 0x10) == 0) {

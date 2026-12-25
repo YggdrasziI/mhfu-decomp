@@ -37,8 +37,8 @@ extern u8 func_09C19080(s32, u16);
 extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
-static inline u8 isOpen(char *p) {
-    return (*(s32 *)(p + 0x6ADF8) & 0x800) != 0;
+static inline u8 isOpen(Unk089CC438 *p) {
+    return (p->unk6ADF8 & 0x800) != 0;
 }
 
 void func_09A64840_lobby_task(Unk09B22D70_DAE0 *arg0) {
@@ -352,7 +352,7 @@ void func_09A64840_lobby_task(Unk09B22D70_DAE0 *arg0) {
                 break;
             case 26:
                 if ((rec->unk6 & 8) == 0) {
-                    if (func_09C19080((s32)D_09CFB798, 0x3) == 1 || isOpen((char *)D_089CC438) == 1) {
+                    if (func_09C19080((s32)D_09CFB798, 0x3) == 1 || isOpen(D_089CC438) == 1) {
                         func_09A659E8_lobby_task(arg0, e, id);
                     } else {
                         func_09A65A48_lobby_task(arg0, e, id);

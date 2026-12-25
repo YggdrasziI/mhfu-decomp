@@ -72,8 +72,8 @@ static inline void vec_normalize(Vec *v) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 void func_09B72960_game_task(Obj *o) {
@@ -89,7 +89,7 @@ void func_09B72960_game_task(Obj *o) {
     switch (o->sub.b1) {
     case 1:
         sub->h24++;
-        if (sub->h24 == 1 && o->h18 == cur_id((char *)D_089CC438)) {
+        if (sub->h24 == 1 && o->h18 == cur_id(D_089CC438)) {
             func_09C85948(&o->pos, 3, 0, 1);
         }
         break;

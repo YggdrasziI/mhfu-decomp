@@ -8,6 +8,8 @@
  * numeric modes. Structure and field names are hypotheses.
  */
 
+#include "unk_game.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -18,40 +20,19 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct {
-    /* 0x00 */ u32 value;
-    /* 0x04 */ char pad04[0x22];
-    /* 0x26 */ s8 order;
-    /* 0x27 */ char pad27[0x1];
-} Item; /* size 0x28 */
-
-typedef struct {
     /* 0x00000 */ char pad0[0x16];
     /* 0x00016 */ s8 mode;
     /* 0x00017 */ char pad17[0xA730 - 0x17];
     /* 0x0A730 */ char *names[96];
-    /* 0x0A8B0 */ Item *items[96];
+    /* 0x0A8B0 */ Unk089CC438_687D0 *items[96];
     /* 0x0AA30 */ u32 values[96];
 } List;
 
-typedef struct {
-    /* 0x0000 */ u16 id;
-    /* 0x0002 */ char pad2[0x1078 - 2];
-} Entry; /* size 0x1078 */
-
-typedef struct {
-    /* 0x00000 */ char pad0[0x4A58];
-    /* 0x04A58 */ Entry entries[96];
-    /* 0x67758 */ char pad67758[0x687D0 - 0x67758];
-    /* 0x687D0 */ Item items[96];
-    /* 0x696D0 */ char pad696D0[0x6A384 - 0x696D0];
-    /* 0x6A384 */ u32 values[96];
-} Game;
-
-extern Game *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 
 void func_089030D8(List *arg0) {
     u8 swap;
-    Entry *e;
+    Unk089CC438_4A58 *e;
     u32 b;
     s32 j;
     u32 a;
@@ -60,16 +41,16 @@ void func_089030D8(List *arg0) {
     u32 n;
 
     n = 0;
-    e = D_089CC438->entries;
+    e = D_089CC438->unk4A0.unk45B8;
     for (j = 0; j < 96; j++, e++) {
-        if (e->id != 0) {
+        if (*(u16 *)&e->unk0[0] != 0) {
             n++;
         }
     }
     for (i = 0; i < n; i++) {
-        arg0->names[i] = (char *)&D_089CC438->entries[i];
-        arg0->values[i] = D_089CC438->values[i];
-        arg0->items[i] = &D_089CC438->items[i];
+        arg0->names[i] = (char *)&*(Unk089CC438_4A58 *)&D_089CC438->unk4A0.unk45B8[i].unk0[0];
+        arg0->values[i] = *(u32 *)&D_089CC438->unk4A0.unk69EE4[i];
+        arg0->items[i] = &D_089CC438->unk4A0.unk68330[i];
     }
     for (; i < 96; i++) {
         arg0->names[i] = 0;
@@ -87,13 +68,13 @@ void func_089030D8(List *arg0) {
             swap = 0;
             switch (arg0->mode) {
             case 1:
-                if (arg0->items[b]->order == 0) {
-                    arg0->items[b]->order |= 0x80;
+                if (arg0->items[b]->unk26 == 0) {
+                    arg0->items[b]->unk26 |= 0x80;
                 }
-                if (arg0->items[a]->order == 0) {
-                    arg0->items[a]->order |= 0x80;
+                if (arg0->items[a]->unk26 == 0) {
+                    arg0->items[a]->unk26 |= 0x80;
                 }
-                if ((u8)arg0->items[b]->order < (u8)arg0->items[a]->order) {
+                if ((u8)arg0->items[b]->unk26 < (u8)arg0->items[a]->unk26) {
                     swap = 1;
                 }
                 break;
@@ -114,14 +95,14 @@ void func_089030D8(List *arg0) {
                 }
                 break;
             case 4:
-                if (arg0->items[b]->value > arg0->items[a]->value) {
+                if (*(u32 *)&arg0->items[b]->unk0 > *(u32 *)&arg0->items[a]->unk0) {
                     swap = 1;
                 }
                 break;
             }
             if (swap == 1) {
                 char *name = arg0->names[a];
-                Item *item = arg0->items[a];
+                Unk089CC438_687D0 *item = arg0->items[a];
                 u32 value = arg0->values[a];
                 arg0->names[a] = arg0->names[b];
                 arg0->items[a] = arg0->items[b];

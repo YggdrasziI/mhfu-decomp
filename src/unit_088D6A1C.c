@@ -32,7 +32,7 @@ u8 func_088D6A54(UnkObj_A *arg0, u8 arg1) {
     s32 i;
 
     if (arg0->unk1E6 == D_089CC438->unk28) {
-        p = (u8 *)((char *)D_089CC438 + 0x69942);
+        p = (u8 *)(D_089CC438->unk4A0.unk69254.unk24E);
     } else {
         p = (u8 *)D_089CC438->unk30[arg0->unk1E6].unk79;
     }

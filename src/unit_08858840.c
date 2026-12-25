@@ -34,7 +34,7 @@ typedef struct {
 
 extern int memset(void *, s32, s32);
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
-extern void func_08858904(s32, Rec_08858840 *);
+extern void func_08858904(Unk089CC438 *, Rec_08858840 *);
 
 void func_08858840(Unk089CC438 *arg0, s32 arg1, s32 arg2) {
     Rec_08858840 r;
@@ -47,5 +47,5 @@ void func_08858840(Unk089CC438 *arg0, s32 arg1, s32 arg2) {
     r.year = t.year;
     r.month = t.month;
     r.day = t.day;
-    func_08858904((s32)arg0, &r);
+    func_08858904(arg0, &r);
 }

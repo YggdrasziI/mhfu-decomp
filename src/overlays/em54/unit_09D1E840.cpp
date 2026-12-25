@@ -85,8 +85,8 @@ static inline s16 to_ang(f32 a) {
     return (s32)(0.5f + 65536.0f * a / 360.0f);
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline void set_pmf_end(Obj *o) {
@@ -128,7 +128,7 @@ void func_09D1E840_em54(Obj *o) {
             o->timer = 1;
             sub->state = 1;
             if (sub->b3 == 0) {
-                if (o->h18 == cur_id((char *)D_089CC438)) {
+                if (o->h18 == cur_id(D_089CC438)) {
                     owner = o->owner;
                     func_09ACB3E0((UnkObj_A *)owner, 0x24, D_089AA1C8[*(u8 *)(owner + 0x1E8)],
                                   func_08866284((UnkObj_A *)owner), 0, &o->pos, 0xE);

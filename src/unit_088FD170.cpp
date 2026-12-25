@@ -92,8 +92,8 @@ extern s32 func_08901664(Unk09A5242C *, s8, s8);
         func_08830728(D_089CBBEC, 7, (n), 0);           \
     }
 
-static inline s32 test_flag(char *g, u32 n) {
-    return ((u32 *)(g + 0x479C))[n >> 5] & (1 << (n & 0x1F));
+static inline s32 test_flag(Unk089CC438 *g, u32 n) {
+    return ((u32 *)((char *)g + 0x479C))[n >> 5] & (1 << (n & 0x1F));
 }
 
 void func_088FD170(Unk09A5242C *arg0) {
@@ -534,7 +534,7 @@ void func_088FD170(Unk09A5242C *arg0) {
     }
     COUNT = 0;
     for (i = 0; i < 0x1A2; i++) {
-        if (test_flag((char *)D_089CC438, ((Entry *)D_089B8770)[i].id)) {
+        if (test_flag(D_089CC438, ((Entry *)D_089B8770)[i].id)) {
             arg0->unkBC28[COUNT] = ((Unk09A5242C_BC28 *)D_089B8770)[i];
             COUNT = COUNT + 1;
         }

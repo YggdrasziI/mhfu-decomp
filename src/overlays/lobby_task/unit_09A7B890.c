@@ -14,7 +14,7 @@ extern void func_09A78A10_lobby_task(Unk09A0FDC4 *);
 
 void func_09A7B890_lobby_task(Unk09B22D70 *arg0) {
     arg0->unk24 = -1;
-    *(u8 *)((char *)D_089CC438 + 0x6AF18) = 4;
+    D_089CC438->unk6AF18 = 4;
     D_089CC438->unk6AF19 = 0;
     arg0->unk0 = 0x29;
     func_09A78A10_lobby_task(D_09A0FDC4);

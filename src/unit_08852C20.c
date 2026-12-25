@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 
@@ -31,36 +32,36 @@ extern void func_08880760(Unk08A62D8C *, s32);
 extern void func_08880864(Unk08A62D8C *, s32);
 extern void func_08880874(Unk08A62D8C *, s32);
 
-void func_08852C20(char *arg0, s32 arg1) {
+void func_08852C20(Unk089CC438 *arg0, s32 arg1) {
     s8 old;
     s32 v;
 
-    old = *(s8 *)(arg0 + 0x6ADD8);
-    *(s8 *)(arg0 + 0x6ADD8) = D_0899BE20;
-    *(s8 *)(arg0 + 0x6ADD9) = D_0899BE21;
-    *(s8 *)(arg0 + 0x6ADDA) = D_0899BE22;
-    *(s8 *)(arg0 + 0x6ADDB) = D_0899BE23;
-    *(s8 *)(arg0 + 0x6ADDC) = D_0899BE24;
-    *(s8 *)(arg0 + 0x6ADDD) = D_0899BE25;
-    *(s8 *)(arg0 + 0x6ADDE) = D_0899BE26;
-    *(s8 *)(arg0 + 0x6ADDF) = D_0899BE27;
-    *(s8 *)(arg0 + 0x6ADE0) = D_0899BE28;
-    *(s8 *)(arg0 + 0x6ADE1) = D_0899BE29;
-    *(s8 *)(arg0 + 0x6ADE2) = D_0899BE2A;
-    *(s8 *)(arg0 + 0x6ADE3) = D_0899BE2B;
-    *(s8 *)(arg0 + 0x6ADE4) = D_0899BE2C;
-    *(s8 *)(arg0 + 0x6ADE5) = D_0899BE2D;
+    old = *(s8 *)&arg0->unk6ADD8;
+    arg0->unk6ADD8 = D_0899BE20;
+    arg0->unk6ADD9 = D_0899BE21;
+    arg0->unk6ADDA = D_0899BE22;
+    arg0->unk6ADDB = D_0899BE23;
+    arg0->unk6ADDC = D_0899BE24;
+    arg0->unk6ADDD = D_0899BE25;
+    arg0->unk6ADDE = D_0899BE26;
+    arg0->unk6ADDF = D_0899BE27;
+    arg0->unk6ADE0 = D_0899BE28;
+    arg0->unk6ADE1 = D_0899BE29;
+    arg0->unk6ADE2 = D_0899BE2A;
+    arg0->unk6ADE3 = D_0899BE2B;
+    arg0->unk6ADE4 = D_0899BE2C;
+    arg0->unk6ADE5 = D_0899BE2D;
     if ((arg1 & 0xFF) == 1) {
         Unk08A631A0 *p;
-        v = *(s8 *)(arg0 + 0x6ADD8);
+        v = *(s8 *)&arg0->unk6ADD8;
         p = D_08A631A0;
         p->unkF7A574 = v;
         D_09A1DB50 = v;
         func_088902A8(p);
     } else {
-        *(s8 *)(arg0 + 0x6ADD8) = old;
+        arg0->unk6ADD8 = old;
     }
-    func_08880760(D_08A62D8C, *(s8 *)(arg0 + 0x6ADD9));
-    func_08880864(D_08A62D8C, *(s8 *)(arg0 + 0x6ADDB));
-    func_08880874(D_08A62D8C, *(s8 *)(arg0 + 0x6ADDA));
+    func_08880760(D_08A62D8C, arg0->unk6ADD9);
+    func_08880864(D_08A62D8C, arg0->unk6ADDB);
+    func_08880874(D_08A62D8C, arg0->unk6ADDA);
 }

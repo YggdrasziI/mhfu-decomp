@@ -117,8 +117,8 @@ extern s32 func_09B67638_game_task(Obj *, s32);
 extern void func_09B8B160_game_task(Obj *);
 extern void func_09B8B288_game_task(Obj *, s16);
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -246,7 +246,7 @@ void func_09B8A1F8_game_task(Obj *o) {
                 o->part->flags &= ~4;
             }
             if (o->kind == 4) {
-                if (o->id == cur_id((char *)D_089CC438)) {
+                if (o->id == cur_id(D_089CC438)) {
                     func_09B8B160_game_task(o);
                 }
             }

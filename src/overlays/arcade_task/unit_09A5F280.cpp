@@ -180,8 +180,8 @@ extern "C" void func_09A5F280_arcade_task(C *self) {
             self->next = pm;
         }
     }
-    memcpy(self->bB4, (char *)D_089CC438 + 0x69942, 5);
-    memset((char *)D_089CC438 + 0x69942, 0, 5);
+    memcpy(self->bB4, D_089CC438->unk4A0.unk69254.unk24E, 5);
+    memset(D_089CC438->unk4A0.unk69254.unk24E, 0, 5);
     self->hBA = D_089CC438->unk4A0.unk69254.unk244;
     self->bBC = D_089CC438->unk4A0.unk69254.unk246;
     self->bBD = D_089CC438->unk4A0.unk69254.unk247;

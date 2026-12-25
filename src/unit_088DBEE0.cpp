@@ -71,7 +71,7 @@ s32 func_088DBF3C(Unk09A4F0C4 *arg0, s32 arg1) {
             arg0->unk24[arg1] = 0;
             return 1;
         }
-        id = func_08851F20(g, arg1);
+        id = func_08851F20((Unk089CC438 *)g, arg1);
         a[0] = D_089A989C[id * 2];
         b[0] = D_089A989E[id * 2];
         if (id == 0x6F || id == 0xAA) {

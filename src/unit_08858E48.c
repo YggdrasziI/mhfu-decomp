@@ -18,7 +18,7 @@ extern Unk08A62C54 *D_08A62C54;
 
 extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern void func_088588BC(Unk089CC438 *, char *, s16, u16);
-extern void func_08858904(char *, char *);
+extern void func_08858904(Unk089CC438 *, char *);
 
 void func_08858E48(Unk089CC438 *arg0, char *arg1) {
     char buf[0x88];
@@ -35,7 +35,7 @@ void func_08858E48(Unk089CC438 *arg0, char *arg1) {
             func_088588BC(D_089CC438, buf, 5, 0);
             *(u32 *)(buf + 0xC) = id;
             *(u32 *)(buf + 0x18) = *(u32 *)((char *)(id * 4) + (s32)D_089CC438 + 0x6AD7C);
-            func_08858904((char *)D_089CC438, buf);
+            func_08858904(D_089CC438, buf);
         }
     }
 }

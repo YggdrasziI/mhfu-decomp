@@ -1,6 +1,7 @@
 /* unit_09A5F500: 0x09A5F500-0x09A601B8, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F500_gallery_task.
  */
+#include "unk_game.h"
 #include "unk_demo.h"
 #include "unk_task.h"
 #include "unk_heap.h"
@@ -176,7 +177,7 @@ void func_09A5F500_gallery_task(Task *p) {
         } else if (D_08A62C6C & 0x2000) {
             g = D_089CC438;
             if (g->unk48C != g->unk6ADF0 || g->unk490 != g->unk6ADF4 ||
-                func_088574A4(g, 2) == 0) {
+                func_088574A4((Unk089CC438 *)g, 2) == 0) {
                 func_088BA760(D_09A44C60, 4, 0);
                 p->state = 5;
             } else {
@@ -274,7 +275,7 @@ void func_09A5F500_gallery_task(Task *p) {
                 p->f18 = 0xB;
                 ent = &D_09A60F80_gallery_task[idx];
                 hh = ent->h6;
-                *(s16 *)((char *)D_089CC438 + 0x6AF12) = D_09A61318_gallery_task[hh][p->f60];
+                D_089CC438->unk6AF12 = D_09A61318_gallery_task[hh][p->f60];
                 D_089CC438->unk484 = ent->h8[p->f60 & 1];
                 D_089CC438->unk488 = D_09A61262_gallery_task[hh][0];
                 D_089CC438->unk47C = 0;
@@ -287,7 +288,7 @@ void func_09A5F500_gallery_task(Task *p) {
                 }
                 func_0884FAFC(D_089CC438, *h);
                 strcpy((char *)D_089CC438 + 0x428, func_0885151C(D_089CC438, D_089ACAF8[ent->b3 & 0xFFF]));
-                *(s16 *)((char *)D_089CC438 + 0x482) = (p->top << 8) + p->cur;
+                D_089CC438->unk482 = (p->top << 8) + p->cur;
                 g = D_089CC438;
                 ((char *)g)[0x30] = 1;
                 ((char *)g)[0x40] = ((char *)g)[0x41] = ((char *)g)[0x42] = ((char *)g)[0x43] = ((char *)g)[0x44] = 0;

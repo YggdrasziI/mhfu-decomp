@@ -57,7 +57,7 @@ void func_09C1DFD0_game_sub(Unk09CFB898 *arg0)
     do {
         g = D_089CC438;
         if (g->unk4A0.unk69254.unk24E[i] != 0) {
-            sprintf(*p, func_09A7B790(D_09B22D70, D_09B04F46), func_09A7B790(D_09B22D70, D_09B05300[rec->unk8[arg0->unkDD[i]].unk1]), func_0885151C(g, D_089ACEEC[rec->unk24E[i]]));
+            sprintf(*p, func_09A7B790(D_09B22D70, D_09B04F46), func_09A7B790(D_09B22D70, D_09B05300[rec->unk8[arg0->unkDD[i]].unk1]), func_0885151C((Unk089CC438 *)g, D_089ACEEC[rec->unk24E[i]]));
             p++;
             n++;
         }

@@ -97,8 +97,8 @@ extern void func_09B8B160_game_task(Obj *);
 extern void func_09C59338(s16, u8, u8, Vec *, f32);
 extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 void func_09B8B018_game_task(Obj *o) {
@@ -117,7 +117,7 @@ void func_09B8B018_game_task(Obj *o) {
         o->v7();
         break;
     case 4:
-        if (o->id == cur_id((char *)D_089CC438)) {
+        if (o->id == cur_id(D_089CC438)) {
             func_09B8B160_game_task(o);
             func_09C59338(0, 0xB, 0, &o->pos, 2.0f);
             func_09C59338(0, 0xB, 1, &o->pos, 2.0f);

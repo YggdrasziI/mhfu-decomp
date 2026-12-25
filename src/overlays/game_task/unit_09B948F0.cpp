@@ -319,8 +319,8 @@ static inline void set_pm(Obj *o, PMF pm) {
     }
 }
 
-static inline u16 my_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 my_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline u8 same_id(u16 a, u16 b) {
@@ -383,7 +383,7 @@ static inline char *get_b2(Unk09D19760 *g, s32 i) {
 #define DEG(x) (6.2831855f * ((x) / 360.0f))
 #define RND() func_088900C4(D_08A631A0, 1)
 #define FRND() func_088526F8(D_089CC438)
-#define SAME() (same_id(o->h18, my_id((char *)D_089CC438)) == 1)
+#define SAME() (same_id(o->h18, my_id(D_089CC438)) == 1)
 #define FRAME() D_089CC438->unk1C
 
 #define ROT(v) \

@@ -79,8 +79,8 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline char *get_a(Unk09D19760 *g) {
@@ -92,7 +92,7 @@ static inline char *get_b(Unk09D19760 *g) {
 }
 
 static inline s32 same_stage(char *o) {
-    return *(u16 *)(o + 0x18) == cur_id((char *)D_089CC438);
+    return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
 }
 
 static inline void set_pm(char *o) {

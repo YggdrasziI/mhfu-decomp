@@ -90,9 +90,9 @@ extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s32, s32, char *, ...);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 
-static inline char *slot(char *base, u8 k)
+static inline char *slot(Unk089CC438 *base, u8 k)
 {
-    return base + k * 0x70 + 0x69BEC;
+    return (char *)base + k * 0x70 + 0x69BEC;
 }
 
 void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
@@ -119,7 +119,7 @@ void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
     func_0882F580(D_089CBBEC, &box, buf, -1, 0xFF, 0);
     func_08890E38(D_08A631A8, 0);
     for (i = 0; i < 3; i = (u8)(i + 1)) {
-        p = slot((char *)D_089CC438, (u8)i);
+        p = slot(D_089CC438, (u8)i);
         if (*(s8 *)p & 2) {
             break;
         }

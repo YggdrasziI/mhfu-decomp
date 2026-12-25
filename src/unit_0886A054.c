@@ -17,7 +17,7 @@ extern void func_088AB514(Unk09A1DAEC *, s32, s32);
 
 void func_0886A054(Unk08A62C7C *arg0) {
     if (func_0886A30C(arg0, 1) == 0) {
-        *(s8 *)((char *)D_089CC438 + 0x2E) = 7;
+        D_089CC438->unk2E = 7;
         arg0->unk6 = 7;
         arg0->unk1C = -1;
         func_088AB514(D_09A1DAEC, 0xC, 0);

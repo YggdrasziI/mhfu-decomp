@@ -57,7 +57,7 @@ void func_09A6C048_arcade_task(s32 arg0, s32 arg1, s8 idx) {
     s32 k;
 
     set = &func_09A6DF80_arcade_task(arg0, arg1)[idx];
-    q = (Look *)((char *)D_089CC438 + 0x40);
+    q = (Look *)(D_089CC438->unk30[0].unk10);
     st = &D_089CC438->unk4A0;
     st->unk20[0] = set->weapon;
     st->unk20[2] = set->eq[1];

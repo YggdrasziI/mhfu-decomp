@@ -181,8 +181,8 @@ static inline void v3_set(f32 *d, f32 x, f32 y, f32 z) {
     d[2] = z;
 }
 
-static inline u8 same_id(u16 id, char *g) {
-    return id == *(u16 *)(g + 0x6AF0E);
+static inline u8 same_id(u16 id, Unk089CC438 *g) {
+    return id == g->unk6AF0E;
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -197,7 +197,7 @@ void func_09B82700_game_task(Obj *o, Node *node) {
     s32 i;
     E16 *e;
 
-    if (same_id(o->id, (char *)D_089CC438) && o->b140 != 0) {
+    if (same_id(o->id, D_089CC438) && o->b140 != 0) {
         mdl = (Mdl *)(D_09D19760->unk19040[0]);
         pal = D_09D19760->unk19460[0];
         switch (o->kind) {

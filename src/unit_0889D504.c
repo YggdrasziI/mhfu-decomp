@@ -1,4 +1,5 @@
 /* unit_0889D504: 0x0889D504-0x0889D608 (ULES01213) */
+#include "unk_game.h"
 #include "unk_net.h"
 #pragma optimize_for_size off
 
@@ -28,7 +29,7 @@ static inline Unk09A0B544_57C *find(Unk09A0B544 *s, u8 *id) {
     return 0;
 }
 
-void func_0889D504(Unk09A0B544 *s, void *arg1, void *arg2) {
+void func_0889D504(Unk09A0B544 *s, void *arg1, Unk089CC438 *arg2) {
     Unk09A0B544_57C *e;
     char *d;
 
@@ -36,6 +37,6 @@ void func_0889D504(Unk09A0B544 *s, void *arg1, void *arg2) {
     if (e != 0) {
         d = e->unk8.unk18;
         memcpy(d + 0x8D, arg1, 6);
-        memcpy(d + 0x7C, arg2, 0x10);
+        memcpy(d + 0x7C, (void *)arg2, 0x10);
     }
 }

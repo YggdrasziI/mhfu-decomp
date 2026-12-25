@@ -517,8 +517,8 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-static inline u16 my_id(char *g) {
- return *(u16 *)(g + 0x6AF0E);
+static inline u16 my_id(Unk089CC438 *g) {
+ return g->unk6AF0E;
 }
 static inline u8 same_id(u16 a, u16 b) {
  return a == b;
@@ -528,7 +528,7 @@ static inline s32 is_on(Owner *w) {
     return (w->w4 & 1) != 0;
 }
 
-#define SAME() (same_id(o->h18, my_id((char *)D_089CC438)) == 1)
+#define SAME() (same_id(o->h18, my_id(D_089CC438)) == 1)
 #define FRAME() D_089CC438->unk1C
 #define CAM ((Mtx *)D_089CBBE4->unkC80)
 #define GROUND(v) func_09C3FB70(D_09D1A060, v, 0)

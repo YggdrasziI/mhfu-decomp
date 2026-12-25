@@ -27,7 +27,7 @@ extern s32 func_08874C58(Unk08A62CB4 *);
 void func_09A61A98_game_task(Unk09A44C5C *arg0) {
     switch (arg0->unk34) {
     case 0:
-        *(s16 *)((char *)D_089CC438 + 0x6AF0E) = 0;
+        D_089CC438->unk6AF0E = 0;
         D_08A62CB4->unkA0 = 0;
         D_08A62CB4->unkC4 = 0;
         arg0->unk34 = arg0->unk34 + 1;

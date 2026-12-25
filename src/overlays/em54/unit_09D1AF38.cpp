@@ -239,14 +239,14 @@ static inline void set_pm4(Obj *o) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline void spawn_hit(Obj *o) {
     char *owner;
 
-    if (o->h18 == cur_id((char *)D_089CC438) && o->timer % 5 == 0) {
+    if (o->h18 == cur_id(D_089CC438) && o->timer % 5 == 0) {
         func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->pos));
         owner = o->owner;
         func_09ACB3E0((UnkObj_A *)owner, 0x3E, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284((UnkObj_A *)owner), 0, &o->pos, 0x11);
@@ -283,7 +283,7 @@ void func_09D1AF38_em54(Obj *o) {
         case 0:
         case 1:
         case 2:
-            if (o->h18 == cur_id((char *)D_089CC438)) {
+            if (o->h18 == cur_id(D_089CC438)) {
                 y = func_09C3DA00(D_09D1A060, &o->pos);
                 vec_copy(&o->pos, &tmp);
                 switch (o->kind) {

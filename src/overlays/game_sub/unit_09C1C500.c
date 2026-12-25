@@ -32,7 +32,7 @@ void func_09C1C500_game_sub(Unk09CFB898 *a0)
     s32 i;
     Ent *e;
 
-    e = (Ent *)((char *)D_089CC438 + 0x696F4);
+    e = (Ent *)(&D_089CC438->unk4A0.unk69254);
     for (i = 0; i < 5; i++, e++) {
         if (func_09C1E2C0_game_sub(a0, i) == 1) {
             e->flags &= ~2;

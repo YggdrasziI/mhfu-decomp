@@ -100,7 +100,7 @@ extern "C" void func_09A674E0_arcade_task(char *arg0) {
                 Item *it = (Item *)&g->unk4A0.unk3F28[UI_CUR];
 
                 if (it->id != 0) {
-                    u16 n = func_08853ABC(g, it->id, it->num, 0xFFFF);
+                    u16 n = func_08853ABC((Unk089CC438 *)g, it->id, it->num, 0xFFFF);
 
                     if (n == 0) {
                         it->num = 0;

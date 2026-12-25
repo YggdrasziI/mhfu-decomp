@@ -156,7 +156,7 @@ extern "C" void func_09A78518_lobby_task(Unk09A0FDC4 *arg0) {
             arg0->unk0.unk11 = 1;
             arg0->unk0.unk18 = 0xB;
         } else if (*(s32 *)D_09B22D70_lobby_task == 0x1F) {
-            *(s8 *)((char *)D_089CC438 + 0x494) = 1;
+            D_089CC438->unk494 = 1;
             arg0->unk0.unk11 = 1;
             arg0->unk0.unk18 = 3;
         } else if (*(s32 *)D_09B22D70_lobby_task == 0x29) {

@@ -47,5 +47,5 @@ void func_09C19340_game_sub(s32 *a0)
     } else {
         *a0 = 0;
     }
-    *(short *)((char *)D_089CC438 + 0x4B8) = *a0;
+    D_089CC438->unk4A0.unk18 = *a0;
 }

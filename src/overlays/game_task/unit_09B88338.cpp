@@ -89,8 +89,8 @@ static inline void set_pm(Obj *o, PMF pm) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -133,14 +133,14 @@ void func_09B88338_game_task(Obj *o) {
             func_09C6F4B8(&o->pos, 0x15, 0.5f);
         }
         if (d <= 150.0f) {
-            if (o->id == cur_id((char *)D_089CC438)) {
+            if (o->id == cur_id(D_089CC438)) {
                 func_09C752D0(&o->pos, 0, 1.0f);
                 func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);
             }
             set_pm(o, &Obj::v8);
             return;
         } else if (--o->timer <= 0) {
-            if (o->id == cur_id((char *)D_089CC438)) {
+            if (o->id == cur_id(D_089CC438)) {
                 func_09C752D0(&o->pos, 0, 1.0f);
                 func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0, o->id, 0);
             }

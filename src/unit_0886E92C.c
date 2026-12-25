@@ -30,5 +30,5 @@ loop_4:
         goto loop_4;
     }
     arg0->unk1C = var_a2;
-    *(s8 *)((char *)D_089CC438 + 0x2E) = 5;
+    D_089CC438->unk2E = 5;
 }

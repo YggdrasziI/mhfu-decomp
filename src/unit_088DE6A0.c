@@ -16,7 +16,7 @@ s32 func_088DE6A0(s32 arg0, s32 arg1, Unk09A4F0D0 *arg2) {
         return 0;
     }
     D_089CC438->unk2A = (u8) (D_089CC438->unk2A & 0xF0);
-    *(s8 *)((char *)D_089CC438 + 0x6AF0C) = 1;
+    D_089CC438->unk6AF0C = 1;
     arg2->unk215 = 1;
     return 0;
 }

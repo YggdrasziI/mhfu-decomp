@@ -13,6 +13,7 @@
  * here (the `seh` before the `jal`); func_08858840's third parameter is s32
  * (the byte argument is read before the global).
  */
+#include "unk_game.h"
 #include "unk_cards.h"
 #include "unk_task.h"
 #include "unk_village.h"
@@ -38,7 +39,7 @@ typedef struct { f32 v[3]; } F3;
 typedef struct { f32 v[2]; } F2;
 typedef struct { F3 a; F2 b; } Rec;
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Unk09A5242C *D_09A5242C;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -61,7 +62,7 @@ extern void func_088FC724(Unk09A5242C *, char *, s32);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AAEE70(char *, s32, s32, s32);
-extern s32 func_088568AC(char *, u16);
+extern s32 func_088568AC(Unk089CC438 *, u16);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_088D8900(UnkObj_A *);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
@@ -75,7 +76,7 @@ extern void func_09AB1190(char *, char *);
 extern s32 func_0889BCB4(char *, char *);
 extern void func_09C267D0(s32, char *);
 extern int func_09C26678(Unk09CFBBC8 *);
-extern void func_08858840(char *, s32, s32);
+extern void func_08858840(Unk089CC438 *, s32, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(Unk089CBBEC *, char *);
@@ -165,7 +166,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
 
     t.a = arg0->a;
     t.b = arg0->b;
-    flags = *(s32 *) (D_089CC438 + 0x6AF14);
+    flags = D_089CC438->unk6AF14;
     if ((bool) (flags & 1) == 0 && (bool) (flags & 0x80) == 0) {
         return;
     }
@@ -368,21 +369,21 @@ extern "C" void func_0889B1A4(Rec *arg0) {
             obj = D_09CFBBC8;
             if (idx < 0xD) {
                 off = idx * 0x70;
-                func_0889BCB4(D_089CC438 + off + 0x69BEC, m + 0xC);
+                func_0889BCB4(((char *)D_089CC438) + off + 0x69BEC, m + 0xC);
                 if (idx < 3) {
-                    ((Quest *) (D_089CC438 + 0x69BEC))[idx].kind = 8;
+                    ((Quest *) (((char *)D_089CC438) + 0x69BEC))[idx].kind = 8;
                 } else {
-                    ((Quest *) (D_089CC438 + 0x69BEC))[idx].kind = 4;
+                    ((Quest *) (((char *)D_089CC438) + 0x69BEC))[idx].kind = 4;
                 }
-                ((Quest *) (D_089CC438 + 0x69BEC))[idx].unk10 = 0;
-                (D_089CC438 + 0x6A19D)[idx] = 0;
+                ((Quest *) (((char *)D_089CC438) + 0x69BEC))[idx].unk10 = 0;
+                D_089CC438->unk4A0.unk69CFD[idx] = 0;
                 func_09C267D0((s32) obj, m + 0xC);
                 func_09C26678((Unk09CFBBC8 *)obj);
             }
             func_08858840(D_089CC438, 3, *(u8 *) (m + 0xD));
             fmt = func_09A7B790(D_09B22D70, D_09B05D0A);
             sprintf(str, fmt,
-                          func_09A7B790(D_09B22D70, D_09B05300[*(u8 *) (D_089CC438 + *(s32 *) (q + 0x5D8) * 0x70 + 0x69BED)]));
+                          func_09A7B790(D_09B22D70, D_09B05300[*(u8 *) (((char *)D_089CC438) + *(s32 *) (q + 0x5D8) * 0x70 + 0x69BED)]));
             func_08830850(D_089CBBEC, str);
             func_09C27B30(D_09CFBBC8, m + 0xC, m + 0x7C);
         } else {

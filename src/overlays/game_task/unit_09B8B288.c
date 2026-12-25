@@ -88,8 +88,8 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09B67BE8_game_task(Obj *);
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
@@ -103,7 +103,7 @@ void func_09B8B288_game_task(Obj *o, s16 step) {
     char *e;
     s16 i;
 
-    if (o->id != cur_id((char *)D_089CC438)) {
+    if (o->id != cur_id(D_089CC438)) {
         return;
     }
     switch (o->kind) {

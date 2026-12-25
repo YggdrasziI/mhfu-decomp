@@ -24,8 +24,8 @@ extern u16 D_09C051F0_game_task[];
 extern u16 D_09C051F8_game_task[];
 extern u16 D_09C05200_game_task[];
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -38,7 +38,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 s32 func_09B8B668_game_task(Vec *p, Vec *dst, u16 *ang) {
     s16 i;
 
-    switch (cur_id((char *)D_089CC438)) {
+    switch (cur_id(D_089CC438)) {
     case 0xB:
         if (p->x > 12000.0f && p->x < 16000.0f && p->z > 20500.0f && p->z < 23000.0f) {
             i = 0;

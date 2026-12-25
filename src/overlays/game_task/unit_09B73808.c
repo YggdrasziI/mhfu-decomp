@@ -343,8 +343,8 @@ static inline void set_pos(Mtx *m, f32 x, f32 y, f32 z) {
     m->m[14] = z;
 }
 
-static inline u8 same_id(char *g, Obj *q) {
-    return q->h18 == *(u16 *)(g + 0x6AF0E);
+static inline u8 same_id(Unk089CC438 *g, Obj *q) {
+    return q->h18 == g->unk6AF0E;
 }
 
 static inline char *get_a(Unk09D19760 *g, s32 i) {
@@ -404,7 +404,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
     Part *p;
     s8 id;
 
-    if (same_id((char *)D_089CC438, o) == 0) {
+    if (same_id(D_089CC438, o) == 0) {
         return;
     }
     mdl0 = (Mdl *)(D_09D19760->unk19040[0]);

@@ -39,8 +39,8 @@ static inline void vec4_copy(f32 *dst, f32 *src) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline void link(char *p) {
@@ -65,7 +65,7 @@ void func_09B734F0_game_task(char *s, UnkObj_A *o, s32 kind, s32 b8B, f32 *v) {
     char *mem;
     char *p;
 
-    if (*(u16 *)(s + 0x18) == cur_id((char *)D_089CC438)) {
+    if (*(u16 *)(s + 0x18) == cur_id(D_089CC438)) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x250, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {

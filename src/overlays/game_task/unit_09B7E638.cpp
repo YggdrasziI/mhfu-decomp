@@ -56,8 +56,8 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline u16 is_own(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 is_own(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 #define SET_PMF(D, E)                                  \
@@ -112,7 +112,7 @@ void func_09B7E638_game_task(char *self) {
             f *= 1.2f;
             break;
         }
-        if ((s32)(*(u16 *)(self + 0x18) == is_own((char *)D_089CC438)) == 1) {
+        if ((s32)(*(u16 *)(self + 0x18) == is_own(D_089CC438)) == 1) {
             f32 y = func_09C3FB70(D_09D1A060, (Vec *)(self + 0x40), 0);
             v.x = *(f32 *)(self + 0x40);
             v.y = y;

@@ -90,8 +90,8 @@ static inline void set_pm(Obj *o, PMF pm) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 void func_09B87318_game_task(Obj *o) {
@@ -122,13 +122,13 @@ void func_09B87318_game_task(Obj *o) {
         if (o->timer >= 60) {
             o->state++;
             o->b8A = 15;
-            if (o->id == cur_id((char *)D_089CC438)) {
+            if (o->id == cur_id(D_089CC438)) {
                 func_08883B54(D_08A62D8C, 1, 0x24, 0, o->group, 0, &o->pos, 1, 0, 0, 0);
             }
         }
     case 2:
         if (++o->timer >= 0x154 || func_09AF42F8_game_task(e) != 1) {
-            if (o->id == cur_id((char *)D_089CC438)) {
+            if (o->id == cur_id(D_089CC438)) {
                 func_09C752D0(&o->pos, 0, 1.0f);
                 if (o->kind == 1) {
                     func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 2, o->id, 0);
@@ -147,7 +147,7 @@ void func_09B87318_game_task(Obj *o) {
         } else if (--o->b8B == 0) {
             o->hC4 = 0x140 - o->timer;
         }
-        if (o->id == cur_id((char *)D_089CC438)) {
+        if (o->id == cur_id(D_089CC438)) {
             if (o->timer >= 60) {
                 if (o->timer & 1) {
                     func_09C58C50(0xC000, 0, 2, &o->pos, 1.0f);

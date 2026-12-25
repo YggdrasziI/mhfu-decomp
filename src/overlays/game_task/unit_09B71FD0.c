@@ -33,8 +33,8 @@ extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
 extern void func_09B72898_game_task(char *);
 extern void func_09B72960_game_task(char *);
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 void func_09B71FD0_game_task(char *o) {
@@ -45,7 +45,7 @@ void func_09B71FD0_game_task(char *o) {
     case 0:
         if (*(s16 *)(o + 0xC2) > D_09BFED40_game_task[row->b3] || *(u8 *)(o + 0x8A) > 0) {
             *(u8 *)(e + 0x26) += 1;
-            if (*(u8 *)(o + 0xE0) == 0 && *(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) {
+            if (*(u8 *)(o + 0xE0) == 0 && *(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
                 func_09C859A8((Vec *)(o + 0x40), (s32 *)(o + 0x90), (Vec *)(o + 0x50), 4, 0);
             }
         }

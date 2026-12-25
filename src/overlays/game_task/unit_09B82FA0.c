@@ -100,8 +100,8 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline u8 same_id(char *g, u16 id) {
-    return id == *(u16 *)(g + 0x6AF0E);
+static inline u8 same_id(Unk089CC438 *g, u16 id) {
+    return id == g->unk6AF0E;
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -125,7 +125,7 @@ void func_09B82FA0_game_task(Obj *o, Node *node) {
     u8 flat;
     s16 mode;
 
-    if (same_id((char *)D_089CC438, o->id) && o->b140 != 0) {
+    if (same_id(D_089CC438, o->id) && o->b140 != 0) {
         sub = &o->sub;
         p = &sub->part[node->id];
         if (p->h8 <= 0) {

@@ -70,9 +70,9 @@ extern "C" void func_09A61948_edit_task(char *arg0) {
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
         g = D_089CC438;
-        func_08856BC8(g);
-        if (func_0884FB38(g, 0xCA) == 0 && (g->unk6ADF8 & 0x1000000)) {
-            func_0884FC0C(g, 3000);
+        func_08856BC8((Unk089CC438 *)g);
+        if (func_0884FB38((Unk089CC438 *)g, 0xCA) == 0 && (g->unk6ADF8 & 0x1000000)) {
+            func_0884FC0C((Unk089CC438 *)g, 3000);
             func_0884FAC4((char *)g, 0xCA);
         }
         if (*(u8 *)(arg0 + 0x90) == 0 || *(u8 *)(arg0 + 0x39) == 0) {

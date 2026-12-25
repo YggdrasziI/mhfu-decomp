@@ -250,7 +250,7 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
                 func_09C26AE0(D_09CFBBC8, func_08857C38(D_089CC438));
             }
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
-                if ((u8)func_08874190(arg0, *(s16 *)((char *)D_089CC438 + 0x6AF12)) != 1 ||
+                if ((u8)func_08874190(arg0, *(s16 *)&D_089CC438->unk6AF12) != 1 ||
                     func_0887CA08(arg0)) {
                     func_0884FE10((char *)D_089CC438, D_089CC438->unk6AF12);
                 }

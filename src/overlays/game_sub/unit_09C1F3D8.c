@@ -18,7 +18,7 @@ extern void func_09C1C260_game_sub(Unk09CFB898 *, s32, s32);
 
 void func_09C1F3D8_game_sub(Unk09CFB898 *a0, s32 a1)
 {
-    char *base = (char *)D_089CC438 + 0x696F4;
+    char *base = (char *)&D_089CC438->unk4A0.unk69254;
     s32 i;
     char *p;
 

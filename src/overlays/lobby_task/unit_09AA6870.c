@@ -62,13 +62,13 @@ u8 func_09AA6870_lobby_task(Unk09B23698 *arg0) {
         if (n != 0) {
             func_08898898(D_09A0B540, 0x19);
             buf = (void *)func_08898694(D_09A0B540, 0x19, 0xFA0);
-            memcpy(buf, (char *)D_089CC438 + 0x3428, 0xFA0);
+            memcpy(buf, &D_089CC438->unk4A0.unk2F88, 0xFA0);
             for (i = 0; i < n; i++, item = (Item *)((u16 *)item + 1)) {
                 if (func_08853ABC(D_089CC438, item->unk6[0], 1, 0xFFFF) != 0) {
                     ret = 0;
                 }
             }
-            memcpy((char *)D_089CC438 + 0x3428, buf, 0xFA0);
+            memcpy(&D_089CC438->unk4A0.unk2F88, buf, 0xFA0);
             func_08898748(D_09A0B540, 0x19);
         }
     }

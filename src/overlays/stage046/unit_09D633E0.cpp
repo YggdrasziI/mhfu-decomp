@@ -72,7 +72,7 @@ void func_09D633E0_stage046(Obj *arg0) {
         break;
     }
 
-    p = (char *)D_089CC438 + 0x6A238;
+    p = (char *)&D_089CC438->unk4A0.unk69D98;
     n = *(u8 *)(p + 3) + 1;
     i = 0;
     if (i < n) do {

@@ -159,7 +159,7 @@ void func_088702F0(Unk08A62C7C *arg0, s32 arg1, u8 *arg2) {
         }
         break;
     case 19:
-        *(s8 *)((char *)D_089CC438 + 0x418) = 1;
+        D_089CC438->unk418 = 1;
         arg0->unk678 = 0x4650;
         break;
     case 21:

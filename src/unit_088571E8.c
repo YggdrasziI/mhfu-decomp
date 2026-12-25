@@ -7,5 +7,5 @@
 typedef signed char s8;
 
 void func_088571E8(Unk089CC438 *arg0) {
-    *(s8 *)((char *)arg0 + 0x6992C) = 0;
+    arg0->unk4A0.unk69254.unk238 = 0;
 }

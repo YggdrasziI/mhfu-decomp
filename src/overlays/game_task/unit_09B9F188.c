@@ -136,12 +136,12 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline u8 is_here(char *o) {
-    return *(u16 *)(o + 0x18) == cur_id((char *)D_089CC438);
+    return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
 }
 
 void func_09B9F188_game_task(char *o, char *pos) {

@@ -111,11 +111,11 @@ extern void func_09C6F4B8(Vec *, s32, f32);
 extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);
 extern void func_09C85AF0(Vec *, s32, u16, u16);
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
-#define IS_LOCAL(o) ((o)->id == cur_id((char *)D_089CC438))
+#define IS_LOCAL(o) ((o)->id == cur_id(D_089CC438))
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

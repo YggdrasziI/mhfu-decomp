@@ -39,8 +39,8 @@ static inline u16 base_id(u16 id) {
     return map_id(id);
 }
 
-static inline u16 cur_id(char *g) {
-    u16 id = *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    u16 id = g->unk6AF0E;
 
     if (id == 0xFFFF) {
         return id;
@@ -52,7 +52,7 @@ extern "C" u8 func_09A6F168_game_task(char *a0, u8 a1) {
     if (a1 == 1 && D_089CC438->unk38E > 0) {
         return 0;
     }
-    if (cur_id((char *)D_089CC438) == 0x5E) {
+    if (cur_id(D_089CC438) == 0x5E) {
         if (*(f32 *)(a0 + 0x204) > 100.0f) {
             return 0;
         }

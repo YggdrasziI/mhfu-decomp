@@ -25,7 +25,7 @@ extern void func_088DDF50(Unk09A4F0D0 *, s32);
 extern void func_08866D40(Unk08A62C5C *);
 extern void func_088669F4(Unk08A62C5C *);
 extern void func_088665A8(Unk08A62C5C *);
-extern void func_08852A50(char *);
+extern void func_08852A50(Unk089CC438 *);
 
 void func_09A6B3F8_arcade_task(char *arg0) {
     func_088DB4D4(D_09A4F0C4);
@@ -34,6 +34,6 @@ void func_09A6B3F8_arcade_task(char *arg0) {
     func_08866D40(D_08A62C5C);
     func_088669F4(D_08A62C5C);
     func_088665A8(D_08A62C5C);
-    func_08852A50((char *)D_089CC438);
+    func_08852A50(D_089CC438);
     D_089CC438->unk6AF14 &= ~8;
 }

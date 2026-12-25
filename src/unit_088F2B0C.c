@@ -74,7 +74,7 @@ static inline s32 count_full(Unk09A5242C *arg0) {
 }
 
 static inline s32 count_used(void) {
-    char *p = (char *)D_089CC438 + 0x4A58;
+    char *p = (char *)&D_089CC438->unk4A0.unk45B8;
     s32 n = 0;
     s32 i;
 

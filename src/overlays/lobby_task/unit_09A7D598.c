@@ -1,6 +1,7 @@
 /* unit_09A7D598: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7D598_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_shop.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -37,25 +38,8 @@ typedef struct Data {
     S8 b71;        /* 0x71 */
 } Data;            /* 0x7C */
 
-typedef struct Req {
-    s32 kind;      /* 0x00 */
-    s32 slot;      /* 0x04 */
-    Data data;     /* 0x08 */
-} Req;             /* 0x84 */
-
-typedef struct Player {
-    u8 active;     /* 0x00 */
-    char pad1[0xF];
-    Data data;     /* 0x10 */
-} Player;          /* 0x8C */
-
-typedef struct Game {
-    char pad0[0x30];
-    Player player[4];
-} Game;
-
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Game *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Unk09A0B544 *D_09A0B544;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -92,8 +76,8 @@ void func_09A7D598_lobby_task(Unk09B23690 *arg0) {
             func_088DB534(D_09A4F0C4, arg0->unk0[0].unk4);
             func_088DBA0C(D_09A4F0C4, (u32)arg0->unk0[0].unk4);
         }
-        D_089CC438->player[arg0->unk0[0].unk4].active = 1;
-        data_copy(&D_089CC438->player[arg0->unk0[0].unk4].data, (Data *)arg0->unk0[0].unk8);
+        D_089CC438->unk30[arg0->unk0[0].unk4].unk0 = 1;
+        data_copy(&*(Data *)&D_089CC438->unk30[arg0->unk0[0].unk4].unk10[0], (Data *)arg0->unk0[0].unk8);
         arg0->unk420++;
     case 1:
         if ((u8)func_088DBBBC(D_09A4F0C4, arg0->unk0[0].unk4) != 0) {

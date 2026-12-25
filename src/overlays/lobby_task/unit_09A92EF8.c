@@ -21,7 +21,7 @@ extern u8 func_09A91D10_lobby_task(Unk09B22D70_12BB0 *, u8);
 
 s32 func_09A92EF8_lobby_task(Unk09B22D70_12BB0 *arg0) {
     s32 i;
-    char *rec = (char *)D_089CC438 + 0x6A238;
+    char *rec = (char *)&D_089CC438->unk4A0.unk69D98;
 
     for (i = 0; i < 3; i++, rec += 0x28) {
         if (func_09A91D10_lobby_task(arg0, i) == 1) {

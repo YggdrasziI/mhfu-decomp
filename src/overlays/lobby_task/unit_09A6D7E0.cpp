@@ -91,8 +91,8 @@ static inline char *slot1(Unk09A4F0D0 *t) {
     return (t->unk0[1].unk0 & 2) ? (char *)t->unk0[1].unk4 : 0;
 }
 
-static inline s32 flag_2(char *g) {
-    return (*(u16 *)(g + 0x6A2E6) & 2) != 0;
+static inline s32 flag_2(Unk089CC438 *g) {
+    return (g->unk4A0.unk69D98.unkAE & 2) != 0;
 }
 
 static inline s32 is_not(s32 a, s32 b) {
@@ -153,7 +153,7 @@ extern "C" void func_09A6D7E0_lobby_task(Unk09A0FDC4 *arg0) {
             }
         } else if (MAP_ID((char *)D_089CC438) == 0x2E) {
             if (func_09C2A9E8(D_09CFBBF0) != 0) {
-                if (!flag_2((char *)D_089CC438)) {
+                if (!flag_2(D_089CC438)) {
                     if ((u8)func_09C19580(D_09CFB798, 0x5F) == 1) {
                         func_088812B4(D_08A62D8C, 9, 0x1939, 0, 0);
                     }

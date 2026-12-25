@@ -57,17 +57,17 @@ s32 func_088DBBBC(Unk09A4F0C4 *arg0, s32 arg1) {
         a = func_0885187C((Unk089CC438 *)(*(char *volatile *) &(char *)D_089CC438), arg1, st);
         b = func_08851FEC(D_089CC438, arg1);
         c = func_088520A8((char *)D_089CC438, arg1);
-        if ((u8) func_088DB4C8(arg0, arg1, rec[0x10], st, a, b, c, func_08851C3C(g, arg1, st)) == 1) {
+        if ((u8) func_088DB4C8(arg0, arg1, rec[0x10], st, a, b, c, func_08851C3C((Unk089CC438 *)g, arg1, st)) == 1) {
             arg0->unk24[arg1]++;
         }
         break;
     case 6:
-        if ((u8) func_08866F6C(D_08A62C5C, arg1, func_08851F20(g, arg1)) == 1) {
+        if ((u8) func_08866F6C(D_08A62C5C, arg1, func_08851F20((Unk089CC438 *)g, arg1)) == 1) {
             arg0->unk24[arg1]++;
         }
         break;
     case 7:
-        if ((u8) func_08866FB0(D_08A62C5C, arg1, rec[0x10], func_08851FEC(g, arg1)) == 1) {
+        if ((u8) func_08866FB0(D_08A62C5C, arg1, rec[0x10], func_08851FEC((Unk089CC438 *)g, arg1)) == 1) {
             arg0->unk24[arg1] = 0;
             return 1;
         }

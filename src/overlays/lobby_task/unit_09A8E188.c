@@ -343,7 +343,7 @@ void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
                 D_089CC438->unk6AF12 = self->unk4;
                 D_09B23820_lobby_task->unk58 = self->unk4;
                 D_089CC438->unk47C = 0;
-                *(u16 *)((char *)D_089CC438 + 0x388) = (*(u32 *)rec & 0xFFFF0000) >> 16;
+                D_089CC438->unk388 = (*(u32 *)rec & 0xFFFF0000) >> 16;
                 D_089CC438->unk38A = *(u8 *)(rec + 0xF);
                 D_089CC438->unk38B = *(u8 *)(rec + 0x10);
                 D_08A62C8C[0] = *(u8 *)(rec + 0xB);

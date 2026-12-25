@@ -43,8 +43,8 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 void func_09B84510_game_task(char *o) {
@@ -55,7 +55,7 @@ void func_09B84510_game_task(char *o) {
     case 3:
     case 7:
     default:
-        if (*(u16 *)(o + 0x18) == cur_id((char *)D_089CC438)) {
+        if (*(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
             func_09C752D0((Vec *)(o + 0x40), 0x10, 2.0f);
             func_09B642D0_game_task(D_09C18FD0_game_task, *(s32 *)(o + 0x10), (Vec *)(o + 0x40), 0x29,
                                     *(u16 *)(o + 0x18), *(u8 *)(o + 0x8A));

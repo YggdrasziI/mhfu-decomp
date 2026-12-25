@@ -103,7 +103,7 @@ s32 func_088F1664(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
         } else if (arg1 & 0x2000) {
             ret = 0x2000;
             if (DIRTY((char *)arg0)) {
-                memcpy((char *)D_089CC438 + 0x6A504, (char *)D_089CC438 + 0x479C, 0x38);
+                memcpy(D_089CC438->unk4A0.unk6A064, D_089CC438->unk4A0.unk42FC, 0x38);
             }
             SND(0x14);
         } else if (arg1 & 0x8000) {
@@ -216,7 +216,7 @@ s32 func_088F1664(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
     pad = arg1 & 8;
     if (pad) {
         if (DIRTY((char *)arg0)) {
-            memcpy((char *)D_089CC438 + 0x6A504, (char *)D_089CC438 + 0x479C, 0x38);
+            memcpy(D_089CC438->unk4A0.unk6A064, D_089CC438->unk4A0.unk42FC, 0x38);
         }
     }
     switch (arg0->unkD) {

@@ -13,14 +13,14 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
 extern void func_09B671B0(char *, s32);
 
-static inline u8 same_area(char *g, u16 id) {
-    return id == *(u16 *)(g + 0x6AF0E);
+static inline u8 same_area(Unk089CC438 *g, u16 id) {
+    return id == g->unk6AF0E;
 }
 
 void func_09D4CFA8_em75(char *arg0, s32 arg1) {
     char *p;
 
-    if (same_area((char *)D_089CC438, *(u16 *)(arg0 + 0x18))) {
+    if (same_area(D_089CC438, *(u16 *)(arg0 + 0x18))) {
         p = *(char **)(arg0 + 0x84);
         if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
             func_0884CBD8(D_089CBFFC, 5, p, p + 0x20, 0);

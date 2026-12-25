@@ -201,8 +201,8 @@ static inline void rot_y(RowMtx *m, f32 ang) {
 static inline f32 to_rad(u32 a) {
     return 6.2831855f * (360.0f * (f32)a / 65536.0f / 360.0f);
 }
-static inline u8 is_current(char *o, char *g) {
-    return *(u16 *)(o + 0x18) == *(u16 *)(g + 0x6AF0E);
+static inline u8 is_current(char *o, Unk089CC438 *g) {
+    return *(u16 *)(o + 0x18) == g->unk6AF0E;
 }
 
 #pragma optimize_for_size off
@@ -216,7 +216,7 @@ void func_09B8C9F8_game_task(char *o, char *part) {
     u32 ax;
     f32 x, y, z;
 
-    if (is_current(o, (char *)D_089CC438) != 0) {
+    if (is_current(o, D_089CC438) != 0) {
         g = D_09D19760;
         mdl = g->unk19040[0];
         list = g->unk19460[0];
@@ -499,11 +499,11 @@ static inline void move_node(char *o) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
-static inline s32 same_id(u16 id, char *g) {
+static inline s32 same_id(u16 id, Unk089CC438 *g) {
     return id == cur_id(g);
 }
 
@@ -760,7 +760,7 @@ void func_09B8DB10_game_task(V24 *arg0) {
         *(f32 *)(o + 0xB4) = -1.5f;
         *(f32 *)(o + 0xB8) = 0.0f;
         vec_copy((Vec *)(o + 0x40), (Vec *)(o + 0x50));
-        if (same_id(*(u16 *)(o + 0x18), (char *)D_089CC438) == 1) {
+        if (same_id(*(u16 *)(o + 0x18), D_089CC438) == 1) {
             func_08883B54(D_08A62D8C, 1, 0x96, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)(o + 0x40), 3, 0, 0, 0);
         }
     }

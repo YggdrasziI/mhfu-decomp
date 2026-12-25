@@ -21,7 +21,7 @@ void func_09C2A248_game_sub(void) {
         D_089CC438->unk390[i].unk0 = 0;
         *(u16 *)((char *)D_089CC438 + i * 4 + 0x392) = 0;
     }
-    t = (u8 *)((char *)D_089CC438 + 0x6A238);
+    t = (u8 *)(&D_089CC438->unk4A0.unk69D98);
     src = (u16 *)(t + (t[4] - 1) * 16 + 0x58);
     for (j = 0; j < 8; j++) {
         v = src[j];

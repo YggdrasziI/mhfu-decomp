@@ -30,7 +30,7 @@ s8 func_089015F8(Unk09A5242C *arg0) {
     s32 i;
     s8 count;
 
-    p = (Entry *)((char *)D_089CC438 + 0x678A8);
+    p = (Entry *)(&D_089CC438->unk4A0.unk672B8.unk150);
     count = 0;
 
     for (i = 0; i < 31; i++) {

@@ -100,8 +100,8 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 static inline char *get_a(Unk09D19760 *g, u8 i) {
@@ -135,7 +135,7 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
     mdl = D_09D19760->unk19040[0];
     pal = D_09D19760->unk19460[0];
     k = 1;
-    if (o->h18 != cur_id((char *)D_089CC438)) {
+    if (o->h18 != cur_id(D_089CC438)) {
         return;
     }
     switch (sub->state) {

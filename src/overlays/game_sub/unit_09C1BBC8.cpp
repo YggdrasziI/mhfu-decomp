@@ -85,7 +85,7 @@ extern "C" void func_09C1BBC8_game_sub(Unk09CFB898 *a0, s32 a1)
     s32 j;
 
     if (a1 < func_09C1B600_game_sub(a0)) {
-        p = (Obj *)((char *)D_089CC438 + 0x696F4);
+        p = (Obj *)(&D_089CC438->unk4A0.unk69254);
         for (i = a1; i < 4; i++) {
             p->ent[i] = p->ent[i + 1];
         }

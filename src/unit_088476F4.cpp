@@ -131,7 +131,7 @@ void func_088476F4(Unk089CBBEC *arg0, char *arg1) {
         if (*(u8 *)(arg1 + 0x55E) != 0) {
             return;
         }
-        if (func_088568AC(g, g->unk390[c].unk0) == 0) {
+        if (func_088568AC((Unk089CC438 *)g, g->unk390[c].unk0) == 0) {
             if ((u8)func_088D722C((UnkObj_A *)arg1) == 0) {
                 return;
             }
@@ -141,7 +141,7 @@ void func_088476F4(Unk089CBBEC *arg0, char *arg1) {
         }
         c = *(u8 *)(arg1 + 0x55D) * 4;
         g = D_089CC438;
-        r = func_08856920(g, *(u16 *)((char *)c + (s32)g + 0x390));
+        r = func_08856920((Unk089CC438 *)g, *(u16 *)((char *)c + (s32)g + 0x390));
         if (r < *(s16 *)((char *)c + (s32)g + 0x392)) {
             return;
         }

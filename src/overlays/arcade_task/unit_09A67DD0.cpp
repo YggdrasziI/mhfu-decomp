@@ -93,8 +93,8 @@ extern u16 D_089B80A0[];
 extern Ent D_089B80F2[];
 extern u16 D_09A6E860_arcade_task[];
 
-extern void func_08850FB8(char *);
-extern s32 func_0884FB38(char *, s32);
+extern void func_08850FB8(Unk089CC438 *);
+extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
@@ -105,10 +105,10 @@ extern void func_08882B68(Unk08A62D8C *, s32);
 extern int strcpy(char *, char *);
 extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern void func_088B871C(Unk089CC434 *);
-extern char *func_0885151C(char *, u16);
+extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0881C098(Unk089CBBEC *, u8 *, s32, u8);
 extern void func_0881C520(Unk089CBBEC *, u16, u16);
-extern u16 func_08853ABC(char *, u16, u16, u16);
+extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern void func_088292AC(Unk089CBBEC *, u8);
 extern void func_09A691C8_arcade_task(Work *, s8, s32);
 extern void func_09A69A78_arcade_task(Work *, s8);
@@ -176,13 +176,13 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
     u16 one[1];
 
     o->unk8C = o->unk8D;
-    func_08850FB8((char *)D_089CC438);
+    func_08850FB8(D_089CC438);
     switch (o->unk8C) {
     case 0:
         reset(o);
         o->unk8D = 1;
     case 1:
-        if (func_0884FB38((char *)D_089CC438, 4) != 0) {
+        if (func_0884FB38(D_089CC438, 4) != 0) {
             if (D_08A62C6C & 0x10) {
                 if (--o->unk98 < 0) {
                     o->unk98 = 4;
@@ -330,7 +330,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
             D_089CC438->unk47C = 0;
             strcpy(((Save *)D_089CC438)->unk428, func_09A6DFE0_arcade_task(o, o->unk9E, 0));
             func_088B96D8(D_089CC434, 0, 0);
-            func_088B96D8(D_089CC434, 2, (char *)func_0885151C((char *)D_089CC438, D_089ACBFA));
+            func_088B96D8(D_089CC434, 2, (char *)func_0885151C(D_089CC438, D_089ACBFA));
             func_0884D754(D_089CC01C, 1, 0, 0);
             o->unk9A = 0;
             o->unk8D = 6;
@@ -378,7 +378,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
                 Ent *e = &((Save *)D_089CC438)->ent[D_089CBBEC->unk586];
 
                 if (e->unk0 != 0) {
-                    u16 n = func_08853ABC((char *)D_089CC438, e->unk0, e->unk2, 0xFFFF);
+                    u16 n = func_08853ABC(D_089CC438, e->unk0, e->unk2, 0xFFFF);
 
                     if (n == 0) {
                         e->unk2 = 0;
@@ -480,7 +480,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
     case 7:
         func_09A6CA08_arcade_task(o);
         func_09A6CEB0_arcade_task(o, func_09A6E348_arcade_task(o, D_089B7F5A));
-        if (func_0884FB38((char *)D_089CC438, 4) != 0) {
+        if (func_0884FB38(D_089CC438, 4) != 0) {
             u16 id;
 
             list[0] = D_089B7F5E;

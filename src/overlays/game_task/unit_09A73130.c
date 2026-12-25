@@ -110,7 +110,7 @@ void func_09A73130_game_task(char *o) {
             if (func_08864408(146.0f, o + 0x80, 0)) {
                 g = D_089CC438;
                 if (g->unk1C % 4 != 0) {
-                    r = 2.0f + func_088526B4(g);
+                    r = 2.0f + func_088526B4((Unk089CC438 *)g);
                     vec_set(&v, 0.0f, 20.0f, 0.0f, 0.0f);
                     func_09C6F068(r, o, 2, 0, 6, &v);
                 }

@@ -129,8 +129,8 @@ static inline void set_owner(Node *n, Obj *o, PMF pm) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 void func_09B83418_game_task(Obj *o) {
@@ -160,7 +160,7 @@ void func_09B83418_game_task(Obj *o) {
         func_09B67638_game_task(o, 0x400);
         o->w94 = 0;
         o->b140 = 0;
-        if (o->id == cur_id((char *)D_089CC438)) {
+        if (o->id == cur_id(D_089CC438)) {
             func_09CB22E8(&o->pos, 5, 1.0f);
             func_08883B54(D_08A62D8C, 1, 0x89, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
         }

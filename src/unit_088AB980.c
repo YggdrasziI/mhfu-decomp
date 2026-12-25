@@ -108,7 +108,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
         if (n != 0xFF && D_089CC438->unk28 == msg->unk4) {
             p = func_088DCEBC(D_09A4F0C4, msg->unk4);
             p->unk614 &= ~0x10000;
-            arg0 = ((u16 *) ((char *)D_089CC438 + 0x390))[(u8) n * 2];
+            arg0 = ((u16 *) (&D_089CC438->unk390))[(u8) n * 2];
             func_088D72A4((UnkObj_A *)(char *)p, arg0, ((s16 *) ((char *)D_089CC438 + 0x392))[(u8) n * 2], 0);
             func_0884853C(D_089CBBEC, arg0, n);
         } else {

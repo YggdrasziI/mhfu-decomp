@@ -26,7 +26,7 @@ void func_08853C88(Unk089CC438 *arg0) {
     u8 mac[8];
     ScePspDateTime t;
 
-    memset((char *)arg0 + 0x4A58, 0, 0x62D00);
+    memset(&arg0->unk4A0.unk45B8, 0, 0x62D00);
     memcpy((char *)arg0->unk4A0.unk672B8.unk0, (char *)&arg0->unk4A0, 0x12);
     sceWlanGetEtherAddr(mac);
     sceRtcGetCurrentClockLocalTime(&t);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_game.h"
 #include "unk_queue.h"
 #include "unk_pad.h"
 #include "unk_save.h"
@@ -20,12 +21,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk09A44C60 *D_09A44C60;
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Unk08A62C64 *D_08A62C64;
 extern char D_089CC020[];
 extern char D_0899A170[];
 
-extern char *func_08851680(char *, u16);
+extern char *func_08851680(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088BFEF8(Unk09A44C60 *, char *);
 extern void func_088B8A58(Unk089CC434 *);
@@ -41,7 +42,7 @@ void func_0884DBB8(Unk089CC434 *arg0) {
         p = (char *)D_09A44C60;
         if (*(u8 *)(p + 0x970) == 0 && *(u8 *)(p + 0x971) == 0 &&
             arg0->unk2FBE0 != 0) {
-            *(u8 *)(D_089CC438 + 0x6ADDE) = 0;
+            D_089CC438->unk6ADDE = 0;
             if (arg0->unk2FBDC != 0) {
                 switch (arg0->unk2FBE0) {
                 case 1: sub = 0x41; msg = 0x40; break;
@@ -57,15 +58,15 @@ void func_0884DBB8(Unk089CC434 *arg0) {
                 case 11: sub = 0x47; msg = 0x48; break;
                 case 12: sub = 0; msg = 0x48; break;
                 }
-                p = D_089CC438;
+                p = (char *)D_089CC438;
                 if (*(u8 *)(p + 0x480) != 0 && msg == 0x44) {
                     msg = 0x65;
                 }
                 if (sub != 0) {
-                    a = func_08851680(*(char * volatile *)&D_089CC438, msg);
-                    sprintf(D_089CC020, a, func_08851680(p, sub));
+                    a = func_08851680((Unk089CC438 *)(*(char * volatile *)&(char *)D_089CC438), msg);
+                    sprintf(D_089CC020, a, func_08851680((Unk089CC438 *)p, sub));
                 } else {
-                    sprintf(D_089CC020, func_08851680(p, msg), D_0899A170);
+                    sprintf(D_089CC020, func_08851680((Unk089CC438 *)p, msg), D_0899A170);
                 }
                 func_088BFEF8(D_09A44C60, D_089CC020);
                 D_08A62C64->unk17 = 1;

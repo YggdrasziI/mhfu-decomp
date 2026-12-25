@@ -126,8 +126,8 @@ static inline void set_pm(Obj *o, PMF pm) {
     }
 }
 
-static inline u16 cur_id(char *g) {
-    return *(u16 *)(g + 0x6AF0E);
+static inline u16 cur_id(Unk089CC438 *g) {
+    return g->unk6AF0E;
 }
 
 void func_09B83920_game_task(Obj *o) {
@@ -156,22 +156,22 @@ void func_09B83920_game_task(Obj *o) {
             }
             set_pm(o, &C::v28);
             if (o->kind == 0) {
-                if (o->id == cur_id((char *)D_089CC438)) {
+                if (o->id == cur_id(D_089CC438)) {
                     func_09C752D0(&o->pos, 0x10, 2.0f);
                 }
                 func_09B642D0_game_task((s32)D_09C18FD0_game_task, (s32)o->owner, (s32)&o->pos, 2, o->id, o->b8A);
             } else if (o->kind == 1) {
-                if (o->id == cur_id((char *)D_089CC438)) {
+                if (o->id == cur_id(D_089CC438)) {
                     func_09C752D0(&o->pos, 0x10, 3.0f);
                 }
                 func_09B642D0_game_task((s32)D_09C18FD0_game_task, (s32)o->owner, (s32)&o->pos, 0x16, o->id, o->b8A);
             } else if (o->kind == 7) {
-                if (o->id == cur_id((char *)D_089CC438)) {
+                if (o->id == cur_id(D_089CC438)) {
                     func_09C752D0(&o->pos, 0x10, 2.0f);
                 }
                 func_09B642D0_game_task((s32)D_09C18FD0_game_task, (s32)o->owner, (s32)&o->pos, 0x29, o->id, o->b8A);
             } else {
-                if (o->id == cur_id((char *)D_089CC438)) {
+                if (o->id == cur_id(D_089CC438)) {
                     func_09CB22E8(&o->pos, 0xD, 1.0f);
                     func_09CB22E8(&o->pos, 0xE, 1.0f);
                     func_08883B54(D_08A62D8C, 1, 0x93, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
@@ -196,7 +196,7 @@ void func_09B83920_game_task(Obj *o) {
             o->b1C = 0x63;
         } else if (o->hC4 == 0) {
             o->b1C = 5;
-            if (o->id == cur_id((char *)D_089CC438)) {
+            if (o->id == cur_id(D_089CC438)) {
                 func_08883B54(D_08A62D8C, 1, 0x4F, 0, func_09B67BE8_game_task(o), 0, &o->pos, 0xE, 0, 0, 0);
                 func_09C752D0(&o->pos, 0x10, 2.0f);
             }

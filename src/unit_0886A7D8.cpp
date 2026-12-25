@@ -37,7 +37,7 @@ extern "C" bool func_0886A7D8(Unk08A62C7C *arg0, s32 arg1) {
         if (self == i) {
             continue;
         }
-        if (func_active(g, i) != 0) {
+        if (func_active((Unk089CC438 *)g, i) != 0) {
             if (!((e + 0x788)[*sel] & (1 << i))) {
                 ret = false;
             }

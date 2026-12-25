@@ -78,11 +78,11 @@ void func_09A5FBC0_lobby_task(Unk09B22D70_12B10 *arg0) {
     }
     if (n != 0) {
         func_08850910(D_089CC438);
-        equip_copy((Equip *)((char *)D_089CC438 + 0x78), (Equip *)((char *)p + 0x38));
-        equip_copy((Equip *)((char *)D_089CC438 + 0x6C), (Equip *)((char *)p + 0x2C));
-        equip_copy((Equip *)((char *)D_089CC438 + 0x84), (Equip *)((char *)p + 0x44));
-        equip_copy((Equip *)((char *)D_089CC438 + 0x90), (Equip *)((char *)p + 0x50));
-        equip_copy((Equip *)((char *)D_089CC438 + 0x9C), (Equip *)((char *)p + 0x5C));
+        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[2]), (Equip *)((char *)p + 0x38));
+        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[1]), (Equip *)((char *)p + 0x2C));
+        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[3]), (Equip *)((char *)p + 0x44));
+        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[4]), (Equip *)((char *)p + 0x50));
+        equip_copy((Equip *)(&D_089CC438->unk30[0].unk30[5]), (Equip *)((char *)p + 0x5C));
         func_09A7D290_lobby_task(D_09B23690_lobby_task);
         arg0->unk3E = 1;
     } else {

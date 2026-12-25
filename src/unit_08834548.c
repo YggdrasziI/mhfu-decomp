@@ -25,7 +25,7 @@ void func_08834548(Unk089CBBEC *arg0) {
     arg0->unk528 = temp_a3;
     arg0->unk528 = temp_a2;
     arg0->unk528 = (s32) (temp_a2 & ~0x100);
-    *(s8 *)((char *)D_089CC438 + 0x10) = 0;
+    D_089CC438->unk10 = 0;
     arg0->unk112C = 0;
     arg0->unk1138 = 0;
     arg0->unk1144 = 0;

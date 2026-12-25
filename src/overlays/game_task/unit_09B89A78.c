@@ -160,8 +160,8 @@ static inline void v3_set(f32 *d, f32 x, f32 y, f32 z) {
     d[2] = z;
 }
 
-static inline u8 same_id(u16 id, char *g) {
-    return id == *(u16 *)(g + 0x6AF0E);
+static inline u8 same_id(u16 id, Unk089CC438 *g) {
+    return id == g->unk6AF0E;
 }
 
 /* Angle in 1/65536 turns to radians. */
@@ -176,7 +176,7 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
     u32 ry;
     u32 rx;
 
-    if (same_id(o->id, (char *)D_089CC438)) {
+    if (same_id(o->id, D_089CC438)) {
         switch (o->kind) {
         case 0:
             mdl = D_09A4F060->unk0->unk1D0;

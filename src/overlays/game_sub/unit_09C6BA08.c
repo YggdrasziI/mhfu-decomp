@@ -57,14 +57,14 @@ void func_09C6BA08_game_sub(Src *p, u8 a, u8 b) {
     Obj *o;
     s32 n;
     Obj *e;
-    char *g;
+    Unk089CC438 *g;
     Unk09D19760 *w;
 
     if (p == 0) {
         return;
     }
-    g = (char *)D_089CC438;
-    if (p->h18 != *(u16 *)(g + 0x6AF0E)) {
+    g = D_089CC438;
+    if (p->h18 != g->unk6AF0E) {
         return;
     }
     if (a == 1 && b < 2u) {

@@ -1,3 +1,4 @@
+#include "unk_game.h"
 #include "unk_lobby_parts.h"
 /* unit_09A68B78: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A68B78_lobby_task.
@@ -21,20 +22,8 @@ typedef struct {
     /* 0x60 */ s8 name[16];
 } Ent;
 
-typedef struct {
-    /* 0x00000 */ u8 unk0[0x696F0];
-    /* 0x696F0 */ s32 money;
-    /* 0x696F4 */ u8 unk696F4[8];
-    /* 0x696FC */ Ent ent[5];
-    /* 0x6992C */ u8 mode;
-    /* 0x6992D */ u8 unk6992D[2];
-    /* 0x6992F */ u8 slot;
-    /* 0x69930 */ u8 unk69930[0x2BC];
-    /* 0x69BEC */ Ent guest[13];
-} Game;
-
-extern Game *D_089CC438;
-extern s32 func_0884FB6C(Game *);
+extern Unk089CC438 *D_089CC438;
+extern s32 func_0884FB6C(Unk089CC438 *);
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern Unk089CBBEC *D_089CBBEC;
@@ -117,10 +106,10 @@ void func_09A68B78_lobby_task(Unk09B22D70_DA88 *p) {
             p->unk2--;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         } else if (keys & 0x4000) {
-            Ent *e = &D_089CC438->ent[p->unkC[p->unk9]];
+            Ent *e = &*(Ent *)&D_089CC438->unk4A0.unk69254.unk8[p->unkC[p->unk9]].unk0;
 
             p->unk1A = func_09A6A5F0_lobby_task(p, e->unk3, p->unk14, p->unk16);
-            if (D_089CC438->money >= p->unk1A) {
+            if (D_089CC438->unk4A0.unk69250 >= p->unk1A) {
                 p->unk2++;
                 p->unkA = 0;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);

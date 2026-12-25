@@ -532,11 +532,11 @@ void func_09A654F0_game_task(Obj *p) {
             func_09A68230_game_task(p, 0, 0);
         }
         if ((u8)func_088D6A54(p, 0x2F) == 0 && (s32)(UH(p, 0x1E6) == D_089CC438->unk28) == 1) {
-            *(u8 *)((char *)D_089CC438 + 0x6993D) = 0;
-            *(u8 *)((char *)D_089CC438 + 0x6993E) = 0;
-            *(u8 *)((char *)D_089CC438 + 0x6993F) = 0;
-            *(u8 *)((char *)D_089CC438 + 0x69940) = 0;
-            *(u8 *)((char *)D_089CC438 + 0x69941) = 0;
+            D_089CC438->unk4A0.unk69254.unk249 = 0;
+            D_089CC438->unk4A0.unk69254.unk24A = 0;
+            D_089CC438->unk4A0.unk69254.unk24B = 0;
+            D_089CC438->unk4A0.unk69254.unk24C = 0;
+            D_089CC438->unk4A0.unk69254.unk24D = 0;
         }
         B(p, 0x2A4) = 0;
         W(p, 0x614) &= ~1;
