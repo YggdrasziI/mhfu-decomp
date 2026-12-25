@@ -1,6 +1,7 @@
 /* unit_09A6AFF8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6AFF8_download_task.
  */
+#include "unk_browser.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -11,8 +12,8 @@ typedef int s32;
 typedef unsigned int u32;
 
 /* The module's main state block, reached by raw offsets. */
-extern char *D_09AAD6E0_download_task;
-#define G D_09AAD6E0_download_task
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
+#define G (char *)D_09AAD6E0_download_task
 #define U8(o) (*(u8 *)(G + (o)))
 #define S8(o) (*(s8 *)(G + (o)))
 #define S16(o) (*(s16 *)(G + (o)))

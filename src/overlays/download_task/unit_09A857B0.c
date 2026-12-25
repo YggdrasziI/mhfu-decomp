@@ -1,6 +1,8 @@
 /* unit_09A857B0: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A857B0_download_task.
  */
+#include "unk_browser.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -29,27 +31,7 @@ typedef struct Obj {
     f32 h;                    /* 0x34 */
 } Obj;
 
-typedef struct Browser {
-    u8 pad0[0x20];
-    u16 flags;                /* 0x020: 2 vertical bar, 4 horizontal bar */
-    s16 top;                  /* 0x022 */
-    s16 bottom;               /* 0x024 */
-    s16 left;                 /* 0x026 */
-    s16 right;                /* 0x028 */
-    u8 pad2A[0x37 - 0x2A];
-    u8 mode;                  /* 0x037 */
-    u8 pad38[0x643 - 0x38];
-    u8 freed;                 /* 0x643 */
-    u8 pad644[0x73C - 0x644];
-    u8 unk73C;                /* 0x73C */
-    u8 unk73D;                /* 0x73D */
-    u8 unk73E;                /* 0x73E */
-    u8 unk73F;                /* 0x73F */
-    u8 pad740[0x748 - 0x740];
-    s8 input[0x100];          /* 0x748: text typed by the player, size not known */
-} Browser;
-
-extern Browser *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 typedef struct Page {
     u8 unk0;                  /* 0x00 */
@@ -84,7 +66,7 @@ void func_09A857B0_download_task(Obj *obj) {
         break;
     case 99:
         func_09A96610_download_task(obj);
-        D_09AAD6E0_download_task->freed++;
+        D_09AAD6E0_download_task->unk643++;
         return;
     }
     obj->h = 130.0f;

@@ -1,6 +1,8 @@
 /* unit_09A95F88: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A95F88_download_task.
  */
+#include "unk_browser.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -11,7 +13,7 @@ typedef unsigned int u32;
 extern u32 strlen(char *);
 extern int strcpy(char *, char *);
 extern s32 func_088EF9C8(s32, u8, u16, char *);
-extern char *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern char D_09AA7FB0_download_task[]; /* "" */
 
 s32 func_09A95F88_download_task(char *text, s16 max, s32 mode) {
@@ -19,11 +21,11 @@ s32 func_09A95F88_download_task(char *text, s16 max, s32 mode) {
         max = 0xFF;
     }
     if (strlen(text) > 0xFF) {
-        strcpy(D_09AAD6E0_download_task + 0x748, D_09AA7FB0_download_task);
+        strcpy(D_09AAD6E0_download_task->unk748, D_09AA7FB0_download_task);
     } else {
-        strcpy(D_09AAD6E0_download_task + 0x748, text);
+        strcpy(D_09AAD6E0_download_task->unk748, text);
     }
-    if ((*(u16 *)(D_09AAD6E0_download_task + 0x20) & 1) == 0) {
+    if ((D_09AAD6E0_download_task->unk20 & 1) == 0) {
         mode = 4;
     }
     return func_088EF9C8(0, mode, max, text);

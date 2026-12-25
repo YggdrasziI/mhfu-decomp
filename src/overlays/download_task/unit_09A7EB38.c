@@ -1,6 +1,8 @@
 /* unit_09A7EB38: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7EB38_download_task.
  */
+#include "unk_browser.h"
+
 #pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
@@ -21,19 +23,12 @@ typedef struct Ent {
     char *text2;  /* 0x48 */
 } Ent;
 
-typedef struct Work {
-    char pad0[0x642];
-    s8 mode;      /* 0x642 */
-    char pad643[0xF1];
-    u16 index;    /* 0x734 */
-} Work;
-
 extern void memset(void *, s32, s32);
 extern void strncpy(char *, char *, s32);
 extern int strcmp(char *, char *);
 extern int strcpy(char *, char *);
 extern u32 strlen(char *);
-extern Work *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern Ent *D_09AAD8A8_download_task[];
 extern char D_09A9DDF8_download_task[];
 extern s8 D_09AB6910_download_task;
@@ -47,8 +42,8 @@ void func_09A7EB38_download_task(u8 *out) {
     u8 type;
 
     memset(buf, 0, 0x100);
-    if (D_09AAD6E0_download_task->mode == 4) {
-        e = D_09AAD8A8_download_task[D_09AAD6E0_download_task->index];
+    if (D_09AAD6E0_download_task->unk642 == 4) {
+        e = D_09AAD8A8_download_task[D_09AAD6E0_download_task->unk734];
         if (e->kind == 2) {
             strncpy((char *)buf, e->text, 0x100);
         } else if (e->kind == 13) {
@@ -57,13 +52,13 @@ void func_09A7EB38_download_task(u8 *out) {
             }
         }
     } else {
-        for (i = D_09AAD6E0_download_task->index; i > 0; i--) {
+        for (i = D_09AAD6E0_download_task->unk734; i > 0; i--) {
             e = D_09AAD8A8_download_task[i];
             if (e == 0 || e->unk0 == 0 || e->kind == 14) {
                 break;
             }
         }
-        for (j = i + 1; j < D_09AAD6E0_download_task->index; j++) {
+        for (j = i + 1; j < D_09AAD6E0_download_task->unk734; j++) {
             e = D_09AAD8A8_download_task[j];
             if (e == 0 || (type = e->unk0) == 0) {
                 break;

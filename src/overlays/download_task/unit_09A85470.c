@@ -1,6 +1,8 @@
 /* unit_09A85470: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85470_download_task.
  */
+#include "unk_browser.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -29,27 +31,7 @@ typedef struct Obj {
     f32 h;                    /* 0x34 */
 } Obj;
 
-typedef struct Browser {
-    u8 pad0[0x20];
-    u16 flags;                /* 0x020: 2 vertical bar, 4 horizontal bar */
-    s16 top;                  /* 0x022 */
-    s16 bottom;               /* 0x024 */
-    s16 left;                 /* 0x026 */
-    s16 right;                /* 0x028 */
-    u8 pad2A[0x37 - 0x2A];
-    u8 mode;                  /* 0x037 */
-    u8 pad38[0x643 - 0x38];
-    u8 freed;                 /* 0x643 */
-    u8 pad644[0x73C - 0x644];
-    u8 unk73C;                /* 0x73C */
-    u8 unk73D;                /* 0x73D */
-    u8 unk73E;                /* 0x73E */
-    u8 unk73F;                /* 0x73F */
-    u8 pad740[0x748 - 0x740];
-    s8 input[0x100];          /* 0x748: text typed by the player, size not known */
-} Browser;
-
-extern Browser *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 extern Obj *func_09A96560_download_task(s32, s32);
 extern void func_09A85558_download_task(Obj *);
@@ -66,9 +48,9 @@ void func_09A85470_download_task(s32 arg0) {
             t->unk0 = 1;
             t->update = func_09A85558_download_task;
             t->render = func_09A855A0_download_task;
-            t->x = D_09AAD6E0_download_task->left;
-            t->y = 252 - D_09AAD6E0_download_task->bottom;
-            t->w = 480 - D_09AAD6E0_download_task->left - D_09AAD6E0_download_task->right;
+            t->x = D_09AAD6E0_download_task->unk26;
+            t->y = 252 - D_09AAD6E0_download_task->unk24;
+            t->w = 480 - D_09AAD6E0_download_task->unk26 - D_09AAD6E0_download_task->unk28;
             t->h = 20.0f;
             t->next = 0;
             t->step = 0;

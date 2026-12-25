@@ -1,6 +1,8 @@
 /* unit_09A82A60: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A82A60_download_task.
  */
+#include "unk_browser.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -35,27 +37,7 @@ typedef struct Obj {
     /* 0x4E */ u8 back;
 } Obj;
 
-typedef struct Work {
-    /* 0x000 */ u8 pad000[4];
-    /* 0x004 */ s16 w;
-    /* 0x006 */ u8 pad006[2];
-    /* 0x008 */ s16 h;
-    /* 0x00A */ u8 pad00A[0x18];
-    /* 0x022 */ s16 y;
-    /* 0x024 */ u8 pad024[2];
-    /* 0x026 */ s16 x;
-    /* 0x028 */ u8 pad028[0x61B];
-    /* 0x643 */ u8 errors;
-    /* 0x644 */ s32 tex[20];
-    /* 0x694 */ u16 texW[20];
-    /* 0x6BC */ u16 texH[20];
-    /* 0x6E4 */ u8 pad6E4[0x54];
-    /* 0x738 */ u8 state;
-    /* 0x739 */ u8 pad739[0x113];
-    /* 0x84C */ s32 draws;
-} Work;
-
-extern Work *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G D_09AAD6E0_download_task
 extern void func_09A96610_download_task(Obj *);
 extern void func_09A7A5B8_download_task(s32, f32, f32, f32, f32, s32, s32);
@@ -72,26 +54,26 @@ void func_09A82A60_download_task(Obj *obj) {
             break;
         case 99:
             func_09A96610_download_task(obj);
-            G->errors++;
+            G->unk643++;
             return;
     }
-    if (G->tex[obj->tex] == 0) {
+    if (G->unk644[obj->tex] == 0) {
         return;
     }
     n = 0;
     if (obj->flip != 0) {
-        y = G->y;
+        y = G->unk22;
     } else {
-        y = G->y - G->h % (s16)(obj->y + obj->h);
+        y = G->unk22 - (short)G->unk8 % (s16)(obj->y + obj->h);
     }
     while (y < 272.0f) {
         if (obj->flip != 0) {
-            x = G->x;
+            x = G->unk26;
         } else {
-            x = G->x - G->w % (s16)(obj->x + obj->w);
+            x = G->unk26 - (short)G->unk4 % (s16)(obj->x + obj->w);
         }
         while (x < 480.0f) {
-            if (++G->draws > 0x400) {
+            if (++G->unk84C > 0x400) {
                 return;
             }
             if (++n > 0x280) {

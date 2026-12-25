@@ -1,6 +1,8 @@
 /* unit_09A84328: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A84328_download_task.
  */
+#include "unk_browser.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -38,15 +40,7 @@ typedef struct Obj {
     u8 unk4E;
 } Obj;
 
-typedef struct Glob {
-    u8 pad000[0x643];
-    u8 freed;
-    s32 tex[20];
-    u16 tex_w[20];
-    u16 tex_h[20];
-} Glob;
-
-extern Glob *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern void func_09A96610_download_task(Obj *);
 extern void func_09A79008_download_task(s32, s32, s16, s16, s16, s16, s16, s16, s16, s16);
 
@@ -61,10 +55,10 @@ void func_09A84328_download_task(Obj *o) {
         break;
     case 99:
         func_09A96610_download_task(o);
-        D_09AAD6E0_download_task->freed++;
+        D_09AAD6E0_download_task->unk643++;
         return;
     }
-    tex = D_09AAD6E0_download_task->tex[o->idx];
+    tex = D_09AAD6E0_download_task->unk644[o->idx];
     if (tex != 0) {
         func_09A79008_download_task(-1, tex, o->x, o->y, o->w, o->h, o->w * o->frame, 0, o->w * (o->frame + 1), o->h);
     }

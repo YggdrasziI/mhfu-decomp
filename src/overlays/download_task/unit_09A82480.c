@@ -1,26 +1,13 @@
 /* unit_09A82480: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A82480_download_task.
  */
+#include "unk_browser.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct Browser {
-    char pad0[0x20];
-    u16 flags;        /* 0x0020 */
-    char pad22[0x39 - 0x22];
-    u8 unk39;         /* 0x0039 */
-    u8 unk3A;         /* 0x003A */
-    char pad3B[0x40 - 0x3B];
-    u8 unk40;         /* 0x0040 */
-    char pad41[0x242 - 0x41];
-    char unk242[0x100]; /* 0x0242 */
-    char unk342[0x100]; /* 0x0342 */
-    char unk442[0x200]; /* 0x0442 */
-    u8 unk642;        /* 0x0642 */
-} Browser;
-
-extern Browser *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 extern int strcpy(char *, char *);
 extern void func_09A82698_download_task(void);
@@ -28,9 +15,9 @@ extern void func_09A82698_download_task(void);
 void func_09A82480_download_task(u16 flags, char *arg1, char *arg2, char *arg3, u8 arg4) {
     u16 *p;
 
-    D_09AAD6E0_download_task->flags = flags;
+    D_09AAD6E0_download_task->unk20 = flags;
     if (D_09AAD6E0_download_task->unk40 != 0) {
-        p = &D_09AAD6E0_download_task->flags;
+        p = &D_09AAD6E0_download_task->unk20;
         if (((*p & 8) >> 3) == 0) {
             *p += 8;
         }

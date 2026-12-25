@@ -1,6 +1,8 @@
 /* unit_09A83948: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A83948_download_task.
  */
+#include "unk_browser.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -38,15 +40,7 @@ typedef struct Obj {
     u8 unk4E;
 } Obj;
 
-typedef struct Glob {
-    u8 pad000[0x643];
-    u8 freed;
-    s32 tex[20];
-    u16 tex_w[20];
-    u16 tex_h[20];
-} Glob;
-
-extern Glob *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern s32 rand(void);
 
 void func_09A83948_download_task(Obj *o) {
@@ -73,8 +67,8 @@ void func_09A83948_download_task(Obj *o) {
         o->draw = 1;
         if (o->timer++ > o->wait) {
             o->frame++;
-            if (o->frame >= (D_09AAD6E0_download_task->tex_w[o->idx] + (u32)(o->w - 1.0f)) / (u32)o->w
-                          * ((D_09AAD6E0_download_task->tex_h[o->idx] + (u32)(o->h - 1.0f)) / (u32)o->h)) {
+            if (o->frame >= (D_09AAD6E0_download_task->unk694[o->idx] + (u32)(o->w - 1.0f)) / (u32)o->w
+                          * ((D_09AAD6E0_download_task->unk6BC[o->idx] + (u32)(o->h - 1.0f)) / (u32)o->h)) {
                 o->frame = 0;
                 if (o->flip) {
                     o->x += o->speed;

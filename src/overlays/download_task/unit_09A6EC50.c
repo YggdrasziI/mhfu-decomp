@@ -1,6 +1,8 @@
 /* unit_09A6EC50: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6EC50_download_task.
  */
+#include "unk_browser.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -26,13 +28,7 @@ typedef struct Element {
 
 extern Element *D_09AAD8A8_download_task[];
 
-typedef struct Browser {
-    char pad0[0x36];
-    u8 unk36;      /* 0x36 */
-    u8 mode;       /* 0x37 */
-} Browser;
-
-extern Browser *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 extern void func_09A94128_download_task(char **, char *);
 extern s32 func_09A66E38_download_task(char **);
@@ -84,8 +80,8 @@ void func_09A6EC50_download_task(void) {
         i++;
     } while (i < 0x2F7);
     if (count > 0) {
-        D_09AAD6E0_download_task->mode = 8;
+        D_09AAD6E0_download_task->unk37 = 8;
     } else {
-        D_09AAD6E0_download_task->mode = 10;
+        D_09AAD6E0_download_task->unk37 = 10;
     }
 }

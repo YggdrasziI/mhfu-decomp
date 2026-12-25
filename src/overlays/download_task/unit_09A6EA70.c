@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09A6EA70_download_task.
  */
 
+#include "unk_browser.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -14,23 +16,7 @@ typedef struct {
     s8 result;  /* 0x4 */
 } Result;
 
-typedef struct Browser {
-    char pad0[0x40];
-    u8 unk40;          /* 0x0040 */
-    char pad41[0x242 - 0x41];
-    char unk242[0x100]; /* 0x0242 */
-    char unk342[0x100]; /* 0x0342 */
-    char unk442[0x100]; /* 0x0442 */
-    char pad542[0x854 - 0x542];
-    char *unk854;      /* 0x0854 */
-    char pad858[0x85D - 0x858];
-    u8 unk85D;         /* 0x085D */
-    u8 unk85E;         /* 0x085E */
-    char pad85F[0x8860 - 0x85F];
-    char *unk8860;     /* 0x8860 */
-} Browser;
-
-extern Browser *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 extern void *memset(void *, s32, u32);
 extern Result *func_09A68228_download_task(char **);

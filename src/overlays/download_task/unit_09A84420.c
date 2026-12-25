@@ -1,6 +1,8 @@
 /* unit_09A84420: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A84420_download_task.
  */
+#include "unk_browser.h"
+
 #pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
@@ -32,19 +34,13 @@ typedef struct Obj {
     f32 h;         /* 0x34 */
 } Obj;
 
-typedef struct Work {
-    char pad0[0x89A0];
-    u64 start;    /* 0x89A0 */
-    s16 phase;    /* 0x89A8 */
-} Work;
-
 extern u64 sceKernelGetSystemTimeWide(void);
 extern s32 rand(void);
 extern void func_09A97748_download_task(s32, s32);
-extern Work *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 void func_09A84420_download_task(Obj *p) {
-    Work *g;
+    Unk09AAD6E0 *g;
     u64 t;
     u64 count;
     s32 rest;
@@ -72,20 +68,20 @@ void func_09A84420_download_task(Obj *p) {
         p->select = 1;
         t = sceKernelGetSystemTimeWide();
         g = D_09AAD6E0_download_task;
-        t -= g->start;
+        t -= g->unk89A0;
         count = t / 600000;
         rest = t % 600000;
         phase = count & 3;
-        if (g->phase != phase) {
+        if (g->unk89A8 != phase) {
             p->unk12 = phase;
-            D_09AAD6E0_download_task->phase = phase;
+            D_09AAD6E0_download_task->unk89A8 = phase;
             if (count > 32) {
                 p->unkC = count & 0x1F;
             }
             switch (p->unk12) {
             case 0:
                 p->unk12 = 0;
-                D_09AAD6E0_download_task->phase = 0;
+                D_09AAD6E0_download_task->unk89A8 = 0;
             case 2:
                 if (rest < 100000) {
                     func_09A97748_download_task(0x15, 0);

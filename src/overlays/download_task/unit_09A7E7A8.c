@@ -1,6 +1,7 @@
 /* unit_09A7E7A8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7E7A8_download_task.
  */
+#include "unk_browser.h"
 #pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
@@ -43,7 +44,7 @@ extern void func_09A79590_download_task(s32, f32, f32, f32, f32);
 extern void func_09A7B330_download_task(s32, f32, f32, f32, f32);
 extern int sprintf(char *, char *, ...);
 extern u32 strlen(char *);
-extern char *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern char D_09A9DDE8_download_task[];
 extern char D_09A9DDF0_download_task[];
 
@@ -61,9 +62,9 @@ void func_09A7E7A8_download_task(Obj *p) {
         color = -0x7F80;
     }
     func_09A79590_download_task(color, 140.0f, 150.0f, 340.0f, 170.0f);
-    func_09A79590_download_task(0xFFFF0000, 140.0f, 150.0f, 140.0f + 0.01f * (200.0f * *(s32 *)(D_09AAD6E0_download_task + 0x848)), 170.0f);
+    func_09A79590_download_task(0xFFFF0000, 140.0f, 150.0f, 140.0f + 0.01f * (200.0f * D_09AAD6E0_download_task->unk848), 170.0f);
     func_09A7B330_download_task(-0x7F80, 140.0f, 150.0f, 340.0f, 170.0f);
-    sprintf(buf, D_09A9DDE8_download_task, *(s32 *)(D_09AAD6E0_download_task + 0x848), *func_09A93D80_download_task(7, 30));
+    sprintf(buf, D_09A9DDE8_download_task, D_09AAD6E0_download_task->unk848, *func_09A93D80_download_task(7, 30));
     func_09A7B568_download_task(14, 0xFF000001, 0, 20, buf, 2.0f + (480.0f - 20.0f * strlen(buf) / 2.0f) / 2.0f, 152.0f);
     func_09A7B568_download_task(13, -1, 0, 20, buf, (480.0f - 20.0f * strlen(buf) / 2.0f) / 2.0f, 150.0f);
     func_09A79008_download_task(-1, func_09A96750_download_task(0), 0xA0, 7.0f + (155.0f + p->y), 0x18, 0x18, 0x80, 0, 0xA0, 0x20);

@@ -1,6 +1,8 @@
 /* unit_09A84760: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A84760_download_task.
  */
+#include "unk_browser.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -21,12 +23,6 @@ typedef struct Obj {
     s16 speed;     /* 0x12 */
 } Obj;
 
-typedef struct Work {
-    u8 pad000[0x643];
-    u8 freed;      /* 0x643 */
-    s32 tex[20];   /* 0x644 */
-} Work;
-
 typedef struct Rect {
     s16 x;
     s16 y;
@@ -34,7 +30,7 @@ typedef struct Rect {
     s16 h;
 } Rect;
 
-extern Work *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 /* Picture of each frame, then the pictures themselves. */
 extern s16 D_09A9DE40_download_task[16];
@@ -64,10 +60,10 @@ void func_09A84760_download_task(Obj *o) {
         break;
     case 99:
         func_09A96610_download_task(o);
-        D_09AAD6E0_download_task->freed++;
+        D_09AAD6E0_download_task->unk643++;
         return;
     }
-    if (D_09AAD6E0_download_task->tex[o->idx] == 0) {
+    if (D_09AAD6E0_download_task->unk644[o->idx] == 0) {
         return;
     }
     if (o->frame == 3) {

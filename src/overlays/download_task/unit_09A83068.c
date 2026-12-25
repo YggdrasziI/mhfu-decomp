@@ -1,6 +1,8 @@
 /* unit_09A83068: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A83068_download_task.
  */
+#include "unk_browser.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -35,27 +37,7 @@ typedef struct Obj {
     /* 0x4E */ u8 back;
 } Obj;
 
-typedef struct Work {
-    /* 0x000 */ u8 pad000[4];
-    /* 0x004 */ s16 w;
-    /* 0x006 */ u8 pad006[2];
-    /* 0x008 */ s16 h;
-    /* 0x00A */ u8 pad00A[0x18];
-    /* 0x022 */ s16 y;
-    /* 0x024 */ u8 pad024[2];
-    /* 0x026 */ s16 x;
-    /* 0x028 */ u8 pad028[0x61B];
-    /* 0x643 */ u8 errors;
-    /* 0x644 */ s32 tex[20];
-    /* 0x694 */ u16 texW[20];
-    /* 0x6BC */ u16 texH[20];
-    /* 0x6E4 */ u8 pad6E4[0x54];
-    /* 0x738 */ u8 state;
-    /* 0x739 */ u8 pad739[0x113];
-    /* 0x84C */ s32 draws;
-} Work;
-
-extern Work *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G D_09AAD6E0_download_task
 extern void func_09A96610_download_task(Obj *);
 extern void func_09A79008_download_task(s32, s32, s16, s16, s16, s16, s16, s16, s16, s16);
@@ -70,10 +52,10 @@ void func_09A83068_download_task(Obj *obj) {
             break;
         case 99:
             func_09A96610_download_task(obj);
-            G->errors++;
+            G->unk643++;
             return;
     }
-    tex = G->tex[obj->tex];
+    tex = G->unk644[obj->tex];
     if (tex == 0) {
         return;
     }

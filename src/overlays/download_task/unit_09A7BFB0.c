@@ -1,6 +1,8 @@
 /* unit_09A7BFB0: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7BFB0_download_task.
  */
+#include "unk_browser.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -10,26 +12,6 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Browser {
-    char pad0[0x4];
-    s32 scrollX;      /* 0x0004 */
-    s32 scrollY;      /* 0x0008 */
-    char padC[0x20 - 0xC];
-    u16 flags;        /* 0x0020 */
-    char pad22[0x28 - 0x22];
-    s16 right;        /* 0x0028 */
-    char pad2A[0x3E - 0x2A];
-    s16 unk3E;        /* 0x003E */
-    char pad40[0x642 - 0x40];
-    s8 mode;          /* 0x0642 */
-    char pad643;
-    s32 image[20];    /* 0x0644 */
-    u16 imageW[20];   /* 0x0694 */
-    u16 imageH[20];   /* 0x06BC */
-    char pad6E4[0x8874 - 0x6E4];
-    s32 unk8874;      /* 0x8874 */
-} Browser;
 
 typedef struct Elem {
     u8 kind;          /* 0x00 */
@@ -61,7 +43,7 @@ typedef struct Elem {
     u8 delay;         /* 0x4D */
 } Elem;
 
-extern Browser *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 extern char D_09AAD728_download_task[][0x1A];
 extern s8 D_09AB6910_download_task;
@@ -91,8 +73,8 @@ extern void func_09A7B4A8_download_task(u8, u32, f32, f32, u8, u8, char *);
 #define TEXT(px, py, col, sz, str) \
     func_09A7B4A8_download_task(e->unk7, col, px, py, e->unk8, sz, str)
 #define CELLS() \
-    ((G->imageW[e->index] + (u32)(e->w - 1.0f)) / (u32)e->w * \
-     ((G->imageH[e->index] + (u32)(e->h - 1.0f)) / (u32)e->h))
+    ((G->unk694[e->index] + (u32)(e->w - 1.0f)) / (u32)e->w * \
+     ((G->unk6BC[e->index] + (u32)(e->h - 1.0f)) / (u32)e->h))
 
 static inline s32 bit_index(char *p) {
     s32 n = (p[0] - '0') * 10;
@@ -126,34 +108,34 @@ void func_09A7BFB0_download_task(Elem *e) {
         if (e->kind == 4) {
             return;
         }
-        if (e->kind > 1 && e->y < G->scrollY - e->h) {
+        if (e->kind > 1 && e->y < G->unk8 - e->h) {
             return;
         }
         break;
     default:
-        if (e->y < G->scrollY - 35) {
+        if (e->y < G->unk8 - 35) {
             return;
         }
         break;
     }
-    if (e->x > G->scrollX + 480 - G->right) {
+    if (e->x > G->unk4 + 480 - G->unk28) {
         return;
     }
-    if (e->x < G->scrollX - e->w) {
+    if (e->x < G->unk4 - e->w) {
         return;
     }
-    if ((G->flags & 4) >> 2 == 0 && (G->flags & 2) >> 1 != 0) {
-        if (e->y > G->scrollY + 272) {
+    if ((G->unk20 & 4) >> 2 == 0 && (G->unk20 & 2) >> 1 != 0) {
+        if (e->y > G->unk8 + 272) {
             return;
         }
     } else {
-        if (e->y > G->scrollY + 252) {
+        if (e->y > G->unk8 + 252) {
             return;
         }
     }
     e->visible = 1;
-    x = e->x - G->scrollX;
-    y = e->y - G->scrollY;
+    x = e->x - G->unk4;
+    y = e->y - G->unk8;
     right = x + e->w;
     bottom = y + e->h;
     switch (e->type) {
@@ -163,7 +145,7 @@ void func_09A7BFB0_download_task(Elem *e) {
     case 2:
         color = e->color;
         if (e->link[0] != 0) {
-            if (G->mode == 2) {
+            if (G->unk642 == 2) {
                 for (i = 0; i < 6; i++) {
                     if (D_09AAD728_download_task[i][0] == 0) {
                         break;
@@ -173,20 +155,20 @@ void func_09A7BFB0_download_task(Elem *e) {
                         break;
                     }
                 }
-            } else if (G->mode == 7) {
+            } else if (G->unk642 == 7) {
                 if ((G->unk8874 & (1 << (bit_index(e->link)))) == 0) {
                     color = 0xFFFF00;
                 }
             }
         }
         TEXT(x, y, color, e->size, e->value);
-        if ((G->flags & 0x80) >> 7) {
+        if ((G->unk20 & 0x80) >> 7) {
             func_09A79590_download_task(e->color | 0xFF000000, x, bottom - 2.0f, right, bottom);
         }
         break;
     case 18:
         TEXT(x, y, e->color, e->size, e->value);
-        if ((G->flags & 0x80) >> 7) {
+        if ((G->unk20 & 0x80) >> 7) {
             func_09A79590_download_task(e->color | 0xFF000000, x, bottom - 2.0f, right, bottom);
         }
         break;
@@ -305,7 +287,7 @@ void func_09A7BFB0_download_task(Elem *e) {
         }
         break;
     case 13:
-        if (e->state == 2 && G->image[e->index] != 0) {
+        if (e->state == 2 && G->unk644[e->index] != 0) {
             if (e->value[0] == 0) {
                 return;
             }
@@ -378,11 +360,11 @@ void func_09A7BFB0_download_task(Elem *e) {
                         }
                     }
                 }
-                func_09A7A630_download_task(x, y, e->w, e->h, e->index, G->imageW[e->index], G->imageH[e->index], (u8)e->frame);
+                func_09A7A630_download_task(x, y, e->w, e->h, e->index, G->unk694[e->index], G->unk6BC[e->index], (u8)e->frame);
             } else {
-                func_09A7A5B8_download_task(x, y, e->w, e->h, e->index, G->imageW[e->index], G->imageH[e->index]);
+                func_09A7A5B8_download_task(x, y, e->w, e->h, e->index, G->unk694[e->index], G->unk6BC[e->index]);
             }
-        } else if ((e->unk8 & 0x80) == 0 && G->mode != 4 && G->mode != 5) {
+        } else if ((e->unk8 & 0x80) == 0 && G->unk642 != 4 && G->unk642 != 5) {
             func_09A7B330_download_task(0xFF000001, x, y, right - 1.0f, bottom - 1.0f);
             func_09A7AF40_download_task(0xFFD0D0D0, right - 2.0f, y, right - 2.0f, bottom);
             func_09A7AFB8_download_task(0xFFD0D0D0, x, bottom - 2.0f, right, bottom - 2.0f);

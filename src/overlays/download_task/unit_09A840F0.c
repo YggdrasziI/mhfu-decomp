@@ -1,6 +1,8 @@
 /* unit_09A840F0: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A840F0_download_task.
  */
+#include "unk_browser.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -38,12 +40,12 @@ typedef struct Obj {
     u8 unk4E;
 } Obj;
 
-extern char *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern u64 sceKernelGetSystemTimeWide(void);
 extern s32 func_09A97748_download_task(s32, void *);
 
 void func_09A840F0_download_task(Obj *o) {
-    char *g;
+    Unk09AAD6E0 *g;
     u64 t;
     s32 rem;
     s16 n;
@@ -70,18 +72,18 @@ void func_09A840F0_download_task(Obj *o) {
         o->draw = 1;
         t = sceKernelGetSystemTimeWide();
         g = D_09AAD6E0_download_task;
-        t -= *(u64 *)(g + 0x89A0);
+        t -= *(u64 *)&g->unk89A0;
         rem = t % 600000;
         n = (t / 600000) & 3;
-        if (*(s16 *)(g + 0x89A8) != n) {
+        if (g->unk89A8 != n) {
             o->speed = n;
-            *(s16 *)(D_09AAD6E0_download_task + 0x89A8) = n;
+            D_09AAD6E0_download_task->unk89A8 = n;
             o->frame = o->speed;
             o->timer = 0;
             switch (o->speed) {
             case 0:
                 o->speed = 0;
-                *(s16 *)(D_09AAD6E0_download_task + 0x89A8) = 0;
+                D_09AAD6E0_download_task->unk89A8 = 0;
             case 2:
                 if (rem < 100000) {
                     func_09A97748_download_task(0x15, 0);

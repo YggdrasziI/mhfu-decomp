@@ -20,6 +20,8 @@
  *
  * `#pragma optimize_for_size off` is set around the functions that need it.
  */
+#include "unk_browser.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -29,81 +31,6 @@ typedef unsigned int u32;
 typedef float f32;
 
 /* State of the page browser: view position and size, scroll bars, page links. */
-typedef struct Browser {
-    u8 state;             /* 0x0000 */
-    u8 step;              /* 0x0001 */
-    char pad2[0x4 - 0x2];
-    s32 scrollX;          /* 0x0004 */
-    s32 scrollY;          /* 0x0008 */
-    s32 pageW;            /* 0x000C */
-    s32 pageH;            /* 0x0010 */
-    s32 unk14;            /* 0x0014 */
-    s32 viewW;            /* 0x0018 */
-    s32 viewH;            /* 0x001C */
-    u16 flags;            /* 0x0020: 2 vertical bar, 4 horizontal bar */
-    s16 top;              /* 0x0022: margins of the view */
-    s16 bottom;           /* 0x0024 */
-    s16 left;             /* 0x0026 */
-    s16 right;            /* 0x0028 */
-    s16 vLen;             /* 0x002A: vertical bar */
-    s16 vPos;             /* 0x002C */
-    s16 hLen;             /* 0x002E: horizontal bar */
-    s16 hPos;             /* 0x0030 */
-    char pad32[0x37 - 0x32];
-    u8 mode;              /* 0x0037 */
-    s8 unk38;             /* 0x0038 */
-    char pad39;
-    u8 unk3A;             /* 0x003A */
-    char pad3B;
-    s16 unk3C;            /* 0x003C */
-    s16 unk3E;            /* 0x003E */
-    char pad40;
-    s8 unk41;             /* 0x0041 */
-    char url[0x200];      /* 0x0042 */
-    char unk242[0x100];   /* 0x0242 */
-    char unk342[0x100];   /* 0x0342 */
-    char unk442[0x100];   /* 0x0442 */
-    char anchor[0x100];   /* 0x0542 */
-    s8 unk642;            /* 0x0642 */
-    char pad643[0x734 - 0x643];
-    u16 unk734;           /* 0x0734: element under the cursor */
-    char pad736[0x73A - 0x736];
-    u8 unk73A;            /* 0x073A */
-    u8 unk73B;            /* 0x073B */
-    u8 unk73C;            /* 0x073C */
-    u8 unk73D;            /* 0x073D */
-    u8 unk73E;            /* 0x073E */
-    u8 unk73F;            /* 0x073F */
-    u8 unk740;            /* 0x0740 */
-    char pad741;
-    u8 unk742;            /* 0x0742 */
-    char pad743[0x854 - 0x743];
-    char unk854[0x4];     /* 0x0854 */
-    u8 unk858;            /* 0x0858 */
-    s8 unk859;            /* 0x0859 */
-    s8 unk85A;            /* 0x085A */
-    u8 unk85B;            /* 0x085B */
-    u8 unk85C;            /* 0x085C */
-    u8 unk85D;            /* 0x085D */
-    char pad85E[0x8868 - 0x85E];
-    s8 unk8868;           /* 0x8868: step of a request */
-    char pad8869[0x886C - 0x8869];
-    s32 *unk886C;         /* 0x886C */
-    char pad8870;
-    s8 unk8871;           /* 0x8871 */
-    char pad8872[0x8874 - 0x8872];
-    s32 unk8874;          /* 0x8874 */
-    s16 unk8878;          /* 0x8878 */
-    s16 unk887A;          /* 0x887A */
-    char unk887C[0x101];  /* 0x887C */
-    s8 unk897D;           /* 0x897D */
-    char pad897E[0x8990 - 0x897E];
-    s32 unk8990;          /* 0x8990 */
-    s8 unk8994;           /* 0x8994 */
-    char pad8995;
-    s8 unk8996;           /* 0x8996 */
-} Browser;
-
 /* Cursor, menu entry and open list. */
 typedef struct Page {
     u8 unk0;              /* 0x00 */
@@ -179,7 +106,7 @@ typedef struct Query {
     char *second;
 } Query;
 
-extern Browser *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern Page *D_09AAD6E8_download_task;
 extern s32 D_09AAD6F8_download_task;
 extern s32 D_09AAD700_download_task;
@@ -287,11 +214,11 @@ void func_09A78968_download_task(u8);
 void func_09A78AB8_download_task(void);
 
 static inline s32 flag1(void) {
-    return (D_09AAD6E0_download_task->flags & 2) >> 1;
+    return (D_09AAD6E0_download_task->unk20 & 2) >> 1;
 }
 
 static inline s32 flag2(void) {
-    return (D_09AAD6E0_download_task->flags & 4) >> 2;
+    return (D_09AAD6E0_download_task->unk20 & 4) >> 2;
 }
 
 #pragma optimize_for_size off
@@ -302,12 +229,12 @@ s8 func_09A70298_download_task(void) {
     Element *e;
     u16 i;
 
-    if (D_09AAD6E0_download_task->flags & 1) {
+    if (D_09AAD6E0_download_task->unk20 & 1) {
         return 0;
     }
     switch (D_09AAD6E0_download_task->unk642) {
     case 2:
-        if ((D_09B895C4_download_task & 0x1000) && (D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 == 0) {
+        if ((D_09B895C4_download_task & 0x1000) && (D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 == 0) {
             D_09AAD6E8_download_task->unk24 = 0;
             D_09AAD6E0_download_task->unk740 = 0x1B;
             D_09AAD6E8_download_task->step = 0xC;
@@ -316,19 +243,19 @@ s8 func_09A70298_download_task(void) {
         }
     case 3:
         if (D_09B895C4_download_task & 0x8000) {
-            if ((D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 == 0) {
+            if ((D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 == 0) {
                 func_09A78818_download_task(0, 0x110);
                 return 5;
             }
             func_09A78818_download_task(0, -0x110);
             return 2;
         } else if (D_09B895C4_download_task & 0x2000) {
-            if ((D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 != 0) {
+            if ((D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 != 0) {
                 func_09A78818_download_task(0, -0x110);
                 return 2;
             }
         } else if ((D_09B895C4_download_task & 0x4000) && D_09AAD6E0_download_task->unk642 == 2) {
-            if ((D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 == 0) {
+            if ((D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 == 0) {
                 if (D_09AAD6E0_download_task->unk3A != 0) {
                     return 6;
                 }
@@ -337,7 +264,7 @@ s8 func_09A70298_download_task(void) {
                     if (e == 0 || e->used == 0) {
                         break;
                     }
-                    if (e->type == 0xD && (e->used & 0xFF) == 5 && e->y > (f32)D_09AAD6E0_download_task->scrollY && e->y < (f32)(D_09AAD6E0_download_task->scrollY + 0x110)) {
+                    if (e->type == 0xD && (e->used & 0xFF) == 5 && e->y > (f32)D_09AAD6E0_download_task->unk8 && e->y < (f32)(D_09AAD6E0_download_task->unk8 + 0x110)) {
                         func_09A78238_download_task(i);
                         D_09AAD6E0_download_task->unk734 = i;
                         return 1;
@@ -346,20 +273,20 @@ s8 func_09A70298_download_task(void) {
                 return 2;
             }
         } else if (D_09B895C0_download_task & 0x10) {
-            if (func_09A73228_download_task(0x10, 0x10, 0xA) != 0 && D_09AAD6E0_download_task->pageH >= 0x440 && (D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 == 0) {
-                if (D_09AAD6E0_download_task->scrollY - 0x220 >= 0) {
+            if (func_09A73228_download_task(0x10, 0x10, 0xA) != 0 && D_09AAD6E0_download_task->unk10 >= 0x440 && (D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 == 0) {
+                if (D_09AAD6E0_download_task->unk8 - 0x220 >= 0) {
                     func_09A78818_download_task(0, -0x220);
                 } else {
-                    D_09AAD6E0_download_task->scrollY = (D_09AAD6E0_download_task->pageH / 0x220 - 1) * 0x220;
+                    D_09AAD6E0_download_task->unk8 = (D_09AAD6E0_download_task->unk10 / 0x220 - 1) * 0x220;
                 }
                 return 3;
             }
         } else if (D_09B895C0_download_task & 0x40) {
-            if (func_09A73228_download_task(0x40, 0x40, 0xA) != 0 && D_09AAD6E0_download_task->pageH >= 0x440 && (D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 == 0) {
-                if (D_09AAD6E0_download_task->scrollY + 0x440 < D_09AAD6E0_download_task->pageH) {
+            if (func_09A73228_download_task(0x40, 0x40, 0xA) != 0 && D_09AAD6E0_download_task->unk10 >= 0x440 && (D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 == 0) {
+                if (D_09AAD6E0_download_task->unk8 + 0x440 < D_09AAD6E0_download_task->unk10) {
                     func_09A78818_download_task(0, 0x220);
                 } else {
-                    D_09AAD6E0_download_task->scrollY = 0;
+                    D_09AAD6E0_download_task->unk8 = 0;
                 }
                 return 3;
             }
@@ -368,16 +295,16 @@ s8 func_09A70298_download_task(void) {
     case 6:
         break;
     case 7:
-        if ((D_09B895C4_download_task & 0x1000) && D_09AAD6E0_download_task->scrollY == 0) {
+        if ((D_09B895C4_download_task & 0x1000) && D_09AAD6E0_download_task->unk8 == 0) {
             D_09AAD6E8_download_task->unk24 = 0;
             D_09AAD6E0_download_task->unk740 = 0x1C;
             D_09AAD6E8_download_task->step = 0xC;
             D_09AAD6E8_download_task->cursor = 1;
             return 2;
         }
-        if (D_09AAD6E0_download_task->scrollY == 0) {
+        if (D_09AAD6E0_download_task->unk8 == 0) {
             if (D_09B895C4_download_task & 0x8000) {
-                if ((D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 == 0) {
+                if ((D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 == 0) {
                     func_09A78818_download_task(0, 0x110);
                     return 5;
                 }
@@ -390,7 +317,7 @@ s8 func_09A70298_download_task(void) {
                     if (e == 0 || e->used == 0) {
                         break;
                     }
-                    if (e->type == 0xD && (e->used & 0xFF) == 5 && e->y > (f32)D_09AAD6E0_download_task->scrollY && e->y < (f32)(D_09AAD6E0_download_task->scrollY + 0x110)) {
+                    if (e->type == 0xD && (e->used & 0xFF) == 5 && e->y > (f32)D_09AAD6E0_download_task->unk8 && e->y < (f32)(D_09AAD6E0_download_task->unk8 + 0x110)) {
                         func_09A78238_download_task(i);
                         D_09AAD6E0_download_task->unk734 = i;
                         return 1;
@@ -399,21 +326,21 @@ s8 func_09A70298_download_task(void) {
                 return 2;
             }
         } else if (D_09B895C4_download_task & 0x200) {
-            if (D_09AAD6E0_download_task->scrollY + 0x220 < D_09AAD6E0_download_task->pageH) {
+            if (D_09AAD6E0_download_task->unk8 + 0x220 < D_09AAD6E0_download_task->unk10) {
                 func_09A78818_download_task(0, 0x110);
             } else {
-                D_09AAD6E0_download_task->scrollY = 0x110;
+                D_09AAD6E0_download_task->unk8 = 0x110;
             }
             return 4;
         } else if (D_09B895C4_download_task & 0x100) {
-            if (D_09AAD6E0_download_task->scrollY - 0x220 >= 0) {
+            if (D_09AAD6E0_download_task->unk8 - 0x220 >= 0) {
                 func_09A78818_download_task(0, -0x110);
             } else {
-                D_09AAD6E0_download_task->scrollY = (D_09AAD6E0_download_task->pageH / 0x110 - 1) * 0x110;
+                D_09AAD6E0_download_task->unk8 = (D_09AAD6E0_download_task->unk10 / 0x110 - 1) * 0x110;
             }
             return 4;
         } else if (D_09B895C4_download_task & 0xA000) {
-            D_09AAD6E0_download_task->scrollY = 0;
+            D_09AAD6E0_download_task->unk8 = 0;
             return 2;
         } else if (D_09B895C4_download_task & 0x40F0) {
             return 6;
@@ -432,7 +359,7 @@ void func_09A708A0_download_task(void) {
     if (D_09AAD6E0_download_task->unk3C != 0 && D_09AAD6E0_download_task->unk3C < 4) {
         return;
     }
-    switch (D_09AAD6E0_download_task->mode) {
+    switch (D_09AAD6E0_download_task->unk37) {
     case 0:
     case 3:
     case 5:
@@ -453,13 +380,13 @@ void func_09A708A0_download_task(void) {
     case 10:
         break;
     }
-    if (D_09AAD6E0_download_task->step >= 6) {
+    if (D_09AAD6E0_download_task->unk1 >= 6) {
         func_09A74B48_download_task();
         func_09A75FD0_download_task();
         return;
     }
     if (D_09AAD6E0_download_task->unk8994 != 0) {
-        if (D_09AAD6E0_download_task->mode == 8) {
+        if (D_09AAD6E0_download_task->unk37 == 8) {
             return;
         }
         if (D_09AAD6E0_download_task->unk859 == -1) {
@@ -470,8 +397,8 @@ void func_09A708A0_download_task(void) {
         D_09AAD6E0_download_task->unk859 = 0;
         return;
     }
-    if ((D_09B895C4_download_task & 8) && D_09AAD6E0_download_task->mode == 10) {
-        if (((D_09AAD6E0_download_task->flags & 0x20) >> 5) != 0 && (D_09AAD6E0_download_task->flags & 1) != 0) {
+    if ((D_09B895C4_download_task & 8) && D_09AAD6E0_download_task->unk37 == 10) {
+        if (((D_09AAD6E0_download_task->unk20 & 0x20) >> 5) != 0 && (D_09AAD6E0_download_task->unk20 & 1) != 0) {
             D_09AAD6E8_download_task->cursor = 4;
             D_09AAD6E8_download_task->step = 2;
             D_09AAD6E0_download_task->unk73D = 1;
@@ -505,18 +432,18 @@ void func_09A708A0_download_task(void) {
     case 6:
         return;
     case 0:
-        if (((D_09AAD6E0_download_task->flags & 0x40) >> 6) != 0 && (D_09B895C4_download_task & 0x8000)) {
-            if (D_09AAD6E0_download_task->unk3A == 0 && (D_09AAD6E0_download_task->mode == 8 || D_09AAD6E0_download_task->mode == 10)) {
+        if (((D_09AAD6E0_download_task->unk20 & 0x40) >> 6) != 0 && (D_09B895C4_download_task & 0x8000)) {
+            if (D_09AAD6E0_download_task->unk3A == 0 && (D_09AAD6E0_download_task->unk37 == 8 || D_09AAD6E0_download_task->unk37 == 10)) {
                 func_09A6BB88_download_task();
                 func_09A74FF0_download_task();
                 func_09A97748_download_task(5, 0);
             }
-        } else if (((D_09AAD6E0_download_task->flags & 0x10) >> 4) != 0 && (D_09B895C4_download_task & 0x1000)) {
-            if (D_09AAD6E0_download_task->unk3A == 0 && (D_09AAD6E0_download_task->mode == 8 || D_09AAD6E0_download_task->mode == 10)) {
+        } else if (((D_09AAD6E0_download_task->unk20 & 0x10) >> 4) != 0 && (D_09B895C4_download_task & 0x1000)) {
+            if (D_09AAD6E0_download_task->unk3A == 0 && (D_09AAD6E0_download_task->unk37 == 8 || D_09AAD6E0_download_task->unk37 == 10)) {
                 func_09A6BB88_download_task();
                 func_09A74F20_download_task();
             }
-        } else if (((D_09AAD6E0_download_task->flags & 8) >> 3) != 0 && !(D_09B895C0_download_task & 0x4000) && (D_09B895C4_download_task & 0x2000) && D_09AAD6E8_download_task->count == 0) {
+        } else if (((D_09AAD6E0_download_task->unk20 & 8) >> 3) != 0 && !(D_09B895C0_download_task & 0x4000) && (D_09B895C4_download_task & 0x2000) && D_09AAD6E8_download_task->count == 0) {
             if (D_09AAD6E0_download_task->unk3A != 0) {
                 return;
             }
@@ -526,8 +453,8 @@ void func_09A708A0_download_task(void) {
                 func_09A6BB88_download_task();
                 func_09A785E8_download_task();
                 func_09A97748_download_task(5, 0);
-            } else if (D_09AAD6E0_download_task->mode == 8 || D_09AAD6E0_download_task->mode == 10) {
-                if (D_09AAD6E0_download_task->mode == 8 && func_09A66770_download_task() == 0) {
+            } else if (D_09AAD6E0_download_task->unk37 == 8 || D_09AAD6E0_download_task->unk37 == 10) {
+                if (D_09AAD6E0_download_task->unk37 == 8 && func_09A66770_download_task() == 0) {
                     return;
                 }
                 func_09A6BB88_download_task();
@@ -540,14 +467,14 @@ void func_09A708A0_download_task(void) {
                 return;
             }
             if (D_09AAD6E0_download_task->unk342[0] != 0) {
-                if ((D_09AAD6E0_download_task->unk642 == 2 || D_09AAD6E0_download_task->unk642 == 3) && (D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 != 0) {
+                if ((D_09AAD6E0_download_task->unk642 == 2 || D_09AAD6E0_download_task->unk642 == 3) && (D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 != 0) {
                     return;
                 }
                 func_09A97748_download_task(0x1E, 0);
                 func_09A787B8_download_task(D_09AAD6E0_download_task->unk342);
                 func_09A6BB88_download_task();
                 func_09A785E8_download_task();
-            } else if ((D_09AAD6E0_download_task->unk642 == 2 || D_09AAD6E0_download_task->unk642 == 3) && (D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 == 0) {
+            } else if ((D_09AAD6E0_download_task->unk642 == 2 || D_09AAD6E0_download_task->unk642 == 3) && (D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 == 0) {
                 func_09A97748_download_task(0x25, 0);
             }
             return;
@@ -556,21 +483,21 @@ void func_09A708A0_download_task(void) {
                 return;
             }
             if (D_09AAD6E0_download_task->unk442[0] != 0) {
-                if ((D_09AAD6E0_download_task->unk642 == 2 || D_09AAD6E0_download_task->unk642 == 3) && (D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 != 0) {
+                if ((D_09AAD6E0_download_task->unk642 == 2 || D_09AAD6E0_download_task->unk642 == 3) && (D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 != 0) {
                     return;
                 }
                 func_09A97748_download_task(0x1E, 0);
                 func_09A787B8_download_task(D_09AAD6E0_download_task->unk442);
                 func_09A6BB88_download_task();
                 func_09A785E8_download_task();
-            } else if ((D_09AAD6E0_download_task->unk642 == 2 || D_09AAD6E0_download_task->unk642 == 3) && (D_09AAD6E0_download_task->scrollY + 0x220) % 0x220 == 0) {
+            } else if ((D_09AAD6E0_download_task->unk642 == 2 || D_09AAD6E0_download_task->unk642 == 3) && (D_09AAD6E0_download_task->unk8 + 0x220) % 0x220 == 0) {
                 func_09A97748_download_task(0x25, 0);
             }
             return;
         } else {
             busy = 0;
             if (D_09B895C4_download_task & 0x4000) {
-                if (D_09AAD6E0_download_task->mode >= 8) {
+                if (D_09AAD6E0_download_task->unk37 >= 8) {
                     busy = func_09A76218_download_task();
                 }
                 D_09AAD6E8_download_task->unk20 = 0;
@@ -616,7 +543,7 @@ void func_09A71038_download_task(void) {
         func_09A78D28_download_task();
     } else if (D_09B895C4_download_task & 0x4000) {
         func_09A97748_download_task(4, 0);
-        if (D_09AAD6E0_download_task->mode == 8) {
+        if (D_09AAD6E0_download_task->unk37 == 8) {
             return;
         }
         target = D_09AAD6E8_download_task->cursor - 1;
@@ -715,78 +642,78 @@ s32 func_09A71320_download_task(u16 i, s32 force) {
     Element **e;
 
     if ((s8)force == 0) {
-        if (D_09AAD8A8_download_task[i]->y > (f32)(0xEC - D_09AAD6E0_download_task->bottom) || D_09AAD8A8_download_task[i]->x > (f32)(0x1D0 - D_09AAD6E0_download_task->right)) {
+        if (D_09AAD8A8_download_task[i]->y > (f32)(0xEC - D_09AAD6E0_download_task->unk24) || D_09AAD8A8_download_task[i]->x > (f32)(0x1D0 - D_09AAD6E0_download_task->unk28)) {
             D_09AAD6E0_download_task->unk734 = 0;
             return 0;
         }
     }
-    if (!(D_09AAD6E0_download_task->flags & 1)) {
-        d = D_09AAD8A8_download_task[i]->y - (f32)D_09AAD6E0_download_task->scrollY;
+    if (!(D_09AAD6E0_download_task->unk20 & 1)) {
+        d = D_09AAD8A8_download_task[i]->y - (f32)D_09AAD6E0_download_task->unk8;
         if (d < 0.0f || d > 252.0f) {
             return 0;
         }
-        d = D_09AAD8A8_download_task[i]->x - (f32)D_09AAD6E0_download_task->scrollX;
+        d = D_09AAD8A8_download_task[i]->x - (f32)D_09AAD6E0_download_task->unk4;
         if (d < 0.0f || d > 460.0f) {
             return 0;
         }
     }
     e = &D_09AAD8A8_download_task[i];
-    D_09AAD6E8_download_task->y = 10.0f + ((*e)->y - (f32)D_09AAD6E0_download_task->scrollY);
-    if (((D_09AAD6E0_download_task->flags & 4) >> 2) != 0 && ((D_09AAD6E0_download_task->flags & 2) >> 1) != 0) {
+    D_09AAD6E8_download_task->y = 10.0f + ((*e)->y - (f32)D_09AAD6E0_download_task->unk8);
+    if (((D_09AAD6E0_download_task->unk20 & 4) >> 2) != 0 && ((D_09AAD6E0_download_task->unk20 & 2) >> 1) != 0) {
         if (D_09AAD6E8_download_task->y + 0x14 > 0xEC) {
-            D_09AAD6E0_download_task->scrollY += D_09AAD6E8_download_task->y - 0xD8;
+            D_09AAD6E0_download_task->unk8 += D_09AAD6E8_download_task->y - 0xD8;
             D_09AAD6E8_download_task->y -= (s16)(D_09AAD6E8_download_task->y - 0xD8);
-        } else if (D_09AAD6E8_download_task->y - 0xA < D_09AAD6E0_download_task->top) {
-            D_09AAD6E0_download_task->scrollY = (*e)->y - 10.0f;
-            D_09AAD6E8_download_task->y = D_09AAD6E0_download_task->top + 0x14;
+        } else if (D_09AAD6E8_download_task->y - 0xA < D_09AAD6E0_download_task->unk22) {
+            D_09AAD6E0_download_task->unk8 = (*e)->y - 10.0f;
+            D_09AAD6E8_download_task->y = D_09AAD6E0_download_task->unk22 + 0x14;
         }
         if (D_09AAD6E8_download_task->y > 0xEC) {
             D_09AAD6E8_download_task->y = 0xEC;
-            D_09AAD6E0_download_task->scrollY += 10.0f + ((*e)->y - (f32)(D_09AAD6E0_download_task->scrollY + 0xEC));
+            D_09AAD6E0_download_task->unk8 += 10.0f + ((*e)->y - (f32)(D_09AAD6E0_download_task->unk8 + 0xEC));
         }
-    } else if (((D_09AAD6E0_download_task->flags & 4) >> 2) == 0 && ((D_09AAD6E0_download_task->flags & 2) >> 1) != 0) {
+    } else if (((D_09AAD6E0_download_task->unk20 & 4) >> 2) == 0 && ((D_09AAD6E0_download_task->unk20 & 2) >> 1) != 0) {
         if (D_09AAD6E8_download_task->y + 0x28 > 0x110) {
-            D_09AAD6E0_download_task->scrollY += D_09AAD6E8_download_task->y - 0xE8;
+            D_09AAD6E0_download_task->unk8 += D_09AAD6E8_download_task->y - 0xE8;
             D_09AAD6E8_download_task->y -= (s16)(D_09AAD6E8_download_task->y - 0xE8);
-        } else if (D_09AAD6E8_download_task->y - 0xA < D_09AAD6E0_download_task->top) {
-            D_09AAD6E0_download_task->scrollY = (*e)->y - 10.0f;
-            D_09AAD6E8_download_task->y = D_09AAD6E0_download_task->top + 0x14;
+        } else if (D_09AAD6E8_download_task->y - 0xA < D_09AAD6E0_download_task->unk22) {
+            D_09AAD6E0_download_task->unk8 = (*e)->y - 10.0f;
+            D_09AAD6E8_download_task->y = D_09AAD6E0_download_task->unk22 + 0x14;
         }
         if (D_09AAD6E8_download_task->y > 0x110) {
             D_09AAD6E8_download_task->y = 0x110;
-            D_09AAD6E0_download_task->scrollY += 10.0f + ((*e)->y - (f32)(D_09AAD6E0_download_task->scrollY + 0x110));
+            D_09AAD6E0_download_task->unk8 += 10.0f + ((*e)->y - (f32)(D_09AAD6E0_download_task->unk8 + 0x110));
         }
     } else {
         if (D_09AAD6E8_download_task->y > 0x110) {
             D_09AAD6E8_download_task->y = 0x110;
-            D_09AAD6E0_download_task->scrollY += 10.0f + ((*e)->y - (f32)(D_09AAD6E0_download_task->scrollY + 0x110));
+            D_09AAD6E0_download_task->unk8 += 10.0f + ((*e)->y - (f32)(D_09AAD6E0_download_task->unk8 + 0x110));
         }
     }
-    if (D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->top) {
-        D_09AAD6E8_download_task->y = D_09AAD6E0_download_task->top + 0xA;
-        D_09AAD6E0_download_task->scrollY -= 10.0f + ((f32)D_09AAD6E0_download_task->scrollY - (*e)->y);
-        if ((*e)->y - (f32)D_09AAD6E0_download_task->scrollY < (f32)D_09AAD6E0_download_task->top) {
-            D_09AAD6E0_download_task->scrollY -= (f32)D_09AAD6E0_download_task->top - ((*e)->y - (f32)D_09AAD6E0_download_task->scrollY);
+    if (D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->unk22) {
+        D_09AAD6E8_download_task->y = D_09AAD6E0_download_task->unk22 + 0xA;
+        D_09AAD6E0_download_task->unk8 -= 10.0f + ((f32)D_09AAD6E0_download_task->unk8 - (*e)->y);
+        if ((*e)->y - (f32)D_09AAD6E0_download_task->unk8 < (f32)D_09AAD6E0_download_task->unk22) {
+            D_09AAD6E0_download_task->unk8 -= (f32)D_09AAD6E0_download_task->unk22 - ((*e)->y - (f32)D_09AAD6E0_download_task->unk8);
         }
     }
-    D_09AAD6E8_download_task->x = 10.0f + ((*e)->x - (f32)D_09AAD6E0_download_task->scrollX);
+    D_09AAD6E8_download_task->x = 10.0f + ((*e)->x - (f32)D_09AAD6E0_download_task->unk4);
     if (D_09AAD6E8_download_task->x > 0x1D0) {
         D_09AAD6E8_download_task->x = 0x1D0;
-        D_09AAD6E0_download_task->scrollX += 10.0f + ((*e)->x - (f32)(D_09AAD6E0_download_task->scrollX + 0x1D0));
+        D_09AAD6E0_download_task->unk4 += 10.0f + ((*e)->x - (f32)(D_09AAD6E0_download_task->unk4 + 0x1D0));
         if ((*e)->w > 20.0f) {
-            d = (*e)->x + (*e)->w - (f32)(D_09AAD6E0_download_task->scrollX + 0x1D0);
+            d = (*e)->x + (*e)->w - (f32)(D_09AAD6E0_download_task->unk4 + 0x1D0);
             z = 0.0f;
             if (d != z) {
                 D_09AAD6E8_download_task->x -= d;
-                D_09AAD6E0_download_task->scrollX += (*e)->x + (*e)->w - (f32)(D_09AAD6E0_download_task->scrollX + 0x1D0);
+                D_09AAD6E0_download_task->unk4 += (*e)->x + (*e)->w - (f32)(D_09AAD6E0_download_task->unk4 + 0x1D0);
             }
         }
     }
-    if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->left) {
-        D_09AAD6E8_download_task->x = D_09AAD6E0_download_task->left + 0xA;
-        D_09AAD6E0_download_task->scrollX -= 10.0f + ((f32)D_09AAD6E0_download_task->scrollX - (*e)->x);
-        if ((*e)->x - (f32)D_09AAD6E0_download_task->scrollX < (f32)D_09AAD6E0_download_task->left) {
-            D_09AAD6E0_download_task->scrollX -= (f32)D_09AAD6E0_download_task->left - ((*e)->x - (f32)D_09AAD6E0_download_task->scrollX);
+    if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->unk26) {
+        D_09AAD6E8_download_task->x = D_09AAD6E0_download_task->unk26 + 0xA;
+        D_09AAD6E0_download_task->unk4 -= 10.0f + ((f32)D_09AAD6E0_download_task->unk4 - (*e)->x);
+        if ((*e)->x - (f32)D_09AAD6E0_download_task->unk4 < (f32)D_09AAD6E0_download_task->unk26) {
+            D_09AAD6E0_download_task->unk4 -= (f32)D_09AAD6E0_download_task->unk26 - ((*e)->x - (f32)D_09AAD6E0_download_task->unk4);
         }
     }
     if ((*e)->y <= 10.0f) {
@@ -833,7 +760,7 @@ void func_09A71B38_download_task(void) {
         return;
     }
     if (D_09AAD6E0_download_task->unk85A > 0 && D_09AAD6E0_download_task->unk85B == 0) {
-        D_09AAD6E0_download_task->unk85C = 1;
+        *(unsigned char *)&D_09AAD6E0_download_task->unk85C = 1;
     }
     if (D_09B895C4_download_task & 0x4000) {
         func_09A97748_download_task(4, 0);
@@ -958,7 +885,7 @@ void func_09A71FC0_download_task(void) {
         if (D_09AAD6E0_download_task->unk740 == 9) {
             func_09A97748_download_task(5, 0);
             func_09A6B320_download_task();
-            D_09AAD6E0_download_task->step = 5;
+            D_09AAD6E0_download_task->unk1 = 5;
         } else {
             func_09A97748_download_task(4, 0);
             if (D_09AAD6E0_download_task->unk8871 == 0) {
@@ -977,21 +904,21 @@ void func_09A71FC0_download_task(void) {
 
 void func_09A720A8_download_task(void) {
     if ((D_09B895C4_download_task & 0x2000) != 0) {
-        if (D_09AAD6E0_download_task->mode != 10) {
+        if (D_09AAD6E0_download_task->unk37 != 10) {
             func_09A97748_download_task(5, 0);
             D_09AAD6E0_download_task->unk740 = 10;
             D_09AAD6E8_download_task->step = 13;
             D_09AAD6E0_download_task->unk887A = 90;
-            D_09AAD6E0_download_task->mode = 10;
+            D_09AAD6E0_download_task->unk37 = 10;
             func_09A6B320_download_task();
-            D_09AAD6E0_download_task->step = 5;
+            D_09AAD6E0_download_task->unk1 = 5;
         }
     }
 }
 
 void func_09A72150_download_task(void) {
     if ((D_09B895C4_download_task & 0x4000) != 0) {
-        D_09AAD6E0_download_task->step = 5;
+        D_09AAD6E0_download_task->unk1 = 5;
         func_09A78910_download_task(1);
     }
 }
@@ -1171,7 +1098,7 @@ void func_09A72770_download_task(void) {
         Req req;
 
         req.unk0 = D_09AAD6E0_download_task->unk897D - 1;
-        req.unk4 = (s32)D_09AAD6E0_download_task->unk886C;
+        req.unk4 = (s32)*(int **)&D_09AAD6E0_download_task->unk886C;
         req.name = D_09AAD720_download_task;
         if (D_09AAD718_download_task != 0) {
             func_09A97748_download_task(0xB, &req);
@@ -1267,7 +1194,7 @@ void func_09A72AB8_download_task(void) {
     func_09A78968_download_task(2);
     switch (func_09A78C30_download_task()) {
     case 1:
-        D_09AAD6E0_download_task->step = 0x15;
+        D_09AAD6E0_download_task->unk1 = 0x15;
         D_09AAD6E0_download_task->unk740 = 0x18;
         D_09AAD6E8_download_task->step = 0x1C;
         break;
@@ -1279,7 +1206,7 @@ void func_09A72AB8_download_task(void) {
 
 void func_09A72B38_download_task(void) {
     if (D_09B895C4_download_task & 0x4000) {
-        D_09AAD6E0_download_task->step = 5;
+        D_09AAD6E0_download_task->unk1 = 5;
         func_09A78910_download_task(1);
         func_09A96410_download_task();
     }
@@ -1429,7 +1356,7 @@ void func_09A72FB8_download_task(void) {
 
     switch (D_09AAD6E0_download_task->unk8868) {
     case 0:
-        arg = D_09AAD6E0_download_task->unk886C;
+        arg = *(int **)&D_09AAD6E0_download_task->unk886C;
         if (D_09AAD718_download_task != 0) {
             func_09A97748_download_task(0x20, arg);
         } else {
@@ -1443,7 +1370,7 @@ void func_09A72FB8_download_task(void) {
             if (a.result == 0) {
                 D_09AAD6E8_download_task->step = 0x28;
                 D_09AAD6E0_download_task->unk740 = 0x13;
-                D_09AAD6E0_download_task->unk8874 |= *D_09AAD6E0_download_task->unk886C;
+                D_09AAD6E0_download_task->unk8874 |= **(int **)&D_09AAD6E0_download_task->unk886C;
                 func_09A97748_download_task(0x23, 0);
             } else if (a.result == 2) {
                 func_09A97748_download_task(0x2E, 0);
@@ -1508,13 +1435,13 @@ static s8 func_09A73228_download_task(s32 a, s32 b, s32 period) {
 s32 func_09A732B8_download_task(u16 i, s32 r) {
     f32 d;
 
-    D_09AAD6E0_download_task->unk742 = 1;
-    if (!(D_09AAD6E0_download_task->flags & 1)) {
-        d = D_09AAD8A8_download_task[i]->y - (f32)D_09AAD6E0_download_task->scrollY;
+    *(unsigned char *)&D_09AAD6E0_download_task->unk742 = 1;
+    if (!(D_09AAD6E0_download_task->unk20 & 1)) {
+        d = D_09AAD8A8_download_task[i]->y - (f32)D_09AAD6E0_download_task->unk8;
         if (d < 20.0f || d > 252.0f) {
             return 0;
         }
-        d = D_09AAD8A8_download_task[i]->x - (f32)D_09AAD6E0_download_task->scrollX;
+        d = D_09AAD8A8_download_task[i]->x - (f32)D_09AAD6E0_download_task->unk4;
         if (d < 1.0f || d > 460.0f) {
             return 0;
         }
@@ -1594,18 +1521,18 @@ void func_09A735F0_download_task(void) {
     if (i > 0 && D_09AAD8A8_download_task[i] != 0) {
         D_09AAD6E0_download_task->unk734 = i;
         v = ((p[2] << 24) & 0xFF000000) + ((p[3] << 16) & 0xFF0000) + ((p[4] << 8) & 0xFF00) + (u8)p[5];
-        max = D_09AAD6E0_download_task->pageW - D_09AAD6E0_download_task->viewW;
+        max = D_09AAD6E0_download_task->unkC - D_09AAD6E0_download_task->unk18;
         if (v <= max) {
-            D_09AAD6E0_download_task->scrollX = v;
+            D_09AAD6E0_download_task->unk4 = v;
         } else {
-            D_09AAD6E0_download_task->scrollX = max;
+            D_09AAD6E0_download_task->unk4 = max;
         }
         v = ((p[6] << 24) & 0xFF000000) + ((p[7] << 16) & 0xFF0000) + ((p[8] << 8) & 0xFF00) + (u8)p[9];
-        max = D_09AAD6E0_download_task->pageH - D_09AAD6E0_download_task->viewH;
+        max = D_09AAD6E0_download_task->unk10 - D_09AAD6E0_download_task->unk1C;
         if (v <= max) {
-            D_09AAD6E0_download_task->scrollY = v;
+            D_09AAD6E0_download_task->unk8 = v;
         } else {
-            D_09AAD6E0_download_task->scrollY = max;
+            D_09AAD6E0_download_task->unk8 = max;
         }
         func_09A71320_download_task(D_09AAD6E0_download_task->unk734, 1);
     }
@@ -1619,37 +1546,37 @@ void func_09A73730_download_task(void) {
         p = func_09A668B8_download_task();
         p[0] = D_09AAD6E0_download_task->unk734 >> 8;
         p[1] = D_09AAD6E0_download_task->unk734;
-        p[2] = D_09AAD6E0_download_task->scrollX >> 24;
-        p[3] = D_09AAD6E0_download_task->scrollX >> 16;
-        p[4] = D_09AAD6E0_download_task->scrollX >> 8;
-        p[5] = D_09AAD6E0_download_task->scrollX;
-        p[6] = D_09AAD6E0_download_task->scrollY >> 24;
-        p[7] = D_09AAD6E0_download_task->scrollY >> 16;
-        p[8] = D_09AAD6E0_download_task->scrollY >> 8;
-        p[9] = D_09AAD6E0_download_task->scrollY;
+        p[2] = D_09AAD6E0_download_task->unk4 >> 24;
+        p[3] = D_09AAD6E0_download_task->unk4 >> 16;
+        p[4] = D_09AAD6E0_download_task->unk4 >> 8;
+        p[5] = D_09AAD6E0_download_task->unk4;
+        p[6] = D_09AAD6E0_download_task->unk8 >> 24;
+        p[7] = D_09AAD6E0_download_task->unk8 >> 16;
+        p[8] = D_09AAD6E0_download_task->unk8 >> 8;
+        p[9] = D_09AAD6E0_download_task->unk8;
     }
 }
 
 /* Size of the view, from the margins and the scroll bars shown. */
 void func_09A73820_download_task(void) {
-    if (((D_09AAD6E0_download_task->flags & 4) >> 2) && ((D_09AAD6E0_download_task->flags & 2) >> 1)) {
-        D_09AAD6E0_download_task->viewW = 0x1D0 - (D_09AAD6E0_download_task->right + D_09AAD6E0_download_task->left);
-        D_09AAD6E0_download_task->viewH = 0xEC - (D_09AAD6E0_download_task->top + D_09AAD6E0_download_task->bottom);
-    } else if (!((D_09AAD6E0_download_task->flags & 4) >> 2) && ((D_09AAD6E0_download_task->flags & 2) >> 1)) {
-        D_09AAD6E0_download_task->viewW = 0x1D0 - (D_09AAD6E0_download_task->right + D_09AAD6E0_download_task->left);
-        D_09AAD6E0_download_task->viewH = 0x100 - (D_09AAD6E0_download_task->top + D_09AAD6E0_download_task->bottom);
-    } else if (((D_09AAD6E0_download_task->flags & 4) >> 2) && !((D_09AAD6E0_download_task->flags & 2) >> 1)) {
-        D_09AAD6E0_download_task->viewW = 0x1E0 - (D_09AAD6E0_download_task->right + D_09AAD6E0_download_task->left);
-        D_09AAD6E0_download_task->viewH = 0xEC - (D_09AAD6E0_download_task->top + D_09AAD6E0_download_task->bottom);
+    if (((D_09AAD6E0_download_task->unk20 & 4) >> 2) && ((D_09AAD6E0_download_task->unk20 & 2) >> 1)) {
+        D_09AAD6E0_download_task->unk18 = 0x1D0 - (D_09AAD6E0_download_task->unk28 + D_09AAD6E0_download_task->unk26);
+        D_09AAD6E0_download_task->unk1C = 0xEC - (D_09AAD6E0_download_task->unk22 + D_09AAD6E0_download_task->unk24);
+    } else if (!((D_09AAD6E0_download_task->unk20 & 4) >> 2) && ((D_09AAD6E0_download_task->unk20 & 2) >> 1)) {
+        D_09AAD6E0_download_task->unk18 = 0x1D0 - (D_09AAD6E0_download_task->unk28 + D_09AAD6E0_download_task->unk26);
+        D_09AAD6E0_download_task->unk1C = 0x100 - (D_09AAD6E0_download_task->unk22 + D_09AAD6E0_download_task->unk24);
+    } else if (((D_09AAD6E0_download_task->unk20 & 4) >> 2) && !((D_09AAD6E0_download_task->unk20 & 2) >> 1)) {
+        D_09AAD6E0_download_task->unk18 = 0x1E0 - (D_09AAD6E0_download_task->unk28 + D_09AAD6E0_download_task->unk26);
+        D_09AAD6E0_download_task->unk1C = 0xEC - (D_09AAD6E0_download_task->unk22 + D_09AAD6E0_download_task->unk24);
     } else {
-        D_09AAD6E0_download_task->viewW = 0x1E0 - (D_09AAD6E0_download_task->right + D_09AAD6E0_download_task->left);
-        D_09AAD6E0_download_task->viewH = 0x110 - (D_09AAD6E0_download_task->top + D_09AAD6E0_download_task->bottom);
+        D_09AAD6E0_download_task->unk18 = 0x1E0 - (D_09AAD6E0_download_task->unk28 + D_09AAD6E0_download_task->unk26);
+        D_09AAD6E0_download_task->unk1C = 0x110 - (D_09AAD6E0_download_task->unk22 + D_09AAD6E0_download_task->unk24);
     }
 }
 
 /* Closes the open list. */
 void func_09A73988_download_task(void) {
-    D_09AAD6E8_download_task->y = 10.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->scrollY);
+    D_09AAD6E8_download_task->y = 10.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->unk8);
     D_09AAD6E8_download_task->count = 0;
     D_09AAD6E8_download_task->unk24 = 0;
     func_09A97748_download_task(5, 0);
@@ -1657,9 +1584,9 @@ void func_09A73988_download_task(void) {
 
 /* One entry down in the open list. */
 void func_09A73A00_download_task(void) {
-    D_09AAD6E8_download_task->x = 10.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->x - (f32)D_09AAD6E0_download_task->scrollX);
+    D_09AAD6E8_download_task->x = 10.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->x - (f32)D_09AAD6E0_download_task->unk4);
     if (D_09AAD6E8_download_task->up != 0) {
-        if ((f32)D_09AAD6E8_download_task->y <= D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->scrollY - 18.0f) {
+        if ((f32)D_09AAD6E8_download_task->y <= D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->unk8 - 18.0f) {
             D_09AAD6E8_download_task->y += 18;
         } else if (D_09AAD6E8_download_task->count > 5 && D_09AAD6E8_download_task->top <= D_09AAD6E8_download_task->count - 5) {
             D_09AAD6E8_download_task->top++;
@@ -1667,12 +1594,12 @@ void func_09A73A00_download_task(void) {
             return;
         }
     } else if (D_09AAD6E8_download_task->count < 6) {
-        if ((f32)D_09AAD6E8_download_task->y < 20.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->scrollY) + (f32)((D_09AAD6E8_download_task->count - 1) * 18)) {
+        if ((f32)D_09AAD6E8_download_task->y < 20.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->unk8) + (f32)((D_09AAD6E8_download_task->count - 1) * 18)) {
             D_09AAD6E8_download_task->y += 18;
         } else {
             return;
         }
-    } else if ((f32)D_09AAD6E8_download_task->y < 72.0f + (20.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->scrollY))) {
+    } else if ((f32)D_09AAD6E8_download_task->y < 72.0f + (20.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->unk8))) {
         D_09AAD6E8_download_task->y += 18;
     } else if (D_09AAD6E8_download_task->top <= D_09AAD6E8_download_task->count - 5) {
         D_09AAD6E8_download_task->top++;
@@ -1684,22 +1611,22 @@ void func_09A73A00_download_task(void) {
 
 /* One entry up in the open list. */
 void func_09A73C28_download_task(void) {
-    D_09AAD6E8_download_task->x = 10.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->x - (f32)D_09AAD6E0_download_task->scrollX);
+    D_09AAD6E8_download_task->x = 10.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->x - (f32)D_09AAD6E0_download_task->unk4);
     if (D_09AAD6E8_download_task->up != 0) {
         if (D_09AAD6E8_download_task->count < 6) {
-            if ((f32)D_09AAD6E8_download_task->y > D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->scrollY - (f32)((D_09AAD6E8_download_task->count - 1) * 18)) {
+            if ((f32)D_09AAD6E8_download_task->y > D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->unk8 - (f32)((D_09AAD6E8_download_task->count - 1) * 18)) {
                 D_09AAD6E8_download_task->y -= 18;
             } else {
                 return;
             }
-        } else if ((f32)D_09AAD6E8_download_task->y > D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->scrollY - 72.0f) {
+        } else if ((f32)D_09AAD6E8_download_task->y > D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->unk8 - 72.0f) {
             D_09AAD6E8_download_task->y -= 18;
         } else if (D_09AAD6E8_download_task->top != 1) {
             D_09AAD6E8_download_task->top--;
         } else {
             return;
         }
-    } else if ((f32)D_09AAD6E8_download_task->y >= 18.0f + (20.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->scrollY))) {
+    } else if ((f32)D_09AAD6E8_download_task->y >= 18.0f + (20.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32)D_09AAD6E0_download_task->unk8))) {
         D_09AAD6E8_download_task->y -= 18;
     } else if (D_09AAD6E8_download_task->top != 1) {
         D_09AAD6E8_download_task->top--;
@@ -1757,16 +1684,16 @@ s32 func_09A73E30_download_task(void) {
     }
     cx = left + D_09AAD8A8_download_task[D_09AAD6E0_download_task->unk734]->w / 2.0f;
     cy = top + D_09AAD8A8_download_task[D_09AAD6E0_download_task->unk734]->h / 2.0f;
-    if (D_09AAD6E0_download_task->flags & 1) {
+    if (D_09AAD6E0_download_task->unk20 & 1) {
         for (j = 0; j < 0x2F7; j++) {
             if (D_09AAD8A8_download_task[j] == 0 || D_09AAD8A8_download_task[j]->used == 0) {
                 break;
             }
-            d = D_09AAD8A8_download_task[j]->x - (f32)D_09AAD6E0_download_task->scrollX;
+            d = D_09AAD8A8_download_task[j]->x - (f32)D_09AAD6E0_download_task->unk4;
             if ((f32)D_09AAD6E8_download_task->x < d || (f32)D_09AAD6E8_download_task->x > d + D_09AAD8A8_download_task[j]->w) {
                 continue;
             }
-            d = D_09AAD8A8_download_task[j]->y - (f32)D_09AAD6E0_download_task->scrollY;
+            d = D_09AAD8A8_download_task[j]->y - (f32)D_09AAD6E0_download_task->unk8;
             if ((f32)D_09AAD6E8_download_task->y <= d || (f32)D_09AAD6E8_download_task->y >= d + D_09AAD8A8_download_task[j]->h) {
                 continue;
             }
@@ -1808,8 +1735,8 @@ s32 func_09A73E30_download_task(void) {
             break;
         }
         if (free) {
-            left = (f32)D_09AAD6E0_download_task->scrollX + (f32)D_09AAD6E8_download_task->x;
-            top = (f32)D_09AAD6E0_download_task->scrollY + (f32)D_09AAD6E8_download_task->y;
+            left = (f32)D_09AAD6E0_download_task->unk4 + (f32)D_09AAD6E8_download_task->x;
+            top = (f32)D_09AAD6E0_download_task->unk8 + (f32)D_09AAD6E8_download_task->y;
             right = 20.0f + left;
             bottom = 20.0f + top;
             cx = left;
@@ -1879,8 +1806,8 @@ s32 func_09A73E30_download_task(void) {
                 continue;
             }
         }
-        if (!((D_09AAD6E0_download_task->flags & 2) >> 1)) {
-            d = D_09AAD8A8_download_task[i]->y - (f32)D_09AAD6E0_download_task->scrollY;
+        if (!((D_09AAD6E0_download_task->unk20 & 2) >> 1)) {
+            d = D_09AAD8A8_download_task[i]->y - (f32)D_09AAD6E0_download_task->unk8;
             if (d > 272.0f || d < 0.0f) {
                 continue;
             }
@@ -1934,7 +1861,7 @@ s32 func_09A73E30_download_task(void) {
         }
     }
     if (best != 0) {
-        D_09AAD6E0_download_task->unk742 = 1;
+        *(unsigned char *)&D_09AAD6E0_download_task->unk742 = 1;
         func_09A97748_download_task(6, 0);
         func_09A71320_download_task(best, 1);
         return 1;
@@ -1962,7 +1889,7 @@ s8 func_09A747B8_download_task(void) {
     f32 lim;
     s32 n;
 
-    pos = D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->x - (f32) D_09AAD6E0_download_task->scrollX;
+    pos = D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->x - (f32) D_09AAD6E0_download_task->unk4;
     if (D_09AAD6E8_download_task->x < 10.0f + pos) {
         D_09AAD6E8_download_task->x = 10.0f + pos;
     } else if (D_09AAD6E8_download_task->x > pos + D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->w - 10.0f) {
@@ -1974,7 +1901,7 @@ s8 func_09A747B8_download_task(void) {
         n = D_09AAD6E8_download_task->count;
     }
     if (D_09AAD6E8_download_task->up != 0) {
-        pos = D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32) D_09AAD6E0_download_task->scrollY;
+        pos = D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32) D_09AAD6E0_download_task->unk8;
         lim = pos - (f32) (n * 18 - 9);
         if (D_09AAD6E8_download_task->y < lim) {
             D_09AAD6E8_download_task->y = lim;
@@ -1994,7 +1921,7 @@ s8 func_09A747B8_download_task(void) {
             }
         }
     } else {
-        pos = 20.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32) D_09AAD6E0_download_task->scrollY);
+        pos = 20.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - (f32) D_09AAD6E0_download_task->unk8);
         lim = 9.0f + pos;
         if (D_09AAD6E8_download_task->y < lim) {
             D_09AAD6E8_download_task->y = lim;
@@ -2021,7 +1948,7 @@ s8 func_09A747B8_download_task(void) {
 void func_09A74B48_download_task(void) {
     s32 i;
 
-    if (D_09AAD6E0_download_task->mode == 1 && ((D_09AAD6E0_download_task->flags & 0x200) >> 9) == 0) {
+    if (D_09AAD6E0_download_task->unk37 == 1 && ((D_09AAD6E0_download_task->unk20 & 0x200) >> 9) == 0) {
         return;
     }
     switch (D_09AAD6E0_download_task->unk642) {
@@ -2031,7 +1958,7 @@ void func_09A74B48_download_task(void) {
     case 4:
         return;
     }
-    if (((D_09AAD6E0_download_task->flags & 4) >> 2) != 0 || ((D_09AAD6E0_download_task->flags & 2) >> 1) != 0 || (D_09AAD6E0_download_task->flags & 1) != 0) {
+    if (((D_09AAD6E0_download_task->unk20 & 4) >> 2) != 0 || ((D_09AAD6E0_download_task->unk20 & 2) >> 1) != 0 || (D_09AAD6E0_download_task->unk20 & 1) != 0) {
         if (D_09B895C8_download_task > 0) {
             D_09AAD6E8_download_task->x += (s16) (D_09B895CA_download_task / 32 * 2);
             D_09AAD6E8_download_task->y += (s16) (D_09B895CB_download_task / 32 * 2);
@@ -2050,7 +1977,7 @@ void func_09A74B48_download_task(void) {
         }
         if (D_09AAD6E8_download_task->unk24 != 0 && D_09AAD6E8_download_task->count > 0) {
             func_09A73A00_download_task();
-        } else if ((D_09AAD6E0_download_task->flags & 1) && ((D_09AAD6E0_download_task->flags & 0x20) >> 5) == 0) {
+        } else if ((D_09AAD6E0_download_task->unk20 & 1) && ((D_09AAD6E0_download_task->unk20 & 0x20) >> 5) == 0) {
             if (D_09B895C0_download_task & 0x20) {
                 return;
             }
@@ -2071,7 +1998,7 @@ void func_09A74B48_download_task(void) {
         }
         if (D_09AAD6E8_download_task->unk24 != 0 && D_09AAD6E8_download_task->count > 0) {
             func_09A73C28_download_task();
-        } else if ((D_09AAD6E0_download_task->flags & 1) && ((D_09AAD6E0_download_task->flags & 0x20) >> 5) == 0) {
+        } else if ((D_09AAD6E0_download_task->unk20 & 1) && ((D_09AAD6E0_download_task->unk20 & 0x20) >> 5) == 0) {
             if (D_09B895C0_download_task & 0x80) {
                 return;
             }
@@ -2153,34 +2080,34 @@ void func_09A75088_download_task(void) {
     s8 dy;
     s8 dx;
 
-    if ((D_09AAD6E0_download_task->flags & 1) == 0) {
+    if ((D_09AAD6E0_download_task->unk20 & 1) == 0) {
         return;
     }
     if (D_09B895C8_download_task != 0) {
-        if (D_09AAD6E8_download_task->x <= D_09AAD6E0_download_task->left) {
+        if (D_09AAD6E8_download_task->x <= D_09AAD6E0_download_task->unk26) {
             func_09A78818_download_task(-0x14, 0);
         }
-        if (D_09AAD6E8_download_task->x >= 0x1DC - D_09AAD6E0_download_task->right) {
+        if (D_09AAD6E8_download_task->x >= 0x1DC - D_09AAD6E0_download_task->unk28) {
             func_09A78818_download_task(0x14, 0);
         }
-        if (D_09AAD6E8_download_task->y <= D_09AAD6E0_download_task->top) {
+        if (D_09AAD6E8_download_task->y <= D_09AAD6E0_download_task->unk22) {
             func_09A78818_download_task(0, -0x14);
         }
-        if (D_09AAD6E8_download_task->y >= 0x10C - D_09AAD6E0_download_task->bottom) {
+        if (D_09AAD6E8_download_task->y >= 0x10C - D_09AAD6E0_download_task->unk24) {
             func_09A78818_download_task(0, 0x14);
         }
     }
     if (D_09B895C0_download_task != 0) {
-        if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->left) {
+        if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->unk26) {
             func_09A78818_download_task(-0x14, 0);
         }
-        if (D_09AAD6E8_download_task->x > 0x1D8 - D_09AAD6E0_download_task->right) {
+        if (D_09AAD6E8_download_task->x > 0x1D8 - D_09AAD6E0_download_task->unk28) {
             func_09A78818_download_task(0x14, 0);
         }
-        if (D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->top) {
+        if (D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->unk22) {
             func_09A78818_download_task(0, -0x14);
         }
-        if (D_09AAD6E8_download_task->y > 0x108 - D_09AAD6E0_download_task->bottom) {
+        if (D_09AAD6E8_download_task->y > 0x108 - D_09AAD6E0_download_task->unk24) {
             func_09A78818_download_task(0, 0x14);
         }
     }
@@ -2190,11 +2117,11 @@ void func_09A75088_download_task(void) {
         dx += tx[D_09B895CD_download_task];
         dy += ty[D_09B895CD_download_task];
         if (D_09B895CC_download_task == 3) {
-            D_09AAD6E0_download_task->scrollX += dx * 4;
-            D_09AAD6E0_download_task->scrollY += dy * 4;
+            D_09AAD6E0_download_task->unk4 += dx * 4;
+            D_09AAD6E0_download_task->unk8 += dy * 4;
         } else {
-            D_09AAD6E0_download_task->scrollX += dx * 2;
-            D_09AAD6E0_download_task->scrollY += dy * 2;
+            D_09AAD6E0_download_task->unk4 += dx * 2;
+            D_09AAD6E0_download_task->unk8 += dy * 2;
         }
     }
     if (D_09B895C0_download_task & 0x100) {
@@ -2214,14 +2141,14 @@ void func_09A753E0_download_task(void) {
     Element *e;
     s32 n;
 
-    if (((D_09AAD6E0_download_task->flags & 4) >> 2) == 0 && ((D_09AAD6E0_download_task->flags & 2) >> 1) != 0) {
+    if (((D_09AAD6E0_download_task->unk20 & 4) >> 2) == 0 && ((D_09AAD6E0_download_task->unk20 & 2) >> 1) != 0) {
         return;
     }
     n = D_09AAD6E8_download_task->count;
     if (n != 0) {
         e = D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24];
-        x = e->x - (f32) D_09AAD6E0_download_task->scrollX;
-        y = e->y - (f32) D_09AAD6E0_download_task->scrollY;
+        x = e->x - (f32) D_09AAD6E0_download_task->unk4;
+        y = e->y - (f32) D_09AAD6E0_download_task->unk8;
         x2 = x + e->w;
         if ((u8) n > 5 && !(D_09AAD6E8_download_task->x < x2 - 16.0f) && !(D_09AAD6E8_download_task->x > x2)) {
             if (D_09B895C2_download_task & 0x4000) {
@@ -2270,46 +2197,46 @@ void func_09A753E0_download_task(void) {
             if (D_09AAD6E8_download_task->y == D_09AAD6E8_download_task->unk1C) {
                 return;
             }
-            D_09AAD6E0_download_task->vPos = D_09AAD6E8_download_task->y - D_09AAD6E8_download_task->unk20;
-            D_09AAD6E0_download_task->scrollY = D_09AAD6E0_download_task->pageH * (D_09AAD6E0_download_task->vPos - 0x10) / 204;
+            D_09AAD6E0_download_task->unk2C = D_09AAD6E8_download_task->y - D_09AAD6E8_download_task->unk20;
+            D_09AAD6E0_download_task->unk8 = D_09AAD6E0_download_task->unk10 * (D_09AAD6E0_download_task->unk2C - 0x10) / 204;
         }
         if (D_09AAD6E8_download_task->x > 0x10 && D_09AAD6E8_download_task->x < 0x1C0 && D_09AAD6E8_download_task->y > 0xEC && D_09AAD6E8_download_task->unk1C > 0xEC) {
             if (D_09AAD6E8_download_task->x == D_09AAD6E8_download_task->unk18) {
                 return;
             }
-            D_09AAD6E0_download_task->hPos = D_09AAD6E8_download_task->x - D_09AAD6E8_download_task->unk20;
-            D_09AAD6E0_download_task->scrollX = D_09AAD6E0_download_task->pageW * (D_09AAD6E0_download_task->hPos - 0x10) / 432;
+            D_09AAD6E0_download_task->unk30 = D_09AAD6E8_download_task->x - D_09AAD6E8_download_task->unk20;
+            D_09AAD6E0_download_task->unk4 = D_09AAD6E0_download_task->unkC * (D_09AAD6E0_download_task->unk30 - 0x10) / 432;
         }
     } else {
-        if (D_09AAD6E8_download_task->x > 0x1D0 && D_09AAD6E8_download_task->x < 0x1E0 && D_09AAD6E8_download_task->y >= D_09AAD6E0_download_task->vPos && D_09AAD6E8_download_task->y <= D_09AAD6E0_download_task->vPos + D_09AAD6E0_download_task->vLen) {
+        if (D_09AAD6E8_download_task->x > 0x1D0 && D_09AAD6E8_download_task->x < 0x1E0 && D_09AAD6E8_download_task->y >= D_09AAD6E0_download_task->unk2C && D_09AAD6E8_download_task->y <= D_09AAD6E0_download_task->unk2C + D_09AAD6E0_download_task->unk2A) {
             D_09AAD6E8_download_task->unk18 = D_09AAD6E8_download_task->x;
             D_09AAD6E8_download_task->unk1C = D_09AAD6E8_download_task->y;
-            D_09AAD6E8_download_task->unk20 = D_09AAD6E8_download_task->y - D_09AAD6E0_download_task->vPos;
+            D_09AAD6E8_download_task->unk20 = D_09AAD6E8_download_task->y - D_09AAD6E0_download_task->unk2C;
         }
-        if (D_09AAD6E8_download_task->y > 0xEC && D_09AAD6E8_download_task->y < 0x110 && D_09AAD6E8_download_task->x >= D_09AAD6E0_download_task->hPos && D_09AAD6E8_download_task->x <= D_09AAD6E0_download_task->hPos + D_09AAD6E0_download_task->hLen) {
+        if (D_09AAD6E8_download_task->y > 0xEC && D_09AAD6E8_download_task->y < 0x110 && D_09AAD6E8_download_task->x >= D_09AAD6E0_download_task->unk30 && D_09AAD6E8_download_task->x <= D_09AAD6E0_download_task->unk30 + D_09AAD6E0_download_task->unk2E) {
             D_09AAD6E8_download_task->unk18 = D_09AAD6E8_download_task->x;
             D_09AAD6E8_download_task->unk1C = D_09AAD6E8_download_task->y;
-            D_09AAD6E8_download_task->unk20 = D_09AAD6E8_download_task->x - D_09AAD6E0_download_task->hPos;
+            D_09AAD6E8_download_task->unk20 = D_09AAD6E8_download_task->x - D_09AAD6E0_download_task->unk30;
         }
     }
-    if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->left + 0x1D0 && D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->top + 0xEC) {
+    if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->unk26 + 0x1D0 && D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->unk22 + 0xEC) {
         return;
     }
-    if (D_09AAD6E0_download_task->vPos > 0xDC - D_09AAD6E0_download_task->vLen) {
-        D_09AAD6E0_download_task->vPos = 0xDC - D_09AAD6E0_download_task->vLen;
-        D_09AAD6E0_download_task->scrollY = D_09AAD6E0_download_task->pageH - 0xEC;
+    if (D_09AAD6E0_download_task->unk2C > 0xDC - D_09AAD6E0_download_task->unk2A) {
+        D_09AAD6E0_download_task->unk2C = 0xDC - D_09AAD6E0_download_task->unk2A;
+        D_09AAD6E0_download_task->unk8 = D_09AAD6E0_download_task->unk10 - 0xEC;
     }
-    if (D_09AAD6E0_download_task->vPos < 0x10) {
-        D_09AAD6E0_download_task->vPos = 0x10;
-        D_09AAD6E0_download_task->scrollY = 0;
+    if (D_09AAD6E0_download_task->unk2C < 0x10) {
+        D_09AAD6E0_download_task->unk2C = 0x10;
+        D_09AAD6E0_download_task->unk8 = 0;
     }
-    if (D_09AAD6E0_download_task->hPos > 0x1C0 - D_09AAD6E0_download_task->hLen) {
-        D_09AAD6E0_download_task->hPos = 0x1C0 - D_09AAD6E0_download_task->hLen;
-        D_09AAD6E0_download_task->scrollX = D_09AAD6E0_download_task->pageW - 0x1D0;
+    if (D_09AAD6E0_download_task->unk30 > 0x1C0 - D_09AAD6E0_download_task->unk2E) {
+        D_09AAD6E0_download_task->unk30 = 0x1C0 - D_09AAD6E0_download_task->unk2E;
+        D_09AAD6E0_download_task->unk4 = D_09AAD6E0_download_task->unkC - 0x1D0;
     }
-    if (D_09AAD6E0_download_task->hPos < 0x10) {
-        D_09AAD6E0_download_task->hPos = 0x10;
-        D_09AAD6E0_download_task->scrollX = 0;
+    if (D_09AAD6E0_download_task->unk30 < 0x10) {
+        D_09AAD6E0_download_task->unk30 = 0x10;
+        D_09AAD6E0_download_task->unk4 = 0;
     }
 }
 
@@ -2320,50 +2247,50 @@ void func_09A75A08_download_task(void) {
     if (D_09AAD6E8_download_task->count != 0) {
         return;
     }
-    if (D_09AAD6E0_download_task->pageW != 0 && D_09AAD6E0_download_task->pageH != 0 && (D_09AAD6E0_download_task->flags & 1) != 0 && ((D_09AAD6E0_download_task->flags & 2) >> 1) != 0) {
-        if (D_09AAD6E8_download_task->x > D_09AAD6E0_download_task->left + 0x1D0 && D_09AAD6E8_download_task->x < 0x1E0 - D_09AAD6E0_download_task->right) {
-            if (D_09AAD6E8_download_task->y >= D_09AAD6E0_download_task->top && D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->top + 0x10) {
+    if (D_09AAD6E0_download_task->unkC != 0 && D_09AAD6E0_download_task->unk10 != 0 && (D_09AAD6E0_download_task->unk20 & 1) != 0 && ((D_09AAD6E0_download_task->unk20 & 2) >> 1) != 0) {
+        if (D_09AAD6E8_download_task->x > D_09AAD6E0_download_task->unk26 + 0x1D0 && D_09AAD6E8_download_task->x < 0x1E0 - D_09AAD6E0_download_task->unk28) {
+            if (D_09AAD6E8_download_task->y >= D_09AAD6E0_download_task->unk22 && D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->unk22 + 0x10) {
                 func_09A78850_download_task(0, -0x14, 1);
                 D_09AAD6E0_download_task->unk73A = 3;
                 return;
             }
-            if (D_09AAD6E8_download_task->y > 0xDC && D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->top + 0xEC) {
+            if (D_09AAD6E8_download_task->y > 0xDC && D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->unk22 + 0xEC) {
                 func_09A78850_download_task(0, 0x14, 2);
                 D_09AAD6E0_download_task->unk73A = 4;
                 return;
             }
-            if (D_09AAD6E8_download_task->y > D_09AAD6E0_download_task->top + 0x10 && D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->top + 0xDC) {
-                if (D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->vPos) {
-                    D_09AAD6E0_download_task->scrollY -= 0xDA;
+            if (D_09AAD6E8_download_task->y > D_09AAD6E0_download_task->unk22 + 0x10 && D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->unk22 + 0xDC) {
+                if (D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->unk2C) {
+                    D_09AAD6E0_download_task->unk8 -= 0xDA;
                 }
-                if (D_09AAD6E8_download_task->y > D_09AAD6E0_download_task->vPos + D_09AAD6E0_download_task->vLen) {
-                    D_09AAD6E0_download_task->scrollY += 0xDA;
+                if (D_09AAD6E8_download_task->y > D_09AAD6E0_download_task->unk2C + D_09AAD6E0_download_task->unk2A) {
+                    D_09AAD6E0_download_task->unk8 += 0xDA;
                 }
-                D_09AAD6E0_download_task->vPos = D_09AAD6E0_download_task->scrollY * 204 / D_09AAD6E0_download_task->pageH + 0x10;
+                D_09AAD6E0_download_task->unk2C = D_09AAD6E0_download_task->unk8 * 204 / D_09AAD6E0_download_task->unk10 + 0x10;
             }
         }
-        if (((D_09AAD6E0_download_task->flags & 4) >> 2) == 0) {
+        if (((D_09AAD6E0_download_task->unk20 & 4) >> 2) == 0) {
             return;
         }
-        if (D_09AAD6E8_download_task->y > D_09AAD6E0_download_task->top + 0xEC && D_09AAD6E8_download_task->y < 0xFC - D_09AAD6E0_download_task->bottom) {
-            if (D_09AAD6E8_download_task->x >= D_09AAD6E0_download_task->right && D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->right + 0x10) {
+        if (D_09AAD6E8_download_task->y > D_09AAD6E0_download_task->unk22 + 0xEC && D_09AAD6E8_download_task->y < 0xFC - D_09AAD6E0_download_task->unk24) {
+            if (D_09AAD6E8_download_task->x >= D_09AAD6E0_download_task->unk28 && D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->unk28 + 0x10) {
                 func_09A78850_download_task(-0x14, 0, 3);
                 D_09AAD6E0_download_task->unk73B = 3;
                 return;
             }
-            if (D_09AAD6E8_download_task->x > 0x1C0 && D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->right + 0x1D0) {
+            if (D_09AAD6E8_download_task->x > 0x1C0 && D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->unk28 + 0x1D0) {
                 func_09A78850_download_task(0x14, 0, 4);
                 D_09AAD6E0_download_task->unk73B = 4;
                 return;
             }
-            if (D_09AAD6E8_download_task->x > D_09AAD6E0_download_task->right + 0x10 && D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->right + 0x1C0) {
-                if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->hPos) {
-                    D_09AAD6E0_download_task->scrollX -= 0x180;
+            if (D_09AAD6E8_download_task->x > D_09AAD6E0_download_task->unk28 + 0x10 && D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->unk28 + 0x1C0) {
+                if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->unk30) {
+                    D_09AAD6E0_download_task->unk4 -= 0x180;
                 }
-                if (D_09AAD6E8_download_task->x > D_09AAD6E0_download_task->hPos + D_09AAD6E0_download_task->hLen) {
-                    D_09AAD6E0_download_task->scrollX += 0x180;
+                if (D_09AAD6E8_download_task->x > D_09AAD6E0_download_task->unk30 + D_09AAD6E0_download_task->unk2E) {
+                    D_09AAD6E0_download_task->unk4 += 0x180;
                 }
-                D_09AAD6E0_download_task->hPos = D_09AAD6E0_download_task->scrollX * 432 / D_09AAD6E0_download_task->pageW + 0x10;
+                D_09AAD6E0_download_task->unk30 = D_09AAD6E0_download_task->unk4 * 432 / D_09AAD6E0_download_task->unkC + 0x10;
             }
         }
     }
@@ -2383,15 +2310,15 @@ void func_09A75D58_download_task(void) {
         D_09AAD6E0_download_task->unk73C = 1;
     }
     if (flag1() != 0) {
-        if (D_09AAD6E8_download_task->x > 0x1D0 - D_09AAD6E0_download_task->right) {
+        if (D_09AAD6E8_download_task->x > 0x1D0 - D_09AAD6E0_download_task->unk28) {
             return;
         }
         if (flag2() != 0) {
-            if (D_09AAD6E8_download_task->y > 0xEC - D_09AAD6E0_download_task->bottom && D_09AAD6E8_download_task->y < 0xFC) {
+            if (D_09AAD6E8_download_task->y > 0xEC - D_09AAD6E0_download_task->unk24 && D_09AAD6E8_download_task->y < 0xFC) {
                 return;
             }
         } else {
-            if (D_09AAD6E8_download_task->y > 0x100 - D_09AAD6E0_download_task->bottom && D_09AAD6E8_download_task->y < 0x110 - D_09AAD6E0_download_task->bottom) {
+            if (D_09AAD6E8_download_task->y > 0x100 - D_09AAD6E0_download_task->unk24 && D_09AAD6E8_download_task->y < 0x110 - D_09AAD6E0_download_task->unk24) {
                 return;
             }
         }
@@ -2404,12 +2331,12 @@ void func_09A75D58_download_task(void) {
         if (e->used == 0) {
             continue;
         }
-        pos = e->x - (f32) D_09AAD6E0_download_task->scrollX;
+        pos = e->x - (f32) D_09AAD6E0_download_task->unk4;
         cur = D_09AAD6E8_download_task->x;
         if (cur < pos || cur > pos + e->w) {
             continue;
         }
-        pos = e->y - (f32) D_09AAD6E0_download_task->scrollY;
+        pos = e->y - (f32) D_09AAD6E0_download_task->unk8;
         cur = D_09AAD6E8_download_task->y;
         if (cur <= pos || cur >= pos + e->h) {
             continue;
@@ -2445,35 +2372,35 @@ void func_09A75D58_download_task(void) {
 
 /* Keeps the scroll position inside the page and the cursor inside the view. */
 void func_09A75FD0_download_task(void) {
-    if (D_09AAD6E0_download_task->scrollY < 0) {
-        D_09AAD6E0_download_task->scrollY = 0;
+    if (D_09AAD6E0_download_task->unk8 < 0) {
+        D_09AAD6E0_download_task->unk8 = 0;
     }
     if (flag2() == 0 && flag1() != 0) {
-        if (D_09AAD6E0_download_task->scrollY > D_09AAD6E0_download_task->pageH - 0x110) {
-            D_09AAD6E0_download_task->scrollY = D_09AAD6E0_download_task->pageH - 0x110;
+        if (D_09AAD6E0_download_task->unk8 > D_09AAD6E0_download_task->unk10 - 0x110) {
+            D_09AAD6E0_download_task->unk8 = D_09AAD6E0_download_task->unk10 - 0x110;
         }
     } else {
-        if (D_09AAD6E0_download_task->scrollY > D_09AAD6E0_download_task->pageH - 0xEC) {
-            D_09AAD6E0_download_task->scrollY = D_09AAD6E0_download_task->pageH - 0xEC;
+        if (D_09AAD6E0_download_task->unk8 > D_09AAD6E0_download_task->unk10 - 0xEC) {
+            D_09AAD6E0_download_task->unk8 = D_09AAD6E0_download_task->unk10 - 0xEC;
         }
     }
-    if (D_09AAD6E0_download_task->scrollX < 0) {
-        D_09AAD6E0_download_task->scrollX = 0;
+    if (D_09AAD6E0_download_task->unk4 < 0) {
+        D_09AAD6E0_download_task->unk4 = 0;
     }
-    if (D_09AAD6E0_download_task->scrollX > D_09AAD6E0_download_task->pageW - 0x1D0) {
-        D_09AAD6E0_download_task->scrollX = D_09AAD6E0_download_task->pageW - 0x1D0;
+    if (D_09AAD6E0_download_task->unk4 > D_09AAD6E0_download_task->unkC - 0x1D0) {
+        D_09AAD6E0_download_task->unk4 = D_09AAD6E0_download_task->unkC - 0x1D0;
     }
-    if (D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->top) {
-        D_09AAD6E8_download_task->y = D_09AAD6E0_download_task->top;
+    if (D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->unk22) {
+        D_09AAD6E8_download_task->y = D_09AAD6E0_download_task->unk22;
     }
-    if (D_09AAD6E8_download_task->y > 0x106 - D_09AAD6E0_download_task->bottom) {
-        D_09AAD6E8_download_task->y = 0x106 - D_09AAD6E0_download_task->bottom;
+    if (D_09AAD6E8_download_task->y > 0x106 - D_09AAD6E0_download_task->unk24) {
+        D_09AAD6E8_download_task->y = 0x106 - D_09AAD6E0_download_task->unk24;
     }
-    if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->left) {
-        D_09AAD6E8_download_task->x = D_09AAD6E0_download_task->left;
+    if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->unk26) {
+        D_09AAD6E8_download_task->x = D_09AAD6E0_download_task->unk26;
     }
-    if (D_09AAD6E8_download_task->x > 0x1D6 - D_09AAD6E0_download_task->right) {
-        D_09AAD6E8_download_task->x = 0x1D6 - D_09AAD6E0_download_task->right;
+    if (D_09AAD6E8_download_task->x > 0x1D6 - D_09AAD6E0_download_task->unk28) {
+        D_09AAD6E8_download_task->x = 0x1D6 - D_09AAD6E0_download_task->unk28;
     }
 }
 
@@ -2512,20 +2439,20 @@ s8 func_09A76218_download_task(void) {
     case 7:
         return 0;
     }
-    if ((D_09AAD6E0_download_task->flags & 4) >> 2 && (D_09AAD6E0_download_task->flags & 2) >> 1) {
-        if (D_09AAD6E8_download_task->y > 0xFC - D_09AAD6E0_download_task->bottom) {
+    if ((D_09AAD6E0_download_task->unk20 & 4) >> 2 && (D_09AAD6E0_download_task->unk20 & 2) >> 1) {
+        if (D_09AAD6E8_download_task->y > 0xFC - D_09AAD6E0_download_task->unk24) {
             return 0;
         }
-        if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->left || D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->top || D_09AAD6E8_download_task->x > D_09AAD6E0_download_task->left + 0x1D0 || D_09AAD6E8_download_task->y > D_09AAD6E0_download_task->top + 0xEC) {
+        if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->unk26 || D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->unk22 || D_09AAD6E8_download_task->x > D_09AAD6E0_download_task->unk26 + 0x1D0 || D_09AAD6E8_download_task->y > D_09AAD6E0_download_task->unk22 + 0xEC) {
             D_09AAD6E8_download_task->unk24 = 0;
             D_09AAD6E8_download_task->count = 0;
             return 0;
         }
     } else {
-        if (D_09AAD6E8_download_task->y > 0x110 - D_09AAD6E0_download_task->bottom) {
+        if (D_09AAD6E8_download_task->y > 0x110 - D_09AAD6E0_download_task->unk24) {
             return 0;
         }
-        if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->left || D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->top || D_09AAD6E8_download_task->x > D_09AAD6E0_download_task->left + 0x1D0 || D_09AAD6E8_download_task->y > D_09AAD6E0_download_task->top + 0x110) {
+        if (D_09AAD6E8_download_task->x < D_09AAD6E0_download_task->unk26 || D_09AAD6E8_download_task->y < D_09AAD6E0_download_task->unk22 || D_09AAD6E8_download_task->x > D_09AAD6E0_download_task->unk26 + 0x1D0 || D_09AAD6E8_download_task->y > D_09AAD6E0_download_task->unk22 + 0x110) {
             D_09AAD6E8_download_task->unk24 = 0;
             D_09AAD6E8_download_task->count = 0;
             return 0;
@@ -2544,11 +2471,11 @@ s8 func_09A76218_download_task(void) {
         if ((used = D_09AAD8A8_download_task[i]->used) == 0) {
             continue;
         }
-        a = D_09AAD8A8_download_task[i]->x - D_09AAD6E0_download_task->scrollX;
+        a = D_09AAD8A8_download_task[i]->x - D_09AAD6E0_download_task->unk4;
         if (D_09AAD6E8_download_task->x < a || D_09AAD6E8_download_task->x > a + D_09AAD8A8_download_task[i]->w) {
             continue;
         }
-        a = D_09AAD8A8_download_task[i]->y - D_09AAD6E0_download_task->scrollY;
+        a = D_09AAD8A8_download_task[i]->y - D_09AAD6E0_download_task->unk8;
         if (D_09AAD6E8_download_task->y <= a || D_09AAD6E8_download_task->y >= a + D_09AAD8A8_download_task[i]->h) {
             continue;
         }
@@ -2715,7 +2642,7 @@ void func_09A769E0_download_task(s32 arg0) {
             func_09A73988_download_task();
             return;
         }
-        if (126.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - D_09AAD6E0_download_task->scrollY) > 236.0f) {
+        if (126.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - D_09AAD6E0_download_task->unk8) > 236.0f) {
             D_09AAD6E8_download_task->up = 1;
         } else {
             D_09AAD6E8_download_task->up = 0;
@@ -2730,7 +2657,7 @@ void func_09A769E0_download_task(s32 arg0) {
                 break;
             }
             if (D_09AAD8A8_download_task[k]->unk6 == D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->unk5) {
-                D_09AAD6E8_download_task->y = 9.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - D_09AAD6E0_download_task->scrollY);
+                D_09AAD6E8_download_task->y = 9.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - D_09AAD6E0_download_task->unk8);
                 if (D_09AAD6E8_download_task->up != 0) {
                     if (D_09AAD6E8_download_task->count <= 5) {
                         D_09AAD6E8_download_task->y -= (s16)((D_09AAD6E8_download_task->count - n + 1) * 18);
@@ -2743,9 +2670,9 @@ void func_09A769E0_download_task(s32 arg0) {
                 break;
             }
         }
-        D_09AAD6E8_download_task->x = 10.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->x - D_09AAD6E0_download_task->scrollX);
+        D_09AAD6E8_download_task->x = 10.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->x - D_09AAD6E0_download_task->unk4);
     }
-    left = D_09AAD8A8_download_task[arg0]->x - D_09AAD6E0_download_task->scrollX;
+    left = D_09AAD8A8_download_task[arg0]->x - D_09AAD6E0_download_task->unk4;
     right = left + D_09AAD8A8_download_task[arg0]->w;
     if (D_09AAD6E8_download_task->x > right - 16.0f && D_09AAD6E8_download_task->x < right) {
         D_09AAD8A8_download_task[arg0]->used = 0xC;
@@ -2762,8 +2689,8 @@ s32 func_09A76E38_download_task(s32 arg0) {
     f32 right;
     f32 y;
 
-    left = (*e)->x - D_09AAD6E0_download_task->scrollX;
-    y = (*e)->y - D_09AAD6E0_download_task->scrollY;
+    left = (*e)->x - D_09AAD6E0_download_task->unk4;
+    y = (*e)->y - D_09AAD6E0_download_task->unk8;
     right = left + (*e)->w;
     if (!(D_09AAD6E8_download_task->x > left && D_09AAD6E8_download_task->x < right)) {
         D_09AAD6E8_download_task->count = 0;
@@ -2887,7 +2814,7 @@ s32 func_09A76E38_download_task(s32 arg0) {
     D_09AAD6E8_download_task->cursor = k + (arg0 + D_09AAD6E8_download_task->top);
     (*e)->name = D_09AAD8A8_download_task[k + (arg0 + D_09AAD6E8_download_task->top)]->name;
     (*e)->unk5 = D_09AAD8A8_download_task[k + (arg0 + D_09AAD6E8_download_task->top)]->unk6;
-    D_09AAD6E8_download_task->y = 10.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - D_09AAD6E0_download_task->scrollY);
+    D_09AAD6E8_download_task->y = 10.0f + (D_09AAD8A8_download_task[D_09AAD6E8_download_task->unk24]->y - D_09AAD6E0_download_task->unk8);
     D_09AAD6E8_download_task->count = 0;
     return 0;
 }
@@ -2922,35 +2849,35 @@ void func_09A77680_download_task(s32 arg0) {
                 }
                 if (D_09AAD8A8_download_task[i]->type == 0xE && strcmp(D_09AAD8A8_download_task[i]->name, D_09AAD8A8_download_task[arg0]->name) == 0) {
                     n = D_09AAD8A8_download_task[i]->x;
-                    if (n < D_09AAD6E0_download_task->scrollX) {
-                        D_09AAD6E0_download_task->scrollX = n;
-                    } else if (n > D_09AAD6E0_download_task->scrollX + 0x1D0) {
-                        D_09AAD6E0_download_task->scrollX += n - (D_09AAD6E0_download_task->scrollX + 0x1BC);
+                    if (n < D_09AAD6E0_download_task->unk4) {
+                        D_09AAD6E0_download_task->unk4 = n;
+                    } else if (n > D_09AAD6E0_download_task->unk4 + 0x1D0) {
+                        D_09AAD6E0_download_task->unk4 += n - (D_09AAD6E0_download_task->unk4 + 0x1BC);
                     }
-                    if (D_09AAD6E0_download_task->scrollX < 0) {
-                        D_09AAD6E0_download_task->scrollX = 0;
+                    if (D_09AAD6E0_download_task->unk4 < 0) {
+                        D_09AAD6E0_download_task->unk4 = 0;
                     }
-                    D_09AAD6E0_download_task->scrollY = D_09AAD8A8_download_task[i]->y;
-                    if (D_09AAD6E0_download_task->scrollY > D_09AAD6E0_download_task->pageH - 0x110) {
-                        D_09AAD6E0_download_task->scrollY -= 0xD4;
-                    } else if (D_09AAD6E0_download_task->flags & 1) {
-                        D_09AAD6E0_download_task->scrollY -= 0x28;
+                    D_09AAD6E0_download_task->unk8 = D_09AAD8A8_download_task[i]->y;
+                    if (D_09AAD6E0_download_task->unk8 > D_09AAD6E0_download_task->unk10 - 0x110) {
+                        D_09AAD6E0_download_task->unk8 -= 0xD4;
+                    } else if (D_09AAD6E0_download_task->unk20 & 1) {
+                        D_09AAD6E0_download_task->unk8 -= 0x28;
                     }
-                    if (D_09AAD6E0_download_task->scrollY < 0) {
-                        D_09AAD6E0_download_task->scrollY = 0;
+                    if (D_09AAD6E0_download_task->unk8 < 0) {
+                        D_09AAD6E0_download_task->unk8 = 0;
                     }
                 }
             }
         } else {
             if ((s = strstr(D_09AAD8A8_download_task[arg0]->name, D_09A9DCC8_download_task)) != 0) {
-                memset(D_09AAD6E0_download_task->url, 0, 0x100);
-                memset(D_09AAD6E0_download_task->anchor, 0, 0x100);
-                strcpy(D_09AAD6E0_download_task->anchor, s);
+                memset(D_09AAD6E0_download_task->unk42, 0, 0x100);
+                memset(D_09AAD6E0_download_task->unk542, 0, 0x100);
+                strcpy(D_09AAD6E0_download_task->unk542, s);
                 for (j = 0; D_09AAD8A8_download_task[arg0]->name[j] != '#'; j++) {
-                    D_09AAD6E0_download_task->url[j] = (*e)->name[j];
+                    D_09AAD6E0_download_task->unk42[j] = (*e)->name[j];
                 }
-                D_09AAD6E0_download_task->url[j] = 0;
-                func_09A94128_download_task(D_09AAD6E0_download_task->unk854, D_09AAD6E0_download_task->url);
+                D_09AAD6E0_download_task->unk42[j] = 0;
+                func_09A94128_download_task((char *)&D_09AAD6E0_download_task->unk854, D_09AAD6E0_download_task->unk42);
             } else {
                 func_09A787B8_download_task(D_09AAD8A8_download_task[arg0]->name);
             }
@@ -3159,7 +3086,7 @@ void func_09A77F38_download_task(s32 arg0) {
     func_09A787B8_download_task(D_09AAD8A8_download_task[arg0]->name);
     func_09A6BB88_download_task();
     func_09A73730_download_task();
-    if (func_09A669C8_download_task((char **)D_09AAD6E0_download_task->unk854) == 0) {
+    if (func_09A669C8_download_task(&D_09AAD6E0_download_task->unk854) == 0) {
         func_09A6BB60_download_task();
     } else {
         func_09A78620_download_task();
@@ -3253,24 +3180,24 @@ void func_09A785A0_download_task(void) {
 void func_09A785A8_download_task(void) {
     D_09AAD6E8_download_task->unk24 = 0;
     D_09AAD6E0_download_task->unk3C = 0;
-    D_09AAD6E0_download_task->state = 1;
-    D_09AAD6E0_download_task->step = 0x10;
+    D_09AAD6E0_download_task->unk0 = 1;
+    D_09AAD6E0_download_task->unk1 = 0x10;
 }
 
 void func_09A785E8_download_task(void) {
     D_09AAD6E8_download_task->unk24 = 0;
     D_09AAD6E0_download_task->unk3C = 0;
-    D_09AAD6E0_download_task->state = 1;
-    D_09AAD6E0_download_task->step = 0;
+    D_09AAD6E0_download_task->unk0 = 1;
+    D_09AAD6E0_download_task->unk1 = 0;
 }
 
 /* Requests the page whose address is set. */
 void func_09A78620_download_task(void) {
-    D_09AAD6E0_download_task->mode = 1;
+    D_09AAD6E0_download_task->unk37 = 1;
     D_09AAD6E8_download_task->unk24 = 0;
     D_09AAD6E0_download_task->unk3C = 0;
-    D_09AAD6E0_download_task->state = 1;
-    D_09AAD6E0_download_task->step = 1;
+    D_09AAD6E0_download_task->unk0 = 1;
+    D_09AAD6E0_download_task->unk1 = 1;
     D_09AAD6E0_download_task->unk41 = -0x10;
     if (D_09AAD8A8_download_task[0] == 0) {
         D_09AAD6E0_download_task->unk41 = 0;
@@ -3281,15 +3208,15 @@ void func_09A78620_download_task(void) {
 }
 
 void func_09A786B8_download_task(void) {
-    D_09AAD6E0_download_task->mode = 0xA;
+    D_09AAD6E0_download_task->unk37 = 0xA;
     D_09AAD6E0_download_task->unk740 = 1;
-    D_09AAD6E0_download_task->state = 1;
-    D_09AAD6E0_download_task->step = 5;
+    D_09AAD6E0_download_task->unk0 = 1;
+    D_09AAD6E0_download_task->unk1 = 5;
 }
 
 void func_09A786F8_download_task(void) {
-    D_09AAD6E0_download_task->state = 2;
-    D_09AAD6E0_download_task->step = 0;
+    D_09AAD6E0_download_task->unk0 = 2;
+    D_09AAD6E0_download_task->unk1 = 0;
     D_09AAD6E8_download_task->unk0 = 2;
     D_09AAD6E0_download_task->unk3A = 0;
     func_09A95C58_download_task(0x14, 0xFF000001);
@@ -3298,8 +3225,8 @@ void func_09A786F8_download_task(void) {
 
 void func_09A78758_download_task(void) {
     D_09AAD6E8_download_task->step = 7;
-    D_09AAD6E0_download_task->state = 1;
-    D_09AAD6E0_download_task->step = 5;
+    D_09AAD6E0_download_task->unk0 = 1;
+    D_09AAD6E0_download_task->unk1 = 5;
     D_09AAD6E0_download_task->unk85A = 1;
     D_09AAD6E0_download_task->unk73E = 2;
     D_09AAD6E8_download_task->cursor = 1;
@@ -3307,15 +3234,15 @@ void func_09A78758_download_task(void) {
 
 /* Sets the address of the next page. */
 void func_09A787B8_download_task(char *str) {
-    memset(D_09AAD6E0_download_task->url, 0, 0x100);
-    strcpy(D_09AAD6E0_download_task->url, str);
-    func_09A94128_download_task(D_09AAD6E0_download_task->unk854, D_09AAD6E0_download_task->url);
+    memset(D_09AAD6E0_download_task->unk42, 0, 0x100);
+    strcpy(D_09AAD6E0_download_task->unk42, str);
+    func_09A94128_download_task((char *)&D_09AAD6E0_download_task->unk854, D_09AAD6E0_download_task->unk42);
 }
 
 /* Scrolls the page. */
 void func_09A78818_download_task(s32 a, s32 b) {
-    D_09AAD6E0_download_task->scrollX += a;
-    D_09AAD6E0_download_task->scrollY += b;
+    D_09AAD6E0_download_task->unk4 += a;
+    D_09AAD6E0_download_task->unk8 += b;
     D_09AAD6E8_download_task->count = 0;
 }
 
@@ -3328,8 +3255,8 @@ void func_09A78850_download_task(s32 a, s32 b, u8 kind) {
     case 2:
     case 3:
     case 4:
-        D_09AAD6E0_download_task->scrollX += a;
-        D_09AAD6E0_download_task->scrollY += b;
+        D_09AAD6E0_download_task->unk4 += a;
+        D_09AAD6E0_download_task->unk8 += b;
         break;
     case 5:
     case 6:
@@ -3342,8 +3269,8 @@ void func_09A78850_download_task(s32 a, s32 b, u8 kind) {
 
 void func_09A788E0_download_task(u8 v) {
     D_09AAD6E0_download_task->unk859 = v;
-    D_09AAD6E0_download_task->state = 3;
-    D_09AAD6E0_download_task->step = 0;
+    D_09AAD6E0_download_task->unk0 = 3;
+    D_09AAD6E0_download_task->unk1 = 0;
 }
 
 /* Closes a menu, with service 5 (kind 0) or 4 (kind 1). */

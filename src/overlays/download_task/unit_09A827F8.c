@@ -1,6 +1,8 @@
 /* unit_09A827F8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A827F8_download_task.
  */
+#include "unk_browser.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -27,12 +29,7 @@ typedef struct Task {
     s32 unk34;        /* 0x34 */
 } Task;
 
-typedef struct Browser {
-    char pad0[0x738];
-    u8 unk738;        /* 0x0738 */
-} Browser;
-
-extern Browser *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 extern Task *func_09A96560_download_task(s32, s32);
 extern void func_09A82890_download_task();

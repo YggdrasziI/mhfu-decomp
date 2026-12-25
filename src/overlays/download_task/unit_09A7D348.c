@@ -1,6 +1,8 @@
 /* unit_09A7D348: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7D348_download_task.
  */
+#include "unk_browser.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -10,24 +12,6 @@ typedef short s16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Browser {
-    char pad0[0x4];
-    s32 scrollX;      /* 0x0004 */
-    s32 scrollY;      /* 0x0008 */
-    char padC[0x20 - 0xC];
-    u16 flags;        /* 0x0020 */
-    char pad22[0x28 - 0x22];
-    s16 x;        /* 0x0028 */
-    char pad2A[0x3E - 0x2A];
-    s16 unk3E;        /* 0x003E */
-    char pad40[0x642 - 0x40];
-    s8 mode;          /* 0x0642 */
-    char pad643;
-    s32 image[20];    /* 0x0644 */
-    u16 imageW[20];   /* 0x0694 */
-    u16 imageH[20];   /* 0x06BC */
-} Browser;
 
 typedef struct Elem {
     u8 kind;          /* 0x00 */
@@ -59,7 +43,7 @@ typedef struct Elem {
     u8 delay;         /* 0x4D */
 } Elem;
 
-extern Browser *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 typedef struct Menu {
     char pad0[0x5];
@@ -130,8 +114,8 @@ void func_09A7D348_download_task(s32 sel) {
                     D_09AAD6E8_download_task->top = D_09AAD6E8_download_task->count - 4;
                 }
             }
-            left = D_09AAD8A8_download_task[i]->x - D_09AAD6E0_download_task->scrollX;
-            bottom = D_09AAD8A8_download_task[i]->y - D_09AAD6E0_download_task->scrollY;
+            left = D_09AAD8A8_download_task[i]->x - D_09AAD6E0_download_task->unk4;
+            bottom = D_09AAD8A8_download_task[i]->y - D_09AAD6E0_download_task->unk8;
             x = left + D_09AAD8A8_download_task[i]->w;
             if (D_09AAD6E8_download_task->up != 0) {
                 left += 2.0f;
@@ -183,8 +167,8 @@ void func_09A7D348_download_task(s32 sel) {
                     func_09A7D190_download_task(x, y);
                 }
             }
-            x = D_09AAD8A8_download_task[i]->x - D_09AAD6E0_download_task->scrollX;
-            y = D_09AAD8A8_download_task[i]->y - D_09AAD6E0_download_task->scrollY;
+            x = D_09AAD8A8_download_task[i]->x - D_09AAD6E0_download_task->unk4;
+            y = D_09AAD8A8_download_task[i]->y - D_09AAD6E0_download_task->unk8;
             row = 0;
             for (id = i + D_09AAD6E8_download_task->top; id < 0x2F7; id++) {
                 if (D_09AAD8A8_download_task[id] == 0) {

@@ -1,6 +1,8 @@
 /* unit_09A846C8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A846C8_download_task.
  */
+#include "unk_browser.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -31,11 +33,6 @@ typedef struct Obj {
     f32 h;         /* 0x34 */
 } Obj;
 
-typedef struct Work {
-    char pad0[0x644];
-    s32 tex[1];   /* 0x644 */
-} Work;
-
 typedef struct Rect {
     s16 x;
     s16 y;
@@ -45,8 +42,8 @@ typedef struct Rect {
 
 
 extern void func_09A79008_download_task(s32 color, s32 tex, s16 x, s16 y, s16 w, s16 h, s16 u, s16 v, s16 u2, s16 v2);
-extern Work *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 
 void func_09A846C8_download_task(Obj *p, s16 x, s16 y, Rect *r) {
-    func_09A79008_download_task(-1, D_09AAD6E0_download_task->tex[p->unk6], (s16)p->x + x, (s16)p->y + y, r->x, r->y, r->w, r->h, r->x + r->w, r->y + r->h);
+    func_09A79008_download_task(-1, D_09AAD6E0_download_task->unk644[p->unk6], (s16)p->x + x, (s16)p->y + y, r->x, r->y, r->w, r->h, r->x + r->w, r->y + r->h);
 }

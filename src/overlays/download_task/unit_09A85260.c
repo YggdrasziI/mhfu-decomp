@@ -1,6 +1,8 @@
 /* unit_09A85260: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85260_download_task.
  */
+#include "unk_browser.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -32,37 +34,7 @@ typedef struct Obj {
     /* 0x4D */ u8 wait;
 } Obj;
 
-typedef struct Work {
-    /* 0x000 */ u8 pad000[4];
-    /* 0x004 */ s32 scrollX;
-    /* 0x008 */ s32 scrollY;
-    /* 0x00C */ s32 unkC;
-    /* 0x010 */ s32 unk10;
-    /* 0x014 */ u8 pad014[0xC];
-    /* 0x020 */ u16 flags;
-    /* 0x022 */ s16 unk22;
-    /* 0x024 */ s16 unk24;
-    /* 0x026 */ s16 unk26;
-    /* 0x028 */ s16 unk28;
-    /* 0x02A */ s16 unk2A;
-    /* 0x02C */ s16 unk2C;
-    /* 0x02E */ s16 unk2E;
-    /* 0x030 */ s16 unk30;
-    /* 0x032 */ u8 unk32;
-    /* 0x033 */ u8 unk33;
-    /* 0x034 */ u8 pad034[0x60F];
-    /* 0x643 */ u8 errors;
-    /* 0x644 */ u8 pad644[0xF0];
-    /* 0x734 */ u16 selected;
-    /* 0x736 */ u8 pad736[3];
-    /* 0x739 */ u8 state1;
-    /* 0x73A */ u8 state2;
-    /* 0x73B */ u8 state3;
-    /* 0x73C */ u8 pad73C[0x110];
-    /* 0x84C */ s32 draws;
-} Work;
-
-extern Work *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G D_09AAD6E0_download_task
 
 extern void func_09A96610_download_task(Obj *);
@@ -78,10 +50,10 @@ void func_09A85260_download_task(Obj *obj) {
             break;
         case 99:
             func_09A96610_download_task(obj);
-            G->errors++;
+            G->unk643++;
             return;
     }
-    if ((G->flags & 2) >> 1) {
+    if ((G->unk20 & 2) >> 1) {
         if (obj->next != 2) {
             func_09A79980_download_task(12, obj->x, obj->y, 16.0f, 16.0f, 0);
         } else {
@@ -89,7 +61,7 @@ void func_09A85260_download_task(Obj *obj) {
         }
         func_09A79980_download_task(20, 16.0f + obj->x, obj->y, 464.0f, 16.0f, 0);
         if (G->unk33 != 0) {
-            G->unk30 = G->unk28 + (G->scrollX * 432 / G->unkC + 16);
+            G->unk30 = G->unk28 + (G->unk4 * 432 / G->unkC + 16);
             func_09A79980_download_task(21, G->unk30, obj->y, G->unk2E, 16.0f, 0);
         }
         if (obj->next != 3) {

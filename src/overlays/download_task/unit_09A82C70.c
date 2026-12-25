@@ -1,6 +1,8 @@
 /* unit_09A82C70: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A82C70_download_task.
  */
+#include "unk_browser.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -33,27 +35,7 @@ typedef struct Obj {
     /* 0x4E */ u8 back;
 } Obj;
 
-typedef struct Work {
-    /* 0x000 */ u8 pad000[4];
-    /* 0x004 */ s16 w;
-    /* 0x006 */ u8 pad006[2];
-    /* 0x008 */ s16 h;
-    /* 0x00A */ u8 pad00A[0x18];
-    /* 0x022 */ s16 y;
-    /* 0x024 */ u8 pad024[2];
-    /* 0x026 */ s16 x;
-    /* 0x028 */ u8 pad028[0x61B];
-    /* 0x643 */ u8 errors;
-    /* 0x644 */ s32 tex[20];
-    /* 0x694 */ u16 texW[20];
-    /* 0x6BC */ u16 texH[20];
-    /* 0x6E4 */ u8 pad6E4[0x54];
-    /* 0x738 */ u8 state;
-    /* 0x739 */ u8 pad739[0x113];
-    /* 0x84C */ s32 draws;
-} Work;
-
-extern Work *D_09AAD6E0_download_task;
+extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 #define G D_09AAD6E0_download_task
 extern s32 rand(void);
 extern double func_089064F8(s32);
@@ -119,7 +101,7 @@ void func_09A82C70_download_task(Obj *obj) {
                 }
             }
             if (obj->timer++ > obj->wait) {
-                if ((u32)G->texW[obj->tex] < obj->w * (obj->frame + 2)) {
+                if ((u32)G->unk694[obj->tex] < obj->w * (obj->frame + 2)) {
                     obj->frame = 0;
                 } else {
                     obj->frame++;
