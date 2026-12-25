@@ -1,6 +1,7 @@
 /* unit_09C2AB58: 0x09C2AB58-0x09C2ABC8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2AB58_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C2AB58_game_sub: index (0..9) of the lowest bit set in the halfword
@@ -11,12 +12,12 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_09C2AB58_game_sub(char *a0)
+s32 func_09C2AB58_game_sub(Unk09CFBBF0 *a0)
 {
     u16 m;
     s32 i;
 
-    m = *(u16 *)(a0 + 0xC) & ~D_089CC438->unk4A0.unk69D98.unkAE;
+    m = a0->unkC & ~D_089CC438->unk4A0.unk69D98.unkAE;
     if (m == 0) {
         return -1;
     }

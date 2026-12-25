@@ -1,6 +1,7 @@
 /* unit_09C28A50: 0x09C28A50-0x09C28B2C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C28A50_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C28A50_game_sub (game_sub.ovl, ULES01213), 0x09C28A50-0x09C28B2C.
@@ -15,7 +16,7 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern s32 memcmp(void *, void *, s32);
 
-s32 func_09C28A50_game_sub(s32 a0, char *e)
+s32 func_09C28A50_game_sub(Unk09CFBBC8 *a0, char *e)
 {
     s32 i;
     char *p;

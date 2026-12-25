@@ -1,6 +1,7 @@
 /* unit_09C26390: 0x09C26390-0x09C264A8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C26390_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C26390_game_sub: for each of the thirteen 0x70-byte records at
@@ -28,7 +29,7 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern Lvl D_09CD01E0_game_sub[];
 
-void func_09C26390_game_sub(char *arg0)
+void func_09C26390_game_sub(Unk09CFBBC8 *arg0)
 {
     u32 i;
     s32 off;

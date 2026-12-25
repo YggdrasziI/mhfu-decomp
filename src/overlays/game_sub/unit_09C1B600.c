@@ -1,6 +1,7 @@
 /* unit_09C1B600: 0x09C1B600-0x09C1B640, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1B600_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C1B600_game_sub: counts the five 0x70-byte records at
@@ -11,7 +12,7 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_09C1B600_game_sub(char *a0)
+s32 func_09C1B600_game_sub(Unk09CFB898 *a0)
 {
     s32 i;
     s32 n;

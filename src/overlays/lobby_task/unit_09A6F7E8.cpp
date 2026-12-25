@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6F7E8_lobby_task.
  * Owns the pointer to member at 0x09B03620 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_heap.h"
@@ -43,7 +44,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23690_lobby_task;
 
@@ -69,9 +70,9 @@ extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7C898_lobby_task(char *);
 extern void func_09A7D3C0_lobby_task(char *);
 extern void func_09AE8C40_lobby_task(char *);
-extern void func_09C2B278(char *);
-extern void func_09C2B998(char *);
-extern void func_09C2B9A8(char *, u8);
+extern void func_09C2B278(Unk09CFBC28 *);
+extern void func_09C2B998(Unk09CFBC28 *);
+extern void func_09C2B9A8(Unk09CFBC28 *, u8);
 }
 
 #define STATE(p) (*(s32 *)((p) + 0x1C))

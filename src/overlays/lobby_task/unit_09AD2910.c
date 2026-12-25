@@ -1,6 +1,7 @@
 /* unit_09AD2910: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD2910_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -16,9 +17,9 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09C1B7B0(char *, s32, s32);
+extern void func_09C1B7B0(Unk09CFB898 *, s32, s32);
 extern void func_09AD2B00_lobby_task(UnkObj_A *);
 extern void func_09AD2B90_lobby_task(UnkObj_A *);
 extern void func_09AD2BE8_lobby_task(UnkObj_A *);
@@ -57,8 +58,8 @@ void func_09AD2910_lobby_task(UnkObj_A *p) {
         for (i = 0; i < 5; i++) {
             s32 k = (base + i) % 5;
             s32 bit = 1 << k;
-            if ((*(u8 *)(D_09CFB898 + 1) & bit) == 0) {
-                *(u8 *)(D_09CFB898 + 1) |= bit;
+            if ((D_09CFB898->unk1 & bit) == 0) {
+                D_09CFB898->unk1 |= bit;
                 p->unk1D7 = k;
                 break;
             }

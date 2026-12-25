@@ -1,6 +1,7 @@
 /* unit_09C20940: 0x09C20940-0x09C21B90, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C20940_game_sub.
  */
+#include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -82,7 +83,7 @@ extern int strcpy(char *, char *);
  * narrowed to s8). */
 static inline Rec *getRec(s32 i) { return REC((s8)i); }
 
-s32 func_09C20940_game_sub(char *p)
+s32 func_09C20940_game_sub(Unk09CFBBC8 *p)
 {
     Rec t1;
     Rec t2;
@@ -96,23 +97,23 @@ s32 func_09C20940_game_sub(char *p)
     s8 y;
 
     pad = func_0884FB6C((char *)D_089CC438);
-    switch (*(u8 *)(p + 0x152)) {
+    switch (p->unk152) {
     case 0:
         n = 4;
-        if (*(u8 *)(p + 0x160) == 1) {
-            if (*(s8 *)(p + 0x158) == 0) {
+        if (p->unk160 == 1) {
+            if (p->unk158 == 0) {
                 n = 3;
             } else {
                 n = 5;
             }
         }
-        if (func_0881C2E4(D_089CBBEC, (u8 *)(p + 0x154), pad, n) != 0) {
+        if (func_0881C2E4(D_089CBBEC, &p->unk154, pad, n) != 0) {
             break;
         }
         if (pad & 0x4000) {
-            if (*(u8 *)(p + 0x160) == 0) {
-                if (*(u8 *)(p + 0x154) != 3) {
-                    x = D_089CC438->unk4A0.unk6974C[*(u8 *)(p + 0x154)].unk0;
+            if (p->unk160 == 0) {
+                if (p->unk154 != 3) {
+                    x = D_089CC438->unk4A0.unk6974C[p->unk154].unk0;
                     if (x != 0) {
                         if (!(x & 2)) {
                             func_08883988(D_08A62D8C, 3, 0x3E, 0, 0, 0, 0, 0, 0);
@@ -121,7 +122,7 @@ s32 func_09C20940_game_sub(char *p)
                                 if (r->f00 & 2) {
                                     r->f00 &= ~2;
                                 }
-                                r = REC(*(u8 *)(p + 0x154));
+                                r = REC(p->unk154);
                                 r->f00 |= 2;
                                 strcpy((char *)D_089CC438 + 0x6A210, func_09A7B790(D_09B22D70, D_09B05300[r->f01]));
                                 strcpy((char *)D_089CC438 + 0x6A224, func_09A7B790(D_09B22D70, D_09B05480[r->f02]));
@@ -143,110 +144,110 @@ s32 func_09C20940_game_sub(char *p)
                     }
                 }
             } else {
-                *(u8 *)(p + 0x152) = 1;
-                *(u8 *)(p + 0x16E) = D_09CF9430_game_sub[*(s8 *)(p + 0x158)] + *(u8 *)(p + 0x154);
-                *(u8 *)(p + 0x156) = 0x22;
+                p->unk152 = 1;
+                p->unk16E = D_09CF9430_game_sub[p->unk158] + p->unk154;
+                p->unk156 = 0x22;
                 func_09A7BA50(D_09B22D70, 0);
             }
         } else if (pad & 0x2000) {
-            *(u8 *)(p + 0x151) = 2;
-            *(u8 *)(p + 0x157) = 0;
-            *(u8 *)(p + 0x156) = *(u8 *)(p + 0x160) + 0xC;
+            p->unk151 = 2;
+            p->unk157 = 0;
+            p->unk156 = p->unk160 + 0xC;
             return 3;
-        } else if (*(u8 *)(p + 0x160) == 1) {
-            if (func_0881C398(D_089CBBEC, (u8 *)(p + 0x158), pad, 3) != 0) {
-                *(u8 *)(p + 0x154) = 0;
+        } else if (p->unk160 == 1) {
+            if (func_0881C398(D_089CBBEC, (u8 *)&p->unk158, pad, 3) != 0) {
+                p->unk154 = 0;
             }
         }
         break;
     case 1:
-        if (*(s8 *)(p + 0x158) == 0) {
+        if (p->unk158 == 0) {
             n = 3;
         } else {
             n = 5;
         }
-        if (func_0881C398(D_089CBBEC, (u8 *)(p + 0x158), pad, 3) != 0) {
-            *(u8 *)(p + 0x154) = 0;
+        if (func_0881C398(D_089CBBEC, (u8 *)&p->unk158, pad, 3) != 0) {
+            p->unk154 = 0;
             break;
         }
-        if (func_0881C2E4(D_089CBBEC, (u8 *)(p + 0x154), pad, n) != 0) {
+        if (func_0881C2E4(D_089CBBEC, &p->unk154, pad, n) != 0) {
             break;
         }
         if (pad & 0x4000) {
-            y = D_09CF9430_game_sub[*(s8 *)(p + 0x158)] + *(u8 *)(p + 0x154);
-            *(s8 *)(p + 0x16F) = y;
-            x = *(s8 *)(p + 0x16E);
+            y = D_09CF9430_game_sub[p->unk158] + p->unk154;
+            p->unk16F = y;
+            x = p->unk16E;
             if (x != y) {
                 a = *REC(x);
                 b = *getRec(y);
                 if (((a.f00 & 2) || (b.f00 & 2)) && (x >= 3 || y >= 3)) {
-                    *(u8 *)(p + 0x152) = 2;
-                    *(u8 *)(p + 0x156) = 0xF;
-                    *(u8 *)(p + 0x166) = 1;
+                    p->unk152 = 2;
+                    p->unk156 = 0xF;
+                    p->unk166 = 1;
                     func_09A7BA50(D_09B22D70, 0);
                 } else {
-                    *(u8 *)(p + 0x152) = 3;
+                    p->unk152 = 3;
                 }
             } else {
                 func_09A7BA50(D_09B22D70, 7);
             }
         } else if (pad & 0x2000) {
-            *(u8 *)(p + 0x152) = 0;
-            *(s8 *)(p + 0x16E) = -1;
-            *(u8 *)(p + 0x156) = 0xE;
+            p->unk152 = 0;
+            p->unk16E = -1;
+            p->unk156 = 0xE;
             func_09A7BA50(D_09B22D70, 3);
         }
         break;
     case 2:
-        *(s8 *)(p + 0x157) |= 0x10;
+        p->unk157 |= 0x10;
         if (pad & 0x4000) {
-            if (*(u8 *)(p + 0x166) == 0) {
-                D_089CC438->unk4A0.unk6974C[*(s8 *)(p + 0x16E)].unk0 &= ~2;
-                D_089CC438->unk4A0.unk6974C[*(s8 *)(p + 0x16F)].unk0 &= ~2;
-                *(u8 *)(p + 0x152) = 3;
+            if (p->unk166 == 0) {
+                D_089CC438->unk4A0.unk6974C[p->unk16E].unk0 &= ~2;
+                D_089CC438->unk4A0.unk6974C[p->unk16F].unk0 &= ~2;
+                p->unk152 = 3;
             } else {
-                *(u8 *)(p + 0x152) = 0;
-                *(s8 *)(p + 0x16E) = -1;
-                *(s8 *)(p + 0x16F) = -1;
-                *(u8 *)(p + 0x156) = 0xE;
+                p->unk152 = 0;
+                p->unk16E = -1;
+                p->unk16F = -1;
+                p->unk156 = 0xE;
                 func_09A7BA50(D_09B22D70, 3);
             }
-            *(s8 *)(p + 0x157) &= ~0x10;
+            p->unk157 &= ~0x10;
         } else if (pad & 0x2000) {
-            *(u8 *)(p + 0x152) = 0;
-            *(s8 *)(p + 0x16E) = -1;
-            *(s8 *)(p + 0x16F) = -1;
-            *(u8 *)(p + 0x156) = 0xE;
-            *(s8 *)(p + 0x157) &= ~0x10;
+            p->unk152 = 0;
+            p->unk16E = -1;
+            p->unk16F = -1;
+            p->unk156 = 0xE;
+            p->unk157 &= ~0x10;
             func_09A7BA50(D_09B22D70, 3);
         } else if (pad & 0x80) {
-            if (*(u8 *)(p + 0x166) != 0) {
+            if (p->unk166 != 0) {
                 func_09A7BA50(D_09B22D70, 1);
-                *(u8 *)(p + 0x166) = 0;
+                p->unk166 = 0;
             }
         } else if (pad & 0x20) {
-            if (*(u8 *)(p + 0x166) != 1) {
+            if (p->unk166 != 1) {
                 func_09A7BA50(D_09B22D70, 1);
-                *(u8 *)(p + 0x166) = 1;
+                p->unk166 = 1;
             }
         }
         break;
     case 3:
-        r = REC(*(s8 *)(p + 0x16E));
+        r = REC(p->unk16E);
         t1 = *r;
-        t2 = *REC(*(s8 *)(p + 0x16F));
+        t2 = *REC(p->unk16F);
         *r = t2;
-        *REC(*(s8 *)(p + 0x16F)) = t1;
-        n = ((u8 *)(p + 0x1E4))[*(s8 *)(p + 0x16E)];
-        ((u8 *)(p + 0x1E4))[*(s8 *)(p + 0x16E)] = ((u8 *)(p + 0x1E4))[*(s8 *)(p + 0x16F)];
-        ((u8 *)(p + 0x1E4))[*(s8 *)(p + 0x16F)] = n;
-        *(u8 *)(p + 0x152) = 0;
-        *(s8 *)(p + 0x16E) = -1;
-        *(s8 *)(p + 0x16F) = -1;
-        *(u8 *)(p + 0x156) = 0xE;
-        D_089CC438->unk4A0.unk69CFD[0] = *(u8 *)(p + 0x1E4);
-        D_089CC438->unk4A0.unk69CFD[1] = *(u8 *)(p + 0x1E5);
-        D_089CC438->unk4A0.unk69CFD[2] = *(u8 *)(p + 0x1E6);
+        *REC(p->unk16F) = t1;
+        n = (p->unk1E4)[p->unk16E];
+        (p->unk1E4)[p->unk16E] = (p->unk1E4)[p->unk16F];
+        (p->unk1E4)[p->unk16F] = n;
+        p->unk152 = 0;
+        p->unk16E = -1;
+        p->unk16F = -1;
+        p->unk156 = 0xE;
+        D_089CC438->unk4A0.unk69CFD[0] = p->unk1E4[0];
+        D_089CC438->unk4A0.unk69CFD[1] = p->unk1E4[1];
+        D_089CC438->unk4A0.unk69CFD[2] = p->unk1E4[2];
         func_09A7BA50(D_09B22D70, 0);
         break;
     }

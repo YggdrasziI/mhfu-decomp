@@ -1,6 +1,7 @@
 /* unit_09AC2CE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC2CE0_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -212,14 +213,14 @@ static inline s32 heading(Vec *p, Vec *q) {
     return ((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000) & 0xFFFF;
 }
 
-static inline void set_state(char *scene, s32 state) {
-    *(s32 *)(scene + 8) = state;
+static inline void set_state(Unk09CFBBF0 *scene, s32 state) {
+    scene->unk8 = state;
 }
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23948_lobby_task;
 extern u8 func_08864348(char *, s32, f32);
@@ -240,7 +241,7 @@ extern void func_09ABD158_lobby_task(Npc *, s32, s32, s32, s32);
 void func_09AC2CE0_lobby_task(Npc *p) {
     Npc *pl = (Npc *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
-    if (*(s32 *)(D_09CFBBF0 + 8) == 2) {
+    if (D_09CFBBF0->unk8 == 2) {
         p->pos.x = 12338.8f;
         p->pos.y = 1.0f;
         p->pos.z = 7964.37f;
@@ -255,7 +256,7 @@ void func_09AC2CE0_lobby_task(Npc *p) {
     }
     switch (p->step) {
     case 0:
-        *(u8 *)(D_09CFBBF0 + 4) = 1;
+        D_09CFBBF0->unk4 = 1;
         p->h4EE = 0;
         func_09ABD108_lobby_task(p, 0x433, 4, 0, 0);
         p->pos.x = 12338.8f;
@@ -278,7 +279,7 @@ void func_09AC2CE0_lobby_task(Npc *p) {
         p->step++;
         break;
     case 3:
-        if (*(s32 *)(D_09CFBBF0 + 8) == 1) {
+        if (D_09CFBBF0->unk8 == 1) {
             func_09ABD108_lobby_task(p, 0x40C, 6, 0, 0);
             p->step++;
         }
@@ -407,7 +408,7 @@ void func_09AC2CE0_lobby_task(Npc *p) {
     case 15:
         p->timer--;
         if (p->timer <= 0) {
-            *(u8 *)(D_09CFBBF0 + 4) = 0;
+            D_09CFBBF0->unk4 = 0;
         }
         break;
     case 25:

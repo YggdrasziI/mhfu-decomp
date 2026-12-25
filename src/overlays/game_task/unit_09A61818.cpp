@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A61818_game_task.
  */
+#include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_result.h"
@@ -34,21 +35,21 @@ extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_088ADE7C(Unk09A1FDDC *);
 extern s32 func_088ADEAC(Unk09A1FDDC *);
 extern void func_088906DC(Unk08A631A0 *);
-extern void func_09C2B9A8(char *, u8);
+extern void func_09C2B9A8(Unk09CFBC28 *, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088553DC(Unk089CC438 *);
 extern void func_0887EA88(Unk08A62CB4 *);
 extern s32 func_08855410(Unk089CC438 *);
 extern void func_0887EB20(Unk08A62CB4 *);
 extern void func_088741D4(Unk08A62CB4 *);
-extern void func_09C2B278(char *);
+extern void func_09C2B278(Unk09CFBC28 *);
 }
 
 extern "C" void func_09A61818_game_task(Unk09A44C5C *arg0) {

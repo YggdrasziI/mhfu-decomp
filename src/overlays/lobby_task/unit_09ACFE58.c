@@ -1,3 +1,5 @@
+#include "unk_village.h"
+
 #pragma optimize_for_size off
 /* unit_09ACFE58: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACFE58_lobby_task.
@@ -156,11 +158,11 @@ typedef struct Obj {
     s32 unk414;
 } Obj;
 
-extern s32 *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 
 extern void func_09ABD108_lobby_task(Obj *, s32, s32, s32, s32);
 extern void func_09ABE3A8_lobby_task(Obj *);
-extern void func_09C1C048(s32 *);
+extern void func_09C1C048(Unk09CFB898 *);
 
 static inline f32 vec_yaw(Vec *v) {
     vec_normalize(v);

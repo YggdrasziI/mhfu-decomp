@@ -1,6 +1,7 @@
 /* unit_09C264A8: 0x09C264A8-0x09C26530, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C264A8_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* unit_09C264A8: 0x09C264A8-0x09C2652C, overlay game_sub.ovl (ULES01213)
@@ -16,7 +17,7 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern s32 func_088581C0(Unk089CC438 *, u16);
 
-u8 func_09C264A8_game_sub(char *arg0)
+u8 func_09C264A8_game_sub(Unk09CFBBC8 *arg0)
 {
     u8 n;
     u8 i;

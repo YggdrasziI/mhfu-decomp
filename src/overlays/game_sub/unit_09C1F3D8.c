@@ -1,6 +1,7 @@
 /* unit_09C1F3D8: 0x09C1F3D8-0x09C1F498, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1F3D8_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C1F3D8_game_sub: finds the last record (of func_09C1F2A0_game_sub(a0)
@@ -12,10 +13,10 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_09C1F2A0_game_sub(s32);
-extern void func_09C1C260_game_sub(s32, s32, s32);
+extern s32 func_09C1F2A0_game_sub(Unk09CFB898 *);
+extern void func_09C1C260_game_sub(Unk09CFB898 *, s32, s32);
 
-void func_09C1F3D8_game_sub(s32 a0, s32 a1)
+void func_09C1F3D8_game_sub(Unk09CFB898 *a0, s32 a1)
 {
     char *base = (char *)D_089CC438 + 0x696F4;
     s32 i;

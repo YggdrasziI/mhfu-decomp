@@ -1,6 +1,7 @@
 /* unit_09AA9650: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA9650_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -15,9 +16,9 @@ typedef float f32;
 #pragma optimize_for_size off
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 
-extern s32 func_09C1C108(s32);
+extern s32 func_09C1C108(Unk09CFB898 *);
 extern u8 func_08864408(f32, char *, s32);
 
 u8 func_09AA9650_lobby_task(UnkObj_A *o) {

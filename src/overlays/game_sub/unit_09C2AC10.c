@@ -1,6 +1,7 @@
 /* unit_09C2AC10: 0x09C2AC10-0x09C2B008, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2AC10_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C2AC10_game_sub: when the halfword at +4 of the record at
@@ -30,14 +31,14 @@ extern Unk089CC438 *D_089CC438;
 extern Ent *D_09CD2F90_game_sub[][20];
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
-extern u16 func_09C2ABC8_game_sub(s32);
+extern u16 func_09C2ABC8_game_sub(Unk09CFBBF0 *);
 
 static inline s32 clamp(s8 x)
 {
     return x < 0 ? 0 : (x > 19 ? 19 : x);
 }
 
-void func_09C2AC10_game_sub(s32 arg0)
+void func_09C2AC10_game_sub(Unk09CFBBF0 *arg0)
 {
     char *p;
     s32 cnt;

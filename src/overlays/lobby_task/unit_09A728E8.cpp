@@ -1,6 +1,7 @@
 /* unit_09A728E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A728E8_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_ui.h"
@@ -21,12 +22,12 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_09C1BF98(char *);
-extern void func_09C1C088(char *, s32);
-extern void func_09C1E758(char *);
+extern u8 func_09C1BF98(Unk09CFB898 *);
+extern void func_09C1C088(Unk09CFB898 *, s32);
+extern void func_09C1E758(Unk09CFB898 *);
 extern void func_09A6C180_lobby_task(char *);
 extern void func_09AB20D8_lobby_task(char *, s32);
 }
@@ -49,7 +50,7 @@ extern "C" void func_09A728E8_lobby_task(char *arg0) {
     case 2:
         if (--*(s32 *)(arg0 + 0x28) == 0) {
             func_09C1C088(D_09CFB898, 0x9B);
-            *(u8 *)(D_09CFB898 + 0x1) = 0;
+            D_09CFB898->unk1 = 0;
             STATE(arg0) += 1;
         }
         break;

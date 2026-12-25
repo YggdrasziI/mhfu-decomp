@@ -1,6 +1,7 @@
 /* unit_09C271A8: 0x09C271A8-0x09C27418, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C271A8_game_sub and its jump table at 0x09CF9500 (36 words).
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C271A8_game_sub, overlay game_sub.ovl (ULES01213): for each of the
@@ -22,7 +23,7 @@ typedef unsigned long long u64;
 
 extern Unk089CC438 *D_089CC438;
 
-void func_09C271A8_game_sub(char *arg0)
+void func_09C271A8_game_sub(Unk09CFBBC8 *arg0)
 {
     s8 i;
     s32 off;

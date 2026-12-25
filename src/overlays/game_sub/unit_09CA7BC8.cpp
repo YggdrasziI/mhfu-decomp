@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA7BC8_game_sub.
  */
-
+#include "unk_village.h"
 #pragma optimize_for_size off
 /* func_09CA7BC8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -57,8 +57,8 @@ typedef struct Obj {
     Vec save;           /* 0x80 */
 } Obj;
 
-extern char *D_09CFB898_game_sub;
-extern "C" s32 func_09C1C108_game_sub(char *);
+extern Unk09CFB898 *D_09CFB898_game_sub;
+extern "C" s32 func_09C1C108_game_sub(Unk09CFB898 *);
 extern "C" s32 func_09CA7DE0_game_sub(Obj *, s32, s32, s32, s32, s32, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

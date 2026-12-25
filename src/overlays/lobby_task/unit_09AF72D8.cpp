@@ -1,6 +1,7 @@
 /* unit_09AF72D8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF72D8_lobby_task.
  */
+#include "unk_village.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -74,7 +75,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern u8 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern void func_09AF7478_lobby_task(Obj *);
 extern void func_09AF76A0_lobby_task(Obj *);
 extern void func_09AF77E0_lobby_task(Obj *);
@@ -105,7 +106,7 @@ static inline void set_pm1(Obj *o) {
 }
 
 void func_09AF72D8_lobby_task(Obj *o) {
-    if (D_09CFBBF0[5] != 2) {
+    if (D_09CFBBF0->unk5 != 2) {
         set_pm0(o);
         o->flags &= ~0x10;
         return;

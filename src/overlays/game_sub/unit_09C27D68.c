@@ -1,6 +1,7 @@
 /* unit_09C27D68: 0x09C27D68-0x09C27E38, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C27D68_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C27D68_game_sub: clears the halfword at +0x10 of each of the
@@ -29,7 +30,7 @@ static inline void clear_entry(Block *b, u32 i)
     b->ent[i].unk10 = 0;
 }
 
-void func_09C27D68_game_sub(int arg0)
+void func_09C27D68_game_sub(Unk09CFBBC8 *arg0)
 {
     u32 i;
 

@@ -1,6 +1,7 @@
 /* unit_09C289F0: 0x09C289F0-0x09C28A50, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C289F0_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C289F0_game_sub: returns 1 when one of the first three 0x70-byte
@@ -17,7 +18,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_09C289F0_game_sub(void *a0, u16 id)
+s32 func_09C289F0_game_sub(Unk09CFBBC8 *a0, u16 id)
 {
     u32 i;
     char *base;

@@ -11,20 +11,16 @@
  * 0x12 otherwise. The call passes p: that is what orders the parameter copies
  * (idx saved before p); the callee does not read it. */
 
+#include "unk_village.h"
+
 typedef int s32;
 
-typedef struct {
-    s32 a;
-    s32 b;
-    s32 val;
-} Entry;
+extern s32 func_09C1B600_game_sub(Unk09CFB898 *p);
 
-extern s32 func_09C1B600_game_sub(Entry *p);
-
-s32 func_09C1B698_game_sub(Entry *p, s32 idx)
+s32 func_09C1B698_game_sub(Unk09CFB898 *p, s32 idx)
 {
     if (idx >= func_09C1B600_game_sub(p)) {
         return 0x12;
     }
-    return p[idx].val;
+    return p->unk4[idx].unk4;
 }

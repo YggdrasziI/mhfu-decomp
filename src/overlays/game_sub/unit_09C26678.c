@@ -1,6 +1,7 @@
 /* unit_09C26678: 0x09C26678-0x09C267D0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C26678_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C26678_game_sub: clears the 13-entry summary table at
@@ -22,7 +23,7 @@ extern int memcpy(char *, char *, s32);
 extern s32 func_08857E74(Unk089CC438 *, char *, u8);
 extern s32 func_08858010(Unk089CC438 *, char *, s32);
 
-void func_09C26678_game_sub(char *arg0)
+void func_09C26678_game_sub(Unk09CFBBC8 *arg0)
 {
     char *src;
     char *dst;

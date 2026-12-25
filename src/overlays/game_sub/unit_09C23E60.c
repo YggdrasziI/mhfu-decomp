@@ -1,6 +1,7 @@
 /* unit_09C23E60: 0x09C23E60-0x09C240A0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C23E60_game_sub.
  */
+#include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -32,7 +33,7 @@ extern void func_0882F580(Unk089CBBEC *, Out *, char *, s32, s32, s32);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
-void func_09C23E60_game_sub(char *arg0) {
+void func_09C23E60_game_sub(Unk09CFBBC8 *arg0) {
     s16 buf[3];
     Box box;
     Out out;
@@ -52,28 +53,28 @@ void func_09C23E60_game_sub(char *arg0) {
     buf[2] = 0;
     buf[1] = 0;
     buf[0] = 0;
-    if (*(u8 *)(arg0 + 0x153) == 3) {
+    if (arg0->unk153 == 3) {
         u8 k = D_089CC438->unk4A0.unk69CFC;
-        for (i = 0; i < *(u8 *)(arg0 + 0x161); i++) {
+        for (i = 0; i < arg0->unk161; i++) {
             buf[i] = (i == k) ? 5 : 0;
         }
         sel = 1;
     } else {
-        for (j = 0; j < *(u8 *)(arg0 + 0x161); j++) {
-            if (*(u8 *)(arg0 + 0x162 + j) == 0) {
+        for (j = 0; j < arg0->unk161; j++) {
+            if (arg0->unk162[j] == 0) {
                 buf[j] = 9;
             }
         }
         sel = 0;
     }
     box = D_09CD05E8_game_sub[sel];
-    box.s.f = *(u8 *)(arg0 + 0x161);
-    box.s.y += (u16)((*(u8 *)(arg0 + 0x153) + 1) << 4);
+    box.s.f = arg0->unk161;
+    box.s.y += (u16)((arg0->unk153 + 1) << 4);
     func_0882FA24(&out, &box, 0, 0, 0);
-    func_0882F580(D_089CBBEC, &out, 0, *(u8 *)(arg0 + 0x160), 0xFF, 0);
-    ids = *(u16 **)(arg0 + 0x15C);
+    func_0882F580(D_089CBBEC, &out, 0, arg0->unk160, 0xFF, 0);
+    ids = arg0->unk15C;
     y = out.y;
-    for (k2 = 0; k2 < *(u8 *)(arg0 + 0x161); k2++, y += out.h, ids++) {
+    for (k2 = 0; k2 < arg0->unk161; k2++, y += out.h, ids++) {
         func_088915B0(D_08A631A8, out.x, (s16)y, (s8)buf[k2], func_09A7B790(D_09B22D70, *ids));
     }
 }

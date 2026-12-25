@@ -1,6 +1,7 @@
 /* unit_09C1D620: 0x09C1D620-0x09C1D7C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1D620_game_sub.
  */
+#include "unk_village.h"
 
 /* func_09C1D620_game_sub (overlay game_sub, ULES01213)
  *
@@ -19,7 +20,7 @@ typedef unsigned char u8;
 extern u8 D_09CCF9D0_game_sub[];
 extern s8 D_09CCFA31_game_sub[];
 
-s32 func_09C1D620_game_sub(char *p)
+s32 func_09C1D620_game_sub(Unk09CFB898 *p)
 {
     u8 *row;
     s32 i;
@@ -29,19 +30,19 @@ s32 func_09C1D620_game_sub(char *p)
     s32 b;
     s32 v;
 
-    row = D_09CCF9D0_game_sub + *(s32 *)(p + 0x80) * 16;
-    a = row[*(s32 *)(p + 0x74)];
-    b = row[*(s32 *)(p + 0x78)];
+    row = D_09CCF9D0_game_sub + p->unk80 * 16;
+    a = row[p->unk74[0]];
+    b = row[p->unk74[1]];
     hi = b;
     lo = a;
     if (b < a) { hi = a; lo = b; }
-    *(s32 *)(p + 0xD0) = 0;
+    p->unkD0 = 0;
     for (i = 0; i < lo; i++) {
-        *(s32 *)(p + 0xD0) += 7 - i;
+        p->unkD0 += 7 - i;
         hi--;
     }
-    *(s32 *)(p + 0xD0) += hi;
-    v = D_09CCFA31_game_sub[*(s32 *)(p + 0x80) * 0xA8 + *(s32 *)(p + 0xD0) * 6];
+    p->unkD0 += hi;
+    v = D_09CCFA31_game_sub[p->unk80 * 0xA8 + p->unkD0 * 6];
     if (v > 0) return 1;
     return -(v < 0);
 }

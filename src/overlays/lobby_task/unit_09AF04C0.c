@@ -1,6 +1,7 @@
 /* unit_09AF04C0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF04C0_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_lobby.h"
 
 /* Carries out the confirmed line: takes the record on, or lets it go. */
@@ -131,21 +132,21 @@ typedef struct {
 
 extern Game *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09CFB898;
-extern char *D_09CFBBC8;
+extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFBBC8 *D_09CFBBC8;
 extern char *D_09B23A98_lobby_task;
 extern u8 func_0884FB38(Game *, s32);
 extern s32 memcmp(void *, void *, s32);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_0884FBA4(Game *, s32);
 extern void func_09C267D0(char *, Rec *);
-extern s32 func_09C26678(char *);
+extern s32 func_09C26678(Unk09CFBBC8 *);
 extern void func_08858840(Game *, s32, s32);
-extern void func_09C1B8C0(char *, Rec *, s32);
+extern void func_09C1B8C0(Unk09CFB898 *, Rec *, s32);
 extern void func_0884FAFC(Game *, s32);
 extern void func_0884FAC4(Game *, s32);
 extern char *func_09ADC438_lobby_task(char *, u8);
-extern void func_09C1BBC8(char *, s32);
+extern void func_09C1BBC8(Unk09CFB898 *, s32);
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
 extern Rec *func_09AF0AB0_lobby_task(Rec *, Rec *);
@@ -217,7 +218,7 @@ void func_09AF04C0_lobby_task(Menu *m) {
         func_0884FBA4(D_089CC438, -e->price);
         if (m->kind == 0 && func_0884FB38(D_089CC438, 0x5D) == 1) {
             u8 slot = find_free(D_089CC438);
-            char *mgr = D_09CFBBC8;
+            Unk09CFBBC8 *mgr = D_09CFBBC8;
 
             if (slot < 13) {
                 func_09AF0AB0_lobby_task(&D_089CC438->guest[slot], &e->rec);
@@ -228,8 +229,8 @@ void func_09AF04C0_lobby_task(Menu *m) {
                 }
                 D_089CC438->guest[slot].unk10 = 0;
                 D_089CC438->unk6A19D[slot] = 0;
-                func_09C267D0(mgr, &e->rec);
-                func_09C26678(mgr);
+                func_09C267D0((char *)mgr, &e->rec);
+                func_09C26678((Unk09CFBBC8 *)mgr);
             }
             func_08858840(D_089CC438, 3, e->rec.unk1);
         } else {

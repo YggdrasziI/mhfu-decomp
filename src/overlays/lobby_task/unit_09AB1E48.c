@@ -1,15 +1,16 @@
 /* unit_09AB1E48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB1E48_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern void func_09C1BF90(char *);
+extern void func_09C1BF90(Unk09CFB898 *);
 
 /* Two animations, the second after a quarter turn. */
 void func_09AB1E48_lobby_task(UnkObj_A *o) {

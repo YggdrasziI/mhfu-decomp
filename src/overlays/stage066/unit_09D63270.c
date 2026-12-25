@@ -1,13 +1,15 @@
 /* unit_09D63270: module stage066 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63270_stage066.
  */
+#include "unk_village.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
 extern s32 *D_089CC000;
-extern s32 D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 
-extern u8 func_09C1B868(s32);
+extern u8 func_09C1B868(Unk09CFB898 *);
 extern void func_0886171C(char *, s32, char *, s32);
 
 void func_09D63270_stage066(char *o, char *mdl) {

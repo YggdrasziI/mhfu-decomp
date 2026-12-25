@@ -1,6 +1,7 @@
 /* unit_09AC70A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC70A8_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -12,7 +13,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
@@ -39,7 +40,7 @@ void func_09AC70A8_lobby_task(UnkObj_A *obj) {
             obj->unk1D5 = 1;
         }
         func_08865A64(obj, 0x20000);
-        *(u8 *)(D_09CFBBF0 + 4) = 1;
+        D_09CFBBF0->unk4 = 1;
         break;
     case 1:
         break;
@@ -57,7 +58,7 @@ void func_09AC70A8_lobby_task(UnkObj_A *obj) {
         }
         break;
     case 4:
-        *(u8 *)(D_09CFBBF0 + 4) = 0;
+        D_09CFBBF0->unk4 = 0;
         break;
     }
 }

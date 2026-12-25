@@ -4,6 +4,7 @@
  * Owns the pointer to member at 0x09B03650 ({0, -1, func_09A71338_lobby_task}).
  * Owns the pointer to member at 0x09B03660 ({0, -1, func_09A6FB20_lobby_task}).
  */
+#include "unk_village.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
@@ -39,7 +40,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A0B544 *D_09A0B544;
 extern char *D_09A0FDC4;
 extern Unk09A1FDDC *D_09A1FDDC;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B052F0_lobby_task;
 extern u16 D_09B052F2_lobby_task;
@@ -63,11 +64,11 @@ extern void func_09A6C180_lobby_task(char *);
 extern void func_09A78F30_lobby_task(char *, s8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern void func_09C2B278(char *);
-extern void func_09C2B730(char *, u8, char *, u8);
-extern void func_09C2B998(char *);
-extern void func_09C2B9A0(char *, u8);
-extern void func_09C2B9A8(char *, u8);
+extern void func_09C2B278(Unk09CFBC28 *);
+extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
+extern void func_09C2B998(Unk09CFBC28 *);
+extern void func_09C2B9A0(Unk09CFBC28 *, u8);
+extern void func_09C2B9A8(Unk09CFBC28 *, u8);
 }
 
 #define STATE(p) (*(s32 *)((p) + 0x1C))

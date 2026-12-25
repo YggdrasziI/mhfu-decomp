@@ -1,6 +1,7 @@
 /* unit_09C1E448: 0x09C1E448-0x09C1E758, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1E448_game_sub.
  */
+#include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -38,11 +39,11 @@ extern char D_09CD0020_game_sub[];
 extern char D_09CD0030_game_sub[];
 
 extern char *func_09A7B790(Unk09B22D70 *, u16);
-extern s32 func_09C1C6D0_game_sub(char *a0, s32 idx, s32 n);
+extern s32 func_09C1C6D0_game_sub(Unk09CFB898 *a0, s32 idx, s32 n);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(Unk089CBBEC *, char *);
 
-void func_09C1E448_game_sub(char *arg0)
+void func_09C1E448_game_sub(Unk09CFB898 *arg0)
 {
     char out[0x280];
     char line[5][0x80];

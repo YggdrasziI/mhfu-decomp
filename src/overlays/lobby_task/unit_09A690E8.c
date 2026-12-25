@@ -1,6 +1,7 @@
 /* unit_09A690E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A690E8_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 
@@ -63,7 +64,7 @@ typedef struct {
 
 extern Game *D_089CC438;
 extern char *D_09A0FDC4;
-extern char *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8;
 extern s32 func_0884FB6C(Game *);
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
@@ -111,11 +112,11 @@ static inline u8 guest_flag(Ent *e) {
     return flag;
 }
 
-static inline void add_guest(char *mgr, Ent *e, s8 free) {
+static inline void add_guest(Unk09CFBBC8 *mgr, Ent *e, s8 free) {
     u8 flag = guest_flag(e);
     u8 slot = free;
 
-    if (func_09A69730_lobby_task(mgr, e, slot) != 0) {
+    if (func_09A69730_lobby_task((char *)mgr, e, slot) != 0) {
         D_089CC438->guest[slot].unk0 |= (s8)flag;
     }
 }

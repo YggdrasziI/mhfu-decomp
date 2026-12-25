@@ -1,6 +1,7 @@
 /* unit_09C23B20: 0x09C23B20-0x09C23E60, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C23B20_game_sub.
  */
+#include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -45,7 +46,7 @@ static inline s32 bit_of(u32 m) {
     return D_09CD0258_game_sub[(u8) (m / 6)][(u8) (m % 6)];
 }
 
-void func_09C23B20_game_sub(char *arg0, s8 arg1, s8 arg2, u8 arg3) {
+void func_09C23B20_game_sub(Unk09CFBBC8 *arg0, s8 arg1, s8 arg2, u8 arg3) {
     char buf[0x88];
     char *text;
     char *e;
@@ -63,12 +64,12 @@ void func_09C23B20_game_sub(char *arg0, s8 arg1, s8 arg2, u8 arg3) {
     switch (arg2) {
     case 0x15:
         text = func_09A7B790(D_09B22D70, D_09B05D10[arg2]);
-        sprintf(buf, text, func_0885151C(D_089CC438, D_089AD120[*(u8 *)(arg0 + 0x167)]));
+        sprintf(buf, text, func_0885151C(D_089CC438, D_089AD120[arg0->unk167]));
         text = buf;
         break;
     case 0x17:
-        target = *(u8 *)(arg0 + 0x155);
-        e = *(char **)(arg0 + 0x1F4);
+        target = arg0->unk155;
+        e = ((char *)arg0->unk1F4);
         count = 0;
         for (m = 0; m < 0x24; m++) {
             bit = bit_of(m);

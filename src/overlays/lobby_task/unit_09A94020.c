@@ -1,6 +1,7 @@
 /* unit_09A94020: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A94020_lobby_task.
  */
+#include "unk_village.h"
 
 /* Draws the item list: highlighted in state 2, plain in state 3. */
 
@@ -17,9 +18,9 @@ typedef struct Ent {
     /* 0x4 */ u16 unk4;
 } Ent;
 
-extern s32 D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 
-extern void func_09C2B008(s32, s32, s32, s32, Ent *, s32);
+extern void func_09C2B008(Unk09CFBBF0 *, s32, s32, s32, Ent *, s32);
 
 void func_09A94020_lobby_task(char *arg0) {
     switch (*(s8 *)arg0) {

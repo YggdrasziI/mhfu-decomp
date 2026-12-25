@@ -1,6 +1,7 @@
 /* unit_09AF3FC8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF3FC8_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_draw.h"
 
 typedef int s32;
@@ -49,9 +50,9 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, char *, char *, s32);
-extern s32 func_09C1C108(s32);
+extern s32 func_09C1C108(Unk09CFB898 *);
 
 void func_09AF3FC8_lobby_task(Obj *o) {
     if (o->kind != 1 || func_09C1C108(D_09CFB898) != 6) {

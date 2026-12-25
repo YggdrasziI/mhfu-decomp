@@ -1,6 +1,7 @@
 /* unit_09A924D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A924D0_lobby_task.
  */
+#include "unk_village.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -35,10 +36,10 @@ typedef struct Menu {
     Entry ent[16]; /* 0x50 */
 } Menu;
 
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 
 extern void func_09A92560_lobby_task(Menu *);
-extern void func_09C2B008(char *, s32, u32, s32, Entry *, s32);
+extern void func_09C2B008(Unk09CFBBF0 *, s32, u32, s32, Entry *, s32);
 
 void func_09A924D0_lobby_task(Menu *o) {
     u32 color = 0x80808080;

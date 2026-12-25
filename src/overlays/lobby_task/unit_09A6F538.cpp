@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6F538_lobby_task.
  * Owns the pointer to member at 0x09B03600 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -23,7 +24,7 @@ typedef void (C::*PMF)();
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B052EE_lobby_task;
 
@@ -32,9 +33,9 @@ extern void func_088906DC(Unk08A631A0 *);
 extern void func_09A789F8_lobby_task(char *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern void func_09C2B278(char *);
-extern void func_09C2B730(char *, u8, char *, u8);
-extern void func_09C2B998(char *);
+extern void func_09C2B278(Unk09CFBC28 *);
+extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
+extern void func_09C2B998(Unk09CFBC28 *);
 }
 
 #define STATE(p) (*(s32 *)((p) + 0x1C))

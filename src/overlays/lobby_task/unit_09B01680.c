@@ -3,6 +3,7 @@
  * Particle update: fall and bounce, wait on the ground, fade out.
  * Names are hypotheses read from the code.
  */
+#include "unk_village.h"
 #include "unk_ground.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
@@ -56,10 +57,10 @@ typedef struct Obj {
 } Obj;
 
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09D1A060 *D_09D1A060;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09C2AB58(char *);
+extern s32 func_09C2AB58(Unk09CFBBF0 *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -129,7 +130,7 @@ void func_09B01680_lobby_task(Obj *o) {
     f32 ground;
     f32 k;
 
-    if (!has_bit(func_09C2AB58(D_09CFBBF0), 2) && *(u8 *)(D_09CFBBF0 + 5) != 5) {
+    if (!has_bit(func_09C2AB58(D_09CFBBF0), 2) && D_09CFBBF0->unk5 != 5) {
         o->flags &= ~1;
         return;
     }

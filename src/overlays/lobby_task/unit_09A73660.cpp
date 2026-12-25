@@ -1,6 +1,7 @@
 /* unit_09A73660: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A73660_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_sound.h"
@@ -38,7 +39,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62C58 *D_08A62C58;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
@@ -61,11 +62,11 @@ extern void func_088607F8(Unk08A62C58 *);
 extern void func_088C3364(Unk09A4F060 *);
 extern void func_088C33E8(Unk09A4F060 *);
 extern void func_088C349C(Unk09A4F060 *);
-extern void func_09C1AEC0(char *);
-extern void func_09C1BBC8(char *, s32);
-extern void func_09C1C030(char *);
-extern u8 func_09C1C058(char *);
-extern void func_09C1C0F0(char *, s32);
+extern void func_09C1AEC0(Unk09CFB898 *);
+extern void func_09C1BBC8(Unk09CFB898 *, s32);
+extern void func_09C1C030(Unk09CFB898 *);
+extern u8 func_09C1C058(Unk09CFB898 *);
+extern void func_09C1C0F0(Unk09CFB898 *, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09C2D2E0(Unk09D19760 *);
 extern void func_09C2D418(Unk09D19760 *);

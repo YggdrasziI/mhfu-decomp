@@ -1,6 +1,7 @@
 /* unit_09A747F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A747F0_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_task.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -52,7 +53,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -68,8 +69,8 @@ extern s32 func_08886064(Unk08A62D90 *);
 extern void func_08886074(Unk08A62D90 *, u16);
 extern void func_088C6B84(Unk09A4F060 *);
 extern void func_088C6D2C(Unk09A4F060 *);
-extern void func_09C1AEC0(char *);
-extern void func_09C1C0F0(char *, s32);
+extern void func_09C1AEC0(Unk09CFB898 *);
+extern void func_09C1C0F0(Unk09CFB898 *, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09C57BA0(char *, s32);
 extern void func_09C9A010(char *);
@@ -118,7 +119,7 @@ extern "C" void func_09A747F0_lobby_task(char *arg0) {
             func_08882BB8(D_08A62D8C, 0, 8);
         }
         func_09C57BA0((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 1);
-        *(u8 *)D_09CFB898 = 1;
+        D_09CFB898->unk0 = 1;
         func_0884D790(D_089CC01C, 8, 0);
         STATE(arg0)++;
         break;
@@ -127,7 +128,7 @@ extern "C" void func_09A747F0_lobby_task(char *arg0) {
             D_09B22D70_lobby_task->unk8 = 0;
             func_09C1C0F0(D_09CFB898, 0);
             *(s32 *)D_09B22D70_lobby_task = 0;
-            if (*(u8 *)D_09CFB898 == 1) {
+            if (D_09CFB898->unk0 == 1) {
                 func_09C9A010((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
             }
             func_088C6B84(D_09A4F060);
@@ -157,7 +158,7 @@ extern "C" void func_09A747F0_lobby_task(char *arg0) {
         } else {
             func_0884D7C8(D_089CC01C, 0x32, 0);
         }
-        *(u8 *)D_09CFB898 = 1;
+        D_09CFB898->unk0 = 1;
         STATE(arg0) = 1;
         break;
     }

@@ -1,6 +1,7 @@
 /* unit_09A77DD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77DD0_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -25,7 +26,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern Rec4 D_09CE4848[];
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_09B23A98_lobby_task;
 
@@ -61,7 +62,7 @@ extern "C" void func_09A77DD0_lobby_task(char *arg0) {
         *(s32 *)(arg0 + 0x1C) += 1;
         break;
     case 1:
-        *(u8 *)(D_09CFBBF0 + 5) = 0;
+        D_09CFBBF0->unk5 = 0;
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         *(s32 *)(arg0 + 0x1C) += 1;
         break;

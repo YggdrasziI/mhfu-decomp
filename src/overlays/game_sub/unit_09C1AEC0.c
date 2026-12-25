@@ -1,6 +1,7 @@
 /* unit_09C1AEC0: 0x09C1AEC0-0x09C1B318, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1AEC0_game_sub.
  */
+#include "unk_village.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -33,19 +34,15 @@ typedef struct {
     s32 unk8;
 } Ent;
 
-typedef struct {
-    Ent ent[9];
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_09CFBBC8_game_sub;
+extern Unk09CFBBC8 *D_09CFBBC8_game_sub;
 extern s8 D_09CCFED8_game_sub[][13];
 extern s32 memcmp(void *, void *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern u8 func_09C275C8_game_sub(s32);
-extern void func_09C1C0F0_game_sub(Obj *, s32);
-extern void func_09C1BF90_game_sub(Obj *);
+extern u8 func_09C275C8_game_sub(Unk09CFBBC8 *);
+extern void func_09C1C0F0_game_sub(Unk09CFB898 *, s32);
+extern void func_09C1BF90_game_sub(Unk09CFB898 *);
 
 static inline u8 same_id(char *g, char *p)
 {
@@ -61,7 +58,7 @@ static inline u8 same_id(char *g, char *p)
     return 0;
 }
 
-static inline u32 pick(Obj *a0, s32 i, Ent *e)
+static inline u32 pick(Unk09CFB898 *a0, s32 i, Ent *e)
 {
     u32 s;
     u32 r;
@@ -89,7 +86,7 @@ static inline u32 pick(Obj *a0, s32 i, Ent *e)
             }
         }
         for (m2 = 0; m2 < i; m2++) {
-            if (s == a0->ent[m2].unk8) {
+            if (s == a0->unk4[m2].unk4) {
                 break;
             }
         }
@@ -97,7 +94,7 @@ static inline u32 pick(Obj *a0, s32 i, Ent *e)
     return s;
 }
 
-void func_09C1AEC0_game_sub(Obj *a0)
+void func_09C1AEC0_game_sub(Unk09CFB898 *a0)
 {
     s32 j;
     s32 mask;
@@ -116,7 +113,7 @@ void func_09C1AEC0_game_sub(Obj *a0)
         mask = 0;
         i = 0;
         off = 0;
-        e = a0->ent;
+        e = (Ent *)&a0->unk0;
         for (; i < 5; i++, off += 0x70, e++) {
             g = D_089CC438;
             p = (char *)g + off + 0x696FC;
@@ -136,7 +133,7 @@ void func_09C1AEC0_game_sub(Obj *a0)
                         for (j = 0; j < 13; j++) {
                             if (D_09CCFED8_game_sub[k][j] != 0) {
                                 for (m = 0; m < i; m++) {
-                                    if (j == a0->ent[m].unk8) {
+                                    if (j == a0->unk4[m].unk4) {
                                         break;
                                     }
                                 }
@@ -165,11 +162,11 @@ void func_09C1AEC0_game_sub(Obj *a0)
             s32 jj;
             v = (u32)(func_088900C4(D_08A631A0, 1) % 100) < 50 ? 13 : 15;
             for (jj = 0; jj < 5; jj++) {
-                if (a0->ent[jj].unk4 == 0) {
-                    a0->ent[jj].unk8 = v;
+                if (((Ent *)&a0->unk0)[jj].unk4 == 0) {
+                    ((Ent *)&a0->unk0)[jj].unk8 = v;
                 }
-                if (a0->ent[jj].unk4 == 1) {
-                    a0->ent[jj].unk8 = v + 1;
+                if (((Ent *)&a0->unk0)[jj].unk4 == 1) {
+                    ((Ent *)&a0->unk0)[jj].unk8 = v + 1;
                 }
             }
         }
@@ -195,8 +192,8 @@ void func_09C1AEC0_game_sub(Obj *a0)
             for (t = 0; t < 3; t++) {
                 g = D_089CC438;
                 if (g->unk4A0.unk6974C[t].unk0 != 0) {
-                    a0->ent[t + 5].unk8 = g->unk4A0.unk69CFD[t];
-                    a0->ent[t + 5].unk4 = n;
+                    ((Ent *)&a0->unk0)[t + 5].unk8 = g->unk4A0.unk69CFD[t];
+                    ((Ent *)&a0->unk0)[t + 5].unk4 = n;
                     n++;
                 }
             }

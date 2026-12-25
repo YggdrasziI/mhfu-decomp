@@ -1,6 +1,7 @@
 /* unit_09ADC478: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADC478_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_stage.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -20,7 +21,7 @@ typedef struct Entry {
 extern Unk089CC438 *D_089CC438;
 extern char *D_09A0FDC4;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Entry *D_09B0AD68_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 *D_09B23B20_lobby_task;
@@ -30,7 +31,7 @@ extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
 extern u8 func_09A794C8_lobby_task(char *);
 
 static inline s32 is_step(u8 n) {
-    return *(u8 *)(D_09CFBBF0 + 5) == n;
+    return D_09CFBBF0->unk5 == n;
 }
 
 static inline s32 eq(u8 a, u8 b) {
@@ -115,7 +116,7 @@ u8 func_09ADC478_lobby_task(char *arg0, s32 arg1, u16 arg2) {
         case 0x1B:
             switch (arg1) {
             case 5:
-                if (*(u8 *)(D_09CFBBF0 + 5) == 0) {
+                if (D_09CFBBF0->unk5 == 0) {
                     if (D_089CC438->unk4A0.unk69D98.unk6 & 8) {
                         return eq(func_0884FB38(D_089CC438, 0x3F), 0);
                     }

@@ -3,6 +3,7 @@
  * Owns 0x09B03420-0x09B0359C (.data): pointers to member, 16 bytes apart, and two vectors
  * at 0x09B034A0 and 0x09B034B0.
  */
+#include "unk_village.h"
 #include "unk_parts.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -66,7 +67,7 @@ extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_09A5242C;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 extern u16 D_09B052F0_lobby_task;
 extern u16 D_09B052F2_lobby_task;
 extern u16 D_09B052F4_lobby_task;
@@ -81,9 +82,9 @@ extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
 extern void func_08901814(char *);
-extern void func_09C2B278(char *);
-extern void func_09C2B730(char *, u8, char *, u8);
-extern void func_09C2B9A8(char *, u8);
+extern void func_09C2B278(Unk09CFBC28 *);
+extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
+extern void func_09C2B9A8(Unk09CFBC28 *, u8);
 extern void func_09A6C180_lobby_task(char *);
 extern void func_09A6DDD0_lobby_task(char *);
 extern void func_09A79778_lobby_task(char *);

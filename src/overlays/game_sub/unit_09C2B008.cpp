@@ -3,6 +3,7 @@
  * D_09CD3258_game_sub is a 0x14-byte record copied whole (C++ struct copy);
  * splat names its fields one by one, so it needs // size:0x14.
  */
+#include "unk_village.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -54,10 +55,10 @@ extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
-void func_09C2B008_game_sub(s32 a0, s32 idx, s32 a2, s32 a3, Ent *tbl, s32 count);
+void func_09C2B008_game_sub(Unk09CFBBF0 *a0, s32 idx, s32 a2, s32 a3, Ent *tbl, s32 count);
 }
 
-void func_09C2B008_game_sub(s32 a0, s32 idx, s32 a2, s32 a3, Ent *tbl, s32 count) {
+void func_09C2B008_game_sub(Unk09CFBBF0 *a0, s32 idx, s32 a2, s32 a3, Ent *tbl, s32 count) {
     Box box;
     Unk089CBBEC *g;
     u16 id;

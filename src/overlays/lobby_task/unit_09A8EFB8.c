@@ -1,6 +1,7 @@
 /* unit_09A8EFB8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8EFB8_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
 #include "unk_game.h"
@@ -59,7 +60,7 @@ typedef struct Menu {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 extern Unk09A0B544 *D_09A0B544;
 
 extern void memset(void *, s32, s32);

@@ -1,6 +1,7 @@
 /* unit_09ABAF08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABAF08_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 #pragma exceptions off
 
@@ -14,8 +15,8 @@ typedef float f32;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09CFB898;
-extern s32 func_09C1C108(s32);
+extern Unk09CFB898 *D_09CFB898;
+extern s32 func_09C1C108(Unk09CFB898 *);
 extern u8 func_09ABEA20_lobby_task(char *);
 
 void func_09ABAF08_lobby_task(char *self, u8 *color, s16 part) {

@@ -1,6 +1,7 @@
 /* unit_09C1DE50: 0x09C1DE50-0x09C1DFD0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1DE50_game_sub.
  */
+#include "unk_village.h"
 #include "unk_main.h"
 
 /* func_09C1DE50_game_sub (game_sub.ovl, ULES01213), 0x09C1DE50-0x09C1DFD0.
@@ -24,7 +25,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern s8 D_09CCF528_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09C1DE50_game_sub(char *p)
+void func_09C1DE50_game_sub(Unk09CFB898 *p)
 {
     s32 n;
     char *r;
@@ -60,7 +61,7 @@ void func_09C1DE50_game_sub(char *p)
                 if (j >= 3) j = 2;
                 D_089CC438[n + 0x70000 - 0x66BE] = r[7 + j];
                 D_089CC438[n + 0xA9] = r[7 + j];
-                p[n + 0xDD] = i;
+                p->unkDD[n] = i;
                 n++;
             }
         }

@@ -1,6 +1,7 @@
 /* unit_09C26AE0: 0x09C26AE0-0x09C271A8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C26AE0_game_sub.
  */
+#include "unk_village.h"
 #include "unk_quest.h"
 
 /* unit_09C26AE0: overlay game_sub.ovl (ULES01213)
@@ -20,7 +21,7 @@ extern Unk08A62C7C *D_08A62C7C;
 
 #define CNT(o) (*(u16 *)((char *)D_08A62C7C + (o)) + *(u16 *)((char *)D_08A62C7C + (o) + 0xB4))
 
-void func_09C26AE0_game_sub(s32 a0, char *p)
+void func_09C26AE0_game_sub(Unk09CFBBC8 *a0, char *p)
 {
     u32 lo;
     u32 hi;

@@ -1,6 +1,7 @@
 /* unit_09A69730: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A69730_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -11,7 +12,7 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern void func_09C267D0(char *, Unk089CC438_696FC *);
-extern s32 func_09C26678(char *);
+extern s32 func_09C26678(Unk09CFBBC8 *);
 
 static inline void rec_copy(Unk089CC438_696FC *d, Unk089CC438_696FC *s) {
     d->unk0 = s->unk0;
@@ -65,6 +66,6 @@ s32 func_09A69730_lobby_task(char *self, Unk089CC438_696FC *src, u8 slot) {
     D_089CC438->unk4A0.unk6974C[slot].unk10 = 0;
     D_089CC438->unk4A0.unk69CFD[slot] = 0;
     func_09C267D0(self, src);
-    func_09C26678(self);
+    func_09C26678((Unk09CFBBC8 *)self);
     return 1;
 }

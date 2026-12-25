@@ -1,6 +1,7 @@
 /* unit_09ABCE48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABCE48_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_objects.h"
 #pragma exceptions off
 
@@ -22,9 +23,9 @@ public:
 #define F(type, off) (*(type *)((char *)self + (off)))
 
 extern "C" {
-extern s32 D_09CFB898;
-extern s32 func_09C1B698(s32, s32);
-extern u32 func_09C1B720(s32, s32);
+extern Unk09CFB898 *D_09CFB898;
+extern s32 func_09C1B698(Unk09CFB898 *, s32);
+extern u32 func_09C1B720(Unk09CFB898 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_08863E70(char *, s32, s32, s32, s32);
 

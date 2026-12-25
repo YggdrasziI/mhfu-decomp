@@ -1,6 +1,7 @@
 /* unit_09AB4540: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB4540_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
@@ -49,7 +50,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern char *D_09B23940_lobby_task;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
@@ -69,7 +70,7 @@ extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, s32, s32);
 void func_09AB4540_lobby_task(UnkObj_A *p) {
     s32 i;
 
-    if (p->unk1D5 > 0 && W(D_09CFBBF0, 8) == 4) {
+    if (p->unk1D5 > 0 && D_09CFBBF0->unk8 == 4) {
         switch (SB(D_09B23940_lobby_task, 6)) {
         case 0:
             func_088D5C74(p, 0x72B, 0, 0x1E);
@@ -113,7 +114,7 @@ void func_09AB4540_lobby_task(UnkObj_A *p) {
         if (!(p->unkBC & 1)) {
             i = SB(D_09B23940_lobby_task, 6);
             func_08882E24(D_08A62D8C, 1, D_09B07CB0_lobby_task[i][0], D_09B07CB2_lobby_task[i][0]);
-            W(D_09CFBBF0, 8) = 3;
+            D_09CFBBF0->unk8 = 3;
             ((Obj *)(char *)p)->v6C(8, i + 0x11, 0);
         }
         break;

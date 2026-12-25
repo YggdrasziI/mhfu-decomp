@@ -1,6 +1,7 @@
 /* unit_09C25EE8: 0x09C25EE8-0x09C26390, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C25EE8_game_sub.
  */
+#include "unk_village.h"
 #include "unk_main.h"
 
 /* unit_09C25EE8: 0x09C25EE8-0x09C2638C, overlay game_sub.ovl (ULES01213)
@@ -52,7 +53,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Roll D_09CD01A0_game_sub[];
 extern Roll *D_09CD01C8_game_sub[];
 
-extern u8 func_09C264A8_game_sub(char *a0);
+extern u8 func_09C264A8_game_sub(Unk09CFBBC8 *a0);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C267D0_game_sub(char *, char *);
 
@@ -85,7 +86,7 @@ static inline void addStat(u8 *a, u8 *b, s8 d, Rec *rec)
     }
 }
 
-void func_09C25EE8_game_sub(char *a0)
+void func_09C25EE8_game_sub(Unk09CFBBC8 *a0)
 {
     f32 scale;
     u32 i;
@@ -159,7 +160,7 @@ void func_09C25EE8_game_sub(char *a0)
             flag = 0;
         }
         if (flag == 1) {
-            func_09C267D0_game_sub(a0, (char *)rec);
+            func_09C267D0_game_sub((char *)a0, (char *)rec);
         }
     }
 }

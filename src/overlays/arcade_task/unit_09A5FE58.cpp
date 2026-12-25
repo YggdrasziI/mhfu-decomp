@@ -1,6 +1,7 @@
 /* unit_09A5FE58: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FE58_arcade_task.
  */
+#include "unk_village.h"
 #include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_game.h"
@@ -66,7 +67,7 @@ struct C {
 extern "C" {
 
 extern s32 D_08A62C6C;
-extern s32 D_09CFB798;
+extern Unk09CFB798 *D_09CFB798;
 extern u16 D_089B7EEC;
 extern u16 D_089B7EEE;
 extern u16 D_089B7EF0;
@@ -80,7 +81,7 @@ extern u16 D_089B7F5C;
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 
 extern s32 sceWlanGetSwitchState(void);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
@@ -93,10 +94,10 @@ extern void func_09A6CA70_arcade_task(C *, char *);
 extern void func_09A6CB40_arcade_task(C *, char *, s32);
 extern void func_09A6DC80_arcade_task(C *, s32, s32, s32, s32, s32, u16 *);
 extern char *func_09A6E348_arcade_task(C *, u16);
-extern u8 func_09C19580(s32, u16);
-extern void func_09C2B278(char *);
-extern void func_09C2B730(char *, u8, char *, u8);
-extern void func_09C2B998(char *);
+extern u8 func_09C19580(Unk09CFB798 *, u16);
+extern void func_09C2B278(Unk09CFBC28 *);
+extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
+extern void func_09C2B998(Unk09CFBC28 *);
 
 }
 

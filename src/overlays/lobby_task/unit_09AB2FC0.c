@@ -1,6 +1,7 @@
 /* unit_09AB2FC0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB2FC0_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -16,7 +17,7 @@ typedef float f32;
 /* Save data at +0x6A238. */
 
 extern Unk089CC438 *D_089CC438;
-extern s32 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D90 *D_08A62D90;
 extern u16 D_089ACA0C;
@@ -43,7 +44,7 @@ void func_09AB2FC0_lobby_task(UnkObj_A *o) {
     case 1:
     default:
         if (func_08864348(o->unk80, 0, 90.0f)) {
-            if (s->unkB0[*D_09CFBBF0].unk4[0] == 0) {
+            if (s->unkB0[D_09CFBBF0->unk0].unk4[0] == 0) {
                 func_08885E3C(D_08A62D90, 0x18F9);
                 func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA0C));
                 o->unk1D7 = 1;

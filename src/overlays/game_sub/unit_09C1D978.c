@@ -1,6 +1,7 @@
 /* unit_09C1D978: 0x09C1D978-0x09C1DBA0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1D978_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C1D978_game_sub: applies the two (kind, amount) bonuses of a
@@ -27,13 +28,13 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern BonusRow D_09CCFA30_game_sub[];
 
-void func_09C1D978_game_sub(char *a0)
+void func_09C1D978_game_sub(Unk09CFB898 *a0)
 {
     Unk089CC438_696F4 *st;
     Bonus *b;
 
     st = &D_089CC438->unk4A0.unk69254;
-    b = &D_09CCFA30_game_sub[*(s32 *)(a0 + 0x80)].e[*(s32 *)(a0 + 0xD0)];
+    b = &D_09CCFA30_game_sub[a0->unk80].e[a0->unkD0];
     switch (b->kind1) {
     case 0:
         break;

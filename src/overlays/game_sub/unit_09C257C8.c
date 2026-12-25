@@ -1,6 +1,7 @@
 /* unit_09C257C8: 0x09C257C8-0x09C25DA0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C257C8_game_sub and its initialised locals at 0x09CD0798 (0x30 bytes) and 0x09CD07C8 (0x10 bytes).
  */
+#include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -50,7 +51,7 @@ extern void func_08833290(Unk089CBBEC *, u16, s32, char *, s32);
 extern void func_088BA704(s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 
-void func_09C257C8_game_sub(char *arg0) {
+void func_09C257C8_game_sub(Unk09CFBBC8 *arg0) {
     char out[0x200];
     char buf[0x200];
     s32 k;
@@ -68,7 +69,7 @@ void func_09C257C8_game_sub(char *arg0) {
     s8 v;
 
     k = *(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A8C);
-    v = arg0[0x1F9];
+    v = arg0->unk1F9;
     if (v == -1) {
         return;
     }
@@ -76,7 +77,7 @@ void func_09C257C8_game_sub(char *arg0) {
         return;
     }
     n = v;
-    if (*(u8 *)(arg0 + 0x152) == 7 && (arg0[0x1FA] & 0x10)) {
+    if (arg0->unk152 == 7 && (arg0->unk1FA & 0x10)) {
         n++;
     }
     i = n;
@@ -98,7 +99,7 @@ void func_09C257C8_game_sub(char *arg0) {
         func_08827918(D_089CBBEC, (u16)(x + w / 2), (u16)(y + 10), text, 14, 16);
     } else {
         if (i == 4) {
-            p = (u16 *)(arg0 + 0x2F0);
+            p = arg0->unk280.unk70;
             len = 0;
             if (*p != 0) {
                 do {
@@ -112,36 +113,36 @@ void func_09C257C8_game_sub(char *arg0) {
             {
                 s16 t[21] = { 0, 0, 0, 11, 3, 0, 12, 3, 0, 8, 3, 4, 8, 3, 4, 8, 3, 4, 0, 0, 0 };
                 func_088912BC(D_08A631A8, x + 8 + t[k * 3] * 8 + t[k * 3 + 2], y + t[k * 3 + 1] * 16 + 10,
-                              arg0 + 0x2F0);
+                              (char *)arg0->unk280.unk70);
             }
         } else if (i == 11) {
-            sprintf(out, text, *(u8 *)(arg0 + 0x1F8) / 30 + 1);
+            sprintf(out, text, arg0->unk1F8 / 30 + 1);
         } else {
             sprintf(out, text);
         }
         func_088920A8(D_08A631A8, x + 6, y + 10, out);
     }
     if (i == 4) {
-        func_08833290(D_089CBBEC, 16, 2, arg0 + 0x280, 0);
+        func_08833290(D_089CBBEC, 16, 2, (char *)arg0 + 0x280, 0);
     }
-    if (arg0[0x1FA] & 1) {
+    if (arg0->unk1FA & 1) {
         s16 t2[7] = { 0, 24, 24, 4, 24, 24, 0 };
         func_088BA704((u16)(x + w / 2 - 0x54 + t2[k]), (u16)(y + h - 0x16));
     }
-    if (arg0[0x1FA] & 2) {
+    if (arg0->unk1FA & 2) {
         text = func_09A7B790(D_09B22D70, D_09B05DFC);
         func_08827918(D_089CBBEC, (u16)(x + w / 2), (u16)(y + h - 0x16), text, 14, 16);
     }
-    if (arg0[0x1FA] & 4) {
+    if (arg0->unk1FA & 4) {
         text = func_09A7B790(D_09B22D70, D_09B05DF8);
         func_08827918(D_089CBBEC, (u16)(x + w / 2), (u16)(y + h - 0x26), text, 14, 16);
     }
-    if (arg0[0x1FA] & 8) {
+    if (arg0->unk1FA & 8) {
         text = func_09A7B790(D_09B22D70, D_09B05DFA);
         func_08827918(D_089CBBEC, (u16)(x + w / 2), (u16)(y + h - 0x36), text, 14, 16);
     }
-    if (arg0[0x1FA] & 0x10) {
-        text = func_0885151C(D_089CC438, D_089AC588[*(u8 *)(arg0 + 0x166)]);
+    if (arg0->unk1FA & 0x10) {
+        text = func_0885151C(D_089CC438, D_089AC588[arg0->unk166]);
         func_088920A8(D_08A631A8, (s16)(u16)(x + w / 2 - 0x2A), (s16)(u16)(y + h - 0x16), D_09CD05E0_game_sub,
                       text);
     }

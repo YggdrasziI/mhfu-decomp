@@ -1,6 +1,7 @@
 /* unit_09AEF768: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEF768_lobby_task.
  */
+#include "unk_village.h"
 
 /* Reads the number of records the player may hold. */
 
@@ -100,8 +101,8 @@ typedef struct {
     /* 0x26C */ s8 name[16];
 } Menu;
 
-extern char *D_09CFB898;
-extern u8 func_09C1F2A0(char *);
+extern Unk09CFB898 *D_09CFB898;
+extern u8 func_09C1F2A0(Unk09CFB898 *);
 
 void func_09AEF768_lobby_task(Menu *m) {
     m->limit = func_09C1F2A0(D_09CFB898);

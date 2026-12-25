@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF8838_lobby_task.
  * Step: new behaviour when its timer ends, random sound, then the behaviour member.
  */
+#include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 
@@ -30,9 +31,9 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
-extern s32 func_09C1C108(s32);
+extern s32 func_09C1C108(Unk09CFB898 *);
 extern void func_09AF8978_lobby_task(C *);
 
 void func_09AF8838_lobby_task(C *o) {

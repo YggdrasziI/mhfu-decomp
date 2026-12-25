@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_village.h"
 #include "unk_monsters.h"
 #include "unk_queue.h"
 #include "unk_task.h"
@@ -52,18 +53,18 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern s32 D_09CFB798;
-extern s32 D_09CFB898;
-extern s32 D_09CFBBC8;
-extern s32 D_09CFBBF0;
+extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09D19760 *D_09D19760;
 
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832548(Unk089CBBEC *, s32);
-extern void func_09C1ADE0(s32);
-extern void func_09C1F6B8(s32);
-extern void func_09C28BE8(s32);
+extern void func_09C1ADE0(Unk09CFB898 *);
+extern void func_09C1F6B8(Unk09CFBBC8 *);
+extern void func_09C28BE8(Unk09CFBBF0 *);
 extern void func_08855428(Unk089CC438 *);
 extern void func_08898748(Unk09A0B540 *, s32);
 extern void func_088C349C(Unk09A4F060 *);
@@ -92,7 +93,7 @@ extern void func_08882F58(Unk08A62D8C *, s32);
 extern void func_088AB1A0(Unk09A1DAEC *);
 extern void func_088DD91C(Unk09A4F0D0 *);
 extern void func_08812264(Unk089CBBE0 *, u8);
-extern void func_09C19340(s32);
+extern void func_09C19340(Unk09CFB798 *);
 extern void func_0884FAC4(char *, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
@@ -213,7 +214,7 @@ void func_09A61B78_game_task(Unk09A44C5C *arg0) {
         } else {
             arg0->unk38 = 0;
         }
-        func_09C1AE30(D_09CFB898);
+        func_09C1AE30((s32)D_09CFB898);
         func_0884FAFC(D_089CC438, 0x1AB);
         func_0884FAFC(D_089CC438, 0x1AC);
         func_0884D754(D_089CC01C, 1, 0, 0);

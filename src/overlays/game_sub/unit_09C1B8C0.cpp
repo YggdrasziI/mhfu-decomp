@@ -1,6 +1,7 @@
 /* unit_09C1B8C0: 0x09C1B8C0-0x09C1BBC8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1B8C0_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -63,10 +64,10 @@ typedef struct {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern s32 func_09C1F2A0_game_sub(s32);
-extern u8 func_09C1E2C0_game_sub(s32, s32);
+extern s32 func_09C1F2A0_game_sub(Unk09CFB898 *);
+extern u8 func_09C1E2C0_game_sub(Unk09CFB898 *, s32);
 
-s32 func_09C1B8C0_game_sub(s32 a0, Rec *a1, s32 a2)
+s32 func_09C1B8C0_game_sub(Unk09CFB898 *a0, Rec *a1, s32 a2)
 {
     Tbl *s = (Tbl *)((char *)D_089CC438 + 0x696F4);
     s32 n = func_09C1F2A0_game_sub(a0);

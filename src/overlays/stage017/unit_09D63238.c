@@ -1,6 +1,7 @@
 /* unit_09D63238: module stage017 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63238_stage017.
  */
+#include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -15,12 +16,12 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 D_09CFB798;
+extern Unk09CFB798 *D_09CFB798;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern u8 func_09C19580(s32, u16);
+extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_088CA558(char *);

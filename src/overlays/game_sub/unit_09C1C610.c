@@ -1,6 +1,7 @@
 /* unit_09C1C610: 0x09C1C610-0x09C1C6D0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1C610_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C1C610_game_sub: when idx is below func_09C1B600_game_sub()'s count,
@@ -20,9 +21,9 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern Pair09C1C610 D_09CCF858_game_sub[8];
 extern s16 D_09CCF85A_game_sub;
-extern s32 func_09C1B600_game_sub(void *);
+extern s32 func_09C1B600_game_sub(Unk09CFB898 *);
 
-u16 func_09C1C610_game_sub(void *p, s32 idx)
+u16 func_09C1C610_game_sub(Unk09CFB898 *p, s32 idx)
 {
     char *r;
     s32 i;

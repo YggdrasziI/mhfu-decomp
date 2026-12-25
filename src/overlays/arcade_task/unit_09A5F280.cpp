@@ -1,6 +1,7 @@
 /* unit_09A5F280: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_arcade_task.
  */
+#include "unk_village.h"
 #include "unk_pad.h"
 #include "unk_draw.h"
 #include "unk_models.h"
@@ -83,7 +84,7 @@ extern Unk08A62C58 *D_08A62C58;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 
 extern void *memcpy(void *, const void *, unsigned int);
 extern void *memset(void *, int, unsigned int);
@@ -98,7 +99,7 @@ extern void func_08882A74(Unk08A62D8C *, s32, s32);
 extern void func_088832B4(Unk08A62D8C *, s32, s32);
 extern void func_088DAFC8(Unk09A4F0C4 *);
 extern void func_088DB068(Unk09A4F0C4 *);
-extern void func_09C2B270(char *);
+extern void func_09C2B270(Unk09CFBC28 *);
 
 }
 

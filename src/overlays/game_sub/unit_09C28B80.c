@@ -5,13 +5,15 @@
 /* func_09C28B80_game_sub: stores p in D_09CFBBF0, clears the byte at +5
  * and returns p. */
 
+#include "unk_village.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 D_09CFBBF0_game_sub;
+extern Unk09CFBBF0 *D_09CFBBF0_game_sub;
 
-char *func_09C28B80_game_sub(char *p) {
-    D_09CFBBF0_game_sub = (s32)p;
-    p[5] = 0;
+Unk09CFBBF0 *func_09C28B80_game_sub(Unk09CFBBF0 *p) {
+    D_09CFBBF0_game_sub = p;
+    p->unk5 = 0;
     return p;
 }

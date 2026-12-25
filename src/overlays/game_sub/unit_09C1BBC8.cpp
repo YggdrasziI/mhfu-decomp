@@ -1,6 +1,7 @@
 /* unit_09C1BBC8: 0x09C1BBC8-0x09C1BE80, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1BBC8_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C1BBC8_game_sub (game_sub.ovl, ULES01213), 0x09C1BBC8-0x09C1BE7C.
@@ -74,16 +75,16 @@ typedef struct {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern s32 func_09C1B600_game_sub(char *);
+extern s32 func_09C1B600_game_sub(Unk09CFB898 *);
 }
 
-extern "C" void func_09C1BBC8_game_sub(s32 a0, s32 a1)
+extern "C" void func_09C1BBC8_game_sub(Unk09CFB898 *a0, s32 a1)
 {
     Obj *p;
     s32 i;
     s32 j;
 
-    if (a1 < func_09C1B600_game_sub((char *)a0)) {
+    if (a1 < func_09C1B600_game_sub(a0)) {
         p = (Obj *)((char *)D_089CC438 + 0x696F4);
         for (i = a1; i < 4; i++) {
             p->ent[i] = p->ent[i + 1];

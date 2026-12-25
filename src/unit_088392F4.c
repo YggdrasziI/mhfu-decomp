@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_camera.h"
@@ -16,16 +17,16 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern Unk08A631A8 *D_08A631A8;
 extern s32 D_09B23A98;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8;
 extern Unk089CBBE4 *D_089CBBE4;
 extern u16 D_09B05300[];
 extern Unk09B22D70 *D_09B22D70;
 
-extern s32 func_09C1C108(s32);
+extern s32 func_09C1C108(Unk09CFB898 *);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern char *func_09ADC408(s32, s32);
 extern void func_08814674(Unk089CBBE4 *, float *, float *);
@@ -85,7 +86,7 @@ void func_088392F4(Unk089CBBEC *arg0, Unk089CC438 *arg1) {
             rec = (char *)&D_089CC438->unk4A0.unk69254.unk8[obj->unk1E6];
         } else if (*(u8 *)((char *)obj + 0x480) == 0x20) {
             if (arg0->unk1190 != 0) {
-                rec = (char *)D_09CFBBC8 + obj->unk1E6 * 0x70;
+                rec = (char *)&D_09CFBBC8->unk0[obj->unk1E6];
             } else {
                 rec = (char *)&D_089CC438->unk4A0.unk6974C[obj->unk1E6];
             }

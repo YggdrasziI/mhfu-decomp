@@ -1,6 +1,7 @@
 /* unit_09A80440: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A80440_lobby_task.
  */
+#include "unk_village.h"
 
 /* Returns the text of the highest progress flag already set. */
 
@@ -10,28 +11,28 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_09CFB798;
+extern Unk09CFB798 *D_09CFB798;
 extern char *D_09B07020_lobby_task[];
 
 extern u8 func_09C19080(s32, u16);
-extern u8 func_09C19580(s32, u16);
+extern u8 func_09C19580(Unk09CFB798 *, u16);
 
 char *func_09A80440_lobby_task(int arg0, int arg1) {
     s32 idx;
 
-    if ((u8)func_09C19080(D_09CFB798, 0xE) == 1) {
+    if ((u8)func_09C19080((s32)D_09CFB798, 0xE) == 1) {
         idx = 7;
-    } else if ((u8)func_09C19080(D_09CFB798, 0xB) == 1) {
+    } else if ((u8)func_09C19080((s32)D_09CFB798, 0xB) == 1) {
         idx = 6;
-    } else if ((u8)func_09C19080(D_09CFB798, 0xA) == 1) {
+    } else if ((u8)func_09C19080((s32)D_09CFB798, 0xA) == 1) {
         idx = 5;
-    } else if ((u8)func_09C19080(D_09CFB798, 7) == 1) {
+    } else if ((u8)func_09C19080((s32)D_09CFB798, 7) == 1) {
         idx = 4;
     } else if ((u8)func_09C19580(D_09CFB798, 0x14) == 1) {
         idx = 3;
-    } else if ((u8)func_09C19080(D_09CFB798, 5) == 1) {
+    } else if ((u8)func_09C19080((s32)D_09CFB798, 5) == 1) {
         idx = 2;
-    } else if ((u8)func_09C19080(D_09CFB798, 2) == 1) {
+    } else if ((u8)func_09C19080((s32)D_09CFB798, 2) == 1) {
         idx = 1;
     } else {
         idx = 0;

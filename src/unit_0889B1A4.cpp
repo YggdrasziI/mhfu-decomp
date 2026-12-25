@@ -13,6 +13,7 @@
  * here (the `seh` before the `jal`); func_08858840's third parameter is s32
  * (the byte argument is read before the global).
  */
+#include "unk_village.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -42,7 +43,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09A0FDC4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8;
 extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B05D0A;
 extern u16 D_09B05300[];
@@ -71,12 +72,12 @@ extern void func_09AB1278(char *, char *, s32);
 extern void func_09AB1190(char *, char *);
 extern s32 func_0889BCB4(char *, char *);
 extern void func_09C267D0(s32, char *);
-extern int func_09C26678(s32);
+extern int func_09C26678(Unk09CFBBC8 *);
 extern void func_08858840(char *, s32, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(Unk089CBBEC *, char *);
-extern void func_09C27B30(s32, char *, char *);
+extern void func_09C27B30(Unk09CFBBC8 *, char *, char *);
 extern void func_0889D608(Unk09A0B544 *);
 extern void func_0889D6EC(Unk09A0B544 *);
 extern void memcpy(void *, void *, s32);
@@ -152,7 +153,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
     Unk09A0B544 *p;
     char *m;
     char *q;
-    char *obj;
+    Unk09CFBBC8 *obj;
     s32 flags;
     s32 idx;
     s32 off;
@@ -362,7 +363,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
         if (*(s32 *) (m + 0x90) == 0) {
             *(u8 *) (q + 0x5C8) = 1;
             idx = *(u8 *) (q + 0x5D8);
-            obj = (char *) D_09CFBBC8;
+            obj = D_09CFBBC8;
             if (idx < 0xD) {
                 off = idx * 0x70;
                 func_0889BCB4(D_089CC438 + off + 0x69BEC, m + 0xC);
@@ -374,7 +375,7 @@ extern "C" void func_0889B1A4(Rec *arg0) {
                 ((Quest *) (D_089CC438 + 0x69BEC))[idx].unk10 = 0;
                 (D_089CC438 + 0x6A19D)[idx] = 0;
                 func_09C267D0((s32) obj, m + 0xC);
-                func_09C26678((s32) obj);
+                func_09C26678((Unk09CFBBC8 *)obj);
             }
             func_08858840(D_089CC438, 3, *(u8 *) (m + 0xD));
             fmt = func_09A7B790(D_09B22D70, D_09B05D0A);

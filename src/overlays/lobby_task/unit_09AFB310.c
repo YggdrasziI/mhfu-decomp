@@ -1,6 +1,7 @@
 /* unit_09AFB310: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFB310_lobby_task.
  */
+#include "unk_village.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -38,8 +39,8 @@ typedef struct Obj {
     f32 mtx[16];
 } Obj;
 
-extern s32 D_09CFB898;
-extern s32 func_09C1C108(s32);
+extern Unk09CFB898 *D_09CFB898;
+extern s32 func_09C1C108(Unk09CFB898 *);
 extern void func_09AFB438_lobby_task(Obj *);
 extern void func_09AFB528_lobby_task(Obj *);
 extern void func_09AFB7D8_lobby_task(Obj *);

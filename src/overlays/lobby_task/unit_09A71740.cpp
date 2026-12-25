@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036F0 ({0, -1, func_09A71A10_lobby_task}).
  * Owns the pointer to member at 0x09B03700 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_village.h"
 #include "unk_task.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -34,7 +35,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04F42_lobby_task;
 extern u16 D_09B04F44_lobby_task;
@@ -48,9 +49,9 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A6C180_lobby_task(char *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09AB20D8_lobby_task(char *, s32);
-extern u8 func_09C1BF98(char *);
-extern s32 func_09C1BFA0(char *);
-extern s32 func_09C1BFE8(char *, s32);
+extern u8 func_09C1BF98(Unk09CFB898 *);
+extern s32 func_09C1BFA0(Unk09CFB898 *);
+extern s32 func_09C1BFE8(Unk09CFB898 *, s32);
 }
 
 #define STATE(p) (*(s32 *)((p) + 0x1C))

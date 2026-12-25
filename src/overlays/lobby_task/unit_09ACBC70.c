@@ -1,6 +1,7 @@
 /* unit_09ACBC70: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ACBC70_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 
@@ -10,9 +11,9 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u32 func_09C1B640(char *, s32);
-extern s32 func_09C1B698(char *, s32);
-extern void func_09C1B7B0(char *, s32, s32);
+extern u32 func_09C1B640(Unk09CFB898 *, s32);
+extern s32 func_09C1B698(Unk09CFB898 *, s32);
+extern void func_09C1B7B0(Unk09CFB898 *, s32, s32);
 extern void func_09CA7538(UnkObj_A *, f32);
 extern void func_09ABC588_lobby_task(UnkObj_A *);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
@@ -35,7 +36,7 @@ extern void func_09ACD5A0_lobby_task(UnkObj_A *);
 extern void func_09ACD620_lobby_task(UnkObj_A *);
 extern void func_09ACD670_lobby_task(UnkObj_A *);
 extern Unk089CC438 *D_089CC438;
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 
 /* Columns of one table of 16-byte rows (position, angle), one symbol per column. */
 typedef struct { f32 v; char pad[12]; } FRow;

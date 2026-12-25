@@ -1,6 +1,7 @@
 /* unit_09AAD250: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAD250_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -58,11 +59,11 @@ extern u16 D_09B052D0_lobby_task;
 extern u16 D_09B052E6_lobby_task;
 extern u16 D_09B052E8_lobby_task;
 extern u16 D_09B052EA_lobby_task;
-extern s32 D_09CFB798;
-extern s32 D_09CFB898;
-extern char *D_09CFBBC8;
-extern s32 *D_09CFBBF0;
-extern char *D_09CFBC28;
+extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBBF0 *D_09CFBBF0;
+extern Unk09CFBC28 *D_09CFBC28;
 
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern s32 func_0883AB8C(Unk089CBBEC *, char *);
@@ -104,19 +105,19 @@ extern void func_09AAFB20_lobby_task(char *);
 extern void func_09AB07E8_lobby_task(char *, s32, s32);
 extern void func_09AB0C58_lobby_task(char *, s32);
 extern void func_09ADC998_lobby_task(char *, s32);
-extern u8 func_09C19580(s32, u16);
-extern u8 func_09C1B868(s32);
-extern u8 func_09C1B888(s32);
-extern void func_09C1F628(char *);
-extern s32 func_09C294B8(s32 *);
-extern s32 func_09C294F8(s32 *, u16);
-extern s32 func_09C29548(s32 *, u16);
-extern s32 func_09C29598(s32 *);
-extern s32 func_09C295E0(s32 *);
-extern s32 func_09C29630(s32 *, u16);
-extern s32 func_09C29688(s32 *);
-extern void func_09C2B730(char *, u8, char *, u8);
-extern void func_09C2B9A0(char *, u8);
+extern u8 func_09C19580(Unk09CFB798 *, u16);
+extern u8 func_09C1B868(Unk09CFB898 *);
+extern u8 func_09C1B888(Unk09CFB898 *);
+extern void func_09C1F628(Unk09CFBBC8 *);
+extern s32 func_09C294B8(Unk09CFBBF0 *);
+extern s32 func_09C294F8(Unk09CFBBF0 *, u16);
+extern s32 func_09C29548(Unk09CFBBF0 *, u16);
+extern s32 func_09C29598(Unk09CFBBF0 *);
+extern s32 func_09C295E0(Unk09CFBBF0 *);
+extern s32 func_09C29630(Unk09CFBBF0 *, u16);
+extern s32 func_09C29688(Unk09CFBBF0 *);
+extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
+extern void func_09C2B9A0(Unk09CFBC28 *, u8);
 
 #define SPOT(p) (*(Spot **)((p) + 0x554))
 #define PAD(p) (*(s32 *)((p) + 0x484))
@@ -470,7 +471,7 @@ void func_09AAD250_lobby_task(char *p) {
         case 15:
             if (func_09C294F8(D_09CFBBF0, s->arg) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                *D_09CFBBF0 = SPOT(p)->arg;
+                D_09CFBBF0->unk0 = SPOT(p)->arg;
                 v.x -= 80.0f;
                 vec_copy(&v, (Vec *)(p + 0x650));
                 *(u16 *)(p + 0x320) = angle;
@@ -481,7 +482,7 @@ void func_09AAD250_lobby_task(char *p) {
         case 16:
             if (func_09C29548(D_09CFBBF0, s->arg) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
-                *D_09CFBBF0 = SPOT(p)->arg;
+                D_09CFBBF0->unk0 = SPOT(p)->arg;
                 ((Obj *)p)->vfunc_6C(8, 1, 0);
             }
             break;
@@ -515,7 +516,7 @@ void func_09AAD250_lobby_task(char *p) {
             if (func_09C29630(D_09CFBBF0, s->arg) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
                 D_09B22D70_lobby_task->unk8 = 1;
-                *D_09CFBBF0 = SPOT(p)->arg;
+                D_09CFBBF0->unk0 = SPOT(p)->arg;
                 ((Obj *)p)->vfunc_6C(8, 8, 0);
             }
             break;

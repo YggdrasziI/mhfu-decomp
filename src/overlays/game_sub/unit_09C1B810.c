@@ -7,19 +7,17 @@
  * func_09C1B600_game_sub is called with p still in $a0 (it does not read it):
  * passing p is what keeps the $a0 copy in the jal delay slot. */
 
+#include "unk_village.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct {
-    u8 a[0xC];
-} Ent;
+extern s32 func_09C1B600_game_sub(Unk09CFB898 *);
 
-extern s32 func_09C1B600_game_sub(Ent *);
-
-s32 func_09C1B810_game_sub(Ent *p, s32 idx)
+s32 func_09C1B810_game_sub(Unk09CFB898 *p, s32 idx)
 {
     if (idx >= func_09C1B600_game_sub(p)) {
         return 0;
     }
-    return p[idx + 1].a[1];
+    return p->unk4[idx].unk9;
 }

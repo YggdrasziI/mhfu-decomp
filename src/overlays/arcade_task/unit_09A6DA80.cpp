@@ -1,6 +1,7 @@
 /* unit_09A6DA80: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6DA80_arcade_task.
  */
+#include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_parts.h"
@@ -32,7 +33,7 @@ extern Unk09A0B540 *D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 
 extern void func_08850FB8(Unk089CC438 *);
 extern u16 func_0884FB6C(Unk089CC438 *);
@@ -42,9 +43,9 @@ extern s32 func_088ADEAC(Unk09A1FDDC *);
 extern void func_088906DC(Unk08A631A0 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08898748(Unk09A0B540 *, s32);
-extern void func_09C2B9A8(char *, u8);
-extern void func_09C2B998(char *);
-extern void func_09C2B278(char *);
+extern void func_09C2B9A8(Unk09CFBC28 *, u8);
+extern void func_09C2B998(Unk09CFBC28 *);
+extern void func_09C2B278(Unk09CFBC28 *);
 }
 
 static inline void set_state(char *p) {

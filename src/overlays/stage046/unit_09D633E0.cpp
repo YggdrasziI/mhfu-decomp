@@ -1,6 +1,7 @@
 /* unit_09D633E0: module stage046 (ULES01213)
  * Bounds (hypothesis): one function, func_09D633E0_stage046.
  */
+#include "unk_village.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -33,11 +34,11 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern s32 D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Vec D_09D64CA0_stage046;
 extern Vec D_09D64CB0_stage046[];
 extern void func_09C610C8(Vec *, s32, f32);
-extern s32 func_09C2AB58(s32);
+extern s32 func_09C2AB58(Unk09CFBBF0 *);
 extern void func_088C5764(Unk09A4F060 *, s32, s32, float *, float *);
 extern void func_088CB004(Obj *);
 

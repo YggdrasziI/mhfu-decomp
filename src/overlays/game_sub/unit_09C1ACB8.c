@@ -4,11 +4,13 @@
 
 /* game_sub.ovl: stores its argument in a global and returns it. */
 
+#include "unk_village.h"
+
 typedef int s32;
 
-extern s32 D_09CFB898_game_sub;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 
-s32 func_09C1ACB8_game_sub(s32 a0) {
+Unk09CFB898 *func_09C1ACB8_game_sub(Unk09CFB898 * a0) {
     D_09CFB898_game_sub = a0;
     return a0;
 }

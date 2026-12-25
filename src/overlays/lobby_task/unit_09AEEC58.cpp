@@ -1,6 +1,7 @@
 /* unit_09AEEC58: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEEC58_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_heap.h"
 #pragma optimize_for_size off
 
@@ -23,10 +24,10 @@ typedef struct {
 
 extern "C" {
 extern Unk09A0B540 *D_09A0B540;
-extern char *D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8;
 extern Peer *func_08898694(Unk09A0B540 *, s32, s32);
 extern s32 memcmp(void *, void *, s32);
-extern s32 func_09C28A50(char *, char *);
+extern s32 func_09C28A50(Unk09CFBBC8 *, char *);
 extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
 extern s32 sceWlanGetSwitchState(void);
@@ -160,7 +161,7 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
                 state = 0x12D;
                 break;
             }
-            *(u8 *)(D_09CFBBC8 + 0x304) = func_09C28A50(D_09CFBBC8, *(char **)(self + 0x24));
+            D_09CFBBC8->unk304 = func_09C28A50(D_09CFBBC8, *(char **)(self + 0x24));
             memcpy(*(char **)(self + 0x30), *(char **)(self + 0x34), *(s32 *)(self + 0x38));
             if (func_09AEF3A0_lobby_task(self, sock, *(char **)(self + 0x30), *(s32 *)(self + 0x38)) < 0) {
                 ret = 2;
@@ -211,7 +212,7 @@ extern "C" s32 func_09AEEC58_lobby_task(s32 argc, void *argp) {
                 state = 0x12D;
                 break;
             }
-            *(u8 *)(D_09CFBBC8 + 0x304) = func_09C28A50(D_09CFBBC8, *(char **)(self + 0x24));
+            D_09CFBBC8->unk304 = func_09C28A50(D_09CFBBC8, *(char **)(self + 0x24));
             memcpy(*(char **)(self + 0x30), *(char **)(self + 0x34), *(s32 *)(self + 0x38));
             memset(*(char **)(self + 0x3C), 0, *(s32 *)(self + 0x44));
             if (func_09AEF2F0_lobby_task(self, sock, *(char **)(self + 0x3C), *(s32 *)(self + 0x44)) < 0) {

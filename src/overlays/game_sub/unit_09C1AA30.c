@@ -1,6 +1,7 @@
 /* unit_09C1AA30: 0x09C1AA30-0x09C1AAC0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1AA30_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C1AA30_game_sub: returns 1 when func_0884FE80 accepts every id of
@@ -17,7 +18,7 @@ extern s32 func_0884FE80(Unk089CC438 *, u16);
 extern u16 *D_09CCF210_game_sub[];
 extern u8 D_09CCF238_game_sub[];
 
-s32 func_09C1AA30_game_sub(char *a0, s32 a1)
+s32 func_09C1AA30_game_sub(Unk09CFB798 *a0, s32 a1)
 {
     u16 *p;
     s32 n;

@@ -1,6 +1,7 @@
 /* unit_09A64558: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64558_arcade_task.
  */
+#include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_objects.h"
@@ -35,7 +36,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 extern u16 D_089B7EDE;
 extern u16 D_089B7F1E;
 extern u16 D_089B7F2A;
@@ -53,9 +54,9 @@ extern Entry *func_0889C518(Unk09A0B544 *);
 extern s8 func_0889CEB0(Unk09A0B544 *, char *);
 extern void func_088B871C(Unk089CC434 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09C2B278(char *);
-extern void func_09C2B730(char *, u8, char *, u8);
-extern void func_09C2B998(char *);
+extern void func_09C2B278(Unk09CFBC28 *);
+extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
+extern void func_09C2B998(Unk09CFBC28 *);
 extern void func_09A6A088_arcade_task(char *);
 extern s32 func_09A6B100_arcade_task(char *);
 extern void func_09A6B390_arcade_task(char *);

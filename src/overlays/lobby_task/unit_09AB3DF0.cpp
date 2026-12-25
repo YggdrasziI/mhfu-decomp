@@ -1,6 +1,7 @@
 /* unit_09AB3DF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3DF0_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
 
@@ -48,7 +49,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09A4F060 *D_09A4F060;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
@@ -76,7 +77,7 @@ void func_09AB3DF0_lobby_task(UnkObj_A *p) {
         p->unk1D5++;
         break;
     case 1:
-        if (W(D_09CFBBF0, 8) == 1) {
+        if (D_09CFBBF0->unk8 == 1) {
             func_088D5C74(p, 0x586, 0, 0);
             UH((char *)p, 0x680) = 0;
             p->unk2C4 = 0.0f;

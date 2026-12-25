@@ -1,6 +1,7 @@
 /* unit_09A74DF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A74DF0_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_task.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -41,7 +42,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -62,7 +63,7 @@ extern void func_08823DB0(Unk089CBBEC *);
 extern s32 func_08823E18(Unk089CBBEC *, s32);
 extern void func_08824B14(Unk089CBBEC *, s32);
 extern void func_0884FAC4(char *, s32);
-extern void func_09C296A8(char *);
+extern void func_09C296A8(Unk09CFBBF0 *);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09C57BA0(char *, s32);
 extern void func_09C94810(char *, char *);
@@ -113,7 +114,7 @@ extern "C" void func_09A74DF0_lobby_task(char *arg0) {
     case 3: {
         char *r;
 
-        *(u8 *)(D_09CFBBF0 + 0x5) = 1;
+        D_09CFBBF0->unk5 = 1;
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         r = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x16);
         if (r == 0) {
@@ -134,7 +135,7 @@ extern "C" void func_09A74DF0_lobby_task(char *arg0) {
         *(Vec4 *)&pl->unk210 = *(Vec4 *)&pl->unk200;
         pl->unk1F4 = *(u16 *)((char *)pl + 0x320) = 0x38E4;
         *(s32 *)((char *)pl + 0x2F4) = 0;
-        *(s32 *)(D_09CFBBF0 + 0x8) = 0;
+        D_09CFBBF0->unk8 = 0;
         func_08813388(D_089CBBE4, 1);
         {
             Vec eye = { 12305.0f, 87.0f, 7654.0f, 0.0f };
@@ -159,7 +160,7 @@ extern "C" void func_09A74DF0_lobby_task(char *arg0) {
         }
         break;
     case 0x64:
-        if (*(u8 *)(D_09CFBBF0 + 0x4) == 0) {
+        if (D_09CFBBF0->unk4 == 0) {
             func_09C296A8(D_09CFBBF0);
             func_08823DB0(D_089CBBEC);
             STATE(arg0) = 0xC8;
@@ -172,7 +173,7 @@ extern "C" void func_09A74DF0_lobby_task(char *arg0) {
         break;
     case 0x96:
         if ((u8)busy() == 0) {
-            *(s32 *)(D_09CFBBF0 + 0x8) = 2;
+            D_09CFBBF0->unk8 = 2;
             func_08882F58(D_08A62D8C, 1);
             func_08885530(D_08A62D8C, 0);
             func_09C2C0F8(D_09D19760);

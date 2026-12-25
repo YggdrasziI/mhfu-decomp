@@ -1,6 +1,7 @@
 /* unit_09C235F0: 0x09C235F0-0x09C23898, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C235F0_game_sub.
  */
+#include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -61,17 +62,17 @@ extern char D_09CD05B0_game_sub;
 
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern u8 func_09C27528_game_sub(char *);
+extern u8 func_09C27528_game_sub(Unk09CFBBC8 *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
-extern void func_09C23898_game_sub(char *);
-extern void func_09C23B20_game_sub(char *, s8, s8, u8);
+extern void func_09C23898_game_sub(Unk09CFBBC8 *);
+extern void func_09C23B20_game_sub(Unk09CFBBC8 *, s8, s8, u8);
 extern void func_09C25DA0_game_sub(s8, u8, u8);
 
-void func_09C235F0_game_sub(char *arg0)
+void func_09C235F0_game_sub(Unk09CFBBC8 *arg0)
 {
     s16 col[6];
     Style st;
@@ -93,7 +94,7 @@ void func_09C235F0_game_sub(char *arg0)
     ((char *)p)[0x534] = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(p);
-    if (!(*(s8 *)(arg0 + 0x157) & 1)) {
+    if (!(arg0->unk157 & 1)) {
         col[5] = 0;
         col[4] = 0;
         col[3] = 0;
@@ -120,18 +121,18 @@ void func_09C235F0_game_sub(char *arg0)
         st.h = D_09CD05A2_game_sub;
         st.i = D_09CD05A4_game_sub;
         st.color = D_09CD05A8_game_sub;
-        if (*(u8 *)(arg0 + 0x151) > 1) {
+        if (arg0->unk151 > 1) {
             st.color = 0x80808080;
         }
         sprintf(buf, &D_09CD05B0_game_sub, func_09A7B790(D_09B22D70, D_09B05CF4));
         func_0882FA24(&box, &st, buf, 0, 0);
-        func_0882F580(D_089CBBEC, &box, buf, *(u8 *)(arg0 + 0x153), 0xFF, 0);
+        func_0882F580(D_089CBBEC, &box, buf, arg0->unk153, 0xFF, 0);
         y = box.y;
         for (tp = D_09B05CE8, i = 0; i < 6; i++, tp++, y += box.h) {
             func_088915B0(D_08A631A8, box.x, y, col[i], func_09A7B790(D_09B22D70, *tp));
         }
     }
     func_09C23898_game_sub(arg0);
-    func_09C23B20_game_sub(arg0, *(s8 *)(arg0 + 0x157), *(s8 *)(arg0 + 0x156), *(u8 *)(arg0 + 0x166));
-    func_09C25DA0_game_sub(*(s8 *)(arg0 + 0x157), *(u8 *)(arg0 + 0x153), *(u8 *)(arg0 + 0x160));
+    func_09C23B20_game_sub(arg0, arg0->unk157, *(s8 *)&arg0->unk156, arg0->unk166);
+    func_09C25DA0_game_sub(arg0->unk157, arg0->unk153, arg0->unk160);
 }

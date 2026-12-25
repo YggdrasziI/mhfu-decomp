@@ -1,6 +1,7 @@
 /* unit_09C1AAC0: 0x09C1AAC0-0x09C1AB38, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1AAC0_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C1AAC0_game_sub: sums func_08850520 counts over the 16 ids of
@@ -14,7 +15,7 @@ extern Unk089CC438 *D_089CC438;
 extern u16 func_08850520(Unk089CC438 *, u8);
 extern u8 D_09CCF100_game_sub[];
 
-s32 func_09C1AAC0_game_sub(char *arg0)
+s32 func_09C1AAC0_game_sub(Unk09CFB798 *arg0)
 {
     s32 sum;
     s32 i;

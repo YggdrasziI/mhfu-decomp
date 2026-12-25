@@ -1,6 +1,7 @@
 /* unit_09A77450: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77450_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_task.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -35,7 +36,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Rec4 D_09CE4848[];
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 D_09B23A98_lobby_task;
 
@@ -97,7 +98,7 @@ extern "C" void func_09A77450_lobby_task(char *arg0) {
         }
         break;
     case 2:
-        *(u8 *)(D_09CFBBF0 + 5) = 4;
+        D_09CFBBF0->unk5 = 4;
         func_08813388(D_089CBBE4, 0);
         func_08813560(D_089CBBE4, 0x5D, 0, 0);
         npc = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1B);
@@ -115,7 +116,7 @@ extern "C" void func_09A77450_lobby_task(char *arg0) {
         *(Vec4 *)&pl->unk210 = *(Vec4 *)&pl->unk200;
         pl->unk1F4 = *(u16 *)((char *)pl + 0x320) = 0xF289;
         *(s32 *)((char *)pl + 0x2F4) = 0;
-        *(s32 *)(D_09CFBBF0 + 8) = 0;
+        D_09CFBBF0->unk8 = 0;
         *(s32 *)(arg0 + 0x1C) += 1;
         break;
     case 3:
@@ -146,7 +147,7 @@ extern "C" void func_09A77450_lobby_task(char *arg0) {
         }
         break;
     case 302:
-        *(u8 *)(D_09CFBBF0 + 5) = 0;
+        D_09CFBBF0->unk5 = 0;
         rec = &D_09CE4848[D_09A4F060->unk288];
         func_08882C24(D_08A62D8C, 0, 8, rec->unk2);
         func_0884D790(D_089CC01C, 8, 0);

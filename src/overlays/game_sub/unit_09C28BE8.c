@@ -1,6 +1,7 @@
 /* unit_09C28BE8: 0x09C28BE8-0x09C28DB8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C28BE8_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C28BE8_game_sub: calls func_0884FAFC with four ids and
@@ -14,8 +15,8 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern void func_08855F98(Unk089CC438 *);
-extern void func_09C28DB8_game_sub(char *);
-extern void func_09C2AC10_game_sub(char *);
+extern void func_09C28DB8_game_sub(Unk09CFBBF0 *);
+extern void func_09C2AC10_game_sub(Unk09CFBBF0 *);
 
 static inline s32 id_in_list(u16 id)
 {
@@ -48,7 +49,7 @@ static inline s32 id_in_list(u16 id)
     return 0;
 }
 
-void func_09C28BE8_game_sub(char *a0)
+void func_09C28BE8_game_sub(Unk09CFBBF0 *a0)
 {
     func_0884FAFC(D_089CC438, 0x40);
     func_0884FAFC(D_089CC438, 0x41);

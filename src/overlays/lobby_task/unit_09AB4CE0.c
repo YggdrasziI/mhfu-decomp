@@ -1,6 +1,7 @@
 /* unit_09AB4CE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB4CE0_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 
@@ -16,7 +17,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
@@ -29,7 +30,7 @@ extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 #define B(o, k) (*(u8 *)((o) + (k)))
 
 void func_09AB4CE0_lobby_task(UnkObj_A *p) {
-    s32 *step = (s32 *)(D_09CFBBF0 + 8);
+    s32 *step = (s32 *)((char *)D_09CFBBF0 + 8);
 
     if (*step == 2) {
         p->unk1F4 = UH((char *)p, 0x320) = 0x8000;

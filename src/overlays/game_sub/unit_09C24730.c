@@ -1,6 +1,7 @@
 /* unit_09C24730: 0x09C24730-0x09C253E4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C24730_game_sub.
  */
+#include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -91,7 +92,7 @@ extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
 extern void func_0882FA24(Box *, Style *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
-extern s32 func_09C25E70_game_sub(char *, u64);
+extern s32 func_09C25E70_game_sub(Unk09CFBBC8 *, u64);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
@@ -105,12 +106,12 @@ static inline s32 get_entry(u32 i)
     return D_09CD0258_game_sub[(u8)(i / 6)][(u8)(i % 6)];
 }
 
-#define REC(a) (*(char **)((a) + 0x1F4))
+#define REC(a) ((char *)(a)->unk1F4)
 #define FLAGS(r) (*(u32 *)((r) + 0x34) + ((u64)*(u32 *)((r) + 0x38) << 32))
 #define VFLAGS(r) (*(volatile u32 *)((r) + 0x34) + ((u64)*(volatile u32 *)((r) + 0x38) << 32))
 #define FLAGS2(r) (*(u32 *)((r) + 0x3C) + ((u64)*(u32 *)((r) + 0x40) << 32))
 
-void func_09C24730_game_sub(char *a0)
+void func_09C24730_game_sub(Unk09CFBBC8 *a0)
 {
     Pos pos[3] = { { 0xE0, 0x30 }, { 8, 8 }, { 0x20, 0xD } };
     char buf[0x20];
@@ -156,13 +157,13 @@ void func_09C24730_game_sub(char *a0)
     func_08891474(D_08A631A8, (s16)(u16)(x2 + 0xE), (s16)y2, D_09CD05E0_game_sub, s);
     {
     s32 st[5] = { 0x00320010, 0x03000E0E, 0x0006001D, 0, 0x8000C040 };
-    if (*(u8 *)(a0 + 0x152) != 0) {
+    if (a0->unk152 != 0) {
         st[4] = 0x80808080;
     }
-    if (*(u8 *)(a0 + 0x160) == 0) {
+    if (a0->unk160 == 0) {
         buf[0] = 0;
         func_0882FA24(&box, (Style *)st, buf, 0, 0);
-        func_0882F580(D_089CBBEC, &box, buf, *(u8 *)(a0 + 0x155), 0xFF, 0);
+        func_0882F580(D_089CBBEC, &box, buf, a0->unk155, 0xFF, 0);
         y = box.y;
         full = 0;
         n = func_09C25E70_game_sub(a0, FLAGS(REC(a0)));
@@ -192,10 +193,10 @@ void func_09C24730_game_sub(char *a0)
         func_09A7B790(D_09B22D70, D_09B05CFA);
         func_08890E38(D_08A631A8, 0);
         func_08891474(D_08A631A8, (s16)(u16)(x2 + 0x9A), (s16)(u16)(y2 + 0x2A), D_09CD06C0_game_sub,
-                      *(s8 *)(a0 + 0x165) + 1);
+                      a0->unk165 + 1);
         func_0882E6F0(D_089CBBEC, box.x0, box.y0 + 8, box.w, 0xF0);
         for (row = 0, col = 0; col < 6; y += box.h, row++, col++) {
-            e = D_09CD0258_game_sub[*(s8 *)(a0 + 0x165)][col];
+            e = D_09CD0258_game_sub[a0->unk165][col];
             mask = (u64)1 << e;
             id = e;
             ok = 1;
@@ -309,18 +310,18 @@ void func_09C24730_game_sub(char *a0)
             rec = REC(a0);
             if ((FLAGS(rec) & mask) != 0) {
                 func_08890E38(D_08A631A8, 5);
-                *(u8 *)(a0 + row + 0x168) = 1;
+                a0->unk168[row] = 1;
             } else if (!ok) {
                 func_08890E38(D_08A631A8, 9);
-                *(u8 *)(a0 + row + 0x168) = 2;
+                a0->unk168[row] = 2;
             } else if (*(s8 *)(rec + 0x44) == id || *(s8 *)(rec + 0x45) == id ||
                        *(s8 *)(rec + 0x46) == id || full || cv > *(u32 *)(rec + 0x30) ||
                        avail == 0) {
                 func_08890E38(D_08A631A8, 9);
-                *(u8 *)(a0 + row + 0x168) = 1;
+                a0->unk168[row] = 1;
             } else {
                 func_08890E38(D_08A631A8, 0);
-                *(u8 *)(a0 + row + 0x168) = 0;
+                a0->unk168[row] = 0;
             }
             if (ok) {
                 t = func_0885151C(D_089CC438, D_089AD120[(u8)e]);
@@ -343,7 +344,7 @@ void func_09C24730_game_sub(char *a0)
     } else {
         ((Style *)st)->h = func_09C25E70_game_sub(a0, FLAGS(REC(a0)));
         func_0882FA24(&box, (Style *)st, 0, 0, 0);
-        func_0882F580(D_089CBBEC, &box, 0, *(u8 *)(a0 + 0x155), 0xFF, 0);
+        func_0882F580(D_089CBBEC, &box, 0, a0->unk155, 0xFF, 0);
         y = box.y;
         for (i = 0; i < 36; i++) {
             k = get_entry(i);
@@ -354,20 +355,20 @@ void func_09C24730_game_sub(char *a0)
             }
         }
     }
-    if (*(s8 *)(a0 + 0x157) & 0x20) {
-        if (*(u8 *)(a0 + 0x160) == 0) {
-            sel = *(u8 *)(a0 + 0x155);
+    if (a0->unk157 & 0x20) {
+        if (a0->unk160 == 0) {
+            sel = a0->unk155;
             if (*(u8 *)((char *)sel + (s32)a0 + 0x168) == 2) {
                 s = 0;
             } else {
-                s = func_09A7B790(D_09B22D70, D_09B05D98[D_09CD0258_game_sub[*(s8 *)(a0 + 0x165)][sel]]);
+                s = func_09A7B790(D_09B22D70, D_09B05D98[D_09CD0258_game_sub[a0->unk165][sel]]);
             }
         } else {
             u32 cnt2;
             u32 i2;
             s32 e2;
 
-            sel2 = *(u8 *)(a0 + 0x155);
+            sel2 = a0->unk155;
             r2 = REC(a0);
             cnt2 = 0;
             for (i2 = 0; i2 < 36; i2++) {

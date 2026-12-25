@@ -1,6 +1,7 @@
 /* unit_09AFC358: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFC358_lobby_task.
  */
+#include "unk_village.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -20,8 +21,8 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern s32 D_09CFB898;
-extern s32 func_09C1C108(s32);
+extern Unk09CFB898 *D_09CFB898;
+extern s32 func_09C1C108(Unk09CFB898 *);
 
 static inline void set_next(char *o) {
     PMF pm = &C::v3;

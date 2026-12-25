@@ -1,6 +1,7 @@
 /* unit_09C253E8: 0x09C253E8-0x09C257C8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C253E8_game_sub.
  */
+#include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -94,7 +95,7 @@ static inline char *slot(char *base, u8 k)
     return base + k * 0x70 + 0x69BEC;
 }
 
-void func_09C253E8_game_sub(char *arg0)
+void func_09C253E8_game_sub(Unk09CFBBC8 *arg0)
 {
     char buf[0x20];
     union { Style s; struct { F2 p, q; f32 r; } f; } u;
@@ -139,7 +140,7 @@ void func_09C253E8_game_sub(char *arg0)
     u.s.i = D_09CD0704_game_sub;
     u.s.color = D_09CD0708_game_sub;
     func_0882FA24(&box, &u.s, 0, 0, 0);
-    func_0882F580(D_089CBBEC, &box, 0, *(u8 *)(arg0 + 0x154), 0xFF, 0);
+    func_0882F580(D_089CBBEC, &box, 0, arg0->unk154, 0xFF, 0);
     y = box.y;
     sel = (u8)i;
     for (j = 0; j < 3; j = (u8)(j + 1), y += box.h) {

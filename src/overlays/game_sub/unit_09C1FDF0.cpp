@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C1FDF0_game_sub, and its jump
  * tables at 0x09CF9400 and 0x09CF9418 (6 words each).
  */
+#include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -72,7 +73,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70;
-extern s32 D_09CFB898_game_sub;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern u8 D_09CF93F0_game_sub[];
 extern u8 D_09CF93F8_game_sub[];
 extern u8 D_09B05D78;
@@ -84,11 +85,12 @@ extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881C398(Unk089CBBEC *, u8 *, u16, s32);
 extern void func_09A7BA50(Unk09B22D70 *, s32);
 extern u8 func_09C27528_game_sub(char *);
-extern s32 func_09C1F368_game_sub(s32);
+extern s32 func_09C1F368_game_sub(Unk09CFB898 *);
 extern s32 func_09C20888_game_sub(char *);
 extern void func_09C235F0_game_sub(char *);
 
-s32 func_09C1FDF0_game_sub(char *arg0) {
+s32 func_09C1FDF0_game_sub(Unk09CFBBC8 *arg0) {
+    char *obj = (char *)arg0;
     s32 ret;
     u16 btn;
     s32 n;
@@ -100,79 +102,79 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
 
     ret = 2;
     btn = func_0884FB6C(D_089CC438);
-    switch (*(u8 *)(arg0 + 0x151)) {
+    switch (arg0->unk151) {
     case 0:
-        *(u8 *)(arg0 + 0x151) = 1;
-        *(u8 *)(arg0 + 0x153) = 0;
-        *(s8 *)(arg0 + 0x16E) = -1;
-        *(s8 *)(arg0 + 0x156) = -1;
-        *(u8 *)(arg0 + 0x306) = 0;
+        arg0->unk151 = 1;
+        arg0->unk153 = 0;
+        arg0->unk16E = -1;
+        *(s8 *)(obj + 0x156) = -1;
+        arg0->unk306 = 0;
         for (i = 0; i < 3; i++) {
-            *(Rec *)(arg0 + i * 0x70) = *(Rec *)((char *)D_089CC438 + i * 0x70 + 0x69BEC);
-            *(u8 *)(arg0 + i + 0x1E4) = *(u8 *)(arg0 + i + 0x1E0) = D_089CC438->unk4A0.unk69CFD[i];
+            *(Rec *)&arg0->unk0[i] = *(Rec *)((char *)D_089CC438 + i * 0x70 + 0x69BEC);
+            arg0->unk1E4[i] = arg0->unk1E0[i] = D_089CC438->unk4A0.unk69CFD[i];
         }
         for (; i < 13; i++) {
-            *(u8 *)(arg0 + i + 0x1E4) = 0;
+            arg0->unk1E4[i] = 0;
         }
-        *(u8 *)(arg0 + 0x1E3) = D_089CC438->unk4A0.unk69CFC;
+        arg0->unk1E3 = D_089CC438->unk4A0.unk69CFC;
         D_089CBBEC->unk1190 = 1;
         break;
     case 1:
-        if (func_0881C2E4(D_089CBBEC, (u8 *)(arg0 + 0x153), btn, 6) == 0) {
+        if (func_0881C2E4(D_089CBBEC, &arg0->unk153, btn, 6) == 0) {
             if (btn & 0x4000) {
-                if (func_09C27528_game_sub(arg0) != 0) {
-                    *(u8 *)(arg0 + 0x152) = 0;
-                    *(u8 *)(arg0 + 0x154) = 0;
-                    *(u8 *)(arg0 + 0x158) = 0;
-                    *(u8 *)(arg0 + 0x160) = 0;
-                    *(u8 *)(arg0 + 0x162) = 1;
-                    *(u8 *)(arg0 + 0x163) = 1;
-                    *(u8 *)(arg0 + 0x164) = 1;
-                    switch (*(u8 *)(arg0 + 0x153)) {
+                if (func_09C27528_game_sub(obj) != 0) {
+                    arg0->unk152 = 0;
+                    arg0->unk154 = 0;
+                    arg0->unk158 = 0;
+                    arg0->unk160 = 0;
+                    arg0->unk162[0] = 1;
+                    arg0->unk162[1] = 1;
+                    arg0->unk162[2] = 1;
+                    switch (arg0->unk153) {
                     case 2:
-                        *(u8 *)(arg0 + 0x161) = 2;
-                        *(u8 **)(arg0 + 0x15C) = &D_09B05D80;
-                        *(u8 *)(arg0 + 0x151) = 2;
+                        arg0->unk161 = 2;
+                        arg0->unk15C = &D_09B05D80;
+                        arg0->unk151 = 2;
                         func_09A7BA50(D_09B22D70, 0);
                         break;
                     case 3:
-                        *(u8 *)(arg0 + 0x151) = 2;
+                        arg0->unk151 = 2;
                         if (D_089CC438->unk6ADF8 & 0x2000000) {
-                            *(u8 *)(arg0 + 0x161) = 3;
+                            arg0->unk161 = 3;
                         } else {
-                            *(u8 *)(arg0 + 0x161) = 2;
+                            arg0->unk161 = 2;
                         }
-                        *(u8 **)(arg0 + 0x15C) = &D_09B05D88;
-                        *(u8 *)(arg0 + 0x156) = 7;
-                        *(u8 *)((char *)D_089CC438->unk4A0.unk69CFC + (s32)arg0 + 0x162) = 0;
+                        arg0->unk15C = &D_09B05D88;
+                        arg0->unk156 = 7;
+                        arg0->unk162[D_089CC438->unk4A0.unk69CFC] = 0;
                         func_09A7BA50(D_09B22D70, 0);
                         break;
                     case 0:
-                        *(u8 *)(arg0 + 0x151) = 3;
-                        *(u8 *)(arg0 + 0x156) = 0x23;
-                        *(u8 *)(arg0 + 0x157) = 0xD;
+                        arg0->unk151 = 3;
+                        arg0->unk156 = 0x23;
+                        arg0->unk157 = 0xD;
                         func_09A7BA50(D_09B22D70, 0);
                         break;
                     case 1:
-                        *(u8 *)(arg0 + 0x161) = 2;
-                        *(u8 **)(arg0 + 0x15C) = &D_09B05D78;
-                        *(u8 *)(arg0 + 0x151) = 2;
+                        arg0->unk161 = 2;
+                        arg0->unk15C = &D_09B05D78;
+                        arg0->unk151 = 2;
                         func_09A7BA50(D_09B22D70, 0);
                         break;
                     case 4:
-                        *(u8 *)(arg0 + 0x161) = 2;
-                        *(u8 **)(arg0 + 0x15C) = &D_09B05D90;
-                        *(u8 *)(arg0 + 0x151) = 2;
+                        arg0->unk161 = 2;
+                        arg0->unk15C = &D_09B05D90;
+                        arg0->unk151 = 2;
                         func_09A7BA50(D_09B22D70, 0);
                         if ((u8)func_09C1F368_game_sub(D_09CFB898_game_sub) == 0) {
-                            *(u8 *)(arg0 + 0x162) = 0;
+                            arg0->unk162[0] = 0;
                         }
                         break;
                     case 5:
-                        if (func_09C27528_game_sub(arg0) == 2) {
-                            *(u8 *)(arg0 + 0x151) = 3;
-                            *(u8 *)(arg0 + 0x156) = 0x20;
-                            *(s8 *)(arg0 + 0x157) |= 0xD;
+                        if (func_09C27528_game_sub(obj) == 2) {
+                            arg0->unk151 = 3;
+                            arg0->unk156 = 0x20;
+                            arg0->unk157 |= 0xD;
                             func_09A7BA50(D_09B22D70, 0);
                         } else {
                             func_09A7BA50(D_09B22D70, 7);
@@ -186,64 +188,64 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
             }
             if (btn & 0x2000) {
                 func_09A7BA50(D_09B22D70, 3);
-                *(u8 *)(arg0 + 0x151) = 5;
+                arg0->unk151 = 5;
                 break;
             }
         }
-        *(u8 *)(arg0 + 0x156) = *(u8 *)(arg0 + 0x153);
-        c = func_09C27528_game_sub(arg0);
-        if (*(u8 *)(arg0 + 0x153) == 5) {
+        arg0->unk156 = arg0->unk153;
+        c = func_09C27528_game_sub(obj);
+        if (arg0->unk153 == 5) {
             if (c == 0) {
-                *(u8 *)(arg0 + 0x156) = 0x13;
+                arg0->unk156 = 0x13;
             } else if (c == 1) {
-                *(u8 *)(arg0 + 0x156) = 0x14;
+                arg0->unk156 = 0x14;
             }
         } else if (c == 0) {
-            *(u8 *)(arg0 + 0x156) = 0x21;
+            arg0->unk156 = 0x21;
         }
         break;
     case 2:
-        if (func_0881C2E4(D_089CBBEC, (u8 *)(arg0 + 0x160), btn, *(u8 *)(arg0 + 0x161)) == 0) {
+        if (func_0881C2E4(D_089CBBEC, &arg0->unk160, btn, arg0->unk161) == 0) {
             if (btn & 0x4000) {
-                if (*(u8 *)((char *)*(u8 *)(arg0 + 0x160) + (s32)arg0 + 0x162) == 0) {
+                if (*(u8 *)((char *)arg0->unk160 + (s32)arg0 + 0x162) == 0) {
                     func_09A7BA50(D_09B22D70, 7);
                     break;
                 }
-                *(u8 *)(arg0 + 0x154) = 0;
-                *(u8 *)(arg0 + 0x155) = 0;
-                *(u8 *)(arg0 + 0x158) = 0;
-                *(u8 *)(arg0 + 0x165) = 0;
-                *(u8 *)(arg0 + 0x157) = 0xD;
-                switch (*(u8 *)(arg0 + 0x153)) {
+                arg0->unk154 = 0;
+                arg0->unk155 = 0;
+                arg0->unk158 = 0;
+                arg0->unk165 = 0;
+                arg0->unk157 = 0xD;
+                switch (arg0->unk153) {
                 case 1:
-                    *(u8 *)(arg0 + 0x151) = 3;
-                    if (*(u8 *)(arg0 + 0x160) == 0) {
-                        *(u8 *)(arg0 + 0x156) = 0x24;
+                    arg0->unk151 = 3;
+                    if (arg0->unk160 == 0) {
+                        arg0->unk156 = 0x24;
                     } else {
-                        *(u8 *)(arg0 + 0x156) = 0x25;
+                        arg0->unk156 = 0x25;
                     }
                     break;
                 case 3:
-                    D_089CC438->unk4A0.unk69CFC = *(u8 *)(arg0 + 0x160);
-                    *(u8 *)(arg0 + 0x151) = 5;
+                    D_089CC438->unk4A0.unk69CFC = arg0->unk160;
+                    arg0->unk151 = 5;
                     break;
                 case 2:
-                    if (*(u8 *)(arg0 + 0x160) == 0) {
-                        *(u8 *)(arg0 + 0x156) = 6;
+                    if (arg0->unk160 == 0) {
+                        arg0->unk156 = 6;
                     } else {
-                        *(s8 *)(arg0 + 0x16E) = -1;
-                        *(s8 *)(arg0 + 0x16F) = -1;
-                        *(u8 *)(arg0 + 0x156) = 0xE;
+                        arg0->unk16E = -1;
+                        arg0->unk16F = -1;
+                        arg0->unk156 = 0xE;
                     }
-                    *(u8 *)(arg0 + 0x165) = 0;
-                    *(u8 *)(arg0 + 0x151) = 4;
+                    arg0->unk165 = 0;
+                    arg0->unk151 = 4;
                     break;
                 case 4:
-                    *(u8 *)(arg0 + 0x151) = 3;
-                    if (*(u8 *)(arg0 + 0x160) == 1) {
-                        *(u8 *)(arg0 + 0x156) = 0x27;
+                    arg0->unk151 = 3;
+                    if (arg0->unk160 == 1) {
+                        arg0->unk156 = 0x27;
                     } else {
-                        *(u8 *)(arg0 + 0x156) = 0x26;
+                        arg0->unk156 = 0x26;
                     }
                     break;
                 }
@@ -251,63 +253,63 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
                 break;
             }
             if (btn & 0x2000) {
-                *(u8 *)(arg0 + 0x151) = 1;
-                *(u8 *)(arg0 + 0x157) = 0;
+                arg0->unk151 = 1;
+                arg0->unk157 = 0;
                 func_09A7BA50(D_09B22D70, 3);
                 break;
             }
         }
-        switch (*(u8 *)(arg0 + 0x153)) {
+        switch (arg0->unk153) {
         case 4:
-            *(u8 *)(arg0 + 0x156) = *(u8 *)(arg0 + 0x160) + 0x10;
-            if (*(u8 *)(arg0 + 0x160) == 0 && *(u8 *)(arg0 + 0x162) == 0) {
-                *(u8 *)(arg0 + 0x156) = 0x12;
+            arg0->unk156 = arg0->unk160 + 0x10;
+            if (arg0->unk160 == 0 && arg0->unk162[0] == 0) {
+                arg0->unk156 = 0x12;
             }
             break;
         case 2:
-            *(u8 *)(arg0 + 0x156) = *(u8 *)(arg0 + 0x160) + 0xC;
+            arg0->unk156 = arg0->unk160 + 0xC;
             break;
         case 1:
-            *(u8 *)(arg0 + 0x156) = *(u8 *)(arg0 + 0x160) + 9;
+            arg0->unk156 = arg0->unk160 + 9;
             break;
         }
         break;
     case 3:
-        t = D_09CF93F0_game_sub[*(s8 *)(arg0 + 0x158)];
+        t = D_09CF93F0_game_sub[arg0->unk158];
         n = 3;
-        if (*(u8 *)(arg0 + 0x153) == 0) {
+        if (arg0->unk153 == 0) {
             n = 1;
         }
-        if (func_0881C2E4(D_089CBBEC, (u8 *)(arg0 + 0x154), btn, t) != 0) {
+        if (func_0881C2E4(D_089CBBEC, &arg0->unk154, btn, t) != 0) {
             break;
         }
-        if (func_0881C398(D_089CBBEC, (u8 *)(arg0 + 0x158), btn, n) != 0) {
-            *(u8 *)(arg0 + 0x154) = 0;
+        if (func_0881C398(D_089CBBEC, (u8 *)&arg0->unk158, btn, n) != 0) {
+            arg0->unk154 = 0;
             break;
         }
         if (btn & 0x4000) {
-            r = (char *)&D_089CC438->unk4A0.unk6974C[*(u8 *)(arg0 + 0x154) + D_09CF93F8_game_sub[*(s8 *)(arg0 + 0x158)]];
-            *(char **)(arg0 + 0x1F4) = r;
+            r = (char *)&D_089CC438->unk4A0.unk6974C[arg0->unk154 + D_09CF93F8_game_sub[arg0->unk158]];
+            arg0->unk1F4 = (Unk089CC438_696FC *)r;
             if (*(s8 *)r != 0) {
-            if (*(u8 *)(arg0 + 0x153) != 1 || *(u8 *)(arg0 + 0x160) == 0
+            if (arg0->unk153 != 1 || arg0->unk160 == 0
                 || *(u32 *)(r + 0x34) + ((u64)*(u32 *)(r + 0x38) << 32) != 0) {
-                *(u8 *)(arg0 + 0x155) = 0;
-                *(u8 *)(arg0 + 0x151) = 4;
-                *(u8 *)(arg0 + 0x152) = 0;
+                arg0->unk155 = 0;
+                arg0->unk151 = 4;
+                arg0->unk152 = 0;
                 func_09A7BA50(D_09B22D70, 0);
-                if (*(u8 *)(arg0 + 0x153) == 1) {
-                    *(s8 *)(arg0 + 0x157) |= 0x20;
-                    *(s8 *)(arg0 + 0x156) = -1;
+                if (arg0->unk153 == 1) {
+                    arg0->unk157 |= 0x20;
+                    *(s8 *)(obj + 0x156) = -1;
                 }
             } else {
                 func_09A7BA50(D_09B22D70, 7);
             }
-            if (*(u8 *)(arg0 + 0x153) == 5) {
-                *(u8 *)(arg0 + 0x157) = 1;
-                *(s8 *)(arg0 + 0x156) = -1;
-                *(u8 *)(arg0 + 0x1F9) = 0;
-                *(u8 *)(arg0 + 0x1FA) = 0x14;
-                *(u8 *)(arg0 + 0x166) = 1;
+            if (arg0->unk153 == 5) {
+                arg0->unk157 = 1;
+                *(s8 *)(obj + 0x156) = -1;
+                arg0->unk1F9 = 0;
+                arg0->unk1FA = 0x14;
+                arg0->unk166 = 1;
                 D_089CC438->unk6AF0C = 0;
             }
             } else {
@@ -316,27 +318,27 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
             break;
         }
         if (btn & 0x2000) {
-            *(u8 *)(arg0 + 0x157) = 0;
-            switch (*(u8 *)(arg0 + 0x153)) {
+            arg0->unk157 = 0;
+            switch (arg0->unk153) {
             case 0:
             case 5:
-                *(u8 *)(arg0 + 0x151) = 1;
-                *(u8 *)(arg0 + 0x156) = *(u8 *)(arg0 + 0x153);
+                arg0->unk151 = 1;
+                arg0->unk156 = arg0->unk153;
                 break;
             case 1:
-                *(u8 *)(arg0 + 0x151) = 2;
-                *(u8 *)(arg0 + 0x156) = *(u8 *)(arg0 + 0x160) + 9;
+                arg0->unk151 = 2;
+                arg0->unk156 = arg0->unk160 + 9;
                 break;
             case 4:
-                *(u8 *)(arg0 + 0x151) = 2;
-                *(u8 *)(arg0 + 0x156) = *(u8 *)(arg0 + 0x160) + 0x10;
+                arg0->unk151 = 2;
+                arg0->unk156 = arg0->unk160 + 0x10;
                 break;
             }
             func_09A7BA50(D_09B22D70, 3);
         }
         break;
     case 4:
-        k = func_09C20888_game_sub(arg0);
+        k = func_09C20888_game_sub(obj);
         if (k == 3) {
             func_09A7BA50(D_09B22D70, 3);
         } else if (k == 0) {
@@ -347,8 +349,8 @@ s32 func_09C1FDF0_game_sub(char *arg0) {
         ret = 0;
         break;
     }
-    if (*(u8 *)(arg0 + 0x151) != 5) {
-        func_09C235F0_game_sub(arg0);
+    if (arg0->unk151 != 5) {
+        func_09C235F0_game_sub(obj);
     }
     return ret;
 }

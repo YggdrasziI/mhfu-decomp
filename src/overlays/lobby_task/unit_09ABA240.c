@@ -1,6 +1,7 @@
 /* unit_09ABA240: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABA240_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -36,7 +37,7 @@ typedef struct Obj {
 
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899C9B8[];
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern const u8 D_09B08650_lobby_task[];
 
 extern u8 func_08862748(char *, s32);
@@ -44,7 +45,7 @@ extern u8 *func_08862768(char *, s32, s32);
 extern s32 func_08857D88(Unk089CC438 *, char *);
 extern s32 func_08858184(Unk089CC438 *, char *);
 extern void func_0885821C(float *, Unk089CC438 *, int);
-extern s32 func_09C1B720(char *, s32);
+extern s32 func_09C1B720(Unk09CFB898 *, s32);
 
 static inline s16 get_group(char *rec) {
     if (D_089CC438->unk4A0.unk69CFC == 2) {

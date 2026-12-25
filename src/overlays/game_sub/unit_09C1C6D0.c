@@ -1,6 +1,7 @@
 /* unit_09C1C6D0: 0x09C1C6D0-0x09C1C900, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1C6D0_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C1C6D0_game_sub: adds n to the s16 counter at 0x4 of record idx
@@ -22,9 +23,9 @@ extern s16 D_09CCF884_game_sub;
 extern s16 D_09CCF886_game_sub;
 extern s16 D_09CCF888_game_sub;
 
-extern s32 func_09C1B600_game_sub(char *a0);
+extern s32 func_09C1B600_game_sub(Unk09CFB898 *a0);
 
-s32 func_09C1C6D0_game_sub(char *a0, s32 idx, s32 n)
+s32 func_09C1C6D0_game_sub(Unk09CFB898 *a0, s32 idx, s32 n)
 {
     char *p;
     s16 lv;

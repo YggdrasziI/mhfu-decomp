@@ -1,6 +1,7 @@
 /* unit_09AB36B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB36B8_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -21,7 +22,7 @@ typedef struct Sel {
     u8 unk4; /* 0x4 */
 } Sel;
 
-extern s32 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Sel *D_09B23938_lobby_task;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F060 *D_09A4F060;
@@ -39,7 +40,7 @@ extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
 void func_09AB36B8_lobby_task(UnkObj_A *o) {
     Vec v;
 
-    if (D_09CFBBF0[2] == 2) {
+    if (D_09CFBBF0->unk8 == 2) {
         func_088D5C74(o, 0x736, 0, 0x82);
         o->unk1D5 = 4;
     }
@@ -59,7 +60,7 @@ void func_09AB36B8_lobby_task(UnkObj_A *o) {
             func_088C5FE4(D_09A4F060, 5, 3, -1);
             func_08883B54(D_08A62D8C, 3, 0x19, 0, func_08866284(o), 0, (char *)&o->unk200, o->unk408,
                           o->unk40C, 0, 0);
-            D_09CFBBF0[2] = 1;
+            D_09CFBBF0->unk8 = 1;
         }
         if ((o->unkBC & 1) == 0) {
             func_088D5C74(o, 0x735, 4, 0);
@@ -77,7 +78,7 @@ void func_09AB36B8_lobby_task(UnkObj_A *o) {
         break;
     case 3:
         if ((o->unkBC & 1) == 0) {
-            D_09CFBBF0[2] = 3;
+            D_09CFBBF0->unk8 = 3;
             o->unk1D5 += 1;
         }
         break;

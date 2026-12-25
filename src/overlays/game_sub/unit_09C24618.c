@@ -1,6 +1,7 @@
 /* unit_09C24618: 0x09C24618-0x09C24730, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C24618_game_sub.
  */
+#include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -28,7 +29,7 @@ extern void func_0882F580(Unk089CBBEC *, Out *, char *, s32, s32, s32);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
-void func_09C24618_game_sub(char *arg0) {
+void func_09C24618_game_sub(Unk09CFBBC8 *arg0) {
     s16 buf[6];
     Out out;
     u16 y;
@@ -41,14 +42,14 @@ void func_09C24618_game_sub(char *arg0) {
     buf[2] = 0;
     buf[1] = 0;
     buf[0] = 0;
-    v = (arg0 + 0x1E4)[*(u8 *)(arg0 + 0x154)];
+    v = arg0->unk1E4[arg0->unk154];
     if (v != 0) {
         buf[v - 1] = 5;
     } else {
         buf[5] = 5;
     }
     func_0882FA24(&out, &D_09CD0640_game_sub, 0, 0, 0);
-    func_0882F580(D_089CBBEC, &out, 0, *(u8 *)(arg0 + 0x155), 0xFF, 0);
+    func_0882F580(D_089CBBEC, &out, 0, arg0->unk155, 0xFF, 0);
     y = out.y;
     for (i = 0; i < 6; i++, y += out.h) {
         func_088915B0(D_08A631A8, out.x, (s16)y, (s8)buf[i], func_09A7B790(D_09B22D70, D_09B05D68[i + 1]));

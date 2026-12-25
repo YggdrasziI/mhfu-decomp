@@ -1,6 +1,7 @@
 /* unit_09A77F68: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77F68_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_task.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -26,7 +27,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern f32 D_09B03C40_lobby_task[2];
 extern f32 D_09B03C48_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern s32 D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 
 extern s32 __ptmf_test(f32 *);
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
@@ -46,7 +47,7 @@ extern s32 func_0888607C(Unk08A62D90 *, u16);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A6C180_lobby_task(char *);
 extern void func_09A77938_lobby_task(char *);
-extern s32 func_09C2AB58(s32);
+extern s32 func_09C2AB58(Unk09CFBBF0 *);
 extern void func_09C9A010(char *);
 
 static inline u8 busy(void) {

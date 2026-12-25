@@ -1,6 +1,7 @@
 /* unit_09AC1C18: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC1C18_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -193,7 +194,7 @@ extern char D_09B087D0_lobby_task[];
 extern char D_09B08818_lobby_task[];
 extern f32 D_09B08838_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern Unk09D19760 *D_09D19760;
 
 extern f32 func_088526B4(Unk089CC438 *);
@@ -209,7 +210,7 @@ extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
-extern s32 func_09C1B720(char *, s32);
+extern s32 func_09C1B720(Unk09CFB898 *, s32);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

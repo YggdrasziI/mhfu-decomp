@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60198_game_task.
  */
+#include "unk_village.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
@@ -81,7 +82,7 @@ extern char D_09CE5438[];
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A1DAEC *D_09A1DAEC;
 extern u16 D_089ACFE8;
-extern char *D_09CFBC28;
+extern Unk09CFBC28 *D_09CFBC28;
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk089CBBEC *D_089CBBEC;
@@ -106,9 +107,9 @@ extern u8 func_088698EC(Unk08A62C7C *);
 extern void func_09C94810(char *, char *);
 extern void func_088A73B0(void);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_09C2B730(char *, u8, char *, u8);
-extern void func_09C2B9A8(char *, u8);
-extern void func_09C2B278(char *);
+extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
+extern void func_09C2B9A8(Unk09CFBC28 *, u8);
+extern void func_09C2B278(Unk09CFBC28 *);
 extern void func_088ABE58(Unk09A1DAEC *);
 extern void func_088AC04C(Unk09A1DAEC *);
 extern void func_09A62640_game_task(Unk09A44C5C *);

@@ -1,6 +1,7 @@
 /* unit_09C21B90: 0x09C21B90-0x09C21D28, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C21B90_game_sub.
  */
+#include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -18,46 +19,46 @@ extern s32 func_0884FB6C(Unk089CC438 *p);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_09A7BA50(Unk09B22D70 *, s32);
 
-s32 func_09C21B90_game_sub(char *p)
+s32 func_09C21B90_game_sub(Unk09CFBBC8 *p)
 {
     u16 pad;
     u8 *q;
 
     pad = func_0884FB6C(D_089CC438);
-    *(s8 *)(p + 0x157) |= 5;
-    *(s8 *)(p + 0x157) &= ~8;
-    if (func_0881C2E4(D_089CBBEC, (u8 *)(p + 0x155), pad, 6) == 0) {
+    p->unk157 |= 5;
+    p->unk157 &= ~8;
+    if (func_0881C2E4(D_089CBBEC, &p->unk155, pad, 6) == 0) {
         if (pad & 0x4000) {
-            if (*(u8 *)(p + 0x155) == 5) {
-                q = (u8 *)D_089CC438->unk4A0.unk69CFD + *(u8 *)(p + 0x154);
+            if (p->unk155 == 5) {
+                q = (u8 *)D_089CC438->unk4A0.unk69CFD + p->unk154;
                 if (*q == 0) {
                     func_09A7BA50(D_09B22D70, 7);
                     return 2;
                 }
                 *q = 0;
-                *(u8 *)((char *)*(u8 *)(p + 0x154) + (s32)p + 0x1E4) = 0;
+                p->unk1E4[p->unk154] = 0;
             } else {
-                s32 n = *(u8 *)(p + 0x155) + 1;
-                q = (u8 *)D_089CC438->unk4A0.unk69CFD + *(u8 *)(p + 0x154);
+                s32 n = p->unk155 + 1;
+                q = (u8 *)D_089CC438->unk4A0.unk69CFD + p->unk154;
                 if (*q == n) {
                     func_09A7BA50(D_09B22D70, 7);
                     return 2;
                 }
                 *q = n;
-                *(u8 *)((char *)*(u8 *)(p + 0x154) + (s32)p + 0x1E4) = *(u8 *)(p + 0x155) + 1;
+                p->unk1E4[p->unk154] = p->unk155 + 1;
             }
-            *(u8 *)(p + 0x151) = 3;
-            *(u8 *)(p + 0x156) = 0x23;
-            *(s8 *)(p + 0x157) |= 8;
+            p->unk151 = 3;
+            p->unk156 = 0x23;
+            p->unk157 |= 8;
             return 0;
         }
         if (pad & 0x2000) {
-            *(u8 *)(p + 0x151) = 3;
-            *(u8 *)(p + 0x156) = 0x23;
-            *(s8 *)(p + 0x157) |= 8;
+            p->unk151 = 3;
+            p->unk156 = 0x23;
+            p->unk157 |= 8;
             return 3;
         }
     }
-    *(u8 *)(p + 0x156) = *(u8 *)(p + 0x155) + 0x19;
+    p->unk156 = p->unk155 + 0x19;
     return 2;
 }

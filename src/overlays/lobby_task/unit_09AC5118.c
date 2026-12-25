@@ -1,6 +1,7 @@
 /* unit_09AC5118: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC5118_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
@@ -28,7 +29,7 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09B239D8_lobby_task;
 extern char D_09B08680_lobby_task[];
@@ -265,8 +266,8 @@ static inline void rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-static inline void set_mode(char *o, s32 n) {
-    *(s32 *)(o + 8) = n;
+static inline void set_mode(Unk09CFBBF0 *o, s32 n) {
+    o->unk8 = n;
 }
 
 static inline char *tbl_a(Unk09D19760 *g) {
@@ -352,7 +353,7 @@ void func_09AC5118_lobby_task(char *p) {
         F32(0x208) = 10266.0f;
         YAW = 0x9556;
         F32(0x2CC) = F32(0x204);
-        *(u8 *)(D_09CFBBF0 + 4) = 1;
+        D_09CFBBF0->unk4 = 1;
         STEP++;
         break;
     case 1:
@@ -527,7 +528,7 @@ void func_09AC5118_lobby_task(char *p) {
         }
         break;
     case 17:
-        *(u8 *)(D_09CFBBF0 + 4) = 0;
+        D_09CFBBF0->unk4 = 0;
         break;
     case 18:
     case 19:

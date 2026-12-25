@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_parts.h"
@@ -37,8 +38,8 @@ extern Unk09A0B540 *D_09A0B540;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *D_09A5242C;
-extern char *D_09CFBBC8;
-extern char *D_09CFBC28;
+extern Unk09CFBBC8 *D_09CFBBC8;
+extern Unk09CFBC28 *D_09CFBC28;
 extern u16 D_09B052EC_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23820_lobby_task;
@@ -60,11 +61,11 @@ extern void func_08898748(Unk09A0B540 *, s32);
 extern void func_0889A008(Unk09A0B544 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088F0020(char *);
-extern void func_09C1F860(char *);
-extern void func_09C2B730(char *, u8, char *, u8);
-extern void func_09C2B998(char *);
-extern void func_09C2B9A8(char *, u8);
-extern s32 func_09C2B9B0(char *);
+extern void func_09C1F860(Unk09CFBBC8 *);
+extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
+extern void func_09C2B998(Unk09CFBC28 *);
+extern void func_09C2B9A8(Unk09CFBC28 *, u8);
+extern s32 func_09C2B9B0(Unk09CFBC28 *);
 
 extern void func_09A5F2D0_lobby_task(char *);
 extern void func_09A62EB8_lobby_task(char *);

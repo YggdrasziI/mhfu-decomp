@@ -7,10 +7,12 @@
  * Returns the byte at offset 0xD8 + i of p.
  */
 
+#include "unk_village.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-u8 func_09C1DD40_game_sub(char *p, s32 i)
+u8 func_09C1DD40_game_sub(Unk09CFB898 *p, s32 i)
 {
-    return (p + i)[0xD8];
+    return p->unkD8[i];
 }

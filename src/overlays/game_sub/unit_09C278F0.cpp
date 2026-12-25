@@ -1,6 +1,7 @@
 /* unit_09C278F0: 0x09C278F0-0x09C27B30, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C278F0_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C278F0_game_sub: shifts a five-entry history of 0x1C-byte records
@@ -40,7 +41,7 @@ extern Unk089CC438 *D_089CC438;
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
 extern void memcpy(void *, void *, s32);
 
-void func_09C278F0_game_sub(s32 a0, u8 *a1, void *a2)
+void func_09C278F0_game_sub(Unk09CFBBC8 *a0, u8 *a1, void *a2)
 {
     Hist *h;
     ScePspDateTime t;

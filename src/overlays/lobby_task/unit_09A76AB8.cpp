@@ -4,6 +4,7 @@
  * two initialised vectors (0x09B03A10, 0x09B03A20), pointer to member
  * {0, -1, func_09A77DD0_lobby_task} (0x09B03A30).
  */
+#include "unk_village.h"
 #include "unk_task.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -35,7 +36,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC01C *D_089CC01C;
@@ -56,7 +57,7 @@ extern void func_08824B14(Unk089CBBEC *, s32);
 extern void func_088134E8(Unk089CBBE4 *, f32 *, f32 *, f32 *, s32);
 extern void func_08813558(Unk089CBBE4 *, s32);
 extern void func_08813DAC(Unk089CBBE4 *);
-extern void func_09C2A5E0(char *);
+extern void func_09C2A5E0(Unk09CFBBF0 *);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09C57BA0(char *, s32);
 extern void func_09C9A010(char *);
@@ -101,7 +102,7 @@ void func_09A76AB8_lobby_task(char *arg0) {
         *(s32 *)(arg0 + 0x1C) += 1;
         break;
     case 3: {
-        *(u8 *)(D_09CFBBF0 + 5) = 5;
+        D_09CFBBF0->unk5 = 5;
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
         q = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1A);
         if (q == 0) {
@@ -122,7 +123,7 @@ void func_09A76AB8_lobby_task(char *arg0) {
         *(Vec *)(o + 0x210) = *(Vec *)(o + 0x200);
         *(s32 *)(o + 0x1F4) = *(u16 *)(o + 0x320) = 0x471C;
         *(s32 *)(o + 0x2F4) = 0;
-        *(s32 *)(D_09CFBBF0 + 8) = 0;
+        D_09CFBBF0->unk8 = 0;
         Vec sp20 = {15330.0f, -10.0f, 2568.0f, 0.0f};
         Vec sp10 = {15101.0f, 260.0f, 2039.0f, 0.0f};
         sp4C = 0.95993108f;
@@ -142,7 +143,7 @@ void func_09A76AB8_lobby_task(char *arg0) {
         }
         break;
     case 0x64:
-        if (*(s32 *)(D_09CFBBF0 + 8) == 3) {
+        if (D_09CFBBF0->unk8 == 3) {
             func_09C2A5E0(D_09CFBBF0);
             func_08823DB0(D_089CBBEC);
             func_08813DAC(D_089CBBE4);
@@ -156,7 +157,7 @@ void func_09A76AB8_lobby_task(char *arg0) {
         break;
     case 0x96:
         if ((u8)busy() == 0) {
-            *(s32 *)(D_09CFBBF0 + 8) = 2;
+            D_09CFBBF0->unk8 = 2;
             func_08882F58(D_08A62D8C, 1);
             func_08885530(D_08A62D8C, 0);
             func_09C2C0F8(D_09D19760);

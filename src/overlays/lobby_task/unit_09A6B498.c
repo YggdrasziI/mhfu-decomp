@@ -1,6 +1,7 @@
 /* unit_09A6B498: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6B498_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -68,7 +69,7 @@ extern u16 D_09B05542_lobby_task;
 extern u16 D_09B05544_lobby_task;
 extern u16 D_09B05D90_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern s32 D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8;
 
 extern void func_09A6BA38_lobby_task(char *, s32);
 extern void func_0882FA24(Box *, char *, char *, s16, s16);
@@ -84,7 +85,7 @@ extern void func_08890E38(Unk08A631A8 *, s32);
 extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
 extern void func_09A6BC48_lobby_task(char *, char *);
 extern void func_09A6BC60_lobby_task(char *);
-extern void func_09C23B20(char *, s8, s8, u8);
+extern void func_09C23B20(Unk09CFBBC8 *, s8, s8, u8);
 
 static inline s8 find_free2(char *t) {
     u8 i;
@@ -178,7 +179,7 @@ void func_09A6B498_lobby_task(char *self) {
                 func_09A6BBC8_lobby_task(self, 0xF, 1);
             }
         } else if (*(s8 *)(self + 2) >= 0x14) {
-            func_09C23B20((char *)D_09CFBBC8, 0x18, 0x18, *(u8 *)(self + 0xA));
+            func_09C23B20(D_09CFBBC8, 0x18, 0x18, *(u8 *)(self + 0xA));
         } else if (*(s8 *)(self + 9) == 0) {
             func_09A6BBC8_lobby_task(self, 0x14, 1);
         } else {

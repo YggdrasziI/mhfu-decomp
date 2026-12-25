@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09AFD0D8_lobby_task.
  * Names are hypotheses read from the code.
  */
+#include "unk_village.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -42,8 +44,8 @@ typedef struct Obj {
     s32 w80[4];         /* 0x80 */
 } Obj;
 
-extern s32 D_09CFB898;
-extern s32 func_09C1C108(s32);
+extern Unk09CFB898 *D_09CFB898;
+extern s32 func_09C1C108(Unk09CFB898 *);
 extern void func_09AFD1D8_lobby_task(Obj *);
 extern void func_09AFD378_lobby_task(Obj *);
 extern void func_09AFD3D0_lobby_task(Obj *);

@@ -1,6 +1,7 @@
 /* unit_09C27528: 0x09C27528-0x09C275C8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C27528_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C27528_game_sub (game_sub.ovl, ULES01213), 0x09C27528-0x09C275C8.
@@ -16,7 +17,7 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 
-u8 func_09C27528_game_sub(char *arg0) {
+u8 func_09C27528_game_sub(Unk09CFBBC8 *arg0) {
     s32 n;
     s32 i;
     char *p;

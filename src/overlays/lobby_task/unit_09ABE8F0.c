@@ -1,12 +1,14 @@
 /* unit_09ABE8F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABE8F0_lobby_task.
  */
+#include "unk_village.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern s32 D_09CFBBC8;
-extern u8 func_09C275C8(s32);
+extern Unk09CFBBC8 *D_09CFBBC8;
+extern u8 func_09C275C8(Unk09CFBBC8 *);
 
 s32 func_09ABE8F0_lobby_task(char *o, s32 id) {
     if ((u8)func_09C275C8(D_09CFBBC8) > 1 && *(u8 *)(o + 0x1E8) == 3 && (*(u8 *)(o + 0x485) & 2)) {

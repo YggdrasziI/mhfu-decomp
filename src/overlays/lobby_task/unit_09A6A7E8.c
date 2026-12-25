@@ -1,6 +1,7 @@
 /* unit_09A6A7E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6A7E8_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* Gives the pending count b23A to the record b23B (with the message of
@@ -56,12 +57,12 @@ typedef struct {
 } Row;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern Row D_09CD0040[];
 extern u16 D_09CD0070[][4];
 
-extern s32 func_09C1C6D0(char *, s32, s32);
-extern void func_09C1E368(char *, u8);
+extern s32 func_09C1C6D0(Unk09CFB898 *, s32, s32);
+extern void func_09C1E368(Unk09CFB898 *, u8);
 
 void func_09A6A7E8_lobby_task(Obj *o)
 {

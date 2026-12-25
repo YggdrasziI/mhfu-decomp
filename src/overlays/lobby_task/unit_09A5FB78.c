@@ -2,12 +2,14 @@
  * Bounds (hypothesis): one function, func_09A5FB78_lobby_task.
  */
 
+#include "unk_village.h"
+
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern s32 *D_09CFB798;
-extern u8 func_09C19080(s32 *, u16);
+extern Unk09CFB798 *D_09CFB798;
+extern u8 func_09C19080(Unk09CFB798 *, u16);
 
 u8 func_09A5FB78_lobby_task(char *arg0, char *arg1) {
     switch (*(u8 *)(arg1 + 0xC)) {

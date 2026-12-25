@@ -1,6 +1,8 @@
 /* unit_09AB20D8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB20D8_lobby_task.
  */
+#include "unk_village.h"
+
 typedef int s32;
 
 class Obj {
@@ -33,9 +35,9 @@ public:
     virtual void vfunc_6C(s32, s32, s32);
 };
 
-extern char *D_09CFB898;
+extern Unk09CFB898 *D_09CFB898;
 extern "C" {
-extern void func_09C1BF80(char *);
+extern void func_09C1BF80(Unk09CFB898 *);
 }
 
 /* Sets the global flag and starts the action 7 (virtual call). */

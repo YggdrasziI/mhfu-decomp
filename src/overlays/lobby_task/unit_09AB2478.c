@@ -1,6 +1,7 @@
 /* unit_09AB2478: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB2478_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -16,7 +17,7 @@ typedef float f32;
 /* Save data at +0x6A238. */
 
 extern Unk089CC438 *D_089CC438;
-extern s32 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D90 *D_08A62D90;
 extern u16 D_089ACA8E;
@@ -33,7 +34,7 @@ extern u8 func_088307BC(Unk089CBBEC *, char *);
 /* Takes the first item of a slot of the stock at the key frame, then goes back to idle. */
 void func_09AB2478_lobby_task(UnkObj_A *o) {
     Unk089CC438_6A238 *s = &D_089CC438->unk4A0.unk69D98;
-    s32 i = *D_09CFBBF0;
+    s32 i = D_09CFBBF0->unk0;
 
     switch (o->unk1D5) {
     case 0:

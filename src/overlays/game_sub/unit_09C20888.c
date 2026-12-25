@@ -1,6 +1,7 @@
 /* unit_09C20888: 0x09C20888-0x09C20940, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C20888_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C20888_game_sub: calls func_0884FB6C(D_089CC438) (result unused),
@@ -13,16 +14,16 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 func_0884FB6C(Unk089CC438 *);
-extern s32 func_09C20940_game_sub(char *);
-extern s32 func_09C21B90_game_sub(char *);
-extern s32 func_09C21D28_game_sub(char *);
-extern s32 func_09C222D0_game_sub(char *);
-extern s32 func_09C224C0_game_sub(char *);
+extern s32 func_09C20940_game_sub(Unk09CFBBC8 *);
+extern s32 func_09C21B90_game_sub(Unk09CFBBC8 *);
+extern s32 func_09C21D28_game_sub(Unk09CFBBC8 *);
+extern s32 func_09C222D0_game_sub(Unk09CFBBC8 *);
+extern s32 func_09C224C0_game_sub(Unk09CFBBC8 *);
 
-s32 func_09C20888_game_sub(char *arg0)
+s32 func_09C20888_game_sub(Unk09CFBBC8 *arg0)
 {
     func_0884FB6C(D_089CC438);
-    switch (*(u8 *)(arg0 + 0x153)) {
+    switch (arg0->unk153) {
     case 2:
         return func_09C20940_game_sub(arg0);
 

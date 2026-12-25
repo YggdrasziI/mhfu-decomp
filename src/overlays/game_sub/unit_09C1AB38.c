@@ -1,6 +1,7 @@
 /* unit_09C1AB38: 0x09C1AB38-0x09C1ABE0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1AB38_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C1AB38_game_sub: returns 1 when func_08850044 accepts each of the
@@ -17,7 +18,7 @@ extern u8 func_08850044(Unk089CC438 *, u8, s32);
 extern u8 D_09CCF110_game_sub[];
 extern u8 D_09CCF118_game_sub[];
 
-s32 func_09C1AB38_game_sub(char *arg0)
+s32 func_09C1AB38_game_sub(Unk09CFB798 *arg0)
 {
     s32 i;
     u8 *p;

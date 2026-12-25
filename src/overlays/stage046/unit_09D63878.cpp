@@ -3,6 +3,7 @@
  * call) and func_09D63888_stage046, which has no label of its own (sizes in
  * config/ULES01213/symbol_addrs.stage046.txt).
  */
+#include "unk_village.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -37,7 +38,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CBBE4 *D_089CBBE4;
-extern u8 *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Ent D_09D63F60_stage046[];
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -105,10 +106,10 @@ void func_09D63888_stage046(char *self) {
             best.z = e->z;
         }
     }
-    if (D_09CFBBF0[5] != 2) {
+    if (D_09CFBBF0->unk5 != 2) {
         func_088C6BCC(D_09A4F060, a, b, 0, 0xC0, 0xB, &best, c);
     }
-    if (D_09CFBBF0[5] != 1) {
+    if (D_09CFBBF0->unk5 != 1) {
         func_088CA558(self);
     }
 }

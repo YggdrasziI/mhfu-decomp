@@ -10,14 +10,15 @@
 
 /* func_09C1F860_game_sub: calls the pointer to member at +0x308 when set. */
 
-typedef struct P308 { char pad[0x308]; void (P308::*pmf)(); } P308;
+
+#include "unk_village.h"
 
 extern "C" {
 
-void func_09C1F860_game_sub(P308 *arg0)
+void func_09C1F860_game_sub(Unk09CFBBC8 *arg0)
 {
-    if (arg0->pmf) {
-        (arg0->*arg0->pmf)();
+    if (arg0->unk308) {
+        (arg0->*arg0->unk308)();
     }
 }
 

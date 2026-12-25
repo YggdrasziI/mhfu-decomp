@@ -14,6 +14,7 @@
  * h3C into a block local first; the loop runs in the else arm of the
  * lifetime test (fills the `b` slot of the second pointer-to-member store).
  */
+#include "unk_village.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -292,7 +293,7 @@ static inline f32 yaw(Vec *out, Mtx *m) {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09CFB898_game_sub;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern s16 D_09CEAF98_game_sub[];
 extern u16 D_09CEAFF0_game_sub[];
 extern s16 D_09CEB048_game_sub[];
@@ -305,7 +306,7 @@ extern char *D_09CEAE70_game_sub[];
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern s32 func_09C1C108_game_sub(char *);
+extern s32 func_09C1C108_game_sub(Unk09CFB898 *);
 
 void func_09C71328_game_sub(Obj *o) {
     Vec tmp;

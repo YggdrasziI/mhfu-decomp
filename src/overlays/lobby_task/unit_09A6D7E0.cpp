@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6D7E0_lobby_task.
  * Owns 0x09B033E0-0x09B0341C (.data): four pointers to member, 16 bytes apart.
  */
+#include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_files.h"
@@ -45,9 +46,9 @@ extern Unk08A62D90 *D_08A62D90;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern char *D_09CFB798;
-extern char *D_09CFB898;
-extern char *D_09CFBBF0;
+extern Unk09CFB798 *D_09CFB798;
+extern Unk09CFB898 *D_09CFB898;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *D_09B23A98_lobby_task;
 extern void func_08812B1C(Unk089CBBE4 *);
@@ -68,9 +69,9 @@ extern void func_088DB0B0(Unk09A4F0C4 *, s32);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB990(Unk09A4F0C4 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_09C19580(char *, u16);
-extern void func_09C1AEC0(char *);
-extern u16 func_09C2A9E8(char *);
+extern u8 func_09C19580(Unk09CFB798 *, u16);
+extern void func_09C1AEC0(Unk09CFB898 *);
+extern u16 func_09C2A9E8(Unk09CFBBF0 *);
 extern void func_09C9A010(char *);
 extern void func_09A6DDD0_lobby_task(char *);
 extern u8 func_09A794C8_lobby_task(char *);

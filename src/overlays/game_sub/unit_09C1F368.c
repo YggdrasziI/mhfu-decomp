@@ -1,7 +1,7 @@
 /* unit_09C1F368: 0x09C1F368-0x09C1F3D8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1F368_game_sub.
  */
-
+#include "unk_village.h"
 #pragma optimize_for_size off
 /* unit_09C1F368: 0x09C1F368-0x09C1F3D8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1F368_game_sub.
@@ -13,10 +13,10 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 func_09C1F2A0_game_sub(s32);
-extern u8 func_09C1E2C0_game_sub(s32, s32);
+extern s32 func_09C1F2A0_game_sub(Unk09CFB898 *);
+extern u8 func_09C1E2C0_game_sub(Unk09CFB898 *, s32);
 
-s32 func_09C1F368_game_sub(s32 a0)
+s32 func_09C1F368_game_sub(Unk09CFB898 *a0)
 {
     s32 n = func_09C1F2A0_game_sub(a0);
     s32 i;

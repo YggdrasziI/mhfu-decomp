@@ -1,6 +1,7 @@
 /* unit_09C19580: 0x09C19580-0x09C1A820, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C19580_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C19580_game_sub: condition check selected by the id a1; each id
@@ -16,16 +17,16 @@ extern Unk089CC438 *D_089CC438;
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
 extern s32 func_08850044(Unk089CC438 *, s32, s32);
-extern s32 func_09C1A820_game_sub(char *, u8, u8);
-extern u8 func_09C1A8B8_game_sub(char *, u8, s32);
-extern s32 func_09C1A900_game_sub(char *);
-extern s32 func_09C1A998_game_sub(char *);
-extern s32 func_09C1AA30_game_sub(char *, s32);
-extern s32 func_09C1AAC0_game_sub(char *);
-extern s32 func_09C1AB38_game_sub(char *);
+extern s32 func_09C1A820_game_sub(Unk09CFB798 *, u8, u8);
+extern u8 func_09C1A8B8_game_sub(Unk09CFB798 *, u8, s32);
+extern s32 func_09C1A900_game_sub(Unk09CFB798 *);
+extern s32 func_09C1A998_game_sub(Unk09CFB798 *);
+extern s32 func_09C1AA30_game_sub(Unk09CFB798 *, s32);
+extern s32 func_09C1AAC0_game_sub(Unk09CFB798 *);
+extern s32 func_09C1AB38_game_sub(Unk09CFB798 *);
 extern s32 func_09C1ABE0_game_sub(void);
 
-s32 func_09C19580_game_sub(char *p, u16 id)
+s32 func_09C19580_game_sub(Unk09CFB798 *p, u16 id)
 {
     switch (id) {
     case 0x0:

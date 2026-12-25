@@ -1,6 +1,7 @@
 /* unit_09C294F8: 0x09C294F8-0x09C29548, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C294F8_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C294F8_game_sub: returns 1 when entry a1 of the 8-byte records at
@@ -14,7 +15,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_09C294F8_game_sub(s32 a0, s32 a1)
+s32 func_09C294F8_game_sub(Unk09CFBBF0 *a0, s32 a1)
 {
     Unk089CC438_6A238 *p = &D_089CC438->unk4A0.unk69D98;
 

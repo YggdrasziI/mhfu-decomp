@@ -1,6 +1,7 @@
 /* unit_09C29630: 0x09C29630-0x09C29684, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C29630_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* func_09C29630_game_sub: 1 when idx (a1) does not exceed the count byte at
@@ -13,7 +14,7 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_09C29630_game_sub(s32 arg0, s32 idx)
+s32 func_09C29630_game_sub(Unk09CFBBF0 *arg0, s32 idx)
 {
     char *p = (char *)D_089CC438 + 0x6A238;
 

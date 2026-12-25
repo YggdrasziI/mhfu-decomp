@@ -1,6 +1,7 @@
 /* unit_09C1B3E8: 0x09C1B3E8-0x09C1B480, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1B3E8_game_sub.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 /* unit_09C1B3E8: 0x09C1B3E8-0x09C1B47C, overlay game_sub.ovl (ULES01213)
@@ -14,9 +15,9 @@
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_09C1B640_game_sub(char *, s32);
+extern s32 func_09C1B640_game_sub(Unk09CFB898 *, s32);
 
-s32 func_09C1B3E8_game_sub(char *a0, s32 a1)
+s32 func_09C1B3E8_game_sub(Unk09CFB898 *a0, s32 a1)
 {
     switch (D_089CC438->unk4A0.unk69254.unk0) {
     case 3:

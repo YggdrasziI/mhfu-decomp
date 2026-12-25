@@ -1,6 +1,7 @@
 /* unit_09AB3BE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3BE0_lobby_task.
  */
+#include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -20,7 +21,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern char *D_09B23938_lobby_task;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
@@ -42,7 +43,7 @@ extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
 void func_09AB3BE0_lobby_task(UnkObj_A *p) {
     Vec v;
 
-    if (W(D_09CFBBF0, 8) == 2) {
+    if (D_09CFBBF0->unk8 == 2) {
         func_088D5C74(p, 0x738, 0, 0xC6);
         p->unk1D5 = 3;
     }
@@ -59,7 +60,7 @@ void func_09AB3BE0_lobby_task(UnkObj_A *p) {
             func_088C5FE4(D_09A4F060, 1, 0, -1);
             func_088C5FE4(D_09A4F060, 5, 1, -1);
             func_08883B54(D_08A62D8C, 3, 0x1B, 0, func_08866284(p), 0, (Vec *)((char *)p + 0x200), p->unk408, p->unk40C, 0, 0);
-            W(D_09CFBBF0, 8) = 1;
+            D_09CFBBF0->unk8 = 1;
             func_088D5C74(p, 0x738, 0, 0);
             p->unk1D5++;
         }
@@ -69,7 +70,7 @@ void func_09AB3BE0_lobby_task(UnkObj_A *p) {
             func_08882E24(D_08A62D8C, 1, 0x18F4, 0x3C);
         }
         if (!(p->unkBC & 1)) {
-            W(D_09CFBBF0, 8) = 3;
+            D_09CFBBF0->unk8 = 3;
             p->unk1D5++;
         }
         break;

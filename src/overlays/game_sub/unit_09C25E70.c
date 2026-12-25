@@ -1,6 +1,7 @@
 /* unit_09C25E70: 0x09C25E70-0x09C25EE8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C25E70_game_sub.
  */
+#include "unk_village.h"
 
 /* unit_09C25E70: 0x09C25E70-0x09C25EE8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C25E70_game_sub.
@@ -12,7 +13,7 @@
 typedef int s32;
 typedef unsigned long long u64;
 
-s32 func_09C25E70_game_sub(char *a0, u64 mask)
+s32 func_09C25E70_game_sub(Unk09CFBBC8 *a0, u64 mask)
 {
     u64 bit;
     u64 i;

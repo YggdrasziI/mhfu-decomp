@@ -3,6 +3,7 @@
  * Owns the jump table jtbl_09D64D00_stage046 (10 words, 0x09D64D00-0x09D64D28).
  * C++ for the virtual call at +0x90 of the vtable.
  */
+#include "unk_village.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -35,9 +36,9 @@ struct Obj {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09CFBBF0;
+extern Unk09CFBBF0 *D_09CFBBF0;
 extern char D_09D64350_stage046[];
-extern s32 func_09C2AB58(s32);
+extern s32 func_09C2AB58(Unk09CFBBF0 *);
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(char *, s32, char *, s32);
 

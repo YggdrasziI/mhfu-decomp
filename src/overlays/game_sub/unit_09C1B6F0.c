@@ -9,23 +9,14 @@
 /* func_09C1B6F0_game_sub: returns the first word of entry idx (12-byte
  * records at offset 0x40 of p), or 0 when idx >= 3. */
 
+#include "unk_village.h"
+
 typedef int s32;
 
-typedef struct {
-    s32 w0;
-    s32 w4;
-    s32 w8;
-} Ent;
-
-typedef struct {
-    char pad[0x40];
-    Ent ent[3];
-} Obj;
-
-s32 func_09C1B6F0_game_sub(Obj *p, s32 idx)
+s32 func_09C1B6F0_game_sub(Unk09CFB898 *p, s32 idx)
 {
     if (idx >= 3) {
         return 0;
     }
-    return p->ent[idx].w0;
+    return p->unk4[idx + 5].unk0;
 }

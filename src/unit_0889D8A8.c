@@ -1,4 +1,5 @@
 /* unit_0889D8A8: 0x0889D8A8-0x0889DF10 (ULES01213) */
+#include "unk_village.h"
 #include "unk_player.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -121,11 +122,11 @@ typedef struct {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern s32 D_09CFBBC8;
+extern Unk09CFBBC8 *D_09CFBBC8;
 extern void memcpy(void *, void *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088511B4(Unk089CC438 *, char *);
-extern void func_09C278F0(s32, void *, char *);
+extern void func_09C278F0(Unk09CFBBC8 *, void *, char *);
 extern void func_088B099C(Msg *);
 extern s32 func_088B09D0(u8 *, Msg *, s32, s32);
 

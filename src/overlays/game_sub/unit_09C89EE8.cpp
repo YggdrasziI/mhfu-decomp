@@ -1,6 +1,7 @@
 /* unit_09C89EE8: 0x09C89EE8-0x09C8A3CC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C89EE8_game_sub.
  */
+#include "unk_village.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -190,7 +191,7 @@ static inline u8 get_mode(Owner *ow) {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09CFB898_game_sub;
+extern Unk09CFB898 *D_09CFB898_game_sub;
 extern Vec *D_09CEEF90_game_sub[];
 extern Vec *D_09CEF108_game_sub;
 extern char D_09CEF188_game_sub[];
@@ -198,7 +199,7 @@ extern char D_09CEF188_game_sub[];
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
-extern s32 func_09C1C108_game_sub(char *);
+extern s32 func_09C1C108_game_sub(Unk09CFB898 *);
 
 void func_09C89EE8_game_sub(Obj *o) {
     Vec pos;
