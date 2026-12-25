@@ -7385,12 +7385,17 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
 
 The functions of the virtual table of a monster kind are member functions of its class (`include/unk_kinds.h`, with their place in
 the table), named by address: `void Unk089BB894::func_09D1EF60_em33()`. A member function gives the same code as the free function
-that receives the object first: 267 of the 294 functions of the 17 `em` tables. The object holds a mangled name; `member_names`
+that receives the object first: 269 of the 294 functions of the 17 `em` tables, 195 of the 224 of the 18 kinds of `game_task`,
+50 of 53 of their base class (`Unk09AC46B0`) and 4 of 13 of the root (`UnkObj_A`), both in `include/unk_objects.h`. The object holds a mangled name; `member_names`
 in `decomp.toml` makes `compile.py` keep the name alone, so that the splits and objdiff do not change. All the files must agree on
-which of the two a function is: the link does not tell them apart.
+which of the two a function is: the link does not tell them apart. A function called directly by its address changes together with its
+callers (`p->func_09AD0548_game_task()`, 22 units). An overlay names the functions of `game_task` without suffix: the first
+group of `member_names` gives it that name.
+- `tools/psp/prototypes.py` follows free functions only: these members are out of its counts, their class declares them once.
 - From C to C++: a call at the end of a function is a jump (`j`) only with `#pragma exceptions off`.
 - Left as they were: large functions whose registers change with `this` (em01 09D2A8F0, em14 09D1A3B8, em17 09D1AED0...) and
-  destructors, that receive a `char **`.
+  destructors, that receive a `char **` (store the table, call the destructor of the base, free the object when the second argument
+  is above 0: the shape of a C++ destructor; not tried as `~Class()`).
 
 ### Integer or pointer: the object does not tell (2026-12-25)
 

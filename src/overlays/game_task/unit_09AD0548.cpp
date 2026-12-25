@@ -11,14 +11,14 @@ typedef signed char s8;
 extern "C" void func_09AD0A38_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AD0B88_game_task(Unk09AC46B0 *p);
 
-extern "C" void func_09AD0548_game_task(Unk09AC46B0 *self) {
-    Unk09AC46B0 *obj = self;
+void Unk09AC46B0::func_09AD0548_game_task() {
+    Unk09AC46B0 *obj = this;
 
-    self->unk534 = -1;
-    self->unk535 = -1;
-    func_09AD0A38_game_task(self);
-    func_09AD0B88_game_task(self);
-    switch (self->unk1E8) {
+    this->unk534 = -1;
+    this->unk535 = -1;
+    func_09AD0A38_game_task(this);
+    func_09AD0B88_game_task(this);
+    switch (this->unk1E8) {
     case 1:
     case 0x2A:
     case 0x25:

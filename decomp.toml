@@ -1819,7 +1819,9 @@ flags = "-O4 -opt nointrinsics -sdatathreshold 0 -inline bottomup"
 # The virtual functions of the C++ classes are member functions, named by address like the
 # rest (Unk089BB894::func_09D1EF60_em33): their symbol gets that name without the class and
 # the types (compile.py --plain-members), as the splits, the symbols and objdiff have it.
-member_names = 'func_[0-9A-F]{8}\w*'
+# <module> is the module of the unit: the splits name the functions of another module without
+# its suffix (first group), so a member of a class of game_task called in em33 loses it.
+member_names = '(func_[0-9A-F]{8})_(?!<module>\b)\w+|func_[0-9A-F]{8}\w*'
 
 # Extra flags for the sources of one directory (tools/configure.py). The IJG JPEG
 # library is built for speed (`-O4,p`) and finds <stddef.h>... in include/libc

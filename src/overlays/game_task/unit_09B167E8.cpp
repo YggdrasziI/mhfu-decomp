@@ -11,9 +11,8 @@
  * func_09AD0548_game_task with the same argument.
  */
 extern "C" {
-extern void func_09AD0548_game_task(Unk09AC46B0 *self);
 }
 
 void Unk089BC950::func_09B167E8_game_task() {
-    func_09AD0548_game_task(this);
+    this->func_09AD0548_game_task();
 }

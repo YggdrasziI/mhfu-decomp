@@ -9,8 +9,7 @@
 #pragma optimize_for_size off
 #pragma exceptions off
 
-extern "C" void func_09AD0548_game_task(Unk09AC46B0 *self);
 
 void Unk089BCC44::func_09B30660_game_task() {
-    func_09AD0548_game_task(this);
+    this->func_09AD0548_game_task();
 }

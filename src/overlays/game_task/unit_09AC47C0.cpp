@@ -13,21 +13,20 @@ typedef unsigned short u16;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern void func_08864554(UnkObj_A *);
-void func_09AC47C0_game_task(Unk09AC46B0 *arg0);
 }
 
-void func_09AC47C0_game_task(Unk09AC46B0 *arg0) {
-    func_08864554(arg0);
-    arg0->unk1D4 = arg0->unk1D5 = arg0->unk1D6 = arg0->unk1D7 = 0;
-    arg0->unk638 = 0;
-    arg0->unk6DC = 0;
-    arg0->unk6DB = 1;
-    arg0->unk280 = 0;
-    arg0->unk29A = D_089CC438->unk6AF0E;
-    arg0->unk6A8 = arg0->unk6AC = 0;
-    arg0->unk6B0 = arg0->unk6B4 = 0;
-    arg0->unk6B8 = arg0->unk6BC = 0;
-    arg0->unk6C0 = arg0->unk6C4 = 0;
-    arg0->unk6C8 = arg0->unk6CC = 0;
-    arg0->unk6D0 = arg0->unk6D4 = 0;
+void Unk09AC46B0::func_09AC47C0_game_task() {
+    func_08864554(this);
+    this->unk1D4 = this->unk1D5 = this->unk1D6 = this->unk1D7 = 0;
+    this->unk638 = 0;
+    this->unk6DC = 0;
+    this->unk6DB = 1;
+    this->unk280 = 0;
+    this->unk29A = D_089CC438->unk6AF0E;
+    this->unk6A8 = this->unk6AC = 0;
+    this->unk6B0 = this->unk6B4 = 0;
+    this->unk6B8 = this->unk6BC = 0;
+    this->unk6C0 = this->unk6C4 = 0;
+    this->unk6C8 = this->unk6CC = 0;
+    this->unk6D0 = this->unk6D4 = 0;
 }

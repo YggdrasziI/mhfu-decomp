@@ -185,7 +185,7 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
         variables["cc_wrap"] = variables.get("cc_wrap", "") + "".join(
             f"--extern-function {ninja_syntax.escape(f)} " for f in externs)
     if MEMBER_NAMES and source.endswith(".cpp") and not any(source.startswith(d + "/") for d in project.CONFIG["compiler"].get("dirs", {})):
-        variables["cc_wrap"] = variables.get("cc_wrap", "") + f'--plain-members "{ninja_syntax.escape(MEMBER_NAMES)}" '
+        variables["cc_wrap"] = variables.get("cc_wrap", "") + f'--plain-members "{ninja_syntax.escape(MEMBER_NAMES.replace('<module>', module.name))}" '
     for section, align in module.section_align.items():
         if section == ".data" and source in data_only_sources(module):
             continue  # a data unit's globals keep the compiler's 4-byte alignment, as linked

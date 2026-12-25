@@ -13,7 +13,6 @@ typedef unsigned short u16;
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-extern void func_09AD0548(Unk09AC46B0 *);
 extern void func_0886CE90(Unk08A62C7C *, s32, u16);
 extern void func_0886CE4C(Unk08A62C7C *, s32, char *);
 extern void func_09D1ABA8_em55(char *, char *);
@@ -23,7 +22,7 @@ void Unk089BEE08::func_09D1AB28_em55(s32 arg1) {
     Unk089BEE08_790 *p = &this->unk790;
     char buf[16];
 
-    func_09AD0548(this);
+    this->func_09AD0548_game_task();
     p->unk0 = 0;
     if (p->unk23 != -1) {
         func_0886CE90(D_08A62C7C, p->unk23, this->unk29A);

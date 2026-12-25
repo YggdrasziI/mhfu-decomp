@@ -10,9 +10,8 @@
 typedef int s32;
 
 extern "C" {
-extern void func_09AD0548(Unk09AC46B0 *);
 }
 
 void Unk089BE6B0::func_09D1E848_em02(s32 arg1) {
-    func_09AD0548(this);
+    this->func_09AD0548_game_task();
 }

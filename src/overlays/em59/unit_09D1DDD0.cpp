@@ -5,11 +5,10 @@
 #include "unk_kinds.h"
 
 extern "C" {
-extern void func_09AD0548(Unk09AC46B0 *self);
 extern void func_09D1D8A8_em59(Unk089BF0D8 *arg0);
 }
 
 void Unk089BF0D8::func_09D1DDD0_em59() {
-    func_09AD0548(this);
+    this->func_09AD0548_game_task();
     func_09D1D8A8_em59(this);
 }
