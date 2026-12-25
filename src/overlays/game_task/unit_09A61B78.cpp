@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
@@ -31,11 +32,9 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-typedef struct V38 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual s32 vfunc_38(); } V38;
-
 extern "C" {
 
-extern V38 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE0 *D_089CBBE0;
@@ -247,7 +246,7 @@ void func_09A61B78_game_task(Unk09A44C5C *arg0) {
         break;
     case 4:
         D_089CC438->unk6AF14 &= ~0x200;
-        *(u8 *)((char *)D_089CC434 + 0x2FBDC) = 1;
+        D_089CC434->unk2FBDC = 1;
         if ((s32)((D_089CC438->unk6AF14 & 4) != 0) == 0) {
             if (arg0->unk38 == 1) {
                 ((char *)arg0)[0x11] = 1;

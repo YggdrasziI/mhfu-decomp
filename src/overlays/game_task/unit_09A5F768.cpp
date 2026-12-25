@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_files.h"
@@ -74,7 +75,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_089ACBFA;
@@ -92,7 +93,7 @@ extern Rec10 D_09CE10A0[];
 extern void memset(void *, s32, s32);
 extern void func_088832B4(Unk08A62D8C *, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_088B96D8(char *, s32, char *);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern void func_088A73A8(s32);
 extern u8 func_08870AEC(Unk08A62C7C *, u16, char *);
 extern void func_08869904(Unk08A62C7C *);
@@ -119,7 +120,7 @@ extern void func_088813E0(Unk08A62D8C *);
 extern u16 func_08886050(Unk08A62D90 *, u16);
 extern s32 func_08881458(Unk08A62D8C *, s32, s32, s32, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
-extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern void func_088C6A3C(Unk09A4F060 *);
@@ -131,7 +132,7 @@ extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_09A62E70_game_task(Unk09A44C5C *, s32);
 extern u16 func_09A648F0_game_task(Unk08A62D90 *);
 extern void func_088A73B0(void);
-extern void func_088B97A0(char *);
+extern void func_088B97A0(Unk089CC434 *);
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_088DB15C(Unk09A4F0C4 *);
 extern void func_08851078(char *);
@@ -262,7 +263,7 @@ void func_09A5F768_game_task(Unk09A44C5C *o) {
         break;
     case 10:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
-            func_08890144(D_08A631A0, (u16)(D_089CC438->unk6AF0E + 0x15A6), 4);
+            func_08890144(D_08A631A0, (D_089CC438->unk6AF0E + 0x15A6), 4);
             o->unk34++;
         }
         break;

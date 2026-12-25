@@ -6,6 +6,7 @@
  * C++: virtual call. Optimized for speed. The arrays are written at [count]
  * and read at [i]: the original keeps a pointer for each.
  */
+#include "unk_queue.h"
 #include "unk_sound.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
@@ -16,12 +17,10 @@ typedef signed char s8;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct V18 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual u32 vfunc_18(u16); } V18;
-
 extern "C" {
 
 extern Unk08A62D8C *D_08A62D8C;
-extern V18 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern u16 D_09BC8400[][3];
 extern s16 D_089A8278[][2];
 

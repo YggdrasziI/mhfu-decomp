@@ -1,6 +1,7 @@
 /* unit_09A862D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A862D0_lobby_task.
  */
+#include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -18,22 +19,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-struct V38 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual s32 v38();
-};
 
 struct Obj {
     s8 unk0;
@@ -65,7 +50,7 @@ struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern V38 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A0B540 *D_09A0B540;
@@ -302,7 +287,7 @@ void func_09A862D0_lobby_task(Obj *o) {
         if (func_0884FB6C(D_089CC438) & 0x6000) {
             m->unk2C.unk8 = -1;
         }
-        if (D_089CC434->v38() == 0) {
+        if (D_089CC434->vfunc_38() == 0) {
             o->step++;
         }
         break;
@@ -531,7 +516,7 @@ void func_09A862D0_lobby_task(Obj *o) {
         o->step++;
         break;
     case 0x15:
-        if (D_089CC434->v38() == 0) {
+        if (D_089CC434->vfunc_38() == 0) {
             o->step = 6;
             o->unk67 = 0;
             o->unk60 = 0;

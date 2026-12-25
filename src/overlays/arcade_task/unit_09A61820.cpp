@@ -1,6 +1,7 @@
 /* unit_09A61820: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61820_arcade_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_text.h"
@@ -25,29 +26,13 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-struct V {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual s32 vfunc_38();
-};
-
 typedef struct { s8 b[6]; } Mac;
 typedef struct { u8 unk0, unk1; } Pair;
 typedef struct { s8 b[8]; } Mac8;
 typedef struct { Mac8 id; u8 pad08[92]; } Peer; /* 100 bytes */
 
 extern "C" {
-extern V *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -21,12 +22,12 @@ extern s32 __ptmf_test(void *);
 extern float D_089B2B70[2];
 extern float D_089B2B78;
 extern Unk089CC01C *D_089CC01C;
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09C1B720;
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
-extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, s32);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern u8 func_08890284(s32, u16, s32);
@@ -48,7 +49,7 @@ void func_088B9E90(char *arg0, s32 arg1) {
             break;
         }
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0) {
-            *(u8 *)(D_089CC434 + 0x2FBDC) = 0;
+            D_089CC434->unk2FBDC = 0;
         }
         func_088901F8(D_08A631A0, 0x43, 1);
         *(s32 *)(arg0 + 0x1C) += 1;

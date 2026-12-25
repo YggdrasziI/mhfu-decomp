@@ -19,7 +19,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 __ptmf_test(f32 *);
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
-extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, s32);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 

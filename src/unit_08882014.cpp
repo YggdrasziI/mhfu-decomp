@@ -5,6 +5,7 @@
  *
  * C++: virtual call through D_089CC434 (method at 0x34).
  */
+#include "unk_queue.h"
 #include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_quest.h"
@@ -14,11 +15,9 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 
-typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, s32, s32, s32); } V34;
-
 extern "C" {
 
-extern V34 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D84 *D_08A62D84;
 extern Unk09A4F0D0 *D_09A4F0D0;
@@ -51,7 +50,7 @@ void func_08882014(Unk08A62D8C *arg0) {
             if (e[0] != 0xFFFF) {
                 r = func_088DE014(D_09A4F0D0, e[0]);
                 if (r == -1) {
-                    D_089CC434->vfunc_34(e[0], func_0887FDAC(D_08A62D84, e[0xC]), -1, 0, 0, 1);
+                    D_089CC434->vfunc_34(e[0], (void *)func_0887FDAC(D_08A62D84, e[0xC]), -1, 0, 0, 1);
                 } else {
                     func_088DDD9C(D_09A4F0D0, func_0887FDAC(D_08A62D84, e[0xC]), r, -1);
                 }
@@ -59,7 +58,7 @@ void func_08882014(Unk08A62D8C *arg0) {
             if (e[8] != 0xFFFF) {
                 r = func_088DE014(D_09A4F0D0, e[8]);
                 if (r == -1) {
-                    D_089CC434->vfunc_34(e[8], func_0887FDC4(D_08A62D84, e[0xC]), -1, 0, 0, 1);
+                    D_089CC434->vfunc_34(e[8], (void *)func_0887FDC4(D_08A62D84, e[0xC]), -1, 0, 0, 1);
                 } else {
                     func_088DDD9C(D_09A4F0D0, func_0887FDC4(D_08A62D84, e[0xC]), r, -1);
                 }
@@ -80,7 +79,7 @@ void func_08882014(Unk08A62D8C *arg0) {
             if (e[4] != 0xFFFF) {
                 r = func_088DE014(D_09A4F0D0, e[4]);
                 if (r == -1) {
-                    D_089CC434->vfunc_34(e[4], func_0887FDDC(D_08A62D84, e[0xC]), v, 0, 0, 1);
+                    D_089CC434->vfunc_34(e[4], (void *)func_0887FDDC(D_08A62D84, e[0xC]), v, 0, 0, 1);
                 } else {
                     func_088DDD9C(D_09A4F0D0, func_0887FDDC(D_08A62D84, e[0xC]), r, v);
                 }

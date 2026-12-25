@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_queue.h"
 #include "unk_files.h"
 #pragma optimize_for_size off
 
@@ -11,11 +12,9 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct V18_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual u32 vfunc_18(u16); } V18_0;
-
 extern "C" {
 
-extern V18_0 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern void func_088DE0B8(Unk09A4F0D0 *, s32, u32, s32);

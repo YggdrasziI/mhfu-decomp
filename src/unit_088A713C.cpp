@@ -6,6 +6,7 @@
  *
  * C++: the flag test of case 1 is a bool conversion.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_main.h"
 
@@ -23,10 +24,10 @@ extern float D_089B2818[2];
 extern float D_089B2820;
 extern float D_089B2824;
 extern Unk089CC01C *D_089CC01C;
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
-extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, s32);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern u8 func_08890284(void *, u16, s32);
@@ -45,7 +46,7 @@ void func_088A713C(char *arg0, s32 arg1) {
             break;
         }
         if ((bool) (D_08A631A0->unkF7A57C & 1) != 0) {
-            *(u8 *)(D_089CC434 + 0x2FBDC) = 0;
+            D_089CC434->unk2FBDC = 0;
         }
         func_088901F8(D_08A631A0, 0x46, 1);
         *(s32 *)(arg0 + 0x1C) += 1;

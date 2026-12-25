@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A5F280_game_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_draw.h"
 #include "unk_parts.h"
@@ -52,7 +53,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern s32 D_09BB7180_game_task[];
 
 void *memcpy(void *, const void *, unsigned int);
@@ -132,6 +133,6 @@ void func_09A5F280_game_task(Unk09A44C5C *arg0) {
         *(PMF *)&arg0->unk0.unk4[0] = pm;
     }
     arg0->unk34 = 0;
-    *(u8 *)(D_089CC434 + 0x2FBDC) = 0;
+    D_089CC434->unk2FBDC = 0;
 }
 }

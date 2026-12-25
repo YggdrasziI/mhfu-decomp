@@ -6,6 +6,7 @@
  *
  * C++: virtual calls.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_files.h"
@@ -38,13 +39,11 @@ typedef struct Rec {
     Act *unk28;
 } Rec;
 
-typedef struct V18 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual s32 vfunc_18(u16); } V18;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CC01C *D_089CC01C;
-extern V18 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;

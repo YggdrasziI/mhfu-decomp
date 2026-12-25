@@ -1,6 +1,7 @@
 /* unit_09A5F280: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_install_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_save.h"
@@ -16,23 +17,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
-
-struct Files {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual s32 size(u16 i);                                    /* 0x1C */
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void load(u16 i, char *dst, s32, s32, s32, s32);    /* 0x34 */
-    virtual s32 busy();                                         /* 0x38 */
-    virtual s32 loading(s32 i);                                 /* 0x3C */
-};
 
 struct Task {
     char pad0[0x11];
@@ -52,7 +36,7 @@ struct Task {
 
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
-extern Files *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -60,8 +44,8 @@ extern Unk09A44C60 *D_09A44C60;
 
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
-extern void func_088B96D8(Files *, s32, s32);
-extern void func_088B97A0(Files *);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
+extern void func_088B97A0(Unk089CC434 *);
 extern u8 func_08881970(Unk08A62D8C *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08882F58(Unk08A62D8C *, s32);
@@ -96,12 +80,12 @@ extern "C" void func_09A5F280_install_task(Task *o) {
         func_0884D790(D_089CC01C, 0x10, 0);
         func_088812B4(D_08A62D8C, 7, 0x19FB, 0, 0);
         func_088B96D8(D_089CC434, 0, 0);
-        D_089CC434->load(0x25, o->buf, -1, 0, 0, 1);
+        D_089CC434->vfunc_34(0x25, o->buf, -1, 0, 0, 1);
         o->step++;
         o->count = 0x1A01;
         break;
     case 1:
-        if (!busy() && !func_08881970(D_08A62D8C) && D_089CC434->loading(0x25) == 0) {
+        if (!busy() && !func_08881970(D_08A62D8C) && D_089CC434->vfunc_3C(0x25) == 0) {
             func_088B97A0(D_089CC434);
             sound(0x24);
             o->page = 0;

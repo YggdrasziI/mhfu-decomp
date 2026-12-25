@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_queue.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_game.h"
@@ -19,7 +20,7 @@ typedef struct {
 } Arg;
 
 extern "C" {
-extern u8 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_088B3744(u8 *);
@@ -57,7 +58,7 @@ done:
         return;
     }
     p->unk12C4 |= 0x200;
-    if (D_089CC434[0x30000 - 0x6CF4] == 0) {
+    if (D_089CC434->unk2930C == 0) {
         func_08883988(D_08A62D8C, 3, 0x1D, 0, 0, 0, 0, 0, 0);
         if ((bool) (D_089CC438->unk6AF14 & 8) != 0) {
             memset(p->unk12C8, 0, 8);

@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09A981C0_download_task.
  */
 
+#include "unk_queue.h"
+
 typedef int s32;
 
 /* Loader of the network modules; only the fields seen here are named. */
@@ -14,28 +16,9 @@ typedef struct Loader {
     s32 unload;         /* 0x34 */
 } Loader;
 
-struct Mgr {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual s32 v44(s32, s32);
-};
-
 extern "C" {
-extern Mgr *D_089CC434;
-extern void func_088B86D4(Mgr *, s32);
+extern Unk089CC434 *D_089CC434;
+extern void func_088B86D4(Unk089CC434 *, s32);
 extern s32 sceUtilityLoadModule(s32);
 extern s32 sceUtilityUnloadModule(s32);
 extern s32 sceKernelExitDeleteThread(s32);
@@ -51,7 +34,7 @@ s32 func_09A981C0_download_task(s32 size, Loader **arg) {
         sceUtilityLoadModule(0x104);
         sceUtilityLoadModule(0x105);
         sceUtilityLoadModule(0x106);
-        self->heap = D_089CC434->v44(0x2B, 2);
+        self->heap = D_089CC434->vfunc_44(0x2B, 2);
     } else {
         func_088B86D4(D_089CC434, self->heap);
         sceUtilityUnloadModule(0x106);

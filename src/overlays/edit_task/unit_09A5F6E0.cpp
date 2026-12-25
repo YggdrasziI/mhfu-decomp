@@ -1,6 +1,7 @@
 /* unit_09A5F6E0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6E0_edit_task.
  */
+#include "unk_queue.h"
 #include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_draw.h"
@@ -36,27 +37,11 @@ struct Obj {
     virtual void v24(s32, s32, s32);
 };
 
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual s32 v38();
-};
-
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CC01C *D_089CC01C;
-extern VObj *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C58 *D_08A62C58;
 extern Unk08A62C5C *D_08A62C5C;
@@ -78,8 +63,8 @@ extern void func_08866C04(Unk08A62C5C *, s32, s32);
 extern void func_0886691C(Unk08A62C5C *, s32 *);
 extern s32 func_08866DC8(Unk08A62C5C *, s32, s32);
 extern s32 func_088676D8(Unk08A62C5C *, char *, s32);
-extern void func_088B96D8(VObj *, s32, s32);
-extern void func_088B97A0(VObj *);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
+extern void func_088B97A0(Unk089CC434 *);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 extern void func_09A61150_edit_task(char *, char *, s16, s16);
 extern void func_09A61DD8_edit_task(char *, s32);
@@ -135,7 +120,7 @@ extern "C" void func_09A5F6E0_edit_task(char *arg0) {
         func_08883A80(D_08A62D8C, 1, 0, 0, 0, 0, 0, 0);
         STATE(arg0)++;
     case 1:
-        if (D_089CC434->v38() != 0) {
+        if (D_089CC434->vfunc_38() != 0) {
             break;
         }
         STATE(arg0)++;

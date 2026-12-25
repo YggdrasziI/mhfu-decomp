@@ -1,6 +1,7 @@
 /* unit_09A65150: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65150_arcade_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_result.h"
 #include "unk_objects.h"
@@ -27,22 +28,6 @@ struct C {
     void func_09A66218_arcade_task();
 };
 typedef void (C::*PMF)();
-
-struct V38 {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual s32 v38();
-};
 
 struct Task {
     char pad00[4];
@@ -82,7 +67,7 @@ struct Rec {            /* 0x9A bytes */
 
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
-extern V38 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern Unk08A62CB4 *D_08A62CB4;
@@ -108,8 +93,8 @@ extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_08882B68(Unk08A62D8C *, s32);
 extern s32 strcpy(char *, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_088B871C(V38 *);
-extern void func_088B96D8(V38 *, s32, char *);
+extern void func_088B871C(Unk089CC434 *);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0889A008(Unk09A0B544 *);
 extern void func_0889A024(Unk09A0B544 *);
@@ -293,7 +278,7 @@ extern "C" void func_09A65150_arcade_task(Task *arg0) {
         if (p != 0) {
             p->unk1F4 = o->f90;
         }
-        if (!busy() && D_089CC434->v38() == 0) {
+        if (!busy() && D_089CC434->vfunc_38() == 0) {
             func_0884D790(D_089CC01C, 0x10, 0);
             func_09A6D600_arcade_task(o);
             if (is_flag()) {
@@ -445,7 +430,7 @@ extern "C" void func_09A65150_arcade_task(Task *arg0) {
     if (o->bC4 != 0) {
         switch (o->fC8) {
         case 0:
-            if (D_089CC434->v38() == 0) {
+            if (D_089CC434->vfunc_38() == 0) {
                 o->fC8++;
             }
             break;

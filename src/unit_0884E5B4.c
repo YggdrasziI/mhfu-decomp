@@ -4,6 +4,8 @@
  * current request, then clears and sets the flag again.
  */
 
+#include "unk_queue.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
@@ -12,40 +14,40 @@ extern int sceKernelClearEventFlag(s32, s32);
 extern int sceKernelSetEventFlag(s32, s32);
 extern s32 sceKernelDcacheWritebackAll(void);
 extern void memcpy(void *, void *, s32);
-extern s32 func_0884E7FC(char *, char *);
-extern void func_0884E998(char *, char *);
-extern void func_0884E884(char *, char *);
+extern s32 func_0884E7FC(Unk089CC434 *, Unk089CC434_4 *);
+extern void func_0884E998(Unk089CC434 *, Unk089CC434_4 *);
+extern void func_0884E884(Unk089CC434 *, Unk089CC434_4 *);
 
 void func_0884E5B4(s32 argc, void *argp) {
-    char *p = *(char **)argp;
+    Unk089CC434 *p = *(Unk089CC434 **)argp;
 
     for (;;) {
-        sceKernelWaitEventFlag(*(s32 *)(p + 0x2FBC0), 1, 0, 0, 0);
-        if (!(func_0884E7FC(p, *(char **)(p + 0x2FBC8)) != 0) == 0) {
-            if (*(u8 *)(*(char **)(p + 0x2FBC8) + 0x1B) != 0) {
-                func_0884E998(p, *(char **)(p + 0x2FBC8));
+        sceKernelWaitEventFlag(p->unk2FBC0, 1, 0, 0, 0);
+        if (!(func_0884E7FC(p, p->unk2FBC8) != 0) == 0) {
+            if (p->unk2FBC8->unk1B != 0) {
+                func_0884E998(p, p->unk2FBC8);
             }
-            if (*(u8 *)(*(char **)(p + 0x2FBC8) + 0x1C) != 0) {
-                func_0884E884(p, *(char **)(p + 0x2FBC8));
+            if (p->unk2FBC8->unk1C != 0) {
+                func_0884E884(p, p->unk2FBC8);
             }
         }
-        sceKernelClearEventFlag(*(s32 *)(p + 0x2FBC0), -2);
-        sceKernelSetEventFlag(*(s32 *)(p + 0x2FBC0), 0x10);
+        sceKernelClearEventFlag(p->unk2FBC0, -2);
+        sceKernelSetEventFlag(p->unk2FBC0, 0x10);
     }
 }
 
 void func_0884E678(s32 argc, void *argp) {
-    char *p = *(char **)argp;
-    char *r;
+    Unk089CC434 *p = *(Unk089CC434 **)argp;
+    Unk089CC434_4 *r;
 
     for (;;) {
-        sceKernelWaitEventFlag(*(s32 *)(p + 0x2FBE8), 1, 0, 0, 0);
-        if (!(func_0884E7FC(p, *(char **)(p + 0x2FBC8)) != 0) == 0) {
-            r = *(char **)(p + 0x2FBC8);
-            memcpy((void *)(*(s32 *)(r + 4) + *(s32 *)(r + 0xC)), p + 0x9300, *(s32 *)(r + 8));
+        sceKernelWaitEventFlag(p->unk2FBE8, 1, 0, 0, 0);
+        if (!(func_0884E7FC(p, p->unk2FBC8) != 0) == 0) {
+            r = p->unk2FBC8;
+            memcpy((void *)(r->unk4 + r->unkC), p->unk9300, r->unk8);
             sceKernelDcacheWritebackAll();
         }
-        sceKernelClearEventFlag(*(s32 *)(p + 0x2FBE8), -2);
-        sceKernelSetEventFlag(*(s32 *)(p + 0x2FBE8), 0x10);
+        sceKernelClearEventFlag(p->unk2FBE8, -2);
+        sceKernelSetEventFlag(p->unk2FBE8, 0x10);
     }
 }

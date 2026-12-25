@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7B3E0_lobby_task.
  */
+#include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -11,16 +12,9 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct V34 {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual s32 vfunc_18(u16); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30();
-    virtual void vfunc_34(u16, s32, s32, s32, s32, s32); virtual s32 vfunc_38();
-} V34;
-
 extern "C" {
 
-extern V34 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk09A0B540 *D_09A0B540;
 
 extern s32 func_08898898(Unk09A0B540 *, s32);
@@ -42,7 +36,7 @@ u8 func_09A7B3E0_lobby_task(Unk09B22D70 *p) {
             if (func_08898898(D_09A0B540, 4)) {
                 func_08898748(D_09A0B540, 4);
             }
-            D_089CC434->vfunc_34(id, func_08898694(D_09A0B540, 4, D_089CC434->vfunc_18(id)), -1, 0, 0, 1);
+            D_089CC434->vfunc_34(id, (void *)func_08898694(D_09A0B540, 4, D_089CC434->vfunc_18(id)), -1, 0, 0, 1);
             p->unk12D96 = id;
             p->unk12D93++;
         } else {

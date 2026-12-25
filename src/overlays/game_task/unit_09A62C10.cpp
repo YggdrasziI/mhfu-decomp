@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62C10_game_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_files.h"
 #include "unk_sound.h"
@@ -21,25 +22,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Mgr {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual s32 vfunc_18(u16);
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34(u16, s32, s32, s32, s32 *, s32);
-    virtual s32 vfunc_38();
-};
-
 extern "C" {
 
-extern Mgr *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A4F060 *D_09A4F060;

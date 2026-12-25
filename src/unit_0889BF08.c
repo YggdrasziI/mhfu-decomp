@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_queue.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #pragma optimize_for_size off
@@ -21,7 +22,7 @@ typedef struct {
     u16 pad12;
 } Arg_0889BF08;
 
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A62D8C *D_08A62D8C;
 
 extern s32 func_088B3718(void *);
@@ -35,7 +36,7 @@ void func_0889BF08(Arg_0889BF08 *arg0) {
     a = *arg0;
     func_088B3718(buf);
     func_0889CA88((Unk09A0B544 *)a.unk8, buf);
-    if (*(u8 *)(D_089CC434 + 0x2930C) == 0) {
+    if (D_089CC434->unk2930C == 0) {
         func_08883988(D_08A62D8C, 3, 0x1C, 0, 0, 0, 0, 0, 0);
     }
 }

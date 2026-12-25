@@ -3,10 +3,11 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
-typedef int s32;
-typedef struct { char b[4]; } E4;
+#include "unk_queue.h"
 
-s32 func_0884ED94(char *arg0, s32 arg1) {
+typedef unsigned short u16;
+typedef int s32;
+s32 func_0884ED94(Unk089CC434 *arg0, u16 arg1) {
     s32 temp_v1;
     s32 temp_v0_i;
 
@@ -15,5 +16,5 @@ s32 func_0884ED94(char *arg0, s32 arg1) {
         return 0;
     }
     temp_v0_i = temp_v1;
-    return (*(s32 *) &((E4 *) (arg0 + 0x2AC4))[temp_v0_i] - *(s32 *) &((E4 *) (arg0 + 0x2AC0))[temp_v0_i]) << 0xB;
+    return (arg0->unk2AC0[temp_v0_i + 1] - arg0->unk2AC0[temp_v0_i]) << 0xB;
 }

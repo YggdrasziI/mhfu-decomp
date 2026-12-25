@@ -15,6 +15,7 @@
 #include "unk_net.h"
 #include "unk_nodes.h"
 #include "unk_quest.h"
+#include "unk_queue.h"
 #include "unk_save.h"
 #include "unk_sound.h"
 #include "unk_text.h"
@@ -29,7 +30,7 @@ typedef struct Unk08A631A0 {
     /* 0x801A4 */ Unk08A8B1E8 unk801A4; /* D_08A8B1E8 */
     /* 0x941DC */ Unk08A62C64 unk941DC; /* D_08A62C64 */
     char pad941F4[0xC];
-    /* 0x94200 */ char unk94200[0x2FC00]; /* D_089CC434 */
+    /* 0x94200 */ Unk089CC434 unk94200; /* D_089CC434 */
     /* 0xC3E00 */ Unk089CBBE0 unkC3E00; /* D_089CBBE0 */
     /* 0xC4A80 */ Unk08A62D8C unkC4A80; /* D_08A62D8C, func_08880498 */
     /* 0x626F00 */ Unk08A62C5C unk626F00; /* D_08A62C5C */

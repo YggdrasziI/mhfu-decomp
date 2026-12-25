@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 2 functions (func_0885115C, func_088511B4) between code still in assembly.
  */
+#include "unk_queue.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -27,11 +28,9 @@ typedef struct {
     u8 unk4D;
 } Obj;
 
-typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual s32 vfunc_34(u16, char *, s32, s32, s32, s32); } V34;
-
 extern "C" {
 
-extern V34 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern u16 D_0899CA40[];
 extern char D_089CC440[];

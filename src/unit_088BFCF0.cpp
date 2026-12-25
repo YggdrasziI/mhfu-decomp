@@ -9,6 +9,7 @@
  * and checks each block against the 64-bit size of the matching 0x50-byte
  * entry at +0xB08 (count at +0xAFC); 1 when they all agree.
  */
+#include "unk_queue.h"
 #include "unk_save.h"
 
 typedef int s32;
@@ -16,13 +17,11 @@ typedef unsigned int u32;
 typedef long long s64;
 typedef unsigned short u16;
 
-typedef struct V20 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual s32 vfunc_1C(u16); } V20;
-
 extern "C" {
 
-extern V20 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 
-extern int func_0884F3FC(void *, u16);
+extern int func_0884F3FC(Unk089CC434 *, u16);
 
 s32 func_088BFCF0(Unk09A44C60 *arg0) {
     u32 n;

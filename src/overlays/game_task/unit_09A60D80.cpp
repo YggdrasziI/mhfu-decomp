@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60D80_game_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
@@ -10,7 +11,6 @@
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
-typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual s32 vfunc_18(u16); } V38_0;
 typedef struct Ent { u16 id; u16 pad[3]; } Ent;
 
 extern "C" {
@@ -20,7 +20,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk089CC438 *D_089CC438;
-extern V38_0 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Ent D_09CE4F10[];
 
 extern void func_08886134(Unk08A62D90 *);

@@ -4,6 +4,7 @@
  *
  * C++: virtual calls through D_089CC434.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
@@ -14,13 +15,11 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual s32 vfunc_18(u16); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, s32, s32, s32); virtual s32 vfunc_38(); } V38_0;
-
 extern "C" {
 
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
-extern V38_0 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CC01C *D_089CC01C;
 extern Unk09A1FDDC *D_09A1FDDC;
@@ -82,8 +81,8 @@ s32 func_088BD75C(Unk09A44C60 *arg0) {
         r = yesno(arg0);
         if (r == 2) {
             arg0->unkC = 4;
-            D_089CC434->vfunc_34(0xC, (s32)arg0->unk10, -1, 0, 0, 1);
-            D_089CC434->vfunc_34(0xD, (s32)arg0->unk14, -1, 0, 0, 1);
+            D_089CC434->vfunc_34(0xC, arg0->unk10, -1, 0, 0, 1);
+            D_089CC434->vfunc_34(0xD, arg0->unk14, -1, 0, 0, 1);
             memset(arg0->unk94C, 0, sizeof(Unk09A44C60_94C));
             func_088BF858(arg0, 0);
         } else if (r == 1) {

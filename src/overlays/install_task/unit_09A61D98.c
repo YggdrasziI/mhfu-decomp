@@ -1,6 +1,7 @@
 /* unit_09A61D98: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61D98_install_task.
  */
+#include "unk_queue.h"
 #include "unk_sound.h"
 
 /* Periodic callback (its address is given to func_08804678): every 600000 us of
@@ -33,13 +34,13 @@ typedef struct {
 
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D94 *D_08A62D94;
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern u8 D_09A62328_install_task[];
 
 extern u64 sceKernelGetSystemTimeWide(void);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
-extern void func_088B97A0(char *);
+extern void func_088B97A0(Unk089CC434 *);
 
 #define SOUND(n) func_08883988(D_08A62D8C, 7, (n), 0, 0, 0, 0, 0, 0)
 

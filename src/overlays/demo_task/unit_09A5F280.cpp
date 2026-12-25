@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F420, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_demo_task.
  */
+#include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -13,8 +14,6 @@ typedef unsigned short u16;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual s32 vfunc_18(u16); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, s32, s32, s32); virtual s32 vfunc_38(); } V38_0;
-
 struct C { void m(); };
 typedef void (C::*PMF)();
 
@@ -22,7 +21,7 @@ extern "C" {
 
 extern F2 D_09A61B80_demo_task;
 extern f32 D_09A61B88_demo_task;
-extern V38_0 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
@@ -47,7 +46,7 @@ void func_09A5F280_demo_task(char *arg0) {
         if (buf == 0) {
             return;
         }
-        D_089CC434->vfunc_34(D_09C1AE80[D_08A631A0->unkF7A574], buf, -1, 0, 0, 1);
+        D_089CC434->vfunc_34(D_09C1AE80[D_08A631A0->unkF7A574], (void *)buf, -1, 0, 0, 1);
         (*(s32 *)(arg0 + 0x1C))++;
         break;
     case 1:

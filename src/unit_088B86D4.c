@@ -3,12 +3,14 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_queue.h"
+
 typedef int s32;
 
 extern int sceKernelStopModule(s32, s32, void *, int *, void *);
 extern int sceKernelUnloadModule(s32);
 
-void func_088B86D4(s32 arg0, s32 arg1) {
+void func_088B86D4(Unk089CC434 *arg0, s32 arg1) {
     s32 sp1C;
 
     if (arg1 > 0) {

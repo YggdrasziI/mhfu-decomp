@@ -3,17 +3,16 @@
  * Bounds (hypothesis): 2 functions between code still in assembly: a tail call
  * through a vtable and the function after it (symbol sizes in symbol_addrs.txt).
  */
+#include "unk_queue.h"
 #include "unk_quest.h"
 #pragma exceptions off
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct V38 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual s32 vfunc_38(); } V38;
-
 extern "C" {
 
-extern V38 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A62C7C *D_08A62C7C;
 
 extern u8 *func_08869774(Unk08A62C7C *, s32);

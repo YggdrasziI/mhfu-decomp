@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_queue.h"
 #include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_draw.h"
@@ -12,11 +13,9 @@
 
 typedef int s32;
 
-typedef struct V18 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); } V18;
-
 extern "C" {
 
-extern V18 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A62C40 *D_08A62C40;
 extern Unk08A62C64 *D_08A62C64;
 extern Unk08A631A8 *D_08A631A8;

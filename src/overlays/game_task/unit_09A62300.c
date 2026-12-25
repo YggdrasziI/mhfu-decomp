@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62300_game_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_draw.h"
 #include "unk_parts.h"
@@ -31,7 +32,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09C121B0_game_task;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBE0 *D_089CBBE0;
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 
 extern void func_09A62640_game_task(Unk09A44C5C *);
 extern void func_088CD230(Unk09A4F06C *);
@@ -135,7 +136,7 @@ void func_09A62300_game_task(Unk09A44C5C *p)
         break;
     case 3:
         func_088832B4(D_08A62D8C, 0, 0);
-        *(u8 *)(D_089CC434 + 0x2FBDC) = 1;
+        D_089CC434->unk2FBDC = 1;
         p->unk0.unk11 = 1;
         p->unk0.unk18 = 7;
         break;

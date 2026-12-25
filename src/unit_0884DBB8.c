@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_queue.h"
 #include "unk_pad.h"
 #include "unk_save.h"
 
@@ -27,22 +28,22 @@ extern char D_0899A170[];
 extern char *func_08851680(char *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088BFEF8(Unk09A44C60 *, char *);
-extern void func_088B8A58(char *);
+extern void func_088B8A58(Unk089CC434 *);
 
-void func_0884DBB8(char *arg0) {
+void func_0884DBB8(Unk089CC434 *arg0) {
     char *p;
     s32 msg;
     s32 sub;
     char *a;
 
-    switch (*(s32 *)(arg0 + 0x2FBE4)) {
+    switch (arg0->unk2FBE4) {
     case 0:
         p = (char *)D_09A44C60;
         if (*(u8 *)(p + 0x970) == 0 && *(u8 *)(p + 0x971) == 0 &&
-            *(s32 *)(arg0 + 0x2FBE0) != 0) {
+            arg0->unk2FBE0 != 0) {
             *(u8 *)(D_089CC438 + 0x6ADDE) = 0;
-            if (*(u8 *)(arg0 + 0x2FBDC) != 0) {
-                switch (*(s32 *)(arg0 + 0x2FBE0)) {
+            if (arg0->unk2FBDC != 0) {
+                switch (arg0->unk2FBE0) {
                 case 1: sub = 0x41; msg = 0x40; break;
                 case 2: sub = 0x42; msg = 0x40; break;
                 case 3: sub = 0x43; msg = 0x40; break;
@@ -68,14 +69,14 @@ void func_0884DBB8(char *arg0) {
                 }
                 func_088BFEF8(D_09A44C60, D_089CC020);
                 D_08A62C64->unk17 = 1;
-                (*(s32 *)(arg0 + 0x2FBE4))++;
+                (arg0->unk2FBE4)++;
             }
         }
         break;
     case 1:
         if (D_09A44C60->unk971 == 0) {
-            *(s32 *)(arg0 + 0x2FBE4) = 0;
-            *(s32 *)(arg0 + 0x2FBE0) = 0;
+            arg0->unk2FBE4 = 0;
+            arg0->unk2FBE0 = 0;
             D_08A62C64->unk17 = 0;
         }
         break;

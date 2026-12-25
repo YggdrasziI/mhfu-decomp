@@ -8,6 +8,7 @@
  * Each loop has its own counter and flag: their declaration order sets the
  * registers.
  */
+#include "unk_queue.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -48,7 +49,7 @@ typedef struct Member {
 } Member;
 
 extern "C" {
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
@@ -245,7 +246,7 @@ void func_08898980(Unk09A0B544 *s) {
         func_0889E6A4((char *)&s->unk1B28[1]);
     }
     if ((bool)(D_08A631A0->unkF7A57C & 1) != 0) {
-        if (*(u8 *)(D_089CC434 + 0x2930C) != 0) {
+        if (D_089CC434->unk2930C != 0) {
             if (sceWlanGetSwitchState() != 1) {
                 D_09A0B544->unk1AFC = 1;
             }

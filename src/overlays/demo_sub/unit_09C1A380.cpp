@@ -1,6 +1,7 @@
 /* unit_09C1A380: 0x09C1A380-0x09C1A510, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1A380_demo_sub.
  */
+#include "unk_queue.h"
 #include "unk_draw.h"
 
 /* func_09C1A380_demo_sub: movie stream state machine step, overlay demo_sub.ovl (ULES01213). */
@@ -10,21 +11,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef struct V434 {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24(u16);
-    virtual void vfunc_28(char *, s32);
-    virtual void vfunc_2C();
-    virtual void vfunc_30(s32);
-} V434;
-
-extern V434 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A62C40 *D_08A62C40;
 extern s32 D_08A62C4C;
 extern "C" {

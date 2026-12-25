@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_files.h"
 #include "unk_objects.h"
@@ -24,11 +25,9 @@ typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual s32 vfunc_38(); } V38_0;
-
 extern "C" {
 
-extern V38_0 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62C7C *D_08A62C7C;
@@ -50,7 +49,7 @@ extern s32 func_088DCA10(Unk09A4F0C4 *, s32);
 extern u8 func_09A62F50_game_task(Unk09A44C5C *);
 extern s32 func_0883F0CC(Unk089CBBEC *);
 extern u16 func_08871444(Unk08A62C7C *);
-extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern void func_08870D40(Unk08A62C7C *);

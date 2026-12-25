@@ -1,6 +1,7 @@
 /* unit_09A96768: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A96768_download_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
@@ -35,16 +36,6 @@ struct Task {
     s32 unk40;          /* 0x40 */
 };
 
-struct Files {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20(s32, s32, s32);
-};
-
 struct Pad {
     u32 time;
     u32 buttons;
@@ -56,7 +47,7 @@ struct Pad {
 extern "C" {
 
 extern Unk089CC01C *D_089CC01C;
-extern Files *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A62C40 *D_08A62C40;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -88,8 +79,8 @@ extern void func_088ADDBC(Unk09A1FDDC *);
 extern s32 func_088ADE38(Unk09A1FDDC *);
 extern void func_088ADE7C(Unk09A1FDDC *);
 extern s32 func_088ADEAC(Unk09A1FDDC *);
-extern void func_088B96D8(Files *, s32, s32);
-extern void func_088B97A0(Files *);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
+extern void func_088B97A0(Unk089CC434 *);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA5BC(s32, s32, s32, s32);
@@ -233,8 +224,8 @@ extern "C" void func_09A96768_download_task(Task *self) {
         D_09BA4CFC_download_task = func_08898694(D_09A0B540, 0xC, 0x24000);
         func_088BA760(D_09A44C60, 0, 0);
         store = D_09A44C60;
-        D_089CC434->vfunc_20(0xC, (s32)store->unk10, -1);
-        D_089CC434->vfunc_20(0xD, (s32)store->unk14, -1);
+        D_089CC434->vfunc_20(0xC, store->unk10, -1);
+        D_089CC434->vfunc_20(0xD, store->unk14, -1);
         func_09A6AFF8_download_task(D_09AA80C0_download_task, 1);
         D_08A62C40->unk801A0 = 1;
         func_09A687D0_download_task();

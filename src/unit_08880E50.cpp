@@ -4,6 +4,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_queue.h"
 #include "unk_sound.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
@@ -13,13 +14,11 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-typedef struct V18_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual u32 vfunc_18(u16); } V18_0;
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D84 *D_08A62D84;
-extern V18_0 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern u8 func_0887FE3C(Unk08A62D84 *, s32);
 extern u16 func_0887FDF4(Unk08A62D84 *, s32);
 extern u16 func_0887FE24(Unk08A62D84 *, s32);

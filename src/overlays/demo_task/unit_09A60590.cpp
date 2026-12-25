@@ -1,6 +1,7 @@
 /* unit_09A60590: 0x09A60590-0x09A609F0, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A60590_demo_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_sound.h"
@@ -14,11 +15,9 @@ typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 v[3]; } F3;
 
-typedef struct V38 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(s32, s32, s32, s32, s32, s32); virtual s32 vfunc_38(); } V38;
-
 extern "C" {
 
-extern V38 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC01C *D_089CC01C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
@@ -89,7 +88,7 @@ void func_09A60590_demo_task(char *arg0) {
         if (p == 0) {
             return;
         }
-        D_089CC434->vfunc_34(0x29, p, -1, 0, 0, 1);
+        D_089CC434->vfunc_34(0x29, (void *)p, -1, 0, 0, 1);
         switch (D_08A631A0->unkF7A574) {
         case 1:
             *(s32 *)(arg0 + 0x2C) = 0;

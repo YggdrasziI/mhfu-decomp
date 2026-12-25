@@ -1,6 +1,7 @@
 /* unit_09A66C38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66C38_arcade_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_text.h"
 #include "unk_objects.h"
@@ -27,22 +28,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual s32 v38();
-};
-
 extern "C" {
 
 extern Unk089CC01C *D_089CC01C;
@@ -53,7 +38,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern char *D_09CFBC28;
 extern u16 D_089B7EE8;
 extern Unk089CBBEC *D_089CBBEC;
-extern VObj *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A631A8 *D_08A631A8;
 extern s32 D_08A62C74;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -90,7 +75,7 @@ extern void func_088277DC(Unk089CBBEC *, char *);
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(Unk08A631A8 *, s8);
-extern void func_088B871C(VObj *);
+extern void func_088B871C(Unk089CC434 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09A6B100_arcade_task(char *);
 extern void func_09A6B390_arcade_task(char *);
@@ -270,7 +255,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
     if (*(u8 *)(arg0 + 0xC4) != 0) {
         switch (*(s32 *)(arg0 + 0xC8)) {
         case 0:
-            if (D_089CC434->v38() == 0) {
+            if (D_089CC434->vfunc_38() == 0) {
                 *(s32 *)(arg0 + 0xC8) += 1;
             }
             break;

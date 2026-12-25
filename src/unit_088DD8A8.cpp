@@ -12,6 +12,7 @@
  * C++: virtual calls. Optimized for speed (unrolled loop; the loop over
  * entries 0x15-0x2A is written `i <= 42`).
  */
+#include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_files.h"
 #include "unk_quest.h"
@@ -25,32 +26,15 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Mgr {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual s32 vfunc_18(u16);
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34(u16, s32, s32, s32, s32 *, s32);
-    virtual s32 vfunc_38();
-    virtual s32 vfunc_3C(u16);
-};
-
 extern "C" {
 
-extern Mgr *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A0B540 *D_09A0B540;
 
 extern s32 func_08898694(Unk09A0B540 *, s32, s32);
-extern void func_088B87B0(Mgr *, u8);
+extern void func_088B87B0(Unk089CC434 *, u8);
 extern void func_088DD7C4(Unk09A4F0D0_0 *);
 extern s32 func_088DE4BC(Unk09A4F0D0 *);
 extern void func_088DE520(Unk09A4F0D0 *);
@@ -137,7 +121,7 @@ static inline u32 table_take(Unk09A4F0D0 *t, u32 size) {
 void func_088DDBD8(Unk09A4F0D0 *arg0, s32 arg1, u16 arg2, s32 arg3) {
     Unk09A4F0D0_0 *e;
     s32 size;
-    s32 own;
+    u8 own;
 
     size = D_089CC434->vfunc_18(arg2);
     if (arg3 != 0) {
@@ -155,7 +139,7 @@ void func_088DDBD8(Unk09A4F0D0 *arg0, s32 arg1, u16 arg2, s32 arg3) {
         own = 0;
     }
     e->unk8 = 0;
-    D_089CC434->vfunc_34(arg2, e->unk4, -1, own, &e->unk8, 1);
+    D_089CC434->vfunc_34(arg2, (void *)e->unk4, -1, own, &e->unk8, 1);
     e->unk0 |= 1;
     e->unk2 = arg2;
 }

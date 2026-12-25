@@ -8,6 +8,7 @@
  *
  * C++: the flag tests are bool conversions, and one virtual call.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_files.h"
 #include "unk_sound.h"
@@ -34,13 +35,11 @@ typedef struct Rec {
     u16 unk8;
 } Rec;
 
-typedef struct V38 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual s32 vfunc_38(); } V38;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CC01C *D_089CC01C;
-extern V38 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C7C *D_08A62C7C;

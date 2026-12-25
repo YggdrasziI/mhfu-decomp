@@ -1,6 +1,7 @@
 /* unit_09C1A130: 0x09C1A130-0x09C1A248, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1A130_demo_sub.
  */
+#include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -14,12 +15,10 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual s32 vfunc_18(u16); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, s32, s32, s32); virtual s32 vfunc_38(); } V38_0;
-
 extern "C" {
 
 extern u16 D_09C1AE80_demo_sub[];
-extern V38_0 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A0B540 *D_09A0B540;
@@ -33,7 +32,7 @@ u8 func_09C1A130_demo_sub(char *arg0) {
     r = 0;
     switch (*(s32 *)(arg0 + 0x4)) {
     case 0:
-        D_089CC434->vfunc_34(D_09C1AE80_demo_sub[D_08A631A0->unkF7A574], func_08898898(D_09A0B540, 0), -1, 0, 0, 1);
+        D_089CC434->vfunc_34(D_09C1AE80_demo_sub[D_08A631A0->unkF7A574], (void *)func_08898898(D_09A0B540, 0), -1, 0, 0, 1);
         (*(s32 *)(arg0 + 0x4))++;
         break;
     case 1:

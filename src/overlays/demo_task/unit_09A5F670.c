@@ -1,6 +1,7 @@
 /* unit_09A5F670: 0x09A5F670-0x09A5F860, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F670_demo_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_text.h"
@@ -24,7 +25,7 @@ extern F2 D_09A61BB0_demo_task;
 extern f32 D_09A61BB8_demo_task;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC01C *D_089CC01C;
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09A0B540 *D_09A0B540;
@@ -34,7 +35,7 @@ extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832548(Unk089CBBEC *, s32);
 extern void func_0884D790(Unk089CC01C *, short, s32);
-extern void func_088B97A0(char *);
+extern void func_088B97A0(Unk089CC434 *);
 extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern s32 func_088BE550(Unk09A44C60 *);

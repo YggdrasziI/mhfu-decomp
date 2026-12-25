@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6F7E8_lobby_task.
  * Owns the pointer to member at 0x09B03620 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_parts.h"
@@ -24,22 +25,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct V {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual s32 vfunc_38();
-};
-
 struct C {
     void func_09A71338_lobby_task();
 };
@@ -48,7 +33,7 @@ typedef void (C::*PMF)();
 extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC01C *D_089CC01C;
-extern V *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C60 *D_08A62C60;
 extern Unk08A62C7C *D_08A62C7C;
@@ -74,7 +59,7 @@ extern s32 func_08898898(Unk09A0B540 *, s32);
 extern void func_08898948(Unk09A0B544 *);
 extern void func_088ADE7C(Unk09A1FDDC *);
 extern s32 func_088ADEAC(Unk09A1FDDC *);
-extern void func_088B871C(V *);
+extern void func_088B871C(Unk089CC434 *);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 extern void func_088DBE70(Unk09A4F0C4 *, s32);

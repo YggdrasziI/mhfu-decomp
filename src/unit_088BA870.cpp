@@ -7,6 +7,7 @@
  * A save/load menu state machine (+0xC); the yes/no question block is a
  * static inline helper used five times.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
@@ -18,13 +19,11 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual s32 vfunc_38(); } V38_0;
-
 extern "C" {
 
 typedef struct Pair { u16 a; u16 b; } Pair;
 
-extern V38_0 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CC01C *D_089CC01C;
 extern Unk09A1FDDC *D_09A1FDDC;

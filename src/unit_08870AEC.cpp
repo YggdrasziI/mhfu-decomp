@@ -6,6 +6,7 @@
  * C++: virtual calls. Optimized for speed: divisions by a constant are
  * multiplications.
  */
+#include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_quest.h"
 #include "unk_save.h"
@@ -15,13 +16,11 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual s32 vfunc_18(u16); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, s32, s32, s32); virtual s32 vfunc_38(); } V38_0;
-
 extern "C" {
 
 extern u16 **D_089A7CE8[];
 extern char D_08A5C440;
-extern V38_0 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk09A44C60 *D_09A44C60;
 
@@ -64,7 +63,7 @@ u8 func_08870AEC(Unk08A62C7C *arg0, u16 arg1, char *arg2) {
             row += id % 100;
             file = *row;
             if (arg0->unk714 != file) {
-                D_089CC434->vfunc_34(file, func_08898694(D_09A0B540, 0x17, 0x6800), -1, 0, 0, 1);
+                D_089CC434->vfunc_34(file, (void *)func_08898694(D_09A0B540, 0x17, 0x6800), -1, 0, 0, 1);
                 arg0->unk714 = file;
                 (arg0->unk716)++;
             } else {

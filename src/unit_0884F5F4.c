@@ -3,15 +3,17 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_queue.h"
+
 typedef int s32;
 
 extern char D_0899A1B8;
 extern int sprintf(char *, char *, ...);
-extern void func_0884F670(s32, s32);
+extern void func_0884F670(Unk089CC434 *, s32);
 extern int sceIoDclose(s32);
 extern s32 sceIoDopen(char *);
 
-void func_0884F5F4(s32 arg0, s32 arg1) {
+void func_0884F5F4(Unk089CC434 *arg0, s32 arg1) {
     char sp10[0x40];
     s32 temp_v0;
 

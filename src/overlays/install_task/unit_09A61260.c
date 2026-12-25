@@ -1,6 +1,7 @@
 /* unit_09A61260: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61260_install_task.
  */
+#include "unk_queue.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -28,7 +29,7 @@ typedef struct {
 } Task;
 
 extern u8 D_09A62320_install_task[][4];
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
@@ -61,7 +62,7 @@ void func_09A61260_install_task(Task *o) {
         func_09A618E8_install_task(o, i * 0x3A + 8, 0x9C,
                                    D_09A62320_install_task[i & 1][o->frame] + (i == 7 ? 4 : 0));
     }
-    if (*(u8 *)(D_089CC434 + 0x2930C) != 0) {
+    if (D_089CC434->unk2930C != 0) {
         Unk089CBBEC *g = D_089CBBEC;
 
         g->unk534 = 0xB;

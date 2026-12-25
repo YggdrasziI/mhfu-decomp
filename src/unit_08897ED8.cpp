@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_empty.h"
@@ -32,7 +33,7 @@ extern char D_089BAC20;
 extern Unk089CBBE0 *D_089CBBE0;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBE8 *D_089CBBE8;
-extern s32 D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A62C40 *D_08A62C40;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk08A62C54 *D_08A62C54;
@@ -150,11 +151,11 @@ Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
         }
         temp_a0 = (int) &arg0->unk94200;
         if (temp_a0 != 0) {
-            *(char **)arg0->unk94200 = &D_089BABAC;
+            *(char **)&arg0->unk94200 = &D_089BABAC;
             if (temp_a0 != 0) {
-                *(char **)arg0->unk94200 = &D_089BAAA8;
+                *(char **)&arg0->unk94200 = &D_089BAAA8;
                 if (temp_a0 != 0) {
-                    *(char **)arg0->unk94200 = &D_089BAC20;
+                    *(char **)&arg0->unk94200 = &D_089BAC20;
                 }
             }
             if (&arg0->unk94200 != 0) {

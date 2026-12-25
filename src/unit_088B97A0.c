@@ -3,10 +3,12 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_queue.h"
+
 typedef signed char s8;
 typedef int s32;
 
-void func_088B97A0(char *arg0) {
-    *(s8 *)(arg0 + 0x2930C) = 0;
-    *(s32 *)(arg0 + 0x29308) = 0;
+void func_088B97A0(Unk089CC434 *arg0) {
+    arg0->unk2930C = 0;
+    arg0->unk29308 = 0;
 }

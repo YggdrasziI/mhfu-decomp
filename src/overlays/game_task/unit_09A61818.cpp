@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A61818_game_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_result.h"
 #include "unk_parts.h"
@@ -25,11 +26,9 @@ typedef unsigned char u8;
 typedef float f32;
 struct C { void func_09A61B78_game_task(); };
 typedef void (C::*PMF)();
-typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual s32 vfunc_38(); } V38_0;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
@@ -68,9 +67,9 @@ extern "C" void func_09A61818_game_task(Unk09A44C5C *arg0) {
         }
         break;
     case 2:
-        if (((V38_0 *)D_089CC434)->vfunc_38() == 0) {
+        if (D_089CC434->vfunc_38() == 0) {
             func_088906DC(D_08A631A0);
-            *(D_089CC434 + 0x30000 - 0x424) = 0;
+            D_089CC434->unk2FBDC = 0;
             func_09C2B9A8(D_09CFBC28, 1);
             arg0->unk34 = arg0->unk34 + 1;
         }

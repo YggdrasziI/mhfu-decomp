@@ -1,6 +1,7 @@
 /* unit_09A5FAB8: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FAB8_install_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_empty.h"
@@ -22,23 +23,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
-
-struct Files {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual s32 size(u16 i);                                    /* 0x1C */
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void load(u16 i, char *dst, s32, s32, s32, s32);    /* 0x34 */
-    virtual s32 busy();                                         /* 0x38 */
-    virtual s32 loading(s32 i);                                 /* 0x3C */
-};
 
 struct SaveFile {       /* SceUtilitySavedataFileData layout */
     void *buf;
@@ -145,7 +129,7 @@ extern char D_09A622D8_install_task[];
 extern char D_09A622E8_install_task[];
 extern Unk089CBBE8 *D_089CBBE8;
 extern Unk089CC01C *D_089CC01C;
-extern Files *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
@@ -156,7 +140,7 @@ extern void *memset(void *, s32, u32);
 extern int strcpy(char *, char *);
 extern int sprintf(char *, char *, ...);
 extern s32 func_08816638(Unk089CBBE8 *, char *, s32, char *);
-extern int func_0884F3FC(void *, u16);
+extern int func_0884F3FC(Unk089CC434 *, u16);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08804678(s32, void (*)(s32, struct Task *), struct Task *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
@@ -164,8 +148,8 @@ extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_08898748(Unk09A0B540 *, s32);
-extern void func_088B96D8(Files *, s32, s32);
-extern void func_088B97A0(Files *);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
+extern void func_088B97A0(Unk089CC434 *);
 extern void func_088BA2E0(s32, s32, s32, s32);
 extern void func_088BA494(s32, s32, u16);
 extern void func_088BA5BC(s32, s32, s32, s32);
@@ -243,7 +227,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         o->info.normal = o->entries;
         for (i = 0; i < o->count; i++) {
             if (func_0884F3FC(D_089CC434, i) != 0) {
-                s64 size = D_089CC434->size(i);
+                s64 size = D_089CC434->vfunc_1C(i);
 
                 if (o->entries[o->info.num].size + size > 0x370000) {
                     o->info.num++;
@@ -372,7 +356,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         func_088BFE54(D_09A44C60, D_09A44C60->unk18.base.result);
         func_088B97A0(D_089CC434);
         func_08898748(D_09A0B540, 0x19);
-        *((u8 *)D_089CC434 + 0x2FBCC) = 1;
+        D_089CC434->unk2FBCC = 1;
         func_08804678(1, 0, 0);
         func_08882B58(D_08A62D8C, 0, 10);
         o->state = 9;
@@ -397,12 +381,12 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         func_08804678(1, func_09A61D98_install_task, o);
         o->icon = func_08898694(D_09A0B540, 0x19, 0x7000);
         o->pic = func_08898694(D_09A0B540, 0x19, 0x3E800);
-        D_089CC434->load(0xE, o->icon, -1, 0, 0, 1);
-        D_089CC434->load(0xD, o->pic, -1, 0, 0, 1);
+        D_089CC434->vfunc_34(0xE, o->icon, -1, 0, 0, 1);
+        D_089CC434->vfunc_34(0xD, o->pic, -1, 0, 0, 1);
         o->total = 0;
         for (i = 0; i < o->count; i++) {
             if (func_0884F3FC(D_089CC434, i) != 0) {
-                o->total += D_089CC434->size(i);
+                o->total += D_089CC434->vfunc_1C(i);
             }
         }
         o->done = 0;
@@ -410,8 +394,8 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         o->state = 13;
     }
     case 13:
-        if (D_089CC434->busy() == 0) {
-            *((u8 *)D_089CC434 + 0x2FBCC) = 0;
+        if (D_089CC434->vfunc_38() == 0) {
+            D_089CC434->unk2FBCC = 0;
             memset(&o->param, 0, 0x600);
             o->param.size = 0x600;
             o->param.language = 0;
@@ -501,13 +485,13 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         }
         for (;;) {
             if ((exists(o->file) ^ 1) == 0) {
-        size = D_089CC434->size(o->file);
+        size = D_089CC434->vfunc_1C(o->file);
         if (o->fill + size > 0x370000) {
             o->state = 17;
             break;
         }
-        if (*(u16 *)((char *)(*(s32 *)((char *)D_089CC434 + 0x1008) * 0x20) + (s32)D_089CC434 + 4) == 0) {
-            D_089CC434->load(o->file, o->pos, -1, 0, 0, 1);
+        if (D_089CC434->unk4[D_089CC434->unk1008].unk0 == 0) {
+            D_089CC434->vfunc_34(o->file, o->pos, -1, 0, 0, 1);
             o->fill += size;
             o->pos += size;
             o->done += size;
@@ -520,7 +504,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         break;
     }
     case 17:
-        if (D_089CC434->busy() == 0) {
+        if (D_089CC434->vfunc_38() == 0) {
             char *m = (char *)D_09A44C60;
 
             if (*(u8 *)(m + 0x970) == 0) {
@@ -580,7 +564,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         break;
     case 19:
         if (o->file == o->count) {
-            if (D_089CC434->busy() == 0) {
+            if (D_089CC434->vfunc_38() == 0) {
                 char *m = (char *)D_09A44C60;
 
                 if (*(u8 *)(m + 0x970) == 0) {
@@ -605,7 +589,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         if (o->f679 != 0) {
             func_088B97A0(D_089CC434);
             func_08898748(D_09A0B540, 0x19);
-            *((u8 *)D_089CC434 + 0x2FBCC) = 1;
+            D_089CC434->unk2FBCC = 1;
             func_08882B58(D_08A62D8C, 0, 10);
             func_08804678(1, 0, 0);
             ret = 2;
@@ -641,7 +625,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         }
         break;
     case 11:
-        if (D_089CC434->busy() == 0 && D_09A44C60->unk970 == 0) {
+        if (D_089CC434->vfunc_38() == 0 && D_09A44C60->unk970 == 0) {
             o->state = 8;
         }
         break;

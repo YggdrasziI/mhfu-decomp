@@ -5,6 +5,7 @@
  *
  * C++: virtual calls on D_089CC434.
  */
+#include "unk_queue.h"
 #include "unk_files.h"
 #include "unk_sound.h"
 #pragma optimize_for_size off
@@ -14,13 +15,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual s32 vfunc_18(u16); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, s32, s32, s32); } V34;
-
 extern "C" {
 
 extern Unk08A62D84 *D_08A62D84;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern V34 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 
 extern s32 func_0887FDDC(Unk08A62D84 *, s32);
 extern s32 func_088DE014(Unk09A4F0D0 *, u16);
@@ -47,7 +46,7 @@ void func_08881CE0(Unk08A62D8C *arg0) {
         for (i = 0; i < base->unk14; i++) {
             v = func_088DE014(D_09A4F0D0, base->unk0[i]);
             if (v == -1) {
-                D_089CC434->vfunc_34(base->unk0[i], pos, -1, 0, 0, 1);
+                D_089CC434->vfunc_34(base->unk0[i], (void *)pos, -1, 0, 0, 1);
                 base->unk18[i] = pos;
                 pos += D_089CC434->vfunc_18(base->unk0[i]);
             } else {
@@ -65,7 +64,7 @@ void func_08881CE0(Unk08A62D8C *arg0) {
             size = func_0887FFE0(D_08A62D84, base->unk18[i]);
             v = func_088DE014(D_09A4F0D0, base->unk8[i]);
             if (v == -1) {
-                D_089CC434->vfunc_34(base->unk8[i], pos, size, 0, 0, 1);
+                D_089CC434->vfunc_34(base->unk8[i], (void *)pos, size, 0, 0, 1);
                 pos += size;
             } else {
                 pos += func_088DDD9C(D_09A4F0D0, pos, v, -1);
@@ -77,7 +76,7 @@ void func_08881CE0(Unk08A62D8C *arg0) {
         func_0887FCEC(D_08A62D84, base->unk12, base->unk8[0]);
         v = func_088DE014(D_09A4F0D0, base->unk10);
         if (v == -1) {
-            D_089CC434->vfunc_34(base->unk10, func_0887FDC4(D_08A62D84, base->unk12), -1, 0, 0, 1);
+            D_089CC434->vfunc_34(base->unk10, (void *)func_0887FDC4(D_08A62D84, base->unk12), -1, 0, 0, 1);
         } else {
             func_088DDD9C(D_09A4F0D0, func_0887FDC4(D_08A62D84, base->unk12), v, -1);
         }

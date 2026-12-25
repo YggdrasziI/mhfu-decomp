@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_queue.h"
 #include "unk_files.h"
 
 /* func_0884E7FC (ULES01213)
@@ -16,12 +17,12 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern s32 func_0884E858(char *, u32, s32);
+extern s32 func_0884E858(Unk089CC434 *, u32, s32);
 
-s32 func_0884E7FC(char *p, char *req) {
+s32 func_0884E7FC(Unk089CC434 *p, Unk089CC434_4 *req) {
     if (D_09A4F0D0->unk214 != 0 ||
         (D_09A4F0D0->unk214 == 0 &&
-         func_0884E858(p, *(u32 *)(req + 4) + *(u32 *)(req + 0xC), *(s32 *)(req + 8)) == 0)) {
+         func_0884E858(p, req->unk4 + req->unkC, req->unk8) == 0)) {
         return 1;
     }
     return 0;

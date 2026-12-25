@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_queue.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_text.h"
@@ -140,7 +141,7 @@ static inline u16 getcol(s32 fl) {
     return c;
 }
 
-void func_088B8A58(char *arg0) {
+void func_088B8A58(Unk089CC434 *arg0) {
     PktD d;
     PktC c;
     Tex tex;
@@ -159,7 +160,7 @@ void func_088B8A58(char *arg0) {
     s16 v;
     char *s;
 
-    if (*(u8 *)(arg0 + 0x2930C) == 0) {
+    if (arg0->unk2930C == 0) {
         return;
     }
     d.nVtx = 0;
@@ -207,7 +208,7 @@ void func_088B8A58(char *arg0) {
     d.w[8] = 0xC4000020;
     submitD(D_08A62C40, &d, 2);
 
-    fl = *(s32 *)(arg0 + 0x29308);
+    fl = arg0->unk29308;
     if ((s32)((fl & 4) != 0) == 0) {
         col = getcol(fl);
         c.w[0] = 0;
@@ -222,15 +223,15 @@ void func_088B8A58(char *arg0) {
     s = (char *)D_08A631A0;
     x = *(s32 *)(s + 0xF7A574);
     if (*(s32 *)(s + 0xF7A554) & 1) {
-        n = ++*(s32 *)(arg0 + 0x29310);
+        n = ++arg0->unk29310;
         if (n & 1) {
-            *(s32 *)(arg0 + 0x29310) = n + 1;
+            arg0->unk29310 = n + 1;
         }
-        if (*(s32 *)(arg0 + 0x29310) >= 0xC) {
-            *(s32 *)(arg0 + 0x29310) -= 0xC;
+        if (arg0->unk29310 >= 0xC) {
+            arg0->unk29310 -= 0xC;
         }
     }
-    k = *(s32 *)(arg0 + 0x29310);
+    k = arg0->unk29310;
     p = D_089B2AD4[x];
     y = D_089B2AF0[x];
     d.w[0] = 0xC2000001;
@@ -267,7 +268,7 @@ void func_088B8A58(char *arg0) {
         }
     }
 
-    if ((s32)((*(s32 *)(arg0 + 0x29308) & 1) != 0) != 0) {
+    if ((s32)((arg0->unk29308 & 1) != 0) != 0) {
         pos = *(Pt *)&D_089B2B30;
         s = (char *)D_089CBBEC;
         *(u8 *)(s + 0x534) = 9;
@@ -276,10 +277,10 @@ void func_088B8A58(char *arg0) {
         func_08832B98(D_089CBBEC, 1);
         func_08842F70(D_089CBBEC, pos.x, pos.y, 1.5f, 1);
     }
-    if ((s32)((*(s32 *)(arg0 + 0x29308) & 2) != 0) != 0) {
-        x = (0x1E0 - func_08890E48(D_08A631A8, *(char **)(arg0 + 0x29314)) * 8) / 2;
+    if ((s32)((arg0->unk29308 & 2) != 0) != 0) {
+        x = (0x1E0 - func_08890E48(D_08A631A8, arg0->unk29314) * 8) / 2;
         func_08890E08(D_08A631A8, 0);
         func_08890DE8(D_08A631A8, 0x10, 0x10);
-        func_0889198C(D_08A631A8, (s16)x, 0x84, 1, 0, *(char **)(arg0 + 0x29314), 2, 2);
+        func_0889198C(D_08A631A8, (s16)x, 0x84, 1, 0, arg0->unk29314, 2, 2);
     }
 }

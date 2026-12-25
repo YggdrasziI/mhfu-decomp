@@ -1,6 +1,7 @@
 /* unit_09A5F6C0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6C0_arcade_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_files.h"
@@ -67,22 +68,6 @@ struct C {
     void func_09A67DD0_arcade_task();
 };
 
-struct Mgr {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual s32 v18(u16);
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34(u16, s32, s32, s32, s32, s32);
-    virtual s32 v38();
-};
-
 struct Obj {
     virtual void v08();
     virtual void v0C();
@@ -101,7 +86,7 @@ struct Obj {
 extern "C" {
 
 extern u16 D_09A6E518_arcade_task[];
-extern Mgr *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk09A0B540 *D_09A0B540;
 extern u16 D_089B7F0A;
 extern Unk089CC01C *D_089CC01C;
@@ -120,8 +105,8 @@ extern u8 func_08881970(Unk08A62D8C *);
 extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern void func_088865B0(Unk08A62D94 *, s32);
 extern s32 func_08898694(Unk09A0B540 *, s32, s32);
-extern void func_088B96D8(Mgr *, s32, s32);
-extern void func_088B97A0(Mgr *);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
+extern void func_088B97A0(Unk089CC434 *);
 extern Obj *func_088DB608(Unk09A4F0C4 *, s32);
 extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
@@ -167,12 +152,12 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
             o->w614 &= ~0x400;
             o->w1F4 = 0x800;
             o->v24(0x2B9, o->v20(0x2B9), -1);
-            D_089CC434->v34(0x23, func_08898694(D_09A0B540, 0xF, 0x51500), -1, 0, 0, 1);
+            D_089CC434->vfunc_34(0x23, (void *)func_08898694(D_09A0B540, 0xF, 0x51500), -1, 0, 0, 1);
             self->state++;
         }
         break;
     case 3:
-        if (D_089CC434->v38() == 0) {
+        if (D_089CC434->vfunc_38() == 0) {
             self->state++;
         }
         break;
@@ -215,18 +200,18 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
         if ((u8)func_08881970(D_08A62D8C) == 0) {
             u16 id = D_09A6E518_arcade_task[D_08A631A0->unkF7A574];
 
-            D_089CC434->v34(id, func_08898694(D_09A0B540, 4, D_089CC434->v18(id)), -1, 0, 0, 1);
+            D_089CC434->vfunc_34(id, (void *)func_08898694(D_09A0B540, 4, D_089CC434->vfunc_18(id)), -1, 0, 0, 1);
             self->state++;
         }
         break;
     case 10:
-        if (D_089CC434->v38() == 0) {
-            D_089CC434->v34(0x14EA, func_08898694(D_09A0B540, 0x10, D_089CC434->v18(0x14EA)), -1, 0, 0, 1);
+        if (D_089CC434->vfunc_38() == 0) {
+            D_089CC434->vfunc_34(0x14EA, (void *)func_08898694(D_09A0B540, 0x10, D_089CC434->vfunc_18(0x14EA)), -1, 0, 0, 1);
             self->state++;
         }
         break;
     case 11:
-        if (D_089CC434->v38() == 0) {
+        if (D_089CC434->vfunc_38() == 0) {
             self->state++;
         }
         break;

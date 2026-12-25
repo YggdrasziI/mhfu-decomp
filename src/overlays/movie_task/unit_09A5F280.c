@@ -32,7 +32,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern char *D_09C1C0C8;
 extern s32 __ptmf_test(f32 *);
 extern s32 sceKernelSetEventFlag(s32, u32);
-extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, s32);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern u8 func_08890284(char *, u16, s32);

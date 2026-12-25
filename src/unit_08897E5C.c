@@ -3,13 +3,15 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_queue.h"
+
 typedef short s16;
 typedef int s32;
 
 extern char D_089BAAA8;
 extern char D_089BABAC;
 extern char D_089BAC20;
-extern s32 D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern void func_0890BFA4(char **);
 
 char **func_08897E5C(char **arg0, s16 arg1) {

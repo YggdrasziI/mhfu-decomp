@@ -4,6 +4,8 @@
  * sceGeEdramGetAddr / sceGeEdramGetSize take no argument (pspsdk).
  */
 
+#include "unk_queue.h"
+
 typedef int s32;
 typedef unsigned int u32;
 
@@ -12,9 +14,9 @@ extern u32 sceGeEdramGetSize(void);
 extern char D_089B2A58;
 extern s32 sceKernelCreateSema(char *, s32, s32, s32, s32);
 
-void func_088B8548(char *arg0) {
-    *(s32 *)(arg0 + 0x29300) = (s32) sceGeEdramGetAddr();
-    *(s32 *)(arg0 + 0x29304) = (s32) (*(s32 *)(arg0 + 0x29300) + sceGeEdramGetSize());
-    *(s32 *)(arg0 + 0x29308) = 0;
-    *(s32 *)(arg0 + 0x2931C) = sceKernelCreateSema(&D_089B2A58, 0x100, 1, 1, 0);
+void func_088B8548(Unk089CC434 *arg0) {
+    arg0->unk29300 = (s32) sceGeEdramGetAddr();
+    arg0->unk29304 = (s32) (arg0->unk29300 + sceGeEdramGetSize());
+    arg0->unk29308 = 0;
+    arg0->unk2931C = sceKernelCreateSema(&D_089B2A58, 0x100, 1, 1, 0);
 }

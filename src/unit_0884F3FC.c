@@ -3,12 +3,14 @@
  * Bounds (hypothesis): 1 comparison of a 20-byte entry, between unrelated code.
  */
 
+#include "unk_queue.h"
+
 typedef unsigned short u16;
 
 extern int memcmp(void *a, void *b, int n);
 extern char D_08979804[][20];
 extern char D_089CC420[];
 
-int func_0884F3FC(void *unused, u16 i) {
+int func_0884F3FC(Unk089CC434 *unused, u16 i) {
     return memcmp(D_08979804[i], D_089CC420, 0x14) != 0;
 }

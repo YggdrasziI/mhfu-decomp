@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A66098_game_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_files.h"
 #include "unk_stage.h"
@@ -48,7 +49,7 @@ struct Mgr {
 
 extern "C" {
 
-extern Mgr *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A44C5C *D_09A44C5C;
@@ -65,7 +66,7 @@ extern void func_09A635D8_game_task(Unk09A44C5C *);
 extern s32 func_088DE7C8(Unk09A4F0D0 *);
 extern u16 func_088C7424(Unk09A4F060 *, u16, char *);
 extern s32 func_088564F8(Unk089CC438 *);
-extern void func_088B87B0(Mgr *, u8);
+extern void func_088B87B0(Unk089CC434 *, u8);
 extern void func_088DDA44(Unk09A4F0D0 *);
 extern void func_088DE6EC(Unk09A4F0D0 *, s32);
 extern void func_09A68A70_game_task(char *);

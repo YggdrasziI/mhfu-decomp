@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A609D8_game_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_files.h"
@@ -21,8 +22,6 @@ typedef unsigned short u16;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-typedef struct V38_0 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual s32 vfunc_18(u16); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, s32, s32, s32); virtual s32 vfunc_38(); } V38_0;
-
 struct C { void m(); };
 typedef void (C::*PMF)();
 
@@ -30,7 +29,7 @@ extern "C" {
 
 extern F2 D_09BB7380_game_task;
 extern f32 D_09BB7388_game_task;
-extern V38_0 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CC01C *D_089CC01C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -42,7 +41,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern s32 __ptmf_test(f32 *);
-extern void func_088B96D8(V38_0 *, s32, s32);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern void func_09A62EF0_game_task(Unk09A44C5C *);
@@ -52,7 +51,7 @@ extern void func_088C6A90(Unk09A4F060 *);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09A65130_game_task(Unk08A62D90 *, u16);
-extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern void func_088C6A3C(Unk09A4F060 *);
@@ -62,7 +61,7 @@ extern s32 func_088C6AD4(Unk09A4F060 *);
 extern void func_09A63988_game_task(char *);
 extern void func_09A60D80_game_task(Unk09A44C5C *);
 extern u8 func_08881970(Unk08A62D8C *);
-extern void func_088B97A0(V38_0 *);
+extern void func_088B97A0(Unk089CC434 *);
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_088DB0B0(Unk09A4F0C4 *, s32);
 extern void func_088DB338(Unk09A4F0C4 *);
@@ -115,7 +114,7 @@ void func_09A609D8_game_task(Unk09A44C5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (D_089CC434->vfunc_38() != 0) {
             break;
         }
-        func_08890144(D_08A631A0, (u16)(D_089CC438->unk6AF0E + 0x15A6), 4);
+        func_08890144(D_08A631A0, (D_089CC438->unk6AF0E + 0x15A6), 4);
         (arg0->unk34)++;
     case 6:
         if (func_088901E0(D_08A631A0) != 0) {

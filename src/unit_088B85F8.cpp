@@ -9,17 +9,20 @@
 
 #include "unk_queue.h"
 
+typedef unsigned char u8;
+typedef int s32;
+
 extern "C" {
 
-void func_088B85F8(UnkQueue *q) {
-    q->entries[q->head].state = 0;
-    q->head = q->head + 1;
-    q->head = q->head & 0x7F;
+void func_088B85F8(Unk089CC434 *q) {
+    q->unk4[q->unk1004].unk0 = 0;
+    q->unk1004 = q->unk1004 + 1;
+    q->unk1004 = q->unk1004 & 0x7F;
     q->unk100C = 0;
 }
 
-s32 func_088B8624(UnkQueue *q) {
-    return q->entries[q->head].state != 0;
+s32 func_088B8624(Unk089CC434 *q) {
+    return q->unk4[q->unk1004].unk0 != 0;
 }
 
 }

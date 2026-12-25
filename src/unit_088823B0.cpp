@@ -2,17 +2,16 @@
  *
  * C++: virtual call.
  */
+#include "unk_queue.h"
 #include "unk_sound.h"
 
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, s32, s32, s32); } V34;
-
 extern "C" {
 
 extern Unk08A62D84 *D_08A62D84;
-extern V34 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern s32 func_0887FDAC(Unk08A62D84 *, s32);
 extern s32 func_0887FDC4(Unk08A62D84 *, s32);
 extern s32 func_0887FDDC(Unk08A62D84 *, s32);
@@ -32,10 +31,10 @@ void func_088823B0(Unk08A62D8C *arg0) {
     switch (arg0->unk8B98) {
     case 0:
         if (base->unk0[i] != 0xFFFF) {
-            D_089CC434->vfunc_34(base->unk0[i], func_0887FDAC(D_08A62D84, base->unk18[i]), -1, 0, 0, 1);
+            D_089CC434->vfunc_34(base->unk0[i], (void *)func_0887FDAC(D_08A62D84, base->unk18[i]), -1, 0, 0, 1);
         }
         if (base->unk10[i] != 0xFFFF) {
-            D_089CC434->vfunc_34(base->unk10[i], func_0887FDC4(D_08A62D84, base->unk18[i]), -1, 0, 0, 1);
+            D_089CC434->vfunc_34(base->unk10[i], (void *)func_0887FDC4(D_08A62D84, base->unk18[i]), -1, 0, 0, 1);
         }
         (arg0->unk8B98)++;
         break;
@@ -48,7 +47,7 @@ void func_088823B0(Unk08A62D8C *arg0) {
         }
         v = func_0887FFE0(D_08A62D84, func_0887FDAC(D_08A62D84, base->unk18[i]));
         if (base->unk8[i] != 0xFFFF) {
-            D_089CC434->vfunc_34(base->unk8[i], func_0887FDDC(D_08A62D84, base->unk18[i]), v, 0, 0, 1);
+            D_089CC434->vfunc_34(base->unk8[i], (void *)func_0887FDDC(D_08A62D84, base->unk18[i]), v, 0, 0, 1);
         }
         (arg0->unk8B98)++;
         break;

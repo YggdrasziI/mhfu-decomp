@@ -5,6 +5,8 @@
 
 /* func_0884F2E0: 0x0884F2E0-0x0884F3FC (ULES01213) */
 
+#include "unk_queue.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -20,8 +22,6 @@ typedef struct {
     u8 creserved[2];
 } LMOption;
 
-typedef struct V18 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual s32 vfunc_18(u16); } V18;
-
 extern char D_0899A19C;
 
 extern "C" {
@@ -34,7 +34,7 @@ extern s32 sceKernelDelayThreadCB(u32);
 extern s32 sceKernelLoadModuleByID(s32, s32, LMOption *);
 extern s32 sceKernelStartModule(s32, s32, void *, s32 *, void *);
 
-s32 func_0884F2E0(char *p, u16 idx, s32 part) {
+s32 func_0884F2E0(Unk089CC434 *p, u16 idx, s32 part) {
     LMOption opt;
     s32 status;
     s32 fd;
@@ -47,11 +47,11 @@ s32 func_0884F2E0(char *p, u16 idx, s32 part) {
     opt.mpidtext = part;
     opt.mpiddata = part;
     opt.position = 0;
-    name = *(char **)((char *)(idx * 4) + (s32)p + 0x2AC0);
-    sprintf(p + 0x101C, &D_0899A19C, *(char **)(p + 0x1018) + (s32)name,
-                  ((V18 *)p)->vfunc_18(idx));
+    name = (char *)p->unk2AC0[idx];
+    sprintf(p->unk101C, &D_0899A19C, (char *)p->unk1018 + (s32)name,
+                  p->vfunc_18(idx));
     while (1) {
-        fd = sceIoOpen(p + 0x101C, 1, 0);
+        fd = sceIoOpen(p->unk101C, 1, 0);
         if (fd >= 0) break;
         sceKernelDelayThreadCB(10000);
     }

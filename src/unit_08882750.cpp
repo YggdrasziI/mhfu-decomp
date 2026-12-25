@@ -7,6 +7,7 @@
  *
  * C++: virtual call through D_089CC434; speed setting.
  */
+#include "unk_queue.h"
 #include "unk_files.h"
 #include "unk_sound.h"
 #pragma optimize_for_size off
@@ -16,11 +17,9 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct V34 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(u16, s32, s32, u8, s32, s32); } V34;
-
 extern "C" {
 
-extern V34 *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk08A62D94 *D_08A62D94;
 
@@ -46,7 +45,7 @@ void func_08882750(Unk08A62D8C *arg0) {
             if (s->unk0[i] != 0xFFFF) {
                 r = func_088DE014(D_09A4F0D0, s->unk0[i]);
                 if (r == -1) {
-                    D_089CC434->vfunc_34(s->unk0[i], func_08886664(D_08A62D94, s->unk6[i]), -1,
+                    D_089CC434->vfunc_34(s->unk0[i], (void *)func_08886664(D_08A62D94, s->unk6[i]), -1,
                                          s->unkC, 0, 1);
                 } else {
                     func_088DDD9C(D_09A4F0D0, func_08886664(D_08A62D94, s->unk6[i]), r, -1);

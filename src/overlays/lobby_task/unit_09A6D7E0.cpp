@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6D7E0_lobby_task.
  * Owns 0x09B033E0-0x09B0341C (.data): four pointers to member, 16 bytes apart.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_files.h"
 #include "unk_objects.h"
@@ -32,28 +33,12 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-struct Mgr {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual s32 v38();
-};
-
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC01C *D_089CC01C;
-extern Mgr *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
@@ -78,7 +63,7 @@ extern s32 func_08886064(Unk08A62D90 *);
 extern s32 func_0888606C(Unk08A62D90 *);
 extern void func_08886074(Unk08A62D90 *, s32);
 extern s32 func_0888607C(Unk08A62D90 *, s32);
-extern void func_088B97A0(Mgr *);
+extern void func_088B97A0(Unk089CC434 *);
 extern void func_088DB0B0(Unk09A4F0C4 *, s32);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB990(Unk09A4F0C4 *);

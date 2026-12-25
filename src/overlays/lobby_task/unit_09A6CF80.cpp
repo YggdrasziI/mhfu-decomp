@@ -3,6 +3,7 @@
  * Owns 0x09B033B0 and 0x09B033C0 (.data, 12 bytes each): pointers to member
  * {0, -1, func_09A6D540_lobby_task}; jump table 0x09B0E6F8 (12 words).
  */
+#include "unk_queue.h"
 #include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_parts.h"
@@ -30,26 +31,10 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-struct Mgr {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual s32 v38();
-};
-
 extern "C" {
 
 extern Unk089CC01C *D_089CC01C;
-extern Mgr *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C58 *D_08A62C58;
 extern Unk08A62D8C *D_08A62D8C;
@@ -67,10 +52,10 @@ extern void func_08882F58(Unk08A62D8C *, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern s32 func_0888606C(Unk08A62D90 *);
 extern s32 func_0888607C(Unk08A62D90 *, s32);
-extern void func_08890144(Unk08A631A0 *, s32, s32);
+extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
-extern void func_088B96D8(Mgr *, s32, s32);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern void func_088C349C(Unk09A4F060 *);
 extern void func_088C6A3C(Unk09A4F060 *);
 extern u16 func_088C6AF8(Unk09A4F060 *);
@@ -126,7 +111,7 @@ extern "C" void func_09A6CF80_lobby_task(char *arg0) {
             p->unk1C = 0;
             func_088B96D8(D_089CC434, 0, 0);
         }
-        func_08890144(D_08A631A0, (u16)(MAP_ID((char *)D_089CC438) + 0x15A6), 4);
+        func_08890144(D_08A631A0, (MAP_ID((char *)D_089CC438) + 0x15A6), 4);
         D_08A62D8C->unk562466 = 0;
         STATE(arg0)++;
         break;
@@ -213,7 +198,7 @@ extern "C" void func_09A6CF80_lobby_task(char *arg0) {
         STATE(arg0)++;
         break;
     case 11:
-        if (D_089CC434->v38() != 0) {
+        if (D_089CC434->vfunc_38() != 0) {
             break;
         }
         STATE(arg0) = 0;

@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
 
+#include "unk_queue.h"
+
 typedef short s16;
 
 extern char D_0899A1DC;
@@ -10,7 +12,7 @@ extern char D_089BAAA8;
 extern char D_089BAC20;
 extern void func_0890BFA4(char **);
 
-char *func_0884F86C(char *arg0) {
+char *func_0884F86C(Unk089CC434 *arg0) {
     return &D_0899A1DC;
 }
 

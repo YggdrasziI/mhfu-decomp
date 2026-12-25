@@ -1,6 +1,7 @@
 /* unit_09A67DD0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67DD0_arcade_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -31,23 +32,6 @@ typedef struct {
     char pad480[0x43C8 - 0x480];
     Ent ent[1];
 } Save;
-
-class Queue {
-public:
-    virtual s32 vfunc_08();
-    virtual s32 vfunc_0C();
-    virtual s32 vfunc_10();
-    virtual s32 vfunc_14();
-    virtual s32 vfunc_18();
-    virtual s32 vfunc_1C();
-    virtual s32 vfunc_20();
-    virtual s32 vfunc_24();
-    virtual s32 vfunc_28();
-    virtual s32 vfunc_2C();
-    virtual s32 vfunc_30();
-    virtual s32 vfunc_34();
-    virtual s32 vfunc_38();
-};
 
 typedef struct {
     s32 unk0;
@@ -86,7 +70,7 @@ typedef struct {
 
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
-extern Queue *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C6C;
@@ -119,8 +103,8 @@ extern void func_0884FAC4(char *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08882B68(Unk08A62D8C *, s32);
 extern int strcpy(char *, char *);
-extern void func_088B96D8(Queue *, s32, s32);
-extern void func_088B871C(Queue *);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
+extern void func_088B871C(Unk089CC434 *);
 extern char *func_0885151C(char *, u16);
 extern void func_0881C098(Unk089CBBEC *, u8 *, s32, u8);
 extern void func_0881C520(Unk089CBBEC *, u16, u16);
@@ -346,7 +330,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
             D_089CC438->unk47C = 0;
             strcpy(((Save *)D_089CC438)->unk428, func_09A6DFE0_arcade_task(o, o->unk9E, 0));
             func_088B96D8(D_089CC434, 0, 0);
-            func_088B96D8(D_089CC434, 2, (s32)func_0885151C((char *)D_089CC438, D_089ACBFA));
+            func_088B96D8(D_089CC434, 2, (char *)func_0885151C((char *)D_089CC438, D_089ACBFA));
             func_0884D754(D_089CC01C, 1, 0, 0);
             o->unk9A = 0;
             o->unk8D = 6;

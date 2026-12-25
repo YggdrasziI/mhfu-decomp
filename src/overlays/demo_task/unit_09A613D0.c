@@ -1,6 +1,7 @@
 /* unit_09A613D0: 0x09A613D0-0x09A61530, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A613D0_demo_task.
  */
+#include "unk_queue.h"
 #include "unk_task.h"
 
 typedef int s32;
@@ -12,11 +13,11 @@ typedef struct { f32 a, b, c; } F3;
 extern F2 D_09A61C88_demo_task;
 extern f32 D_09A61C90_demo_task;
 extern Unk089CC01C *D_089CC01C;
-extern char *D_089CC434;
+extern Unk089CC434 *D_089CC434;
 extern char *D_09C1B720;
 extern s32 __ptmf_test(f32 *);
-extern void func_088B96D8(char *, s32, s32);
-extern void func_088B97A0(char *);
+extern void func_088B96D8(Unk089CC434 *, s32, char *);
+extern void func_088B97A0(Unk089CC434 *);
 extern u8 func_09C190F0(char *);
 extern u8 func_09C19270(char *);
 extern u8 func_09C19348(char *);
