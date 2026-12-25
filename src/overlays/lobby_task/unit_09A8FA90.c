@@ -9,13 +9,13 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern Unk08A62C60 *D_08A62C60;
-extern void func_08868C04(Unk08A62C60 *, u8, s32, s32, s32, s32, s32);
+extern void func_08868C04(Unk08A62C60 *, u8, void *, void *, char *, s32, s32);
 
 /* On-screen keyboard (step at +0x1): returns 2 while busy, then 3 when the result at +0x6C is 1, else 0. */
 s32 func_09A8FA90_lobby_task(Unk09B22D70_A780 *arg0, char *arg1) {
     switch (arg0->unk1) {
     case 0:
-        func_08868C04(D_08A62C60, 2, 0, 0, (s32)arg1, 9, 1);
+        func_08868C04(D_08A62C60, 2, 0, 0, arg1, 9, 1);
         arg0->unk1 += 1;
         break;
     case 1:

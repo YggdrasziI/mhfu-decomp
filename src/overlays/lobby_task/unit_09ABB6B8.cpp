@@ -276,7 +276,7 @@ extern void func_08865BD0(Obj *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09A95938_lobby_task(Unk09B22D70 *, Obj *);
-extern void func_09ABA240_lobby_task(Obj *, s32);
+extern void func_09ABA240_lobby_task(Obj *, void *);
 extern void func_09ABC588_lobby_task(Obj *);
 extern void func_09ABC9E0_lobby_task(Obj *);
 extern void func_09ABCDC0_lobby_task(Obj *);

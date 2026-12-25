@@ -78,7 +78,7 @@ extern void func_08868680(Unk08A62C5C *, Obj *);
 extern void func_088CEAB8(Obj *);
 extern void func_088D3A84(Obj *);
 extern void func_088DB488(Unk09A4F0C4 *, Obj *, s32);
-extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
+extern void func_088DB49C(Unk09A4F0C4 *, s32);
 
 #define CREATE(var, size, ctor) \
     { \

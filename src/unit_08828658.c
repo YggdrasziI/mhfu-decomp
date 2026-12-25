@@ -12,7 +12,7 @@ typedef unsigned char u8;
 
 extern u8 func_088D6AC8(UnkObj_A *a, int b);
 
-s32 func_08828658(Unk089CBBEC *arg0, s32 arg1) {
+s32 func_08828658(Unk089CBBEC *arg0, Unk09A652A0 *arg1) {
     u8 v = func_088D6AC8((UnkObj_A *)arg1, 9);
 
     if (v != 0) {

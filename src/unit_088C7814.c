@@ -11,8 +11,8 @@ typedef int s32;
 
 extern char D_089BAB28;
 extern char D_089BACDC;
-extern void * func_088614DC(char *);
-extern int func_08861604(char *, s16);
+extern void *func_088614DC(char *);
+extern char *func_08861604(char *, s16);
 extern void func_088CAF4C(Unk09A4F060_0 *);
 
 Unk09A4F060_0 *func_088C7814(Unk09A4F060_0 *arg0) {

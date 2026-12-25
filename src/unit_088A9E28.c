@@ -10,12 +10,12 @@ extern char D_09A1D590;
 extern char D_09A1D5D0;
 extern s32 D_09A1D5EC;
 extern int func_088A812C(char *, char *, s32);
-extern int func_088A85F4(char *, char *, s32);
+extern int func_088A85F4(char *, char *, void *);
 extern int func_088A8D74(char *, char *);
 extern int func_088A9CFC(void);
 extern int func_088A9D60(void);
 
-void func_088A9E28(s32 arg0) {
+void func_088A9E28(void *arg0) {
     if (D_09A1D5EC != 0) {
         func_088A85F4(&D_09A1D5D0, &D_09A1D584, arg0);
     }

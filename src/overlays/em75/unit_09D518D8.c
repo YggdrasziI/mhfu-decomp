@@ -18,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 func_08897BD8(Vec *, Vec *, Vec *);
+extern void *func_08897BD8(Vec *, Vec *, Vec *);
 
 static inline void vec_scale(Vec *d, Vec *a, f32 s) {
     f32 *ps = &s;

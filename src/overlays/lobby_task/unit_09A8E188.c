@@ -23,7 +23,7 @@ typedef unsigned char u8;
 /* State machine of the quest download screen (step at +0x0, sub-step at +0x1). */
 
 typedef struct {
-    /* 0x00 */ s32 unk0;
+    /* 0x00 */ void *unk0;
     /* 0x04 */ char pad4[4];
     /* 0x08 */ s32 unk8;
     /* 0x0C */ s8 unkC;
@@ -71,7 +71,7 @@ extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7BF30_lobby_task(Unk09B22D70 *);
 extern void func_09A7BF70_lobby_task(Unk09B22D70 *);
 extern u8 func_09A7BFA8_lobby_task(Unk09B22D70 *);
-extern s32 func_09A9F320_lobby_task(Unk09B22D70 *, u8);
+extern void *func_09A9F320_lobby_task(Unk09B22D70 *, u8);
 extern s8 func_09A9F4B0_lobby_task(Unk09B22D70 *, s8);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 extern u16 func_09A9F850_lobby_task(Unk09B22D70 *);

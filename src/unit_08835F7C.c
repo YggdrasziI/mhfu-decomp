@@ -86,7 +86,7 @@ typedef struct {
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
-extern s32 func_0882A864(Unk089CBBEC *, s32);
+extern s32 func_0882A864(Unk089CBBEC *, char *);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E38(Unk08A631A8 *, s8);

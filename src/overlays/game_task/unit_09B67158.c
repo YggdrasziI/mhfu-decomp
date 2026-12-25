@@ -4,6 +4,6 @@
  */
 typedef int s32;
 
-s32 func_09B67158_game_task(s32 arg0, s32 arg1) {
+void *func_09B67158_game_task(s32 arg0, void *arg1) {
     return arg1;
 }

@@ -14,10 +14,10 @@ extern Unk08A62C7C *D_08A62C7C;
 extern void func_0886C8AC(Unk08A62C7C *, s32);
 extern s32 func_08872F0C(Unk08A62C7C *);
 extern int func_088966C0(Unk089CBBEC *, u16);
-extern u16 func_088D7904(s32, s32, s16);
+extern u16 func_088D7904(void *, s32, s16);
 
 void func_08829E6C(Unk089CBBEC *arg0, s32 arg1, s16 arg2) {
-    if ((func_088D7904((s32)arg0->unk530, arg1, arg2) & 0xFFFF) > 0) {
+    if ((func_088D7904(arg0->unk530, arg1, arg2) & 0xFFFF) > 0) {
         func_0886C8AC(D_08A62C7C, arg1);
         arg0->unk1207 = 1;
         if ((func_08872F0C(D_08A62C7C) & 0xFF) == 1) {

@@ -18,10 +18,10 @@ typedef struct Vec {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern void func_09A84CE0_game_task(char *, UnkObj_A *, s32, Vec *);
+extern void func_09A84CE0_game_task(char *, UnkObj_A *, char *, Vec *);
 extern u8 func_09A87428_game_task(char *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
-extern s32 func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
+extern char *func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -68,7 +68,7 @@ char *func_09A83870_game_task(Unk09A652A0 *self, u32 best0, u32 lim, s32 flag) {
     char *e;
     s32 j;
     s32 k;
-    s32 r;
+    char *r;
     f32 d;
     Vec v;
 

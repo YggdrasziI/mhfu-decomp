@@ -11,9 +11,9 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern void func_0885F9A0(UnkObj_A_80_110 *, char *, s32, s32);
-extern void func_0886423C(UnkObj_A_80 *, s32, s32, float);
+extern void func_0886423C(UnkObj_A_80 *, char *, s32, float);
 
-void func_08863D58(UnkObj_A_80 *arg0, s32 arg1, s32 arg2, float arg3) {
+void func_08863D58(UnkObj_A_80 *arg0, char *arg1, s32 arg2, float arg3) {
     s32 var_s1;
     char *var_s0;
 

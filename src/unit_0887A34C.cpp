@@ -72,7 +72,7 @@ extern int sprintf(char *, char *, ...);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_0887941C(Unk08A62CB4 *, s32, char *);
 extern char *func_0886BEA4(Unk08A62C7C *, s32);
-extern void func_088912BC(Unk08A631A8 *, s16, s16, s32);
+extern void func_088912BC(Unk08A631A8 *, s16, s16, void *);
 
 void func_0887A34C(Unk08A62CB4 *arg0) {
     char text[0x100];
@@ -132,7 +132,7 @@ void func_0887A34C(Unk08A62CB4 *arg0) {
     s16 dx2[7] = {0, 0, 0, 0, 0, 0x1C, 0};
     s32 x2 = dx2[sel] + 0xF4;
     func_0887D02C(x2, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
-    func_088912BC(D_08A631A8, x2, 0xF, (s32)&D_089CC438->unk4A0);
+    func_088912BC(D_08A631A8, x2, 0xF, &D_089CC438->unk4A0);
     func_0887D02C(0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B53E0), 0x10);
     func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, D_089CC438->unk4A0.unk6924C);
 }

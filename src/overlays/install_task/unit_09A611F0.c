@@ -17,7 +17,7 @@ extern void func_09C19440(Unk09C1B720 *, s32);
 extern void func_09C19838(Unk09C1B720 *);
 extern void func_09C19B10(Unk09C1B720 *, s32);
 
-void func_09A611F0_install_task(s32 arg0) {
+void func_09A611F0_install_task(void *arg0) {
     Unk089CBBEC *p = D_089CBBEC;
     p->unk534 = 9;
     func_08890E08(D_08A631A8, 0);

@@ -14,9 +14,9 @@ typedef struct {
     char pad[0x100];
 } Obj09B6A038;
 
-extern s32 func_09B6A038_game_task(Obj09B6A038 *);
+extern Unk09C18FD0_502C *func_09B6A038_game_task(Obj09B6A038 *);
 extern void func_09B6A158_game_task(Obj09B6A038 *, UnkObj_A *, s32, s32);
-extern s32 func_09B6A098_game_task(Obj09B6A038 *, s16);
+extern Unk09C18FD0_502C *func_09B6A098_game_task(Obj09B6A038 *, s16);
 
 void func_09B63210_game_task(Unk09C18FD0 *a0, UnkObj_A *a1, s32 a2, s32 a3) {
     Obj09B6A038 obj;

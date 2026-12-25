@@ -6,10 +6,10 @@
 
 typedef int s32;
 
-s32 func_088597FC(Unk08A62C40 *arg0) {
-    return (s32)arg0->unk80198;
+char *func_088597FC(Unk08A62C40 *arg0) {
+    return (char *)arg0->unk80198;
 }
 
-void func_0885980C(Unk08A62C40 *arg0, s32 arg1) {
-    *(s32 *)&arg0->unk80198 = arg1;
+void func_0885980C(Unk08A62C40 *arg0, char *arg1) {
+    *(char **)&arg0->unk80198 = arg1;
 }

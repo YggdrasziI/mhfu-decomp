@@ -52,8 +52,8 @@ extern void func_0890C224(void);
 extern void func_0890DB88(State *, Info *);
 extern s32 func_0890CBC0(State *, Info *);
 extern u8 *func_0890C6C8(State *, Info *, Pair *);
-extern s32 func_0890C3F4(s32, s32 *);
-extern void * func_0890C490(s32, s32 *);
+extern s32 func_0890C3F4(u8 *, s32 *);
+extern void *func_0890C490(s32, s32 *);
 extern void func_0890CD14(State *, Info *, u8 *);
 extern void func_0890D95C(State *, Info *, u32);
 
@@ -86,7 +86,7 @@ void func_0890C564(State *s) {
     p = func_0890C6C8(s, &info, &pr);
     q = rd(p + 1, &pr.unk4);
     pr.unk4 = pr.unk4 != 0 ? pr.unk4 : 0;
-    func_0890C490(func_0890C3F4((s32)q, &a), &b);
+    func_0890C490(func_0890C3F4(q, &a), &b);
     func_0890CD14(s, &info, p);
     off = pr.unk0;
     r = (Rec *)((s32)b + s->unk18);

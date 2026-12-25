@@ -13,7 +13,7 @@ typedef unsigned short u16;
 
 extern s16 func_088DA398(UnkObj_A *, u8);
 
-void func_09B67F60_game_task(s32 arg0, void *obj, u16 *flags, u8 *value)
+void func_09B67F60_game_task(char *arg0, void *obj, u16 *flags, u8 *value)
 {
     char *o = (char *)obj;
     s16 v;

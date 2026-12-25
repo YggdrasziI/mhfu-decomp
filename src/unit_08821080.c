@@ -34,16 +34,16 @@ extern s16 D_08939A40;
 extern char D_089385D8[];
 
 extern char *func_0885CA50(Unk08A62C54 *, char *);
-extern void func_08821890(Unk089CBBEC *, s32);
-extern void func_08821A10(Unk089CBBEC *, s32, char *);
-extern s32 func_088213E4(Unk089CBBEC *, s32, s32);
-extern void func_08821924(Unk089CBBEC *, s32);
+extern void func_08821890(Unk089CBBEC *, void *);
+extern void func_08821A10(Unk089CBBEC *, char *, char *);
+extern s32 func_088213E4(Unk089CBBEC *, char *, s32);
+extern void func_08821924(Unk089CBBEC *, char *);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, s32);
 
-void func_08821080(Unk089CBBEC *arg0, s32 arg1, char *arg2, s16 arg3, s16 arg4) {
+void func_08821080(Unk089CBBEC *arg0, void *arg1, char *arg2, s16 arg3, s16 arg4) {
     char *e;
     s32 n;
     s32 r;

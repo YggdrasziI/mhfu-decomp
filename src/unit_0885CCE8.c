@@ -8,8 +8,8 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern char D_08978488;
-extern unsigned short func_0885DF38(Unk08A62C54 *, s32);
+extern unsigned short func_0885DF38(Unk08A62C54 *, u8 *);
 
-u8 func_0885CCE8(Unk08A62C54 *arg0, s32 arg1) {
+u8 func_0885CCE8(Unk08A62C54 *arg0, u8 *arg1) {
     return *(&D_08978488 + (func_0885DF38(arg0, arg1) & 0xFFFF));
 }

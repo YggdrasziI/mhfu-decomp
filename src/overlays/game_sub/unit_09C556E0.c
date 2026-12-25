@@ -13,9 +13,9 @@ typedef int s32;
 extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
-extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32, s32, unsigned char);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, float *, s32, s32, s32, unsigned char);
 
-s32 func_09C556E0_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 func_09C556E0_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2, float *arg3, s32 arg4, s32 arg5) {
     s32 var_s6;
 
     var_s6 = 0;

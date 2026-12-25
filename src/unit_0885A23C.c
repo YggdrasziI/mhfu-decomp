@@ -79,7 +79,7 @@ extern u16 D_089ACA8A;
 extern u16 D_089AD058[];
 extern Unk09A0B544 *D_09A0B544;
 
-extern void func_0882FC50(Unk089CBBEC *, Box *, s32, s32);
+extern void func_0882FC50(Unk089CBBEC *, Box *, char *, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);

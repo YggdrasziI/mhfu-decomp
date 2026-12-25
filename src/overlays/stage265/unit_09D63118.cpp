@@ -21,7 +21,7 @@ extern void func_088C4844(Unk09A4F060 *, char *);
 extern void func_088C493C(Unk09A4F060 *, s32, float *, s32, s32, s32, s32, s32);
 extern void func_088C5764(Unk09A4F060 *, s32, s32, char *, float *);
 extern void func_088C6944(Unk09A4F060 *, char *);
-extern void func_088CACCC(s32);
+extern void func_088CACCC(Unk09A4F060_0 *);
 
 static inline void vec_set(float *dst, float x, float y, float z, float w) {
     float *px = &x;
@@ -44,7 +44,7 @@ static inline void vec_zero(float *dst) {
     }
 }
 
-void func_09D63118_stage265(s32 arg0) {
+void func_09D63118_stage265(Unk09A4F060_0 *arg0) {
     float w[4] __attribute__((aligned(16)));
     float v[4] __attribute__((aligned(16)));
     s32 i;

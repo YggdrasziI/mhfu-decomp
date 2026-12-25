@@ -6,6 +6,6 @@
 typedef int s32;
 typedef float f32;
 
-f32 func_0888E1C8(s32 arg0, char *arg1, char *arg2) {
+f32 func_0888E1C8(void *arg0, char *arg1, char *arg2) {
     return (*(f32 *)(arg1 + 8) * *(f32 *)(arg2 + 8)) + ((*(f32 *)arg1 * *(f32 *)arg2) + (*(f32 *)(arg1 + 4) * *(f32 *)(arg2 + 4)));
 }

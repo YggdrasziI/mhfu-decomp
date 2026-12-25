@@ -11,10 +11,10 @@ typedef short s16;
 
 extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void memset(void *, s32, s32);
-extern s32 func_08893C6C(Unk08A631A8 *, char *, s32, s32, va_list, unsigned char);
+extern s32 func_08893C6C(Unk08A631A8 *, char *, s32, char *, va_list, unsigned char);
 extern void func_088921FC(Unk08A631A8 *, s32, char *);
 
-void func_088920A8(Unk08A631A8 *arg0, s16 arg1, s16 arg2, s32 arg3, ...) {
+void func_088920A8(Unk08A631A8 *arg0, s16 arg1, s16 arg2, char *arg3, ...) {
     char buf[0x300];
     va_list ap;
 

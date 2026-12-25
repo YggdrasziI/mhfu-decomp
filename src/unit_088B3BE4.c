@@ -16,15 +16,15 @@ extern int memset(void *, s32, s32);
 extern s32 func_088AFB48(Unk64 *);
 extern void func_088B4670(void);
 extern void func_088B4CA4(char *);
-extern void func_088B6A08(unsigned short, s32, s32);
-extern s32 func_088B6F64(s32, void *, s32, s32);
+extern void func_088B6A08(unsigned short, void *, void *);
+extern s32 func_088B6F64(s32, void *, void *, void *);
 extern void func_088B7A50(s32);
 
 extern s32 D_09A2886C;
 extern u8 D_09A28876;
 extern Unk64 D_09A28B98;
 
-s32 func_088B3BE4(s32 arg0, s32 arg1) {
+s32 func_088B3BE4(char *arg0, char *arg1) {
     char sp1C[0x14];
 
     if (D_09A28876 != 0) {

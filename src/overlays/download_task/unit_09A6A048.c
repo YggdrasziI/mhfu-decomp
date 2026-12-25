@@ -43,7 +43,7 @@ typedef struct Job {
 extern char D_09A9D8E8_download_task[];
 
 extern char *func_09A940F8_download_task(char *, char *);
-extern s32 func_09A94688_download_task(char *, char *);
+extern char *func_09A94688_download_task(char *, char *);
 
 s32 func_09A6A048_download_task(s32 request, s32 status, s32 method, char *url, Job **arg) {
     char buf[0x100];

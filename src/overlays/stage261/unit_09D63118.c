@@ -8,7 +8,7 @@ typedef int s32;
 extern Unk09A4F060 *D_09A4F060;
 
 extern void func_088C493C(Unk09A4F060 *, s32, float *, s32, s32, s32, s32, s32);
-extern void func_088CACCC(s32);
+extern void func_088CACCC(Unk09A4F060_0 *);
 
 static inline void vec_zero(float *dst) {
     asm {
@@ -17,7 +17,7 @@ static inline void vec_zero(float *dst) {
     }
 }
 
-void func_09D63118_stage261(s32 arg0) {
+void func_09D63118_stage261(Unk09A4F060_0 *arg0) {
     float v[4] __attribute__((aligned(16)));
 
     vec_zero(v);

@@ -41,7 +41,7 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 extern char D_09D64350_stage046[];
 extern s32 func_09C2AB58(Unk09CFBBF0 *);
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(UnkObj_A_50 *, s32, UnkObj_A_70 *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

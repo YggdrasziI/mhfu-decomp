@@ -9,9 +9,9 @@
 typedef int s32;
 typedef void (*Func)(void);
 
-extern s32 func_0890DB28(s32, s32);
+extern s32 func_0890DB28(void *, void *);
 
-void func_0890C2FC(Func *begin, Func *end, s32 arg2, s32 arg3) {
+void func_0890C2FC(Func *begin, Func *end, s32 *arg2, s32 *arg3) {
     Func *p;
 
     for (p = begin; p < end; p++) {

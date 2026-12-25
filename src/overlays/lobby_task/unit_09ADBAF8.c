@@ -3,6 +3,6 @@
  */
 typedef int s32;
 
-char *func_09ADBAF8_lobby_task(s32 arg0, char *arg1) {
+char *func_09ADBAF8_lobby_task(char *arg0, char *arg1) {
     return arg1 + 0xC;
 }

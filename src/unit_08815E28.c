@@ -43,7 +43,7 @@ static inline void vec_normalize(Vec *dst, Vec *src) {
     }
 }
 
-void func_08815E28(s32 arg0, Vec *out, Vec *a, Vec *b, Vec *c) {
+void func_08815E28(float *arg0, Vec *out, Vec *a, Vec *b, Vec *c) {
     Vec d1;
     Vec d2;
     Vec n;

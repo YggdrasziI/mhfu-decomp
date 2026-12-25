@@ -77,7 +77,7 @@ extern s32 func_088596C8(List *, s32 *, s32, s32);
 static inline void submitA(List *list, PktA *pkt, s32 layer) { SUBMIT_BODY(4) }
 static inline void submitS(List *list, PktS *pkt, s32 layer) { SUBMIT_BODY(7) }
 
-void func_09A61480_install_task(s32 arg0, s32 x, s32 y, s32 w, s32 h, u8 r, u8 g, u8 b) {
+void func_09A61480_install_task(char *arg0, s32 x, s32 y, s32 w, s32 h, u8 r, u8 g, u8 b) {
     PktS s;
     PktA c;
     PktA a;

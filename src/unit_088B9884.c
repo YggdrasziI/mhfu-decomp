@@ -14,7 +14,7 @@ extern char D_089BAC6C;
 extern Unk089CBBE0 *D_089CBBE0;
 extern Unk09A44C5C *D_09A44C5C;
 extern void func_08812264(Unk089CBBE0 *, unsigned char);
-extern void func_08897298(s32);
+extern void func_08897298(char **);
 
 char **func_088B9884(char **arg0, s16 arg1) {
     if (arg0 != 0) {
@@ -27,7 +27,7 @@ char **func_088B9884(char **arg0, s16 arg1) {
             *arg0 = &D_089BAB98;
         }
         if (arg1 > 0) {
-            func_08897298((s32) arg0);
+            func_08897298(arg0);
         }
     }
     return arg0;

@@ -10,10 +10,10 @@ typedef short s16;
 typedef int s32;
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
-extern int func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
+extern char *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 
 s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1) {
-    s32 temp_v0;
+    char *temp_v0;
 
     if (func_0886A30C(arg0, 0) != 0) {
         return 0;

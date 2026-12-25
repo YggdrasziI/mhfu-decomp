@@ -5,9 +5,9 @@
 
 typedef int s32;
 
-extern s32 func_088A6CC4(s32);
+extern s32 func_088A6CC4(void *);
 
-s32 func_0889EC50(s32 arg0) {
+s32 func_0889EC50(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = func_088A6CC4(arg0);

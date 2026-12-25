@@ -56,7 +56,7 @@ extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08892148(Unk08A631A8 *, s32, s16, s8, char *, ...);
 extern void func_09C240A0(u8, u8, u8, s32, s32, s32);
-extern void func_08833290(Unk089CBBEC *, u16, u16, s32, s32);
+extern void func_08833290(Unk089CBBEC *, u16, u16, char *, s32);
 extern void func_0882FC50(Unk089CBBEC *, Rect *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
@@ -112,7 +112,7 @@ void func_08838F58(Unk089CBBEC *arg0) {
         k++;
     }
     func_09C240A0(arg0->unk117D, arg0->unk117A, k, *(s8 *)&arg0->unk117B, *(s8 *)&arg0->unk117C, 0);
-    func_08833290(arg0, 0x10, 2, (s32)arg0->unk118C, 0);
+    func_08833290(arg0, 0x10, 2, arg0->unk118C, 0);
     id = arg0->unk5FC;
     if (id != 0) {
         if (arg0->unk57E == 1 || arg0->unk57E == 2 || arg0->unk57E == 4 || arg0->unk57E == 10) {

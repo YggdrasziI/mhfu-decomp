@@ -7,7 +7,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-s32 func_0888E634(s32 arg0, u32 t, f32 lo, f32 hi, f32 amp) {
+s32 func_0888E634(char *arg0, u32 t, f32 lo, f32 hi, f32 amp) {
     f32 f;
     f32 a;
     f32 b;

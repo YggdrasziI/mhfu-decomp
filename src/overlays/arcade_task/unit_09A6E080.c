@@ -16,9 +16,9 @@ typedef struct {
 } Ent;
 
 extern u16 D_089B7F88[];
-extern char *func_09A6E348_arcade_task(int, unsigned short);
+extern char *func_09A6E348_arcade_task(void *, unsigned short);
 
-char *func_09A6E080_arcade_task(s32 arg0, u16 id) {
+char *func_09A6E080_arcade_task(void *arg0, u16 id) {
     Ent tbl[24] = {
         { 0x5209, 0 },
         { 0x520A, 1 },

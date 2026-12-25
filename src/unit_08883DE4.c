@@ -9,14 +9,14 @@ typedef unsigned char u8;
 
 extern Unk08A62D84 *D_08A62D84;
 
-extern s32 func_088840A8(Unk08A62D8C *, s32, s32, s32, s32 *, float *);
+extern s32 func_088840A8(Unk08A62D8C *, s32, s32, void *, s32 *, float *);
 extern s32 func_0887FBBC(Unk08A62D84 *);
-extern void func_088851C8(Unk08A62D8C *, s32, s32, s32 *, float *);
-extern void func_08884E44(Unk08A62D8C *, s32, s32, s32 *, s32 *);
+extern void func_088851C8(Unk08A62D8C *, void *, s32, s32 *, float *);
+extern void func_08884E44(Unk08A62D8C *, void *, s32, s32 *, s32 *);
 extern s32 func_08880884(Unk08A62D8C *, s32, s32);
 extern s32 func_088838B0(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_08883DE4(Unk08A62D8C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, u8 arg10) {
+s32 func_08883DE4(Unk08A62D8C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, char *arg6, s32 arg7, s32 arg8, s32 arg9, u8 arg10) {
     s32 val;
     float scale;
     s32 id;

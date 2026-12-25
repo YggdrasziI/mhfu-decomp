@@ -9,7 +9,7 @@ typedef int s32;
 extern u8 D_09A1FDE0;
 extern int memset(void *, s32, s32);
 extern s32 func_088B0514(void *, void *);
-extern void func_088B7BD8(s32);
+extern void func_088B7BD8(void *);
 
 s32 func_088AF978(char *arg0) {
     s32 var_s2;
@@ -28,7 +28,7 @@ loop_1:
         }
     }
     if (D_09A1FDE0 != 2) {
-        func_088B7BD8((s32) arg0);
+        func_088B7BD8(arg0);
     }
     return 0;
 }

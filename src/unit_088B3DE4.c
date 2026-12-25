@@ -55,14 +55,14 @@ extern s32 func_088B04B4(void *);
 extern s32 func_088B0514(void *, void *);
 extern void func_088B5898(Res14 *, char *);
 extern u8 func_088B68FC(void);
-extern void func_088B6A08(unsigned short, s32, s32);
+extern void func_088B6A08(unsigned short, void *, void *);
 extern s32 func_088B6BC4(void);
-extern void * func_088B6BFC(Res14 *, s32, s32);
+extern void *func_088B6BFC(Res14 *, void *, void *);
 extern void func_088B40B8(char *);
 extern void func_088B41E0(char *);
 extern void func_088B41EC(char *);
 
-s32 func_088B3DE4(char *arg0, s32 arg1, s32 arg2) {
+s32 func_088B3DE4(char *arg0, void *arg1, char *arg2) {
     Res14 res;
 
     memset(D_09A28E54, 0, 0x320);

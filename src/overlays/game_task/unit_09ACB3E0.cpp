@@ -11,12 +11,12 @@ typedef unsigned char u8;
 
 extern "C" {
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, void *, s32, s32, s32, u8);
 extern Unk08A62D8C *D_08A62D8C;
-s32 func_09ACB3E0_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+s32 func_09ACB3E0_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, s32 a3, s32 a4, void *a5, s32 a6);
 }
 
-s32 func_09ACB3E0_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+s32 func_09ACB3E0_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, s32 a3, s32 a4, void *a5, s32 a6) {
     s32 r = 0;
 
     if ((u8)func_08865BAC(p) == 1) {

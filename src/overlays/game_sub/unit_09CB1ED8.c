@@ -55,7 +55,7 @@ typedef struct Obj {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern s32 func_08897BD8(Vec *, Vec *, Vec *);
+extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern Obj *func_09C308E0_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern f32 func_09CB2150_game_sub(f32);

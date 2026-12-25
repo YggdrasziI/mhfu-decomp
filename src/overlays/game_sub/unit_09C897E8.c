@@ -11,9 +11,9 @@ typedef unsigned int u32;
 typedef int s32;
 
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, float *, s32, s32, s32, u8);
 
-void func_09C897E8_game_sub(char *arg0, s32 arg1) {
+void func_09C897E8_game_sub(char *arg0, float *arg1) {
     switch (*(u8 *)(arg0 + 0x24)) {
     case 7:
         switch (*(u8 *)(arg0 + 0x2B)) {

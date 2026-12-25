@@ -5,9 +5,9 @@
 
 typedef int s32;
 
-extern s32 func_088A53A4(s32);
+extern s32 func_088A53A4(void *);
 
-s32 func_088A59C4(s32 arg0) {
+s32 func_088A59C4(char *arg0) {
     if (func_088A53A4(arg0) != 1) {
         return 0x80000006;
     }

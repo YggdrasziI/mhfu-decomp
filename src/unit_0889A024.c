@@ -7,8 +7,8 @@
 typedef int s32;
 
 extern void func_088B1708(int kind, void (*callback)(), void *arg);
-extern void func_0889AA08(s32);
-extern void func_0889AACC(s32);
+extern void func_0889AA08(void *);
+extern void func_0889AACC(char *);
 
 void func_0889A024(Unk09A0B544 *o) {
     o->unk12C0 |= 0x800;

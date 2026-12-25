@@ -8,9 +8,9 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern u8 func_088DACF8(s32);
+extern u8 func_088DACF8(char *);
 
-u8 func_088DACA4(s32 arg0) {
+u8 func_088DACA4(char *arg0) {
     if ((func_088DACF8(arg0) & 0xFF) == 1) {
         return 1;
     }

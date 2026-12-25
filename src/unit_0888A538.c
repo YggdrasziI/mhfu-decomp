@@ -23,11 +23,11 @@ typedef struct {
     Entry e[1];
 } Ctx;
 
-extern s32 func_0888B884(char *, Ctx *, s32);
-extern s32 func_0888B994(char *, Unk *, Ctx *, s32);
+extern s32 func_0888B884(char *, Ctx *, void *);
+extern s32 func_0888B994(char *, Unk *, Ctx *, char *);
 extern void func_0888A388(char *, Unk *, Ctx *, float, s32);
 
-s32 func_0888A538(char *arg0, Unk *arg1, Ctx *arg2, s32 arg3) {
+s32 func_0888A538(char *arg0, Unk *arg1, Ctx *arg2, void *arg3) {
     Unk tmp;
     float target;
     float cur;

@@ -66,7 +66,7 @@ extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_09C94218_game_sub(Obj *, Vec *, s32);
+extern void func_09C94218_game_sub(Obj *, Vec *, char *);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -341,7 +341,7 @@ void func_09C92438_game_sub(Obj *arg0, Obj2 *arg1) {
         return;
     }
     mode = 0x7F;
-    func_09C94218_game_sub(arg0, &t, (s32)((void *)arg0->base.unkC));
+    func_09C94218_game_sub(arg0, &t, ((void *)arg0->base.unkC));
     vec_sub(&d, &arg1->pos, &t);
     pitch = atan2_vfpu(-d.z, sqrt_vfpu(d.x * d.x + d.y * d.y));
     yaw = atan2_vfpu(d.x, -d.y);

@@ -6,8 +6,8 @@
 
 typedef int s32;
 
-extern s32 func_0889EA74(s32);
+extern s32 func_0889EA74(void *);
 
-s32 func_0887FFE0(Unk08A62D84 *arg0, s32 arg1) {
+s32 func_0887FFE0(Unk08A62D84 *arg0, void *arg1) {
     return func_0889EA74(arg1);
 }

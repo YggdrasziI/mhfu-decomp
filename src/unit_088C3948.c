@@ -18,13 +18,13 @@ extern s32 func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, s32);
 extern void func_088C7130(Unk09A4F060 *, s32);
 extern s32 func_09CBBF40(s32);
-extern void func_09CBC010(s32, s32, s32, s32, s32, s32, s32);
+extern void func_09CBC010(s32, s32, void *, s32, s32, s32, s32);
 
 /* The constructor result goes through an unsigned local and a signed copy
  * (like the temporary of a C++ new-expression): with a single local it
  * shares the saved register of obj and the free path loses its `b` over
  * the dead `obj = 0`. */
-void func_088C3948(Unk09A4F060 *arg0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6) {
+void func_088C3948(Unk09A4F060 *arg0, s32 a1, char *a2, s32 a3, s32 a4, s32 a5, s32 a6) {
     u32 v;
     s32 p;
     s32 obj;

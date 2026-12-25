@@ -22,10 +22,10 @@ extern Unk08A631A8 *D_08A631A8;
 extern u16 D_089AC98A;
 extern char D_089385F0;
 
-extern void func_08821890(Unk089CBBEC *, s32);
-extern void func_08821A10(Unk089CBBEC *, s32, s32);
-extern void func_08821924(Unk089CBBEC *, s32);
-extern u8 func_08822990(Unk089CBBEC *, s32);
+extern void func_08821890(Unk089CBBEC *, void *);
+extern void func_08821A10(Unk089CBBEC *, char *, u8 *);
+extern void func_08821924(Unk089CBBEC *, char *);
+extern u8 func_08822990(Unk089CBBEC *, char *);
 extern s16 func_088DA398(UnkObj_A *, u8);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -35,7 +35,7 @@ extern int sprintf(char *, char *, ...);
 extern int strcpy(char *, char *);
 extern void func_08891700(Unk08A631A8 *, s16, s16, char *, ...);
 
-void func_088226F0(Unk089CBBEC *arg0, s32 arg1, u8 *arg2, u16 x, u16 y, s32 arg5) {
+void func_088226F0(Unk089CBBEC *arg0, void *arg1, u8 *arg2, u16 x, u16 y, u8 *arg5) {
     s16 own;
     s16 other;
     char name[16];
@@ -49,7 +49,7 @@ void func_088226F0(Unk089CBBEC *arg0, s32 arg1, u8 *arg2, u16 x, u16 y, s32 arg5
     func_08821890((Unk089CBBEC *)arg0, arg1);
     colour = 5;
     mark = 0;
-    func_08821A10(arg0, arg1, (s32) arg2);
+    func_08821A10(arg0, arg1, arg2);
     own = 0;
     if (func_08822990(arg0, arg1) == 1) {
         own = func_088DA398((UnkObj_A *)arg1, 8);

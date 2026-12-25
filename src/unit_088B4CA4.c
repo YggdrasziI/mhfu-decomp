@@ -18,15 +18,15 @@ typedef struct {
 extern char D_09A2887C[];
 
 extern void memset(void *, s32, s32);
-extern s32 func_088AFE78(void);
-extern void func_088AFE90(s32, u16);
-extern void func_088AFFD0(s32);
-extern s32 func_088B012C(s32);
-extern void func_088B01BC(u8, s32);
-extern void func_088B0240(s32, char *);
+extern char *func_088AFE78(void);
+extern void func_088AFE90(char *, u16);
+extern void func_088AFFD0(char *);
+extern s32 func_088B012C(char *);
+extern void func_088B01BC(u8, char *);
+extern void func_088B0240(char *, char *);
 
 void func_088B4CA4(Id *arg0) {
-    s32 h;
+    char *h;
     Id id;
 
     h = func_088AFE78();

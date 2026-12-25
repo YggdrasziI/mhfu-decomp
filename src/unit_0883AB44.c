@@ -7,6 +7,6 @@
 typedef int s32;
 typedef unsigned char u8;
 
-u8 func_0883AB44(Unk089CBBEC *arg0, s32 arg1) {
+u8 func_0883AB44(Unk089CBBEC *arg0, char *arg1) {
     return arg1 != 0;
 }

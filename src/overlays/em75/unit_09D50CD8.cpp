@@ -119,7 +119,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s8 func_088DE060(Unk09A4F0D0 *, u8);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_08897BD8(Vec *, Vec *, Vec *);
+extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern u8 func_09C3E040(Unk09D1A060 *, Vec *, Vec *, Vec *);

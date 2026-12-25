@@ -10,9 +10,9 @@ typedef unsigned int u32;
 
 extern void func_09A906E0_download_task(void);
 extern s32 func_09A90880_download_task(u8 kind);
-extern s32 func_09A8BA20_download_task(s32 a, s32 b);
+extern s32 func_09A8BA20_download_task(char **a, char *b);
 
-s32 func_09A91E98_download_task(s32 a, s32 b) {
+s32 func_09A91E98_download_task(char **a, char *b) {
     func_09A906E0_download_task();
     if (func_09A90880_download_task(2) < 0) {
         return -1;

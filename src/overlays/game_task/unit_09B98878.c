@@ -95,7 +95,7 @@ extern void func_08852740(s32, Mtx *, V3 *);
 extern void func_08862354(Mtx *, char *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862BB8(char *, u16, u8);
-extern void func_0886171C(char *, s32, char *, u8);
+extern void func_0886171C(char *, void *, char *, u8);
 extern void func_09C34320(char *unused, Col *out);
 
 static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {

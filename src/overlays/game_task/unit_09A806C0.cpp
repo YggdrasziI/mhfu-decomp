@@ -27,7 +27,7 @@ typedef struct Tgt {
 } Tgt;
 
 extern "C" void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
-extern "C" s32 func_09B66720_game_task(Unk09C18FD0 *, Unk09A652A0 *, s32);
+extern "C" char *func_09B66720_game_task(Unk09C18FD0 *, Unk09A652A0 *, s32);
 extern "C" void func_08873980(Unk08A62C7C *, Tgt *);
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk08A62C7C *D_08A62C7C;

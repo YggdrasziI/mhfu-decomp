@@ -28,7 +28,7 @@ static inline char *make(char *mem) {
     return p;
 }
 
-void func_09B64538_game_task(Unk09C18FD0 *arg0, s32 arg1, s32 arg2) {
+void func_09B64538_game_task(Unk09C18FD0 *arg0, char *arg1, s32 arg2) {
     char *mem;
     char *obj;
 

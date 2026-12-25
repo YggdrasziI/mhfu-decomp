@@ -73,7 +73,7 @@ extern void func_09AB0EF8(char *, char *);
 extern void func_09AB0FD0(char *, char *, char *);
 extern void func_09AB1278(char *, char *, s32);
 extern void func_09AB1190(char *, char *);
-extern s32 func_0889BCB4(char *, char *);
+extern void *func_0889BCB4(char *, char *);
 extern void func_09C267D0(s32, char *);
 extern int func_09C26678(Unk09CFBBC8 *);
 extern void func_08858840(Unk089CC438 *, s32, s32);

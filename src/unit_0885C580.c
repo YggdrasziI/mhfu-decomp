@@ -10,8 +10,8 @@ typedef int s32;
 
 extern char D_0899D198;
 extern Unk089CC438 *D_089CC438;
-extern u16 *func_08856884(Unk089CC438 *, s32);
+extern u16 *func_08856884(Unk089CC438 *, char *);
 
-char *func_0885C580(Unk08A62C50 *arg0, s32 arg1) {
+char *func_0885C580(Unk08A62C50 *arg0, char *arg1) {
     return &D_0899D198 + (*func_08856884(D_089CC438, arg1) * 0x18);
 }

@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern Unk089CBBE8 *D_089CBBE8;
-extern unsigned short func_08816460(Unk089CBBE8 *, s32);
+extern unsigned short func_08816460(Unk089CBBE8 *, u8 **);
 extern s32 func_08894874(Unk08A631A8 *, s32);
 
 s32 func_08891B5C(Unk08A631A8 *arg0, u8 *arg1) {
@@ -22,7 +22,7 @@ s32 func_08891B5C(Unk08A631A8 *arg0, u8 *arg1) {
         return 0;
     }
     sp1C = arg1;
-    if (func_08894874(arg0, func_08816460(D_089CBBE8, (s32) &sp1C) & 0xFFFF) != 0) {
+    if (func_08894874(arg0, func_08816460(D_089CBBE8, &sp1C) & 0xFFFF) != 0) {
         return 1;
     }
     return 2;

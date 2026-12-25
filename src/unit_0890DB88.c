@@ -32,19 +32,19 @@ typedef struct {
     signed char *unk4;
 } Src;
 
-extern s32 func_0890C3F4(s32, s32 *);
+extern void *func_0890C3F4(void *, s32 *);
 
 void func_0890DB88(Obj *arg0, Src *arg1) {
     signed char *p;
     s32 f;
-    s32 q;
+    void *q;
 
     p = arg1->unk4;
     f = *p & 0x40;
     arg0->unkB0 = *p & 0x20;
     arg0->unkAC = *p & 0x10;
     arg0->unkA8 = *p & 0xF;
-    q = func_0890C3F4((s32)(p + 1), &arg0->unkA0);
+    q = func_0890C3F4((p + 1), &arg0->unkA0);
     q = func_0890C3F4(q, &arg0->unkA4);
     if (arg0->unkB0 != 0) {
         arg0->unk18 = arg0->unk98;

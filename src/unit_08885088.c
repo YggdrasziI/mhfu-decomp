@@ -17,7 +17,7 @@ extern Ent12 D_089AB880[];
 extern Ent12 D_089AB888[];
 extern Unk08A62D84 *D_08A62D84;
 
-extern s32 func_08884CE4(Unk08A62D8C *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 func_08884CE4(Unk08A62D8C *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 arg4);
 extern s32 func_0887FBBC(Unk08A62D84 *);
 
 void func_08885088(Unk08A62D8C *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4, s32 arg5) {
@@ -26,7 +26,7 @@ void func_08885088(Unk08A62D8C *arg0, f32 *arg1, f32 *arg2, s32 arg3, s32 *arg4,
     f32 *pd;
     f32 x;
 
-    *arg4 = func_08884CE4(arg0, (s32)arg1, (s32)arg2, arg3, arg5);
+    *arg4 = func_08884CE4(arg0, arg1, arg2, arg3, arg5);
     if (func_0887FBBC(D_08A62D84) == 2) {
         return;
     }

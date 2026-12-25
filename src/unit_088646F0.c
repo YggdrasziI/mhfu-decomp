@@ -9,10 +9,10 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CBFFC *D_089CBFFC;
-extern void func_0884CDE4(Unk089CBFFC *, s32);
+extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
-void func_088646F0(UnkObj_A_50 *arg0, UnkObj_A_80 *arg1, UnkObj_A_70 *arg2, s32 arg3) {
+void func_088646F0(UnkObj_A_50 *arg0, UnkObj_A_80 *arg1, UnkObj_A_70 *arg2, char *arg3) {
     s32 var_s0;
 
     func_0884CDE4(D_089CBFFC, arg3);

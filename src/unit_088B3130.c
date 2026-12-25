@@ -15,7 +15,7 @@ typedef struct {
 extern char D_09A4406C[];
 
 extern void func_088B31AC(char *);
-extern void func_088B32A0(s32);
+extern void func_088B32A0(void *);
 extern void func_088B32AC(char *);
 
 void func_088B3130(void) {
@@ -27,7 +27,7 @@ void func_088B3130(void) {
             func_088B31AC((char *) p);
             break;
         case 1:
-            func_088B32A0((s32) p);
+            func_088B32A0(p);
             break;
         case 2:
             func_088B32AC((char *) p);

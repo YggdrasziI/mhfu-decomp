@@ -26,7 +26,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern s32 D_08A62C6C;
 extern Unk09A1DAEC *D_09A1DAEC;
 extern s32 func_08813DD8(Unk089CBBE4 *);
-extern void func_088AB514(Unk09A1DAEC *, u8, s32);
+extern void func_088AB514(Unk09A1DAEC *, u8, void *);
 
 /* The 0x9A test wraps the rest so that it is the first branch to the shared
  * `return 0` (filled `beql`); the later tests keep their `nop`. */

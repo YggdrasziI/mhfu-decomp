@@ -9,10 +9,10 @@ typedef unsigned char u8;
 
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern s32 func_0888A49C(s32, char *, char *, s32);
-extern s32 func_0888A538(s32, char *, char *, s32);
+extern s32 func_0888A49C(void *, char *, char *, void *);
+extern s32 func_0888A538(void *, char *, char *, void *);
 
-s32 func_0888A330(s32 arg0, s32 arg1, u8 arg2) {
+s32 func_0888A330(char *arg0, char *arg1, u8 arg2) {
     Unk089CBBE4 *p = D_089CBBE4;
     char *v = ((char *)p->unkA90);
 

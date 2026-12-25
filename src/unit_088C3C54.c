@@ -17,10 +17,10 @@ extern int memset(void *, s32, s32);
 extern s32 func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, s32);
 extern void func_088C7130(Unk09A4F060 *, s32);
-extern int func_09CBDDF8(s32, s32, s32, s32, s32, s32, s32, u16, s32, s32);
-extern int func_09CBE7F0(s32, s32);
+extern int func_09CBDDF8(s32, s32, void *, s32, s32, s32, s32, u16, s32, s32);
+extern int func_09CBE7F0(s32, void *);
 
-void func_088C3C54(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg_sp0, s32 arg_sp4, s32 arg_sp8) {
+void func_088C3C54(Unk09A4F060 *arg0, s32 arg1, s32 arg2, char *arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u16 arg_sp0, s32 arg_sp4, s32 arg_sp8) {
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_s0;
@@ -62,7 +62,7 @@ void func_088C3C54(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
     func_09CBDDF8(var_s0, arg2, arg3, arg4, arg5, arg6, arg7, arg_sp0, arg_sp4, arg_sp8);
 }
 
-void func_088C3DE8(Unk09A4F060 *arg0, s32 arg1, s32 arg2) {
+void func_088C3DE8(Unk09A4F060 *arg0, char *arg1, s32 arg2) {
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_s0;

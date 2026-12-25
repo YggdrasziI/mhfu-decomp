@@ -20,7 +20,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09AE6F28_lobby_task(Unk09B22D70_A888 *, u16, u8);
 extern void func_09AE71D8_lobby_task(Unk09B22D70_A888 *, u8);
-extern s32 func_09AE74B0_lobby_task(Unk09B22D70_A888 *, u8);
+extern char *func_09AE74B0_lobby_task(Unk09B22D70_A888 *, u8);
 
 u16 func_09AEC4B0_lobby_task(Unk09B22D70_A888 *self, u16 keys, u8 idx) {
     if (self->unk5F != 0) {

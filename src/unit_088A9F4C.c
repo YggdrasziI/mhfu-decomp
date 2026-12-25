@@ -13,7 +13,7 @@ extern u8 D_09A1D5F3;
 extern char D_09A1D638;
 extern char D_09A1D700;
 extern void func_088A84B4(void *, s32, u8);
-extern s32 func_088A86BC(s32, s32);
+extern s32 func_088A86BC(void *, s32);
 
 void func_088A9F4C(char *arg0) {
     s32 var_a1;
@@ -25,7 +25,7 @@ void func_088A9F4C(char *arg0) {
             var_v0 = (u32) *(f32 *)((char *)(&D_09A1D700) + 4);
             var_a1 = var_v0 & 0xFF;
         }
-        func_088A86BC((s32) &D_09A1D5D0, var_a1);
+        func_088A86BC(&D_09A1D5D0, var_a1);
         func_088A84B4(&D_09A1D5D0, (s32) D_09A1D5F3, 4);
     }
 }

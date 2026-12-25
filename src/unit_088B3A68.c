@@ -16,10 +16,10 @@ typedef struct {
     s16 unk0[11];
 } Unk16;
 
-extern void func_088B6A08(unsigned short, s32, s32);
+extern void func_088B6A08(unsigned short, void *, void *);
 extern s32 func_088B04B4(char *arg0);
 extern s32 func_088AFB48(Unk64 *);
-extern s32 func_088B6F64(s32, void *, s32, s32);
+extern s32 func_088B6F64(s32, void *, void *, void *);
 extern void func_088B41F8(void);
 
 extern s32 D_09A2886C;
@@ -27,7 +27,7 @@ extern u8 D_09A28876;
 extern Unk64 D_09A28B98;
 extern Unk16 D_09A291BC;
 
-s32 func_088B3A68(Unk64 *arg0, Unk16 *arg1, s32 arg2, s32 arg3) {
+s32 func_088B3A68(Unk64 *arg0, Unk16 *arg1, char *arg2, char *arg3) {
     switch (D_09A2886C) {
     case 1:
     case 2:

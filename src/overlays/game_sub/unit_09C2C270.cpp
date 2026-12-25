@@ -81,27 +81,27 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09CB22F8_game_sub(s32, s32, s32, s32, float);
-extern void func_09C58B48_game_sub(UnkObj_A *, u8, s32);
-extern void func_09C7B588_game_sub(UnkObj_A *, u8, u8, u8, s32, u8, float);
-extern void func_09C752D0_game_sub(s32, u8, float);
-extern void func_09C75958_game_sub(s32, u8, float);
-extern void func_09C85948_game_sub(s32, s32, s8, s8);
-extern void func_09C79178_game_sub(s32, s32, s32, char *, float);
-extern void func_09CB22E8_game_sub(s32, s32, float);
-extern void func_09CB8DD0_game_sub(s32, s32);
-extern void func_09C7BBA8_game_sub(UnkObj_A *, s32, u8, u8, float, s16, u8);
-extern void func_09C58D68_game_sub(UnkObj_A *, s32, u8, u8, s32, float);
-extern void func_09C58FA0_game_sub(UnkObj_A *, s16, u8, u8, s32, float);
-extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, s32, float);
-extern void func_08865F24(UnkObj_A *, s32, s16);
+extern void func_09CB22F8_game_sub(void *, s32, s32, char *, float);
+extern void func_09C58B48_game_sub(UnkObj_A *, u8, void *);
+extern void func_09C7B588_game_sub(UnkObj_A *, u8, u8, u8, void *, u8, float);
+extern void func_09C752D0_game_sub(void *, u8, float);
+extern void func_09C75958_game_sub(void *, u8, float);
+extern void func_09C85948_game_sub(void *, s32, s8, s8);
+extern void func_09C79178_game_sub(void *, s32, s32, char *, float);
+extern void func_09CB22E8_game_sub(void *, s32, float);
+extern void func_09CB8DD0_game_sub(void *, s32);
+extern void func_09C7BBA8_game_sub(UnkObj_A *, void *, u8, u8, float, s16, u8);
+extern void func_09C58D68_game_sub(UnkObj_A *, s32, u8, u8, void *, float);
+extern void func_09C58FA0_game_sub(UnkObj_A *, s16, u8, u8, void *, float);
+extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, void *, float);
+extern void func_08865F24(UnkObj_A *, void *, s16);
 extern s32 func_08866284(UnkObj_A *);
-extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, void *, s32, s32, s32);
 extern void func_09C60F18_game_sub(UnkObj_A *, u8, s32);
 extern void func_09CB1C58_game_sub(UnkObj_A *, u8, float);
 extern void func_09C6A498_game_sub(UnkObj_A *);
 
-void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, char *src, UnkObj_A *obj, s32 h)
+void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, char *src, UnkObj_A *obj, char *h)
 {
     s32 cnt;
     s32 i;

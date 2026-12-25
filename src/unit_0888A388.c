@@ -20,7 +20,7 @@ typedef struct {
     s32 unkC;
 } Entry;
 
-void func_0888A388(s32 arg0, Cursor *cur, char *table, s32 target, f32 end) {
+void func_0888A388(char *arg0, Cursor *cur, char *table, s32 target, f32 end) {
     f32 step = 0.5f;
     f32 d;
     Entry *e;

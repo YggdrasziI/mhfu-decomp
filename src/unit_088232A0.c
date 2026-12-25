@@ -27,9 +27,9 @@ extern u16 D_089AC9BC[];
 
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08821890(Unk089CBBEC *, s32);
-extern void func_08821A10(Unk089CBBEC *, s32, s32);
-extern void func_08823174(Unk089CBBEC *, s32, s32, s16 *, s16 *, s16 *);
-extern s32 func_0885F7D4(Unk08A62C54 *, s32);
+extern void func_08821A10(Unk089CBBEC *, s32, u8 *);
+extern void func_08823174(Unk089CBBEC *, s32, u8 *, s16 *, s16 *, s16 *);
+extern s32 func_0885F7D4(Unk08A62C54 *, u8 *);
 extern char *func_0885F82C(Unk08A62C54 *, s32);
 extern s16 func_088DA740(UnkObj_A *, u16, s32);
 extern void func_08821924(Unk089CBBEC *, s32);
@@ -50,7 +50,7 @@ static inline s16 lowbit(u16 x) {
     return -1;
 }
 
-void func_088232A0(Unk089CBBEC *arg0, s32 arg1, u16 arg2, u16 arg3, s32 arg4) {
+void func_088232A0(Unk089CBBEC *arg0, u8 *arg1, u16 arg2, u16 arg3, u8 *arg4) {
     s32 s3;
     char *e;
     s32 idx;

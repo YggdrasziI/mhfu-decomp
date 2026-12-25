@@ -12,9 +12,9 @@ extern char D_09D63B90_stage121[];
 extern char D_09D63BA0_stage121[];
 
 extern void func_088C493C(Unk09A4F060 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-extern void func_088CACCC(s32);
+extern void func_088CACCC(Unk09A4F060_0 *);
 
-void func_09D63118_stage121(s32 arg0) {
+void func_09D63118_stage121(Unk09A4F060_0 *arg0) {
     func_088C493C(D_09A4F060, 2, D_09D63B70_stage121, 0x200, 0, 0, 1, 1);
     func_088C493C(D_09A4F060, 0x10, D_09D63B80_stage121, 0, 0, 0, 2, 1);
     func_088C493C(D_09A4F060, 0, D_09D63B90_stage121, 0x40, 0, 0, 3, 1);

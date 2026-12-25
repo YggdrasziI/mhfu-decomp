@@ -19,7 +19,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
 
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern s32 func_0881C45C(s32, void *, u16, u8);
+extern s32 func_0881C45C(char *, void *, u16, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(char *);
 extern void func_0883A07C(char *, s32, char *);
@@ -52,7 +52,7 @@ u8 func_0883D4F0(char *arg0, u16 arg1) {
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         return 1;
     }
-    func_0881C45C((s32)arg0, arg0 + 0x582, arg1, 2);
+    func_0881C45C(arg0, arg0 + 0x582, arg1, 2);
     if (e != 0) {
         *(u8 *)(arg0 + 0x534) = 10;
         func_08890E08(D_08A631A8, 1);

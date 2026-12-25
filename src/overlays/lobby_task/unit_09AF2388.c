@@ -22,7 +22,7 @@ extern Unk09CFBBC8 *D_09CFBBC8;
 
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern void func_08833290(Unk089CBBEC *, u16, u16, s32, s32);
+extern void func_08833290(Unk089CBBEC *, u16, u16, void *, s32);
 extern void func_09C240A0(u8, u8, s32, s32, s32, s32);
 extern void func_09C25DA0(s32, s32, s32);
 extern void func_09C23B20(Unk09CFBBC8 *, s8, s8, u8);
@@ -53,6 +53,6 @@ void func_09AF2388_lobby_task(char *arg0) {
         u8 t[3] = {0, 3, 8};
 
         func_08833290(D_089CBBEC, 0x10, 2,
-                      (s32)&D_089CC438->unk4A0.unk6974C[*(s8 *)(arg0 + 6) + t[*(s8 *)(arg0 + 0xB)]], 0);
+                      &D_089CC438->unk4A0.unk6974C[*(s8 *)(arg0 + 6) + t[*(s8 *)(arg0 + 0xB)]], 0);
     }
 }

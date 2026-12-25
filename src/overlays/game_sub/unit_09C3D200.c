@@ -17,7 +17,7 @@ typedef struct {
     f32 negExtra[4]; /* 0x30 */
 } Extents;
 
-void func_09C3D200_game_sub(f32 r, s32 unused, f32 *v, Extents *e)
+void func_09C3D200_game_sub(f32 r, char *unused, f32 *v, Extents *e)
 {
     if (v[0] >= 0.0f) {
         if (e->pos[0] + e->posExtra[0] < v[0]) {

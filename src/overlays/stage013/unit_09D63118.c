@@ -28,7 +28,7 @@ extern void func_088C4E8C(Unk09A4F060 *, char *);
 extern void func_088C5CAC(Unk09A4F060 *, char *);
 extern void func_088C588C(Unk09A4F060 *, s32, char *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_088CACCC(s32);
+extern void func_088CACCC(Unk09A4F060_0 *);
 
 static inline void clear(char *q, u32 n) {
     if (q != 0) {
@@ -40,7 +40,7 @@ static inline void clear(char *q, u32 n) {
     }
 }
 
-void func_09D63118_stage013(s32 arg0) {
+void func_09D63118_stage013(Unk09A4F060_0 *arg0) {
     s32 used[5];
     s32 i;
     s32 n;

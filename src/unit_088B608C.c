@@ -9,12 +9,12 @@ extern char D_09A29174;
 extern char D_09A2917E;
 extern void func_088AEF64(char *);
 extern s32 func_088AEFE4(signed char);
-extern int func_088AFE84(void);
-extern int func_088B03BC(char *, s32);
+extern char *func_088AFE84(void);
+extern char *func_088B03BC(char *, char *);
 extern void func_088B6B14(s32);
 
 void func_088B608C(void) {
-    s32 temp_s0;
+    char *temp_s0;
 
     temp_s0 = func_088AFE84();
     if (func_088AEFE4(0) == 0) {

@@ -18,7 +18,7 @@ typedef struct {
     u32 color;
 } Key;
 
-void func_09B80AF8_game_task(s32 arg0, Key *p, s32 t, u32 *out) {
+void func_09B80AF8_game_task(char *arg0, Key *p, s32 t, u32 *out) {
     s32 k, n;
 
     for (;;) {

@@ -26,14 +26,14 @@ extern u16 D_089ACC70[];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
-extern void func_08821774(Unk089CBBEC *, s32, Pair *);
+extern void func_08821774(Unk089CBBEC *, char *, Pair *);
 extern s32 func_08821828(Unk089CBBEC *, Pair *, Pair *);
 extern void func_08890E38(Unk08A631A8 *, s32);
 extern void func_08890DFC(Unk08A631A8 *, s32, s16);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
-void func_0882148C(Unk089CBBEC *arg0, s32 arg1, s16 x, s16 y, s32 arg4, u8 flags) {
+void func_0882148C(Unk089CBBEC *arg0, char *arg1, s16 x, s16 y, char *arg4, u8 flags) {
     Pair cur[10];
     s8 col[9];
     Pair other[10];

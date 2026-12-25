@@ -80,7 +80,7 @@ extern void func_08837D54(Unk089CBBEC *, s16, s16, s16, s16);
 extern void func_09A67418_lobby_task(Unk09B22D70_DAE0 *);
 extern void func_09A673B8_lobby_task(Unk09B22D70_DAE0 *, u16, u16, u16, u16, s8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern char *func_09A7B7A0_lobby_task(Unk09B22D70 *, u16);
+extern s32 func_09A7B7A0_lobby_task(Unk09B22D70 *, u16);
 extern char *func_09A7B7B0_lobby_task(Unk09B22D70 *, u16);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)

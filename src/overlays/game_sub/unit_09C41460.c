@@ -10,9 +10,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_09C41468_game_sub(Unk09D1A060 *, void *, void *, s32, f32);
+extern u8 func_09C41468_game_sub(Unk09D1A060 *, void *, void *, void *, f32);
 
 u8 func_09C41460_game_sub(Unk09D1A060 *p, void *v, void *w, f32 f)
 {
-    return func_09C41468_game_sub(p, v, w, (s32)p->unk214, f);
+    return func_09C41468_game_sub(p, v, w, p->unk214, f);
 }

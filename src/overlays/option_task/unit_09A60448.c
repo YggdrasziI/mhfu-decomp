@@ -14,7 +14,7 @@ typedef signed char s8;
 extern Unk089CC438 *D_089CC438;
 extern s8 D_0899BE20[];
 
-u8 func_09A60448_option_task(s32 arg0)
+u8 func_09A60448_option_task(char *arg0)
 {
     s8 *t;
     s8 *a;

@@ -30,7 +30,7 @@ extern Unk089CBBEC *D_089CBBEC;
 
 extern void func_088DB068(Unk09A4F0C4 *);
 extern void func_088DCD94(Unk09A4F0C4 *);
-extern void func_09AB12D8_game_task(s32);
+extern void func_09AB12D8_game_task(void *);
 extern void func_09C37B68(void);
 extern void func_08885F50(Unk08A62D90 *);
 extern void func_09A632B0_game_task(Unk09A44C5C *);
@@ -52,7 +52,7 @@ void func_09A626B8_game_task(Unk09A44C5C *arg0) {
     } else {
         func_088DCD94(D_09A4F0C4);
     }
-    func_09AB12D8_game_task((s32)D_09C121B0_game_task);
+    func_09AB12D8_game_task(D_09C121B0_game_task);
     if (D_09A4F06C->unk88 == 0) {
         func_09C37B68();
     }

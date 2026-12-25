@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void *D_09CD7EB0[];
-extern int func_0887265C(void *p, int v);
+extern int func_0887265C(void *p, char *v);
 
 int func_0886D26C(Unk08A62C7C *unused, u16 i) {
     return func_0887265C(D_09CD7EB0[i], 0);

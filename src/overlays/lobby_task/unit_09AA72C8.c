@@ -16,7 +16,7 @@ typedef unsigned int u32;
 
 typedef struct {
     char *unk0;
-    s32 unk4;
+    char *unk4;
     u16 unk8;
     u16 unkA;
     u16 unkC;
@@ -38,7 +38,7 @@ extern Rec D_0894E628[];
 
 extern void *memset(void *, int, u32);
 extern s32 func_0885DFA0(Unk08A62C54 *, u16, s16, s32);
-extern s32 func_08851528(Unk089CC438 *, u16);
+extern char *func_08851528(Unk089CC438 *, u16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_09A800E0_lobby_task(Unk09B23698 *, u32);
 extern s32 func_09AA90C0_lobby_task(Unk09B23698 *, u16);

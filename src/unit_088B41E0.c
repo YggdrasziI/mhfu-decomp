@@ -5,8 +5,8 @@
 
 typedef int s32;
 
-extern void func_088B7078(s32, s32, unsigned short);
+extern void func_088B7078(char *, s32, unsigned short);
 
-void func_088B41E0(s32 arg0) {
+void func_088B41E0(char *arg0) {
     func_088B7078(arg0, 0, 0);
 }

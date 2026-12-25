@@ -12,10 +12,10 @@ typedef struct {
 } Key;
 
 extern float D_08A62DA0[][4][4];
-extern void func_0888C794(s32, float *, float *, float *, float *, float *, s32);
+extern void func_0888C794(char *, float *, float *, float *, float *, float *, s32);
 extern float func_08897D4C(float, float);
 
-void func_0888C3AC(s32 arg0, Key *p, s32 n) {
+void func_0888C3AC(char *arg0, Key *p, s32 n) {
     struct {
         float a[16];
         float b[16];

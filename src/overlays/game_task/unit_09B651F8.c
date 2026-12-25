@@ -9,9 +9,9 @@
 typedef int s32;
 typedef short s16;
 
-extern void * func_09B8C320_game_task(Unk09C18FD0_502C *);
+extern void *func_09B8C320_game_task(Unk09C18FD0_502C *);
 extern void func_09B8C3D0_game_task(void *, Unk09A652A0 *);
-extern s32 func_09B8C358_game_task(Unk09C18FD0_502C *, s16);
+extern Unk09C18FD0_502C *func_09B8C358_game_task(Unk09C18FD0_502C *, s16);
 
 void func_09B651F8_game_task(Unk09C18FD0 *p, Unk09A652A0 *a) {
     char buf[0x100];

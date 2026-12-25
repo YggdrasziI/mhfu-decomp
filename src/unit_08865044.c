@@ -14,7 +14,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern s32 func_08865F68(UnkObj_A *arg0, s32 arg1);
+extern void *func_08865F68(UnkObj_A *arg0, s32 arg1);
 
 static inline void xform3(float *mtx, float *src, Vec *dst) {
     asm {

@@ -23,7 +23,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern char D_089BAB98;
 extern char D_089BAEC8;
 extern s32 __ptmf_test(void *);
-extern void func_08897298(s32);
+extern void func_08897298(char **);
 extern u8 func_08890284(Unk08A631A0 *, u16, s32);
 extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
@@ -50,7 +50,7 @@ char **func_089067D0(char **arg0, s16 arg1) {
             *arg0 = &D_089BAB98;
         }
         if (arg1 > 0) {
-            func_08897298((s32) arg0);
+            func_08897298(arg0);
         }
     }
     return arg0;

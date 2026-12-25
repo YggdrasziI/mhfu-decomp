@@ -103,12 +103,12 @@ extern Unk08A631A0 *D_08A631A0;
 extern float func_08897D4C(float, float);
 extern void func_0888E28C(Obj *, s16 *);
 extern Mtx *func_0888E218(Obj *);
-extern s32 func_08897BD8(Vec *, Vec *, Vec *);
+extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern s32 func_09C3AAA8(Unk09D1A060 *, Vec *, Vec *, f32, Vec *, u16);
 extern float func_09C3DA00(Unk09D1A060 *, Vec *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_08897DE0(Vec *, Vec *, f32);
-extern s32 func_08897D7C(Mtx *, Vec *);
+extern void *func_08897DE0(Vec *, Vec *, f32);
+extern void *func_08897D7C(Mtx *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

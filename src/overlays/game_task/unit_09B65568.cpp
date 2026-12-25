@@ -21,7 +21,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
-extern s32 func_09B67078_game_task(Unk09C18FD0_502C *);
+extern char *func_09B67078_game_task(Unk09C18FD0_502C *);
 extern void func_09D1A2E0(char *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 void func_09B65568_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *ent, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 }

@@ -19,7 +19,7 @@ typedef unsigned short u16;
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09C5F418_game_sub(s32 arg0, char *arg1)
+void func_09C5F418_game_sub(char *arg0, char *arg1)
 {
     switch (*(s16 *)(arg1 + 0x40)) {
     case 0:

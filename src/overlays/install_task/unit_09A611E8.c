@@ -4,8 +4,8 @@
  */
 typedef int s32;
 
-extern void func_09A611F0_install_task(s32);
+extern void func_09A611F0_install_task(void *);
 
-void func_09A611E8_install_task(s32 arg0) {
+void func_09A611E8_install_task(char *arg0) {
     func_09A611F0_install_task(arg0);
 }

@@ -7,8 +7,8 @@
 
 typedef int s32;
 
-extern s32 func_088623DC(UnkObj_A_50 *, s32, UnkObj_A_50_0 *, s32);
+extern s32 func_088623DC(UnkObj_A_50 *, void *, UnkObj_A_50_0 *, s32);
 
-void func_08862510(UnkObj_A *arg0, s32 arg1, UnkObj_A_50_0 *arg2, s32 arg3) {
+void func_08862510(UnkObj_A *arg0, void *arg1, UnkObj_A_50_0 *arg2, s32 arg3) {
     func_088623DC(&arg0->unk50, arg1, arg2, arg3);
 }

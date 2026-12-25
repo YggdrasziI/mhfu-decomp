@@ -13,7 +13,7 @@ extern Unk089CC438 *D_089CC438;
 extern s32 func_08857294(Unk089CC438 *, s8);
 extern s32 func_08850618(Unk089CC438 *, s32);
 
-s32 func_09A603F8_gallery_task(s32 a0, s8 a1)
+s32 func_09A603F8_gallery_task(char *a0, s8 a1)
 {
     s32 k = func_08857294(D_089CC438, a1);
     if (k < 0) {

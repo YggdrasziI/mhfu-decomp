@@ -13,10 +13,10 @@ typedef int s32;
 
 extern u8 D_09A1FDE0;
 
-extern s32 func_088AFE84(void);
+extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
-extern s32 func_088B0370(char *, s32);
+extern s32 func_088B0370(char *, void *);
 extern s32 func_088AF7E0(char *);
 extern void func_088AFA2C(char *, char *);
 extern void func_088B1668(char *, char *);
@@ -24,7 +24,7 @@ extern void func_088B1668(char *, char *);
 void func_088AF75C(void) {
     char key[8];
     char body[0xA4];
-    s32 n;
+    char *n;
 
     n = func_088AFE84();
     memset(body, 0, sizeof(body));

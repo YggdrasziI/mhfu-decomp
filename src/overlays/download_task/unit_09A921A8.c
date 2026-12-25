@@ -10,18 +10,18 @@ typedef int s32;
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
 extern void func_09A91DD8_download_task(Unk09AAE4D0_20A8 **out);
-extern s32 func_09A91E40_download_task(s32 a, s32 b);
-extern s32 func_09A91E98_download_task(s32 a, s32 b);
-extern s32 func_09A91EF0_download_task(s32 a, s32 b);
-extern s32 func_09A91900_download_task(Unk09AAE4D0_20A8 *f);
-extern s32 func_09A91960_download_task(s32 a, Unk09AAE4D0_20A8 *f);
-extern s32 func_09A8B468_download_task(s32 a, s32 b);
-extern s32 func_09A8BC10_download_task(s32 a, s32 b);
-extern s32 func_09A8C648_download_task(s32 a, s32 b);
+extern s32 func_09A91E40_download_task(char *a, char *b);
+extern s32 func_09A91E98_download_task(void *a, char *b);
+extern s32 func_09A91EF0_download_task(void *a, char *b);
+extern Unk09AAE4D0_20A8 *func_09A91900_download_task(Unk09AAE4D0_20A8 *f);
+extern s32 func_09A91960_download_task(Unk09AAE4D0_20A8 *a, Unk09AAE4D0_20A8 *f);
+extern s32 func_09A8B468_download_task(char **a, char *b);
+extern s32 func_09A8BC10_download_task(void *a, char *b);
+extern s32 func_09A8C648_download_task(void *a, char *b);
 
-s32 func_09A921A8_download_task(s32 a, s32 b, u8 kind) {
+s32 func_09A921A8_download_task(char **a, char *b, u8 kind) {
     Unk09AAE4D0_20A8 *f;
-    s32 r;
+    Unk09AAE4D0_20A8 *r;
 
     func_09A91DD8_download_task(&f);
     switch (kind) {

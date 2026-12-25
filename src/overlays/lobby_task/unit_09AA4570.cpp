@@ -23,7 +23,7 @@ extern int memset(void *, s32, s32);
 extern u8 func_0885EF20(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern s32 func_0885F068(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern u32 func_0885F194(Unk08A62C54 *, Unk089CC438_4C0 *);
-extern s32 func_0885C968(Unk08A62C54 *, u8, u16);
+extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern s32 func_09AA48F8_lobby_task(Unk09B23698 *, u16, s32);
 extern u8 func_09A800E0_lobby_task(Unk09B23698 *, u32);
 

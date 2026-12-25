@@ -49,7 +49,7 @@ typedef struct Obj {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-extern s32 func_08897BD8(Vec *, Vec *, Vec *);
+extern void *func_08897BD8(Vec *, Vec *, Vec *);
 
 static inline void clear(char *q, u32 n) {
     if (q != 0) {

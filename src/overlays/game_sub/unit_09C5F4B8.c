@@ -25,7 +25,7 @@ typedef struct {
     f32 unk4C;
 } Rec_09C5F4B8;
 
-void func_09C5F4B8_game_sub(s32 arg0, Rec_09C5F4B8 *p) {
+void func_09C5F4B8_game_sub(char *arg0, Rec_09C5F4B8 *p) {
     p->unk42 = 1;
     switch (p->unk40) {
     case 0:

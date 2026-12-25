@@ -32,7 +32,7 @@ extern u8 func_08850C9C(Unk089CC438 *, s32);
 extern s16 func_08850E58(Unk089CC438 *);
 extern s16 func_08850EC4(Unk089CC438 *);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
-extern char *func_0885DD38(Unk08A62C54 *, Rec *);
+extern s32 func_0885DD38(Unk08A62C54 *, Rec *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 /* Fills the list (+0x6C) with the equipment of the box. */

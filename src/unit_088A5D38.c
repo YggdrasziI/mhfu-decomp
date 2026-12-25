@@ -22,7 +22,7 @@ extern char D_089B2710[];
 extern char D_089B2718[];
 extern char D_089B2748[];
 extern int printf(char *, ...);
-extern s32 func_088A4654(s32, s32, s32);
+extern char *func_088A4654(s32, char *, s32);
 extern void sceKernelCpuResumeIntr(s32);
 extern s32 sceKernelCpuSuspendIntr(void);
 extern int sceKernelPollSema(s32, s32);
@@ -46,7 +46,7 @@ s32 func_088A5D38(void) {
             D_09A0B568 = sceKernelCpuSuspendIntr();
         }
         entry = &D_09A0EB80[D_09A0EB70];
-        result = *(s32 *)func_088A4654(entry->unk0, (s32)entry->unk4, entry->unk44);
+        result = *(s32 *)func_088A4654(entry->unk0, entry->unk4, entry->unk44);
         if (D_09A0B564 != 0) {
             temp_v1 = D_09A0B564 - 1;
             D_09A0B564 = temp_v1;

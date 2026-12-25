@@ -30,10 +30,10 @@ typedef struct {
 extern Tbl D_08A62DA0[];
 
 extern void func_0888C3AC(char *, Entry *, s32);
-extern s32 func_0888BC40(char *, void *, Tbl *, s32, s32);
+extern s32 func_0888BC40(char *, void *, Tbl *, void *, s32);
 extern s32 func_0888BB40(char *, Unk *, Entry *, void *, s32);
 
-s32 func_0888B994(char *arg0, Unk *arg1, Ctx *arg2, s32 arg3) {
+s32 func_0888B994(char *arg0, Unk *arg1, Ctx *arg2, void *arg3) {
     char buf[0x14];
     s32 r;
     s32 v;

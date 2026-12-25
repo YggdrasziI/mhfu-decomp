@@ -6,12 +6,12 @@
 
 typedef int s32;
 
-s32 func_08856884(Unk089CC438 *arg0, char *arg1) {
+void *func_08856884(Unk089CC438 *arg0, s32 arg1) {
     s32 var_a1;
 
-    var_a1 = (int) (arg1);
+    var_a1 = arg1;
     if (var_a1 >= 0x19) {
         var_a1 = 0;
     }
-    return (int)&arg0->unk6AEA6[var_a1];
+    return &arg0->unk6AEA6[var_a1];
 }

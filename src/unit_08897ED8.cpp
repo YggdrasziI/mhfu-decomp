@@ -50,11 +50,11 @@ extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
 extern Unk09A4F06C *D_09A4F06C;
 extern char func_088129B8;
-extern int func_08816B6C(Unk089CBBEC *, s16);
+extern Unk089CBBEC *func_08816B6C(Unk089CBBEC *, s16);
 extern int func_0884B234(Unk089CBFFC *, s16);
 extern int func_0884FA0C(s32, s16);
 extern void func_08859C40(char *, char **);
-extern int func_088607A8(s32, s16);
+extern int func_088607A8(Unk08A62C58 *, s16);
 extern int func_088664A8(Unk08A62C5C *, s16);
 extern int func_08880498(Unk08A62D8C *, s16);
 extern int func_08898540(Unk09A0B540 *, s16);
@@ -110,7 +110,7 @@ Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
         }
         func_08816B6C((Unk089CBBEC *)(&arg0->unkF786A0), -1);
         func_0884FA0C((int) &arg0->unkF0D760, -1);
-        func_088607A8((int) &arg0->unkF0D600, -1);
+        func_088607A8(&arg0->unkF0D600, -1);
         if (&arg0->unkF0C830 != 0) {
             func_0890BE54((UnkObj_A_80 *)(&arg0->unkF0C830.unkB0), &func_088129B8, 0x1A0, 6);
             if (&arg0->unkF0C830 != 0) {

@@ -3,6 +3,6 @@
  * Bounds (hypothesis): one function, func_09C56DF8_game_sub.
  */
 
-void func_09C56DF8_game_sub(char *p, int v) {
-    *(int *)(p + 0x24) = v;
+void func_09C56DF8_game_sub(char *p, void *v) {
+    *(void **)(p + 0x24) = v;
 }

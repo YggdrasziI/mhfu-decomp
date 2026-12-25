@@ -19,9 +19,9 @@ typedef struct {
 } Ent;
 
 extern Unk089CC438 *D_089CC438;
-extern void func_0886D5E4(Unk08A62C7C *arg0, char *arg1, s32 arg2);
+extern void func_0886D5E4(Unk08A62C7C *arg0, char *arg1, s32 *arg2);
 
-void func_0886DC68(Unk08A62C7C *arg0, Ent **arg1, s32 arg2) {
+void func_0886DC68(Unk08A62C7C *arg0, Ent **arg1, s32 *arg2) {
     char *p;
     Ent *e;
 

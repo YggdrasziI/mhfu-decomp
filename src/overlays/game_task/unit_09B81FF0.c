@@ -23,7 +23,7 @@ typedef struct Obj {
 } Obj;
 
 extern char D_089BD4B0;
-extern s32 func_09B67078_game_task(Unk09C18FD0_502C *);
+extern char *func_09B67078_game_task(Unk09C18FD0_502C *);
 
 Obj *func_09B81FF0_game_task(Obj *o) {
     Part *p;

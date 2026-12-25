@@ -24,9 +24,9 @@ typedef struct Rec {
     B7 unkB;
 } Rec;
 
-extern "C" u8 func_08827194(char *, s32, Rec *, char *);
+extern "C" u8 func_08827194(char *, char *, Rec *, char *);
 
-extern "C" void func_088275B0(char *arg0, s32 arg1, u8 arg2, char *arg3) {
+extern "C" void func_088275B0(char *arg0, char *arg1, u8 arg2, char *arg3) {
     Rec rec;
     Rec *q;
     Rec *e;

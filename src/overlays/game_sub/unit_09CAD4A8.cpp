@@ -87,7 +87,7 @@ static inline void vec_zero(Vec *dst) {
     }
 }
 
-s32 func_09CAD4A8_game_sub(s32 a, UnkObj_A_50 *b, s32 c, s32 d, s32 e, Vec *v0, Vec *v1,
+s32 func_09CAD4A8_game_sub(s32 a, UnkObj_A_50 *b, char *c, s32 d, s32 e, Vec *v0, Vec *v1,
                            Vec *v2, Vec *v3, Vec *v4, s32 f, s32 g) {
     Obj *o;
     Unk09D19760 *w;

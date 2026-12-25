@@ -978,7 +978,7 @@ void func_09D25D98_em01(Unk089BBE7C *p, s32 a1) {
 }
 
 /* func_09D260B0_em01: same code as func_08813B34 (src/unit_08813B34.c) with other symbols. */
-void func_09D260B0_em01(s32 arg0) {
+void func_09D260B0_em01(Unk09AC46B0 *arg0) {
     func_09D1A3D0_em01((Unk09AC46B0 *)arg0, 1);
 }
 

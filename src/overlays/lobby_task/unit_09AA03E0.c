@@ -93,8 +93,8 @@ extern s32 func_0885DC30(Unk08A62C54 *, Rec *);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_09A800E0_lobby_task(Menu *, char *);
-extern Src *func_09AA17F0_lobby_task(Menu *);
-extern Src *func_09AA1880_lobby_task(Menu *);
+extern s32 func_09AA17F0_lobby_task(Menu *);
+extern s32 func_09AA1880_lobby_task(Menu *);
 
 /* Fills the list (+0x6C) with the equipment on sale. */
 void func_09AA03E0_lobby_task(Unk09B23698 *arg0) {

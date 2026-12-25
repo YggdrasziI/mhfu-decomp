@@ -50,7 +50,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Ent D_09CE63A0_game_sub[];
 extern void func_09C5F120_game_sub(Unk09D19760_19030_0 *, char *, char *, s32);
 
-void func_09C5F1A8_game_sub(s32 a0, Slot *p) {
+void func_09C5F1A8_game_sub(char *a0, Slot *p) {
     s16 r[4];
     s16 used[4];
     s16 i;

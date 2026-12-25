@@ -13,9 +13,9 @@ extern char D_09D63880_stage247[];
 
 extern void func_088C4BB4(Unk09A4F060 *, s32);
 extern void func_088C507C(Unk09A4F060 *, char *);
-extern void func_088CACCC(s32);
+extern void func_088CACCC(Unk09A4F060_0 *);
 
-void func_09D63118_stage247(s32 arg0) {
+void func_09D63118_stage247(Unk09A4F060_0 *arg0) {
     s32 i;
 
     for (i = 0; i < 24; i++) {

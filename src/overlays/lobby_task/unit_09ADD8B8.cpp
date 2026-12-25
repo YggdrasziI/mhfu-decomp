@@ -46,7 +46,7 @@ extern void func_09AE6F28_lobby_task(Unk09B22D70_A888 *, u16, u8);
 extern void func_09AE7AA8_lobby_task(Unk09B22D70_A888 *, u16 *, u16, s8);
 extern u8 func_09AE7E30_lobby_task(Unk09B22D70_A888 *, u16);
 extern u8 func_09AE7E80_lobby_task(Unk09B22D70_A888 *);
-extern u8 func_09AE7F08_lobby_task(Unk09B22D70_A888 *, s32);
+extern u8 func_09AE7F08_lobby_task(Unk09B22D70_A888 *, Unk089CC438_390 *);
 extern void func_09AE7F70_lobby_task(Unk09B22D70_A888 *, u16, u8);
 extern u16 func_09AEC4B0_lobby_task(Unk09B22D70_A888 *, u16, u8);
 

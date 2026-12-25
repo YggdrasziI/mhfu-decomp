@@ -18,9 +18,9 @@ typedef struct {
 } Unk088801E8;
 
 extern void func_088B8320(float, Unk088801E8 *);
-extern void func_0889EACC(s32, s32, s32, Unk088801E8 *);
+extern void func_0889EACC(void *, void *, s32 *, Unk088801E8 *);
 
-void func_088801E8(Unk08A62D84 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, float f) {
+void func_088801E8(Unk08A62D84 *arg0, void *arg1, s32 arg2, void *arg3, s32 *arg4, s32 arg5, s32 arg6, s32 arg7, float f) {
     Unk088801E8 sp14;
 
     sp14.unk0 = 0x2A01;

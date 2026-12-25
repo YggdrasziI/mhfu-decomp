@@ -14,9 +14,9 @@ extern char D_09D63A40_stage260[];
 
 extern void func_088C4844(Unk09A4F060 *, s32);
 extern void func_088C4BB4(Unk09A4F060 *, s32);
-extern void func_088CACCC(s32);
+extern void func_088CACCC(Unk09A4F060_0 *);
 
-void func_09D63118_stage260(s32 arg0) {
+void func_09D63118_stage260(Unk09A4F060_0 *arg0) {
     s32 i;
 
     func_088C4844(D_09A4F060, (s32)D_09D639F0_stage260);

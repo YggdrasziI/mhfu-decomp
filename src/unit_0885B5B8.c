@@ -29,7 +29,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_0885B160(Unk08A62C50 *, s32, Entry *, s32);
+extern u8 func_0885B160(Unk08A62C50 *, void *, Entry *, s32);
 
 Entry *func_0885B5B8(Unk08A62C50 *arg0, s16 a, s16 b, s32 arg3, s32 arg4, s32 arg5) {
     Entry *e;
@@ -59,7 +59,7 @@ Entry *func_0885B5B8(Unk08A62C50 *arg0, s16 a, s16 b, s32 arg3, s32 arg4, s32 ar
         case 1:
             return e;
         case 0:
-            if (func_0885B160(arg0, (s32)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), e, arg4) == 1) {
+            if (func_0885B160(arg0, func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), e, arg4) == 1) {
                 return e;
             }
             break;

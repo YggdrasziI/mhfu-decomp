@@ -47,7 +47,7 @@ static void func_088A6A78(char *arg0, char *arg1) {
 
 extern s32 func_088A6E44(R *, s32);
 
-void func_088A6BA0(s32 a, s32 b, s32 c, s32 arg3) {
+void func_088A6BA0(s32 a, s32 b, s32 c, void *arg3) {
     R r;
 
     clear((char *) &r, sizeof(R));

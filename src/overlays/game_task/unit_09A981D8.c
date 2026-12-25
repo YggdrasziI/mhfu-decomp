@@ -41,7 +41,7 @@ extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_088D18F0(char *, float *, s32);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern char *func_08865F68(UnkObj_A *, s32);
-extern s32 func_08897BD8(Vec *, Vec *, Vec *);
+extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_09A97F70_game_task(Unk09A652A0 *, Mtx *, u8, s16);
 

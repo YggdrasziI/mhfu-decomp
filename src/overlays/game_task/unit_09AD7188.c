@@ -32,7 +32,7 @@ extern f32 *D_09BCFA38_game_task[];
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
-extern s32 func_09AD6E28_game_task(s32, Vec *, Vec *, Vec *, Vec *);
+extern s32 func_09AD6E28_game_task(void *, Vec *, Vec *, Vec *, Vec *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -153,7 +153,7 @@ s32 func_09AD7188_game_task(UnkObj_A *arg0, Vec *pos, char **out, s16 *node, Vec
                 vec_copy(&pts[0], &tri[0]);
                 vec_copy(&pts[1], &tri[1]);
                 vec_copy(&pts[2], &tri[2]);
-                if (func_09AD6E28_game_task((s32)arg0, tri, &hi, &lo, hit) != 0) {
+                if (func_09AD6E28_game_task(arg0, tri, &hi, &lo, hit) != 0) {
                     hit->x -= m.r[3].x;
                     hit->y -= m.r[3].y;
                     hit->z -= m.r[3].z;
@@ -165,7 +165,7 @@ s32 func_09AD7188_game_task(UnkObj_A *arg0, Vec *pos, char **out, s16 *node, Vec
                 vec_copy(&pts[1], &tri[0]);
                 vec_copy(&pts[2], &tri[1]);
                 vec_copy(&pts[3], &tri[2]);
-                if (func_09AD6E28_game_task((s32)arg0, tri, &hi, &lo, hit) != 0) {
+                if (func_09AD6E28_game_task(arg0, tri, &hi, &lo, hit) != 0) {
                     hit->x -= m.r[3].x;
                     hit->y -= m.r[3].y;
                     hit->z -= m.r[3].z;

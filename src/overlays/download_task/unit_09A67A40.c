@@ -38,7 +38,7 @@ typedef struct Entry {
 
 extern void func_09A940F8_download_task(char *, char *);
 extern char *func_09A668A8_download_task(void);
-extern s32 func_09A94688_download_task(char *, char *);
+extern char *func_09A94688_download_task(char *, char *);
 extern s32 func_09A69D28_download_task(void);
 extern char *func_09A69C48_download_task(void);
 extern void func_09A67820_download_task(char *, char *, s32, s32, s32, s32, char *, s32);

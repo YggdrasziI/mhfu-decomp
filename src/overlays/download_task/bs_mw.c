@@ -13,7 +13,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern void *func_08908E2C(s32);
+extern void *func_08908E2C(void *);
 extern void func_08908F58(void *);
 extern int printf(char *, ...);
 extern s32 func_09A64510_download_task(void *, u8 *, s32, u16 *, u16 *);

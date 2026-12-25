@@ -16,7 +16,7 @@ extern s32 D_09B08660_lobby_task[3];
 extern s32 D_09B0866C_lobby_task[3];
 extern s32 D_09B08678_lobby_task;
 extern s32 D_09B0867C_lobby_task;
-extern s32 func_08858184(Unk089CC438 *, s32);
+extern s32 func_08858184(Unk089CC438 *, char *);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
@@ -37,9 +37,9 @@ void func_09ABE560_lobby_task(char *o, UnkObj_A *a1, f32 frame) {
                 kind = D_09B0867C_lobby_task;
             }
         } else if (*(u8 *)(rec + 0x2C) == 1) {
-            kind = D_09B08660_lobby_task[func_08858184((Unk089CC438 *)((char *)D_089CC438), (s32)rec)];
+            kind = D_09B08660_lobby_task[func_08858184((Unk089CC438 *)((char *)D_089CC438), rec)];
         } else {
-            kind = D_09B0866C_lobby_task[func_08858184((Unk089CC438 *)((char *)D_089CC438), (s32)rec)];
+            kind = D_09B0866C_lobby_task[func_08858184((Unk089CC438 *)((char *)D_089CC438), rec)];
         }
         func_09ABE400_lobby_task((UnkObj_A *)o);
         id = func_09ABE8F0_lobby_task((UnkObj_A *)o, (s32)a1);

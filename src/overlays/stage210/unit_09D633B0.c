@@ -20,7 +20,7 @@ extern void func_088C3DE8(Unk09A4F060 *, char *, s32);
 extern void func_088C671C(Unk09A4F060 *, char *, s32);
 extern void func_088C493C(Unk09A4F060 *, s32, char *, s32, s32, s32, s32, s32);
 extern void func_088C6634(Unk09A4F060 *);
-extern void func_088CACCC(s32);
+extern void func_088CACCC(Unk09A4F060_0 *);
 
 static inline void vec_zero(Vec *dst) {
     asm {
@@ -29,7 +29,7 @@ static inline void vec_zero(Vec *dst) {
     }
 }
 
-void func_09D633B0_stage210(s32 arg0) {
+void func_09D633B0_stage210(Unk09A4F060_0 *arg0) {
     Vec v;
 
     func_088C3DE8(D_09A4F060, D_09D64DF0_stage210, 0);

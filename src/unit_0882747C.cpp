@@ -28,7 +28,7 @@ typedef struct Rec {
 extern Unk08A62C54 *D_08A62C54;
 extern "C" s8 func_0885CF9C(Unk08A62C54 *, char *, u8);
 
-extern "C" bool func_0882747C(Unk089CBBEC *arg0, char *arg1, Rec *arg2, s32 arg3) {
+extern "C" bool func_0882747C(Unk089CBBEC *arg0, char *arg1, Rec *arg2, void *arg3) {
     arg2->unk4 = func_0885CF9C(D_08A62C54, arg1 + 0x4E8, arg2->unk3) > 0;
     arg2->unk5 = func_0885CF9C(D_08A62C54, arg1 + 0x500, arg2->unk3) > 0;
     arg2->unk6 = func_0885CF9C(D_08A62C54, arg1 + 0x50C, arg2->unk3) > 0;

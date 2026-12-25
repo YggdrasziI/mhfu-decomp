@@ -47,11 +47,11 @@ typedef struct {
 extern char D_09A440E4[];
 
 extern void memset(void *, s32, s32);
-extern s32 func_088AFE78(void);
-extern void func_088AFE90(s32, u16);
-extern void func_088AFFD0(s32);
-extern s32 func_088B012C(s32);
-extern void func_088B01BC(u8, s32);
+extern char *func_088AFE78(void);
+extern void func_088AFE90(char *, u16);
+extern void func_088AFFD0(char *);
+extern s32 func_088B012C(char *);
+extern void func_088B01BC(u8, char *);
 extern void func_088B4858(Record *);
 extern void func_088B48A4(Record *);
 
@@ -74,7 +74,7 @@ void func_088B48DC(Result *arg0) {
 }
 
 void func_088B4950(Id *arg0) {
-    s32 h;
+    char *h;
     Id id;
 
     h = func_088AFE78();

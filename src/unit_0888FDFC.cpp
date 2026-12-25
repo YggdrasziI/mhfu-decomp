@@ -54,8 +54,8 @@ extern void func_0884B284(Unk089CBFFC *);
 extern void func_088907D8(Unk08A631A8 *);
 extern void func_08812A08(Unk089CBBE4 *);
 extern void func_088ADD3C(Unk09A1FDDC *);
-extern s32 func_08859B44(void *, s32, s32);
-extern char *func_08897290(s32, s32);
+extern void *func_08859B44(void *, s32, s32);
+extern char *func_08897290(s32, void *);
 extern char *func_0885A994(char *);
 extern void func_088BA2A0(Unk09A44C60 *);
 extern void func_088DD868(Unk09A4F0D0 *);
@@ -93,7 +93,7 @@ void func_0888FDFC(Unk08A631A0 *arg0) {
     func_088ADD3C(D_09A1FDDC);
     slot = (char **)D_08A8B1E8;
     {
-        s32 r = func_08859B44(slot + 0x14010 / 4, 0x20, 0x10);
+        void *r = func_08859B44(slot + 0x14010 / 4, 0x20, 0x10);
         if (r != 0) {
             p = func_08897290(0x20, r);
             if (p != 0) {

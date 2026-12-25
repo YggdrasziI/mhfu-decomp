@@ -50,17 +50,17 @@ typedef struct {
 } RecC8;
 
 extern void memset(void *, s32, s32);
-extern s32 func_088AFE78(void);
-extern void func_088AFE90(s32, u16);
-extern void func_088AFFBC(s32, u16);
-extern void func_088AFFD0(s32);
-extern void func_088B0010(s32, s32);
-extern s32 func_088B012C(s32);
+extern char *func_088AFE78(void);
+extern void func_088AFE90(char *, u16);
+extern void func_088AFFBC(char *, u16);
+extern void func_088AFFD0(char *);
+extern void func_088B0010(char *, s32);
+extern s32 func_088B012C(char *);
 extern void func_088B01BC(u8, RecC8 *);
 extern void func_088B7D78(u16, RecC8 *, Id *);
 
 void func_088B5380(Id *arg0, RecC8 *arg1, u16 arg2) {
-    s32 h;
+    char *h;
     Id id;
 
     h = func_088AFE78();
@@ -77,7 +77,7 @@ void func_088B5380(Id *arg0, RecC8 *arg1, u16 arg2) {
 }
 
 void func_088B5478(Id *arg0, RecC8 *arg1, s32 arg2) {
-    s32 h;
+    char *h;
     Id id;
 
     h = func_088AFE78();

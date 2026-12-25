@@ -11,7 +11,7 @@ typedef signed int s32;
 
 extern Unk08A62C50 *D_08A62C50;
 
-extern s32 func_0885B5B8(Unk08A62C50 *, s16, s16, s32, s32, s32);
+extern char *func_0885B5B8(Unk08A62C50 *, s16, s16, s32, s32, s32);
 
 /* Returns 1 when the two items have a combination. */
 u8 func_09ADF580_lobby_task(Unk09B22D70_A888 *unused, u16 a, u16 b, s32 arg3) {

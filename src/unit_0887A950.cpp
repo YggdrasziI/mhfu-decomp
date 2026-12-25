@@ -28,7 +28,7 @@ extern Unk09A0B544 *D_09A0B544;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern u16 func_0884FB6C(s32);
+extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_088854A0(Unk08A62D8C *, s32, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -159,7 +159,7 @@ s32 func_0887A950(Unk08A62CB4 *arg0) {
         }
         break;
     case 8:
-        if (arg0->unkAA <= 0 || ((u16) func_0884FB6C((s32) D_089CC438) & 0x4000)) {
+        if (arg0->unkAA <= 0 || ((u16) func_0884FB6C(D_089CC438) & 0x4000)) {
             (arg0->unkA4)++;
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
             return 1;

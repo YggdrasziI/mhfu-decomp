@@ -10,9 +10,9 @@ extern char D_09D63700_stage262[];
 extern char D_09D63730_stage262[];
 
 extern void func_088C4BB4(Unk09A4F060 *, char *);
-extern void func_088CACCC(s32);
+extern void func_088CACCC(Unk09A4F060_0 *);
 
-void func_09D63118_stage262(s32 arg0) {
+void func_09D63118_stage262(Unk09A4F060_0 *arg0) {
     s32 i;
 
     for (i = 0; i < 24; i++) {

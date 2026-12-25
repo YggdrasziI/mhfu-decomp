@@ -15,16 +15,16 @@ typedef struct {
     s8 b[0x14];
 } Id;
 
-extern s32 func_088AFE78(void);
+extern char *func_088AFE78(void);
 extern void memset(void *, s32, s32);
-extern void func_088B01BC(unsigned char, s32);
-extern void func_088AEEB8(s32, u16);
-extern void func_088AFFBC(s32, u16);
-extern void func_088AFFD0(s32);
-extern s32 func_088B012C(s32);
+extern void func_088B01BC(unsigned char, char *);
+extern void func_088AEEB8(char *, u16);
+extern void func_088AFFBC(char *, u16);
+extern void func_088AFFD0(char *);
+extern s32 func_088B012C(char *);
 
-void func_088AEE04(s32 arg0, u16 arg1) {
-    s32 h;
+void func_088AEE04(char *arg0, u16 arg1) {
+    char *h;
     Id id;
 
     h = func_088AFE78();

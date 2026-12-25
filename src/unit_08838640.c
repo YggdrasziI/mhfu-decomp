@@ -48,9 +48,9 @@ extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, Rec *, char *, s32);
 extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern void func_0881B9A0(Unk089CBBEC *, s16, s16, u8, u8, s32, u8);
-extern void func_08838894(Unk089CBBEC *, s32, char *, s32, s16);
+extern void func_08838894(Unk089CBBEC *, char *, char *, s32, s16);
 
-void func_08838640(Unk089CBBEC *arg0, s32 arg1, s16 arg2, s16 arg3, s32 arg4) {
+void func_08838640(Unk089CBBEC *arg0, char *arg1, s16 arg2, s16 arg3, s32 arg4) {
     Unk09B22D70_A888 *p = &D_09B22D70->unkA888;
     Box box;
     char text[0x40];

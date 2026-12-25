@@ -52,7 +52,7 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0882FC50(Unk089CBBEC *, Box *, char *, s32);
 
-void func_09A60308_option_task(s32 arg0) {
+void func_09A60308_option_task(char *arg0) {
     Box box;
     Unk089CBBEC *st;
     s32 idx;

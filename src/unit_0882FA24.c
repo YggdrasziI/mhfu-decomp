@@ -52,7 +52,7 @@ typedef struct {
     /* 0x26 */ u16 h26;
 } Dst;
 
-void func_0882FA24(Dst *out, Src *in, s32 flag, s16 dx, s16 dy)
+void func_0882FA24(Dst *out, Src *in, char *flag, s16 dx, s16 dy)
 {
     s32 f;
     s16 n;

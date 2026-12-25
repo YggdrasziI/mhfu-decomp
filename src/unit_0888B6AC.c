@@ -21,7 +21,7 @@ typedef struct {
 
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern s32 func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
+extern void *func_08897BD8(Vec *arg0, Vec *arg1, Vec *arg2);
 
 static inline void clear(char *q, u32 n) {
     if (q != 0) {
@@ -54,7 +54,7 @@ static inline void vec_tfm_pt(Vec *dst, Vec *src, Mtx *mtx) {
     }
 }
 
-void func_0888B6AC(s32 arg0, Vec *arg1, char *arg2, Vec *arg3) {
+void func_0888B6AC(char *arg0, Vec *arg1, char *arg2, Vec *arg3) {
     Vec t;
     Vec v;
     Unk088CE05C *pl = D_089CBBE4->unkA84;

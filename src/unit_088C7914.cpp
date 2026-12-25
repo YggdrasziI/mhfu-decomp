@@ -20,7 +20,7 @@ extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
-extern void func_08862354(s32, s32);
+extern void func_08862354(float *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_088C7914(Unk09A4F060_0 *self) {
@@ -30,7 +30,7 @@ void func_088C7914(Unk09A4F060_0 *self) {
 
     s = self->unk50;
     e = self->vfunc_48()->unk4;
-    func_08862354((s32)self->unk10, (s32)(s + 0x10));
+    func_08862354(self->unk10, (s + 0x10));
     for (i = 0; i < self->vfunc_48()->unk0; i++, e++) {
         *D_089CC000 = (e->unk2 << 8) | 0xDBFF0007;
         D_089CC000++;

@@ -68,7 +68,7 @@ static inline float vec_dot(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09B80A00_game_task(s32 arg0, Vec *arg1, Vec *arg2) {
+void func_09B80A00_game_task(char *arg0, Vec *arg1, Vec *arg2) {
     Vec diff;
     Vec up;
     Vec n;

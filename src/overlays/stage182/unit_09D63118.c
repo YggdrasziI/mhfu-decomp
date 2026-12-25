@@ -4,8 +4,8 @@
  */
 typedef int s32;
 
-extern void func_088CACCC(s32);
+extern void func_088CACCC(void *);
 
-void func_09D63118_stage182(s32 arg0) {
+void func_09D63118_stage182(void *arg0) {
     func_088CACCC(arg0);
 }

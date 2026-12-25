@@ -14,7 +14,7 @@ extern s32 D_09CFB798;
 
 extern u8 func_09C19580(s32, u16);
 extern void func_08862354(float *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(char *, void *, char *, s32);
 
 static inline u8 check(void) {
     if (func_09C19580(D_09CFB798, 0x5F) == 1) return 1;

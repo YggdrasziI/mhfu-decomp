@@ -8,7 +8,7 @@ typedef int s32;
 extern char D_08A631B8;
 extern s32 D_08A8B1E0;
 extern s32 D_08A8B1E4;
-extern s32 func_08859B44(s32, s32, s32);
+extern s32 func_08859B44(void *, s32, s32);
 
 s32 func_08892F18(s32 arg0, s32 arg1) {
     s32 temp_a0;
@@ -19,7 +19,7 @@ s32 func_08892F18(s32 arg0, s32 arg1) {
     if (var_a1 == 0) {
         var_a1 = 4;
     }
-    temp_v0 = func_08859B44((s32) &D_08A631B8, var_a1, 4);
+    temp_v0 = func_08859B44(&D_08A631B8, var_a1, 4);
     if (temp_v0 == 0) {
         return 0;
     }

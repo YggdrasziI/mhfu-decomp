@@ -48,7 +48,7 @@ extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
 extern s32 func_088DBF3C(Unk09A4F0C4 *, s32);
 extern char *func_088DB608(Unk09A4F0C4 *, s32);
-extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32);
+extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern void func_09A7D420_lobby_task(Unk09B23690 *);
 
 static inline void data_copy(Data *d, Data *s) {

@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-u8 func_09C94EA0_game_sub(s32 p, u16 a, s8 b)
+u8 func_09C94EA0_game_sub(char *p, u16 a, s8 b)
 {
     switch (a) {
     case 0x88:

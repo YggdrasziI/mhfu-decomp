@@ -17,17 +17,17 @@ typedef struct {
 } Id;
 
 extern char D_09A28884;
-extern s32 func_088AFE78(void);
+extern char *func_088AFE78(void);
 extern void memset(void *, s32, s32);
-extern void func_088AFE90(s32, u16);
-extern void func_088AFFD0(s32);
-extern void func_088B00DC(s32, char *, u16);
-extern s32 func_088B012C(s32);
-extern void func_088B01BC(u8, s32);
-extern void func_088B0284(s32, char *);
+extern void func_088AFE90(char *, u16);
+extern void func_088AFFD0(char *);
+extern void func_088B00DC(char *, char *, u16);
+extern s32 func_088B012C(char *);
+extern void func_088B01BC(u8, char *);
+extern void func_088B0284(char *, char *);
 
-void func_088AE718(Id *arg0, s32 arg1, char *arg2) {
-    s32 h;
+void func_088AE718(Id *arg0, char *arg1, char *arg2) {
+    char *h;
     Id id;
 
     h = func_088AFE78();

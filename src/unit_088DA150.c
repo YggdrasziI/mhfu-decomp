@@ -7,6 +7,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef int s32;
 
-u8 func_088DA150(s32 arg0, s16 arg1) {
+u8 func_088DA150(char *arg0, s16 arg1) {
     return ((s16 *)((char *)arg0 + 0x6A0))[arg1] > 0;
 }

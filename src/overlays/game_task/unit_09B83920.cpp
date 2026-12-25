@@ -105,7 +105,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09B642D0_game_task(s32, s32, s32, s32, u16, u8);
+extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, void *, s32, u16, u8);
 extern s32 func_09B67BE8_game_task(Obj *);
 extern u8 func_09B83E80_game_task(Obj *);
 extern void func_09B846B8_game_task(Obj *);
@@ -159,24 +159,24 @@ void func_09B83920_game_task(Obj *o) {
                 if (o->id == cur_id(D_089CC438)) {
                     func_09C752D0(&o->pos, 0x10, 2.0f);
                 }
-                func_09B642D0_game_task((s32)D_09C18FD0_game_task, (s32)o->owner, (s32)&o->pos, 2, o->id, o->b8A);
+                func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 2, o->id, o->b8A);
             } else if (o->kind == 1) {
                 if (o->id == cur_id(D_089CC438)) {
                     func_09C752D0(&o->pos, 0x10, 3.0f);
                 }
-                func_09B642D0_game_task((s32)D_09C18FD0_game_task, (s32)o->owner, (s32)&o->pos, 0x16, o->id, o->b8A);
+                func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0x16, o->id, o->b8A);
             } else if (o->kind == 7) {
                 if (o->id == cur_id(D_089CC438)) {
                     func_09C752D0(&o->pos, 0x10, 2.0f);
                 }
-                func_09B642D0_game_task((s32)D_09C18FD0_game_task, (s32)o->owner, (s32)&o->pos, 0x29, o->id, o->b8A);
+                func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0x29, o->id, o->b8A);
             } else {
                 if (o->id == cur_id(D_089CC438)) {
                     func_09CB22E8(&o->pos, 0xD, 1.0f);
                     func_09CB22E8(&o->pos, 0xE, 1.0f);
                     func_08883B54(D_08A62D8C, 1, 0x93, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
                 }
-                func_09B642D0_game_task((s32)D_09C18FD0_game_task, (s32)o->owner, (s32)&o->pos, 0x23, o->id, o->b8A);
+                func_09B642D0_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0x23, o->id, o->b8A);
             }
         } else if (o->kind == 7) {
             func_09B84750_game_task(o);

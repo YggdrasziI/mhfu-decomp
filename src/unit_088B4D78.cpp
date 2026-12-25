@@ -27,7 +27,7 @@ extern u8 D_09A29CD7;
 
 extern void memset(void *p, int v, int n);
 extern void *func_088AFE84(void);
-extern s32 func_088B0318(char *, s32);
+extern void *func_088B0318(char *, s32);
 extern s32 func_088B66D0(char *);
 extern void func_088B6A80(s32);
 extern void func_088B6B14(s32);

@@ -13,11 +13,11 @@ extern void func_088B0010(s32, s32);
 extern void func_088B0044(s32, s32);
 extern void func_088B00DC(s32, char *, s32);
 extern void func_088B0240(s32, char *);
-extern int func_088B0318(char *, s32);
+extern int func_088B0318(char *, char *);
 extern s32 func_088B03BC(char *, s32);
 extern s32 func_088B03CC(u16 *, s32);
 extern s32 func_088B03E4(char *, s32);
-extern s32 func_088B040C(s32, u16, s32);
+extern s32 func_088B040C(char *, u16, s32);
 
 void func_088B63A4(char *arg0) {
     s32 temp_v0;
@@ -38,7 +38,7 @@ void func_088B63A4(char *arg0) {
     } while (var_s0 < 8);
 }
 
-void func_088B6458(char *arg0, s32 arg1) {
+void func_088B6458(char *arg0, char *arg1) {
     u16 sp1E;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -48,7 +48,7 @@ void func_088B6458(char *arg0, s32 arg1) {
     temp_v0 = func_088B0318(arg0, arg1);
     func_088B03CC(&sp1E, temp_v0);
     *(u16 *)(arg0 + 0x4A) = sp1E;
-    var_a1 = func_088B03CC((unsigned short *) (arg0 + 0x58), func_088B03BC(arg0 + 0x55, func_088B03BC(arg0 + 0x56, func_088B03BC(arg0 + 0x54, func_088B03E4(arg0 + 0x50, func_088B040C((int) (arg0 + 8), 0x42, temp_v0))))));
+    var_a1 = func_088B03CC((unsigned short *) (arg0 + 0x58), func_088B03BC(arg0 + 0x55, func_088B03BC(arg0 + 0x56, func_088B03BC(arg0 + 0x54, func_088B03E4(arg0 + 0x50, func_088B040C((arg0 + 8), 0x42, temp_v0))))));
     var_s0 = 0;
     do {
         temp_v0_2 = func_088B03BC(arg0 + var_s0 + 0x5C, var_a1);

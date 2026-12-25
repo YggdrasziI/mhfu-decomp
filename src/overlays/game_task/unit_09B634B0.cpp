@@ -16,9 +16,9 @@ typedef unsigned char u8;
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_08859B44(void *, s32, s32);
+extern void *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
-extern char *func_09B67158_game_task(s32, s32);
+extern char *func_09B67158_game_task(s32, void *);
 extern char *func_09D24218(char *);
 extern void func_09D24348(char *, Unk09AC46B0 *, s32, s32);
 void func_09B634B0_game_task(Unk09C18FD0 *a0, Unk09AC46B0 *ent, s32 a2, s32 a3);
@@ -26,7 +26,7 @@ void func_09B634B0_game_task(Unk09C18FD0 *a0, Unk09AC46B0 *ent, s32 a2, s32 a3);
 
 void func_09B634B0_game_task(Unk09C18FD0 *a0, Unk09AC46B0 *ent, s32 a2, s32 a3)
 {
-    s32 mem;
+    void *mem;
     char *o;
     char *t;
 

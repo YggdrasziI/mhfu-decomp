@@ -25,7 +25,7 @@ extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
-void func_09B80E20_game_task(s32 arg0, char *part, char *arg2, char *mtx, s32 color, u16 arg5, s16 arg6) {
+void func_09B80E20_game_task(char *arg0, char *part, char *arg2, char *mtx, s32 color, u16 arg5, s16 arg6) {
     ColorWord u;
     u.w = color;
     func_08862354(mtx, part + 0x10);

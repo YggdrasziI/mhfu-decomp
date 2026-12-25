@@ -119,7 +119,7 @@ extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_08892004(Unk08A631A8 *, char *, ...);
-extern void func_08821080(Unk089CBBEC *, s32, u8 *, s16, s16);
+extern void func_08821080(Unk089CBBEC *, void *, u8 *, s16, s16);
 extern void func_088232A0(Unk089CBBEC *, u8 *, u16, u16, u8 *);
 extern void func_08822210(Unk089CBBEC *, u8 *, u16, u16);
 extern void func_0882217C(Unk089CBBEC *, u8 *, u16, u16);
@@ -127,26 +127,26 @@ extern u16 func_08820B74(Unk089CBBEC *, u8 *, u8 *, u8 *);
 extern void func_08831274(Unk089CBBEC *, s16, s16, u16 *, s16, s8 *);
 extern void func_08890E40(Unk08A631A8 *, s32);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
-extern void func_088226F0(Unk089CBBEC *, s32, u8 *, u16, u16, u8 *);
+extern void func_088226F0(Unk089CBBEC *, void *, u8 *, u16, u16, u8 *);
 extern void func_088229B8(Unk089CBBEC *, u8 *, u16, u16, u8);
 extern void func_0882148C(Unk089CBBEC *, u8 *, s16, s16, u8 *, u8);
 extern u8 func_08826EF4(Unk089CBBEC *, UnkObj_A *, u8 *);
 extern u8 func_08821B58(Unk089CBBEC *, u8 *, u8 *);
-extern void func_08838894(Unk089CBBEC *, s32, u8 *, s16, s16);
-extern void func_0881B5C4(Unk089CBBEC *, s32, s16, s16);
-extern void func_08821890(Unk089CBBEC *, s32);
-extern void func_08821A10(Unk089CBBEC *, s32, u8 *);
-extern u32 func_088D7DE8(s32);
+extern void func_08838894(Unk089CBBEC *, char *, u8 *, s16, s16);
+extern void func_0881B5C4(Unk089CBBEC *, char *, s16, s16);
+extern void func_08821890(Unk089CBBEC *, char *);
+extern void func_08821A10(Unk089CBBEC *, char *, u8 *);
+extern u32 func_088D7DE8(char *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_08821924(Unk089CBBEC *, s32);
+extern void func_08821924(Unk089CBBEC *, char *);
 extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_08821D48(Unk089CBBEC *, s16, s16, u8 *, u32, u32, s32, u8);
-extern void func_0882232C(Unk089CBBEC *, u8 *, s32, u8 *, u16, u16);
-extern s32 func_088D7F34(s32);
+extern void func_0882232C(Unk089CBBEC *, u8 *, void *, u8 *, u16, u16);
+extern s32 func_088D7F34(char *);
 extern void func_08822594(Unk089CBBEC *, u8 *, u16, u16, s32);
 extern void func_08822C58(Unk089CBBEC *, u8 *, u16, u16, u8, s32);
 
-void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *item2, s32 arg6, s32 arg7)
+void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *item2, char *arg6, s32 arg7)
 {
     Unk089CBBEC *arg0 = a0v;
     s16 sx0;

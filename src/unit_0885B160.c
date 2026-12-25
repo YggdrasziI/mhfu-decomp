@@ -15,7 +15,7 @@ extern s32 func_088568AC(Unk089CC438 *, u16);
 extern u16 func_0885BD0C(Unk08A62C50 *, u16);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
-u8 func_0885B160(Unk08A62C50 *arg0, s32 arg1, char *arg2, s32 arg3) {
+u8 func_0885B160(Unk08A62C50 *arg0, char *arg1, char *arg2, s32 arg3) {
     if ((arg2 != 0) && !(*(u8 *)(arg2 + 7) & 1)) {
         return 1;
     }

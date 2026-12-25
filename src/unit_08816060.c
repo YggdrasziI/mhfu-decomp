@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-extern s32 func_088160F0(Unk089CBBE4 *, s32, f32, f32);
+extern s32 func_088160F0(Unk089CBBE4 *, char *, f32, f32);
 
 s32 func_08816060(Unk089CBBE4 *arg0, char *arg1, f32 fparg0) {
     f32 temp_f2;
@@ -28,6 +28,6 @@ s32 func_08816060(Unk089CBBE4 *arg0, char *arg1, f32 fparg0) {
     return var_v0 ^ 1;
 }
 
-s32 func_088160E8(Unk089CBBE4 *arg0, s32 arg1, f32 farg0) {
+s32 func_088160E8(Unk089CBBE4 *arg0, char *arg1, f32 farg0) {
     return func_088160F0(arg0, arg1, farg0, arg0->unkD94);
 }

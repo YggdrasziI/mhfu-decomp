@@ -47,7 +47,7 @@ extern u32 jpeg_read_scanlines(void *, u8 **, u32);
 extern s32 jpeg_finish_decompress(void *);
 extern void jpeg_destroy_decompress(void *);
 extern void func_0890931C(void *);
-extern u8 func_0890A310(void *, s32, s32, s32, s32, s32, s32);
+extern u8 func_0890A310(void *, s32, s32, s32, s32, s32, void *);
 extern u8 *func_089095FC(void *, s32, s32);
 extern s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
 extern s32 sceKernelStartThread(s32, s32, void *);

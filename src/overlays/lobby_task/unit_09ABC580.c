@@ -8,6 +8,6 @@ typedef int s32;
 
 extern void func_08865D84(UnkObj_A *);
 
-void func_09ABC580_lobby_task(s32 arg0) {
+void func_09ABC580_lobby_task(char *arg0) {
     func_08865D84((UnkObj_A *)arg0);
 }

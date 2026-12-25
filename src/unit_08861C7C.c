@@ -10,12 +10,12 @@ typedef unsigned char u8;
 
 extern s32 *D_089CC000;
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
-extern void func_08862354(s32, float *);
+extern void func_08862354(float *, float *);
 extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, s32, s32);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 
-void func_08861C7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
+void func_08861C7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, float *arg2, s32 arg3, u8 arg4, s32 arg5) {
     s32 temp_s0;
 
     temp_s0 = arg3 & 0xFFFF;

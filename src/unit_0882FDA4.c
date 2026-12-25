@@ -9,11 +9,11 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
-extern s32 func_0882FD68(Unk089CBBEC *, u8);
+extern char *func_0882FD68(Unk089CBBEC *, u8);
 extern void func_0882FE34(Unk089CBBEC *, unsigned short, unsigned short, unsigned short, unsigned short);
 
 void func_0882FDA4(Unk089CBBEC *arg0, u16 arg1, u16 arg2, u8 arg3) {
-    s32 temp_v0;
+    char *temp_v0;
 
     func_0882AF70(arg0, arg1, arg2, 0x58, 0x40, 0xAF);
     temp_v0 = func_0882FD68(arg0, arg3);

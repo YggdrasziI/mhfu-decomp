@@ -5,9 +5,9 @@
 
 typedef int s32;
 
-extern void func_09CB22F8_game_sub(s32, s32, s32, s32, float);
+extern void func_09CB22F8_game_sub(void *, s32, s32, char *, float);
 
-void func_09CB22E8_game_sub(s32 a, s32 b, float f)
+void func_09CB22E8_game_sub(void *a, s32 b, float f)
 {
     func_09CB22F8_game_sub(a, b, 0, 0, f);
 }

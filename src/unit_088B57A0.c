@@ -33,12 +33,12 @@ extern void memcpy(void *, void *, s32);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(Addr8 *);
 extern s32 func_088AEFE4(s8);
-extern s32 func_088AFE78(void);
+extern char *func_088AFE78(void);
 extern char *func_088AFE84(void);
-extern void func_088AFE90(s32, u16);
-extern void func_088AFFBC(s32, u16);
-extern void func_088AFFD0(s32);
-extern s32 func_088B012C(s32);
+extern void func_088AFE90(char *, u16);
+extern void func_088AFFBC(char *, u16);
+extern void func_088AFFD0(char *);
+extern s32 func_088B012C(char *);
 extern void func_088B01BC(u8, Addr8 *);
 extern char *func_088B0318(char *, char *);
 extern char *func_088B0324(char *, char *);
@@ -51,7 +51,7 @@ extern void func_088B7D78(u16, Addr8 *, Id *);
 void func_088B5AC8(Id *arg0, Addr8 *arg1, u16 arg2);
 
 void func_088B57A0(Id *arg0, Addr8 *arg1, u16 arg2) {
-    s32 h;
+    char *h;
     Id id;
 
     h = func_088AFE78();
@@ -68,7 +68,7 @@ void func_088B57A0(Id *arg0, Addr8 *arg1, u16 arg2) {
 }
 
 void func_088B5898(Id *arg0, Addr8 *arg1) {
-    s32 h;
+    char *h;
     Id id;
 
     h = func_088AFE78();

@@ -9,6 +9,6 @@ typedef int s32;
 
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s16);
 
-s32 func_08865F68(UnkObj_A *arg0, s32 arg1) {
-    return (s32)func_0886421C(&arg0->unk80, arg1)->unkD0;
+void *func_08865F68(UnkObj_A *arg0, s32 arg1) {
+    return func_0886421C(&arg0->unk80, arg1)->unkD0;
 }

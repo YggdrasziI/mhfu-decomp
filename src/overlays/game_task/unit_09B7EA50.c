@@ -26,7 +26,7 @@ typedef struct Mtx {
 extern f32 D_09C01110_game_task[][3];
 extern f32 D_09C01114_game_task[][3];
 extern f32 D_09C01118_game_task[][3];
-extern Mtx *func_08865F68(UnkObj_A *, s16);
+extern void *func_08865F68(UnkObj_A *, s16);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

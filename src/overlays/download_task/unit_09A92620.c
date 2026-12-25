@@ -16,7 +16,7 @@ typedef struct Column {
     char pad1[0x4 - 0x1];
 } Column;
 
-void func_09A92620_download_task(s32 n, u16 space, s32 unused, Column *col) {
+void func_09A92620_download_task(s32 n, u16 space, char *unused, Column *col) {
     s32 i;
     u16 total;
 

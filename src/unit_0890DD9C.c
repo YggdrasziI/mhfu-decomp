@@ -23,7 +23,7 @@ typedef struct {
 extern s32 sceKernelDcacheWritebackAll(void);
 extern s32 sceKernelIcacheInvalidateAll(void);
 extern void memset(void *, s32, s32);
-extern void func_0890C2FC(s32, s32, s32, s32);
+extern void func_0890C2FC(s32, s32, s32 *, s32 *);
 
 void func_0890DD9C(Rec *arg0, s32 arg1)
 {

@@ -38,7 +38,7 @@ extern char D_09D306A8_em15[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern s8 func_088DE060(Unk09A4F0D0 *, u8);
-extern char *func_08865F68(UnkObj_A *, s32);
+extern void *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B63D30(Unk09C18FD0 *, Unk09AC46B0 *, s32, s32, s32, s32, s32);

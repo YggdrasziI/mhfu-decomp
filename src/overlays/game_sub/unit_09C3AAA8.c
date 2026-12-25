@@ -37,7 +37,7 @@ typedef struct Query {
 
 extern Unk089CC438 *D_089CC438;
 
-extern s32 func_09C3A550_game_sub(Unk09D1A060 *p, Vec *out, s32 arg2, Vec *v);
+extern s32 func_09C3A550_game_sub(Unk09D1A060 *p, Vec *out, void *arg2, Vec *v);
 extern u8 func_09C41458_game_sub(Unk09D1A060 *p, Vec *v, Vec *w, f32 f);
 extern Entry **func_09C41690_game_sub(Unk09D1A060 *p, s32 x, s32 y);
 extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *p, Entry *e);
@@ -59,7 +59,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-s32 func_09C3AAA8_game_sub(Unk09D1A060 *p, Vec *v, s32 arg2, Vec *hit, f32 f, u16 mask) {
+s32 func_09C3AAA8_game_sub(Unk09D1A060 *p, Vec *v, void *arg2, Vec *hit, f32 f, u16 mask) {
     Vec tmp;
     Query q;
     s32 n;

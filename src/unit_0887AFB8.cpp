@@ -72,7 +72,7 @@ extern int sprintf(char *, char *, ...);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_0887941C(Unk08A62CB4 *, s32, char *);
 extern char *func_0886BEA4(Unk08A62C7C *, s32);
-extern void func_088912BC(Unk08A631A8 *, s16, s16, s32);
+extern void func_088912BC(Unk08A631A8 *, s16, s16, void *);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern s32 func_08890F70(Unk08A631A8 *, char *);
 extern int func_088167F4(Unk089CBBE8 *, char *);
@@ -138,11 +138,11 @@ void func_0887AFB8(Unk08A62CB4 *arg0) {
         func_08890E38(D_08A631A8, 0);
     case 2:
         func_08890E38(D_08A631A8, 2);
-        func_088912BC(D_08A631A8, pos[0], pos[1], (s32)&D_089CC438->unk4A0);
+        func_088912BC(D_08A631A8, pos[0], pos[1], &D_089CC438->unk4A0);
         if ((bool) (D_08A631A0->unkF7A57C & 1) != 0 && src != 0 && *(u16 *)src != 0) {
             func_08890E38(D_08A631A8, 0xE);
             n = func_088167F4(D_089CBBE8, src);
-            func_088912BC(D_08A631A8, pos[2] - n * 8, pos[3], (s32) src);
+            func_088912BC(D_08A631A8, pos[2] - n * 8, pos[3], src);
         }
         func_08890E38(D_08A631A8, 0);
         h = pos[11];
@@ -183,7 +183,7 @@ void func_0887AFB8(Unk08A62CB4 *arg0) {
     s16 dx2[7] = {0, 0, 0, 0, 0, 0x1C, 0};
     s32 x2 = dx2[D_08A631A0->unkF7A574] + 0xF4;
     func_0887D02C(x2, 0xF, func_09A63198(D_09A44C5C, D_089B53C8), 0x10);
-    func_088912BC(D_08A631A8, x2, 0xF, (s32)&D_089CC438->unk4A0);
+    func_088912BC(D_08A631A8, x2, 0xF, &D_089CC438->unk4A0);
     func_0887D02C(0xF4, 0xB2, func_09A63198(D_09A44C5C, D_089B540C), 0x10);
     func_0887D02C(0xF4, 0xD2, func_09A63198(D_09A44C5C, D_089B5418), 0x10);
     func_08891474(D_08A631A8, 0xF4, 0xD2, &D_089A891C, D_089CC438->unk4A0.unk69248);

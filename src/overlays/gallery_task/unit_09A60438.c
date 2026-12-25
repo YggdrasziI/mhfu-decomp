@@ -12,7 +12,7 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_09A60438_gallery_task(s32 arg0, s8 i)
+s32 func_09A60438_gallery_task(char *arg0, s8 i)
 {
     u32 w = ((u32 *)((char *)D_089CC438 + 0x6ADF0))[i >> 5];
     return ((w & (1 << (i & 0x1F))) != 0) ^ 1;

@@ -16,9 +16,9 @@ typedef int s32;
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
-extern u8 func_09A6F168_game_task(s32, u8);
+extern u8 func_09A6F168_game_task(char *, u8);
 
-s32 func_09A6EDE0_game_task(s32 a0) {
+s32 func_09A6EDE0_game_task(char *a0) {
     if (func_09A6F168_game_task(a0, 1) == 0) {
         return -1;
     }

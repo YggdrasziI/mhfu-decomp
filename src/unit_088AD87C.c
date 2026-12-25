@@ -39,12 +39,12 @@ typedef struct {
 extern Peer D_09A1FC5C[16];
 extern Buf D_09A1FC50;
 
-extern s32 func_088AAF28(s32, u8 *, u16 *, void *, s16);
+extern s32 func_088AAF28(void *, u8 *, u16 *, void *, s16);
 extern u32 func_088AD12C(u32);
 extern int memcmp(void *, void *, int);
 extern void memcpy(void *, const void *, s32);
 
-s32 func_088AD87C(s32 id, u8 *mac, u16 *port, void *out, s16 len) {
+s32 func_088AD87C(void *id, u8 *mac, u16 *port, void *out, s16 len) {
     Buf *b;
     u32 seq;
     s32 ret;

@@ -35,9 +35,9 @@ extern s32 func_088D27CC(UnkObj_A *);
 extern s32 func_08830F74(Unk089CBBEC *);
 extern s32 func_09A8B8F8(UnkObj_A *);
 extern s32 func_09A8B998(UnkObj_A *);
-extern s32 func_08865F68(UnkObj_A *arg0, s32 arg1);
+extern void *func_08865F68(UnkObj_A *arg0, s32 arg1);
 extern void func_0888D958(char *, char *, s32, s32, char *);
-extern s32 func_08897BD8(char *, f32 *, Vec *);
+extern void *func_08897BD8(char *, f32 *, Vec *);
 void func_08889CAC(char *arg0);
 }
 

@@ -7,10 +7,10 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern void func_08826FCC(Unk089CBBEC *p, int a, int b);
+extern void func_08826FCC(Unk089CBBEC *p, void *a, char *b);
 
 int func_0881CAC8(Unk089CBBEC *p) {
-    func_08826FCC(p, (int)p->unk530, 0);
+    func_08826FCC(p, p->unk530, 0);
     p->unk57F = 0;
     p->unk5E8 &= ~4;
     return 0;

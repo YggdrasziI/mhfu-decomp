@@ -222,8 +222,8 @@ extern s32 D_09CE82D8_game_sub[];
 extern s32 D_09CE8D68_game_sub[];
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, s32, float);
-extern void func_09C6F068_game_sub(char *, s32, s32, s32, s32, float);
+extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, void *, float);
+extern void func_09C6F068_game_sub(char *, s32, s32, s32, void *, float);
 extern void func_09C648C8_game_sub(Obj *, Vec *);
 extern s32 func_09C64888_game_sub(Obj *, Rec *, s16);
 extern void func_09C64858_game_sub(Obj *, Rec *, s16 *, s16, s16 *);

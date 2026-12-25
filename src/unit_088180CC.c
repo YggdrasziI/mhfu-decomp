@@ -35,7 +35,7 @@ extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern void func_0881A30C(Unk089CBBEC *);
 extern void func_08819E10(Unk089CBBEC *);
 extern char *func_08857C38(Unk089CC438 *);
-extern void func_08833290(Unk089CBBEC *, u16, u16, s32, s32);
+extern void func_08833290(Unk089CBBEC *, u16, u16, char *, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_0882DCB0(Unk089CBBEC *, u16, u16, u16, u16, u8, s32);
@@ -61,7 +61,7 @@ void func_088180CC(Unk089CBBEC *arg0) {
             break;
         case 2:
             if (func_08857C38(D_089CC438) != 0) {
-                func_08833290(arg0, 0x10, 2, (s32)func_08857C38(D_089CC438), 0);
+                func_08833290(arg0, 0x10, 2, func_08857C38(D_089CC438), 0);
             } else {
                 func_08890E38(D_08A631A8, 0);
                 func_08890DE8(D_08A631A8, 0xE, 0xE);

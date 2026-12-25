@@ -150,7 +150,7 @@ extern "C" {
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09D1A060 *D_09D1A060;
-extern s32 func_09A83318_game_task(Obj *, s32, s32, s32);
+extern char *func_09A83318_game_task(Obj *, s32, s32, s32);
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern u8 func_09A85200_game_task(Obj *, V4 *, s32, u8);
 extern s32 func_08866284(Obj *);

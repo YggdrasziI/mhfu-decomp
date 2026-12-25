@@ -8,9 +8,9 @@ typedef int s32;
 extern Unk09A4F060 *D_09A4F060;
 
 extern void func_088C4ABC(Unk09A4F060 *, s32);
-extern void func_088CACCC(s32);
+extern void func_088CACCC(Unk09A4F060_0 *);
 
-void func_09D63118_stage020(s32 arg0) {
+void func_09D63118_stage020(Unk09A4F060_0 *arg0) {
     func_088C4ABC(D_09A4F060, 0);
     func_088CACCC(arg0);
 }

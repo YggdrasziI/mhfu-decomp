@@ -41,13 +41,13 @@ typedef struct {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern Set *func_09A6DF80_arcade_task(s32, u16);
+extern Set *func_09A6DF80_arcade_task(char *, u16);
 extern int memcpy(char *, char *, s32);
 
-void func_09A6C048_arcade_task(s32 arg0, u16 arg1, s8 idx);
+void func_09A6C048_arcade_task(char *arg0, u16 arg1, s8 idx);
 }
 
-void func_09A6C048_arcade_task(s32 arg0, u16 arg1, s8 idx) {
+void func_09A6C048_arcade_task(char *arg0, u16 arg1, s8 idx) {
     Set *set;
     Unk089CC438_4A0 *st;
     Look *q;

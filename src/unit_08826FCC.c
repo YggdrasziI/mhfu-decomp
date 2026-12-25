@@ -25,7 +25,7 @@ typedef struct Ent {
     u8 pad4[0xE];
 } Ent;
 
-extern u8 func_08827194(char *p, char *q, Ent *e, s32 d);
+extern u8 func_08827194(char *p, char *q, Ent *e, char *d);
 extern void func_088275B0(char *p, char *q, u8 i, char *r);
 
 void func_08826FCC(char *p, char *q, char *r) {

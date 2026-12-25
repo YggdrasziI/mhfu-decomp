@@ -5,5 +5,5 @@
 
 typedef int s32;
 
-void func_08897298(s32 arg0) {
+void func_08897298(char **arg0) {
 }

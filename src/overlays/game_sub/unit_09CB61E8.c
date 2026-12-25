@@ -30,7 +30,7 @@ extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CB61E8_game_sub(s32 a0, char *o)
+void func_09CB61E8_game_sub(char *a0, char *o)
 {
     *(s16 *)(o + 0x44) = 1;
     *(f32 *)(o + 0x40) = 0.8f + 0.7f * func_088526B4(D_089CC438);

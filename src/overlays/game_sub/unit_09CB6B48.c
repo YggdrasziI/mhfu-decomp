@@ -68,7 +68,7 @@ extern Vec *D_09D1A0E8_game_sub;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern s32 func_08897BD8(Vec *, Vec *, Vec *);
+extern void *func_08897BD8(Vec *, Vec *, Vec *);
 void func_09CB7DB8_game_sub(Unk09D19760_19030_0 *, s32);
 void func_09CB7F40_game_sub(Unk09D19760_19030_0 *);
 void func_09CB7E30_game_sub(Unk09D19760_19030_0 *);

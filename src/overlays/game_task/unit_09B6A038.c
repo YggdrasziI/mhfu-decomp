@@ -8,7 +8,7 @@ typedef int s32;
 typedef struct Ent { s32 f0; char *f4; s32 f8; s32 fC; } Ent;
 
 extern char D_089BD35C;
-extern s32 func_09B67078_game_task(Unk09C18FD0_502C *);
+extern char *func_09B67078_game_task(Unk09C18FD0_502C *);
 
 Unk09C18FD0_502C *func_09B6A038_game_task(Unk09C18FD0_502C *arg0) {
     Ent *e;

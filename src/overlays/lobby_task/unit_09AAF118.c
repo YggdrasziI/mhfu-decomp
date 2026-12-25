@@ -12,7 +12,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern s32 func_09AB07D8_lobby_task(UnkObj_A *);
-extern void func_09AB07E8_lobby_task(UnkObj_A *, s32, s32);
+extern void func_09AB07E8_lobby_task(UnkObj_A *, char *, s32);
 
 void func_09AAF118_lobby_task(UnkObj_A *p, s32 a1, s32 a2) {
     p->unk32C = a2;

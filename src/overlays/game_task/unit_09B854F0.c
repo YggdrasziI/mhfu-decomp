@@ -6,7 +6,7 @@
 
 typedef int s32;
 extern char D_089BD548;
-extern s32 func_09B67078_game_task(Unk09C18FD0_502C *);
+extern char *func_09B67078_game_task(Unk09C18FD0_502C *);
 
 Unk09C18FD0_502C *func_09B854F0_game_task(Unk09C18FD0_502C *arg0) {
     func_09B67078_game_task(arg0);

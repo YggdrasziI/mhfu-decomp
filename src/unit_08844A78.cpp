@@ -23,7 +23,7 @@ extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern u8 func_09AD8358(Obj *);
-extern u8 func_088D6AC8(s32, s32);
+extern u8 func_088D6AC8(UnkObj_A *, s32);
 
 static inline float sin_vfpu(float x) {
     float r;
@@ -51,7 +51,7 @@ u32 func_08844A78(Unk089CBBEC *arg0, Obj *arg1) {
         a = (u8)((s8)(48.0f * sin_vfpu(ang)) + 0x80);
         return a | ((a << 16) | 0xD0000000 | (a << 8));
     }
-    if ((u8)func_09AD8358(arg1) == 1 && func_088D6AC8((s32)arg0->unk530, 0x5A) != 0) {
+    if ((u8)func_09AD8358(arg1) == 1 && func_088D6AC8(arg0->unk530, 0x5A) != 0) {
         u32 phase;
         float ang;
 

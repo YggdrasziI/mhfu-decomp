@@ -3,6 +3,6 @@
  * Bounds (hypothesis): one function, func_09C56EC8_game_sub.
  */
 
-int func_09C56EC8_game_sub(int a, int b) {
+void *func_09C56EC8_game_sub(int a, void *b) {
     return b;
 }

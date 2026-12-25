@@ -41,10 +41,10 @@ typedef struct Box {
     u8 unk53;             /* 0x53 */
 } Box;
 
-s32 func_09A921A8_download_task(s32 a, s32 b, u8 c);
+s32 func_09A921A8_download_task(void *a, u8 *b, u8 c);
 s32 func_09A91488_download_task(Box **box, Box **parent);
 void func_09A8CAC0_download_task(s32 a);
-void func_09A8FE98_download_task(s32 a, u8 b);
+void func_09A8FE98_download_task(u8 *a, u8 b);
 void func_09A93A20_download_task(Box *box);
 s32 func_09A91AA8_download_task(Box *box);
 void func_09A8D9C0_download_task(void *a);
@@ -53,7 +53,7 @@ void func_09A8DC60_download_task(void);
 #define G D_09AAE4D0_download_task
 #define MAX_U16(dst, val) if ((dst) < (val)) { (dst) = (val); }
 
-s32 func_09A8C648_download_task(s32 a, s32 b) {
+s32 func_09A8C648_download_task(char **a, u8 *b) {
     Box *box;
     Box *parent;
     s32 r;

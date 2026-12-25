@@ -12,20 +12,20 @@ typedef unsigned short u16;
 
 extern char *func_088B89B0(s32, s32);
 extern s32 func_088627AC(UnkObj_A_50_0 *);
-extern s32 func_08859B44(void *, s32, s32);
+extern void *func_08859B44(void *, s32, s32);
 extern s32 func_08862710(UnkObj_A_50_0 *);
-extern s32 func_088623DC(UnkObj_A_50 *, s32, UnkObj_A_50_0 *, s32);
+extern s32 func_088623DC(UnkObj_A_50 *, char *, UnkObj_A_50_0 *, s32);
 extern void func_088642FC(UnkObj_A_80 *);
-extern void func_0886789C(char *, char *, s32, float, float, float);
+extern void func_0886789C(char *, char *, UnkObj_A_80_110 *, float, float, float);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
-extern s32 func_08862518(UnkObj_A_70 *, s32, char *, u8);
+extern s32 func_08862518(UnkObj_A_70 *, char *, char *, u8);
 
 void func_08867B34(Unk08A62C5C *a0, char *a1, u8 a2)
 {
     s32 *slot;
     char *p;
-    s32 r;
+    void *r;
     s32 n;
     float x, y, z;
 

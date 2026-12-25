@@ -17,7 +17,7 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern u8 D_09CF9460_game_sub[];
-extern void func_08833290(Unk089CBBEC *, unsigned short, u16, s32, s32);
+extern void func_08833290(Unk089CBBEC *, unsigned short, u16, void *, s32);
 extern void func_09C240A0_game_sub(u8, u8, u8, s8, s8, u8);
 extern void func_09C23E60_game_sub(Unk09CFBBC8 *);
 extern void func_09C24618_game_sub(Unk09CFBBC8 *);
@@ -28,7 +28,7 @@ extern void func_09C257C8_game_sub(Unk09CFBBC8 *);
 static inline void draw(Unk09CFBBC8 *a0)
 {
     func_08833290(D_089CBBEC, 0x10, 2,
-                  (s32)&D_089CC438->unk4A0.unk6974C[a0->unk154 + D_09CF9460_game_sub[a0->unk158]], 0);
+                  &D_089CC438->unk4A0.unk6974C[a0->unk154 + D_09CF9460_game_sub[a0->unk158]], 0);
 }
 
 void func_09C23898_game_sub(Unk09CFBBC8 *a0)

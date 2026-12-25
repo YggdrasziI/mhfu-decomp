@@ -9,9 +9,9 @@ typedef int s32;
 
 extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
-extern void func_09A8FE98_download_task(s32, u8);
+extern void func_09A8FE98_download_task(u8 *, u8);
 
-s32 func_09A88A50_download_task(s32 arg0, s32 arg1) {
+s32 func_09A88A50_download_task(s32 arg0, u8 *arg1) {
     Unk09AAE4D0_20A8 *e;
     u8 n;
 

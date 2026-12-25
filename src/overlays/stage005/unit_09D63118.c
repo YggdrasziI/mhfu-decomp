@@ -16,7 +16,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern void func_088C435C(Unk09A4F060 *, char *);
 extern void func_088C4200(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
 extern void func_088C493C(Unk09A4F060 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-extern void func_088CACCC(s32);
+extern void func_088CACCC(Unk09A4F060_0 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -39,7 +39,7 @@ extern char D_09D63B80_stage005[];
 extern char D_09D63B90_stage005[];
 extern char D_09D63BA0_stage005[];
 
-void func_09D63118_stage005(s32 arg0) {
+void func_09D63118_stage005(Unk09A4F060_0 *arg0) {
     Vec v;
 
     vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);

@@ -16,12 +16,12 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 func_08883FF0(Unk08A62D8C *, s32, s32);
-extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 func_08883FF0(Unk08A62D8C *, void *, s32);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, void *, s32, s32, s32, u8);
+extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, void *, s32, s32, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 
-s32 func_09CA7DE0_game_sub(Unk09D19760_19030_0 *o, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7)
+s32 func_09CA7DE0_game_sub(Unk09D19760_19030_0 *o, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, char *arg6, s32 arg7)
 {
     s32 ret = 0;
 

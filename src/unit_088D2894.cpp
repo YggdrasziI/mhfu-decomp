@@ -24,7 +24,7 @@ extern "C" {
 
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088652DC(UnkObj_A *);
-extern char *func_088D2BEC(Unk088CE05C *, s16);
+extern s32 func_088D2BEC(Unk088CE05C *, s16);
 
 void func_088D28DC(UnkObj_A *arg0);
 

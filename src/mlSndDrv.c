@@ -470,7 +470,7 @@ s16 func_088A0AFC(s32 arg0) {
 /* Three forwarders and a flag setter. Parameters of the forwarders other
  * than the first are not known. */
 void func_088A0BE4(char *p) { func_088A0AFC((s32)(p + 0x100)); }
-void func_088A0BEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) { func_088A1200(); }
+void func_088A0BEC(s32 arg0, s32 arg1, s32 arg2, void *arg3) { func_088A1200(); }
 void func_088A0BF4(void) { func_088A1200(); }
 void func_088A0BFC(Msg *m) { D_09A0D13C = m->unk8 & 1; }
 

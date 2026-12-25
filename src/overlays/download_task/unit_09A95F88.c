@@ -12,7 +12,7 @@ typedef unsigned int u32;
 
 extern u32 strlen(char *);
 extern int strcpy(char *, char *);
-extern s32 func_088EF9C8(s32, u8, u16, char *);
+extern s32 func_088EF9C8(void *, u8, u16, char *);
 extern Unk09AAD6E0 *D_09AAD6E0_download_task;
 extern char D_09AA7FB0_download_task[]; /* "" */
 

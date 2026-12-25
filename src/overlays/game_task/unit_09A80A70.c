@@ -38,7 +38,7 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk08A631A0 *D_08A631A0;
 
-extern void func_09A84CE0_game_task(char *, UnkObj_A *, s32, Vec *);
+extern void func_09A84CE0_game_task(char *, UnkObj_A *, char *, Vec *);
 extern u8 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
 extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
 extern u8 func_09A87428_game_task(char *, UnkObj_A *);
@@ -217,7 +217,7 @@ s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
             self->unk120C = 6;
             break;
         }
-        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, (s32)self->unk121C, &v120);
+        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, self->unk121C, &v120);
         vec_copy((Vec *)((char *)self + 0x200), &a1);
         vec_copy(&v120, &b1);
         a1.y = 0.0f;
@@ -282,7 +282,7 @@ s32 func_09A80A70_game_task(Unk09A652A0 *self, u8 flag) {
             self->unk120C = 6;
             break;
         }
-        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, (s32)self->unk121C, &v90);
+        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, self->unk121C, &v90);
  vec_copy((Vec *)((char *)self + 0x200), &a3);
         vec_copy(&v90, &b3);
         a3.y = 0.0f;

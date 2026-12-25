@@ -23,13 +23,13 @@ extern void func_09A79590_download_task(s32, f32, f32, f32, f32);
 extern void func_09A960A0_download_task(s32, s32);
 extern void func_09A960B0_download_task(void);
 extern void func_09A79188_download_task(s32);
-extern s32 func_09A96048_download_task(void);
+extern char *func_09A96048_download_task(void);
 extern void func_09A79190_download_task(void);
 extern void func_09A95BE0_download_task(void);
 extern s32 strlen(s8 *);
 
 void func_09A859E0_download_task(Unk09B950F0 *obj) {
-    s32 done;
+    char *done;
     s16 max;
     s16 len;
     u16 i;

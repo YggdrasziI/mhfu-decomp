@@ -12,17 +12,17 @@ typedef unsigned int u32;
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern char D_089BDC38;
-extern s32 func_08859B44(void *, s32, s32);
-extern void func_08859C40(void *, s32);
+extern void *func_08859B44(void *, s32, s32);
+extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
-extern char *func_09C56EC8_game_sub(s32, s32);
-extern void * func_09C56E00_game_sub(Unk09D19760_19030_0 *);
+extern char *func_09C56EC8_game_sub(s32, char *);
+extern void *func_09C56E00_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C56EB8_game_sub(Unk09D19760_19030_0 *, UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *);
 
 char *func_09C2DB98_game_sub(Unk09D19760 *p)
 {
     Unk09D19760 *heap = D_09D19760_game_sub;
-    s32 mem;
+    void *mem;
     char *o;
     char *t;
     u32 n;

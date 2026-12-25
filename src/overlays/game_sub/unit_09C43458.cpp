@@ -250,8 +250,8 @@ extern void func_09B677B8(Rec *, s32, s32, s32, s32);
 extern u8 func_09C45040_game_sub(Obj *, Part *);
 extern void func_09C44E70_game_sub(Rec *);
 extern s32 func_08866284(Obj *);
-extern void func_09ACB3E0(Obj *, s32, s32, s32, s32, s32, s32);
-extern s32 func_08865F8C(Obj *, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void func_09ACB3E0(Obj *, s32, s32, s32, s32, void *, s32);
+extern s32 func_08865F8C(Obj *, s32, s32, s32, s32, void *, s32, s32, s32);
 extern u8 func_088D6A54(Atk *, u8);
 extern u8 func_088DAE98(Atk *, s32);
 extern u8 func_088D6A1C(Atk *, u8);
@@ -265,7 +265,7 @@ extern void func_08865A64(Obj *, u32);
 extern void func_08865A9C(Obj *, u32);
 extern void func_09AD87E8(Obj *);
 
-void func_09C43458_game_sub(Rec *rec, Atk *atk, Obj *obj, Arg3 *a3, Part *part, s32 arg5)
+void func_09C43458_game_sub(Rec *rec, Atk *atk, Obj *obj, Arg3 *a3, Part *part, char *arg5)
 {
     u8 flagA;
     u8 flagB;

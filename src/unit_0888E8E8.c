@@ -17,7 +17,7 @@ typedef struct {
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern char *func_0888E218(char *);
-extern s32 func_08897BD8(Vec *, Vec *, Vec *);
+extern void *func_08897BD8(Vec *, Vec *, Vec *);
 
 static inline void to_world(char *mtx, Vec *v) {
     asm {

@@ -26,7 +26,7 @@ extern Pair D_08933CA0[];
 extern u8 D_089340E4[];
 extern f32 D_08934048[];
 
-extern s32 func_08897BD8(void *arg0, void *arg1, Vec *arg2);
+extern void *func_08897BD8(void *arg0, void *arg1, Vec *arg2);
 
 static inline void vec_rot_y(Vec *v, f32 a) {
     f32 *pa = &a;
