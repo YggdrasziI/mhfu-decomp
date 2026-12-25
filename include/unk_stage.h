@@ -1,6 +1,7 @@
 #ifndef UNK_STAGE_H
 #define UNK_STAGE_H
 
+#include "unk_base.h"
 #include "unk_nodes.h"
 
 /* Object of D_09A4F060, the current area of the map: its model, its items and its effects (roles
@@ -127,19 +128,6 @@ typedef struct Unk09A4F060_0_48 {
 } Unk09A4F060_0_48;
 
 /* object with the virtual table D_089BAB28 */
-typedef struct Unk09A4F060_0_80 {
-    /* 0x000 */ char *unk0;
-    /* 0x004 */ char pad4[0x10C];
-    /* 0x110 */ int unk110[4];
-    /* 0x120 */ short unk120;
-    /* 0x122 */ short unk122;
-    /* 0x124 */ char pad124[4];
-    /* 0x128 */ signed char unk128[4];
-    /* 0x12C */ char pad12C[4];
-    /* 0x130 */ short unk130[4];
-    /* 0x138 */ short unk138[4];
-} Unk09A4F060_0_80;
-
 /* corner of a rectangle drawn on the screen */
 typedef struct Unk09A4F060_0_3E4 {
     /* 0x0 */ unsigned int unk0; /* color */
@@ -151,9 +139,11 @@ typedef struct Unk09A4F060_0_3E4 {
 /* The area of the map: constructor func_088C7814, virtual table D_089BACDC,
  * from which the prototypes are read; each area derives its own class from it
  * (its data after unk450 is unknown). C units see the table as a pointer. */
-typedef struct Unk09A4F060_0 {
 #ifdef __cplusplus
-    virtual void vfunc_08(int);
+struct Unk09A4F060_0 : public Unk089BAB18 {
+    Unk09A4F060_0(); /* func_088C7814 */
+    /* func_088C789C */ virtual ~Unk09A4F060_0();
+    static void operator delete(void *); /* func_088CAF4C */
     virtual void vfunc_0C();
     virtual void vfunc_10();
     virtual void vfunc_14();
@@ -198,20 +188,44 @@ typedef struct Unk09A4F060_0 {
     virtual Unk09A4F060_0_34 *vfunc_B0();
     virtual unsigned char vfunc_B4();
     virtual Unk09A4F060_0_38 *vfunc_B8();
+    /* 0x1C0 */ unsigned short unk1C0;
+    /* 0x1C2 */ unsigned short unk1C2;
+    /* 0x1C4 */ char pad1C4[0xC];
+    /* 0x1D0 */ char unk1D0[0x20]; /* second model, with the object after it */
+    /* 0x1F0 */ UnkObj_A_80 unk1F0;
+    /* 0x330 */ unsigned char unk330;
+    /* 0x331 */ char pad331[3];
+    /* 0x334 */ float unk334[3][3][3];
+    /* 0x3A0 */ short unk3A0;
+    /* 0x3A2 */ short unk3A2;
+    /* 0x3A4 */ float unk3A4[3];
+    /* 0x3B0 */ short unk3B0;
+    /* 0x3B2 */ short unk3B2;
+    /* 0x3B4 */ int unk3B4[8]; /* colors */
+    /* 0x3D4 */ unsigned char unk3D4;
+    /* 0x3D5 */ char pad3D5[3];
+    /* 0x3D8 */ int unk3D8[3]; /* pointer to member function */
+    /* 0x3E4 */ Unk09A4F060_0_3E4 unk3E4[4];
+    /* 0x414 */ Unk09A4F060_0_3E4 unk414[4];
+    /* 0x444 */ int unk444;
+    /* 0x448 */ float unk448;
+    /* 0x44C */ float unk44C;
+    /* 0x450 */ float unk450;
+};
 #else
+typedef struct Unk09A4F060_0 {
     /* 0x000 */ char *vt;
-#endif
     /* 0x004 */ int unk4;
     /* 0x008 */ char pad8[8];
     /* 0x010 */ float unk10[16]; /* matrix */
     /* 0x050 */ char unk50[0x20]; /* first model, with the object after unk70 */
     /* 0x070 */ char unk70[0x10]; /* textures */
-    /* 0x080 */ Unk09A4F060_0_80 unk80;
+    /* 0x080 */ UnkObj_A_80 unk80;
     /* 0x1C0 */ unsigned short unk1C0;
     /* 0x1C2 */ unsigned short unk1C2;
     /* 0x1C4 */ char pad1C4[0xC];
     /* 0x1D0 */ char unk1D0[0x20]; /* second model, with the object after it */
-    /* 0x1F0 */ Unk09A4F060_0_80 unk1F0;
+    /* 0x1F0 */ UnkObj_A_80 unk1F0;
     /* 0x330 */ unsigned char unk330;
     /* 0x331 */ char pad331[3];
     /* 0x334 */ float unk334[3][3][3];
@@ -231,6 +245,7 @@ typedef struct Unk09A4F060_0 {
     /* 0x44C */ float unk44C;
     /* 0x450 */ float unk450;
 } Unk09A4F060_0;
+#endif
 
 typedef struct Unk09A4F060 {
     /* 0x0 */ Unk09A4F060_0 *unk0; /* C++ object of the area, NULL before it is loaded */

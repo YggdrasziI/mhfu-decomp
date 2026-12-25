@@ -43,7 +43,10 @@ typedef struct Unk09C18FD0_502C_C8 {
  * fields after it (sizes 0xE0, 0xF0, 0x100, ...); their units keep the raw offsets for these. */
 typedef struct Unk09C18FD0_502C {
 #ifdef __cplusplus
-    virtual void vfunc_08(int);
+    Unk09C18FD0_502C(); /* func_09B67078 */
+    /* func_09B67110 */ virtual ~Unk09C18FD0_502C();
+    static void *operator new(unsigned int, void *); /* func_09B67158 */
+    static void operator delete(void *); /* func_09B67160 */
     virtual void vfunc_0C();
     virtual void vfunc_10();
     virtual void vfunc_14(int);
@@ -180,7 +183,10 @@ struct UnkObj_A;
 
 typedef struct Unk09D19760_19030_0 {
 #ifdef __cplusplus
-    virtual void vfunc_08(int);
+    Unk09D19760_19030_0(); /* func_09C56E00 */
+    /* func_09C56E20 */ virtual ~Unk09D19760_19030_0();
+    static void *operator new(unsigned int, void *); /* func_09C56EC8 */
+    static void operator delete(void *); /* func_09C56ED0 */
     virtual void vfunc_0C();
     virtual void vfunc_10();
     virtual void vfunc_14();

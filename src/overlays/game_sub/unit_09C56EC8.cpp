@@ -2,7 +2,10 @@
  *
  * Bounds (hypothesis): one function, func_09C56EC8_game_sub.
  */
+#include "unk_nodes.h"
 
-void *func_09C56EC8_game_sub(int a, void *b) {
-    return b;
+#pragma exceptions off
+
+void *Unk09D19760_19030_0::operator new(unsigned int, void *p) {
+    return p;
 }

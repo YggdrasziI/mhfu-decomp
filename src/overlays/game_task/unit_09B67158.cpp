@@ -2,8 +2,10 @@
  * Bounds (hypothesis): one function, func_09B67158_game_task.
  * Same code as func_08860758 (src/unit_08860758.c) with other symbols.
  */
-typedef int s32;
+#include "unk_nodes.h"
 
-void *func_09B67158_game_task(s32 arg0, void *arg1) {
-    return arg1;
+#pragma exceptions off
+
+void *Unk09C18FD0_502C::operator new(unsigned int, void *p) {
+    return p;
 }

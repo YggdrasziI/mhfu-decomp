@@ -28,7 +28,7 @@ void func_088C7914(Unk09A4F060_0 *self) {
     Unk09A4F060_0_48_4 *e;
     s32 i;
 
-    s = self->unk50;
+    s = (char *)&self->unk50;
     e = self->vfunc_48()->unk4;
     func_08862354(self->unk10, (s + 0x10));
     for (i = 0; i < self->vfunc_48()->unk0; i++, e++) {
@@ -49,7 +49,7 @@ void func_088C7914(Unk09A4F060_0 *self) {
         case 0:
             break;
         case 1:
-            func_0886171C((UnkObj_A_50 *)s, 0, (UnkObj_A_70 *)self->unk70, e->unk3);
+            func_0886171C((UnkObj_A_50 *)s, 0, &self->unk70, e->unk3);
             break;
         case 2:
             self->vfunc_54(s, e->unk4, e->unk3);

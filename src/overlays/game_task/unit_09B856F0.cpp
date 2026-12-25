@@ -105,7 +105,7 @@ void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
     q = D_09A4F060->unk0;
     v = 0.0f;
     mdl = q->unk1D0;
-    tex = q->unk70;
+    tex = (char *)&q->unk70;
     switch (o->unk8A) {
     case 0:
         break;

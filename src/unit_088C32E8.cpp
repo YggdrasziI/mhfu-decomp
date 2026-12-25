@@ -14,7 +14,7 @@ void func_088C32E8(Unk09A4F060 *arg0) {
     Unk09A4F060_0 *temp_a0;
 
     temp_a0 = arg0->unk0;
-    if ((temp_a0 != 0) && (*(s32 *)temp_a0->unk50 != 0)) {
+    if ((temp_a0 != 0) && (temp_a0->unk50.unk0 != 0)) {
         temp_a0->vfunc_14();
     }
 }

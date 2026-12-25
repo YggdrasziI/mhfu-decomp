@@ -1,6 +1,7 @@
 #ifndef UNK_OBJECTS_H
 #define UNK_OBJECTS_H
 
+#include "unk_base.h"
 #include "unk_model.h"
 
 /* Objects of the game read by many units. Each field is proven by the matched code that
@@ -28,22 +29,6 @@
  * 0x790 holds a smaller object, only seen here through its address. 0x1F0, 0x200, 0x220, 0x240, 0x250 and 0x5D0
  * are the starts of vectors: (Vec *)&p->unk200. */
 #ifdef __cplusplus
-/* table D_089BAB34 */
-struct Unk089BAB34 {
-    /* func_088615E4 */ virtual ~Unk089BAB34() {}
-    virtual void vfunc_0C(void *, void *, float, float, float) = 0;
-    static void operator delete(void *) {}
-};
-
-/* table D_089BAB18; constructor func_088614DC */
-struct Unk089BAB18 : public Unk089BAB34 {
-    Unk089BAB18();
-    /* func_08861604 */ virtual ~Unk089BAB18();
-    /* table +0x0C: func_0886167C */ virtual void vfunc_0C(void *, void *, float, float, float);
-#include "unk_obj_base0.inc"
-    static void operator delete(void *); /* func_088626DC */
-};
-
 struct UnkObj_A : public Unk089BAB18 {
     UnkObj_A(); /* func_08864440 */
 #include "unk_obj_v.inc"

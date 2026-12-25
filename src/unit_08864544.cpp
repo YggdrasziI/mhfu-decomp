@@ -2,9 +2,10 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
-typedef int s32;
+#pragma exceptions off
 
-char *func_08864544(s32 arg0, void *arg1) {
-    return arg1;
+void *UnkObj_A::operator new(unsigned int, void *p) {
+    return p;
 }

@@ -2,6 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09C56ED0_game_sub.
  */
+#include "unk_nodes.h"
 
-void func_09C56ED0_game_sub(void *p) {
+#pragma exceptions off
+
+void Unk09D19760_19030_0::operator delete(void *) {
 }

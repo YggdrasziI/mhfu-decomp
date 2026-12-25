@@ -52,7 +52,7 @@ void func_088C7CDC(Unk09A4F060_0 *arg0) {
             D_089CC000++;
         }
         switch (e->unk0) {
-        case 1: func_0886171C((UnkObj_A_50 *)b, 0, (UnkObj_A_70 *)arg0->unk70, e->unk3); break;
+        case 1: func_0886171C((UnkObj_A_50 *)b, 0, &arg0->unk70, e->unk3); break;
         case 2: arg0->vfunc_54(b, e->unk4, e->unk3); break;
         case 3: arg0->vfunc_58(b, e->unk4, e->unk3); break;
         case 4: arg0->vfunc_5C(b, e->unk4, e->unk3); break;

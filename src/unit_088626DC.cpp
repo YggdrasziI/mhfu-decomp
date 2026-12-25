@@ -2,8 +2,9 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 
-typedef int s32;
+#pragma exceptions off
 
-void func_088626DC(char *arg0) {
+void Unk089BAB18::operator delete(void *) {
 }

@@ -2,7 +2,7 @@
  * with it. C units see the table as a pointer. */
 #ifdef __cplusplus
     /* func_088644E8 */ virtual ~UnkObj_A();
-    virtual void vfunc_0C(void *, void *, float, float, float);
+    virtual void vfunc_0C();
     virtual void vfunc_10();
     virtual void vfunc_14();
     virtual void vfunc_18();
