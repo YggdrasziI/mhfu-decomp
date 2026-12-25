@@ -4,6 +4,8 @@
  */
 
 /* func_09AB3898_game_task (game_task.ovl, ULES01213) */
+#include "unk_monsters.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -14,23 +16,16 @@ typedef struct Entry {
     s16 timer;
 } Entry;
 
-typedef struct Owner {
-    char pad0[0x188];
-    Entry *ent[32];
-    char pad208[0x2];
-    s8 count;
-} Owner;
-
-void func_09AB3898_game_task(Owner *self) {
+void func_09AB3898_game_task(Unk09C121B0 *self) {
     s32 i;
     Entry *e;
 
     for (i = 0; i < 32; i++) {
-        e = self->ent[i];
+        e = self->unk188[i];
         if (e != 0) {
             if (--e->timer <= 0) {
-                self->ent[i] = 0;
-                self->count--;
+                self->unk188[i] = 0;
+                self->unk20A--;
             }
         }
     }

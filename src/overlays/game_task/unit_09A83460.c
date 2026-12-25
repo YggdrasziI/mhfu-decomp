@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A83460_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09A83460_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -18,18 +19,18 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u8 func_09A83C78_game_task(char *, char *);
 extern char *func_09A84AF0_game_task(char *, char *);
 extern void func_09A84CE0_game_task(char *, char *, char *, Vec *);
 extern u8 func_09A87428_game_task(char *, char *);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + i * 4 + 0x1220);
+    return (char *)base->unk1220[i];
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {

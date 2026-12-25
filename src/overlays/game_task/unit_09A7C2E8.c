@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7C2E8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09A7C2E8_game_task (game_task.ovl, ULES01213) */
@@ -18,21 +19,21 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern s32 func_09AB1420_game_task(char *, s32, s32, char *);
+extern s32 func_09AB1420_game_task(Unk09C121B0 *, s32, s32, char *);
 extern s32 func_09A85200_game_task(char *, Vec *, s32, u8);
 extern u8 func_09A87328_game_task(char *, UnkObj_A *);
 extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk09A652A0 *, u8);
 extern void func_088D8DA4(char *, u8, u8 *, s8, s8);
 
-static inline char *find_entry(char *base, s16 id) {
+static inline char *find_entry(Unk09C121B0 *base, s16 id) {
     s32 i;
     for (i = 0; i < 20; i++) {
-        char *e = *(char **)(base + i * 4 + 0x1220);
+        char *e = (char *)base->unk1220[i];
         if (e != 0 && *(s16 *)(e + 0x4AC) == id) {
-            return ((char **)(base + 0x1220))[i];
+            return (char *)base->unk1220[i];
         }
     }
     return 0;

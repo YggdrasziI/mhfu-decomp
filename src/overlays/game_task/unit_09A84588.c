@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A84588_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_main.h"
 
 /* func_09A84588_game_task (game_task.ovl, ULES01213) */
@@ -36,7 +37,7 @@ typedef struct Self {
 } Self;
 
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 func_09A83C78_game_task(char *, char *);
@@ -78,11 +79,11 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 static inline char *get_obj(s16 i) {
-    char *t = D_09C121B0_game_task;
+    Unk09C121B0 *t = D_09C121B0_game_task;
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(t + 0x1220 + i * 4);
+    return (char *)t->unk1220[i];
 }
 
 void func_09A84588_game_task(Self *s) {

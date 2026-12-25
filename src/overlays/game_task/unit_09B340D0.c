@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B340D0_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09B340D0_game_task (game_task.ovl, ULES01213) */
@@ -18,12 +19,12 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B31A10_game_task(UnkObj_A *p, s32 a1, s32 a2);
 extern u8 func_08864348(char *, s32, float);
-extern s32 func_09AB34A0_game_task(char *list, char *item);
+extern s32 func_09AB34A0_game_task(Unk09C121B0 *list, char *item);
 extern void func_09AD37F8_game_task(UnkObj_A *p, s16 v);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

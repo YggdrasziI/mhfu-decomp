@@ -1,6 +1,7 @@
 /* unit_09AD24A0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD24A0_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09AD24A0_game_task (game_task.ovl, ULES01213)
@@ -19,7 +20,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -48,7 +49,7 @@ s32 func_09AD24A0_game_task(UnkObj_A *self) {
     f32 d;
 
     for (i = 0; i < 32; i++) {
-        e = *(char **)(D_09C121B0_game_task + i * 4 + 0x108);
+        e = (char *)D_09C121B0_game_task->unk108[i];
         if (e == 0) {
             continue;
         }

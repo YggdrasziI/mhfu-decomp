@@ -4,6 +4,7 @@
  * call at vtable +0x88) and func_09B0DE58_game_task (no label in the
  * original split; owns the jump table jtbl_09C0DF98_game_task, 8 words).
  */
+#include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 
@@ -61,9 +62,9 @@ struct VObj {
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern void func_09AB3460_game_task(char *s, char *id);
+extern void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
 extern void func_09B0E008_game_task(char *p, s32 a, u8 b);
 extern void func_09B0E188_game_task(char *p, s32 a, u8 b);
 extern void func_09B0E220_game_task(char *p, s32 a, u8 b);

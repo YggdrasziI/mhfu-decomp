@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2CC8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -35,10 +36,10 @@ extern "C" {
 extern char D_09BB89B0_game_task[];
 extern Unk089CC438 *D_089CC438;
 void func_09AC7668_game_task(VObj *arg0);
-void func_09AB2CC8_game_task(s32 arg0, VObj *obj, char *arg2);
+void func_09AB2CC8_game_task(Unk09C121B0 *arg0, VObj *obj, char *arg2);
 }
 
-void func_09AB2CC8_game_task(s32 arg0, VObj *obj, char *arg2) {
+void func_09AB2CC8_game_task(Unk09C121B0 *arg0, VObj *obj, char *arg2) {
     UnkObj_A *o = (UnkObj_A *)obj;
 
     o->unk4AE = *(s16 *)(arg2 + 0x2);

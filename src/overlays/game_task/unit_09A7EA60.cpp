@@ -14,6 +14,8 @@
  * then the parameters of nested inlines (mtx_euler). The two list searches
  * use different counters (i, j) to keep their register assignment.
  */
+#include "unk_monsters.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -212,14 +214,9 @@ struct Obj {
     s16 u15FC;
 };
 
-struct Mgr {
-    u8 pad[0x1220];
-    Obj *ent[20];
-};
-
 extern "C" {
 
-extern Mgr *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern char *D_09D1A060;
 
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
@@ -241,12 +238,12 @@ void func_09A7C6C8_game_task(Obj *p);
 u8 func_09A80510_game_task(Obj *p);
 s32 func_09A806C0_game_task(Obj *p);
 
-static inline Obj *find_entry(Mgr *base, s16 id) {
+static inline Obj *find_entry(Unk09C121B0 *base, s16 id) {
     s32 j;
     s32 i;
     for (i = 0; i < 20; i++) {
-        if (base->ent[i] != 0 && base->ent[i]->s4AC == id) {
-            return base->ent[i];
+        if (base->unk1220[i] != 0 && ((Obj *)base->unk1220[i])->s4AC == id) {
+            return (Obj *)base->unk1220[i];
         }
     }
     return 0;

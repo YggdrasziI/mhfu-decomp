@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A84DD8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -30,11 +31,11 @@ typedef struct Rec {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern Rec *func_08869570(Unk08A62C7C *a, u16 b);
-extern s32 func_09AB1420_game_task(char *, s32, s32, char *);
+extern s32 func_09AB1420_game_task(Unk09C121B0 *, s32, s32, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -108,11 +109,11 @@ static inline f32 dist3r(Vec *b, Vec *a) {
     return r;
 }
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + i * 4 + 0x1220);
+    return (char *)base->unk1220[i];
 }
 
 Rec *func_09A84DD8_game_task(UnkObj_A *self) {

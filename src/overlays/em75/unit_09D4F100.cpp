@@ -1,3 +1,4 @@
+#include "unk_monsters.h"
 #include "unk_files.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
@@ -29,7 +30,7 @@ struct V24 {
 
 extern "C" {
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern char D_09D61E20_em75[];
@@ -44,11 +45,11 @@ extern void func_09B67638(V24 *, s32);
 extern void func_09B674C0(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(V24 *);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 void func_09D4F100_em75(V24 *arg0) {

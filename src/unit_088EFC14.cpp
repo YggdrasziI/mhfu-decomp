@@ -9,7 +9,7 @@
  * C++: virtual calls. Optimized for speed. The matrix operations are VFPU
  * `asm` blocks (notes/COMPILER.md, "VFPU in asm blocks").
  */
-
+#include "unk_monsters.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -47,7 +47,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 
 /* The angles are 16-bit turns: degrees first, then radians. */
 #define TO_RAD(a) (6.2831855f * (360.0f * (a) / 65536.0f / 360.0f))
@@ -118,7 +118,7 @@ void func_088EFC14(Obj *self, Mtx *arg1, Mtx *arg2) {
     mtx_mul(&self->unkD0, arg1, &self->unk90);
     mtx_mul(&self->unk90, arg2, &self->unk90);
     if ((u32) (self->unk116 - 0x21) < 4) {
-        tbl = *(Table **)(D_09C121B0 + 0x1220);
+        tbl = *(Table **)((char *)D_09C121B0 + 0x1220);
         if (tbl != 0) {
             rot_y(&self->unkD0, TO_RAD((float) tbl->unk5FC[0x24 - self->unk116]));
             rot_y(&self->unk90, TO_RAD((float) tbl->unk5FC[0x24 - self->unk116]));

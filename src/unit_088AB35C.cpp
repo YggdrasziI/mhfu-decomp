@@ -6,6 +6,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_monsters.h"
 #include "unk_parts.h"
 #include "unk_player.h"
 #include "unk_game.h"
@@ -18,12 +19,12 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern s32 D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088AB500(u8 *arg0, u8 *arg1, char *arg2);
 extern void func_088AB7D8(Unk09A1DAEC *, s32, s32);
 extern void func_088AB980(s32, s32, s32);
-extern void func_09AB3540(s32, s32, s32);
+extern void func_09AB3540(Unk09C121B0 *, s32, s32);
 
 s32 func_088AB35C(s32 arg0, s32 arg1, s32 arg2) {
     u8 sp1F;

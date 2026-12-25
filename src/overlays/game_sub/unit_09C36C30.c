@@ -1,6 +1,7 @@
 /* unit_09C36C30: 0x09C36C30-0x09C374D4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C36C30_game_sub.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09C36C30_game_sub (game_sub.ovl, ULES01213): pushes a point out of
@@ -44,7 +45,7 @@ typedef struct Hit {
     f32 r;
 } Hit;
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern UnkRec1D0_A D_09BB89B0[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C38658_game_sub(UnkObj_A *e, Rec **prec);
@@ -54,11 +55,11 @@ extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern u8 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);
 extern f32 func_09C3DA00_game_sub(void *a, Vec *p);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 static inline void vec_zero(Vec *dst) {

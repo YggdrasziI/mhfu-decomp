@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_monsters.h"
 #include "unk_files.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
@@ -15,7 +16,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
 
@@ -24,9 +25,9 @@ extern char *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 extern void func_09AF4050(char *);
 extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 extern void func_08871B34(Unk08A62C7C *, char *);
-extern void func_09AB2E68(char *, s32);
+extern void func_09AB2E68(Unk09C121B0 *, s32);
 extern void func_0886D2E4(Unk08A62C7C *, u16);
-extern void func_09AB46A8(char *, u8);
+extern void func_09AB46A8(Unk09C121B0 *, u8);
 extern void func_088DE3D4(Unk09A4F0D0 *, u32);
 extern s32 *func_088697D4(Unk08A62C7C *, u16, s32, s8);
 
@@ -38,11 +39,11 @@ void func_088718F4(Unk08A62C7C *arg0) {
 
     for (i = 0; i < 20; i++) {
         {
-            char *base = D_09C121B0;
+            Unk09C121B0 *base = D_09C121B0;
             if (i < 0 || i >= 20) {
                 obj = 0;
             } else {
-                obj = *(char **)(i * 4 + base + 0x1220);
+                obj = *(char **)(i * 4 + (char *)base + 0x1220);
             }
         }
         if (obj == 0) {

@@ -4,6 +4,7 @@
  * The bounds-checked table read of the first loop is written out: through the
  * inline getter its result gets another saved register.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_nodes.h"
@@ -19,17 +20,17 @@ typedef float f32;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09B67628(Unk09C18FD0_502C *, s32);
 extern void func_09C421E8_game_sub(char *);
 extern void func_09C425E0_game_sub(char *, char *, char *);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 void func_09C41E58_game_sub(void) {
@@ -39,7 +40,7 @@ void func_09C41E58_game_sub(void) {
     char *o;
     s32 k;
     s32 i;
-    char *b;
+    Unk09C121B0 *b;
     s32 j;
 
     o = ((char *)D_09C18FD0->unk502C);
@@ -66,7 +67,7 @@ void func_09C41E58_game_sub(void) {
             if (i < 0 || i >= 20) {
                 e = 0;
             } else {
-                e = *(char **)(b + i * 4 + 0x1220);
+                e = *(char **)((char *)b + i * 4 + 0x1220);
             }
             if (e == 0) {
                 continue;

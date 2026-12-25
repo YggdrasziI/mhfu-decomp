@@ -2,20 +2,20 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
+#include "unk_monsters.h"
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 char *func_0888E218(char *arg0) {

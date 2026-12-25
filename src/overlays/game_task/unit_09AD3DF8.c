@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD3DF8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09AD3DF8_game_task (game_task.ovl, ULES01213) */
@@ -24,7 +25,7 @@ typedef struct Arg {
     u16 range;
 } Arg;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 
@@ -68,12 +69,12 @@ void func_09AD3DF8_game_task(UnkObj_A *self, Arg *arg) {
     if (self->unk522 & 0x10) {
         return;
     }
-    if (*(s8 *)(D_09C121B0_game_task + 0x20A) == 0) {
+    if (D_09C121B0_game_task->unk20A == 0) {
         return;
     }
     i = 0;
     do {
-        e = *(Vec **)(D_09C121B0_game_task + 0x188 + i * 4);
+        e = (Vec *)D_09C121B0_game_task->unk188[i];
         if (e != 0 && *(u16 *)((char *)e + 0x18) == self->unk29A) {
             if (vec_dist(e, arg->pos) <= *(f32 *)((char *)e + 0x10)) {
                 u16 v = func_09AC8AF0_game_task(self, arg->pos, e);

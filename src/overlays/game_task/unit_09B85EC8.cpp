@@ -4,6 +4,7 @@
  * member, 12 bytes each, 8-aligned, both {0, 0x28, 0} (v28): 0x09C03870 and
  * 0x09C03880.
  */
+#include "unk_monsters.h"
 #include "unk_player.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -136,7 +137,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09B68098_game_task(s32, u16, f32);
@@ -145,18 +146,18 @@ extern void func_09C58C50(s32, s32, u8, Vec *, f32);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
 extern void func_09C8A570(Vec *, s32, u16, f32);
 
-static inline Ent *get_entry(char *base, s32 i) {
+static inline Ent *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((Ent **)(base + 0x1220))[i];
+    return (Ent *)base->unk1220[i];
 }
 
-static inline Ent *find_entry(char *base, s32 i) {
+static inline Ent *find_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(Ent **)(base + i * 4 + 0x1220);
+    return (Ent *)base->unk1220[i];
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {

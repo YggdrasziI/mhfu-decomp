@@ -1,6 +1,8 @@
 /* unit_09B9B5B8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9B5B8_game_task.
  */
+#include "unk_monsters.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
@@ -15,17 +17,17 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern F2 D_09C0ADA0_game_task;
 extern f32 D_09C0ADA8_game_task;
 extern s32 __ptmf_test(f32 *);
 extern u8 func_08864408(f32, char *, s32);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 void func_09B9B5B8_game_task(char *o) {

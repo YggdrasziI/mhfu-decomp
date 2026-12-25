@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AB9070_game_task, with its three
  * jump tables (jtbl_09C0CE60/90/A8_game_task in .data).
  */
+#include "unk_monsters.h"
 #include "unk_player.h"
 
 /* func_09AB9070_game_task (game_task.ovl, ULES01213)
@@ -70,15 +71,6 @@ typedef struct Ent {
     u8 b14;
     u8 b15;
 } Ent;
-
-typedef struct Mgr {
-    char pad0[0x88];
-    struct Ent *ents[32];   /* 0x088 */
-    char pad108[0x208 - 0x108];
-    s8 b208;                /* 0x208 */
-    char pad209[0x1220 - 0x209];
-    char *slots[20];        /* 0x1220 */
-} Mgr;
 
 typedef struct Obj {
     char pad0[0x1E8];
@@ -226,7 +218,7 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern Mgr *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Area D_09CDEF40[];
 
@@ -243,12 +235,12 @@ extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9D50_game_task(Mtx *, Mtx *, f32);
 
 static inline char *get_slot(s32 i) {
-    Mgr *g = D_09C121B0_game_task;
+    Unk09C121B0 *g = D_09C121B0_game_task;
     char *p;
     if (i < 0 || i >= 20) {
         p = 0;
     } else {
-        p = g->slots[i];
+        p = (char *)g->unk1220[i];
     }
     return p;
 }
@@ -273,7 +265,7 @@ void func_09AB9070_game_task(Obj *o, Vec3 *out) {
     Elem *el;
     Rec20 *rec;
     Ent *e;
-    Mgr *g;
+    Unk09C121B0 *g;
     char *p;
     s32 i;
     s32 n;
@@ -475,9 +467,9 @@ void func_09AB9070_game_task(Obj *o, Vec3 *out) {
     case 7:
         g = D_09C121B0_game_task;
         found = 0;
-        if (g->b208 != 0) {
+        if (g->unk208 != 0) {
             for (k = 0; k < 32; k++) {
-                e = g->ents[k];
+                e = (Ent *)g->unk88[k];
                 if (e != 0 && e->b14 == o->h50C && e->b15 == o->h50E) {
                     found = 1;
                     out->x = e->p.x;

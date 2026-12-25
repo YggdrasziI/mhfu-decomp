@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A84238_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_main.h"
 
 /* func_09A84238_game_task (game_task.ovl, ULES01213) */
@@ -21,16 +22,16 @@ typedef struct Slot {
 } Slot;
 
 extern "C" {
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk08A631A0 *D_08A631A0;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + i * 4 + 0x1220);
+    return (char *)base->unk1220[i];
 }
 
 typedef struct Self {

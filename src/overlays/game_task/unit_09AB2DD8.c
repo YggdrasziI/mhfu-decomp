@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2DD8_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09AB2DD8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -24,12 +25,12 @@ typedef struct {
     char pad_34[0x8];
 } Param;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void *memset(void *, int, unsigned int);
-extern char *func_09AB2958_game_task(char *, Param *);
+extern char *func_09AB2958_game_task(Unk09C121B0 *, Param *);
 
-char *func_09AB2DD8_game_task(char *p, u8 type, f32 *pos, s32 rot) {
+char *func_09AB2DD8_game_task(Unk09C121B0 *p, u8 type, f32 *pos, s32 rot) {
     Param prm;
 
     memset(&prm, 0, sizeof(Param));

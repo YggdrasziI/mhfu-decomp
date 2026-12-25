@@ -13,6 +13,7 @@
  * C++: bool conversions. The vector code is VFPU `asm` blocks
  * (notes/COMPILER.md, "VFPU in asm blocks").
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -32,7 +33,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 D_09B23A98;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern char *func_09ADC408(s32, s32);
@@ -189,11 +190,11 @@ static inline float atan2_vfpu(float y, float x) {
     return r;
 }
 
-static inline char *slot_get(char *base, s32 i) {
+static inline char *slot_get(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 0x14) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 void func_088D6B00(UnkObj_A *arg0) {

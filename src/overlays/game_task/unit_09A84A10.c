@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A84A10_game_task.
  */
-
+#include "unk_monsters.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -12,7 +12,7 @@ typedef int s32;
 #include "unk_objects.h"
 #include "unk_records.h"
 
-extern s32 D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 static inline char *get_entry(s32 base, s32 i) {
@@ -29,7 +29,7 @@ u8 func_09A84A10_game_task(char *p) {
 
     r = 0;
     for (i = 0; i < 20; i++) {
-        e = (UnkObj_A *)get_entry(D_09C121B0_game_task, i);
+        e = (UnkObj_A *)get_entry((s32)D_09C121B0_game_task, i);
         if (e == 0) {
             continue;
         }

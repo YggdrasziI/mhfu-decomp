@@ -1,3 +1,4 @@
+#include "unk_monsters.h"
 #include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -91,7 +92,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
@@ -132,11 +133,11 @@ extern void func_08884C9C(Unk08A62D8C *, f32);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {

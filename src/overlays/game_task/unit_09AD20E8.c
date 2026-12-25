@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD20E8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_player.h"
 
 /* func_09AD20E8_game_task (game_task.ovl, ULES01213)
@@ -38,11 +39,6 @@ typedef struct Pt {
     u16 h18;
 } Pt;
 
-typedef struct Mgr {
-    char pad0[0x88];
-    Pt *pts[32];
-} Mgr;
-
 typedef struct Pl {
     char pad0[0x4];
     s32 w4;
@@ -74,7 +70,7 @@ typedef struct Obj {
 #include "unk_records.h"
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern Mgr *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern char *D_09D1A060;
 extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
@@ -132,7 +128,7 @@ u8 func_09AD20E8_game_task(Obj *o) {
             j = 0;
             found = 0;
             do {
-                e = D_09C121B0_game_task->pts[(u8)j];
+                e = (Pt *)D_09C121B0_game_task->unk88[(u8)j];
                 if (e != 0 && e->h18 == o->h29A) {
                     dist3(&e->pos, &o->pos, &d);
                     if (!(d > e->r)) {
@@ -156,7 +152,7 @@ u8 func_09AD20E8_game_task(Obj *o) {
         o->b574 = 0xFF;
         return 0;
     }
-    e = D_09C121B0_game_task->pts[sel];
+    e = (Pt *)D_09C121B0_game_task->unk88[sel];
     a.x = o->pos.x;
     a.y = o->pos.y;
     a.z = o->pos.z;

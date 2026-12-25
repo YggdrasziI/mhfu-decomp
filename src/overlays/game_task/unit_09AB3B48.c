@@ -2,18 +2,19 @@
  *
  * Bounds (hypothesis): one function, func_09AB3B48_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09AB3B48_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-void func_09AB3B48_game_task(char *obj, s32 value) {
+void func_09AB3B48_game_task(Unk09C121B0 *obj, s32 value) {
     s32 i;
     char *p;
 
-    for (i = 0, p = obj; i < 32; i++, p += 4) {
+    for (i = 0, p = (char *)obj; i < 32; i++, p += 4) {
         if (*(s32 *)(p + 0x188) == value) {
             *(s32 *)(p + 0x188) = 0;
-            *(signed char *)(obj + 0x20A) -= 1;
+            obj->unk20A -= 1;
         }
     }
 }

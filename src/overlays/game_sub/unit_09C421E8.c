@@ -1,6 +1,7 @@
 /* unit_09C421E8: 0x09C421E8-0x09C425DC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C421E8_game_sub.
  */
+#include "unk_monsters.h"
 #include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -34,7 +35,7 @@ typedef struct Hit {
     f32 r;
 } Hit;
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C18FD0 *D_09C18FD0;
 extern s32 func_09C45090_game_sub(s32);
@@ -50,18 +51,18 @@ extern s32 func_09C36138_game_sub(void *cap, Vec *p, Vec *out, f32 r);
 extern s32 func_09C358C8_game_sub(Vec *p, void *c, Vec *out, f32 r);
 extern s32 func_09C34618_game_sub(Vec *a, Vec *b, Vec *out, f32 r1, f32 r2);
 
-static inline char *get_entry1(char *base, s32 i) {
+static inline char *get_entry1(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
     return *(char **)((char *)(i * 4) + (s32)base + 0x1220);
 }
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 void func_09C421E8_game_sub(char *a) {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AFE9B8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09AFE9B8_game_task, overlay game_task.ovl (ULES01213). */
@@ -12,14 +13,14 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
-static inline char *slot_get(char *base, s16 i)
+static inline char *slot_get(Unk09C121B0 *base, s16 i)
 {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + i * 4 + 0x1220);
+    return (char *)base->unk1220[i];
 }
 
 void func_09AFE9B8_game_task(UnkObj_A *self) {

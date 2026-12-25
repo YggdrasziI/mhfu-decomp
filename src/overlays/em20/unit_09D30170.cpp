@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D30170_em20.
  * Close to func_09D30608_em82 (src/overlays/em82/unit_09D30608.cpp) plus the 0x16 cases.
  */
+#include "unk_monsters.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -14,17 +16,17 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern F2 D_09D395A0_em20;
 extern f32 D_09D395A8_em20;
 extern s32 __ptmf_test(f32 *);
-extern void func_09AB3B48(char *t, void *p);
+extern void func_09AB3B48(Unk09C121B0 *t, void *p);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 void func_09D30170_em20(char *o) {

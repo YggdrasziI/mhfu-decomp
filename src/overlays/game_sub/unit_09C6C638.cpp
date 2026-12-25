@@ -6,6 +6,7 @@
  * and func_09C6D5C8_game_sub; their mangled member names are resolved by
  * config/ULES01213/game_sub.aliases.ld.
  */
+#include "unk_monsters.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 
@@ -85,11 +86,11 @@ struct Obj {
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk08A631A0 *D_08A631A0;
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Obj *v);
-void func_09AB3748(char *p);
+void func_09AB3748(Unk09C121B0 *p);
 u16 func_088900C4(Unk08A631A0 *, s32);
 void func_09C6C878_game_sub(Obj *obj);
 

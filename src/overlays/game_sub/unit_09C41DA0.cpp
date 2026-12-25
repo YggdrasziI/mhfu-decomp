@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C41DA0_game_sub.
  */
+#include "unk_monsters.h"
 #include "unk_player.h"
 
 /*
@@ -26,20 +27,15 @@ struct VObj {
     virtual void m9();
 };
 
-struct Tbl {
-    char pad[0x1220];
-    VObj *e[20];
-};
-
 extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern "C" Tbl *D_09C121B0;
+extern "C" Unk09C121B0 *D_09C121B0;
 
-static inline VObj *get(Tbl *t, s32 i) {
+static inline VObj *get(Unk09C121B0 *t, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return t->e[i];
+    return (VObj *)t->unk1220[i];
 }
 
 extern "C" void func_09C41DA0_game_sub(void) {

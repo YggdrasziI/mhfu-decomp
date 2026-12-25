@@ -1,4 +1,6 @@
 /* unit_09D1E4C8: module em21 (ULES01213) */
+#include "unk_monsters.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -9,7 +11,7 @@ typedef unsigned int u32;
 
 
 typedef struct Mgr { char pad[0x1220]; char *ent[20]; } Mgr;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 
 static inline char *get_entry(Mgr *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -25,7 +27,7 @@ u8 func_09D1E4C8_em21(char *self, char *p) {
     u16 *q = (u16 *)(p + 0x29A);
 
     for (i = 0; i < 20; i++) {
-        e = get_entry((Mgr *)D_09C121B0, i);
+        e = get_entry((Mgr *)(char *)D_09C121B0, i);
         if (e != 0) {
             if (e != self && (s32)((*(u32 *)(e + 4) & 1) != 0) != 0) {
                 f = *(u32 *)(e + 0x638);

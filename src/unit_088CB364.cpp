@@ -8,6 +8,7 @@
  * Optimized for speed: `/ 7200` is a multiplication by 0x91A2B3C5
  * (notes/COMPILER.md, "Speed and space").
  */
+#include "unk_monsters.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
 
@@ -19,10 +20,10 @@ typedef int s32;
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
-extern s32 D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
-extern s32 func_09AB3B88(s32, s32, s32, s32);
+extern s32 func_09AB3B88(Unk09C121B0 *, s32, s32, s32);
 
 void func_088CB364(Unk09A4F060_0 *arg0) {
     s32 t;

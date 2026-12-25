@@ -9,8 +9,10 @@
  * with the same byte at +0x1E4; the first one whose count of earlier
  * matches is 0, 1, 2 or more selects (6, 5/6/7/8, 0).
  * C++ for the virtual call at vtable +0x88. Speed mode and the slot read
- * as a struct array (base->ent[i]) give the stepped offset added as
+ * as a struct array ((Obj *)base->unk1220[i]) give the stepped offset added as
  * `addu v1, base, off`. */
+
+#include "unk_monsters.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -38,18 +40,13 @@ struct Obj {
 
 extern "C" {
 
-struct Mgr {
-    char pad0000[0x1220];
-    Obj *ent[20];            /* 0x1220 */
-};
+extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern Mgr *D_09C121B0_game_task;
-
-static inline Obj *get_entry(Mgr *base, s16 i) {
+static inline Obj *get_entry(Unk09C121B0 *base, s16 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return base->ent[i];
+    return (Obj *)base->unk1220[i];
 }
 
 void func_09B3E918_game_task(Obj *o) {

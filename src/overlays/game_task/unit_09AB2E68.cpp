@@ -10,6 +10,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_monsters.h"
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_nodes.h"
@@ -24,12 +25,6 @@ struct Obj {
 #define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
 #define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
-
-struct Task {
-    char pad0[0x1220];
-    Obj *slot[20];
-    s32 count;
-};
 
 extern "C" {
 
@@ -71,12 +66,12 @@ static inline void unlink(Obj *obj, Unk08A62C5C *g) {
     g->unk800A0--;
 }
 
-void func_09AB2E68_game_task(Task *arg0, s32 arg1) {
+void func_09AB2E68_game_task(Unk09C121B0 *arg0, s32 arg1) {
     Obj **slot;
     Obj *obj;
     Unk08A62C5C *g;
 
-    if (arg0->count != 0) {
+    if (arg0->unk1270 != 0) {
         slot = (Obj **)((char *)(arg1 * 4) + (s32)arg0 + 0x1220);
         func_09C33EE0(D_09D19760, func_088DE060(D_09A4F0D0, *(u8 *)((char *)*slot + 0x1E8)));
         func_088688C8(D_08A62C5C, *slot);
@@ -88,7 +83,7 @@ void func_09AB2E68_game_task(Task *arg0, s32 arg1) {
         }
         func_08859C40((char *)&g->unk80000, obj);
         *slot = 0;
-        arg0->count--;
+        arg0->unk1270--;
     }
 }
 

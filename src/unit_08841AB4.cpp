@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_monsters.h"
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -50,7 +51,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 
 extern void func_08842504(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
 extern void func_088423E0(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
@@ -64,11 +65,11 @@ extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_088421C4(char *, Unk09A652A0 *, u16, u16);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 void func_08841AB4(Unk089CBBEC *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {

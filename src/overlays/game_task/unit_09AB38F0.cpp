@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB38F0_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_player.h"
 #include "unk_objects.h"
 
@@ -46,16 +47,11 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-typedef struct Mgr {
-    u8 pad[0x1220];
-    char *ent[20];
-} Mgr;
-
-static inline char *get_entry(Mgr *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return base->ent[i];
+    return (char *)base->unk1220[i];
 }
 
 static inline f32 xz_dist(Vec *p, Vec *q) {
@@ -70,7 +66,7 @@ static inline f32 xz_dist(Vec *p, Vec *q) {
     return d;
 }
 
-extern "C" bool func_09AB38F0_game_task(char *self, char *arg) {
+extern "C" bool func_09AB38F0_game_task(Unk09C121B0 *self, char *arg) {
     s32 i;
     s32 found;
     char *e;
@@ -81,7 +77,7 @@ extern "C" bool func_09AB38F0_game_task(char *self, char *arg) {
     found = 0;
     i = 0;
     do {
-        e = get_entry((Mgr *)self, i);
+        e = get_entry(self, i);
         if (e != 0 && (bool)(*(s32 *)(e + 4) & 1) != 0) {
             o = func_088DCEBC(D_09A4F0C4, *(u8 *)(arg + 0x14));
             if (o != 0 && *(u16 *)(e + 0x29A) == o->unk29A &&

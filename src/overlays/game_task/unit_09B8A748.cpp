@@ -1,6 +1,7 @@
 /* unit_09B8A748: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8A748_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -96,7 +97,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s16 D_09C050E0_game_task[];
 extern char D_09C04F78_game_task[];
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern char *D_09D1A060;
 extern void func_09B67620_game_task(Obj *, s32, char *);
 extern void func_09B67B98_game_task(Obj *);
@@ -122,16 +123,11 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-typedef struct Mgr {
-    char pad0[0x1220];
-    char *ent[20];
-} Mgr;
-
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((Mgr *)base)->ent[i];
+    return (char *)base->unk1220[i];
 }
 
 static inline void set_step0(Obj *o) {

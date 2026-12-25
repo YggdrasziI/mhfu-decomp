@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A648F0_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -15,18 +16,18 @@ typedef struct Pair {
 } Pair;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern u16 D_09CE4808[];
 extern Pair D_09CE4E50[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern u16 D_09BB74B0_game_task[];
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 static inline s32 func_test(u16 id) {

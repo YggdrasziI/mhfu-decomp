@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A8E580_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_game.h"
 
 /* func_09A8E580_game_task (game_task.ovl, ULES01213) */
@@ -256,7 +257,7 @@ typedef struct Task {
     u32 unk410;
 } Task;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk089CC438 *D_089CC438;
 
 extern void func_088D5C74(Task *, s32, s32, s32);
@@ -274,11 +275,11 @@ extern u8 func_09A90D98_game_task(Task *, u8, f32);
 extern void func_09A67778_game_task(Task *, u16, s32, s32);
 extern void func_08865A64(Task *, s32);
 
-static inline Task *get_entry(char *base, s32 i) {
+static inline Task *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((Task **)(base + 0x1220))[i];
+    return (Task *)base->unk1220[i];
 }
 
 static inline void mtx_rot(Mtx *m, Vec *r) {

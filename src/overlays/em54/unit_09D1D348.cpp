@@ -1,6 +1,8 @@
 /* unit_09D1D348: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D348_em54.
  */
+#include "unk_monsters.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -13,7 +15,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern F2 D_09D36120_em54;
 extern f32 D_09D36128_em54;
 extern F2 D_09D36130_em54;
@@ -24,11 +26,11 @@ extern F2 D_09D36150_em54;
 extern f32 D_09D36158_em54;
 extern s32 __ptmf_test(f32 *);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 void func_09D1D348_em54(char *o) {

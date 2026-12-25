@@ -1,6 +1,7 @@
 /* unit_09B8E808: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8E808_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
@@ -46,7 +47,7 @@ extern Def D_09C0BD40_game_task[];
 extern Row D_09C06040_game_task[];
 extern char D_09C05EB8_game_task[];
 extern s32 D_09C05D18_game_task[];
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern char *D_09D1A060;
 extern F2 D_09C061A0_game_task;
 extern f32 D_09C061A8_game_task;
@@ -162,11 +163,11 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 /* One inline per constant {0, -1, function}. */

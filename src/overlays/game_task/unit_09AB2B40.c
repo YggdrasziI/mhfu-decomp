@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2B40_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_models.h"
 
 typedef int s32;
@@ -9,10 +10,10 @@ typedef unsigned char u8;
 
 extern Unk08A62C5C *D_08A62C5C;
 
-extern char *func_09AB15D8_game_task(s32, u8);
+extern char *func_09AB15D8_game_task(Unk09C121B0 *, u8);
 extern void func_09AC4C30_game_task(char *);
 
-char *func_09AB2B40_game_task(s32 a0, u8 a1)
+char *func_09AB2B40_game_task(Unk09C121B0 *a0, u8 a1)
 {
     char *obj;
     Unk08A62C5C *base;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB14E8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_quest.h"
 
 /* func_09AB14E8_game_task (game_task.ovl, ULES01213) */
@@ -21,12 +22,12 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern int func_0886A73C(char *o);
 
-s32 func_09AB14E8_game_task(char *self, char *e) {
+s32 func_09AB14E8_game_task(Unk09C121B0 *self, char *e) {
     s32 i;
     char *p;
 
     i = 0;
-    p = self;
+    p = (char *)self;
     do {
         if (*(char **)(p + 0x1220) == 0) {
             if ((i < func_0886A73C((char *)D_08A62C7C) &&
@@ -34,7 +35,7 @@ s32 func_09AB14E8_game_task(char *self, char *e) {
                 i >= func_0886A73C((char *)D_08A62C7C)) {
                 *(char **)((char *)(i * 4) + (s32)self + 0x1220) = e;
                 *(u8 *)(e + 0x1E4) = i;
-                (*(s32 *)(self + 0x1270))++;
+                (self->unk1270)++;
                 return i;
             }
         }

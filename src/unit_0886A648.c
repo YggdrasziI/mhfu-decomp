@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_monsters.h"
 #include "unk_files.h"
 #include "unk_quest.h"
 
@@ -12,17 +13,17 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern void func_09AB46A8(char *, u8);
+extern void func_09AB46A8(Unk09C121B0 *, u8);
 extern void func_088DE3D4(Unk09A4F0D0 *, u8);
-extern void func_09AB2B40(char *, u8);
+extern void func_09AB2B40(Unk09C121B0 *, u8);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 void func_0886A648(Unk08A62C7C *arg0) {

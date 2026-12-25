@@ -4,6 +4,8 @@
  * Owns the pointer-to-member constant D_09CE9F60_game_sub {0, 0x24, 0} in
  * its .data.
  */
+#include "unk_monsters.h"
+
 /* func_09C6D7F0_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Increments the halfword at 0x38 and sets flag
@@ -56,8 +58,8 @@ typedef struct Obj {
 
 extern "C" {
 
-extern char *D_09C121B0;
-extern void func_09AB3AC8(char *arg0, char *arg1);
+extern Unk09C121B0 *D_09C121B0;
+extern void func_09AB3AC8(Unk09C121B0 *arg0, char *arg1);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

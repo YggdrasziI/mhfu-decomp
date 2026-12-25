@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62300_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_draw.h"
@@ -29,7 +30,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern s32 D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBE0 *D_089CBBE0;
 extern Unk089CC434 *D_089CC434;
@@ -52,7 +53,7 @@ extern void func_08866CB8(Unk08A62C5C *);
 extern void func_08866864(Unk08A62C5C *);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBE80(Unk09A4F0C4 *);
-extern void func_09AB2FF0_game_task(s32);
+extern void func_09AB2FF0_game_task(Unk09C121B0 *);
 extern void func_088DE458(Unk09A4F0D0 *);
 extern void func_088DBB5C(Unk09A4F0C4 *);
 extern void func_08867260(Unk08A62C5C *, s32, s32);

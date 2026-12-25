@@ -9,6 +9,7 @@
  * 4-0x21), jtbl_09C0EAB0_game_task (18 words, kind 1, codes 0-0x11) and
  * jtbl_09C0EAF8_game_task (8 words, kinds 0-7), in that data order.
  */
+#include "unk_monsters.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
@@ -143,7 +144,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
 extern f32 D_09BCC5A8_game_task[];
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern u16 D_09CE4808[];
 extern u16 D_09CE50D0;
 extern u16 D_09CE50EA;
@@ -156,7 +157,7 @@ extern u16 D_09CE536C;
 
 extern s32 func_0886A58C(Unk08A62C7C *, UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09AB3460_game_task(char *, char *);
+extern void func_09AB3460_game_task(Unk09C121B0 *, char *);
 extern void func_09AB9070_game_task(UnkObj_A *, Vec *);
 extern void func_09AC8690_game_task(UnkObj_A *, s32, u16, u8);
 extern void func_09ACC3A0_game_task(UnkObj_A *);

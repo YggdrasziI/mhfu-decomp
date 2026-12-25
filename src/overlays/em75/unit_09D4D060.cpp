@@ -4,6 +4,7 @@
  * (kind 1) or values read from a table (kind 3), then the pointers to members.
  * Names are hypotheses read from the code.
  */
+#include "unk_monsters.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -80,7 +81,7 @@ struct Obj {
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk09C18FD0 *D_09C18FD0;
 extern s32 D_09D616F8_em75[];
 extern char D_09D61780_em75[];
@@ -105,11 +106,11 @@ extern void func_09B67638(Obj *, s32);
 extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(Obj *);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 static inline void vec_zero(Vec *v) {

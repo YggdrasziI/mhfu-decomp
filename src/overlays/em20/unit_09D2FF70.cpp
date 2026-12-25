@@ -3,6 +3,7 @@
  * Close to func_09D30450_em82 (src/overlays/em82/unit_09D30450.cpp), plus a
  * block for kind 0x16 before the pointer-to-member store.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -31,7 +32,7 @@ struct V24 {
 
 extern "C" {
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern char D_09D39588_em20[];
 extern s32 D_09D39150_em20[];
 extern F2 D_09D39590_em20;
@@ -40,7 +41,7 @@ extern s32 __ptmf_test(f32 *);
 extern void func_09B67638(V24 *, s32);
 extern void func_09B674C0(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(V24 *);
-extern void func_09AB37A8(char *, Vec *);
+extern void func_09AB37A8(Unk09C121B0 *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -49,11 +50,11 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 static inline f32 abs_vfpu(f32 x) {

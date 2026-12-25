@@ -2,13 +2,15 @@
  * release +0x220 through D_09C121B0 when the byte at 0x24 is 5, run the
  * base destructor func_09C56E20_game_sub, then func_09C56ED0_game_sub
  * when the flags are positive). */
+#include "unk_monsters.h"
+
 typedef signed short s16;
 typedef unsigned char u8;
 
-extern void func_09AB3B48(char *t, void *p);
+extern void func_09AB3B48(Unk09C121B0 *t, void *p);
 extern void *func_09C56E20_game_sub(void *self, s16 flags);
 extern void func_09C56ED0_game_sub(void *p);
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern char D_089BDDA0[];
 
 void *func_09C75250_game_sub(char *self, s16 flags) {

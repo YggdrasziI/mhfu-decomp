@@ -7,6 +7,7 @@
  * reference): found by search for the register allocation, a matching
  * device, not evidence of the original source.
  */
+#include "unk_monsters.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -128,7 +129,7 @@ struct VObj {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
@@ -140,8 +141,8 @@ extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09AFE9B8_game_task(VObj *p);
 extern void func_09AFE970_game_task(VObj *p, u8 k);
 extern s32 func_09AC76C8_game_task(VObj *p, Vec *v);
-extern void func_09AB3460_game_task(char *s, Vec *v);
-extern s32 func_09AB34A0_game_task(char *s, Vec *v);
+extern void func_09AB3460_game_task(Unk09C121B0 *s, Vec *v);
+extern s32 func_09AB34A0_game_task(Unk09C121B0 *s, Vec *v);
 extern s32 func_09AC9810_game_task(VObj *p);
 extern s32 func_09AC7908_game_task(VObj *p, s32 *out);
 extern void func_09AC9A20_game_task(VObj *p);
@@ -167,11 +168,11 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline VObj *get_entry(char *base, s16 i) {
+static inline VObj *get_entry(Unk09C121B0 *base, s16 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(VObj **)(base + 0x1220 + i * 4);
+    return (VObj *)base->unk1220[i];
 }
 
 static inline u16 map_id(s32 id, const u16 &d, u16 e) {

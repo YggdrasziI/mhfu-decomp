@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC58D0_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09AC58D0_game_task (game_task.ovl, ULES01213)
  *
@@ -16,7 +17,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 static inline void mtx_copy(char *src, char *dst) {
     asm {
@@ -44,7 +45,7 @@ void func_09AC58D0_game_task(char *p) {
             if (n > 0) {
                 do {
                     mtx_copy(*(char **)(p + 0x190) + i * 0x250 + 0xD0,
-                             D_09C121B0_game_task + i * 0x40 + 0x210);
+                             (char *)D_09C121B0_game_task + i * 0x40 + 0x210);
                     i++;
                 } while (i < n);
             }

@@ -1,6 +1,7 @@
 /* unit_09B83E80: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B83E80_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -137,7 +138,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -145,18 +146,18 @@ extern s32 func_09B67BE8_game_task(Obj *);
 extern f32 func_09B68098_game_task(s32, u16, f32);
 extern void func_09C79178(Vec *, s32, s32, char *, f32);
 
-static inline Ent *get_entry(char *base, s32 i) {
+static inline Ent *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((Ent **)(base + 0x1220))[i];
+    return (Ent *)base->unk1220[i];
 }
 
-static inline Ent *find_entry(char *base, s32 i) {
+static inline Ent *find_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(Ent **)(base + i * 4 + 0x1220);
+    return (Ent *)base->unk1220[i];
 }
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {

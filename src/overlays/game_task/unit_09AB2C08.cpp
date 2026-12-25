@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2C08_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09AB2C08_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -36,12 +37,12 @@ struct VObj {
 };
 
 extern "C" {
-void func_09AB3CB0_game_task(void *a, VObj *b, s32 c);
+void func_09AB3CB0_game_task(Unk09C121B0 *a, VObj *b, s32 c);
 void func_09AC55E0_game_task(VObj *a, s32 b);
-void func_09AB2C08_game_task(void *a, VObj *p);
+void func_09AB2C08_game_task(Unk09C121B0 *a, VObj *p);
 }
 
-void func_09AB2C08_game_task(void *a, VObj *p)
+void func_09AB2C08_game_task(Unk09C121B0 *a, VObj *p)
 {
     s32 i;
 

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB1420_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09AB1420_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -31,7 +32,7 @@ extern RowF D_09BB89C0_game_task[];
 extern RowV D_09BB89D0_game_task[];
 extern RowF D_09BB89E0_game_task[];
 
-s32 func_09AB1420_game_task(s32 a0, s32 i, s32 alt, Out *out) {
+s32 func_09AB1420_game_task(Unk09C121B0 *a0, s32 i, s32 alt, Out *out) {
     if (i < 0x5A) {
         if (alt == 0) {
             out->v = D_09BB89B0_game_task[i].v;

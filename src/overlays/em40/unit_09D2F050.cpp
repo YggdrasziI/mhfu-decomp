@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2F050_em40.
  * Same code as func_09D29718_em14 (src/overlays/em14/unit_09D29718.cpp) with other symbols.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -29,7 +30,7 @@ struct V24 {
 
 extern "C" {
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern char D_09D3A7A8_em40[];
 extern s32 D_09D3A338_em40[];
 extern F2 D_09D3A7B0_em40;
@@ -39,11 +40,11 @@ extern void func_09B67638(V24 *, s32);
 extern void func_09B674C0(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(V24 *);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 static inline f32 abs_vfpu(f32 x) {

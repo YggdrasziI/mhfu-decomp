@@ -7,6 +7,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_monsters.h"
 #include "unk_parts.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
@@ -46,7 +47,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A1DAEC *D_09A1DAEC;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern TimeEntry D_089A77C4[];
 extern u16 D_089AC5A0[];
 extern u16 D_089AC5A8;
@@ -80,11 +81,11 @@ extern s32 func_0886F78C(Unk08A62C7C *);
 extern s32 func_08872B40(Unk08A62C7C *);
 extern void func_08813594(Unk089CBBE4 *, s32);
 
-static inline s32 get_entry(char *base, s32 i) {
+static inline s32 get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(s32 *)(i * 4 + base + 0x1220);
+    return *(s32 *)(i * 4 + (char *)base + 0x1220);
 }
 
 s16 func_0886E9F4(Unk08A62C7C *arg0, char *arg1, s16 pc) {

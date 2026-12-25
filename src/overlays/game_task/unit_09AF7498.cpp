@@ -1,6 +1,7 @@
 /* unit_09AF7498: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AF7498_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_quest.h"
 
 typedef unsigned char u8;
@@ -41,12 +42,12 @@ struct Obj {
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern s32 func_09AC92B0_game_task(Obj *, u8, s16);
 extern void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AF4558_game_task(Obj *o, Sub790 *p);
 extern void func_0886AB7C(Unk08A62C7C *, Obj *o);
-extern void func_09AB3460_game_task(char *s, char *id);
+extern void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
 extern void func_09AD7868_game_task(Obj *o, float *p);
 
 void func_09AF7498_game_task(Obj *o);

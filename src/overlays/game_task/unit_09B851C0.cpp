@@ -3,6 +3,8 @@
  * Owns three pointers to a virtual member at 0x09C03780, 0x09C03790 and
  * 0x09C037A0 (each {0, 0x28, 0} = C::v8), 12 bytes, 8-aligned.
  */
+#include "unk_monsters.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -24,13 +26,13 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 void func_09B851C0_game_task(char *o) {

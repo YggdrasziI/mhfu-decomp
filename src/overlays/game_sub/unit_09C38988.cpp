@@ -1,6 +1,7 @@
 /* unit_09C38988: 0x09C38988-0x09C38A58, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C38988_game_sub.
  */
+#include "unk_monsters.h"
 
 /*
  * game_sub.ovl: func_09C38988_game_sub.
@@ -18,10 +19,10 @@ typedef struct Rec5 {
 } Rec5;
 
 extern "C" {
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Rec5 D_09CD37B0_game_sub;
 extern Rec5 D_09CD37D0_game_sub;
-void func_09AB1420(char *base, u8 id, void *a, Rec5 *out);
+void func_09AB1420(Unk09C121B0 *base, u8 id, void *a, Rec5 *out);
 
 void func_09C38988_game_sub(char *p, void *a, Rec5 *out)
 {

@@ -5,6 +5,7 @@
  * Returns a per-kind status of the object. Names and structures are
  * hypotheses.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -13,7 +14,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" {
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern u8 func_08865BAC(UnkObj_A *);
@@ -52,11 +53,11 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 static inline u8 same_id(char *a, char *b) {

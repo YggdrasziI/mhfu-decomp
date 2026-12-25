@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A626B8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_parts.h"
@@ -18,7 +19,7 @@ typedef int s32;
 
 extern Unk09A4F06C *D_09A4F06C;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern s32 D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A62C58 *D_08A62C58;
@@ -40,8 +41,8 @@ extern void func_088607F8(Unk08A62C58 *);
 extern void func_09C2D2E0(Unk09D19760 *);
 extern void func_09B62C90_game_task(Unk09C18FD0 *);
 extern void func_088C33E8(Unk09A4F060 *);
-extern void func_09AB3898_game_task(s32);
-extern void func_09AB3840_game_task(s32);
+extern void func_09AB3898_game_task(Unk09C121B0 *);
+extern void func_09AB3840_game_task(Unk09C121B0 *);
 extern void func_088C32E8(Unk09A4F060 *);
 extern void func_0883F270(Unk089CBBEC *);
 
@@ -51,7 +52,7 @@ void func_09A626B8_game_task(Unk09A44C5C *arg0) {
     } else {
         func_088DCD94(D_09A4F0C4);
     }
-    func_09AB12D8_game_task(D_09C121B0_game_task);
+    func_09AB12D8_game_task((s32)D_09C121B0_game_task);
     if (D_09A4F06C->unk88 == 0) {
         func_09C37B68();
     }

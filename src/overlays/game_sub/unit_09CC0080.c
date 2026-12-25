@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC0080_game_sub.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -56,18 +57,18 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern s8 D_089AA1C8[];
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, u8, Vec *, s32);
 extern void func_09C6F4B8_game_sub(Vec *, s32, f32);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {

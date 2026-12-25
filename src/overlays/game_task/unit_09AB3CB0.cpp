@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB3CB0_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -51,7 +52,7 @@ s32 func_08859B44(void *, s32, s32);
 s32 func_088DE060(Unk09A4F0D0 *, s32);
 s32 func_08812610(Unk089CBBE0 *, s32);
 u32 func_0886271C(char *);
-void func_09AB4658_game_task(void *, s32, u32);
+void func_09AB4658_game_task(Unk09C121B0 *, s32, u32);
 void sceKernelDcacheWritebackInvalidateAll(void);
 char *func_08862710(char *);
 s32 sceDmacMemcpy(s32, char *, u32);
@@ -60,10 +61,10 @@ s32 func_09AB4368_game_task(void *, s32, char *, f32, f32, f32);
 s32 func_09AB3FE8_game_task(void *, s32, char *, f32, f32, f32);
 void func_088626D0(char *, s32, char *);
 void func_09C339D8(Unk09D19760 *, s32, s32);
-void func_09AB3CB0_game_task(void *a0, VObj *obj, s32 id);
+void func_09AB3CB0_game_task(Unk09C121B0 *a0, VObj *obj, s32 id);
 }
 
-void func_09AB3CB0_game_task(void *a0, VObj *obj, s32 id)
+void func_09AB3CB0_game_task(Unk09C121B0 *a0, VObj *obj, s32 id)
 {
     char *pos;
     s32 res;

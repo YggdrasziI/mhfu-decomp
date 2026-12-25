@@ -3,6 +3,7 @@
  * list of D_08A62C5C, destroys and frees it; then clears +0x1270 and calls
  * func_08812264 for 0x25-0x28.
  */
+#include "unk_monsters.h"
 #include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -64,13 +65,13 @@ static inline void unlink(Obj *obj, Unk08A62C5C *g) {
     COUNT(g)--;
 }
 
-void func_09AB2FF0_game_task(char *arg0) {
+void func_09AB2FF0_game_task(Unk09C121B0 *arg0) {
     s32 i;
     char *p;
     Obj *obj;
     Unk08A62C5C *g;
 
-    for (i = 0, p = arg0; i < 20; i++, p += 4) {
+    for (i = 0, p = (char *)arg0; i < 20; i++, p += 4) {
         if (*(Obj **)(p + 0x1220) != 0) {
             func_09C33EE0(D_09D19760,
                           func_088DE060(D_09A4F0D0, *(u8 *)((char *) *(Obj **)(p + 0x1220) + 0x1E8)));
@@ -85,7 +86,7 @@ void func_09AB2FF0_game_task(char *arg0) {
             *(Obj **)(p + 0x1220) = 0;
         }
     }
-    *(s32 *)(arg0 + 0x1270) = 0;
+    arg0->unk1270 = 0;
     func_08812264(D_089CBBE0, 0x25);
     func_08812264(D_089CBBE0, 0x26);
     func_08812264(D_089CBBE0, 0x27);

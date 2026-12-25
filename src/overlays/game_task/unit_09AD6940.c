@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD6940_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09AD6940_game_task: transforms the position at a1 + 0x200 into the
  * local space of matrix number idx of the table at D_09C121B0_game_task + 0x210
@@ -20,7 +21,7 @@ typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 static inline void mtx_inverse(Mtx *dst, Mtx *src) {
     asm {
@@ -75,7 +76,7 @@ void func_09AD6940_game_task(char *self, char *obj, s16 idx, Vec *out) {
     Vec d;
     Vec t;
 
-    m = (Mtx *)(D_09C121B0_game_task + idx * 0x40 + 0x210);
+    m = (Mtx *)((char *)D_09C121B0_game_task + idx * 0x40 + 0x210);
     mtx_inverse(&inv, m);
     t.x = m->r[3].x;
     t.y = m->r[3].y;

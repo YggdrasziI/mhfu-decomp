@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB3B88_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -17,14 +18,14 @@ extern Unk089CC438 *D_089CC438;
 extern u8 *func_0884FC94(Unk089CC438 *, u8);
 extern u8 func_08865BAC(UnkObj_A *);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + i * 4 + 0x1220);
+    return (char *)base->unk1220[i];
 }
 
-s32 func_09AB3B88_game_task(char *base, u8 kind, u8 check, u8 alive) {
+s32 func_09AB3B88_game_task(Unk09C121B0 *base, u8 kind, u8 check, u8 alive) {
     u8 *p;
     s32 i;
     char *e;

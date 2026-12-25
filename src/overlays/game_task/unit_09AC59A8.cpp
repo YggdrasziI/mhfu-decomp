@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC59A8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -87,7 +88,7 @@ extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
-extern u8 *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_08872FB8(Unk08A62C7C *, Obj *);
 extern void func_09AC6A60_game_task(Obj *);
@@ -102,7 +103,7 @@ extern void func_08865BD0(Obj *);
 
 void func_09AC59A8_game_task(Obj *p) {
     s32 i;
-    u8 *g;
+    Unk09C121B0 *g;
 
     B(p, 0x1D4)++;
     func_08872FB8(D_08A62C7C, p);
@@ -124,13 +125,13 @@ void func_09AC59A8_game_task(Obj *p) {
     func_09AC89E0_game_task(p);
     if (((W(p, 0x638) & 2) != 0) == 1) {
         g = D_09C121B0_game_task;
-        if (g[0x1278] != 0 && UH(p, 0x1E6) == W(g, 0x127C)) {
-            if (D_089CC438->unk28 == W(g, 0x1280)) {
+        if (((u8 *)g)[0x1278] != 0 && UH(p, 0x1E6) == g->unk127C) {
+            if (D_089CC438->unk28 == g->unk1280) {
                 B(p, 0x6DB) = 1;
             } else {
                 B(p, 0x6DB) = 0;
             }
-            D_09C121B0_game_task[0x1278] = 0;
+            ((u8 *)D_09C121B0_game_task)[0x1278] = 0;
         } else {
             B(p, 0x6DC) = 0;
             if (D_089CC438->unk28 == B(p, 0x6DC)) {

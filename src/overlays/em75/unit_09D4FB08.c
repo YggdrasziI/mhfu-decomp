@@ -1,3 +1,4 @@
+#include "unk_monsters.h"
 #include "unk_files.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
@@ -53,7 +54,7 @@ typedef struct Obj2 {
 
 extern u32 *D_089CC000;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk09D19760 *D_09D19760;
 
 extern s32 func_088DE060(Unk09A4F0D0 *, u8);
@@ -187,11 +188,11 @@ static inline void v3_set(f32 *d, f32 x, f32 y, f32 z) {
     d[2] = z;
 }
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 static inline char *get_a(Unk09D19760 *g, u8 i) {

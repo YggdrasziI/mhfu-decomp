@@ -12,6 +12,7 @@
  * (`& 0xFF`) and through the u8 parameters of set_state, so that each use
  * masks again as in the original.
  */
+#include "unk_monsters.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
 
@@ -185,7 +186,7 @@ typedef union Pkt {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern void func_088AB500(u8 *, u8 *, Pkt *);
@@ -462,7 +463,7 @@ void func_09ACE878_game_task(UnkObj_A *o, s32 arg1, Pkt *pkt) {
                 o->unk638 |= 0x10;
             }
         }
-        B(D_09C121B0_game_task, 0x1278) = 0;
+        D_09C121B0_game_task->unk1278 = 0;
         break;
     case 5: {
         u16 cur;

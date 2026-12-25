@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7F7F8_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09A7F7F8_game_task: state machine on the byte at +0x120F (jump
  * table jtbl_09C0C6C8_game_task, 11 words used, owned by this function).
@@ -189,17 +190,12 @@ struct Obj {
     s16 s15FC;
 };
 
-typedef struct Mgr {
-    u8 pad[0x1220];
-    Obj *ent[20];
-} Mgr;
-
-static inline Obj *find_entry(char *base, s16 id) {
+static inline Obj *find_entry(Unk09C121B0 *base, s16 id) {
     s32 i;
     for (i = 0; i < 20; i++) {
-        Obj *e = *(Obj **)(base + i * 4 + 0x1220);
+        Obj *e = (Obj *)base->unk1220[i];
         if (e != 0 && e->s4AC == id) {
-            return ((Obj **)(base + 0x1220))[i];
+            return (Obj *)base->unk1220[i];
         }
     }
     return 0;
@@ -208,7 +204,7 @@ static inline Obj *find_entry(char *base, s16 id) {
 extern "C" {
 
 extern char *D_09D1A060;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern void func_09A77750_game_task(Obj *, u8);

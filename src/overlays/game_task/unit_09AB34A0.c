@@ -4,25 +4,22 @@
  */
 
 /* func_09AB34A0_game_task (game_task.ovl, ULES01213) */
+#include "unk_monsters.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
 
-typedef struct List {
-    void *items[32];
-    s8 count;
-} List;
-
-s32 func_09AB34A0_game_task(List *list, void *item) {
+s32 func_09AB34A0_game_task(Unk09C121B0 *list, void *item) {
     s32 i;
 
-    if (list->count >= 32) {
+    if (list->unk80 >= 32) {
         return 0;
     }
     for (i = 0; i < 32; i++) {
-        if (list->items[i] == 0) {
-            list->items[i] = item;
-            list->count++;
+        if (list->unk0[i] == 0) {
+            list->unk0[i] = item;
+            list->unk80++;
             return 1;
         }
     }

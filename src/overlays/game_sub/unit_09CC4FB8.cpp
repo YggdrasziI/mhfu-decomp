@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC4FB8_game_sub.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -36,7 +37,7 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern f32 D_09CF8E20_game_sub[];
 extern f32 D_09CF8E24_game_sub[];
 extern f32 D_09CF8E28_game_sub[];
@@ -45,11 +46,11 @@ extern f32 D_09CF8E3C_game_sub[];
 extern f32 D_09CF8E40_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 void func_09CC4FB8_game_sub(C *self) {

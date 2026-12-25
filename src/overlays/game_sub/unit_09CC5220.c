@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC5220_game_sub.
  */
+#include "unk_monsters.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -45,7 +46,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C18FD0 *D_09C18FD0;
 extern s8 D_089AA1C8[];
@@ -58,11 +59,11 @@ extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B64DF8(Unk09C18FD0 *, Vec *, s32, s32, u16);
 extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + 0x1220 + i * 4);
+    return (char *)base->unk1220[i];
 }
 
 void func_09CC5220_game_sub(Obj *o) {

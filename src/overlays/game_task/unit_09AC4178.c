@@ -6,7 +6,7 @@
  * thresholds of 100 units; opcodes 1 and 2 skip to the closing marker
  * (0x7E, 3). Names and structures are hypotheses.
  */
-
+#include "unk_monsters.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -18,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u8 *func_09AB7628_game_task(char *, u8 *, s32, s32);
 extern u8 *func_09AB7758_game_task(char *, u8 *);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A77DF8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_sound.h"
 
 /* func_09A77DF8_game_task: state machine on the byte at +0x120C (14 states,
@@ -144,7 +145,7 @@ struct VObj {
     virtual void vfunc_68(s32);
 };
 extern "C" {
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09D1A060;
 extern s32 func_09A83318_game_task(Obj *, s32, s32, s32);
@@ -272,16 +273,16 @@ static inline f32 a2r(s32 a) {
     return 9.58738e-5f * (f32)(s32)(u16)a;
 }
 
-static inline Obj *slot_get(char *g, s32 i) {
-    return ((Obj **)(g + 0x1220))[i];
+static inline Obj *slot_get(Unk09C121B0 *g, s32 i) {
+    return (Obj *)g->unk1220[i];
 }
 
-static inline Obj *find_by_id(char *g, s16 id) {
+static inline Obj *find_by_id(Unk09C121B0 *g, s16 id) {
     s32 i;
     Obj *p;
 
     for (i = 0; i < 20; i++) {
-        p = *(Obj **)(g + i * 4 + 0x1220);
+        p = (Obj *)g->unk1220[i];
         if (p != 0 && p->u4AC == id) {
             return slot_get(g, i);
         }

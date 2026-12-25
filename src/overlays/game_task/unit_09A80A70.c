@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A80A70_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -33,7 +34,7 @@ typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk08A631A0 *D_08A631A0;
 
@@ -138,17 +139,12 @@ static inline f32 a2r(s32 a) {
     return 9.58738e-5f * (f32)(s32)(u16)a;
 }
 
-typedef struct Mgr {
-    u8 pad[0x1220];
-    char *ent[20];
-} Mgr;
-
-static inline char *find_entry(Mgr *base, s16 id) {
+static inline char *find_entry(Unk09C121B0 *base, s16 id) {
     s32 i;
     for (i = 0; i < 20; i++) {
-        if (base->ent[i] != 0 &&
-            *(s16 *)(base->ent[i] + 0x4AC) == id) {
-            return base->ent[i];
+        if ((char *)base->unk1220[i] != 0 &&
+            *(s16 *)((char *)base->unk1220[i] + 0x4AC) == id) {
+            return (char *)base->unk1220[i];
         }
     }
     return 0;
@@ -212,7 +208,7 @@ s32 func_09A80A70_game_task(char *self, u8 flag) {
         }
         break;
     case 3:
-        e = find_entry((Mgr *)D_09C121B0_game_task, *(s16 *)(self + 0x1218));
+        e = find_entry(D_09C121B0_game_task, *(s16 *)(self + 0x1218));
         if (--*(s16 *)(self + 0x15FC) <= 0 || e == 0 || *(s16 *)(e + 0x2E4) == 0 ||
             func_09A87428_game_task(self, e) == 1 ||
             func_09A83C78_game_task(self, e) == 1 ||
@@ -277,7 +273,7 @@ s32 func_09A80A70_game_task(char *self, u8 flag) {
         }
         break;
     case 4:
-        e = find_entry((Mgr *)D_09C121B0_game_task, *(s16 *)(self + 0x1218));
+        e = find_entry(D_09C121B0_game_task, *(s16 *)(self + 0x1218));
         if (--*(s16 *)(self + 0x15FC) <= 0 || e == 0 || *(s16 *)(e + 0x2E4) == 0 ||
             func_09A87428_game_task(self, e) == 1 ||
             func_09A83C78_game_task(self, e) == 1 ||

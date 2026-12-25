@@ -1,6 +1,7 @@
 /* unit_09B8FC50: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8FC50_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 
@@ -80,7 +81,7 @@ typedef struct Obj {
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern s32 D_09C080F0_game_task[];
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 extern void func_09B671B8_game_task(Obj *);
@@ -93,11 +94,11 @@ static inline void set_pm(Obj *o, PMF pm) {
     }
 }
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 extern u8 func_08864408(char *, s32, f32);

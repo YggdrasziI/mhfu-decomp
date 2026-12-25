@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C6B3A8_game_sub.
  */
+#include "unk_monsters.h"
 #include "unk_game.h"
 
 /* func_09C6B3A8_game_sub: destructor shape (store the vtable D_089BDD50;
@@ -14,10 +15,10 @@ typedef unsigned char u8;
 
 extern void *func_09C56E20_game_sub(void *self, s16 flags);
 extern void func_09C56ED0_game_sub(void *p);
-extern void func_09AB3B08(char *tbl, char *e);
+extern void func_09AB3B08(Unk09C121B0 *tbl, char *e);
 extern char D_089BDD50[];
 extern Unk089CC438 *D_089CC438;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 
 void *func_09C6B3A8_game_sub(char *self, s16 flags) {
     if (self != 0) {

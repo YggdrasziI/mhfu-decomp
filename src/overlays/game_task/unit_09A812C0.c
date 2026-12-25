@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A812C0_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_quest.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
@@ -17,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk08A62C7C *D_08A62C7C;
 
@@ -29,17 +30,12 @@ extern u8 func_09A83C78_game_task(char *, char *);
 extern u8 func_09A83E58_game_task(char *, char *);
 extern void func_09B667F0_game_task(Unk09C18FD0 *, char *, s32);
 
-typedef struct Mgr {
-    u8 pad[0x1220];
-    char *ent[20];
-} Mgr;
-
-static inline char *find_entry(Mgr *base, s16 id) {
+static inline char *find_entry(Unk09C121B0 *base, s16 id) {
     s32 i;
     for (i = 0; i < 20; i++) {
-        if (base->ent[i] != 0 &&
-            *(s16 *)(base->ent[i] + 0x4AC) == id) {
-            return base->ent[i];
+        if ((char *)base->unk1220[i] != 0 &&
+            *(s16 *)((char *)base->unk1220[i] + 0x4AC) == id) {
+            return (char *)base->unk1220[i];
         }
     }
     return 0;
@@ -79,7 +75,7 @@ s32 func_09A812C0_game_task(char *self) {
         }
         break;
     case 3:
-        e = find_entry((Mgr *)D_09C121B0_game_task, *(s16 *)(self + 0x1218));
+        e = find_entry(D_09C121B0_game_task, *(s16 *)(self + 0x1218));
         if (e == 0 || func_09A87428_game_task(self, e) == 1 ||
             func_09A83C78_game_task(self, e) == 1 ||
             func_09A83E58_game_task(self, e) == 1) {
@@ -108,7 +104,7 @@ s32 func_09A812C0_game_task(char *self) {
             *(u8 *)(self + 0x120C) = 0;
             r = 1;
         }
-        e = find_entry((Mgr *)D_09C121B0_game_task, *(s16 *)(self + 0x1218));
+        e = find_entry(D_09C121B0_game_task, *(s16 *)(self + 0x1218));
         if (e != 0 && func_09A83C78_game_task(self, e) == 0 &&
             func_09A83E58_game_task(self, e) == 0) {
             func_09A84CE0_game_task(self, e, *(s32 *)(self + 0x121C), &v20);

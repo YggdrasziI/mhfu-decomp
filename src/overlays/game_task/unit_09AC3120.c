@@ -1,9 +1,11 @@
 /* func_09AC3120_game_task (game_task.ovl, ULES01213) */
+#include "unk_monsters.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(char *self, u8 *p);
 
@@ -19,10 +21,10 @@ u8 *func_09AC3120_game_task(char *self, u8 *p) {
         if (n > 0) {
             do {
                 u8 v = *p++;
-                if (*(s32 *)(D_09C121B0_game_task + 0x84) == v) {
+                if (D_09C121B0_game_task->unk84 == v) {
                     break;
                 }
-                if (v < *(s32 *)(D_09C121B0_game_task + 0x84)) {
+                if (v < D_09C121B0_game_task->unk84) {
                     p = func_09AB7628_game_task(self, p, 0x94, 3);
                     if ((u32)(p[1] - 2) < 2) {
                         p += 2;

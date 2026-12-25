@@ -1,6 +1,7 @@
 /* unit_09D51510: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D51510_em75.
  */
+#include "unk_monsters.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 
@@ -30,7 +31,7 @@ extern "C" {
 extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern char *D_09D1A060;
 extern F2 D_09D625E0_em75;
 extern f32 D_09D625E8_em75;
@@ -50,11 +51,11 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline char *get_owner(char *g, s32 i) {
+static inline char *get_owner(Unk09C121B0 *g, s32 i) {
     if (i < 0 || i >= 0x14) {
         return 0;
     }
-    return ((char **)(g + 0x1220))[i];
+    return (char *)g->unk1220[i];
 }
 
 void func_09D51510_em75(char *p) {

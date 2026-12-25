@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A686C0_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09A686C0_game_task (game_task.ovl, ULES01213) */
 
@@ -18,13 +19,13 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 static inline void vec_normalize(Vec *v) {

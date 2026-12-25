@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB2A90_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_sound.h"
 #include "unk_quest.h"
 
@@ -30,15 +31,15 @@ struct VObj {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern "C" void func_09AB2C08_game_task(char *, VObj *);
-extern "C" s32 func_09AB14E8_game_task(char *, VObj *);
+extern "C" void func_09AB2C08_game_task(Unk09C121B0 *, VObj *);
+extern "C" s32 func_09AB14E8_game_task(Unk09C121B0 *, VObj *);
 extern "C" char *func_0886A87C(char *, u8);
-extern "C" void func_09AB2CC8_game_task(char *, VObj *, char *);
+extern "C" void func_09AB2CC8_game_task(Unk09C121B0 *, VObj *, char *);
 extern "C" s32 func_088855D0(Unk08A62D8C *, s32);
 extern "C" s32 func_09ACBF40_game_task(char *);
 extern "C" void func_09AC4CA8_game_task(char *);
 
-extern "C" void func_09AB2A90_game_task(char *a, VObj *p) {
+extern "C" void func_09AB2A90_game_task(Unk09C121B0 *a, VObj *p) {
     char *e;
 
     func_09AB2C08_game_task(a, p);

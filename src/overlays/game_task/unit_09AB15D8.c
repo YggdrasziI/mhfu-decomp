@@ -1,6 +1,7 @@
 /* unit_09AB15D8: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AB15D8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_models.h"
 
 /* func_09AB15D8_game_task: object factory indexed by a byte kind (0..0x59,
@@ -78,7 +79,7 @@ static inline char *alloc_make(s32 size, char *vt) {
     return mem != 0 ? make(g, mem, size, vt) : 0;
 }
 
-char *func_09AB15D8_game_task(s32 arg0, u8 kind) {
+char *func_09AB15D8_game_task(Unk09C121B0 *arg0, u8 kind) {
     char *p;
 
     switch (kind) {

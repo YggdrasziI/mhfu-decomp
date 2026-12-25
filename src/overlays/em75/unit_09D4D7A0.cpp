@@ -1,6 +1,7 @@
 /* unit_09D4D7A0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4D7A0_em75.
  */
+#include "unk_monsters.h"
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -125,7 +126,7 @@ extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09D1A060;
 extern char *D_09D616F8_em75[];
@@ -265,11 +266,11 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-static inline Owner *get_entry(char *base, s32 i) {
+static inline Owner *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((Owner **)(base + 0x1220))[i];
+    return (Owner *)base->unk1220[i];
 }
 
 static inline u16 cur_id(char *g) {

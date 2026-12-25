@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A64C20_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_player.h"
 #include "unk_quest.h"
 #pragma optimize_for_size off
@@ -17,7 +18,7 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62C7C *D_08A62C7C;
-extern s32 D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -50,7 +51,7 @@ s32 func_09A64C20_game_task(s32 arg0) {
         return 0;
     }
     for (i = 0; i < 20; i++) {
-        e = (UnkObj_A *)get_entry(D_09C121B0_game_task, i);
+        e = (UnkObj_A *)get_entry((s32)D_09C121B0_game_task, i);
         if (e == 0) {
             continue;
         }

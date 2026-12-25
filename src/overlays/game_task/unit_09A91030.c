@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A91030_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_files.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -31,12 +32,12 @@ typedef struct {
 } Param;
 
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern s32 func_088DDF94(Unk09A4F0D0 *, s32);
-extern char *func_09AB2958_game_task(char *, Param *);
+extern char *func_09AB2958_game_task(Unk09C121B0 *, Param *);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08813CF8(Unk089CBBE4 *);

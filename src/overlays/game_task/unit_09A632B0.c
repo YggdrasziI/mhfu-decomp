@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A632B0_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_task.h"
 #include "unk_player.h"
 #include "unk_objects.h"
@@ -12,17 +13,17 @@
 typedef int s32;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C416E0(UnkObj_A *, s32);
 
-static inline char *slot_get(char *base, s32 i)
+static inline char *slot_get(Unk09C121B0 *base, s32 i)
 {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + i * 4 + 0x1220);
+    return (char *)base->unk1220[i];
 }
 
 void func_09A632B0_game_task(Unk09A44C5C *arg0) {

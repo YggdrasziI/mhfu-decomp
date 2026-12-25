@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7BE28_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09A7BE28_game_task (game_task.ovl, ULES01213) */
@@ -17,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_09A84CE0_game_task(char *, char *, s32, Vec *);
 extern void func_09A85200_game_task(char *, Vec *, s32, u8);
@@ -49,22 +50,17 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-typedef struct Mgr {
-    u8 pad[0x1220];
-    char *ent[20];
-} Mgr;
-
 typedef struct Self {
     u8 pad[0x1364];
     char *list[20];
 } Self;
 
-static inline char *find_entry(Mgr *base, s16 id) {
+static inline char *find_entry(Unk09C121B0 *base, s16 id) {
     s32 i;
     for (i = 0; i < 20; i++) {
-        if (base->ent[i] != 0 &&
-            *(s16 *)(base->ent[i] + 0x4AC) == id) {
-            return base->ent[i];
+        if ((char *)base->unk1220[i] != 0 &&
+            *(s16 *)((char *)base->unk1220[i] + 0x4AC) == id) {
+            return (char *)base->unk1220[i];
         }
     }
     return 0;
@@ -89,7 +85,7 @@ void func_09A7BE28_game_task(char *self) {
     Vec v80;
     Vec v70;
 
-    e = find_entry((Mgr *)D_09C121B0_game_task, *(s16 *)(self + 0x1218));
+    e = find_entry(D_09C121B0_game_task, *(s16 *)(self + 0x1218));
     switch (*(u8 *)(self + 0x120C)) {
     case 0: {
         f32 d;

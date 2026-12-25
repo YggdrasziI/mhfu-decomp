@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACD2B0_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09ACD2B0_game_task: clears the pointer at self + 0x5C4, maps the kind
  * byte at self + 0x1E8 to a partner kind, then stores in self + 0x5C4 the first
@@ -13,20 +14,20 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
-static inline char *slot_get(char *base, s32 i)
+static inline char *slot_get(Unk09C121B0 *base, s32 i)
 {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + (s32)(i * 4) + 0x1220);
+    return *(char **)((char *)base + (s32)(i * 4) + 0x1220);
 }
 
 void func_09ACD2B0_game_task(char *self)
 {
     u8 k;
-    char *base;
+    Unk09C121B0 *base;
     s8 i;
     char *p;
 

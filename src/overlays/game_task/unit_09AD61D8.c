@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): one function, func_09AD61D8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09AD61D8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 char *func_09AD61D8_game_task(UnkObj_A *self) {
     s32 i;
-    char *base = D_09C121B0_game_task;
+    char *base = (char *)D_09C121B0_game_task;
     char *e;
 
     if (*(signed char *)(base + 0x208) == 0) {

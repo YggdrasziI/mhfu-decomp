@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD1F78_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09AD1F78_game_task (game_task.ovl, ULES01213)
@@ -24,7 +25,7 @@ typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 
@@ -50,11 +51,11 @@ s32 func_09AD1F78_game_task(char *o, s32 bone, Vec3 *out) {
 
     none = -1.0f;
     best = none;
-    if (*(s8 *)(D_09C121B0_game_task + 0x208) == 0) {
+    if (D_09C121B0_game_task->unk208 == 0) {
         return 0;
     }
     for (i = 0; i < 32; i++) {
-        e = *(Vec **)(D_09C121B0_game_task + i * 4 + 0x88);
+        e = (Vec *)D_09C121B0_game_task->unk88[i];
         if (e == 0) {
             continue;
         }

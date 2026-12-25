@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_monsters.h"
 #include "unk_result.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -32,7 +33,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62CB4 *D_08A62CB4;
 extern char *D_08A62C7C;
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern u8 D_08A62C8C[];
 extern char D_08A5C440[];
 extern u8 D_089A7EA4, D_089A7EA5, D_089A7EA6, D_089A7EA7, D_089A7EA8;
@@ -220,5 +221,5 @@ void func_08869904(char *arg0) {
     arg0[0x681] = 0;
     *(s16 *)(arg0 + 0x682) = 0;
     arg0[0x8A4] = 0;
-    D_09C121B0[0x1278] = 0;
+    ((char *)D_09C121B0)[0x1278] = 0;
 }

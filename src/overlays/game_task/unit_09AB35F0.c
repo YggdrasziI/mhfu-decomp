@@ -4,38 +4,28 @@
  */
 
 /* func_09AB35F0_game_task (game_task.ovl, ULES01213) */
+#include "unk_monsters.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
 
-typedef struct Lists {
-    char pad0[0x88];
-    s32 a[32];
-    s32 b[32];
-    s32 c[32];
-    s8 countA;
-    s8 countB;
-    s8 countC;
-    char pad20B[0x1210 - 0x20B];
-    s8 flag;
-} Lists;
+extern void func_09AB3500_game_task(Unk09C121B0 *p);
 
-extern void func_09AB3500_game_task(Lists *p);
-
-static inline void clear32(s32 *a) {
+static inline void clear32(void **a) {
     s32 i;
     for (i = 0; i < 32; i++) {
         a[i] = 0;
     }
 }
 
-void func_09AB35F0_game_task(Lists *p) {
-    clear32(p->a);
-    clear32(p->b);
-    clear32(p->c);
+void func_09AB35F0_game_task(Unk09C121B0 *p) {
+    clear32(p->unk88);
+    clear32(p->unk108);
+    clear32(p->unk188);
     func_09AB3500_game_task(p);
-    p->countC = 0;
-    p->countB = 0;
-    p->countA = 0;
-    p->flag = 0;
+    p->unk20A = 0;
+    p->unk209 = 0;
+    p->unk208 = 0;
+    p->unk1210 = 0;
 }

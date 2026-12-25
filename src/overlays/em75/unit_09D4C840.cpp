@@ -1,6 +1,7 @@
 /* unit_09D4C840: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4C840_em75.
  */
+#include "unk_monsters.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -15,18 +16,18 @@ typedef void (C::*PMF)();
 
 extern "C" {
 
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 extern Unk09D19760 *D_09D19760;
 extern F2 D_09D61598_em75;
 extern f32 D_09D615A0_em75;
 extern s32 __ptmf_test(f32 *);
 extern void func_09C343F0(Unk09D19760 *, s32);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((char **)(base + 0x1220))[i];
+    return (char *)base->unk1220[i];
 }
 
 void func_09D4C840_em75(char *arg0) {

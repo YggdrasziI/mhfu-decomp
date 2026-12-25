@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC88F0_game_task.
  */
+#include "unk_monsters.h"
 
 /* func_09AC88F0_game_task, overlay game_task.ovl (ULES01213). */
 #pragma optimize_for_size off
@@ -10,19 +11,19 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
-static inline char *slot_get(char *base, s32 i)
+static inline char *slot_get(Unk09C121B0 *base, s32 i)
 {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return *(char **)(base + (s32)(i * 4) + 0x1220);
+    return *(char **)((char *)base + (s32)(i * 4) + 0x1220);
 }
 
 s32 func_09AC88F0_game_task(void)
 {
-    char *base;
+    Unk09C121B0 *base;
     s32 i;
     char *p;
 

@@ -1,6 +1,7 @@
 /* unit_09D1D078: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D078_em58.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09D1D078_em58 (em58.ovl, ULES01213): byte state machine at +0x1D5
@@ -11,12 +12,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Mgr {
-    char pad_0[0x1220];
-    char *ent[20];
-} Mgr;
-
-extern char *D_09C121B0;
+extern Unk09C121B0 *D_09C121B0;
 
 extern u8 func_08864408(char *, s32, f32);
 extern void func_08865E40(UnkObj_A *p);
@@ -25,11 +21,11 @@ extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09ADA730(UnkObj_A *p);
 extern void func_09D1B788_em58(UnkObj_A *p);
 
-static inline char *get_entry(char *base, s32 i) {
+static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return ((Mgr *)base)->ent[i];
+    return (char *)base->unk1220[i];
 }
 
 static inline s32 in_range(UnkObj_A *p, f32 lo, f32 hi) {

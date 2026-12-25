@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC76C8_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_objects.h"
 
 /* func_09AC76C8_game_task (game_task.ovl, ULES01213) */
@@ -16,7 +17,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09C121B0_game_task;
+extern Unk09C121B0 *D_09C121B0_game_task;
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -50,7 +51,7 @@ s32 func_09AC76C8_game_task(UnkObj_A *self, char *other) {
     u8 k;
     f32 d;
 
-    if (*(s8 *)(D_09C121B0_game_task + 0x80) == 0) {
+    if (D_09C121B0_game_task->unk80 == 0) {
         return 0;
     }
     if (*(s8 *)&self->unk4B4 != 0) {

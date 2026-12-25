@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB1398_game_task.
  */
+#include "unk_monsters.h"
 #include "unk_models.h"
 
 /* func_09AB1398_game_task (game_task.ovl, ULES01213) */
@@ -11,14 +12,14 @@ typedef unsigned int u32;
 
 extern Unk08A62C5C *D_08A62C5C;
 extern void func_088666B4(Unk08A62C5C *, s32);
-extern void func_09AB2E68_game_task(char *, s32);
+extern void func_09AB2E68_game_task(Unk09C121B0 *, s32);
 
-void func_09AB1398_game_task(char *arg0) {
+void func_09AB1398_game_task(Unk09C121B0 *arg0) {
     s32 i;
     char *p;
 
     func_088666B4(D_08A62C5C, 3);
-    for (i = 0, p = arg0; i < 20; i++, p += 4) {
+    for (i = 0, p = (char *)arg0; i < 20; i++, p += 4) {
         char *e = *(char **)(p + 0x1220);
         if (e == 0) {
             continue;

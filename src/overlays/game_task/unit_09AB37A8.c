@@ -4,31 +4,26 @@
  */
 
 /* func_09AB37A8_game_task (game_task.ovl, ULES01213) */
+#include "unk_monsters.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 
-typedef struct Obj {
-    char pad0[0x188];
-    s32 slot[32];
-    char pad208[2];
-    s8 count;
-} Obj;
+extern u8 func_09AB38F0_game_task(Unk09C121B0 *p, void *x);
 
-extern u8 func_09AB38F0_game_task(Obj *p, s32 x);
-
-s32 func_09AB37A8_game_task(Obj *p, s32 x) {
+s32 func_09AB37A8_game_task(Unk09C121B0 *p, void *x) {
     s32 i;
 
-    if (p->count >= 32) {
+    if (p->unk20A >= 32) {
         return 0;
     }
     for (i = 0; i < 32; i++) {
-        if (p->slot[i] == 0) {
+        if (p->unk188[i] == 0) {
             func_09AB38F0_game_task(p, x);
-            p->slot[i] = x;
-            p->count++;
+            p->unk188[i] = x;
+            p->unk20A++;
             return 1;
         }
     }
