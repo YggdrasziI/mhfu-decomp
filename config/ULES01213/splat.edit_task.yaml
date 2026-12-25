@@ -117,7 +117,7 @@ segments:
       - [0x7850, cpp, overlays/edit_task/unit_09A66A50]
       - [0x7908, c, overlays/edit_task/unit_09A66B08]
       - [0x7920, c, overlays/edit_task/unit_09A66B20]
-      - [0x7988, c, overlays/edit_task/unit_09A66B88]
+      - [0x7988, cpp, overlays/edit_task/unit_09A66B88]
       - [0x79e4, pad, pad_09A66BE4]
       - [0x7a00, .data, overlays/edit_task/unit_09A66C00]
       - [0x8A60, .data, overlays/edit_task/unit_09A5F280]  # member pointer {0, -1, 0x09A5F6E0}, member pointer {0, -1, 0x09A5FA80}, initialised local, 8-aligned

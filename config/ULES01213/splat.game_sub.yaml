@@ -250,7 +250,7 @@ segments:
       - [0x12D08, c, overlays/game_sub/unit_09C2BD08]
       - [0x12D38, c, overlays/game_sub/unit_09C2BD38]
       - [0x12D60, c, overlays/game_sub/unit_09C2BD60]
-      - [0x12D80, c, overlays/game_sub/unit_09C2BD80]
+      - [0x12D80, cpp, overlays/game_sub/unit_09C2BD80]
       - [0x12DC8, c, overlays/game_sub/unit_09C2BDC8]
       - [0x12E28, c, overlays/game_sub/unit_09C2BE28]
       - [0x12F00, cpp, overlays/game_sub/unit_09C2BF00]

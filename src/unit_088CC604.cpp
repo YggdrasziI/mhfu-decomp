@@ -9,6 +9,9 @@
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_main.h"
+#include "unk_classes.h"
+
+#pragma exceptions off
 
 typedef signed char s8;
 typedef unsigned short u16;
@@ -20,10 +23,6 @@ typedef struct { float v[3]; } T;
 extern "C" {
 
 extern s32 __ptmf_test(void *);
-extern char D_089BAB98;
-extern char D_089BAD98;
-extern s32 D_09A4F068;
-extern void func_08897298(char **);
 extern float D_089B5620[2];
 extern float D_089B5628;
 extern float D_089B562C;
@@ -36,22 +35,12 @@ extern s32 func_088901E0(Unk08A631A0 *, s32);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
 extern u8 func_08890284(Unk08A631A0 *, u16, s32);
 
-
-char **func_088CC604(char **arg0, s16 arg1) {
-    if (arg0 != 0) {
-        *arg0 = &D_089BAD98;
-        if (((char *) arg0 + 0x1C) != 0) {
-            D_09A4F068 = 0;
-        }
-        if (arg0 != 0) {
-            *arg0 = &D_089BAB98;
-        }
-        if (arg1 > 0) {
-            func_08897298(arg0);
-        }
-    }
-    return arg0;
 }
+
+Unk089BAD98::~Unk089BAD98() {
+}
+
+extern "C" {
 
 void func_088CC678(char *arg0, s32 arg1) {
     T t;
