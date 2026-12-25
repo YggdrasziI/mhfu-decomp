@@ -8,7 +8,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_09AC12F8_game_task(Unk09AC46B0 *self, s32 arg1) {
+char *func_09AC12F8_game_task(Unk09AC46B0 *self, char *arg1) {
     u8 idx = ((u8 *)self)[0x511];
 
     if (idx != 0xFF) {

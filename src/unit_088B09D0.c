@@ -16,9 +16,9 @@ typedef struct {
 
 extern s32 func_088B04B4(char *);
 extern void func_088AE718(Id *, char *, char *);
-extern void func_088B6A08(unsigned short, s32, s32);
+extern void func_088B6A08(unsigned short, s32, void *);
 
-s32 func_088B09D0(char *arg0, char *arg1, s32 arg2, s32 arg3) {
+s32 func_088B09D0(char *arg0, char *arg1, s32 arg2, char *arg3) {
     Id id;
 
     if (!func_088B04B4(arg0)) {

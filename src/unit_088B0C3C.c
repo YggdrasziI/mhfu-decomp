@@ -9,10 +9,10 @@
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_09A44BB4[];
-extern s32 D_09A44C08[];
+extern char *D_09A44BB4[];
+extern char *D_09A44C08[];
 
-void func_088B0C3C(u16 arg0, s32 arg1, s32 arg2) {
+void func_088B0C3C(u16 arg0, char *arg1, char *arg2) {
     D_09A44BB4[arg0] = arg1;
     D_09A44C08[arg0] = arg2;
 }

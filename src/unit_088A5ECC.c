@@ -5,9 +5,9 @@
 
 typedef int s32;
 
-s32 func_088A4654(s32, char *, s32);
+void *func_088A4654(s32, char *, s32);
 
-s32 func_088A5ECC(s32 arg0, char *arg1, s32 arg2) {
+s32 *func_088A5ECC(s32 arg0, char *arg1, s32 arg2) {
     if (arg0 != 0x309) {
         return 0;
     }

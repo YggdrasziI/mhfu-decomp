@@ -128,7 +128,7 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088511B4(Unk089CC438 *, char *);
 extern void func_09C278F0(Unk09CFBBC8 *, void *, char *);
 extern void func_088B099C(Msg *);
-extern s32 func_088B09D0(u8 *, Msg *, s32, s32);
+extern s32 func_088B09D0(u8 *, Msg *, s32, char *);
 
 void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
     Msg m;

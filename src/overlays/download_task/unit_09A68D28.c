@@ -15,7 +15,7 @@ typedef struct {
 
 extern void *func_08907790(s32);
 extern s32 sceKernelDcacheWritebackAll(void);
-extern void func_08907A84(s32, s32, s32, s32, void *);
+extern void func_08907A84(s32, s32, s32, const void *, void *);
 
 void func_09A68D28_download_task(u16 x, u16 y, u16 w, u16 h, u16 u0, u16 v0, u16 u1, u16 v1) {
     Vertex *vtx = (Vertex *) func_08907790(4 * sizeof(Vertex));

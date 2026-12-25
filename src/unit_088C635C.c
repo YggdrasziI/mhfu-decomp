@@ -15,22 +15,22 @@ extern char D_089BE610;
 extern char D_089BE630;
 extern char D_089C90FC;
 extern int memset(void *, s32, s32);
-extern s32 func_08859B44(void *, s32, s32);
-extern void func_08859C40(void *, s32);
-extern void func_088C7130(Unk09A4F060 *, s32);
-extern int func_09B009B0(s32, void *);
-extern int func_09CCCDE0(s32);
-extern int func_09CCD380(s32, void *);
-extern int func_09D63590(s32);
+extern void *func_08859B44(void *, s32, s32);
+extern void func_08859C40(void *, char *);
+extern void func_088C7130(Unk09A4F060 *, char *);
+extern int func_09B009B0(void *, void *);
+extern int func_09CCCDE0(void *);
+extern int func_09CCD380(void *, void *);
+extern int func_09D63590(void *);
 
 void func_088C635C(Unk09A4F060 *arg0, s32 *arg1) {
     s32 temp_v1;
-    s32 var_s0;
-    s32 tmp;
+    char *var_s0;
+    char *tmp;
 
     tmp = func_08859B44((char *)&arg0->unkA28C, 0xA0, 0x10);
     if (tmp != 0) {
-        memset((char *) tmp, 0, 0xA0);
+        memset(tmp, 0, 0xA0);
         if (tmp != 0) {
             *(char **)tmp = &D_089BAB34;
             *(char **)tmp = &D_089BACBC;
@@ -57,12 +57,12 @@ void func_088C635C(Unk09A4F060 *arg0, s32 *arg1) {
 
 void func_088C6454(Unk09A4F060 *arg0) {
     s32 temp_v1;
-    s32 var_s0;
-    s32 tmp;
+    char *var_s0;
+    char *tmp;
 
     tmp = func_08859B44((char *)&arg0->unkA28C, 0x50, 0x10);
     if (tmp != 0) {
-        memset((char *) tmp, 0, 0x50);
+        memset(tmp, 0, 0x50);
         if (tmp != 0) {
             *(char **)tmp = &D_089BAB34;
             *(char **)tmp = &D_089BACBC;
@@ -89,12 +89,12 @@ void func_088C6454(Unk09A4F060 *arg0) {
 
 void func_088C653C(Unk09A4F060 *arg0, char *arg1) {
     s32 temp_v1;
-    s32 var_s0;
-    s32 tmp;
+    char *var_s0;
+    char *tmp;
 
     tmp = func_08859B44((char *)&arg0->unkA28C, 0x50, 0x10);
     if (tmp != 0) {
-        memset((char *) tmp, 0, 0x50);
+        memset(tmp, 0, 0x50);
         if (tmp != 0) {
             *(char **)tmp = &D_089BAB34;
             *(char **)tmp = &D_089BACBC;
@@ -121,12 +121,12 @@ void func_088C653C(Unk09A4F060 *arg0, char *arg1) {
 
 void func_088C6634(Unk09A4F060 *arg0) {
     s32 temp_v1;
-    s32 var_s0;
-    s32 tmp;
+    char *var_s0;
+    char *tmp;
 
     tmp = func_08859B44((char *)&arg0->unkA28C, 0x50, 0x10);
     if (tmp != 0) {
-        memset((char *) tmp, 0, 0x50);
+        memset(tmp, 0, 0x50);
         if (tmp != 0) {
             *(char **)tmp = &D_089BAB34;
             *(char **)tmp = &D_089BACBC;

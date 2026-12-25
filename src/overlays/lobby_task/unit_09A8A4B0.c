@@ -12,6 +12,6 @@ typedef unsigned int u32;
 
 extern char *func_09A87D08_lobby_task(Unk09B23820 *, u16);
 
-s32 func_09A8A4B0_lobby_task(Unk09B23820 *o, s32 idx) {
-    return (*(s32 **)(func_09A87D08_lobby_task(o, o->unk58) + 0x14))[idx];
+char *func_09A8A4B0_lobby_task(Unk09B23820 *o, s32 idx) {
+    return (*(char ***)(func_09A87D08_lobby_task(o, o->unk58) + 0x14))[idx];
 }

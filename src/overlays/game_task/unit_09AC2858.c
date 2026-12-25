@@ -9,7 +9,7 @@ typedef int s32;
 
 extern void func_09AD0B88_game_task(Unk09AC46B0 *a);
 
-s32 func_09AC2858_game_task(Unk09AC46B0 *a, s32 b) {
+char *func_09AC2858_game_task(Unk09AC46B0 *a, char *b) {
     func_09AD0B88_game_task(a);
     return b;
 }

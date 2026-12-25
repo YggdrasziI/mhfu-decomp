@@ -12,19 +12,19 @@ extern char D_089BAB34;
 extern char D_089BACBC;
 extern char D_089BB28C;
 extern int memset(void *, s32, s32);
-extern s32 func_08859B44(void *, s32, s32);
-extern void func_08859C40(void *, s32);
-extern void func_088C7130(Unk09A4F060 *, s32);
-extern int func_09B008F0(s32, s32, s32, float, s32);
+extern void *func_08859B44(void *, s32, s32);
+extern void func_08859C40(void *, char *);
+extern void func_088C7130(Unk09A4F060 *, char *);
+extern int func_09B008F0(void *, s32, s32, float, void *);
 
-void func_088C6234(Unk09A4F060 *arg0, s32 arg1, s32 arg2, float arg4, s32 arg3) {
+void func_088C6234(Unk09A4F060 *arg0, s32 arg1, s32 arg2, float arg4, s32 *arg3) {
     s32 temp_v1;
-    s32 var_s0;
-    s32 tmp;
+    char *var_s0;
+    char *tmp;
 
     tmp = func_08859B44((char *)&arg0->unkA28C, 0xA0, 0x10);
     if (tmp != 0) {
-        memset((char *) tmp, 0, 0xA0);
+        memset(tmp, 0, 0xA0);
         if (tmp != 0) {
             *(char **)tmp = &D_089BAB34;
             *(char **)tmp = &D_089BACBC;

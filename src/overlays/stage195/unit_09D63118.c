@@ -26,7 +26,7 @@ extern char D_09D63890_stage195[];
 extern char D_09D638A0_stage195[];
 extern char D_09D638B0_stage195[];
 
-extern void func_088C3C54(Unk09A4F060 *, s32, s32, char *, s32, s32, s32, s32, unsigned short, s32, char *);
+extern void func_088C3C54(Unk09A4F060 *, s32, s32, char *, s32, s32, s32, s32, unsigned short, char *, char *);
 extern void func_088CACCC(Unk09A4F060_0 *);
 
 void func_09D63118_stage195(Unk09A4F060_0 *arg0)

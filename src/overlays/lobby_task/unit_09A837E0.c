@@ -19,7 +19,7 @@ typedef int s32;
 typedef struct { s16 x, y; } Pt;
 typedef struct { char *price; char *name; s16 kind; u16 type; u16 id; u16 unkE; } Ent;
 typedef struct {
-    s32 unk0;
+    char *unk0;
     u8 unk4[0xC];
     Ent *ent;
     u8 unk14[0xE];
@@ -60,7 +60,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08838458(Unk089CBBEC *, u16, u16, u16, u16);
 extern void func_08825EE8(Unk089CBBEC *, char *, char *, s16, s16, s32, s32);
-extern void func_08838640(Unk089CBBEC *, s32, s16, s16, s32);
+extern void func_08838640(Unk089CBBEC *, char *, s16, s16, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_09AA1660_lobby_task(Obj *, u16, u16);
 

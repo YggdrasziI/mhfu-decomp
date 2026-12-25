@@ -23,7 +23,7 @@ typedef struct Obj {
     char padC[0x4];
     Vec pos;
     char pad20[0x44];
-    s32 owner;
+    char *owner;
     char pad68[0x8];
     Vec pos2;
     char pad80[0x10];
@@ -41,7 +41,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C94B10_game_sub(s32 owner, Vec *vec, f32 f) {
+void func_09C94B10_game_sub(void *owner, Vec *vec, f32 f) {
     Obj *o;
     Unk09D19760 *w;
 

@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 typedef struct {
     s16 id;
-    s32 val;
+    void *val;
 } Ent;
 
 typedef struct {
@@ -59,7 +59,7 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-s32 func_09ABE400_game_task(Unk09AC46B0 *self) {
+s16 *func_09ABE400_game_task(Unk09AC46B0 *self) {
     Key **tbl;
     Key *k;
     Ent *e;

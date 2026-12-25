@@ -12,14 +12,14 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_08869774(Unk08A62C7C *arg0, s32 arg1) {
+char *func_08869774(Unk08A62C7C *arg0, s32 arg1) {
     char *p = ((char *)arg0->unk71C);
-    s32 v;
+    char *v;
 
     if (arg1 == 0) {
-        v = *(s32 *)(p + 0x8);
+        v = *(char **)(p + 0x8);
     } else if (arg1 == 1) {
-        v = *(s32 *)(p + 0xC);
+        v = *(char **)(p + 0xC);
     }
     if (D_089CC438->unk6AF12 == 0) {
         return v;

@@ -52,8 +52,8 @@ struct Obj {
     char pad80[0x40];
     Vec vC0;
     char padD0[0x28];
-    s32 wF8;
-    s32 wFC;
+    char *wF8;
+    char *wFC;
 };
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -75,7 +75,7 @@ extern u8 func_09CAFDF0_game_sub(Obj *o);
 extern s32 __ptmf_test(f32 *);
 
 s32 func_09CAE3D0_game_sub(s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, s32 e, Vec *v1, Vec *v2,
-                           Vec *v3, s32 f, s32 g) {
+                           Vec *v3, char *f, char *g) {
     F3 pm;
     Obj *o;
     Unk09D19760 *p;

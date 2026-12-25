@@ -16,14 +16,14 @@ typedef int s32;
 typedef struct {
     char pad0[0x14];
     s32 unk14;
-    s32 unk18;
-    s32 unk1C;
+    char *unk18;
+    char *unk1C;
 } Rec;
 
 extern s32 sceKernelDcacheWritebackAll(void);
 extern s32 sceKernelIcacheInvalidateAll(void);
 extern void memset(void *, s32, s32);
-extern void func_0890C2FC(s32, s32, s32 *, s32 *);
+extern void func_0890C2FC(void *, void *, s32 *, s32 *);
 
 void func_0890DD9C(Rec *arg0, s32 arg1)
 {

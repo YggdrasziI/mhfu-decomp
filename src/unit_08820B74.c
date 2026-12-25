@@ -13,14 +13,14 @@ typedef int s32;
 extern Unk08A62C54 *D_08A62C54;
 
 extern char *func_0885CA50(Unk08A62C54 *, char *);
-extern void func_08821890(Unk089CBBEC *, s32);
-extern void func_08821A10(Unk089CBBEC *, s32, char *);
+extern void func_08821890(Unk089CBBEC *, void *);
+extern void func_08821A10(Unk089CBBEC *, void *, char *);
 extern u8 func_088D6AC8(UnkObj_A *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_08821924(Unk089CBBEC *, s32);
+extern void func_08821924(Unk089CBBEC *, void *);
 
 u16 func_08820B74(Unk089CBBEC *arg0, char *arg1, u8 *arg2, u8 *arg3) {
-    s32 s1 = (s32)arg0->unk530;
+    Unk088CE05C *s1 = arg0->unk530;
     u16 r = 0;
     char *e = func_0885CA50(D_08A62C54, arg1);
     u8 v;

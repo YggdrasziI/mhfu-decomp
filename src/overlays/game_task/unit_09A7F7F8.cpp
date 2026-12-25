@@ -180,7 +180,7 @@ struct Obj {
     struct Obj *parent;
     s16 id;
     char pad121A[0x2];
-    s32 u121C;
+    char *u121C;
     char pad1220[0x144];
     struct Obj *list[20];
     s16 s13B4;
@@ -215,14 +215,14 @@ extern u8 func_09A872D8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
 extern s32 func_09C3E598(Unk09D1A060 *, Obj *, char *, char *, f32 *, char *, s32 *);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
-extern void func_09A84CE0_game_task(Obj *, Obj *, s32, Vec *);
+extern void func_09A84CE0_game_task(Obj *, Obj *, char *, Vec *);
 extern void func_09A7E9A0_game_task(Obj *p, Vec *pos, u8 x);
 extern void func_09A7C6C8_game_task(Obj *p);
 extern u8 func_09A87428_game_task(Obj *, Obj *);
 extern u8 func_09A83C78_game_task(Obj *, Obj *);
 extern u8 func_09A83E58_game_task(Obj *, Obj *);
 extern char *func_09A83318_game_task(Obj *, s32, s32, s32);
-extern s32 func_09A84AF0_game_task(Obj *, Unk09A652A0 *);
+extern char *func_09A84AF0_game_task(Obj *, Unk09A652A0 *);
 extern s32 func_09A80A70_game_task(Obj *, u8);
 extern s32 func_09A812C0_game_task(Obj *);
 

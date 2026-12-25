@@ -53,7 +53,7 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09A4F060 *D_09A4F060;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, s32, s32);
+extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, char *, char *);
 
 #define UH(o, k) (*(u16 *)((o) + (k)))
 

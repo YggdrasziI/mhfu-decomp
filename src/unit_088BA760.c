@@ -12,7 +12,7 @@ extern Unk09A0B540 *D_09A0B540;
 extern int memset(s32, s32, s32);
 extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 
-void func_088BA760(Unk09A44C60 *arg0, s32 arg1, s32 arg2) {
+void func_088BA760(Unk09A44C60 *arg0, s32 arg1, char *arg2) {
     s32 temp_s0;
     s32 temp_v0;
 

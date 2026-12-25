@@ -60,7 +60,7 @@ extern u16 D_09B07CB2_lobby_task[][2];
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
-extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, s32, s32);
+extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, char *, char *);
 
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))

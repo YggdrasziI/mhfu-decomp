@@ -54,9 +54,9 @@ typedef struct {
 } PktD;
 
 extern List *D_08A62C40;
-extern s32 D_09A0B540;
+extern char *D_09A0B540;
 
-extern s32 func_08898898(s32, s32);
+extern s32 func_08898898(void *, s32);
 extern u8 func_08859848(List *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(List *, u32);
 extern s32 func_088596C8(List *, s32 *, s32, s32);

@@ -53,7 +53,7 @@ extern void func_08866D40(Unk08A62C5C *);
 extern void func_08867048(Unk08A62C5C *, u8);
 extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_08890E08(Unk08A631A8 *, s8);
-extern void func_088BA760(Unk09A44C60 *, s32, s32);
+extern void func_088BA760(Unk09A44C60 *, s32, char *);
 extern void func_088BA860(Unk09A44C60 *);
 extern s32 func_088BA870(Unk09A44C60 *);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);

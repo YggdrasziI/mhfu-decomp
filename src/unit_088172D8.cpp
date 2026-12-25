@@ -98,9 +98,9 @@ extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_0882FA24(Box *, void *, char *, s16, s16);
 extern void func_0882F580(char *, Box *, char *, s32, s32, s32);
-extern s32 func_0885BE08(Unk08A62C50 *, s32, s32);
+extern s32 func_0885BE08(Unk08A62C50 *, char *, s32);
 extern u8 func_0885C718(s8);
-extern char *func_08825104(char *, s32);
+extern char *func_08825104(char *, char *);
 extern s32 func_08828F3C(char *, Pair *);
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern void func_088197A0(char *, s32, s32, s32, s32);
@@ -234,11 +234,11 @@ void func_088172D8(char *arg0) {
         if (*(s16 *)(arg0 + 0x5B4) > 0) {
             func_08890E38(D_08A631A8, 0);
             func_08891474(D_08A631A8, D_089384B0, D_089384B2 + D_089384B4, &D_08938478, func_08851528(D_089CC438, *(u16 *)(*(char **)(arg0 + 0x5A8) + 2)));
-            val = (s8) func_0885BE08(D_08A62C50, *(s32 *)(arg0 + 0x5A8), 0);
+            val = (s8) func_0885BE08(D_08A62C50, *(char **)(arg0 + 0x5A8), 0);
             func_08890E38(D_08A631A8, D_0893AF2C[func_0885C718(val)]);
             func_08891474(D_08A631A8, y, D_089384B2 + D_089384B4 * 2, func_0885151C(D_089CC438, D_089AC83C), (s8) val);
             func_08890E38(D_08A631A8, 0);
-            func_08891474(D_08A631A8, y, D_089384B2 + D_089384B4 * 3, &D_08938478, func_08825104(arg0, *(s32 *)(arg0 + 0x5A8)));
+            func_08891474(D_08A631A8, y, D_089384B2 + D_089384B4 * 3, &D_08938478, func_08825104(arg0, *(char **)(arg0 + 0x5A8)));
             key = *(s16 *)(arg0 + 0x5B4);
             i = 0;
             p = tbl;

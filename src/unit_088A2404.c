@@ -5,8 +5,8 @@
 
 typedef int s32;
 
-extern s32 D_09A0D250;
+extern char *D_09A0D250;
 
-void func_088A2404(s32 arg0) {
+void func_088A2404(char *arg0) {
     D_09A0D250 = arg0;
 }

@@ -6,7 +6,7 @@ extern s32 D_09A0C5EC;
 extern char D_09A0C5E8[];
 extern char *D_09A0C5D0;
 
-s32 func_0889F444(void) {
+char *func_0889F444(void) {
     char *p;
 
     p = D_09A0C5E8;
@@ -14,5 +14,5 @@ s32 func_0889F444(void) {
         return 0;
     }
     D_09A0C5D0 = *(char **)(*(char **)(p + 8) + 0xC);
-    return *(s32 *)(D_09A0C5D0 + 4);
+    return *(char **)(D_09A0C5D0 + 4);
 }

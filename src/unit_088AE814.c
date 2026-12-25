@@ -22,16 +22,16 @@ typedef struct {
 
 extern char D_09A29E58[];
 
-extern s32 func_088AFE84(void);
+extern char *func_088AFE84(void);
 extern void memset(void *, s32, s32);
 extern void func_088AEF64(char *);
-extern s32 func_088B0324(char *, s32);
-extern char *func_088B03CC(char *, s32);
-extern void *func_088B040C(char *, u16, s32);
+extern char *func_088B0324(char *, char *);
+extern char *func_088B03CC(char *, char *);
+extern void *func_088B040C(char *, u16, char *);
 extern void func_088B6B14(s32);
 
 void func_088AE814(void) {
-    s32 n = func_088AFE84();
+    char *n = func_088AFE84();
     Msg *m = (Msg *) D_09A29E58;
 
     memset(m, 0, 0x324);

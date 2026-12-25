@@ -27,7 +27,7 @@ extern Unk08A62D90 *D_08A62D90;
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-extern int func_09A63198_game_task(Unk09A44C5C *, u16);
+extern char *func_09A63198_game_task(Unk09A44C5C *, u16);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(Unk089CBBEC *, char *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);

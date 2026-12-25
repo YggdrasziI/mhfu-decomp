@@ -11,9 +11,9 @@
 typedef int s32;
 
 extern s32 D_09A5F120[];
-extern s32 D_09A5F124[];
+extern char *D_09A5F124[];
 
-s32 func_0890DB28(s32 arg0, s32 arg1) {
+s32 func_0890DB28(s32 arg0, char *arg1) {
     s32 i;
     s32 *p;
 

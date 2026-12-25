@@ -12,9 +12,9 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09B06FD0_lobby_task[];
+extern void *D_09B06FD0_lobby_task[];
 
-s32 func_09A802C0_lobby_task(Unk09B23698 *arg0) {
+u16 *func_09A802C0_lobby_task(Unk09B23698 *arg0) {
     u8 i = D_089CC438->unk4A0.unk401D;
 
     if (i > 4) {

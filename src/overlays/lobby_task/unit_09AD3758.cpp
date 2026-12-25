@@ -31,7 +31,7 @@ extern void func_088C5DA4(Unk09A4F060 *, UnkObj_A *);
 extern void func_09C1C048(Unk09CFB898 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
-extern s32 func_09A9F320_lobby_task(Unk09B22D70 *, u8);
+extern void *func_09A9F320_lobby_task(Unk09B22D70 *, u8);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 extern u16 func_09A9F850_lobby_task(Unk09B22D70 *);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
@@ -166,7 +166,7 @@ void func_09AD3758_lobby_task(Unk09AC46B0 *p) {
             *(f32 *)&p->unk4B4 = p->unk204;
             *(f32 *)((char *)p + 0x4B8) = p->unk208;
             *(f32 *)((char *)p + 0x4BC) = p->unk20C;
-            *(s32 *)&D_09B22D70_lobby_task->unk2C.unk0 = func_09A9F320_lobby_task(D_09B22D70_lobby_task, p->unk480);
+            *(void **)&D_09B22D70_lobby_task->unk2C.unk0 = func_09A9F320_lobby_task(D_09B22D70_lobby_task, p->unk480);
             D_09B22D70_lobby_task->unk2C.unkF = p->unk480;
             D_09B22D70_lobby_task->unk2C.unk12 = func_09A9F850_lobby_task(D_09B22D70_lobby_task);
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0xC);

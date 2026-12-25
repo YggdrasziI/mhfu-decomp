@@ -25,7 +25,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A8 *D_08A631A8;
 extern s8 D_089AA1D2;
 
-extern s16 func_08892708(Unk08A631A8 *, s16, char *, s32, s32 *);
+extern s16 func_08892708(Unk08A631A8 *, s16, char *, void *, s32 *);
 extern s32 func_088855D0(Unk08A62D8C *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
@@ -37,7 +37,7 @@ static inline void inline_0883095C(s32 se, s32 alt) {
     }
 }
 
-s32 func_0883095C(Unk089CBBEC *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
+s32 func_0883095C(Unk089CBBEC *arg0, char *arg1, u32 arg2, s32 arg3, s32 arg4) {
     u32 rem;
     u32 n;
     s32 i;
@@ -57,14 +57,14 @@ s32 func_0883095C(Unk089CBBEC *arg0, s32 arg1, u32 arg2, s32 arg3, s32 arg4) {
         arg0->unk5F0 = 0x20;
         return 0;
     }
-    if (arg0->unk5F4 > arg2 || *(s32 *)((char *)arg0 + 0x5EC) != arg1) {
+    if (arg0->unk5F4 > arg2 || *(char **)((char *)arg0 + 0x5EC) != arg1) {
         arg0->unk5F2 = 0;
         arg0->unk5F8 = 0;
     }
     arg0->unk5F4 = arg2;
     arg0->unk5F0 = 1;
     rem = arg2;
-    *(s32 *)((char *)arg0 + 0x5EC) = arg1;
+    *(char **)((char *)arg0 + 0x5EC) = arg1;
     n = 0;
     i = 0;
     while (1) {

@@ -36,7 +36,7 @@ extern char D_09D639F0_stage042[];
 
 extern void func_088C354C(Unk09A4F060 *, char *);
 extern void func_088C3640(Unk09A4F060 *, s32, char *);
-extern void func_088C3C54(Unk09A4F060 *, s32, s32, char *, s32, s32, s32, s32, u16, s32, char *);
+extern void func_088C3C54(Unk09A4F060 *, s32, s32, char *, s32, s32, s32, s32, u16, char *, char *);
 extern void func_088CACCC(Unk09A4F060_0 *);
 
 void func_09D63118_stage042(Unk09A4F060_0 *arg0) {

@@ -5,14 +5,14 @@
 
 typedef struct Node {
     char pad0[4];
-    int unk4;
+    char *unk4;
     char pad8[4];
     struct Node *next;
 } Node;
 
 extern Node *D_09A0C5D0;
 
-int func_0889F47C(void) {
+char *func_0889F47C(void) {
     Node *n = D_09A0C5D0;
 
     if (n == 0) {

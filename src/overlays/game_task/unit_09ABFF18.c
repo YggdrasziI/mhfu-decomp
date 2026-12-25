@@ -14,7 +14,7 @@ typedef unsigned short u16;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-s32 func_09ABFF18_game_task(Unk09AC46B0 *self, s32 arg1) {
+char *func_09ABFF18_game_task(Unk09AC46B0 *self, char *arg1) {
     s8 i;
     s32 found;
     Unk088CE05C *p;

@@ -8,7 +8,7 @@ typedef int s32;
 extern char *D_09A0C5D4;
 extern s32 D_09A0C5DC;
 
-s32 func_0889F4F0(void) {
+char *func_0889F4F0(void) {
     char *temp_v1;
 
     if (D_09A0C5DC == 0) {
@@ -23,5 +23,5 @@ s32 func_0889F4F0(void) {
         D_09A0C5D4 = 0;
         return 0;
     }
-    return *(s32 *)(temp_v1 + 4);
+    return *(char **)(temp_v1 + 4);
 }

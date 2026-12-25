@@ -7,14 +7,14 @@ typedef int s32;
 
 extern char D_089BDA5C;
 extern void *func_09B82050_game_task(void *, s16);
-extern void func_09B67160_game_task(s32);
+extern void func_09B67160_game_task(void *);
 
 char **func_09B9E9B8_game_task(char **arg0, s16 arg1) {
     if (arg0 != 0) {
         *arg0 = &D_089BDA5C;
         func_09B82050_game_task(arg0, 0);
         if (arg1 > 0) {
-            func_09B67160_game_task((s32) arg0);
+            func_09B67160_game_task(arg0);
         }
     }
     return arg0;

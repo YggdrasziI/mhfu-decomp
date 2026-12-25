@@ -14,7 +14,7 @@ typedef struct Vec {
 
 extern void func_09AB9070_game_task(Unk09AC46B0 *, Vec *);
 
-s32 func_09AC1358_game_task(Unk09AC46B0 *o, s32 r) {
+char *func_09AC1358_game_task(Unk09AC46B0 *o, char *r) {
     func_09AB9070_game_task(o, (Vec *)((char *)o + 0x5D0));
     return r;
 }

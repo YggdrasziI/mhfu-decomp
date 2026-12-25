@@ -13,7 +13,7 @@ extern s32 func_09AC9640_game_task(UnkObj_A *self, u8 flag);
 extern s32 func_09AC3348_game_task(Unk09AC46B0 *self);
 extern s32 func_09AC3328_game_task(Unk09AC46B0 *self);
 extern s32 func_09ABDA88_game_task(Unk09AC46B0 *self, u8 arg1);
-extern s32 func_09ABDA58_game_task(Unk09AC46B0 *self, u8 arg1);
+extern void *func_09ABDA58_game_task(Unk09AC46B0 *self, u8 arg1);
 extern s32 func_09AC3368_game_task(Unk09AC46B0 *self, u8 arg1);
 extern s32 func_09AC3398_game_task(Unk09AC46B0 *self, u8 arg1);
 extern s32 func_09AC33C8_game_task(Unk09AC46B0 *self, u8 arg1);
@@ -55,7 +55,7 @@ s32 func_09AB7130_game_task(Unk09AC46B0 *self) {
     }
     if (self->unk4BB & 0x10) {
         if (func_09AC9640_game_task(self, 0x10) == 0) {
-            *(s32 *)&self->unk4D4 = func_09ABDA58_game_task(self, 0);
+            *(void **)&self->unk4D4 = func_09ABDA58_game_task(self, 0);
             if (ret == 0) {
                 ret = *(s32 *)&self->unk4D4;
             }

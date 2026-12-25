@@ -22,7 +22,7 @@ extern Unk09A44C60 *D_09A44C60;
 extern s32 D_08A62C6C;
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_088BA760(Unk09A44C60 *, s32, s32);
+extern void func_088BA760(Unk09A44C60 *, s32, char *);
 extern s32 func_088BA870(Unk09A44C60 *);
 extern s32 func_088BBE58(Unk09A44C60 *);
 extern void func_088BA860(Unk09A44C60 *);

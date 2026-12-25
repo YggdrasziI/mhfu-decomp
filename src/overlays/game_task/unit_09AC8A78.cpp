@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern "C" {
-extern s32 func_09ABAA90_game_task(u8 *p);
+extern u8 *func_09ABAA90_game_task(u8 *p);
 void func_09AC8A78_game_task(Unk09AC46B0 *p);
 }
 
@@ -23,7 +23,7 @@ void func_09AC8A78_game_task(Unk09AC46B0 *p) {
         p->unk4C1 = 0;
         p->unk778 = 0;
         p->unk500 = 0;
-        *(s32 *)((u8 *)p + 0x4CC) = func_09ABAA90_game_task((u8 *)p);
+        *(void **)((u8 *)p + 0x4CC) = func_09ABAA90_game_task((u8 *)p);
         *(s8 *)&p->unk534 = -1;
         *(s8 *)((u8 *)p + 0x535) = -1;
         *(s8 *)((u8 *)p + 0x53B) = -1;

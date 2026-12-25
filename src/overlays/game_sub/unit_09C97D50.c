@@ -15,7 +15,7 @@ typedef struct Node {
     char pad0[0x4];
     struct Node *next;
     char pad8[0x4];
-    s32 id;
+    char *id;
     char pad10[0x10];
     u32 flags;
     u8 state;
@@ -29,7 +29,7 @@ typedef struct Node {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 
-s32 func_09C97D50_game_sub(s32 id, s16 n) {
+s32 func_09C97D50_game_sub(char *id, s16 n) {
     s8 r;
     Node *p;
     Node *next;

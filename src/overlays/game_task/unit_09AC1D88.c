@@ -9,7 +9,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-s32 func_09AC1D88_game_task(Unk09AC46B0 *p, s32 v)
+char *func_09AC1D88_game_task(Unk09AC46B0 *p, char *v)
 {
     char *q = ((char *)p->unk5C4);
 

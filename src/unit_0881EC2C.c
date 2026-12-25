@@ -8,13 +8,13 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, s32, u8);
-extern char *func_0881ED64(Unk089CBBEC *, char *, u8, s32);
+extern char *func_0881ED64(Unk089CBBEC *, char *, u8, void *);
 extern u8 func_088303E8(Unk089CBBEC *, char *, s32, char *);
 extern s32 func_0881C45C(Unk089CBBEC *, u8 *, s32, u8);
 
 s32 func_0881EC2C(Unk089CBBEC *arg0, s32 arg1)
 {
-    s32 s2 = (s32)arg0->unk530;
+    Unk088CE05C *s2 = arg0->unk530;
     char buf[12];
 
     func_0881C2E4(arg0, &arg0->unk57F, arg1, 6);

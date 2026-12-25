@@ -8,14 +8,14 @@
 typedef int s32;
 typedef unsigned char u8;
 
-u8 func_09C3B6C0_game_sub(Unk09D1A060 *arg0, s32 id) {
+u8 func_09C3B6C0_game_sub(Unk09D1A060 *arg0, char *id) {
     char *p = (char *)arg0;
     s32 n = arg0->unk254;
     s32 i = 0;
 
     if (n > 0) {
         do {
-            if (id == *(s32 *)(p + 0x22C)) {
+            if (id == *(char **)(p + 0x22C)) {
                 return 1;
             }
             i++;

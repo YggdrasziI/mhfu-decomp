@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_08859C40(void *, s32);
+extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
 
 static inline char *func_A(char *p, u8 i)
@@ -41,15 +41,15 @@ void func_08868498(Unk08A62C5C *a0, char *a1)
     for (i = 0; i < 6; i++) {
         u8 k = i;
         if (*(s32 *)(func_A(a1, k) + 0x8) != 0) {
-            func_08859C40(&a0->unk80000, *(s32 *)(func_A(a1, k) + 0x8));
+            func_08859C40(&a0->unk80000, *(char **)(func_A(a1, k) + 0x8));
         }
         memset(func_A(a1, k), 0, 0x20);
         if (*(s32 *)(func_B(a1, k) + 0x110) != 0) {
-            func_08859C40(&a0->unk80000, *(s32 *)(func_B(a1, k) + 0x110));
+            func_08859C40(&a0->unk80000, *(char **)(func_B(a1, k) + 0x110));
         }
         memset(func_B(a1, k), 0, 0x140);
         if (*(s32 *)(func_C(a1, k) + 0x4) != 0) {
-            func_08859C40(&a0->unk80000, *(s32 *)(func_C(a1, k) + 0x4));
+            func_08859C40(&a0->unk80000, *(char **)(func_C(a1, k) + 0x4));
         }
         memset(func_C(a1, k), 0, 0x10);
     }

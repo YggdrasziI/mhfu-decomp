@@ -5,6 +5,6 @@
 
 typedef int s32;
 
-s32 func_08864544(s32 arg0, s32 arg1) {
+char *func_08864544(s32 arg0, void *arg1) {
     return arg1;
 }

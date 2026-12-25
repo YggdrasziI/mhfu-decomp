@@ -14,8 +14,8 @@ typedef struct { f32 a, b, c; } F3;
 typedef struct { F3 p0; F2 p1; } C3_2;
 
 extern void func_0889CF34(Unk09A0B544 *, u8);
-extern s32 func_0889C518(Unk09A0B544 *);
-extern void func_0889CD24(Unk09A0B544 *, s32);
+extern char *func_0889C518(Unk09A0B544 *);
+extern void func_0889CD24(Unk09A0B544 *, char *);
 extern void func_0889D244(Unk09A0B544 *, u8);
 extern void func_0889D6EC(Unk09A0B544 *);
 

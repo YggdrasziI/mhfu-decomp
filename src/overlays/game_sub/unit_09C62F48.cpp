@@ -218,8 +218,8 @@ extern u16 *D_09CE8F50_game_sub[];
 extern s16 D_09CE8F88_game_sub[];
 extern s16 D_09CE8FA8_game_sub[];
 extern s16 D_09CE8FC8_game_sub[];
-extern s32 D_09CE82D8_game_sub[];
-extern s32 D_09CE8D68_game_sub[];
+extern char *D_09CE82D8_game_sub[];
+extern char *D_09CE8D68_game_sub[];
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C60CA0_game_sub(UnkObj_A *, u8, s32, s16, void *, float);
@@ -241,8 +241,8 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088140C4(Unk089CBBE4 *, Vec *);
 extern void func_088140E4(Unk089CBBE4 *, Vec *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, Sub *, Vec *, s32);
-extern void func_08852114(Unk089CC438 *, s32, Rec *, f32);
-extern void func_088522CC(Unk089CC438 *, s32, s32, u32 *);
+extern void func_08852114(Unk089CC438 *, char *, Rec *, f32);
+extern void func_088522CC(Unk089CC438 *, char *, s32, u32 *);
 
 void func_09C62F48_game_sub(Obj *o) {
     u16 durA;
@@ -806,7 +806,7 @@ rec++;                    continue;
             break;
         }
         if (cnt > 0) {
-            s32 k = D_09CE82D8_game_sub[snd++]; func_08852114(D_089CC438, k, rec, (f32)rec->timer);
+            char *k = D_09CE82D8_game_sub[snd++]; func_08852114(D_089CC438, k, rec, (f32)rec->timer);
         }
         { u16 t = rec->h34; t = rec->h32 + t; rec->h32 = t; }
         if (rec->h3A != 0) {

@@ -11,7 +11,7 @@ typedef struct Ent { s32 f0; char *f4; s32 f8; s32 fC; } Ent;
 extern char D_089BD35C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void *func_09B67110_game_task(Unk09C18FD0_502C *, s16);
-extern void func_09B67160_game_task(s32);
+extern void func_09B67160_game_task(void *);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
 
 Unk09C18FD0_502C *func_09B6A098_game_task(Unk09C18FD0_502C *arg0, s16 arg1) {
@@ -32,7 +32,7 @@ Unk09C18FD0_502C *func_09B6A098_game_task(Unk09C18FD0_502C *arg0, s16 arg1) {
         }
         func_09B67110_game_task(arg0, 0);
         if (arg1 > 0) {
-            func_09B67160_game_task((s32) arg0);
+            func_09B67160_game_task(arg0);
         }
     }
     return arg0;

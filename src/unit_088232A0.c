@@ -26,14 +26,14 @@ extern u16 D_089AC968;
 extern u16 D_089AC9BC[];
 
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
-extern void func_08821890(Unk089CBBEC *, s32);
-extern void func_08821A10(Unk089CBBEC *, s32, u8 *);
-extern void func_08823174(Unk089CBBEC *, s32, u8 *, s16 *, s16 *, s16 *);
+extern void func_08821890(Unk089CBBEC *, void *);
+extern void func_08821A10(Unk089CBBEC *, void *, u8 *);
+extern void func_08823174(Unk089CBBEC *, void *, u8 *, s16 *, s16 *, s16 *);
 extern s32 func_0885F7D4(Unk08A62C54 *, u8 *);
 extern char *func_0885F82C(Unk08A62C54 *, s32);
 extern s16 func_088DA740(UnkObj_A *, u16, s32);
-extern void func_08821924(Unk089CBBEC *, s32);
-extern u8 func_08823960(Unk089CBBEC *, s32, s16);
+extern void func_08821924(Unk089CBBEC *, void *);
+extern u8 func_08823960(Unk089CBBEC *, void *, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_08890DFC(Unk08A631A8 *, s16, s16);
@@ -51,7 +51,7 @@ static inline s16 lowbit(u16 x) {
 }
 
 void func_088232A0(Unk089CBBEC *arg0, u8 *arg1, u16 arg2, u16 arg3, u8 *arg4) {
-    s32 s3;
+    Unk088CE05C *s3;
     char *e;
     s32 idx;
     s16 a9E;
@@ -74,7 +74,7 @@ void func_088232A0(Unk089CBBEC *arg0, u8 *arg1, u16 arg2, u16 arg3, u8 *arg4) {
     char buf1[0x28];
     char *s;
 
-    s3 = (s32)arg0->unk530;
+    s3 = arg0->unk530;
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08821890((Unk089CBBEC *)arg0, s3);
     func_08821A10(arg0, s3, arg1);

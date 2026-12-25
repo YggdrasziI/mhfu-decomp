@@ -10,11 +10,11 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-s32 func_09ABA9F8_game_task(Unk09AC46B0 *self, u8 *data) {
+u8 *func_09ABA9F8_game_task(Unk09AC46B0 *self, u8 *data) {
     self->unk51C = data[0];
     if (self->unk520 == 0) {
         self->unk4E8 = (char *)data + 1;
     }
     self->unk520 = 1;
-    return ((s32 **)(*(char **)&self->unk4C8))[1][self->unk51C];
+    return ((void ***)(*(char **)&self->unk4C8))[1][self->unk51C];
 }

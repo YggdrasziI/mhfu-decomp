@@ -54,7 +54,7 @@ typedef struct Job {
     char name[0x100]; /* 0x004 */
     s32 used;         /* 0x104 */
     Flags flags;      /* 0x108 */
-    s32 unk10C;       /* 0x10C */
+    void *unk10C;       /* 0x10C */
     s32 unk110;       /* 0x110 */
     void *unk114;     /* 0x114 */
     u16 unk118;       /* 0x118 */
@@ -145,9 +145,9 @@ extern Entry *func_09A65810_download_task(Entry *, char *);
 extern Entry *func_09A65940_download_task(Entry *, char *);
 extern void func_09A68570_download_task(void);
 extern s32 func_09A792D0_download_task(void *);
-extern s32 func_09A792F0_download_task(s32, s32, s32, u16 *, u16 *);
-extern s32 func_09A793D0_download_task(s32, s32, s32, u16 *, u16 *);
-extern s32 func_09A794B0_download_task(s32, s32, s32, u16 *, u16 *);
+extern s32 func_09A792F0_download_task(u8 *, s32, s32, u16 *, u16 *);
+extern s32 func_09A793D0_download_task(u8 *, s32, s32, u16 *, u16 *);
+extern s32 func_09A794B0_download_task(char *, s32, s32, u16 *, u16 *);
 extern s32 func_09A940F0_download_task(char *, char *);
 extern void func_09A940F8_download_task(char *, char *);
 extern void func_09A94168_download_task(void);

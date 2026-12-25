@@ -22,7 +22,7 @@ extern char D_09C0BC18_game_task[];
 extern char D_09C0BC28_game_task[];
 extern u8 D_09C0BC38_game_task[][4];
 extern int sprintf(char *, char *, ...);
-extern s32 func_09A63198_game_task(Unk09A44C5C *, u16);
+extern char *func_09A63198_game_task(Unk09A44C5C *, u16);
 extern u8 func_08830850(Unk089CBBEC *, char *);
 
 void func_09BB0B50_game_task(char *o, u8 id) {

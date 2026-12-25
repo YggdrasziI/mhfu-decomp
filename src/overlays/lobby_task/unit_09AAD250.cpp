@@ -68,7 +68,7 @@ extern Unk09CFBBC8 *D_09CFBBC8;
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09CFBC28 *D_09CFBC28;
 
-extern s32 func_0883095C(Unk089CBBEC *, s32, s32, s32, s32);
+extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern s32 func_0883AB8C(Unk089CBBEC *, char *);
 extern void func_0883ABE0(Unk089CBBEC *, char *);
 extern void func_0883AE3C(Unk089CBBEC *, char *);

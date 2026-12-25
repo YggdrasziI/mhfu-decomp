@@ -9,7 +9,7 @@ extern char *D_09A0C5D4;
 extern s32 D_09A0C5DC;
 extern char *D_09A0C5E0;
 
-s32 func_0889F4BC(void) {
+char *func_0889F4BC(void) {
     char *temp_v1;
 
     if (D_09A0C5DC == 0) {
@@ -17,5 +17,5 @@ s32 func_0889F4BC(void) {
     }
     temp_v1 = *(char **)(D_09A0C5E0 + 0xC);
     D_09A0C5D4 = temp_v1;
-    return *(s32 *)(temp_v1 + 4);
+    return *(char **)(temp_v1 + 4);
 }

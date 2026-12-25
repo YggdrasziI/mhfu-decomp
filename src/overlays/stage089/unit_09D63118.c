@@ -10,7 +10,7 @@ extern char D_09D63580_stage089[];
 extern char D_09D635A0_stage089[];
 
 extern void func_088C3640(Unk09A4F060 *, s32, char *);
-extern void func_088C3948(Unk09A4F060 *, s32, char *, s32, s32, s32, s32);
+extern void func_088C3948(Unk09A4F060 *, s32, char *, s32, s32, char *, s32);
 extern void func_088CACCC(Unk09A4F060_0 *);
 
 void func_09D63118_stage089(Unk09A4F060_0 *arg0) {

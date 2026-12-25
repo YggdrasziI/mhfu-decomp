@@ -7,7 +7,7 @@
 /* func_09AC2CD0_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-s32 func_09AC2CD0_game_task(Unk09AC46B0 *self, s32 arg1) {
+char *func_09AC2CD0_game_task(Unk09AC46B0 *self, char *arg1) {
     self->unk554[0] = 0;
     self->unk554[1] = 0;
     self->unk554[2] = 0;

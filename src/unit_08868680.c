@@ -11,26 +11,26 @@ typedef int s32;
 typedef struct { char b[8]; } E8;
 
 extern int memset(void *, s32, s32);
-extern void func_08859C40(void *, s32);
+extern void func_08859C40(void *, char *);
 extern void func_08868678(Unk08A62C5C *, UnkObj_A *);
 
 void func_08868680(Unk08A62C5C *arg0, char *arg1) {
-    s32 temp_a1;
-    s32 temp_a1_2;
+    char *temp_a1;
+    char *temp_a1_2;
 
     if (*(s32 *)(arg1 + 0xF68) != 0) {
         if (*(u8 *)((E8 *)(&arg0->unk800A8))[(*(u16 *)(arg1 + 0x1E6) * 8) + 6].b == 1) {
             arg0->unk80228[0].unk10 = (s32) (arg0->unk80228[0].unk10 - 0x3800);
         }
-        func_08859C40(&arg0->unk80000, *(s32 *)(arg1 + 0xF68));
+        func_08859C40(&arg0->unk80000, *(char **)(arg1 + 0xF68));
     }
     memset(arg1 + 0xF60, 0, 0x20);
-    temp_a1 = *(s32 *)(arg1 + 0x1090);
+    temp_a1 = *(char **)(arg1 + 0x1090);
     if (temp_a1 != 0) {
         func_08859C40(&arg0->unk80000, temp_a1);
     }
     memset(arg1 + 0xF80, 0, 0x140);
-    temp_a1_2 = *(s32 *)(arg1 + 0x10C4);
+    temp_a1_2 = *(char **)(arg1 + 0x10C4);
     if (temp_a1_2 != 0) {
         func_08859C40(&arg0->unk80000, temp_a1_2);
     }

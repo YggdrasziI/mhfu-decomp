@@ -21,13 +21,13 @@ typedef struct {
 extern u8 D_09A4403C;
 extern u8 D_09A28875;
 
-extern s32 func_088AFE84(void);
+extern char *func_088AFE84(void);
 extern char *func_088AFE78(void);
 extern void memset(void *, s32, s32);
 extern int func_088AEFE4(s8);
 extern void func_088AEF64(char *);
-extern s32 func_088B0324(char *, s32);
-extern s32 func_088B0370(char *, s32);
+extern char *func_088B0324(char *, char *);
+extern s32 func_088B0370(char *, char *);
 extern s32 func_088AF7E0(char *);
 extern s32 func_088AF848(char *);
 extern void func_088B14C0(Id *);
@@ -37,7 +37,7 @@ void func_088B13B8(void) {
     char rec[0xC8];
     Id a;
     Id b;
-    s32 n;
+    char *n;
 
     n = func_088AFE84();
     func_088AFE78();

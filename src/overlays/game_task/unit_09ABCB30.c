@@ -9,7 +9,7 @@
 typedef int s32;
 typedef short s16;
 
-s32 func_09ABCB30_game_task(Unk09AC46B0 *self, s32 arg1) {
+char *func_09ABCB30_game_task(Unk09AC46B0 *self, char *arg1) {
     self->unk506 = 8;
     return arg1;
 }

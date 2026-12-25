@@ -10,7 +10,7 @@ extern char D_089BD548;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
 extern void *func_09B67110_game_task(Unk09C18FD0_502C *, s16);
-extern void func_09B67160_game_task(s32);
+extern void func_09B67160_game_task(void *);
 
 Unk09C18FD0_502C *func_09B85528_game_task(Unk09C18FD0_502C *arg0, s16 arg1) {
     if (arg0 != 0) {
@@ -20,7 +20,7 @@ Unk09C18FD0_502C *func_09B85528_game_task(Unk09C18FD0_502C *arg0, s16 arg1) {
         }
         func_09B67110_game_task(arg0, 0);
         if (arg1 > 0) {
-            func_09B67160_game_task((s32) arg0);
+            func_09B67160_game_task(arg0);
         }
     }
     return arg0;

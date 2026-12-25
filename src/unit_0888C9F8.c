@@ -23,7 +23,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Entry D_0893843C[];
 extern u16 D_0893843E[];
-extern s32 func_088B89B0(s32, s32);
+extern char *func_088B89B0(s32, s32);
 extern u8 func_0888CC10(char *);
 
 s32 func_0888C9F8(char *arg0) {
@@ -52,7 +52,7 @@ s32 func_0888C9F8(char *arg0) {
                     p = 0;
                 }
                 if (p != 0) {
-                    *(s32 *)(s + 0x40) = func_088B89B0(p, D_0893843E[i * 3] + 6);
+                    *(char **)(s + 0x40) = func_088B89B0(p, D_0893843E[i * 3] + 6);
                     *(u8 *)(s + 0x9C) = i;
                     e = &D_0893843C[*(u8 *)(s + 0x9C)];
                     break;

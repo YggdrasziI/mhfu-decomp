@@ -19,11 +19,11 @@ typedef struct {
 
 extern Pair D_089A5864[];
 
-extern s32 func_0885B5B8(Unk08A62C50 *, s16, s16, s32, s32, s32);
+extern char *func_0885B5B8(Unk08A62C50 *, s16, s16, s32, s32, s32);
 
-s32 func_0885C13C(Unk08A62C50 *arg0, u8 *arg1, s32 step, u16 *out0, u16 *out1, s32 arg5) {
+char *func_0885C13C(Unk08A62C50 *arg0, u8 *arg1, s32 step, u16 *out0, u16 *out1, s32 arg5) {
     s32 s;
-    s32 r;
+    char *r;
     s32 n;
     s32 idx;
     Pair *p;

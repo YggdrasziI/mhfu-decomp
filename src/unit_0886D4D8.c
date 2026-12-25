@@ -6,20 +6,20 @@
 
 typedef int s32;
 
-extern void func_0886DB0C(Unk08A62C7C *, s32, s32 *);
-extern void func_0886DC68(Unk08A62C7C *, s32, s32 *);
+extern void func_0886DB0C(Unk08A62C7C *, void *, s32 *);
+extern void func_0886DC68(Unk08A62C7C *, void *, s32 *);
 
 void func_0886D4D8(Unk08A62C7C *arg0) {
     s32 sp1C;
-    s32 temp_a1;
-    s32 temp_a1_2;
+    char *temp_a1;
+    char *temp_a1_2;
 
     sp1C = 0;
-    temp_a1 = (s32)arg0->unk71C;
+    temp_a1 = arg0->unk71C;
     if (temp_a1 != 0) {
         func_0886DB0C(arg0, temp_a1, &sp1C);
     }
-    temp_a1_2 = (s32)arg0->unk718;
+    temp_a1_2 = arg0->unk718;
     if (temp_a1_2 != 0) {
         func_0886DC68(arg0, temp_a1_2, &sp1C);
     }

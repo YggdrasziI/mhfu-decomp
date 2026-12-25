@@ -132,7 +132,7 @@ extern "C" {
 extern char *D_09C121B0_game_task;
 extern char *D_09C18FD0_game_task;
 extern char *D_09D1A060;
-extern s32 D_09A4F0C4;
+extern char *D_09A4F0C4;
 extern char *D_08A631A0;
 extern s8 D_089AA1C8[];
 extern s32 D_09BFFE08_game_task[];
@@ -153,7 +153,7 @@ extern f32 D_09C015E8_game_task[];
 extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_08866284(Owner *);
 extern u16 func_088900C4(char *, s32);
-extern Owner *func_088DCEBC(s32, s32);
+extern Owner *func_088DCEBC(void *, s32);
 extern s32 func_09ACB3E0_game_task(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern Node *func_09B66C68_game_task(char *);
 extern s32 func_09B67638_game_task(Obj *, s32);

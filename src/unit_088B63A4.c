@@ -7,20 +7,20 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern int func_088AFE78(void);
-extern void func_088AFFE8(s32, u8);
-extern void func_088B0010(s32, s32);
-extern void func_088B0044(s32, s32);
-extern void func_088B00DC(s32, char *, s32);
-extern void func_088B0240(s32, char *);
+extern char *func_088AFE78(void);
+extern void func_088AFFE8(char *, u8);
+extern void func_088B0010(char *, s32);
+extern void func_088B0044(char *, s32);
+extern void func_088B00DC(char *, char *, s32);
+extern void func_088B0240(char *, char *);
 extern int func_088B0318(char *, char *);
 extern s32 func_088B03BC(char *, s32);
 extern s32 func_088B03CC(u16 *, s32);
-extern s32 func_088B03E4(char *, s32);
-extern s32 func_088B040C(char *, u16, s32);
+extern s32 func_088B03E4(char *, void *);
+extern u8 *func_088B040C(char *, u16, s32);
 
 void func_088B63A4(char *arg0) {
-    s32 temp_v0;
+    char *temp_v0;
     s32 var_s0;
 
     temp_v0 = func_088AFE78();

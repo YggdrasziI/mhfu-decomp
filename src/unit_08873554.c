@@ -12,12 +12,12 @@ typedef struct {
     char pad0[0x56C];
     s32 unk56C[16];
     char pad5AC[0x718 - 0x5AC];
-    s32 unk718;
-    s32 unk71C;
+    void *unk718;
+    char *unk71C;
 } Obj08873554;
 
-extern void func_08873614(Obj08873554 *arg0, s32 arg1, s16 *arg2);
-extern void func_0887370C(Obj08873554 *arg0, s32 arg1, s16 *arg2);
+extern void func_08873614(Obj08873554 *arg0, void *arg1, s16 *arg2);
+extern void func_0887370C(Obj08873554 *arg0, char **arg1, s16 *arg2);
 
 void func_08873554(Obj08873554 *arg0, s16 *arg1) {
     s16 *p = arg1;

@@ -26,7 +26,7 @@ typedef struct Entry {
         } b;
         s32 data; /* 0x10C */
     } u;
-    s32 w110;            /* 0x110 */
+    char *w110;            /* 0x110 */
     struct Entry *cache; /* 0x114 */
     char *job;           /* 0x118 */
     s32 buf;             /* 0x11C */
@@ -41,7 +41,7 @@ extern char *func_09A668A8_download_task(void);
 extern char *func_09A94688_download_task(char *, char *);
 extern s32 func_09A69D28_download_task(void);
 extern char *func_09A69C48_download_task(void);
-extern void func_09A67820_download_task(char *, char *, s32, s32, s32, s32, char *, s32);
+extern void func_09A67820_download_task(char *, char *, s32, s32, char *, s32, char *, s32);
 extern void memset(void *, s32, s32);
 extern Entry D_09AA94A8_download_task;
 extern char D_09AA94AC_download_task[];

@@ -4,7 +4,7 @@ typedef int s32;
 
 typedef struct Node {
     s32 pad0;
-    s32 value;
+    char *value;
     struct Node *next;
     struct Node *prev;
 } Node;
@@ -14,7 +14,7 @@ extern char D_09A0C5E8[];
 extern Node *D_09A0C5E4;
 extern s32 D_09A0C5DC;
 
-s32 func_0889F544(void) {
+char *func_0889F544(void) {
     char *list;
     Node *node;
 

@@ -33,7 +33,7 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern F2 D_09C030D8_game_task;
 extern f32 D_09C030E0_game_task;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B642D0_game_task(Unk09C18FD0 *, s32, Vec *, s32, u16, u8);
+extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, u8);
 extern void func_09C752D0(Vec *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -57,7 +57,7 @@ void func_09B84510_game_task(char *o) {
     default:
         if (*(u16 *)(o + 0x18) == cur_id(D_089CC438)) {
             func_09C752D0((Vec *)(o + 0x40), 0x10, 2.0f);
-            func_09B642D0_game_task(D_09C18FD0_game_task, *(s32 *)(o + 0x10), (Vec *)(o + 0x40), 0x29,
+            func_09B642D0_game_task(D_09C18FD0_game_task, *(char **)(o + 0x10), (Vec *)(o + 0x40), 0x29,
                                     *(u16 *)(o + 0x18), *(u8 *)(o + 0x8A));
         }
     case 0:

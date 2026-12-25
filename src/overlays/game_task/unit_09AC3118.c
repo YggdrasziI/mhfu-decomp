@@ -7,6 +7,6 @@
 /* func_09AC3118_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-s32 func_09AC3118_game_task(Unk09AC46B0 *a0, s32 a1) {
+char *func_09AC3118_game_task(Unk09AC46B0 *a0, char *a1) {
     return a1;
 }

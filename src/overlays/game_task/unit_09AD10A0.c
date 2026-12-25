@@ -232,10 +232,10 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
 extern char D_09BB8B08_game_task[];
 extern char D_09BB8B10_game_task[];
 extern Mgr *D_09C121B0_game_task;
-extern s32 D_09A4F0C4;
+extern char *D_09A4F0C4;
 extern Area D_09CDEF40[];
 
-extern char *func_088DCEBC(s32, s32);
+extern char *func_088DCEBC(void *, s32);
 extern s32 func_09AB9FC8_game_task(Obj *, u8, Vec3 *, s32);
 extern Vec3 *func_09AD1D08_game_task(Obj *, char *);
 extern List *func_09AD1BB8_game_task(Obj *, char *, s16);

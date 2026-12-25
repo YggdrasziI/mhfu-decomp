@@ -32,7 +32,7 @@ typedef struct {
  * status byte, +0x10 a 16-bit code. */
 typedef struct {
     u8 pad0[8];
-    s32 unk8;
+    char *unk8;
     s8 unkC;
     u8 padD[3];
     u16 unk10;
@@ -58,7 +58,7 @@ typedef struct {
     u8 retries;
     u8 pad2[2];
     ResFn cb;
-    s32 arg;
+    char *arg;
     Id id;
     s32 timer;
     u8 handle[0x318];
@@ -95,7 +95,7 @@ extern Slot D_09A2A17C[];
 extern char D_09A2A180[];
 extern char D_09A2A184[];
 extern ResFn D_09A44BB4[];
-extern s32 D_09A44C08[];
+extern char *D_09A44C08[];
 extern void memset(void *, s32, s32);
 extern s32 func_088AEFCC(u8);
 extern s32 func_088AEFE4(s8);
@@ -105,7 +105,7 @@ extern s32 func_088AF008(u16);
 void func_088B6A80(s32 arg0);
 s32 func_088B6D10(Res *arg0);
 
-void func_088B6A08(u16 code, ResFn cb, s32 arg) {
+void func_088B6A08(u16 code, ResFn cb, void *arg) {
     Res r;
 
     if (cb != 0) {
@@ -176,7 +176,7 @@ s32 func_088B6BC4(void) {
     return n;
 }
 
-Slot *func_088B6BFC(Id *arg0, ResFn cb, s32 arg) {
+Slot *func_088B6BFC(Id *arg0, ResFn cb, void *arg) {
     Id id;
     s32 i;
     char *p;
@@ -220,7 +220,7 @@ s32 func_088B6D10(Res *arg0) {
         if (func_088AF008((u16) ((u16) (*(u8 *) (p + 0x1C72) << 8) | *(u8 *) (p + 0x1C73))) == 0) {
             D_09A2A17C[i].used = 0;
             if (*(ResFn *) (D_09A2A180 + i * sizeof(Slot)) != 0) {
-                ((Res *) &r)->unk8 = *(s32 *) (D_09A2A184 + i * sizeof(Slot));
+                ((Res *) &r)->unk8 = *(char **) (D_09A2A184 + i * sizeof(Slot));
                 (*(ResFn *) (D_09A2A180 + i * sizeof(Slot)))((Res *) &r);
             } else {
                 memset(D_09A2851C + i * sizeof(Slot) + 0x1C60, 0, sizeof(Slot));

@@ -6,7 +6,7 @@ typedef int s32;
 
 typedef struct Node {
     s32 unk0;
-    s32 id;
+    void *id;
     struct Node *prev;
     struct Node *next;
 } Node;
@@ -16,7 +16,7 @@ extern Node *D_09A0C5E0;
 extern s32 D_09A0C5EC;
 extern Node *D_09A0C5F4;
 
-s32 func_0889F5D8(s32 arg0) {
+s32 func_0889F5D8(s32 *arg0) {
     Node *node;
     Node *next;
 

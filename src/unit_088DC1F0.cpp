@@ -39,17 +39,17 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk08A62C5C *D_08A62C5C;
 
 extern s32 func_08859B44(void *, s32, s32);
-extern void func_08862510(char *, s32, s32, s32);
-extern void func_088626D0(char *, Unk08A62C5C *, s32);
+extern void func_08862510(char *, s32, char *, s32);
+extern void func_088626D0(char *, Unk08A62C5C *, char *);
 extern s32 func_08862710(UnkObj_A_50_0 *);
 extern s32 func_0886271C(UnkObj_A_50_0 *);
 extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern s32 func_08866B8C(Unk08A62C5C *, s32, s32);
-extern s32 func_088B89B0(s32, s32);
+extern char *func_088B89B0(s32, s32);
 extern s32 func_088B8A0C(s32, s32);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(s32, s32, s32);
-extern s32 func_088DC40C(UnkObj_A_80 *, UnkObj_A_80_110 *, s32, float, float, float);
+extern s32 func_088DC40C(UnkObj_A_80 *, UnkObj_A_80_110 *, void *, float, float, float);
 
 static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
     if (tbl->unk0[i].unk0 & 2) {
@@ -59,8 +59,8 @@ static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
 }
 
 void func_088DC1F0(Unk09A4F0C4 *arg0, char *arg1) {
-    s32 part;
-    s32 part2;
+    char *part;
+    char *part2;
     s32 dst;
     s32 res2;
     s32 size;
@@ -93,7 +93,7 @@ void func_088DC1F0(Unk09A4F0C4 *arg0, char *arg1) {
 
     part = func_088B89B0(res, 2);
     func_088626D0(arg1, (Unk08A62C5C *)(func_08859B44((char *)&D_08A62C5C->unk80000, *(s32 *)(part + 8) << 5, 0x10)), part);
-    *(s32 *)(arg1 + 0x1AC) = func_088B89B0(res, 3);
+    *(char **)(arg1 + 0x1AC) = func_088B89B0(res, 3);
 }
 
 }

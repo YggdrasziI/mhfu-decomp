@@ -13,14 +13,14 @@ typedef unsigned int u32;
 
 extern char *func_088B89B0(char *, s32);
 extern s32 func_088627AC(UnkObj_A_50_0 *);
-extern s32 func_08859B44(void *, s32, s32);
-extern s32 func_08862710(UnkObj_A_50_0 *);
-extern s32 func_088623DC(UnkObj_A_50 *, s32, UnkObj_A_50_0 *, s32);
+extern void *func_08859B44(void *, s32, s32);
+extern char *func_08862710(UnkObj_A_50_0 *);
+extern s32 func_088623DC(UnkObj_A_50 *, char *, UnkObj_A_50_0 *, void *);
 extern void func_088642FC(UnkObj_A_80 *);
-extern void func_0886789C(char *, char *, s32, float, float, float);
+extern void func_0886789C(char *, char *, char *, float, float, float);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
-extern s32 func_08862518(UnkObj_A_70 *, s32, char *, u8);
+extern s32 func_08862518(UnkObj_A_70 *, char *, char *, u8);
 
 void func_08867D10(Unk08A62C5C *a0, char *a1)
 {
@@ -30,7 +30,7 @@ void func_08867D10(Unk08A62C5C *a0, char *a1)
 
     {
         s32 h;
-        s32 r;
+        char *r;
         s32 t;
         p = func_088B89B0((char *)a0->unk80258[14], 0);
         h = *(u16 *)(p + 0x1C);
@@ -40,7 +40,7 @@ void func_08867D10(Unk08A62C5C *a0, char *a1)
     }
 
     {
-        s32 r;
+        char *r;
         char *m;
         p = func_088B89B0((char *)a0->unk80258[14], 1);
         n = *(s32 *)(p + 4);

@@ -11,11 +11,11 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-s32 func_08869880(Unk08A62C7C *arg0) {
+char *func_08869880(Unk08A62C7C *arg0) {
     char *p = ((char *)arg0->unk4C);
 
     if (D_089CC438->unk6AF12 == 0) {
         return 0;
     }
-    return *(s32 *)(p + 8) + arg0->unk50;
+    return *(char **)(p + 8) + arg0->unk50;
 }
