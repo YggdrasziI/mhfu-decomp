@@ -175,7 +175,7 @@ segments:
       - [0xF5C8, c, overlays/game_task/unit_09A6E7C8]
       - [0xF600, cpp, overlays/game_task/unit_09A6E800]
       - [0xF678, cpp, overlays/game_task/unit_09A6E878]
-      - [0xF6E0, asm, text_09A6E8E0]
+      - [0xF6E0, cpp, overlays/game_task/unit_09A6E8E0]
       - [0xF830, c, overlays/game_task/unit_09A6EA30]
       - [0xF950, c, overlays/game_task/unit_09A6EB50]
       - [0xFB48, c, overlays/game_task/unit_09A6ED48]

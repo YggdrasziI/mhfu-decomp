@@ -2544,6 +2544,14 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
 - A 0/1 flag as `bnel x, K` with a hoisted 1 in the slot, every form folding
   to `xori`/`sltu` or giving `beql`: `#pragma opt_rebuildconditionals off`
   and `if (x == K) return 0; return 1;` in an inline helper.
+- A constant in the wrong float register, everything else right: registers
+  are given in the reverse order of the first definitions, so a constant that
+  comes after the values loaded before it is defined earlier than ours. Two
+  limits set together in each branch, one of them the same in both (`if (k ==
+  3) { r = 300.0f; h = 300.0f; } else { r = 500.0f; h = 300.0f; }`), keep `h`
+  as a variable where a single `h = 300.0f` becomes a plain constant
+  (func_09A6E8E0_game_task, 98.86 -> 100 % after about 100000 forms without
+  this one).
 - A 0/1 flag in the wrong register, everything else right, whatever the integer
   types: the inline helper returns an enumeration, and its caller keeps the result
   in an `s32`. The conversion leaves no instruction, but it is one more copy for the
@@ -6627,9 +6635,8 @@ mwccpsp lays basic blocks out in source order; m2c often writes them the other w
   first, `switch ((u8)arg)` (func_09A6F4C0_game_task). A global passed as
   second argument loaded too early: the callee parameter `u16`
   (func_09A63198_game_task in func_09A70068_game_task).
-- game_task batch 6 (2026-12-05, 0x09A6E2F0-0x09A6F390: 19 of 20;
-  func_09A6E8E0_game_task stays in assembly at 98.86 %, float registers
-  shifted by one in a loop over 20 entries). A single equality returning
+- game_task batch 6 (2026-12-05, 0x09A6E2F0-0x09A6F390: 20 of 20 since
+  2026-12-25, func_09A6E8E0_game_task below). A single equality returning
   1 or 0 through `beql` with `v0 = 1` in the slot: a one-case `switch (x)
   { case K: return 1; } return 0;` (func_09A6E5A8_game_task, owns jtbl
   0x09C0C1F0). A long run of `beq` to one shared `li v0, 1`, only the first
