@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA52B8_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CA52B8_game_sub: stores two values of func_088900C4(D_08A631A0, 1)
@@ -15,7 +16,7 @@ typedef int s32;
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CA52B8_game_sub(s32 a, char *p)
+void func_09CA52B8_game_sub(Unk09D19760_19030_0 *a, char *p)
 {
     *(s16 *)(p + 0xA) = func_088900C4(D_08A631A0, 1);
     *(s16 *)(p + 0xC) = (func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;

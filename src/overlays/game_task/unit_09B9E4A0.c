@@ -1,6 +1,8 @@
 /* unit_09B9E4A0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9E4A0_game_task.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -11,8 +13,8 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-extern void func_09B9DB60_game_task(char *);
-extern void func_09B9DF68_game_task(char *);
+extern void func_09B9DB60_game_task(Unk09C18FD0_502C *);
+extern void func_09B9DF68_game_task(Unk09C18FD0_502C *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -26,11 +28,11 @@ void func_09B9E4A0_game_task(char *o) {
     case 0:
     case 1:
     default:
-        func_09B9DB60_game_task(o);
+        func_09B9DB60_game_task((Unk09C18FD0_502C *)o);
         break;
     case 2:
     case 3:
-        func_09B9DF68_game_task(o);
+        func_09B9DF68_game_task((Unk09C18FD0_502C *)o);
         break;
     }
     if (*(char **)(o + 0x84) != 0) {

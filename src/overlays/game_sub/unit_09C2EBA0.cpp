@@ -15,9 +15,8 @@
 typedef int s32;
 typedef unsigned int u32;
 
-struct C { void m(); };
-typedef void (C::*PMF)();
-typedef void (C::*PMF2)(s32); /* distinct type: keeps the two
+typedef void (Unk09D19760_19030_0::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF2)(s32); /* distinct type: keeps the two
                                     * null copies apart (no shared temporary) */
 
 extern "C" {
@@ -27,8 +26,8 @@ extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
 extern char *func_09C56EC8_game_sub(s32, char *);
-extern void * func_09C56E00_game_sub(char *);
-extern void func_09C56EB8_game_sub(char *, char *, char *, char *);
+extern void * func_09C56E00_game_sub(Unk09D19760_19030_0 *);
+extern void func_09C56EB8_game_sub(Unk09D19760_19030_0 *, char *, char *, char *);
 }
 
 static inline char *alloc_obj(void) {
@@ -39,7 +38,7 @@ static inline char *alloc_obj(void) {
     if (mem != 0) {
         memset(mem, 0, 0x2D0);
         if ((o = func_09C56EC8_game_sub(0x2D0, mem)) != 0) {
-            func_09C56E00_game_sub(o);
+            func_09C56E00_game_sub((Unk09D19760_19030_0 *)o);
             *(char **)o = D_089BDE40;
             *(PMF *)(o + 0xB0) = 0;
             *(PMF2 *)(o + 0xBC) = 0;
@@ -60,7 +59,7 @@ extern "C" char *func_09C2EBA0_game_sub(Unk09D19760 *p) {
         n = p->unk1902C;
         p->unk1902C = n + 1;
         *(u32 *)(o + 0x20) = (n << 8 >> 8) | 0x12000000;
-        func_09C56EB8_game_sub(o, p->unk19040[0], p->unk190A0[0], p->unk19460[0]);
+        func_09C56EB8_game_sub((Unk09D19760_19030_0 *)o, p->unk19040[0], p->unk190A0[0], p->unk19460[0]);
         return o;
     }
     return 0;

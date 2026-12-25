@@ -7,32 +7,24 @@
  * v0..v6 are placeholder names and are never referenced as symbols.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_nodes.h"
 
 typedef short s16;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-void func_09AB0108_game_task(C *arg0) {
-    char *p = (char *)arg0;
+void func_09AB0108_game_task(Unk09D19760_19030_0 *arg0) {
+    Unk09D19760_19030_0 *p = arg0;
 
-    *(f32 *)(p + 0x14) = *(f32 *)(*(char **)(p + 0xC) + 0x2CC);
-    *(s16 *)(p + 0x38) = 0;
-    PMF pm = &C::v6;
+    p->unk10[1] = *(f32 *)(((char *)p->unkC) + 0x2CC);
+    p->unk38 = 0;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        *(PMF *)(p + 0x4C) = pm;
+        p->unk4C = pm;
     }
-    arg0->v6();
+    arg0->vfunc_20();
 }
 }

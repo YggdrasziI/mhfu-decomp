@@ -26,14 +26,13 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct Obj;
-typedef void (Obj::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 typedef struct Node {
     char pad0[0x10];
     s32 id;
     char pad14[0x1C];
-    Obj *owner;
+    Unk09C18FD0_502C *owner;
     PMF pm;
 } Node;
 
@@ -58,43 +57,6 @@ typedef struct Sub {
     Part part[6];
 } Sub;
 
-struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    char pad4[9];
-    u8 kind;
-    char padE[2];
-    char *owner;
-    char pad14[6];
-    u16 h1A;
-    char pad1C[0xA];
-    u8 b26;
-    char pad27[0xD];
-    s32 w34;
-    s32 w38;
-    char pad3C[4];
-    Vec pos;
-    Vec old;
-    char pad60[0x18];
-    PMF pm;
-    Node *node;
-    char pad88[3];
-    u8 b8B;
-    char pad8C[4];
-    s32 angX, angY, angZ, pad9C;
-    Vec vel;
-    char padB0[0x12];
-    s16 hC2;
-    char padC4[0x1C];
-    Sub sub;
-};
-
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0;
@@ -110,8 +72,8 @@ extern f32 D_09D350B0_em54[];
 extern Node *func_09B66C68(Unk09C18FD0 *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern f32 func_088526B4(Unk089CC438 *);
-extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);
-extern void func_09B671B8(Obj *);
+extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
+extern void func_09B671B8(Unk09C18FD0_502C *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -160,16 +122,16 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void set_owner(Node *n, Obj *o, PMF pm) {
+static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMF pm) {
     if (o != 0 && pm) {
         n->owner = o;
         n->pm = pm;
     }
 }
 
-static inline void set_pm(Obj *o, PMF pm) {
+static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
     if (pm) {
-        o->pm = pm;
+        o->unk78 = pm;
     }
 }
 
@@ -179,7 +141,7 @@ static inline u16 to_ang(f32 a) {
     return (u16)(s32)(0.5f + 65536.0f * a / 360.0f);
 }
 
-void func_09D1A640_em54(Obj *p) {
+void func_09D1A640_em54(Unk09C18FD0_502C *p) {
     Vec off;
     char *o;
     Sub *sub;
@@ -190,10 +152,10 @@ void func_09D1A640_em54(Obj *p) {
     u16 h1A;
     Node *nd;
 
-    o = p->owner;
-    sub = &p->sub;
+    o = ((char *)p->unk10);
+    sub = (Sub *)((char *)p + 0xE0);
     acc = 0;
-    switch (p->kind) {
+    switch (p->unkD) {
     case 0:
     case 1:
     case 2:
@@ -201,62 +163,62 @@ void func_09D1A640_em54(Obj *p) {
         e = sub->part;
         acc += sub->idx;
         nd = func_09B66C68(D_09C18FD0);
-        p->node = nd;
+        *(Node **)&p->unk84 = nd;
         if (nd != 0) {
             nd->id = -1;
-            set_owner(p->node, p, &Obj::v2);
+            set_owner(((Node *)p->unk84), p, &Unk09C18FD0_502C::vfunc_10);
         }
         break;
     case 3:
-        p->node = 0;
-        acc += p->b8B;
+        *(Node **)&p->unk84 = 0;
+        acc += p->unk8B;
         break;
     }
-    switch (p->kind) {
+    switch (p->unkD) {
     case 0:
-        p->pos.y = func_09C3DA00(D_09D1A060, &p->pos);
-        p->pos.y += D_09D35000_em54[0].y * D_09D350B0_em54[sub->idx];
-        p->vel.z = 100.0f;
-        vec_rot_y(&p->vel, ANG(p->angY));
+        p->unk40[1] = func_09C3DA00(D_09D1A060, (Vec *)p->unk40);
+        p->unk40[1] += D_09D35000_em54[0].y * D_09D350B0_em54[sub->idx];
+        p->unkA0[2] = 100.0f;
+        vec_rot_y((Vec *)p->unkA0, ANG(p->unk90[1]));
         break;
     case 1:
-        p->vel.z = 80.0f;
-        vec_rot_x(&p->vel, ANG(p->angX));
-        vec_rot_y(&p->vel, ANG(p->angY));
+        p->unkA0[2] = 80.0f;
+        vec_rot_x((Vec *)p->unkA0, ANG(p->unk90[0]));
+        vec_rot_y((Vec *)p->unkA0, ANG(p->unk90[1]));
         break;
     case 2:
-        sub->height = p->pos.y - func_09C3DA00(D_09D1A060, &p->pos);
-        sub->ang = p->angX;
-        p->angX = to_ang(360.0f * (f32)(u32)sub->ang / 65536.0f);
-        p->vel.z = 100.0f;
-        vec_rot_x(&p->vel, ANG(p->angX));
-        vec_rot_y(&p->vel, ANG(p->angY));
+        sub->height = p->unk40[1] - func_09C3DA00(D_09D1A060, (Vec *)p->unk40);
+        sub->ang = p->unk90[0];
+        p->unk90[0] = to_ang(360.0f * (f32)(u32)sub->ang / 65536.0f);
+        p->unkA0[2] = 100.0f;
+        vec_rot_x((Vec *)p->unkA0, ANG(p->unk90[0]));
+        vec_rot_y((Vec *)p->unkA0, ANG(p->unk90[1]));
         break;
     case 3:
         vec_copy(&D_09D35090_em54, &off);
-        vec_rot_y(&off, ANG(p->angY));
-        p->pos.x += off.x;
-        p->pos.y += off.y;
-        p->pos.z += off.z;
-        h1A = p->h1A;
+        vec_rot_y(&off, ANG(p->unk90[1]));
+        p->unk40[0] += off.x;
+        p->unk40[1] += off.y;
+        p->unk40[2] += off.z;
+        h1A = p->unk1A;
         break;
     }
-    vec_copy(&p->pos, &p->old);
-    p->hC2 = 0;
-    n = D_09D350A0_em54[p->kind];
+    vec_copy((Vec *)p->unk40, (Vec *)p->unk50);
+    p->unkC2 = 0;
+    n = D_09D350A0_em54[p->unkD];
     for (i = 0; i < n; i++, e++) {
         nd = func_09B66C68(D_09C18FD0);
         e->node = nd;
         if (nd != 0) {
             nd->id = i;
-            set_owner(e->node, p, &Obj::v2);
+            set_owner(e->node, p, &Unk09C18FD0_502C::vfunc_10);
         }
         e->h38 = 0;
         e->h3A = 0;
         e->h3C = 0;
         e->vel.x = 0.0f;
         e->vel.y = 0.0f;
-        switch (p->kind) {
+        switch (p->unkD) {
         case 0:
             e->b43 = 1;
             break;
@@ -269,7 +231,7 @@ void func_09D1A640_em54(Obj *p) {
             e->b42 = 1;
             e->h3E = -i * 5 - 15;
             e->vel.z = 100.0f + (-500.0f + D_09D35000_em54[i + 1].z) / 10.0f;
-            vec_rot_y(&e->vel, ANG(p->angY));
+            vec_rot_y(&e->vel, ANG(p->unk90[1]));
         } else if (i < 5) {
             e->b42 = 0;
             e->h3E = -(i - 3) * 4 - 5;
@@ -278,20 +240,20 @@ void func_09D1A640_em54(Obj *p) {
             e->b42 = 2;
             e->h3E = -(i - 5) * 3;
             e->vel.z = 100.0f + (-300.0f + -200.0f * func_088526B4(D_089CC438)) / 6.0f;
-            vec_rot_y(&e->vel, ANG(p->angY));
+            vec_rot_y(&e->vel, ANG(p->unk90[1]));
         }
     }
-    func_09B674C0(p, (UnkObj_A *)o, D_09D34E88_em54[p->kind] + acc, D_09D34E80_em54);
-    p->w34 = D_09D34D60_em54[p->b26];
-    p->w38 = 0;
-    switch (p->kind) {
+    func_09B674C0((Unk09C18FD0_502C *)p, (UnkObj_A *)o, D_09D34E88_em54[p->unkD] + acc, D_09D34E80_em54);
+    p->unk34 = D_09D34D60_em54[p->unk26];
+    p->unk38 = 0;
+    switch (p->unkD) {
     case 3:
-        p->h1A = h1A;
+        p->unk1A = h1A;
         break;
     }
-    func_09B671B8(p);
-    set_pm(p, &Obj::v7);
-    p->v7();
+    func_09B671B8((Unk09C18FD0_502C *)p);
+    set_pm(p, &Unk09C18FD0_502C::vfunc_24);
+    p->vfunc_24();
 }
 
 }

@@ -12,8 +12,7 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 typedef struct Vec {
     f32 x, y, z, w;
@@ -51,20 +50,20 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 SET_STATE(set_038, D_09BFF038_game_task, D_09BFF040_game_task)
 
-void func_09B72498_game_task(char *o) {
+void func_09B72498_game_task(Unk09C18FD0_502C *o) {
     f32 y;
 
-    vec_copy((Vec *)(o + 0x40), (Vec *)(o + 0x50));
-    *(u8 *)(o + 0x1D) = 99;
-    if (*(s16 *)(o + 0xC2) < 20) {
-        func_09B67B98_game_task((Unk09C18FD0_502C *)o);
+    vec_copy((Vec *)(o->unk40), (Vec *)(o->unk50));
+    o->unk1D = 99;
+    if (*(s16 *)&o->unkC2 < 20) {
+        func_09B67B98_game_task((Unk09C18FD0_502C *)(char *)o);
     } else {
-        func_09B67BB8_game_task((Unk09C18FD0_502C *)o);
+        func_09B67BB8_game_task((Unk09C18FD0_502C *)(char *)o);
     }
-    y = func_09C3FB70(D_09D1A060, (Vec *)(o + 0x40), 0);
-    if (*(f32 *)(o + 0x44) <= y) {
-        *(u8 *)(o + 0x1D) = 0;
-        set_038(o);
+    y = func_09C3FB70(D_09D1A060, (Vec *)(o->unk40), 0);
+    if (o->unk40[1] <= y) {
+        o->unk1D = 0;
+        set_038((char *)o);
     }
 }
 

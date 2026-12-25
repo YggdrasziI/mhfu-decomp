@@ -1,6 +1,7 @@
 /* unit_09B943B0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B943B0_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -62,23 +63,6 @@ typedef struct Sub {
     u16 hA02;       /* 0xA02 */
 } Sub;
 
-typedef struct Obj {
-    char pad0[0xD];
-    u8 kind;        /* 0x0D */
-    char padE[2];
-    UnkObj_A *owner;   /* 0x10 */
-    u8 b14;         /* 0x14 */
-    char pad15[0x2B];
-    Vec pos;        /* 0x40 */
-    Vec v50;        /* 0x50 */
-    char pad60[0x2A];
-    u8 state;       /* 0x8A */
-    char pad8B[0x37];
-    s16 time;       /* 0xC2 */
-    char padC4[0x1C];
-    Sub sub;        /* 0xE0 */
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 extern s8 D_089AA1C8[];
 extern char *D_09C0A6E8_game_task[];
@@ -96,8 +80,8 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09B9AE38_game_task(Obj *, Part *, Part *, Mtx *, Vec *, s32);
-extern void func_09B9B200_game_task(Obj *, Part *);
+extern void func_09B9AE38_game_task(Unk09C18FD0_502C *, Part *, Part *, Mtx *, Vec *, s32);
+extern void func_09B9B200_game_task(Unk09C18FD0_502C *, Part *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -131,10 +115,10 @@ static inline u8 alive(UnkObj_A *p) {
     return (p->unk4 & 1) != 0;
 }
 
-s32 func_09B943B0_game_task(Obj *self) {
+s32 func_09B943B0_game_task(Unk09C18FD0_502C *self) {
     Part *p;
-    UnkObj_A *owner = self->owner;
-    Sub *sub = &self->sub;
+    UnkObj_A *owner = ((UnkObj_A *)self->unk10);
+    Sub *sub = (Sub *)((char *)self + 0xE0);
     s16 n;
     s16 sk;
     s16 ck;
@@ -146,35 +130,35 @@ s32 func_09B943B0_game_task(Obj *self) {
     s32 step;
 
     p = sub->part;
-    n = D_09C0A8A8_game_task[self->kind];
-    sk = D_09C0A8F8_game_task[self->kind];
-    ck = D_09C0A920_game_task[self->kind];
+    n = D_09C0A8A8_game_task[self->unkD];
+    sk = D_09C0A8F8_game_task[self->unkD];
+    ck = D_09C0A920_game_task[self->unkD];
     moved = 0;
-    switch (self->state) {
+    switch (self->unk8A) {
     case 0:
-        if (alive(owner) == 0 || owner->unk1D4 == 3 || (owner->unk324 != 0x417 && owner->unk324 != 0x41A) || self->time >= 300) {
+        if (alive(owner) == 0 || owner->unk1D4 == 3 || (owner->unk324 != 0x417 && owner->unk324 != 0x41A) || *(s16 *)&self->unkC2 >= 300) {
             sub->count = 0;
             vec_copy(&sub->part[0].v60, &sub->part[0].pos);
-            self->state++;
-            self->b14 = 0;
+            self->unk8A++;
+            self->unk14 = 0;
         } else {
             m = func_08865F68((UnkObj_A *)owner, 0x25);
-            v.x = D_09C0AAC8_game_task[self->kind].x;
-            v.y = D_09C0AACC_game_task[self->kind].x;
-            v.z = D_09C0AAD0_game_task[self->kind].x;
+            v.x = D_09C0AAC8_game_task[self->unkD].x;
+            v.y = D_09C0AACC_game_task[self->unkD].x;
+            v.z = D_09C0AAD0_game_task[self->unkD].x;
             vec_xform(&v, m, &v);
-            self->v50.x = m->r[3].x;
-            self->v50.y = m->r[3].y;
-            self->v50.z = m->r[3].z;
-            vec_add(&self->v50, &v);
+            self->unk50[0] = m->r[3].x;
+            self->unk50[1] = m->r[3].y;
+            self->unk50[2] = m->r[3].z;
+            vec_add((Vec *)self->unk50, &v);
         }
         break;
     case 1:
-        if (self->kind == 15) {
+        if (self->unkD == 15) {
             if (++sub->count >= 0x26) {
                 return 1;
             }
-        } else if (self->kind == 16) {
+        } else if (self->unkD == 16) {
             if (++sub->count >= 0x2E) {
                 return 1;
             }
@@ -183,13 +167,13 @@ s32 func_09B943B0_game_task(Obj *self) {
     }
     for (i = 0; i < n; i++, p++) {
         p->life++;
-        switch (self->state) {
+        switch (self->unk8A) {
         case 0:
             func_09B9AE38_game_task(self, p, prev, m, &sub->part[0].v80, 1);
             prev = p;
             step = p->step;
             p->ang += step;
-            vec_copy(&p->pos, &self->pos);
+            vec_copy(&p->pos, (Vec *)self->unk40);
             moved = 1;
             break;
         case 1:
@@ -235,8 +219,8 @@ s32 func_09B943B0_game_task(Obj *self) {
         }
     }
     if (moved != 0) {
-        if (self->time % 10 == 0) {
-            func_09ACB3E0_game_task((UnkObj_A *)owner, 0x42, D_089AA1C8[owner->unk1E8], func_08866284((UnkObj_A *)owner), 0, &self->pos, 3);
+        if (*(s16 *)&self->unkC2 % 10 == 0) {
+            func_09ACB3E0_game_task((UnkObj_A *)owner, 0x42, D_089AA1C8[owner->unk1E8], func_08866284((UnkObj_A *)owner), 0, (Vec *)self->unk40, 3);
         }
     }
     return 0;

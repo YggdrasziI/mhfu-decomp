@@ -20,72 +20,47 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0x24];
-    u8 b24;
-    char pad25[4];
-    u8 b29;
-    char pad2A[0xE];
-    s16 h38;
-    char pad3A[7];
-    u8 b41;
-    char pad42[2];
-    char *obj;
-    s32 flags;
-    PMF pm;
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
-static inline bool test_flag(Obj *o) {
-    return (o->flags & 2) != 0;
+static inline bool test_flag(Unk09D19760_19030_0 *o) {
+    return (o->unk48 & 2) != 0;
 }
 
-void func_09C89D88_game_sub(Obj *o) {
+void func_09C89D88_game_sub(Unk09D19760_19030_0 *o) {
     if (!test_flag(o) == false) {
-        PMF pm = &C::v7;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
         return;
     }
-    u8 k = o->b24;
+    u8 k = o->unk24;
     if (k == 0) {
-        o->b29 = 0;
-        o->h38 = 0xF;
+        o->unk29 = 0;
+        o->unk38 = 0xF;
     } else if (k == 1) {
-        o->b29 = 3;
-        o->h38 = 0;
+        o->unk29 = 3;
+        o->unk38 = 0;
     } else if (k == 2) {
-        o->b29 = 2;
-        o->h38 = 0;
+        o->unk29 = 2;
+        o->unk38 = 0;
     }
-    o->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x13, 0);
-    if (o->obj != 0) {
-        o->obj[0x20] = 0;
-        o->b41 = 1;
-        func_09C56DF8_game_sub(o->obj, o);
+    *(char **)&o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x13, 0);
+    if (((char *)o->unk44) != 0) {
+        ((char *)o->unk44)[0x20] = 0;
+        o->unk41 = 1;
+        func_09C56DF8_game_sub(((char *)o->unk44), o);
     }
-    PMF pm2 = &C::v6;
+    PMF pm2 = &Unk09D19760_19030_0::vfunc_20;
     if (pm2) {
-        o->pm = pm2;
+        o->unk4C = pm2;
     }
 }
 

@@ -53,34 +53,34 @@ static inline void rotate(Vec *v, Vec *dst, Mtx *m) {
     }
 }
 
-static inline void grow(char *o) {
+static inline void grow(Unk09C18FD0_502C *o) {
     u8 n;
     f32 x;
 
-    n = *(u8 *)(o + 0x2A);
+    n = o->unk2A;
     if (n > 0) {
         x = 1.125f;
         x = x * (f32)(u32)n;
         if (x > 255.0f) {
             x = 255.0f;
         }
-        *(u8 *)(o + 0x2A) = (u32)x;
+        o->unk2A = (u32)x;
     }
 }
 
-void func_09B6AFE8_game_task(char *o) {
+void func_09B6AFE8_game_task(Unk09C18FD0_502C *o) {
     Vec v;
     Vec r;
     char *owner;
     Ent *t;
 
-    owner = *(char **)(o + 0x10);
-    switch (*(u8 *)(o + 0xD)) {
+    owner = ((char *)o->unk10);
+    switch (o->unkD) {
     case 0x12:
-        func_09B67638_game_task((Unk09C18FD0_502C *)o, 0x400);
+        func_09B67638_game_task((Unk09C18FD0_502C *)(char *)o, 0x400);
         break;
     case 8:
-        func_09B67638_game_task((Unk09C18FD0_502C *)o, 0x1010);
+        func_09B67638_game_task((Unk09C18FD0_502C *)(char *)o, 0x1010);
         break;
     case 6:
     case 0xA:
@@ -89,27 +89,27 @@ void func_09B6AFE8_game_task(char *o) {
     case 0xE:
     case 0xF:
     case 0x15:
-        func_09B67638_game_task((Unk09C18FD0_502C *)o, 0x1000);
+        func_09B67638_game_task((Unk09C18FD0_502C *)(char *)o, 0x1000);
         break;
     default:
-        func_09B67638_game_task((Unk09C18FD0_502C *)o, 0);
+        func_09B67638_game_task((Unk09C18FD0_502C *)(char *)o, 0);
         break;
     }
-    func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)*(char **)(o + 0x10), D_09BFDEF0_game_task[*(u8 *)(o + 0xD)], D_09BFDEE8_game_task);
-    *(s32 *)(o + 0x34) = D_09BFDD88_game_task[*(u8 *)(o + 0x26)];
-    *(s32 *)(o + 0x38) = 0;
-    *(u16 *)(o + 0x18) = *(u16 *)(owner + 0x29A);
-    if (D_09BFDF10_game_task[*(u8 *)(o + 0xD)] == 0) {
-        *(u8 *)(o + 0x14) = 0;
+    func_09B674C0_game_task((Unk09C18FD0_502C *)(char *)o, (UnkObj_A *)((char *)o->unk10), D_09BFDEF0_game_task[o->unkD], D_09BFDEE8_game_task);
+    o->unk34 = D_09BFDD88_game_task[o->unk26];
+    o->unk38 = 0;
+    o->unk18 = *(u16 *)(owner + 0x29A);
+    if (D_09BFDF10_game_task[o->unkD] == 0) {
+        o->unk14 = 0;
     }
-    switch (*(u8 *)(o + 0xD)) {
+    switch (o->unkD) {
     default:
         if (*(u16 *)(owner + 0x324) == 0x1A1) {
             t = D_09BFE048_game_task;
         } else {
             t = D_09BFE060_game_task;
         }
-        *(f32 *)(o + 0xB4) = -0.8f;
+        o->unkB0[1] = -0.8f;
         break;
     case 0xC:
     case 0xD:
@@ -117,34 +117,34 @@ void func_09B6AFE8_game_task(char *o) {
     case 0xF:
     case 0x15:
         t = D_09BFE078_game_task;
-        *(f32 *)(o + 0xB4) = -0.04f;
+        o->unkB0[1] = -0.04f;
         break;
     }
     v.x = 0.0f;
     v.y = 0.0f;
-    v.z = t[*(u8 *)(o + 0x8B)].a;
+    v.z = t[o->unk8B].a;
     v.w = 0.0f;
-    *(u8 *)(o + 0x8A) = 0;
+    o->unk8A = 0;
     if (func_088D6A1C((UnkObj_A *)owner, 0x2E) == 1) {
         v.z *= 1.5f;
-        *(u8 *)(o + 0x8A) |= 2;
+        o->unk8A |= 2;
     }
     if (func_088D6A1C((UnkObj_A *)owner, 0x43) == 1) {
-        *(u8 *)(o + 0x8A) |= 4;
+        o->unk8A |= 4;
         grow(o);
     }
     if (func_088D6A54((UnkObj_A *)owner, 9) == 1) {
-        *(u8 *)(o + 0x8A) |= 4;
+        o->unk8A |= 4;
         grow(o);
     }
     rotate(&v, &r, (Mtx *)(owner + 0x10));
-    *(f32 *)(o + 0xA0) = 2.0f * r.x;
-    *(f32 *)(o + 0xA4) = 2.0f * t[*(u8 *)(o + 0x8B)].b;
-    *(f32 *)(o + 0xA8) = 2.0f * r.z;
-    *(f32 *)(o + 0xB0) = 0.0f;
-    *(f32 *)(o + 0xB8) = 0.0f;
+    o->unkA0[0] = 2.0f * r.x;
+    o->unkA0[1] = 2.0f * t[o->unk8B].b;
+    o->unkA0[2] = 2.0f * r.z;
+    o->unkB0[0] = 0.0f;
+    o->unkB0[2] = 0.0f;
     if (func_088D6A54((UnkObj_A *)owner, 0x19)) {
-        *(u8 *)(o + 0x1E) <<= 1;
+        o->unk1E <<= 1;
     }
-    *(u8 *)(o + 0x8B) = 0;
+    o->unk8B = 0;
 }

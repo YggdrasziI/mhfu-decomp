@@ -40,8 +40,7 @@ typedef struct Mtx {
 typedef struct F2 { f32 a, b; } F2;
 typedef struct F3 { f32 a, b, c; } F3;
 
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Ent {
     char *obj;
@@ -55,26 +54,6 @@ typedef struct Ent {
     s16 h3E;
 } Ent;
 
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    Vec pos;
-    char pad20[4];
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    u8 b2A;
-    u8 b2B;
-    char pad2C[0xC];
-    s16 h38;
-    u16 h3A;
-    f32 f3C;
-    char pad40[0xC];
-    PMF pm;
-    char pad58[8];
-    Ent ent[1];
-} Obj;
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
@@ -87,7 +66,7 @@ extern f32 D_09CE9CC8_game_sub;
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Obj *v);
+extern void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 extern s32 __ptmf_test(f32 *);
 
 static inline void vec_xform(Vec *src, Vec *dst, Mtx *m) {
@@ -220,7 +199,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void func_09C69BF8_game_sub(Obj *o) {
+void func_09C69BF8_game_sub(Unk09D19760_19030_0 *o) {
     F3 pm;
     Vec src;
     Vec dst;
@@ -232,36 +211,36 @@ void func_09C69BF8_game_sub(Obj *o) {
     f32 a;
     u8 kind;
 
-    owner = o->owner;
-    e = o->ent;
-    o->b29 = 0;
-    o->h38 = 0;
-    kind = o->kind;
+    owner = ((char *)o->unkC);
+    e = (Ent *)((char *)o + 0x60);
+    o->unk29 = 0;
+    o->unk38 = 0;
+    kind = o->unk24;
     n = D_09CE9CA0_game_sub[kind];
     switch (kind) {
     case 0:
-        m = func_08865F68((UnkObj_A *)owner, *(s16 *)(D_09CE9BF0_game_sub + o->b2B * 32));
+        m = func_08865F68((UnkObj_A *)owner, *(s16 *)(D_09CE9BF0_game_sub + o->unk2B * 32));
         src.w = 1.0f;
         src.z = 1.0f;
         src.y = 0.0f;
         src.x = 0.0f;
         vec_xform(&src, &dst, m);
         a = atan2_vfpu(-(dst.z - m->m[14]), dst.x - m->m[12]);
-        o->h3A = (u16)(s32)(0.5f + 65536.0f * a / 6.2831855f) + 0x4000;
-        o->pos.x = m->m[12];
-        o->pos.y = *(f32 *)(owner + 0x2CC);
-        o->pos.z = m->m[14];
+        o->unk3A = (u16)(s32)(0.5f + 65536.0f * a / 6.2831855f) + 0x4000;
+        o->unk10[0] = m->m[12];
+        o->unk10[1] = *(f32 *)(owner + 0x2CC);
+        o->unk10[2] = m->m[14];
         break;
     }
     for (i = 0; i < n; i++) {
         e->h38 = i;
         e->h3A = 0;
-        e->f34 = o->f3C;
-        switch (o->kind) {
+        e->f34 = o->unk3C;
+        switch (o->unk24) {
         case 0:
             e->h3C = func_088900C4(D_08A631A0, 1);
             e->h3E = (u8)func_088900C4(D_08A631A0, 1) - 0x80;
-            vec_copy(&o->pos, &e->pos);
+            vec_copy((Vec *)o->unk10, &e->pos);
             break;
         }
         e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 10, 0);
@@ -275,7 +254,7 @@ void func_09C69BF8_game_sub(Obj *o) {
     pm.b = D_09CE9CC0_game_sub.b;
     pm.c = D_09CE9CC8_game_sub;
     if (__ptmf_test((f32 *)&pm) != 0) {
-        o->pm = *(PMF *)&pm;
+        o->unk4C = *(PMF *)&pm;
     }
 }
 

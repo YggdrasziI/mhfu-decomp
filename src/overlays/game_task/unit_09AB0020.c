@@ -19,18 +19,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *ent;
-    Vec pos;
-} Obj;
-
 extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C31FD0(Unk09D19760 *, u8);
-extern void func_09C56ED8(Obj *);
+extern Unk09D19760_19030_0 *func_09C31FD0(Unk09D19760 *, u8);
+extern void func_09C56ED8(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -40,20 +32,20 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 void func_09AB0020_game_task(Unk09AC46B0 *ent, Vec *v) {
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C31FD0(D_09D19760, ent->unk1E8);
         if (o != 0) {
-            func_09C56ED8(o);
-            o->ent = (char *)ent;
-            vec_copy(v, &o->pos);
+            func_09C56ED8((Unk09D19760_19030_0 *)o);
+            *(char **)&o->unkC = (char *)ent;
+            vec_copy(v, (Vec *)o->unk10);
             g = D_09D19760;
-            o->prev = 0;
-            o->next = 0;
+            o->unk8 = 0;
+            o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->next = (Obj *)g->unk19030.unk0;
+                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
                 g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
             g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;

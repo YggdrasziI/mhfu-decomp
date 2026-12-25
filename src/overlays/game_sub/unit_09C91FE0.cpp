@@ -1,6 +1,7 @@
 /* unit_09C91FE0: 0x09C91FE0-0x09C92268, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C91FE0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 
@@ -29,17 +30,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Rec {
     char *obj;
@@ -56,18 +47,6 @@ typedef struct Rec {
     char pad49[7];
 } Rec;
 
-typedef struct Obj {
-    char pad0[0xC];
-    char *p0C;
-    char pad10[4];
-    f32 f14;
-    char pad18[0x30];
-    s32 flags;
-    PMF pm;
-    char pad58[8];
-    Rec recs[3];
-} Obj;
-
 #pragma optimize_for_size off
 
 extern "C" {
@@ -75,7 +54,7 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *arg0, s32 arg1);
 extern u8 func_08865BAC(UnkObj_A *arg0);
-extern void func_09C922D8_game_sub(Obj *o, Rec *r);
+extern void func_09C922D8_game_sub(Unk09D19760_19030_0 *o, Rec *r);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -84,14 +63,14 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C91FE0_game_sub(Obj *o) {
+void func_09C91FE0_game_sub(Unk09D19760_19030_0 *o) {
     Rec *r;
     s16 i;
     s16 none;
-    char *p0C = o->p0C;
+    char *p0C = ((char *)o->unkC);
 
-    o->flags |= 0x10;
-    r = o->recs;
+    o->unk48 |= 0x10;
+    r = (Rec *)((char *)o + 0x60);
     none = 1;
     for (i = 0; i < 3; i++) {
         if (r->obj != 0) {
@@ -108,10 +87,10 @@ void func_09C91FE0_game_sub(Obj *o) {
                 break;
             case 1:
                 func_09C922D8_game_sub(o, r);
-                if (r->v.y <= o->f14) {
+                if (r->v.y <= o->unk10[1]) {
                     r->state++;
                     r->timer = 100;
-                    r->v.y = o->f14;
+                    r->v.y = o->unk10[1];
                     r->f20 *= 1.8f;
                     r->f28 *= 1.8f;
                     r->f24 = 3.0f + 0.15f * (f32)(func_088900C4(D_08A631A0, 1) & 0x1F);
@@ -132,10 +111,10 @@ void func_09C91FE0_game_sub(Obj *o) {
         }
     }
     if (none != 0 || (u8)func_08865BAC((UnkObj_A *)p0C) == 0) {
-        o->flags &= ~0x10;
-        PMF pm = &C::v7;
+        o->unk48 &= ~0x10;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
     }
 }

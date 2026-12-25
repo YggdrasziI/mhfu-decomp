@@ -12,7 +12,7 @@ typedef int s32;
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern char *func_09C2FA50_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(char *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
 void func_09CA7538_game_sub(s32 arg0, float f) {
     char *p;
@@ -20,7 +20,7 @@ void func_09CA7538_game_sub(s32 arg0, float f) {
 
     p = func_09C2FA50_game_sub(D_09D19760_game_sub);
     if (p != 0) {
-        func_09C56ED8_game_sub(p);
+        func_09C56ED8_game_sub((Unk09D19760_19030_0 *)p);
         *(s32 *)(p + 0xC) = arg0;
         *(float *)(p + 0x6C) = f;
         g = D_09D19760_game_sub;

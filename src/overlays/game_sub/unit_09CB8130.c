@@ -16,7 +16,7 @@ typedef unsigned char u8;
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern char *func_09C30B60_game_sub(Unk09D19760 *p);
-extern void func_09C56ED8_game_sub(char *e);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *e);
 
 void func_09CB8130_game_sub(char *owner)
 {
@@ -26,7 +26,7 @@ void func_09CB8130_game_sub(char *owner)
     if (*(u8 *)(owner + 0x1E8) == 10) {
         e = func_09C30B60_game_sub(D_09D19760_game_sub);
         if (e != 0) {
-            func_09C56ED8_game_sub(e);
+            func_09C56ED8_game_sub((Unk09D19760_19030_0 *)e);
             *(char **)(e + 0xC) = owner;
             *(s32 *)(e + 0x48) |= 4;
             b = D_09D19760_game_sub;

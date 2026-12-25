@@ -13,7 +13,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern void func_09B9DA48_game_task(char *, UnkObj_A *);
+extern void func_09B9DA48_game_task(Unk09C18FD0_502C *, UnkObj_A *);
 
 void func_09B9D6B0_game_task(Unk09C18FD0_502C *p, Unk09A652A0 *o, s32 kind) {
     Unk09C18FD0 *g;
@@ -26,7 +26,7 @@ void func_09B9D6B0_game_task(Unk09C18FD0_502C *p, Unk09A652A0 *o, s32 kind) {
     p->unk10 = (char *)o;
     p->unk66 = o->unk1F4;
     p->unk18 = o->unk29A;
-    func_09B9DA48_game_task((char *)p, (UnkObj_A *)o);
+    func_09B9DA48_game_task(p, (UnkObj_A *)o);
     p->unk75 = 0;
     o->unk33D = 0;
     o->unk3F8 = 0;

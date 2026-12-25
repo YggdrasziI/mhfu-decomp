@@ -22,61 +22,20 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    Vec pos;
-    char pad20[4];
-    u8 kind;
-    char pad25[3];
-    u8 step;
-    char pad29[2];
-    u8 b2B;
-    char *mdl;
-    char *tex;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-    char pad3C[8];
-    char *node;
-    u32 flags;
-    PMF pm;
-    char pad58[8];
-    u16 part;
-    u16 life;
-    char pad64[12];
-    Vec base;
-    Vec speed;
-    Vec scale;
-    Mtx mtx;
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
-extern Obj *func_09C30ED8(Unk09D19760 *);
-extern void func_09C56ED8(Obj *);
-extern u8 func_09AF5210_lobby_task(Obj *);
+extern Unk09D19760_19030_0 *func_09C30ED8(Unk09D19760 *);
+extern void func_09C56ED8(Unk09D19760_19030_0 *);
+extern u8 func_09AF5210_lobby_task(Unk09D19760_19030_0 *);
 
-static inline void store_pm(Obj *o, PMF pm) {
+static inline void store_pm(Unk09D19760_19030_0 *o, PMF pm) {
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -132,11 +91,11 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-static inline void link(Unk09D19760 *g, Obj *o) {
-    o->prev = 0;
-    o->next = 0;
+static inline void link(Unk09D19760 *g, Unk09D19760_19030_0 *o) {
+    o->unk8 = 0;
+    o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        o->next = (Obj *)g->unk19030.unk0;
+        o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
         g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
     g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
@@ -144,29 +103,29 @@ static inline void link(Unk09D19760 *g, Obj *o) {
 }
 
 void func_09AF4958_lobby_task(char *src, s32 joint, u8 kind) {
-    Obj *o;
+    Unk09D19760_19030_0 *o;
 
     o = func_09C30ED8(D_09D19760);
     if (o != 0) {
-        func_09C56ED8(o);
-        o->kind = kind;
-        o->part = 0x17;
-        o->life = 10;
-        mtx_identity(&o->mtx);
+        func_09C56ED8((Unk09D19760_19030_0 *)o);
+        o->unk24 = kind;
+        *(u16 *)((char *)o + 0x60) = 0x17;
+        *(u16 *)((char *)o + 0x62) = 10;
+        mtx_identity((Mtx *)((char *)o + 0xA0));
         {
             Vec pos;
             Vec ofs = {0.0f, 65.0f, 0.0f, 0.0f};
             func_08865F24((UnkObj_A *)src, &pos, joint);
             vec_xform(&ofs, &ofs, (Mtx *)D_089CBBE4->unkC80);
             vec_add(&pos, &ofs, &pos);
-            vec_copy(&pos, &o->base);
-            vec_copy(&pos, &o->pos);
+            vec_copy(&pos, (Vec *)((char *)o + 0x70));
+            vec_copy(&pos, (Vec *)o->unk10);
         }
-        vec_set(&o->scale, 0.0f, 0.0f, 0.0f, 0.0f);
-        vec_set(&o->speed, 0.0f, 0.0f, 0.0f, 0.0f);
+        vec_set((Vec *)((char *)o + 0x90), 0.0f, 0.0f, 0.0f, 0.0f);
+        vec_set((Vec *)((char *)o + 0x80), 0.0f, 0.0f, 0.0f, 0.0f);
         link(D_09D19760, o);
         if (func_09AF5210_lobby_task(o) == 0) {
-            store_pm(o, &C::v7);
+            store_pm(o, &Unk09D19760_19030_0::vfunc_24);
         }
     }
 }

@@ -1,13 +1,15 @@
 /* unit_09B810E0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B810E0_game_task.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_09B81140_game_task(char *);
+extern void func_09B81140_game_task(Unk09C18FD0_502C *);
 
 static inline void copy_q(char *d, char *s) {
     asm {
@@ -16,13 +18,13 @@ static inline void copy_q(char *d, char *s) {
     }
 }
 
-void func_09B810E0_game_task(char *o, char *e, char *pos, s32 kind, s32 arg4, s32 arg5) {
-    *(u8 *)(o + 0xD) = kind;
-    *(u8 *)(o + 0x15) = *(u16 *)(e + 0x1E6);
-    *(char **)(o + 0x10) = e;
-    *(u8 *)(o + 0xF) = *(u8 *)(e + 0x1E9);
-    *(u16 *)(o + 0x18) = arg4;
-    copy_q(o + 0x40, pos);
+void func_09B810E0_game_task(Unk09C18FD0_502C *o, char *e, char *pos, s32 kind, s32 arg4, s32 arg5) {
+    o->unkD = kind;
+    o->unk15 = *(u16 *)(e + 0x1E6);
+    *(char **)&o->unk10 = e;
+    o->unkF = *(u8 *)(e + 0x1E9);
+    o->unk18 = arg4;
+    copy_q((char *)o->unk40, pos);
     func_09B81140_game_task(o);
-    *(u8 *)(o + 0x8A) = arg5;
+    o->unk8A = arg5;
 }

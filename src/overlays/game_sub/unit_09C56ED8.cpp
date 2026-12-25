@@ -11,24 +11,15 @@
 
 typedef int s32;
 typedef unsigned char u8;
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 void func_09C56ED8_game_sub(Unk09D19760_19030_0 *arg0) {
     arg0->unk41 = 0;
     arg0->unk44 = 0;
     arg0->unk48 = 1;
-    PMF pm = &C::v5;
+    PMF pm = &Unk09D19760_19030_0::vfunc_1C;
     if (pm) {
-        *(PMF *)arg0->unk4C = pm;
+        arg0->unk4C = pm;
     }
 }
 }

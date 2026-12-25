@@ -49,40 +49,40 @@ static inline void list_add(Unk09C18FD0 *g, char *p) {
     g->unk5034 += 1;
 }
 
-void func_09B72178_game_task(char *o, Rec *rec, f32 spd) {
+void func_09B72178_game_task(Unk09C18FD0_502C *o, Rec *rec, f32 spd) {
     u8 kind = rec->kind;
     s16 count = rec->count;
     s16 i;
     char *mem;
     char *p;
 
-    func_09B726A0_game_task(o, 0);
+    func_09B726A0_game_task((char *)o, 0);
     for (i = 0; i < count; i++) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x140, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {
             *(u8 *)(p + 0xC) = 6;
             *(u8 *)(p + 0xD) = kind;
-            *(s16 *)(p + 0xC4) = *(s16 *)(o + 0xC4);
-            *(u8 *)(p + 0x15) = *(u16 *)(*(char **)(o + 0x10) + 0x1E6);
-            *(u8 *)(p + 0xF) = *(u8 *)(*(char **)(o + 0x10) + 0x1E9);
-            *(char **)(p + 0x10) = *(char **)(o + 0x10);
-            *(u16 *)(p + 0x66) = *(u16 *)(o + 0x66);
-            *(s32 *)(p + 0x90) = *(s32 *)(o + 0x90);
-            *(s32 *)(p + 0x94) = *(s32 *)(o + 0x94);
-            *(s32 *)(p + 0x98) = *(s32 *)(o + 0x98);
-            *(s32 *)(p + 0x9C) = *(s32 *)(o + 0x9C);
-            *(f32 *)(p + 0x40) = *(f32 *)(o + 0x40);
-            *(f32 *)(p + 0x44) = *(f32 *)(o + 0x44);
-            *(f32 *)(p + 0x48) = *(f32 *)(o + 0x48);
-            *(f32 *)(p + 0x4C) = *(f32 *)(o + 0x4C);
-            *(f32 *)(p + 0xA0) = *(f32 *)(o + 0xA0);
-            *(f32 *)(p + 0xA4) = *(f32 *)(o + 0xA4);
-            *(f32 *)(p + 0xA8) = *(f32 *)(o + 0xA8);
-            *(f32 *)(p + 0xAC) = *(f32 *)(o + 0xAC);
-            *(u16 *)(p + 0xD0) = *(u16 *)(o + 0xD0) * (i * 2 + 1);
+            *(s16 *)(p + 0xC4) = o->unkC4;
+            *(u8 *)(p + 0x15) = *(u16 *)(((char *)o->unk10) + 0x1E6);
+            *(u8 *)(p + 0xF) = *(u8 *)(((char *)o->unk10) + 0x1E9);
+            *(char **)(p + 0x10) = ((char *)o->unk10);
+            *(u16 *)(p + 0x66) = o->unk66;
+            *(s32 *)(p + 0x90) = o->unk90[0];
+            *(s32 *)(p + 0x94) = o->unk90[1];
+            *(s32 *)(p + 0x98) = o->unk90[2];
+            *(s32 *)(p + 0x9C) = o->unk90[3];
+            *(f32 *)(p + 0x40) = o->unk40[0];
+            *(f32 *)(p + 0x44) = o->unk40[1];
+            *(f32 *)(p + 0x48) = o->unk40[2];
+            *(f32 *)(p + 0x4C) = o->unk40[3];
+            *(f32 *)(p + 0xA0) = o->unkA0[0];
+            *(f32 *)(p + 0xA4) = o->unkA0[1];
+            *(f32 *)(p + 0xA8) = o->unkA0[2];
+            *(f32 *)(p + 0xAC) = o->unkA0[3];
+            *(u16 *)(p + 0xD0) = o->unkD0 * (i * 2 + 1);
             *(u8 *)(p + 0x8B) = i;
-            *(u16 *)(p + 0x18) = *(u16 *)(o + 0x18);
+            *(u16 *)(p + 0x18) = o->unk18;
             *(f32 *)(p + 0x11C) = spd;
             list_add(D_09C18FD0_game_task, p);
         }

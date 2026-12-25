@@ -40,7 +40,25 @@ typedef struct Unk09C18FD0_502C_C8 {
 /* The base of the elements of the list (constructor func_09B67078, table D_089BD24C). The classes made from it add
  * fields after it (sizes 0xE0, 0xF0, 0x100, ...); their units keep the raw offsets for these. */
 typedef struct Unk09C18FD0_502C {
+#ifdef __cplusplus
+    virtual void vfunc_08(int);
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14(int);
+    virtual int vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+    virtual void vfunc_28();
+    virtual void vfunc_2C();
+    virtual void vfunc_30();
+    virtual void vfunc_34();
+    virtual void vfunc_38();
+    virtual void vfunc_3C();
+    virtual void vfunc_40();
+#else
     /* 0x0 */ void *unk0; /* table of virtual functions */
+#endif
     /* 0x4 */ struct Unk09C18FD0_502C *unk4; /* next */
     /* 0x8 */ struct Unk09C18FD0_502C *unk8; /* previous */
     /* 0xC */ unsigned char unkC;
@@ -77,11 +95,13 @@ typedef struct Unk09C18FD0_502C {
     /* 0x31 */ unsigned char unk31;
     /* 0x32 */ unsigned char unk32;
     /* 0x33 */ unsigned char unk33;
-    char pad34[0x8];
+    /* 0x34 */ int unk34; /* a pointer in some units */
+    /* 0x38 */ int unk38; /* a pointer in some units */
     /* 0x3C */ unsigned char unk3C;
     char pad3D[0x3];
     /* 0x40 */ float unk40[4]; /* position */
-    char pad50[0x14];
+    /* 0x50 */ float unk50[4];
+    char pad60[0x4];
     /* 0x64 */ unsigned char unk64;
     char pad65[0x1];
     /* 0x66 */ unsigned short unk66;
@@ -94,7 +114,11 @@ typedef struct Unk09C18FD0_502C {
     /* 0x75 */ unsigned char unk75;
     /* 0x76 */ unsigned char unk76;
     char pad77[0x1];
+#ifdef __cplusplus
+    /* 0x78 */ void (Unk09C18FD0_502C::*unk78)();
+#else
     /* 0x78 */ int unk78[3]; /* a pointer to member function in the C++ units */
+#endif
     /* 0x84 */ Unk09C18FD0_50A0 *unk84; /* given back by func_09B66CF8 */
     /* 0x88 */ unsigned char unk88;
     /* 0x89 */ unsigned char unk89;
@@ -106,7 +130,8 @@ typedef struct Unk09C18FD0_502C {
     /* 0xB0 */ float unkB0[4];
     /* 0xC0 */ unsigned short unkC0;
     /* 0xC2 */ unsigned short unkC2;
-    char padC4[0x4];
+    /* 0xC4 */ short unkC4;
+    char padC6[0x2];
     /* 0xC8 */ Unk09C18FD0_502C_C8 **unkC8;
     char padCC[0x4];
     /* 0xD0 */ unsigned short unkD0;
@@ -150,21 +175,45 @@ typedef struct Unk09D19760_19BC0 {
 /* The base of the elements of the list (constructor func_09C56E00, table D_089BDB38). The classes made from it add fields
  * after it (sizes 0x60 to 0x470). */
 typedef struct Unk09D19760_19030_0 {
+#ifdef __cplusplus
+    virtual void vfunc_08(int);
+    virtual void vfunc_0C();
+    virtual void vfunc_10();
+    virtual void vfunc_14();
+    virtual void vfunc_18();
+    virtual void vfunc_1C();
+    virtual void vfunc_20();
+    virtual void vfunc_24();
+#else
     /* 0x0 */ void *unk0; /* table of virtual functions */
+#endif
     /* 0x4 */ struct Unk09D19760_19030_0 *unk4; /* next */
     /* 0x8 */ struct Unk09D19760_19030_0 *unk8; /* previous */
-    char padC[0x14];
+    /* 0xC */ char *unkC;
+    /* 0x10 */ float unk10[4];
     /* 0x20 */ int unk20; /* a number from unk1902C, and the kind in the high byte */
-    char pad24[0x8];
+    /* 0x24 */ unsigned char unk24;
+    char pad25[0x3];
+    /* 0x28 */ unsigned char unk28;
+    /* 0x29 */ unsigned char unk29;
+    /* 0x2A */ unsigned char unk2A;
+    /* 0x2B */ unsigned char unk2B;
     /* 0x2C */ char *unk2C; /* func_09C56EB8 sets these three: often an element of unk19040, unk19460 and unk190A0 */
     /* 0x30 */ char *unk30;
     /* 0x34 */ char *unk34;
-    char pad38[0x9];
+    /* 0x38 */ short unk38;
+    /* 0x3A */ short unk3A;
+    /* 0x3C */ float unk3C;
+    /* 0x40 */ unsigned char unk40;
     /* 0x41 */ unsigned char unk41;
     char pad42[0x2];
-    /* 0x44 */ int unk44;
+    /* 0x44 */ char *unk44;
     /* 0x48 */ int unk48;
+#ifdef __cplusplus
+    /* 0x4C */ void (Unk09D19760_19030_0::*unk4C)();
+#else
     /* 0x4C */ int unk4C[3]; /* a pointer to member function in the C++ units */
+#endif
 } Unk09D19760_19030_0;
 
 /* The list: many units only match when its two members are read as one structure. */

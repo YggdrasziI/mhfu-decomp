@@ -3,6 +3,7 @@
  * Owns its pointer-to-member constant (12 bytes, its .data) at 0x09CE6390
  * (split by splat as D_09CE6390_game_sub + D_09CE6398_game_sub).
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -52,17 +53,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Elem {
     char *target;
@@ -73,27 +64,15 @@ typedef struct Elem {
     char pad24[0xC];
 } Elem;
 
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    char pad10[0x14];
-    u8 mode;
-    char pad25[0x23];
-    s32 flags;
-    PMF pmf;
-    char pad58[8];
-    Elem elems[1];
-} Obj;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s16 D_09CE6360_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864408(float, char *, s32);
-extern void func_09C5B808_game_sub(Obj *o, Vec *v, Elem *e);
-extern void func_09C5B4E8_game_sub(Obj *o, Mtx *m, Elem *e, u8 k);
+extern void func_09C5B808_game_sub(Unk09D19760_19030_0 *o, Vec *v, Elem *e);
+extern void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *o, Mtx *m, Elem *e, u8 k);
 
-void func_09C5B1C0_game_sub(Obj *o) {
+void func_09C5B1C0_game_sub(Unk09D19760_19030_0 *o) {
     char *owner;
     Elem *e;
     s16 i;
@@ -101,13 +80,13 @@ void func_09C5B1C0_game_sub(Obj *o) {
     Mtx m;
     Vec v;
 
-    owner = o->owner;
-    e = o->elems;
-    o->flags &= ~0x10;
-    if (!(bool)(o->flags & 2) == false) {
-        PMF pm = &C::v7;
+    owner = ((char *)o->unkC);
+    e = (Elem *)((char *)o + 0x60);
+    o->unk48 &= ~0x10;
+    if (!(bool)(o->unk48 & 2) == false) {
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pmf = pm;
+            o->unk4C = pm;
         }
         return;
     }
@@ -126,8 +105,8 @@ void func_09C5B1C0_game_sub(Obj *o) {
     end:
         return;
     }
-    o->flags |= 0x10;
-    n = D_09CE6360_game_sub[o->mode];
+    o->unk48 |= 0x10;
+    n = D_09CE6360_game_sub[o->unk24];
     i = 0;
     if (n > 0) do {
         e->flags ^= 1;

@@ -18,31 +18,11 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *ent;
-    Vec pos;
-    char pad20[0x1A];
-    s16 ang;
-    char pad3C[0xC];
-    u32 flags;
-    char pad4C[0x14];
-    s16 h60;
-    s16 h62;
-    s16 h64;
-    char pad66;
-    s8 b67;
-    u8 b68;
-    u8 b69;
-} Obj;
-
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A62C7C *D_08A62C7C;
-extern Obj *func_09C2E100_game_sub(Unk09D19760 *);
+extern Unk09D19760_19030_0 *func_09C2E100_game_sub(Unk09D19760 *);
 extern char *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
-extern void func_09C56ED8_game_sub(Obj *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern u8 func_09AC5770(char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -60,7 +40,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 void func_09C68728_game_sub(char *ent, s16 a, Vec *pos, s16 ang, u8 b, s16 c, u8 d) {
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     char *e;
     Unk09D19760 *g;
 
@@ -69,23 +49,23 @@ void func_09C68728_game_sub(char *ent, s16 a, Vec *pos, s16 ang, u8 b, s16 c, u8
         if (o != 0) {
             e = func_0886DD3C(D_08A62C7C, (UnkObj_A *)ent);
             if (e != 0) {
-                o->b67 = *(s8 *)(e + 4);
+                *(s8 *)((char *)o + 0x67) = *(s8 *)(e + 4);
             }
-            func_09C56ED8_game_sub(o);
-            o->flags |= 4;
-            o->ent = ent;
-            o->h64 = a;
-            o->b68 = b;
-            o->h60 = c;
-            o->h62 = (u8)func_09AC5770(ent);
-            o->b69 = d;
-            vec_set(&o->pos, pos->x, pos->y, pos->z, 0.0f);
-            o->ang = ang + 0x4000;
+            func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
+            o->unk48 |= 4;
+            *(char **)&o->unkC = ent;
+            *(s16 *)((char *)o + 0x64) = a;
+            *(u8 *)((char *)o + 0x68) = b;
+            *(s16 *)((char *)o + 0x60) = c;
+            *(s16 *)((char *)o + 0x62) = (u8)func_09AC5770(ent);
+            *(u8 *)((char *)o + 0x69) = d;
+            vec_set((Vec *)o->unk10, pos->x, pos->y, pos->z, 0.0f);
+            o->unk3A = ang + 0x4000;
             g = D_09D19760_game_sub;
-            o->prev = 0;
-            o->next = 0;
+            o->unk8 = 0;
+            o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->next = (Obj *)g->unk19030.unk0;
+                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
                 g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
             g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;

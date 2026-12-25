@@ -16,95 +16,52 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct Obj;
-typedef void (Obj::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 typedef struct Node {
     char pad0[4];
     s32 flags;      /* 0x04 */
     char pad8[0x18];
     Vec pos;        /* 0x20 */
-    Obj *owner;     /* 0x30 */
+    Unk09C18FD0_502C *owner;     /* 0x30 */
     PMF pm;         /* 0x34 */
 } Node;
-
-struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    char pad4[8];
-    u8 group;       /* 0x0C */
-    u8 kind;        /* 0x0D */
-    char padE[2];
-    char *owner;    /* 0x10 */
-    u8 b14;
-    char pad15[3];
-    u16 id;         /* 0x18 */
-    char pad1A[0x26];
-    Vec pos;        /* 0x40 */
-    char pad50[0x28];
-    PMF pm;         /* 0x78 */
-    Node *node;     /* 0x84 */
-    char pad88;
-    u8 state;       /* 0x89 */
-    u8 b8A;
-    u8 b8B;
-    char pad8C[4];
-    s32 rx;         /* 0x90 */
-    s32 ry;
-    s32 rz;
-    char pad9C[4];
-    f32 scale;      /* 0xA0 */
-    f32 velY;       /* 0xA4 */
-    f32 speed;      /* 0xA8 */
-    char padAC[8];
-    f32 accY;       /* 0xB4 */
-    char padB8[0xA];
-    s16 timer;      /* 0xC2 */
-    s16 hC4;
-};
 
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B671B8_game_task(Obj *);
-extern void func_09B672F8_game_task(Obj *);
-extern void func_09B872E0_game_task(Obj *);
+extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
+extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
+extern void func_09B872E0_game_task(Unk09C18FD0_502C *);
 
-static inline void set_owner(Node *n, Obj *o, PMF pm) {
+static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMF pm) {
     if (o != 0 && pm) {
         n->owner = o;
         n->pm = pm;
     }
 }
 
-static inline void set_pm(Obj *o, PMF pm) {
+static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
     if (pm) {
-        o->pm = pm;
+        o->unk78 = pm;
     }
 }
 
-void func_09B88600_game_task(Obj *o) {
+void func_09B88600_game_task(Unk09C18FD0_502C *o) {
     func_09B872E0_game_task(o);
-    if (o->kind != 8) {
-        o->node = func_09B66C68_game_task(D_09C18FD0_game_task);
-        if (o->node != 0) {
-            set_owner(o->node, o, &Obj::v2);
+    if (o->unkD != 8) {
+        *(Node **)&o->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
+        if (((Node *)o->unk84) != 0) {
+            set_owner(((Node *)o->unk84), o, &Unk09C18FD0_502C::vfunc_10);
         } else {
-            func_09B672F8_game_task(o);
+            func_09B672F8_game_task((Unk09C18FD0_502C *)o);
             return;
         }
     }
-    func_09B671B8_game_task(o);
-    set_pm(o, &Obj::v7);
-    o->v7();
+    func_09B671B8_game_task((Unk09C18FD0_502C *)o);
+    set_pm(o, &Unk09C18FD0_502C::vfunc_24);
+    o->vfunc_24();
 }
 
 }

@@ -15,7 +15,7 @@ typedef float f32;
 extern Unk09D19760 *D_09D19760;
 
 extern char *func_09C31528(Unk09D19760 *p);
-extern void func_09C56ED8(char *e);
+extern void func_09C56ED8(Unk09D19760_19030_0 *e);
 
 static inline void vec_copy(void *dst, void *src) {
     asm {
@@ -31,7 +31,7 @@ void func_09AAD3B0_game_task(void *v, f32 f, char *owner, s32 kind)
 
     e = func_09C31528(D_09D19760);
     if (e != 0) {
-        func_09C56ED8(e);
+        func_09C56ED8((Unk09D19760_19030_0 *)e);
         vec_copy(e + 0x10, v);
         *(f32 *)(e + 0x64) = f;
         *(char **)(e + 0xC) = owner;

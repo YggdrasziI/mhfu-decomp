@@ -4,6 +4,7 @@
  * the unit's .data at 0x09CE5608, 12 bytes) or a position update copied to
  * the owner. C, v0..v7 are placeholder names.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 #pragma optimize_for_size off
 
@@ -20,37 +21,12 @@ typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Pos {
     char pad0[0x10];
     f32 x, y, z;
 } Pos;
-
-typedef struct Obj {
-    char pad0[0x10];
-    f32 x, y, z;
-    char pad1C[0x24 - 0x1C];
-    u8 kind;
-    char pad25[0x38 - 0x25];
-    s16 timer;
-    char pad3A[0x44 - 0x3A];
-    Pos *owner;
-    s32 flags;
-    PMF pm;
-    char pad58[0x60 - 0x58];
-    u8 state;
-} Obj;
 
 extern Unk089CBBE4 *D_089CBBE4;
 
@@ -68,15 +44,15 @@ static inline void vec_xform(Vec *src, Vec *dst, Mtx *m) {
 
 extern "C" {
 
-void func_09C5AA50_game_sub(Obj *o)
+void func_09C5AA50_game_sub(Unk09D19760_19030_0 *o)
 {
     s16 limit;
     s32 t;
     Vec v;
 
-    o->flags |= 0x10;
-    o->timer += 2;
-    switch (o->kind) {
+    o->unk48 |= 0x10;
+    o->unk38 += 2;
+    switch (o->unk24) {
     case 4: limit = 8; break;
     case 5: limit = 0x18; break;
     case 6: limit = 8; break;
@@ -86,31 +62,31 @@ void func_09C5AA50_game_sub(Obj *o)
     case 12: limit = 8; break;
     default: limit = 0x1E; break;
     }
-    t = o->timer;
+    t = o->unk38;
     if (t <= 0) {
         return;
     }
     if (t > limit) {
-        o->flags &= ~0x10;
-        PMF pm = &C::v7;
+        o->unk48 &= ~0x10;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
         return;
     }
-    if (o->owner == 0) {
+    if (((Pos *)o->unk44) == 0) {
         return;
     }
-    switch (o->kind) {
+    switch (o->unk24) {
     case 0:
     case 2:
         if (t >= 0x10) {
-            o->y -= 4.0f;
+            o->unk10[1] -= 4.0f;
         }
         break;
     case 3:
         if (t >= 10) {
-            o->y -= 5.0f;
+            o->unk10[1] -= 5.0f;
         }
         break;
     case 4:
@@ -118,10 +94,10 @@ void func_09C5AA50_game_sub(Obj *o)
         v.x = 0.0f;
         v.y = 0.0f;
         vec_xform(&v, &v, (Mtx *)D_089CBBE4->unkC80);
-        o->owner->x = o->x + v.x;
-        o->owner->y = o->y + v.y;
-        o->owner->z = o->z + v.z;
-        o->state = 7;
+        ((Pos *)o->unk44)->x = o->unk10[0] + v.x;
+        ((Pos *)o->unk44)->y = o->unk10[1] + v.y;
+        ((Pos *)o->unk44)->z = o->unk10[2] + v.z;
+        *(u8 *)((char *)o + 0x60) = 7;
         return;
     case 6:
     case 12:
@@ -129,19 +105,19 @@ void func_09C5AA50_game_sub(Obj *o)
         v.x = 0.0f;
         v.y = 0.0f;
         vec_xform(&v, &v, (Mtx *)D_089CBBE4->unkC80);
-        o->owner->x = o->x + v.x;
-        o->owner->y = o->y + v.y;
-        o->owner->z = o->z + v.z;
-        o->state = 7;
+        ((Pos *)o->unk44)->x = o->unk10[0] + v.x;
+        ((Pos *)o->unk44)->y = o->unk10[1] + v.y;
+        ((Pos *)o->unk44)->z = o->unk10[2] + v.z;
+        *(u8 *)((char *)o + 0x60) = 7;
         return;
     case 8:
-        o->y += -0.4f * t;
+        o->unk10[1] += -0.4f * t;
         break;
     }
-    o->owner->x = o->x;
-    o->owner->y = o->y;
-    o->owner->z = o->z;
-    o->state = 5;
+    ((Pos *)o->unk44)->x = o->unk10[0];
+    ((Pos *)o->unk44)->y = o->unk10[1];
+    ((Pos *)o->unk44)->z = o->unk10[2];
+    *(u8 *)((char *)o + 0x60) = 5;
 }
 
 }

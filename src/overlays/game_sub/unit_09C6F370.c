@@ -22,23 +22,13 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char pad0C[4];
-    Vec pos;
-    char pad20[0x1C];
-    f32 f3C;
-} Obj;
-
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C2E5B0_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(Obj *);
+extern Unk09D19760_19030_0 *func_09C2E5B0_game_sub(Unk09D19760 *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern s16 func_09C74448_game_sub(Vec *, UnkObj_A *, s32, s32);
 extern s32 func_09C74D48_game_sub(char *, Vec *, s32, f32, s32);
-extern void func_09C73858_game_sub(Obj *, UnkObj_A *, s32, s32);
+extern void func_09C73858_game_sub(Unk09D19760_19030_0 *, UnkObj_A *, s32, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -49,22 +39,22 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 void func_09C6F370_game_sub(char *ent, s32 a, s32 b, f32 scale) {
     Vec v;
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         if ((u8)func_09C74D48_game_sub(ent, &v, func_09C74448_game_sub(&v, (UnkObj_A *)ent, a, b), scale, b) != 1) {
             o = func_09C2E5B0_game_sub(D_09D19760_game_sub);
             if (o != 0) {
-                func_09C56ED8_game_sub(o);
-                vec_copy(&v, &o->pos);
+                func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
+                vec_copy(&v, (Vec *)o->unk10);
                 func_09C73858_game_sub(o, (UnkObj_A *)ent, a, b);
-                o->f3C = scale * *(f32 *)(ent + 0x220);
+                o->unk3C = scale * *(f32 *)(ent + 0x220);
                 g = D_09D19760_game_sub;
-                o->prev = 0;
-                o->next = 0;
+                o->unk8 = 0;
+                o->unk4 = 0;
                 if (g->unk19030.unk0 != 0) {
-                    o->next = (Obj *)g->unk19030.unk0;
+                    o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
                     g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
                 }
                 g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;

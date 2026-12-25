@@ -10,17 +10,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Ent {
     char *obj;
@@ -35,25 +25,25 @@ extern s16 D_09CE6360_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, char *v);
-s16 func_09C57000_game_sub(void *arg0, char *arg1);
+s16 func_09C57000_game_sub(Unk09D19760_19030_0 *arg0, char *arg1);
 
-void func_09C5B020_game_sub(char *arg0) {
+void func_09C5B020_game_sub(Unk09D19760_19030_0 *arg0) {
     s16 n;
     Ent *e;
     s16 i;
     char *a;
 
-    a = *(char **)(arg0 + 0xC);
-    *(u8 *)(arg0 + 0x29) = 0;
-    *(u8 *)(arg0 + 0x2A) = 0;
-    *(s16 *)(arg0 + 0x38) = 0;
-    n = D_09CE6360_game_sub[*(u8 *)(arg0 + 0x24)];
-    e = (Ent *)(arg0 + 0x60);
-    if (!(u8)(((*(s32 *)(arg0 + 0x48) & 2) != 0) ^ 1) ||
-        (*(s16 *)(arg0 + 0xC0) = func_09C57000_game_sub(arg0, a)) == -1) {
-        PMF pm = &C::v7;
+    a = ((char *)arg0->unkC);
+    arg0->unk29 = 0;
+    arg0->unk2A = 0;
+    arg0->unk38 = 0;
+    n = D_09CE6360_game_sub[arg0->unk24];
+    e = (Ent *)((char *)arg0 + 0x60);
+    if (!(u8)(((arg0->unk48 & 2) != 0) ^ 1) ||
+        (*(s16 *)((char *)arg0 + 0xC0) = func_09C57000_game_sub(arg0, a)) == -1) {
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            *(PMF *)(arg0 + 0x4C) = pm;
+            arg0->unk4C = pm;
         }
         return;
     }
@@ -62,18 +52,18 @@ void func_09C5B020_game_sub(char *arg0) {
         char *o;
         e->idx = i;
         e->odd = i & 1;
-        e->obj = o = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 3, (*(s32 *)(arg0 + 0x48) & 4) != 0);
+        e->obj = o = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 3, (arg0->unk48 & 4) != 0);
         if (o != 0) {
             o[0x20] = i;
-            func_09C56DF8_game_sub(e->obj, arg0);
+            func_09C56DF8_game_sub(e->obj, (char *)arg0);
         }
         i++;
         e++;
     } while (i < n);
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            *(PMF *)(arg0 + 0x4C) = pm;
+            arg0->unk4C = pm;
         }
     }
 }

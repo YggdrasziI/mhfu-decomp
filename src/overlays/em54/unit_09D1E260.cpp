@@ -20,8 +20,7 @@ typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { f32 m[12]; F3 t; f32 w; } __attribute__((aligned(16))) Mtx;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 struct Sub {
     u8 state;
@@ -33,44 +32,13 @@ struct Sub {
     Vec v10;
 };
 
-struct Obj;
 
 struct Part {
     char pad0[0x10];
     s32 w10;
     char pad14[0x1C];
-    Obj *self;
+    Unk09C18FD0_502C *self;
     F3 draw;
-};
-
-struct Obj {
-    char pad0[0xD];
-    u8 kind;
-    char padE[2];
-    char *owner;
-    char pad14[8];
-    u8 b1C;
-    char pad1D[9];
-    u8 b26;
-    char pad27[0xD];
-    s32 w34;
-    s32 w38;
-    char pad3C[4];
-    Vec pos;
-    char pad50[0x16];
-    u16 ang;
-    char pad68[0x10];
-    F3 step;
-    Part *part;
-    char pad88[2];
-    u8 b8A;
-    char pad8B[0x45];
-    u16 hD0;
-    char padD2[0xE];
-    u8 bE0;
-    char padE1[0xF];
-    Vec vF0;
-    Sub sub;
 };
 
 extern "C" {
@@ -89,11 +57,11 @@ extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern Part *func_09B66C68(Unk09C18FD0 *);
-extern void func_09B67638(Obj *, s32);
-extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);
-extern void func_09B671B8(Obj *);
-extern void func_09B672F8(Obj *);
-extern f32 func_09D1F148_em54(Obj *, u16, u16);
+extern void func_09B67638(Unk09C18FD0_502C *, s32);
+extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
+extern void func_09B671B8(Unk09C18FD0_502C *);
+extern void func_09B672F8(Unk09C18FD0_502C *);
+extern f32 func_09D1F148_em54(Unk09C18FD0_502C *, u16, u16);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -149,7 +117,7 @@ static inline void vec_add_xyz(Vec *v, f32 x, f32 y) {
     v->y += y;
 }
 
-static inline void bind_draw(Part *p, Obj *o, F3 *f) {
+static inline void bind_draw(Part *p, Unk09C18FD0_502C *o, F3 *f) {
     f32 *pf = (f32 *)f;
 
     if (o != 0 && __ptmf_test(pf) != 0) {
@@ -158,7 +126,7 @@ static inline void bind_draw(Part *p, Obj *o, F3 *f) {
     }
 }
 
-static inline void set_draw(Part *p, Obj *o) {
+static inline void set_draw(Part *p, Unk09C18FD0_502C *o) {
     F3 f;
 
     f.a = D_09D37678_em54.a;
@@ -167,18 +135,18 @@ static inline void set_draw(Part *p, Obj *o) {
     bind_draw(p, o, &f);
 }
 
-static inline void set_step(Obj *o) {
+static inline void set_step(Unk09C18FD0_502C *o) {
     F3 f;
 
     f.a = D_09D37688_em54.a;
     f.b = D_09D37688_em54.b;
     f.c = D_09D37690_em54;
     if (__ptmf_test((f32 *)&f) != 0) {
-        *(PMF *)&o->step = *(PMF *)&f;
+        o->unk78 = *(PMF *)&f;
     }
 }
 
-void func_09D1E260_em54(Obj *o) {
+void func_09D1E260_em54(Unk09C18FD0_502C *o) {
     Vec v;
     Mtx m;
     char *owner;
@@ -188,52 +156,52 @@ void func_09D1E260_em54(Obj *o) {
     u8 idx;
     f32 amp;
 
-    owner = o->owner;
-    sub = &o->sub;
-    func_09B67638(o, 0x200);
-    func_09B674C0(o, (UnkObj_A *)owner, 1, D_09D37540_em54);
-    o->w34 = D_09D37508_em54[o->b26];
-    o->w38 = 0;
-    switch (o->kind) {
+    owner = ((char *)o->unk10);
+    sub = (Sub *)((char *)o + 0x100);
+    func_09B67638((Unk09C18FD0_502C *)o, 0x200);
+    func_09B674C0((Unk09C18FD0_502C *)o, (UnkObj_A *)owner, 1, D_09D37540_em54);
+    o->unk34 = D_09D37508_em54[o->unk26];
+    o->unk38 = 0;
+    switch (o->unkD) {
     default:
-        idx = o->b8A;
+        idx = o->unk8A;
         ang = D_09D37548_em54[idx];
         dist = 800.0f;
         amp = 400.0f;
         break;
     case 1:
-        idx = o->b8A;
+        idx = o->unk8A;
         ang = D_09D37568_em54[idx];
         dist = 800.0f;
         amp = 300.0f;
         break;
     case 2:
-        idx = o->b8A;
+        idx = o->unk8A;
         ang = D_09D37568_em54[idx];
         dist = 1800.0f;
         amp = 200.0f;
         break;
     case 3:
-        idx = o->b8A;
+        idx = o->unk8A;
         ang = D_09D37548_em54[idx];
         dist = 400.0f;
         amp = 200.0f;
         break;
     }
-    if (o->bE0 == 1 && idx == 7) {
-        vec_copy(&o->vF0, &o->pos);
-        vec_copy(&o->vF0, &sub->v10);
+    if (*(u8 *)((char *)o + 0xE0) == 1 && idx == 7) {
+        vec_copy((Vec *)((char *)o + 0xF0), (Vec *)o->unk40);
+        vec_copy((Vec *)((char *)o + 0xF0), &sub->v10);
         sub->scale = 0.005f * (90.0f + 20.0f * func_088526B4(D_089CC438));
     } else {
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = dist;
-        vec_rot_y(&v, 6.2831855f * ((ang + 360.0f * (f32)(u32)o->ang / 65536.0f) / 360.0f));
-        vec_add_xyz(&v, amp * func_09D1F148_em54(o, o->hD0 * o->b8A, 8), 0.0f);
-        v.z += amp * func_09D1F148_em54(o, o->hD0 * o->b8A, 0xE);
-        if (o->b8A <= 0) {
-            if (o->kind != 4 && o->kind != 5) {
-                o->b1C += 7;
+        vec_rot_y(&v, 6.2831855f * ((ang + 360.0f * (f32)(u32)o->unk66 / 65536.0f) / 360.0f));
+        vec_add_xyz(&v, amp * func_09D1F148_em54(o, o->unkD0 * o->unk8A, 8), 0.0f);
+        v.z += amp * func_09D1F148_em54(o, o->unkD0 * o->unk8A, 0xE);
+        if (o->unk8A <= 0) {
+            if (o->unkD != 4 && o->unkD != 5) {
+                o->unk1C += 7;
                 mtx_copy(&m, func_08865F68((UnkObj_A *)owner, 1));
             } else {
                 mtx_copy(&m, func_08865F68((UnkObj_A *)owner, 0x11));
@@ -241,18 +209,18 @@ void func_09D1E260_em54(Obj *o) {
                 v.y = 0.0f;
                 v.z = 0.0f;
             }
-            *(F3 *)&o->pos = m.t;
-            vec_copy(&o->pos, &sub->v10);
+            *(F3 *)(Vec *)o->unk40 = m.t;
+            vec_copy((Vec *)o->unk40, &sub->v10);
         } else {
-            vec_copy(&o->pos, &sub->v10);
+            vec_copy((Vec *)o->unk40, &sub->v10);
         }
-        vec_add(&v, &o->pos);
-        if (o->kind == 4) {
+        vec_add(&v, (Vec *)o->unk40);
+        if (o->unkD == 4) {
             sub->scale = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
-            sub->v10.y = o->pos.y = *(f32 *)(o->owner + 0x2CC);
-        } else if (o->kind == 5) {
+            sub->v10.y = o->unk40[1] = *(f32 *)(((char *)o->unk10) + 0x2CC);
+        } else if (o->unkD == 5) {
             sub->scale = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
-            sub->v10.y = o->pos.y = *(f32 *)(o->owner + 0x2CC);
+            sub->v10.y = o->unk40[1] = *(f32 *)(((char *)o->unk10) + 0x2CC);
         } else {
             sub->scale = 0.01f * (100.0f + 20.0f * func_088526B4(D_089CC438));
         }
@@ -260,15 +228,15 @@ void func_09D1E260_em54(Obj *o) {
     sub->state = 0;
     sub->ang = (s32)(0.5f + 65536.0f * (360.0f * func_088526B4(D_089CC438)) / 360.0f);
     sub->b3 = 0;
-    o->part = func_09B66C68(D_09C18FD0);
-    if (o->part != 0) {
-        o->part->w10 = 0;
-        set_draw(o->part, o);
+    *(Part **)&o->unk84 = func_09B66C68(D_09C18FD0);
+    if (((Part *)o->unk84) != 0) {
+        ((Part *)o->unk84)->w10 = 0;
+        set_draw(((Part *)o->unk84), o);
     } else {
-        func_09B672F8(o);
+        func_09B672F8((Unk09C18FD0_502C *)o);
         return;
     }
-    func_09B671B8(o);
+    func_09B671B8((Unk09C18FD0_502C *)o);
     set_step(o);
 }
 

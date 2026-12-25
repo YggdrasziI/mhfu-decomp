@@ -28,19 +28,19 @@ void func_09D1E018_em54(Unk09C18FD0_502C *p, UnkObj_A *o, s32 kind, u8 mode, Vec
     Unk09C18FD0 *g;
     char *n;
 
-    *(u8 *)((char *)p + 0x8A) = 0;
-    *(u8 *)((char *)p + 0x88) = 0;
-    *(u16 *)((char *)p + 0xD0) = o->unk322;
+    p->unk8A = 0;
+    p->unk88 = 0;
+    p->unkD0 = o->unk322;
     *(char **)((char *)p + 0x10) = (char *)o;
-    *(u8 *)((char *)p + 0xC) = 0x27;
-    *(u8 *)((char *)p + 0xD) = kind;
-    *(u8 *)((char *)p + 0xF) = o->unk1E9;
-    *(u16 *)((char *)p + 0x18) = o->unk29A;
+    p->unkC = 0x27;
+    p->unkD = kind;
+    p->unkF = o->unk1E9;
+    p->unk18 = o->unk29A;
     *(u8 *)((char *)p + 0xE0) = mode;
-    *(u8 *)((char *)p + 0x15) = o->unk1E6;
-    *(u16 *)((char *)p + 0x66) = o->unk1F4;
-    if ((u32)(*(u8 *)((char *)p + 0xD) - 4) < 2) {
-        *(s16 *)((char *)p + 0xC2) = 0;
+    p->unk15 = o->unk1E6;
+    p->unk66 = o->unk1F4;
+    if ((u32)(p->unkD - 4) < 2) {
+        p->unkC2 = 0;
     } else {
         *(s16 *)((char *)p + 0xC2) = -7;
     }

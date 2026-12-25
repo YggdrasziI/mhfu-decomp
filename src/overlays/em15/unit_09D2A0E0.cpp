@@ -1,6 +1,7 @@
 /* unit_09D2A0E0: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2A0E0_em15.
  */
+#include "unk_nodes.h"
 #include "unk_monsters.h"
 
 typedef int s32;
@@ -10,8 +11,7 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
@@ -27,30 +27,30 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09D2A0E0_em15(char *o) {
+void func_09D2A0E0_em15(Unk09C18FD0_502C *o) {
     char *e;
     F3 sp14;
     u8 c;
 
-    e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
-    c = *(u8 *)(o + 0xD);
+    e = get_entry(D_09C121B0, o->unk15);
+    c = o->unkD;
     switch (c) {
     case 0x1D:
     case 0x1F:
     case 0x29:
     case 0x2C:
-        *(u8 *)(o + 0x1D) = 99;
+        o->unk1D = 99;
         break;
     }
-    if (*(u16 *)(e + 0x324) == *(s16 *)(o + 0xC2) && *(u8 *)(o + 0x14) != 0) {
+    if (*(u16 *)(e + 0x324) == *(s16 *)&o->unkC2 && o->unk14 != 0) {
         return;
     }
-    *(u8 *)(o + 0x14) = 0;
+    o->unk14 = 0;
     sp14.a = D_09D31430_em15.a;
     sp14.b = D_09D31430_em15.b;
     sp14.c = D_09D31438_em15;
     if (__ptmf_test((f32 *)&sp14) != 0) {
-        *(PMF *)(o + 0x78) = *(PMF *)&sp14;
+        o->unk78 = *(PMF *)&sp14;
     }
 }
 

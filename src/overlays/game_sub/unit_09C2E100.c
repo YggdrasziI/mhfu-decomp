@@ -17,7 +17,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
 extern char *func_09C56EC8_game_sub(s32, char *);
-extern void * func_09C56E00_game_sub(char *);
+extern void * func_09C56E00_game_sub(Unk09D19760_19030_0 *);
 
 static inline char *alloc_obj(void) {
     Unk09D19760 *base = D_09D19760_game_sub;
@@ -27,7 +27,7 @@ static inline char *alloc_obj(void) {
     if (mem != 0) {
         memset(mem, 0, 0x70);
         if ((o = func_09C56EC8_game_sub(0x70, mem)) != 0) {
-            func_09C56E00_game_sub(o);
+            func_09C56E00_game_sub((Unk09D19760_19030_0 *)o);
             *(char **)o = D_089BDCD8;
         }
         if (o == 0) {

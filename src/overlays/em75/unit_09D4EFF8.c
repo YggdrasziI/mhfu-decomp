@@ -39,8 +39,8 @@ void func_09D4EFF8_em75(Unk09C18FD0_502C *p, UnkObj_A *o, Vec *pos, s32 flag, f3
     p->unk10 = (char *)o;
     p->unk66 = o->unk1F4;
     *(f32 *)((char *)p + 0xE0) = scale;
-    vec_copy(pos, (Vec *)((char *)p + 0x40));
-    h = func_09C3DA00(D_09D1A060, (Vec *)((char *)p + 0x40));
+    vec_copy(pos, (Vec *)(p->unk40));
+    h = func_09C3DA00(D_09D1A060, (Vec *)(p->unk40));
     if ((u8)flag == 1) {
         y = *(f32 *)(p->unk10 + 0x2CC);
         if (h > 50.0f + y || h < y - 50.0f) {

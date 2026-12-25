@@ -15,48 +15,30 @@
  * .data, 12 bytes each. C is a placeholder class.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-struct Obj {
-    char pad00[0x24];
-    u8 kind;            /* 0x24 */
-    char pad25[0x13];
-    s16 h38;            /* 0x38 */
-    char pad3A[0xE];
-    u32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-};
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-extern void func_09C9C2E8_game_sub(Obj *);
-extern void func_09C9C4A0_game_sub(Obj *);
+extern void func_09C9C2E8_game_sub(Unk09D19760_19030_0 *);
+extern void func_09C9C4A0_game_sub(Unk09D19760_19030_0 *);
 
-void func_09C9C1D0_game_sub(Obj *o) {
-    if ((u8)!((o->flags & 2) != 0) == 0) {
-        PMF pm = &C::v7;
+void func_09C9C1D0_game_sub(Unk09D19760_19030_0 *o) {
+    if ((u8)!((o->unk48 & 2) != 0) == 0) {
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
         return;
     }
-    o->h38 = 0;
-    switch (o->kind) {
+    o->unk38 = 0;
+    switch (o->unk24) {
     case 0:
     case 0xB:
         func_09C9C2E8_game_sub(o);
@@ -66,9 +48,9 @@ void func_09C9C1D0_game_sub(Obj *o) {
         break;
     }
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
     }
 }

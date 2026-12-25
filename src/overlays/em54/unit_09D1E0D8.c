@@ -57,33 +57,33 @@ static inline void link(char *p) {
     g->unk5034 += 1;
 }
 
-void func_09D1E0D8_em54(char *self, char *src, Vec *pos, u8 step) {
+void func_09D1E0D8_em54(char *self, Unk09C18FD0_502C *src, Vec *pos, u8 step) {
     char *mem;
     char *p;
 
-    if ((u8)func_08865BAC((UnkObj_A *)*(char **)(src + 0x10)) == 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)((char *)src->unk10)) == 0) {
         return;
     }
-    if (*(u8 *)(src + 0xD) >= 5) {
+    if (src->unkD >= 5) {
         return;
     }
     mem = func_08859B44(&D_09C18FD0->unk5000, 0x120, 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
-        *(u8 *)(p + 0xF) = *(u8 *)(src + 0xF);
-        *(u8 *)(p + 0x15) = *(u8 *)(src + 0x15);
-        *(u16 *)(p + 0x18) = *(u16 *)(src + 0x18);
+        *(u8 *)(p + 0xF) = src->unkF;
+        *(u8 *)(p + 0x15) = src->unk15;
+        *(u16 *)(p + 0x18) = src->unk18;
         *(u8 *)(p + 0xC) = 0x27;
-        *(u8 *)(p + 0xD) = *(u8 *)(src + 0xD);
+        *(u8 *)(p + 0xD) = src->unkD;
         *(u8 *)(p + 0x8A) = step;
         *(u8 *)(p + 0x88) = 0;
-        *(char **)(p + 0x10) = *(char **)(src + 0x10);
+        *(char **)(p + 0x10) = ((char *)src->unk10);
         vec_copy(pos, (Vec *)(p + 0x40));
-        *(u16 *)(p + 0xD0) = *(u16 *)(src + 0xD0);
-        *(u16 *)(p + 0x66) = *(u16 *)(src + 0x66);
+        *(u16 *)(p + 0xD0) = src->unkD0;
+        *(u16 *)(p + 0x66) = src->unk66;
         *(u16 *)(p + 0xC2) = 0;
-        *(u8 *)(p + 0xE0) = *(u8 *)(src + 0xE0);
-        vec_copy((Vec *)(src + 0xF0), (Vec *)(p + 0xF0));
+        *(u8 *)(p + 0xE0) = *(u8 *)((char *)src + 0xE0);
+        vec_copy((Vec *)((char *)src + 0xF0), (Vec *)(p + 0xF0));
         link(p);
     }
 }

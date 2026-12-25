@@ -23,7 +23,7 @@ typedef struct {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A631A0 *D_08A631A0;
 extern char *func_09C2E6E8_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(char *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -41,7 +41,7 @@ void func_09C752D0_game_sub(Vec *src, u8 kind, f32 scale) {
     if (o == 0) {
         return;
     }
-    func_09C56ED8_game_sub(o);
+    func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
     *(u8 *)(o + 0x24) = kind;
     *(s32 *)(o + 0xC) = 0;
     *(f32 *)(o + 0x3C) = scale;

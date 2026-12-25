@@ -13,7 +13,7 @@ typedef short s16;
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern char *func_09C2EA90_game_sub(Unk09D19760 *pool);
-extern void func_09C56ED8_game_sub(char *e);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *e);
 
 char *func_09C85698_game_sub(s32 kind, s16 id)
 {
@@ -23,7 +23,7 @@ char *func_09C85698_game_sub(s32 kind, s16 id)
     if (e == 0) {
         return 0;
     }
-    func_09C56ED8_game_sub(e);
+    func_09C56ED8_game_sub((Unk09D19760_19030_0 *)e);
     *(char *)(e + 0x24) = kind;
     *(s16 *)(e + 0x3A) = id;
     {

@@ -16,41 +16,28 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *ent;
-    char pad10[0x14];
-    u8 b24;
-    char pad25[6];
-    u8 b2B;
-    char pad2C[0x10];
-    s32 w3C;
-} Obj;
-
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C2DA20_game_sub(Unk09D19760 *, u8);
-extern void func_09C56ED8_game_sub(Obj *);
+extern Unk09D19760_19030_0 *func_09C2DA20_game_sub(Unk09D19760 *, u8);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
 void func_09C5B8E0_game_sub(char *ent, s32 a) {
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 
     if (ent != 0 && (u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C2DA20_game_sub(D_09D19760_game_sub, *(u8 *)(ent + 0x1E8));
         if (o != 0) {
-            func_09C56ED8_game_sub(o);
-            o->b24 = a;
-            o->ent = ent;
-            o->b2B = *(u8 *)(ent + 0x1E8);
-            o->w3C = 0x3F800000;
+            func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
+            o->unk24 = a;
+            *(char **)&o->unkC = ent;
+            o->unk2B = *(u8 *)(ent + 0x1E8);
+            *(s32 *)&o->unk3C = 0x3F800000;
             g = D_09D19760_game_sub;
-            o->prev = 0;
-            o->next = 0;
+            o->unk8 = 0;
+            o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->next = (Obj *)g->unk19030.unk0;
+                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
                 g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
             g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;

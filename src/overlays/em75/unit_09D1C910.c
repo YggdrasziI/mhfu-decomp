@@ -19,24 +19,10 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    char pad10[0x14];
-    u8 kind;
-    char pad25[0x3F];
-    f32 scale;
-    char pad68[8];
-    Vec v70;
-    Vec v80;
-} Obj;
-
 extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C30090(Unk09D19760 *, u8);
-extern void func_09C56ED8(Obj *);
+extern Unk09D19760_19030_0 *func_09C30090(Unk09D19760 *, u8);
+extern void func_09C56ED8(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -53,42 +39,42 @@ static inline void vec_zero(Vec *dst) {
 }
 
 void func_09D1C910_em75(Unk09AC46B0 *owner, f32 scale, Vec *a, Vec *b) {
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)owner) != 0) {
         o = func_09C30090(D_09D19760, owner->unk1E8);
         if (o != 0) {
-            func_09C56ED8(o);
-            o->owner = (char *)owner;
-            o->scale = scale;
+            func_09C56ED8((Unk09D19760_19030_0 *)o);
+            *(char **)&o->unkC = (char *)owner;
+            *(f32 *)((char *)o + 0x64) = scale;
             switch (owner->unk1E8) {
             case 0x4B:
             case 0x51:
-                o->kind = 0;
+                o->unk24 = 0;
                 break;
             case 0x4C:
-                o->kind = 1;
+                o->unk24 = 1;
                 break;
             case 0x58:
-                o->kind = 2;
+                o->unk24 = 2;
                 break;
             }
             if (a != 0) {
-                vec_copy(&o->v70, a);
+                vec_copy((Vec *)((char *)o + 0x70), a);
             } else {
-                vec_zero(&o->v70);
+                vec_zero((Vec *)((char *)o + 0x70));
             }
             if (b != 0) {
-                vec_copy(&o->v80, b);
+                vec_copy((Vec *)((char *)o + 0x80), b);
             } else {
-                vec_zero(&o->v80);
+                vec_zero((Vec *)((char *)o + 0x80));
             }
             g = D_09D19760;
-            o->prev = 0;
-            o->next = 0;
+            o->unk8 = 0;
+            o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->next = (Obj *)g->unk19030.unk0;
+                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
                 g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
             }
             g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;

@@ -3,25 +3,18 @@
  * Owns the pointer to a virtual member at 0x09D43038 ({0, 0x20, 0} = C::v6),
  * 12 bytes, 8-aligned.
  */
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+#include "unk_nodes.h"
+
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-void func_09D342F0_em54(C *o) {
-    o->v6();
+void func_09D342F0_em54(Unk09D19760_19030_0 *o) {
+    o->vfunc_20();
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            *(PMF *)((char *)o + 0x4C) = pm;
+            o->unk4C = pm;
         }
     }
 }

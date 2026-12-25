@@ -1,6 +1,8 @@
 /* unit_09B6E480: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6E480_game_task.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -9,8 +11,7 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 typedef struct Vec {
     f32 x, y, z, w;
@@ -40,7 +41,7 @@ extern f32 D_09BFEE80_game_task;
 extern s32 __ptmf_test(f32 *);
 extern u8 func_09B72570_game_task(char *);
 extern void func_09B70CA8_game_task(char *);
-extern void func_09B72498_game_task(char *);
+extern void func_09B72498_game_task(Unk09C18FD0_502C *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -66,42 +67,42 @@ SET_STATE(set_E58, D_09BFEE58_game_task, D_09BFEE60_game_task)
 SET_STATE(set_E68, D_09BFEE68_game_task, D_09BFEE70_game_task)
 SET_STATE(set_E78, D_09BFEE78_game_task, D_09BFEE80_game_task)
 
-static inline void move_node2(char *o, Row *row) {
-    if (*(char **)(o + 0x84) != 0) {
-        char *e = o + 0xF0;
+static inline void move_node2(Unk09C18FD0_502C *o, Row *row) {
+    if (((char *)o->unk84) != 0) {
+        char *e = (char *)o + 0xF0;
 
         if (row->b1 == 0x62) {
-            vec_copy((Vec *)(e + 0x10), (Vec *)(*(char **)(o + 0x84) + 0x20));
+            vec_copy((Vec *)(e + 0x10), (Vec *)(((char *)o->unk84) + 0x20));
         } else {
-            vec_copy((Vec *)(o + 0x40), (Vec *)(*(char **)(o + 0x84) + 0x20));
+            vec_copy((Vec *)(o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
         }
-        *(s32 *)(*(char **)(o + 0x84) + 4) &= ~4;
+        *(s32 *)(((char *)o->unk84) + 4) &= ~4;
     }
 }
 
-void func_09B6E480_game_task(char *o) {
+void func_09B6E480_game_task(Unk09C18FD0_502C *o) {
     Row *row;
 
-    if (*(u8 *)(o + 0x3C) != 0) {
-        *(u8 *)(o + 0x14) = 0;
-        set_E58(o);
+    if (o->unk3C != 0) {
+        o->unk14 = 0;
+        set_E58((char *)o);
         return;
     }
-    row = &D_09BFE6E0_game_task[*(u8 *)(o + 0xD)];
-    if (*(u8 *)(o + 0x8B) == 0xFE) {
-        if (func_09B72570_game_task(o) != 0) {
-            set_E68(o);
+    row = &D_09BFE6E0_game_task[o->unkD];
+    if (o->unk8B == 0xFE) {
+        if (func_09B72570_game_task((char *)o) != 0) {
+            set_E68((char *)o);
             return;
         }
     } else {
-        *(s16 *)(o + 0xC2) += 1;
-        if (*(s16 *)(o + 0xC2) > 120) {
-            *(u8 *)(o + 0x1D) = 0;
-            set_E78(o);
+        *(s16 *)&o->unkC2 += 1;
+        if (*(s16 *)&o->unkC2 > 120) {
+            o->unk1D = 0;
+            set_E78((char *)o);
             return;
         }
-        if (*(u8 *)(o + 0x8B) != 0xFF) {
-            func_09B70CA8_game_task(o);
+        if (o->unk8B != 0xFF) {
+            func_09B70CA8_game_task((char *)o);
         } else {
             func_09B72498_game_task(o);
         }

@@ -1,6 +1,7 @@
 /* unit_09B6E730: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6E730_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_monsters.h"
 #include "unk_player.h"
 #include "unk_objects.h"
@@ -14,8 +15,7 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 typedef struct Vec {
     f32 x, y, z, w;
@@ -78,7 +78,7 @@ extern f32 D_09BFEF60_game_task;
 extern s32 __ptmf_test(f32 *);
 extern u8 func_09B72570_game_task(char *);
 extern void func_09B70CA8_game_task(char *);
-extern void func_09B72178_game_task(char *, Rec *, f32);
+extern void func_09B72178_game_task(Unk09C18FD0_502C *, Rec *, f32);
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
 extern void func_09C6BA08(char *, s32, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -293,7 +293,7 @@ void func_09B6E730_game_task(char *o) {
         set_F08(o);
         break;
     case 7:
-        func_09B72178_game_task(o, &D_09BFED48_game_task[row->b23], *(f32 *)(e + 0x2C));
+        func_09B72178_game_task((Unk09C18FD0_502C *)o, &D_09BFED48_game_task[row->b23], *(f32 *)(e + 0x2C));
         *(u8 *)(o + 0x14) = 0;
         set_F18(o);
         goto draw;

@@ -17,7 +17,7 @@ typedef float f32;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2F810_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(char *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
 char *func_09C9C0B8_game_sub(char *a, s32 b, f32 f) {
     char *e;
@@ -30,7 +30,7 @@ char *func_09C9C0B8_game_sub(char *a, s32 b, f32 f) {
     if (e == 0) {
         return 0;
     }
-    func_09C56ED8_game_sub(e);
+    func_09C56ED8_game_sub((Unk09D19760_19030_0 *)e);
     *(char **)(e + 0xC) = a;
     e[0x24] = b;
     *(f32 *)(e + 0x3C) = f;

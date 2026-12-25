@@ -26,7 +26,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C31658(Unk09D19760 *);
-extern void func_09C56ED8(char *);
+extern void func_09C56ED8(Unk09D19760_19030_0 *);
 extern s16 func_09BA06E0_game_task(Vec *, Unk09A652A0 *, s32, s32);
 extern s32 func_09BA07B8_game_task(Vec *, s16, f32);
 extern void func_09BA0758_game_task(char *, Unk09A652A0 *, s32);
@@ -50,7 +50,7 @@ void func_09B9F998_game_task(Unk09A652A0 *ent, s32 a, s32 b) {
     if (o == 0) {
         return;
     }
-    func_09C56ED8(o);
+    func_09C56ED8((Unk09D19760_19030_0 *)o);
     vec_copy(&v, (Vec *)(o + 0x10));
     *(f32 *)(o + 0x3C) = one;
     func_09BA0758_game_task(o, ent, b);

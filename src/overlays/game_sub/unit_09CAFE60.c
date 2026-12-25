@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAFE60_game_sub.
  */
+#include "unk_nodes.h"
 
 /* unit_09CAFE60: func_09CAFE60_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -12,11 +13,11 @@
 typedef int s32;
 typedef short s16;
 
-extern void func_09C56ED8_game_sub(char *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
 void func_09CAFE60_game_sub(char *o)
 {
-    func_09C56ED8_game_sub(o);
+    func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
     *(s16 *)(o + 0x90) = 0;
     *(s16 *)(o + 0x60) = 0;
     *(s32 *)(o + 0xF0) = 0;

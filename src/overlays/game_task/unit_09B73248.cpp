@@ -5,7 +5,7 @@
  * func_09B73288_game_task (tail call to func_09B672F8_game_task).
  * C++ for the virtual calls.
  */
-
+#include "unk_nodes.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -18,7 +18,7 @@ struct Obj {
 
 extern "C" {
 
-extern void func_09B672F8_game_task(s32, s32);
+extern void func_09B672F8_game_task(Unk09C18FD0_502C *, s32);
 
 void func_09B73248_game_task(Obj *obj) {
     obj->vfunc_24();
@@ -37,7 +37,7 @@ void func_09B73278_game_task(Obj *obj) {
 }
 
 void func_09B73288_game_task(s32 arg0, s32 arg1) {
-    func_09B672F8_game_task(arg0, arg1);
+    func_09B672F8_game_task((Unk09C18FD0_502C *)arg0, arg1);
 }
 
 }

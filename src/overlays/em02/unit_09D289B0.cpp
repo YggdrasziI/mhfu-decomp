@@ -1,6 +1,7 @@
 /* unit_09D289B0: module em02 (ULES01213)
  * Bounds (hypothesis): one function, func_09D289B0_em02.
  */
+#include "unk_nodes.h"
 #include "unk_monsters.h"
 
 typedef int s32;
@@ -11,8 +12,7 @@ typedef unsigned int u32;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
@@ -49,39 +49,39 @@ SET_PMF(set_pmf_740, D_09D2C740_em02, D_09D2C748_em02)
 SET_PMF(set_pmf_750, D_09D2C750_em02, D_09D2C758_em02)
 SET_PMF(set_pmf_760, D_09D2C760_em02, D_09D2C768_em02)
 
-void func_09D289B0_em02(char *o) {
+void func_09D289B0_em02(Unk09C18FD0_502C *o) {
     char *e;
 
-    e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
-    switch (*(u8 *)(o + 0xD)) {
+    e = get_entry(D_09C121B0, o->unk15);
+    switch (o->unkD) {
     case 2:
-        *(u8 *)(o + 0x1D) = 99;
+        o->unk1D = 99;
         break;
     }
-    if (*(u8 *)(o + 0xD) == 30) {
-        switch (*(u8 *)(o + 0x8A)) {
+    if (o->unkD == 30) {
+        switch (o->unk8A) {
         case 0:
             if (*(u16 *)(e + 0x324) == 0x40C) {
-                (*(u8 *)(o + 0x8A))++;
-                *(u8 *)(o + 0x1D) = 60;
+                (o->unk8A)++;
+                o->unk1D = 60;
             } else {
-                *(u8 *)(o + 0x1D) = 99;
+                o->unk1D = 99;
             }
             break;
         case 1:
-            if (*(u16 *)(e + 0x324) != 0x40C || *(u8 *)(o + 0x14) == 0) {
-                set_pmf_740(o);
+            if (*(u16 *)(e + 0x324) != 0x40C || o->unk14 == 0) {
+                set_pmf_740((char *)o);
             }
             break;
         }
         if (!(*(u8 *)(e + 0x298) == 3 &&
               (*(u8 *)(e + 0x299) == 12 || *(u8 *)(e + 0x299) == 13 || *(u8 *)(e + 0x299) == 20)) ||
             *(u8 *)(e + 0x298) == 4 || *(u8 *)(e + 0x298) == 5) {
-            set_pmf_750(o);
+            set_pmf_750((char *)o);
         }
     } else {
-        if (*(u16 *)(e + 0x324) != *(s16 *)(o + 0xC2) || *(u8 *)(o + 0x14) == 0) {
-            set_pmf_760(o);
+        if (*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 || o->unk14 == 0) {
+            set_pmf_760((char *)o);
         }
     }
 }

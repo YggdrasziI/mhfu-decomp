@@ -32,16 +32,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 struct Ent {
     char *obj;          /* 0x00 */
@@ -60,55 +51,41 @@ struct Ent {
     s16 h3E;            /* 0x3E */
 };
 
-struct Obj {
-    char pad00[0x10];
-    Vec pos;            /* 0x10 */
-    u32 w20;            /* 0x20 */
-    char pad24[0x14];
-    s16 h38;            /* 0x38 */
-    char pad3A[2];
-    f32 f3C;            /* 0x3C */
-    char pad40[0xC];
-    PMF pm;             /* 0x4C */
-    char pad58[8];
-    Ent ent[10];        /* 0x60 */
-};
-
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 u16 func_088900C4(Unk08A631A0 *, s32);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
-void func_09CB9B38_game_sub(Obj *p) {
+void func_09CB9B38_game_sub(Unk09D19760_19030_0 *p) {
     Ent *e;
     s32 n;
     s16 i;
     f32 k;
 
     k = 70.0f;
-    p->h38 = 0;
-    e = p->ent;
+    p->unk38 = 0;
+    e = (Ent *)((char *)p + 0x60);
     n = 10;
     i = 0;
     do {
-        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (p->w20 & 0xFF000000) >> 24, 0);
+        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (p->unk20 & 0xFF000000) >> 24, 0);
         if (e->obj != 0) {
             e->obj[0x20] = i;
             func_09C56DF8_game_sub(e->obj, p);
             e->h34 = func_088900C4(D_08A631A0, 1) % 3;
             e->h36 = 0;
-            vec_copy(&p->pos, &e->pos);
-            e->f30 = p->f3C * (1.5f * (1.0f + 0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF)));
+            vec_copy((Vec *)p->unk10, &e->pos);
+            e->f30 = p->unk3C * (1.5f * (1.0f + 0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF)));
             if (i < n / 2) {
-                e->f10 = 40.0f * p->f3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
-                e->f14 = p->f3C * (100.0f + k * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / e->f30;
-                e->f18 = 40.0f * p->f3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
+                e->f10 = 40.0f * p->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
+                e->f14 = p->unk3C * (100.0f + k * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / e->f30;
+                e->f18 = 40.0f * p->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
             } else {
-                e->f10 = 80.0f * p->f3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
-                e->f14 = p->f3C * (100.0f + k * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / e->f30;
-                e->f18 = 80.0f * p->f3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
+                e->f10 = 80.0f * p->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
+                e->f14 = p->unk3C * (100.0f + k * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / e->f30;
+                e->f18 = 80.0f * p->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
             }
             e->h38 = func_088900C4(D_08A631A0, 1);
             e->h3A = func_088900C4(D_08A631A0, 1);
@@ -119,9 +96,9 @@ void func_09CB9B38_game_sub(Obj *p) {
         e++;
     } while (i < n);
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            p->pm = pm;
+            p->unk4C = pm;
         }
     }
 }

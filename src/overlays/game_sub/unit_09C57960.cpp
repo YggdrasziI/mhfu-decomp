@@ -6,21 +6,13 @@
  * header). C is a placeholder class; v0..v7 are placeholder names.
  */
 
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Obj {
     char pad0[0x10];
@@ -42,32 +34,22 @@ typedef struct Ent {
     char pad4C[0x14];
 } Ent;
 
-typedef struct Self {
-    char pad0[0x38];
-    s16 timer;
-    char pad3A[0xE];
-    s32 flags;
-    PMF pm;
-    char pad58[8];
-    Ent ent[9];
-} Self;
-
 extern "C" {
-void func_09C57960_game_sub(Self *arg0) {
+void func_09C57960_game_sub(Unk09D19760_19030_0 *arg0) {
     Ent *e;
     s32 i;
 
-    e = arg0->ent;
-    if (arg0->timer++ >= 30) {
-        arg0->flags &= ~0x10;
-        PMF pm = &C::v7;
+    e = (Ent *)((char *)arg0 + 0x60);
+    if (arg0->unk38++ >= 30) {
+        arg0->unk48 &= ~0x10;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            arg0->pm = pm;
+            arg0->unk4C = pm;
         }
         return;
     }
     {
-        arg0->flags |= 0x10;
+        arg0->unk48 |= 0x10;
         for (i = 0; i < 9; i++, e++) {
             e->pos[0] += e->vel[0];
             e->pos[1] += e->vel[1];

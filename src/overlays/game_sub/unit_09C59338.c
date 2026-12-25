@@ -18,7 +18,7 @@ typedef struct {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern char *func_09C2D7B0_game_sub(Unk09D19760 *arg0);
-extern void func_09C56ED8_game_sub(char *e);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *e);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -34,7 +34,7 @@ void func_09C59338_game_sub(s16 a, u8 b, u8 c, Vec *v, f32 f)
 
     o = func_09C2D7B0_game_sub(D_09D19760_game_sub);
     if (o != 0) {
-        func_09C56ED8_game_sub(o);
+        func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
         *(u8 *)(o + 0x24) = b;
         *(s32 *)(o + 0xC) = 0;
         *(f32 *)(o + 0x3C) = f;

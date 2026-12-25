@@ -4,6 +4,7 @@
  * Owns the pointer-to-member constant D_09CE9D10_game_sub {0, 0x24, 0} in
  * its .data.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 /* func_09C6B268_game_sub (game_sub.ovl, ULES01213)
@@ -28,29 +29,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    Vec pos;
-    char pad20[0x18];
-    s16 h38;
-    char pad3A[0xA];
-    char *p44;
-    s32 flags;
-    PMF pm;
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
@@ -63,17 +42,17 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C6B268_game_sub(Obj *o) {
-    if (++o->h38 >= 11 || !(bool)(o->flags & 2) == false) {
-        o->flags &= ~0x10;
-        PMF pm = &C::v7;
+void func_09C6B268_game_sub(Unk09D19760_19030_0 *o) {
+    if (++o->unk38 >= 11 || !(bool)(o->unk48 & 2) == false) {
+        o->unk48 &= ~0x10;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
     } else {
-        o->flags |= 0x10;
-        func_08865F24((UnkObj_A *)o->owner, &o->pos, 10);
-        vec_copy(&o->pos, (Vec *)(o->p44 + 0x10));
+        o->unk48 |= 0x10;
+        func_08865F24((UnkObj_A *)((char *)o->unkC), (Vec *)o->unk10, 10);
+        vec_copy((Vec *)o->unk10, (Vec *)(((char *)o->unk44) + 0x10));
     }
 }
 

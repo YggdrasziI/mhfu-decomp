@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C7AE40_game_sub.
  */
+#include "unk_nodes.h"
 
 /* func_09C7AE40_game_sub: by the mode byte at +0x1E8 of the object at +0xC
  * and its animation id at +0x324, returns a value once the animation at +0x80
@@ -19,8 +20,8 @@ typedef int s32;
 
 extern u8 func_08864408(float, char *, s32);
 
-s32 func_09C7AE40_game_sub(char *arg0) {
-    char *o = *(char **)(arg0 + 0xC);
+s32 func_09C7AE40_game_sub(Unk09D19760_19030_0 *arg0) {
+    char *o = ((char *)arg0->unkC);
 
     switch (*(u8 *)(o + 0x1E8)) {
     case 0xB:

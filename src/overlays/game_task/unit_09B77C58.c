@@ -14,9 +14,9 @@ extern s16 D_09C00F68_game_task[];
 extern char D_09C005C8_game_task[];
 extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 
-void func_09B77C58_game_task(char *p, char *e) {
+void func_09B77C58_game_task(Unk09C18FD0_502C *p, char *e) {
     s16 n;
-    u8 kind = *(u8 *)(p + 0xD);
+    u8 kind = p->unkD;
 
     switch (kind) {
     case 0xC:
@@ -32,8 +32,8 @@ void func_09B77C58_game_task(char *p, char *e) {
         n = 0;
         break;
     default:
-        n = *(u8 *)(p + 0x8B);
+        n = p->unk8B;
         break;
     }
-    func_09B674C0_game_task((Unk09C18FD0_502C *)p, (UnkObj_A *)e, n + D_09C00F68_game_task[kind], D_09C005C8_game_task);
+    func_09B674C0_game_task((Unk09C18FD0_502C *)(char *)p, (UnkObj_A *)e, n + D_09C00F68_game_task[kind], D_09C005C8_game_task);
 }

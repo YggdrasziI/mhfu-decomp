@@ -16,10 +16,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 typedef union Col {
     u32 w;
     struct {
@@ -27,58 +23,14 @@ typedef union Col {
     } c;
 } Col;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char *vt;
-    struct Obj *next;
-    struct Obj *prev;
-    char *ent;          /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[4];
-    u8 kind;            /* 0x24 */
-    char pad25[3];
-    u8 step;            /* 0x28 */
-    char pad29;
-    u8 b2A;
-    u8 b2B;
-    char *mdl;          /* 0x2C */
-    char *anim;         /* 0x30 */
-    char pad34[4];
-    s16 timer;          /* 0x38 */
-    char pad3A[2];
-    f32 f3C;
-    char pad40[4];
-    char *node;         /* 0x44 */
-    s32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-    char pad58[8];
-    u16 h60;
-    u16 h62;
-    char pad64[0xC];
-    Vec base;           /* 0x70 */
-    Vec v80;
-    Vec v90;
-    Vec vA0;
-    char *keys;         /* 0xB0 */
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
 extern Unk09D19760 *D_09D19760;
-extern Obj *func_09C31148(Unk09D19760 *);
-extern void func_09C56ED8(Obj *);
-extern u8 func_09AF71E0_lobby_task(Obj *);
+extern Unk09D19760_19030_0 *func_09C31148(Unk09D19760 *);
+extern void func_09C56ED8(Unk09D19760_19030_0 *);
+extern u8 func_09AF71E0_lobby_task(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -101,40 +53,40 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+static inline void set_pm(Unk09D19760_19030_0 *o) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale, u8 *col) {
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 
     o = func_09C31148(D_09D19760);
     if (o == 0) {
         return;
     }
-    func_09C56ED8(o);
-    o->kind = kind;
-    o->ent = ent;
-    o->step = 0;
-    o->h60 = id;
-    vec_copy(pos, &o->pos);
-    vec_copy(pos, &o->base);
-    vec_set(&o->vA0, scale->x, scale->y, scale->z, 0.0f);
-    o->v80.x = (f32)(u32)col[0];
-    o->v80.y = (f32)(u32)col[1];
-    o->v80.z = (f32)(u32)col[2];
-    vec_set(&o->v90, 0.0f, 0.0f, 0.0f, 0.0f);
-    o->f3C = 0.08726647f;
-    o->keys = 0;
+    func_09C56ED8((Unk09D19760_19030_0 *)o);
+    o->unk24 = kind;
+    *(char **)&o->unkC = ent;
+    o->unk28 = 0;
+    *(u16 *)((char *)o + 0x60) = id;
+    vec_copy(pos, (Vec *)o->unk10);
+    vec_copy(pos, (Vec *)((char *)o + 0x70));
+    vec_set((Vec *)((char *)o + 0xA0), scale->x, scale->y, scale->z, 0.0f);
+    *(f32 *)((char *)o + 0x80) = (f32)(u32)col[0];
+    *(f32 *)((char *)o + 0x84) = (f32)(u32)col[1];
+    *(f32 *)((char *)o + 0x88) = (f32)(u32)col[2];
+    vec_set((Vec *)((char *)o + 0x90), 0.0f, 0.0f, 0.0f, 0.0f);
+    o->unk3C = 0.08726647f;
+    *(char **)((char *)o + 0xB0) = 0;
     g = D_09D19760;
-    o->prev = 0;
-    o->next = 0;
+    o->unk8 = 0;
+    o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        o->next = (Obj *)g->unk19030.unk0;
+        o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
         g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
     g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;

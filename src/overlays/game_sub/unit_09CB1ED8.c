@@ -57,7 +57,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern Obj *func_09C308E0_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(char *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern f32 func_09CB2150_game_sub(f32);
 extern f32 func_09CB2178_game_sub(f32, f32);
 
@@ -107,7 +107,7 @@ void func_09CB1ED8_game_sub(char *owner, u8 kind, u8 b2A, f32 f3C, u8 b360) {
     if (o == 0) {
         return;
     }
-    func_09C56ED8_game_sub((char *)o);
+    func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
     o->owner = owner;
     o->kind = kind;
     o->f3C = f3C;

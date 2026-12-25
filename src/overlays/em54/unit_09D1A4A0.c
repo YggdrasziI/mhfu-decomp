@@ -19,33 +19,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj {
-    char *vt;
-    char *next;
-    char *prev;
-    u8 type;
-    u8 kind;
-    u8 padE;
-    u8 bF;
-    char *owner;
-    u8 pad14;
-    u8 b15;
-    u8 pad16[2];
-    u16 h18;
-    u16 h1A;
-    u8 pad1C[0x24];
-    Vec pos;
-    u8 pad50[0x16];
-    u16 h66;
-    u8 pad68[0x20];
-    u8 b88, b89, b8A, b8B;
-    u8 pad8C[4];
-    s32 angX, angY, angZ, pad9C;
-    Vec vA0;
-    u8 padB0[0x14];
-    s16 hC4;
-} Obj;
-
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern char D_089BEB90;
@@ -75,41 +48,41 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-void func_09D1A4A0_em54(char *o, Obj *s, s32 kind, s32 b8B) {
+void func_09D1A4A0_em54(char *o, Unk09C18FD0_502C *s, s32 kind, s32 b8B) {
     char *mem;
-    Obj *p;
+    Unk09C18FD0_502C *p;
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 
-    if ((s32)(s->h18 == cur_id(D_089CC438)) != 0) {
+    if ((s32)(s->unk18 == cur_id(D_089CC438)) != 0) {
         mem = func_08859B44(&D_09C18FD0->unk5000, 0x2E0, 0x10);
-        p = (Obj *)(mem != 0 ? make(mem) : 0);
+        p = (Unk09C18FD0_502C *)(mem != 0 ? make(mem) : 0);
         if (p != 0) {
-            p->type = 0x1D;
-            p->kind = kind;
-            p->b88 = 0;
-            p->b89 = 0;
-            p->b8A = 0;
-            p->b8B = b8B;
-            p->b15 = s->b15;
-            p->bF = s->bF;
-            p->hC4 = s->hC4;
-            p->owner = s->owner;
-            p->h66 = s->angY;
-            p->angX = s->angX;
-            p->angY = s->angY;
-            p->angZ = s->angZ;
-            p->h18 = s->h18;
-            vec_copy(&s->pos, &p->pos);
-            vec_copy(&s->vA0, &p->vA0);
-            p->h1A = s->h1A;
+            p->unkC = 0x1D;
+            p->unkD = kind;
+            p->unk88 = 0;
+            p->unk89 = 0;
+            p->unk8A = 0;
+            p->unk8B = b8B;
+            p->unk15 = s->unk15;
+            p->unkF = s->unkF;
+            p->unkC4 = s->unkC4;
+            *(char **)&p->unk10 = ((char *)s->unk10);
+            p->unk66 = s->unk90[1];
+            p->unk90[0] = s->unk90[0];
+            p->unk90[1] = s->unk90[1];
+            p->unk90[2] = s->unk90[2];
+            p->unk18 = s->unk18;
+            vec_copy((Vec *)s->unk40, (Vec *)p->unk40);
+            vec_copy((Vec *)s->unkA0, (Vec *)p->unkA0);
+            p->unk1A = s->unk1A;
             g = D_09C18FD0;
             n = g->unk502C;
             if (n == 0) {
                 g->unk502C = (Unk09C18FD0_502C *)p;
             } else {
-                p->next = (void *)n;
-                p->prev = 0;
+                *(char **)&p->unk4 = (void *)n;
+                *(char **)&p->unk8 = 0;
                 g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
                 g->unk502C = (Unk09C18FD0_502C *)p;
             }

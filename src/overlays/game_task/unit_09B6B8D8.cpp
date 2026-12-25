@@ -17,8 +17,7 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-struct Obj;
-typedef void (Obj::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 struct Part {
     s32 w0;
@@ -27,76 +26,8 @@ struct Part {
     s32 w10;        /* 0x10 */
     char pad14[0xC];
     Vec pos;        /* 0x20 */
-    Obj *self;      /* 0x30 */
+    Unk09C18FD0_502C *self;      /* 0x30 */
     PMF draw;       /* 0x34 */
-};
-
-struct Ent {
-    s16 idx;        /* 0x00 */
-    Part *part;     /* 0x04 */
-    s16 h8;
-    s16 hA;
-    s16 hC;
-};
-
-struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    char pad4[9];
-    u8 kind;        /* 0x0D */
-    char padE;
-    u8 bF;
-    char *owner;    /* 0x10 */
-    u8 b14;
-    u8 b15;
-    char pad16[2];
-    u16 id;         /* 0x18 */
-    char pad1A[3];
-    u8 b1D;
-    char pad1E[8];
-    u8 b26;
-    char pad27[0xD];
-    s32 w34;
-    s32 w38;
-    u8 b3C;
-    char pad3D[3];
-    Vec pos;        /* 0x40 */
-    Vec old;        /* 0x50 */
-    char pad60[6];
-    u16 h66;
-    char *target;   /* 0x68 */
-    char pad6C[0xC];
-    PMF step;       /* 0x78 */
-    Part *part;     /* 0x84 */
-    char pad88;
-    u8 b89;
-    u8 b8A;
-    u8 state;       /* 0x8B */
-    char pad8C[4];
-    s32 rx;         /* 0x90 */
-    s32 ry;
-    s32 rz;
-    char pad9C[4];
-    Vec vel;        /* 0xA0 */
-    Vec acc;        /* 0xB0 */
-    char padC0[2];
-    s16 timer;      /* 0xC2 */
-    s16 life;       /* 0xC4 */
-    char padC6[0xA];
-    u16 hD0;
-    char padD2[0xE];
-    Ent ent[2];     /* 0xE0 */
 };
 
 extern "C" {
@@ -105,66 +36,66 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern s32 func_09B67BE8_game_task(Obj *);
+extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern Unk09D1A060 *D_09D1A060;
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Part *);
-extern void func_09B67BB8_game_task(Obj *);
+extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
-extern void func_09C6BA08(Obj *, s32, s32);
+extern void func_09C6BA08(Unk09C18FD0_502C *, s32, s32);
 extern void func_09C6BBE0(Vec *, s32, s32, s32);
 extern void func_09C75620(char *, s32, Vec *, f32);
 extern void func_09C79288(Vec *, s32, s32, f32);
 
-static inline void set_step1(Obj *o) {
-    PMF pm = &Obj::v8;
+static inline void set_step1(Unk09C18FD0_502C *o) {
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
     if (pm) {
-        o->step = pm;
+        o->unk78 = pm;
     }
 }
 
-static inline void set_step2(Obj *o) {
-    PMF pm = &Obj::v8;
+static inline void set_step2(Unk09C18FD0_502C *o) {
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
     if (pm) {
-        o->step = pm;
+        o->unk78 = pm;
     }
 }
 
-static inline void set_step3(Obj *o) {
-    PMF pm = &Obj::v8;
+static inline void set_step3(Unk09C18FD0_502C *o) {
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
     if (pm) {
-        o->step = pm;
+        o->unk78 = pm;
     }
 }
 
-#define IS_LOCAL(o) ((o)->id == D_089CC438->unk6AF0E)
+#define IS_LOCAL(o) ((o)->unk18 == D_089CC438->unk6AF0E)
 
-static inline u8 is_local(Obj *o) {
+static inline u8 is_local(Unk09C18FD0_502C *o) {
     return IS_LOCAL(o);
 }
 
-void func_09B6B8D8_game_task(Obj *o) {
+void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
     f32 y;
 
-    func_09B67BB8_game_task(o);
-    if (o->kind == 1) {
-        o->b1D = 0;
+    func_09B67BB8_game_task((Unk09C18FD0_502C *)o);
+    if (o->unkD == 1) {
+        o->unk1D = 0;
     } else {
-        o->b1D = 0x63;
+        o->unk1D = 0x63;
     }
-    y = func_09C3FB70(D_09D1A060, &o->pos, 0);
-    o->timer++;
-    switch (o->kind) {
+    y = func_09C3FB70(D_09D1A060, (Vec *)o->unk40, 0);
+    (*(s16 *)&o->unkC2)++;
+    switch (o->unkD) {
     case 1: {
-        s16 lim = (o->b8A & 2) ? 8 : 0xD;
+        s16 lim = (o->unk8A & 2) ? 8 : 0xD;
 
-        if (o->timer >= lim) {
+        if (*(s16 *)&o->unkC2 >= lim) {
             if (is_local(o)) {
-                func_09C75620(o->owner, 4, &o->pos, 1.0f);
-                func_08883B54(D_08A62D8C, 1, 0x47, 0, func_09B67BE8_game_task(o), 0, &o->pos, 4, 0, 0, 0);
+                func_09C75620(((char *)o->unk10), 4, (Vec *)o->unk40, 1.0f);
+                func_08883B54(D_08A62D8C, 1, 0x47, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)o->unk40, 4, 0, 0, 0);
             }
             set_step1(o);
             return;
@@ -172,10 +103,10 @@ void func_09B6B8D8_game_task(Obj *o) {
         break;
     }
     case 9:
-        if (o->timer >= 0x10) {
-            func_09B64140_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0xD);
+        if (*(s16 *)&o->unkC2 >= 0x10) {
+            func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0xD);
             if (IS_LOCAL(o)) {
-                func_09C79288(&o->pos, 4, 0, 0.5f);
+                func_09C79288((Vec *)o->unk40, 4, 0, 0.5f);
             }
             set_step2(o);
             return;
@@ -186,17 +117,17 @@ void func_09B6B8D8_game_task(Obj *o) {
     case 0xE:
     case 0xF:
     case 0x15:
-        if (o->state == 0 && o->timer > 0xF) {
-            o->state++;
-            o->acc.y -= 1.0f;
+        if (o->unk8B == 0 && *(s16 *)&o->unkC2 > 0xF) {
+            o->unk8B++;
+            o->unkB0[1] -= 1.0f;
         }
         break;
     }
-    if (o->pos.y <= y) {
-        if (o->pos.y > y - 100.0f) {
-            o->pos.y = y;
+    if (o->unk40[1] <= y) {
+        if (o->unk40[1] > y - 100.0f) {
+            o->unk40[1] = y;
         }
-        switch (o->kind) {
+        switch (o->unkD) {
         case 0:
             func_09C6BA08(o, 1, 0);
             break;
@@ -205,31 +136,31 @@ void func_09B6B8D8_game_task(Obj *o) {
             break;
         case 7:
             if (IS_LOCAL(o)) {
-                func_09C6BBE0(&o->pos, 0, 5, 2);
+                func_09C6BBE0((Vec *)o->unk40, 0, 5, 2);
             }
             break;
         case 0xB:
             if (IS_LOCAL(o)) {
-                func_09C6BBE0(&o->pos, 0, 5, 3);
-                func_09B64140_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0x13);
+                func_09C6BBE0((Vec *)o->unk40, 0, 5, 3);
+                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0x13);
             }
             break;
         case 0x11:
             if (IS_LOCAL(o)) {
-                func_09C6BBE0(&o->pos, 0, 5, 4);
-                func_09B64140_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0x1A);
+                func_09C6BBE0((Vec *)o->unk40, 0, 5, 4);
+                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0x1A);
             }
             break;
         case 0x17:
             if (IS_LOCAL(o)) {
-                func_09C6BBE0(&o->pos, 0, 5, 5);
-                func_09B64140_game_task(D_09C18FD0_game_task, o->owner, &o->pos, 0x24);
+                func_09C6BBE0((Vec *)o->unk40, 0, 5, 5);
+                func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0x24);
             }
             break;
         }
-        o->b14 = 0;
-        func_09B66CF8_game_task(D_09C18FD0_game_task, o->part);
-        o->part = 0;
+        o->unk14 = 0;
+        func_09B66CF8_game_task(D_09C18FD0_game_task, ((Part *)o->unk84));
+        *(Part **)&o->unk84 = 0;
         set_step3(o);
     }
 }

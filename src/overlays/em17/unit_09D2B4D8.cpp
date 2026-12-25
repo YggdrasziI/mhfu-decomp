@@ -3,6 +3,7 @@
  * Owns three pointers to a virtual member at 0x09D31C10, 0x09D31C20 and
  * 0x09D31C30 (each {0, 0x28, 0} = C::v8), 12 bytes, 8-aligned.
  */
+#include "unk_nodes.h"
 #include "unk_monsters.h"
 
 typedef int s32;
@@ -11,18 +12,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
@@ -35,51 +25,51 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09D2B4D8_em17(char *o) {
+void func_09D2B4D8_em17(Unk09C18FD0_502C *o) {
     char *e;
 
-    e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
-    switch (*(u8 *)(o + 0xD)) {
+    e = get_entry(D_09C121B0, o->unk15);
+    switch (o->unkD) {
     case 0xB:
     case 0x1B:
         if (*(u16 *)(e + 0x324) == 0x3F9) {
-            *(u8 *)(o + 0x1D) = 0x3C;
+            o->unk1D = 0x3C;
         }
         if (*(u16 *)(e + 0x324) == 0x3F9 || *(u16 *)(e + 0x324) == 0x44C) {
-            if (*(u8 *)(o + 0x14) != 0 && (u32)(*(u8 *)(e + 0x298) - 4) >= 2) {
+            if (o->unk14 != 0 && (u32)(*(u8 *)(e + 0x298) - 4) >= 2) {
                 return;
             }
         }
-        *(u8 *)(o + 0x14) = 0;
+        o->unk14 = 0;
         {
-            PMF pm = &C::v8;
+            PMF pm = &Unk09C18FD0_502C::vfunc_28;
             if (pm) {
-                *(PMF *)(o + 0x78) = pm;
+                o->unk78 = pm;
             }
         }
         return;
     case 0xC:
     case 0xE:
         if (*(u16 *)(e + 0x324) == 0x457) {
-            *(u8 *)(o + 0x1D) = 0x12;
+            o->unk1D = 0x12;
         }
-        if (*(u8 *)(o + 0x14) == 0 || (u32)(*(u8 *)(e + 0x298) - 4) < 2) {
-            *(u8 *)(o + 0x14) = 0;
+        if (o->unk14 == 0 || (u32)(*(u8 *)(e + 0x298) - 4) < 2) {
+            o->unk14 = 0;
             {
-                PMF pm = &C::v8;
+                PMF pm = &Unk09C18FD0_502C::vfunc_28;
                 if (pm) {
-                    *(PMF *)(o + 0x78) = pm;
+                    o->unk78 = pm;
                 }
             }
         }
         break;
     default:
-        if (*(u16 *)(e + 0x324) != *(s16 *)(o + 0xC2) || *(u8 *)(o + 0x14) == 0) {
-            *(u8 *)(o + 0x14) = 0;
+        if (*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 || o->unk14 == 0) {
+            o->unk14 = 0;
             {
-                PMF pm = &C::v8;
+                PMF pm = &Unk09C18FD0_502C::vfunc_28;
                 if (pm) {
-                    *(PMF *)(o + 0x78) = pm;
+                    o->unk78 = pm;
                 }
             }
         }

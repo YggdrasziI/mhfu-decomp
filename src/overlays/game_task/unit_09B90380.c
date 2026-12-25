@@ -47,50 +47,50 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-static inline void link(char *p) {
+static inline void link(Unk09C18FD0_502C *p) {
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 
     g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        g->unk502C = (Unk09C18FD0_502C *)(char *)p;
     } else {
-        ((Unk09C18FD0_502C *)p)->unk4 = n;
-        ((Unk09C18FD0_502C *)p)->unk8 = 0;
-        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        ((Unk09C18FD0_502C *)(char *)p)->unk4 = n;
+        ((Unk09C18FD0_502C *)(char *)p)->unk8 = 0;
+        g->unk502C->unk8 = (Unk09C18FD0_502C *)(char *)p;
+        g->unk502C = (Unk09C18FD0_502C *)(char *)p;
     }
-    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5030 = (Unk09C18FD0_502C *)(char *)p;
     g->unk5034 += 1;
 }
 
-void func_09B90380_game_task(char *p, UnkObj_A *o, u8 arg2, u8 arg3) {
+void func_09B90380_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, u8 arg2, u8 arg3) {
     Vec v;
     Sub *s;
 
-    *(u8 *)(p + 0xC) = 0x1C;
-    *(u8 *)(p + 0xD) = arg2;
-    *(u8 *)(p + 0x15) = o->unk1E6;
-    *(u8 *)(p + 0xF) = 0;
-    *(u16 *)(p + 0xC2) = 0;
-    *(char **)(p + 0x10) = (char *)o;
-    *(u16 *)(p + 0x18) = o->unk29A;
-    *(s32 *)(p + 0x94) = 0;
-    *(s32 *)(p + 0x98) = 0xF000;
-    func_08865F24((UnkObj_A *)*(char **)(p + 0x10), &v, 0x12);
-    *(f32 *)(p + 0x40) = v.x;
-    *(f32 *)(p + 0x44) = v.y;
-    *(f32 *)(p + 0x48) = v.z;
-    *(f32 *)(p + 0xA0) = 0.0f;
-    *(f32 *)(p + 0xA4) = 0.0f;
-    *(f32 *)(p + 0xA8) = 0.0f;
-    s = (Sub *)(p + 0xE0);
+    p->unkC = 0x1C;
+    p->unkD = arg2;
+    p->unk15 = o->unk1E6;
+    p->unkF = 0;
+    p->unkC2 = 0;
+    *(char **)&p->unk10 = (char *)o;
+    p->unk18 = o->unk29A;
+    p->unk90[1] = 0;
+    p->unk90[2] = 0xF000;
+    func_08865F24((UnkObj_A *)((char *)p->unk10), &v, 0x12);
+    p->unk40[0] = v.x;
+    p->unk40[1] = v.y;
+    p->unk40[2] = v.z;
+    p->unkA0[0] = 0.0f;
+    p->unkA0[1] = 0.0f;
+    p->unkA0[2] = 0.0f;
+    s = (Sub *)((char *)p + 0xE0);
     s->h30 = o->unk1F4;
-    s->f0 = v.y - *(f32 *)(*(char **)(p + 0x10) + 0x204);
+    s->f0 = v.y - *(f32 *)(((char *)p->unk10) + 0x204);
     s->b38 = 0x16;
     s->f10 = 0.0f;
-    switch (*(u8 *)(p + 0xD)) {
+    switch (p->unkD) {
     default:
         *(s32 *)&s->f14 = 0;
         break;
@@ -108,7 +108,7 @@ void func_09B90380_game_task(char *p, UnkObj_A *o, u8 arg2, u8 arg3) {
     s->b4B = arg3;
     s->b4C = 0;
     s->b4A = 0xF;
-    vec_copy(&s->v20, (Vec *)(*(char **)(p + 0x10) + 0x200));
+    vec_copy(&s->v20, (Vec *)(((char *)p->unk10) + 0x200));
     s->b4D = 1;
     link(p);
 }

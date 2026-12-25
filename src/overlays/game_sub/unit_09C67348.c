@@ -34,7 +34,7 @@ typedef struct Obj {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Obj *func_09C2DFC8_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(char *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -56,7 +56,7 @@ void func_09C67348_game_sub(Vec *pos, u8 a, u8 b, Vec *v) {
 
     o = func_09C2DFC8_game_sub(D_09D19760_game_sub);
     if (o != 0) {
-        func_09C56ED8_game_sub((char *)o);
+        func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
         o->unkC = 0;
         o->unk24 = a;
         o->unk2B = b;

@@ -7,8 +7,7 @@ typedef int s32;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
@@ -23,7 +22,7 @@ void func_09B671E8_game_task(Unk09C18FD0_502C *arg0) {
     sp14.b = D_09BFB6E0_game_task.b;
     sp14.c = D_09BFB6E8_game_task;
     if (__ptmf_test((f32 *)&sp14) != 0) {
-        *(PMF *)&arg0->unk78[0] = *(PMF *)&sp14;
+        arg0->unk78 = *(PMF *)&sp14;
     }
 }
 

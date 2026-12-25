@@ -1,4 +1,5 @@
 /* unit_09C57000: func_09C57000_game_sub, overlay game_sub.ovl (ULES01213) */
+#include "unk_nodes.h"
 
 typedef short s16;
 typedef int s32;
@@ -7,7 +8,7 @@ typedef unsigned short u16;
 
 extern s16 D_09CE5440_game_sub[];
 
-s16 func_09C57000_game_sub(void *arg0, char *arg1) {
+s16 func_09C57000_game_sub(Unk09D19760_19030_0 *arg0, char *arg1) {
     s16 n;
     s32 i;
 

@@ -24,17 +24,7 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Rec {
     char *p0;
@@ -52,25 +42,6 @@ typedef struct Rec {
     s16 h44;
     char pad46[0xA];
 } Rec;
-
-typedef struct Obj {
-    char pad00[0xC];
-    char *p0C;
-    Vec v10;
-    char pad20[0x4];
-    u8 b24;
-    char pad25[0x4];
-    u8 b29;
-    u8 b2A;
-    char pad2B[0xD];
-    s16 h38;
-    s16 h3A;
-    f32 f3C;
-    char pad40[0xC];
-    PMF pm;
-    char pad58[0x8];
-    Rec rec[1];
-} Obj;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -100,89 +71,89 @@ extern s16 D_09CF2AC8_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *p, s32 n);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Obj *v);
+extern void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
-void func_09C98900_game_sub(Obj *o) {
+void func_09C98900_game_sub(Unk09D19760_19030_0 *o) {
     Vec off;
     Mtx *m;
     Rec *r;
     s16 i;
     s16 n;
 
-    o->b29 = 0;
-    o->b2A = 0;
-    o->h38 = 0;
-    n = D_09CF3348_game_sub[o->b24];
-    r = o->rec;
-    switch (o->b24) {
+    o->unk29 = 0;
+    o->unk2A = 0;
+    o->unk38 = 0;
+    n = D_09CF3348_game_sub[o->unk24];
+    r = (Rec *)((char *)o + 0x60);
+    switch (o->unk24) {
     case 0:
-        o->h3A = func_088900C4(D_08A631A0, 1);
+        o->unk3A = func_088900C4(D_08A631A0, 1);
     case 1:
-        m = func_08865F68((UnkObj_A *)o->p0C, 10);
+        m = func_08865F68((UnkObj_A *)((char *)o->unkC), 10);
         off.y = 50.0f;
         off.z = 25.0f;
         off.x = 0.0f;
         vec_xform(&off, m, &off);
-        o->v10.x = m->r[3].x + off.x;
-        o->v10.y = m->r[3].y + off.y;
-        o->v10.z = m->r[3].z + off.z;
+        o->unk10[0] = m->r[3].x + off.x;
+        o->unk10[1] = m->r[3].y + off.y;
+        o->unk10[2] = m->r[3].z + off.z;
         break;
     case 2:
-        if (o->p0C == 0) {
+        if (((char *)o->unkC) == 0) {
             break;
         }
-        m = func_08865F68((UnkObj_A *)o->p0C, 11);
+        m = func_08865F68((UnkObj_A *)((char *)o->unkC), 11);
         off.x = -26.4f;
         off.y = 2.8f;
         off.z = 7.7f;
         vec_xform(&off, m, &off);
-        o->v10.x = m->r[3].x + off.x;
-        o->v10.y = m->r[3].y + off.y;
-        o->v10.z = m->r[3].z + off.z;
+        o->unk10[0] = m->r[3].x + off.x;
+        o->unk10[1] = m->r[3].y + off.y;
+        o->unk10[2] = m->r[3].z + off.z;
         break;
     case 3:
     case 4:
     case 7:
         break;
     case 5:
-        m = func_08865F68((UnkObj_A *)o->p0C, 0x14);
+        m = func_08865F68((UnkObj_A *)((char *)o->unkC), 0x14);
         off.y = 40.0f;
         off.x = 0.0f;
         off.z = 0.0f;
         vec_xform(&off, m, &off);
-        o->v10.x = m->r[3].x + off.x;
-        o->v10.y = m->r[3].y + off.y;
-        o->v10.z = m->r[3].z + off.z;
-        o->b29 = (u16)func_088900C4(D_08A631A0, 1) & 3;
-        o->b2A = (u16)func_088900C4(D_08A631A0, 1) & 3;
+        o->unk10[0] = m->r[3].x + off.x;
+        o->unk10[1] = m->r[3].y + off.y;
+        o->unk10[2] = m->r[3].z + off.z;
+        o->unk29 = (u16)func_088900C4(D_08A631A0, 1) & 3;
+        o->unk2A = (u16)func_088900C4(D_08A631A0, 1) & 3;
         break;
     case 6:
-        m = func_08865F68((UnkObj_A *)o->p0C, 0x12);
+        m = func_08865F68((UnkObj_A *)((char *)o->unkC), 0x12);
         off.x = -8.0f;
         off.z = 70.0f;
         off.y = 0.0f;
         vec_xform(&off, m, &off);
-        o->v10.x = m->r[3].x + off.x;
-        o->v10.y = m->r[3].y + off.y;
-        o->v10.z = m->r[3].z + off.z;
+        o->unk10[0] = m->r[3].x + off.x;
+        o->unk10[1] = m->r[3].y + off.y;
+        o->unk10[2] = m->r[3].z + off.z;
         break;
     case 8:
-        m = func_08865F68((UnkObj_A *)o->p0C, 0x14);
+        m = func_08865F68((UnkObj_A *)((char *)o->unkC), 0x14);
         off.y = 40.0f;
         off.x = 0.0f;
         off.z = 0.0f;
         vec_xform(&off, m, &off);
-        o->v10.x = m->r[3].x + off.x;
-        o->v10.y = m->r[3].y + off.y;
-        o->v10.z = m->r[3].z + off.z;
+        o->unk10[0] = m->r[3].x + off.x;
+        o->unk10[1] = m->r[3].y + off.y;
+        o->unk10[2] = m->r[3].z + off.z;
         break;
     }
     for (i = 0; i < n; i++, r++) {
         r->h42 = 0;
-        r->f34 = o->f3C;
-        vec_copy(&o->v10, &r->v20);
+        r->f34 = o->unk3C;
+        vec_copy((Vec *)o->unk10, &r->v20);
         r->h38 = i;
-        switch (o->b24) {
+        switch (o->unk24) {
         case 0:
             r->h42 = D_09CF2AC8_game_sub[i] - 10;
             switch (r->h38) {
@@ -287,9 +258,9 @@ void func_09C98900_game_sub(Obj *o) {
         }
     }
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
     }
 }

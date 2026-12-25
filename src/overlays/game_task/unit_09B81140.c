@@ -12,27 +12,27 @@ typedef float f32;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09B81258_game_task(char *);
 
-static inline void link(char *p) {
+static inline void link(Unk09C18FD0_502C *p) {
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 
     g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        g->unk502C = (Unk09C18FD0_502C *)(char *)p;
     } else {
-        ((Unk09C18FD0_502C *)p)->unk4 = n;
-        ((Unk09C18FD0_502C *)p)->unk8 = 0;
-        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        ((Unk09C18FD0_502C *)(char *)p)->unk4 = n;
+        ((Unk09C18FD0_502C *)(char *)p)->unk8 = 0;
+        g->unk502C->unk8 = (Unk09C18FD0_502C *)(char *)p;
+        g->unk502C = (Unk09C18FD0_502C *)(char *)p;
     }
-    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5030 = (Unk09C18FD0_502C *)(char *)p;
     g->unk5034 += 1;
 }
 
-void func_09B81140_game_task(char *o) {
-    *(u8 *)(o + 0xC) = 9;
-    switch (*(u8 *)(o + 0xD)) {
+void func_09B81140_game_task(Unk09C18FD0_502C *o) {
+    o->unkC = 9;
+    switch (o->unkD) {
     case 0:
     case 2:
     case 7:
@@ -46,9 +46,9 @@ void func_09B81140_game_task(char *o) {
     case 0x29:
     case 0x37:
     case 0x38:
-        func_09B81258_game_task(o);
+        func_09B81258_game_task((char *)o);
         break;
     }
-    *(u8 *)(o + 0x8A) = 0;
+    o->unk8A = 0;
     link(o);
 }

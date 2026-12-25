@@ -49,34 +49,16 @@ struct Ent {
     char pad3A[6];
 };
 
-struct Obj {
-    char pad00[0x10];
-    Vec pos;            /* 0x10 */
-    char pad20[4];
-    u8 kind;            /* 0x24 */
-    char pad25[0x13];
-    s16 h38;            /* 0x38 */
-    s16 h3A;            /* 0x3A */
-    char pad3C[0xC];
-    u32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-    char pad58[8];
-    Ent ent[5];         /* 0x60 */
-    char pad1A0[0x64];
-    PMF pm204;          /* 0x204 */
-    PMF pm210;          /* 0x210 */
-};
-
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A631A0 *D_08A631A0;
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 u16 func_088900C4(Unk08A631A0 *, s32);
-void func_09C6E5D8_game_sub(Obj *obj);
-void func_09C6EE58_game_sub(Obj *obj, s32 a);
+void func_09C6E5D8_game_sub(Unk09D19760_19030_0 *obj);
+void func_09C6EE58_game_sub(Unk09D19760_19030_0 *obj, s32 a);
 
-void func_09C6E2D8_game_sub(Obj *obj) {
+void func_09C6E2D8_game_sub(Unk09D19760_19030_0 *obj) {
     Ent *e;
     s16 i;
     s16 n;
@@ -84,10 +66,10 @@ void func_09C6E2D8_game_sub(Obj *obj) {
     PMF pm2;
     PMF pm3;
 
-    obj->h38 = 0;
-    obj->h3A = 0;
-    e = obj->ent;
-    switch (obj->kind) {
+    obj->unk38 = 0;
+    obj->unk3A = 0;
+    e = (Ent *)((char *)obj + 0x60);
+    switch (obj->unk24) {
     case 5:
     default:
         func_09C6EE58_game_sub(obj, 0);
@@ -98,13 +80,13 @@ void func_09C6E2D8_game_sub(Obj *obj) {
         break;
     }
     for (i = 0; i < n; i++, e++) {
-        switch (obj->kind) {
+        switch (obj->unk24) {
         case 5:
         default:
             e->h32 = i;
             e->h34 = -i * 5;
             e->h36 = func_088900C4(D_08A631A0, 1);
-            vec_copy(&obj->pos, &e->pos2);
+            vec_copy((Vec *)obj->unk10, &e->pos2);
             break;
         case 6:
             e->h32 = i;
@@ -113,10 +95,10 @@ void func_09C6E2D8_game_sub(Obj *obj) {
             e->h38 = (func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;
             e->f2C = 0.3f;
             e->f24 = 1.6 + 0.6f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF));
-            vec_copy(&obj->pos, &e->pos2);
+            vec_copy((Vec *)obj->unk10, &e->pos2);
             break;
         }
-        e->child = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 12, (obj->flags & 4) != 0);
+        e->child = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 12, (obj->unk48 & 4) != 0);
         if (e->child != 0) {
             e->child[0x20] = i;
             func_09C56DF8_game_sub(e->child, obj);
@@ -125,15 +107,15 @@ void func_09C6E2D8_game_sub(Obj *obj) {
     func_09C6E5D8_game_sub(obj);
     pm1 = &C::func_09C6E5D8_game_sub;
     if (pm1) {
-        obj->pm = pm1;
+        *(PMF *)&obj->unk4C = pm1;
     }
     pm2 = &C::func_09C6EB10_game_sub;
     if (pm2) {
-        obj->pm204 = pm2;
+        *(PMF *)((char *)obj + 0x204) = pm2;
     }
     pm3 = &C::func_09C6ED50_game_sub;
     if (pm3) {
-        obj->pm210 = pm3;
+        *(PMF *)((char *)obj + 0x210) = pm3;
     }
 }
 }

@@ -22,26 +22,11 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *ent;
-    Vec pos;
-    char pad20[4];
-    u8 b24;
-    char pad25[5];
-    u8 b2A;
-    u8 b2B;
-    char pad2C[0x10];
-    f32 f3C;
-} Obj;
-
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern Obj *func_09C2EE50_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(Obj *);
+extern Unk09D19760_19030_0 *func_09C2EE50_game_sub(Unk09D19760 *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern s32 func_09C8FBF0_game_sub(UnkObj_A *, Vec *, u8);
 extern s32 func_09C91320_game_sub(Vec *, s16, f32);
 
@@ -77,7 +62,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 void func_09C8A668_game_sub(UnkObj_A *ent, u8 a, u8 b, f32 f) {
     Vec pos;
     Vec v;
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 
     if (ent != 0 && (u8)func_08865BAC(ent) != 0) {
@@ -128,18 +113,18 @@ void func_09C8A668_game_sub(UnkObj_A *ent, u8 a, u8 b, f32 f) {
         if ((u8)func_09C91320_game_sub(&pos, (s16)func_09C8FBF0_game_sub(ent, &pos, a), f) == 0) {
             o = func_09C2EE50_game_sub(D_09D19760_game_sub);
             if (o != 0) {
-                func_09C56ED8_game_sub(o);
-                o->b24 = a;
-                o->f3C = f;
-                o->b2A = 1;
-                o->b2B = b;
-                o->ent = (char *)ent;
-                vec_copy(&pos, &o->pos);
+                func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
+                o->unk24 = a;
+                o->unk3C = f;
+                o->unk2A = 1;
+                o->unk2B = b;
+                *(char **)&o->unkC = (char *)ent;
+                vec_copy(&pos, (Vec *)o->unk10);
                 g = D_09D19760_game_sub;
-                o->prev = 0;
-                o->next = 0;
+                o->unk8 = 0;
+                o->unk4 = 0;
                 if (g->unk19030.unk0 != 0) {
-                    o->next = (Obj *)g->unk19030.unk0;
+                    o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
                     g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
                 }
                 g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;

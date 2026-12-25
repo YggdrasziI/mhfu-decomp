@@ -15,56 +15,38 @@
  * D_09CF5EC0_game_sub). C is a placeholder class.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-struct Obj {
-    char pad00[0x24];
-    u8 kind;            /* 0x24 */
-    char pad25[0x13];
-    s16 timer;          /* 0x38 */
-    char pad3A[0xE];
-    u32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-};
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 extern s16 D_09CF5C08_game_sub[];
 
-extern void func_09C9F1C8_game_sub(Obj *o);
-extern void func_09C9F6D8_game_sub(Obj *o);
+extern void func_09C9F1C8_game_sub(Unk09D19760_19030_0 *o);
+extern void func_09C9F6D8_game_sub(Unk09D19760_19030_0 *o);
 
-void func_09C9F0B8_game_sub(Obj *o) {
+void func_09C9F0B8_game_sub(Unk09D19760_19030_0 *o) {
     s16 lim;
 
-    lim = D_09CF5C08_game_sub[o->kind];
-    o->timer++;
-    if (lim != 1000 && o->timer > lim) {
-        o->flags &= ~0x10;
+    lim = D_09CF5C08_game_sub[o->unk24];
+    o->unk38++;
+    if (lim != 1000 && o->unk38 > lim) {
+        o->unk48 &= ~0x10;
         {
-            PMF pm = &C::v7;
+            PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->pm = pm;
+                o->unk4C = pm;
             }
         }
         return;
     }
-    o->flags |= 0x10;
-    switch (o->kind) {
+    o->unk48 |= 0x10;
+    switch (o->unk24) {
     case 0:
     case 11:
         func_09C9F1C8_game_sub(o);

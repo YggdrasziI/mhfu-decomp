@@ -4,7 +4,7 @@
  * vtable +0x28) and func_09D24890_em07 (tail call to func_09B672F8).
  * C++ for the virtual calls.
  */
-
+#include "unk_nodes.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -17,7 +17,7 @@ struct Obj {
 
 extern "C" {
 
-extern void func_09B672F8(s32, s32);
+extern void func_09B672F8(Unk09C18FD0_502C *, s32);
 
 void func_09D24850_em07(Obj *obj) {
     obj->vfunc_28();
@@ -36,7 +36,7 @@ void func_09D24880_em07(Obj *obj) {
 }
 
 void func_09D24890_em07(s32 arg0, s32 arg1) {
-    func_09B672F8(arg0, arg1);
+    func_09B672F8((Unk09C18FD0_502C *)arg0, arg1);
 }
 
 }

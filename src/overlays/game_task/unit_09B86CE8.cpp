@@ -4,38 +4,27 @@
  * vtable +0x28) and func_09B86D18_game_task (tail call to func_09B672F8_game_task).
  * C++ for the virtual calls.
  */
+#include "unk_nodes.h"
 #pragma exceptions off
-
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-};
 
 extern "C" {
 
-extern void func_09B672F8_game_task(Obj *);
+extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 
-void func_09B86CE8_game_task(Obj *o) {
+void func_09B86CE8_game_task(Unk09C18FD0_502C *o) {
     o->vfunc_24();
 }
 
-void func_09B86CF8_game_task(Obj *o) {
+void func_09B86CF8_game_task(Unk09C18FD0_502C *o) {
     o->vfunc_28();
 }
 
-void func_09B86D08_game_task(Obj *o) {
+void func_09B86D08_game_task(Unk09C18FD0_502C *o) {
     o->vfunc_28();
 }
 
-void func_09B86D18_game_task(Obj *o) {
-    func_09B672F8_game_task(o);
+void func_09B86D18_game_task(Unk09C18FD0_502C *o) {
+    func_09B672F8_game_task((Unk09C18FD0_502C *)o);
 }
 
 }

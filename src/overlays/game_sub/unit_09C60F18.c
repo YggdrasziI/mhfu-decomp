@@ -24,7 +24,7 @@ extern f32 D_09CE8FE8_game_sub[];
 extern UnkRec1D0_A D_09BB89B0[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C647B8_game_sub(UnkObj_A *, s32, s32);
-extern void func_09C56ED8_game_sub(char *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern void func_08865F24(UnkObj_A *, char *, s16);
 extern void func_09C60CA0_game_sub(UnkObj_A *, s32, s32, s32, s32, f32);
 
@@ -35,7 +35,7 @@ void func_09C60F18_game_sub(UnkObj_A *p, s32 a, s32 b) {
     if (p != 0 && (u8)func_08865BAC(p) != 0) {
         o = func_09C647B8_game_sub(p, a, b);
         if (o != 0) {
-            func_09C56ED8_game_sub(o);
+            func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
             *(u8 *)(o + 0x2A) = 2;
             func_08865F24(p, o + 0x10, *(u8 *)(o + 0x2A));
             switch (*(u8 *)(o + 0x24)) {

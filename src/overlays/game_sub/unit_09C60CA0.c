@@ -40,7 +40,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern Obj *func_09C647B8_game_sub(UnkObj_A *, s32, s32);
-extern void func_09C56ED8_game_sub(char *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -70,7 +70,7 @@ void func_09C60CA0_game_sub(UnkObj_A *owner, s32 kind, s32 a2, s32 a3, f32 scale
     if (owner != 0 && (func_08865BAC(owner) & 0xFF)) {
         o = func_09C647B8_game_sub(owner, kind, a2);
         if (o != 0) {
-            func_09C56ED8_game_sub((char *)o);
+            func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
             o->scale = scale;
             func_08865F24(owner, &o->pos, a3);
             if (col != 0) {

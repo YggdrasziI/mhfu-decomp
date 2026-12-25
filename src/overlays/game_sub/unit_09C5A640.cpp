@@ -27,39 +27,7 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;
-    f32 x, y, z;
-    char pad1C[0x24 - 0x1C];
-    u8 mode;
-    char pad25[0x29 - 0x25];
-    u8 b29;
-    u8 b2A;
-    u8 b2B;
-    char pad2C[0x38 - 0x2C];
-    s16 h38;
-    s16 h3A;
-    f32 f3C;
-    char pad40;
-    u8 count;
-    char pad42[2];
-    char *obj;
-    u32 flags;
-    PMF pmf;
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 static inline void vec_xform(Vec *v, Mtx *m) {
     asm {
@@ -79,80 +47,80 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern char *func_0886421C(char *, int);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
-void func_09C5A640_game_sub(Obj *o) {
+void func_09C5A640_game_sub(Unk09D19760_19030_0 *o) {
     Vec v;
     char *r;
 
-    o->h38 = 0;
-    switch (o->mode) {
+    o->unk38 = 0;
+    switch (o->unk24) {
     case 0:
-        o->h38 = -4;
+        o->unk38 = -4;
         break;
     case 2:
         break;
     case 4:
-        o->h3A = func_088900C4(D_08A631A0, 1);
+        o->unk3A = func_088900C4(D_08A631A0, 1);
         break;
     case 5:
-        o->f3C *= 0.8f + 0.0004000000189989805f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
+        o->unk3C *= 0.8f + 0.0004000000189989805f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
         break;
     case 7:
-        o->f3C *= 0.8f + 0.0004000000189989805f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
-        o->h3A = func_088900C4(D_08A631A0, 1);
+        o->unk3C *= 0.8f + 0.0004000000189989805f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
+        o->unk3A = func_088900C4(D_08A631A0, 1);
         break;
     case 6:
-        o->b2A = func_088900C4(D_08A631A0, 1) % 3;
+        o->unk2A = func_088900C4(D_08A631A0, 1) % 3;
         break;
     case 8:
         v.x = 0.010000000707805157f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
         v.y = 5.0f + 0.010000000707805157f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
         v.z = 0.0f;
-        r = func_0886421C(o->owner + 0x80, o->b29);
+        r = func_0886421C(((char *)o->unkC) + 0x80, o->unk29);
         vec_xform(&v, (Mtx *)(r + 0xD0));
-        o->x = *(f32 *)(r + 0x100);
-        o->y = *(f32 *)(r + 0x104);
-        o->z = *(f32 *)(r + 0x108);
-        o->x += v.x;
-        o->y += v.y;
-        o->z += v.z;
+        o->unk10[0] = *(f32 *)(r + 0x100);
+        o->unk10[1] = *(f32 *)(r + 0x104);
+        o->unk10[2] = *(f32 *)(r + 0x108);
+        o->unk10[0] += v.x;
+        o->unk10[1] += v.y;
+        o->unk10[2] += v.z;
         break;
     case 9:
     case 10:
     case 11:
-        if (o->b29 & 1) {
-            o->h38 = -8;
+        if (o->unk29 & 1) {
+            o->unk38 = -8;
         }
-        o->b2A = func_088900C4(D_08A631A0, 1) >> 8;
-        o->b2B = func_088900C4(D_08A631A0, 1) >> 8;
-        o->h3A = func_088900C4(D_08A631A0, 1);
+        o->unk2A = func_088900C4(D_08A631A0, 1) >> 8;
+        o->unk2B = func_088900C4(D_08A631A0, 1) >> 8;
+        o->unk3A = func_088900C4(D_08A631A0, 1);
         break;
     case 12:
-        o->f3C = 2.0f;
+        o->unk3C = 2.0f;
     case 1:
     case 3:
     default:
-        o->b2A = func_088900C4(D_08A631A0, 1) >> 8;
-        o->b2B += (u8)(((func_088900C4(D_08A631A0, 1) & 0xFFF) - 0x800) >> 8);
-        o->h3A += (s16)((func_088900C4(D_08A631A0, 1) & 0xFFF) - 0x800);
+        o->unk2A = func_088900C4(D_08A631A0, 1) >> 8;
+        o->unk2B += (u8)(((func_088900C4(D_08A631A0, 1) & 0xFFF) - 0x800) >> 8);
+        o->unk3A += (s16)((func_088900C4(D_08A631A0, 1) & 0xFFF) - 0x800);
         break;
     }
-    o->obj = r = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 2, 0);
+    *(char **)&o->unk44 = r = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 2, 0);
     if (r == 0) {
-        o->flags &= ~0x10;
-        PMF pm = &C::v7;
+        o->unk48 &= ~0x10;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pmf = pm;
+            o->unk4C = pm;
         }
         return;
     }
-    o->count = 1;
-    func_09C56DF8_game_sub(o->obj, o);
+    o->unk41 = 1;
+    func_09C56DF8_game_sub(((char *)o->unk44), o);
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->pmf = pm;
+            o->unk4C = pm;
         }
     }
 }

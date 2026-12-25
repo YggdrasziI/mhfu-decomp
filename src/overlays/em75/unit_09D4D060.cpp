@@ -19,8 +19,7 @@ typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 struct Ent {
     f32 f0, f4, f8, fC;
@@ -33,49 +32,11 @@ struct Ent3 {
     Vec v10;
 };
 
-struct Obj;
 
 struct Part {
     char pad0[0x30];
-    Obj *self;
+    Unk09C18FD0_502C *self;
     F3 draw;
-};
-
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    char pad4[9];
-    u8 kind;
-    char padE[7];
-    u8 b15;
-    char pad16[2];
-    u16 h18;
-    char pad1A[0xC];
-    u8 b26;
-    char pad27[0xD];
-    s32 w34;
-    s32 w38;
-    char pad3C[0x3C];
-    F3 step;
-    Part *part;
-    char pad88[8];
-    s32 angX, angY;
-    char pad98[0x2A];
-    s16 hC2;
-    char padC4[0x1C];
-    u8 bE0;
-    char padE1;
-    s16 hE2;
-    char padE4[4];
-    f32 fE8;
-    f32 fEC;
-    Vec vF0;
-    Vec v100;
-    Vec v110;
-    Vec v120;
-    Vec v130;
-    char pad140[0x10];
-    u8 b150, b151, b152, b153;
 };
 
 extern "C" {
@@ -102,9 +63,9 @@ extern f32 D_09D61D08_em75;
 extern s32 __ptmf_test(f32 *);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern Part *func_09B66C68(Unk09C18FD0 *);
-extern void func_09B67638(Obj *, s32);
-extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);
-extern void func_09B671B8(Obj *);
+extern void func_09B67638(Unk09C18FD0_502C *, s32);
+extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
+extern void func_09B671B8(Unk09C18FD0_502C *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -151,7 +112,7 @@ static inline void vec_scale(Vec *v, f32 k) {
     }
 }
 
-static inline void bind_draw(Part *p, Obj *o, F3 *f) {
+static inline void bind_draw(Part *p, Unk09C18FD0_502C *o, F3 *f) {
     f32 *pf = (f32 *)f;
 
     if (o != 0 && __ptmf_test(pf) != 0) {
@@ -161,7 +122,7 @@ static inline void bind_draw(Part *p, Obj *o, F3 *f) {
 }
 
 #define SET_DRAW(name, F, G) \
-static inline void name(Part *p, Obj *o) { \
+static inline void name(Part *p, Unk09C18FD0_502C *o) { \
     F3 f; \
     f.a = F.a; \
     f.b = F.b; \
@@ -170,13 +131,13 @@ static inline void name(Part *p, Obj *o) { \
 }
 
 #define SET_STEP(name, F, G) \
-static inline void name(Obj *o) { \
+static inline void name(Unk09C18FD0_502C *o) { \
     F3 f; \
     f.a = F.a; \
     f.b = F.b; \
     f.c = G; \
     if (__ptmf_test((f32 *)&f) != 0) { \
-        *(PMF *)&o->step = *(PMF *)&f; \
+        o->unk78 = *(PMF *)&f; \
     } \
 }
 
@@ -190,60 +151,60 @@ SET_STEP(set_step, D_09D61D00_em75, D_09D61D08_em75)
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define RND() func_088900C4(D_08A631A0, 1)
 
-void func_09D4D060_em75(Obj *o) {
+void func_09D4D060_em75(Unk09C18FD0_502C *o) {
     char *owner;
     Ent *e;
     Ent3 *e3;
 
-    owner = get_entry(D_09C121B0, o->b15);
+    owner = get_entry(D_09C121B0, o->unk15);
     if (owner == 0) {
         end_no_owner(o);
         return;
     }
-    func_09B67638(o, 0x200);
-    func_09B674C0(o, (UnkObj_A *)owner, o->kind, D_09D61780_em75);
-    o->w34 = D_09D616F8_em75[o->b26];
-    o->w38 = 0;
-    o->h18 = *(u16 *)(owner + 0x29A);
-    o->hC2 = 0;
-    o->hE2 = 0;
-    o->fEC = 1.0f;
-    o->b153 = 0;
-    vec_zero(&o->v100);
-    switch (o->kind) {
+    func_09B67638((Unk09C18FD0_502C *)o, 0x200);
+    func_09B674C0((Unk09C18FD0_502C *)o, (UnkObj_A *)owner, o->unkD, D_09D61780_em75);
+    o->unk34 = D_09D616F8_em75[o->unk26];
+    o->unk38 = 0;
+    o->unk18 = *(u16 *)(owner + 0x29A);
+    o->unkC2 = 0;
+    *(s16 *)((char *)o + 0xE2) = 0;
+    *(f32 *)((char *)o + 0xEC) = 1.0f;
+    *(u8 *)((char *)o + 0x153) = 0;
+    vec_zero((Vec *)((char *)o + 0x100));
+    switch (o->unkD) {
     case 1:
-        e = &D_09D61790_em75[o->bE0];
-        vec_set(&o->v130, ANG((u16)RND() % 0x38E), 0.0f, ANG((u16)RND() % 0x71C), 0.0f);
-        vec_set(&o->v120, ANG(RND()), ANG(RND()), ANG(RND()), 0.0f);
-        vec_set(&o->v110, 0.0f, e->f4 + 0.1f * (f32)((u16)RND() % ((s32)e->f14 * 10)),
+        e = &D_09D61790_em75[*(u8 *)((char *)o + 0xE0)];
+        vec_set((Vec *)((char *)o + 0x130), ANG((u16)RND() % 0x38E), 0.0f, ANG((u16)RND() % 0x71C), 0.0f);
+        vec_set((Vec *)((char *)o + 0x120), ANG(RND()), ANG(RND()), ANG(RND()), 0.0f);
+        vec_set((Vec *)((char *)o + 0x110), 0.0f, e->f4 + 0.1f * (f32)((u16)RND() % ((s32)e->f14 * 10)),
                 e->f8 + (f32)((u16)RND() % (s32)e->f18), 0.0f);
-        vec_scale(&o->v110, o->fE8);
-        o->part = func_09B66C68(D_09C18FD0);
-        if (o->part != 0) {
-            set_draw1(o->part, o);
+        vec_scale((Vec *)((char *)o + 0x110), *(f32 *)((char *)o + 0xE8));
+        *(Part **)&o->unk84 = func_09B66C68(D_09C18FD0);
+        if (((Part *)o->unk84) != 0) {
+            set_draw1(((Part *)o->unk84), o);
         } else {
             end_no_part1(o);
             return;
         }
         break;
     case 3:
-        e3 = &D_09D61820_em75[o->bE0];
-        vec_set(&o->v120, ANG(o->angX) + e3->v0.x, ANG(o->angY), 0.0f, 0.0f);
-        vec_copy(&e3->v10, &o->v110);
-        vec_scale(&o->v110, o->fE8);
-        o->b152 = 0;
-        o->part = func_09B66C68(D_09C18FD0);
-        if (o->part != 0) {
-            set_draw3(o->part, o);
+        e3 = &D_09D61820_em75[*(u8 *)((char *)o + 0xE0)];
+        vec_set((Vec *)((char *)o + 0x120), ANG(o->unk90[0]) + e3->v0.x, ANG(o->unk90[1]), 0.0f, 0.0f);
+        vec_copy(&e3->v10, (Vec *)((char *)o + 0x110));
+        vec_scale((Vec *)((char *)o + 0x110), *(f32 *)((char *)o + 0xE8));
+        *(u8 *)((char *)o + 0x152) = 0;
+        *(Part **)&o->unk84 = func_09B66C68(D_09C18FD0);
+        if (((Part *)o->unk84) != 0) {
+            set_draw3(((Part *)o->unk84), o);
         } else {
             end_no_part3(o);
             return;
         }
-        o->b151 = 0;
-        o->b150 = 0;
+        *(u8 *)((char *)o + 0x151) = 0;
+        *(u8 *)((char *)o + 0x150) = 0;
         break;
     }
-    func_09B671B8(o);
+    func_09B671B8((Unk09C18FD0_502C *)o);
     o->vfunc_24();
     set_step(o);
 }

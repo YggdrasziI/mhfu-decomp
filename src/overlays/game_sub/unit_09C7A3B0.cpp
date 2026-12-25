@@ -13,6 +13,7 @@
  * goes through a local; h36 += (s32)h38 for the load order.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -28,17 +29,7 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Child {
     char pad0[4];
@@ -60,25 +51,6 @@ typedef struct Ent {
     u8 alpha;           /* 0x3C */
     char pad3D[3];
 } Ent;
-
-typedef struct Obj {
-    char pad0[0xC];
-    char *owner;        /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[4];
-    u8 kind;            /* 0x24 */
-    char pad25[6];
-    u8 b2B;             /* 0x2B */
-    char pad2C[0x38 - 0x2C];
-    s16 h38;            /* 0x38 */
-    s16 h3A;            /* 0x3A */
-    f32 f3C;            /* 0x3C */
-    char pad40[8];
-    u32 flags;          /* 0x48 */
-    PMF pmf;            /* 0x4C */
-    char pad58[8];
-    Ent ent[1];         /* 0x60 */
-} Obj;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -128,11 +100,11 @@ static inline void vec_xform(Mtx *m, Vec *v) {
     }
 }
 
-static inline bool is_flag2(Obj *o) {
-    return (o->flags & 2) != 0;
+static inline bool is_flag2(Unk09D19760_19030_0 *o) {
+    return (o->unk48 & 2) != 0;
 }
 
-static inline bool is_clear(Obj *o) {
+static inline bool is_clear(Unk09D19760_19030_0 *o) {
     return !is_flag2(o);
 }
 
@@ -150,11 +122,11 @@ extern char *D_09CEC0A8_game_sub[];
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
-extern u8 func_09C7AD80_game_sub(Obj *o, Ent *e);
-extern s32 func_09C7AE40_game_sub(Obj *o);
-extern void func_09C7B358_game_sub(Obj *o);
+extern u8 func_09C7AD80_game_sub(Unk09D19760_19030_0 *o, Ent *e);
+extern s32 func_09C7AE40_game_sub(Unk09D19760_19030_0 *o);
+extern void func_09C7B358_game_sub(Unk09D19760_19030_0 *o);
 
-void func_09C7A3B0_game_sub(Obj *o) {
+void func_09C7A3B0_game_sub(Unk09D19760_19030_0 *o) {
     Vec tmp;
     Vec v;
     f32 a;
@@ -170,56 +142,56 @@ void func_09C7A3B0_game_sub(Obj *o) {
     s16 n;
     s16 lim;
 
-    n = D_09CEC118_game_sub[o->kind];
-    lim = D_09CEC130_game_sub[o->kind];
-    step = D_09CEC148_game_sub[o->kind];
-    k = D_09CEC160_game_sub[o->kind];
-    owner = o->owner;
-    dur = D_09CEC178_game_sub[o->kind];
-    durs = D_09CEC190_game_sub[o->kind];
-    e = o->ent;
-    o->flags |= 0x10;
-    switch (o->kind) {
+    n = D_09CEC118_game_sub[o->unk24];
+    lim = D_09CEC130_game_sub[o->unk24];
+    step = D_09CEC148_game_sub[o->unk24];
+    k = D_09CEC160_game_sub[o->unk24];
+    owner = ((char *)o->unkC);
+    dur = D_09CEC178_game_sub[o->unk24];
+    durs = D_09CEC190_game_sub[o->unk24];
+    e = (Ent *)((char *)o + 0x60);
+    o->unk48 |= 0x10;
+    switch (o->unk24) {
     case 4:
-        lim += (s16)(o->b2B * 10);
+        lim += (s16)(o->unk2B * 10);
         break;
     case 5:
         if (is_clear(o) == 0) {
-            o->flags &= ~0x10;
+            o->unk48 &= ~0x10;
             {
-                PMF pm = &C::v7;
+                PMF pm = &Unk09D19760_19030_0::vfunc_24;
                 if (pm) {
-                    o->pmf = pm;
+                    o->unk4C = pm;
                 }
             }
             return;
         }
         r = func_09C7AE40_game_sub(o);
         if (r < 0) {
-            o->flags &= ~0x10;
+            o->unk48 &= ~0x10;
             {
-                PMF pm = &C::v7;
+                PMF pm = &Unk09D19760_19030_0::vfunc_24;
                 if (pm) {
-                    o->pmf = pm;
+                    o->unk4C = pm;
                 }
             }
             return;
         }
-        func_08865F24((UnkObj_A *)owner, &o->pos, r);
-        lim += (s16)(o->b2B * 10);
+        func_08865F24((UnkObj_A *)owner, (Vec *)o->unk10, r);
+        lim += (s16)(o->unk2B * 10);
         break;
     default:
-        if (o->h38 == 5) {
+        if (o->unk38 == 5) {
             func_09C7B358_game_sub(o);
         }
         break;
     }
-    if (++o->h38 > lim) {
-        o->flags &= ~0x10;
+    if (++o->unk38 > lim) {
+        o->unk48 &= ~0x10;
         {
-            PMF pm = &C::v7;
+            PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->pmf = pm;
+                o->unk4C = pm;
             }
         }
         return;
@@ -229,7 +201,7 @@ void func_09C7A3B0_game_sub(Obj *o) {
             e->child->flags |= 4;
         }
         if (durs == 0) {
-            k = D_09CEC160_game_sub[o->kind];
+            k = D_09CEC160_game_sub[o->unk24];
         } else {
             dur = durs[i];
         }
@@ -241,7 +213,7 @@ void func_09C7A3B0_game_sub(Obj *o) {
             continue;
         }
         if (e->timer > dur) {
-            if ((u32)(o->kind - 4) < 2) {
+            if ((u32)(o->unk24 - 4) < 2) {
                 if (func_09C7AD80_game_sub(o, e) == 0) {
                     k += step;
                     continue;
@@ -251,7 +223,7 @@ void func_09C7A3B0_game_sub(Obj *o) {
                 continue;
             }
         }
-        switch (o->kind) {
+        switch (o->unk24) {
         case 0:
             kk = D_09CEC0A8_game_sub[k];
             func_08852114(D_089CC438, kk, &e->v20, (f32)e->timer);
@@ -265,7 +237,7 @@ void func_09C7A3B0_game_sub(Obj *o) {
                 v.x = 0.0f;
                 v.y = 0.0f;
                 v.z = 100.0f / (f32)dur;
-                vec_rot_y(&v, 6.2831855f * (360.0f * (f32)o->h3A / 65536.0f / 360.0f));
+                vec_rot_y(&v, 6.2831855f * (360.0f * (f32)o->unk3A / 65536.0f / 360.0f));
                 e->pos.x += v.x;
                 e->pos.y += v.y;
                 e->pos.z += v.z;
@@ -301,7 +273,7 @@ void func_09C7A3B0_game_sub(Obj *o) {
             e->alpha = (u32)(255.0f * a);
             break;
         case 5:
-            vec_copy(&o->pos, &e->pos);
+            vec_copy((Vec *)o->unk10, &e->pos);
         case 4:
             kk = D_09CEC0A8_game_sub[k];
             func_08852114(D_089CC438, kk, &e->v20, (f32)e->timer);

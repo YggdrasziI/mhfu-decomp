@@ -16,43 +16,25 @@
  * virtual function. C is a placeholder class.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0x24];
-    u8 b24;
-    char pad25[0x13];
-    s16 h38;
-    char pad3A[0xE];
-    s32 flags;
-    PMF pm;
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
 extern s16 D_09CEEE30_game_sub[];
 
-void func_09C88A10_game_sub(Obj *o) {
-    o->flags |= 0x10;
-    if (++o->h38 > D_09CEEE30_game_sub[o->b24]) {
-        o->flags &= ~0x10;
-        PMF pm = &C::v7;
+void func_09C88A10_game_sub(Unk09D19760_19030_0 *o) {
+    o->unk48 |= 0x10;
+    if (++o->unk38 > D_09CEEE30_game_sub[o->unk24]) {
+        o->unk48 &= ~0x10;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->pm = pm;
+            o->unk4C = pm;
         }
     }
 }

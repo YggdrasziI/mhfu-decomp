@@ -9,8 +9,7 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
@@ -26,7 +25,7 @@ void func_09B67258_game_task(Unk09C18FD0_502C *arg0) {
     sp14.b = D_09BFB6F0_game_task.b;
     sp14.c = D_09BFB6F8_game_task;
     if (__ptmf_test((f32 *)&sp14) != 0) {
-        *(PMF *)&arg0->unk78[0] = *(PMF *)&sp14;
+        arg0->unk78 = *(PMF *)&sp14;
     }
 }
 

@@ -38,7 +38,7 @@ void func_09D4B318_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 arg2) {
     p->unk90[1] = o->unk1F4;
     p->unk90[2] = o->unk1F8;
     if (p->unkD == 0x18) {
-        func_08865F24(o, (Vec *)((char *)p + 0x40), 0x2B);
+        func_08865F24(o, (Vec *)(p->unk40), 0x2B);
     } else {
         p->unk40[0] = o->unk200;
         p->unk40[1] = o->unk204;

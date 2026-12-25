@@ -5,6 +5,7 @@
  * (12 bytes, split by splat as D_09CF2570_game_sub + D_09CF2578_game_sub)
  * in its .data.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09C95388_game_sub (game_sub.ovl, ULES01213)
@@ -31,17 +32,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Rec {
     char pad0[8];
@@ -66,26 +57,12 @@ typedef struct Sub {
     u8 b61;
 } Sub;
 
-typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[0x9];
-    u8 b29;
-    u8 b2A;
-    char pad2B[0xD];
-    s16 h38;
-    char pad3A[0x12];
-    PMF pm;
-    char pad58[0x8];
-    Sub sub;
-} Obj;
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Rec D_09CD3438_game_sub[];
 extern s32 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09C96F38_game_sub(Obj *);
+extern s32 func_09C96F38_game_sub(Unk09D19760_19030_0 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -130,32 +107,32 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09C95388_game_sub(Obj *o) {
+void func_09C95388_game_sub(Unk09D19760_19030_0 *o) {
     Rec *rec;
     Sub *s;
     s8 r;
     Vec v;
 
-    s = &o->sub;
+    s = (Sub *)((char *)o + 0x60);
     rec = &D_09CD3438_game_sub[*(s8 *)((char *)o + 0xC0)];
 
-    switch (o->b2A) {
+    switch (o->unk2A) {
     case 0:
-        o->b2A++;
+        o->unk2A++;
         s->b61 = 0;
         s->b60 = r = func_09C96F38_game_sub(o);
         if (r == 0) {
-            PMF pm = &C::v7;
+            PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->pm = pm;
+                o->unk4C = pm;
             }
             return;
         } else {
             vec_set(&v, 0.0f, 0.0f,
                     (f32)((s32)(u16)func_088900C4(D_08A631A0, 1) % (s32)(0.5f * s->f30)), 0.0f);
             rot_yp(&v, 6.2831855f * (360.0f * (f32)(u32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f));
-            vec_add(&s->v10, &v, &o->pos);
-            o->h38 = 10;
+            vec_add(&s->v10, &v, (Vec *)o->unk10);
+            o->unk38 = 10;
             s->w58 = 0;
             s->w50 = 0;
             s->w40 = s->w54 = ((u16)func_088900C4(D_08A631A0, 1) & 0xF) << 12;
@@ -170,10 +147,10 @@ void func_09C95388_game_sub(Obj *o) {
         s->v20.x += rec->f8 / 10.0f;
         s->v20.y += rec->f8 / 10.0f;
         s->v20.z += rec->f8 / 10.0f;
-        if ((f32)--o->h38 <= 0.0f) {
-            o->b29 = 1;
-            o->b2A = 0;
-            o->h38 = ((u16)func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
+        if ((f32)--o->unk38 <= 0.0f) {
+            o->unk29 = 1;
+            o->unk2A = 0;
+            o->unk38 = ((u16)func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
             vec_set(&s->v20, rec->f8, rec->f8, rec->f8, 0.0f);
         }
         break;

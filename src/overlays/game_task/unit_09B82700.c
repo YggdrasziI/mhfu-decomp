@@ -14,10 +14,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
@@ -34,19 +30,6 @@ typedef struct Mdl {
     char padC[4];
     char m10[1];    /* 0x10 */
 } Mdl;
-
-typedef struct Obj {
-    char pad0[0xD];
-    u8 kind;        /* 0x0D */
-    char padE[0xA];
-    u16 id;         /* 0x18 */
-    char pad1A[0x76];
-    s32 rx;         /* 0x90 */
-    s32 ry;         /* 0x94 */
-    s32 rz;         /* 0x98 */
-    char pad9C[0xA4];
-    u8 b140;
-} Obj;
 
 typedef struct Node {
     char pad0[0x20];
@@ -187,7 +170,7 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B82700_game_task(Obj *o, Node *node) {
+void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
     Mtx m;
     Mdl *mdl;
     char *pal;
@@ -197,17 +180,17 @@ void func_09B82700_game_task(Obj *o, Node *node) {
     s32 i;
     E16 *e;
 
-    if (same_id(o->id, D_089CC438) && o->b140 != 0) {
+    if (same_id(o->unk18, D_089CC438) && *(u8 *)((char *)o + 0x140) != 0) {
         mdl = (Mdl *)(D_09D19760->unk19040[0]);
         pal = D_09D19760->unk19460[0];
-        switch (o->kind) {
+        switch (o->unkD) {
         case 0:
         case 2:
         case 3:
         case 5:
         default:
             mtx_scale(&m, 3.0f, 3.0f, 3.0f);
-            rot_y(&m, ANG(o->ry));
+            rot_y(&m, ANG(o->unk90[1]));
             mode = 0x37;
             n = func_08862748(mdl->a, mode);
             t = func_08862768(mdl->a, mode, 0);
@@ -220,7 +203,7 @@ void func_09B82700_game_task(Obj *o, Node *node) {
             break;
         case 1:
             mtx_scale(&m, 4.5f, 4.5f, 4.5f);
-            rot_y(&m, ANG(o->ry));
+            rot_y(&m, ANG(o->unk90[1]));
             mode = 0x37;
             n = func_08862748(mdl->a, mode);
             t = func_08862768(mdl->a, mode, 0);
@@ -233,12 +216,12 @@ void func_09B82700_game_task(Obj *o, Node *node) {
             break;
         case 4:
             mtx_scale(&m, 1.0f, 1.0f, 1.0f);
-            rot_y(&m, ANG(o->ry));
+            rot_y(&m, ANG(o->unk90[1]));
             mode = 0x74;
             break;
         case 6:
             mtx_scale(&m, 2.1f, 2.1f, 2.1f);
-            rot_y(&m, ANG(o->ry));
+            rot_y(&m, ANG(o->unk90[1]));
             mode = 0x37;
             n = func_08862748(mdl->a, mode);
             t = func_08862768(mdl->a, mode, 0);
@@ -257,9 +240,9 @@ void func_09B82700_game_task(Obj *o, Node *node) {
             break;
         case 7:
             mtx_scale(&m, 3.0f, 3.0f, 3.0f);
-            turn_y(&m, ANG(o->rz));
-            rot_x(&m, ANG(o->rx));
-            rot_y(&m, ANG(o->ry));
+            turn_y(&m, ANG(o->unk90[2]));
+            rot_x(&m, ANG(o->unk90[0]));
+            rot_y(&m, ANG(o->unk90[1]));
             mode = 0x37;
             n = func_08862748(mdl->a, mode);
             t = func_08862768(mdl->a, mode, 0);

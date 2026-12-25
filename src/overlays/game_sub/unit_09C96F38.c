@@ -1,3 +1,4 @@
+#include "unk_nodes.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
 
@@ -14,13 +15,13 @@ typedef unsigned short u16;
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-s32 func_09C96F38_game_sub(char *a0)
+s32 func_09C96F38_game_sub(Unk09D19760_19030_0 *a0)
 {
     u8 *p;
     u8 r;
     u8 sum;
 
-    p = *(u8 **)(a0 + 0x64);
+    p = *(u8 **)((char *)a0 + 0x64);
     r = func_088900C4(D_08A631A0, 0) % 100;
     sum = 0;
     while (p[0] != 0xFF) {

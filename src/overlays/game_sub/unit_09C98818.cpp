@@ -1,6 +1,7 @@
 /* unit_09C98818: 0x09C98818-0x09C988FC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C98818_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 
@@ -18,16 +19,7 @@ typedef unsigned char u8;
 typedef short s16;
 
 /* Seventh virtual slot (vtable offset 0x20): the constant's only content. */
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void m();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
@@ -35,16 +27,16 @@ extern s16 D_09CF3348_game_sub[];
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09C98818_game_sub(char *obj) {
-    PMF pm = &C::m;
+void func_09C98818_game_sub(Unk09D19760_19030_0 *obj) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
     char *p;
     char *h;
     s32 i;
     s32 n;
 
-    if ((u8)(*(PMF *)(obj + 0x4C) == pm) == 1) {
-        p = obj + 0x60;
-        n = D_09CF3348_game_sub[*(u8 *)(obj + 0x24)];
+    if ((u8)(obj->unk4C == pm) == 1) {
+        p = (char *)obj + 0x60;
+        n = D_09CF3348_game_sub[obj->unk24];
         for (i = 0; i < n; i++, p += 0x50) {
             h = *(char **)p;
             if (h != 0) {

@@ -132,7 +132,7 @@ static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B6A3E8_game_task(char *o, char *arg1) {
+void func_09B6A3E8_game_task(Unk09C18FD0_502C *o, char *arg1) {
     Mtx m;
     char *w;
     char *t;
@@ -142,43 +142,43 @@ void func_09B6A3E8_game_task(char *o, char *arg1) {
     u8 *p;
     u8 *e;
 
-    if (is_cur(*(u16 *)(o + 0x18), D_089CC438) == 0) {
+    if (is_cur(o->unk18, D_089CC438) == 0) {
         return;
     }
     w = D_09D19760->unk19040[0];
     t = D_09D19760->unk19460[0];
     mtx_trans(&m, *(f32 *)(arg1 + 0x20), *(f32 *)(arg1 + 0x24), *(f32 *)(arg1 + 0x28));
-    switch (D_09BFDF30_game_task[*(u8 *)(o + 0xD)]) {
+    switch (D_09BFDF30_game_task[o->unkD]) {
     case 0:
-        switch (*(u8 *)(o + 0xD)) {
+        switch (o->unkD) {
         case 0xC:
         case 0xD:
         case 0xE:
         case 0xF:
         case 0x15:
-            rot_xyz(&m, 0.0f, ANG((u32)*(u16 *)(o + 0x66)), 0.0f);
+            rot_xyz(&m, 0.0f, ANG((u32)o->unk66), 0.0f);
             break;
         default:
-            rot_xyz(&m, ANG((s32)(u16)(*(s16 *)(o + 0xC2) << 11)), 0.0f, 0.0f);
+            rot_xyz(&m, ANG((s32)(u16)(*(s16 *)&o->unkC2 << 11)), 0.0f, 0.0f);
             break;
         }
         break;
     case 1:
-        rot_y(&m, ANG(*(s32 *)(o + 0x94)));
+        rot_y(&m, ANG(o->unk90[1]));
         break;
     case 2:
-        rot_x(&m, ANG(*(s32 *)(o + 0x90)));
-        rot_y(&m, ANG(*(s32 *)(o + 0x94)));
+        rot_x(&m, ANG(o->unk90[0]));
+        rot_y(&m, ANG(o->unk90[1]));
         break;
     }
-    id = D_09BFDF50_game_task[*(u8 *)(o + 0xD)];
+    id = D_09BFDF50_game_task[o->unkD];
     func_08862354(&m, w + 0x10);
     n = (u8)func_08862748(*(char **)w, id);
     p = func_08862768(*(char **)w, id, 0);
     for (i = 0; i < n; i++) {
         e = *(u8 **)(w + 8) + *p * 16;
         p++;
-        if (i > 0 && D_09BFDF50_game_task[*(u8 *)(o + 0xD)] == 0x37) {
+        if (i > 0 && D_09BFDF50_game_task[o->unkD] == 0x37) {
             e[3] = 0;
         }
         e[0] = 0xFF;

@@ -15,22 +15,6 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    s32 owner;
-    Vec pos;
-    u32 w20;
-    u8 b24;
-    char pad25[5];
-    u8 b2A;
-    char pad2B[0x1D];
-    u32 w48;
-    char pad4C[0x1B4];
-    u16 h200;
-} Obj;
-
 typedef struct {
     char pad0[0x10];
     s32 owner;
@@ -42,8 +26,8 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Obj *func_09C2E478_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(Obj *);
+extern Unk09D19760_19030_0 *func_09C2E478_game_sub(Unk09D19760 *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C6BBE0_game_sub(Vec *, s32, s32, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -54,9 +38,9 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 void func_09C6BA08_game_sub(Src *p, u8 a, u8 b) {
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     s32 n;
-    Obj *e;
+    Unk09D19760_19030_0 *e;
     Unk089CC438 *g;
     Unk09D19760 *w;
 
@@ -68,35 +52,35 @@ void func_09C6BA08_game_sub(Src *p, u8 a, u8 b) {
         return;
     }
     if (a == 1 && b < 2u) {
-        e = (Obj *)D_09D19760_game_sub->unk19030.unk0;
+        e = (Unk09D19760_19030_0 *)D_09D19760_game_sub->unk19030.unk0;
         n = 0;
         if (e != 0) do {
-            if ((u8)((e->w20 & 0xFF000000) >> 24) == 12 && e->b24 == 1 && e->b2A < 2u && e->owner == p->owner) {
+            if ((u8)((e->unk20 & 0xFF000000) >> 24) == 12 && e->unk24 == 1 && e->unk2A < 2u && *(s32 *)&e->unkC == p->owner) {
                 if (++n >= 4) {
-                    e->w48 |= 8;
+                    e->unk48 |= 8;
                 }
             }
-            e = e->next;
+            e = e->unk4;
         } while (e != 0);
     }
     o = func_09C2E478_game_sub(D_09D19760_game_sub);
     if (o == 0) {
         return;
     }
-    func_09C56ED8_game_sub(o);
-    o->b24 = a;
-    vec_copy(&o->pos, &p->v40);
-    o->b2A = b;
-    o->owner = p->owner;
-    o->h200 = p->h18;
-    if (o->b24 == 1) {
-        func_09C6BBE0_game_sub(&o->pos, 0, 5, o->b2A);
+    func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
+    o->unk24 = a;
+    vec_copy((Vec *)o->unk10, &p->v40);
+    o->unk2A = b;
+    *(s32 *)&o->unkC = p->owner;
+    *(u16 *)((char *)o + 0x200) = p->h18;
+    if (o->unk24 == 1) {
+        func_09C6BBE0_game_sub((Vec *)o->unk10, 0, 5, o->unk2A);
     }
     w = D_09D19760_game_sub;
-    o->prev = 0;
-    o->next = 0;
+    o->unk8 = 0;
+    o->unk4 = 0;
     if (w->unk19030.unk0 != 0) {
-        o->next = (Obj *)w->unk19030.unk0;
+        o->unk4 = (Unk09D19760_19030_0 *)w->unk19030.unk0;
         w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
     w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;

@@ -21,7 +21,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
 
 extern char *func_09C2D5C0_game_sub(Unk09D19760 *arg0, s32 arg1, s32 arg2);
-extern void func_09C56ED8_game_sub(char *e);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *e);
 extern void func_08865F24(UnkObj_A *arg0, char *arg1, s16 arg2);
 
 void func_09C57BA0_game_sub(UnkObj_A *p, s32 kind)
@@ -34,7 +34,7 @@ void func_09C57BA0_game_sub(UnkObj_A *p, s32 kind)
         c = (u8)kind == 4;
         e = func_09C2D5C0_game_sub(D_09D19760_game_sub, c == 1 ? p->unk1E8 : 0, c);
         if (e != 0) {
-            func_09C56ED8_game_sub(e);
+            func_09C56ED8_game_sub((Unk09D19760_19030_0 *)e);
             *(char **)(e + 0xC) = (char *)p;
             *(u8 *)(e + 0x24) = kind;
             b = D_09D19760_game_sub;

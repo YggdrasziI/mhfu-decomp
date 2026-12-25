@@ -12,14 +12,14 @@ typedef float f32;
 
 extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
 
-u8 func_09B8EFD0_game_task(char *o) {
-    *(u8 *)(o + 0x14) = 0;
-    *(u8 *)(o + 0xE0) = 1;
-    *(s16 *)(o + 0xC2) += 1;
-    if (*(s16 *)(o + 0xC2) > 20) {
+u8 func_09B8EFD0_game_task(Unk09C18FD0_502C *o) {
+    o->unk14 = 0;
+    *(u8 *)((char *)o + 0xE0) = 1;
+    *(s16 *)&o->unkC2 += 1;
+    if (*(s16 *)&o->unkC2 > 20) {
         return 1;
     }
-    func_09B67BB8_game_task((Unk09C18FD0_502C *)o);
-    *(s32 *)(o + 0x90) -= 0x400;
+    func_09B67BB8_game_task((Unk09C18FD0_502C *)(char *)o);
+    o->unk90[0] -= 0x400;
     return 0;
 }

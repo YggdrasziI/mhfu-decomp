@@ -1,6 +1,7 @@
 /* unit_09B9BB48: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9BB48_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_monsters.h"
 
 typedef unsigned char u8;
@@ -12,8 +13,7 @@ typedef unsigned int u32;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
@@ -30,49 +30,49 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09B9BB48_game_task(char *o) {
+void func_09B9BB48_game_task(Unk09C18FD0_502C *o) {
     F3 pmf;
     char *e;
 
-    e = get_entry(D_09C121B0_game_task, *(u8 *)(o + 0x15));
-    switch (*(u8 *)(o + 0xD)) {
+    e = get_entry(D_09C121B0_game_task, o->unk15);
+    switch (o->unkD) {
     case 0:
     case 2:
-        *(u8 *)(o + 0x1D) = 0x63;
+        o->unk1D = 0x63;
         if (*(u8 *)(e + 0x298) != 3) {
-            *(u8 *)(o + 0x14) = 0;
+            o->unk14 = 0;
         }
         if ((u8)func_09B50800_game_task(e) == 0) {
-            *(u8 *)(o + 0x14) = 0;
+            o->unk14 = 0;
         }
         break;
     case 3:
     case 4:
     case 5:
-        *(u8 *)(o + 0x1D) = 0x63;
+        o->unk1D = 0x63;
         break;
     case 1:
-        *(s16 *)(o + 0x66) = *(s32 *)(e + 0x1F4);
-        if (*(u8 *)(o + 0x1D) > 99) {
-            *(u8 *)(o + 0x1E) = 35;
-        } else if (*(u8 *)(o + 0x1D) > 50) {
-            *(u8 *)(o + 0x1E) = 25;
-        } else if (*(u8 *)(o + 0x1D) > 42) {
-            *(u8 *)(o + 0x1E) = 35;
+        o->unk66 = *(s32 *)(e + 0x1F4);
+        if (o->unk1D > 99) {
+            o->unk1E = 35;
+        } else if (o->unk1D > 50) {
+            o->unk1E = 25;
+        } else if (o->unk1D > 42) {
+            o->unk1E = 35;
         } else {
-            *(u8 *)(o + 0x1E) = 25;
+            o->unk1E = 25;
         }
         break;
     }
-    if (*(u16 *)(e + 0x324) == *(s16 *)(o + 0xC2) && *(u8 *)(o + 0x14) != 0 && *(u8 *)(e + 0x1D4) < 2) {
+    if (*(u16 *)(e + 0x324) == *(s16 *)&o->unkC2 && o->unk14 != 0 && *(u8 *)(e + 0x1D4) < 2) {
         return;
     }
-    *(u8 *)(o + 0x14) = 0;
+    o->unk14 = 0;
     pmf.a = D_09C0AF80_game_task.a;
     pmf.b = D_09C0AF80_game_task.b;
     pmf.c = D_09C0AF88_game_task;
     if (__ptmf_test((f32 *)&pmf) != 0) {
-        *(PMF *)(o + 0x78) = *(PMF *)&pmf;
+        o->unk78 = *(PMF *)&pmf;
     }
 }
 

@@ -22,9 +22,9 @@ extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void *memset(void *, int, unsigned int);
 extern char *func_09C56EC8_game_sub(s32, char *);
-extern s32 func_09C56E00_game_sub(char *);
+extern s32 func_09C56E00_game_sub(Unk09D19760_19030_0 *);
 extern s32 func_088DE060(Unk09A4F0D0 *, s32);
-extern void func_09C56EB8_game_sub(char *, char *, char *, char *);
+extern void func_09C56EB8_game_sub(Unk09D19760_19030_0 *, char *, char *, char *);
 
 static inline char *setup(char *obj, Unk09D19760 *arg0, s32 arg1, s32 arg2) {
     u32 n;
@@ -34,11 +34,11 @@ static inline char *setup(char *obj, Unk09D19760 *arg0, s32 arg1, s32 arg2) {
     *(u32 *)(obj + 0x20) = (n & 0xFFFFFF) | 0x1000000;
     if ((u8)arg2 == 1) {
         idx = (s8)func_088DE060(D_09A4F0D0, (u8)arg1);
-        func_09C56EB8_game_sub(obj, arg0->unk194A0[idx], arg0->unk19520[idx], arg0->unk19A20[idx]);
+        func_09C56EB8_game_sub((Unk09D19760_19030_0 *)obj, arg0->unk194A0[idx], arg0->unk19520[idx], arg0->unk19A20[idx]);
         return obj;
     }
     idx = (u8)arg1;
-    func_09C56EB8_game_sub(obj, arg0->unk19040[idx], arg0->unk190A0[idx], arg0->unk19460[idx]);
+    func_09C56EB8_game_sub((Unk09D19760_19030_0 *)obj, arg0->unk19040[idx], arg0->unk190A0[idx], arg0->unk19460[idx]);
     return obj;
 }
 
@@ -50,7 +50,7 @@ static inline char *create(void) {
     if (mem != 0) {
         memset(mem, 0, 0x60);
         if ((obj = func_09C56EC8_game_sub(0x60, mem)) != 0) {
-            func_09C56E00_game_sub(obj);
+            func_09C56E00_game_sub((Unk09D19760_19030_0 *)obj);
             *(char **)obj = D_089BDB98;
         }
         if (obj == 0) {

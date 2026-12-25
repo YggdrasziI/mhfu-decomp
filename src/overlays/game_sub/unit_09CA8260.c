@@ -15,7 +15,7 @@ typedef unsigned char u8;
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern char *func_09C2FB78_game_sub(Unk09D19760 *a);
-extern void func_09C56ED8_game_sub(char *e);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *e);
 
 void func_09CA8260_game_sub(char *p)
 {
@@ -24,7 +24,7 @@ void func_09CA8260_game_sub(char *p)
 
     e = func_09C2FB78_game_sub(D_09D19760_game_sub);
     if (e != 0) {
-        func_09C56ED8_game_sub(e);
+        func_09C56ED8_game_sub((Unk09D19760_19030_0 *)e);
         *(char **)(e + 0xC) = p;
         *(u8 *)(e + 0x24) = 5;
         b = D_09D19760_game_sub;

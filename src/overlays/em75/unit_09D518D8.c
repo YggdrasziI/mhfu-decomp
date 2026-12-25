@@ -1,6 +1,8 @@
 /* unit_09D518D8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D518D8_em75.
  */
+#include "unk_nodes.h"
+
 /* func_09D518D8_em75: position `out` of a thrown object at time `t`: the velocity
  * at +0x50 times t, turned by the angle at +0xE0 of `p`, lowered by the square of
  * the fall term, turned around y by +0x10 and added to the start point at +0x20.
@@ -70,9 +72,9 @@ static inline void rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D518D8_em75(char *p, Vec *out, char *m, s32 t) {
+void func_09D518D8_em75(Unk09C18FD0_502C *p, Vec *out, char *m, s32 t) {
     vec_scale(out, (Vec *)(m + 0x50), (f32)t);
-    rot_x(out, ANG((u32)*(u16 *)(p + 0xE0)));
+    rot_x(out, ANG((u32)*(u16 *)((char *)p + 0xE0)));
     {
         f32 d = 0.9409f * (*(f32 *)(m + 8) * (f32)t);
         out->y -= d * d;

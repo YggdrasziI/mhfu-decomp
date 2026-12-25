@@ -25,48 +25,20 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
-
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    Vec pos;
-    char pad20[4];
-    u8 b24;
-    char pad25[5];
-    u8 b2A;
-    char pad2B[0xF];
-    s16 h3A;
-    char pad3C[4];
-    u8 b40;
-    char pad41[7];
-    s32 flags;
-    char pad4C[0x14];
-    Mtx mtx;
-    char padA0[0x10];
-    u16 hB0;
-    char padB2[0x14E];
-    u16 h200;
-} Obj;
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C2E478_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(Obj *);
+extern Unk09D19760_19030_0 *func_09C2E478_game_sub(Unk09D19760 *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern char *func_09C343B0_game_sub(Unk09D19760 *, u16);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_09C6EDF0_game_sub(Obj *, Vec *, char *, Vec *);
+extern void func_09C6EDF0_game_sub(Unk09D19760_19030_0 *, Vec *, char *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -213,7 +185,7 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
     Vec scale;
     Vec ang;
     Mtx *mt;
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     Unk09D19760 *w;
     char *m;
     Unk089CC438 *g;
@@ -230,42 +202,42 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
     if (o == 0) {
         return;
     }
-    func_09C56ED8_game_sub(o);
-    o->b24 = kind;
-    o->owner = (char *)owner;
-    o->h200 = owner->unk29A;
-    o->h3A = owner->unk1F4;
+    func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
+    o->unk24 = kind;
+    *(char **)&o->unkC = (char *)owner;
+    *(u16 *)((char *)o + 0x200) = owner->unk29A;
+    o->unk3A = owner->unk1F4;
     w = D_09D19760_game_sub;
-    o->prev = 0;
-    o->next = 0;
+    o->unk8 = 0;
+    o->unk4 = 0;
     if (w->unk19030.unk0 != 0) {
-        o->next = (Obj *)w->unk19030.unk0;
+        o->unk4 = (Unk09D19760_19030_0 *)w->unk19030.unk0;
         w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
     w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
     w->unk19030.unk4++;
     switch (k) {
     case 3:
-        vec_copy((Vec *)&owner->unk200, &o->pos);
-        o->b2A = 0;
+        vec_copy((Vec *)&owner->unk200, (Vec *)o->unk10);
+        o->unk2A = 0;
         off.y = 13.0f;
         off.z = 50.0f;
         off.x = 0.0f;
-        rot_yp(&off, 6.2831855f * (360.0f * (f32)o->h3A / 65536.0f / 360.0f));
-        o->pos.x += off.x;
-        o->pos.y += off.y;
-        o->pos.z += off.z;
-        o->flags |= 4;
-        o->b40 = *(u16 *)(o->owner + 0x1E6);
+        rot_yp(&off, 6.2831855f * (360.0f * (f32)o->unk3A / 65536.0f / 360.0f));
+        o->unk10[0] += off.x;
+        o->unk10[1] += off.y;
+        o->unk10[2] += off.z;
+        o->unk48 |= 4;
+        o->unk40 = *(u16 *)(((char *)o->unkC) + 0x1E6);
         g = D_089CC438;
         if ((s32)(owner->unk1E6 == g->unk28) == 1) {
             g->unk38D++;
         }
         break;
     case 4:
-        o->hB0 = owner->unk113A;
-        mt = &o->mtx;
-        switch (((u8 *)func_09C343B0_game_sub(D_09D19760_game_sub, o->hB0))[2]) {
+        *(u16 *)((char *)o + 0xB0) = owner->unk113A;
+        mt = (Mtx *)((char *)o + 0x60);
+        switch (((u8 *)func_09C343B0_game_sub(D_09D19760_game_sub, *(u16 *)((char *)o + 0xB0)))[2]) {
         case 0:
             scale.x = 1.0f;
             scale.y = 1.3f;
@@ -301,24 +273,24 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
             break;
         }
         m = func_08865F68((UnkObj_A *)owner, 0xE);
-        func_09C6EDF0_game_sub(o, &o->pos, m, &off);
+        func_09C6EDF0_game_sub(o, (Vec *)o->unk10, m, &off);
         mtx_scale(mt, scale.x, scale.y, scale.z);
         rot_xyz(mt, ang.x, ang.y, ang.z);
         mul33(mt, mt, m);
         break;
     case 6:
-        func_08865F24((UnkObj_A *)owner, &o->pos, 0xE);
+        func_08865F24((UnkObj_A *)owner, (Vec *)o->unk10, 0xE);
         func_08865F24((UnkObj_A *)owner, &off, 0x12);
-        o->pos.x += off.x;
-        o->pos.y += off.y;
-        o->pos.z += off.z;
-        o->pos.x *= 0.5f;
-        o->pos.y *= 0.5f;
-        o->pos.z *= 0.5f;
-        o->pos.y += 15.0f;
+        o->unk10[0] += off.x;
+        o->unk10[1] += off.y;
+        o->unk10[2] += off.z;
+        o->unk10[0] *= 0.5f;
+        o->unk10[1] *= 0.5f;
+        o->unk10[2] *= 0.5f;
+        o->unk10[1] += 15.0f;
         break;
     default:
-        vec_copy((Vec *)&owner->unk200, &o->pos);
+        vec_copy((Vec *)&owner->unk200, (Vec *)o->unk10);
         break;
     }
 }

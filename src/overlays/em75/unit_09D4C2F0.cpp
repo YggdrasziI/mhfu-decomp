@@ -19,19 +19,7 @@ typedef struct { f32 a, b, c; } F3;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-struct C { void m(); };
-typedef void (C::*PMF)();
-
-struct V24 {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-};
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
@@ -56,9 +44,9 @@ extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_09CAED10(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 extern s32 __ptmf_test(f32 *);
-extern void func_09B67638(V24 *, s32);
-extern void func_09B674C0(V24 *, UnkObj_A *, s32, char *);
-extern void func_09B671B8(V24 *);
+extern void func_09B67638(Unk09C18FD0_502C *, s32);
+extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
+extern void func_09B671B8(Unk09C18FD0_502C *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -172,7 +160,7 @@ static inline u8 is_current(char *o) {
     return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
 }
 
-void func_09D4C2F0_em75(V24 *arg0) {
+void func_09D4C2F0_em75(Unk09C18FD0_502C *arg0) {
     char *o = (char *)arg0;
     UnkObj_A *e;
     s32 a;
@@ -189,8 +177,8 @@ void func_09D4C2F0_em75(V24 *arg0) {
         set_pmf_none(o);
         return;
     }
-    func_09B67638(arg0, 0x200);
-    func_09B674C0(arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D61438_em75);
+    func_09B67638((Unk09C18FD0_502C *)arg0, 0x200);
+    func_09B674C0((Unk09C18FD0_502C *)arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D61438_em75);
     *(s32 *)(o + 0x34) = D_09D613E8_em75[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = e->unk29A;
@@ -207,7 +195,7 @@ void func_09D4C2F0_em75(V24 *arg0) {
             *(u8 *)(o + 0x1C) = 0;
         }
     }
-    func_09B671B8(arg0);
+    func_09B671B8((Unk09C18FD0_502C *)arg0);
     switch (*(u8 *)(o + 0xD)) {
     case 1:
         func_08865F24((UnkObj_A *)e, &pos, 0x21);

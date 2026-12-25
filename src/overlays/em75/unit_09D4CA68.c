@@ -23,30 +23,6 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Obj {
-    char *vt;
-    char *next;
-    char *prev;
-    u8 type;
-    u8 kind;
-    u8 padE;
-    u8 bF;
-    char *owner;
-    u8 pad14;
-    u8 b15;
-    u8 pad16[0x50];
-    u16 h66;
-    u8 pad68[0x28];
-    s32 angX, angY, angZ, pad9C;
-    Vec vA0;
-    u8 padB0[0x30];
-    u8 bE0;
-    u8 padE1[7];
-    f32 fE8;
-    u8 padEC[4];
-    Vec vF0;
-} Obj;
-
 extern Unk09C18FD0 *D_09C18FD0;
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
@@ -144,41 +120,41 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D4CA68_em75(Obj *p, UnkObj_A *o, s32 key, s32 kind, u16 ax, u16 ay, s32 idx, f32 scale, f32 speed) {
+void func_09D4CA68_em75(Unk09C18FD0_502C *p, UnkObj_A *o, s32 key, s32 kind, u16 ax, u16 ay, s32 idx, f32 scale, f32 speed) {
     Vec off;
     Mtx inv;
     Vec local;
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 
-    p->type = 0x2C;
-    p->kind = kind;
-    p->b15 = o->unk1E6;
-    p->bF = o->unk1E9;
-    p->owner = (char *)o;
-    p->h66 = o->unk1F4;
-    p->angX = ax;
-    p->angY = o->unk1F4 + ay;
-    p->angZ = 0;
-    p->bE0 = idx;
-    p->fE8 = speed;
+    p->unkC = 0x2C;
+    p->unkD = kind;
+    p->unk15 = o->unk1E6;
+    p->unkF = o->unk1E9;
+    *(char **)&p->unk10 = (char *)o;
+    p->unk66 = o->unk1F4;
+    p->unk90[0] = ax;
+    p->unk90[1] = o->unk1F4 + ay;
+    p->unk90[2] = 0;
+    *(u8 *)((char *)p + 0xE0) = idx;
+    *(f32 *)((char *)p + 0xE8) = speed;
     vec_set(&off, 40.0f, 0.0f, 0.0f, 0.0f);
     vec_rot_y(&off, ANG(o->unk1F4));
-    func_08865F24(o, &p->vF0, key);
-    switch (p->kind) {
+    func_08865F24(o, (Vec *)((char *)p + 0xF0), key);
+    switch (p->unkD) {
     case 1:
         break;
     case 3:
         mtx_inverse(&inv, (Mtx *)(o->unk10));
-        vec_xform(&inv, &p->vF0, &local);
+        vec_xform(&inv, (Vec *)((char *)p + 0xF0), &local);
         local.x = -54.5156f;
         local.y = 559.978f;
         local.z = 443.577f;
-        vec_xform((Mtx *)(o->unk10), &local, &p->vF0);
+        vec_xform((Mtx *)(o->unk10), &local, (Vec *)((char *)p + 0xF0));
         break;
     }
-    vec_add(&off, &p->vF0);
-    vec_set(&p->vA0, scale, scale, scale, 0.0f);
+    vec_add(&off, (Vec *)((char *)p + 0xF0));
+    vec_set((Vec *)p->unkA0, scale, scale, scale, 0.0f);
     o->unk33D = 0;
     o->unk3F8 = 0;
     g = D_09C18FD0;
@@ -186,8 +162,8 @@ void func_09D4CA68_em75(Obj *p, UnkObj_A *o, s32 key, s32 kind, u16 ax, u16 ay, 
     if (n == 0) {
         g->unk502C = (Unk09C18FD0_502C *)p;
     } else {
-        p->next = (void *)n;
-        p->prev = 0;
+        *(char **)&p->unk4 = (void *)n;
+        *(char **)&p->unk8 = 0;
         g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
         g->unk502C = (Unk09C18FD0_502C *)p;
     }

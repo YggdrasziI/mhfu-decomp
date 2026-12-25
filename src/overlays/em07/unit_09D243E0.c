@@ -35,7 +35,7 @@ void func_09D243E0_em07(Unk09C18FD0_502C *p, UnkObj_A *o, float *v, s32 arg3)
     p->unk90[0] = 0;
     p->unk90[1] = 0;
     p->unk90[2] = 0;
-    vec4_copy((float *)((char *)p + 0x40), v);
+    vec4_copy((float *)(p->unk40), v);
     o->unk33D = 0;
     o->unk3F8 = 0;
     p->unk89 = 1;

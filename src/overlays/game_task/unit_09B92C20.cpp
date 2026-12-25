@@ -29,20 +29,14 @@ typedef struct F3 {
     f32 x, y, z;
 } F3;
 
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
-struct Obj;
 
 typedef struct Node {
     char pad0[0x10];
     s32 id;         /* 0x10 */
     char pad14[0x1C];
-    Obj *owner;     /* 0x30 */
+    Unk09C18FD0_502C *owner;     /* 0x30 */
     PMF pm;         /* 0x34 */
 } Node;
 
@@ -77,33 +71,6 @@ typedef struct Sub {
     Part part[1];   /* 0x10 */
 } Sub;
 
-struct Obj {
-    char pad0[0xD];
-    u8 kind;        /* 0x0D */
-    char padE[2];
-    UnkObj_A *owner;   /* 0x10 */
-    char pad14[4];
-    u16 id;         /* 0x18 */
-    char pad1A[2];
-    u8 b1C;         /* 0x1C */
-    char pad1D[0x23];
-    Vec pos;        /* 0x40 */
-    Vec old;        /* 0x50 */
-    char pad60[6];
-    u16 h66;        /* 0x66 */
-    char pad68[0x22];
-    u8 b8A;         /* 0x8A */
-    u8 b8B;         /* 0x8B */
-    char pad8C[4];
-    s32 angX, angY, angZ;   /* 0x90 */
-    char pad9C[4];
-    Vec vel;        /* 0xA0 */
-    char padB0[0x14];
-    s16 hC4;        /* 0xC4 */
-    char padC6[0x1A];
-    Sub sub;        /* 0xE0 */
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -130,7 +97,7 @@ extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B9A4E8_game_task(Obj *, Part *);
+extern void func_09B9A4E8_game_task(Unk09C18FD0_502C *, Part *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -139,7 +106,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline void set_owner(Node *n, Obj *o, PMF pm) {
+static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMF pm) {
     if (o != 0 && pm) {
         n->owner = o;
         n->pm = pm;
@@ -154,8 +121,8 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline u8 is_mine(Obj *o) {
-    return o->id == cur_id(D_089CC438);
+static inline u8 is_mine(Unk09C18FD0_502C *o) {
+    return o->unk18 == cur_id(D_089CC438);
 }
 
 static inline bool is_plain(u16 id) {
@@ -189,62 +156,62 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-void func_09B92C20_game_task(Obj *o) {
+void func_09B92C20_game_task(Unk09C18FD0_502C *o) {
     Part *p;
-    UnkObj_A *e = o->owner;
-    Sub *sub = &o->sub;
+    UnkObj_A *e = ((UnkObj_A *)o->unk10);
+    Sub *sub = (Sub *)((char *)o + 0xE0);
     s16 i;
     s16 n;
     u16 r;
 
     p = sub->part;
-    switch (o->kind) {
+    switch (o->unkD) {
     case 0:
     case 1:
     case 0x12:
     case 4:
     case 0xB:
     case 0x11:
-        sub->h4 = o->angY - e->unk1F4;
+        sub->h4 = o->unk90[1] - e->unk1F4;
         sub->h0 = e->unk324;
         break;
     case 6:
-        o->h66 = o->angY + 0x8000;
-        if (o->hC4 == 0x3E) {
-            o->b8A = 1;
-        } else if (o->b8B == 2) {
-            sound(e, 0x16, &o->pos, 3);
-            sound(e, 0x45, &o->pos, 3);
+        o->unk66 = o->unk90[1] + 0x8000;
+        if (o->unkC4 == 0x3E) {
+            o->unk8A = 1;
+        } else if (o->unk8B == 2) {
+            sound(e, 0x16, (Vec *)o->unk40, 3);
+            sound(e, 0x45, (Vec *)o->unk40, 3);
         } else {
-            sound(e, 0x25, &o->pos, 3);
-            sound(e, 0x18, &o->pos, 3);
+            sound(e, 0x25, (Vec *)o->unk40, 3);
+            sound(e, 0x18, (Vec *)o->unk40, 3);
         }
         break;
     case 7:
-        sound(e, 0x25, &o->pos, 3);
-        sound(e, 0x18, &o->pos, 3);
+        sound(e, 0x25, (Vec *)o->unk40, 3);
+        sound(e, 0x18, (Vec *)o->unk40, 3);
         break;
     case 0xA:
-        sub->h2 = o->angX;
-        sub->h4 = o->angY - e->unk1F4;
+        sub->h2 = o->unk90[0];
+        sub->h4 = o->unk90[1] - e->unk1F4;
         sub->h0 = e->unk324;
         sub->f8 = e->unk2CC;
-        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &o->vel, &o->old));
-        sound(e, 0x3A, &o->old, 0x11);
+        func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, (Vec *)o->unkA0, (Vec *)o->unk50));
+        sound(e, 0x3A, (Vec *)o->unk50, 0x11);
         break;
     case 0xC:
         if (is_mine(o) == 1) {
-            sound(e, 0x42, &o->pos, 0xE);
+            sound(e, 0x42, (Vec *)o->unk40, 0xE);
         }
         break;
     case 0xE:
-        o->b1C += 0x1E;
+        o->unk1C += 0x1E;
         if (is_mine(o) == 1) {
-            sound(e, 0x42, &o->pos, 0xE);
+            sound(e, 0x42, (Vec *)o->unk40, 0xE);
         }
         break;
     }
-    n = D_09C0A8A8_game_task[o->kind];
+    n = D_09C0A8A8_game_task[o->unkD];
     for (i = 0; i < n; i++, p++) {
         p->h4C = 0;
         p->type = i;
@@ -258,7 +225,7 @@ void func_09B92C20_game_task(Obj *o) {
         p->h54 = 0;
         p->h56 = 0;
         p->h58 = 0;
-        switch (o->kind) {
+        switch (o->unkD) {
         case 0:
             p->h4C = -D_09C09248_game_task[p->type];
             switch (i) {
@@ -298,9 +265,9 @@ void func_09B92C20_game_task(Obj *o) {
             }
             break;
         case 2:
-            vec_copy(&o->pos, &p->pos);
-            p->h4E = o->angX;
-            p->h50 = o->angY;
+            vec_copy((Vec *)o->unk40, &p->pos);
+            p->h4E = o->unk90[0];
+            p->h50 = o->unk90[1];
             switch (p->type) {
             case 0:
                 p->b1 = 0;
@@ -344,7 +311,7 @@ void func_09B92C20_game_task(Obj *o) {
 
                 p->type = 2;
                 p->h4E = 0x4000;
-                switch (conv_id(o->id)) {
+                switch (conv_id(o->unk18)) {
                 case 0xC:
                 default:
                     t = D_09C09860_game_task;
@@ -359,9 +326,9 @@ void func_09B92C20_game_task(Obj *o) {
                     t = D_09C09910_game_task;
                     break;
                 }
-                p->pos.x = t[o->b8A].x;
-                p->pos.y = 20.0f + t[o->b8A].y;
-                p->pos.z = t[o->b8A].z;
+                p->pos.x = t[o->unk8A].x;
+                p->pos.y = 20.0f + t[o->unk8A].y;
+                p->pos.z = t[o->unk8A].z;
                 break;
             }
             }
@@ -385,9 +352,9 @@ void func_09B92C20_game_task(Obj *o) {
         case 0x11:
             p->h4C = -D_09C09710_game_task[i];
             if (i <= 0) {
-                vec_copy(&o->pos, &p->pos);
-                p->h4E = o->angX;
-                p->h50 = o->angY;
+                vec_copy((Vec *)o->unk40, &p->pos);
+                p->h4E = o->unk90[0];
+                p->h50 = o->unk90[1];
                 p->h52 = func_088900C4(D_08A631A0, 1);
                 p->h58 = 0xE39;
                 p->b1 = 0;
@@ -407,9 +374,9 @@ void func_09B92C20_game_task(Obj *o) {
             F3 v __attribute__((aligned(16)));
 
             p->type = 0;
-            vec_copy(&o->pos, &p->pos);
+            vec_copy((Vec *)o->unk40, &p->pos);
             p->h4C = -4;
-            v = D_09C0AAC8_game_task[o->kind];
+            v = D_09C0AAC8_game_task[o->unkD];
             v.x += (func_088900C4(D_08A631A0, 1) & 0x3F) - 0x20;
             v.y += (func_088900C4(D_08A631A0, 1) & 0x1F) - 0x10;
             v.x += (func_088900C4(D_08A631A0, 1) & 0x3F) - 0x20; /* x again, as the original */
@@ -430,7 +397,7 @@ void func_09B92C20_game_task(Obj *o) {
             p->h4C = -i * 2;
             break;
         case 0xA:
-            if (o->b8B == 1) {
+            if (o->unk8B == 1) {
                 p->h58 = 0x38E;
                 p->scale = 0.055999998f;
             } else {
@@ -447,10 +414,10 @@ void func_09B92C20_game_task(Obj *o) {
             break;
         case 0xC:
         case 0xE:
-            vec_copy(&o->pos, &p->pos);
-            if (o->kind == 0xC) {
+            vec_copy((Vec *)o->unk40, &p->pos);
+            if (o->unkD == 0xC) {
                 p->scale *= 1.5f;
-                if (o->b8B < 0x18) {
+                if (o->unk8B < 0x18) {
                     p->h4C -= 0x1E;
                 }
             } else {
@@ -459,7 +426,7 @@ void func_09B92C20_game_task(Obj *o) {
             }
             switch (p->type) {
             case 0:
-                p->h52 = D_09C09E50_game_task[o->b8A];
+                p->h52 = D_09C09E50_game_task[o->unk8A];
                 break;
             case 1:
                 p->h52 = func_088900C4(D_08A631A0, 1);
@@ -473,8 +440,8 @@ void func_09B92C20_game_task(Obj *o) {
                 p->h52 = func_088900C4(D_08A631A0, 1);
                 break;
             case 5:
-                if (o->kind == 0xC) {
-                    if (o->b8B < 0x18) {
+                if (o->unkD == 0xC) {
+                    if (o->unk8B < 0x18) {
                         p->h4C = 0;
                     } else {
                         p->h4C = D_09C09E68_game_task[p->type];
@@ -491,10 +458,10 @@ void func_09B92C20_game_task(Obj *o) {
             }
             break;
         case 0xD:
-            vec_copy(&o->pos, &p->pos);
+            vec_copy((Vec *)o->unk40, &p->pos);
             p->scale = 1.8f;
-            p->h4E = o->angX;
-            p->h50 = o->angY;
+            p->h4E = o->unk90[0];
+            p->h50 = o->unk90[1];
             switch (p->type) {
             case 0:
                 p->b1 = 0;
@@ -524,7 +491,7 @@ void func_09B92C20_game_task(Obj *o) {
         p->node = func_09B66C68_game_task(D_09C18FD0_game_task);
         if (p->node != 0) {
             p->node->id = i;
-            set_owner(p->node, o, &C::v10);
+            set_owner(p->node, o, &Unk09C18FD0_502C::vfunc_10);
         }
     }
 }

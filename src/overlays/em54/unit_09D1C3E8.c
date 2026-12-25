@@ -51,21 +51,6 @@ typedef struct Sub {
     Part parts[1];  /* 0x20 */
 } Sub;
 
-typedef struct Obj {
-    char pad0[0xD];
-    u8 bD;
-    char padE[0xA];
-    u16 h18;
-    char pad1A[0x76];
-    s32 w90;
-    s32 w94;
-    char pad98[0x2A];
-    s16 hC2;
-    u8 bC4;
-    char padC5[0x1B];
-    Sub sub;        /* 0xE0 */
-} Obj;
-
 typedef struct Obj2 {
     char pad0[0x10];
     s32 idx;        /* 0x10 */
@@ -228,7 +213,7 @@ static inline char *get_b(Unk09D19760 *g, s32 i) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-void func_09D1C3E8_em54(Obj *o, Obj2 *a1) {
+void func_09D1C3E8_em54(Unk09C18FD0_502C *o, Obj2 *a1) {
     f32 u;
     f32 v;
     Col col;
@@ -242,14 +227,14 @@ void func_09D1C3E8_em54(Obj *o, Obj2 *a1) {
     s16 mode;
     s8 r;
     Part *p;
-    Sub *sub = &o->sub;
+    Sub *sub = (Sub *)((char *)o + 0xE0);
 
     k = 1;
     g = D_089CC438;
-    if (o->h18 != g->unk6AF0E) {
+    if (o->unk18 != g->unk6AF0E) {
         return;
     }
-    r = func_088DE060(D_09A4F0D0, o->bC4);
+    r = func_088DE060(D_09A4F0D0, *(u8 *)&o->unkC4);
     if (r == -1) {
         return;
     }
@@ -261,14 +246,14 @@ void func_09D1C3E8_em54(Obj *o, Obj2 *a1) {
         mode = 0;
         mtx_scale(&m, sub->scale[0], sub->scale[1], sub->scale[2]);
         rot_z(&m, ANG((u32)sub->h16));
-        switch (o->bD) {
+        switch (o->unkD) {
         case 1:
         case 2:
-            rot_x(&m, ANG(o->w90));
+            rot_x(&m, ANG(o->unk90[0]));
             break;
         }
-        rot_y(&m, ANG(o->w94));
-        v = 0.0625f * (f32)(o->hC2 % 16);
+        rot_y(&m, ANG(o->unk90[1]));
+        v = 0.0625f * (f32)(*(s16 *)&o->unkC2 % 16);
         GE_PUT((*(s32 *)&v >> 8) | 0x4B000000);
         k = 2;
         col.w = white;
@@ -303,7 +288,7 @@ void func_09D1C3E8_em54(Obj *o, Obj2 *a1) {
         switch (p->kind) {
         case 0:
         case 2:
-            rot_y(&m, ANG(o->w94));
+            rot_y(&m, ANG(o->unk90[1]));
             switch (quest_id()) {
             case 3:
             case 0xB:

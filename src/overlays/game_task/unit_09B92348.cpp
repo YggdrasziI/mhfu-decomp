@@ -58,38 +58,6 @@ typedef struct Sub {    /* at +0xE0 of the object */
     char pad4C[0x14];
 } Sub;
 
-typedef struct Obj {
-    char pad0[0xD];
-    u8 b0D;         /* 0x0D */
-    char padE[2];
-    char *w10;      /* 0x10 */
-    u8 b14;         /* 0x14 */
-    u8 b15;         /* 0x15 */
-    char pad16[2];
-    u16 h18;        /* 0x18 */
-    char pad1A[2];
-    u8 b1C;         /* 0x1C */
-    u8 b1D;         /* 0x1D */
-    u8 b1E;         /* 0x1E */
-    char pad1F[7];
-    u8 b26;         /* 0x26 */
-    char pad27[0xD];
-    s32 w34;        /* 0x34 */
-    s32 w38;        /* 0x38 */
-    char pad3C[4];
-    Vec pos;        /* 0x40 */
-    char pad50[0x28];
-    PMF pm;         /* 0x78 */
-    char *w84;      /* 0x84 */
-    char pad88;
-    u8 b89;         /* 0x89 */
-    u8 b8A;         /* 0x8A */
-    char pad8B[0x37];
-    s16 hC2;        /* 0xC2 */
-    char padC4[0x1C];
-    Sub sub;        /* 0xE0 */
-} Obj;
-
 #define U8(p, k) (*(u8 *)((char *)(p) + (k)))
 #define U16(p, k) (*(u16 *)((char *)(p) + (k)))
 #define S16(p, k) (*(s16 *)((char *)(p) + (k)))
@@ -103,13 +71,13 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern s32 D_09C080F0_game_task[];
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
-extern void func_09B671B8_game_task(Obj *);
-extern s32 func_09B67638_game_task(Obj *, s32);
-extern void func_09B674C0_game_task(Obj *, UnkObj_A *, s32, char *);
+extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
+extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
+extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 
-static inline void set_pm(Obj *o, PMF pm) {
+static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
     if (pm) {
-        o->pm = pm;
+        *(PMF *)&o->unk78 = pm;
     }
 }
 
@@ -275,33 +243,33 @@ static inline f32 vec_yaw(Vec *v) {
     return atan2_vfpu(-v->z, v->x);
 }
 
-void func_09B92348_game_task(Obj *o) {
+void func_09B92348_game_task(Unk09C18FD0_502C *o) {
     Vec d;
-    Sub *s = &o->sub;
+    Sub *s = (Sub *)((char *)o + 0xE0);
     f32 x;
     f32 z;
     f32 px;
     f32 pz;
 
-    if (s->b4B == 0 && o->b8A == 3) {
+    if (s->b4B == 0 && o->unk8A == 3) {
         ((C *)o)->v28();
         return;
     }
-    func_09B674C0_game_task(o, (UnkObj_A *)o->w10, 1, D_09C08738_game_task);
-    o->b1C = 0;
+    func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)((char *)o->unk10), 1, D_09C08738_game_task);
+    o->unk1C = 0;
     s->b39 = 1;
-    s->f3C = vec_dist(&o->pos, (Vec *)(o->w10 + 0x200));
-    z = F32(o->w10, 0x208);
-    pz = o->pos.z;
-    x = F32(o->w10, 0x200);
-    px = o->pos.x;
+    s->f3C = vec_dist((Vec *)o->unk40, (Vec *)(((char *)o->unk10) + 0x200));
+    z = F32(((char *)o->unk10), 0x208);
+    pz = o->unk40[2];
+    x = F32(((char *)o->unk10), 0x200);
+    px = o->unk40[0];
     d.x = px - x;
     d.y = 0.0f;
     d.z = pz - z;
     d.w = 0.0f;
     s->h32 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000;
     s->h42 = (s32)(s->f3C / 30.0f);
-    s->f44 = abs_vfpu(o->pos.y - (F32(o->w10, 0x204) + s->f0 - 30.0f)) / (f32)s->h42;
+    s->f44 = abs_vfpu(o->unk40[1] - (F32(((char *)o->unk10), 0x204) + s->f0 - 30.0f)) / (f32)s->h42;
     ((C *)o)->v24();
     set_pm(o, (PMF)&C::v24);
 }

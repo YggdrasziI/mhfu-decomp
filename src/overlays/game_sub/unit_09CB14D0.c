@@ -20,30 +20,9 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;   /* 0x04 */
-    struct Obj *prev;   /* 0x08 */
-    char *owner;        /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[0x60 - 0x20];
-    s32 w60;            /* 0x60 */
-    f32 f64;            /* 0x64 */
-    f32 f68;            /* 0x68 */
-    s32 w6C;            /* 0x6C */
-    Vec v70;            /* 0x70 */
-    s32 w80;            /* 0x80 */
-    s32 w84;            /* 0x84 */
-    s32 w88;            /* 0x88 */
-    s32 w8C;            /* 0x8C */
-    s32 w90;            /* 0x90 */
-    s32 w94;            /* 0x94 */
-    u8 b98;             /* 0x98 */
-} Obj;
-
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Obj *func_09C307D8_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(Obj *);
+extern Unk09D19760_19030_0 *func_09C307D8_game_sub(Unk09D19760 *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
@@ -99,43 +78,43 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 void func_09CB14D0_game_sub(s32 a, char *owner, Vec *pos, f32 x, f32 y, s32 c,
                             s32 d, s32 e, s32 f, s32 g, s32 h, u8 i) {
-    Obj *o;
+    Unk09D19760_19030_0 *o;
     Unk09D19760 *gl;
     char *own;
     Vec v;
 
     o = func_09C307D8_game_sub(D_09D19760_game_sub);
     if (o != 0) {
-        func_09C56ED8_game_sub(o);
-        o->w60 = a;
-        o->owner = owner;
-        vec_copy(&o->v70, pos);
-        o->f64 = x;
-        o->f68 = y;
-        o->w6C = c;
-        o->w80 = d;
-        o->w84 = e;
-        o->w88 = f;
-        o->w8C = g;
-        o->w90 = h;
-        o->w94 = 0;
-        o->b98 = i;
+        func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
+        *(s32 *)((char *)o + 0x60) = a;
+        *(char **)&o->unkC = owner;
+        vec_copy((Vec *)((char *)o + 0x70), pos);
+        *(f32 *)((char *)o + 0x64) = x;
+        *(f32 *)((char *)o + 0x68) = y;
+        *(s32 *)((char *)o + 0x6C) = c;
+        *(s32 *)((char *)o + 0x80) = d;
+        *(s32 *)((char *)o + 0x84) = e;
+        *(s32 *)((char *)o + 0x88) = f;
+        *(s32 *)((char *)o + 0x8C) = g;
+        *(s32 *)((char *)o + 0x90) = h;
+        *(s32 *)((char *)o + 0x94) = 0;
+        *(u8 *)((char *)o + 0x98) = i;
         gl = D_09D19760_game_sub;
-        o->prev = 0;
-        o->next = 0;
+        o->unk8 = 0;
+        o->unk4 = 0;
         if (gl->unk19030.unk0 != 0) {
-            o->next = (Obj *)gl->unk19030.unk0;
+            o->unk4 = (Unk09D19760_19030_0 *)gl->unk19030.unk0;
             gl->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
         }
         gl->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
         gl->unk19030.unk4++;
-        switch (o->w60 & 0xF) {
+        switch (*(s32 *)((char *)o + 0x60) & 0xF) {
         case 4:
-            own = o->owner;
+            own = ((char *)o->unkC);
             vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-            vec_rot_y(&v, o->f68);
-            vec_add(&o->v70, &v, &o->pos);
-            func_09ACB3E0((UnkObj_A *)own, o->w88, o->w8C, func_08866284((UnkObj_A *)own), 1, &o->pos, o->w90);
+            vec_rot_y(&v, *(f32 *)((char *)o + 0x68));
+            vec_add((Vec *)((char *)o + 0x70), &v, (Vec *)o->unk10);
+            func_09ACB3E0((UnkObj_A *)own, *(s32 *)((char *)o + 0x88), *(s32 *)((char *)o + 0x8C), func_08866284((UnkObj_A *)own), 1, (Vec *)o->unk10, *(s32 *)((char *)o + 0x90));
             break;
         }
     }
