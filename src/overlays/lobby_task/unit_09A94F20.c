@@ -49,7 +49,7 @@ void func_09A94F20_lobby_task(Unk09B22D70_12C5C *arg0, s32 color) {
 
     font->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(font);
+    func_08825DA8((Unk089CBBEC *)font);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     D_09B04D74_lobby_task =

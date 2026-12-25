@@ -71,7 +71,7 @@ extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_0887941C(Unk08A62CB4 *, s32, char *);
-extern char *func_0886BEA4(char *, s32);
+extern char *func_0886BEA4(Unk08A62C7C *, s32);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, s32);
 
 void func_0887A34C(Unk08A62CB4 *arg0) {
@@ -83,7 +83,7 @@ void func_0887A34C(Unk08A62CB4 *arg0) {
 
     ((char *)g)[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     obj = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_08879488(arg0);
     func_08890E38(D_08A631A8, 0);
@@ -123,7 +123,7 @@ void func_0887A34C(Unk08A62CB4 *arg0) {
             sprintf(text, func_09A63198(D_09A44C5C, D_089B53C4));
         }
         func_0887941C(arg0, 0x30, text);
-        func_0887941C(arg0, D_089A88F0, func_0886BEA4((char *)D_08A62C7C, 0));
+        func_0887941C(arg0, D_089A88F0, func_0886BEA4(D_08A62C7C, 0));
     case 0:
         break;
     }

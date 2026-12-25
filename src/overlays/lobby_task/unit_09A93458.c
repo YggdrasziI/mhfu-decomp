@@ -32,7 +32,7 @@ void func_09A93458_lobby_task(Unk09B22D70_12BA8 *arg0) {
         draw = D_089CBBEC;
         draw->unk534 = 0xA;
         func_08890E08(D_08A631A8, 1);
-        func_08825DA8(draw);
+        func_08825DA8((Unk089CBBEC *)draw);
         func_0883E400(D_089CBBEC);
         break;
     case 2:

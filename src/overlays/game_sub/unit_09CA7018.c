@@ -18,6 +18,6 @@ void func_09CA7018_game_sub(Unk09D19760_19030_0 *p)
 {
     char *o;
 
-    o = (p->unk44);
+    o = p->unk44;
     func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)o, o + 0x10, 0);
 }

@@ -104,7 +104,7 @@ void func_09C693F8_game_sub(Obj *p) {
         }
         if (p->unk38 > p->h60) {
             if (p->b68 == 0) {
-                m = func_08865F68(p->unkC, p->h62);
+                m = func_08865F68((UnkObj_A *)p->unkC, p->h62);
                 p->unk10[0] = *(f32 *)(m + 0x30);
                 p->unk10[1] = *(f32 *)(m + 0x34);
                 p->unk10[2] = *(f32 *)(m + 0x38);

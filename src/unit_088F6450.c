@@ -57,7 +57,7 @@ void func_088F6450(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, u32 arg2) {
     temp = D_089CBBEC;
     temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
-    func_08825DA8(temp);
+    func_08825DA8((Unk089CBBEC *)temp);
     func_08832B98(D_089CBBEC, 1);
     func_0882AF70(D_089CBBEC, 0, 0, 0x1E0, 0x110, D_089B81DC[kind]);
     func_08832B98(D_089CBBEC, 0);
@@ -145,7 +145,7 @@ void func_088F6450(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, u32 arg2) {
         func_088FAB0C(arg0, arg1, kind);
         break;
     case 7:
-        func_088FAE30(arg0, arg1, kind);
+        func_088FAE30(arg0, (Unk089CC438_4A58 *)arg1, kind);
         break;
     case 8:
         func_088FB2B0(arg0, arg1, kind);

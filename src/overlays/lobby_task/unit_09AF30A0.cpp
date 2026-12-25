@@ -82,7 +82,7 @@ void func_09AF30A0_lobby_task(Vec *pos, u8 kind) {
     }
     p->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
     p->unk19030.unk4++;
-    if (func_09AF4028_lobby_task(o) == 0) {
+    if (func_09AF4028_lobby_task((Unk09D19760_19030_0 *)o) == 0) {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
             o->unk4C = pm;

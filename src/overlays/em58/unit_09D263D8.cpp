@@ -159,7 +159,7 @@ void func_09D263D8_em58(Obj *o) {
         }
         break;
     }
-    func_08865F24(o->unkC, (Vec *)o->unk10, 2);
+    func_08865F24((UnkObj_A *)o->unkC, (Vec *)o->unk10, 2);
     vec_copy(&D_09D2A8A0_em58, &off);
     vec_rot_y(&off, ANG(o->unkC->unk1F4));
     vec_add3(&off, (Vec *)o->unk10, (Vec *)(o->unk44 + 0x10));

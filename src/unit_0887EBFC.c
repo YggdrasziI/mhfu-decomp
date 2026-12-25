@@ -31,9 +31,9 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, u32);
 extern u8 func_08854BEC(Unk089CC438 *, u32);
 extern u8 func_08854C5C(Unk089CC438 *, u32);
-extern void func_0884FAC4(char *, u32);
+extern void func_0884FAC4(Unk089CC438 *, u32);
 extern void memcpy(void *, void *, s32);
-extern char *func_0886BEA4(char *, s32);
+extern char *func_0886BEA4(Unk08A62C7C *, s32);
 extern int sprintf(char *, char *, ...);
 extern void func_08858904(Unk089CC438 *, char *);
 
@@ -103,13 +103,13 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
         for (s1 = 0x1D6, s0 = 0; s1 < 0x1DF; s1++, s0++) {
             if (func_0884FB38(D_089CC438, s1) == 0 && func_08854BEC(D_089CC438, s0) == 1) {
                 func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x1A, s0, 0);
-                func_0884FAC4((char *)D_089CC438, s1);
+                func_0884FAC4(D_089CC438, s1);
             }
         }
         for (s0 = 0; s1 <= 0x1E9; s1++, s0++) {
             if (func_0884FB38(D_089CC438, s1) == 0 && func_08854C5C(D_089CC438, s0) == 1) {
                 func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x1D, s0, 0);
-                func_0884FAC4((char *)D_089CC438, s1);
+                func_0884FAC4(D_089CC438, s1);
             }
         }
         break;
@@ -176,6 +176,6 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
             }
         }
     }
-    sprintf((char *)D_08A62C7C + 0x6DE, func_0886BEA4((char *)D_08A62C7C, 0));
+    sprintf((char *)D_08A62C7C + 0x6DE, func_0886BEA4(D_08A62C7C, 0));
     func_08858904(D_089CC438, (char *)&D_08A62C7C->unk684);
 }

@@ -25,7 +25,7 @@ extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_09A7F960_lobby_task(Unk09B23698 *, u16, s8);
-extern u8 func_09AA90F8_lobby_task(char *, s8);
+extern u8 func_09AA90F8_lobby_task(Unk09B23698 *, s8);
 
 typedef struct Pos {
     u16 x;
@@ -56,7 +56,7 @@ void func_09A81D10_lobby_task(Unk09B23698 *self) {
         }
         break;
     case 3:
-        if (func_09AA90F8_lobby_task((char *)self, self->unk44 + 1) == 1) {
+        if (func_09AA90F8_lobby_task(self, self->unk44 + 1) == 1) {
             func_0882C7B4(D_089CBBEC, pos[1].x, pos[1].y, uv[2], uv[3], 0, 0xC0, 0x40, 0xFF, 0x9D, 0);
         }
         break;

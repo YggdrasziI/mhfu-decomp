@@ -92,7 +92,7 @@ extern u8 func_08864408(f32, char *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088C6234(Unk09A4F060 *, s32, s32, f32, f32 *);
-extern void func_088D1E40(char *);
+extern void func_088D1E40(Unk09A652A0 *);
 extern void func_09C59258(Vec *, u8, u16);
 extern void func_09C60CA0(f32, char *, s32, s32, s32, char *);
 extern void func_09C6F068(f32, char *, s32, s32, s32, char *);
@@ -158,5 +158,5 @@ void func_09AA9FE0_lobby_task(Obj *o) {
         }
         break;
     }
-    func_088D1E40((char *)o);
+    func_088D1E40((Unk09A652A0 *)o);
 }

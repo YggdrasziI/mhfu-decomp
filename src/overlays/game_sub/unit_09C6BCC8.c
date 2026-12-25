@@ -25,17 +25,6 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-typedef struct Ent {
-    char pad0[0x1E6];
-    u16 h1E6;
-    char pad1E8[0xC];
-    s32 w1F4;
-    char pad1F8[8];
-    Vec v200;
-    char pad210[0x8A];
-    u16 h29A;
-} Ent;
-
 typedef struct Rec {
     Vec pos;
     s32 f1F0;
@@ -97,7 +86,7 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09C6BCC8_game_sub(Ent *ent, u8 a, s32 b) {
+void func_09C6BCC8_game_sub(UnkObj_A *ent, u8 a, s32 b) {
     Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
     Unk089CC438 *h;
@@ -110,9 +99,9 @@ void func_09C6BCC8_game_sub(Ent *ent, u8 a, s32 b) {
             o->unk24 = a;
             o->unkC = (UnkObj_A *)ent;
             o->unk2A = b;
-            *(u16 *)((char *)o + 0x200) = ent->h29A;
-            o->unk3A = ent->w1F4;
-            vec_copy(&ent->v200, (Vec *)o->unk10);
+            *(u16 *)((char *)o + 0x200) = ent->unk29A;
+            o->unk3A = ent->unk1F4;
+            vec_copy((Vec *)&ent->unk200, (Vec *)o->unk10);
             v.x = 0.0f;
             v.y = 13.0f;
             v.z = 50.0f;
@@ -124,7 +113,7 @@ void func_09C6BCC8_game_sub(Ent *ent, u8 a, s32 b) {
             if (a == 3) {
                 o->unk40 = o->unkC->unk1E6;
                 h = D_089CC438;
-                if ((s32)(ent->h1E6 == ((u8 *)h)[0x28]) == 1) {
+                if ((s32)(ent->unk1E6 == ((u8 *)h)[0x28]) == 1) {
                     ((u8 *)h)[0x38D]++;
                 }
                 *(s32 *)((char *)o + 0x1F0) = 0x459C4000;

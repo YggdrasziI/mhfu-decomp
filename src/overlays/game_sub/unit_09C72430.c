@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C72430_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_sound.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -16,28 +17,28 @@ extern s32 func_09C556E0_game_sub(UnkObj_A *, s32, s32, char *, s32, s32);
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk089CC438 *D_089CC438;
 
-void func_09C72430_game_sub(char *p) {
-    switch (*(u8 *)(p + 0x24)) {
+void func_09C72430_game_sub(Unk09D19760_19030_0 *p) {
+    switch (p->unk24) {
     case 0xF:
-        func_08883B54(D_08A62D8C, *(u16 *)(*(char **)(p + 0xC) + 0x1E6) + 2, 7, 0, 0x60,
-                      (u8)((*(u32 *)(p + 0x20) & 0xFF000000) >> 24), p + 0x10, 1, 0, 0, 0);
+        func_08883B54(D_08A62D8C, *(u16 *)(((char *)p->unkC) + 0x1E6) + 2, 7, 0, 0x60,
+                      (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
         break;
     case 0x13:
-        if (*(u16 *)(p + 0x2E0) == 1) {
-            func_08883B54(D_08A62D8C, *(u16 *)(*(char **)(p + 0xC) + 0x1E6) + 2, 8, 0, 0x60,
-                          (u8)((*(u32 *)(p + 0x20) & 0xFF000000) >> 24), p + 0x10, 1, 0, 0, 0);
+        if (*(u16 *)((char *)p + 0x2E0) == 1) {
+            func_08883B54(D_08A62D8C, *(u16 *)(((char *)p->unkC) + 0x1E6) + 2, 8, 0, 0x60,
+                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
         }
         break;
     case 0x1A: {
         u8 v = D_089CC438->unk28;
-        if (*(u16 *)(*(char **)(p + 0xC) + 0x1E6) == v || *(u8 *)(p + 0x40) == v) {
+        if (*(u16 *)(((char *)p->unkC) + 0x1E6) == v || p->unk40 == v) {
             func_08883B54(D_08A62D8C, 0, 0x1A, 0, 0x60,
-                          (u8)((*(u32 *)(p + 0x20) & 0xFF000000) >> 24), p + 0x10, 1, 0, 0, 0);
+                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
         }
         break;
     }
     case 0x23: {
-        char *q = *(char **)(p + 0xC);
+        char *q = ((char *)p->unkC);
         if (*(u8 *)(q + 0x1E8) == 7) {
             func_09C556E0_game_sub((UnkObj_A *)q, 0xC, 0, q + 0x200, 1, 0);
         }

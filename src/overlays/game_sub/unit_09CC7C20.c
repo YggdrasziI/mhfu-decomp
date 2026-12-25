@@ -117,6 +117,6 @@ void func_09CC7C20_game_sub(Unk089BE1D0 *o) {
     mtx_identity(&r);
     rot_x4(&r, ax);
     mtx_mul3(&m, &r, &m);
-    func_08862354(&m, (o->unk2C) + 0x10);
-    func_0886171C((o->unk2C), 0, (o->unk30), (u8)(**(s16 **)((char *)o + 0x34) + k));
+    func_08862354(&m, o->unk2C + 0x10);
+    func_0886171C(o->unk2C, 0, o->unk30, (u8)(**(s16 **)((char *)o + 0x34) + k));
 }

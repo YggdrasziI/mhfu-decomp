@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB7B40_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* unit_09CB7B40: func_09CB7B40_game_sub, overlay game_sub.ovl (ULES01213)
@@ -22,13 +23,10 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
 typedef struct Obj {
-    char pad0[0x10];
-    f32 x;
-    f32 y;
-    f32 z;
-    char pad1C[0x6E - 0x1C];
+    Unk09D19760_19030_0 base;
+    char pad58[0x16];
     u16 dir;
-    char pad70[0x90 - 0x70];
+    char pad70[0x20];
     Vec vel;
     Vec pos;
 } Obj;
@@ -84,13 +82,13 @@ void func_09CB7B40_game_sub(Obj *obj, f32 scale) {
     f32 c;
 
     obj->dir = (s32)func_088900C4(D_08A631A0, 1) % 8;
-    vec_set(&obj->pos, obj->x, obj->y + 20.0f, obj->z, 0.0f);
+    vec_set(&obj->pos, obj->base.unk10[0], obj->base.unk10[1] + 20.0f, obj->base.unk10[2], 0.0f);
     ang = (u16)(((obj->dir + 4) & 7) << 13);
     s = 40.0f * sin_vfpu(6.2831855f * (360.0f * (f32)ang / 65536.0f / 360.0f));
     c = 40.0f * cos_vfpu(6.2831855f * (360.0f * (f32)ang / 65536.0f / 360.0f));
-    obj->y += 20.0f;
-    obj->x += s;
-    obj->z += c;
+    obj->base.unk10[1] += 20.0f;
+    obj->base.unk10[0] += s;
+    obj->base.unk10[2] += c;
     vec_set(&obj->vel, 20.0f * scale, -15.0f * scale, 20.0f * scale, 0.0f);
     if (s > 0.0f) {
         obj->vel.x *= -1.0f;

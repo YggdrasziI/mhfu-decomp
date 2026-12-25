@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB6408_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_sound.h"
 #include "unk_objects.h"
 
@@ -23,11 +24,11 @@ extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern s32 func_09C556E0_game_sub(UnkObj_A *, s32, s32, char *, s32, s32);
 
-void func_09CB6408_game_sub(char *p)
+void func_09CB6408_game_sub(Unk09D19760_19030_0 *p)
 {
-    char *q = *(char **)(p + 0xC);
+    char *q = ((char *)p->unkC);
 
-    switch (*(u8 *)(p + 0x24)) {
+    switch (p->unk24) {
     case 0:
         func_09C556E0_game_sub((UnkObj_A *)q, 0xC, 0, q + 0x200, 1, 0);
         break;
@@ -35,9 +36,9 @@ void func_09CB6408_game_sub(char *p)
         func_09C556E0_game_sub((UnkObj_A *)q, 0xE, 0, q + 0x200, 1, 0);
         break;
     case 6:
-        if (*(u8 *)(p + 0x360) == 1 && *(u8 *)(p + 0x29) == 2) {
+        if (*(u8 *)((char *)p + 0x360) == 1 && p->unk29 == 2) {
             func_08883B54(D_08A62D8C, 6, 0x53, 0, 0x60,
-                          (u8)((*(u32 *)(p + 0x20) & 0xFF000000) >> 24), p + 0x10, 1, 0, 0, 0);
+                          (u8)((p->unk20 & 0xFF000000) >> 24), (char *)p->unk10, 1, 0, 0, 0);
         }
         break;
     case 8:
@@ -46,16 +47,16 @@ void func_09CB6408_game_sub(char *p)
     case 10:
         switch (*(u8 *)(q + 0x1E8)) {
         case 0:
-            func_09C556E0_game_sub((UnkObj_A *)q, 7, 0, p + 0x10, 1, 0);
+            func_09C556E0_game_sub((UnkObj_A *)q, 7, 0, (char *)p->unk10, 1, 0);
             break;
         case 7:
-            func_09C556E0_game_sub((UnkObj_A *)q, 9, 0, p + 0x10, 1, 0);
+            func_09C556E0_game_sub((UnkObj_A *)q, 9, 0, (char *)p->unk10, 1, 0);
             break;
         }
         break;
     case 0x11:
         func_08883B54(D_08A62D8C, 1, 0x9C, 0, 0x60,
-                      (u8)((*(u32 *)(p + 0x20) & 0xFF000000) >> 24), q + 0x200, 1, 0, 0, 0);
+                      (u8)((p->unk20 & 0xFF000000) >> 24), q + 0x200, 1, 0, 0, 0);
         break;
     }
 }

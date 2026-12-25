@@ -5,6 +5,7 @@
  * matrix) and slows down. Names and structures are hypotheses read from the
  * code.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
 
@@ -252,16 +253,8 @@ typedef struct Sub {
 } Sub;
 
 typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;            /* 0x10 */
-    char pad20[9];
-    u8 b29;             /* 0x29 */
-    u8 state;           /* 0x2A */
-    char pad2B[0xD];
-    s16 timer;          /* 0x38 */
-    char pad3A[2];
-    f32 speed;          /* 0x3C */
-    char pad40[0x20];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Sub sub;            /* 0x60 */
 } Obj;
 
@@ -280,19 +273,19 @@ void func_09C956F8_game_sub(Obj *o) {
     s32 a;
 
     s = &o->sub;
-    switch (o->state) {
+    switch (o->base.unk2A) {
     case 0:
-        if (--o->timer <= 0 || s->ry - s->ang == 0) {
-            o->state++;
-            o->speed = 3.0f;
+        if (--o->base.unk38 <= 0 || s->ry - s->ang == 0) {
+            o->base.unk2A++;
+            o->base.unk3C = 3.0f;
             s->f48 = 0x100;
             if (func_09C94F68_game_sub(o, 0) == 0) {
                 {
                 f32 sz = s->z;
                 f32 sx = s->x;
-                v.x = o->pos.x - sx;
+                v.x = o->base.unk10[0] - sx;
                 v.y = 0.0f;
-                v.z = o->pos.z - sz;
+                v.z = o->base.unk10[2] - sz;
                 v.w = 0.0f;
                 }
                 vec_normalize(&v);
@@ -305,7 +298,7 @@ void func_09C956F8_game_sub(Obj *o) {
     case 1:
         dir.x = 0.0f;
         dir.y = 0.0f;
-        dir.z = o->speed;
+        dir.z = o->base.unk3C;
         {
         s32 ix = s->rx & 0xFFFF;
         rot.x = 9.58738e-5f * (f32)ix;
@@ -316,21 +309,21 @@ void func_09C956F8_game_sub(Obj *o) {
         mtx_identity(&m);
         mtx_euler(&m, rot.x, rot.y, rot.z);
         vec_xform(&dir, &m, &t);
-        vec_add(&o->pos, &t);
+        vec_add((Vec *)o->base.unk10, &t);
         s->f48 = -s->f48;
         s->f48 -= s->f48 / 2;
         done = 0;
         if ((s->ent = func_09C94F68_game_sub(o, 1)) != 0 && *(u16 *)(s->ent->p + 0x690) != 0) {
             done = 1;
-            o->b29 = 2;
-            o->state = 0;
-            o->timer = 3;
+            o->base.unk29 = 2;
+            o->base.unk2A = 0;
+            o->base.unk38 = 3;
             s->f48 = 0;
         }
-        o->speed += -0.1f;
-        if (o->speed <= 0.0f && done == 0) {
-            o->state = 0;
-            o->timer = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
+        o->base.unk3C += -0.1f;
+        if (o->base.unk3C <= 0.0f && done == 0) {
+            o->base.unk2A = 0;
+            o->base.unk38 = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
             s->f48 = 0;
         }
         TURN(s, 0x100);

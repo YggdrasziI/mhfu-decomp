@@ -180,7 +180,7 @@ void func_09A61E28_edit_task(Edit *self, u8 full) {
     win = D_089CBBEC;
     win->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(win);
+    func_08825DA8((Unk089CBBEC *)win);
     func_08890DE8(D_08A631A8, 14, 14);
     func_08890E38(D_08A631A8, 0);
     func_08831F3C(D_089CBBEC, D_09A67D8E_edit_task, D_09A67D90_edit_task + self->sel * 14, D_09A67D92_edit_task, D_09A67D94_edit_task, D_09A67DA8_edit_task, D_09A67DA9_edit_task, D_09A67DAA_edit_task);
@@ -223,7 +223,7 @@ void func_09A61E28_edit_task(Edit *self, u8 full) {
         win = D_089CBBEC;
         win->unk534 = 10;
         func_08890E08(D_08A631A8, 1);
-        func_08825DA8(win);
+        func_08825DA8((Unk089CBBEC *)win);
         func_0882DCA0(D_089CBBEC, D_09A67DB8_edit_task, D_09A67DBA_edit_task, D_09A67DBC_edit_task, D_09A67DBE_edit_task, 0xFF);
         if (self->unk24 == 3) {
             func_08832684(D_089CBBEC, D_09A67DC4_edit_task + D_09A67DCA_edit_task * self->unk25, D_09A67DC6_edit_task, D_09A67DC8_edit_task, D_09A67DC8_edit_task, 0xFF);

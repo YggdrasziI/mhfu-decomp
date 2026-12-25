@@ -29,7 +29,7 @@ extern Unk089CC438 *D_089CC438;
 extern Page D_09B02BD0_lobby_task[];
 extern u8 D_09B02BD4_lobby_task[][8];
 
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern s32 func_09A5F7A0_lobby_task(Unk09B22D70_12B10 *);
 extern s32 func_09A5F830_lobby_task(Unk09B22D70_12B10 *);
 extern s32 func_09A5F9D0_lobby_task(Unk09B22D70_12B10 *);
@@ -55,7 +55,7 @@ s32 func_09A5F618_lobby_task(Unk09B22D70_12B10 *arg0) {
         case 0:
             arg0->unkE = 0;
             arg0->unkF = D_09B02BD0_lobby_task[arg0->unk8].entries[arg0->unkB].unkD;
-            func_0884FAC4((char *)D_089CC438, D_09B02BD0_lobby_task[arg0->unk8].entries[arg0->unkB].unkA);
+            func_0884FAC4(D_089CC438, D_09B02BD0_lobby_task[arg0->unk8].entries[arg0->unkB].unkA);
             arg0->unk2++;
             break;
         case 3:

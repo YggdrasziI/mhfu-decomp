@@ -13,7 +13,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern s32 func_088564F8(Unk089CC438 *);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
-extern s32 func_0886E578(char *, s32, u16);
+extern s32 func_0886E578(Unk08A62C7C *, s32, u16);
 extern s32 func_0886F78C(Unk08A62C7C *);
 
 s32 func_08829A48(Unk089CBBEC *arg0, s32 arg1) {
@@ -34,7 +34,7 @@ s32 func_08829A48(Unk089CBBEC *arg0, s32 arg1) {
     }
     i = 0;
     do {
-        if (func_0886E578((char *)D_08A62C7C, arg1, i) < 0) {
+        if (func_0886E578(D_08A62C7C, arg1, i) < 0) {
             continue;
         }
         if ((D_08A62C7C->unk28 & 0x10) != 0) {

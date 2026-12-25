@@ -13,7 +13,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" {
-extern s8 func_09AA89C8_game_task(char *);
+extern s8 func_09AA89C8_game_task(Unk09A652A0 *);
 extern s32 func_09AA8CB0_game_task(UnkObj_A *, s32 *, f32, f32, f32);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 }
@@ -25,7 +25,7 @@ extern "C" void func_09AA8868_game_task(Unk09A652A0 *o)
 {
     s32 tmp;
 
-    switch (func_09AA89C8_game_task((char *)o)) {
+    switch (func_09AA89C8_game_task(o)) {
     case 0:
         break;
     case 1:

@@ -21,9 +21,9 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s16 D_09C0A8A8_game_task[];
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 
-void func_09B97C48_game_task(char *self) {
-    Part *p = (Part *)(self + 0xF0);
-    s16 n = D_09C0A8A8_game_task[*(u8 *)(self + 0xD)];
+void func_09B97C48_game_task(Unk09C18FD0_502C *self) {
+    Part *p = (Part *)((char *)self + 0xF0);
+    s16 n = D_09C0A8A8_game_task[self->unkD];
     s16 i;
 
     for (i = 0; i < n; i++, p++) {

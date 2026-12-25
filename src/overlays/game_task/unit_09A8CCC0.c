@@ -13,7 +13,7 @@ typedef unsigned int u32;
 
 extern void func_09AA9128_game_task(UnkObj_A *);
 extern void func_08865A9C(UnkObj_A *, s32);
-extern void func_09C6B460(char *, s32);
+extern void func_09C6B460(Unk09A652A0 *, s32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09A8D070_game_task(Unk09A652A0 *);
 extern void func_09A8D1C0_game_task(Unk09A652A0 *, s32);
@@ -53,7 +53,7 @@ void func_09A8CCC0_game_task(Unk09A652A0 *p) {
     }
     if (p->unk1138 != 0) {
         p->unk1138 = 0;
-        func_09C6B460((char *)p, 4);
+        func_09C6B460(p, 4);
     }
     switch (p->unk299) {
     case 0: func_09A8D070_game_task(p); break;

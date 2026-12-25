@@ -13,7 +13,7 @@ typedef struct { F3 p0; F2 p1; } C3_2;
 extern Unk089CBBEC *D_089CBBEC;
 
 extern s32 func_088B0EC8(void *);
-extern void func_0883D184(char *, void *, s32);
+extern void func_0883D184(Unk089CBBEC *, void *, s32);
 extern void func_0889C914(char *, void *);
 
 void func_0889AF48(char *arg0) {
@@ -23,6 +23,6 @@ void func_0889AF48(char *arg0) {
     cp.p0 = ((C3_2 *)arg0)->p0;
     cp.p1 = ((C3_2 *)arg0)->p1;
     func_088B0EC8(buf);
-    func_0883D184((char *)D_089CBBEC, buf + 8, 0);
+    func_0883D184(D_089CBBEC, buf + 8, 0);
     func_0889C914(*(char **)&cp.p0.c, buf);
 }

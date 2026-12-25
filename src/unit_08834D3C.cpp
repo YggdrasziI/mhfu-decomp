@@ -25,7 +25,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D897C(UnkObj_A *);
-extern void func_088277DC(Unk089CBBEC *, s32);
+extern void func_088277DC(Unk089CBBEC *, UnkObj_A *);
 extern s32 func_0881C884(Unk089CBBEC *arg0);
 extern s32 func_0881C944(Unk089CBBEC *arg0);
 extern s32 func_0881CA34(Unk089CBBEC *arg0);
@@ -54,7 +54,7 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
         ret = func_0881CA34(arg0);
         break;
     case 7:
-        func_088277DC(arg0, (s32 )obj);
+        func_088277DC(arg0, (UnkObj_A *)((s32 )obj));
         ret = func_0881CAC8(arg0);
         break;
     case 8:

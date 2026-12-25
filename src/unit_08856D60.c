@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function (is a byte among 5) between unrelated code.
  */
+#include "unk_game.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-int func_08856D60(char *o, u8 v) {
-    u8 *p = (u8 *)(o + 0x69942);
+int func_08856D60(Unk089CC438 *o, u8 v) {
+    u8 *p = o->unk4A0.unk69254.unk24E;
     int i = 0;
 
     do {

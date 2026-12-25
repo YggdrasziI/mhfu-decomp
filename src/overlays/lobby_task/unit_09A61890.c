@@ -48,7 +48,7 @@ void func_09A61890_lobby_task(Unk09B22D70_12B10 *arg0) {
     g = D_089CBBEC;
     g->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     switch (arg0->unk1) {
     case 0:
         func_09A61AE0_lobby_task(arg0, 1);

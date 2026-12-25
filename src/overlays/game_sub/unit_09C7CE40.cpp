@@ -116,7 +116,7 @@ void func_09C7CE40_game_sub(Obj *o) {
         break;
     case 8:
         if (is_clear(o) == 1 && o->unk2B != 0xFF) {
-            func_08865F24(o->unkC, &v, o->unk2B);
+            func_08865F24((UnkObj_A *)o->unkC, &v, o->unk2B);
             func_09C7EF70_game_sub(o, &v);
         }
         break;

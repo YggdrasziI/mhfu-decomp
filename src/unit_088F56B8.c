@@ -73,7 +73,7 @@ void func_088F56B8(Unk09A5242C *arg0, char *arg1, s32 arg2) {
     temp = D_089CBBEC;
     temp->unk534 = 0xB;
     func_08890E08(D_08A631A8, 2);
-    func_08825DA8(temp);
+    func_08825DA8((Unk089CBBEC *)temp);
     {
         s16 widths[7] = { 0, 0, -0x14, 0, -0xA, -0xA, 0 };
 

@@ -11,12 +11,12 @@
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern int func_09AD82C8_game_task(char *p);
+extern int func_09AD82C8_game_task(UnkObj_A *p);
 
 float func_09AD84C0_game_task(UnkObj_A *self) {
     float f = D_09BB89B0_game_task[self->unk1E8].unk108;
 
-    switch ((signed char)func_09AD82C8_game_task((char *)self)) {
+    switch ((signed char)func_09AD82C8_game_task(self)) {
     case 0:
         break;
     case 1:

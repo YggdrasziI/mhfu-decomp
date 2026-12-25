@@ -23,7 +23,7 @@ extern Entry D_089A8624[];
 extern Entry D_089A857C[];
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern s32 func_08857294(Unk089CC438 *arg0, s8 arg1);
 extern s32 func_08850618(Unk089CC438 *, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
@@ -35,7 +35,7 @@ s32 func_08874278(Unk08A62CB4 *arg0, s32 arg1) {
     s32 idx;
 
     if (D_089CC438->unk6AF12 == 0xC22 && func_0886A30C(D_08A62C7C, 1) == 1) {
-        func_0884FAC4((char *)D_089CC438, 0x164);
+        func_0884FAC4(D_089CC438, 0x164);
     }
     idx = func_08857294(D_089CC438, arg1);
     if (idx < 0 || func_08850618(D_089CC438, idx)) {

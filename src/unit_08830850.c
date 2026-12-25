@@ -28,7 +28,7 @@ u8 func_08830850(Unk089CBBEC *arg0, char *arg1) {
         return 0xFFU;
     }
     n = func_088169FC(D_089CBBE8, arg1) + 1;
-    buf = func_08859B44((char *)arg0 + 0x500, n, 0x10);
+    buf = func_08859B44(&arg0->unk500, n, 0x10);
     if (buf == 0) {
         return 0xFFU;
     }

@@ -140,7 +140,7 @@ void func_09AF46B0_lobby_task(u8 kind, Vec *pos, Mtx *mtx, char *owner, s16 dela
             *(f32 *)((char *)o + 0x84) = 100.0f;
         }
         link(D_09D19760, o);
-        if (func_09AF5210_lobby_task(o) == 0) {
+        if (func_09AF5210_lobby_task((Unk09D19760_19030_0 *)o) == 0) {
             store_pm(o, &Unk09D19760_19030_0::vfunc_24);
         }
     }

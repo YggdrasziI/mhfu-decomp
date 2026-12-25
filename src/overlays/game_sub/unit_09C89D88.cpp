@@ -53,10 +53,10 @@ void func_09C89D88_game_sub(Unk09D19760_19030_0 *o) {
         o->unk38 = 0;
     }
     *(char **)&o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x13, 0);
-    if ((o->unk44) != 0) {
-        (o->unk44)[0x20] = 0;
+    if (o->unk44 != 0) {
+        o->unk44[0x20] = 0;
         o->unk41 = 1;
-        func_09C56DF8_game_sub((o->unk44), o);
+        func_09C56DF8_game_sub(o->unk44, o);
     }
     PMF pm2 = &Unk09D19760_19030_0::vfunc_20;
     if (pm2) {

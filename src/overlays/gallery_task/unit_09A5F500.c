@@ -124,7 +124,7 @@ static inline void set_mode(s8 m, s32 a) {
 
     ((char *)s)[0x534] = m;
     func_08890E08(D_08A631A8, a);
-    func_08825DA8(s);
+    func_08825DA8((Unk089CBBEC *)s);
 }
 
 void func_09A5F500_gallery_task(Task *p) {

@@ -50,7 +50,7 @@ extern u16 D_089B7F86;
 extern void func_08823A50(Unk089CBBEC *);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
 extern void func_08850FB8(Unk089CC438 *);
@@ -247,13 +247,13 @@ extern "C" void func_09A62C98_arcade_task(char *arg0) {
                 *(s8 *)(arg0 + 0x8D) = 5;
                 switch (*(s32 *)(arg0 + 0xD8)) {
                 case 0:
-                    func_0884FAC4((char *)D_089CC438, 0x2E);
+                    func_0884FAC4(D_089CC438, 0x2E);
                     break;
                 case 1:
-                    func_0884FAC4((char *)D_089CC438, 0x2F);
+                    func_0884FAC4(D_089CC438, 0x2F);
                     break;
                 case 2:
-                    func_0884FAC4((char *)D_089CC438, 0xD1);
+                    func_0884FAC4(D_089CC438, 0xD1);
                     break;
                 }
                 *(u16 *)(arg0 + 0xDC) = D_089B7F7A;

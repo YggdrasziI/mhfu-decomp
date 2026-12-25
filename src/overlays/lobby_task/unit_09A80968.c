@@ -46,7 +46,7 @@ void func_09A80968_lobby_task(Unk09B23698 *arg0, s32 arg1) {
         break;
     }
     func_08890E08(D_08A631A8, arg1);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     if (arg0->unk21 >= 6) {
         if ((u32)(arg0->unk29 - 4) > 1) {
             func_09A81080_lobby_task(arg0);

@@ -81,7 +81,7 @@ void func_09A6A880_arcade_task(char *self, s32 show) {
     gfx = D_089CBBEC;
     gfx->unk534 = 0xB;
     func_08890E08(D_08A631A8, 2);
-    func_08825DA8(gfx);
+    func_08825DA8((Unk089CBBEC *)gfx);
     y = 8;
     func_0882DCA0(D_089CBBEC, 0x108, y, 0xD0, 0xC0, 0xFF);
     if (show != 0) {

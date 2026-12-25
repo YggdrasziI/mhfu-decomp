@@ -5,17 +5,14 @@
 
 /* func_0884FF80: adds to a u16 counter at 0x44CC + idx * 2, clamped to 9999. */
 
+#include "unk_game.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    char pad[0x44CC];
-    u16 cnt[1];
-} Obj;
-
-void func_0884FF80(Obj *p, u8 idx, u16 n) {
-    p->cnt[idx] += n;
-    if (p->cnt[idx] > 9999) {
-        p->cnt[idx] = 9999;
+void func_0884FF80(Unk089CC438 *p, u8 idx, u16 n) {
+    p->unk4A0.unk402C[idx] += n;
+    if (p->unk4A0.unk402C[idx] > 9999) {
+        p->unk4A0.unk402C[idx] = 9999;
     }
 }

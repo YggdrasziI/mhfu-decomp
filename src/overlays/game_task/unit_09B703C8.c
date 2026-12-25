@@ -1,6 +1,7 @@
 /* unit_09B703C8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B703C8_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -14,37 +15,37 @@ typedef float f32;
 
 extern u8 func_088D6A54(UnkObj_A *, u8);
 
-static inline void amp(char *o, f32 k) {
+static inline void amp(Unk09C18FD0_502C *o, f32 k) {
     u16 v;
 
-    v = (u32)(k * (f32)(u32)*(u8 *)(o + 0x2A));
+    v = (u32)(k * (f32)(u32)o->unk2A);
     if (v > 0xFF) {
         v = 0xFF;
     }
-    *(u8 *)(o + 0x2A) = v;
+    o->unk2A = v;
 }
 
-void func_09B703C8_game_task(char *o) {
+void func_09B703C8_game_task(Unk09C18FD0_502C *o) {
     char *sub;
     f32 scale;
     u16 v;
 
-    sub = o + 0xF0;
-    if (*(u8 *)(o + 0x1F) == 0xB) {
-        v = (u32)((f32)(u32)*(u8 *)(o + 0x1E) * *(f32 *)(sub + 0x2C));
+    sub = (char *)o + 0xF0;
+    if (o->unk1F == 0xB) {
+        v = (u32)((f32)(u32)o->unk1E * *(f32 *)(sub + 0x2C));
         if (v <= 0) {
             v = 1;
         } else if (v > 0xFF) {
             v = 0xFF;
         }
-        *(u8 *)(o + 0x1E) = v;
+        o->unk1E = v;
         return;
     }
     scale = *(f32 *)(sub + 0x28) * *(f32 *)(sub + 0x2C);
-    if ((u8)func_088D6A54((UnkObj_A *)*(char **)(o + 0x10), 0x24) == 1) {
+    if ((u8)func_088D6A54((UnkObj_A *)((char *)o->unk10), 0x24) == 1) {
         scale *= 1.05f;
     }
-    switch (*(u8 *)(o + 0xD)) {
+    switch (o->unkD) {
     case 0:
     case 1:
     case 2:
@@ -73,13 +74,13 @@ void func_09B703C8_game_task(char *o) {
     case 16:
     case 17:
     case 18:
-        v = (u32)((f32)(u32)*(u8 *)(o + 0x2A) * scale);
+        v = (u32)((f32)(u32)o->unk2A * scale);
         if (v == 0) {
             v = 1;
         } else if (v > 0xFF) {
             v = 0xFF;
         }
-        *(u8 *)(o + 0x2A) = v;
+        o->unk2A = v;
         break;
     case 22:
     case 23:
@@ -96,7 +97,7 @@ void func_09B703C8_game_task(char *o) {
         }
         break;
     }
-    switch (*(u8 *)(o + 0xD)) {
+    switch (o->unkD) {
     case 15:
     case 16:
     case 17:
@@ -112,36 +113,36 @@ void func_09B703C8_game_task(char *o) {
         }
         break;
     }
-    switch (*(u8 *)(o + 0xD)) {
+    switch (o->unkD) {
     case 18:
     case 17:
     case 16:
     case 15:
         break;
     default:
-        v = (u32)((f32)(u32)*(u8 *)(o + 0x2A) * *(f32 *)(sub + 0x2C));
+        v = (u32)((f32)(u32)o->unk2A * *(f32 *)(sub + 0x2C));
         if (v > 0xFF) {
             v = 0xFF;
         } else if (v <= 0) {
             v = 1;
         }
-        *(u8 *)(o + 0x2A) = v;
+        o->unk2A = v;
         break;
     }
-    if (*(u8 *)(o + 0x1E) != 0) {
+    if (o->unk1E != 0) {
         if (*(u8 *)(sub + 0x38) == 1) {
             scale *= 1.25f;
-            *(u8 *)(o + 0x2B) |= 0x80;
+            o->unk2B |= 0x80;
         } else if (*(u8 *)(sub + 0x38) == 2) {
             scale *= 0.75f;
-            *(u8 *)(o + 0x2B) |= 0x40;
+            o->unk2B |= 0x40;
         }
-        v = (u32)((f32)(u32)*(u8 *)(o + 0x1E) * scale);
+        v = (u32)((f32)(u32)o->unk1E * scale);
         if (v == 0) {
             v = 1;
         } else if (v > 0xFF) {
             v = 0xFF;
         }
-        *(u8 *)(o + 0x1E) = v;
+        o->unk1E = v;
     }
 }

@@ -36,7 +36,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62C50 *D_08A62C50;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_0885AED0(Unk08A62C50 *, u16);
 extern s32 func_0885C33C(Unk08A62C50 *, u16);
@@ -79,7 +79,7 @@ void func_09A9DEC8_lobby_task(Unk09B22D70 *p, UnkObj_A *a1, s32 a2) {
     r = (Rec *)&D_089CC438->unk4A0.unk69254.unk8[a1->unk1E6];
     if ((u8)func_09C1C360(D_09CFB898, a1->unk1E6, 0) == 0) {
         if (func_0884FB38(D_089CC438, 0x34) == 0) {
-            func_0884FAC4((char *)D_089CC438, 0x34);
+            func_0884FAC4(D_089CC438, 0x34);
             p->unk2C.unk10 = 2;
         } else {
             p->unk2C.unk10 = 6;

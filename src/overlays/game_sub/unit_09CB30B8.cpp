@@ -6,6 +6,7 @@
  * C is a placeholder class. VFPU code in asm blocks. Structure and member
  * names are hypotheses read from the code.
  */
+#include "unk_objects.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -28,15 +29,6 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Owner {
-    char pad0[0x1F4];
-    s32 w1F4;
-    char pad1F8[8];
-    Vec v200;
-    char pad210[0xBC];
-    f32 f2CC;
-} Owner;
 
 typedef struct Child {
     char pad0[4];
@@ -109,11 +101,11 @@ extern s16 D_09CF7B80_game_sub[];
 
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
-extern void func_08865F24(Owner *, Vec *, s16);
-extern Mtx *func_08865F68(Owner *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_088D2B90(Owner *, Vec *, s16);
-extern u8 func_09BB0DA8(Owner *);
+extern void func_088D2B90(UnkObj_A *, Vec *, s16);
+extern u8 func_09BB0DA8(UnkObj_A *);
 extern Child *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Child *p, Obj *v);
 extern void func_09CB6040_game_sub(Obj *, Part *, Mtx *, s16);
@@ -192,7 +184,7 @@ static inline void set_pm(Obj *o, PMF pm) {
 void func_09CB30B8_game_sub(Obj *o) {
     Mtx m;
     Vec v;
-    Owner *owner;
+    UnkObj_A *owner;
     Part *p;
     s16 i;
     s16 count;
@@ -200,12 +192,12 @@ void func_09CB30B8_game_sub(Obj *o) {
     u16 r;
     s16 idx;
 
-    owner = ((Owner *)o->unkC);
+    owner = ((UnkObj_A *)o->unkC);
     o->b361 = 0;
     o->unk29 = 0;
     o->unk38 = 0;
     p = o->parts;
-    if (((Owner *)o->unkC) != 0) {
+    if (((UnkObj_A *)o->unkC) != 0) {
         o->unk2B = 0;
         if (!((u8)(((o->unk48 & 2) != 0) ^ 1))) {
             set_pm(o, &Unk09D19760_19030_0::vfunc_24);
@@ -220,16 +212,16 @@ void func_09CB30B8_game_sub(Obj *o) {
     case 1:
     case 4:
     case 17:
-        func_08865F24(((Owner *)o->unkC), (Vec *)o->unk10, 10);
+        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 10);
         break;
     case 2:
-        mtx_copy(&m, func_08865F68(((Owner *)o->unkC), 0x12));
+        mtx_copy(&m, func_08865F68((UnkObj_A *)((UnkObj_A *)o->unkC), 0x12));
         break;
     case 3:
         r = func_088900C4(D_08A631A0, 1);
         break;
     case 6:
-        func_08865F24(((Owner *)o->unkC), (Vec *)o->unk10, 10);
+        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 10);
         o->unk10[1] = o->unkC->unk2CC + 30.0f * o->unk3C;
         r = func_088900C4(D_08A631A0, 1);
         o->unk29 = o->unk2A;
@@ -246,10 +238,10 @@ void func_09CB30B8_game_sub(Obj *o) {
         }
         break;
     case 8:
-        mtx_copy(&m, func_08865F68(((Owner *)o->unkC), 10));
+        mtx_copy(&m, func_08865F68((UnkObj_A *)((UnkObj_A *)o->unkC), 10));
         break;
     case 9:
-        func_08865F24(((Owner *)o->unkC), (Vec *)o->unk10, 10);
+        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 10);
         r = func_088900C4(D_08A631A0, 1);
         break;
     case 10:
@@ -261,7 +253,7 @@ void func_09CB30B8_game_sub(Obj *o) {
         break;
     case 11:
         o->unk2A = func_09BB0DA8(owner);
-        func_088D2B90(owner, (Vec *)o->unk10, 3);
+        func_088D2B90((UnkObj_A *)owner, (Vec *)o->unk10, 3);
         break;
     case 14:
         r = func_088900C4(D_08A631A0, 1);

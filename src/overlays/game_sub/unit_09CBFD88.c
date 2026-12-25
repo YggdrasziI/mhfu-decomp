@@ -93,6 +93,6 @@ void func_09CBFD88_game_sub(Unk089BE1D0 *arg0) {
     D_089CC000++;
     mtx_trans(&m, *(f32 *)((char *)arg0 + 0x50), *(f32 *)((char *)arg0 + 0x54), *(f32 *)((char *)arg0 + 0x58));
     mtx_euler(&m, *(f32 *)((char *)arg0 + 0x40), *(f32 *)(*(char **)((char *)arg0 + 0x34) + 8), 0.0f);
-    func_08862354(&m, (arg0->unk2C) + 0x10);
-    func_0886171C((arg0->unk2C), 0, (arg0->unk30), *(u8 *)((char *)arg0 + 0x3C));
+    func_08862354(&m, arg0->unk2C + 0x10);
+    func_0886171C(arg0->unk2C, 0, arg0->unk30, *(u8 *)((char *)arg0 + 0x3C));
 }

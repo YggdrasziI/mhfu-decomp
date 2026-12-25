@@ -47,7 +47,7 @@ extern s8 D_09B078F0_lobby_task[][2];
 
 extern void *memset(void *, int, unsigned int);
 extern u16 func_088506A4(Unk089CC438 *);
-extern s32 func_08850704(char *, s32);
+extern s32 func_08850704(Unk089CC438 *, s32);
 extern s16 func_08850E58(Unk089CC438 *);
 extern s16 func_08850EC4(Unk089CC438 *);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
@@ -146,7 +146,7 @@ void func_09AA2558_lobby_task(Unk09B23698 *o) {
     } else {
         for (i = 0; i < n; i++) {
             slot_copy(&sl, &D_089CC438->unk4A0.unkA8[i]);
-            if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
+            if ((u8)func_08850704(D_089CC438, i) == 1) {
                 e->state = 2;
             } else {
                 if (sl.unk1 == 5 || sl.unk1 == 6) {

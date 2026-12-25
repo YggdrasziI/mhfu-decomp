@@ -35,7 +35,7 @@ Obj *func_09D1A200_em54(Obj *o, s16 flag) {
     s16 n;
 
     if (o != 0) {
-        *(char **)(char **)&o->base.unk0 = &D_089BEB90;
+        *(char **)(char **)(char **)&o->base.unk0 = &D_089BEB90;
         e = o->part;
         if (((char *)o->base.unk84) != 0) {
             func_09B66CF8(D_09C18FD0, ((char *)o->base.unk84));

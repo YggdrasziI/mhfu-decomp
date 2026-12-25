@@ -168,7 +168,7 @@ void func_09C9AAB0_game_sub(Obj *o) {
     o->unk29 = 0;
     o->unk2A = 0;
     o->unk2B = 0;
-    func_08865F24(o->unkC, &pos, 2);
+    func_08865F24((UnkObj_A *)o->unkC, &pos, 2);
     func_088900C4(D_08A631A0, 1);
     switch (o->unk24) {
     case 0:

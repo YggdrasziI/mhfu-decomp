@@ -18,7 +18,7 @@ Unk08A62D8C *func_088803FC(Unk08A62D8C *arg0) {
     D_08A62D8C = arg0;
     func_0888637C(&arg0->unk0);
     func_0887F794(&arg0->unk8980);
-    func_08885D80(&arg0->unk8B00);
+    func_08885D80((Unk08A62D90 *)(&arg0->unk8B00));
     func_08881824(arg0);
     func_08883374(arg0);
     arg0->unk5623D0 = 7;

@@ -14,6 +14,7 @@
  * masked id), and the +0x648 field read as `s16` for the `u16` parameter of
  * func_0885C580 (as `u16` its load comes after the load of D_08A62C50).
  */
+#include "unk_objects.h"
 #include "unk_empty.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -42,7 +43,7 @@ extern s32 func_088568AC(Unk089CC438 *, u16);
 extern void func_0885ACA0(Unk08A62C50 *, u16);
 extern u8 *func_0885C580(Unk08A62C50 *, u16);
 extern u16 func_088D7AD8(char *, u16, u8);
-extern void func_088D8000(char *);
+extern void func_088D8000(Unk09A652A0 *);
 extern u16 func_088D81FC(char *, u16, u8);
 extern s32 func_088D839C(char *, s16);
 
@@ -87,17 +88,17 @@ s16 func_088D72A4(char *arg0, u16 arg1, s16 arg2, u8 arg3) {
                     if (D_0899D198[off] == 2) {
                         if (i == *(u16 *)(arg0 + 0x686)) {
                             *(u16 *)(arg0 + 0x686) = func_088D7AD8(arg0, i, 2);
-                            func_088D8000(arg0);
+                            func_088D8000((Unk09A652A0 *)arg0);
                             *(s16 *)(arg0 + 0x642) = *(s16 *)(arg0 + 0x646);
                             *(u8 *)(arg0 + 0x645) = *(u8 *)(arg0 + 0x67D);
                             *(u8 *)(arg0 + 0x644) = 0;
                         } else if (*(u8 *)(arg0 + 0x1E8) == 1 || *(u8 *)(arg0 + 0x1E8) == 5) {
                             if (*(u16 *)(arg0 + 0x686) == 0xFF) {
                                 *(u16 *)(arg0 + 0x686) = func_088D7AD8(arg0, 0, 2);
-                                func_088D8000(arg0);
+                                func_088D8000((Unk09A652A0 *)arg0);
                             } else if (func_0885C580(D_08A62C50, *(u16 *)(arg0 + 0x686))[0] != 2) {
                                 *(u16 *)(arg0 + 0x686) = func_088D7AD8(arg0, *(u16 *)(arg0 + 0x686), 0);
-                                func_088D8000(arg0);
+                                func_088D8000((Unk09A652A0 *)arg0);
                             }
                         }
                     }

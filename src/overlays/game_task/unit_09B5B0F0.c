@@ -8,20 +8,13 @@
  * hypotheses read from the code.
  */
 
+#include "unk_objects.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-
-typedef struct Obj {
-    char pad0[0x1F4];
-    s32 angle;
-    char pad1F8[0x8];
-    Vec pos;
-    char pad210[0x30];
-    Vec vel;
-} Obj;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -50,11 +43,11 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09B5B0F0_game_task(Obj *o) {
+void func_09B5B0F0_game_task(Unk09AC46B0 *o) {
     Vec v;
-    vec_copy(&o->vel, &v);
-    rot_yp(&v, 6.2831855f * (360.0f * (f32)o->angle / 65536.0f / 360.0f));
-    o->pos.x += v.x;
-    o->pos.y += v.y;
-    o->pos.z += v.z;
+    vec_copy((Vec *)&o->unk240, &v);
+    rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
+    o->unk200 += v.x;
+    o->unk204 += v.y;
+    o->unk208 += v.z;
 }

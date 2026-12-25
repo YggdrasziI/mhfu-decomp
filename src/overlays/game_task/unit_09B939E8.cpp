@@ -15,20 +15,14 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
-struct Obj;
 
 typedef struct Node {
     char pad0[0x10];
     s32 id;         /* 0x10 */
     char pad14[0x1C];
-    Obj *owner;     /* 0x30 */
+    Unk09C18FD0_502C *owner;     /* 0x30 */
     PMF pm;         /* 0x34 */
 } Node;
 
@@ -49,15 +43,6 @@ typedef struct Part {
     char pad54[0x4C];
 } Part;
 
-struct Obj {
-    char pad0[0xD];
-    u8 kind;        /* 0xD */
-    char padE[2];
-    char *e;        /* 0x10 */
-    char pad14[0xCC];
-    Part part[1];   /* 0xE0 */
-};
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
@@ -67,21 +52,21 @@ extern s16 D_09C0A8A8_game_task[];
 extern char *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B9AE38_game_task(Obj *, Part *, Part *, char *, char *, s32);
+extern void func_09B9AE38_game_task(Unk09C18FD0_502C *, Part *, Part *, char *, char *, s32);
 
-static inline void set_owner(Node *n, Obj *o, PMF pm) {
+static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMF pm) {
     if (o != 0 && pm) {
         n->owner = o;
         n->pm = pm;
     }
 }
 
-void func_09B939E8_game_task(Obj *o) {
+void func_09B939E8_game_task(Unk09C18FD0_502C *o) {
     char *base = (char *)o + 0xE0;
     Part *p = (Part *)base;
     Part *prev;
-    s16 n = D_09C0A8A8_game_task[o->kind];
-    char *m = func_08865F68((UnkObj_A *)o->e, D_09C0AAB0_game_task[o->kind]);
+    s16 n = D_09C0A8A8_game_task[o->unkD];
+    char *m = func_08865F68((UnkObj_A *)((char *)o->unk10), D_09C0AAB0_game_task[o->unkD]);
     s16 i;
 
     *(s16 *)(base + 0xA02) = 1;
@@ -107,7 +92,7 @@ void func_09B939E8_game_task(Obj *o) {
         p->node = func_09B66C68_game_task(D_09C18FD0_game_task);
         if (p->node != 0) {
             p->node->id = i;
-            set_owner(p->node, o, &C::v10);
+            set_owner(p->node, o, &Unk09C18FD0_502C::vfunc_10);
         }
     }
 }

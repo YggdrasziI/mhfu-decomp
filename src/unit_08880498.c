@@ -15,7 +15,7 @@ extern void func_0890BFA4(s32);
 
 s32 func_08880498(Unk08A62D8C *arg0, s16 arg1) {
     if (arg0 != 0) {
-        func_08885DB0(&arg0->unk8B00, -1);
+        func_08885DB0((Unk08A62D90 *)(&arg0->unk8B00), -1);
         func_0887F7F8(&arg0->unk8980, -1);
         func_088863BC(&arg0->unk0, -1);
         if (arg0 != 0) {

@@ -323,25 +323,25 @@ void func_09C92438_game_sub(Obj *arg0, Obj2 *arg1) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, ((char *)(arg0->base.unk2C)) + 0x10);
+    func_08862354(&m, arg0->base.unk2C + 0x10);
     if (arg0->base.unk40 & 0x80) {
         col.w = D_09CF2458_game_sub;
     } else {
         col.w = D_09CF2448_game_sub[arg0->base.unk40];
     }
     if (arg0->base.unk24 != 1 || arg0->base.unk29 != 3) {
-        func_08862800(((char *)(arg0->base.unk2C)), (u16)mode, col.c.b0, col.c.b1, col.c.b2);
-        func_088629DC(((char *)(arg0->base.unk2C)), (u16)mode, col.c.b0, col.c.b1, col.c.b2);
-        func_08862BB8(((char *)(arg0->base.unk2C)), (u16)mode, col.c.b3);
-        func_0886171C(((char *)(arg0->base.unk2C)), 0, ((char *)(arg0->base.unk30)), (u8)mode);
-        func_08862800(((char *)(arg0->base.unk2C)), (u16)mode, 0xFF, 0xFF, 0xFF);
-        func_088629DC(((char *)(arg0->base.unk2C)), (u16)mode, 0x80, 0x80, 0x80);
+        func_08862800(arg0->base.unk2C, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
+        func_088629DC(arg0->base.unk2C, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
+        func_08862BB8(arg0->base.unk2C, (u16)mode, col.c.b3);
+        func_0886171C(arg0->base.unk2C, 0, arg0->base.unk30, (u8)mode);
+        func_08862800(arg0->base.unk2C, (u16)mode, 0xFF, 0xFF, 0xFF);
+        func_088629DC(arg0->base.unk2C, (u16)mode, 0x80, 0x80, 0x80);
     }
     if (arg0->b9E == 0) {
         return;
     }
     mode = 0x7F;
-    func_09C94218_game_sub(arg0, &t, (s32)arg0->base.unkC);
+    func_09C94218_game_sub(arg0, &t, (s32)((void *)arg0->base.unkC));
     vec_sub(&d, &arg1->pos, &t);
     pitch = atan2_vfpu(-d.z, sqrt_vfpu(d.x * d.x + d.y * d.y));
     yaw = atan2_vfpu(d.x, -d.y);
@@ -355,14 +355,14 @@ void func_09C92438_game_sub(Obj *arg0, Obj2 *arg1) {
     m.m[12] = t.x;
     m.m[13] = t.y;
     m.m[14] = t.z;
-    func_08862354(&m, ((char *)(arg0->base.unk2C)) + 0x10);
+    func_08862354(&m, arg0->base.unk2C + 0x10);
     fb = 0.03125f * (u32)arg0->b9F;
     *D_089CC000 = (*(s32 *)&fb >> 8) | 0x4B000000;
     D_089CC000 += 1;
-    func_088629DC(((char *)(arg0->base.unk2C)), (u16)mode, 0xFF, 0xFF, 0xFF);
-    func_08862BB8(((char *)(arg0->base.unk2C)), (u16)mode, 0xFF);
-    func_0886171C(((char *)(arg0->base.unk2C)), 0, ((char *)(arg0->base.unk30)), (u8)mode);
-    func_088629DC(((char *)(arg0->base.unk2C)), (u16)mode, 0x80, 0x80, 0x80);
+    func_088629DC(arg0->base.unk2C, (u16)mode, 0xFF, 0xFF, 0xFF);
+    func_08862BB8(arg0->base.unk2C, (u16)mode, 0xFF);
+    func_0886171C(arg0->base.unk2C, 0, arg0->base.unk30, (u8)mode);
+    func_088629DC(arg0->base.unk2C, (u16)mode, 0x80, 0x80, 0x80);
     *D_089CC000 = 0x4B000000;
     D_089CC000 += 1;
 }

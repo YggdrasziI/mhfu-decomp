@@ -29,5 +29,5 @@ void func_08820FB4(Unk089CBBEC *p, u8 *item, s32 x, s32 y, s32 flags) {
     } else {
         c.w = 0xFF808080;
     }
-    func_0882B624(p, x, y, c.c[2], c.c[1], c.c[0], func_0883029C(p, item, 0), 0);
+    func_0882B624((Unk089CBBEC *)p, x, y, c.c[2], c.c[1], c.c[0], func_0883029C(p, item, 0), 0);
 }

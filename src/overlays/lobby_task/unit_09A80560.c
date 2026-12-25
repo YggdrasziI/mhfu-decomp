@@ -32,7 +32,7 @@ extern void func_09A80A48_lobby_task(Unk09B23698 *);
 extern void func_09A81120_lobby_task(Unk09B23698 *);
 extern void func_09A817B8_lobby_task(Unk09B23698 *);
 extern void func_09A824B8_lobby_task(Unk09B23698 *);
-extern void func_09A829D0_lobby_task(char *);
+extern void func_09A829D0_lobby_task(Unk09B23698 *);
 extern void func_09A85B90_lobby_task(Unk09B23698 *);
 extern void func_09AEC6A0_lobby_task(Unk09B22D70_A888 *, s16, s32, s32);
 
@@ -63,7 +63,7 @@ void func_09A80560_lobby_task(Unk09B23698 *arg0, s32 arg1) {
         break;
     }
     func_08890E08(D_08A631A8, arg1);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     if (arg0->unk21 >= 6 && (arg0->unk4C & 0x10) == 0) {
@@ -83,7 +83,7 @@ void func_09A80560_lobby_task(Unk09B23698 *arg0, s32 arg1) {
             func_0883E400(D_089CBBEC);
             break;
         case 3:
-            func_09A829D0_lobby_task((char *)arg0);
+            func_09A829D0_lobby_task(arg0);
             func_0883E400(D_089CBBEC);
             break;
         case 4:

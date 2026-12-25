@@ -21,7 +21,7 @@ void func_09D233A8_em75(Unk09D19760_19030_0 *o) {
     bool r = o->unk4C == pm;
 
     if (r == true) {
-        char *p = (o->unk44);
+        char *p = o->unk44;
 
         func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 1);
     }

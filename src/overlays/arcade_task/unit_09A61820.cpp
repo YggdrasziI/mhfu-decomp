@@ -549,7 +549,7 @@ extern "C" void func_09A61820_arcade_task(char *arg0) {
 
         S8((char *)w, 0x534) = 0xE;
         func_08890E08(D_08A631A8, 5);
-        func_08825DA8(w);
+        func_08825DA8((Unk089CBBEC *)w);
         func_08890DE8(D_08A631A8, 0x10, 0x10);
         for (i = 0, x = 0xD4; i < 4; i++, x += 16) {
             func_08891474(D_08A631A8, x, 0x80, D_09A6E648_arcade_task, S8(arg0 + i, 0xF5));

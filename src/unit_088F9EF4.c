@@ -93,7 +93,7 @@ void func_088F9EF4(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     temp = D_089CBBEC;
     temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
-    func_08825DA8(temp);
+    func_08825DA8((Unk089CBBEC *)temp);
     frame = &D_089B81F8[arg2];
     func_0882DCB0(D_089CBBEC, 0x10, 0x28, 0xC0, 0xD8, 0xFF, *frame);
     {

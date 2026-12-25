@@ -104,7 +104,7 @@ void func_09CC22B8_game_sub(Obj *o) {
         m.m[12] = x;
         m.m[13] = y;
         m.m[14] = z;
-        func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+        func_08862354(&m, o->base.unk2C + 0x10);
         h = o->hdr;
         if (p->t < h->frames) {
             a = (u8)(u32)(255.0f * ((f32)p->t * (1.0f / (f32)(u32)h->frames)));
@@ -115,8 +115,8 @@ void func_09CC22B8_game_sub(Obj *o) {
                 a = 0xFF;
             }
         }
-        func_08862BB8(((char *)(o->base.unk2C)), h->colour, a);
-        func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), *(u8 *)&o->hdr->colour);
+        func_08862BB8(o->base.unk2C, h->colour, a);
+        func_0886171C(o->base.unk2C, 0, o->base.unk30, *(u8 *)&o->hdr->colour);
     }
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;

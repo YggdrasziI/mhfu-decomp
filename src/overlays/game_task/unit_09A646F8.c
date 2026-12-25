@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A646F8_game_task.
  */
+#include "unk_sound.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 
@@ -22,7 +23,7 @@ extern u16 D_09BB7420_game_task[];
 extern const u16 D_09BB7422_game_task[];
 extern const u16 D_09BB7424_game_task[];
 
-s32 func_09A646F8_game_task(char *arg0) {
+s32 func_09A646F8_game_task(Unk08A62D90 *arg0) {
     Unk089CC438 *g;
     u16 key;
     s32 i;
@@ -43,10 +44,10 @@ s32 func_09A646F8_game_task(char *arg0) {
                     flag = *(s8 *)(*(char **)((char *)flag + 0x4C) + 0x45);
                 }
                 if (flag != 0) {
-                    *(s32 *)(arg0 + 0x14) |= 0x80;
+                    arg0->unk14 |= 0x80;
                     return 0xFFFF;
                 }
-                *(s32 *)(arg0 + 0x10) = D_09BB7424_game_task[i * 3];
+                arg0->unk10 = D_09BB7424_game_task[i * 3];
                 return D_09BB7422_game_task[i * 3];
             }
             p += 3;

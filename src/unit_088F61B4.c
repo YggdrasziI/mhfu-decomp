@@ -51,7 +51,7 @@ void func_088F61B4(Unk09A5242C *arg0, Line *arg1, s8 arg2) {
     temp = D_089CBBEC;
     temp->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(temp);
+    func_08825DA8((Unk089CBBEC *)temp);
     func_0882F580(D_089CBBEC, &D_089B8560, func_09A7B790(D_09B22D70, D_09B05596), arg2, 0xFF, 3);
     func_08890DE8(D_08A631A8, 0x10, 0xE);
     for (i = 0; i < 3; i++, arg1++) {

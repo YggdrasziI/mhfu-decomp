@@ -1,6 +1,7 @@
 /* unit_09AF1840: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF1840_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -29,7 +30,7 @@ extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08830FAC(Unk089CBBEC *, u16, u16, u16, u16);
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
-extern u8 func_09AF1668_lobby_task(char *);
+extern u8 func_09AF1668_lobby_task(Unk09B22D70_D80C *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 typedef struct Pos {
@@ -49,7 +50,7 @@ void func_09AF1840_lobby_task(char *arg0) {
     switch (*(s8 *)(arg0 + 2)) {
     case 1:
         for (i = 0; i < *(s8 *)(arg0 + 4); i++) {
-            if (i == 1 && func_09AF1668_lobby_task(arg0) == 0) {
+            if (i == 1 && func_09AF1668_lobby_task((Unk09B22D70_D80C *)arg0) == 0) {
                 c = 9;
             } else {
                 c = 0;
@@ -65,7 +66,7 @@ void func_09AF1840_lobby_task(char *arg0) {
     case 3:
         t = *(s8 *)(arg0 + 2) == 2 ? (s32)(6.0f - *(s16 *)(arg0 + 0xC)) : *(s16 *)(arg0 + 0xC);
         for (i = 0; i < *(s8 *)(arg0 + 4); i++) {
-            if (i == 1 && func_09AF1668_lobby_task(arg0) == 0 && i != *(s8 *)(arg0 + 5)) {
+            if (i == 1 && func_09AF1668_lobby_task((Unk09B22D70_D80C *)arg0) == 0 && i != *(s8 *)(arg0 + 5)) {
                 c = 9;
             } else {
                 c = 0;

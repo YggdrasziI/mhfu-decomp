@@ -20,7 +20,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
-extern void func_09BB6C40_game_task(char *);
+extern void func_09BB6C40_game_task(Unk09A652A0 *);
 
 static inline u8 guard(Unk09A652A0 *p) {
     u32 w = U32((char *)p, 0x480);
@@ -76,7 +76,7 @@ void func_09BB6588_game_task(Unk09A652A0 *p, s32 arg1) {
     }
     mode = p->unk1120;
     if (mode == 1 && p->unk564 == 0 && !in_air(p)) {
-        func_09BB6C40_game_task((char *)p);
+        func_09BB6C40_game_task(p);
         func_09A67778_game_task((UnkObj_A *)p, 1, 3, 4);
         return;
     }

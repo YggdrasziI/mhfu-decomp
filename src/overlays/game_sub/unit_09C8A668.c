@@ -59,16 +59,16 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09C8A668_game_sub(UnkObj_A *ent, u8 a, u8 b, f32 f) {
+void func_09C8A668_game_sub(Unk09A652A0 *ent, u8 a, u8 b, f32 f) {
     Vec pos;
     Vec v;
     Unk09D19760_19030_0 *o;
     Unk09D19760 *g;
 
-    if (ent != 0 && (u8)func_08865BAC(ent) != 0) {
+    if (ent != 0 && (u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         switch (a) {
         case 2:
-            func_08865F24(ent, &pos, 8);
+            func_08865F24((UnkObj_A *)ent, &pos, 8);
             pos.y = ent->unk2CC;
             if (b == 2) {
                 v.z = 50.0f;
@@ -89,7 +89,7 @@ void func_09C8A668_game_sub(UnkObj_A *ent, u8 a, u8 b, f32 f) {
             }
             break;
         case 3:
-            func_08865F24(ent, &pos, 5);
+            func_08865F24((UnkObj_A *)ent, &pos, 5);
             pos.y = ent->unk2CC;
             if (b == 2) {
                 v.z = 50.0f;
@@ -110,7 +110,7 @@ void func_09C8A668_game_sub(UnkObj_A *ent, u8 a, u8 b, f32 f) {
             }
             break;
         }
-        if ((u8)func_09C91320_game_sub(&pos, (s16)func_09C8FBF0_game_sub(ent, &pos, a), f) == 0) {
+        if ((u8)func_09C91320_game_sub(&pos, (s16)func_09C8FBF0_game_sub((UnkObj_A *)ent, &pos, a), f) == 0) {
             o = func_09C2EE50_game_sub(D_09D19760_game_sub);
             if (o != 0) {
                 func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);

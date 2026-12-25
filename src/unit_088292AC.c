@@ -29,7 +29,7 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Rec *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088295C0(Unk089CBBEC *, char *);
 extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
-extern void func_088D8000(char *);
+extern void func_088D8000(Unk09A652A0 *);
 extern void func_0885C5DC(Rec *, u32);
 extern void func_088D893C(char *);
 
@@ -62,7 +62,7 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
         *(u16 *)(p + 0x686) = (u8)func_088D7AD8((UnkObj_A *)p, *(u8 *)(p + 0x686), 2);
         s0 = *(u8 *)(p + 0x67C);
         s1 = *(u8 *)(p + 0x5F6);
-        func_088D8000(p);
+        func_088D8000((Unk09A652A0 *)p);
         *(u8 *)(p + 0x67C) = s0;
         *(u8 *)(p + 0x5F6) = s1;
         a.key = func_08856884(D_089CC438, *(u16 *)(p + 0x648))->key;

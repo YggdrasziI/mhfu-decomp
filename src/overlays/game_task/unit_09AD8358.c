@@ -15,7 +15,7 @@ typedef float f32;
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
-extern s32 func_09AD82C8_game_task(char *p);
+extern s32 func_09AD82C8_game_task(UnkObj_A *p);
 
 u8 func_09AD8358_game_task(Unk09AC46B0 *p) {
     u8 k = p->unk1E8;
@@ -39,7 +39,7 @@ u8 func_09AD8358_game_task(Unk09AC46B0 *p) {
     }
     f = base;
     f += 0.1f;
-    switch ((s8)func_09AD82C8_game_task((char *)p)) {
+    switch ((s8)func_09AD82C8_game_task((UnkObj_A *)p)) {
     case 0:
         break;
     case 1:

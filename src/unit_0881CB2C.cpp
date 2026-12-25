@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_net.h"
@@ -65,7 +66,7 @@ extern s32 func_08829928(Unk089CBBEC *);
 extern s32 func_08829A48(Unk089CBBEC *, s32);
 extern s16 func_08826734(Unk089CBBEC *, s32);
 extern void func_08825E78(Unk089CBBEC *);
-extern s32 func_088D839C(char *, s16);
+extern s32 func_088D839C(UnkObj_A *, s16);
 extern void func_0882675C(Unk089CBBEC *, u16);
 extern char *func_0883B3D4(Unk089CBBEC *, s32);
 extern s32 func_0882A8B8(Unk089CBBEC *, s32);
@@ -213,7 +214,7 @@ u16 func_0881CB2C(Unk089CBBEC *arg0, u16 pad) {
             func_0881C520(arg0, pad, 0x50);
             if (pad & 0x4000) {
                 if (arg0->unk537 == 0) {
-                    func_088D839C(w, arg0->unk586);
+                    func_088D839C((UnkObj_A *)w, arg0->unk586);
                     arg0->unk585 = 0;
                     arg0->unk588 = 0;
                     func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);

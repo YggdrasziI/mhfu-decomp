@@ -55,7 +55,7 @@ s32 func_09AB13C0_lobby_task(char *o) {
         g = D_089CBBEC;
         g->unk534 = 9;
         func_08890E08(D_08A631A8, 0);
-        func_08825DA8(g);
+        func_08825DA8((Unk089CBBEC *)g);
         r = func_088BA870(D_09A44C60);
         if (r == 1 || r == 2) {
             func_088BA860(D_09A44C60);
@@ -70,7 +70,7 @@ s32 func_09AB13C0_lobby_task(char *o) {
         g = D_089CBBEC;
         g->unk534 = 9;
         func_08890E08(D_08A631A8, 0);
-        func_08825DA8(g);
+        func_08825DA8((Unk089CBBEC *)g);
         r = func_088BBE58(D_09A44C60);
         if (r == 1 || r == 2) {
             func_088BA860(D_09A44C60);

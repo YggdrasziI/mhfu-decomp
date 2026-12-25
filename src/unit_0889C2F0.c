@@ -22,7 +22,7 @@ typedef struct {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_088B0D2C(void *);
-extern void func_0883D184(char *, char *, s32);
+extern void func_0883D184(Unk089CBBEC *, char *, s32);
 extern void memcpy(void *, void *, s32);
 
 void func_0889C2F0(Msg *arg0) {
@@ -59,10 +59,10 @@ void func_0889C2F0(Msg *arg0) {
             old = base->unk57C[i].unk8.unkB7;
             if (old != buf[0xA7]) {
                 if (buf[0xA7] == 5) {
-                    func_0883D184((char *)D_089CBBEC, base->unk57C[(u8) i].unk8.unk0, 1);
+                    func_0883D184(D_089CBBEC, base->unk57C[(u8) i].unk8.unk0, 1);
                 }
                 if (old == 5) {
-                    func_0883D184((char *)D_089CBBEC, base->unk57C[(u8) i].unk8.unk0, 2);
+                    func_0883D184(D_089CBBEC, base->unk57C[(u8) i].unk8.unk0, 2);
                 }
             }
             memcpy(base->unk57C[i].unk8.unk18, buf + 8, 0xA4);

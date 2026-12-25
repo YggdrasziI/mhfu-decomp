@@ -124,7 +124,7 @@ void func_09AF4958_lobby_task(char *src, s32 joint, u8 kind) {
         vec_set((Vec *)((char *)o + 0x90), 0.0f, 0.0f, 0.0f, 0.0f);
         vec_set((Vec *)((char *)o + 0x80), 0.0f, 0.0f, 0.0f, 0.0f);
         link(D_09D19760, o);
-        if (func_09AF5210_lobby_task(o) == 0) {
+        if (func_09AF5210_lobby_task((Unk09D19760_19030_0 *)o) == 0) {
             store_pm(o, &Unk09D19760_19030_0::vfunc_24);
         }
     }

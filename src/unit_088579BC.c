@@ -11,12 +11,12 @@ typedef unsigned short u16;
 
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 
 u8 func_088579BC(Unk089CC438 *arg0) {
     if ((func_088900C4(D_08A631A0, 1) & 7) == 0) {
-        func_0884FAC4((char *)arg0, 0x30);
+        func_0884FAC4(arg0, 0x30);
         func_0884FAFC(arg0, 7);
         func_0884FAFC(arg0, 0x5D);
         return 1;

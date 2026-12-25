@@ -88,7 +88,7 @@ void func_09A6C180_lobby_task(Unk09A0FDC4 *arg0) {
         p = D_089CBBEC;
         p->unk534 = 0xC;
         func_08890E08(D_08A631A8, 3);
-        func_08825DA8(p);
+        func_08825DA8((Unk089CBBEC *)p);
         func_09A6C328_lobby_task(arg0, 6);
         break;
     default:

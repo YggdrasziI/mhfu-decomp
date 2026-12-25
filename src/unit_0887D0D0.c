@@ -74,7 +74,7 @@ void func_0887D0D0(Unk08A62CB4 *arg0) {
     if (v > 0 && v < 11) {
         lvl = v - 1;
     }
-    v = (func_0886A35C(D_08A62C7C, 1) - func_0886A35C(g, 0) - 1) / 1800;
+    v = (func_0886A35C(D_08A62C7C, 1) - func_0886A35C((Unk08A62C7C *)g, 0) - 1) / 1800;
     if (v < D_089A8708[lvl][0]) {
         r = D_089A8728;
     } else if (v < D_089A8709[lvl][0]) {

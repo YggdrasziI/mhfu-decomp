@@ -27,7 +27,7 @@ static inline void set_layer(u8 layer, s8 mode) {
 
     dl->unk534 = layer;
     func_08890E08(D_08A631A8, mode);
-    func_08825DA8(dl);
+    func_08825DA8((Unk089CBBEC *)dl);
 }
 
 void func_09A66450_lobby_task(Unk09B22D70_DAE0 *arg0) {

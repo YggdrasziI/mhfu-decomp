@@ -51,7 +51,7 @@ extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_08823DB0(Unk089CBBEC *);
 extern s32 func_08823E18(Unk089CBBEC *, s32);
 extern void func_08824B14(Unk089CBBEC *, s32);
@@ -194,7 +194,7 @@ void func_09A76AB8_lobby_task(Unk09A0FDC4 *arg0) {
         if ((u8)busy() == 0) {
             func_08813558(D_089CBBE4, 1);
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
-            func_0884FAC4((char *)D_089CC438, 0x3D);
+            func_0884FAC4(D_089CC438, 0x3D);
             arg0->unk1C = 0;
             {
                 PMF pm = &C::func_09A77DD0_lobby_task;

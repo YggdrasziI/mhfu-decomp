@@ -5,20 +5,12 @@
 
 /* func_0886E08C: flag test on an 8-byte entry table at offset 0x728. */
 
+#include "unk_quest.h"
+
 typedef int s32;
 
-typedef struct {
-    s32 flags;
-    s32 unk4;
-} Entry;
-
-typedef struct {
-    char pad[0x728];
-    Entry ent[1];
-} Obj;
-
-s32 func_0886E08C(Obj *arg0, s32 arg1) {
-    s32 f = arg0->ent[arg1].flags;
+s32 func_0886E08C(Unk08A62C7C *arg0, s32 arg1) {
+    s32 f = arg0->unk728[arg1].unk0;
 
     if (f & 0x10) {
         if ((f & 0x440) == 0x40) {

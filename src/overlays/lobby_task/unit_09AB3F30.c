@@ -151,7 +151,7 @@ void func_09AB3F30_lobby_task(char *p) {
         g = D_089CBBEC;
         g->unk534 = 9;
         func_08890E08(D_08A631A8, 0);
-        func_08825DA8(g);
+        func_08825DA8((Unk089CBBEC *)g);
         func_08890E38(D_08A631A8, 0);
         func_08890DE8(D_08A631A8, 14, 14);
         w = 0x78;

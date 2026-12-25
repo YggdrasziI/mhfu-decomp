@@ -98,7 +98,7 @@ s32 func_088BE550(Unk09A44C60 *arg0) {
     g = D_089CBBEC;
     g->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     func_08832548(D_089CBBEC, 9);
     switch (arg0->unkC) {
     case 0:

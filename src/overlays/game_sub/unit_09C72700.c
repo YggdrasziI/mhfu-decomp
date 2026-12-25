@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C72700_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* func_09C72700_game_sub (game_sub.ovl, ULES01213)
@@ -21,19 +22,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Obj {
-    char pad0[0xC];
-    char *ent;
-    char pad10[0x14];
-    u8 kind;
-    char pad25[4];
-    u8 b29;
-    char pad2A[0x10];
-    u16 ang;
-    f32 f3C;
-    u8 b40;
-} Obj;
 
 extern char *func_08865F68(UnkObj_A *, s32);
 
@@ -167,14 +155,14 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void func_09C72700_game_sub(Obj *o, char *ent, s32 c, s32 kind) {
+void func_09C72700_game_sub(Unk09D19760_19030_0 *o, char *ent, s32 c, s32 kind) {
     char *m;
     Vec v;
     Vec out;
 
-    o->kind = kind;
-    o->ang = *(s32 *)(ent + 0x1F4);
-    switch (o->kind) {
+    o->unk24 = kind;
+    o->unk3A = *(s32 *)(ent + 0x1F4);
+    switch (o->unk24) {
     case 0:
     case 3:
     case 4:
@@ -182,26 +170,26 @@ void func_09C72700_game_sub(Obj *o, char *ent, s32 c, s32 kind) {
     case 0x12:
     case 0x14:
         if ((s16)c == 8) {
-            o->b29 = 0;
+            o->unk29 = 0;
         } else {
-            o->b29 = 1;
+            o->unk29 = 1;
         }
         break;
     case 0xA:
-        o->f3C = 0.7f;
+        o->unk3C = 0.7f;
         break;
     case 0xD:
-        o->b29 = c;
+        o->unk29 = c;
         break;
     case 0x16:
         m = func_08865F68((UnkObj_A *)ent, c);
         vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
         to_world(m, &v, &out);
-        o->ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(m + 0x38)), out.x - *(f32 *)(m + 0x30)) / 6.2831855f) + 0x4000;
+        o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(m + 0x38)), out.x - *(f32 *)(m + 0x30)) / 6.2831855f) + 0x4000;
         break;
     case 0x1A:
-        o->b40 = *(u8 *)(ent + 0x5C9);
+        o->unk40 = *(u8 *)(ent + 0x5C9);
         break;
     }
-    o->ent = ent;
+    *(char **)&o->unkC = ent;
 }

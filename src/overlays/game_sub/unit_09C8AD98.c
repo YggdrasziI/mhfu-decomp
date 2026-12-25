@@ -309,7 +309,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         scale.x = p->s * p->v.x;
         scale.y = p->s * p->v.y;
         scale.z = p->s * p->v.z;
-        func_08861E9C(&scale, &rot, (V3 *)(f32 *)o->base.unk10, 2, &m);
+        func_08861E9C(&scale, &rot, (V3 *)(f32 *)(f32 *)o->base.unk10, 2, &m);
         rot_y(&m, ANG(p->ang));
         func_08861C7C(mdl, tex, &m, 0x5D, k, (u32)(255.0f * p->a));
         break;
@@ -367,7 +367,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         func_08861D7C(mdl, tex, &m, 0x4A, k, col);
         break;
     case 25:
-        r = func_088DE060(D_09A4F0D0, ((Sub *)(o->base.unkC))->id);
+        r = func_088DE060(D_09A4F0D0, ((Sub *)(((void *)o->base.unkC)))->id);
         if (r < 0) {
             return;
         }
@@ -468,7 +468,7 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         break;
     case 26:
     case 31:
-        r = func_088DE060(D_09A4F0D0, ((Sub *)(o->base.unkC))->id);
+        r = func_088DE060(D_09A4F0D0, ((Sub *)(((void *)o->base.unkC)))->id);
         if (r < 0) {
             return;
         }

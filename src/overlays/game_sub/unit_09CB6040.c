@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB6040_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CB6040_game_sub (game_sub.ovl, ULES01213)
@@ -24,13 +25,13 @@ extern s16 D_09CF7100_game_sub[];
 extern f32 D_09CF7120_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CB6040_game_sub(char *src, char *rec, char *pos, s16 flag)
+void func_09CB6040_game_sub(Unk09D19760_19030_0 *src, char *rec, char *pos, s16 flag)
 {
     *(f32 *)(rec + 0x10) = *(f32 *)(pos + 0x30);
     *(f32 *)(rec + 0x14) = *(f32 *)(pos + 0x34);
     *(f32 *)(rec + 0x18) = *(f32 *)(pos + 0x38);
     *(u8 *)(rec + 0x6) = 1;
-    *(f32 *)(rec + 0x40) = *(f32 *)(src + 0x3C);
+    *(f32 *)(rec + 0x40) = src->unk3C;
     *(u8 *)(rec + 0x7) = 1;
     switch (*(u8 *)(rec + 0x4)) {
     case 0:
@@ -46,11 +47,11 @@ void func_09CB6040_game_sub(char *src, char *rec, char *pos, s16 flag)
         *(f32 *)(rec + 0x54) = 70.0f / D_09CF7100_game_sub[*(u8 *)(rec + 0x4)];
         break;
     case 3:
-        *(f32 *)(rec + 0x40) *= D_09CF7120_game_sub[*(u8 *)(src + 0x2B)];
+        *(f32 *)(rec + 0x40) *= D_09CF7120_game_sub[src->unk2B];
         break;
     case 4:
         *(s16 *)(rec + 0x44) = -2;
-        *(f32 *)(rec + 0x40) *= D_09CF7120_game_sub[*(u8 *)(src + 0x2B)];
+        *(f32 *)(rec + 0x40) *= D_09CF7120_game_sub[src->unk2B];
         break;
     case 7:
         *(f32 *)(rec + 0x40) *= 3.0f;

@@ -75,11 +75,11 @@ void func_09CBB510_game_sub(Obj *o) {
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
     mtx_trans(&m, o->pos[0], o->pos[1], o->pos[2]);
-    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+    func_08862354(&m, o->base.unk2C + 0x10);
     fv = (f32)(u32)o->frame / (f32)(u32)o->prm->period;
     *D_089CC000 = (*(u32 *)&fv >> 8) | 0x4B000000;
     D_089CC000++;
-    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)a);
+    func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)a);
     *D_089CC000 = 0xDBFF8007;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

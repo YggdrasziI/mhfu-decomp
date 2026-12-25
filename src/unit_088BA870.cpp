@@ -7,6 +7,7 @@
  * A save/load menu state machine (+0xC); the yes/no question block is a
  * static inline helper used five times.
  */
+#include "unk_game.h"
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_parts.h"
@@ -50,7 +51,7 @@ extern void func_088C0940(Unk09A44C60 *, Unk09A44C60_94C *);
 extern void func_088C0594(Unk09A44C60 *, char *);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_088C3054(Unk09A44C60 *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern s32 func_08882C90(Unk08A62D8C *, s32);
@@ -259,7 +260,7 @@ s32 func_088BA870(Unk09A44C60 *p) {
             q = (char *)D_089CC438;
             if (func_0884FB38((Unk089CC438 *)q, 0xCA) == 0 && (*(s32 *)(q + 0x6ADF8) & 0x1000000)) {
                 func_0884FC0C((Unk089CC438 *)q, 0xBB8);
-                func_0884FAC4(q, 0xCA);
+                func_0884FAC4((Unk089CC438 *)q, 0xCA);
             }
             memcpy(&p->unk94C->unk10, (char *)D_089CC438 + 0x6ADE8, 0x14);
             memcpy(&p->unk94C->unk1000[p->unk8].unk0, &D_089CC438->unk4A0, sizeof(Unk089CC438_4A0));

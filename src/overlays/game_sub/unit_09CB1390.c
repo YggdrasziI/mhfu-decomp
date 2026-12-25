@@ -9,6 +9,8 @@
  * starting at +0x6C has its first signed byte below 30, else 1.
  * Names are hypotheses read from the code.
  */
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -21,16 +23,15 @@ typedef struct Rec {
 } Rec;
 
 typedef struct Obj {
-    u8 pad0[0x41];
-    u8 count;
-    u8 pad42[0x6C - 0x42];
+    Unk09D19760_19030_0 base;
+    char pad58[0x14];
     Rec rec[1];
 } Obj;
 
 s32 func_09CB1390_game_sub(Obj *o) {
     Rec *r = o->rec;
     u8 i;
-    for (i = 0; i < o->count; i++, r++) {
+    for (i = 0; i < o->base.unk41; i++, r++) {
         if (r->v < 30) {
             return 0;
         }

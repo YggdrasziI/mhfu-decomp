@@ -80,7 +80,7 @@ void func_0882BE60(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, 
     u32 x2;
 
     e = &D_089391A8[idx];
-    func_088314A0(arg0, e->unk8, e->unkA);
+    func_088314A0((Unk089CBBEC *)arg0, e->unk8, e->unkA);
     x2 = (x & 0xFFFF) + (w & 0xFFFF);
     col = ((u32)((r & 0xFF) * 32) >> 8) | (((u32)((g & 0xFF) * 32) >> 8) << 5) | (((u32)((b & 0xFF) * 32) >> 8) << 10) | 0x8000;
     c.w[1] = ((x & 0xFFFF) << 16) | col;

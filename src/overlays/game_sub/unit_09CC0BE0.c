@@ -119,7 +119,7 @@ void func_09CC0BE0_game_sub(Obj *o) {
     *D_089CC000 = 0xDE000001;
     D_089CC000++;
     for (i = 0; i < o->list->n; i++) {
-        if (o->hdr->base + i >= *(u16 *)(*(char **)((char *)(o->base.unk2C)) + 0x1C)) {
+        if (o->hdr->base + i >= *(u16 *)(*(char **)(o->base.unk2C) + 0x1C)) {
             break;
         }
         f = o->list->flags[i];
@@ -219,15 +219,15 @@ void func_09CC0BE0_game_sub(Obj *o) {
             s.m[10] = 1.0f;
             mtx_mul(&m, &s, &m);
         }
-        func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
-        func_08862800(((char *)(o->base.unk2C)), (u16)(o->hdr->base + i), 0xFF, 0xFF, 0xFF);
-        func_088629DC(((char *)(o->base.unk2C)), (u16)(o->hdr->base + i), 0xFF, 0xFF, 0xFF);
-        func_08862BB8(((char *)(o->base.unk2C)), (u16)(o->hdr->base + i), (u32)(255.0f * o->alpha[i]));
+        func_08862354(&m, o->base.unk2C + 0x10);
+        func_08862800(o->base.unk2C, (u16)(o->hdr->base + i), 0xFF, 0xFF, 0xFF);
+        func_088629DC(o->base.unk2C, (u16)(o->hdr->base + i), 0xFF, 0xFF, 0xFF);
+        func_08862BB8(o->base.unk2C, (u16)(o->hdr->base + i), (u32)(255.0f * o->alpha[i]));
         *D_089CC000 = (*(u32 *)&o->u[i] >> 8) | 0x4A000000;
         D_089CC000++;
         *D_089CC000 = (*(u32 *)&o->v[i] >> 8) | 0x4B000000;
         D_089CC000++;
-        func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)(o->hdr->base + i));
+        func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)(o->hdr->base + i));
     }
     cam = D_089CBBE4;
     *D_089CC000 = 0x3E000000;

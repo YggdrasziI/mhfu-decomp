@@ -135,7 +135,7 @@ extern void func_088A73B0(void);
 extern void func_088B97A0(Unk089CC434 *);
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_088DB15C(Unk09A4F0C4 *);
-extern void func_08851078(char *);
+extern void func_08851078(Unk089CC438 *);
 
 static inline bool busy(char *p) {
     return func_088DDF10((Unk09A4F0D0 *)p, 0xD) != 0 || func_088DDF10((Unk09A4F0D0 *)p, 0xE) != 0 || func_088DDF10((Unk09A4F0D0 *)p, 0xF) != 0;
@@ -358,7 +358,7 @@ void func_09A5F768_game_task(Unk09A44C5C *o) {
         func_088B97A0(D_089CC434);
         func_0884D754(D_089CC01C, 1, 0, 1);
         func_088DB15C(D_09A4F0C4);
-        func_08851078((char *)D_089CC438);
+        func_08851078(D_089CC438);
         o->unk5C = 1;
         PMF pm = &C::func_09A60198_game_task;
         if (pm) {

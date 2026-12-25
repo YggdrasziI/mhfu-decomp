@@ -12,7 +12,7 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 extern u16 D_09A678B0_edit_task[];
-extern void func_0884FE10(char *, u16);
+extern void func_0884FE10(Unk089CC438 *, u16);
 
 void func_09A64688_edit_task(char *arg0, char *arg1) {
     u32 i;
@@ -26,7 +26,7 @@ void func_09A64688_edit_task(char *arg0, char *arg1) {
     for (; i < 9; i++, p += 4) {
         for (j = 0; j < 32; j++, ids++) {
             if (*(s32 *) (p + 0x3310) & (1 << j)) {
-                func_0884FE10((char *)D_089CC438, *ids);
+                func_0884FE10(D_089CC438, *ids);
             }
         }
     }

@@ -33,7 +33,7 @@ void func_09A60DE8_gallery_task(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 ar
 
     p->unk534 = 10;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(p);
+    func_08825DA8((Unk089CBBEC *)p);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_0882DCA8(D_089CBBEC, arg1, arg2, arg3, arg4, 0xFF);

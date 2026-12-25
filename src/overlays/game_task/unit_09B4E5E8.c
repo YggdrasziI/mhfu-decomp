@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09B4E5E8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B4E5E8_game_task (game_task.ovl, ULES01213): returns the byte at
  * 0x7CC.
  */
 typedef unsigned char u8;
 
-u8 func_09B4E5E8_game_task(char *p) {
-    return *(u8 *)(p + 0x7CC);
+u8 func_09B4E5E8_game_task(UnkObj_A *p) {
+    return *(u8 *)((char *)p + 0x7CC);
 }

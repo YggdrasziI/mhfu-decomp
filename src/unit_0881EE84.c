@@ -130,11 +130,11 @@ extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_088226F0(Unk089CBBEC *, s32, u8 *, u16, u16, u8 *);
 extern void func_088229B8(Unk089CBBEC *, u8 *, u16, u16, u8);
 extern void func_0882148C(Unk089CBBEC *, u8 *, s16, s16, u8 *, u8);
-extern u8 func_08826EF4(Unk089CBBEC *, s32, u8 *);
+extern u8 func_08826EF4(Unk089CBBEC *, UnkObj_A *, u8 *);
 extern u8 func_08821B58(Unk089CBBEC *, u8 *, u8 *);
 extern void func_08838894(Unk089CBBEC *, s32, u8 *, s16, s16);
 extern void func_0881B5C4(Unk089CBBEC *, s32, s16, s16);
-extern void func_08821890(char *, s32);
+extern void func_08821890(Unk089CBBEC *, s32);
 extern void func_08821A10(Unk089CBBEC *, s32, u8 *);
 extern u32 func_088D7DE8(s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
@@ -585,7 +585,7 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
         if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
             if (item != 0) {
                 if (item[1] != 6 && item[1] != 5) {
-                    if (func_08826EF4(arg0, arg6, item) == 0) {
+                    if (func_08826EF4(arg0, (UnkObj_A *)arg6, item) == 0) {
                         return;
                     }
                     if (noHl != 0) {
@@ -639,7 +639,7 @@ void func_0881EE84(Unk089CBBEC *a0v, u8 *item, u16 px, u16 py, s32 flags, u8 *it
         s32 y3;
         s32 y4;
 
-        func_08821890((char *)arg0, arg6);
+        func_08821890((Unk089CBBEC *)arg0, arg6);
         func_08821A10(arg0, arg6, item);
         rec = func_0885CA50(D_08A62C54, item);
         mask = *(u32 *)(rec + 0x18);

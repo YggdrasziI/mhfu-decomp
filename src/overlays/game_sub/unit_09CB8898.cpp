@@ -37,9 +37,9 @@ void func_09CB8898_game_sub(Obj *o) {
     o->h64 = 0;
     o->b66 = 0;
     *(char **)&o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, (o->unk48 & 4) != 0);
-    if ((o->unk44) != 0) {
+    if (o->unk44 != 0) {
         o->unk41 = 1;
-        func_09C56DF8_game_sub((o->unk44), o);
+        func_09C56DF8_game_sub(o->unk44, o);
     }
     o->vfunc_20();
     {

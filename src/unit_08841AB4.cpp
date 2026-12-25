@@ -63,7 +63,7 @@ extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_088266CC(Unk089CBBEC *, Unk09A652A0 *);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
-extern void func_088421C4(char *, Unk09A652A0 *, u16, u16);
+extern void func_088421C4(Unk089CBBEC *, Unk09A652A0 *, u16, u16);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -202,6 +202,6 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {
     } else {
         *(s16 *)((char *)(arg1->unk1E6 * 2) + (s32)arg0 + 0x53C) = -1;
     }
-    func_088421C4((char *)arg0, arg1, arg2, arg3);
+    func_088421C4(arg0, arg1, arg2, arg3);
 }
 }

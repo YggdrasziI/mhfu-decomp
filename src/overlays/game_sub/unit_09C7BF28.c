@@ -354,7 +354,7 @@ void func_09C7BF28_game_sub(Obj *o, Obj2 *a1) {
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     }
     col.c.b3 = p->h3E;
-    func_08861D7C(((char *)(o->base.unk2C)), ((char *)(o->base.unk30)), &m, mode, k, col);
+    func_08861D7C(o->base.unk2C, o->base.unk30, &m, mode, k, col);
     GE_PUT(0xE7000000);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);

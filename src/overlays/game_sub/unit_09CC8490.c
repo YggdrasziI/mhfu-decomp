@@ -96,8 +96,8 @@ void func_09CC8490_game_sub(Unk089BE1D0 *arg0) {
     m[12] = x;
     m[13] = y;
     m[14] = z;
-    func_08862354(m, (arg0->unk2C) + 0x10);
-    func_0886171C((arg0->unk2C), 0, (arg0->unk30), *(u8 *)(*(char **)((char *)arg0 + 0x34) + 0x40));
+    func_08862354(m, arg0->unk2C + 0x10);
+    func_0886171C(arg0->unk2C, 0, arg0->unk30, *(u8 *)(*(char **)((char *)arg0 + 0x34) + 0x40));
 
     s = D_09CF8FD0_game_sub;
     mtx_identity(m);
@@ -114,6 +114,6 @@ void func_09CC8490_game_sub(Unk089BE1D0 *arg0) {
     m[12] = x;
     m[13] = y;
     m[14] = z;
-    func_08862354(m, (arg0->unk2C) + 0x10);
-    func_0886171C((arg0->unk2C), 0, (arg0->unk30), (u8)(*(s16 *)(*(char **)((char *)arg0 + 0x34) + 0x40) + 1));
+    func_08862354(m, arg0->unk2C + 0x10);
+    func_0886171C(arg0->unk2C, 0, arg0->unk30, (u8)(*(s16 *)(*(char **)((char *)arg0 + 0x34) + 0x40) + 1));
 }

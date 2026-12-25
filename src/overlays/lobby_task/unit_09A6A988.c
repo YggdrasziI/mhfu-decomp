@@ -30,7 +30,7 @@ void func_09A6A988_lobby_task(Unk09B22D70_DA88 *self) {
 
     ((char *)dl)[0x534] = 10;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(dl);
+    func_08825DA8((Unk089CBBEC *)dl);
     switch (self->unk1) {
     case 0:
         func_09A6AA88_lobby_task(self);

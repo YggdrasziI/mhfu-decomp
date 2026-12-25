@@ -17,7 +17,7 @@ typedef struct { F3 p0; F2 p1; } C3_2;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_088B0EFC(void *);
-extern void func_0883D184(char *, void *, s32);
+extern void func_0883D184(Unk089CBBEC *, void *, s32);
 extern void func_0889CC34(Unk09A0B544 *, void *);
 
 static inline s32 cmp6(u8 *a, u8 *b) {
@@ -49,7 +49,7 @@ void func_0889AFAC(char *arg0) {
     s = *(Unk09A0B544 **)&cp1C.p0.c;
     func_088B0EFC(key);
     if (find(s, key) != 0) {
-        func_0883D184((char *)D_089CBBEC, &find(s, key)->unk8.unk0[0], 3);
+        func_0883D184(D_089CBBEC, &find(s, key)->unk8.unk0[0], 3);
     }
     func_0889CC34((Unk09A0B544 *)s, key);
 }

@@ -117,6 +117,6 @@ void func_09A6AAC0_lobby_task(Unk09B22D70_DA88 *self) {
     dl = D_089CBBEC;
     ((char *)dl)[0x534] = 11;
     func_08890E08(D_08A631A8, 2);
-    func_08825DA8(dl);
+    func_08825DA8((Unk089CBBEC *)dl);
     func_09A6ADB0_lobby_task(obj);
 }

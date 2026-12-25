@@ -37,7 +37,7 @@ extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09AA7480_game_task(Unk09A652A0 *, s32);
-extern void func_09C6B460(char *, s32);
+extern void func_09C6B460(Unk09A652A0 *, s32);
 
 void func_09A9C060_game_task(Unk09A652A0 *p, s32 arg1) {
     switch (p->unk1D5) {
@@ -75,7 +75,7 @@ void func_09A9C060_game_task(Unk09A652A0 *p, s32 arg1) {
         }
         if (p->unk1138) {
             p->unk1138 = 0;
-            func_09C6B460((char *)p, 4);
+            func_09C6B460(p, 4);
         }
         break;
     case 1:

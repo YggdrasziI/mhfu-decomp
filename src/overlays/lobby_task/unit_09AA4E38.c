@@ -1,6 +1,7 @@
 /* unit_09AA4E38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA4E38_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_box.h"
 #include "unk_shop.h"
 #include "unk_lobby.h"
@@ -30,10 +31,10 @@ extern u16 D_09B04EDC_lobby_task;
 extern u16 D_09B04EEA_lobby_task;
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_088303E8(Unk089CBBEC *, Unk089CC438_4C0 *, s32, Unk089CC438_4C0 *);
-extern u8 func_08826EF4(Unk089CBBEC *, char *, Unk089CC438_4C0 *);
+extern u8 func_08826EF4(Unk089CBBEC *, UnkObj_A *, Unk089CC438_4C0 *);
 extern u8 func_09AA6678_lobby_task(Unk09B23698 *, u8, u16);
 extern void func_09AA5550_lobby_task(Unk09B23698 *);
-extern u8 func_09AE8CF0_lobby_task(Unk09B22D70_A888 *, char *, Unk089CC438_4C0 *, s32);
+extern u8 func_09AE8CF0_lobby_task(Unk09B22D70_A888 *, UnkObj_A *, Unk089CC438_4C0 *, s32);
 
 void func_09AA4E38_lobby_task(Unk09B23698 *o) {
     Unk09B23698_6C *e = &o->unk10[o->unk40];
@@ -96,7 +97,7 @@ void func_09AA4E38_lobby_task(Unk09B23698 *o) {
         case 2:
             o->unk4C |= 0x10;
             o->unk36 = 0;
-            o->unk38 = func_09AE8CF0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), (char *)o->unk0, &o->unk5E, 9);
+            o->unk38 = func_09AE8CF0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), (UnkObj_A *)o->unk0, &o->unk5E, 9);
             o->unk8 = 0;
             break;
         }
@@ -117,8 +118,8 @@ void func_09AA4E38_lobby_task(Unk09B23698 *o) {
         case 2:
             o->unk4C |= 0x10;
             o->unk36 = 0;
-            o->unk38 = func_09AE8CF0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), (char *)o->unk0, &o->unk5E, 9);
-            if (!func_08826EF4(D_089CBBEC, (char *)o->unk0, &o->unk5E)) {
+            o->unk38 = func_09AE8CF0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), (UnkObj_A *)o->unk0, &o->unk5E, 9);
+            if (!func_08826EF4(D_089CBBEC, (UnkObj_A *)o->unk0, &o->unk5E)) {
                 o->unk38 = 0;
             }
             o->unk8 = 0;

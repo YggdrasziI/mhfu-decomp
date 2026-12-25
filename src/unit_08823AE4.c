@@ -4,6 +4,8 @@
  * Searches a ring of 20 records (stride 0x24 at 0xE28) for a byte value.
  */
 
+#include "unk_ui.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -12,18 +14,16 @@ typedef short s16;
 typedef int s32;
 
 typedef struct { u8 pad[0x1B]; u8 f; u8 pad2[0x8]; } Ent;
-typedef struct { u8 pad[0xE28]; Ent ent[20]; s8 n; s8 start; } Obj;
-
-u8 func_08823AE4(Obj *arg0, u8 arg1) {
+u8 func_08823AE4(Unk089CBBEC *arg0, u8 arg1) {
     s32 n;
     s16 i;
 
-    n = arg0->n;
+    n = arg0->unk10F8;
     if (n == 0) {
         return 0;
     }
     for (i = 0; i < n; i++) {
-        if (arg0->ent[(s16)((arg0->start + i) % 20)].f == arg1) {
+        if (arg0->unkE28[(s16)((arg0->unk10F9 + i) % 20)].unk1B == arg1) {
             return 1;
         }
     }

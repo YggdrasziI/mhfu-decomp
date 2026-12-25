@@ -6,6 +6,7 @@
  * when n == 0. Names and structures are hypotheses read from the code.
  * The VFPU copy helper takes the source first (sets the a0/v1 registers).
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 
@@ -23,14 +24,6 @@ typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Src {
-    char pad0[0xC];
-    char *uC;
-    Vec pos;
-    char pad20[0x2A - 0x20];
-    u8 u2A;
-} Src;
-
 typedef struct Dst {
     char pad0[0x10];
     Vec pos;
@@ -44,7 +37,7 @@ extern Unk08A631A0 *D_08A631A0;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern void func_09C648C8_game_sub(Src *, Vec *);
+extern void func_09C648C8_game_sub(Unk09D19760_19030_0 *, Vec *);
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     asm {
@@ -65,15 +58,15 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C62A68_game_sub(Src *a, Dst *b, s16 n) {
+void func_09C62A68_game_sub(Unk09D19760_19030_0 *a, Dst *b, s16 n) {
     Mtx *m;
 
     b->u32 = func_088900C4(D_08A631A0, 1);
-    b->pos.x += a->pos.x;
-    b->pos.y += a->pos.y;
-    b->pos.z += a->pos.z;
-    if (a->uC != 0) {
-        m = func_08865F68((UnkObj_A *)a->uC, a->u2A);
+    b->pos.x += a->unk10[0];
+    b->pos.y += a->unk10[1];
+    b->pos.z += a->unk10[2];
+    if (((char *)a->unkC) != 0) {
+        m = func_08865F68((UnkObj_A *)((char *)a->unkC), a->unk2A);
         vec_xform(&b->pos, m, &b->pos);
         b->pos.x += m->r[3].x;
         b->pos.y += m->r[3].y;
@@ -83,6 +76,6 @@ void func_09C62A68_game_sub(Src *a, Dst *b, s16 n) {
         vec_copy(&b->pos, &b->old);
     }
     if (n == 0) {
-        func_09C648C8_game_sub(a, &b->pos);
+        func_09C648C8_game_sub((Unk09D19760_19030_0 *)a, &b->pos);
     }
 }

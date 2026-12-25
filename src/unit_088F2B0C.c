@@ -46,7 +46,7 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
-extern s32 func_088542EC(char *, char *);
+extern s32 func_088542EC(Unk089CC438 *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
@@ -101,7 +101,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
         *(s8 *)arg0 = 1;
     case 1:
         if (arg1 & 0x4000) {
-            if (func_088542EC((char *)D_089CC438, SLOT(arg0, CUR(arg0)) + 0x18) != 0) {
+            if (func_088542EC(D_089CC438, SLOT(arg0, CUR(arg0)) + 0x18) != 0) {
                 memset(SLOT(arg0, CUR(arg0)), 0, SLOT_SIZE);
                 if (count_full(arg0) > 0) {
                     while (!SLOT_FULL(arg0, CUR(arg0))) {
@@ -196,7 +196,7 @@ s32 func_088F2B0C(Unk09A5242C *arg0, u16 arg1) {
     temp = D_089CBBEC;
     temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
-    func_08825DA8(temp);
+    func_08825DA8((Unk089CBBEC *)temp);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     switch (arg0->unkD) {

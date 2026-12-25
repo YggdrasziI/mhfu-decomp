@@ -95,7 +95,7 @@ extern "C" void func_09A61600_edit_task(char *arg0) {
 
     pad->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(pad);
+    func_08825DA8((Unk089CBBEC *)pad);
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
         flags = 0x20;

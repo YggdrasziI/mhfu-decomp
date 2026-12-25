@@ -11,6 +11,8 @@
  * test written `if (x == 3) return 0; return 1;` (bnel with the 1 in
  * the slot).
  */
+#include "unk_nodes.h"
+
 #pragma opt_rebuildconditionals off
 
 typedef unsigned char u8;
@@ -21,25 +23,18 @@ typedef struct Owner {
     u8 b1D7; /* 0x1D7 */
 } Owner;
 
-typedef struct Obj {
-    char pad0[0xC];
-    Owner *owner; /* 0x0C */
-    char pad10[0x48 - 0x10];
-    s32 flags; /* 0x48 */
-} Obj;
-
-static inline bool is_flag2(Obj *o) {
-    return (o->flags & 2) != 0;
+static inline bool is_flag2(Unk09D19760_19030_0 *o) {
+    return (o->unk48 & 2) != 0;
 }
 
-static inline bool is_clear(Obj *o) {
+static inline bool is_clear(Unk09D19760_19030_0 *o) {
     return !is_flag2(o);
 }
 
-extern "C" s32 func_09CA6828_game_sub(Obj *o)
+extern "C" s32 func_09CA6828_game_sub(Unk09D19760_19030_0 *o)
 {
     if (is_clear(o) != 0) {
-        if (o->owner->b1D7 == 3) {
+        if (((Owner *)o->unkC)->b1D7 == 3) {
             return 0;
         }
         return 1;

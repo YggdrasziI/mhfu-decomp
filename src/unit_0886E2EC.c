@@ -6,6 +6,8 @@
 
 /* func_0886E2EC: claim a free 8-byte slot (flag 0x10) and mirror it two slots on. */
 
+#include "unk_quest.h"
+
 #pragma optimize_for_size off
 
 
@@ -19,24 +21,19 @@ typedef struct {
     s16 b;
 } Ent;
 
-typedef struct {
-    char pad[0x728];
-    Ent ent[4];
-} Obj;
-
-void func_0886E2EC(Obj *obj, Ent *src) {
+void func_0886E2EC(Unk08A62C7C *obj, Ent *src) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        if (!(obj->ent[i].flags & 0x10)) {
-            obj->ent[i].flags = src->flags;
-            obj->ent[i].a = src->a;
-            obj->ent[i].b = src->b;
-            obj->ent[i + 2].flags = obj->ent[i].flags;
-            obj->ent[i + 2].a = obj->ent[i].a;
-            obj->ent[i + 2].b = obj->ent[i].b;
-            obj->ent[i + 2].flags |= 0x10;
-            obj->ent[i].flags |= 0x10;
+        if (!(obj->unk728[i].unk0 & 0x10)) {
+            obj->unk728[i].unk0 = src->flags;
+            obj->unk728[i].unk4 = src->a;
+            obj->unk728[i].unk6 = src->b;
+            obj->unk728[i + 2].unk0 = obj->unk728[i].unk0;
+            obj->unk728[i + 2].unk4 = obj->unk728[i].unk4;
+            obj->unk728[i + 2].unk6 = obj->unk728[i].unk6;
+            obj->unk728[i + 2].unk0 |= 0x10;
+            obj->unk728[i].unk0 |= 0x10;
             return;
         }
     }

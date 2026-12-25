@@ -80,7 +80,7 @@ void func_09AF3718_lobby_task(Vec *pos, u16 life) {
         *(char **)((char *)o + 0xC0) = D_09B0D828_lobby_task;
         *(char **)((char *)o + 0xC4) = D_09B0D860_lobby_task;
         link(D_09D19760, o);
-        if (func_09AF4028_lobby_task(o) == 0) {
+        if (func_09AF4028_lobby_task((Unk09D19760_19030_0 *)o) == 0) {
             set_pm(o);
         }
     }

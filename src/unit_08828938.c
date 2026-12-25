@@ -17,12 +17,12 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-extern u8 func_08823AE4(char *, u8);
+extern u8 func_08823AE4(Unk089CBBEC *, u8);
 extern void func_0881C098(Unk089CBBEC *, char *, u16, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s16 func_08826734(Unk089CBBEC *, s32);
 extern void func_0881C520(Unk089CBBEC *, u16, u16);
-extern s32 func_088D839C(char *, s16);
+extern s32 func_088D839C(UnkObj_A *, s16);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern void func_088D8900(UnkObj_A *);
 extern u16 func_0881C1C8(Unk089CBBEC *, char *, u16);
@@ -47,7 +47,7 @@ s32 func_08828938(Unk089CBBEC *arg0, u16 arg1) {
                 arg0->unk528 |= 0x100;
                 return 1;
             }
-            if (func_08823AE4((char *)arg0, arg0->unk58D) == 0) {
+            if (func_08823AE4(arg0, arg0->unk58D) == 0) {
                 arg0->unk52F += 1;
                 arg0->unk592 = 0;
                 arg0->unk528 |= 0x100;
@@ -120,7 +120,7 @@ s32 func_08828938(Unk089CBBEC *arg0, u16 arg1) {
         func_0881C520(arg0, arg1, 0x50);
         if (arg1 & 0x4000) {
             if (arg0->unk537 == 0) {
-                func_088D839C(((char *)arg0->unk530), arg0->unk586);
+                func_088D839C((UnkObj_A *)((char *)arg0->unk530), arg0->unk586);
                 func_088D72A4((UnkObj_A *)arg0->unk530, arg0->unk590, arg0->unk593, 0);
                 if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
                     func_088D8900((UnkObj_A *)((char *)arg0->unk530));

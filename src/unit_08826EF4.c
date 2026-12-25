@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 flag test on a looked-up record, between unrelated code.
  */
+#include "unk_objects.h"
 #include "unk_empty.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -12,7 +13,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 extern char *func_0885CA50(Unk08A62C54 *, char *);
 
-u8 func_08826EF4(Unk089CBBEC *arg0, char *arg1, char *arg2) {
+u8 func_08826EF4(Unk089CBBEC *arg0, UnkObj_A *arg1, char *arg2) {
     Unk089CC438_4A0 *s = &D_089CC438->unk4A0;
     char *e = func_0885CA50(D_08A62C54, arg2);
     u8 f;
@@ -22,7 +23,7 @@ u8 func_08826EF4(Unk089CBBEC *arg0, char *arg1, char *arg2) {
     } else {
         f = 2;
     }
-    if (*(u8 *)(arg1 + 0x4E9) == 5) {
+    if (arg1->unk4E9 == 5) {
         f |= 4;
     } else {
         f |= 8;

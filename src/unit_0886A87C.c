@@ -5,6 +5,8 @@
 
 /* func_0886A87C: returns val[idx] of entry n (0x2C-byte entries at 0x768). */
 
+#include "unk_quest.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
@@ -16,11 +18,6 @@ typedef struct {
     /* 0x20 */ u8 pad20[0xC];
 } Entry; /* size 0x2C */
 
-typedef struct {
-    /* 0x000 */ u8 pad0[0x768];
-    /* 0x768 */ Entry ent[1];
-} Obj;
-
-s32 func_0886A87C(Obj *p, u8 n) {
-    return p->ent[n].val[p->ent[n].idx];
+s32 func_0886A87C(Unk08A62C7C *p, u8 n) {
+    return ((Entry *)&p->unk768)[n].val[p->unk768[n].unk1F];
 }

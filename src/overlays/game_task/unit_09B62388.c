@@ -89,7 +89,7 @@ void func_09B62388_game_task(Unk09AC46B0 *p) {
     g = D_089CBBEC;
     ((char *)g)[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_0882DCA0(D_089CBBEC, D_09BFB680_game_task[0], D_09BFB680_game_task[1], D_09BFB684_game_task, D_09BFB686_game_task, 0xFF);

@@ -1,6 +1,7 @@
 /* unit_09B93BC8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B93BC8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_ground.h"
 #include "unk_main.h"
@@ -31,13 +32,6 @@ typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-struct Owner {
-    char pad0[0x200];
-    Vec pos;        /* 0x200 */
-    char pad210[0x112];
-    u16 h322;       /* 0x322 */
-};
-
 /* Angle in 1/65536 turns to radians. */
 #define ANG(a) (6.2831855f * (360.0f * (f32)(a) / 65536.0f / 360.0f))
 
@@ -64,12 +58,12 @@ extern F2 D_09C0ABD0_game_task;
 extern f32 D_09C0ABD8_game_task;
 
 extern s32 __ptmf_test(f32 *);
-extern Mtx *func_08865F68(Owner *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
 extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
-extern void func_09B92BC0_game_task(Unk09C18FD0_502C *, Owner *);
+extern void func_09B92BC0_game_task(Unk09C18FD0_502C *, UnkObj_A *);
 extern void func_09B92C20_game_task(Unk09C18FD0_502C *);
 extern void func_09B939E8_game_task(Unk09C18FD0_502C *);
 
@@ -215,7 +209,7 @@ static inline void set_handler(Unk09C18FD0_502C *self) {
 
 void func_09B93BC8_game_task(Unk09C18FD0_502C *self) {
     Vec v;
-    Owner *owner = ((Owner *)self->unk10);
+    UnkObj_A *owner = ((UnkObj_A *)self->unk10);
     Mtx *m;
     Vec *tbl;
     s16 n;
@@ -245,7 +239,7 @@ void func_09B93BC8_game_task(Unk09C18FD0_502C *self) {
     self->unkB0[1] = D_09C0AA60_game_task[self->unkD];
     self->unkB0[2] = 0.0f;
     if (D_09C0AAB0_game_task[self->unkD] != 0xFF) {
-        m = func_08865F68(owner, D_09C0AAB0_game_task[self->unkD]);
+        m = func_08865F68((UnkObj_A *)owner, D_09C0AAB0_game_task[self->unkD]);
         v.x = D_09C0AAC8_game_task[self->unkD].x;
         v.y = D_09C0AACC_game_task[self->unkD].x;
         v.z = D_09C0AAD0_game_task[self->unkD].x;
@@ -285,7 +279,7 @@ void func_09B93BC8_game_task(Unk09C18FD0_502C *self) {
             self->unk8A = func_088900C4(D_08A631A0, 1) % 3;
             vec_copy(&v, &D_09C09E80_game_task[self->unk8B]);
             rot_y(&v, ANG(self->unk90[1]));
-            vec_sum(&owner->pos, &v, (Vec *)self->unk40);
+            vec_sum((Vec *)&owner->unk200, &v, (Vec *)self->unk40);
             self->unk40[1] = func_09C3FB70(D_09D1A060, (Vec *)self->unk40, 0);
             break;
         case 14: {
@@ -296,7 +290,7 @@ void func_09B93BC8_game_task(Unk09C18FD0_502C *self) {
             self->unk8A = func_088900C4(D_08A631A0, 1) % 3;
             vec_copy((Vec *)self->unk40, &D_09C0A2D0_game_task[self->unk8B]);
             cnt = self->unk8B & 7;
-            seed = owner->h322;
+            seed = owner->unk322;
             for (i = 0; i < cnt; i++) {
                 if (seed == 0) {
                     seed = 1;
@@ -316,13 +310,13 @@ void func_09B93BC8_game_task(Unk09C18FD0_502C *self) {
     switch (self->unkD) {
     case 15:
     case 16:
-        func_09B939E8_game_task(self);
+        func_09B939E8_game_task((Unk09C18FD0_502C *)self);
         break;
     default:
         func_09B92C20_game_task((Unk09C18FD0_502C *)self);
         break;
     }
-    func_09B92BC0_game_task(self, ((Owner *)self->unk10));
+    func_09B92BC0_game_task((Unk09C18FD0_502C *)self, ((UnkObj_A *)self->unk10));
     self->unk34 = D_09C08DB8_game_task[self->unk26];
     self->unk38 = 0;
     switch (self->unkD) {

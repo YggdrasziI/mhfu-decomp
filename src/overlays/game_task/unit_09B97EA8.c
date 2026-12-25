@@ -53,11 +53,7 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    char pad0[0xD];
-    u8 kind;        /* 0x0D */
-    char padE[0xB6];
-    u8 bC4;         /* 0xC4 */
-    char padC5[0x1B];
+    Unk09C18FD0_502C base;
     Part parts[1];  /* 0xE0 */
 } Obj;
 
@@ -344,9 +340,9 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
     k = 1;
     tex = D_09D19760->unk19040[0];
     pal = D_09D19760->unk19460[0];
-    tbl = D_09C0A948_game_task[o->kind];
+    tbl = D_09C0A948_game_task[o->base.unkD];
     if (tbl[p->h0] & 0x8000) {
-        r = func_088DE060(D_09A4F0D0, o->bC4);
+        r = func_088DE060(D_09A4F0D0, *(u8 *)&o->base.unkC4);
         if (r == -1) {
             return;
         }
@@ -366,7 +362,7 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
     order = 3;
     func_08861E9C(&scale, &rot, &a1->pos, order, &m);
     {
-        f32 q = 1.0f - 0.5f * ((f32)p->h0 / (f32)D_09C0A8A8_game_task[o->kind]);
+        f32 q = 1.0f - 0.5f * ((f32)p->h0 / (f32)D_09C0A8A8_game_task[o->base.unkD]);
 
         col.w = p->col.w;
         col.c.b3 = (u32)(col.c.b3 * q);

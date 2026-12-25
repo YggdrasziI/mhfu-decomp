@@ -48,7 +48,7 @@ extern void func_08813388(Unk089CBBE4 *, s32);
 extern void func_08813560(Unk089CBBE4 *, s8, UnkObj_A *, s8);
 extern void func_08813DAC(Unk089CBBE4 *);
 extern s32 func_08813DD8(Unk089CBBE4 *);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
@@ -143,7 +143,7 @@ extern "C" void func_09A77450_lobby_task(Unk09A0FDC4 *arg0) {
     case 301:
         if (busy() == 0) {
             func_08813DAC(D_089CBBE4);
-            func_0884FAC4((char *)D_089CC438, 0x3F);
+            func_0884FAC4(D_089CC438, 0x3F);
             arg0->unk1C += 1;
         }
         break;

@@ -33,7 +33,7 @@ extern void func_088DB068(Unk09A4F0C4 *);
 extern void func_088DB0A0(Unk09A4F0C4 *);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB39C(Unk09A4F0C4 *);
-extern void func_08815964(char *);
+extern void func_08815964(Unk089CBBE4 *);
 extern void func_088607F8(Unk08A62C58 *);
 
 /* Turns and shows the selected character, hides the other ones. */
@@ -64,6 +64,6 @@ void func_09A6CFF0_arcade_task(char *arg0) {
     func_088DB0A0(D_09A4F0C4);
     func_088DB338(D_09A4F0C4);
     func_088DB39C(D_09A4F0C4);
-    func_08815964((char *)D_089CBBE4);
+    func_08815964(D_089CBBE4);
     func_088607F8(D_08A62C58);
 }

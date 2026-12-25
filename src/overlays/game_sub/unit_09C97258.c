@@ -65,8 +65,8 @@ void func_09C97258_game_sub(Unk09D19760_19030_0 *o, Obj2 *p) {
     f32 sc, x, y, z;
 
     k = 0x76;
-    func_088629DC((o->unk2C), k, 0xFF, 0xFF, 0xFF);
-    func_08862BB8((o->unk2C), k, 0xFF);
+    func_088629DC(o->unk2C, k, 0xFF, 0xFF, 0xFF);
+    func_08862BB8(o->unk2C, k, 0xFF);
     sc = o->unk3C;
     mtx_identity(&m);
     m.m[0] = sc;
@@ -79,6 +79,6 @@ void func_09C97258_game_sub(Unk09D19760_19030_0 *o, Obj2 *p) {
     m.m[13] = y;
     m.m[14] = z;
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08862354(&m, (o->unk2C) + 0x10);
-    func_0886171C((o->unk2C), 0, (o->unk30), (u8)k);
+    func_08862354(&m, o->unk2C + 0x10);
+    func_0886171C(o->unk2C, 0, o->unk30, (u8)k);
 }

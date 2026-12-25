@@ -45,7 +45,7 @@ void func_09A93520_lobby_task(Unk09B22D70_12BA8 *arg0, u32 color) {
 
     draw->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(draw);
+    func_08825DA8((Unk089CBBEC *)draw);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     D_09B04CC8_lobby_task = color;

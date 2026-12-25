@@ -61,10 +61,10 @@ void func_09D22020_em75(Obj *o) {
         return;
     }
     *(char **)&o->unk44 = func_09C336F0(D_09D19760, 1, (o->unk20 & 0xFF000000) >> 24, 0);
-    if ((o->unk44) != 0) {
-        (o->unk44)[0x20] = 0;
+    if (o->unk44 != 0) {
+        o->unk44[0x20] = 0;
         o->unk41 = 1;
-        func_09C56DF8((o->unk44), o);
+        func_09C56DF8(o->unk44, o);
     } else {
         set_pm2(o);
         return;

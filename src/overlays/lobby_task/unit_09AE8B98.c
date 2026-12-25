@@ -32,7 +32,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_09AE8CF0_lobby_task(Unk09B22D70_A888 *, char *, Equip *, s32);
+extern u8 func_09AE8CF0_lobby_task(Unk09B22D70_A888 *, UnkObj_A *, Equip *, s32);
 
 static inline void equip_copy(Equip *d, Equip *s) {
     d->unk0 = s->unk0;
@@ -53,6 +53,6 @@ void func_09AE8B98_lobby_task(Unk09B22D70_A888 *self) {
         equip_copy(&e, ((Equip *)self->unk50));
     }
     self->unk64 =
-        func_09AE8CF0_lobby_task(self, (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), &e, 5);
+        func_09AE8CF0_lobby_task(self, (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), &e, 5);
     self->unk63 = 0;
 }

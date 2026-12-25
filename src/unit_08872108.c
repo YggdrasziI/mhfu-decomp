@@ -39,7 +39,7 @@ void func_08872108(Unk08A62C7C *arg0, s32 arg1) {
     s32 k;
 
     k = (u8) arg1;
-    id = ((Blk *) ((char *)arg0 + 0x77C))[k].b[arg0->unk768[k].unk1F];
+    id = ((Blk *) (arg0->unk768[0].unk14))[k].b[arg0->unk768[k].unk1F];
     func_08880CF8(D_08A62D8C, k);
     a = D_09BC8400[id][0];
     b = D_09BC8402[id][0];

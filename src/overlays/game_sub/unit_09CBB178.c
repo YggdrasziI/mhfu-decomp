@@ -57,7 +57,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-u8 func_09CBB388_game_sub(Obj *, Vec *);
+u8 func_09CBB388_game_sub(Unk089BE1D0 *, Vec *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -131,7 +131,7 @@ void func_09CBB178_game_sub(Obj *obj) {
 
     p = (char *)D_09A4F060->unk0;
     vec_set(&v, *(f32 *)(p + 0x3A4), *(f32 *)(p + 0x3A8), *(f32 *)(p + 0x3AC), 0.0f);
-    flag = func_09CBB388_game_sub(obj, &v);
+    flag = func_09CBB388_game_sub((Unk089BE1D0 *)obj, &v);
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     a = obj->area;
     if (pl->unk200 < a->x0 || pl->unk200 > a->x1

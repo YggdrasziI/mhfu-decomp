@@ -72,7 +72,7 @@ extern s16 func_08831FF8(Unk089CBBEC *, Obj *, u16, s32, u8, s32);
 extern void func_08885E3C(Unk08A62D90 *, s16);
 extern void func_088862A8(Unk08A62D90 *, s32);
 extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -173,7 +173,7 @@ void func_09AA1DA0_game_task(Obj *o) {
     case 4:
         if (!(o->hBC & 1)) {
             func_09A677F8_game_task(o, 0, 4, 0);
-            func_0884FAC4((char *)D_089CC438, 8);
+            func_0884FAC4(D_089CC438, 8);
         }
         break;
     }

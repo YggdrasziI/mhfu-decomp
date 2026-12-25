@@ -82,7 +82,7 @@ void func_09A63588_lobby_task(char *arg0) {
     font = D_089CBBEC;
     font->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(font);
+    func_08825DA8((Unk089CBBEC *)font);
     func_0882FA24(&box, &D_09B02DE0_lobby_task, 1, 0, 0);
     title = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05278_lobby_task);
     box.h24 = box.x + ((box.w - func_08890E48(D_08A631A8, title) * 7) >> 1);

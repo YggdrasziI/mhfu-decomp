@@ -17,7 +17,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 
-extern s32 func_08850704(char *, s32);
+extern s32 func_08850704(Unk089CC438 *, s32);
 extern u8 func_0885EF20(Unk08A62C54 *, Unk089CC438_4C0 *);
 
 u8 func_09AA4830_lobby_task(Unk09B23698 *o) {
@@ -26,7 +26,7 @@ u8 func_09AA4830_lobby_task(Unk09B23698 *o) {
     u8 max;
 
     eq = D_089CC438->unk4A0.unkA8[i];
-    if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
+    if ((u8)func_08850704(D_089CC438, i) == 1) {
         return 0xFF;
     }
     if (eq.unk1 == 5 || eq.unk1 == 6) {

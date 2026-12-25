@@ -27,7 +27,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern f32 D_09BF60A8_game_task[];
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_08873554(char *, char *);
+extern void func_08873554(Unk08A62C7C *, char *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -64,7 +64,7 @@ void func_09B52818_game_task(Unk09AC46B0 *self) {
         break;
     case 1:
         if (self->unk6DB != 0) {
-            func_08873554((char *)D_08A62C7C, (char *)D_08A62C7C->unk4B8);
+            func_08873554(D_08A62C7C, (char *)D_08A62C7C->unk4B8);
             if (self->unk1E8 == 0x4F) {
                 if ((u16)(D_08A62C7C->unk404[57] - D_08A62C7C->unk4B8[57]) >= self->unk492) {
                     ((Unk09AC46B0 *)(char *)self)->vfunc_88(3, 6, 4);

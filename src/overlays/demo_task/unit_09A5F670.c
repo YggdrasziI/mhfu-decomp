@@ -49,7 +49,7 @@ void func_09A5F670_demo_task(char *arg0) {
 
     p->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(p);
+    func_08825DA8((Unk089CBBEC *)p);
     func_08832548(D_089CBBEC, 9);
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0: {

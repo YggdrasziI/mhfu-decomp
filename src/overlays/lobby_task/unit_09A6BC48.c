@@ -14,8 +14,8 @@ typedef unsigned int u32;
 
 extern Unk089CBBEC *D_089CBBEC;
 
-extern void func_0883D6D0(Unk089CBBEC *, u16, s32, char *);
+extern void func_0883D6D0(Unk089CBBEC *, u16, s32, Unk089CC438 *);
 
 void func_09A6BC48_lobby_task(Unk09B22D70_DA88 *arg0, Unk089CC438 *arg1) {
-    func_0883D6D0(D_089CBBEC, 0x10, 0x10, (char *)arg1);
+    func_0883D6D0(D_089CBBEC, 0x10, 0x10, arg1);
 }

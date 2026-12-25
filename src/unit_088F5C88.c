@@ -164,7 +164,7 @@ void func_088F5C88(Unk09A5242C *arg0, u32 *arg1) {
     temp = D_089CBBEC;
     temp->unk534 = 0xC;
     func_08890E08(D_08A631A8, 3);
-    func_08825DA8(temp);
+    func_08825DA8((Unk089CBBEC *)temp);
     func_0882F580(D_089CBBEC, &box, func_09A7B790(D_09B22D70, D_09B055A2), arg0->unk11, 0xFF, 1);
     func_08891474(D_08A631A8, box.x + 0x3F, box.y + 8, &D_089B8554, arg0->unk14 + 1, arg0->unk1C);
     if (arg0->unk1C > 1) {

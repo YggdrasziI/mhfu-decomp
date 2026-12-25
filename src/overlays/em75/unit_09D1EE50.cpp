@@ -143,18 +143,18 @@ void func_09D1EE50_em75(Obj *o) {
     vec_copy((Vec *)o->unk10, (Vec *)(((char *)o->unkC) + 0x200));
     switch (o->unk24) {
     case 0:
-        func_08865F24(o->unkC, &pos, 2);
+        func_08865F24((UnkObj_A *)o->unkC, &pos, 2);
         pos.y = 5.0f + o->unkC->unk2CC;
         func_09CACF28(0x100C, o->unk2C, o->unk30, 6, 0x5A, &pos, &o->ang, &scl,
                       D_09D53208_em75, D_09D53220_em75, D_09D53258_em75);
     case 1:
-        func_08865F24(o->unkC, &o->v70, 2);
+        func_08865F24((UnkObj_A *)o->unkC, &o->v70, 2);
         vec_set(&ang, 0.0f, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)(func_088900C4(D_08A631A0, 1) % 46)), 0.0f);
         func_09CADA50(0x112D, o->wB0[D_09D52C30_em75[o->unk24]], o->wBC[D_09D52C30_em75[o->unk24]],
                       D_09D52C38_em75[o->unk24], 0xF, &o->v70, &ang, &scl,
                       D_09D52CE0_em75, &rot, D_09D52CB0_em75[o->unk24], D_09D52CC0_em75);
-        func_08865F24(o->unkC, &o->v90, 2);
+        func_08865F24((UnkObj_A *)o->unkC, &o->v90, 2);
         vec_set(&pos, 37.0f, 750.0f, 340.0f, 0.0f);
         vec_rot_y(&pos, o->ang.y);
         vec_add(&pos, &o->v90, &pos);

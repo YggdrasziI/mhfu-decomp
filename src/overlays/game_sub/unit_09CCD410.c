@@ -95,8 +95,8 @@ void func_09CCD410_game_sub(Obj *arg0) {
             m.m[12] = x;
             m.m[13] = y;
             m.m[14] = z;
-            func_08862354(&m, ((char *)(arg0->base.unk2C)) + 0x10);
-            func_0886171C(((char *)(arg0->base.unk2C)), 0, ((char *)(arg0->base.unk30)), arg0->list->kind);
+            func_08862354(&m, arg0->base.unk2C + 0x10);
+            func_0886171C(arg0->base.unk2C, 0, arg0->base.unk30, arg0->list->kind);
         }
     }
     *D_089CC000 = 0x4A000000;

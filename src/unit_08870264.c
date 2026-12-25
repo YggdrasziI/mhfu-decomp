@@ -20,7 +20,7 @@ s32 func_08870264(Unk08A62C7C *arg0, u16 arg1) {
     Slot *s;
     s32 i;
 
-    s = (Slot *)((char *)arg0 + 0x728);
+    s = (Slot *)(&arg0->unk728);
     for (i = 0; i < 2; i++, s++) {
         if ((s->flags & 0x11) == 0x11 || (s->flags & 0x14) == 0x14) {
             if (s->id == arg1) {

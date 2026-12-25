@@ -23,7 +23,7 @@ void func_0886BE50(Unk08A62C7C *p)
     Entry *src;
     s32 i;
 
-    dst = (Entry *)((char *)p + 0x74C);
+    dst = (Entry *)(&p->unk74C);
     src = (Entry *)(((char *)p->unk4C) + 0x28);
     for (i = 0; i < 2; i++, dst++, src++) {
         if (src->a != 0) {

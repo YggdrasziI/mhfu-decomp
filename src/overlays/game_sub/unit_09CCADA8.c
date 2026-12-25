@@ -95,7 +95,7 @@ void func_09CCADA8_game_sub(Obj *o) {
     vec3_load(cm, &m.m[0]);
     vec3_load(cm + 4, &m.m[4]);
     vec3_load(cm + 8, &m.m[8]);
-    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+    func_08862354(&m, o->base.unk2C + 0x10);
     func_088144B4(D_089CBBE4, &proj, 0.87266469f, D_089CBBE4->unk8, D_089CBBE4->unk0, D_089CBBE4->unk4);
     *D_089CC000 = 0x3E000000;
     D_089CC000++;
@@ -134,10 +134,10 @@ void func_09CCADA8_game_sub(Obj *o) {
     fb = (f32)(u32)o->h38 / (f32)(u32)((u16 *)o->unk34)[1];
     *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4A000000;
     D_089CC000++;
-    func_08862800(((char *)(o->base.unk2C)), *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
-    func_088629DC(((char *)(o->base.unk2C)), *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
-    func_08862BB8(((char *)(o->base.unk2C)), *(u16 *)o->unk34, (u32)(255.0f * o->f3C));
-    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), *o->unk34);
+    func_08862800(o->base.unk2C, *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
+    func_088629DC(o->base.unk2C, *(u16 *)o->unk34, 0xFF, 0xFF, 0xFF);
+    func_08862BB8(o->base.unk2C, *(u16 *)o->unk34, (u32)(255.0f * o->f3C));
+    func_0886171C(o->base.unk2C, 0, o->base.unk30, *o->unk34);
     cam = D_089CBBE4;
     *D_089CC000 = 0x3E000000;
     D_089CC000++;

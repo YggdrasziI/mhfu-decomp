@@ -36,10 +36,10 @@ typedef struct Obj {
 } Obj;
 
 extern void func_09C95388_game_sub(Unk09D19760_19030_0 *);
-extern void func_09C956F8_game_sub(Obj *);
-extern void func_09C95D18_game_sub(Obj *);
-extern void func_09C96A48_game_sub(Obj *);
-extern void func_09C96E30_game_sub(Obj *);
+extern void func_09C956F8_game_sub(Unk09D19760_19030_0 *);
+extern void func_09C95D18_game_sub(Unk09D19760_19030_0 *);
+extern void func_09C96A48_game_sub(Unk09D19760_19030_0 *);
+extern void func_09C96E30_game_sub(Unk09D19760_19030_0 *);
 
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
     Vec *pa = a;
@@ -97,20 +97,20 @@ void func_09C94D10_game_sub(Obj *obj) {
         func_09C95388_game_sub((Unk09D19760_19030_0 *)obj);
         break;
     case 1:
-        func_09C956F8_game_sub(obj);
+        func_09C956F8_game_sub((Unk09D19760_19030_0 *)obj);
         break;
     case 2:
-        func_09C95D18_game_sub(obj);
+        func_09C95D18_game_sub((Unk09D19760_19030_0 *)obj);
         break;
     case 3:
-        func_09C96A48_game_sub(obj);
+        func_09C96A48_game_sub((Unk09D19760_19030_0 *)obj);
         break;
     case 4:
-        func_09C96E30_game_sub(obj);
+        func_09C96E30_game_sub((Unk09D19760_19030_0 *)obj);
         break;
     }
     if (obj->base.unk29 < 3) {
-        vec_sub(&d, (Vec *)(f32 *)obj->base.unk10, &an->pos);
+        vec_sub(&d, (Vec *)(f32 *)(f32 *)obj->base.unk10, &an->pos);
         d.y = 0.0f;
         len = vec_len(&d);
         if (len > an->radius) {
@@ -120,5 +120,5 @@ void func_09C94D10_game_sub(Obj *obj) {
             obj->base.unk10[2] = an->pos.z + d.z * an->radius;
         }
     }
-    vec_copy((Vec *)(f32 *)obj->base.unk10, &((Link *)(obj->base.unk44))->pos);
+    vec_copy((Vec *)(f32 *)(f32 *)obj->base.unk10, &((Link *)(obj->base.unk44))->pos);
 }

@@ -129,5 +129,5 @@ void func_09C69968_game_sub(Obj *arg0, Obj2 *arg1) {
     }
     func_08861E9C(&scale, &rot, &arg1->pos, order, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08861D7C(((char *)(arg0->base.unk2C)), ((char *)(arg0->base.unk30)), &m, mode, k, col);
+    func_08861D7C(arg0->base.unk2C, arg0->base.unk30, &m, mode, k, col);
 }

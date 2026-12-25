@@ -20,7 +20,7 @@ extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09A8B690_game_task(UnkObj_A *, u32);
 extern u8 func_08864408(float, char *, s32);
-extern void func_09C6B460(char *, s32);
+extern void func_09C6B460(Unk09A652A0 *, s32);
 extern void func_09BAAD38_game_task(Unk09A652A0 *, s32, s32);
 
 static inline s32 is_own(Unk09A652A0 *p) {
@@ -38,7 +38,7 @@ void func_09BA9DC0_game_task(Unk09A652A0 *p, s32 arg1) {
         if (arg1 != 1) {
             if (arg1 != 2 && p->unk1138 != 0) {
                 p->unk1138 = 0;
-                func_09C6B460((char *)p, 4);
+                func_09C6B460(p, 4);
             }
             p->unk410 |= 0x10;
             p->unk468 = 2;

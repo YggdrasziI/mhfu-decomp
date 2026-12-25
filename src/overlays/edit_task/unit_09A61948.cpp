@@ -25,7 +25,7 @@ extern Unk08A62C5C *D_08A62C5C;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09C1B720 *D_09C1B720;
 
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
@@ -73,7 +73,7 @@ extern "C" void func_09A61948_edit_task(char *arg0) {
         func_08856BC8((Unk089CC438 *)g);
         if (func_0884FB38((Unk089CC438 *)g, 0xCA) == 0 && (g->unk6ADF8 & 0x1000000)) {
             func_0884FC0C((Unk089CC438 *)g, 3000);
-            func_0884FAC4((char *)g, 0xCA);
+            func_0884FAC4((Unk089CC438 *)g, 0xCA);
         }
         if (*(u8 *)(arg0 + 0x90) == 0 || *(u8 *)(arg0 + 0x39) == 0) {
             add_item(2, 0xF2);

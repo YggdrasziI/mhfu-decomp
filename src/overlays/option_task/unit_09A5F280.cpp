@@ -238,7 +238,7 @@ void func_09A5F280_option_task(char *arg0) {
 
         g->unk534 = 10;
         func_08890E08(D_08A631A8, 1);
-        func_08825DA8(g);
+        func_08825DA8((Unk089CBBEC *)g);
         r = func_088BD75C(D_09A44C60);
         if (r == 1) {
             *(s32 *)(arg0 + 0x38) = 0x14;

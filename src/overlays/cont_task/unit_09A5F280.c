@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F8B0, overlay cont_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_cont_task.
  */
+#include "unk_game.h"
 #include "unk_demo.h"
 #include "unk_pad.h"
 #include "unk_task.h"
@@ -60,7 +61,7 @@ extern void func_08880760(Unk08A62D8C *, s32);
 extern void func_08856C34(Unk089CC438 *);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FC0C(Unk089CC438 *, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_088577E0(Unk089CC438 *);
 extern u16 func_08850724(Unk089CC438 *, u8, s16, s16);
 extern s32 func_08850868(Unk089CC438 *, u16);
@@ -141,7 +142,7 @@ void func_09A5F280_cont_task(char *arg0) {
         g = (char *)D_089CC438;
         if (func_0884FB38((Unk089CC438 *)g, 0xCA) == 0 && (*(u32 *)(g + 0x6ADF8) & 0x1000000)) {
             func_0884FC0C((Unk089CC438 *)g, 0xBB8);
-            func_0884FAC4(g, 0xCA);
+            func_0884FAC4((Unk089CC438 *)g, 0xCA);
         }
         func_088577E0(D_089CC438);
         D_089CC438->unk6AF14 &= ~0x20;

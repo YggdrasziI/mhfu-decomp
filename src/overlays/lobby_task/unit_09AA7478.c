@@ -18,7 +18,7 @@ extern Unk08A62C54 *D_08A62C54;
 
 extern void *memset(void *, int, unsigned int);
 extern s16 func_08850EC4(Unk089CC438 *);
-extern s32 func_08850704(char *, s32);
+extern s32 func_08850704(Unk089CC438 *, s32);
 extern s32 func_0885E748(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern s32 func_0885E718(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
@@ -46,7 +46,7 @@ void func_09AA7478_lobby_task(Unk09B23698 *o) {
     o->unk8 = 0;
     for (i = 0; i < n; e++, i++) {
         equip_copy(&rec, &D_089CC438->unk4A0.unkA8[i]);
-        if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
+        if ((u8)func_08850704(D_089CC438, i) == 1) {
             e->unk8 = 2;
         } else {
             if (o->unk25 == 1) {

@@ -54,7 +54,7 @@ extern void func_08862354(Mtx *, char *);
 extern void func_08862800(char *, u16, u8, u8, u8);
 extern void func_088629DC(char *, u16, u8, u8, u8);
 extern void func_08862BB8(char *, u16, u8);
-extern void func_09B6DFB8_game_task(Obj *);
+extern void func_09B6DFB8_game_task(Unk09C18FD0_502C *);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -298,10 +298,10 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
     if (o->bE0 == 0) {
         switch (e->b26) {
         case 0:
-            func_09B6DFB8_game_task(o);
+            func_09B6DFB8_game_task((Unk09C18FD0_502C *)o);
             return;
         case 1:
-            func_09B6DFB8_game_task(o);
+            func_09B6DFB8_game_task((Unk09C18FD0_502C *)o);
             break;
         }
     }

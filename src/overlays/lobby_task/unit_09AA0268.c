@@ -27,7 +27,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u16 D_09B04E6A_lobby_task;
 
 extern void *memset(void *, int, unsigned int);
-extern s32 func_08850704(char *, s32);
+extern s32 func_08850704(Unk089CC438 *, s32);
 extern u8 func_08850C9C(Unk089CC438 *, s32);
 extern s16 func_08850E58(Unk089CC438 *);
 extern s16 func_08850EC4(Unk089CC438 *);
@@ -50,7 +50,7 @@ void func_09AA0268_lobby_task(Unk09B23698 *arg0, s32 arg1) {
     }
     memset(arg0->unk6C, 0, sizeof(arg0->unk6C));
     for (i = 0; i < n; i++, rec++, e++) {
-        if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
+        if ((u8)func_08850704(D_089CC438, i) == 1) {
             e->unk8 = 2;
             e->unkA = 0;
             e->unkC = 0;

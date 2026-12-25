@@ -223,8 +223,8 @@ void func_09C611A0_game_sub(Obj *arg0, Obj2 *arg1) {
         scale.z = e->f28;
         rot.y = e->h30;
         func_08861E9C(&scale, &rot, &arg1->pos, 2, &m);
-        func_08862354(&m, ((char *)(arg0->base.unk2C)) + 0x10);
-        func_08861D7C(((char *)(arg0->base.unk2C)), ((char *)(arg0->base.unk30)), &m, mode, 2, col);
+        func_08862354(&m, arg0->base.unk2C + 0x10);
+        func_08861D7C(arg0->base.unk2C, arg0->base.unk30, &m, mode, 2, col);
         *D_089CC000 = 0xE7000000;
         D_089CC000 += 1;
         return;
@@ -344,12 +344,12 @@ void func_09C611A0_game_sub(Obj *arg0, Obj2 *arg1) {
         *D_089CC000 = 0xDBFF8007;
         D_089CC000 += 1;
         col.w = -1;
-        func_08862354(&m, ((char *)(arg0->base.unk2C)) + 0x10);
-        func_088629DC(((char *)(arg0->base.unk2C)), (u16)mode, col.c.b0, col.c.b1, col.c.b2);
-        func_08862BB8(((char *)(arg0->base.unk2C)), (u16)mode, col.c.b3);
-        func_0886171C(((char *)(arg0->base.unk2C)), 0, ((char *)(arg0->base.unk30)), (u8)mode);
+        func_08862354(&m, arg0->base.unk2C + 0x10);
+        func_088629DC(arg0->base.unk2C, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
+        func_08862BB8(arg0->base.unk2C, (u16)mode, col.c.b3);
+        func_0886171C(arg0->base.unk2C, 0, arg0->base.unk30, (u8)mode);
     } else {
-        func_08861D7C(((char *)(arg0->base.unk2C)), ((char *)(arg0->base.unk30)), &m, mode, k, e->col);
+        func_08861D7C(arg0->base.unk2C, arg0->base.unk30, &m, mode, k, e->col);
     }
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;

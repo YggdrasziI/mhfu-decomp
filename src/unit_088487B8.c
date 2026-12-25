@@ -76,7 +76,7 @@ void func_088487B8(Unk089CBBEC *arg0) {
     s = D_089CBBEC;
     s->unk534 = 10;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(s);
+    func_08825DA8((Unk089CBBEC *)s);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_0882DCA0(D_089CBBEC, D_0893B718, D_0893B71A, D_0893B71C, D_0893B71E, 0xFF);

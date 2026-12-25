@@ -99,7 +99,7 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08882B68(Unk08A62D8C *, s32);
 extern int strcpy(char *, char *);
@@ -350,7 +350,7 @@ extern "C" void func_09A67DD0_arcade_task(Work *o) {
         }
         break;
     case 8:
-        func_0884FAC4((char *)D_089CC438, 4);
+        func_0884FAC4(D_089CC438, 4);
         if (D_08A62C6C & 0x80) {
             if (--o->unk99 < 0) {
                 o->unk99 = 8;

@@ -21,7 +21,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
 extern u8 func_09A8A0D0_lobby_task(Unk09B23820 *, u16);
 extern s32 func_09A8A778_lobby_task(Unk09B23820 *, u16);
-extern u8 func_09A8E150_lobby_task(char *);
+extern u8 func_09A8E150_lobby_task(Unk09B23820 *);
 
 u16 func_09A89DC0_lobby_task(Unk09B23820 *o, s8 idx, s32 any) {
     u16 *list;
@@ -32,7 +32,7 @@ u16 func_09A89DC0_lobby_task(Unk09B23820 *o, s8 idx, s32 any) {
     if (idx == -1) {
         return 0;
     }
-    if (func_09A8E150_lobby_task((char *)o) == 0) {
+    if (func_09A8E150_lobby_task(o) == 0) {
         list = D_089B1E90[idx];
     } else {
         list = D_089B1EBC[idx];

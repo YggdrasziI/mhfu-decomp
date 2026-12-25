@@ -271,7 +271,7 @@ void func_09CA9170_game_sub(Obj *o) {
     o->unk38 = 0;
     s = &o->sub;
     r = o->sub.rec;
-    mtx_copy(func_08865F68(o->unkC, 0xE), s->m);
+    mtx_copy(func_08865F68((UnkObj_A *)o->unkC, 0xE), s->m);
     switch (o->unk24) {
     case 0:
         s->n = 3;
@@ -507,7 +507,7 @@ void func_09CA9170_game_sub(Obj *o) {
             if (r->child != 0) {
                 r->child->b20 = j;
                 func_09C56DF8_game_sub(r->child, o);
-                mtx_copy(func_08865F68(o->unkC, 0x1F), s->m);
+                mtx_copy(func_08865F68((UnkObj_A *)o->unkC, 0x1F), s->m);
                 vec_xform(s->m, &vC0, &vC0);
                 o->unk10[0] = s->m[3].x;
                 o->unk10[1] = s->m[3].y;

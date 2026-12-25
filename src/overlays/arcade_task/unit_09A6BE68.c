@@ -42,7 +42,7 @@ void func_09A6BE68_arcade_task(char *self) {
     g = D_089CBBEC;
     ((char *)g)[0x534] = 0xB;
     func_08890E08(D_08A631A8, 2);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     {
         Pos pos[6] = {
             { 0xF8, 0xA8 }, { 0x50, 0x20 }, { 0x190, 0xF0 },

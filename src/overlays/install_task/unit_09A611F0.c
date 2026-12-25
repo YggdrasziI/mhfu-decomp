@@ -21,7 +21,7 @@ void func_09A611F0_install_task(s32 arg0) {
     Unk089CBBEC *p = D_089CBBEC;
     p->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(p);
+    func_08825DA8((Unk089CBBEC *)p);
     func_09C19440(D_09C1B720, 2);
     func_09C19838(D_09C1B720);
     func_09C19B10(D_09C1B720, 9);

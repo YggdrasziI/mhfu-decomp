@@ -36,7 +36,7 @@ extern f32 func_09B6F610_game_task(f32, f32);
 extern f32 func_09B6F5E8_game_task(f32);
 extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern void func_09B726A0_game_task(char *, s16);
+extern void func_09B726A0_game_task(Unk09C18FD0_502C *, s16);
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -199,7 +199,7 @@ void func_09B6EF50_game_task(Unk09C18FD0_502C *arg0) {
         o->unkB0[1] = -1.5f;
         o->unkB0[2] = 0.0f;
         vec_copy((Vec *)((char *)o + 0x40), (Vec *)((char *)o + 0x50));
-        func_09B726A0_game_task((char *)o, 2);
+        func_09B726A0_game_task((Unk09C18FD0_502C *)o, 2);
     }
     set_F68((char *)o);
     arg0->vfunc_24();

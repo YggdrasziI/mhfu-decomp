@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_ui.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,29 +16,22 @@ typedef struct {
     s32 id;
 } Ent;
 
-typedef struct {
-    char pad0[0x5E8];
-    s32 flags;
-    char pad5EC[0x20];
-    Ent ent[5];
-} Obj;
-
-void func_0883D184(Obj *p, void *src, s32 id) {
+void func_0883D184(Unk089CBBEC *p, void *src, s32 id) {
     s32 i;
     s32 j;
 
     for (i = 0; i < 5; i++) {
-        if (p->ent[i].id == -1) {
+        if (p->unk60C[i].unk14 == -1) {
             break;
         }
     }
     if (i >= 5) {
         for (j = 0; j < 4; j++) {
-            memcpy(&p->ent[j], &p->ent[j + 1], 0x18);
+            memcpy((Ent *)&p->unk60C[j], (Ent *)&p->unk60C[j + 1], 0x18);
         }
         i = 4;
     }
-    memcpy(&p->ent[i], src, 0x12);
-    p->ent[i].id = id;
-    p->flags |= 0x80;
+    memcpy((Ent *)&p->unk60C[i], src, 0x12);
+    p->unk60C[i].unk14 = id;
+    p->unk5E8 |= 0x80;
 }

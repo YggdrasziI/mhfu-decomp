@@ -377,7 +377,7 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     rot_y(&m, RAD(yaw));
     mtx_identity(&m2);
     mtx_scale(&m2, 1.0f, 1.0f, 1.0f);
-    mtx_pos(&m2, (Vec *)(f32 *)o->base.unk40);
+    mtx_pos(&m2, (Vec *)(f32 *)(f32 *)o->base.unk40);
     rot_y(&m2, RAD(o->base.unk90[1]));
     rot_z(&m2, RAD(o->base.unk90[2]));
     mtx_mul3(&m2, &m2, &m);

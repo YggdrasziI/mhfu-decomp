@@ -1,6 +1,7 @@
 /* unit_09D1C050: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1C050_em54.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -43,9 +44,7 @@ typedef struct Sub {
 } Sub;
 
 typedef struct Obj {
-    char pad0[0xD];
-    u8 bD;
-    char padE[0xD2];
+    Unk09C18FD0_502C base;
     Sub sub;        /* 0xE0 */
 } Obj;
 
@@ -113,7 +112,7 @@ void func_09D1C050_em54(Obj *o, Part *p) {
     p->scale.x *= D_09D350B0_em54[sub->b18];
     p->scale.y *= D_09D350B0_em54[sub->b18];
     p->scale.z *= D_09D350B0_em54[sub->b18];
-    switch (o->bD) {
+    switch (o->base.unkD) {
     case 0:
     case 2:
         if (p->node != 0) {

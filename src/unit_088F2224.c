@@ -134,7 +134,7 @@ s32 func_088F2224(Unk09A5242C *arg0, u16 arg1) {
             temp = D_089CBBEC;
             temp->unk534 = 0xE;
             func_08890E08(D_08A631A8, 5);
-            func_08825DA8(temp);
+            func_08825DA8((Unk089CBBEC *)temp);
             func_08890DE8(D_08A631A8, 0xE, 0xE);
             func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);
             func_08827918(D_089CBBEC, 0xF0, 0x68, func_09A7B790(D_09B22D70, D_09B055A8), 0xE, 0x10);
@@ -198,7 +198,7 @@ s32 func_088F2224(Unk09A5242C *arg0, u16 arg1) {
     temp = D_089CBBEC;
     temp->unk534 = 0xE;
     func_08890E08(D_08A631A8, 5);
-    func_08825DA8(temp);
+    func_08825DA8((Unk089CBBEC *)temp);
     switch (arg0->unkD) {
     case 2:
         func_0882DCA0(D_089CBBEC, 0x78, 0x4C, 0xF0, 0x80, 0xFF);

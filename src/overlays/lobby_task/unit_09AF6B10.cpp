@@ -92,7 +92,7 @@ void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale,
     }
     g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
     g->unk19030.unk4++;
-    if (func_09AF71E0_lobby_task(o) == 0) {
+    if (func_09AF71E0_lobby_task((Unk09D19760_19030_0 *)o) == 0) {
         set_pm(o);
     }
 }

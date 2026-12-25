@@ -72,7 +72,7 @@ void func_09A60308_option_task(s32 arg0) {
     st = D_089CBBEC;
     ((char *)st)[0x534] = 10;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(st);
+    func_08825DA8((Unk089CBBEC *)st);
     box.wE = 0x6A;
     mode = D_089CC438->unk6ADD9;
     if (mode == 2) {

@@ -2,6 +2,7 @@
  * the table D_09CF2538_game_sub, clears a vector and copies another; state 1
  * counts the delay down and clears the state when it reaches zero. Field
  * names are hypotheses read from the code. */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 typedef signed char s8;
@@ -40,21 +41,21 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C96E30_game_sub(char *o) {
-    char *p = o + 0x60;
+void func_09C96E30_game_sub(Unk09D19760_19030_0 *o) {
+    char *p = (char *)o + 0x60;
 
-    switch (*(u8 *)(o + 0x2A)) {
+    switch (o->unk2A) {
     case 0:
-        *(u8 *)(o + 0x2A) = *(u8 *)(o + 0x2A) + 1;
+        o->unk2A = o->unk2A + 1;
         *(u8 *)(p + 0x61) = 0;
-        *(s16 *)(o + 0x38) = D_09CF2538_game_sub[(u16)func_088900C4(D_08A631A0, 1) & 3] * 30;
+        o->unk38 = D_09CF2538_game_sub[(u16)func_088900C4(D_08A631A0, 1) & 3] * 30;
         vec_set((Vec *)(p + 0x20), 0.0f, 0.0f, 0.0f, 0.0f);
-        vec_copy((Vec *)(p + 0x10), (Vec *)(o + 0x10));
+        vec_copy((Vec *)(p + 0x10), (Vec *)((char *)o + 0x10));
         break;
     case 1:
-        if ((f32)--*(s16 *)(o + 0x38) <= 0.0f) {
-            *(u8 *)(o + 0x29) = 0;
-            *(u8 *)(o + 0x2A) = 0;
+        if ((f32)--o->unk38 <= 0.0f) {
+            o->unk29 = 0;
+            o->unk2A = 0;
         }
         break;
     }

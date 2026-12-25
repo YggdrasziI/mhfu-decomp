@@ -14,7 +14,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern u16 func_088520D0(char *s);
+extern u16 func_088520D0(Unk089CC438 *s);
 
 void func_09C44E70_game_sub(u8 *p) {
     s32 hi;
@@ -24,6 +24,6 @@ void func_09C44E70_game_sub(u8 *p) {
     if (hi != 0) {
         p[0x1C] = hi;
         p[0x14] = 1;
-        *(s16 *)(p + 0x1A) = func_088520D0((char *)D_089CC438);
+        *(s16 *)(p + 0x1A) = func_088520D0(D_089CC438);
     }
 }

@@ -11,12 +11,12 @@ typedef int s32;
 
 extern "C" {
 
-extern void func_0884FAC4(s32, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 
 void func_08856BC8(Unk089CC438 *arg0) {
     if (((bool) (arg0->unk6ADF8 & 0x1000) == 1) && !(func_0884FB38(arg0, 0x22) & 0xFF)) {
-        func_0884FAC4((s32) arg0, 0x22);
+        func_0884FAC4(arg0, 0x22);
         arg0->unk4A0.unk401D = 0;
         return;
     }
@@ -25,7 +25,7 @@ void func_08856BC8(Unk089CC438 *arg0) {
 
 void func_08856C34(Unk089CC438 *arg0) {
     if (((bool) (arg0->unk6ADF8 & 0x1000) == 1) && !(func_0884FB38(arg0, 0x22) & 0xFF)) {
-        func_0884FAC4((s32) arg0, 0x22);
+        func_0884FAC4(arg0, 0x22);
         arg0->unk4A0.unk401D = 0;
     }
 }

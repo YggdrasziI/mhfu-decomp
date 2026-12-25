@@ -54,7 +54,7 @@ void func_09A6CC38_arcade_task(char *arg0) {
     g = D_089CBBEC;
     g->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     func_0882DCA8(D_089CBBEC, 0x4D, 6, 0x146, 0x104, 0xFF);
     n = D_09A0B544->unkEE0;
     func_08890E38(D_08A631A8, 0);

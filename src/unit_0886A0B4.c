@@ -18,7 +18,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern u16 **D_09CD3CF0[];
 extern u16 **D_09CE470C[];
-extern int func_08856D60(char *o, u8 v);
+extern int func_08856D60(Unk089CC438 *o, u8 v);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline s32 func_sel(Unk08A62C7C *a0) {
@@ -39,7 +39,7 @@ void func_0886A0B4(Unk08A62C7C *arg0, s32 arg1) {
     tbls = D_09CD3CF0[*(s8 *)(((char *)arg0->unk68) + 0x1C)];
     if (func_sel(arg0) != 0) {
         if (func_sel(arg0) == 1) {
-            if (func_08856D60((char *)D_089CC438, 0x1F) == 0) {
+            if (func_08856D60(D_089CC438, 0x1F) == 0) {
                 p = tbls[0];
             } else {
                 p = tbls[1];

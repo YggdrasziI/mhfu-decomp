@@ -94,7 +94,7 @@ void func_09C89A90_game_sub(Unk09D19760_19030_0 *o, Obj2 *a1) {
     s16 mode;
     s16 t;
 
-    if ((u8)func_08865BAC(o->unkC) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)o->unkC) != 0) {
         switch (o->unk24) {
         case 0:
             if (o->unk38 > 0xF) {
@@ -128,13 +128,13 @@ void func_09C89A90_game_sub(Unk09D19760_19030_0 *o, Obj2 *a1) {
         m.m[13] = ay;
         m.m[14] = az;
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-        func_08862354(&m, (o->unk2C) + 0x10);
+        func_08862354(&m, o->unk2C + 0x10);
         *D_089CC000 = 0xDBFF0006;
         D_089CC000 += 1;
         mode = D_09CEF2C0_game_sub[o->unk29];
-        func_08862BB8((o->unk2C), (u16)mode, 0xFF);
-        func_088629DC((o->unk2C), (u16)mode, 0xFF, 0xFF, 0xFF);
-        func_0886171C((o->unk2C), 0, (o->unk30), (u8)mode);
+        func_08862BB8(o->unk2C, (u16)mode, 0xFF);
+        func_088629DC(o->unk2C, (u16)mode, 0xFF, 0xFF, 0xFF);
+        func_0886171C(o->unk2C, 0, o->unk30, (u8)mode);
         *D_089CC000 = 0xDBFF8007;
         D_089CC000 += 1;
     }

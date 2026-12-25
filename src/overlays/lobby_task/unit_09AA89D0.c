@@ -1,6 +1,7 @@
 /* unit_09AA89D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA89D0_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_box.h"
 #include "unk_shop.h"
 #include "unk_empty.h"
@@ -26,7 +27,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 func_088303E8(Unk089CBBEC *, Unk089CC438_4C0 *, s32, Unk089CC438_4C0 *);
 extern void func_0885E950(Unk08A62C54 *, Unk089CC438_4C0 *, u16);
 extern void func_0885E9F8(Unk08A62C54 *, Unk089CC438_4C0 *, s32);
-extern u8 func_09AE8CF0_lobby_task(Unk09B22D70_A888 *, s32, Unk089CC438_4C0 *, s32);
+extern u8 func_09AE8CF0_lobby_task(Unk09B22D70_A888 *, UnkObj_A *, Unk089CC438_4C0 *, s32);
 
 static inline void equip_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
     d->unk0 = s->unk0;
@@ -65,7 +66,7 @@ void func_09AA89D0_lobby_task(Unk09B23698 *o) {
             o->unk4C |= 0x10;
             o->unk4C &= ~0x40;
             o->unk36 = 0;
-            o->unk38 = func_09AE8CF0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), (s32)o->unk0, &o->unk5E, 9);
+            o->unk38 = func_09AE8CF0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), (UnkObj_A *)o->unk0, &o->unk5E, 9);
             o->unk8 = 0;
             break;
         }
@@ -91,7 +92,7 @@ void func_09AA89D0_lobby_task(Unk09B23698 *o) {
             o->unk4C |= 0x10;
             o->unk4C &= ~0x40;
             o->unk36 = 0;
-            o->unk38 = func_09AE8CF0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), (s32)o->unk0, &o->unk5E, 9);
+            o->unk38 = func_09AE8CF0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), (UnkObj_A *)o->unk0, &o->unk5E, 9);
             o->unk8 = 0;
             break;
         }

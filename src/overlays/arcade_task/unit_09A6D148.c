@@ -74,7 +74,7 @@ void func_09A6D148_arcade_task(char *arg0) {
     g = D_089CBBEC;
     g->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     func_08890E38(D_08A631A8, 0);
     r = (Entry *)(&D_09A0B544->unk12DC);
     sel = *(s8 *)(arg0 + 0xA3);

@@ -112,7 +112,7 @@ void func_09C92B98_game_sub(Obj *o) {
         id = 0x71;
         break;
     }
-    func_08862DAC((o->unk2C), id, 1);
+    func_08862DAC(o->unk2C, id, 1);
     o->unk29 = 0;
     o->unk2A = 0;
     func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), (Vec *)o->unk10, 0xE);
@@ -214,12 +214,12 @@ void func_09C92B98_game_sub(Obj *o) {
     o->b9E = 0;
     vec_rot_y(&o->v70, 6.2831855f * (360.0f * (f32)o->unk3A / 65536.0f / 360.0f));
     *(char **)&o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x16, 0);
-    if ((o->unk44) == 0) {
+    if (o->unk44 == 0) {
         set_pm7(o);
         return;
     }
     o->unk41 = 1;
-    func_09C56DF8_game_sub((o->unk44), o);
+    func_09C56DF8_game_sub(o->unk44, o);
     o->unk48 |= 0x10;
     set_pm6(o);
 }

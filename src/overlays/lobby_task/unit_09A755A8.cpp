@@ -60,7 +60,7 @@ extern void func_08813DAC(Unk089CBBE4 *);
 extern void func_08823DB0(Unk089CBBEC *);
 extern s32 func_08823E18(Unk089CBBEC *, s32);
 extern void func_08824B14(Unk089CBBEC *, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_09C29E40(Unk09CFBBF0 *);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09C57BA0(char *, s32);
@@ -221,7 +221,7 @@ extern "C" void func_09A755A8_lobby_task(Unk09A0FDC4 *arg0) {
             func_09AAF0B0_lobby_task((UnkObj_A *)(char *)pl, 0, 0, 0);
             pl->unk410 |= 1;
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
-            func_0884FAC4((char *)D_089CC438, 0x41);
+            func_0884FAC4(D_089CC438, 0x41);
             list = D_09A4F060->unk0;
             n = D_089CC438->unk4A0.unk69D98.unk1;
             for (i = 0; i < list->vfunc_40() && i < n + 1; i++) {

@@ -9,6 +9,8 @@
  * structures are hypotheses read from the code.
  */
 
+#include "unk_nodes.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -25,12 +27,8 @@ typedef struct Owner {
 } Owner;
 
 typedef struct Obj {
-    char pad0[0xC];
-    Owner *owner;
-    Vec pos;
-    char pad20[0x1A];
-    u16 h3A;
-    char pad3C[0x2C];
+    Unk09D19760_19030_0 base;
+    char pad58[0x10];
     u8 b68;
 } Obj;
 
@@ -86,15 +84,15 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 void func_09C690A8_game_sub(Obj *o, Vec *out) {
     Vec v;
-    if (o->b68 == 1 && o->owner->kind != 0x3B) {
+    if (o->b68 == 1 && ((Owner *)o->base.unkC)->kind != 0x3B) {
         vec_set(&v, 0.0f, 0.0f, -200.0f, 0.0f);
-        rot_yp(&v, 6.2831855f * (360.0f * (f32)o->h3A / 65536.0f / 360.0f));
-        vec_add(&o->pos, &v, out);
-    } else if (o->owner->kind == 0x4C) {
+        rot_yp(&v, 6.2831855f * (360.0f * (f32)*(u16 *)&o->base.unk3A / 65536.0f / 360.0f));
+        vec_add((Vec *)o->base.unk10, &v, out);
+    } else if (((Owner *)o->base.unkC)->kind == 0x4C) {
         vec_set(&v, 0.0f, 0.0f, -140.0f, 0.0f);
-        rot_yp(&v, 6.2831855f * (360.0f * (f32)o->h3A / 65536.0f / 360.0f));
-        vec_add(&o->pos, &v, out);
+        rot_yp(&v, 6.2831855f * (360.0f * (f32)*(u16 *)&o->base.unk3A / 65536.0f / 360.0f));
+        vec_add((Vec *)o->base.unk10, &v, out);
     } else {
-        vec_copy(&o->pos, out);
+        vec_copy((Vec *)o->base.unk10, out);
     }
 }

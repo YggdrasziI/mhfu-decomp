@@ -49,7 +49,7 @@ extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08899BE8(Unk09A0B544 *, char *, char *, s32, u8, char *, s32);
-extern char *func_08899E80(char *, u8);
+extern char *func_08899E80(Unk09A0B544 *, u8);
 extern Entry *func_0889C518(Unk09A0B544 *);
 extern s8 func_0889CEB0(Unk09A0B544 *, char *);
 extern void func_088B871C(Unk089CC434 *);
@@ -265,7 +265,7 @@ extern "C" void func_09A64558_arcade_task(char *arg0) {
 
             if ((net_ok(D_09A0B544) ^ 1) == 0) {
                 *(Entry *)(arg0 + 0xA5) = *func_0889C518(D_09A0B544);
-                func_08899E80((char *)D_09A0B544, func_0889CEB0(D_09A0B544, arg0 + 0xA5));
+                func_08899E80(D_09A0B544, func_0889CEB0(D_09A0B544, arg0 + 0xA5));
                 *(s8 *)(arg0 + 0x8D) = 7;
                 SE(3, 0x1C);
             } else {

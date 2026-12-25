@@ -26,7 +26,7 @@ static inline void draw_begin(void) {
 
     gfx->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(gfx);
+    func_08825DA8((Unk089CBBEC *)gfx);
     func_08890E38(D_08A631A8, 0);
 }
 

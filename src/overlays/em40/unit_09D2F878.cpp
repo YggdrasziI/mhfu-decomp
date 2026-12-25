@@ -3,6 +3,7 @@
  * object at +0xC), an effect is spawned through func_09CADA50 or
  * func_09CAD6A8 and the counter at +0x3A goes up; then a member function
  * pointer is stored at +0x4C. Field names are hypotheses read from the code. */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -23,17 +24,6 @@ typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Sub {
-    char pad0[0x94];
-    f32 f94;
-    char pad98[0x1F4 - 0x98];
-    s32 f1F4;
-    char pad1F8[0x2CC - 0x1F8];
-    f32 f2CC;
-    char pad2D0[0x324 - 0x2D0];
-    u16 f324;
-} Sub;
 
 typedef struct Obj : Unk09D19760_19030_0 {
     char pad58[0x8];
@@ -88,7 +78,7 @@ extern f32 D_09D3B600_em40;
 extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
-extern void func_08865F24(Sub *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_09CADA50(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CAD6A8(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 
@@ -128,7 +118,7 @@ void func_09D2F878_em40(Obj *o) {
     Vec rot1;
     Vec rot2;
 
-    func_08865F24(((Sub *)o->unkC), &world, 0x24);
+    func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &world, 0x24);
     world.y = o->unkC->unk2CC;
     if (crossed(o->f64, o->unkC->unk94, 0.0f) == 1 || crossed(o->f64, o->unkC->unk94, 68.0f) == 1) {
         vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);

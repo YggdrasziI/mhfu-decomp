@@ -29,22 +29,12 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj {
-    char pad0[0xC];
-    UnkObj_A *ent;
-    char pad10[0x14];
-    u8 kind;
-    char pad25[0x15];
-    u16 ang;
-    f32 scale;
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
 extern char *func_08865F68(UnkObj_A *, s32);
 extern u8 func_09C57070_game_sub(u8);
-extern void func_09B62FD0(Unk09C18FD0 *, Obj *, s32);
-extern void func_09B63660(Unk09C18FD0 *, Obj *, s32);
+extern void func_09B62FD0(Unk09C18FD0 *, Unk09D19760_19030_0 *, s32);
+extern void func_09B63660(Unk09C18FD0 *, Unk09D19760_19030_0 *, s32);
 
 static inline void to_world(char *mtx, Vec *src, Vec *dst) {
     asm {
@@ -180,26 +170,26 @@ static inline u8 flag(void) {
     return (D_089CC438->unk6AF14 & 1) != 0;
 }
 
-void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
+void func_09C73858_game_sub(Unk09D19760_19030_0 *o, UnkObj_A *ent, s32 a, u8 kind) {
     char *m;
     Vec v2;
     Vec out2;
     Vec v;
     Vec out;
 
-    o->kind = kind;
-    o->ang = ent->unk1F4;
-    o->ent = ent;
-    switch (o->kind) {
+    o->unk24 = kind;
+    o->unk3A = ent->unk1F4;
+    *(UnkObj_A **)&o->unkC = ent;
+    switch (o->unk24) {
     case 0:
         switch (ent->unk1E8) {
         case 0xC:
         case 0x46:
         case 0x19:
-            o->scale = ent->unk220 * 4.0f;
+            o->unk3C = ent->unk220 * 4.0f;
             break;
         case 0x12:
-            o->scale = ent->unk220 * 0.5f;
+            o->unk3C = ent->unk220 * 0.5f;
             break;
         case 0x10:
         case 0x23:
@@ -208,10 +198,10 @@ void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
         case 0x1C:
         case 0x1E:
         case 0x1F:
-            o->scale = ent->unk220 * 2.0f;
+            o->unk3C = ent->unk220 * 2.0f;
             break;
         default:
-            o->scale = 1.0f;
+            o->unk3C = 1.0f;
             break;
         }
         break;
@@ -224,7 +214,7 @@ void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
             break;
         case 9:
         case 0x17:
-            o->scale = ent->unk220 * 2.0f;
+            o->unk3C = ent->unk220 * 2.0f;
             break;
         case 0xC:
         case 0x46:
@@ -246,10 +236,10 @@ void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
         case 0x59:
         case 0x3D:
         case 0x3E:
-            o->scale = ent->unk220;
+            o->unk3C = ent->unk220;
             break;
         default:
-            o->scale = 1.0f;
+            o->unk3C = 1.0f;
             break;
         }
         break;
@@ -277,18 +267,18 @@ void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
         case 0x2E:
         case 0x28:
         case 0x4E:
-            o->scale = ent->unk220 * 1.3f;
+            o->unk3C = ent->unk220 * 1.3f;
             break;
         case 0xC:
         case 0x46:
         case 0x19:
-            o->scale = ent->unk220 * 2.0f;
+            o->unk3C = ent->unk220 * 2.0f;
             break;
         case 0x12:
-            o->scale = ent->unk220;
+            o->unk3C = ent->unk220;
             break;
         default:
-            o->scale = 1.0f;
+            o->unk3C = 1.0f;
             break;
         }
         break;
@@ -301,17 +291,17 @@ void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
         case 0xC:
         case 0x46:
         case 0x19:
-            o->scale = ent->unk220;
+            o->unk3C = ent->unk220;
             break;
         case 9:
         case 0x17:
-            o->scale = ent->unk220 * 0.5f;
+            o->unk3C = ent->unk220 * 0.5f;
             break;
         case 0x12:
             if ((s16)a == 0) {
-                o->scale = ent->unk220 * 2.0f;
+                o->unk3C = ent->unk220 * 2.0f;
             } else {
-                o->scale = ent->unk220 * 0.5f;
+                o->unk3C = ent->unk220 * 0.5f;
             }
             break;
         case 0x11:
@@ -331,7 +321,7 @@ void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
         case 0x25:
         case 0x14:
         case 0x27:
-            o->scale = ent->unk220;
+            o->unk3C = ent->unk220;
             if ((s16)a == 2) {
                 if (func_09C57070_game_sub(ent->unk1E8) == 0) {
                     func_09B62FD0(D_09C18FD0, o, 0xE);
@@ -341,7 +331,7 @@ void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
             }
             break;
         default:
-            o->scale = 1.0f;
+            o->unk3C = 1.0f;
             break;
         }
         break;
@@ -360,14 +350,14 @@ void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
         case 0x59:
         case 0x3D:
         case 0x3E:
-            o->scale = ent->unk220;
+            o->unk3C = ent->unk220;
             break;
         case 7:
         case 0x32:
             func_09B63660(D_09C18FD0, o, 0x50);
             break;
         default:
-            o->scale = 1.0f;
+            o->unk3C = 1.0f;
             break;
         }
     case 0x14:
@@ -375,10 +365,10 @@ void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
         case 0xC:
         case 0x46:
         case 0x19:
-            o->scale = ent->unk220 * 5.0f;
+            o->unk3C = ent->unk220 * 5.0f;
             break;
         default:
-            o->scale = 1.0f;
+            o->unk3C = 1.0f;
             break;
         }
         break;
@@ -387,14 +377,14 @@ void func_09C73858_game_sub(Obj *o, UnkObj_A *ent, s32 a, u8 kind) {
             m = func_08865F68(ent, a);
             vec_set(&v2, 0.0f, 0.0f, 1.0f, 1.0f);
             to_world(m, &v2, &out2);
-            o->ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out2.z - *(f32 *)(m + 0x38)), out2.x - *(f32 *)(m + 0x30)) / 6.2831855f) + 0x4000;
+            o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out2.z - *(f32 *)(m + 0x38)), out2.x - *(f32 *)(m + 0x30)) / 6.2831855f) + 0x4000;
         }
         break;
     case 0x1E:
         m = func_08865F68(ent, a);
         vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
         to_world(m, &v, &out);
-        o->ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(m + 0x38)), out.x - *(f32 *)(m + 0x30)) / 6.2831855f) - 0x4000;
+        o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(m + 0x38)), out.x - *(f32 *)(m + 0x30)) / 6.2831855f) - 0x4000;
         break;
     }
 }

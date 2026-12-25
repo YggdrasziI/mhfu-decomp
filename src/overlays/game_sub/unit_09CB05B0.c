@@ -164,7 +164,7 @@ void func_09CB05B0_game_sub(Obj *o, Obj2 *arg1) {
             keys2 = D_09CF6A00_game_sub;
             break;
         case 1:
-            if (*(u8 *)(((char *)((char *)o->base.unkC)) + 0x1E9) == 0) {
+            if (*(u8 *)(((char *)((char *)((void *)o->base.unkC))) + 0x1E9) == 0) {
                 mode = 8;
             } else {
                 mode = 7;
@@ -204,7 +204,7 @@ void func_09CB05B0_game_sub(Obj *o, Obj2 *arg1) {
     D_089CC000 += 1;
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    func_08861D7C(((char *)(o->base.unk2C)), ((char *)(o->base.unk30)), &m, mode, k, col);
+    func_08861D7C(o->base.unk2C, o->base.unk30, &m, mode, k, col);
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;

@@ -14,6 +14,6 @@ extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 s32 func_09CAFDB0_game_sub(Unk09D19760_19030_0 *o)
 {
-    return func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(o->unk44), (o->unk44) + 0x10,
+    return func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(o->unk44), o->unk44 + 0x10,
                          (*(u16 *)((char *)o + 0x90) & 0x10) ? 1 : 0);
 }

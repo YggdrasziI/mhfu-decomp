@@ -36,7 +36,7 @@ void func_09A953B8_lobby_task(Unk09B22D70_12C5C *arg0) {
 
     font->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(font);
+    func_08825DA8((Unk089CBBEC *)font);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_0882DCA8(D_089CBBEC, 0x168, 0, 0x70, 0x18, 0xFF);

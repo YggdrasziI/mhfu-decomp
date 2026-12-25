@@ -67,7 +67,7 @@ void func_09A92560_lobby_task(Unk09B22D70_12BB0 *o) {
 
     ui->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(ui);
+    func_08825DA8((Unk089CBBEC *)ui);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_0882F580(D_089CBBEC, D_09B04C38_lobby_task, D_09B04C78_lobby_task, o->unk2, 0xFF, 0);

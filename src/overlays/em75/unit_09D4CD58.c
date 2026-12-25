@@ -108,17 +108,17 @@ void func_09D4CD58_em75(Obj *o, char *a1) {
         c4 = mat->c4.w;
         mat->c0.w = mat->c4.w = col.w;
         mat->c0.c.b3 = (u32)(255.0f * o->alpha);
-        func_08861E9C((Vec *)(f32 *)o->base.unkA0, &o->v120, (V3 *)(a1 + 0x20), 6, &m);
+        func_08861E9C((Vec *)(f32 *)(f32 *)o->base.unkA0, &o->v120, (V3 *)(a1 + 0x20), 6, &m);
         func_08862354(&m, mdl->mtx);
         func_0886171C((char *)mdl, 0, tex, 0x29);
         mat->c0.w = c0;
         mat->c4.w = c4;
         break;
     case 3:
-        r = func_088DE060(D_09A4F0D0, *(u8 *)(((char *)((char *)o->base.unk10)) + 0x1E8));
+        r = func_088DE060(D_09A4F0D0, *(u8 *)(((char *)((char *)((void *)o->base.unk10))) + 0x1E8));
         mdl = (Mdl *)get_a(D_09D19760, (u8)r);
         tex = get_b(D_09D19760, (u8)r);
-        vec_mul((Vec *)(f32 *)o->base.unkA0, &o->v140, &scale);
+        vec_mul((Vec *)(f32 *)(f32 *)o->base.unkA0, &o->v140, &scale);
         func_08861E9C(&scale, &o->v120, (V3 *)(a1 + 0x20), 6, &m2);
         func_08862354(&m2, mdl->mtx);
         func_08862BB8((char *)mdl, 3, (u8)(255.0f * o->alpha));

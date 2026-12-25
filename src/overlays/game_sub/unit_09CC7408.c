@@ -280,7 +280,7 @@ void func_09CC7408_game_sub(Obj *o) {
     if (o->part->flags & 2) {
         *D_089CC000 = 0xDBFF0006;
         D_089CC000 += 1;
-        func_08862BB8(((char *)(o->base.unk2C)), o->part->u2, o->b3A);
+        func_08862BB8(o->base.unk2C, o->part->u2, o->b3A);
     }
     z = o->part->sz;
     y = o->part->sy;
@@ -306,8 +306,8 @@ void func_09CC7408_game_sub(Obj *o) {
         ai += 0x4000;
         rot_y_mul33(&m, &m, ai);
     }
-    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
-    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)o->part->u2);
+    func_08862354(&m, o->base.unk2C + 0x10);
+    func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)o->part->u2);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;

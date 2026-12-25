@@ -63,7 +63,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_09ABD108_lobby_task(Actor *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(Actor *, s32, u16);
 extern void func_09C97E60(Actor *, s32);
@@ -82,7 +82,7 @@ void func_09AC8848_lobby_task(Actor *self) {
     switch (self->unk1D5) {
     case 0:
         t->unk1C = 1;
-        func_0884FAC4((char *)D_089CC438, 0x1AB);
+        func_0884FAC4(D_089CC438, 0x1AB);
         self->unk1D5++;
         self->unk488 = 3.0f;
         func_09ABD108_lobby_task(self, 0x3F6, 4, 0x26, 0);

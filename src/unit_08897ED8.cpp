@@ -108,7 +108,7 @@ Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
         if ((temp_v0_6 != 0) && (temp_v0_6 != 0)) {
             D_08A62C7C = 0;
         }
-        func_08816B6C(&arg0->unkF786A0, -1);
+        func_08816B6C((Unk089CBBEC *)(&arg0->unkF786A0), -1);
         func_0884FA0C((int) &arg0->unkF0D760, -1);
         func_088607A8((int) &arg0->unkF0D600, -1);
         if (&arg0->unkF0C830 != 0) {

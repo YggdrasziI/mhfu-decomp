@@ -151,6 +151,6 @@ void func_09CBF070_game_sub(Unk089BE1D0 *arg0) {
         rot_z4(&r, 0.17453294f);
         mtx_mul3(&m, &r, &m);
     }
-    func_08862354(&m, (arg0->unk2C) + 0x10);
-    func_0886171C((arg0->unk2C), 0, (arg0->unk30), *(u8 *)*(char **)((char *)arg0 + 0x34));
+    func_08862354(&m, arg0->unk2C + 0x10);
+    func_0886171C(arg0->unk2C, 0, arg0->unk30, *(u8 *)*(char **)((char *)arg0 + 0x34));
 }

@@ -40,7 +40,7 @@ s32 func_0886C914(Unk08A62C7C *arg0, Unk09A652A0 *arg1) {
     if (func_0886A30C(arg0, 1) != 0) {
         return 0;
     }
-    e = (Ent *)((char *)arg0 + 0x728);
+    e = (Ent *)(&arg0->unk728);
     for (i = 0; i < 2; i++, e++) {
         if (((e->flags & 0x20) | 0x12) != 0x12) {
             continue;

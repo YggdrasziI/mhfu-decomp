@@ -57,9 +57,9 @@ void func_09CB6980_game_sub(Obj *o) {
         o->w88 = -1;
     }
     *(char **)&o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, (o->unk48 & 4) != 0);
-    if ((o->unk44) != 0) {
-        (o->unk44)[0x20] = 0;
-        func_09C56DF8_game_sub((o->unk44), o);
+    if (o->unk44 != 0) {
+        o->unk44[0x20] = 0;
+        func_09C56DF8_game_sub(o->unk44, o);
     } else {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {

@@ -84,7 +84,7 @@ void func_088F69B4(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     temp = D_089CBBEC;
     temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
-    func_08825DA8(temp);
+    func_08825DA8((Unk089CBBEC *)temp);
     for (i = 0; i < 0xB; i++, piece++) {
         func_0882DCB0(D_089CBBEC, piece->x, piece->y, piece->w, piece->h, 0xFF, D_089B81F8[arg2]);
     }

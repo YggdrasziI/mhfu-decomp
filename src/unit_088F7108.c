@@ -113,7 +113,7 @@ void func_088F7108(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     temp = D_089CBBEC;
     temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
-    func_08825DA8(temp);
+    func_08825DA8((Unk089CBBEC *)temp);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 5);
     func_08827918(D_089CBBEC, 0x9A, 0x11, func_09A7B790(D_09B22D70, D_09B055CE), 0xE, 0x10);

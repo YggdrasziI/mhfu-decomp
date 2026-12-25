@@ -72,7 +72,7 @@ extern s32 func_0881EC2C(Unk089CBBEC *, u16);
 extern void func_08825DA8(Unk089CBBEC *);
 extern u8 func_08826F80(Unk089CBBEC *, s32);
 extern void func_08826FCC(Unk089CBBEC *, char *, s32);
-extern void func_088277DC(Unk089CBBEC *, char *);
+extern void func_088277DC(Unk089CBBEC *, UnkObj_A *);
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(Unk08A631A8 *, s8);
@@ -145,7 +145,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
 
                 D_089CC438->unk28 = func_088DCEBC(D_09A4F0C4, SLOT(arg0))->unk1E6;
                 D_089CBBEC->unk530 = func_088DCEBC(D_09A4F0C4, SLOT(arg0));
-                func_088277DC(D_089CBBEC, ((char *)D_089CBBEC->unk530));
+                func_088277DC(D_089CBBEC, (UnkObj_A *)((char *)D_089CBBEC->unk530));
                 switch (UI_TAB) {
                 case 0:
                     UI_CUR = 0;
@@ -274,7 +274,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
     ui = D_089CBBEC;
     ui->unk534 = 0xB;
     func_08890E08(D_08A631A8, 2);
-    func_08825DA8(ui);
+    func_08825DA8((Unk089CBBEC *)ui);
     switch (UI_PAGE) {
     case 0:
         sprintf(buf, D_09A6E808_arcade_task, func_0885151C(D_089CC438, D_089AC850));

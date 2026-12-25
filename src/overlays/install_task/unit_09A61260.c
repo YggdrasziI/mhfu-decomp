@@ -67,7 +67,7 @@ void func_09A61260_install_task(Task *o) {
 
         g->unk534 = 0xB;
         func_08890E08(D_08A631A8, 2);
-        func_08825DA8(g);
+        func_08825DA8((Unk089CBBEC *)g);
         func_08890DE8(D_08A631A8, 0xE, 0xE);
         func_088BA494(0xF0, 0x40, 0x14);
         func_088920A8(D_08A631A8, 0x10, 0xE6, func_08851680(D_089CC438, 0x55));

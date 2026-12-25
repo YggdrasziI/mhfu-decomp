@@ -516,7 +516,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         t = 2;
         mtx_identity(&m);
         rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
-        func_09B80A00_game_task(o, &m, (Vec *)(f32 *)o->base.unk50);
+        func_09B80A00_game_task(o, &m, (Vec *)(f32 *)(f32 *)o->base.unk50);
         SCALE_ROW(0, p->scale.x);
         SCALE_ROW(1, p->scale.y);
         SCALE_ROW(2, p->scale.z);
@@ -698,7 +698,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     default:
                         continue;
                     }
-                    switch (((Owner *)((char *)o->base.unk10))->b1E8) {
+                    switch (((Owner *)((char *)((void *)o->base.unk10)))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 0;
@@ -717,7 +717,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                 case 1:
                     switch (p->b10) {
                     case 0:
-                        switch (((Owner *)((char *)o->base.unk10))->b1E8) {
+                        switch (((Owner *)((char *)((void *)o->base.unk10)))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 7;
@@ -731,7 +731,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                         flag = 1;
                         break;
                     case 1:
-                        switch (((Owner *)((char *)o->base.unk10))->b1E8) {
+                        switch (((Owner *)((char *)((void *)o->base.unk10)))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 0;
@@ -746,7 +746,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                         GE_V(v);
                         break;
                     case 2:
-                        switch (((Owner *)((char *)o->base.unk10))->b1E8) {
+                        switch (((Owner *)((char *)((void *)o->base.unk10)))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 1;
@@ -770,7 +770,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     flag2 = 0;
                     switch (p->b10) {
                     case 1:
-                        switch (((Owner *)((char *)o->base.unk10))->b1E8) {
+                        switch (((Owner *)((char *)((void *)o->base.unk10)))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 0;
@@ -788,7 +788,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                         }
                         break;
                     case 2:
-                        switch (((Owner *)((char *)o->base.unk10))->b1E8) {
+                        switch (((Owner *)((char *)((void *)o->base.unk10)))->b1E8) {
                     case 0x11:
                     case 0x2F:
                         md = 1;
@@ -855,7 +855,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                 case 0:
                     mtx_identity(&m);
                     rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
-                    func_09B80A00_game_task(o, &m, (Vec *)(f32 *)o->base.unk40);
+                    func_09B80A00_game_task(o, &m, (Vec *)(f32 *)(f32 *)o->base.unk40);
                     SCALE_ROW(0, p->scale.x);
                     SCALE_ROW(1, p->scale.y);
                     SCALE_ROW(2, p->scale.z);
@@ -901,7 +901,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             case 0:
                 mtx_identity(&m);
                 rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
-                func_09B80A00_game_task(o, &m, (Vec *)(f32 *)o->base.unk40);
+                func_09B80A00_game_task(o, &m, (Vec *)(f32 *)(f32 *)o->base.unk40);
                 SCALE_ROW(0, p->scale.x);
                 SCALE_ROW(2, 2.0f);
                 mode = 5;
@@ -964,7 +964,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             mode = 0x49;
         }
     case 0x10:
-        if (((Owner *)((char *)o->base.unk10))->b1E8 == 0x54) {
+        if (((Owner *)((char *)((void *)o->base.unk10)))->b1E8 == 0x54) {
             func_09C34320(D_09D19760, &col2);
         } else {
             col2.w = -1;
@@ -976,7 +976,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
     case 0x29:
         func_09C34320(D_09D19760, &col2);
     draw:
-        if (((Owner *)((char *)o->base.unk10))->b1E8 == 0x54) {
+        if (((Owner *)((char *)((void *)o->base.unk10)))->b1E8 == 0x54) {
             id = func_088DE060(D_09A4F0D0, *(u8 *)&o->base.unkC4);
             if (id == -1) {
                 return;
@@ -997,7 +997,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         break;
     case 0xF:
     case 0x11:
-        if (((Owner *)((char *)o->base.unk10))->b1E8 == 0x54) {
+        if (((Owner *)((char *)((void *)o->base.unk10)))->b1E8 == 0x54) {
             func_09C34320(D_09D19760, &col2);
         } else {
             col2.w = -1;

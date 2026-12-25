@@ -119,7 +119,7 @@ void func_09AB5098_lobby_task(UnkObj_A *o) {
         g = D_089CBBEC;
         ((char *)g)[0x534] = 9;
         func_08890E08(D_08A631A8, 0);
-        func_08825DA8(g);
+        func_08825DA8((Unk089CBBEC *)g);
         func_08832940(D_089CBBEC, (s32)out.x, (s32)out.y, 0xF0FF0000);
     }
 }

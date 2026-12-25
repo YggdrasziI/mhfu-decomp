@@ -4,6 +4,7 @@
  * (VFPU code in asm blocks). Names and structures are hypotheses read from
  * the code.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 
 typedef unsigned char u8;
@@ -17,14 +18,6 @@ typedef struct Vec {
 typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
-
-typedef struct Obj {
-    char pad0[0xC];
-    void *owner;
-    Vec pos;
-    char pad20[0x2A - 0x20];
-    u8 node;
-} Obj;
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 
@@ -49,17 +42,17 @@ static inline void vec_add(Vec *dst, Vec *a, Vec *b) {
     }
 }
 
-void func_09C62EB8_game_sub(Obj *o) {
+void func_09C62EB8_game_sub(Unk09D19760_19030_0 *o) {
     Vec v;
     Mtx *m;
 
-    m = func_08865F68((UnkObj_A *)o->owner, o->node);
+    m = func_08865F68((UnkObj_A *)((char *)o->unkC), o->unk2A);
     v.x = 45.0f;
     v.y = 10.0f;
     v.z = 32.0f;
     vec_xform(&v, m, &v);
-    o->pos.x = m->r[3].x;
-    o->pos.y = m->r[3].y;
-    o->pos.z = m->r[3].z;
-    vec_add(&o->pos, &o->pos, &v);
+    o->unk10[0] = m->r[3].x;
+    o->unk10[1] = m->r[3].y;
+    o->unk10[2] = m->r[3].z;
+    vec_add((Vec *)o->unk10, (Vec *)o->unk10, &v);
 }

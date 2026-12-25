@@ -43,11 +43,11 @@ void func_09A647C0_game_task(Unk08A62D90 *p) {
         } else if (f & 0x400) {
             p->unkC = func_09A648F0_game_task(p);
             p->unk10 = 0x7F;
-        } else if (!(p->unk14 & 1) && (v = func_09A646F8_game_task(p)) != 0xFFFF) {
+        } else if (!(p->unk14 & 1) && (v = func_09A646F8_game_task((Unk08A62D90 *)p)) != 0xFFFF) {
             p->unkC = v;
             p->unk14 |= 1;
         } else {
-            func_09A64F58_game_task(p);
+            func_09A64F58_game_task((Unk08A62D90 *)p);
         }
         p->unk4 = 0;
     }

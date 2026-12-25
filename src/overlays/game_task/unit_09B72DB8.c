@@ -11,8 +11,8 @@ typedef struct Sub {
     char *part;
 } Sub;
 
-void func_09B72DB8_game_task(char *p) {
-    Sub *sub = (Sub *)(p + 0x12C);
+void func_09B72DB8_game_task(Unk09C18FD0_502C *p) {
+    Sub *sub = (Sub *)((char *)p + 0x12C);
 
     if (sub->part != 0) {
         func_09B66CF8_game_task(D_09C18FD0_game_task, sub->part);

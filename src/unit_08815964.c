@@ -234,54 +234,32 @@ static inline float atan2_vfpu(float y, float x) {
     return r;
 }
 
-typedef struct Obj {
-    char pad0[0xC];
-    float unkC;
-    char pad10[0x10];
-    float unk20;
-    float unk24;
-    float unk28;
-    char pad2C[4];
-    float unk30;
-    float unk34;
-    float unk38;
-    char pad3C[0x6C];
-    float unkA8;
-    char padAC[0xB40 - 0xAC];
-    Vec unkB40;
-    Vec unkB50;
-    Vec unkB60;
-    char padB70[0xC80 - 0xB70];
-    Mtx unkC80;
-    Mtx unkCC0;
-} Obj;
-
-void func_08815964(Obj *arg0) {
+void func_08815964(Unk089CBBE4 *arg0) {
     Vec v;
     Vec t;
     float ang;
     s32 dir;
     float rad;
 
-    arg0->unkB50.x += (arg0->unk30 - arg0->unkB50.x) / 9.0f;
-    arg0->unkB50.y += (arg0->unk34 - arg0->unkB50.y) / 9.0f;
-    arg0->unkB50.z += (arg0->unk38 - arg0->unkB50.z) / 9.0f;
-    arg0->unkB40.x += (arg0->unk20 - arg0->unkB40.x) / 9.0f;
-    arg0->unkB40.y += (arg0->unk24 - arg0->unkB40.y) / 9.0f;
-    arg0->unkB40.z += (arg0->unk28 - arg0->unkB40.z) / 9.0f;
+    arg0->unkB50[0] += (arg0->unk30[0] - arg0->unkB50[0]) / 9.0f;
+    arg0->unkB50[1] += (arg0->unk30[1] - arg0->unkB50[1]) / 9.0f;
+    arg0->unkB50[2] += (arg0->unk30[2] - arg0->unkB50[2]) / 9.0f;
+    arg0->unkB40[0] += (arg0->unk20[0] - arg0->unkB40[0]) / 9.0f;
+    arg0->unkB40[1] += (arg0->unk20[1] - arg0->unkB40[1]) / 9.0f;
+    arg0->unkB40[2] += (arg0->unk20[2] - arg0->unkB40[2]) / 9.0f;
     arg0->unkC += (arg0->unkA8 - arg0->unkC) / 9.0f;
     func_08815348((Unk089CBBE4 *)arg0);
-    func_08814268((Unk089CBBE4 *)arg0, &arg0->unkB40, (char *)&arg0->unkB50, &arg0->unkB60);
+    func_08814268((Unk089CBBE4 *)arg0, (Vec *)arg0->unkB40, (char *)(Vec *)arg0->unkB50, (Vec *)arg0->unkB60);
     v.w = 1.0f;
     v.z = 1.0f;
     v.y = 0.0f;
     v.x = 0.0f;
-    to_world(&arg0->unkC80, &v, &t);
-    ang = atan2_vfpu(-(t.z - arg0->unkC80.m[14]), t.x - arg0->unkC80.m[12]);
+    to_world((Mtx *)arg0->unkC80, &v, &t);
+    ang = atan2_vfpu(-(t.z - arg0->unkC80[14]), t.x - arg0->unkC80[12]);
     dir = (s32) (0.5f + 65536.0f * ang / 6.2831855f) & 0xFFFF;
     rad = TO_RAD((float) ((dir + 0x4000) & 0xFFFF));
-    mtx_identity(&arg0->unkCC0);
-    rot_x(&arg0->unkCC0, 0.0f);
-    rot_y(&arg0->unkCC0, rad);
-    rot_z(&arg0->unkCC0, 0.0f);
+    mtx_identity((Mtx *)arg0->unkCC0);
+    rot_x((Mtx *)arg0->unkCC0, 0.0f);
+    rot_y((Mtx *)arg0->unkCC0, rad);
+    rot_z((Mtx *)arg0->unkCC0, 0.0f);
 }

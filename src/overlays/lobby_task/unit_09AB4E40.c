@@ -38,7 +38,7 @@ extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 #define B(o, k) (*(u8 *)((o) + (k)))
 
 void func_09AB4E40_lobby_task(UnkObj_A *p) {
-    char *q = (char *)D_089CC438 + 0x6A238;
+    char *q = (char *)&D_089CC438->unk4A0.unk69D98;
 
     switch (p->unk1D5) {
     case 0:

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_quest.h"
 #include "unk_shop.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -20,21 +21,14 @@ extern Unk09B23820 *D_09B23820;
 s32 func_09A8A4B0(Unk09B23820 *);
 }
 
-typedef struct {
-    char pad[0x50];
-    char *base; /* 0x50 */
-    char pad2[4];
-    s32 *tbl;   /* 0x58 */
-} T;
-
-extern "C" s32 func_0886BEA4(T *p, s32 idx)
+extern "C" s32 func_0886BEA4(Unk08A62C7C *p, s32 idx)
 {
     if ((bool)(D_089CC438->unk6AF14 & 1) != false) {
         return func_09A8A4B0(D_09B23820);
     }
-    s32 *t = p->tbl;
+    s32 *t = *(s32 **)&p->unk58;
     s32 o = t[D_08A631A0->unkF7A574];
-    char *b = p->base;
+    char *b = *(char **)&p->unk50;
     s32 r = *(s32 *)(o + (s32)b + idx * 4);
     return r + (s32)b;
 }

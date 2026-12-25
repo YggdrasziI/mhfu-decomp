@@ -3,19 +3,11 @@
  * Bounds (hypothesis): one function between unrelated code.
  */
 
+#include "unk_game.h"
+
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct {
-    u8 unk0;
-    char pad[11];
-} Entry;
-
-typedef struct {
-    char pad[0x548];
-    Entry entries[1];
-} Table;
-
-int func_08850704(Table *t, int i) {
-    return t->entries[i].unk0 == 0;
+int func_08850704(Unk089CC438 *t, int i) {
+    return t->unk4A0.unkA8[i].unk0 == 0;
 }

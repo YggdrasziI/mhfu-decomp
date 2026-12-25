@@ -23,18 +23,18 @@ extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B64140(Unk09C18FD0 *, s32, s32, s32);
 extern void func_09C9BD10(Vec *pos, s32 a, s32 b, f32 f, s32 c);
 
-void func_09D1CE78_em54(char *p, Vec *pos) {
+void func_09D1CE78_em54(Unk09C18FD0_502C *p, Vec *pos) {
     s32 kind;
     s32 n;
     f32 f;
     char *sub;
     char *o;
 
-    sub = p + 0xE0;
+    sub = (char *)p + 0xE0;
     f = 1.0f;
     kind = 0x1D;
     n = 0xF;
-    switch (*(u8 *)(p + 0xD)) {
+    switch (p->unkD) {
     case 0:
     case 1:
     case 2:
@@ -42,7 +42,7 @@ void func_09D1CE78_em54(char *p, Vec *pos) {
     default:
         return;
     }
-    switch (*(u8 *)(p + 0xD)) {
+    switch (p->unkD) {
     case 0:
     case 2:
         switch (*(u8 *)(sub + 0x18)) {
@@ -77,10 +77,10 @@ void func_09D1CE78_em54(char *p, Vec *pos) {
         }
         break;
     }
-    if (*(u16 *)(p + 0x18) == D_089CC438->unk6AF0E) {
-        o = *(char **)(p + 0x10);
-        func_09ACB3E0((UnkObj_A *)o, 0x3C, D_089AA1C8[*(u8 *)(o + 0x1E8)], func_08866284((UnkObj_A *)o), 0, (Vec *)(p + 0x40), 3);
-        func_09C9BD10(pos, *(u16 *)(p + 0x94), n, f, *(u8 *)(*(char **)(p + 0x10) + 0x1E8));
-        func_09B64140(D_09C18FD0, *(s32 *)(p + 0x10), (s32)pos, (u8)kind);
+    if (p->unk18 == D_089CC438->unk6AF0E) {
+        o = ((char *)p->unk10);
+        func_09ACB3E0((UnkObj_A *)o, 0x3C, D_089AA1C8[*(u8 *)(o + 0x1E8)], func_08866284((UnkObj_A *)o), 0, (Vec *)((char *)p + 0x40), 3);
+        func_09C9BD10(pos, *(u16 *)&p->unk90[1], n, f, *(u8 *)(((char *)p->unk10) + 0x1E8));
+        func_09B64140(D_09C18FD0, (s32)p->unk10, (s32)pos, (u8)kind);
     }
 }

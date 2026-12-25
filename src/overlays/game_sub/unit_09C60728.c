@@ -4,6 +4,7 @@
  * VFPU helpers as in src/overlays/game_sub/unit_09C41B00.c. Speed setting
  * (the angle constants are built with lui/ori).
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -145,17 +146,17 @@ static inline void rot_y(Mtx *m, float ang) {
     }
 }
 
-void func_09C60728_game_sub(char *arg0, Mtx *arg1, s16 arg2) {
+void func_09C60728_game_sub(Unk09D19760_19030_0 *arg0, Mtx *arg1, s16 arg2) {
     Vec scale;
     Mtx mz;
     Mtx my;
     char *obj;
     s32 idx;
 
-    idx = *(s16 *)(arg0 + 0x60);
-    obj = *(char **)(arg0 + 0xC);
+    idx = *(s16 *)((char *)arg0 + 0x60);
+    obj = ((char *)arg0->unkC);
     if (idx != -1) {
-        if (*(u8 *)(arg0 + 0x24) == 1 || (*(u8 *)(arg0 + 0x24) == 3 && arg2 == 0)) {
+        if (arg0->unk24 == 1 || (arg0->unk24 == 3 && arg2 == 0)) {
             vec_copy((Vec *)((char *)&D_09CE70B0_game_sub[(s16)idx * 4] + 0x10), &scale);
             mtx_copy(arg1, func_08865F68((UnkObj_A *)obj, 0xE));
         } else {
@@ -175,7 +176,7 @@ void func_09C60728_game_sub(char *arg0, Mtx *arg1, s16 arg2) {
         arg1->m[9] *= scale.z;
         arg1->m[10] *= scale.z;
     } else {
-        switch (*(u8 *)(arg0 + 0x24)) {
+        switch (arg0->unk24) {
         case 4:
             mtx_copy(arg1, func_08865F68((UnkObj_A *)obj, 0x12));
             mtx_identity(&my);

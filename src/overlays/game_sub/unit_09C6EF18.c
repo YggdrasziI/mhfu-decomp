@@ -24,7 +24,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2E5B0_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
-extern void func_09C72700_game_sub(char *, void *, s32, s32);
+extern void func_09C72700_game_sub(Unk09D19760_19030_0 *, void *, s32, s32);
 extern s16 func_09C729F0_game_sub(Vec *, UnkObj_A *, s32, s32, s32, s32);
 extern s32 func_09C74D48_game_sub(void *, Vec *, f32, s16, s32);
 
@@ -35,7 +35,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C6EF18_game_sub(void *ent, s32 a, s32 b) {
+void func_09C6EF18_game_sub(Unk09A652A0 *ent, s32 a, s32 b) {
     Vec v;
     char *o;
     Unk09D19760 *p;
@@ -47,7 +47,7 @@ void func_09C6EF18_game_sub(void *ent, s32 a, s32 b) {
     }
     r = func_09C729F0_game_sub(&v, (UnkObj_A *)ent, a, b, 0, 0);
     one = 1.0f;
-    if ((unsigned char)func_09C74D48_game_sub(ent, &v, one, r, b) == 1) {
+    if ((unsigned char)func_09C74D48_game_sub((void *)ent, &v, one, r, b) == 1) {
         return;
     }
     o = func_09C2E5B0_game_sub(D_09D19760_game_sub);
@@ -57,7 +57,7 @@ void func_09C6EF18_game_sub(void *ent, s32 a, s32 b) {
     func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
     vec_copy(&v, (Vec *)(o + 0x10));
     *(f32 *)(o + 0x3C) = one;
-    func_09C72700_game_sub(o, ent, a, b);
+    func_09C72700_game_sub((Unk09D19760_19030_0 *)o, (void *)ent, a, b);
     p = D_09D19760_game_sub;
     *(char **)(o + 0x8) = 0;
     *(char **)(o + 0x4) = 0;

@@ -135,7 +135,7 @@ void func_09C67DE8_game_sub(Unk09D19760_19030_0 *obj) {
         if (e->h42 == 1) {
             if (obj->unk24 == 6) {
                 if ((u8)(((obj->unk48 & 2) != 0) ^ 1) == 1) {
-                    func_08865F24(obj->unkC, &tmp, 2);
+                    func_08865F24((UnkObj_A *)obj->unkC, &tmp, 2);
                     e->off.x = tmp.x;
                     e->off.z = tmp.z;
                 } else {

@@ -235,7 +235,7 @@ void func_09C660A0_game_sub(Obj *o) {
     }
     case 2:
         o->unk38++;
-        o->unk29 = func_09B4E5E8(((UnkObj_A *)o->unkC));
+        o->unk29 = func_09B4E5E8((UnkObj_A *)((UnkObj_A *)o->unkC));
         switch (o->unk29) {
         case 0:
             if (--o->unk3A <= 0) {

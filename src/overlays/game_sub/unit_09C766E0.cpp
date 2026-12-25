@@ -49,8 +49,8 @@ void func_09C766E0_game_sub(Unk09D19760_19030_0 *o) {
     } else {
         PMF q = &C::func_09C78D90_game_sub;
         if ((u8)(*(PMF *)&o->unk4C == q) == 1) {
-            if ((o->unk44) != 0) {
-                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(o->unk44), (o->unk44) + 0x10, 0);
+            if (o->unk44 != 0) {
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(o->unk44), o->unk44 + 0x10, 0);
             }
         }
     }

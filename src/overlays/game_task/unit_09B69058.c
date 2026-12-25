@@ -1,6 +1,7 @@
 /* unit_09B69058: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B69058_game_task.
  */
+#include "unk_nodes.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -113,7 +114,7 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09B69058_game_task(char *o, UnkObj_A *e) {
+void func_09B69058_game_task(Unk09C18FD0_502C *o, UnkObj_A *e) {
     Mtx m;
     Mtx rot;
     Vec v;
@@ -125,24 +126,24 @@ void func_09B69058_game_task(char *o, UnkObj_A *e) {
     mtx_mul(&rot, &m, &rot);
     v.x = 0.0f;
     v.y = 0.0f;
-    v.z = *(f32 *)(*(char **)(o + 0x34) + 0x18);
+    v.z = *(f32 *)(*(char **)&o->unk34 + 0x18);
     v.w = 0.0f;
     vec_xform(&rot, &v, &r);
-    *(f32 *)(o + 0x50) = m.r[3].x;
-    *(f32 *)(o + 0x54) = m.r[3].y;
-    *(f32 *)(o + 0x58) = m.r[3].z;
-    *(f32 *)(o + 0x50) += r.x;
-    *(f32 *)(o + 0x54) += r.y;
-    *(f32 *)(o + 0x58) += r.z;
+    o->unk50[0] = m.r[3].x;
+    o->unk50[1] = m.r[3].y;
+    o->unk50[2] = m.r[3].z;
+    o->unk50[0] += r.x;
+    o->unk50[1] += r.y;
+    o->unk50[2] += r.z;
     v.x = 0.0f;
     v.y = 0.0f;
-    v.z = *(f32 *)(*(char **)(o + 0x34) + 0x24);
+    v.z = *(f32 *)(*(char **)&o->unk34 + 0x24);
     v.w = 0.0f;
     vec_xform(&rot, &v, &r);
-    *(f32 *)(o + 0x40) = m.r[3].x;
-    *(f32 *)(o + 0x44) = m.r[3].y;
-    *(f32 *)(o + 0x48) = m.r[3].z;
-    *(f32 *)(o + 0x40) += r.x;
-    *(f32 *)(o + 0x44) += r.y;
-    *(f32 *)(o + 0x48) += r.z;
+    o->unk40[0] = m.r[3].x;
+    o->unk40[1] = m.r[3].y;
+    o->unk40[2] = m.r[3].z;
+    o->unk40[0] += r.x;
+    o->unk40[1] += r.y;
+    o->unk40[2] += r.z;
 }

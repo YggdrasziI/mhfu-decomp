@@ -36,7 +36,7 @@ extern void func_08813388(Unk089CBBE4 *, s32);
 extern u8 func_08813498(Unk089CBBE4 *);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s32);
 extern u8 func_08830850(Unk089CBBEC *, char *);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_0884FBA4(Unk089CC438 *, s32);
 extern void func_088505E0(Unk089CC438 *, s32);
 extern void func_08850648(Unk089CC438 *, s32);
@@ -112,7 +112,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                 case 3:
                     switch (self->unk4) {
                         case 0x1:
-                            func_0884FAC4((char *)D_089CC438, 0x17F);
+                            func_0884FAC4(D_089CC438, 0x17F);
                             func_09A9EDF0_lobby_task(self);
                             func_09C19340(D_09CFB798);
                             break;
@@ -120,139 +120,139 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                             func_0884FBA4(D_089CC438, 0x5DC);
                             func_09A7BA50_lobby_task(self, 0x8);
                             func_09A7B178_lobby_task(self, 0x1);
-                            func_0884FAC4((char *)D_089CC438, 0);
-                            func_0884FAC4((char *)D_089CC438, 0x180);
+                            func_0884FAC4(D_089CC438, 0);
+                            func_0884FAC4(D_089CC438, 0x180);
                             break;
                         case 0x4:
                             func_0884FBA4(D_089CC438, 0x5DC);
                             func_09A7BA50_lobby_task(self, 0x8);
                             func_09A7B178_lobby_task(self, 0x1);
-                            func_0884FAC4((char *)D_089CC438, 0);
-                            func_0884FAC4((char *)D_089CC438, 0x17F);
+                            func_0884FAC4(D_089CC438, 0);
+                            func_0884FAC4(D_089CC438, 0x17F);
                             func_09A9EDF0_lobby_task(self);
                             func_09C19340(D_09CFB798);
                             break;
                         case 0x5:
-                            func_0884FAC4((char *)D_089CC438, 0x181);
+                            func_0884FAC4(D_089CC438, 0x181);
                             break;
                         case 0x6:
-                            func_0884FAC4((char *)D_089CC438, 0x182);
+                            func_0884FAC4(D_089CC438, 0x182);
                             break;
                         case 0x7:
-                            func_0884FAC4((char *)D_089CC438, 0x183);
+                            func_0884FAC4(D_089CC438, 0x183);
                             break;
                         case 0x8:
                             if (func_09A9F888_lobby_task(self, 0x38B, 0x1) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x184);
+                                func_0884FAC4(D_089CC438, 0x184);
                             }
                             break;
                         case 0x9:
-                            func_0884FAC4((char *)D_089CC438, 0x185);
+                            func_0884FAC4(D_089CC438, 0x185);
                             break;
                         case 0xa:
                             if (func_09A9F888_lobby_task(self, 0x38B, 0x2) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x186);
+                                func_0884FAC4(D_089CC438, 0x186);
                             }
                             break;
                         case 0xb:
-                            func_0884FAC4((char *)D_089CC438, 0x187);
+                            func_0884FAC4(D_089CC438, 0x187);
                             break;
                         case 0xc:
                             if (func_09A9F888_lobby_task(self, 0x38B, 0x4) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x188);
+                                func_0884FAC4(D_089CC438, 0x188);
                             }
                             break;
                         case 0xd:
-                            func_0884FAC4((char *)D_089CC438, 0x189);
+                            func_0884FAC4(D_089CC438, 0x189);
                             break;
                         case 0xe:
                             if (func_09A9F888_lobby_task(self, 0x38B, 0x8) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x18A);
+                                func_0884FAC4(D_089CC438, 0x18A);
                             }
                             break;
                         case 0xf:
-                            func_0884FAC4((char *)D_089CC438, 0x18B);
+                            func_0884FAC4(D_089CC438, 0x18B);
                             break;
                         case 0x10:
                             if (func_09A9F888_lobby_task(self, 0x392, 0x1) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x18C);
+                                func_0884FAC4(D_089CC438, 0x18C);
                             }
                             break;
                         case 0x11:
-                            func_0884FAC4((char *)D_089CC438, 0x18D);
+                            func_0884FAC4(D_089CC438, 0x18D);
                             break;
                         case 0x12:
                             if (func_09A9F888_lobby_task(self, 0x38C, 0x2) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x18E);
+                                func_0884FAC4(D_089CC438, 0x18E);
                             }
                             break;
                         case 0x13:
-                            func_0884FAC4((char *)D_089CC438, 0x18F);
+                            func_0884FAC4(D_089CC438, 0x18F);
                             break;
                         case 0x14:
-                            func_0884FAC4((char *)D_089CC438, 0x190);
+                            func_0884FAC4(D_089CC438, 0x190);
                             break;
                         case 0x15:
-                            func_0884FAC4((char *)D_089CC438, 0x191);
+                            func_0884FAC4(D_089CC438, 0x191);
                             break;
                         case 0x16:
-                            func_0884FAC4((char *)D_089CC438, 0x1);
+                            func_0884FAC4(D_089CC438, 0x1);
                             break;
                         case 0x17:
-                            func_0884FAC4((char *)D_089CC438, 0x1);
-                            func_0884FAC4((char *)D_089CC438, 0xDB);
+                            func_0884FAC4(D_089CC438, 0x1);
+                            func_0884FAC4(D_089CC438, 0xDB);
                             break;
                         case 0x18:
-                            func_0884FAC4((char *)D_089CC438, 0x3);
+                            func_0884FAC4(D_089CC438, 0x3);
                             break;
                         case 0x19:
-                            func_0884FAC4((char *)D_089CC438, 0x5);
+                            func_0884FAC4(D_089CC438, 0x5);
                             break;
                         case 0x1a:
-                            func_0884FAC4((char *)D_089CC438, 0xA);
+                            func_0884FAC4(D_089CC438, 0xA);
                             break;
                         case 0x1b:
-                            func_0884FAC4((char *)D_089CC438, 0xB);
+                            func_0884FAC4(D_089CC438, 0xB);
                             break;
                         case 0x1c:
-                            func_0884FAC4((char *)D_089CC438, 0x5C);
+                            func_0884FAC4(D_089CC438, 0x5C);
                             break;
                         case 0x56:
-                            func_0884FAC4((char *)D_089CC438, 0xBE);
+                            func_0884FAC4(D_089CC438, 0xBE);
                             break;
                         case 0x57:
-                            func_0884FAC4((char *)D_089CC438, 0xBF);
+                            func_0884FAC4(D_089CC438, 0xBF);
                             break;
                         case 0x58:
-                            func_0884FAC4((char *)D_089CC438, 0xC0);
+                            func_0884FAC4(D_089CC438, 0xC0);
                             break;
                         case 0x59:
                             if (func_09A9F888_lobby_task(self, 0x387, 0x3) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0xC1);
+                                func_0884FAC4(D_089CC438, 0xC1);
                             }
                             break;
                         case 0x5a:
-                            func_0884FAC4((char *)D_089CC438, 0xC2);
+                            func_0884FAC4(D_089CC438, 0xC2);
                             break;
                         case 0x5b:
                             if (func_09A9F888_lobby_task(self, 0x388, 0x1) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0xC3);
+                                func_0884FAC4(D_089CC438, 0xC3);
                             }
                             break;
                         case 0x5c:
-                            func_0884FAC4((char *)D_089CC438, 0xC4);
+                            func_0884FAC4(D_089CC438, 0xC4);
                             break;
                         case 0x5d:
                             if (func_09A9F888_lobby_task(self, 0x388, 0x3) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0xC5);
+                                func_0884FAC4(D_089CC438, 0xC5);
                             }
                             break;
                         case 0x5e:
-                            func_0884FAC4((char *)D_089CC438, 0xC6);
+                            func_0884FAC4(D_089CC438, 0xC6);
                             break;
                         case 0x5f:
                             if (func_08850724(D_089CC438, 1, 0x1B3, 0) != 0xFFFF) {
-                                func_0884FAC4((char *)D_089CC438, 0xC7);
+                                func_0884FAC4(D_089CC438, 0xC7);
                                 func_08830728(D_089CBBEC, 8, 0, 0x1B3);
                             } else {
                                 s1 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054F8_lobby_task);
@@ -262,110 +262,110 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                             }
                             break;
                         case 0x1d:
-                            func_0884FAC4((char *)D_089CC438, 0xC);
+                            func_0884FAC4(D_089CC438, 0xC);
                             break;
                         case 0x1e:
-                            func_0884FAC4((char *)D_089CC438, 0x1C);
+                            func_0884FAC4(D_089CC438, 0x1C);
                             break;
                         case 0x1f:
                             if (func_09A9F888_lobby_task(self, 0x6, 0x1) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x23);
+                                func_0884FAC4(D_089CC438, 0x23);
                             }
                             break;
                         case 0x20:
                             if (func_09A9F888_lobby_task(self, 0x390, 0x1) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x24);
+                                func_0884FAC4(D_089CC438, 0x24);
                             }
                             break;
                         case 0x21:
                             if (func_09A9F888_lobby_task(self, 0x391, 0x1) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x2D);
+                                func_0884FAC4(D_089CC438, 0x2D);
                             }
                             break;
                         case 0x22:
                             if (func_09A9F888_lobby_task(self, 0xDF, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x52);
+                                func_0884FAC4(D_089CC438, 0x52);
                             }
                             break;
                         case 0x23:
                             if (func_09A9F888_lobby_task(self, 0x3B0, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x53);
+                                func_0884FAC4(D_089CC438, 0x53);
                             }
                             break;
                         case 0x24:
                             if (func_09A9F888_lobby_task(self, 0x3B1, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x54);
+                                func_0884FAC4(D_089CC438, 0x54);
                             }
                             break;
                         case 0x25:
                             if (func_09A9F888_lobby_task(self, 0xE0, 0x3) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x55);
+                                func_0884FAC4(D_089CC438, 0x55);
                             }
                             break;
                         case 0x26:
                             if (func_09A9F888_lobby_task(self, 0x3B2, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x56);
+                                func_0884FAC4(D_089CC438, 0x56);
                             }
                             break;
                         case 0x27:
                             if (func_09A9F888_lobby_task(self, 0xE1, 0x3) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x57);
+                                func_0884FAC4(D_089CC438, 0x57);
                                 if (func_09C19580(D_09CFB798, 0x65) == 1) {
-                                    func_0884FAC4((char *)D_089CC438, 0x1C6);
+                                    func_0884FAC4(D_089CC438, 0x1C6);
                                 }
                             }
                             break;
                         case 0x28:
                             if (func_09A9F888_lobby_task(self, 0xE1, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1BF);
+                                func_0884FAC4(D_089CC438, 0x1BF);
                             }
                             break;
                         case 0x29:
                             if (func_09A9F888_lobby_task(self, 0x3B3, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x58);
+                                func_0884FAC4(D_089CC438, 0x58);
                                 if (func_09C19580(D_09CFB798, 0x67) == 1) {
-                                    func_0884FAC4((char *)D_089CC438, 0x1C7);
+                                    func_0884FAC4(D_089CC438, 0x1C7);
                                 }
                             }
                             break;
                         case 0x2a:
                             if (func_09A9F888_lobby_task(self, 0x3B3, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1C0);
+                                func_0884FAC4(D_089CC438, 0x1C0);
                             }
                             break;
                         case 0x2b:
                             if (func_09A9F888_lobby_task(self, 0xE2, 0x3) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x59);
+                                func_0884FAC4(D_089CC438, 0x59);
                                 if (func_09C19580(D_09CFB798, 0x69) == 1) {
-                                    func_0884FAC4((char *)D_089CC438, 0x1C8);
+                                    func_0884FAC4(D_089CC438, 0x1C8);
                                 }
                             }
                             break;
                         case 0x2c:
                             if (func_09A9F888_lobby_task(self, 0xE2, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1C1);
+                                func_0884FAC4(D_089CC438, 0x1C1);
                             }
                             break;
                         case 0x2d:
                             if (func_09A9F888_lobby_task(self, 0xE2, 0xA) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1C2);
+                                func_0884FAC4(D_089CC438, 0x1C2);
                             }
                             break;
                         case 0x2e:
                             if (func_09A9F888_lobby_task(self, 0xE3, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1C3);
+                                func_0884FAC4(D_089CC438, 0x1C3);
                             }
                             break;
                         case 0x2f:
                             if (func_09A9F888_lobby_task(self, 0xE4, 0x3) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1C4);
+                                func_0884FAC4(D_089CC438, 0x1C4);
                             }
                             break;
                         case 0x30:
-                            func_0884FAC4((char *)D_089CC438, 0x1C5);
+                            func_0884FAC4(D_089CC438, 0x1C5);
                             break;
                         case 0x31:
-                            func_0884FAC4((char *)D_089CC438, 0x16F);
+                            func_0884FAC4(D_089CC438, 0x16F);
                             break;
                         case 0x32:
                             p = (u8 *)((char *)D_089CC438 + 0x6AC3B);
@@ -475,232 +475,232 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
                             }
                             break;
                         case 0x35:
-                            func_0884FAC4((char *)D_089CC438, 0x170);
+                            func_0884FAC4(D_089CC438, 0x170);
                             break;
                         case 0x36:
-                            func_0884FAC4((char *)D_089CC438, 0x171);
+                            func_0884FAC4(D_089CC438, 0x171);
                             break;
                         case 0x37:
-                            func_0884FAC4((char *)D_089CC438, 0x171);
-                            func_0884FAC4((char *)D_089CC438, 0x172);
+                            func_0884FAC4(D_089CC438, 0x171);
+                            func_0884FAC4(D_089CC438, 0x172);
                             break;
                         case 0x38:
-                            func_0884FAC4((char *)D_089CC438, 0x171);
-                            func_0884FAC4((char *)D_089CC438, 0x172);
-                            func_0884FAC4((char *)D_089CC438, 0x173);
+                            func_0884FAC4(D_089CC438, 0x171);
+                            func_0884FAC4(D_089CC438, 0x172);
+                            func_0884FAC4(D_089CC438, 0x173);
                             break;
                         case 0x39:
                             if (func_09A9F888_lobby_task(self, 0x38B, 0xA) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x174);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x174);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
                             }
                             break;
                         case 0x3a:
-                            func_0884FAC4((char *)D_089CC438, 0x171);
-                            func_0884FAC4((char *)D_089CC438, 0x172);
-                            func_0884FAC4((char *)D_089CC438, 0x173);
-                            func_0884FAC4((char *)D_089CC438, 0x175);
+                            func_0884FAC4(D_089CC438, 0x171);
+                            func_0884FAC4(D_089CC438, 0x172);
+                            func_0884FAC4(D_089CC438, 0x173);
+                            func_0884FAC4(D_089CC438, 0x175);
                             break;
                         case 0x3b:
                             if (func_09A9F888_lobby_task(self, 0x392, 0x1) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x176);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x176);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
                             }
                             break;
                         case 0x3c:
-                            func_0884FAC4((char *)D_089CC438, 0x171);
-                            func_0884FAC4((char *)D_089CC438, 0x172);
-                            func_0884FAC4((char *)D_089CC438, 0x173);
-                            func_0884FAC4((char *)D_089CC438, 0x175);
-                            func_0884FAC4((char *)D_089CC438, 0x177);
+                            func_0884FAC4(D_089CC438, 0x171);
+                            func_0884FAC4(D_089CC438, 0x172);
+                            func_0884FAC4(D_089CC438, 0x173);
+                            func_0884FAC4(D_089CC438, 0x175);
+                            func_0884FAC4(D_089CC438, 0x177);
                             break;
                         case 0x3d:
                             if (func_09A9F888_lobby_task(self, 0x38C, 0x1) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x178);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
-                                func_0884FAC4((char *)D_089CC438, 0x177);
+                                func_0884FAC4(D_089CC438, 0x178);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x177);
                             }
                             break;
                         case 0x3e:
-                            func_0884FAC4((char *)D_089CC438, 0x171);
-                            func_0884FAC4((char *)D_089CC438, 0x172);
-                            func_0884FAC4((char *)D_089CC438, 0x173);
-                            func_0884FAC4((char *)D_089CC438, 0x175);
-                            func_0884FAC4((char *)D_089CC438, 0x177);
-                            func_0884FAC4((char *)D_089CC438, 0x179);
+                            func_0884FAC4(D_089CC438, 0x171);
+                            func_0884FAC4(D_089CC438, 0x172);
+                            func_0884FAC4(D_089CC438, 0x173);
+                            func_0884FAC4(D_089CC438, 0x175);
+                            func_0884FAC4(D_089CC438, 0x177);
+                            func_0884FAC4(D_089CC438, 0x179);
                             break;
                         case 0x3f:
                             if (func_09A9F888_lobby_task(self, 0x38C, 0x2) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x17A);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
-                                func_0884FAC4((char *)D_089CC438, 0x177);
-                                func_0884FAC4((char *)D_089CC438, 0x179);
+                                func_0884FAC4(D_089CC438, 0x17A);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x177);
+                                func_0884FAC4(D_089CC438, 0x179);
                             }
                             break;
                         case 0x40:
-                            func_0884FAC4((char *)D_089CC438, 0x171);
-                            func_0884FAC4((char *)D_089CC438, 0x172);
-                            func_0884FAC4((char *)D_089CC438, 0x173);
-                            func_0884FAC4((char *)D_089CC438, 0x175);
-                            func_0884FAC4((char *)D_089CC438, 0x177);
-                            func_0884FAC4((char *)D_089CC438, 0x179);
-                            func_0884FAC4((char *)D_089CC438, 0x17B);
+                            func_0884FAC4(D_089CC438, 0x171);
+                            func_0884FAC4(D_089CC438, 0x172);
+                            func_0884FAC4(D_089CC438, 0x173);
+                            func_0884FAC4(D_089CC438, 0x175);
+                            func_0884FAC4(D_089CC438, 0x177);
+                            func_0884FAC4(D_089CC438, 0x179);
+                            func_0884FAC4(D_089CC438, 0x17B);
                             break;
                         case 0x41:
                             if (func_09A9F888_lobby_task(self, 0x393, 0x1) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x17C);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
-                                func_0884FAC4((char *)D_089CC438, 0x177);
-                                func_0884FAC4((char *)D_089CC438, 0x179);
-                                func_0884FAC4((char *)D_089CC438, 0x17B);
+                                func_0884FAC4(D_089CC438, 0x17C);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x177);
+                                func_0884FAC4(D_089CC438, 0x179);
+                                func_0884FAC4(D_089CC438, 0x17B);
                             }
                             break;
                         case 0x42:
                             if (func_09A9F888_lobby_task(self, 0x38C, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x17D);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
-                                func_0884FAC4((char *)D_089CC438, 0x177);
-                                func_0884FAC4((char *)D_089CC438, 0x179);
-                                func_0884FAC4((char *)D_089CC438, 0x17B);
+                                func_0884FAC4(D_089CC438, 0x17D);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x177);
+                                func_0884FAC4(D_089CC438, 0x179);
+                                func_0884FAC4(D_089CC438, 0x17B);
                             }
                             break;
                         case 0x45:
                             if (func_09A9F888_lobby_task(self, 0x388, 0x3) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1CA);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
-                                func_0884FAC4((char *)D_089CC438, 0x177);
-                                func_0884FAC4((char *)D_089CC438, 0x179);
-                                func_0884FAC4((char *)D_089CC438, 0x17B);
+                                func_0884FAC4(D_089CC438, 0x1CA);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x177);
+                                func_0884FAC4(D_089CC438, 0x179);
+                                func_0884FAC4(D_089CC438, 0x17B);
                             }
                             break;
                         case 0x46:
-                            func_0884FAC4((char *)D_089CC438, 0x171);
-                            func_0884FAC4((char *)D_089CC438, 0x172);
-                            func_0884FAC4((char *)D_089CC438, 0x173);
-                            func_0884FAC4((char *)D_089CC438, 0x175);
-                            func_0884FAC4((char *)D_089CC438, 0x177);
-                            func_0884FAC4((char *)D_089CC438, 0x179);
-                            func_0884FAC4((char *)D_089CC438, 0x17B);
-                            func_0884FAC4((char *)D_089CC438, 0x1CB);
+                            func_0884FAC4(D_089CC438, 0x171);
+                            func_0884FAC4(D_089CC438, 0x172);
+                            func_0884FAC4(D_089CC438, 0x173);
+                            func_0884FAC4(D_089CC438, 0x175);
+                            func_0884FAC4(D_089CC438, 0x177);
+                            func_0884FAC4(D_089CC438, 0x179);
+                            func_0884FAC4(D_089CC438, 0x17B);
+                            func_0884FAC4(D_089CC438, 0x1CB);
                             break;
                         case 0x47:
                             if (func_09A9F888_lobby_task(self, 0x388, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1CC);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
-                                func_0884FAC4((char *)D_089CC438, 0x177);
-                                func_0884FAC4((char *)D_089CC438, 0x179);
-                                func_0884FAC4((char *)D_089CC438, 0x17B);
-                                func_0884FAC4((char *)D_089CC438, 0x1CB);
+                                func_0884FAC4(D_089CC438, 0x1CC);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x177);
+                                func_0884FAC4(D_089CC438, 0x179);
+                                func_0884FAC4(D_089CC438, 0x17B);
+                                func_0884FAC4(D_089CC438, 0x1CB);
                             }
                             break;
                         case 0x48:
-                            func_0884FAC4((char *)D_089CC438, 0x171);
-                            func_0884FAC4((char *)D_089CC438, 0x172);
-                            func_0884FAC4((char *)D_089CC438, 0x173);
-                            func_0884FAC4((char *)D_089CC438, 0x175);
-                            func_0884FAC4((char *)D_089CC438, 0x177);
-                            func_0884FAC4((char *)D_089CC438, 0x179);
-                            func_0884FAC4((char *)D_089CC438, 0x17B);
-                            func_0884FAC4((char *)D_089CC438, 0x1CB);
-                            func_0884FAC4((char *)D_089CC438, 0x1CD);
+                            func_0884FAC4(D_089CC438, 0x171);
+                            func_0884FAC4(D_089CC438, 0x172);
+                            func_0884FAC4(D_089CC438, 0x173);
+                            func_0884FAC4(D_089CC438, 0x175);
+                            func_0884FAC4(D_089CC438, 0x177);
+                            func_0884FAC4(D_089CC438, 0x179);
+                            func_0884FAC4(D_089CC438, 0x17B);
+                            func_0884FAC4(D_089CC438, 0x1CB);
+                            func_0884FAC4(D_089CC438, 0x1CD);
                             break;
                         case 0x49:
                             if (func_09A9F888_lobby_task(self, 0x389, 0x1) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1CE);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
-                                func_0884FAC4((char *)D_089CC438, 0x177);
-                                func_0884FAC4((char *)D_089CC438, 0x179);
-                                func_0884FAC4((char *)D_089CC438, 0x17B);
-                                func_0884FAC4((char *)D_089CC438, 0x1CB);
-                                func_0884FAC4((char *)D_089CC438, 0x1CD);
+                                func_0884FAC4(D_089CC438, 0x1CE);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x177);
+                                func_0884FAC4(D_089CC438, 0x179);
+                                func_0884FAC4(D_089CC438, 0x17B);
+                                func_0884FAC4(D_089CC438, 0x1CB);
+                                func_0884FAC4(D_089CC438, 0x1CD);
                             }
                             break;
                         case 0x4a:
-                            func_0884FAC4((char *)D_089CC438, 0x171);
-                            func_0884FAC4((char *)D_089CC438, 0x172);
-                            func_0884FAC4((char *)D_089CC438, 0x173);
-                            func_0884FAC4((char *)D_089CC438, 0x175);
-                            func_0884FAC4((char *)D_089CC438, 0x177);
-                            func_0884FAC4((char *)D_089CC438, 0x179);
-                            func_0884FAC4((char *)D_089CC438, 0x17B);
-                            func_0884FAC4((char *)D_089CC438, 0x1CB);
-                            func_0884FAC4((char *)D_089CC438, 0x1CD);
-                            func_0884FAC4((char *)D_089CC438, 0x1CF);
+                            func_0884FAC4(D_089CC438, 0x171);
+                            func_0884FAC4(D_089CC438, 0x172);
+                            func_0884FAC4(D_089CC438, 0x173);
+                            func_0884FAC4(D_089CC438, 0x175);
+                            func_0884FAC4(D_089CC438, 0x177);
+                            func_0884FAC4(D_089CC438, 0x179);
+                            func_0884FAC4(D_089CC438, 0x17B);
+                            func_0884FAC4(D_089CC438, 0x1CB);
+                            func_0884FAC4(D_089CC438, 0x1CD);
+                            func_0884FAC4(D_089CC438, 0x1CF);
                             break;
                         case 0x4b:
                             if (func_09A9F888_lobby_task(self, 0x389, 0x5) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1D0);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
-                                func_0884FAC4((char *)D_089CC438, 0x177);
-                                func_0884FAC4((char *)D_089CC438, 0x179);
-                                func_0884FAC4((char *)D_089CC438, 0x17B);
-                                func_0884FAC4((char *)D_089CC438, 0x1CB);
-                                func_0884FAC4((char *)D_089CC438, 0x1CD);
-                                func_0884FAC4((char *)D_089CC438, 0x1CF);
+                                func_0884FAC4(D_089CC438, 0x1D0);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x177);
+                                func_0884FAC4(D_089CC438, 0x179);
+                                func_0884FAC4(D_089CC438, 0x17B);
+                                func_0884FAC4(D_089CC438, 0x1CB);
+                                func_0884FAC4(D_089CC438, 0x1CD);
+                                func_0884FAC4(D_089CC438, 0x1CF);
                             }
                             break;
                         case 0x43:
                             if (func_09A9F888_lobby_task(self, 0xE2, 0xA) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x17E);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
-                                func_0884FAC4((char *)D_089CC438, 0x177);
-                                func_0884FAC4((char *)D_089CC438, 0x179);
-                                func_0884FAC4((char *)D_089CC438, 0x17B);
+                                func_0884FAC4(D_089CC438, 0x17E);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x177);
+                                func_0884FAC4(D_089CC438, 0x179);
+                                func_0884FAC4(D_089CC438, 0x17B);
                             }
                             break;
                         case 0x4c:
                             if (func_09A9F888_lobby_task(self, 0xE4, 0x14) == 1) {
-                                func_0884FAC4((char *)D_089CC438, 0x1D1);
-                                func_0884FAC4((char *)D_089CC438, 0x171);
-                                func_0884FAC4((char *)D_089CC438, 0x172);
-                                func_0884FAC4((char *)D_089CC438, 0x173);
-                                func_0884FAC4((char *)D_089CC438, 0x175);
-                                func_0884FAC4((char *)D_089CC438, 0x177);
-                                func_0884FAC4((char *)D_089CC438, 0x179);
-                                func_0884FAC4((char *)D_089CC438, 0x17B);
-                                func_0884FAC4((char *)D_089CC438, 0x1CB);
-                                func_0884FAC4((char *)D_089CC438, 0x1CD);
-                                func_0884FAC4((char *)D_089CC438, 0x1CF);
+                                func_0884FAC4(D_089CC438, 0x1D1);
+                                func_0884FAC4(D_089CC438, 0x171);
+                                func_0884FAC4(D_089CC438, 0x172);
+                                func_0884FAC4(D_089CC438, 0x173);
+                                func_0884FAC4(D_089CC438, 0x175);
+                                func_0884FAC4(D_089CC438, 0x177);
+                                func_0884FAC4(D_089CC438, 0x179);
+                                func_0884FAC4(D_089CC438, 0x17B);
+                                func_0884FAC4(D_089CC438, 0x1CB);
+                                func_0884FAC4(D_089CC438, 0x1CD);
+                                func_0884FAC4(D_089CC438, 0x1CF);
                             }
                             break;
                         case 0x44:
-                            func_0884FAC4((char *)D_089CC438, 0x1C9);
-                            func_0884FAC4((char *)D_089CC438, 0x16F);
+                            func_0884FAC4(D_089CC438, 0x1C9);
+                            func_0884FAC4(D_089CC438, 0x16F);
                             break;
                         case 0x4d:
-                            func_0884FAC4((char *)D_089CC438, 0x1D2);
+                            func_0884FAC4(D_089CC438, 0x1D2);
                             func_09A7B178_lobby_task(self, 0x16);
                             func_088505E0(D_089CC438, 0x3A);
                             func_08850648(D_089CC438, 0x3A);

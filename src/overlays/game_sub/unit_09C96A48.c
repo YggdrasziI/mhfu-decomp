@@ -59,14 +59,8 @@ typedef struct Sub {
 } Sub;
 
 typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[9];
-    u8 state;
-    u8 step;
-    char pad2B[0xD];
-    s16 timer;
-    char pad3A[0x26];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     Sub sub;
 } Obj;
 
@@ -225,14 +219,14 @@ void func_09C96A48_game_sub(Obj *o) {
         }
     }
     if (i == n || s->tgt->b28 >= 2) {
-        o->state = 4;
-        o->step = 0;
+        o->base.unk29 = 4;
+        o->base.unk2A = 0;
         return;
     }
-    switch (o->step) {
+    switch (o->base.unk2A) {
     case 0:
-        o->step++;
-        o->timer = 10;
+        o->base.unk2A++;
+        o->base.unk38 = 10;
     case 1:
         {
             f32 ox;
@@ -241,9 +235,9 @@ void func_09C96A48_game_sub(Obj *o) {
             f32 sz;
 
             sz = s->pos.z;
-            oz = o->pos.z;
+            oz = o->base.unk10[2];
             sx = s->pos.x;
-            ox = o->pos.x;
+            ox = o->base.unk10[0];
             v.x = ox - sx;
             v.z = oz - sz;
         }
@@ -268,19 +262,19 @@ void func_09C96A48_game_sub(Obj *o) {
         } else {
             s->cur += st;
         }
-        o->pos.x = t->pos.x;
-        o->pos.z = t->pos.z;
-        if (--o->timer <= 0) {
-            o->timer = 10;
+        o->base.unk10[0] = t->pos.x;
+        o->base.unk10[2] = t->pos.z;
+        if (--o->base.unk38 <= 0) {
+            o->base.unk38 = 10;
         }
         if (t->b29 > 3) {
-            o->step++;
+            o->base.unk2A++;
             s->b61 = 1;
         }
         break;
     case 2:
         s->a50 = -0x4000;
-        vec_copy(&t->pos, &o->pos);
+        vec_copy(&t->pos, (Vec *)o->base.unk10);
         break;
     }
 }

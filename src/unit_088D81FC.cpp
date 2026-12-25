@@ -40,7 +40,7 @@ extern Info D_0899D198[];
 
 extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
-extern void func_088D8000(char *);
+extern void func_088D8000(Unk09A652A0 *);
 extern void func_088D81F0(UnkObj_A *);
 
 static inline bool is_own(char *obj) {
@@ -134,7 +134,7 @@ s32 func_088D839C(char *arg0, s16 arg1) {
         if (arg1 == *(u16 *)(arg0 + 0x686)) {
             func_088D81F0((UnkObj_A *)arg0);
             *(u16 *)(arg0 + 0x686) = func_088D7AD8((UnkObj_A *)arg0, 0x18, 2);
-            func_088D8000(arg0);
+            func_088D8000((Unk09A652A0 *)arg0);
         }
     }
     return 1;

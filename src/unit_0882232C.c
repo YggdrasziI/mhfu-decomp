@@ -31,7 +31,7 @@ extern char D_089385EC;
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
-extern void func_08821890(char *, s32);
+extern void func_08821890(Unk089CBBEC *, s32);
 extern void func_08821A10(Unk089CBBEC *, s32, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern int sprintf(char *, char *, ...);
@@ -52,7 +52,7 @@ void func_0882232C(Unk089CBBEC *arg0, u8 *arg1, s32 arg2, s32 arg3, u16 arg4, u1
 
     func_088915B0(D_08A631A8, x, y, 5, &D_08938478, func_0885151C(D_089CC438, D_089AC97E));
     n = 3;
-    func_08821890((char *)arg0, arg2);
+    func_08821890((Unk089CBBEC *)arg0, arg2);
     func_08821A10(arg0, arg2, arg3);
     if (arg1[0xB] == 4) {
         n++;

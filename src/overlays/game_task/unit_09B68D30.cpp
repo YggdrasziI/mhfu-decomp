@@ -25,7 +25,7 @@ extern s32 __ptmf_test(f32 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088DA398(UnkObj_A *, u8);
-extern void func_09B69058_game_task(char *, UnkObj_A *);
+extern void func_09B69058_game_task(Unk09C18FD0_502C *, UnkObj_A *);
 
 void func_09B68D30_game_task(Unk09C18FD0_502C *o) {
     UnkObj_A *e;
@@ -33,7 +33,7 @@ void func_09B68D30_game_task(Unk09C18FD0_502C *o) {
 
     e = func_088DCEBC(D_09A4F0C4, o->unk15);
     if (**(s16 **)&o->unk34 == 0x7E && o->unkD != 0x44) {
-        func_09B69058_game_task((char *)o, (UnkObj_A *)(char *)e);
+        func_09B69058_game_task(o, (UnkObj_A *)(char *)e);
     }
     if (e->unk33C != 0 || e->unk558 != 0) {
         o->unk1D += 1;

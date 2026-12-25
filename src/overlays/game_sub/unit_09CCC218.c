@@ -121,8 +121,8 @@ void func_09CCC218_game_sub(Obj *o) {
     m.m[10] = 2.0f;
     apply_rot_y(&m, ANG((u32)o->h3E));
     v3_set(&m.m[12], o->x, o->y, o->z);
-    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
-    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), *o->kind);
+    func_08862354(&m, o->base.unk2C + 0x10);
+    func_0886171C(o->base.unk2C, 0, o->base.unk30, *o->kind);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;
 }

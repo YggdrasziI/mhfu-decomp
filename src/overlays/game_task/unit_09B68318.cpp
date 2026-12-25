@@ -112,7 +112,7 @@ void func_09B68318_game_task(Unk09C18FD0_502C *o) {
     o->unk38 = 0;
     o->unk18 = e->unk29A;
     if (**(s16 **)&o->unk34 == 0x7E) {
-        func_09B69058_game_task(o, (UnkObj_A *)e);
+        func_09B69058_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)e);
     }
     switch (o->unkD) {
     case 0xB:

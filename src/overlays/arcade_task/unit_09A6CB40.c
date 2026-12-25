@@ -30,7 +30,7 @@ void func_09A6CB40_arcade_task(char *arg0, char *arg1, s32 arg2) {
     g = D_089CBBEC;
     g->unk534 = 0xB;
     func_08890E08(D_08A631A8, 2);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_08827918(D_089CBBEC, 0xF0, 0xDC, arg1, 0xE, 0x10);

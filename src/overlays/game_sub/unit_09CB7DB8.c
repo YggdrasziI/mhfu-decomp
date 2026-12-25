@@ -11,6 +11,8 @@
  * loads the first pair (0, -1 when there is no list). Names are hypotheses.
  */
 
+#include "unk_nodes.h"
+
 typedef signed char s8;
 typedef short s16;
 typedef int s32;
@@ -20,14 +22,15 @@ typedef struct Pair {
 } Pair;
 
 typedef struct Obj {
-    char pad0[0x62];
+    Unk09D19760_19030_0 base;
+    char pad58[0xA];
     s16 val;        /* 0x62 */
     s8 cur_a;       /* 0x64 */
     s8 cur_b;       /* 0x65 */
     s8 pos;         /* 0x66 */
-    char pad67;
+    char pad67[0x1];
     s8 idx;         /* 0x68 */
-    char pad69[0x74 - 0x69];
+    char pad69[0xB];
     Pair *list;     /* 0x74 */
 } Obj;
 

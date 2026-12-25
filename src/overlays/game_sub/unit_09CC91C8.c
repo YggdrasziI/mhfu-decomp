@@ -85,9 +85,9 @@ void func_09CC91C8_game_sub(Obj *o) {
     m.m[12] = ax;
     m.m[13] = ay;
     m.m[14] = az;
-    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
-    func_08862BB8(((char *)(o->base.unk2C)), (u16)frame, alpha);
-    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)frame);
+    func_08862354(&m, o->base.unk2C + 0x10);
+    func_08862BB8(o->base.unk2C, (u16)frame, alpha);
+    func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)frame);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;
     *D_089CC000 = 0xE7000000;

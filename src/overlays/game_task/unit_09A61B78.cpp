@@ -6,6 +6,7 @@
  * four: the original sets only $a0 before this call, and every four-argument
  * form adds code.
  */
+#include "unk_game.h"
 #include "unk_village.h"
 #include "unk_monsters.h"
 #include "unk_queue.h"
@@ -94,7 +95,7 @@ extern void func_088AB1A0(Unk09A1DAEC *);
 extern void func_088DD91C(Unk09A4F0D0 *);
 extern void func_08812264(Unk089CBBE0 *, u8);
 extern void func_09C19340(Unk09CFB798 *);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern s32 func_0884FE80(Unk089CC438 *, u16);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern s32 func_08850618(Unk089CC438 *, s32);
@@ -113,7 +114,7 @@ static inline void enter(void) {
 
     ((char *)g)[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
 }
 
 void func_09A61B78_game_task(Unk09A44C5C *arg0) {
@@ -199,17 +200,17 @@ void func_09A61B78_game_task(Unk09A44C5C *arg0) {
 
             if (n != h) {
                 if (n == 2 || n == 3 || n == 4 || n == 5 || n == 6 || n == 7 || n == 8 || n == 0xA || n == 0xB || n == 0xD) {
-                    func_0884FAC4((char *)p, 0xCB);
+                    func_0884FAC4((Unk089CC438 *)p, 0xCB);
                 }
             }
         }
         if ((u8)func_0884FE80(D_089CC438, 0x2BD9) == 1 && (u8)func_0884FB38(D_089CC438, 0x60) == 0) {
-            func_0884FAC4((char *)D_089CC438, 0x60);
+            func_0884FAC4(D_089CC438, 0x60);
             arg0->unk38 = 1;
             if ((u8)func_08850618(D_089CC438, 0x39) == 0) {
                 func_088505E0(D_089CC438, 0x39);
                 func_08850648(D_089CC438, 0x39);
-                func_0884FAC4((char *)D_089CC438, 0xCC);
+                func_0884FAC4(D_089CC438, 0xCC);
             }
         } else {
             arg0->unk38 = 0;

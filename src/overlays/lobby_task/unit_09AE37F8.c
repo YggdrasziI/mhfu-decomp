@@ -38,7 +38,7 @@ void func_09AE37F8_lobby_task(Unk09B22D70_A888 *o) {
 
     g->unk534 = 10;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     if (o->unk60 == 0) {
         func_09AE6698_lobby_task(o, 1);
         return;

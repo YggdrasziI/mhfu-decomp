@@ -92,7 +92,7 @@ extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_0887941C(Unk08A62CB4 *, s32, char *);
-extern char *func_0886BEA4(char *, s32);
+extern char *func_0886BEA4(Unk08A62C7C *, s32);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, s32);
 extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, s32, s32, u8, s32);
 extern char *func_08851528(Unk089CC438 *, u16);
@@ -109,7 +109,7 @@ void func_088775F0(Unk08A62CB4 *arg0) {
 
     ((char *)g)[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     func_08879488(arg0);
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0x10, 0x10);

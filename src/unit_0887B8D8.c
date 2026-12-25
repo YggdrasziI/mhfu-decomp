@@ -52,7 +52,7 @@ void func_0887B8D8(Unk08A62CB4 *arg0) {
 
     ((char *)g)[0x534] = 9;
     func_08890E08(D_08A631A8, 0);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     func_08832548(D_089CBBEC, 0);
     func_0882DCA0(D_089CBBEC, 0x18, 0x30, 0x1B0, 0xB0, 0xFF);
     func_08890E38(D_08A631A8, 0);

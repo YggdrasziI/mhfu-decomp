@@ -28,7 +28,7 @@ void func_0886BCD0(Unk08A62C7C *arg0) {
     Entry *e;
     s32 i;
 
-    e = (Entry *)((char *)arg0 + 0x74C);
+    e = (Entry *)(&arg0->unk74C);
     for (i = 0; i < 2; i++, e++) {
         switch (e->state) {
         case 0:

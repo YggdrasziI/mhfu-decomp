@@ -26,7 +26,7 @@ static inline void begin(void) {
 
     g->unk534 = 0xA;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     func_08890E38(D_08A631A8, 0);
 }
 

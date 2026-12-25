@@ -22,8 +22,8 @@ void func_09C6B060_game_sub(Unk09D19760_19030_0 *o) {
     PMF p = &Unk09D19760_19030_0::vfunc_20;
 
     if ((u8)(o->unk4C == p) == 1) {
-        if ((o->unk44) != 0 && (u8)func_08865BAC(o->unkC) == 1) {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(o->unk44), (o->unk44) + 0x10, 0);
+        if (o->unk44 != 0 && (u8)func_08865BAC((UnkObj_A *)o->unkC) == 1) {
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(o->unk44), o->unk44 + 0x10, 0);
         }
     }
 }

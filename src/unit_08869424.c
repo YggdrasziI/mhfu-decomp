@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between two functions still in assembly.
  * Its jump table (0x0893165C-0x089316DC) is linked from this unit.
  */
+#include "unk_quest.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -17,15 +18,10 @@ typedef struct {
     s8 unk1C;
 } Sub;
 
-typedef struct {
-    char unk0[0x68];
-    Sub *unk68;
-} T;
-
-void func_08869424(T *arg0) {
+void func_08869424(Unk08A62C7C *arg0) {
     s32 idx;
 
-    switch (arg0->unk68->unk1C) {
+    switch (((Sub *)arg0->unk68)->unk1C) {
     case 2:
     case 16:
         idx = 0;

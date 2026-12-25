@@ -100,9 +100,9 @@ void func_09CB6798_game_sub(Obj *o) {
     s = o->scale;
     vec_set(&scale, s, s, s, 0.0f);
     vec_set(&rot, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h6E / 65536.0f / 360.0f), 0.0f, 0.0f);
-    func_08861E9C(&scale, &rot, (V3 *)(f32 *)o->base.unk10, 2, &m);
+    func_08861E9C(&scale, &rot, (V3 *)(f32 *)(f32 *)o->base.unk10, 2, &m);
     func_08862354(&m, (char *)((Mdl *)(o->base.unk2C)) + 0x10);
     func_08862800((char *)((Mdl *)(o->base.unk2C)), o->h62, o->b88, o->b89, o->b8A);
     func_088629DC((char *)((Mdl *)(o->base.unk2C)), o->h62, o->b88, o->b89, o->b8A);
-    func_0886171C((char *)((Mdl *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)o->h62);
+    func_0886171C((char *)((Mdl *)(o->base.unk2C)), 0, o->base.unk30, (u8)o->h62);
 }

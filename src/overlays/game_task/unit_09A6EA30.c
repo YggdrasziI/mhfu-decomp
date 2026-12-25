@@ -65,7 +65,7 @@ void func_09A6EA30_game_task(char *arg0) {
         p = D_089CBBEC;
         ((char *)p)[0x534] = 9;
         func_08890E08(D_08A631A8, 0);
-        func_08825DA8(p);
+        func_08825DA8((Unk089CBBEC *)p);
         func_08832940(D_089CBBEC, (s16)out.x, (s16)out.y, 0xF0FF0000);
     }
 }

@@ -97,11 +97,11 @@ void func_09CBA158_game_sub(Obj *o, Obj2 *b) {
     scale.z = scale.y = scale.x = e->scale;
     func_08861E9C(&scale, &rot, &b->pos, 6, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_088629DC(((char *)(o->base.unk2C)), 0x49, 0xFF, 0xFF, 0xFF);
+    func_088629DC(o->base.unk2C, 0x49, 0xFF, 0xFF, 0xFF);
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
-    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), 0x49);
+    func_08862354(&m, o->base.unk2C + 0x10);
+    func_0886171C(o->base.unk2C, 0, o->base.unk30, 0x49);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;
 }

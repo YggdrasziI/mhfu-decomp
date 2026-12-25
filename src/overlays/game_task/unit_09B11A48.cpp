@@ -49,7 +49,7 @@ struct VObj {
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 void func_08865E40(UnkObj_A *);
-void func_08873554(char *, char *);
+void func_08873554(Unk08A62C7C *, char *);
 void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
 void func_09B11A48_game_task(Unk09AC46B0 *p) {
@@ -70,7 +70,7 @@ void func_09B11A48_game_task(Unk09AC46B0 *p) {
         break;
     case 1:
         if (p->unk6DB != 0) {
-            func_08873554((char *)D_08A62C7C, (char *)D_08A62C7C->unk4B8);
+            func_08873554(D_08A62C7C, (char *)D_08A62C7C->unk4B8);
             if ((u16)(D_08A62C7C->unk404[19] - D_08A62C7C->unk4B8[19]) >= p->unk492) {
                 ((VObj *)(UnkObj_A *)p)->vfunc_88(2, 0xF, 4);
             }

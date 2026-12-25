@@ -89,7 +89,7 @@ void func_09C98900_game_sub(Unk09D19760_19030_0 *o) {
     case 0:
         o->unk3A = func_088900C4(D_08A631A0, 1);
     case 1:
-        m = func_08865F68(o->unkC, 10);
+        m = func_08865F68((UnkObj_A *)o->unkC, 10);
         off.y = 50.0f;
         off.z = 25.0f;
         off.x = 0.0f;
@@ -102,7 +102,7 @@ void func_09C98900_game_sub(Unk09D19760_19030_0 *o) {
         if ((o->unkC) == 0) {
             break;
         }
-        m = func_08865F68(o->unkC, 11);
+        m = func_08865F68((UnkObj_A *)o->unkC, 11);
         off.x = -26.4f;
         off.y = 2.8f;
         off.z = 7.7f;
@@ -116,7 +116,7 @@ void func_09C98900_game_sub(Unk09D19760_19030_0 *o) {
     case 7:
         break;
     case 5:
-        m = func_08865F68(o->unkC, 0x14);
+        m = func_08865F68((UnkObj_A *)o->unkC, 0x14);
         off.y = 40.0f;
         off.x = 0.0f;
         off.z = 0.0f;
@@ -128,7 +128,7 @@ void func_09C98900_game_sub(Unk09D19760_19030_0 *o) {
         o->unk2A = (u16)func_088900C4(D_08A631A0, 1) & 3;
         break;
     case 6:
-        m = func_08865F68(o->unkC, 0x12);
+        m = func_08865F68((UnkObj_A *)o->unkC, 0x12);
         off.x = -8.0f;
         off.z = 70.0f;
         off.y = 0.0f;
@@ -138,7 +138,7 @@ void func_09C98900_game_sub(Unk09D19760_19030_0 *o) {
         o->unk10[2] = m->r[3].z + off.z;
         break;
     case 8:
-        m = func_08865F68(o->unkC, 0x14);
+        m = func_08865F68((UnkObj_A *)o->unkC, 0x14);
         off.y = 40.0f;
         off.x = 0.0f;
         off.z = 0.0f;

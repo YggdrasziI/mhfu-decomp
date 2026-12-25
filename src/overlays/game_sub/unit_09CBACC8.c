@@ -115,16 +115,16 @@ void func_09CBACC8_game_sub(Obj *o) {
     m.m[10] = 1.25f;
     mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
     v3_set(&m.m[12], o->pos[0], o->pos[1], o->pos[2]);
-    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
-    func_08862800(((char *)(o->base.unk2C)), o->part->h14, 0xFF, 0xFF, 0xFF);
-    func_088629DC(((char *)(o->base.unk2C)), o->part->h14, 0xFF, 0xFF, 0xFF);
+    func_08862354(&m, o->base.unk2C + 0x10);
+    func_08862800(o->base.unk2C, o->part->h14, 0xFF, 0xFF, 0xFF);
+    func_088629DC(o->base.unk2C, o->part->h14, 0xFF, 0xFF, 0xFF);
     a = (u32)(255.0f * o->alpha);
     if (o->base.unk28 & 1) {
         *D_089CC000 = 0xE0000000 | (a << 16) | (a << 8) | a;
         D_089CC000++;
-        func_088629DC(((char *)(o->base.unk2C)), o->part->h14, a, a, a);
+        func_088629DC(o->base.unk2C, o->part->h14, a, a, a);
     } else {
-        func_08862BB8(((char *)(o->base.unk2C)), o->part->h14, a);
+        func_08862BB8(o->base.unk2C, o->part->h14, a);
     }
     f = 0.0f;
     n = o->part->h16;
@@ -133,7 +133,7 @@ void func_09CBACC8_game_sub(Obj *o) {
         *D_089CC000 = (*(u32 *)&f >> 8) | 0x4A000000;
         D_089CC000++;
     }
-    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), o->part->h14);
+    func_0886171C(o->base.unk2C, 0, o->base.unk30, o->part->h14);
     *D_089CC000 = 0x4A000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

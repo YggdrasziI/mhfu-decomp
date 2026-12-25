@@ -37,7 +37,7 @@ extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
-extern void func_088FC088(Unk09A5242C *, s32, s32, char *, s32);
+extern void func_088FC088(Unk09A5242C *, s32, s32, Unk089CC438_4A58 *, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 
 void func_088FAB0C(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
@@ -50,7 +50,7 @@ void func_088FAB0C(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
     temp = D_089CBBEC;
     temp->unk534 = 0xD;
     func_08890E08(D_08A631A8, 4);
-    func_08825DA8(temp);
+    func_08825DA8((Unk089CBBEC *)temp);
     func_0882DCB0(D_089CBBEC, 0x10, 0x28, 0x1C0, 0xD8, 0xFF, D_089B81F8[arg2]);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
@@ -69,14 +69,14 @@ void func_088FAB0C(Unk09A5242C *arg0, Unk089CC438_4A58 *arg1, s32 arg2) {
         }
         if (shown >= first) {
             if (shown < first + 9) {
-                func_088FC088(arg0, 0x26, (shown - first) * 0x12 + 0x44, (char *)arg1, i);
+                func_088FC088(arg0, 0x26, (shown - first) * 0x12 + 0x44, (Unk089CC438_4A58 *)arg1, i);
             }
         }
         shown++;
     }
     if (shown == 0) {
         if (arg0->unk10 == 0) {
-            func_088FC088(arg0, 0x26, 0x44, (char *)arg1, 0);
+            func_088FC088(arg0, 0x26, 0x44, (Unk089CC438_4A58 *)arg1, 0);
         }
     }
     if (shown > 9) {

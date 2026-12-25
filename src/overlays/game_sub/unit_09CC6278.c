@@ -123,7 +123,7 @@ void func_09CC6278_game_sub(Obj *o) {
     rot_z(&m, ANG(o->h38));
     v3_set(&m.m[12], o->x, o->y, o->z);
     mul33(&m, &m, b);
-    func_08862354(&m, ((char *)(o->base.unk2C)) + 0x10);
+    func_08862354(&m, o->base.unk2C + 0x10);
     if (o->h36 < 4) {
         c = (u32)(255.0f * (o->h36 / 4.0f));
     } else {
@@ -136,7 +136,7 @@ void func_09CC6278_game_sub(Obj *o) {
     if (o->h36 < 6) {
         mode++;
     }
-    func_0886171C(((char *)(o->base.unk2C)), 0, ((char *)(o->base.unk30)), (u8)mode);
+    func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)mode);
     *D_089CC000 = 0xE0FFFFFF;
     D_089CC000 += 1;
     *D_089CC000 = 0xDBFF8007;

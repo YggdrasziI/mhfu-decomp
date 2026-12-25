@@ -145,17 +145,6 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-typedef struct Obj {
-    char pad0[0x1E6];
-    u16 f1E6;
-    char pad1E8[0x1F4 - 0x1E8];
-    u32 f1F4;
-    char pad1F8[0x278 - 0x1F8];
-    u32 f278;
-    char pad27C[0x320 - 0x27C];
-    u16 f320;
-} Obj;
-
 extern Unk09D1A060 *D_09D1A060;
 
 extern u8 func_08865BAC(UnkObj_A *);
@@ -172,7 +161,7 @@ static inline void vec_from_xz(Vec *d, f32 x, f32 z, f32 ox, f32 oz) {
     d->w = 0.0f;
 }
 
-s8 func_09AA89C8_game_task(Obj *p) {
+s8 func_09AA89C8_game_task(Unk09A652A0 *p) {
     s16 i;
     u16 k;
     s32 a;
@@ -182,19 +171,19 @@ s8 func_09AA89C8_game_task(Obj *p) {
     if (func_08865BAC((UnkObj_A *)p) == 0) {
         return 0;
     }
-    if (p->f278 != 0) {
+    if (p->unk278 != 0) {
         for (i = 0; i < 10; i++) {
-            k = D_09D1A060->unk0[p->f1E6][i].unk0;
+            k = D_09D1A060->unk0[p->unk1E6][i].unk0;
             if (k == 0) {
                 break;
             }
-            vec_from_xz(&d, ((Vec *)D_09D1A060->unk0[p->f1E6][i].unk4)->x,
-                        ((Vec *)D_09D1A060->unk0[p->f1E6][i].unk4)->z, 0.0f, 0.0f);
+            vec_from_xz(&d, ((Vec *)D_09D1A060->unk0[p->unk1E6][i].unk4)->x,
+                        ((Vec *)D_09D1A060->unk0[p->unk1E6][i].unk4)->z, 0.0f, 0.0f);
             a = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f);
-            if ((k & 2) && (p->f278 & 0xE0000007)) {
+            if ((k & 2) && (p->unk278 & 0xE0000007)) {
                 t = a - 0x4000;
-                p->f1F4 = (u16)t;
-                p->f320 = t;
+                p->unk1F4 = (u16)t;
+                p->unk320 = t;
                 return 1;
             }
             if (k != 0) {

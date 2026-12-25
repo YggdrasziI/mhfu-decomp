@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB1218_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -14,7 +15,8 @@ extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 
 typedef struct Src {
-    char pad0[0x64];
+    Unk09D19760_19030_0 base;
+    char pad58[0xC];
     f32 f64;
 } Src;
 

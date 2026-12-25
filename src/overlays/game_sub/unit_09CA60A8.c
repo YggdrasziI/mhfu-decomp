@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA60A8_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -26,11 +27,6 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-typedef struct Owner {
-    char pad0[0x1E8];
-    u8 b1E8;
-} Owner;
-
 typedef struct Ent {
     u8 kind;
     char pad1[3];
@@ -51,7 +47,7 @@ typedef struct Ent {
 
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;
+    UnkObj_A *owner;
     Vec pos;
     u32 w20;
     char pad24[0x3A - 0x24];
@@ -69,8 +65,8 @@ extern s8 D_089AA1C8[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
-extern s32 func_08866284(Owner *);
-extern void func_09ACB3E0(Owner *, s32, s32, s32, u8, Vec *, s32);
+extern s32 func_08866284(UnkObj_A *);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, u8, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -100,7 +96,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 }
 
 void func_09CA60A8_game_sub(Obj *o, Ent *e) {
-    Owner *own;
+    UnkObj_A *own;
     Vec v;
 
     own = o->owner;
@@ -149,7 +145,7 @@ void func_09CA60A8_game_sub(Obj *o, Ent *e) {
         e->pos.z += v.z;
         e->f18 = (100.0f + 100.0f * func_088526B4(D_089CC438)) / D_09CF4E18_game_sub[e->kind];
         if ((o->h3A & 1) == 0) {
-            func_09ACB3E0(own, 0x18, D_089AA1C8[own->b1E8], func_08866284(o->owner),
+            func_09ACB3E0((UnkObj_A *)own, 0x18, D_089AA1C8[own->unk1E8], func_08866284((UnkObj_A *)o->owner),
                           (o->w20 & 0xFF000000) >> 24, &e->pos, 3);
         }
         o->h3A++;

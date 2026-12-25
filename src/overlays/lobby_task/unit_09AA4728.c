@@ -17,7 +17,7 @@ extern Unk089CC438 *D_089CC438;
 extern Rec D_0894F9C4[];
 extern Rec D_0895778C[];
 
-extern s32 func_08850704(char *, s32);
+extern s32 func_08850704(Unk089CC438 *, s32);
 extern s32 func_09AA65F8_lobby_task(Unk09B23698 *, u8, u16);
 
 u8 func_09AA4728_lobby_task(Unk09B23698 *o) {
@@ -31,7 +31,7 @@ u8 func_09AA4728_lobby_task(Unk09B23698 *o) {
     kind = eq->unk1;
     id = eq->unk2;
 
-    if ((u8)func_08850704((char *)D_089CC438, i) == 1) {
+    if ((u8)func_08850704(D_089CC438, i) == 1) {
         return 0xFF;
     }
     if (kind < 5) {

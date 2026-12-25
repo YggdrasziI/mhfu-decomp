@@ -36,7 +36,7 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A95C08_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern s32 func_0885C75C(Unk08A62C50 *, u16 *, s32, Ent *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A944B8_lobby_task(Unk09B22D70_12C64 *);
@@ -56,7 +56,7 @@ void func_09A941E8_lobby_task(Unk09B22D70_12C64 *arg0) {
             func_09A9F840_lobby_task((Unk09B22D70 *)m, 0xA, 0);
             *(s8 *)obj = 3;
         } else if (func_0884FB38(D_089CC438, 0x3C) == 0) {
-            func_0884FAC4((char *)D_089CC438, 0x3C);
+            func_0884FAC4(D_089CC438, 0x3C);
             func_09A9F840_lobby_task((Unk09B22D70 *)m, 0xC, 0);
             *(s8 *)obj = 5;
         } else {

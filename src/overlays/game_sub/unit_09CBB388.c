@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CBB388_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_camera.h"
 
 /* func_09CBB388_game_sub (game_sub.ovl, ULES01213)
@@ -54,7 +55,7 @@ typedef struct Area {
 } Area;
 
 typedef struct Obj {
-    char pad0[0x34];
+    Unk089BE1D0 base;
     Area *area;     /* 0x34 */
 } Obj;
 

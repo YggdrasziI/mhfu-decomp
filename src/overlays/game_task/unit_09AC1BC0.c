@@ -11,7 +11,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-extern s32 func_09AD82C8_game_task(char *p);
+extern s32 func_09AD82C8_game_task(UnkObj_A *p);
 extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
 extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 
@@ -27,7 +27,7 @@ u8 *func_09AC1BC0_game_task(Unk09AC46B0 *self, u8 *p) {
     case 0:
         cnt = *p;
         p += 3;
-        v = func_09AD82C8_game_task((char *)self);
+        v = func_09AD82C8_game_task((UnkObj_A *)self);
         for (i = 0; i < cnt; i++) {
             c = *p++;
             if (v == c) {

@@ -21,22 +21,22 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 
 s32 func_0889695C(signed char *arg0, Entry *p) {
     for (; p->id >= 0; p++) {
         if (p->level >= arg0[0x1111]) {
             if (p->level == arg0[0x1111] && func_0884FB38(D_089CC438, p->id) != 1) {
-                func_0884FAC4((char *)D_089CC438, p->id);
+                func_0884FAC4(D_089CC438, p->id);
                 arg0[0x1113] = p->unk4;
                 if (p->unk5 > 0) {
-                    func_0884FAC4((char *)D_089CC438, p->unk5 + 100);
+                    func_0884FAC4(D_089CC438, p->unk5 + 100);
                 }
                 if (p->unk6 > 0) {
-                    func_0884FAC4((char *)D_089CC438, p->unk6 + 100);
+                    func_0884FAC4(D_089CC438, p->unk6 + 100);
                 }
                 if (p->unk7 > 0) {
-                    func_0884FAC4((char *)D_089CC438, p->unk7 + 100);
+                    func_0884FAC4(D_089CC438, p->unk7 + 100);
                 }
                 return 1;
             }

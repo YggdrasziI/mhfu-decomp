@@ -23,8 +23,8 @@ void func_09D21F78_em75(Unk09D19760_19030_0 *o) {
     bool r = o->unk4C == pm;
 
     if (r == true) {
-        if ((u8)func_08865BAC(o->unkC) == 1 && *(u8 *)((char *)o + 0x420) != 0) {
-            char *p = (o->unk44);
+        if ((u8)func_08865BAC((UnkObj_A *)o->unkC) == 1 && *(u8 *)((char *)o + 0x420) != 0) {
+            char *p = o->unk44;
 
             func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 1);
         }

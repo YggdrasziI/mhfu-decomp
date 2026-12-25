@@ -24,7 +24,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 
 extern s32 func_08855410(Unk089CC438 *);
-extern int func_08856D60(char *o, u8 v);
+extern int func_08856D60(Unk089CC438 *o, u8 v);
 
 u32 func_0887E9AC(Unk08A62CB4 *arg0, u32 arg1, s32 arg2) {
     if (arg2 == 0) {
@@ -38,7 +38,7 @@ u32 func_0887E9AC(Unk08A62CB4 *arg0, u32 arg1, s32 arg2) {
             }
         }
     }
-    if (func_08856D60((char *)D_089CC438, 0x20) != 0) {
+    if (func_08856D60(D_089CC438, 0x20) != 0) {
         arg1 = arg1 * 150 / 100;
     }
     return arg1;

@@ -36,7 +36,7 @@ void func_09B9E4A0_game_task(Unk09C18FD0_502C *o) {
         break;
     }
     if (((char *)o->unk84) != 0) {
-        vec_copy((Vec *)((char *)o + 0x40), (Vec *)(((char *)o->unk84) + 0x20));
+        vec_copy((Vec *)(o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
         *(s32 *)(((char *)o->unk84) + 4) &= ~4;
     }
 }

@@ -24,7 +24,7 @@ extern u8 func_08855278(Unk089CC438 *, s32);
 extern void func_088551F0(Unk089CC438 *, s32);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_0884FAC4(char *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 
 void func_09A65578_lobby_task(Unk09B22D70_DAE0 *o) {
@@ -53,7 +53,7 @@ void func_09A65578_lobby_task(Unk09B22D70_DAE0 *o) {
                 func_08830728(D_089CBBEC, 7, 0x13, 0);
             }
             if (func_0884FB38(D_089CC438, 0xEC) == 0) {
-                func_0884FAC4((char *)D_089CC438, 0xEC);
+                func_0884FAC4(D_089CC438, 0xEC);
                 func_09A7B178_lobby_task(D_09B22D70_lobby_task, 0x13);
             }
         }

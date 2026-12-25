@@ -234,7 +234,7 @@ void func_09C67448_game_sub(Obj *arg0, Obj2 *arg1) {
     } else {
         col.w = e->col.w;
     }
-    func_08861D7C(((char *)(arg0->base.unk2C)), ((char *)(arg0->base.unk30)), &m, mode, k, col);
+    func_08861D7C(arg0->base.unk2C, arg0->base.unk30, &m, mode, k, col);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;

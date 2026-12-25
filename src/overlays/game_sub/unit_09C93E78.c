@@ -1,6 +1,8 @@
 /* unit_09C93E78: 0x09C93E78-0x09C93EA4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C93E78_game_sub.
  */
+#include "unk_nodes.h"
+
 /* unit_09C93E78: func_09C93E78_game_sub (game_sub.ovl, ULES01213)
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
@@ -22,7 +24,7 @@ static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
     }
 }
 
-void func_09C93E78_game_sub(char *p) {
-    vec_add((Vec *)(p + 0x10), (Vec *)(p + 0x70), (Vec *)(p + 0x10));
-    *(f32 *)(p + 0x74) += *(f32 *)(p + 0x94);
+void func_09C93E78_game_sub(Unk09D19760_19030_0 *p) {
+    vec_add((Vec *)((char *)p + 0x10), (Vec *)((char *)p + 0x70), (Vec *)((char *)p + 0x10));
+    *(f32 *)((char *)p + 0x74) += *(f32 *)((char *)p + 0x94);
 }

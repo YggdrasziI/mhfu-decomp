@@ -6,7 +6,7 @@
 
 typedef int s32;
 
-extern void func_08815964(s32);
+extern void func_08815964(Unk089CBBE4 *);
 
 static inline void vec_set(float *dst, float x, float y, float z, float w) {
     float *px = &x;
@@ -37,5 +37,5 @@ void func_088158D8(Unk089CBBE4 *arg0, float *arg1, float *arg2, float arg3) {
     vec_copy(arg0->unkB50, arg2);
     arg0->unkA8 = arg3;
     arg0->unkC = arg3;
-    func_08815964((s32)arg0);
+    func_08815964(arg0);
 }

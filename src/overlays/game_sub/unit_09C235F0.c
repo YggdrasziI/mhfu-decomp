@@ -93,7 +93,7 @@ void func_09C235F0_game_sub(Unk09CFBBC8 *arg0)
     p = D_089CBBEC;
     ((char *)p)[0x534] = 10;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(p);
+    func_08825DA8((Unk089CBBEC *)p);
     if (!(arg0->unk157 & 1)) {
         col[5] = 0;
         col[4] = 0;

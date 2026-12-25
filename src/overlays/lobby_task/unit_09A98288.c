@@ -103,7 +103,7 @@ void func_09A98288_lobby_task(Unk09B22D70 *p, char *a1) {
     g = D_089CBBEC;
     ((char *)g)[0x534] = 10;
     func_08890E08(D_08A631A8, 1);
-    func_08825DA8(g);
+    func_08825DA8((Unk089CBBEC *)g);
     n = 0;
     color = 0;
     if (p->unk12DA4[0].unk0 != 0) {

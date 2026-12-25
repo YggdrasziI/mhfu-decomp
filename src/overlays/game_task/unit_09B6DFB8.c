@@ -128,7 +128,7 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
 static inline char *get_a(Unk09D19760 *g) { return g->unk19040[0]; }
 static inline char *get_b(Unk09D19760 *g) { return g->unk19460[0]; }
 
-void func_09B6DFB8_game_task(char *o) {
+void func_09B6DFB8_game_task(Unk09C18FD0_502C *o) {
     Mtx m;
     Mtx half;
     char *mdl = get_a(D_09D19760);
@@ -138,11 +138,11 @@ void func_09B6DFB8_game_task(char *o) {
 
     for (i = 0; i < 2; i++) {
         mtx_identity(&m);
-        rot_x(&m, ANG(*(s32 *)(o + 0x90)));
-        rot_y(&m, ANG(*(s32 *)(o + 0x94)));
-        z = *(f32 *)(o + 0x48);
-        y = *(f32 *)(o + 0x44);
-        x = *(f32 *)(o + 0x40);
+        rot_x(&m, ANG(o->unk90[0]));
+        rot_y(&m, ANG(o->unk90[1]));
+        z = o->unk40[2];
+        y = o->unk40[1];
+        x = o->unk40[0];
         m.r[3].x = x;
         m.r[3].y = y;
         m.r[3].z = z;

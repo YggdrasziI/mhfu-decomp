@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB7FE0_game_sub.
  */
+#include "unk_nodes.h"
 #include "unk_main.h"
 
 /* func_09CB7FE0_game_sub (game_sub.ovl, ULES01213)
@@ -25,29 +26,24 @@ typedef struct {
 } __attribute__((aligned(16))) Vec;
 
 typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;        /* 0x10 */
-    u8 b20[4];
-    u8 b24;         /* 0x24 */
-    char pad25[3];
-    u8 b28;         /* 0x28 */
-    char pad29[0x60 - 0x29];
+    Unk09D19760_19030_0 base;
+    char pad58[0x8];
     s8 slot;        /* 0x60 */
-    char pad61[6];
+    char pad61[0x6];
     s8 dir;         /* 0x67 */
-    char pad68[2];
+    char pad68[0x2];
     s16 timer;      /* 0x6A */
     s16 h6C;        /* 0x6C */
     s16 angle;      /* 0x6E */
-    char pad70[0x84 - 0x70];
+    char pad70[0x14];
     f32 f84;        /* 0x84 */
 } Obj;
 
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Vec *D_09D1A0E8_game_sub;
-void func_09CB7F40_game_sub(Obj *o);
-void func_09CB7DB8_game_sub(Obj *o, s32 idx);
+void func_09CB7F40_game_sub(Unk09D19760_19030_0 *o);
+void func_09CB7DB8_game_sub(Unk09D19760_19030_0 *o, s32 idx);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -58,15 +54,15 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 void func_09CB7FE0_game_sub(Obj *o)
 {
-    func_09CB7F40_game_sub(o);
-    vec_copy(&o->pos, &D_09D1A0E8_game_sub[o->slot]);
+    func_09CB7F40_game_sub((Unk09D19760_19030_0 *)o);
+    vec_copy((Vec *)o->base.unk10, &D_09D1A0E8_game_sub[o->slot]);
     o->angle = 0;
     o->f84 = 20.0f;
-    o->b24 = 0;
-    o->b28 = 0;
+    o->base.unk24 = 0;
+    o->base.unk28 = 0;
     o->timer = (func_088900C4(D_08A631A0, 1) % 5 + 1) * 30;
     o->h6C = 30;
     o->dir = (s32)func_088900C4(D_08A631A0, 1) % 8;
     o->angle = (u16)o->dir << 13;
-    func_09CB7DB8_game_sub(o, 0);
+    func_09CB7DB8_game_sub((Unk09D19760_19030_0 *)o, 0);
 }

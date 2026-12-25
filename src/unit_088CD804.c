@@ -19,7 +19,7 @@ extern Unk08A62D90 *D_08A62D90;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern void func_08886098(Unk08A62D90 *o, u8 v);
-extern void func_0884FAC4(s32, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
 extern void func_088CDDAC(Unk09A4F06C *);
 extern void func_088DCDEC(Unk09A4F0C4 *);
@@ -30,7 +30,7 @@ s32 func_088CD804(Unk09A4F06C *arg0, Unk09A4F06C_4 *arg1) {
     func_08886098(D_08A62D90, 0);
     arg0->unk88 = 0;
     D_089CC438->unk422 = 0;
-    func_0884FAC4((s32) (char *)D_089CC438, arg1->unk1C->unk0);
+    func_0884FAC4((Unk089CC438 *)((char *)D_089CC438), arg1->unk1C->unk0);
     if (D_089CC438->unk480 != 0) {
         return 1;
     }
