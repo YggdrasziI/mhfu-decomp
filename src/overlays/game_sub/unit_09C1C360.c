@@ -26,7 +26,7 @@ s32 func_09C1C360_game_sub(Unk09CFB898 *p, s32 idx, s32 bit) {
     if (idx >= func_09C1B600_game_sub(p)) {
         return 0;
     }
-    g = *(char * volatile *)&(char *)D_089CC438;
+    g = (char *)*(Unk089CC438 * volatile *)&D_089CC438;
     b = *(s8 *)((char *)(idx * 0x70) + (s32)g + 0x6970A);
     return (b & (1 << bit)) != 0;
 }

@@ -12,6 +12,8 @@ typedef unsigned int u32;
 
 extern Unk08A62C7C *D_08A62C7C;
 
+extern void func_0886AD0C(Unk08A62C7C *, Unk09AC46B0 *);
+
 extern void func_09ADDE20_game_task(Unk09AC46B0 *p) {
     u8 v;
 

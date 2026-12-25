@@ -1565,6 +1565,15 @@ void func_09CA27F0_game_sub(Unk09D19760_19030_0 *p)
 } /* namespace u_27F0 */
 #pragma pop
 
+/* Types of the next functions, which call the same ones. */
+typedef struct V3 {
+    f32 x, y, z;
+} V3;
+
+typedef struct Mtx16 {
+    f32 m[16];
+} __attribute__((aligned(16))) Mtx16;
+
 /* ---- func_09CA2870_game_sub ---- */
 #pragma push
 namespace u_2870 {
@@ -1597,26 +1606,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
-typedef struct B4 {
-    u8 b0, b1, b2, b3;
-} B4;
-
-typedef union Col {
-    s32 w;
-    B4 c;
-} Col;
+typedef Mtx16 Mtx;
 
 typedef struct Part {
     s16 h0;
@@ -1657,7 +1647,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern s8 func_088DE060(Unk09A4F0D0 *, u8);
-extern f32 func_09CA5D20_game_sub(Obj *);
+extern f32 func_09CA5D20_game_sub(void *); /* the object */
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 
@@ -2059,26 +2049,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
-typedef struct B4 {
-    u8 b0, b1, b2, b3;
-} B4;
-
-typedef union Col {
-    s32 w;
-    B4 c;
-} Col;
+typedef Mtx16 Mtx;
 
 typedef struct Ent {
     u8 sub;
@@ -2124,7 +2095,6 @@ extern u16 *D_09CF5D28_game_sub[];
 extern s16 D_09CF4E18_game_sub[];
 extern s16 D_09CF5128_game_sub[];
 
-extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern s8 func_088DE060(Unk09A4F0D0 *, u8);
@@ -2854,7 +2824,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define RAD2U16(r) ((s32)(0.5f + 65536.0f * (r) / 6.2831855f) & 0xFFFF)
 
-extern f32 func_09CA5D20_game_sub(Obj *);
+extern f32 func_09CA5D20_game_sub(void *); /* the object */
 
 void func_09CA4EC0_game_sub(Obj *o, Ent *e, Ent *prev, Mtx *m, Vec *dir, s32 shift) {
     Vec d;

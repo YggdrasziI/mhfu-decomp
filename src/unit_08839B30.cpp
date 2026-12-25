@@ -69,6 +69,7 @@ s32 func_08839B30(Unk089CBBEC *arg0, s32 arg1) {
                 }
                 func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
                 break;
+            }
             case 1:
                 if ((u16)arg1 & 0x80) {
                     if (arg0->unk60A == 0) {
@@ -96,7 +97,6 @@ s32 func_08839B30(Unk089CBBEC *arg0, s32 arg1) {
                 func_08880760(D_08A62D8C, D_089CC438->unk6ADD9);
                 func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);
                 break;
-            }
             }
         }
         break;

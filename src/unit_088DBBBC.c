@@ -54,7 +54,7 @@ s32 func_088DBBBC(Unk09A4F0C4 *arg0, s32 arg1) {
     case 3:
     case 4:
     case 5:
-        a = func_0885187C((Unk089CC438 *)(*(char *volatile *) &(char *)D_089CC438), arg1, st);
+        a = func_0885187C(*(Unk089CC438 * volatile *)&D_089CC438, arg1, st);
         b = func_08851FEC(D_089CC438, arg1);
         c = func_088520A8((char *)D_089CC438, arg1);
         if ((u8) func_088DB4C8(arg0, arg1, rec[0x10], st, a, b, c, func_08851C3C((Unk089CC438 *)g, arg1, st)) == 1) {

@@ -59,7 +59,7 @@ void func_09A6AFF8_download_task(char *arg0, u8 arg1) {
     func_09A95BF0_download_task();
     func_09A96428_download_task();
     memset(D_09B8C6A8_download_task, 0, 0x2C);
-    G = D_09B8C6D8_download_task;
+    D_09AAD6E0_download_task = (Unk09AAD6E0 *)D_09B8C6D8_download_task;
     D_09AAD6E8_download_task = (Unk09AAD6E8 *)D_09B8C6A8_download_task;
     memset(D_09B8C628_download_task, 0, 0x80);
     func_09A6CD88_download_task();

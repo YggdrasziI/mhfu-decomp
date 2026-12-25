@@ -98,6 +98,7 @@ extern void func_08865E64(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABAEF0_game_task(UnkObj_A *);
 extern void func_09AF4288_game_task(Unk09AC46B0 *);
+extern s32 func_09AD4BD0_game_task(UnkObj_A *);
 
 static inline void mtx_rot(Mtx *m, Vec *r) {
     mtx_identity(m);

@@ -24,7 +24,7 @@ void func_09A7D420_lobby_task(Unk09B23690 *arg0) {
     for (i = 0; i < 7; i++) {
         arg0->unk0[i].unk0 = arg0->unk0[i + 1].unk0;
         arg0->unk0[i].unk4 = arg0->unk0[i + 1].unk4;
-        arg0->unk0[i].unk8 = arg0->unk0[i + 1].unk8;
+        *(Data *)arg0->unk0[i].unk8 = *(Data *)arg0->unk0[i + 1].unk8;
     }
     arg0->unk0[7].unk0 = 0;
     arg0->unk420 = 0;

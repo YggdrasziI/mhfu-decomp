@@ -63,7 +63,7 @@ void func_0884DBB8(Unk089CC434 *arg0) {
                     msg = 0x65;
                 }
                 if (sub != 0) {
-                    a = func_08851680((Unk089CC438 *)(*(char * volatile *)&(char *)D_089CC438), msg);
+                    a = func_08851680(*(Unk089CC438 * volatile *)&D_089CC438, msg);
                     sprintf(D_089CC020, a, func_08851680((Unk089CC438 *)p, sub));
                 } else {
                     sprintf(D_089CC020, func_08851680((Unk089CC438 *)p, msg), D_0899A170);
