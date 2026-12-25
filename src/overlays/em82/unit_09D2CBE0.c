@@ -1,5 +1,6 @@
 /* func_09D2CBE0_em82 (em82.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -89,23 +90,23 @@ static inline int is_flag(Unk09AC46B0 *p) {
 }
 
 void func_09D2CBE0_em82(Unk09AC46B0 *p) {
-    char *w = p->unk790;
+    Unk089BB5A0_790 *w = (Unk089BB5A0_790 *)p->unk790;
     f32 m[16] __attribute__((aligned(16)));
     UnkObj_A_80_110 *node;
 
     if ((p->unk4B9 == 0 && !is_flag(p)) ||
         p->unk2E4 < (s16)(p->unk41E * func_09AD84C0((UnkObj_A *)p))) {
-        if (*(u8 *)(w + 0x34) > 0) {
-            (*(u8 *)(w + 0x34))--;
+        if (w->unk34 > 0) {
+            (w->unk34)--;
         }
     } else if (!is_flag(p)) {
-        if (*(u8 *)(w + 0x34) < 30) {
-            (*(u8 *)(w + 0x34))++;
-        } else if (*(u8 *)(w + 0x34) > 30) {
-            (*(u8 *)(w + 0x34))--;
+        if (w->unk34 < 30) {
+            (w->unk34)++;
+        } else if (w->unk34 > 30) {
+            (w->unk34)--;
         }
-    } else if (*(u8 *)(w + 0x34) < 60) {
-        (*(u8 *)(w + 0x34))++;
+    } else if (w->unk34 < 60) {
+        (w->unk34)++;
     }
 
     mtx_identity(m);
@@ -113,7 +114,7 @@ void func_09D2CBE0_em82(Unk09AC46B0 *p) {
     m[12] = node->unk150[0].unk0[12];
     m[13] = node->unk150[0].unk0[13];
     m[14] = node->unk150[0].unk0[14];
-    rot_x(m, -0.5235988f + 0.017453292f * (f32)*(u8 *)(w + 0x34));
+    rot_x(m, -0.5235988f + 0.017453292f * (f32)w->unk34);
     mtx_copy((f32 *)func_0886421C(&p->unk80, 0x25)->unk150[0].unk0, m);
 
     mtx_identity(m);
@@ -121,8 +122,8 @@ void func_09D2CBE0_em82(Unk09AC46B0 *p) {
     m[12] = node->unk150[0].unk0[12];
     m[13] = node->unk150[0].unk0[13];
     m[14] = node->unk150[0].unk0[14];
-    rot_x(m, -0.2617994f + 0.008726646f * (f32)*(u8 *)(w + 0x34));
-    rot_y(m, 0.17453294f - 0.0058177644f * (f32)*(u8 *)(w + 0x34));
+    rot_x(m, -0.2617994f + 0.008726646f * (f32)w->unk34);
+    rot_y(m, 0.17453294f - 0.0058177644f * (f32)w->unk34);
     mtx_copy((f32 *)func_0886421C(&p->unk80, 0x26)->unk150[0].unk0, m);
 
     mtx_identity(m);
@@ -130,7 +131,7 @@ void func_09D2CBE0_em82(Unk09AC46B0 *p) {
     m[12] = node->unk150[0].unk0[12];
     m[13] = node->unk150[0].unk0[13];
     m[14] = node->unk150[0].unk0[14];
-    rot_x(m, -0.2617994f + 0.008726646f * (f32)*(u8 *)(w + 0x34));
-    rot_y(m, -0.17453294f + 0.0058177644f * (f32)*(u8 *)(w + 0x34));
+    rot_x(m, -0.2617994f + 0.008726646f * (f32)w->unk34);
+    rot_y(m, -0.17453294f + 0.0058177644f * (f32)w->unk34);
     mtx_copy((f32 *)func_0886421C(&p->unk80, 0x27)->unk150[0].unk0, m);
 }

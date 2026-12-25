@@ -1,5 +1,6 @@
 /* unit_09D1E560: module em55 (ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -11,13 +12,13 @@ extern f32 D_09D2A398_em55[][4];
 
 void func_09D1E560_em55(Unk09AC46B0 *p)
 {
-    f32 *v;
+    Unk089BEE08_790 *v;
     s32 i;
     f32 *t;
 
-    v = (f32 *)(p->unk790);
+    v = (Unk089BEE08_790 *)p->unk790;
     i = 0;
-    switch (*(s16 *)&p->unk790[8]) {
+    switch (((Unk089BEE08_790 *)p->unk790)->unk8) {
     case 0x3FE:
         if (func_08864408(86.0f, &p->unk80, 0)) {
             i = 1;
@@ -46,8 +47,8 @@ void func_09D1E560_em55(Unk09AC46B0 *p)
         break;
     }
     t = D_09D2A398_em55[i];
-    v[4] += (t[0] - v[4]) / 120.0f;
-    v[5] += (t[1] - v[5]) / 120.0f;
-    v[6] += (t[2] - v[6]) / 120.0f;
-    v[7] += (t[3] - v[7]) / 120.0f;
+    v->unk10 += (t[0] - v->unk10) / 120.0f;
+    v->unk14 += (t[1] - v->unk14) / 120.0f;
+    v->unk18 += (t[2] - v->unk18) / 120.0f;
+    v->unk1C += (t[3] - v->unk1C) / 120.0f;
 }

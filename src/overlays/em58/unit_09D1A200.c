@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1A200_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* em58 0x09D1A200: select the motion-curve state (+0x7CF) and reset its timer. */
 
@@ -12,64 +13,64 @@ typedef int s32;
 extern void func_08865E40(UnkObj_A *);
 
 void func_09D1A200_em58(Unk09AC46B0 *p, s32 a1) {
-    char *q = p->unk790;
+    Unk089BEF04_790 *q = (Unk089BEF04_790 *)p->unk790;
 
-    *(u8 *)((char *)p + 0x7D0) = 0;
-    *(u8 *)((char *)p + 0x7D1) = 0;
-    *(u8 *)((char *)p + 0x7D2) = 0;
-    *(u8 *)((char *)p + 0x7CF) = a1;
-    switch (*(u8 *)((char *)p + 0x7CF)) {
+    ((Unk089BEF04_790 *)p->unk790)->unk40 = 0;
+    ((Unk089BEF04_790 *)p->unk790)->unk41 = 0;
+    ((Unk089BEF04_790 *)p->unk790)->unk42 = 0;
+    ((Unk089BEF04_790 *)p->unk790)->unk3F = a1;
+    switch (((Unk089BEF04_790 *)p->unk790)->unk3F) {
     case 0:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     case 1:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     case 2:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     case 3:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     case 4:
-        *(u8 *)(q + 0x42) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk42 = 1;
+        q->unk3C = 0;
         break;
     case 5:
-        *(u8 *)(q + 0x42) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk42 = 1;
+        q->unk3C = 0;
         break;
     case 6:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     case 7:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     case 8:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     case 9:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     case 10:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     case 11:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     case 12:
-        *(u8 *)(q + 0x41) = 1;
-        *(s16 *)(q + 0x3C) = 0;
+        q->unk41 = 1;
+        q->unk3C = 0;
         break;
     }
     func_08865E40((UnkObj_A *)p);

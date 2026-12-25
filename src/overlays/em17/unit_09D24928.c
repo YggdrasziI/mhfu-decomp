@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D24928_em17.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D24928_em17: steps the byte state at +0x1D5 (four states): state 0
  * caps the float at +0x244 at -50, state 1 waits for the float at +0x204 to
@@ -13,11 +14,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Sub {
-    char pad00[0x40];
-    s32 v40[3]; /* 0x40 */
-} Sub;
-
 extern void func_09ABAEF0(UnkObj_A *o);
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC8DE0(UnkObj_A *o, s32 *q);
@@ -25,7 +21,7 @@ extern void func_08865E40(UnkObj_A *o);
 extern void func_09D1E7B8_em17(Unk09AC46B0 *o);
 
 void func_09D24928_em17(Unk09AC46B0 *o) {
-    Sub *sub = (Sub *)o->unk790;
+    Unk089BBB88_790 *sub = (Unk089BBB88_790 *)o->unk790;
 
     o->unk4B6 = 2;
     switch (o->unk1D5) {
@@ -39,11 +35,11 @@ void func_09D24928_em17(Unk09AC46B0 *o) {
             o->unk244 = -50.0f;
         }
         o->unk254 = -10.0f;
-        sub->v40[0] = 0;
-        sub->v40[2] = 0;
+        sub->unk40 = 0;
+        sub->unk48 = 0;
         break;
     case 1:
-        func_09AC8DE0((UnkObj_A *)o, sub->v40);
+        func_09AC8DE0((UnkObj_A *)o, &sub->unk40);
         if (o->unk204 <= o->unk2CC) {
             o->unk1D5++;
             o->unk204 = o->unk2CC;

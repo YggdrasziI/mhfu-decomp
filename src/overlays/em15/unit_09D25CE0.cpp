@@ -1,5 +1,6 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 /* unit_09D25CE0: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25CE0_em15.
@@ -65,13 +66,8 @@ typedef struct Vec3 {
 extern "C" void func_09ACD390(UnkObj_A *p, s32 a1, Vec3 *v, f32 f);
 extern "C" void func_09ACB610(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 
-typedef struct Sub {
-    char pad00[0x18];
-    u16 h18; /* 0x18 */
-} Sub;
-
 extern "C" void func_09D25CE0_em15(Unk09AC46B0 *p) {
-    Sub *sub = (Sub *)(p->unk790);
+    Unk089BBC84_790 *sub = (Unk089BBC84_790 *)p->unk790;
     u8 st;
     Vec3 v;
 
@@ -84,7 +80,7 @@ extern "C" void func_09D25CE0_em15(Unk09AC46B0 *p) {
         func_09AC5228((UnkObj_A *)p, 0x61, 0, 0);
         func_09AC73B0((UnkObj_A *)p, 1);
         func_09AD86F8((UnkObj_A *)p);
-        sub->h18 = 0;
+        sub->unk18 = 0;
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
@@ -119,7 +115,7 @@ extern "C" void func_09D25CE0_em15(Unk09AC46B0 *p) {
         v.y = 10.0f;
         v.z = 140.0f;
         func_09ACD390((UnkObj_A *)p, 0x22, &v, 1.6f);
-        if (++sub->h18 % 0x87 == 0) {
+        if (++sub->unk18 % 0x87 == 0) {
             func_09ACB610((UnkObj_A *)p, 0x59, 0x23, 0);
         }
     }

@@ -1,6 +1,7 @@
 /* func_09D1C778_em55 (em55.ovl, ULES01213) */
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -47,7 +48,7 @@ static inline u16 get_id(UnkObj_A *p) {
 }
 
 void func_09D1C778_em55(UnkObj_A *p, s32 a1) {
-    u8 *s = (u8 *)(p->unk790);
+    Unk089BEE08_790 *s = (Unk089BEE08_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -63,8 +64,8 @@ void func_09D1C778_em55(UnkObj_A *p, s32 a1) {
                 func_09D20400_em55(p, 0);
             } else {
                 if (p->unk6DB != 0) {
-                    if (get_id(p) == 0x1C && *s < 8) {
-                        *s = 8;
+                    if (get_id(p) == 0x1C && s->unk0 < 8) {
+                        s->unk0 = 8;
                     }
                 }
                 D_089CC438->unk419 |= 1;

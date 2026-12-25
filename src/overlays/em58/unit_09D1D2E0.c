@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1D2E0_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1D2E0_em58: adds to the angle at +0x1F4 the step, in degrees, of the
  * segment of key table idx that holds the current motion frame. Returns 2 when
@@ -18,26 +19,21 @@ typedef struct Key {
     s32 angle;
 } Key;
 
-typedef struct Motion {
-    char pad0[0x3C];
-    s16 frame;
-} Motion;
-
 extern Key *D_09D27540_em58[];
 
 s32 func_09D1D2E0_em58(Unk09AC46B0 *self, s32 idx) {
-    Motion *m;
+    Unk089BEF04_790 *m;
     s32 ret;
     s32 i;
     s32 step;
     s32 frame;
     Key *keys;
 
-    m = (Motion *)(self->unk790);
+    m = (Unk089BEF04_790 *)self->unk790;
     ret = 0;
     step = 0;
     keys = D_09D27540_em58[idx];
-    frame = m->frame;
+    frame = m->unk3C;
     if (frame != 0 && frame != 1) {
         i = 1;
         do {
@@ -47,7 +43,7 @@ s32 func_09D1D2E0_em58(Unk09AC46B0 *self, s32 idx) {
                 ret = 2;
                 break;
             } else if (keys[i].frame < 0) {
-                m->frame = 0;
+                m->unk3C = 0;
                 ret = 2;
                 break;
             } else {

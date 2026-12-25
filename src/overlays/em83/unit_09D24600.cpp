@@ -15,6 +15,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_records.h"
 
 extern "C" {
@@ -69,9 +70,9 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 void func_09D24600_em83(Unk09AC46B0 *o)
 {
-    s32 *w;
+    Unk089BB4A4_790 *w;
 
-    w = (s32 *)o->unk790;
+    w = (Unk089BB4A4_790 *)o->unk790;
     func_09AD8778(o, 3);
     switch (o->unk1D5) {
     case 0:
@@ -87,14 +88,14 @@ void func_09D24600_em83(Unk09AC46B0 *o)
         o->unk244 = (o->unk5D4 - o->unk204) / (f32)o->unk414 - o->unk254 * (f32)o->unk414 / 2.0f;
         o->unk248 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / (f32)o->unk414;
         func_09AC92B0(o, 1, D_09BB89B0[o->unk1E8].unk148);
-        w[8] = 0;
-        w[10] = 0;
+        w->unk20 = 0;
+        w->unk28 = 0;
         func_09ABAEF0(o);
         o->unk4B6 = 0;
         break;
     case 1:
-        w[9] = o->unk1F4;
-        func_09AC8DE0(o, &w[8]);
+        w->unk24 = o->unk1F4;
+        func_09AC8DE0(o, &w->unk20);
         if (o->unk204 >= o->unk2A0) {
             o->unk1D5++;
             o->unk280 = 2;
@@ -102,8 +103,8 @@ void func_09D24600_em83(Unk09AC46B0 *o)
         }
         break;
     case 2:
-        w[9] = o->unk1F4;
-        func_09AC8DE0(o, &w[8]);
+        w->unk24 = o->unk1F4;
+        func_09AC8DE0(o, &w->unk20);
         if (o->unk244 < 0.0f && o->unk204 < o->unk2CC) {
             o->unk1D5++;
             o->unk280 = 0;

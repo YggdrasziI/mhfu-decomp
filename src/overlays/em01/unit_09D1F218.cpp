@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1F218_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1F218_em01 (em01.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 2); C++ for the virtual call at vtable +0x88. */
@@ -22,7 +23,7 @@ void func_09D2EC88_em01(Unk09AC46B0 *p, u8 a);
 s32 func_09D2EFC8_em01(Unk09AC46B0 *p);
 
 void func_09D1F218_em01(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBE7C_790 *q = (Unk089BBE7C_790 *)p->unk790;
     s32 v;
 
     switch (p->unk1D5) {
@@ -32,24 +33,24 @@ void func_09D1F218_em01(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x5A, 0, 0);
         func_09D2EC88_em01(p, 9);
-        q[0x18] = 0;
+        q->unk18 = 0;
         break;
     case 1:
         v = p->unk1F0;
         if (v != 0) {
             if (v < 0x8000) {
-                p->unk1F0 = v - *(s32 *)(q + 0x50);
+                p->unk1F0 = v - q->unk50;
             } else {
-                p->unk1F0 = v + *(s32 *)(q + 0x50);
+                p->unk1F0 = v + q->unk50;
             }
             p->unk1F0 = *(u16 *)&p->unk1F0;
         }
         v = p->unk1F8;
         if (v != 0) {
             if (v < 0x8000) {
-                p->unk1F8 = v - *(s32 *)(q + 0x58);
+                p->unk1F8 = v - q->unk58;
             } else {
-                p->unk1F8 = v + *(s32 *)(q + 0x58);
+                p->unk1F8 = v + q->unk58;
             }
             p->unk1F8 = *(u16 *)&p->unk1F8;
         }

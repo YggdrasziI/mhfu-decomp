@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 /* func_09D1AC70_em07: per-animation frame events. Copies the animation id at
@@ -9,14 +10,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Sub {
-    char pad00[0x8];
-    s16 id;   /* 0x8 */
-    u8 b0A;   /* 0xA */
-    char pad0B[0x15 - 0xB];
-    u8 cnt;   /* 0x15 */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
@@ -36,13 +29,13 @@ static inline u8 frame_scaled(Unk09AC46B0 *p, f32 t) {
 }
 
 void func_09D1AC70_em07(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BE7F0_790 *s = (Unk089BE7F0_790 *)p->unk790;
 
-    if (p->unk324 != s->id) {
-        s->b0A = 0;
-        s->id = p->unk324;
+    if (p->unk324 != s->unk8) {
+        s->unkA = 0;
+        s->unk8 = p->unk324;
     }
-    switch (s->id) {
+    switch (s->unk8) {
     case 0x3e9:
         if (func_08864348(&p->unk80, 0, 4.0f)) {
             func_09B634B0(D_09C18FD0, p, 0x47, 0x26);
@@ -57,16 +50,16 @@ void func_09D1AC70_em07(Unk09AC46B0 *p) {
     case 0x3ea:
         func_09D211F0_em07(p, 0x92, 0x2);
         if (func_08864348(&p->unk80, 0, 146.0f)) {
-            func_09B64F30(D_09C18FD0, p, 0x4, s->cnt);
-            s->cnt++;
-            s->cnt &= 0x3;
+            func_09B64F30(D_09C18FD0, p, 0x4, s->unk15);
+            s->unk15++;
+            s->unk15 &= 0x3;
         }
         func_09D211F0_em07(p, 0xb2, 0x2);
         func_09D211F0_em07(p, 0x122, 0x2);
         if (func_08864348(&p->unk80, 0, 290.0f)) {
-            func_09B64F30(D_09C18FD0, p, 0x4, s->cnt);
-            s->cnt++;
-            s->cnt &= 0x3;
+            func_09B64F30(D_09C18FD0, p, 0x4, s->unk15);
+            s->unk15++;
+            s->unk15 &= 0x3;
         }
         func_09D211F0_em07(p, 0x17e, 0x2);
         if (func_08864348(&p->unk80, 0, 68.0f)) {
@@ -97,16 +90,16 @@ void func_09D1AC70_em07(Unk09AC46B0 *p) {
     case 0x3eb:
         func_09D211F0_em07(p, 0x2c, 0x2);
         if (func_08864348(&p->unk80, 0, 44.0f)) {
-            func_09B64F30(D_09C18FD0, p, 0x4, s->cnt);
-            s->cnt++;
-            s->cnt &= 0x3;
+            func_09B64F30(D_09C18FD0, p, 0x4, s->unk15);
+            s->unk15++;
+            s->unk15 &= 0x3;
         }
         func_09D211F0_em07(p, 0x9a, 0x2);
         func_09D211F0_em07(p, 0xf8, 0x2);
         if (func_08864348(&p->unk80, 0, 248.0f)) {
-            func_09B64F30(D_09C18FD0, p, 0x4, s->cnt);
-            s->cnt++;
-            s->cnt &= 0x3;
+            func_09B64F30(D_09C18FD0, p, 0x4, s->unk15);
+            s->unk15++;
+            s->unk15 &= 0x3;
         }
         func_09D211F0_em07(p, 0x16e, 0x2);
         if (func_08864348(&p->unk80, 0, 130.0f)) {

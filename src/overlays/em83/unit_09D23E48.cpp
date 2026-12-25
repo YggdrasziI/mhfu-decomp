@@ -3,17 +3,13 @@
  * C++ for the virtual calls.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
 typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
-
-struct Work {
-    char pad00[0x20];
-    s32 v20[3]; /* 0x20 */
-};
 
 extern "C" {
 extern void func_09ABAEF0(Unk09AC46B0 *);
@@ -25,7 +21,7 @@ extern s32 func_09D28EA0_em83(Unk09AC46B0 *p, u8 flag);
 }
 
 extern "C" void func_09D23E48_em83(Unk09AC46B0 *p) {
-    Work *w = (Work *)p->unk790;
+    Unk089BB4A4_790 *w = (Unk089BB4A4_790 *)p->unk790;
 
     p->unk4B6 = 2;
     switch (p->unk1D5) {
@@ -38,12 +34,12 @@ extern "C" void func_09D23E48_em83(Unk09AC46B0 *p) {
         p->unk250 = 0.0f;
         p->unk254 = -10.0f;
         p->unk258 = 0.0f;
-        w->v20[0] = 0;
-        w->v20[2] = 0;
+        w->unk20 = 0;
+        w->unk28 = 0;
         break;
     case 1:
-        w->v20[1] = p->unk1F4;
-        func_09AC8DE0(p, w->v20);
+        w->unk24 = p->unk1F4;
+        func_09AC8DE0(p, &w->unk20);
         if (p->unk204 >= p->unk2A0) {
             p->unk280 = 2;
         } else {

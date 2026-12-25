@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2FDD8_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -22,7 +23,7 @@ static inline s32 is_busy(Unk09AC46B0 *o) {
 }
 
 void func_09D2FDD8_em75(Unk09AC46B0 *p, s32 kind) {
-    char *q = p->unk790;
+    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
 
     if (p->unk299 == 9) {
         p->unk4B6 = 2;
@@ -40,12 +41,12 @@ void func_09D2FDD8_em75(Unk09AC46B0 *p, s32 kind) {
         p->unk250 = 0.0f;
         p->unk254 = -10.0f;
         p->unk258 = 0.0f;
-        *(s32 *)(q + 0x40) = 0;
-        *(s32 *)(q + 0x48) = 0;
+        q->unk40 = 0;
+        q->unk48 = 0;
         break;
     case 1:
-        *(s32 *)(q + 0x44) = p->unk1F4;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x40);
+        q->unk44 = p->unk1F4;
+        func_09AC8DE0((UnkObj_A *)p, (char *)&q->unk40);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
             p->unk204 = p->unk2CC;

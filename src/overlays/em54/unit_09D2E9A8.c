@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2E9A8_em54.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -11,10 +12,10 @@ extern void func_09D2EB98_em54(Unk09AC46B0 *p);
 extern void func_09D30F78_em54(Unk09AC46B0 *p);
 
 void func_09D2E9A8_em54(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BECA0_790 *s = (Unk089BECA0_790 *)p->unk790;
 
-    if (p->unk324 != *(s16 *)(s + 0x40)) {
-        *(s16 *)(s + 0x40) = p->unk324;
+    if (p->unk324 != s->unk40) {
+        s->unk40 = p->unk324;
     }
     switch (p->unk1E8) {
     case 0x36:

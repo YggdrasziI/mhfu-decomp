@@ -8,6 +8,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -57,7 +58,7 @@ void func_09D22698_em02(Unk09AC46B0 *p) {
     Vec out;
     Mtx m;
     Vec ang;
-    char *q = p->unk790;
+    Unk089BE6B0_790 *q = (Unk089BE6B0_790 *)p->unk790;
     u8 s = p->unk1D5;
 
     switch (s) {
@@ -71,7 +72,7 @@ void func_09D22698_em02(Unk09AC46B0 *p) {
     case 1:
         p->unk1F0 += 0x1A8;
         func_09D1F3D0_em02(p);
-        *(f32 *)(q + 0x10) -= p->unk248;
+        q->unk10 -= p->unk248;
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             p->unk280 = 2;
@@ -86,11 +87,11 @@ void func_09D22698_em02(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        *(s32 *)(q + 0x40) = p->unk1F0;
-        *(s32 *)(q + 0x44) = p->unk1F4;
-        *(s32 *)(q + 0x48) = 0;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x40);
-        *(f32 *)(q + 0x10) -= p->unk248;
+        q->unk40 = p->unk1F0;
+        q->unk44 = p->unk1F4;
+        q->unk48 = 0;
+        func_09AC8DE0((UnkObj_A *)p, (char *)&q->unk40);
+        q->unk10 -= p->unk248;
         if (p->unk204 <= p->unk2CC + D_09D28D00_em02) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x27, 0, 0);
@@ -101,17 +102,17 @@ void func_09D22698_em02(Unk09AC46B0 *p) {
         if ((u8)func_08864408(15.0f, &p->unk80, 0) == 0) {
             p->unk1F0 -= 0x6A2;
         }
-        *(s32 *)(q + 0x40) = p->unk1F0;
-        *(s32 *)(q + 0x44) = p->unk1F4;
-        *(s32 *)(q + 0x48) = 0;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x40);
-        *(f32 *)(q + 0x10) -= p->unk248;
+        q->unk40 = p->unk1F0;
+        q->unk44 = p->unk1F4;
+        q->unk48 = 0;
+        func_09AC8DE0((UnkObj_A *)p, (char *)&q->unk40);
+        q->unk10 -= p->unk248;
         if (p->unk204 < p->unk2CC) {
-            *(s32 *)(q + 0x40) = 0;
+            q->unk40 = 0;
             v.x = (p->unk2CC - p->unk204) / 3.0f;
             v.y = 0.0f;
             v.z = 0.0f;
-            func_09D22C58_em02(&ang.x, (u16 *)(q + 0x40));
+            func_09D22C58_em02(&ang.x, (u16 *)&q->unk40);
             func_09D22C40_em02(m.m);
             func_09D22B90_em02(m.m, m.m, ang.y);
             func_09D22AE0_em02(m.m, m.m, ang.x);
@@ -412,7 +413,7 @@ void func_09D22F00_em02(Unk09AC46B0 *p) {
     Vec out;
     Mtx m;
     Vec ang;
-    char *q = p->unk790;
+    Unk089BE6B0_790 *q = (Unk089BE6B0_790 *)p->unk790;
     u8 s = p->unk1D5;
 
     switch (s) {
@@ -426,7 +427,7 @@ void func_09D22F00_em02(Unk09AC46B0 *p) {
     case 1:
         p->unk1F0 += 0x1A8;
         func_09D1F3D0_em02(p);
-        *(f32 *)(q + 0x10) -= p->unk248;
+        q->unk10 -= p->unk248;
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             p->unk280 = 2;
@@ -441,11 +442,11 @@ void func_09D22F00_em02(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        *(s32 *)(q + 0x40) = p->unk1F0;
-        *(s32 *)(q + 0x44) = p->unk1F4;
-        *(s32 *)(q + 0x48) = 0;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x40);
-        *(f32 *)(q + 0x10) -= p->unk248;
+        q->unk40 = p->unk1F0;
+        q->unk44 = p->unk1F4;
+        q->unk48 = 0;
+        func_09AC8DE0((UnkObj_A *)p, (char *)&q->unk40);
+        q->unk10 -= p->unk248;
         if (p->unk204 <= 1050.0f) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x27, 0, 0);
@@ -456,17 +457,17 @@ void func_09D22F00_em02(Unk09AC46B0 *p) {
         if ((u8)func_08864408(15.0f, &p->unk80, 0) == 0) {
             p->unk1F0 -= 0x6A2;
         }
-        *(s32 *)(q + 0x40) = p->unk1F0;
-        *(s32 *)(q + 0x44) = p->unk1F4;
-        *(s32 *)(q + 0x48) = 0;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x40);
-        *(f32 *)(q + 0x10) -= p->unk248;
+        q->unk40 = p->unk1F0;
+        q->unk44 = p->unk1F4;
+        q->unk48 = 0;
+        func_09AC8DE0((UnkObj_A *)p, (char *)&q->unk40);
+        q->unk10 -= p->unk248;
         if (p->unk204 < p->unk2CC) {
-            *(s32 *)(q + 0x40) = 0;
+            q->unk40 = 0;
             v.x = (p->unk2CC - p->unk204) / 3.0f;
             v.y = 0.0f;
             v.z = 0.0f;
-            func_09D22C58_em02(&ang.x, (u16 *)(q + 0x40));
+            func_09D22C58_em02(&ang.x, (u16 *)&q->unk40);
             func_09D22C40_em02(m.m);
             func_09D22B90_em02(m.m, m.m, ang.y);
             func_09D22AE0_em02(m.m, m.m, ang.x);

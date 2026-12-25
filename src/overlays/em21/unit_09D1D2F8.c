@@ -1,6 +1,7 @@
 /* func_09D1D2F8_em21 (em21.ovl, ULES01213) */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -30,7 +31,7 @@ extern void func_09D1D980_em21(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
 extern void func_09D1DD98_em21(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
 
 void func_09D1D2F8_em21(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
-    char *q = p->unk790;
+    Unk089BB990_790 *q = (Unk089BB990_790 *)p->unk790;
 
     if (p->unk6DB != 0) {
         func_09AD0FA8((UnkObj_A *)p);
@@ -92,7 +93,7 @@ void func_09D1D2F8_em21(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
             func_09AD7F48((UnkObj_A *)p, 2);
             break;
         case 0x11:
-            *(u8 *)(q + 0x7A) = 1;
+            q->unk7A = 1;
             break;
         }
         p->unk4B0 = 1.0f;

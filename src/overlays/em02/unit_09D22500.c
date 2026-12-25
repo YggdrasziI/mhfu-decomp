@@ -1,5 +1,6 @@
 /* func_09D22500_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -12,7 +13,7 @@ extern s32 func_09D1F3D0_em02(Unk09AC46B0 *p);
 extern void func_09D1FA78_em02(Unk09AC46B0 *p);
 
 void func_09D22500_em02(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BE6B0_790 *q = (Unk089BE6B0_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -30,8 +31,8 @@ void func_09D22500_em02(Unk09AC46B0 *p) {
         break;
     case 2:
         func_09D1F3D0_em02(p);
-        *(f32 *)(q + 0x10) -= p->unk248;
-        if (*(f32 *)(q + 0x10) <= 0.0f) {
+        q->unk10 -= p->unk248;
+        if (q->unk10 <= 0.0f) {
             p->unk1D5 += 1;
             ((char *)p)[0x280] = 0;
             p->unk204 = p->unk2CC;

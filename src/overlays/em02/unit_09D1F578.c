@@ -1,5 +1,6 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -34,13 +35,13 @@ extern s32 func_0886CC24(Unk08A62C7C *, Ent *, float *);
 void func_09D1F578_em02(Unk09AC46B0 *arg0) {
     Ent e;
     Vec pos;
-    char *p;
+    Unk089BE6B0_790 *p;
     s8 mode;
     s32 i;
     float *w;
     s8 *t;
 
-    p = arg0->unk790;
+    p = (Unk089BE6B0_790 *)arg0->unk790;
     if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
     } else {
@@ -125,6 +126,6 @@ void func_09D1F578_em02(Unk09AC46B0 *arg0) {
         pos.y = arg0->unk2CC;
         e.kind = 2;
         e.count = t[1];
-        p[i + 0x6C] = func_0886CC24(D_08A62C7C, &e, &pos.x);
+        p->unk6C[i] = func_0886CC24(D_08A62C7C, &e, &pos.x);
     }
 }

@@ -1,5 +1,6 @@
 /* func_09D1DD98_em21 (em21.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -18,10 +19,10 @@ void func_09D1DD98_em21(Unk09AC46B0 *o, s32 a1, u8 a2);
 
 void func_09D1DD98_em21(Unk09AC46B0 *o, s32 a1, u8 a2)
 {
-    char *q;
+    Unk089BB990_790 *q;
 
     o->unk4B0 = 1.0f;
-    q = o->unk790;
+    q = (Unk089BB990_790 *)o->unk790;
     switch ((u16)a1) {
     case 4:
     case 5:
@@ -36,7 +37,7 @@ void func_09D1DD98_em21(Unk09AC46B0 *o, s32 a1, u8 a2)
         break;
     case 1:
     case 10:
-        B(q, 0x13) = 1;
+        B((char *)q, 0x13) = 1;
         break;
     case 11:
         func_09AD9860(o, 1000.0f, -500.0f, 0);

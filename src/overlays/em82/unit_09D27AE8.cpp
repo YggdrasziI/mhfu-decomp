@@ -3,6 +3,7 @@
  * Same code as func_09D27A48_em20 (src/overlays/em20/unit_09D27A48.cpp) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 #pragma exceptions off
 typedef int s32;
@@ -28,11 +29,11 @@ void func_09AC9608(Unk09AC46B0 *o);
 void func_09D1D140_em82(Unk09AC46B0 *p);
 
 void func_09D27AE8_em82(Unk09AC46B0 *o) {
-    s32 *s;
+    Unk089BB5A0_790 *s;
     u8 st;
 
     o->unk2BA = 5;
-    s = (s32 *)o->unk790;
+    s = (Unk089BB5A0_790 *)o->unk790;
     func_09AC92B0(o, 0, 0);
     st = o->unk1D5;
     switch (st) {
@@ -45,12 +46,12 @@ void func_09D27AE8_em82(Unk09AC46B0 *o) {
             o->unk244 = -50.0f;
         }
         o->unk254 = -10.0f;
-        s[4] = 0;
-        s[6] = 0;
+        s->unk10 = 0;
+        s->unk18 = 0;
         break;
     case 1:
-        s[5] = o->unk1F4;
-        func_09AC8DE0(o, s + 4);
+        s->unk14 = o->unk1F4;
+        func_09AC8DE0(o, (s32 *)&s->unk10);
         if (o->unk204 <= o->unk2CC) {
             o->unk1D5++;
             o->unk204 = o->unk2CC;

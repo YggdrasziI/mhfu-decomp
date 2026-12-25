@@ -3,6 +3,7 @@
  * C++ for the virtual call.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma exceptions off
 
 typedef unsigned char u8;
@@ -10,13 +11,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-struct Sub {
-    char pad00[0x20];
-    s32 w20; /* 0x20 */
-    s32 w24; /* 0x24 */
-    s32 w28; /* 0x28 */
-};
 
 extern "C" {
 extern void func_09AD8778(Unk09AC46B0 *, s32);
@@ -30,7 +24,7 @@ extern void func_09D28560_em21(Unk09AC46B0 *, f32);
 }
 
 extern "C" void func_09D250B0_em21(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)(p->unk790);
+    Unk089BB990_790 *q = (Unk089BB990_790 *)p->unk790;
 
     func_09AD8778(p, 4);
     switch (p->unk1D5) {
@@ -42,13 +36,13 @@ extern "C" void func_09D250B0_em21(Unk09AC46B0 *p) {
         func_08865E40(p);
         p->unk244 = 60.0f;
         p->unk254 = -2.75f;
-        q->w20 = 0;
-        q->w28 = 0;
+        q->unk20 = 0;
+        q->unk28 = 0;
         p->unk523 = 1;
         break;
     case 1:
-        q->w24 = p->unk1F4;
-        func_09AC8CF8(p, &q->w20);
+        q->unk24 = p->unk1F4;
+        func_09AC8CF8(p, &q->unk20);
         if (p->unk204 > p->unk2A0) {
             p->unk280 = 2;
             p->unk1D5++;
@@ -56,8 +50,8 @@ extern "C" void func_09D250B0_em21(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        q->w24 = p->unk1F4;
-        func_09AC8DE0(p, &q->w20);
+        q->unk24 = p->unk1F4;
+        func_09AC8DE0(p, &q->unk20);
         if (p->unk204 <= p->unk2A0) {
             p->unk1D5++;
             p->unk280 = 4;
@@ -65,8 +59,8 @@ extern "C" void func_09D250B0_em21(Unk09AC46B0 *p) {
         }
         break;
     case 3:
-        q->w24 = p->unk1F4;
-        func_09AC8DE0(p, &q->w20);
+        q->unk24 = p->unk1F4;
+        func_09AC8DE0(p, &q->unk20);
         if (p->unk204 < p->unk2A0) {
             p->unk1D5++;
             p->unk204 = p->unk2A0;

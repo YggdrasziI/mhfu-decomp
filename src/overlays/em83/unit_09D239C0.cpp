@@ -4,6 +4,7 @@
 /* func_09D239C0_em83 (em83.ovl, ULES01213): state machine on the byte at
  * +0x1D5; moves until the object is below the height at +0x2A0 or +0x2CC. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -22,9 +23,9 @@ void func_09D239C0_em83(Unk09AC46B0 *o);
 
 void func_09D239C0_em83(Unk09AC46B0 *o)
 {
-    s32 *w;
+    Unk089BB4A4_790 *w;
 
-    w = (s32 *)o->unk790;
+    w = (Unk089BB4A4_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -35,12 +36,12 @@ void func_09D239C0_em83(Unk09AC46B0 *o)
         o->unk250 = 0.0f;
         o->unk254 = -10.0f;
         o->unk258 = 0.0f;
-        w[8] = 0;
-        w[10] = 0;
+        w->unk20 = 0;
+        w->unk28 = 0;
         break;
     case 1:
-        w[9] = o->unk1F4;
-        func_09AC8DE0(o, &w[8]);
+        w->unk24 = o->unk1F4;
+        func_09AC8DE0(o, &w->unk20);
         if (o->unk204 >= o->unk2A0) {
             o->unk280 = 2;
         } else {

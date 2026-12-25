@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D26B30_em54.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -33,7 +34,7 @@ static inline f32 sin_v(f32 a) {
 }
 
 void func_09D26B30_em54(char *p, s32 kind) {
-    char *sub = p + 0x790;
+    Unk089BECA0_790 *sub = (Unk089BECA0_790 *)((char *)p + 0x790);
 
     switch (STATE(p)) {
     case 0:
@@ -48,8 +49,8 @@ void func_09D26B30_em54(char *p, s32 kind) {
                 STATE(p) += 1;
                 *(s32 *)(p + 0x414) = 1;
                 func_09AC5228((UnkObj_A *)p, 0x32, 0, 0);
-                *(s32 *)(sub + 0x24) = *(s32 *)(p + 0x1F4);
-                *(s32 *)(sub + 0x20) = 0;
+                sub->unk24 = *(s32 *)(p + 0x1F4);
+                sub->unk20 = 0;
             }
         }
         break;
@@ -57,9 +58,9 @@ void func_09D26B30_em54(char *p, s32 kind) {
         switch (kind) {
         case 1:
             *(s32 *)(p + 0x1F4) =
-                (s32)((f32)*(s32 *)(sub + 0x24) +
-                      8192.0f * sin_v(6.2831855f * ((f32)*(s32 *)(sub + 0x20) / 360.0f)));
-            *(s32 *)(sub + 0x20) += 5;
+                (s32)((f32)sub->unk24 +
+                      8192.0f * sin_v(6.2831855f * ((f32)sub->unk20 / 360.0f)));
+            sub->unk20 += 5;
         case 0:
             func_09D269E0_em54(p);
             break;

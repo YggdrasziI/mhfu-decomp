@@ -6,6 +6,7 @@
 /* func_09D25160_em83: six-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. Names are hypotheses. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -30,11 +31,11 @@ void func_09ACD390(Unk09AC46B0 *o, s32 a1, Vec *v, f32 f);
 void func_09D28420_em83(Unk09AC46B0 *o, s32 a1, s32 a2);
 
 void func_09D25160_em83(Unk09AC46B0 *obj) {
-    s32 *q;
+    Unk089BB4A4_790 *q;
     Vec v;
     Vec w;
 
-    q = (s32 *)obj->unk790;
+    q = (Unk089BB4A4_790 *)obj->unk790;
     func_09AD8778(obj, 2);
     switch (obj->unk1D5) {
     case 0:
@@ -45,13 +46,13 @@ void func_09D25160_em83(Unk09AC46B0 *obj) {
         func_08865E40(obj);
         obj->unk244 = 60.0f;
         obj->unk254 = -2.75f;
-        q[8] = 0;
-        q[10] = 0;
+        q->unk20 = 0;
+        q->unk28 = 0;
         func_09D28A78_em83(obj, 0);
         break;
     case 1:
-        q[9] = obj->unk1F4;
-        func_09AC8CF8(obj, q + 8);
+        q->unk24 = obj->unk1F4;
+        func_09AC8CF8(obj, (s32 *)&q->unk20);
         if (obj->unk204 > obj->unk2A0) {
             obj->unk280 = 2;
             obj->unk1D5++;
@@ -59,16 +60,16 @@ void func_09D25160_em83(Unk09AC46B0 *obj) {
         }
         break;
     case 2:
-        q[9] = obj->unk1F4;
-        func_09AC8DE0(obj, q + 8);
+        q->unk24 = obj->unk1F4;
+        func_09AC8DE0(obj, (s32 *)&q->unk20);
         if (obj->unk204 <= obj->unk2A0) {
             obj->unk1D5++;
             obj->unk280 = 4;
         }
         break;
     case 3:
-        q[9] = obj->unk1F4;
-        func_09AC8DE0(obj, q + 8);
+        q->unk24 = obj->unk1F4;
+        func_09AC8DE0(obj, (s32 *)&q->unk20);
         if (obj->unk204 < obj->unk2A0) {
             obj->unk1D5++;
             obj->unk410 &= ~2;

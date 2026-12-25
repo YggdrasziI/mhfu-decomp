@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D22000_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_ui.h"
 
 /* func_09D22000_em15 (em15.ovl, ULES01213) */
@@ -18,17 +19,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x14];
-    u16 h14;
-    char pad16[0x20 - 0x16];
-    s32 w20;
-    s32 w24;
-    s32 w28;
-    char pad2C[0x34 - 0x2C];
-    s32 w34;
-};
 
 struct Ent {
     char pad00[0x10];
@@ -78,16 +68,16 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 }
 
 void func_09D22000_em15(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BBC84_790 *s;
     Ent *t;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BBC84_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 2;
         o->unk410 &= ~2;
-        s->w34 = 0x100;
+        s->unk34 = 0x100;
         func_09AC5228(o, 0xF, 0, 0);
         func_08865E40(o);
         o->unk248 = 40.0f;
@@ -95,18 +85,18 @@ void func_09D22000_em15(Unk09AC46B0 *o) {
         o->unk5D0 = t->f10 / 2.0f;
         o->unk5D4 = t->f18;
         o->unk5D8 = t->f14 / 2.0f;
-        s->h14 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
-        o->unk1F4 = s->h14;
+        s->unk14 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk1F4 = s->unk14;
         break;
     case 1: {
         Vec a;
         Vec b;
         f32 d;
-        func_09AD9B50(o, s->w34, 0);
-        s->w20 = o->unk1F0;
-        s->w24 = o->unk1F4;
-        s->w28 = 0;
-        func_09AC8CF8(o, &s->w20);
+        func_09AD9B50(o, s->unk34, 0);
+        s->unk20 = o->unk1F0;
+        s->unk24 = o->unk1F4;
+        s->unk28 = 0;
+        func_09AC8CF8(o, &s->unk20);
         vec_copy((Vec *)&o->unk200, &a);
         vec_copy((Vec *)&o->unk5D0, &b);
         a.y = 0.0f;
@@ -121,11 +111,11 @@ void func_09D22000_em15(Unk09AC46B0 *o) {
         break;
     }
     case 2:
-        func_09AD9B50(o, s->w34, 0);
-        s->w20 = o->unk1F0;
-        s->w24 = o->unk1F4;
-        s->w28 = 0;
-        func_09AC8CF8(o, &s->w20);
+        func_09AD9B50(o, s->unk34, 0);
+        s->unk20 = o->unk1F0;
+        s->unk24 = o->unk1F4;
+        s->unk28 = 0;
+        func_09AC8CF8(o, &s->unk20);
         if ((u8)func_09C40040(o->unk29A, (Vec *)&o->unk200) == 0) {
             o->unk1D5++;
         }

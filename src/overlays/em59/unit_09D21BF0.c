@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D21BF0_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -15,7 +16,7 @@ extern s32 func_09D1D7D8_em59(Unk09AC46B0 *);
 extern void func_09D1DFE8_em59(Unk09AC46B0 *, u8);
 
 void func_09D21BF0_em59(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BF0D8_790 *q = (Unk089BF0D8_790 *)p->unk790;
     s32 v;
 
     switch (p->unk1D5) {
@@ -25,24 +26,24 @@ void func_09D21BF0_em59(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x10, 0, 0);
         func_09D1D540_em59(p, 2);
-        q[0x10] = 0;
+        q->unk10 = 0;
         break;
     case 1:
         v = p->unk1F0;
         if (v != 0) {
             if (v < 0x8000) {
-                p->unk1F0 = v - *(s32 *)(q + 0x40);
+                p->unk1F0 = v - q->unk40;
             } else {
-                p->unk1F0 = v + *(s32 *)(q + 0x40);
+                p->unk1F0 = v + q->unk40;
             }
             p->unk1F0 = *(u16 *)&p->unk1F0;
         }
         v = p->unk1F8;
         if (v != 0) {
             if (v < 0x8000) {
-                p->unk1F8 = v - *(s32 *)(q + 0x48);
+                p->unk1F8 = v - q->unk48;
             } else {
-                p->unk1F8 = v + *(s32 *)(q + 0x48);
+                p->unk1F8 = v + q->unk48;
             }
             p->unk1F8 = *(u16 *)&p->unk1F8;
         }

@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -23,7 +24,7 @@ extern u8 func_09D1CCA0_em40(Unk09AC46B0 *);
 extern void func_09D1CDC8_em40(Unk09AC46B0 *);
 
 void func_09D1F2D8_em40(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BB798_790 *q = (Unk089BB798_790 *)p->unk790;
     f32 v;
 
     switch (p->unk1D5) {
@@ -34,13 +35,13 @@ void func_09D1F2D8_em40(Unk09AC46B0 *p) {
         func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
         func_08865E40((UnkObj_A *)p);
         func_09D1C988_em40(p, 2);
-        q[0x18] = 0;
-        *(s32 *)(q + 0x44) = 0x100;
+        q->unk18 = 0;
+        q->unk44 = 0x100;
         break;
     case 1:
         if (func_08864408(&p->unk80, 0, 50.0f) != 0) {
             if (func_08864408(&p->unk80, 0, 114.0f) == 0) {
-                func_09AD9B50((UnkObj_A *)p, *(u16 *)(q + 0x44), 1);
+                func_09AD9B50((UnkObj_A *)p, (u16)q->unk44, 1);
             }
         }
         if (func_08864408(&p->unk80, 0, 30.0f)) {
@@ -64,10 +65,10 @@ void func_09D1F2D8_em40(Unk09AC46B0 *p) {
         }
         break;
     case 3:
-        *(s32 *)(q + 0x30) = 0;
-        *(s32 *)(q + 0x34) = p->unk1F4;
-        *(s32 *)(q + 0x38) = 0;
-        func_09AC8CF8((UnkObj_A *)p, q + 0x30);
+        q->unk30 = 0;
+        q->unk34 = p->unk1F4;
+        q->unk38 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk30);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x13, 0, 0);
@@ -78,7 +79,7 @@ void func_09D1F2D8_em40(Unk09AC46B0 *p) {
         break;
     case 4:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            *(s16 *)(q + 0x6) = 0x96;
+            q->unk6 = 0x96;
             p->unk1D5 += 1;
             func_09D1CDC8_em40(p);
         }

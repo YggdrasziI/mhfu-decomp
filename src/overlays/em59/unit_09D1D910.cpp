@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1D910_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -15,57 +16,57 @@ extern s32 func_09D1DAB0_em59(Unk09AC46B0 *p);
 extern s32 func_09D1DC88_em59(Unk09AC46B0 *p);
 
 void func_09D1D910_em59(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BF0D8_790 *q = (Unk089BF0D8_790 *)p->unk790;
     s32 kind;
 
-    if (--*(s16 *)((char *)p + 0x7EE) <= 0) {
-        *(s16 *)(q + 0x5E) = 0x384;
+    if (--((Unk089BF0D8_790 *)p->unk790)->unk5E <= 0) {
+        q->unk5E = 0x384;
     }
     kind = (u8)((Unk09AC46B0 *)(char *)p)->vfunc_64();
     if (kind == 1) {
-        if (*(u16 *)(q + 0x5C) == 0xFFFF) {
+        if (q->unk5C == 0xFFFF) {
             if (p->unk298 == 6 && p->unk299 == 0) {
-                *(u16 *)(q + 0x5C) = 1;
+                q->unk5C = 1;
             } else {
                 switch ((u8)func_09D1DAB0_em59(p)) {
                 case 0:
-                    *(u16 *)(q + 0x5C) = 0xFFFF;
+                    q->unk5C = 0xFFFF;
                     break;
                 case 2:
-                    if (*(u8 *)(q + 0x13) == 0) {
-                        *(u16 *)(q + 0x5C) = 1;
+                    if (q->unk13 == 0) {
+                        q->unk5C = 1;
                     }
-                    if (*(s16 *)(q + 0x5E) == 0x384) {
-                        *(u16 *)(q + 0x5C) = 1;
+                    if (q->unk5E == 0x384) {
+                        q->unk5C = 1;
                     }
                     break;
                 case 1:
-                    *(u16 *)(q + 0x5C) = 1;
+                    q->unk5C = 1;
                     break;
                 }
             }
         } else {
-            *(u16 *)(q + 0x5C) += 1;
-            if (*(u16 *)(q + 0x5C) >= 0x20) {
-                *(u16 *)(q + 0x5C) = 0xFFFF;
+            q->unk5C += 1;
+            if (q->unk5C >= 0x20) {
+                q->unk5C = 0xFFFF;
             }
         }
-        *(u8 *)(q + 0x13) = func_09D1DAB0_em59(p);
+        q->unk13 = func_09D1DAB0_em59(p);
     } else {
-        if (*(u8 *)(q + 0x13) == 2) {
+        if (q->unk13 == 2) {
             if ((u8)func_09D1DC88_em59(p) == 1) {
-                *(u16 *)(q + 0x5C) = 0xFFFF;
-            } else if (*(u16 *)(q + 0x5C) == 0xFFFF) {
-                *(u16 *)(q + 0x5C) = 0;
+                q->unk5C = 0xFFFF;
+            } else if (q->unk5C == 0xFFFF) {
+                q->unk5C = 0;
             }
         }
-        if (*(u16 *)(q + 0x5C) != 0xFFFF) {
-            *(u16 *)(q + 0x5C) += 1;
-            if (*(u16 *)(q + 0x5C) >= 0x20) {
-                *(u16 *)(q + 0x5C) = 0xFFFF;
+        if (q->unk5C != 0xFFFF) {
+            q->unk5C += 1;
+            if (q->unk5C >= 0x20) {
+                q->unk5C = 0xFFFF;
             }
         }
-        *(u8 *)(q + 0x13) = 0;
+        q->unk13 = 0;
     }
 }
 }

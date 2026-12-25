@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D33038_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 
@@ -16,13 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-struct Sub {
-    char pad00[0x9];
-    u8 b9; /* 0x9 */
-    char pad0A[0x40 - 0xA];
-    s32 v40[3]; /* 0x40 */
-};
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
@@ -42,11 +36,11 @@ void func_09D36B58_em75(Unk09AC46B0 *o, s32 a1, s32 a2);
 void func_09D26158_em75(Unk09AC46B0 *p, s16 a1, s32 a2);
 
 void func_09D33038_em75(Unk09AC46B0 *o) {
-    Sub *q;
+    Unk089BB69C_790 *q;
     u8 st;
 
     o->unk2BA = 5;
-    q = (Sub *)o->unk790;
+    q = (Unk089BB69C_790 *)o->unk790;
     func_09AC92B0(o, 0, 0);
     st = o->unk1D5;
     switch (st) {
@@ -57,7 +51,7 @@ void func_09D33038_em75(Unk09AC46B0 *o) {
         o->unk280 = 3;
         func_0886AB7C(D_08A62C7C, o);
         if (o->unk1E8 == 0x51 && (s32)((o->unk638 & 0x20) != 0) != 0) {
-            q->b9 = 1;
+            q->unk9 = 1;
         }
         break;
     case 1:

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D24F00_em20.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D24F00_em20: turns the angle at +0x1F0 towards a target
  * (mode 0: point of func_09AB9FC8, mode 1: 0xD000, mode 2: 0), with a
@@ -172,7 +173,7 @@ static inline void hsub(Vec *d, f32 ax, f32 az, f32 bx, f32 bz) {
 
 void func_09D24F00_em20(Unk09AC46B0 *p, s32 mode, f32 off) {
     u8 id;
-    char *q;
+    Unk089BBA8C_790 *q;
     s32 d;
     s32 cur;
     s32 lim;
@@ -181,7 +182,7 @@ void func_09D24F00_em20(Unk09AC46B0 *p, s32 mode, f32 off) {
     Vec v;
 
     id = p->unk542;
-    q = p->unk790;
+    q = (Unk089BBA8C_790 *)p->unk790;
     if (id == 0xFF) {
         return;
     }
@@ -206,7 +207,7 @@ void func_09D24F00_em20(Unk09AC46B0 *p, s32 mode, f32 off) {
     if (d < 0x8000) {
         cur = p->unk1F0;
         if (cur < 0x3000 || cur >= 0xD000) {
-            lim = *(s32 *)(q + 0x20);
+            lim = q->unk20;
             if (d <= lim) {
                 p->unk1F0 += d;
             } else {
@@ -216,7 +217,7 @@ void func_09D24F00_em20(Unk09AC46B0 *p, s32 mode, f32 off) {
     } else {
         cur = p->unk1F0;
         if (cur > 0xD000 || cur <= 0x3000) {
-            lim = *(s32 *)(q + 0x20);
+            lim = q->unk20;
             if (d >= 0x10000 - lim) {
                 p->unk1F0 -= 0x10000 - d;
             } else {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D26528_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -15,7 +16,7 @@ extern s32 func_09AD7708(UnkObj_A *p, u16 arg1);
 extern s32 func_09D1DC50_em59(Unk09AC46B0 *p);
 
 void func_09D26528_em59(Unk09AC46B0 *a0, s16 a1) {
-    char *w;
+    Unk089BF0D8_790 *w;
     s32 n;
     u8 *p;
     s32 i;
@@ -23,12 +24,12 @@ void func_09D26528_em59(Unk09AC46B0 *a0, s16 a1) {
 
     n = (u8)func_08862748(a0->unk50.unk0, a1);
     p = func_08862768(a0->unk50.unk0, a1, 0);
-    w = a0->unk790;
+    w = (Unk089BF0D8_790 *)a0->unk790;
     for (i = 0; i < n; i++, p++) {
         e = &a0->unk50.unk8[*p];
         e->unk0[3] = a0->unk230;
         if (a1 != 6 && a1 != 5 && a1 != 7) {
-            e->unk0[3] = *(u8 *)(w + 9);
+            e->unk0[3] = w->unk9;
         }
         switch (a1) {
         case 1:

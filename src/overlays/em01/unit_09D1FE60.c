@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -25,7 +26,7 @@ extern void func_09D2D120_em01(Unk09AC46B0 *);
 extern void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
 
 void func_09D1FE60_em01(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BBE7C_790 *s = (Unk089BBE7C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -39,8 +40,8 @@ void func_09D1FE60_em01(Unk09AC46B0 *p) {
         if (func_08864408(116.0f, &p->unk80, 0)) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x38, 0, 0);
-            *(s32 *)(s + 0x40) = *(s32 *)(s + 0x48) = 0;
-            *(s32 *)(s + 0x44) = p->unk1F4;
+            s->unk40 = s->unk48 = 0;
+            s->unk44 = p->unk1F4;
             func_08865E40((UnkObj_A *)p);
             p->unk248 = -12.0f;
         } else if (func_08864408(76.0f, &p->unk80, 0)) {
@@ -49,7 +50,7 @@ void func_09D1FE60_em01(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         p->unk244 += -2.0f;
         if (p->unk204 <= p->unk2CC) {
             if (p->unk1E8 == 0x25 || p->unk1E8 == 0x2A) {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D21580_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -23,17 +24,12 @@ extern void func_09D2EB80_em01(Unk09AC46B0 *, s32);
 extern void func_09D2A6F0_em01(Unk09AC46B0 *p, s32 frame, s32 arg2, s32 arg3);
 extern void func_09D1A3D0_em01(Unk09AC46B0 *, u8);
 
-typedef struct Sub {
-    char pad[0x54];
-    u16 h54;
-} Sub;
-
 static inline s32 is_set(Unk09AC46B0 *p, s32 i) {
     return (p->unk80.unk10[i].unk2C & 1) ? 1 : 0;
 }
 
 void func_09D21580_em01(Unk09AC46B0 *p) {
-    Sub *sub = (Sub *)(p->unk790);
+    Unk089BBE7C_790 *sub = (Unk089BBE7C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -45,7 +41,7 @@ void func_09D21580_em01(Unk09AC46B0 *p) {
         break;
     case 1:
         func_09D2A6F0_em01(p, 0x78, 0x20, 0x23);
-        func_09AD9B50(p, sub->h54, 2);
+        func_09AD9B50(p, (u16)sub->unk54, 2);
         func_09D2EFC8_em01(p);
         if (func_08864348(&p->unk80, 0, 60.0f)) {
             p->unk1D5++;
@@ -57,7 +53,7 @@ void func_09D21580_em01(Unk09AC46B0 *p) {
     case 2:
     case 3:
         func_09D2EFC8_em01(p);
-        func_09AD9B50(p, sub->h54, 2);
+        func_09AD9B50(p, (u16)sub->unk54, 2);
         if (func_08864348(&p->unk80, 0, 6.0f)) {
             func_09C7F280(p, 0x24, 1, 0);
             func_09C7F280(p, 0x24, 2, 0);

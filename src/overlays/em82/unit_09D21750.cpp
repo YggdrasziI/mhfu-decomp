@@ -4,6 +4,7 @@
  */
 /* func_09D21750_em82 (em20.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -19,15 +20,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct Sub {
-    char pad00[0x20];
-    s32 w20;
-    s32 w24;
-    s32 w28;
-    char pad2C[0x48 - 0x2C];
-    u8 b48;
-};
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -37,9 +29,9 @@ void func_09D22358_em82(Unk09AC46B0 *o, u8 a);
 u8 func_09D22558_em82(Unk09AC46B0 *o);
 
 void func_09D21750_em82(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BB5A0_790 *s;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BB5A0_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -47,22 +39,22 @@ void func_09D21750_em82(Unk09AC46B0 *o) {
         o->unk410 &= ~2;
         func_09AC5228(o, 0x5A, 0, 0);
         func_09D22358_em82(o, 9);
-        s->b48 = 0;
+        s->unk48 = 0;
         break;
     case 1:
         if (o->unk1F0 != 0) {
             if (o->unk1F0 < 0x8000) {
-                o->unk1F0 = o->unk1F0 - s->w20;
+                o->unk1F0 = o->unk1F0 - s->unk20;
             } else {
-                o->unk1F0 = o->unk1F0 + s->w20;
+                o->unk1F0 = o->unk1F0 + s->unk20;
             }
             o->unk1F0 = (u16)o->unk1F0;
         }
         if (o->unk1F8 != 0) {
             if (o->unk1F8 < 0x8000) {
-                o->unk1F8 = o->unk1F8 - s->w28;
+                o->unk1F8 = o->unk1F8 - s->unk28;
             } else {
-                o->unk1F8 = o->unk1F8 + s->w28;
+                o->unk1F8 = o->unk1F8 + s->unk28;
             }
             o->unk1F8 = (u16)o->unk1F8;
         }

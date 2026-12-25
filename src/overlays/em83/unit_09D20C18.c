@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20C18_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D20C18_em83: byte state at +0x1D5. State 0 advances, clears bit 1 of
  * the word at +0x410 and sets the speeds at +0x244, +0x248 and +0x254; state 1
@@ -21,7 +22,7 @@ extern void func_09AC8DE0(UnkObj_A *, char *);
 extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
 
 void func_09D20C18_em83(Unk09AC46B0 *o) {
-    char *p = o->unk790;
+    Unk089BB4A4_790 *p = (Unk089BB4A4_790 *)o->unk790;
     u8 st = o->unk1D5;
 
     switch (st) {
@@ -34,12 +35,12 @@ void func_09D20C18_em83(Unk09AC46B0 *o) {
         o->unk248 = 20.0f;
         o->unk244 = -2.0f;
         o->unk254 = -4.0f;
-        *(s32 *)(p + 0x20) = 0;
-        *(s32 *)(p + 0x28) = 0;
+        p->unk20 = 0;
+        p->unk28 = 0;
         break;
     case 1:
-        *(s32 *)(p + 0x24) = o->unk1F4;
-        func_09AC8DE0((UnkObj_A *)o, p + 0x20);
+        p->unk24 = o->unk1F4;
+        func_09AC8DE0((UnkObj_A *)o, (char *)&p->unk20);
         if (o->unk244 < -50.0f) {
             o->unk244 = -50.0f;
             *(s32 *)&o->unk254 = 0;

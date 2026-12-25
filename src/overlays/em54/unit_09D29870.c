@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D29870_em54.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 /* Scripted sequence: state machine on the byte at +0x1D5 (states 0 to 9,
@@ -17,11 +18,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[0x49];
-    u8 b49; /* 0x49 */
-} Sub;
 
 extern Unk089CC438 *D_089CC438;
 
@@ -71,7 +67,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 void func_09D29870_em54(Unk09AC46B0 *o) {
     f32 d;
-    Sub *s = (Sub *)o->unk790;
+    Unk089BECA0_790 *s = (Unk089BECA0_790 *)o->unk790;
 
     o->unk4B4 = 5;
     o->unk35E = 5;
@@ -82,7 +78,7 @@ void func_09D29870_em54(Unk09AC46B0 *o) {
         o->unk410 &= ~2;
         o->unk280 = 2;
         func_09AC5228((UnkObj_A *)o, 0xC, 0, 0);
-        s->b49 = 0;
+        s->unk49 = 0;
         func_08865E40((UnkObj_A *)o);
         o->unk248 = 80.0f;
         o->unk200 = 7146.0f;

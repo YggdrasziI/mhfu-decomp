@@ -7,6 +7,7 @@
  * search, a matching device, not evidence of the original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -26,19 +27,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x2];
-    s16 h02; /* 0x02 */
-    char pad04[0x3E - 0x4];
-    u8 b3E; /* 0x3E */
-    char pad3F[0x44 - 0x3F];
-    s8 b44; /* 0x44 */
-    char pad45;
-    s8 b46; /* 0x46 */
-    s8 b47; /* 0x47 */
-    u8 b48; /* 0x48 */
-};
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
@@ -98,26 +86,26 @@ static inline u16 conv_id(u16 id, s32 e) {
 }
 
 extern "C" void func_09D1FE08_em58(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BEF04_790 *s = (Unk089BEF04_790 *)p->unk790;
     Vec buf;
     s32 out;
     s32 id;
 
-    if (s->b46 != -1) {
+    if (s->unk46 != -1) {
         func_09D1ADA0_em58(p, &buf);
-        func_0886CE4C(D_08A62C7C, s->b46, &buf);
-        s->b47 = func_0886CDF8(D_08A62C7C, s->b46);
-        if (s->b47 <= 0) {
-            func_0886CE10(D_08A62C7C, s->b46);
-            s->b46 = -1;
+        func_0886CE4C(D_08A62C7C, s->unk46, &buf);
+        s->unk47 = func_0886CDF8(D_08A62C7C, s->unk46);
+        if (s->unk47 <= 0) {
+            func_0886CE10(D_08A62C7C, s->unk46);
+            s->unk46 = -1;
         }
     }
     if (p->unk1E8 == 0x48) {
         p->unk4B6 = 2;
-    } else if (s->h02 != 0 && p->unk298 != 6 && p->unk6DB != 0) {
-        s->h02--;
-        if (s->h02 <= 0) {
-            s->h02 = 0x96;
+    } else if (s->unk2 != 0 && p->unk298 != 6 && p->unk6DB != 0) {
+        s->unk2--;
+        if (s->unk2 <= 0) {
+            s->unk2 = 0x96;
             func_09ACD758(p, 2, 0, 0);
         }
     }
@@ -150,8 +138,8 @@ extern "C" void func_09D1FE08_em58(Unk09AC46B0 *p) {
         if (p->unk280 == 0) {
             if (p->unk298 == 0 && p->unk299 == 2) {
                 p->vfunc_88(4, 8, 2);
-            } else if (s->b3E != 2) {
-                switch (s->b3E) {
+            } else if (s->unk3E != 2) {
+                switch (s->unk3E) {
                 case 0:
                     p->vfunc_88(4, 9, 2);
                     break;
@@ -160,7 +148,7 @@ extern "C" void func_09D1FE08_em58(Unk09AC46B0 *p) {
                     break;
                 }
             } else {
-                switch (s->b44) {
+                switch ((s8)s->unk44) {
                 case 0:
                     p->vfunc_88(4, 0, 2);
                     break;
@@ -175,9 +163,9 @@ extern "C" void func_09D1FE08_em58(Unk09AC46B0 *p) {
         } else if (p->unk298 == 2 && p->unk299 == 1) {
             p->vfunc_88(4, 0xD, 2);
         } else {
-            switch (s->b3E) {
+            switch (s->unk3E) {
             case 0:
-                switch (s->b44) {
+                switch ((s8)s->unk44) {
                 case 0:
                     p->vfunc_88(4, 3, 2);
                     break;
@@ -193,7 +181,7 @@ extern "C" void func_09D1FE08_em58(Unk09AC46B0 *p) {
                 p->vfunc_88(4, 3, 2);
                 break;
             case 2:
-                switch (s->b44) {
+                switch ((s8)s->unk44) {
                 case 0:
                     if (p->unk204 > 1100.0f + p->unk2CC) {
                         p->vfunc_88(4, 1, 2);
@@ -245,7 +233,7 @@ skip:
         func_09D204A0_em58(p);
         p->unk4B7 = 0;
     }
-    if (s->b48 != 0) {
+    if (s->unk48 != 0) {
         p->unk4C0 = 2;
     }
     if ((u8)func_09D21448_em58(p) == 1) {

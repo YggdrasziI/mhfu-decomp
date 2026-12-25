@@ -1,5 +1,6 @@
 /* func_09D1FC20_em21 (em21.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -17,7 +18,7 @@ extern void func_09AC8CF8(UnkObj_A *, char *);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 
 void func_09D1FC20_em21(Unk09AC46B0 *o) {
-    char *p = o->unk790;
+    Unk089BB990_790 *p = (Unk089BB990_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -30,10 +31,10 @@ void func_09D1FC20_em21(Unk09AC46B0 *o) {
         o->unk258 = 1.0f;
         break;
     case 1:
-        func_09ACF980((UnkObj_A *)o, p + 0x20, 0.0f, 0.0f);
-        *(s32 *)(p + 0x24) = o->unk1F4;
-        *(s32 *)(p + 0x28) = 0;
-        func_09AC8CF8((UnkObj_A *)o, p + 0x20);
+        func_09ACF980((UnkObj_A *)o, (char *)&p->unk20, 0.0f, 0.0f);
+        p->unk24 = o->unk1F4;
+        p->unk28 = 0;
+        func_09AC8CF8((UnkObj_A *)o, (char *)&p->unk20);
         if (o->unk248 >= 50.0f) {
             o->unk248 = 50.0f;
         }
@@ -46,10 +47,10 @@ void func_09D1FC20_em21(Unk09AC46B0 *o) {
         }
         break;
     case 2:
-        func_09ACF980((UnkObj_A *)o, p + 0x20, 0.0f, 0.0f);
-        *(s32 *)(p + 0x24) = o->unk1F4;
-        *(s32 *)(p + 0x28) = 0;
-        func_09AC8CF8((UnkObj_A *)o, p + 0x20);
+        func_09ACF980((UnkObj_A *)o, (char *)&p->unk20, 0.0f, 0.0f);
+        p->unk24 = o->unk1F4;
+        p->unk28 = 0;
+        func_09AC8CF8((UnkObj_A *)o, (char *)&p->unk20);
         if (o->unk248 >= 50.0f) {
             o->unk248 = 50.0f;
         }

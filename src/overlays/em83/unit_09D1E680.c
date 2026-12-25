@@ -3,6 +3,7 @@
  * Same code as func_09AE91D8_game_task (src/overlays/game_task/unit_09AE91D8.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
@@ -14,14 +15,14 @@ extern f32 *D_09D2EA48_em83[];
 
 s32 func_09D1E680_em83(Unk09AC46B0 *p) {
     f32 *tbl;
-    u8 *q;
+    Unk089BB4A4_790 *q;
     s32 ret;
     s32 i;
     f32 x;
     f32 *e;
     f32 v;
 
-    q = (u8 *)p + 0x790;
+    q = (Unk089BB4A4_790 *)p->unk790;
     tbl = D_09D2EA48_em83[((u8 *)p)[0x7DB]];
     ret = 0;
     if (tbl == 0) {
@@ -30,7 +31,7 @@ s32 func_09D1E680_em83(Unk09AC46B0 *p) {
     if (p->unk80.unk10[0].unk2E != 0) {
         x = 0.0f;
     } else {
-        x = *(s16 *)(q + 0x4C);
+        x = q->unk4C;
     }
     if (x == 0.0f) {
         goto end;

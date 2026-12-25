@@ -1,6 +1,7 @@
 /* func_09D1C648_em20 */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -33,7 +34,7 @@ void func_09D1C648_em20(Unk09AC46B0 *p) {
     Vec pos;
     Ent e;
     s32 mode;
-    char *s = p->unk790;
+    Unk089BBA8C_790 *s = (Unk089BBA8C_790 *)p->unk790;
 
     *(s32 *)&e.w = 0x43A68000;
     if (D_08A62C7C->unk28 & 0x400000) {
@@ -79,5 +80,5 @@ void func_09D1C648_em20(Unk09AC46B0 *p) {
     e.v1C = 0;
     func_08865F24((UnkObj_A *)p, &pos, 2);
     pos.y = p->unk2CC;
-    *(s8 *)(s + 0x39) = func_0886CC24(D_08A62C7C, &e, &pos);
+    s->unk39 = func_0886CC24(D_08A62C7C, &e, &pos);
 }

@@ -4,6 +4,7 @@
  * two more states.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -19,7 +20,7 @@ extern void func_09D211F8_em54(Unk09AC46B0 *, s32, s32);
 void func_09D27B70_em54(Unk09AC46B0 *p)
 {
     u8 st = p->unk1D5;
-    s32 *s = (s32 *)p->unk790;
+    Unk089BECA0_790 *s = (Unk089BECA0_790 *)p->unk790;
 
     switch (st) {
     case 0:
@@ -34,12 +35,12 @@ void func_09D27B70_em54(Unk09AC46B0 *p)
         *(s32 *)&p->unk250 = 0;
         p->unk254 = -10.0f;
         *(s32 *)&p->unk258 = 0;
-        s[8] = 0;
-        s[10] = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
-        s[9] = p->unk1F4;
-        func_09AC8DE0((UnkObj_A *)p, s + 8);
+        s->unk24 = p->unk1F4;
+        func_09AC8DE0((UnkObj_A *)p, (s32 *)&s->unk20);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5++;
             p->unk204 = p->unk2CC;

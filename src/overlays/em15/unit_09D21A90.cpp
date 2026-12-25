@@ -5,6 +5,7 @@
  * (states 0 to 2): turns, then compares the XZ distance between +0x200 and
  * +0x5D0 with 500.0. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -19,17 +20,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x14];
-    u16 h14;
-    char pad16[0x20 - 0x16];
-    s32 w20;
-    s32 w24;
-    s32 w28;
-    char pad2C[0x34 - 0x2C];
-    s32 w34;
-};
 
 /* Placeholder class; field names are their offsets. */
 extern "C" {
@@ -63,31 +53,31 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 }
 
 void func_09D21A90_em15(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BBC84_790 *s;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BBC84_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 2;
         o->unk410 &= ~2;
-        s->w34 = 0x100;
+        s->unk34 = 0x100;
         func_09AC5228(o, 0xF, 0, 0);
         func_08865E40(o);
         o->unk248 = 40.0f;
-        s->h14 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
-        o->unk1F4 = s->h14;
+        s->unk14 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk1F4 = s->unk14;
         o->unk540 = 0xFFFF;
         break;
     case 1: {
         Vec a;
         Vec b;
         f32 d;
-        func_09AD9B50(o, *(u16 *)&s->w34, 0);
-        s->w20 = o->unk1F0;
-        s->w24 = o->unk1F4;
-        s->w28 = 0;
-        func_09AC8CF8(o, &s->w20);
+        func_09AD9B50(o, *(u16 *)&s->unk34, 0);
+        s->unk20 = o->unk1F0;
+        s->unk24 = o->unk1F4;
+        s->unk28 = 0;
+        func_09AC8CF8(o, &s->unk20);
         vec_copy((Vec *)&o->unk200, &a);
         vec_copy((Vec *)&o->unk5D0, &b);
         a.y = 0.0f;

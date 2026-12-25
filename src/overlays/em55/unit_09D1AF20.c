@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1AF20_em55: frees the effect slot at +0x7B6 if it is set
  * (not -1) with func_0886CE10 and marks it -1. Offsets are raw. */
@@ -16,10 +17,10 @@ extern void func_0886CE10(Unk08A62C7C *, s32);
 
 void func_09D1AF20_em55(UnkObj_A *p) {
     s32 i;
-    char *sub = p->unk790;
+    Unk089BEE08_790 *sub = (Unk089BEE08_790 *)p->unk790;
 
     for (i = 0; i < 1; i++) {
-        s8 *slot = (s8 *)(sub + i + 0x26);
+        s8 *slot = &sub->unk26[i];
         if (*slot != -1) {
             func_0886CE10(D_08A62C7C, *slot);
             *slot = -1;

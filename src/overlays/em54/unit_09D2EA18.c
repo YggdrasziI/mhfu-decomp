@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2EA18_em54.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -12,7 +13,7 @@ extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_09ACB610(UnkObj_A *o, s32 a1, s32 a2, s32 a3);
 
 void func_09D2EA18_em54(Unk09AC46B0 *o, s32 frame, u32 idx, s32 kind) {
-    char *sub = o->unk790;
+    Unk089BECA0_790 *sub = (Unk089BECA0_790 *)o->unk790;
     s32 base = 0;
     f32 t = frame;
     f32 speed = o->unk4B0;
@@ -21,7 +22,7 @@ void func_09D2EA18_em54(Unk09AC46B0 *o, s32 frame, u32 idx, s32 kind) {
         t *= speed;
     }
     if (func_08864348(t, &o->unk80, 0)) {
-        if (*(u8 *)(sub + 7) == 1) {
+        if (sub->unk7 == 1) {
             switch (kind) {
             case 0x1A:
             case 0x1F:

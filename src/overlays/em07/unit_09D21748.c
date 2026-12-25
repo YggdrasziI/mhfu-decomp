@@ -3,6 +3,7 @@
  */
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 /* em07: func_09D21748_em07 */
@@ -11,28 +12,23 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct {
-    u8 a;
-    s8 b;
-} Sub790;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern u16 func_088C77D8(Unk09A4F060 *, u8);
 extern void func_09ABAEF0(UnkObj_A *);
 
 void func_09D21748_em07(Unk09AC46B0 *self, char *p) {
-    Sub790 *s = (Sub790 *)(self->unk790);
+    Unk089BE7F0_790 *s = (Unk089BE7F0_790 *)self->unk790;
 
-    if (s->a < *(u8 *)(p + 0x1F)) {
-        s->a = *(u8 *)(p + 0x1F);
+    if (s->unk0 < *(u8 *)(p + 0x1F)) {
+        s->unk0 = *(u8 *)(p + 0x1F);
     }
-    if (s->b < *(s8 *)(p + 0x1E)) {
-        s->b = *(s8 *)(p + 0x1E);
+    if (s->unk1 < *(s8 *)(p + 0x1E)) {
+        s->unk1 = *(s8 *)(p + 0x1E);
     }
-    D_089CC438->unk38F = s->b;
+    D_089CC438->unk38F = s->unk1;
     if (self->unk29A != func_088C77D8(D_09A4F060, *(u8 *)(p + 0x3C) & 0xF)) {
-        s->a = 0;
+        s->unk0 = 0;
         func_09ABAEF0((UnkObj_A *)self);
     }
 }

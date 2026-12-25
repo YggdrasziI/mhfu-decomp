@@ -3,10 +3,11 @@
  * Same code as func_09D21650_em07 (src/overlays/em07/unit_09D21650.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D27AB0_em15 (em07.ovl, ULES01213) */
 typedef unsigned char u8;
 
 int func_09D27AB0_em15(Unk09AC46B0 *p, u8 v) {
-    return *(u8 *)((char *)p + 0x7E1) != v;
+    return ((Unk089BBC84_790 *)p->unk790)->unk51 != v;
 }

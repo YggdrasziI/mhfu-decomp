@@ -3,6 +3,7 @@
  * Same code as func_09B32938_game_task (src/overlays/game_task/unit_09B32938.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1F1B8_em02 (em02.ovl, ULES01213) */
 typedef int s32;
@@ -19,20 +20,20 @@ extern Key *D_09D29D90_em02[];
 
 s32 func_09D1F1B8_em02(Unk09AC46B0 *p) {
     Key *k;
-    char *s;
+    Unk089BE6B0_790 *s;
     f32 t;
     f32 v;
     s32 i;
     s32 r;
 
-    s = p->unk790;
-    k = D_09D29D90_em02[*(u8 *)((char *)p + 0x7F7)];
+    s = (Unk089BE6B0_790 *)p->unk790;
+    k = D_09D29D90_em02[((Unk089BE6B0_790 *)p->unk790)->unk67];
     r = 0;
     if (k == 0) {
         return r;
     }
     {
-        t = (f32)*(s16 *)(s + 0x68);
+        t = (f32)s->unk68;
         if (0.0f == t) {
             goto end;
         }
@@ -54,7 +55,7 @@ s32 func_09D1F1B8_em02(Unk09AC46B0 *p) {
                 p->unk244 -= 1.0f;
                 goto end;
             } else if (v < 0.0f) {
-                *(s16 *)(s + 0x68) = 0;
+                s->unk68 = 0;
                 p->unk244 = 0.0f;
                 r = 2;
                 goto end;

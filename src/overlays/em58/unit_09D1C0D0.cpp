@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1C0D0_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 // 0x09D1C0D0 (em58): three-step action: start motion 0xE, wait for bit 0 of
 // the halfword at +0xBC to clear and count down the byte at +0x7D3, then call
@@ -31,7 +32,7 @@ extern void func_09AC5228(Obj *, s32, s32, s32);
 
 void func_09D1C0D0_em58(Obj *o) {
     UnkObj_A *p = (UnkObj_A *)o;
-    char *sub = p->unk790;
+    Unk089BEF04_790 *sub = (Unk089BEF04_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -42,7 +43,7 @@ void func_09D1C0D0_em58(Obj *o) {
         break;
     case 1:
         if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
-            if (--*(s8 *)(sub + 0x43) <= 0) {
+            if (--*(s8 *)&sub->unk43 <= 0) {
                 p->unk1D5 += 1;
                 o->v88(2, 0x12, 4);
             }

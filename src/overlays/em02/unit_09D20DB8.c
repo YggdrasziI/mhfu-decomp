@@ -1,5 +1,6 @@
 /* func_09D20DB8_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -18,7 +19,7 @@ extern void func_08865E40(UnkObj_A *);
 extern void func_09D1FAA0_em02(Unk09AC46B0 *, s32);
 
 void func_09D20DB8_em02(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BE6B0_790 *s = (Unk089BE6B0_790 *)p->unk790;
     Vec v;
 
     switch (p->unk1D5) {
@@ -26,17 +27,17 @@ void func_09D20DB8_em02(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        *(s32 *)(s + 0x54) = 0x100;
+        s->unk54 = 0x100;
         func_09AC5228((UnkObj_A *)p, 10, 0, 0);
-        *(u8 *)(s + 0x18) = 0;
-        *(s32 *)(s + 0x40) = 0;
-        *(s32 *)(s + 0x48) = 0;
+        s->unk18 = 0;
+        s->unk40 = 0;
+        s->unk48 = 0;
         func_08865E40((UnkObj_A *)p);
         p->unk244 = -10.0f;
         break;
     case 1:
-        *(s32 *)(s + 0x44) = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, &v);
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        s->unk44 = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, &v);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         if (--p->unk414 <= 0 ||
             p->unk204 <= p->unk2CC + 500.0f) {
             p->unk1D5 += 1;

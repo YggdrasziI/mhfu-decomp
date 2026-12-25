@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20660_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -20,7 +21,7 @@ extern void func_09D28618_em83(Unk09AC46B0 *, s32);
 
 void func_09D20660_em83(Unk09AC46B0 *p) {
     u8 st = p->unk1D5;
-    char *sub = p->unk790;
+    Unk089BB4A4_790 *sub = (Unk089BB4A4_790 *)p->unk790;
 
     switch (st) {
     case 0:
@@ -33,10 +34,10 @@ void func_09D20660_em83(Unk09AC46B0 *p) {
         p->unk258 = 1.0f;
         break;
     case 1:
-        func_09ACF980((UnkObj_A *)p, sub + 0x20, 0.0f, 0.0f);
-        *(s32 *)(sub + 0x24) = p->unk1F4;
-        *(s32 *)(sub + 0x28) = 0;
-        func_09AC8CF8((UnkObj_A *)p, sub + 0x20);
+        func_09ACF980((UnkObj_A *)p, (char *)&sub->unk20, 0.0f, 0.0f);
+        sub->unk24 = p->unk1F4;
+        sub->unk28 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&sub->unk20);
         if (p->unk248 >= 50.0f) {
             p->unk248 = 50.0f;
         }
@@ -49,10 +50,10 @@ void func_09D20660_em83(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        func_09ACF980((UnkObj_A *)p, sub + 0x20, 0.0f, 0.0f);
-        *(s32 *)(sub + 0x24) = p->unk1F4;
-        *(s32 *)(sub + 0x28) = 0;
-        func_09AC8CF8((UnkObj_A *)p, sub + 0x20);
+        func_09ACF980((UnkObj_A *)p, (char *)&sub->unk20, 0.0f, 0.0f);
+        sub->unk24 = p->unk1F4;
+        sub->unk28 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&sub->unk20);
         if (p->unk248 >= 50.0f) {
             p->unk248 = 50.0f;
         }

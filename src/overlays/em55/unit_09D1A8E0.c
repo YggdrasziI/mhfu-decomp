@@ -1,5 +1,6 @@
 /* func_09D1A8E0_em55 (em55.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -10,10 +11,10 @@ extern void func_09AD7F48(UnkObj_A *p, s32 a);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 void func_09D1A8E0_em55(Unk09AC46B0 *p, s32 a1, u8 a2) {
-    char *q;
+    Unk089BEE08_790 *q;
     u16 k;
 
-    q = p->unk790;
+    q = (Unk089BEE08_790 *)p->unk790;
     p->unk4B0 = 1.0f;
     k = a1;
     switch (k) {
@@ -21,33 +22,33 @@ void func_09D1A8E0_em55(Unk09AC46B0 *p, s32 a1, u8 a2) {
     case 3:
     case 4:
     case 5:
-        q[k + 0x27] = 1;
+        q->unk29[k - 2] = 1;
         break;
     case 6:
     case 8:
-        q[0x29] = 0;
-        q[0x2A] = 0;
-        q[0x2B] = 0;
-        q[0x2C] = 0;
+        q->unk29[0] = 0;
+        q->unk29[1] = 0;
+        q->unk29[2] = 0;
+        q->unk29[3] = 0;
         func_09AD7F48((UnkObj_A *)p, 1);
         break;
     case 9:
     case 10:
     case 11:
     case 12:
-        q[k + 0x20] = 1;
+        q->unk29[k - 9] = 1;
         break;
     case 13:
     case 14:
     case 15:
     case 16:
-        q[k + 0x1C] = 2;
+        q->unk29[k - 13] = 2;
         break;
     case 17:
     case 18:
     case 19:
     case 20:
-        q[k + 0x18] = 2;
+        q->unk29[k - 17] = 2;
         break;
     }
     func_09AC8690((UnkObj_A *)p, 4, a1, a2);

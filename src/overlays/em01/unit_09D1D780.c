@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
@@ -19,7 +20,7 @@ extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
 
 void func_09D1D780_em01(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBE7C_790 *q = (Unk089BBE7C_790 *)p->unk790;
     s32 ok = 0;
 
     switch (p->unk1D5) {
@@ -30,7 +31,7 @@ void func_09D1D780_em01(Unk09AC46B0 *p) {
         func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
         func_09D2EC88_em01(p, 3);
         p->unk248 = -20.0f;
-        *(u8 *)(q + 0x18) = 0;
+        q->unk18 = 0;
         break;
     case 1:
         if (func_08864408(&p->unk80, 0, 30.0f)) {
@@ -47,7 +48,7 @@ void func_09D1D780_em01(Unk09AC46B0 *p) {
         break;
     case 2:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            *(s16 *)(q + 0x6) = 0x96;
+            q->unk6 = 0x96;
             p->unk1D5 += 1;
             func_09D1A350_em01((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }

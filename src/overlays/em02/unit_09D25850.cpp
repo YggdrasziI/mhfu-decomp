@@ -1,5 +1,6 @@
 /* func_09D25850_em02: state machine on the byte at +0x1D5 (cases 0-9, jump table), then a func_09AD7EA8 check that resets the position and calls the virtual method at vtable +0x88. C++ for the virtual call. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -68,7 +69,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 extern "C" void func_09D25850_em02(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BE6B0_790 *s = (Unk089BE6B0_790 *)p->unk790;
     u8 st;
 
     p->unk4B4 = 5;
@@ -113,9 +114,9 @@ extern "C" void func_09D25850_em02(Unk09AC46B0 *p) {
             p->unk204 = 2000.0f;
             p->unk208 = 10184.0f;
             p->unk1F4 = 0x4000;
-            s[0x18] = 0;
-            *(s32 *)(s + 0x40) = 0;
-            *(s32 *)(s + 0x48) = 0;
+            s->unk18 = 0;
+            s->unk40 = 0;
+            s->unk48 = 0;
             func_08865E40(p);
             p->unk244 = -10.0f;
             func_09AC8EE0(p, 0xA, 0, 0);
@@ -123,7 +124,7 @@ extern "C" void func_09D25850_em02(Unk09AC46B0 *p) {
         }
         break;
     case 3:
-        func_09AC8CF8(p, s + 0x40);
+        func_09AC8CF8(p, (char *)&s->unk40);
         if (--p->unk414 <= 0 || p->unk204 < 1500.0f + p->unk2CC) {
             p->unk1D5++;
             func_09AC5228(p, 0xB, 0, 0);
@@ -131,7 +132,7 @@ extern "C" void func_09D25850_em02(Unk09AC46B0 *p) {
         }
         break;
     case 4:
-        func_09AC8CF8(p, s + 0x40);
+        func_09AC8CF8(p, (char *)&s->unk40);
         if (--p->unk414 <= 0 || p->unk204 < p->unk2CC) {
             p->unk1D5++;
             p->unk204 = p->unk2CC;

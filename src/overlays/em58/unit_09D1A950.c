@@ -10,6 +10,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0[];
@@ -21,42 +22,42 @@ extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 void func_09D1A950_em58(Unk09AC46B0 *p, s32 a1, u8 a2) {
-    char *q;
+    Unk089BEF04_790 *q;
     char *r;
 
     p->unk4B0 = 1.0f;
-    q = p->unk790;
+    q = (Unk089BEF04_790 *)p->unk790;
     switch ((u16)a1) {
     case 0:
         p->unk2B8 = 0;
-        *(u8 *)(q + 0) = 3;
+        q->unk0 = 3;
         func_09AD0B88(p);
         p->unk414 = 600;
         /* fallthrough */
     case 1:
-        *(u8 *)(q + 0x44) = 0;
-        *(u8 *)(q + 0x3E) = 0;
-        *(u8 *)(q + 0x43) = 10;
+        q->unk44 = 0;
+        q->unk3E = 0;
+        q->unk43 = 10;
         break;
     case 2:
-        *(u8 *)(q + 0x3E) = 1;
+        q->unk3E = 1;
         break;
     case 3:
-        *(u8 *)(q + 0x3E) = 2;
+        q->unk3E = 2;
         break;
     case 4:
-        *(u8 *)(q + 0x44) = 1;
-        *(u8 *)(q + 0x3E) = 0;
+        q->unk44 = 1;
+        q->unk3E = 0;
         break;
     case 5:
-        *(u8 *)(q + 0x44) = 0;
-        *(u8 *)(q + 0x3E) = 0;
+        q->unk44 = 0;
+        q->unk3E = 0;
         break;
     case 14:
         p->unk2B8 = 0;
-        *(u8 *)(q + 0x44) = 0;
-        *(u8 *)(q + 0x3E) = 0;
-        *(u8 *)(q + 0) = 3;
+        q->unk44 = 0;
+        q->unk3E = 0;
+        q->unk0 = 3;
         func_09AD0B88(p);
         p->unk414 = 600;
         r = (char *)&D_09BB89B0[p->unk1E8].unk110[15];

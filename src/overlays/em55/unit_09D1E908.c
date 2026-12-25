@@ -1,5 +1,6 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 /* func_09D1E908_em55: per-animation frame events. Copies the animation id at
  * +0x324 into the sub-object at +0x790 when it changed, runs
@@ -14,13 +15,6 @@ typedef float f32;
 typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[0x8];
-    s16 id;   /* 0x8 */
-    char pad0A[0x20 - 0xA];
-    u8 b20;   /* 0x20 */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
@@ -60,15 +54,15 @@ static inline u8 frame_scaled(Unk09AC46B0 *p, f32 t) {
 }
 
 void func_09D1E908_em55(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BEE08_790 *s = (Unk089BEE08_790 *)p->unk790;
     f32 f;
 
-    if (p->unk324 != s->id) {
-        s->b20 = 0;
-        s->id = p->unk324;
+    if (p->unk324 != s->unk8) {
+        s->unk20 = 0;
+        s->unk8 = p->unk324;
     }
     func_09D1E560_em55(p);
-    switch (s->id) {
+    switch (s->unk8) {
     case 0x3ea:
     case 0x407:
         if (func_08864348(&p->unk80, 0, 46.0f)) {

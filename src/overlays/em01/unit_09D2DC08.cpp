@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2DC08_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_player.h"
 #include "unk_main.h"
 #pragma exceptions off
@@ -191,7 +192,7 @@ static inline u16 angle_to(f32 y, f32 x) {
 }
 
 void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
-    u8 *s;
+    Unk089BBE7C_790 *s;
     char *t;
     Vec v0;
     Vec v1;
@@ -199,7 +200,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
     f32 r;
     s32 k;
 
-    s = (u8 *)o->unk790;
+    s = (Unk089BBE7C_790 *)o->unk790;
     t = (char *)func_088DCEBC(D_09A4F0C4, o->unk542);
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
@@ -251,7 +252,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (o->unk50A == 1 && o->unk50C == 0) {
                     if (t == 0) {
-                        s[0x1A] = 1;
+                        s->unk1A = 1;
                         func_09AD9508(o);
                         break;
                     }
@@ -286,7 +287,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
             }
         }
     case 23: case 24: case 25: case 37: case 38:
-        s[0x1A] = 1;
+        s->unk1A = 1;
         func_09AD9508(o);
         break;
     case 39:
@@ -307,7 +308,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
                 }
             }
         }
-        s[0x1A] = 1;
+        s->unk1A = 1;
         func_09AD9508(o);
         break;
     case 8: case 21:
@@ -317,7 +318,7 @@ void func_09D2DC08_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
         }
         break;
     case 10: case 17: case 22: case 29: case 36:
-        s[0x1A] = o->unk322 % 2 + 1;
+        s->unk1A = o->unk322 % 2 + 1;
     case 9: case 28: case 35:
         if (t == 0) {
             o->unk414 = 200;

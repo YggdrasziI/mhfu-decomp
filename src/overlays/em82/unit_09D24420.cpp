@@ -4,6 +4,7 @@
  * and 0x09D30D30 (2 floats, 8 bytes).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -56,7 +57,7 @@ extern "C" void func_09D24420_em82(Unk09AC46B0 *obj, s32 a1, s32 a2, s32 a3) {
     f32 t2[2] = {35.0f, 60.0f};
     f32 deg;
     f32 spd;
-    char *q = (char *)obj->unk790;
+    Unk089BB5A0_790 *q = (Unk089BB5A0_790 *)obj->unk790;
 
     switch (obj->unk1D5) {
     case 0:
@@ -67,7 +68,7 @@ extern "C" void func_09D24420_em82(Unk09AC46B0 *obj, s32 a1, s32 a2, s32 a3) {
             func_09AC5228(obj, 0x6E, 0, 0);
             deg = t[0][a2];
             spd = obj->unk4B0 * (f32)(obj->unk769 + 100) / 100.0f;
-            *(s32 *)(q + 0x24) = (u16)(s32)(0.5f + 65536.0f * (deg * spd) / 360.0f) / 30;
+            q->unk24 = (u16)(s32)(0.5f + 65536.0f * (deg * spd) / 360.0f) / 30;
             func_08865E40(obj);
             obj->unk248 = 32.0f;
         } else {
@@ -83,7 +84,7 @@ extern "C" void func_09D24420_em82(Unk09AC46B0 *obj, s32 a1, s32 a2, s32 a3) {
             func_09AC8DE0(obj, (char *)&obj->unk1F0);
         }
         if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
-            switch (*(s8 *)(q + 0x39)) {
+            switch (*(s8 *)&q->unk39) {
             case 0:
                 obj->unk1D5 = 0xA;
                 break;
@@ -108,12 +109,12 @@ extern "C" void func_09D24420_em82(Unk09AC46B0 *obj, s32 a1, s32 a2, s32 a3) {
     case 3:
     case 5:
     case 7:
-        func_09AD9B50(obj, *(u16 *)(q + 0x24), 2);
+        func_09AD9B50(obj, *(u16 *)&q->unk24, 2);
         if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             deg = t[1][a2];
             spd = obj->unk4B0 * (f32)(obj->unk769 + 100) / 100.0f;
-            *(s32 *)(q + 0x24) = (u16)(s32)(0.5f + 65536.0f * (deg * spd) / 360.0f) / 30;
+            q->unk24 = (u16)(s32)(0.5f + 65536.0f * (deg * spd) / 360.0f) / 30;
             obj->unk248 = t2[a3];
             func_09AC5228(obj, 0x6F, 0, 0);
         }
@@ -125,7 +126,7 @@ extern "C" void func_09D24420_em82(Unk09AC46B0 *obj, s32 a1, s32 a2, s32 a3) {
             func_09AC8DE0(obj, (char *)&obj->unk1F0);
         }
         if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
-            s8 n = --*(s8 *)(q + 0x39);
+            s8 n = --*(s8 *)&q->unk39;
             switch (n) {
             case 0:
             default:

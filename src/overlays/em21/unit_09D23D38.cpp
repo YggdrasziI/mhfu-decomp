@@ -4,6 +4,7 @@
  * call.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 typedef int s32;
@@ -19,10 +20,10 @@ void func_09D1E418_em21(Unk09AC46B0 *o);
 u8 func_09D288F0_em21(Unk09AC46B0 *o, u8 a);
 
 void func_09D23D38_em21(Unk09AC46B0 *o) {
-    s32 *s;
+    Unk089BB990_790 *s;
     u8 st;
 
-    s = (s32 *)o->unk790;
+    s = (Unk089BB990_790 *)o->unk790;
     st = o->unk1D5;
     switch (st) {
     case 0:
@@ -34,12 +35,12 @@ void func_09D23D38_em21(Unk09AC46B0 *o) {
         o->unk250 = 0.0f;
         o->unk254 = -10.0f;
         o->unk258 = 0.0f;
-        s[8] = 0;
-        s[10] = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
-        s[9] = o->unk1F4;
-        func_09AC8DE0(o, s + 8);
+        s->unk24 = o->unk1F4;
+        func_09AC8DE0(o, (s32 *)&s->unk20);
         if (o->unk204 >= o->unk2A0) {
             o->unk280 = 2;
         } else {

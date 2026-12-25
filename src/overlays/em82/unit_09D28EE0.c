@@ -1,5 +1,6 @@
 /* func_09D28EE0_em82 (em82, ULES01213): state machine on +0x1D5. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -23,7 +24,7 @@ extern void func_09D2D188_em82(Unk09AC46B0 *p, s8 a1);
 extern void func_09D2D228_em82(Unk09AC46B0 *p);
 
 void func_09D28EE0_em82(Unk09AC46B0 *self) {
-    char *q;
+    Unk089BB5A0_790 *q;
     u8 s;
 
     self->unk4B4 = 5;
@@ -34,7 +35,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
     self->unk56C = 5;
     self->unk638 |= 0x20;
     s = self->unk1D5;
-    q = self->unk790;
+    q = (Unk089BB5A0_790 *)self->unk790;
     switch (s) {
     case 0:
         self->unk1D5 = s + 1;
@@ -42,12 +43,12 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         func_09AD8638((UnkObj_A *)self);
         self->unk638 &= ~0x8000;
         self->unk4 |= 4;
-        *(s16 *)(q + 0x5E) = 0;
+        q->unk5E = 0;
         self->unk414 = 0x38;
         break;
     case 1:
         (self->unk414)--;
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         if (self->unk414 <= 0) {
             (self->unk1D5)++;
             *(s32 *)&self->unk200 = 0x45F87000;
@@ -62,7 +63,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 2:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (self->unk1D5)++;
             func_09AC5520((UnkObj_A *)self, 0x41B, 0, 0, 0);
@@ -71,7 +72,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 3:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         if (func_08864348(&self->unk80, 0, 310.0f)) {
             (self->unk1D5)++;
             func_09AC5520((UnkObj_A *)self, 0x44C, 6, 0x14, 0);
@@ -80,7 +81,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 4:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         if (func_08864348(&self->unk80, 0, 214.0f)) {
             (self->unk1D5)++;
             self->unk1F4 = 0x638F;
@@ -90,19 +91,19 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 5:
-        if (++*(s16 *)(q + 0x5E) >= 0x1F8) {
+        if (++q->unk5E >= 0x1F8) {
             (self->unk1D5)++;
-            *(s32 *)(q + 0x18) = 0;
-            *(s32 *)(q + 0x10) = 0;
-            *(s32 *)(q + 0x14) = self->unk1F4;
+            q->unk18 = 0;
+            q->unk10 = 0;
+            q->unk14 = self->unk1F4;
             func_09D2D188_em82(self, 0);
             self->unk280 = 2;
         }
         break;
     case 6:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         func_09D2D228_em82(self);
-        func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x10));
+        func_09AC8CF8((UnkObj_A *)self, &q->unk10);
         if (func_08864348(&self->unk80, 0, 180.0f)) {
             (self->unk1D5)++;
             self->unk204 = self->unk2CC;
@@ -113,7 +114,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 7:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (self->unk1D5)++;
             func_09AC5520((UnkObj_A *)self, 0x451, 6, 0, 0);
@@ -122,7 +123,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 8:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (self->unk1D5)++;
             *(s32 *)&self->unk4B0 = 0;
@@ -131,7 +132,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 9:
-        if (++*(s16 *)(q + 0x5E) >= 0x36B) {
+        if (++q->unk5E >= 0x36B) {
             (self->unk1D5)++;
             *(s32 *)&self->unk200 = 0x45F3C000;
             *(s32 *)&self->unk204 = 0x3F4CCCCD;
@@ -146,7 +147,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 10:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         if (func_08864348(&self->unk80, 0, 190.0f)) {
             (self->unk1D5)++;
             func_09AC5520((UnkObj_A *)self, 0x456, 10, 0, 0);
@@ -155,13 +156,13 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 11:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         if (func_08864348(&self->unk80, 0, 30.0f)) {
             (self->unk1D5)++;
             *(s32 *)&self->unk200 = 0x45F3C000;
             *(s32 *)&self->unk204 = 0x3F4CCCCD;
             *(s32 *)&self->unk208 = 0x4602F000;
-            *(s32 *)(q + 0x14) = self->unk1F4 = 0xC001;
+            q->unk14 = self->unk1F4 = 0xC001;
             func_09AC5520((UnkObj_A *)self, 0x456, 0, 0, 0);
             func_09AC5520((UnkObj_A *)self, 0x51E, 0, 0, 1);
             func_09AC5520((UnkObj_A *)self, 0x5E6, 0, 0, 2);
@@ -169,10 +170,10 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 12:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         func_08865A64((UnkObj_A *)self, 0x20000);
         func_09D2D228_em82(self);
-        func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x10));
+        func_09AC8CF8((UnkObj_A *)self, &q->unk10);
         if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (self->unk1D5)++;
             func_09AC5520((UnkObj_A *)self, 0x458, 0, 0, 0);
@@ -181,10 +182,10 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 13:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         func_08865A64((UnkObj_A *)self, 0x20000);
         func_09D2D228_em82(self);
-        func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x10));
+        func_09AC8CF8((UnkObj_A *)self, &q->unk10);
         if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (self->unk1D5)++;
             func_09AC5520((UnkObj_A *)self, 0x457, 0, 0, 0);
@@ -193,10 +194,10 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 14:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         func_08865A64((UnkObj_A *)self, 0x20000);
         func_09D2D228_em82(self);
-        func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x10));
+        func_09AC8CF8((UnkObj_A *)self, &q->unk10);
         if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             (self->unk1D5)++;
             func_09AC5520((UnkObj_A *)self, 0x459, 0, 0, 0);
@@ -205,7 +206,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 15:
-        (*(s16 *)(q + 0x5E))++;
+        (q->unk5E)++;
         if (func_0884FB38(D_089CC438, 0x165) == 1) {
             (self->unk1D5)++;
             self->unk4B4 = 0;
@@ -218,7 +219,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         } else {
             func_08865A64((UnkObj_A *)self, 0x20000);
             func_09D2D228_em82(self);
-            func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x10));
+            func_09AC8CF8((UnkObj_A *)self, &q->unk10);
         }
         break;
     }

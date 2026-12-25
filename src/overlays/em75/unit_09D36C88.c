@@ -2,24 +2,20 @@
  * Bounds (hypothesis): one function, func_09D36C88_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 
-typedef struct Sub {
-    s16 h0;
-    s16 id; /* 0x2 */
-} Sub;
-
-extern void func_09D36D08_em75(Unk09AC46B0 *, Sub *);
-extern void func_09D39948_em75(Unk09AC46B0 *, Sub *);
+extern void func_09D36D08_em75(Unk09AC46B0 *, Unk089BB69C_790 *);
+extern void func_09D39948_em75(Unk09AC46B0 *, Unk089BB69C_790 *);
 
 void func_09D36C88_em75(Unk09AC46B0 *p) {
-    Sub *sub = (Sub *)(p->unk790);
+    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)p->unk790;
 
-    if (p->unk324 != sub->id) {
-        sub->id = p->unk324;
+    if (p->unk324 != sub->unk2) {
+        sub->unk2 = p->unk324;
     }
     switch (p->unk1E8) {
     case 0x4B:

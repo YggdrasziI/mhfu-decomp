@@ -1,5 +1,6 @@
 /* func_09D21370_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
@@ -16,7 +17,7 @@ extern s32 func_09D1F3D0_em02(Unk09AC46B0 *p);
 extern void func_09D1FAA0_em02(Unk09AC46B0 *p, s32 a1);
 
 void func_09D21370_em02(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BE6B0_790 *q = (Unk089BE6B0_790 *)p->unk790;
     char buf[16];
 
     switch (p->unk1D5) {
@@ -26,7 +27,7 @@ void func_09D21370_em02(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 9, 0, 0);
         func_09D1F108_em02(p, 6);
-        q[0x18] = 0;
+        q->unk18 = 0;
         break;
     case 1:
         if (func_08864348(&p->unk80, 0, 134.0f)) {
@@ -43,8 +44,8 @@ void func_09D21370_em02(Unk09AC46B0 *p) {
         }
         break;
     case 3:
-        *(s32 *)(q + 0x44) = func_09AC8AF0((UnkObj_A *)p, (char *)p + 0x200, buf);
-        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        q->unk44 = func_09AC8AF0((UnkObj_A *)p, (char *)p + 0x200, buf);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk40);
         if (p->unk204 >= 6000.0f) {
             p->unk1D5 += 1;
             func_08865E40((UnkObj_A *)p);

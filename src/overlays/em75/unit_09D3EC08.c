@@ -3,6 +3,7 @@
  * Owns the jump table at 0x09D62E60 (9 words, then one word of padding).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -22,12 +23,12 @@ void func_09D3EC08_em75(Unk09AC46B0 *p, s32 kind) {
     u8 *idx;
     s32 i;
     UnkObj_A_50_8 *e;
-    char *sub;
-    char *q;
+    Unk089BB69C_790 *sub;
+    Unk089BB69C_790 *q;
 
     n = (u8)func_08862748(p->unk50.unk0, kind);
     idx = func_08862768(p->unk50.unk0, kind, 0);
-    sub = p->unk790;
+    sub = (Unk089BB69C_790 *)p->unk790;
     for (i = 0; i < n; i++, idx++) {
         e = &p->unk50.unk8[*idx];
         e->unk0[3] = p->unk230;
@@ -42,10 +43,10 @@ void func_09D3EC08_em75(Unk09AC46B0 *p, s32 kind) {
         case 8:
             switch (i) {
             case 0:
-                if (is_flag20(p) == 0 && *(s8 *)(sub + 9) == 0) e->unk0[3] = 0;
+                if (is_flag20(p) == 0 && (s8)sub->unk9 == 0) e->unk0[3] = 0;
                 break;
             case 1:
-                if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 1 || (is_flag20(p) == 0 && *(s8 *)(sub + 9) == 0)) {
+                if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 1 || (is_flag20(p) == 0 && (s8)sub->unk9 == 0)) {
                     e->unk0[3] = 0;
                 }
                 break;
@@ -109,13 +110,13 @@ void func_09D3EC08_em75(Unk09AC46B0 *p, s32 kind) {
                 }
                 /* fall through */
             case 0:
-                q = p->unk790;
+                q = (Unk089BB69C_790 *)p->unk790;
                 if (is_flag20(p) == 1) {
-                    if (*(s8 *)(q + 8) < 30) *(s8 *)(q + 8) += 1;
+                    if ((s8)q->unk8 < 30) *(s8 *)&q->unk8 += 1;
                 } else {
-                    if (*(s8 *)(q + 8) > 0) *(s8 *)(q + 8) -= 1;
+                    if ((s8)q->unk8 > 0) *(s8 *)&q->unk8 -= 1;
                 }
-                e->unk0[3] = (u16)(255.0f * (*(s8 *)(q + 8) / 30.0f));
+                e->unk0[3] = (u16)(255.0f * ((s8)q->unk8 / 30.0f));
                 break;
             }
             break;

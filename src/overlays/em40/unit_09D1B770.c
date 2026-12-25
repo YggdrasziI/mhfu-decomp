@@ -1,5 +1,6 @@
 /* em40 0x09D1B770: monster state init. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -13,7 +14,7 @@ extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
 void func_09D1B770_em40(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BB798_790 *q = (Unk089BB798_790 *)p->unk790;
     s16 r;
 
     func_09AD3108(p, 3);
@@ -21,7 +22,7 @@ void func_09D1B770_em40(Unk09AC46B0 *p) {
     func_09AD3108(p, 8);
     func_09AC8EE0(p, 1, 0, 0);
     p->unk280 = 0;
-    *(s16 *)(q + 0x6) = 0;
+    q->unk6 = 0;
     r = func_09AC9020(p, 0);
     p->unk2E4 = r;
     p->unk41E = r;
@@ -30,9 +31,9 @@ void func_09D1B770_em40(Unk09AC46B0 *p) {
     p->unk52D = 0;
     p->unk3D0 = 0;
     p->unk76A = 0x4000;
-    *(s32 *)(q + 0x40) = 0x100;
-    *(s32 *)(q + 0x44) = 0x200;
-    *(s32 *)(q + 0x48) = 0x100;
-    *(s32 *)(q + 0x1C) = 0x2000;
+    q->unk40 = 0x100;
+    q->unk44 = 0x200;
+    q->unk48 = 0x100;
+    q->unk1C = 0x2000;
     p->unk770 = 0;
 }

@@ -3,6 +3,7 @@
  * Same code as func_09D22B00_em20 (src/overlays/em20/unit_09D22B00.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D22DB0_em82 (em20.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -24,11 +25,11 @@ extern void func_09D2D140_em82(Unk09AC46B0 *);
 extern void func_09D25690_em82(Unk09AC46B0 *);
 
 void func_09D22DB0_em82(Unk09AC46B0 *self) {
-    char *q;
+    Unk089BB5A0_790 *q;
     u8 s;
 
     s = self->unk1D5;
-    q = self->unk790;
+    q = (Unk089BB5A0_790 *)self->unk790;
     switch (s) {
     case 0:
         switch (self->unk1D6) {
@@ -64,10 +65,10 @@ void func_09D22DB0_em82(Unk09AC46B0 *self) {
         }
         break;
     case 3:
-        *(s32 *)(q + 0x10) = 0;
-        *(s32 *)(q + 0x14) = self->unk1F4;
-        *(s32 *)(q + 0x18) = 0;
-        func_09AC8DE0((UnkObj_A *)self, (s32 *)(q + 0x10));
+        q->unk10 = 0;
+        q->unk14 = self->unk1F4;
+        q->unk18 = 0;
+        func_09AC8DE0((UnkObj_A *)self, &q->unk10);
         if (self->unk76C <= 500.0f) {
             func_09D2D140_em82(self);
         }

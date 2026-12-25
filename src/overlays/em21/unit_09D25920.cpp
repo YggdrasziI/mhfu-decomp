@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D25920_em21.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* func_09D25920_em21: calls func_09AD8708(obj, 0), then steps the byte state
@@ -26,11 +27,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct Sub {
-    char pad00[0x10];
-    s16 tick; /* 0x10 */
-};
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 void func_09AD8708(Unk09AC46B0 *o, s32 b);
@@ -44,7 +40,7 @@ void func_09D27D70_em21(Unk09AC46B0 *o, s32 a1, s32 a2);
 
 void func_09D25920_em21(Unk09AC46B0 *obj) {
     Vec v;
-    Sub *sub = (Sub *)obj->unk790;
+    Unk089BB990_790 *sub = (Unk089BB990_790 *)obj->unk790;
 
     func_09AD8708(obj, 0);
     switch (obj->unk1D5) {
@@ -54,7 +50,7 @@ void func_09D25920_em21(Unk09AC46B0 *obj) {
         func_09AC5228(obj, 0x61, 0, 0);
         func_09AC73B0(obj, 1);
         func_09AD86F8(obj);
-        sub->tick = 0;
+        sub->unk10 = 0;
         break;
     case 1:
         if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
@@ -88,7 +84,7 @@ void func_09D25920_em21(Unk09AC46B0 *obj) {
     v.y = 10.0f;
     v.z = 140.0f;
     func_09ACD390(obj, 0x22, &v, 1.6f);
-    if (++sub->tick % 0x87 == 0) {
+    if (++sub->unk10 % 0x87 == 0) {
         func_09D27D70_em21(obj, 0x57, 0x23);
     }
 }

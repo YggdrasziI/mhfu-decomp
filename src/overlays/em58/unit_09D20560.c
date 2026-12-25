@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20560_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 /* func_09D20560_em58: per-animation frame events. Copies the animation id at
@@ -18,12 +19,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
-
-typedef struct Sub {
-    char pad00[8];
-    s16 id;  /* 0x8 */
-    u8 step; /* 0xA */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
@@ -49,13 +44,13 @@ static inline u8 frame_scaled(char *p, f32 t) {
 
 void func_09D20560_em58(char *p) {
     Vec pos;
-    Sub *s = (Sub *)(p + 0x790);
+    Unk089BEF04_790 *s = (Unk089BEF04_790 *)((char *)p + 0x790);
 
-    if (*(u16 *)(p + 0x324) != s->id) {
-        s->step = 0;
-        s->id = *(u16 *)(p + 0x324);
+    if (*(u16 *)(p + 0x324) != s->unk8) {
+        s->unkA = 0;
+        s->unk8 = *(u16 *)(p + 0x324);
     }
-    switch (s->id) {
+    switch (s->unk8) {
     case 0x3EE:
         if (frame_scaled(p, 2.0f)) {
             func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)(p + 0x200), 0xA);

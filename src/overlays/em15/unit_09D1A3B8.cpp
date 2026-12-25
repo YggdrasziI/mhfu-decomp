@@ -7,6 +7,7 @@
  * a matching device, not evidence of the original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -27,17 +28,6 @@ struct Ent {
     u8 b1;
     u8 b2;
     char pad3[5];
-};
-
-struct Sub {
-    char pad00[0xB];
-    s8 b0B; /* 0x0B */
-    char pad0C[0x48 - 0xC];
-    char rec48[8]; /* 0x48 */
-    u8 b50; /* 0x50 */
-    u8 b51; /* 0x51 */
-    u8 b52;
-    u8 b53; /* 0x53 */
 };
 
 extern "C" {
@@ -116,22 +106,22 @@ static inline u16 conv_id(u16 id) {
 }
 
 extern "C" void func_09D1A3B8_em15(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)(p->unk790);
+    Unk089BBC84_790 *q = (Unk089BBC84_790 *)p->unk790;
     s32 out;
     u8 i;
     u8 ev;
 
     p->unk638 &= ~0x80;
     if (p->unk29A == D_089CC438->unk6AF0E) {
-        q->b53 = func_09C400D0(D_09D1A060, (char *)&p->unk200, &p->unk2A0, q->rec48);
+        q->unk53 = func_09C400D0(D_09D1A060, (char *)&p->unk200, &p->unk2A0, &q->unk48);
     } else if ((u8)func_09D27C10_em15(p, p->unk29A) == 1) {
-        q->b53 = 1;
+        q->unk53 = 1;
         p->unk2A0 = 1500.0f;
         if (p->unk298 == 0 || p->unk298 == 3) {
             func_09AD4FC0(p, 0, 1);
         }
     } else {
-        q->b53 = 0;
+        q->unk53 = 0;
     }
     func_09AD3128(p);
     func_09AC9810(p);
@@ -160,12 +150,12 @@ extern "C" void func_09D1A3B8_em15(Unk09AC46B0 *p) {
     }
     ev = func_09AC7908(p, &out);
     if (ev != 0 && ev != 0xE) {
-        q->b50 = 0;
-        q->b51 = 0;
+        q->unk50 = 0;
+        q->unk51 = 0;
     }
-    if (q->b0B > 0) {
-        q->b0B--;
-        if (q->b0B == 0) {
+    if (q->unkB > 0) {
+        q->unkB--;
+        if (q->unkB == 0) {
             func_09ACB610(p, 0x63, 0, 0);
         }
     }

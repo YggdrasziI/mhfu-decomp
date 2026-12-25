@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D21218_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -34,7 +35,7 @@ u8 func_09AD9B50(UnkObj_A *p, u16 a1, s32 a2);
 void func_09D1DFE8_em59(Unk09AC46B0 *p, u8 a1);
 
 void func_09D21218_em59(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BF0D8_790 *s = (Unk089BF0D8_790 *)p->unk790;
     s32 done;
 
     if (p->unk299 == 0x1B) {
@@ -46,17 +47,17 @@ void func_09D21218_em59(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         p->unk280 = 2;
         func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
-        *(s32 *)(s + 0x44) = 0x180;
+        s->unk44 = 0x180;
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
-        *(u8 *)(s + 0x10) = 0;
+        s->unk10 = 0;
         p->unk414 = 150;
         if (p->unk299 == 0x1B) {
             p->unk769 = 100;
         }
         break;
     case 1:
-        done = (u8)func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x44), 1);
+        done = (u8)func_09AD9B50((UnkObj_A *)p, (u16)s->unk44, 1);
         if (--p->unk414 <= 0 || done != 0) {
             p->unk1D5 += 1;
             if (p->unk299 == 0x1B) {

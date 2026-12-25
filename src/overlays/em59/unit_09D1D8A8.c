@@ -3,9 +3,10 @@
  * Same code as func_08856C94 (src/unit_08856C94.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef signed char s8;
 
 void func_09D1D8A8_em59(Unk09AC46B0 *arg0) {
-    arg0->unk790[4] = 1;
+    ((Unk089BF0D8_790 *)arg0->unk790)->unk4 = 1;
 }

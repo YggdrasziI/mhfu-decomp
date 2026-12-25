@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1A200_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* em83 overlay: initial state of the monster and of its work area at +0x790. */
 
@@ -17,13 +18,13 @@ extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
 /* The second parameter is unread here; the callers pass it. */
 void func_09D1A200_em83(Unk09AC46B0 *o, s32 a) {
-    char *w = o->unk790;
+    Unk089BB4A4_790 *w = (Unk089BB4A4_790 *)o->unk790;
     s16 v;
 
     func_09AC8EE0(o, 1, 0, 0);
     func_09AD3108(o, 3);
     func_09AD3108(o, 4);
-    *(s16 *)(w + 0x10) = 0;
+    w->unk10 = 0;
     v = func_09AC9020(o, 0);
     o->unk2E4 = v;
     o->unk41E = v;
@@ -32,35 +33,35 @@ void func_09D1A200_em83(Unk09AC46B0 *o, s32 a) {
     o->unk52D = 0;
     o->unk3D0 = 0;
     o->unk2A8 = 500.0f;
-    *(s16 *)(w + 0xA) = 0x4000;
-    *(s32 *)(w + 0x30) = 0x100;
-    *(s32 *)(w + 0x34) = 0x200;
-    *(s32 *)(w + 0x38) = 0x100;
-    *(s32 *)(w + 0x18) = 0x2000;
-    *(s32 *)(w + 0x14) = 0;
-    *(u8 *)(w + 0x7A) = 0x1E;
-    *(u8 *)(w + 0x44) = 0;
-    *(u8 *)(w + 0x45) = 0;
-    *(u8 *)(w + 0x46) = 0;
-    *(u8 *)(w + 0xF) = 0;
-    *(s16 *)(w + 0x4E) = 0;
-    *(u8 *)(w + 0x56) = 0;
-    *(u8 *)(w + 0x57) = 0;
-    *(s16 *)(w + 0x5E) = 0;
-    *(s16 *)(w + 0x60) = 0;
-    *(s16 *)(w + 0x50) = 0;
-    *(u8 *)(w + 0x58) = 0;
-    *(u8 *)(w + 0x59) = 0;
-    *(s16 *)(w + 0x62) = 0;
-    *(s16 *)(w + 0x64) = 0;
-    *(s16 *)(w + 0x52) = 0;
-    *(u8 *)(w + 0x5A) = 0;
-    *(u8 *)(w + 0x5B) = 0;
-    *(s16 *)(w + 0x66) = 0;
-    *(s16 *)(w + 0x68) = 0;
-    *(s16 *)(w + 0x54) = 0;
-    *(u8 *)(w + 0x5C) = 0;
-    *(u8 *)(w + 0x5D) = 0;
-    *(s16 *)(w + 0x6A) = 0;
-    *(s16 *)(w + 0x6C) = 0;
+    w->unkA = 0x4000;
+    w->unk30 = 0x100;
+    w->unk34 = 0x200;
+    w->unk38 = 0x100;
+    w->unk18 = 0x2000;
+    w->unk14 = 0;
+    w->unk7A = 0x1E;
+    w->unk44 = 0;
+    w->unk45 = 0;
+    w->unk46 = 0;
+    w->unkF = 0;
+    w->unk4E[0] = 0;
+    w->unk56[0][0] = 0;
+    w->unk56[0][1] = 0;
+    w->unk5E[0][0] = 0;
+    w->unk5E[0][1] = 0;
+    w->unk4E[1] = 0;
+    w->unk56[1][0] = 0;
+    w->unk56[1][1] = 0;
+    w->unk5E[1][0] = 0;
+    w->unk5E[1][1] = 0;
+    w->unk4E[2] = 0;
+    w->unk56[2][0] = 0;
+    w->unk56[2][1] = 0;
+    w->unk5E[2][0] = 0;
+    w->unk5E[2][1] = 0;
+    w->unk4E[3] = 0;
+    w->unk56[3][0] = 0;
+    w->unk56[3][1] = 0;
+    w->unk5E[3][0] = 0;
+    w->unk5E[3][1] = 0;
 }

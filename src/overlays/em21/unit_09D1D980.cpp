@@ -1,5 +1,6 @@
 /* func_09D1D980_em21 (em21.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 #pragma exceptions off
 
@@ -74,14 +75,14 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09D1D980_em21(Unk09AC46B0 *p, s32 a1, u8 a2) {
-    char *q = p->unk790;
+    Unk089BB990_790 *q = (Unk089BB990_790 *)p->unk790;
     Vec pt;
     u16 d;
 
     p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0xE:
-        *(u8 *)(q + 0x7A) = 0;
+        q->unk7A = 0;
         func_09AD9860((UnkObj_A *)p, 1000.0f, 0.0f, 2);
     case 0x0:
     case 0x1:
@@ -144,7 +145,7 @@ void func_09D1D980_em21(Unk09AC46B0 *p, s32 a1, u8 a2) {
             ((Obj *)(UnkObj_A *)p)->vfunc_88(0, 1, 1);
             return;
         }
-        *(u8 *)(q + 7) = 4;
+        q->unk7 = 4;
         if (p->unk6DB) {
             p->unk504 = func_09D1DE90_em21(p, &pt);
             p->unk506 = 2;

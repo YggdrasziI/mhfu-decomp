@@ -5,6 +5,7 @@
 #include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* em58 0x09D1DB28: three-step action on the state byte at +0x1D5. Step 0
  * advances, clears bit 1 of the word at +0x410, sets the byte at +0x280 to 2,
@@ -36,7 +37,7 @@ extern void func_09D211D0_em58(Unk09AC46B0 *p);
 extern void func_09D212C0_em58(Unk09AC46B0 *p);
 
 void func_09D1DB28_em58(Unk09AC46B0 *p, s32 kind) {
-    char *q = p->unk790;
+    Unk089BEF04_790 *q = (Unk089BEF04_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -53,12 +54,12 @@ void func_09D1DB28_em58(Unk09AC46B0 *p, s32 kind) {
             if (kind == 0) {
                 func_08813024(D_089CBBE4, 2, (UnkObj_A *)p, 2);
             } else if (kind == 1) {
-                if (p->unk6DB != 0 && *(s8 *)(q + 1) < 10) {
-                    (*(s8 *)(q + 1))++;
-                    if (*(s8 *)(q + 1) >= 10) {
+                if (p->unk6DB != 0 && q->unk1 < 10) {
+                    (q->unk1)++;
+                    if (q->unk1 >= 10) {
                         func_08869564(D_08A62C7C);
                     }
-                    D_089CC438->unk38F = *(s8 *)(q + 1);
+                    D_089CC438->unk38F = q->unk1;
                 }
                 func_09D20FE8_em58(p);
             }

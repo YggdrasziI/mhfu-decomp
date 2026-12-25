@@ -8,6 +8,7 @@
  * evidence of the original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -28,15 +29,6 @@ struct Ent {
     u8 b1;
     u8 b2;
     char pad3[5];
-};
-
-struct Sub {
-    char pad00[0x6];
-    s16 h06; /* 0x06 */
-    char pad08[0xA - 0x8];
-    s8 b0A; /* 0x0A */
-    char pad0B[0x18 - 0xB];
-    s8 b18; /* 0x18 */
 };
 
 extern "C" {
@@ -126,12 +118,12 @@ static inline u16 conv_id(u16 id, s32 e) {
 }
 
 extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
-    Sub *q;
+    Unk089BB69C_790 *q;
     s32 id;
     s32 out;
     u8 i;
 
-    q = (Sub *)(p->unk790);
+    q = (Unk089BB69C_790 *)p->unk790;
     func_09AD84C0(p);
     if (p->unk1E8 == 0x4B || p->unk1E8 == 0x51) {
         func_09AC9810(p);
@@ -168,8 +160,8 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
             p->unk638 &= ~0x80;
         }
     }
-    if (q->h06 != 0) {
-        q->h06--;
+    if (q->unk6 != 0) {
+        q->unk6--;
     }
     if (p->unk1E8 == 0x4C || p->unk1E8 == 0x58) {
         if (p->unk1E8 == 0x4C) {
@@ -459,7 +451,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
             if (p->unk5F0 != 0) {
                 break;
             }
-            if (q->b0A == 1) {
+            if (q->unkA == 1) {
                 if (p->unk280 == 2 || p->unk280 == 4) {
                     if (flag20(p) == 1) {
                         break;
@@ -544,7 +536,7 @@ skip:
         func_09D36A08_em75(p);
         p->unk4B7 = 0;
     }
-    if (p->unk298 == 2 && q->b18 == 1) {
+    if (p->unk298 == 2 && q->unk18 == 1) {
         p->unk4C0 = 2;
     }
     if (p->unk1E8 == 0x4C || p->unk1E8 == 0x58) {

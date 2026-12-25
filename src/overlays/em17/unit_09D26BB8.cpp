@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -26,7 +27,7 @@ extern u8 func_09D1E610_em17(Unk09AC46B0 *);
 extern void func_09D1E7B8_em17(Unk09AC46B0 *);
 
 void func_09D26BB8_em17(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBB88_790 *q = (Unk089BBB88_790 *)p->unk790;
     s32 ok = 0;
     s32 idx;
     u16 k;
@@ -59,7 +60,7 @@ void func_09D26BB8_em17(Unk09AC46B0 *p) {
             p->unk410 &= ~2;
             func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
             func_09D1E2D0_em17(p, 3);
-            q[0x18] = 0;
+            q->unk18 = 0;
             p->unk248 = 20.0f;
             break;
         case 1:
@@ -77,7 +78,7 @@ void func_09D26BB8_em17(Unk09AC46B0 *p) {
             break;
         case 2:
             if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-                *(s16 *)(q + 6) = 0x96;
+                q->unk6 = 0x96;
                 p->unk1D5 += 1;
                 p->unk4C0 = 0;
                 func_09D1E7B8_em17(p);

@@ -1,5 +1,6 @@
 /* func_09D200E0_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -15,7 +16,7 @@ extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09D1FA78_em02(Unk09AC46B0 *);
 
 void func_09D200E0_em02(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BE6B0_790 *s = (Unk089BE6B0_790 *)p->unk790;
     u16 d;
     u32 step;
 
@@ -24,8 +25,8 @@ void func_09D200E0_em02(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        *(u16 *)(s + 0x14) = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
-        d = *(u16 *)(s + 0x14) - p->unk1F4;
+        s->unk14 = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
+        d = s->unk14 - p->unk1F4;
         if (d <= 0x2000U || d >= 0xE000U) {
             func_09AC5228((UnkObj_A *)p, 6, 0, 0);
         } else if (d >= 0x8000U) {
@@ -44,9 +45,9 @@ void func_09D200E0_em02(Unk09AC46B0 *p) {
             func_09D1FA78_em02((Unk09AC46B0 *)(UnkObj_A *)p);
         } else if (p->unk324 == 0x3EE) {
             step = p->unk4B0 * 91.0f;
-            d = *(u16 *)(s + 0x14) - (u16)p->unk1F4;
+            d = s->unk14 - (u16)p->unk1F4;
             if ((u16)(d + step) < step * 2) {
-                p->unk1F4 = *(u16 *)(s + 0x14);
+                p->unk1F4 = s->unk14;
             } else if (d < 0x8000U) {
                 p->unk1F4 = (u16)(p->unk1F4 + step);
             } else {
@@ -54,9 +55,9 @@ void func_09D200E0_em02(Unk09AC46B0 *p) {
             }
         } else if ((u8)func_08864408(89.0f, &p->unk80, 0) == 0) {
             step = p->unk4B0 * 372.0f;
-            d = *(u16 *)(s + 0x14) - (u16)p->unk1F4;
+            d = s->unk14 - (u16)p->unk1F4;
             if ((u16)(d + step) < step * 2) {
-                p->unk1F4 = *(u16 *)(s + 0x14);
+                p->unk1F4 = s->unk14;
             } else if (d < 0x8000U) {
                 p->unk1F4 = (u16)(p->unk1F4 + step);
             } else {

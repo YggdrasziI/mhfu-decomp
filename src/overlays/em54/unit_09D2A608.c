@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* Close to func_09D28018_em40 (src/overlays/em40/unit_09D28018.c): states 0 to 2
  * on the byte at +0x1D5, fall towards the height at +0x2CC. */
@@ -11,13 +12,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Sub {
-    char pad00[0x20];
-    s32 ang[3]; /* 0x20 */
-    char pad2C[0x49 - 0x2C];
-    u8 b49; /* 0x49 */
-} Sub;
 
 extern Unk089CBBE4 *D_089CBBE4;
 
@@ -29,7 +23,7 @@ extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D211F8_em54(Unk09AC46B0 *, s32, s32);
 
 void func_09D2A608_em54(Unk09AC46B0 *o) {
-    Sub *s = (Sub *)o->unk790;
+    Unk089BECA0_790 *s = (Unk089BECA0_790 *)o->unk790;
     f32 d;
     u8 st;
 
@@ -51,15 +45,15 @@ void func_09D2A608_em54(Unk09AC46B0 *o) {
                 d += o->unk244;
             } while (!(d <= 0.0f) && (o->unk244 < -200.0f) ^ 1);
         }
-        s->b49 = 0;
-        s->ang[0] = 0;
-        s->ang[2] = 0;
+        s->unk49 = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
-        s->ang[0] = 0;
-        s->ang[1] = o->unk1F4;
-        s->ang[2] = 0;
-        func_09AC8CF8((UnkObj_A *)o, s->ang);
+        s->unk20 = 0;
+        s->unk24 = o->unk1F4;
+        s->unk28 = 0;
+        func_09AC8CF8((UnkObj_A *)o, &s->unk20);
         if (o->unk244 < -10.0f) {
             o->unk244 += 0.75f;
         }

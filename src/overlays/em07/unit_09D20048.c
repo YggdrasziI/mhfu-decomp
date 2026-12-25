@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -11,7 +12,7 @@ extern void func_09D21440_em07(Unk09AC46B0 *);
 extern void func_09D1EC00_em07(Unk09AC46B0 *);
 
 void func_09D20048_em07(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BE7F0_790 *q = (Unk089BE7F0_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -23,7 +24,7 @@ void func_09D20048_em07(Unk09AC46B0 *p) {
     case 1:
         if (func_08864348(&p->unk80, 0, 210.0f)) {
             if (p->unk6DB != 0) {
-                *(u8 *)q = 2;
+                q->unk0 = 2;
             }
             func_09D21440_em07(p);
         }

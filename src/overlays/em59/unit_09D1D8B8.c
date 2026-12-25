@@ -3,6 +3,7 @@
  * Same code as func_09C1BF90_game_sub (src/overlays/game_sub/unit_09C1BF90.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1D8B8_em59: clears the byte +0x794 of a0. */
 
@@ -11,5 +12,5 @@ typedef unsigned char u8;
 
 void func_09D1D8B8_em59(Unk09AC46B0 *a0)
 {
-    a0->unk790[4] = 0;
+    ((Unk089BF0D8_790 *)a0->unk790)->unk4 = 0;
 }

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1CD28_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1CD28_em58: byte state machine at +0x1D5 (states 0 to 2). State 0
  * stores the distance between the vectors at +0x200 and +0x5D0 in +0x76C;
@@ -64,7 +65,7 @@ static inline s32 is_busy(Unk09AC46B0 *o)
 
 void func_09D1CD28_em58(Unk09AC46B0 *o)
 {
-    char *sub = o->unk790;
+    Unk089BEF04_790 *sub = (Unk089BEF04_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -79,7 +80,7 @@ void func_09D1CD28_em58(Unk09AC46B0 *o)
     case 1:
         o->unk244 = -10.0f + sin_rad(6.2831855f * (360.0f * (f32)(o->unk414 << 10) / 65536.0f / 360.0f));
         (o->unk414)++;
-        func_09AC8CF8((UnkObj_A *)o, sub + 0x10);
+        func_09AC8CF8((UnkObj_A *)o, (char *)&sub->unk10);
         if (o->unk2CC >= o->unk204) {
             (o->unk1D5)++;
             o->unk204 = o->unk2CC;

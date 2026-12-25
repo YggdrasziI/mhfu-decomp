@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1DD58_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1DD58_em83 (em83.ovl, ULES01213): action request filter; close
  * relative of func_09D1D980_em21 (src/overlays/em21/unit_09D1D980.cpp). */
@@ -83,7 +84,7 @@ static inline s32 is_busy(Unk09AC46B0 *p) {
 }
 
 void func_09D1DD58_em83(Unk09AC46B0 *p, s32 a1, u8 a2) {
-    char *q = p->unk790;
+    Unk089BB4A4_790 *q = (Unk089BB4A4_790 *)p->unk790;
     Vec pt;
     u16 d;
 
@@ -152,7 +153,7 @@ void func_09D1DD58_em83(Unk09AC46B0 *p, s32 a1, u8 a2) {
             ((Obj *)(UnkObj_A *)p)->vfunc_88(0, 1, 1);
             return;
         }
-        *(u8 *)(q + 7) = 4;
+        q->unk7 = 4;
         if (p->unk6DB) {
             p->unk504 = (u8)func_09D1E308_em83(p, &pt);
             p->unk506 = 2;

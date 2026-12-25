@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D231B8_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D231B8_em15: sets the byte at +0x529 to 5 and copies the float at
  * +0x2A0 to +0x204, then steps the byte state at +0x1D5: state 0 sets up
@@ -65,11 +66,11 @@ u8 func_09AD9B50(Unk09AC46B0 *, u16, s32);
 void func_09D1EC28_em15(Unk09AC46B0 *);
 
 void func_09D231B8_em15(Unk09AC46B0 *o) {
-    char *q;
+    Unk089BBC84_790 *q;
 
     P(o, 0x529, u8) = 5;
     P(o, 0x204, f32) = P(o, 0x2A0, f32);
-    q = o->unk790;
+    q = (Unk089BBC84_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         P(o, 0x280, u8) = 2;
@@ -82,7 +83,7 @@ void func_09D231B8_em15(Unk09AC46B0 *o) {
     case 1:
         if (dist_xz((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0)) <= 300.0f ||
             --P(o, 0x414, s32) <= 0) {
-            if (--P(q, 0xA, s8) <= 0) {
+            if (--P((char *)q, 0xA, s8) <= 0) {
                 o->unk1D5++;
                 func_09D1EC28_em15(o);
             } else {

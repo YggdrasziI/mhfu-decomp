@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1D798_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* em15 overlay: initial state of the monster and of its work area at +0x790. */
 
@@ -14,7 +15,7 @@ extern void func_09AD3108(Unk09AC46B0 *p, s32 bit);
 extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
 void func_09D1D798_em15(Unk09AC46B0 *o) {
-    char *w = o->unk790;
+    Unk089BBC84_790 *w = (Unk089BBC84_790 *)o->unk790;
     s16 v;
 
     func_09AC8EE0(o, 1, 0, 0);
@@ -27,12 +28,12 @@ void func_09D1D798_em15(Unk09AC46B0 *o) {
     o->unk4B6 = 0;
     o->unk52D = 0;
     o->unk3D0 = 0;
-    *(s16 *)(w + 0x14) = 0x4000;
-    *(s32 *)(w + 0x30) = 0x100;
-    *(s32 *)(w + 0x34) = 0x200;
-    *(s32 *)(w + 0x38) = 0x100;
-    *(s32 *)(w + 0x1C) = 0;
-    *(u8 *)(w + 0x50) = 0;
-    *(u8 *)(w + 0x51) = 0;
-    *(u8 *)(w + 0xC) = 0;
+    w->unk14 = 0x4000;
+    w->unk30 = 0x100;
+    w->unk34 = 0x200;
+    w->unk38 = 0x100;
+    w->unk1C = 0;
+    w->unk50 = 0;
+    w->unk51 = 0;
+    w->unkC = 0;
 }

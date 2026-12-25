@@ -19,16 +19,12 @@ typedef float f32;
 
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_records.h"
 
 typedef struct Vec3 {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec3;
-
-typedef struct Sub {
-    char pad00[4];
-    s16 id; /* 0x4 */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
@@ -136,15 +132,15 @@ static inline void effect_100C(Unk09AC46B0 *p) {
 }
 
 void func_09D1BC60_em83(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BB4A4_790 *s = (Unk089BB4A4_790 *)p->unk790;
     Vec3 v;
     f32 f;
     f32 t;
 
-    if (p->unk324 != s->id) {
-        s->id = p->unk324;
+    if (p->unk324 != s->unk4) {
+        s->unk4 = p->unk324;
     }
-    switch (s->id) {
+    switch (s->unk4) {
     case 0x3e9:
         func_09D28538_em83(p, 0x3);
         break;

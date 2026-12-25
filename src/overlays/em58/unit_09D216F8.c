@@ -13,6 +13,7 @@ typedef int s32;
 typedef float f32;
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_records.h"
 
 extern UnkRec1D0_A D_09BB89B0[];
@@ -21,7 +22,7 @@ extern char *func_09AD1D08(UnkObj_A *p, s32 a1);
 void func_09D216F8_em58(UnkObj_A *p, s8 mode, s32 frames, f32 f) {
     char *rec;
     f32 y;
-    char *sub = p->unk790;
+    Unk089BEF04_790 *sub = (Unk089BEF04_790 *)p->unk790;
 
     rec = func_09AD1D08(p, *(s32 *)((char *)D_09BB89B0[p->unk1E8].unk158 + 4));
     if (rec == 0) {
@@ -39,6 +40,6 @@ void func_09D216F8_em58(UnkObj_A *p, s8 mode, s32 frames, f32 f) {
     case 2:
         break;
     }
-    *(s16 *)(sub + 0x58) = frames;
-    *(f32 *)(sub + 0x54) = (y - p->unk204) / (f32)frames;
+    sub->unk58 = frames;
+    sub->unk54 = (y - p->unk204) / (f32)frames;
 }

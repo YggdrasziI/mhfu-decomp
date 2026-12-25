@@ -3,6 +3,7 @@
  */
 #include "unk_ui.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1E2C0_em01 (em01.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 4). */
@@ -31,23 +32,23 @@ void func_08844390(Unk089CBBEC *a, Unk09AC46B0 *p);
 void func_09D1A3D0_em01(Unk09AC46B0 *p, u8 a1);
 
 void func_09D1E2C0_em01(Unk09AC46B0 *p) {
-    char *s;
+    Unk089BBE7C_790 *s;
 
-    s = p->unk790;
+    s = (Unk089BBE7C_790 *)p->unk790;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        *(s32 *)(s + 0x54) = 0x100;
+        s->unk54 = 0x100;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         p->unk280 = 2;
         func_08865E40((UnkObj_A *)p);
         func_09ACFC00(p, (char *)&p->unk5D0);
-        *(u8 *)(s + 0x18) = 1;
+        s->unk18 = 1;
         break;
     case 1:
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x54), 1);
+        func_09AD9B50((UnkObj_A *)p, (u16)s->unk54, 1);
         func_09D2EB80_em01(p, 1);
         p->unk204 += 100.0f;
         if (p->unk204 >= p->unk5D4) {
@@ -62,10 +63,10 @@ void func_09D1E2C0_em01(Unk09AC46B0 *p) {
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0x4E1, D_09D355A0_em01);
-        *(s32 *)(s + 0x40) = p->unk1F0;
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        *(s32 *)(s + 0x48) = 0;
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        s->unk40 = p->unk1F0;
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         if ((u8)func_09C40040(p->unk29A, (char *)&p->unk200) == 0) {
             p->unk1D5 += 1;
         }

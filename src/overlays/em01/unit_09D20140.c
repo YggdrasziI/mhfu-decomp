@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20140_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -23,11 +24,11 @@ extern s32 func_09D2EFC8_em01(Unk09AC46B0 *);
 
 /* State machine on the u8 at +0x1D5 (sub-state at +0x1D6). */
 void func_09D20140_em01(Unk09AC46B0 *p) {
-    char *q;
+    Unk089BBE7C_790 *q;
     u8 st;
 
     st = p->unk1D5;
-    q = p->unk790;
+    q = (Unk089BBE7C_790 *)p->unk790;
     switch (st) {
     case 0:
         switch (p->unk1D6) {
@@ -63,10 +64,10 @@ void func_09D20140_em01(Unk09AC46B0 *p) {
         }
         break;
     case 3:
-        *(s32 *)(q + 0x40) = 0;
-        *(s32 *)(q + 0x44) = p->unk1F4;
-        *(s32 *)(q + 0x48) = 0;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x40);
+        q->unk40 = 0;
+        q->unk44 = p->unk1F4;
+        q->unk48 = 0;
+        func_09AC8DE0((UnkObj_A *)p, (char *)&q->unk40);
         if (p->unk76C <= 500.0f) {
             func_09D2D158_em01(p);
         }

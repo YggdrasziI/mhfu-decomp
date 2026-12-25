@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D217C0_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma optimize_for_size off
 typedef int s32;
@@ -13,16 +14,6 @@ typedef signed char s8;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x30];
-    Vec v30;                 /* 0x30 */
-    s32 w40;                 /* 0x40 */
-    s32 w44;
-    s32 w48;
-    char pad4C[0x54 - 0x4C];
-    u16 h54;                 /* 0x54 */
-};
 
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
 extern "C" {
@@ -119,8 +110,8 @@ static inline f32 vsqrt(f32 x) {
     return r;
 }
 
-static inline f32 goal_dist(Unk09AC46B0 *o, Sub *s) {
-    return vec_dist_from((Vec *)&o->unk200, &s->v30);
+static inline f32 goal_dist(Unk09AC46B0 *o, Unk089BBE7C_790 *s) {
+    return vec_dist_from((Vec *)&o->unk200, (Vec *)&s->unk30);
 }
 
 static inline s32 stop_frames(Unk09AC46B0 *o) {
@@ -128,14 +119,14 @@ static inline s32 stop_frames(Unk09AC46B0 *o) {
 }
 
 void func_09D217C0_em01(Unk09AC46B0 *o) {
-    Sub *s = (Sub *)o->unk790;
+    Unk089BBE7C_790 *s = (Unk089BBE7C_790 *)o->unk790;
 
     o->unk4B0 = 1.0f;
     switch (o->unk1D5) {
     case 0:
         o->unk280 = 2;
-        vec_set(&s->v30, o->unk200, o->unk204, o->unk208, 1.0f);
-        func_09AD9B50(o, s->h54, 2);
+        vec_set((Vec *)&s->unk30, o->unk200, o->unk204, o->unk208, 1.0f);
+        func_09AD9B50(o, (u16)s->unk54, 2);
         func_09AD9470(o);
         o->unk410 &= ~2;
         if (o->unk76A <= 0x100 || o->unk76A >= 0xFF00) {
@@ -158,7 +149,7 @@ void func_09D217C0_em01(Unk09AC46B0 *o) {
             o->unk414 = 300;
             o->vfunc_88(2, 1, 1);
         } else {
-            func_09AD9B50(o, s->h54, 2);
+            func_09AD9B50(o, (u16)s->unk54, 2);
             func_09AD9470(o);
             if (o->unk76A <= 0x100 || o->unk76A >= 0xFF00) {
                 o->unk1D5 = 2;
@@ -170,10 +161,10 @@ void func_09D217C0_em01(Unk09AC46B0 *o) {
         break;
     case 2:
         o->unk1D5++;
-        func_09AD9B50(o, s->h54, 2);
+        func_09AD9B50(o, (u16)s->unk54, 2);
         break;
     case 3:
-        func_09AD9B50(o, s->h54, 2);
+        func_09AD9B50(o, (u16)s->unk54, 2);
         o->unk2C4 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) - 300.0f;
         if (o->unk2C4 < 0.0f) {
             o->unk2C4 = 0.0f;
@@ -185,7 +176,7 @@ void func_09D217C0_em01(Unk09AC46B0 *o) {
         }
         break;
     case 4:
-        func_09AD9B50(o, s->h54, 2);
+        func_09AD9B50(o, (u16)s->unk54, 2);
         if (o->unk80.unk10[0].unk2E == 0) {
             if (!func_08864408(&o->unk80, 0, 90.0f)) {
                 Vec v;
@@ -207,10 +198,10 @@ void func_09D217C0_em01(Unk09AC46B0 *o) {
                         o->unk248 *= 0.8f;
                     }
                 }
-                s->w44 = o->unk1F4;
-                s->w48 = 0;
-                func_09ACF6B0(o, &s->w40, -200.0f, -300.0f);
-                func_09AC8DE0(o, &s->w40);
+                s->unk44 = o->unk1F4;
+                s->unk48 = 0;
+                func_09ACF6B0(o, &s->unk40, -200.0f, -300.0f);
+                func_09AC8DE0(o, &s->unk40);
                 func_09AB9FC8(o, o->unk542, &v, 0);
                 if (o->unk204 < v.y) {
                     o->unk204 = v.y;
@@ -229,13 +220,13 @@ void func_09D217C0_em01(Unk09AC46B0 *o) {
     case 5: {
         f32 d = goal_dist(o, s);
 
-        s->w40 = 0;
-        s->w44 = func_09AC8AF0(o, (Vec *)&o->unk200, &s->v30);
-        s->w48 = 0;
+        s->unk40 = 0;
+        s->unk44 = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&s->unk30);
+        s->unk48 = 0;
         if (o->unk414 != 0) {
             o->unk248 = d / (f32)o->unk414;
-            o->unk244 = (s->v30.y - o->unk204) / (f32)o->unk414--;
-            func_09AC8CF8(o, &s->w40);
+            o->unk244 = (s->unk34 - o->unk204) / (f32)o->unk414--;
+            func_09AC8CF8(o, &s->unk40);
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;

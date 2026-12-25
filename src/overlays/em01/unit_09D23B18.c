@@ -5,6 +5,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -29,7 +30,7 @@ extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 extern void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
 
 void func_09D23B18_em01(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBE7C_790 *q = (Unk089BBE7C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -56,7 +57,7 @@ void func_09D23B18_em01(Unk09AC46B0 *p) {
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;
             p->unk1D5 += 1;
-            if (--*(s8 *)(q + 0x1A) <= 0) {
+            if (--q->unk1A <= 0) {
                 func_09D1A350_em01((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
             } else {
                 func_09AD9508(p);

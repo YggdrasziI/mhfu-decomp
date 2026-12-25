@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D239D8_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D239D8_em59: state machine on the byte at +0x1D5 (states 0 to 2);
  * state 1 speeds +0x244 up to 100; the height +0x204 is kept at or above +0x2CC. */
@@ -20,12 +21,12 @@ void func_09D1D8B8_em59(Unk09AC46B0 *a0);
 void func_09AC8CF8(UnkObj_A *o, s32 *q);
 
 void func_09D239D8_em59(Unk09AC46B0 *o) {
-    u8 *s;
+    Unk089BF0D8_790 *s;
     u8 st;
 
     o->unk4B4 = 5;
     o->unk35E = 5;
-    s = (u8 *)(s32 *)o->unk790;
+    s = (Unk089BF0D8_790 *)o->unk790;
     st = o->unk1D5;
     switch (st) {
     case 0:
@@ -33,7 +34,7 @@ void func_09D239D8_em59(Unk09AC46B0 *o) {
         o->unk410 &= ~2;
         o->unk280 = 2;
         func_09AC5228((UnkObj_A *)o, 0x12, 0, 0);
-        s[0x10] = 0;
+        s->unk10 = 0;
         func_08865E40((UnkObj_A *)o);
         o->unk244 = 10.0f;
         func_09AC92B0(o, 0, 0);

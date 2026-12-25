@@ -3,6 +3,7 @@
  * C++ for the virtual call. Speed setting: 0.8f is built in registers.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -14,13 +15,6 @@ typedef float f32;
 
 struct Vec {
     f32 x, y, z, w; /* w is never written here */
-};
-
-struct Sub {
-    char pad00[0x20];
-    s32 w20; /* 0x20 */
-    s32 w24; /* 0x24 */
-    s32 w28; /* 0x28 */
 };
 
 extern "C" {
@@ -70,7 +64,7 @@ static inline u16 conv_id(u16 id) {
 }
 
 extern "C" void func_09D214F0_em83(Unk09AC46B0 *p, s32 kind) {
-    Sub *q = (Sub *)(p->unk790);
+    Unk089BB4A4_790 *q = (Unk089BB4A4_790 *)p->unk790;
     Vec v;
 
     switch (p->unk1D5) {
@@ -84,8 +78,8 @@ extern "C" void func_09D214F0_em83(Unk09AC46B0 *p, s32 kind) {
         }
         p->unk248 = 70.0f;
         p->unk254 = -4.0f;
-        q->w20 = 0;
-        q->w28 = 0;
+        q->unk20 = 0;
+        q->unk28 = 0;
         if (kind == 1) {
             p->unk4C0 = 2;
             p->unk280 = 0;
@@ -113,8 +107,8 @@ extern "C" void func_09D214F0_em83(Unk09AC46B0 *p, s32 kind) {
         }
         break;
     case 3:
-        q->w24 = p->unk1F4;
-        func_09AC8DE0(p, &q->w20);
+        q->unk24 = p->unk1F4;
+        func_09AC8DE0(p, &q->unk20);
         if (kind == 1 && p->unk1D6 == 0) {
             p->unk4C0 = 2;
         }
@@ -155,8 +149,8 @@ extern "C" void func_09D214F0_em83(Unk09AC46B0 *p, s32 kind) {
         }
         break;
     case 4:
-        q->w24 = p->unk1F4;
-        func_09AC8DE0(p, &q->w20);
+        q->unk24 = p->unk1F4;
+        func_09AC8DE0(p, &q->unk20);
         p->unk76C -= p->unk248;
         if (p->unk76C <= 0.0f || p->unk248 <= 0.0f) {
             p->unk1D5++;

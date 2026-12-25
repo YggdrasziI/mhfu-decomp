@@ -1,5 +1,6 @@
 /* func_09D24C10_em02: state machine on the byte at +0x1D5 (cases 0-12, jump table), then a func_09AD7EA8 check that resets the position and calls the virtual method at vtable +0x88. C++ for the virtual call. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -15,17 +16,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x18];
-    u8 b18; /* 0x18 */
-    char pad19[0x40 - 0x19];
-    s32 w40; /* 0x40 */
-    s32 w44; /* 0x44 */
-    s32 w48; /* 0x48 */
-    char pad4C[0x54 - 0x4C];
-    s32 w54; /* 0x54 */
-};
 
 
 extern "C" {
@@ -86,7 +76,7 @@ extern void func_08865E40(Unk09AC46B0 *);
 }
 
 extern "C" void func_09D24C10_em02(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)p->unk790;
+    Unk089BE6B0_790 *s = (Unk089BE6B0_790 *)p->unk790;
     u8 st;
 
     p->unk4B4 = 5;
@@ -117,7 +107,7 @@ extern "C" void func_09D24C10_em02(Unk09AC46B0 *p) {
             p->unk1D5++;
             func_09AC5228(p, 9, 0, 0);
             func_09D1F108_em02(p, 0);
-            s->b18 = 0;
+            s->unk18 = 0;
         }
         break;
     case 2:
@@ -131,9 +121,9 @@ extern "C" void func_09D24C10_em02(Unk09AC46B0 *p) {
         if (func_09D1F3D0_em02(p)) {
             p->unk1D5++;
             func_09AC5228(p, 10, 0, 0);
-            s->w40 = 0;
-            s->w44 = p->unk1F4;
-            s->w48 = 0;
+            s->unk40 = 0;
+            s->unk44 = p->unk1F4;
+            s->unk48 = 0;
         }
         break;
     case 4:
@@ -142,7 +132,7 @@ extern "C" void func_09D24C10_em02(Unk09AC46B0 *p) {
         p->unk204 += 20.0f;
         if (p->unk204 >= p->unk5D4) {
             p->unk1D5++;
-            s->w54 = 0x100;
+            s->unk54 = 0x100;
             p->unk5D0 = 11980.0f;
             p->unk5D4 = 5860.0f;
             p->unk5D8 = 15200.0f;
@@ -152,11 +142,11 @@ extern "C" void func_09D24C10_em02(Unk09AC46B0 *p) {
         }
         break;
     case 5:
-        func_09AD9B50(p, *(u16 *)&s->w54, 1);
-        s->w44 = p->unk1F4;
-        s->w48 = 0;
-        func_09ACF980(p, (char *)&s->w40, 0.0f, 0.0f);
-        func_09AC8CF8(p, (char *)&s->w40);
+        func_09AD9B50(p, *(u16 *)&s->unk54, 1);
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
+        func_09ACF980(p, (char *)&s->unk40, 0.0f, 0.0f);
+        func_09AC8CF8(p, (char *)&s->unk40);
         if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 10.0f * p->unk248) {
             p->unk1D5++;
             func_08865E40(p);
@@ -164,16 +154,16 @@ extern "C" void func_09D24C10_em02(Unk09AC46B0 *p) {
         }
         break;
     case 6:
-        s->w44 = p->unk1F4;
-        func_09AC8CF8(p, (char *)&s->w40);
+        s->unk44 = p->unk1F4;
+        func_09AC8CF8(p, (char *)&s->unk40);
         if (700.0f + p->unk2CC > p->unk204) {
             p->unk1D5++;
             p->unk244 = -20.0f;
         }
         break;
     case 7:
-        s->w44 = p->unk1F4;
-        func_09AC8CF8(p, (char *)&s->w40);
+        s->unk44 = p->unk1F4;
+        func_09AC8CF8(p, (char *)&s->unk40);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5++;
             func_09AC5228(p, 12, 0, 0);

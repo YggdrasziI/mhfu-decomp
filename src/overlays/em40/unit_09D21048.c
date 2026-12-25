@@ -3,6 +3,7 @@
  * Same code as func_09D22350_em14 (src/overlays/em14/unit_09D22350.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -21,7 +22,7 @@ extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09D1CDD8_em40(Unk09AC46B0 *, u8);
 
 void func_09D21048_em40(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB798_790 *s = (Unk089BB798_790 *)p->unk790;
     Vec v;
 
     switch (p->unk1D5) {
@@ -30,15 +31,15 @@ void func_09D21048_em40(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         p->unk280 = 2;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
-        *(u8 *)(s + 0x18) = 0;
-        *(s32 *)(s + 0x30) = 0;
-        *(s32 *)(s + 0x38) = 0;
+        s->unk18 = 0;
+        s->unk30 = 0;
+        s->unk38 = 0;
         func_08865E40((UnkObj_A *)p);
         p->unk244 = 20.0f;
         break;
     case 1:
-        *(s32 *)(s + 0x34) = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, &v);
-        func_09AC8CF8((UnkObj_A *)p, s + 0x30);
+        s->unk34 = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, &v);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk30);
         p->unk414 -= 1;
         if (p->unk414 > 0 && !(p->unk204 > p->unk5D4 + 1000.0f)) {
             break;

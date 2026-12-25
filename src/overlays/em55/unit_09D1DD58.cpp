@@ -4,6 +4,7 @@
  * and jtbl_09D2C138_em55 (19 words + 1 pad word). C++ for the virtual call.
  */
 #include "unk_stage.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -63,18 +64,6 @@ struct VObj {
     char pad593[0x6DB - 0x593];
     u8 b6DB; /* 0x6DB */
     char pad6DC[0x790 - 0x6DC];
-};
-
-struct Sub {
-    u8 b00;
-    u8 b01;
-    s16 h02;
-    char pad04[0x23 - 0x4];
-    s8 b23;
-    s8 b24;
-    s8 b25;
-    s8 b26[3];
-    s8 b29[4];
 };
 
 extern "C" {
@@ -156,19 +145,19 @@ static inline u16 get_id(VObj *p) {
 }
 
 extern "C" void func_09D1DD58_em55(VObj *p) {
-    Sub *s = (Sub *)((char *)p + 0x790);
+    Unk089BEE08_790 *s = (Unk089BEE08_790 *)((char *)p + 0x790);
     Vec buf;
     s32 out;
     s32 i;
     s32 flag;
 
-    if (s->b23 != -1) {
+    if (s->unk23 != -1) {
         func_09D1ABA8_em55(p, &buf);
-        func_0886CE4C(D_08A62C7C, s->b23, &buf);
-        s->b24 = func_0886CDF8(D_08A62C7C, s->b23);
-        if (s->b24 <= 0) {
-            func_0886CE10(D_08A62C7C, s->b23);
-            s->b23 = -1;
+        func_0886CE4C(D_08A62C7C, s->unk23, &buf);
+        s->unk24 = func_0886CDF8(D_08A62C7C, s->unk23);
+        if (s->unk24 <= 0) {
+            func_0886CE10(D_08A62C7C, s->unk23);
+            s->unk23 = -1;
         }
     }
     if (p->b480 != 0) {
@@ -177,10 +166,10 @@ extern "C" void func_09D1DD58_em55(VObj *p) {
             p->b480 = 0;
         }
     }
-    if (s->h02 != 0 && p->b298 != 6 && p->b6DB != 0) {
-        s->h02--;
-        if (s->h02 <= 0) {
-            s->h02 = 0x96;
+    if (s->unk2 != 0 && p->b298 != 6 && p->b6DB != 0) {
+        s->unk2--;
+        if (s->unk2 <= 0) {
+            s->unk2 = 0x96;
             func_09ACD758(p, 2, 0, 0);
         }
     }
@@ -217,7 +206,7 @@ extern "C" void func_09D1DD58_em55(VObj *p) {
             case 4:
             case 5:
             case 6:
-                if (s->b26[i] > 0) {
+                if (s->unk26[i] > 0) {
                     p->v88(4, i + 10, 2);
                 } else {
                     p->v88(4, i + 6, 2);
@@ -236,7 +225,7 @@ extern "C" void func_09D1DD58_em55(VObj *p) {
         }
         flag = 1;
         for (i = 0; i < 4; i++) {
-            if (s->b29[i] < 2) {
+            if (s->unk29[i] < 2) {
                 flag = 0;
             }
         }
@@ -260,7 +249,7 @@ extern "C" void func_09D1DD58_em55(VObj *p) {
         case 4:
         case 5:
         case 6:
-            if (s->b26[i] > 0) {
+            if (s->unk26[i] > 0) {
                 p->v88(4, i + 14, 2);
             } else {
                 p->v88(4, i - 1, 2);

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1E6E0_em33.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -30,15 +31,15 @@ extern Unk09C18FD0 *D_09C18FD0;
 
 void func_09D1E6E0_em33(char *o)
 {
-    char *sub = o + 0x790;
+    Unk089BB894_790 *sub = (Unk089BB894_790 *)((char *)o + 0x790);
     s32 n;
     f32 k;
     Vec v;
 
     if (*(u16 *)(o + 0x324) != *(s16 *)(o + 0x7A6)) {
-        *(s16 *)(sub + 0x16) = *(u16 *)(o + 0x324);
+        sub->unk16 = *(u16 *)(o + 0x324);
     }
-    switch (*(s16 *)(sub + 0x16)) {
+    switch (sub->unk16) {
     case 0x3F2:
         if (KEY(4.0f)) {
             func_09C6F370(0.6f, (UnkObj_A *)o, 0x15, 3);
@@ -57,7 +58,7 @@ void func_09D1E6E0_em33(char *o)
         break;
     case 0x3F4:
     case 0x3F5:
-        if (*(s16 *)(sub + 0x16) == 0x3F7) {
+        if (sub->unk16 == 0x3F7) {
             if (KEY(12.0f)) {
                 func_09C6F370(0.9f, (UnkObj_A *)o, 0x15, 3);
             }
@@ -84,7 +85,7 @@ void func_09D1E6E0_em33(char *o)
         break;
     case 0x3F7:
     case 0x3FE:
-        if (*(s16 *)(sub + 0x16) == 0x3F7) {
+        if (sub->unk16 == 0x3F7) {
             if (KEY(34.0f)) {
                 func_09C6F370(0.6f, (UnkObj_A *)o, 0x15, 3);
             }

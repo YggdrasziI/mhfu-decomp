@@ -3,6 +3,7 @@
  */
 /* func_09D1E4C8_em01 (em01.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma optimize_for_size off
 typedef int s32;
@@ -14,15 +15,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x18];
-    u8 b18;
-    char pad19[0x40 - 0x19];
-    s32 w40;
-    s32 w44;
-    s32 w48;
-};
 
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
 extern "C" {
@@ -69,7 +61,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 void func_09D1E4C8_em01(Unk09AC46B0 *o)
 {
-    Sub *s = (Sub *)o->unk790;
+    Unk089BBE7C_790 *s = (Unk089BBE7C_790 *)o->unk790;
     u8 st = o->unk1D5;
 
     switch (st) {
@@ -81,7 +73,7 @@ void func_09D1E4C8_em01(Unk09AC46B0 *o)
         if (o->unk248 > 100.0f) {
             o->unk248 = 100.0f;
         }
-        s->b18 = 1;
+        s->unk18 = 1;
         break;
     case 1:
         if (dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) <= 1000.0f) {
@@ -96,10 +88,10 @@ void func_09D1E4C8_em01(Unk09AC46B0 *o)
         o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE1, D_09D355A0_em01);
-        s->w40 = o->unk1F0;
-        s->w44 = o->unk1F4;
-        s->w48 = 0;
-        func_09AC8CF8(o, &s->w40);
+        s->unk40 = o->unk1F0;
+        s->unk44 = o->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8(o, &s->unk40);
         if (--o->unk414 <= 0) {
             o->unk1D5++;
             o->unk414 = 300;
@@ -110,10 +102,10 @@ void func_09D1E4C8_em01(Unk09AC46B0 *o)
         o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE1, D_09D355A0_em01);
-        s->w40 = o->unk1F0;
-        s->w44 = o->unk1F4;
-        s->w48 = 0;
-        func_09AC8CF8(o, &s->w40);
+        s->unk40 = o->unk1F0;
+        s->unk44 = o->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8(o, &s->unk40);
         if (--o->unk414 <= 0) {
             o->unk414 = 300;
             if (o->unk6DB) {

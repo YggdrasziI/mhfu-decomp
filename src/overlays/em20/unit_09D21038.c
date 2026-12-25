@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D21038_em20.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D21038_em20 (em20.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -17,7 +18,7 @@ extern void func_09D22238_em20(Unk09AC46B0 *, s32);
 extern void func_09D1C5D8_em20(Unk09AC46B0 *, u8);
 
 void func_09D21038_em20(Unk09AC46B0 *o) {
-    char *p = o->unk790;
+    Unk089BBA8C_790 *p = (Unk089BBA8C_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -25,7 +26,7 @@ void func_09D21038_em20(Unk09AC46B0 *o) {
         o->unk410 &= ~2;
         o->unk280 = 2;
         func_09AC5228((UnkObj_A *)o, 0xF, 0, 0);
-        *(u8 *)(p + 0x48) = 0;
+        p->unk48 = 0;
         break;
     case 1:
         func_09D22238_em20(o, 1);

@@ -4,6 +4,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -37,8 +38,8 @@ extern void func_09D3CD48_em75(Unk09AC46B0 *p, u16 a1, u8 a2);
 extern void func_09D3D080_em75(Unk09AC46B0 *p, u16 a1, u8 a2);
 
 void func_09D3D608_em75(Unk09AC46B0 *p, s32 a1, u16 a2, u8 a3) {
-    p->unk790[9] = 0;
-    p->unk790[10] = 0;
+    ((Unk089BB69C_790 *)p->unk790)->unk9 = 0;
+    ((Unk089BB69C_790 *)p->unk790)->unkA = 0;
     if (p->unk1E8 == 0x58) {
         p->unk410 |= 1;
     }

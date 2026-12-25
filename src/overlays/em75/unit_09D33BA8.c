@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* State machine on the byte at +0x1D5 (states 0 to 4), same shape as
  * func_09D28C60_em01 (src/overlays/em01/unit_09D28C60.c). */
@@ -23,7 +24,7 @@ extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 extern void func_09D3D158_em75(Unk09AC46B0 *, s32);
 
 void func_09D33BA8_em75(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
     f32 d;
     f32 v;
 
@@ -45,13 +46,13 @@ void func_09D33BA8_em75(Unk09AC46B0 *p) {
                 p->unk244 = v;
             } while (!(d <= 0.0f) && (v < -200.0f) ^ 1);
         }
-        q[0x18] = 0;
-        *(s32 *)(q + 0x40) = 0;
-        *(s32 *)(q + 0x48) = 0;
+        q->unk18 = 0;
+        q->unk40 = 0;
+        q->unk48 = 0;
         break;
     case 1:
-        *(s32 *)(q + 0x44) = p->unk1F4;
-        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        q->unk44 = p->unk1F4;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk40);
         if (p->unk244 < -10.0f) {
             p->unk244 += 0.75f;
         }

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D32490_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* Scripted sequence: state machine on the byte at +0x1D5 (states 0 to 17,
  * jump table), timer at +0x414. */
@@ -14,7 +15,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-#define QW(o) (*(s32 *)(q + (o)))
 
 extern f32 D_09D54B10_em75[4];
 extern f32 D_09D54B20_em75[4];
@@ -34,7 +34,7 @@ extern void func_09D3FD18_em75(Unk09AC46B0 *, s8);
 extern void func_09D3FDD0_em75(char *);
 
 void func_09D32490_em75(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
 
     p->unk4B4 = 5;
     p->unk35E = 5;
@@ -119,22 +119,22 @@ void func_09D32490_em75(Unk09AC46B0 *p) {
     case 6:
         if (--p->unk414 <= 0) {
             p->unk1D5++;
-            QW(0x48) = 0;
-            QW(0x40) = 0;
-            QW(0x44) = p->unk1F4;
+            q->unk48 = 0;
+            q->unk40 = 0;
+            q->unk44 = p->unk1F4;
             func_08865E40((UnkObj_A *)p);
             p->unk248 = 222.0f;
             p->unk244 = -10.0f;
             p->unk254 = -5.0f;
-            QW(0x44) += 0x2000;
-            QW(0x54) = 0xF99A;
+            q->unk44 += 0x2000;
+            q->unk54 = 0xF99A;
             p->unk414 = 5;
         }
         break;
     case 7:
         p->unk414 -= 1;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x40);
-        p->unk1F4 += QW(0x54);
+        func_09AC8DE0((UnkObj_A *)p, (char *)&q->unk40);
+        p->unk1F4 += q->unk54;
         if (p->unk414 <= 0) {
             p->unk1D5++;
             p->unk200 = 12787.459f;
@@ -143,7 +143,7 @@ void func_09D32490_em75(Unk09AC46B0 *p) {
             p->unk1F8 = 0;
             p->unk1F0 = 0;
             p->unk1F4 = 0x8556;
-            QW(0x44) = 0x8556;
+            q->unk44 = 0x8556;
             func_09AC5520((UnkObj_A *)p, 0x44C, 0, 0x2C, 0);
             func_09AC5520((UnkObj_A *)p, 0x514, 0, 0x2C, 1);
             func_09AC5520((UnkObj_A *)p, 0x5DC, 0, 0x2C, 2);
@@ -155,7 +155,7 @@ void func_09D32490_em75(Unk09AC46B0 *p) {
         break;
     case 8:
         p->unk414 -= 1;
-        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk40);
         p->unk1F4 += 0xF99B;
         if (p->unk414 <= 0) {
             p->unk1D5++;
@@ -205,9 +205,9 @@ void func_09D32490_em75(Unk09AC46B0 *p) {
             p->unk1F8 = 0;
             p->unk1F0 = 0;
             p->unk1F4 = 0x2B33;
-            QW(0x48) = 0;
-            QW(0x40) = 0;
-            QW(0x44) = p->unk1F4;
+            q->unk48 = 0;
+            q->unk40 = 0;
+            q->unk44 = p->unk1F4;
             p->unk4B0 = 1.0f;
             func_09AC5520((UnkObj_A *)p, 0x45D, 0, 0x26, 0);
             func_09AC5520((UnkObj_A *)p, 0x525, 0, 0x26, 1);
@@ -220,7 +220,7 @@ void func_09D32490_em75(Unk09AC46B0 *p) {
     case 12:
         p->unk414 -= 1;
         func_09D3FB18_em75((char *)p);
-        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk40);
         func_09D3FDD0_em75((char *)p);
         if (p->unk414 <= 0) {
             p->unk1D5++;
@@ -233,7 +233,7 @@ void func_09D32490_em75(Unk09AC46B0 *p) {
     case 13:
         p->unk414 -= 1;
         func_09D3FB18_em75((char *)p);
-        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk40);
         func_09D3FDD0_em75((char *)p);
         if (p->unk414 <= 0) {
             p->unk1D5++;
@@ -247,7 +247,7 @@ void func_09D32490_em75(Unk09AC46B0 *p) {
         p->unk414 -= 1;
         func_08865A64((UnkObj_A *)p, 0x20000);
         func_09D3FB18_em75((char *)p);
-        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk40);
         func_09D3FDD0_em75((char *)p);
         if (p->unk414 == 1) {
             p->unk4B0 = 0.0f;

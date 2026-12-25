@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1A7F0_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_sound.h"
 
 /* func_09D1A7F0_em58 (em58.ovl, ULES01213) */
@@ -21,7 +22,7 @@ extern void func_09AC8690(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3);
 extern void func_09ADA700(Unk09AC46B0 *o);
 
 void func_09D1A7F0_em58(Unk09AC46B0 *o, s32 id, u8 a2) {
-    u8 *sub = (u8 *)o->unk790;
+    Unk089BEF04_790 *sub = (Unk089BEF04_790 *)o->unk790;
 
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
@@ -35,10 +36,10 @@ void func_09D1A7F0_em58(Unk09AC46B0 *o, s32 id, u8 a2) {
     case 6:
         break;
     case 0x11:
-        sub[0x44] = 2;
+        sub->unk44 = 2;
         break;
     case 0x12:
-        sub[0x44] = 2;
+        sub->unk44 = 2;
         break;
     case 0x14:
         o->vfunc_48();

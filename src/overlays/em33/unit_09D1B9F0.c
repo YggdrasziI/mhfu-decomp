@@ -3,6 +3,7 @@
  */
 #include "unk_ground.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1B9F0_em33 (em33.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -61,7 +62,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09D1B9F0_em33(Unk09AC46B0 *o) {
-    char *p = o->unk790;
+    Unk089BB894_790 *p = (Unk089BB894_790 *)o->unk790;
     u8 flag = 0;
     u8 st = o->unk1D5;
 
@@ -71,8 +72,8 @@ void func_09D1B9F0_em33(Unk09AC46B0 *o) {
         o->unk280 = 0;
         func_09AC5228((UnkObj_A *)o, 0x14, 0, 0);
         func_08865E40((UnkObj_A *)o);
-        *(s32 *)(p + 0) = 0;
-        *(s32 *)(p + 8) = 0;
+        p->unk0 = 0;
+        p->unk8 = 0;
         if (o->unk204 >= o->unk5D4) {
             o->unk244 = 75.0f;
             o->unk254 = -10.0f;
@@ -91,8 +92,8 @@ void func_09D1B9F0_em33(Unk09AC46B0 *o) {
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk280 = 2;
             flag = 1;
-            *(s32 *)(p + 4) = o->unk1F4;
-            func_09AC8DE0((UnkObj_A *)o, p);
+            p->unk4 = o->unk1F4;
+            func_09AC8DE0((UnkObj_A *)o, (char *)p);
         }
         if (func_08864408(&o->unk80, 0, 36.0f)) {
             *(s32 *)&o->unk4B0 = 0;

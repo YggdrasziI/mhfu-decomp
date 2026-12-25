@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D23690_em17.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -15,7 +16,7 @@ extern void func_09AC8DE0(UnkObj_A *, char *);
 extern void func_09D1E7B8_em17(Unk09AC46B0 *);
 
 void func_09D23690_em17(Unk09AC46B0 *p) {
-    char *sub = p->unk790;
+    Unk089BBB88_790 *sub = (Unk089BBB88_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -29,15 +30,15 @@ void func_09D23690_em17(Unk09AC46B0 *p) {
             p->unk1D5 += 1;
             p->unk244 = 73.0f;
             p->unk254 = -3.38f;
-            *(u8 *)(sub + 0x18) = 0;
+            sub->unk18 = 0;
             p->unk280 = 2;
-            *(s32 *)(sub + 0x40) = 0;
-            *(s32 *)(sub + 0x44) = p->unk1F4;
-            *(s32 *)(sub + 0x48) = 0;
+            sub->unk40 = 0;
+            sub->unk44 = p->unk1F4;
+            sub->unk48 = 0;
         }
         break;
     case 2:
-        func_09AC8DE0((UnkObj_A *)p, sub + 0x40);
+        func_09AC8DE0((UnkObj_A *)p, (char *)&sub->unk40);
         if (!(p->unk244 > 0.0f)) {
             p->unk254 = -3.38f * 5.0f;
             if (p->unk244 < -100.0f) {

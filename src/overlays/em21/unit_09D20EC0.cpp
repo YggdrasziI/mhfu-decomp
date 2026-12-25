@@ -1,5 +1,6 @@
 /* func_09D20EC0_em21 (em21.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -65,9 +66,9 @@ static inline void set_accel(Unk09AC46B0 *o, s32 n)
 
 void func_09D20EC0_em21(Unk09AC46B0 *o, u8 a1)
 {
-    s32 *w;
+    Unk089BB990_790 *w;
 
-    w = (s32 *)o->unk790;
+    w = (Unk089BB990_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -97,10 +98,10 @@ void func_09D20EC0_em21(Unk09AC46B0 *o, u8 a1)
         }
         break;
     case 2:
-        w[8] = 0;
-        w[9] = o->unk1F4;
-        w[10] = 0;
-        func_09AC8DE0(o, &w[8]);
+        w->unk20 = 0;
+        w->unk24 = o->unk1F4;
+        w->unk28 = 0;
+        func_09AC8DE0(o, &w->unk20);
         if (o->unk204 <= o->unk2A0) {
             o->unk280 = 4;
         }
@@ -130,8 +131,8 @@ void func_09D20EC0_em21(Unk09AC46B0 *o, u8 a1)
         }
         break;
     case 3:
-        w[9] = o->unk1F4;
-        func_09AC8DE0(o, &w[8]);
+        w->unk24 = o->unk1F4;
+        func_09AC8DE0(o, &w->unk20);
         o->unk76C -= o->unk248;
         if (o->unk76C <= 0.0f || o->unk248 <= 0.0f) {
             o->unk1D5++;

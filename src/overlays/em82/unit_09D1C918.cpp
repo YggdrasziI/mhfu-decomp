@@ -1,5 +1,6 @@
 /* func_09D1C918_em82 (em82.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_main.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -87,10 +88,10 @@ static inline u16 quest_id(void) {
 }
 
 void func_09D1C918_em82(Unk09AC46B0 *o, s32 id, u8 a2) {
-    u8 *s;
+    Unk089BB5A0_790 *s;
 
     o->unk4B0 = 1.0f;
-    s = (u8 *)o->unk790;
+    s = (Unk089BB5A0_790 *)o->unk790;
     switch ((u16)id) {
     case 1:
         if (o->unk6DB != 0) {
@@ -101,7 +102,7 @@ void func_09D1C918_em82(Unk09AC46B0 *o, s32 id, u8 a2) {
         break;
     case 6:
     case 17:
-        s[0x35] = 4;
+        s->unk35 = 4;
         if (o->unk6DB != 0) {
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 o->unk504 = o->unk322 & 3;
@@ -158,7 +159,7 @@ void func_09D1C918_em82(Unk09AC46B0 *o, s32 id, u8 a2) {
         o->unk414 = 500;
         break;
     case 19:
-        s[0x35] = 1;
+        s->unk35 = 1;
         if (o->unk6DB != 0) {
             o->unk414 = 1.5f * dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / 50.0f;
         }

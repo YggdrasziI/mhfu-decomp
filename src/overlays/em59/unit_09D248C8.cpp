@@ -8,6 +8,7 @@
  * original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
@@ -29,14 +30,6 @@ struct Ent {
     u8 b1;
     u8 b2;
     char pad3[5];
-};
-
-struct Sub {
-    char pad00[0x8];
-    u8 b08; /* 0x08 */
-    u8 b09; /* 0x09 */
-    char pad0A[0x10 - 0xA];
-    s8 b10; /* 0x10 */
 };
 
 extern "C" {
@@ -112,13 +105,13 @@ static inline u16 conv_id(u16 id, s32 e) {
 }
 
 extern "C" void func_09D248C8_em59(Unk09AC46B0 *p) {
-    Sub *q;
+    Unk089BF0D8_790 *q;
     s32 out;
     u8 i;
     s32 d;
     s32 id;
 
-    q = (Sub *)(p->unk790);
+    q = (Unk089BF0D8_790 *)p->unk790;
     func_09AC9810(p);
     func_09AD3128(p);
     if (p->unk52D != 1 && !flag20(p)) {
@@ -296,7 +289,7 @@ skip:
         func_09D251F0_em59(p);
         p->unk4B7 = 0;
     }
-    if (p->unk298 == 2 && q->b10 == 1) {
+    if (p->unk298 == 2 && (s8)q->unk10 == 1) {
         p->unk4C0 = 2;
     }
     func_09D1D910_em59(p);
@@ -307,22 +300,22 @@ skip:
     }
     if (p->unk298 != 5) {
         if (p->vfunc_64() == 1) {
-            q->b08 = 0;
+            q->unk8 = 0;
         } else {
-            q->b08 = 0xFF;
+            q->unk8 = 0xFF;
         }
-        d = (q->b08 - q->b09) / 10;
+        d = (q->unk8 - q->unk9) / 10;
         if (d != 0) {
-            q->b09 += (u8)d;
+            q->unk9 += (u8)d;
         } else {
-            q->b09 = q->b08;
+            q->unk9 = q->unk8;
         }
-        if (q->b09 == 0xFF) {
+        if (q->unk9 == 0xFF) {
             p->unk230 = 0xFF;
         } else {
             p->unk230 = 0xFE;
         }
     } else {
-        q->b09 = 0xFF;
+        q->unk9 = 0xFF;
     }
 }

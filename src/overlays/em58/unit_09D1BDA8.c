@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1BDA8_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /*
  * em58 0x09D1BDA8: turn towards a target in three steps (o->1D5): start the
@@ -14,22 +15,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef int s32;
 
-typedef struct {
-    char pad0[0xC];
-    s32 unkC;
-    char pad10[0x14];
-    s32 unk24;
-    char pad28[0x20];
-    u8 unk48;
-} Work;
-
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09D1B748_em58(Unk09AC46B0 *);
 extern void func_09D1B788_em58(Unk09AC46B0 *);
 
 void func_09D1BDA8_em58(Unk09AC46B0 *o, s32 mode) {
-    Work *w = (Work *)(o->unk790);
+    Unk089BEF04_790 *w = (Unk089BEF04_790 *)o->unk790;
     u16 d;
 
     switch (o->unk1D5) {

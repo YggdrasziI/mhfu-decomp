@@ -3,6 +3,7 @@
  * Same code as func_09B32A68_game_task (src/overlays/game_task/unit_09B32A68.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1A448_em58 (em58.ovl, ULES01213) */
 typedef int s32;
@@ -18,8 +19,8 @@ typedef struct {
 extern Pair *D_09D28DE8_em58[];
 
 u8 func_09D1A448_em58(Unk09AC46B0 *self) {
-    char *s = self->unk790;
-    Pair *tbl = D_09D28DE8_em58[*(u8 *)((char *)self + 0x7CF)];
+    Unk089BEF04_790 *s = (Unk089BEF04_790 *)self->unk790;
+    Pair *tbl = D_09D28DE8_em58[((Unk089BEF04_790 *)self->unk790)->unk3F];
     u8 r = 0;
     f32 v;
     s32 i;
@@ -27,7 +28,7 @@ u8 func_09D1A448_em58(Unk09AC46B0 *self) {
     if (tbl == 0) {
         return r;
     }
-    v = *(s16 *)(s + 0x3C);
+    v = s->unk3C;
     if (v != 0.0f && v != 1.0f) {
         i = 1;
         do {

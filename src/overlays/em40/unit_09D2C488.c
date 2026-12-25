@@ -5,6 +5,7 @@
  * timed calls. */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -18,15 +19,15 @@ extern s32 func_09ACB520(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 extern void func_09D2BF20_em40(Unk09AC46B0 *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_09D2C488_em40(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB798_790 *s = (Unk089BB798_790 *)p->unk790;
 
-    if (p->unk324 != *(s16 *)(s + 2)) {
-        *(s16 *)(s + 2) = p->unk324;
+    if (p->unk324 != s->unk2) {
+        s->unk2 = p->unk324;
     }
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
-    switch (*(s16 *)(s + 2)) {
+    switch (s->unk2) {
     case 0x3e9:
     case 0x3ea:
     case 0x3f1:

@@ -3,6 +3,7 @@
  * Same code as func_09D20678_em20 (src/overlays/em20/unit_09D20678.cpp) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_ui.h"
 
 /* func_09D20810_em82 (em20.ovl, ULES01213) */
@@ -19,17 +20,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x10];
-    s32 w10;
-    s32 w14;
-    s32 w18;
-    char pad1C[0x24 - 0x1C];
-    s32 w24;
-    char pad28[0x48 - 0x28];
-    u8 b48;
-};
 
 struct Ent {
     char pad00[0x10];
@@ -80,22 +70,22 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 }
 
 void func_09D20810_em82(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BB5A0_790 *s;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BB5A0_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 2;
         o->unk410 &= ~2;
-        s->w24 = 0x100;
+        s->unk24 = 0x100;
         func_09AC5228(o, 0xF, 0, 0);
         func_08865E40(o);
         o->unk248 = 80.0f;
         o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         o->unk1F4 = o->unk76A;
         o->unk540 = 0xFFFF;
-        s->b48 = 1;
+        s->unk48 = 1;
         break;
     case 1: {
         Vec a;
@@ -104,10 +94,10 @@ void func_09D20810_em82(Unk09AC46B0 *o) {
         o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE5, D_09D329B8_em82);
-        s->w10 = o->unk1F0;
-        s->w14 = o->unk1F4;
-        s->w18 = 0;
-        func_09AC8CF8(o, &s->w10);
+        s->unk10 = o->unk1F0;
+        s->unk14 = o->unk1F4;
+        s->unk18 = 0;
+        func_09AC8CF8(o, &s->unk10);
         vec_copy((Vec *)&o->unk200, &a);
         vec_copy((Vec *)&o->unk5D0, &b);
         a.y = 0.0f;

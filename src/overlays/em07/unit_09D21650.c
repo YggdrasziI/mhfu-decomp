@@ -2,10 +2,11 @@
  * Bounds (hypothesis): one function, func_09D21650_em07.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D21650_em07 (em07.ovl, ULES01213) */
 typedef unsigned char u8;
 
 int func_09D21650_em07(Unk09AC46B0 *p, u8 v) {
-    return *(u8 *)&p->unk790[0] != v;
+    return ((Unk089BE7F0_790 *)p->unk790)->unk0 != v;
 }

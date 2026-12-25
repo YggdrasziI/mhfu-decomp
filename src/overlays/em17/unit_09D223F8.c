@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D223F8_em17.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -39,7 +40,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 }
 
 void func_09D223F8_em17(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBB88_790 *q = (Unk089BBB88_790 *)p->unk790;
     f32 d;
 
     switch (p->unk1D5) {
@@ -47,15 +48,15 @@ void func_09D223F8_em17(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        *(s32 *)(q + 0x54) = 0x100;
+        q->unk54 = 0x100;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
-        *(u8 *)(q + 0x18) = 0;
+        q->unk18 = 0;
         break;
     case 1:
-        *(s32 *)(q + 0x44) = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        *(s32 *)(q + 0x48) = 0;
-        func_09ACF980((UnkObj_A *)p, q + 0x40, 0.0f, 0.0f);
-        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        q->unk44 = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        q->unk48 = 0;
+        func_09ACF980((UnkObj_A *)p, (char *)&q->unk40, 0.0f, 0.0f);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk40);
         d = vec_dist((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
             p->unk1D5 += 1;

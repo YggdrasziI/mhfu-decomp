@@ -6,6 +6,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -17,17 +18,6 @@ typedef float f32;
 typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[0x30];
-    u8 state; /* 0x30 */
-    char pad31;
-    s16 id;   /* 0x32 */
-    char pad34[4];
-    u8 b38;   /* 0x38 */
-    char pad39[0x12];
-    u8 b4B;   /* 0x4B */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
@@ -74,19 +64,19 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 }
 
 void func_09D29200_em20(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BBA8C_790 *s = (Unk089BBA8C_790 *)p->unk790;
     u16 b = 0;
     u16 a = 0;
 
-    switch (s->state) {
+    switch (s->unk30) {
     case 0:
-        s->state++;
+        s->unk30++;
         break;
     case 1:
-        if (p->unk324 != s->id) {
-            s->id = p->unk324;
+        if (p->unk324 != s->unk32) {
+            s->unk32 = p->unk324;
         }
-        switch (s->id) {
+        switch (s->unk32) {
     case 0x3eb:
         func_09D2C480_em20(p, 0x34, 0x1);
         func_09D2C480_em20(p, 0x74, 0x1);
@@ -348,9 +338,9 @@ void func_09D29200_em20(Unk09AC46B0 *p) {
             if (flag20(p) && (window(p, 86.0f, 92.0f) || window(p, 146.0f, 152.0f) || window(p, 196.0f, 202.0f))) {
                 func_09C8A430(1.0f, (UnkObj_A *)p, 0x1a, func_088900C4(D_08A631A0, 1) & 1);
             }
-            if (s->b4B) {
+            if (s->unk4B) {
                 if (func_08864348(88.0f, &p->unk80, 0) || func_08864348(146.0f, &p->unk80, 0) || func_08864348(198.0f, &p->unk80, 0)) {
-                    s->b38 = 1;
+                    s->unk38 = 1;
                 }
             }
         } else {
@@ -590,8 +580,8 @@ void func_09D29200_em20(Unk09AC46B0 *p) {
         }
         break;
     case 0x453:
-        if (s->b4B) {
-            s->b38 = 1;
+        if (s->unk4B) {
+            s->unk38 = 1;
             if (func_08864348(40.0f, &p->unk80, 0)) {
                 UnkObj_A_80_110 *m = func_0886421C(&p->unk80, 0x23);
                 Vec v;

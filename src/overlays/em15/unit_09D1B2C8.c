@@ -5,6 +5,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1B2C8_em15: per-animation frame events. Copies the animation id at
  * +0x324 into +0x792 when it changed and dispatches on it: each case
@@ -20,11 +21,6 @@ typedef float f32;
 typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[2];
-    s16 id; /* 0x2 */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
@@ -68,15 +64,15 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 #define NEAR(p) (*(f32 *)((p) + 0x204) <= *(f32 *)((p) + 0x2CC) + 1000.0f)
 
 void func_09D1B2C8_em15(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BBC84_790 *s = (Unk089BBC84_790 *)p->unk790;
     Vec v1;
     Vec v2;
     f32 f;
 
-    if (p->unk324 != s->id) {
-        s->id = p->unk324;
+    if (p->unk324 != s->unk2) {
+        s->unk2 = p->unk324;
     }
-    switch (s->id) {
+    switch (s->unk2) {
     case 0x3eb:
         if (p->unk298 != 0x3) {
             func_09D27928_em15(p, 0x34, 0x1);

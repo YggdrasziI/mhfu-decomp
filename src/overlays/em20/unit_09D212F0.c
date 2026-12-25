@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D212F0_em20.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D212F0_em20 (em20.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -59,7 +60,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09D212F0_em20(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BBA8C_790 *s = (Unk089BBA8C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -79,7 +80,7 @@ void func_09D212F0_em20(Unk09AC46B0 *p) {
                 func_09AC5228((UnkObj_A *)p, 0xC, 0, 0);
             }
         }
-        *(u8 *)(s + 0x48) = 1;
+        s->unk48 = 1;
         break;
     case 1:
         if (p->unk1D7 == 0 && (s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
@@ -98,10 +99,10 @@ void func_09D212F0_em20(Unk09AC46B0 *p) {
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0x321, D_09D32678_em20);
-        *(s32 *)(s + 0x10) = p->unk1F0;
-        *(s32 *)(s + 0x14) = p->unk1F4;
-        *(s32 *)(s + 0x18) = 0;
-        func_09AC8CF8((UnkObj_A *)p, s + 0x10);
+        s->unk10 = p->unk1F0;
+        s->unk14 = p->unk1F4;
+        s->unk18 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk10);
         break;
     }
     if (p->unk204 < p->unk2CC) {

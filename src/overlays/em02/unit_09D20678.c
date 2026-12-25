@@ -1,5 +1,6 @@
 /* func_09D20678_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -29,14 +30,14 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 void func_09D20678_em02(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BE6B0_790 *q = (Unk089BE6B0_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
         p->unk410 &= ~2;
         ((char *)p)[0x280] = 2;
-        *(s32 *)(q + 0x54) = 0x100;
+        q->unk54 = 0x100;
         if (p->unk324 != 0x3F2) {
             func_09AC5520((UnkObj_A *)p, 0x3F2, 0, 0, 0);
         }
@@ -46,14 +47,14 @@ void func_09D20678_em02(Unk09AC46B0 *p) {
         if (p->unk328 != 0x582) {
             func_09AC5520((UnkObj_A *)p, 0x582, 0, 0, 2);
         }
-        q[0x18] = 0;
-        vec_set((Vec *)(q + 0x30), p->unk200, p->unk204,
+        q->unk18 = 0;
+        vec_set((Vec *)((char *)q + 0x30), p->unk200, p->unk204,
                 p->unk208, 1.0f);
         break;
     case 1:
         func_09D1F000_em02(p, 1);
-        if (p->unk204 >= *(f32 *)(q + 0x34)) {
-            p->unk204 = *(f32 *)(q + 0x34);
+        if (p->unk204 >= q->unk34) {
+            p->unk204 = q->unk34;
         }
         if (--p->unk414 <= 0) {
             (p->unk1D5)++;
@@ -62,8 +63,8 @@ void func_09D20678_em02(Unk09AC46B0 *p) {
         break;
     case 2:
         func_09D1F000_em02(p, 1);
-        if (p->unk204 >= *(f32 *)(q + 0x34)) {
-            p->unk204 = *(f32 *)(q + 0x34);
+        if (p->unk204 >= q->unk34) {
+            p->unk204 = q->unk34;
         }
         break;
     }

@@ -1,5 +1,6 @@
 /* func_09D2C780_em20 (em20.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -108,7 +109,7 @@ static inline void rot_z(f32 *m, f32 ang) {
 }
 
 void func_09D2C780_em20(Unk09AC46B0 *p) {
-    char *w;
+    Unk089BBA8C_790 *w;
     f32 m[16] __attribute__((aligned(16)));
     UnkObj_A_80_110 *node;
 
@@ -122,14 +123,14 @@ void func_09D2C780_em20(Unk09AC46B0 *p) {
         return;
     }
 
-    w = p->unk790;
+    w = (Unk089BBA8C_790 *)p->unk790;
     if (p->unk4B9 != 1 ||
         p->unk2E4 < (s16)(p->unk41E * func_09AD84C0((UnkObj_A *)p))) {
-        if (*(u8 *)(w + 0x34) > 0) {
-            (*(u8 *)(w + 0x34))--;
+        if (w->unk34 > 0) {
+            (w->unk34)--;
         }
-    } else if (*(u8 *)(w + 0x34) < 30) {
-        (*(u8 *)(w + 0x34))++;
+    } else if (w->unk34 < 30) {
+        (w->unk34)++;
     }
 
     mtx_identity(m);
@@ -137,7 +138,7 @@ void func_09D2C780_em20(Unk09AC46B0 *p) {
     m[12] = node->unk150[0].unk0[12];
     m[13] = node->unk150[0].unk0[13];
     m[14] = node->unk150[0].unk0[14];
-    rot_x(m, -1.3089969f + 0.04363323f * (f32)*(u8 *)(w + 0x34));
+    rot_x(m, -1.3089969f + 0.04363323f * (f32)w->unk34);
     mtx_copy((f32 *)func_0886421C(&p->unk80, 0x25)->unk150[0].unk0, m);
 
     mtx_identity(m);
@@ -145,8 +146,8 @@ void func_09D2C780_em20(Unk09AC46B0 *p) {
     m[12] = node->unk150[0].unk0[12];
     m[13] = node->unk150[0].unk0[13];
     m[14] = node->unk150[0].unk0[14];
-    rot_y(m, 0.5235988f - 0.017453292f * (f32)*(u8 *)(w + 0x34));
-    rot_z(m, 0.87266469f - 0.072722055f * (f32)*(u8 *)(w + 0x34));
+    rot_y(m, 0.5235988f - 0.017453292f * (f32)w->unk34);
+    rot_z(m, 0.87266469f - 0.072722055f * (f32)w->unk34);
     mtx_copy((f32 *)func_0886421C(&p->unk80, 0x26)->unk150[0].unk0, m);
 
     mtx_identity(m);
@@ -154,7 +155,7 @@ void func_09D2C780_em20(Unk09AC46B0 *p) {
     m[12] = node->unk150[0].unk0[12];
     m[13] = node->unk150[0].unk0[13];
     m[14] = node->unk150[0].unk0[14];
-    rot_y(m, -0.5235988f + 0.017453292f * (f32)*(u8 *)(w + 0x34));
-    rot_z(m, -0.87266469f + 0.072722055f * (f32)*(u8 *)(w + 0x34));
+    rot_y(m, -0.5235988f + 0.017453292f * (f32)w->unk34);
+    rot_z(m, -0.87266469f + 0.072722055f * (f32)w->unk34);
     mtx_copy((f32 *)func_0886421C(&p->unk80, 0x27)->unk150[0].unk0, m);
 }

@@ -2,6 +2,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -65,13 +66,13 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 void func_09D26568_em40(Unk09AC46B0 *self) {
-    char *q;
+    Unk089BB798_790 *q;
     u8 s;
 
     self->unk4B4 = 5;
     self->unk35E = 5;
     s = self->unk1D5;
-    q = self->unk790;
+    q = (Unk089BB798_790 *)self->unk790;
     switch (s) {
     case 0:
         self->unk1D5 = s + 1;
@@ -91,15 +92,15 @@ void func_09D26568_em40(Unk09AC46B0 *self) {
         func_09AC5228((UnkObj_A *)self, 0xE, 0, 0);
         func_08865E40((UnkObj_A *)self);
         self->unk248 = 50.0f;
-        *(s32 *)(q + 0x30) = 0;
-        *(s32 *)(q + 0x38) = 0;
+        q->unk30 = 0;
+        q->unk38 = 0;
         self->unk414 = 300;
         self->unk410 &= ~1;
         break;
     case 1: {
         f32 d;
-        *(s32 *)(q + 0x34) = self->unk1F4;
-        func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x30));
+        q->unk34 = self->unk1F4;
+        func_09AC8CF8((UnkObj_A *)self, &q->unk30);
         d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
         if (--self->unk414 <= 0 || d <= 500.0f) {
             self->unk1D5++;
@@ -116,8 +117,8 @@ void func_09D26568_em40(Unk09AC46B0 *self) {
             func_09AC5228((UnkObj_A *)self, 0xC, 0, 0);
             func_08865E40((UnkObj_A *)self);
             self->unk248 = 50.0f;
-            *(s32 *)(q + 0x30) = 0;
-            *(s32 *)(q + 0x38) = 0;
+            q->unk30 = 0;
+            q->unk38 = 0;
             self->unk414 = 300;
             self->unk410 &= ~1;
         }
@@ -125,8 +126,8 @@ void func_09D26568_em40(Unk09AC46B0 *self) {
     }
     case 2: {
         f32 d;
-        *(s32 *)(q + 0x34) = self->unk1F4;
-        func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x30));
+        q->unk34 = self->unk1F4;
+        func_09AC8CF8((UnkObj_A *)self, &q->unk30);
         d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
         if (--self->unk414 <= 0 || d <= 500.0f) {
             self->unk1D5++;
@@ -138,8 +139,8 @@ void func_09D26568_em40(Unk09AC46B0 *self) {
         break;
     }
     case 3:
-        *(s32 *)(q + 0x34) = self->unk1F4;
-        func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x30));
+        q->unk34 = self->unk1F4;
+        func_09AC8CF8((UnkObj_A *)self, &q->unk30);
         if (self->unk2CC > self->unk204) {
             self->unk1D5++;
             self->unk280 = 0;

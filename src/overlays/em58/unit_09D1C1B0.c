@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1C1B0_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1C1B0_em58: state machine on the byte at +0x1D5. It stores the
  * distance from +0x200 to +0x5D0 at +0x76C, then moves toward that point with a
@@ -82,7 +83,7 @@ static inline f32 abs_vfpu(f32 x) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 void func_09D1C1B0_em58(Unk09AC46B0 *p, s32 kind) {
-    char *q = p->unk790;
+    Unk089BEF04_790 *q = (Unk089BEF04_790 *)p->unk790;
     Vec a;
     Vec b;
 
@@ -102,12 +103,12 @@ void func_09D1C1B0_em58(Unk09AC46B0 *p, s32 kind) {
         p->unk414 = 0;
         switch (kind) {
         case 1:
-            *(u8 *)(q + 0x48) = 1;
+            q->unk48 = 1;
             func_09AC5228((UnkObj_A *)p, 0x16, 0, 0);
-            *(s8 *)(q + 0xB) = 0x1E;
+            q->unkB = 0x1E;
             break;
         case 2:
-            *(u8 *)(q + 0x48) = 1;
+            q->unk48 = 1;
         case 0:
         case 3:
             func_09AC5228((UnkObj_A *)p, 0x16, 0, 0);
@@ -116,7 +117,7 @@ void func_09D1C1B0_em58(Unk09AC46B0 *p, s32 kind) {
         }
         break;
     case 1:
-        if (--*(s8 *)(q + 0xB) <= 0) {
+        if (--q->unkB <= 0) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x17, 0, 0);
         }
@@ -135,7 +136,7 @@ void func_09D1C1B0_em58(Unk09AC46B0 *p, s32 kind) {
         }
         p->unk414 += 1;
         func_09D1B1A8_em58(p);
-        func_09AC8CF8((UnkObj_A *)p, q + 0x10);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk10);
         vec_copy(&a, (Vec *)&p->unk200);
         vec_copy(&b, (Vec *)&p->unk5D0);
         a.y = 0.0f;

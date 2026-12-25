@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1E2D0_em17.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -13,53 +14,53 @@ typedef float f32;
 extern void func_08865E40(UnkObj_A *);
 
 void func_09D1E2D0_em17(Unk09AC46B0 *p, s32 mode) {
-    char *s;
+    Unk089BBB88_790 *s;
 
-    *(u8 *)((char *)p + 0x7F4) = 0;
-    *(u8 *)((char *)p + 0x7F5) = 0;
-    *(u8 *)((char *)p + 0x7F6) = 0;
-    *(u8 *)((char *)p + 0x7F7) = (u8)mode;
-    s = p->unk790;
-    switch (*(u8 *)((char *)p + 0x7F7)) {
+    ((Unk089BBB88_790 *)p->unk790)->unk64 = 0;
+    ((Unk089BBB88_790 *)p->unk790)->unk65 = 0;
+    ((Unk089BBB88_790 *)p->unk790)->unk66 = 0;
+    ((Unk089BBB88_790 *)p->unk790)->unk67 = (u8)mode;
+    s = (Unk089BBB88_790 *)p->unk790;
+    switch (((Unk089BBB88_790 *)p->unk790)->unk67) {
     case 2:
-        *(u8 *)(s + 0x65) = 1;
-        *(s16 *)(s + 0x68) = 0x60;
+        s->unk65 = 1;
+        s->unk68 = 0x60;
         break;
     case 3:
-        *(u8 *)(s + 0x65) = 1;
-        *(s16 *)(s + 0x68) = 0;
+        s->unk65 = 1;
+        s->unk68 = 0;
         break;
     case 5:
-        *(u8 *)(s + 0x65) = 1;
-        *(u8 *)(s + 0x66) = 1;
-        *(s16 *)(s + 0x68) = 0x3c;
+        s->unk65 = 1;
+        s->unk66 = 1;
+        s->unk68 = 0x3c;
         break;
     case 8:
-        *(u8 *)(s + 0x65) = 1;
-        *(u8 *)(s + 0x66) = 1;
-        *(s16 *)(s + 0x68) = 0x4c;
+        s->unk65 = 1;
+        s->unk66 = 1;
+        s->unk68 = 0x4c;
         break;
     case 9:
-        *(u8 *)(s + 0x65) = 1;
-        *(u8 *)(s + 0x66) = 1;
-        *(s16 *)(s + 0x68) = 0;
+        s->unk65 = 1;
+        s->unk66 = 1;
+        s->unk68 = 0;
         break;
     case 10:
-        *(u8 *)(s + 0x65) = 1;
-        *(u8 *)(s + 0x66) = 1;
-        *(s16 *)(s + 0x68) = 0x5c;
+        s->unk65 = 1;
+        s->unk66 = 1;
+        s->unk68 = 0x5c;
         break;
     case 11:
-        *(u8 *)(s + 0x65) = 1;
-        *(s16 *)(s + 0x68) = 0;
+        s->unk65 = 1;
+        s->unk68 = 0;
         break;
     case 12:
-        *(u8 *)(s + 0x65) = 1;
-        *(s16 *)(s + 0x68) = 0x2c;
+        s->unk65 = 1;
+        s->unk68 = 0x2c;
         break;
     case 13:
-        *(u8 *)(s + 0x65) = 1;
-        *(s16 *)(s + 0x68) = 0;
+        s->unk65 = 1;
+        s->unk68 = 0;
         break;
     }
     func_08865E40((UnkObj_A *)p);

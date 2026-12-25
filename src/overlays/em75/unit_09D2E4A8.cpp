@@ -4,6 +4,7 @@
  * 0x09D54AF0 (2x2 halfwords, 8 bytes).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 /* func_09D2E4A8_em75: steps the byte state at +0x1D5. State 0 picks the side
@@ -20,17 +21,6 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-struct Sub {
-    char pad00[0x4];
-    s8 count; /* 0x04 */
-    char pad05[0xA - 0x5];
-    u8 bA; /* 0x0A */
-    char pad0B[0x1B - 0xB];
-    u8 side; /* 0x1B */
-    char pad1C[0x40 - 0x1C];
-    s32 ang[3]; /* 0x40 */
-};
 
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0;
@@ -66,7 +56,7 @@ static inline void next_move(Unk09AC46B0 *obj, s32 far, s32 alt, s32 base) {
 }
 
 extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt, s32 opts) {
-    Sub *q = (Sub *)obj->unk790;
+    Unk089BB69C_790 *q = (Unk089BB69C_790 *)obj->unk790;
     f32 speed[2] = {80.0f, 160.0f};
     u16 turn[2][2] = {{0x38E, 0x1555}, {0x38E, 0x11C7}};
 
@@ -78,21 +68,21 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
             obj->unk410 &= ~2;
             obj->unk76A = func_09AC8AF0(obj, (char *)&obj->unk200, (char *)&obj->unk5D0);
             if ((u16)(obj->unk76A - obj->unk1F4) >= 0x8000u) {
-                q->side = 1;
+                q->unk1B = 1;
             } else {
-                q->side = 0;
+                q->unk1B = 0;
             }
-            q->bA = 1;
+            q->unkA = 1;
             switch (kind) {
             case 0:
-                if (q->side == 0) {
+                if (q->unk1B == 0) {
                     func_09AC5228(obj, 0x6B, 0, 0);
                 } else {
                     func_09AC5228(obj, 0x6F, 0, 0);
                 }
                 break;
             case 1:
-                if (q->side == 0) {
+                if (q->unk1B == 0) {
                     func_09AC5228(obj, 0x6B, 10, 0x2E);
                 } else {
                     func_09AC5228(obj, 0x6F, 10, 0x2E);
@@ -100,27 +90,27 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                 break;
             case 2:
                 obj->unk1D5 = 2;
-                q->ang[0] = 0;
-                q->ang[1] = obj->unk1F4;
-                q->ang[2] = 0;
+                q->unk40 = 0;
+                q->unk44 = obj->unk1F4;
+                q->unk48 = 0;
                 func_08865E40(obj);
                 obj->unk248 = speed[far];
                 break;
             case 3:
-                q->side = 0;
+                q->unk1B = 0;
                 obj->unk1D5 = 2;
-                q->ang[0] = 0;
-                q->ang[1] = obj->unk1F4;
-                q->ang[2] = 0;
+                q->unk40 = 0;
+                q->unk44 = obj->unk1F4;
+                q->unk48 = 0;
                 func_08865E40(obj);
                 obj->unk248 = speed[far];
                 break;
             case 4:
-                q->side = 1;
+                q->unk1B = 1;
                 obj->unk1D5 = 2;
-                q->ang[0] = 0;
-                q->ang[1] = obj->unk1F4;
-                q->ang[2] = 0;
+                q->unk40 = 0;
+                q->unk44 = obj->unk1F4;
+                q->unk48 = 0;
                 func_08865E40(obj);
                 obj->unk248 = speed[far];
                 break;
@@ -149,7 +139,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         if (frame_between(obj, 20.0f, 40.0f) == true) {
             func_09AD9B50(obj, 0x200, 2);
         }
-        if (q->count <= 1) {
+        if ((s8)q->unk4 <= 1) {
             if ((u8)func_08864348(72.0f, &obj->unk80, 0) != 1) {
                 break;
             }
@@ -157,10 +147,10 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
             break;
         }
         obj->unk1D5 = 3;
-        q->ang[0] = 0;
-        q->ang[1] = obj->unk1F4;
-        q->ang[2] = 0;
-        if (q->side == 0) {
+        q->unk40 = 0;
+        q->unk44 = obj->unk1F4;
+        q->unk48 = 0;
+        if (q->unk1B == 0) {
             func_09AC5228(obj, 0x6C, 0, 0);
         } else {
             func_09AC5228(obj, 0x70, 0, 0);
@@ -170,7 +160,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         break;
     case 2:
         obj->unk1D5++;
-        if (q->side == 0) {
+        if (q->unk1B == 0) {
             func_09AC5228(obj, 0x6C, 6, 10);
             func_09B661E8(D_09C18FD0, obj, 0x15);
         } else {
@@ -179,25 +169,25 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         }
     case 3:
         if (func_08864408(12.0f, &obj->unk80, 0) == 1) {
-            q->bA = 0;
+            q->unkA = 0;
         }
         if ((u8)func_08864348(12.0f, &obj->unk80, 0) == 1) {
-            if (q->side == 0) {
+            if (q->unk1B == 0) {
                 obj->unk1F4 += turn[far][0];
-                q->ang[1] += turn[far][1];
+                q->unk44 += turn[far][1];
             } else {
                 obj->unk1F4 -= turn[far][0];
-                q->ang[1] -= turn[far][1];
+                q->unk44 -= turn[far][1];
             }
         }
         if (func_08864408(12.0f, &obj->unk80, 0) == 1) {
-            func_09AC8DE0(obj, q->ang);
+            func_09AC8DE0(obj, &q->unk40);
         }
         if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             obj->unk280 = 0;
-            q->count--;
-            if (q->side == 0) {
+            (*(s8 *)&q->unk4)--;
+            if (q->unk1B == 0) {
                 func_09AC5228(obj, 0x73, 0, 0);
             } else {
                 func_09AC5228(obj, 0x74, 0, 0);
@@ -205,11 +195,11 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         }
         break;
     case 4:
-        if (q->count <= 0) {
+        if ((s8)q->unk4 <= 0) {
             if ((u8)func_08864348(28.0f, &obj->unk80, 0) == 1) {
                 if (alt == 0) {
                     obj->unk1D5 = 0x14;
-                    if (q->side == 0) {
+                    if (q->unk1B == 0) {
                         func_09AC5228(obj, 0x6E, 0, 0);
                     } else {
                         func_09AC5228(obj, 0x72, 0, 0);
@@ -220,8 +210,8 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                 }
             }
         } else if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
-            if (q->count <= 1) {
-                if (q->side == 0) {
+            if ((s8)q->unk4 <= 1) {
+                if (q->unk1B == 0) {
                     obj->unk1D5 = 0x1F;
                     next_move(obj, far, alt, 0x54);
                 } else {
@@ -229,7 +219,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                     next_move(obj, far, alt, 0x55);
                 }
             } else {
-                if (q->side == 0) {
+                if (q->unk1B == 0) {
                     obj->unk1D5 = 0x21;
                     next_move(obj, far, alt, 0x56);
                 } else {
@@ -248,22 +238,22 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         break;
     case 6:
         if ((u8)func_08864348(12.0f, &obj->unk80, 0) == 1) {
-            if (q->side == 0) {
+            if (q->unk1B == 0) {
                 obj->unk1F4 -= (u16)(turn[far][0] * 2);
-                q->ang[1] -= (u16)(turn[far][1] * 2);
+                q->unk44 -= (u16)(turn[far][1] * 2);
             } else {
                 obj->unk1F4 += (u16)(turn[far][0] * 2);
-                q->ang[1] += (u16)(turn[far][1] * 2);
+                q->unk44 += (u16)(turn[far][1] * 2);
             }
         }
         if (func_08864408(12.0f, &obj->unk80, 0) == 1) {
-            func_09AC8DE0(obj, q->ang);
+            func_09AC8DE0(obj, &q->unk40);
         }
         if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             obj->unk280 = 0;
-            q->count--;
-            if (q->side == 0) {
+            (*(s8 *)&q->unk4)--;
+            if (q->unk1B == 0) {
                 func_09AC5228(obj, 0x74, 0, 0);
             } else {
                 func_09AC5228(obj, 0x73, 0, 0);
@@ -271,11 +261,11 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         }
         break;
     case 7:
-        if (q->count <= 0) {
+        if ((s8)q->unk4 <= 0) {
             if (func_08864408(28.0f, &obj->unk80, 0) == 1) {
                 if (alt == 0) {
                     obj->unk1D5 = 0x14;
-                    if (q->side == 0) {
+                    if (q->unk1B == 0) {
                         func_09AC5228(obj, 0x72, 0, 0);
                     } else {
                         func_09AC5228(obj, 0x6E, 0, 0);
@@ -286,7 +276,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
                 }
             }
         } else if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
-            if (q->side == 0) {
+            if (q->unk1B == 0) {
                 obj->unk1D5 = 0x23;
                 next_move(obj, far, alt, 0x58);
             } else {
@@ -304,22 +294,22 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         break;
     case 9:
         if ((u8)func_08864348(12.0f, &obj->unk80, 0) == 1) {
-            if (q->side == 0) {
+            if (q->unk1B == 0) {
                 obj->unk1F4 += (u16)(turn[far][0] * 2);
-                q->ang[1] += (u16)(turn[far][1] * 2);
+                q->unk44 += (u16)(turn[far][1] * 2);
             } else {
                 obj->unk1F4 -= (u16)(turn[far][0] * 2);
-                q->ang[1] -= (u16)(turn[far][1] * 2);
+                q->unk44 -= (u16)(turn[far][1] * 2);
             }
         }
         if (func_08864408(12.0f, &obj->unk80, 0) == 1) {
-            func_09AC8DE0(obj, q->ang);
+            func_09AC8DE0(obj, &q->unk40);
         }
         if ((bool)(obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
             obj->unk280 = 0;
-            q->count--;
-            if (q->side == 0) {
+            (*(s8 *)&q->unk4)--;
+            if (q->unk1B == 0) {
                 func_09AC5228(obj, 0x73, 0, 0);
             } else {
                 func_09AC5228(obj, 0x74, 0, 0);
@@ -330,7 +320,7 @@ extern "C" void func_09D2E4A8_em75(Unk09AC46B0 *obj, s32 kind, s32 far, s32 alt,
         if (func_08864408(28.0f, &obj->unk80, 0) == 1) {
             if (alt == 0) {
                 obj->unk1D5 = 0x14;
-                if (q->side == 0) {
+                if (q->unk1B == 0) {
                     func_09AC5228(obj, 0x6E, 0, 0);
                 } else {
                     func_09AC5228(obj, 0x72, 0, 0);

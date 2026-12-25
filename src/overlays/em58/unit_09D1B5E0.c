@@ -4,6 +4,7 @@
 #include "unk_stage.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* em58 0x09D1B5E0: monster state init. */
 
@@ -31,7 +32,7 @@ extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern void func_09D1AE70_em58(Unk09AC46B0 *);
 
 void func_09D1B5E0_em58(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BEF04_790 *q = (Unk089BEF04_790 *)p->unk790;
     s16 r;
 
     if (D_089CC438->unk6AF12 == 0) {
@@ -46,15 +47,15 @@ void func_09D1B5E0_em58(Unk09AC46B0 *p) {
         p->unk208 = D_09D27488_em58;
         p->unk4B6 = 2;
         p->unk4B9 = 1;
-        *(u8 *)(q + 0x47) = 0;
-        *(s8 *)(q + 0x46) = -1;
-        *(u8 *)(q + 0x48) = 1;
+        q->unk47 = 0;
+        q->unk46 = -1;
+        q->unk48 = 1;
     } else {
         p->unk4B9 = 1;
         p->unk4BA = 0xF;
         p->unk4B6 = 0;
-        *(u8 *)(q + 0x48) = 0;
-        *(u8 *)(q + 0x47) = 0x63;
+        q->unk48 = 0;
+        q->unk47 = 0x63;
         func_09D1AE70_em58(p);
     }
     r = func_09AC9020(p, 0);
@@ -63,14 +64,14 @@ void func_09D1B5E0_em58(Unk09AC46B0 *p) {
     p->unk4B5 = 1;
     func_09AC8EE0(p, 1, 0, 0);
     func_09AC8630((UnkObj_A *)p, 2, 0);
-    *(u8 *)(q + 0x3E) = 0;
-    *(u8 *)(q + 0x0) = 0;
-    *(u8 *)(q + 0x43) = 0xF;
-    *(u8 *)(q + 0x44) = 2;
-    *(u8 *)(q + 0x45) = 0;
-    *(f32 *)(q + 0x30) = 1.0f;
-    *(f32 *)(q + 0x34) = 1.0f;
-    *(f32 *)(q + 0x38) = 1.0f;
-    *(s16 *)(q + 0x2) = 0x96;
+    q->unk3E = 0;
+    q->unk0 = 0;
+    q->unk43 = 0xF;
+    q->unk44 = 2;
+    q->unk45 = 0;
+    q->unk30 = 1.0f;
+    q->unk34 = 1.0f;
+    q->unk38 = 1.0f;
+    q->unk2 = 0x96;
     p->unk280 = 2;
 }

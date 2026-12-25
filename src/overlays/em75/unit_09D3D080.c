@@ -4,6 +4,7 @@
  */
 #include "unk_player.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -18,7 +19,7 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
 
 void func_09D3D080_em75(Unk09AC46B0 *p, u16 a1, u8 a2) {
-    u8 *s = (u8 *)(p->unk790);
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
 
     (char *)func_088DCEBC(D_09A4F0C4, p->unk542);
     p->unk4B0 = 1.0f;
@@ -33,7 +34,7 @@ void func_09D3D080_em75(Unk09AC46B0 *p, u16 a1, u8 a2) {
     case 0x51:
     case 0x66:
     case 0x69:
-        s[4] = 1;
+        s->unk4 = 1;
         break;
     case 0x3d:
     case 0x40:
@@ -45,7 +46,7 @@ void func_09D3D080_em75(Unk09AC46B0 *p, u16 a1, u8 a2) {
     case 0x52:
     case 0x67:
     case 0x6a:
-        s[4] = 2;
+        s->unk4 = 2;
         break;
     case 0x3e:
     case 0x41:
@@ -57,7 +58,7 @@ void func_09D3D080_em75(Unk09AC46B0 *p, u16 a1, u8 a2) {
     case 0x53:
     case 0x68:
     case 0x6b:
-        s[4] = 3;
+        s->unk4 = 3;
         break;
     case 0x54:
     case 0x55:
@@ -71,7 +72,7 @@ void func_09D3D080_em75(Unk09AC46B0 *p, u16 a1, u8 a2) {
     case 0x61:
     case 0x64:
     case 0x65:
-        s[4] = 1;
+        s->unk4 = 1;
         break;
     case 0x56:
     case 0x57:
@@ -79,7 +80,7 @@ void func_09D3D080_em75(Unk09AC46B0 *p, u16 a1, u8 a2) {
     case 0x5d:
     case 0x62:
     case 0x63:
-        s[4] = 2;
+        s->unk4 = 2;
         break;
     }
     func_09AC8690((UnkObj_A *)p, 3, a1, a2);

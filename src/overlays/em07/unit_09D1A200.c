@@ -1,5 +1,6 @@
 /* em07: func_09D1A200_em07 */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -17,7 +18,7 @@ extern void func_09D1E7F8_em07(Unk09AC46B0 *o);
 
 void func_09D1A200_em07(Unk09AC46B0 *o)
 {
-    char *p = o->unk790;
+    Unk089BE7F0_790 *p = (Unk089BE7F0_790 *)o->unk790;
     s16 v;
 
     func_09AD3108(o, 2);
@@ -31,11 +32,11 @@ void func_09D1A200_em07(Unk09AC46B0 *o)
     o->unk4BA = 15;
     func_09AC8EE0(o, 1, 0, 0);
     func_09AC8630((UnkObj_A *)o, 0, 1);
-    *(s32 *)(p + 0xC) = 0x44BB8000;
-    *(u8 *)(p + 0x14) = 0;
-    *(s16 *)(p + 0x10) = 0;
-    *(u8 *)(p + 0x0) = 0;
-    *(s16 *)(p + 0x2) = 150;
-    *(u8 *)(p + 0x13) = 3;
+    p->unkC = 0x44BB8000;
+    p->unk14 = 0;
+    p->unk10 = 0;
+    p->unk0 = 0;
+    p->unk2 = 150;
+    p->unk13 = 3;
     func_09D1E7F8_em07(o);
 }

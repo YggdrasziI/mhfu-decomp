@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1B4A8_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -18,14 +19,14 @@ extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern f32 func_09AD84C0(UnkObj_A *self);
 
 void func_09D1B4A8_em83(Unk09AC46B0 *a0, s16 a1) {
-    char *w;
+    Unk089BB4A4_790 *w;
     s32 n;
     u8 *p;
     s32 i;
     UnkObj_A_50_8 *e;
     f32 f;
 
-    w = a0->unk790;
+    w = (Unk089BB4A4_790 *)a0->unk790;
     if (a1 == 4) {
         /* GE command 0x4B: texture V offset, as a 24-bit float. */
         f = 1.0f - (f32)(D_089CC438->unk1C & 0x3F) / 64.0f;
@@ -57,13 +58,13 @@ void func_09D1B4A8_em83(Unk09AC46B0 *a0, s16 a1) {
             break;
         case 4:
             if (a0->unk2E4 <= (s16)(a0->unk41E * func_09AD84C0((UnkObj_A *)a0))) {
-                if (*(s8 *)(w + 0x7A) > 0) {
-                    (*(s8 *)(w + 0x7A))--;
+                if (*(s8 *)&w->unk7A > 0) {
+                    (*(s8 *)&w->unk7A)--;
                 }
-            } else if (*(s8 *)(w + 0x7A) < 30) {
-                (*(s8 *)(w + 0x7A))++;
+            } else if (*(s8 *)&w->unk7A < 30) {
+                (*(s8 *)&w->unk7A)++;
             }
-            e->unk0[3] = (u16)(255.0f * (*(s8 *)(w + 0x7A) / 30.0f));
+            e->unk0[3] = (u16)(255.0f * (*(s8 *)&w->unk7A / 30.0f));
             break;
         case 5:
             switch (i) {

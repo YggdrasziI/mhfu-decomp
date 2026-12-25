@@ -3,6 +3,7 @@
  */
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -20,11 +21,6 @@ typedef float f32;
 typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[2];
-    s16 id; /* 0x2 */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
@@ -66,13 +62,13 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 #define NEAR(p) (*(f32 *)((p) + 0x204) <= *(f32 *)((p) + 0x2CC) + 1000.0f)
 
 void func_09D2A8F0_em01(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BBE7C_790 *s = (Unk089BBE7C_790 *)p->unk790;
     Vec v;
 
-    if (p->unk324 != s->id) {
-        s->id = p->unk324;
+    if (p->unk324 != s->unk2) {
+        s->unk2 = p->unk324;
     }
-    switch (s->id) {
+    switch (s->unk2) {
     case 0x3eb:
         func_09D2A858_em01(p, 0x34, 0x1);
         func_09D2A858_em01(p, 0x74, 0x1);

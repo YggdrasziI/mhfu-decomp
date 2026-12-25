@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1CA48_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1CA48_em58 (em58.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 and 1). */
@@ -16,9 +17,9 @@ extern u8 func_09D1A530_em58(Unk09AC46B0 *p);
 extern void func_09D1B788_em58(Unk09AC46B0 *p);
 
 void func_09D1CA48_em58(Unk09AC46B0 *p, s32 arg1) {
-    char *s;
+    Unk089BEF04_790 *s;
 
-    s = p->unk790;
+    s = (Unk089BEF04_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -27,7 +28,7 @@ void func_09D1CA48_em58(Unk09AC46B0 *p, s32 arg1) {
         func_09AC5228((UnkObj_A *)p, 6, 0, 0);
         func_09D1A200_em58(p, 5);
         if (arg1 != 0) {
-            *(u8 *)(s + 0x48) = 1;
+            s->unk48 = 1;
         }
         break;
     case 1:

@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -18,7 +19,7 @@ void func_09D1B3F0_em14(Unk09AC46B0 *a0, s16 a1) {
     s32 i;
     UnkObj_A_50_8 *e;
 
-    t = *(s8 *)((char *)a0 + 0x7AB) / 60.0f;
+    t = ((Unk089BBD80_790 *)a0->unk790)->unk1B / 60.0f;
     r = 1.0f - 0.172549009f * t;
     g = 1.0f - 0.80392158f * t;
     n = (u8)func_08862748(a0->unk50.unk0, a1);

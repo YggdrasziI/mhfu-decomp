@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1AF88_em58: picks an effect id from the quest mode (6 when flag
  * 0x400000 of D_08A62C7C+0x28 is set, else the s8 at +0x44 of its +0x4C
@@ -48,7 +49,7 @@ void func_09D1AF88_em58(Unk09AC46B0 *p) {
     Vec pos;
     Ent e;
     s8 mode;
-    char *s = p->unk790;
+    Unk089BEF04_790 *s = (Unk089BEF04_790 *)p->unk790;
     Key *k;
     s32 i;
     float *fp;
@@ -88,6 +89,6 @@ void func_09D1AF88_em58(Unk09AC46B0 *p) {
         pos.y = p->unk2CC;
         e.kind = 2;
         e.count = k->count;
-        *(s8 *)(s + i + 0x49) = func_0886CC24(D_08A62C7C, &e, &pos);
+        s->unk49[i] = func_0886CC24(D_08A62C7C, &e, &pos);
     }
 }

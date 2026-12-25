@@ -1,6 +1,7 @@
 /* func_09D271F8_em20: state machine on the byte at +0x1D5 (states 0 to 3),
  * timer at +0x414, effect slot at +0x790+0x39. C++ for the virtual call. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 #pragma exceptions off
@@ -33,7 +34,7 @@ void func_0886CE4C(Unk08A62C7C *, s32, Vec *);
 void func_09ACB610(Unk09AC46B0 *o, s32 a1, s32 a2, s32 a3);
 
 void func_09D271F8_em20(Unk09AC46B0 *o, s32 mode) {
-    char *sub = (char *)o->unk790;
+    Unk089BBA8C_790 *sub = (Unk089BBA8C_790 *)o->unk790;
     Vec v;
     u8 st;
 
@@ -74,12 +75,12 @@ void func_09D271F8_em20(Unk09AC46B0 *o, s32 mode) {
         break;
     case 2:
         o->unk414--;
-        if ((s8)sub[0x39] != -1) {
+        if ((s8)sub->unk39 != -1) {
             func_08865F24(o, &v, 2);
             v.y = o->unk2CC;
-            func_0886CE4C(D_08A62C7C, (s8)sub[0x39], &v);
+            func_0886CE4C(D_08A62C7C, (s8)sub->unk39, &v);
         }
-        if (o->unk414 < 0x1F && o->unk1D6 == 0 && (u8)sub[0x4B] == 1) {
+        if (o->unk414 < 0x1F && o->unk1D6 == 0 && (u8)(s8)sub->unk4B == 1) {
             o->unk1D6++;
             func_09ACB610(o, 0x3C, 0x22, 0);
         }

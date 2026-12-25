@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D25DA8_em20.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D25DA8_em20: two-step state on the byte at +0x1D5. */
 typedef int s32;
@@ -16,7 +17,7 @@ extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09D1C5D8_em20(Unk09AC46B0 *, u8);
 
 void func_09D25DA8_em20(Unk09AC46B0 *self) {
-    char *p = self->unk790;
+    Unk089BBA8C_790 *p = (Unk089BBA8C_790 *)self->unk790;
 
     switch (self->unk1D5) {
     case 0:
@@ -35,7 +36,7 @@ void func_09D25DA8_em20(Unk09AC46B0 *self) {
             func_09D1C5D8_em20((Unk09AC46B0 *)(UnkObj_A *)self, 1);
             self->unk244 = 0.0f;
         }
-        func_09AC8CF8((UnkObj_A *)self, p + 0x10);
+        func_09AC8CF8((UnkObj_A *)self, (char *)&p->unk10);
         break;
     }
 }

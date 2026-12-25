@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D21D60_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -36,7 +37,7 @@ void func_09AC8CF8(UnkObj_A *p, char *q);
 void func_09D1DFE8_em59(Unk09AC46B0 *p, u8 a);
 
 void func_09D21D60_em59(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BF0D8_790 *q = (Unk089BF0D8_790 *)p->unk790;
     Vec v; /* passed without being written, as in the original */
 
     if (p->unk299 == 0x1A) {
@@ -48,9 +49,9 @@ void func_09D21D60_em59(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         p->unk280 = 2;
         func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
-        *(u8 *)(q + 0x10) = 0;
-        *(s32 *)(q + 0x30) = 0;
-        *(s32 *)(q + 0x38) = 0;
+        q->unk10 = 0;
+        q->unk30 = 0;
+        q->unk38 = 0;
         func_08865E40((UnkObj_A *)p);
         p->unk244 = 20.0f;
         if (p->unk299 == 0x1A) {
@@ -58,8 +59,8 @@ void func_09D21D60_em59(Unk09AC46B0 *p) {
         }
         break;
     case 1:
-        *(s32 *)(q + 0x34) = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, &v);
-        func_09AC8CF8((UnkObj_A *)p, q + 0x30);
+        q->unk34 = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, &v);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk30);
         if (--p->unk414 <= 0 ||
             p->unk204 > 1000.0f + p->unk5D4) {
             p->unk1D5 += 1;

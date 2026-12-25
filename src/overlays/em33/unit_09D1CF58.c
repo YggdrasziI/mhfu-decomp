@@ -4,6 +4,7 @@
  * are raw offsets.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
@@ -18,7 +19,7 @@ extern void func_08865E40(UnkObj_A *);
 extern void func_09D1E330_em33(Unk09AC46B0 *);
 
 void func_09D1CF58_em33(Unk09AC46B0 *p, s16 arg1) {
-    char *q = p->unk790;
+    Unk089BB894_790 *q = (Unk089BB894_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -36,12 +37,12 @@ void func_09D1CF58_em33(Unk09AC46B0 *p, s16 arg1) {
         *(s32 *)&p->unk258 = 0x3DE147AE;
         ((char *)p)[0x280] = 2;
         func_09ABAEF0((UnkObj_A *)p);
-        *(s32 *)(q + 0) = 0;
-        *(s32 *)(q + 8) = 0;
+        q->unk0 = 0;
+        q->unk8 = 0;
         break;
     case 1:
-        *(s32 *)(q + 4) = p->unk1F4;
-        func_09AC8DE0((UnkObj_A *)p, q);
+        q->unk4 = p->unk1F4;
+        func_09AC8DE0((UnkObj_A *)p, (char *)q);
         if (p->unk248 * p->unk258 >= 0.0f) {
             p->unk258 = 0.0f;
         }

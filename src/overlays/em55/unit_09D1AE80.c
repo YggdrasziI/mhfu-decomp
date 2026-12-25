@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1AE80_em55: if the effect slot at +0x7B6 is set (not -1), fills
  * a stack vector with func_08865F24 (key from D_09D2A3B8_em55), replaces
@@ -35,11 +36,11 @@ extern void func_0886CE10(Unk08A62C7C *, s32);
 void func_09D1AE80_em55(UnkObj_A *p) {
     Vec v;
     s32 i;
-    char *sub = p->unk790;
+    Unk089BEE08_790 *sub = (Unk089BEE08_790 *)p->unk790;
     Key *k;
 
     for (i = 0, k = D_09D2A3B8_em55; i < 1; i++, k++) {
-        s8 *slot = (s8 *)(sub + i + 0x26);
+        s8 *slot = &sub->unk26[i];
         if (*slot != -1) {
             func_08865F24(p, &v, k->key);
             v.y = p->unk2CC;

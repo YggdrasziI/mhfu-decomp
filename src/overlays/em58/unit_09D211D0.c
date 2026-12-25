@@ -3,6 +3,7 @@
  */
 #include "unk_ground.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 /* func_09D211D0_em58: for each of the 4 x 2 joints listed in D_09D28E88_em58,
@@ -22,11 +23,6 @@ typedef struct {
     float x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct {
-    u8 pad0[0x4C];
-    u8 above[4][2]; /* +0x4C */
-} Sub;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060;
 extern s8 D_09D28E88_em58[4][2];
@@ -38,18 +34,18 @@ void func_09D211D0_em58(Unk09AC46B0 *self) {
     Vec pos;
     s32 i;
     s32 j;
-    Sub *sub = (Sub *)self->unk790;
+    Unk089BEF04_790 *sub = (Unk089BEF04_790 *)self->unk790;
 
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 2; j++) {
             if (self->unk29A != D_089CC438->unk6AF0E) {
-                sub->above[i][j] = 0;
+                sub->unk4C[i][j] = 0;
             } else {
                 func_08865F24((UnkObj_A *)self, &pos, D_09D28E88_em58[i][j]);
                 if (pos.y <= func_09C3DA00(D_09D1A060, &pos)) {
-                    sub->above[i][j] = 0;
+                    sub->unk4C[i][j] = 0;
                 } else {
-                    sub->above[i][j] = 1;
+                    sub->unk4C[i][j] = 1;
                 }
             }
         }

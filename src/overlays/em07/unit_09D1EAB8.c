@@ -4,6 +4,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1EAB8_em07: for each of the three effect slots at +0x7FC that is
  * set (not -1), fills a stack vector with func_08865F24 (key from the
@@ -36,11 +37,11 @@ extern void func_0886CE10(Unk08A62C7C *, s32);
 void func_09D1EAB8_em07(Unk09AC46B0 *p) {
     Vec v;
     s32 i;
-    char *sub = p->unk790;
+    Unk089BE7F0_790 *sub = (Unk089BE7F0_790 *)p->unk790;
     Key *k;
 
     for (i = 0, k = D_09D24900_em07; i < 3; i++, k++) {
-        s8 *slot = (s8 *)(sub + i + 0x16);
+        s8 *slot = &sub->unk16[i];
         if (*slot != -1) {
             func_08865F24((UnkObj_A *)p, &v, k->key);
             v.y = p->unk2CC;

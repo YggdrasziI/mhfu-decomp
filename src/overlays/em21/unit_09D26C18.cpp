@@ -6,6 +6,7 @@
  * setting: the compiler then builds 444.3f with lui/ori instead of loading it.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_main.h"
 #include "unk_quest.h"
 #pragma exceptions off
@@ -36,11 +37,11 @@ void func_09AC9608(Unk09AC46B0 *o);
 void func_09D28560_em21(Unk09AC46B0 *o, f32 f);
 
 void func_09D26C18_em21(Unk09AC46B0 *o) {
-    s32 *s;
+    Unk089BB990_790 *s;
     u8 st;
 
     o->unk2BA = 5;
-    s = (s32 *)o->unk790;
+    s = (Unk089BB990_790 *)o->unk790;
     func_09AC92B0(o, 0, 0);
     st = o->unk1D5;
     switch (st) {
@@ -51,12 +52,12 @@ void func_09D26C18_em21(Unk09AC46B0 *o) {
         func_08865E40(o);
         o->unk244 = 60.0f;
         o->unk254 = -2.75f;
-        s[8] = 0;
-        s[10] = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
-        s[9] = o->unk1F4;
-        func_09AC8CF8(o, s + 8);
+        s->unk24 = o->unk1F4;
+        func_09AC8CF8(o, (s32 *)&s->unk20);
         if (o->unk204 > o->unk2A0) {
             o->unk1D5++;
             o->unk280 = 2;
@@ -64,8 +65,8 @@ void func_09D26C18_em21(Unk09AC46B0 *o) {
         }
         break;
     case 2:
-        s[9] = o->unk1F4;
-        func_09AC8DE0(o, s + 8);
+        s->unk24 = o->unk1F4;
+        func_09AC8DE0(o, (s32 *)&s->unk20);
         if (o->unk204 <= o->unk2A0) {
             o->unk1D5++;
             o->unk280 = 4;
@@ -81,8 +82,8 @@ void func_09D26C18_em21(Unk09AC46B0 *o) {
             func_09AC5228(o, 0x6F, 0, 0);
             o->unk2A8 = 444.3f;
         } else {
-            s[9] = o->unk1F4;
-            func_09AC8DE0(o, s + 8);
+            s->unk24 = o->unk1F4;
+            func_09AC8DE0(o, (s32 *)&s->unk20);
             if (o->unk280 == 2) {
                 if (o->unk204 >= o->unk2A0) {
                     o->unk280 = 2;
@@ -93,8 +94,8 @@ void func_09D26C18_em21(Unk09AC46B0 *o) {
         }
         break;
     case 4:
-        s[9] = o->unk1F4;
-        func_09AC8DE0(o, s + 8);
+        s->unk24 = o->unk1F4;
+        func_09AC8DE0(o, (s32 *)&s->unk20);
         if (o->unk244 >= 5.0f) {
             o->unk244 = 5.0f;
             o->unk254 = 0.0f;
@@ -117,16 +118,16 @@ void func_09D26C18_em21(Unk09AC46B0 *o) {
             o->unk1D7 = (func_088900C4(D_08A631A0, 0) & 3) * 10;
             break;
         case 1:
-            s[9] = o->unk1F4;
-            func_09AC8CF8(o, s + 8);
+            s->unk24 = o->unk1F4;
+            func_09AC8CF8(o, (s32 *)&s->unk20);
             if ((s8)--o->unk1D7 <= 0) {
                 o->unk1D6++;
                 o->unk244 = 1.0f;
             }
             break;
         case 2:
-            s[9] = o->unk1F4;
-            func_09AC8CF8(o, s + 8);
+            s->unk24 = o->unk1F4;
+            func_09AC8CF8(o, (s32 *)&s->unk20);
             if (o->unk204 >= o->unk2A0) {
                 o->unk204 = o->unk2A0;
                 o->unk1D6 = 0;

@@ -3,6 +3,7 @@
  * Same code as func_09D1F480_em20 (src/overlays/em20/unit_09D1F480.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
@@ -15,7 +16,7 @@ extern void func_09D1C988_em40(Unk09AC46B0 *, u8);
 extern s32 func_09D1CCA0_em40(Unk09AC46B0 *);
 
 void func_09D1EDB0_em40(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BB798_790 *q = (Unk089BB798_790 *)p->unk790;
     u8 st = p->unk1D5;
 
     switch (st) {
@@ -25,7 +26,7 @@ void func_09D1EDB0_em40(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
         func_09D1C988_em40(p, 2);
-        q[0x18] = 0;
+        q->unk18 = 0;
         break;
     case 1:
         if (func_08864348(&p->unk80, 0, 38.0f)) {

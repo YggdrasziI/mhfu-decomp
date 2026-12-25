@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D204F8_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_ui.h"
 
 /* func_09D204F8_em59 (em59.ovl, ULES01213): byte state machine at +0x1D5
@@ -20,17 +21,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct Sub {
-    char pad00[0x10];
-    u8 b10;
-    char pad11[0x30 - 0x11];
-    s32 w30;
-    s32 w34;
-    s32 w38;
-    char pad3C[0x44 - 0x3C];
-    s32 w44;
-};
-
 /* Placeholder class; field names are their offsets. */
 extern "C" {
 
@@ -48,9 +38,9 @@ void func_09AB9070(Unk09AC46B0 *o, Vec *v);
 void func_08844390(Unk089CBBEC *a, Unk09AC46B0 *o);
 
 void func_09D204F8_em59(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BF0D8_790 *s;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BF0D8_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -60,16 +50,16 @@ void func_09D204F8_em59(Unk09AC46B0 *o) {
         o->unk248 = 50.0f;
         func_09AC5228(o, 0xC, 0, 0);
         func_09ACFC00(o, (Vec *)&o->unk5D0);
-        s->b10 = 1;
+        s->unk10 = 1;
         break;
     case 1:
         o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE1, D_09D296F0_em59);
-        s->w30 = o->unk1F0;
-        s->w34 = o->unk1F4;
-        s->w38 = 0;
-        func_09AC8CF8(o, &s->w30);
+        s->unk30 = o->unk1F0;
+        s->unk34 = o->unk1F4;
+        s->unk38 = 0;
+        func_09AC8CF8(o, &s->unk30);
         if ((u8)func_09C40040(o->unk29A, (Vec *)&o->unk200) == 0) {
             o->unk1D5++;
         }

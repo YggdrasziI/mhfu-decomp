@@ -3,6 +3,7 @@
  * Same code as func_09D21B28_em20 (src/overlays/em20/unit_09D21B28.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D21B68_em82 (em20.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -42,7 +43,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 }
 
 void func_09D21B68_em82(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB5A0_790 *s = (Unk089BB5A0_790 *)p->unk790;
     f32 d;
 
     switch (p->unk1D5) {
@@ -50,15 +51,15 @@ void func_09D21B68_em82(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        *(s32 *)(s + 0x24) = 0x100;
+        s->unk24 = 0x100;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
-        *(u8 *)(s + 0x48) = 0;
+        s->unk48 = 0;
         break;
     case 1:
-        *(s32 *)(s + 0x14) = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
-        *(s32 *)(s + 0x18) = 0;
-        func_09ACF980((UnkObj_A *)p, s + 0x10, 0.0f, 0.0f);
-        func_09AC8CF8((UnkObj_A *)p, s + 0x10);
+        s->unk14 = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        s->unk18 = 0;
+        func_09ACF980((UnkObj_A *)p, (char *)&s->unk10, 0.0f, 0.0f);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk10);
         d = vec_dist((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
             p->unk1D5 += 1;

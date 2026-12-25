@@ -5,6 +5,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -20,11 +21,6 @@ typedef struct {
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
-
-typedef struct Sub {
-    char pad00[2];
-    s16 id; /* 0x2 */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
@@ -121,7 +117,7 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 }
 
 void func_09D1B688_em14(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BBD80_790 *s = (Unk089BBD80_790 *)p->unk790;
     Vec v;
     Vec off;
     Mtx m;
@@ -130,10 +126,10 @@ void func_09D1B688_em14(Unk09AC46B0 *p) {
     f32 g;
     f32 f;
 
-    if (p->unk324 != s->id) {
-        s->id = p->unk324;
+    if (p->unk324 != s->unk2) {
+        s->unk2 = p->unk324;
     }
-    switch (s->id) {
+    switch (s->unk2) {
     case 0x3e9:
         break;
     case 0x3eb:

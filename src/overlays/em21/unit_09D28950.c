@@ -2,15 +2,16 @@
  * Bounds (hypothesis): one function, func_09D28950_em21.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
 int func_09D28950_em21(Unk09AC46B0 *arg0, int arg1) {
-    u8 *p = (u8 *)arg0 + 0x790;
+    Unk089BB990_790 *p = (Unk089BB990_790 *)arg0->unk790;
 
     switch ((u8)arg1) {
     case 0:
-        if (p[0x7A]) {
+        if (p->unk7A) {
             return 1;
         }
         break;

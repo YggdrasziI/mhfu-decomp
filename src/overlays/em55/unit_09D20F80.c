@@ -4,6 +4,7 @@
  * +0x798, jump table jtbl_09D2C1C8_em55): each case schedules timed calls. */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -20,15 +21,15 @@ extern s32 func_09ACB9C8(Unk09AC46B0 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 
 extern void func_09D20ED8_em55(Unk09AC46B0 *o, s32 n, s32 a2, s32 a3, s32 a4);
 
 void func_09D20F80_em55(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BEE08_790 *s = (Unk089BEE08_790 *)p->unk790;
 
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
     }
-    if (p->unk324 != *(s16 *)(s + 8)) {
-        *(s16 *)(s + 8) = p->unk324;
+    if (p->unk324 != s->unk8) {
+        s->unk8 = p->unk324;
     }
-    switch (*(s16 *)(s + 8)) {
+    switch (s->unk8) {
     case 0x3e9:
         func_09ACB520(p, 0x4, func_0888553C(D_08A62D8C, 0x3a, 0x4, 0x3b, 0x4), 0x1f);
         func_09ACB520(p, 0xb8, func_0888553C(D_08A62D8C, 0x3c, 0x4, 0x3a, 0x4), 0x1f);

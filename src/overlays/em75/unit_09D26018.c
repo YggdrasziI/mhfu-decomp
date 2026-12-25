@@ -3,6 +3,7 @@
  */
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -19,7 +20,7 @@ extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
 void func_09D26018_em75(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
     s16 r;
 
     func_09AD3108(p, 4);
@@ -32,24 +33,24 @@ void func_09D26018_em75(Unk09AC46B0 *p) {
         func_09AC8EE0(p, 1, 0, 0);
     }
     p->unk280 = 0;
-    *(s16 *)(q + 0x6) = 0;
+    q->unk6 = 0;
     r = func_09AC9020(p, 0);
     p->unk2E4 = r;
     p->unk41E = r;
     p->unk4B5 = 1;
     p->unk4B6 = 0;
     p->unk76A = 0x4000;
-    *(s32 *)(q + 0x50) = 0x100;
-    *(s32 *)(q + 0x54) = 0x200;
-    *(s32 *)(q + 0x58) = 0x100;
-    *(s32 *)(q + 0x20) = 0x2000;
-    *(u8 *)(q + 0x8) = 0;
-    *(s32 *)(q + 0x1C) = 0;
+    q->unk50 = 0x100;
+    q->unk54 = 0x200;
+    q->unk58 = 0x100;
+    q->unk20 = 0x2000;
+    q->unk8 = 0;
+    q->unk1C = 0;
     p->unk300 = 1;
     if (p->unk1E8 == 0x51) {
         p->unk2FF = 0;
-        *(u8 *)(q + 0x9) = 0;
+        q->unk9 = 0;
     }
     p->unk638 &= ~0x4000;
-    *(s16 *)((char *)p + 0x800) = func_088900C4(D_08A631A0, 1) % 35 + 15;
+    ((Unk089BB69C_790 *)p->unk790)->unk70 = func_088900C4(D_08A631A0, 1) % 35 + 15;
 }

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1A530_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1A530_em58 (em58.ovl, ULES01213) */
 typedef int s32;
@@ -16,26 +17,26 @@ extern u8 func_09D1A448_em58(Unk09AC46B0 *);
 extern void func_09AC8DE0(UnkObj_A *, char *);
 
 u8 func_09D1A530_em58(Unk09AC46B0 *p) {
-    char *s = (char *)p + 0x790;
+    Unk089BEF04_790 *s = (Unk089BEF04_790 *)p->unk790;
     u8 r = 0;
     s16 *h;
 
-    if (*(u8 *)((char *)p + 0x7D0) != 0) {
+    if (((Unk089BEF04_790 *)p->unk790)->unk40 != 0) {
         r = func_09D1A310_em58(p);
     }
-    if (*(u8 *)(s + 0x41) != 0) {
+    if (s->unk41 != 0) {
         r |= func_09D1A318_em58(p);
     }
-    if (*(u8 *)(s + 0x42) != 0) {
+    if (s->unk42 != 0) {
         r |= func_09D1A448_em58(p);
     }
-    h = (s16 *)(s + 0x3C);
+    h = &s->unk3C;
     *h = *h + (s32)*(f32 *)((char *)p + 0x94);
     if (p->unk280 == 2) {
-        *(s32 *)(s + 0x10) = 0;
-        *(s32 *)(s + 0x14) = p->unk1F4;
-        *(s32 *)(s + 0x18) = 0;
-        func_09AC8DE0((UnkObj_A *)p, s + 0x10);
+        s->unk10 = 0;
+        s->unk14 = p->unk1F4;
+        s->unk18 = 0;
+        func_09AC8DE0((UnkObj_A *)p, (char *)&s->unk10);
     }
     return r;
 }

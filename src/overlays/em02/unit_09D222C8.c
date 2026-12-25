@@ -1,5 +1,6 @@
 /* func_09D222C8_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -20,7 +21,7 @@ static inline s32 is_set(Unk09AC46B0 *p) {
 }
 
 void func_09D222C8_em02(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BE6B0_790 *q = (Unk089BE6B0_790 *)p->unk790;
     u8 s = p->unk1D5;
 
     switch (s) {
@@ -30,20 +31,20 @@ void func_09D222C8_em02(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x1F, 0, 0);
         p->unk414 = 0x5A;
-        *(s32 *)(q + 0x54) = 0x100;
+        q->unk54 = 0x100;
         break;
     case 1:
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(q + 0x54), 2);
+        func_09AD9B50((UnkObj_A *)p, (u16)q->unk54, 2);
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x10, 0, 0);
         }
         break;
     case 2:
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(q + 0x54), 2);
+        func_09AD9B50((UnkObj_A *)p, (u16)q->unk54, 2);
         if (func_08864348(&p->unk80, 0, 30.0f)) {
             func_09D1F928_em02(p, 0, 0);
-            switch (--*(s8 *)(q + 0x1A)) {
+            switch (--q->unk1A) {
             case 2:
                 func_09D1F998_em02(p, 0x38E4, 0);
                 break;
@@ -55,7 +56,7 @@ void func_09D222C8_em02(Unk09AC46B0 *p) {
                 break;
             }
         }
-        if (*(s8 *)(q + 0x1A) <= 0) {
+        if (q->unk1A <= 0) {
             if (func_08864348(&p->unk80, 0, 76.0f)) {
                 p->unk1D5 += 1;
                 func_09AC5228((UnkObj_A *)p, 10, 10, 0x1E);

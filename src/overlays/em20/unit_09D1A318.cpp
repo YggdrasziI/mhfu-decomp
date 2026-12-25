@@ -8,6 +8,7 @@
  * matching device, not evidence of the original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -27,16 +28,6 @@ struct Ent {
     u8 b1;
     u8 b2;
     char pad3[5];
-};
-
-struct Sub {
-    char pad00[0x36];
-    s16 h36; /* 0x36 */
-    u8 b38; /* 0x38 */
-    char pad39[0x48 - 0x39];
-    s8 b48; /* 0x48 */
-    char pad49[0x4B - 0x49];
-    u8 b4B; /* 0x4B */
 };
 
 #define SB(p, o) (*(s8 *)((char *)(p) + (o)))
@@ -119,7 +110,7 @@ static inline u16 conv_id(u16 id, s32 e) {
 }
 
 extern "C" void func_09D1A318_em20(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)(p->unk790);
+    Unk089BBA8C_790 *q = (Unk089BBA8C_790 *)p->unk790;
     s32 out;
     u8 i;
     u16 r;
@@ -130,18 +121,18 @@ extern "C" void func_09D1A318_em20(Unk09AC46B0 *p) {
     func_09AD3128(p);
     if (p->unk298 != 5) {
         if (p->vfunc_44() == 1) {
-            q->b38 = 0;
+            q->unk38 = 0;
         } else if (func_09D2CD78_em20(p) == 1 && p->unk1D5 >= 2) {
             if (p->unk414 < 0x1F) {
-                q->b38 ^= 1;
+                q->unk38 ^= 1;
             }
         } else if (flag20(p)) {
-            q->b38 ^= 1;
+            q->unk38 ^= 1;
         } else {
-            q->b38 = 0;
+            q->unk38 = 0;
         }
     } else {
-        q->b38 = 0;
+        q->unk38 = 0;
     }
     if (p->unk52D != 1 && !flag20(p)) {
         switch (quest_kind(D_089CC438->unk6AF10)) {
@@ -176,8 +167,8 @@ extern "C" void func_09D1A318_em20(Unk09AC46B0 *p) {
             break;
         }
     }
-    if (q->h36 != 0) {
-        q->h36--;
+    if (q->unk36 != 0) {
+        q->unk36--;
     }
     switch ((u8)func_09AC7908(p, &out)) {
     case 1:
@@ -408,7 +399,7 @@ extern "C" void func_09D1A318_em20(Unk09AC46B0 *p) {
             break;
         case 6:
             if (p->unk1E8 == 0x14 || p->unk1E8 == 0x27) {
-                if (q->b4B != 0 && p->unk57C[6].unk6 >= 2) {
+                if (q->unk4B != 0 && p->unk57C[6].unk6 >= 2) {
                     p->vfunc_88(4, 0x14, 2);
                     break;
                 }
@@ -469,7 +460,7 @@ extern "C" void func_09D1A318_em20(Unk09AC46B0 *p) {
         func_09D1B438_em20(p);
         p->unk4B7 = 0;
     }
-    if (p->unk298 == 2 && q->b48 == 1) {
+    if (p->unk298 == 2 && (s8)q->unk48 == 1) {
         p->unk4C0 = 2;
     }
 }

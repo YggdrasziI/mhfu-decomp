@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1FC50_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,7 +22,7 @@ extern s32 func_09D2EFC8_em01(Unk09AC46B0 *);
 extern void func_09D1A3D0_em01(Unk09AC46B0 *, u8);
 
 void func_09D1FC50_em01(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BBE7C_790 *s = (Unk089BBE7C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -35,9 +36,9 @@ void func_09D1FC50_em01(Unk09AC46B0 *p) {
         if (func_08864408(144.0f, &p->unk80, 0)) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x38, 4, 0);
-            *(s32 *)(s + 0x40) = 0;
-            *(s32 *)(s + 0x44) = p->unk1F4;
-            *(s32 *)(s + 0x48) = 0;
+            s->unk40 = 0;
+            s->unk44 = p->unk1F4;
+            s->unk48 = 0;
             func_08865E40((UnkObj_A *)p);
             p->unk244 = 6.0f;
             p->unk248 = -12.0f;
@@ -48,19 +49,19 @@ void func_09D1FC50_em01(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         p->unk204 += 6.0f;
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0xF, 8, 0x34);
-            *(u8 *)(s + 0x18) = 0;
-            *(s32 *)(s + 0x40) = *(s32 *)(s + 0x48) = 0;
-            *(s32 *)(s + 0x44) = p->unk1F4;
+            s->unk18 = 0;
+            s->unk40 = s->unk48 = 0;
+            s->unk44 = p->unk1F4;
             p->unk244 = 13.0f;
         }
         break;
     case 3:
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         if (func_08864348(74.0f, &p->unk80, 0)) {
             p->unk1D5 += 1;
             func_08865E40((UnkObj_A *)p);

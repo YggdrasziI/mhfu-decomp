@@ -32,6 +32,7 @@ struct Obj {
 };
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_records.h"
 
 extern "C" {
@@ -89,10 +90,10 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 extern "C" void func_09D1E8E0_em01(Unk09AC46B0 *p) {
-    char *s;
+    Unk089BBE7C_790 *s;
     char *e;
 
-    s = p->unk790;
+    s = (Unk089BBE7C_790 *)p->unk790;
     e = D_09CDEF40 + p->unk29A * 32;
     Vec *v;
 
@@ -101,7 +102,7 @@ extern "C" void func_09D1E8E0_em01(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        *(s32 *)(s + 0x54) = 0x100;
+        s->unk54 = 0x100;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         func_08865E40((UnkObj_A *)p);
         p->unk248 = 80.0f;
@@ -116,17 +117,17 @@ extern "C" void func_09D1E8E0_em01(Unk09AC46B0 *p) {
         }
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk1F4 = p->unk76A;
-        *(u8 *)(s + 0x18) = 1;
+        s->unk18 = 1;
         p->unk414 = 900;
         break;
     case 1:
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xE5, D_09D355A0_em01);
-        *(s32 *)(s + 0x40) = p->unk1F0;
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        *(s32 *)(s + 0x48) = 0;
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        s->unk40 = p->unk1F0;
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 1000.0f ||
             --p->unk414 <= 0) {
             p->unk1D5 += 1;
@@ -138,10 +139,10 @@ extern "C" void func_09D1E8E0_em01(Unk09AC46B0 *p) {
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xE1, D_09D355A0_em01);
-        *(s32 *)(s + 0x40) = p->unk1F0;
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        *(s32 *)(s + 0x48) = 0;
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        s->unk40 = p->unk1F0;
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         if ((u8)func_09C40040(p->unk29A, (Vec *)&p->unk200) == 0 ||
             --p->unk414 <= 0) {
             p->unk1D5 += 1;

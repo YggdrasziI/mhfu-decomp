@@ -2,6 +2,7 @@
  * from the s8 counter at +0x790+0x6F (when a1 == 0 && a2 == 0), then
  * per-(a1, a2) visibility bytes of the entry a3. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -18,7 +19,7 @@ static inline s32 flag20(Unk09AC46B0 *p) {
 }
 
 void func_09D1B1F8_em02(Unk09AC46B0 *p, s32 a1, s16 a2, UnkObj_A_50_8 *a3) {
-    char *sub = p->unk790;
+    Unk089BE6B0_790 *sub = (Unk089BE6B0_790 *)p->unk790;
     s16 v;
     s32 hi;
     u8 *e;
@@ -28,20 +29,20 @@ void func_09D1B1F8_em02(Unk09AC46B0 *p, s32 a1, s16 a2, UnkObj_A_50_8 *a3) {
     f32 c;
 
     if (flag20(p)) {
-        if (*(s8 *)(sub + 0x70) == 0) {
-            if (*(s8 *)(sub + 0x6F) < 30) hi = 0;
+        if (sub->unk70 == 0) {
+            if (sub->unk6F < 30) hi = 0;
             else hi = 1;
         } else {
             hi = 1;
         }
     } else {
-        if (*(s8 *)(sub + 0x6F) == -1) hi = 0;
-        else if (*(s8 *)(sub + 0x6F) < 30) hi = 1;
+        if (sub->unk6F == -1) hi = 0;
+        else if (sub->unk6F < 30) hi = 1;
         else hi = 0;
     }
 
     if ((s16)a1 == 0 && (s16)a2 == 0) {
-        n = *(s8 *)(sub + 0x6F);
+        n = sub->unk6F;
         if (n > 0) {
             if (flag20(p)) {
                 if (n < 30) {

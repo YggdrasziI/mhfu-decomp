@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -24,7 +25,7 @@ extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 extern void func_09D27C00_em15(Unk09AC46B0 *);
 
 void func_09D21048_em15(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBC84_790 *q = (Unk089BBC84_790 *)p->unk790;
     f32 v;
 
     switch (p->unk1D5) {
@@ -39,7 +40,7 @@ void func_09D21048_em15(Unk09AC46B0 *p) {
     case 1:
         if (func_08864408(&p->unk80, 0, 50.0f) != 0) {
             if (func_08864408(&p->unk80, 0, 114.0f) == 0) {
-                func_09AD9B50((UnkObj_A *)p, *(u16 *)(q + 0x34), 1);
+                func_09AD9B50((UnkObj_A *)p, (u16)q->unk34, 1);
             }
         }
         if (func_08864408(&p->unk80, 0, 30.0f)) {

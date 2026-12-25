@@ -1,6 +1,7 @@
 /* func_09D1CD68_em82 (em82.ovl, ULES01213) */
 #include "unk_player.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -68,13 +69,13 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09D1CD68_em82(Unk09AC46B0 *s, s32 a1, u8 a2) {
-    char *w;
+    Unk089BB5A0_790 *w;
     UnkObj_A *p;
     Vec v;
     f32 d;
 
     s->unk4B0 = 1.0f;
-    w = s->unk790;
+    w = (Unk089BB5A0_790 *)s->unk790;
     switch ((u16)a1) {
     case 41: case 42: case 43: case 44: case 45: case 46: case 47:
     case 50: case 51: case 52: case 53: case 54: case 55: case 56:
@@ -82,29 +83,29 @@ void func_09D1CD68_em82(Unk09AC46B0 *s, s32 a1, u8 a2) {
         func_09AD9508(s);
         break;
     case 7:
-        *(u8 *)(w + 0x39) = 0;
+        w->unk39 = 0;
         func_09AD9508(s);
         break;
     case 8: case 14: case 20: case 26:
-        *(u8 *)(w + 0x39) = 1;
+        w->unk39 = 1;
         func_09AD9508(s);
         break;
     case 9: case 15: case 21: case 27:
-        *(u8 *)(w + 0x39) = 2;
+        w->unk39 = 2;
         func_09AD9508(s);
         break;
     case 10: case 16: case 22: case 28:
-        *(u8 *)(w + 0x39) = 3;
+        w->unk39 = 3;
         func_09AD9508(s);
         break;
     case 11: case 17: case 23: case 29:
-        *(u8 *)(w + 0x39) = 3;
+        w->unk39 = 3;
         break;
     case 12: case 18: case 24: case 30:
-        *(u8 *)(w + 0x39) = 2;
+        w->unk39 = 2;
         break;
     case 13: case 19: case 25: case 31:
-        *(u8 *)(w + 0x39) = 1;
+        w->unk39 = 1;
         break;
     case 2:
         func_09AD9508(s);

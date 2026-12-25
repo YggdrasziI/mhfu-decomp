@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D25700_em59: per-animation frame events. Copies the animation id at
  * +0x324 into +0x792 when it changed and dispatches on it: each case
@@ -17,11 +18,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[2];
-    s16 id; /* 0x2 */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
@@ -41,19 +37,19 @@ extern void func_09D255D8_em59(Unk09AC46B0 *p, s16 id);
 #define FRAME(t) func_08864348(&p->unk80, 0, t)
 
 void func_09D25700_em59(Unk09AC46B0 *p) {
-    Sub *sub = (Sub *)(p->unk790);
+    Unk089BF0D8_790 *sub = (Unk089BF0D8_790 *)p->unk790;
     Vec pos;
     Vec ofs;
 
-    if (p->unk324 != *(s16 *)&p->unk790[2]) {
-        sub->id = p->unk324;
+    if (p->unk324 != ((Unk089BF0D8_790 *)p->unk790)->unk2) {
+        sub->unk2 = p->unk324;
     }
     if (func_08865CB8((UnkObj_A *)p, 2, 0x19) || func_08865CB8((UnkObj_A *)p, 2, 0x1A) || func_08865CB8((UnkObj_A *)p, 2, 0x1B) ||
         func_08865CB8((UnkObj_A *)p, 2, 0x1C) || func_08865CB8((UnkObj_A *)p, 2, 0x1D)) {
         return;
     }
-    func_09D255D8_em59(p, sub->id);
-    switch (sub->id) {
+    func_09D255D8_em59(p, sub->unk2);
+    switch (sub->unk2) {
     case 0x3EB:
         if (FRAME(52.0f)) {
             func_09D25310_em59(p, 8, 0x14, 4.0f);

@@ -8,6 +8,7 @@
  * device, not evidence of the original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -26,15 +27,6 @@ struct Ent {
     u8 b1;
     u8 b2;
     char pad3[5];
-};
-
-struct Sub {
-    char pad00[0x36];
-    s16 h36; /* 0x36 */
-    char pad38[0x48 - 0x38];
-    s8 b48; /* 0x48 */
-    char pad49[0x4B - 0x49];
-    u8 b4B; /* 0x4B */
 };
 
 #define SB(p, o) (*(s8 *)((char *)(p) + (o)))
@@ -115,7 +107,7 @@ static inline u16 conv_id(u16 id, s32 e) {
 }
 
 extern "C" void func_09D1B5E8_em82(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)(p->unk790);
+    Unk089BB5A0_790 *q = (Unk089BB5A0_790 *)p->unk790;
     s32 out;
     u8 i;
     s32 id;
@@ -155,8 +147,8 @@ extern "C" void func_09D1B5E8_em82(Unk09AC46B0 *p) {
             break;
         }
     }
-    if (q->h36 != 0) {
-        q->h36--;
+    if (q->unk36 != 0) {
+        q->unk36--;
     }
     switch ((u8)func_09AC7908(p, &out)) {
     case 1:
@@ -315,7 +307,7 @@ extern "C" void func_09D1B5E8_em82(Unk09AC46B0 *p) {
             p->vfunc_88(4, 0, 2);
             break;
         case 6:
-            if (q->b4B != 0 && p->unk57C[6].unk6 >= 2) {
+            if (q->unk4B != 0 && p->unk57C[6].unk6 >= 2) {
                 p->vfunc_88(4, 0x14, 2);
                 break;
             }
@@ -385,7 +377,7 @@ skip:
         func_09D1C208_em82(p);
         p->unk4B7 = 0;
     }
-    if (p->unk298 == 2 && q->b48 == 1) {
+    if (p->unk298 == 2 && (s8)q->unk48 == 1) {
         p->unk4C0 = 2;
     }
 }

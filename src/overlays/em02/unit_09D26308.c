@@ -2,6 +2,7 @@
  * is set, calls func_09C9BAF0(p, 0x28, 1.0f) every 30 counts of the u16 at
  * D_089CC438 + 0x1C while the s16 at +0x792 is one of a fixed set of ids. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef short s16;
@@ -17,7 +18,7 @@ static inline unsigned char flag_on(Unk09AC46B0 *p) {
 }
 
 void func_09D26308_em02(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BE6B0_790 *s = (Unk089BE6B0_790 *)p->unk790;
 
     if (p->unk1E8 != 0x47) {
         return;
@@ -25,7 +26,7 @@ void func_09D26308_em02(Unk09AC46B0 *p) {
     if (!flag_on(p)) {
         return;
     }
-    switch (*(s16 *)(s + 0x2)) {
+    switch (s->unk2) {
     case 0x3E9:
     case 0x3EA:
     case 0x3EB:

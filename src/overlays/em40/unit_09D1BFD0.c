@@ -1,6 +1,7 @@
 /* func_09D1BFD0_em40 (em40.ovl, ULES01213) */
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -54,13 +55,13 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 
 void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
-    char *w;
+    Unk089BB798_790 *w;
     Vec v0;
     Vec v1;
     f32 d;
     f32 r;
 
-    w = s->unk790;
+    w = (Unk089BB798_790 *)s->unk790;
     s->unk4B0 = 1.0f;
     switch (a1) {
     case 0: case 3: case 5:
@@ -77,12 +78,12 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
         break;
     case 8: case 9: case 10: case 15: case 19: case 21: case 22: case 23:
     case 24: case 25: case 30: case 31: case 34:
-        *(u8 *)(w + 0x1A) = 1;
+        w->unk1A = 1;
         func_09AD9508(s);
         break;
     case 27:
         s->unk4B0 = 1.25f;
-        *(u8 *)(w + 0x1A) = 1;
+        w->unk1A = 1;
         func_09AD9508(s);
         break;
     case 4:
@@ -97,7 +98,7 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
         s->unk414 = (s32)(d / 30.0f) + 30;
         break;
     case 7: case 14:
-        *(u8 *)(w + 0x1A) = 1;
+        w->unk1A = 1;
         if (s->unk6DB != 0) {
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (s->unk50A == 1 && s->unk50C == 0) {
@@ -139,7 +140,7 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
         break;
     case 16:
         s->unk4B0 = 1.25f;
-        *(u8 *)(w + 0x1A) = 1;
+        w->unk1A = 1;
         if (s->unk6DB != 0) {
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 if (s->unk50A == 1 && s->unk50C == 0) {
@@ -180,7 +181,7 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
         func_09AD9508(s);
         break;
     case 17: case 18:
-        *(u8 *)(w + 0x1A) = 1;
+        w->unk1A = 1;
         if (s->unk6DB == 0) goto c1;
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0 && (u8)a2 == 0) goto c1;
         if (s->unk50A != 1) goto c1;
@@ -191,7 +192,7 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
         break;
     case 35: case 40:
         s->unk4B0 = 1.28f;
-        *(u8 *)(w + 0x1A) = 1;
+        w->unk1A = 1;
         if (s->unk6DB == 0) goto c2;
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0 && (u8)a2 == 0) goto c2;
         if (s->unk50A != 1) goto c2;
@@ -202,7 +203,7 @@ void func_09D1BFD0_em40(Unk09AC46B0 *s, u16 a1, u8 a2) {
         break;
     case 36:
         s->unk4B0 = 1.28f;
-        *(u8 *)(w + 0x1A) = 1;
+        w->unk1A = 1;
         if (s->unk6DB == 0) goto c3;
         if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) != 0 && (u8)a2 == 0) goto c3;
         if (s->unk50A != 1) goto c3;

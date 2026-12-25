@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,7 +20,7 @@ extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D1C5D0_em20(Unk09AC46B0 *);
 
 void func_09D1F578_em20(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBA8C_790 *q = (Unk089BBA8C_790 *)p->unk790;
     f32 d;
     f32 v;
 
@@ -41,13 +42,13 @@ void func_09D1F578_em20(Unk09AC46B0 *p) {
                 p->unk244 = v;
             } while (!(d <= 0.0f) && (v < -200.0f) ^ 1);
         }
-        q[0x48] = 0;
-        *(s32 *)(q + 0x10) = 0;
-        *(s32 *)(q + 0x18) = 0;
+        q->unk48 = 0;
+        q->unk10 = 0;
+        q->unk18 = 0;
         break;
     case 1:
-        *(s32 *)(q + 0x14) = p->unk1F4;
-        func_09AC8CF8((UnkObj_A *)p, q + 0x10);
+        q->unk14 = p->unk1F4;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk10);
         if (p->unk244 < -10.0f) {
             p->unk244 += 0.75f;
         }
@@ -66,10 +67,10 @@ void func_09D1F578_em20(Unk09AC46B0 *p) {
         }
         break;
     case 2:
-        *(s32 *)(q + 0x10) = 0;
-        *(s32 *)(q + 0x14) = p->unk1F4;
-        *(s32 *)(q + 0x18) = 0;
-        func_09AC8CF8((UnkObj_A *)p, q + 0x10);
+        q->unk10 = 0;
+        q->unk14 = p->unk1F4;
+        q->unk18 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk10);
         if (--p->unk414 < 0) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x13, 0, 0);

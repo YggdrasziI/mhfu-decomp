@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -19,13 +20,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[0x20];
-    s32 w20; /* 0x20 */
-    s32 w24; /* 0x24 */
-    s32 w28; /* 0x28 */
-} Sub;
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -101,13 +95,13 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
 
 void func_09D26490_em83(Unk09AC46B0 *o) {
     u8 st;
-    Sub *sub;
+    Unk089BB4A4_790 *sub;
 
     o->unk4B4 = 5;
     o->unk35E = 5;
     o->unk2BA = 5;
     o->unk410 &= ~1;
-    sub = (Sub *)o->unk790;
+    sub = (Unk089BB4A4_790 *)o->unk790;
     st = o->unk1D5;
     switch (st) {
     case 0:
@@ -129,9 +123,9 @@ void func_09D26490_em83(Unk09AC46B0 *o) {
             o->unk208 = 10512.5f;
             o->unk1F4 = 0xC88A;
             func_09D29000_em83(o, 0);
-            sub->w28 = 0;
-            sub->w20 = 0;
-            sub->w24 = o->unk1F4;
+            sub->unk28 = 0;
+            sub->unk20 = 0;
+            sub->unk24 = o->unk1F4;
             func_08865E40(o);
             func_09AC5520(o, 0x44F, 0, 0x4A, 0);
             func_09AC5520(o, 0x517, 0, 0x4A, 1);
@@ -143,7 +137,7 @@ void func_09D26490_em83(Unk09AC46B0 *o) {
     case 2:
         o->unk414--;
         func_09D290A0_em83(o);
-        func_09AC8CF8(o, &sub->w20);
+        func_09AC8CF8(o, &sub->unk20);
         func_09D28618_em83(o, 2);
         if (o->unk414 <= 0) {
             o->unk1D5++;
@@ -175,9 +169,9 @@ void func_09D26490_em83(Unk09AC46B0 *o) {
         if (o->unk414 <= 0) {
             o->unk1D5++;
             func_09AC5228(o, 0x77, 0, 0);
-            sub->w28 = 0;
-            sub->w20 = 0;
-            sub->w24 = o->unk1F4;
+            sub->unk28 = 0;
+            sub->unk20 = 0;
+            sub->unk24 = o->unk1F4;
             func_08865E40(o);
             func_09D29000_em83(o, 1);
             o->unk414 = 0x13;
@@ -186,7 +180,7 @@ void func_09D26490_em83(Unk09AC46B0 *o) {
     case 5:
         o->unk414--;
         func_09D290A0_em83(o);
-        func_09AC8CF8(o, &sub->w20);
+        func_09AC8CF8(o, &sub->unk20);
         if (o->unk414 <= 0) {
             o->unk1D5++;
             o->unk200 = 10736.2f;
@@ -194,9 +188,9 @@ void func_09D26490_em83(Unk09AC46B0 *o) {
             o->unk208 = 10451.1f;
             o->unk1F4 = 0xC3BD;
             func_09AC5228(o, 0x77, 0, 0x12);
-            sub->w28 = 0;
-            sub->w20 = 0;
-            sub->w24 = o->unk1F4;
+            sub->unk28 = 0;
+            sub->unk20 = 0;
+            sub->unk24 = o->unk1F4;
             func_08865E40(o);
             func_09D29000_em83(o, 2);
             func_09D292A0_em83(o, 0);
@@ -205,7 +199,7 @@ void func_09D26490_em83(Unk09AC46B0 *o) {
         break;
     case 6:
         func_09D290A0_em83(o);
-        func_09AC8CF8(o, &sub->w20);
+        func_09AC8CF8(o, &sub->unk20);
         func_09D29348_em83(o);
         if (o->unk204 <= o->unk2CC) {
             o->unk204 = o->unk2CC;

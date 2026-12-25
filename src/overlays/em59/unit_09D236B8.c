@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D236B8_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,7 +22,7 @@ extern void func_09D1D540_em59(Unk09AC46B0 *, s32);
 extern s32 func_09D1D7D8_em59(Unk09AC46B0 *);
 
 void func_09D236B8_em59(Unk09AC46B0 *o) {
-    char *q = o->unk790;
+    Unk089BF0D8_790 *q = (Unk089BF0D8_790 *)o->unk790;
 
     o->unk4B4 = 5;
     o->unk35E = 5;
@@ -32,7 +33,7 @@ void func_09D236B8_em59(Unk09AC46B0 *o) {
         o->unk410 &= ~2;
         func_09ABAEF0((UnkObj_A *)o);
         func_09AC5228((UnkObj_A *)o, 0x49, 0, 0);
-        *(u8 *)(q + 0x10) = 0;
+        q->unk10 = 0;
         func_09D1D8B8_em59(o);
         break;
     case 1:
@@ -72,7 +73,7 @@ void func_09D236B8_em59(Unk09AC46B0 *o) {
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)o, 0x12, 0, 0);
-            *(u8 *)(q + 0x10) = 0;
+            q->unk10 = 0;
             func_08865E40((UnkObj_A *)o);
             o->unk244 = 10.0f;
             func_09AC92B0(o, 0, 0);

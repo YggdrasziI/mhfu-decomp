@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20350_em14.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -15,7 +16,7 @@ extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09D1FAB0_em14(Unk09AC46B0 *);
 
 void func_09D20350_em14(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBD80_790 *q = (Unk089BBD80_790 *)p->unk790;
     u16 a;
 
     switch (p->unk1D5) {
@@ -24,10 +25,10 @@ void func_09D20350_em14(Unk09AC46B0 *p) {
         ((char *)p)[0x280] = 0;
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x36, 0, 0);
-        *(u16 *)(q + 0x14) = func_09AC8AF0((UnkObj_A *)p, (char *)p + 0x200, (char *)p + 0x5D0);
+        q->unk14 = func_09AC8AF0((UnkObj_A *)p, (char *)p + 0x200, (char *)p + 0x5D0);
         break;
     case 1:
-        a = *(u16 *)(q + 0x14);
+        a = q->unk14;
         if ((u16)((u16)(a - *(u16 *)&p->unk1F4) + 0x200) < 0x400U) {
             p->unk1F4 = a;
         }

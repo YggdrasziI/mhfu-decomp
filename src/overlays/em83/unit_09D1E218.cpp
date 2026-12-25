@@ -13,6 +13,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -21,18 +22,13 @@ typedef float f32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-struct Sub {
-    char pad00[0x13];
-    u8 flag13; /* 0x13 */
-};
-
 extern "C" {
 void func_09AD9508(Unk09AC46B0 *o);
 void func_09AC8690(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3);
 s32 func_09D28EA0_em83(Unk09AC46B0 *o, u8 flag);
 
 void func_09D1E218_em83(Unk09AC46B0 *o, s32 id, u8 arg) {
-    Sub *sub = (Sub *)o->unk790;
+    Unk089BB4A4_790 *sub = (Unk089BB4A4_790 *)o->unk790;
 
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
@@ -51,7 +47,7 @@ void func_09D1E218_em83(Unk09AC46B0 *o, s32 id, u8 arg) {
     case 2:
     case 11:
     case 12:
-        sub->flag13 = 1;
+        sub->unk13 = 1;
         func_09AD9508(o);
         break;
     default:

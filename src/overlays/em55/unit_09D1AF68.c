@@ -1,5 +1,6 @@
 /* func_09D1AF68_em55 (em55.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -44,7 +45,7 @@ static inline u16 get_id(Unk09AC46B0 *p) {
 }
 
 void func_09D1AF68_em55(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BEE08_790 *q = (Unk089BEE08_790 *)p->unk790;
     s16 r;
 
     r = func_09AC9020(p, 0);
@@ -63,14 +64,14 @@ void func_09D1AF68_em55(Unk09AC46B0 *p) {
         func_09AC8EE0(p, 1, 0, 0);
         func_09AC8630((UnkObj_A *)p, 0, 1);
     }
-    *(f32 *)(q + 0xC) = 1500.0f;
-    *(u8 *)(q + 0x22) = 0;
-    *(u8 *)(q + 0x0) = 0;
-    *(s16 *)(q + 0x2) = 0x96;
-    *(f32 *)(q + 0x10) = 1.0f;
-    *(f32 *)(q + 0x14) = 1.0f;
-    *(f32 *)(q + 0x18) = 1.0f;
-    *(f32 *)(q + 0x1C) = 1.0f;
-    *(u8 *)(q + 0x24) = 3;
+    q->unkC = 1500.0f;
+    q->unk22 = 0;
+    q->unk0 = 0;
+    q->unk2 = 0x96;
+    q->unk10 = 1.0f;
+    q->unk14 = 1.0f;
+    q->unk18 = 1.0f;
+    q->unk1C = 1.0f;
+    q->unk24 = 3;
     func_09D1AC78_em55(p);
 }

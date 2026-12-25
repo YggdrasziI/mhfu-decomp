@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20158_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /*
  * func_09D20158_em83: turn, state byte at +0x1D5. State 0 computes the angle
@@ -20,11 +21,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct {
-    char pad00[0x34];
-    s32 angle;
-} Work;
-
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865E40(UnkObj_A *);
@@ -34,7 +30,7 @@ extern void func_09D1E850_em83(Unk09AC46B0 *, s32);
 extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
 
 void func_09D20158_em83(Unk09AC46B0 *p, s32 kind) {
-    Work *w = (Work *)(p->unk790);
+    Unk089BB4A4_790 *w = (Unk089BB4A4_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -47,50 +43,50 @@ void func_09D20158_em83(Unk09AC46B0 *p, s32 kind) {
         }
         func_08865A64((UnkObj_A *)p, 0x20000);
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
-        w->angle = (p->unk76A - p->unk1F4) & 0xFFFF;
+        w->unk34 = (p->unk76A - p->unk1F4) & 0xFFFF;
         switch (kind) {
         case 0:
-            if (w->angle >= 0x2000 && w->angle <= 0x8000) {
-                w->angle = 0x2000;
+            if (w->unk34 >= 0x2000 && w->unk34 <= 0x8000) {
+                w->unk34 = 0x2000;
             }
-            if (w->angle <= 0xE000 && w->angle > 0x8000) {
-                w->angle = 0xE000;
+            if (w->unk34 <= 0xE000 && w->unk34 > 0x8000) {
+                w->unk34 = 0xE000;
             }
             break;
         case 1:
-            if (w->angle <= 0x8000) {
-                w->angle = 0x4000;
+            if (w->unk34 <= 0x8000) {
+                w->unk34 = 0x4000;
             } else {
-                w->angle = 0xC000;
+                w->unk34 = 0xC000;
             }
             break;
         case 2:
-            if (w->angle <= 0x8000) {
-                w->angle = 0x127D;
+            if (w->unk34 <= 0x8000) {
+                w->unk34 = 0x127D;
             } else {
-                w->angle = 0xED84;
+                w->unk34 = 0xED84;
             }
             break;
         case 3:
-            if (w->angle <= 0x8000) {
-                w->angle = 0x1A50;
+            if (w->unk34 <= 0x8000) {
+                w->unk34 = 0x1A50;
             } else {
-                w->angle = 0xE5B1;
+                w->unk34 = 0xE5B1;
             }
             break;
         }
-        if (w->angle > 0x8000) {
-            w->angle = (0x10000 - w->angle) & 0xFFFF;
-            w->angle = -w->angle;
+        if (w->unk34 > 0x8000) {
+            w->unk34 = (0x10000 - w->unk34) & 0xFFFF;
+            w->unk34 = -w->unk34;
         }
-        w->angle /= 19;
+        w->unk34 /= 19;
         func_08865E40((UnkObj_A *)p);
         break;
     case 1:
     case 2:
         if (p->unk80.unk10[0].unk2E == 0) {
             if (func_08864408(&p->unk80, 0, 48.0f)) {
-                p->unk1F4 = (p->unk1F4 + w->angle) & 0xFFFF;
+                p->unk1F4 = (p->unk1F4 + w->unk34) & 0xFFFF;
             }
             if (kind == 0 || p->unk1D5 == 2) {
                 if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {

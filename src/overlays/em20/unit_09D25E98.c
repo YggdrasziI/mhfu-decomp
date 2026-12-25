@@ -3,6 +3,7 @@
  * Obj is a placeholder layout; field names are their offsets.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -18,7 +19,7 @@ extern void func_09D27448_em20(Unk09AC46B0 *);
 void func_09D25E98_em20(Unk09AC46B0 *p)
 {
     u8 st = p->unk1D5;
-    s32 *s = (s32 *)p->unk790;
+    Unk089BBA8C_790 *s = (Unk089BBA8C_790 *)p->unk790;
 
     switch (st) {
     case 0:
@@ -31,11 +32,11 @@ void func_09D25E98_em20(Unk09AC46B0 *p)
             p->unk244 = -50.0f;
         }
         p->unk254 = -10.0f;
-        s[4] = 0;
-        s[6] = 0;
+        s->unk10 = 0;
+        s->unk18 = 0;
         break;
     case 1:
-        func_09AC8DE0((UnkObj_A *)p, s + 4);
+        func_09AC8DE0((UnkObj_A *)p, (s32 *)&s->unk10);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5++;
             p->unk204 = p->unk2CC;

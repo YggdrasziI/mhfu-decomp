@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D212C0_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_ground.h"
 #include "unk_game.h"
 
@@ -18,11 +19,6 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Work {
-    char pad00[0x4C];
-    s8 state[2]; /* 0x4C */
-} Work;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060;
 extern s8 D_09D28E88_em58[4][2];
@@ -35,20 +31,20 @@ void func_09D212C0_em58(Unk09AC46B0 *p) {
     s32 i;
     s32 j;
     s8 *t;
-    Work *q;
+    Unk089BEF04_790 *q;
     f32 h;
     f32 y;
 
-    q = (Work *)(p->unk790);
+    q = (Unk089BEF04_790 *)p->unk790;
     if (p->unk29A == D_089CC438->unk6AF0E) {
         for (i = 0, t = D_09D28E88_em58[0]; i < 4; i++) {
             for (j = 0; j < 2; j++) {
                 func_08865F24((UnkObj_A *)p, &v, t[j]);
                 h = func_09C3DA00(D_09D1A060, &v);
-                switch (q->state[j]) {
+                switch (q->unk4C[0][j]) {
                 case 0:
                     if (v.y > h) {
-                        q->state[j] = 1;
+                        q->unk4C[0][j] = 1;
                     }
                     break;
                 case 1:
@@ -61,7 +57,7 @@ void func_09D212C0_em58(Unk09AC46B0 *p) {
                     if (v.y <= h) {
                         v.y = h;
                         func_09C6F4B8((Vec *)&p->unk200, 3, 10.0f * p->unk220);
-                        q->state[0] = q->state[1] = 2;
+                        q->unk4C[0][0] = q->unk4C[0][1] = 2;
                     }
                     break;
                 case 2:
@@ -69,7 +65,7 @@ void func_09D212C0_em58(Unk09AC46B0 *p) {
                 }
             }
             t += 2;
-            q = (Work *)((char *)q + 2);
+            q = (Unk089BEF04_790 *)((char *)q + 2);
         }
     }
 }

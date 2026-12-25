@@ -6,6 +6,7 @@
  * C++ for the virtual call.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 #pragma exceptions off
 typedef int s32;
@@ -30,11 +31,11 @@ u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_09AC9608(Unk09AC46B0 *o);
 
 void func_09D25BC0_em14(Unk09AC46B0 *o) {
-    s32 *s;
+    Unk089BBD80_790 *s;
     u8 st;
 
     o->unk2BA = 5;
-    s = (s32 *)o->unk790;
+    s = (Unk089BBD80_790 *)o->unk790;
     func_09AC92B0(o, 0, 0);
     st = o->unk1D5;
     switch (st) {
@@ -47,11 +48,11 @@ void func_09D25BC0_em14(Unk09AC46B0 *o) {
             o->unk244 = -50.0f;
         }
         o->unk254 = -10.0f;
-        s[16] = 0;
-        s[18] = 0;
+        s->unk40 = 0;
+        s->unk48 = 0;
         break;
     case 1:
-        func_09AC8DE0(o, s + 16);
+        func_09AC8DE0(o, (s32 *)&s->unk40);
         if (o->unk204 <= o->unk2CC) {
             o->unk1D5++;
             o->unk204 = o->unk2CC;

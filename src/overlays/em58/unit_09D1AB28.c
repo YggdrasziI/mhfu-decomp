@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1AB28_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1AB28_em58 (em58.ovl, ULES01213) */
 
@@ -21,7 +22,7 @@ extern void func_09D1A920_em58(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
 extern void func_09D1A950_em58(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
 
 void func_09D1AB28_em58(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
-    char *q = p->unk790;
+    Unk089BEF04_790 *q = (Unk089BEF04_790 *)p->unk790;
 
     p->unk2B8 |= 1;
     if (p->unk6DB != 0) {
@@ -30,7 +31,7 @@ void func_09D1AB28_em58(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
         return;
     }
     if (!((u16)a1 == 0 && (u16)a2 == 1) && !((u16)a1 == 2 && (u16)a2 == 0)) {
-        *(u8 *)(q + 0x48) = 0;
+        q->unk48 = 0;
     }
     switch ((u16)a1) {
     case 0:

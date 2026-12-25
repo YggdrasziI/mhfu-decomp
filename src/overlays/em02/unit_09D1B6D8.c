@@ -1,5 +1,6 @@
 /* func_09D1B6D8_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -30,7 +31,7 @@ static inline f32 vsin(f32 ang) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 void func_09D1B6D8_em02(Unk09AC46B0 *a0, s16 a1, s16 a2, u8 *a3) {
-    u8 *p = (u8 *)a0 + 0x790;
+    Unk089BE6B0_790 *p = (Unk089BE6B0_790 *)a0->unk790;
     f32 f;
     f32 g;
     s8 v;
@@ -107,9 +108,9 @@ void func_09D1B6D8_em02(Unk09AC46B0 *a0, s16 a1, s16 a2, u8 *a3) {
     case 6:
         c = (a0->unk638 & 0x20) != 0;
         if (c) {
-            switch (*(s8 *)(p + 0x70)) {
+            switch (p->unk70) {
             case 0:
-                v = *(s8 *)(p + 0x6F);
+                v = p->unk6F;
                 if (v < 0) {
                     g = 0.0f;
                 } else {
@@ -122,9 +123,9 @@ void func_09D1B6D8_em02(Unk09AC46B0 *a0, s16 a1, s16 a2, u8 *a3) {
                 break;
             }
         } else {
-            switch (*(s8 *)(p + 0x70)) {
+            switch (p->unk70) {
             case 0:
-                v = *(s8 *)(p + 0x6F);
+                v = p->unk6F;
                 if (v < 0) {
                     g = 0.0f;
                 } else {

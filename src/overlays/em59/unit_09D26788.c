@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D26788_em59.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -13,12 +14,12 @@ typedef float f32;
 extern s32 *D_089CC000;
 
 s32 func_09D26788_em59(Unk09AC46B0 *a0, s16 a1) {
-    char *w = a0->unk790;
+    Unk089BF0D8_790 *w = (Unk089BF0D8_790 *)a0->unk790;
     f32 f;
 
     switch (a1) {
     default:
-        return *(u8 *)(w + 9) != 0;
+        return w->unk9 != 0;
     case 7:
         if (a0->unk2B8 & 1) {
             return 0;
@@ -28,8 +29,8 @@ s32 func_09D26788_em59(Unk09AC46B0 *a0, s16 a1) {
     case 6:
         break;
     }
-    if (*(u16 *)(w + 0x5C) != 0xFFFF) {
-        f = 1.0f - (f32)(u32)*(u16 *)(w + 0x5C) / 32.0f;
+    if (w->unk5C != 0xFFFF) {
+        f = 1.0f - (f32)(u32)w->unk5C / 32.0f;
     } else {
         switch (a1) {
         case 7:

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D21570_em17.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -17,7 +18,7 @@ extern s32 func_09D1E610_em17(Unk09AC46B0 *);
 extern void func_09D1E7F8_em17(Unk09AC46B0 *);
 
 void func_09D21570_em17(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBB88_790 *q = (Unk089BBB88_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -26,7 +27,7 @@ void func_09D21570_em17(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
         func_09D1E2D0_em17(p, 2);
-        q[0x18] = 0;
+        q->unk18 = 0;
         break;
     case 1:
         if (func_08864348(&p->unk80, 0, 96.0f)) {

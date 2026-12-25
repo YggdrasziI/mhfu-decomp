@@ -5,6 +5,7 @@
  * (states 0 to 2) on the XZ distance between +0x200 and +0x5D0 (1000.0), then
  * the height at +0x204 is kept above +0x2CC. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -19,17 +20,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x14];
-    u16 h14;
-    char pad16[0x20 - 0x16];
-    s32 w20;
-    s32 w24;
-    s32 w28;
-    char pad2C[0x34 - 0x2C];
-    s32 w34;
-};
 
 /* Placeholder class; field names are their offsets. */
 extern "C" {
@@ -61,9 +51,9 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 }
 
 void func_09D21C58_em15(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BBC84_790 *s;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BBC84_790 *)o->unk790;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
@@ -91,11 +81,11 @@ void func_09D21C58_em15(Unk09AC46B0 *o) {
             o->unk414 = 300;
             o->vfunc_88(2, 1, 1);
         } else {
-            func_09AD9B50(o, *(u16 *)&s->w34, 0);
-            s->w20 = o->unk1F0;
-            s->w24 = o->unk1F4;
-            s->w28 = 0;
-            func_09AC8CF8(o, &s->w20);
+            func_09AD9B50(o, *(u16 *)&s->unk34, 0);
+            s->unk20 = o->unk1F0;
+            s->unk24 = o->unk1F4;
+            s->unk28 = 0;
+            func_09AC8CF8(o, &s->unk20);
             if (--o->unk414 <= 0) {
                 o->unk1D5++;
                 o->vfunc_88(2, 1, 1);
@@ -104,11 +94,11 @@ void func_09D21C58_em15(Unk09AC46B0 *o) {
         break;
     }
     case 2:
-        func_09AD9B50(o, *(u16 *)&s->w34, 0);
-        s->w20 = o->unk1F0;
-        s->w24 = o->unk1F4;
-        s->w28 = 0;
-        func_09AC8CF8(o, &s->w20);
+        func_09AD9B50(o, *(u16 *)&s->unk34, 0);
+        s->unk20 = o->unk1F0;
+        s->unk24 = o->unk1F4;
+        s->unk28 = 0;
+        func_09AC8CF8(o, &s->unk20);
         if (--o->unk414 <= 0) {
             o->unk414 = 300;
             if (o->unk6DB != 0) {

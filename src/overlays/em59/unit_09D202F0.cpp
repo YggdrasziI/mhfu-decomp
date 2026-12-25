@@ -4,6 +4,7 @@
 /* func_09D202F0_em59 (em59.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 2): turns, then compares the XZ distance to +0x5D0 with ten times +0x248. */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -18,17 +19,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Sub {
-    char pad00[0x10];
-    u8 b10;
-    char pad11[0x30 - 0x11];
-    s32 w30;
-    s32 w34;
-    s32 w38;
-    char pad3C[0x44 - 0x3C];
-    s32 w44;
-};
 
 /* Placeholder class; field names are their offsets. */
 extern "C" {
@@ -63,9 +53,9 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 }
 
 void func_09D202F0_em59(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BF0D8_790 *s;
 
-    s = (Sub *)o->unk790;
+    s = (Unk089BF0D8_790 *)o->unk790;
     if (o->unk299 == 0x1C) {
         o->unk35E = 5;
     }
@@ -74,9 +64,9 @@ void func_09D202F0_em59(Unk09AC46B0 *o) {
         o->unk1D5++;
         o->unk280 = 2;
         o->unk410 &= ~2;
-        s->w44 = 0x100;
+        s->unk44 = 0x100;
         func_09AC5228(o, 0x12, 0, 0);
-        s->b10 = 0;
+        s->unk10 = 0;
         if (o->unk299 == 0x1C) {
             o->unk769 = 100;
         }
@@ -85,11 +75,11 @@ void func_09D202F0_em59(Unk09AC46B0 *o) {
         Vec a;
         Vec b;
         f32 d;
-        func_09AD9B50(o, *(u16 *)&s->w44, 1);
-        s->w34 = o->unk1F4;
-        s->w38 = 0;
-        func_09ACF980(o, &s->w30, 0.0f, 0.0f);
-        func_09AC8CF8(o, &s->w30);
+        func_09AD9B50(o, *(u16 *)&s->unk44, 1);
+        s->unk34 = o->unk1F4;
+        s->unk38 = 0;
+        func_09ACF980(o, &s->unk30, 0.0f, 0.0f);
+        func_09AC8CF8(o, &s->unk30);
         vec_copy((Vec *)&o->unk200, &a);
         vec_copy((Vec *)&o->unk5D0, &b);
         a.y = 0.0f;

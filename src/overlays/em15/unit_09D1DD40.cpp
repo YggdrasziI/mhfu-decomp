@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1DD40_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_ground.h"
 #include "unk_player.h"
 #include "unk_game.h"
@@ -107,7 +108,7 @@ static inline s32 has_flag_200(char *p) {
 }
 
 void func_09D1DD40_em15(char *p, s32 a1, u8 a2) {
-    char *q = p + 0x790;
+    Unk089BBC84_790 *q = (Unk089BBC84_790 *)((char *)p + 0x790);
     u16 rec[4];
     f32 h;
     Vec pt;
@@ -179,7 +180,7 @@ void func_09D1DD40_em15(char *p, s32 a1, u8 a2) {
         break;
     case 0x18:
     case 0x23:
-        if (*(u8 *)(q + 0x53) == 0 && *(u8 *)(p + 0x6DB)) {
+        if (q->unk53 == 0 && *(u8 *)(p + 0x6DB)) {
             ((Obj *)p)->vfunc_88(0, 7, 1);
             return;
         }
@@ -190,7 +191,7 @@ void func_09D1DD40_em15(char *p, s32 a1, u8 a2) {
         break;
     case 0x1D:
     case 0x1E:
-        *(u8 *)(q + 0xA) = 4;
+        q->unkA = 4;
         if (*(u8 *)(p + 0x6DB)) {
             *(u16 *)(p + 0x504) = (u8)func_09D1E738_em15(p, &pt);
             *(u16 *)(p + 0x506) = 2;
@@ -224,13 +225,13 @@ void func_09D1DD40_em15(char *p, s32 a1, u8 a2) {
                 break;
             }
             dist = dist_xz((Vec *)(p + 0x200), &pos);
-            if (*(u16 *)(q + 0x4A) == rec[1] || *(u16 *)(q + 0x4A) == 0 ||
-                *(u16 *)(q + 0x4A) > 4 || dist <= 500.0f) {
+            if (q->unk4A == rec[1] || q->unk4A == 0 ||
+                q->unk4A > 4 || dist <= 500.0f) {
                 a1 = 0x22;
                 break;
             }
             *(u16 *)(p + 0x504) = (rec[1] - 1) & 3;
-            switch (*(u16 *)(q + 0x4A)) {
+            switch (q->unk4A) {
             case 1:
                 if (rec[1] == 3) {
                     *(u16 *)(p + 0x504) = (rec[1] - 2) & 3;

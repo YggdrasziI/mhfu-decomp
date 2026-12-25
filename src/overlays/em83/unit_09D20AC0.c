@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20AC0_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /*
  * func_09D20AC0_em83: three-step state at +0x1D5. Step 0 clears bit 1 of
@@ -23,7 +24,7 @@ extern void func_09D28A78_em83(Unk09AC46B0 *, s32);
 extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
 
 void func_09D20AC0_em83(Unk09AC46B0 *o) {
-    char *p = o->unk790;
+    Unk089BB4A4_790 *p = (Unk089BB4A4_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -35,12 +36,12 @@ void func_09D20AC0_em83(Unk09AC46B0 *o) {
         o->unk248 = 20.0f;
         o->unk244 = 2.0f;
         o->unk254 = 4.0f;
-        *(f32 *)(p + 0x20) = 0.0f;
-        *(f32 *)(p + 0x28) = 0.0f;
+        *(f32 *)&p->unk20 = 0.0f;
+        *(f32 *)&p->unk28 = 0.0f;
         break;
     case 1:
-        *(s32 *)(p + 0x24) = o->unk1F4;
-        func_09AC8DE0((UnkObj_A *)o, p + 0x20);
+        p->unk24 = o->unk1F4;
+        func_09AC8DE0((UnkObj_A *)o, (char *)&p->unk20);
         if (o->unk244 > 50.0f) {
             o->unk244 = 50.0f;
             o->unk254 = 0.0f;

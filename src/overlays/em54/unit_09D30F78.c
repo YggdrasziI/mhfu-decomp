@@ -3,6 +3,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D30F78_em54: per-animation sound/effect events. Dispatches on the
  * animation id at +0x7D0 (jump table jtbl_09D43828_em54): each case schedules
@@ -21,7 +22,7 @@ extern s32 func_09ACBBA8(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 extern void func_09D2EA18_em54(Unk09AC46B0 *p, s32 frame, s32 a, s32 b);
 
 void func_09D30F78_em54(Unk09AC46B0 *p) {
-    switch (*(s16 *)((char *)p + 0x7D0)) {
+    switch (((Unk089BECA0_790 *)p->unk790)->unk40) {
     case 0x3e9:
         break;
     case 0x3ea:

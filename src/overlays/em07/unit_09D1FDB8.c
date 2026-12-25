@@ -1,5 +1,6 @@
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -18,7 +19,7 @@ extern void func_09D21440_em07(Unk09AC46B0 *);
 extern void func_09D1EC00_em07(Unk09AC46B0 *);
 
 void func_09D1FDB8_em07(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BE7F0_790 *q = (Unk089BE7F0_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -30,12 +31,12 @@ void func_09D1FDB8_em07(Unk09AC46B0 *p) {
     case 1:
         if (func_08864348(&p->unk80, 0, 210.0f)) {
             func_09D21440_em07(p);
-            if (p->unk6DB != 0 && *(s8 *)(q + 1) < 10) {
-                (*(s8 *)(q + 1))++;
-                if (*(s8 *)(q + 1) >= 10) {
+            if (p->unk6DB != 0 && q->unk1 < 10) {
+                (q->unk1)++;
+                if (q->unk1 >= 10) {
                     func_08869564(D_08A62C7C);
                 }
-                D_089CC438->unk38F = *(s8 *)(q + 1);
+                D_089CC438->unk38F = q->unk1;
             }
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {

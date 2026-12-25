@@ -6,6 +6,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D22828_em40 (em40.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -34,11 +35,11 @@ extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern void func_09D1CDC8_em40(Unk09AC46B0 *);
 
 void func_09D22828_em40(Unk09AC46B0 *self) {
-    char *q;
+    Unk089BB798_790 *q;
     u8 s;
 
     s = self->unk1D5;
-    q = self->unk790;
+    q = (Unk089BB798_790 *)self->unk790;
     switch (s) {
     case 0:
         self->unk1D5 = s + 1;
@@ -64,7 +65,7 @@ void func_09D22828_em40(Unk09AC46B0 *self) {
         if ((s32)((self->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             self->unk410 &= ~2;
             (self->unk1D5)++;
-            if (--*(s8 *)(q + 0x1A) <= 0) {
+            if (--q->unk1A <= 0) {
                 func_09D1CDC8_em40(self);
             } else {
                 func_09AD9508(self);

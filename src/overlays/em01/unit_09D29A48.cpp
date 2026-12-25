@@ -4,6 +4,7 @@
  * (19 words + 1 zero word). C++ for the virtual calls.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 #pragma exceptions off
@@ -21,13 +22,6 @@ struct Ent {
     u8 b1;
     u8 b2;
     char pad3[5];
-};
-
-struct Sub {
-    char pad00[0x6];
-    s16 h06; /* 0x06 */
-    char pad08[0x18 - 0x8];
-    s8 b18; /* 0x18 */
 };
 
 #define SB(p, o) (*(s8 *)((char *)(p) + (o)))
@@ -74,7 +68,7 @@ static inline s32 is_2A(Unk09AC46B0 *p) {
 }
 
 extern "C" void func_09D29A48_em01(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)(p->unk790);
+    Unk089BBE7C_790 *q = (Unk089BBE7C_790 *)p->unk790;
     s32 out;
     u8 i;
 
@@ -137,8 +131,8 @@ extern "C" void func_09D29A48_em01(Unk09AC46B0 *p) {
             break;
         }
     }
-    if (q->h06 != 0) {
-        q->h06--;
+    if (q->unk6 != 0) {
+        q->unk6--;
     }
     switch ((u8)func_09AC7908(p, &out)) {
     case 1:
@@ -338,7 +332,7 @@ extern "C" void func_09D29A48_em01(Unk09AC46B0 *p) {
         func_09D2A508_em01(p);
         p->unk4B7 = 0;
     }
-    if (p->unk298 == 2 && q->b18 == 1) {
+    if (p->unk298 == 2 && (s8)q->unk18 == 1) {
         p->unk4C0 = 2;
     }
 }

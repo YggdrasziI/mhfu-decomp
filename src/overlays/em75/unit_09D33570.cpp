@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D33570_em75.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* State machine on the byte at +0x1D5 (states 0 to 5 and 0x63), timer at +0x414.
@@ -13,13 +14,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-struct Sub {
-    char pad00[0x9];
-    u8 b9; /* 0x9 */
-    char pad0A[0x40 - 0xA];
-    s32 v40[3]; /* 0x40 */
-};
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
@@ -36,11 +30,11 @@ void func_09AC9608(Unk09AC46B0 *o);
 void func_09D26158_em75(Unk09AC46B0 *p, s16 a1, s32 a2);
 
 void func_09D33570_em75(Unk09AC46B0 *o) {
-    Sub *q;
+    Unk089BB69C_790 *q;
     u8 st;
 
     o->unk2BA = 5;
-    q = (Sub *)o->unk790;
+    q = (Unk089BB69C_790 *)o->unk790;
     func_09AC92B0(o, 0, 0);
     st = o->unk1D5;
     switch (st) {
@@ -53,15 +47,15 @@ void func_09D33570_em75(Unk09AC46B0 *o) {
             o->unk244 = -50.0f;
         }
         o->unk254 = -10.0f;
-        q->v40[0] = 0;
-        q->v40[2] = 0;
+        q->unk40 = 0;
+        q->unk48 = 0;
         if (o->unk1E8 == 0x51 && (s32)((o->unk638 & 0x20) != 0) != 0) {
-            q->b9 = 1;
+            q->unk9 = 1;
         }
         break;
     case 1:
-        q->v40[1] = o->unk1F4;
-        func_09AC8DE0(o, q->v40);
+        q->unk44 = o->unk1F4;
+        func_09AC8DE0(o, &q->unk40);
         if (o->unk204 <= o->unk2CC) {
             o->unk1D5++;
             o->unk204 = o->unk2CC;

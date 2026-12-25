@@ -4,6 +4,7 @@
  * (19 words + 1 zero word). C++ for the virtual calls.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma exceptions off
 
@@ -20,11 +21,6 @@ struct Ent {
     u8 b1;
     u8 b2;
     char pad3[5];
-};
-
-struct Sub {
-    char pad00[0x7A];
-    u8 b7A; /* 0x7A */
 };
 
 extern "C" {
@@ -85,7 +81,7 @@ static inline u16 conv_id(u16 id) {
 }
 
 extern "C" void func_09D1A368_em21(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)(p->unk790);
+    Unk089BB990_790 *q = (Unk089BB990_790 *)p->unk790;
     s32 out;
     u8 i;
     u16 id;
@@ -93,7 +89,7 @@ extern "C" void func_09D1A368_em21(Unk09AC46B0 *p) {
     p->unk638 &= ~0x80;
     if (p->unk280 != 4) {
         if (p->unk298 != 4 || p->unk299 != 0x11) {
-            q->b7A = 0;
+            q->unk7A = 0;
         }
     }
     if (p->unk6DB != 0 && p->unk1D4 == 1) {

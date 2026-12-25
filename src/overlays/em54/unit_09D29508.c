@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D29508_em54.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -19,11 +20,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Sub {
-    char pad00[0x49];
-    u8 b49; /* 0x49 */
-} Sub;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
 
@@ -40,7 +36,7 @@ extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
 extern void func_09D2E338_em54(Unk09AC46B0 *);
 
 void func_09D29508_em54(Unk09AC46B0 *o) {
-    Sub *s = (Sub *)o->unk790;
+    Unk089BECA0_790 *s = (Unk089BECA0_790 *)o->unk790;
 
     o->unk4B4 = 5;
     o->unk35E = 5;
@@ -52,7 +48,7 @@ void func_09D29508_em54(Unk09AC46B0 *o) {
         o->unk280 = 2;
         func_09AC5228((UnkObj_A *)o, 0xB, 0, 0);
         o->unk414 = 0xC8;
-        s->b49 = 0;
+        s->unk49 = 0;
         func_08865E40((UnkObj_A *)o);
         o->unk244 = -10.0f;
         o->unk200 = 9329.0f;

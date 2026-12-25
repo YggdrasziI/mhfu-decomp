@@ -7,6 +7,7 @@
  * a matching device, not evidence of the original source.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -26,15 +27,6 @@ struct Ent {
     u8 b1;
     u8 b2;
     char pad3[5];
-};
-
-struct Sub {
-    char pad00[0x6];
-    s16 h06; /* 0x06 */
-    char pad08[0x1B - 0x8];
-    s8 b1B; /* 0x1B */
-    char pad1C[0x68 - 0x1C];
-    s8 b68; /* 0x68 */
 };
 
 extern "C" {
@@ -106,29 +98,29 @@ static inline u16 conv_id(u16 id) {
 }
 
 extern "C" void func_09D1A3B8_em14(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)(p->unk790);
+    Unk089BBD80_790 *q = (Unk089BBD80_790 *)p->unk790;
     s32 out;
     u8 i;
     u16 id;
 
     if (flag20(p)) {
-        switch (q->b68) {
+        switch ((s8)q->unk68) {
         case 0:
-            q->b1B++;
-            if (q->b1B > 0x3C) {
-                q->b1B = 0x3C;
-                q->b68++;
+            q->unk1B++;
+            if (q->unk1B > 0x3C) {
+                q->unk1B = 0x3C;
+                (*(s8 *)&q->unk68)++;
             }
             break;
         case 1:
-            q->b1B = 0x3C;
+            q->unk1B = 0x3C;
             break;
         }
     } else {
-        q->b68 = 0;
-        q->b1B--;
-        if (q->b1B < 0) {
-            q->b1B = 0;
+        q->unk68 = 0;
+        q->unk1B--;
+        if (q->unk1B < 0) {
+            q->unk1B = 0;
         }
     }
     func_09AC9810(p);
@@ -141,8 +133,8 @@ extern "C" void func_09D1A3B8_em14(Unk09AC46B0 *p) {
     if (func_09D1F8C0_em14(p) == 1) {
         func_09D1FAB0_em14(p);
     }
-    if (q->h06 != 0) {
-        q->h06--;
+    if (q->unk6 != 0) {
+        q->unk6--;
     }
     switch ((u8)func_09AC7908(p, &out)) {
     case 1:

@@ -3,6 +3,7 @@
  * Same code as func_09AF1728_game_task (src/overlays/game_task/unit_09AF1728.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef short s16;
@@ -13,21 +14,21 @@ extern f32 func_09AD84C0(UnkObj_A *self);
 
 /* func_09D28390_em21 (em21.ovl, ULES01213) */
 void func_09D28390_em21(Unk09AC46B0 *self, u8 arg1) {
-    char *p;
+    Unk089BB990_790 *p;
     s16 cur;
 
-    self->unk790[15] = arg1;
-    p = self->unk790;
-    if (*(u8 *)&self->unk790[15] == 1) {
+    ((Unk089BB990_790 *)self->unk790)->unkF = arg1;
+    p = (Unk089BB990_790 *)self->unk790;
+    if (((Unk089BB990_790 *)self->unk790)->unkF == 1) {
         cur = self->unk2E4;
         if (cur <= (s16)(self->unk41E * func_09AD84C0((UnkObj_A *)self))) {
-            *(u8 *)(p + 0xF) = 2;
+            p->unkF = 2;
         }
     }
-    if (*(u8 *)(p + 0xF) == 3) {
+    if (p->unkF == 3) {
         cur = self->unk2E4;
         if (cur > (s16)(self->unk41E * func_09AD84C0((UnkObj_A *)self))) {
-            *(u8 *)(p + 0xF) = 0;
+            p->unkF = 0;
         }
     }
 }

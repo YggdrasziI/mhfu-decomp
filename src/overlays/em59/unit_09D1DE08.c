@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1DE08_em59: monster state init: clears three flag bits, sets up the
  * slot from func_0887276C / func_088727CC, the block at +0x790 and the
@@ -25,7 +26,7 @@ extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 extern void func_09D1D8A8_em59(Unk09AC46B0 *arg0);
 
 void func_09D1DE08_em59(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BF0D8_790 *q = (Unk089BF0D8_790 *)p->unk790;
     s16 r;
 
     func_09AD3108(p, 3);
@@ -43,17 +44,17 @@ void func_09D1DE08_em59(Unk09AC46B0 *p) {
     p->unk4B5 = 1;
     p->unk4B6 = 0;
     p->unk76A = 0x4000;
-    *(s32 *)(q + 0x40) = 0x100;
-    *(s32 *)(q + 0x44) = 0x200;
-    *(s32 *)(q + 0x48) = 0x100;
-    *(s32 *)(q + 0x18) = 0x2000;
+    q->unk40 = 0x100;
+    q->unk44 = 0x200;
+    q->unk48 = 0x100;
+    q->unk18 = 0x2000;
     func_09D1D8A8_em59(p);
-    *(u8 *)(q + 0x8) = 0;
-    *(u8 *)(q + 0x9) = 0;
-    *(s32 *)(q + 0x14) = 0;
-    *(u16 *)(q + 0x5C) = 0xFFFF;
-    *(s16 *)(q + 0x5E) = 900;
-    *(u8 *)(q + 0x13) = 2;
+    q->unk8 = 0;
+    q->unk9 = 0;
+    q->unk14 = 0;
+    q->unk5C = 0xFFFF;
+    q->unk5E = 900;
+    q->unk13 = 2;
     if ((u8)func_09AD7708((UnkObj_A *)p, 1) == 0) {
         p->unk300 = 1;
         p->unk638 &= ~0x4000;

@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -12,7 +13,7 @@ void func_09D2C2F0_em20(Unk09AC46B0 *a0, s32 a1) {
     u8 *p;
     s32 i;
     UnkObj_A_50_8 *e;
-    char *w = a0->unk790;
+    Unk089BBA8C_790 *w = (Unk089BBA8C_790 *)a0->unk790;
 
     n = (u8)func_08862748(a0->unk50.unk0, a1);
     p = func_08862768(a0->unk50.unk0, a1, 0);
@@ -26,7 +27,7 @@ void func_09D2C2F0_em20(Unk09AC46B0 *a0, s32 a1) {
                 e->unk0[3] = 0;
                 break;
             case 3:
-                if (*(u8 *)(w + 0x4B) == 0) e->unk0[3] = 0;
+                if (w->unk4B == 0) e->unk0[3] = 0;
                 else e->unk0[3] = a0->unk230;
                 break;
             }
@@ -34,7 +35,7 @@ void func_09D2C2F0_em20(Unk09AC46B0 *a0, s32 a1) {
         case 2:
             switch (i) {
             case 5:
-                if (*(u8 *)(w + 0x4B) != 0) e->unk0[3] = 0;
+                if (w->unk4B != 0) e->unk0[3] = 0;
                 else e->unk0[3] = a0->unk230;
                 break;
             case 6:
@@ -45,7 +46,7 @@ void func_09D2C2F0_em20(Unk09AC46B0 *a0, s32 a1) {
         case 3:
             switch (i) {
             case 0:
-                if (*(u8 *)(w + 0x4B) == 0 || *(u8 *)(w + 0x38) == 0) e->unk0[3] = 0;
+                if (w->unk4B == 0 || w->unk38 == 0) e->unk0[3] = 0;
                 else e->unk0[3] = a0->unk230;
                 break;
             case 5: {

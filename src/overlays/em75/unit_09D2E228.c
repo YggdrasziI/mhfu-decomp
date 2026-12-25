@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -27,7 +28,7 @@ void func_09D2E228_em75(Unk09AC46B0 *p, s32 kind, s32 wide, s32 a3) {
     u16 ang;
     s32 i;
     s32 n;
-    char *q = p->unk790;
+    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -52,7 +53,7 @@ void func_09D2E228_em75(Unk09AC46B0 *p, s32 kind, s32 wide, s32 a3) {
             }
         } else {
             if ((u8)func_08864348(98.0f, &p->unk80, 0) == 1) {
-                *(u8 *)(q + 9) = 1;
+                q->unk9 = 1;
             }
             if (!is_busy(p)) {
                 p->unk1D5 += 1;

@@ -3,17 +3,18 @@
  * Same code as func_09D27A28_em15 (src/overlays/em15/unit_09D27A28.c) with other symbols and constants.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
 void func_09D27A78_em15(Unk09AC46B0 *o, u8 v)
 {
-    u8 *p = (u8 *)o + 0x790;
+    Unk089BBC84_790 *p = (Unk089BBC84_790 *)o->unk790;
     u8 k = ((u8 *)o)[0x1E8];
 
     if (k == 0xF || k == 0x2D) {
         if (((u8 *)o)[0x6DB] != 0) {
-            p[0x51] = v;
+            p->unk51 = v;
         }
     }
 }

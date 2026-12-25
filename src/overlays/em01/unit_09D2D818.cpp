@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2D818_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_main.h"
 #pragma exceptions off
 
@@ -80,10 +81,10 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09D2D818_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
-    u8 *s;
+    Unk089BBE7C_790 *s;
 
     o->unk4B0 = 1.0f;
-    s = (u8 *)o->unk790;
+    s = (Unk089BBE7C_790 *)o->unk790;
     switch ((u16)id) {
     case 1:
         if (o->unk6DB != 0) {
@@ -94,7 +95,7 @@ void func_09D2D818_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
         break;
     case 6:
     case 17:
-        s[5] = 4;
+        s->unk5 = 4;
         if (o->unk6DB != 0) {
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 o->unk504 = o->unk322 & 3;
@@ -147,7 +148,7 @@ void func_09D2D818_em01(Unk09AC46B0 *o, s32 id, u8 a2) {
         o->unk414 = 500;
         break;
     case 19:
-        s[5] = 1;
+        s->unk5 = 1;
         if (o->unk6DB != 0) {
             o->unk414 = 1.5f * dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / 50.0f;
         }

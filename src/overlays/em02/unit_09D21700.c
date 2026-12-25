@@ -1,5 +1,6 @@
 /* func_09D21700_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -21,7 +22,7 @@ extern void func_09D1FA08_em02(Unk09AC46B0 *p, s32 a);
 extern void func_09D1FAA0_em02(Unk09AC46B0 *p, s32 a1);
 
 void func_09D21700_em02(Unk09AC46B0 *o) {
-    char *p = o->unk790;
+    Unk089BE6B0_790 *p = (Unk089BE6B0_790 *)o->unk790;
     s32 n;
 
     switch (o->unk1D5) {
@@ -51,8 +52,8 @@ void func_09D21700_em02(Unk09AC46B0 *o) {
         }
         break;
     case 3:
-        *(s32 *)(p + 0x44) = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk200);
-        func_09AC8CF8((UnkObj_A *)o, p + 0x40);
+        p->unk44 = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk200);
+        func_09AC8CF8((UnkObj_A *)o, (char *)&p->unk40);
         n = ++o->unk414;
         switch (n) {
         case 1:

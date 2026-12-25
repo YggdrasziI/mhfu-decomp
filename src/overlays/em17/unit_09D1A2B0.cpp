@@ -4,6 +4,7 @@
  * (19 words + 1 zero word).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -23,13 +24,6 @@ struct Ent {
     u8 b1;
     u8 b2;
     char pad3[5];
-};
-
-struct Sub {
-    char pad00[0x6];
-    s16 h06; /* 0x06 */
-    char pad08[0x18 - 0x8];
-    s8 b18; /* 0x18 */
 };
 
 #define SB(p, o) (*(s8 *)((char *)(p) + (o)))
@@ -97,7 +91,7 @@ static inline u16 conv_id(u16 id, s32 e) {
 }
 
 extern "C" void func_09D1A2B0_em17(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)(p->unk790);
+    Unk089BBB88_790 *q = (Unk089BBB88_790 *)p->unk790;
     s32 out;
     u8 i;
     s32 id;
@@ -105,8 +99,8 @@ extern "C" void func_09D1A2B0_em17(Unk09AC46B0 *p) {
     func_09AC9810(p);
     func_09AD3128(p);
     func_09AD4FC0(p, 0, 1);
-    if (q->h06 != 0) {
-        q->h06--;
+    if (q->unk6 != 0) {
+        q->unk6--;
     }
     switch ((u8)func_09AC7908(p, &out)) {
     case 1:
@@ -290,7 +284,7 @@ extern "C" void func_09D1A2B0_em17(Unk09AC46B0 *p) {
         func_09D1D1D0_em17(p);
         p->unk4B7 = 0;
     }
-    if (p->unk298 == 2 && q->b18 == 1) {
+    if (p->unk298 == 2 && q->unk18 == 1) {
         p->unk4C0 = 2;
     }
 }

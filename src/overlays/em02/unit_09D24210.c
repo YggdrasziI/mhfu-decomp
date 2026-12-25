@@ -1,6 +1,7 @@
 /* func_09D24210_em02 (em02.ovl, ULES01213) */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
@@ -23,11 +24,11 @@ void func_09D1F8B8_em02(Unk09AC46B0 *o);
 void func_09D1FA78_em02(Unk09AC46B0 *o);
 
 void func_09D24210_em02(Unk09AC46B0 *o) {
-    s32 *s;
+    Unk089BE6B0_790 *s;
     u8 st;
 
     o->unk2BA = 5;
-    s = (s32 *)o->unk790;
+    s = (Unk089BE6B0_790 *)o->unk790;
     func_09AC92B0(o, 0, 0);
     st = o->unk1D5;
     switch (st) {
@@ -40,11 +41,11 @@ void func_09D24210_em02(Unk09AC46B0 *o) {
             o->unk244 = -50.0f;
         }
         o->unk254 = -10.0f;
-        s[16] = 0;
-        s[18] = 0;
+        s->unk40 = 0;
+        s->unk48 = 0;
         break;
     case 1:
-        func_09AC8DE0((UnkObj_A *)o, s + 16);
+        func_09AC8DE0((UnkObj_A *)o, (s32 *)&s->unk40);
         if (o->unk204 <= o->unk2CC) {
             o->unk1D5++;
             o->unk204 = o->unk2CC;

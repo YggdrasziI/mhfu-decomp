@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D215B8_em15.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -54,7 +55,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09D215B8_em15(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BBC84_790 *s = (Unk089BBC84_790 *)p->unk790;
     f32 d;
 
     switch (p->unk1D5) {
@@ -62,12 +63,12 @@ void func_09D215B8_em15(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        *(s32 *)(s + 0x34) = 0x100;
+        s->unk34 = 0x100;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         func_09D27C00_em15(p);
         break;
     case 1:
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x34), 1);
+        func_09AD9B50((UnkObj_A *)p, (u16)s->unk34, 1);
         func_09AC8CF8((UnkObj_A *)p, (char *)&p->unk1F0);
         d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {

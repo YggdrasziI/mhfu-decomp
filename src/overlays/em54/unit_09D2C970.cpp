@@ -3,6 +3,7 @@
  */
 #include "unk_ground.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -23,13 +24,6 @@ typedef float f32;
 typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[0x7];
-    u8 unk7;  /* 0x7 */
-    char pad08[0x40 - 0x8];
-    s16 id;   /* 0x40 */
-} Sub;
 
 struct Obj {
     virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
@@ -113,16 +107,16 @@ static inline u8 frame_scaled(char *p, f32 t) {
 #define NEAR(p) (*(f32 *)((p) + 0x204) <= 1000.0f + *(f32 *)((p) + 0x2CC))
 
 void func_09D2C970_em54(char *p) {
-    Sub *s = (Sub *)(p + 0x790);
+    Unk089BECA0_790 *s = (Unk089BECA0_790 *)((char *)p + 0x790);
     Vec w;
     Vec v;
 
-    if (*(u16 *)(p + 0x324) != s->id) {
-        s->id = *(u16 *)(p + 0x324);
+    if (*(u16 *)(p + 0x324) != s->unk40) {
+        s->unk40 = *(u16 *)(p + 0x324);
     }
-    func_09D2C838_em54(p, s->id);
+    func_09D2C838_em54(p, s->unk40);
     s->unk7 = func_09C411A8(D_09D1A060, (Vec *)(p + 0x200));
-    switch (s->id) {
+    switch (s->unk40) {
     case 0x3f0:
         if (func_08864348((UnkObj_A_80 *)(p + 0x80), 0, 8.0f)) {
             func_09D2C5E8_em54(8.0f * SCALE(p), p, 31, 3);

@@ -1,6 +1,7 @@
 /* func_09D1B500_em20 (em20.ovl, ULES01213) */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -24,7 +25,7 @@ extern void func_09D1C188_em20(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
 extern void func_09D1C498_em20(Unk09AC46B0 *arg0, s32 arg1, u8 arg2);
 
 void func_09D1B500_em20(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
-    char *q = p->unk790;
+    Unk089BBA8C_790 *q = (Unk089BBA8C_790 *)p->unk790;
 
     if (p->unk6DB != 0) {
         func_09AD0FA8((UnkObj_A *)p);
@@ -32,10 +33,10 @@ void func_09D1B500_em20(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
         return;
     }
     func_09AC73B0((UnkObj_A *)p, 0);
-    *(s8 *)(q + 0x38) = 0;
-    if (*(s8 *)(q + 0x39) != -1) {
-        func_0886CE10(D_08A62C7C, *(s8 *)(q + 0x39));
-        *(s8 *)(q + 0x39) = -1;
+    q->unk38 = 0;
+    if (q->unk39 != -1) {
+        func_0886CE10(D_08A62C7C, q->unk39);
+        q->unk39 = -1;
     }
     if (p->unk6DB != 0) {
         if ((u16)a1 != 5 && (u16)a1 != 4) {

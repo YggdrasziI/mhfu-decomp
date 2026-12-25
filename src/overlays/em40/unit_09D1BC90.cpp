@@ -1,5 +1,6 @@
 /* func_09D1BC90_em40 (em40.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_main.h"
 #pragma exceptions off
 
@@ -63,10 +64,10 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09D1BC90_em40(Unk09AC46B0 *o, s32 id, u8 a2) {
-    u8 *s;
+    Unk089BB798_790 *s;
 
     o->unk4B0 = 1.0f;
-    s = (u8 *)o->unk790;
+    s = (Unk089BB798_790 *)o->unk790;
     switch ((u16)id) {
     case 12:
         if ((s32)(o->unk1E8 == 0x28) == 1) {
@@ -82,7 +83,7 @@ void func_09D1BC90_em40(Unk09AC46B0 *o, s32 id, u8 a2) {
         break;
     case 6:
     case 17:
-        s[5] = 4;
+        s->unk5 = 4;
         if (o->unk6DB != 0) {
             if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 || (u8)a2 != 0) {
                 o->unk504 = o->unk322 & 3;

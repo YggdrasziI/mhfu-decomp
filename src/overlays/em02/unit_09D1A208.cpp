@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 
 /* func_09D1A208_em02: monster state init. Unless the global flag at
@@ -44,7 +45,7 @@ void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
 void func_09D1A208_em02(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BE6B0_790 *q = (Unk089BE6B0_790 *)p->unk790;
     s16 r;
 
     if (D_089CC438->unk6AF12 == 0) {
@@ -78,13 +79,13 @@ void func_09D1A208_em02(Unk09AC46B0 *p) {
             p->unk57C[0].unk6 = 1;
         }
     }
-    *(s16 *)(q + 0x6A) = p->unk2E4;
+    q->unk6A = p->unk2E4;
     p->unk4B6 = 0;
     p->unk4BA = 15;
     p->unk4B9 = 1;
     func_09AC8EE0(p, 1, 0, 0);
     p->unk280 = 0;
     ((Obj *)(UnkObj_A *)p)->vfunc_88(0, 1, 0);
-    *(s8 *)(q + 0x6F) = -1;
+    q->unk6F = -1;
 }
 }

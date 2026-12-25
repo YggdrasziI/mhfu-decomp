@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D2A2B0_em54.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* func_09D2A2B0_em54: close to func_09D23D60_em59
@@ -16,13 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-struct Sub {
-    char pad00[0x20];
-    s32 ang[3]; /* 0x20 */
-    char pad2C[0x42 - 0x2C];
-    u8 b42; /* 0x42 */
-};
 
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
@@ -39,11 +33,11 @@ u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
 void func_09AC9608(Unk09AC46B0 *o);
 
 void func_09D2A2B0_em54(Unk09AC46B0 *o) {
-    Sub *s;
+    Unk089BECA0_790 *s;
     u8 st;
 
     o->unk2BA = 5;
-    s = (Sub *)o->unk790;
+    s = (Unk089BECA0_790 *)o->unk790;
     func_09AC92B0(o, 0, 0);
     st = o->unk1D5;
     switch (st) {
@@ -52,17 +46,17 @@ void func_09D2A2B0_em54(Unk09AC46B0 *o) {
         o->unk280 = 2;
         o->unk410 &= ~2;
         func_09AC5228(o, 0x40, 0, 0);
-        s->b42 = 0;
+        s->unk42 = 0;
         if (o->unk244 > -50.0f) {
             o->unk244 = -50.0f;
         }
         o->unk254 = -10.0f;
-        s->ang[0] = 0;
-        s->ang[2] = 0;
+        s->unk20 = 0;
+        s->unk28 = 0;
         break;
     case 1:
-        s->ang[1] = o->unk1F4;
-        func_09AC8DE0(o, s->ang);
+        s->unk24 = o->unk1F4;
+        func_09AC8DE0(o, &s->unk20);
         if (o->unk204 <= o->unk2CC) {
             o->unk1D5++;
             o->unk204 = o->unk2CC;

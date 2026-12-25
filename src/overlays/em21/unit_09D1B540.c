@@ -4,6 +4,7 @@
  */
 #include "unk_model.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -71,12 +72,12 @@ void func_09D1B540_em21(Unk09AC46B0 *a0) {
     func_088606D0(&p[38], 1.0f, 1.0f, 1.0f);
     func_088606D0(&p[39], 1.0f, 1.0f, 1.0f);
     func_088606D0(&p[16], 1.0f, 1.0f, 1.0f);
-    rot_x((Mtx *)p[37].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7EE)));
-    rot_x((Mtx *)p[38].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7F2)));
-    rot_x((Mtx *)p[39].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7F6)));
-    rot_x((Mtx *)p[16].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7FA)));
-    rot_y((Mtx *)p[37].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7F0)));
-    rot_y((Mtx *)p[38].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7F4)));
-    rot_y((Mtx *)p[39].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7F8)));
-    rot_y((Mtx *)p[16].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7FC)));
+    rot_x((Mtx *)p[37].unk150[0].unk0, ANG(((Unk089BB990_790 *)a0->unk790)->unk5E[0][0]));
+    rot_x((Mtx *)p[38].unk150[0].unk0, ANG(((Unk089BB990_790 *)a0->unk790)->unk5E[1][0]));
+    rot_x((Mtx *)p[39].unk150[0].unk0, ANG(((Unk089BB990_790 *)a0->unk790)->unk5E[2][0]));
+    rot_x((Mtx *)p[16].unk150[0].unk0, ANG(((Unk089BB990_790 *)a0->unk790)->unk5E[3][0]));
+    rot_y((Mtx *)p[37].unk150[0].unk0, ANG(((Unk089BB990_790 *)a0->unk790)->unk5E[0][1]));
+    rot_y((Mtx *)p[38].unk150[0].unk0, ANG(((Unk089BB990_790 *)a0->unk790)->unk5E[1][1]));
+    rot_y((Mtx *)p[39].unk150[0].unk0, ANG(((Unk089BB990_790 *)a0->unk790)->unk5E[2][1]));
+    rot_y((Mtx *)p[16].unk150[0].unk0, ANG(((Unk089BB990_790 *)a0->unk790)->unk5E[3][1]));
 }

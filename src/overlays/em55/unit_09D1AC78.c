@@ -1,5 +1,6 @@
 /* func_09D1AC78_em55 */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 typedef unsigned char u8;
@@ -33,10 +34,10 @@ void func_09D1AC78_em55(Unk09AC46B0 *p) {
     Vec pos;
     Ent e;
     s8 mode;
-    char *s = p->unk790;
+    Unk089BEE08_790 *s = (Unk089BEE08_790 *)p->unk790;
 
-    if (*(s8 *)((char *)p + 0x7B4) <= 0) {
-        *(s8 *)(s + 0x23) = -1;
+    if (((Unk089BEE08_790 *)p->unk790)->unk24 <= 0) {
+        s->unk23 = -1;
     }
     e.w = 460.0f;
     if (D_08A62C7C->unk28 & 0x400000) {
@@ -60,10 +61,10 @@ void func_09D1AC78_em55(Unk09AC46B0 *p) {
         break;
     }
     e.kind = 2;
-    e.count = *(s8 *)(s + 0x24);
+    e.count = s->unk24;
     e.v18 = p->unk29A;
     e.v1A = 1;
     e.v1C = 0;
     func_09D1ABA8_em55((char *)p, &pos);
-    *(s8 *)(s + 0x23) = func_0886CC24(D_08A62C7C, &e, &pos);
+    s->unk23 = func_0886CC24(D_08A62C7C, &e, &pos);
 }

@@ -7,6 +7,7 @@
  * C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -34,7 +35,7 @@ void func_09D28A78_em83(Unk09AC46B0 *o, s32 a1);
 void func_09D22248_em83(Unk09AC46B0 *obj) {
     Vec v;
     Vec w;
-    s32 *q = (s32 *)obj->unk790;
+    Unk089BB4A4_790 *q = (Unk089BB4A4_790 *)obj->unk790;
     u8 st;
 
     func_09AD8778(obj, 2);
@@ -48,16 +49,16 @@ void func_09D22248_em83(Unk09AC46B0 *obj) {
         func_08865E40(obj);
         obj->unk244 = 60.0f;
         obj->unk254 = -2.75f;
-        q[8] = 0;
-        q[10] = 0;
+        q->unk20 = 0;
+        q->unk28 = 0;
         break;
     case 1:
         obj->unk1D5 = st + 1;
         func_09D28A78_em83(obj, 0);
         /* fall through */
     case 2:
-        q[9] = obj->unk1F4;
-        func_09AC8CF8(obj, q + 8);
+        q->unk24 = obj->unk1F4;
+        func_09AC8CF8(obj, (s32 *)&q->unk20);
         if (obj->unk204 > obj->unk2A0) {
             obj->unk280 = 2;
             obj->unk1D5++;
@@ -65,16 +66,16 @@ void func_09D22248_em83(Unk09AC46B0 *obj) {
         }
         break;
     case 3:
-        q[9] = obj->unk1F4;
-        func_09AC8DE0(obj, q + 8);
+        q->unk24 = obj->unk1F4;
+        func_09AC8DE0(obj, (s32 *)&q->unk20);
         if (obj->unk204 <= obj->unk2A0) {
             obj->unk1D5++;
             obj->unk280 = 4;
         }
         break;
     case 4:
-        q[9] = obj->unk1F4;
-        func_09AC8DE0(obj, q + 8);
+        q->unk24 = obj->unk1F4;
+        func_09AC8DE0(obj, (s32 *)&q->unk20);
         if (obj->unk204 < obj->unk2A0) {
             obj->unk1D5++;
             obj->unk410 &= ~2;

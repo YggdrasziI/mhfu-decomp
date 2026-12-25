@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D20840_em83.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D20840_em83: byte state at +0x1D5; the second argument selects a
  * variant (0, 1 or 2; nonzero sets the byte at +0x4C0 to 2). State 0
@@ -23,7 +24,7 @@ extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
 extern void func_09D28618_em83(Unk09AC46B0 *, s32);
 
 void func_09D20840_em83(Unk09AC46B0 *o, s32 kind) {
-    char *p = o->unk790;
+    Unk089BB4A4_790 *p = (Unk089BB4A4_790 *)o->unk790;
     s32 next = 0;
     u8 st;
 
@@ -46,10 +47,10 @@ void func_09D20840_em83(Unk09AC46B0 *o, s32 kind) {
         break;
     case 1:
         if (func_08864408(&o->unk80, 0, 30.0f)) {
-            func_09ACF980((UnkObj_A *)o, p + 0x20, 0.0f, 0.0f);
-            *(s32 *)(p + 0x24) = o->unk1F4;
-            *(s32 *)(p + 0x28) = 0;
-            func_09AC8CF8((UnkObj_A *)o, p + 0x20);
+            func_09ACF980((UnkObj_A *)o, (char *)&p->unk20, 0.0f, 0.0f);
+            p->unk24 = o->unk1F4;
+            p->unk28 = 0;
+            func_09AC8CF8((UnkObj_A *)o, (char *)&p->unk20);
             if (o->unk248 >= 100.0f) {
                 o->unk248 = 100.0f;
             }

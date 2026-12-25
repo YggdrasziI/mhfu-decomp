@@ -2,6 +2,7 @@
 #include "unk_player.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma exceptions off
 
@@ -121,10 +122,10 @@ void func_09D21560_em21(Unk09AC46B0 *p) {
     Vec ta;
     Vec tb;
     Vec rad;
-    char *q;
+    Unk089BB990_790 *q;
     UnkObj_A *t;
 
-    q = p->unk790;
+    q = (Unk089BB990_790 *)p->unk790;
     t = func_088DCEBC(D_09A4F0C4, p->unk542);
     p->unk4C0 = 5;
     if (t == 0) {
@@ -166,16 +167,16 @@ void func_09D21560_em21(Unk09AC46B0 *p) {
         tb.y = 0.0f;
         vec_dist(&d, &ta, &tb);
         p->unk248 = d / (f32)p->unk414;
-        *(s32 *)(q + 0x20) = 0;
-        *(s32 *)(q + 0x28) = 0;
+        q->unk20 = 0;
+        q->unk28 = 0;
         func_09D28560_em21(p, 8.0f);
         if (t != 0 && (t->unk1E6 == D_089CC438->unk28) == 1) {
             func_08813D9C(D_089CBBE4, p);
         }
         break;
     case 1:
-        *(s32 *)(q + 0x24) = p->unk1F4;
-        func_09AC8CF8((UnkObj_A *)p, q + 0x20);
+        q->unk24 = p->unk1F4;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk20);
         if (p->unk414 == 0x3C || p->unk414 == 0x78 ||
             p->unk414 == 0xB4 || p->unk414 == 0xF0 ||
             p->unk414 == 0x12C) {

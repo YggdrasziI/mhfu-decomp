@@ -3,6 +3,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D27D30_em15: per-animation sound/effect events. Copies the animation
  * id at +0x324 into (+0x790)+0x2 when it changed, refreshes +0x40C when
@@ -21,15 +22,15 @@ extern s32 func_09ACB9C8(Unk09AC46B0 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 
 extern s32 func_09ACBBA8(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 
 void func_09D27D30_em15(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BBC84_790 *s = (Unk089BBC84_790 *)p->unk790;
 
-    if (p->unk324 != *(s16 *)&p->unk790[2]) {
-        *(s16 *)(s + 0x2) = p->unk324;
+    if (p->unk324 != ((Unk089BBC84_790 *)p->unk790)->unk2) {
+        s->unk2 = p->unk324;
     }
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
-    switch (*(s16 *)(s + 0x2)) {
+    switch (s->unk2) {
     case 0x3e9:
         func_09ACB520(p, 0x172, 0x57, 0x23);
         func_09ACB520(p, 0xfa, 0x34, 0x23);

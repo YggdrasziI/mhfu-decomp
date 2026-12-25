@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1D410_em58 (em58.ovl, ULES01213): byte state machine at +0x1D5
  * (states 0 to 4), vertical move towards the height at +0x5D4. */
@@ -37,10 +38,10 @@ static inline f32 abs_vfpu(f32 x) {
 }
 
 void func_09D1D410_em58(Unk09AC46B0 *p, s32 arg1) {
-    char *s;
+    Unk089BEF04_790 *s;
     f32 d;
 
-    s = p->unk790;
+    s = (Unk089BEF04_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -57,7 +58,7 @@ void func_09D1D410_em58(Unk09AC46B0 *p, s32 arg1) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x2F, 0, 0);
             p->unk414 = 10;
-            *(s32 *)(s + 0x24) = -0x2AA;
+            s->unk24 = -0x2AA;
             if (arg1 == 0) {
                 p->unk244 = (p->unk5D4 - p->unk204) / 160.0f;
             } else {
@@ -67,7 +68,7 @@ void func_09D1D410_em58(Unk09AC46B0 *p, s32 arg1) {
         }
         break;
     case 2:
-        p->unk1F4 += *(s32 *)(s + 0x24);
+        p->unk1F4 += s->unk24;
         if (arg1 == 0) {
             d = p->unk5D4 - p->unk204;
             if (p->unk244 > d) {
@@ -79,7 +80,7 @@ void func_09D1D410_em58(Unk09AC46B0 *p, s32 arg1) {
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0 && p->unk414 > 0) {
             p->unk414 -= 1;
-            *(s32 *)(s + 0x24) -= 0x71;
+            s->unk24 -= 0x71;
         }
         if (arg1 == 0) {
             if (abs_vfpu(p->unk5D4 - p->unk204) < 100.0f && p->unk414 <= 0) {
@@ -93,7 +94,7 @@ void func_09D1D410_em58(Unk09AC46B0 *p, s32 arg1) {
         }
         break;
     case 3:
-        p->unk1F4 += *(s32 *)(s + 0x24);
+        p->unk1F4 += s->unk24;
         if (arg1 != 0) {
             func_09D217C8_em58((UnkObj_A *)p);
         }
@@ -104,7 +105,7 @@ void func_09D1D410_em58(Unk09AC46B0 *p, s32 arg1) {
                 func_09AC5228((UnkObj_A *)p, 0x30, 0, 0);
                 func_09D1A200_em58(p, 7);
             } else {
-                *(s32 *)(s + 0x24) += 0x71;
+                s->unk24 += 0x71;
                 func_09AC5228((UnkObj_A *)p, 0x2F, 0, 0);
             }
         }

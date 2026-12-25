@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1E4A0_em07: module em07 (ULES01213). */
 typedef int s32;
@@ -16,14 +17,14 @@ extern void func_0886CE4C(Unk08A62C7C *, s32, char *);
 extern void func_09D1E728_em07(Unk09AC46B0 *, char *);
 
 void func_09D1E4A0_em07(Unk09AC46B0 *arg0, s32 arg1) {
-    char *p = arg0->unk790;
+    Unk089BE7F0_790 *p = (Unk089BE7F0_790 *)arg0->unk790;
     char buf[16];
 
     func_09AD0548(arg0);
-    *p = 0;
-    if (*(s8 *)(p + 0x12) != -1) {
-        func_0886CE90(D_08A62C7C, *(s8 *)(p + 0x12), arg0->unk29A);
+    p->unk0 = 0;
+    if (p->unk12 != -1) {
+        func_0886CE90(D_08A62C7C, p->unk12, arg0->unk29A);
         func_09D1E728_em07(arg0, buf);
-        func_0886CE4C(D_08A62C7C, *(s8 *)(p + 0x12), buf);
+        func_0886CE4C(D_08A62C7C, p->unk12, buf);
     }
 }

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D217F8_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D217F8_em58 (em58.ovl, ULES01213) */
 typedef int s32;
@@ -40,10 +41,10 @@ static inline u16 get_id(Unk09AC46B0 *p) {
 }
 
 u8 func_09D217F8_em58(Unk09AC46B0 *p, u8 kind) {
-    u8 *sub = (u8 *)(p->unk790);
+    Unk089BEF04_790 *sub = (Unk089BEF04_790 *)p->unk790;
 
     if (kind != 1) {
-        return *sub;
+        return sub->unk0;
     }
     switch (get_id(p)) {
     case 0x53:

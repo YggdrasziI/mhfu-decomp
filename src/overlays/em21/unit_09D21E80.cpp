@@ -1,5 +1,6 @@
 /* func_09D21E80_em21 (em21.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -25,9 +26,9 @@ void func_09D28560_em21(Unk09AC46B0 *o, f32 f);
 void func_09D21E80_em21(Unk09AC46B0 *obj) {
     Vec v1;
     Vec v2;
-    char *q;
+    Unk089BB990_790 *q;
 
-    q = obj->unk790;
+    q = (Unk089BB990_790 *)obj->unk790;
     func_09AD8778(obj, 2);
     switch (obj->unk1D5) {
     case 0:
@@ -38,15 +39,15 @@ void func_09D21E80_em21(Unk09AC46B0 *obj) {
         func_08865E40(obj);
         obj->unk244 = 60.0f;
         obj->unk254 = -2.75f;
-        *(s32 *)(q + 0x20) = 0;
-        *(s32 *)(q + 0x28) = 0;
+        q->unk20 = 0;
+        q->unk28 = 0;
         break;
     case 1:
         obj->unk1D5++;
         func_09D28560_em21(obj, 8.0f);
     case 2:
-        *(s32 *)(q + 0x24) = obj->unk1F4;
-        func_09AC8CF8(obj, (s32 *)(q + 0x20));
+        q->unk24 = obj->unk1F4;
+        func_09AC8CF8(obj, &q->unk20);
         if (obj->unk204 > obj->unk2A0) {
             obj->unk280 = 2;
             obj->unk1D5++;
@@ -54,16 +55,16 @@ void func_09D21E80_em21(Unk09AC46B0 *obj) {
         }
         break;
     case 3:
-        *(s32 *)(q + 0x24) = obj->unk1F4;
-        func_09AC8DE0(obj, (s32 *)(q + 0x20));
+        q->unk24 = obj->unk1F4;
+        func_09AC8DE0(obj, &q->unk20);
         if (obj->unk204 <= obj->unk2A0) {
             obj->unk1D5++;
             obj->unk280 = 4;
         }
         break;
     case 4:
-        *(s32 *)(q + 0x24) = obj->unk1F4;
-        func_09AC8DE0(obj, (s32 *)(q + 0x20));
+        q->unk24 = obj->unk1F4;
+        func_09AC8DE0(obj, &q->unk20);
         if (obj->unk204 < obj->unk2A0) {
             obj->unk1D5++;
             obj->unk410 &= ~2;

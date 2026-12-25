@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1B1A8_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D1B1A8_em58: sets the angles at +0x7A0 (pitch) and +0x7A4 (yaw) from
  * the point at +0x5D0 to the one at +0x200, and clears the third at +0x7A8.
@@ -167,18 +168,18 @@ static inline void hsub(Vec *d, f32 ax, f32 az, f32 bx, f32 bz) {
 }
 
 void func_09D1B1A8_em58(Unk09AC46B0 *p) {
-    char *q;
+    Unk089BEF04_790 *q;
     f32 dist;
     Vec v;
     Vec w;
 
-    q = p->unk790;
+    q = (Unk089BEF04_790 *)p->unk790;
     dist = dist_vfpu((Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
     hsub(&v, dist, p->unk204, 0.0f, p->unk5D4);
     vec_normalize(&v);
-    *(s32 *)(q + 0x10) = 0x10000 - (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f);
+    q->unk10 = 0x10000 - (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f);
     hsub(&w, p->unk200, p->unk208, p->unk5D0, p->unk5D8);
     vec_normalize(&w);
-    *(s32 *)(q + 0x14) = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-w.z, w.x) / 6.2831855f) - 0x4000;
-    *(s32 *)(q + 0x18) = 0;
+    q->unk14 = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-w.z, w.x) / 6.2831855f) - 0x4000;
+    q->unk18 = 0;
 }

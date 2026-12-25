@@ -20,6 +20,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #include "unk_records.h"
 
@@ -40,13 +41,6 @@ typedef struct Ang {
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
-
-typedef struct Sub {
-    char pad[0x40];
-    s32 ang[4]; /* 0x40 */
-    s32 pad50;
-    s32 turn; /* 0x54 */
-} Sub;
 
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865E64(UnkObj_A *);
@@ -94,7 +88,7 @@ void func_09D28CB8_em75(Unk09AC46B0 *p) {
     Mtx m;
     Ang ang;
     Vec rad;
-    Sub *sub = (Sub *)p->unk790;
+    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -114,24 +108,24 @@ void func_09D28CB8_em75(Unk09AC46B0 *p) {
         v.x += p->unk200;
         v.z += p->unk208;
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, &v, (Vec *)&p->unk5D0);
-        sub->turn = (p->unk76A - p->unk1F4) & 0xFFFF;
-        if (sub->turn < 0x4000) {
-            sub->turn = 0x4000;
+        sub->unk54 = (p->unk76A - p->unk1F4) & 0xFFFF;
+        if (sub->unk54 < 0x4000) {
+            sub->unk54 = 0x4000;
         }
-        if (sub->turn > 0xC000) {
-            sub->turn = 0xC000;
+        if (sub->unk54 > 0xC000) {
+            sub->unk54 = 0xC000;
         }
-        if (sub->turn <= 0x8000) {
+        if (sub->unk54 <= 0x8000) {
             func_09AC5228((UnkObj_A *)p, 0xD, 8, 0);
         } else {
             func_09AC5228((UnkObj_A *)p, 0xC, 8, 0);
-            sub->turn = (0x10000 - sub->turn) & 0xFFFF;
-            sub->turn = -sub->turn;
+            sub->unk54 = (0x10000 - sub->unk54) & 0xFFFF;
+            sub->unk54 = -sub->unk54;
         }
-        sub->turn /= 53;
-        sub->ang[0] = 0;
-        sub->ang[1] = p->unk1F4;
-        sub->ang[2] = 0;
+        sub->unk54 /= 53;
+        sub->unk40 = 0;
+        sub->unk44 = p->unk1F4;
+        sub->unk48 = 0;
         p->unk240 = 0.0f;
         p->unk244 = 0.0f;
         p->unk248 = 22.0f;
@@ -141,10 +135,10 @@ void func_09D28CB8_em75(Unk09AC46B0 *p) {
     case 1:
         if (p->unk80.unk10[0].unk2E == 0) {
             if (func_08864408(106.0f, &p->unk80, 0) == 0) {
-                p->unk1F4 = (p->unk1F4 + sub->turn) & 0xFFFF;
+                p->unk1F4 = (p->unk1F4 + sub->unk54) & 0xFFFF;
             }
             if (p->unk248 > 0.0f) {
-                func_09AC8DE0((UnkObj_A *)p, sub->ang);
+                func_09AC8DE0((UnkObj_A *)p, &sub->unk40);
             }
             if (!is_set(p, 0)) {
                 p->unk1D5++;
@@ -390,17 +384,6 @@ void func_09D291B8_em75(f32 *arg0, u16 *arg1) {
 /* func_09D29208_em75: state machine on the byte at +0x1D5 (states 0 to 4),
  * the last two dispatching on the second argument. C++ for the virtual calls. */
 
-typedef struct Sub_09D29208 {
-    char pad00[0x18];
-    u8 b18; /* 0x18 */
-    char pad19[2];
-    u8 b1B; /* 0x1B */
-    char pad1C[0x24];
-    s32 rot40[3]; /* 0x40 */
-    char pad4C[8];
-    s32 w54; /* 0x54 */
-} Sub_09D29208;
-
 extern void func_08865E40(UnkObj_A *);
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
@@ -416,37 +399,37 @@ static inline u8 in_range(Unk09AC46B0 *o, f32 from, f32 to) {
 }
 
 void func_09D29208_em75(Unk09AC46B0 *o, s32 side, s32 kind) {
-    Sub_09D29208 *sub = (Sub_09D29208 *)o->unk790;
+    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        sub->rot40[0] = 0;
-        sub->rot40[2] = 0;
-        sub->rot40[1] = o->unk1F4;
+        sub->unk40 = 0;
+        sub->unk48 = 0;
+        sub->unk44 = o->unk1F4;
         func_08865E40((UnkObj_A *)o);
         o->unk248 = 150.0f;
         o->unk244 = 20.0f;
         o->unk254 = -5.0f;
-        sub->b1B = side;
+        sub->unk1B = side;
         if (kind == 3) {
             o->unk76A = func_09AC8AF0((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
             if ((u16)(o->unk76A - o->unk1F4) >= 0x8000u) {
-                sub->b1B = 1;
+                sub->unk1B = 1;
             } else {
-                sub->b1B = 0;
+                sub->unk1B = 0;
             }
         }
-        if (sub->b1B == 0) {
+        if (sub->unk1B == 0) {
             func_09AC5228((UnkObj_A *)o, 0x64, 0, 0);
-            sub->rot40[1] += 0x2000;
-            sub->w54 = 0xF99A;
+            sub->unk44 += 0x2000;
+            sub->unk54 = 0xF99A;
         } else {
             func_09AC5228((UnkObj_A *)o, 0x75, 0, 0);
-            sub->rot40[1] -= 0x2000;
-            sub->w54 = 0x666;
+            sub->unk44 -= 0x2000;
+            sub->unk54 = 0x666;
         }
         break;
     case 1:
@@ -456,13 +439,13 @@ void func_09D29208_em75(Unk09AC46B0 *o, s32 side, s32 kind) {
         o->unk1D5++;
         o->unk280 = 2;
     case 2:
-        func_09AC8DE0((UnkObj_A *)o, sub->rot40);
+        func_09AC8DE0((UnkObj_A *)o, &sub->unk40);
         if (in_range(o, 40.0f, 50.0f) == 1) {
-            o->unk1F4 += sub->w54;
+            o->unk1F4 += sub->unk54;
         }
         if (in_range(o, 50.0f, 60.0f) == 1) {
             func_09AD9B50((UnkObj_A *)o, 0xCCC, 1);
-            o->unk1F4 += sub->w54;
+            o->unk1F4 += sub->unk54;
         }
         if (o->unk2CC >= o->unk204) {
             o->unk244 -= o->unk254;
@@ -472,7 +455,7 @@ void func_09D29208_em75(Unk09AC46B0 *o, s32 side, s32 kind) {
                 o->unk254 = 0.0f;
                 o->unk258 = -10.0f;
                 o->unk280 = 0;
-                if (sub->b1B == 0) {
+                if (sub->unk1B == 0) {
                     func_09AC5228((UnkObj_A *)o, 0x65, 0, 0);
                 } else {
                     func_09AC5228((UnkObj_A *)o, 0x76, 0, 0);
@@ -491,7 +474,7 @@ void func_09D29208_em75(Unk09AC46B0 *o, s32 side, s32 kind) {
         case 1:
             if (func_08864348(58.0f, &o->unk80, 0) == 1) {
                 o->unk1D5++;
-                if (sub->b1B == 0) {
+                if (sub->unk1B == 0) {
                     o->vfunc_88(3, 0x48, 4);
                 } else {
                     o->vfunc_88(3, 0x66, 4);
@@ -516,7 +499,7 @@ void func_09D29208_em75(Unk09AC46B0 *o, s32 side, s32 kind) {
         switch (kind) {
         case 1:
             if ((bool)o->unk6DB == true) {
-                if (sub->b1B == 0) {
+                if (sub->unk1B == 0) {
                     o->vfunc_88(3, 0x48, 4);
                 } else {
                     o->vfunc_88(3, 0x66, 4);
@@ -596,19 +579,8 @@ void func_09D29778_em75(Unk09AC46B0 *o, s8 flag) {
  * on the byte at +0x1D5 (states 0 to 2) with a timer at +0x414. C++ for the
  * virtual calls. */
 
-typedef struct Sub_09D29940 {
-    char pad00[0x18];
-    u8 b18; /* 0x18 */
-    char pad19[2];
-    u8 b1B; /* 0x1B */
-    char pad1C[0x24];
-    s32 rot40[3]; /* 0x40 */
-    char pad4C[8];
-    s32 w54; /* 0x54 */
-} Sub_09D29940;
-
 void func_09D29940_em75(Unk09AC46B0 *o, s8 flag) {
-    Sub_09D29940 *sub = (Sub_09D29940 *)o->unk790;
+    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)o->unk790;
     s32 done;
 
     if (flag != 0) {
@@ -628,13 +600,13 @@ void func_09D29940_em75(Unk09AC46B0 *o, s8 flag) {
         o->unk410 &= ~2;
         o->unk280 = 1;
         func_09AC5228((UnkObj_A *)o, 0x5C, 0, 0);
-        sub->w54 = 0x180;
+        sub->unk54 = 0x180;
         o->unk76A = func_09AC8AF0((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         o->unk414 = 0x96;
         break;
     case 1:
-        done = (u8)func_09AD9B50((UnkObj_A *)o, sub->w54, 1);
+        done = (u8)func_09AD9B50((UnkObj_A *)o, sub->unk54, 1);
         if (--o->unk414 <= 0 || done != 0) {
             o->unk1D5++;
             if (flag == 0) {
@@ -656,17 +628,6 @@ void func_09D29940_em75(Unk09AC46B0 *o, s8 flag) {
  * selects a direction; then a state machine on the byte at +0x1D5 (states 0
  * to 2). C++ for the virtual calls. */
 
-typedef struct Sub_09D29AD8 {
-    char pad00[0x18];
-    u8 b18; /* 0x18 */
-    char pad19[2];
-    u8 b1B; /* 0x1B */
-    char pad1C[0x24];
-    s32 rot40[3]; /* 0x40 */
-    char pad4C[8];
-    s32 w54; /* 0x54 */
-} Sub_09D29AD8;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern void func_08812F90(Unk089CBBE4 *, s32, UnkObj_A *);
@@ -674,7 +635,7 @@ extern void func_09D36B58_em75(Unk09AC46B0 *, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, void *);
 
 void func_09D29AD8_em75(Unk09AC46B0 *o, s8 arg1) {
-    Sub_09D29AD8 *sub = (Sub_09D29AD8 *)o->unk790;
+    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)o->unk790;
     s32 flag = arg1 & 1;
 
     if (flag != 0) {
@@ -706,10 +667,10 @@ void func_09D29AD8_em75(Unk09AC46B0 *o, s8 arg1) {
         func_08865E64((UnkObj_A *)o);
         break;
     case 1:
-        sub->rot40[0] = 0;
-        sub->rot40[1] = o->unk1F4;
-        sub->rot40[2] = 0;
-        func_09AC8CF8((UnkObj_A *)o, sub->rot40);
+        sub->unk40 = 0;
+        sub->unk44 = o->unk1F4;
+        sub->unk48 = 0;
+        func_09AC8CF8((UnkObj_A *)o, &sub->unk40);
         if ((arg1 & 2) == 0) {
             o->unk76C -= o->unk248;
         } else {
@@ -868,23 +829,12 @@ void func_09D2A080_em75(Unk09AC46B0 *o) {
 
 /* func_09D2A140_em75: state machine on the byte at +0x1D5 (states 0 to 3). */
 
-typedef struct Sub_09D2A140 {
-    char pad00[0x18];
-    u8 b18; /* 0x18 */
-    char pad19[2];
-    u8 b1B; /* 0x1B */
-    char pad1C[0x24];
-    s32 rot40[3]; /* 0x40 */
-    char pad4C[8];
-    s32 w54; /* 0x54 */
-} Sub_09D2A140;
-
 extern void func_09D3D260_em75(Unk09AC46B0 *, s32);
 extern s32 func_09D3D538_em75(Unk09AC46B0 *);
 extern void func_09D26230_em75(Unk09AC46B0 *, u8);
 
 void func_09D2A140_em75(Unk09AC46B0 *o, u8 skip) {
-    Sub_09D2A140 *sub = (Sub_09D2A140 *)o->unk790;
+    Unk089BB69C_790 *sub = (Unk089BB69C_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -897,7 +847,7 @@ void func_09D2A140_em75(Unk09AC46B0 *o, u8 skip) {
             o->unk1D5++;
             func_09AC5228((UnkObj_A *)o, 0x12, 0, 0);
             func_09D3D260_em75(o, 3);
-            sub->b18 = 0;
+            sub->unk18 = 0;
         }
         break;
     case 1:
@@ -905,7 +855,7 @@ void func_09D2A140_em75(Unk09AC46B0 *o, u8 skip) {
             o->unk1D5++;
             func_09AC5228((UnkObj_A *)o, 0x12, 0, 0);
             func_09D3D260_em75(o, 3);
-            sub->b18 = 0;
+            sub->unk18 = 0;
         }
         break;
     case 2:
@@ -930,7 +880,7 @@ void func_09D2A140_em75(Unk09AC46B0 *o, u8 skip) {
 extern void func_09D3D158_em75(Unk09AC46B0 *, s32);
 
 void func_09D2A2B8_em75(Unk09AC46B0 *p, s32 arg1) {
-    char *q = p->unk790;
+    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
     f32 floor;
     f32 d;
     f32 v;
@@ -958,13 +908,13 @@ void func_09D2A2B8_em75(Unk09AC46B0 *p, s32 arg1) {
                 p->unk244 = v;
             } while (!(d <= 0.0f) && !(v < -200.0f));
         }
-        *(u8 *)(q + 0x18) = 0;
-        *(s32 *)(q + 0x40) = 0;
-        *(s32 *)(q + 0x48) = 0;
+        q->unk18 = 0;
+        q->unk40 = 0;
+        q->unk48 = 0;
         break;
     case 1:
-        *(s32 *)(q + 0x44) = p->unk1F4;
-        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        q->unk44 = p->unk1F4;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk40);
         if (p->unk244 < -10.0f) {
             p->unk244 += 0.75f;
         }
@@ -1025,18 +975,18 @@ void func_09D2A2B8_em75(Unk09AC46B0 *p, s32 arg1) {
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
 
 void func_09D2A608_em75(Unk09AC46B0 *p) {
-    char *s;
+    Unk089BB69C_790 *s;
 
-    s = p->unk790;
+    s = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        *(s32 *)(s + 0x54) = 0x100;
+        s->unk54 = 0x100;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
-        *(u8 *)(s + 0x18) = 0;
+        s->unk18 = 0;
         break;
     case 1:
         func_09D3D158_em75(p, 1);
@@ -1044,14 +994,14 @@ void func_09D2A608_em75(Unk09AC46B0 *p) {
             p->unk1D5 += 1;
             ((Unk09AC46B0 *)(UnkObj_A *)p)->vfunc_88(2, 1, 1);
         }
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x54), 1);
+        func_09AD9B50((UnkObj_A *)p, (u16)s->unk54, 1);
         if (p->unk414 == 300) {
             func_09D26230_em75(p, 0);
         }
         break;
     case 2:
         func_09D3D158_em75(p, 1);
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x54), 1);
+        func_09AD9B50((UnkObj_A *)p, (u16)s->unk54, 1);
         break;
     }
     if (p->unk204 < p->unk2CC) {
@@ -1098,25 +1048,25 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09D2A740_em75(Unk09AC46B0 *self) {
-    char *q;
+    Unk089BB69C_790 *q;
     f32 d;
 
-    q = self->unk790;
+    q = (Unk089BB69C_790 *)self->unk790;
     switch (self->unk1D5) {
     case 0:
         self->unk1D5++;
         self->unk280 = 2;
         self->unk410 &= ~2;
-        *(s32 *)(q + 0x54) = 0x100;
+        q->unk54 = 0x100;
         func_09AC5228((UnkObj_A *)self, 0xF, 0, 0);
-        *(u8 *)(q + 0x18) = 0;
+        q->unk18 = 0;
         break;
     case 1:
-        func_09AD9B50((UnkObj_A *)self, *(u16 *)(q + 0x54), 1);
-        *(s32 *)(q + 0x44) = self->unk1F4;
-        *(s32 *)(q + 0x48) = 0;
-        func_09ACF980((UnkObj_A *)self, q + 0x40, 0.0f, 0.0f);
-        func_09AC8CF8((UnkObj_A *)self, q + 0x40);
+        func_09AD9B50((UnkObj_A *)self, (u16)q->unk54, 1);
+        q->unk44 = self->unk1F4;
+        q->unk48 = 0;
+        func_09ACF980((UnkObj_A *)self, (char *)&q->unk40, 0.0f, 0.0f);
+        func_09AC8CF8((UnkObj_A *)self, (char *)&q->unk40);
         func_09D3D158_em75(self, 1);
         d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
         if (--self->unk414 <= 0 || d <= 10.0f * self->unk248) {
@@ -1162,7 +1112,7 @@ void func_09D2A8C0_em75(Unk09AC46B0 *p) {
 #pragma optimize_for_size off
 
 void func_09D2A970_em75(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
     f32 dist;
 
     switch (p->unk1D5) {
@@ -1170,16 +1120,16 @@ void func_09D2A970_em75(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        *(s32 *)(s + 0x54) = 0x1000;
-        *(s32 *)(s + 0x40) = 0;
-        *(s32 *)(s + 0x48) = 0;
+        s->unk54 = 0x1000;
+        s->unk40 = 0;
+        s->unk48 = 0;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
-        *(u8 *)(s + 0x18) = 0;
+        s->unk18 = 0;
         break;
     case 1:
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x54), 1);
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        func_09AD9B50((UnkObj_A *)p, (u16)s->unk54, 1);
+        s->unk44 = p->unk1F4;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         func_09D3D158_em75(p, 1);
         dist = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (--p->unk414 <= 0 || dist <= 27.5f * p->unk248) {
@@ -1216,7 +1166,7 @@ extern void func_08844390(Unk089CBBEC *, Unk09AC46B0 *);
 extern void func_09AB9070(Unk09AC46B0 *, void *);
 
 void func_09D2AB60_em75(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1224,9 +1174,9 @@ void func_09D2AB60_em75(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         p->unk280 = 2;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
-        *(u8 *)(s + 0x18) = 0;
-        *(s32 *)(s + 0x40) = 0;
-        *(s32 *)(s + 0x48) = 0;
+        s->unk18 = 0;
+        s->unk40 = 0;
+        s->unk48 = 0;
         func_08865E40((UnkObj_A *)p);
         p->unk244 = 20.0f;
         func_09ACFC00(p, (Vec *)&p->unk5D0);
@@ -1246,7 +1196,7 @@ void func_09D2AB60_em75(Unk09AC46B0 *p) {
             func_08865E40((UnkObj_A *)p);
             p->unk248 = 50.0f;
             func_09AC5228((UnkObj_A *)p, 0x17, 0, 0);
-            *(u8 *)(s + 0x18) = 1;
+            s->unk18 = 1;
             func_09D3D260_em75(p, 7);
         }
         break;
@@ -1261,10 +1211,10 @@ void func_09D2AB60_em75(Unk09AC46B0 *p) {
             p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
             p->unk76A = p->unk76A - p->unk1F4;
             func_09AD8880(p, 0x4E1, D_09D58608_em75);
-            *(s32 *)(s + 0x40) = p->unk1F0;
-            *(s32 *)(s + 0x44) = p->unk1F4;
-            *(s32 *)(s + 0x48) = 0;
-            func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+            s->unk40 = p->unk1F0;
+            s->unk44 = p->unk1F4;
+            s->unk48 = 0;
+            func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         }
         if ((u8)func_09C40040(p->unk29A, (Vec *)&p->unk200) == 0) {
             p->unk1D5 += 1;
@@ -1304,7 +1254,7 @@ void func_09D2AB60_em75(Unk09AC46B0 *p) {
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
 
 void func_09D2AEB0_em75(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
     f32 dist;
 
     switch (p->unk1D5) {
@@ -1312,22 +1262,22 @@ void func_09D2AEB0_em75(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        *(s32 *)(s + 0x54) = 0x100;
+        s->unk54 = 0x100;
         func_08865E40((UnkObj_A *)p);
         p->unk248 = 80.0f;
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk1F4 = p->unk76A;
         p->unk540 = 0xFFFF;
-        *(u8 *)(s + 0x18) = 1;
+        s->unk18 = 1;
         break;
     case 1:
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xE5, D_09D58608_em75);
-        *(s32 *)(s + 0x40) = p->unk1F0;
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        *(s32 *)(s + 0x48) = 0;
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        s->unk40 = p->unk1F0;
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         dist = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk414 -= 1;
         if (dist <= 1000.0f || p->unk414 < 0) {
@@ -1354,23 +1304,23 @@ void func_09D2AEB0_em75(Unk09AC46B0 *p) {
  * (states 0 to 4). */
 
 void func_09D2B0A0_em75(Unk09AC46B0 *p) {
-    char *s;
+    Unk089BB69C_790 *s;
 
-    s = p->unk790;
+    s = (Unk089BB69C_790 *)p->unk790;
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        *(s32 *)(s + 0x54) = 0x100;
+        s->unk54 = 0x100;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         p->unk280 = 2;
         func_08865E40((UnkObj_A *)p);
         func_09ACFC00(p, (char *)&p->unk5D0);
-        *(u8 *)(s + 0x18) = 1;
+        s->unk18 = 1;
         break;
     case 1:
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x54), 1);
+        func_09AD9B50((UnkObj_A *)p, (u16)s->unk54, 1);
         func_09D3D158_em75(p, 1);
         p->unk204 += 100.0f;
         if (p->unk204 >= p->unk5D4) {
@@ -1385,10 +1335,10 @@ void func_09D2B0A0_em75(Unk09AC46B0 *p) {
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0x4E1, D_09D58608_em75);
-        *(s32 *)(s + 0x40) = p->unk1F0;
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        *(s32 *)(s + 0x48) = 0;
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        s->unk40 = p->unk1F0;
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         if ((u8)func_09C40040(p->unk29A, (char *)&p->unk200) == 0) {
             p->unk1D5 += 1;
         }
@@ -1414,22 +1364,13 @@ void func_09D2B0A0_em75(Unk09AC46B0 *p) {
 
 /* func_09D2B2A8_em75 (em01.ovl, ULES01213) */
 
-struct Sub_09D2B2A8 {
-    char pad00[0x18];
-    u8 b18;
-    char pad19[0x40 - 0x19];
-    s32 w40;
-    s32 w44;
-    s32 w48;
-};
-
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
 
 extern void func_09D2B2A8_em75(Unk09AC46B0 *);
 
 void func_09D2B2A8_em75(Unk09AC46B0 *o)
 {
-    Sub_09D2B2A8 *s = (Sub_09D2B2A8 *)o->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)o->unk790;
     u8 st = o->unk1D5;
 
     switch (st) {
@@ -1441,7 +1382,7 @@ void func_09D2B2A8_em75(Unk09AC46B0 *o)
         if (o->unk248 > 100.0f) {
             o->unk248 = 100.0f;
         }
-        s->b18 = 1;
+        s->unk18 = 1;
         break;
     case 1:
         if (dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) <= 1000.0f) {
@@ -1456,10 +1397,10 @@ void func_09D2B2A8_em75(Unk09AC46B0 *o)
         o->unk76A = func_09AC8AF0((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE1, D_09D58608_em75);
-        s->w40 = o->unk1F0;
-        s->w44 = o->unk1F4;
-        s->w48 = 0;
-        func_09AC8CF8((UnkObj_A *)o, &s->w40);
+        s->unk40 = o->unk1F0;
+        s->unk44 = o->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8((UnkObj_A *)o, &s->unk40);
         if (--o->unk414 <= 0) {
             o->unk1D5++;
             o->unk414 = 300;
@@ -1470,10 +1411,10 @@ void func_09D2B2A8_em75(Unk09AC46B0 *o)
         o->unk76A = func_09AC8AF0((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE1, D_09D58608_em75);
-        s->w40 = o->unk1F0;
-        s->w44 = o->unk1F4;
-        s->w48 = 0;
-        func_09AC8CF8((UnkObj_A *)o, &s->w40);
+        s->unk40 = o->unk1F0;
+        s->unk44 = o->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8((UnkObj_A *)o, &s->unk40);
         if (--o->unk414 <= 0) {
             o->unk414 = 300;
             if (o->unk6DB) {
@@ -1494,10 +1435,10 @@ extern UnkRec1D0_A D_09BB89B0[];
 extern Vec * func_09AD1D08(UnkObj_A *, s32);
 
 void func_09D2B550_em75(Unk09AC46B0 *p) {
-    char *s;
+    Unk089BB69C_790 *s;
     char *e;
 
-    s = p->unk790;
+    s = (Unk089BB69C_790 *)p->unk790;
     e = D_09CDEF40 + p->unk29A * 32;
     Vec *v;
 
@@ -1506,7 +1447,7 @@ void func_09D2B550_em75(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        *(s32 *)(s + 0x54) = 0x100;
+        s->unk54 = 0x100;
         func_08865E40((UnkObj_A *)p);
         p->unk248 = 80.0f;
         p->unk5D4 = *(f32 *)(e + 0x18);
@@ -1520,17 +1461,17 @@ void func_09D2B550_em75(Unk09AC46B0 *p) {
         }
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk1F4 = p->unk76A;
-        *(u8 *)(s + 0x18) = 1;
+        s->unk18 = 1;
         p->unk414 = 900;
         break;
     case 1:
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xE5, D_09D58608_em75);
-        *(s32 *)(s + 0x40) = p->unk1F0;
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        *(s32 *)(s + 0x48) = 0;
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        s->unk40 = p->unk1F0;
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 1000.0f ||
             --p->unk414 <= 0) {
             p->unk1D5 += 1;
@@ -1542,10 +1483,10 @@ void func_09D2B550_em75(Unk09AC46B0 *p) {
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xE1, D_09D58608_em75);
-        *(s32 *)(s + 0x40) = p->unk1F0;
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        *(s32 *)(s + 0x48) = 0;
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        s->unk40 = p->unk1F0;
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         if ((u8)func_09C40040(p->unk29A, (Vec *)&p->unk200) == 0 ||
             --p->unk414 <= 0) {
             p->unk1D5 += 1;
@@ -1586,7 +1527,7 @@ void func_09D2B550_em75(Unk09AC46B0 *p) {
 /* func_09D2B908_em75 (em01.ovl, ULES01213) */
 
 void func_09D2B908_em75(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1594,7 +1535,7 @@ void func_09D2B908_em75(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         p->unk280 = 2;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
-        *(u8 *)(s + 0x18) = 0;
+        s->unk18 = 0;
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
@@ -1613,7 +1554,7 @@ void func_09D2B908_em75(Unk09AC46B0 *p) {
 /* func_09D2B9C8_em75 (em01.ovl, ULES01213) */
 
 void func_09D2B9C8_em75(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1624,7 +1565,7 @@ void func_09D2B9C8_em75(Unk09AC46B0 *p) {
         func_08865E64((UnkObj_A *)p);
         *(s32 *)&p->unk244 = 0;
         *(s32 *)&p->unk240 = 0;
-        *(u8 *)(s + 0x18) = 1;
+        s->unk18 = 1;
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
@@ -1641,7 +1582,7 @@ void func_09D2B9C8_em75(Unk09AC46B0 *p) {
 #pragma optimize_for_size off
 
 void func_09D2BA98_em75(Unk09AC46B0 *p, s32 arg1) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
     s32 r;
 
     switch (p->unk1D5) {
@@ -1652,15 +1593,15 @@ void func_09D2BA98_em75(Unk09AC46B0 *p, s32 arg1) {
         if (p->unk324 != 0x3F7) {
             func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         }
-        *(s32 *)(s + 0x54) = 0x180;
+        s->unk54 = 0x180;
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
-        *(u8 *)(s + 0x18) = 0;
+        s->unk18 = 0;
         p->unk414 = 0x96;
         break;
     case 1:
         func_09D3D158_em75(p, 1);
-        r = (u8)func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x54), 1);
+        r = (u8)func_09AD9B50((UnkObj_A *)p, (u16)s->unk54, 1);
         if (arg1 == 1) {
             r = 0;
             p->unk204 += (1000.0f + p->unk5D4 - p->unk204) / (f32)p->unk414;
@@ -1679,7 +1620,7 @@ void func_09D2BA98_em75(Unk09AC46B0 *p, s32 arg1) {
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
 
 void func_09D2BC08_em75(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
     s32 v;
 
     switch (p->unk1D5) {
@@ -1689,24 +1630,24 @@ void func_09D2BC08_em75(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x5A, 0, 0);
         func_09D3D260_em75(p, 4);
-        q[0x18] = 0;
+        q->unk18 = 0;
         break;
     case 1:
         v = p->unk1F0;
         if (v != 0) {
             if (v < 0x8000) {
-                p->unk1F0 = v - *(s32 *)(q + 0x50);
+                p->unk1F0 = v - q->unk50;
             } else {
-                p->unk1F0 = v + *(s32 *)(q + 0x50);
+                p->unk1F0 = v + q->unk50;
             }
             p->unk1F0 = *(u16 *)&p->unk1F0;
         }
         v = p->unk1F8;
         if (v != 0) {
             if (v < 0x8000) {
-                p->unk1F8 = v - *(s32 *)(q + 0x58);
+                p->unk1F8 = v - q->unk58;
             } else {
-                p->unk1F8 = v + *(s32 *)(q + 0x58);
+                p->unk1F8 = v + q->unk58;
             }
             p->unk1F8 = *(u16 *)&p->unk1F8;
         }
@@ -1732,7 +1673,7 @@ void func_09D2BC08_em75(Unk09AC46B0 *p) {
 extern char D_09D58668_em75[];
 
 void func_09D2BDB8_em75(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1753,7 +1694,7 @@ void func_09D2BDB8_em75(Unk09AC46B0 *p) {
                 func_09AC5228((UnkObj_A *)p, 0xE, 0, 0);
             }
         }
-        *(u8 *)(s + 0x18) = 1;
+        s->unk18 = 1;
         break;
     case 1:
         if (p->unk1D7 == 0) {
@@ -1766,10 +1707,10 @@ void func_09D2BDB8_em75(Unk09AC46B0 *p) {
             p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
             p->unk76A = p->unk76A - p->unk1F4;
             func_09AD8880(p, 0x121, D_09D58668_em75);
-            *(s32 *)(s + 0x40) = p->unk1F0;
-            *(s32 *)(s + 0x44) = p->unk1F4;
-            *(s32 *)(s + 0x48) = 0;
-            func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+            s->unk40 = p->unk1F0;
+            s->unk44 = p->unk1F4;
+            s->unk48 = 0;
+            func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         }
         if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) <= 1000.0f ||
             --p->unk414 <= 0) {
@@ -1784,7 +1725,7 @@ void func_09D2BDB8_em75(Unk09AC46B0 *p) {
 }
 
 void func_09D2C000_em75(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BB69C_790 *q = (Unk089BB69C_790 *)p->unk790;
     s32 v;
 
     switch (p->unk1D5) {
@@ -1794,24 +1735,24 @@ void func_09D2C000_em75(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x5A, 0, 0);
         func_09D3D260_em75(p, 4);
-        q[0x18] = 0;
+        q->unk18 = 0;
         break;
     case 1:
         v = p->unk1F0;
         if (v != 0) {
             if (v < 0x8000) {
-                p->unk1F0 = v - *(s32 *)(q + 0x50);
+                p->unk1F0 = v - q->unk50;
             } else {
-                p->unk1F0 = v + *(s32 *)(q + 0x50);
+                p->unk1F0 = v + q->unk50;
             }
             p->unk1F0 = *(u16 *)&p->unk1F0;
         }
         v = p->unk1F8;
         if (v != 0) {
             if (v < 0x8000) {
-                p->unk1F8 = v - *(s32 *)(q + 0x58);
+                p->unk1F8 = v - q->unk58;
             } else {
-                p->unk1F8 = v + *(s32 *)(q + 0x58);
+                p->unk1F8 = v + q->unk58;
             }
             p->unk1F8 = *(u16 *)&p->unk1F8;
         }
@@ -1831,7 +1772,7 @@ void func_09D2C000_em75(Unk09AC46B0 *p) {
 }
 
 void func_09D2C168_em75(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1858,9 +1799,9 @@ void func_09D2C168_em75(Unk09AC46B0 *p) {
         }
         break;
     case 3:
-        *(s32 *)(s + 0x40) = 0;
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        *(s32 *)(s + 0x48) = 0;
+        s->unk40 = 0;
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
         func_09D3D158_em75(p, 0);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
@@ -1872,7 +1813,7 @@ void func_09D2C168_em75(Unk09AC46B0 *p) {
         break;
     case 4:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            *(u16 *)(s + 6) = 0x96;
+            s->unk6 = 0x96;
             p->unk1D5 += 1;
             func_09D26158_em75((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }
@@ -1884,7 +1825,7 @@ void func_09D2C168_em75(Unk09AC46B0 *p) {
 }
 
 void func_09D2C348_em75(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1894,15 +1835,15 @@ void func_09D2C348_em75(Unk09AC46B0 *p) {
         if (p->unk324 != 0x3F7) {
             func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         }
-        *(u8 *)(s + 0x18) = 0;
-        *(s32 *)(s + 0x40) = 0;
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        *(s32 *)(s + 0x48) = 0;
+        s->unk18 = 0;
+        s->unk40 = 0;
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
         func_08865E40((UnkObj_A *)p);
         p->unk244 = 20.0f;
         break;
     case 1:
-        func_09AC8CF8((UnkObj_A *)p, s + 0x40);
+        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
         if (--p->unk414 <= 0 ||
             p->unk204 > 1000.0f + p->unk5D4) {
             p->unk1D5 += 1;
@@ -1941,7 +1882,7 @@ void func_09D2C470_em75(Unk09AC46B0 *p) {
 #pragma optimize_for_size off
 
 void func_09D2C550_em75(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1950,11 +1891,11 @@ void func_09D2C550_em75(Unk09AC46B0 *p) {
         p->unk410 &= ~2;
         p->unk76A = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
         if ((s32)((u16)(p->unk76A - p->unk1F4) < 0x8000U) == 0) {
-            *(u8 *)(s + 0x1B) = 1;
+            s->unk1B = 1;
         } else {
-            *(u8 *)(s + 0x1B) = 0;
+            s->unk1B = 0;
         }
-        if (*(u8 *)(s + 0x1B) == 0) {
+        if (s->unk1B == 0) {
             func_09AC5228((UnkObj_A *)p, 0x67, 0, 0);
         } else {
             func_09AC5228((UnkObj_A *)p, 0x66, 0, 0);
@@ -1984,7 +1925,7 @@ static inline u8 in_frames(Unk09AC46B0 *p, f32 lo, f32 hi) {
 }
 
 void func_09D2C688_em75(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB69C_790 *s = (Unk089BB69C_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -1992,22 +1933,22 @@ void func_09D2C688_em75(Unk09AC46B0 *p) {
         p->unk280 = 0;
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x68, 0, 0);
-        *(s32 *)(s + 0x54) = 2730.0f * (p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f);
-        *(s32 *)(s + 0x40) = 0;
-        *(s32 *)(s + 0x44) = p->unk1F4;
-        *(s32 *)(s + 0x48) = 0;
+        s->unk54 = 2730.0f * (p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f);
+        s->unk40 = 0;
+        s->unk44 = p->unk1F4;
+        s->unk48 = 0;
         func_08865E40((UnkObj_A *)p);
         p->unk240 = 16.0f / 19.0f;
         p->unk244 = 0.0f;
         p->unk248 = -780.0f / 19.0f;
-        *(u8 *)(s + 9) = 1;
+        s->unk9 = 1;
         break;
     case 1:
         if (in_frames(p, 86.0f, 124.0f) == 1) {
-            func_09AC8DE0((UnkObj_A *)p, s + 0x40);
+            func_09AC8DE0((UnkObj_A *)p, (char *)&s->unk40);
         }
         if (in_frames(p, 100.0f, 124.0f) == 1) {
-            p->unk1F4 += *(s32 *)(s + 0x54);
+            p->unk1F4 += s->unk54;
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;

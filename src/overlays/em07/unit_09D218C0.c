@@ -1,5 +1,6 @@
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -13,16 +14,16 @@ extern s32 func_09ACB888(Unk09AC46B0 *self, s32 n, s32 a, s32 b, s32 c);
 extern s32 func_09ACB9C8(Unk09AC46B0 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 
 void func_09D218C0_em07(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BE7F0_790 *s = (Unk089BE7F0_790 *)p->unk790;
 
-    if (p->unk324 != *(s16 *)&p->unk790[8]) {
-        s[0xA] = 0;
-        *(s16 *)(s + 8) = p->unk324;
+    if (p->unk324 != ((Unk089BE7F0_790 *)p->unk790)->unk8) {
+        s->unkA = 0;
+        s->unk8 = p->unk324;
     }
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
-    switch (*(s16 *)(s + 8)) {
+    switch (s->unk8) {
     case 0x3e9:
         func_09ACB9C8(p, 0x1cc, 0x24c, 0x46, 0x25, 0x3, 0x0);
         func_09ACB888(p, 0xa0, 0x16, 0x30, 0xa);

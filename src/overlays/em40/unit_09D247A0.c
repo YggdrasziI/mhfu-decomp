@@ -3,6 +3,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -49,7 +50,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 void func_09D247A0_em40(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BB798_790 *q = (Unk089BB798_790 *)p->unk790;
     f32 d;
 
     switch (p->unk1D5) {
@@ -88,7 +89,7 @@ void func_09D247A0_em40(Unk09AC46B0 *p) {
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;
             p->unk1D5 += 1;
-            if (--*(s8 *)(q + 0x1A) <= 0) {
+            if (--q->unk1A <= 0) {
                 func_09D1CDC8_em40(p);
             } else {
                 func_09AD9508(p);

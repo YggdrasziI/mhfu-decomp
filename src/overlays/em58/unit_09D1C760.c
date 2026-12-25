@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1C760_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* em58 0x09D1C760: two-step action: start motion 2, then wait for the end flag
  * (+0xBC bit 0); the float at +0x204 is kept at or above +0x2CC. */
@@ -17,7 +18,7 @@ extern u8 func_09D1A530_em58(Unk09AC46B0 *o);
 extern void func_09D1B788_em58(Unk09AC46B0 *o);
 
 void func_09D1C760_em58(Unk09AC46B0 *o, s32 flag) {
-    u8 *sub = (u8 *)o + 0x790;
+    Unk089BEF04_790 *sub = (Unk089BEF04_790 *)o->unk790;
 
     switch (o->unk1D5) {
     case 0:
@@ -26,7 +27,7 @@ void func_09D1C760_em58(Unk09AC46B0 *o, s32 flag) {
         func_09AC5228(o, 2, 0, 0);
         func_09D1A200_em58(o, 0);
         if (flag != 0) {
-            sub[0x48] = 1;
+            sub->unk48 = 1;
         }
         break;
     case 1:

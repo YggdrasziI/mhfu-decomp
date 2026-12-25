@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D26010_em20.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D26010_em20 (em20.ovl, ULES01213)
  *
@@ -20,7 +21,7 @@ extern void func_08865E40(UnkObj_A *);
 extern void func_09D27448_em20(Unk09AC46B0 *);
 
 void func_09D26010_em20(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBA8C_790 *q = (Unk089BBA8C_790 *)p->unk790;
 
     ((char *)p)[0x4B6] = 2;
     switch (p->unk1D5) {
@@ -36,12 +37,12 @@ void func_09D26010_em20(Unk09AC46B0 *p) {
         *(s32 *)&p->unk250 = 0;
         *(s32 *)&p->unk254 = 0xC1200000;
         *(s32 *)&p->unk258 = 0;
-        *(s32 *)(q + 0x10) = 0;
-        *(s32 *)(q + 0x18) = 0;
+        q->unk10 = 0;
+        q->unk18 = 0;
         break;
     case 1:
-        *(s32 *)(q + 0x14) = p->unk1F4;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x10);
+        q->unk14 = p->unk1F4;
+        func_09AC8DE0((UnkObj_A *)p, (char *)&q->unk10);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
             p->unk204 = p->unk2CC;

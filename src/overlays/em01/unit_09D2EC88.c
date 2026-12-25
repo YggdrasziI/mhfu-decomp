@@ -3,79 +3,71 @@
  * Owns the jump table jtbl_09D45070_em01 (18 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-typedef struct Sub {
-    char pad00[0x64];
-    u8 b64;  /* 0x64 */
-    u8 b65;  /* 0x65 */
-    u8 b66;  /* 0x66 */
-    u8 b67;  /* 0x67 */
-    s16 h68; /* 0x68 */
-} Sub;
-
 extern void func_08865E40(UnkObj_A *);
 
 void func_09D2EC88_em01(Unk09AC46B0 *o, u8 a1) {
-    Sub *s = (Sub *)o->unk790;
+    Unk089BBE7C_790 *s = (Unk089BBE7C_790 *)o->unk790;
 
-    s->b64 = 0;
-    s->b65 = 0;
-    s->b66 = 0;
-    s->b67 = a1;
-    switch (s->b67) {
+    s->unk64 = 0;
+    s->unk65 = 0;
+    s->unk66 = 0;
+    s->unk67 = a1;
+    switch (s->unk67) {
     case 2:
     case 15:
-        s->b65 = 1;
-        s->h68 = 0x26;
+        s->unk65 = 1;
+        s->unk68 = 0x26;
         break;
     case 3:
-        s->b65 = 1;
-        s->h68 = 0x1E;
+        s->unk65 = 1;
+        s->unk68 = 0x1E;
         break;
     case 5:
-        s->b65 = 1;
-        s->b66 = 1;
-        s->h68 = 0x3C;
+        s->unk65 = 1;
+        s->unk66 = 1;
+        s->unk68 = 0x3C;
         break;
     case 8:
     case 14:
-        s->b65 = 1;
-        s->b66 = 1;
-        s->h68 = 0x4C;
+        s->unk65 = 1;
+        s->unk66 = 1;
+        s->unk68 = 0x4C;
         break;
     case 9:
-        s->b65 = 1;
-        s->b66 = 1;
-        s->h68 = 0;
+        s->unk65 = 1;
+        s->unk66 = 1;
+        s->unk68 = 0;
         break;
     case 10:
-        s->b65 = 1;
-        s->b66 = 1;
-        s->h68 = 0x5C;
+        s->unk65 = 1;
+        s->unk66 = 1;
+        s->unk68 = 0x5C;
         break;
     case 11:
-        s->b65 = 1;
-        s->h68 = 0;
+        s->unk65 = 1;
+        s->unk68 = 0;
         break;
     case 12:
-        s->b65 = 1;
-        s->h68 = 0x2C;
+        s->unk65 = 1;
+        s->unk68 = 0x2C;
         break;
     case 13:
-        s->b65 = 1;
-        s->h68 = 0;
+        s->unk65 = 1;
+        s->unk68 = 0;
         break;
     case 16:
-        s->b65 = 1;
-        s->h68 = 0x40;
+        s->unk65 = 1;
+        s->unk68 = 0x40;
         break;
     case 17:
-        s->b65 = 1;
-        s->h68 = 0x2C;
+        s->unk65 = 1;
+        s->unk68 = 0x2C;
         break;
     }
     func_08865E40((UnkObj_A *)o);

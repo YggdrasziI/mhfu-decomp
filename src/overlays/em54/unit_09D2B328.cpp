@@ -1,4 +1,5 @@
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
@@ -22,11 +23,6 @@ struct Ent {
     u8 b1;
     u8 b2;
     char pad3[5];
-};
-
-struct Sub {
-    char pad00[0x49];
-    s8 b49; /* 0x49 */
 };
 
 extern "C" {
@@ -144,7 +140,7 @@ static inline void setup(Unk09AC46B0 *p, u16 k) {
     }
 
 extern "C" void func_09D2B328_em54(Unk09AC46B0 *p) {
-    Sub *q = (Sub *)(p->unk790);
+    Unk089BECA0_790 *q = (Unk089BECA0_790 *)p->unk790;
     s32 out;
     s32 k;
     u8 i;
@@ -420,7 +416,7 @@ skip:
         func_09D2C380_em54(p);
         p->unk4B7 = 0;
     }
-    if (p->unk298 == 2 && q->b49 == 1) {
+    if (p->unk298 == 2 && (s8)q->unk49 == 1) {
         p->unk4C0 = 2;
     }
 }

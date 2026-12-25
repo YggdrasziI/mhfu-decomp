@@ -1,6 +1,7 @@
 /* func_09D28578_em20 (em20.ovl, ULES01213) */
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -56,7 +57,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09D28578_em20(Unk09AC46B0 *self) {
-    char *sub = self->unk790;
+    Unk089BBA8C_790 *sub = (Unk089BBA8C_790 *)self->unk790;
     u8 s;
 
     self->unk4B4 = 5;
@@ -145,12 +146,12 @@ void func_09D28578_em20(Unk09AC46B0 *self) {
         break;
     case 6: {
         f32 d;
-        *(u8 *)(sub + 0x38) = self->unk414 & 1;
+        sub->unk38 = self->unk414 & 1;
         d = dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0);
         if (--self->unk414 <= 0 || d <= 200.0f) {
             self->unk1D5++;
             func_09AC5228((UnkObj_A *)self, 0x33, 0, 0);
-            *(u8 *)(sub + 0x38) = 0;
+            sub->unk38 = 0;
             self->unk414 = 300;
         }
         break;

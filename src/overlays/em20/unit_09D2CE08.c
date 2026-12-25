@@ -5,6 +5,7 @@
  * each case schedules timed calls. */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -18,19 +19,19 @@ extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB520(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 
 void func_09D2CE08_em20(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BBA8C_790 *s = (Unk089BBA8C_790 *)p->unk790;
 
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
-    if (*(u8 *)(s + 0x30) == 0) {
-        (*(u8 *)(s + 0x30))++;
+    if (s->unk30 == 0) {
+        (s->unk30)++;
         return;
     }
-    if (p->unk324 != *(s16 *)(s + 0x32)) {
-        *(s16 *)(s + 0x32) = p->unk324;
+    if (p->unk324 != s->unk32) {
+        s->unk32 = p->unk324;
     }
-    switch (*(s16 *)(s + 0x32)) {
+    switch (s->unk32) {
     case 0x3e9:
     case 0x3ea:
         break;
@@ -349,7 +350,7 @@ void func_09D2CE08_em20(Unk09AC46B0 *p) {
         if (p->unk1E8 == 0x14 || p->unk1E8 == 0x27) {
             func_09ACB520(p, 0x4, 0x16, 0x0);
             func_09ACB520(p, 0x20, 0x20, 0x23);
-            if (*(u8 *)(s + 0x4B) == 1) {
+            if (s->unk4B == 1) {
                 func_09ACB520(p, 0x58, 0x38, 0x22);
                 func_09ACB520(p, 0x92, 0x38, 0x22);
                 func_09ACB520(p, 0xc6, 0x38, 0x22);
@@ -656,7 +657,7 @@ void func_09D2CE08_em20(Unk09AC46B0 *p) {
         func_09ACB520(p, 0xdc, 0x6, 0x14);
         func_09ACB520(p, 0xe0, 0x0, 0x1a);
         func_09ACB520(p, 0xfc, 0x0, 0x14);
-        if (*(u8 *)(s + 0x4B) == 1) {
+        if (s->unk4B == 1) {
             func_09ACB520(p, 0x78, 0x38, 0x22);
             func_09ACB520(p, 0x98, 0x38, 0x22);
             func_09ACB520(p, 0xba, 0x38, 0x22);

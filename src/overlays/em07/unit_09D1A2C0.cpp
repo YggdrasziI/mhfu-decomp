@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1A2C0_em07.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_camera.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -27,17 +28,6 @@ struct Ent {
     char pad3[5];
 };
 
-struct Sub {
-    u8 b00;
-    u8 b01;
-    s16 h02;
-    char pad04[0x10 - 0x4];
-    s16 h10;
-    s8 b12;
-    s8 b13;
-    u8 b14;
-};
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
@@ -60,22 +50,22 @@ extern void func_09D1E298_em07(Unk09AC46B0 *p);
 }
 
 extern "C" void func_09D1A2C0_em07(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BE7F0_790 *s = (Unk089BE7F0_790 *)p->unk790;
     s32 out;
     Vec buf;
     s32 i;
 
-    if (s->b12 != -1) {
+    if (s->unk12 != -1) {
         func_09D1E728_em07(p, &buf);
-        func_0886CE4C(D_08A62C7C, s->b12, &buf);
-        s->b13 = func_0886CDF8(D_08A62C7C, s->b12);
-        if (s->b13 <= 0) {
-            func_0886CE10(D_08A62C7C, s->b12);
-            s->b12 = -1;
+        func_0886CE4C(D_08A62C7C, s->unk12, &buf);
+        s->unk13 = func_0886CDF8(D_08A62C7C, s->unk12);
+        if (s->unk13 <= 0) {
+            func_0886CE10(D_08A62C7C, s->unk12);
+            s->unk12 = -1;
         }
     }
-    if (s->b14 != 0) {
-        s->h10++;
+    if (s->unk14 != 0) {
+        s->unk10++;
     }
     if (*(s8 *)&p->unk480 != 0) {
         (*(s8 *)&p->unk480)--;
@@ -83,10 +73,10 @@ extern "C" void func_09D1A2C0_em07(Unk09AC46B0 *p) {
             p->unk480 = 0;
         }
     }
-    if (s->h02 != 0 && p->unk298 != 6 && p->unk6DB != 0) {
-        s->h02--;
-        if (s->h02 <= 0) {
-            s->h02 = 0x96;
+    if (s->unk2 != 0 && p->unk298 != 6 && p->unk6DB != 0) {
+        s->unk2--;
+        if (s->unk2 <= 0) {
+            s->unk2 = 0x96;
             func_09ACD758(p, 2, 0, 0);
         }
     }

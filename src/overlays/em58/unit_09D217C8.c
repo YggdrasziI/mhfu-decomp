@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D217C8_em58.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /*
  * em58 overlay, func_09D217C8_em58: while the countdown at 0x7E8 runs, adds
@@ -13,14 +14,8 @@ typedef signed short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct {
-    u8 unk0[0x54];
-    f32 unk54;
-    s16 unk58;
-} Work790;
-
 void func_09D217C8_em58(UnkObj_A *self) {
-    Work790 *work = (Work790 *)(self->unk790);
+    Unk089BEF04_790 *work = (Unk089BEF04_790 *)self->unk790;
 
     if (work->unk58 > 0) {
         work->unk58--;

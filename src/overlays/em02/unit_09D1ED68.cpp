@@ -1,5 +1,6 @@
 /* func_09D1ED68_em02 (em02.ovl, ULES01213) */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -54,10 +55,10 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 void func_09D1ED68_em02(Unk09AC46B0 *o, s32 id, u8 a2) {
-    char *sub;
+    Unk089BE6B0_790 *sub;
     f32 d;
 
-    sub = o->unk790;
+    sub = (Unk089BE6B0_790 *)o->unk790;
     o->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 0: case 1: case 2: case 3: case 4: case 7: case 8:
@@ -80,14 +81,14 @@ void func_09D1ED68_em02(Unk09AC46B0 *o, s32 id, u8 a2) {
             o->vfunc_88(2, 0, 1);
             return;
         }
-        sub[0x1A] = 1;
+        sub->unk1A = 1;
         break;
     case 9:
         if (o->unk6DB != 0 && o->unk280 == 0) {
             o->vfunc_88(2, 0, 1);
             return;
         }
-        sub[0x1A] = 3;
+        sub->unk1A = 3;
         break;
     case 13: case 20:
         if (o->unk6DB != 0 && o->unk280 == 0) {
@@ -95,13 +96,13 @@ void func_09D1ED68_em02(Unk09AC46B0 *o, s32 id, u8 a2) {
             return;
         }
         if (o->unk50A == 0) {
-            sub[0x17] = 0;
-            *(f32 *)(sub + 0x10) = 100.0f;
+            sub->unk17 = 0;
+            sub->unk10 = 100.0f;
             o->unk414 = (o->unk322 % 120 + 180) / 2;
         } else {
-            sub[0x17] = 1;
+            sub->unk17 = 1;
             d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
-            *(f32 *)(sub + 0x10) = d;
+            sub->unk10 = d;
             o->unk414 = (s32)d / 7;
         }
         break;

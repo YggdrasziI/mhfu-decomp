@@ -6,6 +6,7 @@
  * over the key tables (same form as func_09D1AE80_em55). Offsets are raw. */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -46,7 +47,7 @@ void func_09D1AD68_em55(UnkObj_A *p) {
     Vec pos;
     Ent e;
     s8 mode;
-    char *s = p->unk790;
+    Unk089BEE08_790 *s = (Unk089BEE08_790 *)p->unk790;
     Key *k;
     s32 i;
     f32 *fp;
@@ -80,6 +81,6 @@ void func_09D1AD68_em55(UnkObj_A *p) {
         pos.y = p->unk2CC;
         e.kind = 2;
         e.count = k->count;
-        *(s8 *)(s + i + 0x26) = func_0886CC24(D_08A62C7C, &e, &pos);
+        s->unk26[i] = func_0886CC24(D_08A62C7C, &e, &pos);
     }
 }

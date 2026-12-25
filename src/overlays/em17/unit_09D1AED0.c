@@ -20,15 +20,9 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Sub {
-    char pad00[2];
-    s16 id; /* 0x2 */
-    char pad04[0x17];
-    u8 unk1B;
-} Sub;
-
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_records.h"
 
 extern Unk09C18FD0 *D_09C18FD0;
@@ -90,15 +84,15 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 #define NEAR(p) (*(f32 *)((p) + 0x204) <= *(f32 *)((p) + 0x2CC) + 1000.0f)
 
 void func_09D1AED0_em17(Unk09AC46B0 *p) {
-    Sub *s = (Sub *)(p->unk790);
+    Unk089BBB88_790 *s = (Unk089BBB88_790 *)p->unk790;
     Vec w;
     Vec v;
 
-    if (p->unk324 != s->id) {
-        s->id = p->unk324;
+    if (p->unk324 != s->unk2) {
+        s->unk2 = p->unk324;
     }
     s->unk1B = func_09C411A8(D_09D1A060, (Vec *)&p->unk200);
-    switch (s->id) {
+    switch (s->unk2) {
     case 0x3e9:
         break;
     case 0x3ea:
@@ -315,7 +309,7 @@ void func_09D1AED0_em17(Unk09AC46B0 *p) {
                 func_09B64AA0(D_09C18FD0, p, 0x1d);
             }
         }
-        if (s->id == 0x432) {
+        if (s->unk2 == 0x432) {
             if (func_08864348(&p->unk80, 0, 142.0f)) {
                 func_09C8A430((UnkObj_A *)p, 0x12, 0x81, 1.0f);
             }

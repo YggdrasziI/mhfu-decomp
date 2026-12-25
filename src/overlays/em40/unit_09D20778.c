@@ -3,6 +3,7 @@
  * Same code as func_09D1ED68_em01 (src/overlays/em01/unit_09D1ED68.c) with other symbols.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09D20778_em40 (em01.ovl, ULES01213) */
 typedef int s32;
@@ -16,7 +17,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1CDD8_em40(Unk09AC46B0 *, u8);
 
 void func_09D20778_em40(Unk09AC46B0 *p) {
-    char *s = p->unk790;
+    Unk089BB798_790 *s = (Unk089BB798_790 *)p->unk790;
 
     switch (p->unk1D5) {
     case 0:
@@ -27,7 +28,7 @@ void func_09D20778_em40(Unk09AC46B0 *p) {
         func_08865E64((UnkObj_A *)p);
         *(s32 *)&p->unk244 = 0;
         *(s32 *)&p->unk240 = 0;
-        *(u8 *)(s + 0x18) = 1;
+        s->unk18 = 1;
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {

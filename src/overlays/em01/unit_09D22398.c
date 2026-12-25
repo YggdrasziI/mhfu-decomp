@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D22398_em01.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -26,7 +27,7 @@ extern void func_09D2EC88_em01(Unk09AC46B0 *, u8);
 extern s32 func_09D2EFC8_em01(Unk09AC46B0 *);
 
 void func_09D22398_em01(Unk09AC46B0 *p) {
-    char *q = p->unk790;
+    Unk089BBE7C_790 *q = (Unk089BBE7C_790 *)p->unk790;
     u8 st = p->unk1D5;
 
     switch (st) {
@@ -40,7 +41,7 @@ void func_09D22398_em01(Unk09AC46B0 *p) {
     case 1:
         func_09D2A6F0_em01(p, 0x78, 0x20, 0x23);
         func_09D2EFC8_em01(p);
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(q + 0x54), 2);
+        func_09AD9B50((UnkObj_A *)p, (u16)q->unk54, 2);
         if (func_08864348(60.0f, &p->unk80, 0)) {
             p->unk1D5++;
             p->unk1D5++;
@@ -51,7 +52,7 @@ void func_09D22398_em01(Unk09AC46B0 *p) {
     case 2:
     case 3:
         func_09D2EFC8_em01(p);
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(q + 0x54), 2);
+        func_09AD9B50((UnkObj_A *)p, (u16)q->unk54, 2);
         if (func_08864348(6.0f, &p->unk80, 0)) {
             func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
             func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
@@ -64,7 +65,7 @@ void func_09D22398_em01(Unk09AC46B0 *p) {
         break;
     case 4:
         func_09D2EFC8_em01(p);
-        func_09AD9B50((UnkObj_A *)p, *(u16 *)(q + 0x54), 2);
+        func_09AD9B50((UnkObj_A *)p, (u16)q->unk54, 2);
         if (func_08864348(6.0f, &p->unk80, 1)) {
             func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
             func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
