@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B0AA18_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_quest.h"
 
 /* func_09B0AA18_game_task: calls func_09AC92B0_game_task(obj, 0, 0), then
@@ -21,15 +22,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Arg {
-    char pad00[0x30];
-    s32 w30; /* 0x30 */
-    s32 w34; /* 0x34 */
-    s32 w38; /* 0x38 */
-    char pad3C[0x82 - 0x3C];
-    u8 b82; /* 0x82 */
-};
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
@@ -43,7 +35,7 @@ s32 func_09AC93D8_game_task(Unk09AC46B0 *o);
 s32 func_09AC9558_game_task(Unk09AC46B0 *o);
 void func_09AC9608_game_task(Unk09AC46B0 *o);
 
-void func_09B0AA18_game_task(Unk09AC46B0 *o, Arg *a) {
+void func_09B0AA18_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *a) {
     u8 st;
 
     func_09AC92B0_game_task(o, 0, 0);
@@ -51,12 +43,12 @@ void func_09B0AA18_game_task(Unk09AC46B0 *o, Arg *a) {
     switch (st) {
     case 0:
         o->unk1D5 = st + 1;
-        a->b82 = 1;
+        a->unk82 = 1;
         func_0886AB7C(D_08A62C7C, o);
         func_09AC5228_game_task(o, 0x21, 0, 0);
-        a->w30 = 0;
-        a->w34 = (u16)(o->unk1F4 + 0x8000);
-        a->w38 = 0;
+        a->unk30 = 0;
+        a->unk34 = (u16)(o->unk1F4 + 0x8000);
+        a->unk38 = 0;
         func_08865E40(o);
         *(s32 *)&o->unk244 = 0x41BACCCD; /* 23.35f */
         *(s32 *)&o->unk248 = 0xC1D80000; /* -27.0f */
@@ -64,7 +56,7 @@ void func_09B0AA18_game_task(Unk09AC46B0 *o, Arg *a) {
         o->unk280 = 2;
         break;
     case 1:
-        func_09AC8DE0_game_task(o, &a->w30);
+        func_09AC8DE0_game_task(o, &a->unk30);
         if (o->unk204 <= o->unk2CC) {
             o->unk1D5++;
             o->unk280 = 0;

@@ -3,6 +3,7 @@
  */
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -24,11 +25,6 @@ typedef struct {
 typedef struct {
     Vec r[4];
 } Mtx;
-
-typedef struct Sub {
-    char pad00[2];
-    s16 id; /* 0x2 */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
@@ -124,12 +120,12 @@ static inline u8 window(char *p, f32 a, f32 b) {
 
 #define NEAR(p) (*(f32 *)((p) + 0x204) <= *(f32 *)((p) + 0x2CC) + 1000.0f)
 
-void func_09D36D08_em75(char *p, Sub *s) {
+void func_09D36D08_em75(char *p, Unk089BB69C_790 *s) {
     Vec v;
     Vec w;
     Mtx m;
 
-    switch (s->id) {
+    switch (s->unk2) {
     case 0x3ea:
         if (func_08864348((UnkObj_A_80 *)(p + 0x80), 0, 16.0f)) {
             func_09B661E8(D_09C18FD0, p, 0xb);

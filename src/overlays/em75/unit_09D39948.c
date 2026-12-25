@@ -4,6 +4,7 @@
 #include "unk_files.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 /* func_09D39948_em75: per-animation frame events. Dispatches on the animation
@@ -21,11 +22,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-typedef struct Sub {
-    char pad00[2];
-    s16 id; /* 0x2 */
-} Sub;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -129,13 +125,13 @@ static inline UnkObj_A_70 *tbl_19A20(Unk09D19760 *g, u8 idx) {
 #define AT(t) func_08864348((UnkObj_A_80 *)(p + 0x80), 0, t)
 #define AT1(t) ((u8)func_08864348((UnkObj_A_80 *)(p + 0x80), 0, t) == 1)
 
-void func_09D39948_em75(char *p, Sub *s) {
+void func_09D39948_em75(char *p, Unk089BB69C_790 *s) {
     Vec v;
     Vec w;
     Vec ang;
     Vec scl;
 
-    switch (s->id) {
+    switch (s->unk2) {
     case 0x3ea:
         if (flag20(p) == 1 && AT1(84.0f)) {
             func_09D3C058_em75((UnkObj_A *)p);

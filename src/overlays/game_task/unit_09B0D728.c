@@ -3,6 +3,7 @@
  * Owns the jump table jtbl_09C0DF68_game_task (12 words, .rodata).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
@@ -20,7 +21,7 @@ extern void func_09B0D0C8_game_task(Unk09AC46B0 *o);
 extern void func_09B0D3E8_game_task(Unk09AC46B0 *o);
 
 /* func_09B0D728_game_task: dispatches on the state byte at +0x299. */
-void func_09B0D728_game_task(Unk09AC46B0 *o, int arg1) {
+void func_09B0D728_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *arg1) {
     switch (o->unk299) {
     case 0: func_09B0C898_game_task(); break;
     case 1: func_09B0C8A0_game_task(); break;

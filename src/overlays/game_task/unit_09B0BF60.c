@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B0BF60_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B0BF60_game_task (game_task.ovl, ULES01213): two-state step on
  * the byte at 0x1D5: state 0 advances it and applies id 9 with
@@ -17,7 +18,7 @@ typedef unsigned short u16;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
-void func_09B0BF60_game_task(Unk09AC46B0 *o, s32 arg1) {
+void func_09B0BF60_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *arg1) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 = o->unk1D5 + 1;

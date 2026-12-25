@@ -3,6 +3,7 @@
  * Owns jump table jtbl_09C0E8D0_game_task (0x59 words, cases 1001..1089).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_sound.h"
 
 typedef unsigned char u8;
@@ -15,8 +16,8 @@ extern s32 func_09ACB520_game_task(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 extern s32 func_09ACB888_game_task(Unk09AC46B0 *self, s32 n, s32 a, s32 b, s32 c);
 
 
-void func_09B29180_game_task(Unk09AC46B0 *p, char *q) {
-    switch (*(short *)(q + 6)) {
+void func_09B29180_game_task(Unk09AC46B0 *p, Unk089BCB48_790 *q) {
+    switch (q->unk6) {
     case 1001:
         func_09ACB888_game_task(p, 4, func_0888553C(D_08A62D8C, 0x3c, 6, 0x3d, 2), 0xe, 5);
         func_09ACB888_game_task(p, 0x22, func_0888553C(D_08A62D8C, 0x3e, 6, 0x3c, 2), 0xe, 5);

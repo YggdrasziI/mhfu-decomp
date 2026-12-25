@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B086A8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B086A8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -16,7 +17,7 @@ static inline u8 test_bit(Unk09AC46B0 *o) {
     return (o->unk80.unk10[0].unk2C & 1) != 0;
 }
 
-void func_09B086A8_game_task(Unk09AC46B0 *o, s32 arg1) {
+void func_09B086A8_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *arg1) {
     u8 s = o->unk1D5;
     switch (s) {
     case 0:

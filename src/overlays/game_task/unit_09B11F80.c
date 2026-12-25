@@ -12,8 +12,8 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern s32 func_09B11D98_game_task(Unk09AC46B0 *self);
-extern u8 func_09B11DA0_game_task(Unk09AC46B0 *self, char *sub);
-extern u8 func_09B11E90_game_task(Unk09AC46B0 *self, char *sub);
+extern u8 func_09B11DA0_game_task(Unk09AC46B0 *self, Unk089BC854_790 *sub);
+extern u8 func_09B11E90_game_task(Unk09AC46B0 *self, Unk089BC854_790 *sub);
 extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
 
 u8 func_09B11F80_game_task(Unk09AC46B0 *self) {
@@ -24,10 +24,10 @@ u8 func_09B11F80_game_task(Unk09AC46B0 *self) {
         r = func_09B11D98_game_task(self);
     }
     if (sub->unk41) {
-        r |= func_09B11DA0_game_task(self, (char *)sub);
+        r |= func_09B11DA0_game_task(self, sub);
     }
     if (sub->unk42) {
-        r |= func_09B11E90_game_task(self, (char *)sub);
+        r |= func_09B11E90_game_task(self, sub);
     }
     sub->unk44 += (s16)self->unk80.unk10[0].unk4;
     if (self->unk280 == 2) {

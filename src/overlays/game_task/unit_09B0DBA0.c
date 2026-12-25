@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B0DBA0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -20,7 +21,7 @@ static inline s32 is_busy(Unk09AC46B0 *o)
     return (o->unk80.unk10[0].unk2C & 1) ? 1 : 0;
 }
 
-void func_09B0DBA0_game_task(Unk09AC46B0 *o, char *s)
+void func_09B0DBA0_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *s)
 {
     u8 st;
 
@@ -37,15 +38,15 @@ void func_09B0DBA0_game_task(Unk09AC46B0 *o, char *s)
         o->unk248 = 50.0f;
         o->unk254 = -4.0f;
         o->unk258 = -0.5f;
-        *(s32 *)(s + 0x30) = 0;
-        *(s32 *)(s + 0x38) = 0;
+        s->unk30 = 0;
+        s->unk38 = 0;
         o->unk230 = 0xFF;
         break;
     case 1:
         if (func_08864408(10.0f, &o->unk80, 0)) {
             o->unk280 = 2;
-            *(s32 *)(s + 0x34) = o->unk1F4;
-            func_09AC8DE0_game_task((UnkObj_A *)o, s + 0x30);
+            s->unk34 = o->unk1F4;
+            func_09AC8DE0_game_task((UnkObj_A *)o, (char *)&s->unk30);
         }
         if (o->unk244 < -50.0f) {
             o->unk244 = -50.0f;

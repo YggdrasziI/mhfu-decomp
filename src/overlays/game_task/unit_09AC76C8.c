@@ -45,9 +45,9 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-s32 func_09AC76C8_game_task(Unk09AC46B0 *self, char *other) {
+s32 func_09AC76C8_game_task(Unk09AC46B0 *self, Unk09C121B0_0 *other) {
     s8 i;
-    char *e;
+    Unk09C121B0_0 *e;
     u8 k;
     f32 d;
 
@@ -58,17 +58,17 @@ s32 func_09AC76C8_game_task(Unk09AC46B0 *self, char *other) {
         return 0;
     }
     for (i = 0; i < 32; i++) {
-        e = ((char **)D_09C121B0_game_task)[i];
+        e = D_09C121B0_game_task->unk0[i];
         if (e == 0) {
             continue;
         }
         if (e == other) {
             continue;
         }
-        if (*(u16 *)(e + 0x18) != self->unk29A) {
+        if (e->unk18 != self->unk29A) {
             continue;
         }
-        switch (*(u8 *)(e + 0x16)) {
+        switch (e->unk16) {
         case 0:
             k = self->unk1E8;
             if (k != 16 && k != 35 && k != 27) {
@@ -100,8 +100,8 @@ s32 func_09AC76C8_game_task(Unk09AC46B0 *self, char *other) {
             break;
         }
         dist3((Vec *)&self->unk200, (Vec *)e, &d);
-        if (*(f32 *)(e + 0x10) >= d) {
-            vec_set((Vec *)((char *)self + 0x5E0), *(f32 *)(e + 0), *(f32 *)(e + 4), *(f32 *)(e + 8), 0.0f);
+        if (e->unk10 >= d) {
+            vec_set((Vec *)((char *)self + 0x5E0), e->unk0, e->unk4, e->unk8, 0.0f);
             return 1;
         }
     }

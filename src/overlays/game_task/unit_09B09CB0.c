@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B09CB0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -21,7 +22,7 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 #define KEY(k) func_08864348(&p->unk80, 0, k)
 
-void func_09B09CB0_game_task(Unk09AC46B0 *p, s32 a1, s32 mode) {
+void func_09B09CB0_game_task(Unk09AC46B0 *p, Unk089BC65C_790 *a1, s32 mode) {
     u8 st;
 
     st = p->unk1D5;

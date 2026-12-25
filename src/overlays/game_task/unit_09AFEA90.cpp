@@ -60,9 +60,9 @@ extern u16 D_09CE5220[];
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09AFE9B8_game_task(Unk09AC46B0 *p);
 extern void func_09AFE970_game_task(Unk09AC46B0 *p, u8 k);
-extern s32 func_09AC76C8_game_task(Unk09AC46B0 *p, Vec *v);
-extern void func_09AB3460_game_task(Unk09C121B0 *s, Vec *v);
-extern s32 func_09AB34A0_game_task(Unk09C121B0 *s, Vec *v);
+extern s32 func_09AC76C8_game_task(Unk09AC46B0 *p, Unk09C121B0_0 *v);
+extern void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *v);
+extern s32 func_09AB34A0_game_task(Unk09C121B0 *s, Unk09C121B0_0 *v);
 extern s32 func_09AC9810_game_task(Unk09AC46B0 *p);
 extern s32 func_09AC7908_game_task(Unk09AC46B0 *p, s32 *out);
 extern void func_09AC9A20_game_task(Unk09AC46B0 *p);
@@ -148,7 +148,7 @@ extern "C" void func_09AFEA90_game_task(Unk09AC46B0 *p) {
     near = 0;
     done = 0;
     func_09AFE9B8_game_task(p);
-    r = (u8)func_09AC76C8_game_task(p, (Vec *)&s->unk30);
+    r = (u8)func_09AC76C8_game_task(p, &s->unk30);
     if (s->unk50 == 0 && r != 0) {
         p->unk4BB |= 4;
         s->unk50 = 2;
@@ -157,7 +157,7 @@ extern "C" void func_09AFEA90_game_task(Unk09AC46B0 *p) {
         }
     }
     if (s->unk50 == 1) {
-        func_09AB3460_game_task(D_09C121B0_game_task, (Vec *)&s->unk30);
+        func_09AB3460_game_task(D_09C121B0_game_task, &s->unk30);
         s->unk50 = 2;
     }
     if (p->unk544 != 1) {
@@ -272,10 +272,10 @@ extern "C" void func_09AFEA90_game_task(Unk09AC46B0 *p) {
             }
             if (s->unk50 == 0) {
                 vec_set((Vec *)&s->unk30, p->unk200, p->unk204, p->unk208, 0.0f);
-                s->unk40 = 2000.0f;
-                s->unk48 = p->unk29A;
-                s->unk46 = 2;
-                func_09AB34A0_game_task(D_09C121B0_game_task, (Vec *)&s->unk30);
+                s->unk30.unk10 = 2000.0f;
+                s->unk30.unk18 = p->unk29A;
+                s->unk30.unk16 = 2;
+                func_09AB34A0_game_task(D_09C121B0_game_task, &s->unk30);
                 s->unk50 = 1;
             }
         }

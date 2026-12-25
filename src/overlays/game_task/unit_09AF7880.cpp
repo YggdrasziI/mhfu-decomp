@@ -31,9 +31,9 @@ extern u16 D_09CE5220[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern void func_09AD37F8_game_task(Unk09AC46B0 *o, s16 n);
-extern s32 func_09AC76C8_game_task(Unk09AC46B0 *o, char *other);
+extern s32 func_09AC76C8_game_task(Unk09AC46B0 *o, Unk09C121B0_0 *other);
 extern s32 func_09AC9640_game_task(Unk09AC46B0 *o, u8 flag);
-extern void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
+extern void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *id);
 extern s32 func_09AC7908_game_task(Unk09AC46B0 *p, s32 *out);
 extern u8 func_08865CB8(Unk09AC46B0 *, s32, s32);
 extern void func_09AD3B10_game_task(Unk09AC46B0 *p, s32 a1);
@@ -41,7 +41,7 @@ extern void func_09AC9A20_game_task(Unk09AC46B0 *p);
 extern void func_09AC9A58_game_task(Unk09AC46B0 *p);
 extern void func_09ACC558_game_task(Unk09AC46B0 *p);
 extern void func_09AD8550_game_task(Unk09AC46B0 *p);
-extern s32 func_09AB34A0_game_task(Unk09C121B0 *list, char *item);
+extern s32 func_09AB34A0_game_task(Unk09C121B0 *list, Unk09C121B0_0 *item);
 extern void func_09AD8278_game_task(Unk09AC46B0 *p);
 extern void func_09AD8248_game_task(Unk09AC46B0 *p);
 extern void func_09AF7EF0_game_task(Unk09AC46B0 *p);
@@ -113,7 +113,7 @@ void func_09AF7880_game_task(Unk09AC46B0 *o) {
     if (b->unk4B9 == 1 && (s32)((b->unk638 & 0x20) != 0) == 1) {
         func_09AD37F8_game_task(o, b->unk570 / 1800);
     }
-    r = (u8)func_09AC76C8_game_task(o, (char *)&p->unk20);
+    r = (u8)func_09AC76C8_game_task(o, &p->unk20);
     if (p->unk5B == 0 && b->unk280 == 0 && b->unk4B9 == 0 &&
         r != 0 && func_09AC9640_game_task(o, 4) == 0) {
         b->unk4BB |= 4;
@@ -121,7 +121,7 @@ void func_09AF7880_game_task(Unk09AC46B0 *o) {
         b->unk4B6 = 1;
     }
     if (p->unk5B == 1) {
-        func_09AB3460_game_task(D_09C121B0_game_task, (char *)&p->unk20);
+        func_09AB3460_game_task(D_09C121B0_game_task, &p->unk20);
         p->unk5B = 2;
     }
     st = (u8)func_09AC7908_game_task(o, &out);
@@ -197,10 +197,10 @@ void func_09AF7880_game_task(Unk09AC46B0 *o) {
         if (p->unk5B == 0) {
             vec_set((Vec *)&p->unk20, b->unk200, b->unk204,
                     b->unk208, 1.0f);
-            p->unk30 = 0x453B8000; /* 3000.0f */
-            p->unk38 = b->unk29A;
-            p->unk36 = 1;
-            func_09AB34A0_game_task(D_09C121B0_game_task, (char *)&p->unk20);
+            p->unk20.unk10 = 3000.0f;
+            p->unk20.unk18 = b->unk29A;
+            p->unk20.unk16 = 1;
+            func_09AB34A0_game_task(D_09C121B0_game_task, &p->unk20);
             p->unk5B = 1;
         }
     }

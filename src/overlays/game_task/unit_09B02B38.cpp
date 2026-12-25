@@ -26,7 +26,7 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 void func_0886AB7C(Unk08A62C7C *, Unk09AC46B0 *o);
 s32 func_088966C0(Unk089CBBEC *, u16);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
-void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
+void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *id);
 
 void func_09B02B38_game_task(Unk09AC46B0 *o) {
     Unk089BC560_790 *p;
@@ -49,7 +49,7 @@ void func_09B02B38_game_task(Unk09AC46B0 *o) {
         o->unk230 = (u32)(255.0f * ((f32)o->unk414 / 100.0f));
         if (o->unk414 <= 0) {
             if (((u8 *)p)[0x50] == 1) {
-                func_09AB3460_game_task(D_09C121B0_game_task, (char *)&p->unk30);
+                func_09AB3460_game_task(D_09C121B0_game_task, &p->unk30);
                 p->unk50 = 0;
             }
             o->unk638 &= ~0x8000;

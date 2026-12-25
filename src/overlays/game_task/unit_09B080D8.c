@@ -4,6 +4,7 @@
  */
 #include "unk_monsters.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B080D8_game_task (game_task.ovl, ULES01213)
  *
@@ -25,8 +26,8 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern s32 func_09AB34A0_game_task(Unk09C121B0 *list, char *item);
-extern void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
+extern s32 func_09AB34A0_game_task(Unk09C121B0 *list, Unk09C121B0_0 *item);
+extern void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *id);
 extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -47,7 +48,7 @@ static inline u8 flag_bc(Unk09AC46B0 *o) {
     return (o->unk80.unk10[0].unk2C & 1) != 0;
 }
 
-void func_09B080D8_game_task(Unk09AC46B0 *o, char *s) {
+void func_09B080D8_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *s) {
     u8 st = o->unk1D5;
 
     switch (st) {
@@ -57,18 +58,18 @@ void func_09B080D8_game_task(Unk09AC46B0 *o, char *s) {
         break;
     case 1:
         if (func_08864408(40.0f, &o->unk80, 0)) {
-            vec_set((Vec *)(s + 0x40), o->unk200, o->unk204,
+            vec_set((Vec *)&s->unk40, o->unk200, o->unk204,
                     o->unk208, 1.0f);
-            *(s32 *)(s + 0x50) = 0x447A0000; /* 1000.0f */
-            *(u16 *)(s + 0x58) = o->unk29A;
-            *(u8 *)(s + 0x56) = 0;
-            func_09AB34A0_game_task(D_09C121B0_game_task, s + 0x40);
-            *(u8 *)(s + 0x6E) = 1;
+            s->unk40.unk10 = 1000.0f;
+            s->unk40.unk18 = o->unk29A;
+            s->unk40.unk16 = 0;
+            func_09AB34A0_game_task(D_09C121B0_game_task, &s->unk40);
+            s->unk6E = 1;
         }
         if (!flag_bc(o)) {
-            if (*(u8 *)(s + 0x6E) != 0) {
-                func_09AB3460_game_task(D_09C121B0_game_task, s + 0x40);
-                *(u8 *)(s + 0x6E) = 0;
+            if (s->unk6E != 0) {
+                func_09AB3460_game_task(D_09C121B0_game_task, &s->unk40);
+                s->unk6E = 0;
             }
             func_09B0DDC8_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
         }

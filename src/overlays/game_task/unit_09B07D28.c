@@ -3,19 +3,20 @@
  * Owns the jump table jtbl_09C0DD70_game_task (8 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
-extern void func_09B07DF0_game_task(Unk09AC46B0 *, int);
-extern void func_09B0BC50_game_task(Unk09AC46B0 *, int);
-extern void func_09B0C0B8_game_task(Unk09AC46B0 *, int);
-extern void func_09B087D0_game_task(Unk09AC46B0 *, int);
-extern void func_09B09DB0_game_task(Unk09AC46B0 *, int);
-extern void func_09B0A6A0_game_task(Unk09AC46B0 *, int);
-extern void func_09B0D728_game_task(Unk09AC46B0 *, int);
-extern void func_09B0DD60_game_task(Unk09AC46B0 *, int);
+extern void func_09B07DF0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B0BC50_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B0C0B8_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B087D0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B09DB0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B0A6A0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B0D728_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B0DD60_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
 
-void func_09B07D28_game_task(Unk09AC46B0 *self, int arg1) {
+void func_09B07D28_game_task(Unk09AC46B0 *self, Unk089BC65C_790 *arg1) {
     self->unk460 = self->unk298;
     self->unk461 = self->unk299;
     switch (self->unk298) {

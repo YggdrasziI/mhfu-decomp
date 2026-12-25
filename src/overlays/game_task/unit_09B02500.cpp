@@ -45,7 +45,7 @@ u8 func_08864348(f32, UnkObj_A_80 *, s32);
 s32 func_09AC93D8_game_task(Unk09AC46B0 *o);
 s32 func_09AC9558_game_task(Unk09AC46B0 *o);
 void func_09AC9608_game_task(Unk09AC46B0 *o);
-void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
+void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *id);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -177,7 +177,7 @@ void func_09B02500_game_task(Unk09AC46B0 *o, s32 flag) {
         }
         if (o->unk414 <= 0) {
             if (s->unk50 == 1) {
-                func_09AB3460_game_task(D_09C121B0_game_task, (char *)&s->unk30);
+                func_09AB3460_game_task(D_09C121B0_game_task, &s->unk30);
                 s->unk50 = 0;
             }
             o->unk638 &= ~0x8000;

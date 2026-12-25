@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B09158_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -27,7 +28,7 @@ static inline u8 is_flag(Unk09AC46B0 *o) {
     return (o->unk80.unk10[0].unk2C & 1) != 0;
 }
 
-void func_09B09158_game_task(Unk09AC46B0 *o, s32 *q) {
+void func_09B09158_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *q) {
     s32 done = 0;
 
     switch (o->unk1D5) {
@@ -39,12 +40,12 @@ void func_09B09158_game_task(Unk09AC46B0 *o, s32 *q) {
         o->unk254 = -20.0f;
         o->unk248 = 25.0f;
         o->unk258 = -3.0f;
-        q[0] = 0;
-        q[1] = 0;
-        q[2] = 0;
-        q[4] = 0;
-        q[5] = 0;
-        q[6] = 0;
+        q->unk0 = 0;
+        q->unk4 = 0;
+        q->unk8 = 0;
+        q->unk10 = 0;
+        q->unk14 = 0;
+        q->unk18 = 0;
         break;
     case 1:
         if (func_08864348(40.0f, &o->unk80, 0)) {
@@ -63,18 +64,18 @@ void func_09B09158_game_task(Unk09AC46B0 *o, s32 *q) {
         }
         if (func_08864408(22.0f, &o->unk80, 0)) {
             o->unk280 = 2;
-            q[0xC] = 0;
-            q[0xD] = o->unk1F4;
-            q[0xE] = 0;
+            q->unk30 = 0;
+            q->unk34 = o->unk1F4;
+            q->unk38 = 0;
             done = 1;
             if (o->unk278 & 0xF000000F) {
-                *(f32 *)&q[2] = o->unk248;
+                *(f32 *)(s32 *)&q->unk8 = o->unk248;
                 *(s32 *)&o->unk248 = 0;
             }
-            func_09AC8DE0_game_task((UnkObj_A *)o, q + 0xC);
-            if (*(f32 *)&q[2] != 0.0f) {
-                o->unk248 = *(f32 *)&q[2];
-                *(f32 *)&q[2] = 0.0f;
+            func_09AC8DE0_game_task((UnkObj_A *)o, (s32 *)&q->unk30);
+            if (*(f32 *)(s32 *)&q->unk8 != 0.0f) {
+                o->unk248 = *(f32 *)(s32 *)&q->unk8;
+                *(f32 *)(s32 *)&q->unk8 = 0.0f;
             }
             if (o->unk248 < 10.0f) {
                 o->unk248 = 10.0f;

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B11DA0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B11DA0_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -16,20 +17,20 @@ typedef struct Point {
 
 extern Point *D_09BDB818_game_task[];
 
-u8 func_09B11DA0_game_task(Unk09AC46B0 *self, char *obj) {
+u8 func_09B11DA0_game_task(Unk09AC46B0 *self, Unk089BC854_790 *obj) {
     u8 ret;
     Point *tbl;
     f32 t;
     s32 i;
     Point *p;
 
-    tbl = D_09BDB818_game_task[*(u8 *)(obj + 0x43)];
+    tbl = D_09BDB818_game_task[obj->unk43];
     ret = 0;
     if (tbl == 0) {
         return ret;
     }
     {
-        t = (f32)*(s16 *)(obj + 0x44);
+        t = (f32)obj->unk44;
         if (t == 0.0f || t == 1.0f) {
             self->unk244 = tbl[0].y;
         } else {

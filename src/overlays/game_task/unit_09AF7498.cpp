@@ -19,7 +19,7 @@ extern s32 func_09AC92B0_game_task(Unk09AC46B0 *, u8, s16);
 extern void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AF4558_game_task(Unk09AC46B0 *o, Unk089BC368_790 *p);
 extern void func_0886AB7C(Unk08A62C7C *, Unk09AC46B0 *o);
-extern void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
+extern void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *id);
 extern void func_09AD7868_game_task(Unk09AC46B0 *o, float *p);
 
 void func_09AF7498_game_task(Unk09AC46B0 *o);
@@ -55,7 +55,7 @@ void func_09AF7498_game_task(Unk09AC46B0 *o) {
     case 3:
         if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             if (s->unk5B == 1) {
-                func_09AB3460_game_task(D_09C121B0_game_task, (char *)&s->unk20);
+                func_09AB3460_game_task(D_09C121B0_game_task, &s->unk20);
                 s->unk5B = 2;
             }
             o->unk638 &= ~0x8000;

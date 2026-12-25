@@ -4,26 +4,13 @@
  * Obj and Work are placeholder layouts; field names are their offsets.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Work {
-    s32 f00;
-    s32 f04;
-    f32 f08;
-    s32 f0C;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    u8 pad1C[0x30 - 0x1C];
-    s32 f30;
-    s32 f34;
-    s32 f38;
-} Work;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
@@ -41,7 +28,7 @@ static inline u8 test_bit0(Unk09AC46B0 *p)
     return (p->unk80.unk10[0].unk2C & 1) ? 1 : 0;
 }
 
-void func_09B094B0_game_task(Unk09AC46B0 *p, Work *w)
+void func_09B094B0_game_task(Unk09AC46B0 *p, Unk089BC65C_790 *w)
 {
     s32 hit = 0;
 
@@ -54,12 +41,12 @@ void func_09B094B0_game_task(Unk09AC46B0 *p, Work *w)
         p->unk254 = -10.0f;
         p->unk248 = 50.0f;
         p->unk258 = -1.5f;
-        w->f00 = 0;
-        w->f04 = 0;
-        w->f08 = 0.0f;
-        w->f10 = 0;
-        w->f14 = 0;
-        w->f18 = 0;
+        w->unk0 = 0;
+        w->unk4 = 0;
+        w->unk8 = 0.0f;
+        w->unk10 = 0;
+        w->unk14 = 0;
+        w->unk18 = 0;
         break;
     case 1:
         if (func_08864348(&p->unk80, 0, 40.0f)) {
@@ -67,18 +54,18 @@ void func_09B094B0_game_task(Unk09AC46B0 *p, Work *w)
         }
         if (func_08864408(&p->unk80, 0, 22.0f)) {
             p->unk280 = 2;
-            w->f30 = 0;
-            w->f34 = p->unk1F4;
-            w->f38 = 0;
+            w->unk30 = 0;
+            w->unk34 = p->unk1F4;
+            w->unk38 = 0;
             hit = 1;
             if (p->unk278 & 0xF000000F) {
-                w->f08 = p->unk248;
+                w->unk8 = p->unk248;
                 p->unk248 = 0.0f;
             }
-            func_09AC8DE0_game_task((UnkObj_A *)p, &w->f30);
-            if (w->f08 != 0.0f) {
-                p->unk248 = w->f08;
-                w->f08 = 0.0f;
+            func_09AC8DE0_game_task((UnkObj_A *)p, &w->unk30);
+            if (w->unk8 != 0.0f) {
+                p->unk248 = w->unk8;
+                w->unk8 = 0.0f;
             }
             if (p->unk248 < 10.0f) {
                 p->unk248 = 10.0f;

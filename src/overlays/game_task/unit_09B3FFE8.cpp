@@ -6,6 +6,8 @@
  * device, not evidence of the original source.
  */
 #include "unk_objects.h"
+#include "unk_monsters.h"
+#include "unk_monsters.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -49,7 +51,7 @@ extern void func_09AD50E8_game_task(Unk09AC46B0 *p);
 extern void func_09AD4FC0_game_task(Unk09AC46B0 *p, u16 a, u16 b);
 extern u8 func_09B32860_game_task(Unk09AC46B0 *p);
 extern void func_09B31A10_game_task(Unk09AC46B0 *p, s32 a1, s32 a2);
-extern s32 func_09AC76C8_game_task(Unk09AC46B0 *p, char *other);
+extern s32 func_09AC76C8_game_task(Unk09AC46B0 *p, Unk09C121B0_0 *other);
 extern s32 func_09AC9640_game_task(Unk09AC46B0 *p, u8 flag);
 extern u8 func_09B44A38_game_task(Unk09AC46B0 *p);
 extern void func_09B44A70_game_task(Unk09AC46B0 *p, s32 a1);
@@ -205,7 +207,7 @@ extern "C" void func_09B3FFE8_game_task(Unk09AC46B0 *p) {
         p->unk4B4 = 0;
     }
     if (p->unk1E8 == 0x3D) {
-        near = (u8)func_09AC76C8_game_task(p, q->pad00 + 0x20);
+        near = (u8)func_09AC76C8_game_task(p, (Unk09C121B0_0 *) ((Unk09C121B0_0 *) (q->pad00 + 0x20)));
         if (p->unk4B4 == 0 && p->unk523 == 0 && near != 0 && func_09AC9640_game_task(p, 4) == 0) {
             p->unk4BB |= 4;
             p->unk4B5 = 1;

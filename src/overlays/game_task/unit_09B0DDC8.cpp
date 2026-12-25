@@ -65,7 +65,7 @@ extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
+extern void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *id);
 extern void func_09B0E008_game_task(Unk09AC46B0 *p, s32 a, u8 b);
 extern void func_09B0E188_game_task(Unk09AC46B0 *p, s32 a, u8 b);
 extern void func_09B0E220_game_task(Unk09AC46B0 *p, s32 a, u8 b);
@@ -98,7 +98,7 @@ void func_09B0DE58_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
     Unk089BC65C_790 *s = (Unk089BC65C_790 *)p->unk790;
 
     if (((Unk089BC65C_790 *)p->unk790)->unk6E != 0) {
-        func_09AB3460_game_task(D_09C121B0_game_task, (char *)s + 0x40);
+        func_09AB3460_game_task(D_09C121B0_game_task, &s->unk40);
         s->unk6E = 0;
     }
     switch ((u16)a1) {

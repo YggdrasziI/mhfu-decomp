@@ -3,11 +3,26 @@
 
 #include "unk_objects.h"
 
+/* Element of the first list of Unk09C121B0, held by the part of some kinds (unk_kinds.h). func_09AC76C8_game_task looks for
+ * one in the area of a monster, made by another monster of the same family (role read from the code). */
+typedef struct Unk09C121B0_0 {
+    /* 0x0 */ float unk0; /* position, a vector */
+    /* 0x4 */ float unk4;
+    /* 0x8 */ float unk8;
+    /* 0xC */ float unkC;
+    /* 0x10 */ float unk10; /* distance */
+    char pad14[0x2];
+    /* 0x16 */ unsigned char unk16; /* family of kinds */
+    char pad17[0x1];
+    /* 0x18 */ unsigned short unk18; /* area, UnkObj_A.unk29A */
+    char pad1A[0x2];
+} Unk09C121B0_0;
+
 /* Object of D_09C121B0 of game_task.ovl, the characters of the area that no player controls (role
  * read from the code): 20 places, with the lists that their functions share. Constructor
  * func_09AB1328, destructor func_09AB4B18. Each list has 32 places, 0 when free, and a count. */
 typedef struct Unk09C121B0 {
-    /* 0x0 */ void *unk0[32]; /* added by func_09AB34A0, removed by func_09AB3460 */
+    /* 0x0 */ Unk09C121B0_0 *unk0[32]; /* added by func_09AB34A0, removed by func_09AB3460 */
     /* 0x80 */ signed char unk80; /* number of elements of unk0 */
     char pad81[0x3];
     /* 0x84 */ int unk84;

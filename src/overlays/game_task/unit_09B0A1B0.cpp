@@ -11,6 +11,7 @@
  * C++ for the virtual call. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -19,13 +20,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Arg {
-    char pad00[0x30];
-    s32 w30; /* 0x30 */
-    s32 w34; /* 0x34 */
-    s32 w38; /* 0x38 */
-};
-
 extern "C" {
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_08865E40(Unk09AC46B0 *o);
@@ -33,14 +27,14 @@ void func_09ABAEF0_game_task(Unk09AC46B0 *o);
 u8 func_08864408(UnkObj_A_80 *, s32, f32);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 
-void func_09B0A1B0_game_task(Unk09AC46B0 *obj, Arg *arg) {
+void func_09B0A1B0_game_task(Unk09AC46B0 *obj, Unk089BC65C_790 *arg) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;
         func_09AC5228_game_task(obj, 0x25, 0, 0);
-        arg->w30 = 0;
-        arg->w34 = (u16)(obj->unk1F4 - 0x4000);
-        arg->w38 = 0;
+        arg->unk30 = 0;
+        arg->unk34 = (u16)(obj->unk1F4 - 0x4000);
+        arg->unk38 = 0;
         func_08865E40(obj);
         *(s32 *)&obj->unk244 = 0x41BACCCD; /* 23.35f */
         *(s32 *)&obj->unk248 = 0xC1D80000; /* -27.0f */
@@ -50,7 +44,7 @@ void func_09B0A1B0_game_task(Unk09AC46B0 *obj, Arg *arg) {
     case 1:
         if (func_08864408(&obj->unk80, 0, 10.0f)) {
             obj->unk280 = 2;
-            func_09AC8DE0_game_task(obj, &arg->w30);
+            func_09AC8DE0_game_task(obj, &arg->unk30);
             if (obj->unk204 <= obj->unk2CC) {
                 obj->unk1D5++;
                 obj->unk280 = 0;

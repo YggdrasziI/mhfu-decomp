@@ -4,6 +4,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B0B1E8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -106,7 +107,7 @@ static inline s32 find_ent(UnkObj_A *p) {
     return i;
 }
 
-extern "C" void func_09B0B1E8_game_task(Unk09AC46B0 *obj, int arg1) {
+extern "C" void func_09B0B1E8_game_task(Unk09AC46B0 *obj, Unk089BC65C_790 *arg1) {
     UnkObj_A *p = (UnkObj_A *)obj;
     Ent *e;
     s32 i;

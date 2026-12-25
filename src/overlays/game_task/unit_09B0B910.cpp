@@ -3,6 +3,7 @@
  */
 #include "unk_quest.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B0B910_game_task: two-step sequence on p[0x1D5]; step 0 sets up
  * the record at q (+0x30..+0x38, angle from +0x1F4) and a 40-frame countdown
@@ -60,7 +61,7 @@ extern "C" void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern "C" void func_08865E40(UnkObj_A *p);
 extern "C" void func_09AC8DE0_game_task(UnkObj_A *p, s32 *q);
 
-extern "C" void func_09B0B910_game_task(Unk09AC46B0 *p, char *q) {
+extern "C" void func_09B0B910_game_task(Unk09AC46B0 *p, Unk089BC65C_790 *q) {
     u8 st;
 
     p->unk575 = 2;
@@ -69,14 +70,14 @@ extern "C" void func_09B0B910_game_task(Unk09AC46B0 *p, char *q) {
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        *(u8 *)(q + 0x82) = 1;
+        q->unk82 = 1;
         func_0886AB7C(D_08A62C7C, (UnkObj_A *)p);
         p->unk280 = 2;
         func_09AC5228_game_task((UnkObj_A *)p, 0x2D, 0, 0);
         p->unk276 = 1;
-        *(s32 *)(q + 0x30) = 0;
-        *(s32 *)(q + 0x34) = (u16)(p->unk1F4 - 0x4000);
-        *(s32 *)(q + 0x38) = 0;
+        q->unk30 = 0;
+        q->unk34 = (u16)(p->unk1F4 - 0x4000);
+        q->unk38 = 0;
         func_08865E40((UnkObj_A *)p);
         *(s32 *)&p->unk244 = 0x41BACCCD; /* 23.35f */
         *(s32 *)&p->unk248 = 0xC1D80000; /* -27.0f */
@@ -84,7 +85,7 @@ extern "C" void func_09B0B910_game_task(Unk09AC46B0 *p, char *q) {
         p->unk414 = 0x28;
         break;
     case 1:
-        func_09AC8DE0_game_task((UnkObj_A *)p, (s32 *)(q + 0x30));
+        func_09AC8DE0_game_task((UnkObj_A *)p, &q->unk30);
         if (--p->unk414 <= 0) {
             p->unk230 = 0;
             p->unk638 &= ~0x8000;

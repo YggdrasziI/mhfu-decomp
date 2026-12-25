@@ -11,6 +11,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -24,11 +25,6 @@ typedef struct IVec {
     s32 x, y, z;
 } IVec;
 
-struct Arg {
-    char pad00[0x30];
-    IVec ang; /* 0x30 */
-};
-
 extern "C" {
 
 void func_08865E40(Unk09AC46B0 *p);
@@ -37,14 +33,14 @@ void func_09ABAEF0_game_task(Unk09AC46B0 *p);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, IVec *ang);
 
-void func_09B09EE8_game_task(Unk09AC46B0 *p, Arg *a) {
+void func_09B09EE8_game_task(Unk09AC46B0 *p, Unk089BC65C_790 *a) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;
         func_09AC5228_game_task(p, 0x1F, 0, 0);
-        a->ang.x = 0;
-        a->ang.y = p->unk1F4;
-        a->ang.z = 0;
+        a->unk30 = 0;
+        a->unk34 = p->unk1F4;
+        a->unk38 = 0;
         func_08865E40(p);
         p->unk244 = 23.35f;
         p->unk248 = -27.0f;
@@ -54,7 +50,7 @@ void func_09B09EE8_game_task(Unk09AC46B0 *p, Arg *a) {
     case 1:
         if (func_08864408(10.0f, &p->unk80, 0)) {
             p->unk280 = 2;
-            func_09AC8DE0_game_task(p, &a->ang);
+            func_09AC8DE0_game_task(p, (IVec *)&a->unk30);
             if (p->unk204 <= p->unk2CC) {
                 p->unk1D5++;
                 p->unk280 = 0;

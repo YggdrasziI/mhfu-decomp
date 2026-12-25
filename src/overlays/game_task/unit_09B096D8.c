@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B096D8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_nodes.h"
 
 /* func_09B096D8_game_task (game_task.ovl, ULES01213) */
@@ -17,7 +18,7 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B645E8_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
-void func_09B096D8_game_task(Unk09AC46B0 *o, s32 arg1)
+void func_09B096D8_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *arg1)
 {
     switch (o->unk1D5) {
     case 0:

@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B08EC0_game_task (game_task.ovl, ULES01213): three-state step on
  * the byte at 0x1D5.
@@ -25,7 +26,7 @@ extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
 extern u8 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
 extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
-void func_09B08EC0_game_task(Unk09AC46B0 *o, char *w) {
+void func_09B08EC0_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *w) {
     s32 flag = 0;
 
     switch (o->unk1D5) {
@@ -37,12 +38,12 @@ void func_09B08EC0_game_task(Unk09AC46B0 *o, char *w) {
         o->unk254 = -10.0f;
         o->unk248 = 100.0f;
         o->unk258 = -0.75f;
-        *(s32 *)(w + 0x0) = 0;
-        *(s32 *)(w + 0x4) = 0;
-        *(s32 *)(w + 0x8) = 0;
-        *(s32 *)(w + 0x10) = 0;
-        *(s32 *)(w + 0x14) = 0;
-        *(s32 *)(w + 0x18) = 0;
+        w->unk0 = 0;
+        w->unk4 = 0;
+        w->unk8 = 0;
+        w->unk10 = 0;
+        w->unk14 = 0;
+        w->unk18 = 0;
         break;
     case 1:
         if (func_08864348(40.0f, &o->unk80, 0)) {
@@ -61,18 +62,18 @@ void func_09B08EC0_game_task(Unk09AC46B0 *o, char *w) {
         }
         if (func_08864408(22.0f, &o->unk80, 0)) {
             o->unk280 = 2;
-            *(s32 *)(w + 0x30) = 0;
-            *(s32 *)(w + 0x34) = o->unk1F4;
-            *(s32 *)(w + 0x38) = 0;
+            w->unk30 = 0;
+            w->unk34 = o->unk1F4;
+            w->unk38 = 0;
             flag = 1;
             if (o->unk278 & 0xF000000F) {
-                *(f32 *)(w + 0x8) = o->unk248;
+                w->unk8 = o->unk248;
                 o->unk248 = 0.0f;
             }
-            func_09AC8DE0_game_task((UnkObj_A *)o, w + 0x30);
-            if (*(f32 *)(w + 0x8) != 0.0f) {
-                o->unk248 = *(f32 *)(w + 0x8);
-                *(f32 *)(w + 0x8) = 0.0f;
+            func_09AC8DE0_game_task((UnkObj_A *)o, (char *)&w->unk30);
+            if (w->unk8 != 0.0f) {
+                o->unk248 = w->unk8;
+                w->unk8 = 0.0f;
             }
             if (o->unk248 < 10.0f) {
                 o->unk248 = 10.0f;

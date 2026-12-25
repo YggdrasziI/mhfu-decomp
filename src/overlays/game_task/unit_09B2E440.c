@@ -4,6 +4,7 @@
  */
 #include "unk_sound.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B2E440_game_task: dispatches func_09ACB520_game_task calls keyed
  * on the state copy at s + 0x6 (s = p + 0x790, passed by the caller), some
@@ -18,8 +19,8 @@ extern s32 func_09ACB520_game_task(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 
 #define PICK(a, b, c, d) func_0888553C(D_08A62D8C, a, b, c, d)
 
-void func_09B2E440_game_task(Unk09AC46B0 *p, char *s) {
-    switch (*(s16 *)(s + 6)) {
+void func_09B2E440_game_task(Unk09AC46B0 *p, Unk089BCB48_790 *s) {
+    switch (s->unk6) {
     case 0x3E9:
         func_09ACB520_game_task(p, 0xE, PICK(0xA, 2, 0xB, 3), 0xE);
         func_09ACB520_game_task(p, 0x3C, PICK(0xB, 2, 0xC, 2), 0xE);

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B0C248_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -20,7 +21,7 @@ static inline s32 is_busy(Unk09AC46B0 *o)
     return (o->unk80.unk10[0].unk2C & 1) ? 1 : 0;
 }
 
-void func_09B0C248_game_task(Unk09AC46B0 *o, s32 arg1)
+void func_09B0C248_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *arg1)
 {
     u8 flag = 0;
 

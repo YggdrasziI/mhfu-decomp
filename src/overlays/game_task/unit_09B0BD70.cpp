@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B0BD70_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B0BD70_game_task (game_task.ovl, ULES01213)
  *
@@ -64,7 +65,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09B0BD70_game_task(Unk09AC46B0 *s, char *p) {
+extern "C" void func_09B0BD70_game_task(Unk09AC46B0 *s, Unk089BC65C_790 *p) {
     Vec v;
 
     switch (s->unk1D5) {
@@ -72,18 +73,18 @@ extern "C" void func_09B0BD70_game_task(Unk09AC46B0 *s, char *p) {
         s->unk1D5 += 1;
         s->unk410 &= ~2;
         func_09AC5228_game_task(s, 2, 0, 0);
-        F(p, 0x78) = s->unk200;
-        F(p, 0x7C) = s->unk208;
-        H(p, 0x80) = 0;
+        F((char *)p, 0x78) = s->unk200;
+        F((char *)p, 0x7C) = s->unk208;
+        H((char *)p, 0x80) = 0;
         break;
     case 1:
-        H(p, 0x80) += 1;
+        H((char *)p, 0x80) += 1;
         if (func_09AD9A10_game_task(s, 0x40, 0) == 1) {
             if (s->unk6DB != 0) {
-                v.x = F(p, 0x78);
+                v.x = F((char *)p, 0x78);
                 v.y = s->unk204;
-                v.z = F(p, 0x7C);
-                if (dist_xz((Vec *)((char *)s + 0x200), &v) < 100.0f && H(p, 0x80) > 0x3C) {
+                v.z = F((char *)p, 0x7C);
+                if (dist_xz((Vec *)((char *)s + 0x200), &v) < 100.0f && H((char *)p, 0x80) > 0x3C) {
                     s->vfunc_88(2, 0, 4);
                 } else {
                     func_09B0DDC8_game_task(s);

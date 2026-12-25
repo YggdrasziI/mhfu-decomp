@@ -3,26 +3,27 @@
  * Owns the jump table jtbl_09C0DDE8_game_task (16 words).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_09B08908_game_task(Unk09AC46B0 *, s32);
-extern void func_09B08A10_game_task(Unk09AC46B0 *, s32);
-extern void func_09B08A18_game_task(Unk09AC46B0 *, s32);
-extern void func_09B08CB0_game_task(Unk09AC46B0 *, s32);
-extern void func_09B08DC0_game_task(Unk09AC46B0 *, s32, s32);
-extern void func_09B08EC0_game_task(Unk09AC46B0 *, s32);
-extern void func_09B09158_game_task(Unk09AC46B0 *, s32);
-extern void func_09B093F0_game_task(Unk09AC46B0 *, s32);
-extern void func_09B094B0_game_task(Unk09AC46B0 *, s32);
-extern void func_09B096D8_game_task(Unk09AC46B0 *, s32);
-extern void func_09B09780_game_task(Unk09AC46B0 *, s32);
-extern void func_09B099A8_game_task(Unk09AC46B0 *, s32);
-extern void func_09B09BD0_game_task(Unk09AC46B0 *, s32);
-extern void func_09B09CB0_game_task(Unk09AC46B0 *, s32, s32);
+extern void func_09B08908_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B08A10_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B08A18_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B08CB0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B08DC0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *, s32);
+extern void func_09B08EC0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B09158_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B093F0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B094B0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B096D8_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B09780_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B099A8_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B09BD0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *);
+extern void func_09B09CB0_game_task(Unk09AC46B0 *, Unk089BC65C_790 *, s32);
 
-void func_09B087D0_game_task(Unk09AC46B0 *p, s32 a1) {
+void func_09B087D0_game_task(Unk09AC46B0 *p, Unk089BC65C_790 *a1) {
     switch (p->unk299) {
     case 0: func_09B08908_game_task(p, a1); break;
     case 1: func_09B08A10_game_task(p, a1); break;

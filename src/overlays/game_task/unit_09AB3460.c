@@ -10,11 +10,11 @@
 typedef int s32;
 typedef signed char s8;
 
-void func_09AB3460_game_task(Unk09C121B0 *s, void *id) {
+void func_09AB3460_game_task(Unk09C121B0 *s, Unk09C121B0_0 *id) {
     s32 i;
 
     for (i = 0; i < 32; i++) {
-        void **p = &s->unk0[i];
+        Unk09C121B0_0 **p = &s->unk0[i];
         if (*p == id) {
             *p = 0;
             s->unk80--;

@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B09BD0_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -21,7 +22,7 @@ extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u8 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
 extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
-void func_09B09BD0_game_task(Unk09AC46B0 *p, s32 arg1) {
+void func_09B09BD0_game_task(Unk09AC46B0 *p, Unk089BC65C_790 *arg1) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

@@ -3,14 +3,15 @@
  * Unit bounds are a hypothesis (one function).
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 typedef unsigned char u8;
 
-void func_09B0D820_game_task(Unk09AC46B0 *self, int arg1);
-void func_09B0D9E0_game_task(Unk09AC46B0 *self, int arg1);
-void func_09B0DBA0_game_task(Unk09AC46B0 *self, int arg1);
+void func_09B0D820_game_task(Unk09AC46B0 *self, Unk089BC65C_790 *arg1);
+void func_09B0D9E0_game_task(Unk09AC46B0 *self, Unk089BC65C_790 *arg1);
+void func_09B0DBA0_game_task(Unk09AC46B0 *self, Unk089BC65C_790 *arg1);
 
-void func_09B0DD60_game_task(Unk09AC46B0 *self, int arg1)
+void func_09B0DD60_game_task(Unk09AC46B0 *self, Unk089BC65C_790 *arg1)
 {
     switch (self->unk299) {
     case 0:

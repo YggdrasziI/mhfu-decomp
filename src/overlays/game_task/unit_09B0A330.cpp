@@ -10,6 +10,7 @@
  * set. C++ for the virtual call and the bool flag test. */
 
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 #pragma exceptions off
 
@@ -19,13 +20,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Rec {
-    char pad00[0x30];
-    s32 w30;
-    s32 w34;
-    s32 w38;
-};
-
 extern "C" {
 
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
@@ -34,14 +28,14 @@ void func_09ABAEF0_game_task(Unk09AC46B0 *o);
 void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
 u8 func_08864408(f32, UnkObj_A_80 *, s32);
 
-void func_09B0A330_game_task(Unk09AC46B0 *o, Rec *s) {
+void func_09B0A330_game_task(Unk09AC46B0 *o, Unk089BC65C_790 *s) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         func_09AC5228_game_task(o, 0x23, 0, 0);
-        s->w30 = 0;
-        s->w34 = (u16)(o->unk1F4 + 0x4000);
-        s->w38 = 0;
+        s->unk30 = 0;
+        s->unk34 = (u16)(o->unk1F4 + 0x4000);
+        s->unk38 = 0;
         func_08865E40(o);
         *(s32 *)&o->unk244 = 0x41BACCCD;
         o->unk248 = -27.0f;
@@ -51,7 +45,7 @@ void func_09B0A330_game_task(Unk09AC46B0 *o, Rec *s) {
     case 1:
         if (func_08864408(10.0f, &o->unk80, 0)) {
             o->unk280 = 2;
-            func_09AC8DE0_game_task(o, &s->w30);
+            func_09AC8DE0_game_task(o, &s->unk30);
             if (o->unk204 <= o->unk2CC) {
                 o->unk1D5++;
                 o->unk280 = 0;

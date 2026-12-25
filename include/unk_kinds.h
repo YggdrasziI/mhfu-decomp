@@ -1,6 +1,8 @@
 #ifndef UNK_KINDS_H
 #define UNK_KINDS_H
 
+#include "unk_monsters.h"
+
 /* The part of a monster that depends on its kind, from 0x790 (Unk09AC46B0, unk_objects.h) to the end of the object. The
  * kinds, the sizes and the tables of virtual functions are those of func_09AB15D8_game_task; each type is named after its
  * table. The overlay is the one that holds the functions of the table;
@@ -628,21 +630,14 @@ typedef struct Unk089BC26C_790 {
 /* game_task: kinds 9, 23; table D_089BC368, object of 0x800 bytes */
 typedef struct Unk089BC368_790 {
     /* 0x0 */ int unk0;
-    char pad4[0xC];
+    /* 0x4 */ struct UnkObj_A *unk4;
+    char pad8[0x8];
     /* 0x10 */ float unk10;
     /* 0x14 */ int unk14;
     /* 0x18 */ float unk18;
     char pad1C[0x4];
-    /* 0x20 */ float unk20;
-    /* 0x24 */ float unk24;
-    /* 0x28 */ float unk28;
-    char pad2C[0x4];
-    /* 0x30 */ int unk30;
-    char pad34[0x2];
-    /* 0x36 */ unsigned char unk36;
-    char pad37[0x1];
-    /* 0x38 */ unsigned short unk38;
-    char pad3A[0x6];
+    /* 0x20 */ Unk09C121B0_0 unk20;
+    char pad3C[0x4];
     /* 0x40 */ unsigned char unk40;
     char pad41[0x3];
     /* 0x44 */ unsigned short unk44;
@@ -669,7 +664,14 @@ typedef struct Unk089BC464_790 {
 
 /* game_task: kinds 13, 16, 30, 35; table D_089BC65C, object of 0x820 bytes */
 typedef struct Unk089BC65C_790 {
-    char pad0[0x20];
+    /* 0x0 */ float unk0;
+    /* 0x4 */ float unk4;
+    /* 0x8 */ float unk8;
+    char padC[0x4];
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+    char pad1C[0x4];
     /* 0x20 */ float unk20;
     /* 0x24 */ float unk24;
     /* 0x28 */ float unk28;
@@ -677,7 +679,9 @@ typedef struct Unk089BC65C_790 {
     /* 0x30 */ int unk30;
     /* 0x34 */ int unk34;
     /* 0x38 */ int unk38;
-    char pad3C[0x2D];
+    char pad3C[0x4];
+    /* 0x40 */ Unk09C121B0_0 unk40;
+    char pad5C[0xD];
     /* 0x69 */ signed char unk69;
     /* 0x6A */ signed char unk6A;
     char pad6B[0x1];
@@ -745,13 +749,9 @@ typedef struct Unk089BC950_790 {
     /* 0x20 */ int unk20;
     /* 0x24 */ int unk24;
     /* 0x28 */ int unk28;
-    char pad2C[0x14];
-    /* 0x40 */ int unk40;
-    char pad44[0x2];
-    /* 0x46 */ unsigned char unk46;
-    char pad47[0x1];
-    /* 0x48 */ unsigned short unk48;
-    char pad4A[0xA];
+    char pad2C[0x4];
+    /* 0x30 */ Unk09C121B0_0 unk30;
+    char pad4C[0x8];
     /* 0x54 */ short unk54;
     /* 0x56 */ short unk56;
     /* 0x58 */ unsigned char unk58;
@@ -791,16 +791,8 @@ typedef struct Unk089BC560_790 {
     /* 0x14 */ float unk14;
     /* 0x18 */ float unk18;
     char pad1C[0x14];
-    /* 0x30 */ float unk30;
-    /* 0x34 */ float unk34;
-    /* 0x38 */ float unk38;
-    char pad3C[0x4];
-    /* 0x40 */ float unk40;
-    char pad44[0x2];
-    /* 0x46 */ unsigned char unk46;
-    char pad47[0x1];
-    /* 0x48 */ unsigned short unk48;
-    char pad4A[0x6];
+    /* 0x30 */ Unk09C121B0_0 unk30;
+    char pad4C[0x4];
     /* 0x50 */ unsigned char unk50;
     /* 0x51 */ unsigned char unk51;
     char pad52[0xE];
@@ -841,13 +833,9 @@ typedef struct Unk089BCC44_790 {
     /* 0x10 */ int unk10;
     /* 0x14 */ int unk14;
     /* 0x18 */ int unk18;
-    char pad1C[0x14];
-    /* 0x30 */ float unk30;
-    char pad34[0x2];
-    /* 0x36 */ unsigned char unk36;
-    char pad37[0x1];
-    /* 0x38 */ unsigned short unk38;
-    char pad3A[0xA];
+    char pad1C[0x4];
+    /* 0x20 */ Unk09C121B0_0 unk20;
+    char pad3C[0x8];
     /* 0x44 */ short unk44;
     /* 0x46 */ short unk46;
     /* 0x48 */ unsigned char unk48;

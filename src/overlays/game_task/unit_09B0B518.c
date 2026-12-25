@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B0B518_game_task.
  */
 #include "unk_objects.h"
+#include "unk_kinds.h"
 
 /* func_09B0B518_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -13,7 +14,7 @@ typedef float f32;
 
 extern void func_09B07318_game_task(Unk09AC46B0 *p);
 
-void func_09B0B518_game_task(Unk09AC46B0 *p, s32 arg1) {
+void func_09B0B518_game_task(Unk09AC46B0 *p, Unk089BC65C_790 *arg1) {
     p->unk35E = 5;
     switch (p->unk1D5) {
     case 0:
