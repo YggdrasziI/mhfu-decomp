@@ -397,7 +397,7 @@ void func_088FD170(char *arg0) {
     if (U8(0X6A546) >= 0x14) SET(0x177);
     if (U8(0X6A547) >= 0x14) SET(0x178);
     if (U8(0x6A548) >= 0x14 && U8(0x6A549) >= 0x14) SET(0x17A);
-    s6 = (char *)D_089CC438 + 0x67758;
+    s6 = (char *)&D_089CC438->unk4A0.unk672B8;
     sum = 0;
     for (i = 0; i < 7; i++) {
         sum += ((u16 *)(s6 + 0x20))[i];
@@ -473,7 +473,7 @@ void func_088FD170(char *arg0) {
         if (*(s8 *)e != 0) {
             sum += func_088581C0(D_089CC438, *(u16 *)(e + 0x2A));
             if (((u64)*(u32 *)(e + 0x3C) + ((u64)*(u32 *)(e + 0x40) << 32)) == 0xFFFFFFFFFULL
-                && memcmp((char *)D_089CC438 + 0x67758, e + 0x4E, 0x12) == 0) {
+                && memcmp((char *)&D_089CC438->unk4A0.unk672B8, e + 0x4E, 0x12) == 0) {
                 found = 1;
             }
         }

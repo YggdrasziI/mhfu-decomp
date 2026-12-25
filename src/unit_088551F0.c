@@ -10,6 +10,6 @@ typedef unsigned long long u64;
 extern void func_08858840(Unk089CC438 *, s32, s32);
 
 void func_088551F0(Unk089CC438 *arg0, s32 arg1) {
-    *(u64 *)((char *)arg0 + 0x678A0) |= (u64)1 << arg1;
+    arg0->unk4A0.unk672B8.unk148 |= (u64)1 << arg1;
     func_08858840(arg0, 8, arg1);
 }

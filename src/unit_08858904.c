@@ -9,6 +9,8 @@
  * then 1 byte per pass).
  */
 
+#include "unk_game.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -16,54 +18,32 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct { f32 v; } F;
-typedef struct { u8 c[3]; } Rgb;
-typedef struct { f32 x, y, z; } Vec;
-typedef struct { s8 b[27][2]; } Pairs;
-typedef struct { s8 b[43]; } Bytes;
+extern u8 func_08858BD8(Unk089CC438 *, Unk089CC438_4A58_640 *);
 
-typedef struct {
-    F f0;
-    s16 h4;
-    u16 h6;
-    Rgb c8;
-    Vec vC;
-    Vec v18;
-    Pairs p24;
-    Bytes b5A;
-} Entry;
-
-typedef struct {
-    char pad[0x67D98];
-    Entry hist[10];
-} Work;
-
-extern u8 func_08858BD8(Work *, Entry *);
-
-void func_08858904(Work *arg0, Entry *arg1) {
+void func_08858904(Unk089CC438 *arg0, Unk089CC438_4A58_640 *arg1) {
     u8 i;
 
-    if (*(s32 *)&arg0->hist[0].f0 == *(s32 *)&arg1->f0) {
+    if (*(s32 *)&arg0->unk4A0.unk672B8.unk640[0].unk0 == *(s32 *)&arg1->unk0) {
         if (func_08858BD8(arg0, arg1) == 0) {
             return;
         }
     }
     for (i = 9; i > 0; i--) {
-        arg0->hist[i].f0 = arg0->hist[i - 1].f0;
-        arg0->hist[i].h4 = arg0->hist[i - 1].h4;
-        arg0->hist[i].h6 = arg0->hist[i - 1].h6;
-        arg0->hist[i].c8 = arg0->hist[i - 1].c8;
-        arg0->hist[i].vC = arg0->hist[i - 1].vC;
-        arg0->hist[i].v18 = arg0->hist[i - 1].v18;
-        arg0->hist[i].p24 = arg0->hist[i - 1].p24;
-        arg0->hist[i].b5A = arg0->hist[i - 1].b5A;
+        arg0->unk4A0.unk672B8.unk640[i].unk0 = arg0->unk4A0.unk672B8.unk640[i - 1].unk0;
+        arg0->unk4A0.unk672B8.unk640[i].unk4 = arg0->unk4A0.unk672B8.unk640[i - 1].unk4;
+        arg0->unk4A0.unk672B8.unk640[i].unk6 = arg0->unk4A0.unk672B8.unk640[i - 1].unk6;
+        arg0->unk4A0.unk672B8.unk640[i].unk8 = arg0->unk4A0.unk672B8.unk640[i - 1].unk8;
+        arg0->unk4A0.unk672B8.unk640[i].unkC = arg0->unk4A0.unk672B8.unk640[i - 1].unkC;
+        arg0->unk4A0.unk672B8.unk640[i].unk18 = arg0->unk4A0.unk672B8.unk640[i - 1].unk18;
+        arg0->unk4A0.unk672B8.unk640[i].unk24 = arg0->unk4A0.unk672B8.unk640[i - 1].unk24;
+        arg0->unk4A0.unk672B8.unk640[i].unk5A = arg0->unk4A0.unk672B8.unk640[i - 1].unk5A;
     }
-    arg0->hist[0].f0 = arg1->f0;
-    arg0->hist[0].h4 = arg1->h4;
-    arg0->hist[0].h6 = arg1->h6;
-    arg0->hist[0].c8 = arg1->c8;
-    arg0->hist[0].vC = arg1->vC;
-    arg0->hist[0].v18 = arg1->v18;
-    arg0->hist[0].p24 = arg1->p24;
-    arg0->hist[0].b5A = arg1->b5A;
+    arg0->unk4A0.unk672B8.unk640[0].unk0 = arg1->unk0;
+    arg0->unk4A0.unk672B8.unk640[0].unk4 = arg1->unk4;
+    arg0->unk4A0.unk672B8.unk640[0].unk6 = arg1->unk6;
+    arg0->unk4A0.unk672B8.unk640[0].unk8 = arg1->unk8;
+    arg0->unk4A0.unk672B8.unk640[0].unkC = arg1->unkC;
+    arg0->unk4A0.unk672B8.unk640[0].unk18 = arg1->unk18;
+    arg0->unk4A0.unk672B8.unk640[0].unk24 = arg1->unk24;
+    arg0->unk4A0.unk672B8.unk640[0].unk5A = arg1->unk5A;
 }

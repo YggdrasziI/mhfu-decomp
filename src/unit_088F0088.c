@@ -17,9 +17,9 @@ extern s32 func_088F368C(char *, char *, char *);
 s32 func_088F0088(char *arg0, char *arg1, s32 arg2) {
     switch (arg2) {
     case 0:
-        return func_088F368C(arg0, arg1, (char *)D_089CC438 + 0x67758);
+        return func_088F368C(arg0, arg1, (char *)&D_089CC438->unk4A0.unk672B8);
     case 1:
-        return func_088F1664(arg0, arg1, (char *)D_089CC438 + 0x67758);
+        return func_088F1664(arg0, arg1, (char *)&D_089CC438->unk4A0.unk672B8);
     case 2:
         return func_088F2224(arg0, arg1);
     case 3:

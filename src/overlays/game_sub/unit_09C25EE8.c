@@ -148,8 +148,8 @@ void func_09C25EE8_game_sub(Unk09CFBBC8 *a0)
             rec->unk2A += (s16)g;
             if (rec->unk2A >= 7000) {
                 rec->unk2A = 7000;
-                if (((u8 *)D_089CC438)[0x687CF] < 250) {
-                    ((u8 *)D_089CC438)[0x687CF]++;
+                if (((Unk089CC438 *)D_089CC438)->unk4A0.unk672B8.unk1077 < 250) {
+                    ((Unk089CC438 *)D_089CC438)->unk4A0.unk672B8.unk1077++;
                 }
             }
         }

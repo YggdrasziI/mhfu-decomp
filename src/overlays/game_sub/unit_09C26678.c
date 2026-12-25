@@ -30,7 +30,7 @@ void func_09C26678_game_sub(Unk09CFBBC8 *arg0)
     u32 i;
 
     src = (char *)D_089CC438 + 0x69BEC;
-    dst = (char *)D_089CC438 + 0x682E8;
+    dst = (char *)D_089CC438->unk4A0.unk672B8.unkB90;
     memset(dst, 0, 0x340);
     for (i = 0; i < 13; i++, src += 0x70) {
         if (*(s8 *)src == 0) {

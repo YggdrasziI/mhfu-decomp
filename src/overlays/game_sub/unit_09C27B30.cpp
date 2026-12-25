@@ -27,15 +27,6 @@ typedef struct {
     u32 microsecond;
 } ScePspDateTime;
 
-typedef struct { s8 a, b; } S8Pair;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    f32 unk4;
-    S8Pair unk8[9];
-} Hist;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern int sceRtcGetCurrentClockLocalTime(ScePspDateTime *);
@@ -43,15 +34,15 @@ extern void memcpy(void *, void *, s32);
 
 void func_09C27B30_game_sub(Unk09CFBBC8 *a0, u8 *a1, void *a2)
 {
-    Hist *h;
+    Unk089CC438_4A58_ED0 *h;
     ScePspDateTime t;
     u8 *n;
 
-    *(Hist *)((char *)D_089CC438 + 0x68724) = *(Hist *)((char *)D_089CC438 + 0x68708);
-    *(Hist *)((char *)D_089CC438 + 0x68708) = *(Hist *)((char *)D_089CC438 + 0x686EC);
-    *(Hist *)((char *)D_089CC438 + 0x686EC) = *(Hist *)((char *)D_089CC438 + 0x686D0);
-    *(Hist *)((char *)D_089CC438 + 0x686D0) = *(Hist *)((char *)D_089CC438 + 0x686B4);
-    h = (Hist *)((char *)D_089CC438 + 0x686B4);
+    D_089CC438->unk4A0.unk672B8.unkF5C[4] = D_089CC438->unk4A0.unk672B8.unkF5C[3];
+    D_089CC438->unk4A0.unk672B8.unkF5C[3] = D_089CC438->unk4A0.unk672B8.unkF5C[2];
+    D_089CC438->unk4A0.unk672B8.unkF5C[2] = D_089CC438->unk4A0.unk672B8.unkF5C[1];
+    D_089CC438->unk4A0.unk672B8.unkF5C[1] = D_089CC438->unk4A0.unk672B8.unkF5C[0];
+    h = &D_089CC438->unk4A0.unk672B8.unkF5C[0];
     h->unk0 = a1[1];
     h->unk1 = a1[0x16];
     sceRtcGetCurrentClockLocalTime(&t);
@@ -59,7 +50,7 @@ void func_09C27B30_game_sub(Unk09CFBBC8 *a0, u8 *a1, void *a2)
     *((u8 *)h + 5) = t.month;
     *((u8 *)h + 4) = t.day;
     memcpy(h->unk8, a2, 0x12);
-    n = (u8 *)((char *)D_089CC438 + 0x687CE);
+    n = &D_089CC438->unk4A0.unk672B8.unk1076;
     if (*n < 250) {
         (*n)++;
     }

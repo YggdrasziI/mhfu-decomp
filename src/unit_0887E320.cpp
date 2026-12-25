@@ -75,8 +75,8 @@ s32 func_0887E320(Unk08A62CB4 *arg0) {
     if (hard == 0) {
         if (q >= 0x5209 && q < 0x5221) {
             idx = q - 0x5209;
-            a = &g->unk4A0.unk67508[idx];
-            b = &g->unk4A0.unk676F4[idx];
+            a = &g->unk4A0.unk672B8.unk250[idx];
+            b = &g->unk4A0.unk672B8.unk43C[idx];
             n = 1;
         } else {
             return 0;
@@ -84,12 +84,12 @@ s32 func_0887E320(Unk08A62CB4 *arg0) {
     } else {
         if (q >= 0x55F1 && q < 0x55F8) {
             idx = q - 0x55F1;
-            a = (Unk089CC438_679A8 *)g->unk4A0.unk67564[idx];
-            b = (Unk089CC438_679A8 *)g->unk4A0.unk67750[idx];
+            a = (Unk089CC438_679A8 *)g->unk4A0.unk672B8.unk2AC[idx];
+            b = (Unk089CC438_679A8 *)g->unk4A0.unk672B8.unk498[idx];
         } else {
             idx = q - 0xEE43;
-            a = (Unk089CC438_679A8 *)g->unk4A0.unk67564[idx];
-            b = (Unk089CC438_679A8 *)g->unk4A0.unk67750[idx];
+            a = (Unk089CC438_679A8 *)g->unk4A0.unk672B8.unk2AC[idx];
+            b = (Unk089CC438_679A8 *)g->unk4A0.unk672B8.unk498[idx];
         }
         n = 5;
     }

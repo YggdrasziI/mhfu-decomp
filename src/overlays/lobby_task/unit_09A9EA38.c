@@ -59,7 +59,7 @@ void func_09A9EA38_lobby_task(Unk09B22D70 *p, char *a1, s32 a2) {
         if (func_0884FB38(D_089CC438, 0xCE) == 0) {
             func_0884FAC4((char *)D_089CC438, 0xCE);
             p->unk2C.unk10 = 3;
-        } else if (memcmp((char *)D_089CC438 + 0x67758, (char *)r + 0x4E, 0x12) == 0) {
+        } else if (memcmp((char *)&D_089CC438->unk4A0.unk672B8, (char *)r + 0x4E, 0x12) == 0) {
             p->unk2C.unk10 = 0x16;
         } else {
             p->unk2C.unk10 = 0xDB;

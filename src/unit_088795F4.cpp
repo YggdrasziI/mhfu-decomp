@@ -211,7 +211,7 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
             *(s16 *)(rec + 0x2A) += (s16)(u16)c;
             if (*(s16 *)(rec + 0x2A) >= 7000) {
                 *(s16 *)(rec + 0x2A) = 7000;
-                cp = (u8 *)((char *)D_089CC438 + 0x687CF);
+                cp = &D_089CC438->unk4A0.unk672B8.unk1077;
                 if (*cp < 250) {
                     *cp += 1;
                 }

@@ -97,7 +97,7 @@ s32 func_088FC810(Box *arg0, char *arg1, char *arg2, char *arg3, s32 arg4, s32 a
     u16 *flags;
     char *rec;
 
-    if (memcmp((char *)D_089CC438 + 0x679A0, arg2, 8) == 0) {
+    if (memcmp(D_089CC438->unk4A0.unk672B8.unk248, arg2, 8) == 0) {
         return 0;
     }
     for (i = 0; i < 10; i++) {

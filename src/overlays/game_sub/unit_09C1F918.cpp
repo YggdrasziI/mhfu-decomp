@@ -53,7 +53,7 @@ void func_09C1F918_game_sub(Unk09CFBBC8 *arg0) {
                 e = (char *)&D_089CC438->unk4A0.unk6974C[i];
                 if (*(s8 *)e != 0
                     && *(u32 *)(e + 0x3C) + ((u64)*(u32 *)(e + 0x40) << 32) == 0xFFFFFFFFFULL
-                    && memcmp((char *)D_089CC438 + 0x67758, e + 0x4E, 0x12) == 0) {
+                    && memcmp((char *)&D_089CC438->unk4A0.unk672B8, e + 0x4E, 0x12) == 0) {
                     func_088551F0(D_089CC438, 0x2B);
                     func_08830728(D_089CBBEC, 7, 0x2B, 0);
                     break;

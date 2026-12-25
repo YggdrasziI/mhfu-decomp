@@ -22,14 +22,14 @@ typedef unsigned short u16;
 
 extern "C" {
 
-extern char *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 
 extern s32 func_0884FB6C(s32);
-extern void func_0884FC0C(char *, s32);
+extern void func_0884FC0C(Unk089CC438 *, s32);
 extern void func_088854A0(Unk08A62D8C *, s32, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08876574(Unk08A62CB4 *);
@@ -100,22 +100,22 @@ s32 func_0887A950(Unk08A62CB4 *arg0) {
                 arg0->unkC1 = 1;
                 src = 0;
                 if ((bool) (D_08A631A0->unkF7A57C & 1) != 0) {
-                    if (*(u8 *)(D_089CC438 + 0x28) == 0) {
+                    if (D_089CC438->unk28 == 0) {
                         src = (char *)&D_09A0B544->unkBBC.unk4[1].unk8;
                     } else {
                         src = (char *)&D_09A0B544->unkBBC.unk4[0].unk8;
                     }
                 }
-                idx = *(u16 *)(D_089CC438 + 0x6AF12);
+                idx = D_089CC438->unk6AF12;
                 val = arg0->unk120;
                 if (val > 999999) {
                     val = 999999;
                 }
-                ((s32 *)(D_089CC438 + 0x6397C))[idx] = val;
+                D_089CC438->unk4A0.unk672B8.unkA8[idx - 4001] = val;
                 if (src != 0) {
-                    memcpy(D_089CC438 + (idx - 4001) * 18 + 0x6781C, src, 0x12);
+                    memcpy(D_089CC438->unk4A0.unk672B8.unkC4[idx - 4001], src, 0x12);
                 } else {
-                    (D_089CC438 + 0x55ECA)[idx * 18] = 0;
+                    D_089CC438->unk4A0.unk672B8.unkC4[idx - 4001][0] = 0;
                 }
             } else {
                 arg0->unkA4 += 2;

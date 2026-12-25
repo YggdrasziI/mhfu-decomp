@@ -34,7 +34,7 @@ void func_0887A838(Unk08A62CB4 *arg0) {
     arg0->unkB8 = 0;
     arg0->unk120 = arg0->unkB0 + arg0->unkB4;
     arg0->unk10.unk4 = func_0887E9AC(arg0, arg0->unk120, 0);
-    if ((u32)arg0->unk120 > D_089CC438->unk4A0.unk45B8[92].unk404[D_089CC438->unk6AF12]) {
+    if ((u32)arg0->unk120 > D_089CC438->unk4A0.unk672B8.unkA8[D_089CC438->unk6AF12 - 4001]) {
         arg0->unkAC = 1;
         func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 10, arg0->unk120, 0);
     } else {

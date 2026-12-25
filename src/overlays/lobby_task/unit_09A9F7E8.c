@@ -16,7 +16,7 @@ extern Unk089CC438 *D_089CC438;
 
 u8 func_09A9F7E8_lobby_task(Unk09B22D70 *arg0) {
     Unk089CC438 *g = D_089CC438;
-    u16 a = g->unk4A0.unk672E8 / 100;
+    u16 a = g->unk4A0.unk672B8.unk30 / 100;
     u16 b = a / 25u;
     u16 c = g->unk4A0.unk69230 / 25u;
 

@@ -128,7 +128,7 @@ void func_08858238(Unk089CC438 *arg0, Rec *arg1, s32 arg2) {
     arg1->unk44 = -1;
     arg1->unk45 = -1;
     arg1->unk46 = -1;
-    memcpy(arg1->unk60, (char *)arg0 + 0x679A0, 8);
+    memcpy(arg1->unk60, arg0->unk4A0.unk672B8.unk248, 8);
     sceWlanGetEtherAddr(mac);
     sceRtcGetCurrentClockLocalTime(&t);
     arg1->unk68 = mac[3];

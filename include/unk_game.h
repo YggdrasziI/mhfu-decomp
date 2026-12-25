@@ -65,14 +65,6 @@ typedef struct Unk089CC438_390 {
 } Unk089CC438_390;
 
 /* Only a few of its fields are written here. */
-typedef struct Unk089CC438_4A58 {
-    char pad0[0x248];
-    /* 0x248 */ char unk248[8];
-    char pad250[0x1B4];
-    /* 0x404 */ int unk404[14];
-    char pad43C[0xC3C];
-} Unk089CC438_4A58;
-
 typedef struct Unk089CC438_679A8 {
     unsigned int unk0 : 15;
     unsigned int unk1 : 17;
@@ -84,6 +76,107 @@ typedef struct Unk089CC438_682E8 {
     /* 0x3 */ unsigned char unk3;
     char pad4[0x3C];
 } Unk089CC438_682E8;
+
+typedef struct Unk089CC438_4A58_9A {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ unsigned short unk2;
+    /* 0x4 */ unsigned short unk4;
+} Unk089CC438_4A58_9A;
+
+typedef struct Unk089CC438_4A58_ED0_8 {
+    /* 0x0 */ signed char unk0;
+    /* 0x1 */ signed char unk1;
+} Unk089CC438_4A58_ED0_8;
+
+/* one line of a history: copied with a float register (func_09C278F0_game_sub), but the day, the
+ * month and the year are written as bytes at 0x4, 0x5 and 0x6 */
+typedef struct Unk089CC438_4A58_ED0 {
+    /* 0x0 */ unsigned char unk0;
+    /* 0x1 */ unsigned char unk1;
+    /* 0x4 */ float unk4;
+    /* 0x8 */ Unk089CC438_4A58_ED0_8 unk8[9];
+} Unk089CC438_4A58_ED0;
+
+typedef struct Unk089CC438_4A58_150 {
+    unsigned char unk0_0 : 1; /* 0x0, bit 0 */
+    unsigned char unk0_1 : 2; /* 0x0, bits 1-2 */
+    unsigned char unk0_3 : 2; /* 0x0, bits 3-4 */
+    unsigned char : 3;
+    char pad1[0x1];
+    unsigned short unk2 : 14; /* 0x2 */
+    unsigned short : 2;
+    /* 0x4 */ unsigned short unk4;
+    /* 0x6 */ unsigned short unk6;
+} Unk089CC438_4A58_150;
+
+/* compared as an integer, copied as a float */
+typedef union Unk089CC438_4A58_640_0 {
+    int unk0;
+    float unk0_f;
+} Unk089CC438_4A58_640_0;
+
+typedef struct Unk089CC438_4A58_640_8 {
+    /* 0x0 */ unsigned char unk0[3];
+} Unk089CC438_4A58_640_8;
+
+typedef struct Unk089CC438_4A58_640_C {
+    /* 0x0 */ float unk0[3];
+} Unk089CC438_4A58_640_C;
+
+typedef struct Unk089CC438_4A58_640_24 {
+    /* 0x0 */ signed char unk0[27][2];
+} Unk089CC438_4A58_640_24;
+
+typedef struct Unk089CC438_4A58_640_5A {
+    /* 0x0 */ signed char unk0[43];
+} Unk089CC438_4A58_640_5A;
+
+/* one line of a history of 10, the newest first; func_08858904 adds one */
+typedef struct Unk089CC438_4A58_640 {
+    /* 0x0 */ Unk089CC438_4A58_640_0 unk0;
+    /* 0x4 */ short unk4;
+    /* 0x6 */ unsigned short unk6;
+    /* 0x8 */ Unk089CC438_4A58_640_8 unk8;
+    /* 0xC */ Unk089CC438_4A58_640_C unkC;
+    /* 0x18 */ Unk089CC438_4A58_640_C unk18;
+    /* 0x24 */ Unk089CC438_4A58_640_24 unk24;
+    /* 0x5A */ Unk089CC438_4A58_640_5A unk5A;
+} Unk089CC438_4A58_640;
+
+/* The card of a player; 0x1078 bytes. The save holds the one of the player and 96 received ones
+ * (role read from the code, hypothesis). func_088542EC copies it member by member. */
+typedef struct Unk089CC438_4A58 {
+    /* 0x0 */ signed char unk0[0x12]; /* name */
+    /* 0x12 */ unsigned short unk12;
+    /* 0x14 */ unsigned short unk14;
+    /* 0x16 */ unsigned short unk16[5];
+    /* 0x20 */ unsigned short unk20[7];
+    /* 0x30 */ unsigned int unk30;
+    /* 0x34 */ signed char unk34[0x62];
+    /* 0x96 */ unsigned char unk96;
+    /* 0x97 */ unsigned char unk97;
+    /* 0x98 */ unsigned char unk98;
+    /* 0x9A */ Unk089CC438_4A58_9A unk9A;
+    /* 0xA0 */ unsigned long long unkA0; /* one bit per monster met, D_08A62C7C->unk5B8 */
+    /* 0xA8 */ unsigned int unkA8[7]; /* best times of the quests 4001 to 4007, func_0887A838 */
+    /* 0xC4 */ signed char unkC4[7][0x12]; /* name of the partner for these times, func_0887A950 */
+    /* 0x148 */ unsigned long long unk148; /* one bit per award, func_088551F0 */
+    /* 0x150 */ Unk089CC438_4A58_150 unk150[31];
+    /* 0x248 */ char unk248[8]; /* identifier of the card */
+    /* 0x250 */ Unk089CC438_679A8 unk250[23];
+    /* 0x2AC */ Unk089CC438_679A8 unk2AC[20][5];
+    /* 0x43C */ Unk089CC438_679A8 unk43C[23];
+    /* 0x498 */ Unk089CC438_679A8 unk498[20][5];
+    /* 0x628 */ unsigned short unk628[11];
+    /* 0x640 */ Unk089CC438_4A58_640 unk640[10];
+    /* 0xB90 */ Unk089CC438_682E8 unkB90[13];
+    /* 0xED0 */ Unk089CC438_4A58_ED0 unkED0[5];
+    /* 0xF5C */ Unk089CC438_4A58_ED0 unkF5C[5];
+    /* 0xFE8 */ Unk089CC438_4A58_ED0 unkFE8[5];
+    /* 0x1074 */ unsigned short unk1074;
+    /* 0x1076 */ unsigned char unk1076;
+    /* 0x1077 */ unsigned char unk1077;
+} Unk089CC438_4A58;
 
 typedef struct Unk089CC438_687D0 {
     /* 0x0 */ float unk0;
@@ -262,33 +355,7 @@ typedef struct Unk089CC438_4A0 {
     /* 0x4334 */ Unk089CC438_47D4 unk4334[20];
     char pad45B4[0x4];
     /* 0x45B8 */ Unk089CC438_4A58 unk45B8[96];
-    char pad672B8[0x12];
-    /* 0x672CA */ unsigned short unk672CA;
-    /* 0x672CC */ unsigned short unk672CC;
-    /* 0x672CE */ unsigned short unk672CE;
-    /* 0x672D0 */ unsigned short unk672D0;
-    /* 0x672D2 */ unsigned short unk672D2;
-    /* 0x672D4 */ unsigned short unk672D4;
-    /* 0x672D6 */ unsigned short unk672D6;
-    char pad672D8[0x10];
-    /* 0x672E8 */ unsigned int unk672E8;
-    char pad672EC[0x63];
-    /* 0x6734F */ unsigned char unk6734F;
-    /* 0x67350 */ unsigned char unk67350;
-    char pad67351[0x1];
-    /* 0x67352 */ unsigned short unk67352;
-    /* 0x67354 */ unsigned short unk67354;
-    /* 0x67356 */ unsigned short unk67356;
-    char pad67358[0x4];
-    /* 0x6735C */ int unk6735C;
-    char pad67360[0x1A8];
-    /* 0x67508 */ Unk089CC438_679A8 unk67508[23];
-    /* 0x67564 */ Unk089CC438_679A8 unk67564[20][5];
-    /* 0x676F4 */ Unk089CC438_679A8 unk676F4[23];
-    /* 0x67750 */ Unk089CC438_679A8 unk67750[20][5];
-    char pad678E0[0x568];
-    /* 0x67E48 */ Unk089CC438_682E8 unk67E48[13];
-    char pad68188[0x1A8];
+    /* 0x672B8 */ Unk089CC438_4A58 unk672B8; /* the card of the player */
     /* 0x68330 */ Unk089CC438_687D0 unk68330[96];
     /* 0x69230 */ unsigned short unk69230;
     /* 0x69232 */ signed char unk69232;

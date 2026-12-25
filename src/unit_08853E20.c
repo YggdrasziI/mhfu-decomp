@@ -28,26 +28,9 @@ typedef struct {
 } Entry;
 
 typedef struct {
-    u8 got : 1;
-    u8 rankA : 2;
-    u8 rankB : 2;
-    u8 : 3;
-    u8 pad1;
-    u16 val : 14;
-    u16 : 2;
-    u16 a;
-    u16 b;
-} Rec;
-
-typedef struct {
     u8 id;
     u8 pad;
 } Key;
-
-typedef struct {
-    char pad[0x678A8];
-    Rec rec[31];
-} Big;
 
 extern const Key D_0899CB60[];
 extern u8 D_0899CBA0[];
@@ -67,58 +50,58 @@ void func_08853E20(Unk089CC438 *p) {
     u16 w;
     s32 r;
     u8 buf;
-    Rec *rec;
+    Unk089CC438_4A58_150 *rec;
 
-    p->unk4A0.unk672CA = p->unk4A0.unk20[0].unk1;
-    p->unk4A0.unk672CC = p->unk4A0.unk20[0].unk2;
-    p->unk4A0.unk672CE = p->unk4A0.unk20[1].unk2;
-    p->unk4A0.unk672D0 = p->unk4A0.unk20[2].unk2;
-    p->unk4A0.unk672D2 = p->unk4A0.unk20[3].unk2;
-    p->unk4A0.unk672D4 = p->unk4A0.unk20[4].unk2;
-    p->unk4A0.unk672D6 = p->unk4A0.unk20[5].unk2;
+    p->unk4A0.unk672B8.unk12 = p->unk4A0.unk20[0].unk1;
+    p->unk4A0.unk672B8.unk14 = p->unk4A0.unk20[0].unk2;
+    p->unk4A0.unk672B8.unk16[0] = p->unk4A0.unk20[1].unk2;
+    p->unk4A0.unk672B8.unk16[1] = p->unk4A0.unk20[2].unk2;
+    p->unk4A0.unk672B8.unk16[2] = p->unk4A0.unk20[3].unk2;
+    p->unk4A0.unk672B8.unk16[3] = p->unk4A0.unk20[4].unk2;
+    p->unk4A0.unk672B8.unk16[4] = p->unk4A0.unk20[5].unk2;
     for (i = 0; i < 31; i++) {
-        ((Big *)p)->rec[i].val = func_08850520(p, D_0899CB60[i].id);
+        p->unk4A0.unk672B8.unk150[i].unk2 = func_08850520(p, D_0899CB60[i].id);
         v = func_0885028C(p, D_0899CB60[i].id, &buf);
-        ((Big *)p)->rec[i].a = (u32)((func_08850238(p, buf, v) + 0.05f) * 10.0f);
+        p->unk4A0.unk672B8.unk150[i].unk4 = (u32)((func_08850238(p, buf, v) + 0.05f) * 10.0f);
         if (v <= D_08930BDC[D_0899CBA0[i]].hi) {
-            ((Big *)p)->rec[i].rankA = 3;
+            p->unk4A0.unk672B8.unk150[i].unk0_1 = 3;
         } else if (v >= D_08930BDC[D_0899CBA0[i]].mid) {
-            ((Big *)p)->rec[i].rankA = 2;
+            p->unk4A0.unk672B8.unk150[i].unk0_1 = 2;
         } else if (v >= D_08930BDC[D_0899CBA0[i]].lo) {
-            ((Big *)p)->rec[i].rankA = 1;
+            p->unk4A0.unk672B8.unk150[i].unk0_1 = 1;
         } else {
-            ((Big *)p)->rec[i].rankA = 0;
+            p->unk4A0.unk672B8.unk150[i].unk0_1 = 0;
         }
         w = func_08850338(p, D_0899CB60[i].id, &buf);
-        ((Big *)p)->rec[i].b = (u32)((func_08850238(p, buf, w) + 0.05f) * 10.0f);
+        p->unk4A0.unk672B8.unk150[i].unk6 = (u32)((func_08850238(p, buf, w) + 0.05f) * 10.0f);
         if (w <= D_08930BDC[D_0899CBA0[i]].hi) {
-            ((Big *)p)->rec[i].rankB = 3;
+            p->unk4A0.unk672B8.unk150[i].unk0_3 = 3;
         } else if (w >= D_08930BDC[D_0899CBA0[i]].mid) {
-            ((Big *)p)->rec[i].rankB = 2;
+            p->unk4A0.unk672B8.unk150[i].unk0_3 = 2;
         } else if (w >= D_08930BDC[D_0899CBA0[i]].lo) {
-            ((Big *)p)->rec[i].rankB = 1;
+            p->unk4A0.unk672B8.unk150[i].unk0_3 = 1;
         } else {
-            ((Big *)p)->rec[i].rankB = 0;
+            p->unk4A0.unk672B8.unk150[i].unk0_3 = 0;
         }
         if (func_08852F1C(D_089CC438, D_0899CBA0[i])) {
-            ((Big *)p)->rec[i].got = 1;
+            p->unk4A0.unk672B8.unk150[i].unk0_0 = 1;
         }
     }
-    p->unk4A0.unk6734F = p->unk4A0.unk401C;
+    p->unk4A0.unk672B8.unk97 = p->unk4A0.unk401C;
     r = func_088552E0(p);
     if (r >= 0x164) {
-        p->unk4A0.unk67350 = 6;
+        p->unk4A0.unk672B8.unk98 = 6;
     } else if (r >= 0x10F) {
-        p->unk4A0.unk67350 = 5;
+        p->unk4A0.unk672B8.unk98 = 5;
     } else if (r >= 0xC0) {
-        p->unk4A0.unk67350 = 4;
+        p->unk4A0.unk672B8.unk98 = 4;
     } else if (r >= 0xA7) {
-        p->unk4A0.unk67350 = 3;
+        p->unk4A0.unk672B8.unk98 = 3;
     } else if (r >= 0x7A) {
-        p->unk4A0.unk67350 = 2;
+        p->unk4A0.unk672B8.unk98 = 2;
     } else if (r >= 0x46) {
-        p->unk4A0.unk67350 = 1;
+        p->unk4A0.unk672B8.unk98 = 1;
     } else {
-        p->unk4A0.unk67350 = 0;
+        p->unk4A0.unk672B8.unk98 = 0;
     }
 }

@@ -113,7 +113,7 @@ void func_0887AFB8(Unk08A62CB4 *arg0) {
         func_08892004(D_08A631A8, func_09A63198(D_09A44C5C, D_089B540A));
     case 5:
     case 6:
-        len = D_089CC438->unk4A0.unk45B8[92].unk404[D_089CC438->unk6AF12];
+        len = D_089CC438->unk4A0.unk672B8.unkA8[D_089CC438->unk6AF12 - 4001];
         func_08891474(D_08A631A8, 0xF4, 0xB2, &D_089A891C, len);
         if (arg0->unkAC != 0) {
             func_08890E38(D_08A631A8, 5);

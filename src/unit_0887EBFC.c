@@ -85,13 +85,13 @@ void func_0887EBFC(Unk08A62CB4 *arg0) {
         }
         g = D_089CC438;
         sum = 0;
-        sum += *(u16 *) ((char *)g + 0x67778);
-        sum += *(u16 *) ((char *)g + 0x6777A);
-        sum += *(u16 *) ((char *)g + 0x6777C);
-        sum += *(u16 *) ((char *)g + 0x6777E);
-        sum += *(u16 *) ((char *)g + 0x67780);
-        sum += *(u16 *) ((char *)g + 0x67782);
-        sum += *(u16 *) ((char *)g + 0x67784);
+        sum += g->unk4A0.unk672B8.unk20[0];
+        sum += g->unk4A0.unk672B8.unk20[1];
+        sum += g->unk4A0.unk672B8.unk20[2];
+        sum += g->unk4A0.unk672B8.unk20[3];
+        sum += g->unk4A0.unk672B8.unk20[4];
+        sum += g->unk4A0.unk672B8.unk20[5];
+        sum += g->unk4A0.unk672B8.unk20[6];
         if (sum != 0 && sum % 100 == 0) {
             func_088585E8(D_089CC438, (char *)&D_08A62C7C->unk684, 0x16, sum / 100, 0);
         }

@@ -162,8 +162,8 @@ void func_0889D8A8(Unk09A0B544 *arg0, u8 *id, s32 type, s32 *p) {
         a = p[0];
         b = p[1];
         size = 0x2FC;
-        memcpy(mp->data.da.hdr, (char *)D_089CC438 + 0x679A0, 8);
-        memcpy(mp->data.da.body, &((Row *)((char *)D_089CC438 + 0x67758))[a], a != 5 ? 0x2E0 : 0x218);
+        memcpy(mp->data.da.hdr, D_089CC438->unk4A0.unk672B8.unk248, 8);
+        memcpy(mp->data.da.body, &((Row *)((char *)&D_089CC438->unk4A0.unk672B8))[a], a != 5 ? 0x2E0 : 0x218);
         m.data.da.a = a;
         m.data.da.b = b;
         break;

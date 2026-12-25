@@ -11,5 +11,5 @@ typedef unsigned char u8;
 typedef unsigned long long u64;
 
 u8 func_08855278(Unk089CC438 *arg0, s32 arg1) {
-    return (*(u64 *)((char *)arg0 + 0x678A0) & ((u64)1 << arg1)) != 0;
+    return (arg0->unk4A0.unk672B8.unk148 & ((u64)1 << arg1)) != 0;
 }

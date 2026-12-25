@@ -110,14 +110,14 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
 
     rec = (char *)&D_089CC438->unk4A0.unk6974C[a1];
     other = 0;
-    if (memcmp((char *)D_089CC438 + 0x679A0, rec + 0x60, 8) == 0) {
-        s0 = (char *)D_089CC438 + 0x67758;
+    if (memcmp(D_089CC438->unk4A0.unk672B8.unk248, rec + 0x60, 8) == 0) {
+        s0 = (char *)&D_089CC438->unk4A0.unk672B8;
         tbl = D_09CD0280_game_sub;
     } else if ((s0 = func_09C28958_game_sub(a0, rec)) != 0) {
         tbl = D_09CD0350_game_sub;
         other = 1;
     } else {
-        s0 = (char *)D_089CC438 + 0x67758;
+        s0 = (char *)&D_089CC438->unk4A0.unk672B8;
         tbl = D_09CD0400_game_sub;
     }
     mask = 1 << func_088581C0(D_089CC438, *(u16 *)(rec + 0x2A));
@@ -165,7 +165,7 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
     n = 0;
     sum2 = 0;
     gmax = 0;
-    g = (u16 *)((char *)D_089CC438 + 0x67778);
+    g = D_089CC438->unk4A0.unk672B8.unk20;
     sum2 += g[0];
     sum2 += g[1];
     sum2 += g[2];
@@ -174,8 +174,8 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
     sum2 += g[5];
     sum2 += g[6];
     for (i4 = 0; i4 < 11; i4++) {
-        if (gmax < *(u16 *)((char *)D_089CC438 + 0x67D80 + i4 * 2)) {
-            gmax = *(u16 *)((char *)D_089CC438 + 0x67D80 + i4 * 2);
+        if (gmax < D_089CC438->unk4A0.unk672B8.unk628[i4]) {
+            gmax = D_089CC438->unk4A0.unk672B8.unk628[i4];
             gimax = i4;
         }
     }
@@ -191,9 +191,9 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
     gsc = 0;
     gnc = 0;
     for (j6 = 0; j6 < 13; j6++) {
-        if (D_089CC438->unk4A0.unk67E48[j6].unk0 != 0) {
+        if (D_089CC438->unk4A0.unk672B8.unkB90[j6].unk0 != 0) {
             gnc++;
-            gsc += D_089CC438->unk4A0.unk67E48[j6].unk3;
+            gsc += D_089CC438->unk4A0.unk672B8.unkB90[j6].unk3;
         }
     }
     gsc += gnc;
@@ -366,7 +366,7 @@ s32 func_09C27E38_game_sub(Unk09CFBBC8 *a0, s32 a1)
             c2 = 0;
             b = 1;
             k4 = 0;
-            gw = *(u64 *)((char *)D_089CC438 + 0x678A0);
+            gw = D_089CC438->unk4A0.unk672B8.unk148;
             for (; k4 < 48; k4++, b <<= 1) {
                 if (w & b) {
                     c1++;

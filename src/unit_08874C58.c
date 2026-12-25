@@ -263,7 +263,7 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
                 }
             }
             if (D_08A62C7C->unk28 & 0x10) {
-                *(u64 *)((char *)D_089CC438 + 0x677F8) |= D_08A62C7C->unk5B8;
+                D_089CC438->unk4A0.unk672B8.unkA0 |= D_08A62C7C->unk5B8;
             }
             func_0886F894(D_08A62C7C);
             {

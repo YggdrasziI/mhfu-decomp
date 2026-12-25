@@ -27,20 +27,20 @@ void func_08853C88(Unk089CC438 *arg0) {
     ScePspDateTime t;
 
     memset((char *)arg0 + 0x4A58, 0, 0x62D00);
-    memcpy((char *)arg0 + 0x67758, (char *)&arg0->unk4A0, 0x12);
+    memcpy((char *)arg0->unk4A0.unk672B8.unk0, (char *)&arg0->unk4A0, 0x12);
     sceWlanGetEtherAddr(mac);
     sceRtcGetCurrentClockLocalTime(&t);
-    ((char *)arg0)[0x679A0] = mac[3];
-    ((char *)arg0)[0x679A1] = mac[4];
-    ((char *)arg0)[0x679A2] = mac[5];
-    ((char *)arg0)[0x679A3] = t.year;
-    ((char *)arg0)[0x679A4] = ((t.month & 0xF) << 4) + ((t.day & 0x1E) >> 1);
-    ((char *)arg0)[0x679A5] = ((t.day & 1) << 7) + (t.minute & 0x1F);
-    ((char *)arg0)[0x679A6] = (t.second & 0x3F) + ((D_08A631A0->unkF7A554 & 0x300) >> 2);
-    ((char *)arg0)[0x679A7] = D_08A631A0->unkF7A554;
-    arg0->unk4A0.unk67352 = 0;
-    arg0->unk4A0.unk67354 = 0;
-    arg0->unk4A0.unk67356 = 0;
-    func_08816730(D_089CBBE8, (char *)arg0 + 0x6778C, 0x62, func_0885151C(arg0, D_089ACAE8));
+    arg0->unk4A0.unk672B8.unk248[0] = mac[3];
+    arg0->unk4A0.unk672B8.unk248[1] = mac[4];
+    arg0->unk4A0.unk672B8.unk248[2] = mac[5];
+    arg0->unk4A0.unk672B8.unk248[3] = t.year;
+    arg0->unk4A0.unk672B8.unk248[4] = ((t.month & 0xF) << 4) + ((t.day & 0x1E) >> 1);
+    arg0->unk4A0.unk672B8.unk248[5] = ((t.day & 1) << 7) + (t.minute & 0x1F);
+    arg0->unk4A0.unk672B8.unk248[6] = (t.second & 0x3F) + ((D_08A631A0->unkF7A554 & 0x300) >> 2);
+    arg0->unk4A0.unk672B8.unk248[7] = D_08A631A0->unkF7A554;
+    arg0->unk4A0.unk672B8.unk9A.unk0 = 0;
+    arg0->unk4A0.unk672B8.unk9A.unk2 = 0;
+    arg0->unk4A0.unk672B8.unk9A.unk4 = 0;
+    func_08816730(D_089CBBE8, (char *)arg0->unk4A0.unk672B8.unk34, 0x62, func_0885151C(arg0, D_089ACAE8));
     func_08853E20(arg0);
 }
