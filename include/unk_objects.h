@@ -58,6 +58,7 @@ typedef struct Unk09AC46B0_57C {
  * functions of the table where nothing calls them. */
 #ifdef __cplusplus
 struct Unk09AC46B0 : public UnkObj_A {
+    /* func_09AC4700_game_task */ virtual ~Unk09AC46B0();
 #include "unk_obj_v_c.inc"
 #include "unk_obj_c.inc"
     /* table +0x10 */ void func_09AC47C0_game_task();
@@ -124,6 +125,7 @@ typedef struct Unk09AC46B0 {
  * gives the parts it clears or builds: 0x8D0 is five objects of 0x140. */
 #ifdef __cplusplus
 struct Unk088CE05C : public UnkObj_A {
+    /* func_088CE208 */ virtual ~Unk088CE05C();
 #include "unk_obj_v_b.inc"
 #include "unk_obj_b.inc"
 };
@@ -162,6 +164,7 @@ typedef struct Unk09A652A0_13F0 {
  * Unk088CE05C (lobby_task, 0x1110 bytes and more) have other fields from 0x10F0. */
 #ifdef __cplusplus
 struct Unk09A652A0 : public Unk088CE05C {
+    /* func_09A652D8_game_task */ virtual ~Unk09A652A0();
 #include "unk_obj_d.inc"
 };
 #else

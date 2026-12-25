@@ -94,9 +94,7 @@ void func_088DC8DC(Unk09A4F0C4 *arg0) {
     func_088DC76C(arg0, obj);
     unlink(D_08A62C5C, obj);
     g = D_08A62C5C;
-    if (obj != 0) {
-        obj->vfunc_08(1);
-    }
+    delete obj;
     func_08859C40(&g->unk80000, obj);
 }
 

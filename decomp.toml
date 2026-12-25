@@ -1824,6 +1824,8 @@ flags = "-O4 -opt nointrinsics -sdatathreshold 0 -inline bottomup -RTTI off"
 # <module> is the module of the unit: the splits name the functions of another module without
 # its suffix (first group), so a member of a class of game_task called in em33 loses it.
 member_names = '(func_[0-9A-F]{8})_(?!<module>\b)\w+|func_[0-9A-F]{8}\w*'
+# The symbols of these classes that no source can name (destructor, virtual table, operator delete).
+member_symbols = "config/ULES01213/member_symbols.txt"
 
 # Extra flags for the sources of one directory (tools/configure.py). The IJG JPEG
 # library is built for speed (`-O4,p`) and finds <stddef.h>... in include/libc

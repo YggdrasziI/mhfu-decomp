@@ -139,7 +139,7 @@ segments:
       - [0x7668, cpp, overlays/em07/unit_09D217E8]
       - [0x76C8, cpp, overlays/em07/unit_09D21848]
       - [0x76D0, cpp, overlays/em07/unit_09D21850]
-      - [0x76D8, c, overlays/em07/unit_09D21858]
+      - [0x76D8, cpp, overlays/em07/unit_09D21858]
       - [0x7738, cpp, overlays/em07/unit_09D218B8]
       - [0x7740, cpp, overlays/em07/unit_09D218C0]
       - [0xA098, c, overlays/em07/unit_09D24218]

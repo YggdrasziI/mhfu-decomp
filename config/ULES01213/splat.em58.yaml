@@ -175,7 +175,7 @@ segments:
       - [0x7890, cpp, overlays/em58/unit_09D21A10]
       - [0x78B0, cpp, overlays/em58/unit_09D21A30]
       - [0x78D0, cpp, overlays/em58/unit_09D21A50]
-      - [0x7970, c, overlays/em58/unit_09D21AF0]
+      - [0x7970, cpp, overlays/em58/unit_09D21AF0]
       - [0x79D0, cpp, overlays/em58/unit_09D21B50]
       - [0x79D8, cpp, overlays/em58/unit_09D21B58]
       - [0xB770, c, overlays/em58/unit_09D258F0]

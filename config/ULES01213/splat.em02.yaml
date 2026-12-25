@@ -170,7 +170,7 @@ segments:
       - [0xC378, cpp, overlays/em02/unit_09D264F8]
       - [0xC3D8, cpp, overlays/em02/unit_09D26558]
       - [0xC4D0, cpp, overlays/em02/unit_09D26650]
-      - [0xC4D8, c, overlays/em02/unit_09D26658]
+      - [0xC4D8, cpp, overlays/em02/unit_09D26658]
       - [0xC538, cpp, overlays/em02/unit_09D266B8]
       - [0xC540, cpp, overlays/em02/unit_09D266C0]
       - [0xE3E0, c, overlays/em02/unit_09D28560]

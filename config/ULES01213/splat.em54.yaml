@@ -178,7 +178,7 @@ segments:
       - [0x14800, cpp, overlays/em54/unit_09D2E980]
       - [0x14828, cpp, overlays/em54/unit_09D2E9A8]
       - [0x14898, cpp, overlays/em54/unit_09D2EA18]
-      - [0x149B0, c, overlays/em54/unit_09D2EB30]
+      - [0x149B0, cpp, overlays/em54/unit_09D2EB30]
       - [0x14A10, cpp, overlays/em54/unit_09D2EB90]
       - [0x14A18, cpp, overlays/em54/unit_09D2EB98]
       - [0x16DF8, cpp, overlays/em54/unit_09D30F78]

@@ -78,6 +78,7 @@ EXTERN_FUNCTIONS = project.CONFIG["compiler"].get("extern_functions", {})
 COMPILER_DIRS = project.CONFIG["compiler"].get("dirs", {})
 FILE_FLAGS = project.CONFIG["compiler"].get("file_flags", {})  # one source: extra flags
 MEMBER_NAMES = project.CONFIG["compiler"].get("member_names")  # member functions: their name alone
+MEMBER_SYMBOLS = project.CONFIG["compiler"].get("member_symbols")  # destructors, virtual tables: file of their names
 
 AS_FLAGS = "-EL -march=mips32r2 -mabi=32 -G0 -no-pad-sections -Iinclude"
 LD_FLAGS = "-EL --no-check-sections"
@@ -162,6 +163,11 @@ def cc_rule(source: str) -> str:
     return "cc"
 
 
+def member_deps(source: str) -> list[str]:
+    """The file of the names of the C++ symbols, for the units that read it."""
+    return [MEMBER_SYMBOLS] if MEMBER_SYMBOLS and source.endswith(".cpp") and cc_rule(source) == "cc" else []
+
+
 dropping = set()  # sources of [compiler.drop_functions] that a compile used
 extern_used = set()  # the same for [compiler.extern_functions]
 
@@ -186,6 +192,8 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
             f"--extern-function {ninja_syntax.escape(f)} " for f in externs)
     if MEMBER_NAMES and source.endswith(".cpp") and not any(source.startswith(d + "/") for d in project.CONFIG["compiler"].get("dirs", {})):
         variables["cc_wrap"] = variables.get("cc_wrap", "") + f'--plain-members "{ninja_syntax.escape(MEMBER_NAMES.replace('<module>', module.name))}" '
+        if MEMBER_SYMBOLS:
+            variables["cc_wrap"] += f"--symbol-names {MEMBER_SYMBOLS} "
     for section, align in module.section_align.items():
         if section == ".data" and source in data_only_sources(module):
             continue  # a data unit's globals keep the compiler's 4-byte alignment, as linked
@@ -569,7 +577,7 @@ def main() -> None:
                     unit_objs.append(obj)
             elif src.endswith((".c", ".cpp")):
                 source = src[len(posix(build_dir)) + 1:]
-                n.build(obj, cc_rule(source), source, implicit=rule_deps[cc_rule(source)] + [posix(binutils_stamp)],
+                n.build(obj, cc_rule(source), source, implicit=rule_deps[cc_rule(source)] + member_deps(source) + [posix(binutils_stamp)],
                         variables=cc_variables(source, module))
                 unit = Path(source).with_suffix("").relative_to("src").as_posix()
                 target_asm = write_target_asm(module.name, unit)
@@ -600,7 +608,7 @@ def main() -> None:
             if target_obj not in objs:
                 continue  # another module's, or no piece starts there yet
             obj = posix(build_dir / source) + ".o"
-            n.build(obj, cc_rule(source), source, implicit=rule_deps[cc_rule(source)] + [posix(binutils_stamp)],
+            n.build(obj, cc_rule(source), source, implicit=rule_deps[cc_rule(source)] + member_deps(source) + [posix(binutils_stamp)],
                     variables=cc_variables(source, module))
             unit = Path(source).with_suffix("").relative_to("src").as_posix()
             units = [u for u in units if u.get("target_path") != target_obj]

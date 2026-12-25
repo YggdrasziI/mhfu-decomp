@@ -1,7 +1,7 @@
 /* The virtual functions of UnkObj_A (unk_objects.h), table D_089BAB44: also the first ones of the objects that start
  * with it. C units see the table as a pointer. */
 #ifdef __cplusplus
-    virtual void vfunc_08(int);
+    /* func_088644E8 */ virtual ~UnkObj_A();
     virtual void vfunc_0C(void *, void *, float, float, float);
     virtual void vfunc_10();
     virtual void vfunc_14();

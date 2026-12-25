@@ -212,7 +212,7 @@ segments:
       - [0xC880, cpp, overlays/em59/unit_09D26A00]
       - [0xC888, c, overlays/em59/unit_09D26A08]
       - [0xC8B0, cpp, overlays/em59/unit_09D26A30]
-      - [0xC8E8, c, overlays/em59/unit_09D26A68]
+      - [0xC8E8, cpp, overlays/em59/unit_09D26A68]
       - [0xC948, cpp, overlays/em59/unit_09D26AC8]
       - [0xc950, pad, pad_09D26AD0]
       - [0xc980, .data, overlays/em59/unit_09D26B00]

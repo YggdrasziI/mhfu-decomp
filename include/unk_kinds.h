@@ -50,6 +50,7 @@ typedef struct Unk089BBE7C_790 {
 
 #ifdef __cplusplus
 struct Unk089BBE7C : public Unk09AC46B0 {
+    /* func_09AB46F0_game_task */ virtual ~Unk089BBE7C();
     /* 0x790 */ Unk089BBE7C_790 unk790;
     /* table +0x18 */ void func_09D2FCE8_em01();
     /* table +0x40 */ void func_09D1A208_em01();
@@ -101,6 +102,7 @@ typedef struct Unk089BE6B0_790 {
 
 #ifdef __cplusplus
 struct Unk089BE6B0 : public Unk09AC46B0 {
+    /* func_09D26658_em02 */ virtual ~Unk089BE6B0();
     /* 0x790 */ Unk089BE6B0_790 unk790;
     /* table +0x18 */ void func_09D266C0_em02();
     /* table +0x40 */ void func_09D1AF58_em02();
@@ -138,6 +140,7 @@ typedef struct Unk089BE7F0_790 {
 
 #ifdef __cplusplus
 struct Unk089BE7F0 : public Unk09AC46B0 {
+    /* func_09D21858_em07 */ virtual ~Unk089BE7F0();
     /* 0x790 */ Unk089BE7F0_790 unk790;
     /* table +0x18 */ void func_09D218C0_em07();
     /* table +0x40 */ void func_09D1A760_em07();
@@ -199,6 +202,7 @@ typedef struct Unk089BBD80_790 {
 
 #ifdef __cplusplus
 struct Unk089BBD80 : public Unk09AC46B0 {
+    /* func_09AB4750_game_task */ virtual ~Unk089BBD80();
     /* 0x790 */ Unk089BBD80_790 unk790;
     /* table +0x18 */ void func_09D27190_em14();
     /* table +0x40 */ void func_09D1B1C8_em14();
@@ -257,6 +261,7 @@ typedef struct Unk089BBC84_790 {
 
 #ifdef __cplusplus
 struct Unk089BBC84 : public Unk09AC46B0 {
+    /* func_09AB47B0_game_task */ virtual ~Unk089BBC84();
     /* 0x790 */ Unk089BBC84_790 unk790;
     /* table +0x18 */ void func_09D27D30_em15();
     /* table +0x40 */ void func_09D1B028_em15();
@@ -317,6 +322,7 @@ typedef struct Unk089BBB88_790 {
 
 #ifdef __cplusplus
 struct Unk089BBB88 : public Unk09AC46B0 {
+    /* func_09AB4810_game_task */ virtual ~Unk089BBB88();
     /* 0x790 */ Unk089BBB88_790 unk790;
     /* table +0x18 */ void func_09D27CC8_em17();
     /* table +0x40 */ void func_09D1AB88_em17();
@@ -368,6 +374,7 @@ typedef struct Unk089BBA8C_790 {
 
 #ifdef __cplusplus
 struct Unk089BBA8C : public Unk09AC46B0 {
+    /* func_09AB4870_game_task */ virtual ~Unk089BBA8C();
     /* 0x790 */ Unk089BBA8C_790 unk790;
     /* table +0x18 */ void func_09D2CE08_em20();
     /* table +0x40 */ void func_09D291C8_em20();
@@ -427,6 +434,7 @@ typedef struct Unk089BB990_790 {
 
 #ifdef __cplusplus
 struct Unk089BB990 : public Unk09AC46B0 {
+    /* func_09AB48D0_game_task */ virtual ~Unk089BB990();
     /* 0x790 */ Unk089BB990_790 unk790;
     /* table +0x18 */ void func_09D28988_em21();
     /* table +0x40 */ void func_09D1B328_em21();
@@ -458,6 +466,7 @@ typedef struct Unk089BB894_790 {
 
 #ifdef __cplusplus
 struct Unk089BB894 : public Unk09AC46B0 {
+    /* func_09AB4930_game_task */ virtual ~Unk089BB894();
     /* 0x790 */ Unk089BB894_790 unk790;
     /* table +0x18 */ void func_09D1EF60_em33();
     /* table +0x34 */ void func_09D1E638_em33(float *a1, float *a2);
@@ -506,6 +515,7 @@ typedef struct Unk089BB798_790 {
 
 #ifdef __cplusplus
 struct Unk089BB798 : public Unk09AC46B0 {
+    /* func_09AB4990_game_task */ virtual ~Unk089BB798();
     /* 0x790 */ Unk089BB798_790 unk790;
     /* table +0x18 */ void func_09D2C488_em40();
     /* table +0x40 */ void func_09D1ACB8_em40();
@@ -560,6 +570,7 @@ typedef struct Unk089BECA0_790 {
 
 #ifdef __cplusplus
 struct Unk089BECA0 : public Unk09AC46B0 {
+    /* func_09D2EB30_em54 */ virtual ~Unk089BECA0();
     /* 0x790 */ Unk089BECA0_790 unk790;
     /* table +0x18 */ void func_09D2E9A8_em54();
     /* table +0x40 */ void func_09D20C60_em54();
@@ -608,6 +619,7 @@ typedef struct Unk089BEE08_790 {
 
 #ifdef __cplusplus
 struct Unk089BEE08 : public Unk09AC46B0 {
+    /* func_09D20D40_em55 */ virtual ~Unk089BEE08();
     /* 0x790 */ Unk089BEE08_790 unk790;
     /* table +0x18 */ void func_09D20F80_em55();
     /* table +0x40 */ void func_09D1ABA0_em55();
@@ -677,6 +689,7 @@ typedef struct Unk089BEF04_790 {
 
 #ifdef __cplusplus
 struct Unk089BEF04 : public Unk09AC46B0 {
+    /* func_09D21AF0_em58 */ virtual ~Unk089BEF04();
     /* 0x790 */ Unk089BEF04_790 unk790;
     /* table +0x18 */ void func_09D20FC0_em58();
     /* table +0x40 */ void func_09D1AD58_em58();
@@ -740,6 +753,7 @@ typedef struct Unk089BF0D8_790 {
 
 #ifdef __cplusplus
 struct Unk089BF0D8 : public Unk09AC46B0 {
+    /* func_09D26A68_em59 */ virtual ~Unk089BF0D8();
     /* 0x790 */ Unk089BF0D8_790 unk790;
     /* table +0x18 */ void func_09D1A800_em59();
     /* table +0x30 */ int func_09D26A30_em59();
@@ -801,6 +815,7 @@ typedef struct Unk089BB69C_790 {
 
 #ifdef __cplusplus
 struct Unk089BB69C : public Unk09AC46B0 {
+    /* func_09AB49F0_game_task */ virtual ~Unk089BB69C();
     /* 0x790 */ Unk089BB69C_790 unk790;
     /* table +0x18 */ void func_09D3F338_em75();
     /* table +0x40 */ void func_09D25F38_em75();
@@ -855,6 +870,7 @@ typedef struct Unk089BB5A0_790 {
 
 #ifdef __cplusplus
 struct Unk089BB5A0 : public Unk09AC46B0 {
+    /* func_09AB4A50_game_task */ virtual ~Unk089BB5A0();
     /* 0x790 */ Unk089BB5A0_790 unk790;
     /* table +0x18 */ void func_09D2D588_em82();
     /* table +0x40 */ void func_09D29BA0_em82();
@@ -915,6 +931,7 @@ typedef struct Unk089BB4A4_790 {
 
 #ifdef __cplusplus
 struct Unk089BB4A4 : public Unk09AC46B0 {
+    /* func_09AB4AB0_game_task */ virtual ~Unk089BB4A4();
     /* 0x790 */ Unk089BB4A4_790 unk790;
     /* table +0x18 */ void func_09D296E0_em83();
     /* table +0x40 */ void func_09D1B470_em83();
@@ -947,6 +964,7 @@ typedef struct Unk089BC074_790 {
 
 #ifdef __cplusplus
 struct Unk089BC074 : public Unk09AC46B0 {
+    /* func_09ADFB58_game_task */ virtual ~Unk089BC074();
     /* 0x790 */ Unk089BC074_790 unk790;
     /* table +0x18 */ void func_09ADFBB8_game_task();
     /* table +0x40 */ void func_09ADAFD0_game_task();
@@ -978,6 +996,7 @@ typedef struct Unk089BC170_790 {
 
 #ifdef __cplusplus
 struct Unk089BC170 : public Unk09AC46B0 {
+    /* func_09AE3E98_game_task */ virtual ~Unk089BC170();
     /* 0x790 */ Unk089BC170_790 unk790;
     /* table +0x18 */ void func_09AE3EF8_game_task();
     /* table +0x40 */ void func_09AE3CC8_game_task();
@@ -1034,6 +1053,7 @@ typedef struct Unk089BC26C_790 {
 
 #ifdef __cplusplus
 struct Unk089BC26C : public Unk09AC46B0 {
+    /* func_09AF1BC8_game_task */ virtual ~Unk089BC26C();
     /* 0x790 */ Unk089BC26C_790 unk790;
     /* table +0x18 */ void func_09AF1C28_game_task();
     /* table +0x40 */ void func_09AE64B0_game_task();
@@ -1046,6 +1066,7 @@ struct Unk089BC26C : public Unk09AC46B0 {
     /* table +0x84 */ void func_09AE6678_game_task();
     /* table +0x88 */ void func_09AE8180_game_task(int a1, int a2, unsigned char a3);
     /* table +0xE4 */ void func_09AF1A40_game_task();
+    /* table +0xEC */ void func_09AF1BA8_game_task();
     /* table +0xF0 */ void func_09AF19E0_game_task();
 };
 #endif
@@ -1079,6 +1100,7 @@ typedef struct Unk089BC368_790 {
 
 #ifdef __cplusplus
 struct Unk089BC368 : public Unk09AC46B0 {
+    /* func_09AF8360_game_task */ virtual ~Unk089BC368();
     /* 0x790 */ Unk089BC368_790 unk790;
     /* table +0x18 */ void func_09AF83C0_game_task();
     /* table +0x40 */ void func_09AF81D8_game_task();
@@ -1103,6 +1125,7 @@ typedef struct Unk089BC464_790 {
 
 #ifdef __cplusplus
 struct Unk089BC464 : public Unk09AC46B0 {
+    /* func_09AFC060_game_task */ virtual ~Unk089BC464();
     /* 0x790 */ Unk089BC464_790 unk790;
     /* table +0x18 */ void func_09AFC0C0_game_task();
     /* table +0x40 */ void func_09AF9CB8_game_task();
@@ -1145,6 +1168,7 @@ typedef struct Unk089BC65C_790 {
 
 #ifdef __cplusplus
 struct Unk089BC65C : public Unk09AC46B0 {
+    /* func_09B0E7E0_game_task */ virtual ~Unk089BC65C();
     /* 0x790 */ Unk089BC65C_790 unk790;
     /* table +0x18 */ void func_09AFC8D0_game_task();
     /* table +0x40 */ void func_09B0E290_game_task();
@@ -1178,6 +1202,7 @@ typedef struct Unk089BC758_790 {
 
 #ifdef __cplusplus
 struct Unk089BC758 : public Unk09AC46B0 {
+    /* func_09B0F128_game_task */ virtual ~Unk089BC758();
     /* 0x790 */ Unk089BC758_790 unk790;
     /* table +0x18 */ void func_09AFD1D0_game_task();
     /* table +0x40 */ void func_09B0EEB8_game_task();
@@ -1220,6 +1245,7 @@ typedef struct Unk089BC854_790 {
 
 #ifdef __cplusplus
 struct Unk089BC854 : public Unk09AC46B0 {
+    /* func_09B15238_game_task */ virtual ~Unk089BC854();
     /* 0x790 */ Unk089BC854_790 unk790;
     /* table +0x18 */ void func_09AFD2F8_game_task();
     /* table +0x40 */ void func_09B14910_game_task();
@@ -1266,6 +1292,7 @@ typedef struct Unk089BC950_790 {
 
 #ifdef __cplusplus
 struct Unk089BC950 : public Unk09AC46B0 {
+    /* func_09B1CAD8_game_task */ virtual ~Unk089BC950();
     /* 0x790 */ Unk089BC950_790 unk790;
     /* table +0x18 */ void func_09AFD858_game_task();
     /* table +0x40 */ void func_09B15D38_game_task();
@@ -1297,6 +1324,7 @@ typedef struct Unk089BD130_790 {
 
 #ifdef __cplusplus
 struct Unk089BD130 : public Unk09AC46B0 {
+    /* func_09B628A8_game_task */ virtual ~Unk089BD130();
     /* 0x790 */ Unk089BD130_790 unk790;
     /* table +0x18 */ void func_09AFE228_game_task();
     /* table +0x40 */ void func_09B60FB8_game_task();
@@ -1333,6 +1361,7 @@ typedef struct Unk089BC560_790 {
 
 #ifdef __cplusplus
 struct Unk089BC560 : public Unk09AC46B0 {
+    /* func_09B06248_game_task */ virtual ~Unk089BC560();
     /* 0x790 */ Unk089BC560_790 unk790;
     /* table +0x18 */ void func_09B062A8_game_task();
     /* table +0x40 */ void func_09B04FA8_game_task();
@@ -1358,6 +1387,7 @@ typedef struct Unk089BCA4C_790 {
 
 #ifdef __cplusplus
 struct Unk089BCA4C : public Unk09AC46B0 {
+    /* func_09B1D1C8_game_task */ virtual ~Unk089BCA4C();
     /* 0x790 */ Unk089BCA4C_790 unk790;
     /* table +0x40 */ void func_09B1D178_game_task();
     /* table +0x74 */ void func_09B1CB38_game_task();
@@ -1389,6 +1419,7 @@ typedef struct Unk089BCB48_790 {
 
 #ifdef __cplusplus
 struct Unk089BCB48 : public Unk09AC46B0 {
+    /* func_09B29028_game_task */ virtual ~Unk089BCB48();
     /* 0x790 */ Unk089BCB48_790 unk790;
     /* table +0x18 */ void func_09B29088_game_task();
     /* table +0x40 */ void func_09B1DBD0_game_task();
@@ -1444,6 +1475,7 @@ typedef struct Unk089BCC44_790 {
 
 #ifdef __cplusplus
 struct Unk089BCC44 : public Unk09AC46B0 {
+    /* func_09B44B60_game_task */ virtual ~Unk089BCC44();
     /* 0x790 */ Unk089BCC44_790 unk790;
     /* table +0x18 */ void func_09B41B50_game_task();
     /* table +0x30 */ unsigned int func_09B31FC0_game_task();
@@ -1489,6 +1521,7 @@ typedef struct Unk089BCD40_790 {
 
 #ifdef __cplusplus
 struct Unk089BCD40 : public Unk09AC46B0 {
+    /* func_09B50810_game_task */ virtual ~Unk089BCD40();
     /* 0x790 */ Unk089BCD40_790 unk790;
     /* table +0x18 */ void func_09B4DE60_game_task();
     /* table +0x40 */ void func_09B50590_game_task();
@@ -1533,6 +1566,7 @@ typedef struct Unk089BCE3C_790 {
 
 #ifdef __cplusplus
 struct Unk089BCE3C : public Unk09AC46B0 {
+    /* func_09B570E8_game_task */ virtual ~Unk089BCE3C();
     /* 0x790 */ Unk089BCE3C_790 unk790;
     /* table +0x18 */ void func_09B50870_game_task();
     /* table +0x40 */ void func_09B570A0_game_task();
@@ -1576,6 +1610,7 @@ typedef struct Unk089BCF38_790 {
 
 #ifdef __cplusplus
 struct Unk089BCF38 : public Unk09AC46B0 {
+    /* func_09B5B510_game_task */ virtual ~Unk089BCF38();
     /* 0x790 */ Unk089BCF38_790 unk790;
     /* table +0x18 */ void func_09B57148_game_task();
     /* table +0x40 */ void func_09B5B478_game_task();
@@ -1610,6 +1645,7 @@ typedef struct Unk089BD034_790 {
 
 #ifdef __cplusplus
 struct Unk089BD034 : public Unk09AC46B0 {
+    /* func_09B60E90_game_task */ virtual ~Unk089BD034();
     /* 0x790 */ Unk089BD034_790 unk790;
     /* table +0x18 */ void func_09B5B570_game_task();
     /* table +0x40 */ void func_09B5CDD0_game_task();

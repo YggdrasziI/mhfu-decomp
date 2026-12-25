@@ -7394,8 +7394,21 @@ group of `member_names` gives it that name.
 - `tools/psp/prototypes.py` follows free functions only: these members are out of its counts, their class declares them once.
 - From C to C++: a call at the end of a function is a jump (`j`) only with `#pragma exceptions off`.
 - Left as they were: large functions whose registers change with `this` (em01 09D2A8F0, em14 09D1A3B8, em17 09D1AED0...) and
-  destructors, that receive a `char **` (store the table, call the destructor of the base, free the object when the second argument
-  is above 0: the shape of a C++ destructor; not tried as `~Class()`).
+  functions whose first parameter is still a `char *`.
+
+### Destructors (2026-12-25)
+
+A function that stores a table at 0x0, calls another one with (object, 0), frees the object with `func_0886454C` when its second
+argument is above 0 and returns the object is a C++ destructor: the compiler adds all of that. `Unk089BC074::~Unk089BC074() {}`
+is the 23 instructions of func_09ADFB58_game_task. The 35 kinds of monsters, their base class (`func_09AC4700_game_task`) and the
+character of `game_task` (`func_09A652D8_game_task`) are written so; `virtual ~UnkObj_A()` is the slot 0x08 of the tables.
+- `if (obj != 0) obj->vfunc_08(1);` is `delete obj;` (func_088DC8DC): the test comes with it.
+- The destructor is the first virtual function, so its unit emits the table (`__vt__`, 0xFC bytes, the size of the original one).
+  The tables are data of BOOT.BIN here: `config/ULES01213/member_symbols.txt` gives the names of the destructors, of the
+  tables and of `operator delete`, and `compile.py --symbol-names` removes the emitted table (`extern`).
+- `#pragma exceptions off` is needed, as for a call at the end of a function.
+- Left in C: func_088644E8 (`UnkObj_A`; its own base, func_08861604, stores three tables) and func_088CE208 (`Unk088CE05C`: members with
+  a destructor and an array of five objects of 0x140 bytes).
 
 ### Integer or pointer: the object does not tell (2026-12-25)
 
