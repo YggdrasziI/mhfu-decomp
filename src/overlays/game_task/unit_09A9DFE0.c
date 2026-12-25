@@ -55,7 +55,7 @@ void func_09A9DFE0_game_task(UnkObj_A *o)
         in.y = 0.0f;
         in.z = 55.0f;
         in.w = 0.0f;
-        vec_tfm3((Mtx *)((char *)o + 0x10), &in, &out);
+        vec_tfm3((Mtx *)(o->unk10), &in, &out);
         pos.x = o->unk200 + out.x;
         pos.y = o->unk204 + out.y;
         pos.z = o->unk208 + out.z;
@@ -64,7 +64,7 @@ void func_09A9DFE0_game_task(UnkObj_A *o)
             o->unk204 = res;
         }
         in.z = 55.0f;
-        vec_tfm3((Mtx *)((char *)o + 0x10), &in, &out);
+        vec_tfm3((Mtx *)(o->unk10), &in, &out);
         o->unk200 += out.x;
         o->unk204 += out.y;
         o->unk208 += out.z;

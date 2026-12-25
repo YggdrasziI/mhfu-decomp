@@ -32,7 +32,7 @@ void func_09A98E38_game_task(Unk09A652A0 *arg0, s32 arg1) {
     if (*(volatile u8 *)&arg0->unk1D5 != 1) {
         arg0->unk1D5 += 1;
         arg0->unk414 = 0x1E;
-        *(s16 *)((char *)arg0 + 0x630) = 0;
+        arg0->unk630 = 0;
         func_088966C0(D_089CBBEC, 0x10);
         if (arg1 == 2) {
             if ((s32)(arg0->unk1E6 == D_089CC438->unk28) == 1) {

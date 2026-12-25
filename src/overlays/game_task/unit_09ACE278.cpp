@@ -8,56 +8,10 @@
  * class; field names are their offsets.
  */
 
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
-
-struct Obj {
-    virtual void v_0(s32 a);
-    virtual void v_1(s32 a);
-    virtual void v_2(s32 a);
-    virtual void v_3(s32 a);
-    virtual void v_4(s32 a);
-    virtual void v_5(s32 a);
-    virtual void v_6(s32 a);
-    virtual void v_7(s32 a);
-    virtual void v_8(s32 a);
-    virtual void v_9(s32 a);
-    virtual void v_10(s32 a);
-    virtual void v_11(s32 a);
-    virtual void v_12(s32 a);
-    virtual void v_13(s32 a);
-    virtual void v_14(s32 a);
-    virtual void v_15(s32 a);
-    virtual void v_16(s32 a);
-    virtual void v_17(s32 a);
-    virtual void v_18(s32 a);
-    virtual void v_19(s32 a);
-    virtual void v_20(s32 a);
-    virtual void v_21(s32 a);
-    virtual void v_22(s32 a);
-    virtual void v_23(s32 a);
-    virtual void v_24(s32 a);
-    virtual void v_25(s32 a);
-    virtual void v_26(s32 a);
-    virtual void v_27(s32 a);
-    virtual void v_28(s32 a);
-    virtual void v_29(s32 a);
-    virtual void v_30(s32 a);
-    virtual void v_31(s32 a);
-    virtual void v_32(s32 a);
-    virtual void v_33(s32 a);
-    virtual void v_34(s32 a);
-    virtual void v_35(s32 a);
-    virtual void v_36(s32 a);
-    virtual void v_37(s32 a);
-    virtual void v_38(s32 a);
-    virtual void v_39(s32 a);
-    virtual void v_40(s32 a);
-    virtual void v_41(s32 a);
-    virtual void v_42(s32 a);
-    virtual void v_43(s32 a);
-    virtual void v_44(s32 a);
-};
 
 struct ObjData {
     char pad[0x1E8];
@@ -66,7 +20,7 @@ struct ObjData {
 
 #define STATE(o) (((ObjData *)(o))->b1E8)
 
-extern "C" void func_09ACE278_game_task(Obj *o, u8 mode, s32 arg) {
+extern "C" void func_09ACE278_game_task(Unk09AC46B0 *o, u8 mode, s32 arg) {
     switch (mode) {
     case 1:
         switch (STATE(o)) {
@@ -80,7 +34,7 @@ extern "C" void func_09ACE278_game_task(Obj *o, u8 mode, s32 arg) {
         case 0x41:
         case 0x0F:
         case 0x2D:
-            o->v_41(arg);
+            o->vfunc_AC(arg);
             break;
         }
         break;
@@ -90,7 +44,7 @@ extern "C" void func_09ACE278_game_task(Obj *o, u8 mode, s32 arg) {
         case 0x32:
         case 0x37:
         case 0x3A:
-            o->v_42(arg);
+            o->vfunc_B0(arg);
             break;
         }
         break;
@@ -106,7 +60,7 @@ extern "C" void func_09ACE278_game_task(Obj *o, u8 mode, s32 arg) {
         case 0x41:
         case 0x0F:
         case 0x2D:
-            o->v_43(arg);
+            o->vfunc_B4(arg);
             break;
         }
         break;
@@ -122,7 +76,7 @@ extern "C" void func_09ACE278_game_task(Obj *o, u8 mode, s32 arg) {
         case 0x41:
         case 0x0F:
         case 0x2D:
-            o->v_44(arg);
+            o->vfunc_B8(arg);
             break;
         }
         break;

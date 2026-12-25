@@ -31,7 +31,7 @@ void func_09D2EB80_em01(Unk09AC46B0 *p, s32 idx) {
     if (p->unkBE != 0) {
         return;
     }
-    t = *(f32 *)((char *)p + 0x90);
+    t = *(f32 *)&p->unk80[16];
     if (0.0f == t || 1.0f == t) {
         p->unk244 = k[0].v;
     } else {

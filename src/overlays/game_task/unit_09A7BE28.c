@@ -90,9 +90,9 @@ void func_09A7BE28_game_task(Unk09A652A0 *self) {
     case 0: {
         f32 d;
         u8 tmp;
-        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, *(s32 *)((char *)self + 0x121C), &v90);
+        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, (s32)self->unk121C, &v90);
         d = xz_dist((Vec *)((char *)self + 0x200), &v90);
-        if (d - *(f32 *)(*(char **)((char *)self + 0x121C) + 0xC) * *(f32 *)(e + 0x220) <= 70.0f) {
+        if (d - *(f32 *)(((char *)self->unk121C) + 0xC) * *(f32 *)(e + 0x220) <= 70.0f) {
             self->unk120C = 2;
         } else {
             self->unk120C = 1;
@@ -121,15 +121,15 @@ void func_09A7BE28_game_task(Unk09A652A0 *self) {
             }
             r = func_09A83318_game_task(self, 1000, 200000, 300);
             if (r != 0) {
-                *(s32 *)((char *)self + 0x121C) = func_09A84AF0_game_task(self, r);
+                *(s32 *)&self->unk121C = func_09A84AF0_game_task(self, r);
                 self->unk13B4 = 0;
                 self->unk120C = 0;
             }
         } else {
-            func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, *(s32 *)((char *)self + 0x121C), &v80);
+            func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, (s32)self->unk121C, &v80);
             func_09A85200_game_task(self, &v80, (s32)(1536.0f * self->unk11D0), 0);
             d = xz_dist((Vec *)((char *)self + 0x200), &v80);
-            if (d - *(f32 *)(*(char **)((char *)self + 0x121C) + 0xC) * *(f32 *)(e + 0x220) <= 70.0f) {
+            if (d - *(f32 *)(((char *)self->unk121C) + 0xC) * *(f32 *)(e + 0x220) <= 70.0f) {
                 self->unk120C = 2;
             }
         }
@@ -144,9 +144,9 @@ void func_09A7BE28_game_task(Unk09A652A0 *self) {
             func_09A83E58_game_task(self, (UnkObj_A *)e) == 1) {
             func_09A77750_game_task((Unk09A652A0 *)(char *)self, 0x11);
         } else {
-            func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, *(s32 *)((char *)self + 0x121C), &v70);
+            func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, (s32)self->unk121C, &v70);
             d = xz_dist((Vec *)((char *)self + 0x200), &v70);
-            d2 = d - *(f32 *)(*(char **)((char *)self + 0x121C) + 0xC) * *(f32 *)(e + 0x220);
+            d2 = d - *(f32 *)(((char *)self->unk121C) + 0xC) * *(f32 *)(e + 0x220);
             if (self->unk13B4 > 0) {
                 func_09A85200_game_task(self, &v70, (s32)(2048.0f * self->unk11D0), 0);
                 self->unk120C = 1;

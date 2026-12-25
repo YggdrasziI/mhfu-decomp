@@ -249,5 +249,5 @@ void func_09ABC588_lobby_task(UnkObj_A *self) {
             self->unk4D8 = cur;
         }
     }
-    func_088640F8(self->unk80, (char *)self + 0x10, 1.0f, 1.0f, 1.0f);
+    func_088640F8(self->unk80, (char *)self->unk10, 1.0f, 1.0f, 1.0f);
 }

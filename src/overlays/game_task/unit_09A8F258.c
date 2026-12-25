@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09A8F258_game_task.
  */
 
+#include "unk_objects.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -19,29 +21,12 @@ typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Obj {
-    char pad0[0x10];
-    Mtx m;
-    char pad50[0x30];
-    char anim[0x10];
-    f32 f90;
-    char pad94[0x28];
-    u16 uBC;
-    char padBE[0x117];
-    u8 step;
-    u8 count;
-    char pad1D7[0x29];
-    Vec pos;
-    char pad210[0x1E4];
-    s32 timer;
-} Obj;
-
-extern void func_088D5C74(Obj *, s32, s32, s32);
-extern void func_08865CEC(Obj *, s16);
-extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
+extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
+extern void func_08865CEC(Unk09A652A0 *, s16);
+extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
 extern u8 func_08864408(float, char *, s32);
-extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
-extern void func_09C6EF18(Obj *, s32, s32);
+extern void func_09A677F8_game_task(Unk09A652A0 *, s32, s32, s32);
+extern void func_09C6EF18(Unk09A652A0 *, s32, s32);
 
 static inline f32 cos_vfpu(f32 x) {
     f32 r;
@@ -69,49 +54,49 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09A8F258_game_task(Obj *o, s32 a1) {
+void func_09A8F258_game_task(Unk09A652A0 *o, s32 a1) {
     Vec v;
     Vec out;
 
-    switch (o->step) {
+    switch (o->unk1D5) {
     case 0:
-        o->step++;
-        o->count = 0;
+        o->unk1D5++;
+        o->unk1D6 = 0;
         func_088D5C74(o, 0xDA, 4, 0);
         func_08865CEC(o, 0);
         func_09A6F4C0_game_task(o, 0, 0, 1);
         break;
     case 1:
-        if ((u8)func_08864408(28.0f, o->anim, 0) != 0 && a1 == 1) {
-            o->step = 3;
+        if ((u8)func_08864408(28.0f, (char *)o->unk80, 0) != 0 && a1 == 1) {
+            o->unk1D5 = 3;
             func_088D5C74(o, 0xE2, 6, 0x14);
-        } else if ((u8)func_08864408(40.0f, o->anim, 0) == 0) {
+        } else if ((u8)func_08864408(40.0f, (char *)o->unk80, 0) == 0) {
             v.x = 0.0f;
             v.y = 0.0f;
-            v.z = -18.0f * cos_vfpu(6.2831855f * (90.0f * (o->f90 / 42.0f) / 360.0f));
-            vec_xform(&o->m, &v, &out);
-            o->pos.x += out.x;
-            o->pos.z += out.z;
-            if (o->timer % 7 == 0) {
+            v.z = -18.0f * cos_vfpu(6.2831855f * (90.0f * (*(f32 *)&o->unk80[16] / 42.0f) / 360.0f));
+            vec_xform((Mtx *)o->unk10, &v, &out);
+            o->unk200 += out.x;
+            o->unk208 += out.z;
+            if (o->unk3F4 % 7 == 0) {
                 func_09C6EF18(o, 5, 9);
                 func_09C6EF18(o, 8, 9);
             }
         } else {
-            o->step++;
+            o->unk1D5++;
         }
         break;
     case 2:
-        if ((u8)func_08864408(44.0f, o->anim, 0) != 0) {
-            o->count++;
-            if (a1 == 1 || (a1 == 0 && o->count >= 2)) {
-                o->step++;
+        if ((u8)func_08864408(44.0f, (char *)o->unk80, 0) != 0) {
+            o->unk1D6++;
+            if (a1 == 1 || (a1 == 0 && o->unk1D6 >= 2)) {
+                o->unk1D5++;
                 func_088D5C74(o, 0xE2, 2, 0);
             }
         }
         break;
     case 3:
     default:
-        if (!(o->uBC & 1)) {
+        if (!(o->unkBC & 1)) {
             func_09A677F8_game_task(o, 0, 0xC, 0);
         }
         break;

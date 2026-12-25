@@ -23,13 +23,13 @@ extern s16 func_09AACCF8_game_task(char *, s16);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_09AAC7A0_game_task(char *);
 
-void func_09AAC910_game_task(char *p)
+void func_09AAC910_game_task(Unk09A652A0 *p)
 {
-    func_09AACC58_game_task(p);
-    func_09A6A638_game_task((Unk09A652A0 *)p, 0x4B);
-    *(s16 *)(p + 0x622) = func_09AACCF8_game_task(p, 0x1518);
-    if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
+    func_09AACC58_game_task((char *)p);
+    func_09A6A638_game_task((Unk09A652A0 *)(char *)p, 0x4B);
+    p->unk622 = func_09AACCF8_game_task((char *)p, 0x1518);
+    if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
         func_08830728(D_089CBBEC, 0, 0x18, 0);
     }
-    func_09AAC7A0_game_task(p);
+    func_09AAC7A0_game_task((char *)p);
 }

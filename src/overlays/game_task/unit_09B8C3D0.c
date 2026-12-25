@@ -1,6 +1,8 @@
 /* unit_09B8C3D0: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8C3D0_game_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -17,11 +19,11 @@ typedef struct Rec {
 extern Rec D_08960BAC[];
 extern s8 D_08978E38[][4];
 extern void func_09CB1C58(char *, s32, float);
-extern void func_09B8C468_game_task(char *, char *, s16);
+extern void func_09B8C468_game_task(char *, Unk09A652A0 *, s16);
 
-void func_09B8C3D0_game_task(char *o, char *owner) {
-    if (*(s8 *)(owner + 0x60E) == 3) {
-        func_09CB1C58(owner, 3, 1.0f);
+void func_09B8C3D0_game_task(char *o, Unk09A652A0 *owner) {
+    if (owner->unk60E == 3) {
+        func_09CB1C58((char *)owner, 3, 1.0f);
     }
-    func_09B8C468_game_task(o, owner, D_08978E38[D_08960BAC[*(u16 *)(owner + 0x4EA)].kind][*(s8 *)(owner + 0x60E) & 3]);
+    func_09B8C468_game_task(o, owner, D_08978E38[D_08960BAC[owner->unk4EA].kind][owner->unk60E & 3]);
 }

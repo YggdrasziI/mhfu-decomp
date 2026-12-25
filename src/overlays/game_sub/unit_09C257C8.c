@@ -123,7 +123,7 @@ void func_09C257C8_game_sub(Unk09CFBBC8 *arg0) {
         func_088920A8(D_08A631A8, x + 6, y + 10, out);
     }
     if (i == 4) {
-        func_08833290(D_089CBBEC, 16, 2, (char *)arg0 + 0x280, 0);
+        func_08833290(D_089CBBEC, 16, 2, (char *)&arg0->unk280, 0);
     }
     if (arg0->unk1FA & 1) {
         s16 t2[7] = { 0, 24, 24, 4, 24, 24, 0 };

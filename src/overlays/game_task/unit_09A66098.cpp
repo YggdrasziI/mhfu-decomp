@@ -112,8 +112,8 @@ void func_09A66098_game_task(Unk09A652A0 *p) {
     if (p->unk29A != D_089CC438->unk6AF0E) {
         p->unk4 |= 4;
         func_09A686C0_game_task(p);
-        if (*(s16 *)&p->unk6A0 > 0) {
-            (*(s16 *)&p->unk6A0)--;
+        if (p->unk6A0[0] > 0) {
+            p->unk6A0[0]--;
         }
         func_08865BD0((UnkObj_A *)p);
         return;

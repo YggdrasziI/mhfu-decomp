@@ -159,7 +159,7 @@ void func_09A9CFB0_game_task(UnkObj_A *o, s32 arg) {
                 o->unk204 = h;
             }
             in.z = 55.0f;
-            vec_xform2((Mtx *)((char *)o + 0x10), &in, &out);
+            vec_xform2((Mtx *)(o->unk10), &in, &out);
             o->unk200 += out.x;
             o->unk204 += out.y;
             o->unk208 += out.z;

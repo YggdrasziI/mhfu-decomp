@@ -86,7 +86,7 @@ void func_09AA0A80_game_task(UnkObj_A *o)
         in.y = 0.0f;
         in.z = 16.0f;
         in.w = 0.0f;
-        vec_xform((Mtx *)((char *)o + 0x10), &in, &out);
+        vec_xform((Mtx *)(o->unk10), &in, &out);
         o->unk240 = out.x;
         o->unk244 = 3.0f;
         o->unk248 = out.z;

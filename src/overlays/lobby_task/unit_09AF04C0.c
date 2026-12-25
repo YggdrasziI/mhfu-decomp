@@ -1,6 +1,7 @@
 /* unit_09AF04C0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF04C0_lobby_task.
  */
+#include "unk_game.h"
 #include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
@@ -114,38 +115,21 @@ typedef struct {
     s32 b;
 } Pair;
 
-typedef struct {
-    /* 0x00000 */ u8 unk0[0x696F0];
-    /* 0x696F0 */ u32 money;
-    /* 0x696F4 */ u8 unk696F4[8];
-    /* 0x696FC */ Rec ent[5];
-    /* 0x6992C */ u8 mode;
-    /* 0x6992D */ u8 unk6992D[2];
-    /* 0x6992F */ u8 slot;
-    /* 0x69930 */ u8 unk69930[0x2BC];
-    /* 0x69BEC */ Rec guest[13];
-    /* 0x6A19C */ u8 unk6A19C;
-    /* 0x6A19D */ u8 unk6A19D[3];
-    /* 0x6A1A0 */ u16 mask;
-    /* 0x6A1A2 */ u8 unk6A1A2[6];
-    /* 0x6A1A8 */ Pair pair[13];
-} Game;
-
-extern Game *D_089CC438;
+extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CFB898 *D_09CFB898;
 extern Unk09CFBBC8 *D_09CFBBC8;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
-extern u8 func_0884FB38(Game *, s32);
+extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern s32 memcmp(void *, void *, s32);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern void func_0884FBA4(Game *, s32);
+extern void func_0884FBA4(Unk089CC438 *, s32);
 extern void func_09C267D0(char *, Rec *);
 extern s32 func_09C26678(Unk09CFBBC8 *);
-extern void func_08858840(Game *, s32, s32);
+extern void func_08858840(Unk089CC438 *, s32, s32);
 extern void func_09C1B8C0(Unk09CFB898 *, Rec *, s32);
-extern void func_0884FAFC(Game *, s32);
-extern void func_0884FAC4(Game *, s32);
+extern void func_0884FAFC(Unk089CC438 *, s32);
+extern void func_0884FAC4(Unk089CC438 *, s32);
 extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 extern void func_09C1BBC8(Unk09CFB898 *, s32);
 extern void memcpy(void *, void *, s32);
@@ -153,11 +137,11 @@ extern void memset(void *, s32, s32);
 extern Rec *func_09AF0AB0_lobby_task(Rec *, Rec *);
 extern void func_09AF0C98_lobby_task(Menu *, s8, s32);
 
-static inline s8 find_free(Game *g) {
+static inline s8 find_free(Unk089CC438 *g) {
     u8 i = 0;
 
     do {
-        if (g->guest[i].unk0 == 0) {
+        if (g->unk4A0.unk6974C[i].unk0 == 0) {
             return i;
         }
     } while (++i < 13);
@@ -203,14 +187,14 @@ static inline void rec_copy(Rec *d, Rec *s) {
     d->name = s->name;
 }
 
-static inline void clear_pair(Game *g, u8 i) {
-    g->pair[i].a = 0;
-    g->pair[i].b = 0;
+static inline void clear_pair(Unk089CC438 *g, u8 i) {
+    ((Pair *)g->unk4A0.unk69D08)[i].a = 0;
+    ((Pair *)g->unk4A0.unk69D08)[i].b = 0;
 }
 
 void func_09AF04C0_lobby_task(Menu *m) {
     Entry *e = &m->ent[m->cur];
-    Save *save = (Save *)((char *)D_089CC438 + 0x4A0);
+    Save *save = (Save *)(&D_089CC438->unk4A0);
     Rec *d;
 
     switch (m->mode) {
@@ -222,14 +206,14 @@ void func_09AF04C0_lobby_task(Menu *m) {
             Unk09CFBBC8 *mgr = D_09CFBBC8;
 
             if (slot < 13) {
-                func_09AF0AB0_lobby_task(&D_089CC438->guest[slot], &e->rec);
+                func_09AF0AB0_lobby_task((Rec *)&D_089CC438->unk4A0.unk6974C[slot], &e->rec);
                 if (slot < 3) {
-                    D_089CC438->guest[slot].unk0 = 8;
+                    D_089CC438->unk4A0.unk6974C[slot].unk0 = 8;
                 } else {
-                    D_089CC438->guest[slot].unk0 = 4;
+                    D_089CC438->unk4A0.unk6974C[slot].unk0 = 4;
                 }
-                D_089CC438->guest[slot].unk10 = 0;
-                D_089CC438->unk6A19D[slot] = 0;
+                D_089CC438->unk4A0.unk6974C[slot].unk10 = 0;
+                D_089CC438->unk4A0.unk69CFD[slot] = 0;
                 func_09C267D0((char *)mgr, &e->rec);
                 func_09C26678((Unk09CFBBC8 *)mgr);
             }
@@ -254,8 +238,8 @@ void func_09AF04C0_lobby_task(Menu *m) {
             u8 first[3] = {0, 3, 8};
             u8 slot = m->cur + first[m->page];
 
-            memset(&D_089CC438->guest[slot], 0, 0x70);
-            D_089CC438->mask &= ~(1 << slot);
+            memset((Rec *)&D_089CC438->unk4A0.unk6974C[slot], 0, 0x70);
+            D_089CC438->unk4A0.unk69D00 &= ~(1 << slot);
             clear_pair(D_089CC438, slot);
             func_09C26678(D_09CFBBC8);
         } else {

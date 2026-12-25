@@ -95,7 +95,7 @@ void func_088D92F8(Unk09A652A0 *arg0) {
         }
     }
     if ((u8) func_088DAE98((UnkObj_A *)arg0, 4) == 1) {
-        switch (arg0->unk5F9) {
+        switch (arg0->unk5F7[2]) {
         case 1:
             v = 1.15f * v;
             break;

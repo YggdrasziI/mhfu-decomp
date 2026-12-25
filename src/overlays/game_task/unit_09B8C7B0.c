@@ -13,8 +13,8 @@ typedef float f32;
 
 extern void func_09B67F60_game_task(s32, char *, u16 *, u8 *);
 
-void func_09B8C7B0_game_task(s32 o, char *hit, UnkObj_A *owner) {
+void func_09B8C7B0_game_task(s32 o, char *hit, Unk09A652A0 *owner) {
     *(f32 *)(hit + 8) = owner->unk380;
-    *(u8 *)(hit + 0xC) = *(u8 *)((char *)owner + 0x55C);
+    *(u8 *)(hit + 0xC) = owner->unk55C;
     func_09B67F60_game_task(o, (char *)owner, (u16 *)(hit + 0x14), (u8 *)(hit + 0x16));
 }

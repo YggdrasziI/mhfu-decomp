@@ -23,7 +23,7 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
 
 void func_09BA3100_game_task(Unk09A652A0 *p) {
-    switch (S8((char *)p, 0x60E)) {
+    switch (p->unk60E) {
     case 0:
     default:
         p->unk10F0 = 0x64;

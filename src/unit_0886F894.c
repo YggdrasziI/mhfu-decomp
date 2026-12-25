@@ -227,7 +227,7 @@ void func_0886F894(char *arg0) {
             }
         }
     }
-    a = (Unk089CC438_390 *)((char *)D_089CC438 + 0x3D0);
+    a = (Unk089CC438_390 *)(&D_089CC438->unk390[16]);
     for (si = 16; si < 31; si++, a++) {
         b = &D_089CC438->unk390[si + 1];
         for (sj = si + 1; sj <= 31; sj++, b++) {

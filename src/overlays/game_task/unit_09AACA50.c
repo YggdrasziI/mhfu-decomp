@@ -17,12 +17,12 @@ extern void func_09AAC790_game_task(char *);
 extern void func_09C60CA0(char *, s32, s32, s32, s32, f32);
 extern void func_09AACC58_game_task(char *);
 
-void func_09AACA50_game_task(char *arg0) {
-    if ((*(u16 *)(arg0 + 0x322) & 1) || func_088D6A54((UnkObj_A *)arg0, 5)) {
-        func_09A703A8_game_task(arg0);
-        func_09AAC790_game_task(arg0);
-        func_09C60CA0(arg0, 0, 1, 10, 0, 4.0f);
-        func_09AACC58_game_task(arg0);
+void func_09AACA50_game_task(Unk09A652A0 *arg0) {
+    if ((arg0->unk322 & 1) || func_088D6A54((UnkObj_A *)arg0, 5)) {
+        func_09A703A8_game_task((char *)arg0);
+        func_09AAC790_game_task((char *)arg0);
+        func_09C60CA0((char *)arg0, 0, 1, 10, 0, 4.0f);
+        func_09AACC58_game_task((char *)arg0);
     } else {
         func_088D5C74((UnkObj_A *)arg0, 0x198, 4, 0);
     }

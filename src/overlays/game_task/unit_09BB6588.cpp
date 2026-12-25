@@ -80,7 +80,7 @@ void func_09BB6588_game_task(Unk09A652A0 *p, s32 arg1) {
         func_09A67778_game_task((UnkObj_A *)p, 1, 3, 4);
         return;
     }
-    if (mode == 3 && item(U16((char *)p, 0x686)) != 0x80 && p->unk5F6 == 0xFF) {
+    if (mode == 3 && item(p->unk686) != 0x80 && p->unk5F6 == 0xFF) {
         func_09A67778_game_task((UnkObj_A *)p, 1, 0x11, 4);
         return;
     }

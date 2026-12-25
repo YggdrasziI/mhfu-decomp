@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA6D70_game_task.
  */
+#include "unk_objects.h"
 #include "unk_sound.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -21,51 +22,6 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct ObjBase {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C(s32, s32, s32);
-};
-
-struct Obj : ObjBase {
-    char pad4[0x1E6 - 4];
-    u16 f1E6;
-    char pad1E8[0x200 - 0x1E8];
-    f32 f200;
-    f32 f204;
-    f32 f208;
-    char pad20C[0x320 - 0x20C];
-    u16 f320;
-    char pad322[0x48C - 0x322];
-    u32 f48C;
-    char pad490[0x648 - 0x490];
-    u16 f648;
-    char pad64A[0x694 - 0x64A];
-    u16 f694;
-};
 
 extern "C" {
 
@@ -73,13 +29,13 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern s32 func_09AA6B88_game_task(Obj *);
-extern s32 func_09AA6C70_game_task(Obj *);
-extern s32 func_09A6F390_game_task(Obj *, s16 *, Vec *);
-extern void func_09AA73A8_game_task(Obj *, s32);
+extern s32 func_09AA6B88_game_task(Unk09A652A0 *);
+extern s32 func_09AA6C70_game_task(Unk09A652A0 *);
+extern s32 func_09A6F390_game_task(Unk09A652A0 *, s16 *, Vec *);
+extern void func_09AA73A8_game_task(Unk09A652A0 *, s32);
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern u16 func_0886CF78(Unk08A62C7C *, Obj *);
+extern u16 func_0886CF78(Unk08A62C7C *, Unk09A652A0 *);
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -210,7 +166,7 @@ static inline f32 vec_yaw(Vec *v) {
     return atan2_vfpu(-v->z, v->x);
 }
 
-void func_09AA6D70_game_task(Obj *o, s32 a1) {
+void func_09AA6D70_game_task(Unk09A652A0 *o, s32 a1) {
     s16 kind;
     Vec pos;
     Vec d;
@@ -218,10 +174,10 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
     u32 none;
     u16 k;
 
-    if ((s32)(o->f1E6 == D_089CC438->unk28) == 0) {
+    if ((s32)(o->unk1E6 == D_089CC438->unk28) == 0) {
         return;
     }
-    if (((u8)func_09AA6B88_game_task(o) || (u8)func_09AA6C70_game_task(o)) && (u8)a1 != 2) {
+    if (((u8)func_09AA6B88_game_task((Unk09A652A0 *)o) || (u8)func_09AA6C70_game_task((Unk09A652A0 *)o)) && (u8)a1 != 2) {
         return;
     }
     k = func_09A6F390_game_task(o, &kind, &pos);
@@ -233,7 +189,7 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
                 func_09AA73A8_game_task(o, a1);
                 break;
             }
-            if (o->f48C & 0x100) {
+            if (o->unk48C & 0x100) {
                 break;
             }
             if ((u8)a1 == 0) {
@@ -244,19 +200,19 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
             break;
         case 3:
             if ((u8)a1 == 2) {
-                e = func_08856884(D_089CC438, o->f648);
+                e = func_08856884(D_089CC438, o->unk648);
                 switch (*e) {
                 case 0x90:
                 case 0x91:
                 case 0x92:
                 case 0x4C9:
-                    d.x = o->f200 - pos.x;
+                    d.x = o->unk200 - pos.x;
                     d.y = 0.0f;
-                    d.z = o->f208 - pos.z;
+                    d.z = o->unk208 - pos.z;
                     d.w = 0.0f;
-                    o->f320 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) - 0x4000;
+                    o->unk320 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) - 0x4000;
                     none = 0xFFFF;
-                    o->f694 = *func_08856884(D_089CC438, o->f648);
+                    o->unk694 = *func_08856884(D_089CC438, o->unk648);
                     o->vfunc_6C(0, 0x51, 0);
                     break;
                 case 0x94:
@@ -270,13 +226,13 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
             break;
         case 4:
             if ((u8)a1 == 2) {
-                e = func_08856884(D_089CC438, o->f648);
+                e = func_08856884(D_089CC438, o->unk648);
                 switch (*e) {
                 case 0x94:
                 case 0x95:
                 case 0x96:
                 case 0x4CA:
-                    o->f694 = *func_08856884(D_089CC438, o->f648);
+                    o->unk694 = *func_08856884(D_089CC438, o->unk648);
                     o->vfunc_6C(0, 0x52, 0);
                     break;
                 case 0x90:
@@ -297,7 +253,7 @@ void func_09AA6D70_game_task(Obj *o, s32 a1) {
     }
     if ((u8)a1 != 2) {
         u16 r = func_0886CF78(D_08A62C7C, o);
-        if (r != none && !(o->f48C & 0x100)) {
+        if (r != none && !(o->unk48C & 0x100)) {
             if ((u8)a1 == 0) {
                 switch (r) {
                 default:

@@ -27,7 +27,7 @@ extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09BAACB0_game_task(Unk09A652A0 *, s32);
 extern void func_09BA6530_game_task(Unk09A652A0 *, s32);
 extern void func_09BB0778_game_task(Unk09A652A0 *, s32);
-extern void func_09BADF78_game_task(char *);
+extern void func_09BADF78_game_task(Unk09A652A0 *);
 extern void func_09BB6A20_game_task(Unk09A652A0 *);
 extern void func_09BA4050_game_task(Unk09A652A0 *);
 extern s32 func_09AA5EB0_game_task(UnkObj_A *);
@@ -96,7 +96,7 @@ void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {
             func_09BB0778_game_task(p, 1);
             break;
         case 7:
-            func_09BADF78_game_task((char *)p);
+            func_09BADF78_game_task(p);
             break;
         case 10:
             if (p->unk1120 == 3 || (UW((char *)p, 0x480) & 0x3000) == 0x3000) {

@@ -24,7 +24,7 @@ void func_09BB0FC8_game_task(Unk09A652A0 *o, u8 n) {
     o->unk1106 = o->unk1105;
     o->unk1105 = o->unk1104;
     o->unk1104 = o->unk1103;
-    o->unk1103 = D_089B7E18[*(u8 *)((char *)o + 0x5F5)][n];
+    o->unk1103 = D_089B7E18[o->unk5F5][n];
     func_08883988(D_08A62D8C, 0, 0x22, 0, 0, 0, 0, 0, 0);
     func_09BB1088_game_task(o);
 }

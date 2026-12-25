@@ -109,7 +109,7 @@ extern "C" void func_09AA4170_game_task(Unk09A652A0 *p, s32 kind)
                 in.y = 0.0f;
                 in.z = 0.0f;
                 in.w = 0.0f;
-                vec_xform((Mtx *)((char *)p + 0x10), &in, &out);
+                vec_xform((Mtx *)(p->unk10), &in, &out);
                 p->unk200 += out.x;
                 p->unk208 += out.z;
             }
@@ -120,7 +120,7 @@ extern "C" void func_09AA4170_game_task(Unk09A652A0 *p, s32 kind)
                 in.x = 0.0f;
                 in.y = 0.0f;
                 in.w = 0.0f;
-                vec_xform((Mtx *)((char *)p + 0x10), &in, &out);
+                vec_xform((Mtx *)(p->unk10), &in, &out);
                 p->unk200 += out.x;
                 p->unk208 += out.z;
             }
@@ -139,7 +139,7 @@ extern "C" void func_09AA4170_game_task(Unk09A652A0 *p, s32 kind)
                 } else {
                     in.z = -10.0f;
                 }
-                vec_xform((Mtx *)((char *)p + 0x10), &in, &out);
+                vec_xform((Mtx *)(p->unk10), &in, &out);
                 p->unk200 += out.x;
                 p->unk208 += out.z;
             }

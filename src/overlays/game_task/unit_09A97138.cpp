@@ -247,7 +247,7 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
         scale.y = 1.0f;
         id = arg0->unk324;
         if ((id == 0x3F4 || id == 0x3F5 || id == 0x57D || id == 0x58A) && in_range(arg0, t, t + 12.0f)) {
-            scale.z = 0.5f * (*(float *)((char *)arg0 + 0x90) - t) / 12.0f;
+            scale.z = 0.5f * (*(float *)&arg0->unk80[16] - t) / 12.0f;
         } else {
             scale.z = scale.x;
         }

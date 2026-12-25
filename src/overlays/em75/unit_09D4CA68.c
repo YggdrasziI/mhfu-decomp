@@ -169,12 +169,12 @@ void func_09D4CA68_em75(Obj *p, UnkObj_A *o, s32 key, s32 kind, u16 ax, u16 ay, 
     case 1:
         break;
     case 3:
-        mtx_inverse(&inv, (Mtx *)((char *)o + 0x10));
+        mtx_inverse(&inv, (Mtx *)(o->unk10));
         vec_xform(&inv, &p->vF0, &local);
         local.x = -54.5156f;
         local.y = 559.978f;
         local.z = 443.577f;
-        vec_xform((Mtx *)((char *)o + 0x10), &local, &p->vF0);
+        vec_xform((Mtx *)(o->unk10), &local, &p->vF0);
         break;
     }
     vec_add(&off, &p->vF0);

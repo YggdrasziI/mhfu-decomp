@@ -180,7 +180,7 @@ void func_09BA14D8_game_task(Unk09A652A0 *obj, s32 kind) {
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 150.0f;
-            vec_xform((Mtx *)((char *)obj + 0x10), &v, &r);
+            vec_xform((Mtx *)(obj->unk10), &v, &r);
             v.x = obj->unk200 + r.x;
             v.y = 15.0f + (obj->unk204 + r.y);
             v.z = obj->unk208 + r.z;
@@ -218,7 +218,7 @@ void func_09BA14D8_game_task(Unk09A652A0 *obj, s32 kind) {
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 150.0f;
-            vec_xform((Mtx *)((char *)obj + 0x10), &v, &r);
+            vec_xform((Mtx *)(obj->unk10), &v, &r);
             v.x = obj->unk200 + r.x;
             v.y = 15.0f + (obj->unk204 + r.y);
             v.z = obj->unk208 + r.z;

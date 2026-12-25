@@ -23,8 +23,8 @@ extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
 extern char *func_09B8C320_game_task(Unk09C18FD0_502C *);
-extern void func_09B8C7B0_game_task(char *, char *, UnkObj_A *);
-extern void func_09B8C7D8_game_task(char *, char *, UnkObj_A *);
+extern void func_09B8C7B0_game_task(char *, char *, Unk09A652A0 *);
+extern void func_09B8C7D8_game_task(char *, char *, Unk09A652A0 *);
 
 static inline void link(char *p) {
     Unk09C18FD0 *g;
@@ -55,7 +55,7 @@ static inline char *make(char *mem) {
     return p;
 }
 
-void func_09B8C5F8_game_task(char *o, UnkObj_A *owner, u16 ang, u8 kind, u8 idx, u8 lv, s16 type) {
+void func_09B8C5F8_game_task(char *o, Unk09A652A0 *owner, u16 ang, u8 kind, u8 idx, u8 lv, s16 type) {
     char *mem;
     char *p;
     char *hit;
@@ -74,7 +74,7 @@ void func_09B8C5F8_game_task(char *o, UnkObj_A *owner, u16 ang, u8 kind, u8 idx,
         *(u8 *)(p + 0x8B) = idx;
         hit = p + 0xE0;
         *(u16 *)(p + 0xD0) = owner->unk322 * (idx * 2 + 1);
-        *(u8 *)(hit + 0xD) = *(s8 *)((char *)owner + 0x60E) & 3;
+        *(u8 *)(hit + 0xD) = owner->unk60E & 3;
         *(u8 *)(hit + 0xF) = D_09C0BD40_game_task[kind].h0;
         func_09B8C7B0_game_task(o, hit, owner);
         func_09B8C7D8_game_task(o, hit, owner);

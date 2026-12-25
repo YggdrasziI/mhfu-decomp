@@ -30,7 +30,7 @@ void func_09A79E28_game_task(Unk09A652A0 *p)
         if ((s32)((p->unkBC & 1) != 0) != 0) return;
         if (++p->unk15FC >= 2) {
         func_09A75930_game_task((Unk09A652A0 *)(char *)p, 0x45E, 2, 0);
-        p->unk13C2 += 0x1518;
+        p->unk13B6[6] += 0x1518;
         (D_08A62C7C->unk67E)++;
         p->unk120C = 2;
         if (p->unk110E == 0) {

@@ -49,7 +49,7 @@ void func_09AA18F0_game_task(UnkObj_A *arg0) {
         break;
     }
     if ((s32)(arg0->unk1E6 == D_089CC438->unk28) == 1) {
-        if (arg0->unk1D6 == 0 && arg0->unk9C - *(f32 *)((char *)arg0 + 0x90) <= 16.0f) {
+        if (arg0->unk1D6 == 0 && arg0->unk9C - *(f32 *)&arg0->unk80[16] <= 16.0f) {
             arg0->unk1D6 = 1;
             func_088862A8(D_08A62D90, 4);
         }

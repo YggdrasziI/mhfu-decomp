@@ -14,6 +14,7 @@
  *
  * C++: virtual call. Optimized for speed (float constants as immediates).
  */
+#include "unk_objects.h"
 #include "unk_models.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -27,31 +28,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-struct Obj {
-    virtual void vfunc_08(s32);
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-};
-
-#define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
-#define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
+#define NEXT(o) (*(Unk09A652A0 **)((char *) (o) + 0x1C4))
+#define PREV(o) (*(Unk09A652A0 **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
-#define HEAD(g, k) (((Obj **) (g)->unk80028)[k])
-#define TAIL(g, k) (((Obj **) (g)->unk80064)[k])
+#define HEAD(g, k) (((Unk09A652A0 **) (g)->unk80028)[k])
+#define TAIL(g, k) (((Unk09A652A0 **) (g)->unk80064)[k])
 #define COUNT(g) ((g)->unk800A0)
 
 union Color {
@@ -68,16 +49,16 @@ extern u16 D_089ABFE8[];
 extern u16 D_089ABFEA[];
 extern u8 D_089B657C[];
 
-extern void func_08859C40(void *, Obj *);
+extern void func_08859C40(void *, Unk09A652A0 *);
 extern s32 func_08880A70(Unk08A62D8C *, s32, u16 *, u16 *, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
-extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
-extern void func_088DC76C(Unk09A4F0C4 *, Obj *);
-extern s32 func_09A730E0(Obj *);
+extern void func_088DB49C(Unk09A4F0C4 *, Unk09A652A0 *);
+extern void func_088DC76C(Unk09A4F0C4 *, Unk09A652A0 *);
+extern s32 func_09A730E0(Unk09A652A0 *);
 
-static inline void unlink(Unk08A62C5C *g, Obj *obj) {
-    Obj *next = NEXT(obj);
-    Obj *prev = PREV(obj);
+static inline void unlink(Unk08A62C5C *g, Unk09A652A0 *obj) {
+    Unk09A652A0 *next = NEXT(obj);
+    Unk09A652A0 *prev = PREV(obj);
 
     if (next == 0 && prev == 0) {
         if (HEAD(g, LIST(obj)) != obj) {
@@ -105,7 +86,7 @@ static inline void unlink(Unk08A62C5C *g, Obj *obj) {
 }
 
 void func_088DC8DC(Unk09A4F0C4 *arg0) {
-    Obj *obj = (Obj *)arg0->unkC[1];
+    Unk09A652A0 *obj = (Unk09A652A0 *)arg0->unkC[1];
     Unk08A62C5C *g;
 
     func_088DB49C(arg0, obj);
@@ -122,7 +103,7 @@ void func_088DC8DC(Unk09A4F0C4 *arg0) {
 s32 func_088DCA10(Unk09A4F0C4 *arg0, s32 arg1) {
     u16 a[2];
     u16 b[2];
-    s32 id = (s16) func_09A730E0((Obj *)arg0->unkC[1]);
+    s32 id = (s16) func_09A730E0((Unk09A652A0 *)arg0->unkC[1]);
 
     switch (arg0->unk24[arg1]) {
     case 0:

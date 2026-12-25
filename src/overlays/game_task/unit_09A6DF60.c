@@ -42,7 +42,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-u8 func_09A6DF60_game_task(char *self) {
+u8 func_09A6DF60_game_task(Unk09A652A0 *self) {
     s16 i;
     UnkObj_A *e;
     Vec v;
@@ -53,7 +53,7 @@ u8 func_09A6DF60_game_task(char *self) {
         if (e == 0) {
             continue;
         }
-        if (e->unk29A != *(u16 *)(self + 0x29A)) {
+        if (e->unk29A != self->unk29A) {
             continue;
         }
         if (*(s8 *)((char *)e + 0x635) == 0) {
@@ -67,7 +67,7 @@ u8 func_09A6DF60_game_task(char *self) {
             continue;
         }
         func_08865F24((UnkObj_A *)e, &v, 2);
-        dist3(&v, (Vec *)(self + 0x200), &d);
+        dist3(&v, (Vec *)((char *)self + 0x200), &d);
         if (d <= 750.0f * e->unk220) {
             return 1;
         }

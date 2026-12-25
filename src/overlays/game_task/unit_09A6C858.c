@@ -2,10 +2,11 @@
  *
  * Bounds (hypothesis): one function, func_09A6C858_game_task.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 
-void func_09A6C858_game_task(s8 *a0) {
-    a0[0x558] = 0;
-    a0[0x33C] = 0;
+void func_09A6C858_game_task(Unk09A652A0 *a0) {
+    ((s8 *)a0)[0x558] = 0;
+    ((s8 *)a0)[0x33C] = 0;
 }

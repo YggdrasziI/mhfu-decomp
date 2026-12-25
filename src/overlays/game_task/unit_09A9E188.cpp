@@ -70,7 +70,7 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
         func_09A6F4C0_game_task(o, 0, 0, 0);
         func_08865A64(o, 0x600);
         o->unk3F4 = 0;
-        H(o, 0x630) = 0x1E;
+        o->unk630 = 0x1E;
         if (arg1 != 1) {
             if (o->unk324 != 3) {
                 func_088D5C74(o, 3, 0, 0);
@@ -115,7 +115,7 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
     in.x = 0.0f;
     in.y = 0.0f;
     in.w = 0.0f;
-    vec_xform((char *)o + 0x10, &in, &out);
+    vec_xform((char *)o->unk10, &in, &out);
     o->unk200 += out.x;
     o->unk208 += out.z;
     if ((s32)(o->unk1E6 == D_089CC438->unk28) != 0) {
@@ -124,7 +124,7 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
                    (s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0)) {
             if (func_08865CB8(o, 0, 0x22) == 0 || o->unk55A > 0) {
             if (r == 3) {
-                if (H(o, 0x630) == 0) {
+                if (o->unk630 == 0) {
                     func_09A67778_game_task(o, 0, 0x24, 0);
                 } else {
                     func_09AA5170_game_task(o, 0, 0);

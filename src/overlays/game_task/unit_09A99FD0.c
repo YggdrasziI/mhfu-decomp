@@ -18,7 +18,7 @@ typedef struct Pair {
 extern Unk089CC438 *D_089CC438;
 extern Pair *func_08856884(Unk089CC438 *, s32);
 
-u16 func_09A99FD0_game_task(UnkObj_A *p)
+u16 func_09A99FD0_game_task(Unk09A652A0 *p)
 {
     u16 ret;
     s16 i;

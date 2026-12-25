@@ -68,7 +68,7 @@ s32 func_09C21D28_game_sub(Unk09CFBBC8 *a0)
         *(s8 *)((char *)obj + 0x156) = -1;
         cnt = 6;
         if (a0->unk160 != 0) {
-            cnt = func_09C25E70_game_sub(obj, FLAGS(REC((char *)obj)));
+            cnt = func_09C25E70_game_sub((Unk09CFBBC8 *)obj, FLAGS(REC((char *)obj)));
         }
         if (func_0881C2E4(D_089CBBEC, &a0->unk155, btn, cnt) != 0) {
             break;

@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09A801F8_game_task.
  */
 
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
@@ -13,30 +15,12 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj Obj;
-struct Obj {
-    u8 pad0[0x200];
-    Vec pos;
-    u8 pad210[0x2E4 - 0x210];
-    s16 hp;
-    u8 pad2E6[0x11D0 - 0x2E6];
-    f32 speed;
-    u8 pad11D4[0x120C - 0x11D4];
-    u8 sub;
-    u8 pad120D[3];
-    u8 state;
-    u8 pad1211[0x1214 - 0x1211];
-    Obj *target;
-    u8 pad1218[0x13B4 - 0x1218];
-    s16 timer;
-};
-
-extern void func_09A77750_game_task(Obj *, u8);
-extern s32 func_09A85200_game_task(Obj *, Vec *, s32, u8);
-extern s8 func_09A85910_game_task(Obj *);
-extern void func_09A7E9A0_game_task(Obj *p, Vec *pos, s32 x);
-extern s32 func_09A7C9F8_game_task(Obj *);
-extern s32 func_09A806C0_game_task(Obj *);
+extern void func_09A77750_game_task(Unk09A652A0 *, u8);
+extern s32 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
+extern s8 func_09A85910_game_task(Unk09A652A0 *);
+extern void func_09A7E9A0_game_task(Unk09A652A0 *p, Vec *pos, s32 x);
+extern s32 func_09A7C9F8_game_task(Unk09A652A0 *);
+extern s32 func_09A806C0_game_task(Unk09A652A0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -60,66 +44,66 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09A801F8_game_task(Obj *p) {
-    switch (p->state) {
+void func_09A801F8_game_task(Unk09A652A0 *p) {
+    switch (p->unk1210) {
     case 0:
-        p->state = 1;
+        p->unk1210 = 1;
         break;
     case 1:
-        if (p->target->hp <= 0 || func_09A85910_game_task(p) == 0) {
+        if (p->unk1214->unk2E4 <= 0 || func_09A85910_game_task(p) == 0) {
             func_09A77750_game_task(p, 0x11);
-            p->state = 0;
-        } else if (p->timer == 90) {
-            p->state = 3;
-            p->sub = 0;
+            p->unk1210 = 0;
+        } else if (p->unk13B4 == 90) {
+            p->unk1210 = 3;
+            p->unk120C = 0;
         } else {
             Vec a;
             Vec b;
             Vec *tp;
             f32 d;
-            func_09A7E9A0_game_task(p, &p->target->pos, 0);
-            if (p->timer > 0) {
-                func_09A85200_game_task(p, &p->target->pos, (s32)(2048.0f * p->speed), 0);
+            func_09A7E9A0_game_task(p, (Vec *)&p->unk1214->unk200, 0);
+            if (p->unk13B4 > 0) {
+                func_09A85200_game_task(p, (Vec *)&p->unk1214->unk200, (s32)(2048.0f * p->unk11D0), 0);
             }
-            tp = &p->target->pos;
-            vec_copy(&a, &p->pos);
+            tp = (Vec *)&p->unk1214->unk200;
+            vec_copy(&a, (Vec *)&p->unk200);
             vec_copy(&b, tp);
             a.y = 0.0f;
             b.y = 0.0f;
             d = vec_dist(&a, &b);
             if (d <= 200.0f) {
                 if ((u8)func_09A85200_game_task(p, tp, 0, 0) == 1) {
-                    p->state = 4;
-                    p->sub = 0;
+                    p->unk1210 = 4;
+                    p->unk120C = 0;
                 } else {
-                    p->state = 2;
+                    p->unk1210 = 2;
                 }
             }
         }
         break;
     case 2:
-        if (p->target->hp <= 0 || func_09A85910_game_task(p) == 0) {
+        if (p->unk1214->unk2E4 <= 0 || func_09A85910_game_task(p) == 0) {
             func_09A77750_game_task(p, 0x11);
-            p->state = 0;
-        } else if (p->timer == 90) {
-            p->state = 3;
-            p->sub = 0;
+            p->unk1210 = 0;
+        } else if (p->unk13B4 == 90) {
+            p->unk1210 = 3;
+            p->unk120C = 0;
         } else {
             Vec a;
             Vec b;
             Vec *tp;
             f32 d;
-            tp = &p->target->pos;
-            vec_copy(&a, &p->pos);
+            tp = (Vec *)&p->unk1214->unk200;
+            vec_copy(&a, (Vec *)&p->unk200);
             vec_copy(&b, tp);
             a.y = 0.0f;
             b.y = 0.0f;
             d = vec_dist(&a, &b);
-            if (p->timer > 0) {
-                func_09A85200_game_task(p, &p->target->pos, (s32)(2048.0f * p->speed), 0);
-                p->state = 1;
+            if (p->unk13B4 > 0) {
+                func_09A85200_game_task(p, (Vec *)&p->unk1214->unk200, (s32)(2048.0f * p->unk11D0), 0);
+                p->unk1210 = 1;
             } else if (d > 380.0f) {
-                p->state = 1;
+                p->unk1210 = 1;
             } else {
                 func_09A7E9A0_game_task(p, tp, 1);
             }
@@ -128,11 +112,11 @@ void func_09A801F8_game_task(Obj *p) {
     case 3:
         if ((u8)func_09A7C9F8_game_task(p) == 1) {
             func_09A77750_game_task(p, 0x1D);
-            p->state = 1;
+            p->unk1210 = 1;
         }
         break;
     case 4:
-        func_09A85200_game_task(p, &p->target->pos, 0x600, 0);
+        func_09A85200_game_task(p, (Vec *)&p->unk1214->unk200, 0x600, 0);
         if ((u8)func_09A806C0_game_task(p) == 1) {
             func_09A77750_game_task(p, 0x11);
         }

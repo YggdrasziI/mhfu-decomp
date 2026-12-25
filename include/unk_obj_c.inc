@@ -50,7 +50,8 @@
     virtual void vfunc_F8();
 #endif
     /* 0x4 */ int unk4;
-    char pad8[0x48];
+    char pad8[0x8];
+    /* 0x10 */ float unk10[16]; /* matrix */
     /* 0x50 */ char *unk50;
     char pad54[0x4];
     /* 0x58 */ char *unk58;

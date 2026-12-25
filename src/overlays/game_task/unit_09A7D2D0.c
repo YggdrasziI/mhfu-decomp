@@ -78,7 +78,7 @@ void func_09A7D2D0_game_task(Unk09A652A0 *self) {
         b2.y = 0.0f;
         dist3(&b2, &a2, &d2);
         d = d2;
-        if (*(s16 *)((char *)self + 0x13B6) == 15 ||
+        if (self->unk13B6[0] == 15 ||
             !(self->unk2E4 > self->unk41E * (100 - self->unk11EA) / 100)) {
             func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x40A, 4, 0);
             self->unk280 = 0;
@@ -96,7 +96,7 @@ void func_09A7D2D0_game_task(Unk09A652A0 *self) {
         b3.y = z;
         dist3(&b3, &a3, &d3);
         d = d3;
-        if (*(s16 *)((char *)self + 0x13B6) == 15 ||
+        if (self->unk13B6[0] == 15 ||
             !(self->unk2E4 > self->unk41E * (100 - self->unk11EA) / 100)) {
             func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x40A, 4, 0);
             self->unk280 = 0;

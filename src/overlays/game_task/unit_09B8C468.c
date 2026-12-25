@@ -15,9 +15,9 @@ extern u8 *D_09C05F38_game_task[];
 extern u16 D_09C05F78_game_task[];
 extern s8 D_09C05F8C_game_task[];
 extern s16 func_088DA398(UnkObj_A *, u8);
-extern void func_09B8C5F8_game_task(char *, UnkObj_A *, u16, u8, u8, s32, s16);
+extern void func_09B8C5F8_game_task(char *, Unk09A652A0 *, u16, u8, u8, s32, s16);
 
-void func_09B8C468_game_task(char *o, char *owner, s16 kind) {
+void func_09B8C468_game_task(char *o, Unk09A652A0 *owner, s16 kind) {
     u16 k;
     s16 s;
     s32 lv;
@@ -47,10 +47,10 @@ void func_09B8C468_game_task(char *o, char *owner, s16 kind) {
     lv = 0;
     s = func_088DA398((UnkObj_A *)owner, 8);
     if (s < 0) {
-        if (*(u16 *)(owner + 0x322) % 100 < -s) {
+        if (owner->unk322 % 100 < -s) {
             lv = 2;
         }
-    } else if (*(u16 *)(owner + 0x322) % 100 < s) {
+    } else if (owner->unk322 % 100 < s) {
         lv = 1;
     }
     p = D_09C05F38_game_task[kind];
@@ -59,7 +59,7 @@ void func_09B8C468_game_task(char *o, char *owner, s16 kind) {
     step = &D_09C05F78_game_task[k];
     for (; i >= 0; i--, q--, p++) {
         if (*p != 0x10) {
-            func_09B8C5F8_game_task(o, (UnkObj_A *)owner, *q * *step, *p, i, lv, kind);
+            func_09B8C5F8_game_task(o, owner, *q * *step, *p, i, lv, kind);
         }
     }
 }

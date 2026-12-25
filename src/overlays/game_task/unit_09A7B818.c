@@ -182,7 +182,7 @@ void func_09A7B818_game_task(Unk09A652A0 *o)
         } else if (id == 0x409) {
             func_09A85200_game_task(o, &pos, (s32)(1536.0f * o->unk11D0), 0);
         }
-        if (!(*(f32 *)((char *)o + 0x90) >= 46.0f)) break;
+        if (!(*(f32 *)&o->unk80[16] >= 46.0f)) break;
         if (o->unk2E4 <= HP((char *)o)) {
             func_09A75930_game_task((Unk09A652A0 *)(char *)o, 0x40A, 4, 0);
             o->unk280 = 0;

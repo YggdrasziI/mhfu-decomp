@@ -57,7 +57,7 @@ void func_09A90208_game_task(Unk09A652A0 *o)
     case 0:
         o->unk1D5 = st + 1;
         o->unk414 = 0x14;
-        H((char *)o, 0x630) = 0x1E;
+        o->unk630 = 0x1E;
         func_088D5C74((UnkObj_A *)o, 0x34, 4, 0);
         func_08865CEC((UnkObj_A *)o, 0);
         func_09A6F4C0_game_task((UnkObj_A *)o, 0, 0, 0);
@@ -69,7 +69,7 @@ void func_09A90208_game_task(Unk09A652A0 *o)
         in.x = 0.0f;
         in.y = 0.0f;
         in.w = 0.0f;
-        vec_xform((Mtx *)((char *)o + 0x10), &in, &out);
+        vec_xform((Mtx *)(o->unk10), &in, &out);
         o->unk200 += out.x;
         o->unk208 += out.z;
         if (o->unk414 > 0) {

@@ -47,7 +47,7 @@ extern "C" void func_09A869C8_game_task(Unk09A652A0 *p) {
         n += 50;
     }
     if ((u8)func_088DAE98((UnkObj_A *)p, 2) == 1) {
-        switch (p->unk5F8) {
+        switch (p->unk5F7[1]) {
         case 1:
             n = (s32)(1.1f * (f32)n);
             break;

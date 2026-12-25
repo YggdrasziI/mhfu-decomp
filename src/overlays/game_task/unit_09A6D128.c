@@ -9,7 +9,7 @@ typedef unsigned char u8;
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 
-u8 func_09A6D128_game_task(char *o) {
+u8 func_09A6D128_game_task(Unk09A652A0 *o) {
     if (func_08865CB8((UnkObj_A *)o, 2, 0x16) != 0 || func_08865CB8((UnkObj_A *)o, 2, 0x18) != 0) {
         return 1;
     }

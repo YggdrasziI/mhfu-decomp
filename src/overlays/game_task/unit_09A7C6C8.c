@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09A7C6C8_game_task.
  */
 
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
@@ -11,23 +13,10 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-typedef struct Obj Obj;
-struct Obj {
-    u8 pad0[0x200];
-    Vec pos;
-    u8 pad210[0x11F4 - 0x210];
-    s32 range;
-    u8 pad11F8[0x120C - 0x11F8];
-    u8 sub;
-    u8 state;
-    u8 pad120E[0x1214 - 0x120E];
-    Obj *target;
-};
-
-void func_09A7E718_game_task(Obj *p);
-void func_09A7E840_game_task(Obj *p, Obj *t);
-void func_09A7E8F0_game_task(Obj *p, Obj *t);
-void func_09A7E9A0_game_task(Obj *p, Vec *pos, s32 x);
+void func_09A7E718_game_task(Unk09A652A0 *p);
+void func_09A7E840_game_task(Unk09A652A0 *p, Unk09A652A0 *t);
+void func_09A7E8F0_game_task(Unk09A652A0 *p, Unk09A652A0 *t);
+void func_09A7E9A0_game_task(Unk09A652A0 *p, Vec *pos, s32 x);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -51,85 +40,85 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09A7C6C8_game_task(Obj *p) {
+void func_09A7C6C8_game_task(Unk09A652A0 *p) {
     Vec a;
     Vec b;
-    Vec *tpos = &p->target->pos;
+    Vec *tpos = (Vec *)&p->unk1214->unk200;
     f32 dist;
 
-    vec_copy(&a, &p->pos);
+    vec_copy(&a, (Vec *)&p->unk200);
     vec_copy(&b, tpos);
     a.y = 0.0f;
     b.y = 0.0f;
     dist = vec_dist(&a, &b);
 
-    switch (p->state) {
+    switch (p->unk120D) {
     case 0: default:
-        if (dist <= (f32)(p->range + 0xDC)) {
+        if (dist <= (f32)(p->unk11F4 + 0xDC)) {
             func_09A7E718_game_task(p);
-        } else if (dist <= (f32)(p->range + 0xF0)) {
-            p->state = 1;
-            p->sub = 0;
-            func_09A7E840_game_task(p, p->target);
-        } else if (dist <= (f32)(p->range + 0x1F4)) {
-            p->state = 2;
-            p->sub = 0;
-            func_09A7E8F0_game_task(p, p->target);
+        } else if (dist <= (f32)(p->unk11F4 + 0xF0)) {
+            p->unk120D = 1;
+            p->unk120C = 0;
+            func_09A7E840_game_task(p, p->unk1214);
+        } else if (dist <= (f32)(p->unk11F4 + 0x1F4)) {
+            p->unk120D = 2;
+            p->unk120C = 0;
+            func_09A7E8F0_game_task(p, p->unk1214);
         } else {
-            p->state = 3;
-            p->sub = 0;
-            func_09A7E9A0_game_task(p, &p->target->pos, 0);
+            p->unk120D = 3;
+            p->unk120C = 0;
+            func_09A7E9A0_game_task(p, (Vec *)&p->unk1214->unk200, 0);
         }
         break;
     case 1:
-        if (dist <= (f32)(p->range + 0xA0)) {
-            p->state = 0;
-            p->sub = 0;
+        if (dist <= (f32)(p->unk11F4 + 0xA0)) {
+            p->unk120D = 0;
+            p->unk120C = 0;
             func_09A7E718_game_task(p);
-        } else if (dist <= (f32)(p->range + 0x10E)) {
-            func_09A7E840_game_task(p, p->target);
-        } else if (dist <= (f32)(p->range + 0x1F4)) {
-            p->state = 2;
-            p->sub = 0;
-            func_09A7E8F0_game_task(p, p->target);
+        } else if (dist <= (f32)(p->unk11F4 + 0x10E)) {
+            func_09A7E840_game_task(p, p->unk1214);
+        } else if (dist <= (f32)(p->unk11F4 + 0x1F4)) {
+            p->unk120D = 2;
+            p->unk120C = 0;
+            func_09A7E8F0_game_task(p, p->unk1214);
         } else {
-            p->state = 3;
-            p->sub = 0;
-            func_09A7E9A0_game_task(p, &p->target->pos, 0);
+            p->unk120D = 3;
+            p->unk120C = 0;
+            func_09A7E9A0_game_task(p, (Vec *)&p->unk1214->unk200, 0);
         }
         break;
     case 2:
-        if (dist <= (f32)(p->range + 0xBE)) {
-            p->state = 0;
-            p->sub = 0;
+        if (dist <= (f32)(p->unk11F4 + 0xBE)) {
+            p->unk120D = 0;
+            p->unk120C = 0;
             func_09A7E718_game_task(p);
-        } else if (dist <= (f32)(p->range + 0xD2)) {
-            p->state = 1;
-            p->sub = 0;
-            func_09A7E840_game_task(p, p->target);
-        } else if (dist <= (f32)(p->range + 0x212)) {
-            func_09A7E8F0_game_task(p, p->target);
+        } else if (dist <= (f32)(p->unk11F4 + 0xD2)) {
+            p->unk120D = 1;
+            p->unk120C = 0;
+            func_09A7E840_game_task(p, p->unk1214);
+        } else if (dist <= (f32)(p->unk11F4 + 0x212)) {
+            func_09A7E8F0_game_task(p, p->unk1214);
         } else {
-            p->state = 3;
-            p->sub = 0;
-            func_09A7E9A0_game_task(p, &p->target->pos, 0);
+            p->unk120D = 3;
+            p->unk120C = 0;
+            func_09A7E9A0_game_task(p, (Vec *)&p->unk1214->unk200, 0);
         }
         break;
     case 3:
-        if (dist <= (f32)(p->range + 0xBE)) {
-            p->state = 0;
-            p->sub = 0;
+        if (dist <= (f32)(p->unk11F4 + 0xBE)) {
+            p->unk120D = 0;
+            p->unk120C = 0;
             func_09A7E718_game_task(p);
-        } else if (dist <= (f32)(p->range + 0xF0)) {
-            p->state = 1;
-            p->sub = 0;
-            func_09A7E840_game_task(p, p->target);
-        } else if (dist <= (f32)(p->range + 0x1D6)) {
-            p->state = 2;
-            p->sub = 0;
-            func_09A7E8F0_game_task(p, p->target);
+        } else if (dist <= (f32)(p->unk11F4 + 0xF0)) {
+            p->unk120D = 1;
+            p->unk120C = 0;
+            func_09A7E840_game_task(p, p->unk1214);
+        } else if (dist <= (f32)(p->unk11F4 + 0x1D6)) {
+            p->unk120D = 2;
+            p->unk120C = 0;
+            func_09A7E8F0_game_task(p, p->unk1214);
         } else {
-            func_09A7E9A0_game_task(p, &p->target->pos, 0);
+            func_09A7E9A0_game_task(p, (Vec *)&p->unk1214->unk200, 0);
         }
         break;
     }

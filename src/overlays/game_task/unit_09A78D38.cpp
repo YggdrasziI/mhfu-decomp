@@ -316,7 +316,7 @@ void func_09A78D38_game_task(Unk09A652A0 *p) {
     case 10:
         p->unk2BA = 2;
         if ((s32)((p->unkBC & 1) != 0) != 0) break;
-        p->unk13C6 = 300;
+        p->unk13B6[8] = 300;
         if (((Q *)p->unk1220)->h12 > 0) {
             func_088738D4((char *)D_08A62C7C, ((Q *)p->unk1220));
         }

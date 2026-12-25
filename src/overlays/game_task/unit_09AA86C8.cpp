@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 extern "C" s32 func_09AA86C8_game_task(Unk09A652A0 *self) {
-    if (self->unk5F3 != 1 && *(u16 *)((char *)self + 0x686) == 0xFF) {
+    if (self->unk5F3 != 1 && self->unk686 == 0xFF) {
         return 0;
     }
     if ((s32)((self->unk614 & 1) != 0) == 1) {

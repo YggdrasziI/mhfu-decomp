@@ -161,7 +161,7 @@ void func_08873CC0(char *arg0) {
     if (count > 8) {
         count = 8;
     }
-    dst = (Slot *)((char *)D_089CC438 + 0x3B0);
+    dst = (Slot *)(&D_089CC438->unk390[8]);
     for (k = 0; k < count; k++) {
         dst->id = buf[k];
         dst->flag = 1;

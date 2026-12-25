@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Speed setting (`#pragma optimize_for_size off`): needed to match.
  */
+#include "unk_objects.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -28,7 +29,7 @@ extern Pair *func_08856884(Unk089CC438 *, s32);
 extern u16 func_088D7904(s32, s32, s16);
 extern void func_0886C8AC(Unk08A62C7C *, s32);
 
-s32 func_0886C914(Unk08A62C7C *arg0, s32 arg1) {
+s32 func_0886C914(Unk08A62C7C *arg0, Unk09A652A0 *arg1) {
     s32 i;
     s32 ret;
     Ent *e;
@@ -55,7 +56,7 @@ s32 func_0886C914(Unk08A62C7C *arg0, s32 arg1) {
         for (j = 0; j < 24; j++) {
             if (e->id == func_08856884(D_089CC438, j)->id) {
                 p = func_08856884(D_089CC438, j);
-                if ((u16)func_088D7904(arg1, p->id, func_08856884(D_089CC438, j)->num) > 0) {
+                if ((u16)func_088D7904((s32)arg1, p->id, func_08856884(D_089CC438, j)->num) > 0) {
                     ret = 1;
                     func_0886C8AC(arg0, e->id);
                 }

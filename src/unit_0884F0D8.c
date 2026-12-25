@@ -25,7 +25,7 @@ void func_0884F0D8(Unk089CC434 *arg0, u16 arg1) {
 
     *((u8 *)arg0 + 0x111C) = 1;
     arg0->unk111E = arg1;
-    ent = (s32 *)((char *)arg0 + 0x2AC0) + arg1;
+    ent = (s32 *)(arg0->unk2AC0) + arg1;
     off = *ent << 11;
     while (1) {
         r = sceIoLseek(arg0->unk1010, off, 0);

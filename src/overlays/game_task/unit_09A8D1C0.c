@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09A8D1C0_game_task.
  */
 
+#include "unk_objects.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -19,33 +21,15 @@ typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Obj {
-    char pad0[0x10];
-    Mtx m;
-    char pad50[0x30];
-    char anim[0x10];
-    f32 f90;
-    char pad94[0x28];
-    u16 uBC;
-    char padBE[0x117];
-    u8 step;
-    char pad1D6[0x12];
-    u8 kind;
-    char pad1E9[0x17];
-    Vec pos;
-    char pad210[0x404];
-    u32 flags;
-} Obj;
-
-extern void func_088D5C74(Obj *, s32, s32, s32);
-extern void func_08865CEC(Obj *, s16);
-extern s32 func_08866284(Obj *);
-extern s32 func_08865F8C(Obj *, s32, s32, s32, s32, Vec *, s32, s32, s32);
-extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
-extern void func_08865A64(Obj *, s32);
+extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
+extern void func_08865CEC(Unk09A652A0 *, s16);
+extern s32 func_08866284(Unk09A652A0 *);
+extern s32 func_08865F8C(Unk09A652A0 *, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern void func_09A6F4C0_game_task(Unk09A652A0 *, s32, s16, s16);
+extern void func_08865A64(Unk09A652A0 *, s32);
 extern u8 func_08864408(float, char *, s32);
-extern void func_09A67778_game_task(Obj *, u16, s32, s32);
-extern void func_09A677F8_game_task(Obj *, s32, s32, s32);
+extern void func_09A67778_game_task(Unk09A652A0 *, u16, s32, s32);
+extern void func_09A677F8_game_task(Unk09A652A0 *, s32, s32, s32);
 
 static inline f32 cos_vfpu(f32 x) {
     f32 r;
@@ -73,32 +57,32 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09A8D1C0_game_task(Obj *o, s32 a1) {
+void func_09A8D1C0_game_task(Unk09A652A0 *o, s32 a1) {
     Vec v;
     Vec out;
 
-    switch (o->step) {
+    switch (o->unk1D5) {
     case 0:
-        o->step++;
+        o->unk1D5++;
         if (a1 == 0) {
-            if (o->kind == 0) {
+            if (o->unk1E8 == 0) {
                 func_088D5C74(o, 0x586, 2, 0);
             } else {
                 func_088D5C74(o, 0x587, 0, 0x30);
             }
         } else {
-            if (o->kind == 1) {
+            if (o->unk1E8 == 1) {
                 func_088D5C74(o, 0x58B, 0, 0);
             } else {
                 func_088D5C74(o, 0x587, 0, 0);
             }
         }
         func_08865CEC(o, 0);
-        func_08865F8C(o, 0x67, 0, func_08866284(o), 0, &o->pos, 1, 0, 0);
+        func_08865F8C(o, 0x67, 0, func_08866284(o), 0, (Vec *)&o->unk200, 1, 0, 0);
         func_09A6F4C0_game_task(o, 0, 0, 1);
         func_08865A64(o, 2);
         func_08865A64(o, 0x8000);
-        o->flags |= 8;
+        o->unk614 |= 8;
         return;
     case 1:
         break;
@@ -106,44 +90,44 @@ void func_09A8D1C0_game_task(Obj *o, s32 a1) {
 
     if (a1 == 0) {
         v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 0.0f;
-        if (o->kind == 0) {
-            if ((u8)func_08864408(30.0f, o->anim, 0) == 0) {
-                v.z = -20.0f * cos_vfpu(6.2831855f * (90.0f * (o->f90 / 32.0f) / 360.0f));
+        if (o->unk1E8 == 0) {
+            if ((u8)func_08864408(30.0f, (char *)o->unk80, 0) == 0) {
+                v.z = -20.0f * cos_vfpu(6.2831855f * (90.0f * (*(f32 *)&o->unk80[16] / 32.0f) / 360.0f));
             }
         } else {
-            v.z = -20.0f * cos_vfpu(6.2831855f * (90.0f * ((o->f90 - 48.0f) / 40.0f) / 360.0f));
+            v.z = -20.0f * cos_vfpu(6.2831855f * (90.0f * ((*(f32 *)&o->unk80[16] - 48.0f) / 40.0f) / 360.0f));
         }
-        vec_xform(&o->m, &v, &out);
-        o->pos.x += out.x;
-        o->pos.z += out.z;
+        vec_xform((Mtx *)o->unk10, &v, &out);
+        o->unk200 += out.x;
+        o->unk208 += out.z;
     } else {
         v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 0.0f;
-        switch (o->kind) {
+        switch (o->unk1E8) {
         case 3:
         case 9:
         case 1:
-            if ((u8)func_08864408(90.0f, o->anim, 0) == 0) {
-                v.z = -16.0f * cos_vfpu(6.2831855f * (90.0f * (o->f90 / 104.0f) / 360.0f));
+            if ((u8)func_08864408(90.0f, (char *)o->unk80, 0) == 0) {
+                v.z = -16.0f * cos_vfpu(6.2831855f * (90.0f * (*(f32 *)&o->unk80[16] / 104.0f) / 360.0f));
             }
             break;
         case 0:
-            if ((u8)func_08864408(104.0f, o->anim, 0) == 0) {
-                v.z = -22.0f * cos_vfpu(6.2831855f * (90.0f * (o->f90 / 104.0f) / 360.0f));
+            if ((u8)func_08864408(104.0f, (char *)o->unk80, 0) == 0) {
+                v.z = -22.0f * cos_vfpu(6.2831855f * (90.0f * (*(f32 *)&o->unk80[16] / 104.0f) / 360.0f));
             }
             break;
         case 4:
-            if ((u8)func_08864408(94.0f, o->anim, 0) == 0) {
-                v.z = -18.0f * cos_vfpu(6.2831855f * (90.0f * (o->f90 / 94.0f) / 360.0f));
+            if ((u8)func_08864408(94.0f, (char *)o->unk80, 0) == 0) {
+                v.z = -18.0f * cos_vfpu(6.2831855f * (90.0f * (*(f32 *)&o->unk80[16] / 94.0f) / 360.0f));
             }
             break;
         }
-        vec_xform(&o->m, &v, &out);
-        o->pos.x += out.x;
-        o->pos.z += out.z;
+        vec_xform((Mtx *)o->unk10, &v, &out);
+        o->unk200 += out.x;
+        o->unk208 += out.z;
     }
 
-    if (!(o->uBC & 1)) {
-        switch (o->kind) {
+    if (!(o->unkBC & 1)) {
+        switch (o->unk1E8) {
         case 3:
         case 9:
             func_09A67778_game_task(o, 2, 0xC, 0);

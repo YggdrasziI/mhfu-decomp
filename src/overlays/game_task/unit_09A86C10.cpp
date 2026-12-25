@@ -50,7 +50,7 @@ void func_09A86C10_game_task(Unk09A652A0 *arg0) {
         v += 0x32;
     }
     if ((u8) func_088DAE98((UnkObj_A *)arg0, 4) == 1) {
-        switch (arg0->unk5F9) {
+        switch (arg0->unk5F7[2]) {
         case 1:
             v = 1.15f * v;
             break;
