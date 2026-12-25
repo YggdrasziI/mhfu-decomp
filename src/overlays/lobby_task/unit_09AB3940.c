@@ -1,6 +1,7 @@
 /* unit_09AB3940: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3940_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -22,7 +23,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk09CFBBF0 *D_09CFBBF0;
-extern char *D_09B23938_lobby_task;
+extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -57,7 +58,7 @@ void func_09AB3940_lobby_task(UnkObj_A *p) {
         if ((u8)func_08864348(52.0f, p->unk80, 0) == 1) {
             func_088140E4(D_089CBBE4, &v);
             func_08812F18(D_089CBBE4, 3, &v);
-            func_088C5FE4(D_09A4F060, 0, B(D_09B23938_lobby_task, 4), -1);
+            func_088C5FE4(D_09A4F060, 0, B((char *)D_09B23938_lobby_task, 4), -1);
             func_088C5FE4(D_09A4F060, 1, 2, -1);
             func_088C5FE4(D_09A4F060, 2, 2, -1);
             func_088C5FE4(D_09A4F060, 5, 2, -1);
@@ -71,7 +72,7 @@ void func_09AB3940_lobby_task(UnkObj_A *p) {
         break;
     case 2:
         if ((u8)func_08864348(46.0f, p->unk80, 0) == 1) {
-            if (SB(D_09B23938_lobby_task, 4) == 2) {
+            if (D_09B23938_lobby_task->unk4 == 2) {
                 func_08882E24(D_08A62D8C, 1, 0x18F7, 0x64);
             } else {
                 func_08882E24(D_08A62D8C, 1, 0x18F6, 0x64);

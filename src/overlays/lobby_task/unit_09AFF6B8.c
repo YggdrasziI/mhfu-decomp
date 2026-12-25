@@ -1,6 +1,7 @@
 /* unit_09AFF6B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFF6B8_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
@@ -33,7 +34,7 @@ typedef struct Node {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760;
-extern f32 *D_09B23940_lobby_task;
+extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
 extern char D_09B0E240_lobby_task[];
 
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
@@ -223,9 +224,9 @@ void func_09AFF6B8_lobby_task(char *o) {
             }
             if (cnt != 0) {
                 vec_scale(&pos, 1.0f / (f32)cnt);
-                *D_09B23940_lobby_task = dist_xz(&pos, (Vec *)(o + 0x40));
+                D_09B23940_lobby_task->unk0 = dist_xz(&pos, (Vec *)(o + 0x40));
             } else {
-                *D_09B23940_lobby_task = 10000.0f;
+                D_09B23940_lobby_task->unk0 = 10000.0f;
             }
         }
         break;

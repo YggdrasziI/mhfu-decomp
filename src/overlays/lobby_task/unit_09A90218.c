@@ -1,6 +1,7 @@
 /* unit_09A90218: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A90218_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 
@@ -17,8 +18,8 @@ extern Unk08A631A8 *D_08A631A8;
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern void func_09A902E8_lobby_task(char *);
-extern void func_09A90858_lobby_task(char *);
+extern void func_09A902E8_lobby_task(Unk09B22D70_A780 *);
+extern void func_09A90858_lobby_task(Unk09B22D70_A780 *);
 
 static inline void draw_begin(void) {
     Unk089CBBEC *gfx = D_089CBBEC;
@@ -30,7 +31,7 @@ static inline void draw_begin(void) {
 }
 
 /* Draws the entry list (step 4) or the quest sheet (step 7). */
-void func_09A90218_lobby_task(char *self) {
+void func_09A90218_lobby_task(Unk09B22D70_A780 *self) {
     switch (*(s8 *)self) {
     case 4:
         draw_begin();

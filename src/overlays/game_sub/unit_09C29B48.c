@@ -1,6 +1,7 @@
 /* unit_09C29B48: 0x09C29B48-0x09C29E40, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C29B48_game_sub.
  */
+#include "unk_lobby_parts.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -37,7 +38,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09B23938;
+extern Unk09B22D70_12BA8 *D_09B23938;
 extern Ent D_09CD0BF0_game_sub[];
 extern Ent D_09CD0CC8_game_sub[];
 extern Ent D_09CD0DF8_game_sub[];
@@ -64,10 +65,10 @@ void func_09C29B48_game_sub(void)
         *(s16 *)((char *)D_089CC438 + j * 4 + 0x390) = 0;
         D_089CC438->unk390[j].unk2 = 0;
     }
-    k = D_09B23938[3];
-    n = t[D_09B23938[4]];
+    k = ((char *)D_09B23938)[3];
+    n = t[((char *)D_09B23938)[4]];
     n += func_088900C4(D_08A631A0, 1) & 1;
-    switch (func_09A936D0(D_09B23938)) {
+    switch (func_09A936D0((char *)D_09B23938)) {
     default:
         tbl = D_09CD0BF0_game_sub;
         break;
@@ -84,7 +85,7 @@ void func_09C29B48_game_sub(void)
         tbl = D_09CD10F0_game_sub;
         break;
     }
-    flag = D_09B23938[4] == 3;
+    flag = ((char *)D_09B23938)[4] == 3;
     for (i = 0; i < n; i++) {
         e = tbl;
         r = func_088900C4(D_08A631A0, 1) % 100;

@@ -1,6 +1,7 @@
 /* unit_09A629F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A629F0_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -64,7 +65,7 @@ extern u8 D_09B02D00_lobby_task[][4];
 
 #pragma optimize_for_size off
 
-void func_09A629F0_lobby_task(char *arg0) {
+void func_09A629F0_lobby_task(Unk09B22D70_12B10 *arg0) {
     Box box;
     char *s;
     Unk089CC438_4A0 *rec;
@@ -73,10 +74,10 @@ void func_09A629F0_lobby_task(char *arg0) {
     u16 *tbl;
     s32 i;
 
-    if (*(u8 *)(arg0 + 0x3F) == 0 && *(s8 *)(arg0 + 0x3C) != 5) {
+    if (arg0->unk3F == 0 && arg0->unk3C != 5) {
         s = func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01B28_lobby_task);
         func_0882FA24(&box, D_09B02CE8_lobby_task, s, 0, 0);
-        func_0882F580(D_089CBBEC, &box, s, *(u8 *)(arg0 + 0x3D), 0xFF, 5);
+        func_0882F580(D_089CBBEC, &box, s, arg0->unk3D, 0xFF, 5);
         tbl = D_09B01B18_lobby_task;
         x = box.hC;
         y = box.hE;

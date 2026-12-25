@@ -1,6 +1,7 @@
 /* unit_09AB3BE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3BE0_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -22,7 +23,7 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern Unk09CFBBF0 *D_09CFBBF0;
-extern char *D_09B23938_lobby_task;
+extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -56,7 +57,7 @@ void func_09AB3BE0_lobby_task(UnkObj_A *p) {
         if ((u8)func_08864348(52.0f, p->unk80, 0) == 1) {
             func_088140E4(D_089CBBE4, &v);
             func_08812F18(D_089CBBE4, 0, &v);
-            func_088C5FE4(D_09A4F060, 0, B(D_09B23938_lobby_task, 4), -1);
+            func_088C5FE4(D_09A4F060, 0, B((char *)D_09B23938_lobby_task, 4), -1);
             func_088C5FE4(D_09A4F060, 1, 0, -1);
             func_088C5FE4(D_09A4F060, 5, 1, -1);
             func_08883B54(D_08A62D8C, 3, 0x1B, 0, func_08866284(p), 0, (Vec *)((char *)p + 0x200), p->unk408, p->unk40C, 0, 0);

@@ -1,6 +1,7 @@
 /* unit_09AC4938: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC4938_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_player.h"
 #include "unk_game.h"
@@ -151,7 +152,7 @@ typedef struct Mtx {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09CFBBF0 *D_09CFBBF0;
-extern char *D_09B23940_lobby_task;
+extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
@@ -232,7 +233,7 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (obj->unk1D5 >= 4 && D_09CFBBF0->unk8 == 4) {
         if (obj->unk1D5 == 4) {
-            switch (*(s8 *)(D_09B23940_lobby_task + 6)) {
+            switch (D_09B23940_lobby_task->unk6) {
             case 0:
                 func_09ABD108_lobby_task(obj, 0x446, 4, 0, 0);
                 obj->unk1D5 = 0x15;
@@ -301,7 +302,7 @@ void func_09AC4938_lobby_task(UnkObj_A *obj) {
         break;
     case 4:
         if (D_09CFBBF0->unk8 == 3) {
-            switch (*(s8 *)(D_09B23940_lobby_task + 6)) {
+            switch (D_09B23940_lobby_task->unk6) {
             case 0:
                 func_09ABD108_lobby_task(obj, 0x446, 4, 0, 0);
                 obj->unk1D5 = 0x15;

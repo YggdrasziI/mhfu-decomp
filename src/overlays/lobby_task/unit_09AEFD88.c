@@ -4,6 +4,8 @@
 
 /* Counts the wait down; 1 when it ends. */
 
+#include "unk_lobby_parts.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -80,28 +82,8 @@ typedef struct {
     /* 0x08 */ Rec rec;
 } Entry;
 
-typedef struct {
-    /* 0x00 */ u8 last;
-    /* 0x01 */ u8 unk1;
-    /* 0x02 */ s8 step;
-    /* 0x03 */ u8 kind;
-    /* 0x04 */ s8 count;
-    /* 0x05 */ s8 mode;
-    /* 0x06 */ s8 cur;
-    /* 0x07 */ u8 lines;
-    /* 0x08 */ s8 yesno;
-    /* 0x09 */ u8 unk9;
-    /* 0x0A */ u8 limit;
-    /* 0x0B */ s8 page;
-    /* 0x0C */ s16 timer;
-    /* 0x0E */ s16 flags;
-    /* 0x10 */ char *text;
-    /* 0x14 */ Entry ent[5];
-    /* 0x26C */ s8 name[16];
-} Menu;
 
 
-
-u8 func_09AEFD88_lobby_task(Menu *m) {
-    return --m->timer == 0;
+u8 func_09AEFD88_lobby_task(Unk09B22D70_D80C *m) {
+    return --m->unkC == 0;
 }

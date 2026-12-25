@@ -1,6 +1,7 @@
 /* unit_09AEFDA8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEFDA8_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -16,99 +17,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    s8 b[18];
-} B18;
-
-typedef struct {
-    s8 b[16];
-} B16;
-
-typedef struct {
-    u8 b[3];
-} U3;
-
-typedef struct {
-    s16 a;
-    s16 b;
-} S2;
-
-typedef struct {
-    float a;
-    float b;
-} F2;
-
-typedef struct {
-    s8 unk0;
-    u8 unk1;
-    s8 unk2;
-    s8 unk3;
-    s16 unk4;
-    s8 unk6;
-    U3 unk7;
-    U3 unkA;
-    s8 unkD;
-    s8 unkE;
-    u8 unkF;
-    u16 unk10;
-    S2 unk12;
-    u8 unk16;
-    float unk18;
-    float unk1C;
-    u16 unk20;
-    u16 unk22;
-    u8 unk24;
-    u8 unk25;
-    u16 unk26;
-    u8 unk28;
-    s8 unk29;
-    s16 unk2A;
-    u8 unk2C;
-    s32 unk30;
-    F2 unk34;
-    F2 unk3C;
-    U3 unk44;
-    U3 unk47;
-    u8 unk4A;
-    u8 unk4B;
-    u8 unk4C;
-    u8 unk4D;
-    B18 unk4E;
-    B16 name;
-} Rec;
-
-
 /* One line of the list: price, state (0 can be taken, 1 locked, 2 empty), record. */
 typedef struct {
-    /* 0x00 */ s32 price;
-    /* 0x04 */ s32 state;
-    /* 0x08 */ Rec rec;
-} Entry;
-
-typedef struct {
-    /* 0x00 */ u8 last;
-    /* 0x01 */ u8 unk1;
-    /* 0x02 */ s8 step;
-    /* 0x03 */ u8 kind;
-    /* 0x04 */ s8 count;
-    /* 0x05 */ s8 mode;
-    /* 0x06 */ s8 cur;
-    /* 0x07 */ u8 lines;
-    /* 0x08 */ s8 yesno;
-    /* 0x09 */ u8 unk9;
-    /* 0x0A */ u8 limit;
-    /* 0x0B */ s8 page;
-    /* 0x0C */ s16 timer;
-    /* 0x0E */ s16 flags;
-    /* 0x10 */ char *text;
-    /* 0x14 */ Entry ent[5];
-    /* 0x26C */ s8 name[16];
-} Menu;
-
-typedef struct {
     /* 0x00000 */ u8 unk0[0x694A8];
-    /* 0x694A8 */ Rec special;
-    /* 0x69518 */ Rec offer[5];
+    /* 0x694A8 */ Unk089CC438_696FC special;
+    /* 0x69518 */ Unk089CC438_696FC offer[5];
 } Save;
 
 extern Unk089CC438 *D_089CC438;
@@ -121,9 +34,9 @@ extern u16 D_09B054DC_lobby_task;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_09C1B600(Unk09CFB898 *);
-extern u8 func_09AF0C78_lobby_task(Menu *, u32);
-extern void func_09AF0F50_lobby_task(Menu *);
-extern void func_09AF13E8_lobby_task(Menu *);
+extern u8 func_09AF0C78_lobby_task(Unk09B22D70_D80C *, u32);
+extern void func_09AF0F50_lobby_task(Unk09B22D70_D80C *);
+extern void func_09AF13E8_lobby_task(Unk09B22D70_D80C *);
 
 static inline s8 find_free(Unk089CC438 *g) {
     u8 i = 0;
@@ -139,71 +52,71 @@ static inline s8 find_free(Unk089CC438 *g) {
 /* Locks every line that can still be taken. */
 #define LOCK_LINES(m, i)                  \
     for (i = 0; i < 5; i++) {             \
-        Entry *e = &(m)->ent[i];          \
+        Unk09B22D70_D80C_14 *e = &(m)->unk14[i];          \
                                           \
-        if (e->state == 0) {              \
-            e->state = 1;                 \
+        if (e->unk4 == 0) {              \
+            e->unk4 = 1;                 \
         }                                 \
     }
 
-void func_09AEFDA8_lobby_task(Menu *m) {
+void func_09AEFDA8_lobby_task(Unk09B22D70_D80C *m) {
     s32 i;
 
-    switch (m->mode) {
+    switch (m->unk5) {
     case 0:
-        if (m->kind == 0) {
+        if (m->unk3 == 0) {
             func_09AF0F50_lobby_task(m);
             for (i = 0; i < 5; i++) {
-                Entry *e = &m->ent[i];
+                Unk09B22D70_D80C_14 *e = &m->unk14[i];
 
-                if (e->state == 0) {
-                    if (func_09AF0C78_lobby_task(m, e->price) == 0) {
-                        e->state = 1;
+                if (e->unk4 == 0) {
+                    if (func_09AF0C78_lobby_task(m, e->unk0) == 0) {
+                        e->unk4 = 1;
                     }
                 }
             }
             if (func_0884FB38(D_089CC438, 7) == 1) {
-                if ((s8)func_09C1B600(D_09CFB898) >= m->limit) {
+                if ((s8)func_09C1B600(D_09CFB898) >= m->unkA) {
                     LOCK_LINES(m, i)
-                    m->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
+                    m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
                 } else {
-                    m->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054D0_lobby_task);
+                    m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054D0_lobby_task);
                 }
             } else {
                 if (find_free(D_089CC438) == -1) {
                     LOCK_LINES(m, i)
-                    m->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
+                    m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
                 } else {
-                    m->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054D0_lobby_task);
+                    m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054D0_lobby_task);
                 }
             }
-            m->lines = 5;
+            m->unk7 = 5;
         } else {
             func_09AF0F50_lobby_task(m);
             if (func_0884FB38(D_089CC438, 0x25) == 0) {
                 LOCK_LINES(m, i)
-                m->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
-            } else if (m->limit == 1) {
+                m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
+            } else if (m->unkA == 1) {
                 LOCK_LINES(m, i)
-                m->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
-            } else if ((s8)func_09C1B600(D_09CFB898) >= m->limit) {
+                m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
+            } else if ((s8)func_09C1B600(D_09CFB898) >= m->unkA) {
                 LOCK_LINES(m, i)
-                m->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
+                m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DA_lobby_task);
             } else {
-                m->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054D0_lobby_task);
+                m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054D0_lobby_task);
             }
-            m->lines = 5;
+            m->unk7 = 5;
         }
         break;
     case 1:
         func_09AF13E8_lobby_task(m);
         if ((s8)func_09C1B600(D_09CFB898) == 1) {
             LOCK_LINES(m, i)
-            m->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DC_lobby_task);
+            m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054DC_lobby_task);
         } else {
-            m->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054D2_lobby_task);
+            m->unk10 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054D2_lobby_task);
         }
-        m->lines = 5;
+        m->unk7 = 5;
         break;
     }
 }

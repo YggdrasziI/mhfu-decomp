@@ -5,6 +5,7 @@
  * Owns the jump table at 0x09B0F4C0 (9 words). Names are hypotheses read from
  * the code.
  */
+#include "unk_lobby_parts.h"
 #include "unk_stage.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
@@ -63,7 +64,7 @@ extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09B23948_lobby_task;
+extern Unk09B22D70_12B58 *D_09B23948_lobby_task;
 extern F2 D_09B08630_lobby_task;
 extern F2 D_09B08638_lobby_task;
 extern u32 D_09B08640_lobby_task[][2];
@@ -396,7 +397,7 @@ static inline s32 frame_in(Obj *o, f32 from, f32 to) {
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
-#define MODE (*(u16 *)(D_09B23948_lobby_task + 8))
+#define MODE (D_09B23948_lobby_task->unk8)
 
 void func_09AB8780_lobby_task(Obj *o) {
     s32 part0;

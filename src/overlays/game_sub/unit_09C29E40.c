@@ -1,6 +1,7 @@
 /* unit_09C29E40: 0x09C29E40-0x09C2A068, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C29E40_game_sub.
  */
+#include "unk_lobby_parts.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
@@ -26,7 +27,7 @@ typedef struct {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09B23940;
+extern Unk09B22D70_12B94 *D_09B23940;
 extern s32 D_09CD3208_game_sub[];
 extern Ent D_09CD12A8_game_sub[];
 
@@ -44,7 +45,7 @@ void func_09C29E40_game_sub(void)
         *(s16 *)((char *)D_089CC438 + j * 4 + 0x390) = 0;
         D_089CC438->unk390[j].unk2 = 0;
     }
-    n = D_09CD3208_game_sub[D_09B23940[6]];
+    n = D_09CD3208_game_sub[((char *)D_09B23940)[6]];
     n += func_088900C4(D_08A631A0, 1) & 1;
     for (i = 0; i < n; i++) {
         e = D_09CD12A8_game_sub;

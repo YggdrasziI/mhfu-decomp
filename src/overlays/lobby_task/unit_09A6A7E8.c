@@ -1,6 +1,7 @@
 /* unit_09A6A7E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6A7E8_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_game.h"
 
@@ -15,33 +16,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct {
-    char pad0[4];
-    s8 b4;
-    char pad5[1];
-    s8 b6;
-    s8 b7;
-    s8 b8;
-    char pad9[3];
-    s8 order[5];
-    u8 b11;
-    u8 b12;
-    char pad13[1];
-    u16 h14;
-    u16 h16;
-    char pad18[2];
-    u16 h1A;
-    s8 id[5];
-    u8 b21;
-    u8 b22;
-    char pad23[5];
-    struct {
-        u16 h0;
-        u16 h2;
-        u16 h4;
-    } ent[1];
-} Obj;
 
 /* Block at D_089CC438 + 0x696F4. */
 
@@ -64,7 +38,7 @@ extern u16 D_09CD0070[][4];
 extern s32 func_09C1C6D0(Unk09CFB898 *, s32, s32);
 extern void func_09C1E368(Unk09CFB898 *, u8);
 
-void func_09A6A7E8_lobby_task(Obj *o)
+void func_09A6A7E8_lobby_task(Unk09B22D70_DA88 *o)
 {
     s32 j;
     Unk089CC438_696F4 *s;

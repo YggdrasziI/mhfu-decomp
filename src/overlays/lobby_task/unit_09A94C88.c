@@ -1,6 +1,7 @@
 /* unit_09A94C88: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A94C88_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_game.h"
 
@@ -22,15 +23,15 @@ extern u16 D_09B04D38_lobby_task[];
 extern u16 func_09C2ABC8(Unk09CFBBF0 *);
 extern void func_0884FC0C(Unk089CC438 *, s32);
 
-void func_09A94C88_lobby_task(char *arg0) {
+void func_09A94C88_lobby_task(Unk09B22D70_12C5C *arg0) {
     char *p = (char *)D_089CC438 + 0x6A360;
     s32 pts;
     s8 r;
     s32 i;
 
-    *(s8 *)p = *(s8 *)(arg0 + 2);
-    *(s8 *)(p + 1) = *(s8 *)(arg0 + 3);
-    pts = D_09B04D38_lobby_task[*(s8 *)(arg0 + 3)] / 100;
+    *(s8 *)p = arg0->unk2;
+    *(s8 *)(p + 1) = arg0->unk3;
+    pts = D_09B04D38_lobby_task[arg0->unk3] / 100;
     if (0xFFFFFFFF - pts > *(u32 *)(p + 0x1C)) {
         *(u32 *)(p + 0x1C) += pts;
     } else {
@@ -48,6 +49,6 @@ void func_09A94C88_lobby_task(char *arg0) {
             r -= rate[i];
         }
     }
-    *(s8 *)(arg0 + 4) = *(u8 *)(p + 2);
-    func_0884FC0C(D_089CC438, -D_09B04D38_lobby_task[*(s8 *)(arg0 + 3)]);
+    arg0->unk4 = *(u8 *)(p + 2);
+    func_0884FC0C(D_089CC438, -D_09B04D38_lobby_task[arg0->unk3]);
 }

@@ -1,6 +1,7 @@
 /* unit_09A6A560: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6A560_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 
 /* Applies the pending record order when b22 is set, then calls
@@ -13,43 +14,16 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct {
-    char pad0[4];
-    s8 b4;
-    char pad5[1];
-    s8 b6;
-    s8 b7;
-    s8 b8;
-    char pad9[3];
-    s8 order[5];
-    u8 b11;
-    u8 b12;
-    char pad13[1];
-    u16 h14;
-    u16 h16;
-    char pad18[2];
-    u16 h1A;
-    s8 id[5];
-    u8 b21;
-    u8 b22;
-    char pad23[5];
-    struct {
-        u16 h0;
-        u16 h2;
-        u16 h4;
-    } ent[1];
-} Obj;
-
 extern Unk09CFB898 *D_09CFB898;
 
-extern s32 func_09A69E80_lobby_task(Obj *);
+extern s32 func_09A69E80_lobby_task(Unk09B22D70_DA88 *);
 extern void func_09C1BE80(Unk09CFB898 *, s32);
 
-void func_09A6A560_lobby_task(Obj *o)
+void func_09A6A560_lobby_task(Unk09B22D70_DA88 *o)
 {
-    if (o->b22 != 0) {
+    if (*(u8 *)&o->unk22 != 0) {
         func_09A69E80_lobby_task(o);
-        o->b22 = 0;
+        o->unk22 = 0;
     }
-    func_09C1BE80(D_09CFB898, o->b8);
+    func_09C1BE80(D_09CFB898, o->unk8);
 }

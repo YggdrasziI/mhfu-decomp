@@ -4,6 +4,8 @@
 
 /* Chooses the shop kind from the speaker's type (+0x480): 7 gives 1, 5 gives 0. */
 
+#include "unk_lobby_parts.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -80,35 +82,15 @@ typedef struct {
     /* 0x08 */ Rec rec;
 } Entry;
 
-typedef struct {
-    /* 0x00 */ u8 last;
-    /* 0x01 */ u8 unk1;
-    /* 0x02 */ s8 step;
-    /* 0x03 */ u8 kind;
-    /* 0x04 */ s8 count;
-    /* 0x05 */ s8 mode;
-    /* 0x06 */ s8 cur;
-    /* 0x07 */ u8 lines;
-    /* 0x08 */ s8 yesno;
-    /* 0x09 */ u8 unk9;
-    /* 0x0A */ u8 limit;
-    /* 0x0B */ s8 page;
-    /* 0x0C */ s16 timer;
-    /* 0x0E */ s16 flags;
-    /* 0x10 */ char *text;
-    /* 0x14 */ Entry ent[5];
-    /* 0x26C */ s8 name[16];
-} Menu;
 
 
-
-void func_09AEF670_lobby_task(Menu *m, u8 *npc) {
+void func_09AEF670_lobby_task(Unk09B22D70_D80C *m, u8 *npc) {
     switch (npc[0x480]) {
     case 5:
-        m->kind = 0;
+        m->unk3 = 0;
         break;
     case 7:
-        m->kind = 1;
+        m->unk3 = 1;
         break;
     }
 }

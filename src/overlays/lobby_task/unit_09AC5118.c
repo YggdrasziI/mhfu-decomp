@@ -1,6 +1,7 @@
 /* unit_09AC5118: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AC5118_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -31,7 +32,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09B239D8_lobby_task;
+extern Unk09B22D70_12C5C *D_09B239D8_lobby_task;
 extern char D_09B08680_lobby_task[];
 extern char D_09B086D8_lobby_task[];
 extern char D_09B08710_lobby_task[];
@@ -291,7 +292,7 @@ static inline char *tbl_b(Unk09D19760 *g) {
 #define PLAYING (U16(0xBC) & 1)
 #define CLOCK (D_089CC438->unk1C)
 #define RND() ((u16)func_088900C4(D_08A631A0, 1))
-#define KIND ((s8)(*(s8 *)(D_09B239D8_lobby_task + 4) % 3))
+#define KIND ((s8)(D_09B239D8_lobby_task->unk4 % 3))
 #define AT(f) func_08864348(f, p + 0x80, 0)
 #define AFTER(f) func_08864408(p + 0x80, 0, f)
 #define EFFECT(k, f) func_09C670A8(&pos, k, 0, f, 0)

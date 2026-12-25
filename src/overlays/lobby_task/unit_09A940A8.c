@@ -1,6 +1,7 @@
 /* unit_09A940A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A940A8_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -36,7 +37,7 @@ extern char *func_08851528(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 
-void func_09A940A8_lobby_task(char *arg0) {
+void func_09A940A8_lobby_task(Unk09B22D70_12B58 *arg0) {
     char *m = (char *)&D_09B22D70_lobby_task->unk2C;
     s32 w;
     u16 id;
@@ -44,7 +45,7 @@ void func_09A940A8_lobby_task(char *arg0) {
 
     *(char **)(m + 4) = func_09A9F420_lobby_task(D_09B22D70_lobby_task, *(u16 *)(m + 0x10));
     w = func_09A9F480_lobby_task(D_09B22D70_lobby_task, *(u16 *)(m + 0x10));
-    id = ((Ent *)(arg0 + 0x10))[*(s8 *)(arg0 + 2)].id;
+    id = ((Ent *)((char *)arg0 + 0x10))[arg0->unk2].id;
     strcpy(D_09B23950_lobby_task, D_09B04D18_lobby_task);
     strcat(D_09B23950_lobby_task, *(char **)(m + 4));
     strcpy(D_09B23950_lobby_task, *(char **)(m + 4));

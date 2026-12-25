@@ -14,6 +14,7 @@
  * subtraction and sets the saved registers. The row y is copied into an
  * s16 local at the top of each row. Declaration order sets the registers.
  */
+#include "unk_lobby_parts.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
@@ -56,7 +57,7 @@ typedef struct Rec {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C50 *D_08A62C50;
-extern s32 D_09B23930;
+extern Unk09B22D70_12BB0 *D_09B23930;
 extern u16 D_089AC870;
 extern u16 D_089AC876;
 extern char D_0893B218;
@@ -76,7 +77,7 @@ extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_08892004(Unk08A631A8 *, char *, ...);
 extern s32 func_0885C498(Unk08A62C50 *, u16);
-extern s32 func_09A92F88(s32, u16);
+extern s32 func_09A92F88(Unk09B22D70_12BB0 *, u16);
 
 void func_0883DF88(Unk089CBBEC *arg0, s32 arg1, s32 arg2, s32 arg3, Rec *arg4, s32 arg5) {
     Style style = { 0x11E, 0x28, { 0xE, 0xE, 5, 3 }, 0x18, 8, 0, 0x8000C040 };

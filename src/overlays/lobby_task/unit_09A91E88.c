@@ -1,6 +1,7 @@
 /* unit_09A91E88: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A91E88_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_empty.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -26,20 +27,6 @@ typedef struct Used {
     u16 box;
 } Used;
 
-typedef struct Menu {
-    s8 step;      /* 0x00 */
-    s8 mode;      /* 0x01 */
-    s8 slot;      /* 0x02 */
-    s8 cursor;    /* 0x03 */
-    s16 timer;    /* 0x04 */
-    Used used[9]; /* 0x06 */
-    u16 oldId[3]; /* 0x3C */
-    u16 oldNum[3]; /* 0x42 */
-    s8 usedCount; /* 0x48 */
-    s32 count;    /* 0x4C */
-    Entry ent[16]; /* 0x50 */
-} Menu;
-
 extern Unk08A62C50 *D_08A62C50;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
@@ -48,12 +35,12 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_0885ACA8(Unk08A62C50 *, u16, s16);
 extern void func_088D893C(char *);
 extern s16 func_0885B9E0(Unk08A62C50 *, u16, s16);
-extern void func_09A92CF8_lobby_task(Menu *, u16, u16, u16);
+extern void func_09A92CF8_lobby_task(Unk09B22D70_12BB0 *, u16, u16, u16);
 
-void func_09A91E88_lobby_task(Menu *o) {
+void func_09A91E88_lobby_task(Unk09B22D70_12BB0 *o) {
     UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    u16 id = o->ent[o->cursor].id;
-    u8 slot = o->slot;
+    u16 id = ((Entry *)&o->unk50)[o->unk3].id;
+    u8 slot = o->unk2;
     s32 i;
     u16 bag;
     u16 box;
@@ -63,7 +50,7 @@ void func_09A91E88_lobby_task(Menu *o) {
         D_089CC438->unk4A0.unk69D98.unkB0[slot].unk4[i] = 0;
         D_089CC438->unk4A0.unk69D98.unkB0[slot].unk1C[i] = 0;
     }
-    if (o->ent[o->cursor].bag > 0) {
+    if (((Entry *)&o->unk50)[o->unk3].bag > 0) {
         func_0885ACA8(D_08A62C50, id, -1);
         func_088D893C((char *)pl);
         bag = 1;

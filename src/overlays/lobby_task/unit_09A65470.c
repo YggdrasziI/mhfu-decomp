@@ -1,6 +1,7 @@
 /* unit_09A65470: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65470_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
 
@@ -19,33 +20,34 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 
-s32 func_09A65470_lobby_task(s8 *arg0) {
+s32 func_09A65470_lobby_task(Unk09B22D70_DAE0 *arg0) {
+    s8 *obj = (s8 *)arg0;
     u16 pad = func_0884FB6C(D_089CC438);
 
     if (pad & 0x4000) {
-        if (arg0[6] == 0) {
+        if (obj[6] == 0) {
             return 0;
         }
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         return 3;
     }
     if (pad & 0x2000) {
-        if (arg0[6] != 1) {
+        if (obj[6] != 1) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
-            arg0[6] = 1;
+            obj[6] = 1;
         } else {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
             return 3;
         }
     } else if (pad & 0x80) {
-        if (arg0[6] != 0) {
+        if (obj[6] != 0) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 1);
-            arg0[6] = 0;
+            obj[6] = 0;
         }
     } else if (pad & 0x20) {
-        if (arg0[6] != 1) {
+        if (obj[6] != 1) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 1);
-            arg0[6] = 1;
+            obj[6] = 1;
         }
     }
     return 2;

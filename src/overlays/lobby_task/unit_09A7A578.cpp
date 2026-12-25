@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A578_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_box.h"
 #include "unk_shop.h"
 #include "unk_village.h"
@@ -69,10 +70,10 @@ extern void func_09C2B998(Unk09CFBC28 *);
 extern void func_09C2B9A8(Unk09CFBC28 *, u8);
 extern s32 func_09C2B9B0(Unk09CFBC28 *);
 
-extern void func_09A5F2D0_lobby_task(char *);
+extern void func_09A5F2D0_lobby_task(Unk09B22D70_12B10 *);
 extern void func_09A62EB8_lobby_task(char *);
-extern void func_09A639F0_lobby_task(char *);
-extern void func_09A68418_lobby_task(char *);
+extern void func_09A639F0_lobby_task(Unk09B22D70_DAE0 *);
+extern void func_09A68418_lobby_task(Unk09B22D70_DA88 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7B810_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
@@ -84,13 +85,13 @@ extern s32 func_09A7C408_lobby_task(Unk09B22D70 *);
 extern u8 func_09A7C440_lobby_task(Unk09B22D70 *);
 extern void func_09A7E5E8_lobby_task(Unk09B23698 *);
 extern void func_09A862D0_lobby_task(Unk09B23820 *);
-extern void func_09A8E188_lobby_task(char *);
-extern void func_09A91528_lobby_task(char *);
-extern void func_09A93030_lobby_task(char *);
-extern void func_09A937C8_lobby_task(char *);
-extern void func_09A93B60_lobby_task(char *);
-extern void func_09A941E8_lobby_task(char *);
-extern void func_09A94578_lobby_task(char *);
+extern void func_09A8E188_lobby_task(Unk09B22D70_A780 *);
+extern void func_09A91528_lobby_task(Unk09B22D70_12BB0 *);
+extern void func_09A93030_lobby_task(Unk09B22D70_12BA8 *);
+extern void func_09A937C8_lobby_task(Unk09B22D70_12B94 *);
+extern void func_09A93B60_lobby_task(Unk09B22D70_12B58 *);
+extern void func_09A941E8_lobby_task(Unk09B22D70_12C64 *);
+extern void func_09A94578_lobby_task(Unk09B22D70_12C5C *);
 extern s32 func_09A95B70_lobby_task(Unk09B22D70 *);
 extern void func_09A95FD8_lobby_task(Unk09B22D70 *);
 extern void func_09A9FAC8_lobby_task(Unk09B23698 *);
@@ -99,7 +100,7 @@ extern s32 func_09AB1A08_lobby_task(char *);
 extern s32 func_09AB1A30_lobby_task(char *);
 extern u8 func_09ADCA40_lobby_task(Unk09B22D70_A888 *);
 extern void func_09AE8C40_lobby_task(Unk09B22D70_A888 *);
-extern void func_09AEF4D0_lobby_task(char *);
+extern void func_09AEF4D0_lobby_task(Unk09B22D70_D80C *);
 
 }
 
@@ -225,19 +226,19 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         func_09AA1A18_lobby_task(&p->unk40);
         break;
     case 9:
-        func_09AEF4D0_lobby_task(p->unkD80C);
+        func_09AEF4D0_lobby_task((Unk09B22D70_D80C *)(&p->unkD80C));
         break;
     case 2:
         func_09A862D0_lobby_task(&p->unk9E5C);
         break;
     case 0x23:
-        func_09A639F0_lobby_task(p->unkDAE0);
+        func_09A639F0_lobby_task((Unk09B22D70_DAE0 *)(&p->unkDAE0));
         break;
     case 0x24:
         func_09A95FD8_lobby_task(p);
         break;
     case 1:
-        func_09A8E188_lobby_task(p->unkA780);
+        func_09A8E188_lobby_task((Unk09B22D70_A780 *)(&p->unkA780));
         break;
     case 0x1B:
         a = D_09A0B544->unk146C + 1;
@@ -390,28 +391,28 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
         }
         break;
     case 0x20:
-        func_09A68418_lobby_task(p->unkDA88);
+        func_09A68418_lobby_task((Unk09B22D70_DA88 *)(&p->unkDA88));
         break;
     case 0x2A:
-        func_09A5F2D0_lobby_task(p->unk12B10);
+        func_09A5F2D0_lobby_task((Unk09B22D70_12B10 *)(&p->unk12B10));
         break;
     case 0x2B:
-        func_09A93B60_lobby_task(p->unk12B58);
+        func_09A93B60_lobby_task((Unk09B22D70_12B58 *)(&p->unk12B58));
         break;
     case 0x2C:
-        func_09A937C8_lobby_task(p->unk12B94);
+        func_09A937C8_lobby_task((Unk09B22D70_12B94 *)(&p->unk12B94));
         break;
     case 0x2D:
-        func_09A93030_lobby_task(p->unk12BA8);
+        func_09A93030_lobby_task((Unk09B22D70_12BA8 *)(&p->unk12BA8));
         break;
     case 0x2E:
-        func_09A91528_lobby_task(p->unk12BB0);
+        func_09A91528_lobby_task((Unk09B22D70_12BB0 *)(&p->unk12BB0));
         break;
     case 0x39:
-        func_09A941E8_lobby_task(p->unk12C64);
+        func_09A941E8_lobby_task((Unk09B22D70_12C64 *)(&p->unk12C64));
         break;
     case 0x3A:
-        func_09A94578_lobby_task(p->unk12C5C);
+        func_09A94578_lobby_task((Unk09B22D70_12C5C *)(&p->unk12C5C));
         break;
     case 0x37:
         STATE((char *)p) = 0x38;

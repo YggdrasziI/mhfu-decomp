@@ -1,6 +1,7 @@
 /* unit_09A678B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A678B8_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_text.h"
@@ -68,10 +69,10 @@ extern s32 func_09A80100_lobby_task(Unk09B23698 *, u16);
 extern u8 func_09A80130_lobby_task(Unk09B23698 *, u16);
 extern void func_09A82170_lobby_task(Unk09B23698 *, u16, s16, s16, s32);
 
-void func_09A678B8_lobby_task(s8 *p) {
+void func_09A678B8_lobby_task(Unk09B22D70_DAE0 *p) {
     s16 y;
     s16 cnt;
-    Ent *e = &((Obj *)p)->ent[((Obj *)p)->idx];
+    Ent *e = &((Obj *)(s8 *)p)->ent[((Obj *)(s8 *)p)->idx];
     s32 total = 0;
     u16 id;
     char lp[4] = "\xEF\xBC\x88";
@@ -98,12 +99,12 @@ void func_09A678B8_lobby_task(s8 *p) {
     id = e->id;
     func_08890DE8(D_08A631A8, 14, 14);
     if ((u8)func_0885C6F0(D_08A62C50, id) == 0) {
-        mode = p[4];
+        mode = ((s8 *)p)[4];
         if (mode >= 2) {
             mode = 1;
         }
     } else {
-        mode = p[4];
+        mode = ((s8 *)p)[4];
     }
     item = &D_0899D198[id];
     switch ((s8)mode) {
@@ -185,7 +186,7 @@ void func_09A678B8_lobby_task(s8 *p) {
                 }
             }
         }
-        if (p[1] == 7) {
+        if (((s8 *)p)[1] == 7) {
             s16 hy, hx;
 
             func_08890E38(D_08A631A8, 0);
@@ -199,7 +200,7 @@ void func_09A678B8_lobby_task(s8 *p) {
     case 1:
         func_08890E38(D_08A631A8, 0);
         func_088920A8(D_08A631A8, pos[7].x, pos[7].y, D_09B02EC8_lobby_task, func_08851534(D_089CC438, id));
-        if (p[1] == 7) {
+        if (((s8 *)p)[1] == 7) {
             s16 hy, hx;
 
             func_08890E38(D_08A631A8, 0);
@@ -219,7 +220,7 @@ void func_09A678B8_lobby_task(s8 *p) {
         break;
     case 2:
         func_09A82170_lobby_task(D_09B23698_lobby_task, id, pos[2].x, pos[2].y, 0);
-        if (p[1] == 7) {
+        if (((s8 *)p)[1] == 7) {
             s16 hy, hx;
 
             func_08890E38(D_08A631A8, 0);

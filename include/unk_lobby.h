@@ -2,6 +2,7 @@
 #define UNK_LOBBY_H
 
 #include "unk_box.h"
+#include "unk_lobby_parts.h"
 #include "unk_shop.h"
 
 /* Object of D_09B22D70, the menus and the dialogues of lobby_task. It is a static object at
@@ -31,12 +32,6 @@ typedef struct Unk09B22D70_12C74 {
     /* 0x18 */ char unk18[0x100]; /* text built by func_09A9EE50_lobby_task */
 } Unk09B22D70_12C74;
 
-typedef struct Unk09B22D70_12DA4 {
-    /* 0x0 */ unsigned short unk0; /* identifier of an item */
-    /* 0x2 */ unsigned short unk2;
-    /* 0x4 */ unsigned short unk4;
-} Unk09B22D70_12DA4;
-
 typedef struct Unk09B22D70 {
     /* 0x0 */ int unk0; /* state */
     /* 0x4 */ int unk4;
@@ -60,18 +55,18 @@ typedef struct Unk09B22D70 {
     /* 0x2C */ Unk09B22D70_2C unk2C;
     /* 0x40 */ Unk09B23698 unk40; /* D_09B23698 */
     /* 0x9E5C */ Unk09B23820 unk9E5C; /* D_09B23820 */
-    /* 0xA780 */ char unkA780[0x108]; /* D_09B23928 */
+    /* 0xA780 */ Unk09B22D70_A780 unkA780; /* D_09B23928 */
     /* 0xA888 */ Unk09B22D70_A888 unkA888; /* no pointer to it is kept; see func_09A7C7D0_lobby_task */
-    /* 0xD80C */ char unkD80C[0x27C]; /* D_09B23B20 */
-    /* 0xDA88 */ char unkDA88[0x58]; /* D_09B0FFA0 */
-    /* 0xDAE0 */ char unkDAE0[0x5030]; /* D_09B0FF98 */
-    /* 0x12B10 */ char unk12B10[0x48]; /* D_09B0FF80 */
-    /* 0x12B58 */ char unk12B58[0x3C]; /* D_09B23948 */
-    /* 0x12B94 */ char unk12B94[0x14]; /* D_09B23940 */
-    /* 0x12BA8 */ char unk12BA8[0x8]; /* D_09B23938 */
-    /* 0x12BB0 */ char unk12BB0[0xAC]; /* D_09B23930 */
-    /* 0x12C5C */ char unk12C5C[0x8]; /* D_09B239D8 */
-    /* 0x12C64 */ char unk12C64[0x10]; /* D_09B239D0 */
+    /* 0xD80C */ Unk09B22D70_D80C unkD80C; /* D_09B23B20 */
+    /* 0xDA88 */ Unk09B22D70_DA88 unkDA88; /* D_09B0FFA0 */
+    /* 0xDAE0 */ Unk09B22D70_DAE0 unkDAE0; /* D_09B0FF98 */
+    /* 0x12B10 */ Unk09B22D70_12B10 unk12B10; /* D_09B0FF80 */
+    /* 0x12B58 */ Unk09B22D70_12B58 unk12B58; /* D_09B23948 */
+    /* 0x12B94 */ Unk09B22D70_12B94 unk12B94; /* D_09B23940 */
+    /* 0x12BA8 */ Unk09B22D70_12BA8 unk12BA8; /* D_09B23938 */
+    /* 0x12BB0 */ Unk09B22D70_12BB0 unk12BB0; /* D_09B23930 */
+    /* 0x12C5C */ Unk09B22D70_12C5C unk12C5C; /* D_09B239D8 */
+    /* 0x12C64 */ Unk09B22D70_12C64 unk12C64; /* D_09B239D0 */
     /* 0x12C74 */ Unk09B22D70_12C74 unk12C74; /* D_09B0FF88 */
     /* 0x12D8C */ int unk12D8C;
     /* 0x12D90 */ unsigned char unk12D90;

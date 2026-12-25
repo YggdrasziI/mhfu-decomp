@@ -1,6 +1,7 @@
 /* unit_09A8F068: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8F068_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -13,51 +14,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Addr {
-    s8 b[6];
-    u8 b6;
-    u8 b7;
-} Addr;
-
-typedef struct Room {
-    s32 id;       /* 0x00 */
-    u8 unk4;
-    u8 unk5;
-    u8 count;     /* 0x06 */
-    u8 max;       /* 0x07 */
-    u8 unk8;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    u8 unkC;
-    u8 unkD;
-    u8 unkE;
-    u8 unkF;
-    u8 unk10;
-    char pad11[2];
-    u8 valid;     /* 0x13 */
-    Addr addr;    /* 0x14 */
-} Room; /* 0x1C */
-
-typedef struct Menu {
-    s8 unk0;
-    s8 step;      /* 0x01 */
-    s8 cursor;    /* 0x02 */
-    s8 count;     /* 0x03 */
-    u16 roomId;   /* 0x04 */
-    char pad6;
-    s8 tab;       /* 0x07 */
-    char pad8;
-    s8 unk9;
-    u16 result;   /* 0x0A */
-    char padC[0x10];
-    char *addr;   /* 0x1C */
-    Room room[4]; /* 0x20 */
-    char pad90[0x12];
-    char info[0x42]; /* 0xA2 */
-    char text[0x40]; /* 0xE4 */
-} Menu;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CFBC28 *D_09CFBC28;
@@ -68,25 +24,25 @@ extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern s32 func_09A7BE60_lobby_task(Unk09B22D70 *, s32, s32);
-extern void func_09A8F170_lobby_task(Menu *);
+extern void func_09A8F170_lobby_task(Unk09B22D70_A780 *);
 
-s32 func_09A8F068_lobby_task(Menu *o) {
+s32 func_09A8F068_lobby_task(Unk09B22D70_A780 *o) {
     u16 pad;
-    Room *r;
+    Unk09B22D70_A780_20 *r;
 
     pad = func_0884FB6C(D_089CC438);
     func_09A8F170_lobby_task(o);
     if (pad & 0x4000) {
-        r = &o->room[o->cursor];
-        if (r->valid == 0) {
+        r = &o->unk20[o->unk2];
+        if (r->unk13 == 0) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 7);
             return 2;
         }
-        if (r->count >= r->max) {
+        if (r->unk6 >= r->unk7) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 7);
             return 2;
         }
-        o->roomId = r->id;
+        o->unk4 = r->unk0;
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
         return 0;
     }
@@ -94,6 +50,6 @@ s32 func_09A8F068_lobby_task(Menu *o) {
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         return 3;
     }
-    o->cursor = func_09A7BE60_lobby_task(D_09B22D70_lobby_task, o->cursor, 4);
+    o->unk2 = func_09A7BE60_lobby_task(D_09B22D70_lobby_task, o->unk2, 4);
     return 2;
 }

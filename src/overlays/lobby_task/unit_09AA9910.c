@@ -1,6 +1,7 @@
 /* unit_09AA9910: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA9910_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_stage.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -59,7 +60,7 @@ extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09B23938_lobby_task;
+extern Unk09B22D70_12BA8 *D_09B23938_lobby_task;
 extern Vec D_09B23A00_lobby_task;
 extern Vec D_09B07B90_lobby_task;
 
@@ -132,7 +133,7 @@ void func_09AA9910_lobby_task(Obj *o) {
         case 0x736:
         case 0x737:
         case 0x738:
-            id = *(s8 *)(D_09B23938_lobby_task + 3) + 0x18;
+            id = D_09B23938_lobby_task->unk3 + 0x18;
             bone = 0xE;
             vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
             vec_set(&pos, 12.0f, -4.0f, 0.0f, 0.0f);

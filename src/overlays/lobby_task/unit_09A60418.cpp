@@ -3,6 +3,7 @@
  * The volatile read of +0x30 is only a matching device: the original reads the
  * field again after the comparison.
  */
+#include "unk_lobby_parts.h"
 #include "unk_shop.h"
 #include "unk_models.h"
 #include "unk_objects.h"
@@ -43,8 +44,8 @@ extern void func_08868778(Unk08A62C5C *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern s32 func_09A609F8_lobby_task(char *, u16);
-extern void func_09A60C80_lobby_task(char *, u16);
+extern s32 func_09A609F8_lobby_task(Unk09B22D70_12B10 *, u16);
+extern void func_09A60C80_lobby_task(Unk09B22D70_12B10 *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);
 extern void func_09A7D290_lobby_task(Unk09B23690 *);
@@ -58,7 +59,7 @@ static inline void destroy(Unk08A62C5C *g, char *p) {
     func_08859C40(&g->unk80000, p);
 }
 
-extern "C" s32 func_09A60418_lobby_task(char *arg0) {
+extern "C" s32 func_09A60418_lobby_task(Unk09B22D70_12B10 *arg0) {
     u16 pad = func_0884FB6C(D_089CC438);
     s16 sel;
     s32 changed;
@@ -66,73 +67,73 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
     UnkObj_A *q;
 
     if (pad & 8) {
-        *(bool *)(arg0 + 0x3F) = !*(bool *)(arg0 + 0x3F);
-        if (*(u8 *)(arg0 + 0x3F) == 1) {
+        arg0->unk3F = !arg0->unk3F;
+        if (arg0->unk3F == 1) {
             D_089CBBE4->unkAA9 = 1;
             func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
         } else {
-            *(s16 *)(arg0 + 6) |= 1;
+            arg0->unk6 |= 1;
             D_089CBBE4->unkAA9 = 0;
             func_08883988(D_08A62D8C, 0, 0x11, 0, 0, 0, 0, 0, 0);
         }
     }
-    if (*(u8 *)(arg0 + 0x3F) == 1) {
+    if (arg0->unk3F == 1) {
         pad = 0;
     }
-    switch (*(s8 *)(arg0 + 0x2A)) {
+    switch (arg0->unk2A) {
     case 0:
-        *(s8 *)(arg0 + 0x2A) += 1;
+        arg0->unk2A += 1;
         break;
     case 1:
-        if (D_089CC438->unk6ADDE == 0 && *(s32 *)(arg0 + 0x38) == 1) {
+        if (D_089CC438->unk6ADDE == 0 && arg0->unk38 == 1) {
             pad &= 0xC06;
         }
         if (pad & 0x2000) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
-            if (*(char **)(arg0 + 0x34) != 0) {
-                func_08868778(D_08A62C5C, *(char **)(arg0 + 0x34));
-                destroy(D_08A62C5C, *(char **)(arg0 + 0x34));
-                *(char **)(arg0 + 0x34) = 0;
+            if (((char *)arg0->unk34) != 0) {
+                func_08868778(D_08A62C5C, ((char *)arg0->unk34));
+                destroy(D_08A62C5C, ((char *)arg0->unk34));
+                *(char **)&arg0->unk34 = 0;
             }
             func_088DB534(D_09A4F0C4, 1);
-            *(s8 *)(arg0 + 0x2A) = 4;
+            arg0->unk2A = 4;
         } else if (pad & 0x4000) {
-            *(s8 *)(arg0 + 0x2A) += 1;
-            *(s8 *)(arg0 + 3) = 0;
-            *(u8 *)(arg0 + 0x2B) = 0;
-            *(u8 *)(arg0 + 0x2D) = 0;
-            *(s32 *)(arg0 + 0x30) = D_089CC438->unk4A0.unk1C;
-            *(u8 *)(arg0 + 0x12) = 4;
+            arg0->unk2A += 1;
+            arg0->unk3 = 0;
+            arg0->unk2B = 0;
+            arg0->unk2D = 0;
+            arg0->unk30 = D_089CC438->unk4A0.unk1C;
+            arg0->unk12 = 4;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
         } else {
-            func_0881C68C(D_089CBBEC, arg0 + 0x14, pad, 1);
+            func_0881C68C(D_089CBBEC, (char *)arg0 + 0x14, pad, 1);
             if (pad & 0xF0) {
-                *(u8 *)(arg0 + 0x2E) = 0;
-                *(s32 *)(arg0 + 0x38) = 0;
+                arg0->unk2E = 0;
+                arg0->unk38 = 0;
                 func_09A7D3C0_lobby_task(D_09B23690_lobby_task);
             }
             func_09A60C80_lobby_task(arg0, pad);
         }
         break;
     case 2:
-        if (D_089CC438->unk6ADDE == 0 && *(s32 *)(arg0 + 0x38) == 1) {
+        if (D_089CC438->unk6ADDE == 0 && arg0->unk38 == 1) {
             pad &= 0xC06;
         }
-        switch (*(s8 *)(arg0 + 3)) {
+        switch (arg0->unk3) {
         case 0:
             switch (func_09A609F8_lobby_task(arg0, pad)) {
             case 3:
-                *(s8 *)(arg0 + 0x2A) -= 1;
-                *(s32 *)(arg0 + 0x30) = D_089CC438->unk4A0.unk1C;
-                *(u8 *)(arg0 + 0x12) = 3;
-                *(s16 *)(arg0 + 6) = 1;
+                arg0->unk2A -= 1;
+                arg0->unk30 = D_089CC438->unk4A0.unk1C;
+                arg0->unk12 = 3;
+                arg0->unk6 = 1;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
                 break;
             case 0:
-                *(s8 *)(arg0 + 3) += 1;
-                *(u8 *)(arg0 + 0x13) = 0;
-                *(u8 *)(arg0 + 0x12) = 5;
-                *(s16 *)(arg0 + 6) = 5;
+                arg0->unk3 += 1;
+                arg0->unk13 = 0;
+                arg0->unk12 = 5;
+                arg0->unk6 = 5;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
                 break;
             }
@@ -142,39 +143,39 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
             if (pad & 0x2000) {
                 sel = 1;
             } else if (pad & 0x4000) {
-                sel = *(u8 *)(arg0 + 0x13);
+                sel = arg0->unk13;
             }
             switch (sel) {
             case 1:
-                *(s8 *)(arg0 + 3) -= 1;
-                *(u8 *)(arg0 + 0x12) = 4;
-                *(s16 *)(arg0 + 6) = 1;
+                arg0->unk3 -= 1;
+                arg0->unk12 = 4;
+                arg0->unk6 = 1;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
                 break;
             case 0:
                 p = &D_089CC438->unk4A0;
                 q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 changed = 0;
-                if (*(u16 *)(arg0 + 0x18) > 0) {
-                    q->unk532 = p->unk17 = *(u16 *)(arg0 + 0x18) - 1;
+                if (*(u16 *)&arg0->unk18 > 0) {
+                    q->unk532 = p->unk17 = *(u16 *)&arg0->unk18 - 1;
                     changed = 1;
                 }
-                if (p->unk1C != *(u32 *)(arg0 + 0x30)) {
-                    *(s32 *)((char *)q + 0x4E4) = p->unk1C = *(volatile s32 *)(arg0 + 0x30);
+                if (p->unk1C != arg0->unk30) {
+                    *(s32 *)((char *)q + 0x4E4) = p->unk1C = *(volatile s32 *)&arg0->unk30;
                     changed = 1;
                 }
                 if (changed != 0) {
                     func_09A7D290_lobby_task(D_09B23690_lobby_task);
                 }
-                *(u8 *)(arg0 + 0x2E) = 0;
-                *(s8 *)(arg0 + 0x2A) += 1;
-                *(s8 *)(arg0 + 3) = 0;
-                *(u8 *)(arg0 + 0x12) = 6;
-                *(s16 *)(arg0 + 6) = 1;
+                arg0->unk2E = 0;
+                arg0->unk2A += 1;
+                arg0->unk3 = 0;
+                arg0->unk12 = 6;
+                arg0->unk6 = 1;
                 func_08883988(D_08A62D8C, 1, 0x83, 0, 0, 0, 0, 0, 0);
                 break;
             default:
-                func_0881C45C(D_089CBBEC, (u8 *)(arg0 + 0x13), pad, 2);
+                func_0881C45C(D_089CBBEC, (u8 *)((char *)arg0 + 0x13), pad, 2);
                 break;
             }
             break;
@@ -182,20 +183,20 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
         func_09A60C80_lobby_task(arg0, pad);
         break;
     case 3:
-        switch (*(s8 *)(arg0 + 3)) {
+        switch (arg0->unk3) {
         case 0:
             if ((u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 1) {
                 break;
             }
-            *(s8 *)(arg0 + 3) += 1;
-            *(u8 *)(arg0 + 0x12) = 7;
-            *(s16 *)(arg0 + 6) = 3;
+            arg0->unk3 += 1;
+            arg0->unk12 = 7;
+            arg0->unk6 = 3;
         case 1:
-            *(s16 *)(arg0 + 6) |= 2;
+            arg0->unk6 |= 2;
             if (pad & 0x4000) {
-                *(s8 *)(arg0 + 0x2A) = 1;
-                *(u8 *)(arg0 + 0x12) = 3;
-                *(s16 *)(arg0 + 6) = 1;
+                arg0->unk2A = 1;
+                arg0->unk12 = 3;
+                arg0->unk6 = 1;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
             }
             break;
@@ -204,8 +205,8 @@ extern "C" s32 func_09A60418_lobby_task(char *arg0) {
     case 4:
         return 3;
     }
-    if (*(u8 *)(arg0 + 0x3F) == 1) {
-        *(s16 *)(arg0 + 6) &= ~1;
+    if (arg0->unk3F == 1) {
+        arg0->unk6 &= ~1;
     }
     return 2;
 }

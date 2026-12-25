@@ -1,6 +1,8 @@
 /* unit_09A8F718: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8F718_lobby_task.
  */
+#include "unk_lobby_parts.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -36,25 +38,6 @@ typedef struct Room {
     Addr addr;    /* 0x14 */
 } Room; /* 0x1C */
 
-typedef struct Menu {
-    s8 unk0;
-    s8 step;      /* 0x01 */
-    s8 cursor;    /* 0x02 */
-    s8 count;     /* 0x03 */
-    u16 roomId;   /* 0x04 */
-    char pad6;
-    s8 tab;       /* 0x07 */
-    char pad8;
-    s8 unk9;
-    u16 result;   /* 0x0A */
-    char padC[0x10];
-    char *addr;   /* 0x1C */
-    Room room[4]; /* 0x20 */
-    char pad90[0x12];
-    char info[0x42]; /* 0xA2 */
-    char text[0x40]; /* 0xE4 */
-} Menu;
-
 static inline s32 addr_cmp(Addr *a, Addr *b) {
     s32 i;
 
@@ -71,7 +54,7 @@ static inline s32 addr_cmp(Addr *a, Addr *b) {
 
 extern void memset(void *, s32, s32);
 
-s32 func_09A8F718_lobby_task(Menu *o, Addr *addr) {
+s32 func_09A8F718_lobby_task(Unk09B22D70_A780 *o, Addr *addr) {
     Addr zero;
 
     memset(&zero, 0, 8);

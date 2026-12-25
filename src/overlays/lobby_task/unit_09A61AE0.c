@@ -1,6 +1,7 @@
 /* unit_09A61AE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61AE0_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 
@@ -38,7 +39,7 @@ extern Unk089CBBEC *D_089CBBEC;
 
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 
-void func_09A61AE0_lobby_task(char *arg0, s32 arg1) {
+void func_09A61AE0_lobby_task(Unk09B22D70_12B10 *arg0, s32 arg1) {
     Tmpl t;
 
     t.x = D_09B02C50_lobby_task;
@@ -51,12 +52,12 @@ void func_09A61AE0_lobby_task(char *arg0, s32 arg1) {
     t.unkC = D_09B02C5C_lobby_task;
     t.color = D_09B02C60_lobby_task;
     t.unkA = D_09B02C5A_lobby_task;
-    t.unkA = *(u8 *)(arg0 + 0x11);
+    t.unkA = arg0->unk11;
     if (D_09B22D70_lobby_task->unk1C == 1) {
         t.unkC = D_09B01B08_lobby_task;
     }
     if ((u8)arg1 == 0) {
         t.color = 0x80808080;
     }
-    func_0882F9A8(D_089CBBEC, (char *)&t, 0, *(u8 *)(arg0 + 0x10), 0xFF, 5);
+    func_0882F9A8(D_089CBBEC, (char *)&t, 0, arg0->unk10, 0xFF, 5);
 }

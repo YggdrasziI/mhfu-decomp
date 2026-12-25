@@ -1,6 +1,7 @@
 /* unit_09A6B498: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6B498_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -109,7 +110,8 @@ static inline s8 find_free(char *g) {
     return -1;
 }
 
-void func_09A6B498_lobby_task(char *self) {
+void func_09A6B498_lobby_task(Unk09B22D70_DA88 *self) {
+    char *obj = (char *)self;
     Style st;
     Box box;
     char *s;
@@ -120,10 +122,10 @@ void func_09A6B498_lobby_task(char *self) {
     s32 j;
     s16 y2;
 
-    if (*(s8 *)(self + 2) == 0) {
-        func_09A6BA38_lobby_task(self, 1);
+    if (*(s8 *)(obj + 2) == 0) {
+        func_09A6BA38_lobby_task(obj, 1);
         func_0882FA24(&box, D_09B03138_lobby_task, 0, 0, 0);
-        func_0882F580(D_089CBBEC, &box, 0, *(s8 *)(self + 9), 0xFF, 0);
+        func_0882F580(D_089CBBEC, &box, 0, *(s8 *)(obj + 9), 0xFF, 0);
         y = box.y;
         ids = D_09B05D90_lobby_task;
         for (i = 0; i < 2; i++, y += box.h, ids++) {
@@ -134,19 +136,19 @@ void func_09A6B498_lobby_task(char *self) {
             }
             func_088915B0(D_08A631A8, box.x, y, col, func_09A7B790_lobby_task(D_09B22D70_lobby_task, *ids));
         }
-        if (*(s8 *)(self + 9) == 0 && find_free((char *)D_089CC438) == -1) {
-            func_09A6BBC8_lobby_task(self, 0x13, 0);
+        if (*(s8 *)(obj + 9) == 0 && find_free((char *)D_089CC438) == -1) {
+            func_09A6BBC8_lobby_task(obj, 0x13, 0);
             return;
         }
-        func_09A6BBC8_lobby_task(self, *(s8 *)(self + 9) + 0x11, 0);
-    } else if (*(u8 *)(self + 0x23) != 0) {
-        if (*(s8 *)(self + 9) == 0) {
+        func_09A6BBC8_lobby_task(obj, *(s8 *)(obj + 9) + 0x11, 0);
+    } else if (*(u8 *)(obj + 0x23) != 0) {
+        if (*(s8 *)(obj + 9) == 0) {
             func_0882FC50(D_089CBBEC, D_09B03168_lobby_task, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05544_lobby_task), 0xFF);
         } else {
             func_0882FC50(D_089CBBEC, D_09B03168_lobby_task, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05542_lobby_task), 0xFF);
         }
-        func_088920A8(D_08A631A8, (s16)(D_09B03174_lobby_task + 0xA8), (s16)(D_09B03176_lobby_task + 0x30), D_09B03130_lobby_task, func_0885151C(D_089CC438, D_089AC588[*(s8 *)(self + 0xA)]));
-    } else if (*(s8 *)(self + 2) != 10) {
+        func_088920A8(D_08A631A8, (s16)(D_09B03174_lobby_task + 0xA8), (s16)(D_09B03176_lobby_task + 0x30), D_09B03130_lobby_task, func_0885151C(D_089CC438, D_089AC588[*(s8 *)(obj + 0xA)]));
+    } else if (*(s8 *)(obj + 2) != 10) {
         st.a = D_09B03150_lobby_task;
         st.b = D_09B03152_lobby_task;
         st.c = D_09B03154_lobby_task;
@@ -157,33 +159,33 @@ void func_09A6B498_lobby_task(char *self) {
         st.i = D_09B0315C_lobby_task;
         st.color = D_09B03160_lobby_task;
         st.h = D_09B0315A_lobby_task;
-        st.h = *(s8 *)(self + 4);
-        if (*(s8 *)(self + 2) > 1 || (*(u8 *)(self + 0xB) & 4)) {
+        st.h = *(s8 *)(obj + 4);
+        if (*(s8 *)(obj + 2) > 1 || (*(u8 *)(obj + 0xB) & 4)) {
             st.color = 0x80808080;
         }
-        s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05D90_lobby_task[*(s8 *)(self + 9)]);
+        s = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05D90_lobby_task[*(s8 *)(obj + 9)]);
         func_0882FA24(&box, (char *)&st, s, 0, 0);
         box.cx = func_08853004(D_089CC438, s, (s16)(box.tx + (box.tw >> 1)), 0xE);
-        func_0882F580(D_089CBBEC, &box, s, *(s8 *)(self + 8), 0xFF, 0);
-        func_08890E38(D_08A631A8, (*(u8 *)(self + 0xB) & 4) ? 9 : 0);
+        func_0882F580(D_089CBBEC, &box, s, *(s8 *)(obj + 8), 0xFF, 0);
+        func_08890E38(D_08A631A8, (*(u8 *)(obj + 0xB) & 4) ? 9 : 0);
         y2 = box.y;
-        for (j = 0; j < *(s8 *)(self + 4); j++, y2 += box.h) {
-            func_08891474(D_08A631A8, box.x, y2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(self + j + 0xC)].unk1]));
+        for (j = 0; j < *(s8 *)(obj + 4); j++, y2 += box.h) {
+            func_08891474(D_08A631A8, box.x, y2, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(obj + j + 0xC)].unk1]));
         }
-        func_09A6BC48_lobby_task(self, (char *)&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(*(s8 *)(self + 8) + (s32)self + 0xC)]);
-        func_09A6BC60_lobby_task(self);
-        if (*(u8 *)(self + 0xB) & 4) {
-            if (*(s8 *)(self + 9) == 0) {
-                func_09A6BBC8_lobby_task(self, 0x10, 1);
+        func_09A6BC48_lobby_task(obj, (char *)&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(*(s8 *)(obj + 8) + (s32)obj + 0xC)]);
+        func_09A6BC60_lobby_task(obj);
+        if (*(u8 *)(obj + 0xB) & 4) {
+            if (*(s8 *)(obj + 9) == 0) {
+                func_09A6BBC8_lobby_task(obj, 0x10, 1);
             } else {
-                func_09A6BBC8_lobby_task(self, 0xF, 1);
+                func_09A6BBC8_lobby_task(obj, 0xF, 1);
             }
-        } else if (*(s8 *)(self + 2) >= 0x14) {
-            func_09C23B20(D_09CFBBC8, 0x18, 0x18, *(u8 *)(self + 0xA));
-        } else if (*(s8 *)(self + 9) == 0) {
-            func_09A6BBC8_lobby_task(self, 0x14, 1);
+        } else if (*(s8 *)(obj + 2) >= 0x14) {
+            func_09C23B20(D_09CFBBC8, 0x18, 0x18, *(u8 *)(obj + 0xA));
+        } else if (*(s8 *)(obj + 9) == 0) {
+            func_09A6BBC8_lobby_task(obj, 0x14, 1);
         } else {
-            func_09A6BBC8_lobby_task(self, 0x15, 1);
+            func_09A6BBC8_lobby_task(obj, 0x15, 1);
         }
     }
 }

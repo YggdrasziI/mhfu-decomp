@@ -1,6 +1,7 @@
 /* unit_09A67220: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67220_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -18,36 +19,6 @@ typedef struct Box {
     u16 w;
     u16 h;
 } Box;
-
-typedef struct Ent {
-    s32 price;
-    s32 unk4;
-    s32 unk8;
-    u16 id;
-} Ent;
-
-typedef struct Row {
-    s32 price;
-    s32 state;
-    u16 idx;
-} Row;
-
-typedef struct Shop {
-    s8 unk0;
-    s8 step;
-    s8 unk2;
-    s8 kind;
-    char pad4[2];
-    s8 who;
-    s8 count;
-    char pad8[4];
-    s32 sel;
-    char pad10[6];
-    s16 flags;
-    char *msg;
-    Row row[27];
-    Ent ent[1];
-} Shop;
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
@@ -68,9 +39,9 @@ extern void func_0882FC50(Unk089CBBEC *, u16 *, char *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern s16 func_08853064(Unk089CC438 *, char *, s16, s16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
-extern void func_09A68210_lobby_task(Shop *);
+extern void func_09A68210_lobby_task(Unk09B22D70_DAE0 *);
 
-void func_09A67220_lobby_task(Shop *arg0) {
+void func_09A67220_lobby_task(Unk09B22D70_DAE0 *arg0) {
     char buf[0x100];
     s32 price;
     char *p;
@@ -78,27 +49,27 @@ void func_09A67220_lobby_task(Shop *arg0) {
     u16 x;
     u16 y;
 
-    if (arg0->kind == 0) {
-        price = arg0->row[arg0->sel].price;
+    if (arg0->unk3 == 0) {
+        price = arg0->unk1C[arg0->unkC].unk0;
     } else {
-        price = arg0->ent[arg0->sel].price * arg0->count;
+        price = arg0->unk160[arg0->unkC].unk0 * arg0->unk7;
     }
-    if (arg0->msg != 0) {
-        strcpy(buf, arg0->msg);
+    if (arg0->unk18 != 0) {
+        strcpy(buf, arg0->unk18);
         p = strrchr(buf, '$');
         if (p != 0) {
             sprintf(p, D_09B02F68_lobby_task, price);
-            strcat(buf, strrchr(arg0->msg, '$') + 1);
+            strcat(buf, strrchr(arg0->unk18, '$') + 1);
         }
         func_0882FC50(D_089CBBEC, &D_09B02F50_lobby_task, buf, 0xFF);
-        if (arg0->flags & 1) {
-            name = func_0885151C(D_089CC438, D_089AC588[arg0->who]);
+        if (arg0->unk16 & 1) {
+            name = func_0885151C(D_089CC438, D_089AC588[arg0->unk6]);
             x = func_08853064(D_089CC438, name, D_09B02F50_lobby_task + D_09B02F54_lobby_task - 8, 0xE);
             y = D_09B02F52_lobby_task + D_09B02F56_lobby_task - 0x16;
             func_088920A8(D_08A631A8, x, y, D_09B02EC8_lobby_task, name);
         }
     }
-    if (arg0->step == 8) {
+    if (arg0->unk1 == 8) {
         func_09A68210_lobby_task(arg0);
     }
 }

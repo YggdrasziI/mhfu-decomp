@@ -1,6 +1,7 @@
 /* unit_09AB3F30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB3F30_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_text.h"
 #include "unk_stage.h"
@@ -24,7 +25,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk09CFBBF0 *D_09CFBBF0;
-extern char *D_09B23940_lobby_task;
+extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -50,7 +51,7 @@ extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, u8);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern s32 func_09A93AF8_lobby_task(char *);
+extern s32 func_09A93AF8_lobby_task(Unk09B22D70_12B94 *);
 extern void func_09AB5098_lobby_task(UnkObj_A *);
 
 #define W(o, k) (*(s32 *)((o) + (k)))
@@ -177,7 +178,7 @@ void func_09AB3F30_lobby_task(char *p) {
                     W(e, 0x48) |= 8;
                 }
             }
-            B(D_09B23940_lobby_task, 6) = func_09A93AF8_lobby_task(D_09B23940_lobby_task);
+            B((char *)D_09B23940_lobby_task, 6) = func_09A93AF8_lobby_task(D_09B23940_lobby_task);
             B(p, 0x564) = 0;
             W(p, 0x614) &= ~0x1000;
             D_09CFBBF0->unk8 = 2;

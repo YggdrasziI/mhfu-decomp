@@ -1,6 +1,7 @@
 /* unit_09A65A78: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65A78_lobby_task.
  */
+#include "unk_lobby_parts.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -25,7 +26,7 @@ typedef struct Item {
 /* The table starts 2 bytes lower; the price is the second half of each record. */
 extern Item D_09B02E0A_lobby_task[];
 
-void func_09A65A78_lobby_task(char *self, Ent *e, u16 id) {
+void func_09A65A78_lobby_task(Unk09B22D70_DAE0 *self, Ent *e, u16 id) {
     e->id = id;
     e->price = D_09B02E0A_lobby_task[id].price;
     e->state = 3;

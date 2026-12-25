@@ -1,6 +1,7 @@
 /* unit_09A67568: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67568_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -54,28 +55,28 @@ extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern void func_08837D54(Unk089CBBEC *, s16, s16, s16, s16);
 extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
-extern void func_09A67418_lobby_task(char *);
+extern void func_09A67418_lobby_task(Unk09B22D70_DAE0 *);
 
-void func_09A67568_lobby_task(char *arg0) {
+void func_09A67568_lobby_task(Unk09B22D70_DAE0 *arg0) {
     Ent *e;
     s32 i;
 
     func_08890E38(D_08A631A8, 0);
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_09A67418_lobby_task(arg0);
-    func_0882F580(D_089CBBEC, D_09B02F80_lobby_task, 0, *(s8 *)(arg0 + 5), 0xFF, 0);
+    func_0882F580(D_089CBBEC, D_09B02F80_lobby_task, 0, arg0->unk5, 0xFF, 0);
     {
         u16 pos[2] = {0x18C, 0x20};
 
-        if (*(s16 *)(arg0 + 0xA) != 0) {
-            func_08837D54(D_089CBBEC, (s16)pos[0], (s16)pos[1], *(s16 *)(arg0 + 8), *(s16 *)(arg0 + 0xA));
+        if (arg0->unkA != 0) {
+            func_08837D54(D_089CBBEC, (s16)pos[0], (s16)pos[1], arg0->unk8, arg0->unkA);
         }
     }
-    e = (Ent *)(arg0 + *(s16 *)(arg0 + 8) * 0x80 + 0x160);
+    e = (Ent *)((char *)arg0 + arg0->unk8 * 0x80 + 0x160);
     for (i = 0; i < 8; i++, e++) {
         s16 off[3] = {0x74, 0x100, -0x18};
 
-        if (i + *(s16 *)(arg0 + 8) * 8 >= *(s32 *)(arg0 + 0x10)) {
+        if (i + arg0->unk8 * 8 >= arg0->unk10) {
             break;
         }
         switch (e->state) {

@@ -1,6 +1,7 @@
 /* unit_09A61BD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61BD0_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -33,10 +34,10 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern char *func_09A7B7C0_lobby_task(Unk09B22D70 *, u16);
 extern void func_08896D24(Unk089CBBEC *, Box *, char *, s8, u8, u8, s32);
-extern u8 func_09A5FAB8_lobby_task(char *, s32);
+extern u8 func_09A5FAB8_lobby_task(Unk09B22D70_12B10 *, s32);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 
-void func_09A61BD0_lobby_task(char *arg0) {
+void func_09A61BD0_lobby_task(Unk09B22D70_12B10 *arg0) {
     Box box;
     s8 color;
     s16 y;
@@ -44,7 +45,7 @@ void func_09A61BD0_lobby_task(char *arg0) {
 
     func_08896D24(D_089CBBEC, &box,
                   func_09A7B7C0_lobby_task(D_09B22D70_lobby_task, D_09B01B50_lobby_task),
-                  *(s8 *)(arg0 + 8), 0, 1, 0);
+                  arg0->unk8, 0, 1, 0);
     y = box.ty;
     for (i = 0; i < 7; i++, y += box.step) {
         if (func_09A5FAB8_lobby_task(arg0, i) == 1) {

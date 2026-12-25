@@ -1,6 +1,7 @@
 /* unit_09A64840: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64840_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -22,26 +23,6 @@ typedef struct Ent {
     s32 unk8;
 } Ent;
 
-typedef struct Menu {
-    s8 unk0;
-    s8 step;   /* 0x1 */
-    s8 unk2;
-    s8 kind;   /* 0x3 */
-    s8 unk4;
-    s8 row;    /* 0x5 */
-    s8 yes;    /* 0x6 */
-    s8 unk7;
-    s16 page;  /* 0x8 */
-    s16 pages; /* 0xA */
-    s32 cur;   /* 0xC */
-    s32 count; /* 0x10 */
-    s16 wait;  /* 0x14 */
-    s16 flags; /* 0x16 */
-    char *text; /* 0x18 */
-    Ent ent[27]; /* 0x1C */
-    u8 unk160[0x144]; /* 0x160 */
-} Menu;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09CFB798 *D_09CFB798;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -49,9 +30,9 @@ extern u16 D_09B02E78_lobby_task[];
 extern u16 D_09B05C80_lobby_task;
 
 extern int memset(void *, s32, s32);
-extern void func_09A659E8_lobby_task(Menu *, Ent *, u16);
-extern void func_09A65A48_lobby_task(Menu *, Ent *, u16);
-extern void func_09A65A78_lobby_task(Menu *, Ent *, u16);
+extern void func_09A659E8_lobby_task(Unk09B22D70_DAE0 *, Ent *, u16);
+extern void func_09A65A48_lobby_task(Unk09B22D70_DAE0 *, Ent *, u16);
+extern void func_09A65A78_lobby_task(Unk09B22D70_DAE0 *, Ent *, u16);
 extern u8 func_09C19080(s32, u16);
 extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
@@ -60,16 +41,16 @@ static inline u8 isOpen(char *p) {
     return (*(s32 *)(p + 0x6ADF8) & 0x800) != 0;
 }
 
-void func_09A64840_lobby_task(Menu *arg0) {
+void func_09A64840_lobby_task(Unk09B22D70_DAE0 *arg0) {
     Unk089CC438_6A238 *rec;
     Ent *e;
     u16 id;
     s32 n;
 
-    e = arg0->ent;
+    e = (Ent *)&arg0->unk1C;
     rec = &D_089CC438->unk4A0.unk69D98;
-    memset(arg0->unk160, 0, 0x144);
-    if (arg0->kind == 0) {
+    memset((u8 *)&arg0->unk160, 0, 0x144);
+    if (arg0->unk3 == 0) {
         for (n = 0; (id = D_09B02E78_lobby_task[n]) != 0xFFFF; n++) {
             switch (id) {
             case 2:
@@ -383,16 +364,16 @@ void func_09A64840_lobby_task(Menu *arg0) {
             }
             e++;
         }
-        arg0->count = n;
-        arg0->text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05C80_lobby_task);
+        arg0->unk10 = n;
+        *(char **)&arg0->unk18 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05C80_lobby_task);
     } else {
         s32 i;
 
         for (i = 0; i < 8; i++) {
             e[i].state = 2;
         }
-        arg0->count = 8;
-        arg0->text = 0;
+        arg0->unk10 = 8;
+        *(char **)&arg0->unk18 = 0;
     }
-    arg0->pages = (arg0->count + 7) / 8;
+    arg0->unkA = (arg0->unk10 + 7) / 8;
 }

@@ -1,3 +1,4 @@
+#include "unk_lobby_parts.h"
 /* unit_09A8F170: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8F170_lobby_task.
  */
@@ -12,58 +13,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Mac {
-    u8 b[6];
-} Mac;
-
-typedef struct Pair {
-    u8 x;
-    u8 y;
-} Pair;
-
 typedef struct Addr {
-    Mac mac;
-    Pair tail;
+    Unk09B22D70_A780_20_14_0 mac;
+    Unk09B22D70_A780_20_14_6 tail;
 } Addr;
-
-typedef struct Room {
-    s32 id;       /* 0x00 */
-    u8 unk4;
-    u8 unk5;
-    u8 count;     /* 0x06 */
-    u8 max;       /* 0x07 */
-    u8 unk8;
-    u8 unk9;
-    u8 unkA;
-    u8 unkB;
-    u8 unkC;
-    u8 unkD;
-    u8 unkE;
-    u8 unkF;
-    u8 unk10;
-    char pad11[2];
-    u8 valid;     /* 0x13 */
-    Addr addr;    /* 0x14 */
-} Room; /* 0x1C */
-
-typedef struct Menu {
-    s8 unk0;
-    s8 step;      /* 0x01 */
-    s8 cursor;    /* 0x02 */
-    s8 count;     /* 0x03 */
-    u16 roomId;   /* 0x04 */
-    char pad6;
-    s8 tab;       /* 0x07 */
-    char pad8;
-    s8 unk9;
-    u16 result;   /* 0x0A */
-    char padC[0x10];
-    char *addr;   /* 0x1C */
-    Room room[4]; /* 0x20 */
-    char pad90[0x12];
-    char info[0x42]; /* 0xA2 */
-    char text[0x40]; /* 0xE4 */
-} Menu;
 
 typedef struct Info {
     Addr addr;       /* 0x00 */
@@ -88,19 +41,19 @@ extern Unk09A0B544 *D_09A0B544;
 
 extern void memset(void *, s32, s32);
 
-void func_09A8F170_lobby_task(Menu *o) {
+void func_09A8F170_lobby_task(Unk09B22D70_A780 *o) {
     s32 i;
 
-    o->count = D_09A0B544->unk12D8;
-    for (i = 0; i < o->count; i++) {
+    o->unk3 = D_09A0B544->unk12D8;
+    for (i = 0; i < o->unk3; i++) {
         Info *s = (Info *)&D_09A0B544->unk12DC[(s8)i];
-        Room *r = &o->room[i];
-        r->addr.mac = s->addr.mac;
-        r->addr.tail = s->addr.tail;
-        r->id = s->id;
+        Unk09B22D70_A780_20 *r = &o->unk20[i];
+        r->unk14.unk0 = s->addr.mac;
+        r->unk14.unk6 = s->addr.tail;
+        r->unk0 = s->id;
         r->unk5 = s->d54;
-        r->count = s->d56;
-        r->max = s->d55;
+        r->unk6 = s->d56;
+        r->unk7 = s->d55;
         r->unk8 = s->d57;
         r->unk9 = s->d5C;
         r->unkA = s->d5D;
@@ -110,15 +63,15 @@ void func_09A8F170_lobby_task(Menu *o) {
         r->unkE = s->d61;
         r->unkF = s->d62;
         r->unk10 = s->d63;
-        r->valid = 1;
+        r->unk13 = 1;
     }
-    for (i = o->count; i < 4; i++) {
-        Room *r = &o->room[i];
-        memset(&r->addr, 0, 8);
-        r->id = 0;
+    for (i = o->unk3; i < 4; i++) {
+        Unk09B22D70_A780_20 *r = &o->unk20[i];
+        memset(&r->unk14, 0, 8);
+        r->unk0 = 0;
         r->unk5 = 0;
-        r->count = 0;
-        r->max = 0;
+        r->unk6 = 0;
+        r->unk7 = 0;
         r->unk8 = 0;
         r->unk9 = 0;
         r->unkA = 0;
@@ -128,6 +81,6 @@ void func_09A8F170_lobby_task(Menu *o) {
         r->unkE = 0;
         r->unkF = 0;
         r->unk10 = 0;
-        r->valid = 0;
+        r->unk13 = 0;
     }
 }

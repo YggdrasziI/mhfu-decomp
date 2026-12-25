@@ -1,6 +1,7 @@
 /* unit_09A6BCE0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6BCE0_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -70,12 +71,12 @@ extern char D_09B031D8_lobby_task[];
 
 extern void func_0882FA24(Box *, Style *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
-extern u16 func_09A6A5F0_lobby_task(char *, u8, u16, s32);
+extern u16 func_09A6A5F0_lobby_task(Unk09B22D70_DA88 *, u8, u16, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
-void func_09A6BCE0_lobby_task(char *arg0, u8 arg1, u8 arg2) {
+void func_09A6BCE0_lobby_task(Unk09B22D70_DA88 *arg0, u8 arg1, u8 arg2) {
     Style st;
     Box box;
     s16 y;
@@ -94,16 +95,16 @@ void func_09A6BCE0_lobby_task(char *arg0, u8 arg1, u8 arg2) {
     st.wC = D_09B031CC_lobby_task;
     st.w10 = D_09B031D0_lobby_task;
     st.hA = D_09B031CA_lobby_task;
-    st.hA = *(s8 *)(arg0 + 4);
+    st.hA = arg0->unk4;
     func_0882FA24(&box, &st, 0, 0, 0);
     if (arg2 != 0) {
         box.w18 = 0x80808080;
     }
     func_0882F580(D_089CBBEC, &box, 0, arg1, 0xFF, 0);
     y = box.hE;
-    for (i = 0; i < *(s8 *)(arg0 + 4); i++) {
-        it = (Item *)&D_089CC438->unk4A0.unk69254.unk8[*(s8 *)(arg0 + i + 0xC)];
-        price = func_09A6A5F0_lobby_task(arg0, it->b3, *(u16 *)(arg0 + 0x14), *(u8 *)(arg0 + 0x16));
+    for (i = 0; i < arg0->unk4; i++) {
+        it = (Item *)&D_089CC438->unk4A0.unk69254.unk8[arg0->unkC[i]];
+        price = func_09A6A5F0_lobby_task(arg0, it->b3, arg0->unk14, *(u8 *)&arg0->unk16);
         func_08890E38(D_08A631A8, D_089CC438->unk4A0.unk69250 >= price ? 0 : 10);
         func_08891474(D_08A631A8, (s16)box.hC, y,
                       func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05300_lobby_task[it->b1]));

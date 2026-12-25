@@ -1,6 +1,7 @@
 /* unit_09A68210: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A68210_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -26,21 +27,21 @@ extern Spr D_08939904;
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
-extern u8 func_09A65D40_lobby_task(char *, u16, s8);
+extern u8 func_09A65D40_lobby_task(Unk09B22D70_DAE0 *, u16, s8);
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 
-void func_09A68210_lobby_task(char *p) {
-    u16 id = ((Ent *)(p + 0x160))[*(s32 *)(p + 0xC)].id;
+void func_09A68210_lobby_task(Unk09B22D70_DAE0 *p) {
+    u16 id = ((Ent *)((char *)p + 0x160))[p->unkC].id;
     Pt pos[3] = { { 0xDD, 0x40 }, { 0xDE, 0x30 }, { 0xDE, 0x50 } };
     Spr *spr = &D_08939904;
 
     func_08890DE8(D_08A631A8, 14, 14);
-    func_088915B0(D_08A631A8, (s16)pos[0].x, (s16)pos[0].y, 0, D_09B03010_lobby_task, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[*(s8 *)(p + 7) / 10]),
-                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[*(s8 *)(p + 7) % 10]));
-    if (func_09A65D40_lobby_task(p, id, *(s8 *)(p + 7) + 1) == 1) {
+    func_088915B0(D_08A631A8, (s16)pos[0].x, (s16)pos[0].y, 0, D_09B03010_lobby_task, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[p->unk7 / 10]),
+                  func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[p->unk7 % 10]));
+    if (func_09A65D40_lobby_task(p, id, p->unk7 + 1) == 1) {
         func_0882C7B4(D_089CBBEC, pos[1].x, pos[1].y, spr->w, spr->h, 0, 0xC0, 0x40, 0xFF, 0x9D, 0);
     }
-    if (*(s8 *)(p + 7) > 1) {
+    if (p->unk7 > 1) {
         func_0882C7B4(D_089CBBEC, pos[2].x, pos[2].y, spr->w, spr->h, 0, 0xC0, 0x40, 0xFF, 0x9D, 4);
     }
 }

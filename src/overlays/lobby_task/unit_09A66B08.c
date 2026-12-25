@@ -1,6 +1,7 @@
 /* unit_09A66B08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66B08_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -76,8 +77,8 @@ extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
 extern void func_0882E53C(Unk089CBBEC *, s32, u8, u16, u16, u16, u16);
 extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern void func_08837D54(Unk089CBBEC *, s16, s16, s16, s16);
-extern void func_09A67418_lobby_task(char *);
-extern void func_09A673B8_lobby_task(char *, u16, u16, u16, u16, s8);
+extern void func_09A67418_lobby_task(Unk09B22D70_DAE0 *);
+extern void func_09A673B8_lobby_task(Unk09B22D70_DAE0 *, u16, u16, u16, u16, s8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern char *func_09A7B7A0_lobby_task(Unk09B22D70 *, u16);
 extern char *func_09A7B7B0_lobby_task(Unk09B22D70 *, u16);
@@ -85,7 +86,7 @@ extern char *func_09A7B7B0_lobby_task(Unk09B22D70 *, u16);
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 #define ROW_Y(i) (D_09B02EDE_lobby_task + D_09B02EE0_lobby_task * (i))
 
-void func_09A66B08_lobby_task(char *arg0) {
+void func_09A66B08_lobby_task(Unk09B22D70_DAE0 *arg0) {
     s16 off[3] = {0x74, 0x100, -0x18};
     Row *e;
     s32 i;
@@ -93,17 +94,17 @@ void func_09A66B08_lobby_task(char *arg0) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
     func_09A67418_lobby_task(arg0);
-    func_0882F580(D_089CBBEC, D_09B02ED0_lobby_task, 0, *(s8 *)(arg0 + 5), 0xFF, 0);
+    func_0882F580(D_089CBBEC, D_09B02ED0_lobby_task, 0, arg0->unk5, 0xFF, 0);
     {
         u16 pos[2] = {0x18C, 0x20};
 
-        if (*(s16 *)(arg0 + 0xA) != 0) {
-            func_08837D54(D_089CBBEC, (s16)pos[0], (s16)pos[1], *(s16 *)(arg0 + 8), *(s16 *)(arg0 + 0xA));
+        if (arg0->unkA != 0) {
+            func_08837D54(D_089CBBEC, (s16)pos[0], (s16)pos[1], arg0->unk8, arg0->unkA);
         }
     }
-    e = (Row *)(arg0 + *(s16 *)(arg0 + 8) * 0x60 + 0x1C);
+    e = (Row *)((char *)arg0 + arg0->unk8 * 0x60 + 0x1C);
     for (i = 0; i < 8; i++, e++) {
-        if (i + *(s16 *)(arg0 + 8) * 8 >= *(s32 *)(arg0 + 0x10)) {
+        if (i + arg0->unk8 * 8 >= arg0->unk10) {
             break;
         }
         switch (e->state) {
@@ -148,7 +149,7 @@ void func_09A66B08_lobby_task(char *arg0) {
                 func_09A673B8_lobby_task(arg0, off[1], ROW_Y(i), 0x10, 0x10, D_09B02E08_lobby_task[e->idx].color);
             }
         }
-        if (i == *(s8 *)(arg0 + 5)) {
+        if (i == arg0->unk5) {
             func_08890E38(D_08A631A8, 0);
             if (e->state != 2) {
                 Pos pos[3] = {{0xFE, 0xC4}, {0x116, 0xBA}, {0x1CC, 0xEA}};

@@ -1,6 +1,7 @@
 /* unit_09A93350: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93350_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -23,7 +24,7 @@ extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_09A7BE60_lobby_task(Unk09B22D70 *, s32, s32);
 
-s32 func_09A93350_lobby_task(char *arg0) {
+s32 func_09A93350_lobby_task(Unk09B22D70_12BA8 *arg0) {
     u16 pad = func_0884FB6C(D_089CC438);
 
     if (pad & 0x4000) {
@@ -34,6 +35,6 @@ s32 func_09A93350_lobby_task(char *arg0) {
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
         return 3;
     }
-    *(s8 *)(arg0 + 2) = func_09A7BE60_lobby_task(D_09B22D70_lobby_task, *(s8 *)(arg0 + 2), 3);
+    arg0->unk2 = func_09A7BE60_lobby_task(D_09B22D70_lobby_task, arg0->unk2, 3);
     return 2;
 }

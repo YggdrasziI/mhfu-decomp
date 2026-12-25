@@ -1,6 +1,7 @@
 /* unit_09A61CD0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61CD0_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -50,11 +51,11 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern char *func_09A7B7C0_lobby_task(Unk09B22D70 *, u16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_08896D24(Unk089CBBEC *, Box *, char *, s32, s32, s32, s32);
-extern u8 func_09A5FB78_lobby_task(char *, Ent *);
+extern u8 func_09A5FB78_lobby_task(Unk09B22D70_12B10 *, Ent *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
 
-void func_09A61CD0_lobby_task(char *arg0) {
+void func_09A61CD0_lobby_task(Unk09B22D70_12B10 *arg0) {
     Box box;
     Ent *e;
     s8 color;
@@ -63,12 +64,12 @@ void func_09A61CD0_lobby_task(char *arg0) {
 
     func_08896D24(D_089CBBEC, &box,
                   func_09A7B7C0_lobby_task(D_09B22D70_lobby_task,
-                                           D_09B01B58_lobby_task[*(s8 *)(arg0 + 8)]),
-                  *(s8 *)(arg0 + 9), *(u8 *)(arg0 + 0xC), *(u8 *)(arg0 + 0xD), 1);
-    e = D_09B02BD0_lobby_task[*(s8 *)(arg0 + 8)].ent + *(s8 *)(arg0 + 0xC) * 8;
+                                           D_09B01B58_lobby_task[arg0->unk8]),
+                  *(s8 *)&arg0->unk9, *(u8 *)&arg0->unkC, arg0->unkD, 1);
+    e = D_09B02BD0_lobby_task[arg0->unk8].ent + arg0->unkC * 8;
     y = box.ty;
     for (i = 0; i < 8; i++, y += box.step, e++) {
-        if (i + *(s8 *)(arg0 + 0xC) * 8 >= *(u8 *)(arg0 + 0xA)) {
+        if (i + arg0->unkC * 8 >= arg0->unkA) {
             break;
         }
         if (func_09A5FB78_lobby_task(arg0, e) == 1) {

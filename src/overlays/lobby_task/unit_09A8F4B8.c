@@ -1,6 +1,7 @@
 /* unit_09A8F4B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8F4B8_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -39,25 +40,6 @@ typedef struct Room {
     Addr addr;    /* 0x14 */
 } Room; /* 0x1C */
 
-typedef struct Menu {
-    s8 unk0;
-    s8 step;      /* 0x01 */
-    s8 cursor;    /* 0x02 */
-    s8 count;     /* 0x03 */
-    u16 roomId;   /* 0x04 */
-    char pad6;
-    s8 tab;       /* 0x07 */
-    char pad8;
-    s8 unk9;
-    u16 result;   /* 0x0A */
-    char padC[0x10];
-    char *addr;   /* 0x1C */
-    Room room[4]; /* 0x20 */
-    char pad90[0x12];
-    char info[0x42]; /* 0xA2 */
-    char text[0x40]; /* 0xE4 */
-} Menu;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09CFBC28 *D_09CFBC28;
@@ -72,10 +54,10 @@ extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern int sprintf(char *, char *, ...);
-extern Room *func_09A8F678_lobby_task(Menu *);
-extern s32 func_09A8F798_lobby_task(Menu *);
+extern Room *func_09A8F678_lobby_task(Unk09B22D70_A780 *);
+extern s32 func_09A8F798_lobby_task(Unk09B22D70_A780 *);
 
-s32 func_09A8F4B8_lobby_task(Menu *o) {
+s32 func_09A8F4B8_lobby_task(Unk09B22D70_A780 *o) {
     u16 pad;
     Room *r;
     char *a;
@@ -101,16 +83,16 @@ s32 func_09A8F4B8_lobby_task(Menu *o) {
         return 3;
     }
     if (pad & 0x8000) {
-        o->tab++;
-        if (o->tab >= 3) {
-            o->tab = 0;
+        o->unk7++;
+        if (o->unk7 >= 3) {
+            o->unk7 = 0;
         }
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 6);
     }
     r = func_09A8F678_lobby_task(o);
     a = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[r->count]);
     b = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E1E_lobby_task);
-    sprintf(o->text, D_09B04BE0_lobby_task, a, b,
+    sprintf((char *)o->unkE4, D_09B04BE0_lobby_task, a, b,
                   func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E08_lobby_task[r->max]));
     return 2;
 }

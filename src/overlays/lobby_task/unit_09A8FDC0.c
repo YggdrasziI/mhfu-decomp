@@ -1,6 +1,7 @@
 /* unit_09A8FDC0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8FDC0_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -31,12 +32,12 @@ extern s16 D_09B03F6E_lobby_task;
 extern char **D_09B03F54_lobby_task;
 extern Unk089CC438 *D_089CC438;
 
-extern char *func_09A8F988_lobby_task(char *);
-extern char *func_09A8F9C8_lobby_task(char *, s32);
+extern char *func_09A8F988_lobby_task(Unk09B22D70_A780 *);
+extern char *func_09A8F9C8_lobby_task(Unk09B22D70_A780 *, s32);
 extern int strcpy(char *, char *);
 
 /* Copies the selected quest record and its texts to the current quest. */
-void func_09A8FDC0_lobby_task(char *self) {
+void func_09A8FDC0_lobby_task(Unk09B22D70_A780 *self) {
     char *rec = func_09A8F988_lobby_task(self);
     char **dst;
 

@@ -1,3 +1,4 @@
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -39,7 +40,7 @@ extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 extern void func_088912F8(Unk08A631A8 *, s16, s16, s8, char *);
 
 /* Draws the members (icon, label, name with its shadow). */
-void func_09A91330_lobby_task(char *self) {
+void func_09A91330_lobby_task(Unk09B22D70_A780 *self) {
     Layout *t;
     s32 off;
     s32 n;

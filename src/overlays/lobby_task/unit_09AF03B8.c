@@ -1,6 +1,7 @@
 /* unit_09AF03B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF03B8_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
 
@@ -83,26 +84,6 @@ typedef struct {
 } Entry;
 
 typedef struct {
-    /* 0x00 */ u8 last;
-    /* 0x01 */ u8 unk1;
-    /* 0x02 */ s8 step;
-    /* 0x03 */ u8 kind;
-    /* 0x04 */ s8 count;
-    /* 0x05 */ s8 mode;
-    /* 0x06 */ s8 cur;
-    /* 0x07 */ u8 lines;
-    /* 0x08 */ s8 yesno;
-    /* 0x09 */ u8 unk9;
-    /* 0x0A */ u8 limit;
-    /* 0x0B */ s8 page;
-    /* 0x0C */ s16 timer;
-    /* 0x0E */ s16 flags;
-    /* 0x10 */ char *text;
-    /* 0x14 */ Entry ent[5];
-    /* 0x26C */ s8 name[16];
-} Menu;
-
-typedef struct {
     /* 0x00000 */ u8 unk0[0x694A8];
     /* 0x694A8 */ Rec special;
     /* 0x69518 */ Rec offer[5];
@@ -113,33 +94,33 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 
-s32 func_09AF03B8_lobby_task(Menu *m) {
+s32 func_09AF03B8_lobby_task(Unk09B22D70_D80C *m) {
     u16 pad = func_0884FB6C(D_089CC438);
 
     if (pad & 0x4000) {
-        if (m->yesno == 0) {
+        if (m->unk8 == 0) {
             return 0;
         }
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         return 3;
     }
     if (pad & 0x2000) {
-        if (m->yesno != 1) {
+        if (m->unk8 != 1) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
-            m->yesno = 1;
+            m->unk8 = 1;
         } else {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
             return 3;
         }
     } else if (pad & 0x80) {
-        if (m->yesno != 0) {
+        if (m->unk8 != 0) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 1);
-            m->yesno = 0;
+            m->unk8 = 0;
         }
     } else if (pad & 0x20) {
-        if (m->yesno != 1) {
+        if (m->unk8 != 1) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 1);
-            m->yesno = 1;
+            m->unk8 = 1;
         }
     }
     return 2;

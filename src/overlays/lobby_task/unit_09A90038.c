@@ -1,3 +1,4 @@
+#include "unk_lobby_parts.h"
 #include "unk_net.h"
 #pragma optimize_for_size off
 
@@ -11,20 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    /* 0x00 */ char pad0[0x14];
-    /* 0x14 */ u8 mac[6];
-    /* 0x1A */ char pad1A[2];
-} Ent;
-
-typedef struct {
-    /* 0x00 */ char pad0[2];
-    /* 0x02 */ s8 cursor;
-    /* 0x04 */ u16 id;
-    /* 0x06 */ char pad6[0x1A];
-    /* 0x20 */ Ent ent[4];
-} Obj;
 
 extern Unk09A0B544 *D_09A0B544;
 
@@ -45,11 +32,11 @@ static inline s32 mac_cmp(u8 *a, u8 *b) {
 }
 
 /* 1 when the connected access point is the one of the selected entry. */
-s32 func_09A90038_lobby_task(Obj *self) {
-    Ent *ent = &self->ent[self->cursor];
+s32 func_09A90038_lobby_task(Unk09B22D70_A780 *self) {
+    Unk09B22D70_A780_20 *ent = &self->unk20[self->unk2];
 
-    if (self->id >= 60000) {
-        if (D_09A0B544->unk12D6 != 0 && mac_cmp(ent->mac, func_0889C518(D_09A0B544)) == 0) {
+    if (self->unk4 >= 60000) {
+        if (D_09A0B544->unk12D6 != 0 && mac_cmp(ent->unk14.unk0.unk0, func_0889C518(D_09A0B544)) == 0) {
             return 1;
         }
         return 0;

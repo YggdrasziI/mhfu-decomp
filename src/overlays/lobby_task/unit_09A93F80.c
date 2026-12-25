@@ -1,6 +1,7 @@
 /* unit_09A93F80: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93F80_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_empty.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -22,16 +23,6 @@ typedef struct Ent {
     u16 b; /* in the box */
 } Ent;
 
-typedef struct Scene {
-    s8 step;
-    s8 unk1;
-    s8 cur;
-    s8 unk3[5];
-    u16 item;  /* 0x8 */
-    s32 count; /* 0xC */
-    Ent ent[7]; /* 0x10 */
-} Scene;
-
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk089CC438 *D_089CC438;
@@ -41,12 +32,12 @@ extern s16 func_0885B9E0(Unk08A62C50 *, u16, s16);
 extern void func_088D893C(s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-void func_09A93F80_lobby_task(Scene *arg0) {
-    arg0->item = arg0->ent[arg0->cur].id;
-    if (arg0->ent[arg0->cur].a > 0) {
-        func_0885ACA8(D_08A62C50, arg0->item, -1);
+void func_09A93F80_lobby_task(Unk09B22D70_12B58 *arg0) {
+    arg0->unk8 = ((Ent *)&arg0->unk10)[arg0->unk2].id;
+    if (((Ent *)&arg0->unk10)[arg0->unk2].a > 0) {
+        func_0885ACA8(D_08A62C50, arg0->unk8, -1);
         func_088D893C((s32)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
     } else {
-        func_0885B9E0(D_08A62C50, arg0->item, 1);
+        func_0885B9E0(D_08A62C50, arg0->unk8, 1);
     }
 }

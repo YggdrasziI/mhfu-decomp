@@ -1,6 +1,7 @@
 /* unit_09AB4540: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB4540_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -51,7 +52,7 @@ struct Obj {
 extern "C" {
 
 extern Unk09CFBBF0 *D_09CFBBF0;
-extern char *D_09B23940_lobby_task;
+extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09B07CB0_lobby_task[][2];
@@ -71,7 +72,7 @@ void func_09AB4540_lobby_task(UnkObj_A *p) {
     s32 i;
 
     if (p->unk1D5 > 0 && D_09CFBBF0->unk8 == 4) {
-        switch (SB(D_09B23940_lobby_task, 6)) {
+        switch (D_09B23940_lobby_task->unk6) {
         case 0:
             func_088D5C74(p, 0x72B, 0, 0x1E);
             break;
@@ -99,7 +100,7 @@ void func_09AB4540_lobby_task(UnkObj_A *p) {
         p->unk21C = p->unk20C;
         UH((char *)p, 0x320) = p->unk1F4 = 0x8000;
         func_088D5C74(p, 0x729, 0, 0);
-        func_088C60FC(D_09A4F060, 2, (char *)p, B(D_09B23940_lobby_task, 6), 0, 0);
+        func_088C60FC(D_09A4F060, 2, (char *)p, B((char *)D_09B23940_lobby_task, 6), 0, 0);
         p->unk410 &= ~1;
         p->unk1D5++;
         break;
@@ -112,7 +113,7 @@ void func_09AB4540_lobby_task(UnkObj_A *p) {
     case 2:
     default:
         if (!(p->unkBC & 1)) {
-            i = SB(D_09B23940_lobby_task, 6);
+            i = D_09B23940_lobby_task->unk6;
             func_08882E24(D_08A62D8C, 1, D_09B07CB0_lobby_task[i][0], D_09B07CB2_lobby_task[i][0]);
             D_09CFBBF0->unk8 = 3;
             ((Obj *)(char *)p)->v6C(8, i + 0x11, 0);

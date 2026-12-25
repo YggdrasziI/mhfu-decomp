@@ -1,6 +1,7 @@
 /* unit_09ADC478: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADC478_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_stage.h"
@@ -25,7 +26,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Entry *D_09B0AD68_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern u8 *D_09B23B20_lobby_task;
+extern Unk09B22D70_D80C *D_09B23B20_lobby_task;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
@@ -55,7 +56,7 @@ u8 func_09ADC478_lobby_task(Unk09B23A98 *arg0, s32 arg1, u16 arg2) {
             default:
                 return 0;
             case 0x8B:
-                *D_09B23B20_lobby_task = 0xFF;
+                D_09B23B20_lobby_task->unk0 = 0xFF;
                 return func_0884FB38(D_089CC438, 0x30) == 1;
             case 0xD:
                 return 0;

@@ -1,3 +1,4 @@
+#include "unk_lobby_parts.h"
 /* unit_09A68B78: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A68B78_lobby_task.
  */
@@ -9,35 +10,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-
-typedef struct {
-    /* 0x00 */ s8 state;
-    /* 0x01 */ s8 sub;
-    /* 0x02 */ s8 step;
-    /* 0x03 */ s8 unk3;
-    /* 0x04 */ s8 count;
-    /* 0x05 */ s8 unk5[3];
-    /* 0x08 */ s8 cur;
-    /* 0x09 */ s8 sel;
-    /* 0x0A */ s8 yesno;
-    /* 0x0B */ u8 flags;
-    /* 0x0C */ s8 list[5];
-    /* 0x11 */ u8 last;
-    /* 0x12 */ u8 itemCur;
-    /* 0x14 */ u16 itemId;
-    /* 0x16 */ u16 num;
-    /* 0x18 */ u16 numMax;
-    /* 0x1A */ u16 price;
-    /* 0x1C */ u8 unk1C[6];
-    /* 0x22 */ s8 done;
-    /* 0x23 */ s8 confirm;
-    /* 0x24 */ s32 itemCount;
-    /* 0x28 */ struct {
-        u16 id;
-        u16 a;
-        u16 b;
-    } item[1];
-} Menu;
 
 typedef struct {
     /* 0x00 */ s8 unk0;
@@ -69,124 +41,124 @@ extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_0881C098(Unk089CBBEC *, u8 *, u16, u8);
 extern u8 func_0881C5D8(u8, s32);
-extern s8 func_09A6BF60_lobby_task(Menu *, u16);
-extern u16 func_09A6A5F0_lobby_task(Menu *, s32, u16, u8);
-extern void func_09A6A690_lobby_task(Menu *, u8);
+extern s8 func_09A6BF60_lobby_task(Unk09B22D70_DA88 *, u16);
+extern u16 func_09A6A5F0_lobby_task(Unk09B22D70_DA88 *, s32, u16, u8);
+extern void func_09A6A690_lobby_task(Unk09B22D70_DA88 *, u8);
 
-void func_09A68B78_lobby_task(Menu *p) {
+void func_09A68B78_lobby_task(Unk09B22D70_DA88 *p) {
     u16 keys = func_0884FB6C(D_089CC438);
     s16 old;
 
-    switch (p->step) {
+    switch (p->unk2) {
     case 0:
         if (keys & 0x2000) {
-            p->sub = 0;
-            p->step = 0;
+            p->unk1 = 0;
+            p->unk2 = 0;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         } else if (keys & 0x4000) {
-            if (p->itemCur < p->itemCount && func_09A6BF60_lobby_task(p, p->item[p->itemCur].id) >= 0) {
-                p->itemId = p->item[p->itemCur].id;
-                p->num = 1;
-                p->numMax = p->item[p->itemCur].a + p->item[p->itemCur].b;
-                if (p->numMax > 10) {
-                    p->numMax = 10;
+            if (p->unk12 < p->unk24 && func_09A6BF60_lobby_task(p, p->unk28[p->unk12].unk0) >= 0) {
+                p->unk14 = p->unk28[p->unk12].unk0;
+                p->unk16 = 1;
+                p->unk18 = p->unk28[p->unk12].unk2 + p->unk28[p->unk12].unk4;
+                if (p->unk18 > 10) {
+                    p->unk18 = 10;
                 }
-                p->step++;
+                p->unk2++;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
             } else {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 7);
             }
         } else {
-            func_0881C098(D_089CBBEC, &p->itemCur, keys, (p->itemCount / 8 + (p->itemCount % 8 ? 1 : 0)) * 8);
+            func_0881C098(D_089CBBEC, &p->unk12, keys, (p->unk24 / 8 + (p->unk24 % 8 ? 1 : 0)) * 8);
         }
         break;
     case 1:
         if (keys & 0x2000) {
-            p->step--;
+            p->unk2--;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         } else if (keys & 0x4000) {
-            p->step++;
+            p->unk2++;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
         } else {
-            old = p->num;
+            old = p->unk16;
             if (keys & 0x80) {
-                if (p->num <= 1) {
+                if (p->unk16 <= 1) {
                     old = -1;
                 }
-                p->num = 1;
+                p->unk16 = 1;
             } else if (keys & 0x20) {
-                if (p->num >= p->numMax) {
+                if (p->unk16 >= p->unk18) {
                     old = -1;
                 }
-                p->num = p->numMax;
+                p->unk16 = p->unk18;
             } else if (keys & 0x10) {
-                if (p->num >= p->numMax) {
-                    p->num = p->numMax;
+                if (p->unk16 >= p->unk18) {
+                    p->unk16 = p->unk18;
                     old = -1;
                 } else {
-                    p->num++;
+                    p->unk16++;
                 }
             } else if (keys & 0x40) {
-                if (p->num > 1) {
-                    p->num--;
+                if (p->unk16 > 1) {
+                    p->unk16--;
                 } else {
                     old = -1;
                 }
             }
             if (old < 0) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 7);
-            } else if (old != p->num) {
+            } else if (old != p->unk16) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 1);
             }
         }
         break;
     case 2:
         if (keys & 0x2000) {
-            p->step--;
+            p->unk2--;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         } else if (keys & 0x4000) {
-            Ent *e = &D_089CC438->ent[p->list[p->sel]];
+            Ent *e = &D_089CC438->ent[p->unkC[p->unk9]];
 
-            p->price = func_09A6A5F0_lobby_task(p, e->unk3, p->itemId, p->num);
-            if (D_089CC438->money >= p->price) {
-                p->step++;
-                p->yesno = 0;
+            p->unk1A = func_09A6A5F0_lobby_task(p, e->unk3, p->unk14, p->unk16);
+            if (D_089CC438->money >= p->unk1A) {
+                p->unk2++;
+                p->unkA = 0;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
             } else {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 7);
             }
         } else if (keys & 0x10) {
-            if (--p->sel < 0) {
-                p->sel = p->count - 1;
+            if (--p->unk9 < 0) {
+                p->unk9 = p->unk4 - 1;
             }
-            if (p->count >= 2) {
+            if (p->unk4 >= 2) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 1);
             }
         } else if (keys & 0x40) {
-            if (++p->sel >= p->count) {
-                p->sel = 0;
+            if (++p->unk9 >= p->unk4) {
+                p->unk9 = 0;
             }
-            if (p->count >= 2) {
+            if (p->unk4 >= 2) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 1);
             }
         }
         break;
     case 3:
         if (keys & 0x2000) {
-            p->step--;
+            p->unk2--;
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         } else if (keys & 0x4000) {
-            if (p->yesno == 0) {
-                p->state = 2;
-                p->sub = 0;
-                func_09A6A690_lobby_task(p, p->sel);
+            if (p->unkA == 0) {
+                p->unk0 = 2;
+                p->unk1 = 0;
+                func_09A6A690_lobby_task(p, p->unk9);
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 8);
             } else {
-                p->step--;
+                p->unk2--;
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
             }
         } else {
-            p->yesno = func_0881C5D8(p->yesno, (u16)(keys & 0xA0));
+            p->unkA = func_0881C5D8(p->unkA, (u16)(keys & 0xA0));
         }
         break;
     }

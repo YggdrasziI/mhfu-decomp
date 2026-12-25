@@ -1,3 +1,4 @@
+#include "unk_lobby_parts.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -34,13 +35,6 @@ typedef struct {
     /* 0x14 */ char pad14[8];
 } Ent;
 
-typedef struct {
-    /* 0x00 */ char pad0[2];
-    /* 0x02 */ s8 cursor;
-    /* 0x03 */ char pad3[0x1D];
-    /* 0x20 */ Ent ent[4];
-} Obj;
-
 extern Layout D_09B04A40_lobby_task[];
 extern char D_09B04BE0_lobby_task[];
 extern char D_09B04BE8_lobby_task[];
@@ -65,7 +59,7 @@ extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s8, char *, s16, s16);
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 
 /* Draws the list of the four entries. */
-void func_09A902E8_lobby_task(Obj *self) {
+void func_09A902E8_lobby_task(Unk09B22D70_A780 *self) {
     char buf[0x80];
     Layout *t;
     u32 color;
@@ -80,8 +74,8 @@ void func_09A902E8_lobby_task(Obj *self) {
 
     t = D_09B04A40_lobby_task;
     color = func_0882E7B4(D_089CBBEC);
-    cur = self->cursor;
-    e = self->ent;
+    cur = self->unk2;
+    e = (Ent *)&self->unk20;
     for (i = 0; i < 4; i++, e++) {
         off = (s16)(i == cur ? -8 : 0);
         if (e->open != 0 && e->count < e->max) {

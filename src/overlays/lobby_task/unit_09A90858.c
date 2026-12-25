@@ -1,3 +1,4 @@
+#include "unk_lobby_parts.h"
 #include "unk_shop.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -79,16 +80,16 @@ extern int strcat(char *, char *);
 extern void func_09A7BF18_lobby_task(Unk09B22D70 *, s32, char *);
 extern s8 func_09A884C8_lobby_task(Unk09B23820 *, char *);
 extern void func_09A89388_lobby_task(Unk09B23820 *, u16, u16, u16 *);
-extern char *func_09A8F988_lobby_task(char *);
-extern char *func_09A8F9C8_lobby_task(char *, s32);
-extern void func_09A91220_lobby_task(char *, char *);
-extern void func_09A91330_lobby_task(char *);
+extern char *func_09A8F988_lobby_task(Unk09B22D70_A780 *);
+extern char *func_09A8F9C8_lobby_task(Unk09B22D70_A780 *, s32);
+extern void func_09A91220_lobby_task(Unk09B22D70_A780 *, char *);
+extern void func_09A91330_lobby_task(Unk09B22D70_A780 *);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 #define DRAW(x, y, col, str) func_0889198C(D_08A631A8, (s16)(x), (s16)(y), 1, col, str, 2, 2)
 
 /* Draws the quest sheet; its page is at +0x7. */
-void func_09A90858_lobby_task(char *self) {
+void func_09A90858_lobby_task(Unk09B22D70_A780 *self) {
     char buf[0x100];
     char *rec = func_09A8F988_lobby_task(self);
     Layout *t = D_09B04AB0_lobby_task;
@@ -117,7 +118,7 @@ void func_09A90858_lobby_task(char *self) {
     x = D_09B04B1C_lobby_task;
     y = D_09B04B1E_lobby_task;
     DRAW(x, y, 6, TXT(D_09B05172_lobby_task));
-    switch (*(s8 *)(self + 0x7)) {
+    switch (self->unk7) {
     case 0:
         x = t[4].x;
         y = t[4].y;
@@ -131,15 +132,15 @@ void func_09A90858_lobby_task(char *self) {
         x = t[3].x;
         y = t[3].y;
         DRAW(x, y, 6, TXT(D_09B05158_lobby_task));
-        DRAW(v[2].x, v[2].y, 0, self + 0xE4);
+        DRAW(v[2].x, v[2].y, 0, self->unkE4);
         x = v[3].x;
         y = v[3].y;
-        DRAW(x, y, 0, TXT(D_09B04DE6_lobby_task[*(s8 *)(self + 0x104)]));
+        DRAW(x, y, 0, TXT(D_09B04DE6_lobby_task[*(s8 *)&self->unk104]));
         x = v[4].x;
         y = v[4].y;
-        DRAW(x, y, 0, TXT(D_09B04DE6_lobby_task[*(s8 *)(self + 0x105)]));
+        DRAW(x, y, 0, TXT(D_09B04DE6_lobby_task[*(s8 *)&self->unk105]));
         func_08890DE8(D_08A631A8, 0x10, 0x10);
-        func_09A89388_lobby_task(D_09B23820_lobby_task, t[10].x, t[10].y, (u16 *)(self + 0xA2));
+        func_09A89388_lobby_task(D_09B23820_lobby_task, t[10].x, t[10].y, (u16 *)((char *)self + 0xA2));
         break;
     case 1:
         x = t[4].x;

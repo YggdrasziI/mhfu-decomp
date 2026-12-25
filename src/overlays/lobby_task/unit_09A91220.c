@@ -1,6 +1,7 @@
 /* unit_09A91220: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A91220_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_shop.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -41,7 +42,7 @@ extern void func_09A8DA10_lobby_task(Unk09B23820 *, s8);
 extern void func_09A8DB58_lobby_task(Unk09B23820 *, s8);
 
 /* Frame of the quest sheet. */
-void func_09A91220_lobby_task(char *self, char *rec) {
+void func_09A91220_lobby_task(Unk09B22D70_A780 *self, char *rec) {
     Layout *t = D_09B04AB0_lobby_task;
     s32 x;
     s32 y;

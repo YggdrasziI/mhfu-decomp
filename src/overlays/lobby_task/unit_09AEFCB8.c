@@ -1,6 +1,7 @@
 /* unit_09AEFCB8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEFCB8_lobby_task.
  */
+#include "unk_lobby_parts.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
 
@@ -83,26 +84,6 @@ typedef struct {
 } Entry;
 
 typedef struct {
-    /* 0x00 */ u8 last;
-    /* 0x01 */ u8 unk1;
-    /* 0x02 */ s8 step;
-    /* 0x03 */ u8 kind;
-    /* 0x04 */ s8 count;
-    /* 0x05 */ s8 mode;
-    /* 0x06 */ s8 cur;
-    /* 0x07 */ u8 lines;
-    /* 0x08 */ s8 yesno;
-    /* 0x09 */ u8 unk9;
-    /* 0x0A */ u8 limit;
-    /* 0x0B */ s8 page;
-    /* 0x0C */ s16 timer;
-    /* 0x0E */ s16 flags;
-    /* 0x10 */ char *text;
-    /* 0x14 */ Entry ent[5];
-    /* 0x26C */ s8 name[16];
-} Menu;
-
-typedef struct {
     /* 0x00000 */ u8 unk0[0x694A8];
     /* 0x694A8 */ Rec special;
     /* 0x69518 */ Rec offer[5];
@@ -113,19 +94,19 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s32 func_0884FB6C(Unk089CC438 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern s32 func_09A7BE60_lobby_task(Unk09B22D70 *, s32, s32);
-extern u8 func_09AF1668_lobby_task(Menu *);
+extern u8 func_09AF1668_lobby_task(Unk09B22D70_D80C *);
 
-s32 func_09AEFCB8_lobby_task(Menu *m) {
+s32 func_09AEFCB8_lobby_task(Unk09B22D70_D80C *m) {
     u16 pad = func_0884FB6C(D_089CC438);
 
     if (pad & 0x4000) {
-        if (m->mode == 1) {
+        if (m->unk5 == 1) {
             if (func_09AF1668_lobby_task(m) == 0) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 7);
                 return 2;
             }
         }
-        m->timer = 6;
+        m->unkC = 6;
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
         return 0;
     }
@@ -133,6 +114,6 @@ s32 func_09AEFCB8_lobby_task(Menu *m) {
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
         return 3;
     }
-    m->mode = func_09A7BE60_lobby_task(D_09B22D70_lobby_task, m->mode, m->count);
+    m->unk5 = func_09A7BE60_lobby_task(D_09B22D70_lobby_task, m->unk5, m->unk4);
     return 2;
 }
