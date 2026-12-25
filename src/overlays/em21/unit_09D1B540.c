@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1B540_em21.
  * Same code as func_09AE6678_game_task (src/overlays/game_task/unit_09AE6678.c) with other symbols.
  */
+#include "unk_model.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -13,7 +14,7 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern void func_088606D0(char *, f32, f32, f32);
+extern void func_088606D0(UnkObj_A_80_110 *, f32, f32, f32);
 
 static inline void rot_x(Mtx *m, float ang) {
     float *pa = &ang;
@@ -64,18 +65,18 @@ static inline void rot_y(Mtx *m, float ang) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 void func_09D1B540_em21(Unk09AC46B0 *a0) {
-    char *p = ((char *)a0->unk80.unk110[0]);
+    UnkObj_A_80_110 *p = a0->unk80.unk110[0];
 
-    func_088606D0(p + 0x5590, 1.0f, 1.0f, 1.0f);
-    func_088606D0(p + 0x57E0, 1.0f, 1.0f, 1.0f);
-    func_088606D0(p + 0x5A30, 1.0f, 1.0f, 1.0f);
-    func_088606D0(p + 0x2500, 1.0f, 1.0f, 1.0f);
-    rot_x((Mtx *)(p + 0x56E0), ANG(*(u16 *)((char *)a0 + 0x7EE)));
-    rot_x((Mtx *)(p + 0x5930), ANG(*(u16 *)((char *)a0 + 0x7F2)));
-    rot_x((Mtx *)(p + 0x5B80), ANG(*(u16 *)((char *)a0 + 0x7F6)));
-    rot_x((Mtx *)(p + 0x2650), ANG(*(u16 *)((char *)a0 + 0x7FA)));
-    rot_y((Mtx *)(p + 0x56E0), ANG(*(u16 *)((char *)a0 + 0x7F0)));
-    rot_y((Mtx *)(p + 0x5930), ANG(*(u16 *)((char *)a0 + 0x7F4)));
-    rot_y((Mtx *)(p + 0x5B80), ANG(*(u16 *)((char *)a0 + 0x7F8)));
-    rot_y((Mtx *)(p + 0x2650), ANG(*(u16 *)((char *)a0 + 0x7FC)));
+    func_088606D0(&p[37], 1.0f, 1.0f, 1.0f);
+    func_088606D0(&p[38], 1.0f, 1.0f, 1.0f);
+    func_088606D0(&p[39], 1.0f, 1.0f, 1.0f);
+    func_088606D0(&p[16], 1.0f, 1.0f, 1.0f);
+    rot_x((Mtx *)p[37].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7EE)));
+    rot_x((Mtx *)p[38].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7F2)));
+    rot_x((Mtx *)p[39].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7F6)));
+    rot_x((Mtx *)p[16].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7FA)));
+    rot_y((Mtx *)p[37].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7F0)));
+    rot_y((Mtx *)p[38].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7F4)));
+    rot_y((Mtx *)p[39].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7F8)));
+    rot_y((Mtx *)p[16].unk150[0].unk0, ANG(*(u16 *)((char *)a0 + 0x7FC)));
 }

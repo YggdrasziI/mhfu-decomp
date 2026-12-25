@@ -15,11 +15,6 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-struct Node {
-    virtual void vfunc_08();
-    virtual void vfunc_0C(Mtx *a, Mtx *b, f32 x, f32 y, f32 z);
-};
-
 extern "C" {
 
 static inline void mtx_identity(Mtx *dst) {
@@ -41,7 +36,7 @@ void func_088640F8(UnkObj_A_80 *arg0, Mtx *arg1, f32 x, f32 y, f32 z) {
         arg1 = &tmp;
     }
     for (i = 0; i < arg0->unk120; i++) {
-        ((Node *)arg0->unk110[i])->vfunc_0C(arg1, &tmp, x, y, z);
+        arg0->unk110[i]->vfunc_0C(arg1->m, tmp.m, x, y, z);
     }
 }
 

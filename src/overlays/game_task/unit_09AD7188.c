@@ -31,7 +31,7 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 extern f32 *D_09BCFA38_game_task[];
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern char *func_0886421C(UnkObj_A_80 *, s32);
+extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 extern s32 func_09AD6E28_game_task(s32, Vec *, Vec *, Vec *, Vec *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
@@ -139,7 +139,7 @@ s32 func_09AD7188_game_task(UnkObj_A *arg0, Vec *pos, char **out, s16 *node, Vec
                 n = *p;
                 p++;
                 *node = n;
-                mtx_copy(&m, (Mtx *)(func_0886421C((UnkObj_A_80 *)(e + 0x80), n) + 0xD0));
+                mtx_copy(&m, (Mtx *)func_0886421C((UnkObj_A_80 *)(e + 0x80), n)->unkD0);
                 for (j = 0; j < 4; j++) {
                     t.x = p[0];
                     t.y = p[1];

@@ -3,11 +3,13 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
+
 typedef int s32;
 
-void func_0886053C(char *arg0, float *arg1) {
-    float *l = (float *)(arg0 + 0x150);
-    float *w = (float *)(arg0 + 0x90);
+void func_0886053C(UnkObj_A_80_110 *arg0, float *arg1) {
+    float *l = arg0->unk150[0].unk0;
+    float *w = arg0->unk90;
     float *o;
     asm {
         lv.q C100, 0x0(l)
@@ -24,7 +26,7 @@ void func_0886053C(char *arg0, float *arg1) {
         sv.q C020, 0x20(w)
         sv.q C030, 0x30(w)
     }
-    o = (float *)(arg0 + 0x10);
+    o = arg0->unk10;
     asm {
         lv.q C100, 0x0(w)
         lv.q C110, 0x10(w)
@@ -57,10 +59,10 @@ void func_0886053C(char *arg0, float *arg1) {
         sv.q C020, 0x20(o)
         sv.q C030, 0x30(o)
     }
-    if (*(char **)(arg0 + 0x14C) != 0) {
-        func_0886053C(*(char **)(arg0 + 0x14C), w);
+    if (arg0->unk14C != 0) {
+        func_0886053C((UnkObj_A_80_110 *)arg0->unk14C, w);
     }
-    if (*(char **)(arg0 + 0x148) != 0) {
-        func_0886053C(*(char **)(arg0 + 0x148), arg1);
+    if (arg0->unk148 != 0) {
+        func_0886053C((UnkObj_A_80_110 *)arg0->unk148, arg1);
     }
 }

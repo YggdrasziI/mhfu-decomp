@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A932C0_game_task.
  */
+#include "unk_model.h"
 #include "unk_draw.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -22,12 +23,6 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Bone {
-    char pad0[0x150];
-    Mtx unk150;
-    char pad190[0xC0];
-} Bone;
-
 typedef struct Mat {
     u8 unk0[16];
 } Mat;
@@ -40,8 +35,8 @@ typedef struct Part {
 
 typedef struct Mdl {
     char pad0[0x110];
-    Bone *unk110;
-    Bone *unk114;
+    UnkObj_A_80_110 *unk110;
+    UnkObj_A_80_110 *unk114;
 } Mdl;
 
 typedef struct Hdr {
@@ -150,7 +145,7 @@ extern char D_089AF934[];
 extern char D_089AF95C[];
 
 extern void func_0884CDE4(Unk089CBFFC *, char *);
-extern void func_08860648(Bone *);
+extern void func_08860648(UnkObj_A_80_110 *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -344,7 +339,7 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 #define B67C (*(u8 *)(arg0 + 0x67C))
 #define FLAG8 ((s32)((*(u32 *)(arg0 + 0x410) & 8) != 0))
 #define HDR5 ((*(Hdr **)(arg0 + 0x7F4))->unk5)
-#define POS(b) (&(b)->unk150.m[12])
+#define POS(b) (&(b)->unk150[0].unk0[12])
 #define BONEM(p, i) ((Mtx *)((p) + (i) * 0x250 + 0x90))
 #define CURVE(k) func_09A96EC0_game_task(arg0, k)
 #define RST_pos(n) vec3_set(POS(&bones[n]), pos.x, pos.y, pos.z)
@@ -352,7 +347,7 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 #define LD_pos(n) vec3_copy(&pos, POS(&bones[n]))
 #define LD_ofs(n) ofs.x = POS(&bones[n])[0]; ofs.y = POS(&bones[n])[1]; ofs.z = POS(&bones[n])[2]
 
-#define ZERO_ROT()     mtx_euler(&bones[1].unk150, 0.0f, 0.0f, 0.0f);     if (KIND == 1) {         mtx_euler(&bones[2].unk150, 0, 0, 0);     }     mtx_euler(&bones[3].unk150, 0.0f, 0.0f, 0.0f);     if (KIND == 5) {         scl.y = 0.4f;         scl.z = 2.2f;     } else {         scl.x = -0.5f;         scl.z = 3.0f;     }
+#define ZERO_ROT()     mtx_euler((Mtx *)bones[1].unk150[0].unk0, 0.0f, 0.0f, 0.0f);     if (KIND == 1) {         mtx_euler((Mtx *)bones[2].unk150[0].unk0, 0, 0, 0);     }     mtx_euler((Mtx *)bones[3].unk150[0].unk0, 0.0f, 0.0f, 0.0f);     if (KIND == 5) {         scl.y = 0.4f;         scl.z = 2.2f;     } else {         scl.x = -0.5f;         scl.z = 3.0f;     }
 
 void func_09A932C0_game_task(char *arg0) {
     /* The stack slots are in the reverse of this order. */
@@ -372,7 +367,7 @@ void func_09A932C0_game_task(char *arg0) {
     char *ctx = arg0 + 0x10C0;
     float one = 1.0f;
     Part *part;
-    Bone *bones = *(Bone **)(arg0 + 0x1090);
+    UnkObj_A_80_110 *bones = *(UnkObj_A_80_110 **)(arg0 + 0x1090);
     s32 i;
     s32 n;
     u8 *ids;
@@ -427,7 +422,7 @@ void func_09A932C0_game_task(char *arg0) {
         case 3:
         case 5:
             vec3_copy(&pos, POS(&bones[2]));
-            mtx_scale(&bones[2].unk150, 1.0f, 1.0f, 1.0f);
+            mtx_scale((Mtx *)bones[2].unk150[0].unk0, 1.0f, 1.0f, 1.0f);
             vec3_set(POS(&bones[2]), pos.x, pos.y, pos.z);
             break;
         }
@@ -490,16 +485,16 @@ void func_09A932C0_game_task(char *arg0) {
         case 1:
         case 10:
             vec3_copy(&pos, POS(&bones[3]));
-            mtx_scale(&bones[3].unk150, one, 0.0f, 3.0f);
+            mtx_scale((Mtx *)bones[3].unk150[0].unk0, one, 0.0f, 3.0f);
             vec3_copy((Vec *) POS(&bones[3]), &pos.x);
             scale = 0.8f;
             break;
         case 5:
             vec3_copy(&pos, POS(&bones[3]));
-            mtx_scale(&bones[3].unk150, 1.0f, 0.0f, 3.0f);
+            mtx_scale((Mtx *)bones[3].unk150[0].unk0, 1.0f, 0.0f, 3.0f);
             vec3_copy((Vec *) POS(&bones[3]), &pos.x);
             vec3_copy(&pos, POS(&bones[2]));
-            mtx_scale(&bones[2].unk150, 1.0f, 1.0f, 0.5f);
+            mtx_scale((Mtx *)bones[2].unk150[0].unk0, 1.0f, 1.0f, 0.5f);
             vec3_copy((Vec *) POS(&bones[2]), &pos.x);
             scale = 1.0f;
             break;
@@ -514,18 +509,18 @@ void func_09A932C0_game_task(char *arg0) {
         case 3:
             scale = 0.9f;
             vec3_copy(&pos, POS(&bones[2]));
-            mtx_scale(&bones[2].unk150, 1.0f, 1.0f, 0.45f);
+            mtx_scale((Mtx *)bones[2].unk150[0].unk0, 1.0f, 1.0f, 0.45f);
             vec3_copy((Vec *) POS(&bones[2]), &pos.x);
             break;
         }
     }
-    mtx_identity(&bones[0].unk150);
-    mtx_euler(&bones[0].unk150, rot.x, rot.y, rot.z);
+    mtx_identity((Mtx *)bones[0].unk150[0].unk0);
+    mtx_euler((Mtx *)bones[0].unk150[0].unk0, rot.x, rot.y, rot.z);
     mtx_scale(&smtx, scale, scale, scale);
-    mtx_mul3(&bones[0].unk150, &bones[0].unk150, &smtx);
+    mtx_mul3((Mtx *)bones[0].unk150[0].unk0, (Mtx *)bones[0].unk150[0].unk0, &smtx);
     switch (KIND) {
     case 2:
-        m3 = &bones[3].unk150;
+        m3 = (Mtx *)bones[3].unk150[0].unk0;
         LD_pos(3);
         scl.x = one;
         if (*(s16 *)(arg0 + 0x672) > 0 && *(s16 *)(arg0 + 0x672) / 30 >= 2) {
@@ -614,13 +609,13 @@ void func_09A932C0_game_task(char *arg0) {
                 scl.z = one;
             }
         }
-        mtx_scale(&bones[2].unk150, 1.0f, 1.0f, scl.z);
+        mtx_scale((Mtx *)bones[2].unk150[0].unk0, 1.0f, 1.0f, scl.z);
         RST_pos(2);
-        mtx_scale(&bones[3].unk150, scl2.x, scl2.y, scl2.z);
+        mtx_scale((Mtx *)bones[3].unk150[0].unk0, scl2.x, scl2.y, scl2.z);
         RST_ofs(3);
         break;
     case 3:
-        m2 = &bones[2].unk150;
+        m2 = (Mtx *)bones[2].unk150[0].unk0;
         LD_pos(2);
         switch (K324) {
         case 0x19D:
@@ -674,7 +669,7 @@ void func_09A932C0_game_task(char *arg0) {
         break;
     case 9:
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
-        m2 = &bones[2].unk150;
+        m2 = (Mtx *)bones[2].unk150[0].unk0;
         LD_pos(2);
         LD_ofs(3);
         switch (K324) {
@@ -737,12 +732,12 @@ void func_09A932C0_game_task(char *arg0) {
         } else {
             vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
         }
-        mtx_euler(&bones[3].unk150, DEG_TO_RAD(rot.x), DEG_TO_RAD(rot.y), DEG_TO_RAD(rot.z));
+        mtx_euler((Mtx *)bones[3].unk150[0].unk0, DEG_TO_RAD(rot.x), DEG_TO_RAD(rot.y), DEG_TO_RAD(rot.z));
         RST_ofs(3);
         if (HDR5 == 2) {
             rot.x *= -1.0f;
             rot.z *= -1.0f;
-            mtx_euler(&bones[4].unk150, DEG_TO_RAD(rot.x), DEG_TO_RAD(rot.y), DEG_TO_RAD(rot.z));
+            mtx_euler((Mtx *)bones[4].unk150[0].unk0, DEG_TO_RAD(rot.x), DEG_TO_RAD(rot.y), DEG_TO_RAD(rot.z));
         }
         break;
     case 10:
@@ -839,9 +834,9 @@ void func_09A932C0_game_task(char *arg0) {
                 break;
             }
         }
-        mtx_euler(&bones[2].unk150, DEG_TO_RAD(rot.x), 0.0f, 0.0f);
+        mtx_euler((Mtx *)bones[2].unk150[0].unk0, DEG_TO_RAD(rot.x), 0.0f, 0.0f);
         RST_pos(2);
-        mtx_scale(&bones[3].unk150, scl.x, scl.y, scl.z);
+        mtx_scale((Mtx *)bones[3].unk150[0].unk0, scl.x, scl.y, scl.z);
         RST_ofs(3);
         break;
     case 1:
@@ -850,7 +845,7 @@ void func_09A932C0_game_task(char *arg0) {
             LD_ofs(3);
         } else {
             LD_ofs(3);
-            mtx_euler(&bones[2].unk150, D_089AF9E0[HDR5][0], D_089AF9E4[HDR5][0], D_089AF9E8[HDR5][0]);
+            mtx_euler((Mtx *)bones[2].unk150[0].unk0, D_089AF9E0[HDR5][0], D_089AF9E4[HDR5][0], D_089AF9E8[HDR5][0]);
         }
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         if (BE == 0) {
@@ -905,7 +900,7 @@ void func_09A932C0_game_task(char *arg0) {
             case 0x58F:
                 if (KIND == 1) {
                     func_088D1398(arg0, D_089AF9D0[HDR5][0], &rot.x);
-                    mtx_euler(&bones[2].unk150, rot.x, rot.y, rot.z);
+                    mtx_euler((Mtx *)bones[2].unk150[0].unk0, rot.x, rot.y, rot.z);
                     scl.z = CURVE(D_089ADC68);
                     scl.x = CURVE(D_089ADCA0);
                 }
@@ -913,14 +908,14 @@ void func_09A932C0_game_task(char *arg0) {
             case 0x3EB:
                 if (KIND == 1) {
                     func_088D1398(arg0, D_089AF9D4[HDR5][0], &rot.x);
-                    mtx_euler(&bones[2].unk150, rot.x, rot.y, rot.z);
+                    mtx_euler((Mtx *)bones[2].unk150[0].unk0, rot.x, rot.y, rot.z);
                     scl.x = CURVE(D_089ADD68);
                 }
                 break;
             case 0x3F1:
                 if (KIND == 1) {
                     func_088D1398(arg0, D_089AF9D4[HDR5][0], &rot.x);
-                    mtx_euler(&bones[2].unk150, rot.x, rot.y, rot.z);
+                    mtx_euler((Mtx *)bones[2].unk150[0].unk0, rot.x, rot.y, rot.z);
                     scl.z = CURVE(D_089ADD40);
                     scl.x = CURVE(D_089ADD68);
                 }
@@ -953,7 +948,7 @@ void func_09A932C0_game_task(char *arg0) {
                 ZERO_ROT();
             }
         }
-        mtx_scale(&bones[3].unk150, scl.x, scl.y, scl.z);
+        mtx_scale((Mtx *)bones[3].unk150[0].unk0, scl.x, scl.y, scl.z);
         RST_ofs(3);
         break;
     }
@@ -969,20 +964,20 @@ void func_09A932C0_game_task(char *arg0) {
         switch (KIND) {
         case 4:
             mtx_copy(&world, (Mtx *)(p + 0x27E0));
-            mtx_euler(&bones[0].unk150, DEG_TO_RAD(-26.0f), DEG_TO_RAD(-3.0f), DEG_TO_RAD(8.0f));
+            mtx_euler((Mtx *)bones[0].unk150[0].unk0, DEG_TO_RAD(-26.0f), DEG_TO_RAD(-3.0f), DEG_TO_RAD(8.0f));
             vec_set(&ofs, -21.0f, 2.2f, 5.0f, 0.0f);
             break;
         case 3:
             mtx_copy(&world, (Mtx *)(p + 0x27E0));
-            mtx_euler(&bones[0].unk150, DEG_TO_RAD(21.0f), DEG_TO_RAD(-172.0f), DEG_TO_RAD(-2.5f));
+            mtx_euler((Mtx *)bones[0].unk150[0].unk0, DEG_TO_RAD(21.0f), DEG_TO_RAD(-172.0f), DEG_TO_RAD(-2.5f));
             vec_set(&ofs, -18.0f, 2.0f, -14.0f, 0.0f);
             break;
         case 9:
             mtx_copy(&world, (Mtx *)(p + 0x27E0));
             vec_set(&ofs, -18.0f, 2.0f, -14.0f, 0.0f);
             vec_set(&rot, DEG_TO_RAD(21.0f), DEG_TO_RAD(172.0f), DEG_TO_RAD(-2.5f), 0.0f);
-            mtx_identity(&bones[0].unk150);
-            mtx_euler(&bones[0].unk150, rot.x, rot.y, rot.z);
+            mtx_identity((Mtx *)bones[0].unk150[0].unk0);
+            mtx_euler((Mtx *)bones[0].unk150[0].unk0, rot.x, rot.y, rot.z);
             break;
         case 6:
             mode = (s16)func_09A92128_game_task((UnkObj_A *)arg0, 1);
@@ -996,15 +991,15 @@ void func_09A932C0_game_task(char *arg0) {
                 vec_copy(&ofs, &D_089AFB00[HDR5][7]);
                 vec_copy(&rot, &D_089AFB00[HDR5][8]);
             }
-            mtx_identity(&bones[0].unk150);
-            mtx_euler(&bones[0].unk150, rot.x, rot.y, rot.z);
+            mtx_identity((Mtx *)bones[0].unk150[0].unk0);
+            mtx_euler((Mtx *)bones[0].unk150[0].unk0, rot.x, rot.y, rot.z);
             break;
         case 10:
             mtx_copy(&world, (Mtx *)(p + 0x530));
             vec_set(&ofs, 8.5f, 0.5f, -20.0f, 0.0f);
             vec_set(&rot, DEG_TO_RAD(-10.0f), 0.0f, DEG_TO_RAD(-16.0f), 0.0f);
-            mtx_identity(&bones[0].unk150);
-            mtx_euler(&bones[0].unk150, rot.x, rot.y, rot.z);
+            mtx_identity((Mtx *)bones[0].unk150[0].unk0);
+            mtx_euler((Mtx *)bones[0].unk150[0].unk0, rot.x, rot.y, rot.z);
             break;
         }
         vec_tfm3b(&tmp, &world, &ofs);
@@ -1096,13 +1091,13 @@ void func_09A932C0_game_task(char *arg0) {
         vec_tfm3(&tmp, (Mtx *)(p + 0x17B0), &ofs);
         vec_add((Vec *) &world.m[12], *(Vec *) &world.m[12], tmp);
         scale = 0.8f;
-        mtx_identity(&bones[0].unk150);
-        mtx_euler(&bones[0].unk150, rot.x, rot.y, rot.z);
+        mtx_identity((Mtx *)bones[0].unk150[0].unk0);
+        mtx_euler((Mtx *)bones[0].unk150[0].unk0, rot.x, rot.y, rot.z);
         mtx_scale(&smtx, scale, scale, scale);
-        mtx_mul3(&bones[0].unk150, &bones[0].unk150, &smtx);
-        m2 = &bones[2].unk150;
+        mtx_mul3((Mtx *)bones[0].unk150[0].unk0, (Mtx *)bones[0].unk150[0].unk0, &smtx);
+        m2 = (Mtx *)bones[2].unk150[0].unk0;
         LD_pos(2);
-        m3 = &bones[3].unk150;
+        m3 = (Mtx *)bones[3].unk150[0].unk0;
         LD_ofs(3);
         vec_set(&scl2, 1.0f, 1.0f, 1.0f, 0.0f);
         scl.z = 0.73f;

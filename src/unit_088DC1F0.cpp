@@ -18,6 +18,8 @@
  *
  * Optimized for speed, as its neighbour unit_088DC40C (not checked apart).
  */
+#include "unk_model.h"
+
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_player.h"
@@ -28,10 +30,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-struct Node {
-    char pad0[0x250];
-};
 
 struct Model;
 
@@ -51,7 +49,7 @@ extern s32 func_088B89B0(s32, s32);
 extern s32 func_088B8A0C(s32, s32);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(s32, s32, s32);
-extern s32 func_088DC40C(Model *, Node *, s32, float, float, float);
+extern s32 func_088DC40C(UnkObj_A_80 *, UnkObj_A_80_110 *, s32, float, float, float);
 
 static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
     if (tbl->unk0[i].unk0 & 2) {
@@ -90,7 +88,7 @@ void func_088DC1F0(Unk09A4F0C4 *arg0, char *arg1) {
     if (*(s32 *) part2 & 0x80000000) {
         n--;
     }
-    func_088DC40C((Model *)(arg1 + 0x80), (Node *) func_08859B44((char *)&D_08A62C5C->unk80000, n * 0x250, 0x10), part2,
+    func_088DC40C((UnkObj_A_80 *)(arg1 + 0x80), (UnkObj_A_80_110 *) func_08859B44((char *)&D_08A62C5C->unk80000, n * 0x250, 0x10), part2,
                   *(float *)(arg1 + 0x60), *(float *)(arg1 + 0x64), *(float *)(arg1 + 0x68));
 
     part = func_088B89B0(res, 2);

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
 #include "unk_objects.h"
 
 typedef signed char s8;
@@ -17,7 +18,7 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern void func_0885F8E8(s32 arg0, s32 arg1, s32 arg2, f32 f0, f32 f1);
+extern void func_0885F8E8(UnkObj_A_80_110 *arg0, s32 arg1, s32 arg2, f32 f0, f32 f1);
 extern f32 func_08862FE0(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);
 
 static inline void vec_zero(Vec *dst) {
@@ -87,20 +88,20 @@ void func_08863B70(UnkObj_A_80 *arg0, Vec *out, Mtx *mtx) {
     Vec b;
     Mtx m;
     char *p;
-    s32 h;
+    UnkObj_A_80_110 *h;
     f32 f;
     f32 g;
 
     vec_zero(out);
     mtx_copy(&m, mtx);
     vec_zero((Vec *)&m.m[12]);
-    h = *(s32 *)(arg0->unk110[0] + 0x14C);
-    p = (char *)h + 0x150;
+    h = arg0->unk110[0]->unk14C;
+    p = (char *)&h->unk150[0];
     if (arg0->unk10[0].unk2E != 0) {
         func_0885F8E8(h, (s32)&a, 0, arg0->unk10[0].unk0, arg0->unk10[0].unk0 + arg0->unk10[0].unk4);
         f = func_08862FE0(p, arg0->unk10[0].unk24, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 0.0f);
         g = 1.0f - f;
-        func_0885F8E8(*(s32 *)(arg0->unk110[0] + 0x14C), (s32)&b, 1, arg0->unk10[0].unk10, arg0->unk10[0].unk10 + arg0->unk10[0].unk4);
+        func_0885F8E8((arg0->unk110[0]->unk14C), (s32)&b, 1, arg0->unk10[0].unk10, arg0->unk10[0].unk10 + arg0->unk10[0].unk4);
         vec_blend(&b, &a, &r, f, g);
         if (arg0->unk10[0].unk2E > 0) {
             vec_tfm4(out, &r, &m);

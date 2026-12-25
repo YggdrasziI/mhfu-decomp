@@ -3,10 +3,12 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
-void func_08860648(char *arg0) {
-    char *c = arg0 + 0x50;
-    char *a = arg0 + 0x10;
-    char *b = arg0 + 0x90;
+#include "unk_model.h"
+
+void func_08860648(UnkObj_A_80_110 *arg0) {
+    float *c = arg0->unk50;
+    float *a = arg0->unk10;
+    float *b = arg0->unk90;
     asm {
         lv.q C100, 0(a)
         lv.q C110, 0x10(a)
@@ -22,10 +24,10 @@ void func_08860648(char *arg0) {
         sv.q C020, 0x20(c)
         sv.q C030, 0x30(c)
     }
-    if (*(char **)(arg0 + 0x14C) != 0) {
-        func_08860648(*(char **)(arg0 + 0x14C));
+    if (arg0->unk14C != 0) {
+        func_08860648((UnkObj_A_80_110 *)arg0->unk14C);
     }
-    if (*(char **)(arg0 + 0x148) != 0) {
-        func_08860648(*(char **)(arg0 + 0x148));
+    if (arg0->unk148 != 0) {
+        func_08860648((UnkObj_A_80_110 *)arg0->unk148);
     }
 }

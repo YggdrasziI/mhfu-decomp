@@ -7,8 +7,8 @@
 typedef short s16;
 typedef int s32;
 
-extern s32 func_0886421C(UnkObj_A_80 *, s16);
+extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s16);
 
 s32 func_08865F68(UnkObj_A *arg0, s32 arg1) {
-    return func_0886421C(&arg0->unk80, arg1) + 0xD0;
+    return (s32)func_0886421C(&arg0->unk80, arg1)->unkD0;
 }

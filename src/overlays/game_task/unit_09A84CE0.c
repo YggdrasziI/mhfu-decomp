@@ -52,7 +52,7 @@ void func_09A84CE0_game_task(char *self, UnkObj_A *e, char *rec, Vec *out) {
                 e->unk208 + *(float *)(rec + 0x18), 0.0f);
         return;
     }
-    m = (float *)(((char *)e->unk80.unk110[0]) + *(s16 *)(rec + 0) * 0x250 + 0xD0);
+    m = (float *)(char *)(e->unk80.unk110[0][*(s16 *)(rec + 0)].unkD0);
     vec_set(&tmp, *(float *)(rec + 0x10), *(float *)(rec + 0x14), *(float *)(rec + 0x18), 1.0f);
     mtx_apply(out, m, &tmp);
 }

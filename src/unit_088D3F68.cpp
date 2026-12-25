@@ -20,6 +20,7 @@
  * `ident` is set and never read; `one` holds 1.0f for the whole function and
  * is a separate local from `scale` (the original keeps both in registers).
  */
+#include "unk_model.h"
 #include "unk_draw.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -39,12 +40,6 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Bone {
-    char pad0[0x150];
-    Mtx unk150;
-    char pad190[0xC0];
-} Bone;
-
 typedef struct Mat {
     u8 unk0[16];
 } Mat;
@@ -57,8 +52,8 @@ typedef struct Part {
 
 typedef struct Mdl {
     char pad0[0x110];
-    Bone *unk110;
-    Bone *unk114;
+    UnkObj_A_80_110 *unk110;
+    UnkObj_A_80_110 *unk114;
 } Mdl;
 
 typedef struct Hdr {
@@ -79,7 +74,7 @@ extern Vec D_089AFB00[][9];
 extern Vec D_089AFC50[][5];
 
 extern void func_0884CDE4(Unk089CBFFC *, char *);
-extern void func_08860648(Bone *);
+extern void func_08860648(UnkObj_A_80_110 *);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -251,7 +246,7 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 
 #define KIND (*(u8 *)(arg0 + 0x1E8))
 #define FOG (*(u8 *)(arg0 + 0x230))
-#define POS(b) (&(b)->unk150.m[12])
+#define POS(b) (&(b)->unk150[0].unk0[12])
 
 void func_088D3F68(char *arg0) {
     /* The stack slots are in the reverse of this order. */
@@ -268,7 +263,7 @@ void func_088D3F68(char *arg0) {
     Part *part = (Part *)(arg0 + 0xF60);
     Mdl *mdl = (Mdl *)(arg0 + 0xF80);
     char *ctx = arg0 + 0x10C0;
-    Bone *bones = *(Bone **)(arg0 + 0x1090);
+    UnkObj_A_80_110 *bones = *(UnkObj_A_80_110 **)(arg0 + 0x1090);
     s32 i;
     s32 n;
     u8 *ids;
@@ -319,16 +314,16 @@ void func_088D3F68(char *arg0) {
     case 1:
     case 10:
         vec3_copy(&pos, POS(&bones[3]));
-        mtx_scale(&bones[3].unk150, one, 0.0f, 3.0f);
+        mtx_scale((Mtx *)bones[3].unk150[0].unk0, one, 0.0f, 3.0f);
         vec3_copy((Vec *) POS(&bones[3]), &pos.x);
         scale = 0.8f;
         break;
     case 5:
         vec3_copy(&pos, POS(&bones[3]));
-        mtx_scale(&bones[3].unk150, 1.0f, 0.0f, 3.0f);
+        mtx_scale((Mtx *)bones[3].unk150[0].unk0, 1.0f, 0.0f, 3.0f);
         vec3_copy((Vec *) POS(&bones[3]), &pos.x);
         vec3_copy(&pos, POS(&bones[2]));
-        mtx_scale(&bones[2].unk150, 1.0f, 1.0f, 0.5f);
+        mtx_scale((Mtx *)bones[2].unk150[0].unk0, 1.0f, 1.0f, 0.5f);
         vec3_copy((Vec *) POS(&bones[2]), &pos.x);
         scale = 1.0f;
         break;
@@ -339,7 +334,7 @@ void func_088D3F68(char *arg0) {
     case 3:
         scale = 0.9f;
         vec3_copy(&pos, POS(&bones[2]));
-        mtx_scale(&bones[2].unk150, 1.0f, 1.0f, 0.45f);
+        mtx_scale((Mtx *)bones[2].unk150[0].unk0, 1.0f, 1.0f, 0.45f);
         vec3_copy((Vec *) POS(&bones[2]), &pos.x);
         break;
     case 7:
@@ -347,21 +342,21 @@ void func_088D3F68(char *arg0) {
         scale = 0.8f;
         break;
     }
-    mtx_identity(&bones[0].unk150);
-    mtx_euler(&bones[0].unk150, rot.x, rot.y, rot.z);
+    mtx_identity((Mtx *)bones[0].unk150[0].unk0);
+    mtx_euler((Mtx *)bones[0].unk150[0].unk0, rot.x, rot.y, rot.z);
     mtx_scale(&smtx, scale, scale, scale);
-    mtx_mul3(&bones[0].unk150, &bones[0].unk150, &smtx);
+    mtx_mul3((Mtx *)bones[0].unk150[0].unk0, (Mtx *)bones[0].unk150[0].unk0, &smtx);
     switch (KIND) {
     case 2:
         vec3_copy(&pos, POS(&bones[3]));
         scl.x = one;
-        mtx_scale(&bones[3].unk150, one, one, one);
+        mtx_scale((Mtx *)bones[3].unk150[0].unk0, one, one, one);
         vec3_copy((Vec *) POS(&bones[3]), &pos.x);
         break;
     case 8:
-        m2 = &bones[2].unk150;
+        m2 = (Mtx *)bones[2].unk150[0].unk0;
         vec3_copy(&ofs, &m2->m[12]);
-        m3 = &bones[3].unk150;
+        m3 = (Mtx *)bones[3].unk150[0].unk0;
         vec3_copy(&pos, &m3->m[12]);
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
@@ -376,9 +371,9 @@ void func_088D3F68(char *arg0) {
         break;
     case 0:
     case 7:
-        m2 = &bones[2].unk150;
+        m2 = (Mtx *)bones[2].unk150[0].unk0;
         vec3_copy(&pos, &m2->m[12]);
-        m3 = &bones[3].unk150;
+        m3 = (Mtx *)bones[3].unk150[0].unk0;
         vec3_copy(&ofs, &m3->m[12]);
         vec_set(&scl2, 1.0f, 1.0f, 1.0f, 0.0f);
         scl.z = 0.73f;
@@ -388,7 +383,7 @@ void func_088D3F68(char *arg0) {
         vec3_copy((Vec *) &m3->m[12], &ofs.x);
         break;
     case 3:
-        m2 = &bones[2].unk150;
+        m2 = (Mtx *)bones[2].unk150[0].unk0;
         vec3_copy(&pos, &m2->m[12]);
         scl.z = 0.45f;
         mtx_scale(m2, 1.0f, 1.0f, scl.z);
@@ -400,16 +395,16 @@ void func_088D3F68(char *arg0) {
             vec3_copy(&ofs, POS(&bones[3]));
         } else {
             vec3_copy(&ofs, POS(&bones[3]));
-            mtx_euler(&bones[2].unk150, DEG_TO_RAD(180.0f), 0.0f, 0.0f);
+            mtx_euler((Mtx *)bones[2].unk150[0].unk0, DEG_TO_RAD(180.0f), 0.0f, 0.0f);
         }
         scl.x = 1.0f;
         scl.y = 1.0f;
         scl.z = 1.0f;
-        mtx_euler(&bones[1].unk150, 0.0f, 0.0f, 0.0f);
+        mtx_euler((Mtx *)bones[1].unk150[0].unk0, 0.0f, 0.0f, 0.0f);
         if (KIND == 1) {
-            mtx_euler(&bones[2].unk150, 0, 0, 0);
+            mtx_euler((Mtx *)bones[2].unk150[0].unk0, 0, 0, 0);
         }
-        mtx_euler(&bones[3].unk150, 0.0f, 0.0f, 0.0f);
+        mtx_euler((Mtx *)bones[3].unk150[0].unk0, 0.0f, 0.0f, 0.0f);
         if (KIND == 5) {
             scl.y = 0.4f;
             scl.z = 2.2f;
@@ -417,15 +412,15 @@ void func_088D3F68(char *arg0) {
             scl.x = -0.5f;
             scl.z = 3.0f;
         }
-        mtx_scale(&bones[3].unk150, scl.x, scl.y, scl.z);
+        mtx_scale((Mtx *)bones[3].unk150[0].unk0, scl.x, scl.y, scl.z);
         vec3_set(POS(&bones[3]), ofs.x, ofs.y, ofs.z);
         break;
     case 9:
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
         rot.x = 180.0f;
-        m2 = &bones[2].unk150;
+        m2 = (Mtx *)bones[2].unk150[0].unk0;
         vec3_copy(&pos, &m2->m[12]);
-        m3 = &bones[3].unk150;
+        m3 = (Mtx *)bones[3].unk150[0].unk0;
         vec3_copy(&ofs, &m3->m[12]);
         mtx_euler(m2, DEG_TO_RAD(rot.x), 0.0f, 0.0f);
         vec3_copy((Vec *) &m2->m[12], &pos.x);
@@ -434,9 +429,9 @@ void func_088D3F68(char *arg0) {
         vec3_copy((Vec *) &m3->m[12], &ofs.x);
         break;
     case 10:
-        m2 = &bones[2].unk150;
+        m2 = (Mtx *)bones[2].unk150[0].unk0;
         vec3_copy(&pos, &m2->m[12]);
-        m3 = &bones[3].unk150;
+        m3 = (Mtx *)bones[3].unk150[0].unk0;
         vec3_copy(&ofs, &m3->m[12]);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -455,35 +450,35 @@ void func_088D3F68(char *arg0) {
         switch (KIND) {
         case 4:
             mtx_copy(&world, (Mtx *)(p + 0x27E0));
-            mtx_euler(&bones[0].unk150, DEG_TO_RAD(-26.0f), DEG_TO_RAD(-3.0f), DEG_TO_RAD(8.0f));
+            mtx_euler((Mtx *)bones[0].unk150[0].unk0, DEG_TO_RAD(-26.0f), DEG_TO_RAD(-3.0f), DEG_TO_RAD(8.0f));
             vec_set(&ofs, -21.0f, 2.2f, 5.0f, 0.0f);
             break;
         case 3:
             mtx_copy(&world, (Mtx *)(p + 0x27E0));
-            mtx_euler(&bones[0].unk150, DEG_TO_RAD(21.0f), DEG_TO_RAD(-172.0f), DEG_TO_RAD(-2.5f));
+            mtx_euler((Mtx *)bones[0].unk150[0].unk0, DEG_TO_RAD(21.0f), DEG_TO_RAD(-172.0f), DEG_TO_RAD(-2.5f));
             vec_set(&ofs, -18.0f, 2.0f, -14.0f, 0.0f);
             break;
         case 9:
             mtx_copy(&world, (Mtx *)(p + 0x27E0));
             vec_set(&ofs, -18.0f, 2.0f, -14.0f, 0.0f);
             vec_set(&rot, DEG_TO_RAD(21.0f), DEG_TO_RAD(172.0f), DEG_TO_RAD(-2.5f), 0.0f);
-            mtx_identity(&bones[0].unk150);
-            mtx_euler(&bones[0].unk150, rot.x, rot.y, rot.z);
+            mtx_identity((Mtx *)bones[0].unk150[0].unk0);
+            mtx_euler((Mtx *)bones[0].unk150[0].unk0, rot.x, rot.y, rot.z);
             break;
         case 6:
             mtx_copy(&world, (Mtx *)(p + 0x1560));
             idx = (*(Hdr **)(arg0 + 0x7F4))->unk5;
             vec_copy(&ofs, &D_089AFB00[idx][7]);
             vec_copy(&rot, &D_089AFB00[idx][8]);
-            mtx_identity(&bones[0].unk150);
-            mtx_euler(&bones[0].unk150, rot.x, rot.y, rot.z);
+            mtx_identity((Mtx *)bones[0].unk150[0].unk0);
+            mtx_euler((Mtx *)bones[0].unk150[0].unk0, rot.x, rot.y, rot.z);
             break;
         case 10:
             mtx_copy(&world, (Mtx *)(p + 0x530));
             vec_set(&ofs, 8.5f, 0.5f, -20.0f, 0.0f);
             vec_set(&rot, DEG_TO_RAD(-10.0f), 0.0f, DEG_TO_RAD(-16.0f), 0.0f);
-            mtx_identity(&bones[0].unk150);
-            mtx_euler(&bones[0].unk150, rot.x, rot.y, rot.z);
+            mtx_identity((Mtx *)bones[0].unk150[0].unk0);
+            mtx_euler((Mtx *)bones[0].unk150[0].unk0, rot.x, rot.y, rot.z);
             break;
         }
         vec_tfm3(&tmp, &world, &ofs);

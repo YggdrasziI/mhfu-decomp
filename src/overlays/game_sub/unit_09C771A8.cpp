@@ -79,11 +79,6 @@ typedef struct Ent {
     char pad3A[6];
 } Ent;
 
-typedef struct Bone {
-    char pad0[0xD0];
-    Mtx m;              /* 0xD0 */
-} Bone;
-
 typedef struct Owner {
     char pad0[0x190];
     char *p190;         /* 0x190 */
@@ -359,13 +354,13 @@ void func_09C771A8_game_sub(Obj *o) {
                     Vec rnd;
                     Vec scl;
                     Vec own;
-                    Bone *b;
+                    UnkObj_A_80_110 *b;
 
-                    b = (Bone *)(ow->p190 + 0x1970);
+                    b = (UnkObj_A_80_110 *)(ow->p190 + 0x1970);
                     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
                     if (D_089CC438->unk1C % 8 == 0) {
                         func_08865F24(o->owner, &own, 0xB);
-                        vec_xform_to(&D_09CEB860_game_sub, &pos, &b->m);
+                        vec_xform_to(&D_09CEB860_game_sub, &pos, (Mtx *)b->unkD0);
                         vec_add(&own, &pos, &pos);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, 0.043633234f, 0.0f);
@@ -374,7 +369,7 @@ void func_09C771A8_game_sub(Obj *o) {
                     }
                     if ((D_089CC438->unk1C - 4) % 8 == 0) {
                         func_08865F24(o->owner, &own, 0xB);
-                        vec_xform_to(&D_09CEB8D0_game_sub, &pos, &b->m);
+                        vec_xform_to(&D_09CEB8D0_game_sub, &pos, (Mtx *)b->unkD0);
                         vec_add(&own, &pos, &pos);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, -0.043633234f, 0.0f);

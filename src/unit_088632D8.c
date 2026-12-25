@@ -7,6 +7,8 @@
  * translation at +0x18. The first argument is unused.
  */
 
+#include "unk_model.h"
+
 typedef float f32;
 
 static inline void mtx_identity(float *dst) {
@@ -65,10 +67,10 @@ static inline void mtx_rot_xyz(float *m, float x, float y, float z) {
     }
 }
 
-void func_088632D8(void *arg0, float *arg1, char *arg2) {
+void func_088632D8(UnkObj_A_80_110_150 *arg0, float *arg1, float *arg2) {
     mtx_identity(arg1);
-    mtx_rot_xyz(arg1, *(f32 *)(arg2 + 0xC), *(f32 *)(arg2 + 0x10), *(f32 *)(arg2 + 0x14));
-    arg1[12] = *(f32 *)(arg2 + 0x18);
-    arg1[13] = *(f32 *)(arg2 + 0x1C);
-    arg1[14] = *(f32 *)(arg2 + 0x20);
+    mtx_rot_xyz(arg1, arg2[3], arg2[4], arg2[5]);
+    arg1[12] = arg2[6];
+    arg1[13] = arg2[7];
+    arg1[14] = arg2[8];
 }

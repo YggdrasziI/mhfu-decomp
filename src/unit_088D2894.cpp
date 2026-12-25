@@ -20,12 +20,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Bone {
-    char pad0[0x150];
-    float mtx[16];
-    char pad190[0xC0];
-} Bone;
-
 extern "C" {
 
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
@@ -34,8 +28,8 @@ extern char *func_088D2BEC(Unk088CE05C *, s16);
 
 void func_088D28DC(UnkObj_A *arg0);
 
-static inline Bone *get_bone(char *mdl, s32 i) {
-    return (Bone *)(mdl + i * 0x250);
+static inline UnkObj_A_80_110 *get_bone(UnkObj_A_80_110 *mdl, s32 i) {
+    return &mdl[i];
 }
 
 /* The angles are 16-bit turns: degrees first, then radians. */
@@ -102,15 +96,15 @@ void func_088D28DC(UnkObj_A *arg0) {
     if (v == 0) {
         return;
     }
-    m = get_bone(((char *)arg0->unk80.unk110[0]), 9)->mtx;
+    m = get_bone(arg0->unk80.unk110[0], 9)->unk150[0].unk0;
     rot_y(m, 0.3f * TO_RAD((s16) v));
     w = arg0->unk41A;
     rot_z(m, TO_RAD(w));
-    m = get_bone(((char *)arg0->unk80.unk110[0]), 10)->mtx;
+    m = get_bone(arg0->unk80.unk110[0], 10)->unk150[0].unk0;
     rot_y(m, 0.3f * TO_RAD(*(s16 *)&arg0->unk68C));
-    m = get_bone(((char *)arg0->unk80.unk110[0]), 19)->mtx;
+    m = get_bone(arg0->unk80.unk110[0], 19)->unk150[0].unk0;
     rot_y(m, 0.3f * TO_RAD(*(s16 *)&arg0->unk68C));
-    m = get_bone(((char *)arg0->unk80.unk110[0]), 20)->mtx;
+    m = get_bone(arg0->unk80.unk110[0], 20)->unk150[0].unk0;
     rot_y(m, 0.1f * TO_RAD(*(s16 *)&arg0->unk68C));
 }
 

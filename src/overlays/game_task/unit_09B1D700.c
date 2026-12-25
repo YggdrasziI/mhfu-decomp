@@ -4,6 +4,7 @@
  * copies its 3x3 part into parts 6 and 10 of the model at +0x80.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_model.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -13,8 +14,8 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern f32 func_09B1DFB0_game_task(Unk09AC46B0 *);
-extern void func_088606D0(char *, f32, f32, f32);
-extern char *func_0886421C(UnkObj_A_80 *, s32);
+extern void func_088606D0(UnkObj_A_80_110 *, f32, f32, f32);
+extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 
 static inline void mtx_identity(float *dst) {
     asm {
@@ -101,14 +102,14 @@ static inline s32 flag_20(Unk09AC46B0 *p) {
 
 void func_09B1D700_game_task(Unk09AC46B0 *p) {
     float m[16] __attribute__((aligned(16)));
-    char *s;
-    char *q;
+    UnkObj_A_80_110 *s;
+    UnkObj_A_80_110 *q;
     f32 t;
     f32 a, b, c;
     f32 d, e, g;
     s32 f;
 
-    s = ((char *)p->unk80.unk110[0]);
+    s = p->unk80.unk110[0];
     if (p->unk1E8 == 0x43 || p->unk1E8 == 0x57) {
         t = func_09B1DFB0_game_task(p);
         mtx_identity(m);
@@ -120,8 +121,8 @@ void func_09B1D700_game_task(Unk09AC46B0 *p) {
             b = 0.85f + e;
             g = 0.1f * t;
             c = 0.9f + g;
-            func_088606D0(s + 0xDE0, c, b, a);
-            func_088606D0(s + 0x1720, c, b, a);
+            func_088606D0(&s[6], c, b, a);
+            func_088606D0(&s[10], c, b, a);
             rot_x(m, 6.2831855f * ((170.0f - 170.0f * t) / 360.0f));
             rot_y(m, 0.0f);
             rot_z(m, 0.0f);
@@ -132,31 +133,31 @@ void func_09B1D700_game_task(Unk09AC46B0 *p) {
             b = 1.0f - b;
             c = 0.1f * t;
             c = 1.0f - c;
-            func_088606D0(s + 0xDE0, c, b, a);
-            func_088606D0(s + 0x1720, c, b, a);
+            func_088606D0(&s[6], c, b, a);
+            func_088606D0(&s[10], c, b, a);
             rot_x(m, 6.2831855f * ((170.0f * t) / 360.0f));
             rot_y(m, 0.0f);
             rot_z(m, 0.0f);
         }
         q = func_0886421C(&p->unk80, 6);
-        *(f32 *)(q + 0x150) = m[0];
-        *(f32 *)(q + 0x154) = m[1];
-        *(f32 *)(q + 0x158) = m[2];
-        *(f32 *)(q + 0x160) = m[4];
-        *(f32 *)(q + 0x164) = m[5];
-        *(f32 *)(q + 0x168) = m[6];
-        *(f32 *)(q + 0x170) = m[8];
-        *(f32 *)(q + 0x174) = m[9];
-        *(f32 *)(q + 0x178) = m[10];
+        q->unk150[0].unk0[0] = m[0];
+        q->unk150[0].unk0[1] = m[1];
+        q->unk150[0].unk0[2] = m[2];
+        q->unk150[0].unk0[4] = m[4];
+        q->unk150[0].unk0[5] = m[5];
+        q->unk150[0].unk0[6] = m[6];
+        q->unk150[0].unk0[8] = m[8];
+        q->unk150[0].unk0[9] = m[9];
+        q->unk150[0].unk0[10] = m[10];
         q = func_0886421C(&p->unk80, 10);
-        *(f32 *)(q + 0x150) = m[0];
-        *(f32 *)(q + 0x154) = m[1];
-        *(f32 *)(q + 0x158) = m[2];
-        *(f32 *)(q + 0x160) = m[4];
-        *(f32 *)(q + 0x164) = m[5];
-        *(f32 *)(q + 0x168) = m[6];
-        *(f32 *)(q + 0x170) = m[8];
-        *(f32 *)(q + 0x174) = m[9];
-        *(f32 *)(q + 0x178) = m[10];
+        q->unk150[0].unk0[0] = m[0];
+        q->unk150[0].unk0[1] = m[1];
+        q->unk150[0].unk0[2] = m[2];
+        q->unk150[0].unk0[4] = m[4];
+        q->unk150[0].unk0[5] = m[5];
+        q->unk150[0].unk0[6] = m[6];
+        q->unk150[0].unk0[8] = m[8];
+        q->unk150[0].unk0[9] = m[9];
+        q->unk150[0].unk0[10] = m[10];
     }
 }

@@ -31,12 +31,6 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Bone {
-    char pad0[0x150];
-    Mtx unk150;
-    char pad190[0xC0];
-} Bone;
-
 typedef struct Mat {
     u8 unk0[16];
 } Mat;
@@ -49,7 +43,7 @@ typedef struct Part {
 
 typedef struct Mdl {
     char pad0[0x110];
-    Bone *unk110[1];
+    UnkObj_A_80_110 *unk110[1];
 } Mdl;
 
 typedef struct Hdr {
@@ -376,7 +370,7 @@ void func_09AB5790_lobby_task(char *arg0) {
     Vec ofs;
     Mdl *mdl;
     Part *part;
-    Bone *bone;
+    UnkObj_A_80_110 *bone;
     float scale;
     s32 i;
     s32 j;
@@ -388,7 +382,7 @@ void func_09AB5790_lobby_task(char *arg0) {
     s32 l;
     u8 n2;
     u8 *ids2;
-    Bone *bone2;
+    UnkObj_A_80_110 *bone2;
     char *b;
 
     ge_put(0x23000001);
@@ -467,7 +461,7 @@ void func_09AB5790_lobby_task(char *arg0) {
         vec_add(&pos, pos, *(Vec *)(arg0 + 0x200));
         vec3_set((float *)(arg0 + 0x40), pos.x, pos.y, pos.z);
         mtx_mul3(MTX, MTX, (Mtx *)D_089CBBE4->unkC80);
-        mtx_copy(MTX, &bone->unk150);
+        mtx_copy(MTX, (Mtx *)bone->unk150[0].unk0);
         bone = mdl->unk110[i + 1];
     }
     if (MODE == 5 || MODE == 6) {
@@ -631,7 +625,7 @@ void func_09AB5790_lobby_task(char *arg0) {
         vec3_set((float *)(arg0 + 0x40), pos.x, pos.y, pos.z);
         mtx_mul3(MTX, MTX, (Mtx *)D_089CBBE4->unkC80);
         func_0884CDE4(D_089CBFFC, &ident);
-        mtx_copy(MTX, &bone2->unk150);
+        mtx_copy(MTX, (Mtx *)bone2->unk150[0].unk0);
         func_088CF2C8((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), 0x20);
         func_088640F8((UnkObj_A_80 *)mdl, 0, 1.0f, 1.0f, 1.0f);
         func_088641C0((UnkObj_A_80 *)mdl);

@@ -18,23 +18,23 @@ typedef struct Vec {
 
 extern s8 D_089AA1C8[];
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
-char *func_0886421C(UnkObj_A_80 *, s32);
+UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 s32 func_08866284(UnkObj_A *);
 void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
 void func_09D2C9D0_em82(Unk09AC46B0 *p, s32 frame, s32 id, s32 node, u8 flag) {
     f32 t = (f32)frame;
     Vec v;
-    char *m;
+    UnkObj_A_80_110 *m;
 
     if (p->unk4B0 != 1.0f && t == 2.0f) {
         t *= p->unk4B0;
     }
     if (func_08864348(&p->unk80, flag, t)) {
         m = func_0886421C(&p->unk80, node);
-        v.x = *(f32 *)(m + 0x100);
-        v.y = *(f32 *)(m + 0x104);
-        v.z = *(f32 *)(m + 0x108);
+        v.x = m->unkD0[12];
+        v.y = m->unkD0[13];
+        v.z = m->unkD0[14];
         func_09ACB3E0((UnkObj_A *)p, id, D_089AA1C8[p->unk1E8],
                       func_08866284((UnkObj_A *)p), node, &v, 3);
     }

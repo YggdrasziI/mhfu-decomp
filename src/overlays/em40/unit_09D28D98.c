@@ -30,7 +30,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_0886421C(UnkObj_A_80 *, s32);
+extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09B65238(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09ACD390(UnkObj_A *, s32, Vec *, f32);
@@ -344,11 +344,11 @@ void func_09D28D98_em40(Unk09AC46B0 *p) {
     case 0x41c:
         if (p->unk298 == 2) {
             if (p->unk299 == 0xc && func_08864348(70.0f, &p->unk80, 0)) {
-                char *m = func_0886421C(&p->unk80, 0x23);
+                UnkObj_A_80_110 *m = func_0886421C(&p->unk80, 0x23);
                 Vec w;
-                w.x = *(f32 *)(m + 0x100);
-                w.y = *(f32 *)(m + 0x104);
-                w.z = *(f32 *)(m + 0x108);
+                w.x = m->unkD0[12];
+                w.y = m->unkD0[13];
+                w.z = m->unkD0[14];
                 if (func_08865BAC((UnkObj_A *)p) != 0) {
                     func_09C79570(&w, 4, 0, 1.0f);
                 }

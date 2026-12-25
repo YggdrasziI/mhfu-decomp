@@ -8,12 +8,14 @@
  * reads $a0-$a2).
  */
 
+#include "unk_model.h"
+
 typedef int s32;
 typedef float f32;
 
-extern void func_0885FFBC(s32 arg0, s32 arg1, s32 arg2, f32 f0, f32 f1);
+extern void func_0885FFBC(UnkObj_A_80_110 *arg0, s32 arg1, s32 arg2, f32 f0, f32 f1);
 
-void func_0885F8E8(s32 arg0, s32 arg1, s32 arg2, f32 f0, f32 f1) {
+void func_0885F8E8(UnkObj_A_80_110 *arg0, s32 arg1, s32 arg2, f32 f0, f32 f1) {
     if (f0 < 0.0f) {
         func_0885FFBC(arg0, arg1, arg2, 0.0f, f1 - f0);
     } else {

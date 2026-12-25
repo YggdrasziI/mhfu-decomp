@@ -1,6 +1,8 @@
 /* unit_09C7D418: 0x09C7D418-0x09C7EE98, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C7D418_game_sub.
  */
+#include "unk_model.h"
+
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -71,15 +73,9 @@ typedef struct Ent {
     char pad42[0xE];
 } Ent;
 
-typedef struct Bone {
-    char pad0[0xD0];
-    Mtx m;              /* 0xD0 */
-    char pad110[0x250 - 0x110];
-} Bone;
-
 typedef struct Owner {
     char pad0[0x190];
-    Bone *bones;        /* 0x190 */
+    UnkObj_A_80_110 *bones;        /* 0x190 */
     char pad194[0x1D4 - 0x194];
     u8 b1D4;            /* 0x1D4 */
     char pad1D5[0x1E9 - 0x1D5];
@@ -340,9 +336,9 @@ void func_09C7D418_game_sub(Obj *o) {
         if (found == 1) {
             if (o->b2B != 0xFF) {
                 s32 idx;
-                Bone *bn = o->owner->bones;
+                UnkObj_A_80_110 *bn = o->owner->bones;
 
-                mtx_copy(&bm, &bn[o->b2B].m);
+                mtx_copy(&bm, (Mtx *)bn[o->b2B].unkD0);
                 vec_xform(&bm, &o->pos, &tmp);
                 pos.x = bm.r[3].x;
                 pos.y = bm.r[3].y;
@@ -429,7 +425,7 @@ void func_09C7D418_game_sub(Obj *o) {
                     e++;
                     continue;
                 }
-                mtx_copy2(&o->owner->bones[o->b2B].m, &bm);
+                mtx_copy2((Mtx *)o->owner->bones[o->b2B].unkD0, &bm);
                 vec_xform(&bm, &o->pos, &tmp);
                 pos.x = bm.r[3].x;
                 pos.y = bm.r[3].y;

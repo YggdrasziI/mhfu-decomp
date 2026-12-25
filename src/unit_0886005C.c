@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
+
 typedef short s16;
 typedef int s32;
 typedef float f32;
@@ -83,37 +85,37 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void func_0886005C(char *arg0, char *arg1) {
+void func_0886005C(UnkObj_A_80_110 *arg0, char *arg1) {
     float *m;
     f32 sx, sy, sz;
 
-    *(f32 *)(arg0 + 0x120) = *(f32 *)(arg1 + 0x1C);
-    *(f32 *)(arg0 + 0x124) = *(f32 *)(arg1 + 0x20);
-    *(f32 *)(arg0 + 0x128) = *(f32 *)(arg1 + 0x24);
-    *(f32 *)(arg0 + 0x12C) = *(f32 *)(arg1 + 0x2C);
-    *(f32 *)(arg0 + 0x130) = *(f32 *)(arg1 + 0x30);
-    *(f32 *)(arg0 + 0x134) = *(f32 *)(arg1 + 0x34);
-    *(f32 *)(arg0 + 0x138) = *(f32 *)(arg1 + 0x3C);
-    *(f32 *)(arg0 + 0x13C) = *(f32 *)(arg1 + 0x40);
-    *(f32 *)(arg0 + 0x140) = *(f32 *)(arg1 + 0x44);
-    *(f32 *)(arg0 + 0x190) = *(f32 *)(arg1 + 0x1C);
-    *(f32 *)(arg0 + 0x194) = *(f32 *)(arg1 + 0x20);
-    *(f32 *)(arg0 + 0x198) = *(f32 *)(arg1 + 0x24);
-    *(f32 *)(arg0 + 0x19C) = *(f32 *)(arg1 + 0x2C);
-    *(f32 *)(arg0 + 0x1A0) = *(f32 *)(arg1 + 0x30);
-    *(f32 *)(arg0 + 0x1A4) = *(f32 *)(arg1 + 0x34);
-    *(f32 *)(arg0 + 0x1A8) = *(f32 *)(arg1 + 0x3C);
-    *(f32 *)(arg0 + 0x1AC) = *(f32 *)(arg1 + 0x40);
-    *(f32 *)(arg0 + 0x1B0) = *(f32 *)(arg1 + 0x44);
-    *(s16 *)(arg0 + 0x110) = *(s32 *)(arg1 + 0x0);
-    *(s16 *)(arg0 + 0x116) = *(s32 *)(arg1 + 0xC);
-    *(s32 *)(arg0 + 0x118) = *(s32 *)(arg1 + 0x4C);
-    *(s16 *)(arg0 + 0x114) = *(s32 *)(arg1 + 0x50);
-    mtx_identity((float *)(arg0 + 0x90));
+    arg0->unk120[0] = *(f32 *)(arg1 + 0x1C);
+    arg0->unk120[1] = *(f32 *)(arg1 + 0x20);
+    arg0->unk120[2] = *(f32 *)(arg1 + 0x24);
+    arg0->unk120[3] = *(f32 *)(arg1 + 0x2C);
+    arg0->unk120[4] = *(f32 *)(arg1 + 0x30);
+    arg0->unk120[5] = *(f32 *)(arg1 + 0x34);
+    arg0->unk120[6] = *(f32 *)(arg1 + 0x3C);
+    arg0->unk120[7] = *(f32 *)(arg1 + 0x40);
+    arg0->unk120[8] = *(f32 *)(arg1 + 0x44);
+    arg0->unk150[0].unk40[0] = *(f32 *)(arg1 + 0x1C);
+    arg0->unk150[0].unk40[1] = *(f32 *)(arg1 + 0x20);
+    arg0->unk150[0].unk40[2] = *(f32 *)(arg1 + 0x24);
+    arg0->unk150[0].unk40[3] = *(f32 *)(arg1 + 0x2C);
+    arg0->unk150[0].unk40[4] = *(f32 *)(arg1 + 0x30);
+    arg0->unk150[0].unk40[5] = *(f32 *)(arg1 + 0x34);
+    arg0->unk150[0].unk40[6] = *(f32 *)(arg1 + 0x3C);
+    arg0->unk150[0].unk40[7] = *(f32 *)(arg1 + 0x40);
+    arg0->unk150[0].unk40[8] = *(f32 *)(arg1 + 0x44);
+    arg0->unk110 = *(s32 *)(arg1 + 0x0);
+    arg0->unk116 = *(s32 *)(arg1 + 0xC);
+    arg0->unk118 = *(s32 *)(arg1 + 0x4C);
+    arg0->unk114 = *(s32 *)(arg1 + 0x50);
+    mtx_identity(arg0->unk90);
     sz = *(f32 *)(arg1 + 0x24);
     sy = *(f32 *)(arg1 + 0x20);
     sx = *(f32 *)(arg1 + 0x1C);
-    m = (float *)(arg0 + 0x150);
+    m = arg0->unk150[0].unk0;
     mtx_identity(m);
     m[0] = sx;
     m[5] = sy;

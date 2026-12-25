@@ -215,16 +215,16 @@ void func_09ABC588_lobby_task(UnkObj_A *self) {
     func_088652DC(self);
     if (self->unk1E8 < 2u) {
         if (self->unk1E8 == 1) {
-            char *model = ((char *)self->unk80.unk110[0]);
+            UnkObj_A_80_110 *model = self->unk80.unk110[0];
 
             limit = 10.0f;
-            bone = model + 0x1BC0;
+            bone = (char *)&model[12];
             bone += 0x150;
         } else {
-            char *model = ((char *)self->unk80.unk110[0]);
+            UnkObj_A_80_110 *model = self->unk80.unk110[0];
 
             limit = 20.0f;
-            bone = model + 0x2BF0;
+            bone = (char *)&model[19];
             bone += 0x150;
         }
         ang = to_deg(heading((Vec *)((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28) + 0x200),

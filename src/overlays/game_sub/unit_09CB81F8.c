@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB81F8_game_sub.
  */
+#include "unk_model.h"
 #include "unk_nodes.h"
 #include "unk_draw.h"
 #include "unk_game.h"
@@ -43,12 +44,6 @@ typedef struct Col {
     u8 r, g, b, a;
 } Col;
 
-typedef struct Bone {
-    char pad0[0x90];
-    Mtx m;
-    char padD0[0x250 - 0xD0];
-} Bone;
-
 typedef struct Obj {
     Unk09D19760_19030_0 base;
     char pad58[0x8];
@@ -63,7 +58,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CC438 *D_089CC438;
 
 extern void func_09BB70C8(char *, s32, Vec *, f32 *, s16 *);
-extern void func_08860648(Bone *);
+extern void func_08860648(UnkObj_A_80_110 *);
 extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
@@ -174,7 +169,7 @@ void func_09CB81F8_game_sub(Obj *o) {
     Mtx m;
     char *owner = ((char *)(((void *)o->base.unkC)));
     s32 mode = 0;
-    Bone *bones = *(Bone **)((char *)o->base.unk34 + 0x110);
+    UnkObj_A_80_110 *bones = *(UnkObj_A_80_110 **)((char *)o->base.unk34 + 0x110);
     s32 j;
     s32 i;
 
@@ -192,7 +187,7 @@ void func_09CB81F8_game_sub(Obj *o) {
     i = 2;
     for (j = 0; j < 32; j++) {
         if (!(j & 1)) {
-            Mtx *b = &bones[i].m;
+            Mtx *b = (Mtx *)bones[i].unk90;
             mtx_identity(b);
             b->m[0] = 2.0f;
             b->m[5] = 2.0f;

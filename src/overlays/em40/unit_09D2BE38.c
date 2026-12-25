@@ -16,13 +16,13 @@ typedef struct Vec {
 
 extern s8 D_089AA1C8[];
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
-char *func_0886421C(UnkObj_A_80 *, s32);
+UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 s32 func_08866284(UnkObj_A *);
 void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
 void func_09D2BE38_em40(Unk09AC46B0 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4) {
     Vec v;
-    char *m;
+    UnkObj_A_80_110 *m;
     f32 f;
 
     f = arg1;
@@ -31,9 +31,9 @@ void func_09D2BE38_em40(Unk09AC46B0 *arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4
     }
     if (func_08864348(&arg0->unk80, arg4, f)) {
         m = func_0886421C(&arg0->unk80, arg3);
-        v.x = *(f32 *)(m + 0x100);
-        v.y = *(f32 *)(m + 0x104);
-        v.z = *(f32 *)(m + 0x108);
+        v.x = m->unkD0[12];
+        v.y = m->unkD0[13];
+        v.z = m->unkD0[14];
         func_09ACB3E0((UnkObj_A *)arg0, arg2, D_089AA1C8[arg0->unk1E8],
                       func_08866284((UnkObj_A *)arg0), 0, &v, 3);
     }

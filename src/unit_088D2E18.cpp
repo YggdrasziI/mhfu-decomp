@@ -18,6 +18,8 @@
  * code.
  */
 
+#include "unk_model.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -35,19 +37,9 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Bone {
-    char pad0[0xD0];
-    Mtx unkD0;
-    char pad110[0x34];
-    struct Bone *unk144;
-    char pad148[8];
-    Mtx unk150;
-    char pad190[0xC0];
-} Bone;
-
 typedef struct Mdl {
     char pad0[0x110];
-    Bone *unk110;
+    UnkObj_A_80_110 *unk110;
     char pad114[0x10];
     u32 unk124;
 } Mdl;
@@ -490,7 +482,7 @@ void func_088D2E18(Obj *arg0, Mdl *arg1, Mtx *arg2, Mtx *arg3) {
     Vec base;
     Mtx world;
     Mtx mtx;
-    Bone *bones;
+    UnkObj_A_80_110 *bones;
     s16 i;
     s16 j;
     s16 k;
@@ -498,7 +490,7 @@ void func_088D2E18(Obj *arg0, Mdl *arg1, Mtx *arg2, Mtx *arg3) {
     u16 start;
     u8 flag;
     Rec *rec;
-    Bone *bone;
+    UnkObj_A_80_110 *bone;
     float ang1;
     float ang2;
     s32 c;
@@ -528,19 +520,19 @@ void func_088D2E18(Obj *arg0, Mdl *arg1, Mtx *arg2, Mtx *arg3) {
         for (j = start, k = 0; j < end; j++, k++) {
             if (flag != 1) {
                 bone = &bones[j];
-                vec3_copy(&pos, &bone->unkD0.m[12]);
-                vec3_copy(&tmp, &bone->unk150.m[12]);
+                vec3_copy(&pos, &bone->unkD0[12]);
+                vec3_copy(&tmp, &bone->unk150[0].unk0[12]);
                 if (k == 0) {
                     mtx_copy(&world, arg2);
                 } else {
-                    mtx_mul(&mtx, &bone->unk144->unk150, world);
+                    mtx_mul(&mtx, (Mtx *)bone->unk144->unk150[0].unk0, world);
                     mtx_copy(&world, &mtx);
                 }
                 vec_tfm3(&tmp, &world, &tmp);
                 vec_add(&base, *(Vec *) &world.m[12], tmp);
                 bone = &bones[j + 1];
-                vec3_copy(&tmp, &bone->unk150.m[12]);
-                vec_tfm3(&dir, &bones[j].unkD0, &tmp);
+                vec3_copy(&tmp, &bone->unk150[0].unk0[12]);
+                vec_tfm3(&dir, (Mtx *)bones[j].unkD0, &tmp);
                 vec_sub(&loc, pos, base);
                 vec_scale(&loc, &loc, D_089B73CC[arg0->unk6D4[i]->unk10]);
                 vec_add(&dir, dir, loc);
@@ -590,7 +582,7 @@ void func_088D2E18(Obj *arg0, Mdl *arg1, Mtx *arg2, Mtx *arg3) {
             mtx_identity(&mtx);
             rot_z(&mtx, ang2);
             rot_x(&mtx, ang1);
-            dst = bones[j].unk150.m;
+            dst = bones[j].unk150[0].unk0;
             row3_copy(&mtx.m[0], dst);
             row3_copy(&mtx.m[4], dst + 4);
             row3_copy(&mtx.m[8], dst + 8);

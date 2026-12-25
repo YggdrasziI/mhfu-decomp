@@ -1,6 +1,7 @@
 /* unit_09D20F00: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D20F00_em58.
  */
+#include "unk_model.h"
 #include "unk_objects.h"
 
 /* func_09D20F00_em58: passes three constant vectors, each scaled by one of the
@@ -14,20 +15,20 @@ extern f32 D_09D28E6C_em58;
 extern f32 D_09D28E70_em58[2];
 extern f32 D_09D28E78_em58[2];
 extern f32 D_09D28E80_em58;
-extern void func_088606E0(char *, f32, f32, f32);
+extern void func_088606E0(UnkObj_A_80_110 *, f32, f32, f32);
 
 void func_09D20F00_em58(Unk09AC46B0 *arg0) {
     char *work = arg0->unk790;
-    char *obj = ((char *)arg0->unk80.unk110[0]);
+    UnkObj_A_80_110 *obj = arg0->unk80.unk110[0];
     f32 scale;
 
     scale = *(f32 *)(work + 0x30);
-    func_088606E0(obj + 0xDE0, D_09D28E60_em58[0] * scale, D_09D28E60_em58[1] * scale,
+    func_088606E0(&obj[6], D_09D28E60_em58[0] * scale, D_09D28E60_em58[1] * scale,
                   D_09D28E68_em58 * scale);
     scale = *(f32 *)(work + 0x34);
-    func_088606E0(obj + 0x940, D_09D28E6C_em58 * scale, D_09D28E70_em58[0] * scale,
+    func_088606E0(&obj[4], D_09D28E6C_em58 * scale, D_09D28E70_em58[0] * scale,
                   D_09D28E70_em58[1] * scale);
     scale = *(f32 *)(work + 0x38);
-    func_088606E0(obj + 0x50F0, D_09D28E78_em58[0] * scale, D_09D28E78_em58[1] * scale,
+    func_088606E0(&obj[35], D_09D28E78_em58[0] * scale, D_09D28E78_em58[1] * scale,
                   D_09D28E80_em58 * scale);
 }

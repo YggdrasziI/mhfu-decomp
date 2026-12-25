@@ -14,7 +14,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern char *func_0886421C(UnkObj_A_80 *, s32);
+extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 
 static inline void mtx_identity(float *dst) {
     asm {
@@ -99,25 +99,25 @@ extern Unk089CC438 *D_089CC438;
 
 void func_09B50638_game_task(Unk09AC46B0 *p) {
     float m[16] __attribute__((aligned(16)));
-    char *q;
+    UnkObj_A_80_110 *q;
     f32 a;
 
     mtx_identity(m);
     q = func_0886421C(&p->unk80, 2);
-    m[12] = *(f32 *)(q + 0x180);
-    m[13] = *(f32 *)(q + 0x184);
-    m[14] = *(f32 *)(q + 0x188);
+    m[12] = q->unk150[0].unk0[12];
+    m[13] = q->unk150[0].unk0[13];
+    m[14] = q->unk150[0].unk0[14];
     a = 6.2831855f * ((360.0f * (f32)(D_089CC438->unk1C << 13) / 65536.0f) / 360.0f);
     rot_x(m, a);
     rot_y(m, a);
     rot_z(m, a);
-    *(f32 *)(q + 0x150) = m[0];
-    *(f32 *)(q + 0x154) = m[1];
-    *(f32 *)(q + 0x158) = m[2];
-    *(f32 *)(q + 0x160) = m[4];
-    *(f32 *)(q + 0x164) = m[5];
-    *(f32 *)(q + 0x168) = m[6];
-    *(f32 *)(q + 0x170) = m[8];
-    *(f32 *)(q + 0x174) = m[9];
-    *(f32 *)(q + 0x178) = m[10];
+    q->unk150[0].unk0[0] = m[0];
+    q->unk150[0].unk0[1] = m[1];
+    q->unk150[0].unk0[2] = m[2];
+    q->unk150[0].unk0[4] = m[4];
+    q->unk150[0].unk0[5] = m[5];
+    q->unk150[0].unk0[6] = m[6];
+    q->unk150[0].unk0[8] = m[8];
+    q->unk150[0].unk0[9] = m[9];
+    q->unk150[0].unk0[10] = m[10];
 }

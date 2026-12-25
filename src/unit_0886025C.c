@@ -3,14 +3,16 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern f32 func_0886364C(char *arg0, char *arg1);
+extern f32 func_0886364C(UnkObj_A_80_110_150 *arg0, char *arg1);
 
-f32 func_0886025C(char *arg0, char *arg1) {
+f32 func_0886025C(UnkObj_A_80_110 *arg0, char *arg1) {
     f32 max = 0.0f;
     char *p;
     char *q;
@@ -21,7 +23,7 @@ f32 func_0886025C(char *arg0, char *arg1) {
     for (i = 0; i < *(u32 *)(arg1 + 4); i++) {
         q = p + 0xC;
         for (j = 0; j < *(u32 *)(p + 4); j++) {
-            v = func_0886364C(arg0 + 0x150, q);
+            v = func_0886364C(&arg0->unk150[0], q);
             if (v > max) {
                 max = v;
             }

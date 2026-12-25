@@ -38,12 +38,6 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Bone {
-    char pad0[0x150];
-    Mtx unk150;
-    char pad190[0xC0];
-} Bone;
-
 typedef struct Item {
     u8 unk0;
     u8 unk1;
@@ -351,13 +345,13 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
     Mtx scale;
     Vec rot;
     Vec scl;
-    Bone *bones;
+    UnkObj_A_80_110 *bones;
     Item *item;
     State *state;
     s32 i;
     s32 val;
     u8 flags;
-    Bone *bone;
+    UnkObj_A_80_110 *bone;
     float f;
     float t;
     float cur;
@@ -372,7 +366,7 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
     u16 w;
     float amp;
 
-    bones = *(Bone **)&arg0->unkF80.unk110[0];
+    bones = *(UnkObj_A_80_110 **)&arg0->unkF80.unk110[0];
     item = (((Hdr *)arg0->unk7F4))->unk8;
     state = (State *)((char *)arg0 + 0x7F8);
     for (i = 0; i < (((Hdr *)arg0->unk7F4))->unk2; i++, item++, state++) {
@@ -382,10 +376,10 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
         }
         if (!(item->unk2 & 8) || !(item->unk2 & 0x60)) {
             bone = &bones[item->unk1];
-            vec3_copy(&pos, &bone->unk150.m[12]);
+            vec3_copy(&pos, &bone->unk150[0].unk0[12]);
             mtx_identity(&mtx);
             if (item->unk2 & 0x80) {
-                src = bones[item->unk1].unk150.m;
+                src = bones[item->unk1].unk150[0].unk0;
                 row3_copy(src, &mtx.m[0]);
                 row3_copy(src + 4, &mtx.m[4]);
                 row3_copy(src + 8, &mtx.m[8]);
@@ -640,7 +634,7 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
             }
             if (arg2 & 0x20) {
                 bone = &bones[item->unk1];
-                vec3_copy(&pos, &bone->unk150.m[12]);
+                vec3_copy(&pos, &bone->unk150[0].unk0[12]);
                 mtx_identity(&mtx);
                 apply_rot_z(&mtx, state->f[1]);
                 vec3_copy((Vec *) &mtx.m[12], &pos.x);
@@ -654,7 +648,7 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
             mtx.m[12] = pos.x;
             mtx.m[13] = pos.y;
             mtx.m[14] = pos.z;
-            mtx_copy(&bones[item->unk1].unk150, mtx);
+            mtx_copy((Mtx *)bones[item->unk1].unk150[0].unk0, mtx);
         }
     }
 }

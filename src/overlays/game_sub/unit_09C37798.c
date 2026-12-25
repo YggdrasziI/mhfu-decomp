@@ -49,7 +49,7 @@ void func_09C37798_game_sub(UnkObj_A *a0, char *a1, char *a2) {
     if (*(s16 *)(a1 + 0) == 0x7F) {
         return;
     }
-    m = (float *)(((char *)a0->unk80.unk110[0]) + *(s16 *)(a1 + 0) * 0x250 + 0xD0);
+    m = (float *)(char *)(a0->unk80.unk110[0][*(s16 *)(a1 + 0)].unkD0);
     switch (*(s16 *)(a1 + 2)) {
     case 0:
         out = (float *)(a2 + 0x10);

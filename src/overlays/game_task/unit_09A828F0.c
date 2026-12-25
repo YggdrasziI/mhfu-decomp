@@ -42,26 +42,26 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 void func_09A828F0_game_task(Unk09A652A0 *self) {
-    char *o = ((char *)self->unk80.unk110[0]);
+    UnkObj_A_80_110 *o = self->unk80.unk110[0];
     Vec m1;
     Vec m2;
     Vec a;
     Vec b;
 
-    a.x = *(f32 *)(o + 0x1F10);
-    a.y = *(f32 *)(o + 0x1F14);
-    a.z = *(f32 *)(o + 0x1F18);
-    b.x = *(f32 *)(o + 0x23B0);
-    b.y = *(f32 *)(o + 0x23B4);
-    b.z = *(f32 *)(o + 0x23B8);
+    a.x = o[13].unkD0[12];
+    a.y = o[13].unkD0[13];
+    a.z = o[13].unkD0[14];
+    b.x = o[15].unkD0[12];
+    b.y = o[15].unkD0[13];
+    b.z = o[15].unkD0[14];
     vec_add(&b, &a, &m1);
     vec_scale(&m1, &m1, 0.5f);
-    a.x = *(f32 *)(o + 0xA40);
-    a.y = *(f32 *)(o + 0xA44);
-    a.z = *(f32 *)(o + 0xA48);
-    b.x = *(f32 *)(o + 0x1130);
-    b.y = *(f32 *)(o + 0x1134);
-    b.z = *(f32 *)(o + 0x1138);
+    a.x = o[4].unkD0[12];
+    a.y = o[4].unkD0[13];
+    a.z = o[4].unkD0[14];
+    b.x = o[7].unkD0[12];
+    b.y = o[7].unkD0[13];
+    b.z = o[7].unkD0[14];
     vec_add(&b, &a, &m2);
     vec_scale(&m2, &m2, 0.5f);
     vec_copy((Vec *)((char *)self + 0x4A0), &m1);

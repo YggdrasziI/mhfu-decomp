@@ -8,6 +8,8 @@
  * 1 / (arg3, arg4, arg5) (VFPU asm block). Optimized for speed. The count
  * stored after the root loop is read as `s32` so that it is reloaded.
  */
+#include "unk_model.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -33,22 +35,6 @@ struct Block {
     u32 unk50;
 };
 
-struct Node {
-    char pad0[0x144];
-    Node *unk144;
-    Node *unk148;
-    Node *unk14C;
-    char pad150[0x100];
-};
-
-struct Model {
-    char pad0[0x110];
-    Node *node[4];
-    u16 count;
-    u16 unk122;
-    s32 total;
-};
-
 struct File {
     u32 flags;
     s32 count;
@@ -58,9 +44,9 @@ struct File {
 
 extern "C" {
 
-extern char *func_08860758(s32, Node *);
-extern void func_0886005C(Node *, Block *);
-extern void func_0886053C(Node *, float *);
+extern char *func_08860758(s32, UnkObj_A_80_110 *);
+extern void func_0886005C(UnkObj_A_80_110 *, Block *);
+extern void func_0886053C(UnkObj_A_80_110 *, float *);
 extern char D_089BAB08;
 
 static inline void mtx_identity(float *m) {
@@ -73,7 +59,7 @@ static inline void mtx_identity(float *m) {
     }
 }
 
-void func_0886789C(Model *arg0, File *arg1, Node *arg2, float arg3, float arg4, float arg5) {
+void func_0886789C(UnkObj_A_80 *arg0, File *arg1, UnkObj_A_80_110 *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
     char *p;
@@ -89,16 +75,16 @@ void func_0886789C(Model *arg0, File *arg1, Node *arg2, float arg3, float arg4, 
     if (arg1->flags & 0x80000000) {
         n--;
     }
-    arg0->total = n;
+    arg0->unk124 = n;
     for (i = 0; i < n; i++) {
-        p = func_08860758(sizeof(Node), (Node *)((char *) arg2 + i * sizeof(Node)));
+        p = func_08860758(sizeof(UnkObj_A_80_110), (UnkObj_A_80_110 *)((char *) arg2 + i * sizeof(UnkObj_A_80_110)));
         if (p != 0) {
             *(char **)p = &D_089BAB08;
-            *(s32 *)(p + 0x1B4) = 0;
-            *(s32 *)(p + 0x234) = 0;
-            *(s32 *)(p + 0x14C) = 0;
-            *(s32 *)(p + 0x148) = 0;
-            *(s32 *)(p + 0x144) = 0;
+            ((UnkObj_A_80_110 *)p)->unk150[0].unk64 = 0;
+            ((UnkObj_A_80_110 *)p)->unk150[1].unk64 = 0;
+            ((UnkObj_A_80_110 *)p)->unk14C = 0;
+            ((UnkObj_A_80_110 *)p)->unk148 = 0;
+            ((UnkObj_A_80_110 *)p)->unk144 = 0;
         }
     }
     hdr = &arg1->hdr;
@@ -122,15 +108,15 @@ void func_0886789C(Model *arg0, File *arg1, Node *arg2, float arg3, float arg4, 
     }
     idx = hdr->index;
     for (j = 0; j < hdr->count; j++) {
-        arg0->node[j] = &arg2[idx[j]];
+        arg0->unk110[j] = &arg2[idx[j]];
     }
-    arg0->count = *(s32 *)&hdr->count;
+    arg0->unk120 = *(s32 *)&hdr->count;
     mtx_identity(mtx);
     mtx[0] /= arg3;
     mtx[5] /= arg4;
     mtx[10] /= arg5;
-    for (m = 0; m < arg0->count; m++) {
-        func_0886053C(arg0->node[m], mtx);
+    for (m = 0; m < arg0->unk120; m++) {
+        func_0886053C((arg0->unk110[m]), mtx);
     }
 }
 

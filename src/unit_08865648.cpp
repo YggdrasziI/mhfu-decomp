@@ -6,6 +6,7 @@
  * The byte array at 0xBE is indexed with a signed multiply (s32)i * 64:
  * with the unsigned counter the compiler steps it as a pointer.
  */
+#include "unk_model.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -25,7 +26,7 @@ extern "C" {
 extern s32 func_08865C88(UnkObj_A *, s32);
 extern void func_088652DC(UnkObj_A *);
 extern void func_08863B70(UnkObj_A_80 *, void *, char *);
-extern void func_0885F9A0(s32, s32, s32, s32);
+extern void func_0885F9A0(UnkObj_A_80_110 *, char *, s32, s32);
 extern s32 func_088637C4(UnkObj_A_80 *);
 
 static inline void vadd_t(float *src, float *dst) {
@@ -49,8 +50,8 @@ void func_08865648(char *arg0) {
     for (i = 0; i < *(u16 *)(arg0 + 0x1A2); i++) {
         if (*(s8 *)(arg0 + (s32)i * 64 + 0xBE) == 0 && *(u8 *)(arg0 + i + 0x1A8) != 0 &&
             ((Obj *)arg0)->vfunc_20(*(u16 *)(arg0 + i * 2 + 0x1B8)) != 0) {
-            func_0885F9A0(*(s32 *)(arg0 + 0x190),
-                          ((Obj *)arg0)->vfunc_20(*(u16 *)(arg0 + i * 2 + 0x1B8)), i, 1);
+            func_0885F9A0((UnkObj_A_80_110 *)*(UnkObj_A_80_110 **)(arg0 + 0x190),
+                          (char *)((Obj *)arg0)->vfunc_20(*(u16 *)(arg0 + i * 2 + 0x1B8)), i, 1);
         }
     }
     func_088637C4((UnkObj_A_80 *)(arg0 + 0x80));

@@ -12,6 +12,8 @@
  * blocks (notes/COMPILER.md, "VFPU in asm blocks").
  */
 
+#include "unk_model.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -29,26 +31,12 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Bone {
-    char pad0[0x10];
-    Mtx unk10;
-    Mtx unk50;
-    Mtx unk90;
-    char padD0[0x46];
-    u16 unk116;
-    char pad118[0x30];
-    struct Bone *unk148;
-    struct Bone *unk14C;
-    Mtx unk150;
-    char pad190[0xC0];
-} Bone;
-
 extern "C" {
 
 extern s16 *D_089B78A0[];
 
-void func_088D3B94(char *arg0, Bone *arg1, Bone *arg2, s16 arg3);
-void func_088D3DBC(char *arg0, Bone *arg1, Bone *arg2, s16 arg3, Mtx *arg4);
+void func_088D3B94(char *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3);
+void func_088D3DBC(char *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3, Mtx *arg4);
 
 static inline void vec_sub(Vec *dst, float *a, float *b) {
     asm {
@@ -201,7 +189,7 @@ s32 func_088D3ADC(float *arg0, float *arg1, float *arg2, float *arg3, float arg4
     return 1;
 }
 
-void func_088D3B94(char *arg0, Bone *arg1, Bone *arg2, s16 arg3) {
+void func_088D3B94(char *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3) {
     Mtx tmp;
     s16 *tbl;
     s16 v;
@@ -212,22 +200,22 @@ void func_088D3B94(char *arg0, Bone *arg1, Bone *arg2, s16 arg3) {
         if (arg1->unk116 >= 11) {
             return;
         }
-        mtx_mul(&arg1->unk50, &arg1->unk10, &arg1->unk90);
+        mtx_mul((Mtx *)arg1->unk50, (Mtx *)arg1->unk10, (Mtx *)arg1->unk90);
     } else {
         v = tbl[arg1->unk116];
         if (v > 0) {
-            p = &arg2[v & 0x3F].unk90;
+            p = (Mtx *)arg2[v & 0x3F].unk90;
             if (v < 0x40) {
                 mtx_copy(&tmp, p);
             } else {
-                mtx_copy(&tmp, &arg1->unk90);
-                mtx_mul3(&tmp, &arg1->unk150, p);
+                mtx_copy(&tmp, (Mtx *)arg1->unk90);
+                mtx_mul3(&tmp, (Mtx *)arg1->unk150[0].unk0, p);
             }
         } else {
             mtx_identity(&tmp);
-            vec_copy(&tmp.m[12], &arg1->unk90.m[12]);
+            vec_copy(&tmp.m[12], &arg1->unk90[12]);
         }
-        mtx_mul_ref(&arg1->unk50, &arg1->unk10, tmp);
+        mtx_mul_ref((Mtx *)arg1->unk50, (Mtx *)arg1->unk10, tmp);
     }
     if (arg1->unk14C != 0) {
         func_088D3B94(arg0, arg1->unk14C, arg2, arg3);
@@ -237,7 +225,7 @@ void func_088D3B94(char *arg0, Bone *arg1, Bone *arg2, s16 arg3) {
     }
 }
 
-void func_088D3DBC(char *arg0, Bone *arg1, Bone *arg2, s16 arg3, Mtx *arg4) {
+void func_088D3DBC(char *arg0, UnkObj_A_80_110 *arg1, UnkObj_A_80_110 *arg2, s16 arg3, Mtx *arg4) {
     Mtx tmp;
     s16 *tbl;
     s16 v;
@@ -246,15 +234,15 @@ void func_088D3DBC(char *arg0, Bone *arg1, Bone *arg2, s16 arg3, Mtx *arg4) {
     v = tbl[arg1->unk116];
     if (v > 0) {
         if (v < 0x40) {
-            mtx_copy(&tmp, &arg2[v].unk90);
+            mtx_copy(&tmp, (Mtx *)arg2[v].unk90);
         } else {
-            mtx_mul(&tmp, &arg1->unk150, arg4);
+            mtx_mul(&tmp, (Mtx *)arg1->unk150[0].unk0, arg4);
         }
     } else {
         mtx_identity(&tmp);
-        vec_copy(&tmp.m[12], &arg1->unk90.m[12]);
+        vec_copy(&tmp.m[12], &arg1->unk90[12]);
     }
-    mtx_mul_ref(&arg1->unk50, &arg1->unk10, tmp);
+    mtx_mul_ref((Mtx *)arg1->unk50, (Mtx *)arg1->unk10, tmp);
     /* The first child gets the local matrix, the second one the caller's. */
     if (arg1->unk14C != 0) {
         func_088D3DBC(arg0, arg1->unk14C, arg2, arg3, &tmp);

@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
+
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -25,8 +27,8 @@ typedef struct Header {
 extern s32 D_089A5C44[];
 extern f32 func_088630D0(void *arg0, Entry *arg1, void *arg2, f32 arg3);
 
-s32 func_08863198(char *arg0, char *arg1, u32 arg2, char *arg3) {
-    Header *hdr = *(Header **)(arg0 + 0x64);
+s32 func_08863198(UnkObj_A_80_110_150 *arg0, float *arg1, u32 arg2, short *arg3) {
+    Header *hdr = (Header *)arg0->unk64;
     Entry *e;
     u32 i;
     f32 *dst;
@@ -36,14 +38,14 @@ s32 func_08863198(char *arg0, char *arg1, u32 arg2, char *arg3) {
         e = (Entry *)(hdr + 1);
         for (i = 0; i < hdr->unk4; i++) {
             idx = D_089A5C44[e->unk0];
-            dst = (f32 *)(arg1 + idx * 4);
-            *dst = func_088630D0(arg0, e, arg3 + idx * 2, (f32)arg2);
+            dst = arg1 + idx;
+            *dst = func_088630D0(arg0, e, arg3 + idx, (f32)arg2);
             if (e->unk0 & 0x38) {
                 *dst *= 0.0003834952f;
             } else {
                 *dst *= 0.0625f;
             }
-            hdr = *(Header **)(arg0 + 0x64);
+            hdr = (Header *)arg0->unk64;
             e = (Entry *)((char *)e + e->unk8);
         }
     }

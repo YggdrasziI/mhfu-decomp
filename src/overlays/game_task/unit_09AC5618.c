@@ -14,7 +14,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern char *func_0886421C(UnkObj_A_80 *, int);
+extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, int);
 
 static inline void mtx_copy(char *dst, char *src) {
     asm {
@@ -29,16 +29,16 @@ static inline void mtx_copy(char *dst, char *src) {
     }
 }
 
-static inline void node_copy(char *dst, char *src) {
-    mtx_copy(dst + 0x90, src + 0x90);
+static inline void node_copy(UnkObj_A_80_110 *dst, UnkObj_A_80_110 *src) {
+    mtx_copy((char *)dst->unk90, (char *)src->unk90);
 }
 
 void func_09AC5618_game_task(Unk09AC46B0 *arg0) {
     char *s0 = (char *)&arg0->unk80;
-    char *r;
-    char *o;
+    UnkObj_A_80_110 *r;
+    UnkObj_A_80_110 *o;
 
-    if (((char *)arg0->unk80.unk110[1]) == 0) {
+    if (arg0->unk80.unk110[1] == 0) {
         return;
     }
     switch (arg0->unk1E8) {
@@ -59,11 +59,11 @@ void func_09AC5618_game_task(Unk09AC46B0 *arg0) {
         r = func_0886421C((UnkObj_A_80 *)s0, 0x2B);
         break;
     }
-    o = *(char **)(s0 + 0x114);
+    o = ((UnkObj_A_80 *)s0)->unk110[1];
     node_copy(o, r);
-    o += 0x250;
+    o++;
     node_copy(o, r);
-    o += 0x250;
-    r += 0x250;
+    o++;
+    r++;
     node_copy(o, r);
 }

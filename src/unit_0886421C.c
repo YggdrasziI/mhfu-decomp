@@ -5,6 +5,6 @@
 
 #include "unk_objects.h"
 
-char *func_0886421C(UnkObj_A_80 *o, int i) {
-    return o->unk110[0] + i * 0x250;
+UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *o, int i) {
+    return &o->unk110[0][i];
 }

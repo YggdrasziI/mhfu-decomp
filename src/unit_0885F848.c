@@ -9,58 +9,48 @@
  * arg2 stored at 0x1B4 (or 0x234 when arg4 is set), then the record pointer
  * advances by the record's size word at +8. */
 
+#include "unk_model.h"
+
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct Node {
-    char pad0[0x114];
-    u16 id;
-    char pad116[0x144 - 0x116];
-    struct Node *parent;
-    struct Node *next;
-    struct Node *child;
-    char pad150[0x80];
-    char a[0x80];
-    char b[0x80];
-} Node;
-
-void func_0885F848(s32 arg0, Node *n, char *arg2, s32 arg3, s32 arg4) {
-    Node *root;
+void func_0885F848(UnkObj_A_80_110 *arg0, UnkObj_A_80_110 *n, char *arg2, s32 arg3, s32 arg4) {
+    UnkObj_A_80_110 *root;
     char *p;
-    Node *s;
-    char *q;
+    UnkObj_A_80_110 *s;
+    UnkObj_A_80_110_150 *q;
 
     p = arg2 + 0x14;
     root = n;
 top:
-    if (n->id == arg3 || arg3 == -1) {
+    if (n->unk114 == arg3 || arg3 == -1) {
         if (arg4 == 0) {
-            q = (char *)n + 0x150;
+            q = &n->unk150[0];
         } else {
-            q = (char *)n + 0x1D0;
+            q = &n->unk150[1];
         }
-        *(char **)(q + 0x64) = p;
+        q->unk64 = p;
         p += *(s32 *)(p + 8);
-        if (n->child != 0) {
-            n = n->child;
+        if (n->unk14C != 0) {
+            n = n->unk14C;
             goto top;
         }
     }
-    if (n->next != 0 && n != root) {
-        n = n->next;
+    if (n->unk148 != 0 && n != root) {
+        n = n->unk148;
         goto top;
     }
     while (n != root) {
-        s = n->next;
+        s = n->unk148;
         if (s != 0) {
             do {
                 n = s;
-                if (s->id == arg3 || arg3 == -1) {
+                if (s->unk114 == arg3 || arg3 == -1) {
                     goto top;
                 }
-                s = s->next;
+                s = s->unk148;
             } while (s != 0);
         }
-        n = n->parent;
+        n = n->unk144;
     }
 }

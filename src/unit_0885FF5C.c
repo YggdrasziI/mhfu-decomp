@@ -9,14 +9,16 @@
  * (e, arg1, f, f) the call loads a1 first and the `jal` slot stays empty.
  */
 
+#include "unk_model.h"
+
 typedef int s32;
 typedef float f32;
 
-extern int func_0885F928(int, int, int);
-extern void func_0885FC9C(s32 arg0, f32 arg2, f32 arg3, s32 arg1);
+extern UnkObj_A_80_110 *func_0885F928(UnkObj_A_80_110 *, UnkObj_A_80_110 *, s32);
+extern void func_0885FC9C(UnkObj_A_80_110 * arg0, f32 arg2, f32 arg3, s32 arg1);
 
-void func_0885FF5C(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
-    s32 e;
+void func_0885FF5C(UnkObj_A_80_110 *arg0, s32 arg1, f32 arg2, f32 arg3) {
+    UnkObj_A_80_110 *e;
 
     e = func_0885F928(arg0, arg0, arg1);
     if (e != 0) {

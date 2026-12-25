@@ -12,7 +12,7 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 extern f32 func_09AD84C0(UnkObj_A *self);
-extern char *func_0886421C(UnkObj_A_80 *, s32);
+extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 
 static inline void mtx_identity(f32 *dst) {
     asm {
@@ -110,7 +110,7 @@ static inline void rot_z(f32 *m, f32 ang) {
 void func_09D2C780_em20(Unk09AC46B0 *p) {
     char *w;
     f32 m[16] __attribute__((aligned(16)));
-    char *node;
+    UnkObj_A_80_110 *node;
 
     switch (p->unk1E8) {
     case 6:
@@ -134,27 +134,27 @@ void func_09D2C780_em20(Unk09AC46B0 *p) {
 
     mtx_identity(m);
     node = func_0886421C(&p->unk80, 0x25);
-    m[12] = *(f32 *)(node + 0x180);
-    m[13] = *(f32 *)(node + 0x184);
-    m[14] = *(f32 *)(node + 0x188);
+    m[12] = node->unk150[0].unk0[12];
+    m[13] = node->unk150[0].unk0[13];
+    m[14] = node->unk150[0].unk0[14];
     rot_x(m, -1.3089969f + 0.04363323f * (f32)*(u8 *)(w + 0x34));
-    mtx_copy((f32 *)(func_0886421C(&p->unk80, 0x25) + 0x150), m);
+    mtx_copy((f32 *)func_0886421C(&p->unk80, 0x25)->unk150[0].unk0, m);
 
     mtx_identity(m);
     node = func_0886421C(&p->unk80, 0x26);
-    m[12] = *(f32 *)(node + 0x180);
-    m[13] = *(f32 *)(node + 0x184);
-    m[14] = *(f32 *)(node + 0x188);
+    m[12] = node->unk150[0].unk0[12];
+    m[13] = node->unk150[0].unk0[13];
+    m[14] = node->unk150[0].unk0[14];
     rot_y(m, 0.5235988f - 0.017453292f * (f32)*(u8 *)(w + 0x34));
     rot_z(m, 0.87266469f - 0.072722055f * (f32)*(u8 *)(w + 0x34));
-    mtx_copy((f32 *)(func_0886421C(&p->unk80, 0x26) + 0x150), m);
+    mtx_copy((f32 *)func_0886421C(&p->unk80, 0x26)->unk150[0].unk0, m);
 
     mtx_identity(m);
     node = func_0886421C(&p->unk80, 0x27);
-    m[12] = *(f32 *)(node + 0x180);
-    m[13] = *(f32 *)(node + 0x184);
-    m[14] = *(f32 *)(node + 0x188);
+    m[12] = node->unk150[0].unk0[12];
+    m[13] = node->unk150[0].unk0[13];
+    m[14] = node->unk150[0].unk0[14];
     rot_y(m, -0.5235988f + 0.017453292f * (f32)*(u8 *)(w + 0x34));
     rot_z(m, -0.87266469f + 0.072722055f * (f32)*(u8 *)(w + 0x34));
-    mtx_copy((f32 *)(func_0886421C(&p->unk80, 0x27) + 0x150), m);
+    mtx_copy((f32 *)func_0886421C(&p->unk80, 0x27)->unk150[0].unk0, m);
 }

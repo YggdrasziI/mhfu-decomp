@@ -41,12 +41,6 @@ struct Child {
     Vec pos;            /* 0x10 */
 };
 
-struct Bone {
-    char pad00[0xD0];
-    Mtx m;              /* 0xD0 */
-    char pad110[0x250 - 0x110];
-};
-
 struct Key {
     u32 t;              /* 0x00 */
     s32 v;              /* 0x04 */
@@ -185,7 +179,7 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 void func_09CAFFA0_game_sub(Obj *o) {
     Vec v;
     Key *p;
-    Bone *b;
+    UnkObj_A_80_110 *b;
     u16 f;
 
     if (++o->unk38 > o->h94 || flag8(o) == 1 || (u8)!flag2(o) == 0) {
@@ -217,8 +211,8 @@ void func_09CAFFA0_game_sub(Obj *o) {
         }
         if (o->h60 & 0x1000) {
             vec_add(&v, &o->vD0, &v);
-            b = ((Bone *)((UnkObj_A *)o->unkC)->unk80.unk110[0]);
-            vec_xform(&b[o->h96].m, &v, &v);
+            b = ((UnkObj_A_80_110 *)((UnkObj_A *)o->unkC)->unk80.unk110[0]);
+            vec_xform((Mtx *)b[o->h96].unkD0, &v, &v);
         }
         if (o->h90 & 0x40) {
             if (o->h60 & 4) {

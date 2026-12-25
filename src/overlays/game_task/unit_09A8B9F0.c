@@ -22,5 +22,5 @@ static inline void mtx_copy(char *dst, char *src) {
 }
 
 void func_09A8B9F0_game_task(UnkObj_A *arg0) {
-    mtx_copy((char *)arg0 + 0x1170, ((char *)arg0->unk80.unk110[0]) + 0x20F0);
+    mtx_copy((char *)arg0 + 0x1170, (char *)arg0->unk80.unk110[0][14].unk90);
 }

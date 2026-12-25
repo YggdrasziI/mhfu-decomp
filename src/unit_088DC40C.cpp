@@ -15,6 +15,7 @@
  * reduced); the last loop has its own counter.
  */
 
+#include "unk_model.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -39,38 +40,26 @@ struct Block {
     u32 unk50;
 };
 
-struct Node {
-    char pad0[0x250];
-};
-
-struct Model {
-    char pad0[0x110];
-    Node *node[4];
-    u16 count;
-    u16 unk122;
-    s32 total;
-};
-
 extern "C" {
 
-extern char *func_08860758(s32, Node *);
-extern void func_0886005C(Node *, Block *);
-extern void func_0886053C(Node *, float *);
+extern char *func_08860758(s32, UnkObj_A_80_110 *);
+extern void func_0886005C(UnkObj_A_80_110 *, Block *);
+extern void func_0886053C(UnkObj_A_80_110 *, float *);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
 extern void func_088642FC(UnkObj_A_80 *);
-extern Block *func_088DC6E8(Node *, Block *);
-extern void func_088DC6F4(Node *, Node *);
-extern void func_088DC6FC(Node *, Node *);
-extern void func_088DC704(Node *, Node *);
-extern Block *func_088DC70C(Node *, Header *);
-extern Header *func_088DC718(Node *, char *);
+extern Block *func_088DC6E8(UnkObj_A_80_110 *, Block *);
+extern void func_088DC6F4(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
+extern void func_088DC6FC(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
+extern void func_088DC704(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
+extern Block *func_088DC70C(UnkObj_A_80_110 *, Header *);
+extern Header *func_088DC718(UnkObj_A_80_110 *, char *);
 extern char *func_088DC720(char *);
 extern s32 func_088DC748(char *);
 
 void func_088DC6D0(float *m);
 
-s32 func_088DC40C(Model *arg0, Node *arg1, char *arg2, float arg3, float arg4, float arg5) {
+s32 func_088DC40C(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
     char *p;
@@ -83,11 +72,11 @@ s32 func_088DC40C(Model *arg0, Node *arg1, char *arg2, float arg3, float arg4, f
     s32 m;
 
     if (arg0 != 0) {
-        func_088642FC((UnkObj_A_80 *)arg0);
+        func_088642FC(arg0);
         n = func_088DC748(arg2);
-        arg0->total = n;
+        arg0->unk124 = n;
         for (i = 0; i < n; i++) {
-            p = func_08860758(sizeof(Node), (Node *)((char *) arg1 + i * sizeof(Node)));
+            p = func_08860758(sizeof(UnkObj_A_80_110), (UnkObj_A_80_110 *)((char *) arg1 + i * sizeof(UnkObj_A_80_110)));
             if (p != 0) {
                 func_088DC720(p);
             }
@@ -113,18 +102,18 @@ s32 func_088DC40C(Model *arg0, Node *arg1, char *arg2, float arg3, float arg4, f
         }
         idx = hdr->index;
         for (j = 0; j < hdr->count; j++) {
-            arg0->node[j] = &arg1[idx[j]];
+            arg0->unk110[j] = &arg1[idx[j]];
         }
-        arg0->count = hdr->count;
+        arg0->unk120 = hdr->count;
         func_088DC6D0(mtx);
         mtx[0] /= arg3;
         mtx[5] /= arg4;
         mtx[10] /= arg5;
-        for (m = 0; m < arg0->count; m++) {
-            func_0886053C(arg0->node[m], mtx);
+        for (m = 0; m < arg0->unk120; m++) {
+            func_0886053C((arg0->unk110[m]), mtx);
         }
-        func_088640F8((UnkObj_A_80 *)arg0, 0, 1.0f, 1.0f, 1.0f);
-        func_088641C0((UnkObj_A_80 *)arg0);
+        func_088640F8(arg0, 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0(arg0);
         return 1;
     }
     return 0;

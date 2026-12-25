@@ -41,11 +41,11 @@ void func_09AC58D0_game_task(Unk09AC46B0 *p) {
 
     if (st == 7 || st == 0x32 || st == 0x37 || st == 0x3A || st == 0x48) {
         if ((s32)((p->unk638 & 0x8000) != 0) != 0) {
-            n = *(s16 *)(q + 0x124);
+            n = *(s16 *)&((UnkObj_A_80 *)q)->unk124;
             i = 0;
             if (n > 0) {
                 do {
-                    mtx_copy(((char *)p->unk80.unk110[0]) + i * 0x250 + 0xD0,
+                    mtx_copy((char *)&p->unk80.unk110[0][i].unkD0,
                              (char *)D_09C121B0_game_task + i * 0x40 + 0x210);
                     i++;
                 } while (i < n);

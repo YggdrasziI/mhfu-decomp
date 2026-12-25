@@ -1,3 +1,4 @@
+#include "unk_model.h"
 #include "unk_nodes.h"
 #include "unk_draw.h"
 #pragma optimize_for_size off
@@ -24,17 +25,9 @@ typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
 
-struct Bone {
-    virtual void v0();
-    virtual void v1(Mtx *, Mtx *, f32, f32, f32);
-    char pad4[0x14C];
-    Mtx m;
-    char pad190[0xC0];
-};
-
 typedef struct Mdl {
     char pad0[0x110];
-    Bone *bones;
+    UnkObj_A_80_110 *bones;
 } Mdl;
 
 typedef struct Obj : Unk09D19760_19030_0 {
@@ -53,7 +46,7 @@ extern u8 D_09D53951_em75;
 extern u8 D_09D53952_em75;
 
 extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
-extern void func_08860648(Bone *);
+extern void func_08860648(UnkObj_A_80_110 *);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -113,19 +106,19 @@ void func_09D21D58_em75(Obj *o) {
     func_08862BB8(o->unk2C, 0, o->alpha);
     for (i = 0; i < 2; i++) {
         if (o->on[i] != 0) {
-            Bone *p = &((Mdl *)o->unk34)->bones[3];
-            Bone *b = p;
+            UnkObj_A_80_110 *p = &((Mdl *)o->unk34)->bones[3];
+            UnkObj_A_80_110 *b = p;
             s32 j;
 
             vec_zero(&v);
             for (j = 0; j < 20; j++) {
                 vec_sub(&v, &o->pts[i][j], &v);
-                mtx_trans(&p->m, v.x, v.y, v.z);
+                mtx_trans((Mtx *)p->unk150[0].unk0, v.x, v.y, v.z);
                 vec_copy(&v, &o->pts[i][j]);
                 p++;
             }
-            b->v1(&m, &m, 1.0f, 1.0f, 1.0f);
-            func_08860648(b);
+            b->vfunc_0C(m.m, m.m, 1.0f, 1.0f, 1.0f);
+            func_08860648((UnkObj_A_80_110 *)b);
             func_0886477C(o->unk2C, o->unk34, o->unk30, 0);
         }
     }

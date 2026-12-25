@@ -3,20 +3,22 @@
  * Bounds (hypothesis): 3 small functions between code still in assembly.
  */
 
+#include "unk_model.h"
+
 typedef float f32;
 
-void func_088606D0(char *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *(f32 *)(arg0 + 0x190) = fparg0;
-    *(f32 *)(arg0 + 0x194) = fparg1;
-    *(f32 *)(arg0 + 0x198) = fparg2;
+void func_088606D0(UnkObj_A_80_110 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    arg0->unk150[0].unk40[0] = fparg0;
+    arg0->unk150[0].unk40[1] = fparg1;
+    arg0->unk150[0].unk40[2] = fparg2;
 }
 
-void func_088606E0(char *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
-    *(f32 *)(arg0 + 0x190) = (f32) (*(f32 *)(arg0 + 0x190) + fparg0);
-    *(f32 *)(arg0 + 0x194) = (f32) (*(f32 *)(arg0 + 0x194) + fparg1);
-    *(f32 *)(arg0 + 0x198) = (f32) (*(f32 *)(arg0 + 0x198) + fparg2);
+void func_088606E0(UnkObj_A_80_110 *arg0, f32 fparg0, f32 fparg1, f32 fparg2) {
+    arg0->unk150[0].unk40[0] = (f32) (arg0->unk150[0].unk40[0] + fparg0);
+    arg0->unk150[0].unk40[1] = (f32) (arg0->unk150[0].unk40[1] + fparg1);
+    arg0->unk150[0].unk40[2] = (f32) (arg0->unk150[0].unk40[2] + fparg2);
 }
 
-void func_08860708(char *arg0, f32 fparg0) {
-    *(f32 *)(arg0 + 0x198) = fparg0;
+void func_08860708(UnkObj_A_80_110 *arg0, f32 fparg0) {
+    arg0->unk150[0].unk40[2] = fparg0;
 }

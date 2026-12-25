@@ -78,6 +78,42 @@ typedef struct UnkObj_A_70 {
     char pad9[0x7];
 } UnkObj_A_70;
 
+/* A pose of a node; 0x80 bytes: func_088632D8 makes the matrix from the nine values, func_08863198 reads them from the keys */
+typedef struct UnkObj_A_80_110_150 {
+    /* 0x0 */ float unk0[16];
+    /* 0x40 */ float unk40[9]; /* scale, angles, position */
+    /* 0x64 */ char *unk64; /* keys of the animation */
+    char pad68[0x4];
+    /* 0x6C */ short unk6C[9]; /* last key used, one for each value */
+    char pad7E[0x2];
+} UnkObj_A_80_110_150;
+
+/* A node of the skeleton; 0x250 bytes (filled by func_0886005C). The four matrices are used by func_0886053C and func_08860648. */
+typedef struct UnkObj_A_80_110 {
+#ifdef __cplusplus
+    virtual void vfunc_08();
+    virtual void vfunc_0C(float *, float *, float, float, float); /* func_08860328: makes unk90 and unkD0, then the same for the child and the next */
+#else
+    /* 0x0 */ void *unk0; /* table of virtual functions, D_089BAB08 */
+#endif
+    char pad4[0xC];
+    /* 0x10 */ float unk10[16];
+    /* 0x50 */ float unk50[16]; /* sent to the display list by func_0886477C */
+    /* 0x90 */ float unk90[16];
+    /* 0xD0 */ float unkD0[16];
+    /* 0x110 */ short unk110;
+    char pad112[0x2];
+    /* 0x114 */ unsigned short unk114; /* track of the animation that moves it */
+    /* 0x116 */ unsigned short unk116;
+    /* 0x118 */ int unk118;
+    char pad11C[0x4];
+    /* 0x120 */ float unk120[9]; /* scale, angles, position of the file */
+    /* 0x144 */ struct UnkObj_A_80_110 *unk144; /* parent */
+    /* 0x148 */ struct UnkObj_A_80_110 *unk148; /* next */
+    /* 0x14C */ struct UnkObj_A_80_110 *unk14C; /* first child */
+    /* 0x150 */ UnkObj_A_80_110_150 unk150[2]; /* the pose, and the one it is mixed with */
+} UnkObj_A_80_110;
+
 /* One track of the state of an animation; 0x40 bytes (role read from func_08863E70 and func_08864348). */
 typedef struct UnkObj_A_80_10 {
     /* 0x0 */ float unk0; /* current time */
@@ -103,10 +139,10 @@ typedef struct UnkObj_A_80 {
     /* 0x0 */ void *unk0; /* table of virtual functions */
     char pad4[0xC];
     /* 0x10 */ UnkObj_A_80_10 unk10[4];
-    /* 0x110 */ char *unk110[4]; /* nodes; 0x250 bytes each (func_0886421C) */
+    /* 0x110 */ UnkObj_A_80_110 *unk110[4]; /* the nodes */
     /* 0x120 */ unsigned short unk120; /* number of them */
     /* 0x122 */ unsigned short unk122; /* number of tracks */
-    char pad124[0x4];
+    /* 0x124 */ int unk124; /* number of nodes in all (func_088DC40C) */
     /* 0x128 */ unsigned char unk128[4];
     char pad12C[0x4];
     /* 0x130 */ unsigned short unk130[4];

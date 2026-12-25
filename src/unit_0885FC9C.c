@@ -3,23 +3,11 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
+
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Node {
-    char pad0[0x114];
-    u16 id;
-    char pad116[0x144 - 0x116];
-    struct Node *parent;
-    struct Node *next;
-    struct Node *child;
-    char a[0x40];
-    f32 pa[3];
-    char pad19C[0x80 - 0x4C];
-    char b[0x40];
-    f32 pb[3];
-} Node;
 
 extern void func_0885FE44(char *m, f32 *x, f32 *y);
 
@@ -57,40 +45,40 @@ static inline void blend(char *m1, char *m0, f32 *o1, f32 *o0, f32 s, f32 t) {
     }
 }
 
-void func_0885FC9C(Node *root, f32 s, f32 t, s32 id) {
-    Node *n;
-    Node *q;
+void func_0885FC9C(UnkObj_A_80_110 *root, f32 s, f32 t, s32 id) {
+    UnkObj_A_80_110 *n;
+    UnkObj_A_80_110 *q;
     f32 y[4] __attribute__((aligned(16)));
     f32 x[4] __attribute__((aligned(16)));
 
     n = root;
 top:
-    if (n->id == id || id == -1) {
-        n->pa[0] = n->pa[0] * s + n->pb[0] * t;
-        n->pa[1] = n->pa[1] * s + n->pb[1] * t;
-        n->pa[2] = n->pa[2] * s + n->pb[2] * t;
-        blend(n->b, n->a, y, x, s, t);
-        func_0885FE44(n->a, x, y);
-        if (n->child != 0) {
-            n = n->child;
+    if (n->unk114 == id || id == -1) {
+        n->unk150[0].unk40[0] = n->unk150[0].unk40[0] * s + n->unk150[1].unk40[0] * t;
+        n->unk150[0].unk40[1] = n->unk150[0].unk40[1] * s + n->unk150[1].unk40[1] * t;
+        n->unk150[0].unk40[2] = n->unk150[0].unk40[2] * s + n->unk150[1].unk40[2] * t;
+        blend((char *)n->unk150[1].unk0, (char *)n->unk150[0].unk0, y, x, s, t);
+        func_0885FE44((char *)n->unk150[0].unk0, x, y);
+        if (n->unk14C != 0) {
+            n = n->unk14C;
             goto top;
         }
     }
-    if (n->next != 0 && n != root) {
-        n = n->next;
+    if (n->unk148 != 0 && n != root) {
+        n = n->unk148;
         goto top;
     }
     while (n != root) {
-        q = n->next;
+        q = n->unk148;
         if (q != 0) {
             do {
                 n = q;
-                if (q->id == id || id == -1) {
+                if (q->unk114 == id || id == -1) {
                     goto top;
                 }
-                q = q->next;
+                q = q->unk148;
             } while (q != 0);
         }
-        n = n->parent;
+        n = n->unk144;
     }
 }

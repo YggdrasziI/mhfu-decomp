@@ -18,6 +18,7 @@
  */
 
 
+#include "unk_model.h"
 #include "unk_objects.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -40,32 +41,20 @@ struct Block {
     u32 unk50;
 };
 
-struct Node {
-    char pad0[0x250];
-};
-
-struct Model {
-    char pad0[0x110];
-    Node *node[4];
-    u16 count;
-    u16 unk122;
-    s32 total;
-};
-
 extern "C" {
 
-extern char *func_08860758(s32, Node *);
-extern void func_0886005C(Node *, Block *);
-extern void func_0886053C(Node *, float *);
+extern char *func_08860758(s32, UnkObj_A_80_110 *);
+extern void func_0886005C(UnkObj_A_80_110 *, Block *);
+extern void func_0886053C(UnkObj_A_80_110 *, float *);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
 extern void func_088642FC(UnkObj_A_80 *);
-extern Block *func_09AB42C8_game_task(Node *, Block *);
-extern void func_09AB42D8_game_task(Node *, Node *);
-extern void func_09AB42E0_game_task(Node *, Node *);
-extern void func_09AB42E8_game_task(Node *, Node *);
-extern Block *func_09AB42F0_game_task(Node *, Header *);
-extern Header *func_09AB4300_game_task(Node *, char *);
+extern Block *func_09AB42C8_game_task(UnkObj_A_80_110 *, Block *);
+extern void func_09AB42D8_game_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
+extern void func_09AB42E0_game_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
+extern void func_09AB42E8_game_task(UnkObj_A_80_110 *, UnkObj_A_80_110 *);
+extern Block *func_09AB42F0_game_task(UnkObj_A_80_110 *, Header *);
+extern Header *func_09AB4300_game_task(UnkObj_A_80_110 *, char *);
 extern char *func_09AB4308_game_task(char *);
 extern char *func_09AB4630_game_task(char *);
 extern s32 func_09AB4340_game_task(char *);
@@ -74,7 +63,7 @@ static void func_09AB42B0_game_task(float *m);
 
 #pragma optimize_for_size off
 
-s32 func_09AB3FE8_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, float arg4, float arg5) {
+s32 func_09AB3FE8_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
     char *p;
@@ -87,11 +76,11 @@ s32 func_09AB3FE8_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, flo
     s32 m;
 
     if (arg0 != 0) {
-        func_088642FC((UnkObj_A_80 *)arg0);
+        func_088642FC(arg0);
         n = func_09AB4340_game_task(arg2);
-        arg0->total = n;
+        arg0->unk124 = n;
         for (i = 0; i < n; i++) {
-            p = func_08860758(sizeof(Node), (Node *)((char *) arg1 + i * sizeof(Node)));
+            p = func_08860758(sizeof(UnkObj_A_80_110), (UnkObj_A_80_110 *)((char *) arg1 + i * sizeof(UnkObj_A_80_110)));
             if (p != 0) {
                 func_09AB4308_game_task(p);
             }
@@ -117,18 +106,18 @@ s32 func_09AB3FE8_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, flo
         }
         idx = hdr->index;
         for (j = 0; j < hdr->count; j++) {
-            arg0->node[j] = &arg1[idx[j]];
+            arg0->unk110[j] = &arg1[idx[j]];
         }
-        arg0->count = hdr->count;
+        arg0->unk120 = hdr->count;
         func_09AB42B0_game_task(mtx);
         mtx[0] /= arg3;
         mtx[5] /= arg4;
         mtx[10] /= arg5;
-        for (m = 0; m < arg0->count; m++) {
-            func_0886053C(arg0->node[m], mtx);
+        for (m = 0; m < arg0->unk120; m++) {
+            func_0886053C((arg0->unk110[m]), mtx);
         }
-        func_088640F8((UnkObj_A_80 *)arg0, 0, 1.0f, 1.0f, 1.0f);
-        func_088641C0((UnkObj_A_80 *)arg0);
+        func_088640F8(arg0, 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0(arg0);
         return 1;
     }
     return 0;
@@ -146,27 +135,27 @@ static void func_09AB42B0_game_task(float *m) {
     }
 }
 
-Block *func_09AB42C8_game_task(Node *a, Block *b) {
+Block *func_09AB42C8_game_task(UnkObj_A_80_110 *a, Block *b) {
     return (Block *)((char *)b + *(s32 *)((char *)b + 0x8));
 }
 
-void func_09AB42D8_game_task(Node *self, Node *value) {
-    *(Node **)((char *)self + 0x148) = value;
+void func_09AB42D8_game_task(UnkObj_A_80_110 *self, UnkObj_A_80_110 *value) {
+    *(UnkObj_A_80_110 **)((char *)self + 0x148) = value;
 }
 
-void func_09AB42E0_game_task(Node *obj, Node *value) {
-    *(Node **)((char *)obj + 0x14C) = value;
+void func_09AB42E0_game_task(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
+    *(UnkObj_A_80_110 **)((char *)obj + 0x14C) = value;
 }
 
-void func_09AB42E8_game_task(Node *obj, Node *value) {
-    *(Node **)((char *)obj + 0x144) = value;
+void func_09AB42E8_game_task(UnkObj_A_80_110 *obj, UnkObj_A_80_110 *value) {
+    *(UnkObj_A_80_110 **)((char *)obj + 0x144) = value;
 }
 
-Block *func_09AB42F0_game_task(Node *a, Header *b) {
+Block *func_09AB42F0_game_task(UnkObj_A_80_110 *a, Header *b) {
     return (Block *)((char *)b + *(s32 *)((char *)b + 0x8));
 }
 
-Header *func_09AB4300_game_task(Node *obj, char *p) {
+Header *func_09AB4300_game_task(UnkObj_A_80_110 *obj, char *p) {
     return (Header *)(p + 0xC);
 }
 
@@ -195,7 +184,7 @@ s32 func_09AB4340_game_task(char *arg0) {
 
 #pragma optimize_for_size off
 
-s32 func_09AB4368_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, float arg4, float arg5) {
+s32 func_09AB4368_game_task(UnkObj_A_80 *arg0, UnkObj_A_80_110 *arg1, char *arg2, float arg3, float arg4, float arg5) {
     float mtx[16];
     s32 i;
     char *p;
@@ -208,11 +197,11 @@ s32 func_09AB4368_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, flo
     s32 m;
 
     if (arg0 != 0) {
-        func_088642FC((UnkObj_A_80 *)arg0);
+        func_088642FC(arg0);
         n = func_09AB4340_game_task(arg2);
-        arg0->total = n;
+        arg0->unk124 = n;
         for (i = 0; i < n; i++) {
-            p = func_08860758(sizeof(Node), (Node *)((char *) arg1 + i * sizeof(Node)));
+            p = func_08860758(sizeof(UnkObj_A_80_110), (UnkObj_A_80_110 *)((char *) arg1 + i * sizeof(UnkObj_A_80_110)));
             if (p != 0) {
                 func_09AB4630_game_task(p);
             }
@@ -238,18 +227,18 @@ s32 func_09AB4368_game_task(Model *arg0, Node *arg1, char *arg2, float arg3, flo
         }
         idx = hdr->index;
         for (j = 0; j < hdr->count; j++) {
-            arg0->node[j] = &arg1[idx[j]];
+            arg0->unk110[j] = &arg1[idx[j]];
         }
-        arg0->count = hdr->count;
+        arg0->unk120 = hdr->count;
         func_09AB42B0_game_task(mtx);
         mtx[0] /= arg3;
         mtx[5] /= arg4;
         mtx[10] /= arg5;
-        for (m = 0; m < arg0->count; m++) {
-            func_0886053C(arg0->node[m], mtx);
+        for (m = 0; m < arg0->unk120; m++) {
+            func_0886053C((arg0->unk110[m]), mtx);
         }
-        func_088640F8((UnkObj_A_80 *)arg0, 0, 1.0f, 1.0f, 1.0f);
-        func_088641C0((UnkObj_A_80 *)arg0);
+        func_088640F8(arg0, 0, 1.0f, 1.0f, 1.0f);
+        func_088641C0(arg0);
         return 1;
     }
     return 0;

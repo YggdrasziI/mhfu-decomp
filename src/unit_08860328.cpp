@@ -3,17 +3,14 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
+
 typedef int s32;
 typedef float f32;
 
 typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
-
-struct Node {
-    virtual void vfunc_08();
-    virtual void vfunc_0C(Mtx *a, Mtx *b, f32 x, f32 y, f32 z);
-};
 
 extern "C" {
 
@@ -27,21 +24,21 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-void func_08860328(char *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f32 z) {
+void func_08860328(UnkObj_A_80_110 *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f32 z) {
     Mtx tmp;
     Mtx *m;
     Mtx *r;
     Mtx *o;
-    Node *n;
+    UnkObj_A_80_110 *n;
     f32 sx;
     f32 sy;
     f32 sz;
 
 
-    sx = *(f32 *)(arg0 + 0x190) * x;
-    sy = *(f32 *)(arg0 + 0x194) * y;
-    sz = *(f32 *)(arg0 + 0x198) * z;
-    m = (Mtx *)(arg0 + 0x90);
+    sx = arg0->unk150[0].unk40[0] * x;
+    sy = arg0->unk150[0].unk40[1] * y;
+    sz = arg0->unk150[0].unk40[2] * z;
+    m = (Mtx *)arg0->unk90;
     mtx_identity(m);
     m->m[0] = sx;
     m->m[5] = sy;
@@ -50,10 +47,10 @@ void func_08860328(char *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f32 z) {
     tmp.m[0] = 1.0f / x;
     tmp.m[5] = 1.0f / y;
     tmp.m[10] = 1.0f / z;
-    tmp.m[12] = *(f32 *)(arg0 + 0x180);
-    tmp.m[13] = *(f32 *)(arg0 + 0x184);
-    tmp.m[14] = *(f32 *)(arg0 + 0x188);
-    r = (Mtx *)(arg0 + 0x150);
+    tmp.m[12] = arg0->unk150[0].unk0[12];
+    tmp.m[13] = arg0->unk150[0].unk0[13];
+    tmp.m[14] = arg0->unk150[0].unk0[14];
+    r = (Mtx *)arg0->unk150[0].unk0;
     asm {
         lv.q C100, 0(m)
         lv.q C110, 0x10(m)
@@ -88,7 +85,7 @@ void func_08860328(char *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f32 z) {
         sv.q C020, 0x20(m)
         sv.q C030, 0x30(m)
     }
-    o = (Mtx *)(arg0 + 0xD0);
+    o = (Mtx *)arg0->unkD0;
     asm {
         lv.q C100, 0(arg1)
         lv.q C110, 0x10(arg1)
@@ -119,13 +116,13 @@ void func_08860328(char *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f32 z) {
         sv.q C020, 0x20(m)
         sv.q C030, 0x30(m)
     }
-    n = *(Node **)(arg0 + 0x14C);
+    n = arg0->unk14C;
     if (n != 0) {
-        n->vfunc_0C(o, m, sx, sy, sz);
+        n->vfunc_0C(o->m, m->m, sx, sy, sz);
     }
-    n = *(Node **)(arg0 + 0x148);
+    n = arg0->unk148;
     if (n != 0) {
-        n->vfunc_0C(arg1, arg2, x, y, z);
+        n->vfunc_0C(arg1->m, arg2->m, x, y, z);
     }
 }
 

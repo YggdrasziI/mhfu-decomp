@@ -39,7 +39,7 @@ extern s16 D_09D30406_em20[][4];
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_0886421C(UnkObj_A_80 *, s32);
+extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 extern void func_09B64908(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09ACD390(UnkObj_A *, s32, Vec *, f32);
 extern void func_09C75500(Vec *, u8, Unk09AC46B0 *, f32);
@@ -593,11 +593,11 @@ void func_09D29200_em20(Unk09AC46B0 *p) {
         if (s->b4B) {
             s->b38 = 1;
             if (func_08864348(40.0f, &p->unk80, 0)) {
-                char *m = func_0886421C(&p->unk80, 0x23);
+                UnkObj_A_80_110 *m = func_0886421C(&p->unk80, 0x23);
                 Vec v;
-                v.x = *(f32 *)(m + 0x100);
-                v.y = *(f32 *)(m + 0x104);
-                v.z = *(f32 *)(m + 0x108);
+                v.x = m->unkD0[12];
+                v.y = m->unkD0[13];
+                v.z = m->unkD0[14];
                 func_09C75500(&v, 5, p, 1.0f);
                 func_09B64908(D_09C18FD0, p, 0x16);
             }

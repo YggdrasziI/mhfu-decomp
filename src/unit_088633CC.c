@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
+
 #pragma optimize_for_size off
 #pragma opt_unroll_loops off
 typedef int s32;
@@ -102,7 +104,7 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void func_088633CC(char *arg0, f32 arg4, f32 *arg1, f32 *arg2, float *arg3, char *arg5) {
+void func_088633CC(UnkObj_A_80_110_150 *arg0, f32 arg4, f32 *arg1, f32 *arg2, float *arg3, short *arg5) {
     Header *hdr;
     u32 i;
     Entry *e;
@@ -123,20 +125,20 @@ void func_088633CC(char *arg0, f32 arg4, f32 *arg1, f32 *arg2, float *arg3, char
         s += 3;
         d += 3;
     }
-    hdr = *(Header **)(arg0 + 0x64);
+    hdr = (Header *)arg0->unk64;
     if (hdr != 0) {
         e = (Entry *)(hdr + 1);
         if ((hdr->unk0 & 0x1FF) != 0)
         for (i = 0; i < hdr->unk4; i++) {
             idx = D_089A5C44[e->unk0];
-            dst = (f32 *)((char *)arg2 + idx * 4);
-            *dst = func_088630D0(arg0, arg4, e, arg5 + idx * 2);
+            dst = arg2 + idx;
+            *dst = func_088630D0(arg0, arg4, e, arg5 + idx);
             if (e->unk0 & 0x38) {
                 *dst *= 0.0003834952f;
             } else {
                 *dst *= 0.0625f;
             }
-            hdr = *(Header **)(arg0 + 0x64);
+            hdr = (Header *)arg0->unk64;
             e = (Entry *)((char *)e + e->unk8);
         }
     }

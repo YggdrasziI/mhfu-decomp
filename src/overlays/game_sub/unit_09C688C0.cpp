@@ -15,6 +15,7 @@
  * it; the group byte is kept as an `s32`. Field and helper names are
  * hypotheses read from the code.
  */
+#include "unk_model.h"
 #include "unk_nodes.h"
 #include "unk_pad.h"
 #include "unk_draw.h"
@@ -31,16 +32,11 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
-typedef struct Bone {
-    virtual void vfunc_08();
-    virtual void vfunc_0C(Mtx *, Mtx *, f32, f32, f32);
-} Bone;
-
 typedef struct Part { char pad0[0x10]; } Part;
 
 typedef struct Mdl {
     char pad0[0x114];
-    Bone *unk114;
+    UnkObj_A_80_110 *unk114;
 } Mdl;
 
 typedef struct Model {
@@ -85,7 +81,7 @@ void func_08860A78(Unk08A62C58 *, Model *);
 void func_08860EC0(Unk08A62C58 *, Model *);
 void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
-void func_08860648(Bone *);
+void func_08860648(UnkObj_A_80_110 *);
 void func_08862BB8(UnkObj_A_50 *, u16, u8);
 void func_0884CDE4(Unk089CBFFC *, Mtx *);
 void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -241,7 +237,7 @@ void func_09C688C0_game_sub(Obj *o, Obj2 *arg1) {
     Mdl *mdl;
     s32 grp;
     char *p70;
-    Bone *bones;
+    UnkObj_A_80_110 *bones;
     Vec pos;
     Mtx world;
     Mtx scl;
@@ -283,7 +279,7 @@ void func_09C688C0_game_sub(Obj *o, Obj2 *arg1) {
     mtx_mul3(&world, &world, &scl);
 end:
     mtx_identity(&ident);
-    bones->vfunc_0C(&world, &ident, 1.0f, 1.0f, 1.0f);
+    bones->vfunc_0C(world.m, ident.m, 1.0f, 1.0f, 1.0f);
     func_08860648(bones);
     if (((Model *)o->unkC)->b230 != 0xFF) {
         *D_089CC000 = 0xDF000032;
