@@ -4,8 +4,10 @@
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_lists.h"
+
+#pragma exceptions off
 #pragma optimize_for_size off
 /* unit_09D50CD8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D50CD8_em75.
@@ -126,8 +128,6 @@ extern u8 func_09C3E040(Unk09D1A060 *, Vec *, Vec *, Vec *);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
-extern char *func_09B67158(s32, char *);
-extern char **func_09D4F970_em75(char **);
 extern void func_09D4FA60_em75(Obj *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(Unk08A62D8C *, f32);
@@ -202,13 +202,10 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
     return &g->unk19A20[i];
 }
 
-static inline char *make(char *mem) {
-    char *p;
+static inline Unk089BF4C4 *make(char *mem) {
+    Unk089BF4C4 *p;
     memset(mem, 0, 0x150);
-    p = func_09B67158(0x150, mem);
-    if (p != 0) {
-        p = (char *)func_09D4F970_em75((char **)p);
-    }
+    p = new (mem) Unk089BF4C4;
     return p;
 }
 

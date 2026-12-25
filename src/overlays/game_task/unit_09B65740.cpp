@@ -3,7 +3,9 @@
  * Same code as func_09B62F08_game_task (src/overlays/game_task/unit_09B62F08.c) with other symbols.
  */
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
+
+#pragma exceptions off
 
 /* func_09B65740_game_task: if the entity passes func_08865BAC, allocates a
  * 0xE0-byte block from the heap at D_09C18FD0 + 0x5000, clears it, builds an
@@ -19,8 +21,6 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
-extern char *func_09B67158_game_task(s32, char *);
-extern char *func_09D1A200(char *);
 extern void func_09D1A298(char *, char *, s32);
 void func_09B65740_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *ent, s32 arg2);
 }
@@ -34,10 +34,7 @@ void func_09B65740_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *ent, s32 arg2) {
         if (mem != 0) {
             char *q;
             memset(mem, 0, 0xE0);
-            q = func_09B67158_game_task(0xE0, mem);
-            if (q != 0) {
-                q = func_09D1A200(q);
-            }
+            q = (char *)new (mem) Unk089BEDC4;
             p = q;
         } else {
             p = 0;

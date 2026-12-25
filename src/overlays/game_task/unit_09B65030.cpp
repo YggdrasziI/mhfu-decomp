@@ -2,7 +2,9 @@
  * Bounds (hypothesis): one function, func_09B65030_game_task.
  */
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
+
+#pragma exceptions off
 
 /* func_09B65030_game_task: if func_08865BAC(arg1) holds, for each of two
  * indices fetches a record with func_09B8BB40_game_task and, on success,
@@ -20,21 +22,16 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
-extern char *func_09B67158_game_task(s32, char *);
 extern u8 func_09B8BB40_game_task(Unk09AC46B0 *, void *, s16);
-extern char *func_09B89268_game_task(Unk09C18FD0_502C *);
 extern void func_09B899C8_game_task(Unk09C18FD0_502C *, Unk09AC46B0 *, void *, s32, u8);
 void func_09B65030_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *arg1);
 }
 
 static inline char *make(char *mem) {
-    char *p;
+    Unk089BD6A4 *p;
     memset(mem, 0, 0xF0);
-    p = func_09B67158_game_task(0xF0, mem);
-    if (p != 0) {
-        p = func_09B89268_game_task((Unk09C18FD0_502C *)p);
-    }
-    return p;
+    p = new (mem) Unk089BD6A4;
+    return (char *)p;
 }
 
 void func_09B65030_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *arg1) {

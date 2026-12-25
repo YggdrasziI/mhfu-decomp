@@ -8,6 +8,9 @@
 #include "unk_sound.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
+
+#pragma exceptions off
 
 typedef int s32;
 typedef short s16;
@@ -24,7 +27,6 @@ struct Obj {
 };
 
 extern "C" {
-extern char D_089BAFB8;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -34,11 +36,9 @@ extern Unk09B23690 *D_09B23690_lobby_task;
 extern void memset(void *, s32, s32);
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
-extern char *func_08864544(s32, char *);
 extern void func_08867B34(Unk08A62C5C *, char *, u8);
 extern void func_08868778(Unk08A62C5C *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern char *func_088CE05C(Unk088CE05C *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);
 extern void func_09A7D2D8_lobby_task(Unk09B23690 *, u8, u16, u8);
@@ -47,14 +47,12 @@ extern void func_09AB5558_lobby_task(char *, s32);
 extern void func_09AB7428_lobby_task(char *);
 }
 
-static inline char *make(Unk08A62C5C *g, char *mem, s32 size, char *vt) {
-    char *p;
+/* An object of the class T made in the heap of D_08A62C5C: the block is freed if there is no object. */
+template <class T> static inline T *make(Unk08A62C5C *g, char *mem) {
+    T *p;
 
-    memset(mem, 0, size);
-    if ((p = func_08864544(size, mem)) != 0) {
-        func_088CE05C((Unk088CE05C *)p);
-        *(char **)p = vt;
-    }
+    memset(mem, 0, sizeof(T));
+    p = new (mem) T;
     if (p == 0) {
         func_08859C40(&g->unk80000, mem);
     }
@@ -72,15 +70,15 @@ extern "C" void func_09A60C80_lobby_task(Unk09B22D70_12B10 *arg0, u16 pad) {
         }
         arg0->unk38 = 1;
         if (((char *)arg0->unk34) == 0) {
-            char *r;
+            Unk089BAFB8 *r;
             Unk08A62C5C *g = D_08A62C5C;
-            char *mem = func_08859B44(&g->unk80000, 0x1110, 0x10);
+            char *mem = func_08859B44(&g->unk80000, sizeof(Unk089BAFB8), 0x10);
             if (mem != 0) {
-                r = make(g, mem, 0x1110, &D_089BAFB8);
+                r = make<Unk089BAFB8>(g, mem);
             } else {
                 r = 0;
             }
-            *(char **)&arg0->unk34 = r;
+            *(Unk089BAFB8 **)&arg0->unk34 = r;
         }
         (((Obj *)arg0->unk34))->v10();
         n = *(u16 *)&arg0->unk18;

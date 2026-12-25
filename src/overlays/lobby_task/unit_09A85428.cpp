@@ -4,6 +4,9 @@
 #include "unk_shop.h"
 #include "unk_models.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
+
+#pragma exceptions off
 
 typedef int s32;
 typedef unsigned int u32;
@@ -22,25 +25,20 @@ struct Obj {
 };
 
 extern "C" {
-extern char D_089BAFB8;
 extern Unk08A62C5C *D_08A62C5C;
 
 extern void memset(void *, s32, s32);
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
-extern char *func_08864544(s32, char *);
-extern char *func_088CE05C(Unk088CE05C *);
 extern void func_09A85AE8_lobby_task(Unk09B23698 *, s32);
 }
 
-static inline char *make(Unk08A62C5C *g, char *mem, s32 size, char *vt) {
-    char *p;
+/* An object of the class T made in the heap of D_08A62C5C: the block is freed if there is no object. */
+template <class T> static inline T *make(Unk08A62C5C *g, char *mem) {
+    T *p;
 
-    memset(mem, 0, size);
-    if ((p = func_08864544(size, mem)) != 0) {
-        func_088CE05C((Unk088CE05C *)p);
-        *(char **)p = vt;
-    }
+    memset(mem, 0, sizeof(T));
+    p = new (mem) T;
     if (p == 0) {
         func_08859C40(&g->unk80000, mem);
     }
@@ -48,16 +46,15 @@ static inline char *make(Unk08A62C5C *g, char *mem, s32 size, char *vt) {
 }
 
 extern "C" void func_09A85428_lobby_task(Unk09B23698 *arg0) {
-    char *r;
+    Unk089BAFB8 *r;
     Unk08A62C5C *g = D_08A62C5C;
-    char *mem = func_08859B44(&g->unk80000, 0x1110, 0x10);
-
+    char *mem = func_08859B44(&g->unk80000, sizeof(Unk089BAFB8), 0x10);
     if (mem != 0) {
-        r = make(g, mem, 0x1110, &D_089BAFB8);
+        r = make<Unk089BAFB8>(g, mem);
     } else {
         r = 0;
     }
-    *(char **)((char *)arg0 + 0x9E0C) = r;
+    *(Unk089BAFB8 **)((char *)arg0 + 0x9E0C) = r;
     ((Obj *)r)->v10();
     func_09A85AE8_lobby_task(arg0, 1);
 }

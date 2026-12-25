@@ -21,6 +21,7 @@ __dt__8UnkObj_AFv func_088644E8
 __vt__8UnkObj_A D_089BAB44 extern
 __dt__11Unk088CE05CFv func_088CE208
 __vt__11Unk088CE05C D_089BADAC extern
+__ct__11Unk09A652A0Fv func_09A652A0_game_task
 __dt__11Unk09A652A0Fv func_09A652D8_game_task
 __vt__11Unk09A652A0 D_089BB2AC extern
 __dt__11Unk089BBE7CFv func_09AB46F0_game_task
@@ -93,6 +94,7 @@ __dt__11Unk089BCF38Fv func_09B5B510_game_task
 __vt__11Unk089BCF38 D_089BCF38 extern
 __dt__11Unk089BD034Fv func_09B60E90_game_task
 __vt__11Unk089BD034 D_089BD034 extern
+__ct__11Unk09AC46B0Fv func_09AC46B0_game_task
 __dt__11Unk09AC46B0Fv func_09AC4700_game_task
 __vt__11Unk09AC46B0 D_089BBF78 extern
 __ct__13Unk09A4F060_0Fv func_088C7814
@@ -1509,16 +1511,20 @@ __vt__11Unk089CB9B0 D_089CB9B0 extern
 __ct__11Unk089CB9B0Fv func_09D63080_stage266
 __dl__11Unk089CB9B0FPv func_09D631B8_stage266
 # other classes (unk_classes.h)
+__ct__11Unk089BAE28Fv func_088DCF3C
 __dt__11Unk089BAE28Fv func_088DCF70
 __vt__11Unk089BAE28 D_089BAE28 extern
 __dt__11Unk089BAEFCFv func_09A66B88_edit_task
 __vt__11Unk089BAEFC D_089BAEFC extern
+__ct__11Unk089BB330Fv func_09A72C50_game_task
 __dt__11Unk089BB330Fv func_09A72C88_game_task
 __vt__11Unk089BB330 D_089BB330 extern
 __dt__11Unk089BAFB8Fv func_09A60998_lobby_task
 __vt__11Unk089BAFB8 D_089BAFB8 extern
+__ct__11Unk089BAF3CFv func_09AA9218_lobby_task
 __dt__11Unk089BAF3CFv func_09AA9250_lobby_task
 __vt__11Unk089BAF3C D_089BAF3C extern
+__ct__11Unk089BB034Fv func_09AB82B0_lobby_task
 __dt__11Unk089BB034Fv func_09AB82F0_lobby_task
 __vt__11Unk089BB034 D_089BB034 extern
 __dt__11Unk089BAB98Fv func_0884B010 extern

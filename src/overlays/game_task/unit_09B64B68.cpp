@@ -3,7 +3,9 @@
  * Bounds (hypothesis): one function, func_09B64B68_game_task.
  */
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
+
+#pragma exceptions off
 
 /* func_09B64B68_game_task: if func_08865BAC accepts arg1, allocates 0xE0
  * bytes (func_08859B44 on D_09C18FD0_game_task + 0x5000), clears them,
@@ -19,21 +21,16 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void *memset(void *, s32, unsigned int);
-extern char *func_09B67158_game_task(s32, char *);
-extern char *func_09D2A548(char *);
 extern void func_09D2A5E0(char *, Unk09AC46B0 *, s32);
 void func_09B64B68_game_task(Unk09C18FD0 *self, Unk09AC46B0 *ent, s32 arg);
 }
 
 static inline char *make(char *mem) {
-    char *p;
+    Unk089BEA90 *p;
 
     memset(mem, 0, 0xE0);
-    p = func_09B67158_game_task(0xE0, mem);
-    if (p != 0) {
-        p = func_09D2A548(p);
-    }
-    return p;
+    p = new (mem) Unk089BEA90;
+    return (char *)p;
 }
 
 void func_09B64B68_game_task(Unk09C18FD0 *self, Unk09AC46B0 *ent, s32 arg) {

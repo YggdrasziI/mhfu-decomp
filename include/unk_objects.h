@@ -63,6 +63,7 @@ typedef struct Unk09AC46B0_57C {
  * functions of the table where nothing calls them. */
 #ifdef __cplusplus
 struct Unk09AC46B0 : public UnkObj_A {
+    Unk09AC46B0(); /* func_09AC46B0_game_task */
     /* func_09AC4700_game_task */ virtual ~Unk09AC46B0();
 #include "unk_obj_v_c.inc"
 #include "unk_obj_c.inc"
@@ -172,6 +173,7 @@ typedef struct Unk09A652A0_13F0 {
  * Unk088CE05C (lobby_task, 0x1110 bytes and more) have other fields from 0x10F0. */
 #ifdef __cplusplus
 struct Unk09A652A0 : public Unk088CE05C {
+    Unk09A652A0(); /* func_09A652A0_game_task */
     /* func_09A652D8_game_task */ virtual ~Unk09A652A0();
 #include "unk_obj_d.inc"
 };

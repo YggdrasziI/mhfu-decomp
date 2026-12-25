@@ -10,6 +10,9 @@
 #include "unk_sound.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_classes.h"
+
+#pragma exceptions off
 
 /* Loading step (state at +0x1C): creates the two models (+0x60, +0x64) as their
  * files arrive, waits for the fade, then sets the next step at +0x4. */
@@ -47,7 +50,6 @@ extern Unk08A62C58 *D_08A62C58;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0D0 *D_09A4F0D0;
-extern char D_089BAEFC;
 extern s32 D_09A66C00_edit_task[];
 
 extern void memset(void *, s32, s32);
@@ -56,13 +58,11 @@ extern void func_0884B284(Unk089CBFFC *);
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void func_08860A04(Unk08A62C58 *, s32);
-extern char *func_08864440(UnkObj_A *);
-extern char *func_08864544(s32, char *);
 extern void func_088664F8(Unk08A62C5C *);
 extern void func_08866C04(Unk08A62C5C *, s32, s32);
 extern void func_0886691C(Unk08A62C5C *, s32 *);
 extern s32 func_08866DC8(Unk08A62C5C *, s32, s32);
-extern s32 func_088676D8(Unk08A62C5C *, char *, s32);
+extern s32 func_088676D8(Unk08A62C5C *, UnkObj_A *, s32);
 extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern void func_088B97A0(Unk089CC434 *);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
@@ -82,25 +82,23 @@ static inline bool busy(void) {
     return 1;
 }
 
-static inline char *make(Unk08A62C5C *g, char *mem, s32 size, char *vt) {
-    char *p;
+/* An object of the class T made in the heap of D_08A62C5C: the block is freed if there is no object. */
+template <class T> static inline T *make(Unk08A62C5C *g, char *mem) {
+    T *p;
 
-    memset(mem, 0, size);
-    if ((p = func_08864544(size, mem)) != 0) {
-        func_08864440((UnkObj_A *)p);
-        *(char **)p = vt;
-    }
+    memset(mem, 0, sizeof(T));
+    p = new (mem) T;
     if (p == 0) {
         func_08859C40(&g->unk80000, mem);
     }
     return p;
 }
 
-static inline char *alloc_make(s32 size, char *vt) {
+template <class T> static inline T *alloc_make() {
     Unk08A62C5C *g = D_08A62C5C;
-    char *mem = func_08859B44(&g->unk80000, size, 0x10);
+    char *mem = func_08859B44(&g->unk80000, sizeof(T), 0x10);
 
-    return mem != 0 ? make(g, mem, size, vt) : 0;
+    return mem != 0 ? make<T>(g, mem) : 0;
 }
 
 static inline char *entry(Unk09A4F0D0 *t, s32 i) {
@@ -129,13 +127,13 @@ extern "C" void func_09A5F6E0_edit_task(char *arg0) {
         s32 n = (u8)(STATE(arg0) - 2);
 
         if ((u8)func_08866DC8(D_08A62C5C, n, n) == 1) {
-            char *obj = alloc_make(0x490, &D_089BAEFC);
+            Unk089BAEFC *obj = alloc_make<Unk089BAEFC>();
 
-            ((char **)(arg0 + 0x60))[(u8)n] = obj;
+            ((Unk089BAEFC **)(arg0 + 0x60))[(u8)n] = obj;
             ((Obj *)obj)->v10();
-            *(u8 *)(obj + 0x480) = n;
+            *(u8 *)((char *)obj + 0x480) = n;
             func_088676D8(D_08A62C5C, obj, n);
-            *(char **)(obj + 0x1AC) = entry(D_09A4F0D0, 7);
+            *(char **)((char *)obj + 0x1AC) = entry(D_09A4F0D0, 7);
             n = n == 0 ? 1 : 0x32B;
             ((Obj *)obj)->v24(n, ((Obj *)obj)->v20(n), -1);
             STATE(arg0)++;

@@ -9,32 +9,42 @@
 #ifdef __cplusplus
 /* table D_089BAE28 */
 struct Unk089BAE28 : public Unk088CE05C {
+    Unk089BAE28(); /* func_088DCF3C */
     /* func_088DCF70 */ virtual ~Unk089BAE28();
 };
 
 /* table D_089BAEFC */
 struct Unk089BAEFC : public UnkObj_A {
     /* func_09A66B88_edit_task */ virtual ~Unk089BAEFC();
+    /* 0x460 */ char pad460[0x30];
 };
 
 /* table D_089BB330 */
 struct Unk089BB330 : public Unk09A652A0 {
+    Unk089BB330(); /* func_09A72C50_game_task */
     /* func_09A72C88_game_task */ virtual ~Unk089BB330();
 };
 
 /* table D_089BAFB8 */
 struct Unk089BAFB8 : public Unk088CE05C {
     /* func_09A60998_lobby_task */ virtual ~Unk089BAFB8();
+    /* 0x10F0 */ char pad10F0[0x20];
 };
 
 /* table D_089BAF3C */
 struct Unk089BAF3C : public Unk088CE05C {
+    Unk089BAF3C(); /* func_09AA9218_lobby_task */
     /* func_09AA9250_lobby_task */ virtual ~Unk089BAF3C();
+    /* 0x10F0 */ char pad10F0[0x30];
 };
 
 /* table D_089BB034 */
 struct Unk089BB034 : public UnkObj_A {
+    Unk089BB034(); /* func_09AB82B0_lobby_task */
     /* func_09AB82F0_lobby_task */ virtual ~Unk089BB034();
+    /* 0x460 */ char pad460[0x21];
+    /* 0x481 */ unsigned char unk481;
+    /* 0x482 */ char pad482[0x8E];
 };
 
 /* table D_089BAB98 */

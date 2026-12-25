@@ -1,7 +1,9 @@
 /* unit_09C2EBA0: 0x09C2EBA0-0x09C2ED18, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C2EBA0_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
+
+#pragma exceptions off
 
 /* func_09C2EBA0_game_sub: allocates a 0x2D0-byte object from the pool at
  * D_09D19760_game_sub + 0x19004, clears and constructs it (vtable-like word
@@ -21,32 +23,24 @@ typedef void (Unk09D19760_19030_0::*PMF2)(s32); /* distinct type: keeps the two
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
-extern char D_089BDE40[];
 extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern void memset(void *, s32, s32);
-extern char *func_09C56EC8_game_sub(s32, char *);
-extern void * func_09C56E00_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C56EB8_game_sub(Unk09D19760_19030_0 *, UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *);
 }
 
 static inline char *alloc_obj(void) {
     Unk09D19760 *base = D_09D19760_game_sub;
     char *mem = func_08859B44(&base->unk19004, 0x2D0, 0x10);
-    char *o;
+    Unk089BDE40 *o;
 
     if (mem != 0) {
         memset(mem, 0, 0x2D0);
-        if ((o = func_09C56EC8_game_sub(0x2D0, mem)) != 0) {
-            func_09C56E00_game_sub((Unk09D19760_19030_0 *)o);
-            *(char **)o = D_089BDE40;
-            *(PMF *)(o + 0xB0) = 0;
-            *(PMF2 *)(o + 0xBC) = 0;
-        }
+        o = new (mem) Unk089BDE40;
         if (o == 0) {
             func_08859C40(&base->unk19004, mem);
         }
-        return o;
+        return (char *)o;
     }
     return 0;
 }

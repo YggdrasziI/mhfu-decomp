@@ -2575,7 +2575,7 @@ segments:
       - [0xDB348, c, unit_088DCD94]
       - [0xDB3A0, cpp, unit_088DCDEC]
       - [0xDB4A0, c, unit_088DCEEC]
-      - [0xDB4F0, c, unit_088DCF3C]
+      - [0xDB4F0, cpp, unit_088DCF3C]
       - [0xDB524, cpp, unit_088DCF70]
       - [0xDB580, cpp, unit_088DCFCC]
       - [0xDB818, c, unit_088DD264]

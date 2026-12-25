@@ -5,7 +5,9 @@
 #include "unk_village.h"
 #include "unk_stage.h"
 #include "unk_game.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
+#pragma exceptions off
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -18,15 +20,8 @@ typedef int s32;
  * that func_09ADC478_lobby_task accepts. Each one is appended to list 7 of
  * D_08A62C5C and to the group. */
 
-struct Obj {
-    virtual void v08(s32);
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-};
-
-#define NEXT(o) (*(Obj **)((char *)(o) + 0x1C4))
-#define PREV(o) (*(Obj **)((char *)(o) + 0x1C8))
+#define NEXT(o) (*(UnkObj_A **)((char *)(o) + 0x1C4))
+#define PREV(o) (*(UnkObj_A **)((char *)(o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *)(o) + 0x1C0))
 #define HEAD(g, k) ((g)->head[k])
 #define TAIL(g, k) ((g)->tail[k])
@@ -34,8 +29,8 @@ struct Obj {
 struct Heap {
     char pad0[0x80000];
     char alloc[0x28];
-    Obj *head[15];
-    Obj *tail[15];
+    UnkObj_A *head[15];
+    UnkObj_A *tail[15];
     s32 count;
 };
 
@@ -54,33 +49,28 @@ extern Entry *D_09B0AD68_lobby_task[];
 extern u8 D_09B0AD80_lobby_task[];
 
 extern int memset(void *, s32, s32);
-extern Obj *func_08859B44(void *, s32, s32);
-extern void func_08859C40(void *, Obj *);
-extern Obj *func_08864544(s32, Obj *);
+extern UnkObj_A *func_08859B44(void *, s32, s32);
+extern void func_08859C40(void *, UnkObj_A *);
 extern u16 func_088C722C(Unk09A4F060 *, s32, u16);
 extern s32 func_09C1B318(Unk09CFB898 *);
 extern u8 func_09C1B3A0(Unk09CFB898 *);
 extern u8 func_09C1B3E8(Unk09CFB898 *, s32);
 extern u16 func_09C1B480(s32, s32);
-extern Obj *func_09AB82B0_lobby_task(Obj *);
-extern void func_09ABE4E0_lobby_task(Obj *, s32);
-extern void func_09ADB350_lobby_task(Unk09B23A98 *, Obj *);
+extern void func_09ABE4E0_lobby_task(UnkObj_A *, s32);
+extern void func_09ADB350_lobby_task(Unk09B23A98 *, UnkObj_A *);
 extern u8 func_09ADC478_lobby_task(Unk09B23A98 *, s32, u16);
 
 }
 
-#define CREATE(var, size, ctor) \
+#define CREATE(var, size, T) \
     { \
-        Obj *v; \
-        Obj *r; \
+        T *v; \
+        T *r; \
         Heap *g = D_08A62C5C; \
-        Obj *tmp = func_08859B44(g->alloc, size, 0x10); \
+        UnkObj_A *tmp = func_08859B44(g->alloc, size, 0x10); \
         if (tmp != 0) { \
             memset(tmp, 0, size); \
-            v = func_08864544(size, tmp); \
-            if (v != 0) { \
-                v = ctor(v); \
-            } \
+            v = new (tmp) T; \
             if (v == 0) { \
                 func_08859C40(g->alloc, tmp); \
             } \
@@ -91,7 +81,7 @@ extern u8 func_09ADC478_lobby_task(Unk09B23A98 *, s32, u16);
         var = r; \
     }
 
-static inline void append(Heap *g, Obj *obj, s32 k) {
+static inline void append(Heap *g, UnkObj_A *obj, s32 k) {
     if (HEAD(g, k) == 0) {
         HEAD(g, k) = obj;
     } else {
@@ -103,28 +93,8 @@ static inline void append(Heap *g, Obj *obj, s32 k) {
     g->count++;
 }
 
-static inline Obj *make(Heap *g, Obj *mem) {
-    Obj *p;
-
-    memset(mem, 0, 0x510);
-    if ((p = func_08864544(0x510, mem)) != 0) {
-        p = func_09AB82B0_lobby_task(p);
-    }
-    if (p == 0) {
-        func_08859C40(g->alloc, mem);
-    }
-    return p;
-}
-
-static inline Obj *create(void) {
-    Heap *g = D_08A62C5C;
-    Obj *mem = func_08859B44(g->alloc, 0x510, 0x10);
-
-    return mem != 0 ? make(g, mem) : 0;
-}
-
 extern "C" void func_09ADBB50_lobby_task(Unk09B23A98 *arg0, u16 arg1) {
-    Obj *obj;
+    Unk089BB034 *obj;
     s32 i;
     s32 n;
     s32 base;
@@ -134,15 +104,15 @@ extern "C" void func_09ADBB50_lobby_task(Unk09B23A98 *arg0, u16 arg1) {
     if (arg1 == 0xD) {
         n = func_09C1B318(D_09CFB898);
         for (i = 0; i < n; i++) {
-            CREATE(obj, 0x510, func_09AB82B0_lobby_task);
+            CREATE(obj, 0x510, Unk089BB034);
             if (obj != 0) {
                 append(D_08A62C5C, obj, 7);
                 func_09ADB350_lobby_task(arg0, obj);
-                *(u16 *)((char *)obj + 0x1E6) = func_09C1B480((s32)D_09CFB898, i);
-                *(u8 *)((char *)obj + 0x481) = func_09C1B3E8(D_09CFB898, i);
-                *(u16 *)((char *)obj + 0x29A) = arg1;
-                obj->v10();
-                obj->v14();
+                obj->unk1E6 = func_09C1B480((s32)D_09CFB898, i);
+                obj->unk481 = func_09C1B3E8(D_09CFB898, i);
+                obj->unk29A = arg1;
+                obj->vfunc_10();
+                obj->vfunc_14();
             }
         }
         if (func_09C1B3A0(D_09CFB898) == 1) {
@@ -157,18 +127,18 @@ extern "C" void func_09ADBB50_lobby_task(Unk09B23A98 *arg0, u16 arg1) {
             }
             for (i = 0; i < 3; i++) {
                 if (D_089CC438->unk4A0.unk6974C[i].unk0 != 0) {
-                    Obj *o;
+                    Unk089BB034 *o;
 
-                    CREATE(o, 0x510, func_09AB82B0_lobby_task);
+                    CREATE(o, 0x510, Unk089BB034);
                     if (o != 0) {
                         append(D_08A62C5C, o, 7);
                         func_09ADB350_lobby_task(arg0, o);
-                        *(u16 *)((char *)o + 0x1E6) = i;
-                        *(u8 *)((char *)o + 0x481) = base + i;
-                        *(u16 *)((char *)o + 0x29A) = arg1;
-                        o->v10();
+                        o->unk1E6 = i;
+                        o->unk481 = base + i;
+                        o->unk29A = arg1;
+                        o->vfunc_10();
                         func_09ABE4E0_lobby_task(o, i);
-                        o->v14();
+                        o->vfunc_14();
                     }
                 }
             }
@@ -179,17 +149,17 @@ extern "C" void func_09ADBB50_lobby_task(Unk09B23A98 *arg0, u16 arg1) {
 
         for (i = 0; i < cnt; i++) {
             if (func_09ADC478_lobby_task(arg0, i, arg1) == 1) {
-                Obj *o;
+                Unk089BB034 *o;
 
-                CREATE(o, 0x510, func_09AB82B0_lobby_task);
+                CREATE(o, 0x510, Unk089BB034);
                 if (o != 0) {
                     append(D_08A62C5C, o, 7);
                     func_09ADB350_lobby_task(arg0, o);
-                    *(u16 *)((char *)o + 0x1E6) = i;
-                    *(u8 *)((char *)o + 0x481) = i;
-                    *(u16 *)((char *)o + 0x29A) = arg1;
-                    o->v10();
-                    o->v14();
+                    o->unk1E6 = i;
+                    o->unk481 = i;
+                    o->unk29A = arg1;
+                    o->vfunc_10();
+                    o->vfunc_14();
                 }
             }
         }
