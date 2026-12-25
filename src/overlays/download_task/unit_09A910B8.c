@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09A910B8_download_task.
  * Position of a row box inside its parent.
  */
+#include "unk_page.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -9,109 +11,11 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-/* Layout box of the page. Field names are read from the code. */
-typedef struct Box {
-    struct Box *parent;   /* 0x00 */
-    char pad4[0x14 - 0x4];
-    s32 unk14;            /* 0x14 */
-    s32 unk18;            /* 0x18 */
-    u8 unk1C;             /* 0x1C */
-    char pad1D[0x20 - 0x1D];
-    u16 w;                /* 0x20 */
-    u16 h;                /* 0x22 */
-    u16 unk24;            /* 0x24 */
-    char pad26[0x2A - 0x26];
-    u16 unk2A;            /* 0x2A */
-    u16 x;                /* 0x2C */
-    u16 y;                /* 0x2E */
-    u16 unk30;            /* 0x30 */
-    u16 unk32;            /* 0x32 */
-    u8 unk34;             /* 0x34 */
-    u8 unk35;             /* 0x35 */
-    u16 unk36;            /* 0x36 */
-    char pad38[0x3A - 0x38];
-    u16 next;             /* 0x3A: index of another box, 0 if none */
-    u16 unk3C;            /* 0x3C */
-    u16 unk3E;            /* 0x3E */
-    u16 unk40;            /* 0x40 */
-    u16 unk42;            /* 0x42 */
-    u16 unk44;            /* 0x44 */
-    char pad46[0x48 - 0x46];
-    u8 unk48;             /* 0x48 */
-    u8 unk49;             /* 0x49 */
-    u8 unk4A;             /* 0x4A: flags, 5 width given, 2 height given */
-    u8 unk4B;             /* 0x4B */
-    u8 unk4C;             /* 0x4C */
-    char pad4D;
-    u8 unk4E;             /* 0x4E: 2 centre, 3 right */
-    u8 unk4F;             /* 0x4F: 2 top, 3 bottom */
-    u8 unk50;             /* 0x50 */
-    u8 unk51;             /* 0x51 */
-    char pad52[0x54 - 0x52];
-    u8 unk54;             /* 0x54 */
-    u8 unk55;             /* 0x55 */
-    char pad56[0x58 - 0x56];
-} Box; /* 0x58 */
+extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
-/* Cursor of the layout. */
-typedef struct Pen {
-    u16 unk0;             /* 0x00 */
-    u16 unk2;             /* 0x02 */
-    u16 unk4;             /* 0x04 */
-    u16 unk6;             /* 0x06 */
-    u16 unk8;             /* 0x08 */
-    u16 unkA;             /* 0x0A */
-    char padC[0xE - 0xC];
-    u16 unkE;             /* 0x0E */
-    u8 unk10;             /* 0x10 */
-} Pen;
-
-/* State of the page layout. */
-typedef struct Layout {
-    char pad0[0x10];
-    u16 unk10;            /* 0x0010 */
-    u16 unk12;            /* 0x0012 */
-    char pad14[0x181 - 0x14];
-    s8 unk181;            /* 0x0181 */
-    char pad182[0x6AC - 0x182];
-    u16 unk6AC;           /* 0x06AC */
-    u16 unk6AE;           /* 0x06AE */
-    u8 unk6B0;            /* 0x06B0 */
-    u8 unk6B1;            /* 0x06B1 */
-    u8 unk6B2;            /* 0x06B2 */
-    u8 unk6B3;            /* 0x06B3 */
-    s32 unk6B4;           /* 0x06B4 */
-    char pad6B8[0x7B8 - 0x6B8];
-    u8 unk7B8;            /* 0x07B8 */
-    char pad7B9[0x9D8 - 0x7B9];
-    u16 unk9D8;           /* 0x09D8 */
-    u16 unk9DA;           /* 0x09DA */
-    u16 unk9DC;           /* 0x09DC */
-    u16 unk9DE;           /* 0x09DE */
-    s32 unk9E0;           /* 0x09E0 */
-    s32 unk9E4;           /* 0x09E4 */
-    char pad9E8[0xAE8 - 0x9E8];
-    u8 unkAE8;            /* 0x0AE8 */
-    char padAE9[0x20A8 - 0xAE9];
-    Box box[1];           /* 0x20A8 */
-    char pad2100[0xCC88 - 0x2100];
-    u8 unkCC88;           /* 0xCC88 */
-    char padCC89[0xCC8C - 0xCC89];
-    u16 cur;              /* 0xCC8C */
-    char padCC8E[0xCCB2 - 0xCC8E];
-    u16 unkCCB2;          /* 0xCCB2 */
-    u16 unkCCB4;          /* 0xCCB4 */
-    char padCCB6[0xCCC4 - 0xCCB6];
-    Pen pen;              /* 0xCCC4 */
-    char padCCD6[0xF645 - 0xCCD6];
-    u8 unkF645;           /* 0xF645 */
-} Layout;
-
-extern Layout *D_09AAE4D0_download_task;
-
-void func_09A910B8_download_task(Box *b, Box *p) {
-    b->x = b->unk35 + (p->x + p->unk30);
-    b->y = b->unk35 + (p->y + p->unk32);
+void func_09A910B8_download_task(Unk09AAE4D0_20A8 *b, Unk09AAE4D0_20A8 *p) {
+    b->unk2C = b->unk35 + (p->unk2C + p->unk30);
+    b->unk2E = b->unk35 + (p->unk2E + p->unk32);
     b->unk30 = 0;
     b->unk32 = 0;
 }

@@ -1,6 +1,8 @@
 /* unit_09A93670: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93670_download_task.
  */
+#include "unk_page.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -44,30 +46,10 @@ typedef struct Node {
     u8 unk51;             /* 0x51 */
 } Node;
 
-/* Width of the page up to one column of a table. */
-typedef struct Column {
-    u8 flags;
-    u16 w;
-} Column;
-
-typedef struct Work {
-    char pad0[0x181];
-    s8 unk181;            /* 0x0181 */
-    char pad182[0xF340 - 0x182];
-    Column colMin[32];    /* 0xF340 */
-    Column colMax[32];    /* 0xF3C0 */
-    Column rowMin[32];    /* 0xF440 */
-    Column rowMax[32];    /* 0xF4C0 */
-    char padF540[0xF642 - 0xF540];
-    u8 unkF642;           /* 0xF642 */
-    char padF643[0xF645 - 0xF643];
-    u8 unkF645;           /* 0xF645 */
-} Work;
-
-extern Work *D_09AAE4D0_download_task;
+extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
 extern void *memset(void *, s32, u32);
-extern void func_09A92E88_download_task(Column *, Column *, s32);
+extern void func_09A92E88_download_task(Unk09AAE4D0_F340 *, Unk09AAE4D0_F340 *, s32);
 extern s32 func_09A932C0_download_task(Node *t, Node **cell, u16 *minW, u16 *maxW, s32 col);
 extern void func_09A93598_download_task(Node *t, Node *c, u16 *minW, u16 *maxW, s32 col);
 
@@ -82,8 +64,8 @@ s32 func_09A93670_download_task(Node *t, s32 *count) {
     *count = 0;
     row = t;
     do {
-        memset(D_09AAE4D0_download_task->rowMin, 0, 0x80);
-        memset(D_09AAE4D0_download_task->rowMax, 0, 0x80);
+        memset(D_09AAE4D0_download_task->unkF440, 0, 0x80);
+        memset(D_09AAE4D0_download_task->unkF4C0, 0, 0x80);
         maxW = 0;
         minW = 0;
         col = 0;
@@ -104,8 +86,8 @@ s32 func_09A93670_download_task(Node *t, s32 *count) {
         if (*count < col) {
             *count = col;
         }
-        func_09A92E88_download_task(D_09AAE4D0_download_task->colMin, D_09AAE4D0_download_task->rowMin, *count);
-        func_09A92E88_download_task(D_09AAE4D0_download_task->colMax, D_09AAE4D0_download_task->rowMax, *count);
+        func_09A92E88_download_task(D_09AAE4D0_download_task->unkF340, D_09AAE4D0_download_task->unkF440, *count);
+        func_09A92E88_download_task(D_09AAE4D0_download_task->unkF3C0, D_09AAE4D0_download_task->unkF4C0, *count);
         row = row->next;
     } while (row != 0);
     return 1;

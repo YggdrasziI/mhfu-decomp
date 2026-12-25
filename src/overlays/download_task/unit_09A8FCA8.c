@@ -1,6 +1,8 @@
 /* unit_09A8FCA8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8FCA8_download_task.
  */
+#include "unk_page.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
@@ -12,72 +14,16 @@ typedef struct Cell {
     u16 h;
 } Cell;
 
-typedef struct Elem {
-    u8 pad0[0x24];
-    u16 x24;
-    u16 x26;
-    u8 pad28[0x14];
-    u16 x3C;
-    u16 x3E;
-    u16 x40;
-    u16 x42;
-    u8 pad44[0x10];
-    u8 x54;
-    u8 x55;
-    u8 pad56[2];
-} Elem;
+extern Unk09AAE4D0 *D_09AAE4D0_download_task;
+extern void func_09A8DBA0_download_task(Cell *, Unk09AAE4D0_CCB2 *);
 
-typedef struct Line {
-    u16 x0;
-    u16 x2;
-    u16 x4;
-    u16 x6;
-    u16 x8;
-    u16 xA;
-    u16 xC;
-    u16 xE;
-    u8 x10;
-} Line;
-
-typedef struct Page {
-    u8 pad0[4];
-    s32 x4;
-    u8 pad8[0xA];
-    u16 x12;
-    u8 pad14[4];
-    s32 len;
-    u8 text[0x15E];
-    u8 x17A;
-    u8 x17B;
-    u16 x17C;
-    u16 x17E;
-    u8 pad180;
-    s8 x181;
-    u16 x182;
-    u8 pad184;
-    u8 x185;
-    u8 pad186[0xF82];
-    Cell cells[1000];
-    Elem elems[500];
-    u8 xCC88;
-    u8 padCC89[3];
-    u16 xCC8C;
-    u8 padCC8E[0x24];
-    Line lines[2];
-    u8 padCCD6[0x296E];
-    u8 xF644;
-} Page;
-
-extern Page *D_09AAE4D0_download_task;
-extern void func_09A8DBA0_download_task(Cell *, Line *);
-
-void func_09A8FCA8_download_task(Cell **cell, Line *ln) {
-    if (D_09AAE4D0_download_task->len != 0) {
-        D_09AAE4D0_download_task->lines[0].xC = ln->x4 - ln->x0;
-        D_09AAE4D0_download_task->text[D_09AAE4D0_download_task->len] = 0;
+void func_09A8FCA8_download_task(Cell **cell, Unk09AAE4D0_CCB2 *ln) {
+    if (D_09AAE4D0_download_task->unk18 != 0) {
+        D_09AAE4D0_download_task->unkCCB2[0].unkC = ln->unk4 - ln->unk0;
+        D_09AAE4D0_download_task->unk1C[D_09AAE4D0_download_task->unk18] = 0;
         func_09A8DBA0_download_task(*cell, ln);
-        ln->x0 = ln->x4;
-        D_09AAE4D0_download_task->len = 0;
-        D_09AAE4D0_download_task->x185 = 0;
+        ln->unk0 = ln->unk4;
+        D_09AAE4D0_download_task->unk18 = 0;
+        D_09AAE4D0_download_task->unk185 = 0;
     }
 }

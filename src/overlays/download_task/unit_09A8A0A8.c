@@ -1,6 +1,8 @@
 /* unit_09A8A0A8: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8A0A8_download_task.
  */
+#include "unk_page.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -8,43 +10,14 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-/* Attributes of the tag being read; the first word depends on the tag. */
-typedef struct Attr {
-    union {
-        s32 color;
-        struct {
-            u16 a;
-            u16 b;
-        } h;
-    } u;                  /* 0x00 */
-    s8 size;              /* 0x04 */
-} Attr;
-
-/* State of the page reader (only the fields used here). */
-typedef struct Reader {
-    char pad0[0x180];
-    u8 state;             /* 0x0180 */
-    char pad181[0x49B - 0x181];
-    char unk49B[0x100];   /* 0x049B */
-    char unk59B[0x100];   /* 0x059B */
-    char unk69B[0x10];    /* 0x069B */
-    u8 unk6AB;            /* 0x06AB */
-    char pad6AC[0x9D8 - 0x6AC];
-    Attr attr;            /* 0x09D8 */
-    char pad9E0[0xF540 - 0x9E0];
-    u8 value[0x100];      /* 0xF540: value of the attribute */
-    char padF640[0xF645 - 0xF640];
-    u8 unkF645;           /* 0xF645 */
-} Reader;
-
-extern Reader *D_09AAE4D0_download_task;
+extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 extern void func_09A8DCE0_download_task(s32);
 extern void func_09A8FE98_download_task(char *, u8);
 
 s32 func_09A8A0A8_download_task(char **src, char *text) {
     func_09A8FE98_download_task(text, 2);
-    D_09AAE4D0_download_task->attr.u.h.a = 4;
-    D_09AAE4D0_download_task->attr.u.h.b = 0;
+    D_09AAE4D0_download_task->unk9D8.unk4.unk0 = 4;
+    D_09AAE4D0_download_task->unk9D8.unk4.unk2 = 0;
     func_09A8DCE0_download_task(0);
     return 0;
 }

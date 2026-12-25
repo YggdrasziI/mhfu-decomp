@@ -1,6 +1,8 @@
 /* unit_09A93A20: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A93A20_download_task.
  */
+#include "unk_page.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -44,27 +46,7 @@ typedef struct Node {
     u8 unk51;             /* 0x51 */
 } Node;
 
-/* Width of the page up to one column of a table. */
-typedef struct Column {
-    u8 flags;
-    u16 w;
-} Column;
-
-typedef struct Work {
-    char pad0[0x181];
-    s8 unk181;            /* 0x0181 */
-    char pad182[0xF340 - 0x182];
-    Column colMin[32];    /* 0xF340 */
-    Column colMax[32];    /* 0xF3C0 */
-    Column rowMin[32];    /* 0xF440 */
-    Column rowMax[32];    /* 0xF4C0 */
-    char padF540[0xF642 - 0xF540];
-    u8 unkF642;           /* 0xF642 */
-    char padF643[0xF645 - 0xF643];
-    u8 unkF645;           /* 0xF645 */
-} Work;
-
-extern Work *D_09AAE4D0_download_task;
+extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
 extern u8 *func_09A90B00_download_task(void);
 extern void func_09A82138_download_task(s32 x, s32 y, s32 x2, s32 y2, s32 a, s32 b, s32 c, u8 *p);

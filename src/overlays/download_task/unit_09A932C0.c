@@ -1,6 +1,8 @@
 /* unit_09A932C0: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A932C0_download_task.
  */
+#include "unk_page.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -44,27 +46,7 @@ typedef struct Node {
     u8 unk51;             /* 0x51 */
 } Node;
 
-/* Width of the page up to one column of a table. */
-typedef struct Column {
-    u8 flags;
-    u16 w;
-} Column;
-
-typedef struct Work {
-    char pad0[0x181];
-    s8 unk181;            /* 0x0181 */
-    char pad182[0xF340 - 0x182];
-    Column colMin[32];    /* 0xF340 */
-    Column colMax[32];    /* 0xF3C0 */
-    Column rowMin[32];    /* 0xF440 */
-    Column rowMax[32];    /* 0xF4C0 */
-    char padF540[0xF642 - 0xF540];
-    u8 unkF642;           /* 0xF642 */
-    char padF643[0xF645 - 0xF643];
-    u8 unkF645;           /* 0xF645 */
-} Work;
-
-extern Work *D_09AAE4D0_download_task;
+extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
 s32 func_09A932C0_download_task(Node *t, Node **cell, u16 *minW, u16 *maxW, s32 col) {
     Node *c = *cell;
@@ -90,10 +72,10 @@ s32 func_09A932C0_download_task(Node *t, Node **cell, u16 *minW, u16 *maxW, s32 
     for (i = 0; i < c->span - 1; i++) {
         *minW += (u16)(mn + (t->unk35 + t->unk34 * 2));
         *maxW += (u16)(mx + (t->unk35 + t->unk34 * 2));
-        D_09AAE4D0_download_task->rowMin[col].w = *minW;
-        D_09AAE4D0_download_task->rowMin[col].flags = 8;
-        D_09AAE4D0_download_task->rowMax[col].w = *maxW;
-        D_09AAE4D0_download_task->rowMax[col].flags = (*cell)->flags | 8;
+        D_09AAE4D0_download_task->unkF440[col].unk2 = *minW;
+        D_09AAE4D0_download_task->unkF440[col].unk0 = 8;
+        D_09AAE4D0_download_task->unkF4C0[col].unk2 = *maxW;
+        D_09AAE4D0_download_task->unkF4C0[col].unk0 = (*cell)->flags | 8;
         c = (*cell)->next;
         *cell = c;
         if (c == 0) {
@@ -103,9 +85,9 @@ s32 func_09A932C0_download_task(Node *t, Node **cell, u16 *minW, u16 *maxW, s32 
             return 0;
         }
     }
-    D_09AAE4D0_download_task->rowMin[col].w = *minW = w + (t->unk35 + t->unk34 * 2);
-    D_09AAE4D0_download_task->rowMin[col].flags = (*cell)->flags;
-    D_09AAE4D0_download_task->rowMax[col].w = *maxW = m + (t->unk35 + t->unk34 * 2);
-    D_09AAE4D0_download_task->rowMax[col].flags = (*cell)->flags;
+    D_09AAE4D0_download_task->unkF440[col].unk2 = *minW = w + (t->unk35 + t->unk34 * 2);
+    D_09AAE4D0_download_task->unkF440[col].unk0 = (*cell)->flags;
+    D_09AAE4D0_download_task->unkF4C0[col].unk2 = *maxW = m + (t->unk35 + t->unk34 * 2);
+    D_09AAE4D0_download_task->unkF4C0[col].unk0 = (*cell)->flags;
     return col;
 }

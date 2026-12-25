@@ -1,6 +1,8 @@
 /* unit_09A92870: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A92870_download_task.
  */
+#include "unk_page.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -24,13 +26,7 @@ typedef struct {
     u8 flags;
 } Table;
 
-typedef struct {
-    char unk0[0xF2C0];
-    u16 colMin[32];
-    u16 colMax[32];
-} Browser;
-
-extern Browser *D_09AAE4D0_download_task;
+extern Unk09AAE4D0 *D_09AAE4D0_download_task;
 
 void func_09A92620_download_task(s32 n, u16 rest, Cell *max, Cell *min);
 void func_09A92718_download_task(s32 n, u8 *count, u16 extra, u16 total, u16 *used, u16 *rest);
@@ -61,22 +57,22 @@ void func_09A92870_download_task(Table *t, Cell *min, Cell *max, s32 n) {
     pmin = sum = 0;
     for (i = 0; i < n; i++) {
         if (pmin < min[i].w) {
-            D_09AAE4D0_download_task->colMin[i] = min[i].w - pmin;
+            D_09AAE4D0_download_task->unkF2C0[i] = min[i].w - pmin;
         } else {
-            D_09AAE4D0_download_task->colMin[i] = 0;
+            D_09AAE4D0_download_task->unkF2C0[i] = 0;
         }
         pmin = min[i].w;
         if (sum < max[i].w) {
-            D_09AAE4D0_download_task->colMax[i] = max[i].w - sum;
+            D_09AAE4D0_download_task->unkF300[i] = max[i].w - sum;
         } else {
-            D_09AAE4D0_download_task->colMax[i] = 0;
+            D_09AAE4D0_download_task->unkF300[i] = 0;
         }
         sum = max[i].w;
     }
     sum = 0;
     for (i = 0; i < n; i++) {
-        if (D_09AAE4D0_download_task->colMin[i] < D_09AAE4D0_download_task->colMax[i]) {
-            sum += D_09AAE4D0_download_task->colMax[i];
+        if (D_09AAE4D0_download_task->unkF2C0[i] < D_09AAE4D0_download_task->unkF300[i]) {
+            sum += D_09AAE4D0_download_task->unkF300[i];
         }
     }
     if (sum == 0) {
@@ -96,7 +92,7 @@ void func_09A92870_download_task(Table *t, Cell *min, Cell *max, s32 n) {
     i = 0;
     sum = 0;
     for (; i < n; i++) {
-        sum += D_09AAE4D0_download_task->colMin[i];
+        sum += D_09AAE4D0_download_task->unkF2C0[i];
         min[i].w = sum;
     }
 }
