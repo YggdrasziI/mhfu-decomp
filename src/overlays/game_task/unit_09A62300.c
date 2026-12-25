@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62300_game_task.
  */
+#include "unk_task.h"
 #include "unk_draw.h"
 #include "unk_parts.h"
 #include "unk_models.h"
@@ -19,7 +20,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk09A4F06C *D_09A4F06C;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
@@ -32,7 +33,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBE0 *D_089CBBE0;
 extern char *D_089CC434;
 
-extern void func_09A62640_game_task(char *);
+extern void func_09A62640_game_task(Unk09A44C5C *);
 extern void func_088CD230(Unk09A4F06C *);
 extern void func_088807CC(Unk08A62D8C *, u16);
 extern void func_088C349C(Unk09A4F060 *);
@@ -41,7 +42,7 @@ extern void func_088C6A90(Unk09A4F060 *);
 extern void func_088C3290(Unk09A4F060 *);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
 extern void func_09C2BF00(Unk09D19760 *);
-extern void func_09A63090_game_task(char *);
+extern void func_09A63090_game_task(Unk09A44C5C *);
 extern void func_08866D40(Unk08A62C5C *);
 extern void func_088669F4(Unk08A62C5C *);
 extern void func_088665A8(Unk08A62C5C *);
@@ -67,25 +68,25 @@ static inline s32 h(s32 x)
     return 1;
 }
 
-void func_09A62300_game_task(char *p)
+void func_09A62300_game_task(Unk09A44C5C *p)
 {
     Unk09A4F0D0 *e;
     s32 i;
     s32 f;
 
-    switch (*(s32 *)(p + 0x34)) {
+    switch (p->unk34) {
     case 0:
         func_09A62640_game_task(p);
         func_088CD230(D_09A4F06C);
-        f = *(s32 *)(D_089CC01C + 0x1C);
+        f = D_089CC01C->unk1C;
         f = h(f);
         if (f == 0) {
-            *(s32 *)(p + 0x34) += 1;
+            p->unk34 += 1;
         }
         break;
     case 1:
         func_088807CC(D_08A62D8C, D_089CC438->unk6AF0E);
-        *(s32 *)(p + 0x34) += 1;
+        p->unk34 += 1;
         break;
     case 2:
         func_088C349C(D_09A4F060);
@@ -130,13 +131,13 @@ void func_09A62300_game_task(char *p)
         D_089CC438->unk422 = 0;
         D_09A4F06C->unk88 = 0;
         D_089CC438->unk6AF14 &= ~0x200;
-        *(s32 *)(p + 0x34) += 1;
+        p->unk34 += 1;
         break;
     case 3:
         func_088832B4(D_08A62D8C, 0, 0);
         *(u8 *)(D_089CC434 + 0x2FBDC) = 1;
-        *(u8 *)(p + 0x11) = 1;
-        *(s32 *)(p + 0x18) = 7;
+        p->unk0.unk11 = 1;
+        p->unk0.unk18 = 7;
         break;
     }
 }

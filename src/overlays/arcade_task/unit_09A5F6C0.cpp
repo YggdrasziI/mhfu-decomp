@@ -1,6 +1,7 @@
 /* unit_09A5F6C0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6C0_arcade_task.
  */
+#include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_files.h"
 #include "unk_player.h"
@@ -103,7 +104,7 @@ extern u16 D_09A6E518_arcade_task[];
 extern Mgr *D_089CC434;
 extern Unk09A0B540 *D_09A0B540;
 extern u16 D_089B7F0A;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D94 *D_08A62D94;
@@ -112,7 +113,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_09CFBC28;
 
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_088808DC(Unk08A62D8C *, s32, s32, s32, s32);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
@@ -143,10 +144,10 @@ static inline s32 loaded(Unk09A4F0D0 *p) {
 extern "C" void func_09A5F6C0_arcade_task(C *self) {
     switch (self->state) {
     case 0: {
-            char *f = D_089CC01C;
+            Unk089CC01C *f = D_089CC01C;
 
-            *(s32 *)(f + 0x30) = *(s32 *)(f + 0x1C);
-            *(s32 *)(f + 0x1C) = 0;
+            f->unk30 = f->unk1C;
+            f->unk1C = 0;
             func_088B96D8(D_089CC434, 0, 0);
             func_088DDBD8(D_09A4F0D0, 7, 0x1518, 0);
             self->state++;
@@ -230,11 +231,11 @@ extern "C" void func_09A5F6C0_arcade_task(C *self) {
         }
         break;
     default: {
-            char *f = D_089CC01C;
+            Unk089CC01C *f = D_089CC01C;
             s32 *flags;
 
-            if (*(s32 *)(f + 0x1C) == 0) {
-                *(s32 *)(f + 0x1C) = *(s32 *)(f + 0x30);
+            if (f->unk1C == 0) {
+                f->unk1C = f->unk30;
             }
             func_088B97A0(D_089CC434);
             func_09A6BDF8_arcade_task(self);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A60D80_game_task.
  */
+#include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -42,7 +43,7 @@ extern void func_088817E8(Unk08A62D8C *, s32, s32);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 extern u16 func_08886050(Unk08A62D90 *, u16);
 
-void func_09A60D80_game_task(s32 arg0) {
+void func_09A60D80_game_task(Unk09A44C5C *arg0) {
     u16 a;
     u16 b;
     s32 found;

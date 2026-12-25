@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A632B0_game_task.
  */
+#include "unk_task.h"
 #include "unk_player.h"
 #include "unk_objects.h"
 
@@ -24,7 +25,7 @@ static inline char *slot_get(char *base, s32 i)
     return *(char **)(base + i * 4 + 0x1220);
 }
 
-void func_09A632B0_game_task(s32 arg0) {
+void func_09A632B0_game_task(Unk09A44C5C *arg0) {
     s32 i;
     s32 j;
     char *p;

@@ -1,6 +1,7 @@
 /* unit_09A78518: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78518_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -19,7 +20,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 extern "C" {
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -35,7 +36,7 @@ extern char *D_09B23690_lobby_task;
 extern s32 D_09B23A98_lobby_task;
 extern Unk09D19760 *D_09D19760;
 
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_088665A8(Unk08A62C5C *);
 extern void func_08866864(Unk08A62C5C *);
 extern void func_088669F4(Unk08A62C5C *);
@@ -72,7 +73,7 @@ extern void func_09C2BF00(Unk09D19760 *);
 }
 
 static inline bool busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return false;

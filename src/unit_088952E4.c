@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function, a membership test on an id.
  */
+#include "unk_task.h"
 #include "unk_text.h"
 
 typedef int s32;

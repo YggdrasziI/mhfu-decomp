@@ -1,6 +1,7 @@
 /* unit_09A60190: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60190_edit_task.
  */
+#include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -41,7 +42,7 @@ extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62C60 *D_08A62C60;
@@ -85,7 +86,7 @@ extern void func_09A662B0_edit_task(char *);
 #define SOUND(id) func_08883988(D_08A62D8C, 0, id, 0, 0, 0, 0, 0, 0)
 
 static inline bool busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return 0;

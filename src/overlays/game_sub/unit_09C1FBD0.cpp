@@ -1,6 +1,7 @@
 /* unit_09C1FBD0: 0x09C1FBD0-0x09C1FDF0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1FBD0_game_sub.
  */
+#include "unk_task.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_stage.h"
@@ -30,7 +31,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
@@ -39,7 +40,7 @@ extern Unk09B22D70 *D_09B22D70;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s32 D_09CFB898_game_sub;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_09C27418_game_sub(char *);
 extern void func_09ADC3C8(s32);
 extern void func_09C2C0F8_game_sub(Unk09D19760 *);
@@ -50,7 +51,7 @@ extern void func_09C57BA0_game_sub(char *, s32);
 extern void func_09C1AEC0_game_sub(s32);
 extern void func_09ADBB50(s32, u16);
 
-static inline u8 busy(void) { s32 x = *(s32 *)(D_089CC01C + 0x1C); if (x == 0 || x == 3) return 0; return 1; }
+static inline u8 busy(void) { s32 x = D_089CC01C->unk1C; if (x == 0 || x == 3) return 0; return 1; }
 
 void func_09C1FBD0_game_sub(char *arg0) {
     UnkObj_A *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

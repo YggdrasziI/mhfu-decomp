@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62EF0_game_task.
  */
+#include "unk_task.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_nodes.h"
@@ -16,12 +17,12 @@ extern void func_088718F4(Unk08A62C7C *);
 extern void func_088C349C(Unk09A4F060 *);
 extern void func_088C7064(Unk09A4F060 *);
 
-void func_09A62EF0_game_task(char *p)
+void func_09A62EF0_game_task(Unk09A44C5C *p)
 {
     func_09B66B80_game_task(D_09C18FD0_game_task);
     func_088718F4(D_08A62C7C);
     func_088C349C(D_09A4F060);
-    if (!(*(s32 *)(p + 0x54) & 8)) {
+    if (!(p->unk54 & 8)) {
         func_088C7064(D_09A4F060);
     }
 }

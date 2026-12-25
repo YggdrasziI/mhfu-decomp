@@ -1,6 +1,7 @@
 /* unit_09A79520: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79520_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_lobby.h"
 
 /* Sets the next step of the scene (pointer to member at +0x2C, constant owned by
@@ -16,8 +17,8 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_089CC01C;
-extern void func_0884D790(char *, s16, s32);
+extern Unk089CC01C *D_089CC01C;
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 
 void func_09A79520_lobby_task(char *arg0) {
     PMF pm;

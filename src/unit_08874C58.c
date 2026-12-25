@@ -7,6 +7,7 @@
  * The switch table is emitted in the object's own data (the original is
  * jtbl_08931734, 36 words).
  */
+#include "unk_task.h"
 #include "unk_result.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -27,7 +28,7 @@ typedef unsigned long long u64;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
@@ -47,7 +48,7 @@ extern s32 func_08855410(Unk089CC438 *);
 extern void func_0887EB20(Unk08A62CB4 *);
 extern void func_088553DC(Unk089CC438 *);
 extern void func_088741D4(Unk08A62CB4 *);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_088588BC(Unk089CC438 *, char *, s16, u16);
 extern void func_08879198(Unk08A62CB4 *);
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
@@ -126,7 +127,7 @@ extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern s32 func_08882F64(Unk08A62D8C *, s32);
 
 static inline s32 busy(void) {
-    s32 st = *(s32 *)(D_089CC01C + 0x1C);
+    s32 st = D_089CC01C->unk1C;
     if (st == 0 || st == 3) {
         return 0;
     }
@@ -265,12 +266,12 @@ s32 func_08874C58(Unk08A62CB4 *arg0) {
             }
             func_0886F894(D_08A62C7C);
             {
-                char *ui = D_089CC01C;
+                Unk089CC01C *ui = D_089CC01C;
 
-                *(u8 *)(ui + 0x2C) = 0;
-                *(u8 *)(ui + 0x2D) = 0;
-                *(u8 *)(ui + 0x2E) = 0;
-                *(u8 *)(ui + 0x2F) = 0xFF;
+                ui->unk2C = 0;
+                ui->unk2D = 0;
+                ui->unk2E = 0;
+                ui->unk2F = 0xFF;
             }
             func_0884D790(D_089CC01C, 0x10, 0);
             D_089CC438->unkD = 1;

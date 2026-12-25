@@ -1,6 +1,7 @@
 /* unit_09A77F68: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77F68_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -17,7 +18,7 @@ typedef float f32;
 typedef struct { f32 v[3]; } F3;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
@@ -31,7 +32,7 @@ extern s32 __ptmf_test(f32 *);
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern void func_08813DAC(Unk089CBBE4 *);
 extern s32 func_08813DD8(Unk089CBBE4 *);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern u8 func_08881970(Unk08A62D8C *);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
@@ -49,7 +50,7 @@ extern s32 func_09C2AB58(s32);
 extern void func_09C9A010(char *);
 
 static inline u8 busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return 0;

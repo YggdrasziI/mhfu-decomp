@@ -1,6 +1,7 @@
 /* unit_09A96768: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A96768_download_task.
  */
+#include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_parts.h"
@@ -54,7 +55,7 @@ struct Pad {
 
 extern "C" {
 
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Files *D_089CC434;
 extern Unk08A62C40 *D_08A62C40;
 extern s32 D_08A62C6C;
@@ -72,7 +73,7 @@ extern s32 D_09BA4D10_download_task;
 extern u32 D_09BA4D18_download_task;
 
 extern int sceCtrlReadBufferPositive(Pad *, s32);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08859218(Unk08A62C40 *);
 extern void func_08880708(Unk08A62D8C *);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
@@ -122,7 +123,7 @@ static inline void play_se(s32 id) {
 
 /* 0 when the screen fade is over (states 0 and 3). */
 static inline s32 busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return 0;

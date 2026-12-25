@@ -3,6 +3,7 @@
  * Owns the pointer to member at 0x09B036F0 ({0, -1, func_09A71A10_lobby_task}).
  * Owns the pointer to member at 0x09B03700 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_task.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -29,7 +30,7 @@ typedef void (C::*PMF)();
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -40,7 +41,7 @@ extern u16 D_09B04F44_lobby_task;
 
 extern void func_08813558(Unk089CBBE4 *, s32);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882F04(Unk08A62D8C *, s32, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -55,7 +56,7 @@ extern s32 func_09C1BFE8(char *, s32);
 #define STATE(p) (*(s32 *)((p) + 0x1C))
 
 static inline s32 busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return 0;

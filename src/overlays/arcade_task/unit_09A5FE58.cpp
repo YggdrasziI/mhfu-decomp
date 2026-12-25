@@ -1,6 +1,7 @@
 /* unit_09A5FE58: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FE58_arcade_task.
  */
+#include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 
@@ -76,13 +77,13 @@ extern u16 D_089B7F08;
 extern u16 D_089B7F2E;
 extern u16 D_089B7F5A;
 extern u16 D_089B7F5C;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern char *D_09CFBC28;
 
 extern s32 sceWlanGetSwitchState(void);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08850FB8(Unk089CC438 *);
 extern void func_08882B68(Unk08A62D8C *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -101,7 +102,7 @@ extern void func_09C2B998(char *);
 
 /* 0 when the screen fade is over (states 0 and 3). */
 static inline s32 busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return 0;

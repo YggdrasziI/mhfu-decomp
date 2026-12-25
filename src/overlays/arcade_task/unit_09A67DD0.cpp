@@ -1,6 +1,7 @@
 /* unit_09A67DD0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A67DD0_arcade_task.
  */
+#include "unk_task.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -84,7 +85,7 @@ typedef struct {
 } Work;
 
 extern "C" {
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Queue *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
@@ -112,8 +113,8 @@ extern void func_08850FB8(char *);
 extern s32 func_0884FB38(char *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_0884D790(char *, s16, s32);
-extern void func_0884D754(void *, s16, s8, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
+extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_0884FAC4(char *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08882B68(Unk08A62D8C *, s32);
@@ -149,7 +150,7 @@ extern char *func_09A6E348_arcade_task(Work *, u16);
 #define SE(a, n) func_08883988(D_08A62D8C, (a), (n), 0, 0, 0, 0, 0, 0)
 
 static inline bool busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return false;

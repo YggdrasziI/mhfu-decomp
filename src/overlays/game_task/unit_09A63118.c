@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09A63118_game_task.
  */
+#include "unk_task.h"
 
 typedef int s32;
 typedef unsigned short u16;
 
 void *memcpy(void *, const void *, unsigned int);
-extern char *func_09A630D0_game_task(void *a0, s32 a1);
+extern char *func_09A630D0_game_task(Unk09A44C5C *a0, s32 a1);
 
-char *func_09A63118_game_task(void *a0, s32 a1, u16 a2) {
+char *func_09A63118_game_task(Unk09A44C5C *a0, s32 a1, u16 a2) {
     char *base;
     s32 off;
 

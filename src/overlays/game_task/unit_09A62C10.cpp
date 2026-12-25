@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62C10_game_task.
  */
+#include "unk_task.h"
 #include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -53,7 +54,7 @@ extern void func_08870E88(Unk08A62C7C *);
 extern s32 func_0887142C(Unk08A62C7C *);
 extern u8 func_08881970(Unk08A62D8C *);
 extern void func_0887221C(Unk08A62C7C *);
-extern s32 func_09A637B0_game_task(char *);
+extern s32 func_09A637B0_game_task(Unk09A44C5C *);
 
 static inline u16 slot_id(Unk09A4F0D0 *t, s32 i) {
     if (t->unk0[i].unk0 & 3) {
@@ -62,12 +63,12 @@ static inline u16 slot_id(Unk09A4F0D0 *t, s32 i) {
     return 0xFFFF;
 }
 
-s32 func_09A62C10_game_task(char *arg0) {
+s32 func_09A62C10_game_task(Unk09A44C5C *arg0) {
     u16 v;
     Unk09A4F0D0 *t;
 
     v = D_089CC438->unk6AF0E;
-    switch (*(s32 *)(arg0 + 0x44)) {
+    switch (arg0->unk44) {
     case 0:
         if (D_089CC434->vfunc_38() != 0) {
             break;
@@ -83,49 +84,49 @@ s32 func_09A62C10_game_task(char *arg0) {
         }
         func_088DDBD8(t, 0, v + 0x16B0, 0);
     next:
-        (*(s32 *)(arg0 + 0x44))++;
+        (arg0->unk44)++;
     case 1:
         if (func_088DDF10(D_09A4F0D0, 0) != 0) {
             break;
         }
         t = D_09A4F0D0;
         func_088C6DF8(D_09A4F060, (t->unk0[0].unk0 & 2) ? t->unk0[0].unk4 : 0, 1);
-        (*(s32 *)(arg0 + 0x44))++;
+        (arg0->unk44)++;
     case 2:
         if (D_089CC434->vfunc_38() != 0) {
             break;
         }
         func_08870E88(D_08A62C7C);
-        (*(s32 *)(arg0 + 0x44))++;
+        (arg0->unk44)++;
     case 3:
-        if (!(*(s32 *)(arg0 + 0x54) & 8)) {
+        if (!(arg0->unk54 & 8)) {
             if (func_0887142C(D_08A62C7C) != 0) {
                 break;
             }
         }
-        (*(s32 *)(arg0 + 0x44))++;
+        (arg0->unk44)++;
     case 4:
         if (func_08881970(D_08A62D8C)) {
             break;
         }
-        if (!(*(s32 *)(arg0 + 0x54) & 8)) {
+        if (!(arg0->unk54 & 8)) {
             func_0887221C(D_08A62C7C);
         }
-        (*(s32 *)(arg0 + 0x44))++;
+        (arg0->unk44)++;
     case 5:
-        if (!(*(s32 *)(arg0 + 0x54) & 8)) {
+        if (!(arg0->unk54 & 8)) {
             if (func_08881970(D_08A62D8C)) {
                 break;
             }
         }
-        (*(s32 *)(arg0 + 0x44))++;
+        (arg0->unk44)++;
     case 6:
-        if (!(*(s32 *)(arg0 + 0x54) & 8)) {
+        if (!(arg0->unk54 & 8)) {
             if ((u8)func_09A637B0_game_task(arg0) == 0) {
                 break;
             }
         }
-        (*(s32 *)(arg0 + 0x44))++;
+        (arg0->unk44)++;
     default:
         return 1;
     }

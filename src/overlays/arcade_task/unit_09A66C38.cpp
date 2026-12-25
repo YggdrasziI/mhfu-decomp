@@ -1,6 +1,7 @@
 /* unit_09A66C38: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A66C38_arcade_task.
  */
+#include "unk_task.h"
 #include "unk_text.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -44,7 +45,7 @@ struct VObj {
 
 extern "C" {
 
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
@@ -61,7 +62,7 @@ extern u16 D_089B811C;
 extern char D_09A6E7F0_arcade_task[];
 extern char D_09A6E808_arcade_task[];
 
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_0889A008(Unk09A0B544 *);
@@ -117,7 +118,7 @@ typedef struct { u16 id; u16 num; } Item;
 #define UI_KIND (D_089CBBEC->unk5FE)
 
 static inline bool busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return false;

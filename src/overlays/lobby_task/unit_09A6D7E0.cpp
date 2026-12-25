@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6D7E0_lobby_task.
  * Owns 0x09B033E0-0x09B0341C (.data): four pointers to member, 16 bytes apart.
  */
+#include "unk_task.h"
 #include "unk_files.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -51,7 +52,7 @@ extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
@@ -67,7 +68,7 @@ extern char *D_09B23A98_lobby_task;
 extern void func_08812B1C(Unk089CBBE4 *);
 extern void func_08816BE4(Unk089CBBEC *);
 extern void func_08834548(Unk089CBBEC *);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_0888078C(Unk08A62D8C *, u16);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
@@ -112,7 +113,7 @@ static inline s32 is_not(s32 a, s32 b) {
 }
 
 static inline u8 busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return 0;
@@ -145,10 +146,10 @@ extern "C" void func_09A6D7E0_lobby_task(char *arg0) {
         func_08816BE4(D_089CBBEC);
         func_08834548(D_089CBBEC);
         {
-            char *p = D_089CC01C;
+            Unk089CC01C *p = D_089CC01C;
 
-            if (*(s32 *)(p + 0x1C) == 0) {
-                *(s32 *)(p + 0x1C) = *(s32 *)(p + 0x30);
+            if (p->unk1C == 0) {
+                p->unk1C = *(s32 *)((char *)p + 0x30);
             }
         }
         func_088B97A0(D_089CC434);

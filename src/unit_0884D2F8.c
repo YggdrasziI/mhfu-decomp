@@ -12,6 +12,7 @@
  *   list pointer.
  */
 
+#include "unk_task.h"
 #include "unk_draw.h"
 
 typedef signed char s8;
@@ -20,22 +21,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct {
-    char pad0[0x1C];
-    /* 0x1C */ s32 state;
-    /* 0x20 */ s32 layer;
-    /* 0x24 */ s16 duration;
-    /* 0x26 */ s16 timer;
-    char pad28;
-    /* 0x29 */ u8 a0;
-    /* 0x2A */ u8 a1;
-    char pad2B;
-    /* 0x2C */ u8 r;
-    /* 0x2D */ u8 g;
-    /* 0x2E */ u8 b;
-    /* 0x2F */ u8 a;
-} Fade;
 
 /* Vertex words then commands, with their counts. */
 typedef struct {
@@ -86,37 +71,37 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
 }
 
 
-void func_0884D2F8(Fade *e) {
+void func_0884D2F8(Unk089CC01C *e) {
     Packet pkt;
     u32 *p;
     u32 c;
     float t;
     u8 d;
 
-    switch (e->state) {
+    switch (e->unk1C) {
     case 0:
         return;
     case 1:
-        t = ++e->timer;
-        d = e->a1 - e->a0;
-        t /= e->duration;
-        e->a = e->a1 - (float)(d * t);
+        t = ++e->unk26;
+        d = e->unk2A - e->unk29;
+        t /= e->unk24;
+        e->unk2F = e->unk2A - (float)(d * t);
         break;
     case 2:
-        t = ++e->timer;
-        d = e->a0 - e->a1;
-        t /= e->duration;
-        e->a = e->a1 + (float)(d * t);
+        t = ++e->unk26;
+        d = e->unk29 - e->unk2A;
+        t /= e->unk24;
+        e->unk2F = e->unk2A + (float)(d * t);
         break;
     case 3:
         break;
     }
-    if (e->timer >= e->duration) {
-        if (e->a == 0) {
-            e->state = 0;
+    if (e->unk26 >= e->unk24) {
+        if (e->unk2F == 0) {
+            e->unk1C = 0;
             return;
         }
-        e->state = 3;
+        e->unk1C = 3;
     }
     p = func_088597FC(D_08A62C40);
     p[0] = 0x23000000;
@@ -127,7 +112,7 @@ void func_0884D2F8(Fade *e) {
     p[5] = 0xDBFF0003;
     p[6] = 0x10000000;
     p[7] = 0x08000000;
-    func_088596C8(D_08A62C40, (s32 *) p, 8, e->layer);
+    func_088596C8(D_08A62C40, (s32 *) p, 8, e->unk20);
     func_0885980C(D_08A62C40, p + 8);
     pkt.nVtx = 6;
     pkt.nCmd = 8;
@@ -137,12 +122,12 @@ void func_0884D2F8(Fade *e) {
     pkt.w[11] = 0x04060002;
     pkt.w[12] = 0x10000000;
     pkt.w[13] = 0x08000000;
-    c = (e->a << 24) | ((e->b << 16) | (e->r | (e->g << 8)));
+    c = (e->unk2F << 24) | ((e->unk2E << 16) | (e->unk2C | (e->unk2D << 8)));
     pkt.w[0] = c;
     pkt.w[3] = c;
     pkt.w[4] = 0x011001E0;
     pkt.w[1] = 0;
     pkt.w[2] = 0;
     pkt.w[5] = 0;
-    submit(D_08A62C40, &pkt, e->layer);
+    submit(D_08A62C40, &pkt, e->unk20);
 }

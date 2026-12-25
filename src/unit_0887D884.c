@@ -6,6 +6,7 @@
  *
  * Optimized for speed: divisions by a constant are multiplications.
  */
+#include "unk_task.h"
 #include "unk_result.h"
 #include "unk_text.h"
 #include "unk_main.h"
@@ -39,7 +40,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62CB4 *D_08A62CB4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
-extern s32 D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
@@ -55,7 +56,7 @@ extern void func_088912BC(Unk08A631A8 *, s16, s16, s32);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08892004(Unk08A631A8 *, char *, ...);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
-extern char *func_09A63198(s32, u16);
+extern char *func_09A63198(Unk09A44C5C *, u16);
 
 void func_0887D884(Unk08A62CB4 *arg0) {
     Unk089CBBEC *g = D_089CBBEC;

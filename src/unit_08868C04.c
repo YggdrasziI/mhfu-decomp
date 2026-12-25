@@ -2,15 +2,16 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_task.h"
 #include "unk_parts.h"
 
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern char *D_08A62C64;
-extern void func_0884D790(void *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_088689FC(Unk08A62C60 *);
 extern void func_08868CE8(Unk08A62C60 *, s32, s32, s32, s32, s32, s32);
 extern s32 sceUtilityOskInitStart(char *);
@@ -26,5 +27,5 @@ void func_08868C04(Unk08A62C60 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
         return;
     }
     func_0884D790(D_089CC01C, 4, 1);
-    *(u8 *)(D_089CC01C + 0x29) = 0xC0;
+    D_089CC01C->unk29 = 0xC0;
 }

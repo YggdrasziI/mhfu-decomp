@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09BB0B50_game_task.
  * Owns the initial values of two local arrays, 0x09C0BC00 (4 bytes) and 0x09C0BC08 (4 bytes).
  */
+#include "unk_task.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -13,7 +14,7 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern u16 D_089B55A4[];
 extern u8 D_09C0BBF8_game_task[];
 extern char D_09C0BC10_game_task[];
@@ -21,7 +22,7 @@ extern char D_09C0BC18_game_task[];
 extern char D_09C0BC28_game_task[];
 extern u8 D_09C0BC38_game_task[][4];
 extern int sprintf(char *, char *, ...);
-extern char *func_09A63198_game_task(s32, s32);
+extern char *func_09A63198_game_task(Unk09A44C5C *, s32);
 extern u8 func_08830850(Unk089CBBEC *, char *);
 
 void func_09BB0B50_game_task(char *o, u8 id) {

@@ -1,6 +1,7 @@
 /* unit_09A5F670: 0x09A5F670-0x09A5F860, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F670_demo_task.
  */
+#include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_text.h"
 #include "unk_ui.h"
@@ -22,7 +23,7 @@ typedef struct { f32 a, b, c; } F3;
 extern F2 D_09A61BB0_demo_task;
 extern f32 D_09A61BB8_demo_task;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern char *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
@@ -32,7 +33,7 @@ extern s32 __ptmf_test(f32 *);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832548(Unk089CBBEC *, s32);
-extern void func_0884D790(char *, short, s32);
+extern void func_0884D790(Unk089CC01C *, short, s32);
 extern void func_088B97A0(char *);
 extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
@@ -51,9 +52,9 @@ void func_09A5F670_demo_task(char *arg0) {
     func_08832548(D_089CBBEC, 9);
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0: {
-        char *q = D_089CC01C;
-        if (*(s32 *)(q + 0x1C) == 0) {
-            *(s32 *)(q + 0x1C) = *(s32 *)(q + 0x30);
+        Unk089CC01C *q = D_089CC01C;
+        if (q->unk1C == 0) {
+            q->unk1C = *(s32 *)((char *)q + 0x30);
         }
         func_0884D790(D_089CC01C, 1, 0);
         func_088B97A0(D_089CC434);
@@ -73,7 +74,7 @@ void func_09A5F670_demo_task(char *arg0) {
         }
         break;
     case 2: {
-        s32 x = *(s32 *)(D_089CC01C + 0x1C);
+        s32 x = D_089CC01C->unk1C;
         s32 busy;
         if (x == 0 || x == 3) {
             busy = 0;

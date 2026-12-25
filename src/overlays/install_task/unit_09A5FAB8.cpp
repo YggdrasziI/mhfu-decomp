@@ -1,6 +1,7 @@
 /* unit_09A5FAB8: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FAB8_install_task.
  */
+#include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_empty.h"
 #include "unk_sound.h"
@@ -143,7 +144,7 @@ extern char D_09A622B8_install_task[];
 extern char D_09A622D8_install_task[];
 extern char D_09A622E8_install_task[];
 extern Unk089CBBE8 *D_089CBBE8;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Files *D_089CC434;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -156,7 +157,7 @@ extern int strcpy(char *, char *);
 extern int sprintf(char *, char *, ...);
 extern s32 func_08816638(Unk089CBBE8 *, char *, s32, char *);
 extern int func_0884F3FC(void *, u16);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08804678(s32, void (*)(s32, struct Task *), struct Task *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882D20(Unk08A62D8C *, s32, s32);
@@ -343,7 +344,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
             if (o->yes != 0) {
                 func_088BF858(D_09A44C60, 7);
                 func_0884D790(D_089CC01C, 4, 1);
-                *(u8 *)(D_089CC01C + 0x29) = 0xC0;
+                D_089CC01C->unk29 = 0xC0;
                 o->state = 7;
                 sound(0x13);
             } else {

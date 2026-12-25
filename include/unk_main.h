@@ -10,6 +10,7 @@
 #include "unk_empty.h"
 #include "unk_draw.h"
 #include "unk_heap.h"
+#include "unk_task.h"
 #include "unk_net.h"
 #include "unk_nodes.h"
 #include "unk_quest.h"
@@ -24,9 +25,7 @@
  * through this object stay `char`; the bounds of a part without type are those of the next one. */
 typedef struct Unk08A631A0 {
     /* 0x0 */ Unk08A62C40 unk0; /* D_08A62C40 */
-    /* 0x801A4 */ char *unk801A4[4]; /* D_08A8B1E8 */
-    char pad801B4[0x14000];
-    /* 0x941B4 */ Unk09C18FD0_5000 unk941B4; /* heap */
+    /* 0x801A4 */ Unk08A8B1E8 unk801A4; /* D_08A8B1E8 */
     /* 0x941DC */ char unk941DC[0x24]; /* D_08A62C64 */
     /* 0x94200 */ char unk94200[0x2FC00]; /* D_089CC434 */
     /* 0xC3E00 */ Unk089CBBE0 unkC3E00; /* D_089CBBE0 */

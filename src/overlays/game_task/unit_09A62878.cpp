@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_task.h"
 #include "unk_files.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -46,7 +47,7 @@ extern void func_088DB990(Unk09A4F0C4 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DC774(Unk09A4F0C4 *);
 extern s32 func_088DCA10(Unk09A4F0C4 *, s32);
-extern u8 func_09A62F50_game_task(char *);
+extern u8 func_09A62F50_game_task(Unk09A44C5C *);
 extern s32 func_0883F0CC(Unk089CBBEC *);
 extern u16 func_08871444(Unk08A62C7C *);
 extern void func_08890144(Unk08A631A0 *, s32, s32);
@@ -57,21 +58,21 @@ extern s32 func_0887142C(Unk08A62C7C *);
 extern void func_08871DCC(Unk08A62C7C *);
 extern u8 func_08881970(Unk08A62D8C *);
 
-s32 func_09A62878_game_task(char *p)
+s32 func_09A62878_game_task(Unk09A44C5C *p)
 {
     s32 i;
     u16 k;
 
-    switch (*(s32 *)(p + 0x44)) {
+    switch (p->unk44) {
     case 0:
         func_088DDBD8(D_09A4F0D0, 7, 0x51, 0);
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 1:
         if (func_088DDF10(D_09A4F0D0, 7) != 0) {
             goto fail;
         }
         *(s32 *)&D_09A4F0C4->unk40 = (D_09A4F0D0->unk0[7].unk0 & 2) ? D_09A4F0D0->unk0[7].unk4 : 0;
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 2:
         if ((u8)func_088DBEE0(D_09A4F0C4) == 0) {
             goto fail;
@@ -82,12 +83,12 @@ s32 func_09A62878_game_task(char *p)
                 func_088DC1C8(D_09A4F0C4);
             }
         }
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 3:
         if (D_089CC434->vfunc_38() != 0) {
             goto fail;
         }
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 4:
         if ((u8)func_088DC16C(D_09A4F0C4) == 0) {
             goto fail;
@@ -104,19 +105,19 @@ s32 func_09A62878_game_task(char *p)
                 func_088DC774(D_09A4F0C4);
             }
         }
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 5:
         if (func_08873488(D_08A62C7C) != 0) {
             if ((u8)func_088DCA10(D_09A4F0C4, 1) == 0) {
                 goto fail;
             }
         }
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 6:
         if ((u8)func_09A62F50_game_task(p) == 0) {
             goto fail;
         }
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 7:
         if ((u8)func_0883F0CC(D_089CBBEC) == 0) {
             goto fail;
@@ -124,9 +125,9 @@ s32 func_09A62878_game_task(char *p)
         k = (u16)func_08871444(D_08A62C7C);
         if (k != 0xFFFF) {
             func_08890144(D_08A631A0, k, 3);
-            (*(s32 *)(p + 0x44))++;
+            (p->unk44)++;
         } else {
-            *(s32 *)(p + 0x44) = 9;
+            p->unk44 = 9;
             goto fail;
         }
     case 8:
@@ -134,23 +135,23 @@ s32 func_09A62878_game_task(char *p)
             goto fail;
         }
         func_088901F8(D_08A631A0, func_08871444(D_08A62C7C), 3);
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 9:
         func_08870D40(D_08A62C7C);
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 10:
         if (func_0887142C(D_08A62C7C) != 0) {
             goto fail;
         }
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 11:
         func_08871DCC(D_08A62C7C);
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     case 12:
         if (func_08881970(D_08A62D8C)) {
             goto fail;
         }
-        (*(s32 *)(p + 0x44))++;
+        (p->unk44)++;
     }
     return 1;
 fail:

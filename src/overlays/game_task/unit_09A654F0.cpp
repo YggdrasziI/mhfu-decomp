@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A654F0_game_task.
  */
+#include "unk_task.h"
 #include "unk_stage.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -237,7 +238,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C68;
-extern char *D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern Unk09A4F060 *D_09A4F060;
 extern char D_09CE10A0[];
 extern char D_09CE42B0[];
@@ -423,7 +424,7 @@ void func_09A654F0_game_task(Obj *p) {
         H(p, 0x620) = 0;
         break;
     case 1:
-        func_088DA940(p, D_09A44C5C + 0x20);
+        func_088DA940(p, (char *)&D_09A44C5C->unk20);
         func_09A70160_game_task(p);
         B(p, 0x2A4) = 0;
         B(p, 0x2E6) = 0;
@@ -467,7 +468,7 @@ void func_09A654F0_game_task(Obj *p) {
             func_088DA940(p, D_09CE42B0 + D_09A4F060->unk284 * 16);
             func_088D8740(p, (char *)&p->f0x200, W(p, 0x1F4));
         } else {
-            func_088DA940(p, D_09A44C5C + 0x20);
+            func_088DA940(p, (char *)&D_09A44C5C->unk20);
             func_09A70160_game_task(p);
         }
         F(p, 0x2CC) = F(p, 0x204);

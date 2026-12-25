@@ -1,6 +1,7 @@
 /* unit_09A61600: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61600_edit_task.
  */
+#include "unk_task.h"
 #include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -30,7 +31,7 @@ typedef void (C::*PMF)();
 extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBFFC *D_089CBFFC;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
 extern Unk08A62C5C *D_08A62C5C;
@@ -42,7 +43,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0884C22C(Unk089CBFFC *);
 extern void func_0884C9B8(Unk089CBFFC *, s32, char *, s32);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_088607F8(char *);
 extern void func_088665A8(Unk08A62C5C *);
 extern void func_088669F4(Unk08A62C5C *);
@@ -59,7 +60,7 @@ extern void func_09A66B08_edit_task(char *, u8, u8, s32, u8);
 }
 
 static inline bool busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return false;

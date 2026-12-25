@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5F500, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_gallery_task.
  */
+#include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_sound.h"
 #include "unk_game.h"
@@ -31,7 +32,7 @@ extern F2 D_09A61488_gallery_task;
 extern f32 D_09A61490_gallery_task;
 extern u8 D_09A60F86_gallery_task[];
 extern u8 D_09A61260_gallery_task[];
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern V38_0 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A0B540 *D_09A0B540;
@@ -41,19 +42,19 @@ extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern void func_0888571C(Unk08A62D8C *, s32, s32);
 extern void func_088807CC(Unk08A62D8C *, u16);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_09A603F8_gallery_task(char *, s8);
 
 void func_09A5F280_gallery_task(char *arg0) {
     F3 sp14;
-    char *p;
+    Unk089CC01C *p;
     s32 i;
 
     switch (*(s32 *)(arg0 + 0x1C)) {
     case 0:
         p = D_089CC01C;
-        *(s32 *)(p + 0x30) = *(s32 *)(p + 0x1C);
-        *(s32 *)(p + 0x1C) = 0;
+        *(s32 *)((char *)p + 0x30) = p->unk1C;
+        p->unk1C = 0;
         D_089CC434->vfunc_34(0x24, func_08898694(D_09A0B540, 0x12, 0x51500), -1, 0, 0, 1);
         *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
         break;
@@ -62,8 +63,8 @@ void func_09A5F280_gallery_task(char *arg0) {
             break;
         }
         p = D_089CC01C;
-        if (*(s32 *)(p + 0x1C) == 0) {
-            *(s32 *)(p + 0x1C) = *(s32 *)(p + 0x30);
+        if (p->unk1C == 0) {
+            p->unk1C = *(s32 *)((char *)p + 0x30);
         }
         sp14.v[0] = D_09A61488_gallery_task.a;
         sp14.v[1] = D_09A61488_gallery_task.b;

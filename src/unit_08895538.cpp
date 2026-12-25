@@ -1,5 +1,7 @@
 /* unit_08895538: 0x08895538-0x0889560C (ULES01213) */
 
+#include "unk_task.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
@@ -15,14 +17,14 @@ typedef struct Obj {
 extern "C" {
 
 extern void func_08859C40(void *, Obj *);
-extern void func_08895644(char *, u8, Obj *);
+extern void func_08895644(Unk08A8B1E8 *, u8, Obj *);
 
-void func_08895538(char *arg0) {
+void func_08895538(Unk08A8B1E8 *arg0) {
     s32 i;
     Obj **p;
     Obj *obj;
 
-    for (i = 0, p = (Obj **)arg0; i < 4; i++, p++) {
+    for (i = 0, p = (Obj **)arg0->unk0; i < 4; i++, p++) {
         obj = *p;
         if (obj == 0) {
             continue;
@@ -35,7 +37,7 @@ void func_08895538(char *arg0) {
             if (*p != 0) {
                 (*p)->vfunc_08(1);
             }
-            func_08859C40(arg0 + 0x14010, *p);
+            func_08859C40(&arg0->unk14010, *p);
             *p = 0;
             if (obj != 0) {
                 func_08895644(arg0, i, obj);

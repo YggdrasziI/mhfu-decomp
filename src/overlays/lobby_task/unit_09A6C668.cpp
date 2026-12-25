@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_task.h"
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_player.h"
@@ -56,7 +57,7 @@ typedef struct { f32 x, y, z, w; s32 pad; } StartPos;
 
 extern "C" {
 
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C5C *D_08A62C5C;
@@ -219,10 +220,10 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         }
         D_09A4F060->unk288 = MAP_ID((char *)D_089CC438);
         {
-            char *p = D_089CC01C;
+            Unk089CC01C *p = D_089CC01C;
 
-            *(s32 *)(p + 0x30) = *(s32 *)(p + 0x1C);
-            *(s32 *)(p + 0x1C) = 0;
+            p->unk30 = p->unk1C;
+            p->unk1C = 0;
         }
         func_088B96D8(D_089CC434, 0, 0);
         if (online()) {

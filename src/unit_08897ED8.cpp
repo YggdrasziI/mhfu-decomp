@@ -174,7 +174,7 @@ Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
                     if (temp_a0_2 != 0) {
                         ((V08_0 *) (temp_a0_2))->vfunc_08(1);
                     }
-                    func_08859C40((char *)&arg0->unk941B4, *(char ***)(var_s0 + 0x801A4));
+                    func_08859C40((char *)&arg0->unk801A4.unk14010, *(char ***)(var_s0 + 0x801A4));
                     *(char ***)(var_s0 + 0x801A4) = 0;
                 }
                 var_s1 += 1;

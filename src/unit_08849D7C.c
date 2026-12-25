@@ -6,6 +6,7 @@
  * locals (jtbl_08931220, 6 words; D_0893B760 and D_0893B770, s16[7] each),
  * which this unit owns once it is linked.
  */
+#include "unk_task.h"
 #include "unk_text.h"
 #include "unk_main.h"
 #include "unk_quest.h"
@@ -34,7 +35,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern u16 D_089B558C;
 extern u16 D_089B5592;
 extern u16 D_089B5590;
@@ -47,7 +48,7 @@ extern char D_0893B650[];
 extern char D_0893B64C[];
 extern char D_0893B780[];
 
-extern char *func_09A63198(s32, u16);
+extern char *func_09A63198(Unk09A44C5C *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);

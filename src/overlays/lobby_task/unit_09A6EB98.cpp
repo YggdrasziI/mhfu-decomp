@@ -3,6 +3,7 @@
  * Owns 0x09B035A0-0x09B035FC (.data): two vectors, then four pointers to member
  * {0, -1, func_09A6DDD0_lobby_task}, 16 bytes apart.
  */
+#include "unk_task.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -62,7 +63,7 @@ typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
@@ -75,7 +76,7 @@ extern void func_088134E8(Unk089CBBE4 *, f32 *, f32 *, f32 *, s32);
 extern void func_08813558(Unk089CBBE4 *, s32);
 extern void func_08813DAC(Unk089CBBE4 *);
 extern s32 func_08813DD8(Unk089CBBE4 *);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
@@ -100,7 +101,7 @@ extern char *func_09ADC438_lobby_task(char *, u8);
 #define TIMER(p) (*(s32 *)((p) + 0x28))
 
 static inline u8 busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return 0;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A631A8_game_task.
  */
+#include "unk_task.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_stage.h"
@@ -20,7 +21,7 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088C72B0(Unk09A4F060 *, char *);
 
-s32 func_09A631A8_game_task(char *p)
+s32 func_09A631A8_game_task(Unk09A44C5C *p)
 {
     UnkObj_A *e;
     s32 r;
@@ -45,6 +46,6 @@ s32 func_09A631A8_game_task(char *p)
         return 0;
     }
     r = func_088C72B0(D_09A4F060, (char *)e + 0x200);
-    *(s32 *)(p + 0x4C) = r;
+    p->unk4C = r;
     return r != 0;
 }

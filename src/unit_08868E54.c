@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_task.h"
 #include "unk_parts.h"
 
 /* func_08868E54: copies a result text after a dialog (hypothesis: the
@@ -13,9 +14,9 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern char *D_08A62C64;
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 
 void func_08868E54(Unk08A62C60 *arg0) {
     Unk08A62C60_40 *p;

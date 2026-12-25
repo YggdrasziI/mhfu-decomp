@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A616A8_game_task.
  */
+#include "unk_task.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -26,25 +27,25 @@ extern void func_0884A6CC(Unk089CBBEC *, u8);
 extern void func_08823B58(Unk089CBBEC *);
 extern void func_09C41DA0(void);
 extern void func_09A63380_game_task(char *);
-extern void func_09A626B8_game_task(char *);
-extern void func_09A627F8_game_task(char *);
+extern void func_09A626B8_game_task(Unk09A44C5C *);
+extern void func_09A627F8_game_task(Unk09A44C5C *);
 
-void func_09A616A8_game_task(char *arg0) {
-    switch (*(s32 *)(arg0 + 0x34)) {
+void func_09A616A8_game_task(Unk09A44C5C *arg0) {
+    switch (arg0->unk34) {
     case 0:
-        *(s32 *)(arg0 + 0x34) = *(s32 *)(arg0 + 0x34) + 1;
+        arg0->unk34 = arg0->unk34 + 1;
         D_089CC438->unk4 = 0;
         break;
     case 1:
         if (++D_089CC438->unk4 >= 0xC0) {
-            *(s32 *)(arg0 + 0x34) = *(s32 *)(arg0 + 0x34) + 1;
+            arg0->unk34 = arg0->unk34 + 1;
             D_089CC438->unk6 = 0;
             func_0884A6CC(D_089CBBEC, D_089CC438->unk2E);
         }
         break;
     case 2:
         if (++D_089CC438->unk6 >= 0x96) {
-            *(s32 *)(arg0 + 0x34) = *(s32 *)(arg0 + 0x34) + 1;
+            arg0->unk34 = arg0->unk34 + 1;
         }
         break;
     case 3: {
@@ -53,13 +54,13 @@ void func_09A616A8_game_task(char *arg0) {
         sp14.b = D_09BB73A0_game_task.b;
         sp14.c = D_09BB73A8_game_task;
         if (__ptmf_test((f32 *)&sp14) != 0) {
-            *(F3 *)(arg0 + 0x4) = sp14;
+            *(F3 *)&arg0->unk0.unk4[0] = sp14;
         }
-        *(s32 *)(arg0 + 0x34) = 0;
+        arg0->unk34 = 0;
         break;
     }
     }
-    func_09A63380_game_task(arg0);
+    func_09A63380_game_task((char *)arg0);
     func_08823B58(D_089CBBEC);
     func_09C41DA0();
     func_09A626B8_game_task(arg0);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_task.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -9,16 +10,16 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 
-void func_0884D754(char *arg0, s16 arg1, s8 arg2, s32 arg3) {
-    *(u16 *)(arg0 + 0x24) = arg1;
-    *(u16 *)(arg0 + 0x26) = 0;
-    *(u8 *)(arg0 + 0x28) = arg2;
+void func_0884D754(Unk089CC01C *arg0, s16 arg1, s8 arg2, s32 arg3) {
+    arg0->unk24 = arg1;
+    arg0->unk26 = 0;
+    arg0->unk28 = arg2;
     if (arg3 == 1) {
-        *(s32 *)(arg0 + 0x1C) = 2;
-        *(u8 *)(arg0 + 0x29) = 0xFF;
+        arg0->unk1C = 2;
+        arg0->unk29 = 0xFF;
     } else {
-        *(s32 *)(arg0 + 0x1C) = 1;
-        *(u8 *)(arg0 + 0x29) = 0;
+        arg0->unk1C = 1;
+        arg0->unk29 = 0;
     }
-    *(u8 *)(arg0 + 0x2A) = (u8) *(u8 *)(arg0 + 0x2F);
+    arg0->unk2A = (u8) arg0->unk2F;
 }

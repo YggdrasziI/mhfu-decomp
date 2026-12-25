@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A70068_game_task.
  */
+#include "unk_task.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_quest.h"
@@ -17,7 +18,7 @@ typedef signed char s8;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern u16 D_089B55A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62C7C *D_08A62C7C;
@@ -26,7 +27,7 @@ extern Unk08A62D90 *D_08A62D90;
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-extern int func_09A63198_game_task(int, u16);
+extern int func_09A63198_game_task(Unk09A44C5C *, u16);
 extern int sprintf(char *, char *, ...);
 extern u8 func_08830850(Unk089CBBEC *, char *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);

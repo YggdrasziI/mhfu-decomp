@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A66098_game_task.
  */
+#include "unk_task.h"
 #include "unk_files.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -50,17 +51,17 @@ extern "C" {
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern void func_09A686C0_game_task(char *);
 extern void func_08865BD0(UnkObj_A *);
 extern s32 func_08814048(Unk089CBBE4 *, char *);
-extern s32 func_09A631A8_game_task(char *);
+extern s32 func_09A631A8_game_task(Unk09A44C5C *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088C72B0(Unk09A4F060 *, char *);
-extern void func_09A635D8_game_task(char *);
+extern void func_09A635D8_game_task(Unk09A44C5C *);
 extern s32 func_088DE7C8(Unk09A4F0D0 *);
 extern u16 func_088C7424(Unk09A4F060 *, u16, char *);
 extern s32 func_088564F8(Unk089CC438 *);
@@ -119,7 +120,7 @@ void func_09A66098_game_task(char *p) {
     if ((s32)((*(s32 *)(p + 4) & 4) != 0) != 0) {
         *(s32 *)(p + 4) &= ~4;
     }
-    if (*(u8 *)(D_09A44C5C + 0x5C) == 0
+    if (D_09A44C5C->unk5C == 0
         || ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1
             && (u8)func_08814048(D_089CBBE4, p) == 1)
         || ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 0
@@ -129,7 +130,7 @@ void func_09A66098_game_task(char *p) {
     if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
         if (func_09A631A8_game_task(D_09A44C5C) != 0) {
             *(u8 *)(p + 0x2A4) = 1;
-            *(s32 *)(D_09A44C5C + 0x54) |= 1;
+            D_09A44C5C->unk54 |= 1;
         } else if (*(s16 *)(p + 0x2E4) <= 0 || func_0884FA5C(D_089CC438, 1) == 1) {
             if (func_088C72B0(D_09A4F060, p + 0x200) != 0) {
                 func_09A635D8_game_task(D_09A44C5C);

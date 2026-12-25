@@ -8,6 +8,7 @@
  * .data: the initializer of the local offset table (7 halfwords, then 2 bytes
  * of padding before the .data of unit_08879198).
  */
+#include "unk_task.h"
 #include "unk_result.h"
 #include "unk_text.h"
 #include "unk_main.h"
@@ -28,7 +29,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
-extern s32 D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern s16 D_089A8874;
 extern s16 D_089A8876;
 extern s16 D_089A8878[2];
@@ -64,7 +65,7 @@ extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832548(Unk089CBBEC *, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
-extern char *func_09A63198(s32, u16);
+extern char *func_09A63198(Unk09A44C5C *, u16);
 extern void func_0887941C(Unk08A62CB4 *, s32, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern int sprintf(char *, char *, ...);

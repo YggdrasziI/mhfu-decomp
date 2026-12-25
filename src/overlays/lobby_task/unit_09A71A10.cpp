@@ -1,6 +1,7 @@
 /* unit_09A71A10: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A71A10_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
@@ -23,7 +24,7 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62C6C;
@@ -33,8 +34,8 @@ extern char *D_09B23A98_lobby_task;
 
 extern void func_08813558(Unk089CBBE4 *, s32);
 extern void func_08813560(Unk089CBBE4 *, s8, UnkObj_A *, s8);
-extern void func_0884D790(char *, s16, s32);
-extern void func_0884D7C8(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
+extern void func_0884D7C8(Unk089CC01C *, s16, s32);
 extern s32 func_08880884(Unk08A62D8C *, s32, s32);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882D9C(Unk08A62D8C *, u32, s32, s32, s32);
@@ -59,7 +60,7 @@ extern void func_09ADC250_lobby_task(char *);
 #define STATE(p) (*(s32 *)((p) + 0x1C))
 
 static inline u8 busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return 0;

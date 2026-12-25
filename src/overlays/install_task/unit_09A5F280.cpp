@@ -1,6 +1,7 @@
 /* unit_09A5F280: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_install_task.
  */
+#include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_save.h"
 
@@ -50,14 +51,14 @@ struct Task {
 };
 
 extern "C" {
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Files *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A44C60 *D_09A44C60;
 
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 extern void func_088B96D8(Files *, s32, s32);
 extern void func_088B97A0(Files *);
@@ -75,7 +76,7 @@ extern void func_09A611E8_install_task(Task *);
 }
 
 static inline bool busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return false;

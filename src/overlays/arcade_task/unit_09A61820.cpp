@@ -1,6 +1,7 @@
 /* unit_09A61820: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61820_arcade_task.
  */
+#include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_text.h"
 #include "unk_objects.h"
@@ -48,7 +49,7 @@ typedef struct { Mac8 id; u8 pad08[92]; } Peer; /* 100 bytes */
 extern "C" {
 extern V *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C6C;
 extern Unk08A62C7C *D_08A62C7C;
@@ -76,7 +77,7 @@ extern void *memset(void *, s32, u32);
 extern void *memcpy(void *, const void *, u32);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08850FB8(Unk089CC438 *);
 extern u8 func_08870AEC(Unk08A62C7C *, u16, char *);
 extern void func_08870D30(Unk08A62C7C *);
@@ -136,7 +137,7 @@ static inline bool net_flag200(void) {
 }
 
 static inline bool fade_busy(void) {
-    s32 s = S32(D_089CC01C, 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return false;

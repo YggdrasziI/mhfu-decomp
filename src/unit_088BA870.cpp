@@ -7,6 +7,7 @@
  * A save/load menu state machine (+0xC); the yes/no question block is a
  * static inline helper used five times.
  */
+#include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -25,7 +26,7 @@ typedef struct Pair { u16 a; u16 b; } Pair;
 
 extern V38_0 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A4F060 *D_09A4F060;
 extern char D_09CE4848[];
@@ -57,7 +58,7 @@ extern s32 func_08882C90(Unk08A62D8C *, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 
 static inline s32 read_choice(Unk09A44C60 *p) {
     s32 btn = D_08A62C6C;
@@ -355,7 +356,7 @@ s32 func_088BA870(Unk09A44C60 *p) {
             p->unkC = 0xB;
             func_088BF858(p, 7);
             func_0884D790(D_089CC01C, 4, 1);
-            *(u8 *)(D_089CC01C + 0x29) = 0xC0;
+            D_089CC01C->unk29 = 0xC0;
         } else if (r == 1) {
             p->unkC = 0;
         }
@@ -375,7 +376,7 @@ s32 func_088BA870(Unk09A44C60 *p) {
             p->unkC = 0xB;
             func_088BF858(p, 7);
             func_0884D790(D_089CC01C, 4, 1);
-            *(u8 *)(D_089CC01C + 0x29) = 0xC0;
+            D_089CC01C->unk29 = 0xC0;
         } else if (r == 1) {
             p->unkC = 0;
         }

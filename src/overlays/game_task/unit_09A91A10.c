@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A91A10_game_task.
  */
+#include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_camera.h"
@@ -54,7 +55,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern u16 D_089ACA92;
 extern u16 D_089ACA94;
 extern u16 D_089ACA96;
@@ -166,7 +167,7 @@ void func_09A91A10_game_task(Task *t, s32 mode) {
                     } else {
                         t->unk2A4 = 2;
                     }
-                    *(u32 *)(D_09A44C5C + 0x54) |= 6;
+                    D_09A44C5C->unk54 |= 6;
                 }
             }
         }

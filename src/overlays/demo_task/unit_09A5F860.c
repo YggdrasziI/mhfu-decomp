@@ -1,6 +1,7 @@
 /* unit_09A5F860: 0x09A5F860-0x09A5FB10, overlay demo_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F860_demo_task.
  */
+#include "unk_task.h"
 #include "unk_text.h"
 #include "unk_game.h"
 
@@ -16,7 +17,7 @@ typedef struct { f32 a, b, c; } F3;
 
 extern F2 D_09A61BC0_demo_task;
 extern f32 D_09A61BC8_demo_task;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 extern char *D_09C1B720;
@@ -25,7 +26,7 @@ extern u16 D_089ACC00;
 extern s32 __ptmf_test(f32 *);
 extern u8 func_09C19270(char *);
 extern void func_09C19440(char *, s32);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
@@ -33,7 +34,7 @@ extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 
 static inline u8 check(s32 v) {
-    s32 x = *(s32 *)(D_089CC01C + 0x1C);
+    s32 x = D_089CC01C->unk1C;
     if (x == 0 || x == 3) return 0;
     return v;
 }

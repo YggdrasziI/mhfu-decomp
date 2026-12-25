@@ -11,6 +11,7 @@
  * bytes of padding). func_08891474's third parameter is s16 here: with s32
  * its load is scheduled first.
  */
+#include "unk_task.h"
 #include "unk_result.h"
 #include "unk_text.h"
 #include "unk_player.h"
@@ -35,7 +36,7 @@ extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A62CB4 *D_08A62CB4;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern s32 D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern s16 D_089A88F0;
 extern s16 D_089A88F2;
 extern s16 D_089A88F4;
@@ -64,7 +65,7 @@ extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_08892004(Unk08A631A8 *, char *, ...);
-extern char *func_09A63198(s32, u16);
+extern char *func_09A63198(Unk09A44C5C *, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);

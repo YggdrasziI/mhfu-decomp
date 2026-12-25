@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function (constructor shape) before unit_088B9884.
  * Class layout and names are guesses from the code.
  */
+#include "unk_task.h"
 #include "unk_game.h"
 
 typedef short s16;
@@ -15,7 +16,7 @@ extern float D_089B2B3C;
 extern char D_089BAB98;
 extern char D_089BAC6C;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern s32 __ptmf_test(void *);
 }
 struct A { char *vt; T t; char pad[0x1C - 0x10]; };
@@ -36,10 +37,10 @@ extern "C" D *func_088B97BC(D *d) {
     if (__ptmf_test(&t)) {
         d->t = t;
     }
-    D_09A44C5C = (s32) ((char *) (s32) ((char *) d + 0x1C) - 0x1C);
+    D_09A44C5C = (Unk09A44C5C *) ((char *) (s32) ((char *) d + 0x1C) - 0x1C);
     d->vt = &D_089BAC6C;
     d->f5C = 0;
-    *(s32 *)((char *)d + 0x34) = 0;
+    ((Unk09A44C5C *) d)->unk34 = 0;
     D_089CC438->unk6AF14 &= ~1;
     return d;
 }

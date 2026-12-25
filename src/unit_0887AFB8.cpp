@@ -16,6 +16,7 @@
  * for the bar width) and both text widths through `n` (reused later for the
  * bar lengths): fresh locals or direct arguments swap registers.
  */
+#include "unk_task.h"
 #include "unk_empty.h"
 #include "unk_result.h"
 #include "unk_text.h"
@@ -41,7 +42,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09A0B544 *D_09A0B544;
-extern s32 D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern char D_089A8870;
 extern char D_089A891C;
 extern char D_089A8948;
@@ -64,7 +65,7 @@ extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_08892004(Unk08A631A8 *, char *, ...);
-extern char *func_09A63198(s32, u16);
+extern char *func_09A63198(Unk09A44C5C *, u16);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);

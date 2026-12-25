@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
 #include "unk_parts.h"
@@ -30,7 +31,7 @@ extern Unk09A0B540 *D_09A0B540;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09A1FDDC *D_09A1FDDC;
 extern Unk09A44C60 *D_09A44C60;
-extern char *D_08A8B1E8;
+extern Unk08A8B1E8 *D_08A8B1E8;
 
 extern s32 sceKernelGetThreadId(void);
 extern s32 sceKernelChangeCurrentThreadAttr(s32, s32);

@@ -1,6 +1,7 @@
 /* unit_09A64558: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A64558_arcade_task.
  */
+#include "unk_task.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -31,7 +32,7 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Work *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C6C;
@@ -47,7 +48,7 @@ extern u16 D_089B7F56;
 
 extern void memcpy(void *, const void *, s32);
 extern void memset(void *, s32, s32);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08850FB8(Unk089CC438 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -77,7 +78,7 @@ extern char *func_09A6E348_arcade_task(char *, u16);
 }
 
 static inline u8 busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return 0;
@@ -86,10 +87,10 @@ static inline u8 busy(void) {
 }
 
 static inline void fade_resume(void) {
-    char *p = D_089CC01C;
+    Unk089CC01C *p = D_089CC01C;
 
-    if (*(s32 *)(p + 0x1C) == 0) {
-        *(s32 *)(p + 0x1C) = *(s32 *)(p + 0x30);
+    if (p->unk1C == 0) {
+        p->unk1C = *(s32 *)((char *)p + 0x30);
     }
 }
 

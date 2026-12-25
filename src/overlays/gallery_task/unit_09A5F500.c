@@ -1,6 +1,7 @@
 /* unit_09A5F500: 0x09A5F500-0x09A601B8, overlay gallery_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F500_gallery_task.
  */
+#include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_text.h"
 #include "unk_sound.h"
@@ -59,7 +60,7 @@ extern s16 D_09A61262_gallery_task[][2];
 extern s32 D_09A61318_gallery_task[][2];
 extern F2 D_09A61498_gallery_task;
 extern f32 D_09A614A0_gallery_task;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern s32 D_08A62C74;
@@ -75,7 +76,7 @@ extern u16 D_089ACBF0;
 extern u16 D_089ACBF2;
 
 extern s32 __ptmf_test(F3 *);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_088574A4(Unk089CC438 *, s32);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
@@ -111,7 +112,7 @@ extern void func_09A604C0_gallery_task(Task *, s32, s32, s32, s32, s32, s32);
 extern void func_09A60DE8_gallery_task(Task *, s32, s32, s32, s32);
 
 static inline u8 busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
     if (s == 0 || s == 3) return 0;
     return 1;
 }

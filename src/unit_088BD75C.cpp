@@ -4,6 +4,7 @@
  *
  * C++: virtual calls through D_089CC434.
  */
+#include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_save.h"
@@ -21,7 +22,7 @@ extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern V38_0 *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk09A1FDDC *D_09A1FDDC;
 
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -36,7 +37,7 @@ extern void func_088C3054(Unk09A44C60 *);
 extern void func_088BFE54(Unk09A44C60 *, s32);
 extern void func_088BFEF8(Unk09A44C60 *, char *);
 extern char *func_08851680(Unk089CC438 *, u16);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 
 }
 
@@ -231,7 +232,7 @@ s32 func_088BD75C(Unk09A44C60 *arg0) {
             arg0->unkC = 0xB;
             func_088BF858(arg0, 7);
             func_0884D790(D_089CC01C, 4, 1);
-            *(u8 *)(D_089CC01C + 0x29) = 0xC0;
+            D_089CC01C->unk29 = 0xC0;
         } else if (r == 1) {
             arg0->unkC = 0;
         }
@@ -251,7 +252,7 @@ s32 func_088BD75C(Unk09A44C60 *arg0) {
             arg0->unkC = 0xB;
             func_088BF858(arg0, 7);
             func_0884D790(D_089CC01C, 4, 1);
-            *(u8 *)(D_089CC01C + 0x29) = 0xC0;
+            D_089CC01C->unk29 = 0xC0;
         } else if (r == 1) {
             arg0->unkC = 0;
         }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_task.h"
 #include "unk_main.h"
 
 typedef signed char s8;
@@ -18,11 +19,11 @@ extern f32 D_0893B810;
 extern f32 D_0893B814;
 extern F2 D_089797F8;
 extern f32 D_08979800;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 __ptmf_test(f32 *);
-extern void func_0884D754(void *, s16, s8, s32);
-extern void func_0884D790(void *, s16, s32);
+extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08890144(Unk08A631A0 *, s32, s32);
 extern s32 func_088901E0(Unk08A631A0 *, s32);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
@@ -56,23 +57,23 @@ void func_0884D158(char *arg0) {
     }
 }
 
-void func_0884D25C(char *arg0) {
+void func_0884D25C(Unk089CC01C *arg0) {
     F3 sp14;
 
-    *(s32 *)(arg0 + 0x1C) = 0;
-    *(s32 *)(arg0 + 0x20) = 0x11;
-    *(u16 *)(arg0 + 0x24) = 0;
-    *(u16 *)(arg0 + 0x26) = 0;
-    *(u8 *)(arg0 + 0x28) = 0;
-    *(u8 *)(arg0 + 0x29) = 0xFF;
-    *(u8 *)(arg0 + 0x2F) = 0;
-    *(u8 *)(arg0 + 0x2E) = 0;
-    *(u8 *)(arg0 + 0x2D) = 0;
-    *(u8 *)(arg0 + 0x2C) = 0;
+    arg0->unk1C = 0;
+    arg0->unk20 = 0x11;
+    arg0->unk24 = 0;
+    arg0->unk26 = 0;
+    arg0->unk28 = 0;
+    arg0->unk29 = 0xFF;
+    arg0->unk2F = 0;
+    arg0->unk2E = 0;
+    arg0->unk2D = 0;
+    arg0->unk2C = 0;
     sp14.a = D_089797F8.a;
     sp14.b = D_089797F8.b;
     sp14.c = D_08979800;
     if (__ptmf_test((float *) (&sp14)) != 0) {
-        *(F3 *)(arg0 + 0x4) = sp14;
+        *(F3 *)&arg0->unk0.unk4[0] = sp14;
     }
 }

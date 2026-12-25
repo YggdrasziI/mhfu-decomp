@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A635D8_game_task.
  */
+#include "unk_task.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -47,8 +48,8 @@ static inline u16 cur_id(char *g) {
     return base_id(id);
 }
 
-extern "C" void func_09A635D8_game_task(char *a0) {
+extern "C" void func_09A635D8_game_task(Unk09A44C5C *a0) {
     if (*(u16 *)((char *)D_089CC438 + 0x6AF0E) == 0x39 || cur_id((char *)D_089CC438) == 0x100) {
-        *(u8 *)(a0 + 0x6C) = 1;
+        a0->unk6C = 1;
     }
 }

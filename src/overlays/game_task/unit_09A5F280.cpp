@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A5F280_game_task.
  */
+#include "unk_task.h"
 #include "unk_draw.h"
 #include "unk_parts.h"
 #include "unk_models.h"
@@ -45,7 +46,7 @@ extern Unk09D19760 *D_09D19760;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A1DAEC *D_09A1DAEC;
@@ -67,25 +68,25 @@ extern void func_0886691C(Unk08A62C5C *, s32 *);
 extern void func_088C31D0(Unk09A4F060 *);
 extern void func_09B62A80_game_task(Unk09C18FD0 *);
 extern void func_088520C8(Unk089CC438 *);
-extern void func_0884D754(char *, s16, s8, s32);
+extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_088AB068(Unk09A1DAEC *, char *);
 extern void func_088DAFC8(Unk09A4F0C4 *);
 extern void func_088698B8(Unk08A62C7C *);
 extern void func_08856550(Unk089CC438 *);
 
-void func_09A5F280_game_task(char *arg0) {
+void func_09A5F280_game_task(Unk09A44C5C *arg0) {
     s32 i;
     s32 j;
     Sub *s;
     Unk089CC438 *g;
 
-    *(s32 *)(arg0 + 0x30) = 0;
-    *(u16 *)(arg0 + 0x3C) = 0xFFFF;
-    *(u8 *)(arg0 + 0x3E) = 0;
-    *(s32 *)(arg0 + 0x40) = 0;
-    *(u8 *)(arg0 + 0x5D) = 0;
+    arg0->unk30 = 0;
+    arg0->unk3C = 0xFFFF;
+    arg0->unk3E = 0;
+    arg0->unk40 = 0;
+    arg0->unk5D = 0;
     func_088DD8A8(D_09A4F0D0);
-    *(s32 *)(arg0 + 0x4C) = 0;
+    arg0->unk4C = 0;
     func_08812A08(D_089CBBE4);
     func_0884B284(D_089CBFFC);
     func_088664F8(D_08A62C5C);
@@ -121,16 +122,16 @@ void func_09A5F280_game_task(char *arg0) {
     g->unk6AF14 &= ~1;
     g->unk6AF14 |= 0x200;
     func_088698B8(D_08A62C7C);
-    *(s32 *)(arg0 + 0x54) = 0;
+    arg0->unk54 = 0;
     D_089CC438->unk419 = 0;
     D_089CC438->unk418 = 0;
     *(u8 *)((char *)D_089CC438 + 0x38F) = 0;
     func_08856550(D_089CC438);
     PMF pm = &C::func_09A5F768_game_task;
     if (pm) {
-        *(PMF *)(arg0 + 0x4) = pm;
+        *(PMF *)&arg0->unk0.unk4[0] = pm;
     }
-    *(s32 *)(arg0 + 0x34) = 0;
+    arg0->unk34 = 0;
     *(u8 *)(D_089CC434 + 0x2FBDC) = 0;
 }
 }

@@ -5,17 +5,18 @@
  * maps it through the u16 table D_089B0F70 and tail-calls func_09A63188
  * with D_09A44C5C and that id. arg0 is unused.
  */
+#include "unk_task.h"
 #include "unk_ui.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern s32 D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern u8 *D_089B1630[];
 extern u16 D_089B0F70[];
 
-extern char *func_09A63188(s32 arg0, u16 arg1);
+extern char *func_09A63188(Unk09A44C5C *arg0, u16 arg1);
 
 char *func_08896C58(Unk089CBBEC *arg0, u8 arg1, u8 arg2) {
     u8 *p;

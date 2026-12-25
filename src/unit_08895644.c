@@ -3,12 +3,14 @@
  * Bounds (hypothesis): 1 function between neighbouring units.
  */
 
+#include "unk_task.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b, c; } F3;
 
-extern s32 func_0889560C(s32, s32);
+extern s32 func_0889560C(Unk08A8B1E8 *, s32);
 extern void *func_08859B44(void *, s32, s32);
 extern char *func_08897290(s32, void *);
 extern char *func_0885A994(char *);
@@ -29,22 +31,19 @@ extern f32 D_089AD410;
 extern f32 D_089AD414;
 extern char D_089BAB98;
 extern char D_089BAA94;
-extern s32 D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern s32 __ptmf_test(f32 *);
-typedef struct Obj { char pad[0x10]; signed char f10; u8 f11; u8 f12; char pad13; s32 f14; } Obj;
-typedef struct Mgr { Obj *obj[4]; } Mgr;
-
 #define FINISH()                                                        \
-            arg0->obj[(u8) arg1] = (Obj *) p;                           \
-            if (arg0->obj[(u8) arg1] != 0) {                            \
-                arg0->obj[(u8) arg1]->f10 = arg1;                       \
-                arg0->obj[(u8) arg1]->f14 = arg2;                       \
-                q = arg0->obj[(u8) arg1]; q->f11 = 2; q->f12 = 0;                      \
+            arg0->unk0[(u8) arg1] = (Unk08A8B1E8_0 *) p;                           \
+            if (arg0->unk0[(u8) arg1] != 0) {                            \
+                arg0->unk0[(u8) arg1]->unk10 = arg1;                       \
+                arg0->unk0[(u8) arg1]->unk14 = arg2;                       \
+                q = arg0->unk0[(u8) arg1]; q->unk11 = 2; q->unk12 = 0;                      \
             }
 
 #define CREATE(size, ctor)                                              \
     if ((u8) arg1 < 4) {                                                \
-        mem = func_08859B44((char *) arg0 + 0x14010, size, 0x10);       \
+        mem = func_08859B44(&arg0->unk14010, size, 0x10);       \
         if (mem != 0) {                                                 \
             p = func_08897290(size, mem);                               \
             if (p != 0) {                                               \
@@ -55,13 +54,13 @@ typedef struct Mgr { Obj *obj[4]; } Mgr;
     }                                                                   \
     break;
 
-void func_08895644(Mgr *arg0, s32 arg1, s32 arg2) {
+void func_08895644(Unk08A8B1E8 *arg0, s32 arg1, s32 arg2) {
     void *mem;
     char *p;
-    Obj *q;
+    Unk08A8B1E8_0 *q;
     F3 sp24;
 
-    if ((u8) func_0889560C((s32) arg0, arg1) != 0) {
+    if ((u8) func_0889560C(arg0, arg1) != 0) {
         return;
     }
     if (arg2 == 0) {
@@ -81,7 +80,7 @@ void func_08895644(Mgr *arg0, s32 arg1, s32 arg2) {
     case 11: CREATE(0x70, func_088B97BC)
     case 12:
         if ((u8) arg1 < 4) {
-            mem = func_08859B44((char *) arg0 + 0x14010, 0x34, 0x10);
+            mem = func_08859B44(&arg0->unk14010, 0x34, 0x10);
             if (mem != 0) {
                 p = func_08897290(0x34, mem);
                 if (p != 0) {
@@ -92,7 +91,7 @@ void func_08895644(Mgr *arg0, s32 arg1, s32 arg2) {
                     if (__ptmf_test((f32 *) &sp24) != 0) {
                         *(F3 *) (p + 4) = sp24;
                     }
-                    D_089CC01C = (s32) ((char *) (s32) (p + 0x1C) - 0x1C);
+                    D_089CC01C = (Unk089CC01C *) ((char *) (s32) (p + 0x1C) - 0x1C);
                     *(char **) p = &D_089BAA94;
                 }
                 FINISH()

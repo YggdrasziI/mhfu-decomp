@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_main.h"
 #include "unk_game.h"
@@ -29,8 +30,8 @@ extern s32 __ptmf_test(f32 *);
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C60 *D_08A62C60;
-extern char *D_08A8B1E8;
-extern char *D_089CC01C;
+extern Unk08A8B1E8 *D_08A8B1E8;
+extern Unk089CC01C *D_089CC01C;
 extern F2 D_0899D170;
 extern f32 D_0899D178;
 extern f32 D_0899D17C;
@@ -44,7 +45,7 @@ void func_0885AAEC(char *arg0) {
     ScePspDateTime t;
     F3 w;
     F3 v;
-    char *g;
+    Unk08A8B1E8 *g;
     char *p;
     void *mem;
 
@@ -54,7 +55,7 @@ void func_0885AAEC(char *arg0) {
     func_088572E8(D_089CC438);
     func_088689F4(D_08A62C60);
     g = D_08A8B1E8;
-    mem = func_08859B44(g + 0x14010, 0x34, 16);
+    mem = func_08859B44(&g->unk14010, 0x34, 16);
     if (mem != 0) {
         p = func_08897290(0x34, mem);
         if (p != 0) {
@@ -65,14 +66,14 @@ void func_0885AAEC(char *arg0) {
             if (__ptmf_test((f32 *)&v) != 0) {
                 *(F3 *)(p + 0x4) = v;
             }
-            D_089CC01C = (char *)((s32)(p + 0x1C) - 0x1C);
+            D_089CC01C = (Unk089CC01C *)((char *)((s32)(p + 0x1C) - 0x1C));
             *(char **)p = &D_089BAA94;
         }
-        *(char **)(g + 8) = p;
+        g->unk0[2] = (Unk08A8B1E8_0 *)p;
         if (p != 0) {
             p[0x10] = 2;
-            *(s32 *)(*(char **)(g + 8) + 0x14) = 12;
-            p = *(char **)(g + 8);
+            g->unk0[2]->unk14 = 12;
+            p = (char *)g->unk0[2];
             p[0x11] = 2;
             p[0x12] = 0;
         }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6CE38_game_task.
  */
+#include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 
@@ -54,7 +55,7 @@ struct Obj {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D90 *D_08A62D90;
-extern char *D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 
 extern "C" {
 void func_08885E9C(Unk08A62D90 *);
@@ -82,7 +83,7 @@ void func_09A6CE38_game_task(Obj *p) {
         func_09A6CF28_game_task(p);
         p->b2A4 = 0;
         if (p->h1E6 == D_089CC438->unk28) {
-            *(s32 *)(D_09A44C5C + 0x54) &= ~1;
+            D_09A44C5C->unk54 &= ~1;
         }
         func_09A67778_game_task(p, 3, 0, 0);
     }

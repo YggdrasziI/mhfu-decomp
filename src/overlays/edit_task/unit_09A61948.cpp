@@ -1,6 +1,7 @@
 /* unit_09A61948: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61948_edit_task.
  */
+#include "unk_task.h"
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_game.h"
@@ -17,7 +18,7 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk09A4F0D0 *D_09A4F0D0;
@@ -40,7 +41,7 @@ extern void func_09C19440(char *, s32);
 }
 
 static inline bool busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return false;

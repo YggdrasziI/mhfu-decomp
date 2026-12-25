@@ -4,6 +4,7 @@
  * two initialised vectors (0x09B03A10, 0x09B03A20), pointer to member
  * {0, -1, func_09A77DD0_lobby_task} (0x09B03A30).
  */
+#include "unk_task.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -37,7 +38,7 @@ extern s32 D_08A62C6C;
 extern char *D_09CFBBF0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09B23A98_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -47,7 +48,7 @@ extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
-extern void func_0884D790(char *, s16, s32);
+extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_0884FAC4(char *, s32);
 extern void func_08823DB0(Unk089CBBEC *);
 extern s32 func_08823E18(Unk089CBBEC *, s32);
@@ -69,7 +70,7 @@ extern void func_09A78508_lobby_task(char *);
 extern void func_09A6C180_lobby_task(char *);
 
 static inline u8 busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
     if (s == 0 || s == 3) {
         return 0;
     }

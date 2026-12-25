@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A63090_game_task.
  */
+#include "unk_task.h"
 #include "unk_heap.h"
 
 typedef signed int s32;
@@ -11,9 +12,9 @@ typedef unsigned short u16;
 extern Unk09A0B540 *D_09A0B540;
 extern void func_08898748(Unk09A0B540 *, s32);
 
-void func_09A63090_game_task(char *p)
+void func_09A63090_game_task(Unk09A44C5C *p)
 {
     func_08898748(D_09A0B540, 4);
-    *(u8 *)(p + 0x3E) = 0;
-    *(u16 *)(p + 0x3C) = 0xFFFF;
+    p->unk3E = 0;
+    p->unk3C = 0xFFFF;
 }

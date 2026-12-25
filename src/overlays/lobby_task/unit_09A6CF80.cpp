@@ -3,6 +3,7 @@
  * Owns 0x09B033B0 and 0x09B033C0 (.data, 12 bytes each): pointers to member
  * {0, -1, func_09A6D540_lobby_task}; jump table 0x09B0E6F8 (12 words).
  */
+#include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_files.h"
 #include "unk_sound.h"
@@ -46,7 +47,7 @@ struct Mgr {
 
 extern "C" {
 
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern s32 D_08A62C58;
@@ -118,10 +119,10 @@ extern "C" void func_09A6CF80_lobby_task(char *arg0) {
     switch (STATE(arg0)) {
     case 0:
         if (e != 0 && (*(u8 *)(e + 2) & 2)) {
-            char *p = D_089CC01C;
+            Unk089CC01C *p = D_089CC01C;
 
-            *(s32 *)(p + 0x30) = *(s32 *)(p + 0x1C);
-            *(s32 *)(p + 0x1C) = 0;
+            *(s32 *)((char *)p + 0x30) = p->unk1C;
+            p->unk1C = 0;
             func_088B96D8(D_089CC434, 0, 0);
         }
         func_08890144(D_08A631A0, (u16)(MAP_ID((char *)D_089CC438) + 0x15A6), 4);

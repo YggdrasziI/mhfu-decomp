@@ -5,6 +5,7 @@
  * .data) and an initialised local array (0x08938650-0x08938654, in .data),
  * opened in a nested block where the original copies it.
  */
+#include "unk_task.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -19,7 +20,7 @@ typedef unsigned int u32;
 
 extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09A44C5C;
+extern Unk09A44C5C *D_09A44C5C;
 extern u16 D_08938654;
 extern u16 D_08938656;
 extern u16 D_08938658;
@@ -54,7 +55,7 @@ extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_0887D02C(s32, s32, char *, s32);
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
-extern char *func_09A63198(s32, u16);
+extern char *func_09A63198(Unk09A44C5C *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
 

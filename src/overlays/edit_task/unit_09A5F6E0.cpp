@@ -1,6 +1,7 @@
 /* unit_09A5F6E0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6E0_edit_task.
  */
+#include "unk_task.h"
 #include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -53,7 +54,7 @@ struct VObj {
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
-extern char *D_089CC01C;
+extern Unk089CC01C *D_089CC01C;
 extern VObj *D_089CC434;
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A62C58;
@@ -87,7 +88,7 @@ extern void func_09A61DD8_edit_task(char *, s32);
 #define STATE(p) (*(s32 *)((p) + 0x1C))
 
 static inline bool busy(void) {
-    s32 s = *(s32 *)(D_089CC01C + 0x1C);
+    s32 s = D_089CC01C->unk1C;
 
     if (s == 0 || s == 3) {
         return 0;
