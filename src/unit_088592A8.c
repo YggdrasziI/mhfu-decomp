@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_draw.h"
 
 typedef int s32;
 
-extern s32 D_089CBBE0;
-extern s32 func_08812610(s32, s32);
+extern Unk089CBBE0 *D_089CBBE0;
+extern s32 func_08812610(Unk089CBBE0 *, s32);
 extern int sceDisplaySetFrameBuf(s32, s32, s32, s32);
 
-void func_088592A8(char *arg0) {
-    sceDisplaySetFrameBuf(func_08812610(D_089CBBE0, *(s32 *)(arg0 + 4) != 0), 0x200, 1, 1);
+void func_088592A8(Unk08A62C40 *arg0) {
+    sceDisplaySetFrameBuf(func_08812610(D_089CBBE0, arg0->unk4 != 0), 0x200, 1, 1);
 }

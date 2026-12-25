@@ -3,11 +3,12 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  * Appends a fixed list of display-list words through D_089CC000: six words
  * built from the floats at D_089CBBE4 + 0xDA0..0xDB4, constant state words,
- * then a colour word and two float words (65000 * *D_08A62C40 and the
+ * then a colour word and two float words (65000 * D_08A62C40->unk0 and the
  * inverse of a difference that is replaced by 1 when zero).
  * Speed setting: the float constants are built with lui/ori.
  * The colour temporary is 8 bytes (Col8) so the stack slots match.
  */
+#include "unk_draw.h"
 #include "unk_camera.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
@@ -28,7 +29,7 @@ typedef union {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern u32 *D_089CC000;
-extern f32 *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern void func_0884BB00(s32);
 extern s32 func_0884C89C(s32, u8);
 extern void func_0884C7C0(s32, u8);
@@ -110,7 +111,7 @@ void func_0884B284(s32 arg0) {
         *D_089CC000++ = 0x1F000000;
         t.c.w = 0;
         col = t.c;
-        far.f = 65000.0f * *D_08A62C40;
+        far.f = 65000.0f * D_08A62C40->unk0;
         d = far.f - far.f;
         d = d ? d : 1.0f;
         inv.f = 1.0f / d;

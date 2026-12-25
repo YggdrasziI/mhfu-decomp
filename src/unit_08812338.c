@@ -6,15 +6,12 @@
  * and returns the index of its first bit, or -1.
  */
 
+#include "unk_draw.h"
+
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    char pad[0x458];
-    s32 bits[0x200];
-} Map;
-
-s32 func_08812338(Map *arg0, u32 arg1) {
+s32 func_08812338(Unk089CBBE0 *arg0, u32 arg1) {
     s32 i;
     u32 count;
     s32 start;
@@ -23,7 +20,7 @@ s32 func_08812338(Map *arg0, u32 arg1) {
     start = 0;
     i = 0;
     do {
-        if (!(arg0->bits[i / 32] & (1 << (i % 32)))) {
+        if (!(arg0->unk458[i / 32] & (1 << (i % 32)))) {
             if (count == 0) {
                 start = i;
             }

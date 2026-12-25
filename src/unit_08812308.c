@@ -2,24 +2,19 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_draw.h"
+#pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef int s32;
 
-s32 func_08812308(char *arg0) {
-    s32 var_v1;
-    char *var_a0;
+s32 func_08812308(Unk089CBBE0 *arg0) {
+    s32 i;
 
-    var_a0 = arg0;
-    var_v1 = 0;
-loop_1:
-    if (*(u8 *)(var_a0 + 1) == 0) {
-        return var_v1 & 0xFF;
+    for (i = 0; i < 46; i++) {
+        if (arg0->unk0[i].unk1 == 0) {
+            return (u8) i;
+        }
     }
-    var_v1 += 1;
-    var_a0 += 0x18;
-    if (var_v1 >= 0x2E) {
-        return 0xFF;
-    }
-    goto loop_1;
+    return 0xFF;
 }

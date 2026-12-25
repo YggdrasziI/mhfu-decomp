@@ -7,6 +7,7 @@
  * two distances and the colour at +0x448 of the object.
  */
 
+#include "unk_draw.h"
 #include "unk_stage.h"
 
 typedef unsigned char u8;
@@ -22,7 +23,7 @@ typedef struct Fog {
 
 extern s32 *D_089CC000;
 extern s32 D_089CBFFC;
-extern f32 *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern s32 func_0884C89C(s32, u8);
 extern void func_0884C914(s32);
 
@@ -40,7 +41,7 @@ void func_088CAB98(Unk09A4F060_0 *arg0) {
         return;
     }
     color = fog->color;
-    scale = *D_08A62C40;
+    scale = D_08A62C40->unk0;
     near = fog->near * scale;
     far = fog->far * scale;
     dist = far - near;

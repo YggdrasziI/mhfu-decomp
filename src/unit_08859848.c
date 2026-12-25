@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 
 /* func_08859848 (ULES01213), 0x29C bytes.
  *
@@ -30,7 +31,7 @@ typedef struct {
     s32 palCount; /* 0x14 */
 } Out;
 
-u8 func_08859848(void *arg0, char *hdr, s32 i, s32 j, u32 k, Out *out) {
+u8 func_08859848(Unk08A62C40 *arg0, char *hdr, s32 i, s32 j, u32 k, Out *out) {
     char *p;
     char *q;
     char *r;

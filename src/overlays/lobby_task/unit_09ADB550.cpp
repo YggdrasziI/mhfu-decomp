@@ -3,6 +3,7 @@
  */
 /* Sets up the object `arg1` from the resource in slot arg2 + 0x10 (parts 0-3 of
  * func_088B89B0), as func_088DC1F0 (src/unit_088DC1F0.cpp). */
+#include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_files.h"
 
@@ -22,10 +23,10 @@ extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk08A62C5C *D_08A62C5C;
-extern s32 D_089CBBE0;
+extern Unk089CBBE0 *D_089CBBE0;
 
-extern s32 func_08812610(s32, s32);
-extern u8 func_08812144(s32, u8, s32, s32);
+extern s32 func_08812610(Unk089CBBE0 *, s32);
+extern u8 func_08812144(Unk089CBBE0 *, u8, s32, s32);
 extern s32 func_08859B44(void *, s32, s32);
 extern void func_08862510(char *, s32, s32, s32);
 extern void func_088626D0(char *, s32, s32);

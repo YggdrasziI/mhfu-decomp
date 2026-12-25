@@ -6,6 +6,7 @@
  * before `w`: without it the `lh` and the `lbu` of the store to p+0x18 swap
  * registers (99.92 %).
  */
+#include "unk_draw.h"
 #include "unk_text.h"
 #pragma optimize_for_size off
 
@@ -35,15 +36,15 @@ typedef struct {
     s8 color;
 } Item;
 
-extern s32 D_089CBBE0;
-extern s32 D_08A62C40;
-extern u8 func_088125A4(s32, u8, Tex *);
+extern Unk089CBBE0 *D_089CBBE0;
+extern Unk08A62C40 *D_08A62C40;
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Tex *);
 extern s32 func_08894988(Unk08A631A8 *);
 extern s32 func_088952E4(Unk08A631A8 *, u16);
-extern char *func_088597FC(s32);
-extern s32 func_0885981C(s32, u32);
-extern int func_088596C8(s32, char *, s32, s32);
-extern void func_0885980C(s32, char *);
+extern char *func_088597FC(Unk08A62C40 *);
+extern s32 func_0885981C(Unk08A62C40 *, u32);
+extern int func_088596C8(Unk08A62C40 *, char *, s32, s32);
+extern void func_0885980C(Unk08A62C40 *, char *);
 
 void func_08893894(Unk08A631A8 *arg0, u16 arg1, s32 arg2, Item *arg3) {
     Tex tex;

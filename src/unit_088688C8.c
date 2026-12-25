@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_draw.h"
 #include "unk_models.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
-extern s32 D_089CBBE0;
+extern Unk089CBBE0 *D_089CBBE0;
 extern int memset(void *, s32, s32);
-extern void func_08812264(s32, u8);
+extern void func_08812264(Unk089CBBE0 *, u8);
 extern void func_08859C40(s32, s32);
 
 void func_088688C8(Unk08A62C5C *arg0, char *arg1) {

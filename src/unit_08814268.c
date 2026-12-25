@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 #include "unk_camera.h"
 
 typedef int s32;
@@ -14,7 +15,7 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern float *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern void func_08815700(Mtx *, Vec *, Vec *, Vec *);
 
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
@@ -117,7 +118,7 @@ void func_08814268(Unk089CBBE4 *arg0, Vec *arg1, Vec *arg2, Vec *arg3) {
     arg0->unkDB8 = vec_dot(&d, &d);
     arg0->unkDB8 = sqrt_vfpu(arg0->unkDB8);
     func_08815700((Mtx *)arg0->unkB80, arg1, arg2, arg3);
-    s = *D_08A62C40;
+    s = D_08A62C40->unk0;
     vec_scale(&a, arg1, s);
     vec_scale(&b, arg2, s);
     func_08815700((Mtx *)arg0->unkBC0, &a, &b, arg3);

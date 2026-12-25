@@ -18,6 +18,8 @@
  * layout (c at 0x14, d at 0x58, tex at 0x98).
  */
 
+#include "unk_draw.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -34,14 +36,6 @@ typedef struct {
     u32 unk10;
     u32 unk14;
 } Tex;
-
-typedef struct {
-    /* 0x00000 */ s32 unk0;
-    /* 0x00004 */ s32 index;
-    char pad8[0x190];
-    /* 0x00198 */ s32 buf[2][0x10000];
-    /* 0x80198 */ s32 *cur;
-} List;
 
 /* Four commands, jump words at w[4], w[5]. */
 typedef struct {
@@ -64,13 +58,13 @@ typedef struct {
     u32 w[14];
 } PktD;
 
-extern List *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern s32 D_09A0B540;
 
 extern s32 func_08898898(s32, s32);
-extern u8 func_08859848(List *, s32, s32, s32, s32, Tex *);
-extern s32 func_0885981C(List *, u32);
-extern s32 func_088596C8(List *, s32 *, s32, s32);
+extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
+extern s32 func_0885981C(Unk08A62C40 *, u32);
+extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
 
 #define SUBMIT_BODY(J)                                                         \
     s32 i;                                                                     \
@@ -82,9 +76,9 @@ extern s32 func_088596C8(List *, s32 *, s32, s32);
     s32 count;                                                                 \
                                                                                \
     nv = *(s32 *) pkt;                                                         \
-    if ((u32) ((list->cur - list->buf[list->index]) +                          \
+    if ((u32) ((list->unk80198 - list->unk198[list->unk4]) +                          \
                (pkt->nVtx + pkt->nCmd)) < 0x10000) {                           \
-        cur = list->cur;                                                       \
+        cur = list->unk80198;                                                       \
         if (nv > 0) {                                                          \
             pkt->w[J] = (((u32) cur & 0xFF000000) >> 8) | 0x10000000;          \
             pkt->w[J + 1] = ((u32) cur & 0xFFFFFF) | 0x01000000;               \
@@ -96,17 +90,17 @@ extern s32 func_088596C8(List *, s32 *, s32, s32);
         i = 0;                                                                 \
         if (n > 0) {                                                           \
             do {                                                               \
-                *list->cur = *src;                                             \
-                list->cur++;                                                   \
+                *list->unk80198 = *src;                                             \
+                list->unk80198++;                                                   \
                 i++;                                                           \
                 src++;                                                         \
             } while (i < n);                                                   \
         }                                                                      \
-        func_088596C8(list, cur + skip, count, layer);                         \
+        func_088596C8((Unk08A62C40 *)list, cur + skip, count, layer);                         \
     }
 
-static inline void submitC(List *list, PktC *pkt, s32 layer) { SUBMIT_BODY(10) }
-static inline void submitD(List *list, PktD *pkt, s32 layer) { SUBMIT_BODY(12) }
+static inline void submitC(Unk08A62C40 *list, PktC *pkt, s32 layer) { SUBMIT_BODY(10) }
+static inline void submitD(Unk08A62C40 *list, PktD *pkt, s32 layer) { SUBMIT_BODY(12) }
 
 void func_09C19440_demo_sub(char *arg0, s32 arg1) {
     Tex tex;

@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 #include "unk_camera.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
 
-extern float *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 
 static inline void vec4_scale(float *dst, float *src, float f) {
     float *pf = &f;
@@ -34,7 +35,7 @@ static inline void mtx_apply(float *dst, float *m, float *v) {
 void func_08814674(Unk089CBBE4 *arg0, float *arg1, float *arg2) {
     float tmp[4] __attribute__((aligned(16)));
     u8 flag;
-    vec4_scale(arg1, arg2, *D_08A62C40);
+    vec4_scale(arg1, arg2, D_08A62C40->unk0);
     arg1[3] = 1.0f;
     mtx_apply(tmp, arg0->unkBC0, arg1);
     mtx_apply(arg1, arg0->unkC00, tmp);

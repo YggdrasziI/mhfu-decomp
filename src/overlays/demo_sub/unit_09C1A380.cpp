@@ -1,6 +1,7 @@
 /* unit_09C1A380: 0x09C1A380-0x09C1A510, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1A380_demo_sub.
  */
+#include "unk_draw.h"
 
 /* func_09C1A380_demo_sub: movie stream state machine step, overlay demo_sub.ovl (ULES01213). */
 
@@ -24,7 +25,7 @@ typedef struct V434 {
 } V434;
 
 extern V434 *D_089CC434;
-extern char *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern s32 D_08A62C4C;
 extern "C" {
 extern s32 sceMpegQueryStreamOffset(char *, char *, char *);
@@ -72,7 +73,7 @@ extern "C" void func_09C1A380_demo_sub(char *arg0) {
         *(u8 *)arg0 = 7;
         break;
     case 7:
-        *(u8 *)(D_08A62C40 + 0x801A0) = 0;
+        D_08A62C40->unk801A0 = 0;
         D_089CC434->vfunc_2C();
         func_09C1AD28_demo_sub(arg0);
         *(u8 *)arg0 = 0;

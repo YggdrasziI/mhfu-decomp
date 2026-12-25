@@ -17,6 +17,7 @@
  *   hold them: the original recomputes them there.
  * - b.w[0] is stored twice in the original (once more before its submit).
  */
+#include "unk_draw.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -48,19 +49,11 @@ typedef struct {
     /* 0x18 */ u32 w[8];
 } LinePacket;
 
-typedef struct {
-    /* 0x00000 */ s32 unk0;
-    /* 0x00004 */ s32 index;
-    char pad8[0x190];
-    /* 0x00198 */ s32 buf[2][0x10000];
-    /* 0x80198 */ s32 *cur;
-} List;
+extern Unk08A62C40 *D_08A62C40;
 
-extern List *D_08A62C40;
+extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
 
-extern s32 func_088596C8(List *, s32 *, s32, s32);
-
-static inline void submit4(List *list, Packet4 *pkt, s32 t, s32 layer) {
+static inline void submit4(Unk08A62C40 *list, Packet4 *pkt, s32 t, s32 layer) {
     s32 i;
     s32 nv;
     s32 skip;
@@ -71,8 +64,8 @@ static inline void submit4(List *list, Packet4 *pkt, s32 t, s32 layer) {
 
     if (layer >= 0 && layer < 0x14) {
         nv = *(s32 *) pkt;
-        if ((u32) ((list->cur - list->buf[list->index]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
-            cur = list->cur;
+        if ((u32) ((list->unk80198 - list->unk198[list->unk4]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
+            cur = list->unk80198;
             if (nv > 0) {
                 pkt->w[t] = (((u32) cur & 0xFF000000) >> 8) | 0x10000000;
                 pkt->w[t + 1] = ((u32) cur & 0xFFFFFF) | 0x01000000;
@@ -84,8 +77,8 @@ static inline void submit4(List *list, Packet4 *pkt, s32 t, s32 layer) {
             i = 0;
             if (n > 0) {
                 do {
-                    *list->cur = *src;
-                    list->cur++;
+                    *list->unk80198 = *src;
+                    list->unk80198++;
                     i++;
                     src++;
                 } while (i < n);
@@ -95,7 +88,7 @@ static inline void submit4(List *list, Packet4 *pkt, s32 t, s32 layer) {
     }
 }
 
-static inline void submitL(List *list, LinePacket *pkt, s32 t, s32 layer) {
+static inline void submitL(Unk08A62C40 *list, LinePacket *pkt, s32 t, s32 layer) {
     s32 i;
     s32 nv;
     s32 skip;
@@ -106,8 +99,8 @@ static inline void submitL(List *list, LinePacket *pkt, s32 t, s32 layer) {
 
     if (layer >= 0 && layer < 0x14) {
         nv = *(s32 *) pkt;
-        if ((u32) ((list->cur - list->buf[list->index]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
-            cur = list->cur;
+        if ((u32) ((list->unk80198 - list->unk198[list->unk4]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
+            cur = list->unk80198;
             if (nv > 0) {
                 pkt->w[t] = (((u32) cur & 0xFF000000) >> 8) | 0x10000000;
                 pkt->w[t + 1] = ((u32) cur & 0xFFFFFF) | 0x01000000;
@@ -119,8 +112,8 @@ static inline void submitL(List *list, LinePacket *pkt, s32 t, s32 layer) {
             i = 0;
             if (n > 0) {
                 do {
-                    *list->cur = *src;
-                    list->cur++;
+                    *list->unk80198 = *src;
+                    list->unk80198++;
                     i++;
                     src++;
                 } while (i < n);

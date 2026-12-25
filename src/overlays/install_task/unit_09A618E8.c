@@ -1,6 +1,7 @@
 /* unit_09A618E8: module install_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A618E8_install_task.
  */
+#include "unk_draw.h"
 #include "unk_ui.h"
 
 /* Draws cell n of a four-column sheet (0x3A x 0x3E pixels) at (x, y): a
@@ -22,14 +23,6 @@ typedef struct {
     u32 unk14;
 } Tex;
 
-typedef struct {
-    /* 0x00000 */ s32 unk0;
-    /* 0x00004 */ s32 index;
-    char pad8[0x190];
-    /* 0x00198 */ s32 buf[2][0x10000];
-    /* 0x80198 */ s32 *cur;
-} List;
-
 /* Twelve commands, jump words at w[12], w[13]. */
 typedef struct {
     s32 nVtx;
@@ -44,12 +37,12 @@ typedef struct {
     u32 w[17];
 } PktS;
 
-extern List *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern Unk089CBBEC *D_089CBBEC;
 
-extern u8 func_08859848(List *, char *, s32, s32, s32, Tex *);
-extern s32 func_0885981C(List *, u32);
-extern s32 func_088596C8(List *, s32 *, s32, s32);
+extern u8 func_08859848(Unk08A62C40 *, char *, s32, s32, s32, Tex *);
+extern s32 func_0885981C(Unk08A62C40 *, u32);
+extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
 
 #define SUBMIT_BODY(J)                                                         \
     s32 i;                                                                     \
@@ -62,11 +55,11 @@ extern s32 func_088596C8(List *, s32 *, s32, s32);
                                                                                \
     if (layer >= 0 && layer < 0x14) {                                          \
         nv = *(s32 *) pkt;                                                     \
-        cur = list->cur;                                                       \
-        if ((u32) ((cur - list->buf[list->index]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) { \
+        cur = list->unk80198;                                                       \
+        if ((u32) ((cur - list->unk198[list->unk4]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) { \
             if (nv > 0) {                                                      \
                 pkt->w[J] = (((u32) cur & 0xFF000000) >> 8) | 0x10000000;      \
-                pkt->w[J + 1] = ((u32) list->cur & 0xFFFFFF) | 0x01000000;     \
+                pkt->w[J + 1] = ((u32) list->unk80198 & 0xFFFFFF) | 0x01000000;     \
             }                                                                  \
             src = &pkt->nCmd;                                                  \
             count = *src++;                                                    \
@@ -75,18 +68,18 @@ extern s32 func_088596C8(List *, s32 *, s32, s32);
             i = 0;                                                             \
             if (n > 0) {                                                       \
                 do {                                                           \
-                    *list->cur = *src;                                         \
-                    list->cur++;                                               \
+                    *list->unk80198 = *src;                                         \
+                    list->unk80198++;                                               \
                     i++;                                                       \
                     src++;                                                     \
                 } while (i < n);                                               \
             }                                                                  \
-            func_088596C8(list, cur + skip, count, layer);                     \
+            func_088596C8((Unk08A62C40 *)list, cur + skip, count, layer);                     \
         }                                                                      \
     }
 
-static inline void submitT(List *list, PktT *pkt, s32 layer) { SUBMIT_BODY(12) }
-static inline void submitS(List *list, PktS *pkt, s32 layer) { SUBMIT_BODY(12) }
+static inline void submitT(Unk08A62C40 *list, PktT *pkt, s32 layer) { SUBMIT_BODY(12) }
+static inline void submitS(Unk08A62C40 *list, PktS *pkt, s32 layer) { SUBMIT_BODY(12) }
 
 void func_09A618E8_install_task(char *arg0, s32 x, s32 y, s32 n) {
     Tex tex;

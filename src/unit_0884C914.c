@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 
 /* func_0884C914: 0x0884C914-0x0884C9B8 (ULES01213) */
 
@@ -10,10 +11,10 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern s32 *D_089CC000;
-extern s32 D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 
-extern int func_088596C8(s32, char *, s32, s32);
-extern void func_0885980C(s32, char *);
+extern int func_088596C8(Unk08A62C40 *, char *, s32, s32);
+extern void func_0885980C(Unk08A62C40 *, char *);
 
 void func_0884C914(char *arg0) {
     s32 n;

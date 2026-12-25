@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 #include "unk_camera.h"
 
 typedef int s32;
 
-extern float *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern void memset(void *, s32, s32);
 
 static inline float cos_vfpu(float x) {
@@ -44,7 +45,7 @@ void func_088144B4(Unk089CBBE4 *arg0, float *m, float fov, float aspect, float a
     float d;
 
     memset(m, 0, 0x40);
-    ab = a * *D_08A62C40;
+    ab = a * D_08A62C40->unk0;
     bb = b * b;
     fov *= 0.5f;
     c = cos_vfpu(fov) / sin_vfpu(fov);

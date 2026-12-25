@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 
 /* func_0884C128: 0x0884C128-0x0884C22C (ULES01213)
  *
@@ -21,17 +22,17 @@ typedef struct {
     s32 unkC[3];
 } Surface;
 
-extern s32 D_089CBBE0;
-extern char *D_08A62C40;
+extern Unk089CBBE0 *D_089CBBE0;
+extern Unk08A62C40 *D_08A62C40;
 
-extern u8 func_088125A4(s32, u8, Surface *);
-extern s32 func_08859480(char *, u32 *, s32, s32);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Surface *);
+extern s32 func_08859480(Unk08A62C40 *, u32 *, s32, s32);
 
 void func_0884C128(char *arg0) {
     Surface surf;
     u32 cmd[16];
 
-    func_088125A4(D_089CBBE0, (u8)(*(s32 *)(D_08A62C40 + 4) ^ 1), &surf);
+    func_088125A4(D_089CBBE0, (u8)(D_08A62C40->unk4 ^ 1), &surf);
     cmd[0] = 0xCC000000;
     cmd[1] = (surf.unk8 & 0xFFFFFF) | 0xB2000000;
     cmd[2] = ((surf.unk8 & 0xFF000000) >> 8) | 0xB3000100;

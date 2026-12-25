@@ -8,6 +8,7 @@
 #include "unk_parts.h"
 #include "unk_result.h"
 #include "unk_empty.h"
+#include "unk_draw.h"
 #include "unk_net.h"
 #include "unk_nodes.h"
 #include "unk_quest.h"
@@ -21,13 +22,13 @@
  * holds (named here); its thread func_0888FD38 draws the frames. The parts that no unit reads
  * through this object stay `char`; the bounds of a part without type are those of the next one. */
 typedef struct Unk08A631A0 {
-    char pad0[0x801A4];
+    /* 0x0 */ Unk08A62C40 unk0; /* D_08A62C40 */
     /* 0x801A4 */ char *unk801A4[4]; /* D_08A8B1E8 */
     char pad801B4[0x14000];
     /* 0x941B4 */ Unk09C18FD0_5000 unk941B4; /* heap */
     /* 0x941DC */ char unk941DC[0x24]; /* D_08A62C64 */
     /* 0x94200 */ char unk94200[0x2FC00]; /* D_089CC434 */
-    /* 0xC3E00 */ char unkC3E00[0xC80]; /* D_089CBBE0 */
+    /* 0xC3E00 */ Unk089CBBE0 unkC3E00; /* D_089CBBE0 */
     /* 0xC4A80 */ Unk08A62D8C unkC4A80; /* D_08A62D8C, func_08880498 */
     /* 0x626F00 */ Unk08A62C5C unk626F00; /* D_08A62C5C */
     /* 0x6A7368 */ char unk6A7368[0x228]; /* func_0884B234 */

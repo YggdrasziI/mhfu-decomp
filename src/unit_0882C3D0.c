@@ -11,6 +11,7 @@
  * - Store order w[1], w[2], w[4], w[5] sets the registers.
  * submit is the helper matched in func_088F4210 (unit_088F4210.c).
  */
+#include "unk_draw.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -36,21 +37,13 @@ typedef struct {
     /* 0x08 */ u32 w[15];
 } Packet;
 
-typedef struct {
-    /* 0x00000 */ s32 unk0;
-    /* 0x00004 */ s32 index;
-    char pad8[0x190];
-    /* 0x00198 */ s32 buf[2][0x10000];
-    /* 0x80198 */ s32 *cur;
-} List;
-
 extern Sprite D_089391A8[];
-extern List *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 
 extern void func_088314A0(Unk089CBBEC *, s32, s32);
-extern s32 func_088596C8(List *, s32 *, s32, s32);
+extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
 
-static inline void submit(List *list, Packet *pkt, s32 layer) {
+static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
     s32 i;
     s32 nv;
     s32 skip;
@@ -61,11 +54,11 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
 
     if (layer >= 0 && layer < 0x14) {
         nv = *(s32 *) pkt;
-        cur = list->cur;
-        if ((u32) ((cur - list->buf[list->index]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
+        cur = list->unk80198;
+        if ((u32) ((cur - list->unk198[list->unk4]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
             if (nv > 0) {
                 pkt->w[10] = (((u32) cur & 0xFF000000) >> 8) | 0x10000000;
-                pkt->w[11] = ((u32) list->cur & 0xFFFFFF) | 0x01000000;
+                pkt->w[11] = ((u32) list->unk80198 & 0xFFFFFF) | 0x01000000;
             }
             src = &pkt->nCmd;
             count = *src++;
@@ -74,8 +67,8 @@ static inline void submit(List *list, Packet *pkt, s32 layer) {
             i = 0;
             if (n > 0) {
                 do {
-                    *list->cur = *src;
-                    list->cur++;
+                    *list->unk80198 = *src;
+                    list->unk80198++;
                     i++;
                     src++;
                 } while (i < n);

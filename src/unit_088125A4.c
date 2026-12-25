@@ -6,6 +6,8 @@
  * Field layout from the loads and stores only (hypothesis).
  */
 
+#include "unk_draw.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -23,8 +25,8 @@ typedef struct {
     f32 f14;
 } Rec;
 
-u8 func_088125A4(Rec *tbl, u8 idx, Rec *out) {
-    Rec *e = (Rec *)((char *)(idx * sizeof(Rec)) + (s32)tbl);
+u8 func_088125A4(Unk089CBBE0 *arg0, u8 idx, Rec *out) {
+    Rec *e = (Rec *)((char *)(idx * sizeof(Rec)) + (s32)arg0);
 
     if (e->b1 != 0) {
         out->b0 = e->b0;

@@ -6,6 +6,7 @@
  * follow the libfont SceFontCharInfo / SceFontGlyphImage layouts (hypothesis).
  */
 
+#include "unk_draw.h"
 #include "unk_text.h"
 
 #pragma optimize_for_size off
@@ -42,8 +43,8 @@ typedef struct {
     s32 unkC[3];
 } Surface;
 
-extern s32 D_089CBBE0;
-extern u8 func_088125A4(s32, u8, Surface *);
+extern Unk089CBBE0 *D_089CBBE0;
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Surface *);
 extern s32 func_08894874(Unk08A631A8 *, s32);
 extern s32 sceFontGetCharInfo(s32, s32, CharInfo *);
 extern s32 sceFontGetCharGlyphImage(s32, s32, GlyphImage *);

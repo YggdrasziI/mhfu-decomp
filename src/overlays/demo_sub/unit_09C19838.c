@@ -1,6 +1,7 @@
 /* unit_09C19838: 0x09C19838-0x09C19B10, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C19838_demo_sub.
  */
+#include "unk_draw.h"
 
 /* func_09C19838_demo_sub (demo_sub.ovl, ULES01213)
  *
@@ -26,14 +27,14 @@ typedef struct {
     u32 unk14;
 } Tex;
 
-extern s32 D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern s32 D_09A0B540;
-extern u32 *func_088597FC(s32);
+extern u32 *func_088597FC(Unk08A62C40 *);
 extern s32 func_08898898(s32, s32);
-extern u8 func_08859848(s32, s32, s32, s32, s32, Tex *);
-extern s32 func_0885981C(s32, u32);
-extern int func_088596C8(s32, u32 *, s32, s32);
-extern void func_0885980C(s32, u32 *);
+extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
+extern s32 func_0885981C(Unk08A62C40 *, u32);
+extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
+extern void func_0885980C(Unk08A62C40 *, u32 *);
 
 void func_09C19838_demo_sub(char *arg0) {
     Tex tex;

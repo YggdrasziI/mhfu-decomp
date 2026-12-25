@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09A63380_game_task.
  */
 
+#include "unk_draw.h"
+
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
@@ -20,21 +22,13 @@ typedef struct {
     /* 0x08 */ u32 w[14];
 } Packet;
 
-typedef struct {
-    /* 0x00000 */ s32 unk0;
-    /* 0x00004 */ s32 index;
-    char pad8[0x190];
-    /* 0x00198 */ s32 buf[2][0x10000];
-    /* 0x80198 */ s32 *cur;
-} List;
+extern Unk08A62C40 *D_08A62C40;
 
-extern List *D_08A62C40;
+extern u32 *func_088597FC(Unk08A62C40 *);
+extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
+extern void func_0885980C(Unk08A62C40 *, u32 *);
 
-extern u32 *func_088597FC(List *);
-extern s32 func_088596C8(List *, s32 *, s32, s32);
-extern void func_0885980C(List *, u32 *);
-
-static inline void submit(List *list, Packet *pkt) {
+static inline void submit(Unk08A62C40 *list, Packet *pkt) {
     s32 i;
     s32 nv;
     s32 skip;
@@ -44,8 +38,8 @@ static inline void submit(List *list, Packet *pkt) {
     s32 count;
 
     nv = *(s32 *)pkt;
-    if ((u32) ((list->cur - list->buf[list->index]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
-        cur = list->cur;
+    if ((u32) ((list->unk80198 - list->unk198[list->unk4]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
+        cur = list->unk80198;
         if (nv > 0) {
             pkt->w[9] = (((u32) cur & 0xFF000000) >> 8) | 0x10000000;
             pkt->w[10] = ((u32) cur & 0xFFFFFF) | 0x01000000;
@@ -57,8 +51,8 @@ static inline void submit(List *list, Packet *pkt) {
         i = 0;
         if (n > 0) {
             do {
-                *list->cur = *src;
-                list->cur++;
+                *list->unk80198 = *src;
+                list->unk80198++;
                 i++;
                 src++;
             } while (i < n);

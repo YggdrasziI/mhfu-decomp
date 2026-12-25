@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 #include "unk_ui.h"
 
 /* func_088314A0: builds a block of texture-setup display-list words (from a
@@ -50,15 +51,15 @@ typedef struct {
 } Cmd;
 
 extern s32 D_09A0B540;
-extern s32 D_08A62C40;
-extern s32 D_089CBBE0;
+extern Unk08A62C40 *D_08A62C40;
+extern Unk089CBBE0 *D_089CBBE0;
 extern s32 func_08898898(s32, s32);
-extern u8 func_08859848(s32, s32, s32, s32, s32, Tex *);
-extern s32 func_0885981C(s32, u32);
-extern u8 func_088125A4(s32, u8, Surface *);
-extern int func_088596C8(char *, u32 *, s32, s32);
+extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
+extern s32 func_0885981C(Unk08A62C40 *, u32);
+extern u8 func_088125A4(Unk089CBBE0 *, u8, Surface *);
+extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 
-static inline s32 push(char *l, Cmd *c, s32 id) {
+static inline s32 push(Unk08A62C40 *l, Cmd *c, s32 id) {
     s32 i;
     u32 *src;
     u32 *start;
@@ -68,21 +69,21 @@ static inline s32 push(char *l, Cmd *c, s32 id) {
     if (id < 0 || id >= 20) {
         return 0;
     }
-    start = *(u32 **)(l + 0x80198);
+    start = ((u32 *)l->unk80198);
     pre = c->n0;
-    if ((u32)((start - (u32 *)(l + (*(s32 *)(l + 4) << 18) + 0x198)) + (*(volatile s32 *)&c->n0 + c->n1)) >= 0x10000) {
+    if ((u32)((start - (u32 *)((char *)l + (l->unk4 << 18) + 0x198)) + (*(volatile s32 *)&c->n0 + c->n1)) >= 0x10000) {
         return 0;
     }
     if (pre > 0) {
         c->tail[0] = (((u32)start & 0xFF000000) >> 8) | 0x10000000;
-        c->tail[1] = (*(u32 *)(l + 0x80198) & 0xFFFFFF) | 0x01000000;
+        c->tail[1] = ((u32)l->unk80198 & 0xFFFFFF) | 0x01000000;
     }
     src = (u32 *)&c->n1;
     src++;
     fin = *(volatile s32 *)&c->n0;
     for (i = 0; i < c->n0 + c->n1; i++) {
-        **(u32 **)(l + 0x80198) = *src;
-        *(u32 **)(l + 0x80198) += 1;
+        **(u32 **)&l->unk80198 = *src;
+        *(u32 **)&l->unk80198 += 1;
         src++;
     }
     func_088596C8(l, start + fin, c->n1, id);
@@ -138,5 +139,5 @@ void func_088314A0(Unk089CBBEC *arg0, s32 arg1, s32 arg2) {
         }
         *(u32 *)((char *)&c + 0x28) = ((n + 7) >> 3) | 0xC4000000;
     }
-    push((char *)D_08A62C40, &c, arg0->unk534);
+    push(D_08A62C40, &c, arg0->unk534);
 }

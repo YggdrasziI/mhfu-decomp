@@ -8,6 +8,8 @@
  * sets the saved registers.
  */
 
+#include "unk_draw.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -30,19 +32,11 @@ typedef struct {
     /* 0x18 */ u32 w[8];
 } Line;
 
-typedef struct {
-    /* 0x00000 */ s32 unk0;
-    /* 0x00004 */ s32 index;
-    char pad8[0x190];
-    /* 0x00198 */ s32 buf[2][0x10000];
-    /* 0x80198 */ s32 *cur;
-} List;
+extern Unk08A62C40 *D_08A62C40;
 
-extern List *D_08A62C40;
+extern s32 func_088596C8(Unk08A62C40 *, s32 *, s32, s32);
 
-extern s32 func_088596C8(List *, s32 *, s32, s32);
-
-static inline void submitFill(List *list, Fill *pkt) {
+static inline void submitFill(Unk08A62C40 *list, Fill *pkt) {
     s32 i;
     s32 nv;
     s32 skip;
@@ -52,8 +46,8 @@ static inline void submitFill(List *list, Fill *pkt) {
     s32 count;
 
     nv = *(s32 *)pkt;
-    if ((u32) ((list->cur - list->buf[list->index]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
-        cur = list->cur;
+    if ((u32) ((list->unk80198 - list->unk198[list->unk4]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
+        cur = list->unk80198;
         if (nv > 0) {
             pkt->w[9] = (((u32) cur & 0xFF000000) >> 8) | 0x10000000;
             pkt->w[10] = ((u32) cur & 0xFFFFFF) | 0x01000000;
@@ -65,8 +59,8 @@ static inline void submitFill(List *list, Fill *pkt) {
         i = 0;
         if (n > 0) {
             do {
-                *list->cur = *src;
-                list->cur++;
+                *list->unk80198 = *src;
+                list->unk80198++;
                 i++;
                 src++;
             } while (i < n);
@@ -75,7 +69,7 @@ static inline void submitFill(List *list, Fill *pkt) {
     }
 }
 
-static inline void submitLine(List *list, Line *pkt) {
+static inline void submitLine(Unk08A62C40 *list, Line *pkt) {
     s32 i;
     s32 nv;
     s32 skip;
@@ -85,8 +79,8 @@ static inline void submitLine(List *list, Line *pkt) {
     s32 count;
 
     nv = *(s32 *)pkt;
-    if ((u32) ((list->cur - list->buf[list->index]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
-        cur = list->cur;
+    if ((u32) ((list->unk80198 - list->unk198[list->unk4]) + (pkt->nVtx + pkt->nCmd)) < 0x10000) {
+        cur = list->unk80198;
         if (nv > 0) {
             pkt->w[3] = (((u32) cur & 0xFF000000) >> 8) | 0x10000000;
             pkt->w[4] = ((u32) cur & 0xFFFFFF) | 0x01000000;
@@ -98,8 +92,8 @@ static inline void submitLine(List *list, Line *pkt) {
         i = 0;
         if (n > 0) {
             do {
-                *list->cur = *src;
-                list->cur++;
+                *list->unk80198 = *src;
+                list->unk80198++;
                 i++;
                 src++;
             } while (i < n);

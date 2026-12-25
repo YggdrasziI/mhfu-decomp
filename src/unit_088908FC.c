@@ -9,6 +9,7 @@
  * arg2 are not used (the callers pass three arguments).
  */
 
+#include "unk_draw.h"
 #include "unk_text.h"
 
 #pragma optimize_for_size off
@@ -17,9 +18,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern s32 D_089CBBE0;
+extern Unk089CBBE0 *D_089CBBE0;
 extern const u16 D_08931ABC[];
-extern s32 func_08811E18(s32, s32, s32, u16, u16, u16, s32);
+extern s32 func_08811E18(Unk089CBBE0 *, s32, s32, u16, u16, u16, s32);
 extern void func_08890B38(Unk08A631A8 *);
 extern void func_08890BBC(Unk08A631A8 *);
 extern void func_08890CE0(Unk08A631A8 *);
@@ -29,29 +30,29 @@ void func_088908FC(Unk08A631A8 *arg0, u8 arg1, s32 arg2) {
     const u16 *src;
     u16 *dst;
     s32 i;
-    char *p;
+    Unk089CBBE0 *p;
 
     func_08811E18(D_089CBBE0, 3, 0x100, 0x100, 4, 0, -1);
     func_08811E18(D_089CBBE0, 4, 0x100, 0x100, 4, 0, -1);
     func_08811E18(D_089CBBE0, 5, 0x100, 0x100, 4, 0, -1);
-    p = (char *)D_089CBBE0;
-    *(u16 *)(p + 0x5C) = 2;
+    p = D_089CBBE0;
+    *(u16 *)((char *)p + 0x5C) = 2;
     src = D_08931ABC;
-    dst = *(u16 **)(p + 0x58);
+    dst = *(u16 **)((char *)p + 0x58);
     for (i = 0; i < 0x40; i++) {
         *dst++ = *src++;
     }
-    p = (char *)D_089CBBE0;
-    *(u16 *)(p + 0x74) = 2;
+    p = D_089CBBE0;
+    *(u16 *)((char *)p + 0x74) = 2;
     src = D_08931ABC;
-    dst = *(u16 **)(p + 0x70);
+    dst = *(u16 **)((char *)p + 0x70);
     for (i = 0; i < 0x40; i++) {
         *dst++ = *src++;
     }
-    p = (char *)D_089CBBE0;
-    *(u16 *)(p + 0x8C) = 2;
+    p = D_089CBBE0;
+    *(u16 *)((char *)p + 0x8C) = 2;
     src = D_08931ABC;
-    dst = *(u16 **)(p + 0x88);
+    dst = *(u16 **)((char *)p + 0x88);
     for (i = 0; i < 0x40; i++) {
         *dst++ = *src++;
     }

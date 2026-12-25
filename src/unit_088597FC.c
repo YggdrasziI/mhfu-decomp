@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_draw.h"
 
 typedef int s32;
 
-s32 func_088597FC(char *arg0) {
-    return *(s32 *)(arg0 + 0x80198);
+s32 func_088597FC(Unk08A62C40 *arg0) {
+    return (s32)arg0->unk80198;
 }
 
-void func_0885980C(char *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x80198) = arg1;
+void func_0885980C(Unk08A62C40 *arg0, s32 arg1) {
+    *(s32 *)&arg0->unk80198 = arg1;
 }

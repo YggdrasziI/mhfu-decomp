@@ -1,6 +1,7 @@
 /* unit_09AF26B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF26B0_lobby_task.
  */
+#include "unk_draw.h"
 
 /* Draws the textured sprite (four vertices at +0x68) straight into the display list. */
 
@@ -26,13 +27,13 @@ typedef struct Mtx {
 
 extern u32 *D_089CC000;
 extern s32 D_089CBFFC;
-extern s32 D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern s32 D_09A0B540;
 
 extern void func_0884CDE4(s32, char *);
 extern s32 func_08898898(s32, s32);
-extern u8 func_08859848(s32, s32, s32, s32, s32, Tex *);
-extern s32 func_0885981C(s32, u32);
+extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
+extern s32 func_0885981C(Unk08A62C40 *, u32);
 
 #define GE(v) (*D_089CC000 = (v), D_089CC000++)
 

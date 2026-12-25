@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 #include "unk_parts.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -29,13 +30,13 @@ extern void func_088ADF24(Unk09A1FDDC *);
 extern void func_088AB1CC(Unk09A1DAEC *);
 extern void func_08898980(Unk09A0B544 *);
 extern void func_088C0084(Unk09A44C60 *);
-extern void func_088592A8(char *);
-extern void func_08859218(char *);
+extern void func_088592A8(Unk08A62C40 *);
+extern void func_08859218(Unk08A62C40 *);
 extern s32 sceKernelDcacheWritebackAll(void);
-extern void func_08859224(char *);
-extern void func_08859728(char *);
+extern void func_08859224(Unk08A62C40 *);
+extern void func_08859728(Unk08A62C40 *);
 
-void func_088590B0(char *arg0) {
+void func_088590B0(Unk08A62C40 *arg0) {
     func_088597BC();
     func_08868B6C(D_08A62C60);
     if ((bool)(D_08A631A0->unkF7A57C & 1) != 0) {
@@ -44,7 +45,7 @@ void func_088590B0(char *arg0) {
         func_08898980(D_09A0B544);
     }
     func_088C0084(D_09A44C60);
-    if (*(u8 *)(arg0 + 0x801A0) == 0) {
+    if (arg0->unk801A0 == 0) {
         func_088592A8(arg0);
     }
     func_08859218(arg0);

@@ -3,6 +3,7 @@
  * list of D_08A62C5C, destroys and frees it; then clears +0x1270 and calls
  * func_08812264 for 0x25-0x28.
  */
+#include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_nodes.h"
@@ -26,13 +27,13 @@ extern "C" {
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern Unk08A62C5C *D_08A62C5C;
-extern char *D_089CBBE0;
+extern Unk089CBBE0 *D_089CBBE0;
 
 extern signed char func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09C33EE0(Unk09D19760 *, u8);
 extern void func_088688C8(Unk08A62C5C *, Obj *);
 extern void func_08859C40(void *, Obj *);
-extern void func_08812264(char *, u8);
+extern void func_08812264(Unk089CBBE0 *, u8);
 
 static inline void unlink(Obj *obj, Unk08A62C5C *g) {
     Obj *next = NEXT(obj);

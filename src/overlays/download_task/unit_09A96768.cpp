@@ -1,6 +1,7 @@
 /* unit_09A96768: module download_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A96768_download_task.
  */
+#include "unk_draw.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -54,7 +55,7 @@ extern "C" {
 
 extern char *D_089CC01C;
 extern Files *D_089CC434;
-extern char *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
@@ -71,7 +72,7 @@ extern u32 D_09BA4D18_download_task;
 
 extern int sceCtrlReadBufferPositive(Pad *, s32);
 extern void func_0884D790(char *, s16, s32);
-extern void func_08859218(char *);
+extern void func_08859218(Unk08A62C40 *);
 extern void func_08880708(Unk08A62D8C *);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 extern u8 func_08881970(Unk08A62D8C *);
@@ -233,7 +234,7 @@ extern "C" void func_09A96768_download_task(Task *self) {
         D_089CC434->vfunc_20(0xC, (s32)store->unk10, -1);
         D_089CC434->vfunc_20(0xD, (s32)store->unk14, -1);
         func_09A6AFF8_download_task(D_09AA80C0_download_task, 1);
-        *(u8 *)(D_08A62C40 + 0x801A0) = 1;
+        D_08A62C40->unk801A0 = 1;
         func_09A687D0_download_task();
         func_09A974B8_download_task(self);
         func_08908B58(func_09A69B10_download_task, func_09A69B38_download_task);
@@ -259,7 +260,7 @@ extern "C" void func_09A96768_download_task(Task *self) {
                 func_08898748(D_09A0B540, 0xC);
                 func_088BA860(D_09A44C60);
                 func_08882F58(D_08A62D8C, 0);
-                *(u8 *)(D_08A62C40 + 0x801A0) = 0;
+                D_08A62C40->unk801A0 = 0;
                 func_0884D790(D_089CC01C, 1, 1);
                 self->step += 2;
                 return;
@@ -271,7 +272,7 @@ extern "C" void func_09A96768_download_task(Task *self) {
                 func_08898748(D_09A0B540, 0xC);
                 func_08882F58(D_08A62D8C, 0);
                 func_088BA860(D_09A44C60);
-                *(u8 *)(D_08A62C40 + 0x801A0) = 0;
+                D_08A62C40->unk801A0 = 0;
                 func_0884D790(D_089CC01C, 1, 1);
                 self->step += 2;
                 return;
@@ -282,7 +283,7 @@ extern "C" void func_09A96768_download_task(Task *self) {
         }
     }
     case 6:
-        *(u8 *)(D_08A62C40 + 0x801A0) = 0;
+        D_08A62C40->unk801A0 = 0;
         func_0884D790(D_089CC01C, 0x10, 1);
         self->step++;
         func_09A98288_download_task(self);

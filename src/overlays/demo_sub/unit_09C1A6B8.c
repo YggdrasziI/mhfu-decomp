@@ -1,6 +1,7 @@
 /* unit_09C1A6B8: 0x09C1A6B8-0x09C1A958, overlay demo_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C1A6B8_demo_sub.
  */
+#include "unk_draw.h"
 
 /* Thread entry (an infinite loop, no return) started by func_09C1AAB0_demo_sub:
  * decodes the video access units. The three threads (func_09C1A550_demo_sub,
@@ -15,7 +16,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern s32 D_08A62C4C;
-extern char *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 
 extern int sceKernelWaitEventFlag(s32, s32, s32, s32, s32);
 extern s32 sceKernelPollEventFlag(s32, s32, s32, s32);
@@ -85,7 +86,7 @@ void func_09C1A6B8_demo_sub(s32 args, char **argp) {
                 sceKernelDelayThread(100);
             }
             *(u8 *)(s + 0x980) = buf;
-            *(u8 *)(D_08A62C40 + 0x801A0) = 1;
+            D_08A62C40->unk801A0 = 1;
             sceDisplaySetFrameBuf(((*(s32 *)(s + 0x8D8) + 0x1FFF) & ~0x1FFF) + *(u8 *)(s + 0x980) * 0x88000, 0x200, 3, 1);
             buf ^= 1;
         }

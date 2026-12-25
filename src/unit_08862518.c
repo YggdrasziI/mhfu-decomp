@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 
 /* func_08862518: builds texture-setup display-list commands for each entry. */
 #pragma optimize_for_size off
@@ -21,9 +22,9 @@ typedef struct {
     u32 unk14;
 } Tex;
 
-extern s32 D_08A62C40;
-extern u8 func_08859848(s32, s32, s32, s32, s32, Tex *);
-extern s32 func_0885981C(s32, u32);
+extern Unk08A62C40 *D_08A62C40;
+extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
+extern s32 func_0885981C(Unk08A62C40 *, u32);
 
 s32 func_08862518(char *arg0, char *arg1, char *arg2, u8 arg3) {
     Tex tex;

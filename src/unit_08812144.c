@@ -2,27 +2,19 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 pad0;
-    u8 state;
-    u16 count;
-    s32 size;
-    s32 addr;
-    u8 pad[0xC];
-} Entry;
+extern s32 func_08812308(Unk089CBBE0 *arg0);
+extern s32 func_08812338(Unk089CBBE0 *arg0, u32 arg1);
+extern void func_088124D8(Unk089CBBE0 *arg0, u32 arg1, s32 arg2);
 
-extern s32 func_08812308(char *arg0);
-extern s32 func_08812338(char *arg0, u32 arg1);
-extern void func_088124D8(char *arg0, u32 arg1, s32 arg2);
-
-u8 func_08812144(char *arg0, u8 arg1, s32 arg2, s32 arg3) {
-    Entry *e;
+u8 func_08812144(Unk089CBBE0 *arg0, u8 arg1, s32 arg2, s32 arg3) {
+    Unk089CBBE0_0 *e;
     u32 n;
     s32 r;
     u32 blk;
@@ -34,26 +26,26 @@ u8 func_08812144(char *arg0, u8 arg1, s32 arg2, s32 arg3) {
             return 0xFF;
         }
     }
-    e = (Entry *)arg0 + arg1;
-    if (e->state != 0) {
+    e = (Unk089CBBE0_0 *)(char *)arg0 + arg1;
+    if (e->unk1 != 0) {
         return 0xFF;
     }
     n = (u32)(arg2 + 0x7F) >> 7;
-    p = &e->size;
+    p = (s32 *)&e->unk4;
     if (arg3 == -1) {
         r = func_08812338(arg0, n);
         if (r == -1) {
             return 0xFF;
         }
-        p[1] = *(s32 *)(arg0 + 0x450) + (r << 7);
+        p[1] = arg0->unk450 + (r << 7);
         blk = r;
     } else {
-        p[1] = arg3 + *(s32 *)(arg0 + 0x450);
+        p[1] = arg3 + arg0->unk450;
         blk = (u32)arg3 >> 7;
     }
     func_088124D8(arg0, blk, n);
-    e->count = n;
-    e->state = 5;
-    e->size = n << 7;
+    e->unk2 = n;
+    e->unk1 = 5;
+    *(s32 *)&e->unk4 = n << 7;
     return arg1;
 }

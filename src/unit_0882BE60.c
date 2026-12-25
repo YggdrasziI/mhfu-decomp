@@ -9,6 +9,7 @@
  * the one of func_0882AF70. The sum x + w in its own local, set before the
  * colour, gives the `or` operand order of the second vertex word.
  */
+#include "unk_draw.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -36,11 +37,11 @@ typedef struct {
 } Cmd;
 
 extern Ent D_089391A8[];
-extern s32 D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern void func_088314A0(Unk089CBBEC *, s32, s32);
-extern int func_088596C8(char *, u32 *, s32, s32);
+extern int func_088596C8(Unk08A62C40 *, u32 *, s32, s32);
 
-static inline s32 push(char *l, Cmd *c, s32 id) {
+static inline s32 push(Unk08A62C40 *l, Cmd *c, s32 id) {
     s32 i;
     u32 *src;
     u32 *start;
@@ -50,21 +51,21 @@ static inline s32 push(char *l, Cmd *c, s32 id) {
     if (id < 0 || id >= 20) {
         return 0;
     }
-    start = *(u32 **)(l + 0x80198);
+    start = ((u32 *)l->unk80198);
     pre = c->n0;
-    if ((u32)((start - (u32 *)(l + (*(s32 *)(l + 4) << 18) + 0x198)) + (*(volatile s32 *)&c->n0 + c->n1)) >= 0x10000) {
+    if ((u32)((start - (u32 *)((char *)l + (l->unk4 << 18) + 0x198)) + (*(volatile s32 *)&c->n0 + c->n1)) >= 0x10000) {
         return 0;
     }
     if (pre > 0) {
         c->tail[0] = (((u32)start & 0xFF000000) >> 8) | 0x10000000;
-        c->tail[1] = (*(u32 *)(l + 0x80198) & 0xFFFFFF) | 0x01000000;
+        c->tail[1] = ((u32)l->unk80198 & 0xFFFFFF) | 0x01000000;
     }
     src = (u32 *)&c->n1;
     src++;
     fin = *(volatile s32 *)&c->n0;
     for (i = 0; i < c->n0 + c->n1; i++) {
-        **(u32 **)(l + 0x80198) = *src;
-        *(u32 **)(l + 0x80198) += 1;
+        **(u32 **)&l->unk80198 = *src;
+        *(u32 **)&l->unk80198 += 1;
         src++;
     }
     func_088596C8(l, start + fin, c->n1, id);
@@ -97,5 +98,5 @@ void func_0882BE60(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, 
     c.w[7] = 0xC9000100;
     c.w[0] = (e->v << 16) | e->u;
     c.w[3] = ((e->v + e->dv) << 16) | (e->u + e->du);
-    push((char *)D_08A62C40, &c, arg0->unk534);
+    push(D_08A62C40, &c, arg0->unk534);
 }

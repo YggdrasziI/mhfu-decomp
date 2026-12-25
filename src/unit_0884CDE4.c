@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 #include "unk_camera.h"
 
 typedef int s32;
@@ -12,7 +13,7 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern f32 *D_08A62C40;
+extern Unk08A62C40 *D_08A62C40;
 extern Unk089CBBE4 *D_089CBBE4;
 extern u32 *D_089CC000;
 
@@ -49,7 +50,7 @@ void func_0884CDE4(s32 arg0, Mtx *arg1) {
     f32 s;
     u32 *p;
 
-    s = *D_08A62C40;
+    s = D_08A62C40->unk0;
     mtx_identity(&m);
     m.m[0] = s;
     m.m[5] = s;

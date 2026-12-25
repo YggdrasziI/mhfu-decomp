@@ -2,37 +2,21 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_draw.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u16 w;
-    u16 h;
-    s32 addr;
-    s32 unk8;
-    s32 unkC;
-} Sub;
+extern s32 func_08812308(Unk089CBBE0 *arg0);
+extern s32 func_088123C8(Unk089CBBE0 *arg0);
+extern s32 func_08812338(Unk089CBBE0 *arg0, s32 arg1);
+extern void func_088124D8(Unk089CBBE0 *arg0, u32 arg1, s32 arg2);
 
-typedef struct {
-    u8 unk0;
-    u8 state;
-    u16 size;
-    Sub sub;
-    u16 unk14;
-    u16 pad_16;
-} Entry;
-
-extern s32 func_08812308(char *arg0);
-extern s32 func_088123C8(char *arg0);
-extern s32 func_08812338(char *arg0, s32 arg1);
-extern void func_088124D8(char *arg0, u32 arg1, s32 arg2);
-
-s32 func_08811E18(char *arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, u16 arg5, s32 arg6) {
-    Entry *e;
-    Sub *s;
+s32 func_08811E18(Unk089CBBE0 *arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, u16 arg5, s32 arg6) {
+    Unk089CBBE0_0 *e;
+    Unk089CBBE0_0_4 *s;
     s32 r;
 
     if ((u8)arg1 == 0xFF) {
@@ -41,40 +25,40 @@ s32 func_08811E18(char *arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, u16 arg5, 
             return 0xFF;
         }
     }
-    e = (Entry *)arg0 + (u8)arg1;
-    if (e->state != 0) {
+    e = (Unk089CBBE0_0 *)(char *)arg0 + (u8)arg1;
+    if (e->unk1 != 0) {
         return 0xFF;
     }
-    *(u16 *)((char *)e + 0xC) = arg4;
+    e->unk4.unk8 = arg4;
     e->unk14 = arg5;
-    s = &e->sub;
-    switch (*(u16 *)((char *)e + 0xC)) {
+    s = &e->unk4;
+    switch (e->unk4.unk8) {
     case 0:
     case 1:
     case 2:
-        s->w = ((u16)arg2 + 7) / 8 * 8;
-        s->h = ((u16)arg3 + 7) / 8 * 8;
-        arg2 = (u32)(s->w * s->h * 2) >> 7;
+        s->unk0 = ((u16)arg2 + 7) / 8 * 8;
+        s->unk2 = ((u16)arg3 + 7) / 8 * 8;
+        arg2 = (u32)(s->unk0 * s->unk2 * 2) >> 7;
         s->unkC = 0;
         break;
     case 3:
-        s->w = ((u16)arg2 + 3) / 4 * 4;
-        s->h = ((u16)arg3 + 7) / 8 * 8;
-        arg2 = (u32)(s->w * s->h * 4) >> 7;
+        s->unk0 = ((u16)arg2 + 3) / 4 * 4;
+        s->unk2 = ((u16)arg3 + 7) / 8 * 8;
+        arg2 = (u32)(s->unk0 * s->unk2 * 4) >> 7;
         s->unkC = 0;
         break;
     case 4:
-        s->w = ((u16)arg2 + 31) / 32 * 32;
-        s->h = ((u16)arg3 + 7) / 8 * 8;
-        arg2 = s->w * s->h / 2 / 128;
+        s->unk0 = ((u16)arg2 + 31) / 32 * 32;
+        s->unk2 = ((u16)arg3 + 7) / 8 * 8;
+        arg2 = s->unk0 * s->unk2 / 2 / 128;
         if ((s->unkC = func_088123C8(arg0)) == -1) {
             return 0xFF;
         }
         break;
     case 5:
-        s->w = ((u16)arg2 + 15) / 16 * 16;
-        s->h = ((u16)arg3 + 7) / 8 * 8;
-        arg2 = s->w * s->h / 128;
+        s->unk0 = ((u16)arg2 + 15) / 16 * 16;
+        s->unk2 = ((u16)arg3 + 7) / 8 * 8;
+        arg2 = s->unk0 * s->unk2 / 128;
         if ((s->unkC = func_088123C8(arg0)) == -1) {
             return 0xFF;
         }
@@ -92,13 +76,13 @@ s32 func_08811E18(char *arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4, u16 arg5, 
         if (r == -1) {
             return 0xFF;
         }
-        s->addr = *(s32 *)(arg0 + 0x450) + (r << 7);
+        s->unk4 = arg0->unk450 + (r << 7);
     } else {
         r = (u32)arg6 >> 7;
-        s->addr = arg6 + *(s32 *)(arg0 + 0x450);
+        s->unk4 = arg6 + arg0->unk450;
     }
     func_088124D8(arg0, r, arg2);
-    e->size = arg2;
-    e->state = 3;
+    e->unk2 = arg2;
+    e->unk1 = 3;
     return arg1;
 }

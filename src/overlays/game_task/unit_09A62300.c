@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A62300_game_task.
  */
+#include "unk_draw.h"
 #include "unk_parts.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -28,7 +29,7 @@ extern Unk08A62C5C *D_08A62C5C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09C121B0_game_task;
 extern Unk08A631A0 *D_08A631A0;
-extern s32 D_089CBBE0;
+extern Unk089CBBE0 *D_089CBBE0;
 extern char *D_089CC434;
 
 extern void func_09A62640_game_task(char *);
@@ -56,7 +57,7 @@ extern void func_08867260(Unk08A62C5C *, s32, s32);
 extern void func_08882F58(Unk08A62D8C *, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_088DD91C(Unk09A4F0D0 *);
-extern void func_08812264(s32, u8);
+extern void func_08812264(Unk089CBBE0 *, u8);
 extern void func_088832B4(Unk08A62D8C *, s32, s32);
 
 /* 0 when the state word is 0 or 3, else 1 (inline helper, needed for the beqzl/bnel shape). */
