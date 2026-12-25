@@ -41,8 +41,8 @@ extern f32 D_09C0B698_game_task;
 extern s32 __ptmf_test(f32 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09A87C78_game_task(char *, u16 *, s16 *);
-extern s8 func_09A882D0_game_task(char *);
+extern void func_09A87C78_game_task(UnkObj_A *, u16 *, s16 *);
+extern s8 func_09A882D0_game_task(UnkObj_A *);
 extern s32 func_09B67638_game_task(V24 *, s32);
 extern void func_09B674C0_game_task(V24 *, UnkObj_A *, s32, char *);
 extern void func_09B671B8_game_task(V24 *);
@@ -87,7 +87,7 @@ void func_09B9D148_game_task(V24 *arg0) {
     *(s32 *)(o + 0x38) = 0;
     id = 0;
     val = 0;
-    func_09A87C78_game_task((char *)e, &id, &val);
+    func_09A87C78_game_task((UnkObj_A *)e, &id, &val);
     if (val > 0) {
         if (id == 2 || id == 4 || id == 1) {
             if (func_088900C4(D_08A631A0, 1) % 3 == 0) {
@@ -108,7 +108,7 @@ void func_09B9D148_game_task(V24 *arg0) {
         break;
     }
     *(u8 *)(o + 0x2B) &= 0x3F;
-    s8 rate = func_09A882D0_game_task((char *)e);
+    s8 rate = func_09A882D0_game_task((UnkObj_A *)e);
     s32 r = func_088900C4(D_08A631A0, 1) % 100;
 
     if (r < rate) {

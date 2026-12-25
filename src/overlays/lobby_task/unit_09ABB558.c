@@ -13,7 +13,7 @@ typedef float f32;
 
 extern void func_08864554(UnkObj_A *);
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
-extern void func_09ABE318_lobby_task(char *);
+extern void func_09ABE318_lobby_task(UnkObj_A *);
 
 void func_09ABB558_lobby_task(char *self) {
     func_08864554((UnkObj_A *)self);
@@ -40,6 +40,6 @@ void func_09ABB558_lobby_task(char *self) {
     *(s16 *)(self + 0x500) = 0;
     *(s16 *)(self + 0x506) = 0;
     *(u8 *)(self + 0x485) = 0;
-    func_09ABE318_lobby_task(self);
+    func_09ABE318_lobby_task((UnkObj_A *)self);
     *(s32 *)(self + 0x1C0) = 7;
 }

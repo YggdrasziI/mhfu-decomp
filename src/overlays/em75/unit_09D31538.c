@@ -20,7 +20,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D1C910_em75(UnkObj_A *, s32, s32, f32);
+extern void func_09D1C910_em75(Unk09AC46B0 *, s32, s32, f32);
 extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 
 void func_09D31538_em75(Unk09AC46B0 *p) {
@@ -74,7 +74,7 @@ void func_09D31538_em75(Unk09AC46B0 *p) {
         break;
     case 5:
         if ((u8)func_08864348(p->unk80, 0, 116.0f) == 1) {
-            func_09D1C910_em75((UnkObj_A *)p, 0, 0, 1.0f);
+            func_09D1C910_em75(p, 0, 0, 1.0f);
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;

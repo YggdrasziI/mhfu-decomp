@@ -35,42 +35,18 @@ typedef struct Ang {
     s32 x, y, z;
 } __attribute__((aligned(16))) Ang;
 
-typedef struct Obj {
-    char pad0[0x1E8];
-    u8 type;
-    u8 mode;
-    char pad1EA[0x1F4 - 0x1EA];
-    s32 unk1F4;
-    char pad1F8[0x200 - 0x1F8];
-    Vec pos;
-    Vec pos2;
-    Vec scale;
-    char pad230[0x270 - 0x230];
-    f32 unk270;
-    u16 unk274;
-    char pad276[2];
-    s32 unk278;
-    u16 unk27C;
-    char pad27E[2];
-    u8 unk280;
-    char pad281[0x29A - 0x281];
-    u16 unk29A;
-    char pad29C[0x410 - 0x29C];
-    s32 flags;
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern void func_09C38988_game_sub(Obj *o, s32 k, Sphere *out);
+extern void func_09C38988_game_sub(UnkObj_A *o, s32 k, Sphere *out);
 extern void func_09C41D28_game_sub(Vec *out, Ang *a);
 extern void func_09C41D10_game_sub(Mtx *m);
 extern void func_09C41C60_game_sub(Mtx *dst, Mtx *src, f32 a);
 extern void func_09C41BB0_game_sub(Mtx *dst, Mtx *src, f32 a);
 extern void func_09C41B00_game_sub(Mtx *dst, Mtx *src, f32 a);
-extern void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, Obj *ctx);
-extern void func_09C38AA8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, Obj *ctx);
+extern void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, UnkObj_A *ctx);
+extern void func_09C38AA8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, UnkObj_A *ctx);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -123,7 +99,7 @@ static inline void vec_add_to(Vec *b, Vec *dst) {
     }
 }
 
-void func_09C416E0_game_sub(Obj *o, s32 keep) {
+void func_09C416E0_game_sub(UnkObj_A *o, s32 keep) {
     Vec scale;
     Vec from;
     Vec pos;
@@ -139,22 +115,22 @@ void func_09C416E0_game_sub(Obj *o, s32 keep) {
     if (keep == 0) {
         o->unk278 = 0;
     }
-    if ((s32)((o->flags & 1) != 0) == 0) {
+    if ((s32)((o->unk410 & 1) != 0) == 0) {
         return;
     }
     if ((u8)func_08865BAC((UnkObj_A *)o) == 0) {
         return;
     }
     func_09C38988_game_sub(o, 0, &s);
-    if (o->type == 0xC) {
+    if (o->unk1E8 == 0xC) {
         scale.w = 0.0f;
         scale.x = 1.0f;
         scale.y = 1.0f;
         scale.z = 1.0f;
     } else {
-        vec_copy(&o->scale, &scale);
+        vec_copy((Vec *)&o->unk220, &scale);
     }
-    if (o->mode == 1) {
+    if (o->unk1E9 == 1) {
         if (o->unk274 >= 0x3C && o->unk274 <= 0xC8) {
             vec_set(&scale, o->unk270, o->unk270, o->unk270, 0.0f);
         }
@@ -163,8 +139,8 @@ void func_09C416E0_game_sub(Obj *o, s32 keep) {
     if (r == -1.0f) {
         return;
     }
-    r = (o->type == 0xC) ? r : r * scale.x;
-    if (o->mode == 1 && (o->type == 7 || o->type == 0x32)) {
+    r = (o->unk1E8 == 0xC) ? r : r * scale.x;
+    if (o->unk1E9 == 1 && (o->unk1E8 == 7 || o->unk1E8 == 0x32)) {
         ang.x = 0;
         ang.y = o->unk1F4;
         ang.z = 0;
@@ -175,16 +151,16 @@ void func_09C416E0_game_sub(Obj *o, s32 keep) {
         func_09C41B00_game_sub(&m, &m, rot.z);
         vec_xform(&s.center, &m, &t);
         vec_mul(&scale, &t, &from);
-        vec_add_to(&o->pos2, &from);
+        vec_add_to((Vec *)&o->unk210, &from);
         vec_mul(&scale, &t, &pos);
-        vec_add_to(&o->pos, &pos);
+        vec_add_to((Vec *)&o->unk200, &pos);
     } else {
         vec_mul(&scale, &s.center, &from);
-        vec_add_to(&o->pos2, &from);
+        vec_add_to((Vec *)&o->unk210, &from);
         vec_mul(&scale, &s.center, &pos);
-        vec_add_to(&o->pos, &pos);
+        vec_add_to((Vec *)&o->unk200, &pos);
     }
-    if (o->mode == 1) {
+    if (o->unk1E9 == 1) {
         mask = o->unk27C;
         if (o->unk280 == 2) {
             mask |= 0x200;
@@ -194,7 +170,7 @@ void func_09C416E0_game_sub(Obj *o, s32 keep) {
         }
         func_09C391C8_game_sub(D_09D1A060_game_sub, &from, &pos, r, mask, o);
     } else {
-        if (o->type == 0xC) {
+        if (o->unk1E8 == 0xC) {
             v = o->unk29A;
             if (v == 0x24 || v == 0x27 || v == 0xBD || v == 0xC0 || v == 0xA2 || v == 0xA3 ||
                 v == 0xA6 || v == 0xA7 || v == 0x3B || v == 0x3C || v == 0x3F || v == 0x40 ||

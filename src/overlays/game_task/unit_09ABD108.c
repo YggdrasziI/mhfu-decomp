@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABD108_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ABD108_game_task (game_task.ovl, ULES01213)
  *
@@ -12,14 +13,14 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
-extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
-u8 *func_09ABD108_game_task(char *self, u8 *p) {
+u8 *func_09ABD108_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
-        if (*(u8 *)(self + 0x280) != 2) {
+        if (self->unk280 != 2) {
             for (;;) {
                 if (p[0] == 9 && p[1] == 1) {
                     break;

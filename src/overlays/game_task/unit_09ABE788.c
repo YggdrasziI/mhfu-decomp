@@ -51,7 +51,7 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-u8 func_09ABE788_game_task(UnkObj_A *self, u16 id) {
+u8 func_09ABE788_game_task(Unk09AC46B0 *self, u16 id) {
     u16 **tbl;
     u16 *e;
 

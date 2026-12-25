@@ -173,7 +173,7 @@ static inline s32 heading(Vec *p, Vec *q) {
 }
 
 extern void func_09A7A0C8_lobby_task(Unk09B22D70 *, char *, UnkObj_A *, u32, u32);
-extern void func_09A7A458_lobby_task(Unk09B22D70 *, char **, char *);
+extern void func_09A7A458_lobby_task(Unk09B22D70 *, char **, UnkObj_A *);
 
 u8 func_09A79DF0_lobby_task(Unk09B22D70 *arg0, char *arg1, UnkObj_A *arg2, char **arg3, f32 range, u32 arg5) {
     u8 ret = 0;
@@ -187,7 +187,7 @@ u8 func_09A79DF0_lobby_task(Unk09B22D70 *arg0, char *arg1, UnkObj_A *arg2, char 
     if ((diff < (u16)arg5 || diff > 0xFFFF - (u16)arg5) && dist < range) {
         arg2->unk2F8 = dist;
         func_09A7A0C8_lobby_task(arg0, arg1, arg2, diff, arg5);
-        func_09A7A458_lobby_task(arg0, arg3, (char *)arg2);
+        func_09A7A458_lobby_task(arg0, arg3, arg2);
         ret = 1;
     } else {
         arg2->unk2FC = -1;

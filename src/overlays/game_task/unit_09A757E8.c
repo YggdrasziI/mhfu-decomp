@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09A757E8_game_task.
  */
+#include "unk_objects.h"
 
 typedef unsigned long long u64;
 typedef int s32;
 
-s32 func_09A757E8_game_task(char *p) {
-    u64 f = *(u64 *)(p + 0x11E0);
+s32 func_09A757E8_game_task(Unk09A652A0 *p) {
+    u64 f = p->unk11E0;
     if (f & 0x400) {
         return 1;
     }

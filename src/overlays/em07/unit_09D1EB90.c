@@ -15,7 +15,7 @@ extern Unk08A62C7C *D_08A62C7C;
 
 extern void func_0886CE10(Unk08A62C7C *, s32);
 
-void func_09D1EB90_em07(UnkObj_A *p) {
+void func_09D1EB90_em07(Unk09AC46B0 *p) {
     s32 i;
     char *sub = p->unk790;
 

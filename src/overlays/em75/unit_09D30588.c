@@ -13,7 +13,7 @@ typedef float f32;
 
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09AD7A08(UnkObj_A *, char *, s32);
+extern void func_09AD7A08(Unk09AC46B0 *, char *, s32);
 extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 
 static inline s32 is_busy(Unk09AC46B0 *o) {
@@ -28,7 +28,7 @@ void func_09D30588_em75(Unk09AC46B0 *p) {
         func_09AC5228((UnkObj_A *)p, 0x38, 0, 0);
         p->unk414 = 300;
         if (p->unk1E8 == 0x4C) {
-            func_09AD7A08((UnkObj_A *)p, (char *)&p->unk200, 0);
+            func_09AD7A08(p, (char *)&p->unk200, 0);
         }
         break;
     case 1:

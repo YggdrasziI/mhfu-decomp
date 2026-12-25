@@ -11,28 +11,28 @@ typedef short s16;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865CEC(UnkObj_A *, s16);
-extern void func_09D2C238_em40(char *);
+extern void func_09D2C238_em40(Unk09AC46B0 *);
 
-void func_09D212F8_em40(char *p) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09D212F8_em40(Unk09AC46B0 *p) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        p[0x280] = 0;
-        *(s32 *)(p + 0x410) &= ~2;
+        p->unk1D5 += 1;
+        ((char *)p)[0x280] = 0;
+        p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x2A, 0, 0);
         func_08865CEC((UnkObj_A *)p, 0);
         break;
     case 1:
-        *(s32 *)(p + 0x1F4) += 0x200;
-        if ((s32)((*(u16 *)(p + 0xFC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        p->unk1F4 += 0x200;
+        if ((s32)((p->unkFC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x2A, 0, 0);
         }
         break;
     case 2:
-        *(s32 *)(p + 0x1F4) += 0x200;
-        if ((s32)((*(u16 *)(p + 0xFC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
+        p->unk1F4 += 0x200;
+        if ((s32)((p->unkFC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
             func_09D2C238_em40(p);
         }
         break;

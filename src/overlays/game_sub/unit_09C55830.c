@@ -15,12 +15,12 @@ extern u8 func_08864348(char *, s32, float);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, char *, s32, s32, s32);
 
-s32 func_09C55830_game_sub(char *obj, s32 frame, s32 id) {
+s32 func_09C55830_game_sub(UnkObj_A *obj, s32 frame, s32 id) {
     s32 r = 0;
 
-    if (func_08864348(obj + 0x80, 0, frame)) {
-        r = func_08865F8C((UnkObj_A *)obj, id, 0, func_08866284((UnkObj_A *)obj), 0, obj + 0x200,
-                          *(s32 *)(obj + 0x408), *(s32 *)(obj + 0x40C), 0);
+    if (func_08864348(obj->unk80, 0, frame)) {
+        r = func_08865F8C((UnkObj_A *)(char *)obj, id, 0, func_08866284((UnkObj_A *)(char *)obj), 0, (char *)obj + 0x200,
+                          obj->unk408, obj->unk40C, 0);
     }
     return r;
 }

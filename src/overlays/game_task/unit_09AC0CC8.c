@@ -27,12 +27,12 @@ extern Unk09D19760 *D_09D19760;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08865C88(UnkObj_A *, s32);
 extern s32 func_09C33678(Unk09D19760 *, UnkObj_A *);
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
-extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
 #pragma optimize_for_size off
-u8 *func_09AC0CC8_game_task(char *self, u8 *p) {
+u8 *func_09AC0CC8_game_task(Unk09AC46B0 *self, u8 *p) {
     s8 n;
     u8 found;
     UnkObj_A *o;
@@ -52,7 +52,7 @@ u8 *func_09AC0CC8_game_task(char *self, u8 *p) {
             o = func_088DCEBC(D_09A4F0C4, i);
             if (o != 0 && o->unk1E8 != 0xC
                 && (u8)((o->unk4 & 1) != 0) != 0
-                && *(u16 *)(self + 0x29A) == o->unk29A) {
+                && self->unk29A == o->unk29A) {
                 cnt++;
                 if (cnt > 1) {
                     found = 0;
@@ -67,7 +67,7 @@ u8 *func_09AC0CC8_game_task(char *self, u8 *p) {
             }
         }
         if (found) {
-            *(u8 *)(self + 0x511) = buf[*(u16 *)(self + 0x322) % n];
+            self->unk511 = buf[self->unk322 % n];
             break;
         }
         for (;;) {

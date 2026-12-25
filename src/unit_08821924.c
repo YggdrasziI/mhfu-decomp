@@ -24,7 +24,7 @@ typedef struct {
     Vec3s v;
 } Rec;
 
-extern void func_088D897C(char *);
+extern void func_088D897C(UnkObj_A *);
 extern void func_088DAAA0(UnkObj_A *);
 extern u8 func_088DAB94(UnkObj_A *, s16);
 
@@ -55,7 +55,7 @@ void func_08821924(Unk089CBBEC *arg0, char *arg1) {
         dst->c = src->c;
         dst->d = src->d;
         dst->v = src->v;
-        func_088D897C(arg1);
+        func_088D897C((UnkObj_A *)arg1);
         func_088DAAA0((UnkObj_A *)arg1);
         *(u8 *)(arg1 + 0x5F2) = func_088DAB94((UnkObj_A *)arg1, *(s16 *)(arg1 + 0x60C));
         arg0->unk1206 = 0;

@@ -1,4 +1,5 @@
 /* func_09AC3120_game_task (game_task.ovl, ULES01213) */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 
 typedef int s32;
@@ -6,10 +7,10 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 
-u8 *func_09AC3120_game_task(char *self, u8 *p) {
+u8 *func_09AC3120_game_task(Unk09AC46B0 *self, u8 *p) {
     s32 n;
     s32 i;
 

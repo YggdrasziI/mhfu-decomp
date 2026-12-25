@@ -6,7 +6,7 @@
  * halfword at 0x29A and the flag/state checks pass; 0 otherwise.
  * Names and structures are hypotheses.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -52,14 +52,14 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-u8 func_09ADA4D8_game_task(char *self) {
+u8 func_09ADA4D8_game_task(Unk09AC46B0 *self) {
     u16 **tbl;
     u16 *e;
     u8 ret;
     u16 flags;
 
     ret = 0;
-    tbl = (u16 **)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk1C4;
+    tbl = (u16 **)D_09BB89B0_game_task[self->unk1E8].unk1C4;
     if (tbl == 0) {
         return 1;
     }
@@ -68,10 +68,10 @@ u8 func_09ADA4D8_game_task(char *self) {
         return 1;
     }
     for (; *e != 0xFFFF; e++) {
-        if (cur_id(*e) == cur_id(*(u16 *)(self + 0x29A))) {
-            flags = *(u16 *)(self + 0x292);
+        if (cur_id(*e) == cur_id(self->unk29A)) {
+            flags = self->unk292;
             if (flags == 0 || (flags & 0x8000)) {
-                if (*(u16 *)(self + 0x29A) != D_089CC438->unk6AF0E) {
+                if (self->unk29A != D_089CC438->unk6AF0E) {
                     ret = 1;
                 }
             } else {

@@ -1,6 +1,7 @@
 /* unit_09C3D3E8: 0x09C3D3E8-0x09C3D85C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3D3E8_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_ground.h"
 
 /* func_09C3D3E8_game_sub: collects up to five planes under the point at
@@ -45,7 +46,7 @@ extern f32 func_09C3A220_game_sub(Pt *, Pt *, Pt *);
 extern s32 func_09C39A20_game_sub(f32, Pt *, Pt *, Pt *, f32 *);
 extern void func_09C3C100_game_sub(Buf *, Plane *);
 extern s32 func_09C3D860_game_sub(Unk09D1A060 *, Buf2 *);
-extern s32 func_09C3D920_game_sub(Unk09D1A060 *, Vec *, Plane *, char *, s32 *);
+extern s32 func_09C3D920_game_sub(Unk09D1A060 *, Vec *, Plane *, UnkObj_A *, s32 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -173,7 +174,7 @@ s32 func_09C3D3E8_game_sub(Unk09D1A060 *arg0, Vec *out, char *obj, s32 apply) {
         if (h >= pos[1]) {
             u8 ok;
             r = prep(arg0, e);
-            ok = func_09C3D920_game_sub(arg0, out, e, obj, &r);
+            ok = func_09C3D920_game_sub(arg0, out, e, (UnkObj_A *)obj, &r);
             if (apply != 0 && ok) {
                 pos[0] += out->x;
                 pos[1] += out->y;

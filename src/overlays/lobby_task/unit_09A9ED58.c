@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A9ED58_lobby_task.
  */
 
+#include "unk_objects.h"
 #include "unk_task.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
@@ -19,11 +20,11 @@ extern Unk09CFB898 *D_09CFB898;
 extern u8 func_09A794C8_lobby_task(Unk09A0FDC4 *);
 extern s32 func_09C1C108(Unk09CFB898 *);
 
-void func_09A9ED58_lobby_task(Unk09B22D70 *p, char *a1, s32 a2) {
+void func_09A9ED58_lobby_task(Unk09B22D70 *p, UnkObj_A *a1, s32 a2) {
     if (func_09A794C8_lobby_task(D_09A0FDC4) == 1) {
         return;
     }
     if (func_09C1C108(D_09CFB898) == 0 && a2 != 0) {
-        *(s8 *)(a1 + 0x484) = 1;
+        *(s8 *)&a1->unk484 = 1;
     }
 }

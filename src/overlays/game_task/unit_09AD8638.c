@@ -15,7 +15,7 @@ extern void func_09AD4F08_game_task(UnkObj_A *p);
 extern void func_09ACF688_game_task(UnkObj_A *p);
 extern void func_09ACF548_game_task(UnkObj_A *p, s32 n);
 extern void func_09ACF570_game_task(UnkObj_A *p, s32 n);
-extern void func_09ACF598_game_task(char *p, s32 n);
+extern void func_09ACF598_game_task(UnkObj_A *p, s32 n);
 
 void func_09AD8638_game_task(UnkObj_A *p) {
     f32 s;
@@ -29,5 +29,5 @@ void func_09AD8638_game_task(UnkObj_A *p) {
     func_09ACF688_game_task(p);
     func_09ACF548_game_task(p, p->unk4A0);
     func_09ACF570_game_task(p, p->unk4A4);
-    func_09ACF598_game_task((char *)p, p->unk4A8);
+    func_09ACF598_game_task(p, p->unk4A8);
 }

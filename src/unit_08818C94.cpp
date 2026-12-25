@@ -13,6 +13,7 @@
  * `s8` here, `s32` in unit_0883488C: each is the only type that matches its
  * unit (the real prototype is not settled).
  */
+#include "unk_objects.h"
 #include "unk_task.h"
 #include "unk_text.h"
 #include "unk_main.h"
@@ -55,7 +56,7 @@ extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
 extern s32 func_088239FC(Unk089CBBEC *);
 extern s32 func_0882A864(Unk089CBBEC *, s32);
-extern u8 func_09A6E5A8(char *);
+extern u8 func_09A6E5A8(Unk09A652A0 *);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern char *func_09A63198(Unk09A44C5C *, u16);
 extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
@@ -94,7 +95,7 @@ void func_08818C94(Unk089CBBEC *arg0, s32 arg1) {
     if (q == 0) {
         UnkObj_A *o = arg0->unk530;
 
-        if ((u8) func_088239FC(arg0) == 0 || (u8) func_0882A864(arg0, 0) == 0 || (u8) func_09A6E5A8((char *)o) == 1) {
+        if ((u8) func_088239FC(arg0) == 0 || (u8) func_0882A864(arg0, 0) == 0 || (u8) func_09A6E5A8((Unk09A652A0 *)o) == 1) {
             marks[1] = 10;
         }
         if ((bool) *(u8 *)&o->unk1E0 == 1) {

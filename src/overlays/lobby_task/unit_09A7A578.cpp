@@ -97,8 +97,8 @@ extern s32 func_09A95B70_lobby_task(Unk09B22D70 *);
 extern void func_09A95FD8_lobby_task(Unk09B22D70 *);
 extern void func_09A9FAC8_lobby_task(Unk09B23698 *);
 extern void func_09AA1A18_lobby_task(Unk09B23698 *);
-extern s32 func_09AB1A08_lobby_task(char *);
-extern s32 func_09AB1A30_lobby_task(char *);
+extern s32 func_09AB1A08_lobby_task(UnkObj_A *);
+extern s32 func_09AB1A30_lobby_task(UnkObj_A *);
 extern u8 func_09ADCA40_lobby_task(Unk09B22D70_A888 *);
 extern void func_09AE8C40_lobby_task(Unk09B22D70_A888 *);
 extern void func_09AEF4D0_lobby_task(Unk09B22D70_D80C *);
@@ -148,7 +148,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
     case 0:
         if (D_08A62C60->unk74 != 0) {
             STATE((char *)p) = 0x15;
-        } else if (flag((s32 *)((char *)D_08A631A0 + 0xF7A57C), 1) && all_out() && func_09AB1A08_lobby_task((char *)pl) == 0 && func_09AB1A30_lobby_task((char *)pl) == 0) {
+        } else if (flag((s32 *)((char *)D_08A631A0 + 0xF7A57C), 1) && all_out() && func_09AB1A08_lobby_task((UnkObj_A *)pl) == 0 && func_09AB1A30_lobby_task((UnkObj_A *)pl) == 0) {
             D_09B22D70_lobby_task->unk0 = 0x28;
             func_088F0020(D_09A5242C);
         } else if ((pad & 8) && D_089CC438->unk10 == 0) {

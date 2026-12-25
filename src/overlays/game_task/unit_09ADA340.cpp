@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADA340_game_task.
  */
+#include "unk_objects.h"
 #include "unk_stage.h"
 #include "unk_quest.h"
 #include "unk_game.h"
@@ -12,38 +13,6 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
-
-struct Obj {
-    virtual void v_0();
-    virtual void v_1();
-    virtual void v_2();
-    virtual void v_3();
-    virtual void v_4();
-    virtual void v_5();
-    virtual void v_6();
-    virtual void v_7();
-    virtual void v_8();
-    virtual void v_9();
-    virtual void v_10();
-    virtual void v_11();
-    virtual void v_12();
-    virtual void v_13();
-    virtual void v_14();
-    virtual void v_15();
-    virtual void v_16();
-    virtual void v_17();
-    virtual void v_18();
-    virtual void v_19();
-    virtual void v_20();
-    virtual void v_21();
-    virtual void v_22();
-    virtual void v_23();
-    virtual void v_24();
-    virtual void v_25();
-    virtual void v_26();
-    virtual void v_27();
-    virtual void v_28();
-};
 
 #define B(o, off) (*(u8 *)((char *)(o) + (off)))
 #define H(o, off) (*(s16 *)((char *)(o) + (off)))
@@ -60,7 +29,7 @@ extern u16 D_09CE50BC;
 extern u16 D_09CE52D4;
 
 extern s32 func_0886A8AC(Unk08A62C7C *, char *);
-extern void func_09AC6A60_game_task(Obj *);
+extern void func_09AC6A60_game_task(Unk09AC46B0 *);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
     if (D_09CE4808[g->unk284] == 0xFFFF) {
@@ -84,13 +53,13 @@ static inline u16 base_id(Unk09A4F060 *g) {
     return map_id();
 }
 
-void func_09ADA340_game_task(Obj *p) {
+void func_09ADA340_game_task(Unk09AC46B0 *p) {
     s32 idx;
     u16 k;
 
     func_0886A8AC(D_08A62C7C, (char *)p);
-    func_09AC6A60_game_task(p);
-    p->v_28();
+    func_09AC6A60_game_task((Unk09AC46B0 *)p);
+    p->vfunc_78();
     B(p, 0x4B5) = 0;
     if (((W(p, 0x638) & 4) != 0) == 1) {
         idx = D_089CC438->unk6AF10;

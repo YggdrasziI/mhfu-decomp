@@ -30,17 +30,17 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 s32 func_088D7DE8(char *arg0);
 s32 func_088D7F34(char *arg0);
 
-s32 func_088D7D6C(char *arg0) {
+s32 func_088D7D6C(UnkObj_A *arg0) {
     s32 mask;
 
-    if (*(u8 *)(arg0 + 0x5F3) != 1) {
+    if (arg0->unk5F3 != 1) {
         return 0;
     }
-    mask = D_08960BB4[*(u16 *)(arg0 + 0x4EA)].unk0;
-    if (*(u8 *)(arg0 + 0x1E8) == 0xA) {
-        return mask | func_088D7F34(arg0);
+    mask = D_08960BB4[arg0->unk4EA].unk0;
+    if (arg0->unk1E8 == 0xA) {
+        return mask | func_088D7F34((char *)arg0);
     }
-    return mask | func_088D7DE8(arg0);
+    return mask | func_088D7DE8((char *)arg0);
 }
 
 s32 func_088D7DE8(char *arg0) {

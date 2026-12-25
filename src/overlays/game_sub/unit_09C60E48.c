@@ -5,6 +5,7 @@
  * pushes it at the head of the list at D_09D19760_game_sub + 0x19030 (count at
  * +0x19034).
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -28,7 +29,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Obj *func_09C647B8_game_sub(s32, s32, s32);
+extern Obj *func_09C647B8_game_sub(UnkObj_A *, s32, s32);
 extern void func_09C56ED8_game_sub(Obj *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -42,7 +43,7 @@ void func_09C60E48_game_sub(s32 a, s32 b, u8 c, Vec *pos, f32 f) {
     Obj *o;
     Unk09D19760 *g;
 
-    o = func_09C647B8_game_sub(a, b, 0);
+    o = func_09C647B8_game_sub((UnkObj_A *)a, b, 0);
     if (o != 0) {
         func_09C56ED8_game_sub(o);
         o->f3C = f;

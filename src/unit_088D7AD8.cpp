@@ -11,6 +11,7 @@
  * range test, and the search loop is a plain `for`: together they give the
  * saved registers of the index, mode and count (none alone does).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -40,13 +41,13 @@ extern Unk089CC438 *D_089CC438;
 extern Info D_0899D198[];
 
 extern Pair *func_08856884(Unk089CC438 *, s32);
-extern s32 func_088D7D6C(char *);
+extern s32 func_088D7D6C(UnkObj_A *);
 
-static inline bool is_own(char *obj) {
-    return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
+static inline bool is_own(UnkObj_A *obj) {
+    return obj->unk1E6 == D_089CC438->unk28;
 }
 
-u16 func_088D7AD8(char *arg0, u16 arg1, u8 arg2) {
+u16 func_088D7AD8(UnkObj_A *arg0, u16 arg1, u8 arg2) {
     s16 n;
     s16 i;
     s32 idx;
@@ -58,13 +59,13 @@ u16 func_088D7AD8(char *arg0, u16 arg1, u8 arg2) {
     if (is_own(arg0) == 0) {
         return 0xFF;
     }
-    if (*(u8 *)(arg0 + 0x5F3) != 1) {
+    if (arg0->unk5F3 != 1) {
         return 0xFF;
     }
-    if (*(u8 *)(arg0 + 0x4E9) != 6) {
+    if (arg0->unk4E9 != 6) {
         return 0xFF;
     }
-    if (*(u8 *)(arg0 + 0x1E8) == 0xA) {
+    if (arg0->unk1E8 == 0xA) {
         n = 0x19;
     } else {
         n = 0x18;
@@ -89,7 +90,7 @@ u16 func_088D7AD8(char *arg0, u16 arg1, u8 arg2) {
         break;
     }
     mask = func_088D7D6C(arg0);
-    if (*(u8 *)(arg0 + 0x1E8) == 0xA) {
+    if (arg0->unk1E8 == 0xA) {
         flag = 4;
     } else {
         flag = 2;

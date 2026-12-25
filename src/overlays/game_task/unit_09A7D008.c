@@ -42,7 +42,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 }
 
 extern u8 func_08864348(float, char *, s32);
-extern s32 func_08865DD4(char *, s16);
+extern s32 func_08865DD4(Unk09A652A0 *, s16);
 extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
 extern void func_09A77750_game_task(Unk09A652A0 *p, u8 a);
 
@@ -61,7 +61,7 @@ void func_09A7D008_game_task(Unk09A652A0 *o)
         o->unk248 = 15.0f;
         rot_yp((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
         o->unk250 = 0.0f;
-        func_08865DD4((char *)o, 0x13);
+        func_08865DD4(o, 0x13);
         o->unk258 = -(o->unk248 / (f32)o->unk15FC);
         rot_yp((Vec *)((char *)o + 0x250), 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
         o->unk280 = 2;

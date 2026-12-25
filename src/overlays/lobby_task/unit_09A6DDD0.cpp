@@ -3,6 +3,7 @@
  * Owns 0x09B03420-0x09B0359C (.data): pointers to member, 16 bytes apart, and two vectors
  * at 0x09B034A0 and 0x09B034B0.
  */
+#include "unk_objects.h"
 #include "unk_cards.h"
 #include "unk_task.h"
 #include "unk_shop.h"
@@ -79,7 +80,7 @@ extern Unk09B23690 *D_09B23690_lobby_task;
 extern s32 sceWlanGetSwitchState(void);
 extern void func_088134E8(Unk089CBBE4 *, f32 *, f32 *, f32 *, s32);
 extern void func_08834548(Unk089CBBEC *);
-extern void func_08868678(Unk08A62C5C *, char *);
+extern void func_08868678(Unk08A62C5C *, UnkObj_A *);
 extern u8 func_088994AC(Unk09A0B544 *, char *);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -252,7 +253,7 @@ extern "C" void func_09A6DDD0_lobby_task(Unk09A0FDC4 *arg0) {
     } else if (FLAGS(arg0) & 4) {
         STATE(arg0) = 0;
         SET_NEXT(arg0, func_09A78518_lobby_task);
-        func_08868678(D_08A62C5C, (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+        func_08868678(D_08A62C5C, (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
         func_088DDF50(D_09A4F0D0, 1);
     } else if (FLAGS(arg0) & 8) {
         {

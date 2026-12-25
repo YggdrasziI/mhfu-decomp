@@ -8,14 +8,14 @@ extern void func_09D22A80_em20(UnkObj_A *o);
 extern void func_09D22B00_em20(UnkObj_A *o);
 extern void func_09D22D50_em20(UnkObj_A *o);
 extern void func_09D22DE0_em20(Unk09AC46B0 *o);
-extern void func_09D22F20_em20(char *o);
+extern void func_09D22F20_em20(Unk09AC46B0 *o);
 extern void func_09D23018_em20(UnkObj_A *o);
 extern void func_09D230B8_em20(UnkObj_A *o);
 extern void func_09D23AC8_em20(Unk09AC46B0 *o);
 extern void func_09D23BF8_em20(UnkObj_A *o);
 extern void func_09D23CA8_em20(UnkObj_A *o);
 extern void func_09D23DE8_em20(UnkObj_A *o);
-extern void func_09D23F38_em20(char *o);
+extern void func_09D23F38_em20(Unk09AC46B0 *o);
 extern void func_09D249F0_em20(UnkObj_A *o);
 extern void func_09D24AD0_em20(UnkObj_A *o);
 extern void func_09D24BB0_em20(char *o);
@@ -41,7 +41,7 @@ void func_09D22618_em20(char *o) {
         func_09D22DE0_em20((Unk09AC46B0 *)o);
         break;
     case 6:
-        func_09D22F20_em20(o);
+        func_09D22F20_em20((Unk09AC46B0 *)o);
         break;
     case 7:
         func_09D23018_em20((UnkObj_A *)o);
@@ -62,7 +62,7 @@ void func_09D22618_em20(char *o) {
         func_09D23DE8_em20((UnkObj_A *)o);
         break;
     case 21:
-        func_09D23F38_em20(o);
+        func_09D23F38_em20((Unk09AC46B0 *)o);
         break;
     case 23:
         func_09D24850_em20((UnkObj_A *)o, 1, 0);

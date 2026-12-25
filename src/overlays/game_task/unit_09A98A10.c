@@ -62,7 +62,7 @@ static inline f32 sin_vfpu(f32 x) {
 
 typedef struct F2 { f32 pad; f32 v; } F2;
 
-void func_09A98A10_game_task(char *a0, s32 a1) {
+void func_09A98A10_game_task(Unk09A652A0 *a0, s32 a1) {
     float mtx[16] __attribute__((aligned(16)));
     u8 *e;
     char *rec;
@@ -73,14 +73,14 @@ void func_09A98A10_game_task(char *a0, s32 a1) {
     s32 i;
     F2 f;
 
-    if (func_08865CB8((UnkObj_A *)a0, 5, 9) != 0 && *(u16 *)(a0 + 0x324) == 0x33 && *(s8 *)(a0 + 0xBE) != 0) {
+    if (func_08865CB8((UnkObj_A *)a0, 5, 9) != 0 && a0->unk324 == 0x33 && a0->unkBE != 0) {
         return;
     }
     e = func_09C343B0(D_09D19760, a1);
     rec = D_09CD3630 + e[2] * 64;
     mdl = D_09D19760->unk19040[0];
     tex = D_09D19760->unk19460[0];
-    func_08865044(a0, mtx, 0xE, rec + 0x20, rec + 0x30, rec + 0x10);
+    func_08865044((char *)a0, mtx, 0xE, rec + 0x20, rec + 0x30, rec + 0x10);
     func_08862354(mtx, mdl + 0x10);
     *D_089CC000 = (*(u32 *)(rec + 4) >> 8) | 0x4B000000;
     D_089CC000++;

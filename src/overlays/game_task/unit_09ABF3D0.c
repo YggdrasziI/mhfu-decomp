@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABF3D0_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -13,9 +13,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern u8 *func_09AB7628_game_task(char *, u8 *, s32, s32);
-extern u8 *func_09AB7758_game_task(char *, u8 *);
-extern u8 *func_09AB8938_game_task(char *, u8 *, s32);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *, u8 *, s32, s32);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *, u8 *);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *, u8 *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -50,14 +50,14 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-u8 *func_09ABF3D0_game_task(char *self, u8 *p) {
+u8 *func_09ABF3D0_game_task(Unk09AC46B0 *self, u8 *p) {
     f32 lim;
 
     switch (*p++) {
     case 0:
         lim = 100.0f * (f32)(u32)*p;
         p++;
-        if (dist_xz((Vec *)(self + 0x200), (Vec *)(self + 0x5D0)) > lim) {
+        if (dist_xz((Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0)) > lim) {
             while (1) {
                 if (p[0] == 0x22 && p[1] == 1) {
                     break;

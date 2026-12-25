@@ -11,6 +11,7 @@
  * otherwise. Ent, Rec, VObj and Obj are placeholder types; field names are
  * their offsets.
  */
+#include "unk_objects.h"
 #include "unk_stage.h"
 
 typedef int s32;
@@ -18,16 +19,9 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Obj {
-    char pad_0[0x200];
-    f32 f200;
-    f32 f204;
-    f32 f208;
-};
-
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
-u16 func_09AACFC8_game_task(Obj *o);
+u16 func_09AACFC8_game_task(UnkObj_A *o);
 }
 
 static inline f32 sqrt_vfpu(f32 x) {
@@ -42,7 +36,7 @@ static inline f32 sqrt_vfpu(f32 x) {
     return r;
 }
 
-u16 func_09AACFC8_game_task(Obj *o) {
+u16 func_09AACFC8_game_task(UnkObj_A *o) {
     Unk09A4F060_0_10 *e;
     s32 i;
     s8 n;
@@ -56,9 +50,9 @@ u16 func_09AACFC8_game_task(Obj *o) {
     i = 0;
     if (n > 0) {
         do {
-            if (o->f204 >= e->unk8 - 50.0f && o->f204 < 50.0f + e->unk8) {
-                dx = o->f200 - e->unk4;
-                dz = o->f208 - e->unkC;
+            if (o->unk204 >= e->unk8 - 50.0f && o->unk204 < 50.0f + e->unk8) {
+                dx = o->unk200 - e->unk4;
+                dz = o->unk208 - e->unkC;
                 d = sqrt_vfpu(dx * dx + dz * dz);
                 if (d <= e->unk10) {
                     return e->unk16;

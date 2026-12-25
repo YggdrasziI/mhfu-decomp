@@ -105,7 +105,7 @@ static inline f32 a2r(s32 a) {
 
 extern void func_09A75930_game_task(Unk09A652A0 *p, s32 a, s32 b, s32 c);
 extern void func_09A77750_game_task(Unk09A652A0 *p, u8 a);
-extern s32 func_09A85200_game_task(char *p, Vec *pos, s32 r, u8 f);
+extern s32 func_09A85200_game_task(Unk09A652A0 *p, Vec *pos, s32 r, u8 f);
 
 #define P(o) (*(char **)((o) + 0x1214))
 #define HP(o) ((*(s16 *)((o) + 0x41E) * (100 - *(s8 *)((o) + 0x11EA))) / 100)
@@ -176,11 +176,11 @@ void func_09A7B818_game_task(Unk09A652A0 *o)
         pos.z += out.z;
         id = o->unk324;
         if (id == 0x3F6) {
-            if ((u8)func_09A85200_game_task((char *)o, &pos, (s32)(1024.0f * o->unk11D0), 0) == 1) {
+            if ((u8)func_09A85200_game_task(o, &pos, (s32)(1024.0f * o->unk11D0), 0) == 1) {
                 func_09A75930_game_task((Unk09A652A0 *)(char *)o, 0x409, 4, 0x40);
             }
         } else if (id == 0x409) {
-            func_09A85200_game_task((char *)o, &pos, (s32)(1536.0f * o->unk11D0), 0);
+            func_09A85200_game_task(o, &pos, (s32)(1536.0f * o->unk11D0), 0);
         }
         if (!(*(f32 *)((char *)o + 0x90) >= 46.0f)) break;
         if (o->unk2E4 <= HP((char *)o)) {

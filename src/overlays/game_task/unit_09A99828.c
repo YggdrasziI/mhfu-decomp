@@ -40,7 +40,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern s32 func_08865DD4(char *, s16);
+extern s32 func_08865DD4(Unk09A652A0 *, s16);
 extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern u8 func_088D6A54(UnkObj_A *, u8);
@@ -80,7 +80,7 @@ void func_09A99828_game_task(Unk09A652A0 *o, s32 kind)
             o->unk244 = 18.0f;
             o->unk250 = 0.0f;
             o->unk258 = -(o->unk248 / 80.0f);
-            func_08865DD4((char *)o, 0x13);
+            func_08865DD4(o, 0x13);
             break;
         case 1:
             func_088D5C74((UnkObj_A *)o, 0x38, 8, 0x20);

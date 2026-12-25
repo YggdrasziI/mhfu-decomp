@@ -17,7 +17,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09A95C08_lobby_task(Unk09B22D70 *, char *);
+extern void func_09A95C08_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern s32 func_09A9EE50_lobby_task(Unk09B22D70 *, char *);
 
 s32 func_09A95B70_lobby_task(Unk09B22D70 *p) {
@@ -29,7 +29,7 @@ s32 func_09A95B70_lobby_task(Unk09B22D70 *p) {
     }
     switch (p->unk2C.unkD) {
     case 0:
-        func_09A95C08_lobby_task(p, o);
+        func_09A95C08_lobby_task(p, (UnkObj_A *)o);
         p->unk2C.unkD++;
         break;
     case 1:

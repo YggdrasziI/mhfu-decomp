@@ -94,7 +94,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-extern "C" s32 func_09C3E598_game_sub(Unk09D1A060 *arg0, char *obj, Vec *pos, Hdr *out, f32 *outH,
+extern "C" s32 func_09C3E598_game_sub(Unk09D1A060 *arg0, UnkObj_A *obj, Vec *pos, Hdr *out, f32 *outH,
                                       s32 *outW, s32 *outN) {
     f32 hs[5];
     Rec recs[5];
@@ -109,25 +109,25 @@ extern "C" s32 func_09C3E598_game_sub(Unk09D1A060 *arg0, char *obj, Vec *pos, Hd
     s32 n;
     s32 i;
 
-    *(u32 *)(obj + 0x410) &= ~0x20;
+    obj->unk410 &= ~0x20;
     if (outN != 0) {
         *outN = 0;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)obj) == 0) {
-        *outH = ((Area *)(s32)D_09CDEF40_game_sub)[*(u16 *)(obj + 0x29A)].f18;
+    if ((u8)func_08865BAC((UnkObj_A *)(char *)obj) == 0) {
+        *outH = ((Area *)(s32)D_09CDEF40_game_sub)[obj->unk29A].f18;
         *outW = 0;
         out->a = 0;
         out->b = 0;
         out->c = 0;
         return -1;
     }
-    recs[0].a = *(u8 *)(obj + 0x290);
-    recs[0].b = *(u8 *)(obj + 0x291);
+    recs[0].a = obj->unk290;
+    recs[0].b = obj->unk291;
     hs[0] = pos->y;
-    recs[0].c = *(u16 *)(obj + 0x292);
+    recs[0].c = obj->unk292;
     sel = -1;
     n = 0;
-    *(u32 *)(obj + 0x410) &= ~0x40;
+    obj->unk410 &= ~0x40;
     if (func_09C3A360_game_sub(arg0, pos) == 1) {
         pp = func_09C3B670_game_sub(arg0, pos);
         for (i = 0; (u32)pp[i] != 0xFFFFFFFF; i++) {
@@ -253,7 +253,7 @@ extern "C" s32 func_09C3E598_game_sub(Unk09D1A060 *arg0, char *obj, Vec *pos, Hd
     if (*outH == -0.0f) {
         *outH = 0.0f;
     }
-    if (*(u8 *)(obj + 0x29C) != 0) {
+    if (obj->unk29C != 0) {
         out->b = 2;
     }
     if (outN != 0) {

@@ -10,12 +10,12 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern void func_09AC9AC8_game_task(char *self, u8 arg1);
-extern void func_09AC8A78_game_task(char *self);
+extern void func_09AC8A78_game_task(UnkObj_A *self);
 
 void func_09ABAEF0_game_task(UnkObj_A *self) {
     if (self->unk6DB != 0 && self->unk6DE == 0) {
         func_09AC9AC8_game_task((char *)self, 2);
     }
     self->unk638 |= 0x10;
-    func_09AC8A78_game_task((char *)self);
+    func_09AC8A78_game_task(self);
 }

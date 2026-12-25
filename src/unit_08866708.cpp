@@ -4,6 +4,7 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_models.h"
 
@@ -12,7 +13,7 @@ typedef int s32;
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
-extern void func_0884C9B8(Unk089CBFFC *, s32, s32, s32);
+extern void func_0884C9B8(Unk089CBFFC *, s32, UnkObj_A *, s32);
 
 void func_08866708(Unk08A62C5C *arg0, s32 arg1) {
     s32 temp_a1;
@@ -23,7 +24,7 @@ void func_08866708(Unk08A62C5C *arg0, s32 arg1) {
         do {
             temp_a1 = *(s32 *)(var_s0 + 4);
             if (((bool) (temp_a1 & 1) == 1) && ((bool) (temp_a1 & 4) == 0)) {
-                func_0884C9B8(D_089CBFFC, 5, (s32) var_s0, 0);
+                func_0884C9B8(D_089CBFFC, 5, (UnkObj_A *)var_s0, 0);
             }
             var_s0 = *(char **)(var_s0 + 0x1C4);
         } while (var_s0 != 0);

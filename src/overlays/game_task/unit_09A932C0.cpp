@@ -156,15 +156,15 @@ extern u8 *func_08862768(char *, s32, s32);
 extern void func_0886477C(Part *, Mdl *, char *, s32);
 extern void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2);
 extern void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3);
-extern u8 func_088D27F4(char *);
-extern s32 func_088D2830(char *);
-extern s32 func_088D286C(char *);
+extern u8 func_088D27F4(UnkObj_A *);
+extern s32 func_088D2830(UnkObj_A *);
+extern s32 func_088D286C(Unk09A652A0 *);
 extern s32 func_088567B4(Unk089CC438 *);
 extern void func_088D1398(char *arg0, char *arg1, float *arg2);
 extern void func_088D153C(char *arg0, char *arg1, float *arg2, float *arg3);
 extern float func_09A96EC0_game_task(char *, char *);
 extern void func_09A96FB8_game_task(char *, char *, float *);
-extern s16 func_09A92128_game_task(char *, s32);
+extern s16 func_09A92128_game_task(UnkObj_A *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -985,7 +985,7 @@ void func_09A932C0_game_task(char *arg0) {
             mtx_euler(&bones[0].unk150, rot.x, rot.y, rot.z);
             break;
         case 6:
-            mode = (s16)func_09A92128_game_task(arg0, 1);
+            mode = (s16)func_09A92128_game_task((UnkObj_A *)arg0, 1);
             if (mode != 2) {
                 k = *(u16 *)&D_089AFB02[HDR5][0];
                 vec_copy(&ofs, &D_089AFB00[HDR5][3]);
@@ -1022,19 +1022,19 @@ void func_09A932C0_game_task(char *arg0) {
             if (i == 0) {
                 if (KIND == 1 || KIND == 5) {
                     if (j == 1) {
-                        if (!(u8) func_088D286C(arg0)) {
+                        if (!(u8) func_088D286C((Unk09A652A0 *)arg0)) {
                             m->unk0[3] = 0;
                         }
                     }
                     if (j == 2) {
                         if (KIND == 1) {
-                            if (!(u8) func_088D2830(arg0)) {
+                            if (!(u8) func_088D2830((UnkObj_A *)arg0)) {
                                 m->unk0[3] = 0;
                                 continue;
                             }
                         }
                         if (KIND == 5) {
-                            if (func_088D27F4(arg0) == 0) {
+                            if (func_088D27F4((UnkObj_A *)arg0) == 0) {
                                 m->unk0[3] = 0;
                             }
                         }

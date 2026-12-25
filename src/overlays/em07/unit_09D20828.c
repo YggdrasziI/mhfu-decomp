@@ -6,14 +6,14 @@
 
 typedef unsigned char u8;
 
-void func_09D202B0_em07(UnkObj_A *p);
-void func_09D203D0_em07(UnkObj_A *p);
-void func_09D20468_em07(UnkObj_A *p);
-void func_09D20568_em07(UnkObj_A *p);
-void func_09D20600_em07(UnkObj_A *p);
-void func_09D206D8_em07(UnkObj_A *p);
+void func_09D202B0_em07(Unk09AC46B0 *p);
+void func_09D203D0_em07(Unk09AC46B0 *p);
+void func_09D20468_em07(Unk09AC46B0 *p);
+void func_09D20568_em07(Unk09AC46B0 *p);
+void func_09D20600_em07(Unk09AC46B0 *p);
+void func_09D206D8_em07(Unk09AC46B0 *p);
 
-void func_09D20828_em07(UnkObj_A *p) {
+void func_09D20828_em07(Unk09AC46B0 *p) {
     switch (p->unk299) {
     case 0:
         func_09D202B0_em07(p);

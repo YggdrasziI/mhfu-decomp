@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A8B9F0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A8B9F0_game_task (game_task.ovl, ULES01213) */
 
@@ -20,6 +21,6 @@ static inline void mtx_copy(char *dst, char *src) {
     }
 }
 
-void func_09A8B9F0_game_task(char *arg0) {
-    mtx_copy(arg0 + 0x1170, *(char **)(arg0 + 0x190) + 0x20F0);
+void func_09A8B9F0_game_task(UnkObj_A *arg0) {
+    mtx_copy((char *)arg0 + 0x1170, ((char *)arg0->unk190) + 0x20F0);
 }

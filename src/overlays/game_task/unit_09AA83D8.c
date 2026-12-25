@@ -31,7 +31,7 @@ extern void func_09BADF78_game_task(char *);
 extern void func_09BB6A20_game_task(Unk09A652A0 *);
 extern void func_09BA4050_game_task(Unk09A652A0 *);
 extern s32 func_09AA5EB0_game_task(UnkObj_A *);
-extern void func_09A8B478_game_task(char *);
+extern void func_09A8B478_game_task(Unk09A652A0 *);
 
 #define W(p, o) (*(s32 *)((p) + (o)))
 #define UW(p, o) (*(u32 *)((p) + (o)))
@@ -137,6 +137,6 @@ void func_09AA83D8_game_task(Unk09A652A0 *p, s32 arg1) {
         }
     }
     if ((u8)done == 0 && func_09AA5EB0_game_task((UnkObj_A *)p)) {
-        func_09A8B478_game_task((char *)p);
+        func_09A8B478_game_task(p);
     }
 }

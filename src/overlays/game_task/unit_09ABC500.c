@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABC500_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -10,8 +10,8 @@ typedef unsigned char u8;
 
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 
 static inline u8 is_plain(u16 id) {
     if (id == 0xFFFF) {
@@ -44,7 +44,7 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-u8 *func_09ABC500_game_task(char *self, u8 *p) {
+u8 *func_09ABC500_game_task(Unk09AC46B0 *self, u8 *p) {
     s32 more;
     s32 i;
     s32 n;
@@ -61,7 +61,7 @@ u8 *func_09ABC500_game_task(char *self, u8 *p) {
             id = (u16)(p[0] << 8) | p[1];
             p += 2;
             a = cur_id(id);
-            b = cur_id(*(u16 *)(self + 0x29A));
+            b = cur_id(self->unk29A);
             if (b == a) {
                 break;
             }

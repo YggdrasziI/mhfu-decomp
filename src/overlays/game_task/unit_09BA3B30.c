@@ -25,18 +25,18 @@ extern void func_09B62E48_game_task(Unk09C18FD0 *, UnkObj_A *, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09BA3B30_game_task(char *p) {
-    switch (U8(p, 0x1D5)) {
+void func_09BA3B30_game_task(UnkObj_A *p) {
+    switch (p->unk1D5) {
     case 0:
-        U8(p, 0x1D5) += 1;
-        func_088D5C74((UnkObj_A *)p, 0x585, 4, 0);
-        func_09A6F4C0_game_task((UnkObj_A *)p, 0, 1, 0);
-        func_09B62E48_game_task(D_09C18FD0_game_task, (UnkObj_A *)p, 0x1D, 0);
+        p->unk1D5 += 1;
+        func_088D5C74((UnkObj_A *)(char *)p, 0x585, 4, 0);
+        func_09A6F4C0_game_task((UnkObj_A *)(char *)p, 0, 1, 0);
+        func_09B62E48_game_task(D_09C18FD0_game_task, (UnkObj_A *)(char *)p, 0x1D, 0);
         break;
     case 1:
     default:
-        if (!(U16(p, 0xBC) & 1)) {
-            func_09A677F8_game_task((UnkObj_A *)p, 0, 4, 0);
+        if (!(p->unkBC & 1)) {
+            func_09A677F8_game_task((UnkObj_A *)(char *)p, 0, 4, 0);
         }
         break;
     }

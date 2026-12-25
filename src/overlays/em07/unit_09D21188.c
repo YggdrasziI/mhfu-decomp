@@ -8,16 +8,16 @@ typedef unsigned char u8;
 typedef int s32;
 
 extern void func_09D20A68_em07(Unk09AC46B0 *);
-extern void func_09D20E30_em07(UnkObj_A *);
-extern void func_09D21128_em07(UnkObj_A *);
+extern void func_09D20E30_em07(Unk09AC46B0 *);
+extern void func_09D21128_em07(Unk09AC46B0 *);
 
-void func_09D21188_em07(UnkObj_A *arg0) {
+void func_09D21188_em07(Unk09AC46B0 *arg0) {
     u8 temp_a1;
 
     temp_a1 = arg0->unk299;
     switch (temp_a1) {                              /* irregular */
     case 0:
-        func_09D20A68_em07((Unk09AC46B0 *)arg0);
+        func_09D20A68_em07((Unk09AC46B0 *)(UnkObj_A *)arg0);
         return;
     case 1:
         func_09D20E30_em07(arg0);

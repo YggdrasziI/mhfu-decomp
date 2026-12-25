@@ -57,18 +57,18 @@ typedef struct Obj {
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
-void func_09B87180_game_task(Obj *o, char *e) {
+void func_09B87180_game_task(Obj *o, UnkObj_A *e) {
     Vec a;
     Vec b;
 
     if (o->kind == 4 || o->kind == 6) {
-        func_08865F24((UnkObj_A *)e, &a, 6);
+        func_08865F24((UnkObj_A *)(char *)e, &a, 6);
         o->pos.x = a.x;
         o->pos.y = a.y;
         o->pos.z = a.z;
     } else if (o->kind != 8) {
-        func_08865F24((UnkObj_A *)e, &a, 6);
-        func_08865F24((UnkObj_A *)e, &b, 9);
+        func_08865F24((UnkObj_A *)(char *)e, &a, 6);
+        func_08865F24((UnkObj_A *)(char *)e, &b, 9);
         o->pos.x = (a.x + b.x) / 2.0f;
         if (o->kind == 1) {
             o->pos.y = 20.0f * o->scale + (a.y + b.y) / 2.0f;
@@ -77,12 +77,12 @@ void func_09B87180_game_task(Obj *o, char *e) {
         }
         o->pos.z = (a.z + b.z) / 2.0f;
     } else {
-        func_08865F24((UnkObj_A *)e, &a, 6);
+        func_08865F24((UnkObj_A *)(char *)e, &a, 6);
         o->pos.x = a.x;
         o->pos.y = a.y;
         o->pos.z = a.z;
     }
-    o->rx = *(s32 *)(e + 0x1F0);
-    o->ry = *(s32 *)(e + 0x1F4);
-    o->rz = *(s32 *)(e + 0x1F8);
+    o->rx = e->unk1F0;
+    o->ry = e->unk1F4;
+    o->rz = e->unk1F8;
 }

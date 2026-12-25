@@ -7,7 +7,7 @@
 /* func_09AC2FC0_game_task (game_task.ovl, ULES01213) */
 extern void func_09ABAEF0_game_task(UnkObj_A *self);
 
-char *func_09AC2FC0_game_task(char *self, char *arg) {
+char *func_09AC2FC0_game_task(Unk09AC46B0 *self, char *arg) {
     func_09ABAEF0_game_task((UnkObj_A *)self);
     return arg;
 }

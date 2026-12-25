@@ -20,7 +20,7 @@ extern void *func_08859B44(void *, s32, s32);
 extern void *memset(void *, s32, s32);
 extern void *func_09B67158_game_task(s32, void *);
 extern void *func_09D24218(void *);
-extern void func_09D243E0(void *, UnkObj_A *, s32, s32);
+extern void func_09D243E0(void *, Unk09AC46B0 *, s32, s32);
 
 static inline void *func_09B63588_new(void) {
     void *p;
@@ -38,10 +38,10 @@ static inline void *func_09B63588_new(void) {
     return 0;
 }
 
-void func_09B63588_game_task(Unk09C18FD0 *arg0, UnkObj_A *arg1, s32 arg2, s32 arg3) {
+void func_09B63588_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *arg1, s32 arg2, s32 arg3) {
     void *q;
 
-    if ((u8)func_08865BAC(arg1) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)arg1) == 1) {
         q = func_09B63588_new();
         if (q != 0) {
             func_09D243E0(q, arg1, arg2, arg3);

@@ -10,13 +10,13 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern s32 func_09AD4260(char *);
+extern s32 func_09AD4260(Unk09AC46B0 *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern s32 func_09D1D900_em59(char *p);
-extern s32 func_09D1DC50_em59(char *p);
-extern s32 func_09D1DC88_em59(char *p);
+extern s32 func_09D1D900_em59(Unk09AC46B0 *p);
+extern s32 func_09D1DC50_em59(Unk09AC46B0 *p);
+extern s32 func_09D1DC88_em59(Unk09AC46B0 *p);
 
-s32 func_09D1DAB0_em59(char *p) {
+s32 func_09D1DAB0_em59(Unk09AC46B0 *p) {
     s32 r;
 
     if ((u8)func_09AD4260(p) == 1) {
@@ -29,14 +29,14 @@ s32 func_09D1DAB0_em59(char *p) {
     if ((u8)func_09D1D900_em59(p) == 0) {
         return 0;
     }
-    if ((u8)func_09D1DC88_em59(p) == 1 || func_08865CB8((UnkObj_A *)p, 1, 4) || *(u8 *)(p + 0x3CF) == 2 || *(u8 *)(p + 0x3CF) == 4) {
+    if ((u8)func_09D1DC88_em59(p) == 1 || func_08865CB8((UnkObj_A *)p, 1, 4) || p->unk3CF == 2 || p->unk3CF == 4) {
         return 0;
     }
     r = (u8)func_09D1DC50_em59(p);
     if (r == 0) {
         return r;
     }
-    switch (*(u16 *)(p + 0x324)) {
+    switch (p->unk324) {
     case 0x411:
     case 0x412:
     case 0x413:
@@ -53,7 +53,7 @@ s32 func_09D1DAB0_em59(char *p) {
     case 0x41D:
         return 1;
     }
-    if ((s32)((*(s32 *)(p + 0x638) & 0x20) != 0) != 0) {
+    if ((s32)((p->unk638 & 0x20) != 0) != 0) {
         r = 1;
     }
     return r;

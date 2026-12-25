@@ -9,19 +9,19 @@ typedef int s32;
 typedef float f32;
 
 extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
-extern void func_09A85200_game_task(char *, void *, s32, s32);
+extern void func_09A85200_game_task(Unk09A652A0 *, void *, s32, s32);
 
-void func_09A7E9A0_game_task(char *arg0, void *arg1, s32 arg2)
+void func_09A7E9A0_game_task(Unk09A652A0 *arg0, void *arg1, s32 arg2)
 {
-    switch (*(u8 *)(arg0 + 0x120C)) {
+    switch (arg0->unk120C) {
     case 0:
-        func_09A75930_game_task((Unk09A652A0 *)arg0, 0x3F7, 4, 0);
-        func_09A85200_game_task(arg0, arg1, (s32)(1536.0f * *(f32 *)(arg0 + 0x11D0)), arg2);
-        *(u8 *)(arg0 + 0x120C) = 1;
+        func_09A75930_game_task((Unk09A652A0 *)(char *)arg0, 0x3F7, 4, 0);
+        func_09A85200_game_task(arg0, arg1, (s32)(1536.0f * arg0->unk11D0), arg2);
+        arg0->unk120C = 1;
         break;
     case 1:
     default:
-        func_09A85200_game_task(arg0, arg1, (s32)(1536.0f * *(f32 *)(arg0 + 0x11D0)), arg2);
+        func_09A85200_game_task(arg0, arg1, (s32)(1536.0f * arg0->unk11D0), arg2);
         break;
     }
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC9218_game_task.
  */
+#include "unk_objects.h"
 #include "unk_quest.h"
 
 /* func_09AC9218_game_task (game_task.ovl, ULES01213) */
@@ -22,11 +23,11 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Ent **D_09BC7E80_game_task[];
 extern Unk08A62C7C *D_08A62C7C;
 
-f32 func_09AC9218_game_task(char *p) {
-    u8 k = *(u8 *)(p + 0x1E8);
+f32 func_09AC9218_game_task(UnkObj_A *p) {
+    u8 k = p->unk1E8;
     Ent *e = D_09BC7E80_game_task[D_09BB89B0_game_task[k].unk14C[3]][D_08A62C7C->unk116];
 
-    e += *(s8 *)(p + 0x4BC);
+    e += *(s8 *)((char *)p + 0x4BC);
     if ((s32)(k == 0x59) == 1) {
         return e->v * *(f32 *)((char *)D_09BB89B0_game_task[89].unk1A8[1] + 0x48);
     }

@@ -32,7 +32,7 @@ static inline f32 vfabs(f32 x) {
 }
 
 void func_09B4E128_game_task(Unk09AC46B0 *self) {
-    Motion *m = (Motion *)((char *)self + 0x790);
+    Motion *m = (Motion *)(self->unk790);
     f32 t;
 
     if (m->x * m->d >= 0.0f) {

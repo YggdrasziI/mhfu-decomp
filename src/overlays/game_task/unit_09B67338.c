@@ -1,6 +1,7 @@
 /* unit_09B67338: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B67338_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
 
@@ -11,7 +12,7 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern u16 func_088520D0(char *);
 
-void func_09B67338_game_task(Unk09C18FD0_502C *o, char *owner, s32 idx) {
+void func_09B67338_game_task(Unk09C18FD0_502C *o, UnkObj_A *owner, s32 idx) {
     u16 flags = o->unk28 & 0x1F7;
     u8 val = flags == 0 ? 0 : o->unk2A;
     Unk09C18FD0_502C_C8 *e = *o->unkC8;
@@ -40,7 +41,7 @@ void func_09B67338_game_task(Unk09C18FD0_502C *o, char *owner, s32 idx) {
     o->unk31 = e->unk15;
     o->unk32 = e->unk16;
     o->unk33 = e->unk17;
-    o->unkE = *(u16 *)(owner + 0x1E6);
+    o->unkE = owner->unk1E6;
     o->unk14 = 1;
     o->unk16 = 0;
     o->unk68 = 0;

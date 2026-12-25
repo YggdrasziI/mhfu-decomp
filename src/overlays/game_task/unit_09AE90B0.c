@@ -2,9 +2,10 @@
  *
  * Bounds (hypothesis): one function, func_09AE90B0_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 
-s32 func_09AE90B0_game_task(s32 arg0) {
+s32 func_09AE90B0_game_task(Unk09AC46B0 *arg0) {
     return 0;
 }

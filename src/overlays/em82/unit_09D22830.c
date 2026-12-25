@@ -6,7 +6,7 @@ void func_09D22DB0_em82(Unk09AC46B0 *obj);
 void func_09D23000_em82(Unk09AC46B0 *obj);
 void func_09D23918_em82(Unk09AC46B0 *obj);
 void func_09D24328_em82(Unk09AC46B0 *obj);
-void func_09D24420_em82(char *obj, int a, int b, int c);
+void func_09D24420_em82(Unk09AC46B0 *obj, int a, int b, int c);
 void func_09D24FB0_em82(Unk09AC46B0 *obj);
 void func_09D25060_em82(Unk09AC46B0 *obj);
 void func_09D25140_em82(Unk09AC46B0 *obj, int a, int b, int c, int d);
@@ -29,79 +29,79 @@ void func_09D22830_em82(Unk09AC46B0 *obj) {
         func_09D24328_em82(obj);
         break;
     case 7:
-        func_09D24420_em82((char *)obj, 0, 0, 0);
+        func_09D24420_em82(obj, 0, 0, 0);
         break;
     case 8:
-        func_09D24420_em82((char *)obj, 0, 0, 0);
+        func_09D24420_em82(obj, 0, 0, 0);
         break;
     case 9:
-        func_09D24420_em82((char *)obj, 0, 0, 0);
+        func_09D24420_em82(obj, 0, 0, 0);
         break;
     case 10:
-        func_09D24420_em82((char *)obj, 0, 0, 0);
+        func_09D24420_em82(obj, 0, 0, 0);
         break;
     case 11:
-        func_09D24420_em82((char *)obj, 1, 0, 0);
+        func_09D24420_em82(obj, 1, 0, 0);
         break;
     case 12:
-        func_09D24420_em82((char *)obj, 1, 0, 0);
+        func_09D24420_em82(obj, 1, 0, 0);
         break;
     case 13:
-        func_09D24420_em82((char *)obj, 1, 0, 0);
+        func_09D24420_em82(obj, 1, 0, 0);
         break;
     case 14:
-        func_09D24420_em82((char *)obj, 0, 1, 0);
+        func_09D24420_em82(obj, 0, 1, 0);
         break;
     case 15:
-        func_09D24420_em82((char *)obj, 0, 1, 0);
+        func_09D24420_em82(obj, 0, 1, 0);
         break;
     case 16:
-        func_09D24420_em82((char *)obj, 0, 1, 0);
+        func_09D24420_em82(obj, 0, 1, 0);
         break;
     case 17:
-        func_09D24420_em82((char *)obj, 1, 1, 0);
+        func_09D24420_em82(obj, 1, 1, 0);
         break;
     case 18:
-        func_09D24420_em82((char *)obj, 1, 1, 0);
+        func_09D24420_em82(obj, 1, 1, 0);
         break;
     case 19:
-        func_09D24420_em82((char *)obj, 1, 1, 0);
+        func_09D24420_em82(obj, 1, 1, 0);
         break;
     case 20:
-        func_09D24420_em82((char *)obj, 0, 0, 1);
+        func_09D24420_em82(obj, 0, 0, 1);
         break;
     case 21:
-        func_09D24420_em82((char *)obj, 0, 0, 1);
+        func_09D24420_em82(obj, 0, 0, 1);
         break;
     case 22:
-        func_09D24420_em82((char *)obj, 0, 0, 1);
+        func_09D24420_em82(obj, 0, 0, 1);
         break;
     case 23:
-        func_09D24420_em82((char *)obj, 1, 0, 1);
+        func_09D24420_em82(obj, 1, 0, 1);
         break;
     case 24:
-        func_09D24420_em82((char *)obj, 1, 0, 1);
+        func_09D24420_em82(obj, 1, 0, 1);
         break;
     case 25:
-        func_09D24420_em82((char *)obj, 1, 0, 1);
+        func_09D24420_em82(obj, 1, 0, 1);
         break;
     case 26:
-        func_09D24420_em82((char *)obj, 0, 1, 1);
+        func_09D24420_em82(obj, 0, 1, 1);
         break;
     case 27:
-        func_09D24420_em82((char *)obj, 0, 1, 1);
+        func_09D24420_em82(obj, 0, 1, 1);
         break;
     case 28:
-        func_09D24420_em82((char *)obj, 0, 1, 1);
+        func_09D24420_em82(obj, 0, 1, 1);
         break;
     case 29:
-        func_09D24420_em82((char *)obj, 1, 1, 1);
+        func_09D24420_em82(obj, 1, 1, 1);
         break;
     case 30:
-        func_09D24420_em82((char *)obj, 1, 1, 1);
+        func_09D24420_em82(obj, 1, 1, 1);
         break;
     case 31:
-        func_09D24420_em82((char *)obj, 1, 1, 1);
+        func_09D24420_em82(obj, 1, 1, 1);
         break;
     case 41:
         func_09D24FB0_em82(obj);

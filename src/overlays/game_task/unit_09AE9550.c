@@ -18,26 +18,26 @@ typedef unsigned char u8;
 extern void func_09AC5520_game_task(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern void func_09AE93A8_game_task(Unk09AC46B0 *self);
 
-void func_09AE9550_game_task(char *self) {
-    switch (*(u8 *)(self + 0x1D5)) {
+void func_09AE9550_game_task(Unk09AC46B0 *self) {
+    switch (self->unk1D5) {
     case 0:
-        *(u8 *)(self + 0x1D5) += 1;
-        self[0x280] = 0;
-        *(u32 *)(self + 0x410) &= ~2;
-        if (*(u16 *)(self + 0x324) != 0x3E9) {
+        self->unk1D5 += 1;
+        ((char *)self)[0x280] = 0;
+        self->unk410 &= ~2;
+        if (self->unk324 != 0x3E9) {
             func_09AC5520_game_task((UnkObj_A *)self, 0x3E9, 0, 0, 0);
         }
-        if (*(u16 *)(self + 0x326) != 0x4B1) {
+        if (self->unk326 != 0x4B1) {
             func_09AC5520_game_task((UnkObj_A *)self, 0x4B1, 0, 0, 1);
         }
-        if (*(u16 *)(self + 0x328) != 0x579) {
+        if (self->unk328 != 0x579) {
             func_09AC5520_game_task((UnkObj_A *)self, 0x579, 0, 0, 2);
         }
         break;
     case 1:
-        if (*(u8 *)(self + 0x6DB) != 0 && (s32)((*(u16 *)(self + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(self + 0x1D5) += 1;
-            func_09AE93A8_game_task((Unk09AC46B0 *)self);
+        if (self->unk6DB != 0 && (s32)((self->unkBC & 1) != 0) == 0) {
+            self->unk1D5 += 1;
+            func_09AE93A8_game_task((Unk09AC46B0 *)(char *)self);
         }
         break;
     }

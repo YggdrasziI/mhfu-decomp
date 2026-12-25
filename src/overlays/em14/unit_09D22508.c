@@ -23,7 +23,7 @@ extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09D1F3A0_em14(Unk09AC46B0 *, s32);
-extern void func_09D1FB30_em14(UnkObj_A *, u8);
+extern void func_09D1FB30_em14(Unk09AC46B0 *, u8);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -83,7 +83,7 @@ void func_09D22508_em14(Unk09AC46B0 *self) {
         if (--self->unk414 <= 0 || d <= 10.0f * self->unk248) {
             (self->unk1D5)++;
             func_08865E40((UnkObj_A *)self);
-            func_09D1FB30_em14((UnkObj_A *)self, 0);
+            func_09D1FB30_em14(self, 0);
         }
         break;
     }

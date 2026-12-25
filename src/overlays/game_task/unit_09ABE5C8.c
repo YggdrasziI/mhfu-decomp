@@ -6,6 +6,7 @@
  * whose mapped id equals the mapped id argument (or of the -1 terminator).
  * Names and structures are hypotheses read from the code.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -62,19 +63,19 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-void *func_09ABE5C8_game_task(char *self, u16 id) {
+void *func_09ABE5C8_game_task(Unk09AC46B0 *self, u16 id) {
     Group **tbl;
     Group *g;
     Entry *e;
     s32 i;
 
-    tbl = (Group **)D_09BB89B0_game_task[*(u8 *)(self + 0x1E8)].unk15C;
+    tbl = (Group **)D_09BB89B0_game_task[self->unk1E8].unk15C;
     if (tbl == 0) {
         return 0;
     }
     g = tbl[D_089CC438->unk6AF10];
     for (;;) {
-        if (g->key == -1 || g->key == *(u8 *)(self + 0x5F3)) {
+        if (g->key == -1 || g->key == self->unk5F3) {
             e = g->entries;
             for (i = 0; i < 0x10B; i++, e++) {
                 if (e->id == -1 || cur_id(e->id) == cur_id(id)) {

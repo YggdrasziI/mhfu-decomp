@@ -36,7 +36,7 @@ extern s32 func_088568AC(Unk089CC438 *, s32);
 extern s32 func_08856E34(Unk089CC438 *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
-extern u8 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(UnkObj_A *, s32);
 void func_088D9880(char *arg0);
 extern void func_088D9EB8(char *, s32, float);
 extern void func_088D9F3C(char *);
@@ -94,7 +94,7 @@ void func_088D92F8(char *arg0) {
             v += 0x3C;
         }
     }
-    if ((u8) func_088DAE98(arg0, 4) == 1) {
+    if ((u8) func_088DAE98((UnkObj_A *)arg0, 4) == 1) {
         switch (*(u8 *)(arg0 + 0x5F9)) {
         case 1:
             v = 1.15f * v;

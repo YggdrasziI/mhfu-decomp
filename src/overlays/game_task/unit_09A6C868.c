@@ -11,7 +11,7 @@ typedef short s16;
 typedef unsigned short u16;
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern s32 func_088D2830(char *);
+extern s32 func_088D2830(UnkObj_A *);
 extern s32 func_08865C88(UnkObj_A *, s32);
 extern s32 func_09A6CA50_game_task(UnkObj_A *, u16, u16);
 
@@ -26,7 +26,7 @@ static inline u8 helper(UnkObj_A *a0) {
         r = 1;
         break;
     case 1:
-        if ((u8)func_088D2830((char *)a0) == 1) {
+        if ((u8)func_088D2830(a0) == 1) {
             r = 1;
             break;
         }
@@ -63,7 +63,7 @@ s32 func_09A6C868_game_task(UnkObj_A *a0) {
     if ((s32)((a0->unk410 & 8) != 0) != 0) {
         if ((u32)a0->unk280 < 2) {
             flag = 0;
-            if ((u8)func_088D6A1C(a0, 0x2D) == 1 || (u8)func_088D2830((char *)a0) == 1) {
+            if ((u8)func_088D6A1C(a0, 0x2D) == 1 || (u8)func_088D2830(a0) == 1) {
                 if ((s32)((a0->unk614 & 0x20) != 0) == 1) {
                     flag = 1;
                 }

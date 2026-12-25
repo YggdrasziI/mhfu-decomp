@@ -11,7 +11,7 @@ typedef int s32;
 extern void func_09D1E9C0_em83(Unk09AC46B0 *self);
 extern void func_09D1EAA0_em83(Unk09AC46B0 *self);
 extern void func_09D1EBA0_em83(Unk09AC46B0 *self);
-extern void func_09D1EC78_em83(char *self);
+extern void func_09D1EC78_em83(Unk09AC46B0 *self);
 extern void func_09D1ED18_em83(Unk09AC46B0 *self, s32 alt);
 extern void func_09D1EEA8_em83(Unk09AC46B0 *self);
 extern void func_09D1EF88_em83(Unk09AC46B0 *self);
@@ -38,7 +38,7 @@ void func_09D27968_em83(Unk09AC46B0 *self) {
         func_09D1EBA0_em83(self);
         break;
     case 3:
-        func_09D1EC78_em83((char *)self);
+        func_09D1EC78_em83(self);
         break;
     case 5:
         func_09D1ED18_em83((Unk09AC46B0 *)(UnkObj_A *)self, 0);

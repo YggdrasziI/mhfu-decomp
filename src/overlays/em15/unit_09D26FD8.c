@@ -14,8 +14,8 @@ void func_09D1F008_em15(UnkObj_A *self);
 void func_09D1F088_em15(UnkObj_A *self);
 void func_09D1F160_em15(UnkObj_A *self);
 void func_09D1F1E0_em15(UnkObj_A *self);
-void func_09D1F270_em15(char *self);
-void func_09D1F300_em15(char *self);
+void func_09D1F270_em15(Unk09AC46B0 *self);
+void func_09D1F300_em15(Unk09AC46B0 *self);
 void func_09D1F408_em15(UnkObj_A *self);
 void func_09D1F528_em15(UnkObj_A *self);
 void func_09D1F8A0_em15(UnkObj_A *self);
@@ -60,10 +60,10 @@ void func_09D26FD8_em15(char *self) {
         func_09D1F1E0_em15((UnkObj_A *)self);
         break;
     case 8:
-        func_09D1F270_em15(self);
+        func_09D1F270_em15((Unk09AC46B0 *)self);
         break;
     case 10:
-        func_09D1F300_em15(self);
+        func_09D1F300_em15((Unk09AC46B0 *)self);
         break;
     case 13:
         func_09D1F408_em15((UnkObj_A *)self);

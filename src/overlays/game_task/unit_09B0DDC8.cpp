@@ -69,7 +69,7 @@ extern void func_09B0E008_game_task(Unk09AC46B0 *p, s32 a, u8 b);
 extern void func_09B0E188_game_task(Unk09AC46B0 *p, s32 a, u8 b);
 extern void func_09B0E220_game_task(Unk09AC46B0 *p, s32 a, u8 b);
 extern void func_09B0E230_game_task(Unk09AC46B0 *p, s32 a, u8 b);
-extern void func_09ACC8A0_game_task(UnkObj_A *p);
+extern void func_09ACC8A0_game_task(Unk09AC46B0 *p);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
@@ -127,7 +127,7 @@ void func_09B0DE58_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
     case 4:
         switch ((u16)a2) {
         case 8:
-            func_09ACC8A0_game_task((UnkObj_A *)p);
+            func_09ACC8A0_game_task(p);
             break;
         }
         func_09AC8690_game_task((UnkObj_A *)p, a1, a2, a3);

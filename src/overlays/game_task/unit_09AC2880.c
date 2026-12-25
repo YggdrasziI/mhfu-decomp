@@ -22,10 +22,10 @@ typedef unsigned short u16;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 
-u8 *func_09AC2880_game_task(char *self, u8 *p) {
+u8 *func_09AC2880_game_task(Unk09AC46B0 *self, u8 *p) {
     u8 b;
     UnkObj_A *o;
     u8 res;
@@ -33,7 +33,7 @@ u8 *func_09AC2880_game_task(char *self, u8 *p) {
 
     switch (*p++) {
     case 0:
-        b = *(u8 *)(self + 0x511);
+        b = self->unk511;
         p += 2;
         if (b != 0xFF) {
             o = func_088DCEBC(D_09A4F0C4, b & 0xF);
@@ -47,7 +47,7 @@ u8 *func_09AC2880_game_task(char *self, u8 *p) {
             res = 3;
             goto loop;
         }
-        if (*(u16 *)(self + 0x292) == 1) {
+        if (self->unk292 == 1) {
             switch (o->unk292) {
             default:
             case 0:

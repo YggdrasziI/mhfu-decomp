@@ -74,7 +74,7 @@ extern void func_09A702F0_game_task(char *);
 extern void func_09A68AB0_game_task(char *);
 extern void func_09A68CB0_game_task(char *);
 extern void func_09A664F0_game_task(char *);
-extern s16 func_09A92128_game_task(char *, s32);
+extern s16 func_09A92128_game_task(UnkObj_A *, s32);
 extern void func_09A70498_game_task(char *, s32);
 
 static inline u16 slot_id(Unk09A4F0D0 *t, s32 i) {
@@ -163,7 +163,7 @@ void func_09A66098_game_task(char *p) {
     func_09A68AB0_game_task(p);
     func_09A68CB0_game_task(p);
     func_09A664F0_game_task(p);
-    *(s16 *)(p + 0x7F2) = func_09A92128_game_task(p, 0);
+    *(s16 *)(p + 0x7F2) = func_09A92128_game_task((UnkObj_A *)p, 0);
     func_09A70498_game_task(p, *(s16 *)(p + 0x7F2));
 }
 

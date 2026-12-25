@@ -11,6 +11,7 @@
  * fields to the out parameters and returns its +0x2 field (0 if none).
  * Ent, Rec, VObj and Obj are placeholder types; field names are offsets.
  */
+#include "unk_objects.h"
 #include "unk_stage.h"
 
 typedef int s32;
@@ -19,16 +20,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Obj {
-    char pad_0[0x200];
-    f32 f200;
-    f32 f204;
-    f32 f208;
-};
-
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
-u16 func_09AA6A18_game_task(Obj *o, f32 *pos, u16 *h, u8 *b);
+u16 func_09AA6A18_game_task(UnkObj_A *o, f32 *pos, u16 *h, u8 *b);
 }
 
 static inline f32 sqrt_vfpu(f32 x) {
@@ -43,7 +37,7 @@ static inline f32 sqrt_vfpu(f32 x) {
     return r;
 }
 
-u16 func_09AA6A18_game_task(Obj *o, f32 *pos, u16 *h, u8 *b) {
+u16 func_09AA6A18_game_task(UnkObj_A *o, f32 *pos, u16 *h, u8 *b) {
     Unk09A4F060_0_10 *e;
     s32 i;
     s8 n;
@@ -57,9 +51,9 @@ u16 func_09AA6A18_game_task(Obj *o, f32 *pos, u16 *h, u8 *b) {
     i = 0;
     if (n > 0) {
         do {
-            if (o->f204 >= e->unk8 - 50.0f && o->f204 < 50.0f + e->unk8) {
-                dx = o->f200 - e->unk4;
-                dz = o->f208 - e->unkC;
+            if (o->unk204 >= e->unk8 - 50.0f && o->unk204 < 50.0f + e->unk8) {
+                dx = o->unk200 - e->unk4;
+                dz = o->unk208 - e->unkC;
                 if (sqrt_vfpu(dx * dx + dz * dz) <= e->unk10) {
                     pos[0] = e->unk4;
                     pos[1] = e->unk8;

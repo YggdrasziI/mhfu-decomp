@@ -26,8 +26,8 @@ typedef struct Vec {
 extern "C" {
 void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0_game_task(UnkObj_A *p);
-void func_09ACC728_game_task(UnkObj_A *p);
-void func_09ACC7B8_game_task(UnkObj_A *p);
+void func_09ACC728_game_task(Unk09AC46B0 *p);
+void func_09ACC7B8_game_task(Unk09AC46B0 *p);
 void func_09ACD3F0_game_task(UnkObj_A *p, s32 a1);
 void func_09AD8778_game_task(UnkObj_A *p, u8 a1);
 void func_09B049F0_game_task(Unk09AC46B0 *p);
@@ -62,7 +62,7 @@ void func_09B020C8_game_task(Unk09AC46B0 *b) {
         b->unk1D5 = b->unk1D5 + 1;
         func_09ABAEF0_game_task((UnkObj_A *)b);
         func_09AC5228_game_task((UnkObj_A *)b, 0x3D, 0, 0);
-        func_09ACC728_game_task((UnkObj_A *)b);
+        func_09ACC728_game_task(b);
         b->unk523 = 1;
         func_09AD8778_game_task((UnkObj_A *)b, 4);
         break;
@@ -87,7 +87,7 @@ void func_09B020C8_game_task(Unk09AC46B0 *b) {
         if (--b->unk414 <= 0) {
             b->unk1D5 = b->unk1D5 + 1;
             func_09AC5228_game_task((UnkObj_A *)b, 0x3D, 6, 0x1E);
-            func_09ACC7B8_game_task((UnkObj_A *)b);
+            func_09ACC7B8_game_task(b);
         }
         break;
     case 3:

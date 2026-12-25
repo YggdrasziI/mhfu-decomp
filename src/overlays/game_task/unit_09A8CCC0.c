@@ -16,17 +16,17 @@ extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09C6B460(char *, s32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09A8D070_game_task(Unk09A652A0 *);
-extern void func_09A8D1C0_game_task(char *, s32);
+extern void func_09A8D1C0_game_task(Unk09A652A0 *, s32);
 extern void func_09A8D730_game_task(Unk09A652A0 *);
 extern void func_09A8DB90_game_task(Unk09A652A0 *, s32);
 extern void func_09A8DEA8_game_task(Unk09A652A0 *);
 extern void func_09A8DFE0_game_task(Unk09A652A0 *);
 extern void func_09A8E430_game_task(Unk09A652A0 *);
-extern void func_09A8E580_game_task(char *, s32);
+extern void func_09A8E580_game_task(Unk09A652A0 *, s32);
 extern void func_09A8EDB0_game_task(Unk09A652A0 *);
 extern void func_09A8EED0_game_task(Unk09A652A0 *, s32);
 extern void func_09A8F138_game_task(Unk09A652A0 *);
-extern void func_09A8F258_game_task(char *, s32);
+extern void func_09A8F258_game_task(Unk09A652A0 *, s32);
 extern void func_09A8F500_game_task(Unk09A652A0 *, u8);
 extern void func_09A8F620_game_task(Unk09A652A0 *);
 extern void func_09A8F7F0_game_task(Unk09A652A0 *);
@@ -57,21 +57,21 @@ void func_09A8CCC0_game_task(Unk09A652A0 *p) {
     }
     switch (p->unk299) {
     case 0: func_09A8D070_game_task(p); break;
-    case 1: func_09A8D1C0_game_task((char *)p, 0); break;
+    case 1: func_09A8D1C0_game_task(p, 0); break;
     case 2: func_09A8D730_game_task(p); break;
     case 3: func_09A8DB90_game_task(p, 0); break;
     case 4: func_09A8DEA8_game_task(p); break;
     case 5: func_09A8DFE0_game_task(p); break;
     case 6: func_09A8E430_game_task(p); break;
-    case 7: func_09A8E580_game_task((char *)p, 0); break;
+    case 7: func_09A8E580_game_task(p, 0); break;
     case 8: func_09A8EDB0_game_task(p); break;
     case 9: func_09A8EED0_game_task(p, 0); break;
-    case 10: func_09A8D1C0_game_task((char *)p, 1); break;
+    case 10: func_09A8D1C0_game_task(p, 1); break;
     case 11: func_09A8F138_game_task(p); break;
     case 12: func_09A8DB90_game_task(p, 1); break;
     case 13: func_09A8EED0_game_task(p, 1); break;
-    case 14: func_09A8E580_game_task((char *)p, 1); break;
-    case 15: func_09A8F258_game_task((char *)p, 0); break;
+    case 14: func_09A8E580_game_task(p, 1); break;
+    case 15: func_09A8F258_game_task(p, 0); break;
     case 16: func_09A8F500_game_task(p, 4); break;
     case 17: func_09A8F500_game_task(p, 3); break;
     case 18: func_09A8F500_game_task(p, 2); break;
@@ -82,7 +82,7 @@ void func_09A8CCC0_game_task(Unk09A652A0 *p) {
     case 23: func_09A8FE98_game_task(p); break;
     case 24: func_09A8FAF0_game_task(p, 1); break;
     case 25: func_09A8F500_game_task(p, 1); break;
-    case 26: func_09A8F258_game_task((char *)p, 1); break;
+    case 26: func_09A8F258_game_task(p, 1); break;
     case 27: func_09A8FF88_game_task(p, 0); break;
     case 28: func_09A90090_game_task(p); break;
     case 29: func_09A90138_game_task(p, 0); break;
@@ -95,7 +95,7 @@ void func_09A8CCC0_game_task(Unk09A652A0 *p) {
     case 36: func_09A904F0_game_task(p, 1); break;
     case 37: func_09A90138_game_task(p, 1); break;
     case 38: func_09A8DB90_game_task(p, 2); break;
-    case 39: func_09A8E580_game_task((char *)p, 2); break;
+    case 39: func_09A8E580_game_task(p, 2); break;
     default: func_09A677F8_game_task((UnkObj_A *)p, 0, 4, 0); break;
     }
 }

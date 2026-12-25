@@ -1,6 +1,7 @@
 /* unit_09AB83B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB83B0_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_pad.h"
 #include "unk_draw.h"
 #pragma optimize_for_size off
@@ -31,8 +32,8 @@ extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_088641C0(char *);
 extern void func_0886477C(char *, char *, char *, s32);
-extern void func_09AB8780_lobby_task(char *);
-extern void func_09ABACF8_lobby_task(char *, Mat *, s16);
+extern void func_09AB8780_lobby_task(UnkObj_A *);
+extern void func_09ABACF8_lobby_task(UnkObj_A *, Mat *, s16);
 extern void func_09ABAF08_lobby_task(char *, Mat *, s16);
 
 static inline void set_mat(char *arg0, Mat *m, s32 i, s32 j) {
@@ -42,7 +43,7 @@ static inline void set_mat(char *arg0, Mat *m, s32 i, s32 j) {
     case 1:
         return;
     case 2:
-        func_09ABACF8_lobby_task(arg0, m, j);
+        func_09ABACF8_lobby_task((UnkObj_A *)arg0, m, j);
         if (j == 0) {
             if (*(u16 *)(arg0 + 0x324) == 0x41A) {
                 m->unk0[3] = 0;
@@ -57,11 +58,11 @@ static inline void set_mat(char *arg0, Mat *m, s32 i, s32 j) {
         switch (*(u8 *)(arg0 + 0x481)) {
         case 5:
             if (i == 1) {
-                func_09ABACF8_lobby_task(arg0, m, j);
+                func_09ABACF8_lobby_task((UnkObj_A *)arg0, m, j);
             }
             return;
         case 8:
-            func_09ABACF8_lobby_task(arg0, m, j);
+            func_09ABACF8_lobby_task((UnkObj_A *)arg0, m, j);
             func_09ABAF08_lobby_task(arg0, m, j);
             return;
         }
@@ -117,7 +118,7 @@ void func_09AB83B0_lobby_task(char *arg0) {
         }
         func_0886477C(arg0 + 0x50, arg0 + 0x80, arg0 + 0x70, i);
     }
-    func_09AB8780_lobby_task(arg0);
+    func_09AB8780_lobby_task((UnkObj_A *)arg0);
     *D_089CC000 = 0x5D0000FF;
     D_089CC000++;
     *D_089CC000 = 0x21000000;

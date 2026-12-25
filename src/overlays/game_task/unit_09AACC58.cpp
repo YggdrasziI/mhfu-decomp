@@ -16,10 +16,10 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 
-u8 func_09A70210_game_task(char *);
+u8 func_09A70210_game_task(Unk09A652A0 *);
 u8 func_088D6A1C(UnkObj_A *, u8);
 u16 func_088900C4(Unk08A631A0 *, s32);
-void func_09A6A638_game_task(char *, s16);
+void func_09A6A638_game_task(Unk09A652A0 *, s16);
 void func_09AACC58_game_task(char *p);
 }
 
@@ -30,7 +30,7 @@ static inline bool same_id(char *p)
 
 void func_09AACC58_game_task(char *p)
 {
-    if ((u8)func_09A70210_game_task(p) == 1) {
+    if ((u8)func_09A70210_game_task((Unk09A652A0 *)p) == 1) {
         return;
     }
     if (same_id(p) != 1) {
@@ -42,5 +42,5 @@ void func_09AACC58_game_task(char *p)
     if (func_088900C4(D_08A631A0, 1) % 3 != 0) {
         return;
     }
-    func_09A6A638_game_task(p, 0x4B);
+    func_09A6A638_game_task((Unk09A652A0 *)p, 0x4B);
 }

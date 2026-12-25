@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD8358_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AD8358_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -16,8 +17,8 @@ typedef float f32;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s32 func_09AD82C8_game_task(char *p);
 
-u8 func_09AD8358_game_task(char *p) {
-    u8 k = *(u8 *)(p + 0x1E8);
+u8 func_09AD8358_game_task(Unk09AC46B0 *p) {
+    u8 k = p->unk1E8;
     f32 base = D_09BB89B0_game_task[k].unk108;
     f32 f;
 
@@ -38,7 +39,7 @@ u8 func_09AD8358_game_task(char *p) {
     }
     f = base;
     f += 0.1f;
-    switch ((s8)func_09AD82C8_game_task(p)) {
+    switch ((s8)func_09AD82C8_game_task((char *)p)) {
     case 0:
         break;
     case 1:
@@ -48,5 +49,5 @@ u8 func_09AD8358_game_task(char *p) {
         f *= 0.5f;
         break;
     }
-    return (s16)(*(s16 *)(p + 0x41E) * f) >= *(s16 *)(p + 0x2E4);
+    return (s16)(p->unk41E * f) >= p->unk2E4;
 }

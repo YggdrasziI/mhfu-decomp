@@ -1,6 +1,7 @@
 /* unit_09BB6C98: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09BB6C98_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
@@ -17,7 +18,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern void func_09A8B328_game_task(char *, u16, u16);
+extern void func_09A8B328_game_task(UnkObj_A *, u16, u16);
 extern void func_088D5EF0(char *, s8);
 
 static inline s32 is_self_s(char *p) {
@@ -79,10 +80,10 @@ void func_09BB6C98_game_task(char *p, s32 kind) {
             }
             switch (kind) {
             case 0:
-                func_09A8B328_game_task(p, 0x57A, 0x57B);
+                func_09A8B328_game_task((UnkObj_A *)p, 0x57A, 0x57B);
                 break;
             case 1:
-                func_09A8B328_game_task(p, 0x57E, 0x57F);
+                func_09A8B328_game_task((UnkObj_A *)p, 0x57E, 0x57F);
                 break;
             }
         }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A83460_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 
 /* func_09A83460_game_task (game_task.ovl, ULES01213) */
@@ -21,10 +22,10 @@ typedef struct Vec {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern u8 func_09A83C78_game_task(char *, char *);
-extern char *func_09A84AF0_game_task(char *, char *);
-extern void func_09A84CE0_game_task(char *, char *, char *, Vec *);
-extern u8 func_09A87428_game_task(char *, char *);
+extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
+extern char *func_09A84AF0_game_task(Unk09A652A0 *, char *);
+extern void func_09A84CE0_game_task(char *, UnkObj_A *, char *, Vec *);
+extern u8 func_09A87428_game_task(char *, UnkObj_A *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -89,7 +90,7 @@ char *func_09A83460_game_task(char *self, u32 a0, u32 b, s32 c) {
         if ((s32)((*(u32 *)(e + 0x638) & 4) != 0) != 0) {
             continue;
         }
-        if (func_09A83C78_game_task(self, e) == 1) {
+        if (func_09A83C78_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1) {
             continue;
         }
         found = 0;
@@ -111,13 +112,13 @@ char *func_09A83460_game_task(char *self, u32 a0, u32 b, s32 c) {
                 continue;
             }
         }
-        r = func_09A84AF0_game_task(self, e);
+        r = func_09A84AF0_game_task((Unk09A652A0 *)self, e);
         if (r == 0) {
             continue;
         }
-        func_09A84CE0_game_task(self, e, r, &v);
+        func_09A84CE0_game_task(self, (UnkObj_A *)e, r, &v);
         d = dist_xz((Vec *)(self + 0x200), &v) - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220);
-        k = func_09A87428_game_task(self, e);
+        k = func_09A87428_game_task(self, (UnkObj_A *)e);
         if (k == 1) {
             if (d < (f32)a) {
                 best = e;

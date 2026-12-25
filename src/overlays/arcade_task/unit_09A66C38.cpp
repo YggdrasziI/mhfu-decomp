@@ -65,7 +65,7 @@ extern char *func_09A6E348_arcade_task(char *, u16);
 extern int sprintf(char *, char *, ...);
 extern void func_088188B4(Unk089CBBEC *);
 extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
-extern void func_0881AAA4(Unk089CBBEC *, char *, u8);
+extern void func_0881AAA4(Unk089CBBEC *, UnkObj_A *, u8);
 extern void func_0881C098(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881EC2C(Unk089CBBEC *, u16);
@@ -290,7 +290,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
                 func_09A6C770_arcade_task(arg0, UI_KIND, UI_MSG);
                 break;
             case 1:
-                func_0881AAA4(D_089CBBEC, (char *)ent, UI_57F);
+                func_0881AAA4(D_089CBBEC, (UnkObj_A *)ent, UI_57F);
                 break;
             case 2:
                 func_088188B4(D_089CBBEC);

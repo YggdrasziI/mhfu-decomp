@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC3BA8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_stage.h"
 
 /* func_09AC3BA8_game_task (game_task.ovl, ULES01213)
@@ -19,9 +20,9 @@ typedef unsigned char u8;
 
 extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4808[];
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
-extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
     if (D_09CE4808[g->unk284] == 0xFFFF) {
@@ -30,7 +31,7 @@ static inline s32 cur_flag(Unk09A4F060 *g) {
     return 1;
 }
 
-u8 *func_09AC3BA8_game_task(char *self, u8 *p) {
+u8 *func_09AC3BA8_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
         if (cur_flag(D_09A4F060)) {

@@ -11,6 +11,7 @@
  * C++: an inline test of the object id against the global one. Optimized
  * for speed (loop over the pairs through a stepped pointer).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -42,8 +43,8 @@ extern Kind D_08960B9C[];
 extern u8 D_08978488[];
 
 extern s32 func_088568AC(Unk089CC438 *, s32);
-extern void func_088D897C(char *);
-extern s32 func_088D7D6C(char *);
+extern void func_088D897C(UnkObj_A *);
+extern s32 func_088D7D6C(UnkObj_A *);
 
 static inline bool is_own(char *obj) {
     return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
@@ -69,8 +70,8 @@ s32 func_088DA1B0(char *arg0) {
     if (D_08978488[D_08960B9C[rec->unk20[0].unk2].unk0] == 0xA) {
         return 0;
     }
-    func_088D897C(arg0);
-    mask = func_088D7D6C(arg0);
+    func_088D897C((UnkObj_A *)arg0);
+    mask = func_088D7D6C((UnkObj_A *)arg0);
     for (i = 0; i < 0x18; i++) {
         id = rec->unk3F28[i].unk0;
         if (id != 0 && rec->unk3F28[i].unk2 > 0) {

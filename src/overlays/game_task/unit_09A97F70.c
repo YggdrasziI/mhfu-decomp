@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A97F70_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -41,7 +42,7 @@ extern void func_0886171C(char *, s32, char *, s32);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 
-void func_09A97F70_game_task(char *a0, Mtx *m, u8 mode, s16 id) {
+void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
     s16 idx;
     u8 c0;
     Rec *r;
@@ -60,10 +61,10 @@ void func_09A97F70_game_task(char *a0, Mtx *m, u8 mode, s16 id) {
     func_08862354(m, w + 0x10);
     switch (mode) {
     case 1:
-        idx = *(u8 *)(a0 + 0x69A);
+        idx = a0->unk69A;
         break;
     case 2:
-        switch (*(u16 *)(a0 + 0x694)) {
+        switch (a0->unk694) {
         case 0x2F:
         case 0x35:
             idx = 1;

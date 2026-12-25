@@ -19,7 +19,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern u8 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(UnkObj_A *, s32);
 extern void func_088D5C2C(char *, s32, s32, s32, s32);
 
 static inline s32 is_self(char *o)
@@ -54,7 +54,7 @@ void func_09A68230_game_task(char *o, s32 a1, s32 a2)
         k = 0;
     }
     if (k == 1) {
-        if (func_088D6A1C((UnkObj_A *)o, 0x7A) != 1 && func_088D6A1C((UnkObj_A *)o, 0x7B) != 1 && (u8)func_088DAE98(o, 0x100) != 1) {
+        if (func_088D6A1C((UnkObj_A *)o, 0x7A) != 1 && func_088D6A1C((UnkObj_A *)o, 0x7B) != 1 && (u8)func_088DAE98((UnkObj_A *)o, 0x100) != 1) {
             if ((!is_self(o) && !(*(u16 *)(o + 0x424) & 0x80)) || (is_self(o) == 1 && *(u16 *)(o + 0x624) == 0)) {
                 a = 0x15;
                 b = 0x79;
@@ -63,7 +63,7 @@ void func_09A68230_game_task(char *o, s32 a1, s32 a2)
         }
     }
     if (k == 2) {
-        if (func_088D6A1C((UnkObj_A *)o, 0x7B) != 1 && (u8)func_088DAE98(o, 0x100) != 1) {
+        if (func_088D6A1C((UnkObj_A *)o, 0x7B) != 1 && (u8)func_088DAE98((UnkObj_A *)o, 0x100) != 1) {
             if ((!is_self(o) && !(*(u16 *)(o + 0x424) & 0x80)) || (is_self(o) == 1 && *(u16 *)(o + 0x624) == 0)) {
                 a = 0x15;
                 b = 0x79;
@@ -72,7 +72,7 @@ void func_09A68230_game_task(char *o, s32 a1, s32 a2)
         }
     }
     if (k == 3) {
-        if (func_088D6A1C((UnkObj_A *)o, 0x7E) != 1 && func_088D6A1C((UnkObj_A *)o, 0x7F) != 1 && (u8)func_088DAE98(o, 0x80) != 1) {
+        if (func_088D6A1C((UnkObj_A *)o, 0x7E) != 1 && func_088D6A1C((UnkObj_A *)o, 0x7F) != 1 && (u8)func_088DAE98((UnkObj_A *)o, 0x80) != 1) {
             if ((!is_self(o) && !(*(u16 *)(o + 0x424) & 0x100)) || (is_self(o) == 1 && *(u16 *)(o + 0x626) == 0)) {
                 a = 0x1AF;
                 b = 0x213;
@@ -81,7 +81,7 @@ void func_09A68230_game_task(char *o, s32 a1, s32 a2)
         }
     }
     if (k == 4) {
-        if (func_088D6A1C((UnkObj_A *)o, 0x7F) != 1 && (u8)func_088DAE98(o, 0x80) != 1) {
+        if (func_088D6A1C((UnkObj_A *)o, 0x7F) != 1 && (u8)func_088DAE98((UnkObj_A *)o, 0x80) != 1) {
             if ((!is_self(o) && !(*(u16 *)(o + 0x424) & 0x100)) || (is_self(o) == 1 && *(u16 *)(o + 0x626) == 0)) {
                 a = 0x1AF;
                 b = 0x213;

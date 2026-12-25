@@ -52,7 +52,7 @@ extern s32 func_088FD168(Unk09A5242C *, Unk089CC438_4A58 *);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern void func_09A95C08_lobby_task(Unk09B22D70 *, char *);
+extern void func_09A95C08_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern void func_09A98288_lobby_task(Unk09B22D70 *, char *);
 extern void func_09A9EDF0_lobby_task(Unk09B22D70 *);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
@@ -103,7 +103,7 @@ void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
     }
     switch (self->unk14[0]) {
         case 0:
-            func_09A95C08_lobby_task(self, pl);
+            func_09A95C08_lobby_task(self, (UnkObj_A *)pl);
             self->unk14[0] += 1;
             break;
         case 1:

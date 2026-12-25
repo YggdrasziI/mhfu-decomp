@@ -20,13 +20,13 @@ typedef struct Vec {
 
 extern Unk08A62C7C *D_08A62C7C;
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09ACC930_game_task(UnkObj_A *p);
-extern void func_09ACC7B8_game_task(UnkObj_A *p);
+extern void func_09ACC930_game_task(Unk09AC46B0 *p);
+extern void func_09ACC7B8_game_task(Unk09AC46B0 *p);
 extern void func_09ACC3A0_game_task(UnkObj_A *p);
-extern void func_09ACC558_game_task(UnkObj_A *p);
-extern void func_09ACC8A0_game_task(UnkObj_A *p);
-extern void func_09ACC728_game_task(UnkObj_A *p);
-extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);
+extern void func_09ACC558_game_task(Unk09AC46B0 *p);
+extern void func_09ACC8A0_game_task(Unk09AC46B0 *p);
+extern void func_09ACC728_game_task(Unk09AC46B0 *p);
+extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
 extern void func_09B52478_game_task(Unk09AC46B0 *p);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340_game_task(UnkObj_A *p);
@@ -77,29 +77,29 @@ void func_09B521F8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
             ((char *)o)[0x4B4] = 5;
             break;
         case 0xB:
-            func_09ACC930_game_task((UnkObj_A *)o);
+            func_09ACC930_game_task(o);
             break;
         case 0xD:
-            func_09ACC7B8_game_task((UnkObj_A *)o);
+            func_09ACC7B8_game_task(o);
             break;
         case 9:
             func_09ACC3A0_game_task((UnkObj_A *)o);
             break;
         case 0xA:
-            func_09ACC558_game_task((UnkObj_A *)o);
+            func_09ACC558_game_task(o);
             break;
         }
         break;
     case 1:
         ((char *)o)[0x280] = 0;
-        func_09AD10A0_game_task((UnkObj_A *)o, (char *)o + 0x5D0);
+        func_09AD10A0_game_task(o, (char *)o + 0x5D0);
     case 2:
         switch (o->unk299) {
         case 1:
-            func_09AD10A0_game_task((UnkObj_A *)o, (char *)o + 0x5D0);
+            func_09AD10A0_game_task(o, (char *)o + 0x5D0);
             break;
         case 2:
-            func_09AD10A0_game_task((UnkObj_A *)o, (char *)o + 0x5D0);
+            func_09AD10A0_game_task(o, (char *)o + 0x5D0);
             ((char *)o)[0x637] = 1;
             o->unk76C = xz_dist((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0));
             break;
@@ -118,13 +118,13 @@ void func_09B521F8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
         ((char *)o)[0x280] = 0;
         switch ((u16)a2) {
         case 5:
-            func_09ACC8A0_game_task((UnkObj_A *)o);
+            func_09ACC8A0_game_task(o);
             break;
         case 3:
-            func_09ACC728_game_task((UnkObj_A *)o);
+            func_09ACC728_game_task(o);
             break;
         case 1:
-            func_09ACC558_game_task((UnkObj_A *)o);
+            func_09ACC558_game_task(o);
             break;
         }
         break;

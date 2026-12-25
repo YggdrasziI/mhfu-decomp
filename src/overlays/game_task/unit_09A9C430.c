@@ -35,7 +35,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 
 extern Unk089CC438 *D_089CC438;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern s32 func_08865DD4(char *, s16);
+extern s32 func_08865DD4(Unk09A652A0 *, s16);
 extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern u8 func_088D6A54(UnkObj_A *, u8);
@@ -43,7 +43,7 @@ extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AA9128_game_task(UnkObj_A *);
 extern s32 func_09AA8CB0_game_task(UnkObj_A *, s32 *, f32, f32, f32);
-extern void func_09A6CE38_game_task(char *);
+extern void func_09A6CE38_game_task(Unk09A652A0 *);
 extern s32 func_09AA5EB0_game_task(UnkObj_A *);
 
 #define F(o, k) (*(f32 *)((o) + (k)))
@@ -79,7 +79,7 @@ void func_09A9C430_game_task(Unk09A652A0 *o, s32 kind)
             o->unk244 = 18.0f;
             o->unk250 = 0.0f;
             o->unk258 = -(o->unk248 / 80.0f);
-            func_08865DD4((char *)o, 0x13);
+            func_08865DD4(o, 0x13);
             if (o->unk29C != 0) {
                 o->unk29C = 2;
             }
@@ -129,7 +129,7 @@ void func_09A9C430_game_task(Unk09A652A0 *o, s32 kind)
                 o->unk29C = 0;
                 if (o->unk2E4 <= 0
                     && (s32)(o->unk1E6 == D_089CC438->unk28) == 1) {
-                    func_09A6CE38_game_task((char *)o);
+                    func_09A6CE38_game_task(o);
                 } else if (o->unk414 >= 30 && func_088D6A54((UnkObj_A *)o, 0x2A) == 0) {
                     func_09A67778_game_task((UnkObj_A *)o, 0, 0x26, 0);
                 } else {

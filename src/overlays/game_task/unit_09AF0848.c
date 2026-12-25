@@ -10,7 +10,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern void func_09AE9478_game_task(UnkObj_A *p);
-extern void func_09AE9550_game_task(char *p);
+extern void func_09AE9550_game_task(Unk09AC46B0 *p);
 extern void func_09AE9640_game_task(UnkObj_A *p);
 extern void func_09AE96F8_game_task(UnkObj_A *p);
 extern void func_09AE9A70_game_task(UnkObj_A *p, u8 arg1);
@@ -28,7 +28,7 @@ extern void func_09AEA710_game_task(UnkObj_A *p);
 void func_09AF0848_game_task(char *p) {
     switch (*(u8 *)(p + 0x299)) {
     case 0x0: func_09AE9478_game_task((UnkObj_A *)p); break;
-    case 0x1: func_09AE9550_game_task(p); break;
+    case 0x1: func_09AE9550_game_task((Unk09AC46B0 *)p); break;
     case 0x2: func_09AE9640_game_task((UnkObj_A *)p); break;
     case 0x3: func_09AE96F8_game_task((UnkObj_A *)p); break;
     case 0x4: func_09AE9A70_game_task((UnkObj_A *)p, 0); break;

@@ -26,7 +26,7 @@ typedef struct {
 
 extern u8 func_08821B58(Unk089CBBEC *, char *, char *);
 extern void func_08821CA8(Unk089CBBEC *, char *);
-extern void func_088D897C(char *);
+extern void func_088D897C(UnkObj_A *);
 extern void func_088DAAA0(UnkObj_A *);
 extern u8 func_088DAB94(UnkObj_A *, s16);
 
@@ -47,7 +47,7 @@ void func_08821A10(Unk089CBBEC *arg0, char *arg1, char *arg2) {
     if (arg0->unk11BF != src->b1) {
         func_08821CA8(arg0, arg1);
     }
-    func_088D897C(arg1);
+    func_088D897C((UnkObj_A *)arg1);
     func_088DAAA0((UnkObj_A *)arg1);
     *(u8 *)(arg1 + 0x5F2) = func_088DAB94((UnkObj_A *)arg1, *(s16 *)(arg1 + 0x60C));
     arg0->unk1206 = 1;

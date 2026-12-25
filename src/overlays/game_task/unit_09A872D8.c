@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09A872D8_game_task.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
-u8 func_09A872D8_game_task(u8 *a0)
+u8 func_09A872D8_game_task(Unk09A652A0 *a0)
 {
-    u8 *p = *(u8 **)(a0 + 0x1214);
+    u8 *p = ((u8 *)a0->unk1214);
     u8 ret = 0;
     if (p[0x280] == 2) {
         ret = 1;

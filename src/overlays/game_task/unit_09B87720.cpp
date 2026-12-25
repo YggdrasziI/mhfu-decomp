@@ -95,13 +95,13 @@ extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9F78_game_task(Vec *, IVec *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern s32 func_09AB9FC8_game_task(UnkObj_A *, u8, Vec *, s32);
-extern s32 func_09AF42F8_game_task(char *);
+extern s32 func_09AF42F8_game_task(Unk09AC46B0 *);
 extern s32 func_09B52158_game_task(char *);
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 extern void func_09C6BBE0(Vec *, s32, s32, s32);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, s32);
 extern void func_09C752D0(Vec *, s32, f32);
-extern void func_09B87180_game_task(Obj *, char *);
+extern void func_09B87180_game_task(Obj *, UnkObj_A *);
 
 static void func_09B87AF0_game_task(Mtx *);
 
@@ -175,14 +175,14 @@ void func_09B87720_game_task(Obj *o) {
             o->state++;
             o->scale = 1.0f;
         }
-        if (func_09AF42F8_game_task(e) != 1) {
+        if (func_09AF42F8_game_task((Unk09AC46B0 *)e) != 1) {
             set_pm(o, &Obj::v8);
             return;
         }
-        func_09B87180_game_task(o, e);
+        func_09B87180_game_task(o, (UnkObj_A *)e);
         break;
     case 1:
-        switch (func_09AF42F8_game_task(e)) {
+        switch (func_09AF42F8_game_task((Unk09AC46B0 *)e)) {
         case 0:
             o->state++;
             if (o->kind == 2) {
@@ -201,7 +201,7 @@ void func_09B87720_game_task(Obj *o) {
         case 1:
             break;
         }
-        func_09B87180_game_task(o, e);
+        func_09B87180_game_task(o, (UnkObj_A *)e);
         break;
     case 2:
         ang.x = 0;
@@ -261,7 +261,7 @@ void func_09B87B08_game_task(Obj *o) {
             set_pm(o, &Obj::v8);
             return;
         }
-        func_09B87180_game_task(o, e);
+        func_09B87180_game_task(o, (UnkObj_A *)e);
         break;
     case 1:
         switch (func_09B52158_game_task(e)) {
@@ -288,7 +288,7 @@ void func_09B87B08_game_task(Obj *o) {
         case 1:
             break;
         }
-        func_09B87180_game_task(o, e);
+        func_09B87180_game_task(o, (UnkObj_A *)e);
         break;
     case 2:
         ang.x = 0;

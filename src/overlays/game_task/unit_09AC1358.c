@@ -12,9 +12,9 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AB9070_game_task(UnkObj_A *, Vec *);
+extern void func_09AB9070_game_task(Unk09AC46B0 *, Vec *);
 
-s32 func_09AC1358_game_task(char *o, s32 r) {
-    func_09AB9070_game_task((UnkObj_A *)o, (Vec *)(o + 0x5D0));
+s32 func_09AC1358_game_task(Unk09AC46B0 *o, s32 r) {
+    func_09AB9070_game_task(o, (Vec *)((char *)o + 0x5D0));
     return r;
 }

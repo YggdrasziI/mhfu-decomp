@@ -445,7 +445,7 @@ void func_09D4D7A0_em75(Obj *o) {
                 o->pos.y += o->prev.y;
                 o->pos.y /= 2.0f;
                 if (o->b153 == 0) {
-                    func_09B67338(o, owner, 4);
+                    func_09B67338(o, (UnkObj_A *)owner, 4);
                     set_shape(o, 3);
                 }
                 o->state1++;

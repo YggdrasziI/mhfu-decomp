@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_models.h"
 
 typedef unsigned char u8;
@@ -11,7 +12,7 @@ typedef struct { char b[8]; } E8;
 
 extern int memset(void *, s32, s32);
 extern void func_08859C40(void *, s32);
-extern void func_08868678(Unk08A62C5C *, void *);
+extern void func_08868678(Unk08A62C5C *, UnkObj_A *);
 
 void func_08868680(Unk08A62C5C *arg0, char *arg1) {
     s32 temp_a1;
@@ -34,5 +35,5 @@ void func_08868680(Unk08A62C5C *arg0, char *arg1) {
         func_08859C40(&arg0->unk80000, temp_a1_2);
     }
     memset(arg1 + 0x10C0, 0, 0x10);
-    func_08868678(arg0, arg1);
+    func_08868678(arg0, (UnkObj_A *)arg1);
 }

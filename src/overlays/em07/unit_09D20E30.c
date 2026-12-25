@@ -52,7 +52,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D20E30_em07(UnkObj_A *o) {
+void func_09D20E30_em07(Unk09AC46B0 *o) {
     u8 st;
 
     o->unk4B4 = 5;
@@ -62,21 +62,21 @@ void func_09D20E30_em07(UnkObj_A *o) {
     case 0:
         o->unk1D5 = st + 1;
         o->unk280 = 1;
-        func_09AC5228(o, 0x40, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 0x40, 0, 0);
         o->unk200 = 6070.0f;
         o->unk204 = 0.0f;
         o->unk208 = 17350.0f;
         o->unk5D0 = 3600.0f;
         o->unk5D4 = 0.0f;
         o->unk5D8 = 19500.0f;
-        o->unk1F4 = func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0) - 0x4000;
+        o->unk1F4 = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk5D0) - 0x4000;
         o->unk637 = 1;
         o->unk76C = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) - 500.0f;
         break;
     case 1:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 = st + 1;
-            func_09AC5228(o, 0x41, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x41, 0, 0);
         }
         break;
     case 2:
@@ -86,18 +86,18 @@ void func_09D20E30_em07(UnkObj_A *o) {
             }
             if ((s32)((o->unkBC & 1) != 0) == 0) {
                 o->unk1D5 += 1;
-                func_09AC5228(o, 3, 0, 0);
-                func_09AC5228(o, 0x42, 0, 0);
+                func_09AC5228((UnkObj_A *)o, 3, 0, 0);
+                func_09AC5228((UnkObj_A *)o, 0x42, 0, 0);
             }
         }
         break;
     case 3:
         if ((s32)((o->unkFC & 1) != 0) == 0) {
             if (o->unk326 == 0x4F2) {
-                func_09AC5520(o, 0x4B3, 0, 0, 1);
+                func_09AC5520((UnkObj_A *)o, 0x4B3, 0, 0, 1);
             }
         }
-        if ((u8)func_09AD9A10(o, 0x40, 0) == 1) {
+        if ((u8)func_09AD9A10((UnkObj_A *)o, 0x40, 0) == 1) {
             o->unk5D0 = 430.0f;
             o->unk5D4 = 0.0f;
             o->unk5D8 = 23930.0f;
@@ -106,9 +106,9 @@ void func_09D20E30_em07(UnkObj_A *o) {
         }
         break;
     case 4:
-        if ((u8)func_09AD9A10(o, 0x40, 0) == 1) {
+        if ((u8)func_09AD9A10((UnkObj_A *)o, 0x40, 0) == 1) {
             o->unk1D5 += 1;
-            func_09AC5228(o, 3, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 3, 0, 0);
         }
         break;
     }

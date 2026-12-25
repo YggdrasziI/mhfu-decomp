@@ -9,14 +9,14 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern void func_09AD3108(Unk09AC46B0 *p, s32 bit);
-extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
 void func_09D1A200_em21(Unk09AC46B0 *p) {
     char *q = p->unk790;
     s16 r;
 
-    func_09AC8EE0((UnkObj_A *)p, 1, 0, 0);
+    func_09AC8EE0(p, 1, 0, 0);
     func_09AD3108(p, 3);
     func_09AD3108(p, 4);
     *(s16 *)(q + 0x10) = 0;

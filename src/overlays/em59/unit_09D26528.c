@@ -12,7 +12,7 @@ typedef signed char s8;
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern s32 func_09AD7708(UnkObj_A *p, u16 arg1);
-extern s32 func_09D1DC50_em59(char *p);
+extern s32 func_09D1DC50_em59(Unk09AC46B0 *p);
 
 void func_09D26528_em59(Unk09AC46B0 *a0, s16 a1) {
     char *w;
@@ -71,7 +71,7 @@ void func_09D26528_em59(Unk09AC46B0 *a0, s16 a1) {
                 if ((u8)func_09AD7708((UnkObj_A *)a0, 0) == 1) e[3] = 0;
                 break;
             case 1:
-                if ((u8)func_09D1DC50_em59((char *)a0) == 0) e[3] = 0;
+                if ((u8)func_09D1DC50_em59(a0) == 0) e[3] = 0;
                 break;
             }
             break;

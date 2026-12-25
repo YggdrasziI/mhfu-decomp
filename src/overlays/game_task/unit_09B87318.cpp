@@ -3,6 +3,7 @@
  * Owns 2 pointers to virtual member {0, 0x28, 0} (v8), 12 bytes each, 8-aligned:
  * 0x09C03C70, 0x09C03C80.
  */
+#include "unk_objects.h"
 #include "unk_sound.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -78,10 +79,10 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern s32 func_09AF42F8_game_task(char *);
+extern s32 func_09AF42F8_game_task(Unk09AC46B0 *);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, s32);
 extern void func_09C752D0(Vec *, s32, f32);
-extern void func_09B87180_game_task(Obj *, char *);
+extern void func_09B87180_game_task(Obj *, UnkObj_A *);
 extern void func_09C58C50(s32, s32, u8, Vec *, f32);
 
 static inline void set_pm(Obj *o, PMF pm) {
@@ -113,7 +114,7 @@ void func_09B87318_game_task(Obj *o) {
                 o->scale = 1.0f;
             }
         }
-        if (func_09AF42F8_game_task(e) != 1) {
+        if (func_09AF42F8_game_task((Unk09AC46B0 *)e) != 1) {
             set_pm(o, &Obj::v8);
             return;
         }
@@ -127,7 +128,7 @@ void func_09B87318_game_task(Obj *o) {
             }
         }
     case 2:
-        if (++o->timer >= 0x154 || func_09AF42F8_game_task(e) != 1) {
+        if (++o->timer >= 0x154 || func_09AF42F8_game_task((Unk09AC46B0 *)e) != 1) {
             if (o->id == cur_id(D_089CC438)) {
                 func_09C752D0(&o->pos, 0, 1.0f);
                 if (o->kind == 1) {
@@ -160,7 +161,7 @@ void func_09B87318_game_task(Obj *o) {
         }
         break;
     }
-    func_09B87180_game_task(o, e);
+    func_09B87180_game_task(o, (UnkObj_A *)e);
 }
 
 }

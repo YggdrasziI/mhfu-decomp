@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC0468_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 #pragma opt_rebuildconditionals off
 typedef int s32;
@@ -12,9 +12,9 @@ typedef unsigned char u8;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
-extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
 static inline u8 is_plain(u16 id) {
     return (id == 0xFFFF) ? 1 : (D_09CE5008[id] == 0);
@@ -44,7 +44,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-u8 *func_09AC0468_game_task(char *self, u8 *p) {
+u8 *func_09AC0468_game_task(Unk09AC46B0 *self, u8 *p) {
     u16 id;
     u8 go;
 
@@ -55,7 +55,7 @@ u8 *func_09AC0468_game_task(char *self, u8 *p) {
         if (id == 0xFFFF) {
             go = 1;
         } else {
-            if (conv_id(*(u16 *)(self + 0x53E)) == conv_id(id)) {
+            if (conv_id(self->unk53E) == conv_id(id)) {
                 break;
             }
             go = 1;

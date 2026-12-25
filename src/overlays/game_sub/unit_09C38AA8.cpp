@@ -61,17 +61,6 @@ typedef struct Obj290 {
     char pad7C[0x24];
 } Obj290;
 
-typedef struct Ctx2 {
-    char pad0[0x1E6];
-    u16 idx;
-    char pad1E8[0xC];
-    s32 unk1F4;
-    char pad1F8[8];
-    Vec pos;
-    char pad210[0x68];
-    u32 unk278;
-} Ctx2;
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
@@ -229,7 +218,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, Ctx2 *arg4) {
+void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, UnkObj_A *arg4) {
     Loc loc;
     Buf buf;
     Vec v;
@@ -263,7 +252,7 @@ void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 
     loc.f = f;
     loc.a = 1;
     loc.b = 1;
-    pos = &arg4->pos;
+    pos = (Vec *)&arg4->unk200;
     n = 0;
     loc.dist = vec_dist(&loc.p0, &loc.p1);
     mask = func_088DA324((UnkObj_A *)arg4, (UnkObj_A *)arg4) == 1 ? 0x7FFF : 0xFFFF;
@@ -296,12 +285,12 @@ void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 
         flag = 0;
     }
     k = 0;
-    ((Row *)arg0->unk0)[arg4->idx].r[0].flags = 0;
+    ((Row *)arg0->unk0)[arg4->unk1E6].r[0].flags = 0;
     hit = 0;
     if (arg0->unk229 != 0) {
         for (m = 0; m < arg0->unk229; m++) {
             o = (Obj290 *)&arg0->unk290[arg0->unk280[m]];
-            rec = &((Row *)arg0->unk0)[arg4->idx].r[k];
+            rec = &((Row *)arg0->unk0)[arg4->unk1E6].r[k];
             ent = (u8 *)arg0->unk258[arg0->unk280[m]];
             func_09C3C100_game_sub(&buf, (s32)ent);
             {
@@ -328,14 +317,14 @@ void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 
                 hit = 0;
                 if (k != 1) {
                     km = k - 1;
-                    tmp = ((Row *)arg0->unk0)[arg4->idx].r[0];
-                    ((Row *)arg0->unk0)[arg4->idx].r[0] = ((Row *)arg0->unk0)[arg4->idx].r[km];
-                    ((Row *)arg0->unk0)[arg4->idx].r[km] = tmp;
+                    tmp = ((Row *)arg0->unk0)[arg4->unk1E6].r[0];
+                    ((Row *)arg0->unk0)[arg4->unk1E6].r[0] = ((Row *)arg0->unk0)[arg4->unk1E6].r[km];
+                    ((Row *)arg0->unk0)[arg4->unk1E6].r[km] = tmp;
                 }
             }
             arg4->unk278 |= 1 << (ang >> 11);
         }
-        ((Row *)arg0->unk0)[arg4->idx].r[k].flags = 0;
+        ((Row *)arg0->unk0)[arg4->unk1E6].r[k].flags = 0;
     }
 }
 

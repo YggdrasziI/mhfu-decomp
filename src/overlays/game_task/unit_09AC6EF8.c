@@ -20,31 +20,31 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09ACD758_game_task(UnkObj_A *, s32, s32, u8 *);
-extern void func_09AC7258_game_task(UnkObj_A *);
+extern void func_09AC7258_game_task(Unk09AC46B0 *);
 
 static inline s32 is_4_6(UnkObj_A *e) {
     return e->unk298 == 4 && e->unk299 == 6;
 }
 
-void func_09AC6EF8_game_task(char *p) {
+void func_09AC6EF8_game_task(Unk09AC46B0 *p) {
     s32 i;
     s32 found;
     UnkObj_A *e;
     u8 sel;
 
-    if ((s32)((*(s32 *)(p + 0x638) & 2) != 0) != 0) {
-        if (*(u8 *)(p + 0x6DB) == 0) {
+    if ((s32)((p->unk638 & 2) != 0) != 0) {
+        if (p->unk6DB == 0) {
             Unk089CC438 *d = D_089CC438;
-            if ((s32)(*(u8 *)((char *)(*(u8 *)(p + 0x6DC) * 0x8C) + (s32)d + 0x30) != 0) == 0) {
+            if ((s32)(*(u8 *)((char *)(p->unk6DC * 0x8C) + (s32)d + 0x30) != 0) == 0) {
                 for (i = 0; i < 4; i++) {
                     if ((s32)(d->unk30[(u8)i].unk0 != 0) != 0) {
                         if (d->unk28 == i) {
-                            *(u8 *)(p + 0x6DB) = 1;
-                            *(u8 *)(p + 0x6DC) = D_089CC438->unk28;
+                            p->unk6DB = 1;
+                            p->unk6DC = D_089CC438->unk28;
                             func_09ACD758_game_task((UnkObj_A *)p, 4, 0, (u8 *)((char *)D_089CC438 + 0x28));
                             D_09C121B0_game_task->unk1278 = 0;
                         } else {
-                            *(u8 *)(p + 0x6DB) = 0;
+                            p->unk6DB = 0;
                         }
                         break;
                     }
@@ -54,7 +54,7 @@ void func_09AC6EF8_game_task(char *p) {
         }
         found = 0;
         e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-        if (e->unk2A4 == 0 && *(u16 *)(p + 0x29A) == e->unk29A &&
+        if (e->unk2A4 == 0 && p->unk29A == e->unk29A &&
             D_089CC438->unk2E != 7) {
             goto end;
         }
@@ -62,7 +62,7 @@ void func_09AC6EF8_game_task(char *p) {
             e = func_088DCEBC(D_09A4F0C4, i);
             if (e != 0 && (s32)(D_089CC438->unk30[(u8)i].unk0 != 0) != 0 &&
                 i != D_089CC438->unk28 && e->unk2A4 == 0 &&
-                *(u16 *)(p + 0x29A) == e->unk29A && !is_4_6(e)) {
+                p->unk29A == e->unk29A && !is_4_6(e)) {
                 sel = i;
                 found = 1;
                 break;
@@ -86,10 +86,10 @@ void func_09AC6EF8_game_task(char *p) {
         }
     end:
         if (found) {
-            *(u8 *)(p + 0x6DB) = 0;
-            *(u8 *)(p + 0x6DC) = sel;
+            p->unk6DB = 0;
+            p->unk6DC = sel;
             func_09ACD758_game_task((UnkObj_A *)p, 4, 0, &sel);
-            func_09AC7258_game_task((UnkObj_A *)p);
+            func_09AC7258_game_task(p);
             D_09C121B0_game_task->unk1278 = 0;
         }
     }

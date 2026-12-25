@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -51,7 +52,7 @@ extern u32 func_08840F30(Unk089CBBEC *, s16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882AC18(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
-extern s32 func_09A6A708(char *);
+extern s32 func_09A6A708(UnkObj_A *);
 
 static inline s32 scale(float max, s16 v, float k) {
     float m = max;
@@ -136,7 +137,7 @@ void func_088405E4(Unk089CBBEC *arg0) {
         func_0882D6F0(arg0, D_0893B588, D_0893B58A + 1, w, 2, 0xFF, a, a);
         return;
     }
-    if ((u8)func_09A6A708((char *)p) == 0) {
+    if ((u8)func_09A6A708((UnkObj_A *)p) == 0) {
         func_0882D6F0(arg0, D_0893B588, D_0893B58A + 1, w, 2, c1.b[2], c1.b[1], c1.b[0]);
     } else {
         u32 phase;

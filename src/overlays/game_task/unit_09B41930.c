@@ -20,11 +20,9 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_09B31D38_game_task(UnkObj_A *p);
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
 
-#define H(o) (*(u16 *)(p + (o)))
-#define F(o) (*(f32 *)(p + (o)))
 #define G_H1C (D_089CC438->unk1C)
 
-void func_09B41930_game_task(char *p, s16 id) {
+void func_09B41930_game_task(Unk09AC46B0 *p, s16 id) {
     switch (id) {
     case 0x3E9:
     case 0x3EB:
@@ -42,14 +40,14 @@ void func_09B41930_game_task(char *p, s16 id) {
     case 0x41E:
     case 0x426:
     case 0x43F:
-        if ((s32)((*(u32 *)(p + 0x638) & 0x20) != 0) != 0) {
+        if ((s32)((p->unk638 & 0x20) != 0) != 0) {
             if (func_09B31D38_game_task((UnkObj_A *)p) == 1) {
-                if ((G_H1C & 0xF) == H(0x1E6) * 2) {
-                    func_09C9BAF0(p, 0x27, 1.0f);
+                if ((G_H1C & 0xF) == p->unk1E6 * 2) {
+                    func_09C9BAF0((char *)p, 0x27, 1.0f);
                 }
             } else {
-                if (G_H1C % 0x2D == H(0x1E6) * 2) {
-                    func_09C9BAF0(p, 7, F(0x220));
+                if (G_H1C % 0x2D == p->unk1E6 * 2) {
+                    func_09C9BAF0((char *)p, 7, p->unk220);
                 }
             }
         }

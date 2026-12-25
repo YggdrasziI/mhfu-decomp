@@ -7,9 +7,9 @@
 /* func_09ADA4B0_game_task (game_task.ovl, ULES01213) */
 typedef short s16;
 
-extern void func_08865EC0(char *arg0);
+extern void func_08865EC0(Unk09AC46B0 *arg0);
 
 void func_09ADA4B0_game_task(Unk09AC46B0 *arg0) {
-    func_08865EC0((char *)arg0);
+    func_08865EC0(arg0);
     arg0->unk3CA = 0;
 }

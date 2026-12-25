@@ -22,7 +22,7 @@ static inline s32 is_local(Unk09A652A0 *o) {
 }
 
 void func_09BA66D0_game_task(Unk09A652A0 *o) {
-    func_09A8B418_game_task(o);
+    func_09A8B418_game_task((Unk09A652A0 *)o);
     if (is_local(o) == 1) {
         o->unk414++;
         if (o->unk414 >= 2) {

@@ -11,20 +11,20 @@ typedef unsigned char u8;
 
 extern s32 D_09BC7F50_game_task;
 
-extern void func_09ACC7B8_game_task(UnkObj_A *p);
-extern void func_09ACC558_game_task(UnkObj_A *p);
-extern void func_09ACC930_game_task(UnkObj_A *p);
+extern void func_09ACC7B8_game_task(Unk09AC46B0 *p);
+extern void func_09ACC558_game_task(Unk09AC46B0 *p);
+extern void func_09ACC930_game_task(Unk09AC46B0 *p);
 extern s32 func_09AC92B0_game_task(UnkObj_A *p, u8 a, s16 b);
 
 void func_09ACC480_game_task(UnkObj_A *p) {
     if (p->unk522 & 8) {
-        func_09ACC7B8_game_task(p);
+        func_09ACC7B8_game_task((Unk09AC46B0 *)p);
     }
     if (p->unk522 & 2) {
-        func_09ACC558_game_task(p);
+        func_09ACC558_game_task((Unk09AC46B0 *)p);
     }
     if (p->unk522 & 0x10) {
-        func_09ACC930_game_task(p);
+        func_09ACC930_game_task((Unk09AC46B0 *)p);
     }
     *(s32 *)((char *)p + 0x554) = 0;
     p->unk688 = 0;

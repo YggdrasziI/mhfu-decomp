@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB7758_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AB7758_game_task: skips one command of a byte stream: switch on
  * the command byte, each command advances the pointer by the size of its
@@ -11,9 +12,9 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09AB6678_game_task(s32, u8 *);
+extern void func_09AB6678_game_task(Unk09AC46B0 *, u8 *);
 
-u8 *func_09AB7758_game_task(s32 a, u8 *p)
+u8 *func_09AB7758_game_task(Unk09AC46B0 *a, u8 *p)
 {
     func_09AB6678_game_task(a, p);
     if (*p != 0) {

@@ -16,7 +16,7 @@ typedef struct Vec3 {
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-u8 *func_09AC2FE8_game_task(UnkObj_A *self, u8 *p) {
+u8 *func_09AC2FE8_game_task(Unk09AC46B0 *self, u8 *p) {
     Vec3 *t;
     u8 i = self->unk1E8;
 

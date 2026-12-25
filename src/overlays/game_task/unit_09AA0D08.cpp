@@ -218,7 +218,7 @@ void func_09AA0D08_game_task(Unk09A652A0 *o, s32 mode) {
                     return;
                 }
                 if (p->unk1D6 == 1) {
-                    if (func_09AAD138_game_task(o) == 1) {
+                    if (func_09AAD138_game_task((Unk09A652A0 *)o) == 1) {
                         o->vfunc_6C(2, 7, 0);
                     }
                 }

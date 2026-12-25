@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC06C8_game_task.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned short u16;
@@ -10,8 +10,8 @@ typedef unsigned char u8;
 
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 
 static inline u8 is_plain(u16 id) {
     if (id == 0xFFFF) {
@@ -48,7 +48,7 @@ static inline u16 read16(u8 *p) {
     return (u16)(p[0] << 8) | p[1];
 }
 
-u8 *func_09AC06C8_game_task(char *self, u8 *p) {
+u8 *func_09AC06C8_game_task(Unk09AC46B0 *self, u8 *p) {
     s32 more;
     s32 i;
     s32 n;
@@ -64,9 +64,9 @@ u8 *func_09AC06C8_game_task(char *self, u8 *p) {
         for (i = 0; i < n; i++) {
             id = read16(p);
             p += 2;
-            a = cur_id(*(u16 *)(self + 0x53E));
+            a = cur_id(self->unk53E);
             b = cur_id(id);
-            if (a == b && *(u16 *)(self + 0x53E) != 0xFFFF) {
+            if (a == b && self->unk53E != 0xFFFF) {
                 break;
             }
             r = func_09AB7628_game_task(self, p, 0x3E, 3);

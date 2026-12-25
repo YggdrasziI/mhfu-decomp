@@ -12,33 +12,23 @@ typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 
-typedef struct Em {
-    u8 pad_000[0x1D5];
-    u8 state; /* 0x1D5 */
-    u8 pad_1D6[0x410 - 0x1D6];
-    s32 flags; /* 0x410 */
-    s32 timer; /* 0x414 */
-    u8 pad_418[0x6DB - 0x418];
-    u8 unk_6DB; /* 0x6DB */
-} Em;
-
 extern void func_08865A64(UnkObj_A *self, u32 mask);
 extern void func_09D1E850_em83(Unk09AC46B0 *self, s32 arg1);
 
-void func_09D1EC78_em83(Em *self) {
-    switch (self->state) {
+void func_09D1EC78_em83(Unk09AC46B0 *self) {
+    switch (self->unk1D5) {
     case 0:
-        self->state++;
-        self->flags &= ~2;
-        self->timer = 60;
+        self->unk1D5++;
+        self->unk410 &= ~2;
+        self->unk414 = 60;
         func_08865A64((UnkObj_A *)self, 0x20000);
         break;
     case 1:
-        if (self->timer > 0) {
-            self->timer--;
+        if (self->unk414 > 0) {
+            self->unk414--;
         }
-        if (self->timer <= 0 && self->unk_6DB != 0) {
-            self->state++;
+        if (self->unk414 <= 0 && self->unk6DB != 0) {
+            self->unk1D5++;
             func_09D1E850_em83((Unk09AC46B0 *)self, 0);
         }
         break;

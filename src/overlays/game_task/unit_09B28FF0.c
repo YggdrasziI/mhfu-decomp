@@ -7,10 +7,10 @@
 /* func_09B28FF0_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-extern void func_09AC8EE0_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern void func_09AC5200_game_task(char *);
+extern void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
+extern void func_09AC5200_game_task(Unk09AC46B0 *);
 
 void func_09B28FF0_game_task(Unk09AC46B0 *arg0) {
-    func_09AC8EE0_game_task((UnkObj_A *)arg0, 0x23, 0, 0);
-    func_09AC5200_game_task((char *)arg0);
+    func_09AC8EE0_game_task(arg0, 0x23, 0, 0);
+    func_09AC5200_game_task(arg0);
 }

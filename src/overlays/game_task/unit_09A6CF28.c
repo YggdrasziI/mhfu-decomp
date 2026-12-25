@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09A6CF28_game_task.
  */
+#include "unk_objects.h"
 
 typedef signed short s16;
 typedef unsigned char u8;
 
 extern void func_09A703A8_game_task(char *);
-extern void func_09BB0E08_game_task(char *);
+extern void func_09BB0E08_game_task(Unk09A652A0 *);
 extern void func_09A681B8_game_task(char *);
 
 void func_09A6CF28_game_task(char *p)
@@ -37,7 +38,7 @@ void func_09A6CF28_game_task(char *p)
     *(s16 *)(p + 0x3D6) = 0;
     *(s16 *)(p + 0x3DA) = 0;
     *(s16 *)(p + 0x1140) = 0;
-    func_09BB0E08_game_task(p);
+    func_09BB0E08_game_task((Unk09A652A0 *)p);
     func_09A681B8_game_task(p);
     *(s16 *)(p + 0x610) = 0;
     if (*(u8 *)(p + 0x1E8) != 9) {

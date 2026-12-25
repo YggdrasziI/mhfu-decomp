@@ -23,9 +23,9 @@ typedef struct Ent {
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern f32 func_09AC9180_game_task(char *p);
-extern f32 func_09AC9218_game_task(char *p);
-extern s32 func_09AC3368_game_task(char *self, u8 arg1);
+extern f32 func_09AC9180_game_task(UnkObj_A *p);
+extern f32 func_09AC9218_game_task(UnkObj_A *p);
+extern s32 func_09AC3368_game_task(UnkObj_A *self, u8 arg1);
 
 void func_09AD23D0_game_task(UnkObj_A *p) {
     Ent *e = (Ent *)D_09BB89B0_game_task[p->unk1E8].unk1A8[1];
@@ -34,9 +34,9 @@ void func_09AD23D0_game_task(UnkObj_A *p) {
         p->unk638 &= ~0x400;
         p->unk638 |= 0x20;
         p->unk56C = e->h2;
-        p->unk380 = e->f8 * func_09AC9180_game_task((char *)p);
-        p->unk384 = e->fC * func_09AC9218_game_task((char *)p);
-        if (func_09AC3368_game_task((char *)p, 0) != 0) {
+        p->unk380 = e->f8 * func_09AC9180_game_task(p);
+        p->unk384 = e->fC * func_09AC9218_game_task(p);
+        if (func_09AC3368_game_task(p, 0) != 0) {
             p->unk4B5 = 1;
             p->unk4BB |= 8;
             p->unk4BB &= ~2;

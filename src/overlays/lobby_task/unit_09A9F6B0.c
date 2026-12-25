@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern void func_09ABE318_lobby_task(char *);
+extern void func_09ABE318_lobby_task(UnkObj_A *);
 
 /* Condition (kind at +0x00, value at +0x3B) of an entry against the object arg1. */
 u8 func_09A9F6B0_lobby_task(Unk09B22D70 *arg0, UnkObj_A *arg1) {
@@ -54,7 +54,7 @@ u8 func_09A9F6B0_lobby_task(Unk09B22D70 *arg0, UnkObj_A *arg1) {
         break;
     default:
         ret = 1;
-        func_09ABE318_lobby_task((char *)arg1);
+        func_09ABE318_lobby_task(arg1);
         break;
     }
     return ret;

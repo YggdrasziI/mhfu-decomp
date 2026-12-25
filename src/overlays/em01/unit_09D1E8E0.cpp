@@ -51,7 +51,7 @@ void func_09ACFC00(Unk09AC46B0 *p, Vec *out);
 s32 func_09C40040(u16 idx, Vec *pos);
 void func_09ACFE38(Unk09AC46B0 *p);
 void func_08844390(Unk089CBBEC *a, Unk09AC46B0 *p);
-void func_09AB9070(UnkObj_A *p, Vec *v);
+void func_09AB9070(Unk09AC46B0 *p, Vec *v);
 
 }
 
@@ -158,7 +158,7 @@ extern "C" void func_09D1E8E0_em01(Unk09AC46B0 *p) {
             if (p->unk6DB != 0) {
                 p->unk504 = p->unk2E0 = p->unk540;
                 p->unk506 = 3;
-                func_09AB9070((UnkObj_A *)p, (Vec *)&p->unk5D0);
+                func_09AB9070(p, (Vec *)&p->unk5D0);
             }
             ((Obj *)(UnkObj_A *)p)->v88(2, 0xD, 1);
             func_08844390(D_089CBBEC, p);

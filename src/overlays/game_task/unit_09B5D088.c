@@ -18,7 +18,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);
+extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -59,7 +59,7 @@ void func_09B5D088_game_task(Unk09AC46B0 *s, s32 mode, u8 arg2) {
     case 0:
     case 1:
     case 2:
-        func_09AD10A0_game_task((UnkObj_A *)s, (char *)&s->unk5D0);
+        func_09AD10A0_game_task(s, (char *)&s->unk5D0);
         if (s->unk542 == 0xFF) {
             s->unk637 = 0;
         } else {

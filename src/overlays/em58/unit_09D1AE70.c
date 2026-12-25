@@ -34,7 +34,7 @@ typedef struct {
 } Ent;
 
 extern Unk08A62C7C *D_08A62C7C;
-extern void func_09D1ADA0_em58(char *, Vec *);
+extern void func_09D1ADA0_em58(Unk09AC46B0 *, Vec *);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, Vec *);
 
 void func_09D1AE70_em58(Unk09AC46B0 *p) {
@@ -79,6 +79,6 @@ void func_09D1AE70_em58(Unk09AC46B0 *p) {
     e.v18 = p->unk29A;
     e.v1A = 1;
     e.v1C = 0;
-    func_09D1ADA0_em58((char *)p, &pos);
+    func_09D1ADA0_em58(p, &pos);
     *(s8 *)(s + 0x46) = func_0886CC24(D_08A62C7C, &e, &pos);
 }

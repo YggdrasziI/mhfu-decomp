@@ -38,7 +38,7 @@ extern s32 func_09A93E48_lobby_task(Unk09B22D70_12B58 *);
 extern void func_09A93F80_lobby_task(Unk09B22D70_12B58 *);
 extern void func_09A94020_lobby_task(Unk09B22D70_12B58 *);
 extern void func_09A940A8_lobby_task(Unk09B22D70_12B58 *);
-extern void func_09A95C08_lobby_task(Unk09B22D70 *, char *);
+extern void func_09A95C08_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_09A9F4B0_lobby_task(Unk09B22D70 *, s8);
@@ -51,7 +51,7 @@ void func_09A93B60_lobby_task(Unk09B22D70_12B58 *arg0) {
 
     switch (*(s8 *)obj) {
     case 0:
-        func_09A95C08_lobby_task((Unk09B22D70 *)menu, npc);
+        func_09A95C08_lobby_task((Unk09B22D70 *)menu, (UnkObj_A *)npc);
         *(s32 *)(obj + 0xC) = func_0885C75C(D_08A62C50, D_09B04D08_lobby_task, 7, obj + 0x10);
         if (func_0884FB38(D_089CC438, 0x40) == 1) {
             func_09A9F840_lobby_task((Unk09B22D70 *)menu, 0xD, 0);

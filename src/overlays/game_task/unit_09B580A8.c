@@ -37,9 +37,9 @@ extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern void func_09ACC728_game_task(UnkObj_A *p);
-extern void func_09ACC7B8_game_task(UnkObj_A *p);
-extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);
+extern void func_09ACC728_game_task(Unk09AC46B0 *p);
+extern void func_09ACC7B8_game_task(Unk09AC46B0 *p);
+extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 
 static inline void copy_to(Vec *dst, Vec *src) {
@@ -100,7 +100,7 @@ void func_09B580A8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
                 o->unk5D0 = p->v20.x;
                 o->unk5D4 = p->v20.y;
                 o->unk5D8 = p->v20.z;
-                func_09AD10A0_game_task((UnkObj_A *)o, (char *)(Vec *)&o->unk5D0);
+                func_09AD10A0_game_task(o, (char *)(Vec *)&o->unk5D0);
                 p->h3C = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
             }
             break;
@@ -154,7 +154,7 @@ void func_09B580A8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
             }
             break;
         case 0xE:
-            func_09ACC7B8_game_task((UnkObj_A *)o);
+            func_09ACC7B8_game_task(o);
             break;
         case 0x11:
             copy_to((Vec *)&o->unk5D0, &p->v20);
@@ -176,7 +176,7 @@ void func_09B580A8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
     case 4:
         switch ((u16)a2) {
         case 3:
-            func_09ACC728_game_task((UnkObj_A *)o);
+            func_09ACC728_game_task(o);
             break;
         }
         break;

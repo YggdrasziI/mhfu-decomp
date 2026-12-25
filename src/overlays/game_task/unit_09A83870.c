@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A83870_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -17,10 +18,10 @@ typedef struct Vec {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern void func_09A84CE0_game_task(char *, char *, s32, Vec *);
-extern u8 func_09A87428_game_task(char *, char *);
-extern u8 func_09A83E58_game_task(char *, char *);
-extern s32 func_09A84AF0_game_task(char *, char *);
+extern void func_09A84CE0_game_task(char *, UnkObj_A *, s32, Vec *);
+extern u8 func_09A87428_game_task(char *, UnkObj_A *);
+extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
+extern s32 func_09A84AF0_game_task(Unk09A652A0 *, char *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -81,7 +82,7 @@ char *func_09A83870_game_task(char *self, u32 best0, u32 lim, s32 flag) {
         if ((s32)((*(u32 *)(e + 0x638) & 4) != 0) != 1) {
             continue;
         }
-        if (func_09A83E58_game_task(self, e) == 1) {
+        if (func_09A83E58_game_task((Unk09A652A0 *)self, (UnkObj_A *)e) == 1) {
             continue;
         }
         for (j = 0; j < 20; j++) {
@@ -102,13 +103,13 @@ char *func_09A83870_game_task(char *self, u32 best0, u32 lim, s32 flag) {
                 continue;
             }
         }
-        r = func_09A84AF0_game_task(self, e);
+        r = func_09A84AF0_game_task((Unk09A652A0 *)self, e);
         if (r == 0) {
             continue;
         }
-        func_09A84CE0_game_task(self, e, r, &v);
+        func_09A84CE0_game_task(self, (UnkObj_A *)e, r, &v);
         d = xz_dist((Vec *)(self + 0x200), &v) - *(f32 *)(r + 0xC) * *(f32 *)(e + 0x220);
-        if (func_09A87428_game_task(self, e) == 1) {
+        if (func_09A87428_game_task(self, (UnkObj_A *)e) == 1) {
             if (d < (f32)best) {
                 res = e;
                 best = (u32)d;

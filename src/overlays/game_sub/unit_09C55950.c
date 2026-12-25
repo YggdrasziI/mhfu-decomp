@@ -13,13 +13,13 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_08864348(float, char *, s32);
 extern s32 func_09C556E0_game_sub(UnkObj_A *p, s32 a, s32 b, char *c, s32 d, s32 e);
 
-s32 func_09C55950_game_sub(char *p, s32 frame, s32 a, s32 b) {
+s32 func_09C55950_game_sub(UnkObj_A *p, s32 frame, s32 a, s32 b) {
     s32 r = 0;
 
-    if (*(u8 *)(p + 0x46A) == 0) {
+    if (p->unk46A == 0) {
         if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
-            if (func_08864348((float)frame, p + 0x80, 0)) {
-                r = func_09C556E0_game_sub((UnkObj_A *)p, a, 0, p + 0x200, *(s32 *)(p + 0x408), b);
+            if (func_08864348((float)frame, p->unk80, 0)) {
+                r = func_09C556E0_game_sub((UnkObj_A *)(char *)p, a, 0, (char *)p + 0x200, p->unk408, b);
             }
         }
     }

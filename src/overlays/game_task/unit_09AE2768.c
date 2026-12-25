@@ -16,8 +16,8 @@ typedef unsigned short u16;
 
 void func_09AD8778_game_task(UnkObj_A *o, u8 a);
 void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-void func_09ACC728_game_task(UnkObj_A *o);
-void func_09ACC7B8_game_task(UnkObj_A *o);
+void func_09ACC728_game_task(Unk09AC46B0 *o);
+void func_09ACC7B8_game_task(Unk09AC46B0 *o);
 void func_09ABAEF0_game_task(UnkObj_A *o);
 void func_09ACD3F0_game_task(UnkObj_A *o, s32 a1);
 void func_09AE0AD0_game_task(Unk09AC46B0 *o);
@@ -33,7 +33,7 @@ void func_09AE2768_game_task(Unk09AC46B0 *obj) {
         obj->unk280 = 0;
         func_09AC5228_game_task((UnkObj_A *)obj, 0x47, 0, 0);
         obj->unk1F4 = obj->unk360 + 0x8000;
-        func_09ACC728_game_task((UnkObj_A *)obj);
+        func_09ACC728_game_task(obj);
         obj->unk523 = 1;
         func_09ABAEF0_game_task((UnkObj_A *)obj);
         break;
@@ -43,7 +43,7 @@ void func_09AE2768_game_task(Unk09AC46B0 *obj) {
             obj->unk1D5++;
             func_09AC5228_game_task((UnkObj_A *)obj, 0x48, 0, 0);
             obj->unk1F4 = obj->unk1F4 + 0x8000;
-            func_09ACC7B8_game_task((UnkObj_A *)obj);
+            func_09ACC7B8_game_task(obj);
         }
         break;
     case 2:

@@ -184,15 +184,15 @@ static inline u16 angle_of(f32 y, f32 x) {
     return (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(y, x) / 6.2831855f);
 }
 
-void func_09B04AD0_game_task(char *o, f32 scale) {
+void func_09B04AD0_game_task(Unk09AC46B0 *o, f32 scale) {
     Mtx m;
     Vec v;
     Vec pos;
     u16 a;
 
-    v.x = -55.0f * *(f32 *)(o + 0x220);
-    v.y = *(f32 *)(o + 0x224) * (scale * (f32)((func_088900C4(D_08A631A0, 1) & 0x3F) - 0x20));
-    v.z = *(f32 *)(o + 0x228) * (scale * (f32)((func_088900C4(D_08A631A0, 1) & 0x7F) - 0x20));
+    v.x = -55.0f * o->unk220;
+    v.y = o->unk224 * (scale * (f32)((func_088900C4(D_08A631A0, 1) & 0x3F) - 0x20));
+    v.z = o->unk228 * (scale * (f32)((func_088900C4(D_08A631A0, 1) & 0x7F) - 0x20));
     mtx_copy(&m, func_08865F68((UnkObj_A *)o, 2));
     vec_xform(&m, &v, &v);
     pos.x = m.m[12] + v.x;

@@ -6,38 +6,38 @@
 
 typedef unsigned char u8;
 
-void func_09D1EC78_em07(UnkObj_A *arg0);
-void func_09D1ED60_em07(UnkObj_A *arg0);
-void func_09D1EE30_em07(UnkObj_A *arg0);
-void func_09D1EEC8_em07(UnkObj_A *arg0);
-void func_09D1EF48_em07(UnkObj_A *arg0);
-void func_09D1EFE0_em07(UnkObj_A *arg0);
-void func_09D1F0E0_em07(UnkObj_A *arg0);
+void func_09D1EC78_em07(Unk09AC46B0 *arg0);
+void func_09D1ED60_em07(Unk09AC46B0 *arg0);
+void func_09D1EE30_em07(Unk09AC46B0 *arg0);
+void func_09D1EEC8_em07(Unk09AC46B0 *arg0);
+void func_09D1EF48_em07(Unk09AC46B0 *arg0);
+void func_09D1EFE0_em07(Unk09AC46B0 *arg0);
+void func_09D1F0E0_em07(Unk09AC46B0 *arg0);
 
-void func_09D1F188_em07(UnkObj_A *arg0) {
+void func_09D1F188_em07(Unk09AC46B0 *arg0) {
     switch (arg0->unk299) {
     case 0:
         break;
     case 1:
-        func_09D1EC78_em07((UnkObj_A *)(void *)arg0);
+        func_09D1EC78_em07((Unk09AC46B0 *)((void *)arg0));
         break;
     case 2:
-        func_09D1ED60_em07((UnkObj_A *)(void *)arg0);
+        func_09D1ED60_em07((Unk09AC46B0 *)((void *)arg0));
         break;
     case 3:
-        func_09D1EE30_em07((UnkObj_A *)(void *)arg0);
+        func_09D1EE30_em07((Unk09AC46B0 *)((void *)arg0));
         break;
     case 4:
-        func_09D1EEC8_em07((UnkObj_A *)(void *)arg0);
+        func_09D1EEC8_em07((Unk09AC46B0 *)((void *)arg0));
         break;
     case 5:
-        func_09D1EF48_em07((UnkObj_A *)(void *)arg0);
+        func_09D1EF48_em07((Unk09AC46B0 *)((void *)arg0));
         break;
     case 6:
-        func_09D1EFE0_em07((UnkObj_A *)(void *)arg0);
+        func_09D1EFE0_em07((Unk09AC46B0 *)((void *)arg0));
         break;
     case 7:
-        func_09D1F0E0_em07((UnkObj_A *)(void *)arg0);
+        func_09D1F0E0_em07((Unk09AC46B0 *)((void *)arg0));
         break;
     }
 }

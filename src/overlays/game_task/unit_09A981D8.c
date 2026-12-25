@@ -43,7 +43,7 @@ extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_09A97F70_game_task(char *, Mtx *, u8, s16);
+extern void func_09A97F70_game_task(Unk09A652A0 *, Mtx *, u8, s16);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -279,18 +279,6 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-typedef struct Obj {
-    char pad0[0x80];
-    char anim[0x174];
-    s32 rot;
-    char pad1F8[8];
-    f32 x;
-    char pad204[4];
-    f32 z;
-    char pad20C[0xC0];
-    f32 y;
-} Obj;
-
 typedef struct F2 {
     f32 a, b;
 } F2;
@@ -303,7 +291,7 @@ typedef struct Scale {
 extern F2 D_09BB76F0_game_task;
 extern F2 D_09BB76F8_game_task;
 
-void func_09A981D8_game_task(Obj *o, u16 mode) {
+void func_09A981D8_game_task(Unk09A652A0 *o, u16 mode) {
     Mtx m;
     Vec r;
     Vec v;
@@ -318,25 +306,25 @@ void func_09A981D8_game_task(Obj *o, u16 mode) {
     n = 1;
     switch (mode) {
     case 0x320:
-        if (!func_08864408(26.0f, o->anim, 0)) {
+        if (!func_08864408(26.0f, (char *)o->unk80, 0)) {
             return;
         }
         flag = 0;
         break;
     case 0x321:
-        if (func_08864408(106.0f, o->anim, 0)) {
+        if (func_08864408(106.0f, (char *)o->unk80, 0)) {
             return;
         }
-        if (func_08864408(96.0f, o->anim, 0)) {
+        if (func_08864408(96.0f, (char *)o->unk80, 0)) {
             n = 0;
         }
         flag = 1;
         break;
     case 0x322:
-        if (func_08864408(100.0f, o->anim, 0)) {
+        if (func_08864408(100.0f, (char *)o->unk80, 0)) {
             return;
         }
-        if (func_08864408(70.0f, o->anim, 0)) {
+        if (func_08864408(70.0f, (char *)o->unk80, 0)) {
             n = 2;
         }
         flag = 1;
@@ -347,14 +335,14 @@ void func_09A981D8_game_task(Obj *o, u16 mode) {
     }
     p = D_09D19760->unk19040[0];
     if (n != 0) {
-        f32 z = o->z;
-        f32 y = o->y;
-        f32 x = o->x;
+        f32 z = o->unk208;
+        f32 y = o->unk2CC;
+        f32 x = o->unk200;
         mtx_identity(&m);
         m.m[12] = x;
         m.m[13] = y;
         m.m[14] = z;
-        rot_y(&m, ANG(o->rot));
+        rot_y(&m, ANG(o->unk1F4));
         func_088D18F0((char *)o, m.m, 0x45);
         if ((s16)n == 2) {
             return;
@@ -368,10 +356,10 @@ void func_09A981D8_game_task(Obj *o, u16 mode) {
         func_08865044((char *)o, m.m, 0xE, &v, &r, (Vec *)&sc);
     } else {
         vec_set(&v, 0.0f, 0.0f, 128.0f, 0.0f);
-        vec_rot_y(&v, ANG(o->rot));
-        vec_set(&a, o->x + v.x, 77.0f + o->y, o->z + v.z, 0.0f);
+        vec_rot_y(&v, ANG(o->unk1F4));
+        vec_set(&a, o->unk200 + v.x, 77.0f + o->unk2CC, o->unk208 + v.z, 0.0f);
         vec_set(&v, -52.0f, 0.0f, 0.0f, 0.0f);
-        r.y = ANG(o->rot + 0xC000);
+        r.y = ANG(o->unk1F4 + 0xC000);
         vec_rot_y(&v, r.y);
         func_08897BD8(&b, &a, &v);
         if (mode == 0x323) {
@@ -398,5 +386,5 @@ void func_09A981D8_game_task(Obj *o, u16 mode) {
         m.m[13] = a.y;
         m.m[14] = a.z;
     }
-    func_09A97F70_game_task((char *)o, &m, 1, 0x3A);
+    func_09A97F70_game_task(o, &m, 1, 0x3A);
 }

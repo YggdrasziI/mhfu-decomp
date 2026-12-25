@@ -40,15 +40,15 @@ void func_08813024(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2, s8 arg3) {
     }
 }
 
-void func_088130C4(Unk089CBBE4 *arg0, s32 arg1, char *arg2) {
-    if (func_08865BAC((UnkObj_A *)arg2) & 0xFF) {
+void func_088130C4(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2) {
+    if (func_08865BAC((UnkObj_A *)(char *)arg2) & 0xFF) {
         arg0->unkAB0[1].unk10 = 1;
         arg0->unkAB0[1].unk11 = arg1;
         arg0->unkAB0[1].unk12 = (s16) ((s16 *)&D_08933A98)[arg1];
-        arg0->unkAB0[1].unk0[0] = *(f32 *)(arg2 + 0x200);
-        arg0->unkAB0[1].unk0[1] = *(f32 *)(arg2 + 0x204);
-        arg0->unkAB0[1].unk0[2] = *(f32 *)(arg2 + 0x208);
-        arg0->unkAB0[1].unk0[3] = *(f32 *)(arg2 + 0x20C);
+        arg0->unkAB0[1].unk0[0] = arg2->unk200;
+        arg0->unkAB0[1].unk0[1] = arg2->unk204;
+        arg0->unkAB0[1].unk0[2] = arg2->unk208;
+        arg0->unkAB0[1].unk0[3] = arg2->unk20C;
         arg0->unkAB0[1].unk14 = 0;
     }
 }

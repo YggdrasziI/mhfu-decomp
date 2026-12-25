@@ -11,7 +11,7 @@ typedef unsigned short u16;
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern void func_09D1EC00_em07(Unk09AC46B0 *self);
 
-void func_09D1EFE0_em07(UnkObj_A *self) {
+void func_09D1EFE0_em07(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;
@@ -35,7 +35,7 @@ void func_09D1EFE0_em07(UnkObj_A *self) {
             }
         }
         (self->unk1D5)++;
-        func_09D1EC00_em07((Unk09AC46B0 *)self);
+        func_09D1EC00_em07((Unk09AC46B0 *)(UnkObj_A *)self);
         break;
     }
 }

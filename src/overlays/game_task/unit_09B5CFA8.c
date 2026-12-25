@@ -13,7 +13,7 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);
+extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -52,10 +52,10 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 void func_09B5CFA8_game_task(Unk09AC46B0 *self, s32 a1, u8 a2) {
     switch ((u16)a1) {
     case 1:
-        func_09AD10A0_game_task((UnkObj_A *)self, (char *)self + 0x5D0);
+        func_09AD10A0_game_task(self, (char *)self + 0x5D0);
         break;
     case 2:
-        func_09AD10A0_game_task((UnkObj_A *)self, (char *)self + 0x5D0);
+        func_09AD10A0_game_task(self, (char *)self + 0x5D0);
         self->unk637 = 1;
         self->unk76C = dist_xz((Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
         break;

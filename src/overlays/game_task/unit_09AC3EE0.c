@@ -19,9 +19,9 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08865C2C(UnkObj_A *, Vec *, u16, Vec *);
-extern u8 *func_09AB7628_game_task(char *, u8 *, s32, s32);
-extern u8 *func_09AB7758_game_task(char *, u8 *);
-extern u8 *func_09AB8938_game_task(char *, u8 *, s32);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *, u8 *, s32, s32);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *, u8 *);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *, u8 *, s32);
 extern s32 func_09AB9FC8_game_task(UnkObj_A *, u8, Vec *, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
@@ -31,7 +31,7 @@ extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
  * between two bounds and skips the matching branch of the stream. Names are
  * hypotheses read from the code.
  */
-u8 *func_09AC3EE0_game_task(char *self, u8 *p) {
+u8 *func_09AC3EE0_game_task(Unk09AC46B0 *self, u8 *p) {
     Vec pos;
     Vec dir;
     u16 lo;
@@ -46,14 +46,14 @@ u8 *func_09AC3EE0_game_task(char *self, u8 *p) {
         lo = *p++;
         hi = *p++;
         hit = 0;
-        if (*(u16 *)(self + 0x506) == 1 && *(u16 *)(self + 0x508) == 0 &&
-            (s16)(h = *(u16 *)(self + 0x504)) != 0xFF) {
+        if (self->unk506 == 1 && self->unk508 == 0 &&
+            (s16)(h = self->unk504) != 0xFF) {
             obj = func_088DCEBC(D_09A4F0C4, h);
             if (obj != 0) {
-                func_09AB9FC8_game_task((UnkObj_A *)self, *(u8 *)(self + 0x504), &pos, 0);
+                func_09AB9FC8_game_task((UnkObj_A *)self, *(u8 *)&self->unk504, &pos, 0);
                 func_08865C2C((UnkObj_A *)self, &dir, obj->unk29A, &pos);
-                d = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)(self + 0x260), &dir) -
-                    *(s32 *)(self + 0x1F4);
+                d = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)((char *)self + 0x260), &dir) -
+                    self->unk1F4;
                 if ((u16)(lo << 8) > d || (u16)(hi << 8) < d) {
                     hit = 1;
                 }

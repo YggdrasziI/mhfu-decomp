@@ -6,7 +6,7 @@ typedef unsigned char u8;
 
 void func_09D21170_em40(UnkObj_A *self);
 void func_09D21220_em40(UnkObj_A *self);
-void func_09D212F8_em40(char *self);
+void func_09D212F8_em40(Unk09AC46B0 *self);
 void func_09D213F0_em40(UnkObj_A *self);
 void func_09D214A0_em40(UnkObj_A *self);
 void func_09D215B8_em40(UnkObj_A *self);
@@ -39,7 +39,7 @@ void func_09D28828_em40(char *self) {
         func_09D21220_em40((UnkObj_A *)self);
         break;
     case 2:
-        func_09D212F8_em40(self);
+        func_09D212F8_em40((Unk09AC46B0 *)self);
         break;
     case 3:
         func_09D213F0_em40((UnkObj_A *)self);
@@ -69,7 +69,7 @@ void func_09D28828_em40(char *self) {
         func_09D223C0_em40((UnkObj_A *)self);
         break;
     case 12:
-        func_09D212F8_em40(self);
+        func_09D212F8_em40((Unk09AC46B0 *)self);
         break;
     case 13:
         func_09D22598_em40((UnkObj_A *)self);

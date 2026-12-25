@@ -15,7 +15,7 @@ extern Unk08A631A0 *D_08A631A0;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09AD3108(Unk09AC46B0 *p, s32 bit);
-extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
 void func_09D26018_em75(Unk09AC46B0 *p) {
@@ -25,11 +25,11 @@ void func_09D26018_em75(Unk09AC46B0 *p) {
     func_09AD3108(p, 4);
     func_09AD3108(p, 6);
     if (p->unk1E8 == 0x4C || p->unk1E8 == 0x58) {
-        func_09AC8EE0((UnkObj_A *)p, 0x33, 0, 0);
+        func_09AC8EE0(p, 0x33, 0, 0);
         p->unk4BA = 0xF;
         p->unk4B9 = 1;
     } else {
-        func_09AC8EE0((UnkObj_A *)p, 1, 0, 0);
+        func_09AC8EE0(p, 1, 0, 0);
     }
     p->unk280 = 0;
     *(s16 *)(q + 0x6) = 0;

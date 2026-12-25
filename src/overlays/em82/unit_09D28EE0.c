@@ -20,7 +20,7 @@ extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09D1D140_em82(UnkObj_A *p);
 extern void func_09D2D188_em82(Unk09AC46B0 *p, s8 a1);
-extern void func_09D2D228_em82(char *p);
+extern void func_09D2D228_em82(Unk09AC46B0 *p);
 
 void func_09D28EE0_em82(Unk09AC46B0 *self) {
     char *q;
@@ -101,7 +101,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
         break;
     case 6:
         (*(s16 *)(q + 0x5E))++;
-        func_09D2D228_em82((char *)self);
+        func_09D2D228_em82(self);
         func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x10));
         if (func_08864348(self->unk80, 0, 180.0f)) {
             (self->unk1D5)++;
@@ -171,7 +171,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
     case 12:
         (*(s16 *)(q + 0x5E))++;
         func_08865A64((UnkObj_A *)self, 0x20000);
-        func_09D2D228_em82((char *)self);
+        func_09D2D228_em82(self);
         func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x10));
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             (self->unk1D5)++;
@@ -183,7 +183,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
     case 13:
         (*(s16 *)(q + 0x5E))++;
         func_08865A64((UnkObj_A *)self, 0x20000);
-        func_09D2D228_em82((char *)self);
+        func_09D2D228_em82(self);
         func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x10));
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             (self->unk1D5)++;
@@ -195,7 +195,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
     case 14:
         (*(s16 *)(q + 0x5E))++;
         func_08865A64((UnkObj_A *)self, 0x20000);
-        func_09D2D228_em82((char *)self);
+        func_09D2D228_em82(self);
         func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x10));
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             (self->unk1D5)++;
@@ -217,7 +217,7 @@ void func_09D28EE0_em82(Unk09AC46B0 *self) {
             func_09D1D140_em82((UnkObj_A *)self);
         } else {
             func_08865A64((UnkObj_A *)self, 0x20000);
-            func_09D2D228_em82((char *)self);
+            func_09D2D228_em82(self);
             func_09AC8CF8((UnkObj_A *)self, (s32 *)(q + 0x10));
         }
         break;

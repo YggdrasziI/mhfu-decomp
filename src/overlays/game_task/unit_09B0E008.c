@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_09ACC930_game_task(UnkObj_A *p);
+extern void func_09ACC930_game_task(Unk09AC46B0 *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 void func_09B0E008_game_task(Unk09AC46B0 *p, s32 id, u8 arg2) {
@@ -32,7 +32,7 @@ void func_09B0E008_game_task(Unk09AC46B0 *p, s32 id, u8 arg2) {
         }
         break;
     case 0x10:
-        func_09ACC930_game_task((UnkObj_A *)p);
+        func_09ACC930_game_task(p);
         break;
     }
     ((char *)p)[0x280] = 0;

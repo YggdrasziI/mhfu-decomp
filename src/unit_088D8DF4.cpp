@@ -35,7 +35,7 @@ extern s16 func_0885D300(Unk08A62C54 *, char *, u8, u8);
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
-extern u8 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(UnkObj_A *, s32);
 
 static inline bool is_own(char *obj) {
     return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
@@ -84,7 +84,7 @@ void func_088D8ED4(char *arg0) {
         } else if ((u8) func_088D6A1C((UnkObj_A *)arg0, 0x51) == 1) {
             v -= 15;
         }
-        if ((u8) func_088DAE98(arg0, 2) == 1) {
+        if ((u8) func_088DAE98((UnkObj_A *)arg0, 2) == 1) {
             switch (*(u8 *)(arg0 + 0x5F8)) {
             case 1:
                 v = 1.1f * v;

@@ -12,11 +12,11 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2DCD0_game_sub(Unk09D19760 *p);
 
-char *func_09C647B8_game_sub(char *owner, u8 a, u8 b) {
+char *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, u8 b) {
     char *o;
 
-    if (owner != 0 && (*(u8 *)(owner + 0x1E9) != 2 || *(u8 *)(owner + 0x1E8) != 4)) {
-        if ((u8)func_08865BAC((UnkObj_A *)owner) == 0) {
+    if (owner != 0 && (owner->unk1E9 != 2 || owner->unk1E8 != 4)) {
+        if ((u8)func_08865BAC((UnkObj_A *)(char *)owner) == 0) {
             return 0;
         }
     }
@@ -24,7 +24,7 @@ char *func_09C647B8_game_sub(char *owner, u8 a, u8 b) {
     if (o == 0) {
         return 0;
     }
-    *(char **)(o + 0xC) = owner;
+    *(char **)(o + 0xC) = (char *)owner;
     *(u8 *)(o + 0x24) = a;
     *(u8 *)(o + 0x29) = b;
     return o;

@@ -11,13 +11,13 @@ typedef short s16;
 typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 func_09A6A708_game_task(char *p);
+extern u8 func_09A6A708_game_task(UnkObj_A *p);
 
 void func_09A6A1D0_game_task(UnkObj_A *p, s16 d)
 {
     if ((s32)(p->unk1E6 == D_089CC438->unk28) != 0) {
         if (d < 0) {
-            if ((u8)func_09A6A708_game_task((char *)p) == 1) {
+            if ((u8)func_09A6A708_game_task(p) == 1) {
                 return;
             }
         }

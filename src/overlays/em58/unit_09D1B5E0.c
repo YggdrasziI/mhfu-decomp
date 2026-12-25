@@ -26,7 +26,7 @@ extern f32 D_09D27484_em58;
 extern f32 D_09D27488_em58;
 
 extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
-extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern void func_09D1AE70_em58(Unk09AC46B0 *);
 
@@ -61,7 +61,7 @@ void func_09D1B5E0_em58(Unk09AC46B0 *p) {
     p->unk2E4 = r;
     p->unk41E = r;
     p->unk4B5 = 1;
-    func_09AC8EE0((UnkObj_A *)p, 1, 0, 0);
+    func_09AC8EE0(p, 1, 0, 0);
     func_09AC8630((UnkObj_A *)p, 2, 0);
     *(u8 *)(q + 0x3E) = 0;
     *(u8 *)(q + 0x0) = 0;

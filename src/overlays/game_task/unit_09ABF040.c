@@ -21,10 +21,10 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8_game_task(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 extern void func_08865C2C(UnkObj_A *self, Vec *out, u16 idx, Vec *base);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 
-u8 *func_09ABF040_game_task(char *self, u8 *p) {
+u8 *func_09ABF040_game_task(Unk09AC46B0 *self, u8 *p) {
     Vec a;
     Vec b;
     u8 *r;
@@ -40,13 +40,13 @@ u8 *func_09ABF040_game_task(char *self, u8 *p) {
         n = *p;
         p += 3;
         flag = 0;
-        if (*(u16 *)(self + 0x506) == 1 && *(u16 *)(self + 0x508) == 0 &&
-            *(u16 *)(self + 0x504) != 0xFF) {
-            obj = func_088DCEBC(D_09A4F0C4, *(u16 *)(self + 0x504));
+        if (self->unk506 == 1 && self->unk508 == 0 &&
+            self->unk504 != 0xFF) {
+            obj = func_088DCEBC(D_09A4F0C4, self->unk504);
             if (obj != 0) {
-                func_09AB9FC8_game_task((UnkObj_A *)self, self[0x504], &a, 0);
+                func_09AB9FC8_game_task((UnkObj_A *)self, ((char *)self)[0x504], &a, 0);
                 func_08865C2C((UnkObj_A *)self, &b, obj->unk29A, &a);
-                lim = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)(self + 0x260), &b) - *(s32 *)(self + 0x1F4);
+                lim = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)((char *)self + 0x260), &b) - self->unk1F4;
             } else {
                 flag = 1;
             }

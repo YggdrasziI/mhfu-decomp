@@ -17,9 +17,9 @@ extern u16 D_09CE5220[];
 
 extern u8 func_08864348(char *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09B63588(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
+extern void func_09B63588(Unk09C18FD0 *, Unk09AC46B0 *, Vec *, s32);
 extern void func_09D1EC00_em07(Unk09AC46B0 *);
-extern void func_09D21280_em07(UnkObj_A *);
+extern void func_09D21280_em07(Unk09AC46B0 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -58,12 +58,12 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(UnkObj_A *p) {
+static inline u16 get_id(Unk09AC46B0 *p) {
     u16 id = p->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D1F9D8_em07(UnkObj_A *p) {
+void func_09D1F9D8_em07(Unk09AC46B0 *p) {
     Vec v;
     f32 w;
     f32 t;
@@ -73,12 +73,12 @@ void func_09D1F9D8_em07(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 0;
-        func_09AC5228(p, 0xE, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0xE, 0, 0);
         break;
     case 1:
         if (!((p->unkBC & 1) ? 1 : 0)) {
             p->unk1D5 += 1;
-            func_09D1EC00_em07((Unk09AC46B0 *)p);
+            func_09D1EC00_em07((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         t = 160.0f;
         w = 1.0f;

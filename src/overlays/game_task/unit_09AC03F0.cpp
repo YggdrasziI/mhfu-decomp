@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AC03F0_game_task.
  */
 
+#include "unk_objects.h"
 #include "unk_stage.h"
 
 typedef int s32;
@@ -18,7 +19,7 @@ typedef struct Ent {
 extern "C" Unk09A4F060 *D_09A4F060;
 
 /* func_09AC03F0_game_task (game_task.ovl, ULES01213) */
-extern "C" s32 func_09AC03F0_game_task(char *arg0) {
+extern "C" s32 func_09AC03F0_game_task(Unk09AC46B0 *arg0) {
     Unk09A4F060_0 *o = D_09A4F060->unk0;
     Unk09A4F060_0_28 *t;
 
@@ -29,5 +30,5 @@ extern "C" s32 func_09AC03F0_game_task(char *arg0) {
     if (t == 0) {
         return 0;
     }
-    return ((Ent *)t->unkC)[*(u8 *)(arg0 + 0x290)].f != 0;
+    return ((Ent *)t->unkC)[arg0->unk290].f != 0;
 }

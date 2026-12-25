@@ -35,14 +35,14 @@ extern "C" {
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09ACC3A0(UnkObj_A *p);
 extern void func_09ACC480(UnkObj_A *p);
-extern void func_09ACC7B8(UnkObj_A *p);
-extern void func_09ACC558(UnkObj_A *p);
-extern void func_09ACC640(UnkObj_A *p);
+extern void func_09ACC7B8(Unk09AC46B0 *p);
+extern void func_09ACC558(Unk09AC46B0 *p);
+extern void func_09ACC640(Unk09AC46B0 *p);
 extern s32 func_09D28EA0_em83(Unk09AC46B0 *p, u8 a);
 extern s32 func_09D1E308_em83(Unk09AC46B0 *p, Vec *out);
-extern void func_09AB9070(UnkObj_A *p, char *v);
+extern void func_09AB9070(Unk09AC46B0 *p, char *v);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
-extern void func_09AD10A0(UnkObj_A *, char *);
+extern void func_09AD10A0(Unk09AC46B0 *, char *);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -116,13 +116,13 @@ void func_09D1DD58_em83(Unk09AC46B0 *p, s32 a1, u8 a2) {
             func_09ACC480((UnkObj_A *)p);
             break;
         case 0x15:
-            func_09ACC7B8((UnkObj_A *)p);
+            func_09ACC7B8(p);
             break;
         case 0x18:
-            func_09ACC558((UnkObj_A *)p);
+            func_09ACC558(p);
             break;
         case 0x19:
-            func_09ACC640((UnkObj_A *)p);
+            func_09ACC640(p);
             break;
         }
         if (p->unk6DB && !(u8)func_09D28EA0_em83(p, 0)) {
@@ -157,7 +157,7 @@ void func_09D1DD58_em83(Unk09AC46B0 *p, s32 a1, u8 a2) {
             p->unk504 = (u8)func_09D1E308_em83(p, &pt);
             p->unk506 = 2;
             p->unk508 = 2;
-            func_09AB9070((UnkObj_A *)p, (char *)&p->unk5D0);
+            func_09AB9070(p, (char *)&p->unk5D0);
             d = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0) - p->unk1F4;
             if ((d >= 0 && d <= 0x2000) || (d >= 0xE000 && d < 0x10000)) {
                 d = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&pt) - p->unk1F4;
@@ -170,7 +170,7 @@ void func_09D1DD58_em83(Unk09AC46B0 *p, s32 a1, u8 a2) {
                 a1 = 9;
             }
         } else {
-            func_09AD10A0((UnkObj_A *)p, (char *)&p->unk5D0);
+            func_09AD10A0(p, (char *)&p->unk5D0);
         }
         break;
     case 0x22:

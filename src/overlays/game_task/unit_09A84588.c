@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A84588_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_main.h"
 
@@ -40,10 +41,10 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern u8 func_09A83C78_game_task(char *, char *);
-extern u8 func_09A83E58_game_task(char *, char *);
+extern u8 func_09A83C78_game_task(char *, UnkObj_A *);
+extern u8 func_09A83E58_game_task(char *, UnkObj_A *);
 extern char *func_09A84AF0_game_task(char *, char *);
-extern void func_09A84CE0_game_task(char *, char *, char *, Vec *);
+extern void func_09A84CE0_game_task(char *, UnkObj_A *, char *, Vec *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -107,7 +108,7 @@ void func_09A84588_game_task(Self *s) {
             }
         }
         if ((s32)((*(u32 *)(o + 0x638) & 4) != 0) == 0) {
-            if ((u8)func_09A83C78_game_task((char *)s, o) == 1) {
+            if ((u8)func_09A83C78_game_task((char *)s, (UnkObj_A *)o) == 1) {
                 if (j < 20) {
                     s->slots[j].obj = 0;
                 }
@@ -119,7 +120,7 @@ void func_09A84588_game_task(Self *s) {
             }
             {
             Vec out;
-            func_09A84CE0_game_task((char *)s, o, p, &out);
+            func_09A84CE0_game_task((char *)s, (UnkObj_A *)o, p, &out);
             if (dist_xz(&s->pos, &out) - *(f32 *)(p + 0xC) * *(f32 *)(o + 0x220) < 1000.0f) {
                 t = *(u8 *)(o + 0x1E8);
                 if ((t == 12 && *(u8 *)(o + 0x544) != 1) ||
@@ -150,7 +151,7 @@ void func_09A84588_game_task(Self *s) {
                 s->slots[j].obj = 0;
             }
         } else {
-            if ((u8)func_09A83E58_game_task((char *)s, o) == 1) {
+            if ((u8)func_09A83E58_game_task((char *)s, (UnkObj_A *)o) == 1) {
                 if (j < 20) {
                     s->slots[j].obj = 0;
                 }
@@ -162,7 +163,7 @@ void func_09A84588_game_task(Self *s) {
             }
             {
             Vec out;
-            func_09A84CE0_game_task((char *)s, o, p, &out);
+            func_09A84CE0_game_task((char *)s, (UnkObj_A *)o, p, &out);
             if (dist_xz(&s->pos, &out) - *(f32 *)(p + 0xC) * *(f32 *)(o + 0x220) < 200000.0f &&
                 *(u8 *)(o + 0x503) == 0 && *(u8 *)(o + 0x4B9) != 1) {
                 if (j == 20) {

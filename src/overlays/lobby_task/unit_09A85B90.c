@@ -1,6 +1,7 @@
 /* unit_09A85B90: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85B90_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_shop.h"
 #include "unk_draw.h"
 #include "unk_text.h"
@@ -37,7 +38,7 @@ extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_08838B08(Unk089CBBEC *, s16, s16, s16, s16, u32, u8);
-extern void func_0884C9B8(Unk089CBFFC *, s32, char *, s32);
+extern void func_0884C9B8(Unk089CBFFC *, s32, UnkObj_A *, s32);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
@@ -78,7 +79,7 @@ void func_09A85B90_lobby_task(Unk09B23698 *arg0) {
         }
     } else if ((u8)func_09AA6520_lobby_task(arg0, id) == 0 &&
                (u8)func_09AA6530_lobby_task(arg0, kind, id) == 0) {
-        func_0884C9B8(D_089CBFFC, 0x10, *(char **)((char *)arg0 + 0x9E0C), 1);
+        func_0884C9B8(D_089CBFFC, 0x10, (UnkObj_A *)(*(char **)((char *)arg0 + 0x9E0C)), 1);
         shown = 1;
     } else {
         func_08890E38(D_08A631A8, 2);

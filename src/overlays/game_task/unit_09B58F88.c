@@ -10,7 +10,7 @@ typedef signed char s8;
 typedef float f32;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AC8EE0_game_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AC8EE0_game_task(Unk09AC46B0 *, s32, s32, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09B585A0_game_task(Unk09AC46B0 *);
 
@@ -31,7 +31,7 @@ void func_09B58F88_game_task(Unk09AC46B0 *o, s8 mode) {
             o->unk1D5 += 1;
             o->unk280 = 2;
             o->unk204 += 400.0f;
-            func_09AC8EE0_game_task((UnkObj_A *)o, 1, 0, 0);
+            func_09AC8EE0_game_task(o, 1, 0, 0);
             if (mode == 2) {
                 o->unk523 = 0;
             }

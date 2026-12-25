@@ -7,6 +7,7 @@
  * and the switch jump table (jtbl_08931188, 0x18 bytes) belong to this unit.
  * func_0884706C is defined `(void)` but is called with arg0 in a0.
  */
+#include "unk_objects.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -58,7 +59,7 @@ extern void func_0882E0D0(Unk089CBBEC *, u16, u16, u16, u16, u16, s8);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, s32, u8, u8, u8, s32, s32);
 extern void func_0884711C(Unk089CBBEC *, u16, u16, u16, u16);
-extern u16 func_088D7AD8(char *, u16, u8);
+extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern s32 func_088474DC(Unk089CBBEC *, u8, s16);
 extern void func_088471D8(Unk089CBBEC *, u16, u16, u16, u16, u8);
@@ -264,7 +265,7 @@ void func_08845EA8(Unk089CBBEC *arg0) {
                 D_089CBFF8 = 1;
             }
             if (arg0->unk59B < 0) {
-                r0 = func_088D7AD8(p, *(u8 *)(p + 0x686), 1);
+                r0 = func_088D7AD8((UnkObj_A *)p, *(u8 *)(p + 0x686), 1);
                 r3 = r2 = r1 = 0xFF;
                 if (r0 != 0xFF) {
                     if (s[r0].unk0 == s[*(u8 *)(p + 0x686)].unk0) {
@@ -276,14 +277,14 @@ void func_08845EA8(Unk089CBBEC *arg0) {
                         r0 = 0xFF;
                         goto L1C;
                     }
-                    m = func_088D7AD8(p, r0, 1);
+                    m = func_088D7AD8((UnkObj_A *)p, r0, 1);
                     id = s[m].unk0;
                     if (id == s[r0].unk0) goto L1C;
                     if (id == s[*(u8 *)(p + 0x686)].unk0) goto L1C;
                     func_08890DE8(D_08A631A8, 0xE, 7);
                     if ((u8)func_088474DC(arg0, m, D_089CBFF4[1] + 2) != 1) goto L1C;
                     r3 = m;
-                    m = func_088D7AD8(p, *(u8 *)(p + 0x686), 0);
+                    m = func_088D7AD8((UnkObj_A *)p, *(u8 *)(p + 0x686), 0);
                     if (s[m].unk0 == s[r3].unk0) goto L1C;
                     if ((u8)func_088474DC(arg0, m, D_089CBFF0[0] + 2) == 1) {
                         r1 = m;
@@ -295,7 +296,7 @@ void func_08845EA8(Unk089CBBEC *arg0) {
                     }
                 }
             } else {
-                r3 = func_088D7AD8(p, *(u8 *)(p + 0x686), 1);
+                r3 = func_088D7AD8((UnkObj_A *)p, *(u8 *)(p + 0x686), 1);
                 r0 = r2 = r1 = 0xFF;
                 if (r3 != 0xFF) {
                     if (s[r3].unk0 == s[*(u8 *)(p + 0x686)].unk0) {
@@ -307,12 +308,12 @@ void func_08845EA8(Unk089CBBEC *arg0) {
                         r3 = 0xFF;
                         goto LD0;
                     }
-                    m = func_088D7AD8(p, *(u8 *)(p + 0x686), 0);
+                    m = func_088D7AD8((UnkObj_A *)p, *(u8 *)(p + 0x686), 0);
                     if (s[m].unk0 == s[r3].unk0) goto LD0;
                     func_08890DE8(D_08A631A8, 0xE, 0xE);
                     if ((u8)func_088474DC(arg0, m, D_089CBFF0[1] + 2) != 1) goto LD0;
                     r2 = m;
-                    m = func_088D7AD8(p, r2, 0);
+                    m = func_088D7AD8((UnkObj_A *)p, r2, 0);
                     if (s[m].unk0 == s[r3].unk0) goto LD0;
                     func_08890DE8(D_08A631A8, 0xE, 7);
                     if ((u8)func_088474DC(arg0, m, D_089CBFF0[0] + 2) == 1) {
@@ -330,11 +331,11 @@ void func_08845EA8(Unk089CBBEC *arg0) {
             func_088471D8(arg0, D_0893B6C4, D_089CBFF4[0], D_0893B6C8, D_0893B6CA, r0);
             func_088471D8(arg0, D_0893B6C4, D_089CBFF4[1], D_0893B6C8, D_0893B6CA >> 1, r3);
         } else {
-            r0 = func_088D7AD8(p, *(u8 *)(p + 0x686), 1);
+            r0 = func_088D7AD8((UnkObj_A *)p, *(u8 *)(p + 0x686), 1);
             r2 = r1 = 0xFF;
             if (r0 != 0xFF) {
                 func_08890DE8(D_08A631A8, 0xE, 0xE);
-                m = func_088D7AD8(p, *(u8 *)(p + 0x686), 0);
+                m = func_088D7AD8((UnkObj_A *)p, *(u8 *)(p + 0x686), 0);
                 if (s[m].unk0 != s[r0].unk0) {
                     if ((u8)func_088474DC(arg0, m, D_0893B6C6 + 2) == 1) {
                         r1 = m;

@@ -15,7 +15,7 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
-extern u8 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(UnkObj_A *, s32);
 
 static inline u8 is_local(char *owner) {
     return *(u16 *)(owner + 0x1E6) == D_089CC438->unk28;
@@ -56,7 +56,7 @@ void func_09B70118_game_task(char *o) {
     if (func_088D6A1C((UnkObj_A *)owner, 0x44) == 1) {
         *(u16 *)(sub + 0x36) |= 0x100;
     }
-    if ((u8)func_088DAE98(owner, 0x2000) == 1) {
+    if ((u8)func_088DAE98((UnkObj_A *)owner, 0x2000) == 1) {
         if (is_local(owner) == 1) {
             if (*(u8 *)(owner + 0x606) == 1) {
                 *(u16 *)(sub + 0x36) |= 0x200;

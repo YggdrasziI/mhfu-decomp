@@ -14,7 +14,7 @@ extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
-extern void func_09AD7A08(UnkObj_A *, char *, s32);
+extern void func_09AD7A08(Unk09AC46B0 *, char *, s32);
 extern void func_09D1FAB0_em14(Unk09AC46B0 *);
 
 static inline void vec_xform(char *mtx, Vec *src, Vec *dst) {
@@ -55,7 +55,7 @@ void func_09D1FD80_em14(Unk09AC46B0 *p) {
         pos.y += off.y;
         pos.z += off.z;
         func_09B63C58(D_09C18FD0, (UnkObj_A *)p, &pos, 8);
-        func_09AD7A08((UnkObj_A *)p, (char *)&p->unk200, 0);
+        func_09AD7A08(p, (char *)&p->unk200, 0);
         (p->unk1D5)++;
     case 2:
         if (--p->unk414 == 0) {

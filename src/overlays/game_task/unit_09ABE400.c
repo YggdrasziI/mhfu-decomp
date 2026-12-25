@@ -59,7 +59,7 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-s32 func_09ABE400_game_task(UnkObj_A *self) {
+s32 func_09ABE400_game_task(Unk09AC46B0 *self) {
     Key **tbl;
     Key *k;
     Ent *e;

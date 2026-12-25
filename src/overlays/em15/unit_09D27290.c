@@ -47,7 +47,7 @@ void func_09D27290_em15(Unk09AC46B0 *obj) {
         func_09D20B30_em15(obj);
         break;
     case 1:
-        func_09D20C18_em15(obj);
+        func_09D20C18_em15((Unk09AC46B0 *)obj);
         break;
     case 2:
         func_09D20F18_em15((Unk09AC46B0 *)obj);

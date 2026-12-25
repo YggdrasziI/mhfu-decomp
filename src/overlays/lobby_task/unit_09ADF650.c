@@ -24,7 +24,7 @@ extern u8 D_09B0ADD0_lobby_task[][6];
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_088D897C(char *);
+extern void func_088D897C(UnkObj_A *);
 extern u8 func_09AEE278_lobby_task(Unk09B22D70_A888 *);
 extern u8 func_09AEE2D0_lobby_task(Unk09B22D70_A888 *);
 extern u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *, u8, u8);
@@ -72,7 +72,7 @@ u16 func_09ADF650_lobby_task(Unk09B22D70_A888 *m, u16 pad) {
             m->unk30 &= ~8;
             switch (tbl[m->unk37]) {
             case 0:
-                func_088D897C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+                func_088D897C((UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                 m->unk30 |= 2;
                 func_09ADFB30_lobby_task(m, 0);
                 break;

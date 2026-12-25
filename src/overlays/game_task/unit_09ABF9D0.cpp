@@ -16,9 +16,9 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern "C" u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern "C" u8 *func_09AB7758_game_task(char *self, u8 *p);
-extern "C" u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+extern "C" u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern "C" u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
+extern "C" u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
 #pragma optimize_for_size off
 extern "C" u8 *func_09ABF9D0_game_task(Unk09AC46B0 *self, u8 *p) {
@@ -84,16 +84,16 @@ extern "C" u8 *func_09ABF9D0_game_task(Unk09AC46B0 *self, u8 *p) {
                 if (p[0] == 0x2B && p[1] == 2) {
                     break;
                 }
-                p = func_09AB7628_game_task((char *)self, p, 0x2B, 2);
+                p = func_09AB7628_game_task(self, p, 0x2B, 2);
             }
-            p = func_09AB7758_game_task((char *)self, p);
+            p = func_09AB7758_game_task(self, p);
             if (p[0] == 0x2B && p[1] == 2) {
-                p = func_09AB7758_game_task((char *)self, p);
+                p = func_09AB7758_game_task(self, p);
             }
         }
         break;
     case 1:
-        p = func_09AB8938_game_task((char *)self, p, 0x2B);
+        p = func_09AB8938_game_task(self, p, 0x2B);
         break;
     case 2:
         break;

@@ -7,6 +7,7 @@
  * The three saved keys are Rec locals never set on every path: their
  * initial values are loaded from the stack in the prologue.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -27,7 +28,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Rec *func_08856884(Unk089CC438 *, s32);
 extern s32 func_088295C0(Unk089CBBEC *, char *);
-extern u16 func_088D7AD8(char *, u16, u8);
+extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
 extern void func_088D8000(char *);
 extern void func_0885C5DC(Rec *, u32);
 extern void func_088D893C(char *);
@@ -58,7 +59,7 @@ void func_088292AC(Unk089CBBEC *arg0, u8 arg1) {
         if (func_088295C0(arg0, p) < 0) {
             return;
         }
-        *(u16 *)(p + 0x686) = (u8)func_088D7AD8(p, *(u8 *)(p + 0x686), 2);
+        *(u16 *)(p + 0x686) = (u8)func_088D7AD8((UnkObj_A *)p, *(u8 *)(p + 0x686), 2);
         s0 = *(u8 *)(p + 0x67C);
         s1 = *(u8 *)(p + 0x5F6);
         func_088D8000(p);

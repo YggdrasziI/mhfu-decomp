@@ -13,14 +13,14 @@ typedef unsigned short u16;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-void func_09AAD200_game_task(char *arg0) {
+void func_09AAD200_game_task(Unk09A652A0 *arg0) {
     s32 i;
     UnkObj_A *p;
 
     for (i = 0; i < 4; i++) {
         p = func_088DCEBC(D_09A4F0C4, i);
-        if (p != 0 && *(u16 *)(arg0 + 0x29A) == p->unk29A) {
-            *(u8 *)(arg0 + 0x10FE) |= (u8)(1 << p->unk1E6);
+        if (p != 0 && arg0->unk29A == p->unk29A) {
+            arg0->unk10FE |= (u8)(1 << p->unk1E6);
         }
     }
 }

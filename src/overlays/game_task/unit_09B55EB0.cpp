@@ -19,13 +19,13 @@ typedef int s32;
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
-s32 func_0886A58C(Unk08A62C7C *arg0, char *arg1);
+s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
 void func_09B55EB0_game_task(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, (char *)p) != 0) {
+        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
             if (p->unk1E8 == 0x4F) {
                 func_09AC8EE0_game_task(p, 1, 0, 0);
                 p->vfunc_88(0, 1, 0);

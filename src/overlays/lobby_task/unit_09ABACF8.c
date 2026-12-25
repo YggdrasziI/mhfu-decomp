@@ -1,6 +1,8 @@
 /* unit_09ABACF8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABACF8_lobby_task.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
@@ -9,15 +11,15 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-void func_09ABACF8_lobby_task(char *self, u8 *color, s16 part) {
+void func_09ABACF8_lobby_task(UnkObj_A *self, u8 *color, s16 part) {
     u8 kind;
 
-    if (*(u8 *)(self + 0x480) == 7) {
+    if (self->unk480 == 7) {
         return;
     }
-    switch (*(s8 *)(self + 0x4EE)) {
+    switch (*(s8 *)&self->unk4EE) {
     case 0:
-        switch (*(s16 *)(self + 0x4EC)) {
+        switch (self->unk4EC) {
         case 0: case 1: case 2: case 3: case 6: case 7:
         case 0x3C: case 0x3E: case 0x46: case 0x48:
             kind = 1;
@@ -33,7 +35,7 @@ void func_09ABACF8_lobby_task(char *self, u8 *color, s16 part) {
     case 1:
     case 2:
     case 3:
-        kind = *(s8 *)(self + 0x4EE) - 1;
+        kind = *(s8 *)&self->unk4EE - 1;
         break;
     }
     switch (kind) {

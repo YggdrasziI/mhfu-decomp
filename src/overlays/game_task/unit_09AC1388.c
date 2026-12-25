@@ -10,10 +10,10 @@ typedef unsigned char u8;
 
 extern void func_09ACF548_game_task(UnkObj_A *p, s32 n);
 
-u8 *func_09AC1388_game_task(char *p, u8 *s) {
+u8 *func_09AC1388_game_task(Unk09AC46B0 *p, u8 *s) {
     if (*s != 0) {
         return s + 1;
     }
-    func_09ACF548_game_task((UnkObj_A *)p, *(s32 *)(p + 0x4A0) / 2);
+    func_09ACF548_game_task((UnkObj_A *)p, p->unk4A0 / 2);
     return s + 1;
 }

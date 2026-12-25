@@ -3,6 +3,8 @@
  * Bounds (hypothesis): one function, func_09ADF958_game_task.
  */
 
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef float f32;
@@ -22,15 +24,10 @@ typedef struct Track {
     Key *keys;
 } Track;
 
-typedef struct Obj {
-    char pad[0x240];
-    f32 v[3];
-} Obj;
-
 extern Track D_09C12308_game_task;
 extern s32 D_09C12324_game_task;
 
-void func_09ADF958_game_task(Obj *obj) {
+void func_09ADF958_game_task(Unk09AC46B0 *obj) {
     Track *s;
     Key *k;
     Key *e;
@@ -45,21 +42,21 @@ void func_09ADF958_game_task(Obj *obj) {
     t += 1.0f;
     s->time = t;
     if (t < s->end) {
-        obj->v[0] = s->d[0] * (1.0f / s->dur);
-        obj->v[1] = s->d[1] * (1.0f / s->dur);
-        obj->v[2] = s->d[2] * (1.0f / s->dur);
+        obj->unk240 = s->d[0] * (1.0f / s->dur);
+        obj->unk244 = s->d[1] * (1.0f / s->dur);
+        obj->unk248 = s->d[2] * (1.0f / s->dur);
         return;
     }
     diff = t - s->end;
     k = s->keys;
     if (0.0f == diff) {
-        obj->v[0] = s->d[0] * (1.0f / s->dur);
-        obj->v[1] = s->d[1] * (1.0f / s->dur);
-        obj->v[2] = s->d[2] * (1.0f / s->dur);
+        obj->unk240 = s->d[0] * (1.0f / s->dur);
+        obj->unk244 = s->d[1] * (1.0f / s->dur);
+        obj->unk248 = s->d[2] * (1.0f / s->dur);
     } else {
-        obj->v[0] = s->d[0] * (diff / s->dur);
-        obj->v[1] = s->d[1] * (diff / s->dur);
-        obj->v[2] = s->d[2] * (diff / s->dur);
+        obj->unk240 = s->d[0] * (diff / s->dur);
+        obj->unk244 = s->d[1] * (diff / s->dur);
+        obj->unk248 = s->d[2] * (diff / s->dur);
     }
     s->idx++;
     e = (Key *)((char *)(s->idx * 16) + (s32)k);
@@ -74,8 +71,8 @@ void func_09ADF958_game_task(Obj *obj) {
     s->d[1] = e[1].v[1] - e[0].v[1];
     s->d[2] = e[1].v[2] - e[0].v[2];
     if (diff > 0.0f) {
-        obj->v[0] = s->d[0] * (diff / s->dur);
-        obj->v[1] = s->d[1] * (diff / s->dur);
-        obj->v[2] = s->d[2] * (diff / s->dur);
+        obj->unk240 = s->d[0] * (diff / s->dur);
+        obj->unk244 = s->d[1] * (diff / s->dur);
+        obj->unk248 = s->d[2] * (diff / s->dur);
     }
 }

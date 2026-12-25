@@ -34,7 +34,7 @@ extern u16 D_09B04C08_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09A95C08_lobby_task(Unk09B22D70 *, char *);
+extern void func_09A95C08_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern s32 func_0885C75C(Unk08A62C50 *, u16 *, s32, void *);
 extern u8 func_09A92478_lobby_task(Unk09B22D70_12BB0 *);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
@@ -60,7 +60,7 @@ void func_09A91528_lobby_task(Unk09B22D70_12BB0 *o) {
 
     switch (o->unk0) {
     case 0:
-        func_09A95C08_lobby_task((Unk09B22D70 *)m, arg);
+        func_09A95C08_lobby_task((Unk09B22D70 *)m, (UnkObj_A *)arg);
         o->unk4C = func_0885C75C(D_08A62C50, D_09B04C08_lobby_task, 0xF, (Entry *)&o->unk50);
         if (func_09A92478_lobby_task((Unk09B22D70_12BB0 *)o) == 1) {
             func_09A9F840_lobby_task((Unk09B22D70 *)m, 0x14, 0);

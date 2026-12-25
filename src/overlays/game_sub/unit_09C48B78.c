@@ -18,17 +18,17 @@ extern Unk08A62D8C *D_08A62D8C;
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
-extern void func_09C48C30_game_sub(char *);
+extern void func_09C48C30_game_sub(UnkObj_A *);
 extern void func_09C4D750_game_sub(Unk088CE05C *);
 
-void func_09C48B78_game_sub(char *arg0) {
-    if ((func_08865BAC((UnkObj_A *)arg0) & 0xFF) == 1) {
-        *(s32 *)(arg0 + 0x40C) = func_0888080C(D_08A62D8C, *(u16 *)(arg0 + 0x29A), 0);
+void func_09C48B78_game_sub(UnkObj_A *arg0) {
+    if ((func_08865BAC((UnkObj_A *)(char *)arg0) & 0xFF) == 1) {
+        arg0->unk40C = func_0888080C(D_08A62D8C, arg0->unk29A, 0);
     }
-    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) != 0 || *(u16 *)(arg0 + 0x324) <= 1000) {
+    if ((s32)((D_089CC438->unk6AF14 & 1) != 0) != 0 || arg0->unk324 <= 1000) {
         func_09C48C30_game_sub(arg0);
     }
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0) {
-        func_09C4D750_game_sub((Unk088CE05C *)arg0);
+        func_09C4D750_game_sub((Unk088CE05C *)(char *)arg0);
     }
 }

@@ -17,18 +17,18 @@ typedef unsigned short u16;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
-extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
-u8 *func_09ABB7B8_game_task(char *self, u8 *p) {
+u8 *func_09ABB7B8_game_task(Unk09AC46B0 *self, u8 *p) {
     UnkObj_A *obj;
 
     switch (*p++) {
     case 0:
-        if (*(u8 *)(self + 0x511) != 0xFF) {
-            obj = func_088DCEBC(D_09A4F0C4, *(u8 *)(self + 0x511));
-            if (obj != 0 && *(u16 *)(self + 0x29A) == obj->unk29A
+        if (self->unk511 != 0xFF) {
+            obj = func_088DCEBC(D_09A4F0C4, self->unk511);
+            if (obj != 0 && self->unk29A == obj->unk29A
                 && (s32)((obj->unk4 & 1) != 0) != 0) {
                 break;
             }

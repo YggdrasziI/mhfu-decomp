@@ -17,7 +17,7 @@ typedef unsigned short u16;
 extern s16 D_0893B1BC[][4];
 
 extern u8 func_088D6AC8(UnkObj_A *, s32);
-extern u8 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(UnkObj_A *, s32);
 
 static inline float cos_vfpu(float x) {
     float r;
@@ -47,7 +47,7 @@ u32 func_08840F30(Unk089CBBEC *arg0, s16 arg1) {
     if (*(u16 *)((char *)p + 0x626) == 0) {
         k = func_088D6AC8((UnkObj_A *)p, 0x31);
         if (k != 0x7F) {
-            if ((u8)func_088DAE98((char *)p, 0x80) == 0) {
+            if ((u8)func_088DAE98((UnkObj_A *)p, 0x80) == 0) {
                 switch (k) {
                 case 0x7E: a = 0; break;
                 case 0x80: a = 2; break;

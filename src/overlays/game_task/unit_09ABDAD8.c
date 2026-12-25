@@ -33,9 +33,9 @@ extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern Area D_09CDEF40[];
 
-extern s16 *func_09ABE400_game_task(UnkObj_A *self);
-extern s16 *func_09ABE5C8_game_task(char *self, u16 id);
-extern u8 func_09ABE788_game_task(UnkObj_A *self, u16 id);
+extern s16 *func_09ABE400_game_task(Unk09AC46B0 *self);
+extern s16 *func_09ABE5C8_game_task(Unk09AC46B0 *self, u16 id);
+extern u8 func_09ABE788_game_task(Unk09AC46B0 *self, u16 id);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 
 static inline s32 cur_flag(Unk09A4F060 *g) {
@@ -72,7 +72,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id);
 }
 
-u8 *func_09ABDAD8_game_task(char *self, u8 *cmd) {
+u8 *func_09ABDAD8_game_task(Unk09AC46B0 *self, u8 *cmd) {
     volatile u16 base __attribute__((aligned(4)));
     u16 ang[8];
     u16 diff[8];
@@ -93,12 +93,12 @@ u8 *func_09ABDAD8_game_task(char *self, u8 *cmd) {
     Area *ar;
 
     id = (u16)(cmd[0] << 8) | cmd[1];
-    prev = *(u16 *)(self + 0x53E);
-    cur = *(u16 *)(self + 0x29A);
-    *(u16 *)(self + 0x506) = 3;
-    list = func_09ABE400_game_task((UnkObj_A *)self);
+    prev = self->unk53E;
+    cur = self->unk29A;
+    self->unk506 = 3;
+    list = func_09ABE400_game_task(self);
     if (list == 0) {
-        *(u16 *)(self + 0x540) = conv_id(id);
+        self->unk540 = conv_id(id);
         goto end;
     }
     for (iter = 0; iter < 20; iter++) {
@@ -107,11 +107,11 @@ u8 *func_09ABDAD8_game_task(char *self, u8 *cmd) {
                 break;
             }
             if (conv_id(id) == conv_id(list[i])) {
-                *(u16 *)(self + 0x540) = conv_id(id);
+                self->unk540 = conv_id(id);
                 goto end;
             }
         }
-        ar = &D_09CDEF40[*(u16 *)(self + 0x29A)];
+        ar = &D_09CDEF40[self->unk29A];
         from.x = ar->x + ar->w / 2.0f;
         from.z = ar->y + ar->h / 2.0f;
         ar = &D_09CDEF40[id];
@@ -154,20 +154,20 @@ u8 *func_09ABDAD8_game_task(char *self, u8 *cmd) {
                 id = list[best];
             }
         }
-        if (func_09ABE788_game_task((UnkObj_A *)self, conv_id(id)) == 1) {
-            *(u16 *)(self + 0x540) = conv_id(id);
+        if (func_09ABE788_game_task(self, conv_id(id)) == 1) {
+            self->unk540 = conv_id(id);
             goto end;
         }
         prev = cur;
         cur = conv_id(id);
         list = func_09ABE5C8_game_task(self, id);
         if (list == 0) {
-            *(u16 *)(self + 0x540) = conv_id(id);
+            self->unk540 = conv_id(id);
             goto end;
         }
     }
 end:
-    *(u16 *)(self + 0x504) = *(u16 *)(self + 0x540);
-    *(u16 *)(self + 0x508) = *(u16 *)(self + 0x540);
+    self->unk504 = self->unk540;
+    self->unk508 = self->unk540;
     return cmd + 2;
 }

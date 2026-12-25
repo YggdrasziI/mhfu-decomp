@@ -2,32 +2,33 @@
  *
  * Bounds (hypothesis): one function, func_09A85B38_game_task.
  */
+#include "unk_objects.h"
 
 typedef short s16;
 typedef unsigned char u8;
 
-void func_09A85B38_game_task(char *p, s16 n, u8 flag) {
+void func_09A85B38_game_task(Unk09A652A0 *p, s16 n, u8 flag) {
     s16 v;
 
-    *(s16 *)(p + 0x41E) += n;
-    if (*(s16 *)(p + 0x41E) <= 0) {
-        *(s16 *)(p + 0x41E) = 1;
+    p->unk41E += n;
+    if (p->unk41E <= 0) {
+        p->unk41E = 1;
     }
-    if (*(s16 *)(p + 0x41E) > 500) {
-        *(s16 *)(p + 0x41E) = 500;
+    if (p->unk41E > 500) {
+        p->unk41E = 500;
     }
-    v = *(s16 *)(p + 0x41E);
-    if (v < *(s16 *)(p + 0x2E4)) {
-        *(s16 *)(p + 0x2E4) = v;
-        *(s16 *)(p + 0x41C) = v;
+    v = p->unk41E;
+    if (v < p->unk2E4) {
+        p->unk2E4 = v;
+        *(s16 *)((char *)p + 0x41C) = v;
     }
     if (flag == 0) {
-        *(s16 *)(p + 0x1142) += n;
-        if (*(s16 *)(p + 0x1142) <= 0) {
-            *(s16 *)(p + 0x1142) = 1;
+        p->unk1142 += n;
+        if (p->unk1142 <= 0) {
+            p->unk1142 = 1;
         }
-        if (*(s16 *)(p + 0x1142) > 500) {
-            *(s16 *)(p + 0x1142) = 500;
+        if (p->unk1142 > 500) {
+            p->unk1142 = 500;
         }
     }
 }

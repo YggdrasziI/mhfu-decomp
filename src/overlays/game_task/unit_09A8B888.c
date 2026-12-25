@@ -11,9 +11,9 @@ typedef unsigned char u8;
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 
-s32 func_09A8B888_game_task(char *p) {
-    if (func_08865CB8((UnkObj_A *)p, 0, 4) == 1 || func_08865CB8((UnkObj_A *)p, 0, 0x17) == 1) {
+s32 func_09A8B888_game_task(UnkObj_A *p) {
+    if (func_08865CB8((UnkObj_A *)(char *)p, 0, 4) == 1 || func_08865CB8((UnkObj_A *)(char *)p, 0, 0x17) == 1) {
         return 1;
     }
-    return (u32)(*(u16 *)(p + 0x324) - 0x58E) < 2;
+    return (u32)(p->unk324 - 0x58E) < 2;
 }

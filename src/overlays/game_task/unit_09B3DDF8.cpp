@@ -26,7 +26,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern u16 D_09CE4808[];
 extern f32 D_09BCC5A8_game_task[];
 
-extern s32 func_0886A58C(Unk08A62C7C *arg0, char *arg1);
+extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
 static inline u16 map_id(u8 b) {
@@ -41,7 +41,7 @@ static inline u16 map_id(u8 b) {
 void func_09B3DDF8_game_task(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, (char *)o)) {
+        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)o)) {
             if (o->vfunc_54() == 1) {
                 if (o->unk1E8 == 0x3D && o->unk492 == 1) {
                     o->unk280 = 0;

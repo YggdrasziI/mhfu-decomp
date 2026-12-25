@@ -22,8 +22,8 @@ typedef struct Vec {
 extern Unk09C121B0 *D_09C121B0_game_task;
 
 extern s32 func_09AB1420_game_task(Unk09C121B0 *, s32, s32, char *);
-extern s32 func_09A85200_game_task(char *, Vec *, s32, u8);
-extern u8 func_09A87328_game_task(char *, UnkObj_A *);
+extern s32 func_09A85200_game_task(Unk09A652A0 *, Vec *, s32, u8);
+extern u8 func_09A87328_game_task(Unk09A652A0 *, UnkObj_A *);
 extern void func_09A75930_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk09A652A0 *, u8);
 extern void func_088D8DA4(char *, u8, u8 *, s8, s8);
@@ -76,7 +76,7 @@ void func_09A7C2E8_game_task(Unk09A652A0 *self) {
         b0.y = 0.0f;
         dist3(&b0, &a0, &d0);
         if (d0 - *(f32 *)(buf0 + 0x10) * e->unk220 > 800.0f) {
-            func_09A85200_game_task((char *)self, (Vec *)&e->unk200, 0xFFFF, 0);
+            func_09A85200_game_task(self, (Vec *)&e->unk200, 0xFFFF, 0);
             func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x40E, 0, 0);
             self->unk15FC = 0x62;
             c0 = 0;
@@ -103,8 +103,8 @@ void func_09A7C2E8_game_task(Unk09A652A0 *self) {
         b1.y = 0.0f;
         dist3(&b1, &a1, &d1);
         if (d1 - *(f32 *)(buf1 + 0x10) * e->unk220 > 800.0f) {
-            if (func_09A87328_game_task((char *)self, (UnkObj_A *)e) == 1) {
-                func_09A85200_game_task((char *)self, (Vec *)&e->unk200, 0xFFFF, 0);
+            if (func_09A87328_game_task(self, (UnkObj_A *)e) == 1) {
+                func_09A85200_game_task(self, (Vec *)&e->unk200, 0xFFFF, 0);
                 func_09A75930_game_task((Unk09A652A0 *)(char *)self, 0x40E, 0, 0);
                 self->unk15FC = 0x62;
                 c1 = 0;
@@ -114,7 +114,7 @@ void func_09A7C2E8_game_task(Unk09A652A0 *self) {
                 func_09A77750_game_task((Unk09A652A0 *)(char *)self, 0x11);
             }
         } else {
-            func_09A85200_game_task((char *)self, (Vec *)&e->unk200,
+            func_09A85200_game_task(self, (Vec *)&e->unk200,
                                     (s32)(1024.0f * self->unk11D0), 1);
         }
         break;

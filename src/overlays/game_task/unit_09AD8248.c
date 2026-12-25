@@ -9,7 +9,7 @@ typedef unsigned char u8;
 
 extern void func_09AD8778_game_task(UnkObj_A *p, u8 a);
 
-void func_09AD8248_game_task(char *p) {
+void func_09AD8248_game_task(Unk09AC46B0 *p) {
     func_09AD8778_game_task((UnkObj_A *)p, 0);
-    *(u8 *)(p + 0x613) = 0;
+    p->unk613 = 0;
 }

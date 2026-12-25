@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A850C0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09A850C0_game_task (game_task.ovl, ULES01213): range test of the
  * object position against a target point (x, y, z, radius). Returns 2 when
@@ -65,18 +66,18 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return r;
 }
 
-s8 func_09A850C0_game_task(char *o, Q *q) {
+s8 func_09A850C0_game_task(Unk09A652A0 *o, Q *q) {
     f32 d;
     Vec v;
 
     if (q != 0) {
-        if (*(f32 *)(o + 0x204) >= q->y - 200.0f) {
-            if (*(f32 *)(o + 0x204) < q->y + 100.0f) {
+        if (o->unk204 >= q->y - 200.0f) {
+            if (o->unk204 < q->y + 100.0f) {
                 vec_set(&v, q->x, q->y, q->z, 1.0f);
-                d = dist_xz((Vec *)(o + 0x200), &v);
+                d = dist_xz((Vec *)((char *)o + 0x200), &v);
                 if (d <= 100.0f || d <= q->r / 5.0f) {
                     return 2;
-                } else if (*(s16 *)(o + 0x13B4) > 0 && d <= q->r) {
+                } else if (o->unk13B4 > 0 && d <= q->r) {
                     return 1;
                 }
             }

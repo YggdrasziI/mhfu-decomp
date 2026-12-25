@@ -16,7 +16,7 @@ typedef int s32;
 typedef float f32;
 
 extern void func_09ADBF50_game_task(Unk09AC46B0 *p, s32 a, s32 b, s32 c);
-extern void func_09ACC558_game_task(UnkObj_A *p);
+extern void func_09ACC558_game_task(Unk09AC46B0 *p);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09ABAEF0_game_task(UnkObj_A *self);
 extern void func_09AC8DE0_game_task(UnkObj_A *p, char *q);
@@ -36,7 +36,7 @@ void func_09ADD378_game_task(Unk09AC46B0 *p, s16 mode) {
         func_09ADBF50_game_task(p, 0x3E, 0, 0);
         switch (mode) {
         case 1:
-            func_09ACC558_game_task((UnkObj_A *)p);
+            func_09ACC558_game_task(p);
             break;
         }
         p->unk1F4 = p->unk360 + 0x8000;

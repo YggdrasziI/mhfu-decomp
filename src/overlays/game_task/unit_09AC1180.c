@@ -2,25 +2,26 @@
  *
  * Bounds (hypothesis): one function, func_09AC1180_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC1180_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-u8 *func_09AC1180_game_task(u8 *obj, u8 *p) {
+u8 *func_09AC1180_game_task(Unk09AC46B0 *obj, u8 *p) {
     u8 c = *p;
 
-    if (*(u8 *)(obj + 0x511) == 0xFF) {
-        *(u16 *)(obj + 0x506) = 1;
-        *(u16 *)(obj + 0x508) = 0;
-        *(u16 *)(obj + 0x504) = 0xFF;
+    if (obj->unk511 == 0xFF) {
+        obj->unk506 = 1;
+        obj->unk508 = 0;
+        obj->unk504 = 0xFF;
     } else {
-        *(u16 *)(obj + 0x506) = 0xB;
-        *(u16 *)(obj + 0x508) = *(u8 *)(obj + 0x511) & 0xF;
-        *(u16 *)(obj + 0x504) = c;
+        obj->unk506 = 0xB;
+        obj->unk508 = obj->unk511 & 0xF;
+        obj->unk504 = c;
     }
-    *(u16 *)(obj + 0x50A) = *(u16 *)(obj + 0x506);
-    *(u16 *)(obj + 0x50C) = *(u16 *)(obj + 0x508);
-    *(u16 *)(obj + 0x50E) = *(u16 *)(obj + 0x504);
+    obj->unk50A = obj->unk506;
+    obj->unk50C = obj->unk508;
+    obj->unk50E = obj->unk504;
     return p + 1;
 }

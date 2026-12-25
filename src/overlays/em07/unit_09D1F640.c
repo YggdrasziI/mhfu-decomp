@@ -37,7 +37,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09D1F640_em07(UnkObj_A *o) {
+void func_09D1F640_em07(Unk09AC46B0 *o) {
     Vec v;
     s32 ang[3] __attribute__((aligned(16)));
 
@@ -46,23 +46,23 @@ void func_09D1F640_em07(UnkObj_A *o) {
         o->unk1D5 += 1;
         o->unk410 &= ~2;
         o->unk280 = 1;
-        func_09AC5228(o, 3, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 3, 0, 0);
         break;
     case 1:
-        if ((u8)func_09AD9A10(o, 0x40, 0) == 1) {
+        if ((u8)func_09AD9A10((UnkObj_A *)o, 0x40, 0) == 1) {
             o->unk1D5 += 1;
         }
         break;
     case 2:
-        func_09ACD460(o, &v);
+        func_09ACD460((UnkObj_A *)o, &v);
         vec_set((Vec *)&o->unk240, v.x, v.y, -v.z, 1.0f);
         ang[0] = 0;
         ang[1] = o->unk1F4;
         ang[2] = 0;
-        func_09AC8CF8(o, (char *)ang);
+        func_09AC8CF8((UnkObj_A *)o, (char *)ang);
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1EC00_em07((Unk09AC46B0 *)o);
+            func_09D1EC00_em07((Unk09AC46B0 *)(UnkObj_A *)o);
         }
         break;
     }

@@ -5,34 +5,34 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 func_09ABE788_game_task(UnkObj_A *self, u16 id);
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
-extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+extern u8 func_09ABE788_game_task(Unk09AC46B0 *self, u16 id);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
-u8 *func_09ABCD90_game_task(char *self, u8 *p) {
+u8 *func_09ABCD90_game_task(Unk09AC46B0 *self, u8 *p) {
     u16 id;
 
     switch (*p) {
     case 0:
-        id = *(u16 *)(self + 0x2E0);
+        id = self->unk2E0;
         p++;
-        if (*(u16 *)(self + 0x29A) == id || id == 0xFFFF) {
+        if (self->unk29A == id || id == 0xFFFF) {
             goto clear;
         }
-        switch (func_09ABE788_game_task((UnkObj_A *)self, id) == 1) {
+        switch (func_09ABE788_game_task(self, id) == 1) {
         case 1:
             break;
         case 2:
             break;
         case 0:
         clear:
-            *(u16 *)(self + 0x506) = 0;
-            *(u16 *)(self + 0x508) = 0;
-            *(u16 *)(self + 0x504) = 0;
-            *(u16 *)(self + 0x50A) = 0;
-            *(u16 *)(self + 0x50C) = 0;
-            *(u16 *)(self + 0x50E) = 0;
+            self->unk506 = 0;
+            self->unk508 = 0;
+            self->unk504 = 0;
+            self->unk50A = 0;
+            self->unk50C = 0;
+            self->unk50E = 0;
             while (1) {
                 if ((p[0] == 3 && p[1] == 1) || (p[0] == 3 && p[1] == 2)) {
                     break;

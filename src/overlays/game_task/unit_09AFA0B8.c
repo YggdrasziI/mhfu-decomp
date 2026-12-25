@@ -45,7 +45,7 @@ extern char *strchr(char *, s32);
 extern int strcat(char *, char *);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
-extern u8 func_09A702C8_game_task(char *);
+extern u8 func_09A702C8_game_task(Unk09A652A0 *);
 extern Ent *func_09AFBF28_game_task(char *);
 extern s32 func_088568AC(Unk089CC438 *, u16);
 extern u8 func_088D6A54(UnkObj_A *, u8);
@@ -104,7 +104,7 @@ s32 func_09AFA0B8_game_task(char *self) {
         if (*(s16 *)(sub + 0x28) != 0) {
             *(s16 *)(sub + 0x28) = *(s16 *)(sub + 0x28) - 1;
         }
-        if (func_09A702C8_game_task(obj) == 1 && *(s16 *)(sub + 0x28) == 0) {
+        if (func_09A702C8_game_task((Unk09A652A0 *)obj) == 1 && *(s16 *)(sub + 0x28) == 0) {
             switch (row[0]) {
             case 0:
                 obj[0x552] = 0;
@@ -265,7 +265,7 @@ s32 func_09AFA0B8_game_task(char *self) {
             }
         }
     } else {
-        if (func_09A702C8_game_task(obj) == 1 && *(u16 *)(self + 0x472) > 10) {
+        if (func_09A702C8_game_task((Unk09A652A0 *)obj) == 1 && *(u16 *)(self + 0x472) > 10) {
             *(s16 *)(self + 0x472) = 1000;
         }
     }

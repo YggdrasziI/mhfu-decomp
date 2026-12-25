@@ -8,11 +8,11 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern void func_09B67338_game_task(Unk09C18FD0_502C *, char *, s32);
+extern void func_09B67338_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32);
 
 void func_09B674C0_game_task(Unk09C18FD0_502C *o, UnkObj_A *owner, s32 idx, char *table) {
     *(char **)&o->unkC8 = table;
     o->unk2A = 0;
     o->unk28 = 0;
-    func_09B67338_game_task(o, (char *)owner, idx);
+    func_09B67338_game_task(o, owner, idx);
 }

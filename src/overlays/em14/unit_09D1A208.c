@@ -15,7 +15,7 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 
 extern void func_09AD3108(Unk09AC46B0 *p, s32 bit);
-extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
 void func_09D1A208_em14(Unk09AC46B0 *p) {
@@ -31,7 +31,7 @@ void func_09D1A208_em14(Unk09AC46B0 *p) {
         p->unk204 = 0.0f;
         *(s32 *)&p->unk208 = 0x460CA000; /* 9000.0f */
     }
-    func_09AC8EE0((UnkObj_A *)p, 1, 0, 0);
+    func_09AC8EE0(p, 1, 0, 0);
     p->unk280 = 4;
     *(s16 *)(q + 0x6) = 0;
     r = func_09AC9020(p, 0);

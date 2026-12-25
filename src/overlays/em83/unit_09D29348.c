@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D29348_em83.
  * Same code as func_09D3FDD0_em75 (src/overlays/em75/unit_09D3FDD0.c) with other symbols.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef float f32;
@@ -23,15 +25,10 @@ typedef struct Track {
     Key *keys;
 } Track;
 
-typedef struct Obj {
-    char pad[0x1F0];
-    s32 v[3];
-} Obj;
-
 extern Track D_09D311A8_em83;
 extern s32 D_09D311C0_em83;
 
-void func_09D29348_em83(Obj *obj) {
+void func_09D29348_em83(Unk09AC46B0 *obj) {
     Track *s;
     Key *k;
     Key *e;
@@ -46,21 +43,21 @@ void func_09D29348_em83(Obj *obj) {
     t += 1.0f;
     s->time = t;
     if (t < s->end) {
-        obj->v[0] += (s16)(s->d[0] * (1.0f / s->dur));
-        obj->v[1] += (s16)(s->d[1] * (1.0f / s->dur));
-        obj->v[2] += (s16)(s->d[2] * (1.0f / s->dur));
+        obj->unk1F0 += (s16)(s->d[0] * (1.0f / s->dur));
+        obj->unk1F4 += (s16)(s->d[1] * (1.0f / s->dur));
+        obj->unk1F8 += (s16)(s->d[2] * (1.0f / s->dur));
         return;
     }
     diff = t - s->end;
     k = s->keys;
     if (0.0f == diff) {
-        obj->v[0] += (s16)(s->d[0] * (1.0f / s->dur));
-        obj->v[1] += (s16)(s->d[1] * (1.0f / s->dur));
-        obj->v[2] += (s16)(s->d[2] * (1.0f / s->dur));
+        obj->unk1F0 += (s16)(s->d[0] * (1.0f / s->dur));
+        obj->unk1F4 += (s16)(s->d[1] * (1.0f / s->dur));
+        obj->unk1F8 += (s16)(s->d[2] * (1.0f / s->dur));
     } else {
-        obj->v[0] += (s16)(s->d[0] * (diff / s->dur));
-        obj->v[1] += (s16)(s->d[1] * (diff / s->dur));
-        obj->v[2] += (s16)(s->d[2] * (diff / s->dur));
+        obj->unk1F0 += (s16)(s->d[0] * (diff / s->dur));
+        obj->unk1F4 += (s16)(s->d[1] * (diff / s->dur));
+        obj->unk1F8 += (s16)(s->d[2] * (diff / s->dur));
     }
     s->idx++;
     e = (Key *)((char *)(s->idx * 12) + (s32)k);
@@ -75,8 +72,8 @@ void func_09D29348_em83(Obj *obj) {
     s->d[1] = e[1].v[1] - e[0].v[1];
     s->d[2] = e[1].v[2] - e[0].v[2];
     if (diff > 0.0f) {
-        obj->v[0] += (s16)(s->d[0] * (diff / s->dur));
-        obj->v[1] += (s16)(s->d[1] * (diff / s->dur));
-        obj->v[2] += (s16)(s->d[2] * (diff / s->dur));
+        obj->unk1F0 += (s16)(s->d[0] * (diff / s->dur));
+        obj->unk1F4 += (s16)(s->d[1] * (diff / s->dur));
+        obj->unk1F8 += (s16)(s->d[2] * (diff / s->dur));
     }
 }

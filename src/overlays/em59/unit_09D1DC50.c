@@ -12,8 +12,8 @@ typedef float f32;
 
 extern s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 
-s32 func_09D1DC50_em59(char *p) {
-    if ((*(u8 *)(p + 0x2B8) & 1) != 0) {
+s32 func_09D1DC50_em59(Unk09AC46B0 *p) {
+    if ((p->unk2B8 & 1) != 0) {
         return (u8)func_09AD7708((UnkObj_A *)p, 0) != 1;
     }
     return 2;

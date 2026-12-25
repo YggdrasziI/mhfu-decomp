@@ -40,7 +40,7 @@ void func_09D27A28_em21(Unk09AC46B0 *obj) {
         func_09D23780_em21(obj);
         break;
     case 2:
-        func_09D23810_em21(obj);
+        func_09D23810_em21((Unk09AC46B0 *)obj);
         break;
     case 3:
         func_09D238A0_em21(obj);
@@ -64,7 +64,7 @@ void func_09D27A28_em21(Unk09AC46B0 *obj) {
         func_09D241C0_em21((Unk09AC46B0 *)obj);
         break;
     case 10:
-        func_09D24378_em21(obj);
+        func_09D24378_em21((Unk09AC46B0 *)obj);
         break;
     case 11:
         func_09D24410_em21((Unk09AC46B0 *)obj);

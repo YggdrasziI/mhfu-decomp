@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ABB448_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ABB448_game_task (game_task.ovl, ULES01213)
  *
@@ -14,21 +15,21 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
-extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
 #pragma optimize_for_size off
-u8 *func_09ABB448_game_task(char *self, u8 *p) {
+u8 *func_09ABB448_game_task(Unk09AC46B0 *self, u8 *p) {
     char *o;
     u8 flag;
 
     switch (*p++) {
     case 0:
-        o = *(char **)(self + 0x5C4);
+        o = ((char *)self->unk5C4);
         if (o == 0) {
             flag = 1;
-        } else if (*(u16 *)(self + 0x29A) != *(u16 *)(o + 0x29A)) {
+        } else if (self->unk29A != *(u16 *)(o + 0x29A)) {
             flag = 1;
         } else {
             break;

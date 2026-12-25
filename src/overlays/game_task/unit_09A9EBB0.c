@@ -16,29 +16,29 @@ extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09AA9810_game_task(UnkObj_A *, s32);
 extern u8 func_09AA99B0_game_task(UnkObj_A *, s16);
 
-void func_09A9EBB0_game_task(char *obj) {
-    if (*(u8 *)(obj + 0x1D5) == 0) {
-        (*(u8 *)(obj + 0x1D5))++;
-        func_08865A64((UnkObj_A *)obj, 0x20000);
-        obj[0x1D6] = 0;
-        if (*(u16 *)(obj + 0x324) == 0x22) {
-            if ((u8)func_08864348(46.0f, obj + 0x80, 0) != 0) {
-                func_088D5C74((UnkObj_A *)obj, 0x22, 0, 0x2E);
+void func_09A9EBB0_game_task(UnkObj_A *obj) {
+    if (obj->unk1D5 == 0) {
+        (obj->unk1D5)++;
+        func_08865A64((UnkObj_A *)(char *)obj, 0x20000);
+        ((char *)obj)[0x1D6] = 0;
+        if (obj->unk324 == 0x22) {
+            if ((u8)func_08864348(46.0f, obj->unk80, 0) != 0) {
+                func_088D5C74((UnkObj_A *)(char *)obj, 0x22, 0, 0x2E);
             } else {
-                func_088D5C74((UnkObj_A *)obj, 0x22, 0, 0x5A);
+                func_088D5C74((UnkObj_A *)(char *)obj, 0x22, 0, 0x5A);
             }
         } else {
-            if ((u8)func_08864348(0.0f, obj + 0x80, 0) != 0) {
-                func_088D5C74((UnkObj_A *)obj, 0x23, 0, 0);
+            if ((u8)func_08864348(0.0f, obj->unk80, 0) != 0) {
+                func_088D5C74((UnkObj_A *)(char *)obj, 0x23, 0, 0);
             } else {
-                func_088D5C74((UnkObj_A *)obj, 0x23, 0, 0x2C);
+                func_088D5C74((UnkObj_A *)(char *)obj, 0x23, 0, 0x2C);
             }
         }
     } else {
-        obj[0x1D6] = 1;
+        ((char *)obj)[0x1D6] = 1;
     }
-    *(s16 *)(obj + 0x2BA) = 2;
-    func_09A6F4C0_game_task((UnkObj_A *)obj, 0x8002, 0, 0);
-    func_09AA9810_game_task((UnkObj_A *)obj, 1);
-    func_09AA99B0_game_task((UnkObj_A *)obj, 0);
+    obj->unk2BA = 2;
+    func_09A6F4C0_game_task((UnkObj_A *)(char *)obj, 0x8002, 0, 0);
+    func_09AA9810_game_task((UnkObj_A *)(char *)obj, 1);
+    func_09AA99B0_game_task((UnkObj_A *)(char *)obj, 0);
 }

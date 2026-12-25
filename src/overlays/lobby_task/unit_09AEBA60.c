@@ -1,6 +1,7 @@
 /* unit_09AEBA60: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEBA60_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_text.h"
@@ -25,7 +26,7 @@ extern s32 D_0893ABBC[];
 extern char D_09B0B260_lobby_task[];
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
-extern s32 func_088DADD8(char *);
+extern s32 func_088DADD8(UnkObj_A *);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
@@ -43,7 +44,7 @@ void func_09AEBA60_lobby_task(Unk09B22D70_A888 *self, char *p, s32 x, s16 y, s16
     sep = func_0885151C(D_089CC438, D_089AC8AA);
     v[0] = *(s16 *)(p + 0x41E);
     v[1] = *(s16 *)(p + 0x62E) / 3;
-    v[2] = D_0893ABBC[func_0885CD18(D_08A62C54, *(u8 *)(p + 0x4E9), *(u16 *)(p + 0x4EA))] * (u16)func_088DADD8(p) / 100;
+    v[2] = D_0893ABBC[func_0885CD18(D_08A62C54, *(u8 *)(p + 0x4E9), *(u16 *)(p + 0x4EA))] * (u16)func_088DADD8((UnkObj_A *)p) / 100;
     x1 = x;
     v[3] = *(u16 *)(p + 0x422);
     x2 = x1 + 0x38;

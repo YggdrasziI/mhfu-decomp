@@ -52,17 +52,17 @@ static inline void vec_zero(Vec *dst) {
     }
 }
 
-void func_09D1C910_em75(char *owner, f32 scale, Vec *a, Vec *b) {
+void func_09D1C910_em75(Unk09AC46B0 *owner, f32 scale, Vec *a, Vec *b) {
     Obj *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)owner) != 0) {
-        o = func_09C30090(D_09D19760, *(u8 *)(owner + 0x1E8));
+        o = func_09C30090(D_09D19760, owner->unk1E8);
         if (o != 0) {
             func_09C56ED8(o);
-            o->owner = owner;
+            o->owner = (char *)owner;
             o->scale = scale;
-            switch (*(u8 *)(owner + 0x1E8)) {
+            switch (owner->unk1E8) {
             case 0x4B:
             case 0x51:
                 o->kind = 0;

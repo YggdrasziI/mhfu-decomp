@@ -1,6 +1,7 @@
 /* unit_09A9C558: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A9C558_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_lobby.h"
 
 typedef unsigned char u8;
@@ -8,10 +9,10 @@ typedef signed short s16;
 typedef signed int s32;
 
 extern u8 func_09A9C928_lobby_task(Unk09B22D70 *);
-extern void func_09A95EE8_lobby_task(Unk09B22D70 *, s32);
-extern void func_09A9ED58_lobby_task(Unk09B22D70 *, s32, s32);
+extern void func_09A95EE8_lobby_task(Unk09B22D70 *, UnkObj_A *);
+extern void func_09A9ED58_lobby_task(Unk09B22D70 *, UnkObj_A *, s32);
 
-void func_09A9C558_lobby_task(Unk09B22D70 *p, s32 a1, s32 a2) {
+void func_09A9C558_lobby_task(Unk09B22D70 *p, UnkObj_A *a1, s32 a2) {
     if (p->unk0 == 0x24) {
         switch (p->unk4) {
         case 0x31:

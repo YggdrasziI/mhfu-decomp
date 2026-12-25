@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09AC12F8: overlay game_task.ovl (ULES01213)
  *
@@ -7,11 +8,11 @@
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_09AC12F8_game_task(u8 *self, s32 arg1) {
-    u8 idx = self[0x511];
+s32 func_09AC12F8_game_task(Unk09AC46B0 *self, s32 arg1) {
+    u8 idx = ((u8 *)self)[0x511];
 
     if (idx != 0xFF) {
-        ((s32 *)(self + 0x688))[idx & 0xF] = 0;
+        ((s32 *)((u8 *)self + 0x688))[idx & 0xF] = 0;
     }
     return arg1;
 }

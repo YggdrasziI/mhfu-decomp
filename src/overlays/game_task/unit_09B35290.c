@@ -13,7 +13,7 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern void func_09AC8EE0_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
 void func_09B35290_game_task(Unk09AC46B0 *p) {
     p->unk4B4 = 5;
@@ -25,7 +25,7 @@ void func_09B35290_game_task(Unk09AC46B0 *p) {
         (p->unk1D5)++;
         p->unk5F7 = 0;
         p->unk280 = 0;
-        func_09AC8EE0_game_task((UnkObj_A *)p, 4, 0, 0);
+        func_09AC8EE0_game_task(p, 4, 0, 0);
         break;
     case 1:
         break;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A6DEC0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma opt_propagation off
@@ -15,10 +16,10 @@ extern Unk089CBBEC *D_089CBBEC;
 extern s32 func_088568AC(Unk089CC438 *, s32);
 extern u16 func_08832204(Unk089CBBEC *);
 
-s32 func_09A6DEC0_game_task(char *arg0) {
+s32 func_09A6DEC0_game_task(UnkObj_A *arg0) {
     s32 n;
 
-    if ((s32)(*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 0) {
+    if ((s32)(arg0->unk1E6 == D_089CC438->unk28) == 0) {
         return 0;
     }
     n = 0;

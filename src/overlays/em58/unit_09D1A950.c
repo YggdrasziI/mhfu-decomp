@@ -15,7 +15,7 @@ typedef float f32;
 extern UnkRec1D0_A D_09BB89B0[];
 extern void func_09AD0B88(UnkObj_A *p);
 extern u8 func_09AD8338(UnkObj_A *p);
-extern void func_09ACC640(UnkObj_A *p);
+extern void func_09ACC640(Unk09AC46B0 *p);
 extern void func_09ACF688(UnkObj_A *p);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
@@ -71,7 +71,7 @@ void func_09D1A950_em58(Unk09AC46B0 *p, s32 a1, u8 a2) {
         }
         /* fallthrough */
     case 15:
-        func_09ACC640((UnkObj_A *)p);
+        func_09ACC640(p);
         func_09ACF688((UnkObj_A *)p);
         func_09AD0918((UnkObj_A *)p);
         break;

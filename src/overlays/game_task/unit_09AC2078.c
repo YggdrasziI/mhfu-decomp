@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC2078_game_task.
  */
+#include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_game.h"
 
@@ -20,18 +21,18 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060;
 
 extern s32 func_09C400D0(Unk09D1A060 *a0, char *pos, f32 *out, void *rec);
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
-extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
-u8 *func_09AC2078_game_task(char *self, u8 *p) {
+u8 *func_09AC2078_game_task(Unk09AC46B0 *self, u8 *p) {
     f32 out;
     char rec[8];
 
     switch (*p++) {
     case 0:
-        if (*(u16 *)(self + 0x29A) == D_089CC438->unk6AF0E) {
-            if (func_09C400D0(D_09D1A060, self + 0x200, &out, rec) != 0) {
+        if (self->unk29A == D_089CC438->unk6AF0E) {
+            if (func_09C400D0(D_09D1A060, (char *)self + 0x200, &out, rec) != 0) {
                 break;
             }
         }

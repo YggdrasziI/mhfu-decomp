@@ -11,7 +11,7 @@ typedef unsigned char u8;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09B67338_game_task(Unk09C18FD0_502C *, char *, s32);
+extern void func_09B67338_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32);
 
 void func_09B67698_game_task(Unk09C18FD0_502C *o) {
     UnkObj_A *owner;
@@ -32,7 +32,7 @@ void func_09B67698_game_task(Unk09C18FD0_502C *o) {
         if (o->unk1D == 0) {
             if (o->unk2F != 0) {
                 owner = func_088DCEBC(D_09A4F0C4, o->unk15);
-                func_09B67338_game_task(o, (char *)owner, o->unk2F);
+                func_09B67338_game_task(o, (UnkObj_A *)owner, o->unk2F);
                 if (o->unk1C == 0) {
                     o->unk14 = 2;
                     o->unk1D--;

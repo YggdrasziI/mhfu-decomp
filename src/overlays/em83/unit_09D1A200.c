@@ -11,7 +11,7 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AD3108(Unk09AC46B0 *p, s32 bit);
 extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
@@ -20,7 +20,7 @@ void func_09D1A200_em83(Unk09AC46B0 *o, s32 a) {
     char *w = o->unk790;
     s16 v;
 
-    func_09AC8EE0((UnkObj_A *)o, 1, 0, 0);
+    func_09AC8EE0(o, 1, 0, 0);
     func_09AD3108(o, 3);
     func_09AD3108(o, 4);
     *(s16 *)(w + 0x10) = 0;

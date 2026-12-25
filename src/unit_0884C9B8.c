@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_camera.h"
 
@@ -27,29 +28,29 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
     }
 }
 
-void func_0884C9B8(Unk089CBFFC *arg0, s32 arg1, char *arg2, s32 arg3) {
+void func_0884C9B8(Unk089CBFFC *arg0, s32 arg1, UnkObj_A *arg2, s32 arg3) {
     float v[4] __attribute__((aligned(16)));
     f32 r;
-    *(s32 *)(arg2 + 4) = (s32)(*(s32 *)(arg2 + 4) & ~2);
+    arg2->unk4 = (s32)(arg2->unk4 & ~2);
     if (!(arg3 & 0xFF)) {
-        r = *(f32 *)(arg2 + 0x220);
-        if (r < *(f32 *)(arg2 + 0x224)) {
-            r = *(f32 *)(arg2 + 0x224);
+        r = arg2->unk220;
+        if (r < arg2->unk224) {
+            r = arg2->unk224;
         }
-        if (r < *(f32 *)(arg2 + 0x228)) {
-            r = *(f32 *)(arg2 + 0x228);
+        if (r < arg2->unk228) {
+            r = arg2->unk228;
         }
-        vec_set(v, *(f32 *)(arg2 + 0x200),
-                *(f32 *)(arg2 + 0x204) + 0.5f * (r * *(f32 *)(*(char **)(arg2 + 0x50) + 0x14)),
-                *(f32 *)(arg2 + 0x208), 0.0f);
-        if (!(func_088160E8(D_089CBBE4, v, r * *(f32 *)(*(char **)(arg2 + 0x50) + 0xC)) & 0xFF)) {
+        vec_set(v, arg2->unk200,
+                arg2->unk204 + 0.5f * (r * *(f32 *)(((char *)arg2->unk50) + 0x14)),
+                arg2->unk208, 0.0f);
+        if (!(func_088160E8(D_089CBBE4, v, r * *(f32 *)(((char *)arg2->unk50) + 0xC)) & 0xFF)) {
             return;
         }
     }
-    if (*(u8 *)(arg2 + 0x230) != 0xFF && (arg1 & 0xFF) == 5) {
+    if (arg2->unk230 != 0xFF && (arg1 & 0xFF) == 5) {
         arg1 = 7;
     }
-    if ((func_0884CBD8(arg0, arg1, arg2, arg2 + 0x200, arg3) & 0xFF) == 1) {
-        *(s32 *)(arg2 + 4) = (s32)(*(s32 *)(arg2 + 4) | 2);
+    if ((func_0884CBD8(arg0, arg1, (char *)arg2, (char *)arg2 + 0x200, arg3) & 0xFF) == 1) {
+        arg2->unk4 = (s32)(arg2->unk4 | 2);
     }
 }

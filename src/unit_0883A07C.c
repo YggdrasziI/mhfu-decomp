@@ -130,7 +130,7 @@ extern void func_08831338(Unk089CBBEC *, s16, s16, s32, u16, s32, s32, s32, u8);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_088D897C(char *);
+extern void func_088D897C(UnkObj_A *);
 extern void func_08838894(Unk089CBBEC *, char *, char *, s16, s16);
 
 #define COPY(D_, S_) ((D_).a = (S_).a, (D_).b = (S_).b, (D_).c = (S_).c, (D_).d = (S_).d, (D_).v = (S_).v)
@@ -200,7 +200,7 @@ void func_0883A07C(Unk089CBBEC *arg0, s32 arg1, char *arg2) {
             COPY(dst->s.sub[m], set->sub[m]);
             COPY(cur->sub[m], dst->s.sub[m]);
         }
-        func_088D897C((char *)dst);
+        func_088D897C((UnkObj_A *)dst);
         func_08838894(D_089CBBEC, (char *)dst, 0, D_0893B3BC, D_0893B3BE + D_0893B3C0);
         COPY(dst->s.main, saved);
         COPY(cur->main, dst->s.main);
@@ -208,7 +208,7 @@ void func_0883A07C(Unk089CBBEC *arg0, s32 arg1, char *arg2) {
             COPY(dst->s.sub[n], subs[n]);
             COPY(cur->sub[n], dst->s.sub[n]);
         }
-        func_088D897C((char *)dst);
+        func_088D897C((UnkObj_A *)dst);
         break;
     }
 }

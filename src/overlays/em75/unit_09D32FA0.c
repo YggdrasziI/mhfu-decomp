@@ -9,7 +9,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
+extern void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 
 
@@ -21,7 +21,7 @@ void func_09D32FA0_em75(Unk09AC46B0 *p) {
         p->unk1D5++;
         p->unk414 = 5;
         if (p->unk1E8 == 0x58 && p->unk324 != 0x41B) {
-            func_09AC8EE0((UnkObj_A *)p, 0x33, 0, 0);
+            func_09AC8EE0(p, 0x33, 0, 0);
         }
         break;
     case 1:

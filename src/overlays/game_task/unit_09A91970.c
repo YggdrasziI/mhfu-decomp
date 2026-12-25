@@ -10,25 +10,25 @@ typedef unsigned int u32;
 
 extern void func_09A91A10_game_task(Unk09A652A0 *p, int v);
 
-void func_09A91970_game_task(void *p)
+void func_09A91970_game_task(UnkObj_A *p)
 {
-    u8 *b = (u8 *)p;
+    UnkObj_A *b = p;
 
-    *(u32 *)(b + 0x614) &= ~2;
-    *(u32 *)(b + 0x614) &= ~0x200;
-    b[0x552] = 0;
-    if (b[0x1E8] != 9) {
-        *(u16 *)(b + 0x672) = 0;
+    b->unk614 &= ~2;
+    b->unk614 &= ~0x200;
+    ((u8 *)b)[0x552] = 0;
+    if (((u8 *)b)[0x1E8] != 9) {
+        *(u16 *)((u8 *)b + 0x672) = 0;
     }
-    switch (b[0x299]) {
+    switch (((u8 *)b)[0x299]) {
     case 0:
-        func_09A91A10_game_task((Unk09A652A0 *)p, 0);
+        func_09A91A10_game_task((Unk09A652A0 *)(void *)p, 0);
         break;
     case 1:
-        func_09A91A10_game_task((Unk09A652A0 *)p, 1);
+        func_09A91A10_game_task((Unk09A652A0 *)(void *)p, 1);
         break;
     case 2:
-        func_09A91A10_game_task((Unk09A652A0 *)p, 2);
+        func_09A91A10_game_task((Unk09A652A0 *)(void *)p, 2);
         break;
     }
 }

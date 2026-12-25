@@ -1,6 +1,7 @@
 /* unit_09AC49D8: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09AC49D8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_queue.h"
 #include "unk_files.h"
@@ -32,7 +33,7 @@ extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, s32, s32);
 extern void func_0886A77C(char *, s32);
 extern u8 func_0886A7D8(Unk08A62C7C *, s32);
-extern void func_09AB2A90_game_task(Unk09C121B0 *, char *);
+extern void func_09AB2A90_game_task(Unk09C121B0 *, UnkObj_A *);
 
 /* func_09AC49D8_game_task: step machine on the byte at +0x1D4. */
 void func_09AC49D8_game_task(char *p)
@@ -92,7 +93,7 @@ void func_09AC49D8_game_task(char *p)
         }
         break;
     case 5:
-        func_09AB2A90_game_task(D_09C121B0_game_task, p);
+        func_09AB2A90_game_task(D_09C121B0_game_task, (UnkObj_A *)p);
         break;
     }
 }

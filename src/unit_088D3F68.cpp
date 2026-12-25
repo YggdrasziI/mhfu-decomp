@@ -85,9 +85,9 @@ extern u8 *func_08862768(char *, s32, s32);
 extern void func_0886477C(Part *, Mdl *, char *, s32);
 extern void func_088CF2C8(char *arg0, u8 arg1, u8 arg2);
 extern void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3);
-extern u8 func_088D27F4(char *);
-extern s32 func_088D2830(char *);
-extern s32 func_088D286C(char *);
+extern u8 func_088D27F4(UnkObj_A *);
+extern s32 func_088D2830(UnkObj_A *);
+extern s32 func_088D286C(Unk09A652A0 *);
 extern void func_088D5B54(UnkObj_A *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -501,19 +501,19 @@ void func_088D3F68(char *arg0) {
             if (i == 0) {
                 if (KIND == 1 || KIND == 5) {
                     if (j == 1) {
-                        if (!(u8) func_088D286C(arg0)) {
+                        if (!(u8) func_088D286C((Unk09A652A0 *)arg0)) {
                             m->unk0[3] = 0;
                         }
                     }
                     if (j == 2) {
                         if (KIND == 1) {
-                            if (!(u8) func_088D2830(arg0)) {
+                            if (!(u8) func_088D2830((UnkObj_A *)arg0)) {
                                 m->unk0[3] = 0;
                                 continue;
                             }
                         }
                         if (KIND == 5) {
-                            if (func_088D27F4(arg0) == 0) {
+                            if (func_088D27F4((UnkObj_A *)arg0) == 0) {
                                 m->unk0[3] = 0;
                             }
                         }

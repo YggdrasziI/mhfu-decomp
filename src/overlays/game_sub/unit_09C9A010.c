@@ -29,16 +29,16 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C2F5A0_game_sub(Unk09D19760 *);
 extern void func_09C56ED8_game_sub(char *);
 
-void func_09C9A010_game_sub(char *owner) {
+void func_09C9A010_game_sub(UnkObj_A *owner) {
     Obj *o;
     Unk09D19760 *w;
 
-    if (owner != 0 && (func_08865BAC((UnkObj_A *)owner) & 0xFF)) {
+    if (owner != 0 && (func_08865BAC((UnkObj_A *)(char *)owner) & 0xFF)) {
         o = func_09C2F5A0_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             func_09C56ED8_game_sub((char *)o);
-            o->owner = owner;
-            o->unk40 = *(u16 *)(owner + 0x1E6);
+            o->owner = (char *)owner;
+            o->unk40 = owner->unk1E6;
             w = D_09D19760_game_sub;
             o->prev = 0;
             o->next = 0;

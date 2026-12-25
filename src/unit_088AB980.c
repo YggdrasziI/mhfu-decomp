@@ -58,7 +58,7 @@ extern void func_08872DF4(Unk08A62C7C *, s32, s32);
 extern u8 func_08872E84(Unk08A62C7C *, s32);
 extern void func_08872E48(Unk08A62C7C *, s32);
 extern void func_08872EA0(Unk08A62C7C *, char *);
-extern void func_09A6FE20(char *, s32);
+extern void func_09A6FE20(UnkObj_A *, s32);
 extern void func_09A70068(char *);
 
 
@@ -143,7 +143,7 @@ void func_088AB980(s32 arg0, s32 arg1, Msg *msg) {
         if (n != 0xFF && D_089CC438->unk28 == msg->unk4) {
             p = func_088DCEBC(D_09A4F0C4, msg->unk4);
             if ((u8) func_08865CB8((UnkObj_A *)(char *)p, 0, 0x7F) == 1) {
-                func_09A6FE20((char *)p, n);
+                func_09A6FE20((UnkObj_A *)p, n);
             } else {
                 b30[1] = n;
                 func_088AB6D0((Unk09A1DAEC *)arg0, 5, b30);

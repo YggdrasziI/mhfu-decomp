@@ -12,7 +12,7 @@ extern void func_09D1CD18_em20(UnkObj_A *p);
 extern void func_09D1CE08_em20(char *p);
 extern void func_09D1CF10_em20(UnkObj_A *p);
 extern void func_09D1CFA8_em20(UnkObj_A *p);
-extern void func_09D1D050_em20(char *p);
+extern void func_09D1D050_em20(Unk09AC46B0 *p);
 extern void func_09D1D148_em20(UnkObj_A *p);
 extern void func_09D1D220_em20(UnkObj_A *p);
 extern void func_09D1D2A0_em20(UnkObj_A *p);
@@ -70,7 +70,7 @@ void func_09D1C790_em20(char *p) {
         func_09D1CFA8_em20((UnkObj_A *)p);
         break;
     case 10:
-        func_09D1D050_em20(p);
+        func_09D1D050_em20((Unk09AC46B0 *)p);
         break;
     case 11:
         func_09D1D148_em20((UnkObj_A *)p);

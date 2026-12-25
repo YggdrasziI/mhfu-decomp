@@ -11,8 +11,8 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" {
-extern s32 func_09D1DAB0_em59(char *p);
-extern s32 func_09D1DC88_em59(char *p);
+extern s32 func_09D1DAB0_em59(Unk09AC46B0 *p);
+extern s32 func_09D1DC88_em59(Unk09AC46B0 *p);
 
 void func_09D1D910_em59(Unk09AC46B0 *p) {
     char *q = p->unk790;
@@ -27,7 +27,7 @@ void func_09D1D910_em59(Unk09AC46B0 *p) {
             if (p->unk298 == 6 && p->unk299 == 0) {
                 *(u16 *)(q + 0x5C) = 1;
             } else {
-                switch ((u8)func_09D1DAB0_em59((char *)p)) {
+                switch ((u8)func_09D1DAB0_em59(p)) {
                 case 0:
                     *(u16 *)(q + 0x5C) = 0xFFFF;
                     break;
@@ -50,10 +50,10 @@ void func_09D1D910_em59(Unk09AC46B0 *p) {
                 *(u16 *)(q + 0x5C) = 0xFFFF;
             }
         }
-        *(u8 *)(q + 0x13) = func_09D1DAB0_em59((char *)p);
+        *(u8 *)(q + 0x13) = func_09D1DAB0_em59(p);
     } else {
         if (*(u8 *)(q + 0x13) == 2) {
-            if ((u8)func_09D1DC88_em59((char *)p) == 1) {
+            if ((u8)func_09D1DC88_em59(p) == 1) {
                 *(u16 *)(q + 0x5C) = 0xFFFF;
             } else if (*(u16 *)(q + 0x5C) == 0xFFFF) {
                 *(u16 *)(q + 0x5C) = 0;

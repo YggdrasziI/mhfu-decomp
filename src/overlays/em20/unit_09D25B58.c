@@ -14,39 +14,39 @@ extern void func_09ABAEF0(UnkObj_A *self);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1C5D0_em20(UnkObj_A *self);
 
-static inline s32 is_busy(char *o)
+static inline s32 is_busy(Unk09AC46B0 *o)
 {
-    return (*(u16 *)(o + 0xBC) & 1) ? 1 : 0;
+    return (o->unkBC & 1) ? 1 : 0;
 }
 
-void func_09D25B58_em20(char *self) {
-    switch (*(u8 *)(self + 0x1D5)) {
+void func_09D25B58_em20(Unk09AC46B0 *self) {
+    switch (self->unk1D5) {
     case 0:
-        *(u8 *)(self + 0x1D5) += 1;
-        self[0x280] = 0;
-        *(u32 *)(self + 0x410) &= ~2;
+        self->unk1D5 += 1;
+        ((char *)self)[0x280] = 0;
+        self->unk410 &= ~2;
         func_09ABAEF0((UnkObj_A *)self);
         func_09AC5228((UnkObj_A *)self, 0x4A, 0, 0);
         break;
     case 1:
         if (!is_busy(self)) {
-            *(u8 *)(self + 0x1D5) += 1;
-            *(s32 *)(self + 0x414) = 0;
+            self->unk1D5 += 1;
+            self->unk414 = 0;
             func_09AC5228((UnkObj_A *)self, 0x4B, 0, 0);
         }
         break;
     case 2:
-        if (++*(s32 *)(self + 0x414) >= 0x78) {
-            *(u8 *)(self + 0x1D5) += 1;
+        if (++self->unk414 >= 0x78) {
+            self->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)self, 0x48, 0, 0);
         }
         break;
     case 3:
         if (!is_busy(self)) {
-            *(u8 *)(self + 0x1D5) += 1;
+            self->unk1D5 += 1;
             func_09D1C5D0_em20((UnkObj_A *)self);
-            *(u8 *)(self + 0x460) = *(u8 *)(self + 0x298);
-            *(u8 *)(self + 0x461) = *(u8 *)(self + 0x299);
+            self->unk460 = self->unk298;
+            self->unk461 = self->unk299;
         }
         break;
     }

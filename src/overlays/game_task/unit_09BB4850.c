@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09BB4850_game_task.
  */
 
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -10,15 +12,10 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Obj {
-    char pad0[0x1120];
-    s32 w1120;
-} Obj;
 
 
-
-s32 func_09BB4850_game_task(Obj *p) {
-    s32 kind = p->w1120;
+s32 func_09BB4850_game_task(Unk09A652A0 *p) {
+    s32 kind = p->unk1120;
 
     if (kind == 1) {
         return 1;

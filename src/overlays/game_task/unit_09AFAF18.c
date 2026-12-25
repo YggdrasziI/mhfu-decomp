@@ -34,7 +34,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 
 extern u8 func_08864348(float, char *, s32);
 extern void func_08865E64(UnkObj_A *);
-extern s32 func_08865DD4(char *, s16);
+extern s32 func_08865DD4(Unk09A652A0 *, s16);
 extern void func_08865E94(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
@@ -65,7 +65,7 @@ void func_09AFAF18_game_task(char *p) {
             F(0x244, f32) = 6.0f;
             F(0x248, f32) = out.z;
             func_08865E64((UnkObj_A *)p);
-            func_08865DD4(p, 0xC);
+            func_08865DD4((Unk09A652A0 *)p, 0xC);
         }
         break;
     case 2:

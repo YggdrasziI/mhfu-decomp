@@ -11,9 +11,9 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09ABD110_lobby_task(char *, s32, s32, s32, s32);
+extern void func_09ABD110_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
 void func_09ABD0A0_lobby_task(UnkObj_A *self, s32 id, s32 a2, s32 a3) {
-    func_09ABD110_lobby_task((char *)self, id, a2, a3, 0);
-    func_09ABD110_lobby_task((char *)self, id + 0x64, a2, a3, 1);
+    func_09ABD110_lobby_task(self, id, a2, a3, 0);
+    func_09ABD110_lobby_task(self, id + 0x64, a2, a3, 1);
 }

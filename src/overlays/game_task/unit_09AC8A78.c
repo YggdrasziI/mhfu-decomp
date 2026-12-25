@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC8A78_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC8A78_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -12,19 +13,19 @@ typedef unsigned short u16;
 
 extern s32 func_09ABAA90_game_task(u8 *p);
 
-void func_09AC8A78_game_task(u8 *p) {
-    if ((s32)((*(s32 *)(p + 0x638) & 0x10) != 0) != 0) {
-        *(s8 *)(p + 0x4B5) = 0;
-        *(s32 *)(p + 0x638) &= ~0x10;
-        *(s8 *)(p + 0x4C1) = 0;
-        *(s16 *)(p + 0x778) = 0;
-        *(s16 *)(p + 0x500) = 0;
-        *(s32 *)(p + 0x4CC) = func_09ABAA90_game_task(p);
-        *(s8 *)(p + 0x534) = -1;
-        *(s8 *)(p + 0x535) = -1;
-        *(s8 *)(p + 0x53B) = -1;
-        *(s8 *)(p + 0x53A) = -1;
-        *(u16 *)(p + 0x540) = 0xFFFF;
-        *(u16 *)(p + 0x53E) = 0xFFFF;
+void func_09AC8A78_game_task(UnkObj_A *p) {
+    if ((s32)((p->unk638 & 0x10) != 0) != 0) {
+        p->unk4B5 = 0;
+        p->unk638 &= ~0x10;
+        p->unk4C1 = 0;
+        p->unk778 = 0;
+        p->unk500 = 0;
+        *(s32 *)((u8 *)p + 0x4CC) = func_09ABAA90_game_task((u8 *)p);
+        *(s8 *)&p->unk534 = -1;
+        *(s8 *)((u8 *)p + 0x535) = -1;
+        *(s8 *)((u8 *)p + 0x53B) = -1;
+        *(s8 *)&p->unk53A = -1;
+        p->unk540 = 0xFFFF;
+        p->unk53E = 0xFFFF;
     }
 }

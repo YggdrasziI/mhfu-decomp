@@ -39,7 +39,7 @@ extern u8 D_08960BAE[];
 
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
-extern u8 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(UnkObj_A *, s32);
 
 s16 func_088DA740(UnkObj_A *arg0, u16 arg1, s16 arg2);
 
@@ -189,7 +189,7 @@ s16 func_088DA740(UnkObj_A *arg0, u16 arg1, s16 arg2) {
             if ((u8) func_088D6A1C(arg0, 0x44) == 1) {
                 arg2 = 1.2f * arg2;
             }
-            if ((u8) func_088DAE98((char *)arg0, 0x2000) == 1) {
+            if ((u8) func_088DAE98(arg0, 0x2000) == 1) {
                 if (is_own(arg0) == 1) {
                     if (*(u8 *)((char *)arg0 + 0x606) == 1) {
                         arg2 = 1.15f * arg2;

@@ -17,7 +17,7 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, u8);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern u8 func_088D27F4(char *);
+extern u8 func_088D27F4(UnkObj_A *);
 extern u8 func_09AD2CF0_game_task(UnkObj_A *, s32);
 
 char *func_09AD2B18_game_task(UnkObj_A *self, u8 kind, s32 id) {
@@ -32,7 +32,7 @@ char *func_09AD2B18_game_task(UnkObj_A *self, u8 kind, s32 id) {
             kind += 8;
         } else if (obj->unk1E8 == 0xC && self->unk1E8 == 0x4F) {
             kind += 8;
-        } else if (func_088D27F4((char *)obj) == 1) {
+        } else if (func_088D27F4((UnkObj_A *)obj) == 1) {
             kind = 0x12;
         }
         break;

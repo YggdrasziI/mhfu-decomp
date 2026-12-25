@@ -36,7 +36,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern void func_088131FC(Unk089CBBE4 *, char *, u8);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_088D897C(char *);
+extern void func_088D897C(UnkObj_A *);
 }
 
 static inline void start(Unk089CBBE4 *g) {
@@ -75,7 +75,7 @@ extern "C" s32 func_09ADCA48_lobby_task(Unk09B22D70_A888 *arg0) {
         start(D_089CBBE4);
     }
     arg0->unk60 = 1;
-    func_088D897C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
+    func_088D897C((UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
     pm = &C::func_09ADCBD0_lobby_task;
     if (pm) {
         *(PMF *)&arg0->unk24[0] = pm;

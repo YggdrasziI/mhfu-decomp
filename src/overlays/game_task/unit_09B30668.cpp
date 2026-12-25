@@ -15,7 +15,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern "C" void func_09C57BA0(char *, s32);
-extern "C" void func_09AAEBA0_game_task(char *arg0);
+extern "C" void func_09AAEBA0_game_task(Unk09AC46B0 *arg0);
 
 extern "C" void func_09B30668_game_task(Unk09AC46B0 *self) {
     Unk09AC46B0 *p = self;
@@ -26,6 +26,6 @@ extern "C" void func_09B30668_game_task(Unk09AC46B0 *self) {
         func_09C57BA0((char *)p, 0);
     }
     if (p->unk1E8 == 0x59) {
-        func_09AAEBA0_game_task((char *)p);
+        func_09AAEBA0_game_task((Unk09AC46B0 *)p);
     }
 }

@@ -2,21 +2,22 @@
  *
  * Bounds (hypothesis): one function, func_09ABA758_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-s32 func_09ABA758_game_task(u8 *p, s32 arg1) {
+s32 func_09ABA758_game_task(Unk09AC46B0 *p, s32 arg1) {
     u8 v;
 
-    *(s16 *)(p + 0x506) = 1;
-    *(s16 *)(p + 0x508) = 0;
-    v = p[0x511];
+    p->unk506 = 1;
+    p->unk508 = 0;
+    v = ((u8 *)p)[0x511];
     if (v == 0xFF) {
-        *(s16 *)(p + 0x504) = 0xFF;
+        p->unk504 = 0xFF;
     } else {
-        *(s16 *)(p + 0x504) = v & 0xF;
+        p->unk504 = v & 0xF;
     }
     return arg1;
 }

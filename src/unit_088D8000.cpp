@@ -47,8 +47,8 @@ extern Info D_0899D1A0[];
 extern Pair *func_08856884(Unk089CC438 *, s32);
 extern char *func_0885C580(Unk08A62C50 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_088D81E4(char *);
-extern void func_088D81F0(char *);
+extern void func_088D81E4(UnkObj_A *);
+extern void func_088D81F0(UnkObj_A *);
 
 static inline bool is_own(char *obj) {
     return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
@@ -81,13 +81,13 @@ void func_088D8000(char *arg0) {
         if (func_088D6A1C((UnkObj_A *)arg0, 0xD9) == 1) {
             id = D_089CC438->unk6AEA6[*(u16 *)(arg0 + 0x686)].unk0;
             if (id == 0x80 || id == 0) {
-                func_088D81F0(arg0);
+                func_088D81F0((UnkObj_A *)arg0);
             } else {
-                func_088D81E4(arg0);
+                func_088D81E4((UnkObj_A *)arg0);
                 *(u8 *)(arg0 + 0x55C) = D_0899D1A0[D_089CC438->unk6AEA6[*(u8 *)(arg0 + 0x5F6)].unk0].unk0;
             }
         } else {
-            func_088D81F0(arg0);
+            func_088D81F0((UnkObj_A *)arg0);
         }
     }
 }

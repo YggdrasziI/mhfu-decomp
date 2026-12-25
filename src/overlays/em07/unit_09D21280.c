@@ -39,12 +39,12 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(UnkObj_A *p) {
+static inline u16 get_id(Unk09AC46B0 *p) {
     u16 id = p->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D21280_em07(UnkObj_A *p) {
+void func_09D21280_em07(Unk09AC46B0 *p) {
     Vec v;
 
     switch (get_id(p)) {
@@ -71,5 +71,5 @@ void func_09D21280_em07(UnkObj_A *p) {
     }
     func_09C58D68((char *)p, 0, 9, 0, &v, 1.0f);
     func_09C58D68((char *)p, 0, 9, 1, &v, 1.0f);
-    func_09C6F590(p, (Vec *)((char *)p + 0x200), 0x22, 10.0f);
+    func_09C6F590((UnkObj_A *)p, (Vec *)((char *)p + 0x200), 0x22, 10.0f);
 }

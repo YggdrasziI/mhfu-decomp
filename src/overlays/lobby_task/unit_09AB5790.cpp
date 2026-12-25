@@ -103,9 +103,9 @@ extern void func_088641C0(Mdl *);
 extern void func_0886477C(Part *, Mdl *, char *, s32);
 extern void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2);
 extern void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3);
-extern u8 func_088D27F4(char *);
-extern s32 func_088D2830(char *);
-extern s32 func_088D286C(char *);
+extern u8 func_088D27F4(UnkObj_A *);
+extern s32 func_088D2830(UnkObj_A *);
+extern s32 func_088D286C(Unk09A652A0 *);
 
 static inline void ge_put(u32 v) {
     *D_089CC000 = v;
@@ -495,17 +495,17 @@ void func_09AB5790_lobby_task(char *arg0) {
                 switch (POSE) {
                 case 1:
                 case 5:
-                    if (k == 0 && l == 1 && (u8)func_088D286C(arg0) == 0) {
+                    if (k == 0 && l == 1 && (u8)func_088D286C((Unk09A652A0 *)arg0) == 0) {
                         m->unk0[3] = 0;
                     }
                     switch (POSE) {
                     case 1:
-                        if (k == 0 && l == 2 && (u8)func_088D2830(arg0) == 0) {
+                        if (k == 0 && l == 2 && (u8)func_088D2830((UnkObj_A *)arg0) == 0) {
                             m->unk0[3] = 0;
                         }
                         break;
                     case 5:
-                        if (k == 0 && l == 2 && (u8)func_088D27F4(arg0) == 0) {
+                        if (k == 0 && l == 2 && (u8)func_088D27F4((UnkObj_A *)arg0) == 0) {
                             m->unk0[3] = 0;
                         }
                         break;

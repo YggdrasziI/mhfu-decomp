@@ -21,9 +21,9 @@ typedef struct Ent {
 extern Unk08A62C7C *D_08A62C7C;
 extern Ent D_09BD44E0_game_task[];
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
-extern void func_09ACC930_game_task(UnkObj_A *p);
-extern void func_09ACC8A0_game_task(UnkObj_A *p);
-extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);
+extern void func_09ACC930_game_task(Unk09AC46B0 *p);
+extern void func_09ACC8A0_game_task(Unk09AC46B0 *p);
+extern void func_09AD10A0_game_task(Unk09AC46B0 *p, char *q);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
@@ -44,7 +44,7 @@ void func_09AE0830_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
             }
             break;
         case 0xD:
-            func_09ACC930_game_task((UnkObj_A *)p);
+            func_09ACC930_game_task(p);
             p->unk523 = 1;
             break;
         }
@@ -55,7 +55,7 @@ void func_09AE0830_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
         case 2:
         case 3:
             p->unk414 = 0x708;
-            func_09AD10A0_game_task((UnkObj_A *)p, (char *)&p->unk5D0);
+            func_09AD10A0_game_task(p, (char *)&p->unk5D0);
             break;
         case 4:
             p->unk414 = 0x258;
@@ -70,7 +70,7 @@ void func_09AE0830_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
         }
         break;
     case 3:
-        func_09AD10A0_game_task((UnkObj_A *)p, (char *)&p->unk5D0);
+        func_09AD10A0_game_task(p, (char *)&p->unk5D0);
         switch ((u16)a2) {
         case 0:
             p->unk414 = 0x5A;
@@ -102,7 +102,7 @@ void func_09AE0830_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
         switch ((u16)a2) {
         case 5:
             if (p->unk1E8 == 5) {
-                func_09ACC8A0_game_task((UnkObj_A *)p);
+                func_09ACC8A0_game_task(p);
             }
             break;
         }

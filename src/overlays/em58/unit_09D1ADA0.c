@@ -47,7 +47,7 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09D1ADA0_em58(char *p, Vec *out) {
+void func_09D1ADA0_em58(Unk09AC46B0 *p, Vec *out) {
     Vec off;
     Vec r;
     Vec pos;

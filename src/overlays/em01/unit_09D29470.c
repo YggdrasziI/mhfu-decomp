@@ -17,7 +17,7 @@ void func_09D20880_em01(Unk09AC46B0 *self);
 void func_09D21350_em01(Unk09AC46B0 *self);
 void func_09D21580_em01(Unk09AC46B0 *self);
 void func_09D217C0_em01(Unk09AC46B0 *self);
-void func_09D21E48_em01(char *self);
+void func_09D21E48_em01(Unk09AC46B0 *self);
 void func_09D21FE8_em01(Unk09AC46B0 *self);
 void func_09D23F48_em01(Unk09AC46B0 *self);
 void func_09D22070_em01(Unk09AC46B0 *self);
@@ -75,7 +75,7 @@ void func_09D29470_em01(Unk09AC46B0 *self) {
         func_09D217C0_em01((Unk09AC46B0 *)(char *)self);
         break;
     case 12:
-        func_09D21E48_em01((char *)self);
+        func_09D21E48_em01(self);
         break;
     case 13:
         func_09D21FE8_em01(self);

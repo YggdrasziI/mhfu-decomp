@@ -1,13 +1,15 @@
 /* func_09ABB088_game_task (game_task.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
 
-u8 *func_09ABB088_game_task(char *self, u8 *p) {
+u8 *func_09ABB088_game_task(Unk09AC46B0 *self, u8 *p) {
     s32 n;
     s32 i;
 
@@ -19,10 +21,10 @@ u8 *func_09ABB088_game_task(char *self, u8 *p) {
         if (n > 0) {
             do {
                 u8 v = *p++;
-                if (*(s16 *)(self + 0x4AE) == v) {
+                if (self->unk4AE == v) {
                     break;
                 }
-                if (v < *(s16 *)(self + 0x4AE)) {
+                if (v < self->unk4AE) {
                     p = func_09AB7628_game_task(self, p, 0x27, 3);
                     if ((u32)(p[1] - 2) < 2) {
                         p += 2;

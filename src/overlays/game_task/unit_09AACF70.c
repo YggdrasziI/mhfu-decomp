@@ -9,14 +9,14 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern u8 func_09A70210_game_task(char *);
+extern u8 func_09A70210_game_task(Unk09A652A0 *);
 extern u8 func_088D6A54(UnkObj_A *, u8);
-extern void func_09A6A638_game_task(char *, s16);
+extern void func_09A6A638_game_task(Unk09A652A0 *, s16);
 
 void func_09AACF70_game_task(char *p) {
-    if (func_09A70210_game_task(p) != 1) {
+    if (func_09A70210_game_task((Unk09A652A0 *)p) != 1) {
         if (func_088D6A54((UnkObj_A *)p, 0x21)) {
-            func_09A6A638_game_task(p, 0x4B);
+            func_09A6A638_game_task((Unk09A652A0 *)p, 0x4B);
         }
     }
 }

@@ -20,7 +20,7 @@ typedef struct Vec {
 extern "C" {
 
 void func_08865E40(UnkObj_A *o);
-void func_09AB9070(UnkObj_A *o, Vec *v);
+void func_09AB9070(Unk09AC46B0 *o, Vec *v);
 void func_09AC8690(UnkObj_A *o, s32 a1, s32 a2, u8 a3);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
@@ -68,7 +68,7 @@ void func_09D1DE90_em17(Unk09AC46B0 *o, s32 id, u8 a2) {
             } else {
                 o->unk508 = 0;
             }
-            func_09AB9070((UnkObj_A *)o, (Vec *)&o->unk5D0);
+            func_09AB9070(o, (Vec *)&o->unk5D0);
         }
         o->unk414 = 500;
         break;

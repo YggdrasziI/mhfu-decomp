@@ -19,20 +19,20 @@ typedef int s32;
 
 extern s32 D_09BC7F50_game_task;
 
-extern void func_09ACC7B8_game_task(UnkObj_A *);
-extern void func_09ACC640_game_task(UnkObj_A *);
-extern void func_09ACC930_game_task(UnkObj_A *);
+extern void func_09ACC7B8_game_task(Unk09AC46B0 *);
+extern void func_09ACC640_game_task(Unk09AC46B0 *);
+extern void func_09ACC930_game_task(Unk09AC46B0 *);
 extern s32 func_09AC92B0_game_task(UnkObj_A *, u8, s16);
 
 void func_09ACC3A0_game_task(UnkObj_A *o) {
     if (o->unk522 & 8) {
-        func_09ACC7B8_game_task(o);
+        func_09ACC7B8_game_task((Unk09AC46B0 *)o);
     }
     if (o->unk522 & 1) {
-        func_09ACC640_game_task(o);
+        func_09ACC640_game_task((Unk09AC46B0 *)o);
     }
     if (o->unk522 & 0x10) {
-        func_09ACC930_game_task(o);
+        func_09ACC930_game_task((Unk09AC46B0 *)o);
     }
     *(s32 *)((char *)o + 0x554) = 0;
     o->unk688 = 0;

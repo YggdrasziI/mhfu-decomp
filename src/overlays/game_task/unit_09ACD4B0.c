@@ -9,8 +9,8 @@ typedef unsigned char u8;
 
 extern void func_08866050(UnkObj_A *arg0);
 
-void func_09ACD4B0_game_task(char *arg0) {
-    u8 kind = *(u8 *)(arg0 + 0x1E8);
+void func_09ACD4B0_game_task(Unk09AC46B0 *arg0) {
+    u8 kind = arg0->unk1E8;
 
     if (kind == 9 || kind == 0x17) {
         func_08866050((UnkObj_A *)arg0);

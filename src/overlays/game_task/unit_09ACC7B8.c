@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACC7B8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ACC7B8_game_task (game_task.ovl, ULES01213) */
 typedef short s16;
@@ -12,27 +13,27 @@ typedef unsigned char u8;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u8 func_09AD8338_game_task(void);
 
-void func_09ACC7B8_game_task(char *p) {
-    s16 *e = D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk110;
+void func_09ACC7B8_game_task(Unk09AC46B0 *p) {
+    s16 *e = D_09BB89B0_game_task[p->unk1E8].unk110;
 
-    *(s16 *)(p + 0x458) = 0;
-    *(s16 *)(p + 0x45A) = 0;
-    *(u8 *)(p + 0x522) &= ~8;
-    *(u8 *)(p + 0x523) = 0;
-    *(u8 *)(p + 0x3CF) = 0;
-    if (*(u8 *)(p + 0x521) & 4) {
+    p->unk458 = 0;
+    p->unk45A = 0;
+    p->unk522 &= ~8;
+    p->unk523 = 0;
+    p->unk3CF = 0;
+    if (p->unk521 & 4) {
         if (func_09AD8338_game_task() == 1) {
-            if (*(u8 *)(p + 0x526) < 6) {
-                *(u8 *)(p + 0x526) += 1;
-                *(s16 *)(p + 0x456) += e[4];
+            if (p->unk526 < 6) {
+                p->unk526 += 1;
+                p->unk456 += e[4];
             }
         } else {
-            if (*(u8 *)(p + 0x526) < 4) {
-                *(u8 *)(p + 0x526) += 1;
-                *(s16 *)(p + 0x456) += e[4];
+            if (p->unk526 < 4) {
+                p->unk526 += 1;
+                p->unk456 += e[4];
             }
         }
     }
-    *(u8 *)(p + 0x521) = 0;
-    *(s16 *)(p + 0x780) = 0;
+    p->unk521 = 0;
+    p->unk780 = 0;
 }

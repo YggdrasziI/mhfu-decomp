@@ -4,9 +4,9 @@
 typedef unsigned char u8;
 
 extern void func_09D1F480_em20(char *self);
-extern void func_09D1F578_em20(char *self);
+extern void func_09D1F578_em20(Unk09AC46B0 *self);
 extern void func_09D1F870_em20(Unk09AC46B0 *self);
-extern void func_09D1F9A8_em20(char *self);
+extern void func_09D1F9A8_em20(Unk09AC46B0 *self);
 extern void func_09D1FC50_em20(UnkObj_A *self);
 extern void func_09D1FDD0_em20(UnkObj_A *self);
 extern void func_09D1FF50_em20(UnkObj_A *self);
@@ -23,10 +23,10 @@ extern void func_09D211D8_em20(UnkObj_A *self);
 extern void func_09D212F0_em20(UnkObj_A *self);
 extern void func_09D215B8_em20(Unk09AC46B0 *self);
 extern void func_09D21798_em20(UnkObj_A *self);
-extern void func_09D219C8_em20(char *self);
+extern void func_09D219C8_em20(Unk09AC46B0 *self);
 extern void func_09D21B28_em20(UnkObj_A *self);
-extern void func_09D21C80_em20(char *self);
-extern void func_09D21DD0_em20(char *self);
+extern void func_09D21C80_em20(Unk09AC46B0 *self);
+extern void func_09D21DD0_em20(Unk09AC46B0 *self);
 extern void func_09D22018_em20(UnkObj_A *self);
 
 void func_09D1F2B8_em20(char *self) {
@@ -35,13 +35,13 @@ void func_09D1F2B8_em20(char *self) {
         func_09D1F480_em20(self);
         break;
     case 1:
-        func_09D1F578_em20(self);
+        func_09D1F578_em20((Unk09AC46B0 *)self);
         break;
     case 2:
         func_09D1F870_em20((Unk09AC46B0 *)self);
         break;
     case 3:
-        func_09D1F9A8_em20(self);
+        func_09D1F9A8_em20((Unk09AC46B0 *)self);
         break;
     case 4:
         func_09D1FC50_em20((UnkObj_A *)self);
@@ -92,16 +92,16 @@ void func_09D1F2B8_em20(char *self) {
         func_09D21798_em20((UnkObj_A *)self);
         break;
     case 20:
-        func_09D219C8_em20(self);
+        func_09D219C8_em20((Unk09AC46B0 *)self);
         break;
     case 21:
         func_09D21B28_em20((UnkObj_A *)self);
         break;
     case 22:
-        func_09D21C80_em20(self);
+        func_09D21C80_em20((Unk09AC46B0 *)self);
         break;
     case 23:
-        func_09D21DD0_em20(self);
+        func_09D21DD0_em20((Unk09AC46B0 *)self);
         break;
     case 24:
         func_09D22018_em20((UnkObj_A *)self);

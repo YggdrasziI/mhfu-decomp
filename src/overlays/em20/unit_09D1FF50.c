@@ -22,7 +22,7 @@ extern char D_09D32618_em20[];
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E64(UnkObj_A *);
 extern void func_09D1C5D8_em20(Unk09AC46B0 *, u8);
-extern void func_09AD10A0(UnkObj_A *, char *);
+extern void func_09AD10A0(Unk09AC46B0 *, char *);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09AD8880(UnkObj_A *, s32, char *);
@@ -94,7 +94,7 @@ void func_09D1FF50_em20(UnkObj_A *o) {
             } else {
                 o->unk50E += 1;
                 o->unk50E &= 3;
-                func_09AD10A0((UnkObj_A *)o, (char *)&o->unk5D0);
+                func_09AD10A0((Unk09AC46B0 *)o, (char *)&o->unk5D0);
                 o->unk414 =
                     (s32)(1.5f * dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0) / 50.0f);
                 func_09AC8630((UnkObj_A *)o, 2, 6);

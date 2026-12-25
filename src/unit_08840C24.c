@@ -15,7 +15,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern u8 func_088D6AC8(UnkObj_A *, s32);
-extern u8 func_088DAE98(char *, s32);
+extern u8 func_088DAE98(UnkObj_A *, s32);
 extern s32 func_08840BC0(Unk089CBBEC *);
 extern s16 D_0893B1BC[][4];
 
@@ -45,7 +45,7 @@ u32 func_08840C24(Unk089CBBEC *arg0, s32 arg1) {
     if (*(u16 *)((char *)p + 0x624) == 0) {
         k = func_088D6AC8((UnkObj_A *)p, 0x30);
         if (k != 0x7B) {
-            if ((u8)func_088DAE98((char *)p, 0x100) == 0) {
+            if ((u8)func_088DAE98((UnkObj_A *)p, 0x100) == 0) {
                 switch (k) {
                 case 0x7A: a = 0; break;
                 case 0x7C: a = 2; break;

@@ -20,12 +20,12 @@ extern void func_09AC73B0(UnkObj_A *p, s32 a1);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
-extern void func_09ACC558(UnkObj_A *p);
-extern void func_09ACC640(UnkObj_A *p);
-extern void func_09ACC728(UnkObj_A *p);
-extern void func_09ACC7B8(UnkObj_A *p);
-extern void func_09ACC8A0(UnkObj_A *p);
-extern void func_09ACC930(UnkObj_A *p);
+extern void func_09ACC558(Unk09AC46B0 *p);
+extern void func_09ACC640(Unk09AC46B0 *p);
+extern void func_09ACC728(Unk09AC46B0 *p);
+extern void func_09ACC7B8(Unk09AC46B0 *p);
+extern void func_09ACC8A0(Unk09AC46B0 *p);
+extern void func_09ACC930(Unk09AC46B0 *p);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AD3C70(UnkObj_A *p);
 extern void func_09AD7F48(UnkObj_A *p, s32 a);
@@ -107,36 +107,36 @@ void func_09D2F098_em01(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
             p->unk579 += 1;
             break;
         case 0xB:
-            func_09ACC728((UnkObj_A *)p);
+            func_09ACC728(p);
             break;
         case 0xC:
             p->unk5F0 = 0x32;
             func_09AD0918((UnkObj_A *)p);
             break;
         case 0xE:
-            func_09ACC728((UnkObj_A *)p);
+            func_09ACC728(p);
             break;
         case 0xF:
             func_09AD3C70((UnkObj_A *)p);
             func_09AD7F48((UnkObj_A *)p, 3);
             break;
         case 0x11:
-            func_09ACC7B8((UnkObj_A *)p);
+            func_09ACC7B8(p);
             break;
         case 0x12:
-            func_09ACC558((UnkObj_A *)p);
+            func_09ACC558(p);
             break;
         case 0x13:
-            func_09ACC640((UnkObj_A *)p);
+            func_09ACC640(p);
             break;
         case 0x14:
-            func_09ACC8A0((UnkObj_A *)p);
+            func_09ACC8A0(p);
             break;
         case 0x15:
-            func_09ACC8A0((UnkObj_A *)p);
+            func_09ACC8A0(p);
             break;
         case 0x16:
-            func_09ACC930((UnkObj_A *)p);
+            func_09ACC930(p);
             break;
         case 0x17:
             func_09AD0918((UnkObj_A *)p);

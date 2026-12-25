@@ -22,12 +22,12 @@ extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340(UnkObj_A *p);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 extern void func_09ACC480(UnkObj_A *p);
-extern void func_09ACC558(UnkObj_A *p);
-extern void func_09ACC640(UnkObj_A *p);
-extern void func_09ACC728(UnkObj_A *p);
-extern void func_09ACC7B8(UnkObj_A *p);
-extern void func_09ACC8A0(UnkObj_A *p);
-extern void func_09ACC930(UnkObj_A *p);
+extern void func_09ACC558(Unk09AC46B0 *p);
+extern void func_09ACC640(Unk09AC46B0 *p);
+extern void func_09ACC728(Unk09AC46B0 *p);
+extern void func_09ACC7B8(Unk09AC46B0 *p);
+extern void func_09ACC8A0(Unk09AC46B0 *p);
+extern void func_09ACC930(Unk09AC46B0 *p);
 extern void func_09AD0918(UnkObj_A *p);
 extern void func_09D1D850_em15(Unk09AC46B0 *p, s32 a1, u8 a2);
 /* The definition takes a u16 (its code needs it); with u16 here the call would
@@ -74,29 +74,29 @@ void func_09D1D4D0_em15(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
     case 4:
         switch ((u16)a2) {
         case 10:
-            func_09ACC7B8((UnkObj_A *)p);
+            func_09ACC7B8(p);
             break;
         case 11:
         case 14:
-            func_09ACC728((UnkObj_A *)p);
+            func_09ACC728(p);
             break;
         case 12:
         case 17:
             func_09AD0918((UnkObj_A *)p);
             break;
         case 15:
-            func_09ACC558((UnkObj_A *)p);
+            func_09ACC558(p);
             break;
         case 16:
-            func_09ACC640((UnkObj_A *)p);
+            func_09ACC640(p);
             break;
         case 18:
         case 19:
         case 20:
-            func_09ACC8A0((UnkObj_A *)p);
+            func_09ACC8A0(p);
             break;
         case 21:
-            func_09ACC930((UnkObj_A *)p);
+            func_09ACC930(p);
             break;
         }
         p->unk4B0 = 1.0f;

@@ -16,26 +16,20 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-};
-
 extern "C" {
 
 extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 
-Obj *func_09AB15D8_game_task(Unk09C121B0 *, u8);
-void func_09AB2C08_game_task(Unk09C121B0 *, Obj *);
-s32 func_09AB14E8_game_task(Unk09C121B0 *, Obj *);
-void func_09AB2CC8_game_task(Unk09C121B0 *, Obj *, char *);
+UnkObj_A *func_09AB15D8_game_task(Unk09C121B0 *, u8);
+void func_09AB2C08_game_task(Unk09C121B0 *, UnkObj_A *);
+s32 func_09AB14E8_game_task(Unk09C121B0 *, UnkObj_A *);
+void func_09AB2CC8_game_task(Unk09C121B0 *, UnkObj_A *, char *);
 s32 func_088855D0(Unk08A62D8C *, s32);
-s32 func_09ACBF40_game_task(Obj *);
+s32 func_09ACBF40_game_task(UnkObj_A *);
 
-Obj *func_09AB2958_game_task(Unk09C121B0 *arg0, char *arg1) {
-    Obj *o;
+UnkObj_A *func_09AB2958_game_task(Unk09C121B0 *arg0, char *arg1) {
+    UnkObj_A *o;
     UnkObj_A *self;
     Unk08A62C5C *base;
 
@@ -55,7 +49,7 @@ Obj *func_09AB2958_game_task(Unk09C121B0 *arg0, char *arg1) {
     *(char **)&base->unk80064[3] = (char *)self;
     base->unk800A0 += 1;
     self->unk1E8 = *(s16 *)arg1;
-    func_09AB2C08_game_task(arg0, o);
+    func_09AB2C08_game_task(arg0, (UnkObj_A *)o);
     o->vfunc_10();
     *(s16 *)((char *)self + 0x1E6) = func_09AB14E8_game_task(arg0, o);
     *(u8 *)(arg1 + 0x34) = self->unk1E6;

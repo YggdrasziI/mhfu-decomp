@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): one function, func_09AC02D8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AC02D8_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned char u8;
 
-extern s32 func_09AC03F0_game_task(char *self);
-extern u8 *func_09AB7628_game_task(char *self, u8 *p, s32 a2, s32 a3);
-extern u8 *func_09AB7758_game_task(char *self, u8 *p);
-extern u8 *func_09AB8938_game_task(char *self, u8 *p, s32 a2);
+extern s32 func_09AC03F0_game_task(Unk09AC46B0 *self);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *self, u8 *p, s32 a2, s32 a3);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *self, u8 *p);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 
-u8 *func_09AC02D8_game_task(char *self, u8 *p) {
+u8 *func_09AC02D8_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
         if (func_09AC03F0_game_task(self) != 0) {

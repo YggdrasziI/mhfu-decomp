@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 #include "unk_ui.h"
 
 /* func_088428EC (ULES01213)
@@ -17,7 +18,7 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern u16 func_088D7AD8(char *, u16, u8);
+extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
 extern void func_088429EC(Unk089CBBEC *, s32);
 extern void func_08842BE4(Unk089CBBEC *, u8);
 
@@ -26,7 +27,7 @@ void func_088428EC(Unk089CBBEC *arg0) {
 
     if (p->unk646 == 0) {
         if ((s32)((*(u32 *)&p->unk410 & 8) != 0) == 1) {
-            if (func_088D7AD8((char *)p, *(u8 *)((char *)p + 0x686), 1) != 0xFF) {
+            if (func_088D7AD8((UnkObj_A *)p, *(u8 *)((char *)p + 0x686), 1) != 0xFF) {
                 func_088429EC(arg0, 2);
             }
         }

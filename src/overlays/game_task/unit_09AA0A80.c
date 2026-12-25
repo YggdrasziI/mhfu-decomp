@@ -39,7 +39,7 @@ extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A6A498_game_task(UnkObj_A *, s32);
 extern void func_09C557E8(UnkObj_A *);
 extern void func_08865E64(UnkObj_A *);
-extern s32 func_08865DD4(char *, s16);
+extern s32 func_08865DD4(Unk09A652A0 *, s16);
 extern void func_08865E94(UnkObj_A *);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
@@ -51,71 +51,71 @@ extern u8 func_08864408(char *, s32, f32);
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
 
-static inline u8 flag_check(char *o)
+static inline u8 flag_check(UnkObj_A *o)
 {
-    u32 f = W(o, 0x480);
-    if ((s32)((W(o, 0x410) & 8) != 0) == 0) {
+    u32 f = W((char *)o, 0x480);
+    if ((s32)((o->unk410 & 8) != 0) == 0) {
         if (f & 0x200) return 1;
         return 0;
     }
     return 0;
 }
 
-void func_09AA0A80_game_task(char *o)
+void func_09AA0A80_game_task(UnkObj_A *o)
 {
     Vec in;
     Vec out;
 
-    switch (B(o, 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        B(o, 0x1D5)++;
-        W(o, 0x3F4) = 0;
-        func_088D5C74((UnkObj_A *)o, 0x2E, 4, 0);
-        func_09A6F4C0_game_task((UnkObj_A *)o, 2, 0, 0);
-        func_09A6A498_game_task((UnkObj_A *)o, -0x4B);
-        func_09C557E8((UnkObj_A *)o);
-        H(o, 0x35E) = 3;
+        o->unk1D5++;
+        o->unk3F4 = 0;
+        func_088D5C74((UnkObj_A *)(char *)o, 0x2E, 4, 0);
+        func_09A6F4C0_game_task((UnkObj_A *)(char *)o, 2, 0, 0);
+        func_09A6A498_game_task((UnkObj_A *)(char *)o, -0x4B);
+        func_09C557E8((UnkObj_A *)(char *)o);
+        o->unk35E = 3;
         break;
     case 1:
-        H(o, 0x35E) = 3;
-        if (UH(o, 0xBC) & 1) break;
-        B(o, 0x1D5)++;
-        func_088D5C74((UnkObj_A *)o, 0x2F, 0, 0);
-        F(o, 0x204) += 100.0f;
+        o->unk35E = 3;
+        if (o->unkBC & 1) break;
+        o->unk1D5++;
+        func_088D5C74((UnkObj_A *)(char *)o, 0x2F, 0, 0);
+        o->unk204 += 100.0f;
         in.x = 0.0f;
         in.y = 0.0f;
         in.z = 16.0f;
         in.w = 0.0f;
-        vec_xform((Mtx *)(o + 0x10), &in, &out);
-        F(o, 0x240) = out.x;
-        F(o, 0x244) = 3.0f;
-        F(o, 0x248) = out.z;
-        func_08865E64((UnkObj_A *)o);
-        func_08865DD4(o, 8);
+        vec_xform((Mtx *)((char *)o + 0x10), &in, &out);
+        o->unk240 = out.x;
+        o->unk244 = 3.0f;
+        o->unk248 = out.z;
+        func_08865E64((UnkObj_A *)(char *)o);
+        func_08865DD4((Unk09A652A0 *)o, 8);
         break;
     case 2:
-        H(o, 0x35E) = 3;
-        func_08865E94((UnkObj_A *)o);
-        if (F(o, 0x244) <= 0.0f && F(o, 0x204) <= F(o, 0x2CC)) {
-            B(o, 0x1D5)++;
-            B(o, 0x280) = 0;
-            F(o, 0x204) = F(o, 0x2CC);
-            func_088D5C74((UnkObj_A *)o, 0x30, 0, 0);
-            func_08812F90(D_089CBBE4, 0, (UnkObj_A *)o);
+        o->unk35E = 3;
+        func_08865E94((UnkObj_A *)(char *)o);
+        if (o->unk244 <= 0.0f && o->unk204 <= o->unk2CC) {
+            o->unk1D5++;
+            o->unk280 = 0;
+            o->unk204 = o->unk2CC;
+            func_088D5C74((UnkObj_A *)(char *)o, 0x30, 0, 0);
+            func_08812F90(D_089CBBE4, 0, (UnkObj_A *)(char *)o);
         }
         break;
     case 3:
     default:
-        if (!(UH(o, 0xBC) & 1)) {
-            H(o, 0x35E) = 0;
+        if (!(o->unkBC & 1)) {
+            o->unk35E = 0;
             if (flag_check(o) == 1) {
-                func_09A67778_game_task((UnkObj_A *)o, 0, 0x45, 0);
+                func_09A67778_game_task((UnkObj_A *)(char *)o, 0, 0x45, 0);
             } else {
-                W(o, 0x614) |= 4;
-                func_09A67778_game_task((UnkObj_A *)o, 0, 0x2C, 0);
+                o->unk614 |= 4;
+                func_09A67778_game_task((UnkObj_A *)(char *)o, 0, 0x2C, 0);
             }
-        } else if ((u8)func_08864408(o + 0x80, 0, 30.0f) == 0) {
-            H(o, 0x35E) = 2;
+        } else if ((u8)func_08864408(o->unk80, 0, 30.0f) == 0) {
+            o->unk35E = 2;
         }
         break;
     }

@@ -32,7 +32,7 @@ extern void func_088640F8(char *, char *, float, float, float);
 extern void func_088652DC(UnkObj_A *);
 extern char *func_088D2BEC(Unk088CE05C *, s16);
 
-void func_088D28DC(char *arg0);
+void func_088D28DC(UnkObj_A *arg0);
 
 static inline Bone *get_bone(char *mdl, s32 i) {
     return (Bone *)(mdl + i * 0x250);
@@ -89,29 +89,29 @@ static inline void rot_z(float *m, float ang) {
 
 void func_088D2894(char *arg0) {
     func_088652DC((UnkObj_A *)arg0);
-    func_088D28DC(arg0);
+    func_088D28DC((UnkObj_A *)arg0);
     func_088640F8(arg0 + 0x80, arg0 + 0x10, 1.0f, 1.0f, 1.0f);
 }
 
-void func_088D28DC(char *arg0) {
+void func_088D28DC(UnkObj_A *arg0) {
     u16 v;
     float *m;
     u32 w;
 
-    v = *(u16 *)(arg0 + 0x68C);
+    v = arg0->unk68C;
     if (v == 0) {
         return;
     }
-    m = get_bone(*(char **)(arg0 + 0x190), 9)->mtx;
+    m = get_bone(((char *)arg0->unk190), 9)->mtx;
     rot_y(m, 0.3f * TO_RAD((s16) v));
-    w = *(u16 *)(arg0 + 0x41A);
+    w = arg0->unk41A;
     rot_z(m, TO_RAD(w));
-    m = get_bone(*(char **)(arg0 + 0x190), 10)->mtx;
-    rot_y(m, 0.3f * TO_RAD(*(s16 *)(arg0 + 0x68C)));
-    m = get_bone(*(char **)(arg0 + 0x190), 19)->mtx;
-    rot_y(m, 0.3f * TO_RAD(*(s16 *)(arg0 + 0x68C)));
-    m = get_bone(*(char **)(arg0 + 0x190), 20)->mtx;
-    rot_y(m, 0.1f * TO_RAD(*(s16 *)(arg0 + 0x68C)));
+    m = get_bone(((char *)arg0->unk190), 10)->mtx;
+    rot_y(m, 0.3f * TO_RAD(*(s16 *)&arg0->unk68C));
+    m = get_bone(((char *)arg0->unk190), 19)->mtx;
+    rot_y(m, 0.3f * TO_RAD(*(s16 *)&arg0->unk68C));
+    m = get_bone(((char *)arg0->unk190), 20)->mtx;
+    rot_y(m, 0.1f * TO_RAD(*(s16 *)&arg0->unk68C));
 }
 
 static inline void to_world(float *mtx, float *src, float *dst) {

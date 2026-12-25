@@ -16,13 +16,13 @@ typedef struct Vec3 { f32 x, y, z; } Vec3;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
-u8 *func_09AC3060_game_task(UnkObj_A *self, u8 *cmd) {
+u8 *func_09AC3060_game_task(Unk09AC46B0 *self, u8 *cmd) {
     Vec v;
     Vec3 *t;
     t = (Vec3 *)D_09BB89B0_game_task[self->unk1E8].unk160;
     v.x = t[*cmd].x;
     v.y = t[*cmd].y;
     v.z = t[*cmd].z;
-    self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, &v);
+    self->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)&self->unk200, &v);
     return cmd + 1;
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD7A08_game_task.
  */
+#include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -44,26 +45,26 @@ extern s32 D_09BCFBC8_game_task[];
 extern s32 D_09BCFBD4_game_task[];
 extern s32 D_09BCFBE0_game_task[];
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_088D6A54(char *, u8);
+extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, void *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
-void func_09AD7A08_game_task(char *arg0, void *arg1, s32 arg2) {
+void func_09AD7A08_game_task(Unk09AC46B0 *arg0, void *arg1, s32 arg2) {
     Ent e;
     Row *row;
     s32 mode;
     s32 id;
 
-    if (*(s8 *)(arg0 + 0x630) != -1) {
+    if (arg0->unk630 != -1) {
         return;
     }
-    if (*(s8 *)(arg0 + 0x631) <= 0
-        || *(u16 *)(arg0 + 0x29A) != D_089CC438->unk6AF0E) {
-        *(s8 *)(arg0 + 0x630) = -1;
+    if (arg0->unk631 <= 0
+        || arg0->unk29A != D_089CC438->unk6AF0E) {
+        arg0->unk630 = -1;
         return;
     }
-    id = *(u8 *)(arg0 + 0x1E8);
+    id = arg0->unk1E8;
     row = &D_09CD8FB0[id - 1];
     if (D_08A62C7C->unk28 & 0x400000) {
         mode = 6;
@@ -92,7 +93,7 @@ void func_09AD7A08_game_task(char *arg0, void *arg1, s32 arg2) {
         break;
     default:
         if (id != 0x33 && id != 0x54) {
-            if (!func_088D6A54((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0x2E)
+            if (!func_088D6A54((UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 0x2E)
                 && (func_088900C4(D_08A631A0, 0) & 0x1F) > 0x10) {
                 return;
             }
@@ -100,13 +101,13 @@ void func_09AD7A08_game_task(char *arg0, void *arg1, s32 arg2) {
         e.type = row->ids[mode];
         break;
     }
-    e.v18 = *(u16 *)(arg0 + 0x29A);
+    e.v18 = arg0->unk29A;
     e.count = 1;
     e.w = 150.0f;
     e.v1C = 0xE10;
     e.kind = 0;
     e.v1A = 0;
-    *(s8 *)(arg0 + 0x630) = func_0886CC24(D_08A62C7C, &e, arg1);
-    *(s16 *)(arg0 + 0x632) = 0xE10;
+    arg0->unk630 = func_0886CC24(D_08A62C7C, &e, arg1);
+    arg0->unk632 = 0xE10;
     func_08883988(D_08A62D8C, 1, 0x8C, 0, 0, 0, 0, 0, 0);
 }

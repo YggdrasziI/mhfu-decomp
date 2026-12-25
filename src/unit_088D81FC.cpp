@@ -12,6 +12,7 @@
  * C++: bool conversion, an inline test of the object id against the global
  * one.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -38,9 +39,9 @@ extern Unk089CC438 *D_089CC438;
 extern Info D_0899D198[];
 
 extern Pair *func_08856884(Unk089CC438 *, s32);
-extern u16 func_088D7AD8(char *, u16, u8);
+extern u16 func_088D7AD8(UnkObj_A *, u16, u8);
 extern void func_088D8000(char *);
-extern void func_088D81F0(char *);
+extern void func_088D81F0(UnkObj_A *);
 
 static inline bool is_own(char *obj) {
     return *(u16 *)(obj + 0x1E6) == D_089CC438->unk28;
@@ -117,7 +118,7 @@ s32 func_088D839C(char *arg0, s16 arg1) {
     func_08856884(D_089CC438, arg1)->unk0 = 0;
     kind = D_0899D198[id].unk0;
     if (kind == 2) {
-        if ((u8) func_088D7AD8(arg0, *(u16 *)(arg0 + 0x686), 1) == 0xFF) {
+        if ((u8) func_088D7AD8((UnkObj_A *)arg0, *(u16 *)(arg0 + 0x686), 1) == 0xFF) {
             if (*(u8 *)(arg0 + 0x1E8) != 9 && *(u8 *)(arg0 + 0x1E8) != 0xA) {
                 *(u16 *)(arg0 + 0x686) = 0xFF;
                 *(s16 *)(arg0 + 0x646) = 0;
@@ -131,8 +132,8 @@ s32 func_088D839C(char *arg0, s16 arg1) {
         }
     } else if (kind == 3) {
         if (arg1 == *(u16 *)(arg0 + 0x686)) {
-            func_088D81F0(arg0);
-            *(u16 *)(arg0 + 0x686) = func_088D7AD8(arg0, 0x18, 2);
+            func_088D81F0((UnkObj_A *)arg0);
+            *(u16 *)(arg0 + 0x686) = func_088D7AD8((UnkObj_A *)arg0, 0x18, 2);
             func_088D8000(arg0);
         }
     }

@@ -29,11 +29,11 @@ extern f32 D_08933C24;
 extern f32 D_08933C28;
 
 extern u8 func_0888D888(void);
-extern s32 func_09A8B888(char *);
-extern s32 func_088D27CC(char *);
+extern s32 func_09A8B888(UnkObj_A *);
+extern s32 func_088D27CC(UnkObj_A *);
 extern s32 func_08830F74(Unk089CBBEC *);
-extern s32 func_09A8B8F8(char *);
-extern s32 func_09A8B998(char *);
+extern s32 func_09A8B8F8(UnkObj_A *);
+extern s32 func_09A8B998(UnkObj_A *);
 extern s32 func_08865F68(UnkObj_A *arg0, s32 arg1);
 extern void func_0888D958(char *, char *, s32, s32, char *);
 extern s32 func_08897BD8(char *, f32 *, Vec *);
@@ -112,11 +112,11 @@ void func_08889CAC(char *arg0) {
         s[0x6A] = 0;
         switch (*(s8 *)(s + 0x68)) {
         case 0:
-            if ((u8)func_09A8B888((char *)p) == 1) {
+            if ((u8)func_09A8B888((UnkObj_A *)p) == 1) {
                 return;
             }
             s[0x69] = 1;
-            if ((u8)func_088D27CC((char *)p) == 1) {
+            if ((u8)func_088D27CC((UnkObj_A *)p) == 1) {
                 s[0x6A] = 1;
                 *(f32 *)(s + 0x50) = 0.34906587f;
                 *(f32 *)(s + 0x54) = 0.959931076f;
@@ -165,13 +165,13 @@ void func_08889CAC(char *arg0) {
     }
     switch (*(s8 *)(s + 0x68)) {
     case 0:
-        if ((u8)func_09A8B8F8((char *)p) == 0) {
+        if ((u8)func_09A8B8F8((UnkObj_A *)p) == 0) {
             copy_q((char *)p + 0x200, s + 0x40);
             copy_m((char *)func_08865F68((UnkObj_A *)p, 0xE), s);
             *(f32 *)(s + 0x34) += 20.0f;
         } else {
             copy_q((char *)p + 0x200, s + 0x40);
-            r = (char *)func_09A8B998((char *)p);
+            r = (char *)func_09A8B998((UnkObj_A *)p);
             mul_m((char *)func_08865F68((UnkObj_A *)p, 0), r, s);
             *(f32 *)(s + 0x34) += 20.0f;
         }

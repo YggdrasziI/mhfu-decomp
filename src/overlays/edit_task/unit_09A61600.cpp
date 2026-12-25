@@ -1,6 +1,7 @@
 /* unit_09A61600: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61600_edit_task.
  */
+#include "unk_objects.h"
 #include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_draw.h"
@@ -43,7 +44,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0884C22C(Unk089CBFFC *);
-extern void func_0884C9B8(Unk089CBFFC *, s32, char *, s32);
+extern void func_0884C9B8(Unk089CBFFC *, s32, UnkObj_A *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_088607F8(Unk08A62C58 *);
 extern void func_088665A8(Unk08A62C5C *);
@@ -152,6 +153,6 @@ extern "C" void func_09A61600_edit_task(char *arg0) {
         } else {
             *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0;
         }
-        func_0884C9B8(D_089CBFFC, 5, *(char **)(arg0 + 0x60), 1);
+        func_0884C9B8(D_089CBFFC, 5, (UnkObj_A *)*(char **)(arg0 + 0x60), 1);
     }
 }

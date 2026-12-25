@@ -1,6 +1,7 @@
 /* unit_09C3D920: 0x09C3D920-0x09C3D9FC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3D920_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_ground.h"
 
 /* func_09C3D920_game_sub: once the counter reaches 0x1500 (wrapping to 0 at
@@ -18,12 +19,7 @@ typedef struct {
     f32 a, b, c, d;
 } Plane;
 
-typedef struct {
-    char pad[0x200];
-    f32 x, y, z;
-} Pos;
-
-s32 func_09C3D920_game_sub(Unk09D1A060 *unused, f32 *out, Plane *pl, Pos *pos, s32 *cnt) {
+s32 func_09C3D920_game_sub(Unk09D1A060 *unused, f32 *out, Plane *pl, UnkObj_A *pos, s32 *cnt) {
     f32 num, den;
 
     if (*cnt < 0x1500) {
@@ -33,7 +29,7 @@ s32 func_09C3D920_game_sub(Unk09D1A060 *unused, f32 *out, Plane *pl, Pos *pos, s
         *cnt = 0;
     }
     den = pl->a * pl->a + pl->b * pl->b + pl->c * pl->c;
-    num = pl->a * pos->x + pl->b * (pos->y - 0.4f * ((f32)*cnt / 10000.0f)) + pl->c * pos->z + pl->d;
+    num = pl->a * pos->unk200 + pl->b * (pos->unk204 - 0.4f * ((f32)*cnt / 10000.0f)) + pl->c * pos->unk208 + pl->d;
     out[0] = -(pl->a * num / den);
     out[1] = -(pl->b * num / den);
     out[2] = -(pl->c * num / den);

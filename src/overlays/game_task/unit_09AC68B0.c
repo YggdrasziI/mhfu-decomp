@@ -14,15 +14,15 @@ typedef float f32;
 extern Unk09D1A060 *D_09D1A060;
 
 extern void func_08865934(UnkObj_A *);
-extern void func_08865A2C(char *);
-extern void func_09AD7C88_game_task(char *);
-extern void func_09AD51E0_game_task(char *);
+extern void func_08865A2C(Unk09AC46B0 *);
+extern void func_09AD7C88_game_task(Unk09AC46B0 *);
+extern void func_09AD51E0_game_task(Unk09AC46B0 *);
 extern void func_09AD2960_game_task(char *);
-extern void func_09AD2DC0_game_task(char *);
-extern void func_09AC5200_game_task(char *);
+extern void func_09AD2DC0_game_task(Unk09AC46B0 *);
+extern void func_09AC5200_game_task(Unk09AC46B0 *);
 extern void func_09C416E0(UnkObj_A *, s32);
 extern void func_09C3ED98(Unk09D1A060 *, UnkObj_A *, char *, char *, char *, char *);
-extern void func_09ACD4B0_game_task(char *);
+extern void func_09ACD4B0_game_task(Unk09AC46B0 *);
 
 /* func_09AC68B0_game_task (game_task.ovl, ULES01213)
  *
@@ -32,8 +32,8 @@ extern void func_09ACD4B0_game_task(char *);
  */
 void func_09AC68B0_game_task(Unk09AC46B0 *o) {
     func_08865934((UnkObj_A *)o);
-    func_08865A2C((char *)o);
-    func_09AD7C88_game_task((char *)o);
+    func_08865A2C(o);
+    func_09AD7C88_game_task(o);
     o->unk210 = o->unk200;
     o->unk214 = o->unk204;
     o->unk218 = o->unk208;
@@ -48,18 +48,18 @@ void func_09AC68B0_game_task(Unk09AC46B0 *o) {
     o->unk1F0 = *(u16 *)&o->unk1F0;
     o->unk1F4 = *(u16 *)&o->unk1F4;
     o->unk1F8 = *(u16 *)&o->unk1F8;
-    func_09AD51E0_game_task((char *)o);
+    func_09AD51E0_game_task(o);
     func_09AD2960_game_task((char *)o);
-    func_09AD2DC0_game_task((char *)o);
+    func_09AD2DC0_game_task(o);
     o->unk94 = 2.0f * o->unk4B0;
     *(f32 *)((char *)o + 0xD4) = 2.0f * o->unk4B0;
     o->unk114 = 2.0f * o->unk4B0;
     o->unk154 = 2.0f * o->unk4B0;
-    func_09AC5200_game_task((char *)o);
+    func_09AC5200_game_task(o);
     func_09C416E0((UnkObj_A *)o, 0);
     func_09C3ED98(D_09D1A060, (UnkObj_A *)o, (char *)o + 0x200, (char *)o + 0x290, (char *)o + 0x2CC, (char *)o + 0x2A0);
     if (o->unk280 != 2 && o->unk280 != 4) {
         o->unk204 = o->unk2CC;
     }
-    func_09ACD4B0_game_task((char *)o);
+    func_09ACD4B0_game_task(o);
 }

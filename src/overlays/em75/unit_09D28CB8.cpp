@@ -55,30 +55,6 @@ typedef struct Sub {
     s32 turn; /* 0x54 */
 } Sub;
 
-typedef struct Obj {
-    char pad[0x80];
-    Ent ent[3];
-    char pad140[0x1D5 - 0x140];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x1F4 - 0x1D6];
-    s32 angle; /* 0x1F4 */
-    char pad1F8[0x200 - 0x1F8];
-    Vec pos; /* 0x200 */
-    char pad210[0x240 - 0x210];
-    Vec vel; /* 0x240 */
-    Vec acc; /* 0x250 */
-    char pad260[0x280 - 0x260];
-    u8 b280; /* 0x280 */
-    char pad281[0x410 - 0x281];
-    s32 flags410; /* 0x410 */
-    char pad414[0x5D0 - 0x414];
-    Vec target; /* 0x5D0 */
-    char pad5E0[0x76A - 0x5E0];
-    u16 goal; /* 0x76A */
-    char pad76C[0x790 - 0x76C];
-    Sub sub; /* 0x790 */
-} Obj;
-
 extern u8 func_08864408(f32, void *, s32);
 extern void func_08865E64(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
@@ -90,8 +66,8 @@ extern void func_09D29040_em75(f32 *, f32 *, f32);
 extern void func_09D290F0_em75(f32 *, f32 *, f32);
 extern void func_09D291B8_em75(f32 *, u16 *);
 
-static inline s32 is_set(Obj *p, s32 i) {
-    return (p->ent[i].flags & 1) ? 1 : 0;
+static inline s32 is_set(Unk09AC46B0 *p, s32 i) {
+    return (((Ent *)p->unk80)[i].flags & 1) ? 1 : 0;
 }
 
 static inline void vec_set(Vec *v, f32 x, f32 y, f32 z, f32 w) {
@@ -120,20 +96,20 @@ static inline void vec_xform(Mtx *mtx, Vec *v) {
     }
 }
 
-void func_09D28CB8_em75(Obj *p) {
+void func_09D28CB8_em75(Unk09AC46B0 *p) {
     Vec v;
     Mtx m;
     Ang ang;
     Vec rad;
-    Sub *sub = &p->sub;
+    Sub *sub = (Sub *)p->unk790;
 
-    switch (p->state) {
+    switch (p->unk1D5) {
     case 0:
-        p->state++;
-        p->b280 = 0;
-        p->flags410 &= ~2;
+        p->unk1D5++;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         ang.x = 0;
-        ang.y = p->angle;
+        ang.y = p->unk1F4;
         ang.z = 0;
         vec_set(&v, 0.0f, 0.0f, 1100.0f, 1.0f);
         func_09D291B8_em75(&rad.x, (u16 *)&ang);
@@ -142,10 +118,10 @@ void func_09D28CB8_em75(Obj *p) {
         func_09D29040_em75(m.m, m.m, rad.x);
         func_09D28F90_em75(m.m, m.m, rad.z);
         vec_xform(&m, &v);
-        v.x += p->pos.x;
-        v.z += p->pos.z;
-        p->goal = func_09AC8AF0((UnkObj_A *)p, &v, &p->target);
-        sub->turn = (p->goal - p->angle) & 0xFFFF;
+        v.x += p->unk200;
+        v.z += p->unk208;
+        p->unk76A = func_09AC8AF0((UnkObj_A *)p, &v, (Vec *)&p->unk5D0);
+        sub->turn = (p->unk76A - p->unk1F4) & 0xFFFF;
         if (sub->turn < 0x4000) {
             sub->turn = 0x4000;
         }
@@ -161,24 +137,24 @@ void func_09D28CB8_em75(Obj *p) {
         }
         sub->turn /= 53;
         sub->ang[0] = 0;
-        sub->ang[1] = p->angle;
+        sub->ang[1] = p->unk1F4;
         sub->ang[2] = 0;
-        p->vel.x = 0.0f;
-        p->vel.y = 0.0f;
-        p->vel.z = 22.0f;
+        p->unk240 = 0.0f;
+        p->unk244 = 0.0f;
+        p->unk248 = 22.0f;
         func_08865E64((UnkObj_A *)p);
-        p->acc.z = -0.16923077f;
+        p->unk258 = -0.16923077f;
         break;
     case 1:
-        if (p->ent[0].b3E == 0) {
-            if (func_08864408(106.0f, (char *)p->ent, 0) == 0) {
-                p->angle = (p->angle + sub->turn) & 0xFFFF;
+        if (p->unkBE == 0) {
+            if (func_08864408(106.0f, (char *)(Ent *)p->unk80, 0) == 0) {
+                p->unk1F4 = (p->unk1F4 + sub->turn) & 0xFFFF;
             }
-            if (p->vel.z > 0.0f) {
+            if (p->unk248 > 0.0f) {
                 func_09AC8DE0((UnkObj_A *)p, sub->ang);
             }
             if (!is_set(p, 0)) {
-                p->state++;
+                p->unk1D5++;
                 func_09D26158_em75((Unk09AC46B0 *)p, 1, 0);
             }
         }
@@ -774,42 +750,26 @@ void func_09D29AD8_em75(Unk09AC46B0 *o, s8 arg1) {
 /* func_09D29D10_em75: state machine on the byte at +0x1D5 (states 0 to 3)
  * with a timer at +0x414. */
 
-typedef struct Obj_09D29D10 {
-    char pad000[0x80 - 0x0];
-    char anim80[4]; /* 0x80 */
-    char pad084[0xBC - 0x84];
-    u16 flagsBC; /* 0xBC */
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x1E8 - 0x1D6];
-    u8 kind1E8; /* 0x1E8 */
-    char pad1E9[0x280 - 0x1E9];
-    u8 b280; /* 0x280 */
-    char pad281[0x410 - 0x281];
-    s32 flags410; /* 0x410 */
-    s32 timer414; /* 0x414 */
-} Obj_09D29D10;
-
 extern void func_09D1ED70_em75(void *, u8);
 
-void func_09D29D10_em75(Obj_09D29D10 *o) {
-    switch (o->state) {
+void func_09D29D10_em75(Unk09AC46B0 *o) {
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 1;
-        o->flags410 &= ~2;
+        o->unk1D5++;
+        o->unk280 = 1;
+        o->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)o, 0x5C, 0, 0);
-        o->timer414 = 0x1E;
+        o->unk414 = 0x1E;
         break;
     case 1:
         if ((D_089CC438->unk1C & 7) == 0) {
             func_08812F90(D_089CBBE4, 5, (UnkObj_A *)o);
             func_09D36B58_em75((UnkObj_A *)o, 0x3C, 0x21);
         }
-        if (--o->timer414 <= 0) {
-            o->state++;
+        if (--o->unk414 <= 0) {
+            o->unk1D5++;
             func_09AC5228((UnkObj_A *)o, 0x5D, 0, 0);
-            if (o->kind1E8 == 0x4C) {
+            if (o->unk1E8 == 0x4C) {
                 func_09D1ED70_em75(o, 0);
             } else {
                 func_09D1ED70_em75(o, 1);
@@ -817,14 +777,14 @@ void func_09D29D10_em75(Obj_09D29D10 *o) {
         }
         break;
     case 2:
-        if (func_08864348(100.0f, o->anim80, 0)) {
-            o->state++;
-            o->b280 = 0;
+        if (func_08864348(100.0f, (char *)o->unk80, 0)) {
+            o->unk1D5++;
+            o->unk280 = 0;
         }
     case 3:
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
-            o->state++;
-            o->b280 = 0;
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5++;
+            o->unk280 = 0;
             func_09D26158_em75((Unk09AC46B0 *)o, 0, 0);
         }
         break;
@@ -889,34 +849,23 @@ void func_09D29E90_em75(Unk09AC46B0 *o) {
 
 /* func_09D2A080_em75: state machine on the byte at +0x1D5 (states 0 to 2). */
 
-typedef struct Obj_09D2A080 {
-    char pad000[0xBC - 0x0];
-    u16 flagsBC; /* 0xBC */
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x280 - 0x1D6];
-    u8 b280; /* 0x280 */
-    char pad281[0x410 - 0x281];
-    s32 flags410; /* 0x410 */
-} Obj_09D2A080;
-
 extern void func_08884CD4(Unk08A62D8C *);
 
-void func_09D2A080_em75(Obj_09D2A080 *o) {
-    switch (o->state) {
+void func_09D2A080_em75(Unk09AC46B0 *o) {
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 0;
-        o->flags410 &= ~2;
+        o->unk1D5++;
+        o->unk280 = 0;
+        o->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)o, 0x5A, 0, 0);
         break;
     case 1:
-        o->state++;
+        o->unk1D5++;
         func_09D1ED70_em75(o, 2);
     case 2:
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
-            o->state++;
-            o->b280 = 0;
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5++;
+            o->unk280 = 0;
             func_09D26158_em75((Unk09AC46B0 *)o, 0, 0);
             func_08884CD4(D_08A62D8C);
         }
@@ -937,61 +886,46 @@ typedef struct Sub_09D2A140 {
     s32 w54; /* 0x54 */
 } Sub_09D2A140;
 
-typedef struct Obj_09D2A140 {
-    char pad000[0x80 - 0x0];
-    char anim80[4]; /* 0x80 */
-    char pad084[0xBC - 0x84];
-    u16 flagsBC; /* 0xBC */
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x280 - 0x1D6];
-    u8 b280; /* 0x280 */
-    char pad281[0x410 - 0x281];
-    s32 flags410; /* 0x410 */
-    char pad414[0x790 - 0x414];
-    Sub_09D2A140 sub; /* 0x790 */
-} Obj_09D2A140;
-
-extern void func_09D3D260_em75(void *, s32);
+extern void func_09D3D260_em75(Unk09AC46B0 *, s32);
 extern s32 func_09D3D538_em75(UnkObj_A *);
 extern void func_09D26230_em75(Unk09AC46B0 *, u8);
 
-void func_09D2A140_em75(Obj_09D2A140 *o, u8 skip) {
-    Sub_09D2A140 *sub = &o->sub;
+void func_09D2A140_em75(Unk09AC46B0 *o, u8 skip) {
+    Sub_09D2A140 *sub = (Sub_09D2A140 *)o->unk790;
 
-    switch (o->state) {
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 0;
-        o->flags410 &= ~2;
+        o->unk1D5++;
+        o->unk280 = 0;
+        o->unk410 &= ~2;
         if (skip == 0) {
             func_09AC5228((UnkObj_A *)o, 0x1F, 0, 0);
         } else {
-            o->state++;
+            o->unk1D5++;
             func_09AC5228((UnkObj_A *)o, 0x12, 0, 0);
             func_09D3D260_em75(o, 3);
             sub->b18 = 0;
         }
         break;
     case 1:
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
-            o->state++;
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5++;
             func_09AC5228((UnkObj_A *)o, 0x12, 0, 0);
             func_09D3D260_em75(o, 3);
             sub->b18 = 0;
         }
         break;
     case 2:
-        if (func_08864348(60.0f, o->anim80, 0)) {
-            o->state++;
-            o->b280 = 2;
+        if (func_08864348(60.0f, (char *)o->unk80, 0)) {
+            o->unk1D5++;
+            o->unk280 = 2;
             func_09D3D538_em75((UnkObj_A *)o);
         }
         break;
     case 3:
         func_09D3D538_em75((UnkObj_A *)o);
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
-            o->state++;
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5++;
             func_09D26230_em75((Unk09AC46B0 *)o, 0);
         }
         break;
@@ -1212,39 +1146,26 @@ typedef struct Ent_09D2A8C0 {
     char pad2[2];
 } Ent_09D2A8C0;
 
-typedef struct Obj_09D2A8C0 {
-    char pad[0x80];
-    Ent_09D2A8C0 ent[3];
-    char pad2[0x1D5 - 0x140];
-    u8 state;
-    char pad3[0x280 - 0x1D6];
-    u8 b280;
-    char pad4[0x410 - 0x281];
-    s32 flags410;
-    char pad5[0x6DB - 0x414];
-    u8 b6DB;
-} Obj_09D2A8C0;
-
-static inline s32 is_set_09D2A8C0(Obj_09D2A8C0 *p, s32 i) {
-    return (p->ent[i].flags & 1) ? 1 : 0;
+static inline s32 is_set_09D2A8C0(Unk09AC46B0 *p, s32 i) {
+    return (((Ent_09D2A8C0 *)p->unk80)[i].flags & 1) ? 1 : 0;
 }
 
-void func_09D2A8C0_em75(Obj_09D2A8C0 *p) {
-    switch (p->state) {
+void func_09D2A8C0_em75(Unk09AC46B0 *p) {
+    switch (p->unk1D5) {
     case 0:
-        p->state++;
-        p->b280 = 4;
-        p->flags410 &= ~2;
+        p->unk1D5++;
+        p->unk280 = 4;
+        p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 1, 0, 0);
         break;
     case 1:
         if (is_set_09D2A8C0(p, 0)) {
             break;
         }
-        p->state++;
+        p->unk1D5++;
     case 2:
-        if (p->b6DB ? 1 : 0) {
-            p->state++;
+        if (p->unk6DB ? 1 : 0) {
+            p->unk1D5++;
             func_09D26230_em75((Unk09AC46B0 *)p, 2);
         }
         break;
@@ -1305,7 +1226,7 @@ extern void func_09ACFC00(Unk09AC46B0 *, void *);
 extern s32 func_09C40040(u16, void *);
 extern void func_09ACFE38(Unk09AC46B0 *);
 extern void func_08844390(Unk089CBBEC *, Unk09AC46B0 *);
-extern void func_09AB9070(UnkObj_A *, void *);
+extern void func_09AB9070(Unk09AC46B0 *, void *);
 
 void func_09D2AB60_em75(Unk09AC46B0 *p) {
     char *s = p->unk790;
@@ -1339,7 +1260,7 @@ void func_09D2AB60_em75(Unk09AC46B0 *p) {
             p->unk248 = 50.0f;
             func_09AC5228((UnkObj_A *)p, 0x17, 0, 0);
             *(u8 *)(s + 0x18) = 1;
-            func_09D3D260_em75((char *)p, 7);
+            func_09D3D260_em75(p, 7);
         }
         break;
     case 2:
@@ -1376,7 +1297,7 @@ void func_09D2AB60_em75(Unk09AC46B0 *p) {
             if (p->unk6DB != 0) {
                 p->unk504 = p->unk2E0 = p->unk540;
                 p->unk506 = 3;
-                func_09AB9070((UnkObj_A *)p, (Vec *)&p->unk5D0);
+                func_09AB9070(p, (Vec *)&p->unk5D0);
             }
             ((Unk09AC46B0 *)(UnkObj_A *)p)->vfunc_88(2, 0xD, 1);
             func_08844390(D_089CBBEC, p);
@@ -1654,7 +1575,7 @@ void func_09D2B550_em75(Unk09AC46B0 *p) {
             if (p->unk6DB != 0) {
                 p->unk504 = p->unk2E0 = p->unk540;
                 p->unk506 = 3;
-                func_09AB9070((UnkObj_A *)p, (Vec *)&p->unk5D0);
+                func_09AB9070(p, (Vec *)&p->unk5D0);
             }
             ((Unk09AC46B0 *)(UnkObj_A *)p)->vfunc_88(2, 0xD, 1);
             func_08844390(D_089CBBEC, p);
@@ -1780,7 +1701,7 @@ void func_09D2BC08_em75(Unk09AC46B0 *p) {
         ((char *)p)[0x280] = 2;
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x5A, 0, 0);
-        func_09D3D260_em75((char *)p, 4);
+        func_09D3D260_em75(p, 4);
         q[0x18] = 0;
         break;
     case 1:
@@ -1838,7 +1759,7 @@ void func_09D2BDB8_em75(Unk09AC46B0 *p) {
             p->unk1D7 = 0;
             p->unk248 = 50.0f;
             func_09AC5228((UnkObj_A *)p, 0x17, 0, 0);
-            func_09D3D260_em75((char *)p, 7);
+            func_09D3D260_em75(p, 7);
         } else {
             p->unk1D7 = 1;
             if (p->unk324 != 0x3FF && p->unk324 != 0x3F6) {
@@ -1885,7 +1806,7 @@ void func_09D2C000_em75(Unk09AC46B0 *p) {
         ((char *)p)[0x280] = 2;
         p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x5A, 0, 0);
-        func_09D3D260_em75((char *)p, 4);
+        func_09D3D260_em75(p, 4);
         q[0x18] = 0;
         break;
     case 1:
@@ -1929,7 +1850,7 @@ void func_09D2C168_em75(Unk09AC46B0 *p) {
     case 0:
         p->unk1D5 += 1;
         func_09AC5228((UnkObj_A *)p, 0x12, 0, 0x3C);
-        func_09D3D260_em75((char *)p, 2);
+        func_09D3D260_em75(p, 2);
         p->unk280 = 2;
         p->unk5F0 = 0;
         p->unk5F1 = 0;
@@ -2198,38 +2119,27 @@ typedef struct Ent_09D2CC10 {
     char pad2[2];
 } Ent_09D2CC10;
 
-typedef struct Obj_09D2CC10 {
-    char pad[0x80];
-    Ent_09D2CC10 ent[3];
-    char pad2[0x1D5 - 0x140];
-    u8 state;
-    char pad3[0x280 - 0x1D6];
-    u8 b280;
-    char pad4[0x410 - 0x281];
-    s32 flags410;
-} Obj_09D2CC10;
-
-static inline s32 is_set_09D2CC10(Obj_09D2CC10 *p, s32 i) {
-    return (p->ent[i].flags & 1) ? 1 : 0;
+static inline s32 is_set_09D2CC10(Unk09AC46B0 *p, s32 i) {
+    return (((Ent_09D2CC10 *)p->unk80)[i].flags & 1) ? 1 : 0;
 }
 
-void func_09D2CC10_em75(Obj_09D2CC10 *p) {
-    switch (p->state) {
+void func_09D2CC10_em75(Unk09AC46B0 *p) {
+    switch (p->unk1D5) {
     case 0:
-        p->state++;
-        p->b280 = 0;
-        p->flags410 &= ~2;
+        p->unk1D5++;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x2F, 0, 0);
         break;
     case 1:
         if (!is_set_09D2CC10(p, 0)) {
-            p->state++;
+            p->unk1D5++;
             func_09AC5228((UnkObj_A *)p, 0x30, 0, 0);
         }
         break;
     case 2:
         if (!is_set_09D2CC10(p, 0)) {
-            p->state++;
+            p->unk1D5++;
             func_09D26158_em75((Unk09AC46B0 *)p, 0, 0);
         }
         break;
@@ -2244,32 +2154,21 @@ typedef struct Ent_09D2CCD8 {
     char pad2[2];
 } Ent_09D2CCD8;
 
-typedef struct Obj_09D2CCD8 {
-    char pad[0x80];
-    Ent_09D2CCD8 ent[1];
-    char pad2[0x1D5 - 0xC0];
-    u8 state;
-    char pad3[0x280 - 0x1D6];
-    u8 b280;
-    char pad4[0x410 - 0x281];
-    s32 flags410;
-} Obj_09D2CCD8;
-
-static inline s32 is_set_09D2CCD8(Obj_09D2CCD8 *p, s32 i) {
-    return (p->ent[i].flags & 1) ? 1 : 0;
+static inline s32 is_set_09D2CCD8(Unk09AC46B0 *p, s32 i) {
+    return (((Ent_09D2CCD8 *)p->unk80)[i].flags & 1) ? 1 : 0;
 }
 
-void func_09D2CCD8_em75(Obj_09D2CCD8 *p) {
-    switch (p->state) {
+void func_09D2CCD8_em75(Unk09AC46B0 *p) {
+    switch (p->unk1D5) {
     case 0:
-        p->state++;
-        p->b280 = 0;
-        p->flags410 &= ~2;
+        p->unk1D5++;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x5E, 0, 0);
         break;
     case 1:
         if (!is_set_09D2CCD8(p, 0)) {
-            p->state++;
+            p->unk1D5++;
             func_09D26158_em75((Unk09AC46B0 *)p, 0, 0);
         }
         break;
@@ -2284,32 +2183,21 @@ typedef struct Ent_09D2CD60 {
     char pad2[2];
 } Ent_09D2CD60;
 
-typedef struct Obj_09D2CD60 {
-    char pad[0x80];
-    Ent_09D2CD60 ent[1];
-    char pad2[0x1D5 - 0xC0];
-    u8 state;
-    char pad3[0x280 - 0x1D6];
-    u8 b280;
-    char pad4[0x410 - 0x281];
-    s32 flags410;
-} Obj_09D2CD60;
-
-static inline s32 is_set_09D2CD60(Obj_09D2CD60 *p, s32 i) {
-    return (p->ent[i].flags & 1) ? 1 : 0;
+static inline s32 is_set_09D2CD60(Unk09AC46B0 *p, s32 i) {
+    return (((Ent_09D2CD60 *)p->unk80)[i].flags & 1) ? 1 : 0;
 }
 
-void func_09D2CD60_em75(Obj_09D2CD60 *p) {
-    switch (p->state) {
+void func_09D2CD60_em75(Unk09AC46B0 *p) {
+    switch (p->unk1D5) {
     case 0:
-        p->state++;
-        p->b280 = 0;
-        p->flags410 &= ~2;
+        p->unk1D5++;
+        p->unk280 = 0;
+        p->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)p, 0x63, 0, 0);
         break;
     case 1:
         if (!is_set_09D2CD60(p, 0)) {
-            p->state++;
+            p->unk1D5++;
             func_09D26158_em75((Unk09AC46B0 *)p, 0, 0);
         }
         break;

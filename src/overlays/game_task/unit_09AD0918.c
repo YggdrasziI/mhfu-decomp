@@ -7,22 +7,22 @@
 /* func_09AD0918_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09ACC640_game_task(UnkObj_A *p);
-extern void func_09ACC558_game_task(UnkObj_A *p);
-extern void func_09ACC7B8_game_task(UnkObj_A *p);
-extern void func_09ACC930_game_task(UnkObj_A *p);
+extern void func_09ACC640_game_task(Unk09AC46B0 *p);
+extern void func_09ACC558_game_task(Unk09AC46B0 *p);
+extern void func_09ACC7B8_game_task(Unk09AC46B0 *p);
+extern void func_09ACC930_game_task(Unk09AC46B0 *p);
 
 void func_09AD0918_game_task(UnkObj_A *p) {
     if (p->unk521 == 1) {
-        func_09ACC640_game_task(p);
+        func_09ACC640_game_task((Unk09AC46B0 *)p);
     }
     if (p->unk521 == 2) {
-        func_09ACC558_game_task(p);
+        func_09ACC558_game_task((Unk09AC46B0 *)p);
     }
     if (p->unk522 & 0x8) {
-        func_09ACC7B8_game_task(p);
+        func_09ACC7B8_game_task((Unk09AC46B0 *)p);
     }
     if (p->unk522 & 0x10) {
-        func_09ACC930_game_task(p);
+        func_09ACC930_game_task((Unk09AC46B0 *)p);
     }
 }

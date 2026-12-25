@@ -3,19 +3,13 @@
  * Bounds (hypothesis): one function, func_09A87428_game_task.
  */
 
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    u8 pad0[0x1E8];
-    u8 unk1E8;
-    u8 pad1E9[0x298 - 0x1E9];
-    u8 unk298;
-    u8 unk299;
-} Obj09A87428;
-
-u8 func_09A87428_game_task(s32 arg0, Obj09A87428 *p) {
+u8 func_09A87428_game_task(s32 arg0, UnkObj_A *p) {
     u8 t = p->unk1E8;
     u8 ret = 0;
 

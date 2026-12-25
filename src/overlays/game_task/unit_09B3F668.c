@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 void func_09B3E118_game_task(Unk09AC46B0 *o);
 void func_09B3E440_game_task(Unk09AC46B0 *o);
-void func_09B3E608_game_task(char *o);
+void func_09B3E608_game_task(Unk09AC46B0 *o);
 void func_09B3E918_game_task(Unk09AC46B0 *o);
 void func_09B3EA78_game_task(Unk09AC46B0 *o);
 void func_09B3EDF8_game_task(Unk09AC46B0 *o, s32 a1);
@@ -30,7 +30,7 @@ void func_09B3F668_game_task(Unk09AC46B0 *o) {
         func_09B3E440_game_task((Unk09AC46B0 *)(char *)o);
         break;
     case 2:
-        func_09B3E608_game_task((char *)o);
+        func_09B3E608_game_task(o);
         break;
     case 3:
         func_09B3E918_game_task((Unk09AC46B0 *)(char *)o);

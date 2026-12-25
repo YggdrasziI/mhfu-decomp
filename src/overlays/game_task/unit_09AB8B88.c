@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): one function, func_09AB8B88_game_task.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-extern u8 *func_09AB7628_game_task(char *, u8 *, s32, s32);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *, u8 *, s32, s32);
 
-u8 *func_09AB8B88_game_task(char *arg0, u8 *p) {
+u8 *func_09AB8B88_game_task(Unk09AC46B0 *arg0, u8 *p) {
     u8 *r;
     u16 count;
     u16 limit;
@@ -28,7 +29,7 @@ u8 *func_09AB8B88_game_task(char *arg0, u8 *p) {
         }
         sum = 0;
         i = 0;
-        limit = (*(u16 *)(arg0 + 0x322) >> shift) & 0x1F;
+        limit = (arg0->unk322 >> shift) & 0x1F;
         if (count > 0) {
             do {
                 r = func_09AB7628_game_task(arg0, p, 0x80, 0xFF);

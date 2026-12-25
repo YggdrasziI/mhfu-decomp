@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A68600_game_task.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -13,26 +14,26 @@ typedef float f32;
 #define W(o, off) (*(s32 *)((char *)(o) + (off)))
 #define F(o, off) (*(f32 *)((char *)(o) + (off)))
 
-void func_09A68600_game_task(void *p) {
-    W(p, 0x1D4) = 0;
-    W(p, 0x614) &= ~0x180;
-    H(p, 0x45C) = 0;
-    W(p, 0x3F4) = 0;
-    B(p, 0x426) = 0;
-    B(p, 0x427) = 0;
-    W(p, 0x288) &= 0x100;
-    W(p, 0x28C) = 0;
-    H(p, 0x45E) = 0;
-    H(p, 0x35E) = 0;
-    W(p, 0x414) = 0;
-    B(p, 0x282) = 0;
-    W(p, 0x410) &= ~2;
-    W(p, 0x614) &= ~0x800;
-    if (B(p, 0x1E8) != 9) {
-        H(p, 0x672) = 0;
+void func_09A68600_game_task(Unk09A652A0 *p) {
+    W((void *)p, 0x1D4) = 0;
+    p->unk614 &= ~0x180;
+    H((void *)p, 0x45C) = 0;
+    p->unk3F4 = 0;
+    p->unk426 = 0;
+    p->unk427 = 0;
+    p->unk288 &= 0x100;
+    p->unk28C = 0;
+    H((void *)p, 0x45E) = 0;
+    p->unk35E = 0;
+    p->unk414 = 0;
+    p->unk282 = 0;
+    p->unk410 &= ~2;
+    p->unk614 &= ~0x800;
+    if (p->unk1E8 != 9) {
+        H((void *)p, 0x672) = 0;
     }
-    H(p, 0x1138) = 0;
-    F(p, 0x94) = 2.0f;
-    F(p, 0xD4) = 2.0f;
-    F(p, 0x69C) = 1.0f;
+    H((void *)p, 0x1138) = 0;
+    p->unk94 = 2.0f;
+    F((void *)p, 0xD4) = 2.0f;
+    p->unk69C = 1.0f;
 }
