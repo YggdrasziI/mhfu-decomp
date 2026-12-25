@@ -30,7 +30,7 @@ extern Unk089CC438 *D_089CC438;
 extern u16 func_0885ACA8(Unk08A62C50 *, u16, s16);
 extern s16 func_0885B9E0(Unk08A62C50 *, u16, s16);
 extern void func_088D893C(s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09A93F80_lobby_task(Unk09B22D70_12B58 *arg0) {
     arg0->unk8 = ((Ent *)&arg0->unk10)[arg0->unk2].id;

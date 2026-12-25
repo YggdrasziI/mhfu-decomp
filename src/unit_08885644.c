@@ -11,12 +11,12 @@ typedef unsigned char u8;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D84 *D_08A62D84;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08880384(Unk08A62D84 *, s32, s32);
 extern void func_088803C4(Unk08A62D84 *, u16, u16, s16);
 
 void func_08885644(Unk08A62D8C *arg0, s32 arg1, s32 arg2) {
-    UnkObj_A *p;
+    Unk088CE05C *p;
     s32 i;
 
     p = func_088DCEBC(D_09A4F0C4, 1);

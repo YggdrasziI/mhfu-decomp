@@ -217,7 +217,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_0883095C(Unk089CBBEC *, char *, s32, s32, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);

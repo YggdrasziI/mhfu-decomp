@@ -39,7 +39,7 @@ extern Unk09B23A98 *D_09B23A98;
 extern Unk09B22D70 *D_09B22D70;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09CFB898 *D_09CFB898_game_sub;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_09C27418_game_sub(Unk09CFBBC8 *);
 extern void func_09ADC3C8(Unk09B23A98 *);
@@ -54,7 +54,7 @@ extern void func_09ADBB50(Unk09B23A98 *, u16);
 static inline u8 busy(void) { s32 x = D_089CC01C->unk1C; if (x == 0 || x == 3) return 0; return 1; }
 
 void func_09C1FBD0_game_sub(Unk09CFBBC8 *arg0) {
-    UnkObj_A *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk088CE05C *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (arg0->unk151) {
     case 0:

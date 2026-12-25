@@ -14,7 +14,7 @@ typedef float f32;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern void func_088DB534(Unk09A4F0C4 *, u8);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 
 void func_09A6B390_arcade_task(char *arg0) {

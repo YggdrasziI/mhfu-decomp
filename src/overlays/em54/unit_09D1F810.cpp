@@ -3696,7 +3696,7 @@ void func_09D261E0_em54(char *p, s32 flag) {
 
 /* ---- unit_09D263D8 ---- */
 extern s32 func_08866284(UnkObj_A *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09CB04D0(void *a, char *ent);
 extern void func_09D2E338_em54(char *);

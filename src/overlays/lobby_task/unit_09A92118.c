@@ -30,7 +30,7 @@ extern Unk08A62C50 *D_08A62C50;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A92408_lobby_task(Unk09B22D70_12BB0 *, s32);
 extern u16 func_0885ACA8(Unk08A62C50 *, u16, s16);
 extern void func_088D893C(char *);
@@ -39,7 +39,7 @@ extern void func_09A92CF8_lobby_task(Unk09B22D70_12BB0 *, u16, u16, u16);
 
 void func_09A92118_lobby_task(Unk09B22D70_12BB0 *o) {
     u8 slot;
-    UnkObj_A *pl;
+    Unk088CE05C *pl;
     u16 id;
     u16 fromBag;
     u16 fromBox;

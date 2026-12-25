@@ -45,7 +45,7 @@ extern void func_0889A008(Unk09A0B544 *);
 extern void func_088BA760(Unk09A44C60 *, s32, s32);
 extern s32 func_088BEEC0(Unk09A44C60 *);
 extern s32 func_088DA1B0(char *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
@@ -90,7 +90,7 @@ static inline s32 busy(Unk09A0B544 *p) { return p->unk12C0 != 0; }
 
 void func_09A862D0_lobby_task(Unk09B23820 *o) {
     Unk09B22D70 *m = D_09B22D70_lobby_task;
-    UnkObj_A *player = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk088CE05C *player = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     char *work = *(char **)((char *)player + 0x2F4);
 
     switch (o->unk66) {

@@ -22,7 +22,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern f32 D_08938A7C[];
 extern f32 D_0893887C[];
 extern f32 D_08938880[];
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0883D274(Unk089CBBEC *);
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
 extern u8 func_08829674(Unk089CBBEC *);

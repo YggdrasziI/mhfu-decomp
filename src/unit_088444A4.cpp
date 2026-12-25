@@ -15,7 +15,7 @@ typedef int s32;
 
 extern "C" {
 extern u8 func_088D6AC8(UnkObj_A *, s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088DA150(char *, short);
 extern Unk09A4F0C4 *D_09A4F0C4;
 void func_088444A4(Unk089CBBEC *arg0, Unk09A652A0 *arg1);
@@ -23,7 +23,7 @@ void func_088444A4(Unk089CBBEC *arg0, Unk09A652A0 *arg1);
 
 void func_088444A4(Unk089CBBEC *arg0, Unk09A652A0 *arg1) {
     u8 v;
-    UnkObj_A *e;
+    Unk088CE05C *e;
 
     arg0->unk5E7 = 0;
     v = func_088D6AC8(arg1, 0x39);

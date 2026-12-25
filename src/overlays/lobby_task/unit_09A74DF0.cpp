@@ -48,7 +48,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
@@ -93,7 +93,7 @@ static inline u8 busy(void) {
 
 extern "C" void func_09A74DF0_lobby_task(Unk09A0FDC4 *arg0) {
     f32 fov;
-    UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk088CE05C *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (STATE(arg0)) {
     case 0:

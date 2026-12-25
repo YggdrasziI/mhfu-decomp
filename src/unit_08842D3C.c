@@ -34,7 +34,7 @@ extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 
 void func_08842D3C(Unk089CBBEC *arg0) {
     char text[0x10];
-    UnkObj_A *p = arg0->unk530;
+    Unk088CE05C *p = arg0->unk530;
 
     if (p->unk5F6 != 0xFF) {
         Slot *slot = func_08856884(D_089CC438, 0) + p->unk5F6;

@@ -27,7 +27,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Item18 D_0899D198[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Unk08A62CB4_10_18 *func_08856884(Unk089CC438 *, s32);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 s32 func_08874AB0(Unk08A62CB4 *arg0);
@@ -37,7 +37,7 @@ s32 func_08874AB0(Unk08A62CB4 *arg0) {
     Unk08A62CB4_10_18 *r;
     Unk08A62CB4_10_18 *p;
     s32 j;
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
     s32 i;
     Unk08A62CB4_10_18 *q;
     Unk08A62CB4_10_18 *t;

@@ -35,7 +35,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A62C58 *D_08A62C58;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DB068(Unk09A4F0C4 *);
 extern void func_088DB0A0(Unk09A4F0C4 *);
 extern void func_088DB338(Unk09A4F0C4 *);

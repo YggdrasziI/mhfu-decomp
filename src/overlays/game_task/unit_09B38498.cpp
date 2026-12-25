@@ -37,7 +37,7 @@ void func_09B31A10_game_task(Unk09AC46B0 *o, s32 a1, s32 a2);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_08864348(f32, UnkObj_A_80 *, s32);
 void func_09B653C8_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
-UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 void func_09B38708_game_task(Unk09AC46B0 *o, Tgt *t);
 
 void func_09B38498_game_task(Unk09AC46B0 *o, s32 a1, s32 a2) {

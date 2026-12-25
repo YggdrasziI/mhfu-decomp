@@ -57,7 +57,7 @@ static inline void vec_tfm_pt(Vec *dst, Vec *src, Mtx *mtx) {
 void func_0888B6AC(s32 arg0, Vec *arg1, char *arg2, Vec *arg3) {
     Vec t;
     Vec v;
-    UnkObj_A *pl = D_089CBBE4->unkA84;
+    Unk088CE05C *pl = D_089CBBE4->unkA84;
 
     switch (*(u8 *)(arg2 + 4)) {
     case 0:

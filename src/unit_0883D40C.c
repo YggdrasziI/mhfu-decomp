@@ -15,7 +15,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void memcpy(void *, void *, s32);
 extern int func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);

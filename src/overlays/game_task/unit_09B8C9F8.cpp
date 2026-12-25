@@ -86,7 +86,7 @@ extern f32 D_09C060E8_game_task;
 extern F2 D_09C060F0_game_task;
 extern f32 D_09C060F8_game_task;
 extern s32 __ptmf_test(f32 *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern char *func_09B66C68_game_task(Unk09C18FD0 *);
 extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
@@ -526,7 +526,7 @@ void func_09B8CFE8_game_task(char *o) {
     Vec v;
     Row *row;
     char *hit;
-    UnkObj_A *e;
+    Unk088CE05C *e;
     Var *var;
     Mtx *m;
     char *n;

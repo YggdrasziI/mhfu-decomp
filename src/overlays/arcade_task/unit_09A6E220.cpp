@@ -24,7 +24,7 @@ public:
 
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09A6E220_arcade_task(char *self, s32 arg1) {
     Work *w;

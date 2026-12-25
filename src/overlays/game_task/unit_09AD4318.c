@@ -185,7 +185,7 @@ static inline void vec_set(Vec *v, f32 x, f32 y, f32 z) {
 }
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 u8 func_09AD4318_game_task(Unk09AC46B0 *self, f32 range, f32 height, u16 ang) {
     f32 best;

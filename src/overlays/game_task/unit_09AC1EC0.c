@@ -11,14 +11,14 @@ typedef int s32;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 *func_09AB7628_game_task(Unk09AC46B0 *, u8 *, s32, s32);
 extern u8 *func_09AB7758_game_task(Unk09AC46B0 *, u8 *);
 extern u8 *func_09AB8938_game_task(Unk09AC46B0 *, u8 *, s32);
 
 u8 *func_09AC1EC0_game_task(Unk09AC46B0 *arg0, u8 *arg1) {
     u8 id;
-    UnkObj_A *r;
+    Unk088CE05C *r;
 
     switch (*arg1++) {
     case 0:

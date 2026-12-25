@@ -19,7 +19,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern u16 **D_09CD3CF0[];
 extern u16 **D_09CE470C[];
 extern int func_08856D60(Unk089CC438 *o, u8 v);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline s32 func_sel(Unk08A62C7C *a0) {
     if (D_089CC438->unk480 != 0) {

@@ -55,7 +55,7 @@ extern char D_08A5C440[];
 extern void *memset(void *, int, unsigned int);
 extern void *memcpy(void *, const void *, unsigned int);
 extern u16 func_0884FB6C(Unk089CC438 *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088DA1B0(char *);
 extern s32 func_08898898(Unk09A0B540 *, s32);
 extern char *func_08898694(Unk09A0B540 *, s32, s32);
@@ -122,7 +122,7 @@ void func_09A8E188_lobby_task(Unk09B22D70_A780 *self) {
     u16 key;
     List *list;
     char *rec;
-    UnkObj_A *player;
+    Unk088CE05C *player;
     s32 i;
 
     list = (List *)(&D_09B22D70_lobby_task->unk2C);

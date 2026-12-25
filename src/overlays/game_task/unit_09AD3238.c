@@ -22,12 +22,12 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern u8 D_09BCCA8C_game_task[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09AD3238_game_task(Unk09AC46B0 *p) {
     u8 v;
     s8 i;
-    UnkObj_A *o;
+    Unk088CE05C *o;
 
     if (((Flags *)D_09BB89B0_game_task[p->unk1E8].unk5C)->b1 == 0) {
         return;

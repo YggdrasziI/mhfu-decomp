@@ -23,7 +23,7 @@ typedef struct Vec {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern "C" Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern "C" s32 *func_09AD2B18_game_task(UnkObj_A *, u8, s32);
 extern "C" void func_09AD29F8_game_task(Unk09AC46B0 *, s32, s32, u8);
 extern "C" s32 func_09AB9FC8_game_task(UnkObj_A *, u8, Vec *, s32);
@@ -70,7 +70,7 @@ extern "C" bool func_09AB38F0_game_task(Unk09C121B0 *self, char *arg) {
     s32 i;
     s32 found;
     char *e;
-    UnkObj_A *o;
+    Unk088CE05C *o;
     s32 *r;
     Vec v;
 

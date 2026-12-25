@@ -29,7 +29,7 @@ extern Unk09B23690 *D_09B23690_lobby_task;
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7D290_lobby_task(Unk09B23690 *);
 extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);

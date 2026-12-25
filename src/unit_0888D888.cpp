@@ -16,7 +16,7 @@ u8 func_0888D888(void);
 }
 
 u8 func_0888D888(void) {
-    UnkObj_A *p = D_089CBBE4->unkA84;
+    Unk088CE05C *p = D_089CBBE4->unkA84;
     u8 v;
 
     if (func_08865CB8(p, 0, 0x65) == 1 || func_08865CB8(p, 0, 0x66) == 1) {

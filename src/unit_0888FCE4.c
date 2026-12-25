@@ -13,7 +13,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 
 s32 func_0888FCE4(char *arg0) {
     char *s = arg0 + 0xA0;
-    UnkObj_A *p = D_089CBBE4->unkA84;
+    Unk088CE05C *p = D_089CBBE4->unkA84;
     unsigned int d;
 
     if (*(u8 *)(arg0 + 0x12D) != 0) {

@@ -11,13 +11,13 @@ typedef unsigned char u8;
 
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09B67338_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32);
 void func_09B67698_game_task(Unk09C18FD0_502C *o);
 }
 
 void func_09B67698_game_task(Unk09C18FD0_502C *o) {
-    UnkObj_A *owner;
+    Unk088CE05C *owner;
 
     if (o->unk64 != 0) {
         return;

@@ -153,7 +153,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70_12B94 *D_09B23940_lobby_task;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
 static inline void mtx_rot_y(Mtx *m, f32 a) {
@@ -230,7 +230,7 @@ static inline u8 playing(UnkObj_A *p) {
 void func_09AC4938_lobby_task(UnkObj_A *obj) {
     UnkObj_A *pl;
 
-    pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    pl = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (obj->unk1D5 >= 4 && D_09CFBBF0->unk8 == 4) {
         if (obj->unk1D5 == 4) {
             switch (D_09B23940_lobby_task->unk6) {

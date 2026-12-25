@@ -28,7 +28,7 @@ extern f32 D_09BF60A8_game_task[];
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_08873554(Unk08A62C7C *, char *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -50,7 +50,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 
 void func_09B52818_game_task(Unk09AC46B0 *self) {
     s32 i;
-    UnkObj_A *e;
+    Unk088CE05C *e;
 
     ((char *)self)[0x575] = 2;
     ((char *)self)[0x276] = 2;

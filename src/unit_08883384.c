@@ -36,7 +36,7 @@ extern s32 func_08813F04(Unk089CBBE4 *);
 extern s32 func_08813E90(Unk089CBBE4 *);
 extern s32 func_08813E20(Unk089CBBE4 *);
 extern s32 func_0887FBBC(Unk08A62D84 *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08865C88(UnkObj_A *, s32);
 
 static inline void vec_normalize(Vec *src, Vec *dst) {

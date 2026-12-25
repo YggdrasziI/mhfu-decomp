@@ -12,12 +12,12 @@ typedef signed char s8;
 typedef unsigned short u16;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_09ABFF18_game_task(Unk09AC46B0 *self, s32 arg1) {
     s8 i;
     s32 found;
-    UnkObj_A *p;
+    Unk088CE05C *p;
 
     found = 0;
     for (i = 0; i < 4; i++) {

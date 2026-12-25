@@ -18,11 +18,11 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern void *memset(void *, int, unsigned int);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09A7FF78_lobby_task(Unk09B23698 *o) {
     char *obj = (char *)o;
-    UnkObj_A *p;
+    Unk088CE05C *p;
 
     memset(&D_09B22D70_lobby_task->unk2C, 0, 0x14);
     *(u8 *)(obj + 0x21) = 0;

@@ -29,7 +29,7 @@ extern Unk09A0B544 *D_09A0B544;
 
 extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08814674(Unk089CBBE4 *, float *, float *);
 extern s32 func_088167F4(Unk089CBBE8 *, char *);
@@ -50,7 +50,7 @@ void func_08842628(Unk089CBBEC *arg0) {
     float in[4] __attribute__((aligned(16)));
     float out[4] __attribute__((aligned(16)));
     s32 i;
-    UnkObj_A *e;
+    Unk088CE05C *e;
     char *t;
     u16 w;
 

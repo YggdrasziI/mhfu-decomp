@@ -33,7 +33,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62D8C *D_08A62D8C;
 extern Ent D_09D64AF0_stage210[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
@@ -57,7 +57,7 @@ void func_09D63120_stage210(char *self) {
     f32 d;
     Vec best;
     f32 bestd;
-    UnkObj_A *ent;
+    Unk088CE05C *ent;
     Ent *e;
     s32 n;
     s32 i;

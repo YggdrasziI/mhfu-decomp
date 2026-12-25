@@ -159,7 +159,7 @@ static inline void vec_sub(Vec *b, Vec *a, Vec *dst) {
 void func_0888D36C(Obj *p) {
     Unk089CBBE4 *g = D_089CBBE4;
     Sub *s = &p->sub;
-    UnkObj_A *w;
+    Unk088CE05C *w;
     Vec v;
 
     if (s->b8B == 0x3C) {

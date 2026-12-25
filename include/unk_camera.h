@@ -96,7 +96,7 @@ typedef struct Unk089CBBE4 {
     /* 0xA80 */ unsigned char unkA80;
     /* 0xA81 */ signed char unkA81;
     char padA82[0x2];
-    /* 0xA84 */ UnkObj_A *unkA84; /* the character of the local player */
+    /* 0xA84 */ Unk088CE05C *unkA84; /* the character of the local player */
     /* 0xA88 */ unsigned char unkA88;
     /* 0xA89 */ unsigned char unkA89;
     /* 0xA8A */ signed char unkA8A;

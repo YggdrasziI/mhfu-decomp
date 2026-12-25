@@ -41,7 +41,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Ent D_09D63F60_stage046[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08813E20(Unk089CBBE4 *);
 extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, Vec *, s32);
 extern void func_088CA558(char *);
@@ -72,7 +72,7 @@ void func_09D63888_stage046(char *self) {
     Vec best;
     Vec pos;
     f32 bestd;
-    UnkObj_A *ent;
+    Unk088CE05C *ent;
     Unk089CC438_6A238 *q;
     Ent *e;
     s32 n;

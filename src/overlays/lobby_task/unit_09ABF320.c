@@ -171,7 +171,7 @@ typedef struct Point {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09A9F6B0_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern void func_09ABD0A0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
@@ -189,7 +189,7 @@ static inline s32 heading(Vec *p, Vec *q) {
 
 void func_09ABF320_lobby_task(UnkObj_A *o) {
     Unk09B22D70 *pl = D_09B22D70_lobby_task;
-    UnkObj_A *p;
+    Unk088CE05C *p;
     Vec pos;
     Point *path;
     Point *pt;

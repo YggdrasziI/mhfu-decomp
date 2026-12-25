@@ -42,7 +42,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A0B544 *D_09A0B544;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
@@ -68,7 +68,7 @@ static inline void data_copy(Data *d, Data *s) {
 }
 
 void func_09A7D598_lobby_task(Unk09B23690 *arg0) {
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
 
     switch (arg0->unk420) {
     case 0:

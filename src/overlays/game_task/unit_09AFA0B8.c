@@ -36,7 +36,7 @@ extern u8 D_089B5440[][6];
 extern char D_09C12330_game_task[];
 extern char D_09C12430_game_task[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_09A63198_game_task(Unk09A44C5C *, u16);

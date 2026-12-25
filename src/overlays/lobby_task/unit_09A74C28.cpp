@@ -30,7 +30,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Rec10 D_09B03870_lobby_task[];
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_088DA940(UnkObj_A *, Rec10 *);
 extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
@@ -56,7 +56,7 @@ extern "C" void func_09A74C28_lobby_task(Unk09A0FDC4 *arg0) {
         break;
     case 1:
         if (busy() == 0) {
-            UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            Unk088CE05C *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
             if (pl != 0) {
                 func_088DA940(pl, &D_09B03870_lobby_task[D_09B22D70_lobby_task->unk0 - 0x2F]);

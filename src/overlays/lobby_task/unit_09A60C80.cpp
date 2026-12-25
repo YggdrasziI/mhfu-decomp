@@ -39,7 +39,7 @@ extern void func_08867B34(Unk08A62C5C *, char *, u8);
 extern void func_08868778(Unk08A62C5C *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern char *func_088CE05C(Unk088CE05C *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);
 extern void func_09A7D2D8_lobby_task(Unk09B23690 *, u8, u16, u8);
 extern void func_09AB53C8_lobby_task(char *, u8, u8, u16, u8, u8, u8, u16);
@@ -62,7 +62,7 @@ static inline char *make(Unk08A62C5C *g, char *mem, s32 size, char *vt) {
 }
 
 extern "C" void func_09A60C80_lobby_task(Unk09B22D70_12B10 *arg0, u16 pad) {
-    UnkObj_A *q;
+    Unk088CE05C *q;
     s32 n;
 
     switch (arg0->unk38) {
@@ -107,7 +107,7 @@ extern "C" void func_09A60C80_lobby_task(Unk09B22D70_12B10 *arg0, u16 pad) {
             func_09AB53C8_lobby_task(((char *)arg0->unk34), 1, 2, (u16)n - 1,
                                      *(u8 *)((char *)q + 0x4E0), 1, 0, 0);
         } else {
-            func_09AB53C8_lobby_task(((char *)arg0->unk34), 1, 2, ((Unk088CE05C *)q)->unk532,
+            func_09AB53C8_lobby_task(((char *)arg0->unk34), 1, 2, (q)->unk532,
                                      *(u8 *)((char *)q + 0x4E0), 1, 0, 0);
         }
         func_09AB7428_lobby_task(((char *)arg0->unk34));

@@ -92,14 +92,14 @@ extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_0882FC50(Unk089CBBEC *, Box *, char *, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882F580(Unk089CBBEC *, Layout *, char *, s32, s32, s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void func_0883B53C(Unk089CBBEC *, s16, s16, s32, s32);
 extern u8 *func_0889C518(Unk09A0B544 *);
 extern s32 memcmp(void *, void *, s32);
 
 void func_088378A8(Unk089CBBEC *arg0, u32 arg1) {
-    UnkObj_A *p;
+    Unk088CE05C *p;
     Unk09A0B544 *q;
     s32 n;
     s32 i;

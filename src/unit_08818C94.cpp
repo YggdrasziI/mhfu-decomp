@@ -93,7 +93,7 @@ void func_08818C94(Unk089CBBEC *arg0, s32 arg1) {
     marks[1] = 0;
     marks[0] = 0;
     if (q == 0) {
-        UnkObj_A *o = arg0->unk530;
+        Unk088CE05C *o = arg0->unk530;
 
         if ((u8) func_088239FC(arg0) == 0 || (u8) func_0882A864(arg0, 0) == 0 || (u8) func_09A6E5A8((Unk09A652A0 *)o) == 1) {
             marks[1] = 10;

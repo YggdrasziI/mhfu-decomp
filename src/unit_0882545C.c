@@ -36,7 +36,7 @@ extern s32 D_0899D1A8[][6];
 extern u8 D_0893AA5C[][4];
 extern char D_08938668[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern int func_08879158(Unk08A62CB4 *);
 extern int func_088790F4(Unk08A62CB4 *);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);

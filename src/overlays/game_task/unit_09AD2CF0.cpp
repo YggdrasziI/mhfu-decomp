@@ -10,14 +10,14 @@ typedef unsigned char u8;
 
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08865C88(UnkObj_A *, s32);
 u8 func_09AD2CF0_game_task(UnkObj_A *a0, s32 a1);
 }
 
 u8 func_09AD2CF0_game_task(UnkObj_A *a0, s32 a1) {
     u8 r;
-    UnkObj_A *p;
+    Unk088CE05C *p;
 
     r = 0;
     p = func_088DCEBC(D_09A4F0C4, (u8)a1);

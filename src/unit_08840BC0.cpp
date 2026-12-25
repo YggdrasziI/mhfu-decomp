@@ -16,7 +16,7 @@ s32 func_08840BC0(Unk089CBBEC *arg0);
 }
 
 s32 func_08840BC0(Unk089CBBEC *arg0) {
-    UnkObj_A *temp_s0;
+    Unk088CE05C *temp_s0;
 
     temp_s0 = arg0->unk530;
     if (func_09A6DEC0(temp_s0) > 0) {

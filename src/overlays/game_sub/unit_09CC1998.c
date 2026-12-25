@@ -73,7 +73,7 @@ extern s32 func_088C6AC8(Unk09A4F060 *);
 extern f32 func_09CC2048_game_sub(f32, f32);
 extern f32 func_09CC2020_game_sub(f32);
 extern f32 func_08897D28(f32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline Mtx *cam_mtx(void) {
     return (Mtx *)D_089CBBE4->unkC80;
@@ -148,7 +148,7 @@ void func_09CC1998_game_sub(Obj *obj) {
     f32 dy;
     f32 tgt;
     f32 v;
-    UnkObj_A *r;
+    Unk088CE05C *r;
     Info *info;
 
     idx = func_088C6AC8(D_09A4F060);

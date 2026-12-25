@@ -84,7 +84,7 @@ typedef struct {
     char *ent;
 } Rec;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 extern s32 func_0882A864(Unk089CBBEC *, s32);
 extern void func_08890E08(Unk08A631A8 *, s8);

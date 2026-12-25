@@ -114,7 +114,7 @@ extern "C" void func_0883E4B8(Unk089CBBEC *p) {
         f.w = ((n >> 1) + 0x20) / 16 * 16;
         f.x = 0xF0 - (f.w >> 1);
         func_0882FC50(p, &f, func_0885151C(D_089CC438, D_089AC84C), 0xFF);
-        ((Unk088CE05C *)p->unk530)->unk614 &= ~1;
+        p->unk530->unk614 &= ~1;
     } else {
         lvl = p->unk593;
         if (lvl < 2) {

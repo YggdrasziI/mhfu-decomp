@@ -124,7 +124,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09CFBBC8 *D_09CFBBC8;
 extern void memcpy(void *, void *, s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088511B4(Unk089CC438 *, char *);
 extern void func_09C278F0(Unk09CFBBC8 *, void *, char *);
 extern void func_088B099C(Msg *);

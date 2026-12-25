@@ -41,7 +41,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09C366C0_game_sub(f32 *a, f32 *b, f32 r, f32 hi, f32 lo);
 extern f32 func_08897BF4(f32);
 
@@ -135,7 +135,7 @@ void func_09CBDA88_game_sub(char *o) {
     u16 ang;
     f32 lim;
     u16 u;
-    UnkObj_A *e;
+    Unk088CE05C *e;
 
     *(u16 *)(o + 0x38) = (*(u16 *)(o + 0x38) + 1) % 1024;
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

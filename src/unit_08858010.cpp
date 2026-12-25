@@ -15,7 +15,7 @@ typedef unsigned long long u64;
 
 extern "C" {
 extern char *func_08857C38(Unk089CC438 *arg0);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
@@ -45,7 +45,7 @@ u32 func_08858010(Unk089CC438 *arg0, char *arg1, s32 arg2) {
         r += 0x32;
     }
     {
-        UnkObj_A *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        Unk088CE05C *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         if (p != 0) {
             if (func_088D6A1C(p, 0xC1) == 1) {
                 r += 0x3C;

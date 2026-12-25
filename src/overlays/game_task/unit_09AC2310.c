@@ -19,7 +19,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_09AC2310_game_task(Unk09AC46B0 *self, s32 arg1) {
     u8 buf[4];

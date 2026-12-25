@@ -16,7 +16,7 @@ extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, u8);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, u8);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D27F4(UnkObj_A *);
 extern u8 func_09AD2CF0_game_task(UnkObj_A *, s32);
@@ -24,7 +24,7 @@ char *func_09AD2B18_game_task(UnkObj_A *self, u8 kind, s32 id);
 }
 
 char *func_09AD2B18_game_task(UnkObj_A *self, u8 kind, s32 id) {
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
     char *table;
 
     obj = func_088DCEBC(D_09A4F0C4, id);

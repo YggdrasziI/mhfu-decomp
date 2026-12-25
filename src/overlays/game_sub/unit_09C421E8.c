@@ -39,7 +39,7 @@ extern Unk09C121B0 *D_09C121B0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C18FD0 *D_09C18FD0;
 extern s32 func_09C45090_game_sub(s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09B67628(Unk09C18FD0_502C *, s32);
 extern s32 func_09C37950_game_sub(char *pos, Rec *d, Hit *out);
 extern s32 func_09C37AC0_game_sub(char *a, char *b, Rec *d, Hit *out);

@@ -100,7 +100,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_0884FAC4(Unk089CC438 *, s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08882B68(Unk08A62D8C *, s32);
 extern int strcpy(char *, char *);
 extern void func_088B96D8(Unk089CC434 *, s32, char *);

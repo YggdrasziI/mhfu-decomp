@@ -37,7 +37,7 @@ static inline bool check(char *obj) {
 }
 
 extern "C" void func_0888FBD4(char *arg0) {
-    UnkObj_A *obj = D_089CBBE4->unkA84;
+    Unk088CE05C *obj = D_089CBBE4->unkA84;
     Sub *p = (Sub *)(arg0 + 0xA0);
     s32 t;
     s8 r;

@@ -35,7 +35,7 @@ extern u16 D_089AC5A2;
 extern u16 D_089AC5A4;
 extern u16 D_089AC5B4;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0886CADC(char *);
 extern void func_088AB514(Unk09A1DAEC *, u8, Msg *);
 extern void func_0886E36C(char *);
@@ -61,7 +61,7 @@ static inline u8 isActive(u8 i) {
 }
 
 s32 func_0886B0E0(char *arg0) {
-    UnkObj_A *r;
+    Unk088CE05C *r;
     s32 i;
     Msg m;
 

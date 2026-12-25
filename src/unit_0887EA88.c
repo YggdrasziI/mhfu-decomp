@@ -14,10 +14,10 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern int memcpy(char *, char *, s32);
 extern void func_088D893C(s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_0887EA88(Unk08A62CB4 *arg0) {
-    UnkObj_A *temp_s2;
+    Unk088CE05C *temp_s2;
     char *temp_s0;
     Unk089CC438_4A0 *temp_s1;
 

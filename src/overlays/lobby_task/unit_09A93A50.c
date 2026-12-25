@@ -24,10 +24,10 @@ extern Unk089CC438 *D_089CC438;
 extern u16 func_0885ACA8(Unk08A62C50 *, u16, s16);
 extern s16 func_0885B9E0(Unk08A62C50 *, u16, s16);
 extern void func_088D893C(s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09A93A50_lobby_task(Unk09B22D70_12B94 *arg0) {
-    UnkObj_A *player = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk088CE05C *player = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     u16 id = arg0->unkC.unk0;
 
     if (arg0->unkC.unk2 > 0) {

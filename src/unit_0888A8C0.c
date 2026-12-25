@@ -134,7 +134,7 @@ static inline void vec_scale3(Vec *dst, Vec *src, float s) {
 
 void func_0888A8C0(Cam *arg0, State *arg1) {
     Unk089CBBE4 *g;
-    UnkObj_A *base;
+    Unk088CE05C *base;
     Cam *cam;
     s32 i;
     u8 state;

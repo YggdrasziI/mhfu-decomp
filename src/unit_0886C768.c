@@ -25,7 +25,7 @@ typedef struct {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s16 func_0886C768(Unk08A62C7C *arg0, u16 arg1, s32 arg2) {
     Obj *p;

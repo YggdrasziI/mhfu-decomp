@@ -220,7 +220,7 @@ extern void func_0886AB7C(Unk08A62C7C *, UnkObj_A *);
 extern void func_0886AD0C(Unk08A62C7C *, UnkObj_A *);
 extern void func_0886AD58(Unk08A62C7C *, UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AB9D50_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9E00_game_task(Mtx *, Mtx *, f32);
 extern void func_09AB9EB0_game_task(Mtx *, Mtx *, f32);

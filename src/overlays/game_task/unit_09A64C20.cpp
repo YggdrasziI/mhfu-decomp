@@ -22,7 +22,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088564F8(Unk089CC438 *);
 s32 func_09A64C20_game_task(s32 arg0);
 }

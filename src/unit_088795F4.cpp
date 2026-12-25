@@ -29,7 +29,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09CFBBC8 *D_09CFBBC8;
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 memcmp(void *, void *, s32);
 extern s32 func_08873488(Unk08A62C7C *);
 extern char *func_08857C38(Unk089CC438 *);
@@ -69,7 +69,7 @@ typedef struct {
 } Pl;
 
 extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
-    UnkObj_A *p;
+    Unk088CE05C *p;
     char *rec;
     char *ent;
     u32 add;

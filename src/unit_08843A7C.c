@@ -45,7 +45,7 @@ extern s32 func_088446CC(Unk089CBBEC *, u16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern u8 func_08844578(Unk089CBBEC *, UnkObj_A *);
 extern void func_08844744(Unk089CBBEC *, UnkObj_A *, f32, f32, f32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08844FC8(Unk089CBBEC *, s32, s32, f32, f32, f32);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
@@ -57,7 +57,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
 
 void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     s32 idx;
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
     s32 i;
     f32 ox;
     f32 oy;
@@ -75,7 +75,7 @@ void func_08843A7C(Unk089CBBEC *arg0, s16 arg1, s16 arg2, f32 scale) {
     f32 fy;
     char *q;
     s32 j;
-    UnkObj_A *o;
+    Unk088CE05C *o;
     f32 base;
 
     idx = D_089CC438->unk6AF10;

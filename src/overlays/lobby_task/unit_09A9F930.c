@@ -24,7 +24,7 @@ extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u16 func_08853ABC(Unk089CC438 *, u16, u16, u16);
 extern u16 func_0885ACA8(Unk08A62C50 *, u16, s16);
 extern void func_088D893C(s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 
 /* Gives arg2 items arg1: up to arg3 in the pouch, the rest in the box. */

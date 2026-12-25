@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62C50 *D_08A62C50;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_0885ACA8(Unk08A62C50 *, u16, s16);
 extern void func_088D893C(char *);
 extern s16 func_0885B9E0(Unk08A62C50 *, u16, s16);

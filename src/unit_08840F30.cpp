@@ -37,7 +37,7 @@ static inline float cos_vfpu(float x) {
 }
 
 u32 func_08840F30(Unk089CBBEC *arg0, s16 arg1) {
-    UnkObj_A *p;
+    Unk088CE05C *p;
     u32 col;
     s16 d;
     u8 k;

@@ -32,7 +32,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 extern Entry D_09D63700_stage082[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
@@ -49,7 +49,7 @@ static inline void sqrt_vfpu(f32 *px, f32 *pr) {
 }
 
 void func_09D63120_stage082(void *arg0) {
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
     Entry *e;
     f32 best;
     f32 dx;

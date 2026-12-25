@@ -77,7 +77,7 @@ extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_088B871C(Unk089CC434 *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09A6B100_arcade_task(char *);
 extern void func_09A6B390_arcade_task(char *);
 extern void func_09A6C770_arcade_task(char *, s16, s16);
@@ -115,7 +115,7 @@ static inline bool busy(void) {
 extern "C" void func_09A66C38_arcade_task(char *arg0) {
     char buf[0x20];
     Unk089CBBEC *ui;
-    UnkObj_A *ent;
+    Unk088CE05C *ent;
 
     if (func_09A6D818_arcade_task(arg0) != 0) {
         return;

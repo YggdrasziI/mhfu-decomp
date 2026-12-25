@@ -39,7 +39,7 @@ s32 sceWlanGetSwitchState(void);
 char *func_0885151C(Unk089CC438 *, u16);
 u8 func_088307BC(Unk089CBBEC *, char *);
 u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 void func_088DB534(Unk09A4F0C4 *, s32);
 void func_088DBE70(Unk09A4F0C4 *, s32);
 void func_08865D84(UnkObj_A *);
@@ -55,7 +55,7 @@ inline bool clearBit(u8 *f, u8 n) {
 
 void func_088ABE58(Unk09A1DAEC *l) {
     s32 i;
-    UnkObj_A *p;
+    Unk088CE05C *p;
     s32 r;
     u8 msg[8];
     u8 on;

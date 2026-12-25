@@ -32,7 +32,7 @@ typedef struct Vec {
 
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B52478_game_task(Unk09AC46B0 *);
 extern void func_09B52190_game_task(Unk09AC46B0 *);
@@ -88,7 +88,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
 
 void func_09B53670_game_task(Unk09AC46B0 *p, s8 kind) {
     Vec pos;
-    UnkObj_A *e;
+    Unk088CE05C *e;
     s32 diff;
     s32 abs;
     s32 step;

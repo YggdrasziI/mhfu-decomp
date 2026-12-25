@@ -93,7 +93,7 @@ extern Unk09D1A060 *D_09D1A060;
 
 extern void func_08865F24(Task *, Vec *, s16);
 extern char *func_0886421C(char *, int);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AD3DF8_game_task(Task *, Arg *);
 extern s32 func_09ADA6B0_game_task(Task *, Ent *);
 extern s32 func_09AB9FC8_game_task(Task *, u8, Vec *, s32);

@@ -60,7 +60,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -88,7 +88,7 @@ void func_09CCA9D0_game_sub(Obj *o) {
     Vec v;
     u32 flags;
     u8 found;
-    UnkObj_A *e;
+    Unk088CE05C *e;
     s32 i;
 
     if (o->t38 > 0) {

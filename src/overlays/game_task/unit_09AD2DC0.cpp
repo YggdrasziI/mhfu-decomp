@@ -23,7 +23,7 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s32 *D_09BCE2C0_game_task[];
 extern u16 D_09CE4808[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08865C88(UnkObj_A *, s32);
 extern s32 *func_09AD2B18_game_task(UnkObj_A *self, u8 k, u8 i);
 extern void func_09AD29F8_game_task(Unk09AC46B0 *self, s32 a, s32 b, u8 i);
@@ -32,7 +32,7 @@ void func_09AD2DC0_game_task(Unk09AC46B0 *self);
 
 void func_09AD2DC0_game_task(Unk09AC46B0 *self) {
     s32 *tbl;
-    UnkObj_A *e;
+    Unk088CE05C *e;
     s32 *r;
     s32 i;
     s32 bit;

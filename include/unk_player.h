@@ -8,7 +8,7 @@
  * + 0x48. Constructor func_088DAF18, destructor func_088DCEEC. */
 typedef struct Unk09A4F0C4 {
     /* 0x0 */ int unk0[3]; /* pointer to member function, called by func_088DB068 */
-    /* 0xC */ UnkObj_A *unkC[6]; /* returned by func_088DCEBC, NULL for none */
+    /* 0xC */ Unk088CE05C *unkC[6]; /* returned by func_088DCEBC, NULL for none */
     /* 0x24 */ int unk24[6]; /* step of the loading of each one */
     /* 0x3C */ int unk3C; /* index of the one being loaded */
     /* 0x40 */ char *unk40; /* file, read by func_088D6108 */

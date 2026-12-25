@@ -39,7 +39,7 @@ extern s8 D_089A7F84[];
 extern char D_089A7D1C[];
 extern s32 D_089A822C[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -55,7 +55,7 @@ void func_0886F894(char *arg0) {
     s32 si;
     volatile Unk089CC438_390 *b;
     s32 sj;
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
     u8 flag;
     s32 i;
     Ent *e;

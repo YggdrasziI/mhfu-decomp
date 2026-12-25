@@ -49,7 +49,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 }
 
 u8 func_0888A73C(char *arg0, void *arg1) {
-    UnkObj_A *e;
+    Unk088CE05C *e;
     Pair *t;
     f32 ang;
     s32 k;

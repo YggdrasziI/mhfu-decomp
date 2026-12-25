@@ -17,7 +17,7 @@ typedef struct Vec {
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08865C2C(UnkObj_A *, Vec *, u16, Vec *);
 extern u8 *func_09AB7628_game_task(Unk09AC46B0 *, u8 *, s32, s32);
 extern u8 *func_09AB7758_game_task(Unk09AC46B0 *, u8 *);
@@ -33,7 +33,7 @@ u8 *func_09ABE938_game_task(Unk09AC46B0 *self, u8 *p) {
     u8 a;
     u16 lim;
     s32 hit;
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
     u16 d;
 
     switch (*p++) {

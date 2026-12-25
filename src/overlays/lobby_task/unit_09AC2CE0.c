@@ -225,7 +225,7 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B22D70_12B58 *D_09B23948_lobby_task;
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09C752D0(Vec *, s32, f32);
 extern void func_09C7B588(Npc *, s32, s32, s32, Vec *, s32, f32);
 extern s32 func_08866284(Npc *);

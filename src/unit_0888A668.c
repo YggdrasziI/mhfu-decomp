@@ -23,7 +23,7 @@ extern s32 func_0888D708(char *);
 extern u8 func_0888A73C(char *, State *);
 
 void func_0888A668(char *arg0, State *arg1) {
-    UnkObj_A *p = D_089CBBE4->unkA84;
+    Unk088CE05C *p = D_089CBBE4->unkA84;
     u8 r;
 
     arg0[0x91] = 0;

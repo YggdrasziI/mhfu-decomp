@@ -185,7 +185,7 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A95C08_lobby_task(Unk09B22D70 *, UnkObj_A *);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
@@ -207,7 +207,7 @@ static inline f32 f_abs(f32 x) {
 }
 
 void func_09AC3638_lobby_task(UnkObj_A *p) {
-    UnkObj_A *t;
+    Unk088CE05C *t;
     Unk09CFBBF0 *g;
 
     if (p->unk1D5 >= 2 && D_09CFBBF0->unk8 == 2) {

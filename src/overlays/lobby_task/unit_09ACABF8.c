@@ -81,7 +81,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Npc *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 extern void func_09ABD108_lobby_task(Npc *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(Npc *, s32, u16);

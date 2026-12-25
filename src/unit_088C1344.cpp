@@ -29,7 +29,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern s16 func_08852954(Unk089CC438 *, u8, u8);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s16);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s16);
 
 static inline s16 lookup(s16 i) {
     return func_08852954(D_089CC438, *(u8 *) ((char *)D_089CC438 + i * 0x8C + 0x40), *(u8 *) ((char *)D_089CC438 + i * 0x8C + 0x41));

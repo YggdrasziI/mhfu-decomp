@@ -19,7 +19,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 void func_09A79778_lobby_task(Unk09A0FDC4 *arg0);
 }
@@ -34,7 +34,7 @@ static inline u8 busy(void) {
 }
 
 void func_09A79778_lobby_task(Unk09A0FDC4 *arg0) {
-    UnkObj_A *p;
+    Unk088CE05C *p;
 
     if (busy() == 1) {
         return;

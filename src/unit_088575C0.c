@@ -15,7 +15,7 @@ typedef struct Vec {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline void vec_sub3(Vec *b, Vec *a, Vec *dst) {
     asm {
@@ -59,7 +59,7 @@ float func_088575C0(Unk089CC438 *arg0, Vec *arg1, Vec *arg2) {
     Vec dir;
     Vec na;
     Vec diff;
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
 
     a = *arg1;
     b = *arg2;

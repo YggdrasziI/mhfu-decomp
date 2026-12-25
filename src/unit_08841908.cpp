@@ -18,7 +18,7 @@ extern "C" Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" s32 D_0893ABAC[];
 
-extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern "C" Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern "C" void func_08841AB4(Unk089CBBEC *, Unk09A652A0 *, u16, u16);
 extern "C" void func_08832B98(Unk089CBBEC *, s32);
 extern "C" void func_08845270(Unk089CBBEC *, s32, s16, s16, s32);
@@ -29,7 +29,7 @@ extern "C" void func_08841908(Unk089CBBEC *p) {
     s32 n;
     s32 i;
     s32 y;
-    UnkObj_A *e;
+    Unk088CE05C *e;
     u16 idx;
     s16 v;
 

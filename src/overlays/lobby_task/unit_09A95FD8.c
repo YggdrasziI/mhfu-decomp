@@ -47,7 +47,7 @@ extern s32 func_0885AED0(Unk08A62C50 *, u16);
 extern s16 func_0885B9E0(Unk08A62C50 *, u16, s16);
 extern s32 func_0885C33C(Unk08A62C50 *, u16);
 extern void func_088D893C(char *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088FD168(Unk09A5242C *, Unk089CC438_4A58 *);
 extern void func_09A7B178_lobby_task(Unk09B22D70 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
@@ -79,7 +79,7 @@ static inline void reset(Unk09B22D70 *self) {
 
 void func_09A95FD8_lobby_task(Unk09B22D70 *self) {
     char buf[0x100];
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
     char *pl;
     char *ent;
     char *s1;

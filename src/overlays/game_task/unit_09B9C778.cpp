@@ -20,7 +20,7 @@ extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern s32 D_09C0B280_game_task[];
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09B9C948_game_task(Unk09C18FD0_502C *);
 extern F2 D_09C0B360_game_task;
 extern f32 D_09C0B368_game_task;

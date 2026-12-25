@@ -53,7 +53,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_08812F64(Unk089CBBE4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -69,7 +69,7 @@ static inline void vec_add(Vec *dst, Vec *a, Vec *b) {
 }
 
 void func_09CBFA80_game_sub(Obj *o) {
-    UnkObj_A *pl;
+    Unk088CE05C *pl;
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {

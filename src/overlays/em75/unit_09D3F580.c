@@ -25,7 +25,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkRec1D0_A D_09BB89B0[];
 extern f32 D_09BC83C0[][4];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09ADA6B0(UnkObj_A *self, char *e);
 extern s32 func_09AB9FC8(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 extern u16 func_09AC8AF0(UnkObj_A *self, Vec *a, Vec *b);
@@ -71,7 +71,7 @@ void func_09D3F580_em75(Unk09AC46B0 *self) {
     Vec a;
     Vec t;
     f32 *row;
-    UnkObj_A *e;
+    Unk088CE05C *e;
     s32 i;
     s32 bit;
     s32 k;

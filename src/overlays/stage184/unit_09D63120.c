@@ -29,7 +29,7 @@ extern s32 D_09D63668_stage184;
 extern s32 D_09D6366C_stage184;
 extern Vec D_09D63670_stage184;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern s32 func_0887FBBC(Unk08A62D84 *);

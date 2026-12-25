@@ -32,7 +32,7 @@ extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
 s32 func_088474DC(Unk089CBBEC *arg0, u8 arg1, s16 arg2) {
     char buf[0x20];
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
     u8 *ent;
     u8 cnt;
     u8 key;

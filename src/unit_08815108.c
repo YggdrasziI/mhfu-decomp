@@ -16,7 +16,7 @@ extern u8 func_08815260(Unk089CBBE4 *arg0, f32 *p, f32 *q);
 s32 func_08815108(Unk089CBBE4 *arg0, u8 *arg1, s32 arg2) {
     char *e;
     s32 n;
-    UnkObj_A *b;
+    Unk088CE05C *b;
     f32 d[3];
     f32 r;
 

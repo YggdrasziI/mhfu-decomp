@@ -95,7 +95,7 @@ extern void func_088D2B90(Obj *, Vec4 *, s16);
 extern void func_09B64140_game_task(Unk09C18FD0 *, Obj *, Vec4 *, s32);
 extern void func_09C79288(Vec4 *, s32, s32, f32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 static inline s32 is_local(Obj *o) {
     return o->h1E6 == D_089CC438->unk28;

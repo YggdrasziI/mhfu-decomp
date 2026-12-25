@@ -66,7 +66,7 @@ extern void func_088C6A90(Unk09A4F060 *);
 extern void func_088C7064(Unk09A4F060 *);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DBB5C(Unk09A4F0C4 *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
 extern void func_09A639C0_lobby_task(char *);
 extern void func_09A79200_lobby_task(Unk08A62D90 *);
@@ -86,7 +86,7 @@ static inline s32 online(void) {
 }
 
 extern "C" void func_09A71338_lobby_task(Unk09A0FDC4 *arg0) {
-    UnkObj_A *o;
+    Unk088CE05C *o;
     s32 i;
     s32 off;
 

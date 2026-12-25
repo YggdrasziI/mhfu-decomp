@@ -24,7 +24,7 @@ extern Unk08A62C50 *D_08A62C50;
 extern u16 D_089ACA8C;
 extern Unk089CBBEC *D_089CBBEC;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 typedef struct { u16 a; s16 b; } E;
 extern E *func_0889D7E8(Unk09A0B544 *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -37,7 +37,7 @@ extern void func_09AAEE70(char *, s32, s32, s32);
 
 void func_0883ABE0(Unk089CBBEC *p, char *q) {
     E *e;
-    UnkObj_A *w;
+    Unk088CE05C *w;
     s16 r;
 
     if (func_088DCEBC(D_09A4F0C4, D_089CC438->unk28)->unk62C > 0) {

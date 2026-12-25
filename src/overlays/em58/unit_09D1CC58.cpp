@@ -16,7 +16,7 @@ typedef int s32;
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09D1B788_em58(Unk09AC46B0 *obj);
 void func_09D1CC58_em58(Unk09AC46B0 *p);
@@ -25,7 +25,7 @@ void func_09D1CC58_em58(Unk09AC46B0 *p);
 void func_09D1CC58_em58(Unk09AC46B0 *p)
 {
     s32 i;
-    UnkObj_A *e;
+    Unk088CE05C *e;
 
     switch (p->unk1D5) {
     case 0:

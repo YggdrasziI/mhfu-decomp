@@ -26,7 +26,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern char *func_08857C38(Unk089CC438 *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_088DADD8(UnkObj_A *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 s32 func_08857E74(Unk089CC438 *arg0, char *arg1, u8 arg2);
@@ -35,7 +35,7 @@ s32 func_08857E74(Unk089CC438 *arg0, char *arg1, u8 arg2);
 s32 func_08857E74(Unk089CC438 *arg0, char *arg1, u8 arg2) {
     u32 r;
     u64 v;
-    UnkObj_A *p;
+    Unk088CE05C *p;
 
     if (func_08857C38(arg0) != 0 && arg2 == 0 &&
         (s32)((D_08A631A0->unkF7A57C & 1) != 0) == 0 &&

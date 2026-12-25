@@ -18,7 +18,7 @@ typedef struct { char pad[0x542]; Ent ent[4]; } Big;
 typedef struct { s32 flags; u16 id; u16 pad; } Slot;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 s32 func_0886E6F4(Unk08A62C7C *arg0, s32 arg1) {
     u16 id;

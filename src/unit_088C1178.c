@@ -28,12 +28,12 @@ extern void func_088DB068(Unk09A4F0C4 *);
 extern void func_088DB0A0(Unk09A4F0C4 *);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB39C(Unk09A4F0C4 *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_088C1178(Unk09A44C60 *arg0, s16 sel) {
     s32 i;
     s32 off;
-    UnkObj_A *o;
+    Unk088CE05C *o;
     s16 a;
     s32 v;
 

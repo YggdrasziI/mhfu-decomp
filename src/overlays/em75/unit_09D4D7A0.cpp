@@ -147,7 +147,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B67338(Obj *, UnkObj_A *, s32);
@@ -385,7 +385,7 @@ void func_09D4D7A0_em75(Obj *o) {
                     o->wait = 0x1E;
                     set_shape(o, 1);
                 } else if (o->b8A == 0) {
-                    UnkObj_A *q = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+                    Unk088CE05C *q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
                     if (q != 0 && is_active(q) && owner->unk29A == q->unk29A) {
                         if (vec_dist(&o->pos, (Vec *)&q->unk200) <= 500.0f) {

@@ -75,7 +75,7 @@ void func_08816F24(Unk089CBBEC *arg0) {
     idx = arg0->unk586;
     flags = 0;
     func_0882FA24(&box, &D_0893AFDC, 0, 0, 0);
-    if ((bool) (((Unk088CE05C *)arg0->unk530)->unk614 & 4) == 1) {
+    if ((bool) (arg0->unk530->unk614 & 4) == 1) {
         kind = 0;
         if ((u8) func_08829928(arg0) != 1) {
             kind = 1;

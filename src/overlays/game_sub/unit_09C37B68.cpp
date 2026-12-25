@@ -21,7 +21,7 @@ extern "C" {
 extern Unk09C121B0 *D_09C121B0;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C37F30_game_sub(UnkObj_A *a, UnkObj_A *b);
 extern void func_09C38438_game_sub(UnkObj_A *a, UnkObj_A *b);
@@ -41,7 +41,7 @@ void func_09C37B68_game_sub(void) {
     Unk09AC46B0 *e;
     Unk09AC46B0 *f;
     UnkObj_A *p;
-    UnkObj_A *r;
+    Unk088CE05C *r;
 
     for (i = 0; i < 20; i++) {
         e = (Unk09AC46B0 *)get_entry(D_09C121B0, i);

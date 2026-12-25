@@ -41,7 +41,7 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_08813388(Unk089CBBE4 *, s32);
@@ -82,7 +82,7 @@ static inline void set_state_b(Unk09A0FDC4 *p) {
 
 extern "C" void func_09A77450_lobby_task(Unk09A0FDC4 *arg0) {
     Rec4 *rec;
-    UnkObj_A *pl;
+    Unk088CE05C *pl;
     char *npc;
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

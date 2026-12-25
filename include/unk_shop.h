@@ -34,7 +34,7 @@ typedef struct Unk09B23698_6C {
 /* Object of D_09B23698: the shop and the forge, func_09A7E5D8 to func_09A85F38 and
  * func_09A9FAC8 to func_09AA8FB0 of lobby_task.ovl. Part 0x40 of Unk09B22D70 (unk_lobby.h). */
 typedef struct Unk09B23698 {
-    /* 0x0 */ UnkObj_A *unk0; /* the player */
+    /* 0x0 */ Unk088CE05C *unk0; /* the player */
     /* 0x4 */ char *unk4;
     /* 0x8 */ char *unk8; /* title */
     /* 0xC */ unsigned short *unkC;

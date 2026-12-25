@@ -23,7 +23,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 s32 func_09B61950_game_task(Unk09AC46B0 *self);
 }
@@ -41,7 +41,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 }
 
 s32 func_09B61950_game_task(Unk09AC46B0 *self) {
-    UnkObj_A *e;
+    Unk088CE05C *e;
     f32 d;
 
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

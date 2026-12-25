@@ -19,7 +19,7 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern F2 D_09C0B6A0_game_task;
 extern f32 D_09C0B6A8_game_task;
 extern s32 __ptmf_test(f32 *);
@@ -36,7 +36,7 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
 }
 
 void func_09B9D478_game_task(Unk09C18FD0_502C *o) {
-    UnkObj_A *e = func_088DCEBC(D_09A4F0C4, o->unk15);
+    Unk088CE05C *e = func_088DCEBC(D_09A4F0C4, o->unk15);
 
     switch (o->unkD) {
     case 2:

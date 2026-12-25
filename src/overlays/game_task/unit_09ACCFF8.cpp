@@ -19,7 +19,7 @@ extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Tbl *D_09BC8258_game_task[];
 extern s32 D_09BC7F60_game_task[];
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern s32 func_09AC9640_game_task(UnkObj_A *, u8);
 extern u8 func_09AD2CF0_game_task(UnkObj_A *, s32);
@@ -27,7 +27,7 @@ void func_09ACCFF8_game_task(Unk09AC46B0 *p, s32 idx, s32 col, s32 kind);
 }
 
 void func_09ACCFF8_game_task(Unk09AC46B0 *p, s32 idx, s32 col, s32 kind) {
-    UnkObj_A *obj;
+    Unk088CE05C *obj;
     Tbl *t;
     s32 *base;
     s32 *slot;

@@ -8,11 +8,11 @@
 typedef signed char s8;
 typedef int s32;
 
-UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_088DCD94(Unk09A4F0C4 *arg0) {
     s32 var_s0;
-    UnkObj_A *temp_v0;
+    Unk088CE05C *temp_v0;
 
     var_s0 = 0;
     do {

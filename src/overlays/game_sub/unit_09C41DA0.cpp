@@ -27,7 +27,7 @@ struct VObj {
     virtual void m9();
 };
 
-extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern "C" Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" Unk09C121B0 *D_09C121B0;
 

@@ -38,7 +38,7 @@ extern Unk09CFBBC8 *D_09CFBBC8;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A62D8C *D_08A62D8C;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_088807CC(Unk08A62D8C *, u16);
@@ -140,7 +140,7 @@ static inline s32 busy(void) {
 
 s32 func_08874C58(Unk08A62CB4 *arg0) {
     Unk089CC438 *g;
-    UnkObj_A *s2;
+    Unk088CE05C *s2;
     s32 id;
     u8 kind;
     s32 k;

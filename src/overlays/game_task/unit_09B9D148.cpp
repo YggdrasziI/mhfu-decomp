@@ -28,7 +28,7 @@ extern s32 D_09C0B5D8_game_task[];
 extern F2 D_09C0B690_game_task;
 extern f32 D_09C0B698_game_task;
 extern s32 __ptmf_test(f32 *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09A87C78_game_task(UnkObj_A *, u16 *, s16 *);
 extern s8 func_09A882D0_game_task(UnkObj_A *);
@@ -61,7 +61,7 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
 
 void func_09B9D148_game_task(Unk09C18FD0_502C *arg0) {
     Unk09C18FD0_502C *o = arg0;
-    UnkObj_A *e;
+    Unk088CE05C *e;
     u16 id;
     s16 val;
     s32 a;

@@ -31,7 +31,7 @@ void func_08842BE4(Unk089CBBEC *arg0, u8 arg1);
 }
 
 void func_08842BE4(Unk089CBBEC *arg0, u8 arg1) {
-    UnkObj_A *p = arg0->unk530;
+    Unk088CE05C *p = arg0->unk530;
     u8 r;
     u16 x;
     u16 y;

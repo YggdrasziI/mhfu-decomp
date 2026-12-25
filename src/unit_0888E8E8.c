@@ -34,7 +34,7 @@ static inline void to_world(char *mtx, Vec *v) {
 }
 
 void func_0888E8E8(char *arg0, Vec *arg1, s32 *arg2) {
-    UnkObj_A *pl;
+    Unk088CE05C *pl;
     char *c;
     char *m;
 

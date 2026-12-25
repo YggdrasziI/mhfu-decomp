@@ -16,7 +16,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09ABE788_game_task(Unk09AC46B0 *self, u16 id);
 
 u8 *func_09AC1578_game_task(Unk09AC46B0 *self, u8 *p) {
@@ -25,7 +25,7 @@ u8 *func_09AC1578_game_task(Unk09AC46B0 *self, u8 *p) {
     s32 i;
     s32 n;
     u8 flag;
-    UnkObj_A *e;
+    Unk088CE05C *e;
 
     if (self->unk503 != 0) {
         i = 0;

@@ -15,7 +15,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern void func_08812B9C(void *);
 extern void func_08812BD0(char *);
 extern void func_08814984(void *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_08812B1C(char *arg0) {
     *(s32 *)(arg0 + 0xB10) = 0;

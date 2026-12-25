@@ -19,7 +19,7 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08856CA0(Unk089CC438 *, u8);
 extern u8 func_08851DBC(Unk089CC438 *, s32, s32);
 
@@ -32,7 +32,7 @@ static inline u8 is_kind(char *pl, u8 idx, u8 kind) {
 
 /* Tells whether the piece `idx` (any of the five when it is 5) has the kind `kind`. */
 u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *arg0, u8 kind, u8 idx) {
-    UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk088CE05C *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 i;
 
     if (idx == 5) {

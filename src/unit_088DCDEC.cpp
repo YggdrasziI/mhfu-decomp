@@ -53,7 +53,7 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_08865CB8(Obj *, s32, s32);
 extern void func_09A677F8(Obj *, s32, s32, s32);
 
-UnkObj_A *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1);
+Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1);
 
 void func_088DCDEC(Unk09A4F0C4 *arg0) {
     Obj *obj;
@@ -74,7 +74,7 @@ void func_088DCDEC(Unk09A4F0C4 *arg0) {
     *(s32 *)((char *) obj + 0x614) &= ~1;
 }
 
-UnkObj_A *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1) {
+Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *arg0, s32 arg1) {
     if (arg1 < 0 || arg1 >= 6) {
         return 0;
     }

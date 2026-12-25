@@ -40,7 +40,7 @@ extern char D_09D26400_em33[];
 extern char D_09D26438_em33[];
 extern char D_09D26458_em33[];
 extern char D_09D26490_em33[];
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
@@ -89,7 +89,7 @@ static inline void set_pm2(char *o) {
 }
 
 void func_09D20A40_em33(char *o) {
-    UnkObj_A *e;
+    Unk088CE05C *e;
     s32 i;
     char *q;
     Vec ang;

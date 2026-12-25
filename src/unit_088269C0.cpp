@@ -23,7 +23,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A62C7C *D_08A62C7C;
 extern u8 D_0899D19D[];
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09A6FA00(char *, u16);
 extern u8 func_09A6E5A8(Unk09A652A0 *);
 extern u8 func_09A6EE30(Unk09A652A0 *);

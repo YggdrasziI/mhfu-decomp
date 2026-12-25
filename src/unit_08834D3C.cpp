@@ -23,7 +23,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088D897C(UnkObj_A *);
 extern void func_088277DC(Unk089CBBEC *, UnkObj_A *);
 extern s32 func_0881C884(Unk089CBBEC *arg0);
@@ -35,7 +35,7 @@ extern s32 func_0881E8F8(Unk089CBBEC *arg0);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
 
 s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
-    UnkObj_A *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk088CE05C *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 ret = 1;
 
     switch (arg1) {
@@ -128,7 +128,7 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
     case 12:
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             if ((u8) func_08838AB4(arg0, obj->unk298, obj->unk299) == 0) {
-                if ((bool) (((Unk088CE05C *)arg0->unk530)->unk614 & 8) == 0) {
+                if ((bool) (arg0->unk530->unk614 & 8) == 0) {
                     ((char *)arg0)[0x57E] = 0;
                     ((char *)arg0)[0x57F] = 0;
                     ((char *)arg0)[0x580] = 0;

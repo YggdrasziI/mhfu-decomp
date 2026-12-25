@@ -36,7 +36,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F060 *D_09A4F060;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern f32 func_09C35790(Vec4 *, Vec4 *, Vec4 *, f32 *);
 extern s32 func_088846F4(Unk08A62D8C *, f32 *, Vec4 *, s32, s32, f32);
 
@@ -77,7 +77,7 @@ static inline f32 vec_dist(Vec4 *a, f32 *b) {
 }
 
 s32 func_088840A8(Unk08A62D8C *arg0, u32 arg1, s32 arg2, f32 *arg3, s32 *arg4, f32 *arg5) {
-    UnkObj_A *p;
+    Unk088CE05C *p;
     Entry *e;
     s32 result;
     f32 best;

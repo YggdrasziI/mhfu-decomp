@@ -189,7 +189,7 @@ extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Area D_09CDEF40[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8_game_task(Unk09AC46B0 *, u8, Vec3 *, s32);
 extern Vec3 *func_09AD1D08_game_task(Unk09AC46B0 *, char *);
 extern List *func_09AD1BB8_game_task(Unk09AC46B0 *, char *, s32);

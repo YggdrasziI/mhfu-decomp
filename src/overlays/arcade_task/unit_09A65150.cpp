@@ -96,7 +96,7 @@ extern s32 strcpy(char *, char *);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088B871C(Unk089CC434 *);
 extern void func_088B96D8(Unk089CC434 *, s32, char *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_0889A008(Unk09A0B544 *);
 extern void func_0889A024(Unk09A0B544 *);
 extern void func_09C2B278(Unk09CFBC28 *);
@@ -274,7 +274,7 @@ extern "C" void func_09A65150_arcade_task(Task *arg0) {
         }
         break;
     case 2: {
-        UnkObj_A *p = func_088DCEBC(D_09A4F0C4, o->cursor);
+        Unk088CE05C *p = func_088DCEBC(D_09A4F0C4, o->cursor);
 
         if (p != 0) {
             p->unk1F4 = o->f90;

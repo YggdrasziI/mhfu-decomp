@@ -54,7 +54,7 @@ extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_0883B498(Unk089CBBEC *, s32);
 extern void func_08814674(Unk089CBBE4 *, float *, float *);
 extern s32 func_088167F4(Unk089CBBE8 *, char *);
@@ -88,7 +88,7 @@ void func_08835470(Unk089CBBEC *arg0, s32 arg1) {
     s32 h;
     char *name;
     s32 i;
-    UnkObj_A *e;
+    Unk088CE05C *e;
     u8 kind;
     u8 *rec;
     s16 w;

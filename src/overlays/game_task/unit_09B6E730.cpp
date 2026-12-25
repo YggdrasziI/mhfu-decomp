@@ -81,7 +81,7 @@ extern void func_09B70CA8_game_task(char *);
 extern void func_09B72178_game_task(Unk09C18FD0_502C *, Rec *, f32);
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
 extern void func_09C6BA08(char *, s32, s32);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {

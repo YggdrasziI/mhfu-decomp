@@ -22,7 +22,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern F2 D_09BFC960_game_task;
 extern f32 D_09BFC968_game_task;
 extern s32 __ptmf_test(f32 *);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088DA398(UnkObj_A *, u8);
 extern void func_09B69058_game_task(Unk09C18FD0_502C *, UnkObj_A *);

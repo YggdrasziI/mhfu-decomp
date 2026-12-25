@@ -34,7 +34,7 @@ extern Entry D_089A47D0[];
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0885B160(Unk08A62C50 *, s32, Entry *, s32);
 
 u8 func_0885B3A0(Unk08A62C50 *arg0, s16 arg1, s32 arg2, s32 mode) {

@@ -40,7 +40,7 @@ typedef struct Unk089CBBEC {
     /* 0x52D */ unsigned char unk52D;
     /* 0x52E */ unsigned char unk52E;
     /* 0x52F */ unsigned char unk52F;
-    /* 0x530 */ UnkObj_A *unk530; /* the character of the local player */
+    /* 0x530 */ Unk088CE05C *unk530; /* the character of the local player */
     /* 0x534 */ unsigned char unk534;
     /* 0x535 */ signed char unk535;
     /* 0x536 */ signed char unk536;

@@ -80,7 +80,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09CB22F8_game_sub(s32, s32, s32, s32, float);
 extern void func_09C58B48_game_sub(UnkObj_A *, u8, s32);
 extern void func_09C7B588_game_sub(UnkObj_A *, u8, u8, u8, s32, u8, float);

@@ -31,12 +31,12 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Entry D_089A47D0[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0885B160(Unk08A62C50 *, s32, char *, s32);
 
 u16 func_0885B048(Unk08A62C50 *arg0, u8 mode) {
     Unk089CC438_4A0 *base;
-    UnkObj_A *p;
+    Unk088CE05C *p;
     u16 n;
     Entry *e;
     unsigned int i;

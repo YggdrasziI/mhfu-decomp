@@ -30,7 +30,7 @@ extern u8 D_089A5B58[];
 extern u16 D_089A5B60[];
 extern u8 D_089A5B6C[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_0885B160(Unk08A62C50 *, char *, u8 *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6AC8(UnkObj_A *, s32);
@@ -42,7 +42,7 @@ s32 func_0885BE08(Unk08A62C50 *arg0, u8 *arg1, s32 arg2);
 
 s32 func_0885BE08(Unk08A62C50 *arg0, u8 *arg1, s32 arg2) {
     s32 v;
-    UnkObj_A *p;
+    Unk088CE05C *p;
     u32 i;
     s32 found;
 

@@ -37,7 +37,7 @@ typedef struct Unk09C121B0 {
     /* 0x1210 */ signed char unk1210; /* counter, func_09AB36D0 */
     char pad1211[0x3];
     /* 0x1214 */ int unk1214[3]; /* pointer to member function */
-    /* 0x1220 */ UnkObj_A *unk1220[20]; /* the characters, func_09AB14E8 */
+    /* 0x1220 */ Unk088CE05C *unk1220[20]; /* the characters, func_09AB14E8 */
     /* 0x1270 */ int unk1270; /* number of characters */
     char pad1274[0x4];
     /* 0x1278 */ unsigned char unk1278; /* a character asked for through the network, func_09AB3540 */

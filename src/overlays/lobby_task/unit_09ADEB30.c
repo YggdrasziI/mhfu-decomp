@@ -36,7 +36,7 @@ extern s32 func_0885C498(Unk08A62C50 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08885E3C(Unk08A62D90 *, s32);
 extern void func_088860A0(Unk08A62D90 *, u16);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09ADF4F8_lobby_task(u16, u16, s32);
 extern u8 func_09ADF5B8_lobby_task(Unk09B22D70_A888 *, u16, u16);
 extern void func_09AE6F28_lobby_task(Unk09B22D70_A888 *, u16, u8);
@@ -47,7 +47,7 @@ extern u16 func_09AEC4B0_lobby_task(Unk09B22D70_A888 *, u16, u8);
 u16 func_09ADEB30_lobby_task(Unk09B22D70_A888 *m, u16 pad) {
     Unk089CC438 *g = D_089CC438;
     Unk089CC438_4A0 *box = &g->unk4A0;
-    UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, g->unk28);
+    Unk088CE05C *pl = func_088DCEBC(D_09A4F0C4, g->unk28);
 
     D_089CBBEC->unk5E8 &= ~4;
     switch (m->unk39) {

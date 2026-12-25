@@ -11,11 +11,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_09AAD200_game_task(Unk09A652A0 *arg0) {
     s32 i;
-    UnkObj_A *p;
+    Unk088CE05C *p;
 
     for (i = 0; i < 4; i++) {
         p = func_088DCEBC(D_09A4F0C4, i);

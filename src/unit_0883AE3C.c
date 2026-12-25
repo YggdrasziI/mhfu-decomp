@@ -27,7 +27,7 @@ extern u16 D_09B05D0C;
 extern u16 D_09B05D08;
 extern u16 D_09B05D06;
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_0889D848(Unk09A0B544 *, char *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
@@ -45,7 +45,7 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
     char *p;
     s32 i;
     s32 j;
-    UnkObj_A *g;
+    Unk088CE05C *g;
 
     g = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (g->unk62C > 0) {

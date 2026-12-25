@@ -58,7 +58,7 @@ extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Ent D_09BC7E90_game_task[];
 
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Pt *, Vec *, u16);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {

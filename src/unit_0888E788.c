@@ -33,7 +33,7 @@ static inline void xform(Vec *v, char *m) {
 }
 
 void func_0888E788(char *arg0, Vec *out, s32 *src) {
-    UnkObj_A *g;
+    Unk088CE05C *g;
     char *sub;
     char *m;
 

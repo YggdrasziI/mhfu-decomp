@@ -37,10 +37,10 @@ extern char *func_0885C580(Unk08A62C50 *, s32);
 extern void func_08874454(Unk08A62CB4 *);
 extern s32 func_08890114(Unk08A631A0 *arg0);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
-extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 void func_08879198(Unk08A62CB4 *arg0) {
-    UnkObj_A *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk088CE05C *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 i;
     s32 j;
 
