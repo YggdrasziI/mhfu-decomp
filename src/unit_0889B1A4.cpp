@@ -13,6 +13,7 @@
  * here (the `seh` before the `jal`); func_08858840's third parameter is s32
  * (the byte argument is read before the global).
  */
+#include "unk_task.h"
 #include "unk_village.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
@@ -40,7 +41,7 @@ extern char *D_089CC438;
 extern s32 D_09A5242C;
 extern Unk09A0B544 *D_09A0B544;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern s32 D_09A0FDC4;
+extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09CFBBC8 *D_09CFBBC8;
@@ -125,12 +126,12 @@ typedef struct {
 } Quest;
 
 static inline char *find_peer(u8 *id) {
-    char *tbl = (char *) D_09A0FDC4;
+    Unk09A0FDC4 *tbl = D_09A0FDC4;
     s32 i;
 
     if (id != 0) {
         for (i = 0; i < 4; i++) {
-            if (cmp_id(id, (u8 *) (tbl + i * 8 + 0x50)) == 0) {
+            if (cmp_id(id, (u8 *) ((char *)tbl + i * 8 + 0x50)) == 0) {
                 return (char *)func_088DCEBC(D_09A4F0C4, i);
             }
         }

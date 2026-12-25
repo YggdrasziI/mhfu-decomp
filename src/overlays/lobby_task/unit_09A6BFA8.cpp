@@ -3,6 +3,7 @@
  * Owns the pointers to member at 0x09B03360 ({0, -1, func_09A6C668_lobby_task})
  * and 0x09B03370 ({0, -1, func_09A6C148_lobby_task}).
  */
+#include "unk_task.h"
 #include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_draw.h"
@@ -46,10 +47,10 @@ extern void func_09C1AD18(Unk09CFB898 *);
 extern void func_09A7C898_lobby_task(Unk09B23690 *);
 extern void func_08852A50(Unk089CC438 *);
 extern void func_08852A60(Unk089CC438 *);
-extern u8 func_09A794C8_lobby_task(char *);
+extern u8 func_09A794C8_lobby_task(Unk09A0FDC4 *);
 extern s32 func_0884FB38(Unk089CC438 *, s32);
 
-void func_09A6BFA8_lobby_task(char *arg0) {
+void func_09A6BFA8_lobby_task(Unk09A0FDC4 *arg0) {
     PMF pm;
     PMF pm2;
 
@@ -68,20 +69,20 @@ void func_09A6BFA8_lobby_task(char *arg0) {
     D_089CC438->unk47C = 0;
     if (func_09A794C8_lobby_task(arg0) == 1) {
         if (func_0884FB38(D_089CC438, 0x63) == 0) {
-            *(u8 *)(arg0 + 0x74) = 1;
+            arg0->unk74 = 1;
         } else {
-            *(u8 *)(arg0 + 0x74) = 3;
+            arg0->unk74 = 3;
         }
     } else {
-        *(u8 *)(arg0 + 0x74) = 0;
+        arg0->unk74 = 0;
     }
     pm = &C::func_09A6C668_lobby_task;
     if (pm) {
-        *(PMF *)(arg0 + 0x2C) = pm;
+        *(PMF *)&arg0->unk2C[0] = pm;
     }
     pm2 = &C::func_09A6C148_lobby_task;
     if (pm2) {
-        *(PMF *)(arg0 + 4) = pm2;
+        *(PMF *)&arg0->unk0.unk4[0] = pm2;
     }
 }
 

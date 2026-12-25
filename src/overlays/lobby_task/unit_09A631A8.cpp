@@ -1,6 +1,7 @@
 /* unit_09A631A8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A631A8_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -26,12 +27,12 @@ extern Unk08A62D8C *D_08A62D8C;
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09A0FDC4;
+extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 D_09B02D38_lobby_task[];
 
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_09A78F30_lobby_task(char *, s8);
+extern void func_09A78F30_lobby_task(Unk09A0FDC4 *, s8);
 extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 
@@ -83,7 +84,7 @@ void func_09A631A8_lobby_task(char *arg0) {
         s32 flag = is_on(func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, D_09B02D38_lobby_task[*(s8 *)arg0]));
 
         toggle(arg0, flag);
-        *(u8 *)(D_09A0FDC4 + 0x75) = 1;
+        D_09A0FDC4->unk75 = 1;
         {
             PMF pm = &C::func_09A63548_lobby_task;
 

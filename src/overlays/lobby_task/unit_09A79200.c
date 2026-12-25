@@ -1,6 +1,7 @@
 /* unit_09A79200: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79200_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 
@@ -18,17 +19,17 @@ typedef struct Pair {
     u16 a, b;
 } Pair;
 
-extern char *D_09A0FDC4;
+extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09A4F060 *D_09A4F060;
 extern u16 D_09CE4848[];
 
-extern u8 func_09A794C8_lobby_task(char *);
+extern u8 func_09A794C8_lobby_task(Unk09A0FDC4 *);
 
 #define CUR (D_09A4F060->unk288)
 
 void func_09A79200_lobby_task(Unk08A62D90 *arg0) {
     if (func_09A794C8_lobby_task(D_09A0FDC4) == 1) {
-        switch (*(u8 *)(D_09A0FDC4 + 0x74)) {
+        switch (D_09A0FDC4->unk74) {
         case 1:
             arg0->unkC = ((Pair *)D_09CE4848)[CUR].a;
             arg0->unk10 = 0;

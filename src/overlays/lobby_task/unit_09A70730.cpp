@@ -6,6 +6,7 @@
  * Owns the pointer to member at 0x09B036A0 ({0, -1, func_09A6DDD0_lobby_task}).
  * Owns the pointer to member at 0x09B036B0 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_task.h"
 #include "unk_village.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
@@ -59,8 +60,8 @@ extern void func_088ADD80(Unk09A1FDDC *);
 extern s32 func_088ADDF4(Unk09A1FDDC *);
 extern void func_088ADE7C(Unk09A1FDDC *);
 extern s32 func_088ADEAC(Unk09A1FDDC *);
-extern void func_09A6C180_lobby_task(char *);
-extern void func_09A78F30_lobby_task(char *, s8);
+extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
+extern void func_09A78F30_lobby_task(Unk09A0FDC4 *, s8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09C2B278(Unk09CFBC28 *);
@@ -69,7 +70,7 @@ extern void func_09C2B998(Unk09CFBC28 *);
 extern void func_09C2B9A8(Unk09CFBC28 *, u8);
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) (p->unk1C)
 
 static inline s32 net_flag(Unk09A0B544 *p, s32 mask) {
     return (p->unk12C0 & mask) != 0;
@@ -79,7 +80,7 @@ static inline void play_se(s32 id) {
     func_08883988(D_08A62D8C, 0, id, 0, 0, 0, 0, 0, 0);
 }
 
-extern "C" void func_09A70730_lobby_task(char *arg0) {
+extern "C" void func_09A70730_lobby_task(Unk09A0FDC4 *arg0) {
     s32 num;
     s32 pos;
     s32 half;
@@ -91,11 +92,11 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
     if (!net_flag(D_09A0B544, 2) && STATE(arg0) != 0 && STATE(arg0) != 1 && STATE(arg0) != 2) {
         s32 on = sceWlanGetSwitchState() == 1;
 
-        *(u8 *)(arg0 + 0x3A) = on;
+        arg0->unk3A = on;
         if (on == 0 || D_09A0B544->unk1AFC != 0) {
             char *text;
 
-            if (*(u8 *)(arg0 + 0x3A) == 0) {
+            if (arg0->unk3A == 0) {
                 text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F0_lobby_task);
             } else {
                 text = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F2_lobby_task);
@@ -108,7 +109,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
                 PMF pm = &C::func_09A6F670_lobby_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x2C) = pm;
+                    *(PMF *)arg0->unk2C = pm;
                 }
             }
             return;
@@ -119,8 +120,8 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
         D_09B22D70_lobby_task->unk8 = 1;
         *(s32 *)D_09B22D70_lobby_task = 0x26;
         D_089CC438->unk47C = 0;
-        *(s8 *)(arg0 + 0x38) = 0;
-        *(s8 *)(arg0 + 0x39) = 0;
+        arg0->unk38 = 0;
+        arg0->unk39 = 0;
         STATE(arg0) = STATE(arg0) + 1;
     case 1:
         func_088906A8(D_08A631A0);
@@ -146,7 +147,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
                 PMF pm = &C::func_09A6F670_lobby_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x2C) = pm;
+                    *(PMF *)arg0->unk2C = pm;
                 }
             }
             return;
@@ -221,7 +222,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
         }
         break;
     case 10:
-        func_0889990C(D_09A0B544, *(s8 *)(arg0 + 0x39));
+        func_0889990C(D_09A0B544, arg0->unk39);
         STATE(arg0) = STATE(arg0) + 1;
         break;
     case 11:
@@ -229,8 +230,8 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
             break;
         }
         if (D_09A0B544->unk1AF8 == 0x8052) {
-            ++*(s8 *)(arg0 + 0x39);
-            if (*(s8 *)(arg0 + 0x39) >= D_09A0B544->unkEE0) {
+            ++arg0->unk39;
+            if (arg0->unk39 >= D_09A0B544->unkEE0) {
                 STATE(arg0) = 0x14;
                 func_09C2B730(D_09CFBC28, 0x82, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F4_lobby_task), 0x12);
                 func_09C2B9A8(D_09CFBC28, 0);
@@ -242,7 +243,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
                 STATE(arg0) = 12;
             }
         } else {
-            D_089CBBEC->unk536 = *(s8 *)(arg0 + 0x39);
+            D_089CBBEC->unk536 = arg0->unk39;
             STATE(arg0) = 8;
         }
         break;
@@ -270,7 +271,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
             PMF pm = &C::func_09A6DDD0_lobby_task;
 
             if (pm) {
-                *(PMF *)(arg0 + 0x2C) = pm;
+                *(PMF *)arg0->unk2C = pm;
             }
         }
         break;
@@ -289,7 +290,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
                 PMF pm = &C::func_09A6DDD0_lobby_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x2C) = pm;
+                    *(PMF *)arg0->unk2C = pm;
                 }
             }
         }
@@ -300,7 +301,7 @@ extern "C" void func_09A70730_lobby_task(char *arg0) {
             PMF pm = &C::func_09A71338_lobby_task;
 
             if (pm) {
-                *(PMF *)(arg0 + 0x2C) = pm;
+                *(PMF *)arg0->unk2C = pm;
             }
         }
         break;

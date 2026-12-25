@@ -45,8 +45,8 @@ extern u16 func_0888606C(Unk08A62D90 *);
 extern void func_08886074(Unk08A62D90 *, s32);
 extern s32 func_0888607C(Unk08A62D90 *, u16);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09A6C180_lobby_task(char *);
-extern void func_09A77938_lobby_task(char *);
+extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
+extern void func_09A77938_lobby_task(Unk09A0FDC4 *);
 extern s32 func_09C2AB58(Unk09CFBBF0 *);
 extern void func_09C9A010(char *);
 
@@ -63,10 +63,10 @@ static inline s32 selected(s32 mask) {
     return ((1 << func_09C2AB58(D_09CFBBF0)) & mask) != 0;
 }
 
-void func_09A77F68_lobby_task(char *arg0) {
+void func_09A77F68_lobby_task(Unk09A0FDC4 *arg0) {
     static s8 D_09B0FFA8_lobby_task; /* function-local: file scope schedules the accesses differently */
 
-    switch (*(s32 *)(arg0 + 0x1C)) {
+    switch (arg0->unk1C) {
     case 0:
         if ((u8)func_08881970(D_08A62D8C) == 0) {
             func_0884D790(D_089CC01C, 0x10, 0);
@@ -86,14 +86,14 @@ void func_09A77F68_lobby_task(char *arg0) {
                 func_08882C24(D_08A62D8C, 0, 0x10, func_08886064(D_08A62D90));
             }
             D_09B0FFA8_lobby_task = -1;
-            *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
+            arg0->unk1C = arg0->unk1C + 1;
         }
         return;
     case 1:
         if (busy() == 0) {
             D_09B0FFA8_lobby_task = func_09C2AB58(D_09CFBBF0);
-            *(s32 *)(arg0 + 0x28) = 0;
-            *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
+            arg0->unk28 = 0;
+            arg0->unk1C = arg0->unk1C + 1;
         }
         break;
     case 2:
@@ -102,20 +102,20 @@ void func_09A77F68_lobby_task(char *arg0) {
         }
         if (func_08813DD8(D_089CBBE4) != 1) {
             func_0884D790(D_089CC01C, 8, 1);
-            *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
+            arg0->unk1C = arg0->unk1C + 1;
         }
         break;
     case 3:
         if (busy() == 0) {
             func_08813DAC(D_089CBBE4);
             D_089CC438->unk4A0.unk69D98.unkAE |= (u16)(1 << func_09C2AB58(D_09CFBBF0));
-            *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
+            arg0->unk1C = arg0->unk1C + 1;
         }
         break;
     case 4:
         if (func_09C2AB58(D_09CFBBF0) == -1) {
             func_0884D790(D_089CC01C, 0x10, 0);
-            *(s32 *)(arg0 + 0x1C) = *(s32 *)(arg0 + 0x1C) + 1;
+            arg0->unk1C = arg0->unk1C + 1;
         } else {
             func_0884D790(D_089CC01C, 8, 0);
             func_08813560(D_089CBBE4, func_09C2AB58(D_09CFBBF0) + 0x60, 0, 0);
@@ -127,7 +127,7 @@ void func_09A77F68_lobby_task(char *arg0) {
                 func_08882E24(D_08A62D8C, 0, func_08886048(D_08A62D90), func_08886064(D_08A62D90));
                 func_08882C24(D_08A62D8C, 0, 8, func_08886064(D_08A62D90));
             }
-            *(s32 *)(arg0 + 0x1C) = 1;
+            arg0->unk1C = 1;
         }
         break;
     case 5:
@@ -140,12 +140,12 @@ void func_09A77F68_lobby_task(char *arg0) {
                 func_08882F58(D_08A62D8C, 1);
                 func_08882EA0(D_08A62D8C, 0, 0x19F7, 4, 0x7F);
             }
-            *(s32 *)(arg0 + 0x1C) = 0;
+            arg0->unk1C = 0;
             pm.v[0] = D_09B03C40_lobby_task[0];
             pm.v[1] = D_09B03C40_lobby_task[1];
             pm.v[2] = D_09B03C48_lobby_task;
             if (__ptmf_test((f32 *)&pm) != 0) {
-                *(F3 *)(arg0 + 0x2C) = pm;
+                *(F3 *)&arg0->unk2C[0] = pm;
             }
         }
         break;

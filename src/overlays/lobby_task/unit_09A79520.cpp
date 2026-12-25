@@ -20,17 +20,17 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CC01C *D_089CC01C;
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 
-void func_09A79520_lobby_task(char *arg0) {
+void func_09A79520_lobby_task(Unk09A0FDC4 *arg0) {
     PMF pm;
 
     func_0884D790(D_089CC01C, 1, 1);
     D_09B22D70_lobby_task->unk8 = 1;
     D_09B22D70_lobby_task->unk0 = 0x1E;
-    *(u8 *)(arg0 + 0x73) = 0;
-    *(s32 *)(arg0 + 0x1C) = 0;
+    arg0->unk73 = 0;
+    arg0->unk1C = 0;
     pm = &C::func_09A6EB98_lobby_task;
     if (pm) {
-        *(PMF *)(arg0 + 0x2C) = pm;
+        *(PMF *)&arg0->unk2C[0] = pm;
     }
 }
 }

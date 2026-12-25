@@ -1,6 +1,7 @@
 /* unit_09A72A80: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A72A80_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_village.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -28,13 +29,13 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09C1BF98(Unk09CFB898 *);
 extern void func_09C1C088(Unk09CFB898 *, s32);
 extern void func_09C1E758(Unk09CFB898 *);
-extern void func_09A6C180_lobby_task(char *);
+extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
 extern void func_09AB20D8_lobby_task(char *, s32);
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) (p->unk1C)
 
-extern "C" void func_09A72A80_lobby_task(char *arg0) {
+extern "C" void func_09A72A80_lobby_task(Unk09A0FDC4 *arg0) {
     switch (STATE(arg0)) {
     case 0:
         func_09AB20D8_lobby_task((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 4);
@@ -49,18 +50,18 @@ extern "C" void func_09A72A80_lobby_task(char *arg0) {
         break;
     case 2:
         if (D_089CBBEC->unk10F8 == 0) {
-            *(s32 *)(arg0 + 0x28) = 0x1E;
+            arg0->unk28 = 0x1E;
             STATE(arg0) += 1;
         }
         break;
     case 3:
-        if (--*(s32 *)(arg0 + 0x28) == 0) {
+        if (--arg0->unk28 == 0) {
             STATE(arg0) = 0;
             {
                 PMF pm = &C::func_09A72DA0_lobby_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x2C) = pm;
+                    *(PMF *)arg0->unk2C = pm;
                 }
             }
         }

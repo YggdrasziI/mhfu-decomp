@@ -3,6 +3,7 @@
  * Owns 0x09B033D0 (.data, 12 bytes): pointer to member {0, -1, func_09A6D7E0_lobby_task};
  * jump table 0x09B0E728 (6 words).
  */
+#include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_lobby.h"
 #include "unk_net.h"
@@ -46,8 +47,8 @@ extern void func_09A7C4E0_lobby_task(Unk09B22D70 *);
 
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
-#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)((p) + 0x2C) = pm; } }
+#define STATE(p) (p->unk1C)
+#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)p->unk2C = pm; } }
 
 static inline s32 online(void) {
     return (D_08A631A0->unkF7A57C & 1) != 0;
@@ -57,7 +58,7 @@ static inline s32 net_flag(s32 k) {
     return (D_09A0B544->unk12C0 & k) != 0;
 }
 
-extern "C" void func_09A6D540_lobby_task(char *arg0) {
+extern "C" void func_09A6D540_lobby_task(Unk09A0FDC4 *arg0) {
     char *e;
 
     if (online()) {
@@ -89,7 +90,7 @@ extern "C" void func_09A6D540_lobby_task(char *arg0) {
     case 2:
         func_08852A60(D_089CC438);
         func_08899954(D_09A0B544, (char *)&D_089CC438->unk4A0, (char *)D_089CC438 + 0x40, 0x7C);
-        func_0889942C(D_09A0B544, arg0 + 0x50);
+        func_0889942C(D_09A0B544, (char *)&arg0->unk50);
         STATE(arg0)++;
         break;
     case 3:

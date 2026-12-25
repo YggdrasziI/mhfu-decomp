@@ -67,4 +67,36 @@ typedef struct Unk09A44C5C {
     /* 0x6C */ unsigned char unk6C;
 } Unk09A44C5C;
 
+typedef struct Unk09A0FDC4_50 {
+    /* 0x0 */ unsigned char unk0[6];
+    char pad6[0x2];
+} Unk09A0FDC4_50;
+
+/* Object of D_09A0FDC4: the lobby, task of kind 10 (functions in lobby_task.ovl); 0x78 bytes */
+typedef struct Unk09A0FDC4 {
+    /* 0x0 */ Unk08A8B1E8_0 unk0;
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+    /* 0x20 */ int unk20; /* flags */
+    /* 0x24 */ int unk24;
+    /* 0x28 */ int unk28;
+    /* 0x2C */ int unk2C[3]; /* a C++ pointer to member: the function that runs, called by func_09A6C148_lobby_task */
+    /* 0x38 */ signed char unk38;
+    /* 0x39 */ signed char unk39; /* cursor */
+    /* 0x3A */ unsigned char unk3A; /* 1: the switch of the wireless network is on */
+    /* 0x3C */ unsigned short unk3C; /* place of the player: area, position, angle */
+    /* 0x40 */ float unk40;
+    /* 0x44 */ float unk44;
+    /* 0x48 */ float unk48;
+    /* 0x4C */ unsigned short unk4C;
+    char pad4E[0x2];
+    /* 0x50 */ Unk09A0FDC4_50 unk50[4]; /* addresses of the consoles of the four players */
+    /* 0x70 */ unsigned char unk70;
+    /* 0x71 */ unsigned char unk71;
+    /* 0x72 */ unsigned char unk72;
+    /* 0x73 */ unsigned char unk73;
+    /* 0x74 */ unsigned char unk74;
+    /* 0x75 */ unsigned char unk75;
+    /* 0x76 */ unsigned char unk76;
+} Unk09A0FDC4;
+
 #endif

@@ -1,6 +1,7 @@
 /* unit_09A79338: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A79338_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_models.h"
 #include "unk_net.h"
 
@@ -20,11 +21,6 @@ typedef struct Addr {
     u8 b[6];
 } Addr;
 
-typedef struct Slot {
-    Addr addr;
-    u8 pad6[2];
-} Slot;
-
 typedef struct Rec {
     u8 unk0;
     u8 count;
@@ -32,11 +28,6 @@ typedef struct Rec {
     Addr addr;
     u8 padA[0xBE];
 } Rec; /* size 0xC8 */
-
-typedef struct Obj {
-    u8 pad0[0x50];
-    Slot slot[4];
-} Obj;
 
 extern Unk09A0B544 *D_09A0B544;
 extern Unk08A62C5C *D_08A62C5C;
@@ -61,7 +52,7 @@ static inline s32 addr_cmp(u8 *a, u8 *b) {
     return 0;
 }
 
-void func_09A79338_lobby_task(Obj *arg0) {
+void func_09A79338_lobby_task(Unk09A0FDC4 *arg0) {
     s32 order[4];
     s32 n;
     s32 i;
@@ -79,8 +70,8 @@ void func_09A79338_lobby_task(Obj *arg0) {
     for (i = 0; i < n; i++, rec++) {
         key = rec->addr.b;
         for (j = 0; j < 4; j++) {
-            mine = arg0->slot[j].addr.b;
-            if (addr_set((s8 *)arg0->slot[j].addr.b) != 0 && addr_cmp(mine, key) == 0) {
+            mine = arg0->unk50[j].unk0;
+            if (addr_set((s8 *)arg0->unk50[j].unk0) != 0 && addr_cmp(mine, key) == 0) {
                 order[j] = i;
                 break;
             }

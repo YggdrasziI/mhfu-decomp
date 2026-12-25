@@ -1,6 +1,7 @@
 /* unit_09A78B38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78B38_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -45,7 +46,7 @@ extern u16 func_08886048(Unk08A62D90 *);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 extern void func_088865B0(Unk08A62D94 *, s32);
 
-s32 func_09A78B38_lobby_task(char *arg0) {
+s32 func_09A78B38_lobby_task(Unk09A0FDC4 *arg0) {
     Ent tbl[6] = {
         { 0x42, 0, 9, D_09B03C50_lobby_task },
         { 0x8B, 0, 9, D_09B03C50_lobby_task },
@@ -61,7 +62,7 @@ s32 func_09A78B38_lobby_task(char *arg0) {
     if ((u8)func_08881970(D_08A62D8C) == 0) {
         idx = func_088C722C(D_09A4F060, 0, D_089CC438->unk6AF0E);
         e = tbl[idx].list;
-        step = *(s32 *)(arg0 + 0x24);
+        step = arg0->unk24;
         e += step;
         if (e->a != 0xFFFF) {
             if (step == 0) {
@@ -72,7 +73,7 @@ s32 func_09A78B38_lobby_task(char *arg0) {
             } else {
                 func_088812B4(D_08A62D8C, e->a, e->b, 0, 0);
             }
-            *(s32 *)(arg0 + 0x24) += 1;
+            arg0->unk24 += 1;
         } else {
             switch (tbl[idx].id) {
             case 0x2E:
@@ -82,7 +83,7 @@ s32 func_09A78B38_lobby_task(char *arg0) {
             for (; step <= 0x14; step++) {
                 func_088865B0(D_08A62D94, step);
             }
-            *(s32 *)(arg0 + 0x24) = 0;
+            arg0->unk24 = 0;
             return 1;
         }
     }

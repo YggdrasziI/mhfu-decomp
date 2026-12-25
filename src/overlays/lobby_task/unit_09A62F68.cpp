@@ -1,6 +1,7 @@
 /* unit_09A62F68: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A62F68_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
 
@@ -20,7 +21,7 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09A0FDC4;
+extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern u8 D_09B02D38_lobby_task[];
 
@@ -64,7 +65,7 @@ void func_09A62F68_lobby_task(char *arg0) {
             } else {
                 func_09A7B890_lobby_task(D_09B22D70_lobby_task);
             }
-            *(u8 *)(D_09A0FDC4 + 0x75) = 0;
+            D_09A0FDC4->unk75 = 0;
             {
                 PMF pm = &C::func_09A63548_lobby_task;
 

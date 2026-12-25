@@ -1,6 +1,7 @@
 /* unit_09A78E80: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78E80_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 
@@ -28,7 +29,7 @@ extern u16 D_089AA142[][17][2];
 
 extern s32 func_08880A70(Unk08A62D8C *, s32, u16 *, u16 *, s32, s32);
 
-void func_09A78E80_lobby_task(char *arg0) {
+void func_09A78E80_lobby_task(Unk09A0FDC4 *arg0) {
     Player *p = &((Player *)D_089CC438)[D_089CC438->unk28];
     u16 first[2];
     u16 second[2];

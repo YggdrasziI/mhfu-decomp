@@ -52,14 +52,14 @@ extern void func_09C1CAF0(Unk09CFB898 *);
 extern s32 func_09C1CB38(Unk09CFB898 *);
 extern void func_09C1DBA0(Unk09CFB898 *);
 extern void func_09C1E2F0(Unk09CFB898 *);
-extern void func_09A6C180_lobby_task(char *);
-extern u8 func_09A78500_lobby_task(char *);
-extern void func_09A78508_lobby_task(char *);
+extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
+extern u8 func_09A78500_lobby_task(Unk09A0FDC4 *);
+extern void func_09A78508_lobby_task(Unk09A0FDC4 *);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
 extern void func_09ADC250_lobby_task(Unk09B23A98 *);
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) (p->unk1C)
 
 static inline u8 busy(void) {
     s32 s = D_089CC01C->unk1C;
@@ -70,7 +70,7 @@ static inline u8 busy(void) {
     return 1;
 }
 
-extern "C" void func_09A71A10_lobby_task(char *arg0) {
+extern "C" void func_09A71A10_lobby_task(Unk09A0FDC4 *arg0) {
     s32 r;
 
     switch (STATE(arg0)) {
@@ -126,7 +126,7 @@ extern "C" void func_09A71A10_lobby_task(char *arg0) {
                     PMF pm = &C::func_09A71E90_lobby_task;
 
                     if (pm) {
-                        *(PMF *)(arg0 + 0x2C) = pm;
+                        *(PMF *)arg0->unk2C = pm;
                     }
                 }
             } else {
@@ -134,7 +134,7 @@ extern "C" void func_09A71A10_lobby_task(char *arg0) {
                     PMF pm = &C::func_09A72690_lobby_task;
 
                     if (pm) {
-                        *(PMF *)(arg0 + 0x2C) = pm;
+                        *(PMF *)arg0->unk2C = pm;
                     }
                 }
             }
@@ -154,7 +154,7 @@ extern "C" void func_09A71A10_lobby_task(char *arg0) {
                 PMF pm = &C::func_09A72DA0_lobby_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x2C) = pm;
+                    *(PMF *)arg0->unk2C = pm;
                 }
             }
         }

@@ -30,7 +30,7 @@ static inline u8 busy(void) {
     return 1;
 }
 
-void func_09A79778_lobby_task(char *arg0) {
+void func_09A79778_lobby_task(Unk09A0FDC4 *arg0) {
     UnkObj_A *p;
 
     if (busy() == 1) {

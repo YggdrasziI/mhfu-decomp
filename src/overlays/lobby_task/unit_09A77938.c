@@ -1,6 +1,7 @@
 /* unit_09A77938: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A77938_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_stage.h"
 #pragma optimize_for_size off
 
@@ -20,14 +21,14 @@ extern s32 D_09B03BF0_lobby_task[];
 extern void func_088C6234(Unk09A4F060 *, s32, s32, f32, s32 *);
 extern void func_088C635C(Unk09A4F060 *, s32 *);
 
-void func_09A77938_lobby_task(char *arg0) {
+void func_09A77938_lobby_task(Unk09A0FDC4 *arg0) {
     s32 i;
     s32 n;
     s32 m;
 
     n = 0;
     m = 0;
-    switch (*(s32 *)(arg0 + 0x28)) {
+    switch (arg0->unk28) {
     case 0x5F:
         func_088C635C(D_09A4F060, D_09B03AB0_lobby_task);
         break;
@@ -113,5 +114,5 @@ void func_09A77938_lobby_task(char *arg0) {
     for (i = 0; i < m; i++) {
         func_088C6234(D_09A4F060, 0, 1, 1.0f, D_09B03A90_lobby_task);
     }
-    *(s32 *)(arg0 + 0x28) += 1;
+    arg0->unk28 += 1;
 }

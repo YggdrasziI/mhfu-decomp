@@ -101,7 +101,7 @@ extern void func_09C1E7A0(Unk09CFB898 *);
 extern void func_09C1E820(Unk09CFB898 *);
 extern void func_09C2BF00(Unk09D19760 *);
 extern void func_09C34018(Unk09D19760 *, char *, s32);
-extern u8 func_09A794C8_lobby_task(char *);
+extern u8 func_09A794C8_lobby_task(Unk09A0FDC4 *);
 extern u8 func_09A7B3E0_lobby_task(Unk09B22D70 *);
 extern u8 func_09A7B5A0_lobby_task(Unk09B22D70 *);
 extern void func_09A7C898_lobby_task(Unk09B23690 *);
@@ -109,10 +109,10 @@ extern void func_09ADB4B0_lobby_task(Unk09B23A98 *, u16);
 
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) (p->unk1C)
 #define MAP_ID(g) (*(u16 *)((g) + 0x6AF0E))
-#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)((p) + 0x2C) = pm; } }
-#define COUNT(p) (*(s32 *)((p) + 0x28))
+#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)p->unk2C = pm; } }
+#define COUNT(p) (p->unk28)
 #define SLOT(i) ((D_09A4F0D0->unk0[(i)].unk0 & 2) ? (char *)D_09A4F0D0->unk0[(i)].unk4 : 0)
 
 static inline s32 online(void) {
@@ -129,7 +129,7 @@ static inline s32 net_flag(char *p, s32 k) {
     return (*(s32 *)(p + 0x12C0) & k) != 0;
 }
 
-extern "C" void func_09A6C668_lobby_task(char *arg0) {
+extern "C" void func_09A6C668_lobby_task(Unk09A0FDC4 *arg0) {
     s32 start;
 
     switch (STATE(arg0)) {
@@ -162,21 +162,21 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
             if (func_09A794C8_lobby_task(arg0) == 1) {
                 Pos *p;
 
-                *(u16 *)(arg0 + 0x3C) = 0x42;
+                arg0->unk3C = 0x42;
                 p = (Pos *)(s32)D_09CE14C0;
-                *(f32 *)(arg0 + 0x40) = p->x;
-                *(f32 *)(arg0 + 0x44) = p->y;
-                *(f32 *)(arg0 + 0x48) = p->z;
-                *(u16 *)(arg0 + 0x4C) = p->w;
+                arg0->unk40 = p->x;
+                arg0->unk44 = p->y;
+                arg0->unk48 = p->z;
+                arg0->unk4C = p->w;
             } else {
                 Pos *p;
 
-                *(u16 *)(arg0 + 0x3C) = 0x8B;
+                arg0->unk3C = 0x8B;
                 p = (Pos *)(s32)D_09CE1950;
-                *(f32 *)(arg0 + 0x40) = p->x;
-                *(f32 *)(arg0 + 0x44) = p->y;
-                *(f32 *)(arg0 + 0x48) = p->z;
-                *(u16 *)(arg0 + 0x4C) = p->w;
+                arg0->unk40 = p->x;
+                arg0->unk44 = p->y;
+                arg0->unk48 = p->z;
+                arg0->unk4C = p->w;
             }
         } else {
             if (D_089CC438->unk6AF19 == 1) {
@@ -189,15 +189,15 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
                     func_09A7C898_lobby_task(D_09B23690_lobby_task);
                 }
             }
-            *(u16 *)(arg0 + 0x3C) = D_09B040A8_lobby_task[start].id;
-            *(F4 *)(arg0 + 0x40) = *(F4 *)&D_09B040AC_lobby_task[start];
+            arg0->unk3C = D_09B040A8_lobby_task[start].id;
+            *(F4 *)&arg0->unk40 = *(F4 *)&D_09B040AC_lobby_task[start];
             if (start == 4) {
                 D_089CC438->unk6AF14 &= ~4;
                 D_089CC438->unk6AF14 &= ~0x100;
             }
         }
         D_089CC438->unk6AF10 = 0;
-        MAP_ID((char *)D_089CC438) = *(u16 *)(arg0 + 0x3C);
+        MAP_ID((char *)D_089CC438) = arg0->unk3C;
         {
             s32 area = D_089CC438->unk6AF10;
             Unk09A4F060 *w = D_09A4F060;
@@ -215,7 +215,7 @@ extern "C" void func_09A6C668_lobby_task(char *arg0) {
         func_088B96D8(D_089CC434, 0, 0);
         if (online()) {
             func_08899954(D_09A0B544, (char *)&D_089CC438->unk4A0, (char *)D_089CC438 + 0x40, 0x7C);
-            func_0889942C(D_09A0B544, arg0 + 0x50);
+            func_0889942C(D_09A0B544, (char *)&arg0->unk50);
             STATE(arg0)++;
         } else {
             STATE(arg0) = 13;

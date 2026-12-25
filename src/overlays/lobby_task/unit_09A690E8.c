@@ -1,6 +1,7 @@
 /* unit_09A690E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A690E8_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_lobby_parts.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
@@ -35,7 +36,7 @@ typedef struct {
 } Game;
 
 extern Game *D_089CC438;
-extern char *D_09A0FDC4;
+extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09CFBBC8 *D_09CFBBC8;
 extern s32 func_0884FB6C(Game *);
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -47,8 +48,8 @@ extern s32 memcmp(void *, void *, s32);
 extern void func_088571E8(Game *);
 extern void func_088571F8(Game *, Ent *);
 extern s32 func_09A69730_lobby_task(Unk09B22D70_DA88 *, Ent *, u8);
-extern void func_09A78A30_lobby_task(char *);
-extern void func_09A78A50_lobby_task(char *, s8);
+extern void func_09A78A30_lobby_task(Unk09A0FDC4 *);
+extern void func_09A78A50_lobby_task(Unk09A0FDC4 *, s8);
 
 static inline s8 find_free(Game *g) {
     u8 i = 0;

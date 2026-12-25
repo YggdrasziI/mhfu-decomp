@@ -56,16 +56,16 @@ extern void func_09C1C168(Unk09CFB898 *, s32);
 extern u8 func_09C1DD40(Unk09CFB898 *, s32);
 extern u8 func_09C1DD50(Unk09CFB898 *);
 extern u8 func_09C1E2C0(Unk09CFB898 *, s32);
-extern void func_09A6C180_lobby_task(char *);
-extern u8 func_09A78500_lobby_task(char *);
-extern void func_09A78508_lobby_task(char *);
+extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
+extern u8 func_09A78500_lobby_task(Unk09A0FDC4 *);
+extern void func_09A78508_lobby_task(Unk09A0FDC4 *);
 extern void func_09AB20D8_lobby_task(char *, s32);
 extern char *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
 }
 
 #pragma optimize_for_size off
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) (p->unk1C)
 
 static inline u8 busy(void) {
     s32 s = D_089CC01C->unk1C;
@@ -76,7 +76,7 @@ static inline u8 busy(void) {
     return 1;
 }
 
-extern "C" void func_09A71E90_lobby_task(char *arg0) {
+extern "C" void func_09A71E90_lobby_task(Unk09A0FDC4 *arg0) {
     if (D_08A62C6C & 1) {
         func_09A78508_lobby_task(arg0);
     }
@@ -98,16 +98,16 @@ extern "C" void func_09A71E90_lobby_task(char *arg0) {
         if (busy() == 0) {
             s32 v;
 
-            *(s32 *)(arg0 + 0x28) = 0;
+            arg0->unk28 = 0;
             v = func_08880884(D_08A62D8C, 0x7F, D_089CC438->unk6ADDA);
             func_08882D9C(D_08A62D8C, 1, (u16)(func_09C1DD50(D_09CFB898) == 0 ? 0x19EE : 0x19F4), v, 0);
             STATE(arg0) += 1;
         }
         break;
     case 2: {
-        s32 t = *(s32 *)(arg0 + 0x28) + 1;
+        s32 t = arg0->unk28 + 1;
 
-        *(s32 *)(arg0 + 0x28) = t;
+        arg0->unk28 = t;
         if (t == 0xC6) {
             func_08883988(D_08A62D8C, 3, 0x45, 0, 0, 0, 0, 0, 0);
         } else if (t >= 0x50 && (t - 0x50) % 7 == 0) {
@@ -146,7 +146,7 @@ extern "C" void func_09A71E90_lobby_task(char *arg0) {
                     PMF pm = &C::func_09A723C8_lobby_task;
 
                     if (pm) {
-                        *(PMF *)(arg0 + 0x2C) = pm;
+                        *(PMF *)arg0->unk2C = pm;
                     }
                 }
             } else {
@@ -154,7 +154,7 @@ extern "C" void func_09A71E90_lobby_task(char *arg0) {
                     PMF pm = &C::func_09A72690_lobby_task;
 
                     if (pm) {
-                        *(PMF *)(arg0 + 0x2C) = pm;
+                        *(PMF *)arg0->unk2C = pm;
                     }
                 }
             }

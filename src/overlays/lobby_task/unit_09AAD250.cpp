@@ -1,6 +1,7 @@
 /* unit_09AAD250: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAD250_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_lobby_parts.h"
 #include "unk_box.h"
 #include "unk_village.h"
@@ -51,7 +52,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A0B544 *D_09A0B544;
-extern char *D_09A0FDC4;
+extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern s8 D_09B0AD88_lobby_task[];
 extern Unk09B22D70_12B10 *D_09B0FF80_lobby_task;
@@ -162,8 +163,8 @@ static inline char *member_find(Unk09A0B544 *o, u8 *id) {
     return 0;
 }
 
-static inline u8 *user_id(char *o, s32 i) {
-    return (u8 *)(o + i * 8 + 0x50);
+static inline u8 *user_id(Unk09A0FDC4 *o, s32 i) {
+    return (u8 *)&o->unk50[i];
 }
 
 static inline u8 member_seat(Unk09A0B544 *o, u8 i) {

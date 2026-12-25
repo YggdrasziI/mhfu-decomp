@@ -64,25 +64,25 @@ extern void func_088C6DF8(Unk09A4F060 *, char *, s32);
 extern void func_088CAB98(Unk09A4F060_0 *);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
-extern s32 func_09A78B38_lobby_task(char *);
-extern s32 func_09A78CE0_lobby_task(char *);
-extern void func_09A78E80_lobby_task(char *);
-extern void func_09A79198_lobby_task(char *, u16);
+extern s32 func_09A78B38_lobby_task(Unk09A0FDC4 *);
+extern s32 func_09A78CE0_lobby_task(Unk09A0FDC4 *);
+extern void func_09A78E80_lobby_task(Unk09A0FDC4 *);
+extern void func_09A79198_lobby_task(Unk09A0FDC4 *, u16);
 extern void func_09A79200_lobby_task(Unk08A62D90 *);
 extern s32 func_09A7B1D0_lobby_task(Unk09B22D70 *, u16);
 extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) ((p)->unk1C)
 #define MAP_ID(g) (*(u16 *)((g) + 0x6AF0E))
-#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)((p) + 0x2C) = pm; } }
+#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)(p)->unk2C = pm; } }
 
 static inline s32 online(void) {
     return (D_08A631A0->unkF7A57C & 1) != 0;
 }
 
-extern "C" void func_09A6CF80_lobby_task(char *arg0) {
+extern "C" void func_09A6CF80_lobby_task(Unk09A0FDC4 *arg0) {
     char *e;
     u16 id;
 

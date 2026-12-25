@@ -1,12 +1,13 @@
 /* unit_09D63118: module stage066 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63118_stage066.
  */
+#include "unk_task.h"
 #include "unk_stage.h"
 
 typedef unsigned char u8;
 typedef int s32;
 
-extern char *D_09A0FDC4;
+extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09A4F060 *D_09A4F060;
 extern char D_09D635D0_stage066[];
 extern char D_09D63620_stage066[];
@@ -18,7 +19,7 @@ extern char D_09D636F0_stage066[];
 extern char D_09D63740_stage066[];
 extern char D_09D63C80[];
 
-extern u8 func_09A794C8(char *);
+extern u8 func_09A794C8(Unk09A0FDC4 *);
 extern void func_088C354C(Unk09A4F060 *arg0, char *arg1);
 extern void func_09CB6628(s32 arg0, char *arg1, char *arg2, char *arg3);
 extern void func_09CB66F8(void);
@@ -29,7 +30,7 @@ extern void func_088CACCC(s32);
 void func_09D63118_stage066(s32 arg0) {
     u8 flag = 1;
 
-    if (func_09A794C8(D_09A0FDC4) == 1 && *(u8 *)(D_09A0FDC4 + 0x74) == 1) {
+    if (func_09A794C8(D_09A0FDC4) == 1 && D_09A0FDC4->unk74 == 1) {
         flag = 0;
     }
     if (flag == 1) {

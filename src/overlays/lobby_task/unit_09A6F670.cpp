@@ -39,16 +39,16 @@ extern void func_088906DC(Unk08A631A0 *);
 extern void func_08898948(Unk09A0B544 *);
 extern void func_088ADE7C(Unk09A1FDDC *);
 extern s32 func_088ADEAC(Unk09A1FDDC *);
-extern void func_09A789F8_lobby_task(char *);
+extern void func_09A789F8_lobby_task(Unk09A0FDC4 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09C2B278(Unk09CFBC28 *);
 extern void func_09C2B998(Unk09CFBC28 *);
 extern void func_09C2B9A8(Unk09CFBC28 *, u8);
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) (p->unk1C)
 
-extern "C" void func_09A6F670_lobby_task(char *arg0) {
+extern "C" void func_09A6F670_lobby_task(Unk09A0FDC4 *arg0) {
     u16 pad = func_0884FB6C(D_089CC438);
 
     switch (STATE(arg0)) {
@@ -76,7 +76,7 @@ extern "C" void func_09A6F670_lobby_task(char *arg0) {
                 PMF pm = &C::func_09A6DDD0_lobby_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x2C) = pm;
+                    *(PMF *)arg0->unk2C = pm;
                 }
             }
             STATE(arg0) = 0;

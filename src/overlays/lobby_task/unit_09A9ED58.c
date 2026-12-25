@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A9ED58_lobby_task.
  */
 
+#include "unk_task.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
 
@@ -12,10 +13,10 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_09A0FDC4;
+extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09CFB898 *D_09CFB898;
 
-extern u8 func_09A794C8_lobby_task(char *);
+extern u8 func_09A794C8_lobby_task(Unk09A0FDC4 *);
 extern s32 func_09C1C108(Unk09CFB898 *);
 
 void func_09A9ED58_lobby_task(Unk09B22D70 *p, char *a1, s32 a2) {

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6F538_lobby_task.
  * Owns the pointer to member at 0x09B03600 ({0, -1, func_09A6DDD0_lobby_task}).
  */
+#include "unk_task.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -30,7 +31,7 @@ extern u16 D_09B052EE_lobby_task;
 
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_088906DC(Unk08A631A0 *);
-extern void func_09A789F8_lobby_task(char *);
+extern void func_09A789F8_lobby_task(Unk09A0FDC4 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09C2B278(Unk09CFBC28 *);
@@ -38,9 +39,9 @@ extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09C2B998(Unk09CFBC28 *);
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) (p->unk1C)
 
-extern "C" void func_09A6F538_lobby_task(char *arg0) {
+extern "C" void func_09A6F538_lobby_task(Unk09A0FDC4 *arg0) {
     u16 pad = func_0884FB6C(D_089CC438);
 
     switch (STATE(arg0)) {
@@ -60,7 +61,7 @@ extern "C" void func_09A6F538_lobby_task(char *arg0) {
                 PMF pm = &C::func_09A6DDD0_lobby_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x2C) = pm;
+                    *(PMF *)arg0->unk2C = pm;
                 }
             }
             STATE(arg0) = 0;

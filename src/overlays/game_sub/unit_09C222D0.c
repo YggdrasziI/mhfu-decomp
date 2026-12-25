@@ -1,6 +1,7 @@
 /* unit_09C222D0: 0x09C222D0-0x09C224C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C222D0_game_sub.
  */
+#include "unk_task.h"
 #include "unk_village.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -16,12 +17,12 @@ typedef unsigned short u16;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern s32 D_09A0FDC4;
+extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09B22D70 *D_09B22D70;
 extern Unk09CFB898 *D_09CFB898_game_sub;
 extern s32 func_0884FB6C(Unk089CC438 *);
-extern void func_09A78A40(s32);
-extern void func_09A78A50(s32);
+extern void func_09A78A40(Unk09A0FDC4 *);
+extern void func_09A78A50(Unk09A0FDC4 *);
 extern void func_09A7BA50(Unk09B22D70 *, s32);
 extern s32 func_09C1B8C0_game_sub(Unk09CFB898 *, s8 *, s32);
 extern void func_09C1B788_game_sub(Unk09CFB898 *, s32, s32);

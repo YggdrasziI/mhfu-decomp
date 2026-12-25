@@ -3,6 +3,7 @@
  * Owns 0x09B03420-0x09B0359C (.data): pointers to member, 16 bytes apart, and two vectors
  * at 0x09B034A0 and 0x09B034B0.
  */
+#include "unk_task.h"
 #include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_parts.h"
@@ -86,10 +87,10 @@ extern void func_08901814(char *);
 extern void func_09C2B278(Unk09CFBC28 *);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09C2B9A8(Unk09CFBC28 *, u8);
-extern void func_09A6C180_lobby_task(char *);
-extern void func_09A6DDD0_lobby_task(char *);
-extern void func_09A79778_lobby_task(char *);
-extern void func_09A798C0_lobby_task(char *);
+extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
+extern void func_09A6DDD0_lobby_task(Unk09A0FDC4 *);
+extern void func_09A79778_lobby_task(Unk09A0FDC4 *);
+extern void func_09A798C0_lobby_task(Unk09A0FDC4 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7C9B8_lobby_task(Unk09B23690 *, s32, char *);
@@ -98,9 +99,9 @@ extern void func_09ABE1C8_lobby_task(char *, s32, char *);
 
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
-#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)((p) + 0x2C) = pm; } }
-#define FLAGS(p) (*(s32 *)((p) + 0x20))
+#define STATE(p) (p->unk1C)
+#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)p->unk2C = pm; } }
+#define FLAGS(p) (p->unk20)
 
 typedef struct { s8 b[6]; } Addr6;
 typedef struct { char pad0[0x50]; Addr6 id; u8 pad6[2]; } Task;
@@ -152,21 +153,21 @@ static inline s32 id_bits(s8 *b) {
     return (b[0] | b[1] | b[2] | b[3] | b[4] | b[5]);
 }
 
-extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
+extern "C" void func_09A6DDD0_lobby_task(Unk09A0FDC4 *arg0) {
     f32 fov;
 
     if (online()) {
         if (D_09A1FDDC->unkD != 0) {
             D_09A0B544->unk1AFC = 1;
         }
-        if ((*(u8 *)(arg0 + 0x3A) = sceWlanGetSwitchState() == 1) == 0 || D_09A0B544->unk1AFC != 0 || net_error((char *)&D_09A0B544->unk12C4)) {
+        if ((arg0->unk3A = sceWlanGetSwitchState() == 1) == 0 || D_09A0B544->unk1AFC != 0 || net_error((char *)&D_09A0B544->unk12C4)) {
             char *msg;
             char *f = (char *)&D_09A0B544->unk12C4;
 
             if (net_error(f)) {
                 *(s32 *)f &= ~0x8000;
                 msg = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F4_lobby_task);
-            } else if (*(u8 *)(arg0 + 0x3A) == 0) {
+            } else if (arg0->unk3A == 0) {
                 msg = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F0_lobby_task);
             } else {
                 msg = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F2_lobby_task);
@@ -189,10 +190,10 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
     if (online()) {
         Task *e;
         s32 i;
-        s32 joined = func_088994AC(D_09A0B544, arg0 + 0x50);
+        s32 joined = func_088994AC(D_09A0B544, (char *)&arg0->unk50);
 
         for (i = 1; i < 4; i++) {
-            e = (Task *)(arg0 + i * 8);
+            e = (Task *)((char *)arg0 + i * 8);
             if (id_bits(e->id.b) == 0) {
                 func_09A7CB38_lobby_task(D_09B23690_lobby_task, i);
             } else if (joined & (1 << i)) {
@@ -227,7 +228,7 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
         func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, D_09B22D70_lobby_task->unk24);
         if (FLAGS(arg0) & 2) {
             if (online()) {
-                if (*(u8 *)(arg0 + 0x75) == 0) {
+                if (arg0->unk75 == 0) {
                     SET_NEXT(arg0, func_09A71338_lobby_task);
                 } else {
                     SET_NEXT(arg0, func_09A6FDB8_lobby_task);
@@ -270,7 +271,7 @@ extern "C" void func_09A6DDD0_lobby_task(char *arg0) {
         SET_NEXT(arg0, func_09A73CF0_lobby_task);
     } else if ((FLAGS(arg0) & 0x10000) || (FLAGS(arg0) & 0x20000)) {
         STATE(arg0) = 0;
-        *(u8 *)(arg0 + 0x73) = 0;
+        arg0->unk73 = 0;
         if (FLAGS(arg0) & 0x10000) {
             D_089CC438->unk4A0.unk69254.unk0 = 6;
         } else if (FLAGS(arg0) & 0x20000) {

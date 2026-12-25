@@ -1,6 +1,7 @@
 /* unit_09AB2FC0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB2FC0_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -22,14 +23,14 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D90 *D_08A62D90;
 extern u16 D_089ACA0C;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09A0FDC4;
+extern Unk09A0FDC4 *D_09A0FDC4;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08885E3C(Unk08A62D90 *, s16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
-extern void func_09A78AD8_lobby_task(char *);
+extern void func_09A78AD8_lobby_task(Unk09A0FDC4 *);
 
 /* Checks a stock entry at the key frame: message when it is empty, else opens its menu. */
 void func_09AB2FC0_lobby_task(UnkObj_A *o) {

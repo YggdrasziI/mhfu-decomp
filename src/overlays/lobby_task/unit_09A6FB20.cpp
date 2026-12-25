@@ -67,7 +67,7 @@ extern void func_09A7C898_lobby_task(Unk09B23690 *);
 extern void func_09AE8C40_lobby_task(Unk09B22D70_A888 *);
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) (p->unk1C)
 
 static inline s32 loading(void) {
     Unk09A44C60 *p = D_09A44C60;
@@ -75,7 +75,7 @@ static inline s32 loading(void) {
     return (p->unk970 | p->unk971) != 0;
 }
 
-extern "C" void func_09A6FB20_lobby_task(char *arg0) {
+extern "C" void func_09A6FB20_lobby_task(Unk09A0FDC4 *arg0) {
     s32 i;
     s32 off;
 
@@ -115,7 +115,7 @@ extern "C" void func_09A6FB20_lobby_task(char *arg0) {
             PMF pm = &C::func_09A71338_lobby_task;
 
             if (pm) {
-                *(PMF *)(arg0 + 0x2C) = pm;
+                *(PMF *)arg0->unk2C = pm;
             }
         }
         func_09A7B7F0_lobby_task(D_09B22D70_lobby_task, 0xD, 0);

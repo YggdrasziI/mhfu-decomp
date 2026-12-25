@@ -35,7 +35,7 @@ extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
 extern void func_09ADC250_lobby_task(Unk09B23A98 *);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
-extern void func_09A6C180_lobby_task(char *);
+extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
 }
 
 static inline bool busy(void) {
@@ -47,37 +47,37 @@ static inline bool busy(void) {
     return true;
 }
 
-static inline void set_state(char *p) {
+static inline void set_state(Unk09A0FDC4 *p) {
     PMF pm = &C::func_09A6DDD0_lobby_task;
 
     if (pm) {
-        *(PMF *)(p + 0x2C) = pm;
+        *(PMF *)&p->unk2C[0] = pm;
     }
 }
 
-extern "C" void func_09A77DD0_lobby_task(char *arg0) {
+extern "C" void func_09A77DD0_lobby_task(Unk09A0FDC4 *arg0) {
     Rec4 *rec;
-    switch (*(s32 *)(arg0 + 0x1C)) {
+    switch (arg0->unk1C) {
     case 0:
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);
-        *(s32 *)(arg0 + 0x1C) += 1;
+        arg0->unk1C += 1;
         break;
     case 1:
         D_09CFBBF0->unk5 = 0;
         func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
-        *(s32 *)(arg0 + 0x1C) += 1;
+        arg0->unk1C += 1;
         break;
     case 2:
         rec = &D_09CE4848[D_09A4F060->unk288];
         func_08882C24(D_08A62D8C, 0, 8, rec->unk2);
         func_0884D790(D_089CC01C, 8, 0);
-        *(s32 *)(arg0 + 0x1C) += 1;
+        arg0->unk1C += 1;
         break;
     case 3:
         if (busy() == 0) {
             D_09B22D70_lobby_task->unk8 = 0;
             D_09B22D70_lobby_task->unk0 = 0;
-            *(s32 *)(arg0 + 0x1C) = 0;
+            arg0->unk1C = 0;
             set_state(arg0);
         }
         break;

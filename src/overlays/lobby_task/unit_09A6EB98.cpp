@@ -85,7 +85,7 @@ extern void func_0888571C(Unk08A62D8C *, s32, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
 extern s32 func_08886064(Unk08A62D90 *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09A6C180_lobby_task(char *);
+extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
 extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);
 extern void func_09A95C08_lobby_task(Unk09B22D70 *, char *);
@@ -97,9 +97,9 @@ extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
-#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)((p) + 0x2C) = pm; } }
-#define TIMER(p) (*(s32 *)((p) + 0x28))
+#define STATE(p) (p->unk1C)
+#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)p->unk2C = pm; } }
+#define TIMER(p) (p->unk28)
 
 static inline u8 busy(void) {
     s32 s = D_089CC01C->unk1C;
@@ -118,7 +118,7 @@ static inline void place(UnkObj_A *o, s32 motion, s32 angle) {
     o->unk1F4 = *(u16 *)((char *)o + 0x320) = angle;
 }
 
-extern "C" void func_09A6EB98_lobby_task(char *arg0) {
+extern "C" void func_09A6EB98_lobby_task(Unk09A0FDC4 *arg0) {
     UnkObj_A *o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     switch (STATE(arg0)) {
@@ -201,7 +201,7 @@ extern "C" void func_09A6EB98_lobby_task(char *arg0) {
         func_09A6C180_lobby_task(arg0);
         if (--TIMER(arg0) < 0) {
             func_09A7B7F0_lobby_task(D_09B22D70_lobby_task, 3, 0);
-            *(u8 *)(arg0 + 0x74) = 2;
+            arg0->unk74 = 2;
             STATE(arg0) = 0;
             SET_NEXT(arg0, func_09A6DDD0_lobby_task);
         }
@@ -221,7 +221,7 @@ extern "C" void func_09A6EB98_lobby_task(char *arg0) {
         func_09A6C180_lobby_task(arg0);
         if (busy() == 0) {
             func_09A7B7F0_lobby_task(D_09B22D70_lobby_task, 2, 0);
-            *(u8 *)(arg0 + 0x74) = 3;
+            arg0->unk74 = 3;
             STATE(arg0) = 0;
             SET_NEXT(arg0, func_09A6DDD0_lobby_task);
         }
@@ -286,7 +286,7 @@ extern "C" void func_09A6EB98_lobby_task(char *arg0) {
             func_0884FAC4((char *)D_089CC438, 2);
             D_09B22D70_lobby_task->unk8 = 0;
             D_09B22D70_lobby_task->unk0 = 0;
-            *(u8 *)(arg0 + 0x73) = 0;
+            arg0->unk73 = 0;
             STATE(arg0) = 0;
             SET_NEXT(arg0, func_09A6DDD0_lobby_task);
         }

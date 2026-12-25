@@ -24,7 +24,7 @@ static inline u8 busy(void) {
     return 1;
 }
 
-void func_09A798C0_lobby_task(char *arg0) {
+void func_09A798C0_lobby_task(Unk09A0FDC4 *arg0) {
     if (busy() == 1) {
         return;
     }

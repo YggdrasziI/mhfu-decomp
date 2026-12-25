@@ -1,8 +1,10 @@
 /* unit_09A78AE8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A78AE8_lobby_task.
  */
+#include "unk_task.h"
+
 typedef int s32;
 
-void func_09A78AE8_lobby_task(char *arg0) {
-    *(s32 *)(arg0 + 0x20) |= 0x400;
+void func_09A78AE8_lobby_task(Unk09A0FDC4 *arg0) {
+    arg0->unk20 |= 0x400;
 }

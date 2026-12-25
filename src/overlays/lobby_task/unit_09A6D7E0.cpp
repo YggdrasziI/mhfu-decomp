@@ -74,18 +74,18 @@ extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern void func_09C1AEC0(Unk09CFB898 *);
 extern u16 func_09C2A9E8(Unk09CFBBF0 *);
 extern void func_09C9A010(char *);
-extern void func_09A6DDD0_lobby_task(char *);
-extern u8 func_09A794C8_lobby_task(char *);
-extern void func_09A79520_lobby_task(char *);
-extern void func_09A795C8_lobby_task(char *);
-extern void func_09A796B0_lobby_task(char *);
+extern void func_09A6DDD0_lobby_task(Unk09A0FDC4 *);
+extern u8 func_09A794C8_lobby_task(Unk09A0FDC4 *);
+extern void func_09A79520_lobby_task(Unk09A0FDC4 *);
+extern void func_09A795C8_lobby_task(Unk09A0FDC4 *);
+extern void func_09A796B0_lobby_task(Unk09A0FDC4 *);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
 
 }
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) ((p)->unk1C)
 #define MAP_ID(g) (*(u16 *)((g) + 0x6AF0E))
-#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)((p) + 0x2C) = pm; } }
+#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)(p)->unk2C = pm; } }
 
 static inline char *slot1(Unk09A4F0D0 *t) {
     return (t->unk0[1].unk0 & 2) ? (char *)t->unk0[1].unk4 : 0;
@@ -108,7 +108,7 @@ static inline u8 busy(void) {
     return 1;
 }
 
-extern "C" void func_09A6D7E0_lobby_task(char *arg0) {
+extern "C" void func_09A6D7E0_lobby_task(Unk09A0FDC4 *arg0) {
     char *d;
 
     switch (STATE(arg0)) {
@@ -140,7 +140,7 @@ extern "C" void func_09A6D7E0_lobby_task(char *arg0) {
             }
         }
         func_088B97A0(D_089CC434);
-        *(s32 *)(arg0 + 0x20) = 0;
+        arg0->unk20 = 0;
         if (MAP_ID((char *)D_089CC438) == 0xD) {
             if (D_089CC438->unk4A0.unk69254.unk0 == 3) {
                 STATE(arg0) = 0;
@@ -177,14 +177,14 @@ extern "C" void func_09A6D7E0_lobby_task(char *arg0) {
         func_09C9A010((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
         if (MAP_ID((char *)D_089CC438) == 0x8B) {
             if (func_09A794C8_lobby_task(arg0) == 1) {
-                if (*(u8 *)(arg0 + 0x74) == 2) {
+                if (arg0->unk74 == 2) {
                     func_09A795C8_lobby_task(arg0);
                     break;
                 }
             }
         } else if (MAP_ID((char *)D_089CC438) == 0x42) {
             if (func_09A794C8_lobby_task(arg0) == 1) {
-                switch (*(u8 *)(arg0 + 0x74)) {
+                switch (arg0->unk74) {
                 case 1:
                     func_09A79520_lobby_task(arg0);
                     return;

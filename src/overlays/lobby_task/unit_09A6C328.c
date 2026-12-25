@@ -1,6 +1,7 @@
 /* unit_09A6C328: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6C328_lobby_task.
  */
+#include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_net.h"
 #include "unk_main.h"
@@ -72,7 +73,7 @@ static inline s32 check_c(void) {
     return r;
 }
 
-void func_09A6C328_lobby_task(char *arg0, s32 arg1) {
+void func_09A6C328_lobby_task(Unk09A0FDC4 *arg0, s32 arg1) {
     s32 snd;
 
     if ((s32)((D_08A631A0->unkF7A57C & 1) != 0) == 1) {
@@ -82,12 +83,12 @@ void func_09A6C328_lobby_task(char *arg0, s32 arg1) {
                 if (D_08A631A0->unkF7A554 & 0x10) {
                     func_0882A9DC(D_089CBBEC, 0xDA, 5, 0x8F);
                 }
-                if (*(u8 *)(arg0 + 0x70) == 0) {
+                if (arg0->unk70 == 0) {
                     snd = 1;
                 }
-                *(u8 *)(arg0 + 0x70) = 1;
+                arg0->unk70 = 1;
             } else {
-                *(u8 *)(arg0 + 0x70) = 0;
+                arg0->unk70 = 0;
             }
         }
         if (arg1 & 2) {
@@ -95,12 +96,12 @@ void func_09A6C328_lobby_task(char *arg0, s32 arg1) {
                 if (D_08A631A0->unkF7A554 & 0x10) {
                     func_0882A9DC(D_089CBBEC, 0xC4, 1, 0x1B);
                 }
-                if (*(u8 *)(arg0 + 0x71) == 0) {
+                if (arg0->unk71 == 0) {
                     snd = 1;
                 }
-                *(u8 *)(arg0 + 0x71) = 1;
+                arg0->unk71 = 1;
             } else {
-                *(u8 *)(arg0 + 0x71) = 0;
+                arg0->unk71 = 0;
             }
         }
         if (arg1 & 2) {
@@ -108,12 +109,12 @@ void func_09A6C328_lobby_task(char *arg0, s32 arg1) {
                 if (D_08A631A0->unkF7A554 & 0x10) {
                     func_0882A9DC(D_089CBBEC, 0xAE, 1, 0x1EE);
                 }
-                if (*(u8 *)(arg0 + 0x72) == 0) {
+                if (arg0->unk72 == 0) {
                     snd = 1;
                 }
-                *(u8 *)(arg0 + 0x72) = 1;
+                arg0->unk72 = 1;
             } else {
-                *(u8 *)(arg0 + 0x72) = 0;
+                arg0->unk72 = 0;
             }
         }
         if (snd) {

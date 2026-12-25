@@ -2,8 +2,10 @@
  * Bounds (hypothesis): one function, func_09A78500_lobby_task.
  * Same code as func_08865DBC (src/unit_08865DBC.c) with other symbols and constants.
  */
+#include "unk_task.h"
+
 typedef unsigned char u8;
 
-u8 func_09A78500_lobby_task(char *arg0) {
-    return *(u8 *)(arg0 + 0x73);
+u8 func_09A78500_lobby_task(Unk09A0FDC4 *arg0) {
+    return arg0->unk73;
 }

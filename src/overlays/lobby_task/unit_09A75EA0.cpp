@@ -65,8 +65,8 @@ extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09C57BA0(char *, s32);
 extern void func_09C94810(char *, char *);
 extern void func_09C9A010(char *);
-extern void func_09A6C180_lobby_task(char *);
-extern void func_09A78508_lobby_task(char *);
+extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
+extern void func_09A78508_lobby_task(Unk09A0FDC4 *);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AB4FD8_lobby_task(char *);
 extern void func_09AB4FF8_lobby_task(char *);
@@ -80,7 +80,7 @@ extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 
 #pragma optimize_for_size off
 
-#define STATE(p) (*(s32 *)((p) + 0x1C))
+#define STATE(p) (p->unk1C)
 
 static inline u8 busy(void) {
     s32 s = D_089CC01C->unk1C;
@@ -91,7 +91,7 @@ static inline u8 busy(void) {
     return 1;
 }
 
-extern "C" void func_09A75EA0_lobby_task(char *arg0) {
+extern "C" void func_09A75EA0_lobby_task(Unk09A0FDC4 *arg0) {
     UnkObj_A *obj = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Unk089CC438_6A238 *quest = &D_089CC438->unk4A0.unk69D98;
 
@@ -99,7 +99,7 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
     case 0:
         func_08882C24(D_08A62D8C, 0, 8, 0x37);
         func_0884D790(D_089CC01C, 8, 1);
-        *(u8 *)(arg0 + 0x73) = 0;
+        arg0->unk73 = 0;
         STATE(arg0) = STATE(arg0) + 1;
         break;
     case 1:
@@ -137,7 +137,7 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
             STATE(arg0) = 0;
             pm = &C::func_09A6DDD0_lobby_task;
             if (pm) {
-                *(PMF *)(arg0 + 0x2C) = pm;
+                *(PMF *)arg0->unk2C = pm;
             }
             return;
         }
@@ -241,7 +241,7 @@ extern "C" void func_09A75EA0_lobby_task(char *arg0) {
                 PMF pm = &C::func_09A77DD0_lobby_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x2C) = pm;
+                    *(PMF *)arg0->unk2C = pm;
                 }
             }
         }
