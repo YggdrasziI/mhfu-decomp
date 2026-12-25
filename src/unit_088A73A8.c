@@ -5,10 +5,10 @@
 
 typedef int s32;
 
-extern void func_088A9F4C(char *);
+extern void func_088A9F4C(s32);
 extern void func_088A9FF8(void);
 
-void func_088A73A8(char *arg0) {
+void func_088A73A8(s32 arg0) {
     func_088A9F4C(arg0);
 }
 

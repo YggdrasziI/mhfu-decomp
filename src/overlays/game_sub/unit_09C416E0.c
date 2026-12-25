@@ -39,7 +39,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern void func_09C38988_game_sub(UnkObj_A *o, void *k, Sphere *out);
+extern void func_09C38988_game_sub(UnkObj_A *o, s32 k, Sphere *out);
 extern void func_09C41D28_game_sub(Vec *out, Ang *a);
 extern void func_09C41D10_game_sub(Mtx *m);
 extern void func_09C41C60_game_sub(Mtx *dst, Mtx *src, f32 a);

@@ -20,8 +20,8 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158_game_task(s32, char *);
-extern char *func_09B67078_game_task(Unk09C18FD0_502C *);
-extern void func_09B734A8_game_task(char *, UnkObj_A *, void *, s32, s32, u16, u16);
+extern char * func_09B67078_game_task(Unk09C18FD0_502C *);
+extern void func_09B734A8_game_task(char *, UnkObj_A *, s32, s32, s32, u16, u16);
 
 static inline char *make(char *mem) {
     char *p;
@@ -33,7 +33,7 @@ static inline char *make(char *mem) {
     return p;
 }
 
-void func_09B63F60_game_task(Unk09C18FD0 *arg0, void *ent, void *a2, s32 a3, s32 a4,
+void func_09B63F60_game_task(Unk09C18FD0 *arg0, void *ent, s32 a2, s32 a3, s32 a4,
                              u16 a5, u16 a6) {
     char *mem;
     char *p;

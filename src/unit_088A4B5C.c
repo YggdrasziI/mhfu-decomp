@@ -4,10 +4,10 @@
 
 typedef int s32;
 
-extern s32 func_088A47C4(void *);
+extern s32 func_088A47C4(s32);
 extern s32 D_09A0EB10[16];
 
-s32 func_088A4B5C(void *arg0) {
+s32 func_088A4B5C(s32 arg0) {
     s32 ret;
     s32 i;
 

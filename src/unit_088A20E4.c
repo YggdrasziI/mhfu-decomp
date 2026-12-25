@@ -7,7 +7,7 @@
 typedef int s32;
 
 extern char D_09A0D25C;
-extern s32 func_088A1E70(char *, void *, s32);
+extern s32 func_088A1E70(char *, s32, s32);
 extern void func_088A177C(char *);
 extern void func_088A178C(char *);
 extern void func_088A17D8(char *);
@@ -15,7 +15,7 @@ extern void func_088A1814(char *);
 extern void func_088A2244(char *);
 extern void func_088A2410(void *);
 
-s32 func_088A20E4(char *arg0, void *arg1, s32 arg2) {
+s32 func_088A20E4(char *arg0, s32 arg1, s32 arg2) {
     switch (*(s32 *)(arg0 + 0x54)) {
     case 1:
     case 3:

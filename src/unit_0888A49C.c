@@ -12,10 +12,10 @@ typedef struct {
     char pad[12];
 } Entry_0888A49C;
 
-extern s32 func_0888B884(char *, char *, void *);
-extern s32 func_0888B994(char *, char *, char *, char *);
+extern s32 func_0888B884(char *, char *, s32);
+extern s32 func_0888B994(char *, char *, char *, s32);
 
-s32 func_0888A49C(char *arg0, char *arg1, char *arg2, void *arg3) {
+s32 func_0888A49C(char *arg0, char *arg1, char *arg2, s32 arg3) {
     *(u8 *)(arg1 + 0x8) = func_0888B884(arg0, arg2, arg3);
     if (func_0888B994(arg0, arg1, arg2, arg3) != 0) {
         *(float *)(arg1 + 0x4) = *(float *)(arg1 + 0x0) /

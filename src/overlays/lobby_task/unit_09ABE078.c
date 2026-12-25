@@ -14,7 +14,7 @@ typedef float f32;
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09ABDDB8_lobby_task(char *, s32, char *);
 
-void func_09ABE078_lobby_task(char *self, UnkObj_A *id, f32 frame) {
+void func_09ABE078_lobby_task(char *self, s32 id, f32 frame) {
     if (func_08864348((UnkObj_A_80 *)(self + 0x80), 0, frame)) {
         func_09ABDDB8_lobby_task(self, (s32)id, self + 0x200);
     }

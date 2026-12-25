@@ -6,10 +6,10 @@
 
 typedef int s32;
 
-extern void func_0889EA94(Unk08A62D84 *, void *);
-extern void func_0889EAAC(Unk08A62D84 *, char *);
+extern void func_0889EA94(Unk08A62D84 *, s32);
+extern void func_0889EAAC(Unk08A62D84 *, s32);
 
-void func_088802F4(Unk08A62D84 *arg0, void *arg1) {
+void func_088802F4(Unk08A62D84 *arg0, s32 arg1) {
     if (arg1 != 0) {
         func_0889EA94(arg0, arg1);
         return;

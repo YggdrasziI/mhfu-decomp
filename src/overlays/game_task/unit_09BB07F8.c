@@ -111,7 +111,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern u16 func_088147C8(Unk089CBBE4 *);
 extern s32 func_09AA5EB0_game_task(UnkObj_A *);
 
-void func_09BB07F8_game_task(Unk09A652A0 *o, Unk09A652A0 *step, f32 dist) {
+void func_09BB07F8_game_task(Unk09A652A0 *o, s32 step, f32 dist) {
     IVec r;
     Vec in;
     Vec out;

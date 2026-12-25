@@ -10,31 +10,31 @@
 typedef int s32;
 
 extern int func_088A6024(int i, int v);
-extern s32 func_088A4B5C(void *);
-extern s32 func_088A4BC4(void *);
-extern s32 func_088A4BE8(void *);
-extern s32 func_088A4BF0(void *, void *);
-extern s32 func_088A4CB0(void *, void *, void *);
+extern s32 func_088A4B5C(s32);
+extern s32 func_088A4BC4(s32);
+extern s32 func_088A4BE8(s32);
+extern s32 func_088A4BF0(s32, s32);
+extern s32 func_088A4CB0(void *, void *, s32);
 extern s32 func_088A59C4(void *);
-extern s32 func_088A6014(void *);
+extern s32 func_088A6014(s32);
 
-void func_0889EC78(void *arg0) {
+void func_0889EC78(s32 arg0) {
     func_088A4B5C(arg0);
 }
 
-void func_0889EC80(void *arg0) {
+void func_0889EC80(s32 arg0) {
     func_088A4BC4(arg0);
 }
 
-s32 func_0889EC88(void *arg0) {
+s32 func_0889EC88(s32 arg0) {
     return func_088A4BE8(arg0);
 }
 
-void func_0889EC90(void *arg0, void *arg1) {
+void func_0889EC90(s32 arg0, s32 arg1) {
     func_088A4BF0(arg0, arg1);
 }
 
-void func_0889EC98(void *arg0) {
+void func_0889EC98(s32 arg0) {
     func_088A6014(arg0);
 }
 
@@ -46,6 +46,6 @@ s32 func_0889ECA8(void *arg0) {
     return func_088A59C4(arg0);
 }
 
-s32 func_0889ECB0(void *arg0, void *arg1, void *arg2) {
+s32 func_0889ECB0(void *arg0, void *arg1, s32 arg2) {
     return func_088A4CB0(arg0, arg1, arg2);
 }

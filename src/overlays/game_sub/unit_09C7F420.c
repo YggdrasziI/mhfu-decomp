@@ -15,7 +15,7 @@ typedef struct {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *func_09C85698_game_sub(void *a0, s16 a1);
+extern char *func_09C85698_game_sub(s32 a0, s16 a1);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -24,7 +24,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C7F420_game_sub(Vec *pos, f32 f, s32 id, void *owner, s32 flag) {
+void func_09C7F420_game_sub(Vec *pos, f32 f, s32 id, s32 owner, s32 flag) {
     char *e;
 
     e = func_09C85698_game_sub(owner, id);

@@ -7,9 +7,9 @@
 typedef unsigned int u32;
 typedef int s32;
 
-extern s32 func_088A489C(void *);
+extern s32 func_088A489C(u32);
 
-s32 func_088A4BC4(void *a0) {
+s32 func_088A4BC4(u32 a0) {
     s32 ret;
 
     ret = func_088A489C(a0);

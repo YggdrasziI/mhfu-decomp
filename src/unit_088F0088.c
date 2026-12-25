@@ -9,13 +9,13 @@
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 func_088F012C(Unk09A5242C *, char *);
-extern s32 func_088F1664(Unk09A5242C *, char *, Unk089CC438_4A58 *);
-extern s32 func_088F2224(Unk09A5242C *, char *);
-extern s32 func_088F2B0C(Unk09A5242C *, char *);
-extern s32 func_088F368C(Unk09A5242C *, char *, Unk089CC438_4A58 *);
+extern s32 func_088F012C(Unk09A5242C *, s32);
+extern s32 func_088F1664(Unk09A5242C *, s32, Unk089CC438_4A58 *);
+extern s32 func_088F2224(Unk09A5242C *, s32);
+extern s32 func_088F2B0C(Unk09A5242C *, s32);
+extern s32 func_088F368C(Unk09A5242C *, s32, Unk089CC438_4A58 *);
 
-s32 func_088F0088(Unk09A5242C *arg0, char *arg1, s32 arg2) {
+s32 func_088F0088(Unk09A5242C *arg0, s32 arg1, s32 arg2) {
     switch (arg2) {
     case 0:
         return func_088F368C(arg0, arg1, (Unk089CC438_4A58 *)(&D_089CC438->unk4A0.unk672B8));

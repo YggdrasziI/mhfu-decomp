@@ -18,7 +18,7 @@ extern void func_08907CEC(s32);
 extern s32 func_0890A760(s32);
 extern void func_08907DA4(s32, s32);
 extern s32 sceKernelDcacheWritebackAll(void);
-extern void func_08907A84(s32, s32, s32, void *, void *);
+extern void func_08907A84(s32, s32, s32, s32, void *);
 extern void func_08907A28(s32);
 
 void func_09A79008_download_task(s32 color, s32 tex, s16 x, s16 y, s16 w, s16 h, s16 u0, s16 v0, s16 u1, s16 v1) {

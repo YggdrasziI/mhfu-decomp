@@ -12,14 +12,14 @@ extern char D_09D63560_stage253[];
 extern char D_09D63580_stage253[];
 extern char D_09D635B0_stage253[];
 
-extern void func_088C4844(Unk09A4F060 *, s32);
+extern void func_088C4844(Unk09A4F060 *, char *);
 extern void func_088C4BB4(Unk09A4F060 *, s32);
 extern void func_088CACCC(Unk09A4F060_0 *);
 
 void func_09D63118_stage253(Unk09A4F060_0 *arg0) {
     s32 i;
 
-    func_088C4844(D_09A4F060, (s32)D_09D63560_stage253);
+    func_088C4844(D_09A4F060, D_09D63560_stage253);
     for (i = 0; i < 12; i++) {
         func_088C4BB4(D_09A4F060, (s32)D_09D63580_stage253);
         func_088C4BB4(D_09A4F060, (s32)D_09D635B0_stage253);

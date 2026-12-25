@@ -23,9 +23,9 @@ extern "C" {
 extern Unk09C121B0 *D_09C121B0;
 extern Rec5 D_09CD37B0_game_sub;
 extern Rec5 D_09CD37D0_game_sub;
-void func_09AB1420(Unk09C121B0 *base, u8 id, void *a, Rec5 *out);
+void func_09AB1420(Unk09C121B0 *base, u8 id, int a, Rec5 *out);
 
-void func_09C38988_game_sub(UnkObj_A *p, void *a, Rec5 *out)
+void func_09C38988_game_sub(UnkObj_A *p, int a, Rec5 *out)
 {
     switch ((u8)((char *)p)[0x1E9]) {
     case 0:

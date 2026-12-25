@@ -15,7 +15,7 @@ extern char D_09A9DE38_download_task[];
 extern void memset(void *, s32, u32);
 extern int sprintf(char *, char *, ...);
 
-void func_09A81F08_download_task(s32 x, s32 y, void *v) {
+void func_09A81F08_download_task(s32 x, s32 y, s32 v) {
     char buf[256];
     memset(buf, 0, 0x100);
     sprintf(buf, D_09A9DE38_download_task, v);

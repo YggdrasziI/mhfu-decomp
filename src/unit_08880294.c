@@ -6,12 +6,12 @@
 
 typedef int s32;
 
-extern void func_0889EA9C(void *);
-extern void func_0889EAA4(char *);
-extern void func_0889EAB4(char *);
-extern void func_0889EABC(char *);
+extern void func_0889EA9C(s32);
+extern void func_0889EAA4(s32);
+extern void func_0889EAB4(s32);
+extern void func_0889EABC(s32);
 
-void func_08880294(Unk08A62D84 *arg0, void *arg1, s32 arg2) {
+void func_08880294(Unk08A62D84 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         func_0889EAA4(arg1);
         return;
@@ -19,7 +19,7 @@ void func_08880294(Unk08A62D84 *arg0, void *arg1, s32 arg2) {
     func_0889EABC(arg1);
 }
 
-void func_088802C4(Unk08A62D84 *arg0, void *arg1, s32 arg2) {
+void func_088802C4(Unk08A62D84 *arg0, s32 arg1, s32 arg2) {
     if (arg2 != 0) {
         func_0889EA9C(arg1);
         return;

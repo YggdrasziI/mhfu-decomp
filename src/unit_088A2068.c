@@ -8,9 +8,9 @@ typedef int s32;
 extern char D_09A0D258;
 extern void func_088A177C(char *);
 extern void func_088A178C(char *);
-extern s32 func_088A20E4(char *, void *, s32);
+extern s32 func_088A20E4(char *, s32, s32);
 
-s32 func_088A2068(char *arg0, void *arg1, s32 arg2) {
+s32 func_088A2068(char *arg0, s32 arg1, s32 arg2) {
     s32 temp_s0;
 
     func_088A177C(&D_09A0D258);

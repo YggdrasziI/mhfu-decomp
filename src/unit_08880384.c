@@ -12,9 +12,9 @@ typedef short s16;
 extern int D_089B24D8;
 extern int D_09A0DA8C;
 extern void func_0889EA8C(void *p);
-extern void func_0889EA84(void *x, int v, int t);
+extern void func_0889EA84(int x, int v, int t);
 
-void func_08880384(Unk08A62D84 *unused, void *x, int t) {
+void func_08880384(Unk08A62D84 *unused, int x, int t) {
     if (t != 0) {
         t = 0x10000000 / t;
     } else {
@@ -23,7 +23,7 @@ void func_08880384(Unk08A62D84 *unused, void *x, int t) {
     func_0889EA84(x, 0x7F, t);
 }
 
-void func_088803A4(Unk08A62D84 *unused, void *x, int t) {
+void func_088803A4(Unk08A62D84 *unused, int x, int t) {
     if (t != 0) {
         t = 0x10000000 / t;
     } else {

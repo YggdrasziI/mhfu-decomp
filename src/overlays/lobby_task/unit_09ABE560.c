@@ -24,7 +24,7 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s3
 extern s32 func_09ABE8F0_lobby_task(UnkObj_A *, s32);
 extern void func_09ABE400_lobby_task(UnkObj_A *);
 
-void func_09ABE560_lobby_task(char *o, UnkObj_A *a1, f32 frame) {
+void func_09ABE560_lobby_task(char *o, s32 a1, f32 frame) {
     char *rec = (char *)&D_089CC438->unk4A0.unk6974C[*(u16 *)(o + 0x1E6)];
     s32 id;
     s32 kind;

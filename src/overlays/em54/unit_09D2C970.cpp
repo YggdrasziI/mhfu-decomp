@@ -49,7 +49,7 @@ extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s3
 extern void func_09B64140(Unk09C18FD0 *, char *, Vec *, s32);
 extern void func_09B658B8(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32);
 extern void func_09C6F068(f32, char *, s32, s32, s32, s32);
-extern void func_09C6F370(char *, UnkObj_A *, s32, f32);
+extern void func_09C6F370(char *, s32, s32, f32);
 extern void func_09C79370(f32, char *, u8, u8);
 extern void func_09C8A430(f32, char *, s32, s32);
 extern void func_09C8ABE8(char *, s32, s32, s32, f32, Vec *);
@@ -531,7 +531,7 @@ void func_09D2C970_em54(char *p) {
         break;
     case 0x435:
         if (func_08864348((UnkObj_A_80 *)(p + 0x80), 0, 90.0f)) {
-            func_09C6F370(p, (UnkObj_A *)13, 0, 4.0f);
+            func_09C6F370(p, 13, 0, 4.0f);
         }
         break;
     case 0x436:

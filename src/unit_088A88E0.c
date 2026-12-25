@@ -5,9 +5,9 @@
 
 #include "unk_peer.h"
 
-extern void func_088A8570(Session *, void *);
+extern void func_088A8570(Session *, s32);
 
-s32 func_088A88E0(Session *arg0, s32 idx, u8 flags, char *arg3) {
+s32 func_088A88E0(Session *arg0, s32 idx, u8 flags, s32 arg3) {
     u8 i;
     u8 st;
 
