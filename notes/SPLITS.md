@@ -353,10 +353,15 @@ fields of a TGA file. It is the same compiler at `-O2 -G0` (`$v0`/`$v1` first, n
   different registers from one block to the next.
 - `func_0890AFDC` (RLE4), `func_0890B7CC` (TGA pixels) and `func_0890B918` (the TIM2
   loader) match since 2026-12-23.
-- Written but not matching: `func_08909814` (one `move`), `func_0890ACD0` and
-  `func_0890B35C` (two registers exchanged), `func_0890A0C4` (the order of one
-  constant), `func_08909960`, `func_0890A310` and `func_0890A588` (registers).
-- `func_089099F4` is written (same structure), far from matching: registers and order.
+- Written but not matching (2026-12-25), NonMatching units compiled for the report: `func_08906A48`,
+  `func_08908598` and `func_089088A0` (`src/gcc3`), `func_08908244` (`src/gcc3_ins`), `func_08909814`,
+  `func_08909960`, `func_089099F4`, `func_0890A0C4`, `func_0890A310`, `func_0890A588`, `func_0890ACD0` and
+  `func_0890B35C` (`src/gcc3_o2`). They use plain `& 0xFFFFFF` and `& ~15`. All but `func_08906A48` were run beside the
+  function of the image on 400 random inputs each: same result, same calls, same memory.
+- `func_089099F4`: with a divisor read from an unsigned field, this GCC drops the test of `a % b < 0` (wrong when `a` is
+  negative; the original keeps the test). A `short` local for the divisor keeps it.
+- `func_08903ED0`, `func_08903F48` and `func_089040A0` (assembly) are the standard SHA-1: one block with the state in memory, one
+  block with the state in $s0-$s4, and the digest of a buffer. Run on 400 random buffers, the last one gives the standard result.
 
 ### Start of the C library region (2026-12-21)
 
@@ -1194,6 +1199,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_08859848` | 0x08859848-0x08859AE4 | 1 function (speed; chunk lookup in a `.TMH` header) | 100 % |
 | `unit_08859AE4` | 0x08859AE4-0x08859AF0 | 1 small function | 100 % |
 | `unit_08859AF0` | 0x08859AF0-0x08859B44 | 1 small function | 100 % |
+| `unit_08859B44` | 0x08859B44-0x08859C40 | 1 function, NonMatching (the allocator of the heaps, hypothesis; same behaviour on random heaps) | not linked |
 | `unit_08859C40` | 0x08859C40-0x08859D14 | 1 function (frees a block of the func_08859B44 heap, hypothesis) | 100 % |
 | `unit_08859D14` | 0x08859D14-0x0885A1B8 | 1 function; jump table 0x0893142C-0x08931450 in the unit | 100 % |
 | `unit_0885A1B8` | 0x0885A1B8-0x0885A23C | 1 small function | 100 % |
