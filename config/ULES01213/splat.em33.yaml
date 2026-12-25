@@ -136,7 +136,7 @@ segments:
       - [0x4560, cpp, overlays/em33/unit_09D1E6E0]
       - [0x4CB0, cpp, overlays/em33/unit_09D1EE30]
       - [0x4D10, cpp, overlays/em33/unit_09D1EE90]
-      - [0x4DD8, c, overlays/em33/unit_09D1EF58]
+      - [0x4DD8, cpp, overlays/em33/unit_09D1EF58]
       - [0x4DE0, cpp, overlays/em33/unit_09D1EF60]
       - [0x5CD0, c, overlays/em33/unit_09D1FE50]
       - [0x5D08, c, overlays/em33/unit_09D1FE88]

@@ -28,7 +28,6 @@ extern void func_09ACC7B8(Unk09AC46B0 *p);
 extern f32 func_09AD9820(UnkObj_A *s, f32 v);
 extern void func_09AD9860(UnkObj_A *s, f32 a, f32 b, u16 flags);
 extern void func_09ADA340(UnkObj_A *p);
-void func_09D1A288_em33(Unk089BB894 *p, s32 a1, s32 a2, u8 a3);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -68,13 +67,13 @@ static inline u8 is_clear(Unk09AC46B0 *p) {
     return (p->unk6DB != 0) ^ 1;
 }
 
-void func_09D1A288_em33(Unk089BB894 *p, s32 a1, s32 a2, u8 a3) {
+void Unk089BB894::func_09D1A288_em33(s32 a1, s32 a2, u8 a3) {
     u16 m;
     f32 b;
     f32 d;
 
-    if ((u8)((is_clear(p) != 0) ^ 1) == 1) {
-        func_09AD0FA8(p);
+    if ((u8)((is_clear(this) != 0) ^ 1) == 1) {
+        func_09AD0FA8(this);
     } else if (a3 == 3 || a3 == 4) {
         return;
     }
@@ -84,13 +83,13 @@ void func_09D1A288_em33(Unk089BB894 *p, s32 a1, s32 a2, u8 a3) {
         case 7:
             break;
         case 8:
-            func_09ACC3A0(p);
+            func_09ACC3A0(this);
             break;
         case 9:
-            func_09ACC558(p);
+            func_09ACC558(this);
             break;
         case 10:
-            func_09ACC7B8(p);
+            func_09ACC7B8(this);
             break;
         }
         break;
@@ -109,13 +108,13 @@ void func_09D1A288_em33(Unk089BB894 *p, s32 a1, s32 a2, u8 a3) {
         case 14:
             b = 300.0f;
         call:
-            func_09AD9860(p, 1000.0f, b, 0);
+            func_09AD9860(this, 1000.0f, b, 0);
             if (m == 10 || m == 14) {
-                if (p->unk50A != 1) {
-                    d = p->unk76C - func_09AD9820(p, 300.0f);
-                    p->unk76C = d;
+                if (this->unk50A != 1) {
+                    d = this->unk76C - func_09AD9820(this, 300.0f);
+                    this->unk76C = d;
                     if (d <= 0.0f) {
-                        p->unk76C = 0.0f;
+                        this->unk76C = 0.0f;
                     }
                 }
             }
@@ -124,16 +123,16 @@ void func_09D1A288_em33(Unk089BB894 *p, s32 a1, s32 a2, u8 a3) {
         case 0x14:
         case 0x10:
         case 0x13:
-            *(s32 *)&p->unk4B0 = 0x3F933333;
+            *(s32 *)&this->unk4B0 = 0x3F933333;
         case 0xF:
         case 0x12:
-            func_09AD9860(p, 900.0f, 500.0f, 2);
-            if (p->unk50A == 0) {
-                p->unk637 = 0;
-                p->unk414 = (p->unk322 % 120 + 180) / 2;
+            func_09AD9860(this, 900.0f, 500.0f, 2);
+            if (this->unk50A == 0) {
+                this->unk637 = 0;
+                this->unk414 = (this->unk322 % 120 + 180) / 2;
             } else {
-                p->unk637 = 1;
-                p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+                this->unk637 = 1;
+                this->unk76C = dist_xz((Vec *)&this->unk200, (Vec *)&this->unk5D0);
             }
             break;
         }
@@ -145,37 +144,37 @@ void func_09D1A288_em33(Unk089BB894 *p, s32 a1, s32 a2, u8 a3) {
     case 4:
         switch ((u16)a2) {
         case 3:
-            func_09ACC728(p);
+            func_09ACC728(this);
             break;
         case 5:
-            func_09ACC558(p);
+            func_09ACC558(this);
             break;
         }
         break;
     case 5:
         if ((u16)a2 == 1) {
-            if (func_0886A58C(D_08A62C7C, p) != 0) {
-                func_09ADA340(p);
+            if (func_0886A58C(D_08A62C7C, this) != 0) {
+                func_09ADA340(this);
             }
         }
-        p->unk4B0 = 1.0f;
-        func_09AC8690(p, a1, p->unk299, a3);
+        this->unk4B0 = 1.0f;
+        func_09AC8690(this, a1, this->unk299, a3);
         break;
     case 7:
-        if (p->unk299 == 0x10) {
-            p->unk204 = D_09BCC5A8[p->unk29A];
-            p->unk280 = 0;
-            if (p->unk50A == 0) {
-                p->unk637 = 0;
-                p->unk414 = (p->unk322 % 120 + 180) / 2;
+        if (this->unk299 == 0x10) {
+            this->unk204 = D_09BCC5A8[this->unk29A];
+            this->unk280 = 0;
+            if (this->unk50A == 0) {
+                this->unk637 = 0;
+                this->unk414 = (this->unk322 % 120 + 180) / 2;
             } else {
-                p->unk637 = 1;
-                p->unk76C = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
+                this->unk637 = 1;
+                this->unk76C = dist_xz((Vec *)&this->unk200, (Vec *)&this->unk5D0);
             }
         }
-        p->unk4B0 = 1.0f;
-        func_09AC8690(p, a1, p->unk299, a3);
+        this->unk4B0 = 1.0f;
+        func_09AC8690(this, a1, this->unk299, a3);
         break;
     }
-    func_09AC8690(p, a1, a2, a3);
+    func_09AC8690(this, a1, a2, a3);
 }

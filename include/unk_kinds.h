@@ -340,6 +340,17 @@ typedef struct Unk089BB894_790 {
 #ifdef __cplusplus
 struct Unk089BB894 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BB894_790 unk790;
+    /* table +0x18 */ void func_09D1EF60_em33();
+    /* table +0x34 */ void func_09D1E638_em33(float *a1, float *a2);
+    /* table +0x40 */ void func_09D1E370_em33();
+    /* table +0x74 */ void func_09D1A200_em33();
+    /* table +0x7C */ void func_09D1DF00_em33();
+    /* table +0x80 */ void func_09D1E698_em33();
+    /* table +0x84 */ void func_09D1E3B0_em33();
+    /* table +0x88 */ void func_09D1A288_em33(int a1, int a2, unsigned char a3);
+    /* table +0xE4 */ void func_09D1EE90_em33();
+    /* table +0xEC */ void func_09D1EF58_em33();
+    /* table +0xF0 */ void func_09D1EE30_em33();
 };
 #endif
 

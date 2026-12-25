@@ -10,18 +10,17 @@ typedef unsigned char u8;
 
 extern "C" {
 void func_09D1E6E0_em33(Unk09AC46B0 *arg0);
-void func_09D1E698_em33(Unk089BB894 *arg0);
 }
 
-void func_09D1E698_em33(Unk089BB894 *arg0) {
-    Unk089BB894_790 *p = &arg0->unk790;
+void Unk089BB894::func_09D1E698_em33() {
+    Unk089BB894_790 *p = &this->unk790;
 
     switch (p->unk10) {
     case 0:
         p->unk10 = p->unk10 + 1;
         break;
     case 1:
-        func_09D1E6E0_em33(arg0);
+        func_09D1E6E0_em33(this);
         break;
     }
 }

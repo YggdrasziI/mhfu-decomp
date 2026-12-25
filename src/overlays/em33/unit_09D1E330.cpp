@@ -27,9 +27,9 @@ void func_09D1E330_em33(Unk089BB894 *obj) {
     obj->vfunc_88(0, 1, 0);
 }
 
-void func_09D1E370_em33(Unk089BB894 *obj) {
-    func_09C64BD0(obj, 0);
-    func_09C64BD0(obj, 1);
-    func_09C57BA0((void *)obj, 4);
+void Unk089BB894::func_09D1E370_em33() {
+    func_09C64BD0(this, 0);
+    func_09C64BD0(this, 1);
+    func_09C57BA0((void *)this, 4);
 }
 }

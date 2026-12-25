@@ -77,6 +77,7 @@ EXTERN_FUNCTIONS = project.CONFIG["compiler"].get("extern_functions", {})
 # `linux` a Linux program built on this machine (tools/common/linux_run.py: WSL on Windows)
 COMPILER_DIRS = project.CONFIG["compiler"].get("dirs", {})
 FILE_FLAGS = project.CONFIG["compiler"].get("file_flags", {})  # one source: extra flags
+MEMBER_NAMES = project.CONFIG["compiler"].get("member_names")  # member functions: their name alone
 
 AS_FLAGS = "-EL -march=mips32r2 -mabi=32 -G0 -no-pad-sections -Iinclude"
 LD_FLAGS = "-EL --no-check-sections"
@@ -183,6 +184,8 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
         extern_used.add(source)
         variables["cc_wrap"] = variables.get("cc_wrap", "") + "".join(
             f"--extern-function {ninja_syntax.escape(f)} " for f in externs)
+    if MEMBER_NAMES and source.endswith(".cpp") and not any(source.startswith(d + "/") for d in project.CONFIG["compiler"].get("dirs", {})):
+        variables["cc_wrap"] = variables.get("cc_wrap", "") + f'--plain-members "{ninja_syntax.escape(MEMBER_NAMES)}" '
     for section, align in module.section_align.items():
         if section == ".data" and source in data_only_sources(module):
             continue  # a data unit's globals keep the compiler's 4-byte alignment, as linked

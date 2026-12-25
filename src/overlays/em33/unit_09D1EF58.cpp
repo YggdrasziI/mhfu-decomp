@@ -2,5 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1EF58_em33.
  * Same code as func_0884DE34 (src/unit_0884DE34.c) with other symbols.
  */
-void func_09D1EF58_em33(void) {
+#include "unk_kinds.h"
+
+void Unk089BB894::func_09D1EF58_em33() {
 }

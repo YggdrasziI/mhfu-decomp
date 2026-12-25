@@ -24,7 +24,6 @@ typedef struct Vec3 {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
-void func_09D1E3B0_em33(Unk089BB894 *a0);
 }
 
 static inline void mtx_identity(f32 *dst) {
@@ -68,29 +67,29 @@ static inline void copy3x3(f32 *dst, Mtx *src) {
     *(Vec3 *)(dst + 8) = *(Vec3 *)&src->m[8];
 }
 
-void func_09D1E3B0_em33(Unk089BB894 *a0) {
+void Unk089BB894::func_09D1E3B0_em33() {
     Mtx tmp;
     UnkObj_A_80_110 *p;
     f32 *dst;
 
     mtx_identity(tmp.m);
-    p = func_0886421C(&a0->unk80, 0x18);
+    p = func_0886421C(&this->unk80, 0x18);
     dst = (f32 *)p->unk150[0].unk0;
     tmp.m[12] = p->unk150[0].unk0[12];
     tmp.m[13] = p->unk150[0].unk0[13];
     tmp.m[14] = p->unk150[0].unk0[14];
-    if (a0->unk298 != 5) {
+    if (this->unk298 != 5) {
         rot_x(tmp.m, ANG(-((D_089CC438->unk1C & 0xF) << 12)));
     }
     copy3x3(dst, &tmp);
 
     mtx_identity(tmp.m);
-    p = func_0886421C(&a0->unk80, 0x19);
+    p = func_0886421C(&this->unk80, 0x19);
     dst = (f32 *)p->unk150[0].unk0;
     tmp.m[12] = p->unk150[0].unk0[12];
     tmp.m[13] = p->unk150[0].unk0[13];
     tmp.m[14] = p->unk150[0].unk0[14];
-    if (a0->unk298 != 5) {
+    if (this->unk298 != 5) {
         rot_x(tmp.m, ANG(-(((D_089CC438->unk1C & 0xF) - 5) << 12)));
     }
     copy3x3(dst, &tmp);
