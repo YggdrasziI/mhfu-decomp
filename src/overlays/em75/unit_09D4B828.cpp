@@ -108,7 +108,7 @@ void func_09D4B828_em75(Unk09C18FD0_502C *o, char *e) {
         break;
     case 6:
     case 0x1F:
-        if ((*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 && *(u16 *)(e + 0x324) != 0x3EC && *(u16 *)(e + 0x324) != 0x3F1 && *(u16 *)(e + 0x324) != 0x3F4 && *(u16 *)(e + 0x324) != 0x3F5) || o->unk14 == 0) {
+        if ((*(u16 *)(e + 0x324) != o->unkC2 && *(u16 *)(e + 0x324) != 0x3EC && *(u16 *)(e + 0x324) != 0x3F1 && *(u16 *)(e + 0x324) != 0x3F4 && *(u16 *)(e + 0x324) != 0x3F5) || o->unk14 == 0) {
             o->unk14 = 0;
             {
                 F3 pm;
@@ -164,7 +164,7 @@ void func_09D4B828_em75(Unk09C18FD0_502C *o, char *e) {
         }
         break;
     default:
-        if (*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 || o->unk14 == 0) {
+        if (*(u16 *)(e + 0x324) != o->unkC2 || o->unk14 == 0) {
             o->unk14 = 0;
             {
                 F3 pm;

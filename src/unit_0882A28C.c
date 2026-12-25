@@ -32,7 +32,7 @@ extern s16 D_089386F4;
 extern s16 D_089386F6;
 extern s16 D_089386F8;
 
-extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s32, s32, s32, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s32, u8, u8, u8, u8, s32);
 
 void func_0882A28C(Unk089CBBEC *arg0, Fade *e) {
     switch (e->state) {

@@ -49,7 +49,7 @@ void func_09AD3DF8_game_task(UnkObj_A *self, Arg *arg) {
     s32 k;
     Vec *e;
 
-    if (*(u16 *)&self->unk35E > 0 || *(s8 *)&self->unk4C0 > 0 ||
+    if (self->unk35E > 0 || self->unk4C0 > 0 ||
         self->unk6DB == 0) {
         return;
     }

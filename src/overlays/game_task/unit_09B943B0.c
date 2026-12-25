@@ -136,7 +136,7 @@ s32 func_09B943B0_game_task(Unk09C18FD0_502C *self) {
     moved = 0;
     switch (self->unk8A) {
     case 0:
-        if (alive(owner) == 0 || owner->unk1D4 == 3 || (owner->unk324 != 0x417 && owner->unk324 != 0x41A) || *(s16 *)&self->unkC2 >= 300) {
+        if (alive(owner) == 0 || owner->unk1D4 == 3 || (owner->unk324 != 0x417 && owner->unk324 != 0x41A) || self->unkC2 >= 300) {
             sub->count = 0;
             vec_copy(&sub->part[0].v60, &sub->part[0].pos);
             self->unk8A++;
@@ -219,7 +219,7 @@ s32 func_09B943B0_game_task(Unk09C18FD0_502C *self) {
         }
     }
     if (moved != 0) {
-        if (*(s16 *)&self->unkC2 % 10 == 0) {
+        if (self->unkC2 % 10 == 0) {
             func_09ACB3E0_game_task((UnkObj_A *)owner, 0x42, D_089AA1C8[owner->unk1E8], func_08866284((UnkObj_A *)owner), 0, (Vec *)self->unk40, 3);
         }
     }

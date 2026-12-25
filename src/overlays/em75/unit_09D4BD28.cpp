@@ -91,7 +91,7 @@ void func_09D4BD28_em75(Unk09C18FD0_502C *o, char *e) {
     }
     switch (o->unkD) {
     case 0x27:
-        if ((*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 && *(u16 *)(e + 0x324) != 0x3EC && *(u16 *)(e + 0x324) != 0x3F1) || o->unk14 == 0) {
+        if ((*(u16 *)(e + 0x324) != o->unkC2 && *(u16 *)(e + 0x324) != 0x3EC && *(u16 *)(e + 0x324) != 0x3F1) || o->unk14 == 0) {
             o->unk14 = 0;
             {
                 F3 pm;
@@ -105,7 +105,7 @@ void func_09D4BD28_em75(Unk09C18FD0_502C *o, char *e) {
         }
         break;
     case 0x28:
-        if ((*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 && *(u16 *)(e + 0x324) != 0x410) || o->unk14 == 0) {
+        if ((*(u16 *)(e + 0x324) != o->unkC2 && *(u16 *)(e + 0x324) != 0x410) || o->unk14 == 0) {
             o->unk14 = 0;
             {
                 F3 pm;
@@ -133,7 +133,7 @@ void func_09D4BD28_em75(Unk09C18FD0_502C *o, char *e) {
         }
         break;
     case 0x64:
-        if ((*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 && *(u16 *)(e + 0x324) != 0x43E) || o->unk14 == 0) {
+        if ((*(u16 *)(e + 0x324) != o->unkC2 && *(u16 *)(e + 0x324) != 0x43E) || o->unk14 == 0) {
             o->unk14 = 0;
             {
                 F3 pm;
@@ -147,7 +147,7 @@ void func_09D4BD28_em75(Unk09C18FD0_502C *o, char *e) {
         }
         break;
     default:
-        if (*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 || o->unk14 == 0) {
+        if (*(u16 *)(e + 0x324) != o->unkC2 || o->unk14 == 0) {
             o->unk14 = 0;
             {
                 F3 pm;

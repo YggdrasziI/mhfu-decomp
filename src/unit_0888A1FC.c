@@ -18,8 +18,8 @@ void func_0888A1FC(char *arg0) {
     arg0[0x91] = 0;
     switch (*(u8 *)(arg0 + 0x98)) {
     case 0:
-        if (*(u8 *)&s0->unkA80 != 0) {
-            s1[0x4E] = *(u8 *)&s0->unkA80;
+        if (s0->unkA80 != 0) {
+            s1[0x4E] = s0->unkA80;
             *(s32 *)(s1 + 0x50) = s0->unkA7C;
             s1[0x9B] = 0;
             *(s32 *)(arg0 + 0x9C) = 0;

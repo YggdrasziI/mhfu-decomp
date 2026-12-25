@@ -126,7 +126,7 @@ extern "C" void func_0883E4B8(Unk089CBBEC *p) {
             func_0882FC50(p, (Frame *)&D_0893B11C, buf, 0xFF);
         }
     }
-    func_08819128(p, 1, *(u16 *)&p->unk58E, -1);
+    func_08819128(p, 1, p->unk58E, -1);
     switch (p->unk52F) {
     case 4:
         if (p->unk5DA == 0) {

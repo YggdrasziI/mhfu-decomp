@@ -19,9 +19,9 @@ void func_09AD8070_game_task(UnkObj_A *self, s32 bit);
 void func_09AD7F48_game_task(UnkObj_A *self, s32 bit) {
     s32 mask = 1 << bit;
 
-    if ((*(u16 *)&self->unk774 & mask) == 0) {
+    if ((self->unk774 & mask) == 0) {
         func_09AD8070_game_task(self, bit);
     }
-    *(u16 *)&self->unk774 |= mask;
+    self->unk774 |= mask;
     D_08A62C7C->unk5C2[self->unk1E8] |= mask;
 }

@@ -56,10 +56,10 @@ extern Unk09C121B0 *D_09C121B0;
 extern void func_08842504(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
 extern void func_088423E0(Unk089CBBEC *, u16, u16, u16, u8, u8, u8, u8);
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
-extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
+extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890DFC(Unk08A631A8 *, s16, s16);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_088266CC(Unk089CBBEC *, Unk09A652A0 *);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
@@ -126,7 +126,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {
     found = 0;
     if (arg1->unk566 != 0) {
         found = 1;
-    } else if (arg1->unk1E8 != 0xC || *(s8 *)&arg1->unk15CE == 0) {
+    } else if (arg1->unk1E8 != 0xC || arg1->unk15CE == 0) {
         for (i = 0; i < 20; i++) {
             e = (UnkObj_A *)get_entry(D_09C121B0, i);
             if (e == 0) {
@@ -157,7 +157,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {
         func_0882A9DC(arg0, arg2 + D_0893B5A4, arg3 + D_0893B5A6, 0x19);
     }
     if (arg1->unk1E8 == 0xC) {
-        switch (*(s8 *)&arg1->unk15CE) {
+        switch (arg1->unk15CE) {
         case 1:
             func_0882A9DC(D_089CBBEC, arg2 + D_0893B5A4, arg3 + D_0893B5A6, 0x1EC);
             break;

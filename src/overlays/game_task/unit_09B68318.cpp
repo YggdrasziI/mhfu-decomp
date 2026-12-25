@@ -193,7 +193,7 @@ void func_09B68318_game_task(Unk09C18FD0_502C *o) {
     if (o->unk89 == 0) {
         s16 k = func_088DA398((UnkObj_A *)e, 8);
 
-        if (k != 0 && (e->unk5F2 > 0 || e->unk1E8 == 1 || e->unk1E8 == 5)) {
+        if (k != 0 && (*(u8 *)&e->unk5F2 > 0 || e->unk1E8 == 1 || e->unk1E8 == 5)) {
             if (k < 0) {
                 if (e->unk322 % 100 < -k) {
                     o->unk1E = (s32)(0.75f * (f32)(u32)o->unk1E);

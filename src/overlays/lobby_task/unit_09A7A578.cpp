@@ -127,7 +127,7 @@ static inline s32 count_out(Unk09A5242C *p) {
 
 static inline s32 all_out(void) {
     Unk09A5242C *p = D_09A5242C;
-    s32 r = *(u8 *)&p->unkA728;
+    s32 r = p->unkA728;
 
     if (r != 0) {
         r = count_out(p);

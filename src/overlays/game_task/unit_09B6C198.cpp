@@ -106,11 +106,11 @@ void func_09B6C198_game_task(Unk09C18FD0_502C *o) {
     s32 ry;
     s32 rx;
 
-    (*(s16 *)&o->unkC2)++;
+    (o->unkC2)++;
     func_09B67BB8_game_task((Unk09C18FD0_502C *)o);
     switch (o->unk8B) {
     case 0:
-        if (*(s16 *)&o->unkC2 >= 0x1A) {
+        if (o->unkC2 >= 0x1A) {
             o->unk8B++;
             o->unkC2 = 0;
             o->unkA0[1] = 50.0f;
@@ -129,7 +129,7 @@ void func_09B6C198_game_task(Unk09C18FD0_502C *o) {
         }
         break;
     case 1:
-        if (*(s16 *)&o->unkC2 >= 7) {
+        if (o->unkC2 >= 7) {
             o->unk8B++;
             o->unk14 = 1;
         }
@@ -137,19 +137,19 @@ void func_09B6C198_game_task(Unk09C18FD0_502C *o) {
         o->unk90[0] += 0x2000;
         o->unk90[1] += 0x2000;
         if (IS_LOCAL(o)) {
-            if (*(s16 *)&o->unkC2 == 1) {
+            if (o->unkC2 == 1) {
                 func_08883B54(D_08A62D8C, 1, 0x24, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)o->unk40, 1, 0, 0, 0);
             }
-            if (*(s16 *)&o->unkC2 != 0 && *(s16 *)&o->unkC2 % 15 == 0) {
+            if (o->unkC2 != 0 && o->unkC2 % 15 == 0) {
                 func_08883B54(D_08A62D8C, 1, 0x25, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)o->unk40, 1, 0, 0, 0);
             }
-            if (*(s16 *)&o->unkC2 & 1) {
+            if (o->unkC2 & 1) {
                 ry = TO_ANG(func_09B6C5F0_game_task(o->unkA0[0], o->unkA0[2]));
                 rx = TO_ANG(-func_09B6C5F0_game_task(o->unkA0[1], func_09B6C5C8_game_task(o->unkA0[0] * o->unkA0[0] + o->unkA0[2] * o->unkA0[2])));
                 func_09C58C50((u16)(rx + 0x8000), ry, 2, (Vec *)o->unk40, 1.0f);
             }
         }
-        if (*(s16 *)&o->unkC2 >= 0x12) {
+        if (o->unkC2 >= 0x12) {
             if (IS_LOCAL(o)) {
                 func_09C752D0((Vec *)o->unk40, 0x10, 1.0f);
                 if (o->unkD == 0x18) {

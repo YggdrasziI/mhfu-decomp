@@ -21,7 +21,7 @@ extern Unk09A44C5C *D_09A44C5C;
 extern u16 D_089B5558[];
 extern u16 D_089B555C;
 
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern char *func_09A63198(Unk09A44C5C *, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);

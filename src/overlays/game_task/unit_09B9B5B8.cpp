@@ -86,7 +86,7 @@ void func_09B9B5B8_game_task(Unk09C18FD0_502C *o) {
         }
         break;
     }
-    if (*(u16 *)(e + 0x324) == *(s16 *)&o->unkC2 && o->unk14 != 0 && *(u8 *)(e + 0x1D4) < 2) {
+    if (*(u16 *)(e + 0x324) == o->unkC2 && o->unk14 != 0 && *(u8 *)(e + 0x1D4) < 2) {
         return;
     }
     o->unk14 = 0;

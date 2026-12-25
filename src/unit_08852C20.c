@@ -36,7 +36,7 @@ void func_08852C20(Unk089CC438 *arg0, s32 arg1) {
     s8 old;
     s32 v;
 
-    old = *(s8 *)&arg0->unk6ADD8;
+    old = arg0->unk6ADD8;
     arg0->unk6ADD8 = D_0899BE20;
     arg0->unk6ADD9 = D_0899BE21;
     arg0->unk6ADDA = D_0899BE22;
@@ -53,7 +53,7 @@ void func_08852C20(Unk089CC438 *arg0, s32 arg1) {
     arg0->unk6ADE5 = D_0899BE2D;
     if ((arg1 & 0xFF) == 1) {
         Unk08A631A0 *p;
-        v = *(s8 *)&arg0->unk6ADD8;
+        v = arg0->unk6ADD8;
         p = D_08A631A0;
         p->unkF7A574 = v;
         D_09A1DB50 = v;

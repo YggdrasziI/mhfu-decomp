@@ -53,7 +53,7 @@ void func_09B8F4A8_game_task(Unk09C18FD0_502C *o) {
     e = get_entry(D_09C121B0_game_task, o->unk15);
     switch (o->unkD) {
     default:
-        if (*(u16 *)(e + 0x324) == *(s16 *)&o->unkC2 && o->unk14 != 0) {
+        if (*(u16 *)(e + 0x324) == o->unkC2 && o->unk14 != 0) {
             return;
         }
         o->unk14 = 0;
@@ -71,7 +71,7 @@ void func_09B8F4A8_game_task(Unk09C18FD0_502C *o) {
     case 0x1B:
     case 0x23:
         o->unk1D = 0x63;
-        if (*(u16 *)(e + 0x324) == *(s16 *)&o->unkC2 && o->unk14 != 0) {
+        if (*(u16 *)(e + 0x324) == o->unkC2 && o->unk14 != 0) {
             break;
         }
         o->unk14 = 0;

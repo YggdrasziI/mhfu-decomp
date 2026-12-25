@@ -13,15 +13,15 @@ void func_09AC7520_game_task(Unk09AC46B0 *p) {
     if (p->unk468 != 0) {
         (p->unk468)--;
     }
-    if (*(u16 *)&p->unk2BA != 0) {
-        (*(u16 *)&p->unk2BA)--;
+    if (p->unk2BA != 0) {
+        (p->unk2BA)--;
     }
-    if (*(u16 *)&p->unk35E != 0) {
-        (*(u16 *)&p->unk35E)--;
+    if (p->unk35E != 0) {
+        (p->unk35E)--;
     }
     if (p->unk6DB != 0 && p->unk3D0 != 0xFF && p->unk3D0 != 0) {
-        if (*(s16 *)&p->unk3D2 != 0) {
-            (*(s16 *)&p->unk3D2)--;
+        if (p->unk3D2 != 0) {
+            (p->unk3D2)--;
         } else {
             p->unk3D0 = 0;
         }

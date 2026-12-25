@@ -77,8 +77,8 @@ void func_09A68EC8_game_task(Unk09A652A0 *o)
 
     func_088D6488(o);
     if (o->unk468 != 0) o->unk468--;
-    if (*(u16 *)&o->unk2BA != 0) (*(u16 *)&o->unk2BA)--;
-    if (*(u16 *)&o->unk35E != 0) (*(u16 *)&o->unk35E)--;
+    if (o->unk2BA != 0) (o->unk2BA)--;
+    if (o->unk35E != 0) (o->unk35E)--;
     if (o->unk620 != 0) o->unk620--;
     if (o->unk552 != 0) o->unk552--;
     if (o->unk10F4 > 0) {

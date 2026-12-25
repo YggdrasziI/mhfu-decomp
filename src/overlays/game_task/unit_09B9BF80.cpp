@@ -33,7 +33,7 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
 
 void func_09B9BF80_game_task(Unk09C18FD0_502C *o) {
     o->unk1D = 0x63;
-    if (++*(s16 *)&o->unkC2 > o->unk8B) {
+    if (++o->unkC2 > o->unk8B) {
         o->unk1D = 0;
         set_pmf(o);
     }

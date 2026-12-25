@@ -51,8 +51,8 @@ void func_09A67E68_game_task(Unk09A652A0 *p, s16 d, s32 mode)
             flag = 1;
         }
         r = func_088DAB94((UnkObj_A *)p, p->unk10F2);
-        if (p->unk5F2 != r) {
-            if (r < p->unk5F2) {
+        if (*(u8 *)&p->unk5F2 != r) {
+            if (r < *(u8 *)&p->unk5F2) {
                 func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA98));
             } else {
                 func_088307BC(D_089CBBEC, func_0885151C(D_089CC438, D_089ACA9A));

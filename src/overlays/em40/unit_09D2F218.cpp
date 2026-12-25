@@ -41,7 +41,7 @@ void func_09D2F218_em40(Unk09C18FD0_502C *o) {
     switch (o->unkD) {
     case 0x1C:
         o->unk1D = 0x63;
-        if (*(u16 *)(e + 0x324) == *(s16 *)&o->unkC2 && o->unk14 != 0) {
+        if (*(u16 *)(e + 0x324) == o->unkC2 && o->unk14 != 0) {
             return;
         }
         o->unk14 = 0;
@@ -96,7 +96,7 @@ void func_09D2F218_em40(Unk09C18FD0_502C *o) {
         }
         return;
     default:
-        if (*(u16 *)(e + 0x324) == *(s16 *)&o->unkC2 && o->unk14 != 0) {
+        if (*(u16 *)(e + 0x324) == o->unkC2 && o->unk14 != 0) {
             return;
         }
         o->unk14 = 0;

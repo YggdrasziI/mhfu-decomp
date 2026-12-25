@@ -38,7 +38,7 @@ extern void func_09A61480_install_task(Task *, s32, s32, s32, s32, s32, s32, s32
 extern void func_09A618E8_install_task(Task *, s32, s32, s32);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_088BA494(s32, s32, u16);
 extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);

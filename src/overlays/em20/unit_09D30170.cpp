@@ -44,7 +44,7 @@ void func_09D30170_em20(Unk09C18FD0_502C *o) {
     if (o->unkD == 0x16) {
         *(s16 *)((char *)o + 0xFA) = 5;
     }
-    if (*(u16 *)(e + 0x324) == *(s16 *)&o->unkC2 && o->unk14 != 0) {
+    if (*(u16 *)(e + 0x324) == o->unkC2 && o->unk14 != 0) {
         return;
     }
     o->unk14 = 0;

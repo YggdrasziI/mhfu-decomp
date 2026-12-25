@@ -14,10 +14,10 @@ void func_09AD7668_game_task(Unk09AC46B0 *self) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if ((*(u16 *)&self->unk776 & (1 << i)) != 0
-            && (*(u16 *)&self->unk774 & (1 << i)) == 0) {
+        if ((self->unk776 & (1 << i)) != 0
+            && (self->unk774 & (1 << i)) == 0) {
             func_09AD7F48_game_task((UnkObj_A *)self, i);
         }
     }
-    *(u16 *)&self->unk774 |= *(u16 *)&self->unk776;
+    self->unk774 |= self->unk776;
 }

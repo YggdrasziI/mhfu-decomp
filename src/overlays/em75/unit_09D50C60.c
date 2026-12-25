@@ -19,5 +19,5 @@ void func_09D50C60_em75(Unk09C18FD0_502C *o) {
         func_09D51510_em75((Unk09C18FD0_502C *)(char *)o);
         break;
     }
-    (*(s16 *)&o->unkC2)++;
+    (o->unkC2)++;
 }

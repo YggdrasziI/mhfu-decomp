@@ -67,8 +67,8 @@
     /* 0x11E8 */ unsigned char unk11E8;
     /* 0x11E9 */ signed char unk11E9;
     /* 0x11EA */ signed char unk11EA;
-    /* 0x11EB */ unsigned char unk11EB;
-    /* 0x11EC */ unsigned char unk11EC;
+    /* 0x11EB */ signed char unk11EB;
+    /* 0x11EC */ signed char unk11EC;
     /* 0x11ED */ signed char unk11ED;
     /* 0x11EE */ signed char unk11EE;
     char pad11EF[0x1];
@@ -134,7 +134,7 @@
     /* 0x15CB */ unsigned char unk15CB;
     /* 0x15CC */ unsigned char unk15CC;
     /* 0x15CD */ signed char unk15CD;
-    /* 0x15CE */ unsigned char unk15CE;
+    /* 0x15CE */ signed char unk15CE;
     /* 0x15CF */ unsigned char unk15CF;
     /* 0x15D0 */ unsigned char unk15D0;
     /* 0x15D1 */ unsigned char unk15D1;
@@ -152,7 +152,7 @@
     /* 0x15F5 */ unsigned char unk15F5;
     char pad15F6[0x6];
     /* 0x15FC */ short unk15FC;
-    /* 0x15FE */ short unk15FE;
+    /* 0x15FE */ unsigned short unk15FE;
     /* 0x1600 */ unsigned short unk1600;
     /* 0x1602 */ unsigned char unk1602;
     char pad1603[0xD];

@@ -33,7 +33,7 @@ void func_09D24C40_em17(Unk09AC46B0 *o) {
         o->unk4B6 = 2;
         break;
     case 1:
-        if (*(s8 *)&o->unk5F0 < 5) {
+        if (o->unk5F0 < 5) {
             o->unk5F0 = 5;
         }
         o->unk4B6 = 2;
@@ -44,7 +44,7 @@ void func_09D24C40_em17(Unk09AC46B0 *o) {
         }
         break;
     case 2:
-        if (*(s8 *)&o->unk5F0 < 5) {
+        if (o->unk5F0 < 5) {
             o->unk5F0 = 5;
         }
         if (o->unk6DB) {

@@ -71,7 +71,7 @@ typedef struct Unk09B22D70_A780 {
     /* 0xA2 */ char unkA2[0x42]; /* copied from the received data */
     /* 0xE4 */ char unkE4[0x20]; /* text */
     /* 0x104 */ unsigned char unk104;
-    /* 0x105 */ unsigned char unk105;
+    /* 0x105 */ signed char unk105;
 } Unk09B22D70_A780;
 
 typedef struct Unk09B22D70_D80C_14 {

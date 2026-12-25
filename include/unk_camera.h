@@ -93,7 +93,7 @@ typedef struct Unk089CBBE4 {
     /* 0xA7A */ unsigned char unkA7A;
     char padA7B[0x1];
     /* 0xA7C */ int unkA7C;
-    /* 0xA80 */ signed char unkA80;
+    /* 0xA80 */ unsigned char unkA80;
     /* 0xA81 */ signed char unkA81;
     char padA82[0x2];
     /* 0xA84 */ UnkObj_A *unkA84; /* the character of the local player */

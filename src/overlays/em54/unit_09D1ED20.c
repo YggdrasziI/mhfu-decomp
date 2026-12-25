@@ -147,7 +147,7 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
         k = 2;
         keys = D_09D375E0_em54;
         keys2 = D_09D37608_em54;
-        t = *(s16 *)&o->base.unkC2;
+        t = o->base.unkC2;
         fa = 0.25f * (t & 3);
         fb = 0.25f * (t / 4);
         *D_089CC000 = (*(s32 *)&fa >> 8) | 0x4A000000;
@@ -171,12 +171,12 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
         rot.x = 0.0f;
         rot.y = 0.0f;
         rot.z = ANG(sub->ang);
-        func_08852114(D_089CC438, (f32)*(s16 *)&o->base.unkC2, keys, &scale);
+        func_08852114(D_089CC438, (f32)o->base.unkC2, keys, &scale);
         scale.x *= sub->scale;
         scale.y *= sub->scale;
         func_08861E9C(&scale, &rot, &arg1->pos, 3, &m);
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
-        func_088522CC(D_089CC438, keys2, *(s16 *)&o->base.unkC2, &col);
+        func_088522CC(D_089CC438, keys2, o->base.unkC2, &col);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
         func_08861D7C((UnkObj_A_50 *)mdl, (UnkObj_A_70 *)pal, &m, mode, k, col);

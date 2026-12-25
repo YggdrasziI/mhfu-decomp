@@ -9,8 +9,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 
 u8 func_09AD8588_game_task(Unk09AC46B0 *p) {
-    if (*(s8 *)&p->unk5F0 != 0) {
+    if (p->unk5F0 != 0) {
         return 1;
     }
-    return *(s8 *)&p->unk5F2 != 0;
+    return p->unk5F2 != 0;
 }

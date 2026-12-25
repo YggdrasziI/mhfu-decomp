@@ -52,7 +52,7 @@ extern char D_08938478;
 
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_08851534(Unk089CC438 *, u16);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_08892004(Unk08A631A8 *, char *, ...);

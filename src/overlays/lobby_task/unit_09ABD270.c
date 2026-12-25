@@ -20,8 +20,8 @@ void func_09ABD270_lobby_task(UnkObj_A *self) {
         if (self->unk276 != 0) {
             (self->unk276)--;
         }
-        (self->unk4EC)++;
-        if (self->unk4EC > 100) {
+        (*(s16 *)&self->unk4EC)++;
+        if (*(s16 *)&self->unk4EC > 100) {
             self->unk4EC = 0;
         }
     }

@@ -207,7 +207,7 @@ void func_09B8E808_game_task(Unk09C18FD0_502C *o) {
     if (o->unk8A > 0) {
         switch (def->b1E) {
         case 1:
-            if (*(s16 *)&o->unkC2 >= def->b1F) {
+            if (o->unkC2 >= def->b1F) {
                 set_1A0((char *)o);
                 return;
             }
@@ -248,25 +248,25 @@ void func_09B8E808_game_task(Unk09C18FD0_502C *o) {
         }
     }
     speed = sqrt_vfpu(o->unkA0[0] * o->unkA0[0] + o->unkA0[2] * o->unkA0[2]);
-    if (*(s16 *)&o->unkC2 < 0x14 &&
-        func_09B8F038_game_task(o, o->unkD0, *(s16 *)&o->unkC2, 0x3045, 1) < 0x2000) {
+    if (o->unkC2 < 0x14 &&
+        func_09B8F038_game_task(o, o->unkD0, o->unkC2, 0x3045, 1) < 0x2000) {
         f = def->f18 * row->f14;
         if (*(u16 *)(e + 0x12) & 2) {
             f *= 4.0f;
         } else if (*(u16 *)(e + 0x12) & 4) {
             f *= 0.2f;
         }
-        acc.x = f * func_09B8F0A8_game_task(o, func_09B8F038_game_task(o, o->unkD0, *(s16 *)&o->unkC2, 0x3121, 4), 6);
+        acc.x = f * func_09B8F0A8_game_task(o, func_09B8F038_game_task(o, o->unkD0, o->unkC2, 0x3121, 4), 6);
     } else {
         acc.x = 0.0f;
     }
     acc.y = speed * (def->f14 + row->f10) *
-            func_09B8F060_game_task(o, func_09B8F038_game_task(o, o->unkD0, *(s16 *)&o->unkC2, 0x147F, 2), 0xE);
+            func_09B8F060_game_task(o, func_09B8F038_game_task(o, o->unkD0, o->unkC2, 0x147F, 2), 0xE);
     acc.z = 0.0f;
     vec_rot_x(&acc, ANG(o->unk90[0]));
     vec_rot_y(&acc, ANG(o->unk90[1]));
     vec_add3((Vec *)(o->unkA0), &acc, (Vec *)(o->unkA0));
-    if (*(s16 *)&o->unkC2 < def->h1C) {
+    if (o->unkC2 < def->h1C) {
         func_09B67B98_game_task((Unk09C18FD0_502C *)(char *)o);
     } else {
         func_09B67BB8_game_task((Unk09C18FD0_502C *)(char *)o);

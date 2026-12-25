@@ -67,7 +67,7 @@ extern Unk08A631A8 *D_08A631A8;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23820 *D_09B23820_lobby_task;
 
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_0889198C(Unk08A631A8 *, s32, s32, s32, s32, char *, s16, s16);
 extern void func_08890E38(Unk08A631A8 *, s8);
@@ -138,7 +138,7 @@ void func_09A90858_lobby_task(Unk09B22D70_A780 *self) {
         DRAW(x, y, 0, TXT(D_09B04DE6_lobby_task[*(s8 *)&self->unk104]));
         x = v[4].x;
         y = v[4].y;
-        DRAW(x, y, 0, TXT(D_09B04DE6_lobby_task[*(s8 *)&self->unk105]));
+        DRAW(x, y, 0, TXT(D_09B04DE6_lobby_task[self->unk105]));
         func_08890DE8(D_08A631A8, 0x10, 0x10);
         func_09A89388_lobby_task(D_09B23820_lobby_task, t[10].x, t[10].y, (u16 *)(self->unkA2));
         break;

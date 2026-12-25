@@ -137,7 +137,7 @@ void func_08898980(Unk09A0B544 *s) {
         return;
     }
     if ((u32)(s->unk12D5 - 1) < 4) {
-        if (*(u8 *)&s->unk12D4 != 0) {
+        if (s->unk12D4 != 0) {
             if (s->unk12D0 < 0) {
                 s->unk12D0 = 60;
                 func_0889CF34(s, s->unk12D5);

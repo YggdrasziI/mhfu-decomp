@@ -65,7 +65,7 @@ void func_088727CC(char *arg0, Unk09AC46B0 *arg1) {
     }
     if (D_089CC438->unk480 == 0) {
         arg1->unk774 = p->unk2;
-        (arg1->unk1E8 + arg0)[0x5C2] = *(u16 *)&arg1->unk774;
+        (arg1->unk1E8 + arg0)[0x5C2] = arg1->unk774;
         (arg1->unk1E8 + arg0)[0x61C] = p->unk3;
         *(s16 *)(arg0 + 0x114) = arg1->unk2E4;
         *(u8 *)(arg0 + 0x74A) = arg1->unk1E8;

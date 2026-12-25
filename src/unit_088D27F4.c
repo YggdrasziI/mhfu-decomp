@@ -15,7 +15,7 @@ u8 func_088D27F4(UnkObj_A *arg0) {
     if (arg0->unk1E8 != 5) {
         return 0;
     }
-    return (*(u16 *)&arg0->unk4EC & 0x10) != 0;
+    return (arg0->unk4EC & 0x10) != 0;
 }
 
 s32 func_088D2830(UnkObj_A *arg0) {
@@ -25,5 +25,5 @@ s32 func_088D2830(UnkObj_A *arg0) {
     if (arg0->unk1E8 != 1) {
         return 0;
     }
-    return (*(u16 *)&arg0->unk4EC & 0x80) != 0;
+    return (arg0->unk4EC & 0x80) != 0;
 }

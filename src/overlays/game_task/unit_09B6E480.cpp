@@ -95,8 +95,8 @@ void func_09B6E480_game_task(Unk09C18FD0_502C *o) {
             return;
         }
     } else {
-        *(s16 *)&o->unkC2 += 1;
-        if (*(s16 *)&o->unkC2 > 120) {
+        o->unkC2 += 1;
+        if (o->unkC2 > 120) {
             o->unk1D = 0;
             set_E78((char *)o);
             return;

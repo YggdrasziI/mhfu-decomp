@@ -23,9 +23,9 @@ void func_09A85EB0_game_task(Unk09A652A0 *p) {
     if (p->unk13B6[8] > 0) p->unk13B6[8]--;
     if (p->unk3D6 > 0) p->unk3D6--;
     if (p->unk3DA > 0) p->unk3DA--;
-    if (*(u16 *)&p->unk35E > 0 && *(u16 *)&p->unk35E != 30000) (*(u16 *)&p->unk35E)--;
+    if (p->unk35E > 0 && p->unk35E != 30000) (p->unk35E)--;
     if (p->unk468 > 0) p->unk468--;
-    if (*(u16 *)&p->unk2BA > 0 && *(u16 *)&p->unk2BA != 30000) (*(u16 *)&p->unk2BA)--;
+    if (p->unk2BA > 0 && p->unk2BA != 30000) (p->unk2BA)--;
     if (p->unk110E > 0) p->unk110E--;
     for (i = 0; i < 21; i++) {
         if (p->unk6A0[i] > 0) {

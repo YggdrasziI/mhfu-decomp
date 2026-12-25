@@ -34,7 +34,7 @@ void func_09D4C840_em75(Unk09C18FD0_502C *arg0) {
     F3 sp14;
 
     e = get_entry(D_09C121B0, arg0->unk15);
-    if (*(u16 *)(e + 0x324) != *(s16 *)&arg0->unkC2 || arg0->unk14 == 0) {
+    if (*(u16 *)(e + 0x324) != arg0->unkC2 || arg0->unk14 == 0) {
         func_09C343F0(D_09D19760, *(s32 *)((char *)arg0 + 0xE0));
         arg0->unk14 = 0;
         sp14.a = D_09D61598_em75.a;

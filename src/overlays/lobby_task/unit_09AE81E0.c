@@ -23,7 +23,7 @@ extern const s16 D_09B0B0CE_lobby_task;
 extern const s16 D_09B0B0D0_lobby_task;
 extern const s16 D_09B0B0D2_lobby_task;
 
-extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 
 static inline float sin_vfpu(float x) {
     float r;

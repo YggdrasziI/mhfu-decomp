@@ -18,7 +18,7 @@ extern Unk08A631A8 *D_08A631A8;
 
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 extern int sprintf(char *, char *, ...);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_08832CE4(Unk089CBBEC *arg0, s16 arg1, s16 arg2, u32 arg3, u32 arg4, s32 arg5) {

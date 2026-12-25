@@ -12,5 +12,5 @@ s32 func_088D286C(Unk09A652A0 *arg0) {
     if (arg0->unk4E9 != 6) {
         return 0;
     }
-    return (*(u16 *)&arg0->unk4EC & 0x20) != 0;
+    return (arg0->unk4EC & 0x20) != 0;
 }

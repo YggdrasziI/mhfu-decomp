@@ -16,5 +16,5 @@ int func_09A878E8_game_task(Unk09A652A0 *p)
     if (((u8 *)p)[0x3F8] != 0) {
         return -2;
     }
-    return *(u16 *)&p->unk15FE != 0;
+    return p->unk15FE != 0;
 }

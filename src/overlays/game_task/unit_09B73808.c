@@ -454,10 +454,10 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             cg = 0xF3;
             cb = 0xDF;
         }
-        if (*(s16 *)&o->base.unkC2 < life) {
+        if (o->base.unkC2 < life) {
             alpha = 0xFF;
         } else {
-            fade = 1.0f / (f32)span * (f32)(end - *(s16 *)&o->base.unkC2);
+            fade = 1.0f / (f32)span * (f32)(end - o->base.unkC2);
             alpha = (u8)(u32)(255.0f * fade);
         }
         switch (nd->id) {
@@ -465,7 +465,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             GE_PUT(0xE7000001);
             for (i = 0; i < n; i++, p++) {
                 vec_set(&rot, ANGU(p->h14), ANGU(p->h16), ANGU(p->h18), 0.0f);
-                if (*(s16 *)&o->base.unkC2 < life) {
+                if (o->base.unkC2 < life) {
                     vec_copy(&scl, &p->scale);
                 } else {
                     vec_scale(&scl, &p->scale, 3.5f - 2.5f * fade);
@@ -486,7 +486,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     if (p->b10 == 2) {
                         t = 2;
                     }
-                    func_09B80AF8_game_task(o, key, *(s16 *)&o->base.unkC2 % 9, &col);
+                    func_09B80AF8_game_task(o, key, o->base.unkC2 % 9, &col);
                 }
                 c.w = col.w;
                 c.c.b3 = alpha;
@@ -522,7 +522,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         SCALE_ROW(2, p->scale.z);
         POS();
         GE_PUT(0xE7000001);
-        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 10);
+        v = 0.1f * (f32)(o->base.unkC2 % 10);
         GE_V(v);
         func_09B80E20_game_task(o, mdl, tex, &m, -1, t, mode);
         break;
@@ -710,7 +710,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                         return;
                     }
                     key = (Key *)D_09C00850_game_task;
-                    v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
+                    v = 1.0f - 0.125f * (f32)(o->base.unkC2 & 7);
                     GE_V(v);
                     func_09B80AF8_game_task(o, key, p->h12, &col);
                     break;
@@ -742,7 +742,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     default:
                         return;
                     }
-                        v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
+                        v = 1.0f - 0.125f * (f32)(o->base.unkC2 & 7);
                         GE_V(v);
                         break;
                     case 2:
@@ -757,7 +757,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     default:
                         return;
                     }
-                        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 10);
+                        v = 0.1f * (f32)(o->base.unkC2 % 10);
                         GE_V(v);
                         break;
                     default:
@@ -781,7 +781,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     default:
                         return;
                     }
-                        v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
+                        v = 1.0f - 0.125f * (f32)(o->base.unkC2 & 7);
                         GE_V(v);
                         if (o->b112 == 3) {
                             flag2 = 1;
@@ -799,7 +799,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     default:
                         return;
                     }
-                        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 5);
+                        v = 0.1f * (f32)(o->base.unkC2 % 5);
                         GE_V(v);
                         break;
                     default:
@@ -953,7 +953,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         rot_xyz(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), 0.0f);
         POS();
         col.w = -1;
-        u = (f32)(*(s16 *)&o->base.unkC2 & 0xF) / 16.0f;
+        u = (f32)(o->base.unkC2 & 0xF) / 16.0f;
         v = 1.0f;
         GE_PUT((*(u32 *)&u >> 8) | 0x4A000000);
         GE_V(v);
@@ -1048,7 +1048,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         rot_zxy2(&m, ANG(o->base.unk90[0]), ANG(o->base.unk90[1]), ANGU(p->h18));
         POS();
         GE_PUT(0xE7000001);
-        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 10);
+        v = 0.1f * (f32)(o->base.unkC2 % 10);
         GE_V(v);
         col.w = -1;
         func_09B80E20_game_task(o, mdl, tex, &m, col.w, t, mode);
@@ -1076,7 +1076,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     }
                     md = 0;
                     key = (Key *)D_09C00CB0_game_task;
-                    v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
+                    v = 1.0f - 0.125f * (f32)(o->base.unkC2 & 7);
                     GE_V(v);
                     func_09B80AF8_game_task(o, key, p->h12, &col);
                     break;
@@ -1089,11 +1089,11 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                         break;
                     case 1:
                         md = 0;
-                        v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
+                        v = 1.0f - 0.125f * (f32)(o->base.unkC2 & 7);
                         break;
                     case 2:
                         md = 1;
-                        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 10);
+                        v = 0.1f * (f32)(o->base.unkC2 % 10);
                         break;
                     default:
                         continue;
@@ -1107,14 +1107,14 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
                     switch (p->b10) {
                     case 1:
                         md = 0;
-                        v = 1.0f - 0.125f * (f32)(*(s16 *)&o->base.unkC2 & 7);
+                        v = 1.0f - 0.125f * (f32)(o->base.unkC2 & 7);
                         if (o->b112 == 3) {
                             flag2 = 1;
                         }
                         break;
                     case 2:
                         md = 1;
-                        v = 0.1f * (f32)(*(s16 *)&o->base.unkC2 % 5);
+                        v = 0.1f * (f32)(o->base.unkC2 % 5);
                         break;
                     default:
                         continue;

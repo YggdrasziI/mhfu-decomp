@@ -34,7 +34,7 @@ u8 func_09A83E58_game_task(char *self, UnkObj_A *e)
     if (func_09A87428_game_task(self, e) != 0) {
         goto end;
     }
-    if (*(s8 *)&e->unk4B4 != 0) {
+    if (e->unk4B4 != 0) {
         r = 1;
     }
     if (e->unk3CF == 2) {
@@ -103,10 +103,10 @@ u8 func_09A83E58_game_task(char *self, UnkObj_A *e)
     if (k == 0x47 && e->unk298 == 3 && e->unk299 == 0x15) {
         goto set;
     }
-    if ((k == 0xF || k == 0x2D) && *(s8 *)&e->unk529 != 0) {
+    if ((k == 0xF || k == 0x2D) && e->unk529 != 0) {
         goto set;
     }
-    if ((k == 0x43 || k == 0x57) && *(s8 *)&e->unk529 != 0) {
+    if ((k == 0x43 || k == 0x57) && e->unk529 != 0) {
         goto set;
     }
     goto end;

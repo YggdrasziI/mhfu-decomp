@@ -101,7 +101,7 @@ extern "C" void func_09AE57A8_game_task(Unk09AC46B0 *p) {
     switch ((u8)func_09AC7908_game_task(p, &out)) {
     case 1:
     case 2:
-        if (*(s8 *)&p->unk5F0 != 0) {
+        if (p->unk5F0 != 0) {
             p->vfunc_88(5, 1, 2);
             break;
         }

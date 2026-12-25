@@ -149,7 +149,7 @@ s16 func_088DA398(UnkObj_A *arg0, u8 arg1) {
         }
         if (v > 0) {
             if (arg0->unk4E9 == 5) {
-                switch (arg0->unk5F2) {
+                switch (*(u8 *)&arg0->unk5F2) {
                 case 0:
                 case 1:
                 case 2:

@@ -43,7 +43,7 @@ void func_09B890A0_game_task(Unk09C18FD0_502C *o) {
         o->unk1D = 99;
         break;
     }
-    if (*(u16 *)(e + 0x324) == *(s16 *)&o->unkC2 && o->unk14 != 0) {
+    if (*(u16 *)(e + 0x324) == o->unkC2 && o->unk14 != 0) {
         return;
     }
     o->unk14 = 0;

@@ -30,7 +30,7 @@ extern Unk09B22D70 *D_09B22D70;
 extern u16 D_09B052C0[];
 
 extern void func_0882FC50(char *, Box *, char *, s32);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);

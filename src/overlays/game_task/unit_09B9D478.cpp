@@ -43,7 +43,7 @@ void func_09B9D478_game_task(Unk09C18FD0_502C *o) {
         o->unk1D = 0x63;
         break;
     }
-    if (e->unk324 != *(s16 *)&o->unkC2 || o->unk14 == 0 || e->unk1D4 >= 2) {
+    if (e->unk324 != o->unkC2 || o->unk14 == 0 || e->unk1D4 >= 2) {
         o->unk14 = 0;
         set_pmf(o);
     }

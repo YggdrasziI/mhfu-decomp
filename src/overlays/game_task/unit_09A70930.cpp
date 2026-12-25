@@ -285,7 +285,7 @@ void func_09A70930_game_task(Unk09A652A0 *o, u8 type, u16 flags, Arg *arg, u8 ar
         msg.m1.a1C = o->unk55A;
         msg.m1.a20 = o->unk62E;
         msg.m1.b2C = o->unk41E;
-        msg.m1.c20 = o->unk5F2;
+        msg.m1.c20 = *(u8 *)&o->unk5F2;
         msg.m1.b16 = o->unk67E;
         msg.m1.c28 = func_088C7774(D_09A4F060, o->unk29A);
         msg.m1.h1A = o->unk420;

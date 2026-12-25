@@ -63,7 +63,7 @@ static inline void submit(Unk08A62C40 *list, Packet *pkt, s32 layer) {
     }
 }
 
-void func_0882D6F0(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, s32 b) {
+void func_0882D6F0(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, u8 r, u8 g, u8 b) {
     Packet pkt;
 
     pkt.nVtx = 4;
@@ -74,9 +74,9 @@ void func_0882D6F0(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, s32 r, s32 g, 
     pkt.w[9] = 0x04060002;
     pkt.w[10] = 0x10000000;
     pkt.w[11] = 0x08000000;
-    pkt.w[0] = ((x & 0xFFFF) << 16) | (((u32)((r & 0xFF) * 32) >> 8) | (((u32)((g & 0xFF) * 32) >> 8) << 5) | (((u32)((b & 0xFF) * 32) >> 8) << 10) | 0x8000);
+    pkt.w[0] = ((x & 0xFFFF) << 16) | (((u32)((r & 0xFF) * 32) >> 8) | (((u32)(g * 32) >> 8) << 5) | (((u32)((b & 0xFF) * 32) >> 8) << 10) | 0x8000);
     pkt.w[1] = y & 0xFFFF;
-    pkt.w[2] = (((x & 0xFFFF) + (w & 0xFFFF)) << 16) | (((u32)((r & 0xFF) * 32) >> 8) | (((u32)((g & 0xFF) * 32) >> 8) << 5) | (((u32)((b & 0xFF) * 32) >> 8) << 10) | 0x8000);
+    pkt.w[2] = (((x & 0xFFFF) + (w & 0xFFFF)) << 16) | (((u32)((r & 0xFF) * 32) >> 8) | (((u32)(g * 32) >> 8) << 5) | (((u32)((b & 0xFF) * 32) >> 8) << 10) | 0x8000);
     pkt.w[3] = ((y & 0xFFFF) + (h & 0xFFFF)) & 0xFFFF;
     submit(D_08A62C40, &pkt, arg0->unk534);
 }

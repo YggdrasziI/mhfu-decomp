@@ -21,7 +21,7 @@ extern u8 *func_09AB8938_game_task(Unk09AC46B0 *self, u8 *p, s32 a2);
 u8 *func_09AC1DC0_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
-        if (*(s8 *)&self->unk529 == 0) {
+        if (self->unk529 == 0) {
             for (;;) {
                 if (p[0] == 0x59 && p[1] == 1) {
                     break;

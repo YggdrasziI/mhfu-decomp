@@ -34,7 +34,7 @@ extern EntS D_09B0B07E_lobby_task[];
 
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 static inline u8 has_flag(u32 x, u32 k) {

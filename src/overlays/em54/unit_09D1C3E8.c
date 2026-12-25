@@ -253,7 +253,7 @@ void func_09D1C3E8_em54(Unk09C18FD0_502C *o, Obj2 *a1) {
             break;
         }
         rot_y(&m, ANG(o->unk90[1]));
-        v = 0.0625f * (f32)(*(s16 *)&o->unkC2 % 16);
+        v = 0.0625f * (f32)(o->unkC2 % 16);
         GE_PUT((*(s32 *)&v >> 8) | 0x4B000000);
         k = 2;
         col.w = white;

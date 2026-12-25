@@ -205,7 +205,7 @@ next:
     if (o->unk280 == 2) {
         return;
     }
-    if (*(u16 *)&o->unk35E > 0) {
+    if (o->unk35E > 0) {
         return;
     }
     if (func_088DAC58(o) == 1) {

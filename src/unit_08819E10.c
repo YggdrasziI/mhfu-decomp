@@ -75,7 +75,7 @@ extern s32 func_0885028C(Unk089CC438 *, u8, u8 *);
 extern u16 func_08850338(Unk089CC438 *, u8, u8 *);
 extern float func_08850238(Unk089CC438 *, u8, u16);
 extern s16 func_0881A7A4(Unk089CBBEC *, Entry *, s16, s16, s16);
-extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, s32, s32);
+extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern void func_0882FE34(Unk089CBBEC *, u16, u16, u16, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 

@@ -70,7 +70,7 @@ static inline s32 push(Unk08A62C40 *l, Cmd *c, s32 id) {
     return 1;
 }
 
-void func_0882AF70(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, s32 h, s32 idx) {
+void func_0882AF70(Unk089CBBEC *arg0, u16 x, u16 y, u16 w, u16 h, s32 idx) {
     Cmd c;
     Ent *e;
 

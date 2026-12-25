@@ -49,13 +49,13 @@ void func_09D1A5D0_em59(Unk09C18FD0_502C *o) {
     switch (o->unkD) {
     case 9:
         if ((*(u16 *)(e + 0x324) != 0x413 && *(u16 *)(e + 0x324) != 0x41D &&
-             *(u16 *)(e + 0x324) != *(s16 *)&o->unkC2) || o->unk14 == 0) {
+             *(u16 *)(e + 0x324) != o->unkC2) || o->unk14 == 0) {
             o->unk14 = 0;
             set_pmf_a(o);
         }
         break;
     default:
-        if (*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 || o->unk14 == 0) {
+        if (*(u16 *)(e + 0x324) != o->unkC2 || o->unk14 == 0) {
             o->unk14 = 0;
             set_pmf_b(o);
         }

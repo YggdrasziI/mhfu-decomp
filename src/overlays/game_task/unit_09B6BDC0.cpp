@@ -43,7 +43,7 @@ static inline void set_step(Unk09C18FD0_502C *o) {
 #define IS_LOCAL(o) ((o)->unk18 == D_089CC438->unk6AF0E)
 
 void func_09B6BDC0_game_task(Unk09C18FD0_502C *o) {
-    if (++*(s16 *)&o->unkC2 >= 0x4B) {
+    if (++o->unkC2 >= 0x4B) {
         if (IS_LOCAL(o)) {
             switch (o->unkD) {
             case 0x10:
@@ -68,31 +68,31 @@ void func_09B6BDC0_game_task(Unk09C18FD0_502C *o) {
         case 4:
         case 0x10:
         default:
-            if (*(s16 *)&o->unkC2 < 0x37) {
+            if (o->unkC2 < 0x37) {
                 if (o->unk8B == 0) {
-                    s32 d = 0x37 - *(s16 *)&o->unkC2;
+                    s32 d = 0x37 - o->unkC2;
 
                     if (0.8f * o->unkC4 > d && d > 2) {
                         o->unk8B = 2;
                     }
                 } else if (--o->unk8B == 0) {
-                    o->unkC4 = 0x37 - *(s16 *)&o->unkC2;
+                    o->unkC4 = 0x37 - o->unkC2;
                 }
                 if (IS_LOCAL(o)) {
-                    if (*(s16 *)&o->unkC2 == 1) {
+                    if (o->unkC2 == 1) {
                         func_08883B54(D_08A62D8C, 1, 0x24, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)o->unk40, 1, 0, 0, 0);
                     }
-                    if (*(s16 *)&o->unkC2 != 0 && *(s16 *)&o->unkC2 % 15 == 0) {
+                    if (o->unkC2 != 0 && o->unkC2 % 15 == 0) {
                         func_08883B54(D_08A62D8C, 1, 0x25, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)o->unk40, 1, 0, 0, 0);
                     }
-                    if (*(s16 *)&o->unkC2 & 1) {
+                    if (o->unkC2 & 1) {
                         func_09C58C50(0xC000, 0, 2, (Vec *)o->unk40, 1.0f);
                     }
                 }
             }
             break;
         case 0x16:
-            if (*(s16 *)&o->unkC2 == 0x3E) {
+            if (o->unkC2 == 0x3E) {
                 if (IS_LOCAL(o)) {
                     func_08883B54(D_08A62D8C, 1, 0x92, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)o->unk40, 1, 0, 0, 0);
                 }

@@ -47,7 +47,7 @@ extern "C" u8 *func_09ABF9D0_game_task(Unk09AC46B0 *self, u8 *p) {
             }
             break;
         case 3:
-            if (*(s8 *)&self->unk4B4 == v) {
+            if (self->unk4B4 == v) {
                 flag = 0;
             } else {
                 flag = 1;

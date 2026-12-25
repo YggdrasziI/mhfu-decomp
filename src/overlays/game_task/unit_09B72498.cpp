@@ -55,7 +55,7 @@ void func_09B72498_game_task(Unk09C18FD0_502C *o) {
 
     vec_copy((Vec *)(o->unk40), (Vec *)(o->unk50));
     o->unk1D = 99;
-    if (*(s16 *)&o->unkC2 < 20) {
+    if (o->unkC2 < 20) {
         func_09B67B98_game_task((Unk09C18FD0_502C *)(char *)o);
     } else {
         func_09B67BB8_game_task((Unk09C18FD0_502C *)(char *)o);

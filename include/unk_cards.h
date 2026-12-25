@@ -61,11 +61,11 @@ typedef struct Unk09A5242C {
     /* 0x84 */ int unk84;
     /* 0x88 */ char unk88[0x100]; /* text */
     /* 0x188 */ Unk09A5242C_188 unk188[10];
-    /* 0xA728 */ signed char unkA728; /* 1: a part of a card was received */
+    /* 0xA728 */ unsigned char unkA728; /* 1: a part of a card was received */
     /* 0xA729 */ signed char unkA729;
     /* 0xA72A */ signed char unkA72A;
-    /* 0xA72B */ signed char unkA72B;
-    /* 0xA72C */ signed char unkA72C;
+    /* 0xA72B */ unsigned char unkA72B;
+    /* 0xA72C */ unsigned char unkA72C;
     /* 0xA72D */ signed char unkA72D;
     /* 0xA730 */ Unk089CC438_4A58 *unkA730[96];
     /* 0xA8B0 */ Unk089CC438_687D0 *unkA8B0[96];

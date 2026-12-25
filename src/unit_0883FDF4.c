@@ -72,7 +72,7 @@ extern s8 func_08814080(Unk089CBBE4 *, u8 *, u8 *, f32 *);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882C7B4(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32, s32);
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
-extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 

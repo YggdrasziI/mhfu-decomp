@@ -16,7 +16,7 @@ typedef struct {
 
 void func_088572E8(Unk089CC438 *arg0) {
 
-    arg0->unk6AF1C = *(s8 *)&arg0->unk6ADD8;
+    arg0->unk6AF1C = arg0->unk6ADD8;
     arg0->unk6AF1D = arg0->unk6ADD9;
     arg0->unk6AF1E = arg0->unk6ADDA;
     arg0->unk6AF1F = arg0->unk6ADDB;

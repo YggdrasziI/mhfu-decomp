@@ -44,7 +44,7 @@ void func_09D2B3B8_em83(Unk09C18FD0_502C *o) {
         o->unk1D = 99;
         break;
     }
-    if (*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 || o->unk14 == 0) {
+    if (*(u16 *)(e + 0x324) != o->unkC2 || o->unk14 == 0) {
         o->unk14 = 0;
         {
             PMF pm = &Unk09C18FD0_502C::vfunc_28;

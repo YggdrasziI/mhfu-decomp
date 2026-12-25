@@ -78,7 +78,7 @@ void func_09BAA5E8_game_task(UnkObj_A *p) {
     }
     if (!(p->unk80.unk10[0].unk2C & 1)) {
         func_09A677F8_game_task(p, 0, 4, 0);
-    } else if ((u8)func_08864348(58.0f, &p->unk80, 0) != 0 && p->unk5F2 < 2) {
+    } else if ((u8)func_08864348(58.0f, &p->unk80, 0) != 0 && *(u8 *)&p->unk5F2 < 2) {
         ((Obj *)p)->vfunc_6C(1, 7, 4);
     } else {
         for (i = 0; D_09C0BAE0_game_task[i] != -1.0f; i++) {

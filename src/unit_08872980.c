@@ -41,7 +41,7 @@ void func_08872980(Unk08A62C7C *arg0) {
         }
     }
     entry = &game->unk4A0.unk6A0AA[rank][slot];
-    (arg0->unk5C2)[arg0->unk74A] = *(u16 *)&arg0->unk720->unk774;
+    (arg0->unk5C2)[arg0->unk74A] = arg0->unk720->unk774;
     entry->unk2 = (arg0->unk5C2)[arg0->unk74A];
     entry->unk3 = (arg0->unk61C)[arg0->unk74A];
     entry->unk0 = arg0->unk720->unk2E4;

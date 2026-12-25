@@ -9,7 +9,7 @@ typedef unsigned short u16;
 
 void func_08813574(Unk089CBBE4 *o, int a, int b) {
     o->unkAAA = 0;
-    if (*(u8 *)&o->unkA80 == 0) {
+    if (o->unkA80 == 0) {
         o->unkA80 = a;
         o->unkA7C = b;
     }

@@ -17,9 +17,9 @@ void func_09ABACF8_lobby_task(UnkObj_A *self, u8 *color, s16 part) {
     if (self->unk480 == 7) {
         return;
     }
-    switch (*(s8 *)&self->unk4EE) {
+    switch (self->unk4EE) {
     case 0:
-        switch (self->unk4EC) {
+        switch (*(s16 *)&self->unk4EC) {
         case 0: case 1: case 2: case 3: case 6: case 7:
         case 0x3C: case 0x3E: case 0x46: case 0x48:
             kind = 1;
@@ -35,7 +35,7 @@ void func_09ABACF8_lobby_task(UnkObj_A *self, u8 *color, s16 part) {
     case 1:
     case 2:
     case 3:
-        kind = *(s8 *)&self->unk4EE - 1;
+        kind = self->unk4EE - 1;
         break;
     }
     switch (kind) {

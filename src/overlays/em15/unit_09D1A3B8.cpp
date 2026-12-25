@@ -174,7 +174,7 @@ extern "C" void func_09D1A3B8_em15(Unk09AC46B0 *p) {
     case 2:
         if (p->unk280 == 2) {
             p->vfunc_88(5, 2, 2);
-        } else if (*(s8 *)&p->unk5F0 != 0) {
+        } else if (p->unk5F0 != 0) {
             p->vfunc_88(5, 1, 2);
         } else {
             p->vfunc_88(5, 0, 2);
@@ -182,7 +182,7 @@ extern "C" void func_09D1A3B8_em15(Unk09AC46B0 *p) {
         break;
     case 3:
     case 4:
-        if (*(s8 *)&p->unk5F0 != 0) {
+        if (p->unk5F0 != 0) {
             break;
         }
         func_08865A9C(p, 0x20000);
@@ -197,14 +197,14 @@ extern "C" void func_09D1A3B8_em15(Unk09AC46B0 *p) {
         if (p->unk298 == 4 && p->unk299 == 1) {
             break;
         }
-        if (*(s8 *)&p->unk529 != 0) {
+        if (p->unk529 != 0) {
             p->vfunc_88(4, 1, 2);
         } else {
             p->vfunc_88(4, 8, 2);
         }
         break;
     case 6:
-        if (*(s8 *)&p->unk5F0 != 0) {
+        if (p->unk5F0 != 0) {
             func_09AC9A20(p);
             p->vfunc_88(4, 0xE, 2);
             break;
@@ -224,11 +224,11 @@ extern "C" void func_09D1A3B8_em15(Unk09AC46B0 *p) {
     case 7:
         if (func_09AD8588(p) == 1) {
             func_09AC9A90(p);
-            if (*(s8 *)&p->unk5F0 != 0) {
+            if (p->unk5F0 != 0) {
                 p->vfunc_88(6, 4, 2);
                 break;
             }
-            if (*(s8 *)&p->unk5F2 != 0) {
+            if (p->unk5F2 != 0) {
                 p->vfunc_88(6, 5, 2);
                 break;
             }
@@ -246,12 +246,12 @@ extern "C" void func_09D1A3B8_em15(Unk09AC46B0 *p) {
         p->vfunc_88(0, 0x1B, 2);
         break;
     case 8:
-        if (*(s8 *)&p->unk5F0 != 0) {
+        if (p->unk5F0 != 0) {
             func_09AC9A58(p);
             p->vfunc_88(0, 0x1D, 2);
             break;
         }
-        if (*(s8 *)&p->unk5F2 != 0) {
+        if (p->unk5F2 != 0) {
             func_09AC9A58(p);
             p->vfunc_88(0, 0x14, 2);
             break;
@@ -299,7 +299,7 @@ extern "C" void func_09D1A3B8_em15(Unk09AC46B0 *p) {
     case 12:
         func_08865A9C(p, 0x20000);
         if (p->unk280 == 2) {
-            if (*(s8 *)&p->unk529 != 0) {
+            if (p->unk529 != 0) {
                 p->vfunc_88(4, 1, 2);
             } else {
                 p->vfunc_88(4, 8, 2);
@@ -337,7 +337,7 @@ extern "C" void func_09D1A3B8_em15(Unk09AC46B0 *p) {
         p->unk4B5 = 0;
         break;
     case 17:
-        if (*(s8 *)&p->unk5F0 != 0) {
+        if (p->unk5F0 != 0) {
             func_09AD8550(p);
             p->vfunc_88(4, 0x14, 2);
             break;

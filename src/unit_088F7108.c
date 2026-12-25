@@ -67,7 +67,7 @@ extern float D_089B85DC;
 
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);

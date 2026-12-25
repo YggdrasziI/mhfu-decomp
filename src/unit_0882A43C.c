@@ -33,7 +33,7 @@ extern const s16 D_08938702;
 extern const s16 D_08938704;
 extern s16 D_08938706;
 
-extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 extern void func_0882CC9C(Unk089CBBEC *, s16 *, u8, u8, u8, s32);
 
 void func_0882A43C(Unk089CBBEC *arg0, Obj *o) {

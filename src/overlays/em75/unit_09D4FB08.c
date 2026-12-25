@@ -216,7 +216,7 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
 
         mtx_scale(&m, sub->scl[0], sub->scl[1], sub->scl[2]);
         set_rot_x(&r, -0.08726647f);
-        mtx_rot_z(&r, 0.08726647f * (f32)*(s16 *)&o->base.unkC2);
+        mtx_rot_z(&r, 0.08726647f * (f32)o->base.unkC2);
         mul33(&r, &r, func_08865F68((UnkObj_A *)e, 0x1F));
         mul33(&m, &m, &r);
         v3_set(&m.m[12], o->base.unk50[0], o->base.unk50[1], o->base.unk50[2]);

@@ -24,7 +24,7 @@ extern char D_09B03130_lobby_task[];
 extern u16 D_09B05540_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern int strcpy(char *, char *);
 extern char *strrchr(char *, s32);

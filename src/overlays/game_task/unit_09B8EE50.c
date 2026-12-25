@@ -36,7 +36,7 @@ s32 func_09B8EE50_game_task(Unk09C18FD0_502C *o) {
     t = D_09C05FC8_game_task[def->h2];
     while (*(u8 *)(e + 1) != 0xFF) {
         lim = t[*(u8 *)(e + 1)];
-        if (!(*(s16 *)&o->unkC2 > lim)) {
+        if (!(o->unkC2 > lim)) {
             break;
         }
         ret = 1;

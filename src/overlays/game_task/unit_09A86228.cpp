@@ -29,7 +29,7 @@ extern "C" void func_09A86228_game_task(Unk09A652A0 *o)
         if (o->unk280 == 2) {
             break;
         }
-        if (*(u16 *)&o->unk35E > 0) {
+        if (o->unk35E > 0) {
             break;
         }
         switch (o->unk1E1) {

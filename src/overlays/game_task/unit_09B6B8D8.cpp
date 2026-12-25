@@ -87,12 +87,12 @@ void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
         o->unk1D = 0x63;
     }
     y = func_09C3FB70(D_09D1A060, (Vec *)o->unk40, 0);
-    (*(s16 *)&o->unkC2)++;
+    (o->unkC2)++;
     switch (o->unkD) {
     case 1: {
         s16 lim = (o->unk8A & 2) ? 8 : 0xD;
 
-        if (*(s16 *)&o->unkC2 >= lim) {
+        if (o->unkC2 >= lim) {
             if (is_local(o)) {
                 func_09C75620(((char *)o->unk10), 4, (Vec *)o->unk40, 1.0f);
                 func_08883B54(D_08A62D8C, 1, 0x47, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)o->unk40, 4, 0, 0, 0);
@@ -103,7 +103,7 @@ void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
         break;
     }
     case 9:
-        if (*(s16 *)&o->unkC2 >= 0x10) {
+        if (o->unkC2 >= 0x10) {
             func_09B64140_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0xD);
             if (IS_LOCAL(o)) {
                 func_09C79288((Vec *)o->unk40, 4, 0, 0.5f);
@@ -117,7 +117,7 @@ void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
     case 0xE:
     case 0xF:
     case 0x15:
-        if (o->unk8B == 0 && *(s16 *)&o->unkC2 > 0xF) {
+        if (o->unk8B == 0 && o->unkC2 > 0xF) {
             o->unk8B++;
             o->unkB0[1] -= 1.0f;
         }

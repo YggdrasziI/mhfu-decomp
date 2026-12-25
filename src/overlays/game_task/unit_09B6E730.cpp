@@ -314,8 +314,8 @@ void func_09B6E730_game_task(Unk09C18FD0_502C *o) {
         set_F48((char *)o);
         goto draw;
     }
-    *(s16 *)&o->unkC2 += 1;
-    if (*(s16 *)&o->unkC2 > 120) {
+    o->unkC2 += 1;
+    if (o->unkC2 > 120) {
         o->unk1D = 0;
         set_F58((char *)o);
         return;

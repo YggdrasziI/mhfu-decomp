@@ -8,5 +8,5 @@
 typedef unsigned short u16;
 
 void func_09AD7CC0_game_task(Unk09AC46B0 *p, u16 bit) {
-    *(u16 *)&p->unk774 &= (u16)~(u16)(1 << bit);
+    p->unk774 &= (u16)~(u16)(1 << bit);
 }

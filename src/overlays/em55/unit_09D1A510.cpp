@@ -33,7 +33,7 @@ void func_09D1A510_em55(Unk09C18FD0_502C *arg0) {
     F3 sp14;
 
     e = get_entry(D_09C121B0, arg0->unk15);
-    if (*(u16 *)(e + 0x324) != *(s16 *)&arg0->unkC2 || arg0->unk14 == 0) {
+    if (*(u16 *)(e + 0x324) != arg0->unkC2 || arg0->unk14 == 0) {
         arg0->unk14 = 0;
         sp14.a = D_09D291C0_em55.a;
         sp14.b = D_09D291C0_em55.b;

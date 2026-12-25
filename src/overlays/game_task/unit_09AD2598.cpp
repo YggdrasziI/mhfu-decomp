@@ -34,7 +34,7 @@ extern "C" void func_09AD2598_game_task(Unk09AC46B0 *o) {
                 p->unk452 = *(s16 *)(t4 + 0xA);
                 p->unk2E4 -= *(s16 *)(t4 + 6);
                 if (p->unk2E4 <= 0) {
-                    if (*(s8 *)&p->unk4C0 > 0 || (s32)((p->unk638 & 2) != 0) != 0) {
+                    if (p->unk4C0 > 0 || (s32)((p->unk638 & 2) != 0) != 0) {
                         p->unk2E4 = 1;
                     }
                 }

@@ -35,8 +35,8 @@ void func_09B81CA0_game_task(Unk09C18FD0_502C *o) {
         } else {
             limit = 0x28;
         }
-        (*(s16 *)&o->unkC2)++;
-        if (*(s16 *)&o->unkC2 > limit) {
+        (o->unkC2)++;
+        if (o->unkC2 > limit) {
             o->unk1D = 0;
             set_pm(o, &Unk09C18FD0_502C::vfunc_28);
         }

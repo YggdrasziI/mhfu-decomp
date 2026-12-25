@@ -8,5 +8,5 @@ typedef unsigned char u8;
 typedef int s32;
 
 s32 func_09BB4D10_game_task(Unk09A652A0 *p) {
-    return p->unk5F2 != 0;
+    return *(u8 *)&p->unk5F2 != 0;
 }

@@ -34,7 +34,7 @@ void func_088F383C(Unk09A5242C *arg0, u16 arg1, Unk089CC438_4A58 *arg2) {
     s32 idx;
     s32 k;
 
-    if (*(u8 *)&arg0->unkA72C == 0) {
+    if (arg0->unkA72C == 0) {
         return;
     }
     switch (arg0->unkE) {

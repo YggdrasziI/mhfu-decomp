@@ -210,7 +210,7 @@ static inline u16 cur_id(Unk089CC438 *g) {
 static inline void spawn_hit(Obj *o) {
     char *owner;
 
-    if (o->unk18 == cur_id(D_089CC438) && *(s16 *)&o->unkC2 % 5 == 0) {
+    if (o->unk18 == cur_id(D_089CC438) && o->unkC2 % 5 == 0) {
         func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, (Vec *)o->unkA0, (Vec *)o->unk40));
         owner = ((char *)o->unk10);
         func_09ACB3E0((UnkObj_A *)owner, 0x3E, D_089AA1C8[*(u8 *)(owner + 0x1E8)], func_08866284((UnkObj_A *)owner), 0, (Vec *)o->unk40, 0x11);
@@ -242,7 +242,7 @@ void func_09D1AF38_em54(Obj *o) {
     o->unk1D = 99;
     vec_copy((Vec *)o->unk40, (Vec *)o->unk50);
     func_09B67B98(o);
-    if (++*(s16 *)&o->unkC2 > life) {
+    if (++o->unkC2 > life) {
         switch (o->unkD) {
         case 0:
         case 1:
@@ -280,7 +280,7 @@ void func_09D1AF38_em54(Obj *o) {
     }
     switch (o->unkD) {
     case 0:
-        if (*(s16 *)&o->unkC2 > 5 && (*(s16 *)&o->unkC2 - 5) % 4 == 0) {
+        if (o->unkC2 > 5 && (o->unkC2 - 5) % 4 == 0) {
             func_09D1A4A0_em54(o, o, 3, 0);
         }
         spawn_hit(o);
@@ -288,7 +288,7 @@ void func_09D1AF38_em54(Obj *o) {
     case 2:
         switch (o->unk8A) {
         case 1:
-            if (*(s16 *)&o->unkC2 % 4 == 0) {
+            if (o->unkC2 % 4 == 0) {
                 switch (sub->size) {
                 case 2:
                 case 5:
@@ -307,7 +307,7 @@ void func_09D1AF38_em54(Obj *o) {
     sub->h16 += 0x71C;
     y = func_09C3DA00(D_09D1A060, (Vec *)o->unk40);
     key = D_09D34F88_em54[0];
-    func_08852114(D_089CC438, (f32)(*(s16 *)&o->unkC2 % 4), key, &sub->scale);
+    func_08852114(D_089CC438, (f32)(o->unkC2 % 4), key, &sub->scale);
     sub->scale.x *= D_09D350B0_em54[sub->size];
     sub->scale.y *= D_09D350B0_em54[sub->size];
     sub->scale.z *= D_09D350B0_em54[sub->size];
@@ -475,7 +475,7 @@ void func_09D1AF38_em54(Obj *o) {
             switch (p->kind) {
             case 1:
                 if (p->frame >= 10) {
-                    if (*(s16 *)&o->unkC2 + 10 > life) {
+                    if (o->unkC2 + 10 > life) {
                         p->active = 0;
                     } else {
                         p->frame = 0;
@@ -484,7 +484,7 @@ void func_09D1AF38_em54(Obj *o) {
                 break;
             case 0:
                 if (p->frame >= 8) {
-                    if (*(s16 *)&o->unkC2 + 8 > life) {
+                    if (o->unkC2 + 8 > life) {
                         p->active = 0;
                     } else {
                         p->frame = 0;
@@ -493,7 +493,7 @@ void func_09D1AF38_em54(Obj *o) {
                 break;
             case 2:
                 if (p->frame >= 6) {
-                    if (*(s16 *)&o->unkC2 + 6 > life) {
+                    if (o->unkC2 + 6 > life) {
                         p->active = 0;
                     } else {
                         p->frame = 0;

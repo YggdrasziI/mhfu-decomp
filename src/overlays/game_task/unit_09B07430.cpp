@@ -99,11 +99,11 @@ extern "C" void func_09B07430_game_task(Unk09AC46B0 *p) {
 
     *(s32 *)&p->unk4B0 = 0x3F99999A; /* 1.2f */
     q = p->unk790;
-    if (*(s8 *)&p->unk4B4 != 0) {
+    if (p->unk4B4 != 0) {
         p->unk35E = 5;
     }
     r = (u8)func_09AC76C8_game_task(p, q + 0x40);
-    if (*(s8 *)&p->unk4B4 == 0 && p->unk4B9 == 0 && r != 0 && func_09AC9640_game_task(p, 4) == 0) {
+    if (p->unk4B4 == 0 && p->unk4B9 == 0 && r != 0 && func_09AC9640_game_task(p, 4) == 0) {
         p->unk4BB |= 4;
     }
     func_09AC9810_game_task(p);

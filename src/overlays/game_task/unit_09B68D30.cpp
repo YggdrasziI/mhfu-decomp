@@ -40,12 +40,12 @@ void func_09B68D30_game_task(Unk09C18FD0_502C *o) {
     }
     switch (o->unkD) {
     case 8:
-        if (e->unk324 == *(s16 *)&o->unkC2 || e->unk324 == 0x57F) {
+        if (e->unk324 == o->unkC2 || e->unk324 == 0x57F) {
             return;
         }
         break;
     case 0x64:
-        if (e->unk324 == *(s16 *)&o->unkC2 || e->unk324 == 0x57E) {
+        if (e->unk324 == o->unkC2 || e->unk324 == 0x57E) {
             return;
         }
         break;
@@ -56,7 +56,7 @@ void func_09B68D30_game_task(Unk09C18FD0_502C *o) {
         }
         break;
     case 0x13:
-        if (e->unk324 == *(s16 *)&o->unkC2) {
+        if (e->unk324 == o->unkC2) {
             o->unk1D = 0x63;
             return;
         }
@@ -88,7 +88,7 @@ void func_09B68D30_game_task(Unk09C18FD0_502C *o) {
             o->unk28 &= 0xFFF8;
         }
     default:
-        if (e->unk324 == *(s16 *)&o->unkC2) {
+        if (e->unk324 == o->unkC2) {
             return;
         }
         break;

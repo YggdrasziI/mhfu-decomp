@@ -15,7 +15,7 @@ s32 func_08813DD8(Unk089CBBE4 *arg0) {
     if (v) {
         return v;
     }
-    if (*(u8 *)&arg0->unkA80 != 0 || *(u8 *)(p + 0x4E) != 0) {
+    if (arg0->unkA80 != 0 || *(u8 *)(p + 0x4E) != 0) {
         return 2;
     }
     return 0;

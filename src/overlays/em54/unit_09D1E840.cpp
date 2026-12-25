@@ -104,10 +104,10 @@ void func_09D1E840_em54(Obj *o) {
         set_pmf_none(o);
         return;
     }
-    if (++*(s16 *)&o->unkC2 <= 0) {
+    if (++o->unkC2 <= 0) {
         return;
     }
-    if (*(s16 *)&o->unkC2 > D_09D37588_em54[sub->state]) {
+    if (o->unkC2 > D_09D37588_em54[sub->state]) {
         switch (sub->state) {
         case 0:
             o->unkC2 = 1;

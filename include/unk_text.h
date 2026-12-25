@@ -65,7 +65,7 @@ typedef struct Unk08A631A8 {
     /* 0x158 */ unsigned short unk158;
     /* 0x15A */ unsigned short unk15A; /* characters in the textures */
     /* 0x15C */ unsigned char unk15C;
-    /* 0x15D */ unsigned char unk15D; /* list being drawn */
+    /* 0x15D */ signed char unk15D; /* list being drawn */
     /* 0x15E */ unsigned char unk15E; /* counter of func_08890BBC */
     /* 0x15F */ unsigned char unk15F; /* height of a line, for the next string */
     /* 0x160 */ unsigned short unk160; /* bytes used in unk22CF8 */

@@ -45,7 +45,7 @@ extern Rec12 D_08939850[];
 extern s32 func_08838004(Unk089CBBEC *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern int sprintf(char *, char *, ...);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890DFC(Unk08A631A8 *, s16, s16);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);

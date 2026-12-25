@@ -25,7 +25,7 @@ extern Pos D_09B0AFF8_lobby_task[];
 extern Pos D_09B0AFFA_lobby_task[];
 
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 
 static inline u8 has_flag(u32 x, u32 k) {

@@ -88,14 +88,14 @@ extern "C" void func_09B152D8_game_task(Unk09AC46B0 *p) {
     u16 id;
 
     *(s32 *)&p->unk4B0 = 0x3F99999A; /* 1.2f */
-    if (*(s8 *)&p->unk4B4 != 0) {
+    if (p->unk4B4 != 0) {
         p->unk35E = 5;
     }
     func_09AC9810_game_task(p);
     func_09AD50E8_game_task(p);
     func_09AD4FC0_game_task(p, 0, 1);
     r = (u8)func_09AC76C8_game_task(p, q + 0x30);
-    if (*(s8 *)&p->unk4B4 == 0 && p->unk4B9 == 0 && r != 0 && func_09AC9640_game_task(p, 4) == 0) {
+    if (p->unk4B4 == 0 && p->unk4B9 == 0 && r != 0 && func_09AC9640_game_task(p, 4) == 0) {
         p->unk4BB |= 4;
     }
     if (p->unk52D != 1 && p->unk4B9 == 1) {

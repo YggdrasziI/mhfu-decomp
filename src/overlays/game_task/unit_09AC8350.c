@@ -70,7 +70,7 @@ void func_09AC8350_game_task(Unk09AC46B0 *o, s16 *gain, s16 *loss) {
         }
     }
     o->unk286 = best;
-    if (*(s8 *)&o->unk4C0 <= 0) {
+    if (o->unk4C0 <= 0) {
         func_09ACC070_game_task(o, o->unk38E);
         func_09ACC0F8_game_task(o, o->unk38C);
         func_09ACC180_game_task(o, o->unk390);

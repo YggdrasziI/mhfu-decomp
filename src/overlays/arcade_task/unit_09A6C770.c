@@ -67,7 +67,7 @@ extern void func_0882FC50(Unk089CBBEC *, Box *, char *, s32);
 extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, u8);
 extern u8 func_088303A0(Unk089CBBEC *, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 
 void func_09A6C770_arcade_task(char *self, s16 kind, s16 id) {

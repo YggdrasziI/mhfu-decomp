@@ -24,12 +24,12 @@ void func_09AD7FC0_game_task(UnkObj_A *p, u16 mask) {
 
     for (i = 0; i < 16; i++) {
         if (mask & (1 << i)) {
-            if (!(*(u16 *)&p->unk774 & (1 << i))) {
+            if (!(p->unk774 & (1 << i))) {
                 func_09AD8070_game_task(p, i);
             }
         }
     }
-    *(u16 *)&p->unk774 |= mask;
+    p->unk774 |= mask;
     {
         G *g = (G *)(char *)D_08A62C7C;
         s32 b = *(u8 *)&p->unk774;

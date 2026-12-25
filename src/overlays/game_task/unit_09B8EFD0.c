@@ -15,8 +15,8 @@ extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
 u8 func_09B8EFD0_game_task(Unk09C18FD0_502C *o) {
     o->unk14 = 0;
     *(u8 *)((char *)o + 0xE0) = 1;
-    *(s16 *)&o->unkC2 += 1;
-    if (*(s16 *)&o->unkC2 > 20) {
+    o->unkC2 += 1;
+    if (o->unkC2 > 20) {
         return 1;
     }
     func_09B67BB8_game_task((Unk09C18FD0_502C *)(char *)o);

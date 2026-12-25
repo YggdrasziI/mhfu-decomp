@@ -34,7 +34,7 @@ static inline void set_step(Unk09C18FD0_502C *o) {
 
 void func_09B6D078_game_task(Unk09C18FD0_502C *o) {
     o->unk1D = 0x63;
-    if (++*(s16 *)&o->unkC2 < 0) {
+    if (++o->unkC2 < 0) {
         func_09B67B98_game_task((Unk09C18FD0_502C *)o);
     } else {
         func_09B67BB8_game_task((Unk09C18FD0_502C *)o);

@@ -40,7 +40,7 @@ void func_09B3BEF8_game_task(Unk09AC46B0 *obj, s32 alt) {
         obj->unk5F0 = 50;
         break;
     case 1:
-        if (*(s8 *)&obj->unk5F0 < 5) {
+        if (obj->unk5F0 < 5) {
             obj->unk5F0 = 5;
         }
         if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
@@ -53,7 +53,7 @@ void func_09B3BEF8_game_task(Unk09AC46B0 *obj, s32 alt) {
         }
         break;
     case 2:
-        if (*(s8 *)&obj->unk5F0 < 5) {
+        if (obj->unk5F0 < 5) {
             obj->unk5F0 = 5;
         }
         if (obj->unk6DB) {

@@ -25,7 +25,7 @@ u8 func_09A83C78_game_task(char *self, UnkObj_A *e)
             r = 1;
         }
         if (func_09A87428_game_task(self, e) == 0) {
-            if (*(s8 *)&e->unk4B4 != 0) {
+            if (e->unk4B4 != 0) {
                 r = 1;
             }
             if (e->unk3CF == 2) {

@@ -90,7 +90,7 @@ extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern s32 func_0885DD38(Unk08A62C54 *, char *);
 extern s32 func_0885E718(Unk08A62C54 *, Equip *);
 extern s32 func_0885E748(Unk08A62C54 *, Equip *);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);

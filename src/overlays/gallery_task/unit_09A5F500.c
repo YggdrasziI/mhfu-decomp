@@ -96,7 +96,7 @@ extern int strcpy(char *, char *);
 extern void func_09C19440(Unk09C1B720 *, s32);
 extern void func_09C19838(Unk09C1B720 *);
 extern void func_09C19B10(Unk09C1B720 *, s32);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_0882DCA8(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);

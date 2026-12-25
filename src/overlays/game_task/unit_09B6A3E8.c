@@ -159,7 +159,7 @@ void func_09B6A3E8_game_task(Unk09C18FD0_502C *o, char *arg1) {
             rot_xyz(&m, 0.0f, ANG((u32)o->unk66), 0.0f);
             break;
         default:
-            rot_xyz(&m, ANG((s32)(u16)(*(s16 *)&o->unkC2 << 11)), 0.0f, 0.0f);
+            rot_xyz(&m, ANG((s32)(u16)(o->unkC2 << 11)), 0.0f, 0.0f);
             break;
         }
         break;

@@ -91,7 +91,7 @@ extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08832B98(Unk089CBBEC *, s32);
 extern void func_08842F70(Unk089CBBEC *, u16, u16, f32, s32);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 
 #define SUBMIT_BODY(J)                                                         \

@@ -466,7 +466,7 @@ typedef struct Unk089CC438 {
     /* 0x498 */ int unk498;
     char pad49C[0x4];
     /* 0x4A0 */ Unk089CC438_4A0 unk4A0;
-    /* 0x6ADD8 */ unsigned char unk6ADD8;
+    /* 0x6ADD8 */ signed char unk6ADD8;
     /* 0x6ADD9 */ signed char unk6ADD9;
     /* 0x6ADDA */ signed char unk6ADDA;
     /* 0x6ADDB */ signed char unk6ADDB;

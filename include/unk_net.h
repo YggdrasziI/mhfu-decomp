@@ -117,7 +117,7 @@ typedef struct Unk09A0B544 {
     /* 0x12C4 */ int unk12C4;
     /* 0x12C8 */ unsigned char unk12C8[8];
     /* 0x12D0 */ int unk12D0;
-    /* 0x12D4 */ signed char unk12D4;
+    /* 0x12D4 */ unsigned char unk12D4;
     /* 0x12D5 */ unsigned char unk12D5;
     /* 0x12D6 */ unsigned char unk12D6;
     char pad12D7[0x1];

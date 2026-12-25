@@ -297,7 +297,7 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
         msg.m1.a3F = o->unk4B9;
         msg.m1.h3A = o->unk6E6;
         msg.m1.hd.hA = o->unk2E4;
-        msg.m1.b3D = *(u16 *)&o->unk774;
+        msg.m1.b3D = o->unk774;
         msg.m1.h34 = o->unk550;
         if (o->unk53E == 0xFFFF) {
             msg.m1.b3E = 0xF;
@@ -358,7 +358,7 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
         msg.m3.b35 = o->unk6E0;
         msg.m3.hd.b4 = o->unk1E6;
         msg.m3.hd.hA = o->unk2E4;
-        msg.m3.b3B = *(u16 *)&o->unk774;
+        msg.m3.b3B = o->unk774;
         func_09ACE0D8_game_task((Unk09AC46B0 *)o, msg.m3.hd.sub);
         msg.m3.h38 = o->unk6E6;
         msg.m3.h36 = o->unk414;
@@ -389,9 +389,9 @@ void func_09ACD758_game_task(UnkObj_A *o, s32 type, s32 arg2, u8 *arg3) {
         size = 0x3C;
         msg.m4.a3C = func_088C7774(D_09A4F060, o->unk29A);
         msg.m4.b3A = o->unk3D0;
-        msg.m4.h38 = *(s16 *)&o->unk3D2;
+        msg.m4.h38 = o->unk3D2;
         msg.m4.h36 = o->unk454;
-        msg.m4.hd.b20 = *(u16 *)&o->unk774;
+        msg.m4.hd.b20 = o->unk774;
         if (o->unk53E == 0xFFFF) {
             msg.m4.b3C = 0xF;
         } else {

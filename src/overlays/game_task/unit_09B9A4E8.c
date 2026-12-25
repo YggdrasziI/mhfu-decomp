@@ -35,7 +35,7 @@ void func_09B9A4E8_game_task(Unk09C18FD0_502C *obj, u8 *out)
         out[0] = 0xFF;
     } else {
         out[0] = v;
-        *(s16 *)(out + 0x4C) = *(s16 *)&obj->unkC2 - tbl[obj->unk8A];
+        *(s16 *)(out + 0x4C) = obj->unkC2 - tbl[obj->unk8A];
         switch (out[0]) {
         case 1:
             base = obj->unk90[1] + 0x8000 + (obj->unk8A % 3 - 1) * 0x18E4;

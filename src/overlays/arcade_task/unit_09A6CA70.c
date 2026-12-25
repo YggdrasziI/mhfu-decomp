@@ -12,7 +12,7 @@ typedef unsigned int u32;
 
 extern Unk08A631A8 *D_08A631A8;
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 
 void func_09A6CA70_arcade_task(char *self, char *text) {

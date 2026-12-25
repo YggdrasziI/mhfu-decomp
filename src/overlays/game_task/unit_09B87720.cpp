@@ -119,7 +119,7 @@ void func_09B87720_game_task(Unk09C18FD0_502C *o) {
     switch (o->unk89) {
     case 0:
         o->unkA0[0] += 0.033333335f;
-        if (--*(s16 *)&o->unkC2 <= 0) {
+        if (--o->unkC2 <= 0) {
             o->unk89++;
             o->unkA0[0] = 1.0f;
         }
@@ -167,7 +167,7 @@ void func_09B87720_game_task(Unk09C18FD0_502C *o) {
         o->unk40[1] += o->unkA0[1];
         o->unkA0[1] += o->unkB0[1];
         y = func_09C3DA00(D_09D1A060, (Vec *)o->unk40);
-        if (--*(s16 *)&o->unkC2 <= 0 || o->unk40[1] < y) {
+        if (--o->unkC2 <= 0 || o->unk40[1] < y) {
             if (o->unk18 == cur_id(D_089CC438)) {
                 func_09C752D0((Vec *)o->unk40, 0, 1.0f);
                 func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0, o->unk18, 0);
@@ -201,7 +201,7 @@ void func_09B87B08_game_task(Unk09C18FD0_502C *o) {
     switch (o->unk89) {
     case 0:
         o->unkA0[0] += 0.05f;
-        if (--*(s16 *)&o->unkC2 <= 0) {
+        if (--o->unkC2 <= 0) {
             o->unk89++;
             o->unkA0[0] = 1.0f;
         }
@@ -254,7 +254,7 @@ void func_09B87B08_game_task(Unk09C18FD0_502C *o) {
         o->unk40[1] += o->unkA0[1];
         o->unkA0[1] += o->unkB0[1];
         y = func_09C3DA00(D_09D1A060, (Vec *)o->unk40);
-        if (--*(s16 *)&o->unkC2 <= 0 || o->unk40[1] < y) {
+        if (--o->unkC2 <= 0 || o->unk40[1] < y) {
             if (o->unk18 == cur_id(D_089CC438)) {
                 switch (o->unkD) {
                 case 4:
@@ -280,7 +280,7 @@ void func_09B87B08_game_task(Unk09C18FD0_502C *o) {
         }
         break;
     case 3:
-        if (--*(s16 *)&o->unkC2 <= 0) {
+        if (--o->unkC2 <= 0) {
             if (o->unk18 == cur_id(D_089CC438)) {
                 if (o->unkD == 6) {
                     func_09C752D0((Vec *)o->unk40, 0, 1.0f);
@@ -308,7 +308,7 @@ void func_09B87B08_game_task(Unk09C18FD0_502C *o) {
             }
             set_pm(o, &Unk09C18FD0_502C::vfunc_28);
             return;
-        } else if (--*(s16 *)&o->unkC2 <= 0) {
+        } else if (--o->unkC2 <= 0) {
             if (o->unk18 == cur_id(D_089CC438)) {
                 if (o->unkD == 8) {
                     func_09C752D0((Vec *)o->unk40, 0, 1.0f);

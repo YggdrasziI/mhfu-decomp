@@ -27,7 +27,7 @@ extern u16 *D_09A60C18_option_task[];
 extern char D_09A60C98_option_task[];
 
 extern void func_08890E08(Unk08A631A8 *, s8);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern s32 func_08890E48(Unk08A631A8 *, char *);

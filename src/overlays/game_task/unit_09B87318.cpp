@@ -54,7 +54,7 @@ void func_09B87318_game_task(Unk09C18FD0_502C *o) {
         } else {
             o->unkA0[0] += 0.033333335f;
         }
-        if (--*(s16 *)&o->unkC2 <= 0) {
+        if (--o->unkC2 <= 0) {
             o->unk89++;
             if (o->unkD == 1) {
                 o->unkA0[0] = 3.0f;
@@ -68,7 +68,7 @@ void func_09B87318_game_task(Unk09C18FD0_502C *o) {
         }
         break;
     case 1:
-        if (*(s16 *)&o->unkC2 >= 60) {
+        if (o->unkC2 >= 60) {
             o->unk89++;
             o->unk8A = 15;
             if (o->unk18 == cur_id(D_089CC438)) {
@@ -76,7 +76,7 @@ void func_09B87318_game_task(Unk09C18FD0_502C *o) {
             }
         }
     case 2:
-        if (++*(s16 *)&o->unkC2 >= 0x154 || func_09AF42F8_game_task((Unk09AC46B0 *)e) != 1) {
+        if (++o->unkC2 >= 0x154 || func_09AF42F8_game_task((Unk09AC46B0 *)e) != 1) {
             if (o->unk18 == cur_id(D_089CC438)) {
                 func_09C752D0((Vec *)o->unk40, 0, 1.0f);
                 if (o->unkD == 1) {
@@ -89,16 +89,16 @@ void func_09B87318_game_task(Unk09C18FD0_502C *o) {
             return;
         }
         if (o->unk8B == 0) {
-            d = 0x140 - *(s16 *)&o->unkC2;
+            d = 0x140 - o->unkC2;
             if (0.8f * (f32)o->unkC4 > (f32)d && d > 2) {
                 o->unk8B = 2;
             }
         } else if (--o->unk8B == 0) {
-            o->unkC4 = 0x140 - *(s16 *)&o->unkC2;
+            o->unkC4 = 0x140 - o->unkC2;
         }
         if (o->unk18 == cur_id(D_089CC438)) {
-            if (*(s16 *)&o->unkC2 >= 60) {
-                if (*(s16 *)&o->unkC2 & 1) {
+            if (o->unkC2 >= 60) {
+                if (o->unkC2 & 1) {
                     func_09C58C50(0xC000, 0, 2, (Vec *)o->unk40, 1.0f);
                 }
                 if (--o->unk8A <= 0) {

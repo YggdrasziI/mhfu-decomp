@@ -22,7 +22,7 @@ void func_088930A8(Unk08A631A8 *arg0) {
     s32 idx;
 
     memset(arg0->unk22608, 0, 0x360);
-    idx = (s8)arg0->unk15D;
+    idx = arg0->unk15D;
     e = arg0->unk140[idx];
     n = (arg0->unk134)[idx];
     for (i = 0; i < n; i++, e++) {

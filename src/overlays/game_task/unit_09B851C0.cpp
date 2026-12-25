@@ -49,7 +49,7 @@ void func_09B851C0_game_task(Unk09C18FD0_502C *o) {
         return;
     }
     if (o->unkD != 0x15) {
-        if (*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 || o->unk14 == 0) {
+        if (*(u16 *)(e + 0x324) != o->unkC2 || o->unk14 == 0) {
             o->unk14 = 0;
             PMF pm = &Unk09C18FD0_502C::vfunc_28;
             if (pm) {

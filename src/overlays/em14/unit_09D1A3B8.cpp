@@ -224,7 +224,7 @@ extern "C" void func_09D1A3B8_em14(Unk09AC46B0 *p) {
         p->vfunc_88(4, 0xB, 2);
         break;
     case 7:
-        if (*(s8 *)&p->unk5F2 != 0) {
+        if (p->unk5F2 != 0) {
             p->vfunc_88(6, 2, 2);
             break;
         }

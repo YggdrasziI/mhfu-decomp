@@ -312,7 +312,7 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
     mdl = (char *)&D_09D19760->unk19040[0];
     tex = &D_09D19760->unk19460[0];
     if (t->mdl == 0x62) {
-        if (*(s16 *)&o->base.unkC2 > 0xE) {
+        if (o->base.unkC2 > 0xE) {
             return;
         }
         tex_scale(0.375f, 0.5f);
@@ -323,7 +323,7 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
         m.m[5] = 2.25f;
         m.m[10] = 2.25f;
         rot_z(&m, RAD(o->base.unk90[2]));
-        n = t->mdl + *(s16 *)&o->base.unkC2;
+        n = t->mdl + o->base.unkC2;
         dl[1] = 0xDBFF8007;
         D_089CC000++;
     } else {

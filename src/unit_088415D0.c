@@ -24,9 +24,9 @@ extern s16 D_0893ACD0[];
 extern s16 D_0893ACD2[];
 extern u8 D_0893ACE0[][4];
 
-extern void func_0882AF70(char *, u16, u16, u16, s32, s32);
+extern void func_0882AF70(char *, u16, u16, u16, u16, s32);
 extern void func_0882A9DC(char *, u16, u16, s32);
-extern void func_0882C11C(char *, u16, u16, s16, s16, s32, u8, u8, u8, s32);
+extern void func_0882C11C(char *, u16, u16, s16, s16, u8, u8, u8, u8, s32);
 extern void func_0882BE60(char *, u16, u16, u16, u16, s32, s32, s32, s32);
 
 void func_088415D0(char *arg0) {

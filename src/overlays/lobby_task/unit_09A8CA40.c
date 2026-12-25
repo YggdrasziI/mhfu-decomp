@@ -85,7 +85,7 @@ extern char *func_0885151C(Unk089CC438 *, u16);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern int sprintf(char *, char *, ...);
 extern int strcat(char *, char *);
-extern void func_08890DE8(Unk08A631A8 *, s8, u8);
+extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08890E40(Unk08A631A8 *, s32);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);

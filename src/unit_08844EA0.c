@@ -30,7 +30,7 @@ s32 func_08844EA0(Unk089CBBEC *arg0, UnkObj_A *arg1) {
     switch (k) {
     case 0xF:
     case 0x2D:
-        return *(s8 *)&arg1->unk529 != 0;
+        return arg1->unk529 != 0;
     case 0x16:
         return func_09D1E6E0((Unk09AC46B0 *)arg1);
     case 0x1A:

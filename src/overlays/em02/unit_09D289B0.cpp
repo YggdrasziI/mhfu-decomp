@@ -80,7 +80,7 @@ void func_09D289B0_em02(Unk09C18FD0_502C *o) {
             set_pmf_750((char *)o);
         }
     } else {
-        if (*(u16 *)(e + 0x324) != *(s16 *)&o->unkC2 || o->unk14 == 0) {
+        if (*(u16 *)(e + 0x324) != o->unkC2 || o->unk14 == 0) {
             set_pmf_760((char *)o);
         }
     }

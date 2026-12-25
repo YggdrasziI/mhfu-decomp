@@ -202,7 +202,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
             p->vfunc_88(5, 2, 2);
         } else if ((p->unk1E8 == 0x4C || p->unk1E8 == 0x58) && p->unk280 == 4) {
             p->vfunc_88(5, 3, 2);
-        } else if (*(s8 *)&p->unk5F0 != 0) {
+        } else if (p->unk5F0 != 0) {
             p->vfunc_88(5, 1, 2);
         } else {
             p->vfunc_88(5, 0, 2);
@@ -210,7 +210,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
         break;
     case 3:
     case 4:
-        if (*(s8 *)&p->unk5F0 != 0) {
+        if (p->unk5F0 != 0) {
             break;
         }
         if (p->unk1E8 == 0x51 && !flag20(p) && p->unk521 == 0) {
@@ -228,7 +228,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
         p->vfunc_88(4, 8, 2);
         break;
     case 6:
-        if (*(s8 *)&p->unk5F0 != 0) {
+        if (p->unk5F0 != 0) {
             func_09AC9A20(p);
             p->vfunc_88(4, 0xE, 2);
             break;
@@ -255,11 +255,11 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
         if (func_09AD8588(p) == 1) {
             func_09AC9A90(p);
             func_09AD84C0(p);
-            if (*(s8 *)&p->unk5F0 != 0) {
+            if (p->unk5F0 != 0) {
                 p->vfunc_88(6, 4, 2);
                 break;
             }
-            if (*(s8 *)&p->unk5F2 != 0) {
+            if (p->unk5F2 != 0) {
                 p->vfunc_88(6, 5, 2);
                 break;
             }
@@ -274,12 +274,12 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
         p->vfunc_88(0, 0x11, 2);
         break;
     case 8:
-        if (*(s8 *)&p->unk5F0 != 0) {
+        if (p->unk5F0 != 0) {
             func_09AC9A58(p);
             p->vfunc_88(0, 0x13, 2);
             break;
         }
-        if (*(s8 *)&p->unk5F2 != 0) {
+        if (p->unk5F2 != 0) {
             func_09AC9A58(p);
             p->vfunc_88(0, 0xF, 2);
             break;
@@ -413,7 +413,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
         p->unk4B5 = 0;
         break;
     case 17:
-        if (*(s8 *)&p->unk5F0 != 0) {
+        if (p->unk5F0 != 0) {
             func_09AD8550(p);
             p->vfunc_88(4, 0x15, 2);
             break;
@@ -456,7 +456,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
                 p->vfunc_88(4, 0x10, 2);
             }
         } else if (p->unk1E8 == 0x51) {
-            if (*(s8 *)&p->unk5F0 != 0) {
+            if (p->unk5F0 != 0) {
                 break;
             }
             if (q->b0A == 1) {

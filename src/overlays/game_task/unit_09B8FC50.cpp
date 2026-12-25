@@ -108,7 +108,7 @@ void func_09B8FC50_game_task(Unk09C18FD0_502C *o) {
         break;
     case 0x21:
     case 0x2B:
-        if (U16(e, 0x324) == *(s16 *)&o->unkC2) {
+        if (U16(e, 0x324) == o->unkC2) {
             o->unk1D = 0x14;
         } else if (U16(e, 0x324) != 0x419 || o->unk14 == 0) {
             o->unk14 = 0;
@@ -127,7 +127,7 @@ void func_09B8FC50_game_task(Unk09C18FD0_502C *o) {
         o->unk34 = D_09C080F0_game_task[o->unk26];
         break;
     case 0x27:
-        if (U16(e, 0x324) == *(s16 *)&o->unkC2) {
+        if (U16(e, 0x324) == o->unkC2) {
             o->unk1D = 0x1A;
         } else if (U16(e, 0x324) != 0x442 || o->unk14 == 0) {
             o->unk14 = 0;
@@ -136,7 +136,7 @@ void func_09B8FC50_game_task(Unk09C18FD0_502C *o) {
         return;
     case 0x2A:
         o->unk1D = 0xA;
-        if (F32(e, 0x204) <= F32(e, 0x2CC) || U16(e, 0x324) != *(s16 *)&o->unkC2 || o->unk14 == 0) {
+        if (F32(e, 0x204) <= F32(e, 0x2CC) || U16(e, 0x324) != o->unkC2 || o->unk14 == 0) {
             o->unk14 = 0;
             set_pm(o, (PMF)&C::v28);
         }
@@ -153,7 +153,7 @@ void func_09B8FC50_game_task(Unk09C18FD0_502C *o) {
         o->unk34 = D_09C080F0_game_task[o->unk26];
         break;
     }
-    if (U16(e, 0x324) != *(s16 *)&o->unkC2 || o->unk14 == 0) {
+    if (U16(e, 0x324) != o->unkC2 || o->unk14 == 0) {
         o->unk14 = 0;
         set_pm(o, (PMF)&C::v28);
     }
