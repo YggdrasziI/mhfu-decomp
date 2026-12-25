@@ -1,6 +1,7 @@
 /* unit_09A8DA10: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8DA10_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -28,7 +29,7 @@ static inline u16 add(s16 a, s32 b) {
     return a + b;
 }
 
-void func_09A8DA10_lobby_task(char *self, s8 kind) {
+void func_09A8DA10_lobby_task(Unk09B23820 *self, s8 kind) {
     Pos *p;
     Pos *q;
     s32 i;

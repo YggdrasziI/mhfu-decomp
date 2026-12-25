@@ -1,6 +1,7 @@
 /* unit_09A80440: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A80440_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 
 /* Returns the text of the highest progress flag already set. */
@@ -17,7 +18,7 @@ extern char *D_09B07020_lobby_task[];
 extern u8 func_09C19080(s32, u16);
 extern u8 func_09C19580(Unk09CFB798 *, u16);
 
-char *func_09A80440_lobby_task(int arg0, int arg1) {
+char *func_09A80440_lobby_task(Unk09B23698 *arg0, int arg1) {
     s32 idx;
 
     if ((u8)func_09C19080((s32)D_09CFB798, 0xE) == 1) {

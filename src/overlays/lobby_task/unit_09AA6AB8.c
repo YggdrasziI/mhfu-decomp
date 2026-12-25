@@ -1,6 +1,7 @@
 /* unit_09AA6AB8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA6AB8_lobby_task.
  */
+#include "unk_shop.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -24,7 +25,7 @@ extern Range D_09B239E0_lobby_task[];
 
 extern void *memset(void *, int, u32);
 
-void func_09AA6AB8_lobby_task(char *arg0) {
+void func_09AA6AB8_lobby_task(Unk09B23698 *arg0) {
     Rec *rec;
     s32 i;
     s32 kind;

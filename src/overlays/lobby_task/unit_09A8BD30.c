@@ -1,6 +1,8 @@
 /* unit_09A8BD30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8BD30_lobby_task.
  */
+#include "unk_shop.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -23,8 +25,8 @@ typedef struct Game {
 
 extern Game *D_089CC438;
 extern void memset(void *, s32, s32);
-extern char *func_09A87D08_lobby_task(char *, u16);
-extern u8 func_09A8BCC0_lobby_task(char *);
+extern char *func_09A87D08_lobby_task(Unk09B23820 *, u16);
+extern u8 func_09A8BCC0_lobby_task(Unk09B23820 *);
 
 static inline s32 rank_of(u16 id, char *e) {
     if (id >= 10000 && id < 20000) {
@@ -42,17 +44,17 @@ static inline s32 rank_of(u16 id, char *e) {
     return 4;
 }
 
-void func_09A8BD30_lobby_task(char *o) {
+void func_09A8BD30_lobby_task(Unk09B23820 *o) {
     char *e;
     Rec *rec;
     Game *g;
     s32 r;
     s32 i;
 
-    e = func_09A87D08_lobby_task(o, *(u16 *)(o + 0x58));
+    e = func_09A87D08_lobby_task(o, o->unk58);
     i = func_09A8BCC0_lobby_task(o);
     if (i != 0xFF) {
-        r = rank_of(*(u16 *)(o + 0x58), e);
+        r = rank_of(o->unk58, e);
         g = D_089CC438;
         rec = &g->tbl[r][(u8)i];
         g->cur.h0 = rec->h0;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6C668_lobby_task.
  * Owns 0x09B033A0 (12 bytes of .data): pointer to member {0, -1, func_09A6CF80_lobby_task}.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_task.h"
@@ -69,8 +70,8 @@ extern Ids D_09B03386_lobby_task[];
 extern Start D_09B040A8_lobby_task[];
 extern StartPos D_09B040AC_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09B23690_lobby_task;
-extern char *D_09B23A98_lobby_task;
+extern Unk09B23690 *D_09B23690_lobby_task;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern void func_0884FAFC(Unk089CC438 *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_0885100C(Unk089CC438 *);
@@ -103,8 +104,8 @@ extern void func_09C34018(Unk09D19760 *, char *, s32);
 extern u8 func_09A794C8_lobby_task(char *);
 extern u8 func_09A7B3E0_lobby_task(Unk09B22D70 *);
 extern u8 func_09A7B5A0_lobby_task(Unk09B22D70 *);
-extern void func_09A7C898_lobby_task(char *);
-extern void func_09ADB4B0_lobby_task(char *, u16);
+extern void func_09A7C898_lobby_task(Unk09B23690 *);
+extern void func_09ADB4B0_lobby_task(Unk09B23A98 *, u16);
 
 }
 

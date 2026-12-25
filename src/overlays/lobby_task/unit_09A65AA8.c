@@ -1,6 +1,7 @@
 /* unit_09A65AA8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A65AA8_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -36,18 +37,18 @@ typedef struct Shop {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C50 *D_08A62C50;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09B23698_lobby_task;
+extern Unk09B23698 *D_09B23698_lobby_task;
 extern u16 D_09B05C86_lobby_task;
 extern u16 D_09B05C88_lobby_task;
 
 extern void *memset(void *, int, unsigned int);
 extern s32 func_08852DF8(Unk089CC438 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern u16 *func_09A7FCD0_lobby_task(char *);
+extern u16 *func_09A7FCD0_lobby_task(Unk09B23698 *);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_09A65CE8_lobby_task(Shop *, u16);
-extern s32 func_09A80100_lobby_task(char *, s32);
-extern u8 func_09A80130_lobby_task(char *, s32);
+extern s32 func_09A80100_lobby_task(Unk09B23698 *, s32);
+extern u8 func_09A80130_lobby_task(Unk09B23698 *, s32);
 extern u8 func_0885C5CC(Unk08A62C50 *, s32);
 extern u8 func_09A65450_lobby_task(Shop *, u32);
 extern u8 func_09A65D40_lobby_task(Shop *, u16, s8);

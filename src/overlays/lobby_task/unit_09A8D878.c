@@ -1,6 +1,7 @@
 /* unit_09A8D878: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8D878_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -37,11 +38,11 @@ extern void func_0882D8DC(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, u8);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern u8 func_09A7BFA8_lobby_task(Unk09B22D70 *);
-extern s8 func_09A884C8_lobby_task(char *, char *);
-extern void func_09A8DA10_lobby_task(char *, s8);
-extern void func_09A8DB58_lobby_task(char *, s8);
+extern s8 func_09A884C8_lobby_task(Unk09B23820 *, char *);
+extern void func_09A8DA10_lobby_task(Unk09B23820 *, s8);
+extern void func_09A8DB58_lobby_task(Unk09B23820 *, s8);
 
-void func_09A8D878_lobby_task(char *self, char *ent) {
+void func_09A8D878_lobby_task(Unk09B23820 *self, char *ent) {
     Pos *p = D_09B04728_lobby_task;
     s32 x, y, w, h;
 
@@ -61,7 +62,7 @@ void func_09A8D878_lobby_task(char *self, char *ent) {
         x = p[1].x - 8;
         y = p[1].y;
         func_0882D8DC(D_089CBBEC, x, y, 0x34, 0xE, 0, 0, 0, 0x80);
-        if (((u8 *)(self + 0x8BA))[*(u8 *)(self + 0x5A)] > 1) {
+        if ((self->unk8BA)[self->unk5A] > 1) {
             func_0882E6F0(D_089CBBEC, p[0].x, p[0].y, 0x36, 0xF0);
         }
     }

@@ -1,6 +1,7 @@
 /* unit_09A87508: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A87508_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 
@@ -21,30 +22,6 @@ typedef struct {
     u16 unk10;
 } Box;
 
-typedef struct {
-    char pad0[0x58];
-    u16 unk58;
-    u8 unk5A;
-    char pad5B[5];
-    s16 unk60;
-    s16 unk62;
-    char pad64[2];
-    s8 unk66;
-    s8 unk67;
-    char pad68;
-    s8 unk69;
-    char pad6A;
-    s8 unk6B;
-    char *unk6C;
-    s32 unk70;
-    char pad74[0xC];
-    u16 unk80[13][80];
-    char pad8A0[0xD];
-    s8 unk8AD[13];
-    char pad8BA[0x10];
-    s16 unk8CA;
-} Menu;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
@@ -53,7 +30,7 @@ extern char *func_09A9F420_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_09A9F480_lobby_task(Unk09B22D70 *, u16);
 extern s8 func_09A9F4B0_lobby_task(Unk09B22D70 *, s8);
 
-u8 func_09A87508_lobby_task(Menu *arg0) {
+u8 func_09A87508_lobby_task(Unk09B23820 *arg0) {
     Box *box = (Box *)(&D_09B22D70_lobby_task->unk2C);
     s32 n;
 

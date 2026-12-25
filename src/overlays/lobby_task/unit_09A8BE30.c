@@ -1,6 +1,7 @@
 /* unit_09A8BE30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8BE30_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 
@@ -16,9 +17,9 @@ extern Unk08A631A8 *D_08A631A8;
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern void func_09A8BF68_lobby_task(char *);
-extern void func_09A8CA40_lobby_task(char *);
-extern void func_09A8DBC0_lobby_task(char *);
+extern void func_09A8BF68_lobby_task(Unk09B23820 *);
+extern void func_09A8CA40_lobby_task(Unk09B23820 *);
+extern void func_09A8DBC0_lobby_task(Unk09B23820 *);
 
 static inline void begin(void) {
     Unk089CBBEC *g = D_089CBBEC;
@@ -29,11 +30,11 @@ static inline void begin(void) {
     func_08890E38(D_08A631A8, 0);
 }
 
-void func_09A8BE30_lobby_task(char *o) {
-    if (*(s8 *)(o + 0x66) < 2) {
+void func_09A8BE30_lobby_task(Unk09B23820 *o) {
+    if (o->unk66 < 2) {
         return;
     }
-    switch (*(s8 *)(o + 0x66)) {
+    switch (o->unk66) {
     case 3:
         begin();
         func_09A8BF68_lobby_task(o);

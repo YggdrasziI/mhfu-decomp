@@ -1,6 +1,7 @@
 /* unit_09A891D8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A891D8_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_parts.h"
 
@@ -18,21 +19,21 @@ extern void memset(void *, s32, s32);
 extern void memcpy(void *, void *, s32);
 
 /* Text entry: opens the keyboard, waits for it, copies the typed text. Returns 1 when done. */
-u8 func_09A891D8_lobby_task(char *p, char *buf) {
-    switch (*(s8 *)(p + 0x68)) {
+u8 func_09A891D8_lobby_task(Unk09B23820 *p, char *buf) {
+    switch (p->unk68) {
     case 0:
-        func_08868C04(D_08A62C60, 2, 0, p + 0x4, buf, 9, 1);
-        *(s8 *)(p + 0x68) += 1;
+        func_08868C04(D_08A62C60, 2, 0, (char *)p->unk4, buf, 9, 1);
+        p->unk68 += 1;
         break;
     case 1:
         if (D_08A62C60->unk74 == 0) {
-            *(s8 *)(p + 0x68) += 1;
+            p->unk68 += 1;
         }
         break;
     case 2:
-        memset(p + 0x4, 0, 0x12);
-        memcpy(p + 0x4, buf, func_088167F4(D_089CBBE8, buf) * 2);
-        *(s8 *)(p + 0x68) = 0;
+        memset((char *)p->unk4, 0, 0x12);
+        memcpy((char *)p->unk4, buf, func_088167F4(D_089CBBE8, buf) * 2);
+        p->unk68 = 0;
         return 1;
     }
     return 0;

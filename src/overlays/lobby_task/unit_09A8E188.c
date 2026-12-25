@@ -1,6 +1,7 @@
 /* unit_09A8E188: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8E188_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_heap.h"
 #include "unk_objects.h"
@@ -51,7 +52,7 @@ typedef struct {
 } List;
 
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09B23820_lobby_task;
+extern Unk09B23820 *D_09B23820_lobby_task;
 extern u16 D_09B052D0_lobby_task;
 extern u16 D_09B052D6_lobby_task;
 extern u16 D_09B052DA_lobby_task;
@@ -358,7 +359,7 @@ void func_09A8E188_lobby_task(Obj *self) {
             } else {
                 func_09A7BF30_lobby_task(D_09B22D70_lobby_task);
                 D_089CC438->unk6AF12 = self->id;
-                *(u16 *)(D_09B23820_lobby_task + 0x58) = self->id;
+                D_09B23820_lobby_task->unk58 = self->id;
                 D_089CC438->unk47C = 0;
                 *(u16 *)((char *)D_089CC438 + 0x388) = (*(u32 *)rec & 0xFFFF0000) >> 16;
                 D_089CC438->unk38A = *(u8 *)(rec + 0xF);

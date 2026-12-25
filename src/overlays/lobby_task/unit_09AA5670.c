@@ -1,6 +1,7 @@
 /* unit_09AA5670: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA5670_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -14,70 +15,26 @@ typedef unsigned int u32;
 
 #pragma optimize_for_size off
 
-typedef struct { s16 a, b, c; } Gems;
-typedef struct { u8 used; u8 kind; u16 id; u16 level; Gems gems; } Equip;
-typedef struct { s32 price; s32 unk4; s16 state; u16 kind; u16 id; u16 op; } Entry;
-typedef struct {
-    char *owner;           /* 0x00 */
-    char unk4[4];
-    char *text;            /* 0x08 */
-    char unkC[4];
-    Entry *list;           /* 0x10 */
-    char unk14[8];
-    s32 slot;              /* 0x1C */
-    char unk20[2];
-    s8 page;               /* 0x22 */
-    char unk23;
-    s8 mode;               /* 0x24 */
-    s8 type;               /* 0x25 */
-    char unk26[3];
-    s8 unk29;              /* 0x29 */
-    s8 error;              /* 0x2A */
-    s8 unk2B;              /* 0x2B */
-    s8 unk2C;              /* 0x2C */
-    char unk2D[5];
-    s16 scroll;            /* 0x32 */
-    s16 unk34;             /* 0x34 */
-    s16 unk36;             /* 0x36 */
-    u16 unk38;             /* 0x38 */
-    char unk3A[2];
-    s16 cursor;            /* 0x3C */
-    char unk3E[2];
-    s32 idx;               /* 0x40 */
-    char unk44[4];
-    s32 count;             /* 0x48 */
-    u32 flags;             /* 0x4C */
-    char unk50[2];
-    Equip cur;             /* 0x52 */
-    Equip next;            /* 0x5E */
-    char unk6A[2];
-    Entry list2[0x4ED];    /* 0x6C */
-    Entry items[0x4ED];    /* 0x4F3C */
-    char unk9E0C[4];
-    u16 tab[4];            /* 0x9E10 */
-    u16 unk9E18;           /* 0x9E18 */
-    u8 unk9E1A;            /* 0x9E1A */
-} Shop;
 typedef struct { u8 group; char pad[25]; } Rec;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09B23690_lobby_task;
+extern Unk09B23690 *D_09B23690_lobby_task;
 extern Rec D_0894932D[];
 
 extern void memset(void *, s32, s32);
 extern void func_0884FBA4(Unk089CC438 *, s32);
 extern void func_088551F0(Unk089CC438 *, s32);
 extern u8 func_08855278(Unk089CC438 *, s32);
-extern void func_08858E48(Unk089CC438 *, Equip *);
+extern void func_08858E48(Unk089CC438 *, Unk089CC438_4C0 *);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern void func_09A7D3C0_lobby_task(char *);
-extern void func_09A85AE8_lobby_task(Shop *, s32);
-extern u8 func_09AA6678_lobby_task(Shop *, u8, u16);
-extern void func_09AA1940_lobby_task(Shop *, Equip *);
-extern void func_09AA5A80_lobby_task(Shop *);
+extern void func_09A7D3C0_lobby_task(Unk09B23690 *);
+extern void func_09A85AE8_lobby_task(Unk09B23698 *, s32);
+extern u8 func_09AA6678_lobby_task(Unk09B23698 *, u8, u16);
+extern void func_09AA1940_lobby_task(Unk09B23698 *, Unk089CC438_4C0 *);
+extern void func_09AA5A80_lobby_task(Unk09B23698 *);
 
 static inline u32 popcount(u32 x) {
     x = (x & 0x55555555) + ((x >> 1) & 0x55555555);
@@ -88,37 +45,37 @@ static inline u32 popcount(u32 x) {
     return x;
 }
 
-void func_09AA5670_lobby_task(Shop *o) {
-    Entry *e = &o->list[o->idx];
+void func_09AA5670_lobby_task(Unk09B23698 *o) {
+    Unk09B23698_6C *e = &o->unk10[o->unk40];
     s32 price;
     u8 ok;
-    Equip eq;
+    Unk089CC438_4C0 eq;
 
-    o->page = 0;
-    o->flags &= ~0x20;
+    o->unk22 = 0;
+    o->unk4C &= ~0x20;
     func_09A85AE8_lobby_task(o, 1);
     o->unk9E1A = 0;
     func_09A7D3C0_lobby_task(D_09B23690_lobby_task);
     func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 8);
-    if (o->type == 1) {
-        price = e->price;
-        if (o->mode == 0) {
-            if (e->kind == 6) {
-                ok = func_09AA6678_lobby_task(o, e->kind, e->id);
+    if (o->unk25 == 1) {
+        price = e->unk0;
+        if (o->unk24 == 0) {
+            if (e->unkA == 6) {
+                ok = func_09AA6678_lobby_task(o, e->unkA, e->unkC);
             }
-            if (e->kind == 5 || ok == 0) {
-                eq.kind = e->kind;
-                eq.id = e->id;
+            if (e->unkA == 5 || ok == 0) {
+                eq.unk1 = e->unkA;
+                eq.unk2 = e->unkC;
                 func_08858E48(D_089CC438, &eq);
             }
         }
     } else {
         memset(&eq, 0, sizeof(eq));
-        eq.kind = e->kind;
-        eq.id = e->id;
+        eq.unk1 = e->unkA;
+        eq.unk2 = e->unkC;
         func_09AA1940_lobby_task(o, &eq);
-        price = e->price;
-        if (o->mode == 0 && !func_08855278(D_089CC438, 0x2D) && D_0894932D[e->op].group == 2) {
+        price = e->unk0;
+        if (o->unk24 == 0 && !func_08855278(D_089CC438, 0x2D) && D_0894932D[e->unkE].group == 2) {
             s16 a[209] = {
                 679, 680, 681, 682, 683, 684, 685, 686, 687, 688, 689, 690, 700, 701,
                 702, 703, 704, 705, 706, 707, 708, 709, 710, 711, 713, 714, 715, 716,
@@ -147,7 +104,7 @@ void func_09AA5670_lobby_task(Shop *o) {
             u32 n;
             u8 i;
 
-            if (e->kind == 5) {
+            if (e->unkA == 5) {
                 bits = (u32 *)((char *)D_089CC438 + 0x6ADAC);
                 p = a;
             } else {
@@ -156,7 +113,7 @@ void func_09AA5670_lobby_task(Shop *o) {
             }
             i = 0;
             for (;;) {
-                if (*p == e->id) {
+                if (*p == e->unkC) {
                     bits[i >> 5] |= 1 << (i & 0x1F);
                     break;
                 }

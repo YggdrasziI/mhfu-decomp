@@ -1,6 +1,7 @@
 /* unit_09A75EA0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A75EA0_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_task.h"
 #include "unk_player.h"
@@ -44,7 +45,7 @@ extern s32 D_08A62C6C;
 extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09D19760 *D_09D19760;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09B23A98_lobby_task;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08882C24(Unk08A62D8C *, s32, s32, s32);
@@ -70,10 +71,10 @@ extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AB4FD8_lobby_task(char *);
 extern void func_09AB4FF8_lobby_task(char *);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
-extern void func_09ADBB50_lobby_task(char *, u16);
-extern void func_09ADC250_lobby_task(char *);
-extern void func_09ADC3C8_lobby_task(char *);
-extern char *func_09ADC438_lobby_task(char *, u8);
+extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
+extern void func_09ADC250_lobby_task(Unk09B23A98 *);
+extern void func_09ADC3C8_lobby_task(Unk09B23A98 *);
+extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 
 }
 

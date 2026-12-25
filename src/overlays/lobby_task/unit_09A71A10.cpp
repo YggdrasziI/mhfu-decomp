@@ -1,6 +1,7 @@
 /* unit_09A71A10: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A71A10_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_task.h"
 #include "unk_sound.h"
@@ -31,7 +32,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09CFB898 *D_09CFB898;
-extern char *D_09B23A98_lobby_task;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
 
 extern void func_08813558(Unk089CBBE4 *, s32);
 extern void func_08813560(Unk089CBBE4 *, s8, UnkObj_A *, s8);
@@ -54,8 +55,8 @@ extern void func_09C1E2F0(Unk09CFB898 *);
 extern void func_09A6C180_lobby_task(char *);
 extern u8 func_09A78500_lobby_task(char *);
 extern void func_09A78508_lobby_task(char *);
-extern void func_09ADBB50_lobby_task(char *, u16);
-extern void func_09ADC250_lobby_task(char *);
+extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
+extern void func_09ADC250_lobby_task(Unk09B23A98 *);
 }
 
 #define STATE(p) (*(s32 *)((p) + 0x1C))

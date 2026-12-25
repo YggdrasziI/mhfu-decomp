@@ -1,6 +1,7 @@
 /* unit_09ADBB50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADBB50_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_stage.h"
 #include "unk_game.h"
@@ -64,7 +65,7 @@ extern u16 func_09C1B480(s32, s32);
 extern Obj *func_09AB82B0_lobby_task(Obj *);
 extern void func_09ABE4E0_lobby_task(Obj *, s32);
 extern void func_09ADB350_lobby_task(char *, Obj *);
-extern u8 func_09ADC478_lobby_task(char *, s32, u16);
+extern u8 func_09ADC478_lobby_task(Unk09B23A98 *, s32, u16);
 
 }
 
@@ -122,7 +123,7 @@ static inline Obj *create(void) {
     return mem != 0 ? make(g, mem) : 0;
 }
 
-extern "C" void func_09ADBB50_lobby_task(char *arg0, u16 arg1) {
+extern "C" void func_09ADBB50_lobby_task(Unk09B23A98 *arg0, u16 arg1) {
     Obj *obj;
     s32 i;
     s32 n;
@@ -136,7 +137,7 @@ extern "C" void func_09ADBB50_lobby_task(char *arg0, u16 arg1) {
             CREATE(obj, 0x510, func_09AB82B0_lobby_task);
             if (obj != 0) {
                 append(D_08A62C5C, obj, 7);
-                func_09ADB350_lobby_task(arg0, obj);
+                func_09ADB350_lobby_task((char *)arg0, obj);
                 *(u16 *)((char *)obj + 0x1E6) = func_09C1B480((s32)D_09CFB898, i);
                 *(u8 *)((char *)obj + 0x481) = func_09C1B3E8(D_09CFB898, i);
                 *(u16 *)((char *)obj + 0x29A) = arg1;
@@ -161,7 +162,7 @@ extern "C" void func_09ADBB50_lobby_task(char *arg0, u16 arg1) {
                     CREATE(o, 0x510, func_09AB82B0_lobby_task);
                     if (o != 0) {
                         append(D_08A62C5C, o, 7);
-                        func_09ADB350_lobby_task(arg0, o);
+                        func_09ADB350_lobby_task((char *)arg0, o);
                         *(u16 *)((char *)o + 0x1E6) = i;
                         *(u8 *)((char *)o + 0x481) = base + i;
                         *(u16 *)((char *)o + 0x29A) = arg1;
@@ -183,7 +184,7 @@ extern "C" void func_09ADBB50_lobby_task(char *arg0, u16 arg1) {
                 CREATE(o, 0x510, func_09AB82B0_lobby_task);
                 if (o != 0) {
                     append(D_08A62C5C, o, 7);
-                    func_09ADB350_lobby_task(arg0, o);
+                    func_09ADB350_lobby_task((char *)arg0, o);
                     *(u16 *)((char *)o + 0x1E6) = i;
                     *(u8 *)((char *)o + 0x481) = i;
                     *(u16 *)((char *)o + 0x29A) = arg1;

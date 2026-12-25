@@ -1,6 +1,8 @@
 #ifndef UNK_LOBBY_H
 #define UNK_LOBBY_H
 
+#include "unk_shop.h"
+
 /* Object of D_09B22D70, the menus and the dialogues of lobby_task. It is a static object at
  * 0x09B0FFC0; the next variable is at + 0x12DB0. The parts come from its constructor and its
  * destructor func_09A7C4E8_lobby_task, which also set the global written next to each one. The
@@ -55,8 +57,8 @@ typedef struct Unk09B22D70 {
     /* 0x28 */ short unk28;
     /* 0x2A */ short unk2A;
     /* 0x2C */ Unk09B22D70_2C unk2C;
-    /* 0x40 */ char unk40[0x9E1C]; /* D_09B23698 */
-    /* 0x9E5C */ char unk9E5C[0x924]; /* D_09B23820 */
+    /* 0x40 */ Unk09B23698 unk40; /* D_09B23698 */
+    /* 0x9E5C */ Unk09B23820 unk9E5C; /* D_09B23820 */
     /* 0xA780 */ char unkA780[0x108]; /* D_09B23928 */
     /* 0xA888 */ char unkA888[0x2F84]; /* no pointer to it is kept; see func_09A7C7D0_lobby_task */
     /* 0xD80C */ char unkD80C[0x27C]; /* D_09B23B20 */

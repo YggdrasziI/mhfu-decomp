@@ -1,6 +1,7 @@
 /* unit_09A85F38: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85F38_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -58,10 +59,10 @@ extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BF18_lobby_task(Unk09B22D70 *, s32, char *);
-extern void func_09A82090_lobby_task(char *, s32);
-extern void func_09A82170_lobby_task(char *, u16, s16, s16, s32);
+extern void func_09A82090_lobby_task(Unk09B23698 *, s32);
+extern void func_09A82170_lobby_task(Unk09B23698 *, u16, s16, s16, s32);
 
-void func_09A85F38_lobby_task(char *arg0, u16 id) {
+void func_09A85F38_lobby_task(Unk09B23698 *arg0, u16 id) {
     char buf[0x100];
     Item *item = &D_0899D198[id];
     Kind *kind = &D_089779D4[item->unk16];

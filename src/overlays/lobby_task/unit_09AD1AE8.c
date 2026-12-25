@@ -1,6 +1,7 @@
 /* unit_09AD1AE8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AD1AE8_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
 
@@ -25,12 +26,12 @@ typedef struct Vec {
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABD158_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABE3A8_lobby_task(UnkObj_A *);
-extern char *func_09ADC408_lobby_task(char *, s32);
+extern char *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
 extern u8 func_08864348(f32, char *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C752D0(f32, Vec *, s32);
 extern void func_088C5E9C(Unk09A4F060 *, s32, char *, s32, s32, s32, s32);
-extern char *D_09B23A98_lobby_task;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern Unk09A4F060 *D_09A4F060;
 extern const f32 D_09B08998_lobby_task;
 

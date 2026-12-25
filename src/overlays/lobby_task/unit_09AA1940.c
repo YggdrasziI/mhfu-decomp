@@ -1,6 +1,7 @@
 /* unit_09AA1940: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA1940_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -36,7 +37,7 @@ static inline u8 flag(s32 m) {
 }
 
 /* One-time messages 0x11 and 0x12 for the first record of value 2 and 3. */
-void func_09AA1940_lobby_task(char *arg0, Rec *arg1) {
+void func_09AA1940_lobby_task(Unk09B23698 *arg0, Rec *arg1) {
     char *p;
 
     if (arg1->unk1 < 5) {

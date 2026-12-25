@@ -1,6 +1,7 @@
 /* unit_09A85B68: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85B68_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_ui.h"
 
 typedef int s32;
@@ -17,6 +18,6 @@ static inline s32 busy(void) {
     return func_08823C84(D_089CBBEC) != 0;
 }
 
-s32 func_09A85B68_lobby_task(char *arg0) {
+s32 func_09A85B68_lobby_task(Unk09B23698 *arg0) {
     return busy() ^ 1;
 }

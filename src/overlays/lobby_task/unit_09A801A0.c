@@ -1,6 +1,7 @@
 /* unit_09A801A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A801A0_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 
 typedef unsigned char u8;
@@ -14,7 +15,7 @@ extern Unk09CFB798 *D_09CFB798;
 extern s32 D_09B06FA8_lobby_task[];
 extern u8 func_09C19080(s32, u16);
 
-s32 func_09A801A0_lobby_task(char *arg0) {
+s32 func_09A801A0_lobby_task(Unk09B23698 *arg0) {
     s32 i;
 
     if (func_09C19080((s32)D_09CFB798, 10) == 1) {

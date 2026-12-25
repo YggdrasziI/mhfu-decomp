@@ -2,10 +2,12 @@
  * Bounds (hypothesis): one function, func_09A7C848_lobby_task.
  * Same code as func_0884B234 (src/unit_0884B234.c) with other symbols.
  */
+#include "unk_shop.h"
+
 typedef short s16;
 typedef int s32;
 
-extern s32 D_09B23690_lobby_task;
+extern Unk09B23690 *D_09B23690_lobby_task;
 extern void func_0890BFA4(s32);
 
 s32 func_09A7C848_lobby_task(s32 arg0, s16 arg1) {

@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09A88400_lobby_task.
  */
 
+#include "unk_shop.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -31,27 +33,9 @@ typedef struct Quest {
     s16 unk2E;
 } Quest;
 
-typedef struct Board {
-    char pad0[0x58];
-    u16 questId;   /* 0x58 */
-    u8 page;       /* 0x5A */
-    char pad5B[5];
-    s16 cursor;    /* 0x60 */
-    char pad62[5];
-    s8 step;       /* 0x67 */
-    char pad68[2];
-    s8 tab;        /* 0x6A */
-    char pad6B[5];
-    s32 *list;     /* 0x70 */
-    char *base;    /* 0x74 */
-    char *extra;   /* 0x78 */
-    char pad7C[0x83E];
-    u8 counts[8];  /* 0x8BA */
-} Board;
+extern Quest *func_09A88370_lobby_task(Unk09B23820 *, u8);
 
-extern Quest *func_09A88370_lobby_task(Board *, u8);
-
-Quest *func_09A88400_lobby_task(Board *o, u16 id) {
+Quest *func_09A88400_lobby_task(Unk09B23820 *o, u16 id) {
     s32 i;
 
     i = 0;

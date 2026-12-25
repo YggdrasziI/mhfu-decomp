@@ -1,6 +1,7 @@
 /* unit_09A7E1F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7E1F8_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_models.h"
 #include "unk_player.h"
 #include "unk_game.h"
@@ -39,7 +40,7 @@ extern s32 func_088516A4(Unk089CC438 *, u8, u8, u16, u8);
 extern u16 func_088D6388(u8, u8, u16, u8, u8);
 extern void func_088DB5C0(Unk09A4F0C4 *, s32, u8);
 extern s32 func_088DB4C8(Unk09A4F0C4 *, s32, u8, u8, u16, s32, u8, u8);
-extern void func_09A7D420_lobby_task(Queue *);
+extern void func_09A7D420_lobby_task(Unk09B23690 *);
 
 static inline u16 loaded_file(Unk08A62C5C *g, s32 idx) {
     if ((g->unk803D8)[idx] == 3) {
@@ -55,7 +56,7 @@ static inline u16 equip_file(u8 kind, u8 slot, u16 id, u8 alt, u8 sex, u8 mode) 
     return D_089B6524[kind][slot] + func_088D6388(kind, slot, id, alt, sex);
 }
 
-void func_09A7E1F8_lobby_task(Queue *arg0) {
+void func_09A7E1F8_lobby_task(Unk09B23690 *arg0) {
     char *obj;
     Info *info;
     s32 slot;
@@ -65,30 +66,30 @@ void func_09A7E1F8_lobby_task(Queue *arg0) {
     u8 mode;
 
     obj = (char *)func_088DCEBC(D_09A4F0C4, 0);
-    info = (Info *)arg0->pad8;
+    info = (Info *)((Queue *)arg0)->pad8;
     info = (Info *)((char *)info + 0x2C);
-    slot = arg0->info.slot;
-    id = func_088516A4(D_089CC438, *(u8 *)(obj + 0x4E0), slot, arg0->info.h2, arg0->info.h4 != 0);
+    slot = ((Queue *)arg0)->info.slot;
+    id = func_088516A4(D_089CC438, *(u8 *)(obj + 0x4E0), slot, ((Queue *)arg0)->info.h2, ((Queue *)arg0)->info.h4 != 0);
     if (info->h4 != 0 && id == 0) {
         id = *(u8 *)(obj + 0x532);
         mode = 0;
     } else {
         mode = info->h4 != 0;
     }
-    switch (arg0->step) {
+    switch (arg0->unk420) {
     case 0:
         cur = loaded_file(D_08A62C5C, (u16)((u8)slot + 8));
         id2 = equip_file(*(u8 *)(obj + 0x4E0), slot, id, 0, *(u8 *)(obj + 0x530), mode);
         if (id2 != cur) {
             func_088DB5C0(D_09A4F0C4, 1, slot);
-            arg0->step++;
+            arg0->unk420++;
         } else {
-            arg0->step = 2;
+            arg0->unk420 = 2;
             break;
         }
     case 1:
         if ((u8)func_088DB4C8(D_09A4F0C4, 1, *(u8 *)(obj + 0x4E0), slot, id, 0, *(u8 *)(obj + 0x530), mode) == 1) {
-            arg0->step++;
+            arg0->unk420++;
         }
         break;
     case 2:

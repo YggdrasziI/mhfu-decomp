@@ -1,6 +1,7 @@
 /* unit_09AA16F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA16F8_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -19,58 +20,15 @@ typedef struct {
     char padE[2];
 } Entry;
 
-typedef struct {
-    char *unk0;
-    char *unk4;
-    char *unk8;
-    void *unkC;
-    Entry *unk10;
-    char pad14[8];
-    s32 unk1C;
-    s8 unk20;
-    s8 unk21;
-    s8 unk22;
-    s8 unk23;
-    s8 unk24;
-    s8 unk25;
-    s8 unk26;
-    s8 unk27;
-    s8 unk28;
-    s8 unk29;
-    s8 unk2A;
-    s8 unk2B;
-    s8 unk2C;
-    char pad2D[3];
-    s8 unk30;
-    char pad31[1];
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-    s16 unk38;
-    s16 unk3A;
-    s16 unk3C;
-    char pad3E[2];
-    s32 unk40;
-    s32 unk44;
-    char pad48[4];
-    s32 unk4C;
-    s8 unk50;
-    char pad51[1];
-    Unk089CC438_4C0 unk52;
-    Unk089CC438_4C0 unk5E;
-    char pad6A[0x9E1A - 0x6A];
-    u8 unk9E1A;
-} Menu;
-
 extern Unk089CC438 *D_089CC438;
 
 /* Copies the equipped record of type arg1 to +0x52. */
-extern "C" void func_09AA16F8_lobby_task(Menu *arg0, u8 arg1) {
+extern "C" void func_09AA16F8_lobby_task(Unk09B23698 *arg0, u8 arg1) {
     arg0->unk52.unk1 = arg1;
     switch (arg1) {
     case 5:
     case 6:
-        arg0->unk52 = D_089CC438->unk4A0.unk20[0];
+        *(Unk089CC438_4C0 *)&arg0->unk52 = D_089CC438->unk4A0.unk20[0];
         break;
     case 0:
     case 1:
@@ -79,7 +37,7 @@ extern "C" void func_09AA16F8_lobby_task(Menu *arg0, u8 arg1) {
     case 4: {
         s32 off = arg1 * 0xC;
 
-        arg0->unk52 = *(Unk089CC438_4C0 *)((char *)D_089CC438 + off + 0x4CC);
+        *(Unk089CC438_4C0 *)&arg0->unk52 = *(Unk089CC438_4C0 *)((char *)D_089CC438 + off + 0x4CC);
         break;
     }
     }

@@ -1,6 +1,7 @@
 /* unit_09A5FBC0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5FBC0_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -33,11 +34,11 @@ static inline void equip_copy(Equip *d, Equip *s) {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09B23690_lobby_task;
+extern Unk09B23690 *D_09B23690_lobby_task;
 
 extern void func_08813320(Unk089CBBE4 *, f32, f32);
 extern void func_08850910(Unk089CC438 *);
-extern void func_09A7D290_lobby_task(char *);
+extern void func_09A7D290_lobby_task(Unk09B23690 *);
 
 void func_09A5FBC0_lobby_task(char *arg0) {
     Unk089CC438_4A0 *p;

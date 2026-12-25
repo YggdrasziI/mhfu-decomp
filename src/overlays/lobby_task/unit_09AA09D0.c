@@ -1,6 +1,7 @@
 /* unit_09AA09D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA09D0_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -13,90 +14,26 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct {
-    s16 v[3];
-} Slots;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    Slots unk6;
-} Rec;
-
-typedef struct {
-    s32 unk0;
-    char pad4[4];
-    s16 unk8;
-    u16 unkA;
-    u16 unkC;
-    char padE[2];
-} Entry;
-
-typedef struct {
-    char *unk0;
-    char *unk4;
-    char *unk8;
-    void *unkC;
-    Entry *unk10;
-    char pad14[8];
-    s32 unk1C;
-    s8 unk20;
-    s8 unk21;
-    s8 unk22;
-    s8 unk23;
-    s8 unk24;
-    s8 unk25;
-    s8 unk26;
-    s8 unk27;
-    s8 unk28;
-    s8 unk29;
-    s8 unk2A;
-    s8 unk2B;
-    s8 unk2C;
-    char pad2D[3];
-    s8 unk30;
-    char pad31[1];
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-    s16 unk38;
-    s16 unk3A;
-    s16 unk3C;
-    char pad3E[2];
-    s32 unk40;
-    s32 unk44;
-    char pad48[4];
-    s32 unk4C;
-    s8 unk50;
-    char pad51[1];
-    Rec unk52;
-    Rec unk5E;
-    char pad6A[0x9E1A - 0x6A];
-    u8 unk9E1A;
-} Menu;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09B23690_lobby_task;
+extern Unk09B23690 *D_09B23690_lobby_task;
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern void func_09A7D3C0_lobby_task(char *);
-extern s16 func_09A80160_lobby_task(Menu *);
-extern void func_09A85510_lobby_task(Menu *);
-extern void func_09A85AE8_lobby_task(Menu *, s32);
-extern s32 func_09A85AF8_lobby_task(Menu *);
-extern s32 func_09A85B68_lobby_task(Menu *);
-extern void func_09AA0FA0_lobby_task(Menu *);
+extern void func_09A7D3C0_lobby_task(Unk09B23690 *);
+extern s16 func_09A80160_lobby_task(Unk09B23698 *);
+extern void func_09A85510_lobby_task(Unk09B23698 *);
+extern void func_09A85AE8_lobby_task(Unk09B23698 *, s32);
+extern s32 func_09A85AF8_lobby_task(Unk09B23698 *);
+extern s32 func_09A85B68_lobby_task(Unk09B23698 *);
+extern void func_09AA0FA0_lobby_task(Unk09B23698 *);
 
 /* Input of the list: 0 accepted, 1 refused, 2 nothing, 3 cancelled. */
-s32 func_09AA09D0_lobby_task(Menu *arg0) {
-    Entry *e = &arg0->unk10[arg0->unk40];
+s32 func_09AA09D0_lobby_task(Unk09B23698 *arg0) {
+    Unk09B23698_6C *e = &arg0->unk10[arg0->unk40];
     u16 pad = func_0884FB6C(D_089CC438);
     s16 n = func_09A80160_lobby_task(arg0);
     s32 old = arg0->unk40;

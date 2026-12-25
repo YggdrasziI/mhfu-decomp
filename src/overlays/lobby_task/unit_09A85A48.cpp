@@ -1,6 +1,7 @@
 /* unit_09A85A48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85A48_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_models.h"
 #include "unk_player.h"
 
@@ -35,9 +36,10 @@ static inline void destroy(Unk08A62C5C *g, Obj *p) {
     func_08859C40(&g->unk80000, (char *)p);
 }
 
-extern "C" void func_09A85A48_lobby_task(char *arg0) {
-    func_08868778(D_08A62C5C, *(char **)(arg0 + 0x9E0C));
-    destroy(D_08A62C5C, *(Obj **)(arg0 + 0x9E0C));
-    *(Obj **)(arg0 + 0x9E0C) = 0;
+extern "C" void func_09A85A48_lobby_task(Unk09B23698 *arg0) {
+    char *obj = (char *)arg0;
+    func_08868778(D_08A62C5C, *(char **)(obj + 0x9E0C));
+    destroy(D_08A62C5C, *(Obj **)(obj + 0x9E0C));
+    *(Obj **)(obj + 0x9E0C) = 0;
     func_088DB534(D_09A4F0C4, 1);
 }

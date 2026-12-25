@@ -1,6 +1,7 @@
 /* unit_09AA1880: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA1880_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 
 typedef signed char s8;
@@ -17,7 +18,8 @@ extern s32 D_09B078D8_lobby_task[];
 extern u8 func_09C19080(s32, u16);
 
 /* Table word of the progress rank 0-3, one table for each value (zero or not) of the player's +0x4E0. */
-s32 func_09AA1880_lobby_task(char **arg0) {
+s32 func_09AA1880_lobby_task(Unk09B23698 *arg0) {
+    char **obj = (char **)arg0;
     s32 r;
 
     if (func_09C19080((s32)D_09CFB798, 6) == 1) {
@@ -29,7 +31,7 @@ s32 func_09AA1880_lobby_task(char **arg0) {
     } else {
         r = 0;
     }
-    if (*(u8 *)(*arg0 + 0x4E0) == 0) {
+    if (*(u8 *)(*obj + 0x4E0) == 0) {
         return D_09B078C0_lobby_task[r];
     }
     return D_09B078D8_lobby_task[r];

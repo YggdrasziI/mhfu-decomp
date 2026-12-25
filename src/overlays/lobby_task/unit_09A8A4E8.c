@@ -1,6 +1,7 @@
 /* unit_09A8A4E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8A4E8_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -29,9 +30,9 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08899BE8(Unk09A0B544 *, char *, char *, s32, u8, char *, s32);
 extern void func_09C2B998(Unk09CFBC28 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern char *func_09A87D08_lobby_task(char *, u16);
-extern s8 func_09A884C8_lobby_task(char *, char *);
-extern void func_09A8BD30_lobby_task(char *);
+extern char *func_09A87D08_lobby_task(Unk09B23820 *, u16);
+extern s8 func_09A884C8_lobby_task(Unk09B23820 *, char *);
+extern void func_09A8BD30_lobby_task(Unk09B23820 *);
 
 static inline s32 rnd(void) {
     return (u16)func_088900C4(D_08A631A0, 0);
@@ -41,7 +42,7 @@ static inline u8 busy(Unk09A0B544 *p) {
     return p->unk12C0 != 0;
 }
 
-s32 func_09A8A4E8_lobby_task(char *o) {
+s32 func_09A8A4E8_lobby_task(Unk09B23820 *o) {
     u8 rec[8];
     u16 pad;
     s32 i;
@@ -53,18 +54,18 @@ s32 func_09A8A4E8_lobby_task(char *o) {
     u8 c;
 
     pad = func_0884FB6C(D_089CC438);
-    switch (*(s8 *)(o + 0x67)) {
+    switch (o->unk67) {
     case 0:
-        *(s8 *)(o + 0x67) = *(s8 *)(o + 0x67) + 1;
+        o->unk67 = o->unk67 + 1;
         break;
     case 1:
         func_09A8BD30_lobby_task(o);
         a = D_089CC438->unk388;
         b = D_089CC438->unk38A;
         c = D_089CC438->unk38B;
-        *(u32 *)(o + 0x5C) = (*(u32 *)(o + 0x5C) & 0xFFFF0000) | *(u16 *)(o + 0x58);
-        *(u32 *)(o + 0x5C) = *(u16 *)(o + 0x5C) | (a << 16);
-        e = func_09A87D08_lobby_task(o, *(u16 *)(o + 0x58));
+        o->unk5C = (o->unk5C & 0xFFFF0000) | o->unk58;
+        o->unk5C = *(u16 *)&o->unk5C | (a << 16);
+        e = func_09A87D08_lobby_task(o, o->unk58);
         rec[0] = *(s8 *)(e + 0x1A);
         rec[1] = func_09A884C8_lobby_task(o, e);
         rec[2] = rnd();
@@ -79,10 +80,10 @@ s32 func_09A8A4E8_lobby_task(char *o) {
         for (i = 4; i < 15; i++) {
             D_08A62C8C[i] = 0;
         }
-        s1 = *(s8 *)(o + 1) != 0 ? o + 4 : 0;
-        s2 = *(s8 *)(o + 2) != 0 ? o + 0x16 : 0;
-        func_08899BE8(D_09A0B544, s1, s2, *(s32 *)(o + 0x5C), *(s8 *)o + 1, (char *)rec, 8);
-        *(s8 *)(o + 0x67) = *(s8 *)(o + 0x67) + 1;
+        s1 = o->unk1 != 0 ? (char *)o + 4 : 0;
+        s2 = o->unk2 != 0 ? (char *)o + 0x16 : 0;
+        func_08899BE8(D_09A0B544, s1, s2, o->unk5C, *(s8 *)o + 1, (char *)rec, 8);
+        o->unk67 = o->unk67 + 1;
         break;
     case 2:
         if (busy(D_09A0B544) == 0) {

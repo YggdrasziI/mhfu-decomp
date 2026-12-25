@@ -1,6 +1,7 @@
 /* unit_09A6C180: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6C180_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_pad.h"
 #include "unk_text.h"
@@ -18,9 +19,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern s32 D_09B23690_lobby_task;
+extern Unk09B23690 *D_09B23690_lobby_task;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09B23A98_lobby_task;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A62C58 *D_08A62C58;
@@ -31,13 +32,13 @@ extern char *D_09A5242C;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09CFBC28 *D_09CFBC28;
 
-extern void func_09A7C8C8_lobby_task(s32);
+extern void func_09A7C8C8_lobby_task(Unk09B23690 *);
 extern void func_088DB068(Unk09A4F0C4 *);
 extern void func_09ADB208_lobby_task(char *);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB39C(Unk09A4F0C4 *);
 extern void func_088DB0A0(Unk09A4F0C4 *);
-extern s32 func_09ADB240_lobby_task(char *);
+extern s32 func_09ADB240_lobby_task(Unk09B23A98 *);
 extern void func_09A79A60_lobby_task(Unk09B22D70 *);
 extern void func_09A7A578_lobby_task(Unk09B22D70 *);
 extern void func_08812BD0(Unk089CBBE4 *);
@@ -62,7 +63,7 @@ void func_09A6C180_lobby_task(char *arg0) {
 
     func_09A7C8C8_lobby_task(D_09B23690_lobby_task);
     func_088DB068(D_09A4F0C4);
-    func_09ADB208_lobby_task(D_09B23A98_lobby_task);
+    func_09ADB208_lobby_task((char *)D_09B23A98_lobby_task);
     func_088DB338(D_09A4F0C4);
     func_088DB39C(D_09A4F0C4);
     func_088DB0A0(D_09A4F0C4);

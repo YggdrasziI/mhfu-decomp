@@ -1,6 +1,7 @@
 /* unit_09A82E08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A82E08_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -15,8 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 
 typedef struct { s16 x, y; } Pt;
-typedef struct { char *price; char *name; s16 kind; s16 unkA; u16 id; u16 unkE; } Ent;
-typedef struct { u8 unk0[0x10]; Ent *ent; u8 unk14[0xD]; s8 state; s8 mode; u8 unk23[0x1D]; s32 idx; } Obj;
 typedef struct { u8 unk0[2]; u8 rare; u8 cap; u8 unk4[0x12]; u16 kind; } Item;
 typedef struct { u8 rank; u8 unk1[15]; } Rec;
 
@@ -64,14 +63,14 @@ extern char *func_08851534(Unk089CC438 *, u16);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern s32 func_09A80100_lobby_task(Obj *, u16);
-extern u8 func_09A80130_lobby_task(Obj *, u16);
-extern void func_09A82170_lobby_task(Obj *, u16, s16, s16, s32);
+extern s32 func_09A80100_lobby_task(Unk09B23698 *, u16);
+extern u8 func_09A80130_lobby_task(Unk09B23698 *, u16);
+extern void func_09A82170_lobby_task(Unk09B23698 *, u16, s16, s16, s32);
 
-void func_09A82E08_lobby_task(Obj *p) {
+void func_09A82E08_lobby_task(Unk09B23698 *p) {
     s16 y;
     s16 cnt;
-    Ent *e = &p->ent[p->idx];
+    Unk09B23698_6C *e = &p->unk10[p->unk40];
     s32 total = 0;
     u16 id;
     char lp[4] = "\xEF\xBC\x88";
@@ -90,21 +89,21 @@ void func_09A82E08_lobby_task(Obj *p) {
     s32 left;
 
     func_0882D8DC(D_089CBBEC, pos[0].x, pos[0].y, pos[1].x, pos[1].y, 0x82, 0xAC, 0x70, 0xCC);
-    switch (e->kind) {
+    switch (e->unk8) {
     case 2:
         return;
     default:
         break;
     }
-    id = e->id;
+    id = e->unkC;
     func_08890DE8(D_08A631A8, 14, 14);
     if ((u8)func_0885C6F0(D_08A62C50, id) == 0) {
-        mode = p->mode;
+        mode = p->unk22;
         if (mode >= 2) {
             mode = 1;
         }
     } else {
-        mode = p->mode;
+        mode = p->unk22;
     }
     item = &D_0899D198[id];
     switch ((s8)mode) {
@@ -115,7 +114,7 @@ void func_09A82E08_lobby_task(Obj *p) {
         tx = x;
         ty = y;
         func_08890E38(D_08A631A8, func_088303A0(D_089CBBEC, item->rare));
-        func_08891474(D_08A631A8, tx, ty, e->name);
+        func_08891474(D_08A631A8, tx, ty, e->unk4);
         if ((u8)func_0885C6F0(D_08A62C50, id) == 1) {
             ty = y + 0x10;
             func_08890E38(D_08A631A8, 5);
@@ -196,7 +195,7 @@ void func_09A82E08_lobby_task(Obj *p) {
                 }
             }
         }
-        if (p->state == 6) {
+        if (p->unk21 == 6) {
             s16 hy, hx;
 
             func_08890E38(D_08A631A8, 0);
@@ -210,7 +209,7 @@ void func_09A82E08_lobby_task(Obj *p) {
     case 1:
         func_08890E38(D_08A631A8, 0);
         func_088920A8(D_08A631A8, pos[7].x, pos[7].y, D_09B04160_lobby_task, func_08851534(D_089CC438, id));
-        if (p->state == 6) {
+        if (p->unk21 == 6) {
             s16 hy, hx;
 
             func_08890E38(D_08A631A8, 0);
@@ -230,7 +229,7 @@ void func_09A82E08_lobby_task(Obj *p) {
         break;
     case 2:
         func_09A82170_lobby_task(p, id, pos[2].x, pos[2].y, 0);
-        if (p->state == 6) {
+        if (p->unk21 == 6) {
             s16 hy, hx;
 
             func_08890E38(D_08A631A8, 0);

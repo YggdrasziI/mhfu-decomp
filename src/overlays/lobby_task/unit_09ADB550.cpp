@@ -3,6 +3,7 @@
  */
 /* Sets up the object `arg1` from the resource in slot arg2 + 0x10 (parts 0-3 of
  * func_088B89B0), as func_088DC1F0 (src/unit_088DC1F0.cpp). */
+#include "unk_shop.h"
 #include "unk_draw.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -54,7 +55,7 @@ static inline s32 node_count(s32 part) {
     return n;
 }
 
-void func_09ADB550_lobby_task(s32 arg0, char *arg1, u8 arg2) {
+void func_09ADB550_lobby_task(Unk09B23A98 *arg0, char *arg1, u8 arg2) {
     Xform *xf = (Xform *)(arg1 + 0x50);
     s32 slot = arg2 + 0x10;
     s32 size;

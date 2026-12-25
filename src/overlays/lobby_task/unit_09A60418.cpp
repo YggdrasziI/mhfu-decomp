@@ -3,6 +3,7 @@
  * The volatile read of +0x30 is only a matching device: the original reads the
  * field again after the comparison.
  */
+#include "unk_shop.h"
 #include "unk_models.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -32,7 +33,7 @@ extern Unk08A62C5C *D_08A62C5C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern char *D_09B23690_lobby_task;
+extern Unk09B23690 *D_09B23690_lobby_task;
 
 extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 extern void func_0881C68C(Unk089CBBEC *, char *, u16, u8);
@@ -45,9 +46,9 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09A609F8_lobby_task(char *, u16);
 extern void func_09A60C80_lobby_task(char *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
-extern s32 func_09A7C9A8_lobby_task(char *);
-extern void func_09A7D290_lobby_task(char *);
-extern void func_09A7D3C0_lobby_task(char *);
+extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);
+extern void func_09A7D290_lobby_task(Unk09B23690 *);
+extern void func_09A7D3C0_lobby_task(Unk09B23690 *);
 }
 
 static inline void destroy(Unk08A62C5C *g, char *p) {

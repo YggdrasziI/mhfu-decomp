@@ -1,6 +1,7 @@
 /* unit_09A84D08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A84D08_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -60,12 +61,12 @@ extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_09A85F38_lobby_task(char *, u16);
+extern void func_09A85F38_lobby_task(Unk09B23698 *, u16);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 
-void func_09A84D08_lobby_task(char *arg0) {
-    Ent *e = &(*(Ent **)(arg0 + 0x10))[*(s32 *)(arg0 + 0x40)];
+void func_09A84D08_lobby_task(Unk09B23698 *arg0) {
+    Ent *e = &(((Ent *)arg0->unk10))[arg0->unk40];
     char lp[4] = "\xEF\xBC\x88";
     char rp[4] = "\xEF\xBC\x89";
     Pt pos[19] = { { 240, 180 }, { 224, 3 }, { 272, 186 }, { 420, 234 }, { -16, -1 }, { 240, 196 }, { 240, 236 }, { 0, 0 }, { 304, 234 }, { -20, -1 }, { 232, 24 }, { 240, 100 }, { 224, 3 }, { 240, 40 }, { 272, 46 }, { 240, 72 }, { 0, 0 }, { 0, 0 }, { 224, 24 } };
@@ -82,19 +83,19 @@ void func_09A84D08_lobby_task(char *arg0) {
     u16 line;
 
     func_08890DE8(D_08A631A8, 14, 14);
-    switch (*(s8 *)(arg0 + 0x22)) {
+    switch (arg0->unk22) {
     case 0: {
         u8 kind;
         u16 num;
 
         rec = &D_089779D4[item->kind];
-        kind = *(u8 *)(arg0 + 0x53);
-        num = *(u16 *)(arg0 + 0x54);
+        kind = arg0->unk52.unk1;
+        num = arg0->unk52.unk2;
         func_0882D8DC(D_089CBBEC, pos[0].x, pos[0].y, pos[1].x, pos[1].y, 0x82, 0xAC, 0x70, 0xCC);
-        if (e->kind == 2 || *(s32 *)(arg0 + 0x48) == 0) {
+        if (e->kind == 2 || arg0->unk48 == 0) {
             break;
         }
-        if (*(s8 *)(arg0 + 0x25) == 2) {
+        if (arg0->unk25 == 2) {
             u8 r;
 
             func_0882D8DC(D_089CBBEC, pos[11].x, pos[11].y, pos[12].x, pos[12].y, 0x82, 0xAC, 0x70, 0xCC);
@@ -165,12 +166,12 @@ void func_09A84D08_lobby_task(char *arg0) {
         break;
     }
     case 1:
-        func_08825EE8(D_089CBBEC, arg0 + 0x52, arg0 + 0x5E, pos[10].x, pos[10].y,
-                      *(s16 *)(arg0 + 0x36) | 0x10, 0);
+        func_08825EE8(D_089CBBEC, (char *)&arg0->unk52, (char *)&arg0->unk5E, pos[10].x, pos[10].y,
+                      arg0->unk36 | 0x10, 0);
         func_09A85F38_lobby_task(arg0, id);
         break;
     case 2:
-        func_08838640(D_089CBBEC, *(s32 *)arg0, pos[18].x, pos[18].y, *(s16 *)(arg0 + 0x36));
+        func_08838640(D_089CBBEC, *(s32 *)(char *)arg0, pos[18].x, pos[18].y, arg0->unk36);
         break;
     }
 }

@@ -1,6 +1,7 @@
 /* unit_09A82170: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A82170_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -56,7 +57,7 @@ extern ItemRec D_0899D1AE[];
 extern Recipe D_089779D4[];
 
 /* Draws the (up to four) entries of a record, name and signed value, then its first byte. */
-void func_09A82170_lobby_task(char *self, u16 id, s16 x, s16 y, s32 flag) {
+void func_09A82170_lobby_task(Unk09B23698 *self, u16 id, s16 x, s16 y, s32 flag) {
     Pos a[4] = {{0, 0}, {0, 0x10}, {0x60, 0}, {0x60, 0x10}};
     Pos b[4] = {{0, 0}, {0x6C, 0}, {0, 0x10}, {0x6C, 0x10}};
     Recipe *rec;

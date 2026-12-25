@@ -1,6 +1,7 @@
 /* unit_09ADB410: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADB410_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_files.h"
 #include "unk_game.h"
 
@@ -23,7 +24,7 @@ static inline u16 res_id(u8 i) {
     return id;
 }
 
-void func_09ADB410_lobby_task(s32 arg0, u8 arg1) {
+void func_09ADB410_lobby_task(Unk09B23A98 *arg0, u8 arg1) {
     s32 slot = arg1 + 0x10;
 
     if (arg1 == 4) {

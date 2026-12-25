@@ -1,6 +1,7 @@
 /* unit_09A80A48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A80A48_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -39,7 +40,8 @@ typedef struct Pos {
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 
-void func_09A80A48_lobby_task(char *arg0) {
+void func_09A80A48_lobby_task(Unk09B23698 *arg0) {
+    char *obj = (char *)arg0;
     Pos p[7] = {{0x138, 0x20}, {0x8C, 0x18}, {0x24, 4}, {5, 0xDC}, {0, 0x8C}, {0x18, 0xE0}, {5, 0x18}};
     u16 *ids;
     s32 i;
@@ -49,7 +51,7 @@ void func_09A80A48_lobby_task(char *arg0) {
 
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
-    if (*(s8 *)(arg0 + 0x23) == 0) {
+    if (*(s8 *)(obj + 0x23) == 0) {
         if (D_08A631A0->unkF7A574 == 4) {
             p[3].y = 0xEA;
             p[4].y = 0x7E;
@@ -60,31 +62,31 @@ void func_09A80A48_lobby_task(char *arg0) {
             p[5].y = 0xFC;
         }
     }
-    ids = *(u16 **)(arg0 + 0xC);
-    switch (*(s8 *)(arg0 + 0x21)) {
+    ids = *(u16 **)(obj + 0xC);
+    switch (*(s8 *)(obj + 0x21)) {
     case 1:
     case 2:
     case 3:
-        for (i = 0; i < *(s8 *)(arg0 + 0x27); i++, ids++) {
+        for (i = 0; i < *(s8 *)(obj + 0x27); i++, ids++) {
             func_08830FAC(D_089CBBEC, p[0].x, p[0].y + p[2].x * i, p[1].x, p[1].y);
             func_08891474(D_08A631A8, p[0].x + p[2].y, p[0].y + p[3].x + p[2].x * i, D_09B04160_lobby_task, TXT(*ids));
         }
         break;
     case 4:
     case 5:
-        if (*(s8 *)(arg0 + 0x21) == 4) {
-            t = 6.0f - *(u32 *)(arg0 + 0x18);
+        if (*(s8 *)(obj + 0x21) == 4) {
+            t = 6.0f - *(u32 *)(obj + 0x18);
         } else {
-            t = *(u32 *)(arg0 + 0x18);
+            t = *(u32 *)(obj + 0x18);
         }
-        if (*(s32 *)(arg0 + 0x4C) & 2) {
-            sel = *(s8 *)(arg0 + 0x26);
-        } else if (*(s32 *)(arg0 + 0x4C) & 1) {
-            sel = *(s8 *)(arg0 + 0x25);
+        if (*(s32 *)(obj + 0x4C) & 2) {
+            sel = *(s8 *)(obj + 0x26);
+        } else if (*(s32 *)(obj + 0x4C) & 1) {
+            sel = *(s8 *)(obj + 0x25);
         } else {
-            sel = *(s8 *)(arg0 + 0x24);
+            sel = *(s8 *)(obj + 0x24);
         }
-        for (i = 0; i < *(s8 *)(arg0 + 0x27); i++, ids++) {
+        for (i = 0; i < *(s8 *)(obj + 0x27); i++, ids++) {
             if (i == sel) {
                 f32 dx = (p[3].y - p[0].x) / 6.0f;
                 f32 dy = (p[4].x - (p[0].y + p[2].x * i)) / 6.0f;
@@ -103,12 +105,12 @@ void func_09A80A48_lobby_task(char *arg0) {
         break;
     default:
         func_08830FAC(D_089CBBEC, p[3].y, p[4].x, p[4].y, p[5].x);
-        if (*(s32 *)(arg0 + 0x4C) & 2) {
-            name = TXT(ids[*(s8 *)(arg0 + 0x26)]);
-        } else if (*(s32 *)(arg0 + 0x4C) & 1) {
-            name = TXT(ids[*(s8 *)(arg0 + 0x25)]);
+        if (*(s32 *)(obj + 0x4C) & 2) {
+            name = TXT(ids[*(s8 *)(obj + 0x26)]);
+        } else if (*(s32 *)(obj + 0x4C) & 1) {
+            name = TXT(ids[*(s8 *)(obj + 0x25)]);
         } else {
-            name = TXT(ids[*(s8 *)(arg0 + 0x24)]);
+            name = TXT(ids[*(s8 *)(obj + 0x24)]);
         }
         func_08891474(D_08A631A8, p[5].y, p[6].x, D_09B04160_lobby_task, name);
         break;

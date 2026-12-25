@@ -1,6 +1,7 @@
 /* unit_09A837E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A837E0_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -63,8 +64,9 @@ extern void func_08838640(Unk089CBBEC *, s32, s16, s16, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s32 func_09AA1660_lobby_task(Obj *, u16, u16);
 
-void func_09A837E0_lobby_task(Obj *p) {
-    Ent *e = &p->ent[p->idx];
+void func_09A837E0_lobby_task(Unk09B23698 *p) {
+    Obj *obj = (Obj *)p;
+    Ent *e = &obj->ent[obj->idx];
     u16 type;
     u16 id;
     Pt pos[10] = { { 0xF0, 0xB4 }, { 0xE0, 3 }, { 0x110, 0xBA }, { 0x1A4, 0xEA }, { -16, -1 },
@@ -78,7 +80,7 @@ void func_09A837E0_lobby_task(Obj *p) {
     type = e->type;
     id = e->id;
     func_08890DE8(D_08A631A8, 14, 14);
-    switch (p->mode) {
+    switch (obj->mode) {
     case 0:
         func_0882D8DC(D_089CBBEC, pos[0].x, pos[0].y, pos[1].x, pos[1].y, 0x82, 0xAC, 0x70, 0xCC);
         if (e->kind != 2) {
@@ -98,9 +100,9 @@ void func_09A837E0_lobby_task(Obj *p) {
             tx = x + 0x38;
             line = by;
             if (func_088506A4(D_089CC438) == 0xFFFF) {
-                func_088920A8(D_08A631A8, tx, line, D_09B04420_lobby_task, func_09AA1660_lobby_task(p, type, id));
+                func_088920A8(D_08A631A8, tx, line, D_09B04420_lobby_task, func_09AA1660_lobby_task(obj, type, id));
             } else {
-                func_088920A8(D_08A631A8, tx, line, D_09B04430_lobby_task, func_09AA1660_lobby_task(p, type, id));
+                func_088920A8(D_08A631A8, tx, line, D_09B04430_lobby_task, func_09AA1660_lobby_task(obj, type, id));
             }
             hy = pos[3].y;
             hx = pos[3].x;
@@ -115,10 +117,10 @@ void func_09A837E0_lobby_task(Obj *p) {
         }
         break;
     case 1:
-        func_08825EE8(D_089CBBEC, p->unk52, p->unk5E, pos[8].x, pos[8].y, p->page | 0x10, 0);
+        func_08825EE8(D_089CBBEC, obj->unk52, obj->unk5E, pos[8].x, pos[8].y, obj->page | 0x10, 0);
         break;
     case 2:
-        func_08838640(D_089CBBEC, p->unk0, pos[9].x, pos[9].y, p->page);
+        func_08838640(D_089CBBEC, obj->unk0, pos[9].x, pos[9].y, obj->page);
         break;
     }
 }

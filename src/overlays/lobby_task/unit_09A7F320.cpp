@@ -4,6 +4,8 @@
  * C++: the record copies are member by member (structure assignment).
  */
 
+#include "unk_shop.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -24,7 +26,8 @@ typedef struct Ent {
 
 extern "C" {
 
-void func_09A7F320_lobby_task(char *self, u32 n) {
+void func_09A7F320_lobby_task(Unk09B23698 *self, u32 n) {
+    char *obj = (char *)self;
     Ent t;
     Ent *a;
     s32 j;
@@ -34,7 +37,7 @@ void func_09A7F320_lobby_task(char *self, u32 n) {
     s32 count;
     Ent *src;
 
-    src = (Ent *)(self + 0x6C);
+    src = (Ent *)(obj + 0x6C);
     count = 0;
     dst = src;
     for (i = 0; i < n; i++, src++) {
@@ -47,7 +50,7 @@ void func_09A7F320_lobby_task(char *self, u32 n) {
     for (i = count; i < n; i++, dst++) {
         dst->state = 2;
     }
-    a = (Ent *)(self + 0x6C);
+    a = (Ent *)(obj + 0x6C);
     h = 1;
     if (count > 1) {
         do {

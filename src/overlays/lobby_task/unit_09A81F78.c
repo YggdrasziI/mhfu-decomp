@@ -1,6 +1,7 @@
 /* unit_09A81F78: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A81F78_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -25,7 +26,7 @@ extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 /* Draws an icon and one of two labels, by +0x22. */
-void func_09A81F78_lobby_task(char *self) {
+void func_09A81F78_lobby_task(Unk09B23698 *self) {
     u16 p[3] = {0xB4, 0x50, 0x10};
     u16 y;
 
@@ -33,7 +34,7 @@ void func_09A81F78_lobby_task(char *self) {
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     y = p[1];
     func_0882A9DC(D_089CBBEC, p[0] - p[2], y - 1, 0x35);
-    if (*(s8 *)(self + 0x22) == 0) {
+    if (self->unk22 == 0) {
         func_08891474(D_08A631A8, p[0], y, D_09B04160_lobby_task,
                       func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04DEE_lobby_task));
     } else {

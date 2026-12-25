@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A9EDF0_lobby_task.
  */
 
+#include "unk_shop.h"
 #include "unk_lobby.h"
 
 #pragma optimize_for_size off
@@ -12,9 +13,9 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *D_09B23A98_lobby_task;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
 
-extern char *func_09ADC408_lobby_task(char *, s32);
+extern char *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
 
 void func_09A9EDF0_lobby_task(Unk09B22D70 *p) {
     s32 i;

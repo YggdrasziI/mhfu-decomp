@@ -1,6 +1,7 @@
 /* unit_09A7D900: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7D900_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_models.h"
 #include "unk_player.h"
 #include "unk_game.h"
@@ -51,11 +52,6 @@ struct Obj {
     u8 b612;                /* 0x612 */
 };
 
-typedef struct Queue {
-    char pad0[0x420];
-    s32 step;      /* 0x420 */
-} Queue;
-
 typedef struct Player {
     char pad0[0x13];
     u8 b13;        /* 0x13 */
@@ -99,7 +95,7 @@ extern s32 func_088DB4C8(Unk09A4F0C4 *, s32, s32, u8, u16, s32, u8, s32);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DB5C0(Unk09A4F0C4 *, s32, u8);
 extern void func_088DB5CC(Unk09A4F0C4 *, s32);
-extern void func_09A7D420_lobby_task(Queue *);
+extern void func_09A7D420_lobby_task(Unk09B23690 *);
 
 static inline u16 loaded_file(Unk08A62C5C *g, s32 idx) {
     if ((g->unk803D8)[idx] == 3) {
@@ -128,7 +124,7 @@ static inline u16 look_file(u8 *look) {
 
 #define EQUIP() equip_file(obj->b4E0, slot, func_08851A68(D_089CC438, slot), func_0885205C(D_089CC438), obj->b530, func_08851CC8(D_089CC438, slot))
 
-void func_09A7D900_lobby_task(Queue *arg0) {
+void func_09A7D900_lobby_task(Unk09B23690 *arg0) {
     Player *pl;
     s32 slot;
     u16 file;
@@ -138,14 +134,14 @@ void func_09A7D900_lobby_task(Queue *arg0) {
 
     pl = (Player *)&D_089CC438->unk4A0;
     obj = (Obj *)func_088DCEBC(D_09A4F0C4, 0);
-    switch (arg0->step) {
+    switch (arg0->unk420) {
     case 0:
     case 2:
     case 4:
     case 6:
     case 8:
     case 10:
-        slot = arg0->step / 2;
+        slot = arg0->unk420 / 2;
         cur = loaded_file(D_08A62C5C, (u8)slot);
         file = EQUIP();
         if (file != cur) {
@@ -154,14 +150,14 @@ void func_09A7D900_lobby_task(Queue *arg0) {
             if (file != cur) {
                 func_088DB5C0(D_09A4F0C4, 1, slot);
             }
-            arg0->step++;
+            arg0->unk420++;
         } else {
             cur = loaded_file(D_08A62C5C, (u16)((u8)slot + 8));
             file = EQUIP();
             if (file != cur) {
                 func_088DB5C0(D_09A4F0C4, 1, slot);
             }
-            arg0->step += 2;
+            arg0->unk420 += 2;
         }
         break;
     case 1:
@@ -170,9 +166,9 @@ void func_09A7D900_lobby_task(Queue *arg0) {
     case 7:
     case 9:
     case 11:
-        slot = (arg0->step - 1) / 2;
+        slot = (arg0->unk420 - 1) / 2;
         if ((u8)func_088DB4C8(D_09A4F0C4, 1, pl->b13, slot, func_08851A68(D_089CC438, slot), func_0885205C(D_089CC438), obj->b530, func_08851CC8(D_089CC438, slot)) == 1) {
-            arg0->step++;
+            arg0->unk420++;
         }
         break;
     case 12:
@@ -184,29 +180,29 @@ void func_09A7D900_lobby_task(Queue *arg0) {
             if (file != (u16)look) {
                 func_088DB5CC(D_09A4F0C4, 1);
             }
-            arg0->step++;
+            arg0->unk420++;
         } else {
             look = loaded_s32(D_08A62C5C, 14);
             file = look_file(pl->look);
             if (file != (u16)look) {
                 func_088DB5CC(D_09A4F0C4, 1);
             }
-            arg0->step += 2;
+            arg0->unk420 += 2;
         }
         break;
     case 13:
         if ((u8)func_08866F6C(D_08A62C5C, 1, func_08851F94(D_089CC438, pl->look)) == 1) {
-            arg0->step++;
+            arg0->unk420++;
         }
         break;
     case 14:
     case 15:
     case 16:
-        arg0->step++;
+        arg0->unk420++;
         break;
     case 17:
         obj->flags |= 4;
-        arg0->step++;
+        arg0->unk420++;
         break;
     case 18:
         func_08868498(D_08A62C5C, obj);
@@ -228,16 +224,16 @@ void func_09A7D900_lobby_task(Queue *arg0) {
         obj->vfunc_24(1, obj->vfunc_20(1), -1);
         obj->w3F4 = 0;
         func_088D3A84(obj);
-        arg0->step++;
+        arg0->unk420++;
         break;
     case 19:
         obj->flags &= ~4;
-        arg0->step++;
+        arg0->unk420++;
         break;
     case 20:
     case 21:
     case 22:
-        arg0->step++;
+        arg0->unk420++;
         break;
     case 23:
         func_08852A60(D_089CC438);
@@ -245,7 +241,7 @@ void func_09A7D900_lobby_task(Queue *arg0) {
         func_09A7D420_lobby_task(arg0);
         break;
     }
-    obj->b230 = D_09B04118_lobby_task[arg0->step];
+    obj->b230 = D_09B04118_lobby_task[arg0->unk420];
 }
 
 }

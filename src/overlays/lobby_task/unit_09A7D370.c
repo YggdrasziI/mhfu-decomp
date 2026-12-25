@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09A7D370_lobby_task.
  */
 
+#include "unk_shop.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -20,14 +22,14 @@ typedef struct Req {
     char pad2C[0x58];
 } Req;             /* 0x84 */
 
-void func_09A7D370_lobby_task(Req *arg0, u8 arg1, u16 arg2) {
+void func_09A7D370_lobby_task(Unk09B23690 *arg0, u8 arg1, u16 arg2) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
-        if (arg0[i].kind == 0) {
-            arg0[i].kind = 5;
-            arg0[i].b29 = arg1;
-            arg0[i].h2A = arg2;
+        if (arg0->unk0[i].unk0 == 0) {
+            arg0->unk0[i].unk0 = 5;
+            ((Req *)arg0)[i].b29 = arg1;
+            ((Req *)arg0)[i].h2A = arg2;
             break;
         }
     }

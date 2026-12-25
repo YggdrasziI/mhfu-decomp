@@ -1,6 +1,7 @@
 /* unit_09AA17F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA17F0_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 
 typedef signed char s8;
@@ -16,7 +17,7 @@ extern s32 D_09B078A8_lobby_task[];
 extern u8 func_09C19080(s32, u16);
 
 /* Table word of the progress rank 0-3. */
-s32 func_09AA17F0_lobby_task(char *arg0) {
+s32 func_09AA17F0_lobby_task(Unk09B23698 *arg0) {
     s32 r;
 
     if (func_09C19080((s32)D_09CFB798, 6) == 1) {

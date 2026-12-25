@@ -1,3 +1,4 @@
+#include "unk_shop.h"
 #include "unk_text.h"
 #pragma optimize_for_size off
 
@@ -17,7 +18,7 @@ extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_088912F8(Unk08A631A8 *, s16, s16, s8, u16 *);
 
 /* Draws a text on two lines of 15 characters, each with its shadow. */
-void func_09A89388_lobby_task(char *self, u16 x, u16 y, u16 *str) {
+void func_09A89388_lobby_task(Unk09B23820 *self, u16 x, u16 y, u16 *str) {
     u16 line[128];
     s32 row;
     s32 end = 0;

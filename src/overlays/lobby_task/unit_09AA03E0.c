@@ -1,6 +1,7 @@
 /* unit_09AA03E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA03E0_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -96,9 +97,10 @@ extern Src *func_09AA17F0_lobby_task(Menu *);
 extern Src *func_09AA1880_lobby_task(Menu *);
 
 /* Fills the list (+0x6C) with the equipment on sale. */
-void func_09AA03E0_lobby_task(Menu *arg0) {
+void func_09AA03E0_lobby_task(Unk09B23698 *arg0) {
+    Menu *obj = (Menu *)arg0;
     Rec rec;
-    Entry *e = arg0->unk6C;
+    Entry *e = obj->unk6C;
     Src *src;
     s32 i;
     s32 n = 0;
@@ -107,12 +109,12 @@ void func_09AA03E0_lobby_task(Menu *arg0) {
     s32 pages;
 
     memset(&rec, 0, sizeof(rec));
-    memset(e, 0, sizeof(arg0->unk6C));
-    arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E60_lobby_task[arg0->unk25]);
-    if (arg0->unk25 == 0) {
-        arg0->unk14 = (u16 *)func_09AA17F0_lobby_task(arg0);
+    memset(e, 0, sizeof(obj->unk6C));
+    obj->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04E60_lobby_task[obj->unk25]);
+    if (obj->unk25 == 0) {
+        obj->unk14 = (u16 *)func_09AA17F0_lobby_task(obj);
     } else {
-        arg0->unk14 = (u16 *)func_09AA1880_lobby_task(arg0);
+        obj->unk14 = (u16 *)func_09AA1880_lobby_task(obj);
     }
     if (func_088506A4(D_089CC438) == 0xFFFF) {
         full = 1;
@@ -120,20 +122,20 @@ void func_09AA03E0_lobby_task(Menu *arg0) {
     } else {
         full = 0;
     }
-    src = (Src *)arg0->unk14;
+    src = (Src *)obj->unk14;
     for (i = 0; i < 0x4ED; i++, src++) {
         if (src->kind == 0xFFFF) {
             break;
         }
         rec.kind = src->kind;
         rec.id = src->id;
-        if (arg0->unk25 == 0) {
-            if (arg0->unk26 < 4) {
+        if (obj->unk25 == 0) {
+            if (obj->unk26 < 4) {
                 if (rec.kind != 5) {
                     continue;
                 }
                 m = (s8)func_0885CCD0(D_08A62C54, D_08959FCC[rec.id].unk0);
-                if (m != D_09B078F0_lobby_task[arg0->unk26][0] && m != D_09B078F0_lobby_task[arg0->unk26][1]) {
+                if (m != D_09B078F0_lobby_task[obj->unk26][0] && m != D_09B078F0_lobby_task[obj->unk26][1]) {
                     continue;
                 }
             } else {
@@ -142,28 +144,28 @@ void func_09AA03E0_lobby_task(Menu *arg0) {
                 }
             }
         } else {
-            if (rec.kind != D_09B078F8_lobby_task[arg0->unk26]) {
+            if (rec.kind != D_09B078F8_lobby_task[obj->unk26]) {
                 continue;
             }
         }
-        if ((1 << *(u8 *)(arg0->unk0 + 0x4E0)) & (u8)func_0885DC30(D_08A62C54, &rec)) {
+        if ((1 << *(u8 *)(obj->unk0 + 0x4E0)) & (u8)func_0885DC30(D_08A62C54, &rec)) {
             e->text = func_0885C968(D_08A62C54, rec.kind, rec.id);
             e->name = func_0885CB98(D_08A62C54, rec.kind, rec.id);
             e->state = 0;
             e->kind = rec.kind;
             e->id = rec.id;
-            if (func_09A800E0_lobby_task(arg0, e->name) == 0 || full == 1) {
+            if (func_09A800E0_lobby_task(obj, e->name) == 0 || full == 1) {
                 e->state = 1;
             }
             n++;
             e++;
         }
     }
-    arg0->unk48 = n;
+    obj->unk48 = n;
     pages = n / 8;
     if (n % 8 != 0) {
         pages++;
     }
-    arg0->unk34 = pages;
-    arg0->unk29 = 1;
+    obj->unk34 = pages;
+    obj->unk29 = 1;
 }

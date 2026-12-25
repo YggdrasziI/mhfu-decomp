@@ -1,6 +1,7 @@
 /* unit_09A7C4E8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7C4E8_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_lobby.h"
 
 typedef short s16;
@@ -18,8 +19,8 @@ extern s32 D_09B0FF98_lobby_task;
 extern s32 D_09B0FFA0_lobby_task;
 extern s32 D_09B23B20_lobby_task;
 extern s32 D_09B23928_lobby_task;
-extern s32 D_09B23820_lobby_task;
-extern s32 D_09B23698_lobby_task;
+extern Unk09B23820 *D_09B23820_lobby_task;
+extern Unk09B23698 *D_09B23698_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_0890BFA4(char *);
 

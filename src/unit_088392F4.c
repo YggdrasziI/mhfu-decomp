@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -19,7 +20,7 @@ typedef unsigned int u32;
 
 extern Unk09CFB898 *D_09CFB898;
 extern Unk08A631A8 *D_08A631A8;
-extern s32 D_09B23A98;
+extern Unk09B23A98 *D_09B23A98;
 extern Unk089CC438 *D_089CC438;
 extern Unk09CFBBC8 *D_09CFBBC8;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -28,7 +29,7 @@ extern Unk09B22D70 *D_09B22D70;
 
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
-extern char *func_09ADC408(s32, s32);
+extern char *func_09ADC408(Unk09B23A98 *, s32);
 extern void func_08814674(Unk089CBBE4 *, float *, float *);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern s32 func_08890E48(Unk08A631A8 *, char *);

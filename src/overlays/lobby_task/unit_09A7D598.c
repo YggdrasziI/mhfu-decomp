@@ -1,6 +1,7 @@
 /* unit_09A7D598: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7D598_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_net.h"
@@ -42,11 +43,6 @@ typedef struct Req {
     Data data;     /* 0x08 */
 } Req;             /* 0x84 */
 
-typedef struct Queue {
-    Req req[8];    /* 0x000 */
-    s32 step;      /* 0x420 */
-} Queue;
-
 typedef struct Player {
     u8 active;     /* 0x00 */
     char pad1[0xF];
@@ -69,7 +65,7 @@ extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
 extern s32 func_088DBF3C(Unk09A4F0C4 *, s32);
 extern char *func_088DB608(Unk09A4F0C4 *, s32);
 extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32);
-extern void func_09A7D420_lobby_task(Queue *);
+extern void func_09A7D420_lobby_task(Unk09B23690 *);
 
 static inline void data_copy(Data *d, Data *s) {
     d->b00 = s->b00;
@@ -87,33 +83,33 @@ static inline void data_copy(Data *d, Data *s) {
     d->b71 = s->b71;
 }
 
-void func_09A7D598_lobby_task(Queue *arg0) {
+void func_09A7D598_lobby_task(Unk09B23690 *arg0) {
     UnkObj_A *obj;
 
-    switch (arg0->step) {
+    switch (arg0->unk420) {
     case 0:
-        if (func_088DCEBC(D_09A4F0C4, arg0->req[0].slot) != 0) {
-            func_088DB534(D_09A4F0C4, arg0->req[0].slot);
-            func_088DBA0C(D_09A4F0C4, (u32)arg0->req[0].slot);
+        if (func_088DCEBC(D_09A4F0C4, arg0->unk0[0].unk4) != 0) {
+            func_088DB534(D_09A4F0C4, arg0->unk0[0].unk4);
+            func_088DBA0C(D_09A4F0C4, (u32)arg0->unk0[0].unk4);
         }
-        D_089CC438->player[arg0->req[0].slot].active = 1;
-        data_copy(&D_089CC438->player[arg0->req[0].slot].data, &arg0->req[0].data);
-        arg0->step++;
+        D_089CC438->player[arg0->unk0[0].unk4].active = 1;
+        data_copy(&D_089CC438->player[arg0->unk0[0].unk4].data, (Data *)arg0->unk0[0].unk8);
+        arg0->unk420++;
     case 1:
-        if ((u8)func_088DBBBC(D_09A4F0C4, arg0->req[0].slot) != 0) {
-            arg0->step++;
+        if ((u8)func_088DBBBC(D_09A4F0C4, arg0->unk0[0].unk4) != 0) {
+            arg0->unk420++;
         } else {
             break;
         }
     case 2:
-        if ((u8)func_088DBF3C(D_09A4F0C4, arg0->req[0].slot) != 0) {
-            arg0->step++;
+        if ((u8)func_088DBF3C(D_09A4F0C4, arg0->unk0[0].unk4) != 0) {
+            arg0->unk420++;
         } else {
             break;
         }
     case 3:
-        func_088DB608(D_09A4F0C4, arg0->req[0].slot);
-        obj = func_088DCEBC(D_09A4F0C4, arg0->req[0].slot);
+        func_088DB608(D_09A4F0C4, arg0->unk0[0].unk4);
+        obj = func_088DCEBC(D_09A4F0C4, arg0->unk0[0].unk4);
         obj->unk230 = 0;
         obj->unk4 |= 4;
         *(s32 *)((char *)obj + 0x10F0) = -1;

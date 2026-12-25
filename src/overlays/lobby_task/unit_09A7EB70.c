@@ -1,6 +1,7 @@
 /* unit_09A7EB70: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7EB70_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -68,23 +69,24 @@ extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7F320_lobby_task(Menu *, s32);
 extern s16 func_09A80160_lobby_task(Menu *);
 
-s32 func_09A7EB70_lobby_task(Menu *arg0) {
-    Entry *ent = &arg0->unk10[arg0->unk40];
+s32 func_09A7EB70_lobby_task(Unk09B23698 *arg0) {
+    Menu *obj = (Menu *)arg0;
+    Entry *ent = &obj->unk10[obj->unk40];
     u16 pad = func_0884FB6C(D_089CC438);
-    s16 n = func_09A80160_lobby_task(arg0);
+    s16 n = func_09A80160_lobby_task(obj);
     s32 last;
 
     if (pad & 0x2000) {
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
-        if (arg0->unk22 == 0) {
+        if (obj->unk22 == 0) {
             return 3;
         }
         if ((u8)func_0885C6F0(D_08A62C50, ent->unkC) == 0) {
-            if (arg0->unk22 == 2) {
-                arg0->unk22--;
+            if (obj->unk22 == 2) {
+                obj->unk22--;
             }
         }
-        arg0->unk22--;
+        obj->unk22--;
     } else if (pad & 0x4000) {
         if (ent->unk8 == 0) {
             func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
@@ -92,41 +94,41 @@ s32 func_09A7EB70_lobby_task(Menu *arg0) {
         }
         func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 7);
         return 1;
-    } else if (func_0881C2E4(D_089CBBEC, (u8 *)&arg0->unk3C, pad, n) == 0) {
-        if (func_0881C45C(D_089CBBEC, (u8 *)&arg0->unk32, pad, arg0->unk34) != 0) {
-            last = func_09A80160_lobby_task(arg0) - 1;
-            if (last < arg0->unk3C) {
-                arg0->unk3C = last;
+    } else if (func_0881C2E4(D_089CBBEC, (u8 *)&obj->unk3C, pad, n) == 0) {
+        if (func_0881C45C(D_089CBBEC, (u8 *)&obj->unk32, pad, obj->unk34) != 0) {
+            last = func_09A80160_lobby_task(obj) - 1;
+            if (last < obj->unk3C) {
+                obj->unk3C = last;
             }
         } else if (pad & 0x8000) {
             if (ent->unk8 != 2) {
                 func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 14);
                 if ((u8)func_0885C6F0(D_08A62C50, ent->unkC) == 1) {
-                    arg0->unk22++;
-                    if (arg0->unk22 > 2) {
-                        arg0->unk22 = 0;
+                    obj->unk22++;
+                    if (obj->unk22 > 2) {
+                        obj->unk22 = 0;
                     }
                 } else {
-                    if (arg0->unk22 >= 2) {
-                        arg0->unk22 = 0;
+                    if (obj->unk22 >= 2) {
+                        obj->unk22 = 0;
                     } else {
-                        arg0->unk22 ^= 1;
+                        obj->unk22 ^= 1;
                     }
                 }
             }
         } else if (pad & 1) {
-            if (arg0->unk24 == 1 && arg0->unk23 == 0) {
-                func_09A7F320_lobby_task(arg0, 0x18);
-                arg0->unk3C = 0;
-                arg0->unk32 = 0;
-                arg0->unk8 = func_0885151C(D_089CC438, D_089ACFF8);
-                arg0->unk28 = 0;
-                arg0->unk4C |= 8;
-                arg0->unk21 = 10;
+            if (obj->unk24 == 1 && obj->unk23 == 0) {
+                func_09A7F320_lobby_task(obj, 0x18);
+                obj->unk3C = 0;
+                obj->unk32 = 0;
+                obj->unk8 = func_0885151C(D_089CC438, D_089ACFF8);
+                obj->unk28 = 0;
+                obj->unk4C |= 8;
+                obj->unk21 = 10;
                 func_08883988(D_08A62D8C, 0, 15, 0, 0, 0, 0, 0, 0);
             }
         }
     }
-    arg0->unk40 = arg0->unk3C + arg0->unk32 * 8;
+    obj->unk40 = obj->unk3C + obj->unk32 * 8;
     return 2;
 }

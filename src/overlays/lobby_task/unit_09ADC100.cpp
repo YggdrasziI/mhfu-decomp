@@ -5,6 +5,7 @@
 /* Removes object `arg1` of the group: takes it out of its list of D_08A62C5C,
  * destroys it and frees it (as func_088DC8DC, src/unit_088DC8DC.cpp). */
 
+#include "unk_shop.h"
 #include "unk_models.h"
 
 typedef int s32;
@@ -17,19 +18,13 @@ struct Obj {
 #define PREV(o) (*(Obj **)((char *)(o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *)(o) + 0x1C0))
 
-struct Group {
-    char pad0[0xC];
-    Obj *slot[20];
-    s32 count;
-};
-
 extern "C" {
 
 extern Unk08A62C5C *D_08A62C5C;
 
 extern void func_08859C40(void *, Obj *);
 extern void func_08868968(Unk08A62C5C *, Obj *);
-extern void func_09ADB388_lobby_task(Group *, Obj *);
+extern void func_09ADB388_lobby_task(Unk09B23A98 *, Obj *);
 
 static inline void unlink(Unk08A62C5C *g, Obj *obj) {
     Obj *next = NEXT(obj);
@@ -60,12 +55,12 @@ static inline void unlink(Unk08A62C5C *g, Obj *obj) {
     g->unk800A0--;
 }
 
-void func_09ADC100_lobby_task(Group *arg0, s32 arg1) {
+void func_09ADC100_lobby_task(Unk09B23A98 *arg0, s32 arg1) {
     Obj *obj;
     Unk08A62C5C *g;
 
-    if (arg0->count > 0) {
-        obj = arg0->slot[arg1];
+    if (arg0->unk5C > 0) {
+        obj = (Obj *)arg0->unkC[arg1];
         if (obj != 0) {
             func_08868968(D_08A62C5C, obj);
             func_09ADB388_lobby_task(arg0, obj);

@@ -1,6 +1,7 @@
 /* unit_09ADC478: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADC478_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_stage.h"
 #include "unk_lobby.h"
@@ -38,7 +39,7 @@ static inline s32 eq(u8 a, u8 b) {
     return a == b;
 }
 
-u8 func_09ADC478_lobby_task(char *arg0, s32 arg1, u16 arg2) {
+u8 func_09ADC478_lobby_task(Unk09B23A98 *arg0, s32 arg1, u16 arg2) {
     Entry *tbl;
 
     tbl = D_09B0AD68_lobby_task[func_088C722C(D_09A4F060, 0, arg2)];

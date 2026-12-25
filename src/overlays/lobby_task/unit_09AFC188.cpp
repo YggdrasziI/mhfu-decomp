@@ -1,6 +1,7 @@
 /* unit_09AFC188: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFC188_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
@@ -49,11 +50,11 @@ typedef struct Obj {
 
 extern "C" {
 extern Unk09CFB898 *D_09CFB898;
-extern char *D_09B23A98_lobby_task;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern Unk08A631A0 *D_08A631A0;
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern s32 func_09C1B600(Unk09CFB898 *);
-extern char *func_09ADC408_lobby_task(char *, s32);
+extern char *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline s32 is_two(char *e) {

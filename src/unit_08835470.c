@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_player.h"
@@ -37,7 +38,7 @@ extern Unk089CBBE8 *D_089CBBE8;
 extern Unk089CBBEC *D_089CBBEC;
 extern u16 D_0893AE68[];
 extern Unk09B22D70 *D_09B22D70;
-extern s32 D_09B23820;
+extern Unk09B23820 *D_09B23820;
 typedef struct {
     s16 a;
     s16 b;
@@ -61,7 +62,7 @@ extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern s32 func_09A7BFA8(Unk09B22D70 *);
 extern char *func_088298E4(Unk089CBBEC *);
-extern s8 func_09A884C8(s32, char *);
+extern s8 func_09A884C8(Unk09B23820 *, char *);
 extern u8 func_0889E1BC(Unk09A0B544 *, s32);
 extern void func_0882B624(Unk089CBBEC *, s32, s32, u8, u8, u8, s32, s32);
 

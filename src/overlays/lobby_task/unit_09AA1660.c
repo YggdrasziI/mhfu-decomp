@@ -1,6 +1,7 @@
 /* unit_09AA1660: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA1660_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -16,7 +17,7 @@ extern Unk089CC438 *D_089CC438;
 extern s16 func_08850EC4(Unk089CC438 *);
 
 /* Counts the owned records of one type and id, 999 at most. */
-s32 func_09AA1660_lobby_task(char *arg0, u16 arg1, u16 arg2) {
+s32 func_09AA1660_lobby_task(Unk09B23698 *arg0, u16 arg1, u16 arg2) {
     Unk089CC438 *g = D_089CC438;
     Unk089CC438_4C0 *p = (Unk089CC438_4C0 *)g->unk4A0.unkA8;
     s32 n = func_08850EC4(g);

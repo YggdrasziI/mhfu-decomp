@@ -4,6 +4,7 @@
  * two initialised vectors (0x09B03A10, 0x09B03A20), pointer to member
  * {0, -1, func_09A77DD0_lobby_task} (0x09B03A30).
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_task.h"
 #include "unk_player.h"
@@ -41,7 +42,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC01C *D_089CC01C;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09B23A98_lobby_task;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -61,10 +62,10 @@ extern void func_09C2A5E0(Unk09CFBBF0 *);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09C57BA0(char *, s32);
 extern void func_09C9A010(char *);
-extern void func_09ADC3C8_lobby_task(char *);
-extern void func_09ADC250_lobby_task(char *);
-extern void func_09ADBB50_lobby_task(char *, u16);
-extern char *func_09ADC438_lobby_task(char *, u8);
+extern void func_09ADC3C8_lobby_task(Unk09B23A98 *);
+extern void func_09ADC250_lobby_task(Unk09B23A98 *);
+extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
+extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09AB5078_lobby_task(char *);
 extern void func_09A78508_lobby_task(char *);

@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09ADC250_lobby_task.
  */
 
+#include "unk_shop.h"
+
 #pragma optimize_for_size off
 
 /* Removes every object of the group (as func_09ADC100_lobby_task). */
@@ -21,12 +23,6 @@ struct Heap {
     char alloc[0x28];
     Obj *head[15];
     Obj *tail[15];
-    s32 count;
-};
-
-struct Group {
-    char pad0[0xC];
-    Obj *slot[20];
     s32 count;
 };
 
@@ -66,13 +62,13 @@ static inline void unlink(Heap *g, Obj *obj) {
     g->count--;
 }
 
-void func_09ADC250_lobby_task(Group *arg0) {
+void func_09ADC250_lobby_task(Unk09B23A98 *arg0) {
     Obj *obj;
     s32 i;
     Heap *g;
 
-    for (i = 0; i < arg0->count; i++) {
-        obj = arg0->slot[i];
+    for (i = 0; i < arg0->unk5C; i++) {
+        obj = (Obj *)arg0->unkC[i];
         *((char *)obj + 0x484) = 0;
         func_08868968(D_08A62C5C, obj);
         unlink(D_08A62C5C, obj);
@@ -81,9 +77,9 @@ void func_09ADC250_lobby_task(Group *arg0) {
             obj->v08(1);
         }
         func_08859C40(g->alloc, obj);
-        arg0->slot[i] = 0;
+        arg0->unkC[i] = 0;
     }
-    arg0->count = 0;
+    arg0->unk5C = 0;
 }
 
 }

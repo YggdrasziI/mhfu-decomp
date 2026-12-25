@@ -1,6 +1,7 @@
 /* unit_09A8CA40: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8CA40_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -92,10 +93,10 @@ extern void func_0889198C(Unk08A631A8 *, s16, s16, s32, s32, char *, s16, s16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BF18_lobby_task(Unk09B22D70 *, s32, char *);
 extern u8 func_09A7BFA8_lobby_task(Unk09B22D70 *);
-extern Ent *func_09A87D08_lobby_task(char *, u16);
-extern s8 func_09A884C8_lobby_task(char *, Ent *);
-extern char *func_09A8A4B0_lobby_task(char *, s32);
-extern void func_09A8D878_lobby_task(char *, Ent *);
+extern Ent *func_09A87D08_lobby_task(Unk09B23820 *, u16);
+extern s8 func_09A884C8_lobby_task(Unk09B23820 *, Ent *);
+extern char *func_09A8A4B0_lobby_task(Unk09B23820 *, s32);
+extern void func_09A8D878_lobby_task(Unk09B23820 *, Ent *);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 
@@ -111,11 +112,11 @@ static inline u16 center(u16 x, s16 w, char *s) {
     return func_08853004(D_089CC438, s, (u16)x + w / 2, 0xE);
 }
 
-void func_09A8CA40_lobby_task(char *self) {
+void func_09A8CA40_lobby_task(Unk09B23820 *self) {
     char buf[0x100];
     Pos *p = D_09B04728_lobby_task;
     Pos *q = D_09B047F8_lobby_task;
-    Ent *ent = func_09A87D08_lobby_task(self, *(u16 *)(self + 0x58));
+    Ent *ent = func_09A87D08_lobby_task(self, self->unk58);
     s32 lang = D_08A631A0->unkF7A574;
     s8 kind;
     u16 x;
@@ -164,8 +165,8 @@ void func_09A8CA40_lobby_task(char *self) {
     x = p[2].x;
     draw(center(x, p[2].w, s), q[1].y, 0, s);
     if ((u8)func_09A7BFA8_lobby_task(D_09B22D70_lobby_task) == 0) {
-        u8 page = *(s16 *)(self + 0x60) + 1;
-        u8 count = ((u8 *)(self + 0x8BA))[*(u8 *)(self + 0x5A)];
+        u8 page = self->unk60 + 1;
+        u8 count = (self->unk8BA)[self->unk5A];
 
         sprintf(buf, D_09B04A28_lobby_task, TXT(D_09B04E08_lobby_task[page / 10]),
                       TXT(D_09B04E08_lobby_task[page % 10]), TXT(D_09B04E1E_lobby_task),
@@ -173,7 +174,7 @@ void func_09A8CA40_lobby_task(char *self) {
         draw(p[1].x, p[1].y, 0, buf);
     }
     draw(p[11].x, p[11].y, 6, TXT(D_09B05172_lobby_task));
-    switch (*(s8 *)(self + 0x6A)) {
+    switch (self->unk6A) {
     case 0:
         draw(p[6].x, p[6].y, 6, TXT(D_09B0515E_lobby_task));
         draw(p[7].x, p[7].y, 6, TXT(D_09B05160_lobby_task));

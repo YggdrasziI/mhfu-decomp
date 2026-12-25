@@ -1,6 +1,7 @@
 /* unit_09A8DBC0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8DBC0_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -84,7 +85,7 @@ extern void func_0889198C(Unk08A631A8 *, s16, s32, s32, s32, char *, s16, s16);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern int sprintf(char *, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_09A89388_lobby_task(char *, u16, u16, char *);
+extern void func_09A89388_lobby_task(Unk09B23820 *, u16, u16, char *);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 
@@ -115,14 +116,14 @@ static inline u16 center(u16 x, s16 w, char *s) {
     return func_08853004(D_089CC438, s, (u16)x + w / 2, 0xE);
 }
 
-void func_09A8DBC0_lobby_task(char *self) {
+void func_09A8DBC0_lobby_task(Unk09B23820 *self) {
     char buf[0x100];
     s32 tx;
     s32 ty;
     char *s;
     u32 col;
 
-    if (*(s8 *)(self + 0x67) == 0) {
+    if (self->unk67 == 0) {
         return;
     }
     func_0882AF70(D_089CBBEC, D_09B048D4_lobby_task, D_09B048D6_lobby_task, D_09B048D8_lobby_task,
@@ -142,17 +143,17 @@ void func_09A8DBC0_lobby_task(char *self) {
     LABEL(D_09B048B0_lobby_task, D_09B048B2_lobby_task, D_09B05154_lobby_task);
     LABEL(D_09B048BC_lobby_task, D_09B048BE_lobby_task, D_09B05156_lobby_task);
     LABEL(D_09B048C8_lobby_task, D_09B048CA_lobby_task, D_09B0516E_lobby_task);
-    sprintf(buf, D_09B04A38_lobby_task, TXT(D_09B04E0A_lobby_task[*(s8 *)(self + 0x0)]));
+    sprintf(buf, D_09B04A38_lobby_task, TXT(D_09B04E0A_lobby_task[self->unk0]));
     TEXT((s16)(u16)func_08853004(D_089CC438, buf, D_09B04928_lobby_task, 0xE), D_09B0492A_lobby_task, 0, buf);
-    s = TXT(D_09B04DE6_lobby_task[*(s8 *)(self + 0x1)]);
+    s = TXT(D_09B04DE6_lobby_task[self->unk1]);
     TEXT((s16)(u16)func_08853004(D_089CC438, s, D_09B04934_lobby_task, 0xE), D_09B04936_lobby_task, 0, s);
-    s = TXT(D_09B04DE6_lobby_task[*(s8 *)(self + 0x2)]);
+    s = TXT(D_09B04DE6_lobby_task[self->unk2]);
     TEXT((s16)(u16)func_08853004(D_089CC438, s, D_09B0494C_lobby_task, 0xE), D_09B0494E_lobby_task, 0, s);
     func_08890DE8(D_08A631A8, 0x14, 0x14);
     tx = D_09B04940_lobby_task;
     ty = D_09B04942_lobby_task;
-    func_088912F8(D_08A631A8, tx + 2, ty + 2, 1, self + 0x4);
-    func_088912F8(D_08A631A8, (s16)tx, (s16)ty, 0, self + 0x4);
+    func_088912F8(D_08A631A8, tx + 2, ty + 2, 1, (char *)self->unk4);
+    func_088912F8(D_08A631A8, (s16)tx, (s16)ty, 0, (char *)self->unk4);
     func_08890DE8(D_08A631A8, 0x10, 0x10);
-    func_09A89388_lobby_task(self, D_09B04958_lobby_task, D_09B0495A_lobby_task, self + 0x16);
+    func_09A89388_lobby_task(self, D_09B04958_lobby_task, D_09B0495A_lobby_task, (char *)self->unk16);
 }

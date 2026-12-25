@@ -1,6 +1,7 @@
 /* unit_09AA72C8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA72C8_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_lobby.h"
 #include "unk_game.h"
@@ -23,40 +24,6 @@ typedef struct {
 } Entry;
 
 typedef struct {
-    char *unk0;
-    s32 unk4;
-    char *unk8;
-    char *unkC;
-    Entry *unk10;
-    char pad14[8];
-    s32 unk1C;
-    s8 unk20;
-    s8 unk21;
-    s8 unk22;
-    s8 unk23;
-    s8 unk24;
-    s8 unk25;
-    s8 unk26;
-    s8 unk27;
-    s8 unk28;
-    s8 unk29;
-    s8 unk2A;
-    char pad2B[7];
-    s16 unk32;
-    s16 unk34;
-    char pad36[4];
-    s16 unk3A;
-    s16 unk3C;
-    char pad3E[2];
-    s32 unk40;
-    s32 unk44;
-    s32 unk48;
-    s32 unk4C;
-    char pad50[0x1C];
-    Entry unk6C[0x4ED];
-} Menu;
-
-typedef struct {
     u8 unk0;
     char pad1;
     u16 unk2;
@@ -73,13 +40,13 @@ extern void *memset(void *, int, u32);
 extern s32 func_0885DFA0(Unk08A62C54 *, u16, s16, s32);
 extern s32 func_08851528(Unk089CC438 *, u16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern u8 func_09A800E0_lobby_task(Menu *, u32);
-extern s32 func_09AA90C0_lobby_task(Menu *, u16);
-extern u8 func_09AA9110_lobby_task(Menu *, Entry *, s32);
+extern u8 func_09A800E0_lobby_task(Unk09B23698 *, u32);
+extern s32 func_09AA90C0_lobby_task(Unk09B23698 *, u16);
+extern u8 func_09AA9110_lobby_task(Unk09B23698 *, Entry *, s32);
 
-void func_09AA72C8_lobby_task(Menu *arg0) {
+void func_09AA72C8_lobby_task(Unk09B23698 *arg0) {
     Rec *rec;
-    Entry *e = arg0->unk6C;
+    Entry *e = (Entry *)&arg0->unk6C;
     s32 i;
     s32 n;
     s32 ok;
@@ -87,7 +54,7 @@ void func_09AA72C8_lobby_task(Menu *arg0) {
     u16 id;
 
     memset(e, 0, 0x4ED0);
-    arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EFA_lobby_task);
+    *(char **)&arg0->unk8 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EFA_lobby_task);
     i = 0;
     n = 0;
     for (rec = D_0894E628; rec->unk0 != 0xFF; rec++, i++) {
@@ -122,5 +89,5 @@ void func_09AA72C8_lobby_task(Menu *arg0) {
     arg0->unk34 = rows;
     arg0->unk29 = 3;
     arg0->unk2A = 0;
-    arg0->unk10 = arg0->unk6C;
+    *(Entry **)&arg0->unk10 = (Entry *)&arg0->unk6C;
 }

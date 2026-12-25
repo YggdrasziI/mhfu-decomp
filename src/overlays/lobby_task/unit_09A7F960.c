@@ -1,6 +1,7 @@
 /* unit_09A7F960: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7F960_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -20,15 +21,15 @@ extern s32 func_0885AF28(Unk08A62C50 *, u16);
 extern s32 func_0885AED0(Unk08A62C50 *, u16);
 extern s16 func_0885C290(Unk08A62C50 *, u16);
 extern s32 func_0885C498(Unk08A62C50 *, u16);
-extern u8 func_09A80000_lobby_task(char *, u16, s16);
+extern u8 func_09A80000_lobby_task(Unk09B23698 *, u16, s16);
 
-u8 func_09A7F960_lobby_task(char *self, u16 id, s8 n) {
+u8 func_09A7F960_lobby_task(Unk09B23698 *self, u16 id, s8 n) {
     char *g = (char *)&D_089CC438->unk4A0;
     s16 room = func_0885AF28(D_08A62C50, id);
     s16 num;
     s32 i;
 
-    switch (*(s8 *)(self + 0x24)) {
+    switch (self->unk24) {
     case 0:
         if (room == -1) {
             return 0;

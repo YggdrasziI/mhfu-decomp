@@ -1,6 +1,7 @@
 /* unit_09A87D18: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A87D18_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_main.h"
 
 typedef signed char s8;
@@ -32,23 +33,6 @@ typedef struct Quest {
     s16 unk2E;
 } Quest;
 
-typedef struct Board {
-    char pad0[0x58];
-    u16 questId;   /* 0x58 */
-    u8 page;       /* 0x5A */
-    char pad5B[5];
-    s16 cursor;    /* 0x60 */
-    char pad62[5];
-    s8 step;       /* 0x67 */
-    char pad68[2];
-    s8 tab;        /* 0x6A */
-    char pad6B[5];
-    s32 *list;     /* 0x70 */
-    s32 base;      /* 0x74 */
-    s32 extra;     /* 0x78 */
-    char pad7C[0x83E];
-    u8 counts[8];  /* 0x8BA */
-} Board;
 extern s32 D_09B03F40_lobby_task;
 extern s32 D_09B03F44_lobby_task;
 extern s32 D_09B03F48_lobby_task;
@@ -72,10 +56,10 @@ extern char D_09B049D8_lobby_task;
 extern Unk08A631A0 *D_08A631A0;
 
 extern int strcpy(char *, char *);
-extern Quest *func_09A88328_lobby_task(Board *, u16);
-extern Quest *func_09A88400_lobby_task(Board *, u16);
+extern Quest *func_09A88328_lobby_task(Unk09B23820 *, u16);
+extern Quest *func_09A88400_lobby_task(Unk09B23820 *, u16);
 
-static inline Quest *load_extra(Board *o, u16 id) {
+static inline Quest *load_extra(Unk09B23820 *o, u16 id) {
     Quest *q;
     s32 *t;
     char **d;
@@ -131,20 +115,20 @@ static inline Quest *load_extra(Board *o, u16 id) {
         D_09B03F68_lobby_task = q->unk28;
         D_09B03F6C_lobby_task = q->unk2C;
         D_09B03F6E_lobby_task = q->unk2E;
-        t = (s32 *)(*(char **)(q->text + o->extra + D_08A631A0->unkF7A574 * 4) + o->extra);
+        t = (s32 *)(*(char **)(q->text + *(s32 *)&o->unk78 + D_08A631A0->unkF7A574 * 4) + *(s32 *)&o->unk78);
         d = D_09B03F54_lobby_task;
-        strcpy(*d++, (char *)(t[0] + o->extra));
-        strcpy(*d++, (char *)(t[1] + o->extra));
-        strcpy(*d++, (char *)(t[2] + o->extra));
-        strcpy(*d++, (char *)(t[3] + o->extra));
+        strcpy(*d++, (char *)(t[0] + *(s32 *)&o->unk78));
+        strcpy(*d++, (char *)(t[1] + *(s32 *)&o->unk78));
+        strcpy(*d++, (char *)(t[2] + *(s32 *)&o->unk78));
+        strcpy(*d++, (char *)(t[3] + *(s32 *)&o->unk78));
         e = d;
-        strcpy(*e++, (char *)(t[4] + o->extra));
-        strcpy(*e, (char *)(t[5] + o->extra));
+        strcpy(*e++, (char *)(t[4] + *(s32 *)&o->unk78));
+        strcpy(*e, (char *)(t[5] + *(s32 *)&o->unk78));
     }
     return r;
 }
 
-static inline Quest *load_base(Board *o, u16 id) {
+static inline Quest *load_base(Unk09B23820 *o, u16 id) {
     Quest *q;
     s32 *t;
     char **d;
@@ -200,20 +184,20 @@ static inline Quest *load_base(Board *o, u16 id) {
         D_09B03F68_lobby_task = q->unk28;
         D_09B03F6C_lobby_task = q->unk2C;
         D_09B03F6E_lobby_task = q->unk2E;
-        t = (s32 *)(*(char **)(q->text + o->base + D_08A631A0->unkF7A574 * 4) + o->base);
+        t = (s32 *)(*(char **)(q->text + *(s32 *)&o->unk74 + D_08A631A0->unkF7A574 * 4) + *(s32 *)&o->unk74);
         d = D_09B03F54_lobby_task;
-        strcpy(*d++, (char *)(t[0] + o->base));
-        strcpy(*d++, (char *)(t[1] + o->base));
-        strcpy(*d++, (char *)(t[2] + o->base));
-        strcpy(*d++, (char *)(t[3] + o->base));
+        strcpy(*d++, (char *)(t[0] + *(s32 *)&o->unk74));
+        strcpy(*d++, (char *)(t[1] + *(s32 *)&o->unk74));
+        strcpy(*d++, (char *)(t[2] + *(s32 *)&o->unk74));
+        strcpy(*d++, (char *)(t[3] + *(s32 *)&o->unk74));
         e = d;
-        strcpy(*e++, (char *)(t[4] + o->base));
-        strcpy(*e, (char *)(t[5] + o->base));
+        strcpy(*e++, (char *)(t[4] + *(s32 *)&o->unk74));
+        strcpy(*e, (char *)(t[5] + *(s32 *)&o->unk74));
     }
     return r;
 }
 
-Quest *func_09A87D18_lobby_task(Board *o, u16 id) {
+Quest *func_09A87D18_lobby_task(Unk09B23820 *o, u16 id) {
     Quest *q;
 
     if (id >= 60000) {

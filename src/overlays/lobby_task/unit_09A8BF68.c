@@ -1,6 +1,7 @@
 /* unit_09A8BF68: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A8BF68_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -69,7 +70,8 @@ extern s8 func_09A87A90_lobby_task(Obj *);
 extern u8 func_09A8E150_lobby_task(Obj *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
-void func_09A8BF68_lobby_task(Obj *o) {
+void func_09A8BF68_lobby_task(Unk09B23820 *o) {
+    Obj *obj = (Obj *)o;
     u32 col;
     Layout *e;
     u16 *list;
@@ -96,10 +98,10 @@ void func_09A8BF68_lobby_task(Obj *o) {
     s16 dx3;
     char *str3;
 
-    cnt = func_09A87680_lobby_task(o);
+    cnt = func_09A87680_lobby_task(obj);
     col = func_0882E7B4(D_089CBBEC);
     lang = D_08A631A0->unkF7A574;
-    kind = o->kind;
+    kind = obj->kind;
     switch (kind) {
     case 1:
         list = D_09B0518A_lobby_task;
@@ -120,14 +122,14 @@ void func_09A8BF68_lobby_task(Obj *o) {
     }
     e = &D_09B045C0_lobby_task[kind];
     func_08890DE8(D_08A631A8, 0x10, 0x10);
-    for (i = 0; i < func_09A87A90_lobby_task(o); i++) {
-        dx = i == o->sel ? -8 : 0;
+    for (i = 0; i < func_09A87A90_lobby_task(obj); i++) {
+        dx = i == obj->sel ? -8 : 0;
         c = (s8)((s16)base + i <= cnt ? 5 : 9);
         func_0882AF70(D_089CBBEC, e->e[1].x + dx, e->e[1].y + e->e[1].step * i, e->e[1].w, e->e[1].h, 0xAE);
-        if (i == o->sel) {
+        if (i == obj->sel) {
             func_0882B94C(D_089CBBEC, e->e[0].x, e->e[0].y + e->e[0].step * i, col >> 16, col >> 8, col, col >> 24, 0x8E);
         }
-        if (func_09A8E150_lobby_task(o) == 0) {
+        if (func_09A8E150_lobby_task(obj) == 0) {
             func_08890DE8(D_08A631A8, 0x12, 0x10);
             x1 = e->e[2].x + dx;
             y1 = e->e[2].y + e->e[2].step * i;
@@ -166,38 +168,38 @@ void func_09A8BF68_lobby_task(Obj *o) {
         func_08890DE8(D_08A631A8, 0x12, 0x10);
         }
         str = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B05050_lobby_task[0]);
-        if (o->kind == 3) {
-            if (o->f8A0[i + 5] != 0) {
+        if (obj->kind == 3) {
+            if (obj->f8A0[i + 5] != 0) {
                 func_0889198C(D_08A631A8, (s16)x, (s16)y, 1, 7, str, 2, 2);
-            } else if (o->f8AD[i + 5] != 0) {
+            } else if (obj->f8AD[i + 5] != 0) {
                 func_0889198C(D_08A631A8, (s16)x, (s16)y, 1, 2, str, 2, 2);
             }
-        } else if (o->kind == 4) {
-            if (o->f8A0[i + 8] != 0) {
+        } else if (obj->kind == 4) {
+            if (obj->f8A0[i + 8] != 0) {
                 func_0889198C(D_08A631A8, (s16)x, (s16)y, 1, 7, str, 2, 2);
-            } else if (o->f8AD[i + 8] != 0) {
+            } else if (obj->f8AD[i + 8] != 0) {
                 func_0889198C(D_08A631A8, (s16)x, (s16)y, 1, 2, str, 2, 2);
             }
-        } else if (o->kind == 1) {
-            if (o->f8A0[i + 6] != 0) {
+        } else if (obj->kind == 1) {
+            if (obj->f8A0[i + 6] != 0) {
                 func_0889198C(D_08A631A8, (s16)x, (s16)y, 1, 7, str, 2, 2);
-            } else if (o->f8AD[i + 6] != 0) {
+            } else if (obj->f8AD[i + 6] != 0) {
                 func_0889198C(D_08A631A8, (s16)x, (s16)y, 1, 2, str, 2, 2);
             }
         } else {
-            if (o->f8A0[i] != 0) {
+            if (obj->f8A0[i] != 0) {
                 func_0889198C(D_08A631A8, (s16)x, (s16)y, 1, 7, str, 2, 2);
-            } else if (o->f8AD[i] != 0) {
+            } else if (obj->f8AD[i] != 0) {
                 func_0889198C(D_08A631A8, (s16)x, (s16)y, 1, 2, str, 2, 2);
             }
         }
     }
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     list = D_09B05198_lobby_task;
-    if (o->f8CA != 0) {
-        if ((o->kind == 2 && (u8)func_09C19580(D_09CFB798, 0x24) == 1) ||
-            (o->kind == 3 && (u8)func_09C19580(D_09CFB798, 0x2B) == 1) ||
-            (o->kind == 0 && (u8)func_09C1AC10(D_09CFB798) == 1)) {
+    if (obj->f8CA != 0) {
+        if ((obj->kind == 2 && (u8)func_09C19580(D_09CFB798, 0x24) == 1) ||
+            (obj->kind == 3 && (u8)func_09C19580(D_09CFB798, 0x2B) == 1) ||
+            (obj->kind == 0 && (u8)func_09C1AC10(D_09CFB798) == 1)) {
             c = 9;
         } else {
             c = 2;
@@ -205,15 +207,15 @@ void func_09A8BF68_lobby_task(Obj *o) {
         list++;
     } else {
         c = 9;
-        if ((o->kind == 2 && (u8)func_09C19580(D_09CFB798, 0x24) == 1) ||
-            (o->kind == 3 && (u8)func_09C19580(D_09CFB798, 0x2B) == 1) ||
-            (o->kind == 0 && (u8)func_09C1AC10(D_09CFB798) == 1)) {
+        if ((obj->kind == 2 && (u8)func_09C19580(D_09CFB798, 0x24) == 1) ||
+            (obj->kind == 3 && (u8)func_09C19580(D_09CFB798, 0x2B) == 1) ||
+            (obj->kind == 0 && (u8)func_09C1AC10(D_09CFB798) == 1)) {
             list++;
         }
     }
-    dx = i == o->sel ? -8 : 0;
+    dx = i == obj->sel ? -8 : 0;
     func_0882AF70(D_089CBBEC, e->e[1].x + dx, e->e[1].y + e->e[1].step * i, e->e[1].w, e->e[1].h, 0xAE);
-    if (i == o->sel) {
+    if (i == obj->sel) {
         func_0882B94C(D_089CBBEC, e->e[0].x, e->e[0].y + e->e[0].step * i, col >> 16, col >> 8, col, col >> 24, 0x8E);
     }
     str = func_09A7B790_lobby_task(D_09B22D70_lobby_task, *list);
@@ -221,12 +223,12 @@ void func_09A8BF68_lobby_task(Obj *o) {
     x = func_08853004(D_089CC438, str, (s16)(x + e->e[1].w / 2), 0x10);
     y = e->e[5].y;
     func_0889198C(D_08A631A8, (s16)x, (s16)y, 1, c, str, 2, 2);
-    if (func_09A8E150_lobby_task(o) == 1) {
+    if (func_09A8E150_lobby_task(obj) == 1) {
         return;
     }
     func_08890DE8(D_08A631A8, 0x10, 0x10);
     list3 = D_09B0519C_lobby_task;
-    if (i + 1 == o->sel) {
+    if (i + 1 == obj->sel) {
         dx3 = -8;
     } else {
         dx3 = 0;
@@ -234,7 +236,7 @@ void func_09A8BF68_lobby_task(Obj *o) {
     x = e->e[1].x + dx3;
     j = i + 1;
     func_0882AF70(D_089CBBEC, x, e->e[1].y + e->e[1].step * j, e->e[1].w, e->e[1].h, 0xAE);
-    if (i + 1 == o->sel) {
+    if (i + 1 == obj->sel) {
         func_0882B94C(D_089CBBEC, e->e[0].x, e->e[0].y + e->e[0].step * j, col >> 16, col >> 8, col, col >> 24, 0x8E);
     }
     str3 = func_09A7B790_lobby_task(D_09B22D70_lobby_task, *list3);

@@ -1,6 +1,7 @@
 /* unit_09AA1A18: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA1A18_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_lobby.h"
 
 typedef signed char s8;
@@ -31,63 +32,20 @@ typedef struct {
     char padE[2];
 } Entry;
 
-typedef struct {
-    char *unk0;
-    char *unk4;
-    char *unk8;
-    void *unkC;
-    Entry *unk10;
-    char pad14[8];
-    s32 unk1C;
-    s8 unk20;
-    s8 unk21;
-    s8 unk22;
-    s8 unk23;
-    s8 unk24;
-    s8 unk25;
-    s8 unk26;
-    s8 unk27;
-    s8 unk28;
-    s8 unk29;
-    s8 unk2A;
-    s8 unk2B;
-    s8 unk2C;
-    char pad2D[3];
-    s8 unk30;
-    char pad31[1];
-    s16 unk32;
-    s16 unk34;
-    s16 unk36;
-    s16 unk38;
-    s16 unk3A;
-    s16 unk3C;
-    char pad3E[2];
-    s32 unk40;
-    s32 unk44;
-    char pad48[4];
-    s32 unk4C;
-    s8 unk50;
-    char pad51[1];
-    Rec unk52;
-    Rec unk5E;
-    char pad6A[0x9E1A - 0x6A];
-    u8 unk9E1A;
-} Menu;
-
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 
 extern void func_088D893C(char *);
-extern void func_09A7E758_lobby_task(Menu *);
-extern void func_09A7FF78_lobby_task(Menu *);
-extern void func_09A85428_lobby_task(Menu *);
-extern void func_09A85A48_lobby_task(Menu *);
+extern void func_09A7E758_lobby_task(Unk09B23698 *);
+extern void func_09A7FF78_lobby_task(Unk09B23698 *);
+extern void func_09A85428_lobby_task(Unk09B23698 *);
+extern void func_09A85A48_lobby_task(Unk09B23698 *);
 extern void func_09A95C08_lobby_task(Unk09B22D70 *, char *);
 extern s32 func_09A9F0C0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A9F840_lobby_task(Unk09B22D70 *, s32, s32);
-extern s32 func_09AA1B70_lobby_task(Menu *);
-extern void func_09AA6AB8_lobby_task(Menu *);
+extern s32 func_09AA1B70_lobby_task(Unk09B23698 *);
+extern void func_09AA6AB8_lobby_task(Unk09B23698 *);
 
-void func_09AA1A18_lobby_task(Menu *arg0) {
+void func_09AA1A18_lobby_task(Unk09B23698 *arg0) {
     switch (arg0->unk20) {
     case 0:
         func_09A7FF78_lobby_task(arg0);
@@ -96,7 +54,7 @@ void func_09AA1A18_lobby_task(Menu *arg0) {
         arg0->unk44 = 1;
         func_09A85428_lobby_task(arg0);
         func_09AA6AB8_lobby_task(arg0);
-        func_09A95C08_lobby_task(D_09B22D70_lobby_task, arg0->unk4);
+        func_09A95C08_lobby_task(D_09B22D70_lobby_task, ((char *)arg0->unk4));
         arg0->unk20++;
         break;
     case 1:
@@ -119,7 +77,7 @@ void func_09AA1A18_lobby_task(Menu *arg0) {
         }
         break;
     case 4:
-        func_088D893C(arg0->unk0);
+        func_088D893C(((char *)arg0->unk0));
         func_09A85A48_lobby_task(arg0);
         func_09A7E758_lobby_task(arg0);
         break;

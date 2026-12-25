@@ -1,6 +1,7 @@
 /* unit_09A81968: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A81968_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -26,12 +27,12 @@ extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BF18_lobby_task(Unk09B22D70 *, s32, char *);
-extern void func_09A81D10_lobby_task(char *);
-extern void func_09A81F78_lobby_task(char *);
-extern void func_09A82090_lobby_task(char *, s32);
-extern u8 func_09AA4728_lobby_task(char *);
-extern u8 func_09AA4830_lobby_task(char *);
-extern u8 func_09AA6678_lobby_task(char *, u8, u16);
+extern void func_09A81D10_lobby_task(Unk09B23698 *);
+extern void func_09A81F78_lobby_task(Unk09B23698 *);
+extern void func_09A82090_lobby_task(Unk09B23698 *, s32);
+extern u8 func_09AA4728_lobby_task(Unk09B23698 *);
+extern u8 func_09AA4830_lobby_task(Unk09B23698 *);
+extern u8 func_09AA6678_lobby_task(Unk09B23698 *, u8, u16);
 
 typedef struct Pos {
     s16 x;
@@ -48,10 +49,10 @@ typedef struct Item {
     /* 0x0E */ u16 unkE;
 } Item;
 
-static inline s8 check(char *self) {
+static inline s8 check(Unk09B23698 *self) {
     s8 r;
 
-    if (*(s8 *)(self + 0x24) == 0) {
+    if (self->unk24 == 0) {
         r = func_09AA4728_lobby_task(self);
     } else {
         r = func_09AA4830_lobby_task(self);
@@ -60,37 +61,37 @@ static inline s8 check(char *self) {
 }
 
 /* Draws what the current step (+0x21) needs, for each mode (+0x23). */
-void func_09A81968_lobby_task(char *self) {
-    Item *item = &(*(Item **)(self + 0x10))[*(s32 *)(self + 0x40)];
+void func_09A81968_lobby_task(Unk09B23698 *self) {
+    Item *item = &(((Item *)self->unk10))[self->unk40];
 
-    switch (*(s8 *)(self + 0x23)) {
+    switch (self->unk23) {
     case 0:
-        if (*(s8 *)(self + 0x21) == 7) {
+        if (self->unk21 == 7) {
             func_09A81D10_lobby_task(self);
         }
-        if (*(s8 *)(self + 0x24) == 1 && *(s8 *)(self + 0x21) == 6) {
+        if (self->unk24 == 1 && self->unk21 == 6) {
             func_08819CF8(D_089CBBEC, 4);
         }
         break;
     case 1:
-        if (*(s8 *)(self + 0x21) == 6 && *(s8 *)(self + 0x22) == 1) {
+        if (self->unk21 == 6 && self->unk22 == 1) {
             func_09A82090_lobby_task(self, 0);
         }
-        if (*(s8 *)(self + 0x21) == 0xB) {
+        if (self->unk21 == 0xB) {
             func_09A81F78_lobby_task(self);
         }
         break;
     case 2:
-        if (*(s8 *)(self + 0x21) == 6) {
-            if (*(s8 *)(self + 0x25) == 0) {
-                if (*(s8 *)(self + 0x22) == 1) {
+        if (self->unk21 == 6) {
+            if (self->unk25 == 0) {
+                if (self->unk22 == 1) {
                     func_09A82090_lobby_task(self, 0);
                 }
-                if (*(s8 *)(self + 0x24) == 1 && *(s8 *)(self + 0x26) != 0 && *(s8 *)(self + 0x22) == 0 &&
-                    !(*(s32 *)(self + 0x4C) & 0x20)) {
+                if (self->unk24 == 1 && self->unk26 != 0 && self->unk22 == 0 &&
+                    !(self->unk4C & 0x20)) {
                     func_088920A8(D_08A631A8, 0x10, 0x42,
                                   func_09A7B790_lobby_task(D_09B22D70_lobby_task,
-                                                           D_09B04EF0_lobby_task[*(s8 *)(self + 0x30)]));
+                                                           D_09B04EF0_lobby_task[self->unk30]));
                 }
             } else if (check(self) == 0) {
                 char *str = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B04EE8_lobby_task);
@@ -98,12 +99,12 @@ void func_09A81968_lobby_task(char *self) {
 
                 func_08892148(D_08A631A8, 0x10, dy[D_08A631A0->unkF7A574] + 0x38, 2, str);
             }
-        } else if (*(s8 *)(self + 0x21) == 7) {
-            if (*(s8 *)(self + 0x25) == 1 && *(s8 *)(self + 0x24) == 1 && *(s8 *)(self + 0x21) == 7) {
+        } else if (self->unk21 == 7) {
+            if (self->unk25 == 1 && self->unk24 == 1 && self->unk21 == 7) {
                 char num[12];
 
                 func_09A7BF18_lobby_task(D_09B22D70_lobby_task,
-                                         *(u16 *)((char *)D_089CC438 + *(s32 *)(self + 0x1C) * 0xC + 0x54C) + 1, num);
+                                         *(u16 *)((char *)D_089CC438 + self->unk1C * 0xC + 0x54C) + 1, num);
                 {
                     Pos pos[7] = {{0x72, 0x31}, {0x72, 0x31}, {0x78, 0x31}, {0x72, 0x31},
                                   {0x6C, 0x31}, {0x81, 0x41}, {0x72, 0x31}};
@@ -112,19 +113,19 @@ void func_09A81968_lobby_task(char *self) {
                                   pos[D_08A631A0->unkF7A574].y, 0, num);
                 }
             }
-            if (func_09AA6678_lobby_task(self, item->kind, item->id) == 0 && *(s8 *)(self + 0x22) == 1) {
+            if (func_09AA6678_lobby_task(self, item->kind, item->id) == 0 && self->unk22 == 1) {
                 func_09A82090_lobby_task(self, 0);
             }
         }
-        if (*(s32 *)(self + 0x4C) & 4) {
+        if (self->unk4C & 4) {
             func_09A81F78_lobby_task(self);
         }
         break;
     case 3:
-        if (*(s8 *)(self + 0x21) == 7) {
+        if (self->unk21 == 7) {
             func_09A81D10_lobby_task(self);
         }
-        if (*(s32 *)(self + 0x4C) & 4) {
+        if (self->unk4C & 4) {
             func_09A81F78_lobby_task(self);
         }
         break;

@@ -1,6 +1,7 @@
 /* unit_09ABB6B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABB6B8_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
 #include "unk_main.h"
@@ -267,7 +268,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
 extern char D_09B08B90_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern s32 D_09B23A98_lobby_task;
+extern Unk09B23A98 *D_09B23A98_lobby_task;
 
 extern void func_08863E70(char *, s32, s32, s32, s32);
 extern void func_08865648(Obj *);
@@ -285,7 +286,7 @@ extern void func_09ABD0A0_lobby_task(Obj *, s32, s32, s32);
 extern void func_09ABD108_lobby_task(Obj *, s32, s32, s32, s32);
 extern void func_09ABD190_lobby_task(Obj *);
 extern void func_09ABD3B8_lobby_task(Obj *, s32, u16);
-extern void func_09ADB550_lobby_task(s32, Obj *, u8);
+extern void func_09ADB550_lobby_task(Unk09B23A98 *, Obj *, u8);
 extern void func_09AF2600_lobby_task(Obj *);
 
 static inline void play(Obj *self, s32 i) {

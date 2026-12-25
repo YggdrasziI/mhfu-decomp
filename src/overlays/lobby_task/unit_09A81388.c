@@ -1,6 +1,7 @@
 /* unit_09A81388: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A81388_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -43,8 +44,8 @@ extern s32 func_0885F354(Unk08A62C54 *, u8, u16, u8);
 #define PIECE() func_08831338(D_089CBBEC, e->kind, e->id, (u16)x, (u16)(s16)(y - 1), 0x10, 0x10, 0xFF, 0)
 #define ICON(n) func_0882E2C0(D_089CBBEC, n, x, (s16)(y - 1), 0x10, 0x10, 1, 0xFF)
 
-void func_09A81388_lobby_task(char *arg0, s16 x, s16 y, Row *e) {
-    switch (*(s8 *)(arg0 + 0x23)) {
+void func_09A81388_lobby_task(Unk09B23698 *arg0, s16 x, s16 y, Row *e) {
+    switch (arg0->unk23) {
     case 0:
         ICON(e->id);
         break;
@@ -52,7 +53,7 @@ void func_09A81388_lobby_task(char *arg0, s16 x, s16 y, Row *e) {
         PIECE();
         break;
     case 2:
-        if (*(s8 *)(arg0 + 0x25) == 0) {
+        if (arg0->unk25 == 0) {
             if ((u16)e->kind >= 5) {
                 if (OWNED(0)) {
                     MARK();
@@ -66,14 +67,14 @@ void func_09A81388_lobby_task(char *arg0, s16 x, s16 y, Row *e) {
                     PIECE();
                 }
             }
-        } else if (*(s8 *)(arg0 + 0x25) == 1 && *(s8 *)(arg0 + 0x24) == 1) {
+        } else if (arg0->unk25 == 1 && arg0->unk24 == 1) {
             ICON(D_08959F08[e->idx].icon);
         } else {
             PIECE();
         }
         break;
     case 3:
-        if (*(s8 *)(arg0 + 0x25) == 0) {
+        if (arg0->unk25 == 0) {
             if (OWNED(2)) {
                 MARK();
             } else {

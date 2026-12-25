@@ -1,6 +1,7 @@
 /* unit_09AA4830: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA4830_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_game.h"
 
@@ -19,8 +20,8 @@ extern Unk08A62C54 *D_08A62C54;
 extern s32 func_08850704(char *, s32);
 extern u8 func_0885EF20(Unk08A62C54 *, Unk089CC438_4C0 *);
 
-u8 func_09AA4830_lobby_task(char *o) {
-    s32 i = *(s32 *)(o + 0x40);
+u8 func_09AA4830_lobby_task(Unk09B23698 *o) {
+    s32 i = o->unk40;
     Unk089CC438_4C0 eq;
     u8 max;
 

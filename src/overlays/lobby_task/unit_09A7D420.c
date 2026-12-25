@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09A7D420_lobby_task.
  */
 
+#include "unk_shop.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -16,25 +18,14 @@ typedef struct Data {
     s32 w[31];
 } Data;
 
-typedef struct Req {
-    s32 kind;      /* 0x00 */
-    s32 slot;      /* 0x04 */
-    Data data;     /* 0x08 */
-} Req;             /* 0x84 */
-
-typedef struct Queue {
-    Req req[8];    /* 0x000 */
-    s32 step;      /* 0x420 */
-} Queue;
-
-void func_09A7D420_lobby_task(Queue *arg0) {
+void func_09A7D420_lobby_task(Unk09B23690 *arg0) {
     s32 i;
 
     for (i = 0; i < 7; i++) {
-        arg0->req[i].kind = arg0->req[i + 1].kind;
-        arg0->req[i].slot = arg0->req[i + 1].slot;
-        arg0->req[i].data = arg0->req[i + 1].data;
+        arg0->unk0[i].unk0 = arg0->unk0[i + 1].unk0;
+        arg0->unk0[i].unk4 = arg0->unk0[i + 1].unk4;
+        arg0->unk0[i].unk8 = arg0->unk0[i + 1].unk8;
     }
-    arg0->req[7].kind = 0;
-    arg0->step = 0;
+    arg0->unk0[7].unk0 = 0;
+    arg0->unk420 = 0;
 }

@@ -1,6 +1,7 @@
 /* unit_09A85428: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85428_lobby_task.
  */
+#include "unk_shop.h"
 #include "unk_models.h"
 #include "unk_objects.h"
 
@@ -29,7 +30,7 @@ extern char *func_08859B44(void *, s32, s32);
 extern void func_08859C40(void *, char *);
 extern char *func_08864544(s32, char *);
 extern char *func_088CE05C(Unk088CE05C *);
-extern void func_09A85AE8_lobby_task(char *, s32);
+extern void func_09A85AE8_lobby_task(Unk09B23698 *, s32);
 }
 
 static inline char *make(Unk08A62C5C *g, char *mem, s32 size, char *vt) {
@@ -46,7 +47,7 @@ static inline char *make(Unk08A62C5C *g, char *mem, s32 size, char *vt) {
     return p;
 }
 
-extern "C" void func_09A85428_lobby_task(char *arg0) {
+extern "C" void func_09A85428_lobby_task(Unk09B23698 *arg0) {
     char *r;
     Unk08A62C5C *g = D_08A62C5C;
     char *mem = func_08859B44(&g->unk80000, 0x1110, 0x10);
@@ -56,7 +57,7 @@ extern "C" void func_09A85428_lobby_task(char *arg0) {
     } else {
         r = 0;
     }
-    *(char **)(arg0 + 0x9E0C) = r;
+    *(char **)((char *)arg0 + 0x9E0C) = r;
     ((Obj *)r)->v10();
     func_09A85AE8_lobby_task(arg0, 1);
 }
