@@ -286,11 +286,6 @@ Functions that return a `bool` (2026-12-24). The caller of an 8-bit result (`boo
 `u8` in C) masks it in a comparison, `f() == 1`, `f() == 0`, `f() != 0` (`andi v, v0, 0xff`),
 but not in a plain test, `if (f())`, `if (!f())`. In the function, C++ `bool` never masks a
 result that is a comparison or 0 / 1; C `u8` does in some shapes. So:
-More of them on 2026-12-25: `func_0884FB38` (read by 178 files: `!f()` where the result was compared with 0 without a
-mask, `f() == 1` with one), `func_088567B4`, `func_08850044`, `func_08827194`, `func_0882747C`, `func_09C1AAC0_game_sub`,
-`func_09C1AB38_game_sub`. The objects of the C and C++ forms differ only by `.exceptix`, which is not in the binary:
-compare code, data and relocations. Not explained: a function that only returns the result of such a call
-(`func_08896C2C`, `func_09C19580_game_sub`) keeps its tail jump only with 32-bit types.
 
 - a yes/no function is declared `u8` in the C units, and tested as the code shows, without
   casts: `if (f())` when there is no `andi`, `f() == 1` / `!= 0` / `== 0` when there is one;
@@ -299,6 +294,12 @@ compare code, data and relocations. Not explained: a function that only returns 
   `func_08864408`, `func_09AA8858_game_task`, `func_09AD9A10_game_task`,
   `func_09B44998_game_task`, `func_09AE7E80_lobby_task`. These six match with `bool` and not
   with `u8`. That all the others were `bool` too is a hypothesis.
+
+More of them on 2026-12-25: `func_0884FB38` (read by 178 files: `!f()` where the result was compared with 0 without a
+mask, `f() == 1` with one), `func_088567B4`, `func_08850044`, `func_08827194`, `func_0882747C`, `func_09C1AAC0_game_sub`,
+`func_09C1AB38_game_sub`. The objects of the C and C++ forms differ only by `.exceptix`, which is not in the binary:
+compare code, data and relocations. Not explained: a function that only returns the result of such a call
+(`func_08896C2C`, `func_09C19580_game_sub`) keeps its tail jump only with 32-bit types.
 
 Other C++ shapes, not proven: functions that store a table address in their first
 argument and then, when a 16-bit flag is positive, pass it to another function
