@@ -21,6 +21,8 @@
  * flag and the stepped list pointer swapped registers.
  */
 
+#include "unk_ground.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -50,19 +52,10 @@ typedef struct {
     char pad92[0xE];
 } Part;
 
-typedef struct {
-    char pad0[0x228];
-    s8 n;
-    s8 hidx;
-    char pad22A[0x280 - 0x22A];
-    s8 hist[0x10];
-    Part part[10];
-} Obj;
-
 extern const u8 D_09CD37F0_game_sub[];
 
-extern u8 func_09C3CF18_game_sub(Obj *o, Query *q, Vec *acc, s32 id, u8 *out);
-extern void func_09C3D200_game_sub(Obj *o, Vec *acc, Vec *sum, f32 r);
+extern u8 func_09C3CF18_game_sub(Unk09D1A060 *o, Query *q, Vec *acc, s32 id, u8 *out);
+extern void func_09C3D200_game_sub(Unk09D1A060 *o, Vec *acc, Vec *sum, f32 r);
 
 static inline void len3(Vec *v, f32 *pr) {
     asm {
@@ -125,8 +118,8 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-static inline Part *get_part(Obj *o, s8 id) {
-    return &o->part[id];
+static inline Part *get_part(Unk09D1A060 *o, s8 id) {
+    return (Part *)&o->unk290[id];
 }
 
 static inline void dot3(Vec *a, Vec *b, f32 *pr) {
@@ -170,14 +163,14 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void push(Obj *o, s32 id) {
-    o->hist[o->hidx++] = id;
-    if (o->hidx >= 10) {
-        o->hidx = 9;
+static inline void push(Unk09D1A060 *o, s32 id) {
+    o->unk280[o->unk229++] = id;
+    if (o->unk229 >= 10) {
+        o->unk229 = 9;
     }
 }
 
-s8 func_09C3C1B8_game_sub(Obj *o, Query *q, Vec *c, u8 *out) {
+s8 func_09C3C1B8_game_sub(Unk09D1A060 *o, Query *q, Vec *c, u8 *out) {
     s8 kinds[12];
     s8 ids[12];
     s8 listA[12];
@@ -226,10 +219,10 @@ s8 func_09C3C1B8_game_sub(Obj *o, Query *q, Vec *c, u8 *out) {
     s32 b3;
     s8 idc;
 
-    if (o->n == 0) {
-        return o->n;
+    if (o->unk228 == 0) {
+        return o->unk228;
     }
-    if (o->n == 1) {
+    if (o->unk228 == 1) {
         if (func_09C3CF18_game_sub(o, q, &acc, 0, out) == 1) {
             if (q->d != 0.0f) {
                 len = vec_len(&acc);
@@ -241,13 +234,13 @@ s8 func_09C3C1B8_game_sub(Obj *o, Query *q, Vec *c, u8 *out) {
             vec_add(c, c, &acc);
             push(o, 0);
         }
-        return o->n;
+        return o->unk228;
     }
     cnt = 0;
     nA = 0;
     nB = 0;
-    for (i = 0; i < o->n; i++) {
-        if (o->part[i].unk91 == 0) {
+    for (i = 0; i < o->unk228; i++) {
+        if (o->unk290[i].unk91 == 0) {
             listA[nA] = i;
             nA++;
         } else {
@@ -257,9 +250,9 @@ s8 func_09C3C1B8_game_sub(Obj *o, Query *q, Vec *c, u8 *out) {
     }
 
     for (k = 0; k < nA; k++) {
-        p1 = &o->part[listA[k]];
+        p1 = (Part *)&o->unk290[listA[k]];
         for (j = 0; j < nB; j++) {
-            p2 = &o->part[listB[j]];
+            p2 = (Part *)&o->unk290[listB[j]];
             found = 0;
             for (m = 0; m < cnt; m++) {
                 if (listB[j] == ids[m]) {
@@ -361,12 +354,12 @@ s8 func_09C3C1B8_game_sub(Obj *o, Query *q, Vec *c, u8 *out) {
             if (kinds[i] != 1) {
                 continue;
             }
-            r1 = &o->part[kinds[i]];
+            r1 = (Part *)&o->unk290[kinds[i]];
             for (j3 = 0; j3 < nB; j3++) {
                 if (listB[j3] == ids[i]) {
                     continue;
                 }
-                r2 = &o->part[listB[j3]];
+                r2 = (Part *)&o->unk290[listB[j3]];
                 if (abs_vfpu(r1->nrm.y) >= 1.0f) {
                     continue;
                 }
@@ -474,5 +467,5 @@ s8 func_09C3C1B8_game_sub(Obj *o, Query *q, Vec *c, u8 *out) {
         }
     }
     vec_add(c, c, &acc);
-    return o->n;
+    return o->unk228;
 }

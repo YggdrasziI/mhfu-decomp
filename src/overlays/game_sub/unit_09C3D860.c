@@ -1,6 +1,7 @@
 /* unit_09C3D860: 0x09C3D860-0x09C3D91C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3D860_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3D860_game_sub (game_sub.ovl, ULES01213)
  *
@@ -49,7 +50,7 @@ static inline f32 dot3(Vec *a, Vec *b) {
     return r;
 }
 
-u16 func_09C3D860_game_sub(void *a0, Vec *v) {
+u16 func_09C3D860_game_sub(Unk09D1A060 *a0, Vec *v) {
     Vec up;
     f32 d;
 

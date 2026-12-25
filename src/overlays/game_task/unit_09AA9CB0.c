@@ -1,3 +1,4 @@
+#include "unk_ground.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09AA9CB0: 0x09AA9CB0-0x09AA9F64, overlay game_task.ovl (ULES01213)
@@ -140,12 +141,6 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-typedef struct Point {
-    u16 flags;
-    Vec *pos;
-    s32 pad8;
-} Point;
-
 typedef struct Obj {
     char pad0[0x1E6];
     u16 f1E6;
@@ -157,7 +152,7 @@ typedef struct Obj {
     u16 f320;
 } Obj;
 
-extern Point (*D_09D1A060)[11];
+extern Unk09D1A060 *D_09D1A060;
 
 extern u8 func_08865BAC(UnkObj_A *);
 
@@ -181,13 +176,13 @@ s32 func_09AA9CB0_game_task(Obj *p) {
     i = 0;
     zero = 0.0f;
     for (; i < 10; i++) {
-        Point *e = &D_09D1A060[p->f1E6][i];
-        k = e->flags;
+        Unk09D1A060_0 *e = &D_09D1A060->unk0[p->f1E6][i];
+        k = e->unk0;
         if (k == 0) {
             break;
         }
         {
-        Vec *v = e->pos;
+        Vec *v = (Vec *)e->unk4;
         f32 z = v->z;
         f32 x = v->x;
         d.y = 0.0f;

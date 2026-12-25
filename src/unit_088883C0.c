@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ground.h"
 #include "unk_camera.h"
 
 /* func_088883C0: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
@@ -28,13 +29,13 @@ typedef struct {
 } __attribute__((aligned(16))) Ang;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern Vec D_08933AC0;
 extern Vec D_08933AD0;
 
 extern f32 func_0888E3DC(char *arg0);
 extern f32 func_0888E5B8(char *arg0, char *arg1, char *arg2);
-extern s32 func_09C3AAA8(char *arg0, f32 *arg1, char *arg2, Vec *arg3, u16 arg4, f32 arg5);
+extern s32 func_09C3AAA8(Unk09D1A060 *arg0, f32 *arg1, char *arg2, Vec *arg3, u16 arg4, f32 arg5);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

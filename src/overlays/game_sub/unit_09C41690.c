@@ -6,6 +6,8 @@
  * row y of the grid pointed to by +0x210 of obj: lists[x * width + y], with
  * the width at +0xC and the list table at +0x18 of the grid. */
 
+#include "unk_ground.h"
+
 typedef int s32;
 
 typedef struct Grid {
@@ -15,12 +17,7 @@ typedef struct Grid {
     s32 **lists;
 } Grid;
 
-typedef struct Obj {
-    char pad0[0x210];
-    Grid *grid;
-} Obj;
-
-s32 *func_09C41690_game_sub(Obj *obj, s32 x, s32 y) {
-    Grid *g = obj->grid;
+s32 *func_09C41690_game_sub(Unk09D1A060 *obj, s32 x, s32 y) {
+    Grid *g = ((Grid *)obj->unk210);
     return g->lists[y + x * g->width];
 }

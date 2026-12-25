@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A664F0_game_task.
  */
+#include "unk_ground.h"
 #include "unk_parts.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -84,7 +85,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A1DAEC *D_09A1DAEC;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 
 extern void func_09A686C0_game_task(Obj *);
 extern void func_08865934(Obj *);
@@ -110,9 +111,9 @@ extern void func_088D5C7C(Obj *);
 extern void func_09A6FA68_game_task(Obj *);
 extern u8 func_08865BAC(Obj *);
 extern void func_09C416E0(Obj *, s32);
-extern s32 func_09C3D3E8(char *, Vec *, Obj *, s32);
+extern s32 func_09C3D3E8(Unk09D1A060 *, Vec *, Obj *, s32);
 extern void func_09A6E638_game_task(Obj *);
-extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32);
+extern s32 func_09C3E598(Unk09D1A060 *, Obj *, char *, char *, f32 *, char *, s32);
 extern void func_09A6E7C8_game_task(Obj *);
 extern u8 func_09AA8858_game_task(Obj *);
 extern void func_08865BD0(Obj *);

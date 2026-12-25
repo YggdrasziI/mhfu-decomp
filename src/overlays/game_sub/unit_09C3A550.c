@@ -1,6 +1,7 @@
 /* unit_09C3A550: 0x09C3A550-0x09C3A81C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3A550_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3A550_game_sub (game_sub.ovl, ULES01213): clips the segment
  * from `org` to `pt` to the grid bounds [8, size - 8] on x and z
@@ -61,7 +62,7 @@ static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
     }
 }
 
-s32 func_09C3A550_game_sub(char *obj, Vec *out, Vec *pt, Vec *org) {
+s32 func_09C3A550_game_sub(Unk09D1A060 *obj, Vec *out, Vec *pt, Vec *org) {
     Grid *g;
     f32 xmax;
     f32 zmax;
@@ -72,7 +73,7 @@ s32 func_09C3A550_game_sub(char *obj, Vec *out, Vec *pt, Vec *org) {
     if (org->x < 8.0f || org->z < 8.0f) {
         return -1;
     }
-    g = *(Grid **)(obj + 0x210);
+    g = ((Grid *)obj->unk210);
     xmax = (f32)(u32)(g->nx * g->sx) - 8.0f;
     if (org->x > xmax) {
         return -1;

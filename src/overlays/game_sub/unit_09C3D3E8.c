@@ -1,6 +1,7 @@
 /* unit_09C3D3E8: 0x09C3D3E8-0x09C3D85C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3D3E8_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3D3E8_game_sub: collects up to five planes under the point at
  * 0x200 of the object (heights from the plane equations), picks the highest
@@ -38,13 +39,13 @@ typedef struct Buf2 {
     char pad[0x2C];
 } Buf2;
 
-extern u8 func_09C3A360_game_sub(char *, f32 *);
-extern Plane **func_09C3B670_game_sub(char *, f32 *);
+extern u8 func_09C3A360_game_sub(Unk09D1A060 *, f32 *);
+extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, f32 *);
 extern f32 func_09C3A220_game_sub(Pt *, Pt *, Pt *);
 extern s32 func_09C39A20_game_sub(f32, Pt *, Pt *, Pt *, f32 *);
 extern void func_09C3C100_game_sub(Buf *, Plane *);
-extern s32 func_09C3D860_game_sub(char *, Buf2 *);
-extern s32 func_09C3D920_game_sub(char *, Vec *, Plane *, char *, s32 *);
+extern s32 func_09C3D860_game_sub(Unk09D1A060 *, Buf2 *);
+extern s32 func_09C3D920_game_sub(Unk09D1A060 *, Vec *, Plane *, char *, s32 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -63,7 +64,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 /* The two buffers live in an inline helper: as locals of an inlined
  * function they are placed below the vec_set temporaries, as in the
  * original frame. */
-static inline s32 prep(char *arg0, Plane *e) {
+static inline s32 prep(Unk09D1A060 *arg0, Plane *e) {
     Buf2 buf2;
     Buf buf;
 
@@ -71,7 +72,7 @@ static inline s32 prep(char *arg0, Plane *e) {
     return func_09C3D860_game_sub(arg0, &buf2);
 }
 
-s32 func_09C3D3E8_game_sub(char *arg0, Vec *out, char *obj, s32 apply) {
+s32 func_09C3D3E8_game_sub(Unk09D1A060 *arg0, Vec *out, char *obj, s32 apply) {
     Plane *es[5];
     f32 hs[5];
     s32 r;

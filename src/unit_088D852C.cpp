@@ -14,6 +14,7 @@
  * constant as `lui` / `ori`). The matrix and vector operations are VFPU
  * `asm` blocks (notes/COMPILER.md, "VFPU in asm blocks").
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -44,11 +45,11 @@ typedef struct Ofs {
 
 extern "C" {
 
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern Ofs D_089B64D0[];
 extern Ofs D_089B64D4[];
 
-extern s32 func_09C3F640(char *, UnkObj_A *, Vec *, float *);
+extern s32 func_09C3F640(Unk09D1A060 *, UnkObj_A *, Vec *, float *);
 
 #define ANG_TO_RAD(a) (9.58738e-05f * ((a) & 0xFFFF))
 

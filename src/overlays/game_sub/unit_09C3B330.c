@@ -1,6 +1,7 @@
 /* unit_09C3B330: 0x09C3B330-0x09C3B4C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3B330_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3B330_game_sub (game_sub.ovl, ULES01213): swept sphere against
  * the three vertices of a triangle (VFPU code in asm blocks); writes the
@@ -80,7 +81,7 @@ static inline f32 vsqrt(f32 x) {
     return r;
 }
 
-s32 func_09C3B330_game_sub(void *obj, Seg *s, Vec *tri, Vec *out) {
+s32 func_09C3B330_game_sub(Unk09D1A060 *obj, Seg *s, Vec *tri, Vec *out) {
     Vec dir;
     Vec w;
     Vec b;

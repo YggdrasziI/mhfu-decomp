@@ -14,6 +14,7 @@
  * scheduled before the constant). `vec_tfm3` takes `src` before `dst` so
  * that the source address gets the first base register.
  */
+#include "unk_ground.h"
 #include "unk_camera.h"
 #pragma optimize_for_size off
 
@@ -38,10 +39,10 @@ typedef struct Mtx {
 } __attribute__((aligned(16))) Mtx;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern char D_08933AE0[];
 
-extern float func_09C3DA00(char *, char *);
+extern float func_09C3DA00(Unk09D1A060 *, char *);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

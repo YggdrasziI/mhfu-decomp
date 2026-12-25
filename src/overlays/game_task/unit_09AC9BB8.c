@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC9BB8_game_task.
  */
+#include "unk_ground.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -88,7 +89,7 @@ typedef struct Arg {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 
 extern void func_08865F24(Task *, Vec *, s16);
 extern char *func_0886421C(char *, int);
@@ -96,7 +97,7 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AD3DF8_game_task(Task *, Arg *);
 extern s32 func_09ADA6B0_game_task(Task *, Ent *);
 extern s32 func_09AB9FC8_game_task(Task *, u8, Vec *, s32);
-extern s32 func_09C403C0(char *, Task *, Vec *, Vec *, Vec *, u16);
+extern s32 func_09C403C0(Unk09D1A060 *, Task *, Vec *, Vec *, Vec *, u16);
 extern s32 func_09AD40E8_game_task(Task *, Arg *);
 extern s32 *func_09AD2B18_game_task(Task *, u8, s32);
 extern void func_09AD29F8_game_task(Task *, s32, s32, u8);

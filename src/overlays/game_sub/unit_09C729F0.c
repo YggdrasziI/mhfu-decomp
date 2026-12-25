@@ -1,6 +1,7 @@
 /* func_09C729F0_game_sub (game_sub.ovl, ULES01213): builds a position for an
  * entity by kind (two jump tables), then checks it with func_09C725B8_game_sub.
  * Names are hypotheses. */
+#include "unk_ground.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 
@@ -19,11 +20,11 @@ typedef struct Mtx {
     Vec t;
 } __attribute__((aligned(16))) Mtx;
 
-extern char *D_09D1A060_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern f32 func_09C3DA00_game_sub(char *, Vec *);
+extern f32 func_09C3DA00_game_sub(Unk09D1A060 *, Vec *);
 extern s16 func_09C725B8_game_sub(UnkObj_A *, Vec *, s32, s32);
 extern void func_09C7F420_game_sub(Vec *, s32, s32, s32, f32);
 extern void func_09C6F068_game_sub(UnkObj_A *, s32, s32, f32, s32, s32);

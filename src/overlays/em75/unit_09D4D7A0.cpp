@@ -1,6 +1,7 @@
 /* unit_09D4D7A0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4D7A0_em75.
  */
+#include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_files.h"
 #include "unk_player.h"
@@ -128,7 +129,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09C121B0 *D_09C121B0;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern char *D_09D616F8_em75[];
 extern Row D_09D61820_em75[];
 extern char D_09D618A0_em75[];
@@ -160,8 +161,8 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B67338(Obj *, Owner *, s32);
-extern s32 func_09C397D8(char *, f32 *, Vec *);
-extern f32 func_09C3FB70(char *, Vec *, Vec *);
+extern s32 func_09C397D8(Unk09D1A060 *, f32 *, Vec *);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern s32 func_09CADA50(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09CAD6A8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);

@@ -7,6 +7,8 @@
  * hypotheses read from the code. Optimized for speed; vec_scale takes its
  * source first (register order of the asm block bases).
  */
+#include "unk_ground.h"
+
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -50,13 +52,6 @@ typedef struct Rec {
     s8 flag;
     u8 b91;
 } Rec;
-
-typedef struct Ctx {
-    char pad0[0x228];
-    s8 cnt;
-    char pad229[0x67];
-    Rec rec[9];
-} Ctx;
 
 extern s32 func_09C3BEF0_game_sub(void *obj, Vec *p, Vec *tri);
 extern f32 func_09C35790_game_sub(Vec *out, Vec *a, Vec *b, Vec *p);
@@ -124,8 +119,8 @@ static inline f32 fabs_vfpu(f32 x) {
     return r;
 }
 
-static inline Rec *set_rec(Ctx *obj, Tri *tri) {
-    Rec *r = &obj->rec[obj->cnt];
+static inline Rec *set_rec(Unk09D1A060 *obj, Tri *tri) {
+    Rec *r = (Rec *)&obj->unk290[obj->unk228];
     r->b0 = tri->b0;
     r->b1 = tri->b1;
     r->h2 = tri->h2;
@@ -144,7 +139,7 @@ static inline Rec *set_rec(Ctx *obj, Tri *tri) {
     return r;
 }
 
-u8 func_09C3B7D0_game_sub(Ctx *obj, Seg *seg, Tri *tri) {
+u8 func_09C3B7D0_game_sub(Unk09D1A060 *obj, Seg *seg, Tri *tri) {
     Vec *v;
     s8 flag;
     f32 d0;
@@ -162,7 +157,7 @@ u8 func_09C3B7D0_game_sub(Ctx *obj, Seg *seg, Tri *tri) {
     Vec start;
 
     v = &tri->t.v[0];
-    if (obj->cnt >= 9) {
+    if (obj->unk228 >= 9) {
         return 0;
     }
     vec_sub(v, &seg->p1, &d);
@@ -204,10 +199,10 @@ u8 func_09C3B7D0_game_sub(Ctx *obj, Seg *seg, Tri *tri) {
         r->p70.y = p.y;
         r->p70.z = p.z;
         r->p70.w = p.w;
-        obj->cnt++;
+        obj->unk228++;
         return 1;
     }
-    r = &obj->rec[obj->cnt];
+    r = (Rec *)&obj->unk290[obj->unk228];
     r->b91 = 1;
     vec_copy(&p, &q);
     pts[0] = v;
@@ -238,7 +233,7 @@ u8 func_09C3B7D0_game_sub(Ctx *obj, Seg *seg, Tri *tri) {
         r->flag = flag;
         r->p70 = hit;
         r->p80 = q;
-        obj->cnt++;
+        obj->unk228++;
         return 1;
     }
     return 0;

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C391C8_game_sub.
  */
 
+#include "unk_ground.h"
 #include "unk_stage.h"
 
 #pragma optimize_for_size off
@@ -67,26 +68,6 @@ typedef struct Part {
     char pad7C[0x24];
 } Part;
 
-typedef struct Obj {
-    char pad0[0x210];
-    Grid *unk210;
-    char pad214[4];
-    f32 unk218;
-    f32 unk21C;
-    char pad220[8];
-    u8 unk228;
-    s8 unk229;
-    char pad22A[0x2A];
-    s32 unk254;
-    Ent *unk258[10];
-    s8 unk280[0x10];
-    Part unk290[10];
-    u8 unk8D0;
-    u8 unk8D1;
-    u8 unk8D2;
-    u8 unk8D3;
-} Obj;
-
 typedef struct Ctx {
     char pad0[0x1F4];
     u32 unk1F4;
@@ -109,15 +90,15 @@ extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 
-extern u8 func_09C3A458_game_sub(Obj *, Vec *);
-extern void func_09C3B4C0_game_sub(Obj *, Vec *);
-extern Ent **func_09C41690_game_sub(Obj *, s32, s32);
+extern u8 func_09C3A458_game_sub(Unk09D1A060 *, Vec *);
+extern void func_09C3B4C0_game_sub(Unk09D1A060 *, Vec *);
+extern Ent **func_09C41690_game_sub(Unk09D1A060 *, s32, s32);
 extern void func_09C3C100_game_sub(Info *, Ent *);
-extern u8 func_09C3B6C0_game_sub(Obj *, Ent *);
-extern u8 func_09C3B728_game_sub(Obj *, Ent *, s32);
-extern u8 func_09C3B760_game_sub(Obj *, Query *, Info *, Vec *);
-extern void func_09C3B6F8_game_sub(Obj *, Ent *);
-extern s8 func_09C3C1B8_game_sub(Obj *, Query *, Vec *, u8 *);
+extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *, Ent *);
+extern u8 func_09C3B728_game_sub(Unk09D1A060 *, Ent *, s32);
+extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Query *, Info *, Vec *);
+extern void func_09C3B6F8_game_sub(Unk09D1A060 *, Ent *);
+extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *, Query *, Vec *, u8 *);
 
 }
 
@@ -251,8 +232,8 @@ static inline float atan2_vfpu(float y, float x) {
     return r;
 }
 
-extern "C" void func_09C391C8_game_sub(Obj *obj, Vec *from, Vec *pos, f32 radius, u16 mask, Ctx *ctx) {
-    Grid *grid = obj->unk210;
+extern "C" void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, Ctx *ctx) {
+    Grid *grid = (Grid *)obj->unk210;
     Query q;
     Info info;
     Vec dir;
@@ -316,7 +297,7 @@ extern "C" void func_09C391C8_game_sub(Obj *obj, Vec *from, Vec *pos, f32 radius
                     if ((u8)func_09C3B6C0_game_sub(obj, e) != 1) {
                         if (count == 0 || (u8)func_09C3B728_game_sub(obj, e, count) != 1) {
                             if (func_09C3B760_game_sub(obj, &q, &info, center)) {
-                                obj->unk258[count] = e;
+                                obj->unk258[count] = (s32)e;
                                 count++;
                             }
                             func_09C3B6F8_game_sub(obj, e);
@@ -330,8 +311,8 @@ extern "C" void func_09C391C8_game_sub(Obj *obj, Vec *from, Vec *pos, f32 radius
     ctx->unk27E = 0;
     for (k = 0; k < obj->unk229; k++) {
         s8 b = obj->unk280[k];
-        part = &obj->unk290[b];
-        e = obj->unk258[b];
+        part = (Part *)&obj->unk290[b];
+        e = (Ent *)obj->unk258[b];
         func_09C3C100_game_sub(&info, e);
         {
             f32 cz = center->z;

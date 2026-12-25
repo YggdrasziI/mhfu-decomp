@@ -1,6 +1,7 @@
 /* unit_09C3B068: 0x09C3B068-0x09C3B32C, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3B068_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3B068_game_sub (game_sub.ovl, ULES01213): swept sphere against
  * a triangle edge (VFPU code in asm blocks). Names are hypotheses read
@@ -107,7 +108,7 @@ static inline f32 sqrt_vfpu(f32 x) {
     return r;
 }
 
-s32 func_09C3B068_game_sub(void *obj, Seg *s, Vec *edge, Vec *out) {
+s32 func_09C3B068_game_sub(Unk09D1A060 *obj, Seg *s, Vec *edge, Vec *out) {
     Vec n;
     Vec w;
     Vec u;

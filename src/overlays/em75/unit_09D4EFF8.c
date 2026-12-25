@@ -1,6 +1,7 @@
 /* unit_09D4EFF8: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4EFF8_em75.
  */
+#include "unk_ground.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
 
@@ -16,8 +17,8 @@ typedef struct Vec {
 
 extern Unk09C18FD0 *D_09C18FD0;
 
-extern char *D_09D1A060;
-extern f32 func_09C3DA00(char *, Vec *);
+extern Unk09D1A060 *D_09D1A060;
+extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

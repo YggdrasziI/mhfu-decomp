@@ -1,6 +1,7 @@
 /* unit_09C3E2D0: 0x09C3E2D0-0x09C3E594, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3E2D0_game_sub.
  */
+#include "unk_ground.h"
 #include "unk_game.h"
 
 /* func_09C3E2D0_game_sub: segment against the triangles of the grid cells
@@ -32,25 +33,15 @@ typedef struct Tri {
     Vec n;
 } Tri;
 
-typedef struct Obj {
-    char pad0[0x254];
-    s32 count;
-    char pad258[0x8D0 - 0x258];
-    u8 x0;
-    u8 y0;
-    u8 x1;
-    u8 y1;
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 
-extern u8 func_09C3A458_game_sub(Obj *o, Vec *pos);
-extern u8 func_09C41458_game_sub(Obj *o, Vec *v, Vec *a, f32 r);
-extern Ent **func_09C41690_game_sub(Obj *o, s32 x, s32 y);
-extern u8 func_09C3B6C0_game_sub(Obj *o, Ent *e);
-extern s32 func_09C3BD98_game_sub(void *obj, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
-extern s32 func_09C3BEF0_game_sub(void *obj, Vec *p, Vec *tri);
-extern void func_09C3B6F8_game_sub(Obj *o, Ent *e);
+extern u8 func_09C3A458_game_sub(Unk09D1A060 *o, Vec *pos);
+extern u8 func_09C41458_game_sub(Unk09D1A060 *o, Vec *v, Vec *a, f32 r);
+extern Ent **func_09C41690_game_sub(Unk09D1A060 *o, s32 x, s32 y);
+extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *o, Ent *e);
+extern s32 func_09C3BD98_game_sub(Unk09D1A060 *obj, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
+extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *obj, Vec *p, Vec *tri);
+extern void func_09C3B6F8_game_sub(Unk09D1A060 *o, Ent *e);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -70,7 +61,7 @@ static inline void vec3_load(f32 *src, Vec *dst) {
     }
 }
 
-s32 func_09C3E2D0_game_sub(Obj *o, Vec *a, Vec *b, Vec *out, u16 flags) {
+s32 func_09C3E2D0_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, Vec *out, u16 flags) {
     s32 found;
     s32 x;
     s32 y;
@@ -93,10 +84,10 @@ s32 func_09C3E2D0_game_sub(Obj *o, Vec *a, Vec *b, Vec *out, u16 flags) {
     }
     func_09C41458_game_sub(o, a, b, 0.0f);
     vec_copy(out, b);
-    o->count = 0;
+    o->unk254 = 0;
     found = 0;
-    for (x = o->x0; x <= o->x1; x++) {
-        for (y = o->y0; y <= o->y1; y++) {
+    for (x = o->unk8D0; x <= o->unk8D2; x++) {
+        for (y = o->unk8D1; y <= o->unk8D3; y++) {
             list = func_09C41690_game_sub(o, x, y);
             for (i = 0; (u32)list[i] != 0xFFFFFFFF; i++) {
                 e = list[i];

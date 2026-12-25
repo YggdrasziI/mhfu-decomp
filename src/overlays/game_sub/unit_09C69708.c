@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C69708_game_sub.
  */
+#include "unk_ground.h"
 #include "unk_game.h"
 
 /* func_09C69708_game_sub (game_sub.ovl, ULES01213): when the object's id
@@ -27,8 +28,8 @@ typedef struct {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern void *D_09D1A060_game_sub;
-extern f32 func_09C3DA00_game_sub(void *a, Vec *p);
+extern Unk09D1A060 *D_09D1A060_game_sub;
+extern f32 func_09C3DA00_game_sub(Unk09D1A060 *a, Vec *p);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

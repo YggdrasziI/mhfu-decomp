@@ -1,6 +1,7 @@
 /* unit_09C3ACE0: 0x09C3ACE0-0x09C3B064, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3ACE0_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3ACE0_game_sub (game_sub.ovl, ULES01213): swept sphere against
  * a triangle (VFPU code in asm blocks). Names are hypotheses read from
@@ -39,9 +40,9 @@ typedef struct Edge {
 } Edge;
 
 extern void func_09C3C100_game_sub(Tri *dst, void *src);
-extern s32 func_09C3BEF0_game_sub(void *obj, Vec *p, Vec *tri);
-extern s32 func_09C3B068_game_sub(void *obj, Seg *s, Vec *edge, Vec *out);
-extern s32 func_09C3B330_game_sub(void *obj, Seg *s, Vec *tri, Vec *out);
+extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *obj, Vec *p, Vec *tri);
+extern s32 func_09C3B068_game_sub(Unk09D1A060 *obj, Seg *s, Vec *edge, Vec *out);
+extern s32 func_09C3B330_game_sub(Unk09D1A060 *obj, Seg *s, Vec *tri, Vec *out);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -109,7 +110,7 @@ static inline f32 vec_dot(Vec *a, Vec *b) {
     return r;
 }
 
-s32 func_09C3ACE0_game_sub(char *obj, Vec *out, Seg *seg, void *src) {
+s32 func_09C3ACE0_game_sub(Unk09D1A060 *obj, Vec *out, Seg *seg, void *src) {
     f32 t;
     f32 denom;
     Edge tmp;
@@ -155,29 +156,29 @@ s32 func_09C3ACE0_game_sub(char *obj, Vec *out, Seg *seg, void *src) {
     vec_sub(&tmp.a, &d, &tmp.a);
     if (func_09C3BEF0_game_sub(obj, &tmp.a, &tri.v[0])) {
         vec_copy(&d, out);
-        (*(s8 *)(obj + 0x228))++;
+        (obj->unk228)++;
         return 1;
     }
     if ((u8)func_09C3B068_game_sub(obj, ps, &tri.v[0], &res) == 1) {
         vec_copy(&res, out);
-        (*(s8 *)(obj + 0x228))++;
+        (obj->unk228)++;
         return 1;
     }
     if ((u8)func_09C3B068_game_sub(obj, ps, &tri.v[1], &res) == 1) {
         vec_copy(&res, out);
-        (*(s8 *)(obj + 0x228))++;
+        (obj->unk228)++;
         return 1;
     }
     vec_copy(&tri.v[2], &e.a);
     vec_copy(&tri.v[0], &e.b);
     if ((u8)func_09C3B068_game_sub(obj, ps, &e.a, &res) == 1) {
         vec_copy(&res, out);
-        (*(s8 *)(obj + 0x228))++;
+        (obj->unk228)++;
         return 1;
     }
     if ((u8)func_09C3B330_game_sub(obj, ps, &tri.v[0], &d) == 1) {
         vec_copy(&d, out);
-        (*(s8 *)(obj + 0x228))++;
+        (obj->unk228)++;
         return 1;
     }
     return 0;

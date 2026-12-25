@@ -1,6 +1,8 @@
 /* unit_09C890F0: 0x09C890F0-0x09C893B0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C890F0_game_sub.
  */
+#include "unk_ground.h"
+
 /* func_09C890F0_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Sets flag 0x10 and counts the frames at +0x38;
@@ -77,9 +79,9 @@ extern "C" {
 
 extern s16 D_09CEEE10_game_sub[];
 extern s16 D_09CEEE30_game_sub[];
-extern char *D_09D1A060_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
-extern f32 func_09C3DA00_game_sub(char *, Vec *);
+extern f32 func_09C3DA00_game_sub(Unk09D1A060 *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ground.h"
 #include "unk_game.h"
 
 /* func_08886E50: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
@@ -137,7 +138,7 @@ typedef struct {
 
 extern G *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern Ent D_08933AE0[];
 extern Ent D_08933BE0[];
 extern Ent D_08933BFC[];
@@ -149,12 +150,12 @@ extern s32 func_0888E494(Obj *);
 extern s32 func_0888E634(Obj *, u32, f32, f32, f32);
 extern void func_0888E324(Obj *, s32);
 extern u8 func_08865CB8(Pl *, s32, s32);
-extern s32 func_09C3AAA8(char *, Vec *, Vec *, f32, Vec *, u16);
-extern float func_09C3DA00(char *, Vec *);
+extern s32 func_09C3AAA8(Unk09D1A060 *, Vec *, Vec *, f32, Vec *, u16);
+extern float func_09C3DA00(Unk09D1A060 *, Vec *);
 extern float func_0888E5B8(Obj *, Vec *, Pl *);
 extern s32 func_0888FCE4(Obj *);
-extern void func_09C36C30(char *, Vec *);
-extern void func_09C36AA8(char *, void *, Vec *, Vec *);
+extern void func_09C36C30(Unk09D1A060 *, Vec *);
+extern void func_09C36AA8(Unk09D1A060 *, void *, Vec *, Vec *);
 extern void func_0888E350(Obj *, u8 *);
 extern void func_0888D36C(Obj *);
 extern float func_0888D1BC(Obj *);

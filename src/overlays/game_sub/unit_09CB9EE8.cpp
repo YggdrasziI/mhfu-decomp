@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB9EE8_game_sub.
  */
-
+#include "unk_ground.h"
 #pragma optimize_for_size off /* speed: -9.8f built by lui/ori */
 
 /* func_09CB9EE8_game_sub (game_sub.ovl, ULES01213)
@@ -72,8 +72,8 @@ struct Obj : C {
 
 extern "C" {
 
-extern char *D_09D1A060_game_sub;
-extern f32 func_09C3DA00_game_sub(void *a, f32 *p);
+extern Unk09D1A060 *D_09D1A060_game_sub;
+extern f32 func_09C3DA00_game_sub(Unk09D1A060 *a, f32 *p);
 
 void func_09CB9EE8_game_sub(Obj *o)
 {

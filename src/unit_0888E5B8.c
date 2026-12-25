@@ -2,11 +2,12 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ground.h"
 
 typedef int s32;
 
-extern char *D_09D1A060;
-extern float func_09C3DA00(char *, char *);
+extern Unk09D1A060 *D_09D1A060;
+extern float func_09C3DA00(Unk09D1A060 *, char *);
 
 static inline void copy_vec4(char *src, char *dst) {
     asm {

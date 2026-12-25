@@ -14,6 +14,7 @@
  * then the parameters of nested inlines (mtx_euler). The two list searches
  * use different counters (i, j) to keep their register assignment.
  */
+#include "unk_ground.h"
 #include "unk_monsters.h"
 
 #pragma optimize_for_size off
@@ -217,14 +218,14 @@ struct Obj {
 extern "C" {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern void func_09A77750_game_task(Obj *, u8);
 extern u8 func_09A85200_game_task(Obj *, Vec *, s32, u8);
 extern u8 func_09A872D8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
-extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32 *);
+extern s32 func_09C3E598(Unk09D1A060 *, Obj *, char *, char *, f32 *, char *, s32 *);
 extern u8 func_08864408(float, char *, s32);
 extern void func_09A84CE0_game_task(Obj *, Obj *, Rec *, Vec *);
 extern u8 func_09A87748_game_task(Obj *);

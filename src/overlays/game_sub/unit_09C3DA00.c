@@ -1,6 +1,7 @@
 /* unit_09C3DA00: 0x09C3DA00-0x09C3DE10, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3DA00_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3DA00_game_sub (game_sub.ovl, ULES01213): collects the heights of
  * the planes returned by func_09C3B670_game_sub that contain the x/z position
@@ -28,8 +29,8 @@ typedef struct Plane {
     f32 f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C, f30, f34;
 } Plane;
 
-extern u8 func_09C3A360_game_sub(void *, Vec *);
-extern Plane **func_09C3B670_game_sub(void *, Vec *);
+extern u8 func_09C3A360_game_sub(Unk09D1A060 *, Vec *);
+extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, Vec *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
 extern s32 func_09C39A20_game_sub(f32, Vec *, Vec *, Vec *, Vec *);
 
@@ -83,7 +84,7 @@ static inline f32 pick(f32 *h, f32 *low, s8 n, Vec *pos) {
     return h[0];
 }
 
-f32 func_09C3DA00_game_sub(void *arg0, Vec *pos) {
+f32 func_09C3DA00_game_sub(Unk09D1A060 *arg0, Vec *pos) {
     f32 h[5];
     f32 low[5];
     Vec p;

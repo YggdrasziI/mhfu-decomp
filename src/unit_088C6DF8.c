@@ -7,6 +7,7 @@
  * heap at 0xA28C): reads the parts 0-5 of a resource (func_088B89B0) and
  * copies two of them into memory returned by func_088C70D8 (DMA copy).
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 
@@ -15,7 +16,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern void func_08859AE4(void *, void *, s32);
 extern s32 func_08859B44(void *, s32, s32);
 extern char *func_088B89B0(char *, s32);
@@ -81,7 +82,7 @@ void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
         func_08814A14(D_089CBBE4, func_088B89B0(arg1, 4));
         r = func_088B89B0(arg1, 5);
         if (r != 0) {
-            func_09C386E8(D_09D1A060, r);
+            func_09C386E8((char *)D_09D1A060, r);
         }
     }
     arg0->unkA3E8 = 1;

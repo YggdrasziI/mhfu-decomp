@@ -6,6 +6,7 @@
  * widths and by const reference): found by search for the register allocation,
  * a matching device, not evidence of the original source.
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -87,14 +88,14 @@ struct VObj {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_08865A9C(VObj *, s32);
-extern s32 func_09C400D0(char *a0, char *pos, f32 *out, void *rec);
+extern s32 func_09C400D0(Unk09D1A060 *a0, char *pos, f32 *out, void *rec);
 extern s32 func_09D27C10_em15(VObj *p, u16 id);
 extern void func_09AD4FC0(VObj *p, s32 a, s32 b);
 extern void func_09AD3128(VObj *p);

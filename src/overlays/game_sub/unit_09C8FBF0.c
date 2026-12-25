@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C8FBF0_game_sub.
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -18,9 +19,9 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern s8 D_09CD3278_game_sub[];
 extern s16 D_09CF2390_game_sub[];
-extern char *D_09D1A060_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
-s32 func_09C397D8_game_sub(char *arg0, f32 *out, f32 *pos);
+s32 func_09C397D8_game_sub(Unk09D1A060 *arg0, f32 *out, f32 *pos);
 
 s32 func_09C8FBF0_game_sub(UnkObj_A *obj, f32 *pos, u8 idx) {
     f32 y;

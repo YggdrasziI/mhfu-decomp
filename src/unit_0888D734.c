@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ground.h"
 #include "unk_camera.h"
 
 typedef int s32;
@@ -15,8 +16,8 @@ typedef struct {
 } Sub0xA0;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09D1A060;
-extern float func_09C3DA00(char *, u8 *);
+extern Unk09D1A060 *D_09D1A060;
+extern float func_09C3DA00(Unk09D1A060 *, u8 *);
 
 s32 func_0888D734(char *arg0) {
     u8 *p;

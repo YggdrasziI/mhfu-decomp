@@ -1,6 +1,8 @@
 /* unit_09C85030: 0x09C85030-0x09C852C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C85030_game_sub.
  */
+#include "unk_ground.h"
+
 /* func_09C85030_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Counts the frames at +0x38; past 150 clears flag
@@ -63,9 +65,9 @@ typedef struct Obj {
 extern "C" {
 
 extern s16 D_09CED888_game_sub[];
-extern char *D_09D1A060_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
-extern f32 func_09C3DA00_game_sub(char *, Vec *);
+extern f32 func_09C3DA00_game_sub(Unk09D1A060 *, Vec *);
 
 static inline void set_pm1(Obj *o) {
     PMF pm = &C::func_09C85600_game_sub;

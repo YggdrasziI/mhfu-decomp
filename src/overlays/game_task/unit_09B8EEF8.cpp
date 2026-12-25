@@ -1,6 +1,7 @@
 /* unit_09B8EEF8: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8EEF8_game_task.
  */
+#include "unk_ground.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -20,13 +21,13 @@ typedef struct Vec {
 
 extern "C" {
 
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern F2 D_09C061E0_game_task;
 extern f32 D_09C061E8_game_task;
 extern s32 __ptmf_test(f32 *);
 extern void func_09B67B98_game_task(Unk09C18FD0_502C *);
 extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
-extern f32 func_09C3FB70(char *, Vec *, s32);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

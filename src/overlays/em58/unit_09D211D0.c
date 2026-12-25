@@ -1,6 +1,7 @@
 /* unit_09D211D0: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D211D0_em58.
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -27,11 +28,11 @@ typedef struct {
 } Sub;
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern s8 D_09D28E88_em58[4][2];
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern float func_09C3DA00(char *, Vec *);
+extern float func_09C3DA00(Unk09D1A060 *, Vec *);
 
 void func_09D211D0_em58(UnkObj_A *self) {
     Vec pos;

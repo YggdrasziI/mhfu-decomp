@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C58800_game_sub.
  * Owns its pointer-to-member constants (12 bytes each, its .data) at 0x09CE5548.
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -70,12 +71,12 @@ typedef struct Obj {
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D1A060_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern s16 D_09CE54E0_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08865F68(UnkObj_A *arg0, s16 arg1);
 extern void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
-extern f32 func_09C3DA00_game_sub(char *, Vec *);
+extern f32 func_09C3DA00_game_sub(Unk09D1A060 *, Vec *);
 
 void func_09C58800_game_sub(Obj *o) {
     s32 i;

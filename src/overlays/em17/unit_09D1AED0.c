@@ -1,6 +1,7 @@
 /* unit_09D1AED0: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1AED0_em17.
  */
+#include "unk_ground.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 
@@ -34,7 +35,7 @@ extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern UnkRec1D0_A D_09BB89B0[];
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(f32, char *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -46,7 +47,7 @@ extern void func_09C8ABE8(UnkObj_A *, s32, s32, s32, f32, Vec *);
 extern void func_09C79370(UnkObj_A *, u8, u8, f32);
 extern void func_09CB9A60(Vec *, u16, f32);
 extern void func_09C6F220(UnkObj_A *, s32, s32);
-extern u8 func_09C411A8(char *, Vec *);
+extern u8 func_09C411A8(Unk09D1A060 *, Vec *);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09D279D0_em17(UnkObj_A *p, s32 frame, s32 id);

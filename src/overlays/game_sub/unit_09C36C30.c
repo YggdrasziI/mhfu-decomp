@@ -1,6 +1,7 @@
 /* unit_09C36C30: 0x09C36C30-0x09C374D4, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C36C30_game_sub.
  */
+#include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_objects.h"
 
@@ -53,7 +54,7 @@ extern void func_09C37798_game_sub(UnkObj_A *e, Rec *rec, Hit *hit);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
 extern void func_09C344D8_game_sub(Vec *src, void *dst);
 extern u8 func_09C35D88_game_sub(void *seg, Vec *b, Vec *out, f32 *outd, f32 r);
-extern f32 func_09C3DA00_game_sub(void *a, Vec *p);
+extern f32 func_09C3DA00_game_sub(Unk09D1A060 *a, Vec *p);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -108,7 +109,7 @@ static inline void push_axis(f32 *p, f32 *d) {
     }
 }
 
-void func_09C36C30_game_sub(void *arg0, Vec *pos) {
+void func_09C36C30_game_sub(Unk09D1A060 *arg0, Vec *pos) {
     Sphere me;
     Vec push;
     Vec cur;

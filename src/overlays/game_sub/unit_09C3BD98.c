@@ -1,6 +1,7 @@
 /* unit_09C3BD98: 0x09C3BD98-0x09C3BEEC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3BD98_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3BD98_game_sub (game_sub.ovl, ULES01213): segment against plane
  * intersection (VFPU code in asm blocks). Names are hypotheses read from
@@ -58,7 +59,7 @@ static inline f32 vec_dot(Vec *a, Vec *b) {
     return r;
 }
 
-s32 func_09C3BD98_game_sub(void *obj, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out) {
+s32 func_09C3BD98_game_sub(Unk09D1A060 *obj, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out) {
     s32 side;
     f32 d0;
     f32 d1;

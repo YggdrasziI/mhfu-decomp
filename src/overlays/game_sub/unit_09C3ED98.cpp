@@ -1,6 +1,7 @@
 /* unit_09C3ED98: 0x09C3ED98-0x09C3F640, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3ED98_game_sub.
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -73,8 +74,8 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
-extern u8 func_09C3A360_game_sub(char *, f32 *);
-extern Plane **func_09C3B670_game_sub(char *, f32 *);
+extern u8 func_09C3A360_game_sub(Unk09D1A060 *, f32 *);
+extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, f32 *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
 extern s32 func_09C39A20_game_sub(f32, Vec *, Vec *, Vec *, Vec *);
 
@@ -120,7 +121,7 @@ static inline void minpick(f32 *src, Rec *srcid, s8 cnt, f32 *dst, Rec *dstid) {
     }
 }
 
-s32 func_09C3ED98_game_sub(char *arg0, Obj *obj, f32 *pos, Id *out, f32 *outH, f32 *outH2) {
+s32 func_09C3ED98_game_sub(Unk09D1A060 *arg0, Obj *obj, f32 *pos, Id *out, f32 *outH, f32 *outH2) {
     Rec rec158;
     Rec rec150;
     f32 hs[5];

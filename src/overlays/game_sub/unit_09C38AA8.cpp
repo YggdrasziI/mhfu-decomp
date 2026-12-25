@@ -1,6 +1,7 @@
 /* unit_09C38AA8: 0x09C38AA8-0x09C391C8, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C38AA8_game_sub.
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -60,26 +61,6 @@ typedef struct Obj290 {
     char pad7C[0x24];
 } Obj290;
 
-typedef struct Ctx {
-    union {
-        Row rows[1];
-        struct {
-            char pad0[0x228];
-            u8 unk228;
-            s8 cnt;
-            char pad22A[0x2A];
-            s32 unk254;
-            s32 ent[10];
-            s8 sel[0x10];
-            Obj290 obj[10];
-            u8 x0;
-            u8 y0;
-            u8 x1;
-            u8 y1;
-        } s;
-    } u;
-} Ctx;
-
 typedef struct Ctx2 {
     char pad0[0x1E6];
     u16 idx;
@@ -95,16 +76,16 @@ extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 
-extern u8 func_09C3A458_game_sub(Ctx *, Vec *);
+extern u8 func_09C3A458_game_sub(Unk09D1A060 *, Vec *);
 extern u8 func_088DA324(UnkObj_A *, UnkObj_A *);
-extern void func_09C3B4C0_game_sub(Ctx *, Vec *);
-extern s32 *func_09C41690_game_sub(Ctx *, s32, s32);
+extern void func_09C3B4C0_game_sub(Unk09D1A060 *, Vec *);
+extern s32 *func_09C41690_game_sub(Unk09D1A060 *, s32, s32);
 extern void func_09C3C100_game_sub(Buf *, s32);
-extern u8 func_09C3B6C0_game_sub(Ctx *, s32);
-extern u8 func_09C3B728_game_sub(Ctx *, s32, s32);
-extern u8 func_09C3B760_game_sub(Ctx *, Loc *, Buf *, Vec *);
-extern void func_09C3B6F8_game_sub(Ctx *, s32);
-extern s8 func_09C3C1B8_game_sub(Ctx *, Loc *, Vec *, u8 *);
+extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *, s32);
+extern u8 func_09C3B728_game_sub(Unk09D1A060 *, s32, s32);
+extern u8 func_09C3B760_game_sub(Unk09D1A060 *, Loc *, Buf *, Vec *);
+extern void func_09C3B6F8_game_sub(Unk09D1A060 *, s32);
+extern s8 func_09C3C1B8_game_sub(Unk09D1A060 *, Loc *, Vec *, u8 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -248,7 +229,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void func_09C38AA8_game_sub(Ctx *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, Ctx2 *arg4) {
+void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, Ctx2 *arg4) {
     Loc loc;
     Buf buf;
     Vec v;
@@ -274,9 +255,9 @@ void func_09C38AA8_game_sub(Ctx *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, C
     if (func_09C3A458_game_sub(arg0, arg2) == 0) {
         return;
     }
-    arg0->u.s.unk254 = 0;
-    arg0->u.s.unk228 = 0;
-    arg0->u.s.cnt = 0;
+    arg0->unk254 = 0;
+    arg0->unk228 = 0;
+    arg0->unk229 = 0;
     loc.p0 = *arg2;
     loc.p1 = *arg1;
     loc.f = f;
@@ -287,8 +268,8 @@ void func_09C38AA8_game_sub(Ctx *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, C
     loc.dist = vec_dist(&loc.p0, &loc.p1);
     mask = func_088DA324((UnkObj_A *)arg4, (UnkObj_A *)arg4) == 1 ? 0x7FFF : 0xFFFF;
     func_09C3B4C0_game_sub(arg0, arg2);
-    for (i = arg0->u.s.x0; i <= arg0->u.s.x1; i++) {
-        for (j = arg0->u.s.y0; j <= arg0->u.s.y1; j++) {
+    for (i = arg0->unk8D0; i <= arg0->unk8D2; i++) {
+        for (j = arg0->unk8D1; j <= arg0->unk8D3; j++) {
             p = func_09C41690_game_sub(arg0, i, j);
             for (id = *p; id != -1; id = *++p) {
                 func_09C3C100_game_sub(&buf, id);
@@ -302,7 +283,7 @@ void func_09C38AA8_game_sub(Ctx *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, C
                     continue;
                 }
                 if (func_09C3B760_game_sub(arg0, &loc, &buf, pos)) {
-                    arg0->u.s.ent[n] = id;
+                    arg0->unk258[n] = id;
                     n++;
                 }
                 func_09C3B6F8_game_sub(arg0, id);
@@ -315,13 +296,13 @@ void func_09C38AA8_game_sub(Ctx *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, C
         flag = 0;
     }
     k = 0;
-    arg0->u.rows[arg4->idx].r[0].flags = 0;
+    ((Row *)arg0->unk0)[arg4->idx].r[0].flags = 0;
     hit = 0;
-    if (arg0->u.s.cnt != 0) {
-        for (m = 0; m < arg0->u.s.cnt; m++) {
-            o = &arg0->u.s.obj[arg0->u.s.sel[m]];
-            rec = &arg0->u.rows[arg4->idx].r[k];
-            ent = (u8 *)arg0->u.s.ent[arg0->u.s.sel[m]];
+    if (arg0->unk229 != 0) {
+        for (m = 0; m < arg0->unk229; m++) {
+            o = (Obj290 *)&arg0->unk290[arg0->unk280[m]];
+            rec = &((Row *)arg0->unk0)[arg4->idx].r[k];
+            ent = (u8 *)arg0->unk258[arg0->unk280[m]];
             func_09C3C100_game_sub(&buf, (s32)ent);
             {
                 f32 pz = pos->z;
@@ -347,14 +328,14 @@ void func_09C38AA8_game_sub(Ctx *arg0, Vec *arg1, Vec *arg2, f32 f, u16 mask2, C
                 hit = 0;
                 if (k != 1) {
                     km = k - 1;
-                    tmp = arg0->u.rows[arg4->idx].r[0];
-                    arg0->u.rows[arg4->idx].r[0] = arg0->u.rows[arg4->idx].r[km];
-                    arg0->u.rows[arg4->idx].r[km] = tmp;
+                    tmp = ((Row *)arg0->unk0)[arg4->idx].r[0];
+                    ((Row *)arg0->unk0)[arg4->idx].r[0] = ((Row *)arg0->unk0)[arg4->idx].r[km];
+                    ((Row *)arg0->unk0)[arg4->idx].r[km] = tmp;
                 }
             }
             arg4->unk278 |= 1 << (ang >> 11);
         }
-        arg0->u.rows[arg4->idx].r[k].flags = 0;
+        ((Row *)arg0->unk0)[arg4->idx].r[k].flags = 0;
     }
 }
 

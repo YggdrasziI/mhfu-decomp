@@ -1,6 +1,7 @@
 /* unit_09C3BEF0: 0x09C3BEF0-0x09C3C100, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3BEF0_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3BEF0_game_sub: point inside triangle test against the three
  * edge planes (VFPU code in asm blocks). Names are hypotheses read from
@@ -68,7 +69,7 @@ static inline void dot3(Vec *a, Vec *b, f32 *pr) {
     }
 }
 
-s32 func_09C3BEF0_game_sub(void *obj, Vec *p, Vec *tri) {
+s32 func_09C3BEF0_game_sub(Unk09D1A060 *obj, Vec *p, Vec *tri) {
     Vec n;
     Vec e0;
     Vec d0;

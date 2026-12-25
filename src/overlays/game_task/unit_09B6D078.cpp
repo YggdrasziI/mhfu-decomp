@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B6D078_game_task.
  * Owns the pointer(s) to member at 0x09BFE130 (virtual, +0x28).
  */
+#include "unk_ground.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -97,10 +98,10 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern void func_09B67B98_game_task(Obj *);
 extern void func_09B67BB8_game_task(Obj *);
-extern f32 func_09C3FB70(char *, Vec *, Vec *);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 
 static inline void set_step(Obj *o) {
     PMF pm = &Obj::v8;

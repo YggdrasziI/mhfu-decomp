@@ -1,6 +1,7 @@
 /* unit_09C3CF18: 0x09C3CF18-0x09C3D1FC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3CF18_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3CF18_game_sub (game_sub.ovl, ULES01213): computes a point at a
  * given distance from an entry's position along its direction (VFPU code
@@ -119,7 +120,7 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-u8 func_09C3CF18_game_sub(char *obj, Param *p, Vec *out, s8 idx, s8 *done) {
+u8 func_09C3CF18_game_sub(Unk09D1A060 *obj, Param *p, Vec *out, s8 idx, s8 *done) {
     Vec d;
     Vec c;
     Vec b;
@@ -127,7 +128,7 @@ u8 func_09C3CF18_game_sub(char *obj, Param *p, Vec *out, s8 idx, s8 *done) {
     s8 flat;
     Entry *e;
 
-    e = (Entry *)(obj + 0x290 + idx * 0xA0);
+    e = (Entry *)((char *)obj + 0x290 + idx * 0xA0);
     if (e->b91 == 1) {
         if (e->b90 == 0) {
             vec_sub(&e->v70, &e->v60, &b);

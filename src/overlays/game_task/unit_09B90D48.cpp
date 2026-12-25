@@ -7,6 +7,7 @@
  * 8-aligned: 0x09C08760, 0x09C08770, 0x09C08780, 0x09C08790, 0x09C087A0,
  * 0x09C087B0, 0x09C087C0. Names are hypotheses read from the code.
  */
+#include "unk_ground.h"
 #include "unk_sound.h"
 #pragma optimize_for_size off
 
@@ -109,10 +110,10 @@ typedef struct Obj {
 extern "C" {
 
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern s32 func_09B67BE8_game_task(Obj *);
-extern f32 func_09C3FB70(char *, Vec *, Vec *);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

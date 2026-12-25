@@ -1,6 +1,7 @@
 /* unit_09C36AA8: 0x09C36AA8-0x09C36C30, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C36AA8_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C36AA8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -26,7 +27,7 @@ typedef struct {
     f32 r;
 } Sphere;
 
-extern s8 func_09C3A820_game_sub(void *a0, Vec *a, Vec *b, Vec *c, unsigned short flags, f32 r);
+extern s8 func_09C3A820_game_sub(Unk09D1A060 *a0, Vec *a, Vec *b, Vec *c, unsigned short flags, f32 r);
 
 static inline void vec_zero(Vec *dst) {
     asm {
@@ -67,7 +68,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09C36AA8_game_sub(void *a0, f32 *out, Vec *pos, Vec *from) {
+void func_09C36AA8_game_sub(Unk09D1A060 *a0, f32 *out, Vec *pos, Vec *from) {
     Sphere s;
     Vec a;
     Vec b;

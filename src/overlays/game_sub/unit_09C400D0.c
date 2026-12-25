@@ -1,6 +1,7 @@
 /* unit_09C400D0: 0x09C400D0-0x09C403C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C400D0_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C400D0_game_sub (game_sub.ovl, ULES01213): for each plane returned
  * by func_09C3B670_game_sub that faces down (f2C < 0) and contains the x/z
@@ -34,8 +35,8 @@ typedef struct Rec {
     u16 h02;
 } Rec;
 
-extern u8 func_09C3A360_game_sub(void *, Vec *);
-extern Plane **func_09C3B670_game_sub(void *, Vec *);
+extern u8 func_09C3A360_game_sub(Unk09D1A060 *, Vec *);
+extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, Vec *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
 extern s32 func_09C39A20_game_sub(f32, Vec *, Vec *, Vec *, Vec *);
 
@@ -53,7 +54,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-u8 func_09C400D0_game_sub(void *arg0, Vec *pos, f32 *out, Rec *rec) {
+u8 func_09C400D0_game_sub(Unk09D1A060 *arg0, Vec *pos, f32 *out, Rec *rec) {
     Vec p;
     Vec c, b, a;
     Plane **pp;

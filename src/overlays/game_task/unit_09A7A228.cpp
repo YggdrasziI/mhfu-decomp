@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7A228_game_task.
  */
+#include "unk_ground.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* func_09A7A228_game_task: twelve-step state machine on the byte at
@@ -247,7 +248,7 @@ static inline void mtx_rot(Mtx *m, s32 x, s32 y, s32 z) {
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern void func_09A77750_game_task(Obj *, u8);
@@ -256,7 +257,7 @@ extern void func_09A85BD8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
 extern s32 func_09A85200_game_task(Obj *, Vec *, s32, u8);
 extern u8 func_09A872D8_game_task(Obj *);
-extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32 *);
+extern s32 func_09C3E598(Unk09D1A060 *, Obj *, char *, char *, f32 *, char *, s32 *);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_09C60E48(Obj *, s32, u8, Vec *, f32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);

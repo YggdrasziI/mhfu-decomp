@@ -1,6 +1,7 @@
 /* unit_09B8A748: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8A748_game_task.
  */
+#include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -98,13 +99,13 @@ extern Unk089CC438 *D_089CC438;
 extern s16 D_09C050E0_game_task[];
 extern char D_09C04F78_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern void func_09B67620_game_task(Obj *, s32, char *);
 extern void func_09B67B98_game_task(Obj *);
 extern void func_09B67BB8_game_task(Obj *);
 extern void func_09B8B160_game_task(Obj *);
 extern void func_09B8B288_game_task(Obj *, s16);
-extern f32 func_09C3FB70(char *, Vec *, s32);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 extern void func_09C59338(s16, u8, u8, Vec *, f32);
 extern void func_09C6F4B8(Vec *, s32, f32);
 extern void func_09C6F590(UnkObj_A *, Vec *, s32, f32);

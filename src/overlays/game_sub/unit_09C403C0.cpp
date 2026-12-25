@@ -10,6 +10,7 @@
  * constant (kept in a saved register); the cell centre is computed inside
  * the vec_set arguments (evaluated right to left).
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 
 #pragma optimize_for_size off
@@ -52,14 +53,6 @@ typedef struct Attr {
     u8 pad[3];
 } Attr;
 
-typedef struct Obj {
-    char pad0[0x210];
-    Grid *grid;
-    char pad214[4];
-    f32 sx;
-    f32 sz;
-} Obj;
-
 typedef struct Actor {
     char pad0[0x1E8];
     u8 kind;
@@ -69,12 +62,12 @@ extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 
-extern u8 func_09C3A360_game_sub(void *, Vec *);
-extern u8 func_09C3A458_game_sub(void *, Vec *);
-extern Plane **func_09C3B670_game_sub(void *, Vec *);
-extern Plane **func_09C3B620_game_sub(void *, Vec *);
-extern s32 func_09C3BD98_game_sub(void *obj, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
-extern s32 func_09C3BEF0_game_sub(void *obj, Vec *p, Vec *tri);
+extern u8 func_09C3A360_game_sub(Unk09D1A060 *, Vec *);
+extern u8 func_09C3A458_game_sub(Unk09D1A060 *, Vec *);
+extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, Vec *);
+extern Plane **func_09C3B620_game_sub(Unk09D1A060 *, Vec *);
+extern s32 func_09C3BD98_game_sub(Unk09D1A060 *obj, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
+extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *obj, Vec *p, Vec *tri);
 
 static inline void dist3(Vec *a, Vec *b, f32 *pr) {
     asm {
@@ -135,7 +128,7 @@ static inline f32 sqrt_vfpu(f32 x) {
     return r;
 }
 
-s32 func_09C403C0_game_sub(Obj *obj, Actor *act, Vec *p, Vec *q, Vec *out, u16 mask) {
+s32 func_09C403C0_game_sub(Unk09D1A060 *obj, Actor *act, Vec *p, Vec *q, Vec *out, u16 mask) {
     Plane *visited[10];
     Grid *g;
     s32 found;
@@ -170,7 +163,7 @@ s32 func_09C403C0_game_sub(Obj *obj, Actor *act, Vec *p, Vec *q, Vec *out, u16 m
     Tri tri;
     Tri tri2;
 
-    g = obj->grid;
+    g = ((Grid *)obj->unk210);
     found = 0;
     best = vec_dist(p, q);
     if (func_09C3A360_game_sub(obj, p) == 0) {
@@ -189,10 +182,10 @@ s32 func_09C403C0_game_sub(Obj *obj, Actor *act, Vec *p, Vec *q, Vec *out, u16 m
         vec_set(out, q->x, q->y, q->z, 0.0f);
         return 1;
     }
-    x0 = (s32)(p->x * obj->sx);
-    z0 = (s32)(p->z * obj->sz);
-    x1 = (s32)(q->x * obj->sx);
-    z1 = (s32)(q->z * obj->sz);
+    x0 = (s32)(p->x * obj->unk218);
+    z0 = (s32)(p->z * obj->unk21C);
+    x1 = (s32)(q->x * obj->unk218);
+    z1 = (s32)(q->z * obj->unk21C);
     dx = x1 - x0;
     dz = z1 - z0;
     if (dx < 0) {

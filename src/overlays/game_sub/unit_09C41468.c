@@ -1,6 +1,7 @@
 /* unit_09C41468: 0x09C41468-0x09C41690, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C41468_game_sub.
  */
+#include "unk_ground.h"
 
 /*
  * func_09C41468_game_sub: clamp a box (two corners widened by a margin)
@@ -18,7 +19,7 @@ typedef struct {
     u32 nz;
 } Dims;
 
-u8 func_09C41468_game_sub(char *p, f32 *a, f32 *b, Dims *d, f32 r)
+u8 func_09C41468_game_sub(Unk09D1A060 *p, f32 *a, f32 *b, Dims *d, f32 r)
 {
     f32 xlo, xhi, xlim, zlo, zhi, zlim;
 
@@ -62,15 +63,15 @@ u8 func_09C41468_game_sub(char *p, f32 *a, f32 *b, Dims *d, f32 r)
     if (zhi > zlim) {
         zhi = zlim;
     }
-    *(u8 *)(p + 0x8D0) = (s32)(xlo * *(f32 *)(p + 0x218));
-    *(u8 *)(p + 0x8D1) = (s32)(zlo * *(f32 *)(p + 0x21C));
-    *(u8 *)(p + 0x8D2) = (s32)(xhi * *(f32 *)(p + 0x218));
-    *(u8 *)(p + 0x8D3) = (s32)(zhi * *(f32 *)(p + 0x21C));
-    if (*(u8 *)(p + 0x8D2) >= d->nx - 1) {
-        *(u8 *)(p + 0x8D2) = d->nx - 1;
+    p->unk8D0 = (s32)(xlo * p->unk218);
+    p->unk8D1 = (s32)(zlo * p->unk21C);
+    p->unk8D2 = (s32)(xhi * p->unk218);
+    p->unk8D3 = (s32)(zhi * p->unk21C);
+    if (p->unk8D2 >= d->nx - 1) {
+        p->unk8D2 = d->nx - 1;
     }
-    if (*(u8 *)(p + 0x8D3) >= d->nz - 1) {
-        *(u8 *)(p + 0x8D3) = d->nz - 1;
+    if (p->unk8D3 >= d->nz - 1) {
+        p->unk8D3 = d->nz - 1;
     }
     return 1;
 }

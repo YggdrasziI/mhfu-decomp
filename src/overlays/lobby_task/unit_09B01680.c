@@ -3,6 +3,7 @@
  * Particle update: fall and bounce, wait on the ground, fade out.
  * Names are hypotheses read from the code.
  */
+#include "unk_ground.h"
 #include "unk_main.h"
 #pragma optimize_for_size off
 
@@ -56,10 +57,10 @@ typedef struct Obj {
 
 extern Unk08A631A0 *D_08A631A0;
 extern char *D_09CFBBF0;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C2AB58(char *);
-extern f32 func_09C3DA00(char *, Vec *);
+extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define RND() func_088900C4(D_08A631A0, 1)

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A77DF8_game_task.
  */
+#include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_sound.h"
 
@@ -147,7 +148,7 @@ struct VObj {
 extern "C" {
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern s32 func_09A83318_game_task(Obj *, s32, s32, s32);
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern void func_09A85200_game_task(Obj *, V4 *, s32, u8);
@@ -161,7 +162,7 @@ extern void func_09A85BD8_game_task(Obj *);
 extern void func_09A871E8_game_task(Obj *);
 extern u8 func_09A872D8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
-extern s32 func_09C3E598(char *, Obj *, V4 *, u8 *, f32 *, u8 *, s32 *);
+extern s32 func_09C3E598(Unk09D1A060 *, Obj *, V4 *, u8 *, f32 *, u8 *, s32 *);
 extern u8 func_08864408(u8 *, s32, f32);
 extern void func_09C60CA0(Obj *, s32, s32, s32, s32, f32);
 extern void func_09A77750_game_task(Obj *, u8);

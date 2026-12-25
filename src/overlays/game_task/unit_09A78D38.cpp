@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A78D38_game_task.
  */
+#include "unk_ground.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 
@@ -206,7 +207,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
@@ -216,7 +217,7 @@ extern void func_09A85200_game_task(Obj *, Vec *, s32, u8);
 extern void func_088695F4(Unk08A62C7C *, f32 *, Q *);
 extern void func_088738D4(char *, Q *);
 extern u8 func_08864408(float, char *, s32);
-extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32);
+extern s32 func_09C3E598(Unk09D1A060 *, Obj *, char *, char *, f32 *, char *, s32);
 
 void func_09A78D38_game_task(Obj *p) {
     f32 w[3];

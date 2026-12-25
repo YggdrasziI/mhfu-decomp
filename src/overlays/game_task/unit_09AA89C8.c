@@ -1,3 +1,4 @@
+#include "unk_ground.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09AA89C8: 0x09AA89C8-0x09AA8CAC, overlay game_task.ovl (ULES01213)
@@ -144,12 +145,6 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-typedef struct Point {
-    u16 flags;
-    Vec *pos;
-    s32 pad8;
-} Point;
-
 typedef struct Obj {
     char pad0[0x1E6];
     u16 f1E6;
@@ -161,7 +156,7 @@ typedef struct Obj {
     u16 f320;
 } Obj;
 
-extern Point (*D_09D1A060)[11];
+extern Unk09D1A060 *D_09D1A060;
 
 extern u8 func_08865BAC(UnkObj_A *);
 
@@ -189,12 +184,12 @@ s8 func_09AA89C8_game_task(Obj *p) {
     }
     if (p->f278 != 0) {
         for (i = 0; i < 10; i++) {
-            k = D_09D1A060[p->f1E6][i].flags;
+            k = D_09D1A060->unk0[p->f1E6][i].unk0;
             if (k == 0) {
                 break;
             }
-            vec_from_xz(&d, D_09D1A060[p->f1E6][i].pos->x,
-                        D_09D1A060[p->f1E6][i].pos->z, 0.0f, 0.0f);
+            vec_from_xz(&d, ((Vec *)D_09D1A060->unk0[p->f1E6][i].unk4)->x,
+                        ((Vec *)D_09D1A060->unk0[p->f1E6][i].unk4)->z, 0.0f, 0.0f);
             a = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f);
             if ((k & 2) && (p->f278 & 0xE0000007)) {
                 t = a - 0x4000;

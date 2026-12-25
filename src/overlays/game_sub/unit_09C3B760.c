@@ -1,6 +1,7 @@
 /* unit_09C3B760: 0x09C3B760-0x09C3B7D0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3B760_game_sub.
  */
+#include "unk_ground.h"
 
 /* unit_09C3B760: overlay game_sub.ovl (ULES01213)
  * func_09C3B760_game_sub: when the flag at 0x2A is clear or the point's y is
@@ -13,9 +14,9 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern u8 func_09C3B7D0_game_sub(void *o, void *s, void *buf);
+extern u8 func_09C3B7D0_game_sub(Unk09D1A060 *o, void *s, void *buf);
 
-u8 func_09C3B760_game_sub(void *o, char *s, char *buf, char *pos)
+u8 func_09C3B760_game_sub(Unk09D1A060 *o, char *s, char *buf, char *pos)
 {
     f32 y;
 

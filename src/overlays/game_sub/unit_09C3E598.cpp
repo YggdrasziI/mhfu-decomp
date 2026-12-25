@@ -1,6 +1,7 @@
 /* unit_09C3E598: 0x09C3E598-0x09C3ED98, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3E598_game_sub.
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -70,8 +71,8 @@ extern Unk089CC438 *D_089CC438;
 extern Area D_09CDEF40_game_sub[];
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern u8 func_09C3A360_game_sub(void *, Vec *);
-extern Plane **func_09C3B670_game_sub(void *, Vec *);
+extern u8 func_09C3A360_game_sub(Unk09D1A060 *, Vec *);
+extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, Vec *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
 extern s32 func_09C39A20_game_sub(f32, Vec *, Vec *, Vec *, Vec *);
 
@@ -93,7 +94,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-extern "C" s32 func_09C3E598_game_sub(void *arg0, char *obj, Vec *pos, Hdr *out, f32 *outH,
+extern "C" s32 func_09C3E598_game_sub(Unk09D1A060 *arg0, char *obj, Vec *pos, Hdr *out, f32 *outH,
                                       s32 *outW, s32 *outN) {
     f32 hs[5];
     Rec recs[5];

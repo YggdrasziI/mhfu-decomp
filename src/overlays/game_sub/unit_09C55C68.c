@@ -4,6 +4,7 @@
  * The table row is computed again in the loop through the inline row(): with
  * propagation off the compiler steps the first address and keeps a copy.
  */
+#include "unk_ground.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
@@ -18,15 +19,15 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09D1A060_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern u8 func_08864348(float, char *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-static inline char *row(char *table, s32 k) {
-    return table + k * 0x84;
+static inline char *row(Unk09D1A060 *table, s32 k) {
+    return (char *)table + k * 0x84;
 }
 
 s32 func_09C55C68_game_sub(char *arg0, s32 arg1, s32 arg2) {
@@ -46,7 +47,7 @@ s32 func_09C55C68_game_sub(char *arg0, s32 arg1, s32 arg2) {
             k = *(u16 *)(arg0 + 0x1E6);
             if (k == D_089CC438->unk28) {
                 if (*(s32 *)(arg0 + 0x278) & 0xE0000007) {
-                    p = D_09D1A060_game_sub + k * 0x84;
+                    p = (char *)D_09D1A060_game_sub + k * 0x84;
                     i = 0;
                     off = 0;
                     do {

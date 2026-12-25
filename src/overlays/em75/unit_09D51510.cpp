@@ -1,6 +1,7 @@
 /* unit_09D51510: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D51510_em75.
  */
+#include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
@@ -32,7 +33,7 @@ extern s8 D_089AA1C8[];
 extern s8 D_089AB79C[];
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C121B0 *D_09C121B0;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern F2 D_09D625E0_em75;
 extern f32 D_09D625E8_em75;
 extern s32 __ptmf_test(f32 *);
@@ -40,7 +41,7 @@ extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern f32 func_09C3FB70(char *, Vec *, s32);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 extern void func_09C9BB28(Vec *, s32, f32, s32);
 extern void func_09D518D8_em75(char *p, Vec *out, char *m, s32 t);
 

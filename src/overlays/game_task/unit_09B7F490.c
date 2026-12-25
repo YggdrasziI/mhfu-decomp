@@ -1,6 +1,7 @@
 /* unit_09B7F490: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B7F490_game_task.
  */
+#include "unk_ground.h"
 #include "unk_main.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
@@ -26,7 +27,7 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern f32 D_09C015E8_game_task[];
 extern s8 D_089AA1C8[];
@@ -37,7 +38,7 @@ extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 extern void func_09B63F60_game_task(Unk09C18FD0 *, char *, Vec *, s32, s32, s32, s32);
 extern void func_09B73670_game_task(char *, UnkObj_A *, s32, s32, Vec *, u16, u16);
-extern f32 func_09C3FB70(char *, Vec *, Vec *);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C5B9C8(Vec *, s32, s32, f32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern void func_09C752D0(Vec *, s32, f32);

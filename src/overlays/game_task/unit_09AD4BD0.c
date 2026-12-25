@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD4BD0_game_task.
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 
 /* func_09AD4BD0_game_task (game_task.ovl, ULES01213): adds the velocity at
@@ -16,8 +17,8 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern char *D_09D1A060;
-extern f32 func_09C3DA00(void *, Vec *);
+extern Unk09D1A060 *D_09D1A060;
+extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 
 s32 func_09AD4BD0_game_task(UnkObj_A *o) {
     f32 h;

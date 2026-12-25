@@ -2,14 +2,15 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_ground.h"
 #include "unk_camera.h"
 
 typedef int s32;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_09D1A060;
-extern s32 func_09C3DE10(char *, char *, char *, char *);
-extern float func_09C3DA00(char *, char *);
+extern Unk09D1A060 *D_09D1A060;
+extern s32 func_09C3DE10(Unk09D1A060 *, char *, char *, char *);
+extern float func_09C3DA00(Unk09D1A060 *, char *);
 
 float func_0888D1BC(char *arg0) {
     char buf[0x10];

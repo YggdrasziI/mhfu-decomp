@@ -6,6 +6,7 @@
  * base_id: found by search, a matching device, not evidence of the
  * original source.
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma opt_dead_assignments off
@@ -134,7 +135,7 @@ struct VObj {
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern s8 D_089AA1C8[];
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -144,7 +145,7 @@ extern s32 func_0884FB38(Unk089CC438 *, s32);
 extern void func_08865A9C(VObj *, s32);
 extern void func_08865F24(VObj *, Vec *, s16);
 extern s32 func_08866284(VObj *);
-extern s32 func_09C400D0(char *a0, char *pos, char *out, char *rec);
+extern s32 func_09C400D0(Unk09D1A060 *a0, char *pos, char *out, char *rec);
 extern s32 func_09AC9810_game_task(VObj *p);
 extern s32 func_09AC7908_game_task(VObj *p, s32 *out);
 extern void func_09AC9A20_game_task(VObj *p);

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AA8CB0_game_task.
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 
 /* func_09AA8CB0_game_task (game_task.ovl, ULES01213)
@@ -104,9 +105,9 @@ typedef struct SVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) SVec;
 
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 
-extern s32 func_09C3F640(char *, UnkObj_A *, Vec *, float *);
+extern s32 func_09C3F640(Unk09D1A060 *, UnkObj_A *, Vec *, float *);
 
 s32 func_09AA8CB0_game_task(UnkObj_A *o, f32 *dst, f32 dist, f32 lo, f32 range) {
     f32 h;

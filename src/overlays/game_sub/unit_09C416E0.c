@@ -1,6 +1,7 @@
 /* unit_09C416E0: 0x09C416E0-0x09C41B00, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C416E0_game_sub.
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -59,7 +60,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk089CC438 *D_089CC438;
-extern s32 D_09D1A060_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C38988_game_sub(Obj *o, s32 k, Sphere *out);
@@ -68,8 +69,8 @@ extern void func_09C41D10_game_sub(Mtx *m);
 extern void func_09C41C60_game_sub(Mtx *dst, Mtx *src, f32 a);
 extern void func_09C41BB0_game_sub(Mtx *dst, Mtx *src, f32 a);
 extern void func_09C41B00_game_sub(Mtx *dst, Mtx *src, f32 a);
-extern void func_09C391C8_game_sub(void *obj, Vec *from, Vec *pos, f32 radius, u16 mask, Obj *ctx);
-extern void func_09C38AA8_game_sub(void *obj, Vec *from, Vec *pos, f32 radius, u16 mask, Obj *ctx);
+extern void func_09C391C8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, Obj *ctx);
+extern void func_09C38AA8_game_sub(Unk09D1A060 *obj, Vec *from, Vec *pos, f32 radius, u16 mask, Obj *ctx);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -191,7 +192,7 @@ void func_09C416E0_game_sub(Obj *o, s32 keep) {
         if ((s32)((D_089CC438->unk6AF14 & 2) != 0) == 1) {
             mask |= 0x4000;
         }
-        func_09C391C8_game_sub((void *)D_09D1A060_game_sub, &from, &pos, r, mask, o);
+        func_09C391C8_game_sub(D_09D1A060_game_sub, &from, &pos, r, mask, o);
     } else {
         if (o->type == 0xC) {
             v = o->unk29A;
@@ -208,6 +209,6 @@ void func_09C416E0_game_sub(Obj *o, s32 keep) {
         if ((s32)((D_089CC438->unk6AF14 & 2) != 0) == 1) {
             mask |= 0x4000;
         }
-        func_09C38AA8_game_sub((void *)D_09D1A060_game_sub, &from, &pos, r, mask, o);
+        func_09C38AA8_game_sub(D_09D1A060_game_sub, &from, &pos, r, mask, o);
     }
 }

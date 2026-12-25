@@ -5,17 +5,13 @@
 /* func_09C3B6F8_game_sub: append a word to a 10-entry list at 0x22C,
  * count at 0x254. */
 
+#include "unk_ground.h"
+
 typedef int s32;
 
-typedef struct {
-    char pad0[0x22C];
-    s32 ent[10];
-    s32 n;
-} Obj09C3B6F8;
-
-void func_09C3B6F8_game_sub(Obj09C3B6F8 *p, s32 v) {
-    if (p->n < 10) {
-        p->ent[p->n] = v;
-        p->n++;
+void func_09C3B6F8_game_sub(Unk09D1A060 *p, s32 v) {
+    if (p->unk254 < 10) {
+        p->unk22C[p->unk254] = v;
+        p->unk254++;
     }
 }

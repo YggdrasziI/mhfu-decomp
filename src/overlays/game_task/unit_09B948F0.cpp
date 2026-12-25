@@ -8,6 +8,7 @@
  * each, 8-aligned).
  * Names are hypotheses read from the code.
  */
+#include "unk_ground.h"
 #include "unk_files.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -126,7 +127,7 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern Unk09D19760 *D_09D19760;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk089CC438 *D_089CC438;
@@ -178,7 +179,7 @@ extern void func_09B9A4E8_game_task(Obj *, Part *);
 extern void func_09B9A630_game_task(Obj *, Part *);
 extern void func_09B9A838_game_task(Obj *, Part *);
 extern void func_09B9A910_game_task(Obj *);
-extern f32 func_09C3FB70(char *, Vec *, s32);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 extern void func_09C9BB28(Vec *, s32, f32, s32);
 extern void func_09C9BC10(Vec *, Vec *, s32, f32, s32);
 extern void func_09C9BE08(Vec *, u16, u16, s32, f32, s32);

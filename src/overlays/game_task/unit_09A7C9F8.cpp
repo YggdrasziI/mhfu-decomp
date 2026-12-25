@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7C9F8_game_task.
  */
+#include "unk_ground.h"
 
 /* func_09A7C9F8_game_task: state machine on the byte at +0x120C (jump
  * table jtbl_09C0C600_game_task, 8 words, owned by this function). State 2
@@ -168,14 +169,14 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern void func_09A77750_game_task(Obj *, u8);
 extern s32 func_09A85200_game_task(Obj *, Vec *, s32, u8);
 extern u8 func_09A872D8_game_task(Obj *);
 extern void func_09A85718_game_task(Obj *);
-extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32 *);
+extern s32 func_09C3E598(Unk09D1A060 *, Obj *, char *, char *, f32 *, char *, s32 *);
 extern u8 func_08864408(float, char *, s32);
 
 s32 func_09A7C9F8_game_task(Obj *o) {

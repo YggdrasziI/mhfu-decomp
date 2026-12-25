@@ -7,6 +7,7 @@
  * lies in one whose material entry has flag bit 4 set. C++ for the virtual
  * call through D_09A4F060. Names are hypotheses read from the code.
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 
 #pragma optimize_for_size off
@@ -31,9 +32,9 @@ typedef struct Plane {
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09D1A060_game_sub;
-extern u8 func_09C3A360_game_sub(void *, Vec *);
-extern Plane **func_09C3B670_game_sub(void *, Vec *);
+extern Unk09D1A060 *D_09D1A060_game_sub;
+extern u8 func_09C3A360_game_sub(Unk09D1A060 *, Vec *);
+extern Plane **func_09C3B670_game_sub(Unk09D1A060 *, Vec *);
 extern f32 func_09C3A220_game_sub(Vec *, Vec *, Vec *);
 extern s32 func_09C39A20_game_sub(f32, Vec *, Vec *, Vec *, Vec *);
 
@@ -51,7 +52,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-s32 func_09C411A8_game_sub(void *arg0, Vec *pos) {
+s32 func_09C411A8_game_sub(Unk09D1A060 *arg0, Vec *pos) {
     Vec p;
     Vec c, b, a;
     Plane **pp;

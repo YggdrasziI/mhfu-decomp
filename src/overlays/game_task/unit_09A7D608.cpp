@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A7D608_game_task.
  */
+#include "unk_ground.h"
 
 /* func_09A7D608_game_task: places the object 160 units in front of its
  * parent (+0x1214) along the parent angle + 0x5000, by a VFPU rotation,
@@ -165,12 +166,12 @@ struct Obj {
 
 extern "C" {
 
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 
 extern void func_09A75930_game_task(Obj *, s32, s32, s32);
 extern void func_09A77750_game_task(Obj *, u8);
 extern void func_09A85718_game_task(Obj *);
-extern s32 func_09C3E598(char *, Obj *, char *, char *, f32 *, char *, s32 *);
+extern s32 func_09C3E598(Unk09D1A060 *, Obj *, char *, char *, f32 *, char *, s32 *);
 
 void func_09A7D608_game_task(Obj *o) {
     s32 n;

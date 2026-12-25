@@ -1,4 +1,5 @@
 /* func_09D1E468_em14 (em14.ovl, ULES01213) */
+#include "unk_ground.h"
 #include "unk_quest.h"
 #include "unk_game.h"
 #include "unk_objects.h"
@@ -13,7 +14,7 @@ typedef float f32;
 
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern u16 D_09CE4808[];
 extern void func_09AD0FA8(UnkObj_A *p);
 extern void func_09AC73B0(UnkObj_A *, s32);
@@ -29,7 +30,7 @@ extern void func_09AD0918(UnkObj_A *p);
 extern void func_09AD3C70(UnkObj_A *p);
 extern void func_09AD7F48(UnkObj_A *p, s32 a);
 extern u8 func_08865BAC(UnkObj_A *);
-extern float func_09C3DA00(char *, char *);
+extern float func_09C3DA00(Unk09D1A060 *, char *);
 extern void func_09D1E9C0_em14(UnkObj_A *arg0, s32 arg1, u8 arg2);
 extern void func_09D1EB38_em14(UnkObj_A *arg0, s32 arg1, u8 arg2);
 extern void func_09D1EE08_em14(UnkObj_A *arg0, s32 arg1, u8 arg2);

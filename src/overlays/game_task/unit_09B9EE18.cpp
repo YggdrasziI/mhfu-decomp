@@ -3,6 +3,7 @@
  * Owns two pointers to virtual members {0, 0x28, 0} (C::v8), 12 bytes each,
  * 8-aligned: 0x09C0B8A8 and 0x09C0B8B8.
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -82,11 +83,11 @@ extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern s32 func_09B52158_game_task(char *);
 extern void func_09B9F548_game_task(Obj *, UnkObj_A *);
 extern void func_09B9F6D0_game_task(Obj *);
-extern f32 func_09C3FB70(char *, Vec *, Vec *);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09AAD3B0_game_task(void *v, f32 f, char *owner, s32 kind);
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 

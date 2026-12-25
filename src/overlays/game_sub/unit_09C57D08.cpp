@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C57D08_game_sub.
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -82,7 +83,7 @@ extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09D1A060_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 extern f32 D_09CE54F0_game_sub[];
 
 extern void func_08862354(Mtx *, char *);
@@ -91,7 +92,7 @@ extern void func_088629DC(char *, s32, u8, u8, u8);
 extern void func_0886171C(char *, s32, char *, s32);
 extern char *func_08865F68(UnkObj_A *arg0, s32 arg1);
 extern u8 func_088DAC58(UnkObj_A *);
-extern f32 func_09C3DA00_game_sub(void *a, Vec *p);
+extern f32 func_09C3DA00_game_sub(Unk09D1A060 *a, Vec *p);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

@@ -1,3 +1,4 @@
+#include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_files.h"
 #include "unk_sound.h"
@@ -99,7 +100,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern s8 D_089AA1C8[];
 extern Vec D_09D62380_em75;
 extern char D_09D62390_em75[];
@@ -121,7 +122,7 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
-extern u8 func_09C3E040(char *, Vec *, Vec *, Vec *);
+extern u8 func_09C3E040(Unk09D1A060 *, Vec *, Vec *, Vec *);
 extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);

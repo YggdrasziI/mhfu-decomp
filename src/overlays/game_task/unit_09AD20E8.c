@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AD20E8_game_task.
  */
+#include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_player.h"
 
@@ -71,13 +72,13 @@ typedef struct Obj {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern Unk089CC438 *D_089CC438;
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Ent D_09BC7E90_game_task[];
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern s32 func_09C3E2D0(char *, Vec *, Pt *, Vec *, u16);
+extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Pt *, Vec *, u16);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {

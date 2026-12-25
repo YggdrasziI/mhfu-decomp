@@ -1,6 +1,7 @@
 /* unit_09C3D920: 0x09C3D920-0x09C3D9FC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C3D920_game_sub.
  */
+#include "unk_ground.h"
 
 /* func_09C3D920_game_sub: once the counter reaches 0x1500 (wrapping to 0 at
  * 0x4000), lowers the point at p + 0x200 by 0.4 * counter / 10000 and writes
@@ -22,7 +23,7 @@ typedef struct {
     f32 x, y, z;
 } Pos;
 
-s32 func_09C3D920_game_sub(void *unused, f32 *out, Plane *pl, Pos *pos, s32 *cnt) {
+s32 func_09C3D920_game_sub(Unk09D1A060 *unused, f32 *out, Plane *pl, Pos *pos, s32 *cnt) {
     f32 num, den;
 
     if (*cnt < 0x1500) {

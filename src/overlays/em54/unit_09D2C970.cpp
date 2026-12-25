@@ -1,6 +1,7 @@
 /* unit_09D2C970: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D2C970_em54.
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -42,11 +43,11 @@ struct Obj {
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
-extern u8 func_09C411A8(char *, Vec *);
+extern u8 func_09C411A8(Unk09D1A060 *, Vec *);
 extern void func_09ACB940(char *, s32, s32, s32);
 extern void func_09ACD390(char *, s32, Vec *, f32);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);

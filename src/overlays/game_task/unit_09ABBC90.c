@@ -3,6 +3,7 @@
  * The id is passed to conv_id twice, as a u32 copy and as the u16 itself: with
  * one variable the two saved registers (s2/s5) are swapped.
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 #pragma opt_rebuildconditionals off
@@ -75,7 +76,7 @@ typedef struct Obj {
 #include "unk_records.h"
 
 extern Unk09A4F060 *D_09A4F060;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 extern u16 D_09CE5008[];
@@ -84,7 +85,7 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 
 extern char *func_09AC32C8_game_task(Obj *, u8);
 extern Hdr *func_09AD1BB8_game_task(Obj *, char *, s32);
-extern s32 func_09C3E2D0(char *, Vec *, Vec *, Vec *, u16);
+extern s32 func_09C3E2D0(Unk09D1A060 *, Vec *, Vec *, Vec *, u16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

@@ -1,6 +1,7 @@
 /* unit_09C725B8: 0x09C725B8-0x09C72700, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C725B8_game_sub.
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -26,9 +27,9 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern s8 D_09CD3278_game_sub[];
 extern s16 D_09CEB0F8_game_sub[];
-extern s32 D_09D1A060_game_sub;
+extern Unk09D1A060 *D_09D1A060_game_sub;
 
-s32 func_09C397D8_game_sub(s32, f32 *, Vec *);
+s32 func_09C397D8_game_sub(Unk09D1A060 *, f32 *, Vec *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {

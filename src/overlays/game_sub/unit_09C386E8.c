@@ -9,6 +9,8 @@
  * registers in the second block).
  */
 
+#include "unk_ground.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -26,15 +28,9 @@ typedef struct {
     s32 off1C;  /* 0x1C */
 } Hdr;
 
-typedef struct {
-    char pad[0x210];
-    Hdr *hdr[2];    /* 0x210 */
-    f32 inv[2][2];  /* 0x218 */
-} Obj;
-
 extern char *func_088B89B0(char *, s32);
 
-void func_09C386E8_game_sub(Obj *o, char *src) {
+void func_09C386E8_game_sub(Unk09D1A060 *o, char *src) {
     Hdr *h;
     s32 *t;
     s32 *q;
@@ -44,8 +40,8 @@ void func_09C386E8_game_sub(Obj *o, char *src) {
     u32 j1;
     char *res;
 
-    o->hdr[0] = 0;
-    o->hdr[1] = 0;
+    o->unk210 = 0;
+    o->unk214 = 0;
     res = func_088B89B0(src, 0);
     if (res != 0) {
         h = (Hdr *)(res + 8);
@@ -61,9 +57,9 @@ void func_09C386E8_game_sub(Obj *o, char *src) {
         }
         h->off18 = (s32)((char *)h + h->off18);
         h->off1C = (s32)((char *)h + h->off1C);
-        o->hdr[0] = h;
-        o->inv[0][0] = 1.0f / (f32)h->w;
-        o->inv[0][1] = 1.0f / (f32)h->h;
+        o->unk210 = (Unk09D1A060_210 *)h;
+        o->unk218 = 1.0f / (f32)h->w;
+        o->unk21C = 1.0f / (f32)h->h;
     }
     res = func_088B89B0(src, 1);
     if (res != 0) {
@@ -80,8 +76,8 @@ void func_09C386E8_game_sub(Obj *o, char *src) {
         }
         h->off18 = (s32)((char *)h + h->off18);
         h->off1C = (s32)((char *)h + h->off1C);
-        o->hdr[1] = h;
-        o->inv[1][0] = 1.0f / (f32)h->w;
-        o->inv[1][1] = 1.0f / (f32)h->h;
+        o->unk214 = (Unk09D1A060_210 *)h;
+        o->unk220 = 1.0f / (f32)h->w;
+        o->unk224 = 1.0f / (f32)h->h;
     }
 }

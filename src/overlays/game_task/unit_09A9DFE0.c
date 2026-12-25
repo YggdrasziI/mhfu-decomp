@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A9DFE0_game_task.
  */
+#include "unk_ground.h"
 #include "unk_objects.h"
 
 typedef int s32;
@@ -30,9 +31,9 @@ static inline void vec_tfm3(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern s32 func_09C3F640(char *, UnkObj_A *, Vec *, float *);
+extern s32 func_09C3F640(Unk09D1A060 *, UnkObj_A *, Vec *, float *);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 

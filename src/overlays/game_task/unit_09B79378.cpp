@@ -1,3 +1,4 @@
+#include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_sound.h"
 #include "unk_main.h"
@@ -140,7 +141,7 @@ struct Obj {
 extern "C" {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk08A62D8C *D_08A62D8C;
@@ -174,10 +175,10 @@ extern void func_09B7EEF8_game_task(Obj *);
 extern void func_09B7F360_game_task(Obj *, Part *);
 extern void func_09B7F490_game_task(Obj *, s32, Vec *);
 extern void func_09B80928_game_task(Obj *, Vec *);
-extern s32 func_09C397D8(char *, f32 *, Vec *);
-extern f32 func_09C3DA00(char *, Vec *);
-extern u8 func_09C3E040(char *, Vec *, Vec *, Vec *);
-extern f32 func_09C3FB70(char *, Vec *, s32);
+extern s32 func_09C397D8(Unk09D1A060 *, f32 *, Vec *);
+extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
+extern u8 func_09C3E040(Unk09D1A060 *, Vec *, Vec *, Vec *);
+extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 extern void func_09C5B9C8(Vec *, s32, s32, f32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern void func_09C7F280(Owner *, s16, s32, s32);

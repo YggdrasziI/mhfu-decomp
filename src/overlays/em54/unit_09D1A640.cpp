@@ -1,3 +1,4 @@
+#include "unk_ground.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
@@ -98,7 +99,7 @@ extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 extern s32 D_09D34D60_em54[];
 extern char D_09D34E80_em54[];
 extern s8 D_09D34E88_em54[];
@@ -107,7 +108,7 @@ extern Vec D_09D35090_em54;
 extern s16 D_09D350A0_em54[];
 extern f32 D_09D350B0_em54[];
 extern Node *func_09B66C68(Unk09C18FD0 *);
-extern f32 func_09C3DA00(char *, Vec *);
+extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern void func_09B674C0(Obj *, UnkObj_A *, s32, char *);
 extern void func_09B671B8(Obj *);

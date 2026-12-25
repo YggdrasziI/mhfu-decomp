@@ -8,6 +8,7 @@
  * C++ for the virtual call through D_09A4F060. Names are hypotheses read
  * from the code.
  */
+#include "unk_ground.h"
 #include "unk_stage.h"
 
 #pragma optimize_for_size off
@@ -38,26 +39,16 @@ typedef struct Flags {
     char pad1[3];
 } Flags;
 
-typedef struct Obj {
-    char pad0[0x254];
-    s32 w254;
-    char pad258[0x8D0 - 0x258];
-    u8 x0;
-    u8 y0;
-    u8 x1;
-    u8 y1;
-} Obj;
-
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 
-extern u8 func_09C41460_game_sub(Obj *o, Vec *a, Vec *b, f32 r);
-extern PackedTri **func_09C416B8_game_sub(Obj *o, s32 x, s32 y);
-extern u8 func_09C3B6C0_game_sub(Obj *o, PackedTri *e);
-extern void func_09C3B6F8_game_sub(Obj *o, PackedTri *e);
-extern s32 func_09C3BD98_game_sub(Obj *o, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
-extern s32 func_09C3BEF0_game_sub(Obj *o, Vec *p, Vec *tri);
+extern u8 func_09C41460_game_sub(Unk09D1A060 *o, Vec *a, Vec *b, f32 r);
+extern PackedTri **func_09C416B8_game_sub(Unk09D1A060 *o, s32 x, s32 y);
+extern u8 func_09C3B6C0_game_sub(Unk09D1A060 *o, PackedTri *e);
+extern void func_09C3B6F8_game_sub(Unk09D1A060 *o, PackedTri *e);
+extern s32 func_09C3BD98_game_sub(Unk09D1A060 *o, Vec *p0, Vec *p1, Vec *n, Vec *pt, Vec *out);
+extern s32 func_09C3BEF0_game_sub(Unk09D1A060 *o, Vec *p, Vec *tri);
 
 }
 
@@ -79,7 +70,7 @@ static inline void vec3_load(f32 *src, Vec *dst) {
     }
 }
 
-extern "C" u8 func_09C3E040_game_sub(Obj *o, Vec *to, Vec *from, Vec *out) {
+extern "C" u8 func_09C3E040_game_sub(Unk09D1A060 *o, Vec *to, Vec *from, Vec *out) {
     s32 found;
     s32 x;
     s32 y;
@@ -93,11 +84,11 @@ extern "C" u8 func_09C3E040_game_sub(Obj *o, Vec *to, Vec *from, Vec *out) {
         return 0;
     }
     vec_copy(out, from);
-    o->w254 = 0;
+    o->unk254 = 0;
     found = 0;
     flags = (Flags *)D_09A4F060->unk0->vfunc_28()->unkC;
-    for (x = o->x0; x <= o->x1; x++) {
-        for (y = o->y0; y <= o->y1; y++) {
+    for (x = o->unk8D0; x <= o->unk8D2; x++) {
+        for (y = o->unk8D1; y <= o->unk8D3; y++) {
             list = func_09C416B8_game_sub(o, x, y);
             for (e = *list; (u32)e != 0xFFFFFFFF; e = *++list) {
                 if (func_09C3B6C0_game_sub(o, e) != 1) {

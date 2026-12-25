@@ -1,6 +1,7 @@
 /* unit_09D1DD40: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1DD40_em15.
  */
+#include "unk_ground.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
@@ -44,10 +45,10 @@ extern void func_08865A9C(char *, s32);
 extern void func_08865E40(char *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8(char *, u8, Vec *, s32);
-extern s32 func_09C400D0(char *a0, char *pos, f32 *out, void *rec);
+extern s32 func_09C400D0(Unk09D1A060 *a0, char *pos, f32 *out, void *rec);
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern char *D_09D1A060;
+extern Unk09D1A060 *D_09D1A060;
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
