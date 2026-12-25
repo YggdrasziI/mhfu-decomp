@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF83E8_lobby_task.
  * Draws the model scaled by +0x4C and turned about Y by the angle at +0x44.
  */
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -32,7 +33,7 @@ typedef struct Obj {
 } Obj;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -120,5 +121,5 @@ void func_09AF83E8_lobby_task(Obj *o) {
     if (o->b48 == 1) {
         n += 2;
     }
-    func_0886171C(o->mdl, 0, o->unk30, (u8)n);
+    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->unk30, (u8)n);
 }

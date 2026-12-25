@@ -68,9 +68,9 @@ extern Vec D_09B07B90_lobby_task;
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865044(char *, f32 *, s32, Vec *, Vec *, Vec *);
 extern void func_08862354(f32 *, char *);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_088D168C(Unk09A652A0 *);
 
 void func_09AA9910_lobby_task(Obj *o) {
@@ -112,14 +112,14 @@ void func_09AA9910_lobby_task(Obj *o) {
             vec_set(&pos, -8.0f, -1.0f, 0.0f, 0.0f);
             k = 0x12;
             func_08865044((char *)o, mtx, k, &pos, &rot, &scale);
-            func_088629DC(mdl, id, 0xFF, 0xFF, 0xFF);
+            func_088629DC((UnkObj_A_50 *)mdl, id, 0xFF, 0xFF, 0xFF);
             func_08862354(mtx, mdl + 0x10);
-            func_0886171C(mdl, 0, tex, (u8)id);
+            func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)id);
             bone = 0xE;
             id = 0xC;
             vec_set(&rot, 0.0f, 0.5f, 0.0f, 0.0f);
             vec_set(&pos, 8.0f, -1.0f, 0.0f, 0.0f);
-            func_088629DC(mdl, id, 0xFF, 0xFF, 0xFF);
+            func_088629DC((UnkObj_A_50 *)mdl, id, 0xFF, 0xFF, 0xFF);
             break;
         }
         break;
@@ -176,16 +176,16 @@ void func_09AA9910_lobby_task(Obj *o) {
             mdl = D_09A4F060->unk0->unk1D0;
             tex = D_09A4F060->unk0->unk70;
         } else {
-            mdl = D_09D19760->unk19040[0];
-            tex = D_09D19760->unk19460[0];
+            mdl = (char *)&D_09D19760->unk19040[0];
+            tex = (char *)&D_09D19760->unk19460[0];
         }
         func_08865044((char *)o, mtx, bone, &pos, &rot, &scale);
         func_08862354(mtx, mdl + 0x10);
         if (tint == 1) {
-            func_08862800(mdl, id, col.c.r, col.c.g, col.c.b);
-            func_088629DC(mdl, id, col.c.r, col.c.g, col.c.b);
+            func_08862800((UnkObj_A_50 *)mdl, id, col.c.r, col.c.g, col.c.b);
+            func_088629DC((UnkObj_A_50 *)mdl, id, col.c.r, col.c.g, col.c.b);
         }
-        func_0886171C(mdl, 0, tex, (u8)id);
+        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)id);
     }
     *D_089CC000++ = 0x17000001;
 }

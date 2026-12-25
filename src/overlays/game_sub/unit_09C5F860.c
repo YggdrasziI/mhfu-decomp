@@ -74,12 +74,12 @@ extern u8 D_09CD338A_game_sub[];
 extern void func_09C60B50_game_sub(Obj *o, Vec *v, s16 sel);
 extern void func_09C60728_game_sub(Unk09D19760_19030_0 *o, Mtx *m, s16 sel);
 extern void func_09C5FF10_game_sub(Mtx *m, Vec *x, Vec *y);
-extern void func_088641C0(char *);
-extern void func_08862D34(char *, u16, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
+extern void func_088641C0(UnkObj_A_80 *);
+extern void func_08862D34(UnkObj_A_50 *, u16, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
-extern void func_0886477C(char *, char *, char *, s32);
+extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
@@ -206,8 +206,8 @@ void func_09C5F860_game_sub(Obj *o, Arg *arg) {
     s32 j;
 
     k = 1;
-    base = *(char **)(o->base.unk34 + 0x110);
-    n = *(s32 *)(o->base.unk34 + 0x124);
+    base = *(char **)((char *)o->base.unk34 + 0x110);
+    n = *(s32 *)((char *)o->base.unk34 + 0x124);
     func_09C60B50_game_sub(o, &v, arg->sel);
     func_09C60728_game_sub((Unk09D19760_19030_0 *)o, &m, arg->sel);
     vec_xform(&m, &v, &v);

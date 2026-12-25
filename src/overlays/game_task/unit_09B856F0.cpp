@@ -28,10 +28,10 @@ extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760;
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, char *);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -149,14 +149,14 @@ void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
     }
     n = D_09A4F060->unk0->vfunc_28()->unk14[0];
     if (o->unk8A < 3) {
-        char *mdl2 = D_09D19760->unk19040[0];
-        char *tex2 = D_09D19760->unk19460[0];
+        char *mdl2 = (char *)&D_09D19760->unk19040[0];
+        UnkObj_A_70 *tex2 = &D_09D19760->unk19460[0];
 
         ge_cmd(0xDBFF8007);
         mtx_identity(&m);
         mtx_set_trans(&m, p->pos.x, p->pos.y, p->pos.z);
         func_08862354(&m, mdl2 + 0x10);
-        func_0886171C(mdl2, 0, tex2, 0x74);
+        func_0886171C((UnkObj_A_50 *)mdl2, 0, tex2, 0x74);
     }
     if (o->unk8A != 4 && o->unk8A != 5 && o->unk8A != 6) {
         ge_cmd(0xDBFF4007);
@@ -165,14 +165,14 @@ void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
         t = v;
         ge_cmd((*(s32 *)&t >> 8) | 0x4B000000);
         func_08862354(&m, mdl + 0x10);
-        func_0886171C(mdl, 0, tex, (u8)n);
-        func_088629DC(mdl, n + 1, 0xFF, 0xFF, 0xFF);
-        func_08862BB8(mdl, n + 1, 0xFF);
+        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)n);
+        func_088629DC((UnkObj_A_50 *)mdl, n + 1, 0xFF, 0xFF, 0xFF);
+        func_08862BB8((UnkObj_A_50 *)mdl, n + 1, 0xFF);
         ge_cmd(0xDBFF8007);
         mtx_scale(&m, s.x, s.y, s.z);
         mtx_trans(&m, o->unk40[0], 2.0f + o->unk40[1], o->unk40[2]);
         func_08862354(&m, mdl + 0x10);
-        func_0886171C(mdl, 0, tex, (u8)(n + 1));
+        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)(n + 1));
         ge_cmd(0x4B000000);
     }
     ge_cmd(0xDBFF8007);
@@ -184,7 +184,7 @@ void func_09B856F0_game_task(Unk09C18FD0_502C *o, Part *p) {
         m.m[10] = k;
         mtx_trans(&m, o->unk40[0], o->unk40[1], o->unk40[2]);
         func_08862354(&m, mdl + 0x10);
-        func_0886171C(mdl, 0, tex, (u8)(n + 2));
+        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)(n + 2));
     }
     ge_cmd(0x4B000000);
 }

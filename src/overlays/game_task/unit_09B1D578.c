@@ -9,28 +9,28 @@ typedef signed char s8;
 typedef int s32;
 typedef short s16;
 
-extern u8 func_08862748(s32, s32);
-extern u8 *func_08862768(s32, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
 void func_09B1D578_game_task(Unk09AC46B0 *arg0, s16 arg1) {
     s32 n;
     u8 *p;
     s32 i;
-    u8 *e;
+    UnkObj_A_50_8 *e;
 
-    n = (u8)func_08862748((s32)arg0->unk50, arg1);
-    p = func_08862768((s32)arg0->unk50, arg1, 0);
+    n = (u8)func_08862748(arg0->unk50.unk0, arg1);
+    p = func_08862768(arg0->unk50.unk0, arg1, 0);
     i = 0;
     if (n > 0) do {
-        e = ((u8 *)arg0->unk58) + *p * 16;
-        e[3] = arg0->unk230;
+        e = &arg0->unk50.unk8[*p];
+        e->unk0[3] = arg0->unk230;
         switch (arg1) {
         case 0:
             switch (i) {
             case 1:
             case 4:
                 if ((s32)((arg0->unk638 & 0x20) != 0) == 1) {
-                    e[3] = 0;
+                    e->unk0[3] = 0;
                 }
                 if (i == 1) {
                     goto c2;
@@ -39,7 +39,7 @@ void func_09B1D578_game_task(Unk09AC46B0 *arg0, s16 arg1) {
             case 0:
             case 3:
                 if ((s32)((arg0->unk638 & 0x20) != 0) == 0) {
-                    e[3] = 0;
+                    e->unk0[3] = 0;
                 }
                 if (i != 0) {
                     goto c5;
@@ -47,32 +47,32 @@ void func_09B1D578_game_task(Unk09AC46B0 *arg0, s16 arg1) {
             case 2:
             c2:
                 if (arg0->unk5B2 > 0) {
-                    e[3] = 0;
+                    e->unk0[3] = 0;
                 }
                 break;
             case 5:
             c5:
                 if (arg0->unk5AA > 0) {
-                    e[3] = 0;
+                    e->unk0[3] = 0;
                 }
                 break;
             case 6:
                 if (arg0->unk5B2 <= 0) {
-                    e[3] = 0;
+                    e->unk0[3] = 0;
                 }
                 break;
             case 7:
                 if (arg0->unk5AA <= 0) {
-                    e[3] = 0;
+                    e->unk0[3] = 0;
                 }
                 break;
             }
             break;
         case 3:
             if (i != arg0->unk4AE) {
-                e[3] = 0;
+                e->unk0[3] = 0;
             } else if (arg0->unk592 >= 2) {
-                e[3] = 0;
+                e->unk0[3] = 0;
             }
             break;
         }

@@ -63,7 +63,7 @@ extern f32 D_09BB86A0_game_task;
 extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C6F370(float, UnkObj_A *, s32, s32);
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern void func_09CAF0B8(s32, char *, char *, s16, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -98,21 +98,21 @@ void func_09AB0198_game_task(Obj *o) {
     if (o->h38 == 0) {
         vec_set(&scale, 1.0f, 1.0f, 1.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, o->f2C, o->f30, 0x10, 8, &o->pos, &rot, &scale,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 0x10, 8, &o->pos, &rot, &scale,
                       D_09BB82E0_game_task, D_09BB8318_game_task);
         vec_set(&rot, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f, 0.0f);
         func_09CAF0B8(0x200C, o->f2C, o->f30, ((u16)func_088900C4(D_08A631A0, 1) & 1) + 0x11, 0x22, &o->pos, &rot, &scale,
                       D_09BB8338_game_task, D_09BB8400_game_task, D_09BB84F8_game_task, D_09BB8468_game_task);
         vec_set(&pos, o->pos.x, -30.0f, o->pos.z, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, o->f2C, o->f30, 6, 6, &pos, &rot, &scale,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 6, 6, &pos, &rot, &scale,
                       D_09BB8510_game_task, D_09BB8568_game_task);
         vec_set(&pos, o->pos.x, -50.0f, o->pos.z, 0.0f);
         vec_set(&rot, -1.5707964f, 0.0f, 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, o->f2C, o->f30, 2, 8, &pos, &rot, &scale,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 2, 8, &pos, &rot, &scale,
                       D_09BB8588_game_task, D_09BB85F0_game_task);
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, o->f2C, o->f30, 0x13, 0xF, &o->pos, &rot, &scale,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 0x13, 0xF, &o->pos, &rot, &scale,
                       D_09BB8610_game_task, D_09BB8668_game_task);
     }
     if (o->h38 == 6) {

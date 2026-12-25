@@ -14,7 +14,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(float *, char *);
 
 static inline void mtx_identity(float *dst) {
@@ -96,7 +96,7 @@ void func_09CC8490_game_sub(Unk089BE1D0 *arg0) {
     m[12] = x;
     m[13] = y;
     m[14] = z;
-    func_08862354(m, arg0->unk2C + 0x10);
+    func_08862354(m, (char *)arg0->unk2C->unk10);
     func_0886171C(arg0->unk2C, 0, arg0->unk30, *(u8 *)(*(char **)((char *)arg0 + 0x34) + 0x40));
 
     s = D_09CF8FD0_game_sub;
@@ -114,6 +114,6 @@ void func_09CC8490_game_sub(Unk089BE1D0 *arg0) {
     m[12] = x;
     m[13] = y;
     m[14] = z;
-    func_08862354(m, arg0->unk2C + 0x10);
+    func_08862354(m, (char *)arg0->unk2C->unk10);
     func_0886171C(arg0->unk2C, 0, arg0->unk30, (u8)(*(s16 *)(*(char **)((char *)arg0 + 0x34) + 0x40) + 1));
 }

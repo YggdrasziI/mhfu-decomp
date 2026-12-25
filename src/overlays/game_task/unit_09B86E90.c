@@ -18,10 +18,10 @@ typedef struct Mtx {
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 extern s16 D_09C03C58_game_task[];
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(f32 *, char *);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
 static inline void mtx_identity(f32 *dst) {
     asm {
@@ -112,8 +112,8 @@ static inline u8 is_local(Unk09C18FD0_502C *o) {
 
 void func_09B86E90_game_task(Unk09C18FD0_502C *o, char *pos) {
     f32 m[16] __attribute__((aligned(16)));
-    char *mdl = D_09D19760->unk19040[0];
-    char *pal = D_09D19760->unk19460[0];
+    char *mdl = (char *)&D_09D19760->unk19040[0];
+    UnkObj_A_70 *pal = &D_09D19760->unk19460[0];
     s32 id;
     s32 n;
     s32 i;
@@ -141,8 +141,8 @@ void func_09B86E90_game_task(Unk09C18FD0_502C *o, char *pos) {
         func_08862354(m, mdl + 0x10);
         id = D_09C03C58_game_task[o->unkD];
         if (id == 0x37) {
-            n = func_08862748(*(char **)mdl, id);
-            p = func_08862768(*(char **)mdl, id, 0);
+            n = func_08862748((UnkObj_A_50_0 *)(*(char **)mdl), id);
+            p = func_08862768((UnkObj_A_50_0 *)(*(char **)mdl), id, 0);
             for (i = 0; i < n; i++) {
                 char *c = *(char **)(mdl + 8) + *p * 16;
                 p++;
@@ -151,6 +151,6 @@ void func_09B86E90_game_task(Unk09C18FD0_502C *o, char *pos) {
                 }
             }
         }
-        func_0886171C(mdl, 0, pal, (u8)id);
+        func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)id);
     }
 }

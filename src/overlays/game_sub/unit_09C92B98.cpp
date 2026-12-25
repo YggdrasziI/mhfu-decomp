@@ -53,7 +53,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760_game_sub;
 
-extern void func_08862DAC(char *, u16, u8);
+extern void func_08862DAC(UnkObj_A_50 *, u16, u8);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern f32 func_088526F8(Unk089CC438 *);
 extern f32 func_088526B4(Unk089CC438 *);

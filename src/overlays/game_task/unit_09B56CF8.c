@@ -12,8 +12,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 
 void func_09B56CF8_game_task(Unk09AC46B0 *p, s16 arg1) {
@@ -22,10 +22,10 @@ void func_09B56CF8_game_task(Unk09AC46B0 *p, s16 arg1) {
     s32 i;
     char *q;
 
-    n = (u8)func_08862748(((char *)p->unk50), arg1);
-    e = func_08862768(((char *)p->unk50), arg1, 0);
+    n = (u8)func_08862748(p->unk50.unk0, arg1);
+    e = func_08862768(p->unk50.unk0, arg1, 0);
     for (i = 0; i < n; i++, e++) {
-        q = ((char *)p->unk58) + *e * 16;
+        q = (char *)&p->unk50.unk8[*e];
         q[3] = p->unk230;
         switch (arg1) {
         case 0:

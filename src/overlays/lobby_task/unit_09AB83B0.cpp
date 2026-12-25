@@ -28,10 +28,10 @@ extern void func_08860A78(Unk08A62C58 *, char *);
 extern void func_08860C54(Unk08A62C58 *);
 extern void func_08860EC0(Unk08A62C58 *, char *);
 extern void func_08861184(Unk08A62C58 *, s8);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_088641C0(UnkObj_A_80 *);
-extern void func_0886477C(char *, char *, char *, s32);
+extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_09AB8780_lobby_task(UnkObj_A *);
 extern void func_09ABACF8_lobby_task(UnkObj_A *, Mat *, s16);
 extern void func_09ABAF08_lobby_task(char *, Mat *, s16);
@@ -110,13 +110,13 @@ void func_09AB83B0_lobby_task(char *arg0) {
             }
             break;
         }
-        n = (u8) func_08862748(*(char **)(arg0 + 0x50), i);
-        ids = func_08862768(*(char **)(arg0 + 0x50), i, 0);
+        n = (u8) func_08862748((UnkObj_A_50_0 *)(*(char **)(arg0 + 0x50)), i);
+        ids = func_08862768((UnkObj_A_50_0 *)(*(char **)(arg0 + 0x50)), i, 0);
         for (j = 0; j < n; j++, ids++) {
             m = &(*(Mat **)(arg0 + 0x58))[*ids];
             set_mat(arg0, m, i, j);
         }
-        func_0886477C(arg0 + 0x50, arg0 + 0x80, arg0 + 0x70, i);
+        func_0886477C((UnkObj_A_50 *)(arg0 + 0x50), (UnkObj_A_80 *)(arg0 + 0x80), (UnkObj_A_70 *)(arg0 + 0x70), i);
     }
     func_09AB8780_lobby_task((UnkObj_A *)arg0);
     *D_089CC000 = 0x5D0000FF;

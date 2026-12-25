@@ -12,6 +12,7 @@
  * flag 4 is set, resets the colour of the material group (part +0xE) to
  * white. Names are hypotheses read from the code.
  */
+#include "unk_model.h"
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -45,7 +46,7 @@ typedef struct Obj {
 
 extern "C" {
 
-extern void func_088629DC(char *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 
 void func_09CC21F8_game_sub(Obj *o, Part *p) {
     o->state = 3;
@@ -60,7 +61,7 @@ void func_09CC21F8_game_sub(Obj *o, Part *p) {
     o->part = p;
     o->flags = p->flags;
     if (o->flags & 4) {
-        func_088629DC(o->mdl, o->part->hE, 0xFF, 0xFF, 0xFF);
+        func_088629DC((UnkObj_A_50 *)o->mdl, o->part->hE, 0xFF, 0xFF, 0xFF);
     }
 }
 

@@ -32,7 +32,7 @@ extern char D_09D58CB0_em75[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -48,8 +48,8 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline char *tex_a(Unk09D19760 *g) { return g->unk19040[0]; }
-static inline char *tex_b(Unk09D19760 *g) { return g->unk19460[0]; }
+static inline UnkObj_A_50 *tex_a(Unk09D19760 *g) { return &g->unk19040[0]; }
+static inline UnkObj_A_70 *tex_b(Unk09D19760 *g) { return &g->unk19460[0]; }
 
 void func_09D3C058_em75(Unk09AC46B0 *p) {
     Vec pos;
@@ -63,20 +63,20 @@ void func_09D3C058_em75(Unk09AC46B0 *p) {
         if (p->unk1E8 == 0x4C) {
             vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
-            func_09CADE18(0x114D, tex_a(D_09D19760), tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
+            func_09CADE18(0x114D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58B50_em75, &rot, D_09D58B88_em75, D_09D58BD0_em75);
             vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
-            func_09CADE18(0x114D, tex_a(D_09D19760), tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
+            func_09CADE18(0x114D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58C10_em75, &rot, D_09D58C48_em75, D_09D58C90_em75);
         } else {
             vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
-            func_09CADE18(0x214D, tex_a(D_09D19760), tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
+            func_09CADE18(0x214D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58B50_em75, &rot, D_09D58B88_em75, D_09D58BF0_em75);
             vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 10)), 0.0f);
-            func_09CADE18(0x214D, tex_a(D_09D19760), tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
+            func_09CADE18(0x214D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x4A, 0x14, &pos, &ang, &scl,
                           D_09D58C10_em75, &rot, D_09D58C48_em75, D_09D58CB0_em75);
         }
     }

@@ -62,7 +62,7 @@ extern F2 D_09CF6978_game_sub;
 extern f32 D_09CF6980_game_sub;
 
 extern Node *func_09C2FE20_game_sub(Unk09D19760 *);
-extern void func_09CAFDD8_game_sub(Node *, s32, s32, s32, s32, s32);
+extern void func_09CAFDD8_game_sub(Node *, s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32);
 extern u8 func_09CAFDF0_game_sub(Node *);
 extern s32 __ptmf_test(f32 *);
 
@@ -83,7 +83,7 @@ s32 func_09CAF0B8_game_sub(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, Vec *va, Vec 
         return -1;
     }
     n->vfunc_18();
-    func_09CAFDD8_game_sub(n, a0, a1, a2, a3, a4);
+    func_09CAFDD8_game_sub(n, a0, (UnkObj_A_50 *)a1, (UnkObj_A_70 *)a2, a3, a4);
     n->unk60 = 0x4E;
     vec_copy(va, &n->v10);
     vec_copy(vb, &n->vB0);

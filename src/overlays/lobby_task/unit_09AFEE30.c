@@ -1,6 +1,7 @@
 /* unit_09AFEE30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AFEE30_lobby_task.
  */
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -22,10 +23,10 @@ typedef struct Mtx {
 extern u32 *D_089CC000;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862BB8(char *, s32, u8);
-extern void func_08862800(char *, s32, u8, u8, u8);
-extern void func_088629DC(char *, s32, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -142,9 +143,9 @@ void func_09AFEE30_lobby_task(char *o) {
     rot_xyz(&m, *(f32 *)(o + 0x80), *(f32 *)(o + 0x84), *(f32 *)(o + 0x88));
     mtx_pos(&m, *(f32 *)(o + 0x40), *(f32 *)(o + 0x44), *(f32 *)(o + 0x48));
     func_08862354(&m, *(char **)(o + 0x2C) + 0x10);
-    func_08862BB8(*(char **)(o + 0x2C), *(u16 *)(o + 0x5C), *(u8 *)(o + 0x5B));
-    func_08862800(*(char **)(o + 0x2C), *(u16 *)(o + 0x5C), 0xFF, 0xFF, 0xFF);
-    func_088629DC(*(char **)(o + 0x2C), *(u16 *)(o + 0x5C), 0xFF, 0xFF, 0xFF);
+    func_08862BB8((UnkObj_A_50 *)(*(char **)(o + 0x2C)), *(u16 *)(o + 0x5C), *(u8 *)(o + 0x5B));
+    func_08862800((UnkObj_A_50 *)(*(char **)(o + 0x2C)), *(u16 *)(o + 0x5C), 0xFF, 0xFF, 0xFF);
+    func_088629DC((UnkObj_A_50 *)(*(char **)(o + 0x2C)), *(u16 *)(o + 0x5C), 0xFF, 0xFF, 0xFF);
     if (*(u8 *)(o + 0x54) == 1) {
         if (*(u8 *)(o + 0x55) == 0 && *(u16 *)(o + 0x5E) < 15) {
             v = fade(0.25f, *(u16 *)(o + 0x5E), 15.0f);
@@ -156,7 +157,7 @@ void func_09AFEE30_lobby_task(char *o) {
         *D_089CC000 = (*(s32 *)&v >> 8) | 0x4B000000;
         D_089CC000 += 1;
     }
-    func_0886171C(*(char **)(o + 0x2C), 0, *(char **)(o + 0x30), *(u8 *)(o + 0x5C));
+    func_0886171C((UnkObj_A_50 *)(*(char **)(o + 0x2C)), 0, (UnkObj_A_70 *)(*(char **)(o + 0x30)), *(u8 *)(o + 0x5C));
     if (*(u8 *)(o + 0x54) == 1) {
         *D_089CC000 = 0xC6000107;
         D_089CC000 += 1;

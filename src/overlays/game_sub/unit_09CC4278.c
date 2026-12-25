@@ -55,7 +55,7 @@ extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -312,7 +312,7 @@ void func_09CC4278_game_sub(Obj *o) {
     } else if (o->base.unk28 & 0x200) {
         rot_y(&m, 6.2831855f * (360.0f * ((f32)o->u60 / (f32)o->u54) / 360.0f));
     }
-    func_08862354(&m, o->base.unk2C + 0x10);
+    func_08862354(&m, (char *)o->base.unk2C->unk10);
     if (o->base.unk28 & 0x8) {
         fa = 0.25f * (f32)(o->u5C & 3);
         fb = 0.25f * (f32)((o->u60 >> 2) & 3);

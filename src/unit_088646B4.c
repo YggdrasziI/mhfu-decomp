@@ -3,12 +3,13 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_model.h"
 typedef int s32;
 
-extern void func_088641C0(s32);
-extern void func_088646F0(s32, s32, s32, s32);
+extern void func_088641C0(UnkObj_A_80 *);
+extern void func_088646F0(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_088646B4(s32 arg0) {
-    func_088641C0(arg0 + 0x80);
-    func_088646F0(arg0 + 0x50, arg0 + 0x80, arg0 + 0x70, arg0 + 0x10);
+    func_088641C0((UnkObj_A_80 *)(arg0 + 0x80));
+    func_088646F0((UnkObj_A_50 *)(arg0 + 0x50), (UnkObj_A_80 *)(arg0 + 0x80), (UnkObj_A_70 *)(arg0 + 0x70), arg0 + 0x10);
 }

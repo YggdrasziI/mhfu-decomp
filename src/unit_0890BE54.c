@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_model.h"
 
 /* func_0890BE54: destroys n elements of size `size` from the end of `block`,
  * calling dtor(p, -1) on each (shape of the Metrowerks runtime array
@@ -11,10 +12,10 @@
 typedef short s16;
 typedef unsigned int u32;
 
-void func_0890BE54(char *block, void (*dtor)(void *, s16), u32 size, u32 n) {
+void func_0890BE54(UnkObj_A_80 *block, void (*dtor)(void *, s16), u32 size, u32 n) {
     char *p;
 
-    for (p = block + size * n; n != 0; n--) {
+    for (p = (char *)block + size * n; n != 0; n--) {
         p -= size;
         dtor(p, -1);
     }

@@ -60,7 +60,7 @@ extern s16 D_09BFE020_game_task[];
 extern void func_08852200(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 
 static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     asm {
@@ -95,8 +95,8 @@ void func_09B6AAF0_game_task(char *o, char *arg1) {
     Vec rot;
     Mtx m;
     Part *part;
-    char *mdl;
-    char *pal;
+    UnkObj_A_50 *mdl;
+    UnkObj_A_70 *pal;
     u8 mode;
     u16 k;
     s16 id;
@@ -104,8 +104,8 @@ void func_09B6AAF0_game_task(char *o, char *arg1) {
     if (is_cur(*(u16 *)(o + 0x18), D_089CC438) == 0) {
         return;
     }
-    mdl = D_09D19760->unk19040[0];
-    pal = D_09D19760->unk19460[0];
+    mdl = &D_09D19760->unk19040[0];
+    pal = &D_09D19760->unk19460[0];
     part = &((Obj *)o)->parts[*(s32 *)(arg1 + 0x10)];
     k = 2;
     switch (part->h0) {

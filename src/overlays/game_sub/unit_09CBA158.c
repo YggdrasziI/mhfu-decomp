@@ -59,8 +59,8 @@ extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     asm {
@@ -100,7 +100,7 @@ void func_09CBA158_game_sub(Obj *o, Obj2 *b) {
     func_088629DC(o->base.unk2C, 0x49, 0xFF, 0xFF, 0xFF);
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    func_08862354(&m, o->base.unk2C + 0x10);
+    func_08862354(&m, (char *)o->base.unk2C->unk10);
     func_0886171C(o->base.unk2C, 0, o->base.unk30, 0x49);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;

@@ -33,7 +33,7 @@ typedef struct Obj {
 } Obj;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -98,6 +98,6 @@ void func_09CBC100_game_sub(Obj *o) {
     if (o->base.unk28 & 2) {
         rot_y(&m, 0.52359879f * sin_vfpu(ANG(o->h46 << 8)));
     }
-    func_08862354(&m, o->base.unk2C + 0x10);
+    func_08862354(&m, (char *)o->base.unk2C->unk10);
     func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)(o->h44 + o->h36));
 }

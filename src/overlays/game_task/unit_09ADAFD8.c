@@ -10,8 +10,8 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-extern u8 func_08862748(s32, s32);
-extern u8 *func_08862768(s32, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
 /* Sets byte 3 of the 16-byte entries of the table at o + 0x58 listed by
  * entry id of the block at o + 0x50 to the byte at o + 0x230 (names are
@@ -23,10 +23,10 @@ void func_09ADAFD8_game_task(Unk09AC46B0 *o, s16 id) {
     s32 i;
     u8 *e;
 
-    n = (u8)func_08862748((s32)o->unk50, id);
-    idx = func_08862768((s32)o->unk50, id, 0);
+    n = (u8)func_08862748(o->unk50.unk0, id);
+    idx = func_08862768(o->unk50.unk0, id, 0);
     for (i = 0; i < n; i++) {
-        e = ((u8 *)o->unk58) + (*idx++ << 4);
+        e = ((u8 *)o->unk50.unk8) + (*idx++ << 4);
         e[3] = o->unk230;
     }
 }

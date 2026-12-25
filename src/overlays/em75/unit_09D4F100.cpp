@@ -62,8 +62,8 @@ void func_09D4F100_em75(Unk09C18FD0_502C *arg0) {
         o->unk38 = 0;
         o->unk18 = e->unk29A;
         idx = (s8)func_088DE060(D_09A4F0D0, e->unk1E8);
-        *(char **)((char *)o + 0xE4) = D_09D19760->unk194A0[idx];
-        *(char **)((char *)o + 0xE8) = D_09D19760->unk19A20[idx];
+        *(char **)((char *)o + 0xE4) = (char *)&D_09D19760->unk194A0[idx];
+        *(char **)((char *)o + 0xE8) = (char *)&D_09D19760->unk19A20[idx];
         func_09B671B8(arg0);
         arg0->vfunc_24();
         {

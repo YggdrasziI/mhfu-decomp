@@ -46,7 +46,7 @@ typedef struct Obj {
 extern s32 *D_089CC000;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -75,7 +75,7 @@ void func_09CBB510_game_sub(Obj *o) {
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
     mtx_trans(&m, o->pos[0], o->pos[1], o->pos[2]);
-    func_08862354(&m, o->base.unk2C + 0x10);
+    func_08862354(&m, (char *)o->base.unk2C->unk10);
     fv = (f32)(u32)o->frame / (f32)(u32)o->prm->period;
     *D_089CC000 = (*(u32 *)&fv >> 8) | 0x4B000000;
     D_089CC000++;

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C6C440_game_sub.
  */
+#include "unk_model.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -31,9 +32,9 @@ typedef struct Obj {
 } Obj;
 
 extern void func_08862354(Mtx *, char *);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
-extern void func_0886171C(Mdl *, s32, char *, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -94,8 +95,8 @@ void func_09C6C440_game_sub(Obj *o) {
     v3_set(&m.m[12], o->x, 30.0f + o->y, o->z);
     rot_y(&m, ANG((u32)o->ang));
     func_08862354(&m, (char *)o->mdl + 0x10);
-    n = (u8)func_08862748(o->mdl->data, 0x3A);
-    p = func_08862768(o->mdl->data, 0x3A, 0);
+    n = (u8)func_08862748((UnkObj_A_50_0 *)o->mdl->data, 0x3A);
+    p = func_08862768((UnkObj_A_50_0 *)o->mdl->data, 0x3A, 0);
     for (i = 0; i < n; i++) {
         c = o->mdl->cols + *p * 16;
         switch (i) {
@@ -112,5 +113,5 @@ void func_09C6C440_game_sub(Obj *o) {
         }
         p++;
     }
-    func_0886171C(o->mdl, 0, o->unk30, 0x3A);
+    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->unk30, 0x3A);
 }

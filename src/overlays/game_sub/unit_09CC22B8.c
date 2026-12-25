@@ -56,8 +56,8 @@ typedef struct Obj {
 extern u32 *D_089CC000;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862BB8(char *, u16, u32);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -104,7 +104,7 @@ void func_09CC22B8_game_sub(Obj *o) {
         m.m[12] = x;
         m.m[13] = y;
         m.m[14] = z;
-        func_08862354(&m, o->base.unk2C + 0x10);
+        func_08862354(&m, (char *)o->base.unk2C->unk10);
         h = o->hdr;
         if (p->t < h->frames) {
             a = (u8)(u32)(255.0f * ((f32)p->t * (1.0f / (f32)(u32)h->frames)));

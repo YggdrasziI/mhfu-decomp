@@ -44,7 +44,7 @@ typedef struct Ent {
 extern s32 *D_089CC000;
 extern volatile B4 D_09CE6368_game_sub;
 
-extern void func_08861D7C(s32 arg0, s32 arg1, Mtx *arg2, s32 arg3, s32 arg4, B4 arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, s32 arg4, B4 arg5);
 extern void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *arg0, Mtx *arg1, char *arg2, u8 arg3);
 
 void func_09C5AEA8_game_sub(Unk09D19760_19030_0 *arg0, Ent *arg1) {
@@ -64,7 +64,7 @@ void func_09C5AEA8_game_sub(Unk09D19760_19030_0 *arg0, Ent *arg1) {
     col = D_09CE6368_game_sub;
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    func_08861D7C((s32)arg0->unk2C, (s32)arg0->unk30, &m, 0x3B, 1, col);
+    func_08861D7C(arg0->unk2C, arg0->unk30, &m, 0x3B, 1, col);
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
 }

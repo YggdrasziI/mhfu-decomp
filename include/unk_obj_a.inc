@@ -3,10 +3,8 @@
     /* 0x4 */ int unk4;
     char pad8[0x8];
     /* 0x10 */ float unk10[16]; /* matrix */
-    /* 0x50 */ char *unk50;
-    char pad54[0x4];
-    /* 0x58 */ char *unk58;
-    char pad5C[0x24];
+    /* 0x50 */ UnkObj_A_50 unk50;
+    /* 0x70 */ UnkObj_A_70 unk70;
     /* 0x80 */ UnkObj_A_80 unk80;
     /* 0x1C0 */ int unk1C0;
     /* 0x1C4 */ char *unk1C4;

@@ -72,7 +72,7 @@ extern u16 *D_09C0A948_game_task[];
 
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern s16 D_09C0A8A8_game_task[];
 extern f32 func_09B9B258_game_task(Obj *);
 
@@ -310,12 +310,12 @@ static inline u16 yaw(Vec *v) {
     (rot)->y = ANG(yaw(&v) + 0x4000); \
 }
 
-static inline char *get_a(Unk09D19760 *g, s32 i) {
-    return g->unk194A0[i];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g, s32 i) {
+    return &g->unk194A0[i];
 }
 
-static inline char *get_b(Unk09D19760 *g, s32 i) {
-    return g->unk19A20[i];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
+    return &g->unk19A20[i];
 }
 
 void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
@@ -338,16 +338,16 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
 
     p = (Part *)((char *)o->parts + a1->idx * 0xA0);
     k = 1;
-    tex = D_09D19760->unk19040[0];
-    pal = D_09D19760->unk19460[0];
+    tex = (char *)&D_09D19760->unk19040[0];
+    pal = (char *)&D_09D19760->unk19460[0];
     tbl = D_09C0A948_game_task[o->base.unkD];
     if (tbl[p->h0] & 0x8000) {
         r = func_088DE060(D_09A4F0D0, *(u8 *)&o->base.unkC4);
         if (r == -1) {
             return;
         }
-        tex = get_a(D_09D19760, (u8)r);
-        pal = get_b(D_09D19760, (u8)r);
+        tex = (char *)get_a(D_09D19760, (u8)r);
+        pal = (char *)get_b(D_09D19760, (u8)r);
     }
     if (p->h22 < 0) {
         mode = tbl[p->h0] & ~0x8000;
@@ -392,7 +392,7 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
     }
     GE_PUT(0xE7000001);
-    func_08861D7C(tex, pal, &m, mode, k, col);
+    func_08861D7C((UnkObj_A_50 *)tex, (UnkObj_A_70 *)pal, &m, mode, k, col);
     GE_PUT(0xE7000000);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);

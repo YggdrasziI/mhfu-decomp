@@ -35,7 +35,7 @@ void func_088CF210(Unk088CE05C *arg0, u8 arg1) {
         break;
     }
     func_088CF2C8(arg0, arg1, flag);
-    p = (Hdr **)(arg0->unkF60);
+    p = (Hdr **)((char *)&arg0->unkF60);
     for (i = 0; i < (*p)->unk1C; i++) {
         func_088D08D4(arg0, arg1, i, flag);
     }

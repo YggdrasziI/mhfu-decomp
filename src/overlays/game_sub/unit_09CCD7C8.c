@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09CCD7C8_game_sub.
  */
 
+#include "unk_model.h"
 #pragma optimize_for_size off
 /* func_09CCD7C8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -42,7 +43,7 @@ extern u32 *D_089CC000;
 
 extern f32 func_08897D28(f32);
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -78,7 +79,7 @@ void func_09CCD7C8_game_sub(Obj *o) {
     m.m[13] = 0.0f;
     m.m[14] = 0.0f;
     func_08862354(&m, o->mdl + 0x10);
-    func_0886171C(o->mdl, 0, o->unk30, o->desc->b2);
+    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->unk30, o->desc->b2);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;

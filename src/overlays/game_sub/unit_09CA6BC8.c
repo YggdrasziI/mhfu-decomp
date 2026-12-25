@@ -82,15 +82,15 @@ extern char D_09CF5F78_game_sub[];
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
-extern void func_08862E00(void *arg0, u16 arg1, u8 arg2);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
+extern void func_08862E00(UnkObj_A_50 *arg0, u16 arg1, u8 arg2);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, s32 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, s32 arg4, Col arg5);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -198,8 +198,8 @@ void func_09CA6BC8_game_sub(Unk09D19760_19030_0 *o, Obj2 *t) {
     rot.z = 0.0f;
     func_08861E9C(&scale, &rot, (V3 *)&t->pos, 2, &m);
     func_08862354(&m, (char *)((Mdl *)o->unk2C) + 0x10);
-    n = (u8)func_08862748(((Mdl *)o->unk2C)->data, (s16)k);
-    p = func_08862768(((Mdl *)o->unk2C)->data, (s16)k, 0);
+    n = (u8)func_08862748((UnkObj_A_50_0 *)(((Mdl *)o->unk2C)->data), (s16)k);
+    p = func_08862768((UnkObj_A_50_0 *)(((Mdl *)o->unk2C)->data), (s16)k, 0);
     for (i = 1; i < (u8)n; i++) {
         e = ((Mdl *)o->unk2C)->cols + p[i] * 16;
         if (i == ((u32)o->unk40 >> 1) + 1) {
@@ -209,11 +209,11 @@ void func_09CA6BC8_game_sub(Unk09D19760_19030_0 *o, Obj2 *t) {
         }
     }
     h = k;
-    func_08862E00(((Mdl *)o->unk2C), h, D_09CE2151_game_sub[D_09A4F060->unk288 * 32]);
+    func_08862E00(o->unk2C, h, D_09CE2151_game_sub[D_09A4F060->unk288 * 32]);
     c = *(U4 *)(D_09CE2154_game_sub + D_09A4F060->unk288 * 32);
-    func_088629DC((char *)((Mdl *)o->unk2C), h, c.c.b0, c.c.b1, c.c.b2);
-    func_08862800((char *)((Mdl *)o->unk2C), h, c.c.b0, c.c.b1, c.c.b2);
-    func_0886171C((char *)((Mdl *)o->unk2C), 0, o->unk30, k & 0xFF);
+    func_088629DC(o->unk2C, h, c.c.b0, c.c.b1, c.c.b2);
+    func_08862800(o->unk2C, h, c.c.b0, c.c.b1, c.c.b2);
+    func_0886171C(o->unk2C, 0, o->unk30, k & 0xFF);
     if (o->unk29 != 0 && o->unk2A == 0) {
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
@@ -226,7 +226,7 @@ void func_09CA6BC8_game_sub(Unk09D19760_19030_0 *o, Obj2 *t) {
         vec_add(&d, &d, &t->pos);
         func_08861E9C(&scale, &rot, (V3 *)&d, 0, &m);
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-        func_08861D7C((char *)((Mdl *)o->unk2C), o->unk30, &m, 0x5B, k, col);
+        func_08861D7C(o->unk2C, o->unk30, &m, 0x5B, k, col);
         *D_089CC000 = 0xDF000032;
         D_089CC000 += 1;
         *D_089CC000 = 0xE7000000;

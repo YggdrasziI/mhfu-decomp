@@ -13,7 +13,7 @@
  * Speed setting; opt_propagation off keeps the first count test as sltu
  * on a zero register; opt_loop_invariants off keeps the -1 constants local.
  */
-
+#include "unk_model.h"
 #pragma optimize_for_size off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
@@ -29,17 +29,17 @@ typedef struct {
     volatile u32 i;
 } Rec;
 
-void func_0890BEC0(char *block, void (*ctor)(void *, s16), void (*dtor)(void *, s16), u32 size, u32 n) {
+void func_0890BEC0(UnkObj_A_80 *block, void (*ctor)(void *, s16), void (*dtor)(void *, s16), u32 size, u32 n) {
     Rec r;
     char *p;
     u32 i;
 
-    r.p = block;
+    r.p = (char *)block;
     r.size = size;
     r.n = n;
     r.dtor = dtor;
     r.i = i = 0;
-    for (p = block; i < n; ) {
+    for (p = (char *)block; i < n; ) {
         ctor(p, 1);
         p += size;
         i = r.i + 1;

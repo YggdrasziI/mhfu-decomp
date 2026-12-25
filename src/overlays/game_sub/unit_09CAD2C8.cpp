@@ -60,7 +60,7 @@ extern F2 D_09CF6878_game_sub;
 extern f32 D_09CF6880_game_sub;
 extern s32 __ptmf_test(f32 *);
 extern Obj *func_09C2FE20_game_sub(Unk09D19760 *);
-extern void func_09CAFDD8_game_sub(Obj *, s32, s32, s32, s32, s32);
+extern void func_09CAFDD8_game_sub(Obj *, s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32);
 extern u8 func_09CAFDF0_game_sub(Obj *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -81,7 +81,7 @@ s32 func_09CAD2C8_game_sub(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
         return -1;
     }
     o->vfunc_18();
-    func_09CAFDD8_game_sub(o, arg0, arg1, arg2, arg3, arg4);
+    func_09CAFDD8_game_sub(o, arg0, (UnkObj_A_50 *)arg1, (UnkObj_A_70 *)arg2, arg3, arg4);
     o->h60 = 0x10D;
     vec_copy(arg5, &o->vA0);
     vec_copy(arg5, &o->v10);

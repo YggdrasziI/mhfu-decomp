@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_model.h"
 #include "unk_stage.h"
 
 /* func_088C8114 (ULES01213), piece text_088C8114, size 0x24C.
@@ -36,7 +37,7 @@ typedef struct Param {
 } Param;
 
 extern void func_08862354(char *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -143,6 +144,6 @@ void func_088C8114(Unk09A4F060_0 *self, char *a1, Param *p, s32 a3) {
         rot_z(&m, ang);
     }
     func_08862354((char *)&m, a1 + 0x10);
-    func_0886171C(a1, 0, self->unk70, a3);
+    func_0886171C((UnkObj_A_50 *)a1, 0, (UnkObj_A_70 *)self->unk70, a3);
     func_08862354((char *)self->unk10, a1 + 0x10);
 }

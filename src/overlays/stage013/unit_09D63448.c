@@ -1,6 +1,7 @@
 /* unit_09D63448: module stage013 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63448_stage013.
  */
+#include "unk_model.h"
 #include "unk_village.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -18,7 +19,7 @@ extern char D_09D63AF0_stage013[];
 
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08862354(float *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern s32 func_09C1BFA0(Unk09CFB898 *);
 
@@ -64,14 +65,14 @@ void func_09D63448_stage013(char *arg0, char *arg1, u8 *arg2) {
         m2[13] = 47.0f;
         m2[14] = 5821.0f;
         func_08862354(m2, arg1 + 0x10);
-        func_0886171C(arg1, 0, arg0 + 0x70, 0x23);
+        func_0886171C((UnkObj_A_50 *)arg1, 0, (UnkObj_A_70 *)(arg0 + 0x70), 0x23);
         break;
     case 1:
         if (func_09C1C108(D_09CFB898) == 3) {
             n = func_09C1BFA0(D_09CFB898) + 14;
             mtx_identity(m);
             func_08862354(m, arg0 + 0x1E0);
-            func_0886171C(arg0 + 0x1D0, 0, arg0 + 0x70, (u8)n);
+            func_0886171C((UnkObj_A_50 *)(arg0 + 0x1D0), 0, (UnkObj_A_70 *)(arg0 + 0x70), (u8)n);
         }
         break;
     }

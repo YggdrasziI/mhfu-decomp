@@ -54,9 +54,9 @@ extern u8 D_09D53952_em75;
 
 extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
 extern void func_08860648(Bone *);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_0886477C(char *, Mdl *, char *, s32);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -126,7 +126,7 @@ void func_09D21D58_em75(Obj *o) {
             }
             b->v1(&m, &m, 1.0f, 1.0f, 1.0f);
             func_08860648(b);
-            func_0886477C(o->unk2C, ((Mdl *)o->unk34), o->unk30, 0);
+            func_0886477C(o->unk2C, o->unk34, o->unk30, 0);
         }
     }
     *D_089CC000 = 0xE7000000;

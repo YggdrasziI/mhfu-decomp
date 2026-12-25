@@ -3,6 +3,7 @@
  * Owns the jump table jtbl_09D64D00_stage046 (10 words, 0x09D64D00-0x09D64D28).
  * C++ for the virtual call at +0x90 of the vtable.
  */
+#include "unk_model.h"
 #include "unk_village.h"
 #include "unk_game.h"
 
@@ -40,7 +41,7 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 extern char D_09D64350_stage046[];
 extern s32 func_09C2AB58(Unk09CFBBF0 *);
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, s32, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -152,7 +153,7 @@ void func_09D63610_stage046(Obj *o, char *a1, Rec *r) {
         rot_y(&rm, a);
         mtx_mul3(&m, &rm, &m);
         func_08862354(&m, a1 + 0x10);
-        func_0886171C(a1, 0, (char *)o + 0x70, r->b2);
+        func_0886171C((UnkObj_A_50 *)a1, 0, (UnkObj_A_70 *)((char *)o + 0x70), r->b2);
         func_08862354((Mtx *)((char *)o + 0x10), a1 + 0x10);
     }
 }

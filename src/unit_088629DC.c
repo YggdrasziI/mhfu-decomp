@@ -5,37 +5,28 @@
 
 /* func_088629DC: sets the colour bytes 4-6 of every material of one group. */
 
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 
-typedef struct Mat {
-    u8 unk0[16];
-} Mat;
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
-typedef struct Part {
-    s32 unk0;
-    s32 unk4;
-    Mat *unk8;
-} Part;
-
-extern u8 func_08862748(s32, s32);
-extern u8 *func_08862768(s32, s32, s32);
-
-void func_088629DC(Part *part, u16 arg1, u8 r, u8 g, u8 b) {
+void func_088629DC(UnkObj_A_50 *part, u16 arg1, u8 r, u8 g, u8 b) {
     u8 *ids;
     s32 n;
     s32 i;
-    Mat *m;
+    UnkObj_A_50_8 *m;
 
     ids = func_08862768(part->unk0, arg1, 0);
     n = (u8) func_08862748(part->unk0, arg1);
     for (i = 0; i < n; i++) {
         m = &part->unk8[ids[i]];
-        m->unk0[4] = r;
-        m->unk0[5] = g;
-        m->unk0[6] = b;
+        m->unk4[0] = r;
+        m->unk4[1] = g;
+        m->unk4[2] = b;
     }
 }

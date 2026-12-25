@@ -83,7 +83,7 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
-extern s32 func_09CAE3D0(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern Obj *func_09C322C0(Unk09D19760 *, u8);
 extern void func_09C56ED8(Obj *);
 
@@ -176,7 +176,7 @@ void func_09D23638_em75(Obj *o) {
         if (crossed(o->timer, o->owner->unk80.unk10[0].unk4, (f32)((s32)(o->timer + o->owner->unk80.unk10[0].unk4) / 10 * 10)) == 1) {
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             vec_set(&ang, 0.0f, ANG(o->owner->unk1F4), D2R(20.0f) * func_088526F8(D_089CC438), 0.0f);
-            func_09CAE3D0(0x100C, o->w2C, o->w30, 6, 0xD, &o->pos, &ang, &scl,
+            func_09CAE3D0(0x100C, (UnkObj_A_50 *)o->w2C, (UnkObj_A_70 *)o->w30, 6, 0xD, &o->pos, &ang, &scl,
                           D_09D53DD0_em75, D_09D53E28_em75);
         }
         if (crossed(o->timer, o->owner->unk80.unk10[0].unk4, (f32)((s32)(o->timer + o->owner->unk80.unk10[0].unk4) / 8 * 8)) == 1) {

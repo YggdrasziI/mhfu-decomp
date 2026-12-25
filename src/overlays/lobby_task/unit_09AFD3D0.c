@@ -51,7 +51,7 @@ typedef struct Obj {
 extern Unk08A631A0 *D_08A631A0;
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09D19760 *D_09D19760;
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern char D_09B0DE98_lobby_task[];
 extern char D_09B0DEC0_lobby_task[];
 
@@ -69,12 +69,12 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline char *get_a(Unk09D19760 *g) {
-    return g->unk19040[0];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g) {
+    return &g->unk19040[0];
 }
 
-static inline char *get_b(Unk09D19760 *g) {
-    return g->unk19460[0];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g) {
+    return &g->unk19460[0];
 }
 
 void func_09AFD3D0_lobby_task(Obj *o) {
@@ -85,7 +85,7 @@ void func_09AFD3D0_lobby_task(Obj *o) {
         o->ang.y = DEG((u16)RND() % 360);
         o->ang.z = DEG((u16)RND() % 360);
         vec_set(&o->v60, 1.0f, 1.0f, 1.0f, 0.0f);
-        func_09CAE3D0(0x200C, get_a(D_09D19760), get_b(D_09D19760), 0x2A, 5, &o->pos, &o->ang, &o->v60,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x2A, 5, &o->pos, &o->ang, &o->v60,
                       D_09B0DE98_lobby_task, D_09B0DEC0_lobby_task);
     }
 }

@@ -1,6 +1,7 @@
 /* unit_09AF4C08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF4C08_lobby_task.
  */
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -50,11 +51,11 @@ typedef struct Obj {
 } Obj;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862BB8(char *, s32, u8);
-extern void func_088629DC(char *, s32, u8, u8, u8);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_09C58C50(s32, s32, u8, Vec *, f32);
 extern f32 func_09AF4F18_lobby_task(f32);
 extern f32 func_09AF4F40_lobby_task(f32, f32);
@@ -153,11 +154,11 @@ void func_09AF4C08_lobby_task(Obj *o) {
     mul33(&m, &rot, &m);
     mtx_trans(&m, o->pos.x, o->pos.y, o->pos.z);
     func_08862354(&m, o->mdl + 0x10);
-    func_08862BB8(o->mdl, o->part, 0xFF);
-    func_088629DC(o->mdl, o->part, 0xFF, 0xFF, 0xFF);
-    n = func_08862748(*(char **)o->mdl, (s16)o->part);
+    func_08862BB8((UnkObj_A_50 *)o->mdl, o->part, 0xFF);
+    func_088629DC((UnkObj_A_50 *)o->mdl, o->part, 0xFF, 0xFF, 0xFF);
+    n = func_08862748((UnkObj_A_50_0 *)(*(char **)o->mdl), (s16)o->part);
     if (n > 1) {
-        p = func_08862768(*(char **)o->mdl, (s16)o->part, 0);
+        p = func_08862768((UnkObj_A_50_0 *)(*(char **)o->mdl), (s16)o->part, 0);
         for (i = 0; i < n; i++) {
             e = *(u8 **)(o->mdl + 8) + *p++ * 16;
             if (i == 0 || (i == 2 && o->kind != 0)) {
@@ -167,7 +168,7 @@ void func_09AF4C08_lobby_task(Obj *o) {
             }
         }
     }
-    func_0886171C(o->mdl, 0, o->tex, (u8)o->part);
+    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->tex, (u8)o->part);
     v.x = o->pos.x;
     v.y = o->pos.y;
     v.z = o->pos.z;

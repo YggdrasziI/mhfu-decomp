@@ -33,7 +33,7 @@ static inline void set_col(u8 *p, f32 f) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D206D0_em55(Unk09AC46B0 *a0, u8 *out, u16 idx) {
+void func_09D206D0_em55(Unk09AC46B0 *a0, UnkObj_A_50_8 *out, u16 idx) {
     f32 f;
     s8 c = *(s8 *)((s32)a0 + 0x7B6 + idx);
 
@@ -44,6 +44,6 @@ void func_09D206D0_em55(Unk09AC46B0 *a0, u8 *out, u16 idx) {
     } else {
         f = 220.0f + 35.0f * (0.5f * (1.0f + vsin(ANG(D_089CC438->unk1C << 14))));
     }
-    set_col(out, f);
-    set_col(out + 4, f);
+    set_col((u8 *)out, f);
+    set_col(out->unk4, f);
 }

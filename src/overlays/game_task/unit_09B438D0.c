@@ -14,8 +14,8 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern u16 D_09CE5008[];
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern s32 func_09B32228_game_task(Unk09AC46B0 *p);
 extern u8 func_09AD7708_game_task(UnkObj_A *p, u16 arg1);
 extern u8 func_09B31C18_game_task(Unk09AC46B0 *p, u16 kind);
@@ -36,11 +36,11 @@ void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
     u8 *e;
     f32 f;
 
-    n = (u8)func_08862748(p->unk50, mode);
-    list = func_08862768(p->unk50, mode, 0);
+    n = (u8)func_08862748(p->unk50.unk0, mode);
+    list = func_08862768(p->unk50.unk0, mode, 0);
     r = func_09B32228_game_task(p);
     for (i = 0; i < n; i++, list++) {
-        e = (u8 *)(p->unk58 + *list * 16);
+        e = (u8 *)((char *)p->unk50.unk8 + *list * 16);
         e[3] = p->unk230;
         switch (p->unk1E8) {
         case 0x33:

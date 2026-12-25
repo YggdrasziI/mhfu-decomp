@@ -45,8 +45,8 @@ void func_09D254D8_em75(Obj *o) {
     o->h60 = ((Owner *)o->unkC)->h324;
     o->h64 = *(s32 *)&o->unk2C;
     o->h6C = *(s32 *)&o->unk30;
-    o->h68 = D_09D19760->unk19040[0];
-    o->h70 = D_09D19760->unk19460[0];
+    o->h68 = (char *)&D_09D19760->unk19040[0];
+    o->h70 = (char *)&D_09D19760->unk19460[0];
     set_pm(o);
     (o)->vfunc_20();
 }

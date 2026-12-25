@@ -24,11 +24,11 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862D34(char *, u16, u8);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862D34(UnkObj_A_50 *, u16, u8);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -154,8 +154,8 @@ void func_09B9F188_game_task(Unk09C18FD0_502C *o, char *pos) {
     f32 ang;
 
     g = D_09D19760;
-    a = g->unk19040[0];
-    b = g->unk19460[0];
+    a = (char *)&g->unk19040[0];
+    b = (char *)&g->unk19460[0];
     if (is_here(o)) {
         GE_PUT(0xDBFF0006);
         GE_PUT(0xE7000001);
@@ -178,11 +178,11 @@ void func_09B9F188_game_task(Unk09C18FD0_502C *o, char *pos) {
         m.m[14] = pz;
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         func_08862354(&m, a + 0x10);
-        func_08862D34(a, 0x60, 2);
-        func_08862800(a, 0x60, 0xFF, 0x95, 0);
-        func_088629DC(a, 0x60, 0xFF, 0x95, 0);
-        func_08862BB8(a, 0x60, 0xC0);
-        func_0886171C(a, 0, b, 0x60);
+        func_08862D34((UnkObj_A_50 *)a, 0x60, 2);
+        func_08862800((UnkObj_A_50 *)a, 0x60, 0xFF, 0x95, 0);
+        func_088629DC((UnkObj_A_50 *)a, 0x60, 0xFF, 0x95, 0);
+        func_08862BB8((UnkObj_A_50 *)a, 0x60, 0xC0);
+        func_0886171C((UnkObj_A_50 *)a, 0, (UnkObj_A_70 *)b, 0x60);
         GE_PUT(0xE7000000);
         GE_PUT(0xDBFF8007);
     }

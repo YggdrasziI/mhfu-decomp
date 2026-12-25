@@ -59,8 +59,8 @@ extern signed char func_088DE060(Unk09A4F0D0 *, u8);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec3 *, s32);
 extern void func_09C8ABE8(UnkObj_A *, s32, s32, s32, f32, Vec3 *);
-extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *, char *);
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *);
+extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec3 *, Vec3 *, Vec3 *, char *, char *);
 
 static inline void vec_set(Vec3 *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -127,10 +127,10 @@ static inline void effect_100C(Unk09AC46B0 *p) {
         pos.y = p->unk2CC;
         vec_scale(&scl, (Vec3 *)&p->unk220, 1.0f / D_09BB89B0[p->unk1E8].unk40[0]);
         vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CACF28(0x100C, D_09D19760->unk194A0[(u8)idx], D_09D19760->unk19A20[(u8)idx], 0x15, 8,
+        func_09CACF28(0x100C, (UnkObj_A_50 *)(&D_09D19760->unk194A0[(u8)idx]), (UnkObj_A_70 *)(&D_09D19760->unk19A20[(u8)idx]), 0x15, 8,
                       &pos, &ang, &scl, D_09D2F3F0_em83, D_09D2F418_em83, D_09D2F460_em83);
         pos.y += 18.0f;
-        func_09CAE3D0(0x100C, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x2A, 0xA,
+        func_09CAE3D0(0x100C, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x2A, 0xA,
                       &pos, &ang, &scl, D_09D2F480_em83, D_09D2F4B8_em83);
     }
 }

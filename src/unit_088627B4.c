@@ -5,12 +5,13 @@
 
 /* func_088627B4 */
 
+#include "unk_model.h"
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *func_0886272C(char *arg0, s32 arg1);
+extern UnkObj_A_50_0_20 *func_0886272C(UnkObj_A_50_0 *arg0, s32 arg1);
 
-char *func_088627B4(char *arg0, s32 arg1, s32 arg2) {
-    char *entry = func_0886272C(arg0, arg1);
-    return arg0 + *(s32 *)(arg0 + 0x24) + (*(u16 *)(entry + 0x16) * 16) + (arg2 * 16);
+UnkObj_A_50_0_24 *func_088627B4(UnkObj_A_50_0 *arg0, s32 arg1, s32 arg2) {
+    UnkObj_A_50_0_20 *entry = func_0886272C(arg0, arg1);
+    return (UnkObj_A_50_0_24 *)((char *)arg0 + arg0->unk24) + entry->unk16 + arg2;
 }

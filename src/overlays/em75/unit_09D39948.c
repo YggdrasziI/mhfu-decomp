@@ -49,7 +49,7 @@ extern void func_09C6F370(f32, UnkObj_A *, s32, s32);
 extern void func_09C8A430(f32, char *, s32, s32);
 extern void func_09C8ABE8(char *, s32, s32, s32, f32, Vec *);
 extern void func_09C9BD10(Vec *pos, s32 a, s32 b, f32 f, s32 c);
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern void func_09D1C910_em75(char *, f32, Vec *, Vec *);
 extern void func_09D3C058_em75(UnkObj_A *);
 
@@ -117,12 +117,12 @@ static inline s32 flag20(char *p) {
     return (s32)((*(u32 *)(p + 0x638) & 0x20) != 0);
 }
 
-static inline char *tbl_194A0(Unk09D19760 *g, u8 idx) {
-    return g->unk194A0[idx];
+static inline UnkObj_A_50 *tbl_194A0(Unk09D19760 *g, u8 idx) {
+    return &g->unk194A0[idx];
 }
 
-static inline char *tbl_19A20(Unk09D19760 *g, u8 idx) {
-    return g->unk19A20[idx];
+static inline UnkObj_A_70 *tbl_19A20(Unk09D19760 *g, u8 idx) {
+    return &g->unk19A20[idx];
 }
 
 #define KIND(p) (*(u8 *)((p) + 0x1E8))
@@ -532,7 +532,7 @@ void func_09D39948_em75(char *p, Sub *s) {
                     vec_add(&v, &w);
                     vec_set(&ang, 0.0f, 3.1415927f, 0.0f, 0.0f);
                     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-                    func_09CAE3D0(0x100C, tbl_194A0(D_09D19760, idx), tbl_19A20(D_09D19760, idx), 6, 10,
+                    func_09CAE3D0(0x100C, (UnkObj_A_50 *)tbl_194A0(D_09D19760, idx), (UnkObj_A_70 *)tbl_19A20(D_09D19760, idx), 6, 10,
                                   &v, &ang, &scl, D_09D58A10_em75, D_09D58A58_em75);
                 }
             }

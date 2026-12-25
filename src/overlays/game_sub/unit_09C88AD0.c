@@ -58,7 +58,7 @@ extern char *D_09CEE160_game_sub;
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861C7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, u8 arg4, u32 arg5);
+extern void func_08861C7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u8 arg4, u32 arg5);
 
 static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     asm {
@@ -99,5 +99,5 @@ void func_09C88AD0_game_sub(Obj *o, Obj2 *a1) {
     rot.z = ANG(o->h3A);
     func_08861E9C(&scale, &rot, &a1->pos, 3, &m);
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08861C7C(o->mdl, o->unk30, &m, mode, k, (u32)(255.0f * a));
+    func_08861C7C((UnkObj_A_50 *)o->mdl, (UnkObj_A_70 *)o->unk30, &m, mode, k, (u32)(255.0f * a));
 }

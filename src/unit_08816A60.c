@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_model.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -13,11 +14,11 @@ extern Unk089CBBEC *D_089CBBEC;
 extern int memset(void *, s32, s32);
 extern char func_08816B24;
 extern char func_08816B64;
-extern int func_0890BEC0(void *, char *, char *, s32, s32);
+extern int func_0890BEC0(UnkObj_A_80 *, char *, char *, s32, s32);
 
 Unk089CBBEC *func_08816A60(Unk089CBBEC *arg0) {
     D_089CBBEC = arg0;
-    func_0890BEC0(arg0->unkE28, &func_08816B64, &func_08816B24, 0x24, 0x14);
+    func_0890BEC0((UnkObj_A_80 *)arg0->unkE28, &func_08816B64, &func_08816B24, 0x24, 0x14);
     memset(arg0, 0, 0x1220);
     arg0->unk5A8 = 0;
     memset(arg0->unkE28, 0, 0x2D0);

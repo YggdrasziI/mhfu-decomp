@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFCBC0_lobby_task.
  * Names are hypotheses read from the code.
  */
+#include "unk_model.h"
 #pragma optimize_for_size off
 typedef signed char s8;
 typedef unsigned char u8;
@@ -48,10 +49,10 @@ typedef struct Obj {
 } Obj;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -151,8 +152,8 @@ void func_09AFCBC0_lobby_task(Obj *o) {
     rot_xyz(&m, o->ang.x, o->ang.y, o->ang.z);
     mtx_set_trans(&m, o->pos.x, o->pos.y, o->pos.z);
     func_08862354(&m, o->mdl + 0x10);
-    func_08862BB8(o->mdl, o->part, 0xFF);
-    func_08862800(o->mdl, o->part, 0xFF, 0xFF, 0xFF);
-    func_088629DC(o->mdl, o->part, 0xFF, 0xFF, 0xFF);
-    func_0886171C(o->mdl, 0, o->w30, (u8)o->part);
+    func_08862BB8((UnkObj_A_50 *)o->mdl, o->part, 0xFF);
+    func_08862800((UnkObj_A_50 *)o->mdl, o->part, 0xFF, 0xFF, 0xFF);
+    func_088629DC((UnkObj_A_50 *)o->mdl, o->part, 0xFF, 0xFF, 0xFF);
+    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->w30, (u8)o->part);
 }

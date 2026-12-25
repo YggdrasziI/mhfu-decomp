@@ -53,7 +53,7 @@ extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -210,7 +210,7 @@ void func_09CBA570_game_sub(Obj *o) {
         rot_z(&m, o->prm->rot[2]);
     }
     v3_set(&m.m[12], o->prm->pos[0], o->prm->pos[1], o->prm->pos[2]);
-    func_08862354(&m, o->base.unk2C + 0x10);
+    func_08862354(&m, (char *)o->base.unk2C->unk10);
     if (o->prm->nu != 0) {
         fu = 1.0f / (f32)o->prm->nu * (f32)(u32)o->u;
         *D_089CC000 = (*(u32 *)&fu >> 8) | 0x4A000000;

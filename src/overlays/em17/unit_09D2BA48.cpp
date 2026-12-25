@@ -55,7 +55,7 @@ extern Rec D_09D31FA8_em17[];
 
 extern f32 func_088526F8(Unk089CC438 *);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09CADE18(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -100,7 +100,7 @@ void func_09D2BA48_em17(Obj *o) {
             vec_set(&ang, 0.0f, p->ang + o->ang, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 0.008726647f * func_088526F8(D_089CC438), 0.0f);
             vec_set(&scl, o->scale, o->scale, 1.0f, 0.0f);
-            func_09CADE18(0x110D, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 0x4A, 0x19, &pos, &ang, &scl,
+            func_09CADE18(0x110D, (UnkObj_A_50 *)(*(s32 *)&o->unk2C), (UnkObj_A_70 *)(*(s32 *)&o->unk30), 0x4A, 0x19, &pos, &ang, &scl,
                           D_09D31F10_em17, &rot, D_09D31F48_em17, D_09D31F80_em17);
         } else if (p->frame > o->unk38) {
             break;

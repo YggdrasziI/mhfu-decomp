@@ -43,9 +43,9 @@ typedef struct Obj {
 } Obj;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_088629DC(char *, s32, u8, u8, u8);
-extern void func_08862BB8(char *, s32, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -255,7 +255,7 @@ void func_09CA75F8_game_sub(Obj *obj) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, obj->base.unk2C + 0x10);
+    func_08862354(&m, (char *)obj->base.unk2C->unk10);
     switch (obj->kind) {
     case 0xD:
         func_088629DC(obj->base.unk2C, obj->mode, 0xFF, 0xFF, 0xFF);

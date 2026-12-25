@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_model.h"
 #include "unk_stage.h"
 
 /* func_088C9B00 (ULES01213), piece text_088C9B00, size 0x29C.
@@ -45,7 +46,7 @@ typedef struct Anim {
 extern u32 *D_089CC000;
 extern f32 func_08897D28(f32 x);
 extern void func_08862354(char *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -106,7 +107,7 @@ void func_088C9B00(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
     m.m[14] = z;
     rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)arg0->unk1C2 / 65536.0f / 360.0f));
     func_08862354((char *)&m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_0886171C((UnkObj_A_50 *)arg1, 0, (UnkObj_A_70 *)arg0->unk70, arg3);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;

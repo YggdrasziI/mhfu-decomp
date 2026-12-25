@@ -83,7 +83,7 @@ extern s16 D_09CEB730_game_sub[];
 extern u8 D_09CEB738_game_sub[];
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, u8 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u8 arg4, Col arg5);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

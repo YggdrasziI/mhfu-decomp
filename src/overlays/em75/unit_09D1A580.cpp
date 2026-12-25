@@ -58,9 +58,9 @@ extern char D_09D51D20_em75[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08884CD4(Unk08A62D8C *);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09CAE3D0(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CACD60(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);
-extern s32 func_09CAD6A8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CAD6A8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -109,12 +109,12 @@ static inline u16 to_ang(f32 a) {
     return (u16)(s32)(0.5f + 65536.0f * a / 360.0f);
 }
 
-static inline char *get_a(Unk09D19760 *g) {
-    return g->unk19040[0];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g) {
+    return &g->unk19040[0];
 }
 
-static inline char *get_b(Unk09D19760 *g) {
-    return g->unk19460[0];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g) {
+    return &g->unk19460[0];
 }
 
 static inline f32 spread(f32 d) {
@@ -141,20 +141,20 @@ void func_09D1A580_em75(Obj *o) {
             vec_set(&ang, o->ang.x, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             s = 0.5f + 0.1f * ((u16)func_088900C4(D_08A631A0, 1) % 10);
             vec_set(&scl, s, s, s, 0.0f);
-            func_09CAE3D0(0x100E, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 0, 0xF, (Vec *)o->unk10, &ang, &scl,
+            func_09CAE3D0(0x100E, (UnkObj_A_50 *)(*(s32 *)&o->unk2C), (UnkObj_A_70 *)(*(s32 *)&o->unk30), 0, 0xF, (Vec *)o->unk10, &ang, &scl,
                           D_09D51A90_em75, D_09D51AB8_em75);
         }
         if (o->unk38 == 23) {
             vec_set(&off, 0.0f, -200.0f, 0.0f, 0.0f);
             vec_add3(&off, (Vec *)o->unk10, &pos);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAE3D0(0x100C, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 2, 0xD, &pos, &o->ang, &scl,
+            func_09CAE3D0(0x100C, (UnkObj_A_50 *)(*(s32 *)&o->unk2C), (UnkObj_A_70 *)(*(s32 *)&o->unk30), 2, 0xD, &pos, &o->ang, &scl,
                           D_09D51B10_em75, D_09D51B38_em75);
         }
         if ((o->unk38 - 24) % 5 == 0 && o->unk38 >= 24 && o->unk38 < 80) {
             vec_set(&ang, o->ang.x, o->ang.y, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAE3D0(0x100C, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 1, 0xA, (Vec *)o->unk10, &ang, &scl,
+            func_09CAE3D0(0x100C, (UnkObj_A_50 *)(*(s32 *)&o->unk2C), (UnkObj_A_70 *)(*(s32 *)&o->unk30), 1, 0xA, (Vec *)o->unk10, &ang, &scl,
                           D_09D51B50_em75, D_09D51B78_em75);
         }
         if (o->unk38 == 24) {
@@ -184,7 +184,7 @@ void func_09D1A580_em75(Obj *o) {
             pos.y = 50.0f + ((UnkObj_A *)o->unkC)->unk2CC;
             vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4 + 0xE39), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAD6A8(0x1028, get_a(D_09D19760), get_b(D_09D19760), 0x8B, 0x18, &pos, &ang, &scl,
+            func_09CAD6A8(0x1028, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x8B, 0x18, &pos, &ang, &scl,
                           D_09D51C18_em75, D_09D51C70_em75, D_09D51C98_em75);
             vec_set(&off, 0.0f, 0.0f, 300.0f, 0.0f);
             vec_rot_y(&off, ANG(((UnkObj_A *)o->unkC)->unk1F4));
@@ -192,7 +192,7 @@ void func_09D1A580_em75(Obj *o) {
             pos.y = 50.0f + ((UnkObj_A *)o->unkC)->unk2CC;
             vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4 - 0xE39), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAD6A8(0x1028, get_a(D_09D19760), get_b(D_09D19760), 0x8B, 0x18, &pos, &ang, &scl,
+            func_09CAD6A8(0x1028, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x8B, 0x18, &pos, &ang, &scl,
                           D_09D51C18_em75, D_09D51C70_em75, D_09D51C98_em75);
         }
         if ((o->unk38 - 48) % 10 == 0 && o->unk38 >= 48 && o->unk38 < 79) {
@@ -204,7 +204,7 @@ void func_09D1A580_em75(Obj *o) {
                     ANG(((UnkObj_A *)o->unkC)->unk1F4 - to_ang(15.0f + 0.1f * ((u16)func_088900C4(D_08A631A0, 1) % 100))),
                     ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAD6A8(0x1028, get_a(D_09D19760), get_b(D_09D19760), 0x8B, 0xF, &pos, &ang, &scl,
+            func_09CAD6A8(0x1028, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x8B, 0xF, &pos, &ang, &scl,
                           D_09D51CB0_em75, D_09D51CF8_em75, D_09D51D20_em75);
         }
         if ((o->unk38 - 52) % 10 == 0 && o->unk38 >= 52 && o->unk38 < 83) {
@@ -216,7 +216,7 @@ void func_09D1A580_em75(Obj *o) {
                     ANG(((UnkObj_A *)o->unkC)->unk1F4 + to_ang(15.0f + 0.1f * ((u16)func_088900C4(D_08A631A0, 1) % 100))),
                     ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CAD6A8(0x1028, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x8B, 0xF, &pos, &ang, &scl,
+            func_09CAD6A8(0x1028, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x8B, 0xF, &pos, &ang, &scl,
                           D_09D51CB0_em75, D_09D51CF8_em75, D_09D51D20_em75);
         }
     }

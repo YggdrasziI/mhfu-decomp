@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
 #include "unk_stage.h"
 
 typedef unsigned short u16;
@@ -15,7 +16,7 @@ typedef union Bits {
 } Bits;
 
 extern u32 *D_089CC000;
-extern void func_0886171C(s32, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_088C9380(Unk09A4F060_0 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
     u16 v;
@@ -51,7 +52,7 @@ void func_088C9380(Unk09A4F060_0 *arg0, s32 arg1, u16 *arg2, s32 arg3) {
         *D_089CC000 = 0x4B000000 | (g.u >> 8);
         D_089CC000++;
     }
-    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_0886171C((UnkObj_A_50 *)arg1, 0, (UnkObj_A_70 *)arg0->unk70, arg3);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;

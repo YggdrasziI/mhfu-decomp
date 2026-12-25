@@ -40,7 +40,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern C *func_09C2FE20_game_sub(Unk09D19760 *);
-extern void func_09CAFDD8_game_sub(C *, s32, s32, s32, s32, s32);
+extern void func_09CAFDD8_game_sub(C *, s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32);
 extern u8 func_09CAFDF0_game_sub(C *);
 
 struct Node {
@@ -67,7 +67,7 @@ s32 func_09CAD0F8_game_sub(s32 a, s32 b, s32 c, s32 d, Vec *v0, Vec *v1,
         return -1;
     }
     o->v4();
-    func_09CAFDD8_game_sub(o, a, b, c, 0, d);
+    func_09CAFDD8_game_sub(o, a, (UnkObj_A_50 *)b, (UnkObj_A_70 *)c, 0, d);
     *(s16 *)((char *)o + 0x60) = 0x8D;
     vec_copy((Vec *)((char *)o + 0xA0), v0);
     vec_copy((Vec *)((char *)o + 0x70), v1);

@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF91C0_lobby_task.
  * Draws the effect: projection set by GE words, frame, letters, pieces.
  */
+#include "unk_model.h"
 #include "unk_camera.h"
 
 #pragma optimize_for_size off
@@ -76,11 +77,11 @@ extern Frame D_09B0DBF0_lobby_task[4];
 extern Row D_09B0DC10_lobby_task[12];
 extern void func_088144B4(Unk089CBBE4 *, Mtx *, float, float, float, float);
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
-extern void func_08862BB8(char *, s32, u32);
-extern void func_08862800(char *, s32, u8, u8, u8);
-extern void func_088629DC(char *, s32, u8, u8, u8);
-extern void func_08862D34(char *, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u32);
+extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -296,15 +297,15 @@ void func_09AF91C0_lobby_task(Obj *o) {
             mtx_trans(&m, o->pos.x + D_09B0DBF0_lobby_task[i].x, o->pos.y + D_09B0DBF0_lobby_task[i].y, -1000.0f + o->pos.z);
             func_08862354(&m, o->mdl + 0x10);
             k = (u16)n;
-            func_08862D34(o->mdl, k, 2);
-            func_08862BB8(o->mdl, k, (u32)(255.0f * o->alpha));
-            func_08862800(o->mdl, k, 0xFF, 0xFF, 0xFF);
-            func_088629DC(o->mdl, k, 0xFF, 0xFF, 0xFF);
+            func_08862D34((UnkObj_A_50 *)o->mdl, k, 2);
+            func_08862BB8((UnkObj_A_50 *)o->mdl, k, (u32)(255.0f * o->alpha));
+            func_08862800((UnkObj_A_50 *)o->mdl, k, 0xFF, 0xFF, 0xFF);
+            func_088629DC((UnkObj_A_50 *)o->mdl, k, 0xFF, 0xFF, 0xFF);
             *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4A000000;
             D_089CC000++;
             *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
             D_089CC000++;
-            func_0886171C(o->mdl, 0, o->unk30, (u8)n);
+            func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->unk30, (u8)n);
         }
     }
     fb = 1.0f;
@@ -328,10 +329,10 @@ void func_09AF91C0_lobby_task(Obj *o) {
             mul33(&m, &l, &m);
             mtx_trans(&m, o->ent[i].pos.x, o->ent[i].pos.y, o->ent[i].pos.z);
             func_08862354(&m, o->mdl + 0x10);
-            func_08862BB8(o->mdl, D_09B0DC10_lobby_task[i].anim, 0xFF);
-            func_08862800(o->mdl, D_09B0DC10_lobby_task[i].anim, 0xFF, 0xFF, 0xFF);
-            func_088629DC(o->mdl, D_09B0DC10_lobby_task[i].anim, 0xFF, 0xFF, 0xFF);
-            func_0886171C(o->mdl, 0, o->unk30, (u8)D_09B0DC10_lobby_task[i].anim);
+            func_08862BB8((UnkObj_A_50 *)o->mdl, D_09B0DC10_lobby_task[i].anim, 0xFF);
+            func_08862800((UnkObj_A_50 *)o->mdl, D_09B0DC10_lobby_task[i].anim, 0xFF, 0xFF, 0xFF);
+            func_088629DC((UnkObj_A_50 *)o->mdl, D_09B0DC10_lobby_task[i].anim, 0xFF, 0xFF, 0xFF);
+            func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->unk30, (u8)D_09B0DC10_lobby_task[i].anim);
         }
     }
     n = 0x2C;
@@ -344,10 +345,10 @@ void func_09AF91C0_lobby_task(Obj *o) {
             mtx_trans(&m, o->ent2[i].pos.x, o->ent2[i].pos.y, o->ent2[i].pos.z);
             func_08862354(&m, o->mdl + 0x10);
             k = (u16)n;
-            func_08862BB8(o->mdl, k, 0xFF);
-            func_08862800(o->mdl, k, 0xFF, 0xFF, 0xFF);
-            func_088629DC(o->mdl, k, 0xFF, 0xFF, 0xFF);
-            func_0886171C(o->mdl, 0, o->unk30, (u8)n);
+            func_08862BB8((UnkObj_A_50 *)o->mdl, k, 0xFF);
+            func_08862800((UnkObj_A_50 *)o->mdl, k, 0xFF, 0xFF, 0xFF);
+            func_088629DC((UnkObj_A_50 *)o->mdl, k, 0xFF, 0xFF, 0xFF);
+            func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->unk30, (u8)n);
         }
     }
     *D_089CC000 = 0xE7000000;

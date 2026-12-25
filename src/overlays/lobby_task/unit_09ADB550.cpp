@@ -31,9 +31,9 @@ extern u8 func_08812144(Unk089CBBE0 *, u8, s32, s32);
 extern s32 func_08859B44(void *, s32, s32);
 extern void func_08862510(char *, s32, s32, s32);
 extern void func_088626D0(char *, Unk08A62C5C *, s32);
-extern s32 func_08862710(s32);
-extern s32 func_0886271C(s32);
-extern s32 func_088627AC(s32);
+extern s32 func_08862710(UnkObj_A_50_0 *);
+extern s32 func_0886271C(UnkObj_A_50_0 *);
+extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern s32 func_088B89B0(s32, s32);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 extern s32 sceDmacMemcpy(s32, s32, s32);
@@ -70,19 +70,19 @@ void func_09ADB550_lobby_task(Unk09B23A98 *arg0, char *arg1, u8 arg2) {
     res = entry_value(D_09A4F0D0, slot);
     part = func_088B89B0(res, 1);
     n = *(u16 *)(part + 0x1C);
-    mem = func_088627AC(part) * 16;
+    mem = func_088627AC((UnkObj_A_50_0 *)part) * 16;
     mem = func_08859B44(&D_08A62C5C->unk80000, mem + n * 8, 0x10);
     if (arg2 == 0) {
         tmp = func_08812610(D_089CBBE0, 0x29);
         if (tmp == -1) {
-            size = func_0886271C(part);
+            size = func_0886271C((UnkObj_A_50_0 *)part);
             tmp = func_08812610(D_089CBBE0, func_08812144(D_089CBBE0, 0x29, size, -1));
             sceKernelDcacheWritebackInvalidateAll();
-            sceDmacMemcpy(tmp, func_08862710(part), size);
+            sceDmacMemcpy(tmp, func_08862710((UnkObj_A_50_0 *)part), size);
         }
         func_08862510(arg1, mem, part, tmp);
     } else {
-        func_08862510(arg1, mem, part, func_08862710(part));
+        func_08862510(arg1, mem, part, func_08862710((UnkObj_A_50_0 *)part));
     }
     tmp = func_088B89B0(res, 0);
     func_09ADB7E0_lobby_task(arg1 + 0x80, func_08859B44(&D_08A62C5C->unk80000, node_count(tmp) * 0x250, 0x10), tmp,

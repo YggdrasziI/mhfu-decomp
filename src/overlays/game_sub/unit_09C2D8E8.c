@@ -18,7 +18,7 @@ extern void memset(void *, s32, s32);
 extern char *func_09C56EC8_game_sub(s32, char *);
 extern void * func_09C56E00_game_sub(Unk09D19760_19030_0 *);
 extern void func_08859C40(void *, char *);
-extern void func_09C56EB8_game_sub(Unk09D19760_19030_0 *, char *, char *, char *);
+extern void func_09C56EB8_game_sub(Unk09D19760_19030_0 *, UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *);
 
 static inline char *construct(Unk09D19760 *heap, char *mem) {
     char *obj;
@@ -39,7 +39,7 @@ static inline char *setup(char *obj, Unk09D19760 *p) {
 
     n = p->unk1902C++;
     *(u32 *)(obj + 0x20) = (n & 0xFFFFFF) | 0x3000000;
-    func_09C56EB8_game_sub((Unk09D19760_19030_0 *)obj, p->unk19040[0], p->unk190A0[0], p->unk19460[0]);
+    func_09C56EB8_game_sub((Unk09D19760_19030_0 *)obj, &p->unk19040[0], &p->unk190A0[0], &p->unk19460[0]);
     return obj;
 }
 

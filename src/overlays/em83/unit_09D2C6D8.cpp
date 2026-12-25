@@ -62,8 +62,8 @@ extern char D_09D30BD8_em83[];
 extern f32 func_088526B4(Unk089CC438 *);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_09CACF28(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
-extern s32 func_09CADE18(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern void func_09CAE000(s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -97,7 +97,7 @@ void func_09D2C6D8_em83(char *o) {
         func_08865F24((UnkObj_A *)*(char **)(o + 0xC), &pos, 0x23);
         vec_set(&ang, 0.0f, ANG(*(s32 *)(*(char **)(o + 0xC) + 0x1F4)), 0.0f, 0.0f);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        func_09CACF28(0x210D, *(s32 *)(o + 0x64), *(s32 *)(o + 0x6C), 0x50, 4, &pos, &ang, &scl,
+        func_09CACF28(0x210D, (UnkObj_A_50 *)*(s32 *)(o + 0x64), (UnkObj_A_70 *)*(s32 *)(o + 0x6C), 0x50, 4, &pos, &ang, &scl,
                       D_09D308D0_em83, D_09D308E8_em83, D_09D30910_em83);
         (*(s16 *)(o + 0x3A))++;
     }
@@ -106,7 +106,7 @@ void func_09D2C6D8_em83(char *o) {
         vec_set(&ang, 0.0f, ANG(*(s32 *)(*(char **)(o + 0xC) + 0x1F4)), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 0.0034906587f + 0.0017453294f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        func_09CADE18(0x110D, *(s32 *)(o + 0x64), *(s32 *)(o + 0x6C), 0x4A, 0x20, &pos, &ang, &scl,
+        func_09CADE18(0x110D, (UnkObj_A_50 *)*(s32 *)(o + 0x64), (UnkObj_A_70 *)*(s32 *)(o + 0x6C), 0x4A, 0x20, &pos, &ang, &scl,
                       D_09D30930_em83, &rot, D_09D30968_em83, D_09D309A0_em83);
         (*(s16 *)(o + 0x3A))++;
     }

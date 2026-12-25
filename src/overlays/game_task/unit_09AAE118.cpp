@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAE118_game_task.
  */
+#include "unk_model.h"
 #include "unk_game.h"
 
 /* func_09AAE118_game_task: timed effect spawner. Each time the timer at +0x60
@@ -78,7 +79,7 @@ extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern void func_08865F24(Sub *, Vec *, s16);
-extern s32 func_09CADE18(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -124,7 +125,7 @@ void func_09AAE118_game_task(Obj *o) {
             func_08865F24(o->c, &world, 0x17);
             vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)o->c->f1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (45.0f * func_088526F8(D_089CC438) / 12.0f / 360.0f), 0.0f);
-            func_09CADE18(0x110E, o->f2C, o->f30, 0x4A, 0xC, &world, &rot1, &scale,
+            func_09CADE18(0x110E, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 0x4A, 0xC, &world, &rot1, &scale,
                           D_09BB7B80_game_task, &rot2, D_09BB7BB8_game_task, D_09BB7BF0_game_task);
             o->f3A++;
         }
@@ -134,7 +135,7 @@ void func_09AAE118_game_task(Obj *o) {
             func_08865F24(o->c, &world, 0x17);
             vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)o->c->f1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (30.0f * func_088526F8(D_089CC438) / 8.0f / 360.0f), 0.0f);
-            func_09CADE18(0x210E, o->f2C, o->f30, 0x4A, 0x8, &world, &rot1, &scale,
+            func_09CADE18(0x210E, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 0x4A, 0x8, &world, &rot1, &scale,
                           D_09BB7C18_game_task, &rot2, D_09BB7C30_game_task, D_09BB7C68_game_task);
             o->f3A++;
         }
@@ -143,7 +144,7 @@ void func_09AAE118_game_task(Obj *o) {
         func_08865F24(o->c, &world, 0x17);
         vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)o->c->f1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (1.0f / 360.0f), 0.0f);
-        func_09CADE18(0x110E, o->f2C, o->f30, 0x4A, 0x18, &world, &rot1, &scale,
+        func_09CADE18(0x110E, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 0x4A, 0x18, &world, &rot1, &scale,
                       D_09BB7C88_game_task, &rot2, D_09BB7CB0_game_task, D_09BB7CE8_game_task);
         o->f3A++;
     }
@@ -151,7 +152,7 @@ void func_09AAE118_game_task(Obj *o) {
         func_08865F24(o->c, &world, 0x17);
         vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)o->c->f1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (1.0f / 360.0f), 0.0f);
-        func_09CADE18(0x110E, o->f2C, o->f30, 0x4A, 0x18, &world, &rot1, &scale,
+        func_09CADE18(0x110E, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 0x4A, 0x18, &world, &rot1, &scale,
                       D_09BB7D08_game_task, &rot2, D_09BB7D30_game_task, D_09BB7D68_game_task);
         o->f3A++;
     }
@@ -160,7 +161,7 @@ void func_09AAE118_game_task(Obj *o) {
             func_08865F24(o->c, &world, 0x17);
             vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)o->c->f1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (45.0f * func_088526F8(D_089CC438) / 12.0f / 360.0f), 0.0f);
-            func_09CADE18(0x210E, o->f2C, o->f30, 0x55, 0xC, &world, &rot1, &scale,
+            func_09CADE18(0x210E, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 0x55, 0xC, &world, &rot1, &scale,
                           D_09BB7D88_game_task, &rot2, D_09BB7DC0_game_task, D_09BB7DE8_game_task);
             o->f3A++;
         }
@@ -169,7 +170,7 @@ void func_09AAE118_game_task(Obj *o) {
         func_08865F24(o->c, &world, 0x17);
         vec_set(&rot1, 0.0f, 6.2831855f * (360.0f * (f32)o->c->f1F4 / 65536.0f / 360.0f), 0.0f, 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (18.0f * func_088526B4(D_089CC438) / 20.0f / 360.0f), 0.0f);
-        func_09CADE18(0x210E, o->f2C, o->f30, 0x55, 0x14, &world, &rot1, &scale,
+        func_09CADE18(0x210E, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 0x55, 0x14, &world, &rot1, &scale,
                       D_09BB7D88_game_task, &rot2, D_09BB7DC0_game_task, D_09BB7DE8_game_task);
         o->f3A++;
     }

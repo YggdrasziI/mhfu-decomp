@@ -3,26 +3,17 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-typedef struct Mat {
-    u8 unk0[16];
-} Mat;
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 
-typedef struct Part {
-    s32 unk0;
-    s32 unk4;
-    Mat *unk8;
-} Part;
-
-extern u8 *func_08862768(s32, s32, s32);
-extern u8 func_08862748(s32, s32);
-
-void func_08862BB8(Part *arg0, u16 arg1, u8 arg2) {
+void func_08862BB8(UnkObj_A_50 *arg0, u16 arg1, u8 arg2) {
     u8 *ids;
     s32 n;
     s32 i;

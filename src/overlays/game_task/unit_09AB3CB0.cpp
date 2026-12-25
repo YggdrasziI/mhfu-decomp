@@ -47,14 +47,14 @@ extern Unk09D19760 *D_09D19760;
 extern u32 D_09BB8830_game_task[];
 s32 func_088DDF94(Unk09A4F0D0 *, s32);
 char *func_088B89B0(s32, s32);
-s32 func_088627AC(char *);
+s32 func_088627AC(UnkObj_A_50_0 *);
 s32 func_08859B44(void *, s32, s32);
 s32 func_088DE060(Unk09A4F0D0 *, s32);
 s32 func_08812610(Unk089CBBE0 *, s32);
-u32 func_0886271C(char *);
+u32 func_0886271C(UnkObj_A_50_0 *);
 void func_09AB4658_game_task(Unk09C121B0 *, s32, u32);
 void sceKernelDcacheWritebackInvalidateAll(void);
-char *func_08862710(char *);
+char *func_08862710(UnkObj_A_50_0 *);
 s32 sceDmacMemcpy(s32, char *, u32);
 void func_08862510(char *, s32, char *, s32);
 s32 func_09AB4368_game_task(void *, s32, char *, f32, f32, f32);
@@ -87,12 +87,12 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, VObj *obj, s32 id)
     res = func_088DDF94(D_09A4F0D0, id);
     hdr = func_088B89B0(res, 1);
     w = *(u16 *)(hdr + 0x1C);
-    buf = func_08859B44(&D_08A62C5C->unk80000, (s32)((char *)(func_088627AC(hdr) << 4) + w * 8), 0x10);
+    buf = func_08859B44(&D_08A62C5C->unk80000, (s32)((char *)(func_088627AC((UnkObj_A_50_0 *)hdr) << 4) + w * 8), 0x10);
     kind = func_088DE060(D_09A4F0D0, id);
     slot = kind + 0x25;
     dst = func_08812610(D_089CBBE0, slot);
     if (dst == -1) {
-        size = func_0886271C(hdr);
+        size = func_0886271C((UnkObj_A_50_0 *)hdr);
         if (kind < 2) {
             e = (char *)(kind * 0x2C) + (s32)D_08A62C7C;
             n = *(s8 *)(e + 0x786);
@@ -115,7 +115,7 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, VObj *obj, s32 id)
         func_09AB4658_game_task(a0, id, size);
         dst = func_08812610(D_089CBBE0, slot);
         sceKernelDcacheWritebackInvalidateAll();
-        sceDmacMemcpy(dst, func_08862710(hdr), size);
+        sceDmacMemcpy(dst, func_08862710((UnkObj_A_50_0 *)hdr), size);
     }
     func_08862510((char *)obj, buf, hdr, dst);
 

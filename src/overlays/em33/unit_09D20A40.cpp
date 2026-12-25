@@ -43,7 +43,7 @@ extern char D_09D26490_em33[];
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09CACF28(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_08852114(Unk089CC438 *, char *, char *, f32);
 extern void func_088522CC(Unk089CC438 *, char *, s32, char *);
 
@@ -112,7 +112,7 @@ void func_09D20A40_em33(char *o) {
                         6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f),
                         6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                 vec_set(&rot, 0.0f, 0.0f, 0.7853982f, 0.0f);
-                func_09CACF28(0x200C, *(s32 *)(o + 0x80), *(s32 *)(o + 0x88), 0, 2, (Vec *)(o + 0x10), &ang, &scl,
+                func_09CACF28(0x200C, (UnkObj_A_50 *)*(s32 *)(o + 0x80), (UnkObj_A_70 *)*(s32 *)(o + 0x88), 0, 2, (Vec *)(o + 0x10), &ang, &scl,
                               D_09D263D8_em33, D_09D26400_em33, D_09D26438_em33);
                 (*(s16 *)(o + 0x3A))++;
             }

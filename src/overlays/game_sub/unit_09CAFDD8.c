@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAFDD8_game_sub.
  */
+#include "unk_model.h"
 
 /* func_09CAFDD8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -22,11 +23,11 @@ typedef struct Obj {
     s16 unk94;          /* 0x94 */
 } Obj;
 
-void func_09CAFDD8_game_sub(Obj *o, s32 a, s32 b, s32 c, s32 d, s32 e)
+void func_09CAFDD8_game_sub(Obj *o, s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, s32 e)
 {
     o->unk90 = a;
-    o->unk2C = b;
-    o->unk30 = c;
+    o->unk2C = (s32)b;
+    o->unk30 = (s32)c;
     o->unk92 = d;
     o->unk94 = e;
 }

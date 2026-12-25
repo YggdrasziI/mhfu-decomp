@@ -122,7 +122,7 @@ extern char D_09CED2C8_game_sub[];
 extern s32 func_088DE060(Unk09A4F0D0 *, u8);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -235,8 +235,8 @@ void func_09C829F0_game_sub(Obj *o, Obj2 *a1) {
     char *g;
     f32 t;
 
-    tex = D_09D19760_game_sub->unk19040[0];
-    pal = D_09D19760_game_sub->unk19460[0];
+    tex = (char *)&D_09D19760_game_sub->unk19040[0];
+    pal = (char *)&D_09D19760_game_sub->unk19460[0];
     p = &o->parts[a1->idx];
     GE_PUT(0xE7000001);
     k = 1;
@@ -615,6 +615,6 @@ void func_09C829F0_game_sub(Obj *o, Obj2 *a1) {
         mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
         break;
     }
-    func_08861D7C(tex, pal, &m, mode, k, col);
+    func_08861D7C((UnkObj_A_50 *)tex, (UnkObj_A_70 *)pal, &m, mode, k, col);
     GE_PUT(0xE7000000);
 }

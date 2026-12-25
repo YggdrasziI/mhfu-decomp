@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CC38A0_game_sub.
  */
+#include "unk_model.h"
 #include "unk_camera.h"
 
 /* func_09CC38A0_game_sub (game_sub.ovl, ULES01213)
@@ -25,7 +26,7 @@ typedef struct {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_088160F0(Unk089CBBE4 *, Vec *, f32, f32);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(float *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -105,7 +106,7 @@ void func_09CC38A0_game_sub(char *arg0) {
                         rot_y(m, 6.2831855f * (360.0f * (f32)a / 65536.0f / 360.0f));
                     }
                     func_08862354(m, *(char **)(arg0 + 0x2C) + 0x10);
-                    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30), c & 0xF);
+                    func_0886171C((UnkObj_A_50 *)(*(char **)(arg0 + 0x2C)), 0, (UnkObj_A_70 *)(*(char **)(arg0 + 0x30)), c & 0xF);
                 }
             }
             pos.x += *(f32 *)(*(char **)(arg0 + 0x34) + 8);

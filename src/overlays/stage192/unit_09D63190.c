@@ -8,6 +8,7 @@
  * flags halfword at +0x1C0, draws a model through func_0886171C, then
  * resets both values. Names are hypotheses read from the code.
  */
+#include "unk_model.h"
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
@@ -19,7 +20,7 @@ typedef struct Obj {
 } Obj;
 
 extern s32 *D_089CC000;
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_09D63190_stage192(Obj *o, char *mdl) {
     f32 fa;
@@ -37,7 +38,7 @@ void func_09D63190_stage192(Obj *o, char *mdl) {
     D_089CC000 += 1;
     *D_089CC000 = (*(unsigned int *)&fb >> 8) | 0x4B000000;
     D_089CC000 += 1;
-    func_0886171C(mdl, 0, o->unk70, 2);
+    func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)o->unk70, 2);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;

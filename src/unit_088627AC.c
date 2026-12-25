@@ -2,9 +2,10 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_model.h"
 
 typedef unsigned short u16;
 
-u16 func_088627AC(char *arg0) {
-    return *(u16 *)(arg0 + 0x1E);
+u16 func_088627AC(UnkObj_A_50_0 *arg0) {
+    return arg0->unk1E;
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_model.h"
 
 typedef signed char s8;
 typedef short s16;
@@ -12,7 +13,7 @@ extern char D_089BADAC;
 extern char func_0886159C;
 extern int func_088644E8(char *, s16);
 extern void func_0886454C(char *);
-extern int func_0890BE54(char *, char *, s32, s32);
+extern int func_0890BE54(UnkObj_A_80 *, char *, s32, s32);
 
 char *func_088CE1AC(char *arg0) {
     *(char **)arg0 = &D_089BAB28;
@@ -43,7 +44,7 @@ char *func_088CE208(char *arg0, s16 arg1) {
         if ((arg0 + 0xF80) != 0) {
             *(char **)(arg0 + 0xF80) = &D_089BAB28;
         }
-        func_0890BE54(arg0 + 0x8D0, &func_0886159C, 0x140, 5);
+        func_0890BE54((UnkObj_A_80 *)(arg0 + 0x8D0), &func_0886159C, 0x140, 5);
         func_088644E8(arg0, 0);
         if (arg1 > 0) {
             func_0886454C(arg0);

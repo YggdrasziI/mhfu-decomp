@@ -69,7 +69,7 @@ extern F2 D_09CF6928_game_sub;
 extern f32 D_09CF6930_game_sub;
 
 extern Obj *func_09C2FE20_game_sub(Unk09D19760 *p);
-extern void func_09CAFDD8_game_sub(Obj *o, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void func_09CAFDD8_game_sub(Obj *o, s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, s32 e);
 extern u8 func_09CAFDF0_game_sub(Obj *o);
 extern s32 __ptmf_test(f32 *);
 
@@ -97,7 +97,7 @@ s32 func_09CAE770_game_sub(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s16 h, Vec 
         return -1;
     }
     o->vfunc_18();
-    func_09CAFDD8_game_sub(o, a, c, d, e, f);
+    func_09CAFDD8_game_sub(o, a, (UnkObj_A_50 *)c, (UnkObj_A_70 *)d, e, f);
     o->h60 = 0x100D;
     o->wC = b;
     vec_zero(&o->vD0);

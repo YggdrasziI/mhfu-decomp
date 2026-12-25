@@ -17,7 +17,7 @@ static inline s32 flag20(Unk09AC46B0 *p) {
     return (p->unk638 & 0x20) ? 1 : 0;
 }
 
-void func_09D1B1F8_em02(Unk09AC46B0 *p, s32 a1, s16 a2, u8 *a3) {
+void func_09D1B1F8_em02(Unk09AC46B0 *p, s32 a1, s16 a2, UnkObj_A_50_8 *a3) {
     char *sub = p->unk790;
     s16 v;
     s32 hi;
@@ -59,7 +59,7 @@ void func_09D1B1F8_em02(Unk09AC46B0 *p, s32 a1, s16 a2, u8 *a3) {
         } else {
             f = 1.0f;
         }
-        e = ((u8 *)p->unk58);
+        e = ((u8 *)p->unk50.unk8);
         for (i = 0; i < 32; i++, e += 16) {
             v = D_09D29FD8_em02[i];
             if (hi && v < 8) {
@@ -87,13 +87,13 @@ void func_09D1B1F8_em02(Unk09AC46B0 *p, s32 a1, s16 a2, u8 *a3) {
         switch ((s16)a2) {
         case 0:
         case 1:
-            if (p->unk5AA >= 3) a3[3] = 0;
+            if (p->unk5AA >= 3) ((u8 *)a3)[3] = 0;
             break;
         case 2:
-            if (p->unk5AA >= 1) a3[3] = 0;
+            if (p->unk5AA >= 1) ((u8 *)a3)[3] = 0;
             break;
         case 3:
-            if (p->unk5AA >= 2) a3[3] = 0;
+            if (p->unk5AA >= 2) ((u8 *)a3)[3] = 0;
             break;
         }
         break;
@@ -103,27 +103,27 @@ void func_09D1B1F8_em02(Unk09AC46B0 *p, s32 a1, s16 a2, u8 *a3) {
         case 5:
             if (p->unk5BA >= 5) v = 2; else v = 1;
             if (hi) v += 8;
-            a3[8] = v;
+            ((u8 *)a3)[8] = v;
             break;
         case 3:
         case 8:
-            if (p->unk582 >= 1) a3[3] = 0;
+            if (p->unk582 >= 1) ((u8 *)a3)[3] = 0;
             break;
         }
         break;
     case 4:
         switch ((s16)a2) {
         case 1:
-            if (p->unk5AA < 3) a3[3] = 0;
+            if (p->unk5AA < 3) ((u8 *)a3)[3] = 0;
             break;
         case 2:
-            if (p->unk5AA >= 2 || p->unk5AA < 1) a3[3] = 0;
+            if (p->unk5AA >= 2 || p->unk5AA < 1) ((u8 *)a3)[3] = 0;
             break;
         case 3:
-            if (p->unk5AA < 2) a3[3] = 0;
+            if (p->unk5AA < 2) ((u8 *)a3)[3] = 0;
             break;
         case 0:
-            if (p->unk582 < 1) a3[3] = 0;
+            if (p->unk582 < 1) ((u8 *)a3)[3] = 0;
             break;
         }
         break;

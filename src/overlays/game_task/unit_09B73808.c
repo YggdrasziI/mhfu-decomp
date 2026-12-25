@@ -111,9 +111,9 @@ extern s16 D_09C014C0_game_task[];
 extern f32 D_09C015E8_game_task[];
 
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
-extern void func_08861D7C(char *, char *, Mtx *, s16, s32, Col);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
+extern void func_08861D7C(UnkObj_A_50 *, UnkObj_A_70 *, Mtx *, s16, s32, Col);
 extern void func_09C34320(Unk09D19760 *, Col *);
 extern void func_09B80A00_game_task(Obj *, Mtx *, Vec *);
 extern void func_09B80AF8_game_task(Obj *, Key *, s32, Col *);
@@ -330,12 +330,12 @@ static inline u8 same_id(Unk089CC438 *g, Obj *q) {
     return q->base.unk18 == g->unk6AF0E;
 }
 
-static inline char *get_a(Unk09D19760 *g, s32 i) {
-    return g->unk194A0[i];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g, s32 i) {
+    return &g->unk194A0[i];
 }
 
-static inline char *get_b(Unk09D19760 *g, s32 i) {
-    return g->unk19A20[i];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
+    return &g->unk19A20[i];
 }
 
 #define CAM ((Mtx *)D_089CBBE4->unkC80)
@@ -390,8 +390,8 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
     if (same_id(D_089CC438, o) == 0) {
         return;
     }
-    mdl0 = (Mdl *)(D_09D19760->unk19040[0]);
-    tex0 = D_09D19760->unk19460[0];
+    mdl0 = (Mdl *)((char *)&D_09D19760->unk19040[0]);
+    tex0 = (char *)&D_09D19760->unk19460[0];
     mdl = 0;
     tex = 0;
     p = o->part;
@@ -416,8 +416,8 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         if (id == -1) {
             return;
         }
-        mdl = get_a(D_09D19760, (u8)id);
-        tex = get_b(D_09D19760, (u8)id);
+        mdl = (char *)get_a(D_09D19760, (u8)id);
+        tex = (char *)get_b(D_09D19760, (u8)id);
         break;
     }
     GE_PUT(0xDBFF0006);
@@ -552,7 +552,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         GE_PUT(0xE7000001);
         mul33(CAM, &m, &m);
         col2.w = 0x80007FFF;
-        func_08861D7C((char *)mdl0, tex0, &m, md, 2, col2);
+        func_08861D7C((UnkObj_A_50 *)mdl0, (UnkObj_A_70 *)tex0, &m, md, 2, col2);
         break;
     }
     case 0x27: {
@@ -566,7 +566,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         mul33(CAM, &m, &m);
         col2.w = 0xD0007FFF;
         t = 1;
-        func_08861D7C((char *)mdl0, tex0, &m, md, t, col2);
+        func_08861D7C((UnkObj_A_50 *)mdl0, (UnkObj_A_70 *)tex0, &m, md, t, col2);
         md = 0x54;
         mtx_scale(&m, 4.2000003f, 4.2000003f, 1.0f);
         POS();
@@ -581,7 +581,7 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
         GE_PUT(0xE7000001);
         mul33(CAM, &m, &m);
         col2.w = 0x300050FF;
-        func_08861D7C((char *)mdl0, tex0, &m, md, 2, col2);
+        func_08861D7C((UnkObj_A_50 *)mdl0, (UnkObj_A_70 *)tex0, &m, md, 2, col2);
         break;
     }
     case 2:
@@ -981,8 +981,8 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             if (id == -1) {
                 return;
             }
-            mdl = get_a(D_09D19760, (u8)id);
-            tex = get_b(D_09D19760, (u8)id);
+            mdl = (char *)get_a(D_09D19760, (u8)id);
+            tex = (char *)get_b(D_09D19760, (u8)id);
             vec_scale(&scl, &p->scale, 0.5f);
             SCALE(&m, scl);
             rot_xyz(&m, ANGU(p->h14), ANGU(p->h16), ANGU(p->h18));
@@ -1023,8 +1023,8 @@ void func_09B73808_game_task(Obj *o, Node *nd) {
             SCALE(&m, p->scale);
             POS();
             h = o->base.unk40[1] - nd->pos.y;
-            num = func_08862748(mdl0->w0, 0x32);
-            idx = func_08862768(mdl0->w0, 0x32, 0);
+            num = func_08862748((UnkObj_A_50_0 *)mdl0->w0, 0x32);
+            idx = func_08862768((UnkObj_A_50_0 *)mdl0->w0, 0x32, 0);
             for (j = 0; j < num; j++, idx++) {
                 mat = mdl0->mat + *idx;
                 if (o->base.unkA0[1] >= 0.0f) {

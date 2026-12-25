@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB07D8_game_task.
  */
+#include "unk_model.h"
 #include "unk_main.h"
 
 /* func_09AB07D8_game_task: effect spawner. On step 0 of the counter at +0x38
@@ -57,7 +58,7 @@ extern f32 D_09BB87D8_game_task;
 
 extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CAEEE8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -101,7 +102,7 @@ void func_09AB07D8_game_task(Obj *o) {
         vec_copy(&pos, &o->pos);
         pos.y += -40.0f;
         vec_set(&rot, 1.5707964f, 0.0f, 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, o->f2C, o->f30, 3, 8, &pos, &rot, &scale,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 3, 8, &pos, &rot, &scale,
                       D_09BB86A8_game_task, D_09BB86E0_game_task);
         o->f3A++;
     }
@@ -109,7 +110,7 @@ void func_09AB07D8_game_task(Obj *o) {
         vec_copy(&pos, &o->pos);
         pos.y += -25.0f;
         vec_set(&rot, -1.5707964f, -0.8726647f, 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, o->f2C, o->f30, 2, 6, &pos, &rot, &scale,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)o->f2C, (UnkObj_A_70 *)o->f30, 2, 6, &pos, &rot, &scale,
                       D_09BB8700_game_task, D_09BB8738_game_task);
         o->f3A++;
     }

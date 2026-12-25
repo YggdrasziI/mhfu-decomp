@@ -80,11 +80,11 @@ extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_08852200(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -119,7 +119,7 @@ void func_09B82FA0_game_task(Obj *o, Node *node) {
     Part *p;
     Sub *sub;
     char *mdl;
-    char *pal;
+    UnkObj_A_70 *pal;
     u16 order;
     u16 k;
     u8 flat;
@@ -131,8 +131,8 @@ void func_09B82FA0_game_task(Obj *o, Node *node) {
         if (p->h8 <= 0) {
             return;
         }
-        mdl = D_09D19760->unk19040[0];
-        pal = D_09D19760->unk19460[0];
+        mdl = (char *)&D_09D19760->unk19040[0];
+        pal = &D_09D19760->unk19460[0];
         flat = 1;
         vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
         switch (p->kind) {
@@ -173,12 +173,12 @@ void func_09B82FA0_game_task(Obj *o, Node *node) {
         mode = D_09C03050_game_task[p->kind];
         if (flat == 0) {
             func_08862354(&m, mdl + 0x10);
-            func_088629DC(mdl, mode, 0xFF, 0xFF, 0xFF);
-            func_08862BB8(mdl, mode, 0xFF);
-            func_0886171C(mdl, 0, pal, (u8)mode);
+            func_088629DC((UnkObj_A_50 *)mdl, mode, 0xFF, 0xFF, 0xFF);
+            func_08862BB8((UnkObj_A_50 *)mdl, mode, 0xFF);
+            func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)mode);
         } else {
             GE_PUT(0xE7000001);
-            func_08861D7C(mdl, pal, &m, mode, k, col);
+            func_08861D7C((UnkObj_A_50 *)mdl, pal, &m, mode, k, col);
             GE_PUT(0xE7000000);
         }
         GE_PUT(0x4A000000);

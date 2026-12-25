@@ -53,8 +53,8 @@ extern void func_09ABD368_lobby_task(char *, s32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern void func_09C67348(Vec *, u8, u8, Vec *);
 extern void func_09C899B8(void *, s16, u8);
-extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -271,12 +271,12 @@ static inline void set_mode(Unk09CFBBF0 *o, s32 n) {
     o->unk8 = n;
 }
 
-static inline char *tbl_a(Unk09D19760 *g) {
-    return g->unk19040[0];
+static inline UnkObj_A_50 *tbl_a(Unk09D19760 *g) {
+    return &g->unk19040[0];
 }
 
-static inline char *tbl_b(Unk09D19760 *g) {
-    return g->unk19460[0];
+static inline UnkObj_A_70 *tbl_b(Unk09D19760 *g) {
+    return &g->unk19460[0];
 }
 
 #define U8(o) (*(u8 *)(p + (o)))
@@ -547,7 +547,7 @@ void func_09AC5118_lobby_task(char *p) {
                 pos.y -= 30.0f;
                 vec_zero(&ang);
                 func_08852114(D_089CC438, (f32)TIMER, D_09B08680_lobby_task, &scl);
-                func_09CAE3D0(0x100D, tbl_a(D_09D19760), tbl_b(D_09D19760), n, 0x10, &pos, &ang, &scl,
+                func_09CAE3D0(0x100D, (UnkObj_A_50 *)tbl_a(D_09D19760), (UnkObj_A_70 *)tbl_b(D_09D19760), n, 0x10, &pos, &ang, &scl,
                               D_09B086D8_lobby_task, D_09B08710_lobby_task);
             }
             if (window(p, 10.0f, 150.0f) == 1 && CLOCK % 6 == 0) {
@@ -555,7 +555,7 @@ void func_09AC5118_lobby_task(char *p) {
                 pos.y += 80.0f + (f32)(RND() % 20);
                 vec_set(&ang, 0.0f, 0.0f, (f32)func_088900C4(D_08A631A0, 1), 0.0f);
                 vec_set(&scl, 2.0f, 2.0f, 2.0f, 0.0f);
-                func_09CACF28(0x100D, tbl_a(D_09D19760), tbl_b(D_09D19760), 0x24, 0x14, &pos, &ang, &scl,
+                func_09CACF28(0x100D, (UnkObj_A_50 *)tbl_a(D_09D19760), (UnkObj_A_70 *)tbl_b(D_09D19760), 0x24, 0x14, &pos, &ang, &scl,
                               D_09B08730_lobby_task, D_09B08768_lobby_task, D_09B08790_lobby_task);
             }
             if ((u8)AT(392.0f) == 1 || (u8)AT(394.0f) == 1 || (u8)AT(396.0f) == 1) {

@@ -21,7 +21,7 @@ typedef struct Mtx {
 
 extern Unk09D19760 *D_09D19760;
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -125,14 +125,14 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-static inline char *get_a(Unk09D19760 *g) { return g->unk19040[0]; }
-static inline char *get_b(Unk09D19760 *g) { return g->unk19460[0]; }
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g) { return &g->unk19040[0]; }
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g) { return &g->unk19460[0]; }
 
 void func_09B6DFB8_game_task(Unk09C18FD0_502C *o) {
     Mtx m;
     Mtx half;
-    char *mdl = get_a(D_09D19760);
-    char *tex = get_b(D_09D19760);
+    char *mdl = (char *)get_a(D_09D19760);
+    char *tex = (char *)get_b(D_09D19760);
     s32 i;
     f32 x, y, z;
 
@@ -152,6 +152,6 @@ void func_09B6DFB8_game_task(Unk09C18FD0_502C *o) {
             mul33(&m, &half, &m);
         }
         func_08862354(&m, mdl + 0x10);
-        func_0886171C(mdl, 0, tex, 0x59);
+        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 0x59);
     }
 }

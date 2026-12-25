@@ -42,7 +42,7 @@ extern void func_088D18F0(char *, float *, s32);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
-extern void func_088629DC(char *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_09A97F70_game_task(Unk09A652A0 *, Mtx *, u8, s16);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -301,7 +301,7 @@ void func_09A981D8_game_task(Unk09A652A0 *o, u16 mode) {
 
     s32 n;
     s32 flag;
-    char *p;
+    UnkObj_A_50 *p;
 
     n = 1;
     switch (mode) {
@@ -333,7 +333,7 @@ void func_09A981D8_game_task(Unk09A652A0 *o, u16 mode) {
         flag = 0;
         break;
     }
-    p = D_09D19760->unk19040[0];
+    p = &D_09D19760->unk19040[0];
     if (n != 0) {
         f32 z = o->unk208;
         f32 y = o->unk2CC;

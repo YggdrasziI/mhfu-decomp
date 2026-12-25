@@ -84,8 +84,8 @@ void func_09B9F6D0_game_task(Obj *o) {
     o->h120 += o->h124;
     if (o->hF6 % 4 == 0) {
         base = D_09D19760;
-        a = base->unk19040[0];
-        b = base->unk19460[0];
+        a = (char *)&base->unk19040[0];
+        b = (char *)&base->unk19460[0];
         vec_set(&zero, 0.0f, 0.0f, 0.0f, 0.0f);
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, ANG((u32)o->h126), 0.0f);

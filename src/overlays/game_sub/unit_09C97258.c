@@ -23,10 +23,10 @@ typedef struct Obj2 {
 
 extern Unk089CBBE4 *D_089CBBE4;
 
-extern void func_088629DC(char *, unsigned short, u8, u8, u8);
-extern void func_08862BB8(char *, unsigned short, u8);
+extern void func_088629DC(UnkObj_A_50 *, unsigned short, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, unsigned short, u8);
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -79,6 +79,6 @@ void func_09C97258_game_sub(Unk09D19760_19030_0 *o, Obj2 *p) {
     m.m[13] = y;
     m.m[14] = z;
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
-    func_08862354(&m, o->unk2C + 0x10);
+    func_08862354(&m, (char *)o->unk2C->unk10);
     func_0886171C(o->unk2C, 0, o->unk30, (u8)k);
 }

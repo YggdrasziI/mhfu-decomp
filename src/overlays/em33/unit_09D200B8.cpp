@@ -41,7 +41,7 @@ extern char D_09D263A0_em33[];
 extern F2 D_09D263C8_em33;
 extern f32 D_09D263D0_em33;
 extern s32 __ptmf_test(f32 *);
-extern s32 func_09CAE770(s32, s32, s32, s32, s32, s32, s16, Vec *, char *, char *, char *, char *);
+extern s32 func_09CAE770(s32, s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, s16, Vec *, char *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -75,32 +75,32 @@ void func_09D200B8_em33(Unk09D19760_19030_0 *o) {
 
     if (o->unk38 % 14 == 0) {
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE770(0x220C, (s32)(char *)o->unkC, (s32)o->unk2C, (s32)o->unk30, 0xB, 2, 0x17, &v,
+        func_09CAE770(0x220C, (s32)(char *)o->unkC, o->unk2C, o->unk30, 0xB, 2, 0x17, &v,
                       (char *)o + 0x70, D_09D26168_em33, D_09D26190_em33, D_09D261B8_em33);
     }
     if ((o->unk38 - 8) % 14 == 0) {
         vec_set(&v, -1.5707964f, 0.0f, 2.9670596f, 0.0f);
-        func_09CAE770(0x220C, (s32)(char *)o->unkC, (s32)o->unk2C, (s32)o->unk30, 0xB, 2, 0x17, &v,
+        func_09CAE770(0x220C, (s32)(char *)o->unkC, o->unk2C, o->unk30, 0xB, 2, 0x17, &v,
                       (char *)o + 0x70, D_09D261D0_em33, D_09D261F8_em33, D_09D26220_em33);
     }
     if ((o->unk38 - 4) % 14 == 0) {
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE770(0x220C, (s32)(char *)o->unkC, (s32)o->unk2C, (s32)o->unk30, 0xC, 2, 0x17, &v,
+        func_09CAE770(0x220C, (s32)(char *)o->unkC, o->unk2C, o->unk30, 0xC, 2, 0x17, &v,
                       (char *)o + 0x70, D_09D26238_em33, D_09D26260_em33, D_09D26288_em33);
     }
     if ((o->unk38 - 12) % 14 == 0) {
         vec_set(&v, -1.5707964f, 0.0f, 2.9670596f, 0.0f);
-        func_09CAE770(0x220C, (s32)(char *)o->unkC, (s32)o->unk2C, (s32)o->unk30, 0xB, 2, 0x17, &v,
+        func_09CAE770(0x220C, (s32)(char *)o->unkC, o->unk2C, o->unk30, 0xB, 2, 0x17, &v,
                       (char *)o + 0x70, D_09D262A0_em33, D_09D262C8_em33, D_09D262F0_em33);
     }
     if (o->unk38 % 2 == 0) {
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE770(0x210D, (s32)(char *)o->unkC, (s32)o->unk2C, (s32)o->unk30, 6, 2, 0x17, &v,
+        func_09CAE770(0x210D, (s32)(char *)o->unkC, o->unk2C, o->unk30, 6, 2, 0x17, &v,
                       (char *)o + 0x70, D_09D26308_em33, D_09D26320_em33, D_09D26348_em33);
     }
     if ((o->unk38 - 2) % 2 == 0) {
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CAE770(0x210D, (s32)(char *)o->unkC, (s32)o->unk2C, (s32)o->unk30, 6, 2, 0x17, &v,
+        func_09CAE770(0x210D, (s32)(char *)o->unkC, o->unk2C, o->unk30, 6, 2, 0x17, &v,
                       (char *)o + 0x70, D_09D26360_em33, D_09D26378_em33, D_09D263A0_em33);
     }
     o->unk38 = o->unk38 + 1;

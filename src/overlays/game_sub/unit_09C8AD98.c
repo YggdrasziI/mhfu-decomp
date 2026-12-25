@@ -128,8 +128,8 @@ extern char D_09CF1E68_game_sub[];
 
 extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861C7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, u16 arg4, u32 arg5);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, u16 arg4, Col arg5);
+extern void func_08861C7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, u32 arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, Col arg5);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern s32 func_088DE060(Unk09A4F0D0 *, s32);
 
@@ -211,15 +211,15 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
     Vec rot;
     Vec scale;
     char *keys;
-    char *mdl;
-    char *tex;
+    UnkObj_A_50 *mdl;
+    UnkObj_A_70 *tex;
     u16 k;
     Part *p;
     s32 mode;
     s8 r;
 
-    mdl = D_09D19760_game_sub->unk19040[0];
-    tex = D_09D19760_game_sub->unk19460[0];
+    mdl = &D_09D19760_game_sub->unk19040[0];
+    tex = &D_09D19760_game_sub->unk19460[0];
     p = &o->parts[a1->idx];
     k = 1;
     GE_PUT(0xE7000001);
@@ -383,8 +383,8 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         case 0xB:
             if (p->flag == 0) {
                 mode = 2;
-                mdl = D_09D19760_game_sub->unk194A0[(u8)r];
-                tex = D_09D19760_game_sub->unk19A20[(u8)r];
+                mdl = &D_09D19760_game_sub->unk194A0[(u8)r];
+                tex = &D_09D19760_game_sub->unk19A20[(u8)r];
                 keys = D_09CF1758_game_sub;
                 fb = 0.25f * o->base.unk29;
                 GE_PUT((*(s32 *)&fb >> 8) | 0x4A000000);
@@ -404,8 +404,8 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
             break;
         case 0x52:
             if (p->flag == 0) {
-                mdl = D_09D19760_game_sub->unk194A0[(u8)r];
-                tex = D_09D19760_game_sub->unk19A20[(u8)r];
+                mdl = &D_09D19760_game_sub->unk194A0[(u8)r];
+                tex = &D_09D19760_game_sub->unk19A20[(u8)r];
                 mode = 0;
                 keys = D_09CF17D8_game_sub;
             } else {
@@ -417,8 +417,8 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         case 0x28:
         case 0x4E:
             if (p->flag == 0) {
-                mdl = D_09D19760_game_sub->unk194A0[(u8)r];
-                tex = D_09D19760_game_sub->unk19A20[(u8)r];
+                mdl = &D_09D19760_game_sub->unk194A0[(u8)r];
+                tex = &D_09D19760_game_sub->unk19A20[(u8)r];
                 mode = 2;
                 keys = D_09CF17D8_game_sub;
             } else {
@@ -487,8 +487,8 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         case 0x29:
         case 0x31:
             if (p->flag == 0) {
-                mdl = D_09D19760_game_sub->unk194A0[(u8)r];
-                tex = D_09D19760_game_sub->unk19A20[(u8)r];
+                mdl = &D_09D19760_game_sub->unk194A0[(u8)r];
+                tex = &D_09D19760_game_sub->unk19A20[(u8)r];
                 k = 2;
                 keys = D_09CF1998_game_sub;
                 mode = 2;
@@ -512,8 +512,8 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
             switch (o->base.unk2A) {
             case 0x52:
                 if (p->flag == 0) {
-                    mdl = D_09D19760_game_sub->unk194A0[(u8)r];
-                    tex = D_09D19760_game_sub->unk19A20[(u8)r];
+                    mdl = &D_09D19760_game_sub->unk194A0[(u8)r];
+                    tex = &D_09D19760_game_sub->unk19A20[(u8)r];
                     mode = 0;
                     keys = D_09CF1818_game_sub;
                 } else {
@@ -523,8 +523,8 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
                 break;
             default:
                 if (p->flag == 0) {
-                    mdl = D_09D19760_game_sub->unk194A0[(u8)r];
-                    tex = D_09D19760_game_sub->unk19A20[(u8)r];
+                    mdl = &D_09D19760_game_sub->unk194A0[(u8)r];
+                    tex = &D_09D19760_game_sub->unk19A20[(u8)r];
                     mode = 2;
                     keys = D_09CF19F8_game_sub;
                 } else {
@@ -578,8 +578,8 @@ void func_09C8AD98_game_sub(Obj *o, Obj2 *a1) {
         case 2:
         case 0x24:
             if (p->flag == 0) {
-                mdl = D_09D19760_game_sub->unk194A0[(u8)r];
-                tex = D_09D19760_game_sub->unk19A20[(u8)r];
+                mdl = &D_09D19760_game_sub->unk194A0[(u8)r];
+                tex = &D_09D19760_game_sub->unk19A20[(u8)r];
                 k = 2;
                 keys = D_09CF1B18_game_sub;
                 mode = 2;

@@ -55,10 +55,10 @@ extern F3 D_09BFEDC8_game_task[2];
 extern F3 D_09BFEDE0_game_task[6];
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862D34(char *, u16, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862D34(UnkObj_A_50 *, u16, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -102,7 +102,7 @@ void func_09B72AB8_game_task(char *o, Part *part) {
     f32 x, y, z;
     char *mdl;
     s32 idx;
-    char *pal;
+    UnkObj_A_70 *pal;
     s16 side;
     s16 id;
     s16 i;
@@ -112,8 +112,8 @@ void func_09B72AB8_game_task(char *o, Part *part) {
     if ((s32)(*(u16 *)(o + 0x18) == cur_id(D_089CC438)) != 0) {
         if (sub->b1 < 3) {
             idx = part->idx;
-            mdl = D_09D19760->unk19040[0];
-            pal = D_09D19760->unk19460[0];
+            mdl = (char *)&D_09D19760->unk19040[0];
+            pal = &D_09D19760->unk19460[0];
             side = *(s16 *)((char *)sub + idx * 12 + 0x42) & 1;
             i = 0;
             do {
@@ -147,13 +147,13 @@ void func_09B72AB8_game_task(char *o, Part *part) {
                 m.m[13] = py;
                 m.m[14] = pz;
                 mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
-                func_08862BB8(mdl, id, 0xFF);
+                func_08862BB8((UnkObj_A_50 *)mdl, id, 0xFF);
                 *D_089CC000 = 0xDBFF1007;
                 D_089CC000 += 1;
                 func_08862354(&m, mdl + 0x10);
-                func_088629DC(mdl, id, 0xFF, 0xFF, 0xBF);
-                func_08862D34(mdl, id, 2);
-                func_0886171C(mdl, 0, pal, (u8)id);
+                func_088629DC((UnkObj_A_50 *)mdl, id, 0xFF, 0xFF, 0xBF);
+                func_08862D34((UnkObj_A_50 *)mdl, id, 2);
+                func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)id);
                 i++;
             } while (i < 2);
             *D_089CC000 = 0xDBFF0006;

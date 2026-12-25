@@ -70,11 +70,11 @@ extern F2 D_09CF6908_game_sub;
 extern f32 D_09CF6910_game_sub;
 
 extern Obj *func_09C2FE20_game_sub(Unk09D19760 *p);
-extern void func_09CAFDD8_game_sub(Obj *o, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void func_09CAFDD8_game_sub(Obj *o, s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, s32 e);
 extern u8 func_09CAFDF0_game_sub(Obj *o);
 extern s32 __ptmf_test(f32 *);
 
-s32 func_09CAE3D0_game_sub(s32 a, s32 b, s32 c, s32 d, s32 e, Vec *v1, Vec *v2,
+s32 func_09CAE3D0_game_sub(s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, s32 e, Vec *v1, Vec *v2,
                            Vec *v3, s32 f, s32 g) {
     F3 pm;
     Obj *o;

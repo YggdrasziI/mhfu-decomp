@@ -60,12 +60,12 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline char *get_a(Unk09D19760 *g, u8 i) {
-    return g->unk194A0[i];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g, u8 i) {
+    return &g->unk194A0[i];
 }
 
-static inline char *get_b(Unk09D19760 *g, u8 i) {
-    return g->unk19A20[i];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g, u8 i) {
+    return &g->unk19A20[i];
 }
 
 void func_09D23D98_em15(Unk09AC46B0 *p, s32 kind) {
@@ -93,11 +93,11 @@ void func_09D23D98_em15(Unk09AC46B0 *p, s32 kind) {
                 func_08865F68((UnkObj_A *)p, 0xC);
                 vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
                 vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-                func_09CAEB30(0x224C, (UnkObj_A *)p, get_a(D_09D19760, idx), get_b(D_09D19760, idx),
+                func_09CAEB30(0x224C, (UnkObj_A *)p, (char *)get_a(D_09D19760, idx), (char *)get_b(D_09D19760, idx),
                               0xC, 0x10, 0x22, &pos, &ang, &scl, D_09D305F0_em15, D_09D30608_em15, D_09D30618_em15);
                 vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
                 vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
-                func_09CAE598(0x214D, (UnkObj_A *)p, get_a(D_09D19760, idx), get_b(D_09D19760, idx),
+                func_09CAE598(0x214D, (UnkObj_A *)p, (char *)get_a(D_09D19760, idx), (char *)get_b(D_09D19760, idx),
                               0, 7, 0x22, &pos, &ang, &scl, D_09D30640_em15, D_09D306A8_em15);
             }
         }

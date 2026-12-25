@@ -58,11 +58,11 @@ extern Unk09D19760 *D_09D19760_game_sub;
 
 extern s32 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08862354(Mtx *, char *);
-extern void func_08862800(char *, s32, u8, u8, u8);
-extern void func_088629DC(char *, s32, u8, u8, u8);
-extern void func_08862BB8(char *, s32, u8);
-extern void func_08862D34(char *, s32, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_08862D34(UnkObj_A_50 *, s32, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -197,11 +197,11 @@ static inline void draw2(char *mdl, char *tex, s32 mode, s16 k) {
     u8 g;
     g = 0xFF - k * 5;
     b = 0xEF - k * 7;
-    func_08862800(mdl, (u16)mode, 0xFF, g, b);
-    func_088629DC(mdl, (u16)mode, 0xFF, g, b);
-    func_08862BB8(mdl, (u16)mode, 0xFF - k * 39);
-    func_08862D34(mdl, (u16)mode, 2);
-    func_0886171C(mdl, 0, tex, (u8)mode);
+    func_08862800((UnkObj_A_50 *)mdl, (u16)mode, 0xFF, g, b);
+    func_088629DC((UnkObj_A_50 *)mdl, (u16)mode, 0xFF, g, b);
+    func_08862BB8((UnkObj_A_50 *)mdl, (u16)mode, 0xFF - k * 39);
+    func_08862D34((UnkObj_A_50 *)mdl, (u16)mode, 2);
+    func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)mode);
 }
 
 void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
@@ -237,7 +237,7 @@ void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
         rot_z(&m, ANG(o->unk29 << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
-        func_08862354(&m, o->unk2C + 0x10);
+        func_08862354(&m, (char *)o->unk2C->unk10);
         set_col(&col, k);
         func_08862800(o->unk2C, (u16)mode, col.r, col.g, col.b);
         func_088629DC(o->unk2C, (u16)mode, col.r, col.g, col.b);
@@ -254,7 +254,7 @@ void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
         rot_z(&m, ANG(o->unk2A << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
-        func_08862354(&m, o->unk2C + 0x10);
+        func_08862354(&m, (char *)o->unk2C->unk10);
         set_col(&col, 0);
         func_08862800(o->unk2C, (u16)mode, col.r, col.g, col.b);
         func_088629DC(o->unk2C, (u16)mode, col.r, col.g, col.b);
@@ -271,7 +271,7 @@ void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
         rot_z(&m, ANG(o->unk2B << 8));
         mul33(&m, &m, (char *)D_089CBBE4->unkC80);
         v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
-        func_08862354(&m, o->unk2C + 0x10);
+        func_08862354(&m, (char *)o->unk2C->unk10);
         set_col(&col, 0);
         func_08862800(o->unk2C, (u16)mode, col.r, col.g, col.b);
         func_088629DC(o->unk2C, (u16)mode, col.r, col.g, col.b);
@@ -285,8 +285,8 @@ void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
         w = D_09D19760_game_sub;
         idx = r;
         k = (s16)(k - 4);
-        mdl = w->unk194A0[idx];
-        tex = w->unk19A20[idx];
+        mdl = (char *)&w->unk194A0[idx];
+        tex = (char *)&w->unk19A20[idx];
         mode2 = 9;
         if (k < 3) {
             s.y = s.x = 0.1f + 0.10000001f * k;
@@ -302,7 +302,7 @@ void func_09C6A558_game_sub(Unk09D19760_19030_0 *o) {
             rot_xyz(&m, ANG(o->unk2A << 8), ANG(o->unk2B << 8), (u16)(c + (u16)(o->unk2A << 8)));
         }
         v3_set(&m.m[12], o->unk10[0], o->unk10[1], o->unk10[2]);
-        func_08862354(&m, o->unk2C + 0x10);
+        func_08862354(&m, (char *)o->unk2C->unk10);
         draw2(mdl, tex, mode2, k);
     }
     *D_089CC000 = 0xE7000001;

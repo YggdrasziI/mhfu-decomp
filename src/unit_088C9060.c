@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_model.h"
 #include "unk_stage.h"
 
 /* func_088C9060: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
@@ -23,7 +24,7 @@ typedef struct Anim {
 } Anim;
 
 extern s32 *D_089CC000;
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(f32 *, char *);
 
 static inline void mtx_identity(float *dst) {
@@ -142,7 +143,7 @@ void func_088C9060(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
         rot_z(m, arg2->angle);
     }
     func_08862354(m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_0886171C((UnkObj_A_50 *)arg1, 0, (UnkObj_A_70 *)arg0->unk70, arg3);
     func_08862354(arg0->unk10, arg1 + 0x10);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;

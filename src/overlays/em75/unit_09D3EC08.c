@@ -9,8 +9,8 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 
 static inline s32 is_flag20(Unk09AC46B0 *p) {
@@ -21,32 +21,32 @@ void func_09D3EC08_em75(Unk09AC46B0 *p, s32 kind) {
     s32 n;
     u8 *idx;
     s32 i;
-    u8 *e;
+    UnkObj_A_50_8 *e;
     char *sub;
     char *q;
 
-    n = (u8)func_08862748(((char *)p->unk50), kind);
-    idx = func_08862768(((char *)p->unk50), kind, 0);
+    n = (u8)func_08862748(p->unk50.unk0, kind);
+    idx = func_08862768(p->unk50.unk0, kind, 0);
     sub = p->unk790;
     for (i = 0; i < n; i++, idx++) {
-        e = ((u8 *)p->unk58) + *idx * 16;
-        e[3] = p->unk230;
+        e = &p->unk50.unk8[*idx];
+        e->unk0[3] = p->unk230;
         switch (kind) {
         case 0:
-            if (!(p->unk2B8 & 1)) e[3] = 0;
+            if (!(p->unk2B8 & 1)) e->unk0[3] = 0;
             break;
         case 1:
-            if (p->unk2B8 & 1) e[3] = 0;
+            if (p->unk2B8 & 1) e->unk0[3] = 0;
             break;
         case 2:
         case 8:
             switch (i) {
             case 0:
-                if (is_flag20(p) == 0 && *(s8 *)(sub + 9) == 0) e[3] = 0;
+                if (is_flag20(p) == 0 && *(s8 *)(sub + 9) == 0) e->unk0[3] = 0;
                 break;
             case 1:
                 if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 1 || (is_flag20(p) == 0 && *(s8 *)(sub + 9) == 0)) {
-                    e[3] = 0;
+                    e->unk0[3] = 0;
                 }
                 break;
             }
@@ -54,49 +54,49 @@ void func_09D3EC08_em75(Unk09AC46B0 *p, s32 kind) {
         case 7:
             switch (i) {
             case 0:
-                if (p->unk582 < 2) e[3] = 0;
+                if (p->unk582 < 2) e->unk0[3] = 0;
                 break;
             }
             break;
         case 3:
             switch (i) {
             case 2:
-                if (p->unk592 > 0) e[3] = 0;
+                if (p->unk592 > 0) e->unk0[3] = 0;
                 break;
             case 3:
-                if (p->unk592 <= 0) e[3] = 0;
+                if (p->unk592 <= 0) e->unk0[3] = 0;
                 break;
             case 4:
-                if (p->unk5B2 > 0) e[3] = 0;
+                if (p->unk5B2 > 0) e->unk0[3] = 0;
                 break;
             case 5:
-                if (p->unk5B2 <= 0) e[3] = 0;
+                if (p->unk5B2 <= 0) e->unk0[3] = 0;
                 break;
             case 6:
-                if (p->unk582 >= 2) e[3] = 0;
+                if (p->unk582 >= 2) e->unk0[3] = 0;
                 break;
             }
             break;
         case 4:
             switch (i) {
             case 2:
-                if (!(p->unk2B8 & 1)) e[3] = 0;
+                if (!(p->unk2B8 & 1)) e->unk0[3] = 0;
                 break;
             case 3:
-                if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 1) e[3] = 0;
+                if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 1) e->unk0[3] = 0;
                 break;
             case 4:
-                if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 0) e[3] = 0;
+                if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 0) e->unk0[3] = 0;
                 break;
             }
             break;
         case 5:
             switch (i) {
             case 0:
-                if (is_flag20(p) == 1) e[3] = 0;
+                if (is_flag20(p) == 1) e->unk0[3] = 0;
                 break;
             case 1:
-                if (is_flag20(p) == 0) e[3] = 0;
+                if (is_flag20(p) == 0) e->unk0[3] = 0;
                 break;
             }
             break;
@@ -104,7 +104,7 @@ void func_09D3EC08_em75(Unk09AC46B0 *p, s32 kind) {
             switch (i) {
             case 1:
                 if (p->unk582 >= 2) {
-                    e[3] = 0;
+                    e->unk0[3] = 0;
                     break;
                 }
                 /* fall through */
@@ -115,7 +115,7 @@ void func_09D3EC08_em75(Unk09AC46B0 *p, s32 kind) {
                 } else {
                     if (*(s8 *)(q + 8) > 0) *(s8 *)(q + 8) -= 1;
                 }
-                e[3] = (u16)(255.0f * (*(s8 *)(q + 8) / 30.0f));
+                e->unk0[3] = (u16)(255.0f * (*(s8 *)(q + 8) / 30.0f));
                 break;
             }
             break;

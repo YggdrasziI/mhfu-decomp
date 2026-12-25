@@ -5,6 +5,7 @@
  * back from the home slot with `lbu`).
  */
 
+#include "unk_model.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
@@ -13,20 +14,20 @@ typedef unsigned int u32;
 typedef struct { u8 b0, b1, b2, b3; } B4;
 
 extern u32 *D_089CC000;
-extern void func_0886171C(s32, s32, s32, s32);
-extern void func_08862354(s32, s32);
-extern void func_08862800(s32, s32, u8, u8, u8);
-extern void func_088629DC(s32, s32, u8, u8, u8);
-extern void func_08862BB8(s32, s32, u8);
-extern void func_08862D34(s32, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern void func_08862354(s32, float *);
+extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 
-void func_08861D7C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, B4 arg5) {
+void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, s32 arg2, s32 arg3, s32 arg4, B4 arg5) {
     s32 temp_s0 = arg3 & 0xFFFF;
 
     func_08862D34(arg0, temp_s0, arg4 & 0xFF);
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    func_08862354(arg2, arg0 + 0x10);
+    func_08862354(arg2, arg0->unk10);
     func_08862800(arg0, temp_s0, arg5.b0, arg5.b1, arg5.b2);
     func_088629DC(arg0, temp_s0, arg5.b0, arg5.b1, arg5.b2);
     func_08862BB8(arg0, temp_s0, arg5.b3);

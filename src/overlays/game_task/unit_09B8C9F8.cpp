@@ -133,8 +133,8 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32
 
 extern Unk09D19760 *D_09D19760;
 extern void func_08862354(RowMtx *, char *);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static f32 func_09B8CDC8_game_task(f32);
 static f32 func_09B8CDF0_game_task(f32, f32);
@@ -210,7 +210,7 @@ void func_09B8C9F8_game_task(char *o, char *part) {
     RowMtx m;
     Unk09D19760 *g;
     char *mdl;
-    char *list;
+    UnkObj_A_70 *list;
     s32 tex;
     u32 ay;
     u32 ax;
@@ -218,8 +218,8 @@ void func_09B8C9F8_game_task(char *o, char *part) {
 
     if (is_current(o, D_089CC438) != 0) {
         g = D_09D19760;
-        mdl = g->unk19040[0];
-        list = g->unk19460[0];
+        mdl = (char *)&g->unk19040[0];
+        list = &g->unk19460[0];
         z = *(f32 *)(part + 0x28);
         y = *(f32 *)(part + 0x24);
         x = *(f32 *)(part + 0x20);
@@ -238,8 +238,8 @@ void func_09B8C9F8_game_task(char *o, char *part) {
             rot_y(&m, ANG(*(s32 *)(o + 0x94)));
         }
         func_08862354(&m, mdl + 0x10);
-        func_08862BB8(mdl, tex, 0xFF);
-        func_0886171C(mdl, 0, list, (u8)tex);
+        func_08862BB8((UnkObj_A_50 *)mdl, tex, 0xFF);
+        func_0886171C((UnkObj_A_50 *)mdl, 0, list, (u8)tex);
     }
 }
 #pragma optimize_for_size reset

@@ -1,6 +1,7 @@
 /* unit_09D63290: module stage080 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63290_stage080.
  */
+#include "unk_model.h"
 #include "unk_game.h"
 
 /* func_09D63290_stage080 (stage080.ovl, ULES01213)
@@ -38,8 +39,8 @@ extern s32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
-extern void func_08862BB8(char *, u16, s32);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, u16, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_09D63290_stage080(Obj *o, char *mdl, Key *k) {
     f32 fb;
@@ -50,8 +51,8 @@ void func_09D63290_stage080(Obj *o, char *mdl, Key *k) {
         *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
         D_089CC000 += 1;
         func_08852618(D_089CC438, k->track, &fa, (f32)o->frame[k->idx]);
-        func_08862BB8(mdl, k->mode, (u32)(255.0f * fa));
-        func_0886171C(mdl, 0, o->unk70, (u8)k->mode);
+        func_08862BB8((UnkObj_A_50 *)mdl, k->mode, (u32)(255.0f * fa));
+        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)o->unk70, (u8)k->mode);
         *D_089CC000 = 0x4B000000;
         D_089CC000 += 1;
     }

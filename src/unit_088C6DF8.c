@@ -7,6 +7,7 @@
  * heap at 0xA28C): reads the parts 0-5 of a resource (func_088B89B0) and
  * copies two of them into memory returned by func_088C70D8 (DMA copy).
  */
+#include "unk_model.h"
 #include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
@@ -20,12 +21,12 @@ extern Unk09D1A060 *D_09D1A060;
 extern void func_08859AE4(void *, void *, s32);
 extern s32 func_08859B44(void *, s32, s32);
 extern char *func_088B89B0(char *, s32);
-extern s32 func_088627AC(char *);
-extern s32 func_0886271C(char *);
-extern char *func_08862710(char *);
+extern s32 func_088627AC(UnkObj_A_50_0 *);
+extern s32 func_0886271C(UnkObj_A_50_0 *);
+extern char *func_08862710(UnkObj_A_50_0 *);
 extern s32 func_088C70D8(Unk09A4F060 *, s32);
-extern s32 func_088623DC(char *, s32, char *, s32);
-extern s32 func_08862518(char *, s32, char *, u8);
+extern s32 func_088623DC(UnkObj_A_50 *, s32, UnkObj_A_50_0 *, s32);
+extern s32 func_08862518(UnkObj_A_70 *, s32, char *, u8);
 extern void func_088CAEC8(Unk09A4F060_0 *, char *);
 extern void func_08814A14(Unk089CBBE4 *, char *);
 extern void func_09C386E8(Unk09D1A060 *, char *);
@@ -48,17 +49,17 @@ void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
 
     r = func_088B89B0(arg1, 0);
     b = *(u16 *)(r + 0x1C);
-    size = func_088627AC(r) * 16;
+    size = func_088627AC((UnkObj_A_50_0 *)r) * 16;
     a = func_08859B44(&arg0->unkA28C, size + b * 8, 0x10);
-    size = func_0886271C(r);
+    size = func_0886271C((UnkObj_A_50_0 *)r);
     dst = func_088C70D8(arg0, size);
     sceKernelDcacheWritebackInvalidateAll();
-    sceDmacMemcpy(dst, func_08862710(r), size);
-    func_088623DC(arg0->unk0->unk50, a, r, dst);
+    sceDmacMemcpy(dst, func_08862710((UnkObj_A_50_0 *)r), size);
+    func_088623DC((UnkObj_A_50 *)arg0->unk0->unk50, a, (UnkObj_A_50_0 *)r, dst);
 
     r = func_088B89B0(arg1, 1);
     if (r != 0) {
-        func_08862518(arg0->unk0->unk70, func_08859B44(&arg0->unkA28C, *(s32 *)(r + 8) << 5, 0x10), r, 0);
+        func_08862518((UnkObj_A_70 *)arg0->unk0->unk70, func_08859B44(&arg0->unkA28C, *(s32 *)(r + 8) << 5, 0x10), r, 0);
     }
 
     r = func_088B89B0(arg1, 3);
@@ -69,13 +70,13 @@ void func_088C6DF8(Unk09A4F060 *arg0, char *arg1, u8 arg2) {
     r = func_088B89B0(arg1, 2);
     if (r != 0) {
         a = *(u16 *)(r + 0x1C);
-        b = func_088627AC(r) * 16;
+        b = func_088627AC((UnkObj_A_50_0 *)r) * 16;
         b = func_08859B44(&arg0->unkA28C, b + a * 8, 0x10);
-        size = func_0886271C(r);
+        size = func_0886271C((UnkObj_A_50_0 *)r);
         dst = func_088C70D8(arg0, size);
         sceKernelDcacheWritebackInvalidateAll();
-        sceDmacMemcpy(dst, func_08862710(r), size);
-        func_088623DC(arg0->unk0->unk1D0, b, r, dst);
+        sceDmacMemcpy(dst, func_08862710((UnkObj_A_50_0 *)r), size);
+        func_088623DC((UnkObj_A_50 *)arg0->unk0->unk1D0, b, (UnkObj_A_50_0 *)r, dst);
     }
 
     if (arg2 == 1) {

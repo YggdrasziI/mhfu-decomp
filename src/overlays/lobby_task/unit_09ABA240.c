@@ -40,8 +40,8 @@ extern u8 D_0899C9B8[];
 extern Unk09CFB898 *D_09CFB898;
 extern const u8 D_09B08650_lobby_task[];
 
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern s32 func_08857D88(Unk089CC438 *, char *);
 extern s32 func_08858184(Unk089CC438 *, char *);
 extern void func_0885821C(float *, Unk089CC438 *, int);
@@ -60,8 +60,8 @@ static inline s16 get_group(char *rec) {
     return func_08858184(D_089CC438, rec) + 9;
 }
 
-#define MODEL (a0->unk50)
-#define MATS (a0->unk58)
+#define MODEL ((char *)a0->unk50.unk0)
+#define MATS ((char *)a0->unk50.unk8)
 
 void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
     Ent *ent;
@@ -95,8 +95,8 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
         if (ent->group == i) {
             *(u8 *)((char *)a0 + i + 0x2FF) = 1;
             if (ent->n != 0) {
-                n = (u8)func_08862748(MODEL, i);
-                p = func_08862768(MODEL, i, 0);
+                n = (u8)func_08862748((UnkObj_A_50_0 *)MODEL, i);
+                p = func_08862768((UnkObj_A_50_0 *)MODEL, i, 0);
                 sub = ent->sub;
                 k = 0;
                 for (j = 0; j < n; j++) {
@@ -127,8 +127,8 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
     if (a0->unk480 == 0x20) {
         rec = (char *)&D_089CC438->unk4A0.unk6974C[a0->unk1E6];
         if ((u32)(*(s32 *)(*(char **)((char *)a0 + 0x4E0) + 0xC) - 0xAB) < 2) {
-            n = (u8)func_08862748(MODEL, 1);
-            p = func_08862768(MODEL, 1, 0);
+            n = (u8)func_08862748((UnkObj_A_50_0 *)MODEL, 1);
+            p = func_08862768((UnkObj_A_50_0 *)MODEL, 1, 0);
             for (i = 0; i < n; i++) {
                 e = (u8 *)(MATS + p[i] * 16);
                 col = &D_0899C9B8[a0->unk4FA * 4];
@@ -139,8 +139,8 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
                 e[3] = 0xFF;
             }
         } else {
-            n = (u8)func_08862748(MODEL, 1);
-            p = func_08862768(MODEL, 1, 0);
+            n = (u8)func_08862748((UnkObj_A_50_0 *)MODEL, 1);
+            p = func_08862768((UnkObj_A_50_0 *)MODEL, 1, 0);
             for (i = 0; i < n; i++) {
                 e = (u8 *)(MATS + p[i] * 16);
                 col = &D_0899C9B8[*(u8 *)(rec + 2) * 4];
@@ -151,7 +151,7 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
                 e[3] = 0xFF;
             }
         }
-        p = func_08862768(MODEL, 1, 0);
+        p = func_08862768((UnkObj_A_50_0 *)MODEL, 1, 0);
         switch (D_089CC438->unk4A0.unk69CFC) {
         case 0:
             a0->unk301 = 1;
@@ -187,7 +187,7 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
         default:
             id = get_group(rec);
             ((u8 *)((char *)a0 + 0x2FF))[id] = 1;
-            p = func_08862768(MODEL, id, 0);
+            p = func_08862768((UnkObj_A_50_0 *)MODEL, id, 0);
             e = (u8 *)(MATS + p[1] * 16);
             sel = func_08857D88(D_089CC438, rec);
             func_0885821C((float *)&f0, D_089CC438, sel);
@@ -197,8 +197,8 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
             break;
         }
     } else {
-        func_08862748(MODEL, 0);
-        p = func_08862768(MODEL, 0, 0);
+        func_08862748((UnkObj_A_50_0 *)MODEL, 0);
+        p = func_08862768((UnkObj_A_50_0 *)MODEL, 0, 0);
         if (D_09B08650_lobby_task[0] != 0xFF) {
             q = D_09B08650_lobby_task;
             do {

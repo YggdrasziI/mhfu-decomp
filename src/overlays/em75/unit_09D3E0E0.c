@@ -18,8 +18,8 @@ extern u32 *D_089CC000;
 extern f32 D_09D54B80_em75[];
 extern char D_09D54B98_em75[];
 
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
 
@@ -50,8 +50,8 @@ void func_09D3E0E0_em75(char *p, s32 kind) {
     u8 *e;
     f32 a;
 
-    n = (u8)func_08862748(*(char **)(p + 0x50), kind);
-    idx = func_08862768(*(char **)(p + 0x50), kind, 0);
+    n = (u8)func_08862748((UnkObj_A_50_0 *)(*(char **)(p + 0x50)), kind);
+    idx = func_08862768((UnkObj_A_50_0 *)(*(char **)(p + 0x50)), kind, 0);
     switch (kind) {
     case 2:
         ge_tex_offset_u((D_089CC438->unk1C & 0x3F) / 64.0f);

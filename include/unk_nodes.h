@@ -1,6 +1,8 @@
 #ifndef UNK_NODES_H
 #define UNK_NODES_H
 
+#include "unk_model.h"
+
 typedef struct Unk09C18FD0_50A0 {
     /* 0x0 */ int unk0;
     /* 0x4 */ int unk4;
@@ -200,9 +202,9 @@ typedef struct Unk09D19760_19030_0 {
     /* 0x29 */ unsigned char unk29;
     /* 0x2A */ unsigned char unk2A;
     /* 0x2B */ unsigned char unk2B;
-    /* 0x2C */ char *unk2C; /* func_09C56EB8 sets these three: often an element of unk19040, unk19460 and unk190A0 */
-    /* 0x30 */ char *unk30;
-    /* 0x34 */ char *unk34;
+    /* 0x2C */ UnkObj_A_50 *unk2C; /* func_09C56EB8 sets these three: often an element of unk19040, unk19460 and unk190A0 */
+    /* 0x30 */ UnkObj_A_70 *unk30;
+    /* 0x34 */ UnkObj_A_80 *unk34;
     /* 0x38 */ short unk38;
     /* 0x3A */ short unk3A;
     /* 0x3C */ float unk3C;
@@ -241,8 +243,8 @@ typedef struct Unk089BE1D0 {
     /* 0x1C */ int unk1C[3]; /* a pointer to member function in the C++ units */
 #endif
     /* 0x28 */ int unk28;
-    /* 0x2C */ char *unk2C;
-    /* 0x30 */ char *unk30;
+    /* 0x2C */ UnkObj_A_50 *unk2C;
+    /* 0x30 */ UnkObj_A_70 *unk30;
 } Unk089BE1D0;
 
 /* The list: many units only match when its two members are read as one structure. */
@@ -262,17 +264,17 @@ typedef struct Unk09D19760 {
     /* 0x1902C */ int unk1902C;
     /* 0x19030 */ Unk09D19760_19030 unk19030;
     char pad19038[0x8];
-    /* 0x19040 */ char unk19040[3][0x20];
-    /* 0x190A0 */ char unk190A0[3][0x140];
-    /* 0x19460 */ char unk19460[3][0x10];
+    /* 0x19040 */ UnkObj_A_50 unk19040[3];
+    /* 0x190A0 */ UnkObj_A_80 unk190A0[3];
+    /* 0x19460 */ UnkObj_A_70 unk19460[3];
     /* 0x19490 */ unsigned char unk19490;
     /* 0x19491 */ unsigned char unk19491;
     /* 0x19492 */ unsigned char unk19492;
     /* 0x19493 */ unsigned char unk19493;
     char pad19494[0xC];
-    /* 0x194A0 */ char unk194A0[4][0x20];
-    /* 0x19520 */ char unk19520[4][0x140];
-    /* 0x19A20 */ char unk19A20[4][0x10];
+    /* 0x194A0 */ UnkObj_A_50 unk194A0[4];
+    /* 0x19520 */ UnkObj_A_80 unk19520[4];
+    /* 0x19A20 */ UnkObj_A_70 unk19A20[4];
     /* 0x19A60 */ unsigned char unk19A60[82]; /* used elements of unk19BC0 */
     /* 0x19AB2 */ unsigned char unk19AB2[256]; /* used elements of unk1AB20 */
     char pad19BB2[0xE];

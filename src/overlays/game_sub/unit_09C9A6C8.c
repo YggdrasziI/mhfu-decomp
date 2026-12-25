@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9A6C8_game_sub.
  */
+#include "unk_model.h"
 #include "unk_camera.h"
 
 /* func_09C9A6C8_game_sub (game_sub.ovl, ULES01213)
@@ -76,10 +77,10 @@ extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -160,8 +161,8 @@ void func_09C9A6C8_game_sub(Obj *arg0, Obj2 *arg1) {
         a = e->b41;
     }
     func_08862354(&m, arg0->mdl + 0x10);
-    func_08862BB8(arg0->mdl, (u16)mode, a);
-    func_088629DC(arg0->mdl, (u16)mode, col.r, col.g, col.b);
-    func_08862800(arg0->mdl, (u16)mode, col.r, col.g, col.b);
-    func_0886171C(arg0->mdl, 0, arg0->unk30, (u8)mode);
+    func_08862BB8((UnkObj_A_50 *)arg0->mdl, (u16)mode, a);
+    func_088629DC((UnkObj_A_50 *)arg0->mdl, (u16)mode, col.r, col.g, col.b);
+    func_08862800((UnkObj_A_50 *)arg0->mdl, (u16)mode, col.r, col.g, col.b);
+    func_0886171C((UnkObj_A_50 *)arg0->mdl, 0, (UnkObj_A_70 *)arg0->unk30, (u8)mode);
 }

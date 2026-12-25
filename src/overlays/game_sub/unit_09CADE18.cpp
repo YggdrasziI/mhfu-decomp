@@ -73,7 +73,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Obj *func_09C2FE20_game_sub(Unk09D19760 *p);
-extern void func_09CAFDD8_game_sub(Obj *o, s32 a, char *b, char *c, s32 d, s32 e);
+extern void func_09CAFDD8_game_sub(Obj *o, s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, s32 e);
 extern u8 func_09CAFDF0_game_sub(Obj *o);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -90,7 +90,7 @@ static inline void vec_zero(Vec *dst) {
     }
 }
 
-s32 func_09CADE18_game_sub(s32 a0, char *a1, char *a2, s32 a3, s32 a4, Vec *a5, Vec *a6,
+s32 func_09CADE18_game_sub(s32 a0, UnkObj_A_50 *a1, char *a2, s32 a3, s32 a4, Vec *a5, Vec *a6,
                            Vec *a7, char *a8, Vec *a9, char *a10, char *a11) {
     Obj *o;
     Unk09D19760 *p;
@@ -100,7 +100,7 @@ s32 func_09CADE18_game_sub(s32 a0, char *a1, char *a2, s32 a3, s32 a4, Vec *a5, 
         return -1;
     }
     o->b4();
-    func_09CAFDD8_game_sub(o, a0, a1, a2, a3, a4);
+    func_09CAFDD8_game_sub(o, a0, a1, (UnkObj_A_70 *)a2, a3, a4);
     o->kind = 0x20F;
     vec_copy(a5, &o->vA0);
     vec_copy(a6, &o->vB0);

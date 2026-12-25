@@ -38,7 +38,7 @@ extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -121,7 +121,7 @@ void func_09CCC218_game_sub(Obj *o) {
     m.m[10] = 2.0f;
     apply_rot_y(&m, ANG((u32)o->h3E));
     v3_set(&m.m[12], o->x, o->y, o->z);
-    func_08862354(&m, o->base.unk2C + 0x10);
+    func_08862354(&m, (char *)o->base.unk2C->unk10);
     func_0886171C(o->base.unk2C, 0, o->base.unk30, *o->kind);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;

@@ -5,6 +5,7 @@
  */
 
 
+#include "unk_model.h"
 #pragma optimize_for_size off
 typedef struct Mtx { float m[16]; } __attribute__((aligned(16))) Mtx;
 
@@ -16,7 +17,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(float *, char *);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -159,5 +160,5 @@ void func_09C893B0_game_sub(char *arg0, Obj2 *arg1) {
     m.m[13] = y;
     m.m[14] = z;
     func_08862354(m.m, *(char **)(arg0 + 0x2C) + 0x10);
-    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30), (u8)k);
+    func_0886171C((UnkObj_A_50 *)(*(char **)(arg0 + 0x2C)), 0, (UnkObj_A_70 *)(*(char **)(arg0 + 0x30)), (u8)k);
 }

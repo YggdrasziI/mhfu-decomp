@@ -1,6 +1,7 @@
 /* unit_09D63648: module stage210 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63648_stage210.
  */
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -11,7 +12,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(float *, char *);
 
 static inline void mtx_identity(float *dst) {
@@ -107,5 +108,5 @@ void func_09D63648_stage210(char *arg0) {
     m[13] = y;
     m[14] = z;
     func_08862354(m, *(char **)(arg0 + 0x2C) + 0x10);
-    func_0886171C(*(char **)(arg0 + 0x2C), 0, *(char **)(arg0 + 0x30), 1);
+    func_0886171C((UnkObj_A_50 *)(*(char **)(arg0 + 0x2C)), 0, (UnkObj_A_70 *)(*(char **)(arg0 + 0x30)), 1);
 }

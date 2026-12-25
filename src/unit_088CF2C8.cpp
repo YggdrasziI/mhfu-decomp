@@ -372,7 +372,7 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
     u16 w;
     float amp;
 
-    bones = *(Bone **)&arg0->unk1090;
+    bones = *(Bone **)&arg0->unkF80.unk110[0];
     item = (((Hdr *)arg0->unk7F4))->unk8;
     state = (State *)((char *)arg0 + 0x7F8);
     for (i = 0; i < (((Hdr *)arg0->unk7F4))->unk2; i++, item++, state++) {

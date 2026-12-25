@@ -4,6 +4,7 @@
  * +0x80 (part indices: s8 bytes 9, 8, 7, 6 of D_09BB89B0[0].unk1A8[4]) by the angles
  * held in the words at +0x608, +0x604, +0x600 and +0x5FC.
  */
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -13,7 +14,7 @@ typedef float f32;
 
 #include "unk_records.h"
 
-extern char *func_0886421C(char *, s32);
+extern char *func_0886421C(UnkObj_A_80 *, s32);
 extern UnkRec1D0_A D_09BB89B0[];
 
 static inline void rot_y(float *d, float *m, float ang) {
@@ -42,16 +43,16 @@ static inline void rot_y(float *d, float *m, float ang) {
 void func_09D2F9C0_em01(char *p) {
     char *t = (char *)D_09BB89B0[0].unk1A8[4];
 
-    rot_y((float *)(func_0886421C(p + 0x80, *(s8 *)(t + 9)) + 0x150),
-          (float *)(func_0886421C(p + 0x80, *(s8 *)(t + 9)) + 0x150),
+    rot_y((float *)(func_0886421C((UnkObj_A_80 *)(p + 0x80), *(s8 *)(t + 9)) + 0x150),
+          (float *)(func_0886421C((UnkObj_A_80 *)(p + 0x80), *(s8 *)(t + 9)) + 0x150),
           6.2831855f * ((360.0f * (f32)*(u32 *)(p + 0x608) / 65536.0f) / 360.0f));
-    rot_y((float *)(func_0886421C(p + 0x80, *(s8 *)(t + 8)) + 0x150),
-          (float *)(func_0886421C(p + 0x80, *(s8 *)(t + 8)) + 0x150),
+    rot_y((float *)(func_0886421C((UnkObj_A_80 *)(p + 0x80), *(s8 *)(t + 8)) + 0x150),
+          (float *)(func_0886421C((UnkObj_A_80 *)(p + 0x80), *(s8 *)(t + 8)) + 0x150),
           6.2831855f * ((360.0f * (f32)*(u32 *)(p + 0x604) / 65536.0f) / 360.0f));
-    rot_y((float *)(func_0886421C(p + 0x80, *(s8 *)(t + 7)) + 0x150),
-          (float *)(func_0886421C(p + 0x80, *(s8 *)(t + 7)) + 0x150),
+    rot_y((float *)(func_0886421C((UnkObj_A_80 *)(p + 0x80), *(s8 *)(t + 7)) + 0x150),
+          (float *)(func_0886421C((UnkObj_A_80 *)(p + 0x80), *(s8 *)(t + 7)) + 0x150),
           6.2831855f * ((360.0f * (f32)*(u32 *)(p + 0x600) / 65536.0f) / 360.0f));
-    rot_y((float *)(func_0886421C(p + 0x80, *(s8 *)(t + 6)) + 0x150),
-          (float *)(func_0886421C(p + 0x80, *(s8 *)(t + 6)) + 0x150),
+    rot_y((float *)(func_0886421C((UnkObj_A_80 *)(p + 0x80), *(s8 *)(t + 6)) + 0x150),
+          (float *)(func_0886421C((UnkObj_A_80 *)(p + 0x80), *(s8 *)(t + 6)) + 0x150),
           6.2831855f * ((360.0f * (f32)*(u32 *)(p + 0x5FC) / 65536.0f) / 360.0f));
 }

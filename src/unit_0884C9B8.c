@@ -41,9 +41,9 @@ void func_0884C9B8(Unk089CBFFC *arg0, s32 arg1, UnkObj_A *arg2, s32 arg3) {
             r = arg2->unk228;
         }
         vec_set(v, arg2->unk200,
-                arg2->unk204 + 0.5f * (r * *(f32 *)(((char *)arg2->unk50) + 0x14)),
+                arg2->unk204 + 0.5f * (r * *(f32 *)(((char *)arg2->unk50.unk0) + 0x14)),
                 arg2->unk208, 0.0f);
-        if (!(func_088160E8(D_089CBBE4, v, r * *(f32 *)(((char *)arg2->unk50) + 0xC)) & 0xFF)) {
+        if (!(func_088160E8(D_089CBBE4, v, r * *(f32 *)(((char *)arg2->unk50.unk0) + 0xC)) & 0xFF)) {
             return;
         }
     }

@@ -4,6 +4,7 @@
  * Names are hypotheses read from the code.
  */
 
+#include "unk_model.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -63,10 +64,10 @@ typedef struct Mtx {
 extern u32 *D_089CC000;
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_09B00A98_lobby_task(Obj *o) {
     Mtx m;
@@ -75,10 +76,10 @@ void func_09B00A98_lobby_task(Obj *o) {
     D_089CC000 += 1;
     func_08861E9C(&o->size, &o->rot, (V3 *)&o->pos, 6, &m);
     func_08862354(&m, o->model + 0x10);
-    func_08862BB8(o->model, o->id, o->alpha);
-    func_08862800(o->model, o->id, 0xC0, 0xC0, 0xC0);
-    func_088629DC(o->model, o->id, 0xC0, 0xC0, 0xC0);
-    func_0886171C(o->model, 0, o->anim, (u8)o->id);
+    func_08862BB8((UnkObj_A_50 *)o->model, o->id, o->alpha);
+    func_08862800((UnkObj_A_50 *)o->model, o->id, 0xC0, 0xC0, 0xC0);
+    func_088629DC((UnkObj_A_50 *)o->model, o->id, 0xC0, 0xC0, 0xC0);
+    func_0886171C((UnkObj_A_50 *)o->model, 0, (UnkObj_A_70 *)o->anim, (u8)o->id);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;
 }

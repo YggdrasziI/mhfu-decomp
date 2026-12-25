@@ -1659,7 +1659,7 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern s32 func_088DE060(Unk09A4F0D0 *, u8);
 extern f32 func_09CA5D20_game_sub(Obj *);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 
 static inline f32 sqrt_vfpu(f32 x) {
     f32 r;
@@ -1913,14 +1913,14 @@ void func_09CA2870_game_sub(Obj *o, Obj2 *a1) {
     f32 s;
     s8 idx;
     char *tex;
-    char *pal;
+    UnkObj_A_70 *pal;
 
     p = &o->parts[a1->idx];
     k = 1;
     idx = func_088DE060(D_09A4F0D0, o->b460);
     g = D_09D19760_game_sub;
-    tex = g->unk194A0[(u8)idx];
-    pal = g->unk19A20[(u8)idx];
+    tex = (char *)&g->unk194A0[(u8)idx];
+    pal = &g->unk19A20[(u8)idx];
     s = func_09CA5D20_game_sub(o);
     scale.x = s * (p->v.x * p->s);
     scale.y = s * (p->v.y * p->s);
@@ -1991,7 +1991,7 @@ void func_09CA2870_game_sub(Obj *o, Obj2 *a1) {
         break;
     }
     GE_PUT(0xE7000001);
-    func_08861D7C(tex, pal, &m, mode, k, col);
+    func_08861D7C((UnkObj_A_50 *)tex, pal, &m, mode, k, col);
     GE_PUT(0xE7000000);
     GE_PUT(0x4A000000);
     GE_PUT(0x4B000000);
@@ -2126,7 +2126,7 @@ extern s16 D_09CF5128_game_sub[];
 
 extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern s32 func_088DE060(Unk09A4F0D0 *, u8);
 
 static inline void mul33(Mtx *dst, Mtx *a, char *b) {
@@ -2168,7 +2168,7 @@ void func_09CA3938_game_sub(Obj *arg0, Obj2 *arg1) {
     Vec scale;
     Vec rot;
     Ent *e;
-    char *mdl;
+    UnkObj_A_50 *mdl;
     char *tex;
     s16 mode;
     u16 flags;
@@ -2187,11 +2187,11 @@ void func_09CA3938_game_sub(Obj *arg0, Obj2 *arg1) {
         if (r == -1) {
             return;
         }
-        mdl = D_09D19760_game_sub->unk194A0[(u8)r];
-        tex = D_09D19760_game_sub->unk19A20[(u8)r];
+        mdl = &D_09D19760_game_sub->unk194A0[(u8)r];
+        tex = (char *)&D_09D19760_game_sub->unk19A20[(u8)r];
     } else {
-        mdl = D_09D19760_game_sub->unk19040[0];
-        tex = D_09D19760_game_sub->unk19460[0];
+        mdl = &D_09D19760_game_sub->unk19040[0];
+        tex = (char *)&D_09D19760_game_sub->unk19460[0];
     }
     col.w = e->col.w;
     switch (arg0->kind) {
@@ -2676,7 +2676,7 @@ void func_09CA3938_game_sub(Obj *arg0, Obj2 *arg1) {
     }
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    func_08861D7C(mdl, tex, &m, mode, k, col);
+    func_08861D7C(mdl, (UnkObj_A_70 *)tex, &m, mode, k, col);
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4A000000;

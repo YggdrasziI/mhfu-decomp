@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_model.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -20,7 +21,7 @@ extern "C" {
 extern u32 *D_089CC000;
 extern Unk089CC438 *D_089CC438;
 extern void func_08862354(s32, s32);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_088C7914(Unk09A4F060_0 *self) {
     char *s;
@@ -48,7 +49,7 @@ void func_088C7914(Unk09A4F060_0 *self) {
         case 0:
             break;
         case 1:
-            func_0886171C(s, 0, self->unk70, e->unk3);
+            func_0886171C((UnkObj_A_50 *)s, 0, (UnkObj_A_70 *)self->unk70, e->unk3);
             break;
         case 2:
             self->vfunc_54(s, e->unk4, e->unk3);

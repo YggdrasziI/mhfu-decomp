@@ -79,8 +79,8 @@ extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_09CADA50(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
-extern s32 func_09CAD6A8(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CADA50(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CAD6A8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -123,61 +123,61 @@ void func_09D2F878_em40(Obj *o) {
     if (crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 0.0f) == 1 || crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 68.0f) == 1) {
         vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
-        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
+        func_09CADA50(0x112D, (UnkObj_A_50 *)o->f84, (UnkObj_A_70 *)o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
                       D_09D3B068_em40, &rot2, D_09D3B0A0_em40, D_09D3B0D8_em40);
         o->unk3A++;
     }
     if (crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 0.0f) == 1 || crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 68.0f) == 1) {
         vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
-        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
+        func_09CADA50(0x112D, (UnkObj_A_50 *)o->f84, (UnkObj_A_70 *)o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
                       D_09D3B100_em40, &rot2, D_09D3B138_em40, D_09D3B170_em40);
         o->unk3A++;
     }
     if (crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 0.0f) == 1 || crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 68.0f) == 1) {
         vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
-        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
+        func_09CADA50(0x112D, (UnkObj_A_50 *)o->f84, (UnkObj_A_70 *)o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
                       D_09D3B198_em40, &rot2, D_09D3B1D0_em40, D_09D3B208_em40);
         o->unk3A++;
     }
     if (crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 0.0f) == 1 || crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 68.0f) == 1) {
         vec_set(&rot1, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438), 0.0f);
-        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
+        func_09CADA50(0x112D, (UnkObj_A_50 *)o->f84, (UnkObj_A_70 *)o->f8C, 0x4A, 0x1E, &world, &rot1, &o->f70,
                       D_09D3B230_em40, &rot2, D_09D3B268_em40, D_09D3B2A0_em40);
         o->unk3A++;
     }
     if (crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 2.0f) == 1 || crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 68.0f) == 1) {
         vec_set(&rot1, D2R(15.0f) * func_088526B4(D_089CC438), ANG(o->unkC->unk1F4), 0.0f, 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CADA50(0x102C, o->f80, o->f88, 5, 0x14, &world, &rot1, &o->f70,
+        func_09CADA50(0x102C, (UnkObj_A_50 *)o->f80, (UnkObj_A_70 *)o->f88, 5, 0x14, &world, &rot1, &o->f70,
                       D_09D3B2C8_em40, &rot2, D_09D3B330_em40, D_09D3B368_em40);
         o->unk3A++;
     }
     if (crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 13.0f) == 1) {
         vec_set(&rot1, D2R(30.0f), ANG(o->unkC->unk1F4), 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, o->f80, o->f88, 4, 0xC, &world, &rot1, &o->f70,
+        func_09CAD6A8(0x102C, (UnkObj_A_50 *)o->f80, (UnkObj_A_70 *)o->f88, 4, 0xC, &world, &rot1, &o->f70,
                       D_09D3B388_em40, D_09D3B3A0_em40, D_09D3B3E8_em40);
         o->unk3A++;
     }
     if (crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 14.0f) == 1) {
         vec_set(&rot1, 0.0f, ANG(o->unkC->unk1F4), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(0.5f) + D2R(0.5f) * func_088526B4(D_089CC438), 0.0f);
-        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x28, &world, &rot1, &o->f70,
+        func_09CADA50(0x112D, (UnkObj_A_50 *)o->f84, (UnkObj_A_70 *)o->f8C, 0x4A, 0x28, &world, &rot1, &o->f70,
                       D_09D3B410_em40, &rot2, D_09D3B448_em40, D_09D3B490_em40);
         o->unk3A++;
     }
     if (crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 72.0f) == 1) {
         vec_set(&rot1, D2R(30.0f), ANG(o->unkC->unk1F4), 0.0f, 0.0f);
-        func_09CAD6A8(0x102C, o->f80, o->f88, 4, 0xC, &world, &rot1, &o->f70,
+        func_09CAD6A8(0x102C, (UnkObj_A_50 *)o->f80, (UnkObj_A_70 *)o->f88, 4, 0xC, &world, &rot1, &o->f70,
                       D_09D3B4B8_em40, D_09D3B4D0_em40, D_09D3B518_em40);
         o->unk3A++;
     }
     if (crossed(o->f64, o->unkC->unk80.unk10[0].unk4, 142.0f) == 1) {
         vec_set(&rot1, 0.0f, ANG(o->unkC->unk1F4), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, D2R(0.5f) + D2R(0.5f) * func_088526B4(D_089CC438), 0.0f);
-        func_09CADA50(0x112D, o->f84, o->f8C, 0x4A, 0x28, &world, &rot1, &o->f70,
+        func_09CADA50(0x112D, (UnkObj_A_50 *)o->f84, (UnkObj_A_70 *)o->f8C, 0x4A, 0x28, &world, &rot1, &o->f70,
                       D_09D3B540_em40, &rot2, D_09D3B578_em40, D_09D3B5C0_em40);
         o->unk3A++;
     }

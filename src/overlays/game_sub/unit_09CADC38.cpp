@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CADC38_game_sub.
  */
+#include "unk_model.h"
 #include "unk_nodes.h"
 
 /* func_09CADC38_game_sub (game_sub.ovl, ULES01213)
@@ -68,7 +69,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern Obj *func_09C2FE20_game_sub(Unk09D19760 *p);
-extern void func_09CAFDD8_game_sub(Obj *o, s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void func_09CAFDD8_game_sub(Obj *o, s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, s32 e);
 extern u8 func_09CAFDF0_game_sub(Obj *o);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -101,7 +102,7 @@ s32 func_09CADC38_game_sub(s32 a, s32 b, s32 c, s32 d, s32 e, Vec *p0, Vec *p1, 
         return -1;
     }
     o->v4();
-    func_09CAFDD8_game_sub(o, a, b, c, d, e);
+    func_09CAFDD8_game_sub(o, a, (UnkObj_A_50 *)b, (UnkObj_A_70 *)c, d, e);
     o->h60 = 15;
     vec_copy(&o->vA0, p0);
     vec_copy(&o->vB0, p1);

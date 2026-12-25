@@ -38,10 +38,10 @@ typedef struct Node {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -173,7 +173,7 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
     Mtx m;
     Mdl *mdl;
-    char *pal;
+    UnkObj_A_70 *pal;
     s32 mode;
     s32 n;
     u8 *t;
@@ -181,8 +181,8 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
     E16 *e;
 
     if (same_id(o->unk18, D_089CC438) && *(u8 *)((char *)o + 0x140) != 0) {
-        mdl = (Mdl *)(D_09D19760->unk19040[0]);
-        pal = D_09D19760->unk19460[0];
+        mdl = (Mdl *)((char *)&D_09D19760->unk19040[0]);
+        pal = &D_09D19760->unk19460[0];
         switch (o->unkD) {
         case 0:
         case 2:
@@ -192,8 +192,8 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
             mtx_scale(&m, 3.0f, 3.0f, 3.0f);
             rot_y(&m, ANG(o->unk90[1]));
             mode = 0x37;
-            n = func_08862748(mdl->a, mode);
-            t = func_08862768(mdl->a, mode, 0);
+            n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
+            t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
             for (i = 0; i < n; i++) {
                 e = &mdl->ent[*t++];
                 if (i > 0) {
@@ -205,8 +205,8 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
             mtx_scale(&m, 4.5f, 4.5f, 4.5f);
             rot_y(&m, ANG(o->unk90[1]));
             mode = 0x37;
-            n = func_08862748(mdl->a, mode);
-            t = func_08862768(mdl->a, mode, 0);
+            n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
+            t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
             for (i = 0; i < n; i++) {
                 e = &mdl->ent[*t++];
                 if (i > 0) {
@@ -223,8 +223,8 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
             mtx_scale(&m, 2.1f, 2.1f, 2.1f);
             rot_y(&m, ANG(o->unk90[1]));
             mode = 0x37;
-            n = func_08862748(mdl->a, mode);
-            t = func_08862768(mdl->a, mode, 0);
+            n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
+            t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
             for (i = 0; i < n; i++) {
                 e = &mdl->ent[*t++];
                 switch (i) {
@@ -244,8 +244,8 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
             rot_x(&m, ANG(o->unk90[0]));
             rot_y(&m, ANG(o->unk90[1]));
             mode = 0x37;
-            n = func_08862748(mdl->a, mode);
-            t = func_08862768(mdl->a, mode, 0);
+            n = func_08862748((UnkObj_A_50_0 *)mdl->a, mode);
+            t = func_08862768((UnkObj_A_50_0 *)mdl->a, mode, 0);
             for (i = 0; i < n; i++) {
                 e = &mdl->ent[*t++];
                 switch (i) {
@@ -262,6 +262,6 @@ void func_09B82700_game_task(Unk09C18FD0_502C *o, Node *node) {
         }
         v3_set(&m.m[12], node->pos[0], node->pos[1], node->pos[2]);
         func_08862354(&m, mdl->m10);
-        func_0886171C((char *)mdl, 0, pal, (u8)mode);
+        func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)mode);
     }
 }

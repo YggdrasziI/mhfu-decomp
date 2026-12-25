@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
 #include "unk_stage.h"
 
 typedef unsigned short u16;
@@ -17,7 +18,7 @@ typedef struct Anim {
 } Anim;
 
 extern s32 *D_089CC000;
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_088C8760(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
     f32 su;
@@ -39,7 +40,7 @@ void func_088C8760(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
         *D_089CC000 = (*(u32 *)&sv >> 8) | 0x4B000000;
         D_089CC000++;
     }
-    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_0886171C((UnkObj_A_50 *)arg1, 0, (UnkObj_A_70 *)arg0->unk70, arg3);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;

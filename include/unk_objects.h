@@ -1,44 +1,11 @@
 #ifndef UNK_OBJECTS_H
 #define UNK_OBJECTS_H
 
+#include "unk_model.h"
+
 /* Objects of the game read by many units. Each field is proven by the matched code that
  * reads it; its name is its offset. Plain C types only (and the virtual tables, for the C++ units): the units define their own
  * u8/s16/f32 typedefs and vectors. */
-
-/* One track of the state of an animation; 0x40 bytes (role read from func_08863E70 and func_08864348). */
-typedef struct UnkObj_A_80_10 {
-    /* 0x0 */ float unk0; /* current time */
-    /* 0x4 */ float unk4; /* added to it by func_088637C4 */
-    /* 0x8 */ float unk8; /* time to go back to, when bit 1 of unk2C is set */
-    /* 0xC */ float unkC; /* last time */
-    /* 0x10 */ float unk10; /* unk0 of the previous animation, while unk2E is set */
-    /* 0x14 */ float unk14; /* added to unk24 */
-    /* 0x18 */ float unk18; /* unk8 of the previous animation */
-    /* 0x1C */ float unk1C; /* unkC of the previous animation */
-    /* 0x20 */ int unk20; /* frames left in the change of animation */
-    /* 0x24 */ float unk24; /* part of the new animation, up to 1 */
-    /* 0x28 */ char *unk28; /* the data of the animation */
-    /* 0x2C */ unsigned short unk2C;
-    /* 0x2E */ signed char unk2E;
-    /* 0x2F */ unsigned char unk2F;
-    /* 0x30 */ float unk30[4];
-} UnkObj_A_80_10;
-
-/* State of the animations of an object; 0x140 bytes. A class of its own (table D_089BAB28, destructor func_0886159C):
- * func_088614DC sets its table at 0x80 of UnkObj_A and clears 0x140 bytes. */
-typedef struct UnkObj_A_80 {
-    /* 0x0 */ void *unk0; /* table of virtual functions */
-    char pad4[0xC];
-    /* 0x10 */ UnkObj_A_80_10 unk10[4];
-    /* 0x110 */ char *unk110[4]; /* nodes; 0x250 bytes each (func_0886421C) */
-    /* 0x120 */ unsigned short unk120; /* number of them */
-    /* 0x122 */ unsigned short unk122; /* number of tracks */
-    char pad124[0x4];
-    /* 0x128 */ unsigned char unk128[4];
-    char pad12C[0x4];
-    /* 0x130 */ unsigned short unk130[4];
-    /* 0x138 */ unsigned short unk138[4];
-} UnkObj_A_80;
 
 /* The object handled by the em overlays, game_task, game_sub, lobby_task and BOOT.BIN
  * (2026-12-22: 1912 variables in 21 modules). A field is listed when one of these holds:

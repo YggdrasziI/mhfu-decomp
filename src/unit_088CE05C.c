@@ -14,12 +14,12 @@ extern int memset(char *, s32, s32);
 extern char func_0886159C;
 extern void * func_08864440(UnkObj_A *);
 extern char func_088CE1AC;
-extern int func_0890BEC0(char *, char *, char *, s32, s32);
+extern int func_0890BEC0(UnkObj_A_80 *, char *, char *, s32, s32);
 
 char *func_088CE05C(char *arg0) {
     func_08864440((UnkObj_A *)arg0);
     *(char **)arg0 = &D_089BADAC;
-    func_0890BEC0(arg0 + 0x8D0, &func_088CE1AC, &func_0886159C, 0x140, 5);
+    func_0890BEC0((UnkObj_A_80 *)(arg0 + 0x8D0), &func_088CE1AC, &func_0886159C, 0x140, 5);
     *(char **)(arg0 + 0xF80) = &D_089BAB28;
     *(s32 *)(arg0 + 0x1090) = 0;
     *(s32 *)(arg0 + 0x1094) = 0;

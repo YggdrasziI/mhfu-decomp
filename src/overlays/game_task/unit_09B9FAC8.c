@@ -73,8 +73,8 @@ extern Unk09D19760 *D_09D19760;
 extern void func_09C34320(Unk09D19760 *unused, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
-extern void func_08861C7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, u8 arg4, u32 arg5);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s32 arg3, u8 arg4, Col arg5);
+extern void func_08861C7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u8 arg4, u32 arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u8 arg4, Col arg5);
 
 static inline void vec_scale(Vec *src, f32 s, Vec *dst) {
     f32 *ps = &s;
@@ -140,9 +140,9 @@ void func_09B9FAC8_game_task(Obj *o, Obj2 *a1) {
     GE_PUT(0xDBFF0006);
     if ((u32)o->kind < 2) {
         col.c.b3 = (u32)(255.0f * p->a);
-        func_08861D7C(o->mdl, o->unk30, &m, mode, k, col);
+        func_08861D7C((UnkObj_A_50 *)o->mdl, (UnkObj_A_70 *)o->unk30, &m, mode, k, col);
     } else {
-        func_08861C7C(o->mdl, o->unk30, &m, mode, k, (u32)(255.0f * p->a));
+        func_08861C7C((UnkObj_A_50 *)o->mdl, (UnkObj_A_70 *)o->unk30, &m, mode, k, (u32)(255.0f * p->a));
     }
     GE_PUT(0xE7000000);
 }

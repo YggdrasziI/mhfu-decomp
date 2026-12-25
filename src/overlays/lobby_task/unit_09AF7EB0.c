@@ -1,6 +1,7 @@
 /* unit_09AF7EB0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF7EB0_lobby_task.
  */
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -48,7 +49,7 @@ typedef struct Walk {
 } Walk;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_make_rot_y(Mtx *m, f32 ang) {
     f32 *pa = &ang;
@@ -157,6 +158,6 @@ void func_09AF7EB0_lobby_task(Walk *o) {
         mtx_make_rot_y(&m, ang);
         *(V3 *)&m.m[12] = *(V3 *)&pos;
         func_08862354(&m, o->mdl + 0x10);
-        func_0886171C(o->mdl, 0, o->anim, o->path->id);
+        func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->anim, o->path->id);
     }
 }

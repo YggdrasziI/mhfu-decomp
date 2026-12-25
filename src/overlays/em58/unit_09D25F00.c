@@ -1,6 +1,7 @@
 /* unit_09D25F00: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25F00_em58.
  */
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -16,10 +17,10 @@ typedef struct Mtx {
 extern u32 *D_089CC000;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -132,10 +133,10 @@ void func_09D25F00_em58(char *o, char *pos) {
     D_089CC000 += 1;
     *D_089CC000 = 0xDBFF0006;
     D_089CC000 += 1;
-    func_08862800(*(char **)(o + 0x2C), 3, *(u8 *)(o + 0x68), *(u8 *)(o + 0x69), *(u8 *)(o + 0x6A));
-    func_088629DC(*(char **)(o + 0x2C), 3, *(u8 *)(o + 0x68), *(u8 *)(o + 0x69), *(u8 *)(o + 0x6A));
-    func_08862BB8(*(char **)(o + 0x2C), 3, *(u8 *)(o + 0x6B));
-    func_0886171C(*(char **)(o + 0x2C), 0, *(char **)(o + 0x30), 3);
+    func_08862800((UnkObj_A_50 *)(*(char **)(o + 0x2C)), 3, *(u8 *)(o + 0x68), *(u8 *)(o + 0x69), *(u8 *)(o + 0x6A));
+    func_088629DC((UnkObj_A_50 *)(*(char **)(o + 0x2C)), 3, *(u8 *)(o + 0x68), *(u8 *)(o + 0x69), *(u8 *)(o + 0x6A));
+    func_08862BB8((UnkObj_A_50 *)(*(char **)(o + 0x2C)), 3, *(u8 *)(o + 0x6B));
+    func_0886171C((UnkObj_A_50 *)(*(char **)(o + 0x2C)), 0, (UnkObj_A_70 *)(*(char **)(o + 0x30)), 3);
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
     *D_089CC000 = 0xDBFF8007;

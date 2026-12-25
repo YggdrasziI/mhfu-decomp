@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 
+#include "unk_model.h"
 #include "unk_stage.h"
 
 /* func_088C859C: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
@@ -28,7 +29,7 @@ typedef struct Xf {
 } Xf;
 
 extern void func_08862354(char *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(float *dst) {
     asm {
@@ -136,6 +137,6 @@ void func_088C859C(Unk09A4F060_0 *self, char *obj, Xf *xf, s32 arg) {
         rot_z(m, xf->ang);
     }
     func_08862354((char *)m, obj + 0x10);
-    func_0886171C(obj, 0, self->unk70, arg);
+    func_0886171C((UnkObj_A_50 *)obj, 0, (UnkObj_A_70 *)self->unk70, arg);
     func_08862354((char *)self->unk10, obj + 0x10);
 }

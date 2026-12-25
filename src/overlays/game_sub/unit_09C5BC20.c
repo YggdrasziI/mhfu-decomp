@@ -96,10 +96,10 @@ extern char *D_09CE6AD8_game_sub[];
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_08862354(Mtx *, char *);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_09C5F588_game_sub(Obj *arg0, Mtx *m, V3 *pos);
 
 static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
@@ -537,7 +537,7 @@ void func_09C5BC20_game_sub(Obj *arg0, Obj2 *arg1) {
         func_08861D7C(arg0->base.unk2C, arg0->base.unk30, &m, mode, k, col);
     } else {
         func_088629DC(arg0->base.unk2C, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
-        func_08862354(&m, arg0->base.unk2C + 0x10);
+        func_08862354(&m, (char *)arg0->base.unk2C->unk10);
         func_0886171C(arg0->base.unk2C, 0, arg0->base.unk30, (u8)mode);
     }
     *D_089CC000 = 0x4B000000;

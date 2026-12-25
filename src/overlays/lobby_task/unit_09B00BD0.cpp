@@ -66,7 +66,7 @@ extern char D_09B0E3E8_lobby_task[];
 extern char D_09B0E430_lobby_task[];
 extern char D_09B0E468_lobby_task[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define RND() func_088900C4(D_08A631A0, 1)
@@ -179,7 +179,7 @@ void func_09B00BD0_lobby_task(Obj *o) {
         s = 1.0f + 0.1f * (f32)(RND() % 10);
         s = s * o->scale;
         vec_set(&scl, s, s, s, 0.0f);
-        func_09CADE18(0x104D, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x4A, 0x1E, &pos, &ang, &scl,
+        func_09CADE18(0x104D, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x4A, 0x1E, &pos, &ang, &scl,
                       D_09B0E3E8_lobby_task, &spin, D_09B0E430_lobby_task, D_09B0E468_lobby_task);
         o->flags &= ~1;
         return;

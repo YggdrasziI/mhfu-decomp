@@ -68,10 +68,10 @@ void func_09D1D5B8_em75(Obj *o) {
     o->b60 = 0;
     o->b61 = 0;
     o->b62 = 0;
-    o->wC0 = o->unk2C;
-    o->wC4 = D_09D19760->unk19040[0];
-    o->wC8 = o->unk30;
-    o->wCC = D_09D19760->unk19460[0];
+    o->wC0 = (char *)o->unk2C;
+    o->wC4 = (char *)&D_09D19760->unk19040[0];
+    o->wC8 = (char *)o->unk30;
+    o->wCC = (char *)&D_09D19760->unk19460[0];
     o->vfunc_20();
     set_pm(o);
 }

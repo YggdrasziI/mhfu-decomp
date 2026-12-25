@@ -12,15 +12,15 @@ typedef float f32;
 
 extern Unk089CC438 *D_089CC438;
 extern s32 *D_089CC000;
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
 void func_09D1B060_em15(Unk09AC46B0 *a0, s16 a1) {
     char *w;
     s32 n;
     u8 *p;
     s32 i;
-    char *e;
+    UnkObj_A_50_8 *e;
     f32 f;
 
     w = a0->unk790;
@@ -39,39 +39,39 @@ void func_09D1B060_em15(Unk09AC46B0 *a0, s16 a1) {
         *D_089CC000 = (*(s32 *)&f >> 8) | 0x4A000000;
         D_089CC000 += 1;
     }
-    n = (u8)func_08862748(((char *)a0->unk50), a1);
-    p = func_08862768(((char *)a0->unk50), a1, 0);
+    n = (u8)func_08862748(a0->unk50.unk0, a1);
+    p = func_08862768(a0->unk50.unk0, a1, 0);
     for (i = 0; i < n; i++, p++) {
-        e = ((char *)a0->unk58) + *p * 16;
-        e[3] = a0->unk230;
+        e = &a0->unk50.unk8[*p];
+        e->unk0[3] = a0->unk230;
         switch (a1) {
         case 1:
             switch (i) {
             case 1:
-                if (!(a0->unk2B8 & 1)) e[3] = 0;
+                if (!(a0->unk2B8 & 1)) e->unk0[3] = 0;
                 break;
             }
             break;
         case 3:
             switch (i) {
             case 1:
-                e[3] = 0;
+                e->unk0[3] = 0;
                 break;
             }
             break;
         case 4:
             switch (i) {
             case 3:
-                e[3] = 0;
+                e->unk0[3] = 0;
                 break;
             case 4:
-                if (!(a0->unk2B8 & 1)) e[3] = 0;
+                if (!(a0->unk2B8 & 1)) e->unk0[3] = 0;
                 break;
             case 5:
-                if (a0->unk582 <= 0) e[3] = 0;
+                if (a0->unk582 <= 0) e->unk0[3] = 0;
                 break;
             case 6:
-                if (a0->unk5B2 < 2) e[3] = 0;
+                if (a0->unk5B2 < 2) e->unk0[3] = 0;
                 break;
             }
             break;

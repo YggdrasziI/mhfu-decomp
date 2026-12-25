@@ -123,7 +123,7 @@ extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 extern void func_08852618(Unk089CC438 *arg0, f32 t, char *k, f32 *out);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern u8 func_09C3E040(Unk09D1A060 *, Vec *, Vec *, Vec *);
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
 extern char *func_09B67158(s32, char *);
@@ -194,12 +194,12 @@ static inline void mtx_apply(Mtx *mtx, Vec *v) {
     }
 }
 
-static inline char *get_a(Unk09D19760 *g, s32 i) {
-    return g->unk194A0[i];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g, s32 i) {
+    return &g->unk194A0[i];
 }
 
-static inline char *get_b(Unk09D19760 *g, s32 i) {
-    return g->unk19A20[i];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
+    return &g->unk19A20[i];
 }
 
 static inline char *make(char *mem) {
@@ -271,12 +271,12 @@ void func_09D50CD8_em75(Obj *o) {
             s = 0.7f + 0.2f * func_088526B4(D_089CC438);
             vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
             vec_set(&scl, s, s, s, 0.0f);
-            func_09CAE3D0(0x1008, get_a(D_09D19760, (u8)idx), get_b(D_09D19760, (u8)idx), 1, 6, &hit, &ang, &scl,
+            func_09CAE3D0(0x1008, (UnkObj_A_50 *)((char *)get_a(D_09D19760, (u8)idx)), (UnkObj_A_70 *)((char *)get_b(D_09D19760, (u8)idx)), 1, 6, &hit, &ang, &scl,
                           D_09D623F0_em75, D_09D62428_em75);
             s = 0.7f + 0.3f * func_088526B4(D_089CC438);
             vec_set(&ang, 0.0f, ANG((u32)o->ang), 0.43633234f * func_088526F8(D_089CC438), 0.0f);
             vec_set(&scl, s, s, s, 0.0f);
-            func_09CAE3D0(0x100C, get_a(D_09D19760, (u8)idx), get_b(D_09D19760, (u8)idx), 2, 0xE, &hit, &ang, &scl,
+            func_09CAE3D0(0x100C, (UnkObj_A_50 *)((char *)get_a(D_09D19760, (u8)idx)), (UnkObj_A_70 *)((char *)get_b(D_09D19760, (u8)idx)), 2, 0xE, &hit, &ang, &scl,
                           D_09D62448_em75, D_09D624B0_em75);
             if (sub->state == 0) {
                 sub->state = 1;

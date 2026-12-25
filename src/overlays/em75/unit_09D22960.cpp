@@ -73,8 +73,8 @@ extern char D_09D53D88_em75[];
 
 extern f32 func_088526B4(Unk089CC438 *);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09CADA50(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
-extern s32 func_09CAD6A8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CADA50(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CAD6A8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -100,8 +100,8 @@ static inline void set_pm(Obj *o) {
 void func_09D22960_em75(Obj *o) {
     Vec rot;
     Vec spin;
-    char *mdl;
-    char *pal;
+    UnkObj_A_50 *mdl;
+    UnkObj_A_70 *pal;
 
     if (o->unk38 == 0) {
         vec_set(&rot, 0.0f, ANG(o->unkC->unk1F4), 0.0f, 0.0f);
@@ -118,8 +118,8 @@ void func_09D22960_em75(Obj *o) {
     if (o->unk38 == 6) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 40.0f, 0.0f);
-        pal = D_09D19760->unk19460[0];
-        mdl = D_09D19760->unk19040[0];
+        pal = &D_09D19760->unk19460[0];
+        mdl = &D_09D19760->unk19040[0];
         func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, (Vec *)o->unk10, &rot, &o->scale,
                       D_09D53B10_em75, &spin, D_09D53B58_em75, D_09D53BA0_em75);
         o->unk3A++;
@@ -127,8 +127,8 @@ void func_09D22960_em75(Obj *o) {
     if (o->unk38 == 6) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 40.0f, 0.0f);
-        pal = D_09D19760->unk19460[0];
-        mdl = D_09D19760->unk19040[0];
+        pal = &D_09D19760->unk19460[0];
+        mdl = &D_09D19760->unk19040[0];
         func_09CADA50(0x112D, mdl, pal, 0x4A, 0x28, (Vec *)o->unk10, &rot, &o->scale,
                       D_09D53BC8_em75, &spin, D_09D53C10_em75, D_09D53C58_em75);
         o->unk3A++;
@@ -136,8 +136,8 @@ void func_09D22960_em75(Obj *o) {
     if (o->unk38 == 0) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
-        pal = D_09D19760->unk19460[0];
-        mdl = D_09D19760->unk19040[0];
+        pal = &D_09D19760->unk19460[0];
+        mdl = &D_09D19760->unk19040[0];
         func_09CADA50(0x112D, mdl, pal, 0x4A, 0x1E, (Vec *)o->unk10, &rot, &o->scale,
                       D_09D53C80_em75, &spin, D_09D53CB8_em75, D_09D53CF0_em75);
         o->unk3A++;
@@ -145,7 +145,7 @@ void func_09D22960_em75(Obj *o) {
     if (o->unk38 == 0) {
         vec_set(&rot, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
-        func_09CADA50(0x112D, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x48, 0x1E, &o->pos2, &rot, &o->scale,
+        func_09CADA50(0x112D, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x48, 0x1E, &o->pos2, &rot, &o->scale,
                       D_09D53D18_em75, &spin, D_09D53D50_em75, D_09D53D88_em75);
         o->unk3A++;
     }

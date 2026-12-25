@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_model.h"
 #include "unk_draw.h"
 
 /* func_08862518: builds texture-setup display-list commands for each entry. */
@@ -26,31 +27,31 @@ extern Unk08A62C40 *D_08A62C40;
 extern u8 func_08859848(Unk08A62C40 *, s32, s32, s32, s32, Tex *);
 extern s32 func_0885981C(Unk08A62C40 *, u32);
 
-s32 func_08862518(char *arg0, char *arg1, char *arg2, u8 arg3) {
+s32 func_08862518(UnkObj_A_70 *arg0, char *arg1, char *arg2, u8 arg3) {
     Tex tex;
-    char *p;
+    UnkObj_A_70_4 *p;
     u32 hi;
     s32 i;
 
     if (arg0 != 0) {
-        *(char **)(arg0 + 4) = arg1;
+        arg0->unk4 = (UnkObj_A_70_4 *)arg1;
         for (i = 0; i < *(s32 *)(arg2 + 8); i++) {
             if (!func_08859848(D_08A62C40, (s32)arg2, i, 0, 0, &tex)) {
                 return 0;
             }
-            p = *(char **)(arg0 + 4) + i * 0x20 + arg3 * 0x20;
-            *(s32 *)(p + 0x0) = tex.unk4 | 0xC3000000;
-            *(s32 *)(p + 0x4) = (tex.unk0 & 0xFFFFFF) | 0xA0000000;
-            *(s32 *)(p + 0x8) = ((tex.unk0 & 0xFF000000) >> 8) | 0xA8000000 | tex.unk8;
+            p = arg0->unk4 + i + arg3;
+            p->unk0[0] = tex.unk4 | 0xC3000000;
+            p->unk0[1] = (tex.unk0 & 0xFFFFFF) | 0xA0000000;
+            p->unk0[2] = ((tex.unk0 & 0xFF000000) >> 8) | 0xA8000000 | tex.unk8;
             hi = (func_0885981C(D_08A62C40, tex.unkA) << 8) | 0xB8000000;
-            *(s32 *)(p + 0xC) = hi | func_0885981C(D_08A62C40, tex.unk8);
-            *(s32 *)(p + 0x10) = tex.unk10 | 0xC500FF00;
-            *(s32 *)(p + 0x14) = (tex.unkC & 0xFFFFFF) | 0xB0000000;
-            *(s32 *)(p + 0x18) = ((tex.unkC & 0xFF000000) >> 8) | 0xB1000000;
-            *(s32 *)(p + 0x1C) = ((tex.unk14 + 7) >> 3) | 0xC4000000;
+            p->unk0[3] = hi | func_0885981C(D_08A62C40, tex.unk8);
+            p->unk0[4] = tex.unk10 | 0xC500FF00;
+            p->unk0[5] = (tex.unkC & 0xFFFFFF) | 0xB0000000;
+            p->unk0[6] = ((tex.unkC & 0xFF000000) >> 8) | 0xB1000000;
+            p->unk0[7] = ((tex.unk14 + 7) >> 3) | 0xC4000000;
         }
-        *(char **)(arg0 + 0) = arg2;
-        *(u8 *)(arg0 + 8) = *(s32 *)(arg2 + 8);
+        arg0->unk0 = arg2;
+        arg0->unk8 = *(s32 *)(arg2 + 8);
         return 1;
     }
     return 0;

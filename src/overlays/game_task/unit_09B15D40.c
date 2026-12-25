@@ -14,15 +14,15 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
 void func_09B15D40_game_task(Unk09AC46B0 *self, s16 id) {
     s16 mode;
     s32 n;
     u8 *p;
     s32 i;
-    char *e;
+    UnkObj_A_50_8 *e;
     u16 h;
 
     if (*(u8 *)((char *)self + 0x7F6) != 0) {
@@ -30,13 +30,13 @@ void func_09B15D40_game_task(Unk09AC46B0 *self, s16 id) {
     } else {
         mode = D_089CC438->unk1C % 98;
     }
-    n = func_08862748(((char *)self->unk50), id) & 0xFF;
-    p = func_08862768(((char *)self->unk50), id, 0);
+    n = func_08862748(self->unk50.unk0, id) & 0xFF;
+    p = func_08862768(self->unk50.unk0, id, 0);
     for (i = 0; i < n; i++, p++) {
-        e = ((char *)self->unk58) + *p * 16;
-        e[3] = self->unk230;
+        e = &self->unk50.unk8[*p];
+        e->unk0[3] = self->unk230;
         if (i == 4) {
-            e[3] = 0;
+            e->unk0[3] = 0;
         }
         switch (mode) {
         case 0:
@@ -47,7 +47,7 @@ void func_09B15D40_game_task(Unk09AC46B0 *self, s16 id) {
             case 0:
             case 1:
             case 3:
-                e[3] = 0;
+                e->unk0[3] = 0;
                 break;
             }
             break;
@@ -57,7 +57,7 @@ void func_09B15D40_game_task(Unk09AC46B0 *self, s16 id) {
             case 0:
             case 2:
             case 3:
-                e[3] = 0;
+                e->unk0[3] = 0;
                 break;
             }
             break;
@@ -67,7 +67,7 @@ void func_09B15D40_game_task(Unk09AC46B0 *self, s16 id) {
             case 0:
             case 1:
             case 2:
-                e[3] = 0;
+                e->unk0[3] = 0;
                 break;
             }
             break;
@@ -76,7 +76,7 @@ void func_09B15D40_game_task(Unk09AC46B0 *self, s16 id) {
             case 1:
             case 2:
             case 3:
-                e[3] = 0;
+                e->unk0[3] = 0;
                 break;
             }
             break;
@@ -84,7 +84,7 @@ void func_09B15D40_game_task(Unk09AC46B0 *self, s16 id) {
         if (i == 9) {
             h = self->unk324;
             if (h != 0x410 && h != 0x415) {
-                e[3] = 0;
+                e->unk0[3] = 0;
             }
         }
     }

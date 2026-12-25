@@ -211,7 +211,7 @@ extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 extern void func_09ABEBF0_lobby_task(UnkObj_A *, s32);
 extern s32 func_09C1B720(Unk09CFB898 *, s32);
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -579,7 +579,7 @@ void func_09AC1C18_lobby_task(UnkObj_A *p) {
                         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
                         s = 0.8f + 0.4f * func_088526B4(D_089CC438);
                         vec_set(&scl, s, s, 1.0f, 0.0f);
-                        func_09CAE3D0(0x210D, D_09D19760->unk19040[0], D_09D19760->unk19460[0], 0x23, 0xA, &pos, &ang, &scl,
+                        func_09CAE3D0(0x210D, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x23, 0xA, &pos, &ang, &scl,
                                       D_09B087D0_lobby_task, D_09B08818_lobby_task);
                     }
                 }

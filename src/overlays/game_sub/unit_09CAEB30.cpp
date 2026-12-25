@@ -64,7 +64,7 @@ struct Obj {
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 Obj *func_09C2FE20_game_sub(Unk09D19760 *);
-void func_09CAFDD8_game_sub(Obj *, s32, s32, s32, s32, s32);
+void func_09CAFDD8_game_sub(Obj *, s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32);
 u8 func_09CAFDF0_game_sub(Obj *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -85,7 +85,7 @@ s32 func_09CAEB30_game_sub(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
         return -1;
     }
     ((C *)o)->v4();
-    func_09CAFDD8_game_sub(o, arg0, arg2, arg3, arg4, arg5);
+    func_09CAFDD8_game_sub(o, arg0, (UnkObj_A_50 *)arg2, (UnkObj_A_70 *)arg3, arg4, arg5);
     o->h60 = 0x104C;
     o->wC = arg1;
     vec_copy(arg7, &o->vD0);

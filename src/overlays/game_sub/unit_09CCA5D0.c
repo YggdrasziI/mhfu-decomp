@@ -32,7 +32,7 @@ typedef struct Obj {
     u16 h3C;            /* 0x3C */
 } Obj;
 
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, char *);
 extern s32 func_08897BD8(Vec *, Vec *, Vec *);
 
@@ -158,7 +158,7 @@ void func_09CCA5D0_game_sub(Obj *o) {
             rot_x(&m, 6.2831855f * (360.0f * (f32)-o->h3A / 65536.0f / 360.0f));
         }
         rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)o->h3C / 65536.0f / 360.0f));
-        func_08862354(&m, o->base.unk2C + 0x10);
+        func_08862354(&m, (char *)o->base.unk2C->unk10);
         func_0886171C(o->base.unk2C, 0, o->base.unk30, o->src->ids[i * 2]);
     }
 }

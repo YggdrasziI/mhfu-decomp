@@ -1,6 +1,7 @@
 /* unit_09A664D0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A664D0_edit_task.
  */
+#include "unk_model.h"
 #include "unk_pad.h"
 #include "unk_draw.h"
 
@@ -30,8 +31,8 @@ extern void func_08860EC0(Unk08A62C58 *, char *);
 extern void func_08860C54(Unk08A62C58 *);
 extern void func_08861184(Unk08A62C58 *, s8);
 extern void func_0884CDE4(Unk089CBFFC *, char *);
-extern void func_0886477C(char *, char *, char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
 void func_09A664D0_edit_task(char *arg0) {
     s32 group;
@@ -56,12 +57,12 @@ void func_09A664D0_edit_task(char *arg0) {
         return;
     }
     func_0884CDE4(D_089CBFFC, arg0 + 0x10);
-    func_0886477C(arg0 + 0x50, arg0 + 0x80, arg0 + 0x70,
+    func_0886477C((UnkObj_A_50 *)(arg0 + 0x50), (UnkObj_A_80 *)(arg0 + 0x80), (UnkObj_A_70 *)(arg0 + 0x70),
                   *(u8 *)(arg0 + 0x482) * 4 +
                       (3 - D_089B65DC[*(u8 *)(arg0 + 0x480)][*(u8 *)(arg0 + 0x483)]));
-    func_0886477C(arg0 + 0x50, arg0 + 0x80, arg0 + 0x70, *(u8 *)(arg0 + 0x483) + 0x20);
+    func_0886477C((UnkObj_A_50 *)(arg0 + 0x50), (UnkObj_A_80 *)(arg0 + 0x80), (UnkObj_A_70 *)(arg0 + 0x70), *(u8 *)(arg0 + 0x483) + 0x20);
     group = *(u8 *)(arg0 + 0x484) + 0x40;
-    ids = func_08862768(*(char **)(arg0 + 0x50), group, 0);
+    ids = func_08862768((UnkObj_A_50_0 *)(*(char **)(arg0 + 0x50)), group, 0);
     if (*(u8 *)(arg0 + 0x480) == 0 && *(u8 *)(arg0 + 0x484) == 0x11) {
         u8 v = D_089B65DC[*(u8 *)(arg0 + 0x480)][*(u8 *)(arg0 + 0x483)];
         Mat *mat = &(*(Mat **)(arg0 + 0x58))[ids[1]];
@@ -75,7 +76,7 @@ void func_09A664D0_edit_task(char *arg0) {
     m->unk0[4] = *(u8 *)(arg0 + 0x488) >> 1;
     m->unk0[5] = *(u8 *)(arg0 + 0x489) >> 1;
     m->unk0[6] = *(u8 *)(arg0 + 0x48A) >> 1;
-    func_0886477C(arg0 + 0x50, arg0 + 0x80, arg0 + 0x70, group);
+    func_0886477C((UnkObj_A_50 *)(arg0 + 0x50), (UnkObj_A_80 *)(arg0 + 0x80), (UnkObj_A_70 *)(arg0 + 0x70), group);
     func_08860C54(D_08A62C58);
     func_08861184(D_08A62C58, 1);
 }

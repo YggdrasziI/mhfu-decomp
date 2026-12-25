@@ -52,8 +52,8 @@ extern Unk09D19760 *D_09D19760_game_sub;
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     asm {
@@ -88,11 +88,11 @@ void func_09C852C0_game_sub(Obj *o, Obj2 *a1) {
     Vec scale;
     f32 sc;
     char *mdl;
-    char *tex;
+    UnkObj_A_70 *tex;
     Part *p;
 
-    mdl = D_09D19760_game_sub->unk19040[0];
-    tex = D_09D19760_game_sub->unk19460[0];
+    mdl = (char *)&D_09D19760_game_sub->unk19040[0];
+    tex = &D_09D19760_game_sub->unk19460[0];
     p = &o->part;
     rot.x = ANG((u32)p->h36);
     rot.y = ANG((u32)p->h38);
@@ -105,14 +105,14 @@ void func_09C852C0_game_sub(Obj *o, Obj2 *a1) {
     mul33(&m, &m, (char *)D_089CBBE4->unkC80);
     switch (o->kind) {
     case 8:
-        func_088629DC(mdl, 0x49, 0xFF, 0xFF, 0xFF);
+        func_088629DC((UnkObj_A_50 *)mdl, 0x49, 0xFF, 0xFF, 0xFF);
         break;
     case 0x22:
-        func_088629DC(mdl, 0x49, 0xC0, 0x80, 0x80);
+        func_088629DC((UnkObj_A_50 *)mdl, 0x49, 0xC0, 0x80, 0x80);
         break;
     }
     GE_PUT(0xDBFF0006);
     func_08862354(&m, mdl + 0x10);
-    func_0886171C(mdl, 0, tex, 0x49);
+    func_0886171C((UnkObj_A_50 *)mdl, 0, tex, 0x49);
     GE_PUT(0xDBFF8007);
 }

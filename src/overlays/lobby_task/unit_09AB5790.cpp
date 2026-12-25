@@ -95,12 +95,12 @@ extern void func_08814104(Unk089CBBE4 *, Vec *);
 extern void func_08814268(Unk089CBBE4 *, Vec *, Vec *, Vec *);
 extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
-extern void func_0886477C(Part *, Mdl *, char *, s32);
+extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2);
 extern void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3);
 extern u8 func_088D27F4(UnkObj_A *);
@@ -477,8 +477,8 @@ void func_09AB5790_lobby_task(char *arg0) {
     func_088641C0((UnkObj_A_80 *)mdl);
     part = (Part *)((MODE < 5) ? arg0 + 0x50 : arg0 + 0xF60);
     for (k = 0; k < ((Grp *)part)->hdr->count; k++) {
-        n = func_08862748(part->unk0, k);
-        ids = func_08862768(part->unk0, k, 0);
+        n = func_08862748((UnkObj_A_50_0 *)part->unk0, k);
+        ids = func_08862768((UnkObj_A_50_0 *)part->unk0, k, 0);
         for (l = 0; l < n; l++) {
             m = &part->unk8[ids[l]];
             switch (MODE) {
@@ -530,7 +530,7 @@ void func_09AB5790_lobby_task(char *arg0) {
         if (MODE == 5 && POSE == 7 && k > 0 && (*(Hdr **)(arg0 + 0x7F4))->unk5 == 1) {
             break;
         }
-        func_0886477C(part, mdl, (MODE < 5) ? arg0 + 0x70 : arg0 + 0x10C0, k);
+        func_0886477C((UnkObj_A_50 *)part, (UnkObj_A_80 *)mdl, (UnkObj_A_70 *)((MODE < 5) ? arg0 + 0x70 : arg0 + 0x10C0), k);
         ge_put(0x4A000000);
         ge_put(0x4B000000);
         ge_put(0xE0FFFFFF);
@@ -540,20 +540,20 @@ void func_09AB5790_lobby_task(char *arg0) {
         }
     }
     if (KIND == 0x11) {
-        a = D_09D19760->unk19040[0];
-        b = D_09D19760->unk19460[0];
+        a = (char *)&D_09D19760->unk19040[0];
+        b = (char *)&D_09D19760->unk19460[0];
         mtx_copy(MTX, &world);
         vec_set(&ofs, 0.0f, D_09B08620_lobby_task, D_09B08628_lobby_task, 0.0f);
         vec_rot_y(&ofs, 6.2831855f * (360.0f * (float)*(s32 *)(arg0 + 0x1F4) / 65536.0f / 360.0f) +
                             D_09B07CE4_lobby_task[KIND][0]);
         vec_add((Vec *)&world.m[12], *(Vec *)&world.m[12], ofs);
         func_08862354(&world, a + 0x10);
-        func_0886171C(a, 0, b, (u8)(*(u8 *)(arg0 + 0x4E0) + 0x11));
+        func_0886171C((UnkObj_A_50 *)a, 0, (UnkObj_A_70 *)b, (u8)(*(u8 *)(arg0 + 0x4E0) + 0x11));
     }
     bone2 = mdl->unk110[0];
     if (MODE == 5 && POSE == 7) {
-        n2 = func_08862748(part->unk0, 0);
-        ids2 = func_08862768(part->unk0, 0, 0);
+        n2 = func_08862748((UnkObj_A_50_0 *)part->unk0, 0);
+        ids2 = func_08862768((UnkObj_A_50_0 *)part->unk0, 0, 0);
         for (l = 0; l < n2; l++) {
             m = &part->unk8[ids2[l]];
             if (l < 3) {
@@ -640,7 +640,7 @@ void func_09AB5790_lobby_task(char *arg0) {
                 break;
             }
             func_088D08D4((Unk088CE05C *)arg0, *(u8 *)(arg0 + 0x612), k, 0x20);
-            func_0886477C(part, mdl, (MODE < 5) ? arg0 + 0x70 : arg0 + 0x10C0, k);
+            func_0886477C((UnkObj_A_50 *)part, (UnkObj_A_80 *)mdl, (UnkObj_A_70 *)((MODE < 5) ? arg0 + 0x70 : arg0 + 0x10C0), k);
             ge_put(0x4A000000);
             ge_put(0x4B000000);
             if (*(u8 *)(arg0 + 0x230) == 0xFF) {

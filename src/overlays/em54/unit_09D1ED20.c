@@ -73,7 +73,7 @@ extern char D_09D37648_em54[];
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern s16 func_09D1ECB0_em54(Obj *);
 
 static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
@@ -101,12 +101,12 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline char *get_a(Unk09D19760 *g, u8 i) {
-    return g->unk194A0[i];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g, u8 i) {
+    return &g->unk194A0[i];
 }
 
-static inline char *get_b(Unk09D19760 *g, u8 i) {
-    return g->unk19A20[i];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g, u8 i) {
+    return &g->unk19A20[i];
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -129,8 +129,8 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
     s8 t;
 
     sub = &o->sub;
-    mdl = D_09D19760->unk19040[0];
-    pal = D_09D19760->unk19460[0];
+    mdl = (char *)&D_09D19760->unk19040[0];
+    pal = (char *)&D_09D19760->unk19460[0];
     k = 1;
     if (o->base.unk18 != cur_id(D_089CC438)) {
         return;
@@ -160,8 +160,8 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
         if (idx == -1) {
             return;
         }
-        mdl = get_a(D_09D19760, idx);
-        pal = get_b(D_09D19760, idx);
+        mdl = (char *)get_a(D_09D19760, idx);
+        pal = (char *)get_b(D_09D19760, idx);
         mode = 1;
         keys = D_09D37620_em54;
         keys2 = D_09D37648_em54;
@@ -179,7 +179,7 @@ void func_09D1ED20_em54(Obj *o, Obj2 *arg1) {
         func_088522CC(D_089CC438, keys2, *(s16 *)&o->base.unkC2, &col);
         *D_089CC000 = 0xE7000001;
         D_089CC000 += 1;
-        func_08861D7C(mdl, pal, &m, mode, k, col);
+        func_08861D7C((UnkObj_A_50 *)mdl, (UnkObj_A_70 *)pal, &m, mode, k, col);
         *D_089CC000 = 0x4B000000;
         D_089CC000 += 1;
         *D_089CC000 = 0x4A000000;

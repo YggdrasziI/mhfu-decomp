@@ -64,8 +64,8 @@ void func_09D2F700_em40(Unk09D19760_19030_0 *arg0) {
     vec_set((Vec *)((char *)o + 0x70), s, s, s, 0.0f);
     *(s32 *)((char *)o + 0x80) = (s32)o->unk2C;
     *(s32 *)((char *)o + 0x88) = (s32)o->unk30;
-    *(char **)((char *)o + 0x84) = D_09D19760->unk19040[0];
-    *(char **)((char *)o + 0x8C) = D_09D19760->unk19460[0];
+    *(char **)((char *)o + 0x84) = (char *)&D_09D19760->unk19040[0];
+    *(char **)((char *)o + 0x8C) = (char *)&D_09D19760->unk19460[0];
     set_pmf(o);
     arg0->vfunc_20();
 }

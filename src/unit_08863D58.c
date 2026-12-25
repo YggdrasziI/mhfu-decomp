@@ -19,7 +19,7 @@ void func_08863D58(UnkObj_A_80 *arg0, s32 arg1, s32 arg2, float arg3) {
     if (arg1 != 0) {
         arg0->unk128[arg2] = 0;
         arg0->unk130[arg2] = 0;
-        func_0886423C((UnkObj_A_80 *)arg0, arg1, arg2, arg3);
+        func_0886423C(arg0, arg1, arg2, arg3);
         var_s1 = 0;
         if ((s32) arg0->unk120 > 0) {
             var_s0 = (char *)arg0;

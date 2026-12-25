@@ -87,7 +87,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760;
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern f32 func_09B89FD8_game_task(f32);
 extern f32 func_09B8A000_game_task(f32, f32);
 
@@ -207,8 +207,8 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
             rot_y(&m, RAD(ry));
             break;
         case 1:
-            mdl = D_09D19760->unk19040[0];
-            pal = D_09D19760->unk19460[0];
+            mdl = (char *)&D_09D19760->unk19040[0];
+            pal = (char *)&D_09D19760->unk19460[0];
             mtx_identity(&m);
             n = 0x85;
             break;
@@ -267,6 +267,6 @@ void func_09B89A78_game_task(Obj *o, Part *part) {
         }
         v3_set(&m.m[12], part->pos.x, part->pos.y, part->pos.z);
         func_08862354(&m, mdl + 0x10);
-        func_0886171C(mdl, 0, pal, (u8)n);
+        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)pal, (u8)n);
     }
 }

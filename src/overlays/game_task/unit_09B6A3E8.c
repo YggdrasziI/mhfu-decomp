@@ -30,9 +30,9 @@ extern Unk09D19760 *D_09D19760;
 extern s8 D_09BFDF30_game_task[];
 extern s16 D_09BFDF50_game_task[];
 extern void func_08862354(Mtx *, char *);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
-extern void func_0886171C(char *, s32, char *, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -135,7 +135,7 @@ static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
 void func_09B6A3E8_game_task(Unk09C18FD0_502C *o, char *arg1) {
     Mtx m;
     char *w;
-    char *t;
+    UnkObj_A_70 *t;
     s16 id;
     s32 i;
     s32 n;
@@ -145,8 +145,8 @@ void func_09B6A3E8_game_task(Unk09C18FD0_502C *o, char *arg1) {
     if (is_cur(o->unk18, D_089CC438) == 0) {
         return;
     }
-    w = D_09D19760->unk19040[0];
-    t = D_09D19760->unk19460[0];
+    w = (char *)&D_09D19760->unk19040[0];
+    t = &D_09D19760->unk19460[0];
     mtx_trans(&m, *(f32 *)(arg1 + 0x20), *(f32 *)(arg1 + 0x24), *(f32 *)(arg1 + 0x28));
     switch (D_09BFDF30_game_task[o->unkD]) {
     case 0:
@@ -173,8 +173,8 @@ void func_09B6A3E8_game_task(Unk09C18FD0_502C *o, char *arg1) {
     }
     id = D_09BFDF50_game_task[o->unkD];
     func_08862354(&m, w + 0x10);
-    n = (u8)func_08862748(*(char **)w, id);
-    p = func_08862768(*(char **)w, id, 0);
+    n = (u8)func_08862748((UnkObj_A_50_0 *)(*(char **)w), id);
+    p = func_08862768((UnkObj_A_50_0 *)(*(char **)w), id, 0);
     for (i = 0; i < n; i++) {
         e = *(u8 **)(w + 8) + *p * 16;
         p++;
@@ -185,5 +185,5 @@ void func_09B6A3E8_game_task(Unk09C18FD0_502C *o, char *arg1) {
         e[1] = 0xFF;
         e[2] = 0xFF;
     }
-    func_0886171C(w, 0, t, (u8)id);
+    func_0886171C((UnkObj_A_50 *)w, 0, t, (u8)id);
 }

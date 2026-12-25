@@ -54,9 +54,9 @@ extern u32 *D_089CC000;
 extern float D_089AF984[];
 extern u8 D_089AF9C8[][2];
 
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u32);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u32);
 extern s32 func_088CF094(char *arg0, u8 *arg1, u8 arg2);
 extern u8 func_088D1BA8(UnkObj_A *);
 
@@ -79,7 +79,7 @@ static inline float sin_vfpu(float x) {
 
 void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
     Hdr *hdr;
-    char *p;
+    UnkObj_A_50 *p;
     Item *item;
     State *state;
     s32 i;
@@ -99,7 +99,7 @@ void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
     hdr = ((Hdr *)arg0->unk7F4);
     item = hdr->unkC;
     state = (State *)((char *)arg0 + hdr->unk2 * 8 + 0x7F8);
-    p = arg0->unkF60;
+    p = &arg0->unkF60;
     for (i = 0; i < (((Hdr *)arg0->unk7F4))->unk3; i++, item++, state++) {
         if (item->unk1 != arg2) {
             continue;

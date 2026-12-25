@@ -67,7 +67,7 @@ extern u16 D_09CE4808[];
 
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09C34320(Unk09D19760 *unused, Col *out);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -199,12 +199,12 @@ static inline u16 stage_id(char *g) {
     return *(u16 *)(g + 0x6AF0E);
 }
 
-static inline char *get_a(Unk09D19760 *g, s32 i) {
-    return g->unk194A0[i];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g, s32 i) {
+    return &g->unk194A0[i];
 }
 
-static inline char *get_b(Unk09D19760 *g, s32 i) {
-    return g->unk19A20[i];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
+    return &g->unk19A20[i];
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -238,8 +238,8 @@ void func_09D1C3E8_em54(Unk09C18FD0_502C *o, Obj2 *a1) {
     if (r == -1) {
         return;
     }
-    mdl = get_a(D_09D19760, (u8)r);
-    tex = get_b(D_09D19760, (u8)r);
+    mdl = (char *)get_a(D_09D19760, (u8)r);
+    tex = (char *)get_b(D_09D19760, (u8)r);
     GE_PUT(0xE7000001);
     white = -1;
     if (a1->idx == white) {
@@ -318,7 +318,7 @@ void func_09D1C3E8_em54(Unk09C18FD0_502C *o, Obj2 *a1) {
         col.c.b3 &= p->alpha;
     }
     v3_set(&m.m[12], a1->pos[0], a1->pos[1], a1->pos[2]);
-    func_08861D7C(mdl, tex, &m, mode, k, col);
+    func_08861D7C((UnkObj_A_50 *)mdl, (UnkObj_A_70 *)tex, &m, mode, k, col);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

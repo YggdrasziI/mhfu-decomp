@@ -29,8 +29,8 @@ extern char D_09D58B30_em75[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
-extern void func_09CAD2C8(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern void func_09CAD2C8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -75,12 +75,12 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
     }
 }
 
-static inline char *tex_a(Unk09D19760 *g) {
-    return g->unk19040[0];
+static inline UnkObj_A_50 *tex_a(Unk09D19760 *g) {
+    return &g->unk19040[0];
 }
 
-static inline char *tex_b(Unk09D19760 *g) {
-    return g->unk19460[0];
+static inline UnkObj_A_70 *tex_b(Unk09D19760 *g) {
+    return &g->unk19460[0];
 }
 
 void func_09D3B9F0_em75(Unk09AC46B0 *p, s32 arg1) {
@@ -101,12 +101,12 @@ void func_09D3B9F0_em75(Unk09AC46B0 *p, s32 arg1) {
                     50.0f + (f32)(func_088900C4(D_08A631A0, 1) % 60) - 30.0f, 0.0f);
             vec_rot_y(&off, ANG((u32)*(u16 *)&p->unk1F4));
             vec_add(&off, &pos, &pos);
-            func_09CAD2C8(0x200E, tex_a(D_09D19760), tex_b(D_09D19760),
+            func_09CAD2C8(0x200E, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760),
                           (s16)((func_088900C4(D_08A631A0, 1) & 1) ? 0x5E : 0x24), 0x1E, &pos, &ang, &scl, &rot,
                           D_09D58A78_em75, D_09D58AB0_em75);
             vec_set(&ang, 0.0f, (func_088900C4(D_08A631A0, 1) & 1) ? 0.0f : 3.1415927f, 0.0f, 0.0f);
             vec_set(&scl, 0.5f, 0.5f, 0.5f, 0.0f);
-            func_09CACF28(0x200D, tex_a(D_09D19760), tex_b(D_09D19760), 0x55, 0xD, &pos, &ang,
+            func_09CACF28(0x200D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x55, 0xD, &pos, &ang,
                           &scl, D_09D58AD0_em75, D_09D58B08_em75, D_09D58B30_em75);
             break;
         case 1:
@@ -116,7 +116,7 @@ void func_09D3B9F0_em75(Unk09AC46B0 *p, s32 arg1) {
             vec_add(&off, &pos, &pos);
             vec_set(&ang, 0.0f, (func_088900C4(D_08A631A0, 1) & 1) ? 0.0f : 3.1415927f, 0.0f, 0.0f);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            func_09CACF28(0x210D, tex_a(D_09D19760), tex_b(D_09D19760), 0x55, 0xD, &pos, &ang,
+            func_09CACF28(0x210D, (UnkObj_A_50 *)tex_a(D_09D19760), (UnkObj_A_70 *)tex_b(D_09D19760), 0x55, 0xD, &pos, &ang,
                           &scl, D_09D58AD0_em75, D_09D58B08_em75, D_09D58B30_em75);
             break;
         }

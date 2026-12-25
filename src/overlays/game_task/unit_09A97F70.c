@@ -36,11 +36,11 @@ extern u8 D_09BB76D0_game_task[][3];
 
 extern void func_08862354(Mtx *, char *);
 extern Rec *func_09C34360(Unk09D19760 *, u16);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
 void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
     s16 idx;
@@ -54,10 +54,10 @@ void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
     char *w;
     u8 *p;
     Col c;
-    char *t;
+    UnkObj_A_70 *t;
 
-    w = D_09D19760->unk19040[0];
-    t = D_09D19760->unk19460[0];
+    w = (char *)&D_09D19760->unk19040[0];
+    t = &D_09D19760->unk19460[0];
     func_08862354(m, w + 0x10);
     switch (mode) {
     case 1:
@@ -90,13 +90,13 @@ void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
     case 6:
         r = func_09C34360(D_09D19760, id);
         c = D_09CD33F0[r->unk6];
-        func_08862800(w, r->unk4, c.r, c.g, c.b);
-        func_088629DC(w, r->unk4, c.r, c.g, c.b);
-        func_0886171C(w, 0, t, (u8)r->unk4);
+        func_08862800((UnkObj_A_50 *)w, r->unk4, c.r, c.g, c.b);
+        func_088629DC((UnkObj_A_50 *)w, r->unk4, c.r, c.g, c.b);
+        func_0886171C((UnkObj_A_50 *)w, 0, t, (u8)r->unk4);
         return;
     }
-    n = (u8)func_08862748(*(char **)w, (s16)id);
-    p = func_08862768(*(char **)w, (s16)id, 0);
+    n = (u8)func_08862748((UnkObj_A_50_0 *)(*(char **)w), (s16)id);
+    p = func_08862768((UnkObj_A_50_0 *)(*(char **)w), (s16)id, 0);
     for (i = 0; i < n; i++) {
         e = *(u8 **)(w + 8) + *p * 16;
         p++;
@@ -119,5 +119,5 @@ void func_09A97F70_game_task(Unk09A652A0 *a0, Mtx *m, u8 mode, s16 id) {
             break;
         }
     }
-    func_0886171C(w, 0, t, (u8)id);
+    func_0886171C((UnkObj_A_50 *)w, 0, t, (u8)id);
 }

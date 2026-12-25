@@ -92,7 +92,7 @@ extern s16 *D_09CF7FC0_game_sub[];
 
 extern void func_08852740(Unk089CC438 *, Mtx *, V3 *);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 
 static inline void vec_scale(Vec *src, f32 s, Vec *dst) {

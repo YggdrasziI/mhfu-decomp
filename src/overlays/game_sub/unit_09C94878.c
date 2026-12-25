@@ -58,10 +58,10 @@ extern f32 D_09CD33F0_game_sub[];
 extern u8 D_09CF2548_game_sub;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -179,7 +179,7 @@ void func_09C94878_game_sub(Obj *arg0) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862354(&m, arg0->base.unk2C + 0x10);
+    func_08862354(&m, (char *)arg0->base.unk2C->unk10);
     col.f = D_09CD33F0_game_sub[r->col];
     func_08862800(arg0->base.unk2C, (u16)mode, col.c.b0, col.c.b1, col.c.b2);
     func_088629DC(arg0->base.unk2C, (u16)mode, D_09CF2548_game_sub, D_09CF2548_game_sub, D_09CF2548_game_sub);

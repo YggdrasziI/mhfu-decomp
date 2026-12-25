@@ -38,7 +38,7 @@ extern f32 func_088526F8(Unk089CC438 *);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09C1B6F0(Unk09CFB898 *, s32);
 extern s32 func_09C1B720(Unk09CFB898 *, s32);
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -101,12 +101,12 @@ static inline s32 window(UnkObj_A *p, f32 a, f32 b) {
     return r;
 }
 
-static inline char *fx_a(Unk09D19760 *g) {
-    return g->unk19040[0];
+static inline UnkObj_A_50 *fx_a(Unk09D19760 *g) {
+    return &g->unk19040[0];
 }
 
-static inline char *fx_b(Unk09D19760 *g) {
-    return g->unk19460[0];
+static inline UnkObj_A_70 *fx_b(Unk09D19760 *g) {
+    return &g->unk19460[0];
 }
 
 void func_09AC7228_lobby_task(UnkObj_A *obj) {
@@ -178,7 +178,7 @@ void func_09AC7228_lobby_task(UnkObj_A *obj) {
                     vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                     s = 0.8f + 0.4f * func_088526B4(D_089CC438);
                     vec_set(&scl, s, s, 1.0f, 0.0f);
-                    func_09CAE3D0(0x210D, fx_a(D_09D19760), fx_b(D_09D19760), 0x23, 10, &pos, &ang, &scl,
+                    func_09CAE3D0(0x210D, (UnkObj_A_50 *)fx_a(D_09D19760), (UnkObj_A_70 *)fx_b(D_09D19760), 0x23, 10, &pos, &ang, &scl,
                                   D_09B087D0_lobby_task, D_09B08818_lobby_task);
                 }
             }

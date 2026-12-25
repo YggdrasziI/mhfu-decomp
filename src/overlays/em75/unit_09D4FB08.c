@@ -51,9 +51,9 @@ extern Unk09D19760 *D_09D19760;
 extern s32 func_088DE060(Unk09A4F0D0 *, u8);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08862354(Mtx *, char *);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -186,12 +186,12 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-static inline char *get_a(Unk09D19760 *g, u8 i) {
-    return g->unk194A0[i];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g, u8 i) {
+    return &g->unk194A0[i];
 }
 
-static inline char *get_b(Unk09D19760 *g, u8 i) {
-    return g->unk19A20[i];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g, u8 i) {
+    return &g->unk19A20[i];
 }
 
 void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
@@ -206,8 +206,8 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
 
     e = get_entry(D_09C121B0, o->base.unk15);
     idx = func_088DE060(D_09A4F0D0, *(u8 *)(e + 0x1E8));
-    mdl = get_a(D_09D19760, idx);
-    tex = get_b(D_09D19760, idx);
+    mdl = (char *)get_a(D_09D19760, idx);
+    tex = (char *)get_b(D_09D19760, idx);
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
     switch (o->base.unkD) {
@@ -226,9 +226,9 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
         D_089CC000 = dl + 1;
         dl[1] = (*(u32 *)&sub->v >> 8) | 0x4B000000;
         D_089CC000++;
-        func_088629DC(mdl, 0, 0xFF, 0xFF, 0xFF);
-        func_08862BB8(mdl, 0, 0xFF);
-        func_0886171C(mdl, 0, tex, 0);
+        func_088629DC((UnkObj_A_50 *)mdl, 0, 0xFF, 0xFF, 0xFF);
+        func_08862BB8((UnkObj_A_50 *)mdl, 0, 0xFF);
+        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 0);
         *D_089CC000 = 0x4B000000;
         dl = D_089CC000;
         D_089CC000 = dl + 1;
@@ -247,24 +247,24 @@ void func_09D4FB08_em75(Obj *o, Obj2 *arg1) {
             mtx_rot_z(&m, sub->rz);
             v3_set(&m.m[12], o->base.unk40[0], o->base.unk40[1], o->base.unk40[2]);
             func_08862354(&m, mdl + 0x10);
-            func_088629DC(mdl, 3, 0xFF, 0xFF, 0xFF);
-            func_08862BB8(mdl, 3, sub->alpha);
-            func_0886171C(mdl, 0, tex, 3);
+            func_088629DC((UnkObj_A_50 *)mdl, 3, 0xFF, 0xFF, 0xFF);
+            func_08862BB8((UnkObj_A_50 *)mdl, 3, sub->alpha);
+            func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 3);
             break;
         case 1:
-            mdl = D_09D19760->unk19040[0];
-            tex = D_09D19760->unk19460[0];
+            mdl = (char *)&D_09D19760->unk19040[0];
+            tex = (char *)&D_09D19760->unk19460[0];
             t = 5.5f * sub->scale;
             mtx_scale(&m, t, t, t);
             v3_set(&m.m[12], arg1->pos[0], arg1->pos[1], arg1->pos[2]);
             func_08862354(&m, mdl + 0x10);
-            func_088629DC(mdl, 0x32, 0xFF, 0xFF, 0xFF);
+            func_088629DC((UnkObj_A_50 *)mdl, 0x32, 0xFF, 0xFF, 0xFF);
             t = (o->base.unk40[1] - arg1->pos[1]) / 8000.0f;
             if (t > 0.9f) {
                 t = 0.9f;
             }
-            func_08862BB8(mdl, 0x32, 0xFF - (u8)(255.0f * t));
-            func_0886171C(mdl, 0, tex, 0x32);
+            func_08862BB8((UnkObj_A_50 *)mdl, 0x32, 0xFF - (u8)(255.0f * t));
+            func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, 0x32);
             break;
         }
         break;

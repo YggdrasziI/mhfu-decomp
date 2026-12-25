@@ -55,7 +55,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern u8 D_09B0DED8_lobby_task[];
 extern char D_09B0DEE8_lobby_task[];
 extern char D_09B0DF30_lobby_task[];
@@ -110,12 +110,12 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
     }
 }
 
-static inline char *get_a(Unk09D19760 *g) {
-    return g->unk19040[0];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g) {
+    return &g->unk19040[0];
 }
 
-static inline char *get_b(Unk09D19760 *g) {
-    return g->unk19460[0];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g) {
+    return &g->unk19460[0];
 }
 
 void func_09AFD8F0_lobby_task(Obj *o) {
@@ -136,13 +136,13 @@ void func_09AFD8F0_lobby_task(Obj *o) {
         vec_rot_z(&off, 0.5235988f * (f32)k + 0.5235988f * FRND());
         vec_add(&off, &pos, &pos);
         vec_set(&ang, 0.0f, 0.0f, ANG(RND()), 0.0f);
-        func_09CAE3D0(0x210D, get_a(D_09D19760), get_b(D_09D19760), 0x25, 0x16, &pos, &ang, &scl,
+        func_09CAE3D0(0x210D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x25, 0x16, &pos, &ang, &scl,
                       D_09B0DEE8_lobby_task, D_09B0DF30_lobby_task);
         vec_set(&ang, 0.0f, 0.0f, ANG(RND()), 0.0f);
-        func_09CAE3D0(0x210D, get_a(D_09D19760), get_b(D_09D19760), 0x54, 0xA, &pos, &ang, &scl,
+        func_09CAE3D0(0x210D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x54, 0xA, &pos, &ang, &scl,
                       D_09B0DF50_lobby_task, D_09B0DF98_lobby_task);
         vec_set(&ang, 0.0f, 0.0f, ANG(RND()), 0.0f);
-        func_09CAE3D0(0x210D, get_a(D_09D19760), get_b(D_09D19760), 0x41, 0x1B, &pos, &ang, &scl,
+        func_09CAE3D0(0x210D, (UnkObj_A_50 *)get_a(D_09D19760), (UnkObj_A_70 *)get_b(D_09D19760), 0x41, 0x1B, &pos, &ang, &scl,
                       D_09B0DFC0_lobby_task, D_09B0E018_lobby_task);
         o->h46++;
     }

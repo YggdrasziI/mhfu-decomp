@@ -3,10 +3,12 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_objects.h"
+
 typedef int s32;
 
-extern s32 func_088623DC(char *, s32, s32, s32);
+extern s32 func_088623DC(UnkObj_A_50 *, s32, UnkObj_A_50_0 *, s32);
 
-void func_08862510(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_088623DC(arg0 + 0x50, arg1, arg2, arg3);
+void func_08862510(UnkObj_A *arg0, s32 arg1, UnkObj_A_50_0 *arg2, s32 arg3) {
+    func_088623DC(&arg0->unk50, arg1, arg2, arg3);
 }

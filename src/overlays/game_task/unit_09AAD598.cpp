@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AAD598_game_task.
  */
+#include "unk_model.h"
 #include "unk_main.h"
 
 /* func_09AAD598_game_task (game_task.ovl, ULES01213)
@@ -113,9 +114,9 @@ extern char D_09BB7B20_game_task[];
 extern char D_09BB7B48_game_task[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09CACF28(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
-extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
-extern s32 func_09CAE3D0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 
 void func_09AAD598_game_task(Obj *o) {
     Vec pos;
@@ -130,7 +131,7 @@ void func_09AAD598_game_task(Obj *o) {
     vec_set(&scl, o->f64, o->f64, o->f64, 0.0f);
     if (o->h38 == 0.0f) {
         vec_set(&ang, 0.0f, 0.0f, 0.0f, 0.0f);
-        func_09CACF28(0x110E, o->p2C, o->p30, 0x4A, 0xC, &pos, &ang, &scl,
+        func_09CACF28(0x110E, (UnkObj_A_50 *)o->p2C, (UnkObj_A_70 *)o->p30, 0x4A, 0xC, &pos, &ang, &scl,
                       D_09BB7830_game_task, D_09BB7878_game_task, D_09BB78C0_game_task);
         o->h3A++;
     }
@@ -138,7 +139,7 @@ void func_09AAD598_game_task(Obj *o) {
         vec_set(&ang, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h60 / 65536.0f / 360.0f),
                 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         vec_set(&rnd, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 50) / 360.0f) / 2.0f, 0.0f);
-        func_09CADE18(0x110D, o->p2C, o->p30, 0x4A, 0x22, &pos, &ang, &scl,
+        func_09CADE18(0x110D, (UnkObj_A_50 *)o->p2C, (UnkObj_A_70 *)o->p30, 0x4A, 0x22, &pos, &ang, &scl,
                       D_09BB78E8_game_task, &rnd, D_09BB7920_game_task, D_09BB7958_game_task);
         o->h3A++;
     }
@@ -146,14 +147,14 @@ void func_09AAD598_game_task(Obj *o) {
         vec_set(&ang, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h60 / 65536.0f / 360.0f),
                 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         vec_set(&rnd, 0.0f, 0.0f, -1.0f * (6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 50) / 360.0f)) / 2.0f, 0.0f);
-        func_09CADE18(0x110D, o->p2C, o->p30, 0x4A, 0x22, &pos, &ang, &scl,
+        func_09CADE18(0x110D, (UnkObj_A_50 *)o->p2C, (UnkObj_A_70 *)o->p30, 0x4A, 0x22, &pos, &ang, &scl,
                       D_09BB7980_game_task, &rnd, D_09BB79B8_game_task, D_09BB79F0_game_task);
         o->h3A++;
     }
     if (o->h38 == 0.0f) {
         vec_set(&ang, 0.0f, 0.0f,
                 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
-        func_09CACF28(0x210D, o->p2C, o->p30, 0x4E, 2, &pos, &ang, &scl,
+        func_09CACF28(0x210D, (UnkObj_A_50 *)o->p2C, (UnkObj_A_70 *)o->p30, 0x4E, 2, &pos, &ang, &scl,
                       D_09BB7A18_game_task, D_09BB7A40_game_task, D_09BB7A68_game_task);
         o->h3A++;
     }
@@ -161,14 +162,14 @@ void func_09AAD598_game_task(Obj *o) {
         vec_set(&ang, 0.0f, 6.2831855f * (360.0f * (f32)(u32)o->h62 / 65536.0f / 360.0f),
                 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         vec_set(&rnd, 0.0f, 0.0f, 6.2831855f * ((5.0f + 0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 50)) / 360.0f) / 8.0f, 0.0f);
-        func_09CADE18(0x210D, o->p2C, o->p30, 0x55, 8, &pos, &ang, &scl,
+        func_09CADE18(0x210D, (UnkObj_A_50 *)o->p2C, (UnkObj_A_70 *)o->p30, 0x55, 8, &pos, &ang, &scl,
                       D_09BB7AE8_game_task, &rnd, D_09BB7B20_game_task, D_09BB7B48_game_task);
         o->h3A++;
     }
     if (o->h38 == 0.0f) {
         vec_add(&D_09BB7A80_game_task, &o->pos, &pos);
         vec_set(&ang, 1.5707964f, 0.0f, 0.0f, 0.0f);
-        func_09CAE3D0(0x200C, o->p2C, o->p30, 0x3B, 0xA, &pos, &ang, &scl,
+        func_09CAE3D0(0x200C, (UnkObj_A_50 *)o->p2C, (UnkObj_A_70 *)o->p30, 0x3B, 0xA, &pos, &ang, &scl,
                       D_09BB7A90_game_task, D_09BB7AC8_game_task);
         o->h3A++;
     }

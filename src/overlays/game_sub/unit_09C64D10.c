@@ -81,10 +81,10 @@ extern char D_09CE91D0_game_sub[];
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, V3 *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern void func_08861D7C(char *arg0, char *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern void func_08862354(Mtx *, char *);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -275,7 +275,7 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
             m2 = 8;
             src = func_08865F68((UnkObj_A *)owner, 2);
             mtx_copy(&m, src);
-            func_08862354(&m, o->base.unk2C + 0x10);
+            func_08862354(&m, (char *)o->base.unk2C->unk10);
             func_088629DC(o->base.unk2C, (u16)m2, col.c.b0, col.c.b1, col.c.b2);
             func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)m2);
             mtx_identity(&m);
@@ -391,7 +391,7 @@ void func_09C64D10_game_sub(Obj *o, Obj2 *arg1) {
     case 0:
     case 5:
     default:
-        func_08862354(&m, o->base.unk2C + 0x10);
+        func_08862354(&m, (char *)o->base.unk2C->unk10);
         func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)mode);
         break;
     case 1:

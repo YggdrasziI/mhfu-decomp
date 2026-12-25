@@ -80,9 +80,9 @@ extern Vec D_089AFC50[][5];
 
 extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_08860648(Bone *);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
-extern void func_0886477C(Part *, Mdl *, char *, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
+extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_088CF2C8(char *arg0, u8 arg1, u8 arg2);
 extern void func_088D08D4(char *arg0, u8 arg1, s32 arg2, u8 arg3);
 extern u8 func_088D27F4(UnkObj_A *);
@@ -493,8 +493,8 @@ void func_088D3F68(char *arg0) {
     }
     func_0884CDE4(D_089CBFFC, arg0 + 0x10);
     for (i = 0; i < *(u16 *)(part->unk0 + 0x1C); i++) {
-        n = (u8) func_08862748(part->unk0, i);
-        ids = func_08862768(part->unk0, i, 0);
+        n = (u8) func_08862748((UnkObj_A_50_0 *)part->unk0, i);
+        ids = func_08862768((UnkObj_A_50_0 *)part->unk0, i, 0);
         for (j = 0; j < n; j++) {
             m = &part->unk8[*ids++];
             m->unk0[3] = FOG;
@@ -533,7 +533,7 @@ void func_088D3F68(char *arg0) {
             }
         }
         func_088D08D4(arg0, *(u8 *)(arg0 + 0x612), i, 0x20);
-        func_0886477C(part, mdl, ctx, i);
+        func_0886477C((UnkObj_A_50 *)part, (UnkObj_A_80 *)mdl, (UnkObj_A_70 *)ctx, i);
         *D_089CC000 = 0x4A000000;
         D_089CC000++;
         *D_089CC000 = 0x4B000000;

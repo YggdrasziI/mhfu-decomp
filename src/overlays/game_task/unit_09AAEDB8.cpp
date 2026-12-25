@@ -74,7 +74,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
-extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern void func_09AAF0A0_game_task(Obj *);
 extern void func_09AAF490_game_task(Obj *);
 extern void func_09AAFA10_game_task(Obj *);
@@ -120,7 +120,7 @@ void func_09AAEDB8_game_task(Obj *o) {
             vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
             vec_set(&rot2, 0.0f, 0.0f, (0.0034906587f + 0.008726647f * func_088526B4(D_089CC438)) / 6.0f, 0.0f);
             base = D_09D19760;
-            func_09CADE18(0x214D, base->unk19040[0], base->unk19460[0], 0x20, 6, &pos, &rot, &o->v60,
+            func_09CADE18(0x214D, &base->unk19040[0], &base->unk19460[0], 0x20, 6, &pos, &rot, &o->v60,
                           D_09BB8038_game_task, &rot2, D_09BB8060_game_task, D_09BB8088_game_task);
         }
         found = -1;

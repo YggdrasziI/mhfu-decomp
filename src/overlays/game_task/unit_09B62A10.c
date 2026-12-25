@@ -8,12 +8,12 @@ typedef int s32;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern char func_09B62978_game_task;
-extern int func_0890BE54(char *, char *, s32, s32);
+extern int func_0890BE54(UnkObj_A_80 *, char *, s32, s32);
 extern void func_0890BFA4(void *p);
 
 char *func_09B62A10_game_task(Unk09C18FD0 *arg0, s16 arg1) {
     if (arg0 != 0) {
-        func_0890BE54((char *)&arg0->unk50A0, &func_09B62978_game_task, 0x40, 0x60);
+        func_0890BE54((UnkObj_A_80 *)(&arg0->unk50A0), &func_09B62978_game_task, 0x40, 0x60);
         if (arg0 != 0) {
             D_09C18FD0_game_task = 0;
         }

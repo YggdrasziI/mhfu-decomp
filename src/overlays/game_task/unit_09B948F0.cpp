@@ -183,7 +183,7 @@ extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 extern void func_09C9BB28(Vec *, s32, f32, s32);
 extern void func_09C9BC10(Vec *, Vec *, s32, f32, s32);
 extern void func_09C9BE08(Vec *, u16, u16, s32, f32, s32);
-extern s32 func_09CAE1F0(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE1F0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CAF290(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -363,20 +363,20 @@ static inline void play(Owner *w, s32 id, s32 arg, Vec *pos, s32 k) {
     func_09ACB3E0_game_task(w, id, D_089AA1C8[w->b1E8], func_08866284(w), arg, pos, k);
 }
 
-static inline char *get_a(Unk09D19760 *g, s32 i) {
-    return g->unk19040[i];
+static inline UnkObj_A_50 *get_a(Unk09D19760 *g, s32 i) {
+    return &g->unk19040[i];
 }
 
-static inline char *get_b(Unk09D19760 *g, s32 i) {
-    return g->unk19460[i];
+static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
+    return &g->unk19460[i];
 }
 
-static inline char *get_a2(Unk09D19760 *g, s32 i) {
-    return g->unk194A0[i];
+static inline UnkObj_A_50 *get_a2(Unk09D19760 *g, s32 i) {
+    return &g->unk194A0[i];
 }
 
-static inline char *get_b2(Unk09D19760 *g, s32 i) {
-    return g->unk19A20[i];
+static inline UnkObj_A_70 *get_b2(Unk09D19760 *g, s32 i) {
+    return &g->unk19A20[i];
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -600,14 +600,14 @@ void func_09B948F0_game_task(Obj *o) {
                         vec_set(&ang, 0.0f, 0.0f, ANG(RND()), 0.0f);
                         vec_set(&ang2, 0.0f, 0.0f, DEG(0.1f * (f32)((u16)RND() % 10 * 20) - 10.0f), 0.0f);
                         vec_set(&scl, f, f, f, 0.0f);
-                        func_09CAE1F0(0x210D, get_a(D_09D19760, 0), get_b(D_09D19760, 0), 0x4D, 0x1A, &at, &ang,
+                        func_09CAE1F0(0x210D, (UnkObj_A_50 *)get_a(D_09D19760, 0), (UnkObj_A_70 *)get_b(D_09D19760, 0), 0x4D, 0x1A, &at, &ang,
                                       &scl, &ang2, D_09C09AB0_game_task, D_09C09AE8_game_task);
                     }
                     vec_set(&ang, 0.0f, 0.0f, ANG(RND()), 0.0f);
                     vec_set(&ang2, 0.0f, 0.0f, DEG(0.1f * (f32)((u16)RND() % 10 * 20) - 10.0f), 0.0f);
                     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
                     k = func_088DE060(D_09A4F0D0, owner->b1E8);
-                    func_09CAF290(0x210D, get_a2(D_09D19760, (u8)k), get_b2(D_09D19760, (u8)k), 7, 0x1A, &at, &ang,
+                    func_09CAF290(0x210D, (char *)get_a2(D_09D19760, (u8)k), (char *)get_b2(D_09D19760, (u8)k), 7, 0x1A, &at, &ang,
                                   &scl, &ang2, D_09C09B10_game_task, D_09C09B48_game_task);
                 }
                 if (FRAME() % 7 == 0) {

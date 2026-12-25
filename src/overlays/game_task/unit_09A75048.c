@@ -25,8 +25,8 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899C9B8[];
 
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_0885821C(float *, Unk089CC438 *, int);
 extern char *func_08857C38(Unk089CC438 *);
 extern s16 func_09A730E0_game_task(Unk09A652A0 *);
@@ -47,11 +47,11 @@ void func_09A75048_game_task(Unk09A652A0 *a0) {
     s8 k;
     u16 st;
 
-    for (j = 0; j < *(u16 *)(((char *)a0->unk50) + 0x1C); j++) {
-        n = (u8)func_08862748(((char *)a0->unk50), j);
-        p = func_08862768(((char *)a0->unk50), j, 0);
+    for (j = 0; j < *(u16 *)(((char *)a0->unk50.unk0) + 0x1C); j++) {
+        n = (u8)func_08862748(a0->unk50.unk0, j);
+        p = func_08862768(a0->unk50.unk0, j, 0);
         for (i = 0; i < n; i++) {
-            e = ((u8 *)a0->unk58) + *p * 16;
+            e = (u8 *)&a0->unk50.unk8[*p];
             e[3] = a0->unk230;
             p++;
         }
@@ -68,19 +68,19 @@ void func_09A75048_game_task(Unk09A652A0 *a0) {
 
     id = (s16)func_09A730E0_game_task(a0);
     sel = func_09A757E8_game_task(a0);
-    p = func_08862768(((char *)a0->unk50), id, 0);
-    e = ((u8 *)a0->unk58) + p[1] * 16;
+    p = func_08862768(a0->unk50.unk0, id, 0);
+    e = ((u8 *)a0->unk50.unk8) + p[1] * 16;
     func_0885821C((float *)&f0, D_089CC438, sel);
     *(s32 *)(e + 0) = f0;
     func_0885821C((float *)&f1, D_089CC438, sel);
     *(s32 *)(e + 4) = f1;
     k = func_08857C38(D_089CC438)[2];
 
-    n = (u8)func_08862748(((char *)a0->unk50), 0);
-    p = func_08862768(((char *)a0->unk50), 0, 0);
+    n = (u8)func_08862748(a0->unk50.unk0, 0);
+    p = func_08862768(a0->unk50.unk0, 0, 0);
     for (i = 0; i < n; i++) {
         col = &D_0899C9B8[(u8)k * 4];
-        e = ((u8 *)a0->unk58) + p[i] * 16;
+        e = ((u8 *)a0->unk50.unk8) + p[i] * 16;
         e[8] = col[0];
         e[0] = col[1];
         e[1] = col[2];
@@ -112,25 +112,25 @@ void func_09A75048_game_task(Unk09A652A0 *a0) {
         break;
     }
 
-    p = func_08862768(((char *)a0->unk50), 0, 0);
+    p = func_08862768(a0->unk50.unk0, 0, 0);
     switch (a0->unk11EE) {
     case 0:
-        *(u8 *)(((char *)a0->unk58) + p[5] * 16 + 3) = 0;
-        *(u8 *)(((char *)a0->unk58) + p[6] * 16 + 3) = 0;
-        *(u8 *)(((char *)a0->unk58) + p[7] * 16 + 3) = 0;
-        *(u8 *)(((char *)a0->unk58) + p[8] * 16 + 3) = 0xFF;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[5] * 16 + 3) = 0;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[6] * 16 + 3) = 0;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[7] * 16 + 3) = 0;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[8] * 16 + 3) = 0xFF;
         break;
     case 1:
-        *(u8 *)(((char *)a0->unk58) + p[5] * 16 + 3) = 0;
-        *(u8 *)(((char *)a0->unk58) + p[6] * 16 + 3) = 0;
-        *(u8 *)(((char *)a0->unk58) + p[7] * 16 + 3) = 0xFF;
-        *(u8 *)(((char *)a0->unk58) + p[8] * 16 + 3) = 0;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[5] * 16 + 3) = 0;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[6] * 16 + 3) = 0;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[7] * 16 + 3) = 0xFF;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[8] * 16 + 3) = 0;
         break;
     case 2:
-        *(u8 *)(((char *)a0->unk58) + p[5] * 16 + 3) = 0;
-        *(u8 *)(((char *)a0->unk58) + p[6] * 16 + 3) = 0xFF;
-        *(u8 *)(((char *)a0->unk58) + p[7] * 16 + 3) = 0xFF;
-        *(u8 *)(((char *)a0->unk58) + p[8] * 16 + 3) = 0xFF;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[5] * 16 + 3) = 0;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[6] * 16 + 3) = 0xFF;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[7] * 16 + 3) = 0xFF;
+        *(u8 *)(((char *)a0->unk50.unk8) + p[8] * 16 + 3) = 0xFF;
         break;
     }
 }

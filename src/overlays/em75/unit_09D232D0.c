@@ -1,6 +1,7 @@
 /* unit_09D232D0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D232D0_em75.
  */
+#include "unk_model.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -20,10 +21,10 @@ typedef struct Mtx {
 
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
 extern void func_08862354(Mtx *, char *);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -46,8 +47,8 @@ void func_09D232D0_em75(char *o) {
     vec_set(&rot, 0.0f, 0.0f, *(f32 *)(o + 0x6C), 0.0f);
     func_08861E9C((Vec *)(o + 0x80), &rot, (Vec *)(o + 0x10), 3, &m);
     func_08862354(&m, *(char **)(o + 0x2C) + 0x10);
-    func_08862800(*(char **)(o + 0x2C), 7, *(u8 *)(o + 0x64), *(u8 *)(o + 0x65), *(u8 *)(o + 0x66));
-    func_088629DC(*(char **)(o + 0x2C), 7, *(u8 *)(o + 0x64), *(u8 *)(o + 0x65), *(u8 *)(o + 0x66));
-    func_08862BB8(*(char **)(o + 0x2C), 7, *(u8 *)(o + 0x67));
-    func_0886171C(*(char **)(o + 0x2C), 0, *(char **)(o + 0x30), 7);
+    func_08862800((UnkObj_A_50 *)(*(char **)(o + 0x2C)), 7, *(u8 *)(o + 0x64), *(u8 *)(o + 0x65), *(u8 *)(o + 0x66));
+    func_088629DC((UnkObj_A_50 *)(*(char **)(o + 0x2C)), 7, *(u8 *)(o + 0x64), *(u8 *)(o + 0x65), *(u8 *)(o + 0x66));
+    func_08862BB8((UnkObj_A_50 *)(*(char **)(o + 0x2C)), 7, *(u8 *)(o + 0x67));
+    func_0886171C((UnkObj_A_50 *)(*(char **)(o + 0x2C)), 0, (UnkObj_A_70 *)(*(char **)(o + 0x30)), 7);
 }

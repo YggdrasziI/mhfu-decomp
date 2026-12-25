@@ -17,6 +17,7 @@
  * temporaries); func_09AB37A8 takes &o->v220 (left in a1 by the copy);
  * the spawn flag is a u8 so that the constant 1 is not propagated from it.
  */
+#include "unk_model.h"
 #include "unk_village.h"
 #include "unk_monsters.h"
 #include "unk_stage.h"
@@ -241,8 +242,8 @@ extern void func_08865F24(Owner *, Vec *, s16);
 extern Mtx *func_08865F68(Owner *, s32);
 extern s32 func_08866284(Owner *);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
-extern s32 func_09CADE18_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
-extern s32 func_09CAD4A8_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CADE18_game_sub(s32, UnkObj_A_50 *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CAD4A8_game_sub(s32, UnkObj_A_50 *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern s32 func_09C1C108_game_sub(Unk09CFB898 *);
 extern s32 func_09B57060(Owner *);
 extern void func_09AB37A8(Unk09C121B0 *, Vec *);
@@ -368,7 +369,7 @@ void func_09C771A8_game_sub(Obj *o) {
                         vec_add(&own, &pos, &pos);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, 0.043633234f, 0.0f);
-                        func_09CAD4A8_game_sub(0x210D, o->p2C, o->p30, 0x23, 0xC, &pos, &ang, &scl,
+                        func_09CAD4A8_game_sub(0x210D, (UnkObj_A_50 *)o->p2C, o->p30, 0x23, 0xC, &pos, &ang, &scl,
                                                D_09CEB870_game_sub, &rnd, D_09CEB880_game_sub, D_09CEB8A8_game_sub);
                     }
                     if ((D_089CC438->unk1C - 4) % 8 == 0) {
@@ -377,14 +378,14 @@ void func_09C771A8_game_sub(Obj *o) {
                         vec_add(&own, &pos, &pos);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, -0.043633234f, 0.0f);
-                        func_09CAD4A8_game_sub(0x210D, o->p2C, o->p30, 0x23, 0xC, &pos, &ang, &scl,
+                        func_09CAD4A8_game_sub(0x210D, (UnkObj_A_50 *)o->p2C, o->p30, 0x23, 0xC, &pos, &ang, &scl,
                                                D_09CEB8E0_game_sub, &rnd, D_09CEB8F0_game_sub, D_09CEB918_game_sub);
                     }
                     if (D_089CC438->unk1C % 12 == 0) {
                         func_08865F24(o->owner, &pos, 0xB);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 51) / 360.0f) / 12.0f, 0.0f);
-                        func_09CADE18_game_sub(0x110D, o->p2C, o->p30, 0x4A, 0x18, &pos, &ang, &scl,
+                        func_09CADE18_game_sub(0x110D, (UnkObj_A_50 *)o->p2C, o->p30, 0x4A, 0x18, &pos, &ang, &scl,
                                                D_09CEB938_game_sub, &rnd, D_09CEB960_game_sub, D_09CEB998_game_sub);
                     }
                 } else if ((u8)func_09B57060(ow) == 0) {
@@ -401,7 +402,7 @@ void func_09C771A8_game_sub(Obj *o) {
                         func_08865F24(o->owner, &pos, 0xB);
                         vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                         vec_set(&rnd, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 51) / 360.0f) / 12.0f, 0.0f);
-                        func_09CADE18_game_sub(0x110D, o->p2C, o->p30, 0x4A, 0x18, &pos, &ang, &scl,
+                        func_09CADE18_game_sub(0x110D, (UnkObj_A_50 *)o->p2C, o->p30, 0x4A, 0x18, &pos, &ang, &scl,
                                                D_09CEBA38_game_sub, &rnd, D_09CEBA60_game_sub, D_09CEBA98_game_sub);
                         {
                             Owner *w = o->owner;
@@ -420,7 +421,7 @@ void func_09C771A8_game_sub(Obj *o) {
                             func_08865F24(o->owner, &pos, 0xB);
                             vec_set(&ang, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
                             vec_set(&rnd, 0.0f, 0.0f, 6.2831855f * (0.1f * (f32)((u16)func_088900C4(D_08A631A0, 1) % 51) / 360.0f) / 12.0f, 0.0f);
-                            func_09CADE18_game_sub(0x110D, o->p2C, o->p30, 0x4A, 0x18, &pos, &ang, &scl,
+                            func_09CADE18_game_sub(0x110D, (UnkObj_A_50 *)o->p2C, o->p30, 0x4A, 0x18, &pos, &ang, &scl,
                                                    D_09CEB9B8_game_sub, &rnd, D_09CEB9E0_game_sub, D_09CEBA18_game_sub);
                             o->h3A = 0;
                         }

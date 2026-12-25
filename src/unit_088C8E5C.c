@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between other units.
  */
 
+#include "unk_model.h"
 #include "unk_stage.h"
 
 /* func_088C8E5C (ULES01213) */
@@ -24,7 +25,7 @@ typedef struct Anim {
 } Anim;
 
 extern s32 *D_089CC000;
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(char *, char *);
 
 void func_088C8E5C(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
@@ -65,7 +66,7 @@ void func_088C8E5C(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
     m[3][1] = y;
     m[3][2] = z;
     func_08862354((char *)m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_0886171C((UnkObj_A_50 *)arg1, 0, (UnkObj_A_70 *)arg0->unk70, arg3);
     func_08862354((char *)arg0->unk10, arg1 + 0x10);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;

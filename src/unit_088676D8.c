@@ -12,15 +12,15 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern char *func_088B89B0(s32, s32);
-extern s32 func_088627AC(char *);
+extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern s32 func_08859B44(void *, s32, s32);
-extern s32 func_08862710(char *);
-extern s32 func_088623DC(char *, s32, char *, s32);
+extern s32 func_08862710(UnkObj_A_50_0 *);
+extern s32 func_088623DC(UnkObj_A_50 *, s32, UnkObj_A_50_0 *, s32);
 extern void func_088642FC(UnkObj_A_80 *);
 extern void func_0886789C(char *, char *, s32, float, float, float);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
-extern s32 func_08862518(char *, s32, char *, u8);
+extern s32 func_08862518(UnkObj_A_70 *, s32, char *, u8);
 
 s32 func_088676D8(Unk08A62C5C *arg0, char *arg1, s32 arg2) {
     s32 *ent;
@@ -32,8 +32,8 @@ s32 func_088676D8(Unk08A62C5C *arg0, char *arg1, s32 arg2) {
     ent = &((s32 *)(arg0->unk80258))[(u8)((u8)arg2 << 3)];
     p = func_088B89B0(*ent, 0);
     a = *(u16 *)(p + 0x1C);
-    a = func_08859B44(&arg0->unk80000, (s32)((char *)(func_088627AC(p) << 4) + (a << 3)), 0x10);
-    func_088623DC(arg1 + 0x50, a, p, func_08862710(p));
+    a = func_08859B44(&arg0->unk80000, (s32)((char *)(func_088627AC((UnkObj_A_50_0 *)p) << 4) + (a << 3)), 0x10);
+    func_088623DC((UnkObj_A_50 *)(arg1 + 0x50), a, (UnkObj_A_50_0 *)p, func_08862710((UnkObj_A_50_0 *)p));
 
     p = func_088B89B0(*ent, 1);
     n = *(s32 *)(p + 4);
@@ -52,6 +52,6 @@ s32 func_088676D8(Unk08A62C5C *arg0, char *arg1, s32 arg2) {
     }
 
     p = func_088B89B0(*ent, 2);
-    func_08862518(arg1 + 0x70, func_08859B44(&arg0->unk80000, *(s32 *)(p + 8) << 5, 0x10), p, 0);
+    func_08862518((UnkObj_A_70 *)(arg1 + 0x70), func_08859B44(&arg0->unk80000, *(s32 *)(p + 8) << 5, 0x10), p, 0);
     return 1;
 }

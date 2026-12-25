@@ -17,7 +17,7 @@ typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
 extern s32 *D_089CC000;
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -127,7 +127,7 @@ void func_09CCDCF8_game_sub(Obj *o) {
     mtx_euler(&m, ANG(o->az), ANG(o->ay), ANG(o->ax));
     mtx_mul(&m, &scl, &m);
     mtx_set_trans(&m, o->x, o->y, o->z);
-    func_08862354(&m, o->base.unk2C + 0x10);
+    func_08862354(&m, (char *)o->base.unk2C->unk10);
     func_0886171C(o->base.unk2C, 0, o->base.unk30, *o->hdr);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;

@@ -34,7 +34,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760;
 
-extern void func_08862BB8(char *, u16, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern u8 func_08864408(UnkObj_A_80 *, s32, float);
 extern void func_08865044(char *, float *, s32, Vec *, Vec *, Vec *);
 extern void func_088D168C(Unk09A652A0 *arg0);
@@ -88,7 +88,7 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
     u16 id;
 
     scale.set(1.0f, 1.0f, 1.0f, 0.0f);
-    a = D_09D19760->unk19040[0];
+    a = (char *)&D_09D19760->unk19040[0];
     if (arg0->unk1138 != 0) {
         func_09A98A10_game_task(arg0, arg0->unk113A);
         return;
@@ -254,7 +254,7 @@ void func_09A97138_game_task(Unk09A652A0 *arg0) {
         rot.set(1.5707964f, 0.0f, -1.5707964f, 0.0f);
         pos.set(-10.0f, 0.0f, 0.0f, 0.0f);
         func_08865044((char *)arg0, mtx, 0x12, (Vec *) &pos, (Vec *) &rot, (Vec *) &scale);
-        func_08862BB8(a, 0x95, 0xFF);
+        func_08862BB8((UnkObj_A_50 *)a, 0x95, 0xFF);
         func_088D18F0((char *)arg0, mtx, 0x95);
         return;
     case 0x3F6:

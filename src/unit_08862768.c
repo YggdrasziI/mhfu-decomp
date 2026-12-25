@@ -5,12 +5,13 @@
 
 /* func_08862768: address of an entry's data inside a block (hypothesis). */
 
+#include "unk_model.h"
 typedef int s32;
 typedef unsigned short u16;
 
-extern char *func_0886272C(char *arg0, s32 arg1);
+extern UnkObj_A_50_0_20 *func_0886272C(UnkObj_A_50_0 *arg0, s32 arg1);
 
-char *func_08862768(char *arg0, s32 arg1, s32 arg2) {
-    char *entry = func_0886272C(arg0, arg1);
-    return arg0 + *(s32 *)(arg0 + 0x28) + *(u16 *)(entry + 0x12) + arg2;
+char *func_08862768(UnkObj_A_50_0 *arg0, s32 arg1, s32 arg2) {
+    UnkObj_A_50_0_20 *entry = func_0886272C(arg0, arg1);
+    return (char *)arg0 + arg0->unk28 + entry->unk12 + arg2;
 }

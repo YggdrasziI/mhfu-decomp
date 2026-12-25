@@ -57,7 +57,7 @@ extern f32 func_088526B4(Unk089CC438 *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
-extern s32 func_09CAE948(s32, char *, char *, char *, s32, s32, s32, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CAE948(s32, char *, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, s32, Vec *, Vec *, char *, Vec *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;

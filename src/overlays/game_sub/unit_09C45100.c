@@ -85,7 +85,7 @@ extern void func_09C6F068_game_sub(float, Unk09A652A0 *, s32, s32, s32, s32);
 extern void func_09C6F668_game_sub(Unk09A652A0 *, s32, float);
 extern void func_09C75620_game_sub(Unk09A652A0 *, u8, s32, float);
 extern void func_09C8A668_game_sub(Unk09A652A0 *, u8, u8, float);
-extern s32 func_09CADE18_game_sub(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CADE18_game_sub(s32, UnkObj_A_50 *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern void func_09CB1C58_game_sub(Unk09A652A0 *, s32, float);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -283,8 +283,8 @@ void func_09C45100_game_sub(Unk09A652A0 *o) {
         vec_set(&rot1, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)((u16)func_088900C4(D_08A631A0, 1) & 0xAA) / 65536.0f / 360.0f), 0.0f);
         vec_set(&rot2, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)(u32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);
         base = D_09D19760_game_sub;
-        far = base->unk19460[0];
-        func_09CADE18_game_sub(0x100D, base->unk19040[0], far, 0x4A, 0xF,
+        far = (char *)&base->unk19460[0];
+        func_09CADE18_game_sub(0x100D, &base->unk19040[0], far, 0x4A, 0xF,
                                &world, &rot2, &scale, D_09CD37F8_game_sub, &rot1, D_09CD3820_game_sub, D_09CD3848_game_sub);
     }
 

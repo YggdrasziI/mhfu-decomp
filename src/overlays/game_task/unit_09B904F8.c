@@ -42,13 +42,13 @@ typedef struct Part {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, char *);
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
-extern void func_08862800(char *, s32, u8, u8, u8);
-extern void func_088629DC(char *, s32, u8, u8, u8);
-extern void func_08862BB8(char *, s32, u8);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
+extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
 extern f32 func_08897CA8(f32);
 
 static inline void vec_normalize(Vec *v) {
@@ -325,8 +325,8 @@ static inline void mtx_pos(Mtx *m, Vec *p) {
 }
 
 static inline void touch_parts(char *mdl, s16 n) {
-    s32 cnt = func_08862748(*(char **)mdl, n);
-    u8 *t = func_08862768(*(char **)mdl, n, 0);
+    s32 cnt = func_08862748((UnkObj_A_50_0 *)(*(char **)mdl), n);
+    u8 *t = func_08862768((UnkObj_A_50_0 *)(*(char **)mdl), n, 0);
     s32 i;
     Ent *e;
 
@@ -346,7 +346,7 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     f32 pz;
     Col col;
     char *mdl;
-    char *tex;
+    UnkObj_A_70 *tex;
     s32 n;
     s32 white;
     f32 pitch;
@@ -355,8 +355,8 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     if (!is_local(o)) {
         return;
     }
-    mdl = D_09D19760->unk19040[0];
-    tex = D_09D19760->unk19460[0];
+    mdl = (char *)&D_09D19760->unk19040[0];
+    tex = &D_09D19760->unk19460[0];
     if (o->b12C == 1) {
         o->base.unk90[2] = 0;
     }
@@ -382,11 +382,11 @@ void func_09B904F8_game_task(Obj *o, Part *p) {
     rot_z(&m2, RAD(o->base.unk90[2]));
     mtx_mul3(&m2, &m2, &m);
     col.w = white;
-    func_08862800(mdl, (u16)n, col.c.r, col.c.g, col.c.b);
-    func_088629DC(mdl, (u16)n, col.c.r, col.c.g, col.c.b);
-    func_08862BB8(mdl, (u16)n, col.c.a);
+    func_08862800((UnkObj_A_50 *)mdl, (u16)n, col.c.r, col.c.g, col.c.b);
+    func_088629DC((UnkObj_A_50 *)mdl, (u16)n, col.c.r, col.c.g, col.c.b);
+    func_08862BB8((UnkObj_A_50 *)mdl, (u16)n, col.c.a);
     mtx_pos(&m2, &p->pos);
     func_08862354(&m2, mdl + 0x10);
     touch_parts(mdl, n);
-    func_0886171C(mdl, 0, tex, (u8)n);
+    func_0886171C((UnkObj_A_50 *)mdl, 0, tex, (u8)n);
 }

@@ -6,6 +6,7 @@
  * The 2*pi-like constant is 0x40C90F12 as stored in the original.
  */
 
+#include "unk_model.h"
 #include "unk_stage.h"
 
 #pragma optimize_for_size off
@@ -24,7 +25,7 @@ typedef struct Anim {
 } Anim;
 
 extern void func_08862354(float *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(f32 *dst) {
     asm {
@@ -94,6 +95,6 @@ void func_088C9834(Unk09A4F060_0 *arg0, char *arg1, Anim *arg2, s32 arg3) {
         m[14] = tz;
     }
     func_08862354(m, arg1 + 0x10);
-    func_0886171C(arg1, 0, arg0->unk70, arg3);
+    func_0886171C((UnkObj_A_50 *)arg1, 0, (UnkObj_A_70 *)arg0->unk70, arg3);
     func_08862354(arg0->unk10, arg1 + 0x10);
 }

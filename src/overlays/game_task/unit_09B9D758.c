@@ -20,10 +20,10 @@ typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 extern s16 D_09C0B6C0_game_task[];
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -132,15 +132,15 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 void func_09B9D758_game_task(Unk09C18FD0_502C *o, char *node) {
     Mtx m;
     char *mdl;
-    char *pal;
+    UnkObj_A_70 *pal;
     s32 mode;
     s32 n;
     u8 *t;
     s32 i;
     u8 *e;
 
-    mdl = D_09D19760->unk19040[0];
-    pal = D_09D19760->unk19460[0];
+    mdl = (char *)&D_09D19760->unk19040[0];
+    pal = &D_09D19760->unk19460[0];
     if (same_id(o->unk18, D_089CC438)) {
         mtx_scale(&m, o->unkA0[0], o->unkA0[0], o->unkA0[0]);
         v3_set(&m.m[12], *(f32 *)(node + 0x20), *(f32 *)(node + 0x24), *(f32 *)(node + 0x28));
@@ -148,8 +148,8 @@ void func_09B9D758_game_task(Unk09C18FD0_502C *o, char *node) {
         func_08862354(&m, mdl + 0x10);
         mode = D_09C0B6C0_game_task[o->unkD];
         if (mode == 0x37) {
-            n = func_08862748(*(char **)mdl, mode);
-            t = func_08862768(*(char **)mdl, mode, 0);
+            n = func_08862748((UnkObj_A_50_0 *)(*(char **)mdl), mode);
+            t = func_08862768((UnkObj_A_50_0 *)(*(char **)mdl), mode, 0);
             for (i = 0; i < n; i++) {
                 e = *(u8 **)(mdl + 8) + *t++ * 16;
                 if (i > 0) {
@@ -157,6 +157,6 @@ void func_09B9D758_game_task(Unk09C18FD0_502C *o, char *node) {
                 }
             }
         }
-        func_0886171C(mdl, 0, pal, (u8)mode);
+        func_0886171C((UnkObj_A_50 *)mdl, 0, pal, (u8)mode);
     }
 }

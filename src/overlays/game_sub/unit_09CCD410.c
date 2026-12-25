@@ -46,7 +46,7 @@ extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_088160F0(Unk089CBBE4 *, Vec *, f32, f32);
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -95,7 +95,7 @@ void func_09CCD410_game_sub(Obj *arg0) {
             m.m[12] = x;
             m.m[13] = y;
             m.m[14] = z;
-            func_08862354(&m, arg0->base.unk2C + 0x10);
+            func_08862354(&m, (char *)arg0->base.unk2C->unk10);
             func_0886171C(arg0->base.unk2C, 0, arg0->base.unk30, arg0->list->kind);
         }
     }

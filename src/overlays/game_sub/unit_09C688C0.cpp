@@ -86,9 +86,9 @@ void func_08860EC0(Unk08A62C58 *, Model *);
 void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 void func_08860648(Bone *);
-void func_08862BB8(Part *, u16, u8);
+void func_08862BB8(UnkObj_A_50 *, u16, u8);
 void func_0884CDE4(Unk089CBFFC *, Mtx *);
-void func_0886477C(Part *, Mdl *, char *, s32);
+void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 void func_08860C54(Unk08A62C58 *);
 void func_08861184(Unk08A62C58 *, s8);
 
@@ -291,9 +291,9 @@ end:
         *D_089CC000 = 0xDBFF0006;
         D_089CC000++;
     }
-    func_08862BB8(part, grp, ((Model *)o->unkC)->b230);
+    func_08862BB8((UnkObj_A_50 *)part, grp, ((Model *)o->unkC)->b230);
     func_0884CDE4(D_089CBFFC, &world);
-    func_0886477C(part, mdl, p70, grp);
+    func_0886477C((UnkObj_A_50 *)part, (UnkObj_A_80 *)mdl, (UnkObj_A_70 *)p70, grp);
     func_08860C54(D_08A62C58);
     func_08861184(D_08A62C58, 1);
 }

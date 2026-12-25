@@ -75,9 +75,9 @@ extern Unk09D1A060 *D_09D1A060_game_sub;
 extern f32 D_09CE54F0_game_sub[];
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862BB8(char *, u16, u8);
-extern void func_088629DC(char *, s32, u8, u8, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern char *func_08865F68(UnkObj_A *arg0, s32 arg1);
 extern u8 func_088DAC58(UnkObj_A *);
 extern f32 func_09C3DA00_game_sub(Unk09D1A060 *a, Vec *p);
@@ -266,13 +266,13 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 static inline void draw(Unk09D19760_19030_0 *o, Mtx *m, s32 mode, u8 c) {
-    func_08862354(m, o->unk2C + 0x10);
+    func_08862354(m, (char *)o->unk2C->unk10);
     func_08862BB8(o->unk2C, mode & 0xFFFF, c);
     func_0886171C(o->unk2C, 0, o->unk30, mode & 0xFF);
 }
 
 static inline void draw_white(Unk09D19760_19030_0 *o, Mtx *mtx, s32 mode, u8 c) {
-    func_08862354(mtx, o->unk2C + 0x10);
+    func_08862354(mtx, (char *)o->unk2C->unk10);
     func_08862BB8(o->unk2C, mode & 0xFFFF, c);
     func_088629DC(o->unk2C, mode & 0xFFFF, 0xFF, 0xFF, 0xFF);
     func_0886171C(o->unk2C, 0, o->unk30, mode & 0xFF);

@@ -64,10 +64,10 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
 extern void func_08862354(Mtx *, char *);
-extern void func_08862BB8(char *, s32, u8);
-extern void func_088629DC(char *, s32, u8, u8, u8);
-extern void func_08862D34(char *, s32, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_08862D34(UnkObj_A_50 *, s32, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_09C34320(Unk09D19760 *, Col *);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -168,18 +168,18 @@ void func_09AF3CD8_lobby_task(Obj *o) {
             col.g = tint.g;
             col.b = tint.b;
         }
-        func_08862BB8(o->mdl, o->part, col.a);
-        func_088629DC(o->mdl, o->part, col.r, col.g, col.b);
+        func_08862BB8((UnkObj_A_50 *)o->mdl, o->part, col.a);
+        func_088629DC((UnkObj_A_50 *)o->mdl, o->part, col.r, col.g, col.b);
     } else {
-        func_08862BB8(o->mdl, o->part, 0xFF);
-        func_088629DC(o->mdl, o->part, 0xFF, 0xFF, 0xFF);
+        func_08862BB8((UnkObj_A_50 *)o->mdl, o->part, 0xFF);
+        func_088629DC((UnkObj_A_50 *)o->mdl, o->part, 0xFF, 0xFF, 0xFF);
     }
     if (o->kind < 4) {
-        func_08862D34(o->mdl, o->part, 2);
+        func_08862D34((UnkObj_A_50 *)o->mdl, o->part, 2);
     } else {
-        func_08862D34(o->mdl, o->part, 1);
+        func_08862D34((UnkObj_A_50 *)o->mdl, o->part, 1);
     }
-    func_0886171C(o->mdl, 0, o->tex, (u8)o->part);
+    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->tex, (u8)o->part);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

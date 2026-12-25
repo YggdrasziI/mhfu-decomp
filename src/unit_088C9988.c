@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between other units.
  */
+#include "unk_model.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
 
@@ -43,7 +44,7 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern s32 func_08816060(Unk089CBBE4 *, char *, f32);
 extern void func_08862354(char *, char *);
 extern void func_088140C4(Unk089CBBE4 *, Vec *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void dist2(Vec *a, Vec *b, f32 *pr) {
     asm {
@@ -94,9 +95,9 @@ void func_088C9988(Unk09A4F060_0 *arg0, char *arg1, Pts *arg2) {
             func_088140C4(D_089CBBE4, &cam);
             dist2(p, &cam, &d);
             if (d <= 2250000.0f + arg2->radius * arg2->radius) {
-                func_0886171C(arg1, 0, arg0->unk70, arg2->b3);
+                func_0886171C((UnkObj_A_50 *)arg1, 0, (UnkObj_A_70 *)arg0->unk70, arg2->b3);
             } else {
-                func_0886171C(arg1, 0, arg0->unk70, arg2->b2);
+                func_0886171C((UnkObj_A_50 *)arg1, 0, (UnkObj_A_70 *)arg0->unk70, arg2->b2);
             }
         }
     }

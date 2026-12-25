@@ -42,7 +42,7 @@ extern F2 D_09D61588_em75;
 extern f32 D_09D61590_em75;
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_09CAED10(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
+extern s32 func_09CAED10(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 extern s32 __ptmf_test(f32 *);
 extern void func_09B67638(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
@@ -207,7 +207,7 @@ void func_09D4C2F0_em75(Unk09C18FD0_502C *arg0) {
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             k = func_088DE060(D_09A4F0D0, e->unk1E8);
             idx = k;
-            *(s32 *)(o + 0xE0) = func_09CAED10(0x1C, D_09D19760->unk194A0[idx], D_09D19760->unk19A20[idx],
+            *(s32 *)(o + 0xE0) = func_09CAED10(0x1C, &D_09D19760->unk194A0[idx], &D_09D19760->unk19A20[idx],
                                                4, 0x55, &pos, &rot, &scl, D_09D61450_em75, D_09D61478_em75,
                                                D_09D61530_em75, D_09D61550_em75);
         }

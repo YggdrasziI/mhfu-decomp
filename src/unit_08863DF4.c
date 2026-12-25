@@ -19,9 +19,9 @@ void func_08863DF4(UnkObj_A_80 *arg0, s32 arg1, u32 arg2, s32 arg3, float arg4) 
         arg2 = 0;
     }
     if (arg2 == 0) {
-        func_08863D58((UnkObj_A_80 *)arg0, arg1, arg3, arg4);
+        func_08863D58(arg0, arg1, arg3, arg4);
     } else if (arg1 != 0) {
-        func_08863E70((UnkObj_A_80 *)arg0, arg1, (s32)arg4, arg2, arg3);
+        func_08863E70(arg0, arg1, (s32)arg4, arg2, arg3);
     } else {
         arg0->unk128[arg3] = 0;
         arg0->unk130[arg3] = 0;

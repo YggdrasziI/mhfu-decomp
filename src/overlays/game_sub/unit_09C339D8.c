@@ -9,15 +9,15 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern char *func_088B89B0(char *, s32);
-extern s32 func_088627AC(char *);
+extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern char *func_08859B44(void *, s32, s32);
-extern s32 func_08862710(char *);
-extern s32 func_088623DC(char *, char *, char *, s32);
-extern void func_088642FC(char *);
+extern s32 func_08862710(UnkObj_A_50_0 *);
+extern s32 func_088623DC(UnkObj_A_50 *, char *, UnkObj_A_50_0 *, s32);
+extern void func_088642FC(UnkObj_A_80 *);
 extern void func_09C33C48_game_sub(char *, char *, char *, f32, f32, f32);
-extern void func_088640F8(char *, char *, f32, f32, f32);
-extern void func_088641C0(char *);
-extern s32 func_08862518(char *, char *, char *, u8);
+extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);
+extern void func_088641C0(UnkObj_A_80 *);
+extern s32 func_08862518(UnkObj_A_70 *, char *, char *, u8);
 
 void func_09C339D8_game_sub(Unk09D19760 *p, char *src, s32 arg) {
     s32 idx;
@@ -38,8 +38,8 @@ void func_09C339D8_game_sub(Unk09D19760 *p, char *src, s32 arg) {
     e = func_088B89B0(src, 5);
     if (e != 0) {
         n = *(u16 *)(e + 0x1C);
-        res = func_08859B44(&p->unk19004, (s32)((char *)(func_088627AC(e) * 16) + n * 8), 0x10);
-        func_088623DC(p->unk194A0[idx], res, e, func_08862710(e));
+        res = func_08859B44(&p->unk19004, (s32)((char *)(func_088627AC((UnkObj_A_50_0 *)e) * 16) + n * 8), 0x10);
+        func_088623DC(&p->unk194A0[idx], res, (UnkObj_A_50_0 *)e, func_08862710((UnkObj_A_50_0 *)e));
         *flag = 1;
     }
     e = func_088B89B0(src, 4);
@@ -53,19 +53,19 @@ void func_09C339D8_game_sub(Unk09D19760 *p, char *src, s32 arg) {
         z = *(f32 *)(slot + 0x194B8);
         y = *(f32 *)(slot + 0x194B4);
         x = *(f32 *)(slot + 0x194B0);
-        m = p->unk19520[idx];
+        m = (char *)&p->unk19520[idx];
         if (m != 0) {
-            func_088642FC(m);
+            func_088642FC((UnkObj_A_80 *)m);
             func_09C33C48_game_sub(m, e, res, x, y, z);
-            func_088640F8(m, 0, 1.0f, 1.0f, 1.0f);
-            func_088641C0(m);
+            func_088640F8((UnkObj_A_80 *)m, 0, 1.0f, 1.0f, 1.0f);
+            func_088641C0((UnkObj_A_80 *)m);
         }
         *flag = 1;
     }
     e = func_088B89B0(src, 6);
     if (e != 0) {
         res = func_08859B44(&p->unk19004, *(s32 *)(e + 8) << 5, 0x10);
-        func_08862518(p->unk19A20[idx], res, e, 0);
+        func_08862518(&p->unk19A20[idx], res, e, 0);
         *flag = 1;
     }
 }

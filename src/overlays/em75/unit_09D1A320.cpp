@@ -37,7 +37,7 @@ extern char D_09D51AF8_em75[];
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern s32 func_09CAE3D0(s32, s32, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *);
+extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -110,7 +110,7 @@ void func_09D1A320_em75(Obj *o) {
     vec_set(&off, 0.0f, -200.0f, 0.0f, 0.0f);
     vec_add3(&off, (Vec *)o->unk10, &at);
     if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)o->unkC)) == 1) {
-        func_09CAE3D0(0x100C, *(s32 *)&o->unk2C, *(s32 *)&o->unk30, 2, 0xD, &at, &o->ang, &scl,
+        func_09CAE3D0(0x100C, (UnkObj_A_50 *)(*(s32 *)&o->unk2C), (UnkObj_A_70 *)(*(s32 *)&o->unk30), 2, 0xD, &at, &o->ang, &scl,
                       D_09D51AD0_em75, D_09D51AF8_em75);
     }
     o->vfunc_20();

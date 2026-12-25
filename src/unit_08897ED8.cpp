@@ -59,7 +59,7 @@ extern int func_088664A8(Unk08A62C5C *, s16);
 extern int func_08880498(Unk08A62D8C *, s16);
 extern int func_08898540(Unk09A0B540 *, s16);
 extern int func_088DD7E8(Unk09A4F0D0 *, s16);
-extern int func_0890BE54(s32, char *, s32, s32);
+extern int func_0890BE54(UnkObj_A_80 *, char *, s32, s32);
 extern void func_0890BFA4(char *);
 
 Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
@@ -112,7 +112,7 @@ Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
         func_0884FA0C((int) &arg0->unkF0D760, -1);
         func_088607A8((int) &arg0->unkF0D600, -1);
         if (&arg0->unkF0C830 != 0) {
-            func_0890BE54((int) &arg0->unkF0C830.unkB0, &func_088129B8, 0x1A0, 6);
+            func_0890BE54((UnkObj_A_80 *)(&arg0->unkF0C830.unkB0), &func_088129B8, 0x1A0, 6);
             if (&arg0->unkF0C830 != 0) {
                 D_089CBBE4 = 0;
             }

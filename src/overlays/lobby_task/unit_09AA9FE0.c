@@ -96,7 +96,7 @@ extern void func_088D1E40(Unk09A652A0 *);
 extern void func_09C59258(Vec *, u8, u16);
 extern void func_09C60CA0(f32, char *, s32, s32, s32, char *);
 extern void func_09C6F068(f32, char *, s32, s32, s32, char *);
-extern s32 func_09CADE18(s32, char *, char *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
+extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 
 #define ANG(v) (6.2831855f * (360.0f * (v) / 65536.0f / 360.0f))
 
@@ -145,7 +145,7 @@ void func_09AA9FE0_lobby_task(Obj *o) {
                 vec_set(&rot, 0.0f, 0.0f, ANG(0.1f * (f32)(func_088900C4(D_08A631A0, 1) % 24)), 0.0f);
                 s = 1.0f + 0.01f * (f32)(func_088900C4(D_08A631A0, 1) % 50);
                 vec_set(&scl, s, s, s, 0.0f);
-                func_09CADE18(0x104D, D_09D19760->unk19040[0], D_09D19760->unk19460[0],
+                func_09CADE18(0x104D, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0],
                               (s16)((func_088900C4(D_08A631A0, 1) & 1) ? 0x48 : 0x5E), 0xD, &pos, &ang, &scl,
                               D_09B07BC0_lobby_task, &rot, D_09B07BE8_lobby_task, D_09B07C20_lobby_task);
             }

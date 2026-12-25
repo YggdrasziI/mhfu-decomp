@@ -1,6 +1,7 @@
 /* unit_09AF5EA0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF5EA0_lobby_task.
  */
+#include "unk_model.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -68,10 +69,10 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern void func_08862354(Mtx *, char *);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern void func_08862BB8(char *, s32, u8);
-extern void func_088629DC(char *, s32, u8, u8, u8);
-extern void func_08862D34(char *, s32, u8);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_08862D34(UnkObj_A_50 *, s32, u8);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -164,18 +165,18 @@ void func_09AF5EA0_lobby_task(Obj *o) {
     func_08862354(&m, o->mdl + 0x10);
     if (o->keysCol != 0) {
         func_088522CC(D_089CC438, o->keysCol, o->timer, &col);
-        func_08862BB8(o->mdl, o->h60, col.c.a);
-        func_088629DC(o->mdl, o->h60, col.c.r, col.c.g, col.c.b);
+        func_08862BB8((UnkObj_A_50 *)o->mdl, o->h60, col.c.a);
+        func_088629DC((UnkObj_A_50 *)o->mdl, o->h60, col.c.r, col.c.g, col.c.b);
     } else {
-        func_08862BB8(o->mdl, o->h60, 0xFF);
-        func_088629DC(o->mdl, o->h60, 0xFF, 0xFF, 0xFF);
+        func_08862BB8((UnkObj_A_50 *)o->mdl, o->h60, 0xFF);
+        func_088629DC((UnkObj_A_50 *)o->mdl, o->h60, 0xFF, 0xFF, 0xFF);
     }
     if (o->kind != 4) {
-        func_08862D34(o->mdl, o->h60, 2);
+        func_08862D34((UnkObj_A_50 *)o->mdl, o->h60, 2);
     } else {
-        func_08862D34(o->mdl, o->h60, 1);
+        func_08862D34((UnkObj_A_50 *)o->mdl, o->h60, 1);
     }
-    func_0886171C(o->mdl, 0, o->anim, (u8)o->h60);
+    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->anim, (u8)o->h60);
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
     *D_089CC000 = 0xDBFF8007;

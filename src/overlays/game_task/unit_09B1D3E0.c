@@ -12,8 +12,8 @@ typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern u8 func_08862748(char *, s32);
-extern u8 *func_08862768(char *, s32, s32);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
 void func_09B1D3E0_game_task(Unk09AC46B0 *self, s16 kind) {
     s32 n;
@@ -21,10 +21,10 @@ void func_09B1D3E0_game_task(Unk09AC46B0 *self, s16 kind) {
     s32 i;
     char *t;
 
-    n = (u8)func_08862748(((char *)self->unk50), kind);
-    e = func_08862768(((char *)self->unk50), kind, 0);
+    n = (u8)func_08862748(self->unk50.unk0, kind);
+    e = func_08862768(self->unk50.unk0, kind, 0);
     for (i = 0; i < n; i++, e++) {
-        t = ((char *)self->unk58) + *e * 16;
+        t = (char *)&self->unk50.unk8[*e];
         t[3] = self->unk230;
         switch (kind) {
         case 0:

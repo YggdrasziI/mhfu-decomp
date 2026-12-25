@@ -12,14 +12,14 @@ typedef int s32;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-extern int func_0890BEC0(char *, char *, char *, s32, s32);
+extern int func_0890BEC0(UnkObj_A_80 *, char *, char *, s32, s32);
 extern void func_08859AE4(void *, void *, s32);
 extern char *func_09B629A8_game_task(char *);
 extern char **func_09B62978_game_task(char **);
 
 Unk09C18FD0 *func_09B62908_game_task(Unk09C18FD0 *p) {
     D_09C18FD0_game_task = p;
-    func_0890BEC0((char *)p->unk50A0, (char *)func_09B629A8_game_task,
+    func_0890BEC0((UnkObj_A_80 *)p->unk50A0, (char *)func_09B629A8_game_task,
                   (char *)func_09B62978_game_task, 0x40, 0x60);
     func_08859AE4(&p->unk5000, p, 0x5000);
     p->unk502C = 0;

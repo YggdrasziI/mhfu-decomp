@@ -11,6 +11,7 @@
  * over the material ids are unrolled by 8. The identity matrix is a VFPU
  * `asm` block (notes/COMPILER.md, "VFPU in asm blocks").
  */
+#include "unk_model.h"
 #include "unk_pad.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -63,9 +64,9 @@ extern void func_08860B24(Unk08A62C58 *, char *);
 extern void func_08860C54(Unk08A62C58 *);
 extern void func_08860EC0(Unk08A62C58 *, char *);
 extern void func_08861184(Unk08A62C58 *, s8);
-extern u8 func_08862748(s32, s32);
-extern u8 *func_08862768(s32, s32, s32);
-extern void func_088646F0(Part *, char *, char *, char *);
+extern u8 func_08862748(UnkObj_A_50_0 *, s32);
+extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
+extern void func_088646F0(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, char *);
 s32 func_088CF094(char *arg0, u8 *arg1, u8 arg2);
 extern void func_088D3B94(char *, char *, char *, s16);
 extern void func_088D3DBC(char *, char *, char *, s16, float *);
@@ -80,12 +81,12 @@ void func_088CE75C(char *arg0) {
     Mat *m;
 
     part = (Part *)(arg0 + 0x830);
-    ids = func_08862768(part->unk0, 0, 0);
+    ids = func_08862768((UnkObj_A_50_0 *)part->unk0, 0, 0);
     flags = 0;
     if ((u8) func_08851C3C(D_089CC438, *(u16 *)(arg0 + 0x1E6), 2) == 1) {
         flags = D_089B7B38[*(u8 *)(arg0 + 0x4E0)].unk0[*(s16 *)(arg0 + 0x53A)];
     }
-    n = (u8) func_08862748(part->unk0, 0);
+    n = (u8) func_08862748((UnkObj_A_50_0 *)part->unk0, 0);
     for (i = 0; i < n; i++) {
         m = &part->unk8[ids[i]];
         m->unk0[3] = 0xFF;
@@ -97,7 +98,7 @@ void func_088CE75C(char *arg0) {
         m = &part->unk8[ids[1]];
         m->unk0[3] = 0;
     } else if (flags & 8) {
-        n = (u8) func_08862748(part->unk0, 0);
+        n = (u8) func_08862748((UnkObj_A_50_0 *)part->unk0, 0);
         for (i = 0; i < n; i++) {
             part->unk8[ids[i]].unk0[3] = 0;
         }
@@ -110,7 +111,7 @@ void func_088CEAB8(char *arg0) {
     Mat *m;
 
     part = (Part *)(arg0 + 0x850);
-    ids = func_08862768(part->unk0, 0, 0);
+    ids = func_08862768((UnkObj_A_50_0 *)part->unk0, 0, 0);
     m = &part->unk8[ids[0]];
     m->unk0[0] = 0.65f * (float) (u32) *(u8 *)(arg0 + 0x4E4);
     m->unk0[1] = 0.65f * (float) (u32) *(u8 *)(arg0 + 0x4E5);
@@ -227,13 +228,13 @@ void func_088CEE68(char *arg0) {
             break;
         }
         if (i != 1 && (u8) func_088CF094(arg0, col, i) == 1) {
-            ids = func_08862768(part->unk0, 0, 0);
+            ids = func_08862768((UnkObj_A_50_0 *)part->unk0, 0, 0);
             m = &part->unk8[ids[1]];
             m->unk0[0] = m->unk0[4] = col[0];
             m->unk0[1] = m->unk0[5] = col[1];
             m->unk0[2] = m->unk0[6] = col[2];
         }
-        func_088646F0(part, anim, get_pos(arg0, i), arg0 + 0x10);
+        func_088646F0((UnkObj_A_50 *)part, (UnkObj_A_80 *)anim, (UnkObj_A_70 *)get_pos(arg0, i), arg0 + 0x10);
     }
 }
 

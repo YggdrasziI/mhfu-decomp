@@ -65,10 +65,10 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09BB70C8(char *, s32, Vec *, f32 *, s16 *);
 extern void func_08860648(Bone *);
 extern void func_0884CDE4(Unk089CBFFC *, Mtx *);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862800(char *, s32, u8, u8, u8);
-extern void func_08862BB8(char *, s32, u8);
-extern void func_0886477C(char *, char *, char *, s16);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s16);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -174,7 +174,7 @@ void func_09CB81F8_game_sub(Obj *o) {
     Mtx m;
     char *owner = ((char *)(((void *)o->base.unkC)));
     s32 mode = 0;
-    Bone *bones = *(Bone **)(o->base.unk34 + 0x110);
+    Bone *bones = *(Bone **)((char *)o->base.unk34 + 0x110);
     s32 j;
     s32 i;
 

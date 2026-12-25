@@ -33,7 +33,7 @@ typedef struct Obj {
 extern u32 *D_089CC000;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_09CCE8E8_game_sub(Obj *o) {
     f32 x, y, z;
@@ -46,7 +46,7 @@ void func_09CCE8E8_game_sub(Obj *o) {
     o->m.m[12] = x;
     o->m.m[13] = y;
     o->m.m[14] = z;
-    func_08862354(&o->m, o->base.unk2C + 0x10);
+    func_08862354(&o->m, (char *)o->base.unk2C->unk10);
     func_0886171C(o->base.unk2C, 0, o->base.unk30, *o->unk34);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;

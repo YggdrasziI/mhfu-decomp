@@ -15,7 +15,7 @@ typedef struct Mtx {
     float m[16];
 } __attribute__((aligned(16))) Mtx;
 
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, char *);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -151,6 +151,6 @@ void func_09CBF070_game_sub(Unk089BE1D0 *arg0) {
         rot_z4(&r, 0.17453294f);
         mtx_mul3(&m, &r, &m);
     }
-    func_08862354(&m, arg0->unk2C + 0x10);
+    func_08862354(&m, (char *)arg0->unk2C->unk10);
     func_0886171C(arg0->unk2C, 0, arg0->unk30, *(u8 *)*(char **)((char *)arg0 + 0x34));
 }

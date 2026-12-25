@@ -49,11 +49,11 @@ extern Info D_09BFE6E0_game_task[];
 extern u8 D_09BFED58_game_task[][3];
 extern u8 D_09BFED59_game_task[][3];
 extern u8 D_09BFED5A_game_task[][3];
-extern void func_0886171C(char *, s32, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, char *);
-extern void func_08862800(char *, u16, u8, u8, u8);
-extern void func_088629DC(char *, u16, u8, u8, u8);
-extern void func_08862BB8(char *, u16, u8);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_09B6DFB8_game_task(Unk09C18FD0_502C *);
 
 static inline void mtx_identity(Mtx *dst) {
@@ -284,7 +284,7 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
     Sub *e;
     Info *t;
     char *mdl;
-    char *tex;
+    UnkObj_A_70 *tex;
     s16 n;
     u32 *dl;
     f32 pitch;
@@ -309,8 +309,8 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
     if (t->mdl == 0xFF) {
         return;
     }
-    mdl = D_09D19760->unk19040[0];
-    tex = D_09D19760->unk19460[0];
+    mdl = (char *)&D_09D19760->unk19040[0];
+    tex = &D_09D19760->unk19460[0];
     if (t->mdl == 0x62) {
         if (*(s16 *)&o->base.unkC2 > 0xE) {
             return;
@@ -344,12 +344,12 @@ void func_09B6D7C8_game_task(Obj *o, Part *p) {
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;
-    func_08862BB8(mdl, n, 0xFF);
-    func_08862800(mdl, n, D_09BFED58_game_task[t->col][0], D_09BFED59_game_task[t->col][0], D_09BFED5A_game_task[t->col][0]);
-    func_088629DC(mdl, n, D_09BFED58_game_task[t->col][0], D_09BFED59_game_task[t->col][0], D_09BFED5A_game_task[t->col][0]);
+    func_08862BB8((UnkObj_A_50 *)mdl, n, 0xFF);
+    func_08862800((UnkObj_A_50 *)mdl, n, D_09BFED58_game_task[t->col][0], D_09BFED59_game_task[t->col][0], D_09BFED5A_game_task[t->col][0]);
+    func_088629DC((UnkObj_A_50 *)mdl, n, D_09BFED58_game_task[t->col][0], D_09BFED59_game_task[t->col][0], D_09BFED5A_game_task[t->col][0]);
     func_08862354(&m, mdl + 0x10);
-    func_0886171C(mdl, 0, tex, (u8)n);
-    func_08862800(mdl, n, 0xFF, 0xFF, 0xFF);
+    func_0886171C((UnkObj_A_50 *)mdl, 0, tex, (u8)n);
+    func_08862800((UnkObj_A_50 *)mdl, n, 0xFF, 0xFF, 0xFF);
     *D_089CC000 = 0x4A000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;
