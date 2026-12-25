@@ -23,7 +23,7 @@ void func_09B0BC50_game_task(Unk089BC65C *self, Unk089BC65C_790 *arg1) {
         func_09B0BCE8_game_task(self, arg1);
         break;
     case 1:
-        func_09B0BD70_game_task((Unk09AC46B0 *)(UnkObj_A *)self, arg1);
+        func_09B0BD70_game_task(self, arg1);
         break;
     case 2:
         func_09B0BEF8_game_task(self, arg1);

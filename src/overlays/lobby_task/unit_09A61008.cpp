@@ -1,0 +1,112 @@
+/* unit_09A61008: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09A61008_lobby_task.
+ */
+#include "unk_lobby_parts.h"
+#include "unk_shop.h"
+#include "unk_objects.h"
+#include "unk_player.h"
+#include "unk_sound.h"
+#include "unk_lobby.h"
+#include "unk_camera.h"
+#include "unk_ui.h"
+#include "unk_game.h"
+
+typedef int s32;
+typedef short s16;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef unsigned char u8;
+
+extern "C" {
+extern Unk089CC438 *D_089CC438;
+extern Unk089CBBE4 *D_089CBBE4;
+extern Unk089CBBEC *D_089CBBEC;
+extern Unk08A62D8C *D_08A62D8C;
+extern Unk09A4F0C4 *D_09A4F0C4;
+extern Unk09B22D70 *D_09B22D70_lobby_task;
+extern Unk09B23690 *D_09B23690_lobby_task;
+
+extern u16 func_0884FB6C(Unk089CC438 *);
+extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
+extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
+extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
+extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
+extern void func_09A7D290_lobby_task(Unk09B23690 *);
+extern s32 func_09A7C9A8_lobby_task(Unk09B23690 *);
+s32 func_09A61008_lobby_task(Unk09B22D70_12B10 *arg0);
+}
+
+s32 func_09A61008_lobby_task(Unk09B22D70_12B10 *arg0) {
+    u16 pad;
+    Unk089CC438_4A0 *save;
+    Unk09AC46B0 *pl;
+
+    pad = func_0884FB6C(D_089CC438);
+    if (pad & 8) {
+        arg0->unk3F = !arg0->unk3F;
+        if (arg0->unk3F == 1) {
+            D_089CBBE4->unkAA9 = 1;
+            func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
+        } else {
+            arg0->unk6 |= 1;
+            D_089CBBE4->unkAA9 = 0;
+            func_08883988(D_08A62D8C, 0, 0x11, 0, 0, 0, 0, 0, 0);
+        }
+    }
+    if (arg0->unk3F == 1) {
+        pad = 0;
+    }
+    switch (arg0->unk3C) {
+    case 0:
+        arg0->unk3C = 1;
+        break;
+    case 1:
+        arg0->unk12 = 0xC;
+        func_0881C2E4(D_089CBBEC, (u8 *)((char *)arg0 + 0x3D), pad, 8);
+        if (pad & 0x4000) {
+            pl = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            if (pl->unk530 != arg0->unk3D) {
+                arg0->unk3C = 2;
+                arg0->unk12 = 6;
+                arg0->unk13 = 0;
+                func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0xF);
+            } else {
+                func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 7);
+            }
+        } else if (pad & 0x2000) {
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 3);
+            arg0->unk3C = 5;
+        }
+        break;
+    case 2:
+        save = &D_089CC438->unk4A0;
+        pl = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        if (pl->unk530 != arg0->unk3D) {
+            pl->unk530 = save->unk15 = arg0->unk3D;
+            func_09A7D290_lobby_task(D_09B23690_lobby_task);
+        }
+        arg0->unk3C = 3;
+        arg0->unk12 = 6;
+        break;
+    case 3:
+        if ((u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 0) {
+            arg0->unk3C = 4;
+            arg0->unk12 = 7;
+            arg0->unk6 = 3;
+        }
+        break;
+    case 4:
+        if (pad & 0x4000) {
+            arg0->unk3C = 1;
+            arg0->unk6 = 1;
+            func_09A7BA50_lobby_task(D_09B22D70_lobby_task, 0);
+        }
+        break;
+    case 5:
+        return 3;
+    }
+    if (arg0->unk3F == 1) {
+        arg0->unk6 &= ~1;
+    }
+    return 2;
+}

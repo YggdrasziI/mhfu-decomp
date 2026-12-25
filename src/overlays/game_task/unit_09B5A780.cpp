@@ -20,7 +20,7 @@ extern "C" void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3)
 extern "C" void func_09B5A780_game_task(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
+        if (func_0886A58C(D_08A62C7C, p) != 0) {
             func_09AC8EE0_game_task(p, 1, 0, 0);
             p->vfunc_88(7, 0, 0);
         } else {

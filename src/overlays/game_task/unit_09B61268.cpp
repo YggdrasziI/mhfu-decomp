@@ -180,7 +180,7 @@ void func_09B61268_game_task(Unk089BD130 *self) {
     case 0:
         self->unk1D5 += 1;
         self->unk280 = 0;
-        func_09AC5228_game_task((UnkObj_A *)self, 7, 8, 0);
+        func_09AC5228_game_task(self, 7, 8, 0);
         self->unk790.unk66 = 0;
         v.x = self->unk200 - p->unk200;
         v.y = 0.0f;
@@ -206,13 +206,13 @@ void func_09B61268_game_task(Unk089BD130 *self) {
         func_09B61C20_game_task(self);
         if (p->unk552 == 0) {
             if (!func_0884FA5C(D_089CC438, 1)) {
-                func_09AC5228_game_task((UnkObj_A *)self, 0x1C, 8, 0);
+                func_09AC5228_game_task(self, 0x1C, 8, 0);
                 self->unk1D5 += 1;
             } else {
                 func_09B61758_game_task(self, 4, 0);
             }
         } else if (FLAG_BC((char *)self) == 0) {
-            func_09AC8630_game_task((UnkObj_A *)self, 0, 2);
+            func_09AC8630_game_task(self, 0, 2);
         }
         break;
     case 2:

@@ -28,7 +28,7 @@ void func_09D1CA48_em58(Unk089BEF04 *p, s32 arg1) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 2;
-        func_09AC5228((UnkObj_A *)p, 6, 0, 0);
+        func_09AC5228(p, 6, 0, 0);
         func_09D1A200_em58(p, 5);
         if (arg1 != 0) {
             s->unk48 = 1;
@@ -38,7 +38,7 @@ void func_09D1CA48_em58(Unk089BEF04 *p, s32 arg1) {
         func_09D1A530_em58(p);
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)p);
+            func_09D1B788_em58(p);
         }
         break;
     }

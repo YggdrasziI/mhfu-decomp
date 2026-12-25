@@ -31,7 +31,7 @@ void func_09AFD858_game_task(Unk089BC950 *p) {
     if (p->unk324 != s->unk54) {
         s->unk54 = p->unk324;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
+    if ((u8)func_08865BAC(p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (s->unk54) {

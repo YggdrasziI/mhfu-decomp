@@ -69,8 +69,8 @@ void func_09BA1D38_game_task(Unk09A652A0 *p) {
         p->unk1D5 += 1;
         p->unk1D6 = 0;
         p->unk1D7 = 0;
-        func_09A6F4C0_game_task((UnkObj_A *)p, 0, 0, 0);
-        func_088D5C74((UnkObj_A *)p, 0x57C, 0, 0);
+        func_09A6F4C0_game_task(p, 0, 0, 0);
+        func_088D5C74(p, 0x57C, 0, 0);
         break;
     case 1:
     default:
@@ -84,7 +84,7 @@ void func_09BA1D38_game_task(Unk09A652A0 *p) {
             p->unk1D7 = 0;
         }
         if (!(p->unk80.unk10[0].unk2C & 1)) {
-            func_09A677F8_game_task((UnkObj_A *)p, 0, 0xA, 0);
+            func_09A677F8_game_task(p, 0, 0xA, 0);
         }
         break;
     }

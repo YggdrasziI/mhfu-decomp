@@ -26,6 +26,6 @@ extern "C" void func_09B30668_game_task(Unk09AC46B0 *self) {
         func_09C57BA0((char *)p, 0);
     }
     if (p->unk1E8 == 0x59) {
-        func_09AAEBA0_game_task((Unk09AC46B0 *)p);
+        func_09AAEBA0_game_task(p);
     }
 }

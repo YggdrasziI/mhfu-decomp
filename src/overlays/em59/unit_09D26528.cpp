@@ -45,10 +45,10 @@ void func_09D26528_em59(Unk089BF0D8 *a0, s16 a1) {
         case 2:
             switch (i) {
             case 1:
-                if ((u8)func_09AD7708((UnkObj_A *)a0, 0) == 1) e->unk0[3] = 0;
+                if ((u8)func_09AD7708(a0, 0) == 1) e->unk0[3] = 0;
                 break;
             case 2:
-                if ((u8)func_09AD7708((UnkObj_A *)a0, 0) == 0) e->unk0[3] = 0;
+                if ((u8)func_09AD7708(a0, 0) == 0) e->unk0[3] = 0;
                 break;
             }
             break;
@@ -62,17 +62,17 @@ void func_09D26528_em59(Unk089BF0D8 *a0, s16 a1) {
         case 5:
             switch (i) {
             case 2:
-                if ((u8)func_09AD7708((UnkObj_A *)a0, 0) == 0) e->unk0[3] = 0;
+                if ((u8)func_09AD7708(a0, 0) == 0) e->unk0[3] = 0;
                 break;
             case 1:
-                if ((u8)func_09AD7708((UnkObj_A *)a0, 0) == 1) e->unk0[3] = 0;
+                if ((u8)func_09AD7708(a0, 0) == 1) e->unk0[3] = 0;
                 break;
             }
             break;
         case 8:
             switch (i) {
             case 0:
-                if ((u8)func_09AD7708((UnkObj_A *)a0, 0) == 1) e->unk0[3] = 0;
+                if ((u8)func_09AD7708(a0, 0) == 1) e->unk0[3] = 0;
                 break;
             case 1:
                 if ((u8)func_09D1DC50_em59(a0) == 0) e->unk0[3] = 0;

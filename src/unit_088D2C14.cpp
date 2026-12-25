@@ -96,7 +96,7 @@ void func_088D2C14(Unk088CE05C *arg0) {
             if (v == -1) {
                 break;
             }
-            ((Obj *) (UnkObj_A *)arg0)->unk6D4[i] = D_089B73DC + (s16) v * 0x12;
+            ((Obj *) arg0)->unk6D4[i] = D_089B73DC + (s16) v * 0x12;
             arg0->unk6D0++;
             p++;
         }

@@ -539,7 +539,7 @@ void func_09B8CFE8_game_task(char *o) {
     row = &D_09C0BD40_game_task[*(u8 *)(o + 0xD)];
     hit = o + 0xE0;
     e = func_088DCEBC(D_09A4F0C4, *(u8 *)(o + 0x15));
-    func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)(char *)e, *(u8 *)(o + 0xD) + 1, D_09C05EB8_game_task);
+    func_09B674C0_game_task((Unk09C18FD0_502C *)o, e, *(u8 *)(o + 0xD) + 1, D_09C05EB8_game_task);
     func_09B8E1C0_game_task(o);
     switch (*(u16 *)(o + 0x28)) {
     case 2:
@@ -573,7 +573,7 @@ void func_09B8CFE8_game_task(char *o) {
     v.x = 1.0f;
     v.y = 0.0f;
     v.z = 0.0f;
-    m = func_08865F68((UnkObj_A *)(char *)e, 0xE);
+    m = func_08865F68(e, 0xE);
     vec_xform(m, &v, &v);
     *(f32 *)(o + 0x40) = m->t.a;
     *(f32 *)(o + 0x44) = m->t.b;

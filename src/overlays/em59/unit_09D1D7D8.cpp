@@ -37,7 +37,7 @@ s32 func_09D1D7D8_em59(Unk089BF0D8 *p) {
         q->unk30 = 0;
         q->unk34 = p->unk1F4;
         q->unk38 = 0;
-        func_09AC8DE0((UnkObj_A *)p, (char *)&q->unk30);
+        func_09AC8DE0(p, (char *)&q->unk30);
     }
     return r;
 }

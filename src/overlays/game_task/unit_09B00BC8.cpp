@@ -32,18 +32,18 @@ void func_09B00BC8_game_task(Unk089BC560 *obj)
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5 = obj->unk1D5 + 1;
-        v = func_09AC8AF0_game_task((UnkObj_A *)obj, (Vec *)((char *)obj + 0x200), (Vec *)((char *)obj + 0x5D0));
+        v = func_09AC8AF0_game_task(obj, (Vec *)((char *)obj + 0x200), (Vec *)((char *)obj + 0x5D0));
         obj->unk464 = v;
         s->unkE = v - obj->unk1F4;
         if (s->unkE < 0x8000) {
-            func_09AC5228_game_task((UnkObj_A *)obj, 0x15, 0, 0);
+            func_09AC5228_game_task(obj, 0x15, 0, 0);
         } else {
-            func_09AC5228_game_task((UnkObj_A *)obj, 0x16, 0, 0);
+            func_09AC5228_game_task(obj, 0x16, 0, 0);
         }
         break;
     case 1:
         if ((s32)((obj->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)obj);
+            func_09B049F0_game_task(obj);
         } else {
             if ((u8)func_08864408(42.0f, &obj->unk80, 0) != 0) {
                 if ((u8)func_08864408(170.0f, &obj->unk80, 0) != 0) {

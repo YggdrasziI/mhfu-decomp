@@ -57,8 +57,8 @@ void func_09ADA340_game_task(Unk09AC46B0 *p) {
     s32 idx;
     u16 k;
 
-    func_0886A8AC(D_08A62C7C, (Unk09AC46B0 *)p);
-    func_09AC6A60_game_task((Unk09AC46B0 *)p);
+    func_0886A8AC(D_08A62C7C, p);
+    func_09AC6A60_game_task(p);
     p->vfunc_78();
     B(p, 0x4B5) = 0;
     if (((W(p, 0x638) & 4) != 0) == 1) {

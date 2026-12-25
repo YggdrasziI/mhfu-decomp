@@ -42,7 +42,7 @@ void func_09D22B00_em20(Unk089BBA8C *self) {
             if (func_09AD95B8(self, 0xE38, 3, 6, 5)) {
                 self->unk410 &= ~2;
                 (self->unk1D5)++;
-                func_09AC5228((UnkObj_A *)self, 0x28, 0, 0);
+                func_09AC5228(self, 0x28, 0, 0);
                 func_09D22140_em20(self, 5);
             }
             break;
@@ -70,7 +70,7 @@ void func_09D22B00_em20(Unk089BBA8C *self) {
         q->unk10 = 0;
         q->unk14 = self->unk1F4;
         q->unk18 = 0;
-        func_09AC8DE0((UnkObj_A *)self, &q->unk10);
+        func_09AC8DE0(self, &q->unk10);
         if (self->unk76C <= 500.0f) {
             func_09D2CCC0_em20(self);
         }
@@ -78,7 +78,7 @@ void func_09D22B00_em20(Unk089BBA8C *self) {
             (self->unk1D5)++;
             self->unk280 = 0;
             self->unk204 = self->unk2CC;
-            func_09AC5228((UnkObj_A *)self, 0x29, 0, 0);
+            func_09AC5228(self, 0x29, 0, 0);
         }
         break;
     case 4:

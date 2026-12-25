@@ -28,14 +28,14 @@ void func_09D200E0_em02(Unk089BE6B0 *p) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        s->unk14 = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
+        s->unk14 = func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0);
         d = s->unk14 - p->unk1F4;
         if (d <= 0x2000U || d >= 0xE000U) {
-            func_09AC5228((UnkObj_A *)p, 6, 0, 0);
+            func_09AC5228(p, 6, 0, 0);
         } else if (d >= 0x8000U) {
-            func_09AC5228((UnkObj_A *)p, 3, 0, 0);
+            func_09AC5228(p, 3, 0, 0);
         } else {
-            func_09AC5228((UnkObj_A *)p, 4, 0, 0);
+            func_09AC5228(p, 4, 0, 0);
         }
         break;
     case 1:
@@ -44,8 +44,8 @@ void func_09D200E0_em02(Unk089BE6B0 *p) {
         }
         if ((u8)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_08865A9C((UnkObj_A *)p, 0x20000);
-            func_09D1FA78_em02((Unk09AC46B0 *)(UnkObj_A *)p);
+            func_08865A9C(p, 0x20000);
+            func_09D1FA78_em02(p);
         } else if (p->unk324 == 0x3EE) {
             step = p->unk4B0 * 91.0f;
             d = s->unk14 - (u16)p->unk1F4;

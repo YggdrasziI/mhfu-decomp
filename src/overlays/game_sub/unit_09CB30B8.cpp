@@ -253,7 +253,7 @@ void func_09CB30B8_game_sub(Obj *o) {
         break;
     case 11:
         o->unk2A = func_09BB0DA8(owner);
-        func_088D2B90((UnkObj_A *)owner, (Vec *)o->unk10, 3);
+        func_088D2B90(owner, (Vec *)o->unk10, 3);
         break;
     case 14:
         r = func_088900C4(D_08A631A0, 1);

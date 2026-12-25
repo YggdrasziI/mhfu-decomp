@@ -26,7 +26,7 @@ void func_09D228D0_em14(Unk089BBD80 *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
+        func_09AC5228(p, 0xF, 0, 0);
         s->unk18 = 0;
         break;
     case 1:

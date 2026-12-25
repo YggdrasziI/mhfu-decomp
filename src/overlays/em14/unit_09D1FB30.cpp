@@ -23,7 +23,7 @@ void func_09D1FB30_em14(Unk09AC46B0 *obj, u8 flag)
     obj->unk410 &= ~2;
     switch (flag) {
     case 0:
-        func_09AC8630((UnkObj_A *)obj, 2, 14);
+        func_09AC8630(obj, 2, 14);
         break;
     }
 }

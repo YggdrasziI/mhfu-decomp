@@ -71,12 +71,12 @@ void func_09B9D148_game_task(Unk09C18FD0_502C *arg0) {
     func_09B67638_game_task(arg0, 0x820);
     o->unk3C = 0;
     o->unk18 = e->unk29A;
-    func_09B674C0_game_task(arg0, (UnkObj_A *)(char *)e, o->unkD + 1, D_09C0B688_game_task);
+    func_09B674C0_game_task(arg0, e, o->unkD + 1, D_09C0B688_game_task);
     o->unk34 = D_09C0B5D8_game_task[o->unk26];
     o->unk38 = 0;
     id = 0;
     val = 0;
-    func_09A87C78_game_task((UnkObj_A *)e, &id, &val);
+    func_09A87C78_game_task(e, &id, &val);
     if (val > 0) {
         if (id == 2 || id == 4 || id == 1) {
             if (func_088900C4(D_08A631A0, 1) % 3 == 0) {
@@ -97,7 +97,7 @@ void func_09B9D148_game_task(Unk09C18FD0_502C *arg0) {
         break;
     }
     o->unk2B &= 0x3F;
-    s8 rate = func_09A882D0_game_task((UnkObj_A *)e);
+    s8 rate = func_09A882D0_game_task(e);
     s32 r = func_088900C4(D_08A631A0, 1) % 100;
 
     if (r < rate) {

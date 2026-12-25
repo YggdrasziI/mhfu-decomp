@@ -19,9 +19,9 @@ void func_09B0E840_game_task(Unk089BC758 *p);
 }
 
 void func_09B0E840_game_task(Unk089BC758 *p) {
-    func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
+    func_09AC5228_game_task(p, 1, 0, 0);
     p->unk280 = 0;
-    func_09AC8630_game_task((UnkObj_A *)p, 0, 1);
+    func_09AC8630_game_task(p, 0, 1);
     p->unk2E4 = 50;
     p->unk41E = 50;
     p->unk4B5 = 1;

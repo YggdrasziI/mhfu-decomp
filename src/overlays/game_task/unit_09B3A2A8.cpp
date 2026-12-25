@@ -25,7 +25,7 @@ u8 func_09AD9A10_game_task(Unk09AC46B0 *, u16, u8);
 
 void func_09B3A2A8_game_task(Unk09AC46B0 *o) {
     if (func_09B31D00_game_task(o) == 0) {
-        func_09B31A10_game_task((Unk09AC46B0 *)o, 0, 0);
+        func_09B31A10_game_task(o, 0, 0);
         return;
     }
     switch (o->unk1D5) {
@@ -44,7 +44,7 @@ void func_09B3A2A8_game_task(Unk09AC46B0 *o) {
     case 2:
         if (func_09AD9A10_game_task(o, 0x40, 0) == 1) {
             o->unk1D5++;
-            func_09B31A10_game_task((Unk09AC46B0 *)o, 0, 0);
+            func_09B31A10_game_task(o, 0, 0);
         }
         break;
     }

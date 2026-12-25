@@ -76,10 +76,10 @@ void func_09AF40F8_game_task(Unk089BC368 *arg0, s32 arg1, s32 arg2, u8 arg3) {
         }
         break;
     case 5:
-        if ((u16)arg2 == 2 && func_0886A58C(D_08A62C7C, (UnkObj_A *)arg0) != 0) {
-            func_09ADA340_game_task((UnkObj_A *)arg0);
+        if ((u16)arg2 == 2 && func_0886A58C(D_08A62C7C, arg0) != 0) {
+            func_09ADA340_game_task(arg0);
         }
         break;
     }
-    func_09AC8690_game_task((UnkObj_A *)arg0, arg1, arg2, arg3);
+    func_09AC8690_game_task(arg0, arg1, arg2, arg3);
 }

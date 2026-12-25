@@ -305,7 +305,7 @@ void func_09D26490_em83(Unk089BB4A4 *o) {
         if (func_0884FB38(D_089CC438, 0x164) == 1) {
             o->unk1D5++;
             o->unk410 |= 1;
-            func_09D1E850_em83((Unk09AC46B0 *)o, 0);
+            func_09D1E850_em83(o, 0);
         }
         break;
     }

@@ -50,7 +50,7 @@ extern s32 func_08865C88(UnkObj_A *, s32);
 extern void func_09BA3FC0_game_task(Unk09A652A0 *, s32);
 
 void func_09BA4050_game_task(Unk09A652A0 *p) {
-    s32 f = (func_08865C88((UnkObj_A *)p, 0x2001600) & 0x2000600) != 0;
+    s32 f = (func_08865C88(p, 0x2001600) & 0x2000600) != 0;
 
     if ((p->unk67C == 0 || (p->unk67C < p->unk67D && p->unk67C < p->unk646)) &&
         p->unk646 > 0) {

@@ -33,7 +33,7 @@ void func_09D20C28_em40(Unk089BB798 *p) {
         p->unk1D5 += 1;
         ((char *)p)[0x280] = 2;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x5A, 0, 0);
+        func_09AC5228(p, 0x5A, 0, 0);
         func_09D1C988_em40(p, 9);
         q->unk18 = 0;
         break;
@@ -58,18 +58,18 @@ void func_09D20C28_em40(Unk089BB798 *p) {
         }
         if ((u8)func_09D1CCA0_em40(p)) {
             p->unk1D5 += 1;
-            func_08865E40((UnkObj_A *)p);
+            func_08865E40(p);
             p->unk414 = 300;
-            func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
-            ((Unk09AC46B0 *)(char *)p)->vfunc_88(2, 1, 1);
+            func_09AC5228(p, 0xF, 0, 0);
+            (p)->vfunc_88(2, 1, 1);
         }
         break;
     case 2:
         if (--p->unk414 <= 0) {
             p->unk414 = 300;
-            func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
+            func_09AC5228(p, 0xF, 0, 0);
             if (p->unk6DB != 0) {
-                ((Unk09AC46B0 *)(char *)p)->vfunc_88(2, 1, 1);
+                (p)->vfunc_88(2, 1, 1);
             }
         }
         break;

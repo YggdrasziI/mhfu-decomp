@@ -59,20 +59,20 @@ void func_09D30E98_em75(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        func_09ABAEF0((UnkObj_A *)p);
-        func_09AC5228((UnkObj_A *)p, 0x58, 0, 0);
+        func_09ABAEF0(p);
+        func_09AC5228(p, 0x58, 0, 0);
         p->unk414 = 300;
         func_08884CD4(D_08A62D8C);
         break;
     case 1:
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            ((VObj *)(UnkObj_A *)p)->vfunc_88(4, 0x19, 4);
+            ((VObj *)p)->vfunc_88(4, 0x19, 4);
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
-            ((VObj *)(UnkObj_A *)p)->vfunc_88(4, 0x19, 4);
+            ((VObj *)p)->vfunc_88(4, 0x19, 4);
         }
         break;
     }

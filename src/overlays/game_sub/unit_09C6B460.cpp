@@ -1,0 +1,299 @@
+/* unit_09C6B460: 0x09C6B460-0x09C6BA04, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09C6B460_game_sub.
+ */
+#include "unk_nodes.h"
+#include "unk_game.h"
+#include "unk_objects.h"
+
+/* func_09C6B460_game_sub (game_sub.ovl, ULES01213): creates an effect object
+ * for an owner (kind 3 skips the func_08865BAC test), links it at the head of
+ * the list at D_09D19760_game_sub + 0x19030 and places it by kind: 6 between
+ * two owner points, 4 from a record of func_09C343B0_game_sub with a scaled,
+ * rotated matrix, 3 at an offset rotated about Y. Names are hypotheses. */
+
+#pragma optimize_for_size off
+
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef float f32;
+
+typedef struct Vec {
+    f32 x, y, z, w;
+} __attribute__((aligned(16))) Vec;
+
+typedef struct Mtx {
+    f32 m[16];
+} __attribute__((aligned(16))) Mtx;
+
+extern "C" {
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Unk089CC438 *D_089CC438;
+
+extern u8 func_08865BAC(UnkObj_A *);
+extern Unk09D19760_19030_0 *func_09C2E478_game_sub(Unk09D19760 *);
+extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
+extern char *func_09C343B0_game_sub(Unk09D19760 *, u16);
+extern char *func_08865F68(UnkObj_A *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern void func_09C6EDF0_game_sub(Unk09D19760_19030_0 *, Vec *, char *, Vec *);
+void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind);
+}
+
+static inline void vec_copy(Vec *src, Vec *dst) {
+    asm {
+        lv.q C000, 0(src)
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline void rot_yp(Vec *v, f32 a) {
+    f32 *pa = &a;
+    asm {
+        lv.q C000, 0(v)
+        lv.q C100, 0(v)
+        lv.s S110, 0(pa)
+        vcst.s S111, VFPU_2_PI
+        vmul.s S122, S110, S111
+        vsin.s S120, S122
+        vcos.s S121, S122
+        vmul.s S000, S121, S100
+        vmul.s S130, S120, S102
+        vadd.s S000, S000, S130
+        vmul.s S002, S120, S100
+        vmul.s S130, S121, S102
+        vsub.s S002, S130, S002
+        sv.q C000, 0(v)
+    }
+}
+
+static inline void mtx_identity(Mtx *dst) {
+    asm {
+        vmidt.q E000
+        sv.q C000, 0(dst)
+        sv.q C010, 0x10(dst)
+        sv.q C020, 0x20(dst)
+        sv.q C030, 0x30(dst)
+    }
+}
+
+static inline void rot_x(Mtx *m, float ang) {
+    float *pa = &ang;
+    asm {
+        lv.s S100, 0(pa)
+        vcst.s S101, VFPU_2_PI
+        vmul.s S100, S100, S101
+        vidt.q C000
+        vrot.q C010, S100, [0,C,S,0]
+        vrot.q C020, S100, [0,-S,C,0]
+        vidt.q C030
+        lv.q C100, 0(m)
+        lv.q C110, 0x10(m)
+        lv.q C120, 0x20(m)
+        vmmul.t E200, E100, E000
+        lv.q C230, 0x30(m)
+        vcst.t R203, 0
+        sv.q C200, 0(m)
+        sv.q C210, 0x10(m)
+        sv.q C220, 0x20(m)
+        sv.q C230, 0x30(m)
+    }
+}
+
+static inline void rot_y(Mtx *m, float ang) {
+    float *pa = &ang;
+    asm {
+        lv.s S100, 0(pa)
+        vcst.s S101, VFPU_2_PI
+        vmul.s S100, S100, S101
+        vrot.q C000, S100, [C,0,-S,0]
+        vidt.q C010
+        vrot.q C020, S100, [S,0,C,0]
+        vidt.q C030
+        lv.q C100, 0(m)
+        lv.q C110, 0x10(m)
+        lv.q C120, 0x20(m)
+        vmmul.t E200, E100, E000
+        lv.q C230, 0x30(m)
+        vcst.t R203, 0
+        sv.q C200, 0(m)
+        sv.q C210, 0x10(m)
+        sv.q C220, 0x20(m)
+        sv.q C230, 0x30(m)
+    }
+}
+
+static inline void rot_z(Mtx *m, float ang) {
+    float *pa = &ang;
+    asm {
+        lv.s S100, 0(pa)
+        vcst.s S101, VFPU_2_PI
+        vmul.s S100, S100, S101
+        vrot.q C000, S100, [C,S,0,0]
+        vrot.q C010, S100, [-S,C,0,0]
+        vidt.q C020
+        vidt.q C030
+        lv.q C100, 0(m)
+        lv.q C110, 0x10(m)
+        lv.q C120, 0x20(m)
+        vmmul.t E200, E100, E000
+        lv.q C230, 0x30(m)
+        vcst.t R203, 0
+        sv.q C200, 0(m)
+        sv.q C210, 0x10(m)
+        sv.q C220, 0x20(m)
+        sv.q C230, 0x30(m)
+    }
+}
+
+static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
+    mtx_identity(m);
+    m->m[0] = x;
+    m->m[5] = y;
+    m->m[10] = z;
+}
+
+static inline void rot_xyz(Mtx *m, f32 x, f32 y, f32 z) {
+    rot_x(m, x);
+    rot_y(m, y);
+    rot_z(m, z);
+}
+
+static inline void mul33(Mtx *dst, Mtx *a, char *b) {
+    asm {
+        lv.q C100, 0(a)
+        lv.q C110, 0x10(a)
+        lv.q C120, 0x20(a)
+        lv.q C200, 0(b)
+        lv.q C210, 0x10(b)
+        lv.q C220, 0x20(b)
+        vmmul.t E000, E100, E200
+        sv.s S000, 0(dst)
+        sv.s S001, 4(dst)
+        sv.s S002, 8(dst)
+        sv.s S010, 0x10(dst)
+        sv.s S011, 0x14(dst)
+        sv.s S012, 0x18(dst)
+        sv.s S020, 0x20(dst)
+        sv.s S021, 0x24(dst)
+        sv.s S022, 0x28(dst)
+    }
+}
+
+void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
+    Vec off;
+    Vec scale;
+    Vec ang;
+    Mtx *mt;
+    Unk09D19760_19030_0 *o;
+    Unk09D19760 *w;
+    char *m;
+    Unk089CC438 *g;
+    u8 k;
+
+    if (owner == 0) {
+        return;
+    }
+    k = kind;
+    if (k != 3 && func_08865BAC(owner) == 0) {
+        return;
+    }
+    o = func_09C2E478_game_sub(D_09D19760_game_sub);
+    if (o == 0) {
+        return;
+    }
+    func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
+    o->unk24 = kind;
+    o->unkC = owner;
+    *(u16 *)((char *)o + 0x200) = owner->unk29A;
+    o->unk3A = owner->unk1F4;
+    w = D_09D19760_game_sub;
+    o->unk8 = 0;
+    o->unk4 = 0;
+    if (w->unk19030.unk0 != 0) {
+        o->unk4 = (Unk09D19760_19030_0 *)w->unk19030.unk0;
+        w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+    }
+    w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    w->unk19030.unk4++;
+    switch (k) {
+    case 3:
+        vec_copy((Vec *)&owner->unk200, (Vec *)o->unk10);
+        o->unk2A = 0;
+        off.y = 13.0f;
+        off.z = 50.0f;
+        off.x = 0.0f;
+        rot_yp(&off, 6.2831855f * (360.0f * (f32)o->unk3A / 65536.0f / 360.0f));
+        o->unk10[0] += off.x;
+        o->unk10[1] += off.y;
+        o->unk10[2] += off.z;
+        o->unk48 |= 4;
+        o->unk40 = o->unkC->unk1E6;
+        g = D_089CC438;
+        if ((s32)(owner->unk1E6 == g->unk28) == 1) {
+            g->unk38D++;
+        }
+        break;
+    case 4:
+        *(u16 *)((char *)o + 0xB0) = owner->unk113A;
+        mt = (Mtx *)((char *)o + 0x60);
+        switch (((u8 *)func_09C343B0_game_sub(D_09D19760_game_sub, *(u16 *)((char *)o + 0xB0)))[2]) {
+        case 0:
+            scale.x = 1.0f;
+            scale.y = 1.3f;
+            scale.z = 1.0f;
+            ang.x = -0.94247788f;
+            ang.y = -3.281219f;
+            ang.z = 2.0594885f;
+            off.x = 5.5f;
+            off.y = -28.0f;
+            off.z = 12.0f;
+            break;
+        case 1:
+            scale.x = 1.0f;
+            scale.y = 1.0f;
+            scale.z = 1.0f;
+            ang.x = -0.94247788f;
+            ang.y = -3.281219f;
+            ang.z = 2.0594885f;
+            off.x = 8.9f;
+            off.y = -25.0f;
+            off.z = 4.6f;
+            break;
+        case 2:
+            scale.x = 2.5f;
+            scale.y = 3.0f;
+            scale.z = 2.0f;
+            ang.x = -0.24434611f;
+            ang.y = 2.86234f;
+            ang.z = 1.2566371f;
+            off.x = 3.3f;
+            off.y = -24.0f;
+            off.z = 4.0f;
+            break;
+        }
+        m = func_08865F68(owner, 0xE);
+        func_09C6EDF0_game_sub(o, (Vec *)o->unk10, m, &off);
+        mtx_scale(mt, scale.x, scale.y, scale.z);
+        rot_xyz(mt, ang.x, ang.y, ang.z);
+        mul33(mt, mt, m);
+        break;
+    case 6:
+        func_08865F24(owner, (Vec *)o->unk10, 0xE);
+        func_08865F24(owner, &off, 0x12);
+        o->unk10[0] += off.x;
+        o->unk10[1] += off.y;
+        o->unk10[2] += off.z;
+        o->unk10[0] *= 0.5f;
+        o->unk10[1] *= 0.5f;
+        o->unk10[2] *= 0.5f;
+        o->unk10[1] += 15.0f;
+        break;
+    default:
+        vec_copy((Vec *)&owner->unk200, (Vec *)o->unk10);
+        break;
+    }
+}

@@ -44,7 +44,7 @@ void func_09D211D0_em58(Unk089BEF04 *self) {
             if (self->unk29A != D_089CC438->unk6AF0E) {
                 sub->unk4C[i][j] = 0;
             } else {
-                func_08865F24((UnkObj_A *)self, &pos, D_09D28E88_em58[i][j]);
+                func_08865F24(self, &pos, D_09D28E88_em58[i][j]);
                 if (pos.y <= func_09C3DA00(D_09D1A060, &pos)) {
                     sub->unk4C[i][j] = 0;
                 } else {

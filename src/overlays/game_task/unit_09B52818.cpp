@@ -60,14 +60,14 @@ void func_09B52818_game_task(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;
-        func_09AC5228_game_task((UnkObj_A *)self, 15, 0, 0);
+        func_09AC5228_game_task(self, 15, 0, 0);
         break;
     case 1:
         if (self->unk6DB != 0) {
             func_08873554(D_08A62C7C, (char *)D_08A62C7C->unk4B8);
             if (self->unk1E8 == 0x4F) {
                 if ((u16)(D_08A62C7C->unk404[57] - D_08A62C7C->unk4B8[57]) >= self->unk492) {
-                    ((Unk09AC46B0 *)(char *)self)->vfunc_88(3, 6, 4);
+                    (self)->vfunc_88(3, 6, 4);
                 } else {
                     self->unk2BA = self->unk35E = 10;
                 }
@@ -81,7 +81,7 @@ void func_09B52818_game_task(Unk09AC46B0 *self) {
                         && (s32)((e->unk4 & 4) != 0) != 1) {
                         if (vec_dist((Vec *)((char *)self + 0x200), (Vec *)&e->unk200)
                             < D_09BF60A8_game_task[self->unk492]) {
-                            ((Unk09AC46B0 *)(char *)self)->vfunc_88(3, 6, 4);
+                            (self)->vfunc_88(3, 6, 4);
                         }
                     }
                 } while (++i < 4);

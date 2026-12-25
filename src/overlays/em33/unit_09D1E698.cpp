@@ -21,7 +21,7 @@ void func_09D1E698_em33(Unk089BB894 *arg0) {
         p->unk10 = p->unk10 + 1;
         break;
     case 1:
-        func_09D1E6E0_em33((Unk09AC46B0 *)arg0);
+        func_09D1E6E0_em33(arg0);
         break;
     }
 }

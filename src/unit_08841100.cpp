@@ -122,7 +122,7 @@ void func_08841100(Unk089CBBEC *arg0) {
         func_088415D0(arg0);
         break;
     }
-    k = (u8) func_088DAB94((UnkObj_A *)p, *(s16 *)((char *)p + 0x10F2));
+    k = (u8) func_088DAB94(p, *(s16 *)((char *)p + 0x10F2));
     func_0882A9DC(arg0, 0x3C, 0x20, D_08938858[k]);
     if (D_08938860[k][0] != 0) {
         u32 phase;

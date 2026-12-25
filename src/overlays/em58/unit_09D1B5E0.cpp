@@ -66,7 +66,7 @@ void func_09D1B5E0_em58(Unk089BEF04 *p) {
     p->unk41E = r;
     p->unk4B5 = 1;
     func_09AC8EE0(p, 1, 0, 0);
-    func_09AC8630((UnkObj_A *)p, 2, 0);
+    func_09AC8630(p, 2, 0);
     q->unk3E = 0;
     q->unk0 = 0;
     q->unk43 = 0xF;

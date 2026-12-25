@@ -69,7 +69,7 @@ extern "C" void func_09B3E118_game_task(Unk09AC46B0 *p) {
     u8 st;
 
     func_09B327F0_game_task(p, 0);
-    func_09AD8708_game_task((UnkObj_A *)p, 0);
+    func_09AD8708_game_task(p, 0);
     st = p->unk1D5;
     switch (st) {
     case 0:
@@ -78,18 +78,18 @@ extern "C" void func_09B3E118_game_task(Unk09AC46B0 *p) {
         if ((p->unk1E8 == 0x33 || p->unk1E8 == 0x54) &&
             p->unk324 != 0x3FE && p->unk324 != 0x431 &&
             p->unk324 != 0x432 && p->unk324 != 0x433) {
-            func_09AC5228_game_task((UnkObj_A *)p, 0x16, 0, 0);
+            func_09AC5228_game_task(p, 0x16, 0, 0);
             p->unk613 = 1;
             p->unk2BA = 5;
         } else {
             p->unk1D5 += 1;
-            func_09AC5228_game_task((UnkObj_A *)p, 0x4B, 0, 0);
-            func_0886AD58(D_08A62C7C, (UnkObj_A *)p);
+            func_09AC5228_game_task(p, 0x4B, 0, 0);
+            func_0886AD58(D_08A62C7C, p);
             p->unk414 = 0x708;
         }
         p->unk5F7 = 0;
         func_09ACC480_game_task(p);
-        func_09AD86F8_game_task((UnkObj_A *)p);
+        func_09AD86F8_game_task(p);
         break;
     case 1:
         if (p->unk80.unk10[0].unk2E != 0) {
@@ -98,8 +98,8 @@ extern "C" void func_09B3E118_game_task(Unk09AC46B0 *p) {
         }
         if (func_08864408(&p->unk80, 0, 14.0f)) {
             p->unk1D5 += 1;
-            func_09AC5228_game_task((UnkObj_A *)p, 0x4B, 0, 0);
-            func_0886AD58(D_08A62C7C, (UnkObj_A *)p);
+            func_09AC5228_game_task(p, 0x4B, 0, 0);
+            func_0886AD58(D_08A62C7C, p);
             p->unk414 = 0x708;
         }
         break;
@@ -115,7 +115,7 @@ extern "C" void func_09B3E118_game_task(Unk09AC46B0 *p) {
         } else {
             func_09B327F0_game_task(p, 0);
         }
-        if (func_0886A3AC(D_08A62C7C, (UnkObj_A *)p)) {
+        if (func_0886A3AC(D_08A62C7C, p)) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
                 p->unk414 = 0x96;
@@ -128,7 +128,7 @@ extern "C" void func_09B3E118_game_task(Unk09AC46B0 *p) {
         }
         if (p->unk414 <= 0) {
             if (p->unk6DB != 0) {
-                ((VObj *)(UnkObj_A *)p)->vfunc_88(5, 4, 4);
+                ((VObj *)p)->vfunc_88(5, 4, 4);
             }
         } else {
             p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 150.0f));

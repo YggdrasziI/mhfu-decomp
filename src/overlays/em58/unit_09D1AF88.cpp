@@ -88,7 +88,7 @@ void func_09D1AF88_em58(Unk089BEF04 *p) {
         e.v18 = p->unk29A;
         e.v1A = 1;
         e.v1C = 0;
-        func_08865F24((UnkObj_A *)p, &pos, k->key);
+        func_08865F24(p, &pos, k->key);
         pos.y = p->unk2CC;
         e.kind = 2;
         e.count = k->count;

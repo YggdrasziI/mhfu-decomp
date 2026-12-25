@@ -45,7 +45,7 @@ void func_09B4ECC0_game_task(Unk089BCD40 *o) {
     case 0:
         o->unk1D5 += 1;
         if (o->unk280 == 0) {
-            func_08865E40((UnkObj_A *)o);
+            func_08865E40(o);
             o->unk414 = 10;
             break;
         }
@@ -75,7 +75,7 @@ void func_09B4ECC0_game_task(Unk089BCD40 *o) {
             o->unk1D5 += 1;
             o->unk248 = 0.0f;
             o->unk244 = 0.0f;
-            func_09B4E768_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
+            func_09B4E768_game_task(o);
             return;
         }
         break;

@@ -84,34 +84,34 @@ extern "C" void func_09D1E0B8_em01(Unk089BBE7C *p) {
         p->unk280 = 2;
         p->unk410 &= ~2;
         s->unk54 = 0x100;
-        func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
-        func_08865E40((UnkObj_A *)p);
+        func_09AC5228(p, 0xF, 0, 0);
+        func_08865E40(p);
         p->unk248 = 80.0f;
-        p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk1F4 = p->unk76A;
         p->unk540 = 0xFFFF;
         s->unk18 = 1;
         break;
     case 1:
-        p->unk76A = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk76A = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk76A = p->unk76A - p->unk1F4;
         func_09AD8880(p, 0xE5, D_09D355A0_em01);
         s->unk40 = p->unk1F0;
         s->unk44 = p->unk1F4;
         s->unk48 = 0;
-        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
+        func_09AC8CF8(p, (char *)&s->unk40);
         dist = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk414 -= 1;
         if (dist <= 1000.0f || p->unk414 < 0) {
             p->unk1D5 += 1;
             p->unk414 = 600;
-            ((Obj *)(UnkObj_A *)p)->v88(2, 1, 1);
+            ((Obj *)p)->v88(2, 1, 1);
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
             p->unk414 = 600;
-            ((Obj *)(UnkObj_A *)p)->v88(2, 1, 1);
+            ((Obj *)p)->v88(2, 1, 1);
         }
         break;
     }

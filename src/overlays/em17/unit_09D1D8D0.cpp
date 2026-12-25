@@ -64,7 +64,7 @@ void func_09D1D8D0_em17(Unk09AC46B0 *p, s32 a1, u8 a2) {
         p->unk4B0 = 0.0f;
         break;
     case 0x17:
-        func_09ACF688((UnkObj_A *)p);
+        func_09ACF688(p);
         break;
     case 0x18:
         func_09ACC558(p);
@@ -98,10 +98,10 @@ void func_09D1D8D0_em17(Unk09AC46B0 *p, s32 a1, u8 a2) {
         vec_copy((Vec *)&p->unk5D0, (Vec *)&p->unk200);
         break;
     case 0x26:
-        ((Obj *)(UnkObj_A *)p)->vfunc_48();
+        ((Obj *)p)->vfunc_48();
         break;
     }
     p->unk280 = 0;
-    func_09AC8690((UnkObj_A *)p, 0, a1, a2);
+    func_09AC8690(p, 0, a1, a2);
 }
 }

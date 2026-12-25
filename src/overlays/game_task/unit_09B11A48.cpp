@@ -62,17 +62,17 @@ void func_09B11A48_game_task(Unk09AC46B0 *p) {
     case 0:
         p->unk280 = 2;
         p->unk1D5 = p->unk1D5 + 1;
-        func_08865E40((UnkObj_A *)p);
+        func_08865E40(p);
         p->unk523 = 1;
         if (p->unk324 != 0x3E9) {
-            func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
+            func_09AC5228_game_task(p, 1, 0, 0);
         }
         break;
     case 1:
         if (p->unk6DB != 0) {
             func_08873554(D_08A62C7C, (char *)D_08A62C7C->unk4B8);
             if ((u16)(D_08A62C7C->unk404[19] - D_08A62C7C->unk4B8[19]) >= p->unk492) {
-                ((VObj *)(UnkObj_A *)p)->vfunc_88(2, 0xF, 4);
+                ((VObj *)p)->vfunc_88(2, 0xF, 4);
             }
         }
         break;

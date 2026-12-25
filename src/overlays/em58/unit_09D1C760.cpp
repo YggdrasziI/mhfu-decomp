@@ -37,7 +37,7 @@ void func_09D1C760_em58(Unk089BEF04 *o, s32 flag) {
         func_09D1A530_em58(o);
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
-            func_09D1B788_em58((Unk09AC46B0 *)o);
+            func_09D1B788_em58(o);
         }
         break;
     }

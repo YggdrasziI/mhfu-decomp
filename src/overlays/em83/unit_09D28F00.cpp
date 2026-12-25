@@ -53,7 +53,7 @@ extern "C" s32 func_09D28F00_em83(Unk09AC46B0 *p, u8 flag) {
     if (conv_id(p->unk29A) != 0x4C) {
         return 0;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
+    if ((u8)func_08865BAC(p) == 1) {
         return p->unk290 == 4;
     }
     return 0;

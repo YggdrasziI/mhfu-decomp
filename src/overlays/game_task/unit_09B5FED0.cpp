@@ -79,45 +79,45 @@ extern "C" void func_09B5FED0_game_task(Unk09AC46B0 *self) {
         *(s32 *)&self->unk5D0 = 0x46381000;
         *(s32 *)&self->unk5D4 = 0;
         *(s32 *)&self->unk5D8 = 0x45DC6800;
-        self->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
-        func_09AD8638_game_task((UnkObj_A *)self);
-        func_09AC5228_game_task((UnkObj_A *)self, 3, 0, 0);
+        self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        func_09AD8638_game_task(self);
+        func_09AC5228_game_task(self, 3, 0, 0);
         self->unk414 = 300;
         break;
     case 1:
-        self->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
         if (--self->unk414 <= 0 ||
             dist_xz((Vec *)&self->unk200, (Vec *)&self->unk5D0) <= 100.0f) {
             self->unk1D5 += 1;
-            func_09AC5228_game_task((UnkObj_A *)self, 1, 10, 0);
+            func_09AC5228_game_task(self, 1, 10, 0);
             self->unk414 = 0xF0;
         }
         break;
     case 2:
         if (--self->unk414 <= 0) {
             self->unk1D5 += 1;
-            func_09AC5228_game_task((UnkObj_A *)self, 0x15, 0, 0);
+            func_09AC5228_game_task(self, 0x15, 0, 0);
         }
         break;
     case 3:
         self->unk1F4 += 0x26A;
         if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D5 += 1;
-            func_09AC5228_game_task((UnkObj_A *)self, 0xE, 6, 0);
+            func_09AC5228_game_task(self, 0xE, 6, 0);
             *(s32 *)&self->unk5D0 = 0x461AC400;
             *(s32 *)&self->unk5D4 = 0;
             *(s32 *)&self->unk5D8 = 0x462CA000;
         }
         break;
     case 4:
-        v = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+        v = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
         t = self->unk1F4;
         self->unk1F4 = t + ((v - t) >> 4);
         if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             self->unk1D5 += 1;
-            func_09AC5228_game_task((UnkObj_A *)self, 0xF, 10, 0);
+            func_09AC5228_game_task(self, 0xF, 10, 0);
             self->unk414 = 0x5A;
-            self->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
+            self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
         }
         break;
     case 5:
@@ -127,7 +127,7 @@ extern "C" void func_09B5FED0_game_task(Unk09AC46B0 *self) {
                 self->unk4B4 = 0;
                 self->unk35E = 0;
                 self->unk410 |= 1;
-                func_09B5D6B0_game_task((Unk09AC46B0 *)(UnkObj_A *)self);
+                func_09B5D6B0_game_task(self);
             }
         }
         break;

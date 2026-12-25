@@ -30,14 +30,14 @@ void func_09D28C48_em54(Unk089BECA0 *o) {
         o->unk410 &= ~2;
         o->unk280 = 2;
         q->unk34 = 0x100;
-        func_09AC5228((UnkObj_A *)o, 0xB, 0, 0);
+        func_09AC5228(o, 0xB, 0, 0);
         q->unk49 = 0;
-        func_08865E40((UnkObj_A *)o);
+        func_08865E40(o);
         o->unk244 = 10.0f;
         func_09AC92B0(o, 0, 0);
         break;
     case 1:
-        func_09AC8CF8((UnkObj_A *)o, (char *)&o->unk1F0);
+        func_09AC8CF8(o, (char *)&o->unk1F0);
         if (o->unk204 > 500.0f + o->unk2CC) {
             if (o->unk244 < 30.0f) {
                 o->unk244 += 0.75f;
@@ -45,12 +45,12 @@ void func_09D28C48_em54(Unk089BECA0 *o) {
         }
         if (o->unk204 >= 20000.0f) {
             o->unk1D5 += 1;
-            func_08865E40((UnkObj_A *)o);
+            func_08865E40(o);
             o->unk248 = 10.0f;
         }
         break;
     case 2:
-        func_09AC8CF8((UnkObj_A *)o, (char *)&o->unk1F0);
+        func_09AC8CF8(o, (char *)&o->unk1F0);
         break;
     }
     if (o->unk204 < o->unk2CC) {

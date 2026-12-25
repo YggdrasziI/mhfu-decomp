@@ -23,11 +23,11 @@ void func_09D36C88_em75(Unk089BB69C *p) {
     switch (p->unk1E8) {
     case 0x4B:
     case 0x51:
-        func_09D36D08_em75((Unk09AC46B0 *)p, sub);
+        func_09D36D08_em75(p, sub);
         break;
     case 0x4C:
     case 0x58:
-        func_09D39948_em75((Unk09AC46B0 *)p, sub);
+        func_09D39948_em75(p, sub);
         break;
     }
 }

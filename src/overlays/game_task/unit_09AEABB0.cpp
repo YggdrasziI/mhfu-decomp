@@ -45,7 +45,7 @@ void func_09AEABB0_game_task(Unk089BC26C *o)
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5++;
-            func_09AE93E8_game_task((Unk09AC46B0 *)o);
+            func_09AE93E8_game_task(o);
         }
         o->unk1F4 += 0x1F0;
         func_09ACF980_game_task(o, (IVec *)&p->unk20, 0.0f, 0.0f);

@@ -37,7 +37,7 @@ u8 func_09B11F80_game_task(Unk089BC854 *self) {
         sub->unk30 = 0;
         sub->unk34 = self->unk1F4;
         sub->unk38 = 0;
-        func_09AC8DE0_game_task((UnkObj_A *)self, (char *)&sub->unk30);
+        func_09AC8DE0_game_task(self, (char *)&sub->unk30);
     }
     return r;
 }

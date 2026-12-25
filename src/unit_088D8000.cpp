@@ -73,21 +73,21 @@ void func_088D8000(Unk09A652A0 *arg0) {
         arg0->unk646 = func_08856884(D_089CC438, arg0->unk686)->unk2;
     }
     arg0->unk67D = D_089786F8[D_08960BAC[arg0->unk4EA].unk0][arg0->unk55C];
-    if (func_088D6A1C((UnkObj_A *)arg0, 0xAA) == 1) {
+    if (func_088D6A1C(arg0, 0xAA) == 1) {
         arg0->unk67D += 1;
     }
     arg0->unk67C = 0;
     if (arg0->unk1E8 == 0xA) {
-        if (func_088D6A1C((UnkObj_A *)arg0, 0xD9) == 1) {
+        if (func_088D6A1C(arg0, 0xD9) == 1) {
             id = D_089CC438->unk6AEA6[arg0->unk686].unk0;
             if (id == 0x80 || id == 0) {
-                func_088D81F0((UnkObj_A *)arg0);
+                func_088D81F0(arg0);
             } else {
-                func_088D81E4((UnkObj_A *)arg0);
+                func_088D81E4(arg0);
                 arg0->unk55C = D_0899D1A0[D_089CC438->unk6AEA6[arg0->unk5F6].unk0].unk0;
             }
         } else {
-            func_088D81F0((UnkObj_A *)arg0);
+            func_088D81F0(arg0);
         }
     }
 }

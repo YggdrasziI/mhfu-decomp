@@ -25,7 +25,7 @@ void func_09BAAA28_game_task(Unk09A652A0 *p) {
     } else if (p->unk1120 == 2) {
         ((Unk09A652A0 *)(char *)p)->vfunc_6C(1, 0, 4);
     } else if (p->unk1120 == 1) {
-        if ((u8)func_09A8B690_game_task((UnkObj_A *)p, 0x800000) == 0) {
+        if ((u8)func_09A8B690_game_task(p, 0x800000) == 0) {
             func_09BAAD38_game_task(p, 0, 0);
         } else {
             func_09BAAD38_game_task(p, 1, 0);

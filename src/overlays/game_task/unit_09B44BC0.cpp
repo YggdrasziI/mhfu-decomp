@@ -32,7 +32,7 @@ void func_09B44BC0_game_task(Unk089BCC44 *p);
 void func_09B44BC0_game_task(Unk089BCC44 *p) {
     Unk089BCC44_790 *s = &p->unk790;
 
-    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
+    if ((u8)func_08865BAC(p) == 1) {
         if (p->unk1E8 == 0x33 || p->unk1E8 == 0x54) {
             p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
         } else {

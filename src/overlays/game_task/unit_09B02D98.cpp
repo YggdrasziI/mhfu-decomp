@@ -29,13 +29,13 @@ extern "C" void func_09B02D98_game_task(Unk09AC46B0 *o)
     case 0:
         o->unk1D5++;
         if (o->unk324 != 0x425) {
-            func_09AC5228_game_task((UnkObj_A *)o, 0x3D, 0, 0);
+            func_09AC5228_game_task(o, 0x3D, 0, 0);
         }
         o->unk523 = 1;
         break;
     case 1:
         if (!is_set(o)) {
-            ((Unk09AC46B0 *)(char *)o)->vfunc_88(6, 1, 0);
+            (o)->vfunc_88(6, 1, 0);
         }
         break;
     }

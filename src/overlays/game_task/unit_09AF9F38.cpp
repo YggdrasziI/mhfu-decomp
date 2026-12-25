@@ -53,7 +53,7 @@ void func_09AF9F38_game_task(Unk089BC464 *self) {
             if (func_088569F8(D_089CC438, p->id) > 0) {
                 self->unk790.unk40 = p->id;
                 self->unk470 = 9;
-                func_09AC8630_game_task((UnkObj_A *)self, 0, 9);
+                func_09AC8630_game_task(self, 0, 9);
             } else {
                 self->unk470 = 12;
             }

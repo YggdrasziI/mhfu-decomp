@@ -37,10 +37,10 @@ void func_09B53518_game_task(Unk089BCE3C *p, u8 mode) {
         switch (mode) {
         case 0:
         default:
-            func_09AC5228_game_task((UnkObj_A *)p, 0xC, 0, 0);
+            func_09AC5228_game_task(p, 0xC, 0, 0);
             break;
         case 1:
-            func_09AC5228_game_task((UnkObj_A *)p, 4, 0, 0);
+            func_09AC5228_game_task(p, 4, 0, 0);
             break;
         }
         break;
@@ -49,10 +49,10 @@ void func_09B53518_game_task(Unk089BCE3C *p, u8 mode) {
             p->unk414 -= 1;
         }
         if ((s32)(p->unk6DB != 0) == 1 && p->unk414 <= 0) {
-            func_09B52478_game_task((Unk09AC46B0 *)(char *)p);
+            func_09B52478_game_task(p);
             break;
         }
-        p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)((char *)p + 0x200), (Vec *)&t->unk10);
+        p->unk464 = func_09AC8AF0_game_task(p, (Vec *)((char *)p + 0x200), (Vec *)&t->unk10);
         p->unk464 = *(u16 *)&p->unk464;
         diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x100;

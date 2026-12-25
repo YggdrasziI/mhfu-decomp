@@ -32,7 +32,7 @@ void func_09B08DC0_game_task(Unk089BC65C *p, Unk089BC65C_790 *a1, s32 mode) {
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
-        func_09AC5228_game_task((UnkObj_A *)p, 0x1A, 0, 0);
+        func_09AC5228_game_task(p, 0x1A, 0, 0);
         break;
     case 1:
         if (mode != 1) {
@@ -45,7 +45,7 @@ void func_09B08DC0_game_task(Unk089BC65C *p, Unk089BC65C_790 *a1, s32 mode) {
             }
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09B0DDC8_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
+            func_09B0DDC8_game_task(p);
         }
         break;
     }

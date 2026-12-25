@@ -33,7 +33,7 @@ u8 func_09D22340_em20(Unk089BBA8C *self) {
         s->unk10 = 0;
         s->unk14 = self->unk1F4;
         s->unk18 = 0;
-        func_09AC8DE0((UnkObj_A *)self, &s->unk10);
+        func_09AC8DE0(self, &s->unk10);
     }
     return r;
 }

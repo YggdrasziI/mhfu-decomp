@@ -28,14 +28,14 @@ void func_09D21038_em20(Unk089BBA8C *o) {
         o->unk1D5 += 1;
         o->unk410 &= ~2;
         o->unk280 = 2;
-        func_09AC5228((UnkObj_A *)o, 0xF, 0, 0);
+        func_09AC5228(o, 0xF, 0, 0);
         p->unk48 = 0;
         break;
     case 1:
         func_09D22238_em20(o, 1);
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1C5D8_em20((Unk09AC46B0 *)(UnkObj_A *)o, 0);
+            func_09D1C5D8_em20(o, 0);
         }
         break;
     }

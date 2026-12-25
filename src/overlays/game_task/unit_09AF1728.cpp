@@ -24,13 +24,13 @@ void func_09AF1728_game_task(Unk089BC26C *self, u8 arg1) {
     p = &self->unk790;
     if (self->unk790.unkF == 1) {
         cur = self->unk2E4;
-        if (cur <= (s16)(self->unk41E * func_09AD84C0_game_task((UnkObj_A *)self))) {
+        if (cur <= (s16)(self->unk41E * func_09AD84C0_game_task(self))) {
             p->unkF = 2;
         }
     }
     if (p->unkF == 3) {
         cur = self->unk2E4;
-        if (cur > (s16)(self->unk41E * func_09AD84C0_game_task((UnkObj_A *)self))) {
+        if (cur > (s16)(self->unk41E * func_09AD84C0_game_task(self))) {
             p->unkF = 0;
         }
     }

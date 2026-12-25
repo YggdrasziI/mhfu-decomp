@@ -13,7 +13,7 @@ typedef short s16;
 extern "C" void func_09AC5228_game_task(Unk09AC46B0 *, s32, s32, s32);
 
 extern "C" void func_09B33B48_game_task(Unk09AC46B0 *o) {
-    Unk09AC46B0 *p = (Unk09AC46B0 *)o;
+    Unk09AC46B0 *p = o;
 
     p->unk4B4 = 5;
     p->unk35E = 2;

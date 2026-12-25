@@ -36,7 +36,7 @@ extern "C" void func_09ADC490_game_task(Unk09AC46B0 *p) {
             break;
         }
         p->unk1D5 = p->unk1D5 + 1;
-        func_09ADC010_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
+        func_09ADC010_game_task(p);
         break;
     }
 }

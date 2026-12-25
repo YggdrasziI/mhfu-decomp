@@ -59,8 +59,8 @@ void func_09B4DF10_game_task(Unk089BCD40 *p, s32 a1, s32 a2, u8 a3) {
         break;
     case 5:
         if ((u16)a2 == 2) {
-            if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
-                func_09ADA340_game_task((UnkObj_A *)p);
+            if (func_0886A58C(D_08A62C7C, p) != 0) {
+                func_09ADA340_game_task(p);
             }
         }
         break;
@@ -69,5 +69,5 @@ void func_09B4DF10_game_task(Unk089BCD40 *p, s32 a1, s32 a2, u8 a3) {
     case 6:
         break;
     }
-    func_09AC8690_game_task((UnkObj_A *)p, a1, a2, a3);
+    func_09AC8690_game_task(p, a1, a2, a3);
 }

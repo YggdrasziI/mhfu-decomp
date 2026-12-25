@@ -255,7 +255,7 @@ void func_09C38AA8_game_sub(Unk09D1A060 *arg0, Vec *arg1, Vec *arg2, f32 f, u16 
     pos = (Vec *)&arg4->unk200;
     n = 0;
     loc.dist = vec_dist(&loc.p0, &loc.p1);
-    mask = func_088DA324((UnkObj_A *)arg4, (UnkObj_A *)arg4) == 1 ? 0x7FFF : 0xFFFF;
+    mask = func_088DA324(arg4, arg4) == 1 ? 0x7FFF : 0xFFFF;
     func_09C3B4C0_game_sub(arg0, arg2);
     for (i = arg0->unk8D0; i <= arg0->unk8D2; i++) {
         for (j = arg0->unk8D1; j <= arg0->unk8D3; j++) {

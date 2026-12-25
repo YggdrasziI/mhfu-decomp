@@ -39,7 +39,7 @@ void func_09D24210_em02(Unk089BE6B0 *o) {
         o->unk1D5 = st + 1;
         o->unk280 = 2;
         o->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)o, 0x19, 0, 0);
+        func_09AC5228(o, 0x19, 0, 0);
         if (o->unk244 > -50.0f) {
             o->unk244 = -50.0f;
         }
@@ -48,13 +48,13 @@ void func_09D24210_em02(Unk089BE6B0 *o) {
         s->unk48 = 0;
         break;
     case 1:
-        func_09AC8DE0((UnkObj_A *)o, (s32 *)&s->unk40);
+        func_09AC8DE0(o, (s32 *)&s->unk40);
         if (o->unk204 <= o->unk2CC) {
             o->unk1D5++;
             o->unk204 = o->unk2CC;
             o->unk280 = 0;
-            func_09AC5228((UnkObj_A *)o, 0x1A, 0, 0);
-            func_08865E40((UnkObj_A *)o);
+            func_09AC5228(o, 0x1A, 0, 0);
+            func_08865E40(o);
         }
         break;
     case 2:
@@ -63,7 +63,7 @@ void func_09D24210_em02(Unk089BE6B0 *o) {
             *(s32 *)&o->unk4B0 = 0;
             o->unk414 = 0;
             o->unk280 = 3;
-            func_0886AB7C(D_08A62C7C, (UnkObj_A *)o);
+            func_0886AB7C(D_08A62C7C, o);
             func_09D1F578_em02(o);
             o->unk410 &= ~1;
         }
@@ -90,7 +90,7 @@ void func_09D24210_em02(Unk089BE6B0 *o) {
     case 0x63:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         o->unk280 = 0;
-        func_09D1FA78_em02((Unk09AC46B0 *)(UnkObj_A *)o);
+        func_09D1FA78_em02(o);
         o->unk460 = o->unk298;
         o->unk461 = o->unk299;
         break;

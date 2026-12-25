@@ -75,7 +75,7 @@ void func_09B543E8_game_task(Unk089BCE3C *o)
             o->unk1D5++;
             o->unk280 = 0;
             o->unk204 = o->unk2CC;
-            func_09B52478_game_task((Unk09AC46B0 *)o);
+            func_09B52478_game_task(o);
             if ((s8)p->unk52 == 0 && (s32)((o->unk638 & 0x20) != 0) == 0) {
                 p->unk52 = 1;
             }

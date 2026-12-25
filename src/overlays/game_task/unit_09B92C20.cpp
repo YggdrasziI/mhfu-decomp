@@ -114,7 +114,7 @@ static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMF pm) {
 }
 
 static inline void sound(UnkObj_A *e, s32 id, Vec *pos, s32 flag) {
-    func_09ACB3E0_game_task((UnkObj_A *)e, id, D_089AA1C8[e->unk1E8], func_08866284((UnkObj_A *)e), 0, pos, flag);
+    func_09ACB3E0_game_task(e, id, D_089AA1C8[e->unk1E8], func_08866284(e), 0, pos, flag);
 }
 
 static inline u16 cur_id(Unk089CC438 *g) {

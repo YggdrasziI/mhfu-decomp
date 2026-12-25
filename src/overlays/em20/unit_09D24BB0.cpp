@@ -19,7 +19,7 @@ void func_09D24BB0_em20(Unk089BBA8C *p) {
         p->unk1D5 += 1;
         ((char *)p)[0x280] = 0;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x6B, 0, 0);
+        func_09AC5228(p, 0x6B, 0, 0);
         q->unk38 = 1;
         break;
     case 1:

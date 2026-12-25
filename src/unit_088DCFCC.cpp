@@ -114,7 +114,7 @@ void func_088DCFCC(Unk088CE05C *arg0) {
     arg0->unk41E = 100;
     arg0->unk2E4 = 100;
     arg0->unk62E = 300;
-    func_088D2C14((Unk088CE05C *)arg0);
+    func_088D2C14(arg0);
     for (i = 0; i < 0x20; i++) {
         o->unk2FF[i] = 0;
     }
@@ -129,13 +129,13 @@ void func_088DCFCC(Unk088CE05C *arg0) {
     arg0->unk530 = rec->unk12;
     arg0->unk531 = rec->unk13;
     arg0->unk532 = rec->unk14;
-    func_088DA974((Unk088CE05C *)arg0, rec->unk15, 0xFF);
+    func_088DA974(arg0, rec->unk15, 0xFF);
     arg0->unk53A = func_0885187C(D_089CC438, arg0->unk1E6, 2);
     arg0->unk534 = func_08851F20(D_089CC438, arg0->unk1E6);
     arg0->unk1E8 = func_0885CCD0(D_08A62C54, arg0->unk534);
-    func_088DAD58((Unk088CE05C *)arg0, arg0->unk534);
+    func_088DAD58(arg0, arg0->unk534);
     func_088D5B54(arg0);
-    func_088CF210((Unk088CE05C *)arg0, arg0->unk612);
+    func_088CF210(arg0, arg0->unk612);
     arg0->unk610 = 0;
     for (k = 0; k < 0x15; k++) {
         o->unk5F7[k] = 0;

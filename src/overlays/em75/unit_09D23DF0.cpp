@@ -78,7 +78,7 @@ void func_09D23DF0_em75(Unk09D19760_19030_0 *o) {
     e = ((UnkObj_A *)o->unkC);
     if (o->unk38 == 3) {
         if ((e->unk2B8 & 1) == 0) {
-            func_08865F24((UnkObj_A *)e, &pos, 2);
+            func_08865F24(e, &pos, 2);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
             vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
             func_09CADC38(0x100C, (UnkObj_A_50 *)(*(s32 *)&o->unk2C), (UnkObj_A_70 *)(*(s32 *)&o->unk30), D_09D53EF8_em75[o->unk24], 0xA, &pos, &ang, &scl,

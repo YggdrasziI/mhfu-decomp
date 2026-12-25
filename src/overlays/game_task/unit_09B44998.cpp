@@ -18,7 +18,7 @@ extern "C" bool func_09B44998_game_task(Unk09AC46B0 *p) {
     if (k == 0x34 || k == 0x55) {
         if ((s32)((p->unk638 & 0x20) != 0) != 0) {
             if (k == 0x34) {
-                if (func_09AD8338_game_task((UnkObj_A *)p) == 1) {
+                if (func_09AD8338_game_task(p) == 1) {
                     return !((p->unk322 & 3) != 0);
                 }
             } else if (p->unk322 & 1) {

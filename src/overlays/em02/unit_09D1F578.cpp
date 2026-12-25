@@ -125,7 +125,7 @@ void func_09D1F578_em02(Unk089BE6B0 *arg0) {
         e.v18 = arg0->unk29A;
         e.v1A = 1;
         e.v1C = 0;
-        func_08865F24((UnkObj_A *)arg0, &pos, t[0]);
+        func_08865F24(arg0, &pos, t[0]);
         pos.y = arg0->unk2CC;
         e.kind = 2;
         e.count = t[1];

@@ -385,7 +385,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, char *src, UnkObj_A *obj,
         }
         func_09C60CA0_game_sub(obj, 2, 0x19, 10, 0, 4.0f);
         func_08865F24(obj, h, 10);
-        func_08865F8C((UnkObj_A *)fp, 0x72, 0, func_08866284((UnkObj_A *)fp), 0, h, 1, 0, 0);
+        func_08865F8C(fp, 0x72, 0, func_08866284(fp), 0, h, 1, 0, 0);
         break;
     case 19:
         func_09C60F18_game_sub(obj, 9, 0);

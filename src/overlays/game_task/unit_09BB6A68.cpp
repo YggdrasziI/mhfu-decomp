@@ -30,12 +30,12 @@ static inline u8 limit(Unk09A652A0 *p) {
         return 3;
     }
     if (t == 2) {
-        if (func_088D6A1C((UnkObj_A *)p, 0xAA) == 1) {
+        if (func_088D6A1C(p, 0xAA) == 1) {
             return 2;
         }
         return 1;
     }
-    if (func_088D6A1C((UnkObj_A *)p, 0xAA) == 1) {
+    if (func_088D6A1C(p, 0xAA) == 1) {
         return 3;
     }
     return 2;
@@ -46,9 +46,9 @@ u8 func_09BB6A68_game_task(Unk09A652A0 *p) {
     u8 n;
     u8 max;
 
-    if (func_088D6A1C((UnkObj_A *)p, 0xD7) == 1) {
+    if (func_088D6A1C(p, 0xD7) == 1) {
         v = 1.25f * v;
-    } else if (func_088D6A1C((UnkObj_A *)p, 0xD8) == 1) {
+    } else if (func_088D6A1C(p, 0xD8) == 1) {
         v = 0.8333333f * v;
     }
     n = v / 30;

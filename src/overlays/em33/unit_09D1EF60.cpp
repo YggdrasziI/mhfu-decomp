@@ -19,7 +19,7 @@ void func_09D1EF60_em33(Unk089BB894 *p);
 void func_09D1EF60_em33(Unk089BB894 *p) {
     Unk089BB894_790 *s = &p->unk790;
 
-    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
+    if ((u8)func_08865BAC(p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     if (p->unk324 != s->unk16) {

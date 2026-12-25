@@ -27,7 +27,7 @@ void func_09D2C488_em40(Unk089BB798 *p) {
     if (p->unk324 != s->unk2) {
         s->unk2 = p->unk324;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
+    if ((u8)func_08865BAC(p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (s->unk2) {

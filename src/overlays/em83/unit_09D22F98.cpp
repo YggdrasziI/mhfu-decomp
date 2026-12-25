@@ -46,25 +46,25 @@ void func_09D22F98_em83(Unk089BB4A4 *o, s32 kind) {
         o->unk1D5 += 1;
         func_09D1E958_em83(o, 4, 0);
         o->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)o, 0x68, 0, 0);
-        func_08865E40((UnkObj_A *)o);
+        func_09AC5228(o, 0x68, 0, 0);
+        func_08865E40(o);
         o->unk244 = 150.0f;
         *(f32 *)&p->unk20 = 0.0f;
         *(f32 *)&p->unk28 = 0.0f;
         break;
     case 1:
         p->unk24 = o->unk1F4;
-        func_09AC8DE0((UnkObj_A *)o, (char *)&p->unk20);
+        func_09AC8DE0(o, (char *)&p->unk20);
         if (o->unk204 >= o->unk2A0) {
             o->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)o, 0x92, 0, 0);
+            func_09AC5228(o, 0x92, 0, 0);
             o->unk254 = -10.0f;
             o->unk280 = 2;
         }
         break;
     case 2:
         p->unk24 = o->unk1F4;
-        func_09AC8DE0((UnkObj_A *)o, (char *)&p->unk20);
+        func_09AC8DE0(o, (char *)&p->unk20);
         if (o->unk204 <= o->unk2A0 && o->unk244 < 0.0f) {
             func_09D28A78_em83(o, 0);
             switch (kind) {
@@ -87,7 +87,7 @@ void func_09D22F98_em83(Unk089BB4A4 *o, s32 kind) {
             func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, ANG(spread));
             func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, ANG(-spread));
             o->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)o, 0xA0, 0, 0);
+            func_09AC5228(o, 0xA0, 0, 0);
             o->unk1F4 = (o->unk1F4 + 0x7FFF + 1) & 0xFFFF;
             o->unk280 = 4;
         }

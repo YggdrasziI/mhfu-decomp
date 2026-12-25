@@ -32,7 +32,7 @@ void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09AC46B0 *arg2);
 
 void func_09B39030_game_task(Unk09AC46B0 *o, s32 flag) {
     if (func_09B31D00_game_task(o) == 0) {
-        func_09B31A10_game_task((Unk09AC46B0 *)o, 0, 0);
+        func_09B31A10_game_task(o, 0, 0);
         return;
     }
     switch (o->unk1D5) {
@@ -74,7 +74,7 @@ void func_09B39030_game_task(Unk09AC46B0 *o, s32 flag) {
     case 2:
         if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5++;
-            func_09B31A10_game_task((Unk09AC46B0 *)o, 0, 0);
+            func_09B31A10_game_task(o, 0, 0);
         }
         break;
     }

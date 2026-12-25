@@ -28,21 +28,21 @@ void func_09D1FB38_em01(Unk089BBE7C *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
+        func_09AC5228(p, 0xF, 0, 0);
         s->unk18 = 0;
         s->unk40 = 0;
         s->unk44 = p->unk1F4;
         s->unk48 = 0;
-        func_08865E40((UnkObj_A *)p);
+        func_08865E40(p);
         p->unk244 = 20.0f;
         break;
     case 1:
-        func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk40);
+        func_09AC8CF8(p, (char *)&s->unk40);
         if (--p->unk414 <= 0 ||
             p->unk204 > 1000.0f + p->unk5D4) {
             p->unk1D5 += 1;
-            func_08865E40((UnkObj_A *)p);
-            func_09D1A3D0_em01((Unk09AC46B0 *)(UnkObj_A *)p, 0);
+            func_08865E40(p);
+            func_09D1A3D0_em01(p, 0);
         }
         break;
     }

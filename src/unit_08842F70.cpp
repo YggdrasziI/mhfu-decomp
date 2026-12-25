@@ -116,7 +116,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
     func_08832B98(arg0, 1);
     for (i = 0; i < 20; i++) {
         ent = (Unk09AC46B0 *)get_ent(D_09C121B0, i);
-        if ((u8)func_08844578(arg0, (UnkObj_A *)ent) == 0) {
+        if ((u8)func_08844578(arg0, ent) == 0) {
             continue;
         }
         if (has_flag(ent)) {
@@ -134,7 +134,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
             func_0884424C(arg0, 0x70C0C010, x, y, rate * (z * scale));
         }
     }
-    if ((u8)func_08844654(arg0, (UnkObj_A *)p) == 1) {
+    if ((u8)func_08844654(arg0, p) == 1) {
         if (arg3 == 0) {
             func_08832B98(arg0, 0);
             func_0882C11C(arg0, bx, by, (152.0f * scale), (152.0f * scale), 0xFF, 0xFF, 0xFF, 0xC8, D_0893B5FC[arg0->unk578]);
@@ -183,13 +183,13 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
     }
     for (i = 0; i < 20; i++) {
         ent = (Unk09AC46B0 *)get_ent(D_09C121B0, i);
-        if ((u8)func_08844578(arg0, (UnkObj_A *)ent) == 0) {
+        if ((u8)func_08844578(arg0, ent) == 0) {
             continue;
         }
         y = ent->unk268 * sy;
         if (!(y < 0.0f)) {
             x = ent->unk260 * sx;
-            func_08844744(arg0, (UnkObj_A *)ent, (f32)arg1 + x, (f32)arg2 + y, scale);
+            func_08844744(arg0, ent, (f32)arg1 + x, (f32)arg2 + y, scale);
         }
     }
     for (i = 0; i < 4; i++) {

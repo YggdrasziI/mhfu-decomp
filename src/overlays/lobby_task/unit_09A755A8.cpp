@@ -218,7 +218,7 @@ extern "C" void func_09A755A8_lobby_task(Unk09A0FDC4 *arg0) {
             s32 n;
 
             func_08813388(D_089CBBE4, 1);
-            func_09AAF0B0_lobby_task((UnkObj_A *)(char *)pl, 0, 0, 0);
+            func_09AAF0B0_lobby_task(pl, 0, 0, 0);
             pl->unk410 |= 1;
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
             func_0884FAC4(D_089CC438, 0x41);

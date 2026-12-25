@@ -78,8 +78,8 @@ void func_09C1FBD0_game_sub(Unk09CFBBC8 *arg0) {
         arg0->unk151 = 3;
         break;
     case 3:
-        func_09C9A010_game_sub((UnkObj_A *)p);
-        func_09C57BA0_game_sub((UnkObj_A *)p, 1);
+        func_09C9A010_game_sub(p);
+        func_09C57BA0_game_sub(p, 1);
         D_09A4F060->unk0->vfunc_24();
         func_09C1AEC0_game_sub(D_09CFB898_game_sub);
         func_09ADBB50(D_09B23A98, D_089CC438->unk6AF0E);

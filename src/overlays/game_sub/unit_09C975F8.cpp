@@ -207,7 +207,7 @@ void func_09C975F8_game_sub(Obj *o) {
         }
     } else {
         own = ((UnkObj_A *)o->unkC);
-        if ((u8)func_08865CB8((UnkObj_A *)own, o->h70, o->h72) == 0) {
+        if ((u8)func_08865CB8(own, o->h70, o->h72) == 0) {
             finish3(o);
             return;
         }

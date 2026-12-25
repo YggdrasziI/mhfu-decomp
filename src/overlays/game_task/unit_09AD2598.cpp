@@ -43,7 +43,7 @@ extern "C" void func_09AD2598_game_task(Unk09AC46B0 *o) {
             p->unk454 = 0;
             p->unk452 = 0;
             p->unk522 &= ~4;
-            if (func_09AD8338_game_task((UnkObj_A *)o) == 1) {
+            if (func_09AD8338_game_task(o) == 1) {
                 if (p->unk525 < 6) {
                     p->unk525 += 1;
                     p->unk450 += *(s16 *)(t4 + 0xC);

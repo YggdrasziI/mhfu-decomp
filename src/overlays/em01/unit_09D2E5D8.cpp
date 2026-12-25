@@ -96,16 +96,16 @@ extern "C" void func_09D2E5D8_em01(Unk09AC46B0 *p) {
 
     tbl = (char *)D_09BB89B0[p->unk1E8].unk158;
     if (p->unk542 == 0xFF) {
-        ((Unk09AC46B0 *)(char *)p)->vfunc_88(2, 6, 1);
+        (p)->vfunc_88(2, 6, 1);
         return;
     }
-    v = func_09AD1D08((UnkObj_A *)p, *(s32 *)(tbl + 8));
+    v = func_09AD1D08(p, *(s32 *)(tbl + 8));
     if (v == 0) {
         p->unk5D0 = 1000.0f;
         p->unk5D4 = 0.0f;
         p->unk5D8 = 1000.0f;
     } else {
-        func_09AB9FC8((UnkObj_A *)p, p->unk542, &target, 0);
+        func_09AB9FC8(p, p->unk542, &target, 0);
         for (i = 0; i < 4; i++) {
             vec_set(&pt, v[i].x, v[i].y, v[i].z, 0.0f);
             d[i] = dist_xz(&target, &pt);

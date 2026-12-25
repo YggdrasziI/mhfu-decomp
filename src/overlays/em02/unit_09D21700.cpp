@@ -33,7 +33,7 @@ void func_09D21700_em02(Unk089BE6B0 *o) {
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)o, 0x21, 0, 0);
+        func_09AC5228(o, 0x21, 0, 0);
         func_09D1F108_em02(o, 3);
         break;
     case 1:
@@ -47,16 +47,16 @@ void func_09D21700_em02(Unk089BE6B0 *o) {
         func_09D1F3D0_em02(o);
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_08865E40((UnkObj_A *)o);
+            func_08865E40(o);
             o->unk244 = 20.0f;
-            func_09AC5228((UnkObj_A *)o, 10, 0, 0);
+            func_09AC5228(o, 10, 0, 0);
             o->unk414 = 0;
             o->unk1D6 = 0;
         }
         break;
     case 3:
-        p->unk44 = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk200);
-        func_09AC8CF8((UnkObj_A *)o, (char *)&p->unk40);
+        p->unk44 = func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk200);
+        func_09AC8CF8(o, (char *)&p->unk40);
         n = ++o->unk414;
         switch (n) {
         case 1:
@@ -70,8 +70,8 @@ void func_09D21700_em02(Unk089BE6B0 *o) {
         }
         if (o->unk204 >= 6000.0f) {
             o->unk1D5 += 1;
-            func_08865E40((UnkObj_A *)o);
-            func_09D1FAA0_em02((Unk09AC46B0 *)(UnkObj_A *)o, 0);
+            func_08865E40(o);
+            func_09D1FAA0_em02(o, 0);
         }
         break;
     }

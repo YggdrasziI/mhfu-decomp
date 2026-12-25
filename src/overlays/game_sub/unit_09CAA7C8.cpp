@@ -517,7 +517,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
         break;
     case 4:
         if (o->h38++ >= 0x32 || o->owner->unk298 != 1) {
-            func_09C557E8_game_sub((UnkObj_A *)own);
+            func_09C557E8_game_sub(own);
             o->flags &= ~0x10;
             set_pm4(o);
             o->h38 = 0;
@@ -619,12 +619,12 @@ void func_09CAA7C8_game_sub(Obj *o) {
             o->h38 = 0;
             return;
         }
-        if (func_08865BAC((UnkObj_A *)own) == 0) {
+        if (func_08865BAC(own) == 0) {
             return;
         }
         i = 0;
         if ((u8)func_09CACB38_game_sub(o) == 1) {
-            if ((u8)func_09B28E50((UnkObj_A *)own) == 1) {
+            if ((u8)func_09B28E50(own) == 1) {
                 s->b273 = 1;
             } else {
                 s->b273 = 0;
@@ -676,7 +676,7 @@ void func_09CAA7C8_game_sub(Obj *o) {
         }
         if (++o->h38 % 30 == 0) {
             if (s->b273 == 1 && !(flag & 0xFF)) {
-                func_09ACB3E0((UnkObj_A *)own, 0x25, D_089AA1C8[own->unk1E8], func_08866284((UnkObj_A *)own), 0, &o->pos, 1);
+                func_09ACB3E0(own, 0x25, D_089AA1C8[own->unk1E8], func_08866284(own), 0, &o->pos, 1);
             }
             o->h38 = 0;
         }

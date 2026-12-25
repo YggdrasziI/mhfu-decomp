@@ -15,11 +15,11 @@ extern Unk08A62C7C *D_08A62C7C;
 
 extern "C" s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern "C" void func_09AF0408_game_task(Unk09AC46B0 *obj) {
-    UnkObj_A *p = (UnkObj_A *)obj;
+    UnkObj_A *p = obj;
 
     switch (p->unk1D5) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
+        if (func_0886A58C(D_08A62C7C, p) != 0) {
             p->unk280 = 4;
             obj->vfunc_88(2, 0, 0);
         } else {

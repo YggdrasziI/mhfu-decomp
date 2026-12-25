@@ -61,11 +61,11 @@ void func_09D1AF68_em55(Unk089BEE08 *p) {
     if (get_id(p) == 0xB0) {
         p->unk280 = 0;
         func_09AC8EE0(p, 0x1E, 0, 0);
-        func_09AC8630((UnkObj_A *)p, 0, 2);
+        func_09AC8630(p, 0, 2);
     } else {
         p->unk280 = 1;
         func_09AC8EE0(p, 1, 0, 0);
-        func_09AC8630((UnkObj_A *)p, 0, 1);
+        func_09AC8630(p, 0, 1);
     }
     q->unkC = 1500.0f;
     q->unk22 = 0;

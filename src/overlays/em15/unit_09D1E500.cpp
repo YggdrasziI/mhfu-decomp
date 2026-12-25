@@ -57,5 +57,5 @@ void func_09D1E500_em15(Unk089BBC84 *p, s32 idx) {
     s->unk20 = 0;
     s->unk24 = p->unk1F4;
     s->unk28 = 0;
-    func_09AC8CF8((UnkObj_A *)p, (char *)&s->unk20);
+    func_09AC8CF8(p, (char *)&s->unk20);
 }

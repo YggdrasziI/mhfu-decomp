@@ -23,12 +23,12 @@ void func_09B084A8_game_task(Unk089BC65C *o, Unk089BC65C_790 *arg1) {
     case 0:
         o->unk1D5 = o->unk1D5 + 1;
         if (o->unk324 != 0x412) {
-            func_09AC5228_game_task((UnkObj_A *)o, 0x2A, 0, 0);
+            func_09AC5228_game_task(o, 0x2A, 0, 0);
         }
         break;
     case 1:
         if (o->unk4C4 == 0) {
-            func_09B0DDC8_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
+            func_09B0DDC8_game_task(o);
         }
         break;
     }

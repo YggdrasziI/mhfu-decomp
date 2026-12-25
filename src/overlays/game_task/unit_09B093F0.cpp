@@ -28,17 +28,17 @@ void func_09B093F0_game_task(Unk089BC65C *o, Unk089BC65C_790 *arg1) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 = o->unk1D5 + 1;
-        func_09AC5228_game_task((UnkObj_A *)o, 0x16, 0, 0);
+        func_09AC5228_game_task(o, 0x16, 0, 0);
         break;
     case 1:
         if (func_08864348(&o->unk80, 0, 40.0f)) {
             func_09B645E8_game_task(D_09C18FD0_game_task, o, 7);
         }
         if (o->unk637 != 0) {
-            func_09AD9B50_game_task((UnkObj_A *)o, 0x80, 0);
+            func_09AD9B50_game_task(o, 0x80, 0);
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09B0DDC8_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
+            func_09B0DDC8_game_task(o);
         }
         break;
     }

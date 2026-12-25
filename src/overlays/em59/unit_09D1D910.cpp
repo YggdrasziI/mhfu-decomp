@@ -22,7 +22,7 @@ void func_09D1D910_em59(Unk089BF0D8 *p) {
     if (--p->unk790.unk5E <= 0) {
         q->unk5E = 0x384;
     }
-    kind = (u8)((Unk09AC46B0 *)(char *)p)->vfunc_64();
+    kind = (u8)(p)->vfunc_64();
     if (kind == 1) {
         if (q->unk5C == 0xFFFF) {
             if (p->unk298 == 6 && p->unk299 == 0) {

@@ -49,13 +49,13 @@ UnkObj_A *func_09AB2958_game_task(Unk09C121B0 *arg0, char *arg1) {
     *(char **)&base->unk80064[3] = (char *)self;
     base->unk800A0 += 1;
     self->unk1E8 = *(s16 *)arg1;
-    func_09AB2C08_game_task(arg0, (UnkObj_A *)o);
+    func_09AB2C08_game_task(arg0, o);
     o->vfunc_10();
-    self->unk1E6 = func_09AB14E8_game_task(arg0, (UnkObj_A *)o);
+    self->unk1E6 = func_09AB14E8_game_task(arg0, o);
     *(u8 *)(arg1 + 0x34) = self->unk1E6;
     func_09AB2CC8_game_task(arg0, o, arg1);
     self->unk5F6 = func_088855D0(D_08A62D8C, self->unk1E8);
-    self->unk5F4 = func_09ACBF40_game_task((UnkObj_A *)o);
+    self->unk5F4 = func_09ACBF40_game_task(o);
     return o;
 }
 

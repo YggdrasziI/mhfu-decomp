@@ -47,8 +47,8 @@ void func_09D25700_em59(Unk089BF0D8 *p) {
     if (p->unk324 != p->unk790.unk2) {
         sub->unk2 = p->unk324;
     }
-    if (func_08865CB8((UnkObj_A *)p, 2, 0x19) || func_08865CB8((UnkObj_A *)p, 2, 0x1A) || func_08865CB8((UnkObj_A *)p, 2, 0x1B) ||
-        func_08865CB8((UnkObj_A *)p, 2, 0x1C) || func_08865CB8((UnkObj_A *)p, 2, 0x1D)) {
+    if (func_08865CB8(p, 2, 0x19) || func_08865CB8(p, 2, 0x1A) || func_08865CB8(p, 2, 0x1B) ||
+        func_08865CB8(p, 2, 0x1C) || func_08865CB8(p, 2, 0x1D)) {
         return;
     }
     func_09D255D8_em59(p, sub->unk2);
@@ -79,7 +79,7 @@ void func_09D25700_em59(Unk089BF0D8 *p) {
         break;
     case 0x3F1:
         if (FRAME(50.0f)) {
-            func_09C8A430((UnkObj_A *)p, 2, 0x29, 1.5f * p->unk220);
+            func_09C8A430(p, 2, 0x29, 1.5f * p->unk220);
         }
         if (FRAME(86.0f)) {
             func_09D25310_em59(p, 1, 7, 8.0f);
@@ -87,7 +87,7 @@ void func_09D25700_em59(Unk089BF0D8 *p) {
         break;
     case 0x3F2:
         if (FRAME(60.0f)) {
-            func_09C8A430((UnkObj_A *)p, 0x13, 0, p->unk220);
+            func_09C8A430(p, 0x13, 0, p->unk220);
         }
         break;
     case 0x3F3:
@@ -126,7 +126,7 @@ void func_09D25700_em59(Unk089BF0D8 *p) {
             func_09B66058(D_09C18FD0, p, 8);
         }
         if (FRAME(74.0f) || FRAME(102.0f)) {
-            func_09C8A430((UnkObj_A *)p, 2, 0x2B, 1.5f * p->unk220);
+            func_09C8A430(p, 2, 0x2B, 1.5f * p->unk220);
         }
         break;
     case 0x412:
@@ -142,7 +142,7 @@ void func_09D25700_em59(Unk089BF0D8 *p) {
             func_09D25310_em59(p, 0x1F, 0x14, 8.0f);
         }
         if (FRAME(50.0f)) {
-            func_09C8A430((UnkObj_A *)p, 2, 0x2F, 1.5f * p->unk220);
+            func_09C8A430(p, 2, 0x2F, 1.5f * p->unk220);
         }
         break;
     case 0x416:
@@ -151,23 +151,23 @@ void func_09D25700_em59(Unk089BF0D8 *p) {
         }
         if (FRAME(84.0f)) {
             func_09D25310_em59(p, 0x10, 0xC, 8.0f);
-            func_08865F24((UnkObj_A *)p, &pos, 0x10);
+            func_08865F24(p, &pos, 0x10);
             pos.y = p->unk2CC;
-            if (func_08865BAC((UnkObj_A *)p) != 0) {
+            if (func_08865BAC(p) != 0) {
                 func_09C7F420(&pos, *(u16 *)&p->unk1F4, 0xA, 0, 1.0f);
             }
-            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)&p->unk200, 3);
+            func_09B63C58(D_09C18FD0, p, (Vec *)&p->unk200, 3);
         }
         break;
     case 0x418:
         if (FRAME(66.0f) || FRAME(162.0f) || FRAME(258.0f) || FRAME(356.0f)) {
             func_09D25310_em59(p, 0x10, 7, 8.5f);
-            func_08865F24((UnkObj_A *)p, &pos, 0x10);
+            func_08865F24(p, &pos, 0x10);
             pos.y = p->unk2CC;
-            if (func_08865BAC((UnkObj_A *)p) != 0) {
+            if (func_08865BAC(p) != 0) {
                 func_09C7F420(&pos, *(u16 *)&p->unk1F4, 0xA, 0, 1.0f);
             }
-            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)&p->unk200, 3);
+            func_09B63C58(D_09C18FD0, p, (Vec *)&p->unk200, 3);
         }
         if (FRAME(64.0f) || FRAME(160.0f) || FRAME(256.0f) || FRAME(354.0f)) {
             func_09B66058(D_09C18FD0, p, 7);
@@ -219,7 +219,7 @@ void func_09D25700_em59(Unk089BF0D8 *p) {
         break;
     case 0x429:
         if (FRAME(12.0f)) {
-            func_09C8A430((UnkObj_A *)p, 0xB, 0, p->unk220);
+            func_09C8A430(p, 0xB, 0, p->unk220);
         }
         break;
     case 0x42A:
@@ -229,22 +229,22 @@ void func_09D25700_em59(Unk089BF0D8 *p) {
         break;
     case 0x42C:
         if (FRAME(468.0f)) {
-            func_09C8A430((UnkObj_A *)p, 0, 0, p->unk220);
+            func_09C8A430(p, 0, 0, p->unk220);
         }
         break;
     case 0x42F:
         if (FRAME(182.0f)) {
-            func_09C8A430((UnkObj_A *)p, 0, 0, p->unk220);
+            func_09C8A430(p, 0, 0, p->unk220);
         }
         break;
     case 0x431:
         if (FRAME(166.0f)) {
-            func_09C8A430((UnkObj_A *)p, 0, 0, p->unk220);
+            func_09C8A430(p, 0, 0, p->unk220);
         }
         break;
     case 0x432:
         if (FRAME(54.0f)) {
-            func_09C8A430((UnkObj_A *)p, 0, 0, p->unk220);
+            func_09C8A430(p, 0, 0, p->unk220);
         }
         break;
     }

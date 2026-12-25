@@ -290,7 +290,7 @@ extern "C" void func_09A66C38_arcade_task(char *arg0) {
                 func_09A6C770_arcade_task(arg0, UI_KIND, UI_MSG);
                 break;
             case 1:
-                func_0881AAA4(D_089CBBEC, (UnkObj_A *)ent, UI_57F);
+                func_0881AAA4(D_089CBBEC, ent, UI_57F);
                 break;
             case 2:
                 func_088188B4(D_089CBBEC);

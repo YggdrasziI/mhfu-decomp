@@ -21,6 +21,6 @@ void func_09D27B40_em15(Unk089BBC84 *self, char *src) {
     self->unk790.unk50 = *(u8 *)(src + 0x1F);
     self->unk790.unk51 = *(s8 *)(src + 0x1E);
     if (D_089CC438->unk28 == self->unk6DC && sub->unk51 != 0) {
-        func_09ABAEF0((UnkObj_A *)self);
+        func_09ABAEF0(self);
     }
 }

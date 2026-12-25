@@ -45,19 +45,19 @@ extern "C" u8 *func_09ABC758_game_task(Unk09AC46B0 *p, u8 *q) {
             p->unk52E = 0;
             break;
         case 5:
-            ((Unk09AC46B0 *)(char *)p)->vfunc_94(0);
+            (p)->vfunc_94(0);
             break;
         case 6:
-            ((Unk09AC46B0 *)(char *)p)->vfunc_9C(0);
+            (p)->vfunc_9C(0);
             break;
         case 7:
-            ((Unk09AC46B0 *)(char *)p)->vfunc_A4(0);
+            (p)->vfunc_A4(0);
             break;
         case 8:
-            ((Unk09AC46B0 *)(char *)p)->vfunc_CC(0);
+            (p)->vfunc_CC(0);
             break;
         case 9:
-            ((Unk09AC46B0 *)(char *)p)->vfunc_D4(0);
+            (p)->vfunc_D4(0);
             break;
         case 10:
             p->unk53E = 0xFFFF;

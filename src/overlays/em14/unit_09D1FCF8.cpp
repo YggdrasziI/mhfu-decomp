@@ -25,12 +25,12 @@ void func_09D1FCF8_em14(Unk09AC46B0 *obj) {
         obj->unk1D5++;
         obj->unk280 = 0;
         obj->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)obj, 1, 0, 0);
+        func_09AC5228(obj, 1, 0, 0);
         break;
     case 1:
         if (obj->unk6DB && (bool) (obj->unk80.unk10[0].unk2C & 1) == 0) {
             obj->unk1D5++;
-            func_09D1FAB0_em14((Unk09AC46B0 *)(UnkObj_A *)obj);
+            func_09D1FAB0_em14(obj);
         }
         break;
     }

@@ -24,12 +24,12 @@ void func_09B009F8_game_task(Unk089BC560 *o) {
     switch (s) {
     case 0:
         o->unk1D5 = s + 1;
-        func_09AC5228_game_task((UnkObj_A *)o, 0x15, 0, 0);
+        func_09AC5228_game_task(o, 0x15, 0, 0);
         p->unkA = 0;
         break;
     case 1:
         if ((u8) ((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
+            func_09B049F0_game_task(o);
             p->unkA = 0;
             break;
         }

@@ -28,5 +28,5 @@ void func_09AE8A20_game_task(Unk089BC26C *arg0, s32 arg1, u8 arg2) {
     default:
         return;
     }
-    func_09AC8690_game_task((UnkObj_A *)arg0, 3, arg1, arg2);
+    func_09AC8690_game_task(arg0, 3, arg1, arg2);
 }

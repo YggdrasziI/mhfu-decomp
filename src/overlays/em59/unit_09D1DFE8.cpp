@@ -34,13 +34,13 @@ void func_09D1DFE8_em59(Unk09AC46B0 *p, u8 kind) {
     p->unk280 = 2;
     switch (kind) {
     case 0:
-        ((Obj *)(UnkObj_A *)p)->vfunc_88(2, 2, 0);
+        ((Obj *)p)->vfunc_88(2, 2, 0);
         break;
     case 1:
-        ((Obj *)(UnkObj_A *)p)->vfunc_88(2, 15, 0);
+        ((Obj *)p)->vfunc_88(2, 15, 0);
         break;
     case 2:
-        ((Obj *)(UnkObj_A *)p)->vfunc_88(2, 3, 0);
+        ((Obj *)p)->vfunc_88(2, 3, 0);
         break;
     }
 }

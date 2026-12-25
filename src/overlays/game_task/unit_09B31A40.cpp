@@ -54,5 +54,5 @@ extern "C" void func_09B31A40_game_task(Unk09AC46B0 *self) {
     self->unk2BA = 2;
     self->unk5F7 = 0;
     self->unk4B5 = 1;
-    ((VObj *)(UnkObj_A *)self)->vfunc_88(2, 3, 0);
+    ((VObj *)self)->vfunc_88(2, 3, 0);
 }

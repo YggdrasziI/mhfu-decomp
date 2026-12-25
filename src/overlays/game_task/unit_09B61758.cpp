@@ -20,9 +20,9 @@ void func_09B61758_game_task(Unk089BD130 *p, u16 a, u16 b);
 void func_09B61758_game_task(Unk089BD130 *p, u16 a, u16 b) {
     p->unk790.unk66 = 0;
     p->unk790.unk0 = 1;
-    func_09AC8630_game_task((UnkObj_A *)p, 0, 0);
+    func_09AC8630_game_task(p, 0, 0);
     if (p->unk324 != 0x3E9) {
-        func_09AC5228_game_task((UnkObj_A *)p, 1, a, b);
+        func_09AC5228_game_task(p, 1, a, b);
     }
     p->unk410 |= 1;
 }

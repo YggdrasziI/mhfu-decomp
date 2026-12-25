@@ -37,7 +37,7 @@ s32 func_09B16E90_game_task(Unk089BC950 *p) {
         q->unk20 = 0;
         q->unk24 = p->unk1F4;
         q->unk28 = 0;
-        func_09AC8DE0_game_task((UnkObj_A *)p, (char *)&q->unk20);
+        func_09AC8DE0_game_task(p, (char *)&q->unk20);
     }
     return r;
 }

@@ -36,7 +36,7 @@ void func_09B53BB0_game_task(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;
-        func_09AC5228_game_task((UnkObj_A *)self, 0x44, 0, 0);
+        func_09AC5228_game_task(self, 0x44, 0, 0);
         break;
     case 1:
         if (func_08864348(&self->unk80, 0, 220.0f)) {
@@ -45,12 +45,12 @@ void func_09B53BB0_game_task(Unk09AC46B0 *self) {
         }
         if ((bool)(self->unk80.unk10[0].unk2C & 1) == 0) {
             (self->unk1D5)++;
-            ((Unk09AC46B0 *)(char *)self)->vfunc_88(2, 1, 4);
+            (self)->vfunc_88(2, 1, 4);
         }
         break;
     case 2:
         if ((bool)self->unk6DB == 1) {
-            ((Unk09AC46B0 *)(char *)self)->vfunc_88(2, 1, 4);
+            (self)->vfunc_88(2, 1, 4);
         }
         break;
     }

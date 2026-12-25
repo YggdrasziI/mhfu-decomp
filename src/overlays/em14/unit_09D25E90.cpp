@@ -74,7 +74,7 @@ void func_09D25E90_em14(Unk09AC46B0 *p) {
 
     switch (p->unk1D5) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
+        if (func_0886A58C(D_08A62C7C, p) != 0) {
             idx = D_089CC438->unk6AF10;
             k = D_09CE4808[idx];
             k = (k != 0xFFFF) ? k : idx;

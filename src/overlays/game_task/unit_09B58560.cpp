@@ -13,7 +13,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern "C" void func_09B58560_game_task(Unk09AC46B0 *self) {
-    Unk09AC46B0 *p = (Unk09AC46B0 *)self;
+    Unk09AC46B0 *p = self;
     p->unk4B0 = 1.0f;
     p->unk280 = 0;
     p->unk410 &= ~2;

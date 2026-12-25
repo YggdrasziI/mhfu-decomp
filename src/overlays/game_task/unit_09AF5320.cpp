@@ -48,12 +48,12 @@ extern "C" void func_09AF5320_game_task(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
         (o->unk1D5)++;
-        func_09AC5228_game_task((UnkObj_A *)o, 0x21, 0, 0);
+        func_09AC5228_game_task(o, 0x21, 0, 0);
         break;
     case 1:
         if (func_08864348(46.0f, &o->unk80, 0)) {
             (o->unk1D5)++;
-            func_09AC5228_game_task((UnkObj_A *)o, 0xE, 0, 0);
+            func_09AC5228_game_task(o, 0xE, 0, 0);
             o->unk414 = 300;
         }
         break;
@@ -65,12 +65,12 @@ extern "C" void func_09AF5320_game_task(Unk09AC46B0 *o) {
         b.y = 0.0f;
         if (vec_dist(&a, &b) <= 200.0f || --o->unk414 <= 0) {
             (o->unk1D5)++;
-            func_09AC5228_game_task((UnkObj_A *)o, 0x22, 0, 0);
+            func_09AC5228_game_task(o, 0x22, 0, 0);
         }
         break;
     case 3:
         if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
-            func_09AF4288_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
+            func_09AF4288_game_task(o);
         }
         break;
     }

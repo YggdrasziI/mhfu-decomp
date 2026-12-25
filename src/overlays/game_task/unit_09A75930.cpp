@@ -28,9 +28,9 @@ extern "C" void func_09A75930_game_task(Unk09A652A0 *p, s32 id, s32 a2, s32 a3) 
         p->unk80.unk10[1].unk4 = 2.0f;
     }
     if (id == 0x3F9) {
-        func_08865A64((UnkObj_A *)p, 0x20000);
+        func_08865A64(p, 0x20000);
     } else {
-        func_08865A9C((UnkObj_A *)p, 0x20000);
+        func_08865A9C(p, 0x20000);
     }
     p->unk324 = id;
     p->unk334 = a2 / 2;

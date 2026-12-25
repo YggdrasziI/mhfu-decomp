@@ -217,7 +217,7 @@ void func_09C91988_game_sub(Obj *o) {
     o->b29 = 0;
     if (o->kind != 2) {
         if (o->kind != 1) {
-            m = func_08865F68((UnkObj_A *)ow, 10);
+            m = func_08865F68(ow, 10);
             scale = 1.0f;
             o->pos.x = m->r[3].x;
             o->pos.y = m->r[3].y;
@@ -226,7 +226,7 @@ void func_09C91988_game_sub(Obj *o) {
             switch (o->owner->unk1E8) {
             case 0x11:
             case 0x2F:
-                m = func_08865F68((UnkObj_A *)ow, 0x24);
+                m = func_08865F68(ow, 0x24);
                 scale = 1.5f;
                 o->pos.x = m->r[3].x;
                 o->pos.y = m->r[3].y;
@@ -234,7 +234,7 @@ void func_09C91988_game_sub(Obj *o) {
                 break;
             case 0x36:
             case 0x3C:
-                m = func_08865F68((UnkObj_A *)ow, 0x25);
+                m = func_08865F68(ow, 0x25);
                 scale = 1.5f;
                 vec_set(&tmp, 0.0f, -45.0f, 165.0f, 0.0f);
                 vec_xform(m, &tmp);
@@ -243,7 +243,7 @@ void func_09C91988_game_sub(Obj *o) {
             }
         }
     } else {
-        m = func_08865F68((UnkObj_A *)ow, 0x27);
+        m = func_08865F68(ow, 0x27);
         scale = 1.5f;
         tmp.x = 0.0f;
         tmp.y = 30.0f;

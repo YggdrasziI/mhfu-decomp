@@ -575,7 +575,7 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
                 case 0:
                     vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
                     if (arg1 == 3) {
-                        idx = (u8) func_088D1CA8((UnkObj_A *)arg0) - 1;
+                        idx = (u8) func_088D1CA8(arg0) - 1;
                         if (func_088CF1B0(arg0, idx, *(u16 *) &item->unk4[1]) != 0) {
                             func_088D153C((char *)arg0, func_088CF1B0(arg0, idx, *(u16 *) &item->unk4[1]), &rot.x, &rot.z);
                         }
@@ -587,7 +587,7 @@ void func_088CF2C8(Unk088CE05C *arg0, u8 arg1, u8 arg2) {
                 case 1:
                     vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
                     if (arg1 == 3) {
-                        idx = (u8) func_088D1CA8((UnkObj_A *)arg0) - 1;
+                        idx = (u8) func_088D1CA8(arg0) - 1;
                         if (func_088CF1E0(arg0, idx, *(u16 *) &item->unk4[1]) != 0) {
                             func_088D1398((char *)arg0, func_088CF1E0(arg0, idx, *(u16 *) &item->unk4[1]), &scl.x);
                         }

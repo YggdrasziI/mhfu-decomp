@@ -27,13 +27,13 @@ void func_09D1FF60_em59(Unk089BF0D8 *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
+        func_09AC5228(p, 0x12, 0, 0);
         q->unk10 = 0;
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1DFE8_em59((Unk09AC46B0 *)(UnkObj_A *)p, 0);
+            func_09D1DFE8_em59(p, 0);
         }
         break;
     }

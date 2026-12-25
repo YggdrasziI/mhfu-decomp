@@ -97,7 +97,7 @@ void func_09B53E18_game_task(Unk09AC46B0 *o) {
         break;
     case 1:
         if (o->unk637 != 0) {
-            d = (u16)(func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0) -
+            d = (u16)(func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0) -
                       o->unk1F4);
             if (d < 0x8001) {
                 if (d > 0x400) {

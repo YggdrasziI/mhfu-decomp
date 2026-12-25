@@ -57,7 +57,7 @@ void func_09D4F100_em75(Unk09C18FD0_502C *arg0) {
         return;
     } else {
         func_09B67638(arg0, 0x200);
-        func_09B674C0(arg0, (UnkObj_A *)e, 1, D_09D61E20_em75);
+        func_09B674C0(arg0, e, 1, D_09D61E20_em75);
         o->unk34 = D_09D61DE8_em75[o->unk26];
         o->unk38 = 0;
         o->unk18 = e->unk29A;

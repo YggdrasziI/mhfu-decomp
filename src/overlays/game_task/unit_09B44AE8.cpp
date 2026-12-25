@@ -22,9 +22,9 @@ void func_09B44AE8_game_task(Unk089BCC44 *arg0) {
     Unk089BCC44_790 *p = &arg0->unk790;
 
     if (arg0->unk790.unk5B == 0) {
-        func_09ACB3E0_game_task((UnkObj_A *)arg0, 0x1B,
+        func_09ACB3E0_game_task(arg0, 0x1B,
                                 D_089AA1C8[arg0->unk1E8],
-                                func_08866284((UnkObj_A *)arg0), 0, (char *)arg0 + 0x200, 3);
+                                func_08866284(arg0), 0, (char *)arg0 + 0x200, 3);
         p->unk5B = 0x1E;
     }
 }

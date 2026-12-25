@@ -76,7 +76,7 @@ void func_09B8F270_game_task(Unk09C18FD0_502C *arg0) {
 
     e = (UnkObj_A *)get_entry(D_09C121B0_game_task, *(u8 *)(o + 0x15));
     func_09B67638_game_task((Unk09C18FD0_502C *)arg0, 0x20);
-    func_09B674C0_game_task((Unk09C18FD0_502C *)arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09C07200_game_task);
+    func_09B674C0_game_task((Unk09C18FD0_502C *)arg0, e, *(u8 *)(o + 0xD), D_09C07200_game_task);
     *(s32 *)(o + 0x34) = D_09C06DF8_game_task[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = e->unk29A;

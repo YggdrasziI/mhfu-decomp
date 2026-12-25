@@ -77,7 +77,7 @@ void func_09D1C778_em55(Unk09AC46B0 *p, s32 a1) {
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1B0F0_em55((Unk09AC46B0 *)p);
+            func_09D1B0F0_em55(p);
         }
         break;
     }

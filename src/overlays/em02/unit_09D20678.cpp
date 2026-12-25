@@ -42,13 +42,13 @@ void func_09D20678_em02(Unk089BE6B0 *p) {
         ((char *)p)[0x280] = 2;
         q->unk54 = 0x100;
         if (p->unk324 != 0x3F2) {
-            func_09AC5520((UnkObj_A *)p, 0x3F2, 0, 0, 0);
+            func_09AC5520(p, 0x3F2, 0, 0, 0);
         }
         if (p->unk326 != 0x4BA) {
-            func_09AC5520((UnkObj_A *)p, 0x4BA, 0, 0, 1);
+            func_09AC5520(p, 0x4BA, 0, 0, 1);
         }
         if (p->unk328 != 0x582) {
-            func_09AC5520((UnkObj_A *)p, 0x582, 0, 0, 2);
+            func_09AC5520(p, 0x582, 0, 0, 2);
         }
         q->unk18 = 0;
         vec_set((Vec *)((char *)q + 0x30), p->unk200, p->unk204,
@@ -61,7 +61,7 @@ void func_09D20678_em02(Unk089BE6B0 *p) {
         }
         if (--p->unk414 <= 0) {
             (p->unk1D5)++;
-            func_09D1FAA0_em02((Unk09AC46B0 *)(UnkObj_A *)p, 0);
+            func_09D1FAA0_em02(p, 0);
         }
         break;
     case 2:

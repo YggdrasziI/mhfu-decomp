@@ -34,7 +34,7 @@ void func_09D278D0_em17(Unk089BBB88 *o, s32 frame, u32 idx, s32 kind) {
             base = 0x35;
         }
         if (skip == 0) {
-            func_09ACB610((UnkObj_A *)o, idx + base, kind, 0);
+            func_09ACB610(o, idx + base, kind, 0);
         }
     }
 }

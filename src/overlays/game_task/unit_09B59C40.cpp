@@ -38,17 +38,17 @@ extern "C" void func_09B59C40_game_task(Unk09AC46B0 *o, s8 kind) {
             o->unk414 = 0x3C;
             break;
         }
-        func_09AC5228_game_task((UnkObj_A *)o, 0xE, 0, 0);
+        func_09AC5228_game_task(o, 0xE, 0, 0);
         break;
     case 1:
         if (--o->unk414 <= 0) {
             (o->unk1D5)++;
-            func_09AC5228_game_task((UnkObj_A *)o, 0xF, 0, 0);
+            func_09AC5228_game_task(o, 0xF, 0, 0);
         }
         break;
     case 2:
         if (!((bool)(o->unk80.unk10[0].unk2C & 1) != 0)) {
-            func_09B585A0_game_task((Unk09AC46B0 *)(char *)o);
+            func_09B585A0_game_task(o);
         } else if ((u8)func_08864348(8.0f, &o->unk80, 0) != 0) {
             switch (kind) {
             case 0:

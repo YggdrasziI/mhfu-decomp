@@ -57,8 +57,8 @@ void func_09B379A8_game_task(Unk089BCC44 *o) {
     Unk089BCC44_790 *p;
     f32 t;
 
-    if (func_09B31CC8_game_task((UnkObj_A *)o) == 0) {
-        func_09B31A10_game_task((Unk09AC46B0 *)(UnkObj_A *)o, 0, 0);
+    if (func_09B31CC8_game_task(o) == 0) {
+        func_09B31A10_game_task(o, 0, 0);
         return;
     }
     switch (o->unk1D5) {
@@ -69,7 +69,7 @@ void func_09B379A8_game_task(Unk089BCC44 *o) {
         o->unk414 = 1;
         o->unk613 = 10;
         o->unk2BA = 2;
-        func_09AC5228_game_task((UnkObj_A *)o, 4, 0, 0);
+        func_09AC5228_game_task(o, 4, 0, 0);
         if (o->unk579 <= 0) {
             p = &o->unk790;
             vec_set((char *)p + 0x20, o->unk200, o->unk204, o->unk208, 1.0f);
@@ -85,7 +85,7 @@ void func_09B379A8_game_task(Unk089BCC44 *o) {
         o->unk2BA = 2;
         if (--o->unk414 <= 0) {
             o->unk1D5 = o->unk1D5 + 1;
-            func_09AC5228_game_task((UnkObj_A *)o, 0x16, 0, 0);
+            func_09AC5228_game_task(o, 0x16, 0, 0);
             o->unk523 = 1;
         }
         break;
@@ -99,10 +99,10 @@ void func_09B379A8_game_task(Unk089BCC44 *o) {
                 t *= o->unk4B0;
             }
             if (func_08864348(&o->unk80, 0, t)) {
-                func_09B653C8_game_task(D_09C18FD0_game_task, (UnkObj_A *)o, 6);
+                func_09B653C8_game_task(D_09C18FD0_game_task, o, 6);
             }
             if (func_08864348(&o->unk80, 0, 52.0f)) {
-                func_09B653C8_game_task(D_09C18FD0_game_task, (UnkObj_A *)o, 7);
+                func_09B653C8_game_task(D_09C18FD0_game_task, o, 7);
             }
             if (!func_08864408(&o->unk80, 0, 40.0f)) {
                 o->unk575 = 2;
@@ -112,7 +112,7 @@ void func_09B379A8_game_task(Unk089BCC44 *o) {
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 = o->unk1D5 + 1;
             o->unk523 = 0;
-            func_09B31A10_game_task((Unk09AC46B0 *)(UnkObj_A *)o, 0, 0);
+            func_09B31A10_game_task(o, 0, 0);
         }
         break;
     }

@@ -75,15 +75,15 @@ void func_09D1CD28_em58(Unk089BEF04 *o)
         (o->unk1D5)++;
         o->unk410 &= ~2;
         o->unk280 = 2;
-        func_08865E40((UnkObj_A *)o);
+        func_08865E40(o);
         o->unk76C = vec_dist((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0));
         o->unk414 = 0;
-        func_09AC5228((UnkObj_A *)o, 0x16, 0, 0);
+        func_09AC5228(o, 0x16, 0, 0);
         break;
     case 1:
         o->unk244 = -10.0f + sin_rad(6.2831855f * (360.0f * (f32)(o->unk414 << 10) / 65536.0f / 360.0f));
         (o->unk414)++;
-        func_09AC8CF8((UnkObj_A *)o, (char *)&sub->unk10);
+        func_09AC8CF8(o, (char *)&sub->unk10);
         if (o->unk2CC >= o->unk204) {
             (o->unk1D5)++;
             o->unk204 = o->unk2CC;
@@ -92,7 +92,7 @@ void func_09D1CD28_em58(Unk089BEF04 *o)
     case 2:
         if (!is_busy(o)) {
             (o->unk1D5)++;
-            func_09D1B788_em58((Unk09AC46B0 *)(char *)o);
+            func_09D1B788_em58(o);
         }
         break;
     }

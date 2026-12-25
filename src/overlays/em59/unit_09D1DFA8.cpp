@@ -34,6 +34,6 @@ void func_09D1DFA8_em59(Unk09AC46B0 *p) {
     p->unk4B5 = 1;
     p->unk4B0 = 1.0f;
     p->unk280 = 0;
-    ((Obj *)(UnkObj_A *)p)->vfunc_88(0, 1, 0);
+    ((Obj *)p)->vfunc_88(0, 1, 0);
 }
 }

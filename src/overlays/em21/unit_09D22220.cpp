@@ -52,7 +52,7 @@ void func_09D22240_em21(Unk09AC46B0 *obj) {
             break;
         }
         obj->unk1D5++;
-        func_09D1E3D8_em21((Unk09AC46B0 *)obj);
+        func_09D1E3D8_em21(obj);
         break;
     }
 }

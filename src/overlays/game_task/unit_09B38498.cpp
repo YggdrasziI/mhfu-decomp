@@ -101,7 +101,7 @@ void func_09B38498_game_task(Unk09AC46B0 *o, s32 a1, s32 a2) {
     case 3:
         if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
             o->unk1D5 = 4;
-            func_09B31A10_game_task((Unk09AC46B0 *)o, 0, 0);
+            func_09B31A10_game_task(o, 0, 0);
         }
         break;
     }

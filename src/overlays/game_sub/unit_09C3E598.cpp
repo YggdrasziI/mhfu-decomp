@@ -113,7 +113,7 @@ extern "C" s32 func_09C3E598_game_sub(Unk09D1A060 *arg0, UnkObj_A *obj, Vec *pos
     if (outN != 0) {
         *outN = 0;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)(char *)obj) == 0) {
+    if ((u8)func_08865BAC(obj) == 0) {
         *outH = ((Area *)(s32)D_09CDEF40_game_sub)[obj->unk29A].f18;
         *outW = 0;
         out->a = 0;

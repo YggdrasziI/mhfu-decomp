@@ -93,7 +93,7 @@ void func_09AC49D8_game_task(UnkObj_A *p)
         }
         break;
     case 5:
-        func_09AB2A90_game_task(D_09C121B0_game_task, (UnkObj_A *)(char *)p);
+        func_09AB2A90_game_task(D_09C121B0_game_task, p);
         break;
     }
 }

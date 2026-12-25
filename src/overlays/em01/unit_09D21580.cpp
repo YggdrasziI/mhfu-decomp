@@ -71,7 +71,7 @@ void func_09D21580_em01(Unk089BBE7C *p) {
         func_09D2EB80_em01(p, 1);
         if (!is_set(p, 0)) {
             p->unk1D5++;
-            func_09D1A3D0_em01((Unk09AC46B0 *)p, 0);
+            func_09D1A3D0_em01(p, 0);
         }
         break;
     }

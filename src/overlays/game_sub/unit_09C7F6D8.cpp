@@ -347,7 +347,7 @@ void func_09C7F6D8_game_sub(Obj *o) {
         UnkObj_A *ow;
         Mtx *mq;
         ow = o->owner;
-        mq = func_08865F68((UnkObj_A *)ow, o->h3A);
+        mq = func_08865F68(ow, o->h3A);
         tmp.x = 0.0f;
         tmp.y = 0.0f;
         tmp.z = 50.0f * o->owner->unk228;

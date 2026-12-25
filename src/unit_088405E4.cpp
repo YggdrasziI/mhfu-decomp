@@ -137,7 +137,7 @@ void func_088405E4(Unk089CBBEC *arg0) {
         func_0882D6F0(arg0, D_0893B588, D_0893B58A + 1, w, 2, 0xFF, a, a);
         return;
     }
-    if ((u8)func_09A6A708((UnkObj_A *)p) == 0) {
+    if ((u8)func_09A6A708(p) == 0) {
         func_0882D6F0(arg0, D_0893B588, D_0893B58A + 1, w, 2, c1.b[2], c1.b[1], c1.b[0]);
     } else {
         u32 phase;

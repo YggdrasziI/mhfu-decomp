@@ -20,7 +20,7 @@ extern "C" Unk089CC438 *D_089CC438;
 extern "C" void func_09AE5578_game_task(Unk09AC46B0 *obj);
 
 extern "C" void func_09AE56C0_game_task(Unk09AC46B0 *obj) {
-    UnkObj_A *p = (UnkObj_A *)obj;
+    UnkObj_A *p = obj;
 
     func_09AE5578_game_task(obj);
     if (D_089CC438->unk6AF12 == 0) {

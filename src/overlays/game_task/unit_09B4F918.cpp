@@ -61,7 +61,7 @@ void func_09B4F918_game_task(Unk089BCD40 *self) {
     case 0:
         ((char *)self)[0x280] = 2;
         (self->unk1D5)++;
-        func_08865E40((UnkObj_A *)self);
+        func_08865E40(self);
         self->unk414 = 20;
         s->unk14 = 1.0f;
         s->unk40 = 0;
@@ -71,8 +71,8 @@ void func_09B4F918_game_task(Unk089BCD40 *self) {
         if (--self->unk414 <= 0) {
             (self->unk1D5)++;
             self->unk258 = 0.4f;
-            self->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
-            func_09AD9860_game_task((UnkObj_A *)self, 500.0f, -50.0f, 0);
+            self->unk1F4 = func_09AC8AF0_game_task(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+            func_09AD9860_game_task(self, 500.0f, -50.0f, 0);
             if (self->unk76C > 1600.0f) {
                 self->unk76C = 1600.0f;
             }
@@ -84,13 +84,13 @@ void func_09B4F918_game_task(Unk089BCD40 *self) {
         if (self->unk248 > 9.6f) {
             self->unk248 = 9.6f;
         }
-        if (func_09AD9A10_game_task((UnkObj_A *)self, 0x20, 2) == 1) {
-            if (func_08865BAC((UnkObj_A *)self) != 0) {
-                func_08865F24((UnkObj_A *)self, &v, 2);
+        if (func_09AD9A10_game_task(self, 0x20, 2) == 1) {
+            if (func_08865BAC(self) != 0) {
+                func_08865F24(self, &v, 2);
                 func_09C752D0(&v, 0, 1.0f);
                 func_09B64070_game_task(D_09C18FD0_game_task, &v, 0x22, self->unk29A, 0);
             }
-            ((Unk09AC46B0 *)(char *)self)->vfunc_88(5, 1, 3);
+            (self)->vfunc_88(5, 1, 3);
             return;
         }
         break;

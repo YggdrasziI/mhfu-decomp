@@ -23,7 +23,7 @@ void func_09D218C0_em07(Unk089BE7F0 *p) {
         s->unkA = 0;
         s->unk8 = p->unk324;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
+    if ((u8)func_08865BAC(p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (s->unk8) {

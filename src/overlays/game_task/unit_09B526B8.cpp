@@ -19,14 +19,14 @@ void func_09B526B8_game_task(Unk089BCE3C *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
-        func_09AC5228_game_task((UnkObj_A *)p, 9, 0, 0);
+        func_09AC5228_game_task(p, 9, 0, 0);
         if ((s32)((p->unk638 & 0x20) != 0) != 0) {
             p->unk790.unk52 = 1;
         }
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09B52478_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
+            func_09B52478_game_task(p);
         }
         break;
     }

@@ -32,18 +32,18 @@ void func_09D25DF0_em02(Unk089BE6B0 *p) {
     case 0:
         p->unk1D5 += 1;
         ((char *)p)[0x280] = 0;
-        func_09AC5228((UnkObj_A *)p, 0x14, 0, 0);
+        func_09AC5228(p, 0x14, 0, 0);
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x20, 0, 0);
+            func_09AC5228(p, 0x20, 0, 0);
         }
         break;
     case 2:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 9, 0, 0);
+            func_09AC5228(p, 9, 0, 0);
             func_09D1F108_em02(p, 0);
         }
         break;
@@ -57,7 +57,7 @@ void func_09D25DF0_em02(Unk089BE6B0 *p) {
     case 4:
         if (func_09D1F3D0_em02(p) != 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0xA, 0, 0);
+            func_09AC5228(p, 0xA, 0, 0);
             q->unk18 = 0;
         }
         break;

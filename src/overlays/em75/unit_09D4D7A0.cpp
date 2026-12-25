@@ -303,7 +303,7 @@ static inline void move_node(Obj *o) {
 }
 
 static inline void say(UnkObj_A *w, s32 n, Vec *pos) {
-    func_09ACB3E0((UnkObj_A *)w, n, D_089AA1C8[w->unk1E8], func_08866284((UnkObj_A *)w), 0, pos, D_089AB79C[w->unk1E8]);
+    func_09ACB3E0(w, n, D_089AA1C8[w->unk1E8], func_08866284(w), 0, pos, D_089AB79C[w->unk1E8]);
 }
 
 void func_09D4D7A0_em75(Obj *o) {
@@ -445,14 +445,14 @@ void func_09D4D7A0_em75(Obj *o) {
                 o->pos.y += o->prev.y;
                 o->pos.y /= 2.0f;
                 if (o->b153 == 0) {
-                    func_09B67338(o, (UnkObj_A *)owner, 4);
+                    func_09B67338(o, owner, 4);
                     set_shape(o, 3);
                 }
                 o->state1++;
                 if (o->b152 == 0) {
                     UnkObj_A *w = o->owner;
 
-                    func_09ACB3E0((UnkObj_A *)w, 0x64, D_089AA1C8[w->unk1E8], func_08866284((UnkObj_A *)w), 0, &o->pos, 1);
+                    func_09ACB3E0(w, 0x64, D_089AA1C8[w->unk1E8], func_08866284(w), 0, &o->pos, 1);
                 }
             }
             break;

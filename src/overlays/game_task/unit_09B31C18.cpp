@@ -32,7 +32,7 @@ bool func_09B31C18_game_task(Unk089BCC44 *p, u16 kind) {
         }
         break;
     case 6:
-        if (func_09AD7708_game_task((UnkObj_A *)p, 2) == 1) {
+        if (func_09AD7708_game_task(p, 2) == 1) {
             return false;
         }
         break;

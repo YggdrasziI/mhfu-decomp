@@ -29,7 +29,7 @@ void func_09D1AB28_em58(Unk089BEF04 *p, s32 a1, s32 a2, u8 a3) {
 
     p->unk2B8 |= 1;
     if (p->unk6DB != 0) {
-        func_09AD0FA8((UnkObj_A *)p);
+        func_09AD0FA8(p);
     } else if (a3 == 3 || a3 == 4) {
         return;
     }
@@ -55,7 +55,7 @@ void func_09D1AB28_em58(Unk089BEF04 *p, s32 a1, s32 a2, u8 a3) {
     case 6:
         switch ((u16)a2) {
         case 0:
-            func_09AD8638((UnkObj_A *)p);
+            func_09AD8638(p);
             break;
         case 0x99:
             func_09ADA700(p);
@@ -63,7 +63,7 @@ void func_09D1AB28_em58(Unk089BEF04 *p, s32 a1, s32 a2, u8 a3) {
         }
     case 5:
         p->unk4B0 = 1.0f;
-        func_09AC8690((UnkObj_A *)p, a1, a2, a3);
+        func_09AC8690(p, a1, a2, a3);
         break;
     }
 }

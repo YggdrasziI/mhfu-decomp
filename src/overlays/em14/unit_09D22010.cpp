@@ -25,7 +25,7 @@ void func_09D22010_em14(Unk089BBD80 *p) {
         p->unk1D5 += 1;
         ((char *)p)[0x280] = 0;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
+        func_09AC5228(p, 0x12, 0, 0);
         func_09D1F4A8_em14(p, 2);
         q->unk18 = 0;
         break;

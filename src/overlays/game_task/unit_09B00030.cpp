@@ -38,7 +38,7 @@ void func_09B00030_game_task(Unk089BC560 *p) {
         p->unk414 = 100;
         p->unk523 = 1;
         if (p->unk324 != 0x3F5) {
-            func_09AC5228_game_task((UnkObj_A *)p, 13, 0, 0);
+            func_09AC5228_game_task(p, 13, 0, 0);
         }
         break;
     case 1:

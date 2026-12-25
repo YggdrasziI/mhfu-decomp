@@ -44,7 +44,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 /* func_09AF6878_game_task (game_task.ovl, ULES01213) */
 void func_09AF6878_game_task(Unk09AC46B0 *o) {
-    UnkObj_A *b = (UnkObj_A *)o;
+    UnkObj_A *b = o;
 
     switch (b->unk1D5) {
     case 0:

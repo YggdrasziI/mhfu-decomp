@@ -33,13 +33,13 @@ void func_09B61630_game_task(Unk089BD130 *p) {
     case 0:
         p->unk1D5 = p->unk1D5 + 1;
         p->unk1D6 = 0;
-        func_09AC5228_game_task((UnkObj_A *)p, 8, 4, 0);
+        func_09AC5228_game_task(p, 8, 4, 0);
         break;
     case 1:
         func_09B61C20_game_task(p);
         if (r->unk552 == 0) {
             if (!func_0884FA5C(D_089CC438, 1)) {
-                func_09AC5228_game_task((UnkObj_A *)p, 0x1C, 8, 0);
+                func_09AC5228_game_task(p, 0x1C, 8, 0);
                 p->unk1D5 = p->unk1D5 + 1;
             } else {
                 func_09B61758_game_task(p, 4, 0);

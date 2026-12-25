@@ -91,7 +91,7 @@ u8 func_09B44398_game_task(Unk09AC46B0 *self, u8 kind) {
         case 0xDB:
         case 0xDE:
         case 0xDF:
-            if (func_08865BAC((UnkObj_A *)self) == 1) {
+            if (func_08865BAC(self) == 1) {
                 return *(u8 *)&self->unk292 == 1;
             }
             break;
@@ -100,7 +100,7 @@ u8 func_09B44398_game_task(Unk09AC46B0 *self, u8 kind) {
         }
         break;
     case 2:
-        return func_09B31FB0_game_task((UnkObj_A *)self) == 1;
+        return func_09B31FB0_game_task(self) == 1;
     case 3:
         return sub->unk5A;
     case 4:
@@ -109,7 +109,7 @@ u8 func_09B44398_game_task(Unk09AC46B0 *self, u8 kind) {
             if (e != 0 && same_id(self, e)) {
                 u8 k = *(u8 *)(e + 0x1E8);
                 if (k == 0x33 || k == 0x54) {
-                    if (func_08865CB8((UnkObj_A *)self, 0, 0x23) != 0) {
+                    if (func_08865CB8(self, 0, 0x23) != 0) {
                         return 1;
                     }
                 }

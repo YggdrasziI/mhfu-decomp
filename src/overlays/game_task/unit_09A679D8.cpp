@@ -82,7 +82,7 @@ void func_09A679D8_game_task(Unk09A652A0 *o, s32 a1, s32 a2, s32 a3)
         k = 0;
     }
     if (k == 1) {
-        if (func_088D6A1C((UnkObj_A *)(char *)o, 0x7A) != 1 && func_088D6A1C((UnkObj_A *)(char *)o, 0x7B) != 1 && (u8)func_088DAE98(o, 0x100) != 1) {
+        if (func_088D6A1C(o, 0x7A) != 1 && func_088D6A1C(o, 0x7B) != 1 && (u8)func_088DAE98(o, 0x100) != 1) {
             if ((!is_self(o) && !(o->unk424 & 0x80)) || (is_self(o) == 1 && *(u16 *)((char *)o + 0x624) == 0)) {
                 o->unk324 = 0x15;
                 o->unk326 = 0x79;
@@ -91,7 +91,7 @@ void func_09A679D8_game_task(Unk09A652A0 *o, s32 a1, s32 a2, s32 a3)
         }
     }
     if (k == 2) {
-        if (func_088D6A1C((UnkObj_A *)(char *)o, 0x7B) != 1 && (u8)func_088DAE98(o, 0x100) != 1) {
+        if (func_088D6A1C(o, 0x7B) != 1 && (u8)func_088DAE98(o, 0x100) != 1) {
             if ((!is_self(o) && !(o->unk424 & 0x80)) || (is_self(o) == 1 && *(u16 *)((char *)o + 0x624) == 0)) {
                 o->unk324 = 0x15;
                 o->unk326 = 0x79;
@@ -100,7 +100,7 @@ void func_09A679D8_game_task(Unk09A652A0 *o, s32 a1, s32 a2, s32 a3)
         }
     }
     if (k == 3) {
-        if (func_088D6A1C((UnkObj_A *)(char *)o, 0x7E) != 1 && func_088D6A1C((UnkObj_A *)(char *)o, 0x7F) != 1 && (u8)func_088DAE98(o, 0x80) != 1) {
+        if (func_088D6A1C(o, 0x7E) != 1 && func_088D6A1C(o, 0x7F) != 1 && (u8)func_088DAE98(o, 0x80) != 1) {
             if ((!is_self(o) && !(o->unk424 & 0x100)) || (is_self(o) == 1 && *(u16 *)((char *)o + 0x626) == 0)) {
                 o->unk324 = 0x1AF;
                 o->unk326 = 0x213;
@@ -109,7 +109,7 @@ void func_09A679D8_game_task(Unk09A652A0 *o, s32 a1, s32 a2, s32 a3)
         }
     }
     if (k == 4) {
-        if (func_088D6A1C((UnkObj_A *)(char *)o, 0x7F) != 1 && (u8)func_088DAE98(o, 0x80) != 1) {
+        if (func_088D6A1C(o, 0x7F) != 1 && (u8)func_088DAE98(o, 0x80) != 1) {
             if ((!is_self(o) && !(o->unk424 & 0x100)) || (is_self(o) == 1 && *(u16 *)((char *)o + 0x626) == 0)) {
                 o->unk324 = 0x1AF;
                 o->unk326 = 0x213;

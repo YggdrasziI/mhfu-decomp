@@ -441,11 +441,11 @@ void func_09C8C990_game_sub(Obj *o) {
                 case 0:
                 case 1:
                     c = (u8)((o->unk20 & 0xFF000000) >> 24);
-                    func_09ACB3E0((UnkObj_A *)ow, 0x1C, D_089AA1C8[ow->unk1E8], 0x60, c, (Vec *)o->unk10, 1);
+                    func_09ACB3E0(ow, 0x1C, D_089AA1C8[ow->unk1E8], 0x60, c, (Vec *)o->unk10, 1);
                     break;
                 case 2:
                     c = (u8)((o->unk20 & 0xFF000000) >> 24);
-                    func_09ACB3E0((UnkObj_A *)ow, 0x25, D_089AA1C8[ow->unk1E8], 0x60, c, (Vec *)o->unk10, 1);
+                    func_09ACB3E0(ow, 0x25, D_089AA1C8[ow->unk1E8], 0x60, c, (Vec *)o->unk10, 1);
                     break;
                 }
                 break;

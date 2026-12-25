@@ -143,29 +143,29 @@ extern "C" void func_09AE1B70_game_task(Unk09AC46B0 *s, s32 mode) {
     case 0:
         s->unk1D5 += 1;
         s->unk280 = 0;
-        func_09AC5228_game_task((UnkObj_A *)s, 0xF, 0xA, 0);
+        func_09AC5228_game_task(s, 0xF, 0xA, 0);
         switch (mode) {
         case 0:
-            func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)s, 3);
+            func_09B63140_game_task(D_09C18FD0_game_task, s, 3);
             break;
         case 1:
-            func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)s, 8);
+            func_09B63140_game_task(D_09C18FD0_game_task, s, 8);
             break;
         case 2:
-            func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)s, 9);
+            func_09B63140_game_task(D_09C18FD0_game_task, s, 9);
             break;
         case 3:
-            func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)s, 10);
+            func_09B63140_game_task(D_09C18FD0_game_task, s, 10);
             break;
         case 4:
-            func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)s, 14);
+            func_09B63140_game_task(D_09C18FD0_game_task, s, 14);
             break;
         case 5:
-            func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)s, 15);
+            func_09B63140_game_task(D_09C18FD0_game_task, s, 15);
             break;
         }
         ia.x = 0;
-        ia.y = func_09AC8AF0_game_task((UnkObj_A *)s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        ia.y = func_09AC8AF0_game_task(s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
         ia.z = 0;
         ia.w = 0;
         ang_to_vec(&fa, &ia);
@@ -177,14 +177,14 @@ extern "C" void func_09AE1B70_game_task(Unk09AC46B0 *s, s32 mode) {
         vec_xform(&in, &m, &out);
         s->unk5D0 += out.x;
         s->unk5D8 += out.z;
-        s->unk464 = func_09AC8AF0_game_task((UnkObj_A *)s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
+        s->unk464 = func_09AC8AF0_game_task(s, (Vec *)&s->unk200, (Vec *)&s->unk5D0);
         break;
     case 1:
         dist3((Vec *)&s->unk5D0, (Vec *)&s->unk200, &d);
         if (d < 100.0f ||
             --s->unk414 <= 0) {
             s->unk1D5 += 1;
-            func_09AC5228_game_task((UnkObj_A *)s, 0x10, 0xA, 0);
+            func_09AC5228_game_task(s, 0x10, 0xA, 0);
             break;
         }
         v = *(u16 *)&s->unk464;
@@ -218,7 +218,7 @@ extern "C" void func_09AE1B70_game_task(Unk09AC46B0 *s, s32 mode) {
         break;
     case 2:
         if (!((bool)(s->unk80.unk10[0].unk2C & 1) != 0)) {
-            func_09AE0AD0_game_task((Unk09AC46B0 *)(UnkObj_A *)s);
+            func_09AE0AD0_game_task(s);
         }
         break;
     }

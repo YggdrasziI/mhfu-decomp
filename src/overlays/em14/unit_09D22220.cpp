@@ -27,25 +27,25 @@ void func_09D22220_em14(Unk089BBD80 *p) {
         p->unk1D5 += 1;
         p->unk280 = 4;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x11, 0, 0x64);
+        func_09AC5228(p, 0x11, 0, 0x64);
         q->unk66 = 2;
         break;
     case 1:
         if (--q->unk66 == 0) {
-            func_08812F90(D_089CBBE4, 5, (UnkObj_A *)p);
+            func_08812F90(D_089CBBE4, 5, p);
             q->unk66 = 8;
             func_09D26CA0_em14(p, 0x22, 0x23);
         }
         if (p->unk637 != 0) {
-            if ((u8)func_09AD9A10((UnkObj_A *)p, 0x40, 1) == 1) {
+            if ((u8)func_09AD9A10(p, 0x40, 1) == 1) {
                 p->unk1D5 += 1;
-                func_09D1FAF0_em14((Unk09AC46B0 *)(UnkObj_A *)p);
+                func_09D1FAF0_em14(p);
             }
         } else {
             p->unk414 -= 1;
             if (p->unk414 <= 0) {
                 p->unk1D5 += 1;
-                func_09D1FAF0_em14((Unk09AC46B0 *)(UnkObj_A *)p);
+                func_09D1FAF0_em14(p);
             }
         }
         break;

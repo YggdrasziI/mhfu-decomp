@@ -38,7 +38,7 @@ s32 func_09D1E778_em83(Unk089BB4A4 *p)
         s->unk20 = 0;
         s->unk24 = p->unk1F4;
         s->unk28 = 0;
-        func_09AC8DE0((UnkObj_A *)p, (char *)&s->unk20);
+        func_09AC8DE0(p, (char *)&s->unk20);
     }
     return r;
 }

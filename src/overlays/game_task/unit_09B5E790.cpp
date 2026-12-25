@@ -74,11 +74,11 @@ void func_09B5E790_game_task(Unk09AC46B0 *o) {
     case 0:
         o->unk280 = 0;
         o->unk1D5++;
-        func_09AC5228_game_task((UnkObj_A *)o, 0x18, 0, 0);
+        func_09AC5228_game_task(o, 0x18, 0, 0);
         break;
     case 1:
         if (o->unk637 != 0) {
-            d = (u16)(func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0) -
+            d = (u16)(func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0) -
                       o->unk1F4);
             if (d < 0x8001) {
                 if (d < 0x40) {

@@ -239,7 +239,7 @@ void func_09B93BC8_game_task(Unk09C18FD0_502C *self) {
     self->unkB0[1] = D_09C0AA60_game_task[self->unkD];
     self->unkB0[2] = 0.0f;
     if (D_09C0AAB0_game_task[self->unkD] != 0xFF) {
-        m = func_08865F68((UnkObj_A *)owner, D_09C0AAB0_game_task[self->unkD]);
+        m = func_08865F68(owner, D_09C0AAB0_game_task[self->unkD]);
         v.x = D_09C0AAC8_game_task[self->unkD].x;
         v.y = D_09C0AACC_game_task[self->unkD].x;
         v.z = D_09C0AAD0_game_task[self->unkD].x;

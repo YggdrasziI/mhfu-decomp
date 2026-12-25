@@ -259,9 +259,9 @@ void func_09B89318_game_task(Obj *o, Unk09A652A0 *owner, u8 kind, s16 side) {
     switch (kind) {
     case 0:
     case 1:
-        if ((u8)func_088D6A1C((UnkObj_A *)owner, 0xB8) == 1) {
+        if ((u8)func_088D6A1C(owner, 0xB8) == 1) {
             o->b77 = 0x6E;
-        } else if ((u8)func_088D6A1C((UnkObj_A *)owner, 0xB9) == 1) {
+        } else if ((u8)func_088D6A1C(owner, 0xB9) == 1) {
             o->b77 = 0x78;
         }
         break;

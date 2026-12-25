@@ -57,9 +57,9 @@ extern "C" void func_09D1E8D0_em83(Unk09AC46B0 *obj, s32 arg1) {
     obj->unk4B5 = 1;
     if (arg1 == 0) {
         obj->unk2A8 = 500.0f;
-        ((Obj *)(UnkObj_A *)obj)->vfunc_88(2, 0, 0);
+        ((Obj *)obj)->vfunc_88(2, 0, 0);
     } else {
         obj->unk2A8 = 1000.0f;
-        ((Obj *)(UnkObj_A *)obj)->vfunc_88(2, 0x1F, 0);
+        ((Obj *)obj)->vfunc_88(2, 0x1F, 0);
     }
 }

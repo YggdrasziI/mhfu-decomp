@@ -26,11 +26,11 @@ void func_09B086A8_game_task(Unk089BC65C *o, Unk089BC65C_790 *arg1) {
     case 0:
         o->unk1D5 = s + 1;
         o->unk280 = 0;
-        func_09AC5228_game_task((UnkObj_A *)o, 0x34, 0, 0);
+        func_09AC5228_game_task(o, 0x34, 0, 0);
         break;
     case 1:
         if (!test_bit(o)) {
-            func_09B0DDC8_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
+            func_09B0DDC8_game_task(o);
         }
         break;
     }

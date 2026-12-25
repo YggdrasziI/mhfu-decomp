@@ -25,7 +25,7 @@ extern void func_09ADA340_game_task(Unk09AC46B0 *p);
 
 /* func_09AF4E20_game_task (game_task.ovl, ULES01213) */
 void func_09AF4E20_game_task(Unk09AC46B0 *o) {
-    UnkObj_A *b = (UnkObj_A *)o;
+    UnkObj_A *b = o;
     Unk089BC368_790 *p;
     s16 id;
 

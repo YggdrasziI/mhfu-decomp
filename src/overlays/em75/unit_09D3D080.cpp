@@ -86,5 +86,5 @@ void func_09D3D080_em75(Unk089BB69C *p, u16 a1, u8 a2) {
         s->unk4 = 2;
         break;
     }
-    func_09AC8690((UnkObj_A *)p, 3, a1, a2);
+    func_09AC8690(p, 3, a1, a2);
 }

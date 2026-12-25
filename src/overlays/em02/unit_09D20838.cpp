@@ -28,19 +28,19 @@ void func_09D20838_em02(Unk089BE6B0 *p, s32 arg1) {
         p->unk410 &= ~2;
         p->unk280 = 2;
         q->unk54 = 0x100;
-        func_09AC5228((UnkObj_A *)p, 10, 0, 0);
+        func_09AC5228(p, 10, 0, 0);
         q->unk18 = 0;
         p->unk414 = 300;
         if (arg1 != 0) {
-            func_08865E40((UnkObj_A *)p);
+            func_08865E40(p);
         }
         break;
     case 1:
         func_09D1F000_em02(p, 1);
-        r = func_09AD9B50((UnkObj_A *)p, (u16)q->unk54, 1);
+        r = func_09AD9B50(p, (u16)q->unk54, 1);
         if (--p->unk414 <= 0 || r != 0) {
             p->unk1D5 += 1;
-            func_09D1FAA0_em02((Unk09AC46B0 *)(UnkObj_A *)p, 0);
+            func_09D1FAA0_em02(p, 0);
         }
         break;
     case 2:

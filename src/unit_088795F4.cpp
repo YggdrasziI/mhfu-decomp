@@ -192,9 +192,9 @@ extern "C" void func_088795F4(Unk08A62CB4 *arg0) {
         if (c < 20) {
             c = 20;
         }
-        if (func_088D6A1C((UnkObj_A *)(char *)p, 0xBE)) {
+        if (func_088D6A1C(p, 0xBE)) {
             a = a * 15 / 10;
-        } else if (func_088D6A1C((UnkObj_A *)(char *)p, 0xBF)) {
+        } else if (func_088D6A1C(p, 0xBF)) {
             a = a * 15 / 10;
             c = c * 15 / 10;
         }

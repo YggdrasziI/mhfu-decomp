@@ -32,6 +32,6 @@ void func_09D21748_em07(Unk089BE7F0 *self, char *p) {
     D_089CC438->unk38F = s->unk1;
     if (self->unk29A != func_088C77D8(D_09A4F060, *(u8 *)(p + 0x3C) & 0xF)) {
         s->unk0 = 0;
-        func_09ABAEF0((UnkObj_A *)self);
+        func_09ABAEF0(self);
     }
 }

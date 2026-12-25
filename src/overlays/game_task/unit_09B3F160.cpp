@@ -163,7 +163,7 @@ void func_09B3F160_game_task(Unk089BCC44 *o) {
     case 9:
         if (func_0884FB38(D_089CC438, 0x156) == 1) {
             o->unk1D5++;
-            func_09B31A10_game_task((Unk09AC46B0 *)o, 0, 0);
+            func_09B31A10_game_task(o, 0, 0);
         }
         break;
     }

@@ -25,7 +25,7 @@ extern "C" u8 *func_09AC3698_game_task(Unk09AC46B0 *self, u8 *p) {
     switch (*p++) {
     case 0:
         n = p[0];
-        idx = ((Unk09AC46B0 *)(char *)self)->vfunc_DC(p[1]);
+        idx = (self)->vfunc_DC(p[1]);
         p += 4;
         for (i = 0; i < n; i++) {
             v = *p++;

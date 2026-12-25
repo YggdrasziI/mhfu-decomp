@@ -26,27 +26,27 @@ void func_09B09DB0_game_task(Unk089BC65C *obj, Unk089BC65C_790 *arg1) {
         func_09B09E68_game_task(obj);
         break;
     case 1:
-        func_09B09EE8_game_task((Unk09AC46B0 *)(UnkObj_A *)obj, arg1);
+        func_09B09EE8_game_task(obj, arg1);
         break;
     case 2:
-        func_09B0A030_game_task((Unk09AC46B0 *)(UnkObj_A *)obj, arg1);
+        func_09B0A030_game_task(obj, arg1);
         break;
     case 3:
-        func_09B0A1B0_game_task((Unk09AC46B0 *)(UnkObj_A *)obj, arg1);
+        func_09B0A1B0_game_task(obj, arg1);
         break;
     case 4:
-        func_09B0A330_game_task((Unk09AC46B0 *)(UnkObj_A *)obj, arg1);
+        func_09B0A330_game_task(obj, arg1);
         break;
     case 5:
         func_09B0A4B0_game_task(obj);
         break;
     case 6:
-        func_09B0A530_game_task((Unk09AC46B0 *)(UnkObj_A *)obj);
+        func_09B0A530_game_task(obj);
         break;
     case 7:
         break;
     case 8:
-        func_09B0A5E8_game_task((Unk09AC46B0 *)(UnkObj_A *)obj);
+        func_09B0A5E8_game_task(obj);
         break;
     }
 }

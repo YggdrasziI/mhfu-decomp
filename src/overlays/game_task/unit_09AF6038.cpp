@@ -29,17 +29,17 @@ void func_09AF6038_game_task(Unk089BC368 *p) {
     case 0:
         p->unk1D5 += 1;
         p->unk414 = (p->unk322 & 0x7F) + 0x78;
-        func_09AC5228_game_task((UnkObj_A *)p, 0xB, 0, 0);
+        func_09AC5228_game_task(p, 0xB, 0, 0);
         break;
     case 1:
         if (p->unk414 > 0) {
             p->unk414 -= 1;
         }
         if (p->unk6DB != 0 && p->unk414 <= 0) {
-            func_09AF4288_game_task((Unk09AC46B0 *)(char *)p);
+            func_09AF4288_game_task(p);
             break;
         }
-        p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)((char *)p + 0x200), (Vec *)&q->unk10);
+        p->unk464 = func_09AC8AF0_game_task(p, (Vec *)((char *)p + 0x200), (Vec *)&q->unk10);
         p->unk464 = *(u16 *)&p->unk464;
         diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x100;

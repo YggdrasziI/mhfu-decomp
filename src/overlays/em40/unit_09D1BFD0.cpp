@@ -109,7 +109,7 @@ void func_09D1BFD0_em40(Unk089BB798 *s, u16 a1, u8 a2) {
                         func_09AD9508(s);
                         break;
                     }
-                    func_09AB9FC8((UnkObj_A *)s, s->unk542, &v0, 0);
+                    func_09AB9FC8(s, s->unk542, &v0, 0);
                     r = ((f32 *)(s->unk668))[s->unk542];
                     if (r <= 1000.0f) {
                         if (v0.y <= s->unk204 + 50.0f) {
@@ -151,7 +151,7 @@ void func_09D1BFD0_em40(Unk089BB798 *s, u16 a1, u8 a2) {
                         func_09AD9508(s);
                         break;
                     }
-                    func_09AB9FC8((UnkObj_A *)s, s->unk542, &v1, 0);
+                    func_09AB9FC8(s, s->unk542, &v1, 0);
                     r = ((f32 *)(s->unk668))[s->unk542];
                     if (r <= 1000.0f) {
                         if (v1.y <= s->unk204 + 50.0f) {
@@ -216,5 +216,5 @@ void func_09D1BFD0_em40(Unk089BB798 *s, u16 a1, u8 a2) {
         func_09AD9508(s);
         break;
     }
-    func_09AC8690((UnkObj_A *)s, 3, a1, a2);
+    func_09AC8690(s, 3, a1, a2);
 }

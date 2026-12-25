@@ -74,10 +74,10 @@ extern "C" void func_09B3D868_game_task(Unk09AC46B0 *p) {
         p->unk613 = 1;
         p->unk2BA = 5;
         p->unk5F7 = 0;
-        func_09ABAEF0_game_task((UnkObj_A *)p);
-        func_09AC5228_game_task((UnkObj_A *)p, 0x16, 0, 0);
-        func_0886AB7C(D_08A62C7C, (UnkObj_A *)p);
-        func_09AD87E8_game_task((UnkObj_A *)p);
+        func_09ABAEF0_game_task(p);
+        func_09AC5228_game_task(p, 0x16, 0, 0);
+        func_0886AB7C(D_08A62C7C, p);
+        func_09AD87E8_game_task(p);
         p->unk523 = 1;
         break;
     case 1:
@@ -87,16 +87,16 @@ extern "C" void func_09B3D868_game_task(Unk09AC46B0 *p) {
         }
         if (func_08864348(14.0f, &p->unk80, 0)) {
             p->unk280 = 0;
-            func_09AC5228_game_task((UnkObj_A *)p, 0x4B, 0, 0);
+            func_09AC5228_game_task(p, 0x4B, 0, 0);
             p->unk1D5 += 1;
         }
         break;
     case 2:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09AC93D8_game_task((UnkObj_A *)p);
+            func_09AC93D8_game_task(p);
             p->unk410 &= ~1;
-            if (((VObj *)(UnkObj_A *)p)->vfunc_54() == 1) {
+            if (((VObj *)p)->vfunc_54() == 1) {
                 p->unk414 = 0x546;
             } else {
                 p->unk414 = 0x708;
@@ -104,11 +104,11 @@ extern "C" void func_09B3D868_game_task(Unk09AC46B0 *p) {
         }
         break;
     case 3:
-        func_09AC9558_game_task((UnkObj_A *)p);
-        if (((VObj *)(UnkObj_A *)p)->vfunc_54() != 0 || func_0886A3AC(D_08A62C7C, (UnkObj_A *)p)) {
+        func_09AC9558_game_task(p);
+        if (((VObj *)p)->vfunc_54() != 0 || func_0886A3AC(D_08A62C7C, p)) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
-                func_09AC9608_game_task((UnkObj_A *)p);
+                func_09AC9608_game_task(p);
                 p->unk414 = 0x96;
             }
         }
@@ -127,7 +127,7 @@ extern "C" void func_09B3D868_game_task(Unk09AC46B0 *p) {
         break;
     case 5:
         if (p->unk6DB != 0) {
-            ((VObj *)(UnkObj_A *)p)->vfunc_88(5, 4, 4);
+            ((VObj *)p)->vfunc_88(5, 4, 4);
         }
         break;
     }

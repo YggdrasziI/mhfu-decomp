@@ -47,23 +47,23 @@ extern "C" void func_09D1F778_em07(Unk09AC46B0 *p) {
         p->unk1D5 = s + 1;
         p->unk410 &= ~2;
         p->unk280 = 1;
-        func_09AC5228((UnkObj_A *)p, 2, 0, 0);
+        func_09AC5228(p, 2, 0, 0);
         break;
     case 1:
-        if ((u8)func_09AD9A10((UnkObj_A *)p, 0x40, 4) == 1) {
+        if ((u8)func_09AD9A10(p, 0x40, 4) == 1) {
             (p->unk1D5)++;
         }
         break;
     case 2:
-        func_09ACD460((UnkObj_A *)p, &buf);
+        func_09ACD460(p, &buf);
         ((Vec *)&p->unk240)->set(buf.x, buf.y, -buf.z, 1.0f);
         ang.x = 0;
         ang.y = p->unk1F4;
         ang.z = 0;
-        func_09AC8CF8((UnkObj_A *)p, (s32 *)&ang);
+        func_09AC8CF8(p, (s32 *)&ang);
         if ((bool) (p->unk80.unk10[0].unk2C & 1) == 0) {
             (p->unk1D5)++;
-            func_09D1EC00_em07((Unk09AC46B0 *)(UnkObj_A *)p);
+            func_09D1EC00_em07(p);
         }
         break;
     }

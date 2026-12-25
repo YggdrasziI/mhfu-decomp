@@ -62,7 +62,7 @@ static inline void effect22(Unk09AC46B0 *p) {
     v.x = 0.0f;
     v.y = 10.0f;
     v.z = 200.0f;
-    func_09ACD390((UnkObj_A *)p, 0x22, &v, 1.6f);
+    func_09ACD390(p, 0x22, &v, 1.6f);
 }
 
 void func_09D1BA68_em21(Unk09AC46B0 *p) {
@@ -101,10 +101,10 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
             func_09B64B68(D_09C18FD0, p, 0x15);
         }
         if (func_08864348(18.0f, &p->unk80, 0) || func_08864348(66.0f, &p->unk80, 0)) {
-            func_09C6F370(4.0f, (UnkObj_A *)p, 0x1a, 0x3);
+            func_09C6F370(4.0f, p, 0x1a, 0x3);
         }
         if (func_08864348(42.0f, &p->unk80, 0) || func_08864348(90.0f, &p->unk80, 0)) {
-            func_09C6F370(4.0f, (UnkObj_A *)p, 0x14, 0x3);
+            func_09C6F370(4.0f, p, 0x14, 0x3);
         }
         break;
     case 0x3ed:
@@ -116,7 +116,7 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
             func_09B64B68(D_09C18FD0, p, 0x6);
         }
         if (flag20(p) && window(p, 2.0f, 78.0f) && (D_089CC438->unk1C & 3) == 0) {
-            func_09C8A430(1.0f, (UnkObj_A *)p, 0x1a, 0x1);
+            func_09C8A430(1.0f, p, 0x1a, 0x1);
         }
         break;
     case 0x3ee:
@@ -128,7 +128,7 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
             func_09B64B68(D_09C18FD0, p, 0x8);
         }
         if (flag20(p) && window(p, 2.0f, 78.0f) && (D_089CC438->unk1C & 3) == 0) {
-            func_09C8A430(1.0f, (UnkObj_A *)p, 0x1a, 0x0);
+            func_09C8A430(1.0f, p, 0x1a, 0x0);
         }
         break;
     case 0x3f2:
@@ -150,7 +150,7 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
         func_09D28390_em21(p, 0x1);
         if (func_08864348(42.0f, &p->unk80, 0) || func_08864348(102.0f, &p->unk80, 0) || func_08864348(156.0f, &p->unk80, 0)) {
             if (p->unk204 <= 1000.0f + p->unk2CC) {
-                func_09C8A430(1.0f, (UnkObj_A *)p, 0x1, 0x0);
+                func_09C8A430(1.0f, p, 0x1, 0x0);
             }
         }
         break;
@@ -188,11 +188,11 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
             func_09B64B68(D_09C18FD0, p, 0xf);
         }
         if (func_08864348(170.0f, &p->unk80, 0)) {
-            func_09C6F370(4.0f, (UnkObj_A *)p, 0x2, 0x6);
+            func_09C6F370(4.0f, p, 0x2, 0x6);
         }
         effect22(p);
         if (func_08864348(170.0f, &p->unk80, 0)) {
-            func_09C6F370(4.0f, (UnkObj_A *)p, 0x2, 0x6);
+            func_09C6F370(4.0f, p, 0x2, 0x6);
         }
         break;
     case 0x413:
@@ -201,7 +201,7 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
             func_09B64B68(D_09C18FD0, p, 0x10);
         }
         if (flag20(p) && window(p, 6.0f, 38.0f) && (D_089CC438->unk1C & 3) == 0) {
-            func_09C8A430(1.0f, (UnkObj_A *)p, 0x1a, 0x1);
+            func_09C8A430(1.0f, p, 0x1a, 0x1);
         }
         break;
     case 0x417:
@@ -213,18 +213,18 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
     case 0x424:
         func_09D28390_em21(p, 0x1);
         if (func_08864348(44.0f, &p->unk80, 0)) {
-            func_09C6F370(1.0f, (UnkObj_A *)p, 0x1b, 0x7);
+            func_09C6F370(1.0f, p, 0x1b, 0x7);
         }
         if (func_08864348(62.0f, &p->unk80, 0)) {
-            func_09C6F370(1.0f, (UnkObj_A *)p, 0x16, 0x7);
+            func_09C6F370(1.0f, p, 0x16, 0x7);
         }
         if (func_08864348(80.0f, &p->unk80, 0)) {
-            func_09C8A430(0.5f, (UnkObj_A *)p, 0x1, 0x80);
+            func_09C8A430(0.5f, p, 0x1, 0x80);
         }
         break;
     case 0x425:
         if (func_08864348(24.0f, &p->unk80, 0)) {
-            func_09C6F370(1.0f, (UnkObj_A *)p, 0x1a, 0x7);
+            func_09C6F370(1.0f, p, 0x1a, 0x7);
         }
         break;
     case 0x426:
@@ -245,19 +245,19 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
     case 0x42c:
         func_09D28390_em21(p, 0x0);
         if (func_08864348(50.0f, &p->unk80, 0)) {
-            func_09C8A430(0.8f, (UnkObj_A *)p, 0x0, 0x0);
+            func_09C8A430(0.8f, p, 0x0, 0x0);
         }
         break;
     case 0x42d:
         func_09D28390_em21(p, 0x1);
         if (func_08864348(26.0f, &p->unk80, 0)) {
-            func_09C8A430(1.0f, (UnkObj_A *)p, 0x12, 0x80);
+            func_09C8A430(1.0f, p, 0x12, 0x80);
         }
         break;
     case 0x42e:
         func_09D28390_em21(p, 0x3);
         if (func_08864348(16.0f, &p->unk80, 0) || func_08864348(66.0f, &p->unk80, 0)) {
-            func_09C6F370(4.0f, (UnkObj_A *)p, 0x2, 0x6);
+            func_09C6F370(4.0f, p, 0x2, 0x6);
         }
         break;
     case 0x42f:
@@ -266,13 +266,13 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
     case 0x432:
         func_09D28390_em21(p, 0x1);
         if (func_08864348(26.0f, &p->unk80, 0)) {
-            func_09C8A430(1.0f, (UnkObj_A *)p, 0x12, 0x81);
+            func_09C8A430(1.0f, p, 0x12, 0x81);
         }
         break;
     case 0x433:
         func_09D28390_em21(p, 0x3);
         if (func_08864348(16.0f, &p->unk80, 0) || func_08864348(66.0f, &p->unk80, 0)) {
-            func_09C6F370(4.0f, (UnkObj_A *)p, 0x2, 0x6);
+            func_09C6F370(4.0f, p, 0x2, 0x6);
         }
         break;
     case 0x434:
@@ -281,16 +281,16 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
     case 0x447:
         func_09D28390_em21(p, 0x1);
         if (func_08864348(10.0f, &p->unk80, 0)) {
-            func_09C8A430(1.0f, (UnkObj_A *)p, 0xb, 0x80);
+            func_09C8A430(1.0f, p, 0xb, 0x80);
         }
         if (flag20(p) && window(p, 4.0f, 60.0f) && (D_089CC438->unk1C & 3) == 0) {
-            func_09C8A430(1.0f, (UnkObj_A *)p, 0x1a, func_088900C4(D_08A631A0, 1) & 1);
+            func_09C8A430(1.0f, p, 0x1a, func_088900C4(D_08A631A0, 1) & 1);
         }
         break;
     case 0x448:
         func_09D28390_em21(p, 0x1);
         if (flag20(p) && (window(p, 12.0f, 24.0f) || window(p, 46.0f, 90.0f)) && (D_089CC438->unk1C & 3) == 0) {
-            func_09C8A430(1.0f, (UnkObj_A *)p, 0x1a, func_088900C4(D_08A631A0, 1) & 1);
+            func_09C8A430(1.0f, p, 0x1a, func_088900C4(D_08A631A0, 1) & 1);
         }
         break;
     case 0x449:
@@ -363,7 +363,7 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
     case 0x461:
         func_09D28390_em21(p, 0x0);
         if (func_08864348(10.0f, &p->unk80, 0)) {
-            func_09C8A430(0.7f, (UnkObj_A *)p, 0x0, 0x89);
+            func_09C8A430(0.7f, p, 0x0, 0x89);
         }
         break;
     case 0x462:
@@ -372,10 +372,10 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
             func_09B64B68(D_09C18FD0, p, 0x17);
         }
         if (func_08864348(24.0f, &p->unk80, 0) || func_08864348(42.0f, &p->unk80, 0) || func_08864348(62.0f, &p->unk80, 0) || func_08864348(82.0f, &p->unk80, 0)) {
-            func_09C6F370(8.0f + 0.0005f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF), (UnkObj_A *)p, 0x6, 0x3);
+            func_09C6F370(8.0f + 0.0005f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF), p, 0x6, 0x3);
         }
         if (func_08864348(10.0f, &p->unk80, 0) || func_08864348(32.0f, &p->unk80, 0) || func_08864348(52.0f, &p->unk80, 0) || func_08864348(74.0f, &p->unk80, 0)) {
-            func_09C6F370(8.0f + 0.0005f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF), (UnkObj_A *)p, 0xc, 0x3);
+            func_09C6F370(8.0f + 0.0005f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF), p, 0xc, 0x3);
         }
         break;
     case 0x464:
@@ -387,19 +387,19 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
     case 0x467:
         func_09D28390_em21(p, 0x0);
         if (func_08864348(50.0f, &p->unk80, 0)) {
-            func_09C8A430(0.8f, (UnkObj_A *)p, 0x0, 0x0);
+            func_09C8A430(0.8f, p, 0x0, 0x0);
         }
         break;
     case 0x468:
         func_09D28390_em21(p, 0x3);
         if (func_08864348(42.0f, &p->unk80, 0)) {
-            func_09C6F370(4.0f, (UnkObj_A *)p, 0x2, 0x6);
+            func_09C6F370(4.0f, p, 0x2, 0x6);
         }
         break;
     case 0x469:
         func_09D28390_em21(p, 0x3);
         if (func_08864348(42.0f, &p->unk80, 0)) {
-            func_09C6F370(4.0f, (UnkObj_A *)p, 0x2, 0x6);
+            func_09C6F370(4.0f, p, 0x2, 0x6);
         }
         break;
     case 0x46a:
@@ -414,7 +414,7 @@ void func_09D1BA68_em21(Unk09AC46B0 *p) {
     case 0x46d:
         func_09D28390_em21(p, 0x0);
         if (func_08864348(6.0f, &p->unk80, 0) || func_08864348(10.0f, &p->unk80, 0)) {
-            func_09C6F370(7.0f, (UnkObj_A *)p, 0x2, 0x3);
+            func_09C6F370(7.0f, p, 0x2, 0x3);
         }
         break;
     case 0x46e:

@@ -60,7 +60,7 @@ void func_09D1B4A8_em83(Unk089BB4A4 *a0, s16 a1) {
             }
             break;
         case 4:
-            if (a0->unk2E4 <= (s16)(a0->unk41E * func_09AD84C0((UnkObj_A *)a0))) {
+            if (a0->unk2E4 <= (s16)(a0->unk41E * func_09AD84C0(a0))) {
                 if (*(s8 *)&w->unk7A > 0) {
                     (*(s8 *)&w->unk7A)--;
                 }

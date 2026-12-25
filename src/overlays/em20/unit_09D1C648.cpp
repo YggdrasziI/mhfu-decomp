@@ -81,7 +81,7 @@ void func_09D1C648_em20(Unk089BBA8C *p) {
     e.v18 = p->unk29A;
     e.v1A = 1;
     e.v1C = 0;
-    func_08865F24((UnkObj_A *)p, &pos, 2);
+    func_08865F24(p, &pos, 2);
     pos.y = p->unk2CC;
     s->unk39 = func_0886CC24(D_08A62C7C, &e, &pos);
 }

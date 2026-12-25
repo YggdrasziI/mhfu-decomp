@@ -16,11 +16,11 @@ typedef unsigned char u8;
 extern "C" u8 func_08865BAC(UnkObj_A *);
 
 extern "C" bool func_09B32860_game_task(Unk09AC46B0 *p) {
-    if (func_08865BAC((UnkObj_A *)p) == 0) {
+    if (func_08865BAC(p) == 0) {
         return false;
     }
     if (p->unk613 == 1) {
-        if (((Unk09AC46B0 *)(char *)p)->vfunc_DC(1) == 0) {
+        if ((p)->vfunc_DC(1) == 0) {
             return true;
         }
     }

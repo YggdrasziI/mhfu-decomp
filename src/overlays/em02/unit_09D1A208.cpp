@@ -63,19 +63,19 @@ void func_09D1A208_em02(Unk089BE6B0 *p) {
         p->unk41E = r;
     } else {
         func_088727CC(D_08A62C7C, p);
-        if ((u8)func_09AD7708((UnkObj_A *)p, 2) == 1) {
+        if ((u8)func_09AD7708(p, 2) == 1) {
             p->unk57C[5].unk6 = 1;
         }
-        if ((u8)func_09AD7708((UnkObj_A *)p, 1) == 1) {
+        if ((u8)func_09AD7708(p, 1) == 1) {
             p->unk57C[5].unk6 = 2;
         }
-        if ((u8)func_09AD7708((UnkObj_A *)p, 0) == 1) {
+        if ((u8)func_09AD7708(p, 0) == 1) {
             p->unk57C[5].unk6 = 3;
         }
-        if ((u8)func_09AD7708((UnkObj_A *)p, 3) == 1) {
+        if ((u8)func_09AD7708(p, 3) == 1) {
             p->unk57C[7].unk6 = 5;
         }
-        if ((u8)func_09AD7708((UnkObj_A *)p, 4) == 1) {
+        if ((u8)func_09AD7708(p, 4) == 1) {
             p->unk57C[0].unk6 = 1;
         }
     }
@@ -85,7 +85,7 @@ void func_09D1A208_em02(Unk089BE6B0 *p) {
     p->unk4B9 = 1;
     func_09AC8EE0(p, 1, 0, 0);
     p->unk280 = 0;
-    ((Obj *)(UnkObj_A *)p)->vfunc_88(0, 1, 0);
+    ((Obj *)p)->vfunc_88(0, 1, 0);
     q->unk6F = -1;
 }
 }

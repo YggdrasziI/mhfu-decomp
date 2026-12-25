@@ -16,7 +16,7 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern "C" void func_09B585A0_game_task(Unk09AC46B0 *o) {
-    Unk09AC46B0 *p = (Unk09AC46B0 *)o;
+    Unk09AC46B0 *p = o;
     p->unk4B0 = 1.0f;
     p->unk280 = 2;
     p->unk410 &= ~2;

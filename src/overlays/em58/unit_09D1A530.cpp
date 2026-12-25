@@ -39,7 +39,7 @@ u8 func_09D1A530_em58(Unk089BEF04 *p) {
         s->unk10 = 0;
         s->unk14 = p->unk1F4;
         s->unk18 = 0;
-        func_09AC8DE0((UnkObj_A *)p, (char *)&s->unk10);
+        func_09AC8DE0(p, (char *)&s->unk10);
     }
     return r;
 }

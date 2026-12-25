@@ -37,6 +37,6 @@ void func_09D2EA18_em54(Unk089BECA0 *o, s32 frame, u32 idx, s32 kind) {
                 break;
             }
         }
-        func_09ACB610((UnkObj_A *)o, idx + base, kind, 0);
+        func_09ACB610(o, idx + base, kind, 0);
     }
 }

@@ -40,8 +40,8 @@ void func_09ADCBC8_game_task(Unk089BC074 *o)
     case 0:
         (o->unk1D5)++;
         o->unk280 = 0;
-        func_09AC5228_game_task((UnkObj_A *)o, 0x14, 0, 0);
-        func_08865E40((UnkObj_A *)o);
+        func_09AC5228_game_task(o, 0x14, 0, 0);
+        func_08865E40(o);
         o->unk244 = 75.0f;
         o->unk254 = -10.0f;
         o->unk248 = 50.0f;
@@ -53,12 +53,12 @@ void func_09ADCBC8_game_task(Unk089BC074 *o)
             o->unk280 = 2;
             s->unk14 = o->unk1F4;
             flag = 1;
-            func_09AC8DE0_game_task((UnkObj_A *)o, (char *)&s->unk10);
+            func_09AC8DE0_game_task(o, (char *)&s->unk10);
         }
         if (func_08864408(36.0f, &o->unk80, 0)) {
             o->unk4B0 = 0.0f;
         }
-        func_09C3F640(D_09D1A060, (UnkObj_A *)o, (Vec *)((char *)o + 0x200), (float *)((char *)o + 0x2CC));
+        func_09C3F640(D_09D1A060, o, (Vec *)((char *)o + 0x200), (float *)((char *)o + 0x2CC));
         if (flag && o->unk204 <= o->unk2CC) {
             (o->unk1D5)++;
             o->unk280 = 0;
@@ -69,13 +69,13 @@ void func_09ADCBC8_game_task(Unk089BC074 *o)
     case 2:
         if (func_08864408(44.0f, &o->unk80, 0)) {
             (o->unk1D5)++;
-            func_09AC5228_game_task((UnkObj_A *)o, 0xE, 4, 10);
+            func_09AC5228_game_task(o, 0xE, 4, 10);
         }
         break;
     case 3:
         if (is_busy(o)) break;
         (o->unk1D5)++;
-        func_09ADC010_game_task((Unk09AC46B0 *)(char *)o);
+        func_09ADC010_game_task(o);
         break;
     }
 }

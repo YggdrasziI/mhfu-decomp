@@ -132,7 +132,7 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
             *(u8 *)(p + 0x120C) = col + row * cols;
         } else if ((u16)pad & 0x4000) {
             if (id != 0 && *(s8 *)(p + 0x1210) < 0) {
-                switch (func_088D72A4((UnkObj_A *)(char *)obj, id, *(s16 *)ENT(0x392), 0)) {
+                switch (func_088D72A4(obj, id, *(s16 *)ENT(0x392), 0)) {
                 case 0:
                 case 1:
                     func_08858F1C(D_089CC438, *(u16 *)ENT(0x390));
@@ -275,7 +275,7 @@ extern "C" s32 func_08823E18(char *p, s32 arg1) {
         *(u8 *)(p + 0x120A) = 6;
         return 1;
     case 6:
-        func_088D8900((UnkObj_A *)(char *)obj);
+        func_088D8900(obj);
         return 0;
     default:
         return 0;

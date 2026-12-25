@@ -66,20 +66,20 @@ void func_09D20C20_em02(Unk089BE6B0 *o) {
         o->unk410 &= ~2;
         o->unk280 = 2;
         p->unk54 = 0x100;
-        func_09AC5228((UnkObj_A *)o, 10, 0, 0);
+        func_09AC5228(o, 10, 0, 0);
         p->unk18 = 0;
         p->unk40 = 0;
         p->unk48 = 0;
         break;
     case 1:
         func_09D1F000_em02(o, 1);
-        p->unk44 = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk5D0);
-        func_09ACF980((UnkObj_A *)o, (char *)&p->unk40, 0.0f, 0.0f);
-        func_09AC8CF8((UnkObj_A *)o, (char *)&p->unk40);
+        p->unk44 = func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0);
+        func_09ACF980(o, (char *)&p->unk40, 0.0f, 0.0f);
+        func_09AC8CF8(o, (char *)&p->unk40);
         d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
         if (--o->unk414 <= 0 || d <= 100.0f * o->unk248) {
             o->unk1D5 += 1;
-            func_09D1FAA0_em02((Unk09AC46B0 *)(UnkObj_A *)o, 0);
+            func_09D1FAA0_em02(o, 0);
         }
         break;
     case 2:

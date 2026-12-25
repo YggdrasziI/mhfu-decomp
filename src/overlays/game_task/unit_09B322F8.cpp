@@ -77,7 +77,7 @@ void func_09B322F8_game_task(Unk089BCC44 *o) {
             col[2] = 0x5A;
         } else if (k == 0x33 || k == 0x54) {
             hp = o->unk2E4;
-            if (hp > (s16)(o->unk41E * func_09AD84C0_game_task((UnkObj_A *)o))) {
+            if (hp > (s16)(o->unk41E * func_09AD84C0_game_task(o))) {
                 col[0] = 0x73;
                 col[1] = 0xEB;
                 col[2] = 0xFF;

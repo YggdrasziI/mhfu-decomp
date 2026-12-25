@@ -32,8 +32,8 @@ void func_09D24928_em17(Unk089BBB88 *o) {
         o->unk1D5++;
         o->unk280 = 2;
         o->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)o);
-        func_09AC5228((UnkObj_A *)o, 0x4D, 0, 0);
+        func_09ABAEF0(o);
+        func_09AC5228(o, 0x4D, 0, 0);
         if (o->unk244 > -50.0f) {
             o->unk244 = -50.0f;
         }
@@ -42,26 +42,26 @@ void func_09D24928_em17(Unk089BBB88 *o) {
         sub->unk48 = 0;
         break;
     case 1:
-        func_09AC8DE0((UnkObj_A *)o, &sub->unk40);
+        func_09AC8DE0(o, &sub->unk40);
         if (o->unk204 <= o->unk2CC) {
             o->unk1D5++;
             o->unk204 = o->unk2CC;
             o->unk280 = 0;
-            func_09AC5228((UnkObj_A *)o, 0x4E, 0, 0);
-            func_08865E40((UnkObj_A *)o);
+            func_09AC5228(o, 0x4E, 0, 0);
+            func_08865E40(o);
         }
         break;
     case 2:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
-            func_09AC5228((UnkObj_A *)o, 0x76, 6, 0);
+            func_09AC5228(o, 0x76, 6, 0);
         }
         break;
     case 3:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5++;
-            func_09D1E7B8_em17((Unk09AC46B0 *)(UnkObj_A *)o);
-            func_08865E40((UnkObj_A *)o);
+            func_09D1E7B8_em17(o);
+            func_08865E40(o);
         }
         break;
     }

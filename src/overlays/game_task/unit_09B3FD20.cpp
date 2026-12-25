@@ -101,7 +101,7 @@ void func_09B3FD20_game_task(Unk089BCC44 *o) {
                 o->unk504 = 0;
             }
         }
-        func_09B31A10_game_task((Unk09AC46B0 *)o, 0, 0);
+        func_09B31A10_game_task(o, 0, 0);
         break;
     }
     o->unk4C0 = 2;

@@ -138,7 +138,7 @@ void func_09D21560_em21(Unk089BB990 *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         func_09D1E460_em21(p, 4, 0);
-        func_09AC5228((UnkObj_A *)p, 0x84, 0, 0);
+        func_09AC5228(p, 0x84, 0, 0);
         p->unk638 |= 0x40;
         p->unk636 = p->unk542;
         p->unk523 = 1;
@@ -158,8 +158,8 @@ void func_09D21560_em21(Unk089BB990 *p) {
         p->unk5D0 = t->unk200 + res.x;
         p->unk5D4 = t->unk204 + res.y;
         p->unk5D8 = t->unk208 + res.z;
-        func_08865E40((UnkObj_A *)p);
-        p->unk1F4 = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
+        func_08865E40(p);
+        p->unk1F4 = func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0);
         p->unk244 = (p->unk5D4 - p->unk204) / (f32)p->unk414;
         vec_copy(&ta, (Vec *)&p->unk200);
         vec_copy(&tb, (Vec *)&p->unk5D0);
@@ -176,7 +176,7 @@ void func_09D21560_em21(Unk089BB990 *p) {
         break;
     case 1:
         q->unk24 = p->unk1F4;
-        func_09AC8CF8((UnkObj_A *)p, (char *)&q->unk20);
+        func_09AC8CF8(p, (char *)&q->unk20);
         if (p->unk414 == 0x3C || p->unk414 == 0x78 ||
             p->unk414 == 0xB4 || p->unk414 == 0xF0 ||
             p->unk414 == 0x12C) {
@@ -184,12 +184,12 @@ void func_09D21560_em21(Unk089BB990 *p) {
         }
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            ((VObj *)(UnkObj_A *)p)->vfunc_88(4, 0xF, 3);
+            ((VObj *)p)->vfunc_88(4, 0xF, 3);
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
-            ((VObj *)(UnkObj_A *)p)->vfunc_88(4, 0xF, 3);
+            ((VObj *)p)->vfunc_88(4, 0xF, 3);
         }
         break;
     }

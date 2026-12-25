@@ -221,7 +221,7 @@ extern "C" void func_09A75EA0_lobby_task(Unk09A0FDC4 *arg0) {
 
             func_08813558(D_089CBBE4, 1);
             D_08A62D8C->unk562465 = 0;
-            func_09AAF0B0_lobby_task((UnkObj_A *)(char *)obj, 0, 0, 0);
+            func_09AAF0B0_lobby_task(obj, 0, 0, 0);
             func_09ADC3C8_lobby_task(D_09B23A98_lobby_task);
             func_0884FAC4(D_089CC438, 0x61);
             list = D_09A4F060->unk0;

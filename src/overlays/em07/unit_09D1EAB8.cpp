@@ -46,7 +46,7 @@ void func_09D1EAB8_em07(Unk089BE7F0 *p) {
     for (i = 0, k = D_09D24900_em07; i < 3; i++, k++) {
         s8 *slot = &sub->unk16[i];
         if (*slot != -1) {
-            func_08865F24((UnkObj_A *)p, &v, k->key);
+            func_08865F24(p, &v, k->key);
             v.y = p->unk2CC;
             func_0886CE4C(D_08A62C7C, *slot, &v);
             if (func_0886CDF8(D_08A62C7C, *slot) <= 0) {

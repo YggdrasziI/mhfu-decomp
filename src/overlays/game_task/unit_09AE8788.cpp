@@ -95,7 +95,7 @@ void func_09AE8788_game_task(Unk089BC26C *p, s32 next, u8 arg2) {
     case 4:
     case 5:
     case 27:
-        func_09AD9860_game_task((UnkObj_A *)p, 1000.0f, 500.0f, 0);
+        func_09AD9860_game_task(p, 1000.0f, 500.0f, 0);
         if (mode == 27) {
             p->unk523 = 1;
             p->unk4B4 = 5;
@@ -114,9 +114,9 @@ void func_09AE8788_game_task(Unk089BC26C *p, s32 next, u8 arg2) {
         p->unk506 = 2;
         p->unk508 = 2;
         func_09AB9070_game_task(p, (Vec *)&p->unk5D0);
-        ang = (u16)(func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4);
+        ang = (u16)(func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4);
         if ((ang >= 0 && ang <= 0x2000) || (ang >= 0xE000 && ang < 0x10000)) {
-            ang = (u16)(func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, &tgt) - p->unk1F4);
+            ang = (u16)(func_09AC8AF0_game_task(p, (Vec *)&p->unk200, &tgt) - p->unk1F4);
             if (!(ang < 0x4000) && ang <= 0xC000 && mode == 10) {
                 next = 11;
             }
@@ -129,5 +129,5 @@ void func_09AE8788_game_task(Unk089BC26C *p, s32 next, u8 arg2) {
         }
         break;
     }
-    func_09AC8690_game_task((UnkObj_A *)p, 2, next, arg2);
+    func_09AC8690_game_task(p, 2, next, arg2);
 }

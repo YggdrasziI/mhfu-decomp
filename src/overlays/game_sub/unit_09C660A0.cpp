@@ -189,7 +189,7 @@ void func_09C660A0_game_sub(Obj *o) {
         case 0:
             if ((s32)((((Unk09AC46B0 *)own)->unk638 & 0x20) != 0) != 0) {
                 if (--o->unk38 <= 0) {
-                    func_09ACB3E0((UnkObj_A *)own, 0x19, D_089AA1C8[own->unk1E8], 0x60,
+                    func_09ACB3E0(own, 0x19, D_089AA1C8[own->unk1E8], 0x60,
                                   (u8)((o->unk20 & 0xFF000000) >> 24), (Vec *)&own->unk200, 1);
                     if ((func_088900C4(D_08A631A0, 1) & 3) == 0) {
                         o->unk29 = 1;
@@ -210,7 +210,7 @@ void func_09C660A0_game_sub(Obj *o) {
                 o->unk38 = (func_088900C4(D_08A631A0, 1) & 0xF) + 4;
                 break;
             }
-            func_08865F24((UnkObj_A *)own, (Vec *)o->unk10, 2);
+            func_08865F24(own, (Vec *)o->unk10, 2);
             vec_copy((Vec *)o->unk10, &((Link *)o->unk44)->pos);
             break;
         case 2:
@@ -219,7 +219,7 @@ void func_09C660A0_game_sub(Obj *o) {
                 o->unk38 = (func_088900C4(D_08A631A0, 1) & 0xF) + 4;
                 break;
             }
-            func_08865F24((UnkObj_A *)own, (Vec *)o->unk10, 0x17);
+            func_08865F24(own, (Vec *)o->unk10, 0x17);
             vec_copy((Vec *)o->unk10, &((Link *)o->unk44)->pos);
             break;
         }
@@ -229,7 +229,7 @@ void func_09C660A0_game_sub(Obj *o) {
         f32 s = sin_vfpu(6.2831855f * (360.0f * (f32)(t << 10) / 65536.0f / 360.0f));
         o->unk3C = 1.0f + 0.1f * s;
         o->unk3C *= own->unk220;
-        func_08865F24((UnkObj_A *)own, (Vec *)o->unk10, 0xD);
+        func_08865F24(own, (Vec *)o->unk10, 0xD);
         vec_copy((Vec *)o->unk10, &((Link *)o->unk44)->pos);
         break;
     }
@@ -265,7 +265,7 @@ void func_09C660A0_game_sub(Obj *o) {
         if ((s32)((own->unk4 & 4) != 0) == 1) {
             return;
         }
-        func_08865F24((UnkObj_A *)own, (Vec *)o->unk10, 2);
+        func_08865F24(own, (Vec *)o->unk10, 2);
         i = 0;
         do {
             if (sub->links[i] != 0) {
@@ -281,7 +281,7 @@ void func_09C660A0_game_sub(Obj *o) {
         case 0:
             if (own->unk324 == 0x3F7 ||
                 (own->unk324 == 0x3F6 && (u8)func_08864408(&own->unk80, 0, 32.0f) == 0)) {
-                mtx_copy(func_08865F68((UnkObj_A *)own, 0xB), &sub->m);
+                mtx_copy(func_08865F68(own, 0xB), &sub->m);
                 vec_xform(&sub->m, &D_09CE91F0_game_sub[o->unk2B], &v);
                 vec_add(&v, &sub->m.r[3], (Vec *)o->unk10);
             } else {
@@ -318,7 +318,7 @@ void func_09C660A0_game_sub(Obj *o) {
     case 4: {
         Mtx *m;
         o->unk38++;
-        m = func_08865F68((UnkObj_A *)own, 0xB);
+        m = func_08865F68(own, 0xB);
         vec_xform(m, &D_09CE91F0_game_sub[o->unk2B], &v);
         vec_add(&v, &m->r[3], (Vec *)o->unk10);
         vec_copy((Vec *)o->unk10, &((Link *)o->unk44)->pos);

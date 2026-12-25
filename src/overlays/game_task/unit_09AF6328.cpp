@@ -53,7 +53,7 @@ extern "C" void func_09AF6328_game_task(Unk09AC46B0 *obj)
     switch (s) {
     case 0:
         o->unk1D5 = s + 1;
-        func_09AC5228_game_task((UnkObj_A *)o, 0x15, 0, 0);
+        func_09AC5228_game_task(o, 0x15, 0, 0);
         break;
     case 1:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
@@ -68,23 +68,23 @@ extern "C" void func_09AF6328_game_task(Unk09AC46B0 *obj)
         o->unk254 = -1.0f;
         o->unk254 = -3.0f;
         o->unk258 = 0.0f;
-        func_09AC5228_game_task((UnkObj_A *)o, 0x16, 0, 0);
-        func_09B63140_game_task(D_09C18FD0_game_task, (UnkObj_A *)o, 1);
+        func_09AC5228_game_task(o, 0x16, 0, 0);
+        func_09B63140_game_task(D_09C18FD0_game_task, o, 1);
         o->unk1D6 = 0;
         break;
     case 2:
-        func_08865E94((UnkObj_A *)o);
+        func_08865E94(o);
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
         if (o->unk204 - 50.0f <= o->unk2CC) {
             if (o->unk33D == 0) {
                 (o->unk1D5)++;
-                func_09AC5228_game_task((UnkObj_A *)o, 0x18, 0, 0);
+                func_09AC5228_game_task(o, 0x18, 0, 0);
                 o->unk244 *= 0.5f;
                 o->unk254 = -0.5f;
                 o->unk1D7 = 0;
             } else {
                 (o->unk1D5)++;
-                func_09AC5228_game_task((UnkObj_A *)o, 0x17, 0, 0);
+                func_09AC5228_game_task(o, 0x17, 0, 0);
                 o->unk1D7 = 1;
             }
         }
@@ -95,7 +95,7 @@ extern "C" void func_09AF6328_game_task(Unk09AC46B0 *obj)
                 o->unk204 = o->unk2CC;
                 o->unk280 = 0;
             } else {
-                func_08865E94((UnkObj_A *)o);
+                func_08865E94(o);
             }
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) != 0) break;
@@ -103,7 +103,7 @@ extern "C" void func_09AF6328_game_task(Unk09AC46B0 *obj)
         o->unk280 = 0;
         if (o->unk1D7 != 0) {
             o->unk1D7 = 0;
-            func_09AF4288_game_task((Unk09AC46B0 *)o);
+            func_09AF4288_game_task(o);
         } else {
             obj->vfunc_88(0, 3, 4);
         }

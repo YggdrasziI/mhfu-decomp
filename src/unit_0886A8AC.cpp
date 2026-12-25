@@ -95,7 +95,7 @@ s32 func_0886A8AC(Unk08A62C7C *arg0, Unk09AC46B0 *arg1) {
     char *p;
     u16 lim;
 
-    p = func_0886DD3C(arg0, (UnkObj_A *)arg1);
+    p = func_0886DD3C(arg0, arg1);
     if (p != 0) {
     if (*(s16 *)(p + 0x2E) & 1) {
         return 0;
@@ -107,7 +107,7 @@ s32 func_0886A8AC(Unk08A62C7C *arg0, Unk09AC46B0 *arg1) {
         if (lim < arg1->unk274) {
             arg1->unk274 = lim;
         }
-        arg1->unk5F4 = func_09ACBF40((UnkObj_A *)arg1);
+        arg1->unk5F4 = func_09ACBF40(arg1);
         if (!(arg0->unk28 & 0x8000)) {
             arg1->unk4BC = func_08872CC0(arg0, arg1->unk4BC, 1);
         }
@@ -128,7 +128,7 @@ s32 func_0886A8AC(Unk08A62C7C *arg0, Unk09AC46B0 *arg1) {
     }
     arg1->unk29A = *(u16 *)(p + 0x8);
     ((VF4 *)(char *)arg1)->vfunc_F4();
-    func_09AC7668((UnkObj_A *)arg1);
+    func_09AC7668(arg1);
     return *(s8 *)(p + 0x4);
     }
     return 0;

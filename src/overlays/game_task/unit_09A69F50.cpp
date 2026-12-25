@@ -27,42 +27,42 @@ void func_09A69F50_game_task(Unk09A652A0 *o) {
     s16 n;
 
     if ((s32)(o->unk1E6 == D_089CC438->unk28) != 0) {
-        if (func_09A6A708_game_task((UnkObj_A *)o) == 1) {
+        if (func_09A6A708_game_task(o) == 1) {
             return;
         }
         k = D_09A4F060->unk0->vfunc_28()->unk3C;
         n = 0;
-        if ((u32)(k - 3) < 2 && o->unk626 == 0 && func_088D6A1C((UnkObj_A *)o, 0x7F) == 0 &&
-            (u8)func_088DAE98((UnkObj_A *)o, 0x80) == 0) {
+        if ((u32)(k - 3) < 2 && o->unk626 == 0 && func_088D6A1C(o, 0x7F) == 0 &&
+            (u8)func_088DAE98(o, 0x80) == 0) {
             if (k == 3) {
-                if (func_088D6A1C((UnkObj_A *)o, 0x7E) == 0) {
-                    if (func_088D6A1C((UnkObj_A *)o, 0x80) == 1) {
+                if (func_088D6A1C(o, 0x7E) == 0) {
+                    if (func_088D6A1C(o, 0x80) == 1) {
                         n = 3;
-                    } else if (func_088D6A1C((UnkObj_A *)o, 0x81) == 1) {
+                    } else if (func_088D6A1C(o, 0x81) == 1) {
                         n = 4;
                     } else {
                         n = 2;
                     }
                 }
             } else {
-                if (func_088D6A1C((UnkObj_A *)o, 0x7E) == 1) {
+                if (func_088D6A1C(o, 0x7E) == 1) {
                     n = 1;
-                } else if (func_088D6A1C((UnkObj_A *)o, 0x80) == 1) {
+                } else if (func_088D6A1C(o, 0x80) == 1) {
                     n = 4;
-                } else if (func_088D6A1C((UnkObj_A *)o, 0x81) == 1) {
+                } else if (func_088D6A1C(o, 0x81) == 1) {
                     n = 6;
                 } else {
                     n = 3;
                 }
             }
         }
-        if (func_088D6A1C((UnkObj_A *)o, 0x47) == 0) {
-            if (func_088D6A1C((UnkObj_A *)o, 0x46) == 0 || (D_089CC438->unk1C & 1)) {
+        if (func_088D6A1C(o, 0x47) == 0) {
+            if (func_088D6A1C(o, 0x46) == 0 || (D_089CC438->unk1C & 1)) {
                 n++;
             }
-            if (func_088D6A1C((UnkObj_A *)o, 0x49) == 1) {
+            if (func_088D6A1C(o, 0x49) == 1) {
                 n++;
-            } else if (func_088D6A1C((UnkObj_A *)o, 0x48) == 1 && !(D_089CC438->unk1C & 1)) {
+            } else if (func_088D6A1C(o, 0x48) == 1 && !(D_089CC438->unk1C & 1)) {
                 n++;
             }
         }

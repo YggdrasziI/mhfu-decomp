@@ -35,7 +35,7 @@ void func_09D1BDA8_em58(Unk089BEF04 *o, s32 mode) {
         case 0:
             o->unk280 = 0;
             if (o->unk326 == 0x3E9) {
-                func_09AC5228((UnkObj_A *)o, 1, 0, 0);
+                func_09AC5228(o, 1, 0, 0);
             }
             break;
         case 2:
@@ -43,11 +43,11 @@ void func_09D1BDA8_em58(Unk089BEF04 *o, s32 mode) {
             /* fallthrough */
         case 1:
             o->unk280 = 2;
-            func_09AC5228((UnkObj_A *)o, 0x16, 0, 0);
+            func_09AC5228(o, 0x16, 0, 0);
             break;
         }
         o->unk410 &= ~2;
-        o->unk76A = func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk5D0);
+        o->unk76A = func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0);
         o->unk414 = 0;
         d = o->unk76A - (u16)o->unk1F4;
         if (d < 0x8000u) {
@@ -86,11 +86,11 @@ void func_09D1BDA8_em58(Unk089BEF04 *o, s32 mode) {
             o->unk1D5 += 1;
             switch (mode) {
             case 0:
-                func_09D1B748_em58((Unk09AC46B0 *)(UnkObj_A *)o);
+                func_09D1B748_em58(o);
                 break;
             case 1:
             case 2:
-                func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)o);
+                func_09D1B788_em58(o);
                 break;
             }
         }

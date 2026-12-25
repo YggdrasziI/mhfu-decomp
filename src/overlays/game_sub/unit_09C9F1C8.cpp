@@ -198,7 +198,7 @@ void func_09C9F1C8_game_sub(Unk09D19760_19030_0 *o) {
         switch (o->unk24) {
         case 0:
             if (o->unk38 % 10 == 0) {
-                func_09ACB3E0((UnkObj_A *)own, 0x42, D_089AA1C8[own->unk1E8], func_08866284((UnkObj_A *)((UnkObj_A *)o->unkC)),
+                func_09ACB3E0(own, 0x42, D_089AA1C8[own->unk1E8], func_08866284((UnkObj_A *)((UnkObj_A *)o->unkC)),
                               (u8)((o->unk20 & 0xFF000000) >> 24), &v, 3);
             }
             break;

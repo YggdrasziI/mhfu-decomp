@@ -15,12 +15,12 @@ extern "C" void func_09D1A870_em33(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
-        func_09AC5228((UnkObj_A *)p, 4, 0, 0);
+        func_09AC5228(p, 4, 0, 0);
         break;
     case 1:
         if ((bool) (p->unk80.unk10[0].unk2C & 1) == 0) {
             (p->unk1D5)++;
-            func_09D1E330_em33((Unk09AC46B0 *)(UnkObj_A *)p);
+            func_09D1E330_em33(p);
         }
         break;
     }

@@ -33,7 +33,7 @@ void func_09D1A8E0_em55(Unk089BEE08 *p, s32 a1, u8 a2) {
         q->unk29[1] = 0;
         q->unk29[2] = 0;
         q->unk29[3] = 0;
-        func_09AD7F48((UnkObj_A *)p, 1);
+        func_09AD7F48(p, 1);
         break;
     case 9:
     case 10:
@@ -54,5 +54,5 @@ void func_09D1A8E0_em55(Unk089BEE08 *p, s32 a1, u8 a2) {
         q->unk29[k - 17] = 2;
         break;
     }
-    func_09AC8690((UnkObj_A *)p, 4, a1, a2);
+    func_09AC8690(p, 4, a1, a2);
 }

@@ -18,12 +18,12 @@ extern "C" void func_09B5A078_game_task(Unk09AC46B0 *o) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 2;
-        func_09ABAEF0_game_task((UnkObj_A *)o);
-        func_09AC5228_game_task((UnkObj_A *)o, 0x12, 0, 0);
+        func_09ABAEF0_game_task(o);
+        func_09AC5228_game_task(o, 0x12, 0, 0);
         break;
     case 1:
         if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
-            func_09B585A0_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
+            func_09B585A0_game_task(o);
         }
         break;
     }

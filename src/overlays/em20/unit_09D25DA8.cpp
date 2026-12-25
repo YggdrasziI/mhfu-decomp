@@ -27,19 +27,19 @@ void func_09D25DA8_em20(Unk089BBA8C *self) {
         self->unk1D5 += 1;
         self->unk280 = 2;
         self->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)self, 0x4D, 0, 0);
+        func_09AC5228(self, 0x4D, 0, 0);
         if (self->unk244 > -50.0f) {
             self->unk244 = -50.0f;
         }
-        func_09ABAEF0((UnkObj_A *)self);
+        func_09ABAEF0(self);
         break;
     case 1:
         if (func_08864348(&self->unk80, 0, 14.0f)) {
             self->unk1D5 += 1;
-            func_09D1C5D8_em20((Unk09AC46B0 *)(UnkObj_A *)self, 1);
+            func_09D1C5D8_em20(self, 1);
             self->unk244 = 0.0f;
         }
-        func_09AC8CF8((UnkObj_A *)self, (char *)&p->unk10);
+        func_09AC8CF8(self, (char *)&p->unk10);
         break;
     }
 }

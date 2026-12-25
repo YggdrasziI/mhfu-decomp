@@ -59,8 +59,8 @@ extern "C" void func_09A74C28_lobby_task(Unk09A0FDC4 *arg0) {
             UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
             if (pl != 0) {
-                func_088DA940((UnkObj_A *)(char *)pl, &D_09B03870_lobby_task[D_09B22D70_lobby_task->unk0 - 0x2F]);
-                func_09AAF0B0_lobby_task((UnkObj_A *)(char *)pl, 0, 0, 0);
+                func_088DA940(pl, &D_09B03870_lobby_task[D_09B22D70_lobby_task->unk0 - 0x2F]);
+                func_09AAF0B0_lobby_task(pl, 0, 0, 0);
                 *(s32 *)((char *)pl + 0x2F4) = 0;
             }
             func_0884D790(D_089CC01C, 8, 0);

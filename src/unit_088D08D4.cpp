@@ -248,7 +248,7 @@ void func_088D08D4(Unk088CE05C *arg0, u8 arg1, s32 arg2, u8 arg3) {
             break;
         case 0x1A:
             if (arg3 & 0x10) {
-                k = func_088D1BA8((UnkObj_A *)arg0);
+                k = func_088D1BA8(arg0);
                 f = 0.5f * (1.0f + sin_vfpu(TO_RAD(D_089CC438->unk1C << 14)));
                 tbl = D_089AF9C8[k];
                 amp = tbl[1];

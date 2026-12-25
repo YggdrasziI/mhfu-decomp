@@ -65,7 +65,7 @@ void func_09D1C918_em58(Unk089BEF04 *p, s32 arg1) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 2;
-        func_09AC5228((UnkObj_A *)p, 5, 0, 0);
+        func_09AC5228(p, 5, 0, 0);
         func_09D1A200_em58(p, 4);
         if (arg1 != 0) {
             s->unk48 = 1;
@@ -75,7 +75,7 @@ void func_09D1C918_em58(Unk089BEF04 *p, s32 arg1) {
         func_09D1A530_em58(p);
         if (dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0) < 500.0f) {
             p->unk1D5 += 1;
-            func_09D1B788_em58((Unk09AC46B0 *)(UnkObj_A *)p);
+            func_09D1B788_em58(p);
         }
         break;
     }

@@ -79,7 +79,7 @@ void func_09B4EE60_game_task(Unk089BCD40 *o) {
             o->unk1D5 = o->unk1D5 + 1;
             o->unk248 = 0.0f;
             o->unk244 = 0.0f;
-            func_09B4E768_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
+            func_09B4E768_game_task(o);
             return;
         }
         break;
@@ -90,6 +90,6 @@ void func_09B4EE60_game_task(Unk089BCD40 *o) {
         o->unk244 = 0.0f;
         o->unk258 = 0.0f;
         o->unk248 = 0.0f;
-        func_09B4E740_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
+        func_09B4E740_game_task(o);
     }
 }

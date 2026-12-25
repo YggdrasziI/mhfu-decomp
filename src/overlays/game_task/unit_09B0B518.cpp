@@ -28,7 +28,7 @@ void func_09B0B518_game_task(Unk089BC65C *p, Unk089BC65C_790 *arg1) {
         p->unk414 = p->unk414 - 1;
         p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 100.0f));
         if (p->unk414 <= 0) {
-            func_09B07318_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
+            func_09B07318_game_task(p);
         }
         break;
     }

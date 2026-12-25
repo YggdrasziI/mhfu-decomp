@@ -58,7 +58,7 @@ void func_09D1DE08_em59(Unk089BF0D8 *p) {
     q->unk5C = 0xFFFF;
     q->unk5E = 900;
     q->unk13 = 2;
-    if ((u8)func_09AD7708((UnkObj_A *)p, 1) == 0) {
+    if ((u8)func_09AD7708(p, 1) == 0) {
         p->unk300 = 1;
         p->unk638 &= ~0x4000;
     } else {

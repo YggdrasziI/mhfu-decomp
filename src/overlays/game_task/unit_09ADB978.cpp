@@ -20,7 +20,7 @@ extern "C" void func_09ADB978_game_task(Unk09AC46B0 *p) {
     case 1:
         if ((bool) (p->unk80.unk10[0].unk2C & 1) == 0) {
             (p->unk1D5)++;
-            func_09ADC010_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
+            func_09ADC010_game_task(p);
         }
         break;
     }

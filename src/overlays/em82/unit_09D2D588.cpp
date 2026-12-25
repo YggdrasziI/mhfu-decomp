@@ -25,7 +25,7 @@ void func_09D2D588_em82(Unk089BB5A0 *p);
 void func_09D2D588_em82(Unk089BB5A0 *p) {
     Unk089BB5A0_790 *s = &p->unk790;
 
-    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
+    if ((u8)func_08865BAC(p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     if (s->unk30 == 0) {

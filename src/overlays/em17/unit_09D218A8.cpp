@@ -39,23 +39,23 @@ void func_09D218A8_em17(Unk089BBB88 *p) {
         p->unk410 &= ~2;
         p->unk280 = 2;
         q->unk54 = 0x100;
-        func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
+        func_09AC5228(p, 0xF, 0, 0);
         q->unk18 = 0;
         break;
     case 1:
         func_09D1E1C8_em17(p, 1);
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            ((Obj *)(UnkObj_A *)p)->vfunc_88(2, 1, 1);
+            ((Obj *)p)->vfunc_88(2, 1, 1);
         }
-        func_09AD9B50((UnkObj_A *)p, (u16)q->unk54, 1);
+        func_09AD9B50(p, (u16)q->unk54, 1);
         if (p->unk414 == 0x12C) {
             func_09D1E7F8_em17(p);
         }
         break;
     case 2:
         func_09D1E1C8_em17(p, 1);
-        func_09AD9B50((UnkObj_A *)p, (u16)q->unk54, 1);
+        func_09AD9B50(p, (u16)q->unk54, 1);
         break;
     }
     if (p->unk204 < p->unk2CC) {

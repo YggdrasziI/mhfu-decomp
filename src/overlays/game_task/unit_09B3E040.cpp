@@ -31,19 +31,19 @@ void func_09B3E040_game_task(Unk09AC46B0 *o) {
     o->unk2BA = 10;
     switch (o->unk299) {
     case 0:
-        func_09B3D328_game_task((Unk09AC46B0 *)o);
+        func_09B3D328_game_task(o);
         break;
     case 1:
-        func_09B3D610_game_task((Unk09AC46B0 *)o);
+        func_09B3D610_game_task(o);
         break;
     case 2:
-        func_09B3D868_game_task((Unk09AC46B0 *)o);
+        func_09B3D868_game_task(o);
         break;
     case 3:
-        func_09B3DB00_game_task((Unk09AC46B0 *)o);
+        func_09B3DB00_game_task(o);
         break;
     case 4:
-        func_09B3DDF8_game_task((Unk09AC46B0 *)o);
+        func_09B3DDF8_game_task(o);
         break;
     }
 }

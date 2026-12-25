@@ -29,7 +29,7 @@ void func_09D206A8_em40(Unk089BB798 *o) {
         o->unk1D5 += 1;
         o->unk410 &= ~2;
         o->unk280 = 2;
-        func_09AC5228((UnkObj_A *)o, 0xF, 0, 0);
+        func_09AC5228(o, 0xF, 0, 0);
         p->unk18 = 0;
         break;
     case 1:

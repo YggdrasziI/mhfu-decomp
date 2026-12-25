@@ -41,7 +41,7 @@ static inline u16 map_id(u8 b) {
 void func_09B3DDF8_game_task(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
-        if (func_0886A58C(D_08A62C7C, (UnkObj_A *)o)) {
+        if (func_0886A58C(D_08A62C7C, o)) {
             if (o->vfunc_54() == 1) {
                 if (o->unk1E8 == 0x3D && o->unk492 == 1) {
                     o->unk280 = 0;

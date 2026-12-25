@@ -76,27 +76,27 @@ extern "C" void func_09D28AD0_em82(Unk09AC46B0 *p) {
     u8 st;
     Vec3 v;
 
-    func_09AD8708((UnkObj_A *)p, 0);
+    func_09AD8708(p, 0);
     st = p->unk1D5;
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
         p->unk1D6 = 0;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x61, 0, 0);
-        func_09AC73B0((UnkObj_A *)p, 1);
+        func_09AC5228(p, 0x61, 0, 0);
+        func_09AC73B0(p, 1);
         func_09ACC480(p);
-        func_09AD86F8((UnkObj_A *)p);
+        func_09AD86F8(p);
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_0886AD58(D_08A62C7C, (UnkObj_A *)p);
+            func_0886AD58(D_08A62C7C, p);
             p->unk414 = 0x708;
         }
         break;
     case 2:
-        if (func_0886A3AC(D_08A62C7C, (UnkObj_A *)p)) {
+        if (func_0886A3AC(D_08A62C7C, p)) {
             if (--p->unk414 <= 0) {
                 p->unk1D5 += 1;
                 p->unk414 = 0x96;
@@ -109,7 +109,7 @@ extern "C" void func_09D28AD0_em82(Unk09AC46B0 *p) {
         }
         if (p->unk414 <= 0) {
             if (p->unk6DB != 0) {
-                ((VObj *)(UnkObj_A *)p)->vfunc_88(5, 3, 4);
+                ((VObj *)p)->vfunc_88(5, 3, 4);
             }
         } else {
             p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 150.0f));
@@ -120,9 +120,9 @@ extern "C" void func_09D28AD0_em82(Unk09AC46B0 *p) {
         v.x = 0.0f;
         v.y = 10.0f;
         v.z = 140.0f;
-        func_09ACD390((UnkObj_A *)p, 0x22, &v, 1.6f);
+        func_09ACD390(p, 0x22, &v, 1.6f);
         if (++p->unk1D6 % 0x87 == 0) {
-            func_09ACB610((UnkObj_A *)p, 0x57, 0x23, 0);
+            func_09ACB610(p, 0x57, 0x23, 0);
         }
     }
 }

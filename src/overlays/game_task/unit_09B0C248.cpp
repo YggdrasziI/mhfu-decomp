@@ -32,7 +32,7 @@ void func_09B0C248_game_task(Unk089BC65C *o, Unk089BC65C_790 *arg1)
     case 0:
         (o->unk1D5)++;
         o->unk410 &= ~2;
-        func_09AC5228_game_task((UnkObj_A *)o, 4, 0, 0);
+        func_09AC5228_game_task(o, 4, 0, 0);
         func_09B0C520_game_task(o, 3);
         break;
     case 1:
@@ -43,12 +43,12 @@ void func_09B0C248_game_task(Unk089BC65C *o, Unk089BC65C_790 *arg1)
         if (flag && o->unk204 <= o->unk2CC) {
             (o->unk1D5)++;
             o->unk280 = 0;
-            func_09AC5228_game_task((UnkObj_A *)o, 5, 0, 0);
+            func_09AC5228_game_task(o, 5, 0, 0);
         }
         break;
     case 2:
         if (is_busy(o)) break;
-        func_09B0DDC8_game_task((Unk09AC46B0 *)(char *)o);
+        func_09B0DDC8_game_task(o);
         break;
     }
 }

@@ -64,7 +64,7 @@ void func_09AFE698_game_task(Unk089BC560 *p) {
         p->unk228 = 1.0f;
     }
     p->unk270 = p->unk220;
-    func_09AC7668_game_task((UnkObj_A *)p);
+    func_09AC7668_game_task(p);
     p->unk414 = 0;
     p->unk4B5 = 0;
     p->unk4B6 = 1;

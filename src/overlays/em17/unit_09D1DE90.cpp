@@ -55,7 +55,7 @@ void func_09D1DE90_em17(Unk09AC46B0 *o, s32 id, u8 a2) {
         break;
     case 7:
     case 21:
-        func_08865E40((UnkObj_A *)o);
+        func_08865E40(o);
         o->unk248 = 20.0f;
         o->unk414 = (s32)(vec_dist((Vec *)&o->unk200, (Vec *)&o->unk5D0) / o->unk248) * 3;
         break;
@@ -83,7 +83,7 @@ void func_09D1DE90_em17(Unk09AC46B0 *o, s32 id, u8 a2) {
         }
         break;
     }
-    func_09AC8690((UnkObj_A *)o, 2, id, a2);
+    func_09AC8690(o, 2, id, a2);
 }
 
 }

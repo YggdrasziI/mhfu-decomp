@@ -56,7 +56,7 @@ static inline s32 flag(Unk09A652A0 *p, s32 k) {
 
 void func_09BA3D88_game_task(Unk09A652A0 *p) {
     if ((p->unk484 & 0x4000) && p->unk55A >= 0x4B) {
-        if (func_09AA5EB0_game_task((UnkObj_A *)p) > 0) {
+        if (func_09AA5EB0_game_task(p) > 0) {
             func_09A8B478_game_task(p);
         }
         V6C((char *)p, 0, 0x1C, 4);
@@ -92,7 +92,7 @@ void func_09BA3D88_game_task(Unk09A652A0 *p) {
     }
     if ((p->unk67C == 0 || (p->unk67C < p->unk67D && p->unk67C < p->unk646)) &&
         p->unk1120 == 2 && p->unk646 > 0) {
-        func_09A67778_game_task((UnkObj_A *)p, 1, 1, 5);
+        func_09A67778_game_task(p, 1, 1, 5);
     } else if (p->unk1120 == 3 && p->unk564 == 0 && flag(p, 0x1000) == 0) {
         V6C((char *)p, 1, 3, 4);
     }

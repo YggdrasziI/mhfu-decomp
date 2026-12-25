@@ -38,6 +38,6 @@ extern "C" void func_09AB2A90_game_task(Unk09C121B0 *a, Unk09AC46B0 *p) {
     func_09AB2CC8_game_task(a, p, e);
     p->unk5F6 = func_088855D0(D_08A62D8C, p->unk1E8);
     p->unk5F4 = func_09ACBF40_game_task(p);
-    func_09AC4CA8_game_task((Unk09AC46B0 *)p);
+    func_09AC4CA8_game_task(p);
     p->unk4 |= 4;
 }

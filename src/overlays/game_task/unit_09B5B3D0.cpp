@@ -30,7 +30,7 @@ u8 func_09B5B3D0_game_task(Unk089BCF38 *p) {
     }
     s->unk34 += (s16)p->unk80.unk10[0].unk4;
     if (p->unk280 == 2) {
-        func_09AC8DE0_game_task((UnkObj_A *)p, (char *)p + 0x1F0);
+        func_09AC8DE0_game_task(p, (char *)p + 0x1F0);
     }
     return r;
 }

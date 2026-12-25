@@ -53,7 +53,7 @@ void func_09B340D0_game_task(Unk089BCC44 *p, u8 mode) {
         (p->unk1D5)++;
         p->unk280 = 0;
         p->unk5F7 = 0;
-        func_09AC5228_game_task((UnkObj_A *)p, 0x34, 0, 0);
+        func_09AC5228_game_task(p, 0x34, 0, 0);
         break;
     case 1:
         switch (mode) {
@@ -90,7 +90,7 @@ void func_09B340D0_game_task(Unk089BCC44 *p, u8 mode) {
         }
         p->unk523 = 0;
         (p->unk1D5)++;
-        func_09B31A10_game_task((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
+        func_09B31A10_game_task(p, 0, 0);
         break;
     }
 }
