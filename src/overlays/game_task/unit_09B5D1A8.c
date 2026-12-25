@@ -15,10 +15,10 @@ extern void func_09ACC8A0_game_task(UnkObj_A *p);
 extern void func_09AD0918_game_task(UnkObj_A *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09B5D1A8_game_task(char *p, s32 mode, u8 arg2) {
+void func_09B5D1A8_game_task(Unk09AC46B0 *p, s32 mode, u8 arg2) {
     switch ((u16)mode) {
     case 1:
-        *(u8 *)(p + 0x582) = 0;
+        p->unk582 = 0;
         break;
     case 3:
         func_09ACC728_game_task((UnkObj_A *)p);

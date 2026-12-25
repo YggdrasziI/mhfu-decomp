@@ -13,19 +13,19 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern "C" void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern "C" void func_09B31A10_game_task(UnkObj_A *o, s32 a1, s32 a2);
+extern "C" void func_09B31A10_game_task(Unk09AC46B0 *o, s32 a1, s32 a2);
 
-extern "C" void func_09B34B90_game_task(UnkObj_A *o) {
+extern "C" void func_09B34B90_game_task(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 0;
-        func_09AC5228_game_task(o, 0x55, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)o, 0x55, 0, 0);
         break;
     case 1:
         if (!((bool)(o->unkBC & 1) != 0)) {
             o->unk1D5 += 1;
-            func_09B31A10_game_task(o, 0, 0);
+            func_09B31A10_game_task((Unk09AC46B0 *)(UnkObj_A *)o, 0, 0);
         }
         break;
     }

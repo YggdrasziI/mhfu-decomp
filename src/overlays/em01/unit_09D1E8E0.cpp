@@ -47,10 +47,10 @@ Vec *func_09AD1D08(UnkObj_A *p, s32 id);
 u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
 void func_09AD8880(UnkObj_A *p, s32 id, char *tbl);
 void func_09AC8CF8(UnkObj_A *p, char *q);
-void func_09ACFC00(UnkObj_A *p, Vec *out);
+void func_09ACFC00(Unk09AC46B0 *p, Vec *out);
 s32 func_09C40040(u16 idx, Vec *pos);
-void func_09ACFE38(UnkObj_A *p);
-void func_08844390(Unk089CBBEC *a, UnkObj_A *p);
+void func_09ACFE38(Unk09AC46B0 *p);
+void func_08844390(Unk089CBBEC *a, Unk09AC46B0 *p);
 void func_09AB9070(UnkObj_A *p, Vec *v);
 
 }
@@ -88,7 +88,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09D1E8E0_em01(UnkObj_A *p) {
+extern "C" void func_09D1E8E0_em01(Unk09AC46B0 *p) {
     char *s;
     char *e;
 
@@ -131,7 +131,7 @@ extern "C" void func_09D1E8E0_em01(UnkObj_A *p) {
             --p->unk414 <= 0) {
             p->unk1D5 += 1;
             p->unk414 = 900;
-            func_09ACFC00((UnkObj_A *)p, (Vec *)&p->unk5D0);
+            func_09ACFC00(p, (Vec *)&p->unk5D0);
         }
         break;
     case 2:
@@ -150,18 +150,18 @@ extern "C" void func_09D1E8E0_em01(UnkObj_A *p) {
     case 3:
         p->unk1D5 += 1;
         p->unk414 = 600;
-        func_09ACFE38((UnkObj_A *)p);
+        func_09ACFE38(p);
         if (p->unk2E0 == p->unk540 || p->unk540 == 0xFFFF) {
-            func_08844390(D_089CBBEC, (UnkObj_A *)p);
-            ((Obj *)p)->v88(2, 9, 1);
+            func_08844390(D_089CBBEC, p);
+            ((Obj *)(UnkObj_A *)p)->v88(2, 9, 1);
         } else {
             if (p->unk6DB != 0) {
-                *(u16 *)((char *)p + 0x504) = p->unk2E0 = p->unk540;
+                p->unk504 = p->unk2E0 = p->unk540;
                 p->unk506 = 3;
                 func_09AB9070((UnkObj_A *)p, (Vec *)&p->unk5D0);
             }
-            ((Obj *)p)->v88(2, 0xD, 1);
-            func_08844390(D_089CBBEC, (UnkObj_A *)p);
+            ((Obj *)(UnkObj_A *)p)->v88(2, 0xD, 1);
+            func_08844390(D_089CBBEC, p);
         }
         break;
     case 4:

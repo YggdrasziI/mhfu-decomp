@@ -11,7 +11,7 @@ typedef unsigned int u32;
 
 extern void func_09ABAEF0(UnkObj_A *self);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E3D8_em21(UnkObj_A *self);
+extern void func_09D1E3D8_em21(Unk09AC46B0 *self);
 
 static inline u8 is_flag(UnkObj_A *self) {
     return (self->unkBC & 1) != 0;
@@ -28,7 +28,7 @@ void func_09D238A0_em21(UnkObj_A *self) {
     case 1:
         if (!is_flag(self)) {
             self->unk1D5 += 1;
-            func_09D1E3D8_em21(self);
+            func_09D1E3D8_em21((Unk09AC46B0 *)self);
         }
         break;
     }

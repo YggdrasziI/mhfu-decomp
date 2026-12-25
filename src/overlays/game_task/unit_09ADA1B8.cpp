@@ -35,8 +35,8 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-static inline bool same_area(char *a, UnkObj_A *b) {
-    return *(u16 *)(a + 0x29A) == b->unk29A;
+static inline bool same_area(Unk09AC46B0 *a, UnkObj_A *b) {
+    return a->unk29A == b->unk29A;
 }
 
 static inline f32 vec_dist(Vec *a, Vec *b) {
@@ -54,7 +54,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-extern "C" u8 func_09ADA1B8_game_task(char *self, u16 id, f32 range, s32 mode) {
+extern "C" u8 func_09ADA1B8_game_task(Unk09AC46B0 *self, u16 id, f32 range, s32 mode) {
     Vec a;
     Vec b;
     UnkObj_A *e;
@@ -67,7 +67,7 @@ extern "C" u8 func_09ADA1B8_game_task(char *self, u16 id, f32 range, s32 mode) {
         }
         if ((bool) (e->unk4 & 1) != 0) {
             if (mode == 1) {
-                if ((u8)func_09ACC350_game_task(self, e->unk1E8, id) == 0) {
+                if ((u8)func_09ACC350_game_task((char *)self, e->unk1E8, id) == 0) {
                     continue;
                 }
             } else if (e->unk1E8 != id) {
@@ -75,7 +75,7 @@ extern "C" u8 func_09ADA1B8_game_task(char *self, u16 id, f32 range, s32 mode) {
             }
             if (same_area(self, e) != 0 &&
                 e->unk280 != 2) {
-                vec_copy(&a, (Vec *)(self + 0x200));
+                vec_copy(&a, (Vec *)((char *)self + 0x200));
                 vec_copy(&b, (Vec *)&e->unk200);
                 a.y = 0.0f;
                 b.y = 0.0f;

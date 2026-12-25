@@ -2,15 +2,16 @@
  *
  * Bounds (hypothesis): one function, func_09B1CE88_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B1CE88_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09B1CF18_game_task(char *self);
+extern void func_09B1CF18_game_task(Unk09AC46B0 *self);
 
-void func_09B1CE88_game_task(char *self) {
+void func_09B1CE88_game_task(Unk09AC46B0 *self) {
     /* One-case switch: an if gives bnezl. */
-    switch (*(u8 *)(self + 0x299)) {
+    switch (self->unk299) {
     case 0:
         func_09B1CF18_game_task(self);
         break;

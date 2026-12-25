@@ -11,18 +11,18 @@ typedef float f32;
 extern u8 func_08864348(char *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E8D0_em83(UnkObj_A *, s32);
-extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
-extern void func_09D28A78_em83(UnkObj_A *, s32);
+extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
+extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
+extern void func_09D28A78_em83(Unk09AC46B0 *, s32);
 
-void func_09D21998_em83(UnkObj_A *o) {
+void func_09D21998_em83(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk410 &= ~2;
         func_09D1E958_em83(o, 4, 0);
-        func_09AC5228(o, 0x79, 0, 0);
-        func_08865E40(o);
+        func_09AC5228((UnkObj_A *)o, 0x79, 0, 0);
+        func_08865E40((UnkObj_A *)o);
         o->unk204 = o->unk2A0;
         break;
     case 1:

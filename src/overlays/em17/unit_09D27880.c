@@ -5,15 +5,15 @@
 
 typedef unsigned char u8;
 
-void func_09D26BB8_em17(char *self);
+void func_09D26BB8_em17(Unk09AC46B0 *self);
 
-void func_09D27880_em17(UnkObj_A *self) {
+void func_09D27880_em17(Unk09AC46B0 *self) {
     switch (self->unk299) {
     case 0:
-        func_09D26BB8_em17((char *)self);
+        func_09D26BB8_em17((Unk09AC46B0 *)(UnkObj_A *)self);
         break;
     case 16:
-        func_09D26BB8_em17((char *)self);
+        func_09D26BB8_em17((Unk09AC46B0 *)(UnkObj_A *)self);
         break;
     }
 }

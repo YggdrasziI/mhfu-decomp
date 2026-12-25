@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B14958_game_task.
  * Owns jtbl_09C0E1A8_game_task and jtbl_09C0E188_game_task (.data).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -17,7 +18,7 @@ extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern u8 func_08864408(char *, s32, f32);
 
-void func_09B14958_game_task(char *self, s16 arg1)
+void func_09B14958_game_task(Unk09AC46B0 *self, s16 arg1)
 {
     s32 count;
     u8 *ids;
@@ -26,12 +27,12 @@ void func_09B14958_game_task(char *self, s16 arg1)
     u8 *e;
     u16 id;
 
-    count = (u8)func_08862748(*(char **)(self + 0x50), arg1);
-    ids = func_08862768(*(char **)(self + 0x50), arg1, 0);
+    count = (u8)func_08862748(((char *)self->unk50), arg1);
+    ids = func_08862768(((char *)self->unk50), arg1, 0);
     mod = D_089CC438->unk1C % 9;
     for (i = 0; i < count; i++, ids++) {
-        e = *(u8 **)(self + 0x58) + *ids * 16;
-        e[3] = *(u8 *)(self + 0x230);
+        e = ((u8 *)self->unk58) + *ids * 16;
+        e[3] = self->unk230;
         switch (i) {
         case 0:
             break;
@@ -71,10 +72,10 @@ void func_09B14958_game_task(char *self, s16 arg1)
         case 5:
         case 6:
         case 7:
-            if ((s32)(*(u8 *)(self + 0x1E8) == 0x50) == 1) {
+            if ((s32)(self->unk1E8 == 0x50) == 1) {
                 e[3] = 0;
             }
-            id = *(u16 *)(self + 0x324);
+            id = self->unk324;
             switch (id) {
             case 0x3E9:
             case 0x3EA:
@@ -87,7 +88,7 @@ void func_09B14958_game_task(char *self, s16 arg1)
             case 0x406:
             case 0x407:
             case 0x408:
-                if (id == 0x3F4 && func_08864408(self + 0x80, 0, 72.0f) == 0) {
+                if (id == 0x3F4 && func_08864408(self->unk80, 0, 72.0f) == 0) {
                     switch (i) {
                 case 6:
                 case 7:

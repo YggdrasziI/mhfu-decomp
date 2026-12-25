@@ -14,11 +14,11 @@ typedef unsigned char u8;
 
 extern u8 func_08865BAC(UnkObj_A *);
 
-s32 func_09D28EA0_em83(UnkObj_A *ent, u8 flag) {
+s32 func_09D28EA0_em83(Unk09AC46B0 *ent, u8 flag) {
     if ((s32)((ent->unk410 & 0x20) != 0) == 1) {
         return 1;
     }
-    if (flag == 0 && (u8)func_08865BAC(ent) == 0) {
+    if (flag == 0 && (u8)func_08865BAC((UnkObj_A *)ent) == 0) {
         return 1;
     }
     return 0;

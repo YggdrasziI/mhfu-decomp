@@ -9,7 +9,7 @@ typedef float f32;
 extern u8 func_08864408(f32, char *, s32);
 extern f32 D_09D2A398_em55[][4];
 
-void func_09D1E560_em55(UnkObj_A *p)
+void func_09D1E560_em55(Unk09AC46B0 *p)
 {
     f32 *v;
     s32 i;

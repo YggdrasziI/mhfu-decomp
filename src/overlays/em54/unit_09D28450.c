@@ -14,7 +14,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
 
-void func_09D28450_em54(UnkObj_A *p)
+void func_09D28450_em54(Unk09AC46B0 *p)
 {
     switch (p->unk1D5) {
     case 0:

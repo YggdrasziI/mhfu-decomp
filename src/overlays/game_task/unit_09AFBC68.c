@@ -7,18 +7,18 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_09AFAC70_game_task(UnkObj_A *);
-extern void func_09AFAE30_game_task(UnkObj_A *);
-extern void func_09AFAF18_game_task(UnkObj_A *);
-extern void func_09AFB0D0_game_task(UnkObj_A *);
-extern void func_09AFB4F8_game_task(UnkObj_A *);
-extern void func_09AFB5A8_game_task(UnkObj_A *, s32);
-extern void func_09AFB718_game_task(UnkObj_A *);
-extern void func_09AFB8B8_game_task(UnkObj_A *);
-extern void func_09AFB9D0_game_task(UnkObj_A *);
-extern void func_09AFBB80_game_task(UnkObj_A *);
+extern void func_09AFAC70_game_task(Unk09AC46B0 *);
+extern void func_09AFAE30_game_task(Unk09AC46B0 *);
+extern void func_09AFAF18_game_task(Unk09AC46B0 *);
+extern void func_09AFB0D0_game_task(Unk09AC46B0 *);
+extern void func_09AFB4F8_game_task(Unk09AC46B0 *);
+extern void func_09AFB5A8_game_task(Unk09AC46B0 *, s32);
+extern void func_09AFB718_game_task(Unk09AC46B0 *);
+extern void func_09AFB8B8_game_task(Unk09AC46B0 *);
+extern void func_09AFB9D0_game_task(Unk09AC46B0 *);
+extern void func_09AFBB80_game_task(Unk09AC46B0 *);
 
-void func_09AFBC68_game_task(UnkObj_A *p) {
+void func_09AFBC68_game_task(Unk09AC46B0 *p) {
     p->unk460 = p->unk298;
     p->unk461 = p->unk299;
     switch (p->unk299) {

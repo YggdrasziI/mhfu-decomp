@@ -10,24 +10,24 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E330_em33(UnkObj_A *);
+extern void func_09D1E330_em33(Unk09AC46B0 *);
 
-void func_09D1C1F0_em33(UnkObj_A *p) {
+void func_09D1C1F0_em33(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        func_09AC5228(p, 0x11, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0x11, 0, 0);
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0xE, 0, 0x1A);
+            func_09AC5228((UnkObj_A *)p, 0xE, 0, 0x1A);
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1E330_em33(p);
+            func_09D1E330_em33((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

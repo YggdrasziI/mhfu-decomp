@@ -12,42 +12,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-struct Obj {
-    virtual void v_0();
-    virtual void v_1();
-    virtual void v_2();
-    virtual void v_3();
-    virtual void v_4();
-    virtual void v_5();
-    virtual void v_6();
-    virtual void v_7();
-    virtual void v_8();
-    virtual void v_9();
-    virtual void v_10();
-    virtual void v_11();
-    virtual void v_12();
-    virtual void v_13();
-    virtual void v_14();
-    virtual void v_15();
-    virtual void v_16();
-    virtual void v_17();
-    virtual void v_18();
-    virtual void v_19();
-    virtual void v_20();
-    virtual void v_21();
-    virtual void v_22();
-    virtual void v_23();
-    virtual void v_24();
-    virtual void v_25();
-    virtual void v_26();
-    virtual void v_27();
-    virtual void v_28();
-    virtual void v_29();
-    virtual void v_30();
-    virtual void v_31();
-    virtual void v_32(s32, s32, s32);
-};
-
 extern "C" {
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABAEF0_game_task(UnkObj_A *);
@@ -57,24 +21,24 @@ extern void func_09ABAEF0_game_task(UnkObj_A *);
 #define H(o, k) (*(short *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
 
-static inline int is_set(UnkObj_A *o)
+static inline int is_set(Unk09AC46B0 *o)
 {
     return (o->unkBC & 1) != 0;
 }
 
-extern "C" void func_09B01720_game_task(UnkObj_A *o)
+extern "C" void func_09B01720_game_task(Unk09AC46B0 *o)
 {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         if (o->unk324 != 0x424) {
-            func_09AC5228_game_task(o, 0x3C, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)o, 0x3C, 0, 0);
         }
-        func_09ABAEF0_game_task(o);
+        func_09ABAEF0_game_task((UnkObj_A *)o);
         break;
     case 1:
         if (!is_set(o)) {
-            ((Obj *)(char *)o)->v_32(0, 1, 0);
+            ((Unk09AC46B0 *)(char *)o)->vfunc_88(0, 1, 0);
             o->unk2E4 = 0x40;
         }
         break;

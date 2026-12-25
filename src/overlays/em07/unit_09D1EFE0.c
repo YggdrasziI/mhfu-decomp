@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
-extern void func_09D1EC00_em07(UnkObj_A *self);
+extern void func_09D1EC00_em07(Unk09AC46B0 *self);
 
 void func_09D1EFE0_em07(UnkObj_A *self) {
     switch (self->unk1D5) {
@@ -35,7 +35,7 @@ void func_09D1EFE0_em07(UnkObj_A *self) {
             }
         }
         (self->unk1D5)++;
-        func_09D1EC00_em07((UnkObj_A *)self);
+        func_09D1EC00_em07((Unk09AC46B0 *)self);
         break;
     }
 }

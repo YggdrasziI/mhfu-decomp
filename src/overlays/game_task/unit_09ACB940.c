@@ -21,10 +21,10 @@ void func_08865F24(UnkObj_A *, Vec *, s16);
 s32 func_08866284(UnkObj_A *);
 s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-s32 func_09ACB940_game_task(char *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_09ACB940_game_task(Unk09AC46B0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Vec v;
 
     func_08865F24((UnkObj_A *)arg0, &v, arg2);
-    return func_09ACB3E0_game_task((UnkObj_A *)arg0, arg1, D_089AA1C8[*(u8 *)(arg0 + 0x1E8)],
+    return func_09ACB3E0_game_task((UnkObj_A *)arg0, arg1, D_089AA1C8[arg0->unk1E8],
                                    func_08866284((UnkObj_A *)arg0), arg2, &v, arg3);
 }

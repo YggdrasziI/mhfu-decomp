@@ -17,7 +17,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, u16 arg2, u8 arg3);
 
-void func_09D3D080_em75(UnkObj_A *p, u16 a1, u8 a2) {
+void func_09D3D080_em75(Unk09AC46B0 *p, u16 a1, u8 a2) {
     u8 *s = (u8 *)(p->unk790);
 
     (char *)func_088DCEBC(D_09A4F0C4, p->unk542);
@@ -82,5 +82,5 @@ void func_09D3D080_em75(UnkObj_A *p, u16 a1, u8 a2) {
         s[4] = 2;
         break;
     }
-    func_09AC8690(p, 3, a1, a2);
+    func_09AC8690((UnkObj_A *)p, 3, a1, a2);
 }

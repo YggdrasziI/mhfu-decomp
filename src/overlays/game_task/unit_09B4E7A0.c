@@ -10,9 +10,9 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-void func_09B4E740_game_task(UnkObj_A *p);
+void func_09B4E740_game_task(Unk09AC46B0 *p);
 
-void func_09B4E7A0_game_task(UnkObj_A *p) {
+void func_09B4E7A0_game_task(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk280 = 0;
@@ -21,7 +21,7 @@ void func_09B4E7A0_game_task(UnkObj_A *p) {
         break;
     case 1:
         if (--p->unk414 <= 0) {
-            func_09B4E740_game_task((UnkObj_A *)p);
+            func_09B4E740_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

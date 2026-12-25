@@ -171,7 +171,7 @@ static inline void hsub(Vec *d, f32 ax, f32 az, f32 bx, f32 bz) {
     d->w = 0.0f;
 }
 
-void func_09D25760_em82(UnkObj_A *p, s32 mode, f32 off) {
+void func_09D25760_em82(Unk09AC46B0 *p, s32 mode, f32 off) {
     u8 id;
     char *q;
     s32 d;
@@ -188,7 +188,7 @@ void func_09D25760_em82(UnkObj_A *p, s32 mode, f32 off) {
     }
     switch (mode) {
     case 0:
-        func_09AB9FC8(p, id, &pos, 0);
+        func_09AB9FC8((UnkObj_A *)p, id, &pos, 0);
         dist = dist_vfpu((Vec *)((char *)p + 0x200), &pos);
         hsub(&v, dist, p->unk204, 0.0f, pos.y + off);
         vec_normalize(&v);

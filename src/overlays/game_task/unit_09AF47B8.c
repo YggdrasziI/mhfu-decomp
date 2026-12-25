@@ -8,27 +8,27 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AF4288_game_task(UnkObj_A *p);
+extern void func_09AF4288_game_task(Unk09AC46B0 *p);
 
-void func_09AF47B8_game_task(UnkObj_A *p, s32 mode) {
+void func_09AF47B8_game_task(Unk09AC46B0 *p, s32 mode) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
         switch (mode) {
         case 0:
-            func_09AC5228_game_task(p, 2, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 2, 0, 0);
             break;
         case 1:
-            func_09AC5228_game_task(p, 3, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 3, 0, 0);
             break;
         case 2:
-            func_09AC5228_game_task(p, 4, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 4, 0, 0);
             break;
         }
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
-            func_09AF4288_game_task(p);
+            func_09AF4288_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

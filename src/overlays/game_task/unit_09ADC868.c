@@ -15,11 +15,11 @@ typedef float f32;
 typedef struct Vec Vec;
 
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern void func_09ADBF50_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09ADC010_game_task(UnkObj_A *);
+extern void func_09ADBF50_game_task(Unk09AC46B0 *, s32, s32, s32);
+extern void func_09ADC010_game_task(Unk09AC46B0 *);
 extern u8 func_08864408(f32, char *, s32);
 
-void func_09ADC868_game_task(UnkObj_A *p) {
+void func_09ADC868_game_task(Unk09AC46B0 *p) {
     u32 a;
     u32 c;
     u32 v;
@@ -33,7 +33,7 @@ void func_09ADC868_game_task(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        v = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        v = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk464 = v;
         a = (u16)(v - p->unk1F4);
         c = p->unk1E8;
@@ -89,7 +89,7 @@ void func_09ADC868_game_task(UnkObj_A *p) {
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09ADC010_game_task(p);
+            func_09ADC010_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

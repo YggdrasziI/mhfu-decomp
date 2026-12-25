@@ -4,6 +4,8 @@
  * the index at 0x7D4, by 1/85 of the remaining difference per call, unless the
  * byte at 0x7D5 is set.
  */
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef float f32;
 
@@ -21,8 +23,8 @@ typedef struct {
 
 extern Vec3 D_09D28E38_em58[];
 
-void func_09D20C78_em58(char *self) {
-    Unk790 *p = (Unk790 *) (self + 0x790);
+void func_09D20C78_em58(Unk09AC46B0 *self) {
+    Unk790 *p = (Unk790 *) (self->unk790);
 
     switch (p->unk45) {
     case 0:

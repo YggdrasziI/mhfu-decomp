@@ -13,8 +13,8 @@ typedef unsigned short u16;
 extern Unk089CC438 *D_089CC438;
 extern void func_08864554(UnkObj_A *);
 
-void func_09AC47C0_game_task(UnkObj_A *arg0) {
-    func_08864554(arg0);
+void func_09AC47C0_game_task(Unk09AC46B0 *arg0) {
+    func_08864554((UnkObj_A *)arg0);
     arg0->unk1D4 = arg0->unk1D5 = arg0->unk1D6 = arg0->unk1D7 = 0;
     arg0->unk638 = 0;
     arg0->unk6DC = 0;

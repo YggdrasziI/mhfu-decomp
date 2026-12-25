@@ -31,7 +31,7 @@ extern void func_09D28560_em21(UnkObj_A *, f32);
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09B63E40(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D1E418_em21(UnkObj_A *);
+extern void func_09D1E418_em21(Unk09AC46B0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -303,7 +303,7 @@ void func_09D25B48_em21(char *o) {
     case 13:
         if (func_0884FB38(D_089CC438, 0x14B) == 1) {
             STATE += 1;
-            func_09D1E418_em21((UnkObj_A *)o);
+            func_09D1E418_em21((Unk09AC46B0 *)o);
         }
         break;
     }

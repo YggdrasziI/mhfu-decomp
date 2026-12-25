@@ -52,19 +52,19 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1CC00_em59(UnkObj_A *p, s32 a1, u8 a2) {
+void func_09D1CC00_em59(Unk09AC46B0 *p, s32 a1, u8 a2) {
     f32 r;
 
     p->unk280 = 0;
     p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0:
-        r = func_09AD84C0(p);
+        r = func_09AD84C0((UnkObj_A *)p);
         if (p->unk2E4 < (s16)(p->unk41E * r)) {
             a1 = 1;
             goto state1;
         }
-        func_09AD9860(p, 1000.0f, 500.0f, 0);
+        func_09AD9860((UnkObj_A *)p, 1000.0f, 500.0f, 0);
         break;
     case 1:
     state1:
@@ -86,7 +86,7 @@ void func_09D1CC00_em59(UnkObj_A *p, s32 a1, u8 a2) {
         break;
     case 4:
         p->unk4B0 = 1.15f;
-        func_09AD9860(p, 1000.0f, 500.0f, 2);
+        func_09AD9860((UnkObj_A *)p, 1000.0f, 500.0f, 2);
         break;
     case 5:
         break;
@@ -97,5 +97,5 @@ void func_09D1CC00_em59(UnkObj_A *p, s32 a1, u8 a2) {
         p->unk76C = 1000.0f;
         break;
     }
-    func_09AC8690(p, 1, a1, a2);
+    func_09AC8690((UnkObj_A *)p, 1, a1, a2);
 }

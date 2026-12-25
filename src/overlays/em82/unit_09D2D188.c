@@ -26,7 +26,7 @@ extern Key *D_09D33808_em82[];
 extern Track D_09D38600_em82;
 extern Key *D_09D3861C_em82;
 
-void func_09D2D188_em82(UnkObj_A *a0, s8 a1) {
+void func_09D2D188_em82(Unk09AC46B0 *a0, s8 a1) {
     Track *s = &D_09D38600_em82;
     Key *k;
 

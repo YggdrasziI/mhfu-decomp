@@ -18,7 +18,7 @@ typedef struct Sub790 {
 
 extern void func_08865E40(UnkObj_A *p);
 
-void func_09B11CB0_game_task(UnkObj_A *p, u8 kind)
+void func_09B11CB0_game_task(Unk09AC46B0 *p, u8 kind)
 {
     Sub790 *s;
 
@@ -64,5 +64,5 @@ void func_09B11CB0_game_task(UnkObj_A *p, u8 kind)
         s->h44 = 3;
         break;
     }
-    func_08865E40(p);
+    func_08865E40((UnkObj_A *)p);
 }

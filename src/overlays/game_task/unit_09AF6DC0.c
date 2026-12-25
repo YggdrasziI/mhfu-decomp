@@ -97,7 +97,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 extern void func_08865E64(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABAEF0_game_task(UnkObj_A *);
-extern void func_09AF4288_game_task(UnkObj_A *);
+extern void func_09AF4288_game_task(Unk09AC46B0 *);
 
 static inline void mtx_rot(Mtx *m, Vec *r) {
     mtx_identity(m);
@@ -162,7 +162,7 @@ void func_09AF6DC0_game_task(char *p) {
         break;
     case 3:
         if ((s32)((F(0xBC, u16) & 1) != 0) == 0) {
-            func_09AF4288_game_task((UnkObj_A *)p);
+            func_09AF4288_game_task((Unk09AC46B0 *)p);
         }
         break;
     }

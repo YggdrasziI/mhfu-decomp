@@ -31,10 +31,10 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09ADA6B0_game_task(UnkObj_A *self, char *e);
 extern s32 func_09AB9FC8_game_task(UnkObj_A *self, u8 id, Vec *out, s32 flag);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
-extern s8 func_09ACCFA0_game_task(UnkObj_A *self, s32 i);
+extern s8 func_09ACCFA0_game_task(Unk09AC46B0 *self, s32 i);
 extern s32 *func_09AD2B18_game_task(UnkObj_A *self, u8 k, u8 i);
 extern void func_09AD29F8_game_task(UnkObj_A *self, s32 a, s32 b, u8 i);
-extern void func_09ACCFF8_game_task(UnkObj_A *self, u8 i, s32 k, s32 m);
+extern void func_09ACCFF8_game_task(Unk09AC46B0 *self, u8 i, s32 k, s32 m);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -68,7 +68,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09ACCAF8_game_task(UnkObj_A *self) {
+void func_09ACCAF8_game_task(Unk09AC46B0 *self) {
     Vec b;
     Vec a;
     Vec t;
@@ -88,17 +88,17 @@ void func_09ACCAF8_game_task(UnkObj_A *self) {
         if ((s32)((e->unk4 & 1) != 0) == 0) {
             continue;
         }
-        if ((u8)func_09ADA6B0_game_task(self, (char *)e) == 1) {
+        if ((u8)func_09ADA6B0_game_task((UnkObj_A *)self, (char *)e) == 1) {
             continue;
         }
         if (self->unk29A == e->unk29A && e->unk298 != 3) {
             row = D_09BC83C0_game_task[D_09BB89B0_game_task[self->unk1E8].unk14C[4]];
-            func_09AB9FC8_game_task(self, i, &t, 1);
+            func_09AB9FC8_game_task((UnkObj_A *)self, i, &t, 1);
             *(f32 *)((char *)self + 0x658 + i * 4) = vec_dist((Vec *)&self->unk200, &t);
             vec_set(&a, self->unk200, 0.0f, self->unk208, 1.0f);
             vec_set(&b, t.x, 0.0f, t.z, 1.0f);
             *(f32 *)((char *)self + 0x668 + i * 4) = vec_dist(&a, &b);
-            *(u16 *)((char *)self + 0x698 + i * 2) = func_09AC8AF0_game_task(self, &a, &b);
+            *(u16 *)((char *)self + 0x698 + i * 2) = func_09AC8AF0_game_task((UnkObj_A *)self, &a, &b);
             d = (f32 *)((char *)self + 0x658 + i * 4);
             if (*d <= *(f32 *)(*(char **)((char *)self + 0x644) + 0x1C)) {
                 bit = 1 << i;
@@ -109,21 +109,21 @@ void func_09ACCAF8_game_task(UnkObj_A *self) {
                     *(s16 *)((char *)self + 0x514 + i * 2) =
                         D_09BB89B0_game_task[self->unk1E8].unk146;
                 }
-                if (*(f32 *)((char *)self + 0x678) >= *d && *(f32 *)((char *)self + 0x678) >= 0.0f) {
-                    s32 *r = func_09AD2B18_game_task(self, 3, i);
-                    func_09AD29F8_game_task(self, r[0], r[1], i);
+                if (self->unk678 >= *d && self->unk678 >= 0.0f) {
+                    s32 *r = func_09AD2B18_game_task((UnkObj_A *)self, 3, i);
+                    func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
                     func_09ACCFF8_game_task(self, i, 0, k);
-                } else if (*(f32 *)((char *)self + 0x67C) >= *d && *(f32 *)((char *)self + 0x67C) >= 0.0f) {
-                    s32 *r = func_09AD2B18_game_task(self, 4, i);
-                    func_09AD29F8_game_task(self, r[0], r[1], i);
+                } else if (self->unk67C >= *d && self->unk67C >= 0.0f) {
+                    s32 *r = func_09AD2B18_game_task((UnkObj_A *)self, 4, i);
+                    func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
                     func_09ACCFF8_game_task(self, i, 1, k);
-                } else if (*(f32 *)((char *)self + 0x680) >= *d && *(f32 *)((char *)self + 0x680) >= 0.0f) {
-                    s32 *r = func_09AD2B18_game_task(self, 5, i);
-                    func_09AD29F8_game_task(self, r[0], r[1], i);
+                } else if (self->unk680 >= *d && self->unk680 >= 0.0f) {
+                    s32 *r = func_09AD2B18_game_task((UnkObj_A *)self, 5, i);
+                    func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
                     func_09ACCFF8_game_task(self, i, 2, k);
                 } else if (self->unk684 >= *d && self->unk684 >= 0.0f) {
-                    s32 *r = func_09AD2B18_game_task(self, 6, i);
-                    func_09AD29F8_game_task(self, r[0], r[1], i);
+                    s32 *r = func_09AD2B18_game_task((UnkObj_A *)self, 6, i);
+                    func_09AD29F8_game_task((UnkObj_A *)self, r[0], r[1], i);
                     func_09ACCFF8_game_task(self, i, 3, k);
                 }
             } else {

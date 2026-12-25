@@ -14,42 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Obj {
-    virtual void v_08();
-    virtual void v_0C();
-    virtual void v_10();
-    virtual void v_14();
-    virtual void v_18();
-    virtual void v_1C();
-    virtual void v_20();
-    virtual void v_24();
-    virtual void v_28();
-    virtual void v_2C();
-    virtual void v_30();
-    virtual void v_34();
-    virtual void v_38();
-    virtual void v_3C();
-    virtual void v_40();
-    virtual void v_44();
-    virtual void v_48();
-    virtual void v_4C();
-    virtual void v_50();
-    virtual void v_54();
-    virtual void v_58();
-    virtual void v_5C();
-    virtual void v_60();
-    virtual void v_64();
-    virtual void v_68();
-    virtual void v_6C();
-    virtual void v_70();
-    virtual void v_74();
-    virtual void v_78();
-    virtual void v_7C();
-    virtual void v_80();
-    virtual void v_84();
-    virtual void v_88(s32, s32, s32);
-};
-
 #define B(o, off) (*(u8 *)((char *)(o) + (off)))
 #define H(o, off) (*(s16 *)((char *)(o) + (off)))
 #define UH(o, off) (*(u16 *)((char *)(o) + (off)))
@@ -89,11 +53,11 @@ static inline u16 base_id(Unk09A4F060 *g) {
     return map_id();
 }
 
-void func_09D1D560_em33(Obj *p) {
+void func_09D1D560_em33(Unk09AC46B0 *p) {
     s32 idx;
     u16 k;
 
-    switch (B(p, 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
         if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
             idx = D_089CC438->unk6AF10;
@@ -101,30 +65,30 @@ void func_09D1D560_em33(Obj *p) {
             k = (k != 0xFFFF) ? k : idx;
             switch (k) {
             case 9:
-                UH(p, 0x29A) = base_id(D_09A4F060);
-                if (H(p, 0x4AE) != 1) {
+                p->unk29A = base_id(D_09A4F060);
+                if (p->unk4AE != 1) {
                     W(p, 0x200) = 0x467936CD;
                     W(p, 0x204) = 0x447C8000;
                     W(p, 0x208) = 0x45E1CE66;
-                    W(p, 0x1F4) = 0xDA3D;
+                    p->unk1F4 = 0xDA3D;
                 } else {
                     W(p, 0x200) = 0x463AB39A;
                     W(p, 0x204) = 0x447C8000;
                     W(p, 0x208) = 0x4678CF33;
-                    W(p, 0x1F4) = 0x8A76;
+                    p->unk1F4 = 0x8A76;
                 }
-                p->v_88(0, 1, 0);
+                p->vfunc_88(0, 1, 0);
                 break;
             default:
                 W(p, 0x200) = 0x463AB39A;
                 W(p, 0x204) = 0x447C8000;
                 W(p, 0x208) = 0x4678CF33;
-                W(p, 0x1F4) = 0x8A76;
-                p->v_88(0, 1, 0);
+                p->unk1F4 = 0x8A76;
+                p->vfunc_88(0, 1, 0);
                 break;
             }
         } else {
-            B(p, 0x1D4) = 2;
+            p->unk1D4 = 2;
         }
         break;
     }

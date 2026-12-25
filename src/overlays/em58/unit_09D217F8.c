@@ -1,6 +1,8 @@
 /* unit_09D217F8: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D217F8_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D217F8_em58 (em58.ovl, ULES01213) */
 typedef int s32;
 typedef unsigned char u8;
@@ -32,13 +34,13 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(char *p) {
-    u16 id = *(u16 *)(p + 0x29A);
+static inline u16 get_id(Unk09AC46B0 *p) {
+    u16 id = p->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
-u8 func_09D217F8_em58(char *p, u8 kind) {
-    u8 *sub = (u8 *)(p + 0x790);
+u8 func_09D217F8_em58(Unk09AC46B0 *p, u8 kind) {
+    u8 *sub = (u8 *)(p->unk790);
 
     if (kind != 1) {
         return *sub;

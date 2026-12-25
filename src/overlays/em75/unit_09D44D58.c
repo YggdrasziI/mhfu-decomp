@@ -20,18 +20,18 @@ extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(Unk08A62D8C *arg0, s32 arg1, u16 arg2, s32 arg3, u16 arg4);
-extern s32 func_09ACB9C8(UnkObj_A *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-extern s32 func_09ACBBA8(UnkObj_A *p, s32 n, s32 a, s32 b);
-extern s32 func_09ACBCD0(UnkObj_A *p, s32 n, s32 a, s32 b, f32 x, f32 y, f32 z, f32 w);
-extern void func_09D36BF0_em75(UnkObj_A *p, s32 frame, s32 arg2, s32 arg3);
+extern s32 func_09ACB9C8(Unk09AC46B0 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern s32 func_09ACBBA8(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACBCD0(Unk09AC46B0 *p, s32 n, s32 a, s32 b, f32 x, f32 y, f32 z, f32 w);
+extern void func_09D36BF0_em75(Unk09AC46B0 *p, s32 frame, s32 arg2, s32 arg3);
 
-void func_09D44D58_em75(UnkObj_A *p) {
+void func_09D44D58_em75(Unk09AC46B0 *p) {
     char *s = p->unk790;
 
     if (p->unk324 != *(s16 *)&p->unk790[2]) {
         *(s16 *)(s + 0x2) = p->unk324;
     }
-    if ((u8)func_08865BAC(p) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (*(s16 *)(s + 0x2)) {

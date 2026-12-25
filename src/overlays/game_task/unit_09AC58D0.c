@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AC58D0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 
 /* func_09AC58D0_game_task (game_task.ovl, ULES01213)
@@ -32,19 +33,19 @@ static inline void mtx_copy(char *src, char *dst) {
     }
 }
 
-void func_09AC58D0_game_task(char *p) {
-    char *q = p + 0x80;
-    u8 st = *(u8 *)(p + 0x1E8);
+void func_09AC58D0_game_task(Unk09AC46B0 *p) {
+    char *q = p->unk80;
+    u8 st = p->unk1E8;
     s16 n;
     s16 i;
 
     if (st == 7 || st == 0x32 || st == 0x37 || st == 0x3A || st == 0x48) {
-        if ((s32)((*(u32 *)(p + 0x638) & 0x8000) != 0) != 0) {
+        if ((s32)((p->unk638 & 0x8000) != 0) != 0) {
             n = *(s16 *)(q + 0x124);
             i = 0;
             if (n > 0) {
                 do {
-                    mtx_copy(*(char **)(p + 0x190) + i * 0x250 + 0xD0,
+                    mtx_copy(((char *)p->unk190) + i * 0x250 + 0xD0,
                              (char *)D_09C121B0_game_task + i * 0x40 + 0x210);
                     i++;
                 } while (i < n);

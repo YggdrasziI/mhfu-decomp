@@ -7,6 +7,6 @@
 /* func_09B11D98_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-s32 func_09B11D98_game_task(UnkObj_A *arg0) {
+s32 func_09B11D98_game_task(Unk09AC46B0 *arg0) {
     return 0;
 }

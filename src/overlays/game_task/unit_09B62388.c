@@ -67,8 +67,8 @@ extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_0882DCA0(Unk089CBBEC *, u16, u16, u16, u16, s32);
 extern char *func_09A63198_game_task(Unk09A44C5C *, u16);
 extern void func_08827918(Unk089CBBEC *, s32, s32, char *, s32, s32);
-extern s32 func_09B62818_game_task(UnkObj_A *);
-extern s32 func_09B62848_game_task(UnkObj_A *);
+extern s32 func_09B62818_game_task(Unk09AC46B0 *);
+extern s32 func_09B62848_game_task(Unk09AC46B0 *);
 extern void func_0882E6F0(Unk089CBBEC *, u16, u16, u16, u8);
 extern void func_0882E2C0(Unk089CBBEC *, u16, u16, u16, u16, u16, u8, s32);
 extern char *func_08851528(Unk089CC438 *, u16);
@@ -76,7 +76,7 @@ extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern int sprintf(char *, char *, ...);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-void func_09B62388_game_task(UnkObj_A *p) {
+void func_09B62388_game_task(Unk09AC46B0 *p) {
     char buf[0x40];
     Unk089CBBEC *g;
     Entry *e;

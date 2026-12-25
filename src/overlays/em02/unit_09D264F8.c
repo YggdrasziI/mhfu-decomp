@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 
 /* Every 60 counts of the global counter, requests effect 0x33 200 units up. */
-void func_09D264F8_em02(char *obj) {
+void func_09D264F8_em02(Unk09AC46B0 *obj) {
     Vec pos;
 
     if (D_089CC438->unk1C % 60 == 0) {

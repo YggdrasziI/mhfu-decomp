@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B05A60_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B05A60_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -26,7 +27,7 @@ extern Ctl D_09C12530_game_task;
 extern Ctl D_09C12570_game_task;
 extern f32 *D_09BD94D0_game_task[];
 
-void func_09B05A60_game_task(s32 unused, s8 which, s8 id) {
+void func_09B05A60_game_task(Unk09AC46B0 *unused, s8 which, s8 id) {
     Ctl *c;
     f32 *v;
 

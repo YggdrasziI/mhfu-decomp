@@ -17,8 +17,8 @@ extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 void func_09ABEDA0_lobby_task(UnkObj_A *o, s32 kind) {
     Unk09B22D70 *pl = D_09B22D70_lobby_task;
 
-    if (*(u8 *)((char *)o + 0x480) == 4 && *(s32 *)pl == 14) {
-        *(u8 *)((char *)o + 0x484) = 0;
+    if (o->unk480 == 4 && *(s32 *)pl == 14) {
+        *(u8 *)&o->unk484 = 0;
         func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, 0x64);
         return;
     }

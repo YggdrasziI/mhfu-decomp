@@ -17,7 +17,7 @@ extern void func_08813B34(Unk089CBBE4 *);
 extern void func_09D1AD68_em55(UnkObj_A *self);
 extern void func_09D1AE80_em55(UnkObj_A *self);
 extern void func_09D1AF20_em55(UnkObj_A *self);
-extern void func_09D1B0F0_em55(UnkObj_A *self);
+extern void func_09D1B0F0_em55(Unk09AC46B0 *self);
 
 void func_09D1D498_em55(UnkObj_A *self) {
     self->unk2BA = 5;
@@ -45,7 +45,7 @@ void func_09D1D498_em55(UnkObj_A *self) {
         (self->unk1D5)++;
         self->unk2E4 = 0x3415;
         func_09D1AF20_em55(self);
-        func_09D1B0F0_em55(self);
+        func_09D1B0F0_em55((Unk09AC46B0 *)self);
         break;
     }
 }

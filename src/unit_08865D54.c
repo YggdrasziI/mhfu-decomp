@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_objects.h"
 
 /* func_08865D54: copy a u16 from a 0x1D0-byte table entry. */
 
@@ -15,6 +16,6 @@ typedef struct Entry {
 
 extern Entry D_09BB8A04[];
 
-void func_08865D54(char *arg0) {
-    *(u16 *)(arg0 + 0x27C) = D_09BB8A04[*(u8 *)(arg0 + 0x1E8)].unk0;
+void func_08865D54(Unk09AC46B0 *arg0) {
+    arg0->unk27C = D_09BB8A04[arg0->unk1E8].unk0;
 }

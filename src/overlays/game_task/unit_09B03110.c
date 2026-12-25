@@ -13,14 +13,14 @@ typedef float f32;
 extern void func_09AD8638_game_task(UnkObj_A *self);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09B03110_game_task(UnkObj_A *self) {
+void func_09B03110_game_task(Unk09AC46B0 *self) {
     self->unk2BA = 5;
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;
-        func_09AD8638_game_task(self);
+        func_09AD8638_game_task((UnkObj_A *)self);
         self->unk4B0 = 1.0f;
-        func_09AC5228_game_task(self, 1, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)self, 1, 0, 0);
         *(s32 *)&self->unk200 = 0x468AF900; /* 17788.5f */
         *(s32 *)&self->unk204 = 0;
         *(s32 *)&self->unk208 = 0x4688789A; /* 17468.3f */

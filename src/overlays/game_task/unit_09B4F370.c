@@ -20,10 +20,10 @@ typedef float f32;
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
 extern void func_08865E40(UnkObj_A *);
-extern void func_09B4E4C8_game_task(UnkObj_A *o, u8 k);
-extern void func_09B4E5F0_game_task(char *p, s32 a1);
-extern void func_09B4E768_game_task(UnkObj_A *o);
-extern s16 func_09B4E2F0_game_task(UnkObj_A *o);
+extern void func_09B4E4C8_game_task(Unk09AC46B0 *o, u8 k);
+extern void func_09B4E5F0_game_task(Unk09AC46B0 *p, s32 a1);
+extern void func_09B4E768_game_task(Unk09AC46B0 *o);
+extern s16 func_09B4E2F0_game_task(Unk09AC46B0 *o);
 
 static inline void vec_rot_x(Vec *v, f32 ang) {
     f32 *pa = &ang;
@@ -55,55 +55,55 @@ static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
     }
 }
 
-void func_09B4F370_game_task(char *o)
+void func_09B4F370_game_task(Unk09AC46B0 *o)
 {
-    char *s = o + 0x790;
+    char *s = o->unk790;
     f32 f;
 
-    switch (*(u8 *)(o + 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        *(u8 *)(o + 0x523) = 1;
-        *(u8 *)(o + 0x280) = 2;
-        *(u8 *)(o + 0x1D5) += 1;
+        o->unk523 = 1;
+        o->unk280 = 2;
+        o->unk1D5 += 1;
         *(s32 *)(s + 0x14) = 0;
-        *(s32 *)(o + 0x414) = (*(u16 *)(o + 0x322) & 3) * 3 + 15;
-        *(s16 *)(s + 0x3E) = *(s32 *)(o + 0x414);
-        *(s32 *)(o + 0x1F0) += (*(u16 *)(o + 0x322) & 0xF00) + 0x600;
-        *(s32 *)(o + 0x1F4) += ((*(u16 *)(o + 0x322) >> 4) & 0xF00) - 0x780;
+        o->unk414 = (o->unk322 & 3) * 3 + 15;
+        *(s16 *)(s + 0x3E) = o->unk414;
+        o->unk1F0 += (o->unk322 & 0xF00) + 0x600;
+        o->unk1F4 += ((o->unk322 >> 4) & 0xF00) - 0x780;
         func_08865E40((UnkObj_A *)o);
-        *(f32 *)(o + 0x248) = 50.0f + 7.0f * (f32)((*(u16 *)(o + 0x322) >> 2) & 3);
-        vec_rot_x((Vec *)(o + 0x240), 6.2831855f * (360.0f * (f32)*(s32 *)(o + 0x1F0) / 65536.0f / 360.0f));
-        *(s16 *)(o + 0x2BA) = 5;
+        o->unk248 = 50.0f + 7.0f * (f32)((o->unk322 >> 2) & 3);
+        vec_rot_x((Vec *)((char *)o + 0x240), 6.2831855f * (360.0f * (f32)o->unk1F0 / 65536.0f / 360.0f));
+        o->unk2BA = 5;
         func_09B4E5F0_game_task(o, 2);
         break;
     case 1:
-        func_09B4E4C8_game_task((UnkObj_A *)o, 0);
-        *(s16 *)(o + 0x2BA) = 5;
+        func_09B4E4C8_game_task(o, 0);
+        o->unk2BA = 5;
         *(u8 *)(s + 0x3A) = 1;
-        f = *(f32 *)(s + 0x1C) * (f32)(*(s16 *)(s + 0x3E) - *(s32 *)(o + 0x414)) / (f32)*(s16 *)(s + 0x3E);
-        *(f32 *)(o + 0x228) = f;
-        *(f32 *)(o + 0x224) = f;
-        *(f32 *)(o + 0x220) = f;
-        if (--*(s32 *)(o + 0x414) <= 0) {
-            *(u8 *)(o + 0x1D5) += 1;
-            vec_scale((Vec *)(o + 0x240), (Vec *)(o + 0x250), -0.025f);
+        f = *(f32 *)(s + 0x1C) * (f32)(*(s16 *)(s + 0x3E) - o->unk414) / (f32)*(s16 *)(s + 0x3E);
+        o->unk228 = f;
+        o->unk224 = f;
+        o->unk220 = f;
+        if (--o->unk414 <= 0) {
+            o->unk1D5 += 1;
+            vec_scale((Vec *)((char *)o + 0x240), (Vec *)((char *)o + 0x250), -0.025f);
             f = *(f32 *)(s + 0x1C);
-            *(f32 *)(o + 0x228) = f;
-            *(f32 *)(o + 0x224) = f;
-            *(f32 *)(o + 0x220) = f;
+            o->unk228 = f;
+            o->unk224 = f;
+            o->unk220 = f;
             *(f32 *)(s + 0x14) = 1.0f;
         }
         break;
     case 2:
         *(u8 *)(s + 0x3A) = 1;
-        if (*(f32 *)(o + 0x248) - *(f32 *)(o + 0x258) <= 0.0f) {
-            *(u8 *)(o + 0x1D5) += 1;
-            *(u8 *)(o + 0x523) = 0;
+        if (o->unk248 - o->unk258 <= 0.0f) {
+            o->unk1D5 += 1;
+            o->unk523 = 0;
             func_08865E40((UnkObj_A *)o);
-            func_09B4E768_game_task((UnkObj_A *)o);
+            func_09B4E768_game_task((Unk09AC46B0 *)(char *)o);
             return;
         }
         break;
     }
-    func_09B4E2F0_game_task((UnkObj_A *)o);
+    func_09B4E2F0_game_task(o);
 }

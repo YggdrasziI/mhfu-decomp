@@ -17,7 +17,7 @@ extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
 extern void func_08865E40(UnkObj_A *);
-extern void func_09D27448_em20(UnkObj_A *);
+extern void func_09D27448_em20(Unk09AC46B0 *);
 
 void func_09D26010_em20(char *p) {
     char *q = p + 0x790;
@@ -59,7 +59,7 @@ void func_09D26010_em20(char *p) {
     case 3:
         if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
             *(u8 *)(p + 0x1D5) += 1;
-            func_09D27448_em20((UnkObj_A *)p);
+            func_09D27448_em20((Unk09AC46B0 *)p);
             func_08865E40((UnkObj_A *)p);
         }
         break;

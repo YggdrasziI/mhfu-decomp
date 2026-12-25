@@ -14,16 +14,16 @@ typedef int s32;
 extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
-extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
-extern void func_09D2BF20_em40(UnkObj_A *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern s32 func_09ACB520(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
+extern void func_09D2BF20_em40(Unk09AC46B0 *p, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-void func_09D2C488_em40(UnkObj_A *p) {
+void func_09D2C488_em40(Unk09AC46B0 *p) {
     char *s = p->unk790;
 
     if (p->unk324 != *(s16 *)(s + 2)) {
         *(s16 *)(s + 2) = p->unk324;
     }
-    if ((u8)func_08865BAC(p) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (*(s16 *)(s + 2)) {

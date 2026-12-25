@@ -14,7 +14,7 @@ typedef int s32;
 
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 
-void func_09D1E2C8_em59(UnkObj_A *self) {
+void func_09D1E2C8_em59(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;

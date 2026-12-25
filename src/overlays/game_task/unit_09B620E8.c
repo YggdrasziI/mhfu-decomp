@@ -18,16 +18,16 @@ extern char *func_0886421C(char *, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 
-void func_09B620E8_game_task(char *p, s32 frame, s32 a2, s32 a3) {
+void func_09B620E8_game_task(Unk09AC46B0 *p, s32 frame, s32 a2, s32 a3) {
     float f = frame;
     char *e;
     Vec v;
 
-    if (*(float *)(p + 0x4B0) != 1.0f && f == 2.0f) {
-        f *= *(float *)(p + 0x4B0);
+    if (p->unk4B0 != 1.0f && f == 2.0f) {
+        f *= p->unk4B0;
     }
-    if (func_08864348(p + 0x80, 0, f)) {
-        e = func_0886421C(p + 0x80, a3);
+    if (func_08864348(p->unk80, 0, f)) {
+        e = func_0886421C(p->unk80, a3);
         v.x = ((Vec *)(e + 0x100))->x;
         v.y = ((Vec *)(e + 0x100))->y;
         v.z = ((Vec *)(e + 0x100))->z;

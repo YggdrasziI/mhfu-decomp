@@ -14,7 +14,7 @@ extern f32 D_09BCC5A8[];
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1EC70_em15(UnkObj_A *);
+extern void func_09D1EC70_em15(Unk09AC46B0 *);
 
 void func_09D21EA0_em15(UnkObj_A *p) {
     switch (p->unk1D5) {
@@ -41,7 +41,7 @@ void func_09D21EA0_em15(UnkObj_A *p) {
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1EC70_em15(p);
+            func_09D1EC70_em15((Unk09AC46B0 *)p);
         }
         break;
     }

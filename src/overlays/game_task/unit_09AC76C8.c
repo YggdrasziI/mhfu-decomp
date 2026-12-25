@@ -45,7 +45,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-s32 func_09AC76C8_game_task(UnkObj_A *self, char *other) {
+s32 func_09AC76C8_game_task(Unk09AC46B0 *self, char *other) {
     s8 i;
     char *e;
     u8 k;

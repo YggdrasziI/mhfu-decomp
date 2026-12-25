@@ -59,7 +59,7 @@ static inline void vec_add3(Vec *b, Vec *dst) {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern u8 func_09B31CC8_game_task(UnkObj_A *);
-extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
+extern void func_09B31A10_game_task(Unk09AC46B0 *, s32, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(float, char *, s32);
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
@@ -78,7 +78,7 @@ void func_09B39580_game_task(char *p, s32 arg1) {
     Mtx m;
 
     if (func_09B31CC8_game_task((UnkObj_A *)p) == 0) {
-        func_09B31A10_game_task((UnkObj_A *)p, 0, 0);
+        func_09B31A10_game_task((Unk09AC46B0 *)p, 0, 0);
         return;
     }
     switch (B(0x1D5)) {
@@ -121,7 +121,7 @@ void func_09B39580_game_task(char *p, s32 arg1) {
             break;
         }
         B(0x1D5)++;
-        func_09B31A10_game_task((UnkObj_A *)p, 0, 0);
+        func_09B31A10_game_task((Unk09AC46B0 *)p, 0, 0);
         break;
     }
 }

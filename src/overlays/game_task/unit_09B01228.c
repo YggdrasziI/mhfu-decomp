@@ -7,13 +7,13 @@
 /* func_09B01228_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09B049F0_game_task(UnkObj_A *);
+extern void func_09B049F0_game_task(Unk09AC46B0 *);
 
-void func_09B01228_game_task(UnkObj_A *p) {
+void func_09B01228_game_task(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
-        func_09B049F0_game_task(p);
+        func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         break;
     }
 }

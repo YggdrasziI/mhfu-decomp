@@ -7,15 +7,15 @@
 typedef short s16;
 typedef unsigned char u8;
 
-extern void func_09B50068_game_task(UnkObj_A *);
+extern void func_09B50068_game_task(Unk09AC46B0 *);
 
-void func_09B501B0_game_task(char *o) {
-    *(s16 *)(o + 0x35E) = 10;
-    *(s16 *)(o + 0x2BA) = 10;
-    *(u8 *)(o + 0x4B4) = 5;
-    switch (*(u8 *)(o + 0x299)) {
+void func_09B501B0_game_task(Unk09AC46B0 *o) {
+    o->unk35E = 10;
+    o->unk2BA = 10;
+    o->unk4B4 = 5;
+    switch (o->unk299) {
     case 0:
-        func_09B50068_game_task((UnkObj_A *)o);
+        func_09B50068_game_task(o);
         break;
     }
 }

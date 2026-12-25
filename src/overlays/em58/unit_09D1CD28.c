@@ -20,7 +20,7 @@ typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1B788_em58(UnkObj_A *);
+extern void func_09D1B788_em58(Unk09AC46B0 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr)
 {
@@ -88,7 +88,7 @@ void func_09D1CD28_em58(char *o)
     case 2:
         if (!is_busy(o)) {
             (*(u8 *)(o + 0x1D5))++;
-            func_09D1B788_em58((UnkObj_A *)o);
+            func_09D1B788_em58((Unk09AC46B0 *)o);
         }
         break;
     }

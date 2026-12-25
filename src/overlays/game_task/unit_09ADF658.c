@@ -6,17 +6,17 @@
 
 typedef unsigned char u8;
 
-extern void func_09ADDE20_game_task(UnkObj_A *p);
-extern void func_09ADDF48_game_task(void *p);
-extern void func_09ADDF50_game_task(void *p);
-extern void func_09ADDF58_game_task(void *p);
-extern void func_09ADEC68_game_task(void *p);
+extern void func_09ADDE20_game_task(Unk09AC46B0 *p);
+extern void func_09ADDF48_game_task(Unk09AC46B0 *p);
+extern void func_09ADDF50_game_task(Unk09AC46B0 *p);
+extern void func_09ADDF58_game_task(Unk09AC46B0 *p);
+extern void func_09ADEC68_game_task(Unk09AC46B0 *p);
 
-void func_09ADF658_game_task(void *p)
+void func_09ADF658_game_task(Unk09AC46B0 *p)
 {
-    switch (*(u8 *) ((char *) p + 0x299)) {
+    switch (p->unk299) {
     case 0:
-        func_09ADDE20_game_task((UnkObj_A *)p);
+        func_09ADDE20_game_task(p);
         break;
     case 1:
         func_09ADDF48_game_task(p);
@@ -25,10 +25,10 @@ void func_09ADF658_game_task(void *p)
         func_09ADDF50_game_task(p);
         break;
     case 3:
-        func_09ADDF58_game_task(p);
+        func_09ADDF58_game_task((Unk09AC46B0 *)(void *)p);
         break;
     case 4:
-        func_09ADEC68_game_task(p);
+        func_09ADEC68_game_task((Unk09AC46B0 *)(void *)p);
         break;
     }
 }

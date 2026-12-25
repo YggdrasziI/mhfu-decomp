@@ -70,8 +70,8 @@ typedef struct Sub {
     u16 h18; /* 0x18 */
 } Sub;
 
-extern "C" void func_09D25CE0_em15(UnkObj_A *p) {
-    Sub *sub = (Sub *)((char *)p + 0x790);
+extern "C" void func_09D25CE0_em15(Unk09AC46B0 *p) {
+    Sub *sub = (Sub *)(p->unk790);
     u8 st;
     Vec3 v;
 
@@ -107,7 +107,7 @@ extern "C" void func_09D25CE0_em15(UnkObj_A *p) {
         }
         if (p->unk414 <= 0) {
             if (p->unk6DB != 0) {
-                ((VObj *)p)->vfunc_88(5, 3, 4);
+                ((VObj *)(UnkObj_A *)p)->vfunc_88(5, 3, 4);
             }
         } else {
             p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 150.0f));
@@ -118,7 +118,7 @@ extern "C" void func_09D25CE0_em15(UnkObj_A *p) {
         v.x = 0.0f;
         v.y = 10.0f;
         v.z = 140.0f;
-        func_09ACD390(p, 0x22, &v, 1.6f);
+        func_09ACD390((UnkObj_A *)p, 0x22, &v, 1.6f);
         if (++sub->h18 % 0x87 == 0) {
             func_09ACB610((UnkObj_A *)p, 0x59, 0x23, 0);
         }

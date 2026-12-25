@@ -17,42 +17,6 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-struct Obj {
-    virtual void v_08();
-    virtual void v_0C();
-    virtual void v_10();
-    virtual void v_14();
-    virtual void v_18();
-    virtual void v_1C();
-    virtual void v_20();
-    virtual void v_24();
-    virtual void v_28();
-    virtual void v_2C();
-    virtual void v_30();
-    virtual void v_34();
-    virtual void v_38();
-    virtual void v_3C();
-    virtual void v_40();
-    virtual void v_44();
-    virtual void v_48();
-    virtual void v_4C();
-    virtual void v_50();
-    virtual void v_54();
-    virtual void v_58();
-    virtual void v_5C();
-    virtual void v_60();
-    virtual void v_64();
-    virtual void v_68();
-    virtual void v_6C();
-    virtual void v_70();
-    virtual void v_74();
-    virtual void v_78();
-    virtual void v_7C();
-    virtual void v_80();
-    virtual void v_84();
-    virtual void v_88(s32, s32, s32);
-};
-
 typedef struct Ent {
     char *data;     /* 0x0 */
     s16 type;       /* 0x4 */
@@ -142,7 +106,7 @@ static inline s32 find_ent(UnkObj_A *p) {
     return i;
 }
 
-extern "C" void func_09B0B1E8_game_task(Obj *obj, int arg1) {
+extern "C" void func_09B0B1E8_game_task(Unk09AC46B0 *obj, int arg1) {
     UnkObj_A *p = (UnkObj_A *)obj;
     Ent *e;
     s32 i;
@@ -176,12 +140,12 @@ extern "C" void func_09B0B1E8_game_task(Obj *obj, int arg1) {
                         p->unk1F4 = *(u16 *)(d + 0xC);
                     }
                 }
-                obj->v_88(7, e->arg, 0);
+                obj->vfunc_88(7, e->arg, 0);
             } else if (*(s32 *)((char *)p + 0x5C4) == 0) {
-                obj->v_88(0, 12, 0);
+                obj->vfunc_88(0, 12, 0);
             } else {
                 p->unk4B4 = 5;
-                obj->v_88(0, 10, 0);
+                obj->vfunc_88(0, 10, 0);
             }
         } else {
             p->unk1D4 = 2;

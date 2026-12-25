@@ -10,8 +10,8 @@
 
 typedef unsigned char u8;
 
-extern void func_09B39DA0_game_task(char *p, u8 mode);
+extern void func_09B39DA0_game_task(Unk09AC46B0 *p, u8 mode);
 
-void func_09B3D0C8_game_task(UnkObj_A *p) {
-    func_09B39DA0_game_task((char *)p, 1);
+void func_09B3D0C8_game_task(Unk09AC46B0 *p) {
+    func_09B39DA0_game_task(p, 1);
 }

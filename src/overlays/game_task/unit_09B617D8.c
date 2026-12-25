@@ -12,21 +12,21 @@ typedef unsigned int u32;
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 
-void func_09B617D8_game_task(char *p) {
+void func_09B617D8_game_task(Unk09AC46B0 *p) {
     u32 step;
     u32 cur;
     u32 target;
     u32 diff;
 
     step = func_08865CB8((UnkObj_A *)p, 0, 1) != 0 ? 0x71C : 0xFA4;
-    cur = *(u32 *)(p + 0x1F4);
-    target = *(u16 *)(p + 0x320);
+    cur = p->unk1F4;
+    target = p->unk320;
     diff = (u16)(target - (u16)cur);
     if ((u16)(diff + step) < step * 2) {
-        *(u32 *)(p + 0x1F4) = target;
+        p->unk1F4 = target;
     } else if (diff < 0x8000) {
-        *(u32 *)(p + 0x1F4) = (u16)(cur + step);
+        p->unk1F4 = (u16)(cur + step);
     } else {
-        *(u32 *)(p + 0x1F4) = (u16)(cur - step);
+        p->unk1F4 = (u16)(cur - step);
     }
 }

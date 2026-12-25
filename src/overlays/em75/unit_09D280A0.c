@@ -20,26 +20,26 @@ typedef struct Ent {
 
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern u8 func_09AD9A10(UnkObj_A *o, s32 arg1, u8 flags);
-extern void func_09D26158_em75(UnkObj_A *p, s16 a1, s32 a2);
+extern void func_09D26158_em75(Unk09AC46B0 *p, s16 a1, s32 a2);
 
-void func_09D280A0_em75(UnkObj_A *p) {
+void func_09D280A0_em75(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228(p, 3, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 3, 0, 0);
         break;
     case 1:
-        if ((u8)func_09AD9A10(p, 0x40, 0) == 1) {
+        if ((u8)func_09AD9A10((UnkObj_A *)p, 0x40, 0) == 1) {
             p->unk1D5++;
-            func_09AC5228(p, 1, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 1, 0, 0);
             p->unk414 = 10;
         }
         break;
     case 2:
         if (p->unkBE == 0) {
-            func_09D26158_em75(p, 0, 0);
+            func_09D26158_em75((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }
         break;
     }

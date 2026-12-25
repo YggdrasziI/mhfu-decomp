@@ -13,9 +13,9 @@ typedef unsigned char u8;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B646B0_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
-extern void func_09AF4288_game_task(UnkObj_A *);
+extern void func_09AF4288_game_task(Unk09AC46B0 *);
 
-void func_09AF4BC8_game_task(UnkObj_A *o) {
+void func_09AF4BC8_game_task(Unk09AC46B0 *o) {
     char *p = o->unk790;
 
     switch (o->unk1D5) {
@@ -34,7 +34,7 @@ void func_09AF4BC8_game_task(UnkObj_A *o) {
         break;
     case 2:
         if (--o->unk414 <= 0) {
-            func_09AF4288_game_task((UnkObj_A *)o);
+            func_09AF4288_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
         }
         break;
     }

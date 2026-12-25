@@ -29,11 +29,11 @@ extern Off D_09D588E4_em75[]; /* D_09D588E0_em75 + 4: the z column */
 extern s8 *D_09D589E0_em75[];
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_09B664A0(f32, Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
+extern void func_09B664A0(f32, Unk09C18FD0 *, Unk09AC46B0 *, Vec *, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08864408(char *, s32, f32);
 extern void func_09D1C910_em75(f32, UnkObj_A *, s32, s32);
-extern void func_09D26158_em75(UnkObj_A *, s16, s32);
+extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -78,7 +78,7 @@ static inline void vec_add(Vec *a, Vec *b) {
     }
 }
 
-void func_09D2D818_em75(UnkObj_A *o, s32 arg1) {
+void func_09D2D818_em75(Unk09AC46B0 *o, s32 arg1) {
     Vec pos;
     Vec v;
     s8 *e;
@@ -91,7 +91,7 @@ void func_09D2D818_em75(UnkObj_A *o, s32 arg1) {
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09AC5228(o, 0x2E, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 0x2E, 0, 0);
         break;
     case 1:
         if ((u8)func_08864408(o->unk80, 0, 200.0f) == 1) {
@@ -102,11 +102,11 @@ void func_09D2D818_em75(UnkObj_A *o, s32 arg1) {
         break;
     case 2:
         if ((u8)func_08864348(o->unk80, 0, 222.0f) == 1) {
-            func_09D1C910_em75(1.8f, o, 0, 0);
+            func_09D1C910_em75(1.8f, (UnkObj_A *)o, 0, 0);
         }
         if ((o->unk414)++ == D_09D588C8_em75[o->unk1D6]) {
             e = D_09D589E0_em75[(s8)arg1] + o->unk1D6;
-            func_08865F24(o, &pos, 2);
+            func_08865F24((UnkObj_A *)o, &pos, 2);
             n = o->unk1D6 & 7;
             vec_set(&v, D_09D588E0_em75[e[0]].x, 0.0f, D_09D588E4_em75[e[0]].x, 0.0f);
             vec_rot_y(&v, ANG(o->unk1F4));
@@ -133,7 +133,7 @@ void func_09D2D818_em75(UnkObj_A *o, s32 arg1) {
     case 3:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D26158_em75(o, 0, 0);
+            func_09D26158_em75((Unk09AC46B0 *)(UnkObj_A *)o, 0, 0);
         }
         break;
     }

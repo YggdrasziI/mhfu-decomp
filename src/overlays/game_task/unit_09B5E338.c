@@ -18,20 +18,20 @@ typedef struct Vec Vec;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern void func_09B5D6B0_game_task(UnkObj_A *);
+extern void func_09B5D6B0_game_task(Unk09AC46B0 *);
 
-void func_09B5E338_game_task(UnkObj_A *p, s32 flag) {
+void func_09B5E338_game_task(Unk09AC46B0 *p, s32 flag) {
     char *q = p->unk790;
     u16 a;
 
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 = p->unk1D5 + 1;
-        func_09AC5228_game_task(p, 0x15, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, 0x15, 0, 0);
         if ((u8)flag == 0) {
             *(s16 *)(q + 0x30) = 0x26A;
         } else {
-            a = (u16)(func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4);
+            a = (u16)(func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4);
             if (a < 0x4000) {
                 a = 0x4000;
             } else if (a > 0xA000) {
@@ -43,7 +43,7 @@ void func_09B5E338_game_task(UnkObj_A *p, s32 flag) {
     case 1:
         p->unk1F4 += *(s16 *)(q + 0x30);
         if ((s32)((p->unkBC & 1) != 0) == 0) {
-            func_09B5D6B0_game_task(p);
+            func_09B5D6B0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

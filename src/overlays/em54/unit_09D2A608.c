@@ -28,7 +28,7 @@ extern u8 func_08864408(f32, char *, s32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
 
-void func_09D2A608_em54(UnkObj_A *o) {
+void func_09D2A608_em54(Unk09AC46B0 *o) {
     Sub *s = (Sub *)o->unk790;
     f32 d;
     u8 st;
@@ -41,8 +41,8 @@ void func_09D2A608_em54(UnkObj_A *o) {
         o->unk410 &= ~2;
         o->unk1F0 = 0;
         o->unk1F8 = 0;
-        func_09AC5228(o, 0xB, 0, 0);
-        func_08865E40(o);
+        func_09AC5228((UnkObj_A *)o, 0xB, 0, 0);
+        func_08865E40((UnkObj_A *)o);
         o->unk244 = -10.0f;
         d = o->unk204 - (1000.0f + o->unk2CC);
         if (d > 0.0f) {
@@ -59,7 +59,7 @@ void func_09D2A608_em54(UnkObj_A *o) {
         s->ang[0] = 0;
         s->ang[1] = o->unk1F4;
         s->ang[2] = 0;
-        func_09AC8CF8(o, s->ang);
+        func_09AC8CF8((UnkObj_A *)o, s->ang);
         if (o->unk244 < -10.0f) {
             o->unk244 += 0.75f;
         }
@@ -70,11 +70,11 @@ void func_09D2A608_em54(UnkObj_A *o) {
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             if (0.0f == o->unk244) {
                 o->unk1D5++;
-                func_09AC5228(o, 0x11, 0, 0);
+                func_09AC5228((UnkObj_A *)o, 0x11, 0, 0);
                 o->unk1F0 = 0;
                 o->unk1F8 = 0;
                 o->unk280 = 0;
-                func_08812F90(D_089CBBE4, 1, o);
+                func_08812F90(D_089CBBE4, 1, (UnkObj_A *)o);
                 o->unk204 = o->unk2CC;
             }
         }
@@ -83,11 +83,11 @@ void func_09D2A608_em54(UnkObj_A *o) {
         if (o->unk4AE == 0) {
             if ((s32)((o->unkBC & 1) != 0) == 0) {
                 o->unk1D5 = st + 1;
-                func_09D211F8_em54(o, 0, 0);
+                func_09D211F8_em54((UnkObj_A *)o, 0, 0);
             }
         } else if ((u8)func_08864408(146.0f, (char *)o->unk80, 0) != 0) {
             o->unk1D5++;
-            func_09D211F8_em54(o, 0, 0);
+            func_09D211F8_em54((UnkObj_A *)o, 0, 0);
         }
         break;
     }

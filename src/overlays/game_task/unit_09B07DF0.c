@@ -7,23 +7,23 @@
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_09B07F58_game_task(UnkObj_A *, s32);
-extern void func_09B07FF0_game_task(UnkObj_A *, s32);
-extern void func_09B08070_game_task(UnkObj_A *, s32);
-extern void func_09B080D8_game_task(UnkObj_A *, s32);
-extern void func_09B08208_game_task(UnkObj_A *, s32);
-extern void func_09B08270_game_task(UnkObj_A *, s32);
-extern void func_09B082D8_game_task(UnkObj_A *, s32);
-extern void func_09B08340_game_task(UnkObj_A *, s32);
-extern void func_09B08420_game_task(UnkObj_A *, s32);
-extern void func_09B084A8_game_task(UnkObj_A *, s32);
-extern void func_09B08518_game_task(UnkObj_A *, s32);
-extern void func_09B085A8_game_task(UnkObj_A *, s32);
-extern void func_09B08628_game_task(UnkObj_A *, s32);
-extern void func_09B086A8_game_task(UnkObj_A *, s32);
-extern void func_09B08718_game_task(UnkObj_A *, s32, s32);
+extern void func_09B07F58_game_task(Unk09AC46B0 *, s32);
+extern void func_09B07FF0_game_task(Unk09AC46B0 *, s32);
+extern void func_09B08070_game_task(Unk09AC46B0 *, s32);
+extern void func_09B080D8_game_task(Unk09AC46B0 *, s32);
+extern void func_09B08208_game_task(Unk09AC46B0 *, s32);
+extern void func_09B08270_game_task(Unk09AC46B0 *, s32);
+extern void func_09B082D8_game_task(Unk09AC46B0 *, s32);
+extern void func_09B08340_game_task(Unk09AC46B0 *, s32);
+extern void func_09B08420_game_task(Unk09AC46B0 *, s32);
+extern void func_09B084A8_game_task(Unk09AC46B0 *, s32);
+extern void func_09B08518_game_task(Unk09AC46B0 *, s32);
+extern void func_09B085A8_game_task(Unk09AC46B0 *, s32);
+extern void func_09B08628_game_task(Unk09AC46B0 *, s32);
+extern void func_09B086A8_game_task(Unk09AC46B0 *, s32);
+extern void func_09B08718_game_task(Unk09AC46B0 *, s32, s32);
 
-void func_09B07DF0_game_task(UnkObj_A *obj, s32 arg1) {
+void func_09B07DF0_game_task(Unk09AC46B0 *obj, s32 arg1) {
     switch (obj->unk299) {
     case 0:
         func_09B07F58_game_task(obj, arg1);
@@ -47,7 +47,7 @@ void func_09B07DF0_game_task(UnkObj_A *obj, s32 arg1) {
         func_09B082D8_game_task(obj, arg1);
         break;
     case 7:
-        func_09B08340_game_task(obj, arg1);
+        func_09B08340_game_task((Unk09AC46B0 *)(UnkObj_A *)obj, arg1);
         break;
     case 8:
         func_09B08420_game_task(obj, arg1);

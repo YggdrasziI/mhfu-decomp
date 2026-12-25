@@ -1,5 +1,25 @@
 /* The fields of Unk088CE05C (unk_objects.h), also the first ones of Unk09A652A0. */
 #include "unk_obj_a.inc"
+#ifdef __cplusplus
+    /* table of the characters of game_task: D_089BB2AC */
+    virtual void vfunc_40();
+    virtual void vfunc_44();
+    virtual void vfunc_48();
+    virtual void vfunc_4C();
+    virtual void vfunc_50();
+    virtual void vfunc_54(int, int, void *, int);
+    virtual void vfunc_58(char *, int);
+    virtual void vfunc_5C();
+    virtual void vfunc_60();
+    virtual void vfunc_64();
+    virtual unsigned char vfunc_68(short);
+    virtual void vfunc_6C(unsigned short, int, int);
+    virtual unsigned char vfunc_70();
+    virtual void vfunc_74();
+    virtual void vfunc_78();
+    virtual unsigned char vfunc_7C();
+    virtual void vfunc_80(short, int);
+#endif
     char pad7A0[0x50];
     /* 0x7F0 */ unsigned char unk7F0;
     char pad7F1[0x3];

@@ -11,8 +11,8 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
-extern void func_09D1F000_em02(UnkObj_A *p, s32 idx);
-extern void func_09D1FAA0_em02(UnkObj_A *p, s32 a1);
+extern void func_09D1F000_em02(Unk09AC46B0 *p, s32 idx);
+extern void func_09D1FAA0_em02(Unk09AC46B0 *p, s32 a1);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -28,7 +28,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09D20678_em02(UnkObj_A *p) {
+void func_09D20678_em02(Unk09AC46B0 *p) {
     char *q = p->unk790;
 
     switch (p->unk1D5) {
@@ -51,17 +51,17 @@ void func_09D20678_em02(UnkObj_A *p) {
                 p->unk208, 1.0f);
         break;
     case 1:
-        func_09D1F000_em02((UnkObj_A *)p, 1);
+        func_09D1F000_em02(p, 1);
         if (p->unk204 >= *(f32 *)(q + 0x34)) {
             p->unk204 = *(f32 *)(q + 0x34);
         }
         if (--p->unk414 <= 0) {
             (p->unk1D5)++;
-            func_09D1FAA0_em02((UnkObj_A *)p, 0);
+            func_09D1FAA0_em02((Unk09AC46B0 *)(UnkObj_A *)p, 0);
         }
         break;
     case 2:
-        func_09D1F000_em02((UnkObj_A *)p, 1);
+        func_09D1F000_em02(p, 1);
         if (p->unk204 >= *(f32 *)(q + 0x34)) {
             p->unk204 = *(f32 *)(q + 0x34);
         }

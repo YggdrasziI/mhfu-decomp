@@ -16,7 +16,7 @@ extern "C" void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern "C" u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern "C" void func_09ACD460(UnkObj_A *arg0, void *arg1);
 extern "C" void func_09AC8CF8(UnkObj_A *, s32 *);
-extern "C" void func_09D1EC00_em07(UnkObj_A *);
+extern "C" void func_09D1EC00_em07(Unk09AC46B0 *);
 
 inline void Vec::set(f32 x, f32 y, f32 z, f32 w) {
     Vec *dst = this;
@@ -63,7 +63,7 @@ extern "C" void func_09D1F778_em07(UnkObj_A *p) {
         func_09AC8CF8(p, (s32 *)&ang);
         if ((bool) (p->unkBC & 1) == 0) {
             (p->unk1D5)++;
-            func_09D1EC00_em07(p);
+            func_09D1EC00_em07((Unk09AC46B0 *)p);
         }
         break;
     }

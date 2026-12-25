@@ -51,7 +51,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, float *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 
-void func_09AD7868_game_task(UnkObj_A *arg0, float *arg1) {
+void func_09AD7868_game_task(Unk09AC46B0 *arg0, float *arg1) {
     Ent e;
     Row *row;
     s32 mode;

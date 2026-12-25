@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #include "unk_village.h"
 
 #pragma optimize_for_size off
@@ -141,27 +142,10 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-typedef struct Obj {
-    char pad0[0xBC];
-    u16 animFlags; /* 0xBC, bit 0: animation still running */
-    char padBE[0x117];
-    u8 step; /* 0x1D5 */
-    char pad1D6[0x1E];
-    s32 unk1F4; /* heading, 65536 units per turn */
-    char pad1F8[8];
-    Vec pos; /* 0x200 */
-    char pad210[0x66];
-    u8 unk276;
-    char pad277[0x55];
-    f32 unk2CC;
-    char pad2D0[0x144];
-    s32 unk414;
-} Obj;
-
 extern Unk09CFB898 *D_09CFB898;
 
-extern void func_09ABD108_lobby_task(Obj *, s32, s32, s32, s32);
-extern void func_09ABE3A8_lobby_task(Obj *);
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern void func_09C1C048(Unk09CFB898 *);
 
 static inline f32 vec_yaw(Vec *v) {
@@ -173,219 +157,219 @@ static inline f32 vec_yaw(Vec *v) {
 
 /* Scripted walk: each step waits for a position or for the end of an animation,
  * then turns the character towards the next point. */
-void func_09ACFE58_lobby_task(Obj *o) {
-    switch (o->step) {
+void func_09ACFE58_lobby_task(UnkObj_A *o) {
+    switch (o->unk1D5) {
     case 0:
-        func_09ABE3A8_lobby_task(o);
-        func_09ABD108_lobby_task(o, 0x3F7, 1, 0, 0);
-        o->step++;
+        func_09ABE3A8_lobby_task((UnkObj_A *)o);
+        func_09ABD108_lobby_task((UnkObj_A *)o, 0x3F7, 1, 0, 0);
+        o->unk1D5++;
         break;
     case 1:
-        if (o->pos.z <= 5716.0f) {
+        if (o->unk208 <= 5716.0f) {
             Vec d;
             f32 z;
 
-            z = o->pos.z;
-            d.x = o->pos.x - 5170.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 5170.0f;
             d.y = 0.0f;
             d.z = z - 5250.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            func_09ABD108_lobby_task(o, 0x449, 2, 0xA, 0);
-            o->step++;
+            func_09ABD108_lobby_task((UnkObj_A *)o, 0x449, 2, 0xA, 0);
+            o->unk1D5++;
         }
         break;
     case 2:
-        if ((o->animFlags & 1) == 0) {
+        if ((o->unkBC & 1) == 0) {
             Vec d;
             f32 z;
 
-            z = o->pos.z;
-            d.x = o->pos.x - 5334.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 5334.0f;
             d.y = 0.0f;
             d.z = z - 5264.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            func_09ABD108_lobby_task(o, 0x3F7, 2, 0xA, 0);
-            o->step++;
+            func_09ABD108_lobby_task((UnkObj_A *)o, 0x3F7, 2, 0xA, 0);
+            o->unk1D5++;
         }
         break;
     case 3:
-        if (o->pos.x >= 5334.0f) {
+        if (o->unk200 >= 5334.0f) {
             Vec d;
             f32 z;
 
-            z = o->pos.z;
-            d.x = o->pos.x - 5380.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 5380.0f;
             d.y = 0.0f;
             d.z = z - 5650.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            o->step++;
+            o->unk1D5++;
         }
         break;
     case 4:
-        if (o->pos.z >= 5650.0f) {
+        if (o->unk208 >= 5650.0f) {
             o->unk1F4 = 0x4000;
-            func_09ABD108_lobby_task(o, 0x3EA, 4, 0, 0);
-            o->step++;
+            func_09ABD108_lobby_task((UnkObj_A *)o, 0x3EA, 4, 0, 0);
+            o->unk1D5++;
         }
         break;
     case 5:
-        if ((o->animFlags & 1) == 0) {
+        if ((o->unkBC & 1) == 0) {
             Vec d;
             f32 z;
 
-            z = o->pos.z;
-            d.x = o->pos.x - 4684.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 4684.0f;
             d.y = 0.0f;
             d.z = z - 5460.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
             o->unk414 = 0;
-            func_09ABD108_lobby_task(o, 0x3F7, 2, 0xA, 0);
-            o->step++;
+            func_09ABD108_lobby_task((UnkObj_A *)o, 0x3F7, 2, 0xA, 0);
+            o->unk1D5++;
         }
         break;
     case 6:
         o->unk414++;
-        if (o->pos.x <= 4684.0f) {
+        if (o->unk200 <= 4684.0f) {
             o->unk1F4 = 0xC001;
-            func_09ABD108_lobby_task(o, 0x3EA, 4, 0, 0);
-            o->step++;
+            func_09ABD108_lobby_task((UnkObj_A *)o, 0x3EA, 4, 0, 0);
+            o->unk1D5++;
         }
         break;
     case 7:
-        if ((o->animFlags & 1) == 0) {
+        if ((o->unkBC & 1) == 0) {
             Vec d;
             f32 z;
 
-            z = o->pos.z;
-            d.x = o->pos.x - 4885.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 4885.0f;
             d.y = 0.0f;
             d.z = z - 5251.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            func_09ABD108_lobby_task(o, 0x3F7, 2, 0xA, 0);
-            o->step++;
+            func_09ABD108_lobby_task((UnkObj_A *)o, 0x3F7, 2, 0xA, 0);
+            o->unk1D5++;
         }
         break;
     case 8:
-        if (o->pos.x >= 4885.0f) {
+        if (o->unk200 >= 4885.0f) {
             Vec d;
             f32 z;
 
-            z = o->pos.z;
-            d.x = o->pos.x - 5028.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 5028.0f;
             d.y = 0.0f;
             d.z = z - 5183.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            o->step++;
+            o->unk1D5++;
         }
         break;
     case 9:
-        if (o->pos.x >= 5028.0f) {
+        if (o->unk200 >= 5028.0f) {
             Vec d;
             f32 z;
 
-            z = o->pos.z;
-            d.x = o->pos.x - 5172.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 5172.0f;
             d.y = 0.0f;
             d.z = z - 5251.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            o->step++;
+            o->unk1D5++;
         }
         break;
     case 10:
-        if (o->pos.x >= 5172.0f) {
+        if (o->unk200 >= 5172.0f) {
             Vec d;
             f32 z;
 
-            z = o->pos.z;
-            d.x = o->pos.x - 5172.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 5172.0f;
             d.y = 0.0f;
             d.z = z - 5508.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            o->step++;
+            o->unk1D5++;
         }
         break;
     case 11:
-        if (o->pos.z >= 5508.0f) {
+        if (o->unk208 >= 5508.0f) {
             Vec d;
 
-            d.z = o->pos.z - 5508.0f;
+            d.z = o->unk208 - 5508.0f;
             d.y = 0.0f;
-            d.x = o->pos.x - 4885.0f;
+            d.x = o->unk200 - 4885.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            o->step++;
+            o->unk1D5++;
         }
         break;
     case 12:
-        if (o->pos.x <= 4885.0f) {
+        if (o->unk200 <= 4885.0f) {
             Vec d;
             f32 z;
 
-            z = o->pos.z;
-            d.x = o->pos.x - 4885.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 4885.0f;
             d.y = 0.0f;
             d.z = z - 5251.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            o->step++;
+            o->unk1D5++;
         }
         break;
     case 13:
-        if (o->pos.z <= 5251.0f) {
+        if (o->unk208 <= 5251.0f) {
             Vec d;
             f32 z;
 
-            z = o->pos.z;
-            d.x = o->pos.x - 5028.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 5028.0f;
             d.y = 0.0f;
             d.z = z - 5183.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            o->step++;
+            o->unk1D5++;
         }
         break;
     case 14:
-        if (o->pos.x >= 5028.0f) {
+        if (o->unk200 >= 5028.0f) {
             Vec d;
             f32 z;
 
-            o->pos.x = 5028.0f;
-            o->pos.y = 1.0f;
-            o->pos.z = 5183.0f;
-            z = o->pos.z;
-            d.x = o->pos.x - 5040.0f;
+            o->unk200 = 5028.0f;
+            o->unk204 = 1.0f;
+            o->unk208 = 5183.0f;
+            z = o->unk208;
+            d.x = o->unk200 - 5040.0f;
             d.y = 0.0f;
             d.z = z - 5379.0f;
             d.w = 0.0f;
             o->unk1F4 = HEADING(d);
-            func_09ABD108_lobby_task(o, 0x3F5, 4, 0, 0);
+            func_09ABD108_lobby_task((UnkObj_A *)o, 0x3F5, 4, 0, 0);
             o->unk276 = 0x11;
-            o->step++;
+            o->unk1D5++;
         }
         break;
     case 15:
-        if ((o->animFlags & 1) == 0) {
-            func_09ABD108_lobby_task(o, 0x442, 4, 0, 0);
-            o->step++;
+        if ((o->unkBC & 1) == 0) {
+            func_09ABD108_lobby_task((UnkObj_A *)o, 0x442, 4, 0, 0);
+            o->unk1D5++;
         }
         break;
     case 16:
-        if ((o->animFlags & 1) == 0) {
+        if ((o->unkBC & 1) == 0) {
             func_09C1C048(D_09CFB898);
-            o->step++;
+            o->unk1D5++;
         }
         break;
     }
-    if (o->step < 15) {
-        o->unk2CC = o->pos.y;
+    if (o->unk1D5 < 15) {
+        o->unk2CC = o->unk204;
     } else {
         o->unk2CC = 71.6875f;
     }

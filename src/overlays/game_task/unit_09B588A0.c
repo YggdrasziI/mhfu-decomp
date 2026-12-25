@@ -16,9 +16,9 @@ typedef float f32;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B58720_game_task(UnkObj_A *);
-extern void func_09B585A0_game_task(UnkObj_A *);
+extern void func_09B585A0_game_task(Unk09AC46B0 *);
 
-void func_09B588A0_game_task(UnkObj_A *p) {
+void func_09B588A0_game_task(Unk09AC46B0 *p) {
     f32 y;
 
     switch (p->unk1D5) {
@@ -34,7 +34,7 @@ void func_09B588A0_game_task(UnkObj_A *p) {
         }
     case 1:
         if (--p->unk414 <= 0) {
-            func_09B585A0_game_task((UnkObj_A *)p);
+            func_09B585A0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
             return;
         }
         y = p->unk204;

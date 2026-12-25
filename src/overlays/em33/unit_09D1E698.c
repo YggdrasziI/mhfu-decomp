@@ -2,13 +2,15 @@
  * Bounds (hypothesis): one function, func_09D1E698_em33.
  * Same code as func_09AE3A58_game_task (src/overlays/game_task/unit_09AE3A58.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D1E698_em33 (em33.ovl, ULES01213) */
 typedef unsigned char u8;
 
-void func_09D1E6E0_em33(void *arg0);
+void func_09D1E6E0_em33(Unk09AC46B0 *arg0);
 
-void func_09D1E698_em33(char *arg0) {
-    char *p = arg0 + 0x790;
+void func_09D1E698_em33(Unk09AC46B0 *arg0) {
+    char *p = arg0->unk790;
 
     switch (*(u8 *)(p + 0x10)) {
     case 0:

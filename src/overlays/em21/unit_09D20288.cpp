@@ -11,53 +11,37 @@
  * C++ for the virtual call.
  */
 
+#include "unk_objects.h"
+
 #pragma exceptions off
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned char u8;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x1D5 - 0x4];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x410 - 0x1D6];
-    s32 flags410; /* 0x410 */
-    char pad414[0x6DB - 0x414];
-    u8 flag6DB; /* 0x6DB */
-};
-
 extern char D_09D2B8C8_em21[];
 
 extern "C" {
-void func_09AD9DD0(Obj *o, char *a1);
-u8 func_09AD9DE0(Obj *o, char *a1);
-void func_09D1E460_em21(Obj *o, u8 a, u8 b);
+void func_09AD9DD0(Unk09AC46B0 *o, char *a1);
+u8 func_09AD9DE0(Unk09AC46B0 *o, char *a1);
+void func_09D1E460_em21(Unk09AC46B0 *o, u8 a, u8 b);
 
-void func_09D20288_em21(Obj *o) {
-    switch (o->state) {
+void func_09D20288_em21(Unk09AC46B0 *o) {
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->flags410 &= ~2;
+        o->unk1D5++;
+        o->unk410 &= ~2;
         func_09D1E460_em21(o, 4, 0);
         func_09AD9DD0(o, D_09D2B8C8_em21);
         break;
     case 1:
         if ((u8)func_09AD9DE0(o, D_09D2B8C8_em21) == 1) {
-            o->state++;
+            o->unk1D5++;
             o->vfunc_88(2, 0xA, 3);
         }
         break;
     case 2:
-        if (o->flag6DB) {
+        if (o->unk6DB) {
             o->vfunc_88(2, 0xA, 3);
         }
         break;

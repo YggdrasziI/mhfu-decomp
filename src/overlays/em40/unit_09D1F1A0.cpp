@@ -37,7 +37,7 @@ void func_09D1CDD8_em40(UnkObj_A *p, u8 a1);
 
 }
 
-extern "C" void func_09D1F1A0_em40(UnkObj_A *p) {
+extern "C" void func_09D1F1A0_em40(Unk09AC46B0 *p) {
     char *s;
 
     s = p->unk790;
@@ -55,7 +55,7 @@ extern "C" void func_09D1F1A0_em40(UnkObj_A *p) {
         func_09D1C880_em40((UnkObj_A *)p, 1);
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            ((Obj *)p)->v88(2, 1, 1);
+            ((Obj *)(UnkObj_A *)p)->v88(2, 1, 1);
         }
         func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x44), 1);
         if (p->unk414 == 300) {

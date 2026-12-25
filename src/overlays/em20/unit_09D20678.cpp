@@ -1,6 +1,7 @@
 /* unit_09D20678: module em20 (ULES01213)
  * Bounds (hypothesis): one function, func_09D20678_em20.
  */
+#include "unk_objects.h"
 #include "unk_ui.h"
 
 /* func_09D20678_em20 (em20.ovl, ULES01213) */
@@ -38,69 +39,22 @@ struct Ent {
 };
 
 /* Placeholder class; field names are their offsets. */
-struct Obj {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(s32 a, s32 b, s32 c);
-    char pad004[0x1D5 - 0x4];
-    u8 state;                /* 0x1D5 */
-    char pad1D6[0x1E8 - 0x1D6];
-    u8 b1E8;                 /* 0x1E8 */
-    char pad1E9[0x1F0 - 0x1E9];
-    s32 w1F0;                /* 0x1F0 */
-    s32 w1F4;                /* 0x1F4 */
-    char pad1F8[0x200 - 0x1F8];
-    Vec v200;                /* 0x200; .y is 0x204 */
-    char pad210[0x248 - 0x210];
-    f32 f248;                /* 0x248 */
-    char pad24C[0x280 - 0x24C];
-    u8 b280;                 /* 0x280 */
-    char pad281[0x29A - 0x281];
-    u16 h29A;                /* 0x29A */
-    char pad29C[0x2CC - 0x29C];
-    f32 f2CC;                /* 0x2CC */
-    char pad2D0[0x2E0 - 0x2D0];
-    u16 h2E0;                /* 0x2E0 */
-    char pad2E2[0x410 - 0x2E2];
-    s32 w410;                /* 0x410 */
-    s32 timer;               /* 0x414 */
-    char pad418[0x504 - 0x418];
-    u16 h504;                /* 0x504 */
-    u16 h506;                /* 0x506 */
-    char pad508[0x540 - 0x508];
-    u16 h540;                /* 0x540 */
-    char pad542[0x5D0 - 0x542];
-    Vec tgt;                 /* 0x5D0 */
-    char pad5E0[0x6DB - 0x5E0];
-    u8 b6DB;                 /* 0x6DB */
-    char pad6DC[0x76A - 0x6DC];
-    u16 h76A;                /* 0x76A */
-    char pad76C[0x790 - 0x76C];
-    Sub sub;                 /* 0x790 */
-};
-
 extern "C" {
 
 extern Unk089CBBEC *D_089CBBEC;
 extern Ent D_09CDEF40[];
 extern char D_09D32618_em20[];
-void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_08865E40(Obj *o);
-f32 *func_09AD1D08(Obj *o, char *e);
-u16 func_09AC8AF0(Obj *o, Vec *a, Vec *b);
-void func_09AD8880(Obj *o, s32 flags, char *p);
-void func_09AC8CF8(Obj *o, s32 *q);
-void func_09ACFC00(Obj *o, Vec *out);
+void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
+void func_08865E40(Unk09AC46B0 *o);
+f32 *func_09AD1D08(Unk09AC46B0 *o, char *e);
+u16 func_09AC8AF0(Unk09AC46B0 *o, Vec *a, Vec *b);
+void func_09AD8880(Unk09AC46B0 *o, s32 flags, char *p);
+void func_09AC8CF8(Unk09AC46B0 *o, s32 *q);
+void func_09ACFC00(Unk09AC46B0 *o, Vec *out);
 s32 func_09C40040(u16 idx, Vec *pos);
-void func_09ACFE38(Obj *o);
-void func_09AB9070(Obj *o, Vec *v);
-void func_08844390(Unk089CBBEC *a, Obj *o);
+void func_09ACFE38(Unk09AC46B0 *o);
+void func_09AB9070(Unk09AC46B0 *o, Vec *v);
+void func_08844390(Unk089CBBEC *a, Unk09AC46B0 *o);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -124,53 +78,53 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09D20678_em20(Obj *o) {
+void func_09D20678_em20(Unk09AC46B0 *o) {
     Sub *s;
 
-    s = &o->sub;
-    switch (o->state) {
+    s = (Sub *)o->unk790;
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 2;
-        o->w410 &= ~2;
+        o->unk1D5++;
+        o->unk280 = 2;
+        o->unk410 &= ~2;
         s->w24 = 0x100;
         func_09AC5228(o, 0xF, 0, 0);
         func_08865E40(o);
-        o->f248 = 80.0f;
-        o->h76A = func_09AC8AF0(o, &o->v200, &o->tgt);
-        o->w1F4 = o->h76A;
-        o->h540 = 0xFFFF;
+        o->unk248 = 80.0f;
+        o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk1F4 = o->unk76A;
+        o->unk540 = 0xFFFF;
         s->b48 = 1;
         break;
     case 1: {
         Vec a;
         Vec b;
         f32 d;
-        o->h76A = func_09AC8AF0(o, &o->v200, &o->tgt);
-        o->h76A = o->h76A - o->w1F4;
+        o->unk76A = func_09AC8AF0(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk76A = o->unk76A - o->unk1F4;
         func_09AD8880(o, 0xE5, D_09D32618_em20);
-        s->w10 = o->w1F0;
-        s->w14 = o->w1F4;
+        s->w10 = o->unk1F0;
+        s->w14 = o->unk1F4;
         s->w18 = 0;
         func_09AC8CF8(o, &s->w10);
-        vec_copy(&o->v200, &a);
-        vec_copy(&o->tgt, &b);
+        vec_copy((Vec *)&o->unk200, &a);
+        vec_copy((Vec *)&o->unk5D0, &b);
         a.y = 0.0f;
         b.y = 0.0f;
         d = vec_dist(&a, &b);
-        o->timer--;
-        if (d <= 1000.0f || o->timer < 0) {
-            o->state++;
-            o->timer = 600;
-            o->v88(2, 1, 1);
+        o->unk414--;
+        if (d <= 1000.0f || o->unk414 < 0) {
+            o->unk1D5++;
+            o->unk414 = 600;
+            o->vfunc_88(2, 1, 1);
         }
         break;
     }
     case 2:
-        if (o->b6DB != 0) {
-            if (--o->timer <= 0) {
-                o->timer = 600;
-                o->v88(2, 1, 1);
+        if (o->unk6DB != 0) {
+            if (--o->unk414 <= 0) {
+                o->unk414 = 600;
+                o->vfunc_88(2, 1, 1);
             }
         }
         break;

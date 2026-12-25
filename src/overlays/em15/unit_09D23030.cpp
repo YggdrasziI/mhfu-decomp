@@ -1,6 +1,8 @@
 /* unit_09D23030: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D23030_em15.
  */
+#include "unk_objects.h"
+
 /* func_09D23030_em15: sets the byte at +0x529 to 5 and copies the float at
  * +0x2A0 to +0x204, then steps the byte state at +0x1D5: state 0 sets up
  * (func_09AC5228(obj, 0x77, 0, 0), timer +0x414 = 300); state 1 measures the
@@ -20,20 +22,6 @@ typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
-
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x1D5 - 0x4];
-    u8 state; /* 0x1D5 */
-};
 
 #define P(o, off, t) (*(t *)((char *)(o) + (off)))
 
@@ -71,22 +59,22 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 }
 
 extern "C" {
-void func_09AC5228(Obj *, s32, s32, s32);
-void func_09AD10A0(Obj *, char *);
-u8 func_09AD9B50(Obj *, u16, s32);
-void func_09D1EC28_em15(Obj *);
+void func_09AC5228(Unk09AC46B0 *, s32, s32, s32);
+void func_09AD10A0(Unk09AC46B0 *, char *);
+u8 func_09AD9B50(Unk09AC46B0 *, u16, s32);
+void func_09D1EC28_em15(Unk09AC46B0 *);
 
-void func_09D23030_em15(Obj *o) {
+void func_09D23030_em15(Unk09AC46B0 *o) {
     char *q;
 
     P(o, 0x529, u8) = 5;
     P(o, 0x204, f32) = P(o, 0x2A0, f32);
-    q = (char *)o + 0x790;
-    switch (o->state) {
+    q = o->unk790;
+    switch (o->unk1D5) {
     case 0:
         P(o, 0x280, u8) = 2;
         func_09AC5228(o, 0x77, 0, 0);
-        o->state++;
+        o->unk1D5++;
         P(o, 0x1D7, u8) = 0;
         P(o, 0x410, s32) &= ~2;
         P(o, 0x414, s32) = 300;
@@ -95,7 +83,7 @@ void func_09D23030_em15(Obj *o) {
         if (dist_xz((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0)) <= 300.0f ||
             --P(o, 0x414, s32) <= 0) {
             if (--P(q, 0xA, s8) <= 0) {
-                o->state++;
+                o->unk1D5++;
                 func_09D1EC28_em15(o);
             } else {
                 P(o, 0x50E, u16)++;

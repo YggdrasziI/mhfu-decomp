@@ -13,13 +13,13 @@ typedef float f32;
 
 extern "C" void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-extern "C" void func_09B08628_game_task(UnkObj_A *o, int arg1) {
+extern "C" void func_09B08628_game_task(Unk09AC46B0 *o, int arg1) {
     o->unk4B0 = 1.2f;
     switch (o->unk1D5) {
     case 0:
         (o->unk1D5)++;
         if (o->unk324 != 0x3E9) {
-            func_09AC5228_game_task(o, 0xC, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)o, 0xC, 0, 0);
         }
         break;
     case 1:

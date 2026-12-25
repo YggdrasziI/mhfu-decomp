@@ -1,6 +1,8 @@
 /* unit_09D20F00: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D20F00_em58.
  */
+#include "unk_objects.h"
+
 /* func_09D20F00_em58: passes three constant vectors, each scaled by one of the
  * floats at +0x7C0, +0x7C4 and +0x7C8, to func_088606E0 for the blocks at
  * +0xDE0, +0x940 and +0x50F0 of the object at +0x190. */
@@ -14,9 +16,9 @@ extern f32 D_09D28E78_em58[2];
 extern f32 D_09D28E80_em58;
 extern void func_088606E0(char *, f32, f32, f32);
 
-void func_09D20F00_em58(char *arg0) {
-    char *work = arg0 + 0x790;
-    char *obj = *(char **)(arg0 + 0x190);
+void func_09D20F00_em58(Unk09AC46B0 *arg0) {
+    char *work = arg0->unk790;
+    char *obj = ((char *)arg0->unk190);
     f32 scale;
 
     scale = *(f32 *)(work + 0x30);

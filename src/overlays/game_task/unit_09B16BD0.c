@@ -10,7 +10,7 @@ typedef short s16;
 
 extern void func_08865E40(UnkObj_A *);
 
-void func_09B16BD0_game_task(UnkObj_A *p, u8 mode) {
+void func_09B16BD0_game_task(Unk09AC46B0 *p, u8 mode) {
     char *q;
 
     ((char *)p)[0x7E8] = 0;
@@ -38,5 +38,5 @@ void func_09B16BD0_game_task(UnkObj_A *p, u8 mode) {
         *(s16 *)(q + 0x56) = 0x16;
         break;
     }
-    func_08865E40(p);
+    func_08865E40((UnkObj_A *)p);
 }

@@ -20,8 +20,8 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern u8 func_08864408(f32, char *, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D26CA0_em14(UnkObj_A *arg0, s32 arg1, s32 arg2);
-extern void func_09D1FAF0_em14(UnkObj_A *);
+extern void func_09D26CA0_em14(Unk09AC46B0 *arg0, s32 arg1, s32 arg2);
+extern void func_09D1FAF0_em14(Unk09AC46B0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -56,7 +56,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D24DF8_em14(UnkObj_A *o) {
+void func_09D24DF8_em14(Unk09AC46B0 *o) {
     u8 st;
     f32 d;
 
@@ -97,8 +97,8 @@ void func_09D24DF8_em14(UnkObj_A *o) {
         break;
     case 4:
         if (func_08864408(100.0f, o->unk80, 0)) {
-            *(u8 *)((char *)o + 0x575) = 2;
-            *(u8 *)((char *)o + 0x276) = 2;
+            o->unk575 = 2;
+            o->unk276 = 2;
         }
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
@@ -114,7 +114,7 @@ void func_09D24DF8_em14(UnkObj_A *o) {
     case 5:
         d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
         if ((o->unk414 & 7) == 0) {
-            func_09D26CA0_em14((UnkObj_A *)o, 0x22, 0x23);
+            func_09D26CA0_em14(o, 0x22, 0x23);
         }
         if (--o->unk414 <= 0 || d <= 200.0f) {
             o->unk1D5 += 1;
@@ -124,7 +124,7 @@ void func_09D24DF8_em14(UnkObj_A *o) {
     case 6:
         if (func_0884FB38(D_089CC438, 0x14D) == 1) {
             o->unk1D5 += 1;
-            func_09D1FAF0_em14((UnkObj_A *)o);
+            func_09D1FAF0_em14((Unk09AC46B0 *)(UnkObj_A *)o);
         }
         break;
     }

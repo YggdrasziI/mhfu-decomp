@@ -22,7 +22,7 @@ extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AD8638_game_task(UnkObj_A *);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern void func_09B16F60_game_task(UnkObj_A *, s32, s32);
+extern void func_09B16F60_game_task(Unk09AC46B0 *, s32, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -57,7 +57,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09B1BED8_game_task(UnkObj_A *p) {
+void func_09B1BED8_game_task(Unk09AC46B0 *p) {
     f32 d;
 
     p->unk4B4 = 5;
@@ -68,12 +68,12 @@ void func_09B1BED8_game_task(UnkObj_A *p) {
         func_09AD8638_game_task((UnkObj_A *)p);
         p->unk410 &= ~2;
         p->unk280 = 0;
-        *(s32 *)((char *)p + 0x200) = 0x464B3C00;
-        *(s32 *)((char *)p + 0x204) = 0;
-        *(s32 *)((char *)p + 0x208) = 0x4545F000;
-        *(s32 *)((char *)p + 0x5D0) = 0x4650C000;
-        *(s32 *)((char *)p + 0x5D4) = 0;
-        *(s32 *)((char *)p + 0x5D8) = 0x45B2E000;
+        *(s32 *)&p->unk200 = 0x464B3C00;
+        *(s32 *)&p->unk204 = 0;
+        *(s32 *)&p->unk208 = 0x4545F000;
+        *(s32 *)&p->unk5D0 = 0x4650C000;
+        *(s32 *)&p->unk5D4 = 0;
+        *(s32 *)&p->unk5D8 = 0x45B2E000;
         p->unk1F4 = 0xC00;
         func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
         p->unk414 = 0x5A;
@@ -117,7 +117,7 @@ void func_09B1BED8_game_task(UnkObj_A *p) {
         if (func_0884FB38(D_089CC438, 0x141) == 1) {
             p->unk4B4 = 0;
             p->unk35E = 0;
-            func_09B16F60_game_task((UnkObj_A *)p, 0, 0);
+            func_09B16F60_game_task((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }
         break;
     }

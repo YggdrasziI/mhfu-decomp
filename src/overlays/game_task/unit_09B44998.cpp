@@ -13,15 +13,15 @@ typedef unsigned int u32;
 
 extern "C" u8 func_09AD8338_game_task(UnkObj_A *);
 
-extern "C" bool func_09B44998_game_task(char *p) {
-    u8 k = *(u8 *)(p + 0x1E8);
+extern "C" bool func_09B44998_game_task(Unk09AC46B0 *p) {
+    u8 k = p->unk1E8;
     if (k == 0x34 || k == 0x55) {
-        if ((s32)((*(u32 *)(p + 0x638) & 0x20) != 0) != 0) {
+        if ((s32)((p->unk638 & 0x20) != 0) != 0) {
             if (k == 0x34) {
                 if (func_09AD8338_game_task((UnkObj_A *)p) == 1) {
-                    return !((*(u16 *)(p + 0x322) & 3) != 0);
+                    return !((p->unk322 & 3) != 0);
                 }
-            } else if (*(u16 *)(p + 0x322) & 1) {
+            } else if (p->unk322 & 1) {
                 return 1;
             }
         }

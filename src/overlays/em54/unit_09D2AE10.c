@@ -11,30 +11,30 @@ typedef int s32;
 
 extern void func_09D25D70_em54(char *p);
 extern void func_09D25E58_em54(char *p);
-extern void func_09D25F40_em54(UnkObj_A *p);
-extern void func_09D26078_em54(char *p, s32 arg1);
-extern void func_09D261E0_em54(char *p, s32 arg1);
-extern void func_09D263D8_em54(char *p, s32 arg1);
+extern void func_09D25F40_em54(Unk09AC46B0 *p);
+extern void func_09D26078_em54(Unk09AC46B0 *p, s32 arg1);
+extern void func_09D261E0_em54(Unk09AC46B0 *p, s32 arg1);
+extern void func_09D263D8_em54(Unk09AC46B0 *p, s32 arg1);
 extern void func_09D26770_em54(char *p);
-extern void func_09D267F8_em54(char *p);
-extern void func_09D26948_em54(char *p);
-extern void func_09D26B30_em54(char *p, s32 arg1);
-extern void func_09D26D40_em54(char *p, s32 arg1);
-extern void func_09D26F90_em54(UnkObj_A *p);
-extern void func_09D27028_em54(UnkObj_A *p, s32 arg1);
-extern void func_09D27168_em54(UnkObj_A *p, s32 arg1);
-extern void func_09D275F8_em54(UnkObj_A *p);
+extern void func_09D267F8_em54(Unk09AC46B0 *p);
+extern void func_09D26948_em54(Unk09AC46B0 *p);
+extern void func_09D26B30_em54(Unk09AC46B0 *p, s32 arg1);
+extern void func_09D26D40_em54(Unk09AC46B0 *p, s32 arg1);
+extern void func_09D26F90_em54(Unk09AC46B0 *p);
+extern void func_09D27028_em54(Unk09AC46B0 *p, s32 arg1);
+extern void func_09D27168_em54(Unk09AC46B0 *p, s32 arg1);
+extern void func_09D275F8_em54(Unk09AC46B0 *p);
 
-void func_09D2AE10_em54(char *p) {
-    switch (*(u8 *)(p + 0x299)) {
+void func_09D2AE10_em54(Unk09AC46B0 *p) {
+    switch (p->unk299) {
     case 0:
-        func_09D25D70_em54(p);
+        func_09D25D70_em54((char *)p);
         break;
     case 1:
-        func_09D25E58_em54(p);
+        func_09D25E58_em54((char *)p);
         break;
     case 2:
-        func_09D25F40_em54((UnkObj_A *)p);
+        func_09D25F40_em54(p);
         break;
     case 3:
         func_09D26078_em54(p, 0);
@@ -46,7 +46,7 @@ void func_09D2AE10_em54(char *p) {
         func_09D263D8_em54(p, 0);
         break;
     case 6:
-        func_09D26770_em54(p);
+        func_09D26770_em54((char *)p);
         break;
     case 7:
         func_09D263D8_em54(p, 1);
@@ -64,31 +64,31 @@ void func_09D2AE10_em54(char *p) {
         func_09D26D40_em54(p, 0);
         break;
     case 12:
-        func_09D26F90_em54((UnkObj_A *)p);
+        func_09D26F90_em54(p);
         break;
     case 13:
-        func_09D27028_em54((UnkObj_A *)p, 0);
+        func_09D27028_em54(p, 0);
         break;
     case 14:
-        func_09D27028_em54((UnkObj_A *)p, 1);
+        func_09D27028_em54(p, 1);
         break;
     case 15:
-        func_09D27168_em54((UnkObj_A *)p, 0);
+        func_09D27168_em54(p, 0);
         break;
     case 16:
-        func_09D27168_em54((UnkObj_A *)p, 1);
+        func_09D27168_em54(p, 1);
         break;
     case 17:
-        func_09D27168_em54((UnkObj_A *)p, 2);
+        func_09D27168_em54(p, 2);
         break;
     case 18:
-        func_09D27168_em54((UnkObj_A *)p, 16);
+        func_09D27168_em54(p, 16);
         break;
     case 19:
-        func_09D27168_em54((UnkObj_A *)p, 17);
+        func_09D27168_em54(p, 17);
         break;
     case 20:
-        func_09D27168_em54((UnkObj_A *)p, 18);
+        func_09D27168_em54(p, 18);
         break;
     case 21:
         func_09D26B30_em54(p, 1);
@@ -97,13 +97,13 @@ void func_09D2AE10_em54(char *p) {
         func_09D26B30_em54(p, 2);
         break;
     case 23:
-        func_09D27168_em54((UnkObj_A *)p, 19);
+        func_09D27168_em54(p, 19);
         break;
     case 24:
-        func_09D275F8_em54((UnkObj_A *)p);
+        func_09D275F8_em54(p);
         break;
     case 25:
-        func_09D27168_em54((UnkObj_A *)p, 20);
+        func_09D27168_em54(p, 20);
         break;
     case 26:
         func_09D263D8_em54(p, 2);
@@ -116,10 +116,10 @@ void func_09D2AE10_em54(char *p) {
     case 29:
         break;
     case 30:
-        func_09D25D70_em54(p);
+        func_09D25D70_em54((char *)p);
         break;
     case 31:
-        func_09D25E58_em54(p);
+        func_09D25E58_em54((char *)p);
         break;
     case 32:
         func_09D261E0_em54(p, 1);

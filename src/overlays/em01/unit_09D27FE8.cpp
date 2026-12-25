@@ -66,9 +66,9 @@ extern "C" void func_09AD86F8(UnkObj_A *p);
 extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 extern "C" void func_09AC73B0(UnkObj_A *p, s32 a1);
 extern "C" void func_09ACD390(UnkObj_A *p, s32 a1, Vec *v, f32 f);
-extern "C" void func_09D2A658_em01(UnkObj_A *p, s32 a1, s32 a2);
+extern "C" void func_09D2A658_em01(Unk09AC46B0 *p, s32 a1, s32 a2);
 
-extern "C" void func_09D27FE8_em01(UnkObj_A *p) {
+extern "C" void func_09D27FE8_em01(Unk09AC46B0 *p) {
     u8 st;
     Vec v;
 
@@ -105,7 +105,7 @@ extern "C" void func_09D27FE8_em01(UnkObj_A *p) {
         }
         if (p->unk414 <= 0) {
             if (p->unk6DB != 0) {
-                ((VObj *)p)->vfunc_88(5, 3, 4);
+                ((VObj *)(UnkObj_A *)p)->vfunc_88(5, 3, 4);
             }
         } else {
             p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 150.0f));
@@ -116,9 +116,9 @@ extern "C" void func_09D27FE8_em01(UnkObj_A *p) {
         v.x = 0.0f;
         v.y = 10.0f;
         v.z = 140.0f;
-        func_09ACD390(p, 0x22, &v, 1.6f);
+        func_09ACD390((UnkObj_A *)p, 0x22, &v, 1.6f);
         if (++p->unk1D6 % 0x87 == 0) {
-            func_09D2A658_em01((UnkObj_A *)p, 0x57, 0x23);
+            func_09D2A658_em01(p, 0x57, 0x23);
         }
     }
 }

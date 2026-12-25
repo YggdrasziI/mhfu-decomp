@@ -10,12 +10,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern s32 func_09D1E558_em83(UnkObj_A *);
-extern s32 func_09D1E560_em83(UnkObj_A *);
-extern s32 func_09D1E680_em83(UnkObj_A *);
+extern s32 func_09D1E558_em83(Unk09AC46B0 *);
+extern s32 func_09D1E560_em83(Unk09AC46B0 *);
+extern s32 func_09D1E680_em83(Unk09AC46B0 *);
 extern void func_09AC8DE0(UnkObj_A *, char *);
 
-s32 func_09D1E778_em83(UnkObj_A *p)
+s32 func_09D1E778_em83(Unk09AC46B0 *p)
 {
     char *s = p->unk790;
     s32 r = 0;
@@ -34,7 +34,7 @@ s32 func_09D1E778_em83(UnkObj_A *p)
         *(s32 *)(s + 0x20) = 0;
         *(s32 *)(s + 0x24) = p->unk1F4;
         *(s32 *)(s + 0x28) = 0;
-        func_09AC8DE0(p, s + 0x20);
+        func_09AC8DE0((UnkObj_A *)p, s + 0x20);
     }
     return r;
 }

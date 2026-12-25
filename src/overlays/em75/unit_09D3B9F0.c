@@ -83,17 +83,17 @@ static inline char *tex_b(Unk09D19760 *g) {
     return g->unk19460[0];
 }
 
-void func_09D3B9F0_em75(UnkObj_A *p, s32 arg1) {
+void func_09D3B9F0_em75(Unk09AC46B0 *p, s32 arg1) {
     Vec pos;
     Vec off;
     Vec rot;
     Vec ang;
     Vec scl;
 
-    if (func_08865BAC(p) != 0 && p->unk1E8 == 0x4B) {
+    if (func_08865BAC((UnkObj_A *)p) != 0 && p->unk1E8 == 0x4B) {
         switch (arg1) {
         case 0:
-            func_08865F24(p, &pos, 0x25);
+            func_08865F24((UnkObj_A *)p, &pos, 0x25);
             vec_set(&ang, 0.0f, (func_088900C4(D_08A631A0, 1) & 1) ? 0.0f : 3.1415927f, 0.0f, 0.0f);
             vec_set(&scl, 0.8f + 0.01f * (f32)(func_088900C4(D_08A631A0, 1) % 40), 1.0f, 1.0f, 0.0f);
             vec_set(&rot, 0.0f, -15.0f, 0.0f, 0.0f);
@@ -110,7 +110,7 @@ void func_09D3B9F0_em75(UnkObj_A *p, s32 arg1) {
                           &scl, D_09D58AD0_em75, D_09D58B08_em75, D_09D58B30_em75);
             break;
         case 1:
-            func_08865F24(p, &pos, 0x26);
+            func_08865F24((UnkObj_A *)p, &pos, 0x26);
             vec_set(&off, 0.0f, 0.0f, 60.0f, 0.0f);
             vec_rot_y(&off, ANG((u32)*(u16 *)&p->unk1F4));
             vec_add(&off, &pos, &pos);

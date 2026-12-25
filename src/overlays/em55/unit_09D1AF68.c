@@ -10,10 +10,10 @@ typedef float f32;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern s32 func_09AC9020(UnkObj_A *o, s16 a1);
+extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
-extern void func_09D1AC78_em55(char *);
+extern void func_09D1AC78_em55(Unk09AC46B0 *);
 
 static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
@@ -38,28 +38,28 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(char *p) {
-    u16 id = *(u16 *)(p + 0x29A);
+static inline u16 get_id(Unk09AC46B0 *p) {
+    u16 id = p->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D1AF68_em55(char *p) {
-    char *q = p + 0x790;
+void func_09D1AF68_em55(Unk09AC46B0 *p) {
+    char *q = p->unk790;
     s16 r;
 
-    r = func_09AC9020((UnkObj_A *)p, 0);
-    *(s16 *)(p + 0x2E4) = r;
-    *(s16 *)(p + 0x41E) = r;
-    *(u8 *)(p + 0x4B5) = 1;
-    *(u8 *)(p + 0x4B6) = 0;
-    *(u8 *)(p + 0x4B9) = 1;
-    *(u8 *)(p + 0x4BA) = 0xF;
+    r = func_09AC9020(p, 0);
+    p->unk2E4 = r;
+    p->unk41E = r;
+    p->unk4B5 = 1;
+    p->unk4B6 = 0;
+    p->unk4B9 = 1;
+    p->unk4BA = 0xF;
     if (get_id(p) == 0xB0) {
-        *(u8 *)(p + 0x280) = 0;
+        p->unk280 = 0;
         func_09AC8EE0((UnkObj_A *)p, 0x1E, 0, 0);
         func_09AC8630((UnkObj_A *)p, 0, 2);
     } else {
-        *(u8 *)(p + 0x280) = 1;
+        p->unk280 = 1;
         func_09AC8EE0((UnkObj_A *)p, 1, 0, 0);
         func_09AC8630((UnkObj_A *)p, 0, 1);
     }

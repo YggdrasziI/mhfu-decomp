@@ -1,4 +1,5 @@
 /* func_09D1B6D8_em02 (em02.ovl, ULES01213) */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -28,8 +29,8 @@ static inline f32 vsin(f32 ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D1B6D8_em02(u8 *a0, s16 a1, s16 a2, u8 *a3) {
-    u8 *p = a0 + 0x790;
+void func_09D1B6D8_em02(Unk09AC46B0 *a0, s16 a1, s16 a2, u8 *a3) {
+    u8 *p = (u8 *)a0 + 0x790;
     f32 f;
     f32 g;
     s8 v;
@@ -45,17 +46,17 @@ void func_09D1B6D8_em02(u8 *a0, s16 a1, s16 a2, u8 *a3) {
         switch (a2) {
         case 0:
         case 1:
-            if (a0[0x5AA] >= 3) {
+            if (((u8 *)a0)[0x5AA] >= 3) {
                 a3[3] = 0;
             }
             break;
         case 2:
-            if (a0[0x5AA] > 0) {
+            if (((u8 *)a0)[0x5AA] > 0) {
                 a3[3] = 0;
             }
             break;
         case 3:
-            if (a0[0x5AA] >= 2) {
+            if (((u8 *)a0)[0x5AA] >= 2) {
                 a3[3] = 0;
             }
             break;
@@ -65,7 +66,7 @@ void func_09D1B6D8_em02(u8 *a0, s16 a1, s16 a2, u8 *a3) {
         switch (a2) {
         case 1:
         case 5:
-            if (a0[0x5BA] >= 5) {
+            if (((u8 *)a0)[0x5BA] >= 5) {
                 a3[8] = 2;
             } else {
                 a3[8] = 1;
@@ -73,7 +74,7 @@ void func_09D1B6D8_em02(u8 *a0, s16 a1, s16 a2, u8 *a3) {
             break;
         case 3:
         case 8:
-            if (a0[0x582] > 0) {
+            if (((u8 *)a0)[0x582] > 0) {
                 a3[3] = 0;
             }
             break;
@@ -82,29 +83,29 @@ void func_09D1B6D8_em02(u8 *a0, s16 a1, s16 a2, u8 *a3) {
     case 4:
         switch (a2) {
         case 1:
-            if (a0[0x5AA] <= 2) {
+            if (((u8 *)a0)[0x5AA] <= 2) {
                 a3[3] = 0;
             }
             break;
         case 2:
-            if (a0[0x5AA] > 1 || a0[0x5AA] <= 0) {
+            if (((u8 *)a0)[0x5AA] > 1 || ((u8 *)a0)[0x5AA] <= 0) {
                 a3[3] = 0;
             }
             break;
         case 3:
-            if (a0[0x5AA] <= 1) {
+            if (((u8 *)a0)[0x5AA] <= 1) {
                 a3[3] = 0;
             }
             break;
         case 0:
-            if (a0[0x582] <= 0) {
+            if (((u8 *)a0)[0x582] <= 0) {
                 a3[3] = 0;
             }
             break;
         }
         break;
     case 6:
-        c = (*(u32 *)(a0 + 0x638) & 0x20) != 0;
+        c = (a0->unk638 & 0x20) != 0;
         if (c) {
             switch (*(s8 *)(p + 0x70)) {
             case 0:
@@ -148,17 +149,17 @@ void func_09D1B6D8_em02(u8 *a0, s16 a1, s16 a2, u8 *a3) {
         D_089CC000 += 1;
         switch (a2) {
         case 1:
-            if (a0[0x5AA] >= 3) {
+            if (((u8 *)a0)[0x5AA] >= 3) {
                 a3[3] = 0;
             }
             break;
         case 2:
-            if (a0[0x5AA] <= 2) {
+            if (((u8 *)a0)[0x5AA] <= 2) {
                 a3[3] = 0;
             }
             break;
         case 3:
-            if (a0[0x5AA] >= 2) {
+            if (((u8 *)a0)[0x5AA] >= 2) {
                 a3[3] = 0;
             }
             break;

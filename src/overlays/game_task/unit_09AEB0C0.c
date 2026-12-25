@@ -19,7 +19,7 @@ typedef unsigned int u32;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AE9028_game_task(char *p, u8 mode);
 extern s32 func_09AE92D0_game_task(char *p);
-extern void func_09AE93E8_game_task(UnkObj_A *p);
+extern void func_09AE93E8_game_task(Unk09AC46B0 *p);
 
 void func_09AEB0C0_game_task(char *p)
 {
@@ -34,7 +34,7 @@ void func_09AEB0C0_game_task(char *p)
     case 1:
         if (func_09AE92D0_game_task(p)) {
             *(u8 *)(p + 0x1D5) += 1;
-            func_09AE93E8_game_task((UnkObj_A *)p);
+            func_09AE93E8_game_task((Unk09AC46B0 *)p);
         }
         break;
     }

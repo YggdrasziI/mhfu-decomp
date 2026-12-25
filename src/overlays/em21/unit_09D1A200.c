@@ -8,27 +8,27 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern void func_09AD3108(UnkObj_A *p, s32 bit);
+extern void func_09AD3108(Unk09AC46B0 *p, s32 bit);
 extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern s32 func_09AC9020(UnkObj_A *o, s16 a1);
+extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
-void func_09D1A200_em21(char *p) {
-    char *q = p + 0x790;
+void func_09D1A200_em21(Unk09AC46B0 *p) {
+    char *q = p->unk790;
     s16 r;
 
     func_09AC8EE0((UnkObj_A *)p, 1, 0, 0);
-    func_09AD3108((UnkObj_A *)p, 3);
-    func_09AD3108((UnkObj_A *)p, 4);
+    func_09AD3108(p, 3);
+    func_09AD3108(p, 4);
     *(s16 *)(q + 0x10) = 0;
     *(u8 *)(q + 0x7A) = 0;
-    r = func_09AC9020((UnkObj_A *)p, 0);
-    *(s16 *)(p + 0x2E4) = r;
-    *(s16 *)(p + 0x41E) = r;
-    *(u8 *)(p + 0x4B5) = 1;
-    *(u8 *)(p + 0x4B6) = 1;
-    *(u8 *)(p + 0x52D) = 0;
-    *(u8 *)(p + 0x3D0) = 0;
-    *(s32 *)(p + 0x2A8) = 0x44278000;
+    r = func_09AC9020(p, 0);
+    p->unk2E4 = r;
+    p->unk41E = r;
+    p->unk4B5 = 1;
+    p->unk4B6 = 1;
+    p->unk52D = 0;
+    p->unk3D0 = 0;
+    *(s32 *)&p->unk2A8 = 0x44278000;
     *(s16 *)(q + 0xA) = 0x4000;
     *(s32 *)(q + 0x30) = 0x100;
     *(s32 *)(q + 0x34) = 0x200;

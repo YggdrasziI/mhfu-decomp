@@ -25,20 +25,20 @@ extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
 extern void func_08813024(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
-extern void func_09B65740(Unk09C18FD0 *, UnkObj_A *, s32);
+extern void func_09B65740(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 
-void func_09D1E6E0_em55(UnkObj_A *p, s32 k, u8 type, f32 scale, s32 flags) {
+void func_09D1E6E0_em55(Unk09AC46B0 *p, s32 k, u8 type, f32 scale, s32 flags) {
     Vec v;
 
-    if (func_08865BAC(p)) {
-        func_08865F24(p, &v, k);
+    if (func_08865BAC((UnkObj_A *)p)) {
+        func_08865F24((UnkObj_A *)p, &v, k);
         v.y = p->unk2CC;
         func_09C6F5E8(&v, type, scale * p->unk220);
         if (flags & 2) {
-            func_08813024(D_089CBBE4, 2, p, 2);
+            func_08813024(D_089CBBE4, 2, (UnkObj_A *)p, 2);
         }
         if (flags & 1) {
-            func_09B63C58(D_09C18FD0, p, &v, 9);
+            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, &v, 9);
             switch ((s16)k) {
             case 0x1A:
                 func_09B65740(D_09C18FD0, p, 0x12);

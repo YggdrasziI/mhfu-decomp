@@ -19,7 +19,7 @@ typedef struct Vec {
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09ABAEF0_game_task(UnkObj_A *);
-extern void func_09AE0AD0_game_task(UnkObj_A *);
+extern void func_09AE0AD0_game_task(Unk09AC46B0 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -33,7 +33,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-void func_09AE1850_game_task(UnkObj_A *self) {
+void func_09AE1850_game_task(Unk09AC46B0 *self) {
     u8 st = self->unk1D5;
     f32 d;
     s32 v, diff, a, step;
@@ -44,17 +44,17 @@ void func_09AE1850_game_task(UnkObj_A *self) {
         self->unk280 = 0;
         func_09AC5228_game_task((UnkObj_A *)self, 2, 0, 0);
         v = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)&self->unk200, (Vec *)&self->unk5D0);
-        *(s32 *)((char *)self + 0x464) = v;
+        self->unk464 = v;
         self->unk1F4 = v;
         break;
     case 1:
         dist3((Vec *)&self->unk5D0, (Vec *)&self->unk200, &d);
         if (d < 200.0f || --self->unk414 <= 0) {
             func_09ABAEF0_game_task((UnkObj_A *)self);
-            func_09AE0AD0_game_task((UnkObj_A *)self);
+            func_09AE0AD0_game_task((Unk09AC46B0 *)(UnkObj_A *)self);
         } else {
-            v = *(u16 *)((char *)self + 0x464);
-            *(s32 *)((char *)self + 0x464) = v;
+            v = *(u16 *)&self->unk464;
+            self->unk464 = v;
             diff = (u16)(v - self->unk1F4);
             step = 0x200;
             if (diff >= 0x8000) {

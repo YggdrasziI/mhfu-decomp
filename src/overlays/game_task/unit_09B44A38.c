@@ -12,7 +12,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-u8 func_09B44A38_game_task(UnkObj_A *o) {
+u8 func_09B44A38_game_task(Unk09AC46B0 *o) {
     if (o->unk1E8 == 0x59) {
         switch ((s32)((o->unk638 & 0x20) != 0)) {
         case 0:

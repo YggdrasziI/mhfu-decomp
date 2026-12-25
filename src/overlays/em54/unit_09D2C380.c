@@ -15,36 +15,36 @@ typedef unsigned char u8;
 extern Unk089CC438 *D_089CC438;
 extern u16 D_09CE4808[];
 
-extern void func_09D2A898_em54(UnkObj_A *self);
-extern void func_09D2AAA0_em54(UnkObj_A *self);
-extern void func_09D2ACB8_em54(char *self);
-extern void func_09D2AE10_em54(char *self);
-extern void func_09D2B068_em54(char *self);
-extern void func_09D2B1B0_em54(char *self);
-extern void func_09D2B238_em54(char *self);
-extern void func_09D2B2F0_em54(char *self);
+extern void func_09D2A898_em54(Unk09AC46B0 *self);
+extern void func_09D2AAA0_em54(Unk09AC46B0 *self);
+extern void func_09D2ACB8_em54(Unk09AC46B0 *self);
+extern void func_09D2AE10_em54(Unk09AC46B0 *self);
+extern void func_09D2B068_em54(Unk09AC46B0 *self);
+extern void func_09D2B1B0_em54(Unk09AC46B0 *self);
+extern void func_09D2B238_em54(Unk09AC46B0 *self);
+extern void func_09D2B2F0_em54(Unk09AC46B0 *self);
 
-void func_09D2C380_em54(char *self) {
-    *(u8 *)(self + 0x460) = *(u8 *)(self + 0x298);
-    *(u8 *)(self + 0x461) = *(u8 *)(self + 0x299);
-    if (*(u8 *)(self + 0x298) == 2 && *(u8 *)(self + 0x299) == 10) {
+void func_09D2C380_em54(Unk09AC46B0 *self) {
+    self->unk460 = self->unk298;
+    self->unk461 = self->unk299;
+    if (self->unk298 == 2 && self->unk299 == 10) {
         u8 idx = D_089CC438->unk6AF10;
         u16 k = D_09CE4808[idx];
         k = (k != 0xFFFF) ? k : idx;
         switch (k) {
         case 14:
         case 15:
-            *(u8 *)(self + 0x4B4) = 5;
-            *(s16 *)(self + 0x35E) = 5;
+            self->unk4B4 = 5;
+            self->unk35E = 5;
             break;
         }
     }
-    switch (*(u8 *)(self + 0x298)) {
+    switch (self->unk298) {
     case 0:
-        func_09D2A898_em54((UnkObj_A *)self);
+        func_09D2A898_em54(self);
         break;
     case 1:
-        func_09D2AAA0_em54((UnkObj_A *)self);
+        func_09D2AAA0_em54(self);
         break;
     case 2:
         func_09D2ACB8_em54(self);

@@ -17,7 +17,7 @@ extern char D_09D297B0_em59[];
 extern void func_09AD9DD0(UnkObj_A *, char *);
 extern u8 func_09AD9DE0(UnkObj_A *, char *);
 extern void func_08865A9C(UnkObj_A *, u32);
-extern void func_09D1DFA8_em59(UnkObj_A *p);
+extern void func_09D1DFA8_em59(Unk09AC46B0 *p);
 
 static inline void vec_rot_y(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -41,7 +41,7 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(u32)(x) / 65536.0f / 360.0f))
 
-void func_09D1F270_em59(UnkObj_A *p, s32 arg1) {
+void func_09D1F270_em59(Unk09AC46B0 *p, s32 arg1) {
     u8 st = p->unk1D5;
     Vec v;
 
@@ -64,13 +64,13 @@ void func_09D1F270_em59(UnkObj_A *p, s32 arg1) {
             p->unk5D8 = p->unk208 + v.z;
             break;
         }
-        func_09AD9DD0(p, D_09D297B0_em59);
+        func_09AD9DD0((UnkObj_A *)p, D_09D297B0_em59);
         break;
     case 1:
-        if ((u8)func_09AD9DE0(p, D_09D297B0_em59) == 1) {
+        if ((u8)func_09AD9DE0((UnkObj_A *)p, D_09D297B0_em59) == 1) {
             p->unk1D5 += 1;
-            func_08865A9C(p, 0x20000);
-            func_09D1DFA8_em59(p);
+            func_08865A9C((UnkObj_A *)p, 0x20000);
+            func_09D1DFA8_em59((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

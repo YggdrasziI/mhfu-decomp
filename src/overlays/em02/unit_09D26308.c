@@ -12,11 +12,11 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
 
-static inline unsigned char flag_on(UnkObj_A *p) {
+static inline unsigned char flag_on(Unk09AC46B0 *p) {
     return (p->unk638 & 0x20) != 0;
 }
 
-void func_09D26308_em02(UnkObj_A *p) {
+void func_09D26308_em02(Unk09AC46B0 *p) {
     char *s = p->unk790;
 
     if (p->unk1E8 != 0x47) {

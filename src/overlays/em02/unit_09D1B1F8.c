@@ -1,6 +1,7 @@
 /* func_09D1B1F8_em02: colour/brightness update of the 32 entries at +0x58
  * from the s8 counter at +0x790+0x6F (when a1 == 0 && a2 == 0), then
  * per-(a1, a2) visibility bytes of the entry a3. */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -12,12 +13,12 @@ typedef float f32;
 
 extern s16 D_09D29FD8_em02[];
 
-static inline s32 flag20(char *p) {
-    return (*(u32 *)(p + 0x638) & 0x20) ? 1 : 0;
+static inline s32 flag20(Unk09AC46B0 *p) {
+    return (p->unk638 & 0x20) ? 1 : 0;
 }
 
-void func_09D1B1F8_em02(char *p, s32 a1, s16 a2, u8 *a3) {
-    char *sub = p + 0x790;
+void func_09D1B1F8_em02(Unk09AC46B0 *p, s32 a1, s16 a2, u8 *a3) {
+    char *sub = p->unk790;
     s16 v;
     s32 hi;
     u8 *e;
@@ -58,7 +59,7 @@ void func_09D1B1F8_em02(char *p, s32 a1, s16 a2, u8 *a3) {
         } else {
             f = 1.0f;
         }
-        e = *(u8 **)(p + 0x58);
+        e = ((u8 *)p->unk58);
         for (i = 0; i < 32; i++, e += 16) {
             v = D_09D29FD8_em02[i];
             if (hi && v < 8) {
@@ -86,13 +87,13 @@ void func_09D1B1F8_em02(char *p, s32 a1, s16 a2, u8 *a3) {
         switch ((s16)a2) {
         case 0:
         case 1:
-            if (*(u8 *)(p + 0x5AA) >= 3) a3[3] = 0;
+            if (p->unk5AA >= 3) a3[3] = 0;
             break;
         case 2:
-            if (*(u8 *)(p + 0x5AA) >= 1) a3[3] = 0;
+            if (p->unk5AA >= 1) a3[3] = 0;
             break;
         case 3:
-            if (*(u8 *)(p + 0x5AA) >= 2) a3[3] = 0;
+            if (p->unk5AA >= 2) a3[3] = 0;
             break;
         }
         break;
@@ -100,29 +101,29 @@ void func_09D1B1F8_em02(char *p, s32 a1, s16 a2, u8 *a3) {
         switch ((s16)a2) {
         case 1:
         case 5:
-            if (*(u8 *)(p + 0x5BA) >= 5) v = 2; else v = 1;
+            if (p->unk5BA >= 5) v = 2; else v = 1;
             if (hi) v += 8;
             a3[8] = v;
             break;
         case 3:
         case 8:
-            if (*(u8 *)(p + 0x582) >= 1) a3[3] = 0;
+            if (p->unk582 >= 1) a3[3] = 0;
             break;
         }
         break;
     case 4:
         switch ((s16)a2) {
         case 1:
-            if (*(u8 *)(p + 0x5AA) < 3) a3[3] = 0;
+            if (p->unk5AA < 3) a3[3] = 0;
             break;
         case 2:
-            if (*(u8 *)(p + 0x5AA) >= 2 || *(u8 *)(p + 0x5AA) < 1) a3[3] = 0;
+            if (p->unk5AA >= 2 || p->unk5AA < 1) a3[3] = 0;
             break;
         case 3:
-            if (*(u8 *)(p + 0x5AA) < 2) a3[3] = 0;
+            if (p->unk5AA < 2) a3[3] = 0;
             break;
         case 0:
-            if (*(u8 *)(p + 0x582) < 1) a3[3] = 0;
+            if (p->unk582 < 1) a3[3] = 0;
             break;
         }
         break;

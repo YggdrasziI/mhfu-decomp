@@ -17,24 +17,24 @@ typedef struct Key {
 extern Key *D_09D582D0_em75[];
 extern void func_09AC8CF8(UnkObj_A *o, char *ang);
 
-void func_09D3D158_em75(char *p, s32 idx) {
+void func_09D3D158_em75(Unk09AC46B0 *p, s32 idx) {
     Key *k;
     char *s;
     f32 t;
     f32 v;
     s32 i;
 
-    s = p + 0x790;
+    s = p->unk790;
     k = D_09D582D0_em75[idx];
     if (k == 0) {
         return;
     }
-    if (*(s8 *)(p + 0xBE) != 0) {
+    if (p->unkBE != 0) {
         return;
     }
-    t = *(f32 *)(p + 0x90);
+    t = *(f32 *)((char *)p + 0x90);
     if (0.0f == t || 1.0f == t) {
-        *(f32 *)(p + 0x244) = k[0].v;
+        p->unk244 = k[0].v;
     } else {
         i = 1;
         do {
@@ -46,12 +46,12 @@ void func_09D3D158_em75(char *p, s32 idx) {
             if (0.0f == v) {
                 break;
             }
-            *(f32 *)(p + 0x244) = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / *(f32 *)(p + 0x94));
+            p->unk244 = (k[i].v - k[i - 1].v) / ((v - k[i - 1].t) / p->unk94);
             i = 0;
         } while (i != 0);
     }
     *(s32 *)(s + 0x40) = 0;
-    *(s32 *)(s + 0x44) = *(s32 *)(p + 0x1F4);
+    *(s32 *)(s + 0x44) = p->unk1F4;
     *(s32 *)(s + 0x48) = 0;
     func_09AC8CF8((UnkObj_A *)p, s + 0x40);
 }

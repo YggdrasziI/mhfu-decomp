@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B057B8_game_task.
  */
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -37,8 +38,8 @@ static inline u16 base_id(u16 id) {
     return map_id(id);
 }
 
-static inline u16 cur_id(char *p) {
-    u16 id = *(u16 *)(p + 0x29A);
+static inline u16 cur_id(Unk09AC46B0 *p) {
+    u16 id = p->unk29A;
 
     if (id == 0xFFFF) {
         return id;
@@ -46,8 +47,8 @@ static inline u16 cur_id(char *p) {
     return base_id(id);
 }
 
-extern "C" s32 func_09B057B8_game_task(char *p, u8 mode) {
-    char *q = p + 0x790;
+extern "C" s32 func_09B057B8_game_task(Unk09AC46B0 *p, u8 mode) {
+    char *q = p->unk790;
 
     switch (mode) {
     default:
@@ -64,13 +65,13 @@ extern "C" s32 func_09B057B8_game_task(char *p, u8 mode) {
         case 0x21:
             return 2;
         case 0x70:
-            return (*(s8 *)(p + 0x492) == 0) ? 1 : 3;
+            return (p->unk492 == 0) ? 1 : 3;
         }
         break;
     case 1:
         return *(u8 *)(q + 0x51);
     case 2:
-        return (unsigned)(*(u16 *)(p + 0x324) - 0x427) < 2;
+        return (unsigned)(p->unk324 - 0x427) < 2;
     }
     return 0;
 }

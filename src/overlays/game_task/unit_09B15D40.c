@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B15D40_game_task.
  * Owns the jump table jtbl_09C0E218_game_task (8 words).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09B15D40_game_task (game_task.ovl, ULES01213) */
@@ -16,7 +17,7 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 
-void func_09B15D40_game_task(char *self, s16 id) {
+void func_09B15D40_game_task(Unk09AC46B0 *self, s16 id) {
     s16 mode;
     s32 n;
     u8 *p;
@@ -24,16 +25,16 @@ void func_09B15D40_game_task(char *self, s16 id) {
     char *e;
     u16 h;
 
-    if (*(u8 *)(self + 0x7F6) != 0) {
+    if (*(u8 *)((char *)self + 0x7F6) != 0) {
         mode = 0;
     } else {
         mode = D_089CC438->unk1C % 98;
     }
-    n = func_08862748(*(char **)(self + 0x50), id) & 0xFF;
-    p = func_08862768(*(char **)(self + 0x50), id, 0);
+    n = func_08862748(((char *)self->unk50), id) & 0xFF;
+    p = func_08862768(((char *)self->unk50), id, 0);
     for (i = 0; i < n; i++, p++) {
-        e = *(char **)(self + 0x58) + *p * 16;
-        e[3] = *(u8 *)(self + 0x230);
+        e = ((char *)self->unk58) + *p * 16;
+        e[3] = self->unk230;
         if (i == 4) {
             e[3] = 0;
         }
@@ -81,7 +82,7 @@ void func_09B15D40_game_task(char *self, s16 id) {
             break;
         }
         if (i == 9) {
-            h = *(u16 *)(self + 0x324);
+            h = self->unk324;
             if (h != 0x410 && h != 0x415) {
                 e[3] = 0;
             }

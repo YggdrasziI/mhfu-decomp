@@ -21,7 +21,7 @@ extern void func_08865C2C(UnkObj_A *, Vec *, u16, Vec *);
 extern s32 func_09AB9FC8_game_task(UnkObj_A *, u8, Vec *, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
-void func_09AD9470_game_task(UnkObj_A *self) {
+void func_09AD9470_game_task(Unk09AC46B0 *self) {
     Vec pos;
     Vec dir;
     UnkObj_A *obj;
@@ -29,9 +29,9 @@ void func_09AD9470_game_task(UnkObj_A *self) {
     if (self->unk542 != 0xFF) {
         obj = func_088DCEBC(D_09A4F0C4, self->unk542);
         if (obj != 0) {
-            func_09AB9FC8_game_task(self, self->unk542, &pos, 0);
-            func_08865C2C(self, &dir, obj->unk29A, &pos);
-            self->unk76A = func_09AC8AF0_game_task(self, (Vec *)&self->unk260, &dir);
+            func_09AB9FC8_game_task((UnkObj_A *)self, self->unk542, &pos, 0);
+            func_08865C2C((UnkObj_A *)self, &dir, obj->unk29A, &pos);
+            self->unk76A = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)&self->unk260, &dir);
             self->unk76A = self->unk76A - self->unk1F4;
         }
     }

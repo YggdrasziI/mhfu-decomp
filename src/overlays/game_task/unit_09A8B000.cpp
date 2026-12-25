@@ -1,6 +1,7 @@
 /* unit_09A8B000: 0x09A8B000-0x09A8B160, overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A8B000_game_task.
  */
+#include "unk_objects.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 
@@ -13,43 +14,14 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C(s32, s32, s32);
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern u16 func_088147C8(Unk089CBBE4 *);
-extern void func_09A8BB90_game_task(Obj *);
+extern void func_09A8BB90_game_task(Unk09A652A0 *);
 
-s32 func_09A8B000_game_task(Obj *arg0) {
+s32 func_09A8B000_game_task(Unk09A652A0 *arg0) {
     u16 a;
 
     if (*(u32 *)((char *)arg0 + 0x484) & 0x4000) {
@@ -69,7 +41,7 @@ s32 func_09A8B000_game_task(Obj *arg0) {
     } else {
         arg0->vfunc_6C(0, 0x1C, 4);
     }
-    func_09A8BB90_game_task(arg0);
+    func_09A8BB90_game_task((Unk09A652A0 *)arg0);
     return 1;
     }
     }

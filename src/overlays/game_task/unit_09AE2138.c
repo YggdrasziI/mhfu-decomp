@@ -99,7 +99,7 @@ extern void func_08865E64(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABAEF0_game_task(UnkObj_A *);
 extern s32 func_09AD4BD0_game_task(UnkObj_A *);
-extern void func_09AE0AD0_game_task(UnkObj_A *);
+extern void func_09AE0AD0_game_task(Unk09AC46B0 *);
 
 static inline void mtx_rot(Mtx *m, Vec *r) {
     mtx_identity(m);
@@ -174,7 +174,7 @@ void func_09AE2138_game_task(char *p) {
         break;
     case 4:
         if ((s32)((F(0xBC, u16) & 1) != 0) == 0) {
-            func_09AE0AD0_game_task((UnkObj_A *)p);
+            func_09AE0AD0_game_task((Unk09AC46B0 *)p);
         }
         break;
     }

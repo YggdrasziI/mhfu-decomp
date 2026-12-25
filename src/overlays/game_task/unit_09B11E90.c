@@ -17,7 +17,7 @@ typedef struct Pt {
 
 extern Pt *D_09BDBA38_game_task[];
 
-u8 func_09B11E90_game_task(UnkObj_A *self, char *arg) {
+u8 func_09B11E90_game_task(Unk09AC46B0 *self, char *arg) {
     Pt *p;
     f32 v;
     f32 x;

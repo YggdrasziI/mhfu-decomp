@@ -40,35 +40,6 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-struct Obj {
-    virtual void v_0();
-    virtual void v_1();
-    virtual void v_2();
-    virtual void v_3();
-    virtual void v_4();
-    virtual void v_5();
-    virtual void v_6();
-    virtual void v_7();
-    virtual void v_8();
-    virtual void v_9();
-    virtual void v_10();
-    virtual void v_11();
-    virtual void v_12();
-    virtual void v_13();
-    virtual void v_14();
-    virtual void v_15();
-    virtual void v_16();
-    virtual void v_17();
-    virtual void v_18();
-    virtual void v_19();
-    virtual void v_20();
-    virtual void v_21();
-    virtual void v_22();
-    virtual void v_23();
-    virtual void v_24();
-    virtual void v_25(s32, s32, s32);
-};
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -238,7 +209,7 @@ extern "C" void func_09AA4170_game_task(Unk09A652A0 *p, s32 kind)
                         }
                     }
                 }
-                ((Obj *)(char *)p)->v_25(1, p->unk1D7, 0xC);
+                ((Unk09A652A0 *)(char *)p)->vfunc_6C(1, p->unk1D7, 0xC);
             }
         }
         if (!(p->unkBC & 1)) {

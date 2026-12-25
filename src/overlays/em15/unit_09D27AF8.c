@@ -2,9 +2,11 @@
  * Bounds (hypothesis): one function, func_09D27AF8_em15.
  * Same code as func_09D27AC8_em15 (src/overlays/em15/unit_09D27AC8.c) with other symbols.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
-void func_09D27AF8_em15(u8 *a0, u8 *a1) {
-    a1[0x1F] = a0[0x7E0];
-    a1[0x1E] = a0[0x7E1];
+void func_09D27AF8_em15(Unk09AC46B0 *a0, u8 *a1) {
+    a1[0x1F] = ((u8 *)a0)[0x7E0];
+    a1[0x1E] = ((u8 *)a0)[0x7E1];
 }

@@ -15,10 +15,10 @@ typedef unsigned char u8;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AC5520_game_task(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 
-void func_09ADBF50_game_task(UnkObj_A *self, s32 a1, s32 a2, s32 a3) {
+void func_09ADBF50_game_task(Unk09AC46B0 *self, s32 a1, s32 a2, s32 a3) {
     s32 id;
 
-    func_09AC5228_game_task(self, a1, a2, a3);
+    func_09AC5228_game_task((UnkObj_A *)self, a1, a2, a3);
     if (self->unk418 != 0) {
         switch (self->unk324) {
         case 0x3E9: id = 0x4B1; break;
@@ -31,7 +31,7 @@ void func_09ADBF50_game_task(UnkObj_A *self, s32 a1, s32 a2, s32 a3) {
         default: id = 0; break;
         }
         if (id != 0) {
-            func_09AC5520_game_task(self, id, a2, a3, 1);
+            func_09AC5520_game_task((UnkObj_A *)self, id, a2, a3, 1);
         }
     }
 }

@@ -9,7 +9,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AF4288_game_task(UnkObj_A *);
+extern void func_09AF4288_game_task(Unk09AC46B0 *);
 
 /* func_09AF5DD8_game_task (game_task.ovl, ULES01213): two-state routine on
  * the byte 0x1D5. State 0 sets a 120-frame timer at 0x414, calls
@@ -18,7 +18,7 @@ extern void func_09AF4288_game_task(UnkObj_A *);
  * and the timer is out, calls func_09AF4288, otherwise turns 0x1F4 towards
  * 0x464 by at most 0x100.
  */
-void func_09AF5DD8_game_task(UnkObj_A *s) {
+void func_09AF5DD8_game_task(Unk09AC46B0 *s) {
     u16 d;
     s32 m;
     s32 step;
@@ -27,7 +27,7 @@ void func_09AF5DD8_game_task(UnkObj_A *s) {
     case 0:
         s->unk1D5 += 1;
         s->unk414 = 0x78;
-        func_09AC5228_game_task(s, 0xF, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)s, 0xF, 0, 0);
         s->unk464 = (s->unk322 & 0xF) << 12;
         break;
     case 1:
@@ -35,7 +35,7 @@ void func_09AF5DD8_game_task(UnkObj_A *s) {
             s->unk414 -= 1;
         }
         if (s->unk6DB != 0 && s->unk414 <= 0) {
-            func_09AF4288_game_task(s);
+            func_09AF4288_game_task((Unk09AC46B0 *)(UnkObj_A *)s);
             break;
         }
         s->unk464 = *(u16 *)&s->unk464;

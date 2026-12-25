@@ -10,7 +10,7 @@ typedef unsigned char u8;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9A10_game_task(UnkObj_A *p, s32 arg1, u8 flags);
-extern void func_09AE93A8_game_task(UnkObj_A *);
+extern void func_09AE93A8_game_task(Unk09AC46B0 *);
 
 void func_09AEA9E8_game_task(UnkObj_A *p) {
     switch (p->unk1D5) {
@@ -23,7 +23,7 @@ void func_09AEA9E8_game_task(UnkObj_A *p) {
     case 1:
         if ((u8)func_09AD9A10_game_task(p, 0x40, 0) == 1) {
             p->unk1D5 = p->unk1D5 + 1;
-            func_09AE93A8_game_task(p);
+            func_09AE93A8_game_task((Unk09AC46B0 *)p);
         }
         break;
     }

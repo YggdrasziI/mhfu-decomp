@@ -2,8 +2,10 @@
  * Bounds (hypothesis): one function, func_09D20658_em55.
  * Same code as func_08865DBC (src/unit_08865DBC.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
-u8 func_09D20658_em55(char *arg0) {
-    return *(u8 *)(arg0 + 0x790);
+u8 func_09D20658_em55(Unk09AC46B0 *arg0) {
+    return *(u8 *)&arg0->unk790[0];
 }

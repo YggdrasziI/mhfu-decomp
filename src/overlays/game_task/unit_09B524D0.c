@@ -15,7 +15,7 @@ typedef unsigned short u16;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09B524D0_game_task(UnkObj_A *o) {
+void func_09B524D0_game_task(Unk09AC46B0 *o) {
     u8 s = o->unk1D5;
     switch (s) {
     case 0:

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CAFFA0_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09CAFFA0_game_sub (game_sub.ovl, ULES01213)
@@ -55,11 +56,6 @@ struct Bone {
     char pad110[0x250 - 0x110];
 };
 
-struct Owner {
-    char pad00[0x190];
-    Bone *bones;        /* 0x190 */
-};
-
 struct Key {
     u32 t;              /* 0x00 */
     s32 v;              /* 0x04 */
@@ -67,7 +63,7 @@ struct Key {
 
 struct Obj {
     char pad00[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     char pad20[0x18];
     s16 h38;            /* 0x38 */
@@ -202,7 +198,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
-extern void func_08865F24(Owner *, Vec *, s16);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
 void func_09CAFFA0_game_sub(Obj *o) {
     Vec v;
@@ -227,7 +223,7 @@ void func_09CAFFA0_game_sub(Obj *o) {
         vec_mul(&o->v80, &o->vC0, &o->v80);
     }
     if (o->h60 & 0x1000) {
-        func_08865F24(o->owner, &o->vA0, o->h96);
+        func_08865F24((UnkObj_A *)o->owner, &o->vA0, o->h96);
         vec_zero(&v);
     }
     f = o->h60;
@@ -239,7 +235,7 @@ void func_09CAFFA0_game_sub(Obj *o) {
         }
         if (o->h60 & 0x1000) {
             vec_add(&v, &o->vD0, &v);
-            b = o->owner->bones;
+            b = ((Bone *)o->owner->unk190);
             vec_xform(&b[o->h96].m, &v, &v);
         }
         if (o->h90 & 0x40) {

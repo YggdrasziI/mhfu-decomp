@@ -21,7 +21,7 @@ extern u8 func_08864408(char *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
-extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
+extern void func_09B31A10_game_task(Unk09AC46B0 *, s32, s32);
 
 static inline void copy_to(Vec *dst, Vec *src) {
     asm {
@@ -56,7 +56,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return dist_to(&ta, &tb);
 }
 
-void func_09B36190_game_task(UnkObj_A *o, s32 mode) {
+void func_09B36190_game_task(Unk09AC46B0 *o, s32 mode) {
     char *sub = o->unk790;
     f32 f;
 
@@ -64,9 +64,9 @@ void func_09B36190_game_task(UnkObj_A *o, s32 mode) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 0;
-        *(u8 *)((char *)o + 0x5F7) = 0;
-        func_09AC5228_game_task(o, 0x11, 0, 0);
-        func_08865E40(o);
+        o->unk5F7 = 0;
+        func_09AC5228_game_task((UnkObj_A *)o, 0x11, 0, 0);
+        func_08865E40((UnkObj_A *)o);
         break;
     case 1:
         switch (o->unk1E8) {
@@ -128,19 +128,19 @@ void func_09B36190_game_task(UnkObj_A *o, s32 mode) {
         }
         break;
     case 2:
-        func_09AC8DE0_game_task(o, sub + 0x10);
+        func_09AC8DE0_game_task((UnkObj_A *)o, sub + 0x10);
         if (o->unk244 <= 0.0f) {
-            func_09AC5228_game_task(o, 0x12, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)o, 0x12, 0, 0);
             o->unk1D5 += 1;
         }
         break;
     case 3:
-        func_09AC8DE0_game_task(o, sub + 0x10);
+        func_09AC8DE0_game_task((UnkObj_A *)o, sub + 0x10);
         if (o->unk204 <= o->unk2CC) {
             o->unk204 = o->unk2CC;
             o->unk1D5 += 1;
             o->unk280 = 0;
-            func_08812F90(D_089CBBE4, 5, o);
+            func_08812F90(D_089CBBE4, 5, (UnkObj_A *)o);
             switch (o->unk1E8) {
             case 0x33:
             case 0x54:
@@ -148,12 +148,12 @@ void func_09B36190_game_task(UnkObj_A *o, s32 mode) {
             case 0x35:
             default:
             case 0x59:
-                func_09AC5228_game_task(o, 0x14, 0, 0);
+                func_09AC5228_game_task((UnkObj_A *)o, 0x14, 0, 0);
                 break;
             case 0x34:
             case 0x55:
             case 0x3E:
-                func_09AC5228_game_task(o, 0x14, 8, 0);
+                func_09AC5228_game_task((UnkObj_A *)o, 0x14, 8, 0);
                 break;
             }
         }
@@ -162,7 +162,7 @@ void func_09B36190_game_task(UnkObj_A *o, s32 mode) {
         if ((u8)((o->unkBC & 1) != 0) == 0) {
             o->unk523 = 0;
             o->unk1D5 += 1;
-            func_09B31A10_game_task(o, 0, 0);
+            func_09B31A10_game_task((Unk09AC46B0 *)(UnkObj_A *)o, 0, 0);
         }
         break;
     }

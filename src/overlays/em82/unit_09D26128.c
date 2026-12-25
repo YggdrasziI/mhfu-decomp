@@ -15,12 +15,12 @@ extern void func_09ABAEF0(UnkObj_A *self);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1D140_em82(UnkObj_A *self);
 
-static inline s32 is_busy(UnkObj_A *o)
+static inline s32 is_busy(Unk09AC46B0 *o)
 {
     return (o->unkBC & 1) ? 1 : 0;
 }
 
-void func_09D26128_em82(UnkObj_A *self) {
+void func_09D26128_em82(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;

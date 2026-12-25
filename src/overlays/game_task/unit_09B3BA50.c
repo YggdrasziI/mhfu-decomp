@@ -15,20 +15,20 @@ typedef unsigned short u16;
 
 extern void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09ABAEF0_game_task(UnkObj_A *o);
-extern void func_09B31A10_game_task(UnkObj_A *o, s32 a1, s32 a2);
+extern void func_09B31A10_game_task(Unk09AC46B0 *o, s32 a1, s32 a2);
 
-void func_09B3BA50_game_task(UnkObj_A *obj) {
+void func_09B3BA50_game_task(Unk09AC46B0 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;
         obj->unk280 = 0;
-        func_09AC5228_game_task(obj, 0x3D, 0, 0);
-        func_09ABAEF0_game_task(obj);
+        func_09AC5228_game_task((UnkObj_A *)obj, 0x3D, 0, 0);
+        func_09ABAEF0_game_task((UnkObj_A *)obj);
         break;
     case 1:
         if ((u8) ((obj->unkBC & 1) != 0) == 0) {
             obj->unk1D5++;
-            func_09B31A10_game_task(obj, 0, 0);
+            func_09B31A10_game_task((Unk09AC46B0 *)(UnkObj_A *)obj, 0, 0);
         }
         break;
     }

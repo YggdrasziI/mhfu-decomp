@@ -28,7 +28,7 @@ extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
 #define IS_LOCAL(o) ((s32)(*(u16 *)((o) + 0x1E6) == D_089CC438->unk28))
 
-void func_09B38708_game_task(char *self, char *obj) {
+void func_09B38708_game_task(Unk09AC46B0 *self, char *obj) {
     s32 list[24];
     s32 i;
     s32 n;
@@ -55,7 +55,7 @@ void func_09B38708_game_task(char *self, char *obj) {
             }
         }
         if (n != 0) {
-            id = *(s16 *)func_08856884(D_089CC438, list[*(u16 *)(self + 0x322) % n]);
+            id = *(s16 *)func_08856884(D_089CC438, list[self->unk322 % n]);
             func_088D72A4((UnkObj_A *)obj, id, -1, 0);
             if (*(u16 *)(obj + 0x1E6) == D_089CC438->unk28) {
                 func_08830728(D_089CBBEC, 1, 6, id);

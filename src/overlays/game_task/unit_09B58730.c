@@ -18,7 +18,7 @@ typedef float f32;
 extern f32 D_09BF6860_game_task[];
 extern u8 func_08864348(float, char *, s32);
 
-void func_09B58730_game_task(UnkObj_A *p) {
+void func_09B58730_game_task(Unk09AC46B0 *p) {
     char *q = p->unk790;
     s16 i;
     f32 f;

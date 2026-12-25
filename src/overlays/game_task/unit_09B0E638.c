@@ -19,7 +19,7 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 
-void func_09B0E638_game_task(char *arg0) {
+void func_09B0E638_game_task(Unk09AC46B0 *arg0) {
     if (D_089CC438->unk1C % 60 == 0) {
         Vec v;
         *(s32 *)&v.x = 0;

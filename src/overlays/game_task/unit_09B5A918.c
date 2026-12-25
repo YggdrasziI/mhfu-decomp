@@ -2,27 +2,28 @@
  *
  * Bounds (hypothesis): one function, func_09B5A918_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B5A918_game_task (game_task.ovl, ULES01213) */
 typedef short s16;
 typedef unsigned char u8;
 
-extern void func_09B5A578_game_task(char *p);
-extern void func_09B5A780_game_task(char *p);
-extern void func_09B5A808_game_task(char *p);
+extern void func_09B5A578_game_task(Unk09AC46B0 *p);
+extern void func_09B5A780_game_task(Unk09AC46B0 *p);
+extern void func_09B5A808_game_task(Unk09AC46B0 *p);
 
-void func_09B5A918_game_task(char *p) {
-    *(s16 *)(p + 0x35E) = 10;
-    *(s16 *)(p + 0x2BA) = 10;
-    switch (*(u8 *)(p + 0x299)) {
+void func_09B5A918_game_task(Unk09AC46B0 *p) {
+    p->unk35E = 10;
+    p->unk2BA = 10;
+    switch (p->unk299) {
     case 0:
-        func_09B5A578_game_task(p);
+        func_09B5A578_game_task((Unk09AC46B0 *)(char *)p);
         break;
     case 1:
-        func_09B5A780_game_task(p);
+        func_09B5A780_game_task((Unk09AC46B0 *)(char *)p);
         break;
     case 2:
-        func_09B5A808_game_task(p);
+        func_09B5A808_game_task((Unk09AC46B0 *)(char *)p);
         break;
     }
 }

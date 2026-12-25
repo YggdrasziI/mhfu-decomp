@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B28EE8_game_task.
  */
+#include "unk_objects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -43,7 +44,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" s32 func_09B28EE8_game_task(char *self, u16 id) {
+extern "C" s32 func_09B28EE8_game_task(Unk09AC46B0 *self, u16 id) {
     switch (conv_id(id)) {
     case 0x52:
     case 0x9A:

@@ -1,6 +1,7 @@
 /* unit_09ABD218: overlay game_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09ABC758_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ABC758_game_task: reads a selector byte at q[0]; 0 runs the ten
  * resets 1..10 in turn, any other value runs that one reset only (switch on
@@ -70,7 +71,7 @@ struct VObj {
     virtual void vfunc_D0(u8);
     virtual void vfunc_D4(u8);
 };
-extern "C" u8 *func_09ABD218_game_task(char *p, u8 *q) {
+extern "C" u8 *func_09ABD218_game_task(Unk09AC46B0 *p, u8 *q) {
     u8 k;
     u8 v;
     s32 i;
@@ -88,31 +89,31 @@ extern "C" u8 *func_09ABD218_game_task(char *p, u8 *q) {
     if (n > 0) do {
         switch (k) {
         case 1:
-            *(u8 *)(p + 0x4B6) = v;
+            *(u8 *)((char *)p + 0x4B6) = v;
             break;
         case 2:
-            *(u8 *)(p + 0x52B) = v;
+            *(u8 *)((char *)p + 0x52B) = v;
             break;
         case 3:
-            *(s8 *)(p + 0x4B4) = (s8)v;
+            *(s8 *)((char *)p + 0x4B4) = (s8)v;
             break;
         case 4:
-            *(u8 *)(p + 0x52E) = v;
+            *(u8 *)((char *)p + 0x52E) = v;
             break;
         case 5:
-            ((VObj *)p)->vfunc_94(v);
+            ((VObj *)(char *)p)->vfunc_94(v);
             break;
         case 6:
-            ((VObj *)p)->vfunc_9C(v);
+            ((VObj *)(char *)p)->vfunc_9C(v);
             break;
         case 7:
-            ((VObj *)p)->vfunc_A4(v);
+            ((VObj *)(char *)p)->vfunc_A4(v);
             break;
         case 8:
-            ((VObj *)p)->vfunc_CC(v);
+            ((VObj *)(char *)p)->vfunc_CC(v);
             break;
         case 9:
-            ((VObj *)p)->vfunc_D4(v);
+            ((VObj *)(char *)p)->vfunc_D4(v);
             break;
         }
         i++;

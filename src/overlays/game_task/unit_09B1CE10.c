@@ -2,17 +2,18 @@
  *
  * Bounds (hypothesis): one function, func_09B1CE10_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B1CE10_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
 typedef unsigned char u8;
 
-void func_09B1CF08_game_task(char *self);
+void func_09B1CF08_game_task(Unk09AC46B0 *self);
 
-void func_09B1CE10_game_task(char *self) {
-    *(u8 *)(self + 0x460) = *(u8 *)(self + 0x298);
-    *(u8 *)(self + 0x461) = *(u8 *)(self + 0x299);
-    switch (*(u8 *)(self + 0x299)) {
+void func_09B1CE10_game_task(Unk09AC46B0 *self) {
+    self->unk460 = self->unk298;
+    self->unk461 = self->unk299;
+    switch (self->unk299) {
     case 0:
         func_09B1CF08_game_task(self);
         break;

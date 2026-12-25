@@ -9,7 +9,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-s32 func_09D2E410_em54(UnkObj_A *p) {
+s32 func_09D2E410_em54(Unk09AC46B0 *p) {
     if (p->unk280 != 2 && p->unk280 != 1) {
         if (p->unk1E8 == 0x36 || p->unk1E8 == 0x3C) {
             if (p->unk2E4 <= (s16)(0.3f * p->unk41E) && p->unk579 == 0) {

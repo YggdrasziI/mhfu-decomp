@@ -11,7 +11,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-u32 func_09B31FC0_game_task(UnkObj_A *self) {
+u32 func_09B31FC0_game_task(Unk09AC46B0 *self) {
     f32 s = 1.0f;
     f32 d;
 

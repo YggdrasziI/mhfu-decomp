@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AF7FB0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09AF7FB0_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -18,19 +19,19 @@ typedef struct Sub {
     u8 mode;       /* 0x5A */
 } Sub;
 
-void func_09AF7FB0_game_task(u8 *p) {
-    Sub *s = (Sub *)(p + 0x790);
+void func_09AF7FB0_game_task(Unk09AC46B0 *p) {
+    Sub *s = (Sub *)(p->unk790);
 
-    switch (p[0x7D0]) {
+    switch (((u8 *)p)[0x7D0]) {
     case 0:
-        s->state = p[0x7D0] + 1;
-        s->timer = *(u16 *)(p + 0x322) & 0xF;
+        s->state = ((u8 *)p)[0x7D0] + 1;
+        s->timer = p->unk322 & 0xF;
         break;
     case 1:
-        if ((u32)(p[0x298] - 4) < 2) {
+        if ((u32)(((u8 *)p)[0x298] - 4) < 2) {
             s->mode = 3;
             s->timer = 2;
-        } else if (*(u16 *)(p + 0x324) != 0x42B) {
+        } else if (p->unk324 != 0x42B) {
             s->timer++;
             switch ((s->timer >> 1) % 20) {
             case 1:

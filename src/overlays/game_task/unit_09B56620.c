@@ -28,9 +28,9 @@ extern u8 func_08864348(char *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C7F420(Vec *, u16, s32, s32, f32);
-extern void func_09B56468_game_task(UnkObj_A *, s32, unsigned char, f32);
-extern void func_09B564E8_game_task(UnkObj_A *, s32, unsigned char, Vec *, f32);
-extern void func_09B65A90_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
+extern void func_09B56468_game_task(Unk09AC46B0 *, s32, unsigned char, f32);
+extern void func_09B564E8_game_task(Unk09AC46B0 *, s32, unsigned char, Vec *, f32);
+extern void func_09B65A90_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09B63C58_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {
@@ -53,7 +53,7 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-static inline u8 key_scaled(UnkObj_A *o, f32 f) {
+static inline u8 key_scaled(Unk09AC46B0 *o, f32 f) {
     if (o->unk4B0 != 1.0f && f == 2.0f) {
         f *= o->unk4B0;
     }
@@ -62,7 +62,7 @@ static inline u8 key_scaled(UnkObj_A *o, f32 f) {
 
 #define KEY(k) func_08864348(o->unk80, 0, k)
 
-void func_09B56620_game_task(UnkObj_A *o) {
+void func_09B56620_game_task(Unk09AC46B0 *o) {
     char *s;
     Vec p;
     Vec v;
@@ -109,7 +109,7 @@ void func_09B56620_game_task(UnkObj_A *o) {
         }
         break;
     case 0x405:
-        if (KEY(4.0f) && func_08865BAC(o)) {
+        if (KEY(4.0f) && func_08865BAC((UnkObj_A *)o)) {
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = 55.0f * o->unk228;
@@ -117,13 +117,13 @@ void func_09B56620_game_task(UnkObj_A *o) {
             func_09B564E8_game_task(o, 1, 0x28, &v, sc);
             func_09B564E8_game_task(o, 1, 0xE, &v, 0.4f);
             rot_yp(&v, 6.2831855f * (360.0f * (f32)o->unk1F4 / 65536.0f / 360.0f));
-            func_08865F24(o, &p, 1);
+            func_08865F24((UnkObj_A *)o, &p, 1);
             p.y = o->unk2CC;
             p.x += v.x;
             p.y += v.y;
             p.z += v.z;
             func_09C7F420(&p, *(u16 *)&o->unk1F4, 0xA, 0, sc * o->unk220);
-            func_09B63C58_game_task(D_09C18FD0_game_task, o, &p, 0xD);
+            func_09B63C58_game_task(D_09C18FD0_game_task, (UnkObj_A *)o, &p, 0xD);
         }
         break;
     case 0x425:

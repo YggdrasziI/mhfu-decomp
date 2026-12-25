@@ -50,14 +50,14 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09B564E8_game_task(UnkObj_A *p, s32 a1, u8 a2, f32 scale, Vec *off) {
+void func_09B564E8_game_task(Unk09AC46B0 *p, s32 a1, u8 a2, f32 scale, Vec *off) {
     Vec w;
     Vec v;
 
-    if (func_08865BAC(p)) {
+    if (func_08865BAC((UnkObj_A *)p)) {
         vec_copy(off, &v);
         rot_yp(&v, 6.2831855f * (360.0f * (f32)p->unk1F4 / 65536.0f / 360.0f));
-        func_08865F24(p, &w, a1);
+        func_08865F24((UnkObj_A *)p, &w, a1);
         w.y = p->unk2CC;
         w.x = w.x + v.x;
         w.y = w.y + v.y;

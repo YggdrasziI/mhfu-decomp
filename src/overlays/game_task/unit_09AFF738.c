@@ -147,7 +147,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09B049F0_game_task(UnkObj_A *);
+extern void func_09B049F0_game_task(Unk09AC46B0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -192,7 +192,7 @@ void func_09AFF738_game_task(char *p) {
     case 1:
         if (p[0xBE] == 0) {
             if (--*(s32 *)(p + 0x414) <= 0) {
-                func_09B049F0_game_task((UnkObj_A *)p);
+                func_09B049F0_game_task((Unk09AC46B0 *)p);
             } else {
                 *(s32 *)(p + 0x1F4) += ((u8 *)p)[0x1D7] ? 0x40 : -0x40;
                 *(s32 *)(p + 0x1F4) = *(u16 *)(p + 0x1F4);

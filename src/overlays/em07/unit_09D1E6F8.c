@@ -10,7 +10,7 @@ typedef unsigned char u8;
 
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09D1E6F8_em07(char *arg0, s32 arg1, u8 arg2) {
-    *(float *)(arg0 + 0x4B0) = 1.0f;
+void func_09D1E6F8_em07(Unk09AC46B0 *arg0, s32 arg1, u8 arg2) {
+    arg0->unk4B0 = 1.0f;
     func_09AC8690((UnkObj_A *)arg0, 2, arg1, arg2);
 }

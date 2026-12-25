@@ -16,9 +16,9 @@ typedef unsigned char u8;
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B58720_game_task(UnkObj_A *);
 extern void func_08865A9C(UnkObj_A *, s32);
-extern void func_09B585A0_game_task(UnkObj_A *);
+extern void func_09B585A0_game_task(Unk09AC46B0 *);
 
-void func_09B59090_game_task(UnkObj_A *p) {
+void func_09B59090_game_task(Unk09AC46B0 *p) {
     char *q = p->unk790;
     u32 a;
     u16 t;
@@ -29,8 +29,8 @@ void func_09B59090_game_task(UnkObj_A *p) {
         (p->unk1D5)++;
         p->unk280 = 2;
         if (p->unk324 != 0x3E9) {
-            func_09AC5228_game_task(p, 1, 0, 0);
-            func_09B58720_game_task(p);
+            func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
+            func_09B58720_game_task((UnkObj_A *)p);
         }
         break;
     case 1:
@@ -40,8 +40,8 @@ void func_09B59090_game_task(UnkObj_A *p) {
         if ((u16)(d + 0x440) < 0x880U) {
             p->unk1F4 = t;
             (p->unk1D5)++;
-            func_08865A9C(p, 0x20000);
-            func_09B585A0_game_task(p);
+            func_08865A9C((UnkObj_A *)p, 0x20000);
+            func_09B585A0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         } else if (d < 0x8000U) {
             p->unk1F4 = (u16)(a + 0x440);
         } else {

@@ -10,11 +10,11 @@ typedef int s32;
 
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09AE8A20_game_task(char *arg0, s32 arg1, u8 arg2) {
+void func_09AE8A20_game_task(Unk09AC46B0 *arg0, s32 arg1, u8 arg2) {
     char *p;
 
-    *(float *)(arg0 + 0x4B0) = 1.0f;
-    p = arg0 + 0x790;
+    arg0->unk4B0 = 1.0f;
+    p = arg0->unk790;
     switch ((u16)arg1) {
     case 1:
         p[0x13] = 1;

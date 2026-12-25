@@ -14,9 +14,9 @@ typedef struct Vec Vec;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern void func_09AE0AD0_game_task(UnkObj_A *);
+extern void func_09AE0AD0_game_task(Unk09AC46B0 *);
 
-void func_09AE0D58_game_task(UnkObj_A *p, s32 count) {
+void func_09AE0D58_game_task(Unk09AC46B0 *p, s32 count) {
     s32 diff;
     s32 abs;
     s32 step;
@@ -27,11 +27,11 @@ void func_09AE0D58_game_task(UnkObj_A *p, s32 count) {
         p->unk280 = 0;
         p->unk414 = count;
         func_09AC5228_game_task((UnkObj_A *)p, 0xE, 6, 0);
-        *(s32 *)((char *)p + 0x464) = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         break;
     case 1:
-        *(s32 *)((char *)p + 0x464) = *(u16 *)((char *)p + 0x464);
-        diff = (u16)(*(s32 *)((char *)p + 0x464) - p->unk1F4);
+        p->unk464 = *(u16 *)&p->unk464;
+        diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x200;
         if (diff >= 0x8000) {
             abs = (u16)-diff;
@@ -48,7 +48,7 @@ void func_09AE0D58_game_task(UnkObj_A *p, s32 count) {
         }
         if (!(u8)((p->unkBC & 1) != 0)) {
             if (--p->unk414 <= 0) {
-                func_09AE0AD0_game_task((UnkObj_A *)p);
+                func_09AE0AD0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
             }
         }
         break;

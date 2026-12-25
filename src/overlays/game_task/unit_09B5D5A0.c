@@ -11,7 +11,7 @@ typedef unsigned short u16;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09B5D5A0_game_task(UnkObj_A *p, s16 a1) {
+void func_09B5D5A0_game_task(Unk09AC46B0 *p, s16 a1) {
     s32 idx;
 
     if ((u16)(p->unk360 - p->unk1F4) < 0x8000) {
@@ -19,5 +19,5 @@ void func_09B5D5A0_game_task(UnkObj_A *p, s16 a1) {
     } else {
         idx = 0x43;
     }
-    func_09AC5228_game_task(p, idx, 0, a1);
+    func_09AC5228_game_task((UnkObj_A *)p, idx, 0, a1);
 }

@@ -10,15 +10,15 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-extern void func_09D22920_em83(UnkObj_A *self);
-extern void func_09D229C0_em83(UnkObj_A *self, s32 a, s32 b);
-extern void func_09D22B08_em83(UnkObj_A *self, s32 a);
-extern void func_09D22C88_em83(UnkObj_A *self);
-extern void func_09D22D28_em83(UnkObj_A *self);
-extern void func_09D22DD0_em83(UnkObj_A *self);
-extern void func_09D22F98_em83(UnkObj_A *self, s32 a);
+extern void func_09D22920_em83(Unk09AC46B0 *self);
+extern void func_09D229C0_em83(Unk09AC46B0 *self, s32 a, s32 b);
+extern void func_09D22B08_em83(Unk09AC46B0 *self, s32 a);
+extern void func_09D22C88_em83(Unk09AC46B0 *self);
+extern void func_09D22D28_em83(Unk09AC46B0 *self);
+extern void func_09D22DD0_em83(Unk09AC46B0 *self);
+extern void func_09D22F98_em83(Unk09AC46B0 *self, s32 a);
 
-void func_09D27FA0_em83(UnkObj_A *self) {
+void func_09D27FA0_em83(Unk09AC46B0 *self) {
     switch (self->unk299) {
     case 0:
         func_09D22920_em83(self);

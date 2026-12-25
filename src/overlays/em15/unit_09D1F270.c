@@ -9,7 +9,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1EBE8_em15(UnkObj_A *);
+extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 
 void func_09D1F270_em15(char *o) {
     switch (*(u8 *)(o + 0x1D5)) {
@@ -23,7 +23,7 @@ void func_09D1F270_em15(char *o) {
     case 1:
         if (--*(s32 *)(o + 0x414) <= 0) {
             (*(u8 *)(o + 0x1D5))++;
-            func_09D1EBE8_em15((UnkObj_A *)o);
+            func_09D1EBE8_em15((Unk09AC46B0 *)o);
         }
         break;
     }

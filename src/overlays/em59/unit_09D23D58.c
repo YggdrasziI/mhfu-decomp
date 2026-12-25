@@ -2,5 +2,7 @@
  * Bounds (hypothesis): one function, func_09D23D58_em59.
  * Same code as func_0884DE34 (src/unit_0884DE34.c) with other symbols.
  */
-void func_09D23D58_em59(int arg0) {
+#include "unk_objects.h"
+
+void func_09D23D58_em59(Unk09AC46B0 *arg0) {
 }

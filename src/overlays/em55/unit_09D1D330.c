@@ -20,7 +20,7 @@ void func_08813B34(Unk089CBBE4 *);
 void func_09D1AD68_em55(UnkObj_A *o);
 void func_09D1AE80_em55(UnkObj_A *o);
 void func_09D1AF20_em55(UnkObj_A *o);
-void func_09D1B0F0_em55(UnkObj_A *o);
+void func_09D1B0F0_em55(Unk09AC46B0 *o);
 
 void func_09D1D330_em55(UnkObj_A *o)
 {
@@ -59,7 +59,7 @@ void func_09D1D330_em55(UnkObj_A *o)
         o->unk1D5 += 1;
         func_09D1AF20_em55(o);
         o->unk2E4 = 0x3415;
-        func_09D1B0F0_em55(o);
+        func_09D1B0F0_em55((Unk09AC46B0 *)o);
         break;
     }
 }

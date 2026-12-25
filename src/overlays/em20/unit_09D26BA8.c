@@ -17,7 +17,7 @@ extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern void func_09C58D68(UnkObj_A *, s32, s32, s32, Vec *, f32);
-extern void func_09D27448_em20(UnkObj_A *);
+extern void func_09D27448_em20(Unk09AC46B0 *);
 
 static inline void mtx_copy(Mtx *dst, char *src) {
     asm {
@@ -69,7 +69,7 @@ void func_09D26BA8_em20(UnkObj_A *p) {
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             (p->unk1D5)++;
-            func_09D27448_em20(p);
+            func_09D27448_em20((Unk09AC46B0 *)p);
         }
         break;
     }

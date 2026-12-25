@@ -18,10 +18,10 @@ typedef struct Ent {
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
-extern void func_09D26158_em75(UnkObj_A *p, s16 a1, s32 a2);
-extern void func_09D26308_em75(UnkObj_A *self, s32 i);
+extern void func_09D26158_em75(Unk09AC46B0 *p, s16 a1, s32 a2);
+extern void func_09D26308_em75(Unk09AC46B0 *self, s32 i);
 
-void func_09D26B10_em75(UnkObj_A *p, u8 kind) {
+void func_09D26B10_em75(Unk09AC46B0 *p, u8 kind) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;
@@ -29,19 +29,19 @@ void func_09D26B10_em75(UnkObj_A *p, u8 kind) {
         p->unk410 &= ~2;
         switch (kind) {
         case 0:
-            func_09AC5228(p, 0x18, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x18, 0, 0);
             break;
         case 1:
-            func_09AC5228(p, 0x19, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x19, 0, 0);
             break;
         }
-        func_09AC5520(p, 0x3E9, 10, 0, 0);
-        func_09AC5520(p, 0x579, 10, 0, 2);
+        func_09AC5520((UnkObj_A *)p, 0x3E9, 10, 0, 0);
+        func_09AC5520((UnkObj_A *)p, 0x579, 10, 0, 2);
         break;
     case 1:
         if ((s32)((p->unkFC & 1) != 0) == 0) {
             p->unk1D5++;
-            func_09D26158_em75(p, 0, 0);
+            func_09D26158_em75((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }
         break;
     }

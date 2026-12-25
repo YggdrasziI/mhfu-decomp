@@ -9,7 +9,7 @@ extern void func_09D1E460_em21(UnkObj_A *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E058_em21(UnkObj_A *, u8);
 extern s32 func_09D1E300_em21(UnkObj_A *);
-extern void func_09D1E418_em21(UnkObj_A *);
+extern void func_09D1E418_em21(Unk09AC46B0 *);
 
 void func_09D1FF40_em21(UnkObj_A *o) {
     switch (o->unk1D5) {
@@ -23,7 +23,7 @@ void func_09D1FF40_em21(UnkObj_A *o) {
     case 1:
         if (func_09D1E300_em21(o)) {
             o->unk1D5 += 1;
-            func_09D1E418_em21(o);
+            func_09D1E418_em21((Unk09AC46B0 *)o);
         }
         break;
     }

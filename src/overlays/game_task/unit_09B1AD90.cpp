@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B1AD90_game_task.
  */
+#include "unk_objects.h"
 #include "unk_quest.h"
 
 /* func_09B1AD90_game_task: calls func_09AC92B0_game_task(obj, 0, 0), then
@@ -29,123 +30,83 @@ struct Sub {
     u8 b66; /* 0x66 */
 };
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0xBC - 0x4];
-    u16 flagBC; /* 0xBC */
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x1F4 - 0x1D6];
-    s32 w1F4; /* 0x1F4 */
-    char pad1F8[0x204 - 0x1F8];
-    f32 f204; /* 0x204 */
-    char pad208[0x230 - 0x208];
-    u8 b230; /* 0x230 */
-    char pad231[0x244 - 0x231];
-    f32 f244; /* 0x244 */
-    f32 f248; /* 0x248 */
-    char pad24C[0x254 - 0x24C];
-    f32 f254; /* 0x254 */
-    char pad258[0x280 - 0x258];
-    u8 b280; /* 0x280 */
-    char pad281[0x2CC - 0x281];
-    f32 f2CC; /* 0x2CC */
-    char pad2D0[0x410 - 0x2D0];
-    s32 w410; /* 0x410 */
-    s32 timer; /* 0x414 */
-    char pad418[0x638 - 0x418];
-    s32 w638; /* 0x638 */
-    char pad63C[0x6DB - 0x63C];
-    u8 b6DB; /* 0x6DB */
-    char pad6DC[0x790 - 0x6DC];
-    Sub sub; /* 0x790 */
-};
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
 
-s32 func_09AC92B0_game_task(Obj *o, u8 a, short b);
-void func_0886AB7C(Unk08A62C7C *, Obj *o);
-void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_08865E40(Obj *o);
-void func_09AC8DE0_game_task(Obj *o, s32 *q);
-s32 func_09AC93D8_game_task(Obj *o);
-s32 func_09AC9558_game_task(Obj *o);
-u8 func_0886A3AC(Unk08A62C7C *, Obj *o);
-void func_09AC9608_game_task(Obj *o);
+s32 func_09AC92B0_game_task(Unk09AC46B0 *o, u8 a, short b);
+void func_0886AB7C(Unk08A62C7C *, Unk09AC46B0 *o);
+void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
+void func_08865E40(Unk09AC46B0 *o);
+void func_09AC8DE0_game_task(Unk09AC46B0 *o, s32 *q);
+s32 func_09AC93D8_game_task(Unk09AC46B0 *o);
+s32 func_09AC9558_game_task(Unk09AC46B0 *o);
+u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
+void func_09AC9608_game_task(Unk09AC46B0 *o);
 
-void func_09B1AD90_game_task(Obj *o) {
-    Sub *s = &o->sub;
+void func_09B1AD90_game_task(Unk09AC46B0 *o) {
+    Sub *s = (Sub *)o->unk790;
     u8 v;
     func_09AC92B0_game_task(o, 0, 0);
-    switch (o->state) {
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
+        o->unk1D5++;
         s->b66 = 1;
         func_0886AB7C(D_08A62C7C, o);
         func_09AC5228_game_task(o, 0x23, 0, 0);
         s->w20 = 0;
-        s->w24 = (u16)(o->w1F4 + 0x4000);
+        s->w24 = (u16)(o->unk1F4 + 0x4000);
         s->w28 = 0;
         func_08865E40(o);
-        o->f244 = 23.35f;
-        o->f248 = -27.0f;
-        o->f254 = -2.0f;
-        o->b280 = 2;
+        o->unk244 = 23.35f;
+        o->unk248 = -27.0f;
+        o->unk254 = -2.0f;
+        o->unk280 = 2;
         break;
     case 1:
         func_09AC8DE0_game_task(o, &s->w20);
-        if (o->f204 <= o->f2CC) {
-            o->state++;
-            o->b280 = 0;
+        if (o->unk204 <= o->unk2CC) {
+            o->unk1D5++;
+            o->unk280 = 0;
             func_09AC5228_game_task(o, 0x24, 0, 0);
         }
         break;
     case 2:
-        if ((bool)(o->flagBC & 1) == 0) {
-            o->state++;
+        if ((bool)(o->unkBC & 1) == 0) {
+            o->unk1D5++;
             func_09AC5228_game_task(o, 0x2E, 0, 0);
-            o->w410 &= ~1;
+            o->unk410 &= ~1;
         }
         break;
     case 3:
-        if ((bool)(o->flagBC & 1) == 0) {
-            o->state++;
+        if ((bool)(o->unkBC & 1) == 0) {
+            o->unk1D5++;
             func_09AC5228_game_task(o, 0x29, 0, 0);
-            o->timer = 1800;
+            o->unk414 = 1800;
             func_09AC93D8_game_task(o);
         }
         break;
     case 4:
         func_09AC9558_game_task(o);
         if (func_0886A3AC(D_08A62C7C, o) != 0) {
-            if (--o->timer <= 0) {
-                o->state++;
+            if (--o->unk414 <= 0) {
+                o->unk1D5++;
                 func_09AC9608_game_task(o);
             }
         }
         break;
     case 5:
-        v = (u32)((f32)(u32)o->b230 - 4.25f);
-        o->b230 = v;
+        v = (u32)((f32)(u32)o->unk230 - 4.25f);
+        o->unk230 = v;
         if ((f32)(u32)v <= 0.0f) {
-            o->w638 &= ~0x8000;
-            o->b230 = 0;
-            o->state++;
+            o->unk638 &= ~0x8000;
+            o->unk230 = 0;
+            o->unk1D5++;
         }
         break;
     case 6:
-        if (o->b6DB) {
-            o->state++;
+        if (o->unk6DB) {
+            o->unk1D5++;
             o->vfunc_88(5, 4, 4);
         }
         break;

@@ -1,6 +1,8 @@
 /* unit_09D26788: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26788_em59.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -10,15 +12,15 @@ typedef float f32;
 
 extern s32 *D_089CC000;
 
-s32 func_09D26788_em59(char *a0, s16 a1) {
-    char *w = a0 + 0x790;
+s32 func_09D26788_em59(Unk09AC46B0 *a0, s16 a1) {
+    char *w = a0->unk790;
     f32 f;
 
     switch (a1) {
     default:
         return *(u8 *)(w + 9) != 0;
     case 7:
-        if (*(u8 *)(a0 + 0x2B8) & 1) {
+        if (a0->unk2B8 & 1) {
             return 0;
         }
         break;

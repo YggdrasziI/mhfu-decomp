@@ -13,9 +13,9 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_08865E40(UnkObj_A *);
-extern void func_09D1A3D0_em01(UnkObj_A *, u8);
+extern void func_09D1A3D0_em01(Unk09AC46B0 *, u8);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
-extern void func_09D2EB80_em01(UnkObj_A *, s32);
+extern void func_09D2EB80_em01(Unk09AC46B0 *, s32);
 
 typedef struct Vec {
     f32 x, y, z, w;
@@ -54,7 +54,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1DBB0_em01(UnkObj_A *p) {
+void func_09D1DBB0_em01(Unk09AC46B0 *p) {
     char *q = p->unk790;
     f32 d;
 
@@ -80,7 +80,7 @@ void func_09D1DBB0_em01(UnkObj_A *p) {
         *(s32 *)(q + 0x48) = 0;
         func_09ACF980((UnkObj_A *)p, q + 0x40, 0.0f, 0.0f);
         func_09AC8CF8((UnkObj_A *)p, q + 0x40);
-        func_09D2EB80_em01((UnkObj_A *)p, 1);
+        func_09D2EB80_em01(p, 1);
         d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (*(s32 *)(q + 0x5C) != 0) {
             if (*(s32 *)(q + 0x5C) == 1) {
@@ -104,7 +104,7 @@ void func_09D1DBB0_em01(UnkObj_A *p) {
                 p->unk1F8 = 0;
                 *(s32 *)(q + 0x5C) = 0;
             }
-            func_09D1A3D0_em01((UnkObj_A *)p, 0);
+            func_09D1A3D0_em01((Unk09AC46B0 *)(UnkObj_A *)p, 0);
         }
         break;
     }

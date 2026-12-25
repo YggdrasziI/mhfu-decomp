@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B05D98_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B05D98_game_task (game_task.ovl, ULES01213) */
 typedef signed char s8;
@@ -27,7 +28,7 @@ extern Anim D_09C12550_game_task;
 extern Anim D_09C12590_game_task;
 extern Key *D_09BD94E8_game_task[];
 
-void func_09B05D98_game_task(int unused, s8 which, s8 id) {
+void func_09B05D98_game_task(Unk09AC46B0 *unused, s8 which, s8 id) {
     Anim *a;
     Key *k;
 

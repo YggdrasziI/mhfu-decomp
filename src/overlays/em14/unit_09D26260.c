@@ -12,7 +12,7 @@ typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(char *, s32, f32);
-extern void func_09D1FAB0_em14(UnkObj_A *);
+extern void func_09D1FAB0_em14(Unk09AC46B0 *);
 
 void func_09D26260_em14(char *p) {
     p[0x4B6] = 2;
@@ -47,7 +47,7 @@ void func_09D26260_em14(char *p) {
         if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
             *(u8 *)(p + 0x1D5) += 1;
             p[0x523] = 0;
-            func_09D1FAB0_em14((UnkObj_A *)p);
+            func_09D1FAB0_em14((Unk09AC46B0 *)p);
         }
         break;
     }

@@ -9,7 +9,7 @@ typedef signed short s16;
 
 extern void func_08865E40(UnkObj_A *);
 
-void func_09D1E4D0_em83(UnkObj_A *p, u8 mode) {
+void func_09D1E4D0_em83(Unk09AC46B0 *p, u8 mode) {
     char *q;
 
     ((char *)p)[0x7D8] = 0;
@@ -38,5 +38,5 @@ void func_09D1E4D0_em83(UnkObj_A *p, u8 mode) {
         *(s16 *)(q + 0x4C) = 0x26;
         break;
     }
-    func_08865E40(p);
+    func_08865E40((UnkObj_A *)p);
 }

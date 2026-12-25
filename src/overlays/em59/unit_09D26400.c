@@ -1,6 +1,7 @@
 /* unit_09D26400: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D26400_em59.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 typedef unsigned char u8;
@@ -13,7 +14,7 @@ extern u16 D_09CE4808[];
 extern s32 func_09D1D900_em59(u8 *p);
 extern s32 func_09D1DAB0_em59(char *p);
 
-s32 func_09D26400_em59(char *p, u8 kind) {
+s32 func_09D26400_em59(Unk09AC46B0 *p, u8 kind) {
     switch (kind) {
     default:
         return 0;
@@ -26,6 +27,6 @@ s32 func_09D26400_em59(char *p, u8 kind) {
         return (u8)k;
     }
     case 2:
-        return func_09D1DAB0_em59(p);
+        return func_09D1DAB0_em59((char *)p);
     }
 }

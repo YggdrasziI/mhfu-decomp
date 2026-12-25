@@ -16,30 +16,14 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-};
-
 extern "C" {
 extern char D_09BB89B0_game_task[];
 extern Unk089CC438 *D_089CC438;
-void func_09AC7668_game_task(VObj *arg0);
-void func_09AB2CC8_game_task(Unk09C121B0 *arg0, VObj *obj, char *arg2);
+void func_09AC7668_game_task(UnkObj_A *arg0);
+void func_09AB2CC8_game_task(Unk09C121B0 *arg0, UnkObj_A *obj, char *arg2);
 }
 
-void func_09AB2CC8_game_task(Unk09C121B0 *arg0, VObj *obj, char *arg2) {
+void func_09AB2CC8_game_task(Unk09C121B0 *arg0, UnkObj_A *obj, char *arg2) {
     UnkObj_A *o = (UnkObj_A *)obj;
 
     o->unk4AE = *(s16 *)(arg2 + 0x2);
@@ -60,7 +44,7 @@ void func_09AB2CC8_game_task(Unk09C121B0 *arg0, VObj *obj, char *arg2) {
     o->unk274 = *(u16 *)(arg2 + 0x30);
     o->unk5F3 = *(s32 *)(arg2 + 0x18);
     obj->vfunc_38();
-    func_09AC7668_game_task(obj);
+    func_09AC7668_game_task((UnkObj_A *)obj);
     if (*(s16 *)(arg2 + 0x32) == -1) {
         *(s16 *)(arg2 + 0x32) = o->unk2E4;
     } else {

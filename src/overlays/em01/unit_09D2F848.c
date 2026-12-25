@@ -3,26 +3,28 @@
  * Clears the byte +3 of a model part entry according to the model (a1), the
  * part (a2) and the state of the object; called by func_09D2F598_em01.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-void func_09D2F848_em01(char *p, s16 a1, s16 a2, u8 *e) {
+void func_09D2F848_em01(Unk09AC46B0 *p, s16 a1, s16 a2, u8 *e) {
     switch (a1) {
     case 0:
         switch (a2) {
         case 3:
-            if (*(u8 *)(p + 0x58A) > 0) e[3] = 0;
+            if (p->unk58A > 0) e[3] = 0;
             break;
         case 4:
-            if (*(u8 *)(p + 0x592) > 0) e[3] = 0;
+            if (p->unk592 > 0) e[3] = 0;
             break;
         }
         break;
     case 1:
         switch (a2) {
         case 1:
-            if (!(*(u8 *)(p + 0x2B8) & 1)) e[3] = 0;
+            if (!(p->unk2B8 & 1)) e[3] = 0;
             break;
         }
         break;
@@ -30,16 +32,16 @@ void func_09D2F848_em01(char *p, s16 a1, s16 a2, u8 *e) {
         switch (a2) {
         case 0:
         case 4:
-            if (*(u8 *)(p + 0x5B2) < 2) e[3] = 0;
+            if (p->unk5B2 < 2) e[3] = 0;
             break;
         case 1:
             e[3] = 0;
             break;
         case 5:
-            if (*(u8 *)(p + 0x58A) == 0) e[3] = 0;
+            if (p->unk58A == 0) e[3] = 0;
             break;
         case 6:
-            if (*(u8 *)(p + 0x592) == 0) e[3] = 0;
+            if (p->unk592 == 0) e[3] = 0;
             break;
         }
         break;
@@ -49,14 +51,14 @@ void func_09D2F848_em01(char *p, s16 a1, s16 a2, u8 *e) {
             e[3] = 0;
             break;
         case 5:
-            if (!(*(u8 *)(p + 0x2B8) & 1)) e[3] = 0;
+            if (!(p->unk2B8 & 1)) e[3] = 0;
             break;
         }
         break;
     case 4:
         switch (a2) {
         case 0:
-            if (*(u8 *)(p + 0x5B2) >= 2) e[3] = 0;
+            if (p->unk5B2 >= 2) e[3] = 0;
             break;
         case 1:
             break;

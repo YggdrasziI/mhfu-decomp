@@ -23,15 +23,15 @@ typedef float f32;
 
 extern Unk09C18FD0 *D_09C18FD0;
 
-extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
+extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8DE0(UnkObj_A *, char *);
 extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, u16, s32);
-extern void func_09D28A78_em83(UnkObj_A *, s32);
-extern void func_09D1E8D0_em83(UnkObj_A *, s32);
+extern void func_09D28A78_em83(Unk09AC46B0 *, s32);
+extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
 
-void func_09D22F98_em83(UnkObj_A *o, s32 kind) {
+void func_09D22F98_em83(Unk09AC46B0 *o, s32 kind) {
     char *p = o->unk790;
     s16 pitch;
     s16 spread;
@@ -42,25 +42,25 @@ void func_09D22F98_em83(UnkObj_A *o, s32 kind) {
         o->unk1D5 += 1;
         func_09D1E958_em83(o, 4, 0);
         o->unk410 &= ~2;
-        func_09AC5228(o, 0x68, 0, 0);
-        func_08865E40(o);
+        func_09AC5228((UnkObj_A *)o, 0x68, 0, 0);
+        func_08865E40((UnkObj_A *)o);
         o->unk244 = 150.0f;
         *(f32 *)(p + 0x20) = 0.0f;
         *(f32 *)(p + 0x28) = 0.0f;
         break;
     case 1:
         *(s32 *)(p + 0x24) = o->unk1F4;
-        func_09AC8DE0(o, p + 0x20);
+        func_09AC8DE0((UnkObj_A *)o, p + 0x20);
         if (o->unk204 >= o->unk2A0) {
             o->unk1D5 += 1;
-            func_09AC5228(o, 0x92, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0x92, 0, 0);
             o->unk254 = -10.0f;
             o->unk280 = 2;
         }
         break;
     case 2:
         *(s32 *)(p + 0x24) = o->unk1F4;
-        func_09AC8DE0(o, p + 0x20);
+        func_09AC8DE0((UnkObj_A *)o, p + 0x20);
         if (o->unk204 <= o->unk2A0 && o->unk244 < 0.0f) {
             func_09D28A78_em83(o, 0);
             switch (kind) {
@@ -79,11 +79,11 @@ void func_09D22F98_em83(UnkObj_A *o, s32 kind) {
             }
             pitch += o->unk322 & 3;
             ang = ANG(pitch);
-            func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, 0);
-            func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, ANG(spread));
-            func_09B63D30(D_09C18FD0, o, 1, 0x24, 0, ang, ANG(-spread));
+            func_09B63D30(D_09C18FD0, (UnkObj_A *)o, 1, 0x24, 0, ang, 0);
+            func_09B63D30(D_09C18FD0, (UnkObj_A *)o, 1, 0x24, 0, ang, ANG(spread));
+            func_09B63D30(D_09C18FD0, (UnkObj_A *)o, 1, 0x24, 0, ang, ANG(-spread));
             o->unk1D5 += 1;
-            func_09AC5228(o, 0xA0, 0, 0);
+            func_09AC5228((UnkObj_A *)o, 0xA0, 0, 0);
             o->unk1F4 = (o->unk1F4 + 0x7FFF + 1) & 0xFFFF;
             o->unk280 = 4;
         }

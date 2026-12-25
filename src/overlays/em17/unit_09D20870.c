@@ -4,8 +4,8 @@
  */
 #include "unk_objects.h"
 
-extern void func_09D1E7B8_em17(UnkObj_A *);
+extern void func_09D1E7B8_em17(Unk09AC46B0 *);
 
-void func_09D20870_em17(UnkObj_A *p) {
-    func_09D1E7B8_em17(p);
+void func_09D20870_em17(Unk09AC46B0 *p) {
+    func_09D1E7B8_em17((Unk09AC46B0 *)(UnkObj_A *)p);
 }

@@ -111,7 +111,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09B5D3D8_game_task(UnkObj_A *o) {
+void func_09B5D3D8_game_task(Unk09AC46B0 *o) {
     Vec a = {0.0f, 4.0f, -9.0f, 0.0f};
     Vec b = {0.0f, -0.75f, 0.28f, 0.0f};
     Mtx m;

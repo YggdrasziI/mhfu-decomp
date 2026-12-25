@@ -15,13 +15,13 @@ extern Unk08A62D8C *D_08A62D8C;
 
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
-extern s32 func_09ACBBA8_game_task(UnkObj_A *p, s32 x, s32 id, s32 arg3);
-extern s32 func_09B05678_game_task(UnkObj_A *p, s32 x, s32 y, s32 k);
+extern s32 func_09ACBBA8_game_task(Unk09AC46B0 *p, s32 x, s32 id, s32 arg3);
+extern s32 func_09B05678_game_task(Unk09AC46B0 *p, s32 x, s32 y, s32 k);
 
-void func_09B062A8_game_task(UnkObj_A *p) {
+void func_09B062A8_game_task(Unk09AC46B0 *p) {
     char *s = p->unk790;
 
-    if ((u8)func_08865BAC(p) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 1);
     }
     switch (*(u8 *)s) {

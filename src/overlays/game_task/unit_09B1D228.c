@@ -18,7 +18,7 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 
-void func_09B1D228_game_task(char *arg0)
+void func_09B1D228_game_task(Unk09AC46B0 *arg0)
 {
     Vec v;
     f32 f;
@@ -27,7 +27,7 @@ void func_09B1D228_game_task(char *arg0)
     if (D_089CC438->unk1C % 60 != 0) {
         return;
     }
-    switch (*(u8 *)(arg0 + 0x1E8)) {
+    switch (arg0->unk1E8) {
     case 0x30:
     case 0x56:
     case 0x43:

@@ -9,7 +9,7 @@ typedef int s32;
 typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1EBE8_em15(UnkObj_A *);
+extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 extern void func_08865E40(UnkObj_A *);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
@@ -64,7 +64,7 @@ void func_09D23898_em15(UnkObj_A *p, s32 mode) {
     case 3:
         if ((s32)((p->unkFC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1EBE8_em15(p);
+            func_09D1EBE8_em15((Unk09AC46B0 *)p);
         }
         break;
     }

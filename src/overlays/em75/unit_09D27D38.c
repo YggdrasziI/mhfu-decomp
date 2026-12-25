@@ -17,9 +17,9 @@ typedef struct Ent {
 
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 
-extern void func_09D26208_em75(UnkObj_A *p);
+extern void func_09D26208_em75(Unk09AC46B0 *p);
 
-void func_09D27D38_em75(UnkObj_A *p) {
+void func_09D27D38_em75(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;
@@ -36,7 +36,7 @@ void func_09D27D38_em75(UnkObj_A *p) {
     case 2:
         if ((s32)(p->unk6DB != 0) != 0) {
             p->unk1D5++;
-            func_09D26208_em75((UnkObj_A *)p);
+            func_09D26208_em75((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

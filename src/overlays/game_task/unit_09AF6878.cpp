@@ -13,50 +13,14 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-struct Obj {
-    virtual void v_0();
-    virtual void v_1();
-    virtual void v_2();
-    virtual void v_3();
-    virtual void v_4();
-    virtual void v_5();
-    virtual void v_6();
-    virtual void v_7();
-    virtual void v_8();
-    virtual void v_9();
-    virtual void v_10();
-    virtual void v_11();
-    virtual void v_12();
-    virtual void v_13();
-    virtual void v_14();
-    virtual void v_15();
-    virtual void v_16();
-    virtual void v_17();
-    virtual void v_18();
-    virtual void v_19();
-    virtual void v_20();
-    virtual void v_21();
-    virtual void v_22();
-    virtual void v_23();
-    virtual void v_24();
-    virtual void v_25();
-    virtual void v_26();
-    virtual void v_27();
-    virtual void v_28();
-    virtual void v_29();
-    virtual void v_30();
-    virtual void v_31();
-    virtual void v_32(s32 a1, s32 a2, s32 a3);
-};
-
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
-extern void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-extern void * func_09B63140_game_task(Unk09C18FD0 *, Obj *, s32);
-extern void func_08865E94(Obj *);
-extern void func_09AF4288_game_task(Obj *);
+extern void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
+extern void * func_09B63140_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
+extern void func_08865E94(Unk09AC46B0 *);
+extern void func_09AF4288_game_task(Unk09AC46B0 *);
 
 static inline void rot_yp(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -79,7 +43,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 }
 
 /* func_09AF6878_game_task (game_task.ovl, ULES01213) */
-void func_09AF6878_game_task(Obj *o) {
+void func_09AF6878_game_task(Unk09AC46B0 *o) {
     UnkObj_A *b = (UnkObj_A *)o;
 
     switch (b->unk1D5) {
@@ -133,7 +97,7 @@ void func_09AF6878_game_task(Obj *o) {
                 b->unk1D7 = 0;
                 func_09AF4288_game_task(o);
             } else {
-                o->v_32(0, 3, 4);
+                o->vfunc_88(0, 3, 4);
             }
         }
         break;

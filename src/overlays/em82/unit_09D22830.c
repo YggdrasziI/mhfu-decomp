@@ -2,19 +2,19 @@
  * byte at 0x299 (jump table jtbl_09D38020_em82, 69 words). */
 #include "unk_objects.h"
 
-void func_09D22DB0_em82(UnkObj_A *obj);
-void func_09D23000_em82(UnkObj_A *obj);
-void func_09D23918_em82(UnkObj_A *obj);
-void func_09D24328_em82(UnkObj_A *obj);
+void func_09D22DB0_em82(Unk09AC46B0 *obj);
+void func_09D23000_em82(Unk09AC46B0 *obj);
+void func_09D23918_em82(Unk09AC46B0 *obj);
+void func_09D24328_em82(Unk09AC46B0 *obj);
 void func_09D24420_em82(char *obj, int a, int b, int c);
-void func_09D24FB0_em82(UnkObj_A *obj);
-void func_09D25060_em82(UnkObj_A *obj);
-void func_09D25140_em82(UnkObj_A *obj, int a, int b, int c, int d);
-void func_09D25388_em82(UnkObj_A *obj, int a);
-void func_09D25480_em82(UnkObj_A *obj);
-void func_09D255F8_em82(UnkObj_A *obj);
+void func_09D24FB0_em82(Unk09AC46B0 *obj);
+void func_09D25060_em82(Unk09AC46B0 *obj);
+void func_09D25140_em82(Unk09AC46B0 *obj, int a, int b, int c, int d);
+void func_09D25388_em82(Unk09AC46B0 *obj, int a);
+void func_09D25480_em82(Unk09AC46B0 *obj);
+void func_09D255F8_em82(Unk09AC46B0 *obj);
 
-void func_09D22830_em82(UnkObj_A *obj) {
+void func_09D22830_em82(Unk09AC46B0 *obj) {
     switch (obj->unk299) {
     case 2:
         func_09D22DB0_em82(obj);

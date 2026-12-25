@@ -6,8 +6,8 @@
 
 typedef int s32;
 
-extern void func_09AD0548(UnkObj_A *, s32);
+extern void func_09AD0548(Unk09AC46B0 *, s32);
 
-void func_09D1E9B8_em14(s32 arg0, s32 arg1) {
-    func_09AD0548((UnkObj_A *)arg0, arg1);
+void func_09D1E9B8_em14(Unk09AC46B0 *arg0, s32 arg1) {
+    func_09AD0548(arg0, arg1);
 }

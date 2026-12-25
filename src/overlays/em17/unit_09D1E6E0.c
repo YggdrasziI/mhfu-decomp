@@ -12,8 +12,8 @@ typedef float f32;
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 
-s32 func_09D1E6E0_em17(UnkObj_A *p) {
-    if ((u8)func_08865CB8(p, 0, 0x16) != 0 || (u8)func_08865CB8(p, 0, 0x1A) != 0) {
+s32 func_09D1E6E0_em17(Unk09AC46B0 *p) {
+    if ((u8)func_08865CB8((UnkObj_A *)p, 0, 0x16) != 0 || (u8)func_08865CB8((UnkObj_A *)p, 0, 0x1A) != 0) {
         return 1;
     }
     return 0;

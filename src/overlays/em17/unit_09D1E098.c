@@ -1,6 +1,7 @@
 /* unit_09D1E098: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1E098_em17.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,8 +15,8 @@ extern void func_09AD9508(char *);
 extern s32 func_09AD8338(void);
 extern void func_09AC8690(char *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09D1E098_em17(char *p, s32 id, u8 a2) {
-    *(f32 *)(p + 0x4B0) = 1.0f;
+void func_09D1E098_em17(Unk09AC46B0 *p, s32 id, u8 a2) {
+    p->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 0:
     case 8:
@@ -26,11 +27,11 @@ void func_09D1E098_em17(char *p, s32 id, u8 a2) {
     case 14:
     case 22:
     case 23:
-        func_09AD9508(p);
+        func_09AD9508((char *)p);
         break;
     case 17:
         if ((u8)func_09AD8338() == 1) {
-            *(f32 *)(p + 0x4B0) = 1.13f;
+            p->unk4B0 = 1.13f;
         }
         break;
     case 3:
@@ -39,5 +40,5 @@ void func_09D1E098_em17(char *p, s32 id, u8 a2) {
     case 9:
         break;
     }
-    func_09AC8690(p, 3, id, a2);
+    func_09AC8690((char *)p, 3, id, a2);
 }

@@ -48,13 +48,13 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1F1A8_em14(UnkObj_A *s, u16 a1, u8 a2) {
+void func_09D1F1A8_em14(Unk09AC46B0 *s, u16 a1, u8 a2) {
     f32 d;
 
     s->unk4B0 = 1.0f;
     switch (a1) {
     case 0: case 0x1B: case 0x1D:
-        func_09AD9508(s);
+        func_09AD9508((UnkObj_A *)s);
         break;
     case 3: case 6: case 0x23: case 7: case 0x24:
         break;
@@ -79,5 +79,5 @@ void func_09D1F1A8_em14(UnkObj_A *s, u16 a1, u8 a2) {
         s->unk414 = (s32)(d / 30.0f) + 30;
         break;
     }
-    func_09AC8690(s, 3, a1, a2);
+    func_09AC8690((UnkObj_A *)s, 3, a1, a2);
 }

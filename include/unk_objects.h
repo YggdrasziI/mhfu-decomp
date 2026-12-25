@@ -2,7 +2,7 @@
 #define UNK_OBJECTS_H
 
 /* Objects of the game read by many units. Each field is proven by the matched code that
- * reads it; its name is its offset. Plain C types only: the units define their own
+ * reads it; its name is its offset. Plain C types only (and the virtual tables, for the C++ units): the units define their own
  * u8/s16/f32 typedefs and vectors. */
 
 /* The object handled by the em overlays, game_task, game_sub, lobby_task and BOOT.BIN
@@ -26,6 +26,14 @@
 typedef struct UnkObj_A {
 #include "unk_obj_a.inc"
 } UnkObj_A;
+
+/* The monsters: constructor func_09AC46B0_game_task (it calls the one of UnkObj_A), table D_089BBF78; the 60 kinds are made by
+ * func_09AB15D8_game_task, 0x7A0 to 0x820 bytes, each with its own table. The bytes from 0x790 depend on the kind.
+ * The virtual functions are named after their offset in the table; their types are those of the calls, and those of the
+ * functions of the table where nothing calls them. */
+typedef struct Unk09AC46B0 {
+#include "unk_obj_c.inc"
+} Unk09AC46B0;
 
 /* The base of the characters, 0x10F0 bytes: constructor func_088CE05C (it calls the one of
  * UnkObj_A, func_08864440), made on the stack by func_09AE8CF0_lobby_task. The constructor

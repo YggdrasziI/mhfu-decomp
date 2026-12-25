@@ -4,6 +4,7 @@
  * by func_0886421C for indices 0x18 and 0x19, X rotation unless the byte at
  * +0x298 is 5) and copies their 3x3 part to +0x150. Meaning is a hypothesis.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -63,29 +64,29 @@ static inline void copy3x3(f32 *dst, Mtx *src) {
     *(Vec3 *)(dst + 8) = *(Vec3 *)&src->m[8];
 }
 
-void func_09D1E3B0_em33(char *a0) {
+void func_09D1E3B0_em33(Unk09AC46B0 *a0) {
     Mtx tmp;
     char *p;
     f32 *dst;
 
     mtx_identity(tmp.m);
-    p = func_0886421C(a0 + 0x80, 0x18);
+    p = func_0886421C(a0->unk80, 0x18);
     dst = (f32 *)(p + 0x150);
     tmp.m[12] = *(f32 *)(p + 0x180);
     tmp.m[13] = *(f32 *)(p + 0x184);
     tmp.m[14] = *(f32 *)(p + 0x188);
-    if (*(u8 *)(a0 + 0x298) != 5) {
+    if (a0->unk298 != 5) {
         rot_x(tmp.m, ANG(-((D_089CC438->unk1C & 0xF) << 12)));
     }
     copy3x3(dst, &tmp);
 
     mtx_identity(tmp.m);
-    p = func_0886421C(a0 + 0x80, 0x19);
+    p = func_0886421C(a0->unk80, 0x19);
     dst = (f32 *)(p + 0x150);
     tmp.m[12] = *(f32 *)(p + 0x180);
     tmp.m[13] = *(f32 *)(p + 0x184);
     tmp.m[14] = *(f32 *)(p + 0x188);
-    if (*(u8 *)(a0 + 0x298) != 5) {
+    if (a0->unk298 != 5) {
         rot_x(tmp.m, ANG(-(((D_089CC438->unk1C & 0xF) - 5) << 12)));
     }
     copy3x3(dst, &tmp);

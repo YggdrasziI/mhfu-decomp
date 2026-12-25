@@ -41,7 +41,7 @@ static inline f32 dist_vfpu(Vec *a, Vec *b) {
     return r;
 }
 
-s32 func_09D2D1A0_em01(UnkObj_A *p) {
+s32 func_09D2D1A0_em01(Unk09AC46B0 *p) {
     u8 id;
     f32 dist;
     Vec pos;
@@ -50,13 +50,13 @@ s32 func_09D2D1A0_em01(UnkObj_A *p) {
     if (id == 0xFF) {
         return 0;
     }
-    func_09AB9FC8(p, id, &pos, 0);
+    func_09AB9FC8((UnkObj_A *)p, id, &pos, 0);
     dist = dist_vfpu((Vec *)((char *)p + 0x200), &pos);
     if (p->unk324 == 0x415) {
         return 1;
     }
     if (dist <= 4.5f + 30.0f * p->unk248) {
-        func_09AC5228(p, 0x2D, 10, 0);
+        func_09AC5228((UnkObj_A *)p, 0x2D, 10, 0);
         return 1;
     }
     return 0;

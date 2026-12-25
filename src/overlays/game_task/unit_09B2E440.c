@@ -14,11 +14,11 @@ typedef int s32;
 
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
-extern s32 func_09ACB520_game_task(UnkObj_A *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB520_game_task(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 
 #define PICK(a, b, c, d) func_0888553C(D_08A62D8C, a, b, c, d)
 
-void func_09B2E440_game_task(UnkObj_A *p, char *s) {
+void func_09B2E440_game_task(Unk09AC46B0 *p, char *s) {
     switch (*(s16 *)(s + 6)) {
     case 0x3E9:
         func_09ACB520_game_task(p, 0xE, PICK(0xA, 2, 0xB, 3), 0xE);

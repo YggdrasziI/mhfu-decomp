@@ -51,14 +51,14 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 static inline char *tex_a(Unk09D19760 *g) { return g->unk19040[0]; }
 static inline char *tex_b(Unk09D19760 *g) { return g->unk19460[0]; }
 
-void func_09D3C058_em75(UnkObj_A *p) {
+void func_09D3C058_em75(Unk09AC46B0 *p) {
     Vec pos;
     Vec ang;
     Vec rot;
     Vec scl;
 
-    if (func_08865BAC(p) != 0) {
-        func_08865F24(p, &pos, 0x22);
+    if (func_08865BAC((UnkObj_A *)p) != 0) {
+        func_08865F24((UnkObj_A *)p, &pos, 0x22);
         vec_set(&scl, 1.5f, 1.5f, 1.5f, 0.0f);
         if (p->unk1E8 == 0x4C) {
             vec_set(&ang, 0.0f, ANG(p->unk1F4), (f32)func_088900C4(D_08A631A0, 1), 0.0f);

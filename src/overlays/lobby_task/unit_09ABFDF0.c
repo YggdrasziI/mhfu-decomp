@@ -28,7 +28,7 @@ void func_09ABFDF0_lobby_task(UnkObj_A *o) {
 
     switch (o->unk1D5) {
     case 0:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         if (pl->unk2C.unk8 == -1) {
             ++o->unk1D5;
         } else if (pl->unk2C.unk8 > 0x6E) {
@@ -36,43 +36,43 @@ void func_09ABFDF0_lobby_task(UnkObj_A *o) {
         }
         break;
     case 1:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         func_09ABD108_lobby_task((UnkObj_A *)o, 0x404, 8, 0, 0);
         ++o->unk1D5;
         break;
     case 2:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         if ((o->unkBC & 1) == 0) {
             func_09ABD108_lobby_task((UnkObj_A *)o, 0x3F0, 8, 0, 0);
             ++o->unk1D5;
         }
         break;
     case 3:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         if (func_09A9F6B0_lobby_task((Unk09B22D70 *)pl, (UnkObj_A *)o) == 1) {
             o->unk414 = 16;
             ++o->unk1D5;
         }
         break;
     case 4:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         if (--o->unk414 <= 0) {
-            *(s16 *)((char *)o + 0x504) = 10;
+            o->unk504 = 10;
             func_09ABD108_lobby_task((UnkObj_A *)o, 0x3E9, 10, 0, 0);
             ++o->unk1D5;
         }
         break;
     case 5:
-        *(u8 *)((char *)o + 0x482) = 1;
-        o->unk1F4 -= *(s16 *)((char *)o + 0x502);
-        if (--*(s16 *)((char *)o + 0x504) <= 0) {
-            o->unk200 = *(f32 *)((char *)o + 0x490);
-            o->unk204 = *(f32 *)((char *)o + 0x494);
-            o->unk208 = *(f32 *)((char *)o + 0x498);
-            *(f32 *)((char *)o + 0x20C) = *(f32 *)((char *)o + 0x49C);
+        o->unk482 = 1;
+        o->unk1F4 -= o->unk502;
+        if (--*(s16 *)&o->unk504 <= 0) {
+            o->unk200 = o->unk490;
+            o->unk204 = *(f32 *)&o->unk494;
+            o->unk208 = *(f32 *)&o->unk498;
+            o->unk20C = *(f32 *)((char *)o + 0x49C);
             path = *(Point * *)((char *)o + 0x4E0);
             if (path != 0) {
-                pt = &path[*(s16 *)((char *)o + 0x4D6)];
+                pt = &path[o->unk4D6];
                 func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, pt->next);
             } else {
                 func_09ABD3B8_lobby_task((UnkObj_A *)o, 0, 0x6A);

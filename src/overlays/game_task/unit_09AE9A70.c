@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AE93A8_game_task(UnkObj_A *);
+extern void func_09AE93A8_game_task(Unk09AC46B0 *);
 
 static inline s32 is_busy(UnkObj_A *obj) {
     return (s32)((obj->unkBC & 1) != 0);
@@ -44,7 +44,7 @@ void func_09AE9A70_game_task(UnkObj_A *obj, u8 arg1) {
     case 3:
         if (is_busy(obj) == 0) {
             obj->unk1D5 += 1;
-            func_09AE93A8_game_task(obj);
+            func_09AE93A8_game_task((Unk09AC46B0 *)obj);
         }
         break;
     }

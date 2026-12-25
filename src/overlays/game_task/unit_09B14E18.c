@@ -44,7 +44,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-void func_09B14E18_game_task(UnkObj_A *self) {
+void func_09B14E18_game_task(Unk09AC46B0 *self) {
     Vec3 *r;
     Vec v;
     f32 d;
@@ -67,7 +67,7 @@ void func_09B14E18_game_task(UnkObj_A *self) {
     if (*(u8 *)((char *)self + 0x503) != 0) {
         return;
     }
-    r = func_09AD1D08_game_task(self,
+    r = func_09AD1D08_game_task((UnkObj_A *)self,
         *(char **)D_09BB89B0_game_task[self->unk1E8].unk158);
     if (r == 0) {
         return;
@@ -79,7 +79,7 @@ void func_09B14E18_game_task(UnkObj_A *self) {
     if (!(d >= 5000.0f)) {
         return;
     }
-    if (func_09AC9640_game_task(self, 0x80) != 0) {
+    if (func_09AC9640_game_task((UnkObj_A *)self, 0x80) != 0) {
         return;
     }
     if (self->unk52D != 0) {

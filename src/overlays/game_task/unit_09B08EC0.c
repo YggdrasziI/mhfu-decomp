@@ -20,19 +20,19 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern u8 func_08864348(float, char *, s32);
 extern u8 func_08864408(float, char *, s32);
-extern void func_09B645E8_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
+extern void func_09B645E8_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
 extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
-extern void func_09B0DDC8_game_task(UnkObj_A *);
+extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
-void func_09B08EC0_game_task(UnkObj_A *o, char *w) {
+void func_09B08EC0_game_task(Unk09AC46B0 *o, char *w) {
     s32 flag = 0;
 
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 = o->unk1D5 + 1;
-        func_09AC5228_game_task(o, 0x14, 0, 0);
-        func_08865E40(o);
+        func_09AC5228_game_task((UnkObj_A *)o, 0x14, 0, 0);
+        func_08865E40((UnkObj_A *)o);
         o->unk244 = 75.0f;
         o->unk254 = -10.0f;
         o->unk248 = 100.0f;
@@ -69,7 +69,7 @@ void func_09B08EC0_game_task(UnkObj_A *o, char *w) {
                 *(f32 *)(w + 0x8) = o->unk248;
                 o->unk248 = 0.0f;
             }
-            func_09AC8DE0_game_task(o, w + 0x30);
+            func_09AC8DE0_game_task((UnkObj_A *)o, w + 0x30);
             if (*(f32 *)(w + 0x8) != 0.0f) {
                 o->unk248 = *(f32 *)(w + 0x8);
                 *(f32 *)(w + 0x8) = 0.0f;
@@ -80,18 +80,18 @@ void func_09B08EC0_game_task(UnkObj_A *o, char *w) {
             }
         }
         if (o->unk637 != 0 && o->unk280 == 2) {
-            func_09AD9B50_game_task(o, 0x100, 0);
+            func_09AD9B50_game_task((UnkObj_A *)o, 0x100, 0);
         }
         if (flag != 0 && o->unk204 <= o->unk2CC) {
             o->unk1D5 = o->unk1D5 + 1;
             o->unk280 = 0;
             o->unk204 = o->unk2CC;
-            func_09AC5228_game_task(o, 0x15, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)o, 0x15, 0, 0);
         }
         break;
     case 2:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
-            func_09B0DDC8_game_task(o);
+            func_09B0DDC8_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
         }
         break;
     }

@@ -53,9 +53,9 @@ void func_09A8C8C8_game_task(UnkObj_A *o) {
     }
     if ((s32)(o->unk1E6 == D_089CC438->unk28) == 1) {
         if (o->unk1D7 == 0) {
-            if (*(u16 *)((char *)o + 0x49E) >= 40 || func_0884FA5C(D_089CC438, 1) == 1) {
+            if (o->unk49E >= 40 || func_0884FA5C(D_089CC438, 1) == 1) {
                 func_09A677F8_game_task((UnkObj_A *)o, 0, 10, 0);
-            } else if (*(u8 *)((char *)o + 0x565) != 0) {
+            } else if (o->unk565 != 0) {
                 func_088DAA54((UnkObj_A *)o);
             }
         }

@@ -8,7 +8,7 @@ typedef float f32;
 
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09D1A5D0_em55(UnkObj_A *p, s32 a1, u8 a2) {
+void func_09D1A5D0_em55(Unk09AC46B0 *p, s32 a1, u8 a2) {
     p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 3:
@@ -18,5 +18,5 @@ void func_09D1A5D0_em55(UnkObj_A *p, s32 a1, u8 a2) {
         p->unk280 = 1;
         break;
     }
-    func_09AC8690(p, 0, a1, a2);
+    func_09AC8690((UnkObj_A *)p, 0, a1, a2);
 }

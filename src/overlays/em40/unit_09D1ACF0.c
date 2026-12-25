@@ -8,9 +8,9 @@ typedef unsigned char u8;
 
 extern Unk089CC438 *D_089CC438;
 
-extern void func_09D1B770_em40(UnkObj_A *);
+extern void func_09D1B770_em40(Unk09AC46B0 *);
 
-void func_09D1ACF0_em40(UnkObj_A *self) {
+void func_09D1ACF0_em40(Unk09AC46B0 *self) {
     func_09D1B770_em40(self);
     if (D_089CC438->unk6AF10 == 9) {
         self->unk29A = 0x5A;

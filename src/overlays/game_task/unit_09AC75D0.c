@@ -8,10 +8,10 @@
 typedef int s32;
 typedef short s16;
 
-extern s32 func_09AC9020_game_task(UnkObj_A *a0, s16 a1);
+extern s32 func_09AC9020_game_task(Unk09AC46B0 *a0, s16 a1);
 
-void func_09AC75D0_game_task(char *p) {
-    s16 v = func_09AC9020_game_task((UnkObj_A *)p, 0);
-    *(s16 *)(p + 0x2E4) = v;
-    *(s16 *)(p + 0x41E) = v;
+void func_09AC75D0_game_task(Unk09AC46B0 *p) {
+    s16 v = func_09AC9020_game_task(p, 0);
+    p->unk2E4 = v;
+    p->unk41E = v;
 }

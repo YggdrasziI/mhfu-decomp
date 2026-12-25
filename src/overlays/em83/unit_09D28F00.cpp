@@ -49,15 +49,15 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-extern "C" s32 func_09D28F00_em83(char *p, u8 flag) {
+extern "C" s32 func_09D28F00_em83(Unk09AC46B0 *p, u8 flag) {
     if (flag != 0) {
         return 0;
     }
-    if (conv_id(UH(p, 0x29A)) != 0x4C) {
+    if (conv_id(p->unk29A) != 0x4C) {
         return 0;
     }
     if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
-        return B(p, 0x290) == 4;
+        return p->unk290 == 4;
     }
     return 0;
 }

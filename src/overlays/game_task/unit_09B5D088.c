@@ -54,12 +54,12 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09B5D088_game_task(UnkObj_A *s, s32 mode, u8 arg2) {
+void func_09B5D088_game_task(Unk09AC46B0 *s, s32 mode, u8 arg2) {
     switch ((u16)mode) {
     case 0:
     case 1:
     case 2:
-        func_09AD10A0_game_task(s, (char *)&s->unk5D0);
+        func_09AD10A0_game_task((UnkObj_A *)s, (char *)&s->unk5D0);
         if (s->unk542 == 0xFF) {
             s->unk637 = 0;
         } else {
@@ -73,5 +73,5 @@ void func_09B5D088_game_task(UnkObj_A *s, s32 mode, u8 arg2) {
         break;
     }
     s->unk280 = 0;
-    func_09AC8690_game_task(s, 3, mode, arg2);
+    func_09AC8690_game_task((UnkObj_A *)s, 3, mode, arg2);
 }

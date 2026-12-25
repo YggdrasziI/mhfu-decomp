@@ -18,13 +18,13 @@ typedef struct Vec {
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
-extern void func_09D25310_em59(UnkObj_A *p, s32 k, u8 type, f32 scale);
+extern void func_09D25310_em59(Unk09AC46B0 *p, s32 k, u8 type, f32 scale);
 
-void func_09D254D8_em59(UnkObj_A *p, s32 k, u8 type, f32 scale, s32 flag) {
+void func_09D254D8_em59(Unk09AC46B0 *p, s32 k, u8 type, f32 scale, s32 flag) {
     if (p->unk204 <= 1000.0f + p->unk2CC) {
         func_09D25310_em59(p, k, type, scale);
         if ((u8)flag) {
-            func_09B63C58(D_09C18FD0, p, (Vec *)&p->unk200, 3);
+            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)&p->unk200, 3);
         }
     }
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B31A80_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -18,7 +19,7 @@ extern u16 D_09CE4808[];
 extern Pair D_09BF4628_game_task[];
 extern Pair D_09BF4638_game_task[];
 
-u16 func_09B31A80_game_task(s32 unused, u16 r) {
+u16 func_09B31A80_game_task(Unk09AC46B0 *unused, u16 r) {
     s32 idx = D_089CC438->unk6AF10;
     u16 k = D_09CE4808[idx];
     u16 total;

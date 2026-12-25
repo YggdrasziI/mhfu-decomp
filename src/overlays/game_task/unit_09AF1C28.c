@@ -18,15 +18,15 @@ extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
-extern s32 func_09ACB9C8_game_task(UnkObj_A *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
+extern s32 func_09ACB9C8_game_task(Unk09AC46B0 *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
                                    s32 arg5, s32 arg6);
-extern s32 func_09ACBBA8_game_task(UnkObj_A *p, s32 x, s32 id, s32 arg3);
-extern void func_09AF10E8_game_task(UnkObj_A *p, s32 a, s32 b, s32 c, s32 d);
+extern s32 func_09ACBBA8_game_task(Unk09AC46B0 *p, s32 x, s32 id, s32 arg3);
+extern void func_09AF10E8_game_task(Unk09AC46B0 *p, s32 a, s32 b, s32 c, s32 d);
 
-void func_09AF1C28_game_task(UnkObj_A *p) {
+void func_09AF1C28_game_task(Unk09AC46B0 *p) {
     char *s = p->unk790;
 
-    if ((u8)func_08865BAC(p) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         if (p->unk1E8 == 8) {
             p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
         } else {

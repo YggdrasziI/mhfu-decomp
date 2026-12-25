@@ -22,12 +22,12 @@ extern "C" void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern "C" u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern "C" s32 func_09B63140_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 extern "C" UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern "C" s32 func_09AF4340_game_task(UnkObj_A *, char *, char *);
+extern "C" s32 func_09AF4340_game_task(Unk09AC46B0 *, char *, char *);
 extern "C" void func_09AD0F70_game_task(UnkObj_A *, u8, u8);
-extern "C" void func_09AF4090_game_task(UnkObj_A *);
-extern "C" void func_09AF4288_game_task(UnkObj_A *);
+extern "C" void func_09AF4090_game_task(Unk09AC46B0 *);
+extern "C" void func_09AF4288_game_task(Unk09AC46B0 *);
 
-extern "C" void func_09AF65E0_game_task(UnkObj_A *p) {
+extern "C" void func_09AF65E0_game_task(Unk09AC46B0 *p) {
     char *q;
     char *e;
     s32 diff;
@@ -60,7 +60,7 @@ extern "C" void func_09AF65E0_game_task(UnkObj_A *p) {
                 e == (char *)func_088DCEBC(D_09A4F0C4, *(u16 *)(e + 0x1E6)) &&
                 *(u8 *)(p->unk2EC + 0xC) == 2 &&
                 (bool)(*(s32 *)(e + 4) & 1) != 0) {
-                func_09AF4340_game_task((UnkObj_A *)p, e, q);
+                func_09AF4340_game_task(p, e, q);
                 func_09AD0F70_game_task((UnkObj_A *)p, 1, 0x90);
                 p->unk1D5 += 1;
                 func_09AC5228_game_task((UnkObj_A *)p, 0x17, 0, 0);
@@ -91,11 +91,11 @@ extern "C" void func_09AF65E0_game_task(UnkObj_A *p) {
         } else {
             p->unk1F4 += step;
         }
-        func_09AF4090_game_task((UnkObj_A *)p);
+        func_09AF4090_game_task(p);
         break;
     case 2:
         if (!((bool)(p->unkBC & 1) != 0)) {
-            func_09AF4288_game_task((UnkObj_A *)p);
+            func_09AF4288_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

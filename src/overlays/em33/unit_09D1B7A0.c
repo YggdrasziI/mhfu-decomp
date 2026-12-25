@@ -12,10 +12,10 @@ typedef struct Vec Vec;
 
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E330_em33(UnkObj_A *);
+extern void func_09D1E330_em33(Unk09AC46B0 *);
 extern u8 func_08864408(f32, char *, s32);
 
-void func_09D1B7A0_em33(UnkObj_A *p) {
+void func_09D1B7A0_em33(Unk09AC46B0 *p) {
     u32 a;
     u32 v;
     u32 d;
@@ -28,15 +28,15 @@ void func_09D1B7A0_em33(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        v = func_09AC8AF0(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        v = func_09AC8AF0((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         p->unk464 = v;
         a = (u16)(v - p->unk1F4);
         if (a <= 0x3000 || a >= 0xD000) {
-            func_09AC5228(p, 0x12, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
         } else if (a >= 0x8000) {
-            func_09AC5228(p, 0x16, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x16, 0, 0);
         } else {
-            func_09AC5228(p, 0xF, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         }
         break;
     case 1:
@@ -65,7 +65,7 @@ void func_09D1B7A0_em33(UnkObj_A *p) {
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1E330_em33(p);
+            func_09D1E330_em33((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

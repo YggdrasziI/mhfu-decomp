@@ -18,7 +18,7 @@ extern u16 D_09CE5220[];
 extern u8 func_08864348(char *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B63588(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
-extern void func_09D1EC00_em07(UnkObj_A *);
+extern void func_09D1EC00_em07(Unk09AC46B0 *);
 extern void func_09D21280_em07(UnkObj_A *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -78,7 +78,7 @@ void func_09D1F9D8_em07(UnkObj_A *p) {
     case 1:
         if (!((p->unkBC & 1) ? 1 : 0)) {
             p->unk1D5 += 1;
-            func_09D1EC00_em07(p);
+            func_09D1EC00_em07((Unk09AC46B0 *)p);
         }
         t = 160.0f;
         w = 1.0f;

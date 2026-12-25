@@ -32,7 +32,7 @@ void func_09B0ECE8_game_task(UnkObj_A *p) {
             p->unk1F4 += 0x2B0;
             break;
         }
-        p->unk1F4 = *(u16 *)((char *)p + 0x1F4);
+        p->unk1F4 = *(u16 *)&p->unk1F4;
         if (--p->unk414 <= 0) {
             p->unk4B5 = 1;
         }

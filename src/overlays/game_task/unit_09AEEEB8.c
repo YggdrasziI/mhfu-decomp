@@ -17,7 +17,7 @@ typedef unsigned char u8;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABAEF0_game_task(UnkObj_A *self);
-extern void func_09AE93A8_game_task(UnkObj_A *self);
+extern void func_09AE93A8_game_task(Unk09AC46B0 *self);
 
 void func_09AEEEB8_game_task(char *self) {
     switch (*(u8 *)(self + 0x1D5)) {
@@ -31,7 +31,7 @@ void func_09AEEEB8_game_task(char *self) {
     case 1:
         if ((s32)((*(u16 *)(self + 0xBC) & 1) != 0) == 0) {
             *(u8 *)(self + 0x1D5) += 1;
-            func_09AE93A8_game_task((UnkObj_A *)self);
+            func_09AE93A8_game_task((Unk09AC46B0 *)self);
         }
         break;
     }

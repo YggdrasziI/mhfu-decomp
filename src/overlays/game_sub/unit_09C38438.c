@@ -7,6 +7,8 @@
  * hypotheses read from the code.
  */
 
+#include "unk_objects.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -22,20 +24,7 @@ typedef struct Sphere {
     f32 radius;
 } __attribute__((aligned(16))) Sphere;
 
-typedef struct Obj {
-    char pad0[0x200];
-    Vec pos;
-    Vec pad210;
-    Vec scale;
-    char pad230[0x280 - 0x230];
-    u8 mode;
-    char pad281[0x2C8 - 0x281];
-    u8 weight;
-    char pad2C9[0x410 - 0x2C9];
-    s32 flags;
-} Obj;
-
-extern void func_09C38988_game_sub(Obj *o, s32 k, Sphere *out);
+extern void func_09C38988_game_sub(UnkObj_A *o, s32 k, Sphere *out);
 extern s32 func_09C346C8_game_sub(Vec *a, Vec *b, Vec *out, f32 *outd, f32 r1, f32 r2);
 
 static inline void vec_mul(Vec *b, Vec *a, Vec *dst) {
@@ -84,7 +73,7 @@ static inline void vec_sub_to(Vec *b, Vec *dst) {
     }
 }
 
-void func_09C38438_game_sub(Obj *a, Obj *b) {
+void func_09C38438_game_sub(UnkObj_A *a, UnkObj_A *b) {
     Vec t;
     Sphere sa;
     Sphere sb;
@@ -97,38 +86,38 @@ void func_09C38438_game_sub(Obj *a, Obj *b) {
 
     func_09C38988_game_sub(a, 1, &sa);
     func_09C38988_game_sub(b, 1, &sb);
-    vec_mul(&a->scale, &sa.center, &t);
-    vec_add(&a->pos, &t, &ca);
-    ra = sa.radius * a->scale.x;
-    vec_mul(&a->scale, &sb.center, &t);
-    vec_add(&b->pos, &t, &cb);
-    rb = sb.radius * b->scale.x;
+    vec_mul((Vec *)&a->unk220, &sa.center, &t);
+    vec_add((Vec *)&a->unk200, &t, &ca);
+    ra = sa.radius * a->unk220;
+    vec_mul((Vec *)&a->unk220, &sb.center, &t);
+    vec_add((Vec *)&b->unk200, &t, &cb);
+    rb = sb.radius * b->unk220;
     if ((u8)func_09C346C8_game_sub(&ca, &cb, &d, &dist, ra, rb) == 1) {
-        if (a->weight == b->weight) {
+        if (a->unk2C8 == b->unk2C8) {
             vec_scale(&d, 0.5f, &t);
-            if (a->mode != 2) {
+            if (a->unk280 != 2) {
                 t.y = 0.0f;
             }
-            vec_add_to(&t, &a->pos);
+            vec_add_to(&t, (Vec *)&a->unk200);
             vec_scale(&d, -0.5f, &t);
-            if (b->mode != 2) {
+            if (b->unk280 != 2) {
                 t.y = 0.0f;
             }
-            vec_add_to(&t, &b->pos);
-            a->flags |= 0x80;
-            b->flags |= 0x80;
-        } else if (a->weight < b->weight) {
-            if (a->mode != 2) {
+            vec_add_to(&t, (Vec *)&b->unk200);
+            a->unk410 |= 0x80;
+            b->unk410 |= 0x80;
+        } else if (a->unk2C8 < b->unk2C8) {
+            if (a->unk280 != 2) {
                 d.y = 0.0f;
             }
-            vec_add_to(&d, &a->pos);
-            a->flags |= 0x80;
+            vec_add_to(&d, (Vec *)&a->unk200);
+            a->unk410 |= 0x80;
         } else {
-            if (b->mode != 2) {
+            if (b->unk280 != 2) {
                 d.y = 0.0f;
             }
-            vec_sub_to(&d, &b->pos);
-            b->flags |= 0x80;
+            vec_sub_to(&d, (Vec *)&b->unk200);
+            b->unk410 |= 0x80;
         }
     }
 }

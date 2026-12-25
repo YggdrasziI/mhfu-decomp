@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C8FD00_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
@@ -31,31 +32,17 @@ typedef struct Mtx {
     Vec r[4];
 } __attribute__((aligned(16))) Mtx;
 
-typedef struct Ent {
-    char pad0[0x1E8];
-    u8 id;
-    u8 b1E9;
-    char pad1EA[0xA];
-    s32 ang;
-    char pad1F8[8];
-    Vec pos;
-    char pad210[0x18];
-    f32 f228;
-    char pad22C[0xA0];
-    f32 ground;
-} Ent;
-
 extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09C18FD0 *D_09C18FD0;
 
-extern void func_08865F24(Ent *, Vec *, s16);
-extern Mtx *func_08865F68(Ent *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern f32 func_09C3DA00_game_sub(Unk09D1A060 *, Vec *);
 extern u8 func_09C57070_game_sub(u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09C8FBF0_game_sub(Ent *, Vec *, u8);
-extern void func_09B63080(Unk09C18FD0 *, Ent *, Vec *, s16);
+extern s32 func_09C8FBF0_game_sub(UnkObj_A *, Vec *, u8);
+extern void func_09B63080(Unk09C18FD0 *, UnkObj_A *, Vec *, s16);
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -143,7 +130,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
+s16 func_09C8FD00_game_sub(Vec *out, UnkObj_A *ent, u8 kind, u8 flag, Vec *src) {
     Vec v;
     Mtx m;
     u8 noy;
@@ -168,23 +155,23 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
     case 0xE:
     case 0x12:
     case 0x13:
-        if (ent->b1E9 != 1) {
-            func_08865F24(ent, out, 0);
+        if (ent->unk1E9 != 1) {
+            func_08865F24((UnkObj_A *)ent, out, 0);
             break;
         }
-        switch (ent->id) {
+        switch (ent->unk1E8) {
         case 2:
         case 0x24:
         case 0x47:
             switch (flag) {
             case 0:
-                func_08865F24(ent, out, 0x1F);
+                func_08865F24((UnkObj_A *)ent, out, 0x1F);
                 break;
             default:
-                func_08865F24(ent, out, 0x13);
+                func_08865F24((UnkObj_A *)ent, out, 0x13);
                 break;
             }
-            out->y = ent->ground;
+            out->y = ent->unk2CC;
             break;
         case 0x33:
         case 0x54:
@@ -196,20 +183,20 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
         case 0x3E:
             switch (flag) {
             case 0x13:
-                func_08865F24(ent, out, 0x10);
+                func_08865F24((UnkObj_A *)ent, out, 0x10);
                 break;
             case 0x11:
-                func_08865F24(ent, out, 0xE);
+                func_08865F24((UnkObj_A *)ent, out, 0xE);
                 break;
             case 0x14:
-                func_08865F24(ent, out, 4);
+                func_08865F24((UnkObj_A *)ent, out, 4);
                 break;
             default:
-                out->x = ent->pos.x;
-                out->z = ent->pos.z;
+                out->x = ent->unk200;
+                out->z = ent->unk208;
                 break;
             }
-            out->y = ent->ground;
+            out->y = ent->unk2CC;
             break;
         case 0x30:
         case 0x56:
@@ -219,20 +206,20 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
         case 0x57:
             switch (flag) {
             case 0x15:
-                func_08865F24(ent, out, 0xC);
+                func_08865F24((UnkObj_A *)ent, out, 0xC);
                 break;
             case 0x18:
-                func_08865F24(ent, out, 0xB);
+                func_08865F24((UnkObj_A *)ent, out, 0xB);
                 break;
             case 0x25:
-                func_08865F24(ent, out, 0xD);
+                func_08865F24((UnkObj_A *)ent, out, 0xD);
                 break;
             default:
-                out->x = ent->pos.x;
-                out->z = ent->pos.z;
+                out->x = ent->unk200;
+                out->z = ent->unk208;
                 break;
             }
-            out->y = ent->ground;
+            out->y = ent->unk2CC;
             break;
         case 0x36:
         case 0x3C:
@@ -240,47 +227,47 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
         case 0x41:
             switch (flag) {
             case 0x19:
-                func_08865F24(ent, out, 0x1F);
+                func_08865F24((UnkObj_A *)ent, out, 0x1F);
                 break;
             case 0x1D:
-                func_08865F24(ent, out, 0x1F);
+                func_08865F24((UnkObj_A *)ent, out, 0x1F);
                 break;
             default:
-                out->x = ent->pos.x;
-                out->z = ent->pos.z;
+                out->x = ent->unk200;
+                out->z = ent->unk208;
                 break;
             }
-            out->y = ent->ground;
+            out->y = ent->unk2CC;
             break;
         case 0x37:
             switch (flag) {
             case 0x26:
-                func_08865F24(ent, out, 0xA);
+                func_08865F24((UnkObj_A *)ent, out, 0xA);
                 break;
             case 0x27:
-                func_08865F24(ent, out, 6);
+                func_08865F24((UnkObj_A *)ent, out, 6);
                 break;
             case 0x28:
-                func_08865F24(ent, out, 2);
+                func_08865F24((UnkObj_A *)ent, out, 2);
                 break;
             default:
-                out->x = ent->pos.x;
-                out->z = ent->pos.z;
+                out->x = ent->unk200;
+                out->z = ent->unk208;
                 break;
             }
-            out->y = ent->ground;
+            out->y = ent->unk2CC;
             break;
         default:
             if (flag != 9) {
-                out->x = ent->pos.x;
-                out->y = ent->ground;
-                out->z = ent->pos.z;
+                out->x = ent->unk200;
+                out->y = ent->unk2CC;
+                out->z = ent->unk208;
             } else {
-                func_08865F24(ent, out, 4);
-                out->y = ent->ground;
+                func_08865F24((UnkObj_A *)ent, out, 4);
+                out->y = ent->unk2CC;
             }
             if (chk) {
-                switch (ent->id) {
+                switch (ent->unk1E8) {
                 case 2:
                 case 0x24:
                 case 0x47:
@@ -315,23 +302,23 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
                 case 0x52:
                     switch (kind) {
                     case 1:
-                        if ((u8)func_09C57070_game_sub(ent->id) == 0) {
+                        if ((u8)func_09C57070_game_sub(ent->unk1E8) == 0) {
                             se = 0x21;
                         } else {
                             se = 0x2C;
                         }
                         break;
                     case 9:
-                        if ((u8)func_09C57070_game_sub(ent->id) == 0) {
+                        if ((u8)func_09C57070_game_sub(ent->unk1E8) == 0) {
                             se = 0x27;
                         } else {
                             se = 0x2E;
                         }
                         break;
                     case 0xB:
-                        if ((u8)func_09C57070_game_sub(ent->id) == 0) {
+                        if ((u8)func_09C57070_game_sub(ent->unk1E8) == 0) {
                             se = 0x26;
-                        } else if (ent->id == 0x52) {
+                        } else if (ent->unk1E8 == 0x52) {
                             se = 0x35;
                         } else {
                             se = 0x2D;
@@ -348,16 +335,16 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
     case 3:
         switch (flag) {
         case 4:
-            func_08865F24(ent, out, 0xA);
+            func_08865F24((UnkObj_A *)ent, out, 0xA);
             v.z = 20.0f;
             v.x = 0.0f;
             v.y = 0.0f;
-            rot_yp(&v, ANG(ent->ang));
+            rot_yp(&v, ANG(ent->unk1F4));
             out->x += v.x;
             out->z += v.z;
             break;
         case 5:
-            vec_copy(out, &ent->pos);
+            vec_copy(out, (Vec *)&ent->unk200);
             if (kind == 2) {
                 v.x = -85.0f;
             } else {
@@ -365,158 +352,158 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
             }
             v.y = 0.0f;
             v.z = 0.0f;
-            rot_yp(&v, ANG(ent->ang));
+            rot_yp(&v, ANG(ent->unk1F4));
             out->x += v.x;
             out->y += v.y;
             out->z += v.z;
             noy = 1;
             break;
         case 6:
-            func_08865F24(ent, out, 2);
+            func_08865F24((UnkObj_A *)ent, out, 2);
             break;
         case 0xB:
-            func_08865F24(ent, out, 0x1E);
+            func_08865F24((UnkObj_A *)ent, out, 0x1E);
             break;
         case 0x30:
-            func_08865F24(ent, out, 0x19);
+            func_08865F24((UnkObj_A *)ent, out, 0x19);
             break;
         case 0xC:
-            func_08865F24(ent, out, 2);
+            func_08865F24((UnkObj_A *)ent, out, 2);
             break;
         case 0xD:
-            func_08865F24(ent, out, 1);
+            func_08865F24((UnkObj_A *)ent, out, 1);
             break;
         case 0x10:
-            func_08865F24(ent, out, 0x17);
+            func_08865F24((UnkObj_A *)ent, out, 0x17);
             break;
         case 0x12:
         case 0x22:
-            func_08865F24(ent, out, 9);
+            func_08865F24((UnkObj_A *)ent, out, 9);
             break;
         case 0xF:
-            func_08865F24(ent, out, 0x1B);
+            func_08865F24((UnkObj_A *)ent, out, 0x1B);
             break;
         case 0x11:
         case 0x21:
-            func_08865F24(ent, out, 0xE);
+            func_08865F24((UnkObj_A *)ent, out, 0xE);
             break;
         case 0x17:
         case 0x24:
-            func_08865F24(ent, out, 6);
+            func_08865F24((UnkObj_A *)ent, out, 6);
             break;
         case 0x16:
         case 0x23:
-            func_08865F24(ent, out, 0xA);
+            func_08865F24((UnkObj_A *)ent, out, 0xA);
             break;
         case 0x19:
-            func_08865F24(ent, out, 8);
+            func_08865F24((UnkObj_A *)ent, out, 8);
             break;
         case 0x1A:
-            func_08865F24(ent, out, 0xD);
+            func_08865F24((UnkObj_A *)ent, out, 0xD);
             break;
         case 0x1C:
-            func_08865F24(ent, out, 0x1A);
+            func_08865F24((UnkObj_A *)ent, out, 0x1A);
             break;
         case 0x1D:
         case 0x1E:
-            func_08865F24(ent, out, 0x1F);
+            func_08865F24((UnkObj_A *)ent, out, 0x1F);
             break;
         case 0x1F:
-            func_08865F24(ent, out, 0x27);
+            func_08865F24((UnkObj_A *)ent, out, 0x27);
             break;
         case 0x20:
-            func_08865F24(ent, out, 0x12);
+            func_08865F24((UnkObj_A *)ent, out, 0x12);
             break;
         case 0x26:
-            func_08865F24(ent, out, 0xA);
+            func_08865F24((UnkObj_A *)ent, out, 0xA);
             break;
         case 0x27:
-            func_08865F24(ent, out, 6);
+            func_08865F24((UnkObj_A *)ent, out, 6);
             break;
         case 0x29:
-            func_08865F24(ent, out, 0xD);
+            func_08865F24((UnkObj_A *)ent, out, 0xD);
             break;
         case 0x2A:
         case 0x2F:
-            func_08865F24(ent, out, 0x1F);
+            func_08865F24((UnkObj_A *)ent, out, 0x1F);
             break;
         case 0x2B:
-            func_08865F24(ent, out, 0x29);
+            func_08865F24((UnkObj_A *)ent, out, 0x29);
             break;
         case 0x2C:
-            func_08865F24(ent, out, 0x17);
+            func_08865F24((UnkObj_A *)ent, out, 0x17);
             break;
         case 0x2D:
-            func_08865F24(ent, out, 6);
+            func_08865F24((UnkObj_A *)ent, out, 6);
             break;
         case 0x2E:
-            func_08865F24(ent, out, 9);
+            func_08865F24((UnkObj_A *)ent, out, 9);
             break;
         case 0x31:
-            func_08865F24(ent, out, 8);
+            func_08865F24((UnkObj_A *)ent, out, 8);
             break;
         case 0x32:
-            func_08865F24(ent, out, 0x10);
+            func_08865F24((UnkObj_A *)ent, out, 0x10);
             break;
         case 8:
             break;
         default:
             if (kind == 2) {
-                func_08865F24(ent, out, 0x1A);
+                func_08865F24((UnkObj_A *)ent, out, 0x1A);
                 if (flag == 2) {
                     v.z = -50.0f;
                     v.x = 0.0f;
                     v.y = 0.0f;
-                    rot_yp(&v, ANG(ent->ang));
+                    rot_yp(&v, ANG(ent->unk1F4));
                     out->x += v.x;
                     out->z += v.z;
                 }
             } else {
-                func_08865F24(ent, out, 0x14);
+                func_08865F24((UnkObj_A *)ent, out, 0x14);
             }
             break;
         }
         if (noy == 0) {
-            out->y = ent->ground;
+            out->y = ent->unk2CC;
         }
         break;
     case 4:
         if (flag == 0) {
-            func_08865F24(ent, out, 0x15);
+            func_08865F24((UnkObj_A *)ent, out, 0x15);
         } else {
-            func_08865F24(ent, out, 0x1B);
+            func_08865F24((UnkObj_A *)ent, out, 0x1B);
         }
-        out->y = ent->ground;
+        out->y = ent->unk2CC;
         break;
     case 5:
-        func_08865F24(ent, out, 0x1B);
-        out->y = ent->ground;
+        func_08865F24((UnkObj_A *)ent, out, 0x1B);
+        out->y = ent->unk2CC;
         break;
     case 6:
     case 0xF:
         if (kind == 6 && (flag == 0x36 || flag == 0x3C || flag == 0x40 || flag == 0x41)) {
-            func_08865F24(ent, out, 0x26);
+            func_08865F24((UnkObj_A *)ent, out, 0x26);
         } else {
-            func_08865F24(ent, out, 0x23);
+            func_08865F24((UnkObj_A *)ent, out, 0x23);
         }
         vec_set(&v, 0.0f, 0.0f, 60.0f, 0.0f);
-        rot_yp(&v, ANG(ent->ang));
+        rot_yp(&v, ANG(ent->unk1F4));
         vec_add_to(out, &v);
         out->y = func_09C3DA00_game_sub(D_09D1A060_game_sub, out);
         break;
     case 8:
-        func_08865F24(ent, out, 0x23);
+        func_08865F24((UnkObj_A *)ent, out, 0x23);
         vec_set(&v, 0.0f, 0.0f, 30.0f, 0.0f);
-        rot_yp(&v, ANG(ent->ang));
+        rot_yp(&v, ANG(ent->unk1F4));
         vec_add_to(out, &v);
         out->y = func_09C3DA00_game_sub(D_09D1A060_game_sub, out);
         break;
     case 7:
-        func_08865F24(ent, out, 0x23);
+        func_08865F24((UnkObj_A *)ent, out, 0x23);
         v.x = 0.1f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
         v.y = 0.0f;
         v.z = 80.0f + 0.1f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-        rot_yp(&v, ANG(ent->ang));
+        rot_yp(&v, ANG(ent->unk1F4));
         out->x += v.x;
         out->z += v.z;
         out->y = func_09C3DA00_game_sub(D_09D1A060_game_sub, out);
@@ -525,11 +512,11 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
     case 0xA:
         switch (flag) {
         default:
-            switch (ent->id) {
+            switch (ent->unk1E8) {
             case 2:
             case 0x24:
             case 0x47:
-                func_08865F24(ent, out, 1);
+                func_08865F24((UnkObj_A *)ent, out, 1);
                 out->y = func_09C3DA00_game_sub(D_09D1A060_game_sub, out);
                 break;
             case 1:
@@ -558,10 +545,10 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
             case 0x28:
             case 0x4E:
             case 0x52:
-                func_08865F24(ent, out, 0x29);
+                func_08865F24((UnkObj_A *)ent, out, 0x29);
                 out->y = func_09C3DA00_game_sub(D_09D1A060_game_sub, out);
                 if (chk) {
-                    if ((u8)func_09C57070_game_sub(ent->id) == 0) {
+                    if ((u8)func_09C57070_game_sub(ent->unk1E8) == 0) {
                         se = 0x20;
                     } else {
                         se = 0x30;
@@ -571,11 +558,11 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
             }
             break;
         case 0xB:
-            func_08865F24(ent, out, 0x1E);
+            func_08865F24((UnkObj_A *)ent, out, 0x1E);
             out->y = func_09C3DA00_game_sub(D_09D1A060_game_sub, out);
             break;
         case 0x30:
-            func_08865F24(ent, out, 0x19);
+            func_08865F24((UnkObj_A *)ent, out, 0x19);
             out->y = func_09C3DA00_game_sub(D_09D1A060_game_sub, out);
             break;
         }
@@ -585,22 +572,22 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
     case 0x1D:
     case 0x20:
     case 0x21:
-        out->x = ent->pos.x;
-        out->y = ent->ground;
-        out->z = ent->pos.z;
+        out->x = ent->unk200;
+        out->y = ent->unk2CC;
+        out->z = ent->unk208;
         break;
     case 0x19:
-        if (ent->id == 2 || ent->id == 0x24 || ent->id == 0x47) {
-            mtx_copy(&m, func_08865F68(ent, 0x33));
+        if (ent->unk1E8 == 2 || ent->unk1E8 == 0x24 || ent->unk1E8 == 0x47) {
+            mtx_copy(&m, func_08865F68((UnkObj_A *)ent, 0x33));
         } else {
-            mtx_copy(&m, func_08865F68(ent, 0x24));
+            mtx_copy(&m, func_08865F68((UnkObj_A *)ent, 0x24));
         }
         out->x = m.r[3].x;
         out->y = m.r[3].y;
         out->z = m.r[3].z;
         v.x = 0.0f;
         v.y = 0.0f;
-        v.z = 80.0f * ent->f228;
+        v.z = 80.0f * ent->unk228;
         vec_xform(&m, &v, &v);
         out->x += v.x;
         out->y += v.y;
@@ -608,16 +595,16 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
         break;
     case 0x1A:
     case 0x1F:
-        if (ent->id == 2 || ent->id == 0x24 || ent->id == 0x47) {
-            mtx_copy(&m, func_08865F68(ent, 0x33));
+        if (ent->unk1E8 == 2 || ent->unk1E8 == 0x24 || ent->unk1E8 == 0x47) {
+            mtx_copy(&m, func_08865F68((UnkObj_A *)ent, 0x33));
             v.y = -23.7f;
             v.x = 0.0f;
             v.z = 151.9f;
         } else {
-            mtx_copy(&m, func_08865F68(ent, 0x24));
+            mtx_copy(&m, func_08865F68((UnkObj_A *)ent, 0x24));
             v.x = 0.0f;
             v.y = 0.0f;
-            v.z = 50.0f * ent->f228;
+            v.z = 50.0f * ent->unk228;
         }
         out->x = m.r[3].x;
         out->y = m.r[3].y;
@@ -628,7 +615,7 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
         out->z += v.z;
         break;
     case 0x1C:
-        mtx_copy(&m, func_08865F68(ent, 2));
+        mtx_copy(&m, func_08865F68((UnkObj_A *)ent, 2));
         if (flag == 0) {
             v.x = -65.0f;
         } else {
@@ -636,27 +623,27 @@ s16 func_09C8FD00_game_sub(Vec *out, Ent *ent, u8 kind, u8 flag, Vec *src) {
         }
         v.y = 0.0f;
         v.z = 0.0f;
-        rot_yp(&v, ANG(ent->ang));
+        rot_yp(&v, ANG(ent->unk1F4));
         out->x = m.r[3].x + v.x;
-        out->y = ent->ground;
+        out->y = ent->unk2CC;
         out->z = m.r[3].z + v.z;
         break;
     case 0x1E:
         if (ent != 0) {
-            func_08865F24(ent, out, flag);
+            func_08865F24((UnkObj_A *)ent, out, flag);
             vec_copy(&v, src);
-            rot_yp(&v, ANG(ent->ang));
+            rot_yp(&v, ANG(ent->unk1F4));
             vec_add(&v, out, out);
-            out->y = ent->ground;
+            out->y = ent->unk2CC;
         } else {
             vec_copy(out, src);
         }
         break;
     }
 
-    r = func_09C8FBF0_game_sub(ent, out, kind);
+    r = func_09C8FBF0_game_sub((UnkObj_A *)ent, out, kind);
     if (r != 0 && (s16)se != 0) {
-        func_09B63080(D_09C18FD0, ent, out, se);
+        func_09B63080(D_09C18FD0, (UnkObj_A *)ent, out, se);
     }
     return r;
 }

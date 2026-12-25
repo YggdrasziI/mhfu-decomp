@@ -15,14 +15,14 @@ typedef int s32;
 
 extern u8 func_08864408(char *, s32, float);
 
-static inline s32 win(UnkObj_A *p) {
+static inline s32 win(Unk09AC46B0 *p) {
     if (func_08864408(p->unk80, 0, 36.0f) != 0 && func_08864408(p->unk80, 0, 382.0f) == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 func_09B32228_game_task(UnkObj_A *p) {
+s32 func_09B32228_game_task(Unk09AC46B0 *p) {
     char *s = p->unk790;
 
     if (p->unk298 == 6 && p->unk299 == 2) {

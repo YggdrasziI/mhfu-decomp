@@ -8,7 +8,7 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern void func_09D1B748_em58(UnkObj_A *p);
+extern void func_09D1B748_em58(Unk09AC46B0 *p);
 
 void func_09D1B7D0_em58(UnkObj_A *p)
 {
@@ -22,7 +22,7 @@ void func_09D1B7D0_em58(UnkObj_A *p)
     case 1:
         if ((s32) ((p->unkBC & 1) != 0) == 0) {
             p->unk1D5++;
-            func_09D1B748_em58(p);
+            func_09D1B748_em58((Unk09AC46B0 *)p);
         }
         break;
     }

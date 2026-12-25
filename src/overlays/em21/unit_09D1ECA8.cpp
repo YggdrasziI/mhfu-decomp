@@ -6,6 +6,8 @@
  * a stack vector and func_09D27D70_em21 every 0x87 ticks. C++ for the
  * virtual call. */
 
+#include "unk_objects.h"
+
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -18,57 +20,34 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x1D5 - 0x4];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x410 - 0x1D6];
-    s32 flags410; /* 0x410 */
-    s32 timer414; /* 0x414 */
-    char pad418[0x4B6 - 0x418];
-    u8 byte4B6; /* 0x4B6 */
-    char pad4B7[0x5F0 - 0x4B7];
-    u8 byte5F0; /* 0x5F0 */
-    char pad5F1[0x6DB - 0x5F1];
-    u8 flag6DB; /* 0x6DB */
-};
-
 extern "C" {
-void func_09AD8778(Obj *o, s32 a);
-void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_09ACD390(Obj *o, s32 a1, Vec *v, f32 f);
-void func_09D1E460_em21(Obj *o, u8 a, u8 b);
-void func_09D27D70_em21(Obj *o, s32 a1, s32 a2);
+void func_09AD8778(Unk09AC46B0 *o, s32 a);
+void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
+void func_09ACD390(Unk09AC46B0 *o, s32 a1, Vec *v, f32 f);
+void func_09D1E460_em21(Unk09AC46B0 *o, u8 a, u8 b);
+void func_09D27D70_em21(Unk09AC46B0 *o, s32 a1, s32 a2);
 
-void func_09D1ECA8_em21(Obj *obj) {
+void func_09D1ECA8_em21(Unk09AC46B0 *obj) {
     Vec v;
 
     func_09AD8778(obj, 2);
-    obj->byte5F0 = 5;
-    obj->byte4B6 = 2;
-    switch (obj->state) {
+    obj->unk5F0 = 5;
+    obj->unk4B6 = 2;
+    switch (obj->unk1D5) {
     case 0:
-        obj->state++;
+        obj->unk1D5++;
         func_09D1E460_em21(obj, 0, 1);
-        obj->flags410 &= ~2;
+        obj->unk410 &= ~2;
         func_09AC5228(obj, 0x61, 0, 0);
         break;
     case 1:
-        if (--obj->timer414 <= 0) {
-            obj->state++;
+        if (--obj->unk414 <= 0) {
+            obj->unk1D5++;
             obj->vfunc_88(4, 0x13, 3);
         }
         break;
     case 2:
-        if (obj->flag6DB) {
+        if (obj->unk6DB) {
             obj->vfunc_88(4, 0x13, 3);
         }
         break;
@@ -77,7 +56,7 @@ void func_09D1ECA8_em21(Obj *obj) {
     v.y = 10.0f;
     v.z = 200.0f;
     func_09ACD390(obj, 0x22, &v, 1.6f);
-    if (obj->timer414 % 0x87 == 0) {
+    if (obj->unk414 % 0x87 == 0) {
         func_09D27D70_em21(obj, 0x57, 0x23);
     }
 }

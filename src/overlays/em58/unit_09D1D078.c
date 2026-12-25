@@ -19,7 +19,7 @@ extern void func_08865E40(UnkObj_A *p);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09ADA730(UnkObj_A *p);
-extern void func_09D1B788_em58(UnkObj_A *p);
+extern void func_09D1B788_em58(Unk09AC46B0 *p);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -83,7 +83,7 @@ void func_09D1D078_em58(UnkObj_A *p) {
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1B788_em58((UnkObj_A *)p);
+            func_09D1B788_em58((Unk09AC46B0 *)p);
         }
         break;
     }

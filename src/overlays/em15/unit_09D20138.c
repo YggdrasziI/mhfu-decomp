@@ -17,7 +17,7 @@ extern void func_09ACF510(UnkObj_A *, s32);
 extern void func_09ACF570(UnkObj_A *, s32);
 extern void func_09AD4F08(UnkObj_A *);
 extern void func_09AD8778(UnkObj_A *, s32);
-extern void func_09D1EBE8_em15(UnkObj_A *);
+extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 
 /* State machine on the byte at +0x1D5. */
 void func_09D20138_em15(UnkObj_A *p) {
@@ -48,7 +48,7 @@ void func_09D20138_em15(UnkObj_A *p) {
             p->unk1D5 = st + 1;
             func_09AC7378(p, 0);
             func_09AC73B0(p, 0);
-            func_09D1EBE8_em15(p);
+            func_09D1EBE8_em15((Unk09AC46B0 *)p);
         }
         break;
     }

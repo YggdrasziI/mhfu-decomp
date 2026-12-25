@@ -1,6 +1,7 @@
 /* unit_09D4D7A0: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D4D7A0_em75.
  */
+#include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_files.h"
@@ -45,17 +46,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Owner {
-    char pad0[4];
-    s32 flags;
-    char pad8[0x1E0];
-    u8 kind;
-    char pad1E9[0x17];
-    Vec pos;
-    char pad210[0x8A];
-    u16 h29A;
-} Owner;
-
 typedef struct Node {
     char pad0[4];
     s32 flags;
@@ -73,7 +63,7 @@ typedef struct Obj {
     u8 bC;
     u8 type;
     char padE[2];
-    Owner *owner;
+    UnkObj_A *owner;
     u8 b14;
     u8 idx;
     char pad16[2];
@@ -155,12 +145,12 @@ extern char D_09D61C88_em75[];
 extern f32 func_088526B4(Unk089CC438 *);
 extern u32 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
-extern s32 func_08866284(Owner *);
+extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
-extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09B67338(Obj *, Owner *, s32);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
+extern void func_09B67338(Obj *, UnkObj_A *, s32);
 extern s32 func_09C397D8(Unk09D1A060 *, f32 *, Vec *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
@@ -267,11 +257,11 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-static inline Owner *get_entry(Unk09C121B0 *base, s32 i) {
+static inline UnkObj_A *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (Owner *)base->unk1220[i];
+    return (UnkObj_A *)base->unk1220[i];
 }
 
 static inline u16 cur_id(Unk089CC438 *g) {
@@ -296,8 +286,8 @@ FINISH(finish3)
 FINISH(finish4)
 FINISH(finish5)
 
-static inline s32 is_active(Owner *q) {
-    return (q->flags & 1) != 0;
+static inline s32 is_active(UnkObj_A *q) {
+    return (q->unk4 & 1) != 0;
 }
 
 static inline void set_shape(Obj *o, s32 n) {
@@ -312,15 +302,15 @@ static inline void move_node(Obj *o) {
     }
 }
 
-static inline void say(Owner *w, s32 n, Vec *pos) {
-    func_09ACB3E0(w, n, D_089AA1C8[w->kind], func_08866284(w), 0, pos, D_089AB79C[w->kind]);
+static inline void say(UnkObj_A *w, s32 n, Vec *pos) {
+    func_09ACB3E0((UnkObj_A *)w, n, D_089AA1C8[w->unk1E8], func_08866284((UnkObj_A *)w), 0, pos, D_089AB79C[w->unk1E8]);
 }
 
 void func_09D4D7A0_em75(Obj *o) {
     f32 ground;
     Vec eff;
     Vec off;
-    Owner *owner;
+    UnkObj_A *owner;
     Row *row;
 
     owner = get_entry(D_09C121B0, o->idx);
@@ -395,10 +385,10 @@ void func_09D4D7A0_em75(Obj *o) {
                     o->wait = 0x1E;
                     set_shape(o, 1);
                 } else if (o->b8A == 0) {
-                    Owner *q = (Owner *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+                    UnkObj_A *q = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
-                    if (q != 0 && is_active(q) && owner->h29A == q->h29A) {
-                        if (vec_dist(&o->pos, &q->pos) <= 500.0f) {
+                    if (q != 0 && is_active(q) && owner->unk29A == q->unk29A) {
+                        if (vec_dist(&o->pos, (Vec *)&q->unk200) <= 500.0f) {
                             say(owner, 0x3B, &o->pos);
                             o->b8A = 1;
                         }
@@ -415,7 +405,7 @@ void func_09D4D7A0_em75(Obj *o) {
                 f32 s;
                 s8 k;
 
-                k = func_088DE060(D_09A4F0D0, o->owner->kind);
+                k = func_088DE060(D_09A4F0D0, o->owner->unk1E8);
                 s = 1.4f + 0.2f * func_088526B4(D_089CC438);
                 vec_copy(&o->pos, &pos);
                 vec_set(&scl, s, s, s, 0.0f);
@@ -460,9 +450,9 @@ void func_09D4D7A0_em75(Obj *o) {
                 }
                 o->state1++;
                 if (o->b152 == 0) {
-                    Owner *w = o->owner;
+                    UnkObj_A *w = o->owner;
 
-                    func_09ACB3E0(w, 0x64, D_089AA1C8[w->kind], func_08866284(w), 0, &o->pos, 1);
+                    func_09ACB3E0((UnkObj_A *)w, 0x64, D_089AA1C8[w->unk1E8], func_08866284((UnkObj_A *)w), 0, &o->pos, 1);
                 }
             }
             break;

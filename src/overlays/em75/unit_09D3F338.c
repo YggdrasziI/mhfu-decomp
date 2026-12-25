@@ -5,19 +5,19 @@
 
 typedef unsigned char u8;
 
-extern void func_09D40130_em75(char *);
-extern void func_09D42C48_em75(char *);
-extern void func_09D44D58_em75(UnkObj_A *);
-extern void func_09D478C8_em75(char *);
+extern void func_09D40130_em75(Unk09AC46B0 *);
+extern void func_09D42C48_em75(Unk09AC46B0 *);
+extern void func_09D44D58_em75(Unk09AC46B0 *);
+extern void func_09D478C8_em75(Unk09AC46B0 *);
 
-void func_09D3F338_em75(char *p) {
-    if (*(u8 *)(p + 0x1E8) == 0x4B) {
+void func_09D3F338_em75(Unk09AC46B0 *p) {
+    if (p->unk1E8 == 0x4B) {
         func_09D40130_em75(p);
-    } else if (*(u8 *)(p + 0x1E8) == 0x4C) {
+    } else if (p->unk1E8 == 0x4C) {
         func_09D42C48_em75(p);
-    } else if (*(u8 *)(p + 0x1E8) == 0x51) {
-        func_09D44D58_em75((UnkObj_A *)p);
-    } else if (*(u8 *)(p + 0x1E8) == 0x58) {
+    } else if (p->unk1E8 == 0x51) {
+        func_09D44D58_em75(p);
+    } else if (p->unk1E8 == 0x58) {
         func_09D478C8_em75(p);
     }
 }

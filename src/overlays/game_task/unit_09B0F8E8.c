@@ -117,7 +117,7 @@ static inline void vec_normalize(Vec *v) {
     }
 }
 
-void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
+void func_09B0F8E8_game_task(Unk09AC46B0 *a0, s32 a1, s32 a2, u8 a3) {
     char *p = a0->unk790;
     u16 m;
     Vec dir;
@@ -126,10 +126,10 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
     case 0:
         switch ((u16)a2) {
         case 3:
-            func_09ACC3A0_game_task(a0);
+            func_09ACC3A0_game_task((UnkObj_A *)a0);
             break;
         case 4:
-            func_09ACC558_game_task(a0);
+            func_09ACC558_game_task((UnkObj_A *)a0);
             break;
         }
         break;
@@ -152,7 +152,7 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
             }
             break;
         case 1:
-            func_09AD9860_game_task(a0, a0->unk76C, 50.0f, 2);
+            func_09AD9860_game_task((UnkObj_A *)a0, a0->unk76C, 50.0f, 2);
             if (a0->unk506 == 0) {
                 a0->unk414 = (a0->unk322 % 120 + 90) / 2;
             } else if (a0->unk76C <= 0.0f) {
@@ -168,7 +168,7 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
         case 5:
         case 10:
         case 11:
-            func_08865E40(a0);
+            func_08865E40((UnkObj_A *)a0);
             if (a0->unk506 == 0) {
                 a0->unk637 = 0;
                 a0->unk414 = (a0->unk322 % 120 + 90) / 2;
@@ -183,9 +183,9 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
                 if (t != 0) {
                     vec_copy_from((Vec *)(t + 0x200), (Vec *)&a0->unk5D0);
                 }
-                func_09AD9860_game_task(a0, a0->unk76C, 100.0f, 10);
+                func_09AD9860_game_task((UnkObj_A *)a0, a0->unk76C, 100.0f, 10);
             } else {
-                func_09AD9860_game_task(a0, a0->unk76C, 5.0f, 10);
+                func_09AD9860_game_task((UnkObj_A *)a0, a0->unk76C, 5.0f, 10);
                 if (a0->unk50A == 1 && a0->unk50C == 0
                     && a0->unk76C <= 0.0f) {
                     a0->unk4B5 = 1;
@@ -212,7 +212,7 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
             }
             break;
         case 9:
-            func_08865E40(a0);
+            func_08865E40((UnkObj_A *)a0);
             vec_copy((Vec *)&a0->unk5D0, (Vec *)(p + 0x20));
             a0->unk5D4 += 20.0f;
             a0->unk76C = dist3((Vec *)&a0->unk200, (Vec *)&a0->unk5D0);
@@ -231,7 +231,7 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
     case 3:
         switch ((u16)a2) {
         case 3:
-            func_09AD9860_game_task(a0, a0->unk76C, -100.0f, 2);
+            func_09AD9860_game_task((UnkObj_A *)a0, a0->unk76C, -100.0f, 2);
             if (a0->unk506 == 0) {
                 a0->unk414 = (a0->unk322 % 120 + 90) / 2;
             } else if (a0->unk76C <= 0.0f) {
@@ -244,20 +244,20 @@ void func_09B0F8E8_game_task(UnkObj_A *a0, s32 a1, s32 a2, u8 a3) {
     case 4:
         switch ((u16)a2) {
         case 6:
-            func_09ACC728_game_task(a0);
+            func_09ACC728_game_task((UnkObj_A *)a0);
             break;
         case 7:
-            func_09ACC7B8_game_task(a0);
+            func_09ACC7B8_game_task((UnkObj_A *)a0);
             break;
         }
         break;
     case 5:
         if ((u16)a2 == 2) {
-            if (func_0886A58C(D_08A62C7C, a0) != 0) {
-                func_09ADA340_game_task(a0);
+            if (func_0886A58C(D_08A62C7C, (UnkObj_A *)a0) != 0) {
+                func_09ADA340_game_task((UnkObj_A *)a0);
             }
         }
         break;
     }
-    func_09AC8690_game_task(a0, a1, a2, a3);
+    func_09AC8690_game_task((UnkObj_A *)a0, a1, a2, a3);
 }

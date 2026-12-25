@@ -102,8 +102,8 @@ static inline f32 ang_rad(s32 a) {
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABAEF0_game_task(UnkObj_A *);
-extern s32 func_09AD4BD0_game_task(UnkObj_A *);
-extern void func_09AE0AD0_game_task(UnkObj_A *);
+extern s32 func_09AD4BD0_game_task(Unk09AC46B0 *);
+extern void func_09AE0AD0_game_task(Unk09AC46B0 *);
 extern void func_08865E64(UnkObj_A *);
 
 #define F(o, k) (*(f32 *)((o) + (k)))
@@ -111,7 +111,7 @@ extern void func_08865E64(UnkObj_A *);
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))
 
-void func_09AE2470_game_task(UnkObj_A *p) {
+void func_09AE2470_game_task(Unk09AC46B0 *p) {
     Vec in;
     Vec out;
     IVec ang;
@@ -154,7 +154,7 @@ void func_09AE2470_game_task(UnkObj_A *p) {
         if (p->unk248 * p->unk258 >= 0.0f) {
             p->unk258 = 0.0f;
         }
-        if (func_09AD4BD0_game_task((UnkObj_A *)p)) {
+        if (func_09AD4BD0_game_task(p)) {
             p->unk1D5++;
             p->unk280 = 0;
             func_09AC5228_game_task((UnkObj_A *)p, 0x3F, 6, 0);
@@ -169,7 +169,7 @@ void func_09AE2470_game_task(UnkObj_A *p) {
         break;
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
-            func_09AE0AD0_game_task((UnkObj_A *)p);
+            func_09AE0AD0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

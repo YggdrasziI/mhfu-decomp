@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09D29000_em83.
  * Same code as func_09D2D188_em82 (src/overlays/em82/unit_09D2D188.c) with other symbols.
  */
+#include "unk_objects.h"
+
 /* func_09D29000_em83 (em82, ULES01213) */
 typedef signed char s8;
 typedef short s16;
@@ -25,7 +27,7 @@ extern Key *D_09D2F970_em83[];
 extern Track D_09D31188_em83;
 extern Key *D_09D311A4_em83;
 
-void func_09D29000_em83(void *a0, s8 a1) {
+void func_09D29000_em83(Unk09AC46B0 *a0, s8 a1) {
     Track *s = &D_09D31188_em83;
     Key *k;
 

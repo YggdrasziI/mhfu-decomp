@@ -18,7 +18,7 @@ typedef unsigned char u8;
 
 extern void func_09ABAEF0_game_task(UnkObj_A *self);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AE93A8_game_task(UnkObj_A *self);
+extern void func_09AE93A8_game_task(Unk09AC46B0 *self);
 
 static inline s32 is_busy(char *o)
 {
@@ -49,7 +49,7 @@ void func_09AEE1D8_game_task(char *self) {
     case 3:
         if (!is_busy(self)) {
             *(u8 *)(self + 0x1D5) += 1;
-            func_09AE93A8_game_task((UnkObj_A *)self);
+            func_09AE93A8_game_task((Unk09AC46B0 *)self);
         }
         break;
     }

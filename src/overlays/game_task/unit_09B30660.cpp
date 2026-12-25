@@ -8,8 +8,8 @@
 #pragma optimize_for_size off
 #pragma exceptions off
 
-extern "C" void func_09AD0548_game_task(UnkObj_A *self);
+extern "C" void func_09AD0548_game_task(Unk09AC46B0 *self);
 
-extern "C" void func_09B30660_game_task(char *self) {
-    func_09AD0548_game_task((UnkObj_A *)self);
+extern "C" void func_09B30660_game_task(Unk09AC46B0 *self) {
+    func_09AD0548_game_task(self);
 }

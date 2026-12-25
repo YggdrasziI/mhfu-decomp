@@ -18,10 +18,10 @@ typedef struct Vec {
 
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09B049F0_game_task(UnkObj_A *);
+extern void func_09B049F0_game_task(Unk09AC46B0 *);
 extern u8 func_08864408(float, char *, s32);
 
-void func_09B00E60_game_task(UnkObj_A *p) {
+void func_09B00E60_game_task(Unk09AC46B0 *p) {
     u8 s = p->unk1D5;
     s32 ok;
     u32 a;
@@ -29,12 +29,12 @@ void func_09B00E60_game_task(UnkObj_A *p) {
     switch (s) {
     case 0:
         p->unk1D5 = s + 1;
-        p->unk76A = func_09AC8AF0_game_task(p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4 + 0x8000;
-        func_09AC5228_game_task(p, 0x20, 0, 0);
+        p->unk76A = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0) - p->unk1F4 + 0x8000;
+        func_09AC5228_game_task((UnkObj_A *)p, 0x20, 0, 0);
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
-            func_09B049F0_game_task(p);
+            func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
             break;
         }
         if ((u8)func_08864408(14.0f, p->unk80, 0) == 0) goto no;

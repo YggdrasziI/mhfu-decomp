@@ -276,7 +276,7 @@ static inline u8 at_frame(UnkObj_A *p, f32 t) {
 
 static inline void next_anim(UnkObj_A *p) {
     if (*(char **)((char *)p + 0x4E0) != 0) {
-        func_09ABD3B8_lobby_task((UnkObj_A *)p, 0, U16(*(char **)((char *)p + 0x4E0) + S16((char *)p, 0x4D6) * 20, 0xC));
+        func_09ABD3B8_lobby_task((UnkObj_A *)p, 0, U16(*(char **)((char *)p + 0x4E0) + p->unk4D6 * 20, 0xC));
     } else {
         func_09ABD3B8_lobby_task((UnkObj_A *)p, 0, 0x75);
     }
@@ -379,7 +379,7 @@ void func_09AC1C18_lobby_task(UnkObj_A *p) {
         }
         break;
     case 0x64:
-        if (*(s8 *)((char *)p + 0x4EA) == 1) {
+        if (*(s8 *)&p->unk4EA == 1) {
             S16((char *)p, 0x504) = 0;
             S16((char *)p, 0x320) = 0;
             p->unk502 = 0;
@@ -430,7 +430,7 @@ void func_09AC1C18_lobby_task(UnkObj_A *p) {
         break;
     case 0x68:
         if (--p->unk414 <= 0) {
-            if (*(s8 *)((char *)p + 0x4EA) == 1) {
+            if (*(s8 *)&p->unk4EA == 1) {
                 S16((char *)p, 0x504) = 0;
             } else {
                 S16((char *)p, 0x504) = 10;

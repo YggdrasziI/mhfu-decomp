@@ -9,9 +9,9 @@ typedef unsigned char u8;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
-extern void func_09D1FAF0_em14(UnkObj_A *);
+extern void func_09D1FAF0_em14(Unk09AC46B0 *);
 
-void func_09D21F60_em14(UnkObj_A *p) {
+void func_09D21F60_em14(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
@@ -25,7 +25,7 @@ void func_09D21F60_em14(UnkObj_A *p) {
         }
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            func_09D1FAF0_em14((UnkObj_A *)p);
+            func_09D1FAF0_em14((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

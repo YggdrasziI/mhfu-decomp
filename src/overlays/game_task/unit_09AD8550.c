@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-void func_09AD8550_game_task(UnkObj_A *e) {
+void func_09AD8550_game_task(Unk09AC46B0 *e) {
     /* field unk110[8] (0x120) of the record: the offset stays in the load */
     e->unk414 = *(s16 *)((char *)&D_09BB89B0_game_task[e->unk1E8] + 0x120);
     e->unk4B5 = 0;

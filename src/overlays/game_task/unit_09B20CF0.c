@@ -28,7 +28,7 @@ typedef struct Vec {
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09ACD460_game_task(UnkObj_A *arg0, void *arg1);
-extern void func_09B27728_game_task(UnkObj_A *);
+extern void func_09B27728_game_task(Unk09AC46B0 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -65,7 +65,7 @@ static inline void step(char *p, char *q) {
         break;
     }
     if (B(0x1D5) > 4) {
-        func_09B27728_game_task((UnkObj_A *)p);
+        func_09B27728_game_task((Unk09AC46B0 *)p);
     }
 }
 

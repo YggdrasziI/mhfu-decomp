@@ -16,12 +16,12 @@ typedef struct Vec Vec;
 u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 void func_09AD9860_game_task(UnkObj_A *s, f32 a, f32 b, u16 flags);
 u8 func_09AD9A10_game_task(UnkObj_A *, s32, u8);
-void func_09B4E4C8_game_task(UnkObj_A *o, u8 k);
-void func_09B4E768_game_task(UnkObj_A *o);
-s16 func_09B4E2F0_game_task(UnkObj_A *o);
+void func_09B4E4C8_game_task(Unk09AC46B0 *o, u8 k);
+void func_09B4E768_game_task(Unk09AC46B0 *o);
+s16 func_09B4E2F0_game_task(Unk09AC46B0 *o);
 void func_08865E40(UnkObj_A *);
 
-void func_09B4E8A8_game_task(UnkObj_A *o, s16 arg1) {
+void func_09B4E8A8_game_task(Unk09AC46B0 *o, s16 arg1) {
     char *p = o->unk790;
     f32 f;
 
@@ -31,16 +31,16 @@ void func_09B4E8A8_game_task(UnkObj_A *o, s16 arg1) {
         o->unk280 = 2;
         o->unk1D5 += 1;
         *(f32 *)(p + 0x14) = 0.6f;
-        o->unk1F4 = func_09AC8AF0_game_task(o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        o->unk1F4 = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
         if (arg1 == 0) {
             o->unk258 = 0.345f;
-            func_09AD9860_game_task(o, 300.0f, 200.0f, 0);
+            func_09AD9860_game_task((UnkObj_A *)o, 300.0f, 200.0f, 0);
             if (o->unk76C > 800.0f) {
                 o->unk76C = 800.0f;
             }
         } else {
             o->unk258 = 0.555f;
-            func_09AD9860_game_task(o, 300.0f, 100.0f, 0);
+            func_09AD9860_game_task((UnkObj_A *)o, 300.0f, 100.0f, 0);
             if (o->unk76C > 1200.0f) {
                 o->unk76C = 1200.0f;
             }
@@ -56,7 +56,7 @@ void func_09B4E8A8_game_task(UnkObj_A *o, s16 arg1) {
         if (o->unk248 > f) {
             o->unk248 = f;
         }
-        if (func_09AD9A10_game_task(o, 0x20, 2) == 1) {
+        if (func_09AD9A10_game_task((UnkObj_A *)o, 0x20, 2) == 1) {
             o->unk258 = 0.0625f * -o->unk248;
             *(s32 *)&o->unk254 = 0;
             o->unk1D5 += 1;
@@ -66,8 +66,8 @@ void func_09B4E8A8_game_task(UnkObj_A *o, s16 arg1) {
         o->unk244 *= 0.7f;
         if (o->unk248 - o->unk258 <= 0.0f) {
             *(f32 *)(p + 0x14) = 1.0f;
-            func_08865E40(o);
-            func_09B4E768_game_task(o);
+            func_08865E40((UnkObj_A *)o);
+            func_09B4E768_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
             return;
         }
         break;

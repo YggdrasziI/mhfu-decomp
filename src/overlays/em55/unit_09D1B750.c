@@ -12,7 +12,7 @@ typedef unsigned char u8;
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09ACD460(UnkObj_A *arg0, void *arg1);
-extern void func_09D1B0F0_em55(UnkObj_A *);
+extern void func_09D1B0F0_em55(Unk09AC46B0 *);
 
 void func_09D1B750_em55(char *s) {
     float v[4];
@@ -38,7 +38,7 @@ void func_09D1B750_em55(char *s) {
         func_09ACD460((UnkObj_A *)s, v);
         F(0x76C) -= v[2];
         if (F(0x76C) <= 0.0f) {
-            func_09D1B0F0_em55((UnkObj_A *)s);
+            func_09D1B0F0_em55((Unk09AC46B0 *)s);
         }
         break;
     }

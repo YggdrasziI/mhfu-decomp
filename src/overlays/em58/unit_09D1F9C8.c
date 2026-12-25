@@ -27,7 +27,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09ACD460(UnkObj_A *arg0, void *arg1);
-extern void func_09D1B788_em58(UnkObj_A *p);
+extern void func_09D1B788_em58(Unk09AC46B0 *p);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -141,7 +141,7 @@ void func_09D1F9C8_em58(UnkObj_A *p) {
         break;
     case 5:
         p->unk1D5 += 1;
-        func_09D1B788_em58(p);
+        func_09D1B788_em58((Unk09AC46B0 *)p);
         break;
     }
 }

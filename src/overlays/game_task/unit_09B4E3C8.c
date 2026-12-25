@@ -23,7 +23,7 @@ static inline f32 vfabs(f32 x) {
 }
 
 /* func_09B4E3C8_game_task (game_task.ovl, ULES01213) */
-void func_09B4E3C8_game_task(UnkObj_A *o, f32 *lim) {
+void func_09B4E3C8_game_task(Unk09AC46B0 *o, f32 *lim) {
     if (vfabs(o->unk240) > lim[0]) {
         o->unk240 = (o->unk240 > 0.0f) ? lim[0] : -lim[0];
         *(s32 *)&o->unk250 = 0;

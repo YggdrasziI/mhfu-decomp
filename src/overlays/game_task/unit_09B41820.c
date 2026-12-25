@@ -23,7 +23,7 @@ extern char *func_0886421C(char *, s32);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-void func_09B41820_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2) {
+void func_09B41820_game_task(Unk09AC46B0 *arg0, s32 arg1, s32 arg2) {
     Vec v;
     char *e;
 
@@ -31,6 +31,6 @@ void func_09B41820_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2) {
     v.x = *(f32 *)(e + 0x100);
     v.y = *(f32 *)(e + 0x104);
     v.z = *(f32 *)(e + 0x108);
-    func_09ACB3E0_game_task(arg0, arg1, D_089AA1C8[arg0->unk1E8],
-                            func_08866284(arg0), 0, &v, 6);
+    func_09ACB3E0_game_task((UnkObj_A *)arg0, arg1, D_089AA1C8[arg0->unk1E8],
+                            func_08866284((UnkObj_A *)arg0), 0, &v, 6);
 }

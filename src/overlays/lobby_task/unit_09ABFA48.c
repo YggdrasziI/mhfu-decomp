@@ -18,12 +18,12 @@ void func_09ABFA48_lobby_task(UnkObj_A *o) {
 
     switch (o->unk1D5) {
     case 0:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         ++o->unk1D5;
         func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x28B, 8, 0);
         break;
     case 1:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         if ((o->unkBC & 1) == 0) {
             func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x28C, 2, 0);
         }
@@ -32,12 +32,12 @@ void func_09ABFA48_lobby_task(UnkObj_A *o) {
         }
         break;
     case 2:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         ++o->unk1D5;
         func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x28D, 2, 0);
         break;
     case 3:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         if ((o->unkBC & 1) == 0) {
             func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x28A, 8, 0);
             o->unk414 = 16;
@@ -45,7 +45,7 @@ void func_09ABFA48_lobby_task(UnkObj_A *o) {
         }
         break;
     case 4:
-        *(u8 *)((char *)o + 0x482) = 1;
+        o->unk482 = 1;
         if (--o->unk414 <= 0) {
             o->unk414 = 0x80;
             ++o->unk1D5;

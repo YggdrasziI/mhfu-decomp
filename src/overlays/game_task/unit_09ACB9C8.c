@@ -31,14 +31,14 @@ extern s32 func_08866284(UnkObj_A *);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 
-static inline s32 edge(UnkObj_A *p, s32 k, s32 t0, s32 t1) {
+static inline s32 edge(Unk09AC46B0 *p, s32 k, s32 t0, s32 t1) {
     if (func_08864408(p->unk80, k, (f32)t0) != 0 && func_08864408(p->unk80, k, (f32)t1) == 0) {
         return 1;
     }
     return 0;
 }
 
-s32 func_09ACB9C8_game_task(UnkObj_A *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
+s32 func_09ACB9C8_game_task(Unk09AC46B0 *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
                             s32 arg5, s32 arg6) {
     Vec v;
     s32 r;
@@ -51,16 +51,16 @@ s32 func_09ACB9C8_game_task(UnkObj_A *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
         t *= p->unk4B0;
     }
     if (func_08864348(p->unk80, 0, t)) {
-        func_08865F24(p, &v, arg4);
-        r = func_09ACB3E0_game_task(p, arg3, D_089AA1C8[p->unk1E8],
-                                    func_08866284(p), arg4, &v, arg5);
+        func_08865F24((UnkObj_A *)p, &v, arg4);
+        r = func_09ACB3E0_game_task((UnkObj_A *)p, arg3, D_089AA1C8[p->unk1E8],
+                                    func_08866284((UnkObj_A *)p), arg4, &v, arg5);
     }
     flag = edge(p, arg6, t0, t1);
     if (flag) {
         if (D_089CC438->unk1C % 4 == 0) {
-            func_08865F24(p, &v, arg4);
+            func_08865F24((UnkObj_A *)p, &v, arg4);
             func_08884748(D_08A62D8C, p->unk5F6,
-                          D_089AA1C8[p->unk1E8], func_08866284(p),
+                          D_089AA1C8[p->unk1E8], func_08866284((UnkObj_A *)p),
                           arg4, &v, arg5, 0, 0);
         }
     }

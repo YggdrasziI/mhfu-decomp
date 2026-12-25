@@ -5,7 +5,7 @@
  * names are hypotheses). Built for speed (constants as lui/ori, likely
  * branches); the scale by 1.05 must be its own statement (`t *= 1.05f`).
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -31,8 +31,8 @@ static inline f32 vfabs(f32 x) {
     return r;
 }
 
-void func_09B4E128_game_task(char *self) {
-    Motion *m = (Motion *)(self + 0x790);
+void func_09B4E128_game_task(Unk09AC46B0 *self) {
+    Motion *m = (Motion *)((char *)self + 0x790);
     f32 t;
 
     if (m->x * m->d >= 0.0f) {
@@ -42,7 +42,7 @@ void func_09B4E128_game_task(char *self) {
         if (m->c < -7.5f) {
             m->c = -7.5f;
         }
-        m->d = 0.512f + 0.007f * (f32)((*(u16 *)(self + 0x322) >> 8) & 0x1F);
+        m->d = 0.512f + 0.007f * (f32)((self->unk322 >> 8) & 0x1F);
         t = (m->c * m->c) / (2.0f * (50.0f - vfabs(m->x)));
         t *= 1.05f;
         if (m->d < t) {

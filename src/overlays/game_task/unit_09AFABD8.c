@@ -12,7 +12,7 @@ typedef unsigned char u8;
 
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 
-void func_09AFABD8_game_task(char *p) {
+void func_09AFABD8_game_task(Unk09AC46B0 *p) {
     u32 step;
     s32 cur;
     u16 d;
@@ -22,13 +22,13 @@ void func_09AFABD8_game_task(char *p) {
     } else {
         step = 0xFA4;
     }
-    cur = *(s32 *)(p + 0x1F4);
-    d = *(u16 *)(p + 0x320) - (u16)cur;
+    cur = p->unk1F4;
+    d = p->unk320 - (u16)cur;
     if ((u16)(d + step) < step * 2) {
-        *(s32 *)(p + 0x1F4) = *(u16 *)(p + 0x320);
+        p->unk1F4 = p->unk320;
     } else if (d < 0x8000u) {
-        *(s32 *)(p + 0x1F4) = (u16)(cur + step);
+        p->unk1F4 = (u16)(cur + step);
     } else {
-        *(s32 *)(p + 0x1F4) = (u16)(cur - step);
+        p->unk1F4 = (u16)(cur - step);
     }
 }

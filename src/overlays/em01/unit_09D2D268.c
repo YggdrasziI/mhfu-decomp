@@ -34,14 +34,14 @@ static inline f32 dist_vfpu(Vec *a, Vec *b) {
     return r;
 }
 
-s32 func_09D2D268_em01(char *p) {
+s32 func_09D2D268_em01(Unk09AC46B0 *p) {
     f32 dist;
 
-    dist = dist_vfpu((Vec *)(p + 0x200), (Vec *)(p + 0x5D0));
-    if (*(u16 *)(p + 0x324) == 0x415) {
+    dist = dist_vfpu((Vec *)((char *)p + 0x200), (Vec *)((char *)p + 0x5D0));
+    if (p->unk324 == 0x415) {
         return 1;
     }
-    if (dist <= 2.4199998f + 22.0f * *(f32 *)(p + 0x248)) {
+    if (dist <= 2.4199998f + 22.0f * p->unk248) {
         func_09AC5228((UnkObj_A *)p, 0x2D, 10, 0);
         return 1;
     }

@@ -16,7 +16,7 @@ typedef float f32;
 
 extern void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern void func_09B58720_game_task(UnkObj_A *);
-extern void func_09B585A0_game_task(UnkObj_A *);
+extern void func_09B585A0_game_task(Unk09AC46B0 *);
 
 static inline f32 vfabs(f32 x) {
     f32 r;
@@ -30,7 +30,7 @@ static inline f32 vfabs(f32 x) {
     return r;
 }
 
-void func_09B59180_game_task(UnkObj_A *self, s8 flag) {
+void func_09B59180_game_task(Unk09AC46B0 *self, s8 flag) {
     f32 v;
     f32 target;
     f32 lim;
@@ -46,13 +46,13 @@ void func_09B59180_game_task(UnkObj_A *self, s8 flag) {
         break;
     case 1:
         if (--self->unk414 <= 0) {
-            func_09B585A0_game_task((UnkObj_A *)self);
+            func_09B585A0_game_task((Unk09AC46B0 *)(UnkObj_A *)self);
             break;
         }
         lim = self->unk2CC + 180.0f;
         if (self->unk204 < lim) {
             self->unk204 = lim;
-            func_09B585A0_game_task((UnkObj_A *)self);
+            func_09B585A0_game_task((Unk09AC46B0 *)(UnkObj_A *)self);
         }
         if (flag == 0) {
             target = 600.0f - (f32)(self->unk322 % 400);
@@ -67,7 +67,7 @@ void func_09B59180_game_task(UnkObj_A *self, s8 flag) {
                 self->unk204 -= 18.0f;
             }
         } else {
-            func_09B585A0_game_task((UnkObj_A *)self);
+            func_09B585A0_game_task((Unk09AC46B0 *)(UnkObj_A *)self);
         }
         break;
     }

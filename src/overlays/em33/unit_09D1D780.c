@@ -12,9 +12,9 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern Unk08A62C7C *D_08A62C7C;
-extern void func_0886AD0C(Unk08A62C7C *, UnkObj_A *);
+extern void func_0886AD0C(Unk08A62C7C *, Unk09AC46B0 *);
 
-void func_09D1D780_em33(UnkObj_A *p) {
+void func_09D1D780_em33(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
@@ -22,7 +22,7 @@ void func_09D1D780_em33(UnkObj_A *p) {
         break;
     case 1:
         if (--p->unk414 <= 0) {
-            func_0886AD0C(D_08A62C7C, (UnkObj_A *)p);
+            func_0886AD0C(D_08A62C7C, p);
             p->unk1D4 += 1;
             p->unk638 &= ~0x8000;
             p->unk230 = 0;

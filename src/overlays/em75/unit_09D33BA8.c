@@ -19,30 +19,30 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
-extern void func_09D26158_em75(UnkObj_A *, s16, s32);
-extern void func_09D3D158_em75(char *, s32);
+extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
+extern void func_09D3D158_em75(Unk09AC46B0 *, s32);
 
-void func_09D33BA8_em75(char *p) {
-    char *q = p + 0x790;
+void func_09D33BA8_em75(Unk09AC46B0 *p) {
+    char *q = p->unk790;
     f32 d;
     f32 v;
 
-    switch (*(u8 *)(p + 0x1D5)) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        p[0x280] = 2;
-        *(s32 *)(p + 0x410) &= ~2;
-        *(s32 *)(p + 0x1F0) = 0;
-        *(s32 *)(p + 0x1F8) = 0;
+        p->unk1D5 += 1;
+        ((char *)p)[0x280] = 2;
+        p->unk410 &= ~2;
+        p->unk1F0 = 0;
+        p->unk1F8 = 0;
         func_09AC5228((UnkObj_A *)p, 0xF, 0, 0);
         func_08865E40((UnkObj_A *)p);
-        *(s32 *)(p + 0x244) = 0xC1200000;
-        d = *(f32 *)(p + 0x204) - (1000.0f + *(f32 *)(p + 0x2CC));
+        *(s32 *)&p->unk244 = 0xC1200000;
+        d = p->unk204 - (1000.0f + p->unk2CC);
         if (d > 0.0f) {
             do {
-                v = *(f32 *)(p + 0x244) - 0.75f;
+                v = p->unk244 - 0.75f;
                 d += v;
-                *(f32 *)(p + 0x244) = v;
+                p->unk244 = v;
             } while (!(d <= 0.0f) && (v < -200.0f) ^ 1);
         }
         q[0x18] = 0;
@@ -50,47 +50,47 @@ void func_09D33BA8_em75(char *p) {
         *(s32 *)(q + 0x48) = 0;
         break;
     case 1:
-        *(s32 *)(q + 0x44) = *(s32 *)(p + 0x1F4);
+        *(s32 *)(q + 0x44) = p->unk1F4;
         func_09AC8CF8((UnkObj_A *)p, q + 0x40);
-        if (*(f32 *)(p + 0x244) < -10.0f) {
-            *(f32 *)(p + 0x244) += 0.75f;
+        if (p->unk244 < -10.0f) {
+            p->unk244 += 0.75f;
         }
-        if (2800.0f + *(f32 *)(p + 0x2CC) > *(f32 *)(p + 0x204)) {
-            if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-                *(u8 *)(p + 0x1D5) += 1;
+        if (2800.0f + p->unk2CC > p->unk204) {
+            if ((s32)((p->unkBC & 1) != 0) == 0) {
+                p->unk1D5 += 1;
                 func_09AC5228((UnkObj_A *)p, 0xB, 0, 0);
             }
         }
         break;
     case 2:
         func_09D3D158_em75(p, 0);
-        if (*(f32 *)(p + 0x2CC) >= *(f32 *)(p + 0x204)) {
-            *(u8 *)(p + 0x1D5) += 1;
+        if (p->unk2CC >= p->unk204) {
+            p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x13, 0, 0);
-            *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
-            *(s32 *)(p + 0x1F0) = 0;
-            *(s32 *)(p + 0x1F8) = 0;
-            p[0x280] = 0;
+            p->unk204 = p->unk2CC;
+            p->unk1F0 = 0;
+            p->unk1F8 = 0;
+            ((char *)p)[0x280] = 0;
             func_08812F90(D_089CBBE4, 1, (UnkObj_A *)p);
         }
         break;
     case 3:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            if ((*(u8 *)(p + 0x1E8) == 0x4B || *(u8 *)(p + 0x1E8) == 0x51) && *(u8 *)(p + 0x4B9) == 0) {
-                *(u8 *)(p + 0x1D5) += 1;
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            if ((p->unk1E8 == 0x4B || p->unk1E8 == 0x51) && p->unk4B9 == 0) {
+                p->unk1D5 += 1;
                 func_09AC5228((UnkObj_A *)p, 0x20, 0, 0);
             } else {
-                func_09D26158_em75((UnkObj_A *)p, 0, 0);
+                func_09D26158_em75((Unk09AC46B0 *)(char *)p, 0, 0);
             }
         }
         break;
     case 4:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            func_09D26158_em75((UnkObj_A *)p, 0, 0);
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            func_09D26158_em75((Unk09AC46B0 *)(char *)p, 0, 0);
         }
         break;
     }
-    if (*(f32 *)(p + 0x204) < *(f32 *)(p + 0x2CC)) {
-        *(f32 *)(p + 0x204) = *(f32 *)(p + 0x2CC);
+    if (p->unk204 < p->unk2CC) {
+        p->unk204 = p->unk2CC;
     }
 }

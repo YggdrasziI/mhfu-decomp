@@ -2,10 +2,11 @@
  *
  * Bounds (hypothesis): one function, func_09B448C0_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B448C0_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-void func_09B448C0_game_task(char *self) {
-    *(u8 *)(self + 0x7EF) = 0;
+void func_09B448C0_game_task(Unk09AC46B0 *self) {
+    *(u8 *)((char *)self + 0x7EF) = 0;
 }

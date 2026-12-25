@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): one function, func_09B1DFA8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B1DFA8_game_task (game_task.ovl, ULES01213): tail call */
 #pragma optimize_for_size off
 typedef int s32;
 
-extern void func_09B1DC38_game_task(void *self, s32 arg1);
+extern void func_09B1DC38_game_task(Unk09AC46B0 *self, s32 arg1);
 
-void func_09B1DFA8_game_task(void *self) {
+void func_09B1DFA8_game_task(Unk09AC46B0 *self) {
     func_09B1DC38_game_task(self, 0);
 }

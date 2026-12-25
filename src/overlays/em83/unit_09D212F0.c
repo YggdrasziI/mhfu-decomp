@@ -17,21 +17,21 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
+extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
-extern void func_09D1E8D0_em83(UnkObj_A *, s32);
+extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 
-void func_09D212F0_em83(UnkObj_A *o) {
+void func_09D212F0_em83(Unk09AC46B0 *o) {
     char *p = o->unk790;
 
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
         o->unk410 &= ~2;
-        func_09D1E958_em83((UnkObj_A *)o, 4, 0);
+        func_09D1E958_em83(o, 4, 0);
         func_09AC5228((UnkObj_A *)o, 0x72, 0, 0);
         o->unk414 = 0x84;
         func_08865E40((UnkObj_A *)o);
@@ -40,10 +40,10 @@ void func_09D212F0_em83(UnkObj_A *o) {
     case 1:
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
-            func_09D1E8D0_em83((UnkObj_A *)o, 0);
+            func_09D1E8D0_em83(o, 0);
         }
         o->unk1F4 += 0x1F0;
-        o->unk1F4 = *(u16 *)((char *)o + 0x1F4);
+        o->unk1F4 = *(u16 *)&o->unk1F4;
         func_09ACF980((UnkObj_A *)o, p + 0x20, 0.0f, 0.0f);
         *(s32 *)(p + 0x24) = o->unk1F4;
         *(s32 *)(p + 0x28) = 0;

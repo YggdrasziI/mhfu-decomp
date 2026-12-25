@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 /* unit_09B01928: 0x09B01928-0x09B01A98, overlay game_task.ovl (ULES01213)
  *
@@ -19,7 +20,7 @@ typedef struct Vec {
 extern u8 func_08864408(float, char *, s32);
 extern void func_09AC5228_game_task(char *, s32, s32, s32);
 extern void func_09ABAEF0_game_task(char *);
-extern void func_09B049F0_game_task(char *);
+extern void func_09B049F0_game_task(Unk09AC46B0 *);
 
 static inline void vec_rot_y(Vec *v, f32 ang) {
     f32 *pa = &ang;
@@ -62,7 +63,7 @@ void func_09B01928_game_task(char *p) {
             *(f32 *)(p + 0x208) += v.z;
         }
         if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            func_09B049F0_game_task(p);
+            func_09B049F0_game_task((Unk09AC46B0 *)p);
         }
         break;
     }

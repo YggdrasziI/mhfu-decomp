@@ -13,7 +13,7 @@ typedef struct Vec {
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09ACD460(UnkObj_A *, Vec *);
-extern void func_09D1B0F0_em55(UnkObj_A *);
+extern void func_09D1B0F0_em55(Unk09AC46B0 *);
 
 void func_09D1BAA8_em55(UnkObj_A *p) {
     Vec v;
@@ -46,7 +46,7 @@ void func_09D1BAA8_em55(UnkObj_A *p) {
         func_09ACD460(p, &v);
         p->unk76C += v.z;
         if (p->unk76C <= 0.0f) {
-            func_09D1B0F0_em55(p);
+            func_09D1B0F0_em55((Unk09AC46B0 *)p);
         }
         break;
     }

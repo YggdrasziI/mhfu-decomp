@@ -30,7 +30,7 @@ void func_09ACC728_game_task(UnkObj_A *p);
 void func_09ACC7B8_game_task(UnkObj_A *p);
 void func_09ACD3F0_game_task(UnkObj_A *p, s32 a1);
 void func_09AD8778_game_task(UnkObj_A *p, u8 a1);
-void func_09B049F0_game_task(UnkObj_A *p);
+void func_09B049F0_game_task(Unk09AC46B0 *p);
 u8 func_08864408(f32, char *, s32);
 u8 func_08864348(f32, char *, s32);
 
@@ -54,7 +54,7 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09B020C8_game_task(UnkObj_A *b) {
+void func_09B020C8_game_task(Unk09AC46B0 *b) {
     Vec v;
 
     switch (b->unk1D5) {
@@ -101,7 +101,7 @@ void func_09B020C8_game_task(UnkObj_A *b) {
         }
         if ((bool)(b->unkBC & 1) == 0) {
             b->unk1D5 = b->unk1D5 + 1;
-            func_09B049F0_game_task((UnkObj_A *)b);
+            func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)b);
         }
         break;
     }

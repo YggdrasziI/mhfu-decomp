@@ -7,7 +7,7 @@ typedef int s32;
 
 extern void func_08865E40(UnkObj_A *p);
 
-void func_09D1F4A8_em14(UnkObj_A *p, s32 a1) {
+void func_09D1F4A8_em14(Unk09AC46B0 *p, s32 a1) {
     char *s;
 
     *(u8 *)((char *)p + 0x7F0) = 0;
@@ -57,5 +57,5 @@ void func_09D1F4A8_em14(UnkObj_A *p, s32 a1) {
         *(s16 *)(s + 0x64) = 0;
         break;
     }
-    func_08865E40(p);
+    func_08865E40((UnkObj_A *)p);
 }

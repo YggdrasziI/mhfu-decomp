@@ -17,7 +17,7 @@ typedef struct Vec {
 extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
-extern void func_09D1EBE8_em15(UnkObj_A *);
+extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 
 void func_09D20A00_em15(UnkObj_A *p) {
     char *s = p->unk790;
@@ -47,7 +47,7 @@ void func_09D20A00_em15(UnkObj_A *p) {
     case 2:
         if ((u8)((p->unkFC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1EBE8_em15(p);
+            func_09D1EBE8_em15((Unk09AC46B0 *)p);
         }
         break;
     }

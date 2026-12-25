@@ -6,7 +6,7 @@
  * the bss symbols of the split (the `seh` of the zero just stored only
  * appears with member access). A matching device, not a proven layout.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -32,7 +32,7 @@ extern F32 D_09C1231C_game_task;
 extern F32 D_09C12320_game_task;
 extern Key *D_09C12324_game_task;
 
-void func_09ADF8A8_game_task(void *a0, s8 a1) {
+void func_09ADF8A8_game_task(Unk09AC46B0 *a0, s8 a1) {
     Key *k;
 
     D_09C12324_game_task = D_09BD4118_game_task[a1];

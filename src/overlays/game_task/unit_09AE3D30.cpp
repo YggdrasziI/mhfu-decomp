@@ -18,52 +18,27 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
+#include "unk_objects.h"
 #include "unk_records.h"
-
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x1E8 - 0x4];
-    u8 kind; /* 0x1E8 */
-    char pad1E9[0x280 - 0x1E9];
-    u8 flag280; /* 0x280 */
-    char pad281[0x298 - 0x281];
-    u8 mode298; /* 0x298 */
-    char pad299[0x414 - 0x299];
-    s32 timer; /* 0x414 */
-    char pad418[0x4B5 - 0x418];
-    u8 flag4B5; /* 0x4B5 */
-    char pad4B6[0x4C4 - 0x4B6];
-    s16 time4C4; /* 0x4C4 */
-    char pad4C6[0x6DB - 0x4C6];
-    u8 flag6DB; /* 0x6DB */
-};
 
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-u8 func_08865CB8(Obj *, s32, s32);
-void func_09C97120(Obj *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
+u8 func_08865CB8(Unk09AC46B0 *, s32, s32);
+void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void func_09AE3D30_game_task(Obj *obj) {
+void func_09AE3D30_game_task(Unk09AC46B0 *obj) {
     s16 t;
 
-    switch (obj->kind) {
+    switch (obj->unk1E8) {
     case 4:
-        if ((s32)(obj->flag6DB != 0) != 0 && obj->flag280 == 0 && obj->mode298 != 4 &&
-            obj->mode298 != 5 && obj->mode298 != 6 && func_08865CB8(obj, 4, 4) == 0) {
-            obj->flag4B5 = 0;
-            t = D_09BB89B0_game_task[obj->kind].unk154;
-            obj->time4C4 = t;
-            obj->timer = t;
-            func_09C97120(obj, 2, 0, 100.0f, 1.0f, obj->time4C4);
+        if ((s32)(obj->unk6DB != 0) != 0 && obj->unk280 == 0 && obj->unk298 != 4 &&
+            obj->unk298 != 5 && obj->unk298 != 6 && func_08865CB8(obj, 4, 4) == 0) {
+            obj->unk4B5 = 0;
+            t = D_09BB89B0_game_task[obj->unk1E8].unk154;
+            obj->unk4C4 = t;
+            obj->unk414 = t;
+            func_09C97120(obj, 2, 0, 100.0f, 1.0f, obj->unk4C4);
             obj->vfunc_88(4, 4, 0);
         }
         break;

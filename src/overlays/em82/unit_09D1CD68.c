@@ -17,7 +17,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern void func_09AD9508(UnkObj_A *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_09AB9FC8(UnkObj_A *, u8, Vec *, s32);
-extern void func_09D25AE8_em82(UnkObj_A *);
+extern void func_09D25AE8_em82(Unk09AC46B0 *);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -67,7 +67,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1CD68_em82(UnkObj_A *s, s32 a1, u8 a2) {
+void func_09D1CD68_em82(Unk09AC46B0 *s, s32 a1, u8 a2) {
     char *w;
     UnkObj_A *p;
     Vec v;
@@ -79,23 +79,23 @@ void func_09D1CD68_em82(UnkObj_A *s, s32 a1, u8 a2) {
     case 41: case 42: case 43: case 44: case 45: case 46: case 47:
     case 50: case 51: case 52: case 53: case 54: case 55: case 56:
     case 57: case 58: case 59: case 60: case 61: case 62:
-        func_09AD9508(s);
+        func_09AD9508((UnkObj_A *)s);
         break;
     case 7:
         *(u8 *)(w + 0x39) = 0;
-        func_09AD9508(s);
+        func_09AD9508((UnkObj_A *)s);
         break;
     case 8: case 14: case 20: case 26:
         *(u8 *)(w + 0x39) = 1;
-        func_09AD9508(s);
+        func_09AD9508((UnkObj_A *)s);
         break;
     case 9: case 15: case 21: case 27:
         *(u8 *)(w + 0x39) = 2;
-        func_09AD9508(s);
+        func_09AD9508((UnkObj_A *)s);
         break;
     case 10: case 16: case 22: case 28:
         *(u8 *)(w + 0x39) = 3;
-        func_09AD9508(s);
+        func_09AD9508((UnkObj_A *)s);
         break;
     case 11: case 17: case 23: case 29:
         *(u8 *)(w + 0x39) = 3;
@@ -107,14 +107,14 @@ void func_09D1CD68_em82(UnkObj_A *s, s32 a1, u8 a2) {
         *(u8 *)(w + 0x39) = 1;
         break;
     case 2:
-        func_09AD9508(s);
+        func_09AD9508((UnkObj_A *)s);
         p = func_088DCEBC(D_09A4F0C4, s->unk542);
         if (p == 0) {
             *(s32 *)&s->unk76C = 0x451C4000;
             break;
         }
-        *(char **)((char *)s + 0x2F4) = (char *)p;
-        func_09AB9FC8(s, s->unk542, &v, 0);
+        *(char **)&s->unk2F4 = (char *)p;
+        func_09AB9FC8((UnkObj_A *)s, s->unk542, &v, 0);
         vec_set((Vec *)&s->unk5D0, v.x, v.y, v.z, 1.0f);
         d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0);
         s->unk76C = d;
@@ -133,5 +133,5 @@ void func_09D1CD68_em82(UnkObj_A *s, s32 a1, u8 a2) {
     }
     /* Dead inlined copy: reserves the 0x20 bytes at sp+0x10..0x2F of the original frame. */
     if (0) { d = dist_xz((Vec *)&s->unk200, (Vec *)&s->unk5D0); }
-    func_09AC8690(s, 3, a1, a2);
+    func_09AC8690((UnkObj_A *)s, 3, a1, a2);
 }

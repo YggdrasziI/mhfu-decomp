@@ -9,7 +9,7 @@ typedef int s32;
 typedef signed char s8;
 typedef unsigned char u8;
 
-s32 func_09B44838_game_task(UnkObj_A *self) {
+s32 func_09B44838_game_task(Unk09AC46B0 *self) {
     u8 kind;
 
     switch (self->unk579) {

@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern void func_09D1EC00_em07(UnkObj_A *p);
+extern void func_09D1EC00_em07(Unk09AC46B0 *p);
 
 void func_09D21128_em07(UnkObj_A *p) {
     p->unk4B4 = 5;
@@ -22,7 +22,7 @@ void func_09D21128_em07(UnkObj_A *p) {
         break;
     case 1:
         if (--p->unk414 <= 0) {
-            func_09D1EC00_em07((UnkObj_A *)p);
+            func_09D1EC00_em07((Unk09AC46B0 *)p);
         }
         break;
     }

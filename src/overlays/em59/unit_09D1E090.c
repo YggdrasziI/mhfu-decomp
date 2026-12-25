@@ -32,7 +32,7 @@ extern s32 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern u8 func_09A6EE40(char *, u16);
 
-void func_09D1E090_em59(char *o, char *p) {
+void func_09D1E090_em59(Unk09AC46B0 *o, char *p) {
     s32 first[24];
     s32 other[24];
     s32 i;
@@ -65,10 +65,10 @@ void func_09D1E090_em59(char *o, char *p) {
         }
     }
     if (n > 0) {
-        id = *(s16 *)func_08856884(D_089CC438, first[*(u16 *)(o + 0x322) % n]);
+        id = *(s16 *)func_08856884(D_089CC438, first[o->unk322 % n]);
         delta = -1;
     } else if (m > 0) {
-        id = *(s16 *)func_08856884(D_089CC438, other[*(u16 *)(o + 0x322) % m]);
+        id = *(s16 *)func_08856884(D_089CC438, other[o->unk322 % m]);
         delta = -1;
     } else {
         return;

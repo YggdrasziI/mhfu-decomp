@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B0D3E8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* func_09B0D3E8_game_task: sets the byte at +0x4B4 and the halfwords at
@@ -21,119 +22,79 @@ typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    s32 w004; /* 0x4 */
-    char pad008[0x80 - 0x8];
-    char anim[0xBC - 0x80]; /* 0x80 */
-    u16 flagBC; /* 0xBC */
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x1F4 - 0x1D6];
-    s32 w1F4; /* 0x1F4 */
-    char pad1F8[0x200 - 0x1F8];
-    f32 f200; /* 0x200 */
-    f32 f204; /* 0x204 */
-    f32 f208; /* 0x208 */
-    char pad20C[0x280 - 0x20C];
-    u8 b280; /* 0x280 */
-    char pad281[0x2BA - 0x281];
-    u16 h2BA; /* 0x2BA */
-    char pad2BC[0x35E - 0x2BC];
-    u16 h35E; /* 0x35E */
-    char pad360[0x410 - 0x360];
-    s32 w410; /* 0x410 */
-    s32 timer; /* 0x414 */
-    char pad418[0x4B0 - 0x418];
-    f32 f4B0; /* 0x4B0 */
-    u8 b4B4; /* 0x4B4 */
-    u8 b4B5; /* 0x4B5 */
-    u8 b4B6; /* 0x4B6 */
-    char pad4B7[0x638 - 0x4B7];
-    s32 w638; /* 0x638 */
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Vec D_09BDA8D0_game_task;
 
-void func_09AD8638_game_task(Obj *o);
-void func_09AD8778_game_task(Obj *o, u8 a);
-void func_09AC5520_game_task(Obj *self, s32 id, s32 a2, s32 a3, s32 i);
-void func_09AC9A58_game_task(Obj *o);
-void func_09ACC3A0_game_task(Obj *o);
-void func_09ACD390_game_task(Obj *o, s32 a1, Vec *v, f32 f);
+void func_09AD8638_game_task(Unk09AC46B0 *o);
+void func_09AD8778_game_task(Unk09AC46B0 *o, u8 a);
+void func_09AC5520_game_task(Unk09AC46B0 *self, s32 id, s32 a2, s32 a3, s32 i);
+void func_09AC9A58_game_task(Unk09AC46B0 *o);
+void func_09ACC3A0_game_task(Unk09AC46B0 *o);
+void func_09ACD390_game_task(Unk09AC46B0 *o, s32 a1, Vec *v, f32 f);
 u8 func_08864348(char *, s32, f32);
 u8 func_08864408(char *, s32, f32);
 u8 func_0884FB38(Unk089CC438 *, s32);
 
-void func_09B0D3E8_game_task(Obj *o) {
-    o->b4B4 = 5;
-    o->h35E = 5;
-    o->h2BA = 5;
-    o->w410 &= ~1;
-    o->f4B0 = 1.0f;
-    switch (o->state) {
+void func_09B0D3E8_game_task(Unk09AC46B0 *o) {
+    o->unk4B4 = 5;
+    o->unk35E = 5;
+    o->unk2BA = 5;
+    o->unk410 &= ~1;
+    o->unk4B0 = 1.0f;
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
+        o->unk1D5++;
         func_09AD8638_game_task(o);
-        o->w410 &= ~2;
-        o->b280 = 0;
-        o->w638 &= ~0x8000;
-        o->w004 |= 4;
-        o->timer = 0xCB;
+        o->unk410 &= ~2;
+        o->unk280 = 0;
+        o->unk638 &= ~0x8000;
+        o->unk4 |= 4;
+        o->unk414 = 0xCB;
         break;
     case 1:
-        if (--o->timer <= 0) {
-            o->state++;
-            *(s32 *)&o->f200 = 0x45E74000;
-            o->f204 = 0.0f;
-            *(s32 *)&o->f208 = 0x46002000;
-            o->w1F4 = 0x31C7;
+        if (--o->unk414 <= 0) {
+            o->unk1D5++;
+            *(s32 *)&o->unk200 = 0x45E74000;
+            o->unk204 = 0.0f;
+            *(s32 *)&o->unk208 = 0x46002000;
+            o->unk1F4 = 0x31C7;
             func_09AC5520_game_task(o, 0x3F3, 0, 0, 0);
-            o->w638 |= 0x8000;
-            o->w004 &= ~4;
+            o->unk638 |= 0x8000;
+            o->unk4 &= ~4;
         }
         break;
     case 2:
-        if ((bool)(o->flagBC & 1) != 0) {
+        if ((bool)(o->unkBC & 1) != 0) {
             break;
         }
-        o->state++;
+        o->unk1D5++;
         func_09AC5520_game_task(o, 0x3F3, 0, 0, 0);
         break;
     case 3:
-        if (func_08864348(o->anim, 0, 288.0f)) {
-            o->state++;
+        if (func_08864348((char *)o->unk80, 0, 288.0f)) {
+            o->unk1D5++;
             func_09AC5520_game_task(o, 0x401, 0, 0, 0);
         }
         break;
     case 4:
-        if ((bool)(o->flagBC & 1) != 0) {
+        if ((bool)(o->unkBC & 1) != 0) {
             break;
         }
-        o->state++;
+        o->unk1D5++;
         func_09AC5520_game_task(o, 0x41B, 4, 0, 0);
         break;
     case 5:
-        if ((bool)(o->flagBC & 1) != 0) {
+        if ((bool)(o->unkBC & 1) != 0) {
             break;
         }
-        o->state++;
+        o->unk1D5++;
         func_09AC5520_game_task(o, 0x3F3, 4, 0, 0);
         break;
     case 6:
-        if (func_08864348(o->anim, 0, 288.0f)) {
-            o->state++;
+        if (func_08864348((char *)o->unk80, 0, 288.0f)) {
+            o->unk1D5++;
             func_09AC5520_game_task(o, 0x413, 4, 0, 0);
             func_09AD8778_game_task(o, 2);
             func_09ACC3A0_game_task(o);
@@ -141,20 +102,20 @@ void func_09B0D3E8_game_task(Obj *o) {
         break;
     case 7:
         func_09ACD390_game_task(o, 0xF, &D_09BDA8D0_game_task, 1.0f);
-        if ((bool)(o->flagBC & 1) != 0) {
+        if ((bool)(o->unkBC & 1) != 0) {
             break;
         }
-        o->state++;
+        o->unk1D5++;
         func_09AC5520_game_task(o, 0x414, 0, 0, 0);
         break;
     case 8:
         if (func_0884FB38(D_089CC438, 0x165) == 1) {
-            o->state++;
-            o->w410 |= 1;
-            o->b4B6 = 2;
+            o->unk1D5++;
+            o->unk410 |= 1;
+            o->unk4B6 = 2;
             func_09AC9A58_game_task(o);
             o->vfunc_88(0, 7, 4);
-            o->state = 2;
+            o->unk1D5 = 2;
         }
         break;
     }

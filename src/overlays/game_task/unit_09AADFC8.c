@@ -26,7 +26,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C31790(Unk09D19760 *);
 extern void func_09C56ED8(Obj *);
 
-void func_09AADFC8_game_task(char *ent) {
+void func_09AADFC8_game_task(Unk09AC46B0 *ent) {
     Obj *o;
     Unk09D19760 *g;
 
@@ -34,7 +34,7 @@ void func_09AADFC8_game_task(char *ent) {
         o = func_09C31790(D_09D19760);
         if (o != 0) {
             func_09C56ED8(o);
-            o->ent = ent;
+            o->ent = (char *)ent;
             g = D_09D19760;
             o->prev = 0;
             o->next = 0;

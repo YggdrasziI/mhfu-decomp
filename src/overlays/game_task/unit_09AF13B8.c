@@ -69,7 +69,7 @@ static inline void step(State *p, s32 i, u8 *st, Step **tbls) {
     }
 }
 
-void func_09AF13B8_game_task(UnkObj_A *self, s32 i) {
+void func_09AF13B8_game_task(Unk09AC46B0 *self, s32 i) {
     State *p = (State *)(self->unk790);
     /*     u8 *st = (u8 *)((char *)(i * 2) + (s32)p + 0x56);p->st[i][0], written so that the index comes first in the addu */
     u8 *st = (u8 *)((char *)(i * 2) + (s32)p + 0x56);

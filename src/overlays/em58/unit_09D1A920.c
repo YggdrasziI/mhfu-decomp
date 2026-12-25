@@ -12,12 +12,12 @@ typedef float f32;
 
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09D1A920_em58(char *obj, s32 id, u8 arg)
+void func_09D1A920_em58(Unk09AC46B0 *obj, s32 id, u8 arg)
 {
-    *(f32 *)(obj + 0x4B0) = 1.0f;
+    obj->unk4B0 = 1.0f;
     switch ((u16)id) {
     case 9:
-        *(u8 *)(obj + 0x2B8) = 0;
+        obj->unk2B8 = 0;
         break;
     }
     func_09AC8690((UnkObj_A *)obj, 3, id, arg);

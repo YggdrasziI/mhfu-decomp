@@ -19,7 +19,7 @@ extern void func_09ACD390_game_task(char *, s32, Vec *, f32);
 
 /* func_09B327F0_game_task: picks an offset vector and an id from arg1 and
  * forwards them to func_09ACD390_game_task with the factor 1.6. */
-void func_09B327F0_game_task(UnkObj_A *p, u8 a1) {
+void func_09B327F0_game_task(Unk09AC46B0 *p, u8 a1) {
     Vec v;
     s16 id;
 

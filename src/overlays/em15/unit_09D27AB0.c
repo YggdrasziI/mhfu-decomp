@@ -2,9 +2,11 @@
  * Bounds (hypothesis): one function, func_09D27AB0_em15.
  * Same code as func_09D21650_em07 (src/overlays/em07/unit_09D21650.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 /* func_09D27AB0_em15 (em07.ovl, ULES01213) */
 typedef unsigned char u8;
 
-int func_09D27AB0_em15(char *p, u8 v) {
-    return *(u8 *)(p + 0x7E1) != v;
+int func_09D27AB0_em15(Unk09AC46B0 *p, u8 v) {
+    return *(u8 *)((char *)p + 0x7E1) != v;
 }

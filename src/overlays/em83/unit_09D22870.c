@@ -15,16 +15,16 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E8D0_em83(UnkObj_A *, s32);
-extern void func_09D1E958_em83(UnkObj_A *self, u8 mode, u8 flag);
+extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
+extern void func_09D1E958_em83(Unk09AC46B0 *self, u8 mode, u8 flag);
 
-void func_09D22870_em83(UnkObj_A *self) {
+void func_09D22870_em83(Unk09AC46B0 *self) {
     self->unk4C0 = 2;
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;
         self->unk410 &= ~2;
-        func_09AC5228(self, 100, 0, 0);
+        func_09AC5228((UnkObj_A *)self, 100, 0, 0);
         func_09D1E958_em83(self, 4, 0);
         break;
     case 1:

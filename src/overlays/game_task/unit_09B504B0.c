@@ -3,22 +3,23 @@
  * Bounds (hypothesis): one function, func_09B504B0_game_task, and its jump
  * table jtbl_09C0F640_game_task (8 words) in .rodata.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 
-extern void func_09B4E810_game_task(char *);
-extern void func_09B4E878_game_task(char *);
-extern void func_09B4F5F0_game_task(char *);
-extern void func_09B4FB78_game_task(char *);
-extern void func_09B4FCB8_game_task(char *);
-extern void func_09B4FFB8_game_task(char *);
-extern void func_09B50038_game_task(char *);
-extern void func_09B501B0_game_task(char *);
+extern void func_09B4E810_game_task(Unk09AC46B0 *);
+extern void func_09B4E878_game_task(Unk09AC46B0 *);
+extern void func_09B4F5F0_game_task(Unk09AC46B0 *);
+extern void func_09B4FB78_game_task(Unk09AC46B0 *);
+extern void func_09B4FCB8_game_task(Unk09AC46B0 *);
+extern void func_09B4FFB8_game_task(Unk09AC46B0 *);
+extern void func_09B50038_game_task(Unk09AC46B0 *);
+extern void func_09B501B0_game_task(Unk09AC46B0 *);
 
-void func_09B504B0_game_task(char *p) {
-    *(u8 *)(p + 0x7CC) = 0;
-    *(u8 *)(p + 0x7CA) = 0;
-    switch (*(u8 *)(p + 0x298)) {
+void func_09B504B0_game_task(Unk09AC46B0 *p) {
+    *(u8 *)((char *)p + 0x7CC) = 0;
+    *(u8 *)((char *)p + 0x7CA) = 0;
+    switch (p->unk298) {
     case 0:
         func_09B4E810_game_task(p);
         break;

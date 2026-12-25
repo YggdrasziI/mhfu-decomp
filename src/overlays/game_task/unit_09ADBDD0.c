@@ -19,10 +19,10 @@ extern void func_09ADA340_game_task(UnkObj_A *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
 /* func_09ADBDD0_game_task (game_task.ovl, ULES01213) */
-void func_09ADBDD0_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
+void func_09ADBDD0_game_task(Unk09AC46B0 *arg0, s32 arg1, s32 arg2, u8 arg3) {
     f32 b;
 
-    if (*(u8 *)(arg0 + 0x6DB) != 0) {
+    if (arg0->unk6DB != 0) {
         func_09AD0FA8_game_task((UnkObj_A *)arg0);
     }
     switch ((u16)arg1) {
@@ -59,6 +59,6 @@ void func_09ADBDD0_game_task(char *arg0, s32 arg1, s32 arg2, u8 arg3) {
     case 6:
         break;
     }
-    *(f32 *)(arg0 + 0x4B0) = 1.0f;
+    arg0->unk4B0 = 1.0f;
     func_09AC8690_game_task((UnkObj_A *)arg0, arg1, arg2, arg3);
 }

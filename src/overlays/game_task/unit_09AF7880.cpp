@@ -24,63 +24,27 @@ typedef struct Vec {
     f32 x, y, z, w;
 } Vec;
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C();
-    virtual void vfunc_70();
-    virtual void vfunc_74();
-    virtual void vfunc_78();
-    virtual void vfunc_7C();
-    virtual void vfunc_80();
-    virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-};
-
 extern "C" {
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern void func_09AD37F8_game_task(VObj *o, s16 n);
-extern s32 func_09AC76C8_game_task(VObj *o, char *other);
-extern s32 func_09AC9640_game_task(VObj *o, u8 flag);
+extern void func_09AD37F8_game_task(Unk09AC46B0 *o, s16 n);
+extern s32 func_09AC76C8_game_task(Unk09AC46B0 *o, char *other);
+extern s32 func_09AC9640_game_task(Unk09AC46B0 *o, u8 flag);
 extern void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
-extern s32 func_09AC7908_game_task(VObj *p, s32 *out);
-extern u8 func_08865CB8(VObj *, s32, s32);
-extern void func_09AD3B10_game_task(VObj *p, s32 a1);
-extern void func_09AC9A20_game_task(VObj *p);
-extern void func_09AC9A58_game_task(VObj *p);
-extern void func_09ACC558_game_task(VObj *p);
-extern void func_09AD8550_game_task(VObj *p);
+extern s32 func_09AC7908_game_task(Unk09AC46B0 *p, s32 *out);
+extern u8 func_08865CB8(Unk09AC46B0 *, s32, s32);
+extern void func_09AD3B10_game_task(Unk09AC46B0 *p, s32 a1);
+extern void func_09AC9A20_game_task(Unk09AC46B0 *p);
+extern void func_09AC9A58_game_task(Unk09AC46B0 *p);
+extern void func_09ACC558_game_task(Unk09AC46B0 *p);
+extern void func_09AD8550_game_task(Unk09AC46B0 *p);
 extern s32 func_09AB34A0_game_task(Unk09C121B0 *list, char *item);
-extern void func_09AD8278_game_task(VObj *p);
-extern void func_09AD8248_game_task(VObj *p);
-extern void func_09AF7EF0_game_task(VObj *p);
-void func_09AF7880_game_task(VObj *o);
+extern void func_09AD8278_game_task(Unk09AC46B0 *p);
+extern void func_09AD8248_game_task(Unk09AC46B0 *p);
+extern void func_09AF7EF0_game_task(Unk09AC46B0 *p);
+void func_09AF7880_game_task(Unk09AC46B0 *o);
 }
 
 static inline bool is_plain(u16 id) {
@@ -128,7 +92,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void func_09AF7880_game_task(VObj *o) {
+void func_09AF7880_game_task(Unk09AC46B0 *o) {
     UnkObj_A *b = (UnkObj_A *)o;
     char *p = b->unk790;
     s32 r;

@@ -13,7 +13,7 @@ typedef float f32;
 
 extern f32 *D_09BE04E0_game_task[];
 
-s32 func_09B16D80_game_task(UnkObj_A *self) {
+s32 func_09B16D80_game_task(Unk09AC46B0 *self) {
     f32 *t;
     char *sub;
     s32 r;

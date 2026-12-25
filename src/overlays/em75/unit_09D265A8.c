@@ -9,15 +9,15 @@ typedef signed int s32;
 typedef unsigned int u32;
 
 extern void func_08865A64(UnkObj_A *, s32);
-extern void func_09D26158_em75(UnkObj_A *, s16, s32);
+extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 
-void func_09D265A8_em75(UnkObj_A *self) {
+void func_09D265A8_em75(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5++;
         self->unk410 &= ~2;
         self->unk414 = 60;
-        func_08865A64(self, 0x20000);
+        func_08865A64((UnkObj_A *)self, 0x20000);
         break;
     case 1:
         if (self->unk414 > 0) {
@@ -25,7 +25,7 @@ void func_09D265A8_em75(UnkObj_A *self) {
         }
         if (self->unk414 <= 0 && self->unk6DB != 0) {
             self->unk1D5++;
-            func_09D26158_em75(self, 0, 0);
+            func_09D26158_em75((Unk09AC46B0 *)(UnkObj_A *)self, 0, 0);
         }
         break;
     }

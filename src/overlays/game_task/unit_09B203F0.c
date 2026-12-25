@@ -20,7 +20,7 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09B65300_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 extern void func_09ACD460_game_task(UnkObj_A *arg0, void *arg1);
-extern void func_09B27728_game_task(UnkObj_A *);
+extern void func_09B27728_game_task(Unk09AC46B0 *);
 
 static inline void vec_dist(Vec *a, Vec *b, f32 *pr) {
     asm {
@@ -34,7 +34,7 @@ static inline void vec_dist(Vec *a, Vec *b, f32 *pr) {
     }
 }
 
-void func_09B203F0_game_task(UnkObj_A *p, s32 mode, s32 flag) {
+void func_09B203F0_game_task(Unk09AC46B0 *p, s32 mode, s32 flag) {
     u16 d;
     Vec v;
     Vec *a;
@@ -98,14 +98,14 @@ void func_09B203F0_game_task(UnkObj_A *p, s32 mode, s32 flag) {
             }
         }
         if ((p->unk1E8 == 0x42 || p->unk1E8 == 0x49) &&
-            p->unk50A == 1 && *(u16 *)((char *)p + 0x50C) == 0) {
+            p->unk50A == 1 && p->unk50C == 0) {
             pr = &r;
             a = (Vec *)&p->unk200;
             b = (Vec *)&p->unk5D0;
             vec_dist(a, b, pr);
             if (r < 200.0f ||
                 --p->unk414 <= 0) {
-                func_09B27728_game_task((UnkObj_A *)p);
+                func_09B27728_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
             }
         } else {
             func_09ACD460_game_task((UnkObj_A *)p, &v);
@@ -115,7 +115,7 @@ void func_09B203F0_game_task(UnkObj_A *p, s32 mode, s32 flag) {
             p->unk76C -= v.z;
             if (p->unk76C <= 0.0f) {
                 (p->unk1D5)++;
-                func_09B27728_game_task((UnkObj_A *)p);
+                func_09B27728_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
             }
         }
         break;

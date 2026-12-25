@@ -17,16 +17,16 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
+extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E64(UnkObj_A *);
-extern void func_09D1E8D0_em83(UnkObj_A *, s32);
+extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
 extern void func_09AD10A0(UnkObj_A *, char *);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D28618_em83(UnkObj_A *, s32);
+extern void func_09D28618_em83(Unk09AC46B0 *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -61,19 +61,19 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D210A0_em83(UnkObj_A *o) {
+void func_09D210A0_em83(Unk09AC46B0 *o) {
     char *p = o->unk790;
     u8 st = o->unk1D5;
 
     switch (st) {
     case 0:
-        func_09D1E958_em83((UnkObj_A *)o, 4, 0);
+        func_09D1E958_em83(o, 4, 0);
         func_09AC5228((UnkObj_A *)o, 0x67, 0, 0);
         o->unk1D5 += 1;
         o->unk1D7 = 0;
         o->unk410 &= ~2;
-        *(s32 *)((char *)o + 0x240) = 0;
-        *(s32 *)((char *)o + 0x244) = 0;
+        *(s32 *)&o->unk240 = 0;
+        *(s32 *)&o->unk244 = 0;
         func_08865E64((UnkObj_A *)o);
         if (o->unk248 <= 50.0f) {
             o->unk248 = 50.0f;
@@ -84,7 +84,7 @@ void func_09D210A0_em83(UnkObj_A *o) {
             --o->unk414 <= 0) {
             if (--*(u8 *)(p + 0x7) <= 0) {
                 o->unk1D5 += 1;
-                func_09D1E8D0_em83((UnkObj_A *)o, 0);
+                func_09D1E8D0_em83(o, 0);
             } else {
                 o->unk50E -= 1;
                 o->unk50E &= 3;
@@ -99,7 +99,7 @@ void func_09D210A0_em83(UnkObj_A *o) {
         *(s32 *)(p + 0x24) = o->unk1F4;
         *(s32 *)(p + 0x28) = 0;
         func_09AC8CF8((UnkObj_A *)o, p + 0x20);
-        func_09D28618_em83((UnkObj_A *)o, 1);
+        func_09D28618_em83(o, 1);
         break;
     }
 }

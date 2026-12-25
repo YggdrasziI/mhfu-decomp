@@ -21,11 +21,11 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s32);
 extern void func_09C6F5E8(Vec *, s32, f32);
 
-void func_09B5AD80_game_task(UnkObj_A *p, s32 k, u8 type, f32 scale) {
+void func_09B5AD80_game_task(Unk09AC46B0 *p, s32 k, u8 type, f32 scale) {
     Vec v;
 
-    if (func_08865BAC(p)) {
-        func_08865F24(p, &v, k);
+    if (func_08865BAC((UnkObj_A *)p)) {
+        func_08865F24((UnkObj_A *)p, &v, k);
         v.y = p->unk2CC;
         func_09C6F5E8(&v, type, scale * p->unk220);
     }

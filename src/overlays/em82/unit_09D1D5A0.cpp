@@ -20,18 +20,18 @@ extern "C" {
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 void func_09D1D140_em82(UnkObj_A *o);
 
-void func_09D1D5A0_em82(UnkObj_A *obj) {
+void func_09D1D5A0_em82(Unk09AC46B0 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;
         obj->unk280 = 0;
         obj->unk410 &= ~2;
-        func_09AC5228(obj, 1, 0, 0);
+        func_09AC5228((UnkObj_A *)obj, 1, 0, 0);
         break;
     case 1:
         if (obj->unk6DB && (bool) (obj->unkBC & 1) == 0) {
             obj->unk1D5++;
-            func_09D1D140_em82(obj);
+            func_09D1D140_em82((UnkObj_A *)obj);
         }
         break;
     }

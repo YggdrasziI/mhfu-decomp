@@ -7,12 +7,12 @@
 /* func_09D1DEC8_em33 (em33.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09D1DD98_em33(UnkObj_A *p);
+extern void func_09D1DD98_em33(Unk09AC46B0 *p);
 
-void func_09D1DEC8_em33(char *p) {
-    switch (*(u8 *)(p + 0x299)) {
+void func_09D1DEC8_em33(Unk09AC46B0 *p) {
+    switch (p->unk299) {
     case 0x10:
-        func_09D1DD98_em33((UnkObj_A *)p);
+        func_09D1DD98_em33(p);
         break;
     }
 }

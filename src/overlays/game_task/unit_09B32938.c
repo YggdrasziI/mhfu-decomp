@@ -17,7 +17,7 @@ typedef struct Key {
 
 extern Key *D_09BF4568_game_task[];
 
-u8 func_09B32938_game_task(UnkObj_A *p) {
+u8 func_09B32938_game_task(Unk09AC46B0 *p) {
     Key *k;
     char *s;
     f32 t;

@@ -33,9 +33,9 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
-extern void func_09D1DFA8_em59(UnkObj_A *);
+extern void func_09D1DFA8_em59(Unk09AC46B0 *);
 
-void func_09D1FCA8_em59(UnkObj_A *p) {
+void func_09D1FCA8_em59(Unk09AC46B0 *p) {
     char *q = p->unk790;
     f32 d;
     f32 v;
@@ -50,8 +50,8 @@ void func_09D1FCA8_em59(UnkObj_A *p) {
         p->unk410 &= ~2;
         p->unk1F0 = 0;
         p->unk1F8 = 0;
-        func_09AC5228(p, 0x12, 0, 0);
-        func_08865E40(p);
+        func_09AC5228((UnkObj_A *)p, 0x12, 0, 0);
+        func_08865E40((UnkObj_A *)p);
         *(s32 *)&p->unk244 = 0xC1200000;
         *(u8 *)(q + 0x10) = 0;
         *(s32 *)(q + 0x30) = 0;
@@ -70,25 +70,25 @@ void func_09D1FCA8_em59(UnkObj_A *p) {
         break;
     case 1:
         *(s32 *)(q + 0x34) = p->unk1F4;
-        func_09AC8CF8(p, q + 0x30);
+        func_09AC8CF8((UnkObj_A *)p, q + 0x30);
         if (p->unk244 < -10.0f) {
             p->unk244 += 0.75f;
         }
         if (p->unk2CC + 500.0f * p->unk224 > p->unk204) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x11, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x11, 0, 0);
             p->unk204 = p->unk2CC;
             p->unk1F0 = 0;
             p->unk1F8 = 0;
             p->unk280 = 0;
-            func_08812F90(D_089CBBE4, 1, p);
+            func_08812F90(D_089CBBE4, 1, (UnkObj_A *)p);
         }
         break;
     case 2:
         if ((bool)(p->unkBC & 1) == 0) {
             p->unk1D5 += 1;
             if (p->unk299 == 0x1D) {
-                ((Obj *)p)->vfunc_88(0, 0x23, 1);
+                ((Obj *)(UnkObj_A *)p)->vfunc_88(0, 0x23, 1);
             } else {
                 func_09D1DFA8_em59(p);
             }
@@ -96,7 +96,7 @@ void func_09D1FCA8_em59(UnkObj_A *p) {
         break;
     case 3:
         if (p->unk6DB != 0) {
-            ((Obj *)p)->vfunc_88(0, 0x23, 1);
+            ((Obj *)(UnkObj_A *)p)->vfunc_88(0, 0x23, 1);
         }
         break;
     }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B05E68_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B05E68_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
@@ -27,13 +28,13 @@ typedef struct Track {
 extern Track D_09C12550_game_task;
 extern Track D_09C12590_game_task;
 
-static inline void step(char *o, Track *s, f32 k) {
-    *(s32 *)(o + 0x1F0) += (s16)(s->d[0] * (k / s->len));
-    *(s32 *)(o + 0x1F4) += (s16)(s->d[1] * (k / s->len));
-    *(s32 *)(o + 0x1F8) += (s16)(s->d[2] * (k / s->len));
+static inline void step(Unk09AC46B0 *o, Track *s, f32 k) {
+    o->unk1F0 += (s16)(s->d[0] * (k / s->len));
+    o->unk1F4 += (s16)(s->d[1] * (k / s->len));
+    o->unk1F8 += (s16)(s->d[2] * (k / s->len));
 }
 
-void func_09B05E68_game_task(char *o, s8 sel) {
+void func_09B05E68_game_task(Unk09AC46B0 *o, s8 sel) {
     Track *s;
     Key *keys;
     f32 r;

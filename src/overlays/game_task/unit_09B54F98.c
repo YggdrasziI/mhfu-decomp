@@ -91,7 +91,7 @@ extern void func_09ABAEF0_game_task(UnkObj_A *);
 extern u8 func_09B66F70_game_task(Unk09C18FD0 *, u8, u8, u8);
 extern void func_09B646B0_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 extern void func_09AD7A08_game_task(UnkObj_A *, void *, s32);
-extern void func_09B52478_game_task(UnkObj_A *);
+extern void func_09B52478_game_task(Unk09AC46B0 *);
 
 static inline void mtx_rot(Mtx *m, Vec *r) {
     mtx_identity(m);
@@ -191,7 +191,7 @@ void func_09B54F98_game_task(char *p) {
         }
         F(0x1D5, u8)++;
         F(0x4B6, u8) = 0;
-        func_09B52478_game_task((UnkObj_A *)p);
+        func_09B52478_game_task((Unk09AC46B0 *)p);
         break;
     }
 }

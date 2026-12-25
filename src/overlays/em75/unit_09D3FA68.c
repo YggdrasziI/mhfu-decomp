@@ -1,6 +1,7 @@
 /* unit_09D3FA68: module em75 (ULES01213)
  * Bounds (hypothesis): one function, func_09D3FA68_em75.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef signed char s8;
@@ -26,7 +27,7 @@ extern F32 D_09D62F2C_em75;
 extern F32 D_09D62F30_em75;
 extern Key *D_09D62F34_em75;
 
-void func_09D3FA68_em75(void *a0, s8 a1) {
+void func_09D3FA68_em75(Unk09AC46B0 *a0, s8 a1) {
     Key *k;
 
     D_09D62F34_em75 = D_09D5AD38_em75[a1];

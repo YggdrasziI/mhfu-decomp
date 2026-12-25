@@ -1,6 +1,7 @@
 /* unit_09D1ABC0: module em17 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1ABC0_em17.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -8,21 +9,21 @@ typedef unsigned char u8;
 
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern void func_09D1ACB0_em17(char *p, s16 a1, s16 a2, u8 *e);
-extern void func_09D1ADD0_em17(char *p, s16 a1, s16 a2, u8 *e);
+extern void func_09D1ACB0_em17(Unk09AC46B0 *p, s16 a1, s16 a2, u8 *e);
+extern void func_09D1ADD0_em17(Unk09AC46B0 *p, s16 a1, s16 a2, u8 *e);
 
-void func_09D1ABC0_em17(char *a0, s16 a1) {
+void func_09D1ABC0_em17(Unk09AC46B0 *a0, s16 a1) {
     s32 n;
     u8 *p;
     s32 i;
     u8 *e;
 
-    n = (u8)func_08862748(*(char **)(a0 + 0x50), a1);
-    p = func_08862768(*(char **)(a0 + 0x50), a1, 0);
+    n = (u8)func_08862748(((char *)a0->unk50), a1);
+    p = func_08862768(((char *)a0->unk50), a1, 0);
     for (i = 0; i < n; i++, p++) {
-        e = *(u8 **)(a0 + 0x58) + *p * 16;
-        e[3] = *(u8 *)(a0 + 0x230);
-        switch (*(u8 *)(a0 + 0x1E8)) {
+        e = ((u8 *)a0->unk58) + *p * 16;
+        e[3] = a0->unk230;
+        switch (a0->unk1E8) {
         case 0x11:
         case 0x2F:
             func_09D1ACB0_em17(a0, a1, i, e);

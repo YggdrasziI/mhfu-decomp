@@ -7,9 +7,9 @@
 /* func_09D283E8_em83 (em83.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09D278C0_em83(UnkObj_A *p);
+extern void func_09D278C0_em83(Unk09AC46B0 *p);
 
-void func_09D283E8_em83(UnkObj_A *p) {
+void func_09D283E8_em83(Unk09AC46B0 *p) {
     switch (p->unk299) {
     case 0x10:
         func_09D278C0_em83(p);

@@ -4,5 +4,5 @@
  */
 #include "unk_objects.h"
 
-void func_09ADF8A0_game_task(UnkObj_A *arg0) {
+void func_09ADF8A0_game_task(Unk09AC46B0 *arg0) {
 }

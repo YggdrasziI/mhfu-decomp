@@ -10,8 +10,8 @@ typedef unsigned char u8;
 
 extern void func_09D27FB0_em20(UnkObj_A *p);
 extern void func_09D28578_em20(UnkObj_A *p);
-extern void func_09D28A30_em20(UnkObj_A *p);
-extern void func_09D28C68_em20(UnkObj_A *p);
+extern void func_09D28A30_em20(Unk09AC46B0 *p);
+extern void func_09D28C68_em20(Unk09AC46B0 *p);
 
 void func_09D27F28_em20(char *p) {
     switch (*(u8 *)(p + 0x299)) {
@@ -22,10 +22,10 @@ void func_09D27F28_em20(char *p) {
         func_09D28578_em20((UnkObj_A *)p);
         break;
     case 4:
-        func_09D28A30_em20((UnkObj_A *)p);
+        func_09D28A30_em20((Unk09AC46B0 *)p);
         break;
     case 5:
-        func_09D28C68_em20((UnkObj_A *)p);
+        func_09D28C68_em20((Unk09AC46B0 *)p);
         break;
     }
 }

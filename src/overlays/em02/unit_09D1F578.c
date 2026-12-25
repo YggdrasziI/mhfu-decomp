@@ -31,7 +31,7 @@ extern float D_09D2A028_em02[];
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, float *);
 
-void func_09D1F578_em02(UnkObj_A *arg0) {
+void func_09D1F578_em02(Unk09AC46B0 *arg0) {
     Ent e;
     Vec pos;
     char *p;
@@ -121,7 +121,7 @@ void func_09D1F578_em02(UnkObj_A *arg0) {
         e.v18 = arg0->unk29A;
         e.v1A = 1;
         e.v1C = 0;
-        func_08865F24(arg0, &pos, t[0]);
+        func_08865F24((UnkObj_A *)arg0, &pos, t[0]);
         pos.y = arg0->unk2CC;
         e.kind = 2;
         e.count = t[1];

@@ -11,16 +11,16 @@ typedef float f32;
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09ACB610(UnkObj_A *o, s32 a1, s32 a2, s32 a3);
 
-void func_09D2EA18_em54(char *o, s32 frame, u32 idx, s32 kind) {
-    char *sub = o + 0x790;
+void func_09D2EA18_em54(Unk09AC46B0 *o, s32 frame, u32 idx, s32 kind) {
+    char *sub = o->unk790;
     s32 base = 0;
     f32 t = frame;
-    f32 speed = *(f32 *)(o + 0x4B0);
+    f32 speed = o->unk4B0;
 
     if (speed != 1.0f && t == 2.0f) {
         t *= speed;
     }
-    if (func_08864348(t, o + 0x80, 0)) {
+    if (func_08864348(t, o->unk80, 0)) {
         if (*(u8 *)(sub + 7) == 1) {
             switch (kind) {
             case 0x1A:

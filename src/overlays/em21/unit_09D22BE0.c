@@ -15,7 +15,7 @@ typedef unsigned char u8;
 
 extern void func_09D1E460_em21(UnkObj_A *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E3D8_em21(UnkObj_A *self);
+extern void func_09D1E3D8_em21(Unk09AC46B0 *self);
 
 void func_09D22BE0_em21(UnkObj_A *self) {
     switch (self->unk1D5) {
@@ -28,7 +28,7 @@ void func_09D22BE0_em21(UnkObj_A *self) {
     case 1:
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             self->unk1D5 += 1;
-            func_09D1E3D8_em21(self);
+            func_09D1E3D8_em21((Unk09AC46B0 *)self);
         }
         break;
     }

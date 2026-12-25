@@ -76,7 +76,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-s32 func_09D1E308_em83(UnkObj_A *p, Vec3 *out) {
+s32 func_09D1E308_em83(Unk09AC46B0 *p, Vec3 *out) {
     Vec3 *v;
     Vec pt;
     f32 d[4];
@@ -86,7 +86,7 @@ s32 func_09D1E308_em83(UnkObj_A *p, Vec3 *out) {
     u8 idx;
     Vec3 *e;
 
-    v = func_09AD1D08(p, *(s32 *)((char *)D_09BB89B0[p->unk1E8].unk158 + 8));
+    v = func_09AD1D08((UnkObj_A *)p, *(s32 *)((char *)D_09BB89B0[p->unk1E8].unk158 + 8));
     if (v == 0) {
         k = 0;
         out->x = 1000.0f;

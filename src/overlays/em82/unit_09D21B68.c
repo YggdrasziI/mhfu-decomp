@@ -21,7 +21,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1D148_em82(UnkObj_A *, u8);
+extern void func_09D1D148_em82(Unk09AC46B0 *, u8);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -41,7 +41,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void func_09D21B68_em82(UnkObj_A *p) {
+void func_09D21B68_em82(Unk09AC46B0 *p) {
     char *s = p->unk790;
     f32 d;
 
@@ -63,7 +63,7 @@ void func_09D21B68_em82(UnkObj_A *p) {
         if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
             p->unk1D5 += 1;
             func_08865E40((UnkObj_A *)p);
-            func_09D1D148_em82((UnkObj_A *)p, 0);
+            func_09D1D148_em82((Unk09AC46B0 *)(UnkObj_A *)p, 0);
         }
         break;
     }

@@ -4,6 +4,7 @@
  * angle around X, Y and Z) and copies its 3x3 part into part 2 of the model
  * at +0x80. Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -96,13 +97,13 @@ static inline void rot_z(float *m, float ang) {
 
 extern Unk089CC438 *D_089CC438;
 
-void func_09B50638_game_task(char *p) {
+void func_09B50638_game_task(Unk09AC46B0 *p) {
     float m[16] __attribute__((aligned(16)));
     char *q;
     f32 a;
 
     mtx_identity(m);
-    q = func_0886421C(p + 0x80, 2);
+    q = func_0886421C(p->unk80, 2);
     m[12] = *(f32 *)(q + 0x180);
     m[13] = *(f32 *)(q + 0x184);
     m[14] = *(f32 *)(q + 0x188);

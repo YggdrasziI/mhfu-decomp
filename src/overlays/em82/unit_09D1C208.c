@@ -6,16 +6,16 @@
 
 typedef unsigned char u8;
 
-void func_09D1D1B8_em82(UnkObj_A *obj);
-void func_09D1EDE8_em82(UnkObj_A *obj);
-void func_09D1F430_em82(UnkObj_A *obj);
-void func_09D22830_em82(UnkObj_A *obj);
-void func_09D25D08_em82(UnkObj_A *obj);
-void func_09D275C8_em82(UnkObj_A *obj);
-void func_09D27FC8_em82(UnkObj_A *obj);
-void func_09D29818_em82(UnkObj_A *obj);
+void func_09D1D1B8_em82(Unk09AC46B0 *obj);
+void func_09D1EDE8_em82(Unk09AC46B0 *obj);
+void func_09D1F430_em82(Unk09AC46B0 *obj);
+void func_09D22830_em82(Unk09AC46B0 *obj);
+void func_09D25D08_em82(Unk09AC46B0 *obj);
+void func_09D275C8_em82(Unk09AC46B0 *obj);
+void func_09D27FC8_em82(Unk09AC46B0 *obj);
+void func_09D29818_em82(Unk09AC46B0 *obj);
 
-void func_09D1C208_em82(UnkObj_A *obj) {
+void func_09D1C208_em82(Unk09AC46B0 *obj) {
     obj->unk460 = obj->unk298;
     obj->unk461 = obj->unk299;
     switch (obj->unk298) {

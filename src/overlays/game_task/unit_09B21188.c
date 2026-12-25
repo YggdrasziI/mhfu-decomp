@@ -7,14 +7,14 @@
 typedef unsigned char u8;
 typedef int s32;
 
-void func_09B1FEA8_game_task(UnkObj_A *obj, s32 a);
-void func_09B201A0_game_task(UnkObj_A *obj, s32 a);
-void func_09B203F0_game_task(UnkObj_A *obj, s32 a, s32 b);
-void func_09B206F8_game_task(UnkObj_A *obj, s32 a);
-void func_09B209F8_game_task(UnkObj_A *obj, s32 a);
-void func_09B20CF0_game_task(UnkObj_A *obj, s32 a);
+void func_09B1FEA8_game_task(Unk09AC46B0 *obj, s32 a);
+void func_09B201A0_game_task(Unk09AC46B0 *obj, s32 a);
+void func_09B203F0_game_task(Unk09AC46B0 *obj, s32 a, s32 b);
+void func_09B206F8_game_task(Unk09AC46B0 *obj, s32 a);
+void func_09B209F8_game_task(Unk09AC46B0 *obj, s32 a);
+void func_09B20CF0_game_task(Unk09AC46B0 *obj, s32 a);
 
-void func_09B21188_game_task(UnkObj_A *obj)
+void func_09B21188_game_task(Unk09AC46B0 *obj)
 {
     obj->unk460 = obj->unk298;
     obj->unk461 = obj->unk299;

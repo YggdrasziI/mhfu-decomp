@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE6678_game_task.
  */
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
@@ -62,19 +63,19 @@ static inline void rot_y(Mtx *m, float ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09AE6678_game_task(char *a0) {
-    char *p = *(char **)(a0 + 0x190);
+void func_09AE6678_game_task(Unk09AC46B0 *a0) {
+    char *p = ((char *)a0->unk190);
 
     func_088606D0(p + 0x5590, 1.0f, 1.0f, 1.0f);
     func_088606D0(p + 0x57E0, 1.0f, 1.0f, 1.0f);
     func_088606D0(p + 0x5A30, 1.0f, 1.0f, 1.0f);
     func_088606D0(p + 0x2500, 1.0f, 1.0f, 1.0f);
-    rot_x((Mtx *)(p + 0x56E0), ANG(*(u16 *)(a0 + 0x7EE)));
-    rot_x((Mtx *)(p + 0x5930), ANG(*(u16 *)(a0 + 0x7F2)));
-    rot_x((Mtx *)(p + 0x5B80), ANG(*(u16 *)(a0 + 0x7F6)));
-    rot_x((Mtx *)(p + 0x2650), ANG(*(u16 *)(a0 + 0x7FA)));
-    rot_y((Mtx *)(p + 0x56E0), ANG(*(u16 *)(a0 + 0x7F0)));
-    rot_y((Mtx *)(p + 0x5930), ANG(*(u16 *)(a0 + 0x7F4)));
-    rot_y((Mtx *)(p + 0x5B80), ANG(*(u16 *)(a0 + 0x7F8)));
-    rot_y((Mtx *)(p + 0x2650), ANG(*(u16 *)(a0 + 0x7FC)));
+    rot_x((Mtx *)(p + 0x56E0), ANG(*(u16 *)((char *)a0 + 0x7EE)));
+    rot_x((Mtx *)(p + 0x5930), ANG(*(u16 *)((char *)a0 + 0x7F2)));
+    rot_x((Mtx *)(p + 0x5B80), ANG(*(u16 *)((char *)a0 + 0x7F6)));
+    rot_x((Mtx *)(p + 0x2650), ANG(*(u16 *)((char *)a0 + 0x7FA)));
+    rot_y((Mtx *)(p + 0x56E0), ANG(*(u16 *)((char *)a0 + 0x7F0)));
+    rot_y((Mtx *)(p + 0x5930), ANG(*(u16 *)((char *)a0 + 0x7F4)));
+    rot_y((Mtx *)(p + 0x5B80), ANG(*(u16 *)((char *)a0 + 0x7F8)));
+    rot_y((Mtx *)(p + 0x2650), ANG(*(u16 *)((char *)a0 + 0x7FC)));
 }

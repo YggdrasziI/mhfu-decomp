@@ -14,14 +14,14 @@ typedef float f32;
 extern u8 func_09B31D38_game_task(UnkObj_A *p);
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
 
-static inline u8 flag20(char *p) {
-    return (*(s32 *)(p + 0x638) & 0x20) != 0;
+static inline u8 flag20(Unk09AC46B0 *p) {
+    return (p->unk638 & 0x20) != 0;
 }
 
-void func_09B320E0_game_task(char *p) {
-    char *q = p + 0x790;
+void func_09B320E0_game_task(Unk09AC46B0 *p) {
+    char *q = p->unk790;
     s16 max;
-    u8 type = *(u8 *)(p + 0x1E8);
+    u8 type = p->unk1E8;
 
     switch (type) {
     case 0x35:
@@ -45,7 +45,7 @@ void func_09B320E0_game_task(char *p) {
         switch (*(s8 *)(q + 0x5F)) {
         case 0:
             if (func_09B31D38_game_task((UnkObj_A *)p) == 1) {
-                func_09C9BAF0(p, 0x18, 1.0f);
+                func_09C9BAF0((char *)p, 0x18, 1.0f);
             }
             (*(s8 *)(q + 0x5F))++;
         case 1:

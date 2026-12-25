@@ -1,6 +1,7 @@
 /* unit_09D29870: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D29870_em54.
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 
 /* Scripted sequence: state machine on the byte at +0x1D5 (states 0 to 9,
@@ -22,45 +23,18 @@ typedef struct Sub {
     u8 b49; /* 0x49 */
 } Sub;
 
-typedef struct Obj {
-    char pad000[0x80];
-    char sub80[0xBC - 0x80]; /* 0x80 */
-    u16 hBC; /* 0xBC */
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x1F0 - 0x1D6];
-    s32 ang[3]; /* 0x1F0 */
-    char pad1FC[0x200 - 0x1FC];
-    Vec pos; /* 0x200 */
-    char pad210[0x240 - 0x210];
-    Vec vel; /* 0x240 */
-    char pad250[0x280 - 0x250];
-    u8 b280; /* 0x280 */
-    char pad281[0x35E - 0x281];
-    s16 h35E; /* 0x35E */
-    char pad360[0x410 - 0x360];
-    s32 flags410; /* 0x410 */
-    s32 timer; /* 0x414 */
-    char pad418[0x4B4 - 0x418];
-    u8 b4B4; /* 0x4B4 */
-    char pad4B5[0x5D0 - 0x4B5];
-    Vec tgt; /* 0x5D0 */
-    char pad5E0[0x790 - 0x5E0];
-    Sub sub790; /* 0x790 */
-} Obj;
-
 extern Unk089CC438 *D_089CC438;
 
-extern void func_09AD8638(Obj *);
-extern void func_09AC5228(Obj *, s32, s32, s32);
-extern void func_08865E40(Obj *);
-extern void func_09AC8CF8(Obj *, s32 *);
+extern void func_09AD8638(UnkObj_A *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
+extern void func_08865E40(UnkObj_A *);
+extern void func_09AC8CF8(UnkObj_A *, s32 *);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D211F8_em54(Obj *, s32, s32);
-extern void func_08865E64(Obj *);
-extern u16 func_09AC8AF0(Obj *, Vec *, Vec *);
-extern void func_09D208F0_em54(Obj *, u8);
-extern u8 func_09D20B80_em54(Obj *);
+extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
+extern void func_08865E64(UnkObj_A *);
+extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
+extern void func_09D208F0_em54(Unk09AC46B0 *, u8);
+extern u8 func_09D20B80_em54(Unk09AC46B0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -95,129 +69,129 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D29870_em54(Obj *o) {
+void func_09D29870_em54(Unk09AC46B0 *o) {
     f32 d;
-    Sub *s = &o->sub790;
+    Sub *s = (Sub *)o->unk790;
 
-    o->b4B4 = 5;
-    o->h35E = 5;
-    switch (o->state) {
+    o->unk4B4 = 5;
+    o->unk35E = 5;
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        func_09AD8638(o);
-        o->flags410 &= ~2;
-        o->b280 = 2;
-        func_09AC5228(o, 0xC, 0, 0);
+        o->unk1D5++;
+        func_09AD8638((UnkObj_A *)o);
+        o->unk410 &= ~2;
+        o->unk280 = 2;
+        func_09AC5228((UnkObj_A *)o, 0xC, 0, 0);
         s->b49 = 0;
-        func_08865E40(o);
-        o->vel.z = 80.0f;
-        o->pos.x = 7146.0f;
-        o->pos.y = 2000.0f;
-        o->pos.z = 11034.0f;
-        o->ang[1] = 0x5800;
-        o->tgt.x = 9740.0f;
-        o->tgt.y = 2000.0f;
-        o->tgt.z = 9360.0f;
-        o->timer = 0xB4;
+        func_08865E40((UnkObj_A *)o);
+        o->unk248 = 80.0f;
+        o->unk200 = 7146.0f;
+        o->unk204 = 2000.0f;
+        o->unk208 = 11034.0f;
+        o->unk1F4 = 0x5800;
+        o->unk5D0 = 9740.0f;
+        o->unk5D4 = 2000.0f;
+        o->unk5D8 = 9360.0f;
+        o->unk414 = 0xB4;
         break;
     case 1:
-        if (--o->timer <= 0) {
-            o->state++;
-            o->timer = 0x12C;
+        if (--o->unk414 <= 0) {
+            o->unk1D5++;
+            o->unk414 = 0x12C;
         }
         break;
     case 2:
-        func_09AC8CF8(o, o->ang);
-        d = dist_xz(&o->pos, &o->tgt);
-        if (--o->timer <= 0 || d <= 100.0f) {
-            o->state++;
-            o->pos.x = 9740.0f;
-            o->pos.y = 2000.0f;
-            o->pos.z = 9360.0f;
-            o->ang[1] = 0x3000;
-            o->tgt.x = 13806.0f;
-            o->tgt.y = 2000.0f;
-            o->tgt.z = 11045.0f;
-            o->timer = 0x12C;
+        func_09AC8CF8((UnkObj_A *)o, (s32 *)&o->unk1F0);
+        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        if (--o->unk414 <= 0 || d <= 100.0f) {
+            o->unk1D5++;
+            o->unk200 = 9740.0f;
+            o->unk204 = 2000.0f;
+            o->unk208 = 9360.0f;
+            o->unk1F4 = 0x3000;
+            o->unk5D0 = 13806.0f;
+            o->unk5D4 = 2000.0f;
+            o->unk5D8 = 11045.0f;
+            o->unk414 = 0x12C;
         }
         break;
     case 3:
-        func_09AC8CF8(o, o->ang);
-        d = dist_xz(&o->pos, &o->tgt);
-        if (--o->timer <= 0 || d <= 100.0f) {
-            o->state++;
-            func_09AC5228(o, 0xB, 0, 0);
-            o->pos.x = 13917.0f;
-            o->pos.y = 2000.0f;
-            o->pos.z = 10375.0f;
-            o->ang[1] = 0xB000;
-            func_08865E40(o);
-            o->vel.y = -10.0f;
+        func_09AC8CF8((UnkObj_A *)o, (s32 *)&o->unk1F0);
+        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        if (--o->unk414 <= 0 || d <= 100.0f) {
+            o->unk1D5++;
+            func_09AC5228((UnkObj_A *)o, 0xB, 0, 0);
+            o->unk200 = 13917.0f;
+            o->unk204 = 2000.0f;
+            o->unk208 = 10375.0f;
+            o->unk1F4 = 0xB000;
+            func_08865E40((UnkObj_A *)o);
+            o->unk244 = -10.0f;
         }
         break;
     case 4:
-        func_09AC8CF8(o, o->ang);
-        if (o->pos.y <= 500.0f) {
-            o->state++;
-            func_09AC5228(o, 0xB, 0, 0);
-            o->pos.x = 13917.0f;
-            o->pos.y = 2000.0f;
-            o->pos.z = 10375.0f;
-            o->ang[1] = 0xB000;
-            func_08865E40(o);
-            o->vel.y = -10.0f;
+        func_09AC8CF8((UnkObj_A *)o, (s32 *)&o->unk1F0);
+        if (o->unk204 <= 500.0f) {
+            o->unk1D5++;
+            func_09AC5228((UnkObj_A *)o, 0xB, 0, 0);
+            o->unk200 = 13917.0f;
+            o->unk204 = 2000.0f;
+            o->unk208 = 10375.0f;
+            o->unk1F4 = 0xB000;
+            func_08865E40((UnkObj_A *)o);
+            o->unk244 = -10.0f;
         }
         break;
     case 5:
-        func_09AC8CF8(o, o->ang);
-        if (o->pos.y <= 500.0f) {
-            o->state++;
-            func_09AC5228(o, 0xD, 0, 0);
+        func_09AC8CF8((UnkObj_A *)o, (s32 *)&o->unk1F0);
+        if (o->unk204 <= 500.0f) {
+            o->unk1D5++;
+            func_09AC5228((UnkObj_A *)o, 0xD, 0, 0);
             func_09D208F0_em54(o, 1);
-            o->pos.x = 13690.0f;
-            o->pos.y = 200.0f;
-            o->pos.z = 10845.0f;
-            o->ang[1] = 0xB000;
+            o->unk200 = 13690.0f;
+            o->unk204 = 200.0f;
+            o->unk208 = 10845.0f;
+            o->unk1F4 = 0xB000;
         }
         break;
     case 6:
         func_09D20B80_em54(o);
-        if ((s32)((o->hBC & 1) != 0) == 0) {
-            o->state++;
-            o->vel.x = 0.0f;
-            o->vel.y = 0.0f;
-            func_08865E64(o);
-            o->vel.z = 80.0f;
-            func_09AC5228(o, 0xC, 0, 0);
-            o->ang[1] = 0xA400;
-            o->tgt.x = 8488.0f;
-            o->tgt.y = 200.0f;
-            o->tgt.z = 9339.0f;
-            o->ang[1] = func_09AC8AF0(o, &o->pos, &o->tgt);
-            o->timer = 0x12C;
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5++;
+            o->unk240 = 0.0f;
+            o->unk244 = 0.0f;
+            func_08865E64((UnkObj_A *)o);
+            o->unk248 = 80.0f;
+            func_09AC5228((UnkObj_A *)o, 0xC, 0, 0);
+            o->unk1F4 = 0xA400;
+            o->unk5D0 = 8488.0f;
+            o->unk5D4 = 200.0f;
+            o->unk5D8 = 9339.0f;
+            o->unk1F4 = func_09AC8AF0((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
+            o->unk414 = 0x12C;
         }
         break;
     case 7:
-        func_09AC8CF8(o, o->ang);
-        d = dist_xz(&o->pos, &o->tgt);
-        if (--o->timer <= 0 || d <= 100.0f) {
-            o->state++;
-            func_09AC5228(o, 0xE, 0, 0);
+        func_09AC8CF8((UnkObj_A *)o, (s32 *)&o->unk1F0);
+        d = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+        if (--o->unk414 <= 0 || d <= 100.0f) {
+            o->unk1D5++;
+            func_09AC5228((UnkObj_A *)o, 0xE, 0, 0);
             func_09D208F0_em54(o, 2);
         }
         break;
     case 8:
         func_09D20B80_em54(o);
-        if ((s32)((o->hBC & 1) != 0) == 0) {
-            o->state++;
-            func_09AC5228(o, 0xB, 0, 0);
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5++;
+            func_09AC5228((UnkObj_A *)o, 0xB, 0, 0);
         }
         break;
     case 9:
         if (func_0884FB38(D_089CC438, 0x148) == 1) {
-            o->b4B4 = 0;
-            o->h35E = 0;
-            func_09D211F8_em54(o, 0, 0);
+            o->unk4B4 = 0;
+            o->unk35E = 0;
+            func_09D211F8_em54((UnkObj_A *)o, 0, 0);
         }
         break;
     }

@@ -26,25 +26,25 @@ extern void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 extern void func_09AC73B0(UnkObj_A *p, s32 a1);
 extern void func_09ACD390(f32, UnkObj_A *, s32, Vec *);
 
-void func_09D29410_em54(UnkObj_A *p) {
+void func_09D29410_em54(Unk09AC46B0 *p) {
     Vec v;
     u8 st;
 
-    func_09AD8708(p, 0);
+    func_09AD8708((UnkObj_A *)p, 0);
     st = p->unk1D5;
     switch (st) {
     case 0:
         p->unk1D5 = st + 1;
         p->unk410 &= ~2;
-        func_09AC5228(p, 0x61, 0, 0);
-        func_09AC73B0(p, 1);
-        func_09ACC480(p);
-        func_09AD86F8(p);
+        func_09AC5228((UnkObj_A *)p, 0x61, 0, 0);
+        func_09AC73B0((UnkObj_A *)p, 1);
+        func_09ACC480((UnkObj_A *)p);
+        func_09AD86F8((UnkObj_A *)p);
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_0886AD58(D_08A62C7C, p);
+            func_0886AD58(D_08A62C7C, (UnkObj_A *)p);
         }
         break;
     case 2:
@@ -53,5 +53,5 @@ void func_09D29410_em54(UnkObj_A *p) {
     v.x = 0.0f;
     v.y = 10.0f;
     v.z = 140.0f;
-    func_09ACD390(1.6f, p, 0x22, &v);
+    func_09ACD390(1.6f, (UnkObj_A *)p, 0x22, &v);
 }

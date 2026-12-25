@@ -24,18 +24,6 @@ typedef struct Vec3 {
 } Vec3;
 
 /* Placeholder class; only the virtual method at vtable +0x88 is used. */
-struct Obj {
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(s32 a, s32 b, s32 c);
-};
-
 #include "unk_records.h"
 
 extern "C" {
@@ -94,7 +82,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09D2E5D8_em01(UnkObj_A *p) {
+extern "C" void func_09D2E5D8_em01(Unk09AC46B0 *p) {
     char *tbl;
     Vec3 *v;
     Vec target;
@@ -108,16 +96,16 @@ extern "C" void func_09D2E5D8_em01(UnkObj_A *p) {
 
     tbl = (char *)D_09BB89B0[p->unk1E8].unk158;
     if (p->unk542 == 0xFF) {
-        ((Obj *)(char *)p)->v88(2, 6, 1);
+        ((Unk09AC46B0 *)(char *)p)->vfunc_88(2, 6, 1);
         return;
     }
-    v = func_09AD1D08(p, *(s32 *)(tbl + 8));
+    v = func_09AD1D08((UnkObj_A *)p, *(s32 *)(tbl + 8));
     if (v == 0) {
         p->unk5D0 = 1000.0f;
         p->unk5D4 = 0.0f;
         p->unk5D8 = 1000.0f;
     } else {
-        func_09AB9FC8(p, p->unk542, &target, 0);
+        func_09AB9FC8((UnkObj_A *)p, p->unk542, &target, 0);
         for (i = 0; i < 4; i++) {
             vec_set(&pt, v[i].x, v[i].y, v[i].z, 0.0f);
             d[i] = dist_xz(&target, &pt);

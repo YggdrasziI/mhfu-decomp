@@ -19,7 +19,7 @@ typedef struct Sub {
 
 extern void func_08865E40(UnkObj_A *);
 
-void func_09D2EC88_em01(UnkObj_A *o, u8 a1) {
+void func_09D2EC88_em01(Unk09AC46B0 *o, u8 a1) {
     Sub *s = (Sub *)o->unk790;
 
     s->b64 = 0;
@@ -78,5 +78,5 @@ void func_09D2EC88_em01(UnkObj_A *o, u8 a1) {
         s->h68 = 0x2C;
         break;
     }
-    func_08865E40(o);
+    func_08865E40((UnkObj_A *)o);
 }

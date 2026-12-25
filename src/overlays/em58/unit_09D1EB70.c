@@ -15,8 +15,8 @@ typedef signed int s32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09ABAEF0(UnkObj_A *);
-extern void func_09D1B748_em58(UnkObj_A *p);
-extern void func_09D1B788_em58(UnkObj_A *p);
+extern void func_09D1B748_em58(Unk09AC46B0 *p);
+extern void func_09D1B788_em58(Unk09AC46B0 *p);
 
 void func_09D1EB70_em58(UnkObj_A *p, s32 a1) {
     switch (p->unk1D5) {
@@ -35,9 +35,9 @@ void func_09D1EB70_em58(UnkObj_A *p, s32 a1) {
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             (p->unk1D5)++;
             if (a1 == 0) {
-                func_09D1B788_em58(p);
+                func_09D1B788_em58((Unk09AC46B0 *)p);
             } else {
-                func_09D1B748_em58(p);
+                func_09D1B748_em58((Unk09AC46B0 *)p);
             }
         }
         break;

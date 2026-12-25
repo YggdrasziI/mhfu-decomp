@@ -16,9 +16,9 @@ typedef float f32;
 extern u16 D_09CE5008[];
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
-extern s32 func_09B32228_game_task(UnkObj_A *p);
+extern s32 func_09B32228_game_task(Unk09AC46B0 *p);
 extern u8 func_09AD7708_game_task(UnkObj_A *p, u16 arg1);
-extern u8 func_09B31C18_game_task(UnkObj_A *p, u16 kind);
+extern u8 func_09B31C18_game_task(Unk09AC46B0 *p, u16 kind);
 
 static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
@@ -27,7 +27,7 @@ static inline s32 func_test(u16 id) {
     return D_09CE5008[id] == 0;
 }
 
-void func_09B438D0_game_task(UnkObj_A *p, s16 mode) {
+void func_09B438D0_game_task(Unk09AC46B0 *p, s16 mode) {
     char *s = p->unk790;
     s32 n;
     u8 *list;
@@ -54,7 +54,7 @@ void func_09B438D0_game_task(UnkObj_A *p, s16 mode) {
                     }
                     break;
                 case 5:
-                    if (func_09AD7708_game_task(p, 2) == 1) {
+                    if (func_09AD7708_game_task((UnkObj_A *)p, 2) == 1) {
                         e[3] = 0;
                     }
                     break;

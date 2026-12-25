@@ -37,8 +37,8 @@ extern void func_09AD4F08(UnkObj_A *);
 extern void func_09AD4F18(UnkObj_A *);
 extern void func_09AD8778(UnkObj_A *, s32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
-extern void func_09D1DFA8_em59(UnkObj_A *);
-extern void func_09D25310_em59(UnkObj_A *p, s32 k, u8 type, f32 scale);
+extern void func_09D1DFA8_em59(Unk09AC46B0 *);
+extern void func_09D25310_em59(Unk09AC46B0 *p, s32 k, u8 type, f32 scale);
 
 static inline void rot_yp(f32 *pa, Vec *v) {
     asm {
@@ -65,7 +65,7 @@ static inline void rot_y(Vec *v, f32 a) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D1E7A0_em59(UnkObj_A *p, u8 kind) {
+void func_09D1E7A0_em59(Unk09AC46B0 *p, u8 kind) {
     Vec pos;
     Vec off;
 
@@ -91,7 +91,7 @@ void func_09D1E7A0_em59(UnkObj_A *p, u8 kind) {
     case 1:
         if (func_08864348(p->unk80, 0, 36.0f)) {
             if (kind != 1) {
-                func_09D25310_em59((UnkObj_A *)p, 0x29, 0x14, 4.0f);
+                func_09D25310_em59(p, 0x29, 0x14, 4.0f);
             } else {
                 if (func_08865BAC((UnkObj_A *)p)) {
                     off.x = 0.0f;
@@ -120,7 +120,7 @@ void func_09D1E7A0_em59(UnkObj_A *p, u8 kind) {
                 }
                 func_09AC7378((UnkObj_A *)p, 0);
                 func_09AC73B0((UnkObj_A *)p, 0);
-                func_09D1DFA8_em59((UnkObj_A *)p);
+                func_09D1DFA8_em59((Unk09AC46B0 *)(UnkObj_A *)p);
             } else {
                 func_09AC5228((UnkObj_A *)p, 0x31, 0, 0);
             }

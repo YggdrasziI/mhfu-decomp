@@ -55,7 +55,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D28DC0_em54(UnkObj_A *p) {
+void func_09D28DC0_em54(Unk09AC46B0 *p) {
     f32 d;
 
     p->unk4B4 = 5;

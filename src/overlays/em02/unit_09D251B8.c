@@ -13,11 +13,11 @@ typedef float f32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(char *, s32, f32);
-extern void func_09D1F000_em02(UnkObj_A *p, s32 idx);
-extern void func_09D1F928_em02(UnkObj_A *p, s32 a1, s32 a2);
-extern void func_09D1F998_em02(UnkObj_A *p, s32 a1, s32 a2);
+extern void func_09D1F000_em02(Unk09AC46B0 *p, s32 idx);
+extern void func_09D1F928_em02(Unk09AC46B0 *p, s32 a1, s32 a2);
+extern void func_09D1F998_em02(Unk09AC46B0 *p, s32 a1, s32 a2);
 
-void func_09D251B8_em02(UnkObj_A *p) {
+void func_09D251B8_em02(Unk09AC46B0 *p) {
     p->unk4B4 = 5;
     p->unk35E = 5;
     switch (p->unk1D5) {
@@ -25,12 +25,12 @@ void func_09D251B8_em02(UnkObj_A *p) {
         p->unk1D5 += 1;
         ((char *)p)[0x280] = 2;
         p->unk410 &= ~2;
-        func_09AC5228(p, 0x1F, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0x1F, 0, 0);
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x10, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x10, 0, 0);
         }
         break;
     case 2:
@@ -40,7 +40,7 @@ void func_09D251B8_em02(UnkObj_A *p) {
         }
         if (func_08864348(p->unk80, 0, 76.0f)) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0xA, 0xA, 0x1E);
+            func_09AC5228((UnkObj_A *)p, 0xA, 0xA, 0x1E);
         }
         break;
     case 3:

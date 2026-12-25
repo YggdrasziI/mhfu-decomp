@@ -10,10 +10,10 @@ typedef unsigned short u16;
 
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
-extern void func_09D1E850_em83(UnkObj_A *, s32);
+extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
+extern void func_09D1E850_em83(Unk09AC46B0 *, s32);
 
-void func_09D1FDB8_em83(UnkObj_A *p, u8 mode) {
+void func_09D1FDB8_em83(Unk09AC46B0 *p, u8 mode) {
     s32 done = 0;
 
     switch (p->unk1D5) {
@@ -22,21 +22,21 @@ void func_09D1FDB8_em83(UnkObj_A *p, u8 mode) {
         func_09D1E958_em83(p, 0, 0);
         p->unk410 &= ~2;
         if (mode != 2 && mode != 1) {
-            func_09AC5228(p, 0x79, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x79, 0, 0);
         } else {
-            func_09AC5228(p, 0x7B, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x7B, 0, 0);
         }
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
             p->unk280 = 1;
-            func_09AC5228(p, 0x7A, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x7A, 0, 0);
         }
         break;
     case 2:
         if (mode == 2) {
-            if ((u8)func_09AD9A10(p, 0x80, 0) == 1) {
+            if ((u8)func_09AD9A10((UnkObj_A *)p, 0x80, 0) == 1) {
                 done = 1;
             }
         } else if ((s32)((p->unkBC & 1) != 0) == 0) {
@@ -45,13 +45,13 @@ void func_09D1FDB8_em83(UnkObj_A *p, u8 mode) {
         if (done == 1) {
             p->unk1D5 += 1;
             p->unk280 = 0;
-            func_09AC5228(p, 0x7C, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x7C, 0, 0);
         }
         break;
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1E850_em83(p, 0);
+            func_09D1E850_em83((Unk09AC46B0 *)(UnkObj_A *)p, 0);
         }
         break;
     }

@@ -13,7 +13,7 @@ extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09A90138_game_task(UnkObj_A *p, s32 flag) {
+void func_09A90138_game_task(Unk09A652A0 *p, s32 flag) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;

@@ -13,23 +13,23 @@ extern u8 func_08864408(f32, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D211F8_em54(UnkObj_A *, s32, s32);
 
-static inline u8 in_frames(UnkObj_A *p, f32 lo, f32 hi) {
+static inline u8 in_frames(Unk09AC46B0 *p, f32 lo, f32 hi) {
     if ((u8)func_08864408(lo, p->unk80, 0) != 0 && (u8)func_08864408(hi, p->unk80, 0) == 0) {
         return 1;
     }
     return 0;
 }
 
-void func_09D27028_em54(UnkObj_A *p, s32 side) {
+void func_09D27028_em54(Unk09AC46B0 *p, s32 side) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 1;
         p->unk410 &= ~2;
         if (side == 0) {
-            func_09AC5228(p, 0x39, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x39, 0, 0);
         } else {
-            func_09AC5228(p, 0x3A, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x3A, 0, 0);
         }
         break;
     case 1:
@@ -42,7 +42,7 @@ void func_09D27028_em54(UnkObj_A *p, s32 side) {
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D211F8_em54(p, 0, 0);
+            func_09D211F8_em54((UnkObj_A *)p, 0, 0);
         }
         break;
     }

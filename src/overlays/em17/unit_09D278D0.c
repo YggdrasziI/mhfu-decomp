@@ -11,7 +11,7 @@ typedef float f32;
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09ACB610(UnkObj_A *o, s32 a1, s32 a2, s32 a3);
 
-void func_09D278D0_em17(UnkObj_A *o, s32 frame, u32 idx, s32 kind) {
+void func_09D278D0_em17(Unk09AC46B0 *o, s32 frame, u32 idx, s32 kind) {
     char *sub = o->unk790;
     s32 base = 0;
     f32 t = frame;
@@ -30,7 +30,7 @@ void func_09D278D0_em17(UnkObj_A *o, s32 frame, u32 idx, s32 kind) {
             base = 0x35;
         }
         if (skip == 0) {
-            func_09ACB610(o, idx + base, kind, 0);
+            func_09ACB610((UnkObj_A *)o, idx + base, kind, 0);
         }
     }
 }

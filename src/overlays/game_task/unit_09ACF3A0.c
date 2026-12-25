@@ -16,7 +16,7 @@ typedef float f32;
 extern Unk09A4F060 *D_09A4F060;
 
 extern u16 func_088C77D8(Unk09A4F060 *, s32);
-extern void func_09AC89F0_game_task(UnkObj_A *self, s32 a, s32 b, s32 c);
+extern void func_09AC89F0_game_task(Unk09AC46B0 *self, s32 a, s32 b, s32 c);
 
 void func_09ACF3A0_game_task(UnkObj_A *self) {
     s8 i;
@@ -53,7 +53,7 @@ void func_09ACF3A0_game_task(UnkObj_A *self) {
                     self->unk29A = func_088C77D8(D_09A4F060, *(u8 *)(q + 0x726) & 0xF);
                     self->unk414 = *(s16 *)(p + 0x720);
                     self->unk322 = *(u16 *)(p + 0x722);
-                    func_09AC89F0_game_task(self, self->unk298, self->unk299, 0);
+                    func_09AC89F0_game_task((Unk09AC46B0 *)self, self->unk298, self->unk299, 0);
                 }
             }
         }

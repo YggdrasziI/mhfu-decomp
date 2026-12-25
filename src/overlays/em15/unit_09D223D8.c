@@ -18,7 +18,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E40(UnkObj_A *);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1EC70_em15(UnkObj_A *);
+extern void func_09D1EC70_em15(Unk09AC46B0 *);
 
 void func_09D223D8_em15(UnkObj_A *p) {
     char *q = p->unk790;
@@ -41,7 +41,7 @@ void func_09D223D8_em15(UnkObj_A *p) {
         if (--p->unk414 <= 0 || p->unk204 > 3000.0f + p->unk5D4) {
             p->unk1D5 += 1;
             func_08865E40((UnkObj_A *)p);
-            func_09D1EC70_em15((UnkObj_A *)p);
+            func_09D1EC70_em15((Unk09AC46B0 *)p);
         }
         break;
     }

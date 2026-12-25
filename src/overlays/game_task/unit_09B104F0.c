@@ -13,27 +13,27 @@ typedef unsigned char u8;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9A10_game_task(UnkObj_A *, s32, u8);
-extern void func_09B0FF10_game_task(UnkObj_A *);
+extern void func_09B0FF10_game_task(Unk09AC46B0 *);
 
-void func_09B104F0_game_task(UnkObj_A *o) {
+void func_09B104F0_game_task(Unk09AC46B0 *o) {
     s32 n;
 
     switch (o->unk1D5) {
     case 0:
         o->unk280 = 0;
         o->unk1D5 += 1;
-        func_09AC5228_game_task(o, 9, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)o, 9, 0, 0);
         break;
     case 1:
         if (o->unk637 != 0) {
-            if (func_09AD9A10_game_task(o, 0x40, 1) == 1) {
-                func_09B0FF10_game_task(o);
+            if (func_09AD9A10_game_task((UnkObj_A *)o, 0x40, 1) == 1) {
+                func_09B0FF10_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
             }
         } else {
             n = o->unk414 - 1;
             o->unk414 = n;
             if (n <= 0) {
-                func_09B0FF10_game_task(o);
+                func_09B0FF10_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
             }
         }
         break;

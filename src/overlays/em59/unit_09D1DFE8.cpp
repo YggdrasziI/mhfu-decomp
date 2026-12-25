@@ -27,20 +27,20 @@ struct Obj {
 };
 
 extern "C" {
-void func_09D1DFE8_em59(UnkObj_A *p, u8 kind) {
+void func_09D1DFE8_em59(Unk09AC46B0 *p, u8 kind) {
     p->unk410 &= ~2;
     p->unk4B5 = 1;
     p->unk4B0 = 1.0f;
     p->unk280 = 2;
     switch (kind) {
     case 0:
-        ((Obj *)p)->vfunc_88(2, 2, 0);
+        ((Obj *)(UnkObj_A *)p)->vfunc_88(2, 2, 0);
         break;
     case 1:
-        ((Obj *)p)->vfunc_88(2, 15, 0);
+        ((Obj *)(UnkObj_A *)p)->vfunc_88(2, 15, 0);
         break;
     case 2:
-        ((Obj *)p)->vfunc_88(2, 3, 0);
+        ((Obj *)(UnkObj_A *)p)->vfunc_88(2, 3, 0);
         break;
     }
 }

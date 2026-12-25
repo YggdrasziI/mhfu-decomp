@@ -10,15 +10,15 @@ typedef unsigned char u8;
 
 extern void func_08865E40(UnkObj_A *);
 
-void func_09B328D0_game_task(char *p, u8 mode) {
+void func_09B328D0_game_task(Unk09AC46B0 *p, u8 mode) {
     char *s;
 
-    *(u8 *)(p + 0x7D8) = 0;
-    *(u8 *)(p + 0x7D9) = 0;
-    *(u8 *)(p + 0x7DA) = 0;
-    *(u8 *)(p + 0x7DB) = mode;
-    s = p + 0x790;
-    switch (*(u8 *)(p + 0x7DB)) {
+    *(u8 *)((char *)p + 0x7D8) = 0;
+    *(u8 *)((char *)p + 0x7D9) = 0;
+    *(u8 *)((char *)p + 0x7DA) = 0;
+    *(u8 *)((char *)p + 0x7DB) = mode;
+    s = p->unk790;
+    switch (*(u8 *)((char *)p + 0x7DB)) {
     case 0:
         *(u8 *)(s + 0x49) = 1;
         *(s16 *)(s + 0x46) = 0;

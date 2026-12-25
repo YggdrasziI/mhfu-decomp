@@ -4,27 +4,27 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09D21AB0_em14(UnkObj_A *);
-extern void func_09D21B90_em14(UnkObj_A *);
-extern void func_09D21C20_em14(UnkObj_A *);
-extern void func_09D21D30_em14(UnkObj_A *);
-extern void func_09D21DD0_em14(UnkObj_A *);
-extern void func_09D21F60_em14(UnkObj_A *);
-extern void func_09D22010_em14(UnkObj_A *);
-extern void func_09D22108_em14(UnkObj_A *);
-extern void func_09D22220_em14(UnkObj_A *);
-extern void func_09D22350_em14(UnkObj_A *);
-extern void func_09D22478_em14(UnkObj_A *);
-extern void func_09D22508_em14(UnkObj_A *);
-extern void func_09D22688_em14(UnkObj_A *);
-extern void func_09D228D0_em14(UnkObj_A *);
-extern void func_09D22990_em14(UnkObj_A *);
-extern void func_09D22BC8_em14(UnkObj_A *, u8);
-extern void func_09D22D28_em14(UnkObj_A *);
-extern void func_09D22DD0_em14(UnkObj_A *);
-extern void func_09D22F60_em14(UnkObj_A *);
+extern void func_09D21AB0_em14(Unk09AC46B0 *);
+extern void func_09D21B90_em14(Unk09AC46B0 *);
+extern void func_09D21C20_em14(Unk09AC46B0 *);
+extern void func_09D21D30_em14(Unk09AC46B0 *);
+extern void func_09D21DD0_em14(Unk09AC46B0 *);
+extern void func_09D21F60_em14(Unk09AC46B0 *);
+extern void func_09D22010_em14(Unk09AC46B0 *);
+extern void func_09D22108_em14(Unk09AC46B0 *);
+extern void func_09D22220_em14(Unk09AC46B0 *);
+extern void func_09D22350_em14(Unk09AC46B0 *);
+extern void func_09D22478_em14(Unk09AC46B0 *);
+extern void func_09D22508_em14(Unk09AC46B0 *);
+extern void func_09D22688_em14(Unk09AC46B0 *);
+extern void func_09D228D0_em14(Unk09AC46B0 *);
+extern void func_09D22990_em14(Unk09AC46B0 *);
+extern void func_09D22BC8_em14(Unk09AC46B0 *, u8);
+extern void func_09D22D28_em14(Unk09AC46B0 *);
+extern void func_09D22DD0_em14(Unk09AC46B0 *);
+extern void func_09D22F60_em14(Unk09AC46B0 *);
 
-void func_09D266D8_em14(UnkObj_A *p) {
+void func_09D266D8_em14(Unk09AC46B0 *p) {
     switch (p->unk299) {
     case 0:
         func_09D21AB0_em14(p);

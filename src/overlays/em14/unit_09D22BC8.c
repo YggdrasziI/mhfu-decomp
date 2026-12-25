@@ -12,9 +12,9 @@ extern s8 D_09D2A850_em14[];
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864408(char *, s32, f32);
-extern void func_09D1FAB0_em14(UnkObj_A *);
+extern void func_09D1FAB0_em14(Unk09AC46B0 *);
 
-void func_09D22BC8_em14(UnkObj_A *p, u8 idx) {
+void func_09D22BC8_em14(Unk09AC46B0 *p, u8 idx) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
@@ -50,7 +50,7 @@ void func_09D22BC8_em14(UnkObj_A *p, u8 idx) {
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
             p->unk523 = 0;
-            func_09D1FAB0_em14((UnkObj_A *)p);
+            func_09D1FAB0_em14((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

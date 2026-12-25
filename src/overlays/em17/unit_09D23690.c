@@ -12,9 +12,9 @@ extern u8 func_08864348(char *, s32, f32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
-extern void func_09D1E7B8_em17(UnkObj_A *);
+extern void func_09D1E7B8_em17(Unk09AC46B0 *);
 
-void func_09D23690_em17(UnkObj_A *p) {
+void func_09D23690_em17(Unk09AC46B0 *p) {
     char *sub = p->unk790;
 
     switch (p->unk1D5) {
@@ -22,8 +22,8 @@ void func_09D23690_em17(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228(p, 0x77, 0, 0);
-        func_08865E40(p);
+        func_09AC5228((UnkObj_A *)p, 0x77, 0, 0);
+        func_08865E40((UnkObj_A *)p);
     case 1:
         if (func_08864348(p->unk80, 0, 70.0f)) {
             p->unk1D5 += 1;
@@ -37,25 +37,25 @@ void func_09D23690_em17(UnkObj_A *p) {
         }
         break;
     case 2:
-        func_09AC8DE0(p, sub + 0x40);
+        func_09AC8DE0((UnkObj_A *)p, sub + 0x40);
         if (!(p->unk244 > 0.0f)) {
             p->unk254 = -3.38f * 5.0f;
             if (p->unk244 < -100.0f) {
                 p->unk244 = -100.0f;
             }
             if (p->unk204 <= p->unk2CC + 100.0f * p->unk224) {
-                func_09AC5228(p, 0x7A, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0x7A, 0, 0);
                 p->unk280 = 0;
                 p->unk204 = p->unk2CC;
                 p->unk1D5 += 1;
-                func_08865E40(p);
+                func_08865E40((UnkObj_A *)p);
             }
         }
         break;
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1E7B8_em17(p);
+            func_09D1E7B8_em17((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

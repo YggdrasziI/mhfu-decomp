@@ -51,7 +51,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D2D5C0_em01(UnkObj_A *p, s32 a1, u8 a2) {
+void func_09D2D5C0_em01(Unk09AC46B0 *p, s32 a1, u8 a2) {
     f32 rate;
 
     p->unk280 = 0;
@@ -59,7 +59,7 @@ void func_09D2D5C0_em01(UnkObj_A *p, s32 a1, u8 a2) {
     switch ((u16)a1) {
     case 0:
     case 2:
-        rate = func_09AD84C0(p);
+        rate = func_09AD84C0((UnkObj_A *)p);
         if (p->unk2E4 < (s16)(p->unk41E * rate)) {
             a1 = 6;
             goto state6;
@@ -71,7 +71,7 @@ void func_09D2D5C0_em01(UnkObj_A *p, s32 a1, u8 a2) {
         if ((u16)a1 == 2) {
             a1 = 0;
         }
-        func_09AD9860(p, 1000.0f, 500.0f, 0);
+        func_09AD9860((UnkObj_A *)p, 1000.0f, 500.0f, 0);
         break;
     case 1:
         p->unk4B5 = 1;
@@ -85,7 +85,7 @@ void func_09D2D5C0_em01(UnkObj_A *p, s32 a1, u8 a2) {
         p->unk4B0 = 0.7f;
     case 4:
     state4:
-        func_09AD9860(p, 1000.0f, 500.0f, 2);
+        func_09AD9860((UnkObj_A *)p, 1000.0f, 500.0f, 2);
         break;
     case 6:
     state6:
@@ -107,5 +107,5 @@ void func_09D2D5C0_em01(UnkObj_A *p, s32 a1, u8 a2) {
     case 7:
         break;
     }
-    func_09AC8690(p, 1, a1, a2);
+    func_09AC8690((UnkObj_A *)p, 1, a1, a2);
 }

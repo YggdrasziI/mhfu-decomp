@@ -15,13 +15,13 @@ extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8DE0(UnkObj_A *, char *);
 extern void func_08865E40(UnkObj_A *);
-extern void func_09D26158_em75(UnkObj_A *, s16, s32);
+extern void func_09D26158_em75(Unk09AC46B0 *, s16, s32);
 
-static inline s32 is_busy(char *o) {
-    return (*(u16 *)(o + 0xBC) & 1) ? 1 : 0;
+static inline s32 is_busy(Unk09AC46B0 *o) {
+    return (o->unkBC & 1) ? 1 : 0;
 }
 
-void func_09D2FDD8_em75(UnkObj_A *p, s32 kind) {
+void func_09D2FDD8_em75(Unk09AC46B0 *p, s32 kind) {
     char *q = p->unk790;
 
     if (p->unk299 == 9) {
@@ -55,7 +55,7 @@ void func_09D2FDD8_em75(UnkObj_A *p, s32 kind) {
         }
         break;
     case 2:
-        if (!is_busy((char *)p)) {
+        if (!is_busy(p)) {
             p->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)p, 0x46, 0, 0);
             switch (kind) {
@@ -78,9 +78,9 @@ void func_09D2FDD8_em75(UnkObj_A *p, s32 kind) {
         }
         break;
     case 4:
-        if (!is_busy((char *)p)) {
+        if (!is_busy(p)) {
             p->unk1D5 += 1;
-            func_09D26158_em75((UnkObj_A *)p, 0, 0);
+            func_09D26158_em75((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
             func_08865E40((UnkObj_A *)p);
         }
         break;

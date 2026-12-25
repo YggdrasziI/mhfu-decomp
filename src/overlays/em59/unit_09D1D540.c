@@ -12,7 +12,7 @@ typedef float f32;
 
 extern void func_08865E40(UnkObj_A *);
 
-void func_09D1D540_em59(UnkObj_A *p, s32 arg1) {
+void func_09D1D540_em59(Unk09AC46B0 *p, s32 arg1) {
     char *q = p->unk790;
 
     *(u8 *)((char *)p + 0x7E4) = 0;
@@ -36,5 +36,5 @@ void func_09D1D540_em59(UnkObj_A *p, s32 arg1) {
         *(s16 *)(q + 0x58) = 0x4E;
         break;
     }
-    func_08865E40(p);
+    func_08865E40((UnkObj_A *)p);
 }

@@ -9,19 +9,19 @@
 typedef unsigned char u8;
 typedef short s16;
 
-void func_09B04650_game_task(UnkObj_A *self);
-void func_09B04748_game_task(UnkObj_A *self);
+void func_09B04650_game_task(Unk09AC46B0 *self);
+void func_09B04748_game_task(Unk09AC46B0 *self);
 
-void func_09B045F0_game_task(char *self) {
-    *(s16 *)(self + 0x35E) = 10;
-    *(s16 *)(self + 0x2BA) = 10;
-    *(u8 *)(self + 0x4B4) = 5;
-    switch (*(u8 *)(self + 0x299)) {
+void func_09B045F0_game_task(Unk09AC46B0 *self) {
+    self->unk35E = 10;
+    self->unk2BA = 10;
+    self->unk4B4 = 5;
+    switch (self->unk299) {
     case 0:
-        func_09B04650_game_task((UnkObj_A *)self);
+        func_09B04650_game_task(self);
         break;
     case 1:
-        func_09B04748_game_task((UnkObj_A *)self);
+        func_09B04748_game_task(self);
         break;
     }
 }

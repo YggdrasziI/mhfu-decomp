@@ -39,7 +39,7 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
     }
 }
 
-void func_09B12058_game_task(UnkObj_A *p) {
+void func_09B12058_game_task(Unk09AC46B0 *p) {
     Vec v;
 
     vec_copy((Vec *)&p->unk240, &v);

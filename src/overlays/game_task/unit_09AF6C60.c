@@ -9,30 +9,30 @@
 /* func_09AF6C60_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09AF6328_game_task(char *self);
-extern void func_09AF65E0_game_task(UnkObj_A *self);
-extern void func_09AF6878_game_task(char *self);
-extern void func_09AF6AF8_game_task(UnkObj_A *self);
+extern void func_09AF6328_game_task(Unk09AC46B0 *self);
+extern void func_09AF65E0_game_task(Unk09AC46B0 *self);
+extern void func_09AF6878_game_task(Unk09AC46B0 *self);
+extern void func_09AF6AF8_game_task(Unk09AC46B0 *self);
 
-void func_09AF6C60_game_task(char *self) {
-    switch (*(u8 *)(self + 0x299)) {
+void func_09AF6C60_game_task(Unk09AC46B0 *self) {
+    switch (self->unk299) {
     case 0:
-        func_09AF6328_game_task(self);
+        func_09AF6328_game_task((Unk09AC46B0 *)(char *)self);
         break;
     case 1:
-        func_09AF65E0_game_task((UnkObj_A *)self);
+        func_09AF65E0_game_task(self);
         break;
     case 2:
-        func_09AF6878_game_task(self);
+        func_09AF6878_game_task((Unk09AC46B0 *)(char *)self);
         break;
     case 3:
-        func_09AF65E0_game_task((UnkObj_A *)self);
+        func_09AF65E0_game_task(self);
         break;
     case 4:
-        func_09AF6AF8_game_task((UnkObj_A *)self);
+        func_09AF6AF8_game_task(self);
         break;
     case 5:
-        func_09AF6AF8_game_task((UnkObj_A *)self);
+        func_09AF6AF8_game_task(self);
         break;
     }
 }

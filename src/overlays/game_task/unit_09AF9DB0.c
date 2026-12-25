@@ -35,13 +35,13 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-u8 func_09AF9DB0_game_task(UnkObj_A *self) {
+u8 func_09AF9DB0_game_task(Unk09AC46B0 *self) {
     UnkObj_A *p;
     f32 d;
 
     p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     if (p != 0) {
-        if ((u8)func_08865BAC(self) == 1 && self->unk29A == p->unk29A) {
+        if ((u8)func_08865BAC((UnkObj_A *)self) == 1 && self->unk29A == p->unk29A) {
             dist3((Vec *)&self->unk200, (Vec *)&p->unk200, &d);
             if (d <= 500.0f) {
                 return 1;

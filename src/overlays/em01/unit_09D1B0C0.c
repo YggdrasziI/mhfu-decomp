@@ -16,24 +16,24 @@ typedef struct Ent {
 } Ent;
 
 extern void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern void func_09D1A350_em01(UnkObj_A *p, s16 a1, s32 a2);
+extern void func_09D1A350_em01(Unk09AC46B0 *p, s16 a1, s32 a2);
 
-static inline s32 is_set(UnkObj_A *p, s32 i) {
+static inline s32 is_set(Unk09AC46B0 *p, s32 i) {
     return (((Ent *)p->unk80)[i].flags & 1) ? 1 : 0;
 }
 
-void func_09D1B0C0_em01(UnkObj_A *p) {
+void func_09D1B0C0_em01(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228(p, 0x1D, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0x1D, 0, 0);
         break;
     case 1:
         if (!is_set(p, 0)) {
             p->unk1D5++;
-            func_09D1A350_em01(p, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }
         break;
     }

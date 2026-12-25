@@ -37,7 +37,7 @@ static inline s32 rank(char *arg0) {
     return 4;
 }
 
-void func_088727CC(char *arg0, UnkObj_A *arg1) {
+void func_088727CC(char *arg0, Unk09AC46B0 *arg1) {
     u8 idx;
     s32 k;
     Unk089CC438 *g;

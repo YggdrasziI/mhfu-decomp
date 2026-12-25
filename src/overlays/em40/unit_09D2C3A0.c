@@ -2,10 +2,12 @@
  * Bounds (hypothesis): one function, func_09D2C3A0_em40.
  * Same code as func_08813558 (src/unit_08813558.c) with other symbols.
  */
+#include "unk_objects.h"
+
 typedef int s32;
 
-extern void func_09AC90C0(s32, s32);
+extern void func_09AC90C0(Unk09AC46B0 *, s32);
 
-void func_09D2C3A0_em40(s32 arg0, s32 arg1) {
+void func_09D2C3A0_em40(Unk09AC46B0 *arg0, s32 arg1) {
     func_09AC90C0(arg0, arg1);
 }

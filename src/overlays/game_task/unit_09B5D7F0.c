@@ -11,9 +11,9 @@ typedef unsigned char u8;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
-extern void func_09B5D6B0_game_task(UnkObj_A *);
+extern void func_09B5D6B0_game_task(Unk09AC46B0 *);
 
-void func_09B5D7F0_game_task(UnkObj_A *self, s32 count) {
+void func_09B5D7F0_game_task(Unk09AC46B0 *self, s32 count) {
     s32 n;
 
     switch (self->unk1D5) {
@@ -21,17 +21,17 @@ void func_09B5D7F0_game_task(UnkObj_A *self, s32 count) {
         self->unk1D5 = self->unk1D5 + 1;
         self->unk280 = 0;
         self->unk414 = count;
-        func_09AC5228_game_task(self, 0xE, 6, 0);
+        func_09AC5228_game_task((UnkObj_A *)self, 0xE, 6, 0);
         break;
     case 1:
-        func_09AD9B50_game_task(self, 0x200, 0);
+        func_09AD9B50_game_task((UnkObj_A *)self, 0x200, 0);
         if ((s32)((self->unkBC & 1) != 0) != 0) {
             break;
         }
         n = self->unk414 - 1;
         self->unk414 = n;
         if (n <= 0) {
-            func_09B5D6B0_game_task(self);
+            func_09B5D6B0_game_task((Unk09AC46B0 *)(UnkObj_A *)self);
         }
         break;
     }

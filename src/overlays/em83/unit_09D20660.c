@@ -14,11 +14,11 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
-extern void func_09D1E8D0_em83(UnkObj_A *, s32);
-extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
-extern void func_09D28618_em83(UnkObj_A *, s32);
+extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
+extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
+extern void func_09D28618_em83(Unk09AC46B0 *, s32);
 
-void func_09D20660_em83(UnkObj_A *p) {
+void func_09D20660_em83(Unk09AC46B0 *p) {
     u8 st = p->unk1D5;
     char *sub = p->unk790;
 
@@ -27,32 +27,32 @@ void func_09D20660_em83(UnkObj_A *p) {
         p->unk1D5 = st + 1;
         p->unk410 &= ~2;
         func_09D1E958_em83(p, 4, 0);
-        func_09AC5228(p, 0x65, 0, 0);
-        func_08865E40(p);
+        func_09AC5228((UnkObj_A *)p, 0x65, 0, 0);
+        func_08865E40((UnkObj_A *)p);
         p->unk248 = 5.0f;
         p->unk258 = 1.0f;
         break;
     case 1:
-        func_09ACF980(p, sub + 0x20, 0.0f, 0.0f);
+        func_09ACF980((UnkObj_A *)p, sub + 0x20, 0.0f, 0.0f);
         *(s32 *)(sub + 0x24) = p->unk1F4;
         *(s32 *)(sub + 0x28) = 0;
-        func_09AC8CF8(p, sub + 0x20);
+        func_09AC8CF8((UnkObj_A *)p, sub + 0x20);
         if (p->unk248 >= 50.0f) {
             p->unk248 = 50.0f;
         }
-        if ((u8)func_09AD9A10(p, 0x40, 2) == 1) {
+        if ((u8)func_09AD9A10((UnkObj_A *)p, 0x40, 2) == 1) {
             func_09D1E8D0_em83(p, 0);
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x66, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x66, 0, 0);
         }
         break;
     case 2:
-        func_09ACF980(p, sub + 0x20, 0.0f, 0.0f);
+        func_09ACF980((UnkObj_A *)p, sub + 0x20, 0.0f, 0.0f);
         *(s32 *)(sub + 0x24) = p->unk1F4;
         *(s32 *)(sub + 0x28) = 0;
-        func_09AC8CF8(p, sub + 0x20);
+        func_09AC8CF8((UnkObj_A *)p, sub + 0x20);
         if (p->unk248 >= 50.0f) {
             p->unk248 = 50.0f;
         }

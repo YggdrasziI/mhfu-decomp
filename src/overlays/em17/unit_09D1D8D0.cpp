@@ -42,11 +42,11 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-static inline s32 has_flag_20(UnkObj_A *p) {
+static inline s32 has_flag_20(Unk09AC46B0 *p) {
     return (p->unk638 & 0x20) != 0;
 }
 
-void func_09D1D8D0_em17(UnkObj_A *p, s32 a1, u8 a2) {
+void func_09D1D8D0_em17(Unk09AC46B0 *p, s32 a1, u8 a2) {
     p->unk4B0 = 1.0f;
     switch ((u16)a1) {
     case 0x1:
@@ -55,53 +55,53 @@ void func_09D1D8D0_em17(UnkObj_A *p, s32 a1, u8 a2) {
         }
         break;
     case 0x12:
-        func_09ACF5C8(p);
+        func_09ACF5C8((UnkObj_A *)p);
         break;
     case 0x14:
-        func_09ACC3A0(p);
+        func_09ACC3A0((UnkObj_A *)p);
         break;
     case 0x16:
         p->unk4B0 = 0.0f;
         break;
     case 0x17:
-        func_09ACF688(p);
+        func_09ACF688((UnkObj_A *)p);
         break;
     case 0x18:
-        func_09ACC558(p);
+        func_09ACC558((UnkObj_A *)p);
         break;
     case 0x1A:
         p->unk4B0 = 0.0f;
-        func_09AC92B0(p, 0, 0);
+        func_09AC92B0((UnkObj_A *)p, 0, 0);
         break;
     case 0x1B:
-        func_09ACC480(p);
+        func_09ACC480((UnkObj_A *)p);
         break;
     case 0x1C:
-        func_09ACC640(p);
+        func_09ACC640((UnkObj_A *)p);
         break;
     case 0x1D:
-        func_09ACC3A0(p);
+        func_09ACC3A0((UnkObj_A *)p);
         break;
     case 0x1F:
-        func_09ACC480(p);
+        func_09ACC480((UnkObj_A *)p);
         break;
     case 0x21:
-        func_09ACC7B8(p);
+        func_09ACC7B8((UnkObj_A *)p);
         break;
     case 0x22:
         p->unk5F2 = 0;
         break;
     case 0x23:
-        func_09ACC930(p);
+        func_09ACC930((UnkObj_A *)p);
         break;
     case 0x25:
         vec_copy((Vec *)&p->unk5D0, (Vec *)&p->unk200);
         break;
     case 0x26:
-        ((Obj *)p)->vfunc_48();
+        ((Obj *)(UnkObj_A *)p)->vfunc_48();
         break;
     }
     p->unk280 = 0;
-    func_09AC8690(p, 0, a1, a2);
+    func_09AC8690((UnkObj_A *)p, 0, a1, a2);
 }
 }

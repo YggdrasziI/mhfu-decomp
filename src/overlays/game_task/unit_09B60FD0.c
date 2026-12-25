@@ -4,21 +4,22 @@
  * +0x4B7 when that byte is set, then calls func_09B617D8_game_task.
  * Offsets are raw; bounds are a hypothesis.
  */
+#include "unk_objects.h"
 
 typedef unsigned char u8;
 typedef short s16;
 
-extern void func_09B61028_game_task(char *);
-extern void func_09B617D8_game_task(char *);
+extern void func_09B61028_game_task(Unk09AC46B0 *);
+extern void func_09B617D8_game_task(Unk09AC46B0 *);
 
-void func_09B60FD0_game_task(char *p) {
-    *(s16 *)(p + 0x35E) = 99;
-    *(s16 *)(p + 0x2BA) = 99;
-    *(u8 *)(p + 0x7FB) = 0;
+void func_09B60FD0_game_task(Unk09AC46B0 *p) {
+    p->unk35E = 99;
+    p->unk2BA = 99;
+    *(u8 *)((char *)p + 0x7FB) = 0;
     func_09B61028_game_task(p);
-    if (*(u8 *)(p + 0x4B7) != 0) {
+    if (p->unk4B7 != 0) {
         func_09B61028_game_task(p);
-        *(u8 *)(p + 0x4B7) = 0;
+        p->unk4B7 = 0;
     }
     func_09B617D8_game_task(p);
 }

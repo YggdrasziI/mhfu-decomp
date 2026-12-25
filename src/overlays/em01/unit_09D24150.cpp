@@ -41,216 +41,6 @@ typedef struct Rec {
     f32 f1C;
 } Rec;
 
-struct Obj_09D25AE0 {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x80 - 0x4];
-    char sub80[0xBC - 0x80]; /* 0x80 */
-    u16 hBC; /* 0xBC */
-    char padBE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x1F4 - 0x1D6];
-    s32 w1F4; /* 0x1F4 */
-    char pad1F8[0x280 - 0x1F8];
-    u8 b280; /* 0x280 */
-    char pad281[0x35E - 0x281];
-    s16 h35E; /* 0x35E */
-    char pad360[0x410 - 0x360];
-    s32 w410; /* 0x410 */
-    char pad414[0x4B0 - 0x414];
-    f32 f4B0; /* 0x4B0 */
-    char pad4B4[0x6DB - 0x4B4];
-    u8 b6DB; /* 0x6DB */
-};
-
-struct Obj_09D264E8 {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x1D5 - 0x4];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x280 - 0x1D6];
-    u8 flag280; /* 0x280 */
-    char pad281[0x410 - 0x281];
-    s32 flags410; /* 0x410 */
-    s32 timer414; /* 0x414 */
-    char pad418[0x6DB - 0x418];
-    u8 flag6DB; /* 0x6DB */
-};
-
-struct Obj_09D265E8 {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x80 - 0x4];
-    char frame[0x3C]; /* 0x80 */
-    u16 flagsBC; /* 0xBC */
-    char padBE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x1E8 - 0x1D6];
-    u8 kind; /* 0x1E8 */
-    char pad1E9[0x200 - 0x1E9];
-    char pos[0x80]; /* 0x200 */
-    u8 b280; /* 0x280 */
-    char pad281[0x410 - 0x281];
-    s32 flags410; /* 0x410 */
-    s32 timer414; /* 0x414 */
-    char pad418[0x4B6 - 0x418];
-    u8 b4B6; /* 0x4B6 */
-    char pad4B7[0x523 - 0x4B7];
-    u8 b523; /* 0x523 */
-    char pad524[0x5F0 - 0x524];
-    s8 b5F0; /* 0x5F0 */
-    char pad5F1[0x6DB - 0x5F1];
-    u8 b6DB; /* 0x6DB */
-};
-
-struct Obj_09D26750 {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0xBC - 0x4];
-    u16 flagsBC; /* 0xBC */
-    char padBE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x280 - 0x1D6];
-    u8 b280; /* 0x280 */
-    char pad281[0x523 - 0x281];
-    u8 b523; /* 0x523 */
-    char pad524[0x5F0 - 0x524];
-    u8 b5F0; /* 0x5F0 */
-    char pad5F1[0x6DB - 0x5F1];
-    u8 b6DB; /* 0x6DB */
-    char pad6DC[0x77A - 0x6DC];
-    s16 timer77A; /* 0x77A */
-};
-
-struct Obj_09D26878 {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x1D5 - 0x4];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x280 - 0x1D6];
-    u8 flag280; /* 0x280 */
-    char pad281[0x414 - 0x281];
-    s32 timer414; /* 0x414 */
-    char pad418[0x523 - 0x418];
-    u8 flag523; /* 0x523 */
-    char pad524[0x5F0 - 0x524];
-    u8 b5F0; /* 0x5F0 */
-    char pad5F1[0x6DB - 0x5F1];
-    u8 flag6DB; /* 0x6DB */
-};
-
-struct Obj_09D26C38 {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0xBC - 0x4];
-    u16 flagsBC; /* 0xBC */
-    char padBE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x280 - 0x1D6];
-    u8 b280; /* 0x280 */
-    char pad281[0x410 - 0x281];
-    s32 flags410; /* 0x410 */
-    char pad414[0x4B6 - 0x414];
-    u8 b4B6; /* 0x4B6 */
-    char pad4B7[0x5F0 - 0x4B7];
-    u8 b5F0; /* 0x5F0 */
-    char pad5F1[0x6DB - 0x5F1];
-    u8 b6DB; /* 0x6DB */
-};
-
-struct Obj_09D26E28 {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x9C - 0x4];
-    f32 f9C; /* 0x9C */
-    char pad0A0[0xBC - 0xA0];
-    u16 flagsBC; /* 0xBC */
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x280 - 0x1D6];
-    u8 flag280; /* 0x280 */
-    char pad281[0x410 - 0x281];
-    s32 flags410; /* 0x410 */
-    s32 timer; /* 0x414 */
-    char pad418[0x6DB - 0x418];
-    u8 flag6DB; /* 0x6DB */
-};
-
-struct Obj_09D26FB8 {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x9C - 0x4];
-    f32 f9C; /* 0x9C */
-    char pad0A0[0x1D5 - 0xA0];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x280 - 0x1D6];
-    u8 flag280; /* 0x280 */
-    char pad281[0x414 - 0x281];
-    s32 timer; /* 0x414 */
-    char pad418[0x523 - 0x418];
-    u8 flag523; /* 0x523 */
-    char pad524[0x5F0 - 0x524];
-    u8 b5F0; /* 0x5F0 */
-    char pad5F1[0x6DB - 0x5F1];
-    u8 flag6DB; /* 0x6DB */
-};
-
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
@@ -287,8 +77,8 @@ void func_09C6F220(UnkObj_A *, s32, s32);
 void func_09C7F280(UnkObj_A *, s16, s32, s32);
 void func_09C8A430(f32, UnkObj_A *, s32, s32);
 void func_09C97120(UnkObj_A *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
-void func_09D1A350_em01(UnkObj_A *, s16, s32);
-void func_09D1A3D0_em01(UnkObj_A *, u8);
+void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
+void func_09D1A3D0_em01(Unk09AC46B0 *, u8);
 void func_09D24270_em01(f32 *dst, f32 *src, f32 ang);
 void func_09D24320_em01(f32 *dst, f32 *src, f32 ang);
 void func_09D243D0_em01(f32 *dst, f32 *src, f32 ang);
@@ -594,7 +384,7 @@ void func_09D244E8_em01(UnkObj_A *p, s8 side) {
         func_09D2EB80_em01(p, 1);
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A3D0_em01(p, 0);
+            func_09D1A3D0_em01((Unk09AC46B0 *)p, 0);
         }
         break;
     }
@@ -656,7 +446,7 @@ void func_09D24710_em01(UnkObj_A *p, s8 side) {
         func_09D2EB80_em01(p, 1);
         if ((s32)((p->unkFC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A3D0_em01(p, 0);
+            func_09D1A3D0_em01((Unk09AC46B0 *)p, 0);
         }
         break;
     }
@@ -741,7 +531,7 @@ void func_09D249F0_em01(UnkObj_A *p) {
     case 6:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01(p, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
         }
         break;
     }
@@ -848,7 +638,7 @@ void func_09D24D78_em01(UnkObj_A *p, s8 kind) {
     case 6:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01(p, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
         }
         break;
     }
@@ -886,7 +676,7 @@ void func_09D25418_em01(UnkObj_A *p) {
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk410 &= ~2;
             p->unk1D5 += 1;
-            func_09D1A350_em01(p, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
         }
         break;
     }
@@ -948,7 +738,7 @@ void func_09D255E8_em01(UnkObj_A *p) {
         if (func_08864348(p->unk80, 0, 74.0f)) {
             p->unk1D5 += 1;
             func_08865E40(p);
-            func_09D1A3D0_em01(p, 0);
+            func_09D1A3D0_em01((Unk09AC46B0 *)p, 0);
         }
         break;
     }
@@ -970,7 +760,7 @@ void func_09D25860_em01(UnkObj_A *o) {
     case 1:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1A350_em01(o, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
         }
         break;
     }
@@ -989,7 +779,7 @@ void func_09D25900_em01(UnkObj_A *o) {
     case 1:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1A350_em01(o, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
         }
         break;
     }
@@ -1008,7 +798,7 @@ void func_09D259A0_em01(UnkObj_A *o) {
     case 1:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1A350_em01(o, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
         }
         break;
     }
@@ -1027,7 +817,7 @@ void func_09D25A40_em01(UnkObj_A *o) {
     case 1:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1A350_em01(o, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
         }
         break;
     }
@@ -1035,32 +825,32 @@ void func_09D25A40_em01(UnkObj_A *o) {
 
 /* func_09D25AE0_em01: state machine on the byte at +0x1D5 (states 0 to 2).
  * C++ for the virtual call. */
-void func_09D25AE0_em01(Obj_09D25AE0 *o) {
+void func_09D25AE0_em01(Unk09AC46B0 *o) {
     u8 st;
 
-    o->h35E = 5;
-    st = o->state;
+    o->unk35E = 5;
+    st = o->unk1D5;
     switch (st) {
     case 0:
-        o->state = st + 1;
-        o->b280 = 0;
-        o->w410 &= ~2;
+        o->unk1D5 = st + 1;
+        o->unk280 = 0;
+        o->unk410 &= ~2;
         func_09ABAEF0((UnkObj_A *)o);
         func_09AC5228((UnkObj_A *)o, 0x41, 0, 0);
         break;
     case 1:
-        if (func_08864408(o->sub80, 0, 52.0f)) {
-            if (!func_08864408(o->sub80, 0, 122.0f)) {
-                o->w1F4 -= (u16)(936.0f * o->f4B0);
+        if (func_08864408((char *)o->unk80, 0, 52.0f)) {
+            if (!func_08864408((char *)o->unk80, 0, 122.0f)) {
+                o->unk1F4 -= (u16)(936.0f * o->unk4B0);
             }
         }
-        if ((s32)((o->hBC & 1) != 0) != 0) break;
-        o->state++;
-        o->w1F4 -= 8;
+        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        o->unk1D5++;
+        o->unk1F4 -= 8;
         o->vfunc_88(4, 0xF, 3);
         break;
     case 2:
-        if (o->b6DB != 0) {
+        if (o->unk6DB != 0) {
             o->vfunc_88(4, 0xF, 3);
         }
         break;
@@ -1095,7 +885,7 @@ void func_09D25C68_em01(char *self) {
     case 3:
         if (!is_busy(self)) {
             *(u8 *)(self + 0x1D5) += 1;
-            func_09D1A350_em01((UnkObj_A *)self, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)self, 0, 0);
             *(u8 *)(self + 0x460) = *(u8 *)(self + 0x298);
             *(u8 *)(self + 0x461) = *(u8 *)(self + 0x299);
         }
@@ -1180,7 +970,7 @@ void func_09D25D98_em01(UnkObj_A *p, s32 a1) {
     case 7:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01((UnkObj_A *)p, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
         }
         break;
     }
@@ -1188,7 +978,7 @@ void func_09D25D98_em01(UnkObj_A *p, s32 a1) {
 
 /* func_09D260B0_em01: same code as func_08813B34 (src/unit_08813B34.c) with other symbols. */
 void func_09D260B0_em01(s32 arg0) {
-    func_09D1A3D0_em01((UnkObj_A *)arg0, 1);
+    func_09D1A3D0_em01((Unk09AC46B0 *)arg0, 1);
 }
 
 /* func_09D260B8_em01: four-step fall and landing on the byte at +0x1D5; the
@@ -1238,7 +1028,7 @@ void func_09D260B8_em01(UnkObj_A *p) {
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01(p, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
             func_08865E40(p);
         }
         break;
@@ -1293,7 +1083,7 @@ void func_09D26280_em01(UnkObj_A *p) {
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01(p, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
             func_08865E40(p);
         }
         break;
@@ -1313,7 +1103,7 @@ void func_09D26448_em01(UnkObj_A *o) {
     case 1:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1A350_em01(o, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
         }
         break;
     }
@@ -1327,24 +1117,24 @@ void func_09D26448_em01(UnkObj_A *o) {
  * +0x414 and, when it reaches zero, advances and calls the virtual method at
  * vtable +0x88 with (0, 0x21, 4); state 2 calls it while the byte at +0x6DB is
  * set. Ends with func_09ACD3F0(obj, 2). C++ for the virtual call. */
-void func_09D264E8_em01(Obj_09D264E8 *obj) {
+void func_09D264E8_em01(Unk09AC46B0 *obj) {
     func_09AD8778((UnkObj_A *)obj, 4);
-    switch (obj->state) {
+    switch (obj->unk1D5) {
     case 0:
-        obj->state++;
-        obj->flag280 = 0;
-        obj->flags410 &= ~2;
+        obj->unk1D5++;
+        obj->unk280 = 0;
+        obj->unk410 &= ~2;
         func_09ABAEF0((UnkObj_A *)obj);
         func_09AC5228((UnkObj_A *)obj, 0x4C, 0, 0);
         break;
     case 1:
-        if (--obj->timer414 <= 0) {
-            obj->state++;
+        if (--obj->unk414 <= 0) {
+            obj->unk1D5++;
             obj->vfunc_88(0, 0x21, 4);
         }
         break;
     case 2:
-        if (obj->flag6DB) {
+        if (obj->unk6DB) {
             obj->vfunc_88(0, 0x21, 4);
         }
         break;
@@ -1354,35 +1144,35 @@ void func_09D264E8_em01(Obj_09D264E8 *obj) {
 
 /* func_09D265E8_em01: three-step state routine on the byte at +0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D265E8_em01(Obj_09D265E8 *o) {
+void func_09D265E8_em01(Unk09AC46B0 *o) {
     func_09AD8778((UnkObj_A *)o, 3);
-    switch (o->state) {
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 0;
-        o->flags410 &= ~2;
+        o->unk1D5++;
+        o->unk280 = 0;
+        o->unk410 &= ~2;
         func_09ABAEF0((UnkObj_A *)o);
         func_09AC5228((UnkObj_A *)o, 0x5F, 0, 0);
-        o->b523 = 1;
-        o->b4B6 = 0;
-        if (o->kind == 1 || o->kind == 0x2A || o->kind == 0x25) {
-            func_09AD7A08((UnkObj_A *)o, o->pos, 0);
+        o->unk523 = 1;
+        o->unk4B6 = 0;
+        if (o->unk1E8 == 1 || o->unk1E8 == 0x2A || o->unk1E8 == 0x25) {
+            func_09AD7A08((UnkObj_A *)o, (char *)&o->unk200, 0);
         }
         break;
     case 1:
-        if (o->b5F0 < 5) {
-            o->b5F0 = 5;
+        if (*(s8 *)&o->unk5F0 < 5) {
+            o->unk5F0 = 5;
         }
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
-            o->state++;
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5++;
             o->vfunc_88(4, 0xD, 3);
         }
         break;
     case 2:
-        if (o->b5F0 < 5) {
-            o->b5F0 = 5;
+        if (*(s8 *)&o->unk5F0 < 5) {
+            o->unk5F0 = 5;
         }
-        if (o->b6DB) {
+        if (o->unk6DB) {
             o->vfunc_88(4, 0xD, 3);
         }
         break;
@@ -1391,29 +1181,29 @@ void func_09D265E8_em01(Obj_09D265E8 *o) {
 
 /* func_09D26750_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D26750_em01(Obj_09D26750 *o) {
-    o->b5F0 = 5;
-    switch (o->state) {
+void func_09D26750_em01(Unk09AC46B0 *o) {
+    o->unk5F0 = 5;
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 0;
+        o->unk1D5++;
+        o->unk280 = 0;
         func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
-        o->b523 = 1;
+        o->unk523 = 1;
         break;
     case 1:
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
             func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
         }
-        if (--o->timer77A <= 0) {
-            o->state++;
+        if (--o->unk77A <= 0) {
+            o->unk1D5++;
             o->vfunc_88(2, 0x17, 4);
         }
         break;
     case 2:
-        if (o->b6DB) {
+        if (o->unk6DB) {
             o->vfunc_88(2, 0x17, 4);
         }
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
             func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
         }
         break;
@@ -1428,26 +1218,26 @@ void func_09D26750_em01(Obj_09D26750 *o) {
  * and the virtual method at vtable +0x88 with (4, 0x11, 3); state 2 calls it
  * while the byte at +0x6DB is set. Ends with func_09ACD3F0(obj, 2).
  * C++ for the virtual call. */
-void func_09D26878_em01(Obj_09D26878 *obj) {
-    obj->b5F0 = 5;
+void func_09D26878_em01(Unk09AC46B0 *obj) {
+    obj->unk5F0 = 5;
     func_09AD8778((UnkObj_A *)obj, 4);
-    switch (obj->state) {
+    switch (obj->unk1D5) {
     case 0:
-        obj->state++;
-        obj->flag280 = 0;
+        obj->unk1D5++;
+        obj->unk280 = 0;
         func_09AC5228((UnkObj_A *)obj, 0x61, 0, 0);
         func_09ABAEF0((UnkObj_A *)obj);
-        obj->flag523 = 1;
+        obj->unk523 = 1;
         break;
     case 1:
-        if (--obj->timer414 <= 0) {
-            obj->state++;
+        if (--obj->unk414 <= 0) {
+            obj->unk1D5++;
             func_09AD09E8(obj);
             obj->vfunc_88(4, 0x11, 3);
         }
         break;
     case 2:
-        if (obj->flag6DB) {
+        if (obj->unk6DB) {
             obj->vfunc_88(4, 0x11, 3);
         }
         break;
@@ -1465,7 +1255,7 @@ void func_09D26978_em01(UnkObj_A *p) {
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01(p, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
         }
         break;
     }
@@ -1499,7 +1289,7 @@ void func_09D269E0_em01(char *self) {
     case 3:
         if (!is_busy(self)) {
             *(u8 *)(self + 0x1D5) += 1;
-            func_09D1A350_em01((UnkObj_A *)self, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)self, 0, 0);
             *(u8 *)(self + 0x460) = *(u8 *)(self + 0x298);
             *(u8 *)(self + 0x461) = *(u8 *)(self + 0x299);
         }
@@ -1510,29 +1300,29 @@ void func_09D269E0_em01(char *self) {
 /* Same code as func_09D26750_em01 with other symbols. */
 /* func_09D26B10_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D26B10_em01(Obj_09D26750 *o) {
-    o->b5F0 = 5;
-    switch (o->state) {
+void func_09D26B10_em01(Unk09AC46B0 *o) {
+    o->unk5F0 = 5;
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 0;
+        o->unk1D5++;
+        o->unk280 = 0;
         func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
-        o->b523 = 1;
+        o->unk523 = 1;
         break;
     case 1:
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
             func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
         }
-        if (--o->timer77A <= 0) {
-            o->state++;
+        if (--o->unk77A <= 0) {
+            o->unk1D5++;
             o->vfunc_88(2, 0x17, 4);
         }
         break;
     case 2:
-        if (o->b6DB) {
+        if (o->unk6DB) {
             o->vfunc_88(2, 0x17, 4);
         }
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
             func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
         }
         break;
@@ -1541,27 +1331,27 @@ void func_09D26B10_em01(Obj_09D26750 *o) {
 
 /* func_09D26C38_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D26C38_em01(Obj_09D26C38 *o) {
-    o->b5F0 = 5;
-    switch (o->state) {
+void func_09D26C38_em01(Unk09AC46B0 *o) {
+    o->unk5F0 = 5;
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 0;
-        o->flags410 &= ~2;
+        o->unk1D5++;
+        o->unk280 = 0;
+        o->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)o, 0x62, 0, 0);
-        o->b4B6 = 2;
+        o->unk4B6 = 2;
         break;
     case 1:
-        o->b4B6 = 2;
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
-            o->state++;
+        o->unk4B6 = 2;
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5++;
             func_09AD09E8(o);
-            o->b4B6 = 0;
+            o->unk4B6 = 0;
             o->vfunc_88(4, 0xD, 3);
         }
         break;
     case 2:
-        if (o->b6DB) {
+        if (o->unk6DB) {
             o->vfunc_88(4, 0xD, 3);
         }
         break;
@@ -1571,27 +1361,27 @@ void func_09D26C38_em01(Obj_09D26C38 *o) {
 /* Same code as func_09D26C38_em01 with other symbols. */
 /* func_09D26D30_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D26D30_em01(Obj_09D26C38 *o) {
-    o->b5F0 = 5;
-    switch (o->state) {
+void func_09D26D30_em01(Unk09AC46B0 *o) {
+    o->unk5F0 = 5;
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 0;
-        o->flags410 &= ~2;
+        o->unk1D5++;
+        o->unk280 = 0;
+        o->unk410 &= ~2;
         func_09AC5228((UnkObj_A *)o, 0x62, 0, 0);
-        o->b4B6 = 2;
+        o->unk4B6 = 2;
         break;
     case 1:
-        o->b4B6 = 2;
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
-            o->state++;
+        o->unk4B6 = 2;
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
+            o->unk1D5++;
             func_09AD09E8(o);
-            o->b4B6 = 0;
+            o->unk4B6 = 0;
             o->vfunc_88(4, 0xD, 3);
         }
         break;
     case 2:
-        if (o->b6DB) {
+        if (o->unk6DB) {
             o->vfunc_88(4, 0xD, 3);
         }
         break;
@@ -1606,38 +1396,38 @@ void func_09D26D30_em01(Obj_09D26C38 *o) {
  * halfword at +0xBC to clear; state 2 counts down +0x414; states 3 and 4
  * call the virtual method at vtable +0x88 with (0, 0x22, 4). C++ for the
  * virtual call. */
-void func_09D26E28_em01(Obj_09D26E28 *obj) {
-    switch (obj->state) {
+void func_09D26E28_em01(Unk09AC46B0 *obj) {
+    switch (obj->unk1D5) {
     case 0:
-        obj->state++;
-        obj->flag280 = 0;
-        obj->flags410 &= ~2;
+        obj->unk1D5++;
+        obj->unk280 = 0;
+        obj->unk410 &= ~2;
         func_09ABAEF0((UnkObj_A *)obj);
         func_09AC5228((UnkObj_A *)obj, 0x45, 0, 0);
-        func_09C97120((UnkObj_A *)obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->timer + obj->f9C / 2.0f));
+        func_09C97120((UnkObj_A *)obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk9C / 2.0f));
         break;
     case 1:
-        if ((bool)(obj->flagsBC & 1) != 0) {
+        if ((bool)(obj->unkBC & 1) != 0) {
             break;
         }
-        obj->state++;
+        obj->unk1D5++;
         func_09AC5228((UnkObj_A *)obj, 0x46, 0, 0);
         break;
     case 2:
-        if (--obj->timer <= 0) {
-            obj->state++;
+        if (--obj->unk414 <= 0) {
+            obj->unk1D5++;
             func_09AC5228((UnkObj_A *)obj, 0x47, 0, 0);
         }
         break;
     case 3:
-        if ((bool)(obj->flagsBC & 1) != 0) {
+        if ((bool)(obj->unkBC & 1) != 0) {
             break;
         }
-        obj->state++;
+        obj->unk1D5++;
         obj->vfunc_88(0, 0x22, 4);
         break;
     case 4:
-        if (obj->flag6DB != 0) {
+        if (obj->unk6DB != 0) {
             obj->vfunc_88(0, 0x22, 4);
         }
         break;
@@ -1653,26 +1443,26 @@ void func_09D26E28_em01(Obj_09D26E28 *obj) {
  * state 1 counts down +0x414, then calls func_09AD09E8 and the virtual
  * method at vtable +0x88 with (4, 0x16, 3); state 2 calls that method while
  * the byte at +0x6DB is set. C++ for the virtual call. */
-void func_09D26FB8_em01(Obj_09D26FB8 *obj) {
-    obj->b5F0 = 5;
-    switch (obj->state) {
+void func_09D26FB8_em01(Unk09AC46B0 *obj) {
+    obj->unk5F0 = 5;
+    switch (obj->unk1D5) {
     case 0:
-        obj->state++;
-        obj->flag280 = 0;
+        obj->unk1D5++;
+        obj->unk280 = 0;
         func_09AC5228((UnkObj_A *)obj, 0x61, 0, 0);
         func_09ABAEF0((UnkObj_A *)obj);
-        obj->flag523 = 1;
-        func_09C97120((UnkObj_A *)obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->timer + obj->f9C / 2.0f));
+        obj->unk523 = 1;
+        func_09C97120((UnkObj_A *)obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk9C / 2.0f));
         break;
     case 1:
-        if (--obj->timer <= 0) {
-            obj->state++;
+        if (--obj->unk414 <= 0) {
+            obj->unk1D5++;
             func_09AD09E8(obj);
             obj->vfunc_88(4, 0x16, 3);
         }
         break;
     case 2:
-        if (obj->flag6DB != 0) {
+        if (obj->unk6DB != 0) {
             obj->vfunc_88(4, 0x16, 3);
         }
         break;
@@ -1682,26 +1472,26 @@ void func_09D26FB8_em01(Obj_09D26FB8 *obj) {
 
 /* func_09D270E0_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D270E0_em01(Obj_09D26750 *o) {
-    o->b5F0 = 5;
-    switch (o->state) {
+void func_09D270E0_em01(Unk09AC46B0 *o) {
+    o->unk5F0 = 5;
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 0;
+        o->unk1D5++;
+        o->unk280 = 0;
         func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
-        o->b523 = 1;
+        o->unk523 = 1;
         break;
     case 1:
-        if ((s32)((o->flagsBC & 1) != 0) == 0) {
+        if ((s32)((o->unkBC & 1) != 0) == 0) {
             func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
         }
-        if (--o->timer77A <= 0) {
-            o->state++;
+        if (--o->unk77A <= 0) {
+            o->unk1D5++;
             o->vfunc_88(2, 0x17, 4);
         }
         break;
     case 2:
-        if (o->b6DB) {
+        if (o->unk6DB) {
             o->vfunc_88(2, 0x17, 4);
         }
         break;
@@ -1710,35 +1500,35 @@ void func_09D270E0_em01(Obj_09D26750 *o) {
 
 /* func_09D271E0_em01: four-step state routine on the byte at +0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D271E0_em01(Obj_09D265E8 *o) {
+void func_09D271E0_em01(Unk09AC46B0 *o) {
     func_09AD8768(o);
-    switch (o->state) {
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 0;
-        o->flags410 &= ~2;
+        o->unk1D5++;
+        o->unk280 = 0;
+        o->unk410 &= ~2;
         func_09ABAEF0((UnkObj_A *)o);
         func_09AC5228((UnkObj_A *)o, 0x3C, 0, 0);
         func_08865A64((UnkObj_A *)o, 0x20000);
-        if (o->kind == 1 || o->kind == 0x2A || o->kind == 0x25) {
-            func_09AD7A08((UnkObj_A *)o, o->pos, 0);
+        if (o->unk1E8 == 1 || o->unk1E8 == 0x2A || o->unk1E8 == 0x25) {
+            func_09AD7A08((UnkObj_A *)o, (char *)&o->unk200, 0);
         }
         break;
     case 1:
-        if (func_08864408(o->frame, 0, 52.0f)) {
-            o->state++;
+        if (func_08864408((char *)o->unk80, 0, 52.0f)) {
+            o->unk1D5++;
             func_09AC5228((UnkObj_A *)o, 0x4C, 0xC, 0);
             func_08865A9C((UnkObj_A *)o, 0x20000);
         }
         break;
     case 2:
-        if (--o->timer414 <= 0) {
-            o->state++;
+        if (--o->unk414 <= 0) {
+            o->unk1D5++;
             o->vfunc_88(0, 0x23, 4);
         }
         break;
     case 3:
-        if (o->b6DB) {
+        if (o->unk6DB) {
             o->vfunc_88(0, 0x23, 4);
         }
         break;
@@ -1978,7 +1768,7 @@ void func_09D27368_em01(char *o) {
     case 11:
         if (IDLE(o)) {
             U8(o, 0x1D5) = st + 1;
-            func_09D1A350_em01((UnkObj_A *)o, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
         }
         break;
     }

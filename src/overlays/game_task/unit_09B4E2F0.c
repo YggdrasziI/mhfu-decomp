@@ -55,7 +55,7 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-s16 func_09B4E2F0_game_task(UnkObj_A *o)
+s16 func_09B4E2F0_game_task(Unk09AC46B0 *o)
 {
     Vec *p = (Vec *)((char *)o + 0x240);
     Vec v;

@@ -12,7 +12,7 @@ typedef int s32;
 extern u16 D_09CE5008[];
 extern u16 D_09CE5220[];
 
-extern void func_09AD0548(UnkObj_A *, s32);
+extern void func_09AD0548(Unk09AC46B0 *, s32);
 extern void func_09AC92B0(UnkObj_A *p, s32 a, s32 b);
 
 static inline s32 func_test(u16 id) {
@@ -38,20 +38,20 @@ static inline u16 func_id(u16 id) {
     return func_remap(id);
 }
 
-static inline u16 get_id(char *p) {
-    u16 id = *(u16 *)(p + 0x29A);
+static inline u16 get_id(Unk09AC46B0 *p) {
+    u16 id = p->unk29A;
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D1D7C0_em17(char *p, s32 a1) {
-    func_09AD0548((UnkObj_A *)p, a1);
-    if (*(u8 *)(p + 0x1E8) == 0x16) {
+void func_09D1D7C0_em17(Unk09AC46B0 *p, s32 a1) {
+    func_09AD0548(p, a1);
+    if (p->unk1E8 == 0x16) {
         func_09AC92B0((UnkObj_A *)p, 0, 0);
     } else if (get_id(p) == 0xA8) {
         func_09AC92B0((UnkObj_A *)p, 0, 0);
-        *(u8 *)(p + 0x523) = 1;
-        *(u8 *)(p + 0x4B4) = 5;
-        *(s16 *)(p + 0x35E) = 5;
-        *(s16 *)(p + 0x2BA) = 5;
+        p->unk523 = 1;
+        p->unk4B4 = 5;
+        p->unk35E = 5;
+        p->unk2BA = 5;
     }
 }

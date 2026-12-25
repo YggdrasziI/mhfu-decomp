@@ -23,7 +23,7 @@ extern void func_09ACF510_game_task(UnkObj_A *, s32);
 extern void func_09ACF548_game_task(UnkObj_A *, s32);
 extern void func_09AD4F18_game_task(UnkObj_A *);
 extern void func_09AD8778_game_task(UnkObj_A *, u8);
-extern void func_09AE93A8_game_task(UnkObj_A *);
+extern void func_09AE93A8_game_task(Unk09AC46B0 *);
 
 #define KEY(k) func_08864348(p->unk80, 0, k)
 
@@ -76,7 +76,7 @@ void func_09AE96F8_game_task(UnkObj_A *p) {
             func_09AC7378_game_task(p, 0);
             func_09AC73B0_game_task(p, 0);
             func_09AD4F18_game_task(p);
-            func_09AE93A8_game_task(p);
+            func_09AE93A8_game_task((Unk09AC46B0 *)p);
         }
         break;
     }

@@ -3,6 +3,7 @@
  * Owns the jump tables at 0x09D62D88 (10 words) and 0x09D62DB0 (7 words, then
  * one word of padding).
  */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -29,29 +30,29 @@ static inline void ge_tex_offset_u(float u) {
     D_089CC000++;
 }
 
-static inline s32 is_flag20(char *p) {
-    return (*(s32 *)(p + 0x638) & 0x20) ? 1 : 0;
+static inline s32 is_flag20(Unk09AC46B0 *p) {
+    return (p->unk638 & 0x20) ? 1 : 0;
 }
 
-void func_09D3DDE8_em75(char *p, s32 kind) {
+void func_09D3DDE8_em75(Unk09AC46B0 *p, s32 kind) {
     s32 n;
     u8 *idx;
     s32 i;
     char *e;
 
-    n = (u8)func_08862748(*(char **)(p + 0x50), kind);
-    idx = func_08862768(*(char **)(p + 0x50), kind, 0);
-    if (*(u8 *)(p + 0x1E8) == 0x4B && kind == 2) {
+    n = (u8)func_08862748(((char *)p->unk50), kind);
+    idx = func_08862768(((char *)p->unk50), kind, 0);
+    if (p->unk1E8 == 0x4B && kind == 2) {
         ge_tex_offset_u((D_089CC438->unk1C & 0x3F) / 64.0f);
     }
     for (i = 0; i < n; i++, idx++) {
-        e = *(char **)(p + 0x58) + *idx * 16;
-        e[3] = *(u8 *)(p + 0x230);
+        e = ((char *)p->unk58) + *idx * 16;
+        e[3] = p->unk230;
         switch (kind) {
         case 1:
             switch (i) {
             case 1:
-                if (!(*(u8 *)(p + 0x2B8) & 1)) e[3] = 0;
+                if (!(p->unk2B8 & 1)) e[3] = 0;
                 break;
             }
             break;
@@ -65,45 +66,45 @@ void func_09D3DDE8_em75(char *p, s32 kind) {
         case 3:
             switch (i) {
             case 2:
-                if (*(u8 *)(p + 0x582) >= 2) e[3] = 0;
+                if (p->unk582 >= 2) e[3] = 0;
                 break;
             case 3:
-                if (*(u8 *)(p + 0x582) < 2) e[3] = 0;
+                if (p->unk582 < 2) e[3] = 0;
                 break;
             }
             break;
         case 4:
             switch (i) {
             case 2:
-                if (*(u8 *)(p + 0x5B2) > 0) e[3] = 0;
+                if (p->unk5B2 > 0) e[3] = 0;
                 break;
             case 4:
-                if (*(u8 *)(p + 0x5A2) > 0) e[3] = 0;
+                if (p->unk5A2 > 0) e[3] = 0;
                 break;
             case 6:
-                if (*(u8 *)(p + 0x5B2) >= 2) e[3] = 0;
+                if (p->unk5B2 >= 2) e[3] = 0;
                 break;
             case 8:
-                if (*(u8 *)(p + 0x5A2) >= 2) e[3] = 0;
+                if (p->unk5A2 >= 2) e[3] = 0;
                 break;
             case 3:
-                if (*(u8 *)(p + 0x5B2) <= 0) e[3] = 0;
+                if (p->unk5B2 <= 0) e[3] = 0;
                 break;
             case 5:
-                if (*(u8 *)(p + 0x5A2) <= 0) e[3] = 0;
+                if (p->unk5A2 <= 0) e[3] = 0;
                 break;
             case 7:
-                if (*(u8 *)(p + 0x5B2) < 2) e[3] = 0;
+                if (p->unk5B2 < 2) e[3] = 0;
                 break;
             case 9:
-                if (*(u8 *)(p + 0x5A2) < 2) e[3] = 0;
+                if (p->unk5A2 < 2) e[3] = 0;
                 break;
             }
             break;
         case 5:
             switch (i) {
             case 2:
-                if (!(*(u8 *)(p + 0x2B8) & 1)) e[3] = 0;
+                if (!(p->unk2B8 & 1)) e[3] = 0;
                 break;
             }
             break;

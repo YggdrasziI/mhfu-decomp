@@ -7,14 +7,14 @@
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09D1FB40_em83(UnkObj_A *p);
-extern void func_09D1FC20_em83(UnkObj_A *p);
-extern void func_09D1FCD8_em83(UnkObj_A *p);
-extern void func_09D1FDB8_em83(UnkObj_A *p, u8 mode);
-extern void func_09D1FF68_em83(UnkObj_A *p, s32 kind);
-extern void func_09D20158_em83(UnkObj_A *p, s32 kind);
+extern void func_09D1FB40_em83(Unk09AC46B0 *p);
+extern void func_09D1FC20_em83(Unk09AC46B0 *p);
+extern void func_09D1FCD8_em83(Unk09AC46B0 *p);
+extern void func_09D1FDB8_em83(Unk09AC46B0 *p, u8 mode);
+extern void func_09D1FF68_em83(Unk09AC46B0 *p, s32 kind);
+extern void func_09D20158_em83(Unk09AC46B0 *p, s32 kind);
 
-void func_09D27C20_em83(UnkObj_A *p) {
+void func_09D27C20_em83(Unk09AC46B0 *p) {
     switch (p->unk299) {
     case 0:
         func_09D1FB40_em83(p);

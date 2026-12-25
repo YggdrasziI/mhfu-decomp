@@ -27,7 +27,7 @@ extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 extern void func_09AC8690_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09AE0830_game_task(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
+void func_09AE0830_game_task(Unk09AC46B0 *p, s32 a1, s32 a2, u8 a3) {
     Ent *e;
 
     p->unk4B0 = 1.0f;
@@ -44,7 +44,7 @@ void func_09AE0830_game_task(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
             }
             break;
         case 0xD:
-            func_09ACC930_game_task(p);
+            func_09ACC930_game_task((UnkObj_A *)p);
             p->unk523 = 1;
             break;
         }
@@ -55,7 +55,7 @@ void func_09AE0830_game_task(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
         case 2:
         case 3:
             p->unk414 = 0x708;
-            func_09AD10A0_game_task(p, (char *)&p->unk5D0);
+            func_09AD10A0_game_task((UnkObj_A *)p, (char *)&p->unk5D0);
             break;
         case 4:
             p->unk414 = 0x258;
@@ -70,7 +70,7 @@ void func_09AE0830_game_task(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
         }
         break;
     case 3:
-        func_09AD10A0_game_task(p, (char *)&p->unk5D0);
+        func_09AD10A0_game_task((UnkObj_A *)p, (char *)&p->unk5D0);
         switch ((u16)a2) {
         case 0:
             p->unk414 = 0x5A;
@@ -102,18 +102,18 @@ void func_09AE0830_game_task(UnkObj_A *p, s32 a1, s32 a2, u8 a3) {
         switch ((u16)a2) {
         case 5:
             if (p->unk1E8 == 5) {
-                func_09ACC8A0_game_task(p);
+                func_09ACC8A0_game_task((UnkObj_A *)p);
             }
             break;
         }
         break;
     case 5:
         if ((u16)a2 == 2) {
-            if (func_0886A58C(D_08A62C7C, p) != 0) {
-                func_09ADA340_game_task(p);
+            if (func_0886A58C(D_08A62C7C, (UnkObj_A *)p) != 0) {
+                func_09ADA340_game_task((UnkObj_A *)p);
             }
         }
         break;
     }
-    func_09AC8690_game_task(p, a1, a2, a3);
+    func_09AC8690_game_task((UnkObj_A *)p, a1, a2, a3);
 }

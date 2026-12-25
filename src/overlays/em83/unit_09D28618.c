@@ -75,7 +75,7 @@ static inline void vec_add(Vec *a, Vec *b) {
     }
 }
 
-void func_09D28618_em83(UnkObj_A *p, s32 kind) {
+void func_09D28618_em83(Unk09AC46B0 *p, s32 kind) {
     Unk089CC438 *g = D_089CC438;
     Vec pos;
     Vec off;
@@ -107,5 +107,5 @@ void func_09D28618_em83(UnkObj_A *p, s32 kind) {
     vec_xform(&m, &off, &r);
     vec_add(&pos, &r);
     func_09C7F568(&pos, 0x21, p->unk1E8, 1.0f, 0);
-    func_09D28420_em83(p, 0x1B, 6);
+    func_09D28420_em83((UnkObj_A *)p, 0x1B, 6);
 }

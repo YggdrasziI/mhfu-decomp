@@ -18,30 +18,30 @@ typedef struct Entry {
 
 extern void func_09ABAEF0(UnkObj_A *o);
 extern void func_09AC5228(UnkObj_A *o, s32 a, s32 b, s32 c);
-extern void func_09D1E850_em83(UnkObj_A *o, s32 a);
+extern void func_09D1E850_em83(Unk09AC46B0 *o, s32 a);
 
-static inline u8 entry_on(UnkObj_A *o, s32 i) {
+static inline u8 entry_on(Unk09AC46B0 *o, s32 i) {
     return (((Entry *)&o->unkBC)[i].flags & 1) != 0;
 }
 
-void func_09D232D0_em83(UnkObj_A *o) {
+void func_09D232D0_em83(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk410 &= ~2;
-        func_09ABAEF0(o);
-        func_09AC5228(o, 0x3C, 0, 0);
+        func_09ABAEF0((UnkObj_A *)o);
+        func_09AC5228((UnkObj_A *)o, 0x3C, 0, 0);
         break;
     case 1:
         if (!entry_on(o, o->unk1D7)) {
             o->unk1D5++;
-            func_09D1E850_em83(o, 0);
+            func_09D1E850_em83((Unk09AC46B0 *)(UnkObj_A *)o, 0);
         } else {
             if (!entry_on(o, 1)) {
-                func_09AC5228(o, 1, 0, 0);
+                func_09AC5228((UnkObj_A *)o, 1, 0, 0);
             }
             if (!entry_on(o, 2)) {
-                func_09AC5228(o, 1, 0, 0);
+                func_09AC5228((UnkObj_A *)o, 1, 0, 0);
             }
         }
         break;

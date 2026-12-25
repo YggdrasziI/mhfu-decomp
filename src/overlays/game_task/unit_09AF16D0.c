@@ -8,10 +8,10 @@
 #pragma optimize_for_size off
 typedef int s32;
 
-extern void func_09AF13B8_game_task(UnkObj_A *arg0, s32 arg1);
-extern void func_09AF1220_game_task(UnkObj_A *arg0, s32 arg1);
+extern void func_09AF13B8_game_task(Unk09AC46B0 *arg0, s32 arg1);
+extern void func_09AF1220_game_task(Unk09AC46B0 *arg0, s32 arg1);
 
-void func_09AF16D0_game_task(UnkObj_A *arg0) {
+void func_09AF16D0_game_task(Unk09AC46B0 *arg0) {
     s32 i;
 
     for (i = 0; i < 4; i++) {

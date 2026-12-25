@@ -13,12 +13,12 @@ typedef unsigned short u16;
 extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09B61758_game_task(UnkObj_A *p, u16 a, u16 b) {
+void func_09B61758_game_task(Unk09AC46B0 *p, u16 a, u16 b) {
     *(u8 *)((char *)p + 0x7F6) = 0;
     p->unk790[0] = 1;
-    func_09AC8630_game_task(p, 0, 0);
+    func_09AC8630_game_task((UnkObj_A *)p, 0, 0);
     if (p->unk324 != 0x3E9) {
-        func_09AC5228_game_task(p, 1, a, b);
+        func_09AC5228_game_task((UnkObj_A *)p, 1, a, b);
     }
     p->unk410 |= 1;
 }

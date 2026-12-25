@@ -1,6 +1,7 @@
 /* unit_09B89908: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B89908_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 typedef int s32;
@@ -91,19 +92,19 @@ static inline void link_obj(Unk09C18FD0 *l, Obj *o) {
     l->unk5034++;
 }
 
-void func_09B89908_game_task(Obj *o, char *owner, s32 kind, s32 state, Vec *pos, u16 ang) {
+void func_09B89908_game_task(Obj *o, Unk09AC46B0 *owner, s32 kind, s32 state, Vec *pos, u16 ang) {
     Vec v = *pos;
 
     o->bC = 0x16;
     o->kind = kind;
     o->b15 = 0;
     o->bF = 1;
-    o->owner = owner;
+    o->owner = (char *)owner;
     o->h66 = ang;
     o->pos.x = v.x;
     o->pos.y = v.y;
     o->pos.z = v.z;
-    o->id = *(u16 *)(owner + 0x29A);
+    o->id = owner->unk29A;
     o->rx = 0;
     o->ry = ang;
     o->b8A = 0;

@@ -1,4 +1,5 @@
 /* unit_09D1E4C8: module em21 (ULES01213) */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 
 typedef int s32;
@@ -20,7 +21,7 @@ static inline char *get_entry(Mgr *base, s32 i) {
     return base->ent[i];
 }
 
-u8 func_09D1E4C8_em21(char *self, char *p) {
+u8 func_09D1E4C8_em21(Unk09AC46B0 *self, char *p) {
     s16 i;
     char *e;
     u32 f;
@@ -29,7 +30,7 @@ u8 func_09D1E4C8_em21(char *self, char *p) {
     for (i = 0; i < 20; i++) {
         e = get_entry((Mgr *)(char *)D_09C121B0, i);
         if (e != 0) {
-            if (e != self && (s32)((*(u32 *)(e + 4) & 1) != 0) != 0) {
+            if (e != (char *)self && (s32)((*(u32 *)(e + 4) & 1) != 0) != 0) {
                 f = *(u32 *)(e + 0x638);
                 if ((s32)((f & 0x8000) != 0) != 0 && (s32)(*(u16 *)(e + 0x29A) == *q) != 0) {
                     if ((s32)((f & 0x40) != 0) != 0 || (*(u8 *)(e + 0x298) == 4 && *(u8 *)(e + 0x299) == 0xF)) {

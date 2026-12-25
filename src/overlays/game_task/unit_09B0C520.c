@@ -9,15 +9,15 @@ typedef short s16;
 
 extern void func_08865E40(UnkObj_A *);
 
-void func_09B0C520_game_task(char *p, u8 mode) {
+void func_09B0C520_game_task(Unk09AC46B0 *p, u8 mode) {
     char *s;
 
-    p[0x7F8] = 0;
-    p[0x7F9] = 0;
-    p[0x7FA] = 0;
-    p[0x7FB] = mode;
-    s = p + 0x790;
-    switch ((u8)p[0x7FB]) {
+    ((char *)p)[0x7F8] = 0;
+    ((char *)p)[0x7F9] = 0;
+    ((char *)p)[0x7FA] = 0;
+    ((char *)p)[0x7FB] = mode;
+    s = p->unk790;
+    switch ((u8)((char *)p)[0x7FB]) {
     case 0:
         s[0x69] = 1;
         s[0x6A] = 1;

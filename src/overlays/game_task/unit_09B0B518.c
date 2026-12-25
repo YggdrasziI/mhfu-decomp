@@ -11,9 +11,9 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern void func_09B07318_game_task(UnkObj_A *p);
+extern void func_09B07318_game_task(Unk09AC46B0 *p);
 
-void func_09B0B518_game_task(UnkObj_A *p, s32 arg1) {
+void func_09B0B518_game_task(Unk09AC46B0 *p, s32 arg1) {
     p->unk35E = 5;
     switch (p->unk1D5) {
     case 0:
@@ -24,7 +24,7 @@ void func_09B0B518_game_task(UnkObj_A *p, s32 arg1) {
         p->unk414 = p->unk414 - 1;
         p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 100.0f));
         if (p->unk414 <= 0) {
-            func_09B07318_game_task(p);
+            func_09B07318_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

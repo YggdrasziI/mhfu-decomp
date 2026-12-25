@@ -84,17 +84,17 @@ static inline void rot_y(f32 *m, f32 ang) {
     }
 }
 
-static inline int is_flag(char *p) {
-    return (*(s32 *)(p + 0x638) & 0x20) ? 1 : 0;
+static inline int is_flag(Unk09AC46B0 *p) {
+    return (p->unk638 & 0x20) ? 1 : 0;
 }
 
-void func_09D2CBE0_em82(char *p) {
-    char *w = p + 0x790;
+void func_09D2CBE0_em82(Unk09AC46B0 *p) {
+    char *w = p->unk790;
     f32 m[16] __attribute__((aligned(16)));
     char *node;
 
-    if ((*(u8 *)(p + 0x4B9) == 0 && !is_flag(p)) ||
-        *(s16 *)(p + 0x2E4) < (s16)(*(s16 *)(p + 0x41E) * func_09AD84C0((UnkObj_A *)p))) {
+    if ((p->unk4B9 == 0 && !is_flag(p)) ||
+        p->unk2E4 < (s16)(p->unk41E * func_09AD84C0((UnkObj_A *)p))) {
         if (*(u8 *)(w + 0x34) > 0) {
             (*(u8 *)(w + 0x34))--;
         }
@@ -109,28 +109,28 @@ void func_09D2CBE0_em82(char *p) {
     }
 
     mtx_identity(m);
-    node = func_0886421C(p + 0x80, 0x25);
+    node = func_0886421C(p->unk80, 0x25);
     m[12] = *(f32 *)(node + 0x180);
     m[13] = *(f32 *)(node + 0x184);
     m[14] = *(f32 *)(node + 0x188);
     rot_x(m, -0.5235988f + 0.017453292f * (f32)*(u8 *)(w + 0x34));
-    mtx_copy((f32 *)(func_0886421C(p + 0x80, 0x25) + 0x150), m);
+    mtx_copy((f32 *)(func_0886421C(p->unk80, 0x25) + 0x150), m);
 
     mtx_identity(m);
-    node = func_0886421C(p + 0x80, 0x26);
+    node = func_0886421C(p->unk80, 0x26);
     m[12] = *(f32 *)(node + 0x180);
     m[13] = *(f32 *)(node + 0x184);
     m[14] = *(f32 *)(node + 0x188);
     rot_x(m, -0.2617994f + 0.008726646f * (f32)*(u8 *)(w + 0x34));
     rot_y(m, 0.17453294f - 0.0058177644f * (f32)*(u8 *)(w + 0x34));
-    mtx_copy((f32 *)(func_0886421C(p + 0x80, 0x26) + 0x150), m);
+    mtx_copy((f32 *)(func_0886421C(p->unk80, 0x26) + 0x150), m);
 
     mtx_identity(m);
-    node = func_0886421C(p + 0x80, 0x27);
+    node = func_0886421C(p->unk80, 0x27);
     m[12] = *(f32 *)(node + 0x180);
     m[13] = *(f32 *)(node + 0x184);
     m[14] = *(f32 *)(node + 0x188);
     rot_x(m, -0.2617994f + 0.008726646f * (f32)*(u8 *)(w + 0x34));
     rot_y(m, -0.17453294f + 0.0058177644f * (f32)*(u8 *)(w + 0x34));
-    mtx_copy((f32 *)(func_0886421C(p + 0x80, 0x27) + 0x150), m);
+    mtx_copy((f32 *)(func_0886421C(p->unk80, 0x27) + 0x150), m);
 }

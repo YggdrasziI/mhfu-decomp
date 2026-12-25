@@ -44,7 +44,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern s32 func_09CAEB30(s32, UnkObj_A *, char *, char *, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern s32 func_09CAE598(s32, UnkObj_A *, char *, char *, s32, s32, s16, Vec *, Vec *, Vec *, char *, char *);
-extern void func_09D1EBE8_em15(UnkObj_A *);
+extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -127,7 +127,7 @@ void func_09D23D98_em15(UnkObj_A *p, s32 kind) {
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1EBE8_em15(p);
+            func_09D1EBE8_em15((Unk09AC46B0 *)p);
         }
         break;
     }

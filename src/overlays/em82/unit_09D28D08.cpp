@@ -62,7 +62,7 @@ extern "C" void func_09AD86F8(UnkObj_A *p);
 extern "C" void func_09AC5228(UnkObj_A *p, s32 a1, s32 a2, s32 a3);
 extern "C" void func_09AC73B0(UnkObj_A *p, s32 a1);
 
-extern "C" void func_09D28D08_em82(UnkObj_A *p) {
+extern "C" void func_09D28D08_em82(Unk09AC46B0 *p) {
     u8 st;
 
     func_09AD8708((UnkObj_A *)p, 1);
@@ -99,7 +99,7 @@ extern "C" void func_09D28D08_em82(UnkObj_A *p) {
         }
         if (p->unk414 <= 0) {
             if (p->unk6DB != 0) {
-                ((VObj *)p)->vfunc_88(5, 3, 4);
+                ((VObj *)(UnkObj_A *)p)->vfunc_88(5, 3, 4);
             }
         } else {
             p->unk230 = (u32)(255.0f * ((f32)p->unk414 / 150.0f));

@@ -17,7 +17,7 @@ typedef struct {
 
 extern Pair *D_09BF45E0_game_task[];
 
-u8 func_09B32A68_game_task(UnkObj_A *self) {
+u8 func_09B32A68_game_task(Unk09AC46B0 *self) {
     char *s = self->unk790;
     Pair *tbl = D_09BF45E0_game_task[*(u8 *)((char *)self + 0x7DB)];
     u8 r = 0;

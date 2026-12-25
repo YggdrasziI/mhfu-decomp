@@ -22,7 +22,7 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s16 func_088D72A4(UnkObj_A *, u16, s16, u8);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 
-void func_09AF4558_game_task(char *arg0, char *p) {
+void func_09AF4558_game_task(Unk09AC46B0 *arg0, char *p) {
     UnkObj_A *r;
 
     if (*(s16 *)(p + 0x56) == -1) {

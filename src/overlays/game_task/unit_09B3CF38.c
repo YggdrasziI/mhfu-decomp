@@ -18,7 +18,7 @@ extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABAEF0_game_task(UnkObj_A *);
 extern u8 func_08864348(f32, char *, s32);
 extern void func_09B653C8_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
-extern void func_09B31A10_game_task(UnkObj_A *, s32, s32);
+extern void func_09B31A10_game_task(Unk09AC46B0 *, s32, s32);
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 #define B(o) (*(u8 *)(p + (o)))
@@ -55,7 +55,7 @@ void func_09B3CF38_game_task(char *p) {
         }
         if ((s32)((H(0xBC) & 1) != 0) == 0) {
             B(0x1D5)++;
-            func_09B31A10_game_task((UnkObj_A *)p, 0, 0);
+            func_09B31A10_game_task((Unk09AC46B0 *)p, 0, 0);
         }
         break;
     }

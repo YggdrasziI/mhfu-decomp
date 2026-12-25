@@ -14,22 +14,22 @@ typedef unsigned short u16;
 
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 void func_09AC73B0(UnkObj_A *o, s32 i);
-void func_09D1DFA8_em59(UnkObj_A *o);
+void func_09D1DFA8_em59(Unk09AC46B0 *o);
 
-void func_09D1EF98_em59(UnkObj_A *obj) {
+void func_09D1EF98_em59(Unk09AC46B0 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;
         obj->unk280 = 0;
-        func_09AC5228(obj, 0x43, 0, 0);
-        func_09AC73B0(obj, 0);
+        func_09AC5228((UnkObj_A *)obj, 0x43, 0, 0);
+        func_09AC73B0((UnkObj_A *)obj, 0);
         obj->unk4B6 = 2;
         break;
     case 1:
         obj->unk4B6 = 2;
         if ((s32)((obj->unkBC & 1) != 0) == 0) {
             obj->unk4B6 = 0;
-            func_09D1DFA8_em59(obj);
+            func_09D1DFA8_em59((Unk09AC46B0 *)(UnkObj_A *)obj);
         }
         break;
     }

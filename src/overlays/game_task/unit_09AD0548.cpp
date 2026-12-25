@@ -8,38 +8,16 @@
 typedef unsigned char u8;
 typedef signed char s8;
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-};
-
 extern "C" void func_09AD0A38_game_task(UnkObj_A *p);
 extern "C" void func_09AD0B88_game_task(UnkObj_A *p);
 
-extern "C" void func_09AD0548_game_task(UnkObj_A *self) {
-    VObj *obj = (VObj *)(char *)self;
+extern "C" void func_09AD0548_game_task(Unk09AC46B0 *self) {
+    Unk09AC46B0 *obj = (Unk09AC46B0 *)(char *)self;
 
     *(s8 *)&self->unk534 = -1;
     *(s8 *)((char *)self + 0x535) = -1;
-    func_09AD0A38_game_task(self);
-    func_09AD0B88_game_task(self);
+    func_09AD0A38_game_task((UnkObj_A *)self);
+    func_09AD0B88_game_task((UnkObj_A *)self);
     switch (self->unk1E8) {
     case 1:
     case 0x2A:

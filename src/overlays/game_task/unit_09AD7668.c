@@ -10,14 +10,14 @@ typedef unsigned short u16;
 
 extern void func_09AD7F48_game_task(UnkObj_A *, s32);
 
-void func_09AD7668_game_task(char *self) {
+void func_09AD7668_game_task(Unk09AC46B0 *self) {
     s32 i;
 
     for (i = 0; i < 16; i++) {
-        if ((*(u16 *)(self + 0x776) & (1 << i)) != 0
-            && (*(u16 *)(self + 0x774) & (1 << i)) == 0) {
+        if ((*(u16 *)&self->unk776 & (1 << i)) != 0
+            && (*(u16 *)&self->unk774 & (1 << i)) == 0) {
             func_09AD7F48_game_task((UnkObj_A *)self, i);
         }
     }
-    *(u16 *)(self + 0x774) |= *(u16 *)(self + 0x776);
+    *(u16 *)&self->unk774 |= *(u16 *)&self->unk776;
 }

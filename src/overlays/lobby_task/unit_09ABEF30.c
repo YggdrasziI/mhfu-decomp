@@ -197,14 +197,14 @@ void func_09ABEF30_lobby_task(UnkObj_A *o, s32 kind) {
         }
         break;
     case 1:
-        pt = &(*(Point * *)((char *)o + 0x4E0))[*(s16 *)((char *)o + 0x4D6)];
+        pt = &(*(Point * *)((char *)o + 0x4E0))[o->unk4D6];
         pos.x = pt->x;
         pos.y = pt->y;
         pos.z = pt->z;
         pos.w = 0.0f;
         *(s16 *)((char *)o + 0x320) = heading(&pos, (Vec *)&o->unk200) - o->unk1F4;
-        *(s16 *)((char *)o + 0x502) = *(s16 *)((char *)o + 0x320) / 10;
-        o->unk1F4 += *(s16 *)((char *)o + 0x502);
+        o->unk502 = *(s16 *)((char *)o + 0x320) / 10;
+        o->unk1F4 += o->unk502;
         dist = vec_dist((Vec *)&o->unk200, &pos);
         if (dist < 0.0f) {
             dist *= -1.0f;

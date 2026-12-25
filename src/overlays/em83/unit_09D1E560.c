@@ -13,7 +13,7 @@ typedef float f32;
 
 extern f32 *D_09D2E8E8_em83[];
 
-s32 func_09D1E560_em83(UnkObj_A *self) {
+s32 func_09D1E560_em83(Unk09AC46B0 *self) {
     f32 *tbl;
     char *sub;
     s32 ret;

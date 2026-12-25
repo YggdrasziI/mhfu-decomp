@@ -11,21 +11,21 @@ typedef unsigned short u16;
 
 extern u8 func_08864348(float, char *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09B049F0_game_task(UnkObj_A *);
+extern void func_09B049F0_game_task(Unk09AC46B0 *);
 
-void func_09B009F8_game_task(UnkObj_A *o) {
+void func_09B009F8_game_task(Unk09AC46B0 *o) {
     u8 s = o->unk1D5;
     char *p = o->unk790;
 
     switch (s) {
     case 0:
         o->unk1D5 = s + 1;
-        func_09AC5228_game_task(o, 0x15, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)o, 0x15, 0, 0);
         *(u8 *)(p + 0xA) = 0;
         break;
     case 1:
         if ((u8) ((o->unkBC & 1) != 0) == 0) {
-            func_09B049F0_game_task(o);
+            func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
             *(u8 *)(p + 0xA) = 0;
             break;
         }

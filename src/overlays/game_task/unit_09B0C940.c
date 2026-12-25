@@ -12,9 +12,9 @@ typedef unsigned int u32;
 extern Unk089CC438 *D_089CC438;
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
-extern void func_09B0DDC8_game_task(UnkObj_A *);
+extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 
-void func_09B0C940_game_task(UnkObj_A *o) {
+void func_09B0C940_game_task(Unk09AC46B0 *o) {
     o->unk4B4 = 5;
     o->unk35E = 5;
     switch (o->unk1D5) {
@@ -22,7 +22,7 @@ void func_09B0C940_game_task(UnkObj_A *o) {
         o->unk1D5 += 1;
         o->unk410 &= ~2;
         o->unk280 = 0;
-        func_09AC5228_game_task(o, 1, 0, 0);
+        func_09AC5228_game_task((UnkObj_A *)o, 1, 0, 0);
         o->unk638 &= ~0x8000;
         o->unk4 |= 4;
         o->unk230 = 0;
@@ -34,7 +34,7 @@ void func_09B0C940_game_task(UnkObj_A *o) {
             o->unk638 |= 0x8000;
             o->unk4 &= ~4;
             o->unk230 = 0xFF;
-            func_09B0DDC8_game_task(o);
+            func_09B0DDC8_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
         }
         break;
     }

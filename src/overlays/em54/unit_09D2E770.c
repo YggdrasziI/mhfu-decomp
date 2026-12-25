@@ -12,22 +12,22 @@ extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 
-void func_09D2E770_em54(char *p, s32 kind) {
+void func_09D2E770_em54(Unk09AC46B0 *p, s32 kind) {
     s32 n;
     u8 *idx;
     s32 i;
     char *e;
 
-    n = (u8)func_08862748(*(char **)(p + 0x50), kind);
-    idx = func_08862768(*(char **)(p + 0x50), kind, 0);
+    n = (u8)func_08862748(((char *)p->unk50), kind);
+    idx = func_08862768(((char *)p->unk50), kind, 0);
     for (i = 0; i < n; i++, idx++) {
-        e = *(char **)(p + 0x58) + *idx * 16;
-        e[3] = *(u8 *)(p + 0x230);
+        e = ((char *)p->unk58) + *idx * 16;
+        e[3] = p->unk230;
         switch (kind) {
         case 1:
             switch (i) {
             case 1:
-                if (*(s8 *)(p + 0x579) <= 0) {
+                if (p->unk579 <= 0) {
                     e[3] = 0;
                 }
                 break;
@@ -50,7 +50,7 @@ void func_09D2E770_em54(char *p, s32 kind) {
         case 3:
             switch (i) {
             case 4:
-                if (*(s8 *)(p + 0x579) <= 0) {
+                if (p->unk579 <= 0) {
                     e[3] = 0;
                 }
                 break;

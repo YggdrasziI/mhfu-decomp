@@ -20,7 +20,7 @@ typedef struct Vec {
 extern void func_09D1E460_em21(UnkObj_A *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865E64(UnkObj_A *);
-extern void func_09D1E418_em21(UnkObj_A *);
+extern void func_09D1E418_em21(Unk09AC46B0 *);
 extern void func_09AD10A0(UnkObj_A *, char *);
 extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
@@ -85,7 +85,7 @@ void func_09D205D0_em21(UnkObj_A *o) {
             --o->unk414 <= 0) {
             if (--*(u8 *)(p + 7) <= 0) {
                 o->unk1D5 += 1;
-                func_09D1E418_em21((UnkObj_A *)o);
+                func_09D1E418_em21((Unk09AC46B0 *)o);
             } else {
                 o->unk50E -= 1;
                 o->unk50E &= 3;

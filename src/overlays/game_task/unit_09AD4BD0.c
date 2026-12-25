@@ -20,7 +20,7 @@ typedef struct Vec {
 extern Unk09D1A060 *D_09D1A060;
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 
-s32 func_09AD4BD0_game_task(UnkObj_A *o) {
+s32 func_09AD4BD0_game_task(Unk09AC46B0 *o) {
     f32 h;
     o->unk240 += o->unk250;
     o->unk244 += o->unk254;

@@ -4,9 +4,9 @@
  */
 #include "unk_objects.h"
 
-extern void func_09AD0548_game_task(UnkObj_A *self);
+extern void func_09AD0548_game_task(Unk09AC46B0 *self);
 
 /* func_09B5B480_game_task: forwards to func_09AD0548_game_task (tail call). */
-void func_09B5B480_game_task(char *self) {
-    func_09AD0548_game_task((UnkObj_A *)self);
+void func_09B5B480_game_task(Unk09AC46B0 *self) {
+    func_09AD0548_game_task(self);
 }

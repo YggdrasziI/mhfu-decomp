@@ -6,6 +6,6 @@
 
 typedef signed char s8;
 
-void func_09D1D8A8_em59(UnkObj_A *arg0) {
+void func_09D1D8A8_em59(Unk09AC46B0 *arg0) {
     arg0->unk790[4] = 1;
 }

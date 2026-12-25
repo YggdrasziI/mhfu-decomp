@@ -5,6 +5,6 @@
 #include "unk_objects.h"
 
 /* func_09B16C60_game_task (game_task.ovl, ULES01213) */
-int func_09B16C60_game_task(UnkObj_A *arg0) {
+int func_09B16C60_game_task(Unk09AC46B0 *arg0) {
     return 0;
 }

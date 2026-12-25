@@ -7,24 +7,24 @@
 /* func_09D28360_em83 (em83.ovl, ULES01213): dispatches on the
  * state byte at 0x299 to one of four handlers. */
 
-void func_09D255C0_em83(char *self);
-void func_09D257E8_em83(UnkObj_A *self);
-void func_09D262B0_em83(char *self);
-void func_09D26490_em83(char *self);
+void func_09D255C0_em83(Unk09AC46B0 *self);
+void func_09D257E8_em83(Unk09AC46B0 *self);
+void func_09D262B0_em83(Unk09AC46B0 *self);
+void func_09D26490_em83(Unk09AC46B0 *self);
 
-void func_09D28360_em83(UnkObj_A *self) {
+void func_09D28360_em83(Unk09AC46B0 *self) {
     switch (self->unk299) {
     case 0:
-        func_09D255C0_em83((char *)self);
+        func_09D255C0_em83((Unk09AC46B0 *)(UnkObj_A *)self);
         break;
     case 1:
         func_09D257E8_em83(self);
         break;
     case 2:
-        func_09D262B0_em83((char *)self);
+        func_09D262B0_em83((Unk09AC46B0 *)(UnkObj_A *)self);
         break;
     case 3:
-        func_09D26490_em83((char *)self);
+        func_09D26490_em83(self);
         break;
     }
 }

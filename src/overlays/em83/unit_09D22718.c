@@ -11,17 +11,17 @@ typedef signed int s32;
 typedef unsigned int u32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E8D0_em83(UnkObj_A *, s32);
-extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
+extern void func_09D1E8D0_em83(Unk09AC46B0 *, s32);
+extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
 
-void func_09D22718_em83(UnkObj_A *self) {
+void func_09D22718_em83(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;
         self->unk410 &= ~2;
         func_09D1E958_em83(self, 4, 0);
         self->unk4B6 = 2;
-        func_09AC5228(self, 0x83, 0, 0);
+        func_09AC5228((UnkObj_A *)self, 0x83, 0, 0);
         break;
     case 1:
         self->unk4B6 = 2;

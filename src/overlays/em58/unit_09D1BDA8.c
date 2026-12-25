@@ -25,8 +25,8 @@ typedef struct {
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
-extern void func_09D1B748_em58(UnkObj_A *);
-extern void func_09D1B788_em58(UnkObj_A *);
+extern void func_09D1B748_em58(Unk09AC46B0 *);
+extern void func_09D1B788_em58(Unk09AC46B0 *);
 
 void func_09D1BDA8_em58(UnkObj_A *o, s32 mode) {
     Work *w = (Work *)(o->unk790);
@@ -91,11 +91,11 @@ void func_09D1BDA8_em58(UnkObj_A *o, s32 mode) {
             o->unk1D5 += 1;
             switch (mode) {
             case 0:
-                func_09D1B748_em58(o);
+                func_09D1B748_em58((Unk09AC46B0 *)o);
                 break;
             case 1:
             case 2:
-                func_09D1B788_em58(o);
+                func_09D1B788_em58((Unk09AC46B0 *)o);
                 break;
             }
         }

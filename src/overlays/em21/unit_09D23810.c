@@ -18,7 +18,7 @@ typedef unsigned int u32;
 
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E3D8_em21(UnkObj_A *);
+extern void func_09D1E3D8_em21(Unk09AC46B0 *);
 
 void func_09D23810_em21(char *p)
 {
@@ -32,7 +32,7 @@ void func_09D23810_em21(char *p)
     case 1:
         if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
             *(u8 *)(p + 0x1D5) += 1;
-            func_09D1E3D8_em21((UnkObj_A *)p);
+            func_09D1E3D8_em21((Unk09AC46B0 *)p);
         }
         break;
     }

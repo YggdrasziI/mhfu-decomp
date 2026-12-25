@@ -187,7 +187,7 @@ static inline void vec_set(Vec *v, f32 x, f32 y, f32 z) {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-u8 func_09AD4318_game_task(char *self, f32 range, f32 height, u16 ang) {
+u8 func_09AD4318_game_task(Unk09AC46B0 *self, f32 range, f32 height, u16 ang) {
     f32 best;
     f32 x;
     f32 y;
@@ -204,12 +204,12 @@ u8 func_09AD4318_game_task(char *self, f32 range, f32 height, u16 ang) {
     Vec v;
     Vec w;
 
-    *(s32 *)(self + 0x2F4) = 0;
-    *(u8 *)(self + 0x542) = 0xFF;
-    *(s32 *)(self + 0x2C4) = 0;
-    x = *(f32 *)(self + 0x200);
-    y = *(f32 *)(self + 0x204);
-    z = *(f32 *)(self + 0x208);
+    *(s32 *)&self->unk2F4 = 0;
+    self->unk542 = 0xFF;
+    *(s32 *)&self->unk2C4 = 0;
+    x = self->unk200;
+    y = self->unk204;
+    z = self->unk208;
     best = 0.0f;
     found = 0xFF;
     for (i = 0; i < 4; i++) {
@@ -217,7 +217,7 @@ u8 func_09AD4318_game_task(char *self, f32 range, f32 height, u16 ang) {
         if (e == 0) {
             continue;
         }
-        if (*(u16 *)(self + 0x29A) != *(u16 *)(e + 0x29A)) {
+        if (self->unk29A != *(u16 *)(e + 0x29A)) {
             continue;
         }
         dy = *(f32 *)(e + 0x204) - y;
@@ -239,7 +239,7 @@ u8 func_09AD4318_game_task(char *self, f32 range, f32 height, u16 ang) {
         }
         vec_normalize(&v);
         h = (u16)((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - 0x4000);
-        if ((u16)(h + ang - *(s32 *)(self + 0x1F4)) > ang * 2) {
+        if ((u16)(h + ang - self->unk1F4) > ang * 2) {
             continue;
         }
         if (best == 0.0f) {
@@ -252,10 +252,10 @@ u8 func_09AD4318_game_task(char *self, f32 range, f32 height, u16 ang) {
         found = i;
     }
     if (found != 0xFF) {
-        *(u8 *)(self + 0x542) = found;
-        *(char **)(self + 0x2F4) = (char *)func_088DCEBC(D_09A4F0C4, *(u8 *)(self + 0x542));
-        *(f32 *)(self + 0x2C4) = best;
-        e = *(char **)(self + 0x2F4);
+        self->unk542 = found;
+        *(char **)&self->unk2F4 = (char *)func_088DCEBC(D_09A4F0C4, self->unk542);
+        self->unk2C4 = best;
+        e = ((char *)self->unk2F4);
         if (e != 0) {
             {
                 f32 ez = *(f32 *)(e + 0x208);
@@ -264,7 +264,7 @@ u8 func_09AD4318_game_task(char *self, f32 range, f32 height, u16 ang) {
                 vec_set(&w, x - ex, 0.0f, z - ez);
             }
             vec_normalize(&w);
-            *(s32 *)(self + 0x464) =
+            self->unk464 =
                 (u16)((u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-w.z, w.x) / 6.2831855f) - 0x4000);
         }
     }

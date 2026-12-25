@@ -65,8 +65,8 @@ void func_09D21798_em20(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        *(s32 *)((char *)p + 0x240) = 0;
-        *(s32 *)((char *)p + 0x244) = 0;
+        *(s32 *)&p->unk240 = 0;
+        *(s32 *)&p->unk244 = 0;
         func_08865E64((UnkObj_A *)p);
         if (p->unk248 < 50.0f) {
             p->unk1D7 = 0;

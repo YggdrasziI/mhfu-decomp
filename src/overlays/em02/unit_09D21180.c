@@ -13,11 +13,11 @@ typedef struct Vec {
 } __attribute__((aligned(16))) Vec;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1F000_em02(UnkObj_A *p, s32 idx);
+extern void func_09D1F000_em02(Unk09AC46B0 *p, s32 idx);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1FAA0_em02(UnkObj_A *, s32);
+extern void func_09D1FAA0_em02(Unk09AC46B0 *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -52,7 +52,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D21180_em02(UnkObj_A *o, s32 flag) {
+void func_09D21180_em02(Unk09AC46B0 *o, s32 flag) {
     char *p = o->unk790;
     f32 d;
     f32 k;
@@ -71,7 +71,7 @@ void func_09D21180_em02(UnkObj_A *o, s32 flag) {
         *(s32 *)(p + 0x48) = 0;
         break;
     case 1:
-        func_09D1F000_em02((UnkObj_A *)o, 1);
+        func_09D1F000_em02(o, 1);
         func_09AD9B50((UnkObj_A *)o, *(u16 *)(p + 0x54), 1);
         *(s32 *)(p + 0x44) = o->unk1F4;
         func_09ACF980((UnkObj_A *)o, p + 0x40, 0.0f, 0.0f);
@@ -83,11 +83,11 @@ void func_09D21180_em02(UnkObj_A *o, s32 flag) {
         k = flag == 0 ? 100.0f : 10.0f;
         if (--o->unk414 <= 0 || d <= o->unk248 * k) {
             o->unk1D5 += 1;
-            func_09D1FAA0_em02((UnkObj_A *)o, 0);
+            func_09D1FAA0_em02((Unk09AC46B0 *)(UnkObj_A *)o, 0);
         }
         break;
     case 2:
-        func_09D1F000_em02((UnkObj_A *)o, 1);
+        func_09D1F000_em02(o, 1);
         break;
     }
     if (o->unk204 < o->unk2CC) {

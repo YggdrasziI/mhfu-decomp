@@ -19,8 +19,8 @@ extern void func_08865E40(UnkObj_A *);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09ACF980(UnkObj_A *, char *, f32, f32);
 extern void func_09AC8CF8(UnkObj_A *, char *);
-extern void func_09D1E1C8_em17(UnkObj_A *, s32);
-extern void func_09D1E7F8_em17(UnkObj_A *);
+extern void func_09D1E1C8_em17(Unk09AC46B0 *, s32);
+extern void func_09D1E7F8_em17(Unk09AC46B0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -55,7 +55,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D21FA0_em17(UnkObj_A *p) {
+void func_09D21FA0_em17(Unk09AC46B0 *p) {
     char *q = p->unk790;
     f32 d;
 
@@ -74,12 +74,12 @@ void func_09D21FA0_em17(UnkObj_A *p) {
         *(s32 *)(q + 0x48) = 0;
         func_09ACF980((UnkObj_A *)p, q + 0x40, 0.0f, 0.0f);
         func_09AC8CF8((UnkObj_A *)p, q + 0x40);
-        func_09D1E1C8_em17((UnkObj_A *)p, 1);
+        func_09D1E1C8_em17(p, 1);
         d = dist_xz((Vec *)&p->unk200, (Vec *)&p->unk5D0);
         if (--p->unk414 <= 0 || d <= 10.0f * p->unk248) {
             p->unk1D5 += 1;
             func_08865E40((UnkObj_A *)p);
-            func_09D1E7F8_em17((UnkObj_A *)p);
+            func_09D1E7F8_em17((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

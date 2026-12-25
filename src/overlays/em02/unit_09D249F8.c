@@ -7,11 +7,11 @@
 /* func_09D249F8_em02 (em02.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09D23E50_em02(UnkObj_A *p);
-extern void func_09D24028_em02(UnkObj_A *p);
-extern void func_09D24210_em02(UnkObj_A *p);
+extern void func_09D23E50_em02(Unk09AC46B0 *p);
+extern void func_09D24028_em02(Unk09AC46B0 *p);
+extern void func_09D24210_em02(Unk09AC46B0 *p);
 
-void func_09D249F8_em02(UnkObj_A *p) {
+void func_09D249F8_em02(Unk09AC46B0 *p) {
     switch (p->unk299) {
     case 0:
         func_09D23E50_em02(p);

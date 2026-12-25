@@ -5,8 +5,8 @@
 #include "unk_objects.h"
 
 /* func_09B586E8_game_task (game_task.ovl, ULES01213) */
-extern void func_09B58560_game_task(UnkObj_A *self);
+extern void func_09B58560_game_task(Unk09AC46B0 *self);
 
-void func_09B586E8_game_task(void *self) {
-    func_09B58560_game_task((UnkObj_A *)self);
+void func_09B586E8_game_task(Unk09AC46B0 *self) {
+    func_09B58560_game_task((Unk09AC46B0 *)(void *)self);
 }

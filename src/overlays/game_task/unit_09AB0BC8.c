@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB0BC8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 
 /* func_09AB0BC8_game_task: allocates an object with func_09C332C0 from the
@@ -24,16 +25,16 @@ extern Unk09D19760 *D_09D19760;
 extern char *func_09C332C0(Unk09D19760 *p, u8 arg1);
 extern void func_09C56ED8(Obj *);
 
-void func_09AB0BC8_game_task(char *arg0) {
+void func_09AB0BC8_game_task(Unk09AC46B0 *arg0) {
     Obj *o;
     Unk09D19760 *p;
 
-    o = (Obj *)func_09C332C0(D_09D19760, *(u8 *)(arg0 + 0x1E8));
+    o = (Obj *)func_09C332C0(D_09D19760, arg0->unk1E8);
     if (o == 0) {
         return;
     }
     func_09C56ED8(o);
-    o->owner = arg0;
+    o->owner = (char *)arg0;
     p = D_09D19760;
     o->prev = 0;
     o->next = 0;

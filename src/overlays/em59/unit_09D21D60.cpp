@@ -33,14 +33,14 @@ void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
 void func_08865E40(UnkObj_A *p);
 u16 func_09AC8AF0(UnkObj_A *p, Vec *a, Vec *b);
 void func_09AC8CF8(UnkObj_A *p, char *q);
-void func_09D1DFE8_em59(UnkObj_A *p, u8 a);
+void func_09D1DFE8_em59(Unk09AC46B0 *p, u8 a);
 
-void func_09D21D60_em59(UnkObj_A *p) {
+void func_09D21D60_em59(Unk09AC46B0 *p) {
     char *q = p->unk790;
     Vec v; /* passed without being written, as in the original */
 
     if (p->unk299 == 0x1A) {
-        *(u16 *)((char *)p + 0x35E) = 5;
+        p->unk35E = 5;
     }
     switch (p->unk1D5) {
     case 0:
@@ -65,15 +65,15 @@ void func_09D21D60_em59(UnkObj_A *p) {
             p->unk1D5 += 1;
             func_08865E40((UnkObj_A *)p);
             if (p->unk299 == 0x1A) {
-                ((Obj *)p)->v88(2, 0x1B, 1);
+                ((Obj *)(UnkObj_A *)p)->v88(2, 0x1B, 1);
             } else {
-                func_09D1DFE8_em59((UnkObj_A *)p, 0);
+                func_09D1DFE8_em59(p, 0);
             }
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
-            ((Obj *)p)->v88(2, 0x1B, 1);
+            ((Obj *)(UnkObj_A *)p)->v88(2, 0x1B, 1);
         }
         break;
     }

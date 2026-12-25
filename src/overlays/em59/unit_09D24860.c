@@ -7,20 +7,20 @@
 /* func_09D24860_em59 (em59.ovl, ULES01213) */
 typedef unsigned char u8;
 
-extern void func_09D23308_em59(UnkObj_A *p);
-extern void func_09D236B8_em59(UnkObj_A *p);
-extern void func_09D239D8_em59(UnkObj_A *p);
+extern void func_09D23308_em59(Unk09AC46B0 *p);
+extern void func_09D236B8_em59(Unk09AC46B0 *p);
+extern void func_09D239D8_em59(Unk09AC46B0 *p);
 
-void func_09D24860_em59(char *p) {
-    switch (*(u8 *)(p + 0x299)) {
+void func_09D24860_em59(Unk09AC46B0 *p) {
+    switch (p->unk299) {
     case 0:
-        func_09D23308_em59((UnkObj_A *)p);
+        func_09D23308_em59(p);
         break;
     case 1:
-        func_09D236B8_em59((UnkObj_A *)p);
+        func_09D236B8_em59(p);
         break;
     case 2:
-        func_09D239D8_em59((UnkObj_A *)p);
+        func_09D239D8_em59(p);
         break;
     }
 }

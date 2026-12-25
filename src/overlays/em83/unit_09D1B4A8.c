@@ -17,7 +17,7 @@ extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern f32 func_09AD84C0(UnkObj_A *self);
 
-void func_09D1B4A8_em83(char *a0, s16 a1) {
+void func_09D1B4A8_em83(Unk09AC46B0 *a0, s16 a1) {
     char *w;
     s32 n;
     u8 *p;
@@ -25,38 +25,38 @@ void func_09D1B4A8_em83(char *a0, s16 a1) {
     char *e;
     f32 f;
 
-    w = a0 + 0x790;
+    w = a0->unk790;
     if (a1 == 4) {
         /* GE command 0x4B: texture V offset, as a 24-bit float. */
         f = 1.0f - (f32)(D_089CC438->unk1C & 0x3F) / 64.0f;
         *D_089CC000 = (*(s32 *)&f >> 8) | 0x4B000000;
         D_089CC000 += 1;
     }
-    n = (u8)func_08862748(*(char **)(a0 + 0x50), a1);
-    p = func_08862768(*(char **)(a0 + 0x50), a1, 0);
+    n = (u8)func_08862748(((char *)a0->unk50), a1);
+    p = func_08862768(((char *)a0->unk50), a1, 0);
     for (i = 0; i < n; i++, p++) {
-        e = *(char **)(a0 + 0x58) + *p * 16;
-        e[3] = *(u8 *)(a0 + 0x230);
+        e = ((char *)a0->unk58) + *p * 16;
+        e[3] = a0->unk230;
         switch (a1) {
         case 0:
             switch (i) {
             case 5:
-                if (*(u8 *)(a0 + 0x582) >= 2) e[3] = 0;
+                if (a0->unk582 >= 2) e[3] = 0;
                 break;
             case 6:
-                if (*(u8 *)(a0 + 0x582) < 2) e[3] = 0;
+                if (a0->unk582 < 2) e[3] = 0;
                 break;
             }
             break;
         case 2:
             switch (i) {
             case 4:
-                if (*(u8 *)(a0 + 0x5B2) >= 2) e[3] = 0;
+                if (a0->unk5B2 >= 2) e[3] = 0;
                 break;
             }
             break;
         case 4:
-            if (*(s16 *)(a0 + 0x2E4) <= (s16)(*(s16 *)(a0 + 0x41E) * func_09AD84C0((UnkObj_A *)a0))) {
+            if (a0->unk2E4 <= (s16)(a0->unk41E * func_09AD84C0((UnkObj_A *)a0))) {
                 if (*(s8 *)(w + 0x7A) > 0) {
                     (*(s8 *)(w + 0x7A))--;
                 }
@@ -68,7 +68,7 @@ void func_09D1B4A8_em83(char *a0, s16 a1) {
         case 5:
             switch (i) {
             case 0:
-                if (*(u8 *)(a0 + 0x5B2) < 2) e[3] = 0;
+                if (a0->unk5B2 < 2) e[3] = 0;
                 break;
             }
             break;

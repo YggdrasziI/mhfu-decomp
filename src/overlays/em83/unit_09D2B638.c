@@ -39,15 +39,15 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09D2B638_em83(char *ent, Vec *v) {
+void func_09D2B638_em83(Unk09AC46B0 *ent, Vec *v) {
     Obj *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
-        o = func_09C32A18(D_09D19760, *(u8 *)(ent + 0x1E8));
+        o = func_09C32A18(D_09D19760, ent->unk1E8);
         if (o != 0) {
             func_09C56ED8(o);
-            o->ent = ent;
+            o->ent = (char *)ent;
             vec_copy(v, &o->pos);
             g = D_09D19760;
             o->prev = 0;

@@ -23,27 +23,27 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Obj *func_09C313B0(Unk09D19760 *, u8);
 extern void func_09C56ED8(Obj *);
 
-static inline u8 is_kind(char *ent) {
+static inline u8 is_kind(Unk09AC46B0 *ent) {
     u8 r = 1;
 
-    if (*(u8 *)(ent + 0x1E8) != 0x40 && *(u8 *)(ent + 0x1E8) != 0x41) {
+    if (ent->unk1E8 != 0x40 && ent->unk1E8 != 0x41) {
         r = 0;
     }
     return r;
 }
 
-void func_09D341A8_em54(char *ent, s16 arg1, s16 arg2) {
+void func_09D341A8_em54(Unk09AC46B0 *ent, s16 arg1, s16 arg2) {
     Obj *o;
     Unk09D19760 *g;
 
-    if (ent == 0 || *(u8 *)(ent + 0x1E9) != 1 || is_kind(ent) == 0) {
+    if (ent == 0 || ent->unk1E9 != 1 || is_kind(ent) == 0) {
         return;
     }
     if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
-        o = func_09C313B0(D_09D19760, *(u8 *)(ent + 0x1E8));
+        o = func_09C313B0(D_09D19760, ent->unk1E8);
         if (o != 0) {
             func_09C56ED8(o);
-            o->ent = ent;
+            o->ent = (char *)ent;
             o->unk60 = arg1;
             o->unk62 = arg2;
             g = D_09D19760;

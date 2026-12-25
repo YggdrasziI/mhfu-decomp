@@ -13,21 +13,21 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E850_em83(UnkObj_A *, s32);
-extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
+extern void func_09D1E850_em83(Unk09AC46B0 *, s32);
+extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
 
-void func_09D1EF88_em83(UnkObj_A *o)
+void func_09D1EF88_em83(Unk09AC46B0 *o)
 {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         func_09D1E958_em83(o, 0, 0);
-        func_09AC5228(o, 0x3E, 0, 0);
+        func_09AC5228((UnkObj_A *)o, 0x3E, 0, 0);
         break;
     case 1:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             o->unk1D5++;
-            func_09D1E850_em83(o, 0);
+            func_09D1E850_em83((Unk09AC46B0 *)(UnkObj_A *)o, 0);
         }
         break;
     }

@@ -1,3 +1,4 @@
+#include "unk_objects.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
@@ -8,7 +9,7 @@ typedef unsigned char u8;
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 
-void func_09D1B3F0_em14(char *a0, s16 a1) {
+void func_09D1B3F0_em14(Unk09AC46B0 *a0, s16 a1) {
     float t;
     float r;
     float g;
@@ -17,14 +18,14 @@ void func_09D1B3F0_em14(char *a0, s16 a1) {
     s32 i;
     char *e;
 
-    t = *(s8 *)(a0 + 0x7AB) / 60.0f;
+    t = *(s8 *)((char *)a0 + 0x7AB) / 60.0f;
     r = 1.0f - 0.172549009f * t;
     g = 1.0f - 0.80392158f * t;
-    n = (u8)func_08862748(*(char **)(a0 + 0x50), a1);
-    p = func_08862768(*(char **)(a0 + 0x50), a1, 0);
+    n = (u8)func_08862748(((char *)a0->unk50), a1);
+    p = func_08862768(((char *)a0->unk50), a1, 0);
     for (i = 0; i < n; i++, p++) {
-        e = *(char **)(a0 + 0x58) + *p * 16;
-        e[3] = *(u8 *)(a0 + 0x230);
+        e = ((char *)a0->unk58) + *p * 16;
+        e[3] = a0->unk230;
         switch (a1) {
         case 0:
             switch (i) {
@@ -34,7 +35,7 @@ void func_09D1B3F0_em14(char *a0, s16 a1) {
                 e[2] = (u16)(255.0f * g);
                 break;
             case 4:
-                if (*(u8 *)(a0 + 0x5B2) >= 2) e[3] = 0;
+                if (a0->unk5B2 >= 2) e[3] = 0;
                 break;
             case 7:
                 e[3] = 0;
@@ -44,7 +45,7 @@ void func_09D1B3F0_em14(char *a0, s16 a1) {
         case 1:
             switch (i) {
             case 2:
-                if (!(*(u8 *)(a0 + 0x2B8) & 1)) e[3] = 0;
+                if (!(a0->unk2B8 & 1)) e[3] = 0;
                 break;
             }
             break;
@@ -54,10 +55,10 @@ void func_09D1B3F0_em14(char *a0, s16 a1) {
                 e[3] = 0;
                 break;
             case 5:
-                if (!(*(u8 *)(a0 + 0x2B8) & 1)) e[3] = 0;
+                if (!(a0->unk2B8 & 1)) e[3] = 0;
                 break;
             case 6:
-                if (*(u8 *)(a0 + 0x5B2) < 2) e[3] = 0;
+                if (a0->unk5B2 < 2) e[3] = 0;
                 break;
             }
             break;

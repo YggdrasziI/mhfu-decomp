@@ -14,7 +14,7 @@ typedef int s32;
 
 void func_09AC73B0(UnkObj_A *o, s32 i);
 
-void func_09D1E958_em83(UnkObj_A *o, u8 mode, u8 flag)
+void func_09D1E958_em83(Unk09AC46B0 *o, u8 mode, u8 flag)
 {
     s32 n;
 
@@ -29,13 +29,13 @@ void func_09D1E958_em83(UnkObj_A *o, u8 mode, u8 flag)
         case 1:
             n = 0;
         call:
-            func_09AC73B0(o, n);
+            func_09AC73B0((UnkObj_A *)o, n);
             break;
         case 4:
-            func_09AC73B0(o, 2);
+            func_09AC73B0((UnkObj_A *)o, 2);
             break;
         }
     } else {
-        func_09AC73B0(o, 1);
+        func_09AC73B0((UnkObj_A *)o, 1);
     }
 }

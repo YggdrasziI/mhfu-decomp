@@ -8,20 +8,20 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1DFA8_em59(UnkObj_A *);
+extern void func_09D1DFA8_em59(Unk09AC46B0 *);
 
-void func_09D22150_em59(char *p) {
-    switch (*(u8 *)(p + 0x1D5)) {
+void func_09D22150_em59(Unk09AC46B0 *p) {
+    switch (p->unk1D5) {
     case 0:
-        *(u8 *)(p + 0x1D5) += 1;
-        *(s32 *)(p + 0x414) = 100;
-        p[0x280] = 0;
+        p->unk1D5 += 1;
+        p->unk414 = 100;
+        ((char *)p)[0x280] = 0;
         func_09AC5228((UnkObj_A *)p, 0x2D, 0, 0);
         break;
     case 1:
-        if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
-            *(u8 *)(p + 0x1D5) += 1;
-            func_09D1DFA8_em59((UnkObj_A *)p);
+        if ((s32)((p->unkBC & 1) != 0) == 0) {
+            p->unk1D5 += 1;
+            func_09D1DFA8_em59((Unk09AC46B0 *)(char *)p);
         }
         break;
     }

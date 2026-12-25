@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ACD2B0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 
 /* func_09ACD2B0_game_task: clears the pointer at self + 0x5C4, maps the kind
@@ -24,15 +25,15 @@ static inline char *slot_get(Unk09C121B0 *base, s32 i)
     return *(char **)((char *)base + (s32)(i * 4) + 0x1220);
 }
 
-void func_09ACD2B0_game_task(char *self)
+void func_09ACD2B0_game_task(Unk09AC46B0 *self)
 {
     u8 k;
     Unk09C121B0 *base;
     s8 i;
     char *p;
 
-    *(char **)(self + 0x5C4) = 0;
-    switch (*(u8 *)(self + 0x1E8)) {
+    *(char **)&self->unk5C4 = 0;
+    switch (self->unk1E8) {
     case 0x10:
         k = 0x1B;
         break;
@@ -59,7 +60,7 @@ void func_09ACD2B0_game_task(char *self)
         p = slot_get(base, i);
         if (p != 0 && k == *(u8 *)(p + 0x1E8) &&
             (s32)((*(s32 *)(p + 4) & 1) != 0) != 0) {
-            *(char **)(self + 0x5C4) = p;
+            *(char **)&self->unk5C4 = p;
             return;
         }
     }

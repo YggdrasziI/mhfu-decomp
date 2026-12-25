@@ -21,7 +21,7 @@ typedef struct Vec {
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern void func_09B52478_game_task(UnkObj_A *);
+extern void func_09B52478_game_task(Unk09AC46B0 *);
 
 static inline void vec_dist(Vec *a, Vec *b, f32 *pr) {
     asm {
@@ -35,7 +35,7 @@ static inline void vec_dist(Vec *a, Vec *b, f32 *pr) {
     }
 }
 
-void func_09B533A8_game_task(UnkObj_A *p, u8 k) {
+void func_09B533A8_game_task(Unk09AC46B0 *p, u8 k) {
     s32 diff;
     s32 abs;
     s32 step;
@@ -57,7 +57,7 @@ void func_09B533A8_game_task(UnkObj_A *p, u8 k) {
             func_09AC5228_game_task((UnkObj_A *)p, 0xD, 0, 0);
             break;
         }
-        *(s32 *)((char *)p + 0x464) = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
+        p->unk464 = func_09AC8AF0_game_task((UnkObj_A *)p, (Vec *)&p->unk200, (Vec *)&p->unk5D0);
         break;
     case 1:
         pr = &r;
@@ -66,11 +66,11 @@ void func_09B533A8_game_task(UnkObj_A *p, u8 k) {
         vec_dist(a, b, pr);
         if (r < 100.0f ||
             --p->unk414 <= 0) {
-            func_09B52478_game_task((UnkObj_A *)p);
+            func_09B52478_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
             break;
         }
-        *(s32 *)((char *)p + 0x464) = *(u16 *)((char *)p + 0x464);
-        diff = (u16)(*(s32 *)((char *)p + 0x464) - p->unk1F4);
+        p->unk464 = *(u16 *)&p->unk464;
+        diff = (u16)(p->unk464 - p->unk1F4);
         step = 0x800;
         if (diff >= 0x8000) {
             abs = (u16)-diff;

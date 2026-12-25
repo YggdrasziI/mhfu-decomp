@@ -26,7 +26,7 @@ typedef struct Vec {
 extern "C" {
 void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 void func_09ABAEF0_game_task(UnkObj_A *);
-void func_09B049F0_game_task(UnkObj_A *);
+void func_09B049F0_game_task(Unk09AC46B0 *);
 u8 func_08864408(f32, char *, s32);
 
 static inline void rot_yp(Vec *v, f32 a) {
@@ -49,14 +49,14 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void func_09B017C8_game_task(UnkObj_A *b) {
+void func_09B017C8_game_task(Unk09AC46B0 *b) {
     Vec v;
 
     switch (b->unk1D5) {
     case 0:
         b->unk1D5 = b->unk1D5 + 1;
-        func_09AC5228_game_task(b, 0x3E, 0, 0);
-        func_09ABAEF0_game_task(b);
+        func_09AC5228_game_task((UnkObj_A *)b, 0x3E, 0, 0);
+        func_09ABAEF0_game_task((UnkObj_A *)b);
         break;
     case 1:
         if (func_08864408(22.0f, b->unk80, 0) == 0 && b->unkBE == 0) {
@@ -68,7 +68,7 @@ void func_09B017C8_game_task(UnkObj_A *b) {
             b->unk208 = b->unk208 + v.z;
         }
         if ((bool)(b->unkBC & 1) == 0) {
-            func_09B049F0_game_task(b);
+            func_09B049F0_game_task((Unk09AC46B0 *)(UnkObj_A *)b);
         }
         break;
     }

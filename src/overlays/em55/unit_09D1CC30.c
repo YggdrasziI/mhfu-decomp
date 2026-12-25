@@ -12,7 +12,7 @@ typedef unsigned short u16;
 
 void func_09AC5228(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 void func_09ABAEF0(UnkObj_A *o);
-void func_09D1B0F0_em55(UnkObj_A *o);
+void func_09D1B0F0_em55(Unk09AC46B0 *o);
 
 void func_09D1CC30_em55(UnkObj_A *o) {
     u8 st = o->unk1D5;
@@ -28,7 +28,7 @@ void func_09D1CC30_em55(UnkObj_A *o) {
     case 1:
         if ((s32)((o->unkBC & 1) != 0) != 0) break;
         o->unk1D5 = st + 1;
-        func_09D1B0F0_em55(o);
+        func_09D1B0F0_em55((Unk09AC46B0 *)o);
         break;
     }
 }

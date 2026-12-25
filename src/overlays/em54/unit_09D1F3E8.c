@@ -9,10 +9,10 @@ typedef short s16;
 typedef unsigned char u8;
 extern s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 
-s32 func_09D1F3E8_em54(char *p) {
-    char *sub = p + 0x790;
-    if (*(s16 *)(p + 0x4C4) > 0 || *(s16 *)(p + 0x454) > 0 || *(u8 *)(p + 0x3CF) == 4 ||
-        (*(u8 *)(p + 0x298) == 4 && *(u8 *)(p + 0x299) == 0xC)) {
+s32 func_09D1F3E8_em54(Unk09AC46B0 *p) {
+    char *sub = p->unk790;
+    if (p->unk4C4 > 0 || p->unk454 > 0 || p->unk3CF == 4 ||
+        (p->unk298 == 4 && p->unk299 == 0xC)) {
         return 0;
     }
     if ((u8)func_09AD7708((UnkObj_A *)p, 2) == 1) {

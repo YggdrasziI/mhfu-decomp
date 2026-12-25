@@ -24,16 +24,16 @@ extern u8 D_09BCCA8C_game_task[];
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 
-void func_09AD3238_game_task(char *p) {
+void func_09AD3238_game_task(Unk09AC46B0 *p) {
     u8 v;
     s8 i;
     UnkObj_A *o;
 
-    if (((Flags *)D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk5C)->b1 == 0) {
+    if (((Flags *)D_09BB89B0_game_task[p->unk1E8].unk5C)->b1 == 0) {
         return;
     }
-    v = D_09BCCA8C_game_task[D_09BB89B0_game_task[*(u8 *)(p + 0x1E8)].unk152 * 8];
-    if (*(u8 *)(p + 0x544) == 1 && *(u8 *)(p + 0x545) == v) {
+    v = D_09BCCA8C_game_task[D_09BB89B0_game_task[p->unk1E8].unk152 * 8];
+    if (p->unk544 == 1 && p->unk545 == v) {
         i = 0;
         do {
             o = func_088DCEBC(D_09A4F0C4, i);
@@ -41,16 +41,16 @@ void func_09AD3238_game_task(char *p) {
                 return;
             }
         } while (++i < 4);
-        *(u8 *)(p + 0x544) = 0;
-        *(u8 *)(p + 0x545) = 0;
-        *(u8 *)(p + 0x53D) = 0;
+        p->unk544 = 0;
+        p->unk545 = 0;
+        p->unk53D = 0;
         return;
     }
     i = 0;
     do {
         o = func_088DCEBC(D_09A4F0C4, i);
         if (o != 0 && ((Unk09A652A0 *)o)->unk1138 != 0) {
-            *(u8 *)(p + 0x547) = 1;
+            p->unk547 = 1;
             return;
         }
     } while (++i < 4);

@@ -29,7 +29,7 @@ extern Unk08A62C7C *D_08A62C7C;
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_0886CC24(Unk08A62C7C *, Ent *, Vec *);
 
-void func_09D1C648_em20(UnkObj_A *p) {
+void func_09D1C648_em20(Unk09AC46B0 *p) {
     Vec pos;
     Ent e;
     s32 mode;
@@ -77,7 +77,7 @@ void func_09D1C648_em20(UnkObj_A *p) {
     e.v18 = p->unk29A;
     e.v1A = 1;
     e.v1C = 0;
-    func_08865F24(p, &pos, 2);
+    func_08865F24((UnkObj_A *)p, &pos, 2);
     pos.y = p->unk2CC;
     *(s8 *)(s + 0x39) = func_0886CC24(D_08A62C7C, &e, &pos);
 }

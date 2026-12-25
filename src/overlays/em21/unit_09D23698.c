@@ -10,7 +10,7 @@ typedef unsigned short u16;
 
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E3D8_em21(UnkObj_A *);
+extern void func_09D1E3D8_em21(Unk09AC46B0 *);
 
 static inline s32 is_set(char *e) {
     return *(u16 *)(e + 0xBC) & 1;
@@ -27,7 +27,7 @@ void func_09D23698_em21(UnkObj_A *p) {
     case 1:
         if ((s32)(is_set((char *)(p->unk1D7 * 0x40) + (s32)p) != 0) == 0) {
             (p->unk1D5)++;
-            func_09D1E3D8_em21(p);
+            func_09D1E3D8_em21((Unk09AC46B0 *)p);
             break;
         }
         if ((s32)(is_set((char *)p + 0x40) != 0) == 0) {

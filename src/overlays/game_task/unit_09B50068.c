@@ -11,13 +11,13 @@ typedef float f32;
 
 extern void func_08865E40(UnkObj_A *);
 extern void func_08865E94(UnkObj_A *);
-extern void func_09B4E768_game_task(UnkObj_A *);
+extern void func_09B4E768_game_task(Unk09AC46B0 *);
 
-void func_09B50068_game_task(UnkObj_A *o) {
+void func_09B50068_game_task(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        *(u8 *)((char *)o + 0x5F7) = 0;
+        o->unk5F7 = 0;
         o->unk280 = 2;
         func_08865E40((UnkObj_A *)o);
         o->unk244 = -10.0f;
@@ -35,7 +35,7 @@ void func_09B50068_game_task(UnkObj_A *o) {
             o->unk414 = 0;
             o->unk1D5 += 1;
             o->unk4B4 = 0;
-            func_09B4E768_game_task((UnkObj_A *)o);
+            func_09B4E768_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
             o->unk230 = 0xFF;
         }
         break;

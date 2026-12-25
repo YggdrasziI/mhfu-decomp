@@ -23,7 +23,7 @@ extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 
 void func_09AAB5C0_lobby_task(UnkObj_A *p) {
-    *(s32 *)((char *)p + 0x614) |= 8;
+    p->unk614 |= 8;
     if (p->unk1E6 == D_089CC438->unk28) {
         func_088268E0(D_089CBBEC, (char *)p + 0x64A);
     }
@@ -35,13 +35,13 @@ void func_09AAB5C0_lobby_task(UnkObj_A *p) {
         if (p->unk324 != 1) {
             func_088D5C74((UnkObj_A *)p, 1, 6, 0);
         }
-        *(u8 *)((char *)p + 0x5C8) = 0;
+        p->unk5C8 = 0;
         p->unk414 = 0;
         break;
     case 1:
     default:
-        if (++p->unk414 > 0x96 || *(u8 *)((char *)p + 0x5C8) != 0) {
-            if (*(u8 *)((char *)p + 0x5C8) == 1) {
+        if (++p->unk414 > 0x96 || p->unk5C8 != 0) {
+            if (p->unk5C8 == 1) {
                 func_09AAEE70_lobby_task((UnkObj_A *)p, 0, 8, 0);
             } else {
                 func_09AAF0B0_lobby_task((UnkObj_A *)p, 0, 2, 0);

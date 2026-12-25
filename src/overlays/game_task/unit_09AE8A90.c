@@ -20,6 +20,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+#include "unk_objects.h"
 #include "unk_records.h"
 
 typedef struct {
@@ -36,19 +37,10 @@ typedef struct Hdr {
     void *p4;
 } Hdr;
 
-typedef struct Obj {
-    char pad_0[0x1E8];
-    u8 b1E8;
-    char pad_1E9[0x17];
-    Vec pos;
-    char pad_210[0x8A];
-    u16 h29A;
-} Obj;
-
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-extern Hdr *func_09AD1BB8_game_task(Obj *, char *, s32);
-extern Pt *func_09AD1D08_game_task(Obj *, char *);
+extern Hdr *func_09AD1BB8_game_task(UnkObj_A *, char *, s32);
+extern Pt *func_09AD1D08_game_task(UnkObj_A *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -95,7 +87,7 @@ static inline f32 vec_dist_xz(Vec *a, Vec *b) {
     return r;
 }
 
-u8 func_09AE8A90_game_task(Obj *o, Pt *out) {
+u8 func_09AE8A90_game_task(Unk09AC46B0 *o, Pt *out) {
     char *tbl;
     Hdr *hdr;
     Pt *pts;
@@ -106,10 +98,10 @@ u8 func_09AE8A90_game_task(Obj *o, Pt *out) {
     f32 d;
     Vec v;
 
-    tbl = (char *)D_09BB89B0_game_task[o->b1E8].unk158;
+    tbl = (char *)D_09BB89B0_game_task[o->unk1E8].unk158;
     sel = 0;
-    hdr = func_09AD1BB8_game_task(o, *(char **)(tbl + 8), (s16)o->h29A);
-    pts = func_09AD1D08_game_task(o, *(char **)(tbl + 8));
+    hdr = func_09AD1BB8_game_task((UnkObj_A *)o, *(char **)(tbl + 8), (s16)o->unk29A);
+    pts = func_09AD1D08_game_task((UnkObj_A *)o, *(char **)(tbl + 8));
     if (hdr == 0 || hdr->p4 == 0) {
         sel = 0;
         out->x = 1000.0f;
@@ -118,7 +110,7 @@ u8 func_09AE8A90_game_task(Obj *o, Pt *out) {
     } else {
         for (i = 0; i < hdr->h2; i++) {
             vec_set(&v, pts[i].x, pts[i].y, pts[i].z, 0.0f);
-            d = vec_dist_xz(&o->pos, &v);
+            d = vec_dist_xz((Vec *)&o->unk200, &v);
             if (sel == i) {
                 best = d;
             } else if (best > d) {

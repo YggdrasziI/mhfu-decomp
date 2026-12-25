@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AE2FD8_game_task.
  */
+#include "unk_objects.h"
 #include "unk_quest.h"
 
 /* func_09AE2FD8_game_task: sets the halfwords at +0x35E and +0x2BA to 10,
@@ -110,81 +111,40 @@ static inline void ang_to_rad(Vec *out, Ang *in) {
 }
 
 static inline u16 adiff(s32 a, s32 b) { return a - b; }
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0xBC - 0x4];
-    u16 hBC; /* 0xBC */
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x1E8 - 0x1D6];
-    u8 b1E8; /* 0x1E8 */
-    char pad1E9[0x1F4 - 0x1E9];
-    s32 w1F4; /* 0x1F4 */
-    char pad1F8[0x230 - 0x1F8];
-    u8 b230; /* 0x230 */
-    char pad231[0x240 - 0x231];
-    f32 px; /* 0x240 */
-    f32 py; /* 0x244 */
-    f32 pz; /* 0x248 */
-    char pad24C[0x254 - 0x24C];
-    f32 f254; /* 0x254 */
-    f32 f258; /* 0x258 */
-    char pad25C[0x280 - 0x25C];
-    u8 b280; /* 0x280 */
-    char pad281[0x2BA - 0x281];
-    s16 h2BA; /* 0x2BA */
-    char pad2BC[0x35E - 0x2BC];
-    s16 h35E; /* 0x35E */
-    u16 h360; /* 0x360 */
-    char pad362[0x410 - 0x362];
-    s32 w410; /* 0x410 */
-    s32 timer; /* 0x414 */
-    char pad418[0x638 - 0x418];
-    s32 w638; /* 0x638 */
-};
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
-s32 func_09AC92B0_game_task(Obj *o, u8 a, s16 b);
-void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_0886AB7C(Unk08A62C7C *, Obj *o);
-void func_08865E64(Obj *o);
-void func_08865E40(Obj *o);
-s32 func_09AD4BD0_game_task(Obj *o);
-s32 func_09AC93D8_game_task(Obj *o);
-s32 func_09AC9558_game_task(Obj *o);
-void func_09AC9608_game_task(Obj *o);
+s32 func_09AC92B0_game_task(Unk09AC46B0 *o, u8 a, s16 b);
+void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
+void func_0886AB7C(Unk08A62C7C *, Unk09AC46B0 *o);
+void func_08865E64(Unk09AC46B0 *o);
+void func_08865E40(Unk09AC46B0 *o);
+s32 func_09AD4BD0_game_task(Unk09AC46B0 *o);
+s32 func_09AC93D8_game_task(Unk09AC46B0 *o);
+s32 func_09AC9558_game_task(Unk09AC46B0 *o);
+void func_09AC9608_game_task(Unk09AC46B0 *o);
 
-void func_09AE2FD8_game_task(Obj *obj) {
+void func_09AE2FD8_game_task(Unk09AC46B0 *obj) {
     Vec dir;
     Vec t;
     Ang a;
     Mtx m;
     Vec rot;
 
-    obj->h35E = 10;
-    obj->h2BA = 10;
+    obj->unk35E = 10;
+    obj->unk2BA = 10;
     func_09AC92B0_game_task(obj, 0, 0);
-    switch (obj->state) {
+    switch (obj->unk1D5) {
     case 0:
-        obj->state++;
-        obj->b280 = 2;
-        if (adiff(obj->h360, obj->w1F4) < 0x8000) {
+        obj->unk1D5++;
+        obj->unk280 = 2;
+        if (adiff(obj->unk360, obj->unk1F4) < 0x8000) {
             func_09AC5228_game_task(obj, 0x3E, 0, 10);
         } else {
             func_09AC5228_game_task(obj, 0x43, 0, 10);
         }
         func_0886AB7C(D_08A62C7C, obj);
         a.x = 0;
-        a.y = obj->h360 + 0x8000;
+        a.y = obj->unk360 + 0x8000;
         a.z = 0;
         ang_to_rad(&rot, &a);
         mtx_identity(&m);
@@ -194,60 +154,60 @@ void func_09AE2FD8_game_task(Obj *obj) {
         dir.z = -21.0f;
         vec_xform(&dir, &m, &t);
         func_08865E64(obj);
-        obj->px = t.x;
-        obj->py = t.y;
-        obj->pz = t.z;
-        obj->f254 = -1.09f;
-        obj->f258 = 0.28f;
+        obj->unk240 = t.x;
+        obj->unk244 = t.y;
+        obj->unk248 = t.z;
+        obj->unk254 = -1.09f;
+        obj->unk258 = 0.28f;
         break;
     case 1:
-        if (obj->pz * obj->f258 >= 0.0f) {
-            obj->f258 = 0.0f;
+        if (obj->unk248 * obj->unk258 >= 0.0f) {
+            obj->unk258 = 0.0f;
         }
         if (func_09AD4BD0_game_task(obj) != 0) {
-            obj->state++;
-            obj->b280 = 0;
+            obj->unk1D5++;
+            obj->unk280 = 0;
             func_09AC5228_game_task(obj, 0x3F, 6, 0);
-            obj->timer = 0x96;
+            obj->unk414 = 0x96;
             func_08865E40(obj);
         }
         break;
     case 2:
-        if ((bool)(obj->hBC & 1) != 0) {
+        if ((bool)(obj->unkBC & 1) != 0) {
             break;
         }
-        obj->state++;
+        obj->unk1D5++;
         func_09AC5228_game_task(obj, 0x40, 0, 0);
-        obj->timer = 0x3C;
+        obj->unk414 = 0x3C;
         func_09AC93D8_game_task(obj);
-        obj->w410 &= ~1;
+        obj->unk410 &= ~1;
         break;
     case 3:
         func_09AC9558_game_task(obj);
-        if ((bool)(obj->hBC & 1) != 0) {
+        if ((bool)(obj->unkBC & 1) != 0) {
             break;
         }
-        obj->state++;
-        if (obj->b1E8 == 4) {
-            obj->timer = 0x960;
+        obj->unk1D5++;
+        if (obj->unk1E8 == 4) {
+            obj->unk414 = 0x960;
         } else {
-            obj->timer = 0x384;
+            obj->unk414 = 0x384;
         }
         break;
     case 4:
-        if (--obj->timer <= 0 || func_09AC9558_game_task(obj) <= 0) {
-            obj->state++;
+        if (--obj->unk414 <= 0 || func_09AC9558_game_task(obj) <= 0) {
+            obj->unk1D5++;
             func_09AC9608_game_task(obj);
-            obj->timer = 0x3C;
+            obj->unk414 = 0x3C;
         }
         break;
     case 5:
-        if (--obj->timer <= 0) {
-            obj->w638 &= ~0x8000;
-            obj->b230 = 0;
+        if (--obj->unk414 <= 0) {
+            obj->unk638 &= ~0x8000;
+            obj->unk230 = 0;
             obj->vfunc_88(5, 2, 4);
         } else {
-            obj->b230 = (u32)(255.0f * ((f32)obj->timer / 60.0f));
+            obj->unk230 = (u32)(255.0f * ((f32)obj->unk414 / 60.0f));
         }
         break;
     }

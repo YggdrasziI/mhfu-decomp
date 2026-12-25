@@ -4,5 +4,5 @@
  */
 #include "unk_objects.h"
 
-void func_09D20610_em14(UnkObj_A *arg0) {
+void func_09D20610_em14(Unk09AC46B0 *arg0) {
 }

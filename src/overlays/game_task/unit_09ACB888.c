@@ -11,9 +11,9 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern u8 func_08864348(char *, s32, f32);
-extern s32 func_09ACB940_game_task(char *, s32, s32, s32);
+extern s32 func_09ACB940_game_task(Unk09AC46B0 *, s32, s32, s32);
 
-s32 func_09ACB888_game_task(UnkObj_A *self, s32 n, s32 a, s32 b, s32 c) {
+s32 func_09ACB888_game_task(Unk09AC46B0 *self, s32 n, s32 a, s32 b, s32 c) {
     s32 ret = 0;
     f32 t = n;
     f32 s = self->unk4B0;
@@ -22,7 +22,7 @@ s32 func_09ACB888_game_task(UnkObj_A *self, s32 n, s32 a, s32 b, s32 c) {
         t *= s;
     }
     if (func_08864348(self->unk80, 0, t)) {
-        ret = func_09ACB940_game_task((char *)self, a, b, c);
+        ret = func_09ACB940_game_task(self, a, b, c);
     }
     return ret;
 }

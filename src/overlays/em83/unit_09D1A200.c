@@ -12,26 +12,26 @@ typedef int s32;
 typedef float f32;
 
 extern void func_09AC8EE0(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
-extern void func_09AD3108(UnkObj_A *p, s32 bit);
-extern s32 func_09AC9020(UnkObj_A *o, s16 a1);
+extern void func_09AD3108(Unk09AC46B0 *p, s32 bit);
+extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
 /* The second parameter is unread here; the callers pass it. */
-void func_09D1A200_em83(char *o, s32 a) {
-    char *w = o + 0x790;
+void func_09D1A200_em83(Unk09AC46B0 *o, s32 a) {
+    char *w = o->unk790;
     s16 v;
 
     func_09AC8EE0((UnkObj_A *)o, 1, 0, 0);
-    func_09AD3108((UnkObj_A *)o, 3);
-    func_09AD3108((UnkObj_A *)o, 4);
+    func_09AD3108(o, 3);
+    func_09AD3108(o, 4);
     *(s16 *)(w + 0x10) = 0;
-    v = func_09AC9020((UnkObj_A *)o, 0);
-    *(s16 *)(o + 0x2E4) = v;
-    *(s16 *)(o + 0x41E) = v;
-    *(u8 *)(o + 0x4B5) = 1;
-    *(u8 *)(o + 0x4B6) = 1;
-    *(u8 *)(o + 0x52D) = 0;
-    *(u8 *)(o + 0x3D0) = 0;
-    *(f32 *)(o + 0x2A8) = 500.0f;
+    v = func_09AC9020(o, 0);
+    o->unk2E4 = v;
+    o->unk41E = v;
+    o->unk4B5 = 1;
+    o->unk4B6 = 1;
+    o->unk52D = 0;
+    o->unk3D0 = 0;
+    o->unk2A8 = 500.0f;
     *(s16 *)(w + 0xA) = 0x4000;
     *(s32 *)(w + 0x30) = 0x100;
     *(s32 *)(w + 0x34) = 0x200;

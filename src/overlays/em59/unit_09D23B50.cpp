@@ -1,6 +1,7 @@
 /* unit_09D23B50: module em59 (ULES01213)
  * Bounds (hypothesis): one function, func_09D23B50_em59.
  */
+#include "unk_objects.h"
 #include "unk_quest.h"
 
 /* func_09D23B50_em59: same shape as func_09D256C0_em14
@@ -16,89 +17,61 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x80 - 0x4];
-    char sub80[0xBC - 0x80]; /* 0x80 */
-    u16 hBC; /* 0xBC */
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x230 - 0x1D6];
-    u8 b230; /* 0x230 */
-    char pad231[0x280 - 0x231];
-    u8 b280; /* 0x280 */
-    char pad281[0x2BA - 0x281];
-    s16 h2BA; /* 0x2BA */
-    char pad2BC[0x410 - 0x2BC];
-    s32 w410; /* 0x410 */
-    s32 timer; /* 0x414 */
-    char pad418[0x6DB - 0x418];
-    u8 b6DB; /* 0x6DB */
-};
-
 extern "C" {
 extern Unk08A62C7C *D_08A62C7C;
 
-void func_09AC92B0(Obj *o, s32 a, s32 b);
-void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_09D1D8B8_em59(char *a0);
-void func_0886AB7C(Unk08A62C7C *, Obj *o);
+void func_09AC92B0(Unk09AC46B0 *o, s32 a, s32 b);
+void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
+void func_09D1D8B8_em59(Unk09AC46B0 *a0);
+void func_0886AB7C(Unk08A62C7C *, Unk09AC46B0 *o);
 u8 func_08864348(float, char *, s32);
-s32 func_09AC93D8(Obj *o);
-s32 func_09AC9558(Obj *o);
-u8 func_0886A3AC(Unk08A62C7C *, Obj *o);
-void func_09AC9608(Obj *o);
+s32 func_09AC93D8(Unk09AC46B0 *o);
+s32 func_09AC9558(Unk09AC46B0 *o);
+u8 func_0886A3AC(Unk08A62C7C *, Unk09AC46B0 *o);
+void func_09AC9608(Unk09AC46B0 *o);
 
-void func_09D23B50_em59(Obj *o) {
+void func_09D23B50_em59(Unk09AC46B0 *o) {
     u8 st;
 
-    o->h2BA = 5;
+    o->unk2BA = 5;
     func_09AC92B0(o, 0, 0);
-    st = o->state;
+    st = o->unk1D5;
     switch (st) {
     case 0:
-        o->state = st + 1;
+        o->unk1D5 = st + 1;
         func_09AC5228(o, 0x44, 0, 0);
-        func_09D1D8B8_em59((char *)o);
-        o->w410 &= ~2;
-        o->b280 = 3;
+        func_09D1D8B8_em59(o);
+        o->unk410 &= ~2;
+        o->unk280 = 3;
         func_0886AB7C(D_08A62C7C, o);
         break;
     case 1:
-        func_08864348(212.0f, o->sub80, 0);
-        if ((s32)((o->hBC & 1) != 0) != 0) break;
-        o->timer = 0x708;
-        o->state++;
+        func_08864348(212.0f, (char *)o->unk80, 0);
+        if ((s32)((o->unkBC & 1) != 0) != 0) break;
+        o->unk414 = 0x708;
+        o->unk1D5++;
         func_09AC93D8(o);
-        o->w410 &= ~1;
+        o->unk410 &= ~1;
         break;
     case 2:
         func_09AC9558(o);
         if (!func_0886A3AC(D_08A62C7C, o)) break;
-        if (--o->timer <= 0) {
-            o->state++;
-            o->timer = 0x96;
+        if (--o->unk414 <= 0) {
+            o->unk1D5++;
+            o->unk414 = 0x96;
             func_09AC9608(o);
         }
         break;
     case 3:
-        if (o->timer > 0) {
-            o->timer--;
+        if (o->unk414 > 0) {
+            o->unk414--;
         }
-        if (o->timer <= 0) {
-            if (o->b6DB != 0) {
+        if (o->unk414 <= 0) {
+            if (o->unk6DB != 0) {
                 o->vfunc_88(5, 3, 4);
             }
         } else {
-            o->b230 = (u32)(255.0f * ((f32)o->timer / 150.0f));
+            o->unk230 = (u32)(255.0f * ((f32)o->unk414 / 150.0f));
         }
         break;
     }

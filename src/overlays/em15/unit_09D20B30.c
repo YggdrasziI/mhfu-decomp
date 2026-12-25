@@ -13,7 +13,7 @@ extern u8 func_08864348(float, char *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E608_em15(UnkObj_A *, u8);
 extern u8 func_09D1EB18_em15(UnkObj_A *);
-extern void func_09D1EC70_em15(UnkObj_A *);
+extern void func_09D1EC70_em15(Unk09AC46B0 *);
 
 /* State machine on the byte at +0x1D5. */
 void func_09D20B30_em15(UnkObj_A *p) {
@@ -35,7 +35,7 @@ void func_09D20B30_em15(UnkObj_A *p) {
     case 2:
         if (func_09D1EB18_em15(p)) {
             (p->unk1D5)++;
-            func_09D1EC70_em15(p);
+            func_09D1EC70_em15((Unk09AC46B0 *)p);
         }
         break;
     }

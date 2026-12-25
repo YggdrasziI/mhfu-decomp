@@ -1,12 +1,14 @@
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
 typedef unsigned int u32;
 
-void func_09D1F4A0_em02(u8 *p)
+void func_09D1F4A0_em02(Unk09AC46B0 *p)
 {
-    u8 t = p[0x1E8];
-    s8 *q = (s8 *)(p + 0x790);
+    u8 t = ((u8 *)p)[0x1E8];
+    s8 *q = (s8 *)(p->unk790);
     s16 x;
     s16 y;
 
@@ -18,7 +20,7 @@ void func_09D1F4A0_em02(u8 *p)
             x = 0x3C;
             y = x;
         }
-        if ((u8) ((*(u32 *)(p + 0x638) & 0x20) != 0) != 0) {
+        if ((u8) ((p->unk638 & 0x20) != 0) != 0) {
             switch (q[0x70]) {
             case 0:
                 q[0x6F]++;

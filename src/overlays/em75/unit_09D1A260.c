@@ -23,7 +23,7 @@ extern Unk09D19760 *D_09D19760;
 extern Obj *func_09C2FCB0(Unk09D19760 *);
 extern void func_09C56ED8(Obj *);
 
-void func_09D1A260_em75(UnkObj_A *ent) {
+void func_09D1A260_em75(Unk09AC46B0 *ent) {
     Obj *o;
     Unk09D19760 *g;
 

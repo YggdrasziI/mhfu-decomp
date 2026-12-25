@@ -3,6 +3,8 @@
  * Starts a key-frame track: s16 variant of func_09D29000_em83; the track is
  * stepped by func_09D29348_em83.
  */
+#include "unk_objects.h"
+
 typedef signed char s8;
 typedef short s16;
 typedef float f32;
@@ -27,7 +29,7 @@ extern Key *D_09D2F980_em83[];
 extern Track D_09D311A8_em83;
 extern Key *D_09D311C0_em83;
 
-void func_09D292A0_em83(void *a0, s8 a1) {
+void func_09D292A0_em83(Unk09AC46B0 *a0, s8 a1) {
     Track *s = &D_09D311A8_em83;
     Key *k;
 

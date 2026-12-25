@@ -27,7 +27,7 @@ extern void func_09ACC558_game_task(UnkObj_A *p);
 extern void func_09ACC8A0_game_task(UnkObj_A *p);
 extern void func_09ACC728_game_task(UnkObj_A *p);
 extern void func_09AD10A0_game_task(UnkObj_A *p, char *q);
-extern void func_09B52478_game_task(UnkObj_A *p);
+extern void func_09B52478_game_task(Unk09AC46B0 *p);
 extern s32 func_0886A58C(Unk08A62C7C *arg0, UnkObj_A *arg1);
 extern void func_09ADA340_game_task(UnkObj_A *p);
 
@@ -63,18 +63,18 @@ static inline f32 xz_dist(Vec *p, Vec *q) {
 }
 
 /* func_09B521F8_game_task (game_task.ovl, ULES01213) */
-void func_09B521F8_game_task(char *o, s32 a1, s32 a2, u8 a3) {
+void func_09B521F8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
     char *p;
 
-    *(s16 *)(o + 0x79E) = 0;
-    p = o + 0x790;
+    *(s16 *)&o->unk790[14] = 0;
+    p = o->unk790;
     switch ((u16)a1) {
     case 0:
-        o[0x280] = 0;
+        ((char *)o)[0x280] = 0;
         switch ((u16)a2) {
         case 8:
-            o[0x4B5] = 0;
-            o[0x4B4] = 5;
+            ((char *)o)[0x4B5] = 0;
+            ((char *)o)[0x4B4] = 5;
             break;
         case 0xB:
             func_09ACC930_game_task((UnkObj_A *)o);
@@ -91,31 +91,31 @@ void func_09B521F8_game_task(char *o, s32 a1, s32 a2, u8 a3) {
         }
         break;
     case 1:
-        o[0x280] = 0;
-        func_09AD10A0_game_task((UnkObj_A *)o, o + 0x5D0);
+        ((char *)o)[0x280] = 0;
+        func_09AD10A0_game_task((UnkObj_A *)o, (char *)o + 0x5D0);
     case 2:
-        switch (*(u8 *)(o + 0x299)) {
+        switch (o->unk299) {
         case 1:
-            func_09AD10A0_game_task((UnkObj_A *)o, o + 0x5D0);
+            func_09AD10A0_game_task((UnkObj_A *)o, (char *)o + 0x5D0);
             break;
         case 2:
-            func_09AD10A0_game_task((UnkObj_A *)o, o + 0x5D0);
-            o[0x637] = 1;
-            *(f32 *)(o + 0x76C) = xz_dist((Vec *)(o + 0x200), (Vec *)(o + 0x5D0));
+            func_09AD10A0_game_task((UnkObj_A *)o, (char *)o + 0x5D0);
+            ((char *)o)[0x637] = 1;
+            o->unk76C = xz_dist((Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0));
             break;
         }
         break;
     case 3:
-        o[0x280] = 0;
+        ((char *)o)[0x280] = 0;
         if ((u32)((u16)a2 - 0xC) < 3) {
             if (*(s8 *)(p + 0x52) == 0) {
-                func_09B52478_game_task((UnkObj_A *)o);
+                func_09B52478_game_task(o);
                 return;
             }
         }
         break;
     case 4:
-        o[0x280] = 0;
+        ((char *)o)[0x280] = 0;
         switch ((u16)a2) {
         case 5:
             func_09ACC8A0_game_task((UnkObj_A *)o);

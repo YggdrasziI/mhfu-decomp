@@ -16,8 +16,8 @@ typedef struct {
 
 extern "C" void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern "C" u8 func_08864348(float, char *, s32);
-extern "C" void func_09AF4090_game_task(UnkObj_A *);
-extern "C" void func_09AF4288_game_task(UnkObj_A *);
+extern "C" void func_09AF4090_game_task(Unk09AC46B0 *);
+extern "C" void func_09AF4288_game_task(Unk09AC46B0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -41,7 +41,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-extern "C" void func_09AF5320_game_task(UnkObj_A *o) {
+extern "C" void func_09AF5320_game_task(Unk09AC46B0 *o) {
     Vec a __attribute__((aligned(16)));
     Vec b __attribute__((aligned(16)));
 
@@ -58,7 +58,7 @@ extern "C" void func_09AF5320_game_task(UnkObj_A *o) {
         }
         break;
     case 2:
-        func_09AF4090_game_task((UnkObj_A *)o);
+        func_09AF4090_game_task(o);
         vec_copy(&a, (Vec *)&o->unk200);
         vec_copy(&b, (Vec *)&o->unk5D0);
         a.y = 0.0f;
@@ -70,7 +70,7 @@ extern "C" void func_09AF5320_game_task(UnkObj_A *o) {
         break;
     case 3:
         if ((bool)(o->unkBC & 1) == 0) {
-            func_09AF4288_game_task((UnkObj_A *)o);
+            func_09AF4288_game_task((Unk09AC46B0 *)(UnkObj_A *)o);
         }
         break;
     }

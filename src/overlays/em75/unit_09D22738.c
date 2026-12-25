@@ -29,17 +29,17 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Obj *func_09C32148(Unk09D19760 *, u8);
 extern void func_09C56ED8(Obj *);
 
-void func_09D22738_em75(UnkObj_A *ent) {
+void func_09D22738_em75(Unk09AC46B0 *ent) {
     Obj *o;
     Unk09D19760 *g;
 
-    if ((u8)func_08865BAC(ent) != 0) {
+    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
         o = func_09C32148(D_09D19760, ent->unk1E8);
         if (o != 0) {
             func_09C56ED8(o);
             o->ent = (char *)ent;
-            func_08865F24(ent, &o->pos, 0x2B);
-            func_08865F24(ent, &o->pos2, 0x29);
+            func_08865F24((UnkObj_A *)ent, &o->pos, 0x2B);
+            func_08865F24((UnkObj_A *)ent, &o->pos2, 0x29);
             o->pos.y = ent->unk2CC;
             g = D_09D19760;
             o->prev = 0;

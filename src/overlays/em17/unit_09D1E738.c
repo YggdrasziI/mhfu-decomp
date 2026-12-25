@@ -21,7 +21,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09ACD390(char *, s32, Vec *, f32);
 extern void func_09ACB610(UnkObj_A *, s32, s32, s32);
 
-void func_09D1E738_em17(UnkObj_A *p) {
+void func_09D1E738_em17(Unk09AC46B0 *p) {
     Vec v;
 
     v.y = 10.0f;
@@ -29,6 +29,6 @@ void func_09D1E738_em17(UnkObj_A *p) {
     v.x = 0.0f;
     func_09ACD390((char *)p, 0x22, &v, 1.6f);
     if (D_089CC438->unk1C % 135 == 0) {
-        func_09ACB610(p, 0x57, 0x23, 0);
+        func_09ACB610((UnkObj_A *)p, 0x57, 0x23, 0);
     }
 }

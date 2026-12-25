@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B32788_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B32788_game_task: compares the s16 at +0x790+0x4E with a value
  * chosen by the kind byte at +0x1E8. Offsets are raw. */
@@ -10,11 +11,11 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-s32 func_09B32788_game_task(char *p) {
-    char *s = p + 0x790;
+s32 func_09B32788_game_task(Unk09AC46B0 *p) {
+    char *s = p->unk790;
     s16 v;
 
-    switch (*(u8 *)(p + 0x1E8)) {
+    switch (p->unk1E8) {
     case 0x35:
     default:
         v = 0xF;
@@ -24,7 +25,7 @@ s32 func_09B32788_game_task(char *p) {
         break;
     case 0x34:
     case 0x55:
-        if ((s32)((*(s32 *)(p + 0x638) & 0x20) != 0) != 0) {
+        if ((s32)((p->unk638 & 0x20) != 0) != 0) {
             v = 0x3C;
         } else {
             v = 0x96;

@@ -52,7 +52,7 @@ void func_08865E40(UnkObj_A *);
 void func_08873554(char *, char *);
 void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09B11A48_game_task(UnkObj_A *p) {
+void func_09B11A48_game_task(Unk09AC46B0 *p) {
     p->unk575 = 2;
     p->unk276 = 2;
     p->unk35E = 10;
@@ -62,17 +62,17 @@ void func_09B11A48_game_task(UnkObj_A *p) {
     case 0:
         p->unk280 = 2;
         p->unk1D5 = p->unk1D5 + 1;
-        func_08865E40(p);
+        func_08865E40((UnkObj_A *)p);
         p->unk523 = 1;
         if (p->unk324 != 0x3E9) {
-            func_09AC5228_game_task(p, 1, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 1, 0, 0);
         }
         break;
     case 1:
         if (p->unk6DB != 0) {
             func_08873554((char *)D_08A62C7C, (char *)D_08A62C7C->unk4B8);
-            if ((u16)(D_08A62C7C->unk404[19] - D_08A62C7C->unk4B8[19]) >= *(s8 *)((char *)p + 0x492)) {
-                ((VObj *)p)->vfunc_88(2, 0xF, 4);
+            if ((u16)(D_08A62C7C->unk404[19] - D_08A62C7C->unk4B8[19]) >= p->unk492) {
+                ((VObj *)(UnkObj_A *)p)->vfunc_88(2, 0xF, 4);
             }
         }
         break;

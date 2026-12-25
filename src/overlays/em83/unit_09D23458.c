@@ -14,20 +14,20 @@ typedef unsigned char u8;
 
 extern void func_09ABAEF0(UnkObj_A *self);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E850_em83(UnkObj_A *self, s32);
+extern void func_09D1E850_em83(Unk09AC46B0 *self, s32);
 
-void func_09D23458_em83(UnkObj_A *self) {
+void func_09D23458_em83(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;
         self->unk410 &= ~2;
-        func_09ABAEF0(self);
-        func_09AC5228(self, 0x3F, 0, 0);
+        func_09ABAEF0((UnkObj_A *)self);
+        func_09AC5228((UnkObj_A *)self, 0x3F, 0, 0);
         break;
     case 1:
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             self->unk1D5 += 1;
-            func_09D1E850_em83(self, 0);
+            func_09D1E850_em83((Unk09AC46B0 *)(UnkObj_A *)self, 0);
         }
         break;
     }

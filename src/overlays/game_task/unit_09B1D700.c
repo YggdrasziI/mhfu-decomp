@@ -4,7 +4,7 @@
  * copies its 3x3 part into parts 6 and 10 of the model at +0x80.
  * Offsets are raw; bounds are a hypothesis.
  */
-
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -12,7 +12,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
 
-extern f32 func_09B1DFB0_game_task(char *);
+extern f32 func_09B1DFB0_game_task(Unk09AC46B0 *);
 extern void func_088606D0(char *, f32, f32, f32);
 extern char *func_0886421C(char *, s32);
 
@@ -95,11 +95,11 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-static inline s32 flag_20(char *p) {
-    return (*(u32 *)(p + 0x638) & 0x20) != 0;
+static inline s32 flag_20(Unk09AC46B0 *p) {
+    return (p->unk638 & 0x20) != 0;
 }
 
-void func_09B1D700_game_task(char *p) {
+void func_09B1D700_game_task(Unk09AC46B0 *p) {
     float m[16] __attribute__((aligned(16)));
     char *s;
     char *q;
@@ -108,8 +108,8 @@ void func_09B1D700_game_task(char *p) {
     f32 d, e, g;
     s32 f;
 
-    s = *(char **)(p + 0x190);
-    if (*(u8 *)(p + 0x1E8) == 0x43 || *(u8 *)(p + 0x1E8) == 0x57) {
+    s = ((char *)p->unk190);
+    if (p->unk1E8 == 0x43 || p->unk1E8 == 0x57) {
         t = func_09B1DFB0_game_task(p);
         mtx_identity(m);
         f = flag_20(p);
@@ -138,7 +138,7 @@ void func_09B1D700_game_task(char *p) {
             rot_y(m, 0.0f);
             rot_z(m, 0.0f);
         }
-        q = func_0886421C(p + 0x80, 6);
+        q = func_0886421C(p->unk80, 6);
         *(f32 *)(q + 0x150) = m[0];
         *(f32 *)(q + 0x154) = m[1];
         *(f32 *)(q + 0x158) = m[2];
@@ -148,7 +148,7 @@ void func_09B1D700_game_task(char *p) {
         *(f32 *)(q + 0x170) = m[8];
         *(f32 *)(q + 0x174) = m[9];
         *(f32 *)(q + 0x178) = m[10];
-        q = func_0886421C(p + 0x80, 10);
+        q = func_0886421C(p->unk80, 10);
         *(f32 *)(q + 0x150) = m[0];
         *(f32 *)(q + 0x154) = m[1];
         *(f32 *)(q + 0x158) = m[2];

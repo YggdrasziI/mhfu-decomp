@@ -21,18 +21,18 @@ extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
 extern s32 func_09AD9B50_game_task(UnkObj_A *, u16, u8);
-extern void func_09B16F60_game_task(UnkObj_A *, s32, s32);
-extern void func_09B64778_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
+extern void func_09B16F60_game_task(Unk09AC46B0 *, s32, s32);
+extern void func_09B64778_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 
-void func_09B19170_game_task(UnkObj_A *p) {
+void func_09B19170_game_task(Unk09AC46B0 *p) {
     char *s = p->unk790;
     s32 flag = 0;
 
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        func_09AC5228_game_task(p, 0x14, 0, 0);
-        func_08865E40(p);
+        func_09AC5228_game_task((UnkObj_A *)p, 0x14, 0, 0);
+        func_08865E40((UnkObj_A *)p);
         p->unk244 = 150.0f;
         p->unk254 = -20.0f;
         p->unk248 = 25.0f;
@@ -58,7 +58,7 @@ void func_09B19170_game_task(UnkObj_A *p) {
                 *(f32 *)(s + 0x8) = p->unk248;
                 p->unk248 = 0.0f;
             }
-            func_09AC8DE0_game_task(p, s + 0x20);
+            func_09AC8DE0_game_task((UnkObj_A *)p, s + 0x20);
             if (*(f32 *)(s + 0x8) != 0.0f) {
                 p->unk248 = *(f32 *)(s + 0x8);
                 *(f32 *)(s + 0x8) = 0.0f;
@@ -69,18 +69,18 @@ void func_09B19170_game_task(UnkObj_A *p) {
             }
         }
         if (p->unk637 != 0 && p->unk280 == 2) {
-            func_09AD9B50_game_task(p, 0x100, 0);
+            func_09AD9B50_game_task((UnkObj_A *)p, 0x100, 0);
         }
         if (flag && p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
             p->unk280 = 0;
             p->unk204 = p->unk2CC;
-            func_09AC5228_game_task(p, 0x15, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)p, 0x15, 0, 0);
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
-            func_09B16F60_game_task(p, 0, 0);
+            func_09B16F60_game_task((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }
         break;
     }

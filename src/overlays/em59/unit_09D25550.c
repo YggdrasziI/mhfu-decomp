@@ -20,11 +20,11 @@ extern Unk09C18FD0 *D_09C18FD0;
 extern void func_09B63C58(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
 extern void func_09C8A430(f32, UnkObj_A *, s32, s32);
 
-void func_09D25550_em59(UnkObj_A *p, u8 a, u8 b, f32 scale, s32 flag) {
+void func_09D25550_em59(Unk09AC46B0 *p, u8 a, u8 b, f32 scale, s32 flag) {
     if (p->unk204 <= 1000.0f + p->unk2CC) {
-        func_09C8A430(scale * p->unk220, p, a, b);
+        func_09C8A430(scale * p->unk220, (UnkObj_A *)p, a, b);
         if ((u8)flag) {
-            func_09B63C58(D_09C18FD0, p, (Vec *)&p->unk200, 3);
+            func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)&p->unk200, 3);
         }
     }
 }

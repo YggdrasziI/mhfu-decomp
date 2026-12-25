@@ -20,7 +20,7 @@ extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, UnkObj_A *arg2);
 extern u8 func_08864348(char *, s32, float);
 extern u8 func_08864408(char *, s32, float);
 extern void func_09AC8DE0_game_task(UnkObj_A *, s32 *);
-extern void func_09AE93E8_game_task(UnkObj_A *);
+extern void func_09AE93E8_game_task(Unk09AC46B0 *);
 
 static inline u8 test_bit0(UnkObj_A *p)
 {
@@ -66,7 +66,7 @@ void func_09AEDDA0_game_task(UnkObj_A *p)
         if (!test_bit0(p)) {
             p->unk280 = 4;
             p->unk1D5++;
-            func_09AE93E8_game_task(p);
+            func_09AE93E8_game_task((Unk09AC46B0 *)p);
         }
         break;
     }

@@ -16,7 +16,7 @@ extern u8 func_08864348(char *, s32, f32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D20B08_em55(UnkObj_A *);
 extern void func_09D20400_em55(UnkObj_A *, s32);
-extern void func_09D1B0F0_em55(UnkObj_A *);
+extern void func_09D1B0F0_em55(Unk09AC46B0 *);
 
 static inline s32 func_test(u16 id) {
     if (id == 0xFFFF) {
@@ -73,7 +73,7 @@ void func_09D1C778_em55(UnkObj_A *p, s32 a1) {
         }
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1B0F0_em55(p);
+            func_09D1B0F0_em55((Unk09AC46B0 *)p);
         }
         break;
     }

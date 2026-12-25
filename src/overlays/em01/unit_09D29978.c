@@ -6,14 +6,14 @@
 /* func_09D29978_em01 (em01.ovl, ULES01213): dispatches on the
  * state byte at 0x299 to one of six handlers. */
 
-void func_09D27368_em01(char *self);
+void func_09D27368_em01(Unk09AC46B0 *self);
 void func_09D27FD8_em01(void);
 void func_09D27FE0_em01(void);
-void func_09D27FE8_em01(UnkObj_A *self);
-void func_09D28220_em01(UnkObj_A *self);
+void func_09D27FE8_em01(Unk09AC46B0 *self);
+void func_09D28220_em01(Unk09AC46B0 *self);
 
-void func_09D29978_em01(char *self) {
-    switch (*(unsigned char *)(self + 0x299)) {
+void func_09D29978_em01(Unk09AC46B0 *self) {
+    switch (self->unk299) {
     case 0:
         func_09D27368_em01(self);
         break;
@@ -27,10 +27,10 @@ void func_09D29978_em01(char *self) {
         func_09D27368_em01(self);
         break;
     case 4:
-        func_09D27FE8_em01((UnkObj_A *)self);
+        func_09D27FE8_em01(self);
         break;
     case 5:
-        func_09D28220_em01((UnkObj_A *)self);
+        func_09D28220_em01((Unk09AC46B0 *)(char *)self);
         break;
     }
 }

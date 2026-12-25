@@ -11,55 +11,19 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-struct Obj {
-    virtual void v_0();
-    virtual void v_1();
-    virtual void v_2();
-    virtual void v_3();
-    virtual void v_4();
-    virtual void v_5();
-    virtual void v_6();
-    virtual void v_7();
-    virtual void v_8();
-    virtual void v_9();
-    virtual void v_10();
-    virtual void v_11();
-    virtual void v_12();
-    virtual void v_13();
-    virtual void v_14();
-    virtual void v_15();
-    virtual void v_16();
-    virtual void v_17();
-    virtual void v_18();
-    virtual void v_19();
-    virtual void v_20();
-    virtual void v_21();
-    virtual void v_22();
-    virtual void v_23();
-    virtual void v_24();
-    virtual void v_25();
-    virtual void v_26();
-    virtual void v_27();
-    virtual void v_28();
-    virtual void v_29();
-    virtual void v_30();
-    virtual void v_31();
-    virtual void v_32(s32 a1, s32 a2, s32 a3);
-};
-
 extern "C" {
 
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk09C121B0 *D_09C121B0_game_task;
 
-extern void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
+extern void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern u8 func_08864348(float, char *, s32);
 extern void func_09AB3460_game_task(Unk09C121B0 *s, char *id);
 extern void func_0886C1E0(Unk08A62C7C *arg0, u16 arg1, s16 arg2);
-extern void func_09ADA340_game_task(Obj *p);
+extern void func_09ADA340_game_task(Unk09AC46B0 *p);
 
 /* func_09AF4E20_game_task (game_task.ovl, ULES01213) */
-void func_09AF4E20_game_task(Obj *o) {
+void func_09AF4E20_game_task(Unk09AC46B0 *o) {
     UnkObj_A *b = (UnkObj_A *)o;
     char *p;
     s16 id;
@@ -88,7 +52,7 @@ void func_09AF4E20_game_task(Obj *o) {
                 func_0886C1E0(D_08A62C7C, id, *(s16 *)(p + 0x58));
             }
             func_09ADA340_game_task(o);
-            o->v_32(0, 1, 0);
+            o->vfunc_88(0, 1, 0);
         }
         break;
     }

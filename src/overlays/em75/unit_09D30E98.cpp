@@ -55,7 +55,7 @@ extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08884CD4(Unk08A62D8C *);
 
-void func_09D30E98_em75(UnkObj_A *p) {
+void func_09D30E98_em75(Unk09AC46B0 *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
@@ -67,12 +67,12 @@ void func_09D30E98_em75(UnkObj_A *p) {
     case 1:
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            ((VObj *)p)->vfunc_88(4, 0x19, 4);
+            ((VObj *)(UnkObj_A *)p)->vfunc_88(4, 0x19, 4);
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
-            ((VObj *)p)->vfunc_88(4, 0x19, 4);
+            ((VObj *)(UnkObj_A *)p)->vfunc_88(4, 0x19, 4);
         }
         break;
     }

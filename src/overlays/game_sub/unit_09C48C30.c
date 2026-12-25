@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C48C30_game_sub.
  */
+#include "unk_objects.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 
@@ -23,20 +24,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Obj {
-    char pad0[0x80];
-    char anim[0x1E6 - 0x80];
-    u16 u1E6;
-    u8 u1E8;
-    char pad1E9[0x324 - 0x1E9];
-    u16 u324;
-    char pad326[0x408 - 0x326];
-    s32 u408;
-    s32 u40C;
-    char pad410[0x534 - 0x410];
-    u16 u534;
-} Obj;
-
 typedef struct F2 {
     f32 a, b;
 } F2;
@@ -53,27 +40,27 @@ extern F2 D_09CD3888_game_sub;
 
 extern s32 func_08851F20(Unk089CC438 *, s32);
 extern u8 func_08864348(char *, s32, float);
-extern u8 func_08865CB8(Obj *, s32, s32);
-extern s32 func_08866284(Obj *);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
+extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, void *, s32, s32, s32, u8);
 extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
-extern s32 func_09C55830_game_sub(Obj *, s32, s32);
-extern s32 func_09C558C0_game_sub(Obj *, s32, s32);
-extern s32 func_09C55950_game_sub(Obj *, s32, s32, s32);
-extern s32 func_09C55A00_game_sub(Obj *, s32, s32);
-extern s32 func_09C55B00_game_sub(Obj *, s32, s32);
-extern s32 func_09C55BA8_game_sub(Obj *, s32, s32);
-extern s32 func_09C55C68_game_sub(Obj *, s32, s32);
-extern s32 func_09C55E48_game_sub(Obj *, s32, s32);
-extern s32 func_09C55F28_game_sub(Obj *, s32, s32);
-extern s32 func_09C56740_game_sub(Obj *, s32, s32);
-extern s32 func_09C567E0_game_sub(Obj *, s32, s32);
-extern s32 func_09C568C0_game_sub(Obj *, s32, s32);
+extern s32 func_09C55830_game_sub(UnkObj_A *, s32, s32);
+extern s32 func_09C558C0_game_sub(UnkObj_A *, s32, s32);
+extern s32 func_09C55950_game_sub(UnkObj_A *, s32, s32, s32);
+extern s32 func_09C55A00_game_sub(UnkObj_A *, s32, s32);
+extern s32 func_09C55B00_game_sub(UnkObj_A *, s32, s32);
+extern s32 func_09C55BA8_game_sub(UnkObj_A *, s32, s32);
+extern s32 func_09C55C68_game_sub(UnkObj_A *, s32, s32);
+extern s32 func_09C55E48_game_sub(UnkObj_A *, s32, s32);
+extern s32 func_09C55F28_game_sub(UnkObj_A *, s32, s32);
+extern s32 func_09C56740_game_sub(UnkObj_A *, s32, s32);
+extern s32 func_09C567E0_game_sub(UnkObj_A *, s32, s32);
+extern s32 func_09C568C0_game_sub(UnkObj_A *, s32, s32);
 
-void func_09C48C30_game_sub(Obj *o) {
+void func_09C48C30_game_sub(UnkObj_A *o) {
     F4 col;
 
-    switch (o->u324) {
+    switch (o->unk324) {
     case 0x2:
         func_09C55E48_game_sub(o, 0x14, 0);
         func_09C55E48_game_sub(o, 0x36, 0);
@@ -126,7 +113,7 @@ void func_09C48C30_game_sub(Obj *o) {
         func_09C55830_game_sub(o, 0x6C, 0x44);
         break;
     case 0xC:
-                switch (o->u534) {
+                switch (o->unk534) {
         case 0x217:
         case 0x218:
             func_09C55950_game_sub(o, 2, func_0888553C(D_08A62D8C, 0x26, 2, 0x26, 2), 0);
@@ -197,7 +184,7 @@ void func_09C48C30_game_sub(Obj *o) {
         func_09C55F28_game_sub(o, 0xE, 3);
         break;
     case 0x1C:
-                switch (o->u534) {
+                switch (o->unk534) {
         case 0x217:
         case 0x218:
             func_09C55950_game_sub(o, 2, func_0888553C(D_08A62D8C, 0x26, 3, 0x26, 1), 0);
@@ -232,7 +219,7 @@ void func_09C48C30_game_sub(Obj *o) {
         func_09C55F28_game_sub(o, 0xF, 0);
         break;
     case 0x22:
-        if ((u8)func_08865CB8(o, 0, 0x27) == 0) {
+        if ((u8)func_08865CB8((UnkObj_A *)o, 0, 0x27) == 0) {
             func_09C55E48_game_sub(o, 4, 0);
             func_09C55F28_game_sub(o, 0x12, 0);
             func_09C55C68_game_sub(o, 0x32, 0);
@@ -242,7 +229,7 @@ void func_09C48C30_game_sub(Obj *o) {
         }
         break;
     case 0x23:
-        if ((u8)func_08865CB8(o, 0, 0x27) == 0) {
+        if ((u8)func_08865CB8((UnkObj_A *)o, 0, 0x27) == 0) {
             func_09C55F28_game_sub(o, 0x26, 0);
             func_09C55C68_game_sub(o, 0x26, 1);
             func_09C55F28_game_sub(o, 0x52, 0);
@@ -310,7 +297,7 @@ void func_09C48C30_game_sub(Obj *o) {
         func_09C55E48_game_sub(o, 0x66, 1);
         break;
     case 0x32:
-                switch (o->u534) {
+                switch (o->unk534) {
         case 0x217:
         case 0x218:
             func_09C55950_game_sub(o, 0x1A, func_0888553C(D_08A62D8C, 0x26, 2, 0x26, 2), 0);
@@ -534,11 +521,11 @@ void func_09C48C30_game_sub(Obj *o) {
         func_09C55F28_game_sub(o, 0x1B2, 3);
         col.a = D_09CD3880_game_sub;
         col.b = D_09CD3888_game_sub;
-        if (func_08864348(o->anim, 0, 124.0f) == 1 || func_08864348(o->anim, 0, 224.0f) == 1) {
+        if (func_08864348((char *)o->unk80, 0, 124.0f) == 1 || func_08864348((char *)o->unk80, 0, 224.0f) == 1) {
             func_08883B54(D_08A62D8C, 3, 0x1D, 0, 0x80, 8, &col, 2, 0, 0, 0);
         }
-        if (func_08864348(o->anim, 0, 98.0f) == 1 || func_08864348(o->anim, 0, 200.0f) == 1) {
-            func_08883B54(D_08A62D8C, 3, 0x16, 0, func_08866284(o), 0, &col, o->u408, o->u40C, 0, 0);
+        if (func_08864348((char *)o->unk80, 0, 98.0f) == 1 || func_08864348((char *)o->unk80, 0, 200.0f) == 1) {
+            func_08883B54(D_08A62D8C, 3, 0x16, 0, func_08866284((UnkObj_A *)o), 0, &col, o->unk408, o->unk40C, 0, 0);
         }
         break;
     case 0x101:
@@ -632,10 +619,10 @@ void func_09C48C30_game_sub(Obj *o) {
         func_09C55830_game_sub(o, 0xF0, 0x48);
         func_09C55E48_game_sub(o, 0x15A, 0);
         func_09C55830_game_sub(o, 0x112, 0x36);
-        if (o->u1E8 == 9) {
+        if (o->unk1E8 == 9) {
             func_09C55950_game_sub(o, 0x14, 1, 0);
         }
-        if (func_08851F20(D_089CC438, o->u1E6) == 0x162) {
+        if (func_08851F20(D_089CC438, o->unk1E6) == 0x162) {
             func_09C55950_game_sub(o, 0x64, 0xC, 0);
             func_09C55950_game_sub(o, 0x92, 0xC, 0);
             func_09C55950_game_sub(o, 0xC0, 0xC, 0);
@@ -1144,7 +1131,7 @@ void func_09C48C30_game_sub(Obj *o) {
         func_09C55E48_game_sub(o, 0x36, 0);
         break;
     case 0x321:
-                switch (o->u534) {
+                switch (o->unk534) {
         case 0x217:
         case 0x218:
             func_09C55950_game_sub(o, 4, 0x26, 0);
@@ -1241,8 +1228,8 @@ void func_09C48C30_game_sub(Obj *o) {
     case 0x381:
         break;
     case 0x4C7:
-        if (func_08864348(o->anim, 0, 10.0f)) {
-            func_08883B54(D_08A62D8C, 3, 0x37, 0, func_08866284(o), 0, (char *)o + 0x200, 1, 0, 0, 0);
+        if (func_08864348((char *)o->unk80, 0, 10.0f)) {
+            func_08883B54(D_08A62D8C, 3, 0x37, 0, func_08866284((UnkObj_A *)o), 0, (char *)o + 0x200, 1, 0, 0, 0);
         }
         break;
     case 0x726:

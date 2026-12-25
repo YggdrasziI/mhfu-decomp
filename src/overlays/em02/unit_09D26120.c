@@ -9,9 +9,9 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern void func_09D1FA78_em02(UnkObj_A *p);
+extern void func_09D1FA78_em02(Unk09AC46B0 *p);
 
-void func_09D26120_em02(UnkObj_A *p) {
+void func_09D26120_em02(Unk09AC46B0 *p) {
     p->unk4B4 = 5;
     p->unk35E = 5;
     switch (p->unk1D5) {
@@ -21,7 +21,7 @@ void func_09D26120_em02(UnkObj_A *p) {
         break;
     case 1:
         if (--p->unk414 <= 0) {
-            func_09D1FA78_em02((UnkObj_A *)p);
+            func_09D1FA78_em02((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

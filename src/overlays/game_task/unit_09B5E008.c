@@ -11,18 +11,18 @@ typedef unsigned char u8;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u8 func_09AD9A10_game_task(UnkObj_A *, s32, u8);
-extern void func_09B5D6B0_game_task(UnkObj_A *);
+extern void func_09B5D6B0_game_task(Unk09AC46B0 *);
 
-void func_09B5E008_game_task(UnkObj_A *p, s32 flag) {
+void func_09B5E008_game_task(Unk09AC46B0 *p, s32 flag) {
     switch (p->unk1D5) {
     case 0:
         (p->unk1D5)++;
         p->unk280 = 0;
-        func_09AC5228_game_task(p, (u8)flag == 0 ? 2 : 3, 6, 0);
+        func_09AC5228_game_task((UnkObj_A *)p, (u8)flag == 0 ? 2 : 3, 6, 0);
         break;
     case 1:
-        if (func_09AD9A10_game_task(p, 0x200, 0) == 1) {
-            func_09B5D6B0_game_task(p);
+        if (func_09AD9A10_game_task((UnkObj_A *)p, 0x200, 0) == 1) {
+            func_09B5D6B0_game_task((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

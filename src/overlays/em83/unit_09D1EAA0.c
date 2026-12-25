@@ -15,29 +15,29 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
-extern void func_09D1E850_em83(UnkObj_A *self, s32);
-extern void func_09D1E958_em83(UnkObj_A *self, u8 mode, u8 flag);
+extern void func_09D1E850_em83(Unk09AC46B0 *self, s32);
+extern void func_09D1E958_em83(Unk09AC46B0 *self, u8 mode, u8 flag);
 
-void func_09D1EAA0_em83(UnkObj_A *self) {
+void func_09D1EAA0_em83(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;
         func_09D1E958_em83(self, 0, 0);
         self->unk410 &= ~2;
         if (self->unk324 != 0x3E9) {
-            func_09AC5520(self, 0x3E9, 0, 0, 0);
+            func_09AC5520((UnkObj_A *)self, 0x3E9, 0, 0, 0);
         }
         if (self->unk326 != 0x4B1) {
-            func_09AC5520(self, 0x4B1, 0, 0, 1);
+            func_09AC5520((UnkObj_A *)self, 0x4B1, 0, 0, 1);
         }
         if (self->unk328 != 0x579) {
-            func_09AC5520(self, 0x579, 0, 0, 2);
+            func_09AC5520((UnkObj_A *)self, 0x579, 0, 0, 2);
         }
         break;
     case 1:
         if (self->unk6DB != 0 && (s32)((self->unkBC & 1) != 0) == 0) {
             (self->unk1D5)++;
-            func_09D1E850_em83(self, 0);
+            func_09D1E850_em83((Unk09AC46B0 *)(UnkObj_A *)self, 0);
         }
         break;
     }

@@ -22,7 +22,7 @@ static inline char *slot_get(Unk09C121B0 *base, s32 i)
     return (char *)base->unk1220[i];
 }
 
-s32 func_09B14F70_game_task(char *self, s32 mode) {
+s32 func_09B14F70_game_task(Unk09AC46B0 *self, s32 mode) {
     Unk09C121B0 *base;
     UnkObj_A *e;
     u8 i;
@@ -30,7 +30,7 @@ s32 func_09B14F70_game_task(char *self, s32 mode) {
     base = D_09C121B0_game_task;
     for (i = 0; i < 20; i++) {
         e = (UnkObj_A *)slot_get(base, i);
-        if (e != 0 && (s32)(*(u16 *)(self + 0x29A) == e->unk29A) != 0 &&
+        if (e != 0 && (s32)(self->unk29A == e->unk29A) != 0 &&
             e->unk1E8 == 0x50) {
             break;
         }

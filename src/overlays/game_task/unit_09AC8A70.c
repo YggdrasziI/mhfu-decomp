@@ -10,6 +10,6 @@ typedef int s32;
 
 extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
 
-void func_09AC8A70_game_task(char *p, s32 a, s32 b) {
+void func_09AC8A70_game_task(Unk09AC46B0 *p, s32 a, s32 b) {
     func_09AC8630_game_task((UnkObj_A *)p, a, b);
 }

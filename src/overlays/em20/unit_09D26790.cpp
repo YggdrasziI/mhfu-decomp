@@ -5,6 +5,8 @@
  * (animation 0x44, key 350.0 on the motion at +0x80, virtual method at
  * vtable +0x88). C++ for the virtual call. */
 
+#include "unk_objects.h"
+
 #pragma exceptions off
 
 typedef int s32;
@@ -12,53 +14,30 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x80 - 0x4];
-    char sub80[0xBC - 0x80]; /* 0x80 */
-    u16 flagsBC; /* 0xBC */
-    char padBE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x280 - 0x1D6];
-    u8 b280; /* 0x280 */
-    char pad281[0x35E - 0x281];
-    s16 h35E; /* 0x35E */
-    char pad360[0x410 - 0x360];
-    s32 flags410; /* 0x410 */
-};
-
 extern "C" {
-void func_09ABAEF0(Obj *o);
-void func_09AC5228(Obj *o, s32 idx, s32 a2, s32 a3);
+void func_09ABAEF0(Unk09AC46B0 *o);
+void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_08864348(char *, s32, float);
 
-void func_09D26790_em20(Obj *o) {
-    switch (o->state) {
+void func_09D26790_em20(Unk09AC46B0 *o) {
+    switch (o->unk1D5) {
     case 0:
-        o->state++;
-        o->b280 = 0;
-        o->flags410 &= ~2;
+        o->unk1D5++;
+        o->unk280 = 0;
+        o->unk410 &= ~2;
         func_09ABAEF0(o);
         func_09AC5228(o, 0x44, 0, 0);
-        o->h35E = 5;
+        o->unk35E = 5;
         break;
     case 1:
-        o->h35E = 5;
-        if (func_08864348(o->sub80, 0, 350.0f)) {
-            o->state++;
+        o->unk35E = 5;
+        if (func_08864348((char *)o->unk80, 0, 350.0f)) {
+            o->unk1D5++;
         }
         break;
     case 2:
-        o->h35E = 5;
-        if ((bool)(o->flagsBC & 1) == 0) {
+        o->unk35E = 5;
+        if ((bool)(o->unkBC & 1) == 0) {
             o->vfunc_88(3, 9, 4);
         }
         break;

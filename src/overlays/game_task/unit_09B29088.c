@@ -16,17 +16,17 @@ typedef int s32;
 extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
-extern void func_09B29180_game_task(UnkObj_A *, char *);
-extern void func_09B2E440_game_task(UnkObj_A *, char *);
+extern void func_09B29180_game_task(Unk09AC46B0 *, char *);
+extern void func_09B2E440_game_task(Unk09AC46B0 *, char *);
 
-void func_09B29088_game_task(UnkObj_A *arg0) {
+void func_09B29088_game_task(Unk09AC46B0 *arg0) {
     char *p = arg0->unk790;
     u16 v = arg0->unk324;
 
     if (v != *(s16 *)(p + 6)) {
         *(u16 *)(p + 6) = v;
     }
-    if ((u8)func_08865BAC(arg0) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)arg0) == 1) {
         switch (arg0->unk1E8) {
         case 0x30: case 0x43: case 0x56: case 0x57:
             arg0->unk40C = func_0888080C(D_08A62D8C, arg0->unk29A, 2);

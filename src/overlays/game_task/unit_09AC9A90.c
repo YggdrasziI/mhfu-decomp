@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 
-void func_09AC9A90_game_task(UnkObj_A *self) {
+void func_09AC9A90_game_task(Unk09AC46B0 *self) {
     self->unk414 = ((UnkRec1D0_A *)(D_09BB89B0_game_task + self->unk1E8))->unk110[18];
     self->unk4B5 = 0;
 }

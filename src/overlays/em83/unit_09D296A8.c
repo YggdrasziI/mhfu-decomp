@@ -3,12 +3,14 @@
  * Returns 1 when the byte at 0x298 is 2 and the byte at 0x299 is in
  * 0x1F..0x22, else 0.
  */
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 
-s32 func_09D296A8_em83(u8 *p) {
-    if (p[0x298] == 2 && (u32)(p[0x299] - 0x1F) < 4) {
+s32 func_09D296A8_em83(Unk09AC46B0 *p) {
+    if (((u8 *)p)[0x298] == 2 && (u32)(((u8 *)p)[0x299] - 0x1F) < 4) {
         return 1;
     }
     return 0;

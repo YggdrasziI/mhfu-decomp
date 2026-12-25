@@ -9,12 +9,12 @@ typedef float f32;
 extern void func_09AD7F48(UnkObj_A *p, s32 a);
 extern void func_09AC8690(UnkObj_A *arg0, s32 arg1, s32 arg2, u8 arg3);
 
-void func_09D1A8E0_em55(char *p, s32 a1, u8 a2) {
+void func_09D1A8E0_em55(Unk09AC46B0 *p, s32 a1, u8 a2) {
     char *q;
     u16 k;
 
-    q = p + 0x790;
-    *(f32 *)(p + 0x4B0) = 1.0f;
+    q = p->unk790;
+    p->unk4B0 = 1.0f;
     k = a1;
     switch (k) {
     case 2:

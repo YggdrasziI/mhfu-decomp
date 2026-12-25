@@ -13,68 +13,43 @@
  * (4, 5, 3) when the flag argument is set, else (4, 2, 3). State 3 makes the same
  * call while the byte at +0x6DB is set. C++ for the virtual call. */
 
+#include "unk_objects.h"
+
 #pragma exceptions off
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74();
-    virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84();
-    virtual void vfunc_88(s32, s32, s32);
-    char pad004[0x80 - 0x4];
-    char sub80[0xBC - 0x80]; /* 0x80 */
-    unsigned short flagsBC; /* 0xBC */
-    char pad0BE[0x1D5 - 0xBE];
-    u8 state; /* 0x1D5 */
-    char pad1D6[0x204 - 0x1D6];
-    f32 pos; /* 0x204 */
-    char pad208[0x244 - 0x208];
-    f32 speed; /* 0x244 */
-    char pad248[0x280 - 0x248];
-    u8 flag280; /* 0x280 */
-    char pad281[0x2CC - 0x281];
-    f32 limit; /* 0x2CC */
-    char pad2D0[0x6DB - 0x2D0];
-    u8 flag6DB; /* 0x6DB */
-};
-
 extern "C" {
 u8 func_08864348(float, char *, s32);
-void func_09AC5228_game_task(Obj *o, s32 idx, s32 a2, s32 a3);
-void func_09ABAEF0_game_task(Obj *o);
+void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
+void func_09ABAEF0_game_task(Unk09AC46B0 *o);
 
-void func_09B5A100_game_task(Obj *obj, s32 flag) {
-    switch (obj->state) {
+void func_09B5A100_game_task(Unk09AC46B0 *obj, s32 flag) {
+    switch (obj->unk1D5) {
     case 0:
-        obj->state++;
-        obj->flag280 = 2;
+        obj->unk1D5++;
+        obj->unk280 = 2;
         func_09AC5228_game_task(obj, 0x13, 0, 0);
         func_09ABAEF0_game_task(obj);
-        obj->speed = 10.0f;
+        obj->unk244 = 10.0f;
         break;
     case 1:
-        if (func_08864348(66.0f, obj->sub80, 0) != 0) {
-            obj->speed = 40.0f;
+        if (func_08864348(66.0f, (char *)obj->unk80, 0) != 0) {
+            obj->unk244 = 40.0f;
         }
-        obj->pos -= obj->speed;
-        if (obj->pos <= obj->limit) {
-            obj->state++;
-            obj->flag280 = 0;
-            obj->pos = obj->limit;
+        obj->unk204 -= obj->unk244;
+        if (obj->unk204 <= obj->unk2CC) {
+            obj->unk1D5++;
+            obj->unk280 = 0;
+            obj->unk204 = obj->unk2CC;
             func_09AC5228_game_task(obj, 0x14, 0, 0);
         }
         break;
     case 2:
-        if ((s32)((obj->flagsBC & 1) != 0) == 0) {
-            obj->state++;
+        if ((s32)((obj->unkBC & 1) != 0) == 0) {
+            obj->unk1D5++;
             if ((u8)flag == 0) {
                 obj->vfunc_88(4, 2, 3);
             } else {
@@ -83,7 +58,7 @@ void func_09B5A100_game_task(Obj *obj, s32 flag) {
         }
         break;
     case 3:
-        if (obj->flag6DB != 0) {
+        if (obj->unk6DB != 0) {
             if ((u8)flag == 0) {
                 obj->vfunc_88(4, 2, 3);
             } else {

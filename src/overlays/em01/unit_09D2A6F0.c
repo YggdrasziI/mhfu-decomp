@@ -11,9 +11,9 @@ typedef unsigned char u8;
 typedef float f32;
 
 extern u8 func_08864348(char *, s32, float);
-extern void func_09D2A658_em01(UnkObj_A *p, s32 arg1, s32 arg2);
+extern void func_09D2A658_em01(Unk09AC46B0 *p, s32 arg1, s32 arg2);
 
-void func_09D2A6F0_em01(UnkObj_A *p, s32 frame, s32 arg2, s32 arg3) {
+void func_09D2A6F0_em01(Unk09AC46B0 *p, s32 frame, s32 arg2, s32 arg3) {
     f32 t = (f32)frame;
 
     if (p->unk4B0 != 1.0f && t == 2.0f) {

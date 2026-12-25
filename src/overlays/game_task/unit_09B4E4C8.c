@@ -24,7 +24,7 @@ typedef struct {
 extern Pair D_09BF5508_game_task[];
 
 /* func_09B4E4C8_game_task (game_task.ovl, ULES01213) */
-void func_09B4E4C8_game_task(UnkObj_A *o, u8 k) {
+void func_09B4E4C8_game_task(Unk09AC46B0 *o, u8 k) {
     Pair *t;
     f32 base;
     f32 y;

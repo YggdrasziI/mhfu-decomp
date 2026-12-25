@@ -63,7 +63,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D28068_em82(UnkObj_A *self) {
+void func_09D28068_em82(Unk09AC46B0 *self) {
     char *q;
     u8 s;
 
@@ -163,7 +163,7 @@ void func_09D28068_em82(UnkObj_A *self) {
         break;
     case 5:
         self->unk1F4 +=
-            (u32)(self->unk4B0 * (16384.0f / (*(f32 *)((char *)self + 0x9C) / 2.0f)));
+            (u32)(self->unk4B0 * (16384.0f / (self->unk9C / 2.0f)));
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             self->unk1D5++;
             func_09AC5228((UnkObj_A *)self, 1, 0, 0);

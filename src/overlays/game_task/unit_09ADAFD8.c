@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09ADAFD8_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09ADAFD8_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -16,16 +17,16 @@ extern u8 *func_08862768(s32, s32, s32);
  * entry id of the block at o + 0x50 to the byte at o + 0x230 (names are
  * hypotheses). Speed setting (loop unrolled by 8).
  */
-void func_09ADAFD8_game_task(char *o, s16 id) {
+void func_09ADAFD8_game_task(Unk09AC46B0 *o, s16 id) {
     s32 n;
     u8 *idx;
     s32 i;
     u8 *e;
 
-    n = (u8)func_08862748(*(s32 *)(o + 0x50), id);
-    idx = func_08862768(*(s32 *)(o + 0x50), id, 0);
+    n = (u8)func_08862748((s32)o->unk50, id);
+    idx = func_08862768((s32)o->unk50, id, 0);
     for (i = 0; i < n; i++) {
-        e = *(u8 **)(o + 0x58) + (*idx++ << 4);
-        e[3] = *(u8 *)(o + 0x230);
+        e = ((u8 *)o->unk58) + (*idx++ << 4);
+        e[3] = o->unk230;
     }
 }

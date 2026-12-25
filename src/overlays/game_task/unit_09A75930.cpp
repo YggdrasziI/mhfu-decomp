@@ -12,16 +12,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual s32 vfunc_20(u16);
-};
-
 extern "C" void func_08865A64(UnkObj_A *, s32);
 extern "C" void func_08865A9C(UnkObj_A *, s32);
 extern "C" void func_08863E70(char *, s32, s32, s32, s32);
@@ -46,6 +36,6 @@ extern "C" void func_09A75930_game_task(Unk09A652A0 *p, s32 id, s32 a2, s32 a3) 
     p->unk334 = a2 / 2;
     p->unk32C = a3;
     p->unk614 &= ~0x180;
-    r = ((VObj *)(char *)p)->vfunc_20(p->unk324);
+    r = ((Unk09A652A0 *)(char *)p)->vfunc_20(p->unk324);
     func_08863E70(p->unk80, r, p->unk32C, p->unk334, 0);
 }

@@ -6,24 +6,24 @@
 
 typedef unsigned char u8;
 
-extern void func_09B1B948_game_task(UnkObj_A *p);
-extern void func_09B1BD08_game_task(UnkObj_A *p);
-extern void func_09B1BED8_game_task(UnkObj_A *p);
-extern void func_09B1C170_game_task(char *p);
+extern void func_09B1B948_game_task(Unk09AC46B0 *p);
+extern void func_09B1BD08_game_task(Unk09AC46B0 *p);
+extern void func_09B1BED8_game_task(Unk09AC46B0 *p);
+extern void func_09B1C170_game_task(Unk09AC46B0 *p);
 
 /* func_09B1C3F0_game_task (game_task.ovl, ULES01213): dispatches on the
  * state byte at p[0x299] (0..3) to one of four handlers. */
-void func_09B1C3F0_game_task(char *p)
+void func_09B1C3F0_game_task(Unk09AC46B0 *p)
 {
-    switch (*(u8 *)(p + 0x299)) {
+    switch (p->unk299) {
     case 0:
-        func_09B1B948_game_task((UnkObj_A *)p);
+        func_09B1B948_game_task(p);
         break;
     case 1:
-        func_09B1BD08_game_task((UnkObj_A *)p);
+        func_09B1BD08_game_task((Unk09AC46B0 *)(char *)p);
         break;
     case 2:
-        func_09B1BED8_game_task((UnkObj_A *)p);
+        func_09B1BED8_game_task(p);
         break;
     case 3:
         func_09B1C170_game_task(p);

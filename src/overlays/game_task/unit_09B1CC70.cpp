@@ -4,39 +4,30 @@
  * Its jump table jtbl_09C0E468_game_task (19 words) stays in data.
  */
 
+#include "unk_objects.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-struct VObj {
-    virtual void v08();
-    char pad004[0x4B6 - 0x4];
-    u8 b4B6; /* 0x4B6 */
-    u8 b4B7; /* 0x4B7 */
-    char pad4B8[0x4C0 - 0x4B8];
-    u8 b4C0; /* 0x4C0 */
-    char pad4C1[0x794 - 0x4C1];
-    s16 h794; /* 0x794 */
-};
-
 extern "C" {
-extern s32 func_09AC7908_game_task(VObj *p, s32 *out);
-extern void func_09AC8630_game_task(VObj *p, s32 a, s32 b);
-extern void func_09AD3B10_game_task(VObj *p, s32 a1);
-extern void func_09ACC930_game_task(VObj *p);
-extern void func_09AD8278_game_task(VObj *p);
-extern void func_09AD8248_game_task(VObj *p);
-extern void func_09B1CD58_game_task(VObj *p);
+extern s32 func_09AC7908_game_task(Unk09AC46B0 *p, s32 *out);
+extern void func_09AC8630_game_task(Unk09AC46B0 *p, s32 a, s32 b);
+extern void func_09AD3B10_game_task(Unk09AC46B0 *p, s32 a1);
+extern void func_09ACC930_game_task(Unk09AC46B0 *p);
+extern void func_09AD8278_game_task(Unk09AC46B0 *p);
+extern void func_09AD8248_game_task(Unk09AC46B0 *p);
+extern void func_09B1CD58_game_task(Unk09AC46B0 *p);
 }
 
-extern "C" void func_09B1CC70_game_task(VObj *p) {
+extern "C" void func_09B1CC70_game_task(Unk09AC46B0 *p) {
     s32 out;
 
-    p->b4B6 = 2;
-    if (p->h794 != 0) {
-        p->b4C0 = 10;
+    p->unk4B6 = 2;
+    if (*(s16 *)&p->unk790[4] != 0) {
+        p->unk4C0 = 10;
     }
     switch ((u8)func_09AC7908_game_task(p, &out)) {
     case 1:
@@ -70,8 +61,8 @@ extern "C" void func_09B1CC70_game_task(VObj *p) {
     func_09AD8278_game_task(p);
     func_09AD8248_game_task(p);
     func_09B1CD58_game_task(p);
-    if (p->b4B7 != 0) {
+    if (p->unk4B7 != 0) {
         func_09B1CD58_game_task(p);
-        p->b4B7 = 0;
+        p->unk4B7 = 0;
     }
 }

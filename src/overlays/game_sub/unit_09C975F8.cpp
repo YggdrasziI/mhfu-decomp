@@ -12,6 +12,7 @@
  * without the matrix transform. Structure and member names are hypotheses
  * read from the code.
  */
+#include "unk_objects.h"
 #include "unk_sound.h"
 #pragma optimize_for_size off
 
@@ -45,20 +46,9 @@ typedef struct Link {
     Vec pos;            /* 0x10 */
 } Link;
 
-typedef struct Owner {
-    char pad0[0x1D7];
-    u8 b1D7;            /* 0x1D7 */
-    char pad1D8[0x200 - 0x1D8];
-    Vec pos200;         /* 0x200 */
-    char pad210[0x298 - 0x210];
-    u8 b298;            /* 0x298 */
-    char pad299[0x4C4 - 0x299];
-    s16 h4C4;           /* 0x4C4 */
-} Owner;
-
 typedef struct Obj {
     char pad0[0xC];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     u32 w20;            /* 0x20 */
     u8 kind;            /* 0x24 */
@@ -213,16 +203,16 @@ static inline void spread_flat(Obj *o, s16 n) {
 extern "C" {
 extern Unk08A62D8C *D_08A62D8C;
 
-extern u8 func_08865CB8(Owner *, s32, s32);
-extern u8 func_08865BAC(Owner *);
-extern Mtx *func_08865F68(Owner *, s16);
+extern u8 func_08865CB8(UnkObj_A *, s32, s32);
+extern u8 func_08865BAC(UnkObj_A *);
+extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 void func_09C975F8_game_sub(Obj *o) {
     s16 n;
     s16 i;
     Mtx *m;
-    Owner *own;
+    UnkObj_A *own;
 
     o->flags |= 0x10;
     if (is_clear(o) == 0 || (s32)((o->flags & 8) != 0) == 1) {
@@ -231,13 +221,13 @@ void func_09C975F8_game_sub(Obj *o) {
     }
     if (o->kind == 2) {
         own = o->owner;
-        if (own->b298 == 5 || own->h4C4 <= 0) {
+        if (own->unk298 == 5 || own->unk4C4 <= 0) {
             finish2(o);
             return;
         }
     } else {
         own = o->owner;
-        if ((u8)func_08865CB8(own, o->h70, o->h72) == 0) {
+        if ((u8)func_08865CB8((UnkObj_A *)own, o->h70, o->h72) == 0) {
             finish3(o);
             return;
         }
@@ -246,10 +236,10 @@ void func_09C975F8_game_sub(Obj *o) {
     switch (o->kind) {
     case 0:
     case 3:
-        n = o->owner->b1D7;
-        if ((u8)func_08865BAC(o->owner) == 1 && o->h38 % 23 == 1) {
+        n = o->owner->unk1D7;
+        if ((u8)func_08865BAC((UnkObj_A *)o->owner) == 1 && o->h38 % 23 == 1) {
             u32 c = o->w20 & 0xFF000000;
-            func_08883B54(D_08A62D8C, 1, 0x38, 0, 0x60, (u8)(c >> 24), &o->owner->pos200, 1, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x38, 0, 0x60, (u8)(c >> 24), (Vec *)&o->owner->unk200, 1, 0, 0, 0);
         }
         break;
     case 1:
@@ -268,7 +258,7 @@ void func_09C975F8_game_sub(Obj *o) {
     if (n > 5) {
         n = 5;
     }
-    m = func_08865F68(o->owner, o->h74);
+    m = func_08865F68((UnkObj_A *)o->owner, o->h74);
     o->pos.x = m->r[3].x;
     o->pos.y = m->r[3].y;
     o->pos.z = m->r[3].z;

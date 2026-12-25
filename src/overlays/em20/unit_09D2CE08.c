@@ -15,12 +15,12 @@ extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
-extern s32 func_09ACB520(UnkObj_A *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB520(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 
-void func_09D2CE08_em20(UnkObj_A *p) {
+void func_09D2CE08_em20(Unk09AC46B0 *p) {
     char *s = p->unk790;
 
-    if ((u8)func_08865BAC(p) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     if (*(u8 *)(s + 0x30) == 0) {

@@ -9,7 +9,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-void func_09D1D8B8_em59(UnkObj_A *a0)
+void func_09D1D8B8_em59(Unk09AC46B0 *a0)
 {
     a0->unk790[4] = 0;
 }

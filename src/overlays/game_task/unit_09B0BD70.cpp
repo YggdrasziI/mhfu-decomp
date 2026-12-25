@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09B0BD70_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B0BD70_game_task (game_task.ovl, ULES01213)
  *
@@ -20,53 +21,15 @@ typedef struct Vec {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec;
 
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5C();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6C();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7C();
-    virtual void v80();
-    virtual void v84();
-    virtual void v88(s32 a, s32 b, s32 c);
-    char pad004[0x1D5 - 0x4];
-    u8 b1D5; /* 0x1D5 */
-};
-
 #define B(p, o) (*(u8 *)((char *)(p) + (o)))
 #define H(p, o) (*(s16 *)((char *)(p) + (o)))
 #define W(p, o) (*(s32 *)((char *)(p) + (o)))
 #define F(p, o) (*(f32 *)((char *)(p) + (o)))
 
 extern "C" {
-extern void func_09AC5228_game_task(VObj *, s32, s32, s32);
-extern u8 func_09AD9A10_game_task(VObj *, s32, u8);
-extern void func_09B0DDC8_game_task(VObj *);
+extern void func_09AC5228_game_task(Unk09AC46B0 *, s32, s32, s32);
+extern u8 func_09AD9A10_game_task(Unk09AC46B0 *, s32, u8);
+extern void func_09B0DDC8_game_task(Unk09AC46B0 *);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -102,27 +65,27 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-extern "C" void func_09B0BD70_game_task(VObj *s, char *p) {
+extern "C" void func_09B0BD70_game_task(Unk09AC46B0 *s, char *p) {
     Vec v;
 
-    switch (s->b1D5) {
+    switch (s->unk1D5) {
     case 0:
-        s->b1D5 += 1;
-        W(s, 0x410) &= ~2;
+        s->unk1D5 += 1;
+        s->unk410 &= ~2;
         func_09AC5228_game_task(s, 2, 0, 0);
-        F(p, 0x78) = F(s, 0x200);
-        F(p, 0x7C) = F(s, 0x208);
+        F(p, 0x78) = s->unk200;
+        F(p, 0x7C) = s->unk208;
         H(p, 0x80) = 0;
         break;
     case 1:
         H(p, 0x80) += 1;
         if (func_09AD9A10_game_task(s, 0x40, 0) == 1) {
-            if (B(s, 0x6DB) != 0) {
+            if (s->unk6DB != 0) {
                 v.x = F(p, 0x78);
-                v.y = F(s, 0x204);
+                v.y = s->unk204;
                 v.z = F(p, 0x7C);
                 if (dist_xz((Vec *)((char *)s + 0x200), &v) < 100.0f && H(p, 0x80) > 0x3C) {
-                    s->v88(2, 0, 4);
+                    s->vfunc_88(2, 0, 4);
                 } else {
                     func_09B0DDC8_game_task(s);
                 }

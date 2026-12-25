@@ -17,7 +17,7 @@ extern Unk089CC438 *D_089CC438;
 
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
 
-void func_09D255D8_em59(UnkObj_A *p, s16 id) {
+void func_09D255D8_em59(Unk09AC46B0 *p, s16 id) {
     switch (id) {
     case 0x3E9:
     case 0x3EA:

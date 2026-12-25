@@ -21,7 +21,7 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 
-void func_09D27A60_em17(char *arg0)
+void func_09D27A60_em17(Unk09AC46B0 *arg0)
 {
     Vec v;
 

@@ -10,9 +10,9 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D26F30_em14(UnkObj_A *);
+extern void func_09D26F30_em14(Unk09AC46B0 *);
 
-void func_09D230B8_em14(UnkObj_A *p) {
+void func_09D230B8_em14(Unk09AC46B0 *p) {
     u8 s = p->unk1D5;
 
     switch (s) {
@@ -20,7 +20,7 @@ void func_09D230B8_em14(UnkObj_A *p) {
         p->unk1D5 = s + 1;
         p->unk280 = 0;
         p->unk410 |= 2;
-        func_09AC5228(p, 0x24, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 0x24, 0, 0);
         break;
     case 1:
         if ((s32)((p->unkBC & 1) != 0) == 0) {

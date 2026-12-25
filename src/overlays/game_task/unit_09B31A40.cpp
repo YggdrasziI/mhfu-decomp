@@ -47,12 +47,12 @@ struct VObj {
     virtual void vfunc_88(s32, s32, s32);
 };
 
-extern "C" void func_09B31A40_game_task(UnkObj_A *self) {
+extern "C" void func_09B31A40_game_task(Unk09AC46B0 *self) {
     self->unk4B0 = 1.0f;
     self->unk280 = 0;
     self->unk613 = 1;
     self->unk2BA = 2;
-    *(signed char *)((char *)self + 0x5F7) = 0;
+    self->unk5F7 = 0;
     self->unk4B5 = 1;
-    ((VObj *)self)->vfunc_88(2, 3, 0);
+    ((VObj *)(UnkObj_A *)self)->vfunc_88(2, 3, 0);
 }

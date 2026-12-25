@@ -1,5 +1,5 @@
 /* The fields of UnkObj_A (unk_objects.h), also the first ones of the objects that start with it. */
-    char pad0[0x4];
+#include "unk_obj_v.inc"
     /* 0x4 */ int unk4;
     char pad8[0x48];
     /* 0x50 */ char *unk50;

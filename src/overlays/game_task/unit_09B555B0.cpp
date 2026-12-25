@@ -15,18 +15,18 @@ extern "C" void func_09ABAEF0_game_task(UnkObj_A *p);
 extern "C" void func_09AC5228_game_task(UnkObj_A *o, s32 idx, s32 a2, s32 a3);
 extern "C" void func_08865E40(UnkObj_A *p);
 extern "C" void func_09AC8DE0_game_task(UnkObj_A *p, char *q);
-extern "C" void func_09B52478_game_task(UnkObj_A *p);
+extern "C" void func_09B52478_game_task(Unk09AC46B0 *p);
 
-extern "C" void func_09B555B0_game_task(UnkObj_A *self) {
+extern "C" void func_09B555B0_game_task(Unk09AC46B0 *self) {
     char *w = self->unk790;
 
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 = self->unk1D5 + 1;
         self->unk280 = 2;
-        func_09ABAEF0_game_task(self);
-        func_09AC5228_game_task(self, 0x45, 0, 0);
-        func_08865E40(self);
+        func_09ABAEF0_game_task((UnkObj_A *)self);
+        func_09AC5228_game_task((UnkObj_A *)self, 0x45, 0, 0);
+        func_08865E40((UnkObj_A *)self);
         if (self->unk244 > -5.0f) {
             self->unk244 = -5.0f;
         }
@@ -38,26 +38,26 @@ extern "C" void func_09B555B0_game_task(UnkObj_A *self) {
         break;
     case 1:
         *(s32 *)(w + 0x24) = self->unk1F4;
-        func_09AC8DE0_game_task(self, w + 0x20);
+        func_09AC8DE0_game_task((UnkObj_A *)self, w + 0x20);
         if (self->unk204 <= self->unk2CC) {
             self->unk1D5 = self->unk1D5 + 1;
             self->unk204 = self->unk2CC;
             self->unk280 = 0;
-            func_09AC5228_game_task(self, 0x46, 0, 0);
-            func_08865E40(self);
+            func_09AC5228_game_task((UnkObj_A *)self, 0x46, 0, 0);
+            func_08865E40((UnkObj_A *)self);
         }
         break;
     case 2:
         if ((bool)(self->unkBC & 1) == 0) {
             self->unk1D5 = self->unk1D5 + 1;
-            func_09AC5228_game_task(self, 0x40, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)self, 0x40, 0, 0);
         }
         break;
     case 3:
         if ((bool)(self->unkBC & 1) == 0) {
             self->unk1D5 = self->unk1D5 + 1;
-            func_09B52478_game_task(self);
-            func_08865E40(self);
+            func_09B52478_game_task((Unk09AC46B0 *)(UnkObj_A *)self);
+            func_08865E40((UnkObj_A *)self);
         }
         break;
     }

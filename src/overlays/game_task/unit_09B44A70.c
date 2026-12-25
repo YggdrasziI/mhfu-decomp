@@ -17,14 +17,14 @@ typedef unsigned char u8;
 
 extern void func_09ACB610_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09B44A70_game_task(char *o, s32 arg1) {
-    char *p = o + 0x790;
+void func_09B44A70_game_task(Unk09AC46B0 *o, s32 arg1) {
+    char *p = o->unk790;
 
     if (arg1 == 0) {
         *(s8 *)(p + 0x60) = 0;
         return;
     }
-    if (*(u8 *)(o + 0x1E8) == 0x59 && (s32)((*(s32 *)(o + 0x638) & 0x20) != 0) != 0) {
+    if (o->unk1E8 == 0x59 && (s32)((o->unk638 & 0x20) != 0) != 0) {
         if (--*(s8 *)(p + 0x60) <= 0) {
             *(s8 *)(p + 0x60) = 30;
             func_09ACB610_game_task((UnkObj_A *)o, 0x40, 2, 0);

@@ -11,7 +11,7 @@ typedef unsigned char u8;
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D1E460_em21(UnkObj_A *, u8, u8);
-extern void func_09D1E3D8_em21(UnkObj_A *);
+extern void func_09D1E3D8_em21(Unk09AC46B0 *);
 
 void func_09D1F938_em21(UnkObj_A *p) {
     switch (p->unk1D5) {
@@ -25,13 +25,13 @@ void func_09D1F938_em21(UnkObj_A *p) {
         if (p->unk637 != 0) {
             if ((u8)func_09AD9A10(p, 0x40, 1) == 1) {
                 p->unk1D5 += 1;
-                func_09D1E3D8_em21(p);
+                func_09D1E3D8_em21((Unk09AC46B0 *)p);
             }
         } else {
             p->unk414 -= 1;
             if (p->unk414 <= 0) {
                 p->unk1D5 += 1;
-                func_09D1E3D8_em21(p);
+                func_09D1E3D8_em21((Unk09AC46B0 *)p);
             }
         }
         break;

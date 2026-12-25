@@ -60,14 +60,14 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-static inline u8 is_far(UnkObj_A *o) {
+static inline u8 is_far(Unk09AC46B0 *o) {
     if (o->unk208 <= 9000.0f) {
         return 0;
     }
     return 1;
 }
 
-u8 func_09B8BB40_game_task(UnkObj_A *o, Vec *out, s16 idx) {
+u8 func_09B8BB40_game_task(Unk09AC46B0 *o, Vec *out, s16 idx) {
     s16 cur[2];
     s16 used[2];
     s16 sel;

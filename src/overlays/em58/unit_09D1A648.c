@@ -49,7 +49,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-static inline void update_dist(UnkObj_A *o) {
+static inline void update_dist(Unk09AC46B0 *o) {
     if (o->unk50A == 0) {
         o->unk637 = 0;
         o->unk76C = 500.0f;
@@ -59,7 +59,7 @@ static inline void update_dist(UnkObj_A *o) {
     }
 }
 
-void func_09D1A648_em58(UnkObj_A *o, s32 a1, u8 a2) {
+void func_09D1A648_em58(Unk09AC46B0 *o, s32 a1, u8 a2) {
     s32 d;
 
     o->unk4B0 = 1.0f;
@@ -69,7 +69,7 @@ void func_09D1A648_em58(UnkObj_A *o, s32 a1, u8 a2) {
         break;
     case 1:
         update_dist(o);
-        d = (u16)(func_09AC8AF0(o, (char *)&o->unk200, (char *)&o->unk5D0) - o->unk1F4);
+        d = (u16)(func_09AC8AF0((UnkObj_A *)o, (char *)&o->unk200, (char *)&o->unk5D0) - o->unk1F4);
         if ((d >= 0 && d <= 0x4000) || (d >= 0xC000 && d < 0x10000)) {
             a1 = 0;
         }
@@ -77,5 +77,5 @@ void func_09D1A648_em58(UnkObj_A *o, s32 a1, u8 a2) {
     case 2:
         break;
     }
-    func_09AC8690(o, 1, a1, a2);
+    func_09AC8690((UnkObj_A *)o, 1, a1, a2);
 }

@@ -65,7 +65,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09D1E418_em21(UnkObj_A *);
+extern void func_09D1E418_em21(Unk09AC46B0 *);
 extern void func_09D1E460_em21(UnkObj_A *, u8, u8);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D21AF8_em21(f32 *, u16 *);
@@ -77,8 +77,8 @@ extern void func_08865E40(UnkObj_A *);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09AC8CF8(UnkObj_A *, char *);
 extern void func_09D28560_em21(UnkObj_A *, f32);
-extern void func_08813D9C(Unk089CBBE4 *, UnkObj_A *);
-void func_09D21560_em21(UnkObj_A *p);
+extern void func_08813D9C(Unk089CBBE4 *, Unk09AC46B0 *);
+void func_09D21560_em21(Unk09AC46B0 *p);
 }
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
@@ -112,7 +112,7 @@ static inline void vec_dist(f32 *pr, Vec *a, Vec *b) {
     }
 }
 
-void func_09D21560_em21(UnkObj_A *p) {
+void func_09D21560_em21(Unk09AC46B0 *p) {
     f32 d;
     Vec off;
     Vec res;
@@ -129,7 +129,7 @@ void func_09D21560_em21(UnkObj_A *p) {
     p->unk4C0 = 5;
     if (t == 0) {
         p->unk638 &= ~0x40;
-        func_09D1E418_em21((UnkObj_A *)p);
+        func_09D1E418_em21(p);
         return;
     }
     switch (p->unk1D5) {
@@ -139,7 +139,7 @@ void func_09D21560_em21(UnkObj_A *p) {
         func_09D1E460_em21((UnkObj_A *)p, 4, 0);
         func_09AC5228((UnkObj_A *)p, 0x84, 0, 0);
         p->unk638 |= 0x40;
-        *(u8 *)((char *)p + 0x636) = p->unk542;
+        p->unk636 = p->unk542;
         p->unk523 = 1;
         p->unk414 = 0xC3;
         off.z = 700.0f;
@@ -170,7 +170,7 @@ void func_09D21560_em21(UnkObj_A *p) {
         *(s32 *)(q + 0x28) = 0;
         func_09D28560_em21((UnkObj_A *)p, 8.0f);
         if (t != 0 && (t->unk1E6 == D_089CC438->unk28) == 1) {
-            func_08813D9C(D_089CBBE4, (UnkObj_A *)p);
+            func_08813D9C(D_089CBBE4, p);
         }
         break;
     case 1:
@@ -183,12 +183,12 @@ void func_09D21560_em21(UnkObj_A *p) {
         }
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            ((VObj *)p)->vfunc_88(4, 0xF, 3);
+            ((VObj *)(UnkObj_A *)p)->vfunc_88(4, 0xF, 3);
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
-            ((VObj *)p)->vfunc_88(4, 0xF, 3);
+            ((VObj *)(UnkObj_A *)p)->vfunc_88(4, 0xF, 3);
         }
         break;
     }

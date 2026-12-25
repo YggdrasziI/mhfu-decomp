@@ -23,7 +23,7 @@ static inline u8 is_active(UnkObj_A *e) {
     return (e->unk4 & 1) != 0;
 }
 
-void func_09AD4FC0_game_task(UnkObj_A *self, u16 a, u16 b) {
+void func_09AD4FC0_game_task(Unk09AC46B0 *self, u16 a, u16 b) {
     s8 i;
     UnkObj_A *e;
 

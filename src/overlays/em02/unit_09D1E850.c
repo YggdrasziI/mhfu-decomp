@@ -9,12 +9,12 @@ extern void func_09ACC3A0(UnkObj_A *p);
 extern void func_09ACC558(UnkObj_A *p);
 extern void func_09ACC7B8(UnkObj_A *p);
 
-void func_09D1E850_em02(char *p, s32 a1, u8 a2) {
-    *(s32 *)(p + 0x4B0) = 0x3F800000;
+void func_09D1E850_em02(Unk09AC46B0 *p, s32 a1, u8 a2) {
+    *(s32 *)&p->unk4B0 = 0x3F800000;
     switch ((u16)a1) {
     case 1:
     case 2:
-        if ((*(u16 *)(p + 0x322) & 1) && a2) {
+        if ((p->unk322 & 1) && a2) {
             a1 = 1;
         } else {
             a1 = 2;

@@ -31,7 +31,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern void func_09AE0AD0_game_task(UnkObj_A *);
+extern void func_09AE0AD0_game_task(Unk09AC46B0 *);
 extern void * func_09B63140_game_task(Unk09C18FD0 *, UnkObj_A *, s32);
 }
 
@@ -126,7 +126,7 @@ static inline void ang_to_vec(Vec *dst, IVec *src) {
     dst->w = 0.0f;
 }
 
-extern "C" void func_09AE1B70_game_task(UnkObj_A *s, s32 mode) {
+extern "C" void func_09AE1B70_game_task(Unk09AC46B0 *s, s32 mode) {
     f32 d;
     Vec in;
     Vec out;
@@ -218,7 +218,7 @@ extern "C" void func_09AE1B70_game_task(UnkObj_A *s, s32 mode) {
         break;
     case 2:
         if (!((bool)(s->unkBC & 1) != 0)) {
-            func_09AE0AD0_game_task((UnkObj_A *)s);
+            func_09AE0AD0_game_task((Unk09AC46B0 *)(UnkObj_A *)s);
         }
         break;
     }

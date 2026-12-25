@@ -5,13 +5,13 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern void func_09AC5228(UnkObj_A *p, s32 idx, s32 a2, s32 a3);
-extern void func_09D1FA78_em02(UnkObj_A *p);
+extern void func_09D1FA78_em02(Unk09AC46B0 *p);
 
-static inline u8 flag_bc(UnkObj_A *p) {
+static inline u8 flag_bc(Unk09AC46B0 *p) {
     return (p->unkBC & 1) != 0;
 }
 
-void func_09D22208_em02(UnkObj_A *p) {
+void func_09D22208_em02(Unk09AC46B0 *p) {
     s32 k = 5;
     u8 s;
 
@@ -22,18 +22,18 @@ void func_09D22208_em02(UnkObj_A *p) {
         ((char *)p)[0x1D5] = s + 1;
         ((char *)p)[0x280] = 0;
         p->unk410 &= ~2;
-        func_09AC5228(p, k, 0, 0);
+        func_09AC5228((UnkObj_A *)p, k, 0, 0);
         break;
     case 1:
         if (!flag_bc(p)) {
             ((char *)p)[0x1D5] = s + 1;
-            func_09AC5228(p, 8, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 8, 0, 0);
         }
         break;
     case 2:
         if (!flag_bc(p)) {
             ((char *)p)[0x1D5] = s + 1;
-            func_09D1FA78_em02(p);
+            func_09D1FA78_em02((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

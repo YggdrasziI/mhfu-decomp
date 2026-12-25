@@ -14,14 +14,14 @@ typedef float f32;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Unk09A4F0C4 *D_09A4F0C4;
 
-s32 func_09D1DD28_em59(char *p) {
+s32 func_09D1DD28_em59(Unk09AC46B0 *p) {
     char *e;
     char *q;
 
-    if (*(u8 *)(p + 0x33D) != 0) {
-        e = *(char **)(p + 0x2E8);
+    if (p->unk33D != 0) {
+        e = ((char *)p->unk2E8);
         if (e != 0 && *(u16 *)(e + 0x1E6) < 4 && e == (char *)func_088DCEBC(D_09A4F0C4, *(u16 *)(e + 0x1E6))) {
-            q = *(char **)(p + 0x2EC);
+            q = ((char *)p->unk2EC);
             if (*(u8 *)(q + 0xC) == 0x28 && (s32)((*(s32 *)(e + 4) & 1) != 0) != 0 &&
                 (u32)(*(u8 *)(q + 0xD) - 1) < 2) {
                 return 1;

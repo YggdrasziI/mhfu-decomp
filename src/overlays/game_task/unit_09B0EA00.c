@@ -10,12 +10,12 @@ typedef unsigned short u16;
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 
-void func_09B0EA00_game_task(UnkObj_A *obj) {
+void func_09B0EA00_game_task(Unk09AC46B0 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5 += 1;
         if (obj->unk324 != 0x3E9) {
-            func_09AC5228_game_task(obj, 1, 0, 0);
+            func_09AC5228_game_task((UnkObj_A *)obj, 1, 0, 0);
         }
         obj->unk414 = 200;
         break;

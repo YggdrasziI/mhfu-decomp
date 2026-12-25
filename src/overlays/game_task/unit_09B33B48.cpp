@@ -10,45 +10,9 @@ typedef int s32;
 typedef unsigned char u8;
 typedef short s16;
 
-struct Obj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5C();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6C();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7C();
-    virtual void v80();
-    virtual void v84();
-    virtual void v88(s32 a, s32 b, s32 c);
-};
+extern "C" void func_09AC5228_game_task(Unk09AC46B0 *, s32, s32, s32);
 
-extern "C" void func_09AC5228_game_task(Obj *, s32, s32, s32);
-
-extern "C" void func_09B33B48_game_task(Obj *o) {
+extern "C" void func_09B33B48_game_task(Unk09AC46B0 *o) {
     UnkObj_A *p = (UnkObj_A *)o;
 
     p->unk4B4 = 5;
@@ -62,12 +26,12 @@ extern "C" void func_09B33B48_game_task(Obj *o) {
     case 1:
         if (--p->unk414 <= 0) {
             p->unk1D5 += 1;
-            o->v88(2, 0x13, 1);
+            o->vfunc_88(2, 0x13, 1);
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
-            o->v88(2, 0x13, 1);
+            o->vfunc_88(2, 0x13, 1);
         }
         break;
     }

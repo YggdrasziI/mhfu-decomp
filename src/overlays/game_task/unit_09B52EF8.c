@@ -18,8 +18,8 @@ typedef struct Vec {
 
 extern void func_09AC5228_game_task(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
-extern void func_09B52190_game_task(UnkObj_A *);
-extern void func_09B52478_game_task(UnkObj_A *);
+extern void func_09B52190_game_task(Unk09AC46B0 *);
+extern void func_09B52478_game_task(Unk09AC46B0 *);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {
@@ -34,20 +34,20 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 }
 
 /* func_09B52EF8_game_task (game_task.ovl, ULES01213) */
-void func_09B52EF8_game_task(char *o, u8 mode) {
+void func_09B52EF8_game_task(Unk09AC46B0 *o, u8 mode) {
     f32 thr;
     f32 d;
     s32 diff;
     s32 step;
     s32 ad;
 
-    switch (*(u8 *)(o + 0x1D5)) {
+    switch (o->unk1D5) {
     case 0:
-        (*(u8 *)(o + 0x1D5))++;
-        *(s32 *)(o + 0x414) = 300;
+        (o->unk1D5)++;
+        o->unk414 = 300;
         switch (mode) {
         case 6:
-            *(s32 *)(o + 0x414) = 210;
+            o->unk414 = 210;
             func_09AC5228_game_task((UnkObj_A *)o, 0xC, 0, 0);
             break;
         default:
@@ -64,7 +64,7 @@ void func_09B52EF8_game_task(char *o, u8 mode) {
             break;
         case 3:
             func_09AC5228_game_task((UnkObj_A *)o, 0xD, 0, 0);
-            o[0x769] = 50;
+            ((char *)o)[0x769] = 50;
             break;
         }
         break;
@@ -83,14 +83,14 @@ void func_09B52EF8_game_task(char *o, u8 mode) {
             thr = 200.0f;
             break;
         }
-        dist3((Vec *)(o + 0x5D0), (Vec *)(o + 0x200), &d);
-        if (d < thr || --*(s32 *)(o + 0x414) <= 0) {
-            func_09B52478_game_task((UnkObj_A *)o);
+        dist3((Vec *)((char *)o + 0x5D0), (Vec *)((char *)o + 0x200), &d);
+        if (d < thr || --o->unk414 <= 0) {
+            func_09B52478_game_task((Unk09AC46B0 *)(char *)o);
             break;
         }
-        *(s32 *)(o + 0x464) = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)(o + 0x200), (Vec *)(o + 0x5D0));
-        *(s32 *)(o + 0x464) = *(u16 *)(o + 0x464);
-        diff = (u16)(*(s32 *)(o + 0x464) - *(s32 *)(o + 0x1F4));
+        o->unk464 = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)((char *)o + 0x200), (Vec *)((char *)o + 0x5D0));
+        o->unk464 = *(u16 *)&o->unk464;
+        diff = (u16)(o->unk464 - o->unk1F4);
         step = 0x800;
         if (diff >= 0x8000) {
             ad = (u16)-diff;
@@ -101,11 +101,11 @@ void func_09B52EF8_game_task(char *o, u8 mode) {
             step = ad;
         }
         if (diff >= 0x8000) {
-            *(s32 *)(o + 0x1F4) -= step;
+            o->unk1F4 -= step;
         } else {
-            *(s32 *)(o + 0x1F4) += step;
+            o->unk1F4 += step;
         }
-        func_09B52190_game_task((UnkObj_A *)o);
+        func_09B52190_game_task(o);
         break;
     }
 }

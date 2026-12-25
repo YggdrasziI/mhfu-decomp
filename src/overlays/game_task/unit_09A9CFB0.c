@@ -178,9 +178,9 @@ void func_09A9CFB0_game_task(UnkObj_A *o, s32 arg) {
             }
         }
         if ((s32)(o->unk1E6 == D_089CC438->unk28) != 1) break;
-        if (!(o->unkBC & 1) || (*(u32 *)((char *)o + 0x484) & 0x2000) || (*(u32 *)((char *)o + 0x480) & 0x100000)) {
+        if (!(o->unkBC & 1) || (o->unk484 & 0x2000) || (*(u32 *)&o->unk480 & 0x100000)) {
             func_09A67778_game_task((UnkObj_A *)o, 0, 0x3A, 0xC);
-        } else if (((*(u32 *)((char *)o + 0x484) & 0x400000) || (*(u32 *)((char *)o + 0x484) & 0x4000)) && o->unk414 == 0) {
+        } else if (((o->unk484 & 0x400000) || (o->unk484 & 0x4000)) && o->unk414 == 0) {
             func_09A67778_game_task((UnkObj_A *)o, 0, 0x38, 4);
         }
         break;

@@ -23,7 +23,7 @@ extern void func_09ACF510(UnkObj_A *, s32);
 extern void func_09ACF548(UnkObj_A *, s32);
 extern void func_09AD4F18(UnkObj_A *);
 extern void func_09AD8778(UnkObj_A *, s32);
-extern void func_09D1EBE8_em15(UnkObj_A *);
+extern void func_09D1EBE8_em15(Unk09AC46B0 *);
 
 #define KEY(k) func_08864348(p->unk80, 0, k)
 
@@ -76,7 +76,7 @@ void func_09D1F528_em15(UnkObj_A *p) {
             func_09AC7378(p, 0);
             func_09AC73B0(p, 0);
             func_09AD4F18(p);
-            func_09D1EBE8_em15(p);
+            func_09D1EBE8_em15((Unk09AC46B0 *)p);
         }
         break;
     }

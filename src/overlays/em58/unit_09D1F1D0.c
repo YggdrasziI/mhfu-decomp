@@ -19,7 +19,7 @@ extern void func_09AC92B0(UnkObj_A *o, s32 a, s32 b);
 extern void func_09D1AF88_em58(UnkObj_A *o);
 extern void func_09D1B0C0_em58(UnkObj_A *o);
 extern void func_09D1B160_em58(UnkObj_A *o);
-extern void func_09D1B748_em58(UnkObj_A *o);
+extern void func_09D1B748_em58(Unk09AC46B0 *o);
 
 #pragma optimize_for_size off
 
@@ -52,7 +52,7 @@ void func_09D1F1D0_em58(UnkObj_A *o) {
         o->unk1D5++;
         func_09D1B160_em58(o);
         o->unk2E4 = 0x3415;
-        func_09D1B748_em58(o);
+        func_09D1B748_em58((Unk09AC46B0 *)o);
         break;
     }
 }

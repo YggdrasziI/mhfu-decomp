@@ -8,7 +8,7 @@
  * (0x298, 0x299) state is (4, 12/13/17/18/19/20), when the byte at 0x280
  * is 2 or when the signed byte at 0x579 is set; 1 otherwise. */
 
-int func_09D27BC0_em17(UnkObj_A *self) {
+int func_09D27BC0_em17(Unk09AC46B0 *self) {
     if (!((self->unk298 == 4 && self->unk299 == 12) ||
         (self->unk298 == 4 && self->unk299 == 13) ||
         (self->unk298 == 4 && self->unk299 == 17) ||

@@ -13,9 +13,9 @@ extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
-extern void func_09D1E7B8_em17(UnkObj_A *);
+extern void func_09D1E7B8_em17(Unk09AC46B0 *);
 
-void func_09D206F0_em17(UnkObj_A *p, u8 mode) {
+void func_09D206F0_em17(Unk09AC46B0 *p, u8 mode) {
     if (mode == 1) {
         p->unk523 = 1;
         p->unk4B4 = 5;
@@ -30,17 +30,17 @@ void func_09D206F0_em17(UnkObj_A *p, u8 mode) {
         if (mode == 2) {
             p->unk769 = 0x96;
         }
-        func_09AC5228(p, 2, 0, 0);
+        func_09AC5228((UnkObj_A *)p, 2, 0, 0);
         break;
     case 1:
         if (p->unk637 != 0) {
-            if ((u8)func_09AD9A10(p, 0x80, 1) == 1) {
+            if ((u8)func_09AD9A10((UnkObj_A *)p, 0x80, 1) == 1) {
                 if (mode == 1) {
                     p->unk1D5 += 1;
-                    func_08865A64(p, 0x20000);
+                    func_08865A64((UnkObj_A *)p, 0x20000);
                 } else {
                     p->unk1D5 += 1;
-                    func_09D1E7B8_em17(p);
+                    func_09D1E7B8_em17((Unk09AC46B0 *)(UnkObj_A *)p);
                 }
             }
         } else {
@@ -48,18 +48,18 @@ void func_09D206F0_em17(UnkObj_A *p, u8 mode) {
             if (p->unk414 <= 0) {
                 if (mode == 1) {
                     p->unk1D5 += 1;
-                    func_08865A64(p, 0x20000);
+                    func_08865A64((UnkObj_A *)p, 0x20000);
                 } else {
                     p->unk1D5 += 1;
-                    func_09D1E7B8_em17(p);
+                    func_09D1E7B8_em17((Unk09AC46B0 *)(UnkObj_A *)p);
                 }
             }
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
-            func_08865A9C(p, 0x20000);
-            func_09D1E7B8_em17(p);
+            func_08865A9C((UnkObj_A *)p, 0x20000);
+            func_09D1E7B8_em17((Unk09AC46B0 *)(UnkObj_A *)p);
         }
         break;
     }

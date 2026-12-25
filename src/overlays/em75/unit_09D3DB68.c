@@ -19,12 +19,12 @@ typedef struct Vec {
 extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 
-void func_09D3DB68_em75(char *p) {
+void func_09D3DB68_em75(Unk09AC46B0 *p) {
     Vec v;
     s32 kind;
 
     if (D_089CC438->unk1C % 60 == 0) {
-        if (*(u8 *)(p + 0x1E8) == 0x4B || *(u8 *)(p + 0x1E8) == 0x51) {
+        if (p->unk1E8 == 0x4B || p->unk1E8 == 0x51) {
             v.x = 0.0f;
             v.y = 100.0f;
             v.z = 0.0f;

@@ -23,7 +23,7 @@ typedef struct Em {
 } Em;
 
 extern void func_08865A64(UnkObj_A *self, u32 mask);
-extern void func_09D1E850_em83(UnkObj_A *self, s32 arg1);
+extern void func_09D1E850_em83(Unk09AC46B0 *self, s32 arg1);
 
 void func_09D1EC78_em83(Em *self) {
     switch (self->state) {
@@ -39,7 +39,7 @@ void func_09D1EC78_em83(Em *self) {
         }
         if (self->timer <= 0 && self->unk_6DB != 0) {
             self->state++;
-            func_09D1E850_em83((UnkObj_A *)self, 0);
+            func_09D1E850_em83((Unk09AC46B0 *)self, 0);
         }
         break;
     }

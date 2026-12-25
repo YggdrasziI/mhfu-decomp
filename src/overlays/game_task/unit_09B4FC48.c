@@ -2,8 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09B4FC48_game_task.
  */
+#include "unk_objects.h"
 
 /* func_09B4FC48_game_task: empty function. */
 
-void func_09B4FC48_game_task(int arg0) {
+void func_09B4FC48_game_task(Unk09AC46B0 *arg0) {
 }

@@ -18,10 +18,10 @@ extern char **D_09BC7E80_game_task[];
 extern Unk08A62C7C *D_08A62C7C;
 
 #pragma opt_propagation off
-s32 func_09AC9020_game_task(UnkObj_A *e, s16 i) {
+s32 func_09AC9020_game_task(Unk09AC46B0 *e, s16 i) {
     s32 row = e->unk1E8 * 0x1D0;
     s16 *p = (s16 *)((char *)D_09BB89B0_game_task + row + 0x100);
     s16 h = p[i];
     char **t = D_09BC7E80_game_task[(&D_09BB89B0_game_task[0].unk14C[3])[row]];
-    return h * *(float *)(t[D_08A62C7C->unk116] + *(s8 *)((char *)e + 0x4BC) * 0x10);
+    return h * *(float *)(t[D_08A62C7C->unk116] + e->unk4BC * 0x10);
 }

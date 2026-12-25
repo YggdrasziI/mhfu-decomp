@@ -17,24 +17,24 @@ typedef struct Vec {
 
 extern u16 func_09AC8AF0(UnkObj_A *, Vec *, Vec *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E330_em33(UnkObj_A *);
+extern void func_09D1E330_em33(Unk09AC46B0 *);
 
-void func_09D1A9C0_em33(UnkObj_A *self) {
+void func_09D1A9C0_em33(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;
         self->unk464 =
-            func_09AC8AF0(self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
+            func_09AC8AF0((UnkObj_A *)self, (Vec *)((char *)self + 0x200), (Vec *)((char *)self + 0x5D0));
         if ((u16)(self->unk464 - self->unk1F4) <= 0x8000) {
-            func_09AC5228(self, 7, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 7, 0, 0);
         } else {
-            func_09AC5228(self, 8, 0, 0);
+            func_09AC5228((UnkObj_A *)self, 8, 0, 0);
         }
         break;
     case 1:
         if ((s32)((self->unkBC & 1) != 0) == 0) {
             (self->unk1D5)++;
-            func_09D1E330_em33(self);
+            func_09D1E330_em33((Unk09AC46B0 *)(UnkObj_A *)self);
         }
         break;
     }

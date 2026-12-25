@@ -22,7 +22,7 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 
 extern f32 func_09AD84C0_game_task(UnkObj_A *self);
-extern s32 func_09B32788_game_task(char *self);
+extern s32 func_09B32788_game_task(Unk09AC46B0 *self);
 
 static inline f32 vfabs(f32 x) {
     f32 r;
@@ -51,7 +51,7 @@ static inline f32 vfsin(f32 x) {
 }
 
 /* func_09B322F8_game_task (game_task.ovl, ULES01213) */
-void func_09B322F8_game_task(char *o) {
+void func_09B322F8_game_task(Unk09AC46B0 *o) {
     u8 col[3];
     u8 *p;
     s16 i;
@@ -61,19 +61,19 @@ void func_09B322F8_game_task(char *o) {
     f32 s;
     u8 k;
 
-    k = *(u8 *)(o + 0x1E8);
-    p = (u8 *)(o + 0x790);
+    k = o->unk1E8;
+    p = (u8 *)((char *)o + 0x790);
     switch (k) {
     case 0x33:
     case 0x54:
     case 0x3D:
-        if ((s32)((*(u32 *)(o + 0x638) & 0x20) != 0) != 0) {
+        if ((s32)((o->unk638 & 0x20) != 0) != 0) {
             col[0] = 0xFF;
             col[1] = 0x64;
             col[2] = 0x5A;
         } else if (k == 0x33 || k == 0x54) {
-            hp = *(s16 *)(o + 0x2E4);
-            if (hp > (s16)(*(s16 *)(o + 0x41E) * func_09AD84C0_game_task((UnkObj_A *)o))) {
+            hp = o->unk2E4;
+            if (hp > (s16)(o->unk41E * func_09AD84C0_game_task((UnkObj_A *)o))) {
                 col[0] = 0x73;
                 col[1] = 0xEB;
                 col[2] = 0xFF;
@@ -101,7 +101,7 @@ void func_09B322F8_game_task(char *o) {
         break;
     case 0x34:
     case 0x55:
-        if ((s32)((*(u32 *)(o + 0x638) & 0x20) != 0) != 0) {
+        if ((s32)((o->unk638 & 0x20) != 0) != 0) {
             s = vfsin(6.2831855f * (360.0f * (f32)(D_089CC438->unk1C << 10) / 65536.0f / 360.0f));
             s = 0.5f * (1.0f + s);
             col[0] = (u32)(255.0f + -100.0f * s);
@@ -118,7 +118,7 @@ void func_09B322F8_game_task(char *o) {
                 continue;
             }
             d = col[i] - (u8)p[0x57 + i];
-            if ((s32)((*(u32 *)(o + 0x638) & 0x20) != 0) != 0) {
+            if ((s32)((o->unk638 & 0x20) != 0) != 0) {
                 step = 12;
             } else {
                 step = 6;

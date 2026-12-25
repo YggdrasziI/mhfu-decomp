@@ -15,25 +15,25 @@ extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern s32 func_09AD7708(UnkObj_A *p, u16 arg1);
 
-void func_09D3EFE0_em75(char *a0, s32 a1) {
+void func_09D3EFE0_em75(Unk09AC46B0 *a0, s32 a1) {
     s32 n;
     u8 *p;
     s32 i;
     u8 *e;
 
-    n = (u8)func_08862748(*(char **)(a0 + 0x50), a1);
-    p = func_08862768(*(char **)(a0 + 0x50), a1, 0);
+    n = (u8)func_08862748(((char *)a0->unk50), a1);
+    p = func_08862768(((char *)a0->unk50), a1, 0);
     for (i = 0; i < n; i++, p++) {
-        e = *(u8 **)(a0 + 0x58) + *p * 16;
-        e[3] = *(u8 *)(a0 + 0x230);
+        e = ((u8 *)a0->unk58) + *p * 16;
+        e[3] = a0->unk230;
         switch (a1) {
         case 0:
             switch (i) {
             case 1:
-                if (*(u8 *)(a0 + 0x582) >= 2) e[3] = 0;
+                if (a0->unk582 >= 2) e[3] = 0;
                 break;
             case 2:
-                if (*(u8 *)(a0 + 0x582) < 2) e[3] = 0;
+                if (a0->unk582 < 2) e[3] = 0;
                 break;
             case 3:
                 if ((u8)func_09AD7708((UnkObj_A *)a0, 1) == 1) e[3] = 0;
@@ -46,8 +46,8 @@ void func_09D3EFE0_em75(char *a0, s32 a1) {
         case 1:
             switch (i) {
             case 0:
-                if ((*(u8 *)(a0 + 0x2B8) & 1) == 0 && *(u16 *)(a0 + 0x324) != 0x429 &&
-                    *(u16 *)(a0 + 0x324) != 0x43B) {
+                if ((a0->unk2B8 & 1) == 0 && a0->unk324 != 0x429 &&
+                    a0->unk324 != 0x43B) {
                     e[3] = 0;
                 }
                 break;
@@ -56,26 +56,26 @@ void func_09D3EFE0_em75(char *a0, s32 a1) {
         case 2:
             switch (i) {
             case 1:
-                if (*(u8 *)(a0 + 0x5A2) >= 2) e[3] = 0;
+                if (a0->unk5A2 >= 2) e[3] = 0;
                 break;
             case 2:
-                if (*(u8 *)(a0 + 0x5A2) < 2) e[3] = 0;
+                if (a0->unk5A2 < 2) e[3] = 0;
                 break;
             case 3:
-                if (*(u8 *)(a0 + 0x5B2) >= 2) e[3] = 0;
+                if (a0->unk5B2 >= 2) e[3] = 0;
                 break;
             case 4:
-                if (*(u8 *)(a0 + 0x5B2) < 2) e[3] = 0;
+                if (a0->unk5B2 < 2) e[3] = 0;
                 break;
             }
             break;
         case 4:
             switch (i) {
             case 1:
-                if (*(u8 *)(a0 + 0x58A) >= 2) e[3] = 0;
+                if (a0->unk58A >= 2) e[3] = 0;
                 break;
             case 2:
-                if (*(u8 *)(a0 + 0x58A) < 2) e[3] = 0;
+                if (a0->unk58A < 2) e[3] = 0;
                 break;
             case 3:
                 if ((u8)func_09AD7708((UnkObj_A *)a0, 2) == 1) e[3] = 0;
@@ -84,20 +84,20 @@ void func_09D3EFE0_em75(char *a0, s32 a1) {
                 if ((u8)func_09AD7708((UnkObj_A *)a0, 2) == 0) e[3] = 0;
                 break;
             case 5:
-                if ((*(u8 *)(a0 + 0x2B8) & 1) == 0 && *(u16 *)(a0 + 0x324) != 0x429 &&
-                    *(u16 *)(a0 + 0x324) != 0x43B) {
+                if ((a0->unk2B8 & 1) == 0 && a0->unk324 != 0x429 &&
+                    a0->unk324 != 0x43B) {
                     e[3] = 0;
                 }
                 break;
             case 6:
-                if ((*(u8 *)(a0 + 0x2B8) & 1) != 0 || *(u16 *)(a0 + 0x324) == 0x429 ||
-                    *(u16 *)(a0 + 0x324) == 0x43B) {
+                if ((a0->unk2B8 & 1) != 0 || a0->unk324 == 0x429 ||
+                    a0->unk324 == 0x43B) {
                     e[3] = 0;
                 }
                 break;
             case 7:
-                if ((*(u8 *)(a0 + 0x2B8) & 1) == 0 && *(u16 *)(a0 + 0x324) != 0x429 &&
-                    *(u16 *)(a0 + 0x324) != 0x43B) {
+                if ((a0->unk2B8 & 1) == 0 && a0->unk324 != 0x429 &&
+                    a0->unk324 != 0x43B) {
                     e[3] = 0;
                 }
                 break;

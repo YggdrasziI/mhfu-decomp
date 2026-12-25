@@ -30,7 +30,7 @@ static inline void link(char *p) {
     g->unk5034 += 1;
 }
 
-void func_09B84F68_game_task(char *p, UnkObj_A *o, s32 arg2) {
+void func_09B84F68_game_task(char *p, Unk09AC46B0 *o, s32 arg2) {
     *(u8 *)(p + 0xC) = 0xB;
     *(u8 *)(p + 0xD) = arg2;
     *(u8 *)(p + 0x15) = o->unk1E6;

@@ -14,13 +14,13 @@ extern s8 D_089AA1C8[];
 extern s32 func_08866284(UnkObj_A *);
 s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, char *, s32);
 
-void func_09B44AE8_game_task(char *arg0) {
-    char *p = arg0 + 0x790;
+void func_09B44AE8_game_task(Unk09AC46B0 *arg0) {
+    char *p = arg0->unk790;
 
-    if (*(u8 *)(arg0 + 0x7EB) == 0) {
+    if (*(u8 *)((char *)arg0 + 0x7EB) == 0) {
         func_09ACB3E0_game_task((UnkObj_A *)arg0, 0x1B,
-                                D_089AA1C8[*(u8 *)(arg0 + 0x1E8)],
-                                func_08866284((UnkObj_A *)arg0), 0, arg0 + 0x200, 3);
+                                D_089AA1C8[arg0->unk1E8],
+                                func_08866284((UnkObj_A *)arg0), 0, (char *)arg0 + 0x200, 3);
         p[0x5B] = 0x1E;
     }
 }

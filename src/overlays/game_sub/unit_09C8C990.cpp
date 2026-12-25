@@ -5,6 +5,7 @@
  * the pointer-to-member constant D_09CF23D8_game_sub {0, 0x20, 0} (12 bytes,
  * split by splat as D_09CF23D8 + D_09CF23E0) in its .data.
  */
+#include "unk_objects.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
@@ -43,15 +44,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-struct Owner {
-    char pad0[0x1E8];
-    u8 type;            /* 0x1E8 */
-    char pad1E9[0xB];
-    s32 w1F4;           /* 0x1F4 */
-    char pad1F8[8];
-    Vec pos;            /* 0x200 */
-};
-
 struct Ent {
     char pad0[0x10];
     Vec pos;            /* 0x10 */
@@ -71,7 +63,7 @@ struct Ent {
 struct Obj {
     void *vtbl;         /* 0x00 */
     char pad4[8];
-    Owner *owner;       /* 0x0C */
+    UnkObj_A *owner;       /* 0x0C */
     Vec pos;            /* 0x10 */
     u32 w20;            /* 0x20 */
     u8 kind;            /* 0x24 */
@@ -101,11 +93,11 @@ extern s16 *D_09CF21F0_game_sub[];
 extern f32 D_09CF14B8_game_sub[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern Mtx *func_08865F68(Owner *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_09C57070_game_sub(u8);
 extern void func_09B62FD0(Unk09C18FD0 *, Obj *, s32);
 extern void func_09B63338(Unk09C18FD0 *, Obj *, s32);
-extern void func_09ACB3E0(Owner *, s32, s32, s32, s32, Vec *, s32);
+extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(char *p, Obj *v);
 
@@ -281,7 +273,7 @@ void func_09C8C990_game_sub(Obj *o) {
         f = 1;
     }
     if (o->owner != 0) {
-        o->h3A = o->owner->w1F4;
+        o->h3A = o->owner->unk1F4;
         if (o->b2A != 1) {
             switch (o->kind) {
             case 0:
@@ -291,7 +283,7 @@ void func_09C8C990_game_sub(Obj *o) {
             case 0xE:
             case 0x12:
             case 0x13:
-                switch (o->owner->type) {
+                switch (o->owner->unk1E8) {
                 case 2:
                 case 0x24:
                 case 0x47:
@@ -332,25 +324,25 @@ void func_09C8C990_game_sub(Obj *o) {
                     if (f) {
                         switch (o->kind) {
                         case 1:
-                            if (func_09C57070_game_sub(o->owner->type) == 0) {
+                            if (func_09C57070_game_sub(o->owner->unk1E8) == 0) {
                                 func_09B62FD0(D_09C18FD0, o, 0x21);
-                            } else if (o->owner->type == 0x52) {
+                            } else if (o->owner->unk1E8 == 0x52) {
                                 func_09B62FD0(D_09C18FD0, o, 0x36);
                             } else {
                                 func_09B62FD0(D_09C18FD0, o, 0x2C);
                             }
                             break;
                         case 9:
-                            if (func_09C57070_game_sub(o->owner->type) == 0) {
+                            if (func_09C57070_game_sub(o->owner->unk1E8) == 0) {
                                 func_09B62FD0(D_09C18FD0, o, 0x27);
                             } else {
                                 func_09B62FD0(D_09C18FD0, o, 0x2E);
                             }
                             break;
                         case 0xB:
-                            if (func_09C57070_game_sub(o->owner->type) == 0) {
+                            if (func_09C57070_game_sub(o->owner->unk1E8) == 0) {
                                 func_09B62FD0(D_09C18FD0, o, 0x26);
-                            } else if (o->owner->type == 0x52) {
+                            } else if (o->owner->unk1E8 == 0x52) {
                                 func_09B62FD0(D_09C18FD0, o, 0x35);
                             } else {
                                 func_09B62FD0(D_09C18FD0, o, 0x2D);
@@ -381,7 +373,7 @@ void func_09C8C990_game_sub(Obj *o) {
                 o->f3C *= 0.7f + 0.0002f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
                 break;
             case 0xA:
-                switch (o->owner->type) {
+                switch (o->owner->unk1E8) {
                 case 2:
                 case 0x24:
                 case 0x47:
@@ -422,7 +414,7 @@ void func_09C8C990_game_sub(Obj *o) {
                 case 0x4E:
                 case 0x52:
                     if (f) {
-                        if (func_09C57070_game_sub(o->owner->type) == 0) {
+                        if (func_09C57070_game_sub(o->owner->unk1E8) == 0) {
                             func_09B62FD0(D_09C18FD0, o, 0x20);
                         } else {
                             func_09B62FD0(D_09C18FD0, o, 0x30);
@@ -436,11 +428,11 @@ void func_09C8C990_game_sub(Obj *o) {
                 Vec out;
 
                 o->b29 = func_088900C4(D_08A631A0, 1) & 1;
-                o->b2A = o->owner->type;
+                o->b2A = o->owner->unk1E8;
                 if (o->b2A == 2 || o->b2A == 0x24 || o->b2A == 0x47) {
-                    mtx_copy(&m, func_08865F68(o->owner, 0x33));
+                    mtx_copy(&m, func_08865F68((UnkObj_A *)o->owner, 0x33));
                 } else {
-                    mtx_copy(&m, func_08865F68(o->owner, 0x24));
+                    mtx_copy(&m, func_08865F68((UnkObj_A *)o->owner, 0x24));
                 }
                 vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
                 to_world(&m, &v, &out);
@@ -452,11 +444,11 @@ void func_09C8C990_game_sub(Obj *o) {
                 Vec v;
                 Vec out;
 
-                o->b2A = o->owner->type;
+                o->b2A = o->owner->unk1E8;
                 if (o->b2A == 2 || o->b2A == 0x24 || o->b2A == 0x47) {
-                    mtx_copy(&m, func_08865F68(o->owner, 0x33));
+                    mtx_copy(&m, func_08865F68((UnkObj_A *)o->owner, 0x33));
                 } else {
-                    mtx_copy(&m, func_08865F68(o->owner, 0x24));
+                    mtx_copy(&m, func_08865F68((UnkObj_A *)o->owner, 0x24));
                     if (o->b2A == 0x16) {
                         o->b29 = 1;
                     }
@@ -467,18 +459,18 @@ void func_09C8C990_game_sub(Obj *o) {
                 break;
             }
             case 0x1D: {
-                Owner *ow = o->owner;
+                UnkObj_A *ow = o->owner;
                 u8 c;
 
                 switch (o->b2B) {
                 case 0:
                 case 1:
                     c = (u8)((o->w20 & 0xFF000000) >> 24);
-                    func_09ACB3E0(ow, 0x1C, D_089AA1C8[ow->type], 0x60, c, &o->pos, 1);
+                    func_09ACB3E0((UnkObj_A *)ow, 0x1C, D_089AA1C8[ow->unk1E8], 0x60, c, &o->pos, 1);
                     break;
                 case 2:
                     c = (u8)((o->w20 & 0xFF000000) >> 24);
-                    func_09ACB3E0(ow, 0x25, D_089AA1C8[ow->type], 0x60, c, &o->pos, 1);
+                    func_09ACB3E0((UnkObj_A *)ow, 0x25, D_089AA1C8[ow->unk1E8], 0x60, c, &o->pos, 1);
                     break;
                 }
                 break;
@@ -645,7 +637,7 @@ void func_09C8C990_game_sub(Obj *o) {
             e->h2A = RND();
             e->h2C = ANG(0.2f);
             e->f30 = o->f3C * (0.8f + 0.00070000003f * (f32)(RND() & 0x3FF));
-            vec_copy(&o->owner->pos, &e->pos);
+            vec_copy((Vec *)&o->owner->unk200, &e->pos);
             break;
         case 0x1A:
         case 0x1F:

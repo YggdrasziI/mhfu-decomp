@@ -7,10 +7,10 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern void func_09AD3108(UnkObj_A *p, s32 bit);
-extern s32 func_09AC9020(UnkObj_A *o, s16 a1);
+extern void func_09AD3108(Unk09AC46B0 *p, s32 bit);
+extern s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
-void func_09D1D6F8_em17(UnkObj_A *p) {
+void func_09D1D6F8_em17(Unk09AC46B0 *p) {
     char *q = p->unk790;
     s16 r;
 

@@ -8,28 +8,28 @@
 typedef unsigned char u8;
 typedef short s16;
 
-extern void func_09D1CE58_em33(UnkObj_A *p);
-extern void func_09D1CED8_em33(UnkObj_A *p);
-extern void func_09D1CF58_em33(char *p, s16 mode);
-extern void func_09D1D100_em33(char *p);
-extern void func_09D1D1F8_em33(UnkObj_A *p);
+extern void func_09D1CE58_em33(Unk09AC46B0 *p);
+extern void func_09D1CED8_em33(Unk09AC46B0 *p);
+extern void func_09D1CF58_em33(Unk09AC46B0 *p, s16 mode);
+extern void func_09D1D100_em33(Unk09AC46B0 *p);
+extern void func_09D1D1F8_em33(Unk09AC46B0 *p);
 
-void func_09D1D2B8_em33(char *p) {
-    switch (*(u8 *)(p + 0x299)) {
+void func_09D1D2B8_em33(Unk09AC46B0 *p) {
+    switch (p->unk299) {
     case 0:
-        func_09D1CE58_em33((UnkObj_A *)p);
+        func_09D1CE58_em33(p);
         break;
     case 1:
-        func_09D1CED8_em33((UnkObj_A *)p);
+        func_09D1CED8_em33(p);
         break;
     case 2:
         func_09D1CF58_em33(p, 0);
         break;
     case 3:
-        func_09D1D100_em33(p);
+        func_09D1D100_em33((Unk09AC46B0 *)(char *)p);
         break;
     case 4:
-        func_09D1D1F8_em33((UnkObj_A *)p);
+        func_09D1D1F8_em33(p);
         break;
     case 5:
         func_09D1CF58_em33(p, 1);

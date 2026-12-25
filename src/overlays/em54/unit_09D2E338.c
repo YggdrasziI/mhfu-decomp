@@ -34,13 +34,13 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09D2E338_em54(UnkObj_A *p) {
+void func_09D2E338_em54(Unk09AC46B0 *p) {
     Vec pos;
     Vec off;
     Mtx *m;
 
-    if ((u8)func_08865BAC(p) != 0) {
-        m = func_08865F68(p, 0x27);
+    if ((u8)func_08865BAC((UnkObj_A *)p) != 0) {
+        m = func_08865F68((UnkObj_A *)p, 0x27);
         pos.x = m->m[12];
         pos.y = m->m[13];
         pos.z = m->m[14];

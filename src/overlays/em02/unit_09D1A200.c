@@ -2,12 +2,14 @@
  * Bounds (hypothesis): one function, func_09D1A200_em02.
  * Same code as func_09C1BF90_game_sub (src/overlays/game_sub/unit_09C1BF90.c) with other symbols and constants.
  */
+#include "unk_objects.h"
+
 /* func_09D1A200_em02: clears the byte +0x800 of a0. */
 
 typedef int s32;
 typedef unsigned char u8;
 
-void func_09D1A200_em02(char *a0)
+void func_09D1A200_em02(Unk09AC46B0 *a0)
 {
-    *(u8 *)(a0 + 0x800) = 0;
+    *(u8 *)((char *)a0 + 0x800) = 0;
 }

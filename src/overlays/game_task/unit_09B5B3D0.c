@@ -10,11 +10,11 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 func_09B5B1F0_game_task(UnkObj_A *p);
-extern u8 func_09B5B2E0_game_task(UnkObj_A *p);
+extern u8 func_09B5B1F0_game_task(Unk09AC46B0 *p);
+extern u8 func_09B5B2E0_game_task(Unk09AC46B0 *p);
 extern void func_09AC8DE0_game_task(UnkObj_A *, char *);
 
-u8 func_09B5B3D0_game_task(UnkObj_A *p) {
+u8 func_09B5B3D0_game_task(Unk09AC46B0 *p) {
     char *s = p->unk790;
     u8 r = 0;
 
@@ -26,7 +26,7 @@ u8 func_09B5B3D0_game_task(UnkObj_A *p) {
     }
     *(s16 *)(s + 0x34) += (s16)p->unk94;
     if (p->unk280 == 2) {
-        func_09AC8DE0_game_task(p, (char *)p + 0x1F0);
+        func_09AC8DE0_game_task((UnkObj_A *)p, (char *)p + 0x1F0);
     }
     return r;
 }

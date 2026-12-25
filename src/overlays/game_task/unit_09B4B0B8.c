@@ -20,19 +20,19 @@ extern Unk08A62D8C *D_08A62D8C;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0888080C(Unk08A62D8C *arg0, u16 arg1, s32 arg2);
 extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
-extern s32 func_09ACB520_game_task(UnkObj_A *p, s32 n, s32 a, s32 b);
-extern s32 func_09ACB6A8_game_task(UnkObj_A *o, s32 frame, s32 id, s32 node);
-extern s32 func_09ACB888_game_task(UnkObj_A *self, s32 n, s32 a, s32 b, s32 c);
-extern s32 func_09ACB9C8_game_task(UnkObj_A *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
+extern s32 func_09ACB520_game_task(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
+extern s32 func_09ACB6A8_game_task(Unk09AC46B0 *o, s32 frame, s32 id, s32 node);
+extern s32 func_09ACB888_game_task(Unk09AC46B0 *self, s32 n, s32 a, s32 b, s32 c);
+extern s32 func_09ACB9C8_game_task(Unk09AC46B0 *p, s32 t0, s32 t1, s32 arg3, s32 arg4,
                                    s32 arg5, s32 arg6);
-extern s32 func_09ACBE20_game_task(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 func_09ACBE20_game_task(Unk09AC46B0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 #define PICK(a, b, c, d) func_0888553C(D_08A62D8C, a, b, c, d)
 
-void func_09B4B0B8_game_task(UnkObj_A *p) {
+void func_09B4B0B8_game_task(Unk09AC46B0 *p) {
     char *s = p->unk790;
 
-    if ((u8)func_08865BAC(p) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)p) == 1) {
         p->unk40C = func_0888080C(D_08A62D8C, p->unk29A, 2);
     }
     switch (*(s16 *)(s + 0x44)) {

@@ -12,19 +12,19 @@ extern char D_09BE031C_game_task[];
 
 extern void func_09AD9DD0_game_task(UnkObj_A *, char *);
 extern s32 func_09AD9DE0_game_task(UnkObj_A *, char *);
-extern void func_09B16F60_game_task(UnkObj_A *, s32, s32);
+extern void func_09B16F60_game_task(Unk09AC46B0 *, s32, s32);
 
-void func_09B17C50_game_task(UnkObj_A *o) {
+void func_09B17C50_game_task(Unk09AC46B0 *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09AD9DD0_game_task(o, D_09BE031C_game_task);
+        func_09AD9DD0_game_task((UnkObj_A *)o, D_09BE031C_game_task);
         break;
     case 1:
-        if ((u8)func_09AD9DE0_game_task(o, D_09BE031C_game_task) == 1) {
-            func_09B16F60_game_task(o, 0, 0);
+        if ((u8)func_09AD9DE0_game_task((UnkObj_A *)o, D_09BE031C_game_task) == 1) {
+            func_09B16F60_game_task((Unk09AC46B0 *)(UnkObj_A *)o, 0, 0);
         }
         break;
     }

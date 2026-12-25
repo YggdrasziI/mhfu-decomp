@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef signed int s32;
 
 extern void func_09AC5228(UnkObj_A *obj, s32 a, s32 b, s32 c);
-extern void func_09D1B788_em58(UnkObj_A *obj);
+extern void func_09D1B788_em58(Unk09AC46B0 *obj);
 
 void func_09D1C050_em58(u8 *obj) {
     switch (obj[0x1D5]) {
@@ -24,7 +24,7 @@ void func_09D1C050_em58(u8 *obj) {
     case 1:
         if ((s32)((*(u16 *)(obj + 0xBC) & 1) != 0) == 0) {
             obj[0x1D5]++;
-            func_09D1B788_em58((UnkObj_A *)obj);
+            func_09D1B788_em58((Unk09AC46B0 *)obj);
         }
         break;
     }

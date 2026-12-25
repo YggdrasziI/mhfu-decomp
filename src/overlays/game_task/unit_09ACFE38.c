@@ -20,7 +20,7 @@ extern f32 D_09BCC5A8_game_task[];
 extern s32 func_088290A4(Unk089CBBEC *arg0, f32 *x, f32 *y, u16 idx);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *self, Vec *a, Vec *b);
 
-void func_09ACFE38_game_task(UnkObj_A *self) {
+void func_09ACFE38_game_task(Unk09AC46B0 *self) {
     Vec b;
     Vec a;
     char *e;
@@ -33,7 +33,7 @@ void func_09ACFE38_game_task(UnkObj_A *self) {
     func_088290A4(D_089CBBEC, &a.x, &a.z, self->unk53E);
     func_088290A4(D_089CBBEC, &b.x, &b.z, self->unk29A);
     e = D_09CDEF40 + self->unk29A * 32;
-    switch ((u16)((u16)(func_09AC8AF0_game_task(self, &a, &b) + 0x1000) >> 13)) {
+    switch ((u16)((u16)(func_09AC8AF0_game_task((UnkObj_A *)self, &a, &b) + 0x1000) >> 13)) {
     case 4:
         x = *(f32 *)(e + 0x10) / 2.0f;
         z = *(f32 *)(e + 0x14);

@@ -14,7 +14,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 
 void func_09AC5228(UnkObj_A *p, int a, int b, int c);
-void func_09D1E330_em33(UnkObj_A *p);
+void func_09D1E330_em33(Unk09AC46B0 *p);
 
 void func_09D1A728_em33(u8 *p) {
     switch (p[0x1D5]) {
@@ -25,7 +25,7 @@ void func_09D1A728_em33(u8 *p) {
     case 1:
         if ((s32)((*(u16 *)(p + 0xBC) & 1) != 0) == 0) {
             p[0x1D5]++;
-            func_09D1E330_em33((UnkObj_A *)p);
+            func_09D1E330_em33((Unk09AC46B0 *)p);
         }
         break;
     }

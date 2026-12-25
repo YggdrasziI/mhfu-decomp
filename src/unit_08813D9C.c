@@ -9,6 +9,6 @@ typedef int s32;
 
 extern void func_08813560(Unk089CBBE4 *, signed char, UnkObj_A *, signed char);
 
-void func_08813D9C(Unk089CBBE4 *arg0, UnkObj_A *arg1) {
-    func_08813560(arg0, 0xa, arg1, 0);
+void func_08813D9C(Unk089CBBE4 *arg0, Unk09AC46B0 *arg1) {
+    func_08813560(arg0, 0xa, (UnkObj_A *)arg1, 0);
 }

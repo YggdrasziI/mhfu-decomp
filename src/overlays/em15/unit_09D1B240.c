@@ -1,6 +1,8 @@
 /* unit_09D1B240: module em15 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1B240_em15.
  */
+#include "unk_objects.h"
+
 /* em15: node 0x25 takes the transposed rotation of node 0x23. */
 
 typedef float f32;
@@ -13,9 +15,9 @@ typedef struct Node {
 
 extern char *func_0886421C(char *, s32);
 
-void func_09D1B240_em15(char *self) {
-    f32(*src)[4] = ((Node *)func_0886421C(self + 0x80, 0x23))->m;
-    Node *dst = (Node *)func_0886421C(self + 0x80, 0x25);
+void func_09D1B240_em15(Unk09AC46B0 *self) {
+    f32(*src)[4] = ((Node *)func_0886421C(self->unk80, 0x23))->m;
+    Node *dst = (Node *)func_0886421C(self->unk80, 0x25);
 
     dst->m[0][0] = src[0][0];
     dst->m[0][1] = src[1][0];

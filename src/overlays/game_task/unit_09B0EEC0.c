@@ -17,33 +17,33 @@ typedef int s32;
 extern Unk089CC438 *D_089CC438;
 extern u8 func_08864348(char *, s32, float);
 extern u8 func_08864408(char *, s32, float);
-extern void func_09C6F220(UnkObj_A *, s32, s32);
+extern void func_09C6F220(Unk09AC46B0 *, s32, s32);
 extern void func_09C8A430(float, char *, s32, s32);
 
-void func_09B0EEC0_game_task(char *p) {
-    if (*(u16 *)(p + 0x324) != *(s16 *)(p + 0x796)) {
-        *(s16 *)(p + 0x796) = *(u16 *)(p + 0x324);
+void func_09B0EEC0_game_task(Unk09AC46B0 *p) {
+    if (p->unk324 != *(s16 *)&p->unk790[6]) {
+        *(s16 *)&p->unk790[6] = p->unk324;
     }
-    switch (*(s16 *)(p + 0x796)) {
+    switch (*(s16 *)&p->unk790[6]) {
     case 0x3EA:
-        if (func_08864408(p + 0x80, 0, 6.0f)) {
+        if (func_08864408(p->unk80, 0, 6.0f)) {
             if (D_089CC438->unk1C % 12 == 1) {
-                func_09C8A430(0.2f, p, 2, 5);
+                func_09C8A430(0.2f, (char *)p, 2, 5);
             }
         }
-        if (func_08864408(p + 0x80, 0, 4.0f)) {
+        if (func_08864408(p->unk80, 0, 4.0f)) {
             if (D_089CC438->unk1C % 12 == 0) {
-                func_09C8A430(0.2f, p, 3, 5);
+                func_09C8A430(0.2f, (char *)p, 3, 5);
             }
         }
         break;
     case 0x3EB:
-        if (func_08864348(p + 0x80, 0, 16.0f)) {
-            func_09C6F220((UnkObj_A *)p, 0x10, 7);
+        if (func_08864348(p->unk80, 0, 16.0f)) {
+            func_09C6F220(p, 0x10, 7);
         }
-        if (func_08864348(p + 0x80, 0, 46.0f)) {
-            func_09C8A430(1.0f, p, 0x1C, 0);
-            func_09C8A430(1.0f, p, 0x1C, 1);
+        if (func_08864348(p->unk80, 0, 46.0f)) {
+            func_09C8A430(1.0f, (char *)p, 0x1C, 0);
+            func_09C8A430(1.0f, (char *)p, 0x1C, 1);
         }
         break;
     }

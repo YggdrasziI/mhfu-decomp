@@ -13,7 +13,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_088DA150(char *, short);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-u8 func_088443EC(Unk089CBBEC *arg0, UnkObj_A *arg1) {
+u8 func_088443EC(Unk089CBBEC *arg0, Unk09AC46B0 *arg1) {
     UnkObj_A *s1;
     UnkObj_A *v;
     UnkObj_A *p;

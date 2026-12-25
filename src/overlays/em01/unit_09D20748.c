@@ -14,10 +14,10 @@ typedef float f32;
 extern u8 func_08864408(f32, char *, s32);
 extern s32 func_09AD95B8(UnkObj_A *, u16, u16, u16, u16);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1A350_em01(UnkObj_A *, s16, s32);
+extern void func_09D1A350_em01(Unk09AC46B0 *, s16, s32);
 
 /* State machine on the u8 at +0x1D5 (sub-state at +0x1D6). */
-void func_09D20748_em01(UnkObj_A *p) {
+void func_09D20748_em01(Unk09AC46B0 *p) {
     u8 st = p->unk1D5;
 
     switch (st) {
@@ -28,10 +28,10 @@ void func_09D20748_em01(UnkObj_A *p) {
             p->unk280 = 0;
             p->unk410 &= ~2;
         case 1:
-            if (func_09AD95B8(p, 0xE38, 3, 6, 5) != 0) {
+            if (func_09AD95B8((UnkObj_A *)p, 0xE38, 3, 6, 5) != 0) {
                 p->unk1D5 += 1;
                 p->unk410 &= ~2;
-                func_09AC5228(p, 0x22, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0x22, 0, 0);
             }
             break;
         }
@@ -39,13 +39,13 @@ void func_09D20748_em01(UnkObj_A *p) {
     case 1:
         if (func_08864408(30.0f, p->unk80, 0)) {
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x30, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x30, 0, 0);
         }
         break;
     case 2:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = st + 1;
-            func_09D1A350_em01(p, 0, 0);
+            func_09D1A350_em01((Unk09AC46B0 *)(UnkObj_A *)p, 0, 0);
         }
         break;
     }

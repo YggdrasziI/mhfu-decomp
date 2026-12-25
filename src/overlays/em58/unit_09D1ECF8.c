@@ -11,8 +11,8 @@ typedef unsigned short u16;
 
 extern void func_09ABAEF0(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1B748_em58(UnkObj_A *);
-extern void func_09D1B788_em58(UnkObj_A *);
+extern void func_09D1B748_em58(Unk09AC46B0 *);
+extern void func_09D1B788_em58(Unk09AC46B0 *);
 
 void func_09D1ECF8_em58(UnkObj_A *o, s32 flag) {
     switch (o->unk1D5) {
@@ -31,9 +31,9 @@ void func_09D1ECF8_em58(UnkObj_A *o, s32 flag) {
     case 1:
         if ((s32)((o->unkBC & 1) != 0) == 0) {
             if (flag == 0) {
-                func_09D1B788_em58(o);
+                func_09D1B788_em58((Unk09AC46B0 *)o);
             } else {
-                func_09D1B748_em58(o);
+                func_09D1B748_em58((Unk09AC46B0 *)o);
             }
         }
         break;

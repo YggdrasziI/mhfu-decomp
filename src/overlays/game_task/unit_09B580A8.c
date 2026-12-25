@@ -30,26 +30,6 @@ typedef struct Sub {
 } Sub;
 
 /* Placeholder object; field names are their offsets. */
-typedef struct Obj {
-    char pad000[0x200];
-    Vec v200;           /* 0x200 */
-    char pad210[0x2CC - 0x210];
-    f32 f2CC;           /* 0x2CC */
-    char pad2D0[0x322 - 0x2D0];
-    u16 h322;           /* 0x322 */
-    char pad324[0x414 - 0x324];
-    s32 w414;           /* 0x414 */
-    char pad418[0x50A - 0x418];
-    u16 h50A;           /* 0x50A */
-    u16 h50C;           /* 0x50C */
-    char pad50E[0x542 - 0x50E];
-    u8 b542;            /* 0x542 */
-    char pad543[0x5D0 - 0x543];
-    Vec v5D0;           /* 0x5D0 */
-    char pad5E0[0x790 - 0x5E0];
-    Sub sub;            /* 0x790 */
-} Obj;
-
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk08A631A0 *D_08A631A0;
 
@@ -103,25 +83,25 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 #pragma optimize_for_size off
 
-void func_09B580A8_game_task(Obj *o, s32 a1, s32 a2, u8 a3) {
+void func_09B580A8_game_task(Unk09AC46B0 *o, s32 a1, s32 a2, u8 a3) {
     Sub *p;
     f32 step;
 
-    p = &o->sub;
+    p = (Sub *)o->unk790;
     switch ((u16)a1) {
     case 2:
         switch ((u16)a2) {
         case 0xA:
-            p->h3C = func_09AC8AF0_game_task((UnkObj_A *)o, &o->v200, &o->v5D0);
+            p->h3C = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
             break;
         case 0x12:
-            p->h3C = func_09AC8AF0_game_task((UnkObj_A *)o, &o->v200, &p->v20);
-            if (dist_xz(&o->v200, &p->v20) >= 1200.0f) {
-                o->v5D0.x = p->v20.x;
-                o->v5D0.y = p->v20.y;
-                o->v5D0.z = p->v20.z;
-                func_09AD10A0_game_task((UnkObj_A *)o, (char *)&o->v5D0);
-                p->h3C = func_09AC8AF0_game_task((UnkObj_A *)o, &o->v200, &o->v5D0);
+            p->h3C = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, &p->v20);
+            if (dist_xz((Vec *)&o->unk200, &p->v20) >= 1200.0f) {
+                o->unk5D0 = p->v20.x;
+                o->unk5D4 = p->v20.y;
+                o->unk5D8 = p->v20.z;
+                func_09AD10A0_game_task((UnkObj_A *)o, (char *)(Vec *)&o->unk5D0);
+                p->h3C = func_09AC8AF0_game_task((UnkObj_A *)o, (Vec *)&o->unk200, (Vec *)&o->unk5D0);
             }
             break;
         case 2:
@@ -131,15 +111,15 @@ void func_09B580A8_game_task(Obj *o, s32 a1, s32 a2, u8 a3) {
         case 0xF:
             step = 300.0f;
         common:
-            if (o->h50A == 0) {
+            if (o->unk50A == 0) {
                 p->b3F = 0;
-                o->w414 = (o->h322 % 120 + 180) / 2;
+                o->unk414 = (o->unk322 % 120 + 180) / 2;
                 p->f38 = 1000.0f;
             } else {
                 p->b3F = 1;
-                p->f38 = dist_xz(&o->v200, &o->v5D0);
-                if (o->h50A == 1 && o->h50C == 0) {
-                    if (o->b542 == 0xFF) {
+                p->f38 = dist_xz((Vec *)&o->unk200, (Vec *)&o->unk5D0);
+                if (o->unk50A == 1 && o->unk50C == 0) {
+                    if (o->unk542 == 0xFF) {
                         p->b3F = 0;
                         p->f38 = 1000.0f;
                         break;
@@ -149,40 +129,40 @@ void func_09B580A8_game_task(Obj *o, s32 a1, s32 a2, u8 a3) {
                         p->f38 = 0.0f;
                     }
                 }
-                if (o->h50A == 7) {
+                if (o->unk50A == 7) {
                     p->f38 -= step;
                     if (p->f38 <= 0.0f) {
                         p->f38 = 0.0f;
                     }
                 }
-                o->w414 = (s32)p->f38 / 7;
+                o->unk414 = (s32)p->f38 / 7;
             }
             break;
         case 0x13:
             p->b3F = 0;
             p->f38 = 600.0f;
-            o->w414 = (s32)p->f38 / 7;
+            o->unk414 = (s32)p->f38 / 7;
             break;
         case 0xC:
-            o->w414 = ((o->h322 & 3) + 1) * 30;
+            o->unk414 = ((o->unk322 & 3) + 1) * 30;
             break;
         case 0xD:
-            o->w414 = 120;
-            if (o->h50A == 0) {
-                o->v5D0.y = o->v200.y;
-                o->v5D0.y += (f32)(func_088900C4(D_08A631A0, 1) % 200) - 50.0f;
+            o->unk414 = 120;
+            if (o->unk50A == 0) {
+                o->unk5D4 = o->unk204;
+                o->unk5D4 += (f32)(func_088900C4(D_08A631A0, 1) % 200) - 50.0f;
             }
             break;
         case 0xE:
             func_09ACC7B8_game_task((UnkObj_A *)o);
             break;
         case 0x11:
-            copy_to(&o->v5D0, &p->v20);
-            o->v5D0.y += 20.0f;
-            p->f38 = dist_3d(&o->v200, &o->v5D0);
+            copy_to((Vec *)&o->unk5D0, &p->v20);
+            o->unk5D4 += 20.0f;
+            p->f38 = dist_3d((Vec *)&o->unk200, (Vec *)&o->unk5D0);
             break;
         case 0x1A:
-            o->v5D0.y = 500.0f + o->f2CC;
+            o->unk5D4 = 500.0f + o->unk2CC;
             break;
         }
         break;

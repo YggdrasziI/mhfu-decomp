@@ -30,10 +30,10 @@ extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865E40(UnkObj_A *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
-extern void func_09D1E850_em83(UnkObj_A *, s32);
-extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
+extern void func_09D1E850_em83(Unk09AC46B0 *, s32);
+extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
 
-void func_09D20158_em83(UnkObj_A *p, s32 kind) {
+void func_09D20158_em83(Unk09AC46B0 *p, s32 kind) {
     Work *w = (Work *)(p->unk790);
 
     switch (p->unk1D5) {
@@ -43,10 +43,10 @@ void func_09D20158_em83(UnkObj_A *p, s32 kind) {
         func_09D1E958_em83(p, 0, 0);
         if (p->unk324 != 0x462) {
             p->unk280 = 1;
-            func_09AC5228(p, 0x7A, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x7A, 0, 0);
         }
-        func_08865A64(p, 0x20000);
-        p->unk76A = func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0);
+        func_08865A64((UnkObj_A *)p, 0x20000);
+        p->unk76A = func_09AC8AF0((UnkObj_A *)p, (char *)&p->unk200, (char *)&p->unk5D0);
         w->angle = (p->unk76A - p->unk1F4) & 0xFFFF;
         switch (kind) {
         case 0:
@@ -84,7 +84,7 @@ void func_09D20158_em83(UnkObj_A *p, s32 kind) {
             w->angle = -w->angle;
         }
         w->angle /= 19;
-        func_08865E40(p);
+        func_08865E40((UnkObj_A *)p);
         break;
     case 1:
     case 2:
@@ -95,7 +95,7 @@ void func_09D20158_em83(UnkObj_A *p, s32 kind) {
             if (kind == 0 || p->unk1D5 == 2) {
                 if ((s32)((p->unkBC & 1) != 0) == 0) {
                     p->unk1D5 = 3;
-                    func_09D1E850_em83(p, 1);
+                    func_09D1E850_em83((Unk09AC46B0 *)(UnkObj_A *)p, 1);
                 }
             } else if ((s32)((p->unkBC & 1) != 0) == 0) {
                 p->unk1D5 += 1;

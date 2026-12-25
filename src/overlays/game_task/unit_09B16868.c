@@ -5,10 +5,11 @@
 
 /* func_09B16868_game_task (game_task.ovl, ULES01213): tail call to
  * func_09B167F0_game_task. */
-typedef struct VObj VObj;
 
-extern void func_09B167F0_game_task(VObj *o);
+#include "unk_objects.h"
 
-void func_09B16868_game_task(VObj *o) {
+extern void func_09B167F0_game_task(Unk09AC46B0 *o);
+
+void func_09B16868_game_task(Unk09AC46B0 *o) {
     func_09B167F0_game_task(o);
 }

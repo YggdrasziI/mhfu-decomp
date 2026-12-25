@@ -54,7 +54,7 @@ static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     }
 }
 
-void func_09D20DA8_em55(char *p, s32 arg1, s32 idx, s32 arg3) {
+void func_09D20DA8_em55(Unk09AC46B0 *p, s32 arg1, s32 idx, s32 arg3) {
     Vec off;
     Vec r;
     Vec pos;
@@ -70,5 +70,5 @@ void func_09D20DA8_em55(char *p, s32 arg1, s32 idx, s32 arg3) {
     pos.x = pos.x + r.x;
     pos.y = pos.y + r.y;
     pos.z = pos.z + r.z;
-    func_09ACB3E0((UnkObj_A *)p, arg1, D_089AA1C8[*(u8 *)(p + 0x1E8)], func_08866284((UnkObj_A *)p), 0, &pos, arg3);
+    func_09ACB3E0((UnkObj_A *)p, arg1, D_089AA1C8[p->unk1E8], func_08866284((UnkObj_A *)p), 0, &pos, arg3);
 }

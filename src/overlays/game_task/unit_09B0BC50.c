@@ -6,20 +6,20 @@
 
 typedef unsigned char u8;
 
-void func_09B0BCE8_game_task(UnkObj_A *self, int arg1);
-void func_09B0BD70_game_task(UnkObj_A *self, int arg1);
-void func_09B0BEF8_game_task(UnkObj_A *self, int arg1);
-void func_09B0BF60_game_task(UnkObj_A *self, int arg1);
-void func_09B0BFC8_game_task(UnkObj_A *self, int arg1);
-void func_09B0C030_game_task(UnkObj_A *self, int arg1);
+void func_09B0BCE8_game_task(Unk09AC46B0 *self, int arg1);
+void func_09B0BD70_game_task(Unk09AC46B0 *self, int arg1);
+void func_09B0BEF8_game_task(Unk09AC46B0 *self, int arg1);
+void func_09B0BF60_game_task(Unk09AC46B0 *self, int arg1);
+void func_09B0BFC8_game_task(Unk09AC46B0 *self, int arg1);
+void func_09B0C030_game_task(Unk09AC46B0 *self, int arg1);
 
-void func_09B0BC50_game_task(UnkObj_A *self, int arg1) {
+void func_09B0BC50_game_task(Unk09AC46B0 *self, int arg1) {
     switch (self->unk299) {
     case 0:
         func_09B0BCE8_game_task(self, arg1);
         break;
     case 1:
-        func_09B0BD70_game_task(self, arg1);
+        func_09B0BD70_game_task((Unk09AC46B0 *)(UnkObj_A *)self, arg1);
         break;
     case 2:
         func_09B0BEF8_game_task(self, arg1);

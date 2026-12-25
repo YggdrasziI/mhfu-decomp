@@ -24,7 +24,7 @@ extern void func_09AD7A08_game_task(UnkObj_A *, void *, s32);
 extern void func_09AC8DE0_game_task(UnkObj_A *, s32 *);
 extern void func_09AC8CF8_game_task(UnkObj_A *, s32 *);
 extern void func_09AF18D8_game_task(UnkObj_A *, f32);
-extern void func_09AE93A8_game_task(UnkObj_A *);
+extern void func_09AE93A8_game_task(Unk09AC46B0 *);
 
 static inline u8 test_bit0(UnkObj_A *p)
 {
@@ -99,7 +99,7 @@ void func_09AEEC20_game_task(UnkObj_A *p, s32 mode)
     case 7:
         if (!test_bit0(p)) {
             p->unk1D5 = st + 1;
-            func_09AE93A8_game_task(p);
+            func_09AE93A8_game_task((Unk09AC46B0 *)p);
         }
         break;
     }

@@ -77,7 +77,7 @@ void func_09AC8A48_lobby_task(UnkObj_A *self) {
     case 3:
         if ((self->unkBC & 1) == 0) {
             func_09ABD3B8_lobby_task((UnkObj_A *)self, 0, 0x8D);
-            *(s16 *)((char *)self + 0x4F2) = 0x10;
+            self->unk4F2 = 0x10;
         }
         break;
     }

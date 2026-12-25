@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1B788_em58(UnkObj_A *);
+extern void func_09D1B788_em58(Unk09AC46B0 *);
 
 static inline s32 is_busy(char *o)
 {
@@ -29,7 +29,7 @@ void func_09D1CB28_em58(char *o)
     case 1:
         if (!is_busy(o)) {
             (*(u8 *)(o + 0x1D5))++;
-            func_09D1B788_em58((UnkObj_A *)o);
+            func_09D1B788_em58((Unk09AC46B0 *)o);
         }
         break;
     }

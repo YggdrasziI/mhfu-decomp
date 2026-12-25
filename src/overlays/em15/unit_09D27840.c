@@ -7,8 +7,8 @@
  * state byte at 0x299 to one of six handlers. */
 
 void func_09D25938_em15(char *self);
-void func_09D25CE0_em15(UnkObj_A *self);
-void func_09D25F18_em15(UnkObj_A *self);
+void func_09D25CE0_em15(Unk09AC46B0 *self);
+void func_09D25F18_em15(Unk09AC46B0 *self);
 
 void func_09D27840_em15(char *self) {
     switch (*(unsigned char *)(self + 0x299)) {
@@ -16,19 +16,19 @@ void func_09D27840_em15(char *self) {
         func_09D25938_em15(self);
         break;
     case 1:
-        func_09D25CE0_em15((UnkObj_A *)self);
+        func_09D25CE0_em15((Unk09AC46B0 *)self);
         break;
     case 2:
-        func_09D25CE0_em15((UnkObj_A *)self);
+        func_09D25CE0_em15((Unk09AC46B0 *)self);
         break;
     case 3:
-        func_09D25CE0_em15((UnkObj_A *)self);
+        func_09D25CE0_em15((Unk09AC46B0 *)self);
         break;
     case 4:
-        func_09D25CE0_em15((UnkObj_A *)self);
+        func_09D25CE0_em15((Unk09AC46B0 *)self);
         break;
     case 5:
-        func_09D25F18_em15((UnkObj_A *)self);
+        func_09D25F18_em15((Unk09AC46B0 *)self);
         break;
     }
 }

@@ -1,4 +1,5 @@
 /* func_09D206D0_em55 (em55.ovl, ULES01213) */
+#include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 typedef int s32;
@@ -32,7 +33,7 @@ static inline void set_col(u8 *p, f32 f) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09D206D0_em55(char *a0, u8 *out, u16 idx) {
+void func_09D206D0_em55(Unk09AC46B0 *a0, u8 *out, u16 idx) {
     f32 f;
     s8 c = *(s8 *)((s32)a0 + 0x7B6 + idx);
 

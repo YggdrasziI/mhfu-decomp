@@ -25,7 +25,7 @@ extern f32 D_09BCC5A8_game_task[];
 
 extern s32 func_088290A4(Unk089CBBEC *, f32 *, f32 *, u16);
 
-void func_09ACFC00_game_task(UnkObj_A *self, f32 *out) {
+void func_09ACFC00_game_task(Unk09AC46B0 *self, f32 *out) {
     Area *e;
     f32 x1, y1, x2, y2;
     f32 dx, dy;

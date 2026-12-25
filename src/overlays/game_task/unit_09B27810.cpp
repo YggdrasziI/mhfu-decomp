@@ -48,12 +48,12 @@ struct VObj {
     virtual void vfunc_88(s32, s32, s32);
 };
 
-extern "C" void func_09B27810_game_task(UnkObj_A *self) {
+extern "C" void func_09B27810_game_task(Unk09AC46B0 *self) {
     self->unk4B0 = 1.0f;
     self->unk280 = 2;
     self->unk410 &= ~2;
     self->unk4B5 = 1;
     self->unk529 = 5;
     self->unk410 |= 1;
-    ((VObj *)self)->vfunc_88(2, 5, 0);
+    ((VObj *)(UnkObj_A *)self)->vfunc_88(2, 5, 0);
 }

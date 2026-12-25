@@ -30,10 +30,10 @@ extern void func_09AD8880(UnkObj_A *, s32, char *);
 extern u8 func_09AD0888(UnkObj_A *);
 extern u8 func_09AD9B50(UnkObj_A *, u16, s32);
 extern void func_09ACF6B0(UnkObj_A *, char *, f32, f32);
-extern void func_09D1C5D8_em20(UnkObj_A *, u8);
+extern void func_09D1C5D8_em20(Unk09AC46B0 *, u8);
 extern s32 func_09D24E38_em20(UnkObj_A *);
 extern void func_09D24F00_em20(UnkObj_A *, s32, f32);
-extern void func_09D25288_em20(UnkObj_A *);
+extern void func_09D25288_em20(Unk09AC46B0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -95,13 +95,13 @@ void func_09D230B8_em20(UnkObj_A *p) {
         *(s32 *)(s + 0x18) = 0;
         func_09AC8CF8((UnkObj_A *)p, s + 0x10);
         if (--p->unk414 <= 0) {
-            func_09D1C5D8_em20((UnkObj_A *)p, 1);
+            func_09D1C5D8_em20((Unk09AC46B0 *)p, 1);
         }
         break;
     case 2:
         t = (char *)func_088DCEBC(D_09A4F0C4, p->unk542);
         if (t == 0) {
-            func_09D1C5D8_em20((UnkObj_A *)p, 1);
+            func_09D1C5D8_em20((Unk09AC46B0 *)p, 1);
             break;
         }
         if (80.0f < p->unk248) {
@@ -120,7 +120,7 @@ void func_09D230B8_em20(UnkObj_A *p) {
             a.y = 0.0f;
             b.y = 0.0f;
             if (4000.0f >= vec_dist(&a, &b)) {
-                func_09D1C5D8_em20((UnkObj_A *)p, 1);
+                func_09D1C5D8_em20((Unk09AC46B0 *)p, 1);
             } else {
                 p->unk1D5 += 1;
                 *(s32 *)(s + 0x24) = 0x100;
@@ -133,7 +133,7 @@ void func_09D230B8_em20(UnkObj_A *p) {
         *(s32 *)(s + 0x18) = 0;
         func_09AC8CF8((UnkObj_A *)p, s + 0x10);
         if (--p->unk414 <= 0 || (u8)func_09AD0888((UnkObj_A *)p) == 0) {
-            func_09D1C5D8_em20((UnkObj_A *)p, 1);
+            func_09D1C5D8_em20((Unk09AC46B0 *)p, 1);
         }
         break;
     case 3:
@@ -162,7 +162,7 @@ void func_09D230B8_em20(UnkObj_A *p) {
         func_09AC8CF8((UnkObj_A *)p, s + 0x10);
         p->unk204 -= 0.1f;
         if (--p->unk414 <= 0 || (u8)func_09AD0888((UnkObj_A *)p) == 0) {
-            func_09D1C5D8_em20((UnkObj_A *)p, 1);
+            func_09D1C5D8_em20((Unk09AC46B0 *)p, 1);
         }
         break;
     case 4:
@@ -197,7 +197,7 @@ void func_09D230B8_em20(UnkObj_A *p) {
             p->unk204 += 30.0f;
         }
         if (--p->unk414 <= 0 || (u8)func_09AD0888((UnkObj_A *)p) == 0) {
-            func_09D1C5D8_em20((UnkObj_A *)p, 1);
+            func_09D1C5D8_em20((Unk09AC46B0 *)p, 1);
         }
         break;
     case 5:
@@ -206,7 +206,7 @@ void func_09D230B8_em20(UnkObj_A *p) {
             if ((s32)((p->unkBC & 1) != 0) == 0) {
                 p->unk1D5 = 6;
                 func_09AC5228((UnkObj_A *)p, 0xE, 0, 0);
-                func_09D25288_em20((UnkObj_A *)p);
+                func_09D25288_em20((Unk09AC46B0 *)p);
             }
         }
         func_09AD9B50((UnkObj_A *)p, *(u16 *)(s + 0x24), 2);
@@ -237,7 +237,7 @@ void func_09D230B8_em20(UnkObj_A *p) {
             p->unk204 += 30.0f;
         }
         if (--p->unk414 <= 0 || (u8)func_09AD0888((UnkObj_A *)p) == 0) {
-            func_09D1C5D8_em20((UnkObj_A *)p, 1);
+            func_09D1C5D8_em20((Unk09AC46B0 *)p, 1);
         }
         break;
     case 6:
@@ -270,12 +270,12 @@ void func_09D230B8_em20(UnkObj_A *p) {
         a.y = 0.0f;
         b.y = 0.0f;
         if (vec_dist(&a, &b) <= 3000.0f) {
-            func_09D25288_em20((UnkObj_A *)p);
+            func_09D25288_em20((Unk09AC46B0 *)p);
         }
         if ((p->unk1F0 == 0 && p->unk1F8 == 0) || --p->unk414 <= 0) {
             p->unk1F0 = 0;
             p->unk1F8 = 0;
-            func_09D1C5D8_em20((UnkObj_A *)p, 1);
+            func_09D1C5D8_em20((Unk09AC46B0 *)p, 1);
         }
         break;
     }

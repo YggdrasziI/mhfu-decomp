@@ -10,10 +10,10 @@ typedef float f32;
 
 extern u8 func_09AD9A10(UnkObj_A *p, s32 arg1, u8 flags);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09D1E958_em83(UnkObj_A *, u8, u8);
-extern void func_09D1E850_em83(UnkObj_A *, s32);
+extern void func_09D1E958_em83(Unk09AC46B0 *, u8, u8);
+extern void func_09D1E850_em83(Unk09AC46B0 *, s32);
 
-void func_09D1FF68_em83(UnkObj_A *p, s32 kind) {
+void func_09D1FF68_em83(Unk09AC46B0 *p, s32 kind) {
     u8 s = p->unk1D5;
 
     switch (s) {
@@ -26,12 +26,12 @@ void func_09D1FF68_em83(UnkObj_A *p, s32 kind) {
         case 3:
         default:
             p->unk1D5 += 1;
-            func_09AC5228(p, 0x8C, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x8C, 0, 0);
             break;
         case 2:
         case 4:
             p->unk1D5 = 2;
-            func_09AC5228(p, 0x7A, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x7A, 0, 0);
             break;
         }
         break;
@@ -39,11 +39,11 @@ void func_09D1FF68_em83(UnkObj_A *p, s32 kind) {
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = s + 1;
             p->unk280 = 1;
-            func_09AC5228(p, 0x7A, 0, 0);
+            func_09AC5228((UnkObj_A *)p, 0x7A, 0, 0);
         }
         break;
     case 2:
-        func_09AD9A10(p, 0x80, 0);
+        func_09AD9A10((UnkObj_A *)p, 0x80, 0);
         if (p->unk76C <= 0.0f) {
             switch (kind) {
             case 0:
@@ -51,12 +51,12 @@ void func_09D1FF68_em83(UnkObj_A *p, s32 kind) {
             case 4:
                 p->unk1D5 += 1;
                 p->unk280 = 0;
-                func_09AC5228(p, 0x7C, 0, 0);
+                func_09AC5228((UnkObj_A *)p, 0x7C, 0, 0);
                 break;
             case 1:
             case 3:
                 p->unk1D5 = 4;
-                func_09D1E850_em83(p, 1);
+                func_09D1E850_em83((Unk09AC46B0 *)(UnkObj_A *)p, 1);
                 break;
             }
         }
@@ -64,7 +64,7 @@ void func_09D1FF68_em83(UnkObj_A *p, s32 kind) {
     case 3:
         if ((s32)((p->unkBC & 1) != 0) == 0) {
             p->unk1D5 = s + 1;
-            func_09D1E850_em83(p, 0);
+            func_09D1E850_em83((Unk09AC46B0 *)(UnkObj_A *)p, 0);
         }
         break;
     }

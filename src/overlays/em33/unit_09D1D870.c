@@ -21,11 +21,11 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09AD8638(UnkObj_A *);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
-extern void func_09C5BAB8(UnkObj_A *, s32, f32, s32, s32);
+extern void func_09C5BAB8(Unk09AC46B0 *, s32, f32, s32, s32);
 extern u8 func_08864348(char *, s32, f32);
 extern void func_09B63D30(Unk09C18FD0 *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern void func_09D1E330_em33(UnkObj_A *);
+extern void func_09D1E330_em33(Unk09AC46B0 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -60,7 +60,7 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-void func_09D1D870_em33(UnkObj_A *o) {
+void func_09D1D870_em33(Unk09AC46B0 *o) {
     u8 st;
     f32 d;
 
@@ -161,7 +161,7 @@ void func_09D1D870_em33(UnkObj_A *o) {
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
             func_09AC5228((UnkObj_A *)o, 0x27, 0, 0);
-            func_09C5BAB8((UnkObj_A *)o, 8, 1.0f, 0x5A, o->unk324);
+            func_09C5BAB8(o, 8, 1.0f, 0x5A, o->unk324);
         }
         break;
     case 10:
@@ -181,7 +181,7 @@ void func_09D1D870_em33(UnkObj_A *o) {
         break;
     case 12:
         if (func_0884FB38(D_089CC438, 0x153) == 1) {
-            func_09D1E330_em33((UnkObj_A *)o);
+            func_09D1E330_em33((Unk09AC46B0 *)(UnkObj_A *)o);
         }
         break;
     }

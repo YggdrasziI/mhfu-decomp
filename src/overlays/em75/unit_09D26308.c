@@ -15,19 +15,19 @@ typedef struct {
 
 extern void func_09AC5520(UnkObj_A *self, s32 id, s32 a2, s32 a3, s32 i);
 
-void func_09D26308_em75(UnkObj_A *self, s32 i) {
+void func_09D26308_em75(Unk09AC46B0 *self, s32 i) {
     if ((s32)((((Entry *)&self->unkBC)[i].flags & 1) != 0) != 0) {
         return;
     }
     switch (i) {
     case 0:
-        func_09AC5520(self, 0x3E9, 10, 0, 0);
+        func_09AC5520((UnkObj_A *)self, 0x3E9, 10, 0, 0);
         break;
     case 1:
-        func_09AC5520(self, 0x4B1, 10, 0, 1);
+        func_09AC5520((UnkObj_A *)self, 0x4B1, 10, 0, 1);
         break;
     case 2:
-        func_09AC5520(self, 0x579, 10, 0, 2);
+        func_09AC5520((UnkObj_A *)self, 0x579, 10, 0, 2);
         break;
     }
 }

@@ -93,7 +93,7 @@ static inline void link_obj(Unk09C18FD0 *l, Obj *o) {
     l->unk5034++;
 }
 
-void func_09B899C8_game_task(Obj *o, UnkObj_A *owner, Vec *pos, s32 kind, u8 n) {
+void func_09B899C8_game_task(Obj *o, Unk09AC46B0 *owner, Vec *pos, s32 kind, u8 n) {
     o->bC = 0x16;
     o->kind = kind;
     o->b15 = 0;
