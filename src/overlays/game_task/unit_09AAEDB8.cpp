@@ -114,7 +114,7 @@ void func_09AAEDB8_game_task(Obj *o) {
         set_pm(o);
         return;
     }
-    if ((u8)func_08865BAC((UnkObj_A *)o->owner) != 0 && (s32)((o->owner->unk638 & 0x20) != 0) == 1) {
+    if ((u8)func_08865BAC((UnkObj_A *)o->owner) != 0 && (s32)((((Unk09AC46B0 *)o->owner)->unk638 & 0x20) != 0) == 1) {
         if (o->h38 % 4 == 0) {
             func_08865F24((UnkObj_A *)o->owner, &pos, 0x10);
             vec_set(&rot, 0.0f, 0.0f, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f), 0.0f);

@@ -48,7 +48,7 @@ extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern void func_09AA9128_game_task(UnkObj_A *);
 extern void func_09AAA058_game_task(UnkObj_A *, u16);
 
-void func_09AA3B70_game_task(UnkObj_A *p, s32 arg1) {
+void func_09AA3B70_game_task(Unk09A652A0 *p, s32 arg1) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5++;

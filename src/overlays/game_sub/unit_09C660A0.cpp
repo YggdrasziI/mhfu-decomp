@@ -187,7 +187,7 @@ void func_09C660A0_game_sub(Obj *o) {
     case 0:
         switch (o->unk29) {
         case 0:
-            if ((s32)((own->unk638 & 0x20) != 0) != 0) {
+            if ((s32)((((Unk09AC46B0 *)own)->unk638 & 0x20) != 0) != 0) {
                 if (--o->unk38 <= 0) {
                     func_09ACB3E0((UnkObj_A *)own, 0x19, D_089AA1C8[own->unk1E8], 0x60,
                                   (u8)((o->unk20 & 0xFF000000) >> 24), (Vec *)&own->unk200, 1);

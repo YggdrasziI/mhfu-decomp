@@ -47,7 +47,7 @@ static inline bool is_own(UnkObj_A *obj) {
     return obj->unk1E6 == D_089CC438->unk28;
 }
 
-u16 func_088D7AD8(UnkObj_A *arg0, u16 arg1, u8 arg2) {
+u16 func_088D7AD8(Unk088CE05C *arg0, u16 arg1, u8 arg2) {
     s16 n;
     s16 i;
     s32 idx;

@@ -38,7 +38,7 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
 }
 
 void func_09B9C778_game_task(Unk09C18FD0_502C *o) {
-    UnkObj_A *e = func_088DCEBC(D_09A4F0C4, o->unk15);
+    Unk09A652A0 *e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, o->unk15);
 
     switch (o->unkD) {
     case 1:

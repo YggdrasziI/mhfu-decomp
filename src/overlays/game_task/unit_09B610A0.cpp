@@ -35,7 +35,7 @@ void func_09B610A0_game_task(Unk089BD130 *p);
 #define FLAG(p) ((s32)((*(u16 *)((p) + 0xBC) & 1) != 0))
 
 void func_09B610A0_game_task(Unk089BD130 *p) {
-    UnkObj_A *r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk09A652A0 *r = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     if ((u8)func_09B61950_game_task(p) == 1 && r->unk552 != 0) {
         *(u8 *)&p->unk790 = 0;

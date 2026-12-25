@@ -19,7 +19,7 @@ extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern void func_09D20B08_em55(UnkObj_A *);
 extern void func_09D20400_em55(UnkObj_A *, s32);
 extern void func_09D1B0F0_em55(Unk09AC46B0 *);
-void func_09D1C778_em55(UnkObj_A *p, s32 a1);
+void func_09D1C778_em55(Unk09AC46B0 *p, s32 a1);
 }
 
 static inline s32 func_test(u16 id) {
@@ -50,7 +50,7 @@ static inline u16 get_id(UnkObj_A *p) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void func_09D1C778_em55(UnkObj_A *p, s32 a1) {
+void func_09D1C778_em55(Unk09AC46B0 *p, s32 a1) {
     Unk089BEE08_790 *s = &((Unk089BEE08 *)p)->unk790;
 
     switch (p->unk1D5) {

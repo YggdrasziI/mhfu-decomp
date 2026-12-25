@@ -20,7 +20,7 @@ extern Unk09CFB898 *D_09CFB898;
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern u8 func_09ABEA20_lobby_task(UnkObj_A *);
 
-void func_09ABAF08_lobby_task(UnkObj_A *self, u8 *color, s16 part) {
+void func_09ABAF08_lobby_task(Unk088CE05C *self, u8 *color, s16 part) {
     if (func_09C1C108(D_09CFB898) == 6) {
         switch (part) {
         case 8: case 9: case 10: case 11: case 12: case 13:

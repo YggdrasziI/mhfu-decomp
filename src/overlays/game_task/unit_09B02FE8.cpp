@@ -28,7 +28,7 @@ void func_09B04AD0_game_task(Unk09AC46B0 *, f32);
 void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 
 void func_09B02FE8_game_task(Unk09AC46B0 *obj) {
-    UnkObj_A *b = (UnkObj_A *)obj;
+    Unk09AC46B0 *b = (Unk09AC46B0 *)obj;
     char *p;
     u8 k;
 

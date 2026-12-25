@@ -76,7 +76,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {
     u8 *col;
     s32 i;
     s32 found;
-    UnkObj_A *e;
+    Unk09AC46B0 *e;
     s32 m;
     s16 *t;
     s32 n;
@@ -128,7 +128,7 @@ void func_08841AB4(Unk089CBBEC *arg0, Unk09A652A0 *arg1, u16 arg2, u16 arg3) {
         found = 1;
     } else if (arg1->unk1E8 != 0xC || arg1->unk15CE == 0) {
         for (i = 0; i < 20; i++) {
-            e = (UnkObj_A *)get_entry(D_09C121B0, i);
+            e = (Unk09AC46B0 *)get_entry(D_09C121B0, i);
             if (e == 0) {
                 continue;
             }

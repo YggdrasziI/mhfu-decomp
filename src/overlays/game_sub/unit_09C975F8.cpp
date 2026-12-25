@@ -201,7 +201,7 @@ void func_09C975F8_game_sub(Obj *o) {
     }
     if (o->unk24 == 2) {
         own = ((UnkObj_A *)o->unkC);
-        if (own->unk298 == 5 || own->unk4C4 <= 0) {
+        if (own->unk298 == 5 || ((Unk09AC46B0 *)own)->unk4C4 <= 0) {
             finish2(o);
             return;
         }

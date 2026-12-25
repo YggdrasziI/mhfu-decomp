@@ -14,7 +14,7 @@ extern "C" {
 
 extern char D_089B64FC;
 
-void func_088DAA54(UnkObj_A *arg0) {
+void func_088DAA54(Unk088CE05C *arg0) {
     u8 temp_v1;
 
     temp_v1 = arg0->unk565;

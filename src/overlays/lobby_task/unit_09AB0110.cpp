@@ -49,7 +49,7 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
 extern void func_088DAA54(UnkObj_A *);
 
-void func_09AB0110_lobby_task(UnkObj_A *o) {
+void func_09AB0110_lobby_task(Unk088CE05C *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;

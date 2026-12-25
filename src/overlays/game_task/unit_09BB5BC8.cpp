@@ -23,11 +23,11 @@ extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 extern void func_09BB67C8_game_task(Unk09A652A0 *, s32);
 extern void func_09BB6C98_game_task(char *, s32);
 
-static inline bool is_self(UnkObj_A *p) {
+static inline bool is_self(Unk09A652A0 *p) {
     return p->unk1E6 == D_089CC438->unk28;
 }
 
-static inline u8 guard(UnkObj_A *p) {
+static inline u8 guard(Unk09A652A0 *p) {
     u32 w = U32((char *)p, 0x480);
     if ((bool)(p->unk410 & 8) == 1 && (w & 0x200)) {
         return 1;
@@ -35,11 +35,11 @@ static inline u8 guard(UnkObj_A *p) {
     return 0;
 }
 
-static inline s32 in_air(UnkObj_A *p) {
+static inline s32 in_air(Unk09A652A0 *p) {
     return (p->unk614 & 0x1000) != 0;
 }
 
-void func_09BB5BC8_game_task(UnkObj_A *p, s32 kind) {
+void func_09BB5BC8_game_task(Unk09A652A0 *p, s32 kind) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

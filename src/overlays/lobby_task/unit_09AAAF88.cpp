@@ -56,7 +56,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09AAAF88_lobby_task(UnkObj_A *p) {
+void func_09AAAF88_lobby_task(Unk088CE05C *p) {
     Vec v;
     Vec d;
     u8 r;

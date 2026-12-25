@@ -62,7 +62,7 @@ static inline s32 is_own(UnkObj_A *p) {
 }
 
 
-void func_09BAA5E8_game_task(UnkObj_A *p) {
+void func_09BAA5E8_game_task(Unk09A652A0 *p) {
     s32 i;
 
     switch (p->unk1D5) {

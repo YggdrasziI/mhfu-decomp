@@ -88,7 +88,7 @@ extern void func_088DAD58(Unk088CE05C *, u16);
     (dst)->unk6.y = y; \
     (dst)->unk6.z = z
 
-void func_088DCFCC(UnkObj_A *arg0) {
+void func_088DCFCC(Unk088CE05C *arg0) {
     Obj *o = (Obj *) arg0;
     Rec *rec;
     s32 i;

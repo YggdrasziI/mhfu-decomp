@@ -33,7 +33,7 @@ extern "C" {
 extern void *memset(void *, s32, u32);
 extern void func_088626E4(char *);
 
-void func_09A66398_edit_task(UnkObj_A *arg0) {
+void func_09A66398_edit_task(Unk088CE05C *arg0) {
     PMF pm;
 
     func_088626E4((char *)arg0);

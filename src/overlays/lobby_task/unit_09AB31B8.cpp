@@ -76,7 +76,7 @@ extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 }
 
 /* Timed button action: charges a gauge from the counter +0x1D6, then picks one of four results. */
-extern "C" void func_09AB31B8_lobby_task(UnkObj_A *o) {
+extern "C" void func_09AB31B8_lobby_task(Unk088CE05C *o) {
     s32 sel;
     s32 sum;
     s32 i;

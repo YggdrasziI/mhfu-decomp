@@ -28,10 +28,10 @@ extern s16 func_088DA398(UnkObj_A *, u8);
 extern void func_09B69058_game_task(Unk09C18FD0_502C *, UnkObj_A *);
 
 void func_09B68D30_game_task(Unk09C18FD0_502C *o) {
-    UnkObj_A *e;
+    Unk09A652A0 *e;
     s16 v;
 
-    e = func_088DCEBC(D_09A4F0C4, o->unk15);
+    e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, o->unk15);
     if (**(s16 **)&o->unk34 == 0x7E && o->unkD != 0x44) {
         func_09B69058_game_task(o, (UnkObj_A *)(char *)e);
     }

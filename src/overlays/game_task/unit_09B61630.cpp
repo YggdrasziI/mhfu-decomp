@@ -26,7 +26,7 @@ void func_09B61630_game_task(Unk089BD130 *p);
 }
 
 void func_09B61630_game_task(Unk089BD130 *p) {
-    UnkObj_A *r = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk09A652A0 *r = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
     p->unk790.unk66 = 0;
     switch (p->unk1D5) {

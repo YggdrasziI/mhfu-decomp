@@ -56,7 +56,7 @@ static inline float vec_dist(Vec &ra, Vec &rb) {
     return r;
 }
 
-void func_088D64E0(UnkObj_A *arg0, s32 arg1) {
+void func_088D64E0(Unk088CE05C *arg0, s32 arg1) {
     float n;
 
     if (vec_dist(*(Vec *)&arg0->unk200, *(Vec *)&arg0->unk650) >= 800.0f) {

@@ -416,7 +416,7 @@ s32 func_0883BB10(Unk089CBBEC *arg0, s32 arg1) {
         }
         break;
     case 11:
-        if ((bool) (arg0->unk530->unk614 & 8) != 0) {
+        if ((bool) (((Unk088CE05C *)arg0->unk530)->unk614 & 8) != 0) {
             if ((bool) (D_089CC438->unk6AF14 & 1) == 0) {
                 func_088490C8(arg0);
             } else {

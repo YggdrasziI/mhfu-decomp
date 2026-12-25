@@ -21,7 +21,7 @@ extern Unk08A631A0 *D_08A631A0;
 void func_08848D30(Unk089CBBEC *arg0) {
     s32 temp_t0;
     s32 temp_t1;
-    UnkObj_A *temp_a3;
+    Unk088CE05C *temp_a3;
 
     arg0->unk52D = 1;
     arg0->unk57C = 0;
@@ -39,7 +39,7 @@ void func_08848D30(Unk089CBBEC *arg0) {
         arg0->unk5FC = 0xB;
     }
     arg0->unk528 = (s32) (arg0->unk528 & ~4);
-    temp_a3 = arg0->unk530;
+    temp_a3 = (Unk088CE05C *)arg0->unk530;
     temp_a3->unk614 = (s32) (temp_a3->unk614 & ~1);
     arg0->unk1194 = (s32) (arg0->unk1194 & ~0x33);
 }

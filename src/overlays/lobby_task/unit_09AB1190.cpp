@@ -43,7 +43,7 @@ public:
     virtual void v6C(s32, u8, s32);
 };
 
-void func_09AB1190_lobby_task(UnkObj_A *o, char *m) {
+void func_09AB1190_lobby_task(Unk088CE05C *o, char *m) {
     s32 kind;
     u16 angle = *(u16 *)(m + 0x14);
 

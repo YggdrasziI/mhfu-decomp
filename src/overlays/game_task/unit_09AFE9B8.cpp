@@ -16,7 +16,7 @@ typedef unsigned char u8;
 
 extern "C" {
 extern Unk09C121B0 *D_09C121B0_game_task;
-void func_09AFE9B8_game_task(UnkObj_A *self);
+void func_09AFE9B8_game_task(Unk09AC46B0 *self);
 }
 
 static inline char *slot_get(Unk09C121B0 *base, s16 i)
@@ -27,14 +27,14 @@ static inline char *slot_get(Unk09C121B0 *base, s16 i)
     return (char *)base->unk1220[i];
 }
 
-void func_09AFE9B8_game_task(UnkObj_A *self) {
+void func_09AFE9B8_game_task(Unk09AC46B0 *self) {
     Unk089BC560_790 *sub = &((Unk089BC560 *)self)->unk790;
     s16 i;
-    UnkObj_A *p;
+    Unk09AC46B0 *p;
 
     if (self->unk1E8 == 0x46 && self->unk4AE != 2) {
         for (i = 0; i < 20; i++) {
-            p = (UnkObj_A *)slot_get(D_09C121B0_game_task, i);
+            p = (Unk09AC46B0 *)slot_get(D_09C121B0_game_task, i);
             if (self == p || p == 0) {
                 continue;
             }

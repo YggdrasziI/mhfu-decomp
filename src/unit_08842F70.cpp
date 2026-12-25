@@ -66,7 +66,7 @@ extern void func_08844FC8(Unk089CBBEC *, s32, s32, f32, f32, f32);
 
 }
 
-static inline s32 has_flag(UnkObj_A *e) {
+static inline s32 has_flag(Unk09AC46B0 *e) {
     return (bool)(e->unk638 & 4);
 }
 
@@ -82,8 +82,8 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
     f32 y;
     f32 z;
     s32 i;
-    UnkObj_A *ent;
-    UnkObj_A *p;
+    Unk09AC46B0 *ent;
+    Unk09AC46B0 *p;
     s32 idx;
     f32 sx;
     f32 sy;
@@ -103,7 +103,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
 
     idx = D_089CC438->unk6AF10;
     rate = D_08938A7C[idx];
-    p = arg0->unk530;
+    p = (Unk09AC46B0 *)arg0->unk530;
     func_088444A4(arg0, (Unk09A652A0 *)p);
     func_0884469C(arg0);
     sx = 152.0f * arg0->unk564 * scale;
@@ -115,7 +115,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
     arg2 += (u16)off;
     func_08832B98(arg0, 1);
     for (i = 0; i < 20; i++) {
-        ent = (UnkObj_A *)get_ent(D_09C121B0, i);
+        ent = (Unk09AC46B0 *)get_ent(D_09C121B0, i);
         if ((u8)func_08844578(arg0, (UnkObj_A *)ent) == 0) {
             continue;
         }
@@ -182,7 +182,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
         func_0882A9DC(arg0, (f32)arg1 + (x - 6.0f), (f32)arg2 + (y - 6.0f), 0x94);
     }
     for (i = 0; i < 20; i++) {
-        ent = (UnkObj_A *)get_ent(D_09C121B0, i);
+        ent = (Unk09AC46B0 *)get_ent(D_09C121B0, i);
         if ((u8)func_08844578(arg0, (UnkObj_A *)ent) == 0) {
             continue;
         }
@@ -193,7 +193,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
         }
     }
     for (i = 0; i < 4; i++) {
-        ent = func_088DCEBC(D_09A4F0C4, i);
+        ent = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, i);
         if (ent == 0) {
             continue;
         }
@@ -206,7 +206,7 @@ extern "C" void func_08842F70(Unk089CBBEC *arg0, u16 arg1, u16 arg2, f32 scale, 
             }
         }
     }
-    p = arg0->unk530;
+    p = (Unk09AC46B0 *)arg0->unk530;
     x = p->unk260 * sx;
     y = p->unk268 * sy;
     func_08844FC8(arg0, *(u16 *)&p->unk1F4, p->unk1E6, (f32)arg1 + x, (f32)arg2 + y, scale);

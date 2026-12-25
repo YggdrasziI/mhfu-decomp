@@ -30,14 +30,14 @@ s32 func_09ACBF40_game_task(UnkObj_A *);
 
 UnkObj_A *func_09AB2958_game_task(Unk09C121B0 *arg0, char *arg1) {
     UnkObj_A *o;
-    UnkObj_A *self;
+    Unk09AC46B0 *self;
     Unk08A62C5C *base;
 
     o = func_09AB15D8_game_task(arg0, *(u8 *)arg1);
     if (o == 0) {
         return o;
     }
-    self = (UnkObj_A *)o;
+    self = (Unk09AC46B0 *)o;
     base = D_08A62C5C;
     if (((char *)base->unk80028[3]) == 0) {
         *(char **)&base->unk80028[3] = (char *)self;

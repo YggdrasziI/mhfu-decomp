@@ -10,7 +10,7 @@ typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-extern "C" u8 func_09ACD4E8_game_task(UnkObj_A *p) {
+extern "C" u8 func_09ACD4E8_game_task(Unk09AC46B0 *p) {
     u8 r = 0;
 
     if (p->unk522 & 4) {

@@ -68,7 +68,7 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-static inline void add_flag(Unk09C18FD0_502C *o, UnkObj_A *e, u8 k, u16 bit) {
+static inline void add_flag(Unk09C18FD0_502C *o, Unk09A652A0 *e, u8 k, u16 bit) {
     s16 v = func_088DA398((UnkObj_A *)e, k);
 
     if (v > 0) {
@@ -84,19 +84,19 @@ static inline void set_pm(Unk09C18FD0_502C *o) {
     }
 }
 
-static inline u8 flag_10(UnkObj_A *e) {
+static inline u8 flag_10(Unk09A652A0 *e) {
     return (e->unk410 & 0x10) != 0;
 }
 
 void func_09B68318_game_task(Unk09C18FD0_502C *o) {
-    UnkObj_A *e;
+    Unk09A652A0 *e;
     Mtx *m;
     s32 ok;
     Vec v;
     Vec r;
 
     ok = 0;
-    e = func_088DCEBC(D_09A4F0C4, o->unk15);
+    e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, o->unk15);
     func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)e, o->unkD, D_09BFC948_game_task);
     if (o->unk8B & 1) {
         switch (o->unk26) {

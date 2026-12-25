@@ -17,7 +17,7 @@ extern s32 func_08830F74(Unk089CBBEC *);
 extern s32 func_0888D708(char *);
 
 u8 func_0888D600(char *arg0) {
-    UnkObj_A *p = D_089CBBE4->unkA84;
+    Unk088CE05C *p = (Unk088CE05C *)D_089CBBE4->unkA84;
     u8 kind;
 
     if (D_089CBBEC->unk554 != 0) {

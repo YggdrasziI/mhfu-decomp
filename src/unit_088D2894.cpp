@@ -92,7 +92,7 @@ void func_088D28DC(UnkObj_A *arg0) {
     float *m;
     u32 w;
 
-    v = arg0->unk68C;
+    v = ((Unk088CE05C *)arg0)->unk68C;
     if (v == 0) {
         return;
     }
@@ -101,11 +101,11 @@ void func_088D28DC(UnkObj_A *arg0) {
     w = arg0->unk41A;
     rot_z(m, TO_RAD(w));
     m = get_bone(arg0->unk80.unk110[0], 10)->unk150[0].unk0;
-    rot_y(m, 0.3f * TO_RAD(*(s16 *)&arg0->unk68C));
+    rot_y(m, 0.3f * TO_RAD(*(s16 *)&((Unk088CE05C *)arg0)->unk68C));
     m = get_bone(arg0->unk80.unk110[0], 19)->unk150[0].unk0;
-    rot_y(m, 0.3f * TO_RAD(*(s16 *)&arg0->unk68C));
+    rot_y(m, 0.3f * TO_RAD(*(s16 *)&((Unk088CE05C *)arg0)->unk68C));
     m = get_bone(arg0->unk80.unk110[0], 20)->unk150[0].unk0;
-    rot_y(m, 0.1f * TO_RAD(*(s16 *)&arg0->unk68C));
+    rot_y(m, 0.1f * TO_RAD(*(s16 *)&((Unk088CE05C *)arg0)->unk68C));
 }
 
 static inline void to_world(float *mtx, float *src, float *dst) {

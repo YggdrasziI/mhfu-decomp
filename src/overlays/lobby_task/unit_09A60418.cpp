@@ -64,7 +64,7 @@ extern "C" s32 func_09A60418_lobby_task(Unk09B22D70_12B10 *arg0) {
     s16 sel;
     s32 changed;
     Unk089CC438_4A0 *p;
-    UnkObj_A *q;
+    Unk09AC46B0 *q;
 
     if (pad & 8) {
         arg0->unk3F = !arg0->unk3F;
@@ -154,7 +154,7 @@ extern "C" s32 func_09A60418_lobby_task(Unk09B22D70_12B10 *arg0) {
                 break;
             case 0:
                 p = &D_089CC438->unk4A0;
-                q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+                q = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
                 changed = 0;
                 if (*(u16 *)&arg0->unk18 > 0) {
                     q->unk532 = p->unk17 = *(u16 *)&arg0->unk18 - 1;

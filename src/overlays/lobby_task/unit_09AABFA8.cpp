@@ -72,7 +72,7 @@ static inline void member_clear(Unk09A0B544 *o) {
     member_find(o, func_0889C518(o))[0xAC] = 0;
 }
 
-void func_09AABFA8_lobby_task(UnkObj_A *p, s32 mode) {
+void func_09AABFA8_lobby_task(Unk088CE05C *p, s32 mode) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;

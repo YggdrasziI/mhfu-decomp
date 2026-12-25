@@ -63,17 +63,17 @@ static inline float sin_vfpu(float x) {
 }
 
 void func_08841100(Unk089CBBEC *arg0) {
-    UnkObj_A *p;
+    Unk088CE05C *p;
     s16 v;
     s16 w;
     u8 alpha;
     s32 k;
-    UnkObj_A *q;
+    Unk088CE05C *q;
 
     if (arg0->unk1194 & 0x10) {
         return;
     }
-    p = arg0->unk530;
+    p = (Unk088CE05C *)arg0->unk530;
     switch (p->unk1E8) {
     case 10:
         func_08842D3C(arg0);
@@ -108,7 +108,7 @@ void func_08841100(Unk089CBBEC *arg0) {
         break;
     case 9:
         func_08842BE4(arg0, 2);
-        q = arg0->unk530;
+        q = (Unk088CE05C *)arg0->unk530;
         if ((bool) (q->unk410 & 8) == 1) {
             if (*(u8 *)((char *)q + 0x67C) <= 0) {
                 func_088429EC(arg0, 0);

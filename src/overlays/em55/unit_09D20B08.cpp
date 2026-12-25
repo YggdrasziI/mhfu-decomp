@@ -13,10 +13,10 @@ extern Unk08A62C7C *D_08A62C7C;
 
 extern s32 func_0886A30C(Unk08A62C7C *, s32);
 extern void func_08869564(Unk08A62C7C *);
-void func_09D20B08_em55(UnkObj_A *p);
+void func_09D20B08_em55(Unk09AC46B0 *p);
 }
 
-void func_09D20B08_em55(UnkObj_A *p) {
+void func_09D20B08_em55(Unk09AC46B0 *p) {
     Unk089BEE08_790 *q = &((Unk089BEE08 *)p)->unk790;
 
     if (p->unk6DB != 0 && func_0886A30C(D_08A62C7C, 1) == 0 && q->unk1 < 10) {

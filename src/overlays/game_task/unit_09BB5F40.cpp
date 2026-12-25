@@ -66,7 +66,7 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     }
 }
 
-void func_09BB5F40_game_task(UnkObj_A *p, s32 kind) {
+void func_09BB5F40_game_task(Unk09A652A0 *p, s32 kind) {
     Vec v;
     Vec out;
 

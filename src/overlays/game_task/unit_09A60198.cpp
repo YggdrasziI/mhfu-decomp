@@ -133,7 +133,7 @@ void func_09A60198_game_task(Unk09A44C5C *o) {
     s32 off;
     char *p;
     s32 id;
-    UnkObj_A *e;
+    Unk09A652A0 *e;
     Src *s;
     s32 *c;
 
@@ -220,7 +220,7 @@ void func_09A60198_game_task(Unk09A44C5C *o) {
                     *(PMF *) o->unk0.unk4 = pm;
                 }
             }
-            e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             if (e != 0) {
                 ((char *)e)[0x564] = 0;
                 e->unk614 &= ~0x1040;

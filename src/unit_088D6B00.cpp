@@ -251,7 +251,7 @@ void func_088D6B00(UnkObj_A *arg0) {
     }
 }
 
-void func_088D6D10(UnkObj_A *arg0) {
+void func_088D6D10(Unk088CE05C *arg0) {
     float best = 1500.0f;
     char *target;
     char *obj;
@@ -343,7 +343,7 @@ void func_088D6D10(UnkObj_A *arg0) {
     }
 }
 
-void func_088D71B8(UnkObj_A *arg0) {
+void func_088D71B8(Unk088CE05C *arg0) {
     if (arg0->unk670 > 0) {
         if ((arg0->unk670)-- > 0) {
             vec_add(*(Vec *)&arg0->unk200, *(Vec *)&arg0->unk660);

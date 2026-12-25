@@ -128,7 +128,7 @@ s32 func_08834D3C(Unk089CBBEC *arg0, u8 arg1) {
     case 12:
         if ((bool) (D_08A631A0->unkF7A57C & 1) == 1) {
             if ((u8) func_08838AB4(arg0, obj->unk298, obj->unk299) == 0) {
-                if ((bool) (arg0->unk530->unk614 & 8) == 0) {
+                if ((bool) (((Unk088CE05C *)arg0->unk530)->unk614 & 8) == 0) {
                     ((char *)arg0)[0x57E] = 0;
                     ((char *)arg0)[0x57F] = 0;
                     ((char *)arg0)[0x580] = 0;

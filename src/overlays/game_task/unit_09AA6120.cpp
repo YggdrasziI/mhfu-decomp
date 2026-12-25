@@ -83,7 +83,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
 
 extern "C" s32 func_09AA6120_game_task(Unk09A652A0 *self) {
     s32 i;
-    UnkObj_A *e;
+    Unk09A652A0 *e;
     f32 d;
     f32 lim;
 
@@ -99,7 +99,7 @@ extern "C" s32 func_09AA6120_game_task(Unk09A652A0 *self) {
         if (i == self->unk1E6) {
             continue;
         }
-        e = func_088DCEBC(D_09A4F0C4, i);
+        e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, i);
         if (e == 0) {
             continue;
         }

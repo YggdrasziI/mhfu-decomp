@@ -49,7 +49,7 @@ extern "C" {
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09C5F6E0(UnkObj_A *, s32, s32, s32);
 
-s32 func_09BA31E8_game_task(UnkObj_A *p, s32 a) {
+s32 func_09BA31E8_game_task(Unk09A652A0 *p, s32 a) {
     switch (p->unk397) {
     case 0:
         func_09C5F6E0(p, 0xF, 0, 0);

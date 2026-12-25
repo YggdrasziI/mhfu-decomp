@@ -36,7 +36,7 @@ static inline s32 is_self(UnkObj_A *o)
     return 0;
 }
 
-void func_09A9B0E0_game_task(UnkObj_A *o, s32 a1)
+void func_09A9B0E0_game_task(Unk09A652A0 *o, s32 a1)
 {
     u8 k;
 

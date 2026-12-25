@@ -37,7 +37,7 @@ extern void func_09D216F8_em58(UnkObj_A *p, s8 a1, s32 a2, f32 f);
 extern void func_09D217C8_em58(UnkObj_A *p);
 
 void func_09D1E0E0_em58(Obj *o) {
-    UnkObj_A *p = (UnkObj_A *)o;
+    Unk09AC46B0 *p = (Unk09AC46B0 *)o;
 
     switch (p->unk1D5) {
     case 0:

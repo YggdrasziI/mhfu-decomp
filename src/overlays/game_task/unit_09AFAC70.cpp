@@ -30,7 +30,7 @@ void func_09AFAC70_game_task(Unk089BC464 *self);
 
 void func_09AFAC70_game_task(Unk089BC464 *self) {
     char *p = (char *)self + 0x7A0;
-    UnkObj_A *ent = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk09A652A0 *ent = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 t;
 
     if (func_09AF9DB0_game_task(self) == 1 && ent->unk552 != 0) {

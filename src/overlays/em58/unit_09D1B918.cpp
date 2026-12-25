@@ -33,7 +33,7 @@ extern "C" {
 extern void func_09AC5228(Obj *, s32, s32, s32);
 
 void func_09D1B918_em58(Obj *o) {
-    UnkObj_A *p = (UnkObj_A *)o;
+    Unk09AC46B0 *p = (Unk09AC46B0 *)o;
 
     p->unk4C0 = 5;
     p->unk523 = 5;

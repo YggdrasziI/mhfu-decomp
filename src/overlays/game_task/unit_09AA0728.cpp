@@ -50,7 +50,7 @@ extern void func_088D5C74(Obj *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(Obj *, s32, s16, s16);
 
 void func_09AA0728_game_task(Obj *o) {
-    UnkObj_A *p = (UnkObj_A *)o;
+    Unk09A652A0 *p = (Unk09A652A0 *)o;
     s16 v;
 
     p->unk414 += 1;

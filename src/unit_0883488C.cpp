@@ -92,7 +92,7 @@ void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {
             marks[4] = 10;
             marks[6] = 10;
         }
-        if ((bool) (arg0->unk530->unk614 & 8) == 1) {
+        if ((bool) (((Unk088CE05C *)arg0->unk530)->unk614 & 8) == 1) {
             marks[1] = 10;
         }
     } else {
@@ -105,7 +105,7 @@ void func_0883488C(Unk089CBBEC *arg0, s32 arg1) {
             if ((u8) func_08838AB4(arg0, p[0x298], p[0x299]) == 1) {
                 marks[5] = 10;
             }
-            if ((bool) (arg0->unk530->unk614 & 8) == 1) {
+            if ((bool) (((Unk088CE05C *)arg0->unk530)->unk614 & 8) == 1) {
                 marks[5] = 10;
             }
         }

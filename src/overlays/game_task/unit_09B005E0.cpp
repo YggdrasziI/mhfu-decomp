@@ -28,7 +28,7 @@ u8 func_08864408(f32, UnkObj_A_80 *, s32);
 u8 func_08864348(f32, UnkObj_A_80 *, s32);
 
 void func_09B005E0_game_task(Unk09AC46B0 *obj) {
-    UnkObj_A *b = (UnkObj_A *)obj;
+    Unk09AC46B0 *b = (Unk09AC46B0 *)obj;
     Unk089BC560_790 *sub = &((Unk089BC560 *)b)->unk790;
     s32 d;
 

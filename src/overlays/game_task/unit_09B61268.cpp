@@ -173,7 +173,7 @@ void func_09B61268_game_task(Unk089BD130 *self);
 #define FLAG_BC(o) ((s32)((*(u16 *)((o) + 0xBC) & 1) != 0))
 
 void func_09B61268_game_task(Unk089BD130 *self) {
-    UnkObj_A *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    Unk09A652A0 *p = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Vec v;
 
     switch (self->unk1D5) {

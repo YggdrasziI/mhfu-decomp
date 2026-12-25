@@ -49,7 +49,7 @@ extern void func_09A67778_game_task(Unk09A652A0 *, u16, s32, s32);
 extern u8 func_08864348(float, UnkObj_A_80 *, s32);
 
 void func_09AA0D08_game_task(Unk09A652A0 *o, s32 mode) {
-    UnkObj_A *p = (UnkObj_A *)o;
+    Unk09A652A0 *p = (Unk09A652A0 *)o;
     s32 n;
     s32 flag;
     u8 ok;

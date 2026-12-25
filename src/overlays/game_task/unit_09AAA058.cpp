@@ -34,7 +34,7 @@ static inline s8 flip(s8 d, s8 g)
     return d;
 }
 
-void func_09AAA058_game_task(UnkObj_A *p, u16 id)
+void func_09AAA058_game_task(Unk09A652A0 *p, u16 id)
 {
     s8 d;
     u32 x;

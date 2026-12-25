@@ -41,7 +41,7 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern u8 func_088DAE98(UnkObj_A *, s32);
 
-s16 func_088DA740(UnkObj_A *arg0, u16 arg1, s16 arg2);
+s16 func_088DA740(Unk088CE05C *arg0, u16 arg1, s16 arg2);
 
 static inline bool is_own(UnkObj_A *obj) {
     return obj->unk1E6 == D_089CC438->unk28;
@@ -54,7 +54,7 @@ u8 func_088DA324(UnkObj_A *arg0, UnkObj_A *arg1) {
     return 0;
 }
 
-s16 func_088DA398(UnkObj_A *arg0, u8 arg1) {
+s16 func_088DA398(Unk088CE05C *arg0, u8 arg1) {
     u8 kind;
     u8 type;
     u8 elem;
@@ -175,7 +175,7 @@ s16 func_088DA398(UnkObj_A *arg0, u8 arg1) {
     return val;
 }
 
-s16 func_088DA740(UnkObj_A *arg0, u16 arg1, s16 arg2) {
+s16 func_088DA740(Unk088CE05C *arg0, u16 arg1, s16 arg2) {
     if (arg2 > 0) {
         if (arg1 & 7) {
             if ((u8) func_088D6A1C(arg0, 0x43) == 1) {

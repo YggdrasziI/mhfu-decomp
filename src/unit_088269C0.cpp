@@ -46,13 +46,13 @@ extern u8 func_09A6FDC8(UnkObj_A *);
 extern s32 func_08865C88(UnkObj_A *, s32);
 
 u8 func_088269C0(Unk089CBBEC *arg0, u16 arg1) {
-    UnkObj_A *p;
+    Unk088CE05C *p;
     u8 r;
     s16 kind;
     char buf[0x1E];
     char *q;
 
-    p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    p = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     r = func_09A6FA00((char *)p, arg1);
     if (func_09A6E5A8((Unk09A652A0 *)p) == 1) {
         return r;

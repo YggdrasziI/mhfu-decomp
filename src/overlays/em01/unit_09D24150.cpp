@@ -12,6 +12,7 @@
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_kinds.h"
 #include "unk_game.h"
 #pragma exceptions off
 
@@ -190,7 +191,7 @@ static inline void mtx_from_rot(Mtx *m, IVec *rot) {
     func_09D24270_em01(m->m, m->m, ang.z);
 }
 
-static inline s32 is_busy(Unk09AC46B0 *o)
+static inline s32 is_busy(Unk089BBE7C *o)
 {
     return (o->unk80.unk10[0].unk2C & 1) ? 1 : 0;
 }
@@ -198,7 +199,7 @@ static inline s32 is_busy(Unk09AC46B0 *o)
 #pragma optimize_for_size off
 /* func_09D24150_em01: moves the object 10 units along its heading, or the
  * opposite heading when back is set. */
-void func_09D24150_em01(UnkObj_A *p, s8 back) {
+void func_09D24150_em01(Unk089BBE7C *p, s8 back) {
     Vec v;
     Vec out;
     Mtx m;
@@ -345,7 +346,7 @@ void func_09D24498_em01(f32 *arg0, u16 *arg1) {
 #pragma optimize_for_size reset
 
 #pragma optimize_for_size off
-void func_09D244E8_em01(UnkObj_A *p, s8 side) {
+void func_09D244E8_em01(Unk089BBE7C *p, s8 side) {
     u8 s = p->unk1D5;
 
     switch (s) {
@@ -353,7 +354,7 @@ void func_09D244E8_em01(UnkObj_A *p, s8 side) {
         p->unk1D5 = s + 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x31, 0, 0);
+        func_09AC5228(p, 0x31, 0, 0);
         func_09D2EC88_em01(p, 0xD);
         break;
     case 1:
@@ -362,7 +363,7 @@ void func_09D244E8_em01(UnkObj_A *p, s8 side) {
         func_09D24150_em01(p, side);
         if (func_08864348(&p->unk80, 0, 60.0f)) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x2E, 0, 0);
+            func_09AC5228(p, 0x2E, 0, 0);
             func_09D2EC88_em01(p, 0x10);
         }
         break;
@@ -371,20 +372,20 @@ void func_09D244E8_em01(UnkObj_A *p, s8 side) {
         func_09D2EFC8_em01(p);
         func_09D24150_em01(p, side);
         if (func_08864348(&p->unk80, 0, 6.0f)) {
-            func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
-            func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
-            func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0, 1, 0x2D83, 0);
+            func_09C7F280(p, 0x24, 1, 0);
+            func_09C7F280(p, 0x24, 2, 0);
+            func_09B63D30(D_09C18FD0, p, 0x22, 0, 1, 0x2D83, 0);
         }
         if (func_08864348(&p->unk80, 0, 40.0f)) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0xF, 2, 0x22);
+            func_09AC5228(p, 0xF, 2, 0x22);
         }
         break;
     case 3:
         func_09D2EB80_em01(p, 1);
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A3D0_em01((Unk09AC46B0 *)p, 0);
+            func_09D1A3D0_em01(p, 0);
         }
         break;
     }
@@ -394,13 +395,13 @@ void func_09D244E8_em01(UnkObj_A *p, s8 side) {
 }
 #pragma optimize_for_size reset
 
-void func_09D24710_em01(UnkObj_A *p, s8 side) {
+void func_09D24710_em01(Unk089BBE7C *p, s8 side) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x31, 0, 0);
+        func_09AC5228(p, 0x31, 0, 0);
         func_09D2EC88_em01(p, 0xD);
         break;
     case 1:
@@ -410,7 +411,7 @@ void func_09D24710_em01(UnkObj_A *p, s8 side) {
         if (func_08864348(&p->unk80, 0, 60.0f)) {
             p->unk1D5 += 1;
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x2E, 0, 0);
+            func_09AC5228(p, 0x2E, 0, 0);
             func_09D2EC88_em01(p, 0x10);
         }
         break;
@@ -420,33 +421,33 @@ void func_09D24710_em01(UnkObj_A *p, s8 side) {
         func_09D2EFC8_em01(p);
         func_09D24150_em01(p, side);
         if (func_08864348(&p->unk80, 1, 6.0f)) {
-            func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
-            func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
-            func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0, 2, 0x2D83, 0);
+            func_09C7F280(p, 0x24, 1, 0);
+            func_09C7F280(p, 0x24, 2, 0);
+            func_09B63D30(D_09C18FD0, p, 0x22, 0, 2, 0x2D83, 0);
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x2E, 4, 0);
+            func_09AC5228(p, 0x2E, 4, 0);
         }
         break;
     case 5:
         func_09D2EFC8_em01(p);
         func_09D24150_em01(p, side);
         if (func_08864348(&p->unk80, 1, 6.0f)) {
-            func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
-            func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
-            func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0, 2, 0x2D83, 0);
+            func_09C7F280(p, 0x24, 1, 0);
+            func_09C7F280(p, 0x24, 2, 0);
+            func_09B63D30(D_09C18FD0, p, 0x22, 0, 2, 0x2D83, 0);
         }
         if (func_08864348(&p->unk80, 0, 40.0f)) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0xF, 2, 0x22);
+            func_09AC5228(p, 0xF, 2, 0x22);
         }
         break;
     case 6:
         func_09D2EB80_em01(p, 1);
         if ((s32)((p->unk80.unk10[1].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A3D0_em01((Unk09AC46B0 *)p, 0);
+            func_09D1A3D0_em01(p, 0);
         }
         break;
     }
@@ -456,14 +457,14 @@ void func_09D24710_em01(UnkObj_A *p, s8 side) {
 }
 
 /* Animation time between 50 and 70. */
-static inline s32 in_window(UnkObj_A *p) {
+static inline s32 in_window(Unk089BBE7C *p) {
     if (func_08864408(&p->unk80, 0, 50.0f) != 0 && func_08864408(&p->unk80, 0, 70.0f) == 0) {
         return 1;
     }
     return 0;
 }
 
-void func_09D249F0_em01(UnkObj_A *p) {
+void func_09D249F0_em01(Unk089BBE7C *p) {
     s32 flag = 0;
 
     switch (p->unk1D5) {
@@ -471,7 +472,7 @@ void func_09D249F0_em01(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x5C, 0, 0);
+        func_09AC5228(p, 0x5C, 0, 0);
         func_09D2EC88_em01(p, 0xA);
         break;
     case 1:
@@ -481,7 +482,7 @@ void func_09D249F0_em01(UnkObj_A *p) {
         }
         if (flag && p->unk204 <= 372.0f + p->unk2CC) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x5D, 0, 0);
+            func_09AC5228(p, 0x5D, 0, 0);
             func_09D2EC88_em01(p, 0xB);
         }
         break;
@@ -489,20 +490,20 @@ void func_09D249F0_em01(UnkObj_A *p) {
         func_09D2EFC8_em01(p);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x37, 0, 0);
+            func_09AC5228(p, 0x37, 0, 0);
             p->unk280 = 0;
             p->unk204 = p->unk2CC;
             func_09D2D120_em01(p);
-            func_08812F90(D_089CBBE4, 2, (UnkObj_A *)p);
+            func_08812F90(D_089CBBE4, 2, p);
         }
         break;
     case 3:
         if (in_window(p)) {
-            func_09AD9B50((UnkObj_A *)p, 0x100, 2);
+            func_09AD9B50(p, 0x100, 2);
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x5C, 2, 0x46);
+            func_09AC5228(p, 0x5C, 2, 0x46);
             func_09D2EC88_em01(p, 0xA);
         }
         break;
@@ -513,7 +514,7 @@ void func_09D249F0_em01(UnkObj_A *p) {
         }
         if (flag && p->unk204 <= 372.0f + p->unk2CC) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x5D, 0, 0);
+            func_09AC5228(p, 0x5D, 0, 0);
             func_09D2EC88_em01(p, 0xB);
         }
         break;
@@ -521,17 +522,17 @@ void func_09D249F0_em01(UnkObj_A *p) {
         func_09D2EFC8_em01(p);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x5E, 0, 0);
+            func_09AC5228(p, 0x5E, 0, 0);
             p->unk280 = 0;
             p->unk204 = p->unk2CC;
             func_09D2D120_em01(p);
-            func_08812F90(D_089CBBE4, 2, (UnkObj_A *)p);
+            func_08812F90(D_089CBBE4, 2, p);
         }
         break;
     case 6:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
+            func_09D1A350_em01(p, 0, 0);
         }
         break;
     }
@@ -543,7 +544,7 @@ void func_09D249F0_em01(UnkObj_A *p) {
 /* Degrees to a 16-bit angle, rounded. */
 #define DEG(x) ((u16)(s32)(0.5f + 65536.0f * (f32)(x) / 360.0f))
 
-void func_09D24D78_em01(UnkObj_A *p, s8 kind) {
+void func_09D24D78_em01(Unk089BBE7C *p, s8 kind) {
     s32 flag = 0;
 
     switch (p->unk1D5) {
@@ -552,13 +553,13 @@ void func_09D24D78_em01(UnkObj_A *p, s8 kind) {
         p->unk280 = 0;
         break;
     case 1:
-        if (func_09AD95B8((UnkObj_A *)p, 0xE38, 3, 6, 5)) {
+        if (func_09AD95B8(p, 0xE38, 3, 6, 5)) {
             p->unk1D5 += 1;
             p->unk410 &= ~2;
             if (kind == 0) {
-                func_09AC5228((UnkObj_A *)p, 0x2F, 0, 0);
+                func_09AC5228(p, 0x2F, 0, 0);
             } else if (kind == 1) {
-                func_09AC5228((UnkObj_A *)p, 0x32, 0, 0);
+                func_09AC5228(p, 0x32, 0, 0);
             }
         }
         break;
@@ -567,41 +568,41 @@ void func_09D24D78_em01(UnkObj_A *p, s8 kind) {
             if (func_08864348(&p->unk80, 0, 194.0f)) {
                 p->unk410 &= ~2;
                 p->unk1D5 += 1;
-                func_09AC5228((UnkObj_A *)p, 0x3A, 0, 0);
+                func_09AC5228(p, 0x3A, 0, 0);
             }
             if (func_08864408(&p->unk80, 0, 154.0f) && !func_08864408(&p->unk80, 0, 276.0f)) {
                 if ((D_089CC438->unk1C & 3) == 0) {
                     func_09C8A430(1.0f, p, 0x1A, func_088900C4(D_08A631A0, 1) & 1);
                 }
             } else if (func_08864348(&p->unk80, 0, 78.0f)) {
-                func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
-                func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0, 0, 0, 0);
+                func_09C7F280(p, 0x24, 1, 0);
+                func_09C7F280(p, 0x24, 2, 0);
+                func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, 0, 0);
             }
         } else if (kind == 1) {
             if (func_08864348(&p->unk80, 0, 244.0f)) {
                 p->unk410 &= ~2;
                 p->unk1D5 += 1;
-                func_09AC5228((UnkObj_A *)p, 0x3A, 0, 0);
+                func_09AC5228(p, 0x3A, 0, 0);
             }
             if (func_08864408(&p->unk80, 0, 256.0f) && !func_08864408(&p->unk80, 0, 316.0f) &&
                 (D_089CC438->unk1C & 3) == 0) {
                 func_09C8A430(1.0f, p, 0x1A, 1);
             }
             if (func_08864348(&p->unk80, 0, 78.0f)) {
-                func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
-                func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0, 0, DEG((p->unk322 & 1) * 2 + 4), 0);
+                func_09C7F280(p, 0x24, 1, 0);
+                func_09C7F280(p, 0x24, 2, 0);
+                func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, DEG((p->unk322 & 1) * 2 + 4), 0);
             }
             if (func_08864348(&p->unk80, 0, 120.0f)) {
-                func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
-                func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0, 0, DEG((p->unk322 & 1) * 2 + 5), 0xF1C8);
+                func_09C7F280(p, 0x24, 1, 0);
+                func_09C7F280(p, 0x24, 2, 0);
+                func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, DEG((p->unk322 & 1) * 2 + 5), 0xF1C8);
             }
             if (func_08864348(&p->unk80, 0, 164.0f)) {
-                func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
-                func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0, 0, DEG((p->unk322 & 1) * 2 + 6), 0x9F5);
+                func_09C7F280(p, 0x24, 1, 0);
+                func_09C7F280(p, 0x24, 2, 0);
+                func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, DEG((p->unk322 & 1) * 2 + 6), 0x9F5);
             }
         }
         break;
@@ -609,7 +610,7 @@ void func_09D24D78_em01(UnkObj_A *p, s8 kind) {
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
             p->unk410 &= ~2;
-            func_09AC5228((UnkObj_A *)p, 0x5C, 4, 0x5C);
+            func_09AC5228(p, 0x5C, 4, 0x5C);
             func_09D2EC88_em01(p, 0xA);
         }
         break;
@@ -620,7 +621,7 @@ void func_09D24D78_em01(UnkObj_A *p, s8 kind) {
         }
         if (flag && p->unk204 <= 372.0f + p->unk2CC) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x5D, 0, 0);
+            func_09AC5228(p, 0x5D, 0, 0);
             func_09D2EC88_em01(p, 0xB);
         }
         break;
@@ -628,17 +629,17 @@ void func_09D24D78_em01(UnkObj_A *p, s8 kind) {
         func_09D2EFC8_em01(p);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x5E, 0, 0);
+            func_09AC5228(p, 0x5E, 0, 0);
             p->unk280 = 0;
             p->unk204 = p->unk2CC;
             func_09D2D120_em01(p);
-            func_08812F90(D_089CBBE4, 2, (UnkObj_A *)p);
+            func_08812F90(D_089CBBE4, 2, p);
         }
         break;
     case 6:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
+            func_09D1A350_em01(p, 0, 0);
         }
         break;
     }
@@ -650,17 +651,17 @@ void func_09D24D78_em01(UnkObj_A *p, s8 kind) {
 #pragma optimize_for_size off
 /* func_09D25418_em01: three-step state machine on the byte at +0x1D5, with
  * effects timed on the frame at +0x80. */
-void func_09D25418_em01(UnkObj_A *p) {
+void func_09D25418_em01(Unk089BBE7C *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 0;
         break;
     case 1:
-        if (func_09AD95B8((UnkObj_A *)p, 0xE38, 3, 6, 5)) {
+        if (func_09AD95B8(p, 0xE38, 3, 6, 5)) {
             p->unk1D5 += 1;
             p->unk410 &= ~2;
-            func_09AC5228((UnkObj_A *)p, 0x2F, 0, 0);
+            func_09AC5228(p, 0x2F, 0, 0);
         }
         break;
     case 2:
@@ -669,14 +670,14 @@ void func_09D25418_em01(UnkObj_A *p) {
                 func_09C8A430(1.0f, p, 0x1A, func_088900C4(D_08A631A0, 1) & 1);
             }
         } else if (func_08864348(&p->unk80, 0, 78.0f)) {
-            func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
-            func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
-            func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0, 0, (u16)p->unk414, 0);
+            func_09C7F280(p, 0x24, 1, 0);
+            func_09C7F280(p, 0x24, 2, 0);
+            func_09B63D30(D_09C18FD0, p, 0x22, 0, 0, (u16)p->unk414, 0);
         }
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk410 &= ~2;
             p->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
+            func_09D1A350_em01(p, 0, 0);
         }
         break;
     }
@@ -686,32 +687,32 @@ void func_09D25418_em01(UnkObj_A *p) {
 #pragma optimize_for_size off
 /* func_09D255E8_em01: four-step take-off on the byte at +0x1D5; the height at
  * +0x204 is kept above the floor at +0x2CC. */
-void func_09D255E8_em01(UnkObj_A *p) {
-    char *q = p->unk790;
+void func_09D255E8_em01(Unk089BBE7C *p) {
+    char *q = (char *)&p->unk790;
 
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)p, 0x34, 0, 0);
+        func_09AC5228(p, 0x34, 0, 0);
         func_09D2EC88_em01(p, 0xE);
         break;
     case 1:
         if (func_08864408(&p->unk80, 0, 144.0f)) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x38, 4, 0);
+            func_09AC5228(p, 0x38, 4, 0);
             *(s32 *)(q + 0x40) = 0;
             *(s32 *)(q + 0x44) = p->unk1F4;
             *(s32 *)(q + 0x48) = 0;
-            func_08865E40((UnkObj_A *)p);
+            func_08865E40(p);
             p->unk244 = 6.0f;
             p->unk248 = -12.0f;
         } else {
             if (func_08864348(&p->unk80, 0, 90.0f)) {
-                func_09C7F280((UnkObj_A *)p, 0x24, 1, 0);
-                func_09C7F280((UnkObj_A *)p, 0x24, 2, 0);
-                func_09B63D30(D_09C18FD0, (UnkObj_A *)p, 0x22, 0, 2, 0x2222, 0);
+                func_09C7F280(p, 0x24, 1, 0);
+                func_09C7F280(p, 0x24, 2, 0);
+                func_09B63D30(D_09C18FD0, p, 0x22, 0, 2, 0x2222, 0);
             }
             if (func_08864408(&p->unk80, 0, 76.0f)) {
                 p->unk280 = 2;
@@ -721,11 +722,11 @@ void func_09D255E8_em01(UnkObj_A *p) {
         }
         break;
     case 2:
-        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        func_09AC8CF8(p, q + 0x40);
         p->unk204 += 6.0f;
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0xF, 8, 0x34);
+            func_09AC5228(p, 0xF, 8, 0x34);
             *(u8 *)(q + 0x18) = 0;
             *(s32 *)(q + 0x48) = 0;
             *(s32 *)(q + 0x40) = 0;
@@ -734,11 +735,11 @@ void func_09D255E8_em01(UnkObj_A *p) {
         }
         break;
     case 3:
-        func_09AC8CF8((UnkObj_A *)p, q + 0x40);
+        func_09AC8CF8(p, q + 0x40);
         if (func_08864348(&p->unk80, 0, 74.0f)) {
             p->unk1D5 += 1;
-            func_08865E40((UnkObj_A *)p);
-            func_09D1A3D0_em01((Unk09AC46B0 *)p, 0);
+            func_08865E40(p);
+            func_09D1A3D0_em01(p, 0);
         }
         break;
     }
@@ -748,76 +749,76 @@ void func_09D255E8_em01(UnkObj_A *p) {
 }
 #pragma optimize_for_size reset
 
-void func_09D25860_em01(UnkObj_A *o) {
+void func_09D25860_em01(Unk089BBE7C *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)o);
-        func_09AC5228((UnkObj_A *)o, 0x3C, 0, 0);
+        func_09ABAEF0(o);
+        func_09AC5228(o, 0x3C, 0, 0);
         break;
     case 1:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
+            func_09D1A350_em01(o, 0, 0);
         }
         break;
     }
 }
 
 /* Same code as func_09D25860_em01 with other symbols and constants. */
-void func_09D25900_em01(UnkObj_A *o) {
+void func_09D25900_em01(Unk089BBE7C *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)o);
-        func_09AC5228((UnkObj_A *)o, 0x42, 0, 0);
+        func_09ABAEF0(o);
+        func_09AC5228(o, 0x42, 0, 0);
         break;
     case 1:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
+            func_09D1A350_em01(o, 0, 0);
         }
         break;
     }
 }
 
 /* Same code as func_09D25860_em01 with other symbols and constants. */
-void func_09D259A0_em01(UnkObj_A *o) {
+void func_09D259A0_em01(Unk089BBE7C *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)o);
-        func_09AC5228((UnkObj_A *)o, 0x3F, 0, 0);
+        func_09ABAEF0(o);
+        func_09AC5228(o, 0x3F, 0, 0);
         break;
     case 1:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
+            func_09D1A350_em01(o, 0, 0);
         }
         break;
     }
 }
 
 /* Same code as func_09D25860_em01 with other symbols and constants. */
-void func_09D25A40_em01(UnkObj_A *o) {
+void func_09D25A40_em01(Unk089BBE7C *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)o);
-        func_09AC5228((UnkObj_A *)o, 0x40, 0, 0);
+        func_09ABAEF0(o);
+        func_09AC5228(o, 0x40, 0, 0);
         break;
     case 1:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
+            func_09D1A350_em01(o, 0, 0);
         }
         break;
     }
@@ -825,7 +826,7 @@ void func_09D25A40_em01(UnkObj_A *o) {
 
 /* func_09D25AE0_em01: state machine on the byte at +0x1D5 (states 0 to 2).
  * C++ for the virtual call. */
-void func_09D25AE0_em01(Unk09AC46B0 *o) {
+void func_09D25AE0_em01(Unk089BBE7C *o) {
     u8 st;
 
     o->unk35E = 5;
@@ -835,8 +836,8 @@ void func_09D25AE0_em01(Unk09AC46B0 *o) {
         o->unk1D5 = st + 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)o);
-        func_09AC5228((UnkObj_A *)o, 0x41, 0, 0);
+        func_09ABAEF0(o);
+        func_09AC5228(o, 0x41, 0, 0);
         break;
     case 1:
         if (func_08864408(&o->unk80, 0, 52.0f)) {
@@ -860,32 +861,32 @@ void func_09D25AE0_em01(Unk09AC46B0 *o) {
 /* Same code as func_09D25C80_em20 (src/overlays/em20/unit_09D25C80.c) with other symbols and constants. */
 /* func_09D25C68_em01: four-step state machine on the byte at +0x1D5,
  * timer at +0x414 (same shape as func_09AEEB38_game_task). */
-void func_09D25C68_em01(Unk09AC46B0 *self) {
+void func_09D25C68_em01(Unk089BBE7C *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;
         ((char *)self)[0x280] = 0;
         self->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)self);
-        func_09AC5228((UnkObj_A *)self, 0x45, 0, 0);
+        func_09ABAEF0(self);
+        func_09AC5228(self, 0x45, 0, 0);
         break;
     case 1:
         if (!is_busy(self)) {
             self->unk1D5 += 1;
             self->unk414 = 0;
-            func_09AC5228((UnkObj_A *)self, 0x46, 0, 0);
+            func_09AC5228(self, 0x46, 0, 0);
         }
         break;
     case 2:
         if (++self->unk414 >= 0x78) {
             self->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)self, 0x47, 0, 0);
+            func_09AC5228(self, 0x47, 0, 0);
         }
         break;
     case 3:
         if (!is_busy(self)) {
             self->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)(char *)self, 0, 0);
+            func_09D1A350_em01(self, 0, 0);
             self->unk460 = self->unk298;
             self->unk461 = self->unk299;
         }
@@ -895,7 +896,7 @@ void func_09D25C68_em01(Unk09AC46B0 *self) {
 
 /* func_09D25D98_em01: eight-step state machine on the byte at +0x1D5; the
  * second argument selects the animations of the first three steps. */
-void func_09D25D98_em01(UnkObj_A *p, s32 a1) {
+void func_09D25D98_em01(Unk089BBE7C *p, s32 a1) {
     s32 done = 0;
 
     switch (p->unk1D5) {
@@ -903,11 +904,11 @@ void func_09D25D98_em01(UnkObj_A *p, s32 a1) {
         p->unk1D5 += 1;
         p->unk280 = 0;
         p->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)p);
+        func_09ABAEF0(p);
         if (a1 != 0) {
-            func_09AC5228((UnkObj_A *)p, 0x4A, 0, 0);
+            func_09AC5228(p, 0x4A, 0, 0);
         } else {
-            func_09AC5228((UnkObj_A *)p, 0x45, 0, 0);
+            func_09AC5228(p, 0x45, 0, 0);
         }
         break;
     case 1:
@@ -915,9 +916,9 @@ void func_09D25D98_em01(UnkObj_A *p, s32 a1) {
             p->unk1D5 += 1;
             p->unk414 = 0;
             if (a1 != 0) {
-                func_09AC5228((UnkObj_A *)p, 0x4B, 0, 0);
+                func_09AC5228(p, 0x4B, 0, 0);
             } else {
-                func_09AC5228((UnkObj_A *)p, 0x46, 0, 0);
+                func_09AC5228(p, 0x46, 0, 0);
             }
         }
         break;
@@ -925,52 +926,52 @@ void func_09D25D98_em01(UnkObj_A *p, s32 a1) {
         if (++p->unk414 >= 0x78) {
             p->unk1D5 += 1;
             if (a1 != 0) {
-                func_09AC5228((UnkObj_A *)p, 0x48, 0, 0);
+                func_09AC5228(p, 0x48, 0, 0);
             } else {
-                func_09AC5228((UnkObj_A *)p, 0x47, 0, 0);
+                func_09AC5228(p, 0x47, 0, 0);
             }
         }
         break;
     case 3:
         if (func_08864408(&p->unk80, 0, 66.0f)) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x37, 0x14, 0x46);
+            func_09AC5228(p, 0x37, 0x14, 0x46);
             p->unk280 = 0;
         }
         break;
     case 4:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x5C, 2, 0x46);
-            func_09D2EC88_em01((UnkObj_A *)p, 0xA);
+            func_09AC5228(p, 0x5C, 2, 0x46);
+            func_09D2EC88_em01(p, 0xA);
         }
         break;
     case 5:
         if (func_08864408(&p->unk80, 0, 94.0f)) {
             p->unk280 = 2;
-            done = (u8)func_09D2EFC8_em01((UnkObj_A *)p);
+            done = (u8)func_09D2EFC8_em01(p);
         }
         if (done != 0 && p->unk204 <= 372.0f + p->unk2CC) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x5D, 0, 0);
-            func_09D2EC88_em01((UnkObj_A *)p, 0xB);
+            func_09AC5228(p, 0x5D, 0, 0);
+            func_09D2EC88_em01(p, 0xB);
         }
         break;
     case 6:
-        func_09D2EFC8_em01((UnkObj_A *)p);
+        func_09D2EFC8_em01(p);
         if (p->unk204 <= p->unk2CC) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x5E, 0, 0);
+            func_09AC5228(p, 0x5E, 0, 0);
             p->unk280 = 0;
             p->unk204 = p->unk2CC;
-            func_09D2D120_em01((UnkObj_A *)p);
-            func_08812F90(D_089CBBE4, 2, (UnkObj_A *)p);
+            func_09D2D120_em01(p);
+            func_08812F90(D_089CBBE4, 2, p);
         }
         break;
     case 7:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
+            func_09D1A350_em01(p, 0, 0);
         }
         break;
     }
@@ -983,16 +984,16 @@ void func_09D260B0_em01(s32 arg0) {
 
 /* func_09D260B8_em01: four-step fall and landing on the byte at +0x1D5; the
  * height at +0x204 stops at the floor at +0x2CC. */
-void func_09D260B8_em01(UnkObj_A *p) {
-    char *q = p->unk790;
+void func_09D260B8_em01(Unk089BBE7C *p) {
+    char *q = (char *)&p->unk790;
 
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)p);
-        func_09AC5228((UnkObj_A *)p, 0x4D, 0, 0);
+        func_09ABAEF0(p);
+        func_09AC5228(p, 0x4D, 0, 0);
         if (p->unk244 > -50.0f) {
             p->unk244 = -50.0f;
         }
@@ -1004,32 +1005,32 @@ void func_09D260B8_em01(UnkObj_A *p) {
         break;
     case 1:
         *(s32 *)(q + 0x44) = p->unk1F4;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x40);
+        func_09AC8DE0(p, q + 0x40);
         if (p->unk204 <= p->unk2CC) {
             u8 kind;
 
             p->unk1D5 += 1;
             p->unk204 = p->unk2CC;
             p->unk280 = 0;
-            func_09AC5228((UnkObj_A *)p, 0x4E, 0, 0);
-            func_08865E40((UnkObj_A *)p);
+            func_09AC5228(p, 0x4E, 0, 0);
+            func_08865E40(p);
             kind = p->unk1E8;
             if (kind == 0xB || kind == 0x29 || kind == 0x31) {
-                func_09AD7A08((UnkObj_A *)p, (char *)&p->unk200, 0);
+                func_09AD7A08(p, (char *)&p->unk200, 0);
             }
         }
         break;
     case 2:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x47, 0, 0);
+            func_09AC5228(p, 0x47, 0, 0);
         }
         break;
     case 3:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
-            func_08865E40((UnkObj_A *)p);
+            func_09D1A350_em01(p, 0, 0);
+            func_08865E40(p);
         }
         break;
     }
@@ -1037,8 +1038,8 @@ void func_09D260B8_em01(UnkObj_A *p) {
 
 /* func_09D26280_em01: four-step fall and landing on the byte at +0x1D5; the
  * height at +0x204 stops at the floor at +0x2CC. */
-void func_09D26280_em01(UnkObj_A *p) {
-    char *q = p->unk790;
+void func_09D26280_em01(Unk089BBE7C *p) {
+    char *q = (char *)&p->unk790;
 
     p->unk4B6 = 2;
     switch (p->unk1D5) {
@@ -1046,8 +1047,8 @@ void func_09D26280_em01(UnkObj_A *p) {
         p->unk1D5 += 1;
         p->unk280 = 2;
         p->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)p);
-        func_09AC5228((UnkObj_A *)p, 0x4D, 0, 0);
+        func_09ABAEF0(p);
+        func_09AC5228(p, 0x4D, 0, 0);
         if (p->unk244 > -50.0f) {
             p->unk244 = -50.0f;
         }
@@ -1059,51 +1060,51 @@ void func_09D26280_em01(UnkObj_A *p) {
         break;
     case 1:
         *(s32 *)(q + 0x44) = p->unk1F4;
-        func_09AC8DE0((UnkObj_A *)p, q + 0x40);
+        func_09AC8DE0(p, q + 0x40);
         if (p->unk204 <= p->unk2CC) {
             u8 kind;
 
             p->unk1D5 += 1;
             p->unk204 = p->unk2CC;
             p->unk280 = 0;
-            func_09AC5228((UnkObj_A *)p, 0x4E, 0, 0);
-            func_08865E40((UnkObj_A *)p);
+            func_09AC5228(p, 0x4E, 0, 0);
+            func_08865E40(p);
             kind = p->unk1E8;
             if (kind == 0xB || kind == 0x29 || kind == 0x31) {
-                func_09AD7A08((UnkObj_A *)p, (char *)&p->unk200, 0);
+                func_09AD7A08(p, (char *)&p->unk200, 0);
             }
         }
         break;
     case 2:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)p, 0x47, 0, 0);
+            func_09AC5228(p, 0x47, 0, 0);
         }
         break;
     case 3:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
-            func_08865E40((UnkObj_A *)p);
+            func_09D1A350_em01(p, 0, 0);
+            func_08865E40(p);
         }
         break;
     }
 }
 
 /* func_09D26448_em01: same code as func_09D25860_em01 with other constants. */
-void func_09D26448_em01(UnkObj_A *o) {
+void func_09D26448_em01(Unk089BBE7C *o) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)o);
-        func_09AC5228((UnkObj_A *)o, 0x3D, 0, 0);
+        func_09ABAEF0(o);
+        func_09AC5228(o, 0x3D, 0, 0);
         break;
     case 1:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             o->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)o, 0, 0);
+            func_09D1A350_em01(o, 0, 0);
         }
         break;
     }
@@ -1117,15 +1118,15 @@ void func_09D26448_em01(UnkObj_A *o) {
  * +0x414 and, when it reaches zero, advances and calls the virtual method at
  * vtable +0x88 with (0, 0x21, 4); state 2 calls it while the byte at +0x6DB is
  * set. Ends with func_09ACD3F0(obj, 2). C++ for the virtual call. */
-void func_09D264E8_em01(Unk09AC46B0 *obj) {
-    func_09AD8778((UnkObj_A *)obj, 4);
+void func_09D264E8_em01(Unk089BBE7C *obj) {
+    func_09AD8778(obj, 4);
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;
         obj->unk280 = 0;
         obj->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)obj);
-        func_09AC5228((UnkObj_A *)obj, 0x4C, 0, 0);
+        func_09ABAEF0(obj);
+        func_09AC5228(obj, 0x4C, 0, 0);
         break;
     case 1:
         if (--obj->unk414 <= 0) {
@@ -1139,24 +1140,24 @@ void func_09D264E8_em01(Unk09AC46B0 *obj) {
         }
         break;
     }
-    func_09ACD3F0((UnkObj_A *)obj, 2);
+    func_09ACD3F0(obj, 2);
 }
 
 /* func_09D265E8_em01: three-step state routine on the byte at +0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D265E8_em01(Unk09AC46B0 *o) {
-    func_09AD8778((UnkObj_A *)o, 3);
+void func_09D265E8_em01(Unk089BBE7C *o) {
+    func_09AD8778(o, 3);
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)o);
-        func_09AC5228((UnkObj_A *)o, 0x5F, 0, 0);
+        func_09ABAEF0(o);
+        func_09AC5228(o, 0x5F, 0, 0);
         o->unk523 = 1;
         o->unk4B6 = 0;
         if (o->unk1E8 == 1 || o->unk1E8 == 0x2A || o->unk1E8 == 0x25) {
-            func_09AD7A08((UnkObj_A *)o, (char *)&o->unk200, 0);
+            func_09AD7A08(o, (char *)&o->unk200, 0);
         }
         break;
     case 1:
@@ -1181,18 +1182,18 @@ void func_09D265E8_em01(Unk09AC46B0 *o) {
 
 /* func_09D26750_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D26750_em01(Unk09AC46B0 *o) {
+void func_09D26750_em01(Unk089BBE7C *o) {
     o->unk5F0 = 5;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 0;
-        func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
+        func_09AC5228(o, 0x60, 0, 0);
         o->unk523 = 1;
         break;
     case 1:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
+            func_09AC5228(o, 0x60, 0, 0);
         }
         if (--o->unk77A <= 0) {
             o->unk1D5++;
@@ -1204,7 +1205,7 @@ void func_09D26750_em01(Unk09AC46B0 *o) {
             o->vfunc_88(2, 0x17, 4);
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
+            func_09AC5228(o, 0x60, 0, 0);
         }
         break;
     }
@@ -1218,15 +1219,15 @@ void func_09D26750_em01(Unk09AC46B0 *o) {
  * and the virtual method at vtable +0x88 with (4, 0x11, 3); state 2 calls it
  * while the byte at +0x6DB is set. Ends with func_09ACD3F0(obj, 2).
  * C++ for the virtual call. */
-void func_09D26878_em01(Unk09AC46B0 *obj) {
+void func_09D26878_em01(Unk089BBE7C *obj) {
     obj->unk5F0 = 5;
-    func_09AD8778((UnkObj_A *)obj, 4);
+    func_09AD8778(obj, 4);
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;
         obj->unk280 = 0;
-        func_09AC5228((UnkObj_A *)obj, 0x61, 0, 0);
-        func_09ABAEF0((UnkObj_A *)obj);
+        func_09AC5228(obj, 0x61, 0, 0);
+        func_09ABAEF0(obj);
         obj->unk523 = 1;
         break;
     case 1:
@@ -1242,20 +1243,20 @@ void func_09D26878_em01(Unk09AC46B0 *obj) {
         }
         break;
     }
-    func_09ACD3F0((UnkObj_A *)obj, 2);
+    func_09ACD3F0(obj, 2);
 }
 
 /* func_09D26978_em01: two-step state routine on the byte at +0x1D5. */
-void func_09D26978_em01(UnkObj_A *p) {
+void func_09D26978_em01(Unk089BBE7C *p) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        func_09ABAEF0((UnkObj_A *)p);
+        func_09ABAEF0(p);
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
             p->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)p, 0, 0);
+            func_09D1A350_em01(p, 0, 0);
         }
         break;
     }
@@ -1264,32 +1265,32 @@ void func_09D26978_em01(UnkObj_A *p) {
 /* Same code as func_09D25C68_em01 with other constants. */
 /* func_09D269E0_em01: four-step state machine on the byte at +0x1D5,
  * timer at +0x414 (same shape as func_09AEEB38_game_task). */
-void func_09D269E0_em01(Unk09AC46B0 *self) {
+void func_09D269E0_em01(Unk089BBE7C *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk1D5 += 1;
         ((char *)self)[0x280] = 0;
         self->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)self);
-        func_09AC5228((UnkObj_A *)self, 0x4A, 0, 0);
+        func_09ABAEF0(self);
+        func_09AC5228(self, 0x4A, 0, 0);
         break;
     case 1:
         if (!is_busy(self)) {
             self->unk1D5 += 1;
             self->unk414 = 0;
-            func_09AC5228((UnkObj_A *)self, 0x4B, 0, 0);
+            func_09AC5228(self, 0x4B, 0, 0);
         }
         break;
     case 2:
         if (++self->unk414 >= 0x78) {
             self->unk1D5 += 1;
-            func_09AC5228((UnkObj_A *)self, 0x48, 0, 0);
+            func_09AC5228(self, 0x48, 0, 0);
         }
         break;
     case 3:
         if (!is_busy(self)) {
             self->unk1D5 += 1;
-            func_09D1A350_em01((Unk09AC46B0 *)(char *)self, 0, 0);
+            func_09D1A350_em01(self, 0, 0);
             self->unk460 = self->unk298;
             self->unk461 = self->unk299;
         }
@@ -1300,18 +1301,18 @@ void func_09D269E0_em01(Unk09AC46B0 *self) {
 /* Same code as func_09D26750_em01 with other symbols. */
 /* func_09D26B10_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D26B10_em01(Unk09AC46B0 *o) {
+void func_09D26B10_em01(Unk089BBE7C *o) {
     o->unk5F0 = 5;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 0;
-        func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
+        func_09AC5228(o, 0x60, 0, 0);
         o->unk523 = 1;
         break;
     case 1:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
+            func_09AC5228(o, 0x60, 0, 0);
         }
         if (--o->unk77A <= 0) {
             o->unk1D5++;
@@ -1323,7 +1324,7 @@ void func_09D26B10_em01(Unk09AC46B0 *o) {
             o->vfunc_88(2, 0x17, 4);
         }
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
+            func_09AC5228(o, 0x60, 0, 0);
         }
         break;
     }
@@ -1331,14 +1332,14 @@ void func_09D26B10_em01(Unk09AC46B0 *o) {
 
 /* func_09D26C38_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D26C38_em01(Unk09AC46B0 *o) {
+void func_09D26C38_em01(Unk089BBE7C *o) {
     o->unk5F0 = 5;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)o, 0x62, 0, 0);
+        func_09AC5228(o, 0x62, 0, 0);
         o->unk4B6 = 2;
         break;
     case 1:
@@ -1361,14 +1362,14 @@ void func_09D26C38_em01(Unk09AC46B0 *o) {
 /* Same code as func_09D26C38_em01 with other symbols. */
 /* func_09D26D30_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D26D30_em01(Unk09AC46B0 *o) {
+void func_09D26D30_em01(Unk089BBE7C *o) {
     o->unk5F0 = 5;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09AC5228((UnkObj_A *)o, 0x62, 0, 0);
+        func_09AC5228(o, 0x62, 0, 0);
         o->unk4B6 = 2;
         break;
     case 1:
@@ -1396,27 +1397,27 @@ void func_09D26D30_em01(Unk09AC46B0 *o) {
  * halfword at +0xBC to clear; state 2 counts down +0x414; states 3 and 4
  * call the virtual method at vtable +0x88 with (0, 0x22, 4). C++ for the
  * virtual call. */
-void func_09D26E28_em01(Unk09AC46B0 *obj) {
+void func_09D26E28_em01(Unk089BBE7C *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;
         obj->unk280 = 0;
         obj->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)obj);
-        func_09AC5228((UnkObj_A *)obj, 0x45, 0, 0);
-        func_09C97120((UnkObj_A *)obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
+        func_09ABAEF0(obj);
+        func_09AC5228(obj, 0x45, 0, 0);
+        func_09C97120(obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
         break;
     case 1:
         if ((bool)(obj->unk80.unk10[0].unk2C & 1) != 0) {
             break;
         }
         obj->unk1D5++;
-        func_09AC5228((UnkObj_A *)obj, 0x46, 0, 0);
+        func_09AC5228(obj, 0x46, 0, 0);
         break;
     case 2:
         if (--obj->unk414 <= 0) {
             obj->unk1D5++;
-            func_09AC5228((UnkObj_A *)obj, 0x47, 0, 0);
+            func_09AC5228(obj, 0x47, 0, 0);
         }
         break;
     case 3:
@@ -1443,16 +1444,16 @@ void func_09D26E28_em01(Unk09AC46B0 *obj) {
  * state 1 counts down +0x414, then calls func_09AD09E8 and the virtual
  * method at vtable +0x88 with (4, 0x16, 3); state 2 calls that method while
  * the byte at +0x6DB is set. C++ for the virtual call. */
-void func_09D26FB8_em01(Unk09AC46B0 *obj) {
+void func_09D26FB8_em01(Unk089BBE7C *obj) {
     obj->unk5F0 = 5;
     switch (obj->unk1D5) {
     case 0:
         obj->unk1D5++;
         obj->unk280 = 0;
-        func_09AC5228((UnkObj_A *)obj, 0x61, 0, 0);
-        func_09ABAEF0((UnkObj_A *)obj);
+        func_09AC5228(obj, 0x61, 0, 0);
+        func_09ABAEF0(obj);
         obj->unk523 = 1;
-        func_09C97120((UnkObj_A *)obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
+        func_09C97120(obj, 1, 0x22, 150.0f, 3.0f, (s32)(obj->unk414 + obj->unk80.unk10[0].unkC / 2.0f));
         break;
     case 1:
         if (--obj->unk414 <= 0) {
@@ -1472,18 +1473,18 @@ void func_09D26FB8_em01(Unk09AC46B0 *obj) {
 
 /* func_09D270E0_em01: three-step state routine on the byte at 0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D270E0_em01(Unk09AC46B0 *o) {
+void func_09D270E0_em01(Unk089BBE7C *o) {
     o->unk5F0 = 5;
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 0;
-        func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
+        func_09AC5228(o, 0x60, 0, 0);
         o->unk523 = 1;
         break;
     case 1:
         if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09AC5228((UnkObj_A *)o, 0x60, 0, 0);
+            func_09AC5228(o, 0x60, 0, 0);
         }
         if (--o->unk77A <= 0) {
             o->unk1D5++;
@@ -1500,25 +1501,25 @@ void func_09D270E0_em01(Unk09AC46B0 *o) {
 
 /* func_09D271E0_em01: four-step state routine on the byte at +0x1D5.
  * C++ for the virtual call at vtable +0x88. */
-void func_09D271E0_em01(Unk09AC46B0 *o) {
+void func_09D271E0_em01(Unk089BBE7C *o) {
     func_09AD8768(o);
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
         o->unk280 = 0;
         o->unk410 &= ~2;
-        func_09ABAEF0((UnkObj_A *)o);
-        func_09AC5228((UnkObj_A *)o, 0x3C, 0, 0);
-        func_08865A64((UnkObj_A *)o, 0x20000);
+        func_09ABAEF0(o);
+        func_09AC5228(o, 0x3C, 0, 0);
+        func_08865A64(o, 0x20000);
         if (o->unk1E8 == 1 || o->unk1E8 == 0x2A || o->unk1E8 == 0x25) {
-            func_09AD7A08((UnkObj_A *)o, (char *)&o->unk200, 0);
+            func_09AD7A08(o, (char *)&o->unk200, 0);
         }
         break;
     case 1:
         if (func_08864408(&o->unk80, 0, 52.0f)) {
             o->unk1D5++;
-            func_09AC5228((UnkObj_A *)o, 0x4C, 0xC, 0);
-            func_08865A9C((UnkObj_A *)o, 0x20000);
+            func_09AC5228(o, 0x4C, 0xC, 0);
+            func_08865A9C(o, 0x20000);
         }
         break;
     case 2:

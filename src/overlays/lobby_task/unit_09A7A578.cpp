@@ -137,12 +137,12 @@ static inline s32 all_out(void) {
 
 extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
     u16 pad;
-    UnkObj_A *pl;
+    Unk088CE05C *pl;
     s8 a;
     s8 b;
 
     pad = func_0884FB6C(D_089CC438);
-    pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    pl = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_09A7C440_lobby_task(p);
     switch (STATE((char *)p)) {
     case 0:
@@ -201,7 +201,7 @@ extern "C" void func_09A7A578_lobby_task(Unk09B22D70 *p) {
             D_089CC438->unk10 = 0;
             STATE((char *)p) = 0;
             {
-                UnkObj_A *me = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+                Unk088CE05C *me = (Unk088CE05C *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
 
                 me->unk484 &= ~0xC000;
                 *(s32 *)((char *)me + 0x2F4) = 0;

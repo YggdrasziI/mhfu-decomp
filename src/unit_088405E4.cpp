@@ -76,8 +76,8 @@ static inline float sin_vfpu(float x) {
 void func_088405E4(Unk089CBBEC *arg0) {
     Col c1;
     Col c0;
-    UnkObj_A *p;
-    UnkObj_A *q;
+    Unk088CE05C *p;
+    Unk088CE05C *q;
     s32 w;
     s16 h;
     s16 k;
@@ -87,7 +87,7 @@ void func_088405E4(Unk089CBBEC *arg0) {
     }
     c0.w = 0xFF10C010;
     c1.w = 0xFFF0F000;
-    p = arg0->unk530;
+    p = (Unk088CE05C *)arg0->unk530;
     k = D_09A4F060->unk0->vfunc_28()->unk3C;
     switch (k) {
     default:
@@ -105,11 +105,11 @@ void func_088405E4(Unk089CBBEC *arg0) {
         c0.w = func_08840E30(arg0);
         break;
     }
-    q = arg0->unk530;
+    q = (Unk088CE05C *)arg0->unk530;
     w = scale(D_0893B580, q->unk41E, 0.01f);
     func_0882AC18(arg0, D_0893B57C, D_0893B57E, w, D_0893B582, 3);
     func_0882A9DC(arg0, D_0893B57C + w, D_0893B586, 5);
-    q = arg0->unk530;
+    q = (Unk088CE05C *)arg0->unk530;
     if (q->unk2E4 > 0) {
         if (arg0->unk560 < *(s16 *)((char *)q + 0x41C)) {
             func_0882D6F0(arg0, D_0893B57C, D_0893B57E + 5,
@@ -118,11 +118,11 @@ void func_088405E4(Unk089CBBEC *arg0) {
         func_0882D6F0(arg0, D_0893B57C, D_0893B57E + 5,
                       (s32)(0.01f * arg0->unk560 * D_0893B580), 2, c0.b[2], c0.b[1], c0.b[0]);
     }
-    q = arg0->unk530;
+    q = (Unk088CE05C *)arg0->unk530;
     w = scale(D_0893B58C, q->unk62E, 0.0033333334f);
     func_0882AC18(arg0, D_0893B588, D_0893B58A, w, D_0893B58E, 4);
     func_0882A9DC(arg0, D_0893B588 + w, D_0893B592, 6);
-    q = arg0->unk530;
+    q = (Unk088CE05C *)arg0->unk530;
     h = q->unk55A;
     w = scale(D_0893B58C, h, 0.0033333334f);
     if (h < 0x4C) {

@@ -30,7 +30,7 @@ extern u8 func_088D6A1C(UnkObj_A *, u8);
 s32 func_088D7DE8(char *arg0);
 s32 func_088D7F34(char *arg0);
 
-s32 func_088D7D6C(UnkObj_A *arg0) {
+s32 func_088D7D6C(Unk088CE05C *arg0) {
     s32 mask;
 
     if (arg0->unk5F3 != 1) {

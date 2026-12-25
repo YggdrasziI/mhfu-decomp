@@ -102,7 +102,7 @@ void func_09D221B8_em75(Obj *o) {
         return;
     }
     owner = ((UnkObj_A *)o->unkC);
-    if (owner->unk582 >= 2) {
+    if (((Unk09AC46B0 *)owner)->unk57C[0].unk6 >= 2) {
         o->b421 = 0;
     }
     if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)o->unkC)) == 0) {
@@ -133,7 +133,7 @@ void func_09D221B8_em75(Obj *o) {
         }
         vec_copy(&o->key[i][9], &o->pts[i][n]);
     }
-    if (((owner->unk638 & 0x20) != 0) == 1 && (u8)func_08865CB8((UnkObj_A *)((UnkObj_A *)o->unkC), 6, 7) == 0) {
+    if (((((Unk09AC46B0 *)owner)->unk638 & 0x20) != 0) == 1 && (u8)func_08865CB8((UnkObj_A *)((UnkObj_A *)o->unkC), 6, 7) == 0) {
         if (o->alpha < D_09D53953_em75 - 0x10) {
             o->alpha += 0x10;
         } else {
