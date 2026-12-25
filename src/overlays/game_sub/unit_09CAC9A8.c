@@ -11,13 +11,13 @@ typedef signed int s32;
 typedef unsigned char u8;
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
 extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
 void func_09CAC9A8_game_sub(Unk09D19760_19030_0 *obj) {
     char *b;
     char *e;
-    s32 p;
+    char *p;
     u8 i;
 
     b = (char *)obj + 0x60;
@@ -25,7 +25,7 @@ void func_09CAC9A8_game_sub(Unk09D19760_19030_0 *obj) {
     switch (obj->unk24) {
     case 0:
         for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
-            p = *(s32 *)(e + 0x10);
+            p = *(char **)(e + 0x10);
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
             }
@@ -33,7 +33,7 @@ void func_09CAC9A8_game_sub(Unk09D19760_19030_0 *obj) {
         break;
     case 1:
         for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
-            p = *(s32 *)(e + 0x10);
+            p = *(char **)(e + 0x10);
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
             }
@@ -43,7 +43,7 @@ void func_09CAC9A8_game_sub(Unk09D19760_19030_0 *obj) {
         break;
     case 3:
         for (i = 0; i < 3; i++) {
-            p = *(s32 *)(b + 0x280 + i * 4);
+            p = *(char **)(b + 0x280 + i * 4);
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
             }
@@ -53,7 +53,7 @@ void func_09CAC9A8_game_sub(Unk09D19760_19030_0 *obj) {
     case 5:
     case 6:
         for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
-            p = *(s32 *)(e + 0x10);
+            p = *(char **)(e + 0x10);
             if (p != 0) {
                 func_09C33870_game_sub(D_09D19760_game_sub, p, 1);
             }

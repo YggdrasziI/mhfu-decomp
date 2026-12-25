@@ -17,7 +17,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-extern char *func_088B89B0(s32, s32);
+extern char *func_088B89B0(char *, s32);
 extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern s32 func_08859B44(void *, s32, s32);
 extern s32 func_08866B8C(Unk08A62C5C *, s32, s32);
@@ -28,13 +28,13 @@ extern void func_088642FC(UnkObj_A_80 *);
 extern void func_0886789C(char *, char *, char *, float, float, float);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
-extern s32 func_08862518(UnkObj_A_70 *, char *, s32, u8);
+extern s32 func_08862518(UnkObj_A_70 *, char *, char *, u8);
 extern s32 sceDmacMemcpy(s32, char *, s32);
 extern void sceKernelDcacheWritebackInvalidateAll(void);
 
 s32 func_08867F34(Unk08A62C5C *arg0, char *arg1, u8 arg2, u8 arg3) {
     u8 idx;
-    s32 *slot;
+    char **slot;
     char *r;
     s32 size;
     s32 a;
@@ -47,7 +47,7 @@ s32 func_08867F34(Unk08A62C5C *arg0, char *arg1, u8 arg2, u8 arg3) {
     s32 n;
 
     idx = arg3 + arg2 * 8;
-    slot = &((s32 *)(arg0->unk80258))[idx];
+    slot = &((char **)(arg0->unk80258))[idx];
     r = func_088B89B0(*slot, 0);
     b = *(u16 *)(r + 0x1C);
     size = func_088627AC((UnkObj_A_50_0 *)r) * 16;
@@ -82,7 +82,7 @@ s32 func_08867F34(Unk08A62C5C *arg0, char *arg1, u8 arg2, u8 arg3) {
     }
     r = func_088B89B0(*slot, 2);
     a = func_08859B44(&arg0->unk80000, 0x40, 16);
-    func_08862518((UnkObj_A_70 *)(arg3 == 0 ? arg1 + 0x70 : arg1 + (arg3 - 1) * 0x10 + 0xF10), (char *)a, (s32)r, 0);
-    func_08862518((UnkObj_A_70 *)(arg3 == 0 ? arg1 + 0x70 : arg1 + (arg3 - 1) * 0x10 + 0xF10), (char *)a, ((s32 *)((char *)arg0 + 0x80274))[arg2 * 8], 1);
+    func_08862518((UnkObj_A_70 *)(arg3 == 0 ? arg1 + 0x70 : arg1 + (arg3 - 1) * 0x10 + 0xF10), (char *)a, r, 0);
+    func_08862518((UnkObj_A_70 *)(arg3 == 0 ? arg1 + 0x70 : arg1 + (arg3 - 1) * 0x10 + 0xF10), (char *)a, ((char **)((char *)arg0 + 0x80274))[arg2 * 8], 1);
     return 1;
 }

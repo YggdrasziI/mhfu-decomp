@@ -7,14 +7,14 @@ typedef int s32;
 
 extern char D_089BAEFC;
 extern void *func_088644E8(void *, s16);
-extern void func_0886454C(s32);
+extern void func_0886454C(void *);
 
 char **func_09A66B88_edit_task(char **arg0, s16 arg1) {
     if (arg0 != 0) {
         *arg0 = &D_089BAEFC;
         func_088644E8(arg0, 0);
         if (arg1 > 0) {
-            func_0886454C((s32) arg0);
+            func_0886454C(arg0);
         }
     }
     return arg0;

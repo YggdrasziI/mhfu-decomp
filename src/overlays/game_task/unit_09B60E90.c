@@ -7,7 +7,7 @@ typedef short s16;
 typedef int s32;
 
 extern char D_089BD034;
-extern void func_0886454C(s32);
+extern void func_0886454C(void *);
 extern void *func_09AC4700_game_task(void *, s16);
 
 char **func_09B60E90_game_task(char **arg0, s16 arg1) {
@@ -15,7 +15,7 @@ char **func_09B60E90_game_task(char **arg0, s16 arg1) {
         *arg0 = &D_089BD034;
         func_09AC4700_game_task(arg0, 0);
         if (arg1 > 0) {
-            func_0886454C((s32) arg0);
+            func_0886454C(arg0);
         }
     }
     return arg0;

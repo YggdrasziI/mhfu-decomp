@@ -27,7 +27,7 @@ typedef struct Result {
     s32 size;         /* 0xC */
 } Result;
 
-extern void func_09A94128_download_task(char *, int);
+extern void func_09A94128_download_task(char *, char *);
 extern Result *func_09A68228_download_task(char **);
 extern void func_09A6EF80_download_task(s32);
 extern int strcmp(char *, char *);
@@ -47,7 +47,7 @@ s32 func_09A6EF88_download_task(void) {
             if (D_09AAD8A8_download_task[i]->unk5 == 1) {
                 Result *r;
 
-                func_09A94128_download_task((char *)&url, (int)D_09AAD8A8_download_task[i]->unk44);
+                func_09A94128_download_task((char *)&url, D_09AAD8A8_download_task[i]->unk44);
                 r = func_09A68228_download_task(&url);
                 if (r != 0) {
                     if (r->data == 0) {

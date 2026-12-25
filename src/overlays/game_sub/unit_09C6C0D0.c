@@ -9,7 +9,7 @@ typedef int s32;
 typedef unsigned char u8;
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
 extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
 static inline s16 count(u8 k) {
@@ -35,7 +35,7 @@ void func_09C6C0D0_game_sub(Unk09D19760_19030_0 *p) {
     if (n > 0) {
         do {
             if (*(s32 *)(e + 0x20) != 0) {
-                func_09C33870_game_sub(D_09D19760_game_sub, *(s32 *)(e + 0x20), 1);
+                func_09C33870_game_sub(D_09D19760_game_sub, *(char **)(e + 0x20), 1);
             }
             i++;
             e += 0x40;

@@ -13,13 +13,13 @@ typedef int s32;
 
 extern s16 D_09CED888_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
 extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
 void func_09C85600_game_sub(char *p)
 {
     s32 n = D_09CED888_game_sub[*(u8 *)(p + 0x24)];
-    s32 *q = (s32 *)(p + 0x60);
+    char **q = (char **)(p + 0x60);
     s16 i = 0;
 
     if (n > 0) {

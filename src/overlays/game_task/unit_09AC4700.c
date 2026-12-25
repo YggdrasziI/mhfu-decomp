@@ -24,8 +24,8 @@ typedef struct Ent {
 
 extern Unk09D19760 *D_09D19760;
 extern char D_089BBF78;
-extern void * func_088644E8(void *, s16);
-extern void func_0886454C(s32);
+extern void *func_088644E8(void *, s16);
+extern void func_0886454C(void *);
 
 void *func_09AC4700_game_task(char **arg0, s16 arg1) {
     Ent *e;
@@ -47,7 +47,7 @@ void *func_09AC4700_game_task(char **arg0, s16 arg1) {
         }
         func_088644E8(arg0, 0);
         if (arg1 > 0) {
-            func_0886454C((s32) arg0);
+            func_0886454C(arg0);
         }
     }
     return arg0;

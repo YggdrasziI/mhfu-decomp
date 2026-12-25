@@ -10,7 +10,7 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern char *func_088B89B0(s32, s32);
+extern char *func_088B89B0(char *, s32);
 extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern void *func_08859B44(void *, s32, s32);
 extern char *func_08862710(UnkObj_A_50_0 *);
@@ -23,13 +23,13 @@ extern s32 func_08862518(UnkObj_A_70 *, char *, char *, u8);
 
 void func_08867B34(Unk08A62C5C *a0, char *a1, u8 a2)
 {
-    s32 *slot;
+    char **slot;
     char *p;
     void *r;
     s32 n;
     float x, y, z;
 
-    slot = &((s32 *)(a0->unk80258))[(u8)(a2 + 8)];
+    slot = &((char **)(a0->unk80258))[(u8)(a2 + 8)];
     p = func_088B89B0(*slot, 0);
     n = *(u16 *)(p + 0x1C);
     r = func_08859B44(&a0->unk80000, (s32)((char *)(func_088627AC((UnkObj_A_50_0 *)p) * 16) + n * 8), 16);

@@ -24,7 +24,7 @@ extern int strcmp(char *, char *);
 extern void func_09A6CB90_download_task(void);
 extern void func_09A66E08_download_task(void);
 extern s32 func_09A66A60_download_task(char *, char *);
-extern void func_09A94128_download_task(char *, int);
+extern void func_09A94128_download_task(char *, char *);
 extern s32 func_09A669C8_download_task(char *);
 
 void func_09A6C510_download_task(void) {
@@ -58,7 +58,7 @@ void func_09A6C510_download_task(void) {
                 func_09A66A60_download_task((*f)->unk40, (*f)->unk44);
             }
         }
-        func_09A94128_download_task((char *)&D_09AAD6E0_download_task->unk854, (int)D_09AAD8A8_download_task[found]->unk44);
+        func_09A94128_download_task((char *)&D_09AAD6E0_download_task->unk854, D_09AAD8A8_download_task[found]->unk44);
         func_09A669C8_download_task((char *)&D_09AAD6E0_download_task->unk854);
         D_09AAD6E0_download_task->unk1 = 0x14;
         D_09AAD6E8_download_task->unk1 = 0x19;

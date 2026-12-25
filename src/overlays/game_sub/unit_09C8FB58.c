@@ -9,10 +9,10 @@
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef struct { char pad[0x34]; s32 h; char pad2[0x8]; } Slot;
+typedef struct { char pad[0x34]; char *h; char pad2[0x8]; } Slot;
 extern s16 D_09CF2160_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(Unk09D19760 *, s32, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
 extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 void func_09C8FB58_game_sub(Unk09D19760_19030_0 *obj)
 {

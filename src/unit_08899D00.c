@@ -9,9 +9,9 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-extern void func_08899DE0(Unk09A0B544 *, s8, s32);
+extern void func_08899DE0(Unk09A0B544 *, s8, void *);
 
-s32 func_08899D00(Unk09A0B544 *arg0, u8 *arg1, s32 arg2) {
+s32 func_08899D00(Unk09A0B544 *arg0, u8 *arg1, char *arg2) {
     s32 n;
     s32 i;
     s32 j;

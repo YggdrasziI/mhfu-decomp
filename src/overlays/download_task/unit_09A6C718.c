@@ -32,7 +32,7 @@ extern void func_09A66E08_download_task(void);
 extern s32 func_09A66C68_download_task(char *, char *);
 extern s32 func_09A96420_download_task();
 extern s32 func_09A66D10_download_task(u8 *, u32, char *, s32);
-extern void func_09A94128_download_task(char *, int);
+extern void func_09A94128_download_task(char *, char *);
 extern void func_09A73730_download_task(void);
 extern s32 func_09A669C8_download_task(char *);
 
@@ -102,7 +102,7 @@ void func_09A6C718_download_task(void) {
     } else {
         Unk09B950F0 *e = D_09AAD8A8_download_task[found];
 
-        func_09A94128_download_task((char *)&D_09AAD6E0_download_task->unk854, (int)(e->unk40 + strlen(D_09A9DB18_download_task)));
+        func_09A94128_download_task((char *)&D_09AAD6E0_download_task->unk854, (e->unk40 + strlen(D_09A9DB18_download_task)));
         func_09A73730_download_task();
         func_09A669C8_download_task((char *)&D_09AAD6E0_download_task->unk854);
         D_09AAD6E0_download_task->unk1 = 0x16;

@@ -12,7 +12,7 @@ typedef unsigned char u8;
 extern Unk08A62C54 *D_08A62C54;
 extern s32 func_08856CA0(Unk089CC438 *, u8);
 extern u8 func_08851CC8(Unk089CC438 *, u8);
-extern s32 func_0885CB68(Unk08A62C54 *, u8, s16);
+extern char *func_0885CB68(Unk08A62C54 *, u8, s16);
 
 u8 func_08851E54(Unk089CC438 *arg0, s32 arg1, s32 arg2) {
     if (func_08851CC8(arg0, func_08856CA0(arg0, arg1)) == 1) {

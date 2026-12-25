@@ -48,7 +48,7 @@ struct Obj {
 extern "C" {
 
 extern char D_089BC26C;
-extern void func_0886454C(s32);
+extern void func_0886454C(void *);
 extern void *func_09AC4700_game_task(void *, s16);
 
 void func_09AF1BA8_game_task(Obj *arg0) {
@@ -60,7 +60,7 @@ char **func_09AF1BC8_game_task(char **arg0, s16 arg1) {
         *arg0 = &D_089BC26C;
         func_09AC4700_game_task(arg0, 0);
         if (arg1 > 0) {
-            func_0886454C((s32) arg0);
+            func_0886454C(arg0);
         }
     }
     return arg0;

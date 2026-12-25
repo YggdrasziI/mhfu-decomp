@@ -9,8 +9,8 @@
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_09AC32F8_game_task(Unk09AC46B0 *self, u8 idx) {
-    s32 *tbl = ((s32 **)(*(char **)&self->unk4C8))[2];
+u8 *func_09AC32F8_game_task(Unk09AC46B0 *self, u8 idx) {
+    void **tbl = ((void ***)(*(char **)&self->unk4C8))[2];
     if (tbl == 0) {
         return 0;
     }
