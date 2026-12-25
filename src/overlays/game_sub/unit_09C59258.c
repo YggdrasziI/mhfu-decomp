@@ -44,7 +44,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C59258_game_sub(Vec *vec, u8 kind, s16 val) {
+void func_09C59258_game_sub(Vec *vec, u8 kind, s32 val) {
     Obj *o;
     Unk09D19760 *w;
 

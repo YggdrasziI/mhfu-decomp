@@ -7,7 +7,7 @@
 typedef short s16;
 typedef int s32;
 
-void func_08886870(Unk08A62D94 *arg0, s32 arg1, s16 arg2, s16 arg3) {
+void func_08886870(Unk08A62D94 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     Unk08A62D94_0 *temp_a0;
 
     temp_a0 = &arg0->unk0[arg1];

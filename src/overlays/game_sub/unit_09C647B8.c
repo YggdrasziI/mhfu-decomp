@@ -12,7 +12,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2DCD0_game_sub(Unk09D19760 *p);
 
-char *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, u8 b) {
+char *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, s32 b) {
     char *o;
 
     if (owner != 0 && (owner->unk1E9 != 2 || owner->unk1E8 != 4)) {

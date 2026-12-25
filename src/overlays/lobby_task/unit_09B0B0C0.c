@@ -284,7 +284,7 @@ s16 D_09B0B21A_lobby_task[1] __attribute__((aligned(2))) = {
     16,
 };
 
-u16 D_09B0B21C_lobby_task[1] = {
+s16 D_09B0B21C_lobby_task[1] = {
     0x0088,
 };
 
@@ -292,7 +292,7 @@ u16 D_09B0B21E_lobby_task[1] __attribute__((aligned(2))) = {
     0x0058,
 };
 
-u16 D_09B0B220_lobby_task[4] = {
+s16 D_09B0B220_lobby_task[4] = {
     0x0042, 0x0000, 0x0000, 0x0000,
 };
 
@@ -300,7 +300,7 @@ f32 D_09B0B228_lobby_task[2] = {
     -1.714704e+38f, 0.0f,
 };
 
-s16 D_09B0B230_lobby_task[1] = {
+u16 D_09B0B230_lobby_task[1] = {
     224,
 };
 

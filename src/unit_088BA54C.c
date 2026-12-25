@@ -8,13 +8,14 @@
 #include "unk_game.h"
 
 typedef short s16;
+typedef signed char s8;
 typedef unsigned short u16;
 typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 
-extern void func_08890E40(Unk08A631A8 *, signed char);
+extern void func_08890E40(Unk08A631A8 *, s32);
 extern char *func_08851680(Unk089CC438 *, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 

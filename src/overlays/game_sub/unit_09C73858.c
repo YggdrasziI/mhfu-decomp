@@ -170,7 +170,7 @@ static inline u8 flag(void) {
     return (D_089CC438->unk6AF14 & 1) != 0;
 }
 
-void func_09C73858_game_sub(Unk09D19760_19030_0 *o, UnkObj_A *ent, s32 a, u8 kind) {
+void func_09C73858_game_sub(Unk09D19760_19030_0 *o, UnkObj_A *ent, s32 a, s32 kind) {
     char *m;
     Vec v2;
     Vec out2;

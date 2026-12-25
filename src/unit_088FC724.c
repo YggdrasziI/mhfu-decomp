@@ -15,7 +15,7 @@ typedef int s32;
 
 extern s32 memcmp(void *, void *, s32);
 
-void func_088FC724(Unk09A5242C *arg0, char *id, u16 value) {
+void func_088FC724(Unk09A5242C *arg0, char *id, s32 value) {
     Unk09A5242C_2C *e;
     s32 i;
 

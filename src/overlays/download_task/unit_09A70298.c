@@ -3220,7 +3220,7 @@ void func_09A78850_download_task(s32 a, s32 b, u8 kind) {
     D_09AAD6E8_download_task->unk5 = kind;
 }
 
-void func_09A788E0_download_task(u8 v) {
+void func_09A788E0_download_task(s32 v) {
     D_09AAD6E0_download_task->unk859 = v;
     D_09AAD6E0_download_task->unk0 = 3;
     D_09AAD6E0_download_task->unk1 = 0;

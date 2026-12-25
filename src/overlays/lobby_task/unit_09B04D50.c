@@ -160,7 +160,7 @@ u16 D_09B04D54_lobby_task[4] = {
     0x0068, 0x008E, 0x0E0E, 0x0300,
 };
 
-s16 D_09B04D5C_lobby_task[1] = {
+u16 D_09B04D5C_lobby_task[1] = {
     376,
 };
 
@@ -188,7 +188,7 @@ u16 D_09B04D7C_lobby_task[4] = {
     0x0048, 0x006E, 0x0E0E, 0x0300,
 };
 
-s16 D_09B04D84_lobby_task[1] = {
+u16 D_09B04D84_lobby_task[1] = {
     303,
 };
 

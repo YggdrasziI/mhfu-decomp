@@ -35,7 +35,7 @@ typedef struct Obj {
     Unk09D19760_19030_0 base;
     char pad58[0x8];
     u16 kind;
-    u16 mode;
+    s16 mode;
     char pad64[0x8];
     f32 scale;
     char pad70[0x10];
@@ -43,8 +43,8 @@ typedef struct Obj {
 } Obj;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
-extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void vec_normalize(Vec *v) {

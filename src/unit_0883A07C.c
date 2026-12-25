@@ -126,7 +126,7 @@ extern void func_088911A0(Unk08A631A8 *, char *);
 extern void func_0881B384(Unk089CBBEC *, s16, s16, Rec *);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_0881B7F0(Unk089CBBEC *, char *, Rec *, s16, s16, s16);
-extern void func_08831338(Unk089CBBEC *, s16, s16, s32, u16, s32, s32, s32, u8);
+extern void func_08831338(Unk089CBBEC *, s16, s16, u16, u16, s32, s32, s32, u8);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);

@@ -76,7 +76,7 @@ extern u8 D_09CE9E49_game_sub[];
 extern u8 D_09CE9E4A_game_sub[];
 
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, s32 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s32 arg3, u16 arg4, Col arg5);
 
 static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     asm {

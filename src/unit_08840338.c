@@ -19,7 +19,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk08A62C7C *D_08A62C7C;
 
 extern s32 func_0886A35C(Unk08A62C7C *, s32);
-extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, s32, s32, s32, s32);
+extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern void func_0884054C(Unk089CBBEC *, s32, s32);
 
 static inline float sin_vfpu(float x) {
@@ -39,7 +39,7 @@ static inline float sin_vfpu(float x) {
 void func_08840338(Unk089CBBEC *arg0) {
     s32 a;
     s32 b;
-    s32 alpha;
+    u8 alpha;
     s32 d;
 
     if (arg0->unk1194 & 1) {

@@ -53,7 +53,7 @@ extern void func_09A6D600_arcade_task(char *);
 extern s32 func_09A6D818_arcade_task(char *);
 extern char *func_09A6E348_arcade_task(char *, u16);
 extern int strcpy(char *, char *);
-extern void func_08882B68(Unk08A62D8C *, s16);
+extern void func_08882B68(Unk08A62D8C *, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_0889A044(Unk09A0B544 *);
 extern void func_0889A064(Unk09A0B544 *);

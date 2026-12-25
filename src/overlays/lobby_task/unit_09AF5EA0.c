@@ -52,7 +52,7 @@ typedef struct Obj {
     char *node;         /* 0x44 */
     s32 flags;          /* 0x48 */
     char pad4C[0x14];
-    u16 h60;
+    s16 h60;
     u16 h62;
     char pad64[0xC];
     Vec base;           /* 0x70 */
@@ -69,9 +69,9 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern void func_08862354(Mtx *, char *);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
-extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
-extern void func_08862D34(UnkObj_A_50 *, s32, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {

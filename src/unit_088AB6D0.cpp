@@ -39,7 +39,7 @@ typedef struct {
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
-extern void func_088AB4DC(u8, u8, u8, s32, Msg *);
+extern void func_088AB4DC(u8, u8, u8, u8, Msg *);
 
 void func_088AB6D0(Unk09A1DAEC *arg0, u8 arg1, void *arg2) {
     Msg msg;

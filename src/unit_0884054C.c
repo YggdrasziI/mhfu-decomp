@@ -8,10 +8,11 @@
 #pragma optimize_for_size off
 
 typedef int s32;
+typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 
-extern void func_0882D470(Unk089CBBEC *, u16, u16, s32, s32, s32, s32, s16, s32, s32);
+extern void func_0882D470(Unk089CBBEC *, u16, u16, s32, s32, s32, s32, s16, u8, s32);
 
 void func_0884054C(Unk089CBBEC *arg0, s32 arg1, s32 arg2) {
     s16 v = arg1 / 1800 / 5 * 0x1555;

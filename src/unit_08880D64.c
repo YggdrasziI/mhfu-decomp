@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-void func_08880D64(Unk08A62D8C *arg0, s16 arg1, u16 arg2, u16 arg3, u16 arg4, u8 arg5, s32 arg6) {
+void func_08880D64(Unk08A62D8C *arg0, s32 arg1, u16 arg2, u16 arg3, u16 arg4, u8 arg5, s32 arg6) {
     s32 temp_a7;
     char *temp_a0;
 

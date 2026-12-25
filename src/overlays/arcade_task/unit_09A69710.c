@@ -35,7 +35,7 @@ extern char *func_09A6E348_arcade_task(char *, u16);
 extern u8 func_0884FC74(Unk089CC438 *, u8);
 extern void func_0882FDA4(Unk089CBBEC *, s32, s32, u8);
 extern s32 func_08857058(Unk089CC438 *, s32, s32);
-extern void func_08831418(Unk089CBBEC *, u8, s16, u16, u16, u8 *);
+extern void func_08831418(Unk089CBBEC *, s32, s32, u16, u16, u8 *);
 extern char *func_09A6DE38_arcade_task(char *, u16);
 extern char *func_09A6DF80_arcade_task(char *, u16);
 extern char *func_09A6DFE0_arcade_task(char *, u16, s32);

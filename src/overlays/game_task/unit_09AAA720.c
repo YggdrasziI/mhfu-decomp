@@ -32,8 +32,8 @@ extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
 extern void func_08885E3C(Unk08A62D90 *, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
-extern s16 func_08831FF8(Unk089CBBEC *, char *, u16, s32, u8, s16);
-extern s32 func_0885B21C(Unk08A62C50 *, u16);
+extern s16 func_08831FF8(Unk089CBBEC *, char *, s32, s32, u8, s16);
+extern s32 func_0885B21C(Unk08A62C50 *, s32);
 extern u16 *func_08856884(Unk089CC438 *, s32);
 extern u8 *func_0885C580(Unk08A62C50 *, s32);
 extern u16 func_088D81FC(char *, u16, u8);
@@ -43,7 +43,7 @@ s32 func_09AAA720_game_task(char *self, u16 arg1) {
     s32 ret;
     u16 k;
     u16 m;
-    u16 id;
+    s32 id;
 
     ret = -1;
     if (!((s32)(*(u16 *)(self + 0x1E6) == D_089CC438->unk28) != 0)) {

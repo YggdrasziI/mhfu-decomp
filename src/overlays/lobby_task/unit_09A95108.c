@@ -31,7 +31,7 @@ extern u16 D_09B04D78_lobby_task;
 extern u16 D_09B04D7C_lobby_task;
 extern u16 D_09B04D86_lobby_task;
 extern u16 D_09B04D88_lobby_task;
-extern s16 D_09B04D84_lobby_task;
+extern u16 D_09B04D84_lobby_task;
 extern s16 D_09B04D9C_lobby_task;
 extern s32 D_09B04D90_lobby_task;
 extern char D_09B04DA0_lobby_task[];
@@ -47,7 +47,7 @@ extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern s16 func_08853004(Unk089CC438 *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, char *, char *, s32, s32, s32);
 extern char *func_0885151C(Unk089CC438 *, u16);
-extern void func_088915B0(Unk08A631A8 *, s32, s16, s8, char *, ...);
+extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
 void func_09A95108_lobby_task(Unk09B22D70_12C5C *arg0, s32 color) {
     Unk089CBBEC *font = D_089CBBEC;

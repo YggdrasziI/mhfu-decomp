@@ -57,7 +57,7 @@ static inline void link(Unk09D19760 *g, Unk09D19760_19030_0 *o) {
     g->unk19030.unk4++;
 }
 
-void func_09AF3718_lobby_task(Vec *pos, u16 life) {
+void func_09AF3718_lobby_task(Vec *pos, s32 life) {
     Unk09D19760_19030_0 *o;
 
     o = func_09C30DA0(D_09D19760);

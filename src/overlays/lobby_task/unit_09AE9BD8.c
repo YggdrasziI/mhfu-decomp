@@ -90,7 +90,7 @@ extern s16 D_09B0B1E0_lobby_task;
 extern int sprintf(char *, char *, ...);
 extern void func_0882F580(Unk089CBBEC *, Box *, char *, s32, s32, s32);
 extern void func_0882FB38(Unk089CBBEC *, Box *, u16, u16, s32, s32);
-extern void func_08831338(Unk089CBBEC *, s32, s16, s32, s32, s32, s32, s32, u8);
+extern void func_08831338(Unk089CBBEC *, s32, s16, u16, u16, s32, s32, s32, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_08890E38(Unk08A631A8 *, s8);

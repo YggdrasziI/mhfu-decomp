@@ -93,7 +93,7 @@ u8 D_09A67DAA_edit_task[6] __attribute__((aligned(1))) = {
     0x40, 0xFF, 0x00, 0x00, 0x00, 0x00,
 };
 
-s16 D_09A67DB0_edit_task[1] = {
+u16 D_09A67DB0_edit_task[1] = {
     16,
 };
 
@@ -101,7 +101,7 @@ s16 D_09A67DB2_edit_task[1] __attribute__((aligned(2))) = {
     192,
 };
 
-s16 D_09A67DB4_edit_task[1] = {
+u16 D_09A67DB4_edit_task[1] = {
     448,
 };
 
@@ -109,7 +109,7 @@ s16 D_09A67DB6_edit_task[1] __attribute__((aligned(2))) = {
     72,
 };
 
-s16 D_09A67DB8_edit_task[1] = {
+u16 D_09A67DB8_edit_task[1] = {
     16,
 };
 
@@ -117,7 +117,7 @@ s16 D_09A67DBA_edit_task[1] __attribute__((aligned(2))) = {
     137,
 };
 
-s16 D_09A67DBC_edit_task[1] = {
+u16 D_09A67DBC_edit_task[1] = {
     240,
 };
 

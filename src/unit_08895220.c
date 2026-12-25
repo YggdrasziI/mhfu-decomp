@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-void func_08895220(Unk08A631A8 *arg0, s16 arg1, s16 arg2, s16 arg3, s8 arg4, s16 arg5) {
+void func_08895220(Unk08A631A8 *arg0, s16 arg1, s32 arg2, s16 arg3, s8 arg4, s16 arg5) {
     s32 idx = arg0->unk12F;
     s32 count = (arg0->unk13A)[idx];
     Unk08A631A8_22B18 *e;

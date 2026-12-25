@@ -29,7 +29,7 @@ extern u16 D_09B055B2;
 extern u16 D_09B055B4;
 extern u16 D_089B8560;
 extern u16 D_089B8562;
-extern s16 D_089B856C;
+extern u16 D_089B856C;
 extern u16 D_089B856E;
 extern u16 D_089B8570;
 
@@ -40,7 +40,7 @@ extern void func_0882F580(Unk089CBBEC *, u16 *, char *, s32, s32, s32);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08890E38(Unk08A631A8 *, s8);
-extern void func_088912BC(Unk08A631A8 *, s32, s16, char *);
+extern void func_088912BC(Unk08A631A8 *, s16, s16, char *);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 

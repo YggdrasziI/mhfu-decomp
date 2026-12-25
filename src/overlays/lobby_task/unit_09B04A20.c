@@ -107,7 +107,7 @@ u16 D_09B04BF6_lobby_task[1] __attribute__((aligned(2))) = {
     0x0018,
 };
 
-s16 D_09B04BF8_lobby_task[1] = {
+u16 D_09B04BF8_lobby_task[1] = {
     404,
 };
 

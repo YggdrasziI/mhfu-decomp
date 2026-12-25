@@ -47,8 +47,8 @@ extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32);
 extern void func_08832B98(Unk089CBBEC *, s32);
 extern s32 func_088303B8(Unk089CBBEC *, s32, s32);
-extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, u8, s32);
-extern void func_0882C11C(Unk089CBBEC *, s32, s32, s32, s32, s32, s32, u8, s32, s32);
+extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, s32, s32, s32, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s32, s32, s32, s32, u8, s32, s32);
 extern void func_0882AF70(Unk089CBBEC *, u16, u16, s32, s32, s32);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern s16 func_088569F8(Unk089CC438 *, u16);
@@ -125,7 +125,7 @@ void func_08847CB0(Unk089CBBEC *arg0) {
                 col = &D_0893AA5C[D_0899D19E[k][0] * 4];
                 alpha = (u8)(u32)v;
                 r = func_088303B8(arg0, c5, 1);
-                func_0882C11C(arg0, (u16)x, (u16)y, 0x16, 0x16, col[0], col[1], col[2], alpha, r);
+                func_0882C11C(arg0, x, y, 0x16, 0x16, col[0], col[1], col[2], alpha, r);
             }
         }
         {
@@ -140,8 +140,8 @@ void func_08847CB0(Unk089CBBEC *arg0) {
             u8 n = p[0x55D];
             f32 o = 2.0f + (0.5f * s - 16.0f);
             s32 w; /* arguments are evaluated right to left: w = s in arg 5 keeps the trunc after the conversions */
-            func_0882C11C(arg0, (u32)((f32)((n & 7) * 28 + 0xE6) - o),
-                          (u32)((f32)((n >> 3) * 24 + 0x36) - o), w, w = s, 0xFF, 0xFF, 0xFF, c, 0x49);
+            func_0882C11C(arg0, ((f32)((n & 7) * 28 + 0xE6) - o),
+                          ((f32)((n >> 3) * 24 + 0x36) - o), w, w = s, 0xFF, 0xFF, 0xFF, c, 0x49);
         }
         {
             u8 idx = p[0x55D];

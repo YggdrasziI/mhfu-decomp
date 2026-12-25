@@ -29,7 +29,7 @@ extern u8 func_09A83C78_game_task(Unk09A652A0 *, UnkObj_A *);
 extern u8 func_09A83E58_game_task(Unk09A652A0 *, UnkObj_A *);
 extern char *func_09A83318_game_task(Unk09A652A0 *, s32, s32, s32);
 extern s32 func_09A84AF0_game_task(Unk09A652A0 *, Unk09A652A0 *);
-extern void func_088D8DA4(char *, u8, u8 *, s32, s8);
+extern void func_088D8DA4(char *, u8, u8 *, s8, s8);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {

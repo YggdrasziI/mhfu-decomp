@@ -36,9 +36,9 @@ extern Unk08A62C54 *D_08A62C54;
 extern s32 func_0885C83C(Unk08A62C54 *, u8, u16);
 extern u32 func_08830354(Unk089CBBEC *, s32, s32, s32);
 extern s32 func_0883029C(Unk089CBBEC *, Item *, s32);
-extern void func_0882C11C(Unk089CBBEC *, s32, s32, s16, s16, s32, s32, u8, u8, s32);
+extern void func_0882C11C(Unk089CBBEC *, u16, u16, s16, s16, s32, s32, u8, u8, s32);
 
-void func_08831338(Unk089CBBEC *arg0, s32 arg1, s16 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8) {
+void func_08831338(Unk089CBBEC *arg0, s32 arg1, s16 arg2, u16 arg3, u16 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8) {
     s32 flag = (u16)arg5 < 0x18;
     Item it;
     union {

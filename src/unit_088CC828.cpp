@@ -121,7 +121,7 @@ extern void func_08882F58(Unk08A62D8C *, s32);
 extern void func_08885530(Unk08A62D8C *, s32);
 extern void func_0888571C(Unk08A62D8C *, s32, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
-extern void func_08886074(Unk08A62D90 *, u16);
+extern void func_08886074(Unk08A62D90 *, s32);
 extern void func_08895F3C(Unk089CBBEC *);
 extern s32 func_088CD804(char *, char *);
 extern void func_088CD964(char *, Rec *);

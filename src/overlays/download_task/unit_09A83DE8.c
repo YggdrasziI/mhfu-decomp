@@ -23,7 +23,7 @@ extern void func_09A831E8_download_task(Unk09B950F0 *);
 extern void func_09A83700_download_task(Unk09B950F0 *);
 extern void func_09A83948_download_task(Unk09B950F0 *);
 
-void func_09A83DE8_download_task(s32 idx, u8 type, u8 rnd, u8 wait, u8 speed, s32 w, s32 h, s16 x, s16 y) {
+void func_09A83DE8_download_task(s32 idx, u8 type, u8 rnd, s32 wait, u8 speed, s32 w, s32 h, s16 x, s16 y) {
     Unk09B950F0 *o = D_09AAD8A8_download_task[idx];
 
     switch (type) {

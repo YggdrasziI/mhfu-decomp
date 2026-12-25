@@ -60,7 +60,7 @@ extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern void func_0889134C(Unk08A631A8 *, char *, ...);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 
-void func_08819450(Unk089CBBEC *arg0, u16 id, s16 x, s16 y, u8 mode) {
+void func_08819450(Unk089CBBEC *arg0, u16 id, s16 x, s16 y, s32 mode) {
     Item *item;
     Rec *rec;
     Slot *slot;

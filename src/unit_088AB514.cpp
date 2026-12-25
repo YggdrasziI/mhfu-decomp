@@ -74,7 +74,7 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern char *D_08A631A0;
-extern void func_088AB4DC(u8, u8, u8, s32, Msg *);
+extern void func_088AB4DC(u8, u8, u8, u8, Msg *);
 
 void func_088AB514(Unk09A1DAEC *arg0, u8 arg1, void *arg2) {
     Msg msg;

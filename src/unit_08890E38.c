@@ -5,11 +5,12 @@
 #include "unk_text.h"
 
 typedef signed char s8;
+typedef int s32;
 
 void func_08890E38(Unk08A631A8 *arg0, s8 arg1) {
     arg0->unk12E = arg1;
 }
 
-void func_08890E40(Unk08A631A8 *arg0, s8 arg1) {
+void func_08890E40(Unk08A631A8 *arg0, s32 arg1) {
     arg0->unk15F = arg1;
 }

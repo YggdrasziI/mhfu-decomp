@@ -23,9 +23,9 @@ extern Unk08A631A8 *D_08A631A8;
 extern Unk089CC438 *D_089CC438;
 extern u8 D_0899D19B[][24];
 extern u16 D_0893B644;
-extern s16 D_0893B646;
-extern s16 D_0893B648;
-extern s16 D_0893B64A;
+extern u16 D_0893B646;
+extern u16 D_0893B648;
+extern u16 D_0893B64A;
 extern char D_0893B64C[];
 extern char D_0893B650[];
 
@@ -36,7 +36,7 @@ extern u8 func_0882693C(Unk089CBBEC *, s32);
 extern void func_08890DE8(Unk08A631A8 *, s8, u8);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern Pair *func_08856884(Unk089CC438 *, s32);
-extern void func_08891474(Unk08A631A8 *, s32, s32, char *, ...);
+extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_08890E48(Unk08A631A8 *, char *);
 

@@ -265,7 +265,7 @@ u32 D_09B04918_lobby_task[1] = {
     0x00000000,
 };
 
-u16 D_09B0491C_lobby_task[1] = {
+s16 D_09B0491C_lobby_task[1] = {
     0x0110,
 };
 
@@ -273,7 +273,7 @@ u16 D_09B0491E_lobby_task[1] __attribute__((aligned(2))) = {
     0x00A0,
 };
 
-u16 D_09B04920_lobby_task[1] = {
+s16 D_09B04920_lobby_task[1] = {
     0x00B0,
 };
 

@@ -49,7 +49,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A8 *D_08A631A8;
 
 extern void func_08832B98(Unk089CBBEC *, s32);
-extern void func_0882DCA0(Unk089CBBEC *, s32, s32, u16, u16, s32);
+extern void func_0882DCA0(Unk089CBBEC *, s32, s32, s32, s32, s32);
 extern s16 func_0884706C(Unk089CBBEC *);
 extern u8 func_0882693C(Unk089CBBEC *, s32);
 extern u16 func_088D81FC(char *, u16, u8);

@@ -121,7 +121,7 @@ extern u8 func_0884CDBC(Unk089CBFFC *, s32, u8);
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08885870(Unk08A62D8C *, s32, s32);
-extern void func_08882B68(Unk08A62D8C *, s16);
+extern void func_08882B68(Unk08A62D8C *, s32);
 extern void func_088A73A8(s32);
 
 static inline s32 is_flag(void) {

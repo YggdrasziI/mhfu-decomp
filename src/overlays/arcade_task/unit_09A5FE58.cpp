@@ -86,7 +86,7 @@ extern Unk09CFBC28 *D_09CFBC28;
 extern s32 sceWlanGetSwitchState(void);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern void func_08850FB8(Unk089CC438 *);
-extern void func_08882B68(Unk08A62D8C *, s16);
+extern void func_08882B68(Unk08A62D8C *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_09A6B790_arcade_task(C *, s32);
 extern void func_09A6CA08_arcade_task(C *);

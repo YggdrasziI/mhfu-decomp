@@ -35,7 +35,7 @@ extern u8 func_09A91E08_lobby_task(Unk09B22D70_12BB0 *, u16);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_09A92EF8_lobby_task(Unk09B22D70_12BB0 *);
 extern u8 func_09A91D68_lobby_task(Unk09B22D70_12BB0 *, u16);
-extern void func_0881C098(Unk089CBBEC *, s8 *, s32, u8);
+extern void func_0881C098(Unk089CBBEC *, s8 *, u16, u8);
 
 s32 func_09A92A58_lobby_task(Unk09B22D70_12BB0 *o) {
     u16 pad = func_0884FB6C(D_089CC438);

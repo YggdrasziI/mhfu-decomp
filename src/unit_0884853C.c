@@ -19,7 +19,7 @@ static inline float sqrt_vfpu(float x) {
     return r;
 }
 
-void func_0884853C(Unk089CBBEC *arg0, s16 arg1, u8 arg2) {
+void func_0884853C(Unk089CBBEC *arg0, s32 arg1, s32 arg2) {
     s32 x;
     s32 y;
     u8 v;

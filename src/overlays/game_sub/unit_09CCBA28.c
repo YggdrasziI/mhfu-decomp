@@ -28,7 +28,7 @@ typedef struct Mtx {
 typedef struct Obj {
     Unk089BE1D0 base;
     char pad34[0x4];
-    u16 frame;
+    s16 frame;
     char pad3A[0x6];
     f32 scale;
     char pad44[0xC];
@@ -41,9 +41,9 @@ extern s32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862800(UnkObj_A_50 *, s32, u8, u8, u8);
-extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
-extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
+extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline void mtx_identity(Mtx *dst) {

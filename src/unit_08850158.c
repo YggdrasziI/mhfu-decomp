@@ -12,10 +12,10 @@ typedef unsigned short u16;
 typedef int s32;
 
 extern u16 func_0884FFCC(Unk089CC438 *, u16);
-extern u16 func_08850338(Unk089CC438 *, s32, u8 *);
+extern u16 func_08850338(Unk089CC438 *, u8, u8 *);
 extern float D_0899C760[];
 
-float func_08850158(Unk089CC438 *arg0, s32 arg1, s32 arg2) {
+float func_08850158(Unk089CC438 *arg0, u8 arg1, s32 arg2) {
     u8 tmp;
     u16 v;
 

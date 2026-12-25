@@ -72,7 +72,7 @@ extern u16 *D_09C0A948_game_task[];
 
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);
-extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, s32 arg4, Col arg5);
+extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
 extern s16 D_09C0A8A8_game_task[];
 extern f32 func_09B9B258_game_task(Obj *);
 
@@ -328,7 +328,7 @@ void func_09B97EA8_game_task(Obj *o, Obj2 *a1) {
     Vec org;
     s16 mode;
     Part *p;
-    s32 k;
+    u16 k;
     char *tex;
     char *pal;
     s32 order;

@@ -41,7 +41,7 @@ typedef struct Obj {
     u32 flags;
     char pad4C[12];
     char pad58[8];
-    u16 part;
+    s16 part;
     u16 life;
     char pad64[12];
     Vec base;
@@ -51,8 +51,8 @@ typedef struct Obj {
 } Obj;
 
 extern void func_08862354(Mtx *, char *);
-extern void func_08862BB8(UnkObj_A_50 *, s32, u8);
-extern void func_088629DC(UnkObj_A_50 *, s32, u8, u8, u8);
+extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
