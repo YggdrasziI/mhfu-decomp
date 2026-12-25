@@ -1,4 +1,5 @@
 /* unit_08838640: 0x08838640-0x08838894 (ULES01213) */
+#include "unk_box.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -50,7 +51,7 @@ extern void func_0881B9A0(Unk089CBBEC *, s16, s16, s32, u8, s32, u8);
 extern void func_08838894(Unk089CBBEC *, s32, char *, s32, s16);
 
 void func_08838640(Unk089CBBEC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    char *p = D_09B22D70->unkA888;
+    Unk09B22D70_A888 *p = &D_09B22D70->unkA888;
     Box box;
     char text[0x40];
     Rec rec;
@@ -59,7 +60,7 @@ void func_08838640(Unk089CBBEC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
     sprintf(text, D_0893B218, func_0885151C(D_089CC438, D_089AC8CE));
     func_0882FA24(&box, D_0893B318, text, arg2, arg3);
-    if (*(u8 *)(p + 0x1E) == 0) {
+    if (p->unk1E == 0) {
         rec = D_0893B32C;
         box.unkA = 0xA;
         func_0882F580(arg0, &box, text, -1, 0xFF, 0);
@@ -67,12 +68,12 @@ void func_08838640(Unk089CBBEC *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
         func_0882FC50(arg0, &rec, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
     } else {
         func_0882F580(arg0, &box, text, -1, 0xFF, 0);
-        n = *(u8 *)(p + 0x20);
+        n = p->unk20;
         if (n > 1) {
             func_0882FB38(arg0, &box, (u8)sel, n, 0, 0);
         }
-        func_0881B9A0(arg0, box.x, box.y, sel, *(u8 *)(p + 0x1F), 9, *(u8 *)(p + 0x13));
+        func_0881B9A0(arg0, box.x, box.y, sel, p->unk1F, 9, p->unk12.unk1);
         func_0882FC50(arg0, &D_0893B32C, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
-        func_08838894(arg0, arg1, p + 0x12, (s16)D_0893B32C.unkC, D_0893B32C.unkE + D_0893B32C.unk10);
+        func_08838894(arg0, arg1, (char *)&p->unk12, (s16)D_0893B32C.unkC, D_0893B32C.unkE + D_0893B32C.unk10);
     }
 }

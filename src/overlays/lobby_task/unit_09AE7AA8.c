@@ -1,6 +1,7 @@
 /* unit_09AE7AA8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE7AA8_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_sound.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -24,7 +25,7 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 #define SE(n) func_08883988(D_08A62D8C, 0, n, 0, 0, 0, 0, 0, 0)
 
 /* Moves a cursor in pages of 100 cells (10 x 10). */
-void func_09AE7AA8_lobby_task(char *self, u16 *cur, u16 btn, s8 mode) {
+void func_09AE7AA8_lobby_task(Unk09B22D70_A888 *self, u16 *cur, u16 btn, s8 mode) {
     s16 n = func_08850EFC(D_089CC438, *(s16 *)cur);
     s16 page = n / 100;
     s16 cell = n % 100;
@@ -35,7 +36,7 @@ void func_09AE7AA8_lobby_task(char *self, u16 *cur, u16 btn, s8 mode) {
     u8 y;
     s16 v;
 
-    if (*(u8 *)(self + 0x60) == 0) {
+    if (self->unk60 == 0) {
         pad = 0;
     }
     switch (mode) {

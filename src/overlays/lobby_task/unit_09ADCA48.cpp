@@ -1,6 +1,7 @@
 /* unit_09ADCA48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADCA48_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_camera.h"
@@ -52,32 +53,32 @@ static inline void start(Unk089CBBE4 *g) {
     }
 }
 
-extern "C" s32 func_09ADCA48_lobby_task(char *arg0) {
+extern "C" s32 func_09ADCA48_lobby_task(Unk09B22D70_A888 *arg0) {
     PMF pm;
 
-    *(u8 *)(arg0 + 0x3B) = 0;
-    *(u8 *)(arg0 + 0x3A) = 0;
-    *(u8 *)(arg0 + 0x39) = 0;
-    *(u8 *)(arg0 + 0x38) = 0;
-    *(u8 *)(arg0 + 0x36) = 0;
-    *(u8 *)(arg0 + 0x37) = 0;
-    *(u8 *)(arg0 + 0x46) = *(u16 *)(arg0 + 0x40) = *(u16 *)(arg0 + 0x42) = 0;
-    *(s32 *)(arg0 + 0x30) = 0;
-    *(u8 *)(arg0 + 0x5D) = 0;
-    *(u8 *)(arg0 + 0x5E) = 0xFF;
-    *(u8 *)(arg0 + 0x63) = 0;
+    arg0->unk3B = 0;
+    arg0->unk3A = 0;
+    arg0->unk39 = 0;
+    arg0->unk38 = 0;
+    arg0->unk36 = 0;
+    arg0->unk37 = 0;
+    arg0->unk46 = arg0->unk40[0] = arg0->unk40[1] = 0;
+    arg0->unk30 = 0;
+    arg0->unk5D = 0;
+    arg0->unk5E = 0xFF;
+    arg0->unk63 = 0;
     D_089CBBEC->unk5E8 &= ~4;
     D_089CBBEC->unk5FE = 5;
     D_089CBBEC->unk5FC = 0;
     D_089CBBEC->unk5FF = -1;
-    if (*(u8 *)(arg0 + 0x34) == 0) {
+    if (arg0->unk34 == 0) {
         start(D_089CBBE4);
     }
-    *(u8 *)(arg0 + 0x60) = 1;
+    arg0->unk60 = 1;
     func_088D897C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
     pm = &C::func_09ADCBD0_lobby_task;
     if (pm) {
-        *(PMF *)(arg0 + 0x24) = pm;
+        *(PMF *)&arg0->unk24[0] = pm;
     }
     return 1;
 }

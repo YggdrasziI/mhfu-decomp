@@ -1,3 +1,4 @@
+#include "unk_box.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
@@ -30,7 +31,7 @@ static inline u8 is_kind(char *pl, u8 idx, u8 kind) {
 }
 
 /* Tells whether the piece `idx` (any of the five when it is 5) has the kind `kind`. */
-u8 func_09AEE320_lobby_task(char *arg0, u8 kind, u8 idx) {
+u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *arg0, u8 kind, u8 idx) {
     UnkObj_A *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 i;
 

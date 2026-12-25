@@ -1,6 +1,7 @@
 /* unit_09AE5448: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE5448_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -37,10 +38,10 @@ extern void func_08892148(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern u32 func_088DCB00(void);
 extern int sprintf(char *, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_09AE6698_lobby_task(char *, s32);
-extern u8 func_09AEE320_lobby_task(char *, u8, s32);
-extern s32 func_09AEE5A8_lobby_task(char *, u8);
-extern void func_09AEBD28_lobby_task(char *, s32, s32, u8, u8, u8);
+extern void func_09AE6698_lobby_task(Unk09B22D70_A888 *, s32);
+extern u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *, u8, s32);
+extern s32 func_09AEE5A8_lobby_task(Unk09B22D70_A888 *, u8);
+extern void func_09AEBD28_lobby_task(Unk09B22D70_A888 *, s32, s32, u8, u8, u8);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 
@@ -62,13 +63,13 @@ static inline u32 slotColor(u32 k) {
     return D_089B7E54[k];
 }
 
-void func_09AE5448_lobby_task(char *o) {
-    Slot cur = *(Slot *)((char *)(*(u8 *)(o + 0x69) * 4) + (s32)(char *)D_089CC438 + 0x6AC3E);
+void func_09AE5448_lobby_task(Unk09B22D70_A888 *o) {
+    Slot cur = *(Slot *)((char *)(o->unk69 * 4) + (s32)(char *)D_089CC438 + 0x6AC3E);
     Out out;
     Kind kind;
     s16 y;
 
-    switch (*(u8 *)(o + 0x66)) {
+    switch (o->unk66) {
     case 0:
     case 1: {
         Color c;
@@ -77,7 +78,7 @@ void func_09AE5448_lobby_task(char *o) {
         s32 color;
 
         func_0882FA24(&out, &D_09B0AF20_lobby_task, 0, 0, 0);
-        func_0882F580(D_089CBBEC, &out, 0, *(u8 *)(o + 0x65), 0xFF, 1);
+        func_0882F580(D_089CBBEC, &out, 0, o->unk65, 0xFF, 1);
         x = out.x;
         y = out.y;
         for (i = 0; i < 6; i++) {
@@ -128,11 +129,11 @@ void func_09AE5448_lobby_task(char *o) {
             out.n = 11;
         }
         sprintf(title, D_09B0AE20_lobby_task, TXT(D_09B050BC_lobby_task));
-        func_0882F580(D_089CBBEC, &out, title, *(u8 *)(o + 0x67), 0xFF, 1);
+        func_0882F580(D_089CBBEC, &out, title, o->unk67, 0xFF, 1);
         y = out.y;
         one = 1;
         sel = -1;
-        if (*(u8 *)(o + 0x65) == 0) {
+        if (o->unk65 == 0) {
             s32 j;
 
             for (j = 0; j < 5; j++) {

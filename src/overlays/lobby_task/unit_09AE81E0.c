@@ -1,6 +1,7 @@
 /* unit_09AE81E0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE81E0_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -39,8 +40,8 @@ static inline float sin_vfpu(float x) {
 }
 
 /* Blinking frame on the cell under the cursor. */
-void func_09AE81E0_lobby_task(char *self) {
-    s16 n = *(u16 *)(self + 0x44) % 100;
+void func_09AE81E0_lobby_task(Unk09B22D70_A888 *self) {
+    s16 n = self->unk44 % 100;
     u16 t = (D_08A631A0->unkF7A554 & 0x1F) << 11;
     f32 s = sin_vfpu(9.58738e-5f * (u32)t);
 

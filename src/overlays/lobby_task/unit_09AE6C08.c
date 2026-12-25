@@ -1,6 +1,7 @@
 /* unit_09AE6C08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE6C08_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -65,7 +66,7 @@ static inline u8 has_flag(u32 x, u32 k) {
     return (x & k) != 0;
 }
 
-void func_09AE6C08_lobby_task(char *self, u8 kind, u16 id, s32 mode) {
+void func_09AE6C08_lobby_task(Unk09B22D70_A888 *self, u8 kind, u16 id, s32 mode) {
     s32 i = 0;
     Item *item;
 
@@ -73,7 +74,7 @@ void func_09AE6C08_lobby_task(char *self, u8 kind, u16 id, s32 mode) {
         if (kind == 1 && id > 0x18) {
             s32 n;
 
-            if (has_flag(*(s32 *)(self + 0x30), 1) == 1) {
+            if (has_flag(self->unk30, 1) == 1) {
                 i = 1;
             }
             func_0882DCA0(D_089CBBEC, D_09B0B014_lobby_task[i].v, D_09B0B016_lobby_task[i].v, 0x100, 0x40, 0xFF);
@@ -85,13 +86,13 @@ void func_09AE6C08_lobby_task(char *self, u8 kind, u16 id, s32 mode) {
             func_08890DE8(D_08A631A8, 0xC, 0xC);
             func_088920A8(D_08A631A8, D_09B0B010_lobby_task[i].v, D_09B0B012_lobby_task[i].v, func_0885151C(D_089CC438, D_089AC864), item->rare + 1);
         } else {
-            if (has_flag(*(s32 *)(self + 0x30), 1) == 1) {
+            if (has_flag(self->unk30, 1) == 1) {
                 i = 1;
             }
-            if (has_flag(*(s32 *)(self + 0x30), 2) == 1) {
+            if (has_flag(self->unk30, 2) == 1) {
                 i = 2;
             }
-            if (has_flag(*(s32 *)(self + 0x30), 4) == 1) {
+            if (has_flag(self->unk30, 4) == 1) {
                 i = 3;
             }
 if (kind != 4 && kind != 5) { func_0882FC50(D_089CBBEC, (char *)&D_09B0B028_lobby_task[i], func_0885151C(D_089CC438, D_0893AF34[kind][id]), 0xFF);

@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09ADCA40_lobby_task.
  */
 /* Runs the current step of the object (member pointer at +0x24). */
+#include "unk_box.h"
+
 #pragma exceptions off
 
 struct P0 {
@@ -11,8 +13,10 @@ struct P0 {
 
 extern "C" {
 
-void func_09ADCA40_lobby_task(P0 *arg0) {
-    (arg0->*arg0->pmf)();
+void func_09ADCA40_lobby_task(Unk09B22D70_A888 *arg0) {
+    P0 *obj = (P0 *)arg0;
+
+    (obj->*obj->pmf)();
 }
 
 }

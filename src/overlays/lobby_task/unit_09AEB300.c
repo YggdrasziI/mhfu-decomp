@@ -1,6 +1,7 @@
 /* unit_09AEB300: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEB300_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_objects.h"
@@ -46,7 +47,7 @@ extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 
 /* Status window: attack, affinity, defence... then the five resistances. */
-void func_09AEB300_lobby_task(char *self, u16 *slots) {
+void func_09AEB300_lobby_task(Unk09B22D70_A888 *self, u16 *slots) {
     s16 val[6];
     UnkObj_A *p;
     s16 x3;

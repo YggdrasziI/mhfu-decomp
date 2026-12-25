@@ -1,6 +1,7 @@
 /* unit_09AA1288: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AA1288_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_lobby.h"
@@ -93,7 +94,7 @@ extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7D3C0_lobby_task(Unk09B23690 *);
 extern void func_09A85AE8_lobby_task(Menu *, s32);
 extern void func_09AA1940_lobby_task(Menu *, Rec *);
-extern s32 func_09AEA948_lobby_task(char *, u16, s32);
+extern s32 func_09AEA948_lobby_task(Unk09B22D70_A888 *, u16, s32);
 
 /* Buys (+0x24 == 0) or sells (+0x24 == 1) the selected entry (hypothesis). */
 u8 func_09AA1288_lobby_task(Unk09B23698 *arg0) {
@@ -127,7 +128,7 @@ u8 func_09AA1288_lobby_task(Unk09B23698 *arg0) {
         return ret;
     case 1:
         func_0884FBA4(D_089CC438, obj->unk10[obj->unk40].unk0);
-        func_09AEA948_lobby_task(D_09B22D70_lobby_task->unkA888, obj->unk40, 0);
+        func_09AEA948_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), obj->unk40, 0);
         func_088507F4(D_089CC438, (u16)obj->unk40);
         break;
     }

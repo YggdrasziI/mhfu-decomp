@@ -1,6 +1,8 @@
 /* unit_09AEE610: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEE610_lobby_task.
  */
+#include "unk_box.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -11,7 +13,7 @@ typedef unsigned long long u64;
 typedef float f32;
 
 /* Adds a step to each colour component, clamped to 0-0xFF; 1 when one moved inside the range. */
-s32 func_09AEE610_lobby_task(char *arg0, u8 *col, s32 dr, s32 dg, s32 db) {
+s32 func_09AEE610_lobby_task(Unk09B22D70_A888 *arg0, u8 *col, s32 dr, s32 dg, s32 db) {
     s32 ret = 0;
     s32 v;
 

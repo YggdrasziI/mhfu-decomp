@@ -1,6 +1,7 @@
 /* unit_09AE7760: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE7760_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -40,10 +41,10 @@ static inline u8 has_flag(u32 x, u32 k) {
     return (x & k) != 0;
 }
 
-void func_09AE7760_lobby_task(char *self) {
+void func_09AE7760_lobby_task(Unk09B22D70_A888 *self) {
     s32 i = 0;
 
-    if (has_flag(*(s32 *)(self + 0x30), 1) == 1) {
+    if (has_flag(self->unk30, 1) == 1) {
         i = 1;
     }
     func_0882A9DC(D_089CBBEC, D_09B0B078_lobby_task[i].v, D_09B0B07A_lobby_task[i].v, 0x35);

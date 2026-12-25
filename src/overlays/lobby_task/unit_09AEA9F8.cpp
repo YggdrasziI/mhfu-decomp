@@ -1,6 +1,7 @@
 /* unit_09AEA9F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEA9F8_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_text.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
@@ -84,25 +85,25 @@ extern s32 func_08890E48(Unk08A631A8 *, char *);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_09AE93F0_lobby_task(char *, Player *, s32, s32, u32);
-extern void func_09AE9BD8_lobby_task(char *, u16 *, s32, s32, s32, s32);
-extern u16 func_09AEA760_lobby_task(char *, s32, s32);
-extern void func_09AEB300_lobby_task(char *, u16 *);
-extern void func_09AEB660_lobby_task(char *, u16 *);
-extern void func_09AEBA60_lobby_task(char *, Player *, s32, s16, s16);
-extern u8 func_09AEE2D0_lobby_task(char *);
+extern void func_09AE93F0_lobby_task(Unk09B22D70_A888 *, Player *, s32, s32, u32);
+extern void func_09AE9BD8_lobby_task(Unk09B22D70_A888 *, u16 *, s32, s32, s32, s32);
+extern u16 func_09AEA760_lobby_task(Unk09B22D70_A888 *, s32, s32);
+extern void func_09AEB300_lobby_task(Unk09B22D70_A888 *, u16 *);
+extern void func_09AEB660_lobby_task(Unk09B22D70_A888 *, u16 *);
+extern void func_09AEBA60_lobby_task(Unk09B22D70_A888 *, Player *, s32, s16, s16);
+extern u8 func_09AEE2D0_lobby_task(Unk09B22D70_A888 *);
 
 static inline u8 flag(s32 m) {
     return (D_089CC438->unk4A0.unk6A79D & m) != 0;
 }
 
-static inline s32 self_flag(char *self, s32 m) {
-    return (*(s32 *)(self + 0x30) & m) != 0;
+static inline s32 self_flag(Unk09B22D70_A888 *self, s32 m) {
+    return (self->unk30 & m) != 0;
 }
 
 /* Preview of an equipment set: dress the character with it, draw the windows of
  * the current page, then put the worn equipment back. */
-void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 sel, s32 count, s32 flags) {
+void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *self, s32 mode, u16 *slots, s32 page, s32 sel, s32 count, s32 flags) {
     char buf[0x40];
     Item boxWeapon;
     Item boxArmor[5];
@@ -149,9 +150,9 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
                 chest->armor[i] = p->armor[i];
             }
         }
-        *(u8 *)(self + 0x1E) = 1;
+        self->unk1E = 1;
     } else {
-        *(u8 *)(self + 0x1E) = 0;
+        self->unk1E = 0;
     }
     func_088277DC(D_089CBBEC, p);
     func_08826FCC(D_089CBBEC, p, 0);
@@ -165,11 +166,11 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
             }
         } else {
             func_08830078(D_089CBBEC,
-                          &chest->items[func_09AEA760_lobby_task(self, *(u8 *)(self + 0x80), *(u16 *)(self + 0x82))],
-                          D_09B0B230_lobby_task[0], D_09B0B232_lobby_task, *(u8 *)(self + 0x55) | 0x40, 0, 0);
+                          &chest->items[func_09AEA760_lobby_task(self, self->unk80, self->unk82)],
+                          D_09B0B230_lobby_task[0], D_09B0B232_lobby_task, self->unk55 | 0x40, 0, 0);
         }
-        if (D_09B0ADD0_lobby_task[(u8)tab][*(u8 *)(self + 0x37)] != 2 || *(u8 *)(self + 0x3A) == 0 ||
-            *(u8 *)(self + 0x3A) == 6) {
+        if (D_09B0ADD0_lobby_task[(u8)tab][self->unk37] != 2 || self->unk3A == 0 ||
+            self->unk3A == 6) {
             func_09AEB300_lobby_task(self, slots);
         }
         break;
@@ -183,9 +184,9 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
         }
         break;
     case 2:
-        func_09AE93F0_lobby_task(self, p, 0xE0, 0, *(u8 *)(self + 0x63) | 0xF0000000);
+        func_09AE93F0_lobby_task(self, p, 0xE0, 0, self->unk63 | 0xF0000000);
         x = 0xE8;
-        if (*(u8 *)(self + 0x20) > 1 && *(u8 *)(self + 0x1E) != 0) {
+        if (self->unk20 > 1 && self->unk1E != 0) {
             x += 0x14;
         }
         func_08890DE8(D_08A631A8, 14, 14);
@@ -195,12 +196,12 @@ void func_09AEA9F8_lobby_task(char *self, s32 mode, u16 *slots, s32 page, s32 se
             func_0882E6F0(D_089CBBEC, 0xE0, 7, 0xF2, 0xF0);
             sprintf(buf, D_09B0B178_lobby_task, page + 1, count);
             x = 0x1CB - func_08890E48(D_08A631A8, buf) * 7;
-            if (*(u8 *)(self + 0x1E) == 1 && *(u8 *)(self + 0x20) > 1) {
+            if (self->unk1E == 1 && self->unk20 > 1) {
                 x -= 0x14;
             }
             func_088915B0(D_08A631A8, x, 7, 0, D_09B0AE20_lobby_task, buf);
         }
-        if (D_09B0ADD0_lobby_task[(u8)tab][*(u8 *)(self + 0x37)] != 2 || *(u8 *)(self + 0x3A) == 0) {
+        if (D_09B0ADD0_lobby_task[(u8)tab][self->unk37] != 2 || self->unk3A == 0) {
             if (flag(1) == 1 || flag(4) == 1) {
                 func_09AEB660_lobby_task(self, slots);
             }

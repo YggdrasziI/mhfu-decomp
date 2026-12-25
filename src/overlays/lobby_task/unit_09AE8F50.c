@@ -1,6 +1,7 @@
 /* unit_09AE8F50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE8F50_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -40,7 +41,7 @@ static inline void equip_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
 }
 
 /* Skills of a registered set (or of the set being edited when idx < 0). */
-void func_09AE8F50_lobby_task(char *self, s32 idx) {
+void func_09AE8F50_lobby_task(Unk09B22D70_A888 *self, s32 idx) {
     Player tmp;
     Unk089CC438_4A0 *g;
     u16 *set;
@@ -51,11 +52,11 @@ void func_09AE8F50_lobby_task(char *self, s32 idx) {
     if (idx >= 0) {
         set = (u16 *)&g->unk4334[idx];
     } else {
-        set = (u16 *)(self + 0xA2);
+        set = (u16 *)(&self->unkA2);
     }
     if (set[0] == 0xFFFF) {
-        *(u8 *)(self + 0x64) = 1;
-        *(u8 *)(self + 0x63) = 0;
+        self->unk64 = 1;
+        self->unk63 = 0;
         func_088CE208(&tmp, -1);
         return;
     }
@@ -70,13 +71,13 @@ void func_09AE8F50_lobby_task(char *self, s32 idx) {
     func_088D897C(&tmp);
     func_08826FCC(D_089CBBEC, &tmp, 0);
     if (set[0] == 0xFFFF) {
-        *(u8 *)(self + 0x1E) = 0;
+        self->unk1E = 0;
     } else {
-        *(u8 *)(self + 0x1E) = 1;
+        self->unk1E = 1;
     }
-    *(u8 *)(self + 0x20) = func_08826F80(D_089CBBEC, 5);
-    *(u8 *)(self + 0x64) = *(u8 *)(self + 0x20);
-    *(u8 *)(self + 0x63) = 0;
-    *(u8 *)(self + 0x1F) = func_0882774C(D_089CBBEC, &tmp);
+    self->unk20 = func_08826F80(D_089CBBEC, 5);
+    self->unk64 = self->unk20;
+    self->unk63 = 0;
+    self->unk1F = func_0882774C(D_089CBBEC, &tmp);
     func_088CE208(&tmp, -1);
 }

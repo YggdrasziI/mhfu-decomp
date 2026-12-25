@@ -1,6 +1,7 @@
 /* unit_09AE7F08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE7F08_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -21,9 +22,9 @@ extern Unk089CC438 *D_089CC438;
 extern ItemByte D_0899D19B[];
 
 /* 1 when the stack (by default the one under the cursor) can be split. */
-u8 func_09AE7F08_lobby_task(char *self, Unk089CC438_390 *e) {
+u8 func_09AE7F08_lobby_task(Unk09B22D70_A888 *self, Unk089CC438_390 *e) {
     if (e == 0) {
-        e = (Unk089CC438_390 *)D_089CC438->unk4A0.unk2F88 + *(u16 *)(self + 0x40);
+        e = (Unk089CC438_390 *)D_089CC438->unk4A0.unk2F88 + self->unk40[0];
     }
     if (D_0899D19B[e->unk0].v == 0xFF) {
         return 0;

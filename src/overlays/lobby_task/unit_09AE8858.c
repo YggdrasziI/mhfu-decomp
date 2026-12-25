@@ -1,7 +1,7 @@
 /* unit_09AE8858: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE8858_lobby_task.
  */
-
+#include "unk_box.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -26,7 +26,7 @@ typedef struct {
     Slots slots;
 } Equip; /* 0xC */
 
-extern u32 func_09AE8A88_lobby_task(char *, Equip *);
+extern u32 func_09AE8A88_lobby_task(Unk09B22D70_A888 *, Equip *);
 
 static inline void equip_copy(Equip *d, Equip *s) {
     d->unk0 = s->unk0;
@@ -37,7 +37,7 @@ static inline void equip_copy(Equip *d, Equip *s) {
 }
 
 /* Shell sort of an equipment list by sort key. */
-void func_09AE8858_lobby_task(char *self, Equip *list, u32 n) {
+void func_09AE8858_lobby_task(Unk09B22D70_A888 *self, Equip *list, u32 n) {
     Equip tmp;
     s32 j;
     s32 h;

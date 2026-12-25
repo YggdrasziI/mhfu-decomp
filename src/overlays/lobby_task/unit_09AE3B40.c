@@ -1,6 +1,7 @@
 /* unit_09AE3B40: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE3B40_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_ui.h"
 
 typedef unsigned char u8;
@@ -12,23 +13,23 @@ extern Unk089CBBEC *D_089CBBEC;
 
 extern void func_08819CF8(Unk089CBBEC *, u8);
 extern void func_088197A0(Unk089CBBEC *, s32, s32, s32, s32);
-extern void func_09AEC6A0_lobby_task(char *, s16, s32, s32);
-extern void func_09AE6AC0_lobby_task(char *);
-extern void func_09AE6BA8_lobby_task(char *, u8, u8);
-extern void func_09AE7A40_lobby_task(char *, u8);
-extern void func_09AE7760_lobby_task(char *);
+extern void func_09AEC6A0_lobby_task(Unk09B22D70_A888 *, s16, s32, s32);
+extern void func_09AE6AC0_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE6BA8_lobby_task(Unk09B22D70_A888 *, u8, u8);
+extern void func_09AE7A40_lobby_task(Unk09B22D70_A888 *, u8);
+extern void func_09AE7760_lobby_task(Unk09B22D70_A888 *);
 
-void func_09AE3B40_lobby_task(char *o) {
+void func_09AE3B40_lobby_task(Unk09B22D70_A888 *o) {
     s32 flags = 0x20;
     u32 color;
     u8 mode;
 
-    switch (*(u8 *)(o + 0x39)) {
+    switch (o->unk39) {
     case 0:
         mode = 0;
-        if (*(u8 *)(o + 0x5D) != 0) {
+        if (o->unk5D != 0) {
             flags = 8;
-        } else if (*(u8 *)(o + 0x5F) != 0) {
+        } else if (o->unk5F != 0) {
             flags = 0x100;
             func_09AE6AC0_lobby_task(o);
         } else {
@@ -38,11 +39,11 @@ void func_09AE3B40_lobby_task(char *o) {
         }
         break;
     case 1:
-        if (*(u8 *)(o + 0x5F) != 0) {
+        if (o->unk5F != 0) {
             mode = 1;
         } else {
             mode = 2;
-            func_09AE6BA8_lobby_task(o, *(u8 *)(o + 0x5D), *(u8 *)(o + 0x46));
+            func_09AE6BA8_lobby_task(o, o->unk5D, o->unk46);
         }
         break;
     case 2:
@@ -54,14 +55,14 @@ void func_09AE3B40_lobby_task(char *o) {
         mode = 3;
         break;
     case 4:
-        if (*(u8 *)(o + 0x5F) != 0) {
+        if (o->unk5F != 0) {
             mode = 1;
         } else {
             mode = 4;
         }
         break;
     }
-    func_09AEC6A0_lobby_task(o, *(s16 *)(o + 0x40), flags, 0);
+    func_09AEC6A0_lobby_task(o, *(s16 *)&o->unk40[0], flags, 0);
     switch (mode) {
     case 0:
         return;
@@ -83,5 +84,5 @@ void func_09AE3B40_lobby_task(char *o) {
         color = 0x80808080;
         break;
     }
-    func_088197A0(D_089CBBEC, *(u8 *)(o + 0x46), color, flags, 0);
+    func_088197A0(D_089CBBEC, o->unk46, color, flags, 0);
 }

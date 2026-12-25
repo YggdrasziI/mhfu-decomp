@@ -1,6 +1,7 @@
 /* unit_09AE93F0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE93F0_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -57,10 +58,10 @@ extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
 extern void func_0881B9A0(Unk089CBBEC *, s16, s16, u8, u8, s32, u8);
 extern void func_08838894(Unk089CBBEC *, char *, char *, s32, s32);
-extern void func_09AE9A20_lobby_task(char *, s32, s32, s32);
+extern void func_09AE9A20_lobby_task(Unk09B22D70_A888 *, s32, s32, s32);
 
 /* Skill window of an equipment: title, page number, arrows, skills and points. */
-void func_09AE93F0_lobby_task(char *self, char *arg1, s32 x, s32 y, u32 flags) {
+void func_09AE93F0_lobby_task(Unk09B22D70_A888 *self, char *arg1, s32 x, s32 y, u32 flags) {
     Box box;
     char buf[0x40];
     u8 page;
@@ -72,7 +73,7 @@ void func_09AE93F0_lobby_task(char *self, char *arg1, s32 x, s32 y, u32 flags) {
     s16 cy;
     s32 col;
 
-    if (*(u8 *)(self + 0x1E) == 0) {
+    if (self->unk1E == 0) {
         bare = 0;
         if (flags & 0x40000000) {
             bare = 1;
@@ -83,7 +84,7 @@ void func_09AE93F0_lobby_task(char *self, char *arg1, s32 x, s32 y, u32 flags) {
     page = flags & 0xF;
     func_0882FA24(&box, D_09B0B138_lobby_task, buf, x, y);
     sprintf(buf, D_09B0B168_lobby_task);
-    if (*(u8 *)(self + 0x20) > 1) {
+    if (self->unk20 > 1) {
         func_0882F580(D_089CBBEC, &box, buf, -1, 0xFF, 0);
         if (!(flags & 0x40000000)) {
             tx = box.h24;
@@ -92,7 +93,7 @@ void func_09AE93F0_lobby_task(char *self, char *arg1, s32 x, s32 y, u32 flags) {
                 tx += 0x14;
             }
             func_088915B0(D_08A631A8, tx, (s16)box.h26, 5, D_09B0B170_lobby_task, func_0885151C(D_089CC438, D_089AC8CE));
-            sprintf(buf, D_09B0B178_lobby_task, page + 1, *(u8 *)(self + 0x20));
+            sprintf(buf, D_09B0B178_lobby_task, page + 1, self->unk20);
             tx = box.x + box.w - 0x15 - (box.b8[0] >> 1) * func_08890E48(D_08A631A8, buf);
             if (arrows) {
                 tx -= 0x14;
@@ -116,14 +117,14 @@ void func_09AE93F0_lobby_task(char *self, char *arg1, s32 x, s32 y, u32 flags) {
     if (gray) {
         col = 0xFF;
     } else {
-        col = *(u8 *)(self + 0x13);
+        col = self->unk12.unk1;
     }
-    func_0881B9A0(D_089CBBEC, cx, cy, page, *(u8 *)(self + 0x1F), 5, col);
+    func_0881B9A0(D_089CBBEC, cx, cy, page, self->unk1F, 5, col);
     func_0882FC50(D_089CBBEC, D_09B0B150_lobby_task, func_0885151C(D_089CC438, D_089AC8C6), 0xFF);
     if (gray) {
         func_08838894(D_089CBBEC, arg1, 0, D_09B0B15C_lobby_task, (s16)(D_09B0B15E_lobby_task + D_09B0B160_lobby_task));
     } else {
-        func_08838894(D_089CBBEC, arg1, self + 0x12, D_09B0B15C_lobby_task,
+        func_08838894(D_089CBBEC, arg1, (char *)&self->unk12, D_09B0B15C_lobby_task,
                       (s16)(D_09B0B15E_lobby_task + D_09B0B160_lobby_task));
     }
 }

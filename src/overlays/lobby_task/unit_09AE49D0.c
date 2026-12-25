@@ -1,6 +1,7 @@
 /* unit_09AE49D0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE49D0_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 
@@ -16,7 +17,7 @@ extern char D_09B0AED8_lobby_task[];
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern s32 func_0885C498(Unk08A62C50 *, u16);
 
-void func_09AE49D0_lobby_task(char *o, s16 x, s16 y, s8 color, u16 id, s32 n) {
+void func_09AE49D0_lobby_task(Unk09B22D70_A888 *o, s16 x, s16 y, s8 color, u16 id, s32 n) {
     s8 c = color;
 
     if (func_0885C498(D_08A62C50, id) <= 0) {

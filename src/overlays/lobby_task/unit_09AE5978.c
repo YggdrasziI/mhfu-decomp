@@ -1,6 +1,7 @@
 /* unit_09AE5978: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE5978_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -73,11 +74,11 @@ extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern u32 func_088DCB00(void);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_09AE6698_lobby_task(char *, s32);
-extern void func_09AEBE60_lobby_task(char *, s32, s32, s32, s32, s32, u8);
-extern u8 func_09AEE320_lobby_task(char *, u8, s32);
-extern u8 func_09AEE458_lobby_task(char *);
-extern s32 func_09AEE5A8_lobby_task(char *, u8);
+extern void func_09AE6698_lobby_task(Unk09B22D70_A888 *, s32);
+extern void func_09AEBE60_lobby_task(Unk09B22D70_A888 *, s32, s32, s32, s32, s32, u8);
+extern u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *, u8, s32);
+extern u8 func_09AEE458_lobby_task(Unk09B22D70_A888 *);
+extern s32 func_09AEE5A8_lobby_task(Unk09B22D70_A888 *, u8);
 
 static inline Skin get_skin(u8 idx) {
     return ((Skin *)D_089CC438->unk4A0.unk6A79E)[idx];
@@ -134,11 +135,11 @@ static inline void draw_labels(s32 px, s16 py) {
     func_08891474(D_08A631A8, px + 0x38, py, D_09B0AF98_lobby_task);
 }
 
-void func_09AE5978_lobby_task(char *self) {
-    Skin cur = get_skin(*(u8 *)(self + 0x69));
+void func_09AE5978_lobby_task(Unk09B22D70_A888 *self) {
+    Skin cur = get_skin(self->unk69);
     u8 show = 0;
 
-    switch (*(u8 *)(self + 0x66)) {
+    switch (self->unk66) {
     case 0:
     case 1: {
         Box box;
@@ -150,7 +151,7 @@ void func_09AE5978_lobby_task(char *self) {
         s32 font;
 
         func_0882FA24(&box, D_09B0AF50_lobby_task, 0, 0, 0);
-        func_0882F580(D_089CBBEC, &box, 0, *(u8 *)(self + 0x65), 0xFF, 1);
+        func_0882F580(D_089CBBEC, &box, 0, self->unk65, 0xFF, 1);
         x = box.x;
         y = box.y;
         for (i = 0; i < 6; i++) {
@@ -217,20 +218,20 @@ void func_09AE5978_lobby_task(char *self) {
         x2 = D_09B0AF68_lobby_task[0] + 0xE;
         x3 = D_09B0AF68_lobby_task[0] + 0x70;
         sprintf(buf, D_09B0AF80_lobby_task,
-                      func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B050D8_lobby_task[*(u8 *)(self + 0x65)]));
+                      func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B050D8_lobby_task[self->unk65]));
         func_0882F9A8(D_089CBBEC, D_09B0AF68_lobby_task, buf, -1, 0xFF, 0);
-        switch (*(u8 *)(self + 0x67)) {
+        switch (self->unk67) {
         case 1:
         case 2:
         case 3:
-            func_08832684(D_089CBBEC, x + 4 + (*(u8 *)(self + 0x67) - 1) * 28, D_09B0AF6A_lobby_task + 0x1D, 0xE, 0xC0, alpha);
+            func_08832684(D_089CBBEC, x + 4 + (self->unk67 - 1) * 28, D_09B0AF6A_lobby_task + 0x1D, 0xE, 0xC0, alpha);
             break;
         }
         px = x + 7;
         py = D_09B0AF6A_lobby_task + 0xE0;
         draw_labels(px, py);
         px = x;
-        if (((u32)(cur.head << 24) >> 28) == 1 || (*(u8 *)(self + 0x65) == 0 && func_09AEE458_lobby_task(self) == 0)) {
+        if (((u32)(cur.head << 24) >> 28) == 1 || (self->unk65 == 0 && func_09AEE458_lobby_task(self) == 0)) {
             func_08890E38(D_08A631A8, 9);
             blue.w = green.w = red.w = 0xFF808080;
             val.w = 0xFFFFFFFF;
@@ -257,7 +258,7 @@ void func_09AE5978_lobby_task(char *self) {
             } else {
                 col.w = *tbl;
             }
-            if (*(u8 *)(self + 0x67) == 0 && i == *(u8 *)(self + 0x68)) {
+            if (self->unk67 == 0 && i == self->unk68) {
                 func_09AEBE60_lobby_task(self, px, py, col.c[0], col.c[1], col.c[2], 1);
             } else {
                 func_09AEBE60_lobby_task(self, px, py, col.c[0], col.c[1], col.c[2], 0);
@@ -267,7 +268,7 @@ void func_09AE5978_lobby_task(char *self) {
         px = x3;
         py = D_09B0AF6A_lobby_task + 0xC6;
         alpha = 0xFF;
-        if (*(u8 *)(self + 0x67) != 4) {
+        if (self->unk67 != 4) {
             alpha = 0x80;
         }
         func_08832684(D_089CBBEC, px - 3, py + 1, 0x24, 0x14, alpha);

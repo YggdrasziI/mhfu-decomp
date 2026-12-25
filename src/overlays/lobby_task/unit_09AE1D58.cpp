@@ -5,6 +5,7 @@
  * One step of the armour colour choice: part list, then palette or free
  * colour, with the previous colours kept at +0x6B for a cancel.
  */
+#include "unk_box.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
@@ -19,43 +20,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Menu {
-    char pad0[0x30];
-    s32 flags;
-    u8 unk34;
-    char pad35[2];
-    u8 unk37;
-    char pad38;
-    u8 unk39;
-    u8 unk3A;
-    char pad3B[5];
-    u16 unk40[2];
-    u16 unk44;
-    char pad46;
-    u8 unk47;
-    s32 unk48;
-    char pad4C[8];
-    u8 unk54;
-    char pad55[2];
-    u8 unk57;
-    s16 unk58;
-    char pad5A[2];
-    s8 unk5C;
-    u8 unk5D;
-    u8 unk5E;
-    u8 unk5F;
-    u8 unk60;
-    char pad61[4];
-    u8 unk65;
-    u8 unk66;
-    u8 unk67;
-    u8 unk68;
-    u8 unk69;
-    u8 unk6A;
-    Unk089CC438_6AC3E unk6B[5];
-    u8 unk7F;
-} Menu;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -68,11 +32,11 @@ extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DA974(Unk088CE05C *, char *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09AE24A8_lobby_task(Menu *);
-extern void func_09AE2878_lobby_task(Menu *);
-extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
-extern u8 func_09AEE458_lobby_task(Menu *);
-extern u8 func_09AEE5A8_lobby_task(Menu *, u8);
+extern void func_09AE24A8_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE2878_lobby_task(Unk09B22D70_A888 *);
+extern u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *, u8, u8);
+extern u8 func_09AEE458_lobby_task(Unk09B22D70_A888 *);
+extern u8 func_09AEE5A8_lobby_task(Unk09B22D70_A888 *, u8);
 
 static inline Unk089CC438_6AC3E get_color(u8 i) {
     return D_089CC438->unk4A0.unk6A79E[i];
@@ -87,7 +51,7 @@ static inline void put_color(u8 i, Unk089CC438_6AC3E *c) {
     g->unk4A0.unk6A79E[i].unk3 = c->unk3;
 }
 
-u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
+u16 func_09AE1D58_lobby_task(Unk09B22D70_A888 *arg0, u16 arg1) {
     UnkObj_A *pl;
     u8 ok;
     s32 i;
@@ -143,7 +107,7 @@ u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
                 }
                 arg0->unk68 = 0;
                 arg0->unk66 = 2;
-                arg0->flags |= 0x10;
+                arg0->unk30 |= 0x10;
             } else {
                 func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
             }
@@ -196,13 +160,13 @@ u16 func_09AE1D58_lobby_task(Menu *arg0, u16 arg1) {
             arg0->unk47 = 0;
             func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);
             arg0->unk66 = 3;
-            arg0->flags &= ~0x10;
+            arg0->unk30 &= ~0x10;
         }
         arg1 &= ~0x2000;
         break;
     case 3:
         arg0->unk66 = 1;
-        arg0->flags &= ~0x10;
+        arg0->unk30 &= ~0x10;
         arg1 &= ~0x2000;
         break;
     }

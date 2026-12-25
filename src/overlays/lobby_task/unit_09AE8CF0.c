@@ -1,6 +1,7 @@
 /* unit_09AE8CF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE8CF0_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
 
@@ -57,7 +58,7 @@ static inline s32 is_weapon(Equip *e) {
 }
 
 /* Compares the character's skills with and without an equipment, returns the page count. */
-u8 func_09AE8CF0_lobby_task(char *self, Player *pl, Equip *e, s32 rows) {
+u8 func_09AE8CF0_lobby_task(Unk09B22D70_A888 *self, Player *pl, Equip *e, s32 rows) {
     Player tmp;
     s32 i;
     u8 ret;
@@ -77,15 +78,15 @@ u8 func_09AE8CF0_lobby_task(char *self, Player *pl, Equip *e, s32 rows) {
     }
     func_088D897C(&tmp);
     func_08826FCC(D_089CBBEC, &tmp, pl);
-    equip_copy((Equip *)(self + 0x12), e);
+    equip_copy((Equip *)(&self->unk12), e);
     if (e->unk1 == 5 || e->unk1 == 6) {
-        *(u8 *)(self + 0x1E) = 1;
+        self->unk1E = 1;
     } else {
-        *(u8 *)(self + 0x1E) = func_08826EF4(D_089CBBEC, &tmp, e);
+        self->unk1E = func_08826EF4(D_089CBBEC, &tmp, e);
     }
-    *(u8 *)(self + 0x20) = func_08826F80(D_089CBBEC, rows);
-    *(u8 *)(self + 0x1F) = func_0882774C(D_089CBBEC, &tmp);
-    ret = *(u8 *)(self + 0x20);
+    self->unk20 = func_08826F80(D_089CBBEC, rows);
+    self->unk1F = func_0882774C(D_089CBBEC, &tmp);
+    ret = self->unk20;
     func_088CE208(&tmp, -1);
     return ret;
 }

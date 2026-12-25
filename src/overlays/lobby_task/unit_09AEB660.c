@@ -1,6 +1,7 @@
 /* unit_09AEB660: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEB660_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -60,17 +61,17 @@ extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern u32 func_088DCB00(void);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_09AEBD28_lobby_task(char *, s32, s32, u8, u8, u8);
-extern void func_09AEBE60_lobby_task(char *, s32, s32, u8, u8, u8, u8);
-extern s32 func_09AEE410_lobby_task(char *, u8, u8, s32);
-extern s32 func_09AEE5A8_lobby_task(char *, u8);
+extern void func_09AEBD28_lobby_task(Unk09B22D70_A888 *, s32, s32, u8, u8, u8);
+extern void func_09AEBE60_lobby_task(Unk09B22D70_A888 *, s32, s32, u8, u8, u8, u8);
+extern s32 func_09AEE410_lobby_task(Unk09B22D70_A888 *, u8, u8, s32);
+extern s32 func_09AEE5A8_lobby_task(Unk09B22D70_A888 *, u8);
 
 static inline u8 flag(s32 m) {
     return (D_089CC438->unk4A0.unk6A79D & m) != 0;
 }
 
 /* Colour window of one equipment set. */
-void func_09AEB660_lobby_task(char *self, Set *set) {
+void func_09AEB660_lobby_task(Unk09B22D70_A888 *self, Set *set) {
     Color col;
     s32 y;
     s32 i;

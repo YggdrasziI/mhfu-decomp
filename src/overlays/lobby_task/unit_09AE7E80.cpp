@@ -1,6 +1,7 @@
 /* unit_09AE7E80: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE7E80_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -25,16 +26,16 @@ typedef struct {
 extern Unk089CC438 *D_089CC438;
 extern ItemByte D_0899D19B[];
 
-extern "C" u8 func_09AE7F08_lobby_task(char *, Stack *);
+extern "C" u8 func_09AE7F08_lobby_task(Unk09B22D70_A888 *, Stack *);
 
 /* 1 when the pouch has room for two more of the item. */
-extern "C" bool func_09AE7E80_lobby_task(char *self) {
+extern "C" bool func_09AE7E80_lobby_task(Unk09B22D70_A888 *self) {
     char *g = (char *)&D_089CC438->unk4A0;
     char *e;
 
     if (func_09AE7F08_lobby_task(self, 0) == 0) {
         return 0;
     }
-    e = (char *)((Stack *)(g + 0x3F28) + *(u8 *)(self + 0x46));
+    e = (char *)((Stack *)(g + 0x3F28) + self->unk46);
     return D_0899D19B[((Stack *)e)->id].v - ((Stack *)e)->n >= 2;
 }

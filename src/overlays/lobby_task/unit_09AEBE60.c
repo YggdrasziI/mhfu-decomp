@@ -1,6 +1,7 @@
 /* unit_09AEBE60: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEBE60_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -31,7 +32,7 @@ static inline f32 sin_vfpu(f32 x) {
     return r;
 }
 
-void func_09AEBE60_lobby_task(char *self, s32 x, s32 y, s32 r, s32 g, s32 b, u8 on) {
+void func_09AEBE60_lobby_task(Unk09B22D70_A888 *self, s32 x, s32 y, s32 r, s32 g, s32 b, u8 on) {
     if (on == 1) {
         u8 c = (u32)(207.0f + 48.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(D_089CC438->unk1C << 10) / 65536.0f / 360.0f)));
         func_0882D6F0(D_089CBBEC, x - 2, y - 2, 14, 14, c, c, c);

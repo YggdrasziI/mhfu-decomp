@@ -1,6 +1,7 @@
 /* unit_09AE8B98: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE8B98_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_game.h"
@@ -31,7 +32,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_09AE8CF0_lobby_task(char *, char *, Equip *, s32);
+extern u8 func_09AE8CF0_lobby_task(Unk09B22D70_A888 *, char *, Equip *, s32);
 
 static inline void equip_copy(Equip *d, Equip *s) {
     d->unk0 = s->unk0;
@@ -42,16 +43,16 @@ static inline void equip_copy(Equip *d, Equip *s) {
 }
 
 /* Starts the preview of the chosen equipment, or of the bare kind. */
-void func_09AE8B98_lobby_task(char *self) {
+void func_09AE8B98_lobby_task(Unk09B22D70_A888 *self) {
     Equip e;
 
-    if (*(Equip **)(self + 0x50) == 0) {
-        e.unk1 = *(u8 *)(*(char **)(self + 0x4C) + 1);
+    if (((Equip *)self->unk50) == 0) {
+        e.unk1 = *(u8 *)(((char *)self->unk4C) + 1);
         e.unk2 = 0;
     } else {
-        equip_copy(&e, *(Equip **)(self + 0x50));
+        equip_copy(&e, ((Equip *)self->unk50));
     }
-    *(u8 *)(self + 0x64) =
+    self->unk64 =
         func_09AE8CF0_lobby_task(self, (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), &e, 5);
-    *(u8 *)(self + 0x63) = 0;
+    self->unk63 = 0;
 }

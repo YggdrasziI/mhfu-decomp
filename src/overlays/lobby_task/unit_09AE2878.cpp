@@ -5,6 +5,7 @@
  * Changes one component of the free armour colour with the pad, for one
  * part or for all of them.
  */
+#include "unk_box.h"
 #include "unk_player.h"
 #include "unk_sound.h"
 #include "unk_objects.h"
@@ -16,43 +17,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Menu {
-    char pad0[0x30];
-    s32 flags;
-    u8 unk34;
-    char pad35[2];
-    u8 unk37;
-    char pad38;
-    u8 unk39;
-    u8 unk3A;
-    char pad3B[5];
-    u16 unk40[2];
-    u16 unk44;
-    char pad46;
-    u8 unk47;
-    s32 unk48;
-    char pad4C[8];
-    u8 unk54;
-    char pad55[2];
-    u8 unk57;
-    s16 unk58;
-    char pad5A[2];
-    s8 unk5C;
-    u8 unk5D;
-    u8 unk5E;
-    u8 unk5F;
-    u8 unk60;
-    char pad61[4];
-    u8 unk65;
-    u8 unk66;
-    u8 unk67;
-    u8 unk68;
-    u8 unk69;
-    u8 unk6A;
-    Unk089CC438_6AC3E unk6B[5];
-    u8 unk7F;
-} Menu;
 
 extern "C" {
 
@@ -67,8 +31,8 @@ extern s32 D_08A62C74;
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DA974(Unk088CE05C *, char *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
-extern s32 func_09AEE610_lobby_task(Menu *, Unk089CC438_6AC3E *, s32, s32, s32);
+extern u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *, u8, u8);
+extern s32 func_09AEE610_lobby_task(Unk09B22D70_A888 *, Unk089CC438_6AC3E *, s32, s32, s32);
 
 static inline Unk089CC438_6AC3E get_color(u8 i) {
     return D_089CC438->unk4A0.unk6A79E[i];
@@ -93,7 +57,7 @@ static inline void put_color_at(u8 i, Unk089CC438_6AC3E *c) {
     ((Unk089CC438 *)((char *)off + (s32)g))->unk4A0.unk6A79E[0].unk3 = c->unk3;
 }
 
-void func_09AE2878_lobby_task(Menu *arg0) {
+void func_09AE2878_lobby_task(Unk09B22D70_A888 *arg0) {
     s32 dr;
     s32 dg;
     s32 db;

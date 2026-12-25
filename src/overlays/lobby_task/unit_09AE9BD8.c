@@ -1,6 +1,7 @@
 /* unit_09AE9BD8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9BD8_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -95,10 +96,10 @@ extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern u8 func_09AEC400_lobby_task(char *, u16 *, s32);
+extern u8 func_09AEC400_lobby_task(Unk09B22D70_A888 *, u16 *, s32);
 
 /* Window of one equipment set: the weapon, then the five armour pieces. */
-void func_09AE9BD8_lobby_task(char *self, u16 *slots, s32 page, s32 sel, s32 count, s32 flags) {
+void func_09AE9BD8_lobby_task(Unk09B22D70_A888 *self, u16 *slots, s32 page, s32 sel, s32 count, s32 flags) {
     Box box;
     char buf[0x40];
     Unk089CC438_4A0 *chest = &D_089CC438->unk4A0;

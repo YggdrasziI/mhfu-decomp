@@ -5,6 +5,7 @@
  * One step of the equipment set registration: writes the current items and
  * the colours of the five armour parts to the selected set.
  */
+#include "unk_box.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -17,55 +18,18 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Menu {
-    char pad0[0x30];
-    s32 flags;
-    u8 unk34;
-    char pad35[2];
-    u8 unk37;
-    char pad38;
-    u8 unk39;
-    u8 unk3A;
-    char pad3B[5];
-    u16 unk40[2];
-    u16 unk44;
-    char pad46;
-    u8 unk47;
-    s32 unk48;
-    char pad4C[8];
-    u8 unk54;
-    char pad55[2];
-    u8 unk57;
-    s16 unk58;
-    char pad5A[2];
-    s8 unk5C;
-    u8 unk5D;
-    u8 unk5E;
-    u8 unk5F;
-    u8 unk60;
-    char pad61[4];
-    u8 unk65;
-    u8 unk66;
-    u8 unk67;
-    u8 unk68;
-    u8 unk69;
-    u8 unk6A;
-    Unk089CC438_6AC3E unk6B[5];
-    u8 unk7F;
-} Menu;
-
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
 
 extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
-extern s32 func_09AE7020_lobby_task(Menu *, u16);
-extern void func_09AE8F50_lobby_task(Menu *, s32);
-extern u8 func_09AEE320_lobby_task(Menu *, u8, u8);
+extern void func_09AE6F28_lobby_task(Unk09B22D70_A888 *, u16, u8);
+extern s32 func_09AE7020_lobby_task(Unk09B22D70_A888 *, u16);
+extern void func_09AE8F50_lobby_task(Unk09B22D70_A888 *, s32);
+extern u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *, u8, u8);
 
-u16 func_09AE1440_lobby_task(Menu *arg0, u16 arg1) {
+u16 func_09AE1440_lobby_task(Unk09B22D70_A888 *arg0, u16 arg1) {
     Unk089CC438_4A0 *rec = &D_089CC438->unk4A0;
     s32 i;
 

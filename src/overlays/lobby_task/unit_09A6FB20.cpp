@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A6FB20_lobby_task.
  * Owns the pointer to member at 0x09B03630 ({0, -1, func_09A71338_lobby_task}).
  */
+#include "unk_box.h"
 #include "unk_shop.h"
 #include "unk_task.h"
 #include "unk_heap.h"
@@ -63,7 +64,7 @@ extern void func_088DBE70(Unk09A4F0C4 *, s32);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 extern void func_09A7C898_lobby_task(Unk09B23690 *);
-extern void func_09AE8C40_lobby_task(char *);
+extern void func_09AE8C40_lobby_task(Unk09B22D70_A888 *);
 }
 
 #define STATE(p) (*(s32 *)((p) + 0x1C))
@@ -106,7 +107,7 @@ extern "C" void func_09A6FB20_lobby_task(char *arg0) {
         func_088553DC(D_089CC438);
         D_09B22D70_lobby_task->unk12D98 = 0;
         func_08828884(D_089CBBEC);
-        func_09AE8C40_lobby_task(D_09B22D70_lobby_task->unkA888);
+        func_09AE8C40_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888));
         STATE(arg0) = 0;
         func_088906DC(D_08A631A0);
         D_09B22D70_lobby_task->unk24 = 5;

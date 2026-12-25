@@ -1,6 +1,7 @@
 /* unit_09AEC400: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC400_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_game.h"
 
@@ -30,7 +31,7 @@ static inline s32 usable(u8 *rec, u8 mask) {
     return (rec[4] & mask) != 0;
 }
 
-u8 func_09AEC400_lobby_task(char *self, u16 *cur, u16 idx) {
+u8 func_09AEC400_lobby_task(Unk09B22D70_A888 *self, u16 *cur, u16 idx) {
     Unk089CC438_4A0 *st = &D_089CC438->unk4A0;
     Unk089CC438_4C0 *it = &st->unkA8[idx];
     s32 mask;

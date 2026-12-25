@@ -5,6 +5,7 @@
  * One step of the box sort: picks two slots and swaps their contents
  * (item pairs on the first page, equipment records on the second).
  */
+#include "unk_box.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -16,51 +17,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Color {
-    u8 lo : 4;
-    u8 hi : 4;
-    u8 r;
-    u8 g;
-    u8 b;
-} Color;
-
-typedef struct Menu {
-    char pad0[0x30];
-    s32 flags;
-    u8 unk34;
-    char pad35[2];
-    u8 unk37;
-    char pad38;
-    u8 unk39;
-    u8 unk3A;
-    char pad3B[5];
-    u16 unk40[2];
-    u16 unk44;
-    char pad46;
-    u8 unk47;
-    s32 unk48;
-    char pad4C[8];
-    u8 unk54;
-    char pad55[2];
-    u8 unk57;
-    s16 unk58;
-    char pad5A[2];
-    s8 unk5C;
-    u8 unk5D;
-    u8 unk5E;
-    u8 unk5F;
-    u8 unk60;
-    char pad61[4];
-    u8 unk65;
-    u8 unk66;
-    u8 unk67;
-    u8 unk68;
-    u8 unk69;
-    u8 unk6A;
-    Color unk6B[5];
-    u8 unk7F;
-} Menu;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -69,11 +25,11 @@ extern Unk08A62D8C *D_08A62D8C;
 
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern u16 func_09AE8438_lobby_task(Menu *, u16);
-extern void func_09AEA800_lobby_task(Menu *, u16, u16);
-extern u16 func_09AEC4B0_lobby_task(Menu *, u16, u8);
+extern u16 func_09AE8438_lobby_task(Unk09B22D70_A888 *, u16);
+extern void func_09AEA800_lobby_task(Unk09B22D70_A888 *, u16, u16);
+extern u16 func_09AEC4B0_lobby_task(Unk09B22D70_A888 *, u16, u8);
 
-u16 func_09AE2C00_lobby_task(Menu *arg0, u16 arg1) {
+u16 func_09AE2C00_lobby_task(Unk09B22D70_A888 *arg0, u16 arg1) {
     D_089CBBEC->unk5FC = arg0->unk37 + 0x14;
     switch (arg0->unk39) {
     case 0:

@@ -1,6 +1,7 @@
 /* unit_09A80560: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A80560_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_shop.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -33,7 +34,7 @@ extern void func_09A817B8_lobby_task(Unk09B23698 *);
 extern void func_09A824B8_lobby_task(Unk09B23698 *);
 extern void func_09A829D0_lobby_task(char *);
 extern void func_09A85B90_lobby_task(Unk09B23698 *);
-extern void func_09AEC6A0_lobby_task(char *, s16, s32, s32);
+extern void func_09AEC6A0_lobby_task(Unk09B22D70_A888 *, s16, s32, s32);
 
 void func_09A80560_lobby_task(Unk09B23698 *arg0, s32 arg1) {
     s32 flags;
@@ -101,10 +102,10 @@ void func_09A80560_lobby_task(Unk09B23698 *arg0, s32 arg1) {
                 break;
             }
             if (arg0->unk22 != 0) {
-                func_09AEC6A0_lobby_task(D_09B22D70_lobby_task->unkA888, *(s16 *)&arg0->unk40,
+                func_09AEC6A0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), *(s16 *)&arg0->unk40,
                                          flags | 0x18 | (arg0->unk36 & 7) | 0x20, layer);
             } else {
-                func_09AEC6A0_lobby_task(D_09B22D70_lobby_task->unkA888, *(s16 *)&arg0->unk40, flags | 0x10, layer);
+                func_09AEC6A0_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), *(s16 *)&arg0->unk40, flags | 0x10, layer);
             }
             break;
         case 5: {

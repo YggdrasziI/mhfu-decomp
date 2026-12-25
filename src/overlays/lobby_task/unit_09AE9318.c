@@ -1,6 +1,7 @@
 /* unit_09AE9318: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9318_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -17,12 +18,12 @@ extern u16 D_08A62C6C;
 
 extern s32 func_0881C45C(Unk089CBBEC *, u8 *, u16, u8);
 
-static inline u16 page_key(char *self, u16 btn, u8 mode) {
+static inline u16 page_key(Unk09B22D70_A888 *self, u16 btn, u8 mode) {
     u16 out = 0;
     u16 held = D_08A62C68;
     u16 trig = D_08A62C6C;
 
-    if (*(u8 *)(self + 0x60) == 0) {
+    if (self->unk60 == 0) {
         held = trig = 0;
     }
     switch (mode) {
@@ -49,6 +50,6 @@ static inline u16 page_key(char *self, u16 btn, u8 mode) {
 }
 
 /* Page change with L and R, alone or with the modifier. */
-void func_09AE9318_lobby_task(char *self, u8 *cur, u16 btn, u8 max, u8 mode) {
+void func_09AE9318_lobby_task(Unk09B22D70_A888 *self, u8 *cur, u16 btn, u8 max, u8 mode) {
     func_0881C45C(D_089CBBEC, cur, page_key(self, btn, mode), max);
 }

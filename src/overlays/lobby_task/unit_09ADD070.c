@@ -1,6 +1,7 @@
 /* unit_09ADD070: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ADD070_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -23,31 +24,6 @@ typedef struct ItemData {
     u16 unk16;
 } ItemData;
 
-typedef struct Menu {
-    char pad0[0x30];
-    s32 flags;
-    char pad34[5];
-    u8 unk39;
-    u8 unk3A;
-    char pad3B[5];
-    u16 unk40;
-    char pad42[4];
-    u8 cursor;
-    u8 unk47;
-    char pad48[0xF];
-    u8 unk57;
-    s16 count;
-    char pad5A[2];
-    s8 result;
-    u8 unk5D;
-    u8 unk5E;
-    u8 unk5F;
-    char pad60[0x26];
-    u16 id;
-    char pad88[0x18];
-    u8 unkA0;
-} Menu;
-
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC438 *D_089CC438;
 extern ItemData D_0899D198[];
@@ -63,15 +39,15 @@ extern s32 func_0885C498(Unk08A62C50 *, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088D893C(char *);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09AE6F28_lobby_task(Menu *, u16, u8);
-extern void func_09AE7AA8_lobby_task(Menu *, u16 *, u16, s8);
-extern u8 func_09AE7F08_lobby_task(Menu *, Unk089CC438_390 *);
-extern void func_09AE7F70_lobby_task(Menu *, u16, u8);
+extern void func_09AE6F28_lobby_task(Unk09B22D70_A888 *, u16, u8);
+extern void func_09AE7AA8_lobby_task(Unk09B22D70_A888 *, u16 *, u16, s8);
+extern u8 func_09AE7F08_lobby_task(Unk09B22D70_A888 *, Unk089CC438_390 *);
+extern void func_09AE7F70_lobby_task(Unk09B22D70_A888 *, u16, u8);
 
 #define SOUND(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)
 #define HELP (D_089CBBEC->unk5FC)
 
-u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
+u16 func_09ADD070_lobby_task(Unk09B22D70_A888 *arg0, u16 pad) {
     Unk089CC438_390 *e;
     u8 bad;
     Unk089CC438_4A0 *s = &D_089CC438->unk4A0;
@@ -95,7 +71,7 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                             func_088292AC(D_089CBBEC, 1);
                             func_088D893C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
                             SOUND(0, 0x13);
-                            arg0->cursor = arg0->cursor % 8;
+                            arg0->unk46 = arg0->unk46 % 8;
                         } else {
                             SOUND(0, 0x14);
                         }
@@ -114,8 +90,8 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
                 SOUND(0, 0xF);
                 break;
             }
-            func_0881C098(D_089CBBEC, &arg0->cursor, pad, 0x18);
-            e = &s->unk3F28[arg0->cursor];
+            func_0881C098(D_089CBBEC, &arg0->unk46, pad, 0x18);
+            e = &s->unk3F28[arg0->unk46];
             HELP = 0;
             if (e->unk0 != 0) {
                 if (func_0885C498(D_08A62C50, e->unk0) == 0) {
@@ -164,7 +140,7 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
             if (pad & 0x1000) {
                 if (arg0->unkA0 == 1) {
                     arg0->unk3A++;
-                    arg0->count = 1;
+                    arg0->unk58 = 1;
                     arg0->unk57 = 0;
                     arg0->unk5D = 0;
                     HELP = 0x2C;
@@ -189,33 +165,33 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
         }
         if (pad & 0x4000) {
             if (bad == 0) {
-                arg0->id = s->unk3F28[arg0->cursor].unk0;
+                arg0->unk86 = s->unk3F28[arg0->unk46].unk0;
                 if (arg0->unk3A == 0) {
-                    arg0->count = s->unk3F28[arg0->cursor].unk2;
+                    arg0->unk58 = s->unk3F28[arg0->unk46].unk2;
                 }
-                r = func_08853ABC(D_089CC438, s->unk3F28[arg0->cursor].unk0, arg0->count, 0xFFFF);
+                r = func_08853ABC(D_089CC438, s->unk3F28[arg0->unk46].unk0, arg0->unk58, 0xFFFF);
                 if (r == 0) {
-                    s->unk3F28[arg0->cursor].unk2 -= arg0->count;
-                    if (s->unk3F28[arg0->cursor].unk2 == 0) {
-                        s->unk3F28[arg0->cursor].unk0 = 0;
+                    s->unk3F28[arg0->unk46].unk2 -= arg0->unk58;
+                    if (s->unk3F28[arg0->unk46].unk2 == 0) {
+                        s->unk3F28[arg0->unk46].unk0 = 0;
                     }
-                    arg0->result = 1;
+                    arg0->unk5C = 1;
                     SOUND(1, 0x88);
                 } else {
-                    s->unk3F28[arg0->cursor].unk2 -= (s16)(arg0->count - r);
-                    arg0->result = 2;
+                    s->unk3F28[arg0->unk46].unk2 -= (s16)(arg0->unk58 - r);
+                    arg0->unk5C = 2;
                     SOUND(0, 0x15);
                 }
                 func_088D893C((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
-                HELP = arg0->result;
+                HELP = arg0->unk5C;
                 arg0->unk5D = 0;
-                arg0->flags |= 1;
+                arg0->unk30 |= 1;
                 arg0->unk39++;
-                arg0->unk40 = 0;
+                arg0->unk40[0] = 0;
                 i = func_08850EC4(D_089CC438) - 1;
                 for (b = &s->unk2F88[i]; i != 0; i--, b--) {
-                    if (b->unk0 == arg0->id) {
-                        arg0->unk40 = i;
+                    if (b->unk0 == arg0->unk86) {
+                        arg0->unk40[0] = i;
                         break;
                     }
                 }
@@ -226,8 +202,8 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
         }
         break;
     case 1:
-        func_09AE7AA8_lobby_task(arg0, &arg0->unk40, pad & 0x300, 0);
-        HELP = arg0->result;
+        func_09AE7AA8_lobby_task(arg0, &arg0->unk40[0], pad & 0x300, 0);
+        HELP = arg0->unk5C;
         arg0->unk5E++;
         if (pad & 0x6000) {
             HELP = 0;
@@ -235,8 +211,8 @@ u16 func_09ADD070_lobby_task(Menu *arg0, u16 pad) {
             arg0->unk39 = 0;
             arg0->unk5D = 0;
             arg0->unk5E = 0xFF;
-            arg0->flags &= ~1;
-            e = &s->unk3F28[arg0->cursor];
+            arg0->unk30 &= ~1;
+            e = &s->unk3F28[arg0->unk46];
             if (e->unk0 == 0 || e->unk2 < 2) {
                 arg0->unkA0 = 0;
             }

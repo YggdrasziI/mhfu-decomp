@@ -1,6 +1,7 @@
 /* unit_09AE4A80: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE4A80_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
 #include "unk_ui.h"
@@ -27,22 +28,22 @@ extern void func_0882FA24(Out *, Box *, char *, s16, s16);
 extern void func_0882F580(Unk089CBBEC *, Out *, char *, s32, s32, s32);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_09AE65F0_lobby_task(char *, s32);
-extern u8 func_09AEE278_lobby_task(char *);
-extern u8 func_09AEE2D0_lobby_task(char *);
-extern u8 func_09AEE320_lobby_task(char *, u8, u8);
-extern void func_09AE4D98_lobby_task(char *);
-extern void func_09AE5050_lobby_task(char *);
-extern void func_09AE5270_lobby_task(char *);
-extern void func_09AE5378_lobby_task(char *);
-extern void func_09AE5448_lobby_task(char *);
-extern void func_09AE5978_lobby_task(char *);
+extern void func_09AE65F0_lobby_task(Unk09B22D70_A888 *, s32);
+extern u8 func_09AEE278_lobby_task(Unk09B22D70_A888 *);
+extern u8 func_09AEE2D0_lobby_task(Unk09B22D70_A888 *);
+extern u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *, u8, u8);
+extern void func_09AE4D98_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE5050_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE5270_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE5378_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE5448_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE5978_lobby_task(Unk09B22D70_A888 *);
 
 extern void func_08891474(Unk08A631A8 *, s32, s16, char *, ...);
 
 #define TXT(id) func_09A7B790_lobby_task(D_09B22D70_lobby_task, id)
 
-void func_09AE4A80_lobby_task(char *o) {
+void func_09AE4A80_lobby_task(Unk09B22D70_A888 *o) {
     Out out;
     u8 count = func_09AEE278_lobby_task(o);
     u8 set = func_09AEE2D0_lobby_task(o);
@@ -51,10 +52,10 @@ void func_09AE4A80_lobby_task(char *o) {
     s16 y;
     s32 i;
 
-    switch (*(u8 *)(o + 0x39)) {
+    switch (o->unk39) {
     case 1:
         draw = 0;
-        switch (D_09B0ADD0_lobby_task[set][*(u8 *)(o + 0x37)]) {
+        switch (D_09B0ADD0_lobby_task[set][o->unk37]) {
         case 0:
             func_09AE4D98_lobby_task(o);
             break;
@@ -69,7 +70,7 @@ void func_09AE4A80_lobby_task(char *o) {
             break;
         case 4:
             func_09AE5448_lobby_task(o);
-            switch (*(u8 *)(o + 0x66)) {
+            switch (o->unk66) {
             case 0:
             case 1:
                 box.color = 0x80808080;
@@ -79,7 +80,7 @@ void func_09AE4A80_lobby_task(char *o) {
             break;
         case 5:
             func_09AE5978_lobby_task(o);
-            switch (*(u8 *)(o + 0x66)) {
+            switch (o->unk66) {
             case 0:
             case 1:
                 box.color = 0x80808080;
@@ -94,7 +95,7 @@ void func_09AE4A80_lobby_task(char *o) {
     case 0:
         box.n = count;
         func_0882FA24(&out, &box, 0, 0, 0);
-        func_0882F580(D_089CBBEC, &out, 0, *(u8 *)(o + 0x37), 0xFF, 1);
+        func_0882F580(D_089CBBEC, &out, 0, o->unk37, 0xFF, 1);
         y = out.y;
         for (i = 0; i < count; i++) {
             func_08890E38(D_08A631A8, 0);

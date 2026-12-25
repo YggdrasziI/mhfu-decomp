@@ -1,6 +1,7 @@
 /* unit_09AE9A20: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9A20_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_ui.h"
 #include "unk_game.h"
 
@@ -47,7 +48,7 @@ extern void func_0882F9A8(Unk089CBBEC *, Style *, char *, s32, s32, s32);
 extern void func_0882FC50(Unk089CBBEC *, char *, char *, s32);
 
 /* Empty skill window, with or without its title. */
-void func_09AE9A20_lobby_task(char *self, s32 x, s32 y, s32 untitled) {
+void func_09AE9A20_lobby_task(Unk09B22D70_A888 *self, s32 x, s32 y, s32 untitled) {
     Style st;
     char buf[0x40];
 

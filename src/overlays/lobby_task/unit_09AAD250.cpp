@@ -1,6 +1,7 @@
 /* unit_09AAD250: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAD250_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_village.h"
 #include "unk_sound.h"
 #include "unk_lobby.h"
@@ -104,7 +105,7 @@ extern void func_09AAFA88_lobby_task(char *, Vec *, s32);
 extern void func_09AAFB20_lobby_task(char *);
 extern void func_09AB07E8_lobby_task(char *, s32, s32);
 extern void func_09AB0C58_lobby_task(char *, s32);
-extern void func_09ADC998_lobby_task(char *, s32);
+extern void func_09ADC998_lobby_task(Unk09B22D70_A888 *, s32);
 extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern u8 func_09C1B868(Unk09CFB898 *);
 extern u8 func_09C1B888(Unk09CFB898 *);
@@ -425,12 +426,12 @@ void func_09AAD250_lobby_task(char *p) {
             }
             break;
         case 6:
-            func_09ADC998_lobby_task(m->unkA888, 0);
+            func_09ADC998_lobby_task((Unk09B22D70_A888 *)(&m->unkA888), 0);
             m->unk0 = 0x17;
             m->unk8 = 1;
             break;
         case 7:
-            func_09ADC998_lobby_task(m->unkA888, 1);
+            func_09ADC998_lobby_task((Unk09B22D70_A888 *)(&m->unkA888), 1);
             m->unk0 = 0x19;
             m->unk8 = 1;
             break;

@@ -1,6 +1,7 @@
 /* unit_09AE4800: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE4800_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -24,7 +25,7 @@ extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern char *func_08851528(Unk089CC438 *, u16);
 extern s32 func_0885C33C(Unk08A62C50 *, u16);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_09AE49D0_lobby_task(char *, s16, s16, s8, u16, s32);
+extern void func_09AE49D0_lobby_task(Unk09B22D70_A888 *, s16, s16, s8, u16, s32);
 
 typedef struct { u8 limit; u8 pad[23]; } Item;
 extern Item D_0899D19B[];
@@ -37,7 +38,7 @@ static inline s8 textColor(u16 count, u8 flag) {
     return count != 0xFFFF ? 0 : 10;
 }
 
-void func_09AE4800_lobby_task(char *o, s16 x, s16 y, u16 count, u16 id, u8 flag) {
+void func_09AE4800_lobby_task(Unk09B22D70_A888 *o, s16 x, s16 y, u16 count, u16 id, u8 flag) {
     s8 color;
     s32 n;
     s32 x2;

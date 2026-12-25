@@ -1,6 +1,7 @@
 /* unit_09AE9140: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9140_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_main.h"
 #include "unk_ui.h"
 #pragma optimize_for_size off
@@ -39,7 +40,7 @@ static inline float sin_vfpu(float x) {
 }
 
 /* Two bars and the blinking arrow between them. */
-void func_09AE9140_lobby_task(char *self, s16 x, s16 y, s32 arg3) {
+void func_09AE9140_lobby_task(Unk09B22D70_A888 *self, s16 x, s16 y, s32 arg3) {
     u16 t;
     f32 s;
 

@@ -1,6 +1,7 @@
 /* unit_09AEA080: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEA080_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_lobby.h"
@@ -60,11 +61,11 @@ extern char *func_0885C968(Unk08A62C54 *, u8, u16);
 extern void func_08890E38(Unk08A631A8 *, s8);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern Item *func_09AEA638_lobby_task(char *, s32, s32 *);
-extern u8 func_09AEC400_lobby_task(char *, u16 *, u16);
+extern Item *func_09AEA638_lobby_task(Unk09B22D70_A888 *, s32, s32 *);
+extern u8 func_09AEC400_lobby_task(Unk09B22D70_A888 *, u16 *, u16);
 
 /* Page of seven items of one kind, with marks on the ones in use. */
-void func_09AEA080_lobby_task(char *self, s32 kind, s32 sel, s32 count, u16 *slots, s32 flags) {
+void func_09AEA080_lobby_task(Unk09B22D70_A888 *self, s32 kind, s32 sel, s32 count, u16 *slots, s32 flags) {
     char title[0x40];
     Color col;
     s32 pos;

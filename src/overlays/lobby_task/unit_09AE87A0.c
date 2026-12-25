@@ -1,6 +1,7 @@
 /* unit_09AE87A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE87A0_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -34,7 +35,7 @@ extern s16 func_08850EC4(Unk089CC438 *);
 extern s32 func_0885EEA4(Unk08A62C54 *, char *, char *);
 
 /* Index of the first equipment equal to key, 0xFFFF when there is none. */
-u16 func_09AE87A0_lobby_task(char *self, Equip *list, Equip *key) {
+u16 func_09AE87A0_lobby_task(Unk09B22D70_A888 *self, Equip *list, Equip *key) {
     s16 n = func_08850EC4(D_089CC438);
     u16 i;
 

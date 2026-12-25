@@ -1,6 +1,7 @@
 /* unit_09AE7E30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE7E30_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -20,7 +21,7 @@ extern Unk089CC438 *D_089CC438;
 extern ItemByte D_0899D19D[];
 
 /* 1 when the item of the cell can be used here. */
-u8 func_09AE7E30_lobby_task(char *self, u16 cell) {
+u8 func_09AE7E30_lobby_task(Unk09B22D70_A888 *self, u16 cell) {
     u16 id = D_089CC438->unk4A0.unk2F88[cell].unk0;
 
     if (id == 0) {

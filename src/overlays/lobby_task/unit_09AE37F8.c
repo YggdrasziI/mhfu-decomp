@@ -1,6 +1,7 @@
 /* unit_09AE37F8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE37F8_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_text.h"
 #include "unk_ui.h"
 
@@ -17,35 +18,35 @@ extern u16 D_09B0AE1A_lobby_task[][2];
 extern void func_08890E08(Unk08A631A8 *, s8);
 extern void func_08825DA8(Unk089CBBEC *);
 extern void func_0882A9DC(Unk089CBBEC *, u16, u16, s32);
-extern void func_09AE6698_lobby_task(char *, s32);
-extern void func_09AE65F0_lobby_task(char *, s32);
-extern void func_09AE6C08_lobby_task(char *, u8, u16, s32);
-extern void func_09AE39B8_lobby_task(char *);
-extern void func_09AE3B40_lobby_task(char *);
-extern void func_09AE3D30_lobby_task(char *);
-extern void func_09AE4A80_lobby_task(char *);
-extern void func_09AE62F0_lobby_task(char *);
-extern void func_09AE6458_lobby_task(char *);
+extern void func_09AE6698_lobby_task(Unk09B22D70_A888 *, s32);
+extern void func_09AE65F0_lobby_task(Unk09B22D70_A888 *, s32);
+extern void func_09AE6C08_lobby_task(Unk09B22D70_A888 *, u8, u16, s32);
+extern void func_09AE39B8_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE3B40_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE3D30_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE4A80_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE62F0_lobby_task(Unk09B22D70_A888 *);
+extern void func_09AE6458_lobby_task(Unk09B22D70_A888 *);
 
-static inline u8 flag2(char *o) {
-    return (*(s32 *)(o + 0x30) & 2) != 0;
+static inline u8 flag2(Unk09B22D70_A888 *o) {
+    return (o->unk30 & 2) != 0;
 }
 
-void func_09AE37F8_lobby_task(char *o) {
+void func_09AE37F8_lobby_task(Unk09B22D70_A888 *o) {
     Unk089CBBEC *g = D_089CBBEC;
     s32 i;
 
     g->unk534 = 10;
     func_08890E08(D_08A631A8, 1);
     func_08825DA8(g);
-    if (*(u8 *)(o + 0x60) == 0) {
+    if (o->unk60 == 0) {
         func_09AE6698_lobby_task(o, 1);
         return;
     }
     if (D_089CBBEC->unk5E8 & 4) {
-        if (*(u8 *)(o + 0x5D) != 1) {
+        if (o->unk5D != 1) {
             func_09AE6C08_lobby_task(o, D_089CBBEC->unk5FE, D_089CBBEC->unk5FC, -1);
-            if ((*(u8 *)(o + 0x5E) & 0x1F) < 0x14) {
+            if ((o->unk5E & 0x1F) < 0x14) {
                 i = 0;
                 if (flag2(o) == 1) {
                     i = 1;
@@ -54,12 +55,12 @@ void func_09AE37F8_lobby_task(char *o) {
             }
         }
     }
-    switch (*(u8 *)(o + 0x38)) {
+    switch (o->unk38) {
     case 0:
         func_09AE65F0_lobby_task(o, 0);
         break;
     case 1:
-        switch (*(u8 *)(o + 0x36)) {
+        switch (o->unk36) {
         case 0:
             func_09AE39B8_lobby_task(o);
             break;

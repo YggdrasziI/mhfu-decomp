@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09AE99E8_lobby_task.
  */
 
+#include "unk_box.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -10,14 +12,11 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-u8 func_09AE99E8_lobby_task(char *tbl, u8 id) {
+u8 func_09AE99E8_lobby_task(Unk09B22D70_A888 *tbl, u8 id) {
     s32 i = 0;
-    char *p;
-
 loop:
-    p = tbl + i;
-    if (*(u8 *)(p + 6) == id) {
-        return *(u8 *)p;
+    if (tbl->unk6[i] == id) {
+        return tbl->unk0[i];
     }
     i++;
     if (i < 6) {

@@ -1,6 +1,7 @@
 /* unit_09AEE458: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEE458_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -30,11 +31,11 @@ typedef struct {
 } Dye;
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern u8 func_09AEE320_lobby_task(char *, u8, u8);
+extern u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *, u8, u8);
 }
 
 /* Tells whether all the pieces of kind 3 share one colour (and none has the mode 1). */
-extern "C" u8 func_09AEE458_lobby_task(char *arg0) {
+extern "C" u8 func_09AEE458_lobby_task(Unk09B22D70_A888 *arg0) {
     Rgb first;
     Dye cur;
     u8 found = 0;

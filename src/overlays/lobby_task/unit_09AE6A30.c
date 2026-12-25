@@ -1,6 +1,7 @@
 /* unit_09AE6A30: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE6A30_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_ui.h"
 
 typedef signed char s8;
@@ -27,14 +28,14 @@ extern const Rest D_09B0AFE4_lobby_task;
 
 extern void func_0882F9A8(Unk089CBBEC *, char *, char *, s32, s32, s32);
 
-void func_09AE6A30_lobby_task(char *self, u16 y) {
+void func_09AE6A30_lobby_task(Unk09B22D70_A888 *self, u16 y) {
     Style st;
 
     st.y = y;
     st.r = D_09B0AFE4_lobby_task;
     st.x = D_09B0AFE0_lobby_task;
-    if (*(u8 *)(self + 0x34) != 0) {
+    if (self->unk34 != 0) {
         *(char **)((char *)&st + 0xC) = D_09B05088_lobby_task;
     }
-    func_0882F9A8(D_089CBBEC, (char *)&st, 0, *(u8 *)(self + 0x37), 0xFF, 1);
+    func_0882F9A8(D_089CBBEC, (char *)&st, 0, self->unk37, 0xFF, 1);
 }

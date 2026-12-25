@@ -1,6 +1,7 @@
 /* unit_09AEC6A0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC6A0_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_objects.h"
@@ -97,8 +98,8 @@ extern void func_088920A8(Unk08A631A8 *, s16, s16, char *, ...);
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern u8 func_09ADF4F8_lobby_task(u16, u16, s32);
-extern u8 func_09ADF580_lobby_task(char *, u16, u16, s32);
-extern void func_09AE6C08_lobby_task(char *, u8, u16, s32);
+extern u8 func_09ADF580_lobby_task(Unk09B22D70_A888 *, u16, u16, s32);
+extern void func_09AE6C08_lobby_task(Unk09B22D70_A888 *, u8, u16, s32);
 extern void func_09AEDFA8_lobby_task(s16, s16, u16, u16, u8);
 extern void func_09AEE0D0_lobby_task(s32, u16, s8, u8);
 
@@ -116,7 +117,7 @@ extern void func_09AEE0D0_lobby_task(s32, u16, s8, u8);
 #define MARK(i, r, g, b, n) func_0882C11C(D_089CBBEC, GX(i), GY(i), G.w, G.h, r, g, b, alpha, n)
 #define MARKC(i, n) MARK(i, D_09B0B340_lobby_task, D_09B0B341_lobby_task, D_09B0B342_lobby_task, n)
 
-void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
+void func_09AEC6A0_lobby_task(Unk09B22D70_A888 *arg0, s16 idx, s32 flags, s32 layer) {
     char buf[0x30];
     u8 off;
     u16 page;
@@ -148,7 +149,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
         }
     } else {
         equip = (u8)raw;
-        list = D_09B22D70_lobby_task->unkA888 + 0xA2;
+        list = (char *)D_09B22D70_lobby_task->unkA888.unkA2;
         if (idx >= 0) {
             idx = idx % 100;
         }
@@ -193,7 +194,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
                         a = 0x50;
                     }
                 } else if (flags & 0x1000) {
-                    if (func_09ADF580_lobby_task(arg0, *(u16 *)(arg0 + 0x8A), id, mode) == 0) {
+                    if (func_09ADF580_lobby_task(arg0, arg0->unk8A, id, mode) == 0) {
                         a = 0x50;
                     }
                 }
@@ -302,7 +303,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
             n = func_08850E58(D_089CC438);
             if (n > 1) {
                 func_08891474(D_08A631A8, box->tx + D_09B0B370_lobby_task, box->ty + 2, D_09B0B378_lobby_task,
-                              *(u16 *)(arg0 + 0x42) / 100 + 1, n);
+                              arg0->unk40[1] / 100 + 1, n);
             }
         }
         func_08832B98(D_089CBBEC, 0);
@@ -386,7 +387,7 @@ void func_09AEC6A0_lobby_task(char *arg0, s16 idx, s32 flags, s32 layer) {
                 if (equip == 0) {
                     Item *q = &save->item[idx];
 
-                    func_09AE6C08_lobby_task(D_09B22D70_lobby_task->unkA888, 1, q->id + 0x18, -1);
+                    func_09AE6C08_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888), 1, q->id + 0x18, -1);
                 } else {
                     Equip *q = &save->equip[idx];
 

@@ -1,6 +1,7 @@
 /* unit_09AE9B50: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE9B50_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_game.h"
 
 typedef signed char s8;
@@ -14,7 +15,7 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 
 /* Takes off one worn piece. */
-s32 func_09AE9B50_lobby_task(char *self, s32 slot) {
+s32 func_09AE9B50_lobby_task(Unk09B22D70_A888 *self, s32 slot) {
     Unk089CC438_4A0 *g = &D_089CC438->unk4A0;
 
     switch (slot) {

@@ -1,6 +1,7 @@
 /* unit_09AEC1B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEC1B8_lobby_task.
  */
+#include "unk_box.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -18,10 +19,10 @@ typedef struct { u16 weapon; u16 armor[5]; u8 color[5][4]; } Set;
 
 extern Game *D_089CC438;
 extern s32 func_08850868(Game *, u16);
-extern s32 func_09AE9B50_lobby_task(char *, s32);
+extern s32 func_09AE9B50_lobby_task(Unk09B22D70_A888 *, s32);
 extern void *memset(void *, int, unsigned int);
 
-void func_09AEC1B8_lobby_task(char *self, Set *set) {
+void func_09AEC1B8_lobby_task(Unk09B22D70_A888 *self, Set *set) {
     s32 i;
 
     if (set->weapon != 0xFFFF) {

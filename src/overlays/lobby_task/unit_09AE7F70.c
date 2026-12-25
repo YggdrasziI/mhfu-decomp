@@ -1,6 +1,7 @@
 /* unit_09AE7F70: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE7F70_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_empty.h"
 #include "unk_sound.h"
 #include "unk_game.h"
@@ -38,7 +39,8 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 #define POUCH(i) ((Stack *)(g + 0x3F28) + (i))
 
 /* Edits the count of items to move. */
-void func_09AE7F70_lobby_task(char *self, u16 btn, u8 mode) {
+void func_09AE7F70_lobby_task(Unk09B22D70_A888 *self, u16 btn, u8 mode) {
+    char *obj = (char *)self;
     char *g = (char *)&D_089CC438->unk4A0;
     s32 max;
     s32 n;
@@ -46,62 +48,62 @@ void func_09AE7F70_lobby_task(char *self, u16 btn, u8 mode) {
 
     switch (mode) {
     case 0:
-        max = BOX(*(u16 *)(self + 0x40))->n;
-        n = D_0899D19B[POUCH(*(u8 *)(self + 0x46))->id].v - POUCH(*(u8 *)(self + 0x46))->n;
+        max = BOX(*(u16 *)(obj + 0x40))->n;
+        n = D_0899D19B[POUCH(*(u8 *)(obj + 0x46))->id].v - POUCH(*(u8 *)(obj + 0x46))->n;
         if (max > n) {
             max = n;
         }
         break;
     case 1:
-        max = D_0899D19B[BOX(*(u16 *)(self + 0x40))->id].v;
-        n = BOX(*(u16 *)(self + 0x40))->n;
+        max = D_0899D19B[BOX(*(u16 *)(obj + 0x40))->id].v;
+        n = BOX(*(u16 *)(obj + 0x40))->n;
         if (max > n) {
             max = n;
         }
         break;
     case 2:
-        max = POUCH(*(u8 *)(self + 0x46))->n;
-        n = func_0885C3DC(D_08A62C50, POUCH(*(u8 *)(self + 0x46))->id);
+        max = POUCH(*(u8 *)(obj + 0x46))->n;
+        n = func_0885C3DC(D_08A62C50, POUCH(*(u8 *)(obj + 0x46))->id);
         if (max > n) {
             max = n;
         }
         break;
     case 3:
-        max = BOX(*(u16 *)(self + 0x40))->n;
+        max = BOX(*(u16 *)(obj + 0x40))->n;
         break;
     }
-    *(u8 *)(self + 0x57) = 0;
-    cur = *(s16 *)(self + 0x58);
+    *(u8 *)(obj + 0x57) = 0;
+    cur = *(s16 *)(obj + 0x58);
     if (btn & 0x80) {
         if (cur <= 1) {
             cur = -1;
         }
-        *(s16 *)(self + 0x58) = 1;
+        *(s16 *)(obj + 0x58) = 1;
     } else if (btn & 0x20) {
         if (cur >= max) {
             cur = -1;
         }
-        *(s16 *)(self + 0x58) = max;
+        *(s16 *)(obj + 0x58) = max;
     } else if (btn & 0x10) {
         if (cur >= max) {
-            *(s16 *)(self + 0x58) = max;
+            *(s16 *)(obj + 0x58) = max;
             cur = -1;
         } else {
-            *(s16 *)(self + 0x58) = cur + 1;
+            *(s16 *)(obj + 0x58) = cur + 1;
         }
     } else if (btn & 0x40) {
         if (cur > 1) {
-            *(s16 *)(self + 0x58) = cur - 1;
+            *(s16 *)(obj + 0x58) = cur - 1;
         } else {
             cur = -1;
         }
     }
     if ((s16)cur < 0) {
         SE(0x15);
-    } else if ((s16)cur != *(s16 *)(self + 0x58)) {
+    } else if ((s16)cur != *(s16 *)(obj + 0x58)) {
         SE(0x17);
     }
-    if (*(s16 *)(self + 0x58) >= max) {
-        *(u8 *)(self + 0x57) = 1;
+    if (*(s16 *)(obj + 0x58) >= max) {
+        *(u8 *)(obj + 0x57) = 1;
     }
 }

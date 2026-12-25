@@ -1,6 +1,7 @@
 /* unit_09AEA800: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AEA800_lobby_task.
  */
+#include "unk_box.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -24,7 +25,7 @@ extern Unk089CC438 *D_089CC438;
     }
 
 /* Exchange two box slots in the worn equipment and in the 20 saved sets. */
-void func_09AEA800_lobby_task(char *self, u16 a, u16 b) {
+void func_09AEA800_lobby_task(Unk09B22D70_A888 *self, u16 a, u16 b) {
     Unk089CC438_4A0 *box = &D_089CC438->unk4A0;
     Unk089CC438_47D4 *set;
     u32 i;

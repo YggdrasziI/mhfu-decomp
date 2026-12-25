@@ -1,6 +1,7 @@
 #ifndef UNK_LOBBY_H
 #define UNK_LOBBY_H
 
+#include "unk_box.h"
 #include "unk_shop.h"
 
 /* Object of D_09B22D70, the menus and the dialogues of lobby_task. It is a static object at
@@ -60,7 +61,7 @@ typedef struct Unk09B22D70 {
     /* 0x40 */ Unk09B23698 unk40; /* D_09B23698 */
     /* 0x9E5C */ Unk09B23820 unk9E5C; /* D_09B23820 */
     /* 0xA780 */ char unkA780[0x108]; /* D_09B23928 */
-    /* 0xA888 */ char unkA888[0x2F84]; /* no pointer to it is kept; see func_09A7C7D0_lobby_task */
+    /* 0xA888 */ Unk09B22D70_A888 unkA888; /* no pointer to it is kept; see func_09A7C7D0_lobby_task */
     /* 0xD80C */ char unkD80C[0x27C]; /* D_09B23B20 */
     /* 0xDA88 */ char unkDA88[0x58]; /* D_09B0FFA0 */
     /* 0xDAE0 */ char unkDAE0[0x5030]; /* D_09B0FF98 */

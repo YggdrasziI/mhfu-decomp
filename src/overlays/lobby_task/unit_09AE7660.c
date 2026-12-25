@@ -1,7 +1,7 @@
 /* unit_09AE7660: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AE7660_lobby_task.
  */
-
+#include "unk_box.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -23,7 +23,7 @@ typedef struct Item {
 
 extern Item D_0899D19B[];
 
-u16 func_09AE7660_lobby_task(char *self, Slot *slots, u16 id, u16 num, u32 count) {
+u16 func_09AE7660_lobby_task(Unk09B22D70_A888 *self, Slot *slots, u16 id, u16 num, u32 count) {
     u32 max;
     u32 i;
     u32 room;
