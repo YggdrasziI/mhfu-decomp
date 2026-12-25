@@ -161,7 +161,7 @@ Unk08A631A0 *func_08897ED8(Unk08A631A0 *arg0, s16 arg1) {
                 D_089CC434 = 0;
             }
         }
-        temp_v0_14 = arg0->unk941DC;
+        temp_v0_14 = (char *) &arg0->unk941DC;
         if ((temp_v0_14 != 0) && (temp_v0_14 != 0)) {
             D_08A62C64 = 0;
         }

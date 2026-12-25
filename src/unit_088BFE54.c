@@ -2,13 +2,14 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_pad.h"
 #include "unk_main.h"
 #include "unk_save.h"
 
 typedef signed char s8;
 typedef int s32;
 
-extern char *D_08A62C64;
+extern Unk08A62C64 *D_08A62C64;
 extern Unk08A631A0 *D_08A631A0;
 extern int memset(void *, s32, s32);
 extern s32 func_088903BC(Unk08A631A0 *);
@@ -28,5 +29,5 @@ void func_088BFE54(Unk09A44C60 *arg0, s32 arg1) {
     arg0->unk688.options = 0;
     sceUtilityMsgDialogInitStart((char *)&arg0->unk688);
     arg0->unk971 = 1;
-    *(s8 *)(D_08A62C64 + 0x17) = 1;
+    D_08A62C64->unk17 = 1;
 }

@@ -15,6 +15,7 @@
  * it; the group byte is kept as an `s32`. Field and helper names are
  * hypotheses read from the code.
  */
+#include "unk_pad.h"
 #include "unk_draw.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -79,22 +80,22 @@ extern "C" {
 extern s32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 extern char D_09CE9640_game_sub[];
 extern char D_09CE9668_game_sub[];
 extern char D_09CE9790_game_sub[];
 extern char D_09CE9820_game_sub[];
 
-void func_08860A78(s32, Model *);
-void func_08860EC0(s32, Model *);
+void func_08860A78(Unk08A62C58 *, Model *);
+void func_08860EC0(Unk08A62C58 *, Model *);
 void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 void func_08860648(Bone *);
 void func_08862BB8(Part *, u16, u8);
 void func_0884CDE4(Unk089CBFFC *, Mtx *);
 void func_0886477C(Part *, Mdl *, char *, s32);
-void func_08860C54(s32);
-void func_08861184(s32, s8);
+void func_08860C54(Unk08A62C58 *);
+void func_08861184(Unk08A62C58 *, s8);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

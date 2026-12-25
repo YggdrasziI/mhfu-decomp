@@ -2,12 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09A74D78_game_task.
  */
+#include "unk_pad.h"
 
 typedef int s32;
 
-extern char *D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 
-extern void func_08860CB0(char *, char *, char *, s32);
+extern void func_08860CB0(char *, Unk08A62C58 *, char *, s32);
 
 void func_09A74D78_game_task(char *arg0) {
     char buf[4];

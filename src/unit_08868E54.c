@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 
@@ -15,7 +16,7 @@ typedef short s16;
 typedef int s32;
 
 extern Unk089CC01C *D_089CC01C;
-extern char *D_08A62C64;
+extern Unk08A62C64 *D_08A62C64;
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 
 void func_08868E54(Unk08A62C60 *arg0) {
@@ -49,6 +50,6 @@ void func_08868E54(Unk08A62C60 *arg0) {
     case 2:
         break;
     }
-    D_08A62C64[0x17] = 0;
+    ((char *)D_08A62C64)[0x17] = 0;
     arg0->unk74 = 0;
 }

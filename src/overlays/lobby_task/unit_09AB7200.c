@@ -1,6 +1,8 @@
 /* unit_09AB7200: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB7200_lobby_task.
  */
+#include "unk_pad.h"
+
 /* Scrolls the view offset at +0x1100/+0x1104 with the analog stick, clamped to
  * the range of the current kind (+0x10F0); +0x10FD is the double zoom. */
 
@@ -15,7 +17,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 extern s32 D_08A62C6C;
-extern s8 *D_08A62C64;
+extern Unk08A62C64 *D_08A62C64;
 extern f32 D_09B07CD0_lobby_task[][16];
 extern f32 D_09B07CD4_lobby_task[][16];
 extern f32 D_09B07CD8_lobby_task[][16];
@@ -47,8 +49,8 @@ void func_09AB7200_lobby_task(char *o) {
         } else {
             zoom = 1.0f;
         }
-        x = D_08A62C64[2];
-        y = D_08A62C64[4];
+        x = ((s8 *)D_08A62C64)[2];
+        y = ((s8 *)D_08A62C64)[4];
         x = dead_zone(x);
         y = dead_zone(y);
         if (x < 0) {

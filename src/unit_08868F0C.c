@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
+#include "unk_pad.h"
 
 typedef signed char s8;
 typedef int s32;
@@ -9,12 +10,12 @@ typedef int s32;
 extern int sceCtrlSetSamplingCycle(s32);
 extern int sceCtrlSetSamplingMode(s32);
 
-void func_08868F0C(char *arg0) {
+void func_08868F0C(Unk08A62C64 *arg0) {
     sceCtrlSetSamplingCycle(0);
     sceCtrlSetSamplingMode(1);
-    *(s32 *)(arg0 + 0x10) = 0;
-    *(s8 *)(arg0 + 0x14) = 0;
-    *(s8 *)(arg0 + 0x15) = 0;
-    *(s8 *)(arg0 + 0x16) = 0;
-    *(s8 *)(arg0 + 0x17) = 0;
+    arg0->unk10 = 0;
+    arg0->unk14 = 0;
+    arg0->unk15 = 0;
+    arg0->unk16 = 0;
+    arg0->unk17 = 0;
 }

@@ -1,6 +1,7 @@
 /* unit_09A664D0: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A664D0_edit_task.
  */
+#include "unk_pad.h"
 #include "unk_draw.h"
 
 /* Draws a model part: GE state, then the two groups of the shape selected at
@@ -19,15 +20,15 @@ typedef struct Mat {
     u8 unk0[16];
 } Mat;
 
-extern s32 D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 extern u32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern u8 *D_089B65DC[];
 
-extern void func_08860A78(s32, char *);
-extern void func_08860EC0(s32, char *);
-extern void func_08860C54(s32);
-extern void func_08861184(s32, s8);
+extern void func_08860A78(Unk08A62C58 *, char *);
+extern void func_08860EC0(Unk08A62C58 *, char *);
+extern void func_08860C54(Unk08A62C58 *);
+extern void func_08861184(Unk08A62C58 *, s8);
 extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_0886477C(char *, char *, char *, s32);
 extern u8 *func_08862768(char *, s32, s32);

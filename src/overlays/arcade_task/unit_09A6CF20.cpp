@@ -1,6 +1,7 @@
 /* unit_09A6CF20: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6CF20_arcade_task.
  */
+#include "unk_pad.h"
 #include "unk_player.h"
 #include "unk_camera.h"
 
@@ -32,7 +33,7 @@ struct Obj {
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CBBE4 *D_089CBBE4;
-extern char *D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 
 extern UnkObj_A *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_088DB068(Unk09A4F0C4 *);
@@ -40,7 +41,7 @@ extern void func_088DB0A0(Unk09A4F0C4 *);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB39C(Unk09A4F0C4 *);
 extern void func_08815964(char *);
-extern void func_088607F8(char *);
+extern void func_088607F8(Unk08A62C58 *);
 }
 
 extern "C" void func_09A6CF20_arcade_task(char *arg0) {

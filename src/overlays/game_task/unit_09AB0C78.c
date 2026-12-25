@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB0C78_game_task.
  */
+#include "unk_pad.h"
 #include "unk_draw.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -16,17 +17,17 @@ typedef float f32;
 extern s32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 
 extern u8 func_08862748(s32, s32);
 extern u8 *func_08862768(s32, s32, s32);
 extern u8 func_08864408(char *, s32, f32);
-extern void func_08860A78(s32, char *);
-extern void func_08860EC0(s32, char *);
+extern void func_08860A78(Unk08A62C58 *, char *);
+extern void func_08860EC0(Unk08A62C58 *, char *);
 extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_0886477C(char *, char *, char *, s32);
-extern void func_08860C54(s32);
-extern void func_08861184(s32, signed char);
+extern void func_08860C54(Unk08A62C58 *);
+extern void func_08861184(Unk08A62C58 *, signed char);
 
 /* func_09AB0C78_game_task (game_task.ovl, ULES01213)
  *

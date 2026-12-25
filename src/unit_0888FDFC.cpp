@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_heap.h"
 #include "unk_draw.h"
@@ -25,7 +26,7 @@ extern Unk089CBBE0 *D_089CBBE0;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk08A62C40 *D_08A62C40;
-extern char *D_08A62C64;
+extern Unk08A62C64 *D_08A62C64;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk09A0B540 *D_09A0B540;
 extern Unk09A4F0D0 *D_09A4F0D0;
@@ -46,7 +47,7 @@ extern void func_08890430(Unk08A631A0 *);
 extern void func_08890020(void);
 extern void func_08811C84(Unk089CBBE0 *);
 extern void func_08858FF4(Unk08A62C40 *);
-extern void func_08868F0C(char *);
+extern void func_08868F0C(Unk08A62C64 *);
 extern void func_08898590(Unk09A0B540 *, s32);
 extern void func_088DD838(Unk09A4F0D0 *);
 extern void func_08859174(Unk08A62C40 *);

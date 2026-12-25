@@ -8,6 +8,7 @@
  *
  * C++: virtual calls and bool conversion.
  */
+#include "unk_pad.h"
 
 typedef int s32;
 
@@ -16,12 +17,12 @@ typedef struct VObj { virtual void vfunc_08(); virtual void vfunc_0C(); virtual 
 extern "C" {
 
 extern s32 *D_089CC000;
-extern s32 D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 
-extern void func_08860B24(s32, char *);
-extern void func_08860C54(s32);
-extern void func_08860EC0(s32, char *);
-extern void func_08861184(s32, signed char);
+extern void func_08860B24(Unk08A62C58 *, char *);
+extern void func_08860C54(Unk08A62C58 *);
+extern void func_08860EC0(Unk08A62C58 *, char *);
+extern void func_08861184(Unk08A62C58 *, signed char);
 
 void func_088DD26C(char *arg0) {
     func_08860B24(D_08A62C58, arg0);

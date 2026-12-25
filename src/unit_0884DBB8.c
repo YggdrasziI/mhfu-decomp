@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_pad.h"
 #include "unk_save.h"
 
 /* func_0884DBB8: 0x0884DBB8-0x0884DE34 (ULES01213)
@@ -19,7 +20,7 @@ typedef unsigned short u16;
 
 extern Unk09A44C60 *D_09A44C60;
 extern char *D_089CC438;
-extern char *D_08A62C64;
+extern Unk08A62C64 *D_08A62C64;
 extern char D_089CC020[];
 extern char D_0899A170[];
 
@@ -66,7 +67,7 @@ void func_0884DBB8(char *arg0) {
                     sprintf(D_089CC020, func_08851680(p, msg), D_0899A170);
                 }
                 func_088BFEF8(D_09A44C60, D_089CC020);
-                *(u8 *)(D_08A62C64 + 0x17) = 1;
+                D_08A62C64->unk17 = 1;
                 (*(s32 *)(arg0 + 0x2FBE4))++;
             }
         }
@@ -75,7 +76,7 @@ void func_0884DBB8(char *arg0) {
         if (D_09A44C60->unk971 == 0) {
             *(s32 *)(arg0 + 0x2FBE4) = 0;
             *(s32 *)(arg0 + 0x2FBE0) = 0;
-            *(u8 *)(D_08A62C64 + 0x17) = 0;
+            D_08A62C64->unk17 = 0;
         }
         break;
     }

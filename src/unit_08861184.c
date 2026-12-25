@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_pad.h"
 #include "unk_camera.h"
 
 /* func_08861184: writes three groups of GE words (light position through
@@ -41,7 +42,7 @@ static inline void xform(Vec *out, float *m, float *v) {
     }
 }
 
-void func_08861184(char *arg0, s8 arg1) {
+void func_08861184(Unk08A62C58 *arg0, s8 arg1) {
     char *base;
     s32 i;
     u32 k;
@@ -49,7 +50,7 @@ void func_08861184(char *arg0, s8 arg1) {
     Vec v;
     Color col;
 
-    base = arg0 + arg1 * 160 + 0x10;
+    base = (char *)&arg0->unk10[arg1];
     i = 0;
     do {
         k = i * 3;

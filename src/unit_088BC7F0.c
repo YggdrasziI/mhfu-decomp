@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_pad.h"
 #include "unk_text.h"
 #include "unk_player.h"
 #include "unk_sound.h"
@@ -41,7 +42,7 @@ extern Names2 D_089B4B10;
 extern Unk089CC438 *D_089CC438;
 extern char *D_089CC434;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A62C64;
+extern Unk08A62C64 *D_08A62C64;
 extern s32 D_08A62C6C;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A631A0 *D_08A631A0;
@@ -247,9 +248,9 @@ s32 func_088BC7F0(Unk09A44C60 *p) {
             func_088C05FC(p, &p->unk94C->unk1000[p->unk8].unk0, 0);
         } else {
             func_08832C60(D_089CBBEC, 0);
-            if (*(s8 *)(D_08A62C64 + 2) < -0x50) {
+            if (*(s8 *)&D_08A62C64->unk2 < -0x50) {
                 p->unk9A0 -= 0x400;
-            } else if (*(s8 *)(D_08A62C64 + 2) > 0x50) {
+            } else if (*(s8 *)&D_08A62C64->unk2 > 0x50) {
                 p->unk9A0 += 0x400;
             }
             func_088C1178(p, (s16)p->unk8);
@@ -267,9 +268,9 @@ s32 func_088BC7F0(Unk09A44C60 *p) {
             func_088C05FC(p, &p->unk94C->unk1000[p->unk8].unk0, 0);
         } else {
             func_08832C60(D_089CBBEC, 0);
-            if (*(s8 *)(D_08A62C64 + 2) < -0x50) {
+            if (*(s8 *)&D_08A62C64->unk2 < -0x50) {
                 p->unk9A0 -= 0x400;
-            } else if (*(s8 *)(D_08A62C64 + 2) > 0x50) {
+            } else if (*(s8 *)&D_08A62C64->unk2 > 0x50) {
                 p->unk9A0 += 0x400;
             }
             func_088C1178(p, (s16)p->unk8);

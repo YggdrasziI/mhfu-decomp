@@ -2,18 +2,19 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_pad.h"
 
 typedef short s16;
 typedef int s32;
 
-extern void func_08860848(char *, char *, s16, unsigned short);
+extern void func_08860848(Unk08A62C58 *, char *, s16, unsigned short);
 
-void func_08860A78(char *arg0, char *arg1) {
+void func_08860A78(Unk08A62C58 *arg0, char *arg1) {
     s32 i;
     char *p;
     s32 off;
 
-    p = arg0 + 0xB0;
+    p = (char *)&arg0->unk10[1];
     i = 0;
     off = 0;
     do {

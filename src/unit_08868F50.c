@@ -5,6 +5,8 @@
 
 /* func_08868F50: reads the pad, derives stick angle and magnitude. */
 
+#include "unk_pad.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -21,20 +23,6 @@ typedef struct {
     u8 ly;
     u8 rsrv[6];
 } Pad;
-
-typedef struct {
-    u16 buttons;  /* 0x00 */
-    s16 lx;       /* 0x02 */
-    s16 ly;       /* 0x04 */
-    s16 mag;      /* 0x06 */
-    s16 angle;    /* 0x08 */
-    f32 angf;     /* 0x0C */
-    u32 prev;     /* 0x10 */
-    u8 cnt;       /* 0x14 */
-    u8 f15;       /* 0x15 */
-    u8 f16;       /* 0x16 */
-    u8 f17;       /* 0x17 */
-} Stick;
 
 extern int sceCtrlReadBufferPositive(Pad *, s32);
 extern void memset(void *, s32, s32);
@@ -155,7 +143,7 @@ static inline float atan2_vfpu(float y, float x) {
     return r;
 }
 
-void func_08868F50(Stick *s) {
+void func_08868F50(Unk08A62C64 *s) {
     Pad pad;
     s32 n;
     s32 lx, ly;
@@ -168,31 +156,31 @@ void func_08868F50(Stick *s) {
     n = sceCtrlReadBufferPositive(&pad, 1);
     if (n > 0) {
         if (pad.buttons & 0x10000) {
-            s->f16 = 1;
+            s->unk16 = 1;
         } else {
-            s->f16 = 0;
+            s->unk16 = 0;
         }
         if (pad.buttons & 0x20000) {
-            s->f15 = 1;
+            s->unk15 = 1;
         } else {
-            s->f15 = 0;
+            s->unk15 = 0;
         }
     }
-    if (s->f17 == 1 || s->f15 == 1 || n <= 0) {
+    if (s->unk17 == 1 || s->unk15 == 1 || n <= 0) {
         memset(s, 0, 0x10);
     } else {
-        s->buttons = pad.buttons;
-        s->lx = pad.lx - 0x80;
-        if (s->lx < -0x7F) {
-            s->lx = -0x7F;
+        s->unk0 = pad.buttons;
+        s->unk2 = pad.lx - 0x80;
+        if (s->unk2 < -0x7F) {
+            s->unk2 = -0x7F;
         }
-        s->ly = pad.ly - 0x80;
-        if (s->ly < -0x7F) {
-            s->ly = -0x7F;
+        s->unk4 = pad.ly - 0x80;
+        if (s->unk4 < -0x7F) {
+            s->unk4 = -0x7F;
         }
     }
-    lx = s->lx;
-    ly = s->ly;
+    lx = s->unk2;
+    ly = s->unk4;
     if ((lx | ly) == 0) {
         f = 0.0f;
     } else {
@@ -201,13 +189,13 @@ void func_08868F50(Stick *s) {
             f += 6.2831855f;
         }
     }
-    s->angf = f;
-    s->angle = 360.0f * (s->angf / 6.2831855f);
-    a = s->lx;
+    s->unkC = f;
+    s->unk8 = 360.0f * (s->unkC / 6.2831855f);
+    a = s->unk2;
     if (a < 0) {
         a = -a;
     }
-    b = s->ly;
+    b = s->unk4;
     if (b < 0) {
         b = -b;
     }
@@ -217,37 +205,37 @@ void func_08868F50(Stick *s) {
         a = t ^ b;
     }
     m = b + (b >> 1);
-    s->mag = (m >> 6) + ((m >> 2) + (a - (a >> 5) - (a >> 7)));
-    if (s->mag > 0x7F) {
-        s->mag = 0x7F;
+    s->unk6 = (m >> 6) + ((m >> 2) + (a - (a >> 5) - (a >> 7)));
+    if (s->unk6 > 0x7F) {
+        s->unk6 = 0x7F;
     }
     if (pad.lx < 0x40 || pad.lx >= 0xC1 || pad.ly < 0x40 || pad.ly > 0xC0) {
-        v = D_089A607C[(u32)(s->angle / 22.5f)];
+        v = D_089A607C[(u32)(s->unk8 / 22.5f)];
     } else {
-        s->lx = 0;
-        s->ly = 0;
-        s->angf = 0.0f;
-        s->angle = 0;
-        s->mag = 0;
+        s->unk2 = 0;
+        s->unk4 = 0;
+        s->unkC = 0.0f;
+        s->unk8 = 0;
+        s->unk6 = 0;
         v = 0;
     }
-    s->prev = D_08A62C68;
-    cur = s->buttons | (v << 16);
+    s->unk10 = D_08A62C68;
+    cur = s->unk0 | (v << 16);
     D_08A62C68 = cur;
-    prev = s->prev;
+    prev = s->unk10;
     D_08A62C6C = ~prev & cur;
     D_08A62C70 = ~cur & prev;
     D_08A62C74 = 0;
     if (prev == cur) {
-        s->cnt++;
-        if (s->cnt > 0xC) {
-            s->cnt = 0xA;
+        s->unk14++;
+        if (s->unk14 > 0xC) {
+            s->unk14 = 0xA;
             D_08A62C74 = D_08A62C68;
         }
     } else {
         D_08A62C74 = D_08A62C6C;
-        s->cnt = 0;
+        s->unk14 = 0;
     }
-    D_08A62C78 = (s->angle << 16) / 360;
-    D_08A62C7A = s->mag;
+    D_08A62C78 = (s->unk8 << 16) / 360;
+    D_08A62C7A = s->unk6;
 }

@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_pad.h"
 #include "unk_stage.h"
 
 /* func_08860848: copies three vectors for an entry, from the live table or
@@ -23,10 +24,10 @@ extern f32 D_089A5BE4[];
 extern f32 D_089A5BE8[];
 extern f32 D_089A5BEC[];
 
-void func_08860848(char *arg0, f32 *out, s16 idx, u16 mode) {
+void func_08860848(Unk08A62C58 *arg0, f32 *out, s16 idx, u16 mode) {
     Unk09A4F060_0 *p;
 
-    if (*(u16 *)(arg0 + 0x15C) != 0) {
+    if (arg0->unk15C != 0) {
         p = D_09A4F060->unk0;
         switch (mode) {
         case 0:

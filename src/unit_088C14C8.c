@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 2 small functions between code still in assembly.
  */
+#include "unk_pad.h"
 #include "unk_main.h"
 #include "unk_save.h"
 
@@ -13,7 +14,7 @@ extern char D_089B4DC4;
 extern char D_089B4DC8;
 extern char D_089B4ED0;
 extern char D_089B4EDC;
-extern char *D_08A62C64;
+extern Unk08A62C64 *D_08A62C64;
 extern Unk08A631A0 *D_08A631A0;
 extern int memset(void *, s32, s32);
 extern int strcpy(char *, char *);
@@ -78,7 +79,7 @@ void func_088C14C8(Unk09A44C60 *arg0, s32 arg1) {
     arg0->unk18.secureVersion = 3;
     sceUtilitySavedataInitStart((char *)&arg0->unk18);
     arg0->unk970 = 1;
-    *(u8 *)(D_08A62C64 + 0x17) = 1;
+    D_08A62C64->unk17 = 1;
 }
 
 void func_088C1694(Unk09A44C60 *arg0, s32 arg1) {
@@ -131,5 +132,5 @@ void func_088C1694(Unk09A44C60 *arg0, s32 arg1) {
     arg0->unk18.secureVersion = 0;
     sceUtilitySavedataInitStart((char *)&arg0->unk18);
     arg0->unk970 = 1;
-    *(u8 *)(D_08A62C64 + 0x17) = 1;
+    D_08A62C64->unk17 = 1;
 }

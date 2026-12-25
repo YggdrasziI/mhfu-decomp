@@ -11,6 +11,7 @@
  * over the material ids are unrolled by 8. The identity matrix is a VFPU
  * `asm` block (notes/COMPILER.md, "VFPU in asm blocks").
  */
+#include "unk_pad.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -52,16 +53,16 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 *D_089CC000;
-extern s32 D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 extern Tbl18 D_089B7B38[];
 extern s32 D_089B7E54[];
 
 extern s32 func_08851C3C(Unk089CC438 *, s32, s32);
 extern s32 func_08856D14(Unk089CC438 *, u8);
-extern void func_08860B24(s32, char *);
-extern void func_08860C54(s32);
-extern void func_08860EC0(s32, char *);
-extern void func_08861184(s32, s8);
+extern void func_08860B24(Unk08A62C58 *, char *);
+extern void func_08860C54(Unk08A62C58 *);
+extern void func_08860EC0(Unk08A62C58 *, char *);
+extern void func_08861184(Unk08A62C58 *, s8);
 extern u8 func_08862748(s32, s32);
 extern u8 *func_08862768(s32, s32, s32);
 extern void func_088646F0(Part *, char *, char *, char *);

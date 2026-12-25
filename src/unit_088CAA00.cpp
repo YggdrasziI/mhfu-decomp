@@ -9,6 +9,7 @@
  * runs the two optional parts (func_088C7914, func_088C7CDC), then writes
  * three GE commands.
  */
+#include "unk_pad.h"
 #include "unk_stage.h"
 #include "unk_game.h"
 
@@ -19,11 +20,11 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern s32 *D_089CC000;
-extern s32 D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 extern void func_088C7914(Unk09A4F060_0 *);
 extern void func_088C7CDC(Unk09A4F060_0 *);
-extern void func_08860C54(s32);
-extern void func_08861184(s32, signed char);
+extern void func_08860C54(Unk08A62C58 *);
+extern void func_08861184(Unk08A62C58 *, signed char);
 
 static inline void mtx_identity(float *m) {
     asm {

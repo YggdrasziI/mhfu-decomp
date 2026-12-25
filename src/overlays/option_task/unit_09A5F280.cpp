@@ -1,6 +1,7 @@
 /* unit_09A5F280: 0x09A5F280-0x09A5FB60, overlay option_task.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F280_option_task.
  */
+#include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_text.h"
 #include "unk_sound.h"
@@ -28,7 +29,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62C64;
+extern Unk08A62C64 *D_08A62C64;
 extern s32 D_08A62C6C;
 extern s32 D_08A62C74;
 extern Unk08A631A0 *D_08A631A0;
@@ -150,7 +151,7 @@ void func_09A5F280_option_task(char *arg0) {
             sprintf(D_09A60D80_option_task, func_08851680(D_089CC438, title), D_09A60C00_option_task);
         }
         func_088BFEF8(D_09A44C60, D_09A60D80_option_task);
-        *(u8 *)(D_08A62C64 + 0x17) = 1;
+        D_08A62C64->unk17 = 1;
         D_089CC438->unk6ADDE = 0;
         *(s32 *)(arg0 + 0x1C) = 3;
         break;
@@ -158,7 +159,7 @@ void func_09A5F280_option_task(char *arg0) {
         if (D_09A44C60->unk971 != 0) {
             break;
         }
-        *(u8 *)(D_08A62C64 + 0x17) = 0;
+        D_08A62C64->unk17 = 0;
         *(s32 *)(arg0 + 0x1C) = 4;
         func_088BA860(D_09A44C60);
         break;

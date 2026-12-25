@@ -1,6 +1,7 @@
 /* unit_09AB83B0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AB83B0_lobby_task.
  */
+#include "unk_pad.h"
 #include "unk_draw.h"
 #pragma optimize_for_size off
 
@@ -19,13 +20,13 @@ extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 
 extern void func_0884CDE4(Unk089CBFFC *, char *);
-extern void func_08860A78(s32, char *);
-extern void func_08860C54(s32);
-extern void func_08860EC0(s32, char *);
-extern void func_08861184(s32, s8);
+extern void func_08860A78(Unk08A62C58 *, char *);
+extern void func_08860C54(Unk08A62C58 *);
+extern void func_08860EC0(Unk08A62C58 *, char *);
+extern void func_08861184(Unk08A62C58 *, s8);
 extern u8 func_08862748(char *, s32);
 extern u8 *func_08862768(char *, s32, s32);
 extern void func_088641C0(char *);

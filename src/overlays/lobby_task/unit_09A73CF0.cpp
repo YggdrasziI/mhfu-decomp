@@ -1,6 +1,7 @@
 /* unit_09A73CF0: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A73CF0_lobby_task.
  */
+#include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
@@ -36,7 +37,7 @@ extern Unk089CC01C *D_089CC01C;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 extern Unk09D19760 *D_09D19760;
 extern char *D_09CFB898;
 extern s32 D_09CFBBC8;
@@ -56,7 +57,7 @@ extern void func_08812BD0(Unk089CBBE4 *);
 extern void func_08813560(Unk089CBBE4 *, s8, UnkObj_A *, s8);
 extern void func_08813DAC(Unk089CBBE4 *);
 extern void func_08834304(Unk089CBBEC *);
-extern void func_088607F8(char *);
+extern void func_088607F8(Unk08A62C58 *);
 extern void func_088C3364(Unk09A4F060 *);
 extern void func_088C33E8(Unk09A4F060 *);
 extern void func_088C349C(Unk09A4F060 *);

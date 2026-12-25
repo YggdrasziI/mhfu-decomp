@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_pad.h"
 
 /* func_08860B24 */
 
@@ -24,9 +25,9 @@ typedef struct {
 } Entry;
 
 extern Vec4 D_089A5C14[];
-extern void func_08860848(char *, Vec3 *, s16, u16);
+extern void func_08860848(Unk08A62C58 *, Vec3 *, s16, u16);
 
-void func_08860B24(char *arg0, char *arg1) {
+void func_08860B24(Unk08A62C58 *arg0, char *arg1) {
     s32 i;
     Entry *e;
     Vec4 *src;
@@ -34,13 +35,13 @@ void func_08860B24(char *arg0, char *arg1) {
     char *q;
     Vec3 *dst;
 
-    e = (Entry *)(arg0 + 0xB0);
+    e = (Entry *)&arg0->unk10[1];
     i = 0;
     src = D_089A5C14;
     off = 0;
     for (; i < 3; i++, e++, src++, off += 0x10) {
         dst = &e->v;
-        switch (*(u16 *)(arg0 + 0x15C)) {
+        switch (arg0->unk15C) {
         case 0xC:
         case 0xE:
         case 0x1C:

@@ -4,6 +4,7 @@
  * 0x80110322 branch with a goto: an `||` of the two consecutive codes becomes
  * a range check (`addu; sltiu 2`).
  */
+#include "unk_pad.h"
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_ui.h"
@@ -23,7 +24,7 @@ extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A44C60 *D_09A44C60;
 extern Unk08A62D8C *D_08A62D8C;
-extern char *D_08A62C64;
+extern Unk08A62C64 *D_08A62C64;
 extern char D_089CBBF0[];
 extern char D_0893B398;
 
@@ -138,7 +139,7 @@ s32 func_08839B30(Unk089CBBEC *arg0, s32 arg1) {
             sprintf(D_089CBBF0, func_08851680(D_089CC438, msg), &D_0893B398);
         }
         func_088BFEF8(D_09A44C60, D_089CBBF0);
-        *(u8 *)(D_08A62C64 + 0x17) = 1;
+        D_08A62C64->unk17 = 1;
         arg0->unk609 = 0;
         D_089CC438->unk6ADDE = 0;
         (arg0->unk121C)++;
@@ -146,7 +147,7 @@ s32 func_08839B30(Unk089CBBEC *arg0, s32 arg1) {
     }
     case 2:
         if (D_09A44C60->unk971 == 0) {
-            *(u8 *)(D_08A62C64 + 0x17) = 0;
+            D_08A62C64->unk17 = 0;
             arg0->unk121C = 0;
             func_088BA860(D_09A44C60);
         }

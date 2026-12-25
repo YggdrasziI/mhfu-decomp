@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_pad.h"
 
 /* func_08860CB0: blends a stored RGB colour toward a target vector. */
 
@@ -20,8 +21,8 @@ typedef struct Obj {
     Color colors[1];
 } Obj;
 
-void func_08860CB0(Color *out, char *arg1, Obj *arg2, s32 idx) {
-    float *v = ((Vec *)(arg1 + 0xC0))[idx].f;
+void func_08860CB0(Color *out, Unk08A62C58 *arg1, Obj *arg2, s32 idx) {
+    float *v = ((Vec *)((char *)arg1 + 0xC0))[idx].f;
     float g;
     float r;
     float b;

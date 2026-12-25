@@ -11,6 +11,7 @@
 #include "unk_draw.h"
 #include "unk_heap.h"
 #include "unk_task.h"
+#include "unk_pad.h"
 #include "unk_net.h"
 #include "unk_nodes.h"
 #include "unk_quest.h"
@@ -26,7 +27,8 @@
 typedef struct Unk08A631A0 {
     /* 0x0 */ Unk08A62C40 unk0; /* D_08A62C40 */
     /* 0x801A4 */ Unk08A8B1E8 unk801A4; /* D_08A8B1E8 */
-    /* 0x941DC */ char unk941DC[0x24]; /* D_08A62C64 */
+    /* 0x941DC */ Unk08A62C64 unk941DC; /* D_08A62C64 */
+    char pad941F4[0xC];
     /* 0x94200 */ char unk94200[0x2FC00]; /* D_089CC434 */
     /* 0xC3E00 */ Unk089CBBE0 unkC3E00; /* D_089CBBE0 */
     /* 0xC4A80 */ Unk08A62D8C unkC4A80; /* D_08A62D8C, func_08880498 */
@@ -41,7 +43,7 @@ typedef struct Unk08A631A0 {
     /* 0xF0AB48 */ Unk09A0B544 unkF0AB48; /* D_09A0B544 */
     /* 0xF0C6B0 */ Unk09A1DAEC unkF0C6B0; /* D_09A1DAEC */
     /* 0xF0C830 */ Unk089CBBE4 unkF0C830; /* D_089CBBE4 */
-    /* 0xF0D600 */ char unkF0D600[0x160]; /* func_088607A8 */
+    /* 0xF0D600 */ Unk08A62C58 unkF0D600; /* D_08A62C58 */
     /* 0xF0D760 */ Unk089CC438 unkF0D760; /* D_089CC438 */
     /* 0xF786A0 */ Unk089CBBEC unkF786A0; /* D_089CBBEC */
     /* 0xF798C0 */ Unk08A62C7C unkF798C0; /* D_08A62C7C */

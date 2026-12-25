@@ -1,6 +1,7 @@
 /* unit_09A654F8: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A654F8_edit_task.
  */
+#include "unk_pad.h"
 #include "unk_sound.h"
 #include "unk_ui.h"
 #include "unk_game.h"
@@ -14,7 +15,7 @@ typedef unsigned int u32;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBEC *D_089CBBEC;
-extern char *D_08A62C64;
+extern Unk08A62C64 *D_08A62C64;
 extern s32 D_08A62C68;
 extern s32 D_08A62C6C;
 extern s32 D_08A62C70;
@@ -85,7 +86,7 @@ s32 func_09A654F8_edit_task(u8 *arg0) {
         }
     }
     turn = 0;
-    x = *(s8 *) (D_08A62C64 + 2);
+    x = *(s8 *)&D_08A62C64->unk2;
     if (x < -0x50) {
         turn = 0xFC00;
     } else if (x > 0x50) {

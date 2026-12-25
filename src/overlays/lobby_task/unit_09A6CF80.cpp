@@ -3,6 +3,7 @@
  * Owns 0x09B033B0 and 0x09B033C0 (.data, 12 bytes each): pointers to member
  * {0, -1, func_09A6D540_lobby_task}; jump table 0x09B0E6F8 (12 words).
  */
+#include "unk_pad.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_files.h"
@@ -50,7 +51,7 @@ extern "C" {
 extern Unk089CC01C *D_089CC01C;
 extern Mgr *D_089CC434;
 extern Unk089CC438 *D_089CC438;
-extern s32 D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk08A62D90 *D_08A62D90;
 extern Unk08A631A0 *D_08A631A0;
@@ -60,7 +61,7 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern char *D_09B0FF88_lobby_task;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-extern void func_08860A04(s32, u16);
+extern void func_08860A04(Unk08A62C58 *, u16);
 extern u8 func_08881970(Unk08A62D8C *);
 extern void func_08882F58(Unk08A62D8C *, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);

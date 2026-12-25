@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_pad.h"
 #include "unk_camera.h"
 
 /* func_08860EC0: appends display-list words for three entries through
@@ -25,7 +26,7 @@ typedef struct Ent { float f[12]; } Ent;
 extern Unk089CBBE4 *D_089CBBE4;
 extern u32 *D_089CC000;
 
-extern void func_08860CB0(Color *out, char *arg1, char *arg2, s32 idx);
+extern void func_08860CB0(Color *out, Unk08A62C58 *arg1, char *arg2, s32 idx);
 
 static inline void vec_transform(float *m, float *src, Vec *dst) {
     asm {
@@ -39,7 +40,7 @@ static inline void vec_transform(float *m, float *src, Vec *dst) {
     }
 }
 
-void func_08860EC0(char *arg0, char *arg1) {
+void func_08860EC0(Unk08A62C58 *arg0, char *arg1) {
     s32 i;
     Ent *e;
     float *v;
@@ -47,7 +48,7 @@ void func_08860EC0(char *arg0, char *arg1) {
     Color c;
     Color tmp;
 
-    e = (Ent *)(arg0 + 0xB0);
+    e = (Ent *)&arg0->unk10[1];
     i = 0;
     do {
         v = e[i].f + 4;

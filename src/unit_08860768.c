@@ -3,15 +3,17 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_pad.h"
+
 typedef unsigned short u16;
 typedef int s32;
 
-extern char *D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 extern int memset(void *, s32, s32);
 
-char *func_08860768(char *arg0) {
+Unk08A62C58 *func_08860768(Unk08A62C58 *arg0) {
     D_08A62C58 = arg0;
     memset(arg0, 0, 0x150);
-    *(u16 *)(arg0 + 0x15C) = 0xFFFF;
+    arg0->unk15C = 0xFFFF;
     return arg0;
 }

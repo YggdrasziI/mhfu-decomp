@@ -1,6 +1,7 @@
 /* unit_09A6CFF0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6CFF0_arcade_task.
  */
+#include "unk_pad.h"
 #include "unk_text.h"
 #include "unk_objects.h"
 #include "unk_player.h"
@@ -19,7 +20,7 @@ typedef float f32;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk08A631A8 *D_08A631A8;
 extern Unk08A631A0 *D_08A631A0;
-extern char *D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern u16 D_089B7ED2;
@@ -33,7 +34,7 @@ extern void func_088DB0A0(Unk09A4F0C4 *);
 extern void func_088DB338(Unk09A4F0C4 *);
 extern void func_088DB39C(Unk09A4F0C4 *);
 extern void func_08815964(char *);
-extern void func_088607F8(char *);
+extern void func_088607F8(Unk08A62C58 *);
 
 /* Turns and shows the selected character, hides the other ones. */
 void func_09A6CFF0_arcade_task(char *arg0) {

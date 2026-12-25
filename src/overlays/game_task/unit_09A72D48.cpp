@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09A72D48_game_task.
  */
+#include "unk_pad.h"
 #include "unk_draw.h"
 #include "unk_camera.h"
 #pragma optimize_for_size off
@@ -40,18 +41,18 @@ extern "C" {
 extern s32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CBBE4 *D_089CBBE4;
-extern s32 D_08A62C58;
+extern Unk08A62C58 *D_08A62C58;
 
 extern s32 func_08814114(Unk089CBBE4 *arg0, u8 *arg1, char *arg2);
-extern void func_08860A78(s32, char *);
-extern void func_08860EC0(s32, char *);
+extern void func_08860A78(Unk08A62C58 *, char *);
+extern void func_08860EC0(Unk08A62C58 *, char *);
 extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_088641C0(char *);
 extern void func_09A75048_game_task(char *);
 extern void func_0886477C(char *, char *, char *, s32);
 extern s16 func_09A730E0_game_task(char *);
-extern void func_08860C54(s32);
-extern void func_08861184(s32, s8);
+extern void func_08860C54(Unk08A62C58 *);
+extern void func_08861184(Unk08A62C58 *, s8);
 
 void func_09A72D48_game_task(char *o) {
     s32 *p;
