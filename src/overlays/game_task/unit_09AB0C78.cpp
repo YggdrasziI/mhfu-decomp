@@ -40,7 +40,7 @@ extern void func_08861184(Unk08A62C58 *, signed char);
  * cases sharing one body are label groups (beql to the first compared, beq
  * to a copied body for the others).
  */
-void Unk089BB47C::func_09AB0C78_game_task() {
+void Unk089BB47C::vfunc_10(Unk09D19760_19BC0 *arg1) {
     s32 *p;
     UnkObj_A *m;
     s32 n;

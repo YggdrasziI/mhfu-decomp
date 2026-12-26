@@ -29,7 +29,7 @@ struct Unk089BF6C4 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63290_stage001 */
     /* func_09D63118_stage001 */ virtual void vfunc_24();
     /* func_09D63248_stage001 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63258_stage001(int);
+    /* func_09D63258_stage001 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63278_stage001 */ virtual int vfunc_40();
     /* func_09D63280_stage001 */ virtual char *vfunc_44();
     /* func_09D63298_stage001 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -291,7 +291,7 @@ struct Unk089C01C8 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631F8_stage016 */
     /* func_09D63118_stage016 */ virtual void vfunc_24();
     /* func_09D631B0_stage016 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631C0_stage016(int);
+    /* func_09D631C0_stage016 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631E0_stage016 */ virtual int vfunc_40();
     /* func_09D631E8_stage016 */ virtual char *vfunc_44();
     /* func_09D63200_stage016 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -349,7 +349,7 @@ struct Unk089C03FC : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631E0_stage019 */
     /* func_09D63118_stage019 */ virtual void vfunc_24();
     /* func_09D63198_stage019 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631A8_stage019(int);
+    /* func_09D631A8_stage019 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631C8_stage019 */ virtual int vfunc_40();
     /* func_09D631D0_stage019 */ virtual char *vfunc_44();
     /* func_09D631E8_stage019 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -388,7 +388,7 @@ struct Unk089C0574 : public Unk09A4F060_0 {
     /* func_09D63120_stage021 */ virtual void vfunc_20();
     /* func_09D632A0_stage021 */ virtual void vfunc_24();
     /* func_09D63358_stage021 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63368_stage021(int);
+    /* func_09D63368_stage021 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63388_stage021 */ virtual int vfunc_40();
     /* func_09D63390_stage021 */ virtual char *vfunc_44();
     /* func_09D633A8_stage021 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -754,7 +754,7 @@ struct Unk089C14E0 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63470_stage042 */
     /* func_09D63118_stage042 */ virtual void vfunc_24();
     /* func_09D63428_stage042 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63438_stage042(int);
+    /* func_09D63438_stage042 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63458_stage042 */ virtual int vfunc_40();
     /* func_09D63460_stage042 */ virtual char *vfunc_44();
     /* func_09D63478_stage042 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -841,7 +841,7 @@ struct Unk089C17D0 : public Unk09A4F060_0 {
     /* func_09D63888_stage046 */ virtual void vfunc_20();
     /* func_09D63118_stage046 */ virtual void vfunc_24();
     /* func_09D63380_stage046 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63390_stage046(int);
+    /* func_09D63390_stage046 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D633B0_stage046 */ virtual int vfunc_40();
     /* func_09D633B8_stage046 */ virtual char *vfunc_44();
     /* func_09D633D0_stage046 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -880,7 +880,7 @@ struct Unk089C1948 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63238_stage048 */
     /* func_09D63118_stage048 */ virtual void vfunc_24();
     /* func_09D631F0_stage048 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63200_stage048(int);
+    /* func_09D63200_stage048 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63220_stage048 */ virtual int vfunc_40();
     /* func_09D63228_stage048 */ virtual char *vfunc_44();
     /* func_09D63240_stage048 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -917,7 +917,7 @@ struct Unk089C1AC0 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63220_stage050 */
     /* func_09D63118_stage050 */ virtual void vfunc_24();
     /* func_09D631D8_stage050 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631E8_stage050(int);
+    /* func_09D631E8_stage050 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63208_stage050 */ virtual int vfunc_40();
     /* func_09D63210_stage050 */ virtual char *vfunc_44();
     /* func_09D63228_stage050 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -954,7 +954,7 @@ struct Unk089C1C38 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631F8_stage052 */
     /* func_09D63118_stage052 */ virtual void vfunc_24();
     /* func_09D631B0_stage052 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631C0_stage052(int);
+    /* func_09D631C0_stage052 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631E0_stage052 */ virtual int vfunc_40();
     /* func_09D631E8_stage052 */ virtual char *vfunc_44();
     /* func_09D63200_stage052 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -1230,7 +1230,7 @@ struct Unk089C27F8 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63208_stage068 */
     /* func_09D63118_stage068 */ virtual void vfunc_24();
     /* func_09D631C0_stage068 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631D0_stage068(int);
+    /* func_09D631D0_stage068 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631F0_stage068 */ virtual int vfunc_40();
     /* func_09D631F8_stage068 */ virtual char *vfunc_44();
     /* func_09D63210_stage068 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -1778,7 +1778,7 @@ struct Unk089C3EBC : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63248_stage099 */
     /* func_09D63118_stage099 */ virtual void vfunc_24();
     /* func_09D63238_stage099 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63200_stage099(int);
+    /* func_09D63200_stage099 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63220_stage099 */ virtual int vfunc_40();
     /* func_09D63228_stage099 */ virtual char *vfunc_44();
     /* func_09D63250_stage099 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -1937,7 +1937,7 @@ struct Unk089C4558 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63248_stage108 */
     /* func_09D63118_stage108 */ virtual void vfunc_24();
     /* func_09D63200_stage108 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63210_stage108(int);
+    /* func_09D63210_stage108 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63230_stage108 */ virtual int vfunc_40();
     /* func_09D63238_stage108 */ virtual char *vfunc_44();
     /* func_09D63250_stage108 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -1974,7 +1974,7 @@ struct Unk089C46D0 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63298_stage110 */
     /* func_09D63118_stage110 */ virtual void vfunc_24();
     /* func_09D63250_stage110 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63260_stage110(int);
+    /* func_09D63260_stage110 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63280_stage110 */ virtual int vfunc_40();
     /* func_09D63288_stage110 */ virtual char *vfunc_44();
     /* func_09D632A0_stage110 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -2079,7 +2079,7 @@ struct Unk089C4B38 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631D0_stage116 */
     /* func_09D63118_stage116 */ virtual void vfunc_24();
     /* func_09D63188_stage116 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63198_stage116(int);
+    /* func_09D63198_stage116 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631B8_stage116 */ virtual int vfunc_40();
     /* func_09D631C0_stage116 */ virtual char *vfunc_44();
     /* func_09D631D8_stage116 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -2167,7 +2167,7 @@ struct Unk089C4EE4 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63238_stage121 */
     /* func_09D63118_stage121 */ virtual void vfunc_24();
     /* func_09D631F0_stage121 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63200_stage121(int);
+    /* func_09D63200_stage121 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63220_stage121 */ virtual int vfunc_40();
     /* func_09D63228_stage121 */ virtual char *vfunc_44();
     /* func_09D63240_stage121 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -2332,7 +2332,7 @@ struct Unk089C5580 : public Unk09A4F060_0 {
     /* func_09D63278_stage130 */ virtual Unk09A4F060_0_28 *vfunc_28();
     /* func_09D63288_stage130 */ virtual Unk09A4F060_0_30 *vfunc_2C(int);
     /* func_09D632C0_stage130 */ virtual signed char vfunc_30(int);
-    /* table +0x3C */ char *func_09D632E8_stage130(int);
+    /* func_09D632E8_stage130 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63308_stage130 */ virtual int vfunc_40();
     /* func_09D63310_stage130 */ virtual char *vfunc_44();
     /* func_09D63328_stage130 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -2533,7 +2533,7 @@ struct Unk089C5E50 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63250_stage142 */
     /* func_09D63118_stage142 */ virtual void vfunc_24();
     /* func_09D63208_stage142 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63218_stage142(int);
+    /* func_09D63218_stage142 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63238_stage142 */ virtual int vfunc_40();
     /* func_09D63240_stage142 */ virtual char *vfunc_44();
     /* func_09D63258_stage142 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -2570,7 +2570,7 @@ struct Unk089C5FC8 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63220_stage144 */
     /* func_09D63118_stage144 */ virtual void vfunc_24();
     /* func_09D631D8_stage144 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631E8_stage144(int);
+    /* func_09D631E8_stage144 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63208_stage144 */ virtual int vfunc_40();
     /* func_09D63210_stage144 */ virtual char *vfunc_44();
     /* func_09D63228_stage144 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -2607,7 +2607,7 @@ struct Unk089C6140 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63228_stage146 */
     /* func_09D63118_stage146 */ virtual void vfunc_24();
     /* func_09D631E0_stage146 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631F0_stage146(int);
+    /* func_09D631F0_stage146 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63210_stage146 */ virtual int vfunc_40();
     /* func_09D63218_stage146 */ virtual char *vfunc_44();
     /* func_09D63230_stage146 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -2695,7 +2695,7 @@ struct Unk089C64EC : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631F8_stage151 */
     /* func_09D63118_stage151 */ virtual void vfunc_24();
     /* func_09D631B0_stage151 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631C0_stage151(int);
+    /* func_09D631C0_stage151 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631E0_stage151 */ virtual int vfunc_40();
     /* func_09D631E8_stage151 */ virtual char *vfunc_44();
     /* func_09D63200_stage151 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -2749,7 +2749,7 @@ struct Unk089C6720 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63208_stage154 */
     /* func_09D63118_stage154 */ virtual void vfunc_24();
     /* func_09D631C0_stage154 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631D0_stage154(int);
+    /* func_09D631D0_stage154 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631F0_stage154 */ virtual int vfunc_40();
     /* func_09D631F8_stage154 */ virtual char *vfunc_44();
     /* func_09D63210_stage154 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -3171,7 +3171,7 @@ struct Unk089C797C : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63248_stage179 */
     /* func_09D63118_stage179 */ virtual void vfunc_24();
     /* func_09D63200_stage179 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63210_stage179(int);
+    /* func_09D63210_stage179 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63230_stage179 */ virtual int vfunc_40();
     /* func_09D63238_stage179 */ virtual char *vfunc_44();
     /* func_09D63250_stage179 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -3257,7 +3257,7 @@ struct Unk089C7D28 : public Unk09A4F060_0 {
     /* func_09D63120_stage184 */ virtual void vfunc_20();
     /* func_09D63298_stage184 */ virtual void vfunc_24();
     /* func_09D63350_stage184 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63360_stage184(int);
+    /* func_09D63360_stage184 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63380_stage184 */ virtual int vfunc_40();
     /* func_09D63388_stage184 */ virtual char *vfunc_44();
     /* func_09D633A0_stage184 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -3453,7 +3453,7 @@ struct Unk089C853C : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63430_stage195 */
     /* func_09D63118_stage195 */ virtual void vfunc_24();
     /* func_09D633E8_stage195 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D633F8_stage195(int);
+    /* func_09D633F8_stage195 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63418_stage195 */ virtual int vfunc_40();
     /* func_09D63420_stage195 */ virtual char *vfunc_44();
     /* func_09D63438_stage195 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -3555,7 +3555,7 @@ struct Unk089C89A4 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631F8_stage201 */
     /* func_09D63118_stage201 */ virtual void vfunc_24();
     /* func_09D631B0_stage201 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631C0_stage201(int);
+    /* func_09D631C0_stage201 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631E0_stage201 */ virtual int vfunc_40();
     /* func_09D631E8_stage201 */ virtual char *vfunc_44();
     /* func_09D63200_stage201 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -3592,7 +3592,7 @@ struct Unk089C8B1C : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631F8_stage203 */
     /* func_09D63118_stage203 */ virtual void vfunc_24();
     /* func_09D631B0_stage203 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631C0_stage203(int);
+    /* func_09D631C0_stage203 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631E0_stage203 */ virtual int vfunc_40();
     /* func_09D631E8_stage203 */ virtual char *vfunc_44();
     /* func_09D63200_stage203 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -3681,7 +3681,7 @@ struct Unk089C8EC8 : public Unk09A4F060_0 {
     /* func_09D63118_stage208 */ virtual void vfunc_24();
     /* func_09D63198_stage208 */ virtual Unk09A4F060_0_28 *vfunc_28();
     /* func_09D631A8_stage208 */ virtual Unk09A4F060_0_28_28 *vfunc_34();
-    /* table +0x3C */ char *func_09D631B8_stage208(int);
+    /* func_09D631B8_stage208 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631D8_stage208 */ virtual int vfunc_40();
     /* func_09D631E0_stage208 */ virtual char *vfunc_44();
     /* func_09D631F8_stage208 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -3701,7 +3701,7 @@ struct Unk089C8F84 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631E0_stage209 */
     /* func_09D63118_stage209 */ virtual void vfunc_24();
     /* func_09D63198_stage209 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631A8_stage209(int);
+    /* func_09D631A8_stage209 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631C8_stage209 */ virtual int vfunc_40();
     /* func_09D631D0_stage209 */ virtual char *vfunc_44();
     /* func_09D631E8_stage209 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -3792,7 +3792,7 @@ struct Unk089C9380 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63268_stage214 */
     /* func_09D63118_stage214 */ virtual void vfunc_24();
     /* func_09D63220_stage214 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63230_stage214(int);
+    /* func_09D63230_stage214 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63250_stage214 */ virtual int vfunc_40();
     /* func_09D63258_stage214 */ virtual char *vfunc_44();
     /* func_09D63270_stage214 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -3863,7 +3863,7 @@ struct Unk089C9670 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631F8_stage218 */
     /* func_09D63118_stage218 */ virtual void vfunc_24();
     /* func_09D631B0_stage218 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631C0_stage218(int);
+    /* func_09D631C0_stage218 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631E0_stage218 */ virtual int vfunc_40();
     /* func_09D631E8_stage218 */ virtual char *vfunc_44();
     /* func_09D63200_stage218 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -3900,7 +3900,7 @@ struct Unk089C97E8 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631B8_stage220 */
     /* func_09D63118_stage220 */ virtual void vfunc_24();
     /* func_09D63170_stage220 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63180_stage220(int);
+    /* func_09D63180_stage220 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631A0_stage220 */ virtual int vfunc_40();
     /* func_09D631A8_stage220 */ virtual char *vfunc_44();
     /* func_09D631C0_stage220 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -4056,7 +4056,7 @@ struct Unk089C9E84 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631D8_stage229 */
     /* func_09D63118_stage229 */ virtual void vfunc_24();
     /* func_09D63190_stage229 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631A0_stage229(int);
+    /* func_09D631A0_stage229 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631C0_stage229 */ virtual int vfunc_40();
     /* func_09D631C8_stage229 */ virtual char *vfunc_44();
     /* func_09D631E0_stage229 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -4178,7 +4178,7 @@ struct Unk089CA3A8 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631C8_stage236 */
     /* func_09D63118_stage236 */ virtual void vfunc_24();
     /* func_09D63180_stage236 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63190_stage236(int);
+    /* func_09D63190_stage236 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631B0_stage236 */ virtual int vfunc_40();
     /* func_09D631B8_stage236 */ virtual char *vfunc_44();
     /* func_09D631D0_stage236 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -4198,7 +4198,7 @@ struct Unk089CA464 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631C8_stage237 */
     /* func_09D63118_stage237 */ virtual void vfunc_24();
     /* func_09D63180_stage237 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63190_stage237(int);
+    /* func_09D63190_stage237 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631B0_stage237 */ virtual int vfunc_40();
     /* func_09D631B8_stage237 */ virtual char *vfunc_44();
     /* func_09D631D0_stage237 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -4236,7 +4236,7 @@ struct Unk089CA5DC : public Unk09A4F060_0 {
     /* func_09D63118_stage239 */ virtual void vfunc_24();
     /* func_09D63120_stage239 */ virtual Unk09A4F060_0_28 *vfunc_28();
     /* func_09D63130_stage239 */ virtual Unk09A4F060_0_28_28 *vfunc_34();
-    /* table +0x3C */ char *func_09D63140_stage239(int);
+    /* func_09D63140_stage239 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63160_stage239 */ virtual int vfunc_40();
     /* func_09D63168_stage239 */ virtual char *vfunc_44();
     /* func_09D63180_stage239 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -4274,7 +4274,7 @@ struct Unk089CA754 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631F0_stage241 */
     /* func_09D63118_stage241 */ virtual void vfunc_24();
     /* func_09D631A8_stage241 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631B8_stage241(int);
+    /* func_09D631B8_stage241 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631D8_stage241 */ virtual int vfunc_40();
     /* func_09D631E0_stage241 */ virtual char *vfunc_44();
     /* func_09D631F8_stage241 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -4415,7 +4415,7 @@ struct Unk089CAD34 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D63250_stage249 */
     /* func_09D63118_stage249 */ virtual void vfunc_24();
     /* func_09D63208_stage249 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63218_stage249(int);
+    /* func_09D63218_stage249 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D63238_stage249 */ virtual int vfunc_40();
     /* func_09D63240_stage249 */ virtual char *vfunc_44();
     /* func_09D63258_stage249 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -4452,7 +4452,7 @@ struct Unk089CAEAC : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631E0_stage251 */
     /* func_09D63118_stage251 */ virtual void vfunc_24();
     /* func_09D63198_stage251 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631A8_stage251(int);
+    /* func_09D631A8_stage251 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631C8_stage251 */ virtual int vfunc_40();
     /* func_09D631D0_stage251 */ virtual char *vfunc_44();
     /* func_09D631E8_stage251 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -4591,7 +4591,7 @@ struct Unk089CB48C : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D632D0_stage259 */
     /* func_09D63118_stage259 */ virtual void vfunc_24();
     /* func_09D63288_stage259 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D63298_stage259(int);
+    /* func_09D63298_stage259 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D632B8_stage259 */ virtual int vfunc_40();
     /* func_09D632C0_stage259 */ virtual char *vfunc_44();
     /* func_09D632D8_stage259 */ virtual Unk09A4F060_0_48 *vfunc_48();
@@ -4628,7 +4628,7 @@ struct Unk089CB604 : public Unk09A4F060_0 {
     static void operator delete(void *); /* func_09D631E0_stage261 */
     /* func_09D63118_stage261 */ virtual void vfunc_24();
     /* func_09D63198_stage261 */ virtual Unk09A4F060_0_28 *vfunc_28();
-    /* table +0x3C */ char *func_09D631A8_stage261(int);
+    /* func_09D631A8_stage261 */ virtual char *vfunc_3C(unsigned char arg1);
     /* func_09D631C8_stage261 */ virtual int vfunc_40();
     /* func_09D631D0_stage261 */ virtual char *vfunc_44();
     /* func_09D631E8_stage261 */ virtual Unk09A4F060_0_48 *vfunc_48();

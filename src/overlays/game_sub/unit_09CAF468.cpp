@@ -227,7 +227,7 @@ static inline void v3_set(f32 *d, f32 x, f32 y, f32 z) {
     d[2] = z;
 }
 
-void Unk089BE070::func_09CAF468_game_sub() {
+void Unk089BE070::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Mtx r;
     Mtx tmp;

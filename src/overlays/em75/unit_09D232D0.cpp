@@ -35,7 +35,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void Unk089BF314::func_09D232D0_em75() {
+void Unk089BF314::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Vec rot;
     Mtx m;
 

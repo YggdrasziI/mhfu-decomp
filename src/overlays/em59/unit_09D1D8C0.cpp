@@ -15,7 +15,7 @@ extern "C" {
 extern s32 func_09D1DAB0_em59(Unk089BF0D8 *p);
 }
 
-s32 Unk089BF0D8::func_09D1D8C0_em59() {
+unsigned char Unk089BF0D8::vfunc_64() {
     if (this->unk790.unk5C != 0xFFFF || (u8)func_09D1DAB0_em59(this) != 0) {
         return 1;
     }

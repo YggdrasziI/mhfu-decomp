@@ -18,7 +18,7 @@ extern void func_09A86FF0_game_task(Unk09A652A0 *);
 extern void func_09A85BD8_game_task(Unk089BB330 *);
 extern void func_09A85C98_game_task(Unk09A652A0 *);
 
-s32 Unk089BB330::func_09A85A58_game_task(s16 d) {
+unsigned char Unk089BB330::vfunc_68(short d) {
     if (func_0884FA5C(D_089CC438, 0) == 1 && d < 0) {
         return 1;
     }

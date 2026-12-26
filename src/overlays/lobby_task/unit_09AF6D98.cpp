@@ -130,7 +130,7 @@ static inline void mtx_set_trans(Mtx *dst, f32 x, f32 y, f32 z) {
     dst->m[14] = z;
 }
 
-void Unk089BB114::func_09AF6D98_lobby_task() {
+void Unk089BB114::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Col col;
     Mtx m;
 

@@ -10,7 +10,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 
-void Unk089BEF04::func_09D21970_em58(char *q) {
+void Unk089BEF04::vfunc_AC(int q) {
     *(u8 *)(q + 0x1F) = this->unk790.unk0;
     *(s8 *)(q + 0x1E) = this->unk790.unk1;
     this->unk790.unk2 = 0x96;

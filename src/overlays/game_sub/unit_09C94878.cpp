@@ -132,7 +132,7 @@ typedef union Col {
     B4 c;
 } Col;
 
-void Unk089BDF08::func_09C94878_game_sub() {
+void Unk089BDF08::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Col col;
     Rec *r;

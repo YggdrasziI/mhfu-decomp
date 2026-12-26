@@ -18,7 +18,7 @@ extern void func_0886CE4C(Unk08A62C7C *, s32, char *);
 extern void func_09D1ADA0_em58(Unk089BEF04 *, char *);
 }
 
-void Unk089BEF04::func_09D1ACE0_em58(s32 arg1) {
+void Unk089BEF04::vfunc_48() {
     Unk089BEF04_790 *p = &this->unk790;
     char buf[16];
 

@@ -102,7 +102,7 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void Unk089BB09C::func_09AF3CD8_lobby_task() {
+void Unk089BB09C::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Col col;
     Col tint;
     Mtx m;

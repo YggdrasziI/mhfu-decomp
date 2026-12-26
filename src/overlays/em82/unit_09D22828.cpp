@@ -12,6 +12,6 @@ typedef int s32;
 extern "C" {
 }
 
-void Unk089BB5A0::func_09D22828_em82(s32 arg1) {
+void Unk089BB5A0::vfunc_48() {
     this->Unk09AC46B0::vfunc_48();
 }

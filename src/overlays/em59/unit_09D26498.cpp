@@ -9,7 +9,7 @@ typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-s32 Unk089BF0D8::func_09D26498_em59() {
+unsigned char Unk089BF0D8::vfunc_E0() {
     if (this->unk280 != 2 && this->unk2E4 <= (s16)(0.3 * this->unk41E) &&
         this->unk579 == 0) {
         return 1;

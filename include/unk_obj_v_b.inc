@@ -5,13 +5,13 @@
     /* func_088CE75C */ virtual void vfunc_48();
     /* func_088CEE68 */ virtual void vfunc_4C();
     /* func_088D168C */ virtual void vfunc_50();
-    virtual void vfunc_54(int, int, void *, int);
+    /* func_088D88F0 */ virtual void vfunc_54(int, int, void *, int);
     virtual void vfunc_58(char *, int);
     /* func_088D8ED4 */ virtual void vfunc_5C();
     /* func_088D92F8 */ virtual void vfunc_60();
     /* func_088D96BC */ virtual void vfunc_64();
-    virtual unsigned char vfunc_68(short);
-    virtual void vfunc_6C(unsigned short, unsigned char, int);
+    /* func_088D6594 */ virtual unsigned char vfunc_68(short);
+    /* func_088DAA98 */ virtual void vfunc_6C(unsigned short, unsigned char, int);
     /* func_088DAEB0 */ virtual unsigned char vfunc_70();
     /* func_088D1E40 */ virtual void vfunc_74();
     /* func_088D3F68 */ virtual void vfunc_78();

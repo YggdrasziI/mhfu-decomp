@@ -10,8 +10,8 @@ extern "C" {
 
 extern char D_09D63340_stage261;
 
-char *Unk089CB604::func_09D631A8_stage261(s32 arg1) {
-    return ((char **)&D_09D63340_stage261)[(arg1 & 0xFF)];
+char *Unk089CB604::vfunc_3C(unsigned char arg1) {
+    return ((char **)&D_09D63340_stage261)[arg1];
 }
 
 }

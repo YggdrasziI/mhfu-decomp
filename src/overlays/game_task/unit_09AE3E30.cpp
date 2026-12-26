@@ -14,7 +14,7 @@ extern "C" {
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 }
 
-s32 Unk089BC170::func_09AE3E30_game_task(s32 arg1) {
+unsigned char Unk089BC170::vfunc_DC(unsigned char arg1) {
     char *other;
 
     if ((u8)arg1 != 0) {

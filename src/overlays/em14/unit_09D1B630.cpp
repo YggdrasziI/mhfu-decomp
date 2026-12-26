@@ -12,7 +12,7 @@ extern "C" {
 extern u8 func_09D1F9B8_em14(Unk089BBD80 *);
 }
 
-s32 Unk089BBD80::func_09D1B630_em14() {
+unsigned char Unk089BBD80::vfunc_E0() {
     if (func_09D1F9B8_em14(this) == 0) {
         if (((u8 *)this)[0x280] != 2 && this->unk579 == 0) {
             return 1;

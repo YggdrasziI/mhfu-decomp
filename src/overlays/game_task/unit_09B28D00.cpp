@@ -10,7 +10,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 
-s32 Unk089BCB48::func_09B28D00_game_task(u8 kind) {
+unsigned char Unk089BCB48::vfunc_DC(unsigned char kind) {
     Unk089BCB48_790 *p = &this->unk790;
     u8 c;
 

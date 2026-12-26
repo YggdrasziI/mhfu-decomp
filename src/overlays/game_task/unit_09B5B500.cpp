@@ -8,6 +8,6 @@ typedef int s32;
 
 #include "unk_kinds.h"
 
-s32 Unk089BCF38::func_09B5B500_game_task() {
+unsigned char Unk089BCF38::vfunc_E0() {
     return 0;
 }

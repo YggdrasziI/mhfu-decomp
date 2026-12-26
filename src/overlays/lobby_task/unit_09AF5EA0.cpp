@@ -105,7 +105,7 @@ static inline void mtx_rot_z(Mtx *m, f32 a) {
     rot_z4(m, a);
 }
 
-void Unk089BB0EC::func_09AF5EA0_lobby_task() {
+void Unk089BB0EC::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Col col;
     Mtx m;
     Mtx m2;

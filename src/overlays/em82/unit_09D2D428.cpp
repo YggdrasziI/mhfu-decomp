@@ -13,7 +13,7 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 }
 
-s32 Unk089BB5A0::func_09D2D428_em82(u8 arg1) {
+unsigned char Unk089BB5A0::vfunc_DC(unsigned char arg1) {
     s32 buf[4];
     s32 i;
     s32 n;

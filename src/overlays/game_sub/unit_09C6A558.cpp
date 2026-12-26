@@ -199,7 +199,7 @@ static inline void draw2(char *mdl, char *tex, s32 mode, s16 k) {
     func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)mode);
 }
 
-void Unk089BDD28::func_09C6A558_game_sub() {
+void Unk089BDD28::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Col col;
     Mtx m;
     Vec s;

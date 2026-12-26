@@ -9,7 +9,7 @@ typedef int s32;
 
 extern "C" {
 
-void Unk089BF530::func_09D30768_em82(s32 arg1) {
+void Unk089BF530::vfunc_38() {
     this->func_09B672F8_game_task();
 }
 

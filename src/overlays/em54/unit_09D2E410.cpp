@@ -10,7 +10,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-s32 Unk089BECA0::func_09D2E410_em54() {
+unsigned char Unk089BECA0::vfunc_E0() {
     if (this->unk280 != 2 && this->unk280 != 1) {
         if (this->unk1E8 == 0x36 || this->unk1E8 == 0x3C) {
             if (this->unk2E4 <= (s16)(0.3f * this->unk41E) && this->unk579 == 0) {

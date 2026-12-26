@@ -13,6 +13,6 @@ extern "C" {
 extern void func_09D1DE08_em59(Unk09AC46B0 *);
 }
 
-void Unk089BF0D8::func_09D1DFA0_em59(s32 arg1) {
+void Unk089BF0D8::vfunc_78() {
     func_09D1DE08_em59(this);
 }

@@ -53,7 +53,7 @@ static inline void ge_scale(f32 u, f32 v) {
     GE((*(u32 *)&v >> 8) | 0x49000000);
 }
 
-void Unk089BB074::func_09AF26B0_lobby_task() {
+void Unk089BB074::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Tex tex;
     Mtx m;
     u32 hi;

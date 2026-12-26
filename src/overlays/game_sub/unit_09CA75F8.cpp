@@ -208,7 +208,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void Unk089BE020::func_09CA75F8_game_sub() {
+void Unk089BE020::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Vec v;
     Mtx rot;

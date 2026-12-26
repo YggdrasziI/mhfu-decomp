@@ -5,6 +5,6 @@
 #include "unk_objects.h"
 
 /* func_09AC3448_game_task (game_task.ovl, ULES01213) */
-int Unk09AC46B0::func_09AC3448_game_task() {
+unsigned char Unk09AC46B0::vfunc_DC(unsigned char arg1) {
     return 0;
 }

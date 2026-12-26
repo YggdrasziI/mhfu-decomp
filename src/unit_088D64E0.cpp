@@ -69,7 +69,7 @@ void func_088D64E0(Unk088CE05C *arg0, s32 arg1) {
     }
 }
 
-s32 Unk088CE05C::func_088D6594(s16 arg1) {
+unsigned char Unk088CE05C::vfunc_68(short arg1) {
     if (is_own(this) == 0) {
         return 0;
     }

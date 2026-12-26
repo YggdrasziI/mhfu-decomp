@@ -56,7 +56,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void Unk089BE110::func_09CB6798_game_sub() {
+void Unk089BE110::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Vec scale;
     Vec rot;

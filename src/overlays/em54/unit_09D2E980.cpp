@@ -7,7 +7,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-s32 Unk089BECA0::func_09D2E980_em54(u8 kind) {
+unsigned char Unk089BECA0::vfunc_DC(unsigned char kind) {
     Unk089BECA0_790 *sub = &this->unk790;
 
     switch (kind) {

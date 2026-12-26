@@ -9,7 +9,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef int s32;
 
-s32 Unk089BCB48::func_09B1D308_game_task() {
+unsigned char Unk089BCB48::vfunc_E0() {
     if (((u8 *)this)[0x1E8] != 0x30 && ((u8 *)this)[0x1E8] != 0x56) {
         return 0;
     }

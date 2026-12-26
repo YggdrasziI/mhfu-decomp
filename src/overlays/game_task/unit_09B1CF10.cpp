@@ -14,6 +14,6 @@ extern "C" {
 extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
 }
 
-void Unk089BCA4C::func_09B1CF10_game_task(s32 a, s32 b) {
+void Unk089BCA4C::vfunc_88(int a, int b, int arg3) {
     func_09AC8630_game_task((UnkObj_A *)this, a, b);
 }

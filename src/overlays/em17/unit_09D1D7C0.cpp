@@ -45,7 +45,7 @@ static inline u16 get_id(Unk09AC46B0 *p) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void Unk089BBB88::func_09D1D7C0_em17(s32 a1) {
+void Unk089BBB88::vfunc_48() {
     this->Unk09AC46B0::vfunc_48();
     if (this->unk1E8 == 0x16) {
         func_09AC92B0(this, 0, 0);

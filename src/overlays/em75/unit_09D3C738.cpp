@@ -17,7 +17,7 @@ typedef float f32;
 
 #define ST(k) (this->unk298 == 4 && this->unk299 == (k))
 
-s32 Unk089BB69C::func_09D3C738_em75() {
+unsigned char Unk089BB69C::vfunc_E0() {
     if (this->unk1E8 == 0x4C || this->unk1E8 == 0x58) {
         if (this->unk2E4 > (s16)(0.25f * (f32)this->unk41E)) {
             return 0;

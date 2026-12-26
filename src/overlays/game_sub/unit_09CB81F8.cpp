@@ -146,7 +146,7 @@ static inline void v3_set(f32 *d, f32 x, f32 y, f32 z) {
     d[2] = z;
 }
 
-void Unk089BE138::func_09CB81F8_game_sub() {
+void Unk089BE138::vfunc_10(Unk09D19760_19BC0 *arg1) {
     s16 cnt;
     f32 grav;
     Col col;

@@ -13,7 +13,7 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 }
 
-void Unk089BEE08::func_09D20C80_em55(char *q) {
+void Unk089BEE08::vfunc_C4(int q) {
     s8 b;
     this->unk790.unk0 = *(u8 *)(q + 0x1F);
     b = *(s8 *)(q + 0x1E);

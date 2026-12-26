@@ -9,7 +9,7 @@
  * (0x298, 0x299) state is (4, 12/13/17/18/19/20), when the byte at 0x280
  * is 2 or when the signed byte at 0x579 is set; 1 otherwise. */
 
-int Unk089BBB88::func_09D27BC0_em17() {
+unsigned char Unk089BBB88::vfunc_E0() {
     if (!((this->unk298 == 4 && this->unk299 == 12) ||
         (this->unk298 == 4 && this->unk299 == 13) ||
         (this->unk298 == 4 && this->unk299 == 17) ||

@@ -6,7 +6,7 @@
 
 typedef unsigned char u8;
 
-int Unk089BB990::func_09D28950_em21(int arg1) {
+unsigned char Unk089BB990::vfunc_DC(unsigned char arg1) {
     Unk089BB990_790 *p = &this->unk790;
 
     switch ((u8)arg1) {

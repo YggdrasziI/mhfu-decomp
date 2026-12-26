@@ -23,7 +23,7 @@ void Unk089BF43C::vfunc_3C() {
     this->vfunc_24();
 }
 
-void Unk089BF43C::func_09D4ED98_em75(s32 arg1) {
+void Unk089BF43C::vfunc_38() {
     this->func_09B672F8_game_task();
 }
 

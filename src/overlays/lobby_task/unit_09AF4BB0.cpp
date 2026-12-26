@@ -7,7 +7,7 @@
 extern "C" {
 
 
-void Unk089BB0C4::func_09AF4BB0_lobby_task() {
+void Unk089BB0C4::vfunc_10(Unk09D19760_19BC0 *arg1) {
     switch (this->unk24) {
     case 0:
     case 1:

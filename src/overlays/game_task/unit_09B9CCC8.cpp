@@ -4,5 +4,5 @@
  */
 #include "unk_lists.h"
 
-void Unk089BD990::func_09B9CCC8_game_task() {
+void Unk089BD990::vfunc_10(Unk09C18FD0_50A0 *arg1) {
 }
