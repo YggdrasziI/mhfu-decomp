@@ -41,15 +41,15 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 void Unk089BDF08::func_09C96E30_game_sub() {
-    char *p = (char *)this + 0x60;
+    Unk089BDF08_60 *p = &this->unk60;
 
     switch (this->unk2A) {
     case 0:
         this->unk2A = this->unk2A + 1;
-        *(u8 *)(p + 0x61) = 0;
+        p->unk61 = 0;
         this->unk38 = D_09CF2538_game_sub[(u16)func_088900C4(D_08A631A0, 1) & 3] * 30;
-        vec_set((Vec *)(p + 0x20), 0.0f, 0.0f, 0.0f, 0.0f);
-        vec_copy((Vec *)(p + 0x10), &this->unk10);
+        vec_set(&p->unk20, 0.0f, 0.0f, 0.0f, 0.0f);
+        vec_copy(&p->unk10, &this->unk10);
         break;
     case 1:
         if ((f32)--this->unk38 <= 0.0f) {

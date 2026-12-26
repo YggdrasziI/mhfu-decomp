@@ -15,25 +15,23 @@ typedef int s32;
 typedef short s16;
 
 #define SLOT_TABLE  D_09CEC5F0_game_sub
-#define SLOT_STRIDE 0x50
-#define SLOT_HANDLE 0x0
 
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 SLOT_TABLE[];
-extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
 void Unk089BDDF0::func_09C7EE98_game_sub() {
-    char *p;
+    Unk089BDDF0_60 *p;
     s16 i;
     s16 n;
 
-    p = (char *)this + 0x60;
+    p = this->unk60;
     n = SLOT_TABLE[this->unk24];
-    for (i = 0; i < n; i++, p += SLOT_STRIDE) {
-        if (*(s32 *)(p + SLOT_HANDLE) != 0) {
-            func_09C33870_game_sub(D_09D19760_game_sub, *(char **)(p + SLOT_HANDLE), 1);
+    for (i = 0; i < n; i++, p++) {
+        if (p->unk0 != 0) {
+            func_09C33870_game_sub(D_09D19760_game_sub, p->unk0, 1);
         }
     }
     this->func_09C56F68_game_sub();

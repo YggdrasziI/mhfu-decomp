@@ -11,12 +11,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Slot {
-    char pad0[4];
-    char *node;
-    char pad8[8];
-} Slot;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -24,11 +18,11 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
+extern void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
 extern void func_09C752D0(Vec *, s32, f32);
 
 void Unk089BD4B0::func_09B84448_game_task() {
-    Slot *s = (Slot *)((char *)this + 0x104);
+    Unk089BD4B0_104 *s = this->unkE0.unk24;
     s32 i;
 
     if (this->unk18 == D_089CC438->unk6AF0E) {
@@ -36,9 +30,9 @@ void Unk089BD4B0::func_09B84448_game_task() {
         func_08883B54(D_08A62D8C, 1, 0x4D, 0, ((Unk09C18FD0_502C *)this)->func_09B67BE8_game_task(), 0, &this->unk40, 1, 0, 0, 0);
     }
     for (i = 0; i < 3; i++, s++) {
-        if (s->node != 0) {
-            func_09B66CF8_game_task(D_09C18FD0_game_task, s->node);
-            s->node = 0;
+        if (s->unk4 != 0) {
+            func_09B66CF8_game_task(D_09C18FD0_game_task, s->unk4);
+            s->unk4 = 0;
         }
     }
 }

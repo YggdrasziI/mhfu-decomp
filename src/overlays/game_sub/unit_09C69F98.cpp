@@ -49,26 +49,6 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Child {
-    char pad00[4];
-    u32 flags;          /* 0x04 */
-    char pad08[8];
-    Vec pos;            /* 0x10 */
-};
-
-struct Ent {
-    Child *child;       /* 0x00 */
-    char pad04[0xC];
-    Vec pos;            /* 0x10 */
-    Vec off;            /* 0x20 */
-    f32 f30;            /* 0x30 */
-    char pad34[4];
-    s16 h38;            /* 0x38 */
-    s16 h3A;            /* 0x3A */
-    u16 h3C;            /* 0x3C */
-    u16 h3E;            /* 0x3E */
-};
-
 struct Ofs { Vec a; Vec b; };
 
 extern "C" {
@@ -90,7 +70,7 @@ void Unk089BDD00::func_09C69F98_game_sub() {
     s16 step;
     s16 dur;
     s16 *tbl;
-    Ent *e;
+    Unk089BDD00_60 *e;
     s16 i;
     s16 k;
     Vec tmp;
@@ -101,7 +81,7 @@ void Unk089BDD00::func_09C69F98_game_sub() {
     step = D_09CE9CB0_game_sub[this->unk24];
     dur = D_09CE9CB8_game_sub[this->unk24];
     tbl = D_09D1A090_game_sub[this->unk24];
-    e = (Ent *)((char *)this + 0x60);
+    e = this->unk60;
     if (++this->unk38 > lim) {
         this->unk48 &= ~0x10;
         {
@@ -115,40 +95,40 @@ void Unk089BDD00::func_09C69F98_game_sub() {
     this->unk48 |= 0x10;
     i = 0;
     if (n > 0) do {
-        if (e->child != 0) {
-            e->child->flags |= 4;
+        if (e->unk0 != 0) {
+            e->unk0->unk4 |= 4;
         }
         if (tbl != 0) {
             dur = tbl[i];
         } else {
             k = D_09D1A088_game_sub[this->unk24];
         }
-        if (++e->h3A <= 0) {
+        if (++e->unk3A <= 0) {
             k += step;
             goto next;
         }
-        if (e->h3A > dur) {
+        if (e->unk3A > dur) {
             k += step;
             goto next;
         }
         switch (this->unk24) {
         case 0:
-            { char *kk = D_09CE9C90_game_sub[k]; k++; func_08852114(D_089CC438, kk, &e->off, (f32)e->h3A); }
-            { char *kk = D_09CE9C90_game_sub[k]; k++; func_08852114(D_089CC438, kk, &tmp, (f32)e->h3A); }
+            { char *kk = D_09CE9C90_game_sub[k]; k++; func_08852114(D_089CC438, kk, &e->unk20, (f32)e->unk3A); }
+            { char *kk = D_09CE9C90_game_sub[k]; k++; func_08852114(D_089CC438, kk, &tmp, (f32)e->unk3A); }
             tmp.x += D_09CE9BF0_game_sub[this->unk2B].b.x;
             tmp.y += D_09CE9BF0_game_sub[this->unk2B].b.y;
             tmp.z += D_09CE9BF0_game_sub[this->unk2B].b.z;
-            if (e->h38 != 0) {
+            if (e->unk38 != 0) {
                 tmp.x = -tmp.x;
             }
             vec_rot_y(&tmp, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
-            { char *kk = D_09CE9C90_game_sub[k]; k++; func_08852618(D_089CC438, kk, &e->f30, (f32)e->h3A); }
-            e->h3C += e->h3E;
+            { char *kk = D_09CE9C90_game_sub[k]; k++; func_08852618(D_089CC438, kk, &e->unk30, (f32)e->unk3A); }
+            e->unk3C += *(u16 *)&e->unk3E;
             break;
         }
-        if (e->child != 0) {
-            vec_add(&tmp, &e->pos, &e->child->pos);
-            e->child->flags &= ~4;
+        if (e->unk0 != 0) {
+            vec_add(&tmp, &e->unk10, &e->unk0->unk10);
+            e->unk0->unk4 &= ~4;
         }
     next:
         e++;

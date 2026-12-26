@@ -38,18 +38,6 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Ent {
-    char pad00[0x20];
-    Unk09D19760_19BC0 *child;        /* 0x20 */
-    char pad24[0xC];
-    u8 b30;             /* 0x30 */
-    char pad31;
-    s16 h32;            /* 0x32 */
-    s16 h34;            /* 0x34 */
-    s16 h36;            /* 0x36 */
-    char pad38[8];
-};
-
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk09C121B0 *D_09C121B0;
@@ -60,7 +48,7 @@ void func_09AB3748(Unk09C121B0 *p);
 u16 func_088900C4(Unk08A631A0 *, s32);
 
 void Unk089BDD50::func_09C6C638_game_sub() {
-    Ent *e;
+    Unk089BDD50_60 *e;
     s16 i;
     f32 x, y, z, w;
     PMF pm1;
@@ -68,7 +56,7 @@ void Unk089BDD50::func_09C6C638_game_sub() {
     PMF pm3;
 
     this->unk3A = 0;
-    e = (Ent *)((char *)this + 0x60);
+    e = this->unk60;
     switch (this->unk2A) {
     case 0:
         this->unk1F0 = 0x44BB8000;
@@ -101,15 +89,15 @@ void Unk089BDD50::func_09C6C638_game_sub() {
     }
     func_09AB3748(D_09C121B0);
     for (i = 0; i < 3; i++, e++) {
-        e->child = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 12, (this->unk48 & 4) != 0);
-        if (e->child != 0) {
-            e->h32 = i + 1;
-            e->child->unk20 = i;
-            func_09C56DF8_game_sub(e->child, this);
+        e->unk20 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 12, (this->unk48 & 4) != 0);
+        if (e->unk20 != 0) {
+            e->unk32 = i + 1;
+            e->unk20->unk20 = i;
+            func_09C56DF8_game_sub(e->unk20, this);
         }
-        e->h34 = 0;
-        e->b30 = 0;
-        e->h36 = func_088900C4(D_08A631A0, 1);
+        e->unk34 = 0;
+        e->unk30 = 0;
+        *(s16 *)&e->unk36 = func_088900C4(D_08A631A0, 1);
     }
     this->func_09C6C878_game_sub();
     pm1 = (PMF)&Unk089BDD50::func_09C6C878_game_sub;

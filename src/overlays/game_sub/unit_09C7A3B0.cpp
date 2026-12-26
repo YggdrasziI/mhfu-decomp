@@ -122,7 +122,7 @@ void Unk089BDDC8::func_09C7A3B0_game_sub() {
     owner = this->unkC;
     dur = D_09CEC178_game_sub[this->unk24];
     durs = D_09CEC190_game_sub[this->unk24];
-    e = (Unk089BDDC8_60 *)((char *)this + 0x60);
+    e = this->unk60;
     this->unk48 |= 0x10;
     switch (this->unk24) {
     case 4:

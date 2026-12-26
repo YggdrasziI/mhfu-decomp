@@ -67,12 +67,12 @@ static inline void set_owner(char *n, Unk09C18FD0_502C *o, PMF pm) {
 }
 
 void Unk089BD7F8::func_09B90BA8_game_task() {
-    char *s;
+    Unk089BD7F8_E0 *s;
 
     this->unk89 = 0;
     this->unk8A = 0;
     this->unkC2 = 0;
-    s = (char *)((char *)this + 0xE0);
+    s = &this->unkE0;
     if (U8(s, 0x4B) <= 0) {
         if (this->unkD == 1) {
             U8(s, 0x49) = 0xA;

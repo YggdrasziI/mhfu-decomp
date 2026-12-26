@@ -15,16 +15,16 @@ typedef unsigned char u8;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
 void Unk089BE098::func_09CB11A8_game_sub() {
-    char *p;
+    Unk089BE098_6C_0 *p;
     u8 i;
 
-    p = (char *)this + 0x6C;
-    for (i = 0; i < 10; i++, p += 0x14) {
-        if (*(s32 *)(p + 4) != 0) {
-            func_09C33870_game_sub(D_09D19760_game_sub, *(char **)(p + 4), 1);
+    p = this->unk6C.unk0;
+    for (i = 0; i < 10; i++, p++) {
+        if (p->unk4 != 0) {
+            func_09C33870_game_sub(D_09D19760_game_sub, p->unk4, 1);
         }
     }
     this->func_09C56F68_game_sub();

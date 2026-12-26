@@ -13,19 +13,19 @@ typedef unsigned int u32;
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BE188::func_09CBA398_game_sub() {
-    char **list;
+    Unk089BE188_60 *list;
     s32 i;
-    char *e;
+    Unk09D19760_19BC0 *e;
 
-    list = (char **)((char *)this + 0x60);
-    for (i = 0; i < 10; i++, list += 16) {
-        e = *list;
+    list = this->unk60;
+    for (i = 0; i < 10; i++, list++) {
+        e = list->unk0;
         if (e != 0) {
-            if ((s32)((*(u32 *)(e + 4) & 4) != 0) == 0) {
-                func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)e, e + 0x10, 0);
+            if ((s32)((e->unk4 & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)e, &e->unk10, 0);
             }
         }
     }

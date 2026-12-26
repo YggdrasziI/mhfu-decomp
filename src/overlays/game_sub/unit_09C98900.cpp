@@ -23,23 +23,6 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Rec {
-    Unk09D19760_19BC0 *p0;
-    char pad04[0xC];
-    f32 f10, f14, f18;
-    char pad1C[0x4];
-    Vec v20;
-    char pad30[0x4];
-    f32 f34;
-    s16 h38;
-    char pad3A[0x4];
-    s16 h3E;
-    s16 h40;
-    s16 h42;
-    s16 h44;
-    char pad46[0xA];
-} Rec;
-
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
         lv.q C000, 0(src)
@@ -73,7 +56,7 @@ extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v)
 void Unk089BDF58::func_09C98900_game_sub() {
     Vec off;
     Mtx *m;
-    Rec *r;
+    Unk089BDF58_60 *r;
     s16 i;
     s16 n;
 
@@ -81,7 +64,7 @@ void Unk089BDF58::func_09C98900_game_sub() {
     this->unk2A = 0;
     this->unk38 = 0;
     n = D_09CF3348_game_sub[this->unk24];
-    r = (Rec *)((char *)this + 0x60);
+    r = this->unk60;
     switch (this->unk24) {
     case 0:
         this->unk3A = func_088900C4(D_08A631A0, 1);
@@ -146,112 +129,112 @@ void Unk089BDF58::func_09C98900_game_sub() {
         break;
     }
     for (i = 0; i < n; i++, r++) {
-        r->h42 = 0;
-        r->f34 = this->unk3C;
-        vec_copy(&this->unk10, &r->v20);
-        r->h38 = i;
+        r->unk42 = 0;
+        r->unk34 = this->unk3C;
+        vec_copy(&this->unk10, &r->unk20);
+        r->unk38 = i;
         switch (this->unk24) {
         case 0:
-            r->h42 = D_09CF2AC8_game_sub[i] - 10;
-            switch (r->h38) {
+            r->unk42 = D_09CF2AC8_game_sub[i] - 10;
+            switch (r->unk38) {
             case 0:
-                r->h3E = 0;
-                r->h40 = 0;
+                *(s16 *)&r->unk3E = 0;
+                *(s16 *)&r->unk40 = 0;
                 break;
             case 1:
-                r->h3E = 0;
-                r->h40 = 0;
-                r->f34 *= 3.0f;
+                *(s16 *)&r->unk3E = 0;
+                *(s16 *)&r->unk40 = 0;
+                r->unk34 *= 3.0f;
                 break;
             case 2:
-                r->h3E = func_088900C4(D_08A631A0, 1);
-                r->h40 = ((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200;
+                *(s16 *)&r->unk3E = func_088900C4(D_08A631A0, 1);
+                *(s16 *)&r->unk40 = ((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200;
                 break;
             case 3:
-                r->h3E = func_088900C4(D_08A631A0, 1);
-                r->h40 = (u8)func_088900C4(D_08A631A0, 1) - 0x80;
-                r->f34 *= 3.0f;
+                *(s16 *)&r->unk3E = func_088900C4(D_08A631A0, 1);
+                *(s16 *)&r->unk40 = (u8)func_088900C4(D_08A631A0, 1) - 0x80;
+                r->unk34 *= 3.0f;
                 break;
             case 4:
             case 5:
             case 6:
-                r->h3E = func_088900C4(D_08A631A0, 1);
-                r->h40 = ((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200;
-                r->f34 *= 0.5f + 0.0003f * (f32)((u16)func_088900C4(D_08A631A0, 1) & 0x3FF);
+                *(s16 *)&r->unk3E = func_088900C4(D_08A631A0, 1);
+                *(s16 *)&r->unk40 = ((u16)func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200;
+                r->unk34 *= 0.5f + 0.0003f * (f32)((u16)func_088900C4(D_08A631A0, 1) & 0x3FF);
                 break;
             }
             break;
         case 1:
-            r->h3E = 0;
-            r->h40 = ((u16)func_088900C4(D_08A631A0, 1) & 0x7FF) - 0x400;
-            r->f34 *= 0.8f + 0.00040000002f * (f32)((u16)func_088900C4(D_08A631A0, 1) & 0x3FF);
-            r->h44 = func_088900C4(D_08A631A0, 1);
+            *(s16 *)&r->unk3E = 0;
+            *(s16 *)&r->unk40 = ((u16)func_088900C4(D_08A631A0, 1) & 0x7FF) - 0x400;
+            r->unk34 *= 0.8f + 0.00040000002f * (f32)((u16)func_088900C4(D_08A631A0, 1) & 0x3FF);
+            *(s16 *)&r->unk44 = func_088900C4(D_08A631A0, 1);
             break;
         case 2:
-            r->h3E = func_088900C4(D_08A631A0, 1);
-            r->h40 = ((u16)func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;
-            r->h44 = func_088900C4(D_08A631A0, 1);
+            *(s16 *)&r->unk3E = func_088900C4(D_08A631A0, 1);
+            *(s16 *)&r->unk40 = ((u16)func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;
+            *(s16 *)&r->unk44 = func_088900C4(D_08A631A0, 1);
             break;
         case 3:
-            switch (r->h38) {
+            switch (r->unk38) {
             case 0:
-                r->h3E = 0x2000;
+                *(s16 *)&r->unk3E = 0x2000;
                 break;
             case 1:
             default:
-                r->h3E = 0;
+                *(s16 *)&r->unk3E = 0;
                 break;
             }
-            r->h40 = 0;
+            *(s16 *)&r->unk40 = 0;
             break;
         case 4:
-            switch (r->h38) {
+            switch (r->unk38) {
             case 0:
             case 1:
-                r->h3E = 0;
+                *(s16 *)&r->unk3E = 0;
                 break;
             case 2:
             case 3:
             default:
-                r->h3E = func_088900C4(D_08A631A0, 1);
+                *(s16 *)&r->unk3E = func_088900C4(D_08A631A0, 1);
                 break;
             }
-            r->h40 = 0;
+            *(s16 *)&r->unk40 = 0;
             break;
         case 5:
-            r->h3E = 0;
-            r->h40 = 0;
+            *(s16 *)&r->unk3E = 0;
+            *(s16 *)&r->unk40 = 0;
             break;
         case 6:
-            switch (r->h38) {
+            switch (r->unk38) {
             case 3:
-                r->h3E = 0x4000;
+                *(s16 *)&r->unk3E = 0x4000;
                 break;
             case 1:
             default:
-                r->h3E = 0;
+                *(s16 *)&r->unk3E = 0;
                 break;
             }
-            r->h40 = 0;
+            *(s16 *)&r->unk40 = 0;
             break;
         case 7:
-            r->h42 = -i * 5 - 10;
-            r->h3E = 0x2000;
-            r->h40 = 0;
+            r->unk42 = -i * 5 - 10;
+            *(s16 *)&r->unk3E = 0x2000;
+            *(s16 *)&r->unk40 = 0;
             break;
         case 8:
-            r->h42 = 0;
-            r->h3E = 0;
-            r->h40 = 0;
-            r->f10 = 0.3f;
-            r->f14 = 0.3f;
-            r->f18 = 0.3f;
+            r->unk42 = 0;
+            *(s16 *)&r->unk3E = 0;
+            *(s16 *)&r->unk40 = 0;
+            *(f32 *)&r->unk10 = 0.3f;
+            r->unk10.y = 0.3f;
+            r->unk10.z = 0.3f;
             break;
         }
-        r->p0 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x19, 0);
-        if (r->p0 != 0) {
-            r->p0->unk20 = i;
-            func_09C56DF8_game_sub(r->p0, this);
+        r->unk0 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x19, 0);
+        if (r->unk0 != 0) {
+            r->unk0->unk20 = i;
+            func_09C56DF8_game_sub(r->unk0, this);
         }
     }
     {

@@ -25,23 +25,23 @@ extern "C" {
 
 extern s16 D_09CF3348_game_sub[];
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BDF58::func_09C98818_game_sub() {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
-    char *p;
-    char *h;
+    Unk089BDF58_60 *p;
+    Unk09D19760_19BC0 *h;
     s32 i;
     s32 n;
 
     if ((u8)(this->unk4C == pm) == 1) {
-        p = (char *)this + 0x60;
+        p = this->unk60;
         n = D_09CF3348_game_sub[this->unk24];
-        for (i = 0; i < n; i++, p += 0x50) {
-            h = *(char **)p;
+        for (i = 0; i < n; i++, p++) {
+            h = p->unk0;
             if (h != 0) {
-                if ((s32)((*(s32 *)(h + 4) & 4) != 0) == 0) {
-                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)h, h + 0x10, 0);
+                if ((s32)((h->unk4 & 4) != 0) == 0) {
+                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)h, &h->unk10, 0);
                 }
             }
         }

@@ -9,14 +9,6 @@ typedef int s32;
 typedef short s16;
 typedef float f32;
 
-typedef struct Link {
-    s32 f0;
-    char *owner;
-    char pad8[8];
-    Vec ofs;
-    s16 node;
-} Link;
-
 extern "C" {
 
 extern Mtx *func_08865F68(UnkObj_A *, s16);
@@ -34,12 +26,12 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
 }
 
 void Unk089BD4B0::func_09B846B8_game_task() {
-    Link *l = (Link *)((char *)this + 0xE0);
+    Unk089BD4B0_E0 *l = &this->unkE0;
     Vec v;
     Mtx *m;
 
-    m = func_08865F68((UnkObj_A *)l->owner, l->node);
-    vec_xform(&l->ofs, m, &v);
+    m = func_08865F68(l->unk4, l->unk20);
+    vec_xform(&l->unk10, m, &v);
     this->unk40.x = m->r[3].x + v.x;
     this->unk40.y = 50.0f + (m->r[3].y + v.y);
     this->unk40.z = m->r[3].z + v.z;

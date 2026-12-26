@@ -27,21 +27,6 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Ent {
-    Vec pos;            /* 0x00 */
-    Vec pos2;           /* 0x10 */
-    Unk09D19760_19BC0 *child;        /* 0x20 */
-    f32 f24;            /* 0x24 */
-    char pad28[4];
-    f32 f2C;            /* 0x2C */
-    char pad30[2];
-    s16 h32;            /* 0x32 */
-    s16 h34;            /* 0x34 */
-    s16 h36;            /* 0x36 */
-    s16 h38;            /* 0x38 */
-    char pad3A[6];
-};
-
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A631A0 *D_08A631A0;
@@ -50,7 +35,7 @@ void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 u16 func_088900C4(Unk08A631A0 *, s32);
 
 void Unk089BDD50::func_09C6E2D8_game_sub() {
-    Ent *e;
+    Unk089BDD50_60 *e;
     s16 i;
     s16 n;
     PMF pm1;
@@ -59,7 +44,7 @@ void Unk089BDD50::func_09C6E2D8_game_sub() {
 
     this->unk38 = 0;
     this->unk3A = 0;
-    e = (Ent *)((char *)this + 0x60);
+    e = this->unk60;
     switch (this->unk24) {
     case 5:
     default:
@@ -74,25 +59,25 @@ void Unk089BDD50::func_09C6E2D8_game_sub() {
         switch (this->unk24) {
         case 5:
         default:
-            e->h32 = i;
-            e->h34 = -i * 5;
-            e->h36 = func_088900C4(D_08A631A0, 1);
-            vec_copy(&this->unk10, &e->pos2);
+            e->unk32 = i;
+            e->unk34 = -i * 5;
+            *(s16 *)&e->unk36 = func_088900C4(D_08A631A0, 1);
+            vec_copy(&this->unk10, &e->unk10);
             break;
         case 6:
-            e->h32 = i;
-            e->h34 = 0;
-            e->h36 = func_088900C4(D_08A631A0, 1);
-            e->h38 = (func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;
-            e->f2C = 0.3f;
-            e->f24 = 1.6 + 0.6f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF));
-            vec_copy(&this->unk10, &e->pos2);
+            e->unk32 = i;
+            e->unk34 = 0;
+            *(s16 *)&e->unk36 = func_088900C4(D_08A631A0, 1);
+            e->unk38 = (func_088900C4(D_08A631A0, 1) & 0x1FF) - 0x100;
+            e->unk2C = 0.3f;
+            e->unk24 = 1.6 + 0.6f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF));
+            vec_copy(&this->unk10, &e->unk10);
             break;
         }
-        e->child = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 12, (this->unk48 & 4) != 0);
-        if (e->child != 0) {
-            e->child->unk20 = i;
-            func_09C56DF8_game_sub(e->child, this);
+        e->unk20 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 12, (this->unk48 & 4) != 0);
+        if (e->unk20 != 0) {
+            e->unk20->unk20 = i;
+            func_09C56DF8_game_sub(e->unk20, this);
         }
     }
     this->func_09C6E5D8_game_sub();

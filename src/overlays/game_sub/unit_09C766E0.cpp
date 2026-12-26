@@ -15,12 +15,6 @@ typedef unsigned char u8;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Ent {
-    char pad0[0x20];
-    Unk09D19760_19BC0 *e20;
-    char pad24[0x1C];
-} Ent;
-
 extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CEB830_game_sub[];
@@ -30,13 +24,13 @@ void Unk089BDDA0::func_09C766E0_game_sub() {
     PMF p = (PMF)&Unk089BDDA0::func_09C771A8_game_sub;
 
     if ((u8)(*(PMF *)&this->unk4C == p) == 1) {
-        Ent *e = (Ent *)((char *)this + 0x60);
+        Unk089BDDA0_60 *e = this->unk60;
         s32 n = D_09CEB830_game_sub[this->unk24];
         s32 i = 0;
         if (n > 0) {
             do {
-                if (e->e20 != 0 && (s32)((e->e20->unk4 & 4) != 0) == 0) {
-                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e->e20, &e->e20->unk10, 0);
+                if (e->unk20 != 0 && (s32)((e->unk20->unk4 & 4) != 0) == 0) {
+                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e->unk20, &e->unk20->unk10, 0);
                 }
                 i++;
                 e++;

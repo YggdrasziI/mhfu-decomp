@@ -9,45 +9,38 @@
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct Node {
-    char pad0[4];
-    s32 flags;
-    char pad8[0x18];
-    char pos[0x10];
-} Node;
-
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
-static inline u8 is_hidden(Node *n) {
-    return (n->flags & 4) != 0;
+static inline u8 is_hidden(Unk09C18FD0_50A0 *n) {
+    return (n->unk4 & 4) != 0;
 }
 
-static inline void drop(Node **pn, s32 id, u8 keep) {
+static inline void drop(Unk09C18FD0_50A0 **pn, s32 id, u8 keep) {
     if (*pn != 0 && is_hidden(*pn) == 0) {
-        func_0884CBD8(D_089CBFFC, id, (UnkObj_A *)(*pn), (*pn)->pos, 0);
+        func_0884CBD8(D_089CBFFC, id, (UnkObj_A *)*pn, &(*pn)->unk20, 0);
         if (keep == 0) {
-            (*pn)->flags |= 4;
+            (*pn)->unk4 |= 4;
         }
     }
 }
 
 void Unk089BD3A0::func_09B6E230_game_task(s32 arg1) {
-    Node **pn = (Node **)((char *)this + 0x12C);
+    Unk09C18FD0_50A0 **pn = &this->unkF0.unk3C;
     s32 keep = (u8)arg1;
 
     if ((*pn) != 0 && is_hidden((*pn)) == 0) {
-        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(*pn), (*pn)->pos, 0);
+        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)*pn, &(*pn)->unk20, 0);
         if (keep == 0) {
-            (*pn)->flags |= 4;
+            (*pn)->unk4 |= 4;
         }
     }
-    if ((((Node *)this->unk84)) != 0 && is_hidden((((Node *)this->unk84))) == 0) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(((Node *)this->unk84)), (((Node *)this->unk84))->pos, 0);
+    if (this->unk84 != 0 && is_hidden(this->unk84) == 0) {
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this->unk84, &this->unk84->unk20, 0);
         if (keep == 0) {
-            (((Node *)this->unk84))->flags |= 4;
+            this->unk84->unk4 |= 4;
         }
     }
     this->func_09B671B0_game_task(arg1);

@@ -28,10 +28,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct V3 {
-    f32 x, y, z;
-} V3;
-
 typedef struct B4 {
     u8 b0, b1, b2, b3;
 } B4;
@@ -86,9 +82,9 @@ void Unk089BDD00::func_09C69968_game_sub(Unk09D19760_19BC0 *arg1) {
     e = &this->unk60[arg1->unk20];
     k = 1;
     func_09C34320_game_sub(D_09D19760_game_sub, &col);
-    scale.x = e->unk34 * e->unk20;
-    scale.y = e->unk34 * e->unk24;
-    scale.z = e->unk34 * e->unk28;
+    scale.x = e->unk34 * e->unk20.x;
+    scale.y = e->unk34 * e->unk20.y;
+    scale.z = e->unk34 * e->unk20.z;
     switch (this->unk24) {
     case 0:
         mode = 0x4A;

@@ -18,19 +18,19 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CF7F20_game_sub[];
-extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
 void Unk089BE0E8::func_09CB5FA0_game_sub() {
-    char *p;
+    Unk089BE0E8_60 *p;
     s32 i;
     s32 n;
 
-    p = (char *)this + 0x60;
+    p = this->unk60;
     if (this->unk361 == 1) {
         n = D_09CF7F20_game_sub[this->unk24];
-        for (i = 0; i < n; i++, p += 0x60) {
-            if (*(s32 *)p != 0) {
-                func_09C33870_game_sub(D_09D19760_game_sub, *(char **)p, 1);
+        for (i = 0; i < n; i++, p++) {
+            if (p->unk0 != 0) {
+                func_09C33870_game_sub(D_09D19760_game_sub, p->unk0, 1);
             }
         }
     }

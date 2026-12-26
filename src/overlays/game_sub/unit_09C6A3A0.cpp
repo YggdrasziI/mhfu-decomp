@@ -12,23 +12,23 @@ extern "C" {
 
 extern s16 D_09CE9CA0_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
 void Unk089BDD00::func_09C6A3A0_game_sub() {
-    char **q;
+    Unk089BDD00_60 *q;
     s16 i;
     s16 n;
 
-    q = (char **)((char *)this + 0x60);
+    q = this->unk60;
     n = D_09CE9CA0_game_sub[this->unk24];
     i = 0;
     if (n > 0) {
         do {
-            if (*q != 0) {
-                func_09C33870_game_sub(D_09D19760_game_sub, *q, 1);
+            if (q->unk0 != 0) {
+                func_09C33870_game_sub(D_09D19760_game_sub, q->unk0, 1);
             }
             i++;
-            q += 0x10;
+            q++;
         } while (i < n);
     }
     this->func_09C56F68_game_sub();

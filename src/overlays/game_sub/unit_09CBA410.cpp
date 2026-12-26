@@ -15,17 +15,17 @@ typedef int s32;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
 void Unk089BE188::func_09CBA410_game_sub() {
-    char **p = (char **)((char *)this + 0x60);
+    Unk089BE188_60 *p = this->unk60;
     s16 i;
 
     for (i = 0; i < 10; i++) {
-        if (*p != 0) {
-            func_09C33870_game_sub(D_09D19760_game_sub, *p, 1);
+        if (p->unk0 != 0) {
+            func_09C33870_game_sub(D_09D19760_game_sub, p->unk0, 1);
         }
-        p += 0x10;
+        p++;
     }
     this->func_09C56F68_game_sub();
 }

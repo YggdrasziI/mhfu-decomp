@@ -50,9 +50,9 @@ void Unk089BDCB0::func_09C67AB8_game_sub() {
         e->unk42 = 0;
         e->unk34 = this->unk3C;
         e->unk44 = 0;
-        e->unk20 = 0.0f;
-        e->unk24 = 0.0f;
-        e->unk28 = 0.0f;
+        e->unk20.x = 0.0f;
+        e->unk20.y = 0.0f;
+        e->unk20.z = 0.0f;
         switch (this->unk24) {
         case 0:
             e->unk3E = func_088900C4(D_08A631A0, 1);
@@ -67,9 +67,9 @@ void Unk089BDCB0::func_09C67AB8_game_sub() {
             e->unk42 = -(i & 1) * 4;
             e->unk3E = 0;
             e->unk40 = 0;
-            e->unk20 = (f32)i * (10.0f * this->unk240.x * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
-            e->unk24 = 0.0f;
-            e->unk28 = (f32)i * (10.0f * this->unk240.z * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
+            e->unk20.x = (f32)i * (10.0f * this->unk240.x * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
+            e->unk20.y = 0.0f;
+            e->unk20.z = (f32)i * (10.0f * this->unk240.z * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
             break;
         case 2:
             e->unk3C = func_088900C4(D_08A631A0, 1) & 7;
@@ -84,7 +84,7 @@ void Unk089BDCB0::func_09C67AB8_game_sub() {
             break;
         case 6:
             e->unk42 = -i * 2;
-            e->unk24 = y;
+            e->unk20.y = y;
             e->unk3C = func_088900C4(D_08A631A0, 1) & 7;
             e->unk3E = 0;
             e->unk40 = 0;

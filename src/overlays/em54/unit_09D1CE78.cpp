@@ -26,10 +26,10 @@ void Unk089BEB90::func_09D1CE78_em54(Vec *pos) {
     s32 kind;
     s32 n;
     f32 f;
-    char *sub;
+    Unk089BEB90_E0 *sub;
     char *o;
 
-    sub = (char *)this + 0xE0;
+    sub = &this->unkE0;
     f = 1.0f;
     kind = 0x1D;
     n = 0xF;
@@ -44,7 +44,7 @@ void Unk089BEB90::func_09D1CE78_em54(Vec *pos) {
     switch (this->unkD) {
     case 0:
     case 2:
-        switch (*(u8 *)(sub + 0x18)) {
+        switch (sub->unk18) {
         case 0:
         case 1:
         default:
@@ -69,7 +69,7 @@ void Unk089BEB90::func_09D1CE78_em54(Vec *pos) {
     case 1:
         f = 0.7f;
         n = 0x11;
-        if (*(u8 *)(sub + 0x18) != 1) {
+        if (sub->unk18 != 1) {
             kind = 0x1C;
         } else {
             kind = 0x1F;

@@ -26,16 +26,16 @@ static inline s32 none(u8 n) {
 }
 
 void Unk089BD72C::func_09B8E628_game_task() {
-    char *e;
+    Unk089BD72C_E0 *e;
     u8 *t;
     u8 n;
     f32 v;
 
-    e = (char *)this + 0xE0;
+    e = &this->unkE0;
     if (this->unk1E == 0) {
         return;
     }
-    n = *(u8 *)(e + 1);
+    n = e->unk1;
     if (n >= 5 || n == 0xFF) {
         return;
     }
@@ -56,14 +56,14 @@ void Unk089BD72C::func_09B8E628_game_task() {
         return;
     }
     this->unk2B = t[n];
-    if (*(u8 *)(e + 0x17) == 1) {
+    if (e->unk17 == 1) {
         this->unk2B |= 0x80;
-    } else if (*(u8 *)(e + 0x17) == 2) {
+    } else if (e->unk17 == 2) {
         this->unk2B |= 0x40;
     }
-    this->unk27 = D_09C060D8_game_task[*(u8 *)(e + 1)];
-    if (0.0f != *(f32 *)(e + 4)) {
-        v = *(f32 *)(e + 4) * D_09C060C0_game_task[*(u8 *)(e + 1)];
+    this->unk27 = D_09C060D8_game_task[e->unk1];
+    if (0.0f != e->unk4) {
+        v = e->unk4 * D_09C060C0_game_task[e->unk1];
         if (v >= 255.0f) {
             this->unk1E = 0xFF;
         } else if (v <= 1.0f) {

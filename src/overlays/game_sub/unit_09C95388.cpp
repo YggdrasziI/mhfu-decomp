@@ -35,24 +35,6 @@ typedef struct Rec {
     f32 f8;
 } Rec;
 
-typedef struct Sub {
-    char pad0[0x10];
-    Vec v10;
-    Vec v20;
-    f32 f30;
-    char pad34[0xC];
-    s32 w40;
-    s32 w44;
-    s32 w48;
-    char pad4C[4];
-    s32 w50;
-    s32 w54;
-    s32 w58;
-    char pad5C[4];
-    s8 b60;
-    u8 b61;
-} Sub;
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
@@ -104,18 +86,18 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 void Unk089BDF08::func_09C95388_game_sub() {
     Rec *rec;
-    Sub *s;
+    Unk089BDF08_60 *s;
     s8 r;
     Vec v;
 
-    s = (Sub *)((char *)this + 0x60);
+    s = &this->unk60;
     rec = &D_09CD3438_game_sub[this->unk60.unk60];
 
     switch (this->unk2A) {
     case 0:
         this->unk2A++;
-        s->b61 = 0;
-        s->b60 = r = this->func_09C96F38_game_sub();
+        s->unk61 = 0;
+        s->unk60 = r = this->func_09C96F38_game_sub();
         if (r == 0) {
             PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
@@ -124,29 +106,29 @@ void Unk089BDF08::func_09C95388_game_sub() {
             return;
         } else {
             vec_set(&v, 0.0f, 0.0f,
-                    (f32)((s32)func_088900C4(D_08A631A0, 1) % (s32)(0.5f * s->f30)), 0.0f);
+                    (f32)((s32)func_088900C4(D_08A631A0, 1) % (s32)(0.5f * s->unk30)), 0.0f);
             rot_yp(&v, 6.2831855f * (360.0f * (f32)func_088900C4(D_08A631A0, 1) / 65536.0f / 360.0f));
-            vec_add(&s->v10, &v, &this->unk10);
+            vec_add(&s->unk10, &v, &this->unk10);
             this->unk38 = 10;
-            s->w58 = 0;
-            s->w50 = 0;
-            s->w40 = s->w54 = (func_088900C4(D_08A631A0, 1) & 0xF) << 12;
-            s->w44 = 0x20;
-            s->w48 = 0;
-            vec_set(&s->v20, 0.1f, 0.1f, 0.1f, 0.0f);
-            s->w50 = 0;
+            s->unk58 = 0;
+            s->unk50 = 0;
+            s->unk40 = s->unk54 = (func_088900C4(D_08A631A0, 1) & 0xF) << 12;
+            s->unk44 = 0x20;
+            s->unk48 = 0;
+            vec_set(&s->unk20, 0.1f, 0.1f, 0.1f, 0.0f);
+            s->unk50 = 0;
             return;
         }
         return;
     case 1:
-        s->v20.x += rec->f8 / 10.0f;
-        s->v20.y += rec->f8 / 10.0f;
-        s->v20.z += rec->f8 / 10.0f;
+        s->unk20.x += rec->f8 / 10.0f;
+        s->unk20.y += rec->f8 / 10.0f;
+        s->unk20.z += rec->f8 / 10.0f;
         if ((f32)--this->unk38 <= 0.0f) {
             this->unk29 = 1;
             this->unk2A = 0;
             this->unk38 = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
-            vec_set(&s->v20, rec->f8, rec->f8, rec->f8, 0.0f);
+            vec_set(&s->unk20, rec->f8, rec->f8, rec->f8, 0.0f);
         }
         break;
     }

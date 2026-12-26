@@ -17,18 +17,18 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 D_09CF3480_game_sub[];
-extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
 void Unk089BDFA8::func_09C9B9F0_game_sub() {
-    char *e;
+    Unk089BDFA8_60 *e;
     u8 i;
 
-    e = (char *)this + 0x60;
+    e = this->unk60;
     for (i = 0; i < D_09CF3480_game_sub[this->unk24]; i++) {
-        if (*(s32 *)(e + 0x48) != 0) {
-            func_09C33870_game_sub(D_09D19760_game_sub, *(char **)(e + 0x48), 1);
+        if (e->unk48 != 0) {
+            func_09C33870_game_sub(D_09D19760_game_sub, e->unk48, 1);
         }
-        e += 0x50;
+        e++;
     }
     this->func_09C56F68_game_sub();
 }

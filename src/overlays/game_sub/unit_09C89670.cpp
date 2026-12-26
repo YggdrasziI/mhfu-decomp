@@ -16,25 +16,25 @@ extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CEEE10_game_sub[];
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BDE40::func_09C89670_game_sub() {
-    char *e;
+    Unk089BDE40_D0_2 *e;
     s32 i;
     s32 n;
-    char *o;
+    Unk09D19760_19BC0 *o;
 
-    e = (char *)this + 0xD0;
+    e = this->unkD0_2;
     n = D_09CEEE10_game_sub[this->unk24];
     i = 0;
     if (n > 0) {
         do {
-            o = *(char **)(e + 4);
-            if (o != 0 && (s32)((*(s32 *)(o + 4) & 4) != 0) == 0) {
-                func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)o, o + 0x10, 0);
+            o = e->unk4;
+            if (o != 0 && (s32)((o->unk4 & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)o, &o->unk10, 0);
             }
             i++;
-            e += 0x40;
+            e++;
         } while (i < n);
     }
 }

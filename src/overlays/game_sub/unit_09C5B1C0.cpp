@@ -102,7 +102,7 @@ void Unk089BDBE8::func_09C5B1C0_game_sub() {
         vec_add(&e->unk10, &m.r[3], &v);
         if (e->unk22 & 1) {
             if (e->unk0 != 0) {
-                vec_copy(&e->unk10, (Vec *)(e->unk0 + 0x10));
+                vec_copy(&e->unk10, &e->unk0->unk10);
             }
         }
         i++;

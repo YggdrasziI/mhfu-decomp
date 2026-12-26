@@ -22,16 +22,16 @@ extern u8 func_0885CCE8(Unk08A62C54 *, char *);
 
 void Unk089BD3A0::func_09B70070_game_task() {
     char *owner = ((char *)this->unk10);
-    char *sub = (char *)this + 0xF0;
+    Unk089BD3A0_F0 *sub = &this->unkF0;
     char *item = owner + 0x4E8;
 
     this->unkF0.unk28 = *(f32 *)(owner + 0x380);
     this->unkF0.unk34 = *(u16 *)(owner + 0x4EC);
     *(char **)((char *)this + 0x120) = D_08979448[D_08960B9F[*(u16 *)(owner + 0x4EA) * 0x1C]] + (this->unkF0.unk34 & 0xF) * 0x18;
     if (func_0885CCE8(D_08A62C54, item) == 1) {
-        *(u8 *)(sub + 0x39) = 0;
+        sub->unk39 = 0;
     } else {
-        *(u8 *)(sub + 0x39) = 1;
+        sub->unk39 = 1;
     }
 }
 

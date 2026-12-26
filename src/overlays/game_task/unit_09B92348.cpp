@@ -36,22 +36,6 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-typedef struct Sub {    /* at +0xE0 of the object */
-    f32 f0;         /* 0x00 */
-    char pad4[0x2E];
-    u16 h32;        /* 0x32 */
-    char pad34[5];
-    u8 b39;         /* 0x39 */
-    char pad3A[2];
-    f32 f3C;        /* 0x3C */
-    char pad40[2];
-    s16 h42;        /* 0x42 */
-    f32 f44;        /* 0x44 */
-    char pad48[3];
-    u8 b4B;         /* 0x4B */
-    char pad4C[0x14];
-} Sub;
-
 #define F32(p, k) (*(f32 *)((char *)(p) + (k)))
 
 extern "C" {
@@ -231,20 +215,20 @@ static inline f32 vec_yaw(Vec *v) {
 
 void Unk089BD7F8::func_09B92348_game_task() {
     Vec d;
-    Sub *s = (Sub *)((char *)this + 0xE0);
+    Unk089BD7F8_E0 *s = &this->unkE0;
     f32 x;
     f32 z;
     f32 px;
     f32 pz;
 
-    if (s->b4B == 0 && this->unk8A == 3) {
+    if (s->unk4B == 0 && this->unk8A == 3) {
         ((C *)this)->v28();
         return;
     }
     this->func_09B674C0_game_task((UnkObj_A *)((char *)this->unk10), 1, D_09C08738_game_task);
     this->unk1C = 0;
-    s->b39 = 1;
-    s->f3C = vec_dist(&this->unk40, &this->unk10->unk200);
+    s->unk39 = 1;
+    s->unk3C = vec_dist(&this->unk40, &this->unk10->unk200);
     z = F32(((char *)this->unk10), 0x208);
     pz = this->unk40.z;
     x = F32(((char *)this->unk10), 0x200);
@@ -253,9 +237,9 @@ void Unk089BD7F8::func_09B92348_game_task() {
     d.y = 0.0f;
     d.z = pz - z;
     d.w = 0.0f;
-    s->h32 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000;
-    s->h42 = (s32)(s->f3C / 30.0f);
-    s->f44 = abs_vfpu(this->unk40.y - (F32(((char *)this->unk10), 0x204) + s->f0 - 30.0f)) / (f32)s->h42;
+    s->unk32 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000;
+    s->unk42 = (s32)(s->unk3C / 30.0f);
+    s->unk44 = abs_vfpu(this->unk40.y - (F32(((char *)this->unk10), 0x204) + s->unk0 - 30.0f)) / (f32)s->unk42;
     ((C *)this)->v24();
     set_pm(this, (PMF)&C::v24);
 }

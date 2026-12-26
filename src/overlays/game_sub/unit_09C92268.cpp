@@ -17,16 +17,16 @@ typedef short s16;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
 void Unk089BDEB8::func_09C92268_game_sub() {
-    char *p;
+    Unk089BDEB8_60 *p;
     s16 i;
 
-    p = (char *)this + 0x60;
-    for (i = 0; i < 3; i++, p += 0x50) {
-        if (*(s32 *)p != 0) {
-            func_09C33870_game_sub(D_09D19760_game_sub, *(char **)p, 1);
+    p = this->unk60;
+    for (i = 0; i < 3; i++, p++) {
+        if (p->unk0 != 0) {
+            func_09C33870_game_sub(D_09D19760_game_sub, p->unk0, 1);
         }
     }
     this->func_09C56F68_game_sub();

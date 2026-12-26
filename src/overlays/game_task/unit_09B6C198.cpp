@@ -19,25 +19,6 @@ typedef float f32;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-struct Part {
-    s32 w0;
-    s32 flags;      /* 0x04 */
-    char pad8[8];
-    s32 w10;        /* 0x10 */
-    char pad14[0xC];
-    Vec pos;        /* 0x20 */
-    Unk09C18FD0_502C *self;      /* 0x30 */
-    PMF draw;       /* 0x34 */
-};
-
-struct Ent {
-    s16 idx;        /* 0x00 */
-    Part *part;     /* 0x04 */
-    s16 h8;
-    s16 hA;
-    s16 hC;
-};
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -52,7 +33,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09BFDD88_game_task[];
 extern char D_09BFDEE8_game_task[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09B66CF8_game_task(Unk09C18FD0 *, Part *);
+extern void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
 static f32 func_09B6C5C8_game_task(f32);
 static f32 func_09B6C5F0_game_task(f32, f32);
 
@@ -280,32 +261,32 @@ static f32 func_09B6C5F0_game_task(f32 y, f32 x) {
 }
 
 void Unk089BD35C::func_09B6C760_game_task() {
-    Ent *e = (Ent *)((char *)this + 0xE0);
+    Unk089BD35C_E0 *e = this->unkE0;
     s32 i;
 
     for (i = 0; i < 2; i++, e++) {
-        e->h8++;
-        e->hA++;
-        switch (e->idx) {
+        e->unk8++;
+        e->unkA++;
+        switch (e->unk0) {
         case 0:
-            if (e->h8 > 4) {
-                e->h8 = 1;
+            if (e->unk8 > 4) {
+                e->unk8 = 1;
             }
-            if (e->hA > 0x10) {
-                e->h8 = 1;
+            if (e->unkA > 0x10) {
+                e->unk8 = 1;
             }
             break;
         case 1:
-            if (e->h8 > 4) {
-                e->h8 = 1;
+            if (e->unk8 > 4) {
+                e->unk8 = 1;
             }
-            if (e->hA > 0x41) {
-                e->hA = 0x41;
+            if (e->unkA > 0x41) {
+                e->unkA = 0x41;
             }
             break;
         }
-        if (e->h8 > 0 && e->hA > 0 && e->part != 0) {
-            e->part->flags &= ~4;
+        if (e->unk8 > 0 && e->unkA > 0 && e->unk4 != 0) {
+            e->unk4->unk4 &= ~4;
         }
     }
 }
@@ -321,9 +302,9 @@ static inline void set_step_v12(Unk09C18FD0_502C *o) {
 void Unk089BD35C::func_09B6C840_game_task() {
     this->unk14 = 0;
     set_step_v12(this);
-    if (((Part *)this->unk84) != 0) {
-        func_09B66CF8_game_task(D_09C18FD0_game_task, ((Part *)this->unk84));
-        *(Part **)&this->unk84 = 0;
+    if (this->unk84 != 0) {
+        func_09B66CF8_game_task(D_09C18FD0_game_task, this->unk84);
+        this->unk84 = 0;
     }
     if (this->unkD == 0x16) {
         this->func_09B6C8E8_game_task();
@@ -331,13 +312,13 @@ void Unk089BD35C::func_09B6C840_game_task() {
 }
 
 void Unk089BD35C::func_09B6C8E8_game_task() {
-    Ent *e = (Ent *)((char *)this + 0xE0);
+    Unk089BD35C_E0 *e = this->unkE0;
     s32 i;
 
     for (i = 0; i < 2; i++, e++) {
-        if (e->part != 0) {
-            func_09B66CF8_game_task(D_09C18FD0_game_task, e->part);
-            e->part = 0;
+        if (e->unk4 != 0) {
+            func_09B66CF8_game_task(D_09C18FD0_game_task, e->unk4);
+            e->unk4 = 0;
         }
     }
 }

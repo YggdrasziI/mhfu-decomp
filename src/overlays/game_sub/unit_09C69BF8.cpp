@@ -33,18 +33,6 @@ typedef struct F3 { f32 a, b, c; } F3;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Ent {
-    Unk09D19760_19BC0 *obj;
-    char pad4[0xC];
-    Vec pos;
-    char pad20[0x14];
-    f32 f34;
-    s16 h38;
-    s16 h3A;
-    s16 h3C;
-    s16 h3E;
-} Ent;
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
@@ -196,14 +184,14 @@ void Unk089BDD00::func_09C69BF8_game_sub() {
     Vec dst;
     Mtx *m;
     char *owner;
-    Ent *e;
+    Unk089BDD00_60 *e;
     s16 n;
     s16 i;
     f32 a;
     u8 kind;
 
     owner = ((char *)this->unkC);
-    e = (Ent *)((char *)this + 0x60);
+    e = this->unk60;
     this->unk29 = 0;
     this->unk38 = 0;
     kind = this->unk24;
@@ -224,20 +212,20 @@ void Unk089BDD00::func_09C69BF8_game_sub() {
         break;
     }
     for (i = 0; i < n; i++) {
-        e->h38 = i;
-        e->h3A = 0;
-        e->f34 = this->unk3C;
+        e->unk38 = i;
+        e->unk3A = 0;
+        e->unk34 = this->unk3C;
         switch (this->unk24) {
         case 0:
-            e->h3C = func_088900C4(D_08A631A0, 1);
-            e->h3E = (u8)func_088900C4(D_08A631A0, 1) - 0x80;
-            vec_copy(&this->unk10, &e->pos);
+            *(s16 *)&e->unk3C = func_088900C4(D_08A631A0, 1);
+            e->unk3E = (u8)func_088900C4(D_08A631A0, 1) - 0x80;
+            vec_copy(&this->unk10, &e->unk10);
             break;
         }
-        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 10, 0);
-        if (e->obj != 0) {
-            e->obj->unk20 = i;
-            func_09C56DF8_game_sub(e->obj, this);
+        e->unk0 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 10, 0);
+        if (e->unk0 != 0) {
+            e->unk0->unk20 = i;
+            func_09C56DF8_game_sub(e->unk0, this);
         }
         e++;
     }

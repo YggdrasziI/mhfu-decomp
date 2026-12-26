@@ -142,9 +142,9 @@ void Unk089BDF08::func_09C94878_game_sub() {
     f32 x, y, z;
 
     r = &D_09CD3438_game_sub[this->unk60.unk60];
-    sz = this->unk60.unk28;
-    sy = this->unk60.unk24;
-    sx = this->unk60.unk20;
+    sz = this->unk60.unk20.z;
+    sy = this->unk60.unk20.y;
+    sx = this->unk60.unk20.x;
     mode = r->mode;
     mtx_identity(&m);
     m.m[0] = sx;

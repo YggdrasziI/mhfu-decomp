@@ -175,7 +175,7 @@ SET_STATE(set_1D0, D_09C061D0_game_task, D_09C061D8_game_task)
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 void Unk089BD72C::func_09B8E808_game_task() {
-    char *e = (char *)this + 0xE0;
+    Unk089BD72C_E0 *e = &this->unkE0;
     Def *def = &D_09C0BD40_game_task[this->unkD];
     Row *row = &D_09C06040_game_task[this->unkE0.unkD];
     Mtx m;
@@ -217,7 +217,7 @@ void Unk089BD72C::func_09B8E808_game_task() {
             return;
         case 2:
             if (this->unkC4 != 0) {
-                if (--this->unkC4 == 0 && *(u8 *)(e + 1) != 0xFF) {
+                if (--this->unkC4 == 0 && e->unk1 != 0xFF) {
                     this->func_09B674C0_game_task(this->unk10, this->unkD + 1, D_09C05EB8_game_task);
                     this->func_09B8E1C0_game_task();
                     this->unk34 = D_09C05D18_game_task[0];
@@ -235,9 +235,9 @@ void Unk089BD72C::func_09B8E808_game_task() {
     if (this->unkC2 < 0x14 &&
         this->func_09B8F038_game_task(this->unkD0, this->unkC2, 0x3045, 1) < 0x2000) {
         f = def->f18 * row->f14;
-        if (*(u16 *)(e + 0x12) & 2) {
+        if (e->unk12 & 2) {
             f *= 4.0f;
-        } else if (*(u16 *)(e + 0x12) & 4) {
+        } else if (e->unk12 & 4) {
             f *= 0.2f;
         }
         acc.x = f * this->func_09B8F0A8_game_task(this->func_09B8F038_game_task(this->unkD0, this->unkC2, 0x3121, 4), 6);
@@ -263,8 +263,8 @@ void Unk089BD72C::func_09B8E808_game_task() {
     }
     if (this->func_09B8EE50_game_task() != 0) {
         this->func_09B8E628_game_task();
-        if (*(u8 *)(e + 1) == 0xFF) {
-            *(u8 *)(e + 0xE) = 0;
+        if (e->unk1 == 0xFF) {
+            e->unkE = 0;
         }
     }
 }

@@ -15,10 +15,10 @@ extern "C" {
 
 extern s16 D_09CED888_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(Unk09D19760 *, void *, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
 void Unk089BDE18::func_09C84B20_game_sub() {
-    char *e;
+    Unk089BDE18_60 *e;
     s16 n;
     s16 i;
     u8 k;
@@ -26,7 +26,7 @@ void Unk089BDE18::func_09C84B20_game_sub() {
 
     k = this->unk24;
     t = D_09CED888_game_sub[k];
-    e = (char *)this + 0x60;
+    e = this->unk60;
     switch (k) {
     case 3: {
         u8 c = this->unk29;
@@ -39,9 +39,9 @@ void Unk089BDE18::func_09C84B20_game_sub() {
     }
     }
     n = t;
-    for (i = 0; i < n; i++, e += 0x40) {
-        if (*(void **)e != 0) {
-            func_09C33870_game_sub(D_09D19760_game_sub, *(void **)e, 1);
+    for (i = 0; i < n; i++, e++) {
+        if (e->unk0 != 0) {
+            func_09C33870_game_sub(D_09D19760_game_sub, e->unk0, 1);
         }
     }
     ((Unk09D19760_19030_0 *)this)->func_09C56F68_game_sub();

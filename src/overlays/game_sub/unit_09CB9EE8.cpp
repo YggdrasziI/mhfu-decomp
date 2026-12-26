@@ -52,23 +52,23 @@ void Unk089BE188::func_09CB9EE8_game_sub() {
             done++;
             continue;
         }
-        e->unk20 += e->unk10;
-        e->unk24 += e->unk14;
-        e->unk28 += e->unk18;
+        e->unk20.x += e->unk10;
+        e->unk20.y += e->unk14;
+        e->unk20.z += e->unk18;
         e->unk14 += -9.8f;
         e->unk3C += e->unk3E;
-        g = func_09C3DA00_game_sub(D_09D1A060_game_sub, &e->unk20);
-        if (e->unk24 <= g) {
+        g = func_09C3DA00_game_sub(D_09D1A060_game_sub, &e->unk20.x);
+        if (e->unk20.y <= g) {
             if (--e->unk34 < 0) {
                 continue;
             }
-            e->unk24 = g;
+            e->unk20.y = g;
             e->unk14 *= -0.5f;
         }
         if (e->unk0) {
-            e->unk0->unk10.x = e->unk20;
-            e->unk0->unk10.y = e->unk24;
-            e->unk0->unk10.z = e->unk28;
+            e->unk0->unk10.x = e->unk20.x;
+            e->unk0->unk10.y = e->unk20.y;
+            e->unk0->unk10.z = e->unk20.z;
             e->unk0->unk4 &= ~4;
         }
     }

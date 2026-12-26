@@ -9,21 +9,20 @@
  * func_09C56F68_game_sub. */
 typedef int s32;
 typedef short s16;
-typedef struct { char pad[0x34]; char *h; char pad2[0x8]; } Slot;
 extern "C" {
 
 extern s16 D_09CF2160_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
+extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 void Unk089BDE90::func_09C8FB58_game_sub() {
-    Slot *p = (Slot *)((char *)this + 0x60);
+    Unk089BDE90_60 *p = this->unk60;
     s32 i = 0;
     s32 n = D_09CF2160_game_sub[this->unk24];
     if (n > 0) {
         do {
-            if (p->h != 0) {
-                func_09C33870_game_sub(D_09D19760_game_sub, p->h, 1);
-                p->h = 0;
+            if (p->unk34 != 0) {
+                func_09C33870_game_sub(D_09D19760_game_sub, p->unk34, 1);
+                p->unk34 = 0;
             }
             i++;
             p++;

@@ -19,16 +19,6 @@ typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-struct Sub {
-    u8 state;
-    u8 b1, b2, b3;
-    s16 ang;
-    s16 spin;
-    f32 speed;
-    f32 scale;
-    Vec v10;
-};
-
 struct Part {
     char pad0[0x10];
     s32 w10;
@@ -141,14 +131,14 @@ void Unk089BEC5C::func_09D1E260_em54() {
     Vec v;
     Mtx m;
     UnkObj_A *owner;
-    Sub *sub;
+    Unk089BEC5C_100 *sub;
     f32 ang;
     f32 dist;
     u8 idx;
     f32 amp;
 
     owner = this->unk10;
-    sub = (Sub *)((char *)this + 0x100);
+    sub = &this->unk100;
     this->func_09B67638_game_task(0x200);
     this->func_09B674C0_game_task(owner, 1, D_09D37540_em54);
     this->unk34 = D_09D37508_em54[this->unk26];
@@ -181,8 +171,8 @@ void Unk089BEC5C::func_09D1E260_em54() {
     }
     if (this->unkE0 == 1 && idx == 7) {
         vec_copy(&this->unkF0, &this->unk40);
-        vec_copy(&this->unkF0, &sub->v10);
-        sub->scale = 0.005f * (90.0f + 20.0f * func_088526B4(D_089CC438));
+        vec_copy(&this->unkF0, &sub->unk10);
+        sub->unkC = 0.005f * (90.0f + 20.0f * func_088526B4(D_089CC438));
     } else {
         v.x = 0.0f;
         v.y = 0.0f;
@@ -201,24 +191,24 @@ void Unk089BEC5C::func_09D1E260_em54() {
                 v.z = 0.0f;
             }
             *(F3 *)&this->unk40 = *(F3 *)&m.r[3];
-            vec_copy(&this->unk40, &sub->v10);
+            vec_copy(&this->unk40, &sub->unk10);
         } else {
-            vec_copy(&this->unk40, &sub->v10);
+            vec_copy(&this->unk40, &sub->unk10);
         }
         vec_add(&v, &this->unk40);
         if (this->unkD == 4) {
-            sub->scale = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
-            sub->v10.y = this->unk40.y = this->unk10->unk2CC;
+            sub->unkC = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
+            sub->unk10.y = this->unk40.y = this->unk10->unk2CC;
         } else if (this->unkD == 5) {
-            sub->scale = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
-            sub->v10.y = this->unk40.y = this->unk10->unk2CC;
+            sub->unkC = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
+            sub->unk10.y = this->unk40.y = this->unk10->unk2CC;
         } else {
-            sub->scale = 0.01f * (100.0f + 20.0f * func_088526B4(D_089CC438));
+            sub->unkC = 0.01f * (100.0f + 20.0f * func_088526B4(D_089CC438));
         }
     }
-    sub->state = 0;
-    sub->ang = (s32)(0.5f + 65536.0f * (360.0f * func_088526B4(D_089CC438)) / 360.0f);
-    sub->b3 = 0;
+    sub->unk0 = 0;
+    sub->unk4 = (s32)(0.5f + 65536.0f * (360.0f * func_088526B4(D_089CC438)) / 360.0f);
+    sub->unk3 = 0;
     *(Part **)&this->unk84 = func_09B66C68(D_09C18FD0);
     if (((Part *)this->unk84) != 0) {
         ((Part *)this->unk84)->w10 = 0;

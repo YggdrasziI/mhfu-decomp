@@ -16,29 +16,29 @@ extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CE6DF0_game_sub[];
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BDC10::func_09C5D078_game_sub() {
-    char *e;
+    Unk089BDC10_60 *e;
     s32 i;
     s32 n;
-    char *o;
+    Unk09D19760_19BC0 *o;
 
-    e = (char *)this + 0x60;
+    e = this->unk60;
     n = D_09CE6DF0_game_sub[this->unk24];
     i = 0;
     if (n > 0) {
         do {
-            o = *(char **)e;
-            if (o != 0 && (s32)((*(s32 *)(o + 4) & 4) != 0) == 0) {
-                if (*(u8 *)(e + 0x50) != 0) {
-                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)o, o + 0x10, 0);
+            o = e->unk0;
+            if (o != 0 && (s32)((o->unk4 & 4) != 0) == 0) {
+                if (e->unk50 != 0) {
+                    func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)o, &o->unk10, 0);
                 } else {
-                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)o, o + 0x10, 0);
+                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)o, &o->unk10, 0);
                 }
             }
             i++;
-            e += 0x60;
+            e++;
         } while (i < n);
     }
 }
