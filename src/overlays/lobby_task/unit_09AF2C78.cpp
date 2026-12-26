@@ -5,22 +5,15 @@
 /* Places the sprite above its owner, with a size and an offset that follow the camera distance.
  * Owns one pointer to a virtual member: D_09B0D760 {0, 0x24, 0}. */
 
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_camera.h"
 
 #pragma optimize_for_size off
 
 typedef signed char s8;
 typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -73,18 +66,6 @@ static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
     }
 }
 
-typedef struct Vtx {
-    f32 u;
-    f32 v;
-    u8 r;
-    u8 g;
-    u8 b;
-    u8 a;
-    f32 x;
-    f32 y;
-    f32 z;
-} Vtx;
-
 typedef struct Owner {
     char pad0[0x1E8];
     u8 kind;
@@ -103,19 +84,11 @@ typedef struct Node {
     Vec pos;
 } Node;
 
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    u8 alpha;
-    char pad61[0x3];
-    s32 w64;
-    Vtx vtx[4];
-} Obj;
-
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern f32 D_09B0D6C8_lobby_task[];
-extern Vtx D_09B0D6E0_lobby_task[];
+extern Unk089BB074_68 D_09B0D6E0_lobby_task[];
 extern f32 D_09B0D770_lobby_task;
 extern f32 D_09B0D778_lobby_task;
 
@@ -128,7 +101,7 @@ static inline f32 depth(Vec *v) {
     return c->unkB80[14] + (v->z * c->unkB80[10] + (v->x * c->unkB80[2] + v->y * c->unkB80[6]));
 }
 
-void func_09AF2C78_lobby_task(Obj *o) {
+void Unk089BB074::func_09AF2C78_lobby_task() {
     Vec v;
     Vec t;
     Vec w;
@@ -140,21 +113,21 @@ void func_09AF2C78_lobby_task(Obj *o) {
     f32 s;
     f32 size;
     Unk089CBBE4 *c;
-    Vtx *e;
-    Vtx *q;
+    Unk089BB074_68 *e;
+    Unk089BB074_68 *q;
     s32 i;
 
-    p = ((Owner *)o->unkC);
-    o->unk38 = (o->unk38 + 1) % 32;
+    p = ((Owner *)this->unkC);
+    this->unk38 = (this->unk38 + 1) % 32;
     if (is_on(p) == 0) {
-        o->unk48 &= ~0x10;
+        this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
         return;
     }
-    o->alpha = o->unkC->unk230;
+    this->unk60 = this->unkC->unk230;
     vec_set(&v, 20.0f, D_09B0D6C8_lobby_task[p->kind], 80.0f, 0.0f);
     if (p->kind == 1 && (p->b480 == 4 || p->b480 == 5)) {
         v.y += 70.0f;
@@ -165,35 +138,35 @@ void func_09AF2C78_lobby_task(Obj *o) {
     d = -1.0f * depth(&v);
     if (d < D_09B0D770_lobby_task) {
         r = d / D_09B0D770_lobby_task;
-        o->w64 = 2;
+        this->unk64 = 2;
         r = 1.0f - r;
-        o->unk3C = 1.0f - 0.75f * r;
+        this->unk3C = 1.0f - 0.75f * r;
     } else if (d < D_09B0D778_lobby_task) {
         r2 = (d - D_09B0D770_lobby_task) / (D_09B0D778_lobby_task - D_09B0D770_lobby_task);
-        o->w64 = r2 < 0.25f ? 2 : 1;
-        o->unk3C = 1.0f;
+        this->unk64 = r2 < 0.25f ? 2 : 1;
+        this->unk3C = 1.0f;
     } else {
         r3 = d / D_09B0D778_lobby_task;
-        o->w64 = 1;
+        this->unk64 = 1;
         r3 = r3 - 1.0f;
-        o->unk3C = 1.0f + 0.75f * r3;
+        this->unk3C = 1.0f + 0.75f * r3;
     }
-    s = (o->unk38 & 0x10) ? 0.8f : 1.0f;
-    size = o->unk3C * s;
-    vec_scale(&t, &v, o->unk3C);
+    s = (this->unk38 & 0x10) ? 0.8f : 1.0f;
+    size = this->unk3C * s;
+    vec_scale(&t, &v, this->unk3C);
     v.y = t.y;
     vec_xform((Mtx *)D_089CBBE4->unkCC0, &v, &v);
-    vec_add(&p->pos, &v, &((Node *)o->unk44)->pos);
-    e = o->vtx;
+    vec_add(&p->pos, &v, &((Node *)this->unk44)->pos);
+    e = this->unk68;
     q = D_09B0D6E0_lobby_task;
     for (i = 0; i < 4; i++, q++, e++) {
-        vec_set(&w, q->x, q->y, q->z, 0.0f);
+        vec_set(&w, q->unkC, q->unk10, q->unk14, 0.0f);
         vec_xform((Mtx *)D_089CBBE4->unkC80, &w, &w);
         vec_scale(&w, &w, size);
-        e->x = ((Node *)o->unk44)->pos.x + w.x;
-        e->y = ((Node *)o->unk44)->pos.y + w.y;
-        e->z = ((Node *)o->unk44)->pos.z + w.z;
-        e->a = o->alpha;
+        e->unkC = ((Node *)this->unk44)->pos.x + w.x;
+        e->unk10 = ((Node *)this->unk44)->pos.y + w.y;
+        e->unk14 = ((Node *)this->unk44)->pos.z + w.z;
+        e->unkB = this->unk60;
     }
 }
 

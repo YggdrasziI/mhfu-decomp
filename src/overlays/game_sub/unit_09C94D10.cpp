@@ -6,34 +6,18 @@
  * the position to the object pointed to by +0x44.
  * Structure and member names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
-typedef unsigned char u8;
-typedef int s32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct Link {
     char pad0[0x10];
     Vec pos;
 } Link;
 
-typedef struct Anchor {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[0x10];
-    f32 radius;
-} Anchor;
-
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    char pad58[0x8];
-    Anchor anchor;
-} Obj;
+extern "C" {
 
 extern void func_09C95388_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C956F8_game_sub(Unk09D19760_19030_0 *);
@@ -87,38 +71,40 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C94D10_game_sub(Obj *obj) {
-    Anchor *an = &obj->anchor;
+void Unk089BDF08::func_09C94D10_game_sub() {
+    Unk089BDF08_60 *an = &this->unk60;
     Vec d;
     f32 len;
 
-    switch (obj->base.unk29) {
+    switch (this->unk29) {
     case 0:
-        func_09C95388_game_sub((Unk09D19760_19030_0 *)obj);
+        func_09C95388_game_sub((Unk09D19760_19030_0 *)this);
         break;
     case 1:
-        func_09C956F8_game_sub((Unk09D19760_19030_0 *)obj);
+        func_09C956F8_game_sub((Unk09D19760_19030_0 *)this);
         break;
     case 2:
-        func_09C95D18_game_sub((Unk09D19760_19030_0 *)obj);
+        func_09C95D18_game_sub((Unk09D19760_19030_0 *)this);
         break;
     case 3:
-        func_09C96A48_game_sub((Unk09D19760_19030_0 *)obj);
+        func_09C96A48_game_sub((Unk09D19760_19030_0 *)this);
         break;
     case 4:
-        func_09C96E30_game_sub((Unk09D19760_19030_0 *)obj);
+        func_09C96E30_game_sub((Unk09D19760_19030_0 *)this);
         break;
     }
-    if (obj->base.unk29 < 3) {
-        vec_sub(&d, (Vec *)(f32 *)(f32 *)obj->base.unk10, &an->pos);
+    if (this->unk29 < 3) {
+        vec_sub(&d, (Vec *)(f32 *)(f32 *)this->unk10, &an->unk10);
         d.y = 0.0f;
         len = vec_len(&d);
-        if (len > an->radius) {
+        if (len > an->unk30) {
             vec_normalize(&d);
-            obj->base.unk10[0] = an->pos.x + d.x * an->radius;
-            obj->base.unk10[1] = an->pos.y + d.y * an->radius;
-            obj->base.unk10[2] = an->pos.z + d.z * an->radius;
+            this->unk10[0] = an->unk10.x + d.x * an->unk30;
+            this->unk10[1] = an->unk10.y + d.y * an->unk30;
+            this->unk10[2] = an->unk10.z + d.z * an->unk30;
         }
     }
-    vec_copy((Vec *)(f32 *)(f32 *)obj->base.unk10, &((Link *)(obj->base.unk44))->pos);
+    vec_copy((Vec *)(f32 *)(f32 *)this->unk10, &((Link *)(this->unk44))->pos);
+}
+
 }

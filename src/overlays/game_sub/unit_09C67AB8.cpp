@@ -6,42 +6,15 @@
  * .data.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-struct Ent {
-    char *child;        /* 0x00 */
-    char pad04[0x1C];
-    f32 f20;            /* 0x20 */
-    f32 f24;            /* 0x24 */
-    f32 f28;            /* 0x28 */
-    char pad2C[8];
-    f32 f34;            /* 0x34 */
-    char pad38[4];
-    s16 h3C;            /* 0x3C */
-    s16 h3E;            /* 0x3E */
-    s16 h40;            /* 0x40 */
-    s16 h42;            /* 0x42 */
-    s16 h44;            /* 0x44 */
-    char pad46[0xA];
-};
-
-struct Obj : Unk09D19760_19030_0 {
-    char pad58[0x8];
-    Ent ent[1];         /* 0x60 */
-    char padB0[0x190];
-    f32 f240;           /* 0x240 */
-    f32 f244;
-    f32 f248;           /* 0x248 */
-};
 
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
@@ -49,87 +22,87 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CE95B0_game_sub[];
 u16 func_088900C4(Unk08A631A0 *, s32);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
-void func_09C68310_game_sub(Obj *p);
+void func_09C56DF8_game_sub(char *p, Unk089BDCB0 *v);
+void func_09C68310_game_sub(Unk089BDCB0 *p);
 
-void func_09C67AB8_game_sub(Obj *obj) {
+void Unk089BDCB0::func_09C67AB8_game_sub() {
     s16 n;
-    Ent *e;
+    Unk089BDCB0_60 *e;
     s16 i;
     f32 y;
     char *c;
 
-    obj->unk38 = 0;
-    n = D_09CE95B0_game_sub[obj->unk24];
-    e = obj->ent;
-    switch (obj->unk24) {
+    this->unk38 = 0;
+    n = D_09CE95B0_game_sub[this->unk24];
+    e = this->unk60;
+    switch (this->unk24) {
     case 0:
-        obj->unk10[1] += 20.0f;
+        this->unk10[1] += 20.0f;
         break;
     case 6:
-        y = obj->unk10[1];
-        obj->unk10[0] = 0.0f;
-        obj->unk10[1] = 0.0f;
-        obj->unk10[2] = 0.0f;
+        y = this->unk10[1];
+        this->unk10[0] = 0.0f;
+        this->unk10[1] = 0.0f;
+        this->unk10[2] = 0.0f;
         break;
     }
     for (i = 0; i < n; i++, e++) {
-        e->h3C = i;
-        e->h42 = 0;
-        e->f34 = obj->unk3C;
-        e->h44 = 0;
-        e->f20 = 0.0f;
-        e->f24 = 0.0f;
-        e->f28 = 0.0f;
-        switch (obj->unk24) {
+        e->unk3C = i;
+        e->unk42 = 0;
+        e->unk34 = this->unk3C;
+        e->unk44 = 0;
+        e->unk20 = 0.0f;
+        e->unk24 = 0.0f;
+        e->unk28 = 0.0f;
+        switch (this->unk24) {
         case 0:
-            e->h3E = func_088900C4(D_08A631A0, 1);
-            e->h40 = 0;
+            e->unk3E = func_088900C4(D_08A631A0, 1);
+            e->unk40 = 0;
             break;
         case 1:
         case 5:
         case 8:
         case 9:
         case 10:
-            e->h3C = func_088900C4(D_08A631A0, 1) & 7;
-            e->h42 = -(i & 1) * 4;
-            e->h3E = 0;
-            e->h40 = 0;
-            e->f20 = (f32)i * (10.0f * obj->f240 * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
-            e->f24 = 0.0f;
-            e->f28 = (f32)i * (10.0f * obj->f248 * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
+            e->unk3C = func_088900C4(D_08A631A0, 1) & 7;
+            e->unk42 = -(i & 1) * 4;
+            e->unk3E = 0;
+            e->unk40 = 0;
+            e->unk20 = (f32)i * (10.0f * this->unk240 * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
+            e->unk24 = 0.0f;
+            e->unk28 = (f32)i * (10.0f * this->unk248 * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)));
             break;
         case 2:
-            e->h3C = func_088900C4(D_08A631A0, 1) & 7;
-            e->h3E = 0;
-            e->h40 = 0;
+            e->unk3C = func_088900C4(D_08A631A0, 1) & 7;
+            e->unk3E = 0;
+            e->unk40 = 0;
             break;
         case 3:
         case 4:
         case 7:
-            e->h3E = func_088900C4(D_08A631A0, 1);
-            e->h40 = (u8)func_088900C4(D_08A631A0, 1) - 0x80;
+            e->unk3E = func_088900C4(D_08A631A0, 1);
+            e->unk40 = (u8)func_088900C4(D_08A631A0, 1) - 0x80;
             break;
         case 6:
-            e->h42 = -i * 2;
-            e->f24 = y;
-            e->h3C = func_088900C4(D_08A631A0, 1) & 7;
-            e->h3E = 0;
-            e->h40 = 0;
+            e->unk42 = -i * 2;
+            e->unk24 = y;
+            e->unk3C = func_088900C4(D_08A631A0, 1) & 7;
+            e->unk3E = 0;
+            e->unk40 = 0;
             break;
         }
         c = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 8, 0);
-        e->child = c;
+        e->unk0 = c;
         if (c != 0) {
             c[0x20] = i;
-            func_09C56DF8_game_sub(e->child, obj);
+            func_09C56DF8_game_sub(e->unk0, this);
         }
     }
-    func_09C68310_game_sub(obj);
+    func_09C68310_game_sub(this);
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            obj->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }
