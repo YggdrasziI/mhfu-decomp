@@ -16,10 +16,7 @@ typedef int s32;
 /* First step of the menu: clears its state, starts the help window and sets
  * the next step. */
 
-struct C {
-    void func_09ADCBD0_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef unsigned char (Unk09B22D70_A888::*PMF)();
 
 struct Win {
     char pad0[0x31];
@@ -53,32 +50,32 @@ static inline void start(Unk089CBBE4 *g) {
     }
 }
 
-extern "C" s32 func_09ADCA48_lobby_task(Unk09B22D70_A888 *arg0) {
+u8 Unk09B22D70_A888::func_09ADCA48_lobby_task() {
     PMF pm;
 
-    arg0->unk3B = 0;
-    arg0->unk3A = 0;
-    arg0->unk39 = 0;
-    arg0->unk38 = 0;
-    arg0->unk36 = 0;
-    arg0->unk37 = 0;
-    arg0->unk46 = arg0->unk40[0] = arg0->unk40[1] = 0;
-    arg0->unk30 = 0;
-    arg0->unk5D = 0;
-    arg0->unk5E = 0xFF;
-    arg0->unk63 = 0;
+    this->unk3B = 0;
+    this->unk3A = 0;
+    this->unk39 = 0;
+    this->unk38 = 0;
+    this->unk36 = 0;
+    this->unk37 = 0;
+    this->unk46 = this->unk40[0] = this->unk40[1] = 0;
+    this->unk30 = 0;
+    this->unk5D = 0;
+    this->unk5E = 0xFF;
+    this->unk63 = 0;
     D_089CBBEC->unk5E8 &= ~4;
     D_089CBBEC->unk5FE = 5;
     D_089CBBEC->unk5FC = 0;
     D_089CBBEC->unk5FF = -1;
-    if (arg0->unk34 == 0) {
+    if (this->unk34 == 0) {
         start(D_089CBBE4);
     }
-    arg0->unk60 = 1;
+    this->unk60 = 1;
     func_088D897C((UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
-    pm = &C::func_09ADCBD0_lobby_task;
+    pm = &Unk09B22D70_A888::func_09ADCBD0_lobby_task;
     if (pm) {
-        *(PMF *)&arg0->unk24[0] = pm;
+        this->unk24 = pm;
     }
     return 1;
 }

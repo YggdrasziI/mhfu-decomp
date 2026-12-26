@@ -49,19 +49,19 @@ static inline void put_color(u8 i, Unk089CC438_6AC3E *c) {
     g->unk4A0.unk6A79E[i].unk3 = c->unk3;
 }
 
-void func_09AE24A8_lobby_task(Unk09B22D70_A888 *arg0) {
+void Unk09B22D70_A888::func_09AE24A8_lobby_task() {
     Unk088CE05C *pl;
     s32 i;
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     Unk089CC438_6AC3E *cols = D_089CC438->unk4A0.unk6A79E;
-    Unk089CC438_6AC3E col = cols[arg0->unk69];
+    Unk089CC438_6AC3E col = cols[this->unk69];
     Unk089CC438_6AC3E c;
-    if (arg0->unk68 == 0xB) {
+    if (this->unk68 == 0xB) {
         col.unk0_4 = 1;
-        if (arg0->unk65 == 0) {
+        if (this->unk65 == 0) {
             for (i = 0; i < 5; i++) {
-                if ((u8)func_09AEE320_lobby_task(arg0, 3, i) == 1) {
+                if ((u8)func_09AEE320_lobby_task(this, 3, i) == 1) {
                     c = get_color(i);
                     c.unk0_4 = col.unk0_4;
                     put_color(i, &c);
@@ -69,18 +69,18 @@ void func_09AE24A8_lobby_task(Unk09B22D70_A888 *arg0) {
                 }
             }
         } else {
-            put_at(cols, arg0->unk69, &col);
-            func_088DA974(pl, (char *)&col, arg0->unk69);
+            put_at(cols, this->unk69, &col);
+            func_088DA974(pl, (char *)&col, this->unk69);
         }
     } else {
         union {
             s32 w;
             u8 b[4];
         } pal;
-        pal.w = D_089B7E54[arg0->unk68];
-        if (arg0->unk65 == 0) {
+        pal.w = D_089B7E54[this->unk68];
+        if (this->unk65 == 0) {
             for (i = 0; i < 5; i++) {
-                if ((u8)func_09AEE320_lobby_task(arg0, 3, i) == 1) {
+                if ((u8)func_09AEE320_lobby_task(this, 3, i) == 1) {
                     c = get_color(i);
                     c.unk1 = pal.b[0];
                     c.unk2 = pal.b[1];
@@ -95,8 +95,8 @@ void func_09AE24A8_lobby_task(Unk09B22D70_A888 *arg0) {
             col.unk2 = pal.b[1];
             col.unk3 = pal.b[2];
             col.unk0_4 = 0;
-            put_at(cols, arg0->unk69, &col);
-            func_088DA974(pl, (char *)&col, arg0->unk69);
+            put_at(cols, this->unk69, &col);
+            func_088DA974(pl, (char *)&col, this->unk69);
         }
     }
 }

@@ -19,7 +19,6 @@ typedef struct { u16 weapon; u16 armor[5]; u8 color[5][4]; } Set;
 
 extern Game *D_089CC438;
 extern s32 func_08850868(Game *, u16);
-extern s32 func_09AE9B50_lobby_task(Unk09B22D70_A888 *, s32);
 extern void *memset(void *, int, unsigned int);
 
 void func_09AEC1B8_lobby_task(Unk09B22D70_A888 *self, Set *set) {
@@ -28,14 +27,14 @@ void func_09AEC1B8_lobby_task(Unk09B22D70_A888 *self, Set *set) {
     if (set->weapon != 0xFFFF) {
         func_08850868(D_089CC438, set->weapon);
     } else {
-        func_09AE9B50_lobby_task(self, 5);
+        self->func_09AE9B50_lobby_task(5);
     }
     for (i = 0; i < 5; i++) {
         if (set->armor[i] != 0xFFFF) {
             func_08850868(D_089CC438, set->armor[i]);
             D_089CC438->equip[i] = D_089CC438->box[set->armor[i]];
         } else {
-            func_09AE9B50_lobby_task(self, i);
+            self->func_09AE9B50_lobby_task(i);
             memset(&D_089CC438->equip[i], 0, 12);
         }
         {

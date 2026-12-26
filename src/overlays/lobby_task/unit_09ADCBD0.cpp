@@ -16,10 +16,7 @@ typedef int s32;
 /* Main step of the menu: select shows or hides it, then the page list (+0x38
  * is 0) or the open page (+0x36) runs; cancel sets the closing step. */
 
-struct C {
-    void func_09ADD010_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef unsigned char (Unk09B22D70_A888::*PMF)();
 
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
@@ -30,30 +27,23 @@ extern Unk08A62D8C *D_08A62D8C;
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern u16 func_09ADD070_lobby_task(Unk09B22D70_A888 *, u16);
-extern u16 func_09ADD8B8_lobby_task(Unk09B22D70_A888 *, u16);
-extern u16 func_09ADEB30_lobby_task(Unk09B22D70_A888 *, u16);
-extern u16 func_09ADF650_lobby_task(Unk09B22D70_A888 *, u16);
-extern u16 func_09AE2C00_lobby_task(Unk09B22D70_A888 *, u16);
-extern u16 func_09AE2FF0_lobby_task(Unk09B22D70_A888 *, u16);
-extern void func_09AE37F8_lobby_task(Unk09B22D70_A888 *);
 }
 
 #define SOUND(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)
 
-extern "C" s32 func_09ADCBD0_lobby_task(Unk09B22D70_A888 *arg0) {
-    Unk09B22D70_A888 *obj = arg0;
+u8 Unk09B22D70_A888::func_09ADCBD0_lobby_task() {
+    Unk09B22D70_A888 *obj = this;
     PMF pm;
     u16 pad;
     u16 ret;
 
     pad = func_0884FB6C(D_089CC438);
-    if (arg0->unk34 != 0) {
+    if (this->unk34 != 0) {
         pad &= ~8;
     }
     if (pad & 8) {
-        arg0->unk60 = !arg0->unk60;
-        if (arg0->unk60 != 0) {
+        this->unk60 = !this->unk60;
+        if (this->unk60 != 0) {
             D_089CBBE4->unkAA9 = 0;
             SOUND(0, 0x11);
         } else {
@@ -61,11 +51,11 @@ extern "C" s32 func_09ADCBD0_lobby_task(Unk09B22D70_A888 *arg0) {
             SOUND(0, 0x13);
         }
     }
-    if (arg0->unk60 == 0) {
+    if (this->unk60 == 0) {
         pad = 0;
     }
     ret = pad;
-    switch (arg0->unk38) {
+    switch (this->unk38) {
     case 0:
         D_089CBBEC->unk5E8 &= ~4;
         if (ret & 0x2000) {
@@ -76,60 +66,60 @@ extern "C" s32 func_09ADCBD0_lobby_task(Unk09B22D70_A888 *arg0) {
             break;
         }
         pad = 0;
-        if (arg0->unk34 != 0 && arg0->unk36 == 3) {
+        if (this->unk34 != 0 && this->unk36 == 3) {
             SOUND(0, 0x15);
             break;
         }
-        arg0->unk37 = 0;
-        arg0->unk40[0] = arg0->unk40[1] = arg0->unk46 = 0;
-        arg0->unk5D = 0;
-        arg0->unk54 = 0;
+        this->unk37 = 0;
+        this->unk40[0] = this->unk40[1] = this->unk46 = 0;
+        this->unk5D = 0;
+        this->unk54 = 0;
         obj->unk5C = -1;
-        arg0->unk5A = 0xFFFF;
-        arg0->unk5F = 0;
-        arg0->unk35 = 0;
-        arg0->unk38++;
-        arg0->unk3A = 0;
-        arg0->unk39 = 0;
+        this->unk5A = 0xFFFF;
+        this->unk5F = 0;
+        this->unk35 = 0;
+        this->unk38++;
+        this->unk3A = 0;
+        this->unk39 = 0;
         D_089CBBEC->unk5FF = 0;
         SOUND(0, 0x13);
-        switch (arg0->unk36) {
+        switch (this->unk36) {
         case 1:
         case 2:
         case 4:
         case 5:
-            arg0->unk30 |= 1;
+            this->unk30 |= 1;
             break;
         case 3:
-            arg0->unk30 |= 2;
+            this->unk30 |= 2;
             break;
         }
     case 1:
         D_089CBBEC->unk5E8 |= 4;
-        switch (arg0->unk36) {
+        switch (this->unk36) {
         case 0:
-            ret = func_09ADD070_lobby_task(obj, pad);
+            ret = obj->func_09ADD070_lobby_task(pad);
             break;
         case 1:
-            ret = func_09ADD8B8_lobby_task(obj, pad);
+            ret = obj->func_09ADD8B8_lobby_task(pad);
             break;
         case 2:
-            ret = func_09ADEB30_lobby_task(obj, pad);
+            ret = obj->func_09ADEB30_lobby_task(pad);
             break;
         case 3:
-            ret = func_09ADF650_lobby_task(obj, pad);
+            ret = obj->func_09ADF650_lobby_task(pad);
             break;
         case 4:
-            ret = func_09AE2C00_lobby_task(obj, pad);
+            ret = obj->func_09AE2C00_lobby_task(pad);
             break;
         case 5:
-            ret = func_09AE2FF0_lobby_task(obj, pad);
+            ret = obj->func_09AE2FF0_lobby_task(pad);
             break;
         }
         if (ret & 0x2000) {
             D_089CBBEC->unk5E8 &= ~4;
             ret &= ~0x2000;
-            arg0->unk38 = 0;
+            this->unk38 = 0;
             obj->unk30 &= ~1;
             obj->unk30 &= ~2;
             obj->unk30 &= ~4;
@@ -138,11 +128,11 @@ extern "C" s32 func_09ADCBD0_lobby_task(Unk09B22D70_A888 *arg0) {
         break;
     }
     if (ret & 0x2000) {
-        pm = &C::func_09ADD010_lobby_task;
+        pm = &Unk09B22D70_A888::func_09ADD010_lobby_task;
         if (pm) {
-            *(PMF *)&obj->unk24[0] = pm;
+            obj->unk24 = pm;
         }
     }
-    func_09AE37F8_lobby_task(obj);
+    obj->func_09AE37F8_lobby_task();
     return 1;
 }

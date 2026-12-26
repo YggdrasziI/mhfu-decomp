@@ -35,7 +35,7 @@ static inline void equip_copy(Unk089CC438_4C0 *d, Unk089CC438_4C0 *s) {
 }
 
 /* Skills of a registered set (or of the set being edited when idx < 0). */
-void func_09AE8F50_lobby_task(Unk09B22D70_A888 *self, s32 idx) {
+void Unk09B22D70_A888::func_09AE8F50_lobby_task(s32 idx) {
     Unk088CE05C tmp;
     Unk089CC438_4A0 *g;
     u16 *set;
@@ -45,11 +45,11 @@ void func_09AE8F50_lobby_task(Unk09B22D70_A888 *self, s32 idx) {
     if (idx >= 0) {
         set = (u16 *)&g->unk4334[idx];
     } else {
-        set = (u16 *)(&self->unkA2);
+        set = (u16 *)(&this->unkA2);
     }
     if (set[0] == 0xFFFF) {
-        self->unk64 = 1;
-        self->unk63 = 0;
+        this->unk64 = 1;
+        this->unk63 = 0;
         return;
     }
     equip_copy(&tmp.unk4E8, (Unk089CC438_4C0 *)&g->unkA8[set[0]]);
@@ -63,14 +63,14 @@ void func_09AE8F50_lobby_task(Unk09B22D70_A888 *self, s32 idx) {
     func_088D897C(&tmp);
     func_08826FCC(D_089CBBEC, &tmp, 0);
     if (set[0] == 0xFFFF) {
-        self->unk1E = 0;
+        this->unk1E = 0;
     } else {
-        self->unk1E = 1;
+        this->unk1E = 1;
     }
-    self->unk20 = func_08826F80(D_089CBBEC, 5);
-    self->unk64 = self->unk20;
-    self->unk63 = 0;
-    self->unk1F = func_0882774C(D_089CBBEC, &tmp);
+    this->unk20 = func_08826F80(D_089CBBEC, 5);
+    this->unk64 = this->unk20;
+    this->unk63 = 0;
+    this->unk1F = func_0882774C(D_089CBBEC, &tmp);
 }
 
 }

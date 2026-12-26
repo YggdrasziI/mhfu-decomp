@@ -32,7 +32,6 @@ extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_088DA974(Unk088CE05C *, char *, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09AEE320_lobby_task(Unk09B22D70_A888 *, u8, u8);
-extern s32 func_09AEE610_lobby_task(Unk09B22D70_A888 *, Unk089CC438_6AC3E *, s32, s32, s32);
 
 static inline Unk089CC438_6AC3E get_color(u8 i) {
     return D_089CC438->unk4A0.unk6A79E[i];
@@ -57,7 +56,7 @@ static inline void put_color_at(u8 i, Unk089CC438_6AC3E *c) {
     ((Unk089CC438 *)((char *)off + (s32)g))->unk4A0.unk6A79E[0].unk3 = c->unk3;
 }
 
-void func_09AE2878_lobby_task(Unk09B22D70_A888 *arg0) {
+void Unk09B22D70_A888::func_09AE2878_lobby_task() {
     s32 dr;
     s32 dg;
     s32 db;
@@ -75,7 +74,7 @@ void func_09AE2878_lobby_task(Unk09B22D70_A888 *arg0) {
     dg = 0;
     dr = 0;
 
-    switch (arg0->unk67) {
+    switch (this->unk67) {
     case 1:
         p = &dr;
         break;
@@ -86,16 +85,16 @@ void func_09AE2878_lobby_task(Unk09B22D70_A888 *arg0) {
         p = &db;
         break;
     }
-    if (arg0->unk6A == 0) {
+    if (this->unk6A == 0) {
         if (rep & 0x40) {
             *p = -1;
             if (!(trg & 0x40)) {
-                arg0->unk6A = 1;
+                this->unk6A = 1;
             }
         } else if (rep & 0x10) {
             *p = 1;
             if (!(trg & 0x10)) {
-                arg0->unk6A = 1;
+                this->unk6A = 1;
             }
         }
     } else {
@@ -105,16 +104,16 @@ void func_09AE2878_lobby_task(Unk09B22D70_A888 *arg0) {
             *p = 1;
         }
         if (rel & 0x50) {
-            arg0->unk6A = 0;
+            this->unk6A = 0;
         }
     }
     changed = 0;
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    if (arg0->unk65 == 0) {
+    if (this->unk65 == 0) {
         for (i = 0; i < 5; i++) {
-            if ((u8)func_09AEE320_lobby_task(arg0, 3, i) == 1) {
+            if ((u8)func_09AEE320_lobby_task(this, 3, i) == 1) {
                 c = get_color(i);
-                if ((u8)func_09AEE610_lobby_task(arg0, &c, dr, dg, db) == 1) {
+                if ((u8)this->func_09AEE610_lobby_task(&c, dr, dg, db) == 1) {
                     changed = 1;
                 }
                 put_color(i, &c);
@@ -122,12 +121,12 @@ void func_09AE2878_lobby_task(Unk09B22D70_A888 *arg0) {
             }
         }
     } else {
-        Unk089CC438_6AC3E col = get_color(arg0->unk69);
-        if ((u8)func_09AEE610_lobby_task(arg0, &col, dr, dg, db) == 1) {
+        Unk089CC438_6AC3E col = get_color(this->unk69);
+        if ((u8)this->func_09AEE610_lobby_task(&col, dr, dg, db) == 1) {
             changed = 1;
         }
-        put_color_at(arg0->unk69, &col);
-        func_088DA974(pl, (char *)&col, arg0->unk69);
+        put_color_at(this->unk69, &col);
+        func_088DA974(pl, (char *)&col, this->unk69);
     }
     if (changed == 1) {
         func_08883988(D_08A62D8C, 0, 0x17, 0, 0, 0, 0, 0, 0);

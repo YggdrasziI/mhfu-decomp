@@ -87,11 +87,8 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09AE93F0_lobby_task(Unk09B22D70_A888 *, Player *, s32, s32, u32);
 extern void func_09AE9BD8_lobby_task(Unk09B22D70_A888 *, u16 *, s32, s32, s32, s32);
-extern u16 func_09AEA760_lobby_task(Unk09B22D70_A888 *, s32, s32);
-extern void func_09AEB300_lobby_task(Unk09B22D70_A888 *, u16 *);
 extern void func_09AEB660_lobby_task(Unk09B22D70_A888 *, u16 *);
 extern void func_09AEBA60_lobby_task(Unk09B22D70_A888 *, Player *, s32, s16, s16);
-extern u8 func_09AEE2D0_lobby_task(Unk09B22D70_A888 *);
 
 static inline u8 flag(s32 m) {
     return (D_089CC438->unk4A0.unk6A79D & m) != 0;
@@ -121,7 +118,7 @@ void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *self, s32 mode, u16 *slots, s32 
     s32 i2;
     s32 i3;
 
-    tab = func_09AEE2D0_lobby_task(self);
+    tab = self->func_09AEE2D0_lobby_task();
     if (slots[0] == 0xFFFF) {
         D_09B0B23A_lobby_task = 10;
     } else {
@@ -166,12 +163,12 @@ void func_09AEA9F8_lobby_task(Unk09B22D70_A888 *self, s32 mode, u16 *slots, s32 
             }
         } else {
             func_08830078(D_089CBBEC,
-                          &chest->items[func_09AEA760_lobby_task(self, self->unk80, self->unk82)],
+                          &chest->items[self->func_09AEA760_lobby_task(self->unk80, self->unk82)],
                           D_09B0B230_lobby_task[0], D_09B0B232_lobby_task, self->unk55 | 0x40, 0, 0);
         }
         if (D_09B0ADD0_lobby_task[(u8)tab][self->unk37] != 2 || self->unk3A == 0 ||
             self->unk3A == 6) {
-            func_09AEB300_lobby_task(self, slots);
+            self->func_09AEB300_lobby_task(slots);
         }
         break;
     case 1:

@@ -61,7 +61,6 @@ extern void func_088DBE70(Unk09A4F0C4 *, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_09A7B7F0_lobby_task(Unk09B22D70 *, s32, s32);
 extern void func_09A7C898_lobby_task(Unk09B23690 *);
-extern void func_09AE8C40_lobby_task(Unk09B22D70_A888 *);
 }
 
 #define STATE(p) (p->unk1C)
@@ -104,7 +103,7 @@ void Unk09A0FDC4::func_09A6FB20_lobby_task() {
         func_088553DC(D_089CC438);
         D_09B22D70_lobby_task->unk12D98 = 0;
         func_08828884(D_089CBBEC);
-        func_09AE8C40_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888));
+        ((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888))->func_09AE8C40_lobby_task();
         STATE(this) = 0;
         func_088906DC(D_08A631A0);
         D_09B22D70_lobby_task->unk24 = 5;

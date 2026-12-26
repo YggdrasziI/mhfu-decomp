@@ -46,11 +46,10 @@ extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
 extern s32 func_088DADD8(UnkObj_A *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-void func_09AEB300_lobby_task(Unk09B22D70_A888 *self, u16 *slots);
 }
 
 /* Status window: attack, affinity, defence... then the five resistances. */
-void func_09AEB300_lobby_task(Unk09B22D70_A888 *self, u16 *slots) {
+void Unk09B22D70_A888::func_09AEB300_lobby_task(u16 *slots) {
     s16 val[6];
     Unk088CE05C *p;
     s16 x3;
