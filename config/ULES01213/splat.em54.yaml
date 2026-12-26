@@ -210,7 +210,7 @@ segments:
       - [0x1D328, .data, overlays/em54/unit_09D1DEE0]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0x1D334, pad, pad_09D374B4]     # 4 bytes, the next one is 8-aligned
       - [0x1D338, .data, overlays/em54/unit_09D374B8]
-      - [0x1D508, .data, overlays/em54/unit_09D1E260]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1D4F8, .data, overlays/em54/unit_09D1E260]  # 2 pointers to virtual members, 8-aligned
       - [0x1D514, pad, pad_09D37694]     # 4 bytes, the next one is 8-aligned
       - [0x1D518, .data, overlays/em54/unit_09D1E840]  # member pointers {0, 0x28, 0}, {0, 0x28, 0}, 8-aligned
       - [0x1D534, pad, pad_09D376B4]     # 4 bytes, the next one is 8-aligned

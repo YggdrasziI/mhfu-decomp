@@ -1,4 +1,4 @@
-/* unit_09D374B8: module em54 (ULES01213), data 0x09D374B8-0x09D37688
+/* unit_09D374B8: module em54 (ULES01213), data 0x09D374B8-0x09D37678
  * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
  * one global per label.
  */
@@ -89,12 +89,4 @@ u32 D_09D37648_em54[10] = {
 
 u8 D_09D37670_em54[8] = {
     0x40, 0x41, 0xFF, 0x00, 0x00, 0x00, 0x00, 0x00,
-};
-
-u32 D_09D37678_em54[2] = {
-    0x00000000, 0x00000010,
-};
-
-f32 D_09D37680_em54[2] = {
-    0.0f, 0.0f,
 };

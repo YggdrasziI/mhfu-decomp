@@ -15,17 +15,9 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
-
-struct Part {
-    char pad0[0x10];
-    s32 w10;
-    char pad14[0x1C];
-    Unk09C18FD0_502C *self;
-    F3 draw;
-};
+typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
 extern "C" {
 
@@ -35,12 +27,9 @@ extern s32 D_09D37508_em54[];
 extern char D_09D37540_em54[];
 extern f32 D_09D37548_em54[];
 extern f32 D_09D37568_em54[];
-extern F2 D_09D37678_em54;
-extern f32 D_09D37680_em54;
-extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern Part *func_09B66C68(Unk09C18FD0 *);
+extern Unk09C18FD0_50A0 *func_09B66C68(Unk09C18FD0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -96,29 +85,14 @@ static inline void vec_add_xyz(Vec *v, f32 x, f32 y) {
     v->y += y;
 }
 
-static inline void bind_draw(Part *p, Unk09C18FD0_502C *o, F3 *f) {
-    f32 *pf = (f32 *)f;
-
-    if (o != 0 && __ptmf_test(pf) != 0) {
-        p->self = o;
-        *(PMF *)&p->draw = *(PMF *)f;
+static inline void set_draw(Unk09C18FD0_50A0 *p, Unk09C18FD0_502C *o, PMFNode pm) {
+    if (o != 0 && pm) {
+        p->unk30 = o;
+        p->unk34 = pm;
     }
 }
 
-static inline void set_draw(Part *p, Unk09C18FD0_502C *o) {
-    F3 f;
-
-    f.a = D_09D37678_em54.a;
-    f.b = D_09D37678_em54.b;
-    f.c = D_09D37680_em54;
-    bind_draw(p, o, &f);
-}
-
-static inline void set_step(Unk09C18FD0_502C *o) {
-    F3 f;
-
-    PMF pm = &Unk09C18FD0_502C::vfunc_24;
-
+static inline void set_step(Unk09C18FD0_502C *o, PMF pm) {
     if (pm) {
         o->unk78 = pm;
     }
@@ -206,16 +180,16 @@ void Unk089BEC5C::vfunc_20() {
     sub->unk0 = 0;
     sub->unk4 = (s32)(0.5f + 65536.0f * (360.0f * func_088526B4(D_089CC438)) / 360.0f);
     sub->unk3 = 0;
-    *(Part **)&this->unk84 = func_09B66C68(D_09C18FD0);
-    if (((Part *)this->unk84) != 0) {
-        ((Part *)this->unk84)->w10 = 0;
-        set_draw(((Part *)this->unk84), this);
+    this->unk84 = func_09B66C68(D_09C18FD0);
+    if (this->unk84 != 0) {
+        this->unk84->unk10 = 0;
+        set_draw(this->unk84, this, &Unk09C18FD0_502C::vfunc_10);
     } else {
         this->func_09B672F8_game_task();
         return;
     }
     this->func_09B671B8_game_task();
-    set_step(this);
+    set_step(this, &Unk09C18FD0_502C::vfunc_24);
 }
 
 }

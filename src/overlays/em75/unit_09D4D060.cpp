@@ -15,9 +15,8 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
 struct Ent {
     f32 f0, f4, f8, fC;
@@ -30,12 +29,6 @@ struct Ent3 {
     Vec v10;
 };
 
-struct Part {
-    char pad0[0x30];
-    Unk09C18FD0_502C *self;
-    F3 draw;
-};
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
@@ -45,21 +38,8 @@ extern s32 D_09D616F8_em75[];
 extern char D_09D61780_em75[];
 extern Ent D_09D61790_em75[];
 extern Ent3 D_09D61820_em75[];
-extern F2 D_09D61CB0_em75;
-extern f32 D_09D61CB8_em75;
-extern F2 D_09D61CC0_em75;
-extern f32 D_09D61CC8_em75;
-extern F2 D_09D61CD0_em75;
-extern f32 D_09D61CD8_em75;
-extern F2 D_09D61CE0_em75;
-extern f32 D_09D61CE8_em75;
-extern F2 D_09D61CF0_em75;
-extern f32 D_09D61CF8_em75;
-extern F2 D_09D61D00_em75;
-extern f32 D_09D61D08_em75;
-extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern Part *func_09B66C68(Unk09C18FD0 *);
+extern Unk09C18FD0_50A0 *func_09B66C68(Unk09C18FD0 *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -106,41 +86,18 @@ static inline void vec_scale(Vec *v, f32 k) {
     }
 }
 
-static inline void bind_draw(Part *p, Unk09C18FD0_502C *o, F3 *f) {
-    f32 *pf = (f32 *)f;
-
-    if (o != 0 && __ptmf_test(pf) != 0) {
-        p->self = o;
-        *(PMF *)&p->draw = *(PMF *)f;
+static inline void set_draw(Unk09C18FD0_50A0 *p, Unk09C18FD0_502C *o, PMFNode pm) {
+    if (o != 0 && pm) {
+        p->unk30 = o;
+        p->unk34 = pm;
     }
 }
 
-#define SET_DRAW(name, F, G) \
-static inline void name(Part *p, Unk09C18FD0_502C *o) { \
-    F3 f; \
-    f.a = F.a; \
-    f.b = F.b; \
-    f.c = G; \
-    bind_draw(p, o, &f); \
+static inline void set_step(Unk09C18FD0_502C *o, PMF pm) {
+    if (pm) {
+        o->unk78 = pm;
+    }
 }
-
-#define SET_STEP(name, F, G) \
-static inline void name(Unk09C18FD0_502C *o) { \
-    F3 f; \
-    f.a = F.a; \
-    f.b = F.b; \
-    f.c = G; \
-    if (__ptmf_test((f32 *)&f) != 0) { \
-        o->unk78 = *(PMF *)&f; \
-    } \
-}
-
-SET_STEP(end_no_owner, D_09D61CB0_em75, D_09D61CB8_em75)
-SET_DRAW(set_draw1, D_09D61CC0_em75, D_09D61CC8_em75)
-SET_STEP(end_no_part1, D_09D61CD0_em75, D_09D61CD8_em75)
-SET_DRAW(set_draw3, D_09D61CE0_em75, D_09D61CE8_em75)
-SET_STEP(end_no_part3, D_09D61CF0_em75, D_09D61CF8_em75)
-SET_STEP(set_step, D_09D61D00_em75, D_09D61D08_em75)
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define RND() func_088900C4(D_08A631A0, 1)
@@ -152,7 +109,7 @@ void Unk089BF43C::vfunc_20() {
 
     owner = get_entry(D_09C121B0, this->unk15);
     if (owner == 0) {
-        end_no_owner(this);
+        set_step(this, &Unk09C18FD0_502C::vfunc_28);
         return;
     }
     this->func_09B67638_game_task(0x200);
@@ -173,11 +130,11 @@ void Unk089BF43C::vfunc_20() {
         vec_set(&this->unk110, 0.0f, e->f4 + 0.1f * (f32)((u16)RND() % ((s32)e->f14 * 10)),
                 e->f8 + (f32)((u16)RND() % (s32)e->f18), 0.0f);
         vec_scale(&this->unk110, this->unkE8);
-        *(Part **)&this->unk84 = func_09B66C68(D_09C18FD0);
-        if (((Part *)this->unk84) != 0) {
-            set_draw1(((Part *)this->unk84), this);
+        this->unk84 = func_09B66C68(D_09C18FD0);
+        if (this->unk84 != 0) {
+            set_draw(this->unk84, this, &Unk09C18FD0_502C::vfunc_10);
         } else {
-            end_no_part1(this);
+            set_step(this, &Unk09C18FD0_502C::vfunc_28);
             return;
         }
         break;
@@ -187,11 +144,11 @@ void Unk089BF43C::vfunc_20() {
         vec_copy(&e3->v10, &this->unk110);
         vec_scale(&this->unk110, this->unkE8);
         this->unk152 = 0;
-        *(Part **)&this->unk84 = func_09B66C68(D_09C18FD0);
-        if (((Part *)this->unk84) != 0) {
-            set_draw3(((Part *)this->unk84), this);
+        this->unk84 = func_09B66C68(D_09C18FD0);
+        if (this->unk84 != 0) {
+            set_draw(this->unk84, this, &Unk09C18FD0_502C::vfunc_10);
         } else {
-            end_no_part3(this);
+            set_step(this, &Unk09C18FD0_502C::vfunc_28);
             return;
         }
         this->unk151 = 0;
@@ -200,7 +157,7 @@ void Unk089BF43C::vfunc_20() {
     }
     this->func_09B671B8_game_task();
     this->vfunc_24();
-    set_step(this);
+    set_step(this, &Unk09C18FD0_502C::vfunc_24);
 }
 
 }

@@ -5,21 +5,13 @@
 
 typedef int s32;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern F2 D_09BFEE28_game_task;
-extern f32 D_09BFEE30_game_task;
-extern F2 D_09BFEE38_game_task;
-extern f32 D_09BFEE40_game_task;
-extern F2 D_09BFEE48_game_task;
-extern f32 D_09BFEE50_game_task;
-extern s32 __ptmf_test(f32 *);
-extern char *func_09B66C68_game_task(Unk09C18FD0 *);
+extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -28,46 +20,30 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-/* One inline per constant {0, -1, function}. */
-#define SET_STATE(name, d0, d8)                     \
-    static inline void name(char *o) {              \
-        F3 pmf;                                     \
-                                                    \
-        pmf.a = d0.a;                               \
-        pmf.b = d0.b;                               \
-        pmf.c = d8;                                 \
-        if (__ptmf_test((f32 *)&pmf) != 0) {        \
-            *(PMF *)(o + 0x78) = *(PMF *)&pmf;      \
-        }                                           \
+static inline void set_step(Unk09C18FD0_502C *o, PMF pm) {
+    if (pm) {
+        o->unk78 = pm;
     }
+}
 
-SET_STATE(set_E28, D_09BFEE28_game_task, D_09BFEE30_game_task)
-SET_STATE(set_E48, D_09BFEE48_game_task, D_09BFEE50_game_task)
-
-static inline void set_owner(char *n, Unk09C18FD0_502C *o) {
-    F3 pmf;
-    f32 *p = (f32 *)&pmf;
-
-    pmf.a = D_09BFEE38_game_task.a;
-    pmf.b = D_09BFEE38_game_task.b;
-    pmf.c = D_09BFEE40_game_task;
-    if (o != 0 && __ptmf_test(p) != 0) {
-        *(char **)(n + 0x30) = (char *)o;
-        *(PMF *)(n + 0x34) = *(PMF *)&pmf;
+static inline void set_draw(Unk09C18FD0_50A0 *n, Unk09C18FD0_502C *o, PMFNode pm) {
+    if (o != 0 && pm) {
+        n->unk30 = o;
+        n->unk34 = pm;
     }
 }
 
 void Unk089BD3A0::vfunc_20() {
     this->func_09B6F780_game_task();
     this->func_09B671B8_game_task();
-    set_E28((char *)this);
-    *(char **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
-    if (((char *)this->unk84) != 0) {
-        *(s32 *)(((char *)this->unk84) + 0x10) = -1;
-        vec_copy((Vec *)(&this->unk40), (Vec *)(((char *)this->unk84) + 0x20));
-        set_owner(((char *)this->unk84), this);
+    set_step(this, &Unk09C18FD0_502C::vfunc_24);
+    this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
+    if (this->unk84 != 0) {
+        this->unk84->unk10 = -1;
+        vec_copy(&this->unk40, &this->unk84->unk20);
+        set_draw(this->unk84, this, &Unk09C18FD0_502C::vfunc_10);
     } else {
-        set_E48((char *)this);
+        set_step(this, &Unk09C18FD0_502C::vfunc_28);
     }
 }
 

@@ -1,4 +1,4 @@
-/* unit_09D615B8: module em75 (ULES01213), data 0x09D615B8-0x09D61D10
+/* unit_09D615B8: module em75 (ULES01213), data 0x09D615B8-0x09D61CB0
  * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
  * one global per label.
  */
@@ -215,52 +215,4 @@ u32 D_09D61C88_em75[10] = {
     0x00000000, 0x3F800000, 0x3F800000, 0x3F800000,
     0x40C00000, 0x3F800000, 0x3F800000, 0x3FA66666,
     0xBF800000, 0x00000000,
-};
-
-u32 D_09D61CB0_em75[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09D61CB8_em75[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D61CC0_em75[2] = {
-    0x00000000, 0x00000010,
-};
-
-f32 D_09D61CC8_em75[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D61CD0_em75[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09D61CD8_em75[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D61CE0_em75[2] = {
-    0x00000000, 0x00000010,
-};
-
-f32 D_09D61CE8_em75[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D61CF0_em75[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09D61CF8_em75[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D61D00_em75[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09D61D08_em75[2] = {
-    0.0f, 0.0f,
 };

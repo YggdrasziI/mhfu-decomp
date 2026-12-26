@@ -1408,8 +1408,8 @@ segments:
       - [0xE0034, .data, overlays/game_sub/unit_09CF9034]
       - [0xE0038, .data, overlays/game_sub/unit_09CC9138]  # pointer to virtual member {0, 0x14, 0}
       - [0xE0044, .data, overlays/game_sub/unit_09CF9044]
-      - [0xE0048, .data, overlays/game_sub/unit_09CC9B38]  # 1 constants of pointers to members, 8-aligned
-      - [0xE0054, .data, overlays/game_sub/unit_09CF9054]
+      - [0xE0048, .data, overlays/game_sub/unit_09CC9B38]  # 2 pointers to virtual members, 8-aligned
+      - [0xE0064, pad, pad_09CF9064]     # 4 bytes, the next one is 8-aligned
       - [0xE0068, .data, overlays/game_sub/unit_09CC9AA8]  # pointer to virtual member {0, 0x14, 0}
       - [0xE0074, .data, overlays/game_sub/unit_09CF9074]
       - [0xE0078, .data, overlays/game_sub/unit_09CCA148]  # 2 constants of pointers to members, 8-aligned

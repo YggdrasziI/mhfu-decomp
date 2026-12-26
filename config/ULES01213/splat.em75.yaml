@@ -422,6 +422,8 @@ segments:
       - [0x47428, .data, overlays/em75/unit_09D4C908]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0x47434, pad, pad_09D615B4]     # 4 bytes, the next one is 8-aligned
       - [0x47438, .data, overlays/em75/unit_09D615B8]
+      - [0x47B30, .data, overlays/em75/unit_09D4D060]  # member pointers {0, 0x28, 0}, {0, 0x10, 0}, {0, 0x28, 0}, {0, 0x10, 0}, {0, 0x28, 0}, {0, 0x24, 0}, 8-aligned
+      - [0x47B8C, pad, pad_09D61D0C]     # 4 bytes, the next one is 8-aligned
       - [0x47B90, .data, overlays/em75/unit_09D4D7A0]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x47BE0, .data, overlays/em75/unit_09D4EC80]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0x47BEC, pad, pad_09D61D6C]     # 4 bytes, the next one is 8-aligned

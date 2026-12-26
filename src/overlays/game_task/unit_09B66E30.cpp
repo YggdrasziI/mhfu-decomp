@@ -16,30 +16,10 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Node {
-    void *vt;
-    struct Node *next;
-    struct Node *prev;
-    u8 xC;
-    u8 xD;
-    char padE[6];
-    u8 x14;
-    char pad15[3];
-    u16 x18;
-    char pad1A[0x22];
-    u8 x3C;
-    char pad3D[3];
-    Vec pos;
-    char pad50[0x26];
-    u8 x76;
-    char pad77;
-    char pmf[12];
-} Node;
-
-static inline f32 dist2(Node *n, Vec *b) {
+static inline f32 dist2(Unk09C18FD0_502C *n, Vec *b) {
     f32 r;
     f32 *pr = &r;
-    Vec *a = &n->pos;
+    Vec *a = &n->unk40;
 
     asm {
         lv.q C000, 0(a)
@@ -52,40 +32,29 @@ static inline f32 dist2(Node *n, Vec *b) {
     return r;
 }
 
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern F2 D_09BFB6C0_game_task;
-extern f32 D_09BFB6C8_game_task;
-extern s32 __ptmf_test(f32 *);
-
-static inline void set_handler(Node *n) {
-    F3 f;
-
-    n->x14 = 0;
-    f.a = D_09BFB6C0_game_task.a;
-    f.b = D_09BFB6C0_game_task.b;
-    f.c = D_09BFB6C8_game_task;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        *(PMF *)n->pmf = *(PMF *)&f;
+static inline void set_handler(Unk09C18FD0_502C *n) {
+    n->unk14 = 0;
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
+    if (pm) {
+        n->unk78 = pm;
     }
 }
 
 void func_09B66E30_game_task(Unk09C18FD0 *t, u8 a, u8 b, u16 c, Vec *v) {
-    Node *n;
-    Node *best;
+    Unk09C18FD0_502C *n;
+    Unk09C18FD0_502C *best;
     f32 min;
     f32 d;
 
     if (t->unk5034 != 0) {
         best = 0;
         min = 100000000.0f;
-        for (n = ((Node *)t->unk502C); n != 0; n = n->next) {
-            if (n->x76 == 0 && n->xC == a && n->xD == b && n->x18 == c) {
+        for (n = t->unk502C; n != 0; n = n->unk4) {
+            if (n->unk76 == 0 && n->unkC == a && n->unkD == b && n->unk18 == c) {
                 d = dist2(n, v);
                 if (d <= 100.0f && d < min) {
                     min = d;
@@ -94,7 +63,7 @@ void func_09B66E30_game_task(Unk09C18FD0 *t, u8 a, u8 b, u16 c, Vec *v) {
             }
         }
         if (best != 0) {
-            best->x76 = 1;
+            best->unk76 = 1;
             set_handler(best);
         }
     }

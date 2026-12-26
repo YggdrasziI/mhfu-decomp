@@ -24,10 +24,6 @@ typedef unsigned int u32;
 typedef float f32;
 typedef void (Unk089BACBC::*PMF)();
 
-typedef struct { f32 a, b; } F2;
-
-typedef struct { f32 a, b, c; } F3;
-
 extern "C" {
 
 extern s32 *D_089CC000;
@@ -37,9 +33,6 @@ extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
-extern F2 D_09CF9058_game_sub;
-extern f32 D_09CF9060_game_sub;
-extern s32 __ptmf_test(f32 *);
 extern Unk08A62C7C *D_08A62C7C;
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0;
@@ -159,14 +152,11 @@ void Unk089BE550::vfunc_10() {
  * (12 bytes, copied through float registers) when __ptmf_test accepts it.
  */
 void Unk089BE550::vfunc_14() {
-    F3 sp14;
-
     *(s16 *)((char *)this + 0x38) = 0x12C;
-    sp14.a = D_09CF9058_game_sub.a;
-    sp14.b = D_09CF9058_game_sub.b;
-    sp14.c = D_09CF9060_game_sub;
-    if (__ptmf_test((f32 *)&sp14) != 0) {
-        this->unk1C = *(PMF *)&sp14;
+    PMF pm = &Unk089BACBC::vfunc_18;
+
+    if (pm) {
+        this->unk1C = pm;
     }
 }
 

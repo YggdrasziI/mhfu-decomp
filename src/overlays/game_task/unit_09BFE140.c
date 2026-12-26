@@ -1,4 +1,4 @@
-/* unit_09BFE140: module game_task (ULES01213), data 0x09BFE140-0x09BFEE58
+/* unit_09BFE140: module game_task (ULES01213), data 0x09BFE140-0x09BFEE28
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * typed from the code: 0x18-byte records of func_09B67338/09B674D0 (09BFE390); pointer tables (3).
@@ -396,28 +396,4 @@ f32 D_09BFEDE0_game_task[18] = {
     1.0f, 2.0f, 2.0f, 1.0f,
     1.6f, 1.6f, 1.0f, 1.2f,
     1.2f, 1.0f,
-};
-
-u32 D_09BFEE28_game_task[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09BFEE30_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFEE38_game_task[2] = {
-    0x00000000, 0x00000010,
-};
-
-f32 D_09BFEE40_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFEE48_game_task[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09BFEE50_game_task[2] = {
-    0.0f, 0.0f,
 };

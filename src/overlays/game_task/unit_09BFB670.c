@@ -1,38 +1,12 @@
-/* unit_09BFB670: module game_task (ULES01213), data 0x09BFB670-0x09BFB6D0
+/* unit_09BFB670: module game_task (ULES01213), data 0x09BFB670-0x09BFB6C0
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * typed from the code: 0x18-byte records of func_09B67338/09B674D0 (09BFBEF8); pointer tables (1).
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
-typedef unsigned int u32;
-typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
-typedef unsigned short u16;
-typedef float f32;
 #include "unk_records.h"
-
-extern u32 D_09BFB7A0_game_task[40];
-extern u32 D_09BFB840_game_task[30];
-extern u32 D_09BFB8B8_game_task[30];
-extern u32 D_09BFB930_game_task[20];
-extern u32 D_09BFB980_game_task[20];
-extern u32 D_09BFB9D0_game_task[20];
-extern u32 D_09BFBA20_game_task[20];
-extern u32 D_09BFBA70_game_task[20];
-extern u32 D_09BFBAC0_game_task[20];
-extern u32 D_09BFBB10_game_task[20];
-extern u32 D_09BFBB60_game_task[20];
-extern u32 D_09BFBBB0_game_task[30];
-extern u32 D_09BFBC28_game_task[20];
-extern u32 D_09BFBC78_game_task[20];
-extern u32 D_09BFBCC8_game_task[20];
-extern u32 D_09BFBD18_game_task[20];
-extern u32 D_09BFBD68_game_task[20];
-extern u32 D_09BFBDB8_game_task[20];
-extern u32 D_09BFBE08_game_task[20];
-extern u32 D_09BFBE58_game_task[20];
-extern UnkRec18_C D_09BFBEF8_game_task[110];
 
 s32 D_09BFB670_game_task[4] __attribute__((aligned(8))) = {
     5, 6, 14, 0,
@@ -125,11 +99,3 @@ s16 D_09BFB6AC_game_task[2] = {
 char D_09BFB6B0_game_task[8] = "%5d";
 
 char D_09BFB6B8_game_task[8] = "%2d";
-
-u32 D_09BFB6C0_game_task[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09BFB6C8_game_task[2] = {
-    0.0f, 0.0f,
-};

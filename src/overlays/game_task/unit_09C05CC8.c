@@ -1,4 +1,4 @@
-/* unit_09C05CC8: module game_task (ULES01213), data 0x09C05CC8-0x09C060F0
+/* unit_09C05CC8: module game_task (ULES01213), data 0x09C05CC8-0x09C060E0
  * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
  * one global per label.
  */
@@ -227,12 +227,4 @@ f32 D_09C060C0_game_task[6] = {
 
 u8 D_09C060D8_game_task[8] = {
     0x02, 0x03, 0x02, 0x04, 0x05, 0x05, 0x00, 0x00,
-};
-
-u32 D_09C060E0_game_task[2] = {
-    0x00000000, 0x00000010,
-};
-
-f32 D_09C060E8_game_task[2] = {
-    0.0f, 0.0f,
 };

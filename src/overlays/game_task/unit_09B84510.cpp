@@ -9,27 +9,12 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern F2 D_09C030D8_game_task;
-extern f32 D_09C030E0_game_task;
-extern s32 __ptmf_test(f32 *);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, u8);
 extern void func_09C752D0(Vec *, s32, f32);
 
@@ -45,8 +30,6 @@ static inline u16 cur_id(Unk089CC438 *g) {
 }
 
 void Unk089BD4B0::vfunc_2C() {
-    F3 sp14;
-
     switch (this->unkD) {
     case 2:
     case 3:
@@ -60,21 +43,22 @@ void Unk089BD4B0::vfunc_2C() {
     case 0:
     case 1:
     case 6:
-        sp14.a = D_09C030D8_game_task.a;
-        sp14.b = D_09C030D8_game_task.b;
-        sp14.c = D_09C030E0_game_task;
-        if (__ptmf_test((f32 *)&sp14) != 0) {
-            *(PMF *)&this->unk78 = *(PMF *)&sp14;
+        {
+            PMF pm = &Unk09C18FD0_502C::vfunc_28;
+
+            if (pm) {
+                this->unk78 = pm;
+            }
         }
         break;
     case 4:
     case 5:
-        ((C *)this)->v24();
+        this->vfunc_24();
         return;
     }
     if (this->unk84 != 0) {
         vec_copy(&this->unk40, &this->unk84->unk20);
-        *(s32 *)(*(char * *)&this->unk84 + 4) &= ~4;
+        this->unk84->unk4 &= ~4;
     }
 }
 
