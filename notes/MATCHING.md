@@ -7590,3 +7590,18 @@ need the plain form. When only that `addu` differs, try the other form.
 With a parameter `Obj *o`, `(char *) o + 0x18` can change the register allocation of the whole function, where
 `&o->part` or `char *o` with `o + 0x18` do not (`func_088C05FC`, `func_088BF858`, `func_088BFA68`). When a
 function stops matching after its parameter got a type, write the addresses as members too before giving up.
+
+### One unit per class: implicit destructors and inline copies (2026-12-26)
+
+The classes of the effects with a table of their own (Unk089BE1B0, Unk089BB13C, Unk089C90FC) are one unit each,
+but for their initialisation. When the destructor is not declared, the compiler writes, after the functions of the
+unit: `~D`, `vfunc_1C` of the base, `~Unk089BAB34`, `~Unk089BACBC`, then `vfunc_10` of the base. That is the order
+of the original in the three modules. An explicit `D::~D() {}` in a unit of its own gives another order.
+
+- The constants `{0, 0x18, 0}` of the pointers to members come out in the order of the functions. That of the
+  initialisation is last in the original although its function is first: no form tried does it (inline helpers,
+  static constants, `-inline deferred`...), so it stays a unit of its own. Why is not known.
+- `member_symbols`: the implicit destructor and the copies need the fourth word (`extern unit_<addr>`), or the
+  linker drops them as weak functions.
+- objdiff gives no score to the jump table of a unit of several functions: ours is relative to the function, the
+  target to the section. The linked bytes are the same (checksum of the module).

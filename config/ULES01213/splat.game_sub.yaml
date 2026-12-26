@@ -1008,13 +1008,6 @@ segments:
       - [0xA1480, cpp, overlays/game_sub/unit_09CBA480]
       - [0xA14E0, cpp, overlays/game_sub/unit_09CBA4E0]
       - [0xA1570, cpp, overlays/game_sub/unit_09CBA570]
-      - [0xA19E8, cpp, overlays/game_sub/unit_09CBA9E8]
-      - [0xA1A70, cpp, overlays/game_sub/unit_09CBAA70]
-      - [0xA1AF0, cpp, overlays/game_sub/unit_09CBAAF0]
-      - [0xA1B30, cpp, overlays/game_sub/unit_09CBAB30]
-      - [0xA1B70, cpp, overlays/game_sub/unit_09CBAB70]
-      - [0xA1BB0, c, overlays/game_sub/unit_09CBABB0]
-      - [0xA1BE0, c, overlays/game_sub/unit_09CBABE0]
       - [0xA1BE8, cpp, overlays/game_sub/unit_09CBABE8]
       - [0xA1C28, cpp, overlays/game_sub/unit_09CBAC28]
       - [0xA1CC8, cpp, overlays/game_sub/unit_09CBACC8]
@@ -1431,9 +1424,7 @@ segments:
       - [0xDF4B4, .data, overlays/game_sub/unit_09CF84B4]
       - [0xDF4B8, .data, overlays/game_sub/unit_09CB9EE8]  # two pointers to virtual members {0, 0x24, 0}
       - [0xDF4D4, .data, overlays/game_sub/unit_09CF84D4]
-      - [0xDF4D8, .data, overlays/game_sub/unit_09CBA9E8]  # pointer to virtual member {0, 0x18, 0}
-      - [0xDF4E4, .data, overlays/game_sub/unit_09CF84E4]
-      - [0xDF4E8, .data, overlays/game_sub/unit_09CBAA70]  # pointer to virtual member {0, 0x18, 0}
+      - [0xDF4D8, .data, overlays/game_sub/unit_09CBA570]  # two pointers to virtual members {0, 0x18, 0}, 8-aligned
       - [0xDF4F4, .data, overlays/game_sub/unit_09CF84F4]
       - [0xDF4F8, .data, overlays/game_sub/unit_09CBA4E0]  # pointer to virtual member {0, 0x14, 0}
       - [0xDF504, .data, overlays/game_sub/unit_09CF8504]

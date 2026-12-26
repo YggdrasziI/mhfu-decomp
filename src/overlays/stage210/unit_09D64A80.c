@@ -1,4 +1,4 @@
-/* unit_09D64A80: module stage210 (ULES01213), data 0x09D64A80-0x09D64E80
+/* unit_09D64A80: module stage210 (ULES01213), data 0x09D64A80-0x09D64E50
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; the stage descriptor (vtable slot 0x28) and its tables typed.
  */
@@ -125,28 +125,4 @@ u32 D_09D64E0C_stage210[9] = {
 u32 D_09D64E30_stage210[8] = {
     0x00020008, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000,
-};
-
-u32 D_09D64E50_stage210[2] = {
-    0x00000000, 0x00000018,
-};
-
-f32 D_09D64E58_stage210[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D64E60_stage210[2] = {
-    0x00000000, 0x00000018,
-};
-
-f32 D_09D64E68_stage210[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D64E70_stage210[2] = {
-    0x00000000, 0x00000014,
-};
-
-f32 D_09D64E78_stage210[2] = {
-    0.0f, 0.0f,
 };

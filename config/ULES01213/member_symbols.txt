@@ -1578,7 +1578,7 @@ __vt__11Unk089BACBC D_089BACBC extern
 __dt__11Unk089BACBCFv func_088C351C extern unit_088C349C
 vfunc_10__11Unk089BACBCFv func_088C33E0 extern unit_088C3364
 vfunc_1C__11Unk089BACBCFv func_088C3460 extern unit_088C33E8
-__dt__11Unk089BE1B0Fv func_09CBAB30_game_sub
+__dt__11Unk089BE1B0Fv func_09CBAB30_game_sub extern unit_09CBA570
 __vt__11Unk089BE1B0 D_089BE1B0 extern
 __dt__11Unk089BE1F0Fv func_09CBABE8_game_sub
 __vt__11Unk089BE1F0 D_089BE1F0 extern
@@ -1640,7 +1640,7 @@ __dt__11Unk089BE570Fv func_09CCA4F8_game_sub
 __vt__11Unk089BE570 D_089BE570 extern
 __dt__11Unk089BE590Fv func_09CCACD8_game_sub
 __vt__11Unk089BE590 D_089BE590 extern
-__dt__11Unk089BB13CFv func_09AF8270_lobby_task
+__dt__11Unk089BB13CFv func_09AF8270_lobby_task extern unit_09AF7EB0
 __vt__11Unk089BB13C D_089BB13C extern
 __dt__11Unk089BE5B0Fv func_09CCB918_game_sub
 __vt__11Unk089BE5B0 D_089BE5B0 extern
@@ -1670,7 +1670,7 @@ __dt__11Unk089BE610Fv func_09CCD340_game_sub
 __vt__11Unk089BE610 D_089BE610 extern
 __dt__11Unk089BE630Fv func_09CCD6F8_game_sub
 __vt__11Unk089BE630 D_089BE630 extern
-__dt__11Unk089C90FCFv func_09D64978_stage210
+__dt__11Unk089C90FCFv func_09D64978_stage210 extern unit_09D63648
 __vt__11Unk089C90FC D_089C90FC extern
 __dt__11Unk089BE650Fv func_09CCDC28_game_sub
 __vt__11Unk089BE650 D_089BE650 extern

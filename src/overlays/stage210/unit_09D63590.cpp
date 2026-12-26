@@ -14,31 +14,22 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
-
-struct C { void m(); };
 typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-extern F2 D_09D64E70_stage210;
-extern f32 D_09D64E78_stage210;
 extern Unk08A631A0 *D_08A631A0[];
-extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 void Unk089C90FC::func_09D63590_stage210() {
-    F3 sp14;
+    PMF pm;
 
     this->unk4 = 3;
     this->unk8 = 0;
     this->unkC = 0;
-    sp14.a = D_09D64E70_stage210.a;
-    sp14.b = D_09D64E70_stage210.b;
-    sp14.c = D_09D64E78_stage210;
-    if (__ptmf_test((f32 *)&sp14) != 0) {
-        this->unk1C = *(PMF *)&sp14;
+    pm = &Unk089BACBC::vfunc_14;
+    if (pm) {
+        this->unk1C = pm;
     }
     this->unk35 = 0;
     this->unk37 = func_088900C4(D_08A631A0[0], 1) & 7;

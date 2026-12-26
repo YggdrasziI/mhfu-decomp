@@ -364,7 +364,7 @@ typedef struct Unk089BE690_34 {
 /* table D_089BE1B0; made by func_088C354C, kind 0x0 */
 struct Unk089BE1B0 : public Unk089BACBC {
     Unk089BE1B0() { unk18 = 0x0; }
-    /* func_09CBAB30_game_sub */ virtual ~Unk089BE1B0();
+    /* its implicit destructor: func_09CBAB30_game_sub */
     /* 0x34 */ Unk089BE1B0_34 *unk34;
     /* 0x38 */ unsigned short unk38;
     /* 0x3A */ unsigned short unk3A;
@@ -943,7 +943,7 @@ struct Unk089BE590 : public Unk089BACBC {
 /* table D_089BB13C; made by func_088C5574, kind 0x1F */
 struct Unk089BB13C : public Unk089BACBC {
     Unk089BB13C() { unk18 = 0x1F; }
-    /* func_09AF8270_lobby_task */ virtual ~Unk089BB13C();
+    /* its implicit destructor: func_09AF8270_lobby_task */
     /* 0x34 */ Unk089BB13C_34 *unk34;
     /* 0x38 */ unsigned short unk38;
     void func_09AF7E20_lobby_task(Unk089BB13C_34 *);
@@ -1303,7 +1303,7 @@ struct Unk089BE630 : public Unk089BACBC {
 /* table D_089C90FC; made by func_088C6634, kind 0x2E */
 struct Unk089C90FC : public Unk089BACBC {
     Unk089C90FC() { unk18 = 0x2E; }
-    /* func_09D64978_stage210 */ virtual ~Unk089C90FC();
+    /* its implicit destructor: func_09D64978_stage210 */
     /* 0x34 */ unsigned char unk34;
     /* 0x35 */ unsigned char unk35;
     /* 0x36 */ unsigned char unk36;

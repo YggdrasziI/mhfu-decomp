@@ -2,7 +2,7 @@
 # they replace the lines of member_symbols.txt for its sources.
 __vt__11Unk089BACBC D_089BB16C extern
 __vt__11Unk089BAB34 D_089BB15C extern
-__dt__11Unk089BAB34Fv func_09AF82F0_lobby_task extern
-__dt__11Unk089BACBCFv func_09AF8310_lobby_task extern
-vfunc_10__11Unk089BACBCFv func_09AF8340_lobby_task extern
-vfunc_1C__11Unk089BACBCFv func_09AF82B0_lobby_task extern
+__dt__11Unk089BAB34Fv func_09AF82F0_lobby_task extern unit_09AF7EB0
+__dt__11Unk089BACBCFv func_09AF8310_lobby_task extern unit_09AF7EB0
+vfunc_10__11Unk089BACBCFv func_09AF8340_lobby_task extern unit_09AF7EB0
+vfunc_1C__11Unk089BACBCFv func_09AF82B0_lobby_task extern unit_09AF7EB0

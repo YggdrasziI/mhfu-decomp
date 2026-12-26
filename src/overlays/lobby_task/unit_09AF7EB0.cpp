@@ -1,12 +1,19 @@
-/* unit_09AF7EB0: module lobby_task (ULES01213)
- * Bounds (hypothesis): one function, func_09AF7EB0_lobby_task.
+/* unit_09AF7EB0: 0x09AF7EB0-0x09AF8348, module lobby_task (ULES01213)
+ *
+ * The class Unk089BB13C, but for its initialisation, which is just before. The
+ * compiler writes its implicit destructor (func_09AF8270_lobby_task) after its
+ * functions, then the copies that the module has of the inline functions of the base
+ * (func_09AF82B0, func_09AF82F0, func_09AF8310, func_09AF8340): together they come out
+ * in the order of the original.
  */
+#pragma exceptions off
+#pragma optimize_for_size off
+
 #include "unk_model.h"
 #include "unk_mtx.h"
 #include "unk_effects.h"
-
-#pragma exceptions off
-#pragma optimize_for_size off
+#include "unk_objects.h"
+#include "unk_draw.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -15,6 +22,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
+typedef void (Unk089BACBC::*PMF)();
 
 typedef union Col {
     u32 w;
@@ -31,6 +39,12 @@ extern "C" {
 
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+
+}
+
+#define F(T, p, o) (*(T *)((char *)(p) + (o)))
 
 static inline void mtx_make_rot_y(Mtx *m, f32 ang) {
     f32 *pa = &ang;
@@ -83,8 +97,6 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
         vadd.t C000, C000, C010
         sv.q C000, 0(dst)
     }
-}
-
 }
 
 /* func_09AF7EB0_lobby_task */
@@ -144,4 +156,29 @@ void Unk089BB13C::vfunc_0C() {
         func_08862354(&m, (char *)this->unk2C->unk10);
         func_0886171C((UnkObj_A_50 *)this->unk2C, 0, (UnkObj_A_70 *)this->unk30, this->unk34->unk0);
     }
+}
+
+/* func_09AF8158_lobby_task */
+void Unk089BB13C::vfunc_10() {
+    PMF pm = &Unk089BACBC::vfunc_18;
+    bool eq = this->unk1C == pm;
+    if (eq == true) {
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, *(char **)((char *)this + 0x34) + 0x10, 0);
+    }
+}
+
+/* func_09AF81E0_lobby_task */
+void Unk089BB13C::vfunc_14() {
+    PMF pm;
+
+    F(s16, this, 0x38) = 0;
+    pm = &Unk089BACBC::vfunc_18;
+    if (pm) {
+        F(PMF, this, 0x1C) = pm;
+    }
+}
+
+/* func_09AF8250_lobby_task */
+void Unk089BB13C::vfunc_18() {
+    this->unk38 = (this->unk38 + 1) % this->unk34->unk4;
 }
