@@ -1,7 +1,6 @@
-/* unit_088C33E8: 0x088C33E8-0x088C3460 (ULES01213)
+/* unit_088C33E8: 0x088C33E8-0x088C349C (ULES01213)
  *
- * Bounds (hypothesis): the whole text_088C33E8 asm piece, 1 function
- * between unit_088C3138 and unit_088C3460.
+ * The compiler writes the inline Unk089BACBC::vfunc_1C (func_088C3460) after the function that calls it.
  *
  * C++: virtual calls. Updates each object of the list at +0xA2E0 (linked
  * through +0x14, virtual function at vtable offset 0x1C) and passes those

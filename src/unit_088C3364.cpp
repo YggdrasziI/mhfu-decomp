@@ -1,6 +1,6 @@
-/* unit_088C3364: 0x088C3364-0x088C33E0 (ULES01213)
+/* unit_088C3364: 0x088C3364-0x088C33E8 (ULES01213)
  *
- * Bounds (hypothesis): 1 small function between code still in assembly.
+ * The compiler writes the inline Unk089BACBC::vfunc_10 (func_088C33E0) after the function that calls it.
  *
  * C++: the code only matches when compiled as C++.
  */

@@ -1,7 +1,6 @@
-/* unit_088C349C: 0x088C349C-0x088C351C (ULES01213)
+/* unit_088C349C: 0x088C349C-0x088C354C (ULES01213)
  *
- * Bounds (hypothesis): the whole text_088C349C asm piece, 1 function
- * between unit_088C3460 and unit_088C351C.
+ * The compiler writes the inline destructor of Unk089BACBC (func_088C351C) after the function that deletes the objects.
  *
  * C++: virtual calls. Destroys each object of the list at +0xA2E0 (virtual
  * function at vtable offset 8 with 1, as a deleting destructor), frees it
