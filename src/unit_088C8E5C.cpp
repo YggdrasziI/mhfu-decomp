@@ -19,7 +19,7 @@ extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(char *, char *);
 }
 
-void Unk09A4F060_0::func_088C8E5C(char *arg1, Unk09A4F060_0_70 *arg2, s32 arg3) {
+void Unk09A4F060_0::func_088C8E5C(UnkObj_A_50 *arg1, Unk09A4F060_0_70 *arg2, s32 arg3) {
     f32 su;
     f32 sv;
     f32 m[4][4] __attribute__((aligned(16)));
@@ -56,9 +56,9 @@ void Unk09A4F060_0::func_088C8E5C(char *arg1, Unk09A4F060_0_70 *arg2, s32 arg3) 
     m[3][0] = x;
     m[3][1] = y;
     m[3][2] = z;
-    func_08862354((char *)m, arg1 + 0x10);
-    func_0886171C((UnkObj_A_50 *)arg1, 0, &this->unk70, arg3);
-    func_08862354((char *)this->unk10, arg1 + 0x10);
+    func_08862354((char *)m, (char *)arg1->unk10);
+    func_0886171C(arg1, 0, &this->unk70, arg3);
+    func_08862354((char *)this->unk10, (char *)arg1->unk10);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;

@@ -24,13 +24,13 @@ extern void func_08862354(float *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_088C7914(Unk09A4F060_0 *self) {
-    char *s;
+    UnkObj_A_50 *s;
     Unk09A4F060_0_48_4 *e;
     s32 i;
 
-    s = (char *)&self->unk50;
+    s = &self->unk50;
     e = self->vfunc_48()->unk4;
-    func_08862354(self->unk10, (s + 0x10));
+    func_08862354(self->unk10, (char *)s->unk10);
     for (i = 0; i < self->vfunc_48()->unk0; i++, e++) {
         *D_089CC000 = (e->unk2 << 8) | 0xDBFF0007;
         D_089CC000++;
@@ -49,7 +49,7 @@ void func_088C7914(Unk09A4F060_0 *self) {
         case 0:
             break;
         case 1:
-            func_0886171C((UnkObj_A_50 *)s, 0, &self->unk70, e->unk3);
+            func_0886171C(s, 0, &self->unk70, e->unk3);
             break;
         case 2:
             self->vfunc_54(s, e->unk4, e->unk3);

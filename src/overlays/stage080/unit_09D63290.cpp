@@ -29,7 +29,7 @@ extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
-void Unk089C30C8::func_09D63290_stage080(char *mdl, Unk089C30C8_98 *k) {
+void Unk089C30C8::func_09D63290_stage080(UnkObj_A_50 *mdl, Unk089C30C8_98 *k) {
     f32 fb;
     f32 fa;
 
@@ -38,8 +38,8 @@ void Unk089C30C8::func_09D63290_stage080(char *mdl, Unk089C30C8_98 *k) {
         *D_089CC000 = (*(u32 *)&fb >> 8) | 0x4B000000;
         D_089CC000 += 1;
         func_08852618(D_089CC438, k->unk8, &fa, (f32)this->unk460[k->unk0]);
-        func_08862BB8((UnkObj_A_50 *)mdl, k->unk2, (255.0f * fa));
-        func_0886171C((UnkObj_A_50 *)mdl, 0, &this->unk70, (u8)k->unk2);
+        func_08862BB8(mdl, k->unk2, (255.0f * fa));
+        func_0886171C(mdl, 0, &this->unk70, (u8)k->unk2);
         *D_089CC000 = 0x4B000000;
         D_089CC000 += 1;
     }

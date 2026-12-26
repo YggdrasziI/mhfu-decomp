@@ -96,7 +96,7 @@ extern void func_08862354(float *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 }
 
-void Unk09A4F060_0::func_088C83F0(char *b, Unk09A4F060_0_5C *r, s32 d) {
+void Unk09A4F060_0::func_088C83F0(UnkObj_A_50 *b, Unk09A4F060_0_5C *r, s32 d) {
     struct {
         float m[12] __attribute__((aligned(16)));
         struct { f32 x, y, z; } t;
@@ -116,7 +116,7 @@ void Unk09A4F060_0::func_088C83F0(char *b, Unk09A4F060_0_5C *r, s32 d) {
     } else if (r->unk0 & 4) {
         rot_z(s.m, r->unk4);
     }
-    func_08862354(s.m, b + 0x10);
-    func_0886171C((UnkObj_A_50 *)b, 0, &this->unk70, d);
-    func_08862354(this->unk10, b + 0x10);
+    func_08862354(s.m, (char *)b->unk10);
+    func_0886171C(b, 0, &this->unk70, d);
+    func_08862354(this->unk10, (char *)b->unk10);
 }

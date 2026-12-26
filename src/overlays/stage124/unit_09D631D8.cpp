@@ -8,7 +8,7 @@
  * C++ for the virtual call.
  */
 
-void Unk089C5118::func_09D631D8_stage124(char *arg1, void *arg2) {
+void Unk089C5118::func_09D631D8_stage124(UnkObj_A_50 *arg1, void *arg2) {
     if ((this->unk1C0 & 0xC00) == 0) {
         this->vfunc_64(arg1, arg2, 4);
     }

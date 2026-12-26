@@ -30,13 +30,13 @@ extern void func_08862354(char *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 void func_088C7CDC(Unk09A4F060_0 *arg0) {
-    char *b;
+    UnkObj_A_50 *b;
     Unk09A4F060_0_48_4 *e;
     s32 i;
 
-    b = (char *)&arg0->unk1D0;
+    b = &arg0->unk1D0;
     e = arg0->vfunc_48()->unk8;
-    func_08862354((char *)arg0->unk10, b + 0x10);
+    func_08862354((char *)arg0->unk10, (char *)b->unk10);
     for (i = 0; i < arg0->vfunc_48()->unk2; i++, e++) {
         *D_089CC000 = (e->unk2 << 8) | 0xDBFF0007;
         D_089CC000++;
@@ -52,7 +52,7 @@ void func_088C7CDC(Unk09A4F060_0 *arg0) {
             D_089CC000++;
         }
         switch (e->unk0) {
-        case 1: func_0886171C((UnkObj_A_50 *)b, 0, &arg0->unk70, e->unk3); break;
+        case 1: func_0886171C(b, 0, &arg0->unk70, e->unk3); break;
         case 2: arg0->vfunc_54(b, e->unk4, e->unk3); break;
         case 3: arg0->vfunc_58(b, e->unk4, e->unk3); break;
         case 4: arg0->vfunc_5C(b, e->unk4, e->unk3); break;

@@ -72,7 +72,7 @@ static inline void rot_y(Mtx *m, f32 ang) {
     }
 }
 
-void Unk09A4F060_0::func_088C9B00(char *arg1, Unk09A4F060_0_8C *arg2, s32 arg3) {
+void Unk09A4F060_0::func_088C9B00(UnkObj_A_50 *arg1, Unk09A4F060_0_8C *arg2, s32 arg3) {
     Bits a;
     Bits b;
     Mtx m;
@@ -97,11 +97,11 @@ void Unk09A4F060_0::func_088C9B00(char *arg1, Unk09A4F060_0_8C *arg2, s32 arg3) 
     m.m[13] = y;
     m.m[14] = z;
     rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)this->unk1C2 / 65536.0f / 360.0f));
-    func_08862354((char *)&m, arg1 + 0x10);
-    func_0886171C((UnkObj_A_50 *)arg1, 0, &this->unk70, arg3);
+    func_08862354((char *)&m, (char *)arg1->unk10);
+    func_0886171C(arg1, 0, &this->unk70, arg3);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;
     D_089CC000++;
-    func_08862354((char *)this->unk10, arg1 + 0x10);
+    func_08862354((char *)this->unk10, (char *)arg1->unk10);
 }

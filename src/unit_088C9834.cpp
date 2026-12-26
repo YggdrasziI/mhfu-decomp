@@ -31,7 +31,7 @@ static inline void mtx_identity(f32 *dst) {
     }
 }
 
-void Unk09A4F060_0::func_088C9834(char *arg1, Unk09A4F060_0_84 *arg2, s32 arg3) {
+void Unk09A4F060_0::func_088C9834(UnkObj_A_50 *arg1, Unk09A4F060_0_84 *arg2, s32 arg3) {
     f32 x;
     f32 r;
     f32 s;
@@ -88,7 +88,7 @@ void Unk09A4F060_0::func_088C9834(char *arg1, Unk09A4F060_0_84 *arg2, s32 arg3) 
         m[13] = ty;
         m[14] = tz;
     }
-    func_08862354(m, arg1 + 0x10);
-    func_0886171C((UnkObj_A_50 *)arg1, 0, &this->unk70, arg3);
-    func_08862354(this->unk10, arg1 + 0x10);
+    func_08862354(m, (char *)arg1->unk10);
+    func_0886171C(arg1, 0, &this->unk70, arg3);
+    func_08862354(this->unk10, (char *)arg1->unk10);
 }

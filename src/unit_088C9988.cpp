@@ -56,7 +56,7 @@ static inline void mtx_identity(Mtx *m) {
     }
 }
 
-void Unk09A4F060_0::func_088C9988(char *arg1, Unk09A4F060_0_88 *arg2) {
+void Unk09A4F060_0::func_088C9988(UnkObj_A_50 *arg1, Unk09A4F060_0_88 *arg2) {
     f32 d;
     Mtx mtx __attribute__((aligned(16)));
     Vec3W cam __attribute__((aligned(16)));
@@ -80,15 +80,15 @@ void Unk09A4F060_0::func_088C9988(char *arg1, Unk09A4F060_0_88 *arg2) {
                 mtx.r[3].y = y;
                 mtx.r[3].z = z;
             }
-            func_08862354((char *)&mtx, arg1 + 0x10);
+            func_08862354((char *)&mtx, (char *)arg1->unk10);
             func_088140C4(D_089CBBE4, &cam);
             dist2(p, &cam, &d);
             if (d <= 2250000.0f + arg2->unk4 * arg2->unk4) {
-                func_0886171C((UnkObj_A_50 *)arg1, 0, &this->unk70, arg2->unk3);
+                func_0886171C(arg1, 0, &this->unk70, arg2->unk3);
             } else {
-                func_0886171C((UnkObj_A_50 *)arg1, 0, &this->unk70, arg2->unk2);
+                func_0886171C(arg1, 0, &this->unk70, arg2->unk2);
             }
         }
     }
-    func_08862354((char *)this->unk10, arg1 + 0x10);
+    func_08862354((char *)this->unk10, (char *)arg1->unk10);
 }

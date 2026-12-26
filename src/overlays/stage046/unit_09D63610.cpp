@@ -77,7 +77,7 @@ static inline void mtx_mul3(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void Unk089C17D0::func_09D63610_stage046(char *a1, Unk089C17D0_98 *r) {
+void Unk089C17D0::func_09D63610_stage046(UnkObj_A_50 *a1, Unk089C17D0_98 *r) {
     Unk089CC438_6A238 *s = &D_089CC438->unk4A0.unk69D98;
     u8 v;
     Mtx m;
@@ -132,9 +132,9 @@ void Unk089C17D0::func_09D63610_stage046(char *a1, Unk089C17D0_98 *r) {
         mtx_identity(&rm);
         rot_y(&rm, a);
         mtx_mul3(&m, &rm, &m);
-        func_08862354(&m, a1 + 0x10);
-        func_0886171C((UnkObj_A_50 *)a1, 0, &this->unk70, r->unk2);
-        func_08862354((Mtx *)this->unk10, a1 + 0x10);
+        func_08862354(&m, (char *)a1->unk10);
+        func_0886171C(a1, 0, &this->unk70, r->unk2);
+        func_08862354((Mtx *)this->unk10, (char *)a1->unk10);
     }
 }
 

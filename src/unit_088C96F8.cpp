@@ -62,7 +62,7 @@ static inline void mtx_identity(Mtx *m) {
     }
 }
 
-void Unk09A4F060_0::func_088C96F8(char *arg1, u16 *arg2, s32 arg3) {
+void Unk09A4F060_0::func_088C96F8(UnkObj_A_50 *arg1, u16 *arg2, s32 arg3) {
     Vec v;
     Mtx m;
     f32 s;
@@ -79,7 +79,7 @@ void Unk09A4F060_0::func_088C96F8(char *arg1, u16 *arg2, s32 arg3) {
         m.m[13] = y;
         m.m[14] = z;
     }
-    func_08862354((char *)&m, arg1 + 0x10);
-    func_0886171C((UnkObj_A_50 *)arg1, 0, &this->unk70, arg3);
-    func_08862354((char *)this->unk10, arg1 + 0x10);
+    func_08862354((char *)&m, (char *)arg1->unk10);
+    func_0886171C(arg1, 0, &this->unk70, arg3);
+    func_08862354((char *)this->unk10, (char *)arg1->unk10);
 }

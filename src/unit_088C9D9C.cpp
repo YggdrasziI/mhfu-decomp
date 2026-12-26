@@ -126,7 +126,7 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void Unk09A4F060_0::func_088C9D9C(char *arg1, Unk09A4F060_0_90 *arg2, s32 arg3) {
+void Unk09A4F060_0::func_088C9D9C(UnkObj_A_50 *arg1, Unk09A4F060_0_90 *arg2, s32 arg3) {
     Mtx m;
     u32 t;
     float s1;
@@ -161,7 +161,7 @@ void Unk09A4F060_0::func_088C9D9C(char *arg1, Unk09A4F060_0_90 *arg2, s32 arg3) 
         rot_z(m.m, ang);
     }
     rot_y(m.m, arg2->unk8);
-    func_08862354(m.m, arg1 + 0x10);
-    func_0886171C((UnkObj_A_50 *)arg1, 0, &this->unk70, arg3);
-    func_08862354(this->unk10, arg1 + 0x10);
+    func_08862354(m.m, (char *)arg1->unk10);
+    func_0886171C(arg1, 0, &this->unk70, arg3);
+    func_08862354(this->unk10, (char *)arg1->unk10);
 }

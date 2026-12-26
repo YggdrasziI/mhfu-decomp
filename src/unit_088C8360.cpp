@@ -36,11 +36,11 @@ static inline void mtx_translate(Mtx *dst, float x, float y, float z) {
     dst->m[14] = z;
 }
 
-void Unk09A4F060_0::func_088C8360(char *arg1, float *arg2, s32 arg3) {
+void Unk09A4F060_0::func_088C8360(UnkObj_A_50 *arg1, float *arg2, s32 arg3) {
     Mtx m;
 
     mtx_translate(&m, arg2[0], arg2[1], arg2[2]);
-    func_08862354(m.m, arg1 + 0x10);
-    func_0886171C((UnkObj_A_50 *)arg1, 0, &this->unk70, arg3);
-    func_08862354(this->unk10, arg1 + 0x10);
+    func_08862354(m.m, (char *)arg1->unk10);
+    func_0886171C(arg1, 0, &this->unk70, arg3);
+    func_08862354(this->unk10, (char *)arg1->unk10);
 }

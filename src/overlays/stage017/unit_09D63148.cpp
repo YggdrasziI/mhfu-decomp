@@ -18,7 +18,7 @@ extern s32 D_09CFB798;
 
 extern u8 func_09C19580(s32, u16);
 extern void func_08862354(float *, char *);
-extern void func_0886171C(char *, void *, char *, s32);
+extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 static inline u8 check(void) {
     if (func_09C19580(D_09CFB798, 0x5F) == 1) return 1;
@@ -35,7 +35,7 @@ static inline void mtx_identity(float *dst) {
     }
 }
 
-void Unk089C0284::func_09D63148_stage017(char *arg1, u8 *arg2) {
+void Unk089C0284::func_09D63148_stage017(UnkObj_A_50 *arg1, u8 *arg2) {
     float m[16] __attribute__((aligned(16)));
     f32 x, y, z;
     s32 i;
@@ -49,9 +49,9 @@ void Unk089C0284::func_09D63148_stage017(char *arg1, u8 *arg2) {
         m[12] = x;
         m[13] = y;
         m[14] = z;
-        func_08862354(m, arg1 + 0x10);
-        func_0886171C(arg1, 0, (char *)this + 0x70, arg2[2]);
-        func_08862354((float *)((char *)this + 0x10), arg1 + 0x10);
+        func_08862354(m, (char *)arg1->unk10);
+        func_0886171C(arg1, 0, &this->unk70, arg2[2]);
+        func_08862354((float *)((char *)this + 0x10), (char *)arg1->unk10);
     }
 }
 

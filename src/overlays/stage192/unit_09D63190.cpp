@@ -20,7 +20,7 @@ extern "C" {
 extern s32 *D_089CC000;
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
-void Unk089C8308::func_09D63190_stage192(char *mdl) {
+void Unk089C8308::func_09D63190_stage192(UnkObj_A_50 *mdl) {
     f32 fa;
     f32 fb;
     u16 h = this->unk1C0;
@@ -36,7 +36,7 @@ void Unk089C8308::func_09D63190_stage192(char *mdl) {
     D_089CC000 += 1;
     *D_089CC000 = (*(unsigned int *)&fb >> 8) | 0x4B000000;
     D_089CC000 += 1;
-    func_0886171C((UnkObj_A_50 *)mdl, 0, &this->unk70, 2);
+    func_0886171C(mdl, 0, &this->unk70, 2);
     *D_089CC000 = 0x4A000000;
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;

@@ -16,7 +16,7 @@ extern s32 *D_089CC000;
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 }
 
-void Unk09A4F060_0::func_088C8760(char *arg1, Unk09A4F060_0_64 *arg2, s32 arg3) {
+void Unk09A4F060_0::func_088C8760(UnkObj_A_50 *arg1, Unk09A4F060_0_64 *arg2, s32 arg3) {
     f32 su;
     f32 sv;
 
@@ -36,7 +36,7 @@ void Unk09A4F060_0::func_088C8760(char *arg1, Unk09A4F060_0_64 *arg2, s32 arg3) 
         *D_089CC000 = (*(u32 *)&sv >> 8) | 0x4B000000;
         D_089CC000++;
     }
-    func_0886171C((UnkObj_A_50 *)arg1, 0, &this->unk70, arg3);
+    func_0886171C(arg1, 0, &this->unk70, arg3);
     *D_089CC000 = 0x4A000000;
     D_089CC000++;
     *D_089CC000 = 0x4B000000;

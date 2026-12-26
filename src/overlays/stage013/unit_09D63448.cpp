@@ -53,7 +53,7 @@ static inline void mtx_rot_z(float *m, float ang) {
     }
 }
 
-void Unk089BFF94::func_09D63448_stage013(char *arg1, u8 *arg2) {
+void Unk089BFF94::func_09D63448_stage013(UnkObj_A_50 *arg1, u8 *arg2) {
     float m2[16] __attribute__((aligned(16)));
     float m[16] __attribute__((aligned(16)));
     f32 f;
@@ -66,8 +66,8 @@ void Unk089BFF94::func_09D63448_stage013(char *arg1, u8 *arg2) {
         m2[12] = 4644.9f;
         m2[13] = 47.0f;
         m2[14] = 5821.0f;
-        func_08862354(m2, arg1 + 0x10);
-        func_0886171C((UnkObj_A_50 *)arg1, 0, &this->unk70, 0x23);
+        func_08862354(m2, (char *)arg1->unk10);
+        func_0886171C(arg1, 0, &this->unk70, 0x23);
         break;
     case 1:
         if (func_09C1C108(D_09CFB898) == 3) {
@@ -78,7 +78,7 @@ void Unk089BFF94::func_09D63448_stage013(char *arg1, u8 *arg2) {
         }
         break;
     }
-    func_08862354((float *)((char *)this + 0x10), arg1 + 0x10);
+    func_08862354((float *)((char *)this + 0x10), (char *)arg1->unk10);
 }
 
 }
