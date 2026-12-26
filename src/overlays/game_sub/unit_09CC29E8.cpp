@@ -1,25 +1,18 @@
-/* unit_09CC29E8: 0x09CC29E8-0x09CC3218, overlay game_sub.ovl (ULES01213)
+/* unit_09CC29E8: 0x09CC29E8-0x09CC3480, module game_sub (ULES01213)
  *
- * Bounds (hypothesis): one function, func_09CC29E8_game_sub.
+ * The class Unk089BE3B0, but for its initialisation, which is just before. The
+ * compiler writes its implicit destructor (func_09CC3440_game_sub) after its
+ * functions.
  */
+#pragma exceptions off
+#pragma optimize_for_size off
+
 #include "unk_camera.h"
 #include "unk_mtx.h"
 #include "unk_effects.h"
-
-#pragma exceptions off
-
-#pragma optimize_for_size off
-
-/* func_09CC29E8_game_sub (game_sub.ovl, ULES01213)
- *
- * Draws a model with GE commands: header GE words, the camera matrix from
- * D_089CBBE4 + 0xC80 with the object position as translation (model matrix,
- * func_08862354), a projection built by func_088144B4, a GE float24 value
- * derived from a 16-bit field, colours and alpha, the draw call, an optional
- * second pass when the field is at most 0x80, then the projection is restored
- * from D_089CBBE4 + 0xC00 and closing GE words are written. Field names are
- * hypotheses read from the code.
- */
+#include "unk_objects.h"
+#include "unk_draw.h"
+#include "unk_main.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -27,18 +20,24 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
-
 extern void func_08862354(Mtx *, char *);
 extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088144B4(Unk089CBBE4 *arg0, Mtx *arg1, float, float, float, float);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
+
+}
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -53,9 +52,39 @@ static inline void mtx_copy(Mtx *dst, Mtx *src) {
     }
 }
 
+static inline Mtx *cam_mtx(void) {
+    return (Mtx *)D_089CBBE4->unkC80;
 }
 
-/* func_09CC29E8_game_sub */
+static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
+    f32 *ps = &s;
+    asm {
+        lv.q C000, 0(src)
+        lv.s S010, 0(ps)
+        vscl.t C000, C000, S010
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
+    asm {
+        lv.q C000, 0(a)
+        lv.q C010, 0(b)
+        vadd.t C000, C000, C010
+        sv.q C000, 0(dst)
+    }
+}
+
+/* func_09CC29E8_game_sub (game_sub.ovl, ULES01213)
+ *
+ * Draws a model with GE commands: header GE words, the camera matrix from
+ * D_089CBBE4 + 0xC80 with the object position as translation (model matrix,
+ * func_08862354), a projection built by func_088144B4, a GE float24 value
+ * derived from a 16-bit field, colours and alpha, the draw call, an optional
+ * second pass when the field is at most 0x80, then the projection is restored
+ * from D_089CBBE4 + 0xC00 and closing GE words are written. Field names are
+ * hypotheses read from the code.
+ */
 void Unk089BE3B0::vfunc_0C() {
     Mtx m;
     Mtx proj;
@@ -168,4 +197,76 @@ void Unk089BE3B0::vfunc_0C() {
     D_089CC000++;
     *D_089CC000 = (*(u32 *)&cam->unkC00[15] >> 8) | 0x3F000000;
     D_089CC000++;
+}
+
+/* func_09CC3218_game_sub, overlay game_sub.ovl (ULES01213)
+ *
+ * Compares the pointer to member at +0x1C with a constant pointer to a
+ * VIRTUAL member: the compiler emits {0, 0x18, 0} (this delta, vtable slot
+ * offset, vptr offset) in the unit's .data, 12 bytes at 0x09CF8D30, with no
+ * relocation. Offset 0x18 is the fifth virtual function (8-byte vtable
+ * header). When equal and the byte at +0x38 is 1, calls
+ * func_0884CBD8(D_089CBFFC, 8, obj, obj + 0x50, 1). C is a placeholder
+ * class (vptr at +0); v0..v4 are placeholder names and are never
+ * referenced as symbols.
+ */
+void Unk089BE3B0::vfunc_10() {
+    PMF pm = &Unk089BACBC::vfunc_18;
+    bool eq = this->unk1C == pm;
+    if (eq == true) {
+        if (*(u8 *)((char *)this + 0x38) == 1) {
+            func_0884CBD8(D_089CBFFC, 8, (UnkObj_A *)(char *)this, (char *)this + 0x50, 1);
+        }
+    }
+}
+
+/* func_09CC32A8_game_sub: clears the fields at +0x38/+0x3A/+0x40, sets the
+ * halfword at +0x3C to 0x4B0, calls the fifth virtual function of the
+ * object (vtable slot offset 0x18), then stores a constant pointer to that
+ * VIRTUAL member at +0x1C when __ptmf_test accepts it. The compiler emits
+ * {0, 0x18, 0} (this delta, vtable slot offset, vptr offset) in the unit's
+ * .data, 12 bytes at 0x09CF8D40. C is a placeholder class (vptr at +0);
+ * v0..v4 are placeholder names and are never referenced as symbols.
+ */
+void Unk089BE3B0::vfunc_14() {
+    PMF pm;
+    *(u8 *)((char *)this + 0x38) = 0;
+    *(s16 *)((char *)this + 0x3A) = 0;
+    *(s16 *)((char *)this + 0x3C) = 0x4B0;
+    *(s32 *)((char *)this + 0x40) = 0;
+    this->vfunc_18();
+    pm = &Unk089BACBC::vfunc_18;
+    if (pm) {
+        this->unk1C = pm;
+    }
+}
+
+/* func_09CC3338_game_sub (game_sub.ovl, ULES01213)
+ *
+ * Timer state machine: mode 0 counts +0x3A up to the delay at +0x3C, then
+ * mode 1 counts to 0x100 while placing the object at the camera point
+ * pushed 40 units back along the camera's third axis (+0x50, VFPU code in
+ * asm blocks), then picks a new random delay (0x4B0 + rand & 0x3FF) and
+ * returns to mode 0. Names are hypotheses read from the code.
+ */
+void Unk089BE3B0::vfunc_18() {
+    switch (this->unk38) {
+    case 0:
+        if (++this->unk3A < this->unk3C) {
+            return;
+        }
+        this->unk3A = 0;
+        this->unk38++;
+    case 1:
+        if (++this->unk3A >= 0x100) {
+            this->unk3A = 0;
+            this->unk3C = (func_088900C4(D_08A631A0, 1) & 0x3FF) + 0x4B0;
+            this->unk38 = 0;
+        } else {
+            this->unk40 = 1.0f;
+            vec_scale(&this->unk50, &cam_mtx()->r[2], -40.0f);
+            vec_add(&this->unk50, &cam_mtx()->r[3], &this->unk50);
+        }
+        break;
+    }
 }

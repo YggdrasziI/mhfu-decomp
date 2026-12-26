@@ -7593,8 +7593,9 @@ function stops matching after its parameter got a type, write the addresses as m
 
 ### One unit per class: implicit destructors and inline copies (2026-12-26)
 
-The classes of the effects with a table of their own (Unk089BE1B0, Unk089BB13C, Unk089C90FC) are one unit each,
-but for their initialisation. When the destructor is not declared, the compiler writes, after the functions of the
+The classes of the effects that have a table of their own (include/unk_effects.h) are one unit each, but for their
+initialisation. Four have their destructor before their functions (Unk089BE1F0, 089BE250, 089BE350, 089BE4D0): it is
+explicit there, and kept in its unit. When the destructor is not declared, the compiler writes, after the functions of the
 unit: `~D`, `vfunc_1C` of the base, `~Unk089BAB34`, `~Unk089BACBC`, then `vfunc_10` of the base. That is the order
 of the original in the three modules. An explicit `D::~D() {}` in a unit of its own gives another order.
 
@@ -7605,3 +7606,7 @@ of the original in the three modules. An explicit `D::~D() {}` in a unit of its 
   linker drops them as weak functions.
 - objdiff gives no score to the jump table of a unit of several functions: ours is relative to the function, the
   target to the section. The linked bytes are the same (checksum of the module).
+- The constant of an inline function goes to `.data` where the inline function is defined, not where it is called. So
+  a helper that stores a pointer to member takes it as a parameter (`set_pm(this, &Unk089BACBC::vfunc_18)`), or is
+  defined just before the function that uses it (`finish` of unit_09CC7C20, `play` of unit_09AFDF08).
+- `vec_copy(dst, src)` and `vec_copy(src, dst)` do not give the same code: the arguments are evaluated in another order.

@@ -1,40 +1,47 @@
-/* unit_09CC7408: 0x09CC7408-0x09CC79B0, overlay game_sub.ovl (ULES01213)
+/* unit_09CC7408: 0x09CC7408-0x09CC7B90, module game_sub (ULES01213)
  *
- * Bounds (hypothesis): one function, func_09CC7408_game_sub.
+ * The class Unk089BE4D0, but for its initialisation and its destructor, which are just
+ * before.
  */
+#pragma exceptions off
+#pragma optimize_for_size off
+
 #include "unk_camera.h"
 #include "unk_mtx.h"
 #include "unk_effects.h"
+#include "unk_objects.h"
+#include "unk_draw.h"
+#include "unk_main.h"
 
-#pragma exceptions off
-#pragma optimize_for_size off
-/* func_09CC7408_game_sub (game_sub.ovl, ULES01213)
- *
- * Draws a model part described by the record at +0x34: GE state words, two
- * GE float24 values (commands 0x4A/0x4B) from the s16 at +0x38 chosen by
- * the record flags, an optional GE word and call, a scale + translation
- * matrix, an optional Y rotation facing away from the camera (as in
- * unit_09CC4278), the draw matrix, the draw call and the closing GE words.
- * Field names are hypotheses. Optimized for speed.
- * Matching notes: the camera offset rereads the position through a
- * volatile pointer (the original reloads it instead of reusing the
- * translation values); helpers copied from unit_09CC4278.
- */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
-
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
+
+}
+
+#define VPFXS_ABS .word 0xDC000FE4
+#define VPFXS_TWO .word 0xDC00F0AA
+#define VPFXS_NEG_Y .word 0xDC0200E4
+#define VPFXT_ABS .word 0xDD000FE4
+#define VPFXT_HALF .word 0xDD00F0FF
+#define VPFXD_SAT_Y .word 0xDE000004
+#define VFIM_S010_M1 .word 0xDF81BC00
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -46,8 +53,8 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-static inline void rot_y_q(Mtx *m, float ang) {
-    float *pa = &ang;
+static inline void rot_y_q(Mtx *m, f32 ang) {
+    f32 *pa = &ang;
     asm {
         lv.s S100, 0(pa)
         vcst.s S101, VFPU_2_PI
@@ -104,14 +111,6 @@ static inline void vec_normalize(Vec *dst, Vec *src) {
         sv.q C000, 0(dst)
     }
 }
-/* The compiler's assembler has no syntax for these prefixes and constant. */
-#define VPFXS_ABS .word 0xDC000FE4
-#define VPFXS_TWO .word 0xDC00F0AA
-#define VPFXS_NEG_Y .word 0xDC0200E4
-#define VPFXT_ABS .word 0xDD000FE4
-#define VPFXT_HALF .word 0xDD00F0FF
-#define VPFXD_SAT_Y .word 0xDE000004
-#define VFIM_S010_M1 .word 0xDF81BC00
 
 static inline f32 atan2_vfpu(f32 y, f32 x) {
     f32 r;
@@ -227,9 +226,18 @@ static inline void rot_y_mul33(Mtx *dst, Mtx *src, u16 a) {
     mul33(dst, &t, src);
 }
 
-}
-
-/* func_09CC7408_game_sub */
+/* func_09CC7408_game_sub (game_sub.ovl, ULES01213)
+ *
+ * Draws a model part described by the record at +0x34: GE state words, two
+ * GE float24 values (commands 0x4A/0x4B) from the s16 at +0x38 chosen by
+ * the record flags, an optional GE word and call, a scale + translation
+ * matrix, an optional Y rotation facing away from the camera (as in
+ * unit_09CC4278), the draw matrix, the draw call and the closing GE words.
+ * Field names are hypotheses. Optimized for speed.
+ * Matching notes: the camera offset rereads the position through a
+ * volatile pointer (the original reloads it instead of reusing the
+ * translation values); helpers copied from unit_09CC4278.
+ */
 void Unk089BE4D0::vfunc_0C() {
     f32 fa;
     f32 fb;
@@ -294,4 +302,61 @@ void Unk089BE4D0::vfunc_0C() {
     D_089CC000 += 1;
     *D_089CC000 = 0xE7000000;
     D_089CC000 += 1;
+}
+
+/* func_09CC79B0_game_sub, overlay game_sub.ovl (ULES01213)
+ *
+ * Compares the pointer to member at +0x1C with a constant pointer to a
+ * VIRTUAL member: the compiler emits {0, 0x18, 0} (this delta, vtable slot
+ * offset, vptr offset) in the unit's .data, 12 bytes at 0x09CF8F60, with no
+ * relocation. Offset 0x18 is the fifth virtual function (8-byte vtable
+ * header). When equal, calls func_0884CBD8(D_089CBFFC, 7, obj,
+ * *(obj + 0x34) + 0x20, 0). C is a placeholder class (vptr at +0); v0..v4
+ * are placeholder names and are never referenced as symbols.
+ */
+void Unk089BE4D0::vfunc_10() {
+    PMF pm = &Unk089BACBC::vfunc_18;
+    bool eq = this->unk1C == pm;
+    if (eq == true) {
+        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(char *)this, *(char **)((char *)this + 0x34) + 0x20, 0);
+    }
+}
+
+/* func_09CC7A38_game_sub (game_sub.ovl, ULES01213)
+ *
+ * C++ (pointer to member). Stores a random value masked to 4 bits at +0x38,
+ * 0xFF at byte +0x3A, calls the fifth virtual method and stores the PMF
+ * constant (D_09CF8F70_game_sub + D_09CF8F78_game_sub, 12 bytes of the
+ * unit's .data) at +0x1C if __ptmf_test passes. C and v0..v4 are
+ * placeholder names; field names are hypotheses read from the code.
+ */
+void Unk089BE4D0::vfunc_14() {
+    this->unk38 = func_088900C4(D_08A631A0, 1) & 0xF;
+    this->unk3A = 0xFF;
+    this->vfunc_18();
+    {
+        PMF pm = &Unk089BACBC::vfunc_18;
+        if (pm) {
+            this->unk1C = pm;
+        }
+    }
+}
+
+/* func_09CC7AD8_game_sub (game_sub.ovl, ULES01213)
+ *
+ * Reads the halfword flags pointed to by +0x34: bit 0 steps the halfword
+ * +0x38 modulo 16, bit 3 increments it, bit 1 stores a random value
+ * (func_088900C4 % 64 + 64) at the byte +0x3A. Offsets are raw, meanings
+ * are hypotheses.
+ */
+void Unk089BE4D0::vfunc_18() {
+    if (this->unk34->unk0 & 1) {
+        this->unk38 = (this->unk38 + 1) % 16;
+    }
+    if (this->unk34->unk0 & 8) {
+        this->unk38 = this->unk38 + 1;
+    }
+    if (this->unk34->unk0 & 2) {
+        this->unk3A = (s32)func_088900C4(D_08A631A0, 1) % 64 + 64;
+    }
 }

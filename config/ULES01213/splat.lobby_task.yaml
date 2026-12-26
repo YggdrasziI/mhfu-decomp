@@ -1309,16 +1309,8 @@ segments:
       - [0x9CAC8, cpp, overlays/lobby_task/unit_09AFBCC8]
       - [0x9CB08, cpp, overlays/lobby_task/unit_09AFBD08]
       - [0x9CB98, cpp, overlays/lobby_task/unit_09AFBD98]
-      - [0x9CEE8, cpp, overlays/lobby_task/unit_09AFC0E8]
-      - [0x9CF88, cpp, overlays/lobby_task/unit_09AFC188]
-      - [0x9D158, cpp, overlays/lobby_task/unit_09AFC358]
-      - [0x9D208, cpp, overlays/lobby_task/unit_09AFC408]
       - [0x9D248, cpp, overlays/lobby_task/unit_09AFC448]
       - [0x9D2D8, cpp, overlays/lobby_task/unit_09AFC4D8]
-      - [0x9D428, cpp, overlays/lobby_task/unit_09AFC628]
-      - [0x9D4B8, cpp, overlays/lobby_task/unit_09AFC6B8]
-      - [0x9D5C8, cpp, overlays/lobby_task/unit_09AFC7C8]
-      - [0x9D860, cpp, overlays/lobby_task/unit_09AFCA60]
       - [0x9D8A0, cpp, overlays/lobby_task/unit_09AFCAA0]
       - [0x9D9C0, cpp, overlays/lobby_task/unit_09AFCBC0]
       - [0x9DB68, cpp, overlays/lobby_task/unit_09AFCD68]
@@ -1332,33 +1324,11 @@ segments:
       - [0x9EBC0, cpp, overlays/lobby_task/unit_09AFDDC0]
       - [0x9EC00, cpp, overlays/lobby_task/unit_09AFDE00]
       - [0x9ED08, cpp, overlays/lobby_task/unit_09AFDF08]
-      - [0x9EF60, cpp, overlays/lobby_task/unit_09AFE160]
-      - [0x9EFF0, cpp, overlays/lobby_task/unit_09AFE1F0]
-      - [0x9F680, cpp, overlays/lobby_task/unit_09AFE880]
-      - [0x9F7A8, cpp, overlays/lobby_task/unit_09AFE9A8]
-      - [0x9F930, cpp, overlays/lobby_task/unit_09AFEB30]
-      - [0x9F990, cpp, overlays/lobby_task/unit_09AFEB90]
-      - [0x9FA38, cpp, overlays/lobby_task/unit_09AFEC38]
-      - [0x9FAE0, cpp, overlays/lobby_task/unit_09AFECE0]
       - [0x9FB20, cpp, overlays/lobby_task/unit_09AFED20]
       - [0x9FC30, cpp, overlays/lobby_task/unit_09AFEE30]
-      - [0x9FFA8, cpp, overlays/lobby_task/unit_09AFF1A8]
-      - [0xA0038, cpp, overlays/lobby_task/unit_09AFF238]
-      - [0xA03A0, cpp, overlays/lobby_task/unit_09AFF5A0]
-      - [0xA0470, cpp, overlays/lobby_task/unit_09AFF670]
-      - [0xA04B8, cpp, overlays/lobby_task/unit_09AFF6B8]
-      - [0xA0CF8, cpp, overlays/lobby_task/unit_09AFFEF8]
-      - [0xA0FF8, cpp, overlays/lobby_task/unit_09B001F8]
-      - [0xA1228, cpp, overlays/lobby_task/unit_09B00428]
-      - [0xA16B0, cpp, overlays/lobby_task/unit_09B008B0]
       - [0xA16F0, cpp, overlays/lobby_task/unit_09B008F0]
       - [0xA17B0, cpp, overlays/lobby_task/unit_09B009B0]
       - [0xA1898, cpp, overlays/lobby_task/unit_09B00A98]
-      - [0xA1988, cpp, overlays/lobby_task/unit_09B00B88]
-      - [0xA19D0, cpp, overlays/lobby_task/unit_09B00BD0]
-      - [0xA2438, cpp, overlays/lobby_task/unit_09B01638]
-      - [0xA2480, cpp, overlays/lobby_task/unit_09B01680]
-      - [0xA2880, cpp, overlays/lobby_task/unit_09B01A80]
       - [0xa28c0, pad, pad_09B01AC0]
       - [0xa2900, .data, overlays/lobby_task/unit_09B01B00]
       - [0xA3B60, .data, overlays/lobby_task/unit_09A62D78]  # member pointer {0, -1, 0x09A62EF8}, 8-aligned
@@ -1572,14 +1542,13 @@ segments:
       - [0xAEB28, .data, overlays/lobby_task/unit_09B0DD28]
       - [0xAEB30, .data, overlays/lobby_task/unit_09AFB528]  # initialised local, 8-aligned
       - [0xAEB50, .data, overlays/lobby_task/unit_09AFA768]  # member pointer {0, 0x14, 0}, 8-aligned
-      - [0xAEB60, .data, overlays/lobby_task/unit_09AFC0E8]  # member pointer {0, 0x18, 0}, 8-aligned
-      - [0xAEB70, .data, overlays/lobby_task/unit_09AFC188]  # member pointer {0, 0x18, 0}, 8-aligned
-      - [0xAEB80, .data, overlays/lobby_task/unit_09AFC358]  # member pointer {0, 0x14, 0}, 8-aligned
+      - [0xAEB60, .data, overlays/lobby_task/unit_09AFBD98]  # 3 constants of pointers to members, 8-aligned
+      - [0xAEB8C, .data, overlays/lobby_task/unit_09B0DD8C]
       - [0xAEB90, .data, overlays/lobby_task/unit_09AFBD08]  # member pointer {0, 0x14, 0}, 8-aligned
       - [0xAEB9C, .data, overlays/lobby_task/unit_09B0DD9C]
       - [0xAEBA0, .data, overlays/lobby_task/unit_09B0DDA0]
-      - [0xAEC68, .data, overlays/lobby_task/unit_09AFC628]  # member pointer {0, 0x18, 0}, 8-aligned
-      - [0xAEC78, .data, overlays/lobby_task/unit_09AFC6B8]  # member pointer {0, 0x18, 0}, 8-aligned
+      - [0xAEC68, .data, overlays/lobby_task/unit_09AFC4D8]  # 2 constants of pointers to members, 8-aligned
+      - [0xAEC84, .data, overlays/lobby_task/unit_09B0DE84]
       - [0xAEC88, .data, overlays/lobby_task/unit_09AFC448]  # member pointer {0, 0x14, 0}, 8-aligned
       - [0xAEC94, .data, overlays/lobby_task/unit_09B0DE94]
       - [0xAEC98, .data, overlays/lobby_task/unit_09B0DE98]
@@ -1589,22 +1558,16 @@ segments:
       - [0xAEE68, .data, overlays/lobby_task/unit_09AFCAA0]  # member pointer {0, 0x14, 0}, 8-aligned
       - [0xAEE74, .data, overlays/lobby_task/unit_09B0E074]
       - [0xAEE78, .data, overlays/lobby_task/unit_09B0E078]
-      - [0xAEFF0, .data, overlays/lobby_task/unit_09AFE160]  # member pointer {0, 0x18, 0}, 8-aligned
-      - [0xAF000, .data, overlays/lobby_task/unit_09AFE1F0]  # member pointer {0, 0x18, 0}, 8-aligned
-      - [0xAF010, .data, overlays/lobby_task/unit_09AFE9A8]  # initialised local, 8-aligned
+      - [0xAEFF0, .data, overlays/lobby_task/unit_09AFDF08]  # 3 initialised locals (pointers to members among them), 8-aligned
       - [0xAF030, .data, overlays/lobby_task/unit_09AFDE00]  # member pointer {0, 0x14, 0}, 8-aligned
       - [0xAF03C, .data, overlays/lobby_task/unit_09B0E23C]
       - [0xAF040, .data, overlays/lobby_task/unit_09B0E240]
-      - [0xAF100, .data, overlays/lobby_task/unit_09AFF1A8]  # member pointer {0, 0x18, 0}, 8-aligned
-      - [0xAF110, .data, overlays/lobby_task/unit_09AFF238]  # initialised local, member pointer {0, 0x18, 0}, 8-aligned
-      - [0xAF130, .data, overlays/lobby_task/unit_09AFF6B8]  # initialised local, 8-aligned
-      - [0xAF150, .data, overlays/lobby_task/unit_09AFFEF8]  # initialised local, 8-aligned
-      - [0xAF160, .data, overlays/lobby_task/unit_09B001F8]  # initialised local, 8-aligned
-      - [0xAF170, .data, overlays/lobby_task/unit_09B00428]  # initialised local, 8-aligned
+      - [0xAF100, .data, overlays/lobby_task/unit_09AFEE30]  # 6 initialised locals (pointers to members among them), 8-aligned
       - [0xAF1D8, .data, overlays/lobby_task/unit_09AFED20]  # member pointer {0, 0x14, 0}, 8-aligned
       - [0xAF1E4, .data, overlays/lobby_task/unit_09B0E3E4]
       - [0xAF1E8, .data, overlays/lobby_task/unit_09B0E3E8]
-      - [0xAF290, .data, overlays/lobby_task/unit_09B00BD0]  # member pointer {0, 0x18, 0}, 8-aligned
+      - [0xAF290, .data, overlays/lobby_task/unit_09B00A98]  # 1 constants of pointers to members, 8-aligned
+      - [0xAF29C, .data, overlays/lobby_task/unit_09B0E49C]
       - [0xAF2A0, .data, overlays/lobby_task/unit_09B0E4A0]
       - { start: 0xAF300, type: .rodata, name: overlays/lobby_task/unit_09A5FE38, linker_section_order: .data }  # jump table
       - [0xAF31C, .data, overlays/lobby_task/unit_09B0E51C]

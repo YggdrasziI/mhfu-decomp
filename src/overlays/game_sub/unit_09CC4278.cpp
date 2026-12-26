@@ -1,41 +1,46 @@
-/* unit_09CC4278: 0x09CC4278-0x09CC4BD8, overlay game_sub.ovl (ULES01213)
+/* unit_09CC4278: 0x09CC4278-0x09CC4DF8, module game_sub (ULES01213)
  *
- * Bounds (hypothesis): one function, func_09CC4278_game_sub.
+ * The class Unk089BE430, but for its initialisation, which is just before. The
+ * compiler writes its implicit destructor (func_09CC4DB8_game_sub) after its
+ * functions.
  */
+#pragma exceptions off
+#pragma optimize_for_size off
+
 #include "unk_camera.h"
 #include "unk_mtx.h"
 #include "unk_effects.h"
+#include "unk_objects.h"
+#include "unk_draw.h"
+#include "unk_game.h"
 
-#pragma exceptions off
-#pragma optimize_for_size off
-/* func_09CC4278_game_sub (game_sub.ovl, ULES01213)
- *
- * Draws a model part: GE state words, a translation matrix from the
- * position at +0x40, then either a Y rotation facing away from the camera
- * (D_089CBBE4 + 0xCB0/0xCB8, angle through a u16 like unit_09C57D08) or a
- * Y rotation by the ratio +0x60 / +0x54, the draw matrix, two GE float24
- * values (commands 0x4A/0x4B) chosen by the flag word, the draw call and
- * the closing GE words. VFPU helpers as in unit_09C57D08, unit_09C41C60 and
- * unit_09CBDF08. Field names are hypotheses. Optimized for speed.
- * Matching notes: the atan2 goes through a second-level inline helper
- * (dir_angle) so that its temporaries sit below the 0x200 branch's rotation
- * angle; the u16 -> radians conversion is split (deg_to_rad inline) so 360
- * is loaded twice; `ai += 0x4000;` as its own statement before the call.
- */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
-
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern Unk089CC438 *D_089CC438;
+
+}
+
+#define VPFXS_ABS .word 0xDC000FE4
+#define VPFXS_TWO .word 0xDC00F0AA
+#define VPFXS_NEG_Y .word 0xDC0200E4
+#define VPFXT_ABS .word 0xDD000FE4
+#define VPFXT_HALF .word 0xDD00F0FF
+#define VPFXD_SAT_Y .word 0xDE000004
+#define VFIM_S010_M1 .word 0xDF81BC00
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -47,8 +52,8 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-static inline void rot_y_q(Mtx *m, float ang) {
-    float *pa = &ang;
+static inline void rot_y_q(Mtx *m, f32 ang) {
+    f32 *pa = &ang;
     asm {
         lv.s S100, 0(pa)
         vcst.s S101, VFPU_2_PI
@@ -70,8 +75,8 @@ static inline void rot_y_q(Mtx *m, float ang) {
     }
 }
 
-static inline void rot_y(Mtx *m, float ang) {
-    float *pa = &ang;
+static inline void rot_y(Mtx *m, f32 ang) {
+    f32 *pa = &ang;
     asm {
         lv.s S100, 0(pa)
         vcst.s S101, VFPU_2_PI
@@ -128,14 +133,6 @@ static inline void vec_normalize(Vec *dst, Vec *src) {
         sv.q C000, 0(dst)
     }
 }
-/* The compiler's assembler has no syntax for these prefixes and constant. */
-#define VPFXS_ABS .word 0xDC000FE4
-#define VPFXS_TWO .word 0xDC00F0AA
-#define VPFXS_NEG_Y .word 0xDC0200E4
-#define VPFXT_ABS .word 0xDD000FE4
-#define VPFXT_HALF .word 0xDD00F0FF
-#define VPFXD_SAT_Y .word 0xDE000004
-#define VFIM_S010_M1 .word 0xDF81BC00
 
 static inline f32 atan2_vfpu(f32 y, f32 x) {
     f32 r;
@@ -251,9 +248,20 @@ static inline void rot_y_mul33(Mtx *dst, Mtx *src, u16 a) {
     mul33(dst, &t, src);
 }
 
-}
-
-/* func_09CC4278_game_sub */
+/* func_09CC4278_game_sub (game_sub.ovl, ULES01213)
+ *
+ * Draws a model part: GE state words, a translation matrix from the
+ * position at +0x40, then either a Y rotation facing away from the camera
+ * (D_089CBBE4 + 0xCB0/0xCB8, angle through a u16 like unit_09C57D08) or a
+ * Y rotation by the ratio +0x60 / +0x54, the draw matrix, two GE float24
+ * values (commands 0x4A/0x4B) chosen by the flag word, the draw call and
+ * the closing GE words. VFPU helpers as in unit_09C57D08, unit_09C41C60 and
+ * unit_09CBDF08. Field names are hypotheses. Optimized for speed.
+ * Matching notes: the atan2 goes through a second-level inline helper
+ * (dir_angle) so that its temporaries sit below the 0x200 branch's rotation
+ * angle; the u16 -> radians conversion is split (deg_to_rad inline) so 360
+ * is loaded twice; `ai += 0x4000;` as its own statement before the call.
+ */
 void Unk089BE430::vfunc_0C() {
     f32 fa;
     f32 fb;
@@ -346,4 +354,71 @@ void Unk089BE430::vfunc_0C() {
     D_089CC000 += 1;
     *D_089CC000 = 0x4B000000;
     D_089CC000 += 1;
+}
+
+/* func_09CC4BD8_game_sub, overlay game_sub.ovl (ULES01213)
+ *
+ * Compares the pointer to member at +0x1C with a constant pointer to a
+ * VIRTUAL member: the compiler emits {0, 0x18, 0} (this delta, vtable slot
+ * offset, vptr offset) in the unit's .data, 12 bytes at 0x09CF8DF0, with no
+ * relocation. When equal, calls func_0884CBD8(D_089CBFFC, 7 or 6, obj,
+ * obj + 0x40, 1), 7 when bit 0x80 of the word at +0x28 is set. C is a
+ * placeholder class (vptr at +0); v0..v4 are placeholder names and are
+ * never referenced as symbols.
+ */
+void Unk089BE430::vfunc_10() {
+    PMF pm = &Unk089BACBC::vfunc_18;
+    bool eq = this->unk1C == pm;
+    if (eq == true) {
+        if (this->unk28 & 0x80) {
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(char *)this, (char *)this + 0x40, 1);
+        } else {
+            func_0884CBD8(D_089CBFFC, 6, (UnkObj_A *)(char *)this, (char *)this + 0x40, 1);
+        }
+    }
+}
+
+/* func_09CC4C88_game_sub, overlay game_sub.ovl (ULES01213)
+ *
+ * Clears +0x5C and +0x60, calls the fifth virtual function of the object
+ * (vtable slot offset 0x18), then stores a constant pointer to a VIRTUAL
+ * member at +0x1C: the compiler emits {0, 0x18, 0} (this delta, vtable slot
+ * offset, vptr offset) in the unit's .data, 12 bytes at 0x09CF8E00, with no
+ * relocation. C is a placeholder class (vptr at +0); v0..v4 are placeholder
+ * names and are never referenced as symbols.
+ */
+void Unk089BE430::vfunc_14() {
+    *(s32 *)((char *)this + 0x5C) = 0;
+    *(s32 *)((char *)this + 0x60) = 0;
+    this->vfunc_18();
+    PMF pm = &Unk089BACBC::vfunc_18;
+    if (pm) {
+        this->unk1C = pm;
+    }
+}
+
+/* func_09CC4D08_game_sub (game_sub.ovl, ULES01213)
+ *
+ * Advances two frame counters (+0x5C, +0x60). With none of the flags 0x38
+ * set in +0x28 they wrap at the periods +0x50 and +0x54; otherwise they just
+ * count up, and with flag 0x40 only on even values of a global halfword
+ * (+0x1C of the main context). Field names are hypotheses read from the code.
+ */
+void Unk089BE430::vfunc_18() {
+    u32 flags = this->unk28;
+
+    if (flags & 0x38) {
+        if (flags & 0x40) {
+            if ((s32)D_089CC438->unk1C % 2 == 0) {
+                *(u32 *)((char *)this + 0x5C) += 1;
+                *(u32 *)((char *)this + 0x60) += 1;
+            }
+        } else {
+            *(u32 *)((char *)this + 0x5C) += 1;
+            *(u32 *)((char *)this + 0x60) += 1;
+        }
+    } else {
+        *(u32 *)((char *)this + 0x5C) = (*(u32 *)((char *)this + 0x5C) + 1) % *(u32 *)((char *)this + 0x50);
+        *(u32 *)((char *)this + 0x60) = (*(u32 *)((char *)this + 0x60) + 1) % *(u32 *)((char *)this + 0x54);
+    }
 }

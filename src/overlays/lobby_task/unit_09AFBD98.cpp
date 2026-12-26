@@ -1,13 +1,20 @@
-/* unit_09AFBD98: module lobby_task (ULES01213)
- * Bounds (hypothesis): one function, func_09AFBD98_lobby_task.
+/* unit_09AFBD98: 0x09AFBD98-0x09AFC448, module lobby_task (ULES01213)
+ *
+ * The class Unk089BB1EC, but for its initialisation, which is just before. The
+ * compiler writes its implicit destructor (func_09AFC408_lobby_task) after its
+ * functions.
  */
+#pragma exceptions off
+#pragma optimize_for_size off
 
 #include "unk_model.h"
 #include "unk_mtx.h"
 #include "unk_effects.h"
-
-#pragma exceptions off
-#pragma optimize_for_size off
+#include "unk_objects.h"
+#include "unk_village.h"
+#include "unk_draw.h"
+#include "unk_shop.h"
+#include "unk_main.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -16,6 +23,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
@@ -25,6 +33,17 @@ extern void func_08862D34(UnkObj_A_50 *, u16, u8);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
+extern Unk089CBFFC *D_089CBFFC;
+extern Unk09CFB898 *D_09CFB898;
+extern s32 func_09C1C108(Unk09CFB898 *);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern Unk09B23A98 *D_09B23A98_lobby_task;
+extern Unk08A631A0 *D_08A631A0;
+extern s32 func_09C1B600(Unk09CFB898 *);
+extern char *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
+extern u16 func_088900C4(Unk08A631A0 *, s32);
+
+}
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -98,6 +117,28 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
+static inline s32 is_two(char *e) {
+    return *(u8 *)(e + 0x4FB) == 2;
+}
+
+static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
+    f32 *px = &x;
+    f32 *py = &y;
+    f32 *pz = &z;
+    f32 *pw = &w;
+    asm {
+        lv.s S000, 0(px)
+        lv.s S001, 0(py)
+        lv.s S002, 0(pz)
+        lv.s S003, 0(pw)
+        sv.q C000, 0(dst)
+    }
+}
+
+static inline void set_next(Unk089BB1EC *o, PMF pm) {
+    if (pm) {
+        o->unk1C = pm;
+    }
 }
 
 /* func_09AFBD98_lobby_task */
@@ -139,4 +180,53 @@ void Unk089BB1EC::vfunc_0C() {
     D_089CC000 += 1;
     *D_089CC000 = 0xDBFF8007;
     D_089CC000 += 1;
+}
+
+/* func_09AFC0E8_lobby_task */
+void Unk089BB1EC::vfunc_10() {
+    if (func_09C1C108(D_09CFB898) != 6) {
+        PMF pm = &Unk089BACBC::vfunc_18;
+        bool eq = this->unk1C == pm;
+        if (eq == true) {
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)this, (char *)this + 0x40, 0);
+        }
+    }
+}
+
+/* func_09AFC188_lobby_task */
+void Unk089BB1EC::vfunc_14() {
+    if (this->unk34->unk0 & 1) {
+        char *e;
+        s32 i;
+
+        if (func_09C1C108(D_09CFB898) != 2) {
+            return;
+        }
+        if (func_09C1B600(D_09CFB898) <= this->unk34->unk1) {
+            return;
+        }
+        i = 0;
+        while ((e = func_09ADC408_lobby_task(D_09B23A98_lobby_task, i++)) != 0) {
+            if (*(u16 *)(e + 0x1E6) == this->unk34->unk1) {
+                if (is_two(e) == 0) {
+                    return;
+                }
+            }
+        }
+    }
+    this->unk38 = 0;
+    this->unk3A = func_088900C4(D_08A631A0, 1) & 0xF;
+    this->unk3C = this->unk34->unk6 > 20 ? 0 : 0x2E;
+    vec_set(&this->unk40, this->unk34->unk4, this->unk34->unk6, this->unk34->unk8, 0.0f);
+    this->vfunc_18();
+    set_next(this, &Unk089BACBC::vfunc_18);
+}
+
+/* func_09AFC358_lobby_task */
+void Unk089BB1EC::vfunc_18() {
+    if ((this->unk34->unk0 & 1) && func_09C1C108(D_09CFB898) != 2) {
+        set_next(this, &Unk089BACBC::vfunc_14);
+        return;
+    }
+    this->unk3A = (this->unk3A + 1) & 0xF;
 }
