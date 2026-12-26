@@ -14,19 +14,19 @@ typedef int s32;
 extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
-extern "C" void func_09D28688(char *, s32, s32);
+extern "C" void func_09D28688(Unk09C18FD0_502C *, s32, s32);
 
-static inline char *make(char *mem) {
-    char *p;
+static inline Unk089BE7AC *make(char *mem) {
+    Unk089BE7AC *p;
 
     memset(mem, 0, 0xE0);
-    p = (char *)new (mem) Unk089BE7AC;
+    p = new (mem) Unk089BE7AC;
     return p;
 }
 
 extern "C" void func_09B63338_game_task(Unk09C18FD0 *arg0, s32 arg1, s32 arg2) {
     char *mem;
-    char *p;
+    Unk089BE7AC *p;
 
     mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xE0, 0x10);
     p = mem != 0 ? make(mem) : 0;

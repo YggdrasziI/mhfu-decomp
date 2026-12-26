@@ -18,19 +18,19 @@ typedef unsigned short u16;
 extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
-extern "C" void func_09B92860_game_task(char *, UnkObj_A *, u16, s32, s32);
+extern "C" void func_09B92860_game_task(Unk089BD83C *, UnkObj_A *, u16, s32, s32);
 
-static inline char *make(char *mem) {
-    char *p;
+static inline Unk089BD83C *make(char *mem) {
+    Unk089BD83C *p;
 
     memset(mem, 0, 0xAF0);
-    p = (char *)new (mem) Unk089BD83C;
+    p = new (mem) Unk089BD83C;
     return p;
 }
 
 extern "C" void func_09B659B8_game_task(Unk09C18FD0 *self, UnkObj_A *ent, u16 a2, s32 a3, s32 a4) {
     char *mem;
-    char *p;
+    Unk089BD83C *p;
 
     mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xAF0, 0x10);
     p = mem != 0 ? make(mem) : 0;

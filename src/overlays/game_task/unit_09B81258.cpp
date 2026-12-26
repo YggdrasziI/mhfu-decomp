@@ -15,55 +15,55 @@ extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
 
-static inline void copy_q(char *s, char *d) {
+static inline void copy_q(Vec *s, Vec *d) {
     asm {
         lv.q C000, 0(s)
         sv.q C000, 0(d)
     }
 }
 
-static inline void link(char *p) {
+static inline void link(Unk089BD46C *p) {
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 
     g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        g->unk502C = p;
     } else {
-        ((Unk09C18FD0_502C *)p)->unk4 = n;
-        ((Unk09C18FD0_502C *)p)->unk8 = 0;
-        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        (p)->unk4 = n;
+        (p)->unk8 = 0;
+        g->unk502C->unk8 = p;
+        g->unk502C = p;
     }
-    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5030 = p;
     g->unk5034 += 1;
 }
 
-static inline char *make(char *mem) {
-    char *p;
+static inline Unk089BD46C *make(char *mem) {
+    Unk089BD46C *p;
     memset(mem, 0, 0xE0);
-    p = (char *)new (mem) Unk089BD46C;
+    p = new (mem) Unk089BD46C;
     return p;
 }
 
-static inline void init(char *p, Unk09C18FD0_502C *o, s32 kind) {
-    *(u8 *)(p + 0xC) = 9;
-    *(u8 *)(p + 0xD) = kind;
-    *(u8 *)(p + 0x15) = o->unk15;
-    *(u8 *)(p + 0xF) = o->unkF;
-    *(s32 *)(p + 0x10) = (s32)(char *)o->unk10;
-    *(u16 *)(p + 0x66) = o->unk66;
-    *(u16 *)(p + 0x18) = o->unk18;
-    *(u8 *)(p + 0x8A) = 0;
-    copy_q((char *)&o->unk40, p + 0x40);
+static inline void init(Unk089BD46C *p, Unk09C18FD0_502C *o, s32 kind) {
+    p->unkC = 9;
+    p->unkD = kind;
+    p->unk15 = o->unk15;
+    p->unkF = o->unkF;
+    p->unk10 = o->unk10;
+    p->unk66 = o->unk66;
+    p->unk18 = o->unk18;
+    p->unk8A = 0;
+    copy_q(&o->unk40, &p->unk40);
     link(p);
 }
 
 extern "C" void func_09B81258_game_task(Unk09C18FD0_502C *o) {
     s32 kind;
     char *mem;
-    char *p;
+    Unk089BD46C *p;
 
     switch (o->unkD) {
     case 0:

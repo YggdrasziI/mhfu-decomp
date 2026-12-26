@@ -23,60 +23,60 @@ extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" Row D_09C0BD40_game_task[];
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
-extern "C" void func_09B8C7B0_game_task(char *, char *, Unk09A652A0 *);
-extern "C" void func_09B8C7D8_game_task(char *, char *, Unk09A652A0 *);
+extern "C" void func_09B8C7B0_game_task(char *, Unk089BD72C_E0 *, Unk09A652A0 *);
+extern "C" void func_09B8C7D8_game_task(char *, Unk089BD72C_E0 *, Unk09A652A0 *);
 
-static inline void link(char *p) {
+static inline void link(Unk089BD72C *p) {
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 
     g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        g->unk502C = p;
     } else {
-        ((Unk09C18FD0_502C *)p)->unk4 = n;
-        ((Unk09C18FD0_502C *)p)->unk8 = 0;
-        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        (p)->unk4 = n;
+        (p)->unk8 = 0;
+        g->unk502C->unk8 = p;
+        g->unk502C = p;
     }
-    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5030 = p;
     g->unk5034 += 1;
 }
 
-static inline char *make(char *mem) {
-    char *p;
+static inline Unk089BD72C *make(char *mem) {
+    Unk089BD72C *p;
 
     memset(mem, 0, 0x100);
-    p = (char *)new (mem) Unk089BD72C;
+    p = new (mem) Unk089BD72C;
     return p;
 }
 
 extern "C" void func_09B8C5F8_game_task(char *o, Unk09A652A0 *owner, u16 ang, u8 kind, u8 idx, u8 lv, s16 type) {
     char *mem;
-    char *p;
-    char *hit;
+    Unk089BD72C *p;
+    Unk089BD72C_E0 *hit;
 
     mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x100, 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
-        *(u8 *)(p + 0xC) = 0x18;
-        *(u8 *)(p + 0xD) = kind;
-        *(u8 *)(p + 0x15) = owner->unk1E6;
-        *(char **)(p + 0x10) = (char *)owner;
-        *(u8 *)(p + 0xF) = owner->unk1E9;
-        *(u16 *)(p + 0x18) = owner->unk29A;
-        *(s32 *)(p + 0x90) = 0;
-        *(s32 *)(p + 0x94) = ang;
-        *(u8 *)(p + 0x8B) = idx;
-        hit = p + 0xE0;
-        *(u16 *)(p + 0xD0) = owner->unk322 * (idx * 2 + 1);
-        *(u8 *)(hit + 0xD) = owner->unk60E & 3;
-        *(u8 *)(hit + 0xF) = D_09C0BD40_game_task[kind].h0;
+        p->unkC = 0x18;
+        p->unkD = kind;
+        p->unk15 = owner->unk1E6;
+        p->unk10 = owner;
+        p->unkF = owner->unk1E9;
+        p->unk18 = owner->unk29A;
+        p->unk90[0] = 0;
+        p->unk90[1] = ang;
+        p->unk8B = idx;
+        hit = &p->unkE0;
+        p->unkD0 = owner->unk322 * (idx * 2 + 1);
+        hit->unkD = owner->unk60E & 3;
+        hit->unkF = D_09C0BD40_game_task[kind].h0;
         func_09B8C7B0_game_task(o, hit, owner);
         func_09B8C7D8_game_task(o, hit, owner);
-        *(u8 *)(hit + 0x17) = lv;
-        *(s16 *)(hit + 0x10) = type;
+        hit->unk17 = lv;
+        hit->unk10 = type;
         link(p);
     }
 }

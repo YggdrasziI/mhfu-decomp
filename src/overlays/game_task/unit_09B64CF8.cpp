@@ -18,12 +18,12 @@ typedef unsigned char u8;
 extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
-extern "C" void func_09B89318_game_task(char *, Unk09A652A0 *, u8, s16);
+extern "C" void func_09B89318_game_task(Unk089BD6A4 *, Unk09A652A0 *, u8, s16);
 
-static inline char *make(char *mem) {
-    char *p;
+static inline Unk089BD6A4 *make(char *mem) {
+    Unk089BD6A4 *p;
     memset(mem, 0, 0xF0);
-    p = (char *)new (mem) Unk089BD6A4;
+    p = new (mem) Unk089BD6A4;
     return p;
 }
 
@@ -41,7 +41,7 @@ extern "C" void func_09B64CF8_game_task(Unk09C18FD0 *arg0, UnkObj_A *arg1, u8 ar
     s16 n;
     s16 i;
     char *mem;
-    char *obj;
+    Unk089BD6A4 *obj;
 
     n = count(arg2);
     i = 0;

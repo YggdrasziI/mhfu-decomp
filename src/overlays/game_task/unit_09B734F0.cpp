@@ -21,14 +21,14 @@ extern "C" Unk089CC438 *D_089CC438;
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void *memset(void *, s32, u32);
 
-static inline char *make(char *mem) {
-    char *p;
+static inline Unk089BD428 *make(char *mem) {
+    Unk089BD428 *p;
     memset(mem, 0, 0x250);
-    p = (char *)new (mem) Unk089BD428;
+    p = new (mem) Unk089BD428;
     return p;
 }
 
-static inline void vec4_copy(f32 *dst, f32 *src) {
+static inline void vec4_copy(Vec *dst, f32 *src) {
     asm {
         lv.q C000, 0(src)
         sv.q C000, 0(dst)
@@ -39,45 +39,45 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline void link(char *p) {
+static inline void link(Unk089BD428 *p) {
     Unk09C18FD0 *g;
     Unk09C18FD0_502C *n;
 
     g = D_09C18FD0_game_task;
     n = g->unk502C;
     if (n == 0) {
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        g->unk502C = p;
     } else {
-        ((Unk09C18FD0_502C *)p)->unk4 = n;
-        ((Unk09C18FD0_502C *)p)->unk8 = 0;
-        g->unk502C->unk8 = (Unk09C18FD0_502C *)p;
-        g->unk502C = (Unk09C18FD0_502C *)p;
+        (p)->unk4 = n;
+        (p)->unk8 = 0;
+        g->unk502C->unk8 = p;
+        g->unk502C = p;
     }
-    g->unk5030 = (Unk09C18FD0_502C *)p;
+    g->unk5030 = p;
     g->unk5034 += 1;
 }
 
 extern "C" void func_09B734F0_game_task(char *s, UnkObj_A *o, s32 kind, s32 b8B, f32 *v) {
     char *mem;
-    char *p;
+    Unk089BD428 *p;
 
     if (*(u16 *)(s + 0x18) == cur_id(D_089CC438)) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x250, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {
-            *(u8 *)(p + 0xC) = 8;
-            *(u8 *)(p + 0xD) = kind;
-            *(u8 *)(p + 0x8B) = b8B;
-            *(u8 *)(p + 0x15) = o->unk1E6;
-            *(u8 *)(p + 0xF) = o->unk1E9;
-            *(char **)(p + 0x10) = (char *)o;
-            *(u16 *)(p + 0x66) = *(u16 *)(s + 0x66);
-            vec4_copy((f32 *)(p + 0x40), v);
-            *(s16 *)(p + 0xC4) = *(s16 *)(s + 0xC4);
-            *(s32 *)(p + 0x90) = 0;
-            *(s32 *)(p + 0x94) = *(s32 *)(s + 0x94);
-            *(u8 *)(p + 0x89) = 1;
-            *(u8 *)(p + 0x8A) = 0;
+            p->unkC = 8;
+            p->unkD = kind;
+            p->unk8B = b8B;
+            p->unk15 = o->unk1E6;
+            p->unkF = o->unk1E9;
+            p->unk10 = o;
+            p->unk66 = *(u16 *)(s + 0x66);
+            vec4_copy(&p->unk40, v);
+            p->unkC4 = *(s16 *)(s + 0xC4);
+            p->unk90[0] = 0;
+            p->unk90[1] = *(s32 *)(s + 0x94);
+            p->unk89 = 1;
+            p->unk8A = 0;
             link(p);
         }
     }

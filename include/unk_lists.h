@@ -598,7 +598,7 @@ struct Unk089BD72C_E0 {
     /* 0xC */ unsigned char unkC;
     /* 0xD */ unsigned char unkD;
     /* 0xE */ unsigned char unkE;
-    char padF[0x1];
+    /* 0xF */ unsigned char unkF;
     /* 0x10 */ short unk10;
     /* 0x12 */ unsigned short unk12;
     /* 0x14 */ unsigned short unk14;

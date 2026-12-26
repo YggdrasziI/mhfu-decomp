@@ -21,20 +21,20 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
-extern void func_09D1A298(char *, char *, s32);
+extern void func_09D1A298(Unk09C18FD0_502C *, char *, s32);
 void func_09B66058_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *ent, s32 arg2);
 }
 
 void func_09B66058_game_task(Unk09C18FD0 *arg0, Unk09AC46B0 *ent, s32 arg2) {
     char *mem;
-    char *p;
+    Unk089BF094 *p;
 
     if ((u8)func_08865BAC(ent) == 1) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xE0, 0x10);
         if (mem != 0) {
-            char *q;
+            Unk089BF094 *q;
             memset(mem, 0, 0xE0);
-            q = (char *)new (mem) Unk089BF094;
+            q = new (mem) Unk089BF094;
             p = q;
         } else {
             p = 0;
