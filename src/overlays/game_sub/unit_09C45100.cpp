@@ -1128,5 +1128,5 @@ void Unk09A652A0::func_09C45100_game_sub() {
         }
         break;
     }
-    this->func_088D1E40();
+    this->Unk088CE05C::vfunc_74();
 }

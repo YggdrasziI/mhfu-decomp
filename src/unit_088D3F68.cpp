@@ -235,7 +235,8 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 #define FOG (this->unk230)
 #define POS(b) (&(b)->unk150[0].unk0[12])
 
-void Unk088CE05C::func_088D3F68() {
+/* func_088D3F68 */
+void Unk088CE05C::vfunc_78() {
     /* The stack slots are in the reverse of this order. */
     Vec ofs;
     Vec pos;

@@ -4,5 +4,6 @@
  */
 #include "unk_objects.h"
 
-void UnkObj_A::func_08865A24() {
+/* func_08865A24 */
+void UnkObj_A::vfunc_3C() {
 }

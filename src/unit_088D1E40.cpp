@@ -31,7 +31,8 @@ extern void func_09C6F068(float, char *, s32, s32, s32, s32);
 extern void func_09C91548(Unk088CE05C *, s32);
 }
 
-void Unk088CE05C::func_088D1E40() {
+/* func_088D1E40 */
+void Unk088CE05C::vfunc_74() {
     u16 kind;
     float t;
 

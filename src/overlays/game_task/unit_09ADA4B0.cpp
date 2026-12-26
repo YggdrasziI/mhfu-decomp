@@ -8,6 +8,6 @@
 typedef short s16;
 
 void Unk09AC46B0::func_09ADA4B0_game_task() {
-    this->func_08865EC0();
+    this->UnkObj_A::vfunc_2C();
     this->unk3CA = 0;
 }

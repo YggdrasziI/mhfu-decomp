@@ -5,7 +5,8 @@
 
 #include "unk_objects.h"
 
-void Unk088CE05C::func_088D6488() {
+/* func_088D6488 */
+void Unk088CE05C::vfunc_3C() {
     if (this->unk62C != 0) {
         this->unk62C--;
     }

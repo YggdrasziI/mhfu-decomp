@@ -37,7 +37,7 @@ extern Vec D_09D63C70_stage001[];
 extern Vec D_09D63C80_stage001[];
 extern Vec D_09D63C90_stage001[];
 
-void Unk089BF6C4::func_09D63118_stage001() {
+void Unk089BF6C4::vfunc_24() {
     Vec v;
 
     func_088C435C(D_09A4F060, D_09D636D8_stage001);

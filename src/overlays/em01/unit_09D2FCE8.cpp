@@ -23,7 +23,7 @@ extern void func_09D2A6F0_em01(Unk089BBE7C *p, s32 frame, s32 arg2, s32 arg3);
 extern void func_09D2A8E8_em01(Unk089BBE7C *p);
 }
 
-void Unk089BBE7C::func_09D2FCE8_em01() {
+void Unk089BBE7C::vfunc_18() {
     Unk089BBE7C_790 *s = &this->unk790;
 
     if ((u8)func_08865BAC(this) == 1) {

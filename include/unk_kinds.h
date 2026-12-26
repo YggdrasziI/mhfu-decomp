@@ -52,18 +52,18 @@ typedef struct Unk089BBE7C_790 {
 struct Unk089BBE7C : public Unk09AC46B0 {
     /* func_09AB46F0_game_task */ virtual ~Unk089BBE7C();
     /* 0x790 */ Unk089BBE7C_790 unk790;
-    /* table +0x18 */ void func_09D2FCE8_em01();
-    /* table +0x40 */ void func_09D1A208_em01();
+    /* func_09D2FCE8_em01 */ virtual void vfunc_18();
+    /* func_09D1A208_em01 */ virtual void vfunc_40();
     /* table +0x48 */ void func_09D1A200_em01(int arg1);
     /* table +0x6C */ void func_09D2F598_em01(short a1);
-    /* table +0x74 */ void func_09D1A240_em01();
+    /* func_09D1A240_em01 */ virtual void vfunc_74();
     /* table +0x78 */ void func_09D1A280_em01(int arg1);
-    /* table +0x7C */ void func_09D29A48_em01();
+    /* func_09D29A48_em01 */ virtual void vfunc_7C();
     /* table +0x88 */ void func_09D2F098_em01(int a1, int a2, unsigned char a3);
     /* table +0xE0 */ int func_09D2D310_em01();
-    /* table +0xE4 */ void func_09D2F480_em01();
-    /* table +0xEC */ void func_09D2F578_em01();
-    /* table +0xF0 */ void func_09D2F420_em01();
+    /* func_09D2F480_em01 */ virtual void vfunc_E4();
+    /* func_09D2F578_em01 */ virtual void vfunc_EC();
+    /* func_09D2F420_em01 */ virtual void vfunc_F0();
 };
 #endif
 

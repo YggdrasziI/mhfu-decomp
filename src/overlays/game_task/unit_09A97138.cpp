@@ -288,7 +288,7 @@ void Unk09A652A0::func_09A97138_game_task() {
         func_088D18F0((char *)this, mtx, 0x95);
         return;
     default:
-        this->func_088D168C();
+        this->Unk088CE05C::vfunc_50();
         return;
     }
 }

@@ -70,7 +70,8 @@ struct VecC {
     }
 } __attribute__((aligned(16)));
 
-void Unk088CE05C::func_088D168C() {
+/* func_088D168C */
+void Unk088CE05C::vfunc_50() {
     VecC rot;
     VecC pos;
     VecC scale;

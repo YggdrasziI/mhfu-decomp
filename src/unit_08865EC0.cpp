@@ -8,7 +8,8 @@ typedef signed char s8;
 typedef short s16;
 typedef int s32;
 
-void UnkObj_A::func_08865EC0() {
+/* func_08865EC0 */
+void UnkObj_A::vfunc_2C() {
     this->unk285 = 0;
     this->unk394 = 0;
     this->unk3B8 = 0;

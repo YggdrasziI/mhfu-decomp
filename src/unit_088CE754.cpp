@@ -4,5 +4,6 @@
  */
 #include "unk_objects.h"
 
-void Unk088CE05C::func_088CE754() {
+/* func_088CE754 */
+void Unk088CE05C::vfunc_38() {
 }

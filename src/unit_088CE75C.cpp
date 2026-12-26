@@ -71,7 +71,8 @@ extern void func_088D3B94(Unk088CE05C *, char *, char *, s16);
 extern void func_088D3DBC(Unk088CE05C *, char *, char *, s16, float *);
 extern s32 func_088DCB00(void);
 
-void Unk088CE05C::func_088CE75C() {
+/* func_088CE75C */
+void Unk088CE05C::vfunc_48() {
     Part *part;
     u8 *ids;
     u8 flags;
@@ -120,7 +121,8 @@ void func_088CEAB8(Unk088CE05C *arg0) {
     m->unk0[6] = arg0->unk4E4[2] >> 1;
 }
 
-void Unk088CE05C::func_088CEC84() {
+/* func_088CEC84 */
+void Unk088CE05C::vfunc_0C() {
     u8 fog;
 
     func_08860B24(D_08A62C58, this);
@@ -187,7 +189,7 @@ static inline UnkObj_A_70 *get_pos(Unk088CE05C *o, u8 k) {
     return &o->unkF10[k - 1];
 }
 
-void Unk088CE05C::func_088CEE68() {
+void Unk088CE05C::vfunc_4C() {
     u8 col[4];
     float mtx[16] __attribute__((aligned(16)));
     char *mdl;

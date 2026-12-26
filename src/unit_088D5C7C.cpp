@@ -149,7 +149,8 @@ void func_088D5EF0(Obj *arg0, s32 arg1) {
     }
 }
 
-void Unk088CE05C::func_088D5F30(s32 arg1, s32 arg2, s32 arg3) {
+/* func_088D5F30 */
+void Unk088CE05C::vfunc_24(s32 arg1, s32 arg2, s32 arg3) {
     u32 i;
 
     if (arg3 == -1) {
@@ -163,7 +164,8 @@ void Unk088CE05C::func_088D5F30(s32 arg1, s32 arg2, s32 arg3) {
     this->unk324 = arg1;
 }
 
-void Unk088CE05C::func_088D5FE4(s32 arg1, s32 arg2, s32 arg3, float arg4) {
+/* func_088D5FE4 */
+void Unk088CE05C::vfunc_28(s32 arg1, s32 arg2, s32 arg3, float arg4) {
     u32 i;
 
     if (arg3 == -1) {

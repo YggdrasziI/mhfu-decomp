@@ -73,7 +73,7 @@ void Unk09A652A0::func_09A68EC8_game_task() {
     s32 k;
     u16 id;
 
-    this->func_088D6488();
+    this->Unk088CE05C::vfunc_3C();
     if (this->unk468 != 0) this->unk468--;
     if (this->unk2BA != 0) (this->unk2BA)--;
     if (this->unk35E != 0) (this->unk35E)--;

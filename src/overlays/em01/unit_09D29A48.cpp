@@ -67,7 +67,7 @@ static inline s32 is_2A(Unk09AC46B0 *p) {
     return (s32)(p->unk1E8 == 0x2A);
 }
 
-void Unk089BBE7C::func_09D29A48_em01() {
+void Unk089BBE7C::vfunc_7C() {
     Unk089BBE7C_790 *q = &this->unk790;
     s32 out;
     u8 i;

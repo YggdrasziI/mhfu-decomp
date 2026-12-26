@@ -141,7 +141,7 @@ void Unk089BAF3C::func_09AA9FE0_lobby_task() {
         }
         break;
     }
-    this->func_088D1E40();
+    this->Unk088CE05C::vfunc_74();
 }
 
 }

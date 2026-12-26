@@ -49,7 +49,7 @@ static inline bool is_own(Unk088CE05C *obj) {
     return obj->unk1E6 == D_089CC438->unk28;
 }
 
-void Unk088CE05C::func_088D92F8() {
+void Unk088CE05C::vfunc_60() {
     s32 v;
     float f;
 
@@ -124,7 +124,7 @@ void Unk088CE05C::func_088D92F8() {
     }
 }
 
-void Unk088CE05C::func_088D96BC() {
+void Unk088CE05C::vfunc_64() {
     s32 i;
     s16 k;
 

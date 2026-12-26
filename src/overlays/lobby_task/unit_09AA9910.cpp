@@ -130,7 +130,7 @@ void Unk089BAF3C::func_09AA9910_lobby_task() {
             break;
         default:
             *D_089CC000++ = 0x17000001;
-            this->func_088D168C();
+            this->Unk088CE05C::vfunc_50();
             return;
         }
         break;
@@ -155,7 +155,7 @@ void Unk089BAF3C::func_09AA9910_lobby_task() {
             break;
         default:
             *D_089CC000++ = 0x17000001;
-            this->func_088D168C();
+            this->Unk088CE05C::vfunc_50();
             return;
         }
         break;

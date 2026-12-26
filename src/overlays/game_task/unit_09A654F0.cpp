@@ -78,7 +78,7 @@ void Unk09A652A0::func_09A654F0_game_task() {
     u16 k;
     f32 h;
 
-    this->func_088CE5D4();
+    this->Unk088CE05C::vfunc_40();
     switch (this->unk2A4) {
     case 0:
     default:

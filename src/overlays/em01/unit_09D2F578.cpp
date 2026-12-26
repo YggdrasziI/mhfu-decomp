@@ -13,7 +13,7 @@ typedef int s32;
 
 extern "C" {
 
-void Unk089BBE7C::func_09D2F578_em01() {
+void Unk089BBE7C::vfunc_EC() {
     this->vfunc_88(0, 0x19, 4);
 }
 }

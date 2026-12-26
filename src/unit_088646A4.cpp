@@ -4,8 +4,10 @@
  */
 #include "unk_objects.h"
 
-void UnkObj_A::func_088646A4() {
+/* func_088646A4 */
+void UnkObj_A::vfunc_18() {
 }
 
-void UnkObj_A::func_088646AC() {
+/* func_088646AC */
+void UnkObj_A::vfunc_1C() {
 }

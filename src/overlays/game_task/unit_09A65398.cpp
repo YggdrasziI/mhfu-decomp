@@ -26,7 +26,7 @@ void Unk09A652A0::func_09A65398_game_task() {
     s32 i;
     s16 v;
 
-    this->func_088CE298();
+    this->Unk088CE05C::vfunc_10();
     this->unk111C = 0;
     func_088DAAA0(this);
     v = this->unk60C;

@@ -15,7 +15,8 @@ extern "C" {
 
 extern u8 func_08865BAC(Unk088CE05C *);
 
-void Unk088CE05C::func_088D1DD0() {
+/* func_088D1DD0 */
+void Unk088CE05C::vfunc_1C() {
     u16 temp_v0;
     u16 temp_v1;
 

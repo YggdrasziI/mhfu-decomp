@@ -53,7 +53,7 @@ s8 func_088D8DF4(char *arg0, s32 arg1) {
     return sum;
 }
 
-void Unk088CE05C::func_088D8ED4() {
+void Unk088CE05C::vfunc_5C() {
     s32 v = 0;
 
     if (is_own(this) == 1) {

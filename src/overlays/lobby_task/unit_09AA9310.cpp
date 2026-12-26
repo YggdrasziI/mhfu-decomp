@@ -16,7 +16,7 @@ extern "C" {
 extern void func_088D6924(Unk088CE05C *);
 
 void Unk089BAF3C::func_09AA9310_lobby_task() {
-    this->func_088CE298();
+    this->Unk088CE05C::vfunc_10();
     this->unk10F8 = 0;
     this->unk10F8 &= ~1;
     this->unk553 = 0;

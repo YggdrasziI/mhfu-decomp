@@ -19,7 +19,8 @@ extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-u8 Unk088CE05C::func_088DAEB0() {
+/* func_088DAEB0 */
+u8 Unk088CE05C::vfunc_70() {
     u8 n = this->unk672 / 30;
 
     if (n > 3) {

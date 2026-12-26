@@ -66,7 +66,8 @@ extern void func_088DA974(Unk088CE05C *, char *, s32);
 extern void func_088DAD58(Unk088CE05C *, u16);
 extern void func_09C57BA0(Unk088CE05C *, s32);
 
-void Unk088CE05C::func_088CE298() {
+/* func_088CE298 */
+void Unk088CE05C::vfunc_10() {
     s32 i;
     s32 j;
     char *rec;
@@ -138,7 +139,8 @@ static inline void copy_quad(float *src, float *dst) {
     }
 }
 
-void Unk088CE05C::func_088CE5D4() {
+/* func_088CE5D4 */
+void Unk088CE05C::vfunc_40() {
     s32 i;
 
     *(s32 *)&this->unk1D4 = 0;
@@ -166,7 +168,8 @@ void Unk088CE05C::func_088CE5D4() {
     func_088D2894(this);
 }
 
-void Unk088CE05C::func_088CE6DC() {
+/* func_088CE6DC */
+void Unk088CE05C::vfunc_44() {
     char buf[4];
     s32 i;
     s32 j;

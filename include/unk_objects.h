@@ -38,11 +38,11 @@ struct UnkObj_A : public Unk089BAB18 {
 #include "unk_obj_base.inc"
     static void *operator new(size_t, void *); /* func_08864544 */
     static void operator delete(void *); /* func_0886454C */
-    /* table +0x14 */ void func_08864634();
-    /* table +0x18 */ void func_088646A4();
-    /* table +0x1C */ void func_088646AC();
-    /* table +0x2C */ void func_08865EC0();
-    /* table +0x3C */ void func_08865A24();
+
+
+
+
+
 };
 #else
 typedef struct UnkObj_A {
@@ -141,30 +141,28 @@ struct Unk088CE05C : public UnkObj_A {
     /* func_088CE208 */ virtual ~Unk088CE05C();
 #include "unk_obj_v_b.inc"
 #include "unk_obj_b.inc"
-    /* table +0x0C */ void func_088CEC84();
-    /* table +0x10 */ void func_088CE298();
-    /* table +0x1C */ void func_088D1DD0();
+    /* func_088CEC84 */ virtual void vfunc_0C();
+    /* func_088CE298 */ virtual void vfunc_10();
+    /* func_088D1DD0 */ virtual void vfunc_1C();
     /* table +0x20 */ char *func_088D6108(unsigned int arg1);
-    /* table +0x24 */ void func_088D5F30(int arg1, int arg2, int arg3);
-    /* table +0x28 */ void func_088D5FE4(int arg1, int arg2, int arg3, float arg4);
+    /* func_088D5F30 */ virtual void vfunc_24(int arg1, int arg2, int arg3);
+    /* func_088D5FE4 */ virtual void vfunc_28(int arg1, int arg2, int arg3, float arg4);
     /* table +0x34 */ void func_088D27BC(int *arg1, int *arg2);
-    /* table +0x38 */ void func_088CE754();
-    /* table +0x3C */ void func_088D6488();
-    /* table +0x40 */ void func_088CE5D4();
-    /* table +0x44 */ void func_088CE6DC();
-    /* table +0x48 */ void func_088CE75C();
-    /* table +0x4C */ void func_088CEE68();
-    /* table +0x50 */ void func_088D168C();
+    /* func_088CE754 */ virtual void vfunc_38();
+    /* func_088D6488 */ virtual void vfunc_3C();
+
+
+
+
     /* table +0x54 */ void func_088D88F0();
     /* table +0x58 */ void func_088D88F8();
-    /* table +0x5C */ void func_088D8ED4();
-    /* table +0x60 */ void func_088D92F8();
-    /* table +0x64 */ void func_088D96BC();
+
+
     /* table +0x68 */ int func_088D6594(short arg1);
     /* table +0x6C */ void func_088DAA98();
-    /* table +0x70 */ unsigned char func_088DAEB0();
-    /* table +0x74 */ void func_088D1E40();
-    /* table +0x78 */ void func_088D3F68();
+
+
+
 };
 #else
 typedef struct Unk088CE05C {
