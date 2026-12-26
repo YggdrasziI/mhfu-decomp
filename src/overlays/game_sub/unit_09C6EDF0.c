@@ -7,16 +7,9 @@
  * in an asm block), then stores the matrix translation plus that vector in
  * the output. The first argument is unused. Names are hypotheses.
  */
+#include "unk_mtx.h"
 
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     asm {

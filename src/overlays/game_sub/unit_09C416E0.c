@@ -4,6 +4,7 @@
 #include "unk_ground.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_09C416E0_game_sub: places the collision sphere of an object and
  * registers it in the grid (VFPU code in asm blocks). Structure and member
@@ -22,10 +23,6 @@ typedef struct Sphere {
     Vec center;
     f32 radius;
 } __attribute__((aligned(16))) Sphere;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Ang {
     s32 x, y, z;

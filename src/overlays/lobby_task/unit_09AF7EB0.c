@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF7EB0_lobby_task.
  */
 #include "unk_model.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -11,14 +12,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef union Col {
     u32 w;

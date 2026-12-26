@@ -3,6 +3,7 @@
  */
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -10,10 +11,6 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

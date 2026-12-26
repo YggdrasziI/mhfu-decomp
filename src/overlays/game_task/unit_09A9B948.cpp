@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -13,10 +14,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     asm {

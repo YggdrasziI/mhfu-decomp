@@ -5,6 +5,7 @@
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* Same shape as func_09A6EB50_game_task: marker at a point 1000 units ahead. */
 
@@ -16,10 +17,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_ground.h"
+#include "unk_mtx.h"
 
 /* func_09A7D608_game_task: places the object 160 units in front of its
  * parent (+0x1214) along the parent angle + 0x5000, by a VFPU rotation,
@@ -22,10 +23,6 @@ typedef float f32;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

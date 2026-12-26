@@ -5,14 +5,11 @@
 
 #include "unk_model.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 typedef signed char s8;
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern void func_0885F8E8(UnkObj_A_80_110 *arg0, void *arg1, s32 arg2, f32 f0, f32 f1);
 extern f32 func_08862FE0(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6, f32 arg7);

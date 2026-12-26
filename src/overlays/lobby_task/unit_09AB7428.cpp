@@ -5,6 +5,7 @@
  * matrices. Names are hypotheses. */
 
 #include "unk_objects.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -15,10 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 struct Node {
     virtual void v08();
     virtual void v0C(Mtx *, Mtx *, f32, f32, f32);
@@ -26,10 +23,6 @@ struct Node {
     Mtx mtx;        /* 0x150 */
     char pad190[0xC0];
 };
-
-typedef struct V4 {
-    f32 x, y, z, w;
-} V4;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -107,9 +100,9 @@ extern f32 D_089AF9E0[][8];
 extern f32 D_089AF9E4[][8];
 extern f32 D_089AF9E8[][8];
 extern f32 D_089AFC50[][20];
-extern V4 D_09B08420_lobby_task[];
-extern V4 D_09B08480_lobby_task[];
-extern V4 D_09B08520_lobby_task[];
+extern Vec D_09B08420_lobby_task[];
+extern Vec D_09B08480_lobby_task[];
+extern Vec D_09B08520_lobby_task[];
 
 extern void func_088D2E18(char *, char *, Mtx *, Mtx *);
 extern void func_088640F8(UnkObj_A_80 *, char *, f32, f32, f32);

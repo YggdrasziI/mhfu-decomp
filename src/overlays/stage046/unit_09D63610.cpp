@@ -7,15 +7,12 @@
 #include "unk_village.h"
 #include "unk_game.h"
 #include "unk_areas.h"
+#include "unk_mtx.h"
 
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 

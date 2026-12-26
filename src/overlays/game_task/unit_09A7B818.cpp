@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09A7B818_game_task.
  */
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* func_09A7B818_game_task: seven-step state machine on the byte at +0x120C
  * (jump table jtbl_09C0C5E0_game_task, 7 words + 1 zero pad word). Step 2
@@ -24,10 +25,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

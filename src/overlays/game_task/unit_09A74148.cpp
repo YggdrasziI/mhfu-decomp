@@ -6,6 +6,7 @@
 #include "unk_player.h"
 #include "unk_stage.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_09A74148_game_task: initialises an object from its owner entity
  * (func_088DCEBC) and a parameter record (func_08857C38): stats, 64-bit flag
@@ -33,10 +34,6 @@ typedef unsigned long long u64;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 struct Rec10 {
     f32 x;

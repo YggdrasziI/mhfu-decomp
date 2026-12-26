@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09A81FC0_game_task.
  */
 #include "unk_objects.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -15,10 +16,6 @@ typedef unsigned long long u64;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

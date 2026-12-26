@@ -4,6 +4,7 @@
  */
 #include "unk_ground.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* func_09AA8CB0_game_task (game_task.ovl, ULES01213)
  *
@@ -21,10 +22,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

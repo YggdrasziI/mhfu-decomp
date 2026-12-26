@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C85760_game_sub.
  */
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* unit_09C85760: overlay game_sub.ovl (ULES01213)
  *
@@ -17,10 +18,6 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 

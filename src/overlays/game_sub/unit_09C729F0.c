@@ -3,6 +3,7 @@
  * Names are hypotheses. */
 #include "unk_ground.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -10,11 +11,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[12];
-    Vec t;
-} __attribute__((aligned(16))) Mtx;
 
 extern Unk09D1A060 *D_09D1A060_game_sub;
 
@@ -144,7 +140,7 @@ s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs,
         m = func_08865F68(ent, idx);
         vec_set(&tmp, 44.0f, 0.0f, 123.0f, 0.0f);
         vec_xform(m, &tmp, &tmp);
-        vec_add(&m->t, &tmp, pos);
+        vec_add(&m->r[3], &tmp, pos);
         h = func_09C3DA00_game_sub(D_09D1A060_game_sub, pos);
         if (pos->y < 50.0f + h) {
             pos->y = h;
@@ -159,7 +155,7 @@ s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs,
         m = func_08865F68(ent, idx);
         vec_set(&tmp, 44.0f, 0.0f, 123.0f, 0.0f);
         vec_xform(m, &tmp, &tmp);
-        vec_add(&m->t, &tmp, pos);
+        vec_add(&m->r[3], &tmp, pos);
         pos->y = func_09C3DA00_game_sub(D_09D1A060_game_sub, pos);
         break;
     case 16:
@@ -213,13 +209,13 @@ s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs,
         }
         m = func_08865F68(ent, idx);
         vec_xform(m, &tmp, &tmp);
-        vec_add(&m->t, &tmp, pos);
+        vec_add(&m->r[3], &tmp, pos);
         break;
     case 22:
         m = func_08865F68(ent, idx);
         vec_set(&tmp, 0.0f, -2.0f, 16.0f, 0.0f);
         vec_xform(m, &tmp, &tmp);
-        vec_add(&m->t, &tmp, pos);
+        vec_add(&m->r[3], &tmp, pos);
         break;
     case 23:
     case 35:
@@ -229,9 +225,9 @@ s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs,
         m = func_08865F68(ent, idx);
         vec_set(&tmp, -5.0f, 0.0f, 50.0f, 0.0f);
         vec_xform(m, &tmp, &tmp);
-        pos->x = m->t.x + tmp.x;
+        pos->x = m->r[3].x + tmp.x;
         pos->y = ent->unk2CC;
-        pos->z = m->t.z + tmp.z;
+        pos->z = m->r[3].z + tmp.z;
         break;
     case 25:
         vec_set(&tmp, 0.0f, 0.0f, 125.0f, 0.0f);
@@ -242,13 +238,13 @@ s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs,
         m = func_08865F68(ent, idx);
         vec_set(&tmp, 5.0f, -15.0f, 10.0f, 0.0f);
         vec_xform(m, &tmp, &tmp);
-        vec_add(&m->t, &tmp, pos);
+        vec_add(&m->r[3], &tmp, pos);
         break;
     case 31:
         m = func_08865F68(ent, idx);
         vec_set(&tmp, 44.0f, 0.0f, 123.0f, 0.0f);
         vec_xform(m, &tmp, &tmp);
-        vec_add(&m->t, &tmp, pos);
+        vec_add(&m->r[3], &tmp, pos);
         h = func_09C3DA00_game_sub(D_09D1A060_game_sub, pos);
         if (pos->y < 50.0f + h) {
             pos->y = h;

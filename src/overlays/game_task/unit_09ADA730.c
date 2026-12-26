@@ -5,6 +5,7 @@
 #include "unk_monsters.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* func_09ADA730_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -14,10 +15,6 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct V3 {
     f32 x, y, z;

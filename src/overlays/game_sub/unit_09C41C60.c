@@ -6,10 +6,7 @@
  * Y by `ang` (turns) on a stack identity matrix, then stores the 3x3 product
  * of its rotation part with the 3x3 part of `src` into `dst` (rows 0x10
  * apart, w left untouched). VFPU `asm` blocks as in unit_088C8114. */
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
+#include "unk_mtx.h"
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

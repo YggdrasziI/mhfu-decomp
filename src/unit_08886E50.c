@@ -4,6 +4,7 @@
  */
 #include "unk_ground.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_08886E50: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
  *
@@ -20,14 +21,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 /* Entry of the 0x20-byte tables at +0x6C / +0x70 of the camera. */
 typedef struct {
@@ -381,11 +374,9 @@ static inline void vec_lerp(Vec *dst, Vec *a, Vec *b, float t, float u) {
     }
 }
 
-
 static inline s32 angle_of(Vec *a, Vec *b) {
     return (s32)(10430.3779f * atan2_vfpu(a->x - b->x, a->z - b->z));
 }
-
 
 static inline void mtx_rot_ang(Mtx *m, Ang *a) {
     Vec rad;

@@ -6,6 +6,7 @@
 #include "unk_ground.h"
 #include "unk_monsters.h"
 #include "unk_sound.h"
+#include "unk_mtx.h"
 
 /* func_09A77DF8_game_task: state machine on the byte at +0x120C (14 states,
  * jump table jtbl_09C0C500_game_task, 14 words, owned by this function):
@@ -32,10 +33,6 @@ typedef unsigned long long u64;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 struct V4 {
     f32 x, y, z, w;

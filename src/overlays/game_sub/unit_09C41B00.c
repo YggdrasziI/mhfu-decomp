@@ -3,10 +3,7 @@
  * Bounds (hypothesis): one function, func_09C41B00_game_sub.
  * Same code as func_088653D0 (BOOT.BIN, src/unit_088653D0.c).
  */
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
+#include "unk_mtx.h"
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

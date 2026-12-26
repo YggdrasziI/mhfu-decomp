@@ -11,19 +11,12 @@
  * object at 0x190 and stores two offset end points (VFPU code in asm
  * blocks). Names are hypotheses read from the code.
  */
+#include "unk_mtx.h"
 
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 extern void func_09C37700_game_sub(Mtx *m);
 extern void func_09C37718_game_sub(Vec *dst, Vec *src);

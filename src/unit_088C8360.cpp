@@ -5,6 +5,7 @@
 
 #include "unk_model.h"
 #include "unk_stage.h"
+#include "unk_mtx.h"
 
 /* func_088C8360: builds a translation matrix from a vector (identity by
  * VFPU `vmidt.q` in an `asm` block, notes/COMPILER.md), applies it, then
@@ -12,10 +13,6 @@
  */
 
 typedef int s32;
-
-typedef struct Mtx {
-    float m[16];
-} Mtx;
 
 extern "C" {
 extern void func_08862354(float *, char *);

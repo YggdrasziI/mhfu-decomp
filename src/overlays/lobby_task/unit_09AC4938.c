@@ -6,6 +6,7 @@
 #include "unk_player.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -139,10 +140,6 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     }
     return r;
 }
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;

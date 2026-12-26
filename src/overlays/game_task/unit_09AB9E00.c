@@ -4,10 +4,7 @@
  * Same code as func_08865480 (BOOT.BIN, src/unit_08865480.c) and
  * func_09C41BB0_game_sub (src/overlays/game_sub/unit_09C41BB0.c).
  */
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
+#include "unk_mtx.h"
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

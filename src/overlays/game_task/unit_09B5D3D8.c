@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09B5D3D8_game_task.
  */
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* func_09B5D3D8_game_task (game_task.ovl, ULES01213)
  *
@@ -23,10 +24,6 @@ typedef float f32;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

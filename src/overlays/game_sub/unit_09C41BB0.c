@@ -6,10 +6,7 @@
  *
  * Same code as func_08865480 (BOOT.BIN, src/unit_08865480.c).
  */
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
+#include "unk_mtx.h"
 
 static inline void mtx_identity(float *dst) {
     asm {

@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -10,10 +11,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec row[4];
-} Mtx;
 
 extern "C" {
 extern void func_09AC5228(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);

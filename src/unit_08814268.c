@@ -4,12 +4,9 @@
  */
 #include "unk_draw.h"
 #include "unk_camera.h"
+#include "unk_mtx.h"
 
 typedef int s32;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern Unk08A62C40 *D_08A62C40;
 extern void func_08815700(Mtx *, Vec *, Vec *, Vec *);

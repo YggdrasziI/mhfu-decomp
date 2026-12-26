@@ -4,6 +4,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 #pragma optimize_for_size off
 typedef int s32;
@@ -12,10 +13,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
 extern void func_08865CEC(Unk09A652A0 *, s16);

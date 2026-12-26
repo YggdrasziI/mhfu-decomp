@@ -6,6 +6,7 @@
 #include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_player.h"
+#include "unk_mtx.h"
 
 /* func_09AB9070_game_task (game_task.ovl, ULES01213)
  *
@@ -23,10 +24,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Vec3 {
     f32 x, y, z;

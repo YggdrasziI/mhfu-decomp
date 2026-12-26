@@ -6,6 +6,7 @@
 #include "unk_ground.h"
 #include "unk_quest.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_09A78D38_game_task: state machine on the byte at +0x120C (11 states,
  * jump table) driving an object towards the record at +0x1220. Names and
@@ -29,10 +30,6 @@ typedef float f32;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 struct Q {
     f32 x;

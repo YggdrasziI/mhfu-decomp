@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1F648_em59.
  */
 #include "unk_objects.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -12,10 +13,6 @@ typedef float f32;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_09AC5228(UnkObj_A *, s32, s32, s32);

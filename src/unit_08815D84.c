@@ -2,16 +2,9 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_mtx.h"
 
 typedef int s32;
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
-
 extern void *func_08897DE0(Vec *out, Vec *v, float angle);
 extern void *func_08897D7C(Mtx *out, Vec *q);
 

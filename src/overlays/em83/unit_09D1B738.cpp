@@ -5,15 +5,12 @@
 #include "unk_model.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 extern void func_088606D0(UnkObj_A_80_110 *, f32, f32, f32);

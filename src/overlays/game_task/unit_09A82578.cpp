@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09A82578_game_task.
  */
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* func_09A82578_game_task: four-state sequence on the byte at +0x120C:
  * state 0 starts 0x425 (func_09A75930), places +0x240 at (0, 10, -12)
@@ -27,10 +28,6 @@ typedef unsigned long long u64;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

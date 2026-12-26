@@ -4,13 +4,10 @@
  */
 
 #include "unk_model.h"
+#include "unk_mtx.h"
 
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 
@@ -33,7 +30,6 @@ void func_08860328(UnkObj_A_80_110 *arg0, Mtx *arg1, Mtx *arg2, f32 x, f32 y, f3
     f32 sx;
     f32 sy;
     f32 sz;
-
 
     sx = arg0->unk150[0].unk40[0] * x;
     sy = arg0->unk150[0].unk40[1] * y;

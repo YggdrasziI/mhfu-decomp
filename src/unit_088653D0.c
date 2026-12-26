@@ -2,10 +2,7 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
+#include "unk_mtx.h"
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

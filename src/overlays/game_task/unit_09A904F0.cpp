@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_09A904F0_game_task: two-state motion: state 0 sets up a jump
  * (two variants on arg1), state 1 integrates the velocity, moves the
@@ -17,10 +18,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     asm {

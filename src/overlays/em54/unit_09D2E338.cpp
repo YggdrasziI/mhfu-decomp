@@ -3,16 +3,13 @@
  */
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 extern u8 func_08865BAC(UnkObj_A *);

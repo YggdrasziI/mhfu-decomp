@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09A99828_game_task.
  */
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* func_09A99828_game_task: same shape as func_09A904F0_game_task (two-state
  * jump motion), with a pre-update call and landing thresholds chosen by
@@ -15,10 +16,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     asm {

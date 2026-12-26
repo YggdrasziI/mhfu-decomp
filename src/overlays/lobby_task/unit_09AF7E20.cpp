@@ -1,6 +1,7 @@
 /* unit_09AF7E20: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AF7E20_lobby_task.
  */
+#include "unk_mtx.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -9,14 +10,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef union Col {
     u32 w;
@@ -34,8 +27,6 @@ struct C {
 typedef void (C::*PMF)();
 
 extern "C" {
-
-
 
 void func_09AF7E20_lobby_task(char *arg0, s32 arg1) {
     PMF pm;

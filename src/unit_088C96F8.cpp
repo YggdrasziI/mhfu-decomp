@@ -5,6 +5,7 @@
 
 #include "unk_model.h"
 #include "unk_stage.h"
+#include "unk_mtx.h"
 
 #pragma optimize_for_size off
 
@@ -12,10 +13,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);

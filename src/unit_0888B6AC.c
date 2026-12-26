@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_camera.h"
+#include "unk_mtx.h"
 
 /* func_0888B6AC: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks"). */
 
@@ -10,10 +11,6 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern Unk089CBBE4 *D_089CBBE4;
 

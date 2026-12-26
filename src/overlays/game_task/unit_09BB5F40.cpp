@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -13,8 +14,6 @@ typedef float f32;
 
 #define U16(p, o) (*(u16 *)((p) + (o)))
 #define U32(p, o) (*(u32 *)((p) + (o)))
-
-typedef struct { Vec r[4]; } Mtx;
 
 extern "C" {
 

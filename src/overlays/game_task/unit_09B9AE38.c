@@ -4,6 +4,8 @@
  * which the compiler does only for static functions defined earlier in the same file:
  * the original file probably holds them too, with functions that do not match yet.
  */
+#include "unk_mtx.h"
+
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef signed char s8;
@@ -12,9 +14,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef struct Elem {
     s16 h0;
@@ -147,7 +146,6 @@ static f32 func_09B97AD8_game_task(f32 y, f32 x) {
     }
     return r;
 }
-
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

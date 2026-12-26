@@ -11,6 +11,7 @@
  * Field names are hypotheses.
  */
 #include "unk_main.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -26,10 +27,6 @@ struct C {
     virtual void v3();
 };
 typedef void (C::*PMF)();
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Box {
     char pad0[0x10];

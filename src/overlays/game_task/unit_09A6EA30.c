@@ -6,15 +6,12 @@
 #include "unk_camera.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;

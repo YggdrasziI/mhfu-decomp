@@ -5,6 +5,7 @@
 #include "unk_ground.h"
 #include "unk_main.h"
 #include "unk_camera.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 /* func_0888EAF8: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
@@ -23,10 +24,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 /* Oscillator of the camera: phase, phase step, two amplitudes. */
 typedef struct {

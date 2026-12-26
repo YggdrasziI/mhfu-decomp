@@ -5,6 +5,7 @@
 
 #include "unk_model.h"
 #include "unk_stage.h"
+#include "unk_mtx.h"
 
 /* func_088C9B00 (ULES01213), piece text_088C9B00, size 0x29C.
  *
@@ -30,10 +31,6 @@ typedef union Bits {
     f32 f;
     u32 u;
 } Bits;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 extern u32 *D_089CC000;

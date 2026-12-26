@@ -15,6 +15,7 @@
  * rotation (hoisted load).
  */
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 #pragma optimize_for_size off
 
@@ -25,10 +26,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline f32 a2r(s32 a) {
     return 9.58738e-5f * (f32)(s32)(u16)a;

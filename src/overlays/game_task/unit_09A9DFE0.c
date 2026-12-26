@@ -4,16 +4,13 @@
  */
 #include "unk_ground.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void vec_tfm3(Mtx *mtx, Vec *src, Vec *dst) {
     asm {

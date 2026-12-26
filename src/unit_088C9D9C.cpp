@@ -5,6 +5,7 @@
 
 #include "unk_model.h"
 #include "unk_stage.h"
+#include "unk_mtx.h"
 
 /* func_088C9D9C: vtable method of D_089BACDC (also listed twice in
  * D_089BE690) (ULES01213).
@@ -24,10 +25,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 extern void func_08862354(float *, char *);

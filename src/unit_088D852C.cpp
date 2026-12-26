@@ -16,6 +16,7 @@
  */
 #include "unk_ground.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -28,10 +29,6 @@ typedef unsigned int u32;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 /* The two floats of a record are reached through two symbols. */
 typedef struct Ofs {

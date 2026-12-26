@@ -8,6 +8,7 @@
  * bytes of the unit's .data) at +0x1C if __ptmf_test accepts it.
  * Field names are hypotheses.
  */
+#include "unk_mtx.h"
 
 #pragma optimize_for_size off
 
@@ -23,14 +24,6 @@ struct C {
     virtual void v3();
 };
 typedef void (C::*PMF)();
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
     char pad0[0x1C];

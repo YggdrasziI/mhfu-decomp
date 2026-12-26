@@ -3,6 +3,7 @@
  */
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* func_09D28618_em83: every fourth frame, effect 0x21 at the object's position
  * (height from +0x2A0 and +0x2A8), moved by an offset turned by the object's
@@ -13,10 +14,6 @@ typedef unsigned char u8;
 typedef int s32;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern Unk089CC438 *D_089CC438;
 extern Vec D_09D2D180_em83;

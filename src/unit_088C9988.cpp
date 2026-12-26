@@ -5,6 +5,7 @@
 #include "unk_model.h"
 #include "unk_stage.h"
 #include "unk_camera.h"
+#include "unk_mtx.h"
 
 /* func_088C9988: virtual method (vtable entries at 0x089BAD64, 0x089BF690,
  * 0x089BF74C). For each point of the list that passes func_08816060, sets the
@@ -25,12 +26,6 @@ typedef struct Vec3W {
     Vec3 v;
     f32 w;
 } Vec3W;
-
-typedef struct Mtx {
-    f32 m[12];
-    Vec3 t;
-    f32 tw;
-} Mtx;
 
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
@@ -81,9 +76,9 @@ void Unk09A4F060_0::func_088C9988(char *arg1, Unk09A4F060_0_88 *arg2) {
                 f32 z = p->v.z;
                 f32 y = p->v.y;
                 f32 x = p->v.x;
-                mtx.t.x = x;
-                mtx.t.y = y;
-                mtx.t.z = z;
+                mtx.r[3].x = x;
+                mtx.r[3].y = y;
+                mtx.r[3].z = z;
             }
             func_08862354((char *)&mtx, arg1 + 0x10);
             func_088140C4(D_089CBBE4, &cam);

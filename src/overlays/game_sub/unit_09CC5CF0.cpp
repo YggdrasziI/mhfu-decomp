@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09CC5CF0_game_sub.
  */
 #include "unk_main.h"
+#include "unk_mtx.h"
 
 /* func_09CC5CF0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -31,10 +32,6 @@ struct C {
     virtual void v3();
 };
 typedef void (C::*PMF)();
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
     char pad0[0x1C];

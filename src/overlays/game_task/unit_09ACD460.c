@@ -3,10 +3,7 @@
  * Bounds (hypothesis): one function, func_09ACD460_game_task.
  */
 #include "unk_objects.h"
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
+#include "unk_mtx.h"
 
 extern void func_08863B70(UnkObj_A_80 *, void *, Mtx *);
 

@@ -10,15 +10,12 @@
  * `asm` blocks (notes/COMPILER.md, "VFPU in asm blocks").
  */
 #include "unk_monsters.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Sink {
     virtual void vfunc_08();

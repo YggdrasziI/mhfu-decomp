@@ -11,8 +11,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
-
 typedef struct Ent {
     u8 b0;
     u8 b1;
@@ -60,6 +58,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 #include "unk_records.h"
+#include "unk_mtx.h"
 
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern s16 D_09C09700_game_task[];

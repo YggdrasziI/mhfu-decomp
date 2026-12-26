@@ -2,9 +2,7 @@
  * Bounds (hypothesis): one function, func_09D218D0_em21.
  * Same code as func_088653D0 (src/unit_088653D0.c) with other symbols.
  */
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
+#include "unk_mtx.h"
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

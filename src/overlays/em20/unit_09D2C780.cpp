@@ -1,6 +1,7 @@
 /* func_09D2C780_em20 (em20.ovl, ULES01213) */
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_mtx.h"
 #pragma exceptions off
 
 #pragma optimize_for_size off
@@ -9,10 +10,6 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 extern f32 func_09AD84C0(UnkObj_A *self);

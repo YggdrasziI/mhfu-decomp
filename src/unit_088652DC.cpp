@@ -2,14 +2,11 @@
  *
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
+#include "unk_mtx.h"
 
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 

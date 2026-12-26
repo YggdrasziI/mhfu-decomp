@@ -7,20 +7,13 @@
  * Speed setting. The scale is written `k = 136.0f; k *= c;` so that the
  * constant is built once in v1 after the calls (also stored to a.z) with
  * the original mul.s operand order; the negation sits at each use. */
+#include "unk_mtx.h"
 
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct {
     Vec pos;

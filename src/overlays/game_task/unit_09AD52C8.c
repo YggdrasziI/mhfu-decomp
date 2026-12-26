@@ -13,10 +13,7 @@ typedef float f32;
 
 #include "unk_objects.h"
 #include "unk_records.h"
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
+#include "unk_mtx.h"
 
 static inline void vec_normalize(Vec *v) {
     asm {

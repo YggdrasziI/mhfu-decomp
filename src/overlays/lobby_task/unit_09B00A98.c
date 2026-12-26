@@ -5,16 +5,13 @@
  */
 
 #include "unk_model.h"
+#include "unk_mtx.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
 
 typedef struct F2 {
     f32 a, b;
@@ -23,7 +20,6 @@ typedef struct F2 {
 typedef struct F3 {
     f32 a, b, c;
 } F3;
-
 
 typedef struct Obj {
     void *vt;
@@ -56,10 +52,6 @@ typedef struct Obj {
 typedef struct V3 {
     f32 x, y, z;
 } V3;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern u32 *D_089CC000;
 extern void func_08861E9C(Vec *scale, Vec *rot, V3 *trans, u16 order, Mtx *m);

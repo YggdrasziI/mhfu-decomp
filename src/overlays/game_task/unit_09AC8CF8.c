@@ -16,15 +16,12 @@
  */
 
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Vec3 {
     f32 x, y, z;

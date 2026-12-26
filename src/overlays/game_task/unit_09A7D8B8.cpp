@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_ground.h"
+#include "unk_mtx.h"
 
 /* func_09A7D8B8_game_task: state machine on the byte at +0x120C (9 states,
  * jump table jtbl_09C0C638_game_task, 9 words plus one zero padding word,
@@ -30,10 +31,6 @@ typedef unsigned long long u64;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 struct V4 {
     f32 x, y, z, w;

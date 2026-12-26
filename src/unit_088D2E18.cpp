@@ -19,6 +19,7 @@
  */
 
 #include "unk_model.h"
+#include "unk_mtx.h"
 
 #pragma optimize_for_size off
 
@@ -28,14 +29,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Vec {
-    float x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Mdl {
     char pad0[0x110];

@@ -4,6 +4,7 @@
 #include "unk_objects.h"
 #include "unk_kinds.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -15,10 +16,6 @@ typedef float f32;
 typedef struct Ang {
     s32 a[3];
 } __attribute__((aligned(16))) Ang;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 /* VObj: placeholder class; the method at vtable offset 0x88 is called. */
 struct VObj {

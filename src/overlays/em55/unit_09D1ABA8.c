@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D1ABA8_em55.
  */
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* func_09D1ABA8_em55: point of func_08865F24 (key 14) plus the offset
  * (0, -50, -150) transformed by the matrix of func_08865F68 (key 14).
@@ -10,10 +11,6 @@
 typedef int s32;
 typedef short s16;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern char *func_08865F68(UnkObj_A *, s32);

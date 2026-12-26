@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_monsters.h"
+#include "unk_mtx.h"
 
 /* func_09A7F7F8_game_task: state machine on the byte at +0x120F (jump
  * table jtbl_09C0C6C8_game_task, 11 words used, owned by this function).
@@ -24,10 +25,6 @@ typedef float f32;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

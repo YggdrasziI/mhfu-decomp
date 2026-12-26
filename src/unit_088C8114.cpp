@@ -5,6 +5,7 @@
 
 #include "unk_model.h"
 #include "unk_stage.h"
+#include "unk_mtx.h"
 
 /* func_088C8114 (ULES01213), piece text_088C8114, size 0x24C.
  *
@@ -19,10 +20,6 @@
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 extern void func_08862354(char *, char *);

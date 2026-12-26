@@ -6,18 +6,12 @@
 /* func_0888D958: VFPU asm blocks (notes/COMPILER.md, "VFPU in asm blocks").
  * Builds at arg1 a rotation matrix from two angles (65536 units per turn)
  * with the vector at arg4 as its translation row. */
+#include "unk_mtx.h"
+
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef float f32;
-
-typedef struct {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

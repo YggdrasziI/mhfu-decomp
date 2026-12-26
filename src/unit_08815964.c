@@ -3,6 +3,7 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_camera.h"
+#include "unk_mtx.h"
 
 /* func_08815964 (ULES01213), piece text_08815964, size 0x400.
  *
@@ -19,10 +20,6 @@
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern void func_08815348(Unk089CBBE4 *);
 extern void func_08814268(Unk089CBBE4 *, Vec *, char *, Vec *);

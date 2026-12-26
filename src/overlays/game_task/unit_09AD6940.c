@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AD6940_game_task.
  */
 #include "unk_monsters.h"
+#include "unk_mtx.h"
 
 /* func_09AD6940_game_task: transforms the position at a1 + 0x200 into the
  * local space of matrix number idx of the table at D_09C121B0_game_task + 0x210
@@ -12,10 +13,6 @@
 typedef int s32;
 typedef short s16;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 

@@ -12,6 +12,7 @@
  * 0x50E of an object (mode at 0x50A), with one way per mode; the counterpart of
  * func_09AB9070_game_task. Names and structures are hypotheses read from the code.
  */
+#include "unk_mtx.h"
 
 #pragma optimize_for_size off
 
@@ -22,14 +23,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Vec3 {
     f32 x, y, z;

@@ -5,6 +5,7 @@
 #include "unk_camera.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_09AA4170_game_task: state machine on the byte at +0x1D5 (names and
  * structures are hypotheses; Obj is a placeholder class for the virtual at
@@ -19,10 +20,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     asm {

@@ -4,6 +4,7 @@
  */
 #include "unk_player.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_09AD62C8_game_task: for an owner whose kind (+0x1E8) is 7, 0x32,
  * 0x37, 0x3A or 0x48, walks the four objects of the list D_09A4F0C4 that
@@ -21,10 +22,6 @@ typedef unsigned int u32;
 typedef int s32;
 typedef short s16;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Tri {
     Vec p[3];

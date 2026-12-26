@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_quest.h"
+#include "unk_mtx.h"
 
 /* func_09AE2FD8_game_task: sets the halfwords at +0x35E and +0x2BA to 10,
  * calls func_09AC92B0_game_task(obj, 0, 0), then steps the byte state at
@@ -21,10 +22,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Ang {
     s32 x, y, z, w;

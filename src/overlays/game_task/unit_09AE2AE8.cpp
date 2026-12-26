@@ -6,6 +6,7 @@
  */
 #include "unk_objects.h"
 #include "unk_quest.h"
+#include "unk_mtx.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -19,10 +20,6 @@ typedef float f32;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_identity(Mtx *dst) {
     asm {

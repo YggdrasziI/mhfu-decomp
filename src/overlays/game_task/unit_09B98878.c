@@ -4,6 +4,8 @@
  * NonMatching: other instructions, by their order (scheduling): the original seems to follow a function with
  * double arithmetic in its file (hypothesis).
  */
+#include "unk_mtx.h"
+
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -14,17 +16,9 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
 typedef struct V3 {
     f32 x, y, z;
 } V3;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;
@@ -118,7 +112,6 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
         sv.s S022, 0x28(dst)
     }
 }
-
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
