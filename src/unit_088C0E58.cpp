@@ -13,6 +13,7 @@
  * the D_089CC438 load). The slot index is an s32 holding (s16) (state - 2),
  * copied into an s16 for the calls (the original extends it again).
  */
+#include "unk_objects.h"
 #include "unk_files.h"
 #include "unk_player.h"
 #include "unk_save.h"
@@ -20,7 +21,6 @@
 
 typedef int s32;
 typedef short s16;
-typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
@@ -54,17 +54,6 @@ typedef struct {
     u8 pad78[0x14];
 } Slot;
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual char *vfunc_20(s32);
-    virtual void vfunc_24(s32, char *, s32);
-};
-
 extern "C" {
 
 extern Unk09A4F0D0 *D_09A4F0D0;
@@ -74,12 +63,12 @@ extern Unk089CC438 *D_089CC438;
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
 extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
-extern VObj *func_088DB608(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DB608(Unk09A4F0C4 *, s32);
 extern s32 func_0885187C(Unk089CC438 *, s32, s32);
-extern void func_088D2C14(VObj *);
+extern void func_088D2C14(Unk088CE05C *);
 
 s32 func_088C0E58(Unk09A44C60 *arg0) {
-    VObj *obj;
+    Unk088CE05C *obj;
     s16 n;
     Unk089CC438_4A0 *s;
     Slot *d;

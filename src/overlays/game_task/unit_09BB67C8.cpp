@@ -14,7 +14,7 @@ typedef unsigned short u16;
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
-extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 extern s32 func_09AA5EB0_game_task(UnkObj_A *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_09A8B478_game_task(Unk09A652A0 *);

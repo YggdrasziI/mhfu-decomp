@@ -21,7 +21,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern void func_088D64E0(UnkObj_A *, s32);
 extern u8 *func_0889C518(Unk09A0B544 *);
 extern void func_0889D6EC(Unk09A0B544 *);
-extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AAEE70_lobby_task(UnkObj_A *, unsigned short, unsigned short, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

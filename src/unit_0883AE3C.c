@@ -36,7 +36,7 @@ extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern s32 memcmp(void *, void *, s32);
 extern void memcpy(void *, void *, s32);
 extern void func_0889D8A8(Unk09A0B544 *, Unk09A0B544_57C *, s32, s32 *);
-extern void func_09AAEE70(char *, s32, s32, s32);
+extern void func_09AAEE70(char *, unsigned short, unsigned short, s32);
 
 void func_0883AE3C(Unk089CBBEC *a, Unk09A0B544_57C *b) {
     char *key;

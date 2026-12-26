@@ -23,7 +23,6 @@
 
 typedef int s32;
 typedef unsigned int u32;
-typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
@@ -111,33 +110,6 @@ struct Obj {
     u8 u15D0;
     char pad15D1[0x2B];
     s16 timer;
-};
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68(s32);
 };
 extern "C" {
 extern Unk09C121B0 *D_09C121B0_game_task;
@@ -396,9 +368,9 @@ extern "C" void func_09A77DF8_game_task(Obj *o) {
                 o->timer = 10;
             }
             if (o->parent->u298 == 0 && (u32)(o->parent->u299 - 0x33) < 2) {
-                ((VObj *)o)->vfunc_68(3);
+                ((Unk088CE05C *)o)->vfunc_68(3);
             } else {
-                ((VObj *)o)->vfunc_68(1);
+                ((Unk088CE05C *)o)->vfunc_68(1);
             }
         }
         if (o->u2E4 == o->u41E) {
@@ -417,9 +389,9 @@ extern "C" void func_09A77DF8_game_task(Obj *o) {
                 o->timer = 20;
             }
             if (o->parent->u298 == 0 && (u32)(o->parent->u299 - 0x33) < 2) {
-                ((VObj *)o)->vfunc_68(3);
+                ((Unk088CE05C *)o)->vfunc_68(3);
             } else {
-                ((VObj *)o)->vfunc_68(1);
+                ((Unk088CE05C *)o)->vfunc_68(1);
             }
         }
         if (o->u2E4 == o->u41E) {
@@ -444,7 +416,7 @@ extern "C" void func_09A77DF8_game_task(Obj *o) {
             o->pos.y = o->hist[0].y;
             o->pos.z = o->hist[0].z;
             o->pos.w = o->hist[0].w;
-            ((VObj *)o)->vfunc_40();
+            ((Unk088CE05C *)o)->vfunc_40();
             for (i = 1; i < o->u15C4; i++) {
                 o->hist[i - 1].x = o->hist[i].x;
                 o->hist[i - 1].y = o->hist[i].y;
@@ -610,7 +582,7 @@ extern "C" void func_09A77DF8_game_task(Obj *o) {
         break;
     case 13:
         if (o->timer == 30) {
-            ((VObj *)o->parent)->vfunc_68(0x32);
+            ((Unk088CE05C *)o->parent)->vfunc_68(0x32);
             func_09C60CA0(o->parent, 0, 0, 10, 0, 4.0f);
         }
         if (--o->timer <= 0) {

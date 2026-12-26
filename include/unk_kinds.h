@@ -575,9 +575,9 @@ struct Unk089BECA0 : public Unk09AC46B0 {
     /* func_09D2E9A8_em54 */ virtual void vfunc_18();
     /* func_09D20C60_em54 */ virtual void vfunc_40();
     /* func_09D20C58_em54 */ virtual void vfunc_48();
-    /* func_09D1F3E8_em54 */ virtual int vfunc_58();
-    /* func_09D1F4A8_em54 */ virtual int vfunc_5C();
-    /* func_09D2C4D0_em54 */ virtual int vfunc_60();
+    /* func_09D1F3E8_em54 */ virtual unsigned char vfunc_58();
+    /* func_09D1F4A8_em54 */ virtual unsigned char vfunc_5C();
+    /* func_09D2C4D0_em54 */ virtual unsigned char vfunc_60();
     /* func_09D2E4F0_em54 */ virtual void vfunc_6C(int v);
     /* func_09D20E40_em54 */ virtual void vfunc_74();
     /* func_09D2B328_em54 */ virtual void vfunc_7C();
@@ -1116,11 +1116,28 @@ struct Unk089BC368 : public Unk09AC46B0 {
 #endif
 
 /* game_task: kind 10; table D_089BC464, object of 0x7E0 bytes */
+typedef struct Unk089BC464_790_10 {
+    char pad0[0x10];
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+    char pad1C[0x4];
+    /* 0x20 */ short unk20;
+    char pad22[0x2];
+    /* 0x24 */ unsigned char unk24;
+    char pad25[0x1];
+    /* 0x26 */ unsigned char unk26;
+    char pad27[0x1];
+} Unk089BC464_790_10;
+
 typedef struct Unk089BC464_790 {
     /* 0x0 */ signed char unk0;
-    char pad1[0x3F];
+    char pad1[0xF];
+    /* 0x10 */ Unk089BC464_790_10 unk10;
+    char pad38[0x8];
     /* 0x40 */ unsigned short unk40;
-    char pad42[0xE];
+    /* 0x42 */ short unk42;
+    char pad44[0xC];
 } Unk089BC464_790;
 
 #ifdef __cplusplus
@@ -1129,6 +1146,7 @@ struct Unk089BC464 : public Unk09AC46B0 {
     /* 0x790 */ Unk089BC464_790 unk790;
     /* func_09AFC0C0_game_task */ virtual void vfunc_18();
     /* func_09AF9CB8_game_task */ virtual void vfunc_40();
+    /* func_09AF9B10_game_task */ virtual void vfunc_74();
     /* func_09AF9C60_game_task */ virtual void vfunc_7C();
     /* func_09AF9CF0_game_task */ virtual void vfunc_80();
 };
@@ -1561,7 +1579,8 @@ typedef struct Unk089BCE3C_790 {
     /* 0x4C */ float unk4C;
     /* 0x50 */ unsigned short unk50;
     /* 0x52 */ unsigned char unk52;
-    char pad53[0x1D];
+    /* 0x53 */ unsigned char unk53;
+    char pad54[0x1C];
 } Unk089BCE3C_790;
 
 #ifdef __cplusplus

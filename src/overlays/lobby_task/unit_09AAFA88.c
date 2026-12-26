@@ -12,7 +12,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern void func_088D64E0(UnkObj_A *, s32);
-extern void func_09AB20D8_lobby_task(char *, s32);
+extern void func_09AB20D8_lobby_task(char *, unsigned short);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {

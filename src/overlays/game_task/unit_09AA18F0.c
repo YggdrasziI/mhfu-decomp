@@ -26,7 +26,7 @@ extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_088131B8(Unk089CBBE4 *a, UnkObj_A *b);
 extern void func_088862A8(Unk08A62D90 *, s32);
-extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 
 void func_09AA18F0_game_task(UnkObj_A *arg0) {
     if ((s32)(arg0->unk1E6 == D_089CC438->unk28) == 1) {

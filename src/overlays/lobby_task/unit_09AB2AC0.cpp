@@ -12,7 +12,7 @@ extern "C" {
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AAEE70_lobby_task(UnkObj_A *, unsigned short, unsigned short, s32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_09C92370(UnkObj_A *, s32);
 void func_09AB2AC0_lobby_task(Unk088CE05C *o);

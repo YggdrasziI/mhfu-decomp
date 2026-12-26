@@ -14,33 +14,26 @@
 
 #pragma optimize_for_size off
 
-typedef unsigned char u8;
 typedef int s32;
-
-struct Node {
-    virtual ~Node();
-    Node *next;
-};
-
 
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern void func_08859C40(void *, Node *);
+extern void func_08859C40(void *, Unk09C18FD0_502C *);
 
 void func_09B62A80_game_task(Unk09C18FD0 *arg0) {
-    Node *n;
-    Node *next;
+    Unk09C18FD0_502C *n;
+    Unk09C18FD0_502C *next;
     s32 i;
 
-    n = (Node *)arg0->unk502C;
+    n = (Unk09C18FD0_502C *)arg0->unk502C;
     if (n != 0) {
-        next = n->next;
+        next = n->unk4;
         delete n;
         func_08859C40(&arg0->unk5000, n);
         n = next;
         while (n != 0) {
-            next = n->next;
+            next = n->unk4;
             delete n;
             func_08859C40(&arg0->unk5000, n);
             n = next;

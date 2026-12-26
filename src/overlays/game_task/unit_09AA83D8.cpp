@@ -20,7 +20,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 extern "C" {
 extern s32 func_08865C88(UnkObj_A *, s32);
-extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 extern void func_09BAACB0_game_task(Unk09A652A0 *, s32);
 extern void func_09BA6530_game_task(Unk09A652A0 *, s32);
 extern void func_09BB0778_game_task(Unk09A652A0 *, s32);

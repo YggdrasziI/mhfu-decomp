@@ -5,8 +5,8 @@
 #include "unk_objects.h"
 
 /* func_09ADA198_game_task (game_task.ovl, ULES01213) */
-typedef int s32;
+typedef unsigned char u8;
 
-s32 Unk09AC46B0::vfunc_58() {
+u8 Unk09AC46B0::vfunc_58() {
     return 1;
 }

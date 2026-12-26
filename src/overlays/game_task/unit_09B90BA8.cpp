@@ -8,29 +8,8 @@
 typedef int s32;
 typedef unsigned char u8;
 
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual u8 v54();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BD7F8::*PMF)();
+typedef void (Unk09C18FD0_502C::*PMFNode)(Unk09C18FD0_50A0 *);
 
 #define U8(p, k) (*(u8 *)((char *)(p) + (k)))
 
@@ -59,10 +38,10 @@ extern char D_09C08738_game_task[];
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern char *func_09B66C68_game_task(Unk09C18FD0 *);
 
-static inline void set_owner(char *n, Unk09C18FD0_502C *o, PMF pm) {
+static inline void set_owner(Unk09C18FD0_50A0 *n, Unk09C18FD0_502C *o, PMFNode pm) {
     if (o != 0 && pm) {
-        *(Unk09C18FD0_502C **)(n + 0x30) = o;
-        *(PMF *)(n + 0x34) = pm;
+        n->unk30 = o;
+        n->unk34 = pm;
     }
 }
 
@@ -88,7 +67,7 @@ void Unk089BD7F8::vfunc_20() {
     this->unk38 = 0;
     *(char **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
     if (((char *)this->unk84) != 0) {
-        set_owner(((char *)this->unk84), this, (PMF)&C::v10);
+        set_owner(this->unk84, this, (PMFNode)&Unk089BD7F8::vfunc_10);
     } else {
         this->func_09B672F8_game_task();
         return;
@@ -97,8 +76,8 @@ void Unk089BD7F8::vfunc_20() {
         this->unk1E <<= 1;
     }
     this->func_09B671B8_game_task();
-    set_pm(this, (PMF)&C::v24);
-    ((C *)this)->v24();
+    set_pm(this, &Unk089BD7F8::vfunc_24);
+    this->vfunc_24();
 }
 
 }

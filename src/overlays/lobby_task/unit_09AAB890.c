@@ -24,7 +24,7 @@ extern void func_088BA860(Unk09A44C60 *);
 extern s32 func_088BF26C(Unk09A44C60 *);
 extern void func_09A7B870_lobby_task(Unk09B22D70 *);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
-extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AAEE70_lobby_task(UnkObj_A *, unsigned short, unsigned short, s32);
 extern void func_09AAEEA8_lobby_task(UnkObj_A *, s32, s32);
 extern void func_09AB13A8_lobby_task(UnkObj_A *);
 extern s32 func_09AB13C0_lobby_task(UnkObj_A *);

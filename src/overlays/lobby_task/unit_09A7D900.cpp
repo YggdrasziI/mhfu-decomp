@@ -1,56 +1,15 @@
 /* unit_09A7D900: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A7D900_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_shop.h"
 #include "unk_models.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
-typedef signed char s8;
 typedef unsigned char u8;
-typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
-typedef float f32;
-
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual char *vfunc_20(s32);
-    virtual void vfunc_24(s32, char *, s32);
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-
-    s32 flags;              /* 0x004 */
-    char pad8[0x1DE];
-    u16 h1E6;               /* 0x1E6 */
-    char pad1E8[0x48];
-    u8 b230;                /* 0x230 */
-    char pad231[0x1C3];
-    s32 w3F4;               /* 0x3F4 */
-    char pad3F8[0xE8];
-    u8 b4E0;                /* 0x4E0 */
-    char pad4E1[0x4F];
-    u8 b530;                /* 0x530 */
-    char pad531[3];
-    u16 h534;               /* 0x534 */
-    char pad536[4];
-    s16 h53A;               /* 0x53A */
-    char pad53C[0xD6];
-    u8 b612;                /* 0x612 */
-};
 
 typedef struct Player {
     char pad0[0x13];
@@ -77,20 +36,20 @@ extern u8 func_0885205C(Unk089CC438 *);
 extern void func_08852A60(Unk089CC438 *);
 extern s32 func_08866F6C(Unk08A62C5C *, u8, s32);
 extern void func_08867058(Unk08A62C5C *, s32, s32, s32);
-extern s32 func_08867EC8(Unk08A62C5C *, Obj *, u8);
-extern s32 func_08868234(Unk08A62C5C *, Obj *, u8);
-extern void func_08868498(Unk08A62C5C *, Obj *);
-extern void func_08868680(Unk08A62C5C *, Obj *);
-extern void func_088CEAB8(Obj *);
-extern void func_088CF210(Obj *, u8);
-extern void func_088D2C14(Obj *);
-extern void func_088D3A84(Obj *);
-extern void func_088D5B54(Obj *);
+extern s32 func_08867EC8(Unk08A62C5C *, Unk088CE05C *, u8);
+extern s32 func_08868234(Unk08A62C5C *, Unk088CE05C *, u8);
+extern void func_08868498(Unk08A62C5C *, Unk088CE05C *);
+extern void func_08868680(Unk08A62C5C *, Unk088CE05C *);
+extern void func_088CEAB8(Unk088CE05C *);
+extern void func_088CF210(Unk088CE05C *, u8);
+extern void func_088D2C14(Unk088CE05C *);
+extern void func_088D3A84(Unk088CE05C *);
+extern void func_088D5B54(UnkObj_A *);
 extern u16 func_088D6388(u8, u8, u16, u8, u8);
-extern void func_088D66F4(Obj *);
-extern void func_088D897C(Obj *);
-extern void func_088DA2C4(Obj *);
-extern void func_088DAD58(Obj *, u16);
+extern void func_088D66F4(UnkObj_A *);
+extern void func_088D897C(UnkObj_A *);
+extern void func_088DA2C4(Unk088CE05C *);
+extern void func_088DAD58(Unk088CE05C *, u16);
 extern s32 func_088DB4C8(Unk09A4F0C4 *, u8, s32, u8, u16, s32, u8, s32);
 extern void func_088DB534(Unk09A4F0C4 *, u8);
 extern void func_088DB5C0(Unk09A4F0C4 *, u8, u8);
@@ -122,18 +81,18 @@ static inline u16 look_file(u8 *look) {
     return func_08851F94(D_089CC438, look) + 0xD50;
 }
 
-#define EQUIP() equip_file(obj->b4E0, slot, func_08851A68(D_089CC438, slot), func_0885205C(D_089CC438), obj->b530, func_08851CC8(D_089CC438, slot))
+#define EQUIP() equip_file(obj->unk4E0, slot, func_08851A68(D_089CC438, slot), func_0885205C(D_089CC438), obj->unk530, func_08851CC8(D_089CC438, slot))
 
 void func_09A7D900_lobby_task(Unk09B23690 *arg0) {
     Player *pl;
     s32 slot;
     u16 file;
-    Obj *obj;
+    Unk088CE05C *obj;
     s32 look;
     u16 cur;
 
     pl = (Player *)&D_089CC438->unk4A0;
-    obj = (Obj *)func_088DCEBC(D_09A4F0C4, 0);
+    obj = func_088DCEBC(D_09A4F0C4, 0);
     switch (arg0->unk420) {
     case 0:
     case 2:
@@ -167,7 +126,7 @@ void func_09A7D900_lobby_task(Unk09B23690 *arg0) {
     case 9:
     case 11:
         slot = (arg0->unk420 - 1) / 2;
-        if ((u8)func_088DB4C8(D_09A4F0C4, 1, pl->b13, slot, func_08851A68(D_089CC438, slot), func_0885205C(D_089CC438), obj->b530, func_08851CC8(D_089CC438, slot)) == 1) {
+        if ((u8)func_088DB4C8(D_09A4F0C4, 1, pl->b13, slot, func_08851A68(D_089CC438, slot), func_0885205C(D_089CC438), obj->unk530, func_08851CC8(D_089CC438, slot)) == 1) {
             arg0->unk420++;
         }
         break;
@@ -201,7 +160,7 @@ void func_09A7D900_lobby_task(Unk09B23690 *arg0) {
         arg0->unk420++;
         break;
     case 17:
-        obj->flags |= 4;
+        obj->unk4 |= 4;
         arg0->unk420++;
         break;
     case 18:
@@ -213,21 +172,21 @@ void func_09A7D900_lobby_task(Unk09B23690 *arg0) {
         func_088DB534(D_09A4F0C4, 1);
         func_088D66F4(obj);
         func_088D897C(obj);
-        obj->h53A = func_08851A68(D_089CC438, 2);
+        obj->unk53A = func_08851A68(D_089CC438, 2);
         obj->vfunc_48();
         func_088CEAB8(obj);
         func_088D2C14(obj);
-        obj->h534 = func_08851F20(D_089CC438, obj->h1E6);
-        func_088DAD58(obj, obj->h534);
+        obj->unk534 = func_08851F20(D_089CC438, obj->unk1E6);
+        func_088DAD58(obj, obj->unk534);
         func_088D5B54(obj);
-        func_088CF210(obj, obj->b612);
+        func_088CF210(obj, obj->unk612);
         obj->vfunc_24(1, obj->vfunc_20(1), -1);
-        obj->w3F4 = 0;
+        obj->unk3F4 = 0;
         func_088D3A84(obj);
         arg0->unk420++;
         break;
     case 19:
-        obj->flags &= ~4;
+        obj->unk4 &= ~4;
         arg0->unk420++;
         break;
     case 20:
@@ -241,7 +200,7 @@ void func_09A7D900_lobby_task(Unk09B23690 *arg0) {
         func_09A7D420_lobby_task(arg0);
         break;
     }
-    obj->b230 = D_09B04118_lobby_task[arg0->unk420];
+    obj->unk230 = D_09B04118_lobby_task[arg0->unk420];
 }
 
 }

@@ -109,7 +109,7 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *obj, s32 arg1, s16 a, s16 b);
 extern s32 func_09C3F640(Unk09D1A060 *, UnkObj_A *, Vec *, float *);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
-extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 
 void func_09A9CFB0_game_task(UnkObj_A *o, s32 arg) {
     SVec ang;

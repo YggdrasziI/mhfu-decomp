@@ -8,21 +8,12 @@
  * through $t9.
  */
 
-struct V {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10(void *owner);
-};
+#include "unk_nodes.h"
 
-struct Owner {
-    char pad[0x24];
-    V *obj;
-};
+extern "C" void func_09C56DC0_game_sub(Unk09D19760_19BC0 *p);
 
-extern "C" void func_09C56DC0_game_sub(Owner *p);
-
-void func_09C56DC0_game_sub(Owner *p) {
-    V *o = p->obj;
+void func_09C56DC0_game_sub(Unk09D19760_19BC0 *p) {
+    Unk09D19760_19030_0 *o = p->unk24;
     if (o != 0) {
         o->vfunc_10(p);
     }

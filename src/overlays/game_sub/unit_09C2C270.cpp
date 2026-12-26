@@ -23,40 +23,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
-
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C();
-    virtual void vfunc_70();
-    virtual void vfunc_74();
-    virtual void vfunc_78();
-    virtual s32 vfunc_7C();
-};
 
 #define OB(o, off) (((u8 *)(o))[off])
 
@@ -171,7 +137,7 @@ void func_09C2C270_game_sub(Unk09D19760 *a0, Rec *rec, UnkObj_A *src, UnkObj_A *
     fp = 0;
     if (k == 0) {
         fp = obj;
-        if ((u8)((Obj *)obj)->vfunc_7C() == 1) {
+        if ((u8)((Unk088CE05C *)obj)->vfunc_7C() == 1) {
             func_09C58B48_game_sub(obj, 0, h);
             func_09C7B588_game_sub(obj, id, 6, 1, h, 1, 1.0f);
             return;

@@ -71,7 +71,7 @@ struct Unk089BAF3C : public Unk088CE05C {
     /* func_09AA97D8_lobby_task */ virtual void vfunc_3C();
     /* func_09AA9370_lobby_task */ virtual void vfunc_40();
     /* func_09AA9910_lobby_task */ virtual void vfunc_50();
-    /* func_09AAED10_lobby_task */ virtual void vfunc_6C(unsigned short a1, unsigned char a2, int a3);
+    /* func_09AAED10_lobby_task */ virtual void vfunc_6C(unsigned short a1, unsigned short a2, int a3);
     /* func_09AA9FE0_lobby_task */ virtual void vfunc_74();
 };
 

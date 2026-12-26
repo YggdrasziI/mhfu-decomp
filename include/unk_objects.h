@@ -201,7 +201,7 @@ struct Unk09A652A0 : public Unk088CE05C {
     /* func_09A97138_game_task */ virtual void vfunc_50();
     /* func_09A70930_game_task */ virtual void vfunc_54(unsigned char type, int flags, void *arg, unsigned char arg4);
     /* func_09A719B0_game_task */ virtual void vfunc_58(char *pkt, int idx);
-    /* func_09A67530_game_task */ virtual void vfunc_6C(unsigned short a1, unsigned char a2, int a3);
+    /* func_09A67530_game_task */ virtual void vfunc_6C(unsigned short a1, unsigned short a2, int a3);
     /* func_09BA6888_game_task */ virtual unsigned char vfunc_70();
     /* func_09A932C0_game_task */ virtual void vfunc_78();
     /* func_09C45100_game_sub */ virtual void vfunc_74();

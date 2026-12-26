@@ -17,14 +17,7 @@
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
-typedef float f32;
-
-typedef unsigned int u32;
-struct Obj {
-    virtual void v08(s32);
-};
 
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
@@ -53,9 +46,7 @@ extern void func_09A7D3C0_lobby_task(Unk09B23690 *);
 }
 
 static inline void destroy(Unk08A62C5C *g, char *p) {
-    if (p != 0) {
-        ((Obj *)p)->v08(1);
-    }
+    delete ((Unk088CE05C *)p);
     func_08859C40(&g->unk80000, p);
 }
 

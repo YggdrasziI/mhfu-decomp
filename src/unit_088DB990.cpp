@@ -11,42 +11,19 @@
  *
  * C++: bool conversion and virtual call.
  */
+#include "unk_objects.h"
 #include "unk_models.h"
 #include "unk_player.h"
 #include "unk_game.h"
 
-typedef signed char s8;
 typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 
-struct Obj {
-    virtual ~Obj();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-};
-
-#define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
-#define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
+#define NEXT(o) (*(Unk09A652A0 **)((char *) (o) + 0x1C4))
+#define PREV(o) (*(Unk09A652A0 **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
-#define HEAD(g, k) (((Obj **) (g)->unk80028)[k])
-#define TAIL(g, k) (((Obj **) (g)->unk80064)[k])
+#define HEAD(g, k) (((Unk09A652A0 **) (g)->unk80028)[k])
+#define TAIL(g, k) (((Unk09A652A0 **) (g)->unk80064)[k])
 #define COUNT(g) ((g)->unk800A0)
 
 extern "C" {
@@ -54,11 +31,11 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C5C *D_08A62C5C;
 
-extern void func_08859C40(void *, Obj *);
-extern void func_08868498(Unk08A62C5C *, Obj *);
-extern void func_08868680(Unk08A62C5C *, Obj *);
-extern void func_088DB49C(Unk09A4F0C4 *, Obj *);
-extern Obj *func_088DB608(Unk09A4F0C4 *, s32);
+extern void func_08859C40(void *, Unk09A652A0 *);
+extern void func_08868498(Unk08A62C5C *, Unk09A652A0 *);
+extern void func_08868680(Unk08A62C5C *, Unk09A652A0 *);
+extern void func_088DB49C(Unk09A4F0C4 *, Unk09A652A0 *);
+extern Unk09A652A0 *func_088DB608(Unk09A4F0C4 *, s32);
 
 void func_088DB990(Unk09A4F0C4 *arg0) {
     s32 i;
@@ -70,9 +47,9 @@ void func_088DB990(Unk09A4F0C4 *arg0) {
     }
 }
 
-static inline void unlink(Unk08A62C5C *g, Obj *obj) {
-    Obj *next = NEXT(obj);
-    Obj *prev = PREV(obj);
+static inline void unlink(Unk08A62C5C *g, Unk09A652A0 *obj) {
+    Unk09A652A0 *next = NEXT(obj);
+    Unk09A652A0 *prev = PREV(obj);
 
     if (next == 0 && prev == 0) {
         if (HEAD(g, LIST(obj)) != obj) {
@@ -100,7 +77,7 @@ static inline void unlink(Unk08A62C5C *g, Obj *obj) {
 }
 
 void func_088DBA0C(Unk09A4F0C4 *arg0, s32 arg1) {
-    Obj *obj = (Obj *)arg0->unkC[arg1];
+    Unk09A652A0 *obj = (Unk09A652A0 *)arg0->unkC[arg1];
     Unk08A62C5C *g;
 
     func_088DB49C(arg0, obj);

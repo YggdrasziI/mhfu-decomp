@@ -5,30 +5,27 @@
 /* Removes object `arg1` of the group: takes it out of its list of D_08A62C5C,
  * destroys it and frees it (as func_088DC8DC, src/unit_088DC8DC.cpp). */
 
+#include "unk_objects.h"
 #include "unk_shop.h"
 #include "unk_models.h"
 
 typedef int s32;
 
-struct Obj {
-    virtual void v08(s32);
-};
-
-#define NEXT(o) (*(Obj **)((char *)(o) + 0x1C4))
-#define PREV(o) (*(Obj **)((char *)(o) + 0x1C8))
+#define NEXT(o) (*(UnkObj_A **)((char *)(o) + 0x1C4))
+#define PREV(o) (*(UnkObj_A **)((char *)(o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *)(o) + 0x1C0))
 
 extern "C" {
 
 extern Unk08A62C5C *D_08A62C5C;
 
-extern void func_08859C40(void *, Obj *);
-extern void func_08868968(Unk08A62C5C *, Obj *);
-extern void func_09ADB388_lobby_task(Unk09B23A98 *, Obj *);
+extern void func_08859C40(void *, UnkObj_A *);
+extern void func_08868968(Unk08A62C5C *, UnkObj_A *);
+extern void func_09ADB388_lobby_task(Unk09B23A98 *, UnkObj_A *);
 
-static inline void unlink(Unk08A62C5C *g, Obj *obj) {
-    Obj *next = NEXT(obj);
-    Obj *prev = PREV(obj);
+static inline void unlink(Unk08A62C5C *g, UnkObj_A *obj) {
+    UnkObj_A *next = NEXT(obj);
+    UnkObj_A *prev = PREV(obj);
 
     if (next == 0 && prev == 0) {
         if (((void **)&g->unk80028)[LIST(obj)] != obj) {
@@ -56,19 +53,17 @@ static inline void unlink(Unk08A62C5C *g, Obj *obj) {
 }
 
 void func_09ADC100_lobby_task(Unk09B23A98 *arg0, s32 arg1) {
-    Obj *obj;
+    UnkObj_A *obj;
     Unk08A62C5C *g;
 
     if (arg0->unk5C > 0) {
-        obj = (Obj *)arg0->unkC[arg1];
+        obj = (UnkObj_A *)arg0->unkC[arg1];
         if (obj != 0) {
             func_08868968(D_08A62C5C, obj);
             func_09ADB388_lobby_task(arg0, obj);
             unlink(D_08A62C5C, obj);
             g = D_08A62C5C;
-            if (obj != 0) {
-                obj->v08(1);
-            }
+            delete obj;
             func_08859C40((char *)&g->unk80000, obj);
         }
     }

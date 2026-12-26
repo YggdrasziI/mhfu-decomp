@@ -17,7 +17,7 @@ extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08865F8C(UnkObj_A *, s32, s32, s32, s32, char *, s32, s32, s32);
 extern void func_09A6F4C0_game_task(UnkObj_A *, s32, s16, s16);
 extern void func_08865A64(UnkObj_A *, u32);
-extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 void func_09A8F138_game_task(Unk09A652A0 *p);
 }

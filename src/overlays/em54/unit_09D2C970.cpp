@@ -18,17 +18,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
-
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual u8 vfunc_58(); virtual u8 vfunc_5C();
-};
 
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0;
@@ -217,7 +207,7 @@ void func_09D2C970_em54(char *p) {
                 func_09D2E2E0_em54(p, 0x1C);
                 func_09C79370(1.0f, p, 5, 3);
             }
-            if (((Obj *)p)->vfunc_58() == 1 && func_08864348((UnkObj_A_80 *)(p + 0x80), 0, 186.0f)) {
+            if (((Unk09AC46B0 *)p)->vfunc_58() == 1 && func_08864348((UnkObj_A_80 *)(p + 0x80), 0, 186.0f)) {
                 func_09C9BAF0(SCALE(p), p, 0x10);
                 func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)(p + 0x200), 4);
             }
@@ -226,7 +216,7 @@ void func_09D2C970_em54(char *p) {
                 func_09D2E2E0_em54(p, 0x1C);
                 func_09C79370(1.0f, p, 5, 3);
             }
-            if (((Obj *)p)->vfunc_5C() == 1 && func_08864348((UnkObj_A_80 *)(p + 0x80), 0, 186.0f)) {
+            if (((Unk09AC46B0 *)p)->vfunc_5C() == 1 && func_08864348((UnkObj_A_80 *)(p + 0x80), 0, 186.0f)) {
                 func_09C9BAF0(SCALE(p), p, 0x10);
                 func_09B63C58(D_09C18FD0, (UnkObj_A *)p, (Vec *)(p + 0x200), 4);
             }

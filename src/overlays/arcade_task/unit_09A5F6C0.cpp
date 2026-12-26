@@ -1,6 +1,7 @@
 /* unit_09A5F6C0: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A5F6C0_arcade_task.
  */
+#include "unk_objects.h"
 #include "unk_village.h"
 #include "unk_queue.h"
 #include "unk_task.h"
@@ -14,7 +15,6 @@
 /* Loading step: one resource per state, then picks the next step. */
 
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -23,21 +23,6 @@ struct C;
 typedef void (Unk089BAB98::*PMF)();
 
 /* Placeholder class: only the fields used here. */
-
-struct Obj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual s32 v20(s32);
-    virtual void v24(s32, s32, s32);
-    char pad04[0x1F0];
-    s32 w1F4;
-    char pad1F8[0x41C];
-    s32 w614;
-};
 
 extern "C" {
 extern u16 D_09A6E518_arcade_task[];
@@ -62,7 +47,7 @@ extern void func_088865B0(Unk08A62D94 *, s32);
 extern s32 func_08898694(Unk09A0B540 *, s32, s32);
 extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern void func_088B97A0(Unk089CC434 *);
-extern Obj *func_088DB608(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DB608(Unk09A4F0C4 *, s32);
 extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
 extern s32 func_088DDF10(Unk09A4F0D0 *, s32);
@@ -97,11 +82,11 @@ void Unk089BAD98::func_09A5F6C0_arcade_task() {
         break;
     case 2:
         if ((u8)func_088DBBBC(D_09A4F0C4, 5) == 1) {
-            Obj *o = func_088DB608(D_09A4F0C4, 5);
+            Unk088CE05C *o = func_088DB608(D_09A4F0C4, 5);
 
-            o->w614 &= ~0x400;
-            o->w1F4 = 0x800;
-            o->v24(0x2B9, o->v20(0x2B9), -1);
+            o->unk614 &= ~0x400;
+            o->unk1F4 = 0x800;
+            o->vfunc_24(0x2B9, o->vfunc_20(0x2B9), -1);
             D_089CC434->vfunc_34(0x23, (void *)func_08898694(D_09A0B540, 0xF, 0x51500), -1, 0, 0, 1);
             this->unk8C++;
         }

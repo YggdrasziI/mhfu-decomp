@@ -6,6 +6,7 @@
  * two: the original sets no $a1 before this call (it holds a leftover of an
  * earlier call or of the switch), and every two-argument form adds code.
  */
+#include "unk_objects.h"
 #include "unk_queue.h"
 #include "unk_task.h"
 #include "unk_parts.h"
@@ -36,29 +37,6 @@ typedef unsigned short u16;
 typedef float f32;
 
 typedef void (Unk089BAB98::*PMF)();
-
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54(s32, s32, void *, s32);
-};
 
 struct Rec10 {
     f32 x;
@@ -141,7 +119,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
     Unk09A4F06C *scene;
     s32 n;
     s32 i;
-    VObj *e;
+    Unk088CE05C *e;
 
     switch (this->unk34) {
     case 0:
@@ -279,7 +257,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
             this->unk24 = r->y;
             this->unk28 = r->z;
             this->unk2C = r->w;
-            e = (VObj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             e->vfunc_54(3, 0, &this->unk1C, 0);
             func_088DB068(D_09A4F0C4);
             func_088DB338(D_09A4F0C4);
@@ -332,7 +310,7 @@ void Unk09A44C5C::func_09A5F768_game_task() {
         if (j < D_09A0B544->unkBBC.unk1) do {
             if ((s32)((D_09A1DAEC->unk172 & (1 << (u8)j)) != 0) != 0) {
                 cnt++;
-            } else if ((e = (VObj *)func_088DCEBC(D_09A4F0C4, j)) != 0) {
+            } else if ((e = func_088DCEBC(D_09A4F0C4, j)) != 0) {
                 if (*(u16 *)((char *)e + 0x1E6) == D_089CC438->unk28) {
                     cnt++;
                 } else if ((s32)((*(u32 *)((char *)e + 0x111C) & 2) != 0) != 0) {

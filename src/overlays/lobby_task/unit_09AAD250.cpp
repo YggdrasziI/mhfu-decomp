@@ -1,6 +1,7 @@
 /* unit_09AAD250: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09AAD250_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_task.h"
 #include "unk_lobby_parts.h"
 #include "unk_box.h"
@@ -29,17 +30,6 @@ typedef struct Spot {
     /* 0x14 */ u16 angle;
     /* 0x16 */ u16 arg;
 } Spot;
-
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24();
-    virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34();
-    virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44();
-    virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54();
-    virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C(s32, s32, s32);
-};
 
 extern "C" {
 
@@ -95,7 +85,7 @@ extern u8 func_09A7BFA8_lobby_task(Unk09B22D70 *);
 extern s32 func_09A7C408_lobby_task(Unk09B22D70 *);
 extern void func_09A95790_lobby_task(Unk09B22D70 *, char *);
 extern u8 func_09AA97E0_lobby_task(char *);
-extern void func_09AAEE70_lobby_task(char *, s32, s32, s32);
+extern void func_09AAEE70_lobby_task(char *, unsigned short, unsigned short, s32);
 extern void func_09AAF0B0_lobby_task(char *, s32, s32, s32);
 extern void func_09AAF7E0_lobby_task(char *, Vec *, s32);
 extern void func_09AAF870_lobby_task(char *, Vec *, s32, s32);
@@ -204,7 +194,7 @@ void func_09AAD250_lobby_task(char *p) {
             if (*(u16 *)(p + 0x1E6) == D_089CC438->unk28) {
                 *(u16 *)(p + 0x320) = func_088D71F0(p);
             }
-            ((Obj *)p)->vfunc_6C(0, 1, 0);
+            ((Unk088CE05C *)p)->vfunc_6C(0, 1, 0);
         }
         break;
     case 5:
@@ -218,7 +208,7 @@ void func_09AAD250_lobby_task(char *p) {
             if (d >= 0x6000 && d <= 0xA000) {
                 func_09AAEE70_lobby_task(p, 0, 3, 0);
             } else {
-                ((Obj *)p)->vfunc_6C(0, 2, 0);
+                ((Unk088CE05C *)p)->vfunc_6C(0, 2, 0);
             }
         }
         break;
@@ -481,7 +471,7 @@ void func_09AAD250_lobby_task(char *p) {
             if (func_09C29548(D_09CFBBF0, s->arg) != 0) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
                 D_09CFBBF0->unk0 = SPOT(p)->arg;
-                ((Obj *)p)->vfunc_6C(8, 1, 0);
+                ((Unk088CE05C *)p)->vfunc_6C(8, 1, 0);
             }
             break;
         case 17:
@@ -515,13 +505,13 @@ void func_09AAD250_lobby_task(char *p) {
                 D_09B22D70_lobby_task->unk0 = 0x36;
                 D_09B22D70_lobby_task->unk8 = 1;
                 D_09CFBBF0->unk0 = SPOT(p)->arg;
-                ((Obj *)p)->vfunc_6C(8, 8, 0);
+                ((Unk088CE05C *)p)->vfunc_6C(8, 8, 0);
             }
             break;
         case 21:
             D_09B22D70_lobby_task->unk0 = 0x36;
             D_09B22D70_lobby_task->unk8 = 1;
-            ((Obj *)p)->vfunc_6C(8, 0x18, 0);
+            ((Unk088CE05C *)p)->vfunc_6C(8, 0x18, 0);
             break;
         }
     } else {

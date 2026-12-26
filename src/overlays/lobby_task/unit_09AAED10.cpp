@@ -24,7 +24,7 @@ extern s32 func_09AB07D8_lobby_task(UnkObj_A *);
 extern void func_09AB07E8_lobby_task(UnkObj_A *, char *, s32);
 }
 
-void Unk089BAF3C::vfunc_6C(unsigned short a1, unsigned char a2, int a3) {
+void Unk089BAF3C::vfunc_6C(unsigned short a1, unsigned short a2, int a3) {
     this->unk460 = this->unk298;
     this->unk461 = this->unk299;
     this->unk298 = a1;

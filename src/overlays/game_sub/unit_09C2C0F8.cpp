@@ -14,42 +14,32 @@
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef unsigned int u32;
-typedef unsigned char u8;
-
-struct Node {
-    virtual ~Node();
-    Node *next;
-    Node *prev;
-    char pad[0x48 - 0xC];
-    u32 flags;
-};
 
 extern "C" {
 
-extern void func_08859C40(void *, Node *);
+extern void func_08859C40(void *, Unk09D19760_19030_0 *);
 extern void func_09C56DA8_game_sub(char *);
 
-#define HEAD (*(Node **)&p->unk19030.unk0)
+#define HEAD (*(Unk09D19760_19030_0 **)&p->unk19030.unk0)
 #define COUNT (p->unk19030.unk4)
 
 void func_09C2C0F8_game_sub(Unk09D19760 *p) {
-    Node *node;
-    Node *next;
-    Node *prev;
+    Unk09D19760_19030_0 *node;
+    Unk09D19760_19030_0 *next;
+    Unk09D19760_19030_0 *prev;
     s32 i;
     char *q;
 
     node = HEAD;
     if (node != 0) while (node != 0) {
-        next = node->next;
-        if ((s32)((node->flags & 4) != 0) != 0) {
+        next = node->unk4;
+        if ((s32)((node->unk48 & 4) != 0) != 0) {
             goto next_node;
         }
-        if ((s32)((node->flags & 1) != 0) != 1) {
+        if ((s32)((node->unk48 & 1) != 0) != 1) {
             goto next_node;
         }
-        prev = node->prev;
+        prev = node->unk8;
         if (next == 0 && prev == 0) {
             if (HEAD != node) {
                 goto del;
@@ -58,17 +48,17 @@ void func_09C2C0F8_game_sub(Unk09D19760 *p) {
         }
         if (next != 0) {
             if (prev != 0) {
-                next->prev = prev;
+                next->unk8 = prev;
             } else {
                 HEAD = next;
-                next->prev = 0;
+                next->unk8 = 0;
             }
         }
         if (prev != 0) {
             if (next != 0) {
-                prev->next = next;
+                prev->unk4 = next;
             } else {
-                prev->next = 0;
+                prev->unk4 = 0;
             }
         }
         COUNT--;

@@ -13,7 +13,7 @@ extern "C" {
 extern s32 func_09A8AF58_game_task(Unk09A652A0 *);
 extern s32 func_09A8B000_game_task(UnkObj_A *);
 extern void func_09A8BB90_game_task(Unk09A652A0 *);
-extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 void func_09BB0568_game_task(Unk09A652A0 *o, s32 mode);
 }
 

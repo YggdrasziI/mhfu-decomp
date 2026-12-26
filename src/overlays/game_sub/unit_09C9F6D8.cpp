@@ -346,7 +346,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
                     vec_copy(&save, &this->unk10);
                     this->unk10.y = this->unkC->unk2CC;
                     this->unk464 = this->unkC->unk1F4;
-                    if (this->unk10.y < this->unkC->unk200.y - 1000.0f || !(u8)pl->vfunc_60()) {
+                    if (this->unk10.y < this->unkC->unk200.y - 1000.0f || pl->vfunc_60() == 0) {
                         this->unk40 = 1;
                     } else {
                         func_09B63C58(D_09C18FD0, this->unkC, &this->unk10, 3);
@@ -363,7 +363,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
                 }
                 break;
             case 1:
-                if (!(u8)pl->vfunc_58()) {
+                if (pl->vfunc_58() == 0) {
                     return;
                 }
                 switch (this->unkC->unk324) {
@@ -437,7 +437,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
             switch (this->unk29) {
             case 0:
             top:
-                if (!(u8)pl->vfunc_5C()) {
+                if (pl->vfunc_5C() == 0) {
                     return;
                 }
                 switch (this->unkC->unk324) {
@@ -450,7 +450,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
                 case 0x42D:
                     return;
                 }
-                if (!(u8)pl->vfunc_60()) {
+                if (pl->vfunc_60() == 0) {
                     break;
                 }
                 this->unk29++;

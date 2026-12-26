@@ -1,6 +1,7 @@
 /* unit_09B83E80: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B83E80_game_task.
  */
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_monsters.h"
 #include "unk_player.h"
@@ -11,35 +12,9 @@
 #pragma optimize_for_size off
 
 typedef signed int s32;
-typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
 typedef float f32;
-
-struct VObj {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual void v54(s32, s32, Unk089BD4B0 *, s32);
-};
 
 extern "C" {
 
@@ -108,8 +83,8 @@ u8 Unk089BD4B0::func_09B83E80_game_task() {
         if (this->unk16 != 0) {
             r = 1;
             if (this->unk76 == 0) {
-                VObj *q = (VObj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-                q->v54(9, 0, this, 0);
+                Unk088CE05C *q = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+                q->vfunc_54(9, 0, this, 0);
             }
         } else {
             for (i = 0; i < 20; i++) {

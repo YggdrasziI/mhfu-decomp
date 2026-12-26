@@ -10,29 +10,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual u8 v54();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BD7B4::*PMF)();
 
 #define U16(p, k) (*(u16 *)((char *)(p) + (k)))
 #define F32(p, k) (*(f32 *)((char *)(p) + (k)))
@@ -83,7 +61,7 @@ void Unk089BD7B4::vfunc_24() {
             if (AT(214.0f) != 0) {
                 this->unk14 = 0;
             } else if (AT(176.0f) != 0) {
-                if (((C *)e)->v54() == 1) {
+                if (((Unk09AC46B0 *)e)->vfunc_54() == 1) {
                     this->unk14 = 0;
                 } else {
                     this->unk26 = 0x17;
@@ -106,7 +84,7 @@ void Unk089BD7B4::vfunc_24() {
             this->unk1D = 0x14;
         } else if (U16(e, 0x324) != 0x419 || this->unk14 == 0) {
             this->unk14 = 0;
-            set_pm(this, (PMF)&C::v28);
+            set_pm(this, &Unk089BD7B4::vfunc_28);
         }
         return;
     case 0x24:
@@ -125,14 +103,14 @@ void Unk089BD7B4::vfunc_24() {
             this->unk1D = 0x1A;
         } else if (U16(e, 0x324) != 0x442 || this->unk14 == 0) {
             this->unk14 = 0;
-            set_pm(this, (PMF)&C::v28);
+            set_pm(this, &Unk089BD7B4::vfunc_28);
         }
         return;
     case 0x2A:
         this->unk1D = 0xA;
         if (F32(e, 0x204) <= F32(e, 0x2CC) || U16(e, 0x324) != this->unkC2 || this->unk14 == 0) {
             this->unk14 = 0;
-            set_pm(this, (PMF)&C::v28);
+            set_pm(this, &Unk089BD7B4::vfunc_28);
         }
         return;
     case 0x31:
@@ -149,7 +127,7 @@ void Unk089BD7B4::vfunc_24() {
     }
     if (U16(e, 0x324) != this->unkC2 || this->unk14 == 0) {
         this->unk14 = 0;
-        set_pm(this, (PMF)&C::v28);
+        set_pm(this, &Unk089BD7B4::vfunc_28);
     }
 }
 

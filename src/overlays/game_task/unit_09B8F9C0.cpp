@@ -13,29 +13,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual u8 v54();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BD7B4::*PMF)();
 
 #define U16(p, k) (*(u16 *)((char *)(p) + (k)))
 #define S16(p, k) (*(s16 *)((char *)(p) + (k)))
@@ -82,7 +60,7 @@ void Unk089BD7B4::vfunc_20() {
     e = get_entry(D_09C121B0_game_task, this->unk15);
     this->func_09B67638_game_task(0x20);
     this->func_09B674C0_game_task((UnkObj_A *)e, this->unkD, D_09C08648_game_task);
-    if (((C *)e)->v54() == 1) {
+    if (((Unk09AC46B0 *)e)->vfunc_54() == 1) {
         this->unk1E >>= 1;
     }
     this->unk34 = D_09C080F0_game_task[this->unk26];
@@ -102,8 +80,8 @@ void Unk089BD7B4::vfunc_20() {
         }
     }
     this->func_09B671B8_game_task();
-    ((C *)this)->v24();
-    set_pm(this, (PMF)&C::v24);
+    this->vfunc_24();
+    set_pm(this, &Unk089BD7B4::vfunc_24);
 }
 
 }

@@ -18,6 +18,7 @@
  *
  * C++: bool conversions and virtual calls.
  */
+#include "unk_objects.h"
 #include "unk_models.h"
 #include "unk_files.h"
 #include "unk_player.h"
@@ -26,38 +27,15 @@
 
 #pragma exceptions off
 
-typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
-typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 
-struct Obj {
-    virtual void vfunc_08(s32);
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-};
-
-#define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
-#define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
+#define NEXT(o) (*(Unk088CE05C **)((char *) (o) + 0x1C4))
+#define PREV(o) (*(Unk088CE05C **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
-#define HEAD(g, k) (*(Obj **) &(g)->unk80028[k])
-#define TAIL(g, k) (*(Obj **) &(g)->unk80064[k])
+#define HEAD(g, k) (*(Unk088CE05C **) &(g)->unk80028[k])
+#define TAIL(g, k) (*(Unk088CE05C **) &(g)->unk80064[k])
 #define COUNT(g) ((g)->unk800A0)
 
 extern "C" {
@@ -67,22 +45,22 @@ extern Unk08A62C5C *D_08A62C5C;
 extern Unk09A4F0D0 *D_09A4F0D0;
 
 extern int memset(void *, s32, s32);
-extern Obj *func_08859B44(void *, s32, s32);
-extern void func_08859C40(void *, Obj *);
+extern Unk088CE05C *func_08859B44(void *, s32, s32);
+extern void func_08859C40(void *, Unk088CE05C *);
 extern s32 func_088DB5D8(Unk09A4F0C4 *);
-extern s32 func_08867EC8(Unk08A62C5C *, Obj *, u8);
-extern s32 func_08868234(Unk08A62C5C *, Obj *, u8);
-extern void func_08868498(Unk08A62C5C *, Obj *);
-extern void func_08868680(Unk08A62C5C *, Obj *);
-extern void func_088CEAB8(Obj *);
-extern void func_088D3A84(Obj *);
-extern void func_088DB488(Unk09A4F0C4 *, Obj *, s32);
+extern s32 func_08867EC8(Unk08A62C5C *, Unk088CE05C *, u8);
+extern s32 func_08868234(Unk08A62C5C *, Unk088CE05C *, u8);
+extern void func_08868498(Unk08A62C5C *, Unk09A652A0 *);
+extern void func_08868680(Unk08A62C5C *, Unk09A652A0 *);
+extern void func_088CEAB8(Unk088CE05C *);
+extern void func_088D3A84(Unk088CE05C *);
+extern void func_088DB488(Unk09A4F0C4 *, Unk088CE05C *, s32);
 extern void func_088DB49C(Unk09A4F0C4 *, s32);
 
 #define CREATE(var, size, T) \
     { \
         Unk08A62C5C *g = D_08A62C5C; \
-        Obj *tmp = func_08859B44(&g->unk80000, size, 0x10); \
+        Unk088CE05C *tmp = func_08859B44(&g->unk80000, size, 0x10); \
         T *v; \
         T *r; \
         if (tmp != 0) { \
@@ -95,7 +73,7 @@ extern void func_088DB49C(Unk09A4F0C4 *, s32);
         } else { \
             r = 0; \
         } \
-        var = (Obj *)r; \
+        var = (Unk088CE05C *)r; \
     }
 
 static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
@@ -105,8 +83,8 @@ static inline s32 entry_value(Unk09A4F0D0 *tbl, s32 i) {
     return 0;
 }
 
-Obj *func_088DB608(Unk09A4F0C4 *arg0, s32 arg1) {
-    Obj *obj;
+Unk088CE05C *func_088DB608(Unk09A4F0C4 *arg0, s32 arg1) {
+    Unk088CE05C *obj;
     s32 flags;
     s32 v;
     Unk08A62C5C *g;

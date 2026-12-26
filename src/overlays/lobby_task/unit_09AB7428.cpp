@@ -16,14 +16,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct Node {
-    virtual void v08();
-    virtual void v0C(Mtx *, Mtx *, f32, f32, f32);
-    char pad4[0x14C];
-    Mtx mtx;        /* 0x150 */
-    char pad190[0xC0];
-};
-
 static inline void mtx_identity(Mtx *dst) {
     asm {
         vmidt.q E000
@@ -112,118 +104,118 @@ void func_09AB7428_lobby_task(char *o) {
     Vec pos;
     Mtx m;
     char *mdl;
-    Node *n;
+    UnkObj_A_80_110 *n;
     s32 j;
     s32 i;
     u8 *e;
     f32 x, y, z;
 
     mdl = model(o);
-    n = *(Node **)(mdl + 0x110);
+    n = *(UnkObj_A_80_110 **)(mdl + 0x110);
     mtx_identity(&m);
     switch (*(u8 *)(o + 0x10F1)) {
     case 0:
-        n[0].mtx.m[13] += 15.0f;
-        n[1].mtx.m[13] += 15.0f;
-        n[2].mtx.m[13] += 15.0f;
+        n[0].unk150[0].unk0[13] += 15.0f;
+        n[1].unk150[0].unk0[13] += 15.0f;
+        n[2].unk150[0].unk0[13] += 15.0f;
         break;
     case 1:
-        vec3_set(n[1].mtx.m + 12, 0.0f, 0.0f, 0.0f);
-        vec3_set(n[1].mtx.m + 12, 0.0f, -32.300003f, -5.499998f);
-        vec3_set(n[1].mtx.m + 12, 0.0f, -42.699986f, 3.499999f);
-        n->v0C(&m, &m, 1.0f, 1.0f, 1.0f);
+        vec3_set(n[1].unk150[0].unk0 + 12, 0.0f, 0.0f, 0.0f);
+        vec3_set(n[1].unk150[0].unk0 + 12, 0.0f, -32.300003f, -5.499998f);
+        vec3_set(n[1].unk150[0].unk0 + 12, 0.0f, -42.699986f, 3.499999f);
+        n->vfunc_0C(m.m, m.m, 1.0f, 1.0f, 1.0f);
         func_088D2E18(o, mdl, (Mtx *)((char *)n + 0x7C0), (Mtx *)((char *)n + 0x320));
-        n->v0C(&m, &m, 1.0f, 1.0f, 1.0f);
+        n->vfunc_0C(m.m, m.m, 1.0f, 1.0f, 1.0f);
         break;
     case 2:
-        mtx_euler(&n[4].mtx, 0.0f, 0.0f, -0.34906587f);
-        mtx_euler(&n[5].mtx, 0.0f, 0.0f, -1.2217306f);
-        mtx_euler(&n[6].mtx, 0.0f, 0.0f, 0.34906587f);
-        mtx_euler(&n[7].mtx, 0.0f, 0.0f, 1.2217306f);
+        mtx_euler((Mtx *)n[4].unk150[0].unk0, 0.0f, 0.0f, -0.34906587f);
+        mtx_euler((Mtx *)n[5].unk150[0].unk0, 0.0f, 0.0f, -1.2217306f);
+        mtx_euler((Mtx *)n[6].unk150[0].unk0, 0.0f, 0.0f, 0.34906587f);
+        mtx_euler((Mtx *)n[7].unk150[0].unk0, 0.0f, 0.0f, 1.2217306f);
         for (i = 1; i < 10; i++) {
             z = D_09B08520_lobby_task[i].z;
             y = D_09B08520_lobby_task[i].y;
             x = D_09B08520_lobby_task[i].x;
-            n[i].mtx.m[12] = x;
-            n[i].mtx.m[13] = y;
-            n[i].mtx.m[14] = z;
+            n[i].unk150[0].unk0[12] = x;
+            n[i].unk150[0].unk0[13] = y;
+            n[i].unk150[0].unk0[14] = z;
         }
         break;
     case 3:
-        mtx_euler(&n[1].mtx, 0.0f, 0.0f, 0.0f);
-        mtx_euler(&n[2].mtx, 0.0f, 0.0f, -0.34906587f);
-        mtx_euler(&n[3].mtx, 1.5707964f, 0.0f, -1.2217306f);
-        mtx_euler(&n[6].mtx, 0.0f, 0.0f, 0.34906587f);
-        mtx_euler(&n[7].mtx, 1.5707964f, 0.0f, 1.2217306f);
+        mtx_euler((Mtx *)n[1].unk150[0].unk0, 0.0f, 0.0f, 0.0f);
+        mtx_euler((Mtx *)n[2].unk150[0].unk0, 0.0f, 0.0f, -0.34906587f);
+        mtx_euler((Mtx *)n[3].unk150[0].unk0, 1.5707964f, 0.0f, -1.2217306f);
+        mtx_euler((Mtx *)n[6].unk150[0].unk0, 0.0f, 0.0f, 0.34906587f);
+        mtx_euler((Mtx *)n[7].unk150[0].unk0, 1.5707964f, 0.0f, 1.2217306f);
         for (j = 1; j < 10; j++) {
             z = D_09B08480_lobby_task[j].z;
             y = D_09B08480_lobby_task[j].y;
             x = D_09B08480_lobby_task[j].x;
-            n[j].mtx.m[12] = x;
-            n[j].mtx.m[13] = y;
-            n[j].mtx.m[14] = z;
+            n[j].unk150[0].unk0[12] = x;
+            n[j].unk150[0].unk0[13] = y;
+            n[j].unk150[0].unk0[14] = z;
         }
         break;
     case 4:
         z = D_09B08420_lobby_task[0].z;
         y = D_09B08420_lobby_task[0].y;
         x = D_09B08420_lobby_task[0].x;
-        n[1].mtx.m[12] = x;
-        n[1].mtx.m[13] = y;
-        n[1].mtx.m[14] = z;
+        n[1].unk150[0].unk0[12] = x;
+        n[1].unk150[0].unk0[13] = y;
+        n[1].unk150[0].unk0[14] = z;
         z = D_09B08420_lobby_task[1].z;
         y = D_09B08420_lobby_task[1].y;
         x = D_09B08420_lobby_task[1].x;
-        n[2].mtx.m[12] = x;
-        n[2].mtx.m[13] = y;
-        n[2].mtx.m[14] = z;
+        n[2].unk150[0].unk0[12] = x;
+        n[2].unk150[0].unk0[13] = y;
+        n[2].unk150[0].unk0[14] = z;
         z = D_09B08420_lobby_task[2].z;
         y = D_09B08420_lobby_task[2].y;
         x = D_09B08420_lobby_task[2].x;
-        n[3].mtx.m[12] = x;
-        n[3].mtx.m[13] = y;
-        n[3].mtx.m[14] = z;
+        n[3].unk150[0].unk0[12] = x;
+        n[3].unk150[0].unk0[13] = y;
+        n[3].unk150[0].unk0[14] = z;
         z = D_09B08420_lobby_task[3].z;
         y = D_09B08420_lobby_task[3].y;
         x = D_09B08420_lobby_task[3].x;
-        n[4].mtx.m[12] = x;
-        n[4].mtx.m[13] = y;
-        n[4].mtx.m[14] = z;
+        n[4].unk150[0].unk0[12] = x;
+        n[4].unk150[0].unk0[13] = y;
+        n[4].unk150[0].unk0[14] = z;
         z = D_09B08420_lobby_task[4].z;
         y = D_09B08420_lobby_task[4].y;
         x = D_09B08420_lobby_task[4].x;
-        n[5].mtx.m[12] = x;
-        n[5].mtx.m[13] = y;
-        n[5].mtx.m[14] = z;
+        n[5].unk150[0].unk0[12] = x;
+        n[5].unk150[0].unk0[13] = y;
+        n[5].unk150[0].unk0[14] = z;
         z = D_09B08420_lobby_task[5].z;
         y = D_09B08420_lobby_task[5].y;
         x = D_09B08420_lobby_task[5].x;
-        n[6].mtx.m[12] = x;
-        n[6].mtx.m[13] = y;
-        n[6].mtx.m[14] = z;
+        n[6].unk150[0].unk0[12] = x;
+        n[6].unk150[0].unk0[13] = y;
+        n[6].unk150[0].unk0[14] = z;
         break;
     case 5:
     case 6:
         switch (*(u8 *)(o + 0x10F2)) {
         case 0:
-            pos.x = n[3].mtx.m[12];
-            pos.y = n[3].mtx.m[13];
-            pos.z = n[3].mtx.m[14];
-            mtx_identity(&n[3].mtx);
-            n[3].mtx.m[0] = 2.6f;
-            n[3].mtx.m[5] = 1.0f;
-            n[3].mtx.m[10] = 2.5f;
-            vec3_set(n[3].mtx.m + 12, pos.x, pos.y, pos.z);
+            pos.x = n[3].unk150[0].unk0[12];
+            pos.y = n[3].unk150[0].unk0[13];
+            pos.z = n[3].unk150[0].unk0[14];
+            mtx_identity((Mtx *)n[3].unk150[0].unk0);
+            n[3].unk150[0].unk0[0] = 2.6f;
+            n[3].unk150[0].unk0[5] = 1.0f;
+            n[3].unk150[0].unk0[10] = 2.5f;
+            vec3_set(n[3].unk150[0].unk0 + 12, pos.x, pos.y, pos.z);
             break;
         case 1:
             e = *(u8 **)(o + 0x7F4);
-            mtx_euler(&n[2].mtx, D_089AF9E0[e[5]][0], D_089AF9E4[e[5]][0], D_089AF9E8[e[5]][0]);
+            mtx_euler((Mtx *)n[2].unk150[0].unk0, D_089AF9E0[e[5]][0], D_089AF9E4[e[5]][0], D_089AF9E8[e[5]][0]);
             break;
         case 5:
             break;
         case 10:
             e = *(u8 **)(o + 0x7F4);
-            mtx_euler(&n[2].mtx, 6.2831855f * (D_089AFC50[e[5]][0] / 360.0f), 0.0f, 0.0f);
+            mtx_euler((Mtx *)n[2].unk150[0].unk0, 6.2831855f * (D_089AFC50[e[5]][0] / 360.0f), 0.0f, 0.0f);
             break;
         }
         break;

@@ -116,36 +116,6 @@ static inline u8 fix_k2(u8 k) {
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-struct Owner {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual u8 v26();
-};
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
@@ -266,7 +236,7 @@ void Unk089BDC60::vfunc_20() {
         if (this->unk2B != 0xFF) {
             func_08865F24(this->unkC, &this->unk10, this->unk2A);
             prev = this->unk2B;
-            this->unk2B = ((Owner *)this->unkC)->v26();
+            this->unk2B = ((Unk088CE05C *)this->unkC)->vfunc_70();
             if (this->unkC->unk1E8 == 10 && *(s16 *)(owner + 0x672) == 0x5A) {
                 func_09C6F068_game_sub(this->unkC, 2, 0x23, 0, 0, 1.0f);
             }

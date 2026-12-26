@@ -26,7 +26,7 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u8 func_09C1BF98(Unk09CFB898 *);
 extern void func_09C1C088(Unk09CFB898 *, s32);
 extern void func_09C1E758(Unk09CFB898 *);
-extern void func_09AB20D8_lobby_task(char *, s32);
+extern void func_09AB20D8_lobby_task(char *, unsigned short);
 }
 
 #define STATE(p) (p->unk1C)

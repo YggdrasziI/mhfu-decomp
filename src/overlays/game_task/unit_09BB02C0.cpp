@@ -9,7 +9,7 @@ typedef int s32;
 typedef unsigned int u32;
 
 extern "C" {
-extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 extern s32 func_09A8B690_game_task(UnkObj_A *, u32);
 extern void func_09A8BB90_game_task(Unk09A652A0 *);
 extern s32 func_09BB04E0_game_task(Unk09A652A0 *, s32);

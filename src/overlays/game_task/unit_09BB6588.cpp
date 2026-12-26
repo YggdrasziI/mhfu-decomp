@@ -15,7 +15,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
-extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 extern void func_09BB6C40_game_task(Unk09A652A0 *);
 
 static inline u8 guard(Unk09A652A0 *p) {

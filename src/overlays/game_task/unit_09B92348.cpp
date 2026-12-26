@@ -7,34 +7,10 @@
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
-typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual u8 v54();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BD7F8::*PMF)();
 
 #define F32(p, k) (*(f32 *)((char *)(p) + (k)))
 
@@ -222,7 +198,7 @@ void Unk089BD7F8::vfunc_2C() {
     f32 pz;
 
     if (s->unk4B == 0 && this->unk8A == 3) {
-        ((C *)this)->v28();
+        this->vfunc_28();
         return;
     }
     this->func_09B674C0_game_task((UnkObj_A *)((char *)this->unk10), 1, D_09C08738_game_task);
@@ -240,8 +216,8 @@ void Unk089BD7F8::vfunc_2C() {
     s->unk32 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000;
     s->unk42 = (s32)(s->unk3C / 30.0f);
     s->unk44 = abs_vfpu(this->unk40.y - (F32(((char *)this->unk10), 0x204) + s->unk0 - 30.0f)) / (f32)s->unk42;
-    ((C *)this)->v24();
-    set_pm(this, (PMF)&C::v24);
+    this->vfunc_24();
+    set_pm(this, &Unk089BD7F8::vfunc_24);
 }
 
 }

@@ -8,17 +8,7 @@
 typedef int s32;
 typedef unsigned char u8;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BDB98::*PMF)();
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
@@ -31,7 +21,7 @@ void Unk089BDB98::vfunc_1C() {
     Unk09D19760_19BC0 *r;
 
     if ((u8)!((this->unk48 & 2) != 0) == 0) {
-        PMF pm = &C::v7;
+        PMF pm = &Unk089BDB98::vfunc_24;
         if (pm) {
             *(PMF *)&this->unk4C = pm;
         }
@@ -42,7 +32,7 @@ void Unk089BDB98::vfunc_1C() {
         r = *(Unk09D19760_19BC0 * *)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 5, 1, 0);
         if (r == 0) {
             this->unk48 &= ~0x10;
-            PMF pm = &C::v7;
+            PMF pm = &Unk089BDB98::vfunc_24;
             if (pm) {
                 *(PMF *)&this->unk4C = pm;
             }
@@ -58,7 +48,7 @@ void Unk089BDB98::vfunc_1C() {
         r = *(Unk09D19760_19BC0 * *)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 1, (this->unk48 & 4) != 0);
         if (r == 0) {
             this->unk48 &= ~0x10;
-            PMF pm = &C::v7;
+            PMF pm = &Unk089BDB98::vfunc_24;
             if (pm) {
                 *(PMF *)&this->unk4C = pm;
             }
@@ -68,9 +58,9 @@ void Unk089BDB98::vfunc_1C() {
         func_09C56DF8_game_sub(*(Unk09D19760_19BC0 * *)&this->unk44, this);
         break;
     }
-    ((C *)this)->v6();
+    this->vfunc_20();
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk089BDB98::vfunc_20;
         if (pm) {
             *(PMF *)&this->unk4C = pm;
         }

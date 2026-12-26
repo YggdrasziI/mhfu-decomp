@@ -1,6 +1,7 @@
 /* unit_09ABCE48: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABCE48_lobby_task.
  */
+#include "unk_classes.h"
 #include "unk_village.h"
 #include "unk_objects.h"
 #pragma exceptions off
@@ -9,16 +10,7 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef signed char s8;
 typedef unsigned char u8;
-typedef float f32;
-
-class Obj {
-public:
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C();
-    virtual char *vfunc_20(u16 id);
-};
 
 #define F(type, off) (*(type *)((char *)self + (off)))
 
@@ -29,7 +21,7 @@ extern u32 func_09C1B720(Unk09CFB898 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_08863E70(char *, char *, s32, s32, s32);
 
-static inline void play(Obj *self, s32 i) {
+static inline void play(Unk089BB034 *self, s32 i) {
     char *data;
 
     if ((data = self->vfunc_20(*(u16 *)((char *)self + 0x324 + i * 2))) != 0) {
@@ -38,7 +30,7 @@ static inline void play(Obj *self, s32 i) {
     }
 }
 
-void func_09ABCE48_lobby_task(Obj *self, s32 start) {
+void func_09ABCE48_lobby_task(Unk089BB034 *self, s32 start) {
     s32 frame = 0;
     s32 id;
 

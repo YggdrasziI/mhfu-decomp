@@ -146,14 +146,14 @@ void Unk089BECA0::vfunc_7C() {
     if (this->unk1E8 == 0x36 || this->unk1E8 == 0x3C) {
         this->unk481 = 0;
         this->unk635 = 0;
-        if ((u8)this->vfunc_58() == 1) {
+        if (this->vfunc_58() == 1) {
             this->unk481 = 1;
             this->unk635 = 2;
         }
     } else {
         this->unk481 = 0;
         this->unk635 = 0;
-        if ((u8)this->vfunc_5C() != 0) {
+        if (this->vfunc_5C() != 0) {
             this->unk481 = 1;
             this->unk635 = 2;
         }

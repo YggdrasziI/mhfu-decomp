@@ -52,7 +52,7 @@ extern void func_09C1C168(Unk09CFB898 *, s32);
 extern u8 func_09C1DD40(Unk09CFB898 *, s32);
 extern u8 func_09C1DD50(Unk09CFB898 *);
 extern u8 func_09C1E2C0(Unk09CFB898 *, s32);
-extern void func_09AB20D8_lobby_task(char *, s32);
+extern void func_09AB20D8_lobby_task(char *, unsigned short);
 extern UnkObj_A *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
 }
 

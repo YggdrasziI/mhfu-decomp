@@ -40,7 +40,7 @@ extern "C" s32 func_088D722C(UnkObj_A *);
 extern "C" char *func_0885151C(Unk089CC438 *, u16);
 extern "C" u8 func_088307BC(Unk089CBBEC *, char *);
 extern "C" u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-extern "C" void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern "C" void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 
 static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     asm {

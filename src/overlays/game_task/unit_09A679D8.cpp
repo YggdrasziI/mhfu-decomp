@@ -15,34 +15,9 @@
  * $a1 holding the constant 1 of the preceding compare.
  */
 typedef int s32;
-typedef unsigned int u32;
-typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
-
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual char *vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54(s32, s32, s32, s32);
-};
 
 extern "C" {
 
@@ -132,7 +107,7 @@ end:
     o->unk298 = 0;
     o->unk299 = 0;
     if (is_self(o) == 1 && a3 == 0) {
-        ((VObj *)(char *)o)->vfunc_54(1, 0, 0, 0);
+        ((Unk088CE05C *)o)->vfunc_54(1, 0, 0, 0);
     }
 }
 

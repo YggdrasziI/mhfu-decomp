@@ -14,7 +14,7 @@ typedef float f32;
 extern Unk089CBBEC *D_089CBBEC;
 extern void func_088D64E0(UnkObj_A *, s32);
 extern s32 func_08838AB4(Unk089CBBEC *, u8, u8);
-extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, u8, s32);
+extern void func_09AAEE70_lobby_task(UnkObj_A *, unsigned short, unsigned short, s32);
 
 void func_09AB0928_lobby_task(UnkObj_A *o, char *m) {
     s32 kind;
@@ -39,6 +39,6 @@ void func_09AB0928_lobby_task(UnkObj_A *o, char *m) {
     if (kind == 15 && *(u8 *)(m + 0x17) == 0 && kind != o->unk299) {
         func_09AAEE70_lobby_task(o, 0, 15, 0);
     } else if (o->unk299 != kind || o->unk298 != *(u8 *)(m + 0x17)) {
-        func_09AAEE70_lobby_task(o, *(u8 *)(m + 0x17), kind, 0);
+        func_09AAEE70_lobby_task(o, *(u8 *)(m + 0x17), (u8)kind, 0);
     }
 }

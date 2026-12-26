@@ -32,29 +32,6 @@ typedef float f32;
 
 typedef void (Unk089BAB98::*PMF)();
 
-struct V {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual char *v3C(u8);
-    virtual s32 v40();
-    virtual char *v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual void v54(s32, s32, void *, s32);
-};
-
 struct Src {
     u16 h00;
     char pad02[0x24 - 0x2];
@@ -266,7 +243,7 @@ void Unk09A44C5C::func_09A60198_game_task() {
             this->unk24 = s->f28;
             this->unk28 = s->f2C;
             this->unk2C = s->h30;
-            ((V *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28))->v54(5, 0, &this->unk1C, 0);
+            (func_088DCEBC(D_09A4F0C4, D_089CC438->unk28))->vfunc_54(5, 0, &this->unk1C, 0);
             {
                 PMF pm = (PMF)&Unk09A44C5C::func_09A609D8_game_task;
                 if (pm) {

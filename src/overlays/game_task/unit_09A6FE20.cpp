@@ -15,7 +15,7 @@ extern Unk09A1DAEC *D_09A1DAEC;
 
 u16 func_09A6FEE0_game_task(UnkObj_A *, f32 *, u16 *, u8 *, u8);
 void func_088D64E0(UnkObj_A *, s32);
-void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 void func_088AB6D0(Unk09A1DAEC *, u8, void *);
 void func_09A6FE20_game_task(Unk09A652A0 *p, u8 a1);
 }

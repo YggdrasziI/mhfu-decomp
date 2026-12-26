@@ -10,33 +10,18 @@
 // is set.
 
 typedef signed int s32;
-typedef unsigned int u32;
 typedef unsigned short u16;
 typedef signed char s8;
-typedef unsigned char u8;
 typedef float f32;
-
-class Obj {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(s32, s32, s32);
-};
 
 extern "C" {
 
-extern void func_09AC5228(Obj *, s32, s32, s32);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 extern u16 func_09AC8AF0(UnkObj_A *, char *, char *);
 extern void func_09D216F8_em58(UnkObj_A *p, s8 a1, s32 a2, f32 f);
 extern void func_09D217C8_em58(UnkObj_A *p);
 
-void func_09D1E0E0_em58(Obj *o) {
+void func_09D1E0E0_em58(Unk09AC46B0 *o) {
     Unk09AC46B0 *p = (Unk09AC46B0 *)o;
 
     switch (p->unk1D5) {
@@ -55,10 +40,10 @@ void func_09D1E0E0_em58(Obj *o) {
                 p->unk1D5 += 1;
                 if ((u16)(func_09AC8AF0(p, (char *)&p->unk200, (char *)&p->unk5D0) - p->unk1F4) < 0x8000) {
                     p->unk1D6 = 0;
-                    o->v88(3, 0x11, 4);
+                    o->vfunc_88(3, 0x11, 4);
                 } else {
                     p->unk1D6 = 1;
-                    o->v88(3, 0x12, 4);
+                    o->vfunc_88(3, 0x12, 4);
                 }
             }
         }
@@ -66,9 +51,9 @@ void func_09D1E0E0_em58(Obj *o) {
     case 2:
         if (p->unk6DB != 0) {
             if (p->unk1D6 == 0) {
-                o->v88(3, 0x11, 4);
+                o->vfunc_88(3, 0x11, 4);
             } else {
-                o->v88(3, 0x12, 4);
+                o->vfunc_88(3, 0x12, 4);
             }
         }
         break;

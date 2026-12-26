@@ -229,7 +229,7 @@ extern void func_09C55FA0(Unk09A652A0 *, s32);
 extern void func_09A677F8_game_task(Unk09A652A0 *, s32, s32, s32);
 extern void func_09A90C20_game_task(Unk09A652A0 *);
 extern u8 func_09A90D98_game_task(Unk09A652A0 *, u8, f32);
-extern void func_09A67778_game_task(Unk09A652A0 *, u16, s32, s32);
+extern void func_09A67778_game_task(Unk09A652A0 *, u16, u16, s32);
 extern void func_08865A64(Unk09A652A0 *, s32);
 
 static inline Unk09A652A0 *get_entry(Unk09C121B0 *base, s32 i) {

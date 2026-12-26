@@ -13,7 +13,7 @@ typedef float f32;
 
 extern void func_08865ADC(UnkObj_A *, s32, s32, s32);
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern void func_09AAEE70_lobby_task(UnkObj_A *, s32, s32, s32);
+extern void func_09AAEE70_lobby_task(UnkObj_A *, unsigned short, unsigned short, s32);
 extern void func_09AAFB20_lobby_task(UnkObj_A *);
 
 void func_09AABEC8_lobby_task(UnkObj_A *p) {

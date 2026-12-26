@@ -1,13 +1,13 @@
 /* unit_09A85510: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A85510_lobby_task.
  */
+#include "unk_objects.h"
 #include "unk_shop.h"
 #include "unk_empty.h"
 #include "unk_models.h"
 #include "unk_game.h"
 
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
 typedef signed char s8;
@@ -15,13 +15,6 @@ typedef unsigned char u8;
 
 /* Step of the model viewer (+0x2C): waits for the files of the selected entry, then
  * rebuilds the object at +0x9E0C. */
-
-struct Obj {
-    virtual void v08(s32);
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-};
 
 typedef struct { s32 unk0; char *name; s16 type; u8 kind; u8 unkB; u16 id; u16 unkE; } Ent;
 
@@ -69,7 +62,7 @@ extern "C" void func_09A85510_lobby_task(Unk09B23698 *arg0) {
         if ((*(s32 *)(obj + 0x4C) & 0x10) == 0 && *(s8 *)(obj + 0x2B) == 0 &&
             (u8)func_09AA6520_lobby_task((Unk09B23698 *)obj, id) == 0 &&
             (u8)func_09AA6530_lobby_task((Unk09B23698 *)obj, kind, id) == 0) {
-            (*(Obj **)(obj + 0x9E0C))->v14();
+            (*(UnkObj_A **)(obj + 0x9E0C))->vfunc_14();
         }
         break;
     case 1:
@@ -138,7 +131,7 @@ extern "C" void func_09A85510_lobby_task(Unk09B23698 *arg0) {
                 }
             }
             func_09AB7428_lobby_task(MODEL(obj));
-            (*(Obj **)(obj + 0x9E0C))->v14();
+            (*(UnkObj_A **)(obj + 0x9E0C))->vfunc_14();
         }
         func_09A85AE8_lobby_task(obj, 0);
         break;

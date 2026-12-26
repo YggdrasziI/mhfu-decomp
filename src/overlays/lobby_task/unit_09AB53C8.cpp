@@ -13,11 +13,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct Node {
-    virtual void v08();
-    virtual void v0C(Mtx *, Mtx *, f32, f32, f32);
-};
-
 static inline void mtx_identity(Mtx *dst) {
     asm {
         vmidt.q E000
@@ -42,7 +37,7 @@ extern void func_09AB8230_lobby_task(char *);
 
 void func_09AB53C8_lobby_task(char *o, u8 kind, u8 slot, u16 id, u8 a4, u8 a5, u8 a6, u16 a7) {
     Mtx m;
-    Node *n;
+    UnkObj_A_80_110 *n;
     s32 i;
 
     *(u8 *)(o + 0x10F1) = kind;
@@ -66,9 +61,9 @@ void func_09AB53C8_lobby_task(char *o, u8 kind, u8 slot, u16 id, u8 a4, u8 a5, u
             }
             func_09AB8088_lobby_task(o);
             mtx_identity(&m);
-            n = *(Node **)(model(o) + 0x110);
+            n = *(UnkObj_A_80_110 **)(model(o) + 0x110);
             for (i = 0; i < 50; i++) {
-                n->v0C(&m, &m, 1.0f, 1.0f, 1.0f);
+                n->vfunc_0C(m.m, m.m, 1.0f, 1.0f, 1.0f);
                 func_088D2E18(o, model(o), (Mtx *)((char *)n + 0x7C0), (Mtx *)((char *)n + 0x320));
             }
         } else {

@@ -5,37 +5,15 @@
 
 typedef int s32;
 
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48(s32);
-    virtual void v4C();
-    virtual void v50(s32);
-};
-
 extern "C" {
 
 void Unk089BD4B0::vfunc_38() {
     switch (this->unk8B) {
     case 1:
-        ((C *)(char *)this)->v48((s32)(char *)this->unk10);
+        this->vfunc_48((UnkObj_A *)this->unk10);
         break;
     case 2:
-        ((C *)(char *)this)->v50((s32)(char *)this->unk10);
+        this->vfunc_50((UnkObj_A *)this->unk10);
         break;
     }
     this->func_09B672F8_game_task();

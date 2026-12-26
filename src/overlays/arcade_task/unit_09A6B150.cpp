@@ -1,6 +1,7 @@
 /* unit_09A6B150: module arcade_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A6B150_arcade_task.
  */
+#include "unk_objects.h"
 #include "unk_equip.h"
 #include "unk_task.h"
 #include "unk_player.h"
@@ -11,8 +12,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
-typedef unsigned int u32;
-typedef float f32;
 
 typedef struct {
     u8 name[5];
@@ -30,31 +29,20 @@ typedef struct {
     u8 pad78[0x14];
 } Slot;
 
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual char *vfunc_20(s32);
-    virtual void vfunc_24(s32, char *, s32);
-};
-
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk089CC438 *D_089CC438;
 
 extern s32 func_088DBBBC(Unk09A4F0C4 *, s32);
-extern VObj *func_088DB608(Unk09A4F0C4 *, s32);
+extern Unk088CE05C *func_088DB608(Unk09A4F0C4 *, s32);
 extern s32 func_0885187C(Unk089CC438 *, s32, s32);
-extern void func_088D2C14(VObj *);
+extern void func_088D2C14(Unk088CE05C *);
 }
 
 /* Copies record arg1 of the block of func_09A6DF80 into slot arg1 of
  * D_089CC438 + 0x30, then sets up the object of the slot; 1 when done. */
 s32 Unk089BAD98::func_09A6B150_arcade_task(s8 arg1) {
-    VObj *obj;
+    Unk088CE05C *obj;
     Slot *d;
     Info *di;
     Unk089BAD98_DF80 *s;

@@ -13,18 +13,8 @@
 #pragma exceptions off
 
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
-typedef float f32;
-
-struct Obj {
-    virtual void v08(s32);
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-};
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -80,12 +70,12 @@ extern "C" void func_09A60C80_lobby_task(Unk09B22D70_12B10 *arg0, u16 pad) {
             }
             *(Unk089BAFB8 **)&arg0->unk34 = r;
         }
-        (((Obj *)arg0->unk34))->v10();
+        (((Unk088CE05C *)arg0->unk34))->vfunc_10();
         n = *(u16 *)&arg0->unk18;
         if (n != 0) {
             func_09A7D2D8_lobby_task(D_09B23690_lobby_task, 1, (u16)n - 1, 0);
         } else {
-            func_09A7D2D8_lobby_task(D_09B23690_lobby_task, 1, ((Unk088CE05C *)func_088DCEBC(D_09A4F0C4, 0))->unk532, 0);
+            func_09A7D2D8_lobby_task(D_09B23690_lobby_task, 1, (func_088DCEBC(D_09A4F0C4, 0))->unk532, 0);
         }
         if (D_089CC438->unk6ADDE == 0) {
             func_08883988(D_08A62D8C, 1, 0x91, 0, 0, 0, 0, 0, 0);
@@ -110,7 +100,7 @@ extern "C" void func_09A60C80_lobby_task(Unk09B22D70_12B10 *arg0, u16 pad) {
         }
         func_09AB7428_lobby_task(((char *)arg0->unk34));
     case 2:
-        (((Obj *)arg0->unk34))->v14();
+        (((Unk088CE05C *)arg0->unk34))->vfunc_14();
         func_09AB5558_lobby_task(((char *)arg0->unk34), arg0->unk30);
         if ((pad & 1) != 0 && D_089CC438->unk6ADDE == 0) {
             arg0->unk2E = 0;

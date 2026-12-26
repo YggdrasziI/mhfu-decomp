@@ -14,23 +14,9 @@
  * C++ for the virtual call and the pointer to member (__ptmf_test). */
 #pragma optimize_for_size off
 
-typedef int s32;
 typedef unsigned char u8;
-typedef float f32;
 
-
-struct C { void m(); };
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-};
 
 extern "C" {
 
@@ -68,7 +54,7 @@ void Unk089BB47C::vfunc_1C() {
         this->unk34 = &this->unkC->unk80;
         this->unk30 = &this->unkC->unk70;
         this->unk48 |= 0x10;
-        ((VObj *)this)->vfunc_20();
+        this->vfunc_20();
         {
             PMF pm = &Unk09D19760_19030_0::vfunc_20;
             if (pm) {

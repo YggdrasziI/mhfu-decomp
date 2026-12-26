@@ -11,66 +11,9 @@
  * 0xD4). Names are hypotheses read from the code.
  */
 typedef int s32;
-typedef unsigned int u32;
 typedef signed char s8;
 typedef unsigned char u8;
-typedef short s16;
-typedef unsigned short u16;
 
-struct VObj {
-    virtual void vfunc_08(u8);
-    virtual void vfunc_0C(u8);
-    virtual void vfunc_10(u8);
-    virtual void vfunc_14(u8);
-    virtual void vfunc_18(u8);
-    virtual void vfunc_1C(u8);
-    virtual void vfunc_20(u8);
-    virtual void vfunc_24(u8);
-    virtual void vfunc_28(u8);
-    virtual void vfunc_2C(u8);
-    virtual void vfunc_30(u8);
-    virtual void vfunc_34(u8);
-    virtual void vfunc_38(u8);
-    virtual void vfunc_3C(u8);
-    virtual void vfunc_40(u8);
-    virtual void vfunc_44(u8);
-    virtual void vfunc_48(u8);
-    virtual void vfunc_4C(u8);
-    virtual void vfunc_50(u8);
-    virtual void vfunc_54(u8);
-    virtual void vfunc_58(u8);
-    virtual void vfunc_5C(u8);
-    virtual void vfunc_60(u8);
-    virtual void vfunc_64(u8);
-    virtual void vfunc_68(u8);
-    virtual void vfunc_6C(u8);
-    virtual void vfunc_70(u8);
-    virtual void vfunc_74(u8);
-    virtual void vfunc_78(u8);
-    virtual void vfunc_7C(u8);
-    virtual void vfunc_80(u8);
-    virtual void vfunc_84(u8);
-    virtual void vfunc_88(u8);
-    virtual void vfunc_8C(u8);
-    virtual void vfunc_90(u8);
-    virtual void vfunc_94(u8);
-    virtual void vfunc_98(u8);
-    virtual void vfunc_9C(u8);
-    virtual void vfunc_A0(u8);
-    virtual void vfunc_A4(u8);
-    virtual void vfunc_A8(u8);
-    virtual void vfunc_AC(u8);
-    virtual void vfunc_B0(u8);
-    virtual void vfunc_B4(u8);
-    virtual void vfunc_B8(u8);
-    virtual void vfunc_BC(u8);
-    virtual void vfunc_C0(u8);
-    virtual void vfunc_C4(u8);
-    virtual void vfunc_C8(u8);
-    virtual void vfunc_CC(u8);
-    virtual void vfunc_D0(u8);
-    virtual void vfunc_D4(u8);
-};
 extern "C" u8 *func_09ABD218_game_task(Unk09AC46B0 *p, u8 *q) {
     u8 k;
     u8 v;
@@ -101,19 +44,19 @@ extern "C" u8 *func_09ABD218_game_task(Unk09AC46B0 *p, u8 *q) {
             p->unk52E = v;
             break;
         case 5:
-            ((VObj *)(char *)p)->vfunc_94(v);
+            p->vfunc_94(v);
             break;
         case 6:
-            ((VObj *)(char *)p)->vfunc_9C(v);
+            p->vfunc_9C(v);
             break;
         case 7:
-            ((VObj *)(char *)p)->vfunc_A4(v);
+            p->vfunc_A4(v);
             break;
         case 8:
-            ((VObj *)(char *)p)->vfunc_CC(v);
+            p->vfunc_CC(v);
             break;
         case 9:
-            ((VObj *)(char *)p)->vfunc_D4(v);
+            p->vfunc_D4(v);
             break;
         }
         i++;

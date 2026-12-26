@@ -13,47 +13,40 @@
 #include "unk_nodes.h"
 
 typedef int s32;
-typedef unsigned char u8;
-
-struct Node {
-    virtual ~Node();
-    Node *next;
-    Node *prev;
-};
 
 struct List {
-    Node *head;
+    Unk09D19760_19030_0 *head;
     s32 count;
 };
 
 extern "C" {
 
-extern void func_08859C40(void *, Node *);
+extern void func_08859C40(void *, Unk09D19760_19030_0 *);
 extern void func_08859AE4(void *, char *, s32);
 extern void memset(void *, s32, s32);
 extern void func_09C56DA8_game_sub(char *);
 
-static inline void unlink(List *l, Node *n) {
-    Node *a = n->next;
-    Node *b = n->prev;
+static inline void unlink(List *l, Unk09D19760_19030_0 *n) {
+    Unk09D19760_19030_0 *a = n->unk4;
+    Unk09D19760_19030_0 *b = n->unk8;
     if (a == 0 && b == 0) {
         if (l->head != n) return;
         l->head = 0;
     }
     if (a != 0) {
-        if (b != 0) a->prev = b;
-        else { l->head = a; a->prev = 0; }
+        if (b != 0) a->unk8 = b;
+        else { l->head = a; a->unk8 = 0; }
     }
     if (b != 0) {
-        if (a != 0) b->next = a;
-        else b->next = 0;
+        if (a != 0) b->unk4 = a;
+        else b->unk4 = 0;
     }
     l->count--;
 }
 
 void func_09C2BF00_game_sub(Unk09D19760 *p) {
-    Node *n;
-    Node *next;
+    Unk09D19760_19030_0 *n;
+    Unk09D19760_19030_0 *next;
     s32 i;
     char *r;
     s32 j;
@@ -63,7 +56,7 @@ void func_09C2BF00_game_sub(Unk09D19760 *p) {
     /* The repeated test is what gives the guard plus the beql top test. */
     if (n != 0) {
         if (n != 0) do {
-            next = n->next;
+            next = n->unk4;
             unlink((List *)&p->unk19030, n);
             delete n;
             func_08859C40(&p->unk19004, n);

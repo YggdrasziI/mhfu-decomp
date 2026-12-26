@@ -9,58 +9,46 @@
  * virtual calls through $t9.
  */
 
-typedef int s32;
-typedef unsigned int u32;
-
-struct Obj {
-    virtual ~Obj();
-    virtual void vfunc_0C();
-    Obj *next;
-    Obj *prev;
-    char pad[0x48 - 0xC];
-    u32 flags;
-};
-
 extern "C" {
 
-extern void func_08859C40(void *, Obj *);
+extern void func_08859C40(void *, Unk09D19760_19030_0 *);
 
 void func_09C2D2E0_game_sub(Unk09D19760 *arg0) {
-    Obj *cur;
-    Obj *o;
-    Obj *prev;
+    Unk09D19760_19030_0 *cur;
+    Unk09D19760_19030_0 *o;
+    Unk09D19760_19030_0 *prev;
 
     if (arg0->unk19030.unk4 == 0) {
         return;
     }
-    cur = (Obj *)arg0->unk19030.unk0;
+    cur = (Unk09D19760_19030_0 *)arg0->unk19030.unk0;
     if (cur != 0) do {
         cur->vfunc_0C();
         o = cur;
-        cur = cur->next;
-        if ((bool)(o->flags & 1) != 0) {
+        cur = cur->unk4;
+        if ((bool)(o->unk48 & 1) != 0) {
             continue;
         }
-        prev = o->prev;
+        prev = o->unk8;
         if (cur == 0 && prev == 0) {
-            if (((Obj *)arg0->unk19030.unk0) != o) {
+            if (((Unk09D19760_19030_0 *)arg0->unk19030.unk0) != o) {
                 goto destroy;
             }
             arg0->unk19030.unk0 = 0;
         }
         if (cur != 0) {
             if (prev != 0) {
-                cur->prev = prev;
+                cur->unk8 = prev;
             } else {
                 arg0->unk19030.unk0 = (Unk09D19760_19030_0 *)cur;
-                cur->prev = 0;
+                cur->unk8 = 0;
             }
         }
         if (prev != 0) {
             if (cur != 0) {
-                prev->next = cur;
+                prev->unk4 = cur;
             } else {
-                prev->next = 0;
+                prev->unk4 = 0;
             }
         }
         arg0->unk19030.unk4--;

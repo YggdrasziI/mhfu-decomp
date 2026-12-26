@@ -32,21 +32,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct Actor {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual s32 v10();
-    virtual void v11(f32 *, f32 *);
-};
-
 extern "C" {
 
 extern s32 *D_089CC000;
@@ -283,8 +268,8 @@ void Unk089BDB98::vfunc_10(Unk09D19760_19BC0 *arg1) {
     D_089CC000 += 1;
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    c = ((Actor *)this->unkC)->v10();
-    ((Actor *)this->unkC)->v11(&sx, &sy);
+    c = ((Unk088CE05C *)this->unkC)->vfunc_30();
+    ((Unk088CE05C *)this->unkC)->vfunc_34(&sx, &sy);
     switch (this->unk24) {
     case 0:
     case 3:
@@ -311,25 +296,25 @@ void Unk089BDB98::vfunc_10(Unk09D19760_19BC0 *arg1) {
         scale.m[10] = 1.0f;
         for (i = 0; i < 2; i++) {
             if (i == 0) {
-                p = func_08865F68((UnkObj_A *)((Actor *)this->unkC), 5);
+                p = func_08865F68((UnkObj_A *)this->unkC, 5);
                 pos.x = *(f32 *)(p + 0x30);
                 pos.y = *(f32 *)(p + 0x34);
                 pos.z = *(f32 *)(p + 0x38);
             } else {
-                p = func_08865F68((UnkObj_A *)((Actor *)this->unkC), 8);
+                p = func_08865F68((UnkObj_A *)this->unkC, 8);
                 pos.x = *(f32 *)(p + 0x30);
                 pos.y = *(f32 *)(p + 0x34);
                 pos.z = *(f32 *)(p + 0x38);
             }
-            if (*((u8 *)((Actor *)this->unkC) + 0x1E9) == 0) {
-                if ((u8)func_088DAC58((UnkObj_A *)((Actor *)this->unkC)) == 1) {
+            if (*((u8 *)((Unk088CE05C *)this->unkC) + 0x1E9) == 0) {
+                if ((u8)func_088DAC58((UnkObj_A *)this->unkC) == 1) {
                     pos.y = pos.y - 13.0f;
                     y = func_09C3DA00_game_sub(D_09D1A060_game_sub, &pos);
                     if (y >= pos.y) {
                         y = pos.y;
                     }
                 } else {
-                    y = *(f32 *)((char *)((Actor *)this->unkC) + 0x2CC);
+                    y = *(f32 *)((char *)this->unkC + 0x2CC);
                 }
             } else {
                 y = pos.y - 12.0f;
@@ -340,8 +325,8 @@ void Unk089BDB98::vfunc_10(Unk09D19760_19BC0 *arg1) {
             }
             d.y = 0.0f;
             d.w = 0.0f;
-            d.x = *(f32 *)((char *)((Actor *)this->unkC) + 0x200) - cam.x;
-            d.z = *(f32 *)((char *)((Actor *)this->unkC) + 0x208) - cam.z;
+            d.x = *(f32 *)((char *)this->unkC + 0x200) - cam.x;
+            d.z = *(f32 *)((char *)this->unkC + 0x208) - cam.z;
             vec_normalize(&d, &d);
             ai = (s32)(0.5f + 65536.0f * atan2_vfpu(-d.z, d.x) / 6.2831855f);
             ang = 6.2831855f * (360.0f * (s32)(u16)(ai + 0x4000) / 65536.0f / 360.0f);

@@ -13,7 +13,7 @@ typedef signed char s8;
 typedef float f32;
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern void func_09A67778_game_task(Unk09A652A0 *, u16, s32, s32);
+extern void func_09A67778_game_task(Unk09A652A0 *, u16, u16, s32);
 extern void func_088D5C74(Unk09A652A0 *, s32, s32, s32);
 extern void func_08812F90(Unk089CBBE4 *arg0, s32 arg1, Unk09A652A0 *arg2);
 

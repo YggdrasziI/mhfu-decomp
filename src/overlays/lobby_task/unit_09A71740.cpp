@@ -43,7 +43,7 @@ extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882F04(Unk08A62D8C *, s32, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
-extern void func_09AB20D8_lobby_task(char *, s32);
+extern void func_09AB20D8_lobby_task(char *, unsigned short);
 extern u8 func_09C1BF98(Unk09CFB898 *);
 extern s32 func_09C1BFA0(Unk09CFB898 *);
 extern s32 func_09C1BFE8(Unk09CFB898 *, s32);

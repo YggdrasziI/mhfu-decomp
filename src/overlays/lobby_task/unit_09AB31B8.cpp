@@ -20,36 +20,6 @@ typedef struct Sel {
     u8 unk4; /* 0x4 */
 } Sel;
 
-class Obj {
-public:
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44();
-    virtual void vfunc_48();
-    virtual void vfunc_4C();
-    virtual void vfunc_50();
-    virtual void vfunc_54();
-    virtual void vfunc_58();
-    virtual void vfunc_5C();
-    virtual void vfunc_60();
-    virtual void vfunc_64();
-    virtual void vfunc_68();
-    virtual void vfunc_6C(s32, s32, s32);
-};
-
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Sel *D_09B23938_lobby_task;
@@ -155,14 +125,14 @@ extern "C" void func_09AB31B8_lobby_task(Unk088CE05C *o) {
             o->unk80.unk10[1].unk4 = 2.0f;
             switch (sel) {
             case 0:
-                ((Obj *)o)->vfunc_6C(8, 13, 0);
+                o->vfunc_6C(8, 13, 0);
                 break;
             case 1:
             case 2:
-                ((Obj *)o)->vfunc_6C(8, 12, 0);
+                o->vfunc_6C(8, 12, 0);
                 break;
             case 3:
-                ((Obj *)o)->vfunc_6C(8, 11, 0);
+                o->vfunc_6C(8, 11, 0);
                 break;
             }
         } else {

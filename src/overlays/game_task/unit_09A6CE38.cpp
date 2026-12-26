@@ -22,7 +22,7 @@ void func_08885E9C(Unk08A62D90 *);
 void func_08865A9C(Unk09A652A0 *, u32);
 void func_09AA9128_game_task(Unk09A652A0 *);
 void func_09A6CF28_game_task(Unk09A652A0 *);
-void func_09A67778_game_task(Unk09A652A0 *, u16, s32, s32);
+void func_09A67778_game_task(Unk09A652A0 *, u16, u16, s32);
 void func_09A6CE38_game_task(Unk09A652A0 *p);
 }
 

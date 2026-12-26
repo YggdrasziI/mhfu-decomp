@@ -230,7 +230,7 @@ void Unk09A652A0::vfunc_58(char *pkt, s32 idx) {
                 this->unk113E = 99;
             }
         }
-        this->vfunc_6C((u8)kind, sub, 0);
+        this->vfunc_6C((u8)kind, (u8)sub, 0);
         this->unk694 = p->a22;
         this->unk55C = p->b22;
         this->unk322 = p->h18;
@@ -417,7 +417,7 @@ void Unk09A652A0::vfunc_58(char *pkt, s32 idx) {
         }
         sub = p->a1A;
         kind = p->b18;
-        this->vfunc_6C((u8)kind, sub, 0);
+        this->vfunc_6C((u8)kind, (u8)sub, 0);
         this->unk694 = p->a16;
         this->unk55C = p->b16;
         this->unk322 = p->h14;

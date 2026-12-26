@@ -7,28 +7,13 @@
 // the halfword at +0xBC to clear, then call the virtual at +0x88 of the vtable,
 // again while +0x6DB is set.
 typedef signed int s32;
-typedef unsigned short u16;
-typedef unsigned char u8;
-
-class Obj {
-public:
-    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54();
-    virtual void v58(); virtual void v5C(); virtual void v60(); virtual void v64();
-    virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84();
-    virtual void v88(s32, s32, s32);
-};
 
 extern "C" {
 
-extern void func_09ABAEF0(Obj *);
-extern void func_09AC5228(Obj *, s32, s32, s32);
+extern void func_09ABAEF0(UnkObj_A *);
+extern void func_09AC5228(UnkObj_A *, s32, s32, s32);
 
-void func_09D1EFC8_em58(Obj *o) {
+void func_09D1EFC8_em58(Unk09AC46B0 *o) {
     Unk09AC46B0 *p = (Unk09AC46B0 *)o;
 
     switch (p->unk1D5) {
@@ -42,12 +27,12 @@ void func_09D1EFC8_em58(Obj *o) {
     case 1:
         if ((bool)(p->unk80.unk10[0].unk2C & 1) == 0) {
             p->unk1D5 += 1;
-            o->v88(2, 1, 4);
+            o->vfunc_88(2, 1, 4);
         }
         break;
     case 2:
         if (p->unk6DB != 0) {
-            o->v88(2, 1, 4);
+            o->vfunc_88(2, 1, 4);
         }
         break;
     }

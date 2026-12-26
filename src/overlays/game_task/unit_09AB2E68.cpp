@@ -10,6 +10,7 @@
  *
  * C++: virtual call.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_models.h"
 #include "unk_files.h"
@@ -18,12 +19,8 @@
 typedef unsigned char u8;
 typedef int s32;
 
-struct Obj {
-    virtual ~Obj();
-};
-
-#define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
-#define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
+#define NEXT(o) (*(UnkObj_A **)((char *) (o) + 0x1C4))
+#define PREV(o) (*(UnkObj_A **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
 
 extern "C" {
@@ -34,12 +31,12 @@ extern Unk08A62C5C *D_08A62C5C;
 
 extern signed char func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09C33EE0(Unk09D19760 *, u8);
-extern void func_088688C8(Unk08A62C5C *, Obj *);
-extern void func_08859C40(void *, Obj *);
+extern void func_088688C8(Unk08A62C5C *, UnkObj_A *);
+extern void func_08859C40(void *, UnkObj_A *);
 
-static inline void unlink(Obj *obj, Unk08A62C5C *g) {
-    Obj *next = NEXT(obj);
-    Obj *prev = PREV(obj);
+static inline void unlink(UnkObj_A *obj, Unk08A62C5C *g) {
+    UnkObj_A *next = NEXT(obj);
+    UnkObj_A *prev = PREV(obj);
 
     if (next == 0 && prev == 0) {
         if (((void **)&g->unk80028)[LIST(obj)] != obj) {
@@ -67,12 +64,12 @@ static inline void unlink(Obj *obj, Unk08A62C5C *g) {
 }
 
 void func_09AB2E68_game_task(Unk09C121B0 *arg0, s32 arg1) {
-    Obj **slot;
-    Obj *obj;
+    UnkObj_A **slot;
+    UnkObj_A *obj;
     Unk08A62C5C *g;
 
     if (arg0->unk1270 != 0) {
-        slot = (Obj **)((char *)(arg1 * 4) + (s32)arg0 + 0x1220);
+        slot = (UnkObj_A **)((char *)(arg1 * 4) + (s32)arg0 + 0x1220);
         func_09C33EE0(D_09D19760, func_088DE060(D_09A4F0D0, *(u8 *)((char *)*slot + 0x1E8)));
         func_088688C8(D_08A62C5C, *slot);
         unlink(*slot, D_08A62C5C);

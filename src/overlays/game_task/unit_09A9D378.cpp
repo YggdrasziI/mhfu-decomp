@@ -17,38 +17,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct Obj {
-    virtual void v_0();
-    virtual void v_1();
-    virtual void v_2();
-    virtual void v_3();
-    virtual void v_4();
-    virtual void v_5();
-    virtual void v_6();
-    virtual void v_7();
-    virtual void v_8();
-    virtual void v_9();
-    virtual void v_10();
-    virtual void v_11();
-    virtual void v_12();
-    virtual void v_13();
-    virtual void v_14();
-    virtual void v_15();
-    virtual void v_16();
-    virtual void v_17();
-    virtual void v_18();
-    virtual void v_19();
-    virtual void v_20();
-    virtual void v_21();
-    virtual void v_22();
-    virtual void v_23();
-    virtual void v_24();
-    virtual void v_25(s32, s32, s32);
-
-    char pad4[0x1D1];
-    u8 state;
-};
-
 static inline void vec_xform(char *m, Vec *src, Vec *dst) {
     asm {
         lv.q C100, 0(src)
@@ -72,7 +40,7 @@ extern void func_08865CEC(UnkObj_A *arg0, s16 arg1);
 extern s32 func_08865DD4(Unk09A652A0 *, s16);
 extern void func_08865E94(UnkObj_A *);
 extern s32 func_09AA8CB0_game_task(UnkObj_A *, s32 *, f32, f32, f32);
-extern void func_09A67778_game_task(UnkObj_A *, u16, s32, s32);
+extern void func_09A67778_game_task(UnkObj_A *, u16, u16, s32);
 extern void func_09A6CE38_game_task(Unk09A652A0 *);
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
@@ -90,7 +58,7 @@ extern "C" void func_09A9D378_game_task(UnkObj_A *o, s32 mode)
     u8 st;
 
     o->unk414++;
-    st = ((Obj *)(char *)o)->state;
+    st = ((Unk088CE05C *)o)->unk1D5;
     switch (st) {
     case 0:
         switch (mode) {
@@ -175,7 +143,7 @@ extern "C" void func_09A9D378_game_task(UnkObj_A *o, s32 mode)
         }
         if (o->unk414 >= 30) {
             if (func_088D6A54(o, 0x2A) == 0) {
-                ((Obj *)(char *)o)->v_25(0, 0x26, 0);
+                ((Unk088CE05C *)o)->vfunc_6C(0, 0x26, 0);
                 break;
             }
         }

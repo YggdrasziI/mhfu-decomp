@@ -9,30 +9,19 @@
  */
 
 typedef int s32;
-typedef unsigned int u32;
-
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    Obj *next;
-    char pad08[0x40];
-    u32 flags;
-};
 
 extern "C" {
 
 void func_09C2D418_game_sub(Unk09D19760 *arg0) {
-    Obj *p;
+    Unk09D19760_19030_0 *p;
 
     if (arg0->unk19030.unk4 != 0) {
-        p = (Obj *)arg0->unk19030.unk0;
+        p = (Unk09D19760_19030_0 *)arg0->unk19030.unk0;
         if (p != 0) do {
-            if ((s32)((p->flags & 0x10) != 0) == 1) {
+            if ((s32)((p->unk48 & 0x10) != 0) == 1) {
                 p->vfunc_14();
             }
-            p = p->next;
+            p = p->unk4;
         } while (p != 0);
     }
 }

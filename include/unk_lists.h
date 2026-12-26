@@ -476,7 +476,7 @@ struct Unk089BD4B0 : public Unk09C18FD0_502C {
     Unk089BD4B0(); /* func_09B81FF0_game_task */
     /* func_09B82050_game_task */ virtual ~Unk089BD4B0();
     virtual void vfunc_44(struct UnkObj_A *);
-    virtual void vfunc_48();
+    virtual void vfunc_48(struct UnkObj_A *);
     virtual void vfunc_4C(struct UnkObj_A *);
     virtual void vfunc_50(struct UnkObj_A *); /* called by func_09B83E80 */
     /* 0xE0 */ Unk089BD4B0_E0 unkE0;

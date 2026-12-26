@@ -35,17 +35,7 @@ static inline void mtx_copy(Mtx *src, Mtx *dst) {
     }
 }
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BDC38::*PMF)();
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
@@ -70,7 +60,7 @@ void Unk089BDC38::vfunc_1C() {
     n = D_09CE7098_game_sub[this->unk24];
     if ((*(Unk09D19760_19BC0 * *)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, n, 5, (this->unk48 & 4) != 0)) == 0) {
         this->unk48 &= ~0x10;
-        PMF pm = &C::v7;
+        PMF pm = &Unk089BDC38::vfunc_24;
         if (pm) {
             *(PMF *)&this->unk4C = pm;
         }
@@ -91,9 +81,9 @@ void Unk089BDC38::vfunc_1C() {
             mtx_copy(&m, &this->unk70[k][i]);
         }
     }
-    ((C *)this)->v6();
+    this->vfunc_20();
     {
-        PMF pm = &C::v6;
+        PMF pm = &Unk089BDC38::vfunc_20;
         if (pm) {
             *(PMF *)&this->unk4C = pm;
         }

@@ -15,6 +15,7 @@
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 /* func_09A61180_game_task: a state machine on a task object (state at
  * +0x34) that ends by setting the next step at +0x4, a pointer to member
@@ -30,29 +31,6 @@ typedef unsigned short u16;
 typedef float f32;
 
 typedef void (Unk089BAB98::*PMF)();
-
-struct Mdl {
-    virtual void v_0();
-    virtual void v_1();
-    virtual void v_2();
-    virtual void v_3();
-    virtual void v_4();
-    virtual void v_5();
-    virtual void v_6();
-    virtual void v_7();
-    virtual void v_8();
-    virtual void v_9();
-    virtual void v_10();
-    virtual void v_11();
-    virtual void v_12();
-    virtual void v_13();
-    virtual void v_14();
-    virtual void v_15();
-    virtual void v_16();
-    virtual void v_17();
-    virtual void v_18();
-    virtual void v_19(s32, s32, u16 *, s32);
-};
 
 typedef struct {
     f32 x, y, z;
@@ -91,7 +69,7 @@ extern void func_088DDF50(Unk09A4F0D0 *, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09A65130_game_task(Unk08A62D90 *, u16);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_088D8740(Mdl *, V4 *, u16);
+extern void func_088D8740(UnkObj_A *, V4 *, u16);
 extern void func_08890144(Unk08A631A0 *, unsigned short, s32);
 extern s32 func_088901E0(Unk08A631A0 *, ...);
 extern void func_088901F8(Unk08A631A0 *, u16, s32);
@@ -143,7 +121,7 @@ void Unk09A44C5C::func_09A61180_game_task() {
         this->unk34++;
         break;
     case 4: {
-        Mdl *m;
+        Unk088CE05C *m;
         func_088C6A90(D_09A4F060);
         func_088DDF50(D_09A4F0D0, 0);
         func_09C2C0F8(D_09D19760);
@@ -165,9 +143,9 @@ void Unk09A44C5C::func_09A61180_game_task() {
             this->unk2C = p->h;
         }
         func_09A65130_game_task(D_08A62D90, this->unk1C);
-        m = (Mdl *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        m = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         if (this->unk54 & 4) {
-            m->v_19(4, 0, &this->unk1C, 0);
+            m->vfunc_54(4, 0, &this->unk1C, 0);
         } else {
             V4 v;
             v.x = this->unk20;
@@ -178,7 +156,7 @@ void Unk09A44C5C::func_09A61180_game_task() {
             this->unk20 = v.x;
             this->unk24 = v.y;
             this->unk28 = v.z;
-            m->v_19(5, 0, &this->unk1C, 0);
+            m->vfunc_54(5, 0, &this->unk1C, 0);
         }
         this->unk34++;
         break;

@@ -23,7 +23,7 @@ extern void func_08865ADC(char *, s32, s32, s32);
 extern void func_088D5C74(char *, s32, s32, s32);
 extern void func_0889D608(Unk09A0B544 *);
 extern void func_0889D6EC(Unk09A0B544 *);
-extern void func_09AAEE70_lobby_task(char *, s32, s32, s32);
+extern void func_09AAEE70_lobby_task(char *, unsigned short, unsigned short, s32);
 
 static inline s32 id_compare(char *a, u8 *b) {
     s32 i;

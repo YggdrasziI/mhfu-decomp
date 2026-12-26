@@ -11,30 +11,22 @@
 
 #include "unk_nodes.h"
 
-typedef int s32;
 typedef unsigned char u8;
-
-struct Node {
-    virtual ~Node();
-    virtual void vfunc_0C(void);
-    Node *next;
-    Node *prev;
-};
 
 extern "C" {
 
-extern void func_08859C40(void *, Node *);
-extern u8 func_09B67670_game_task(Node *);
+extern void func_08859C40(void *, Unk09C18FD0_502C *);
+extern u8 func_09B67670_game_task(Unk09C18FD0_502C *);
 
-#define HEAD (*(Node **)&p->unk502C)
-#define TAIL (*(Node **)&p->unk5030)
+#define HEAD (*(Unk09C18FD0_502C **)&p->unk502C)
+#define TAIL (*(Unk09C18FD0_502C **)&p->unk5030)
 #define COUNT p->unk5034
 
 void func_09B62C90_game_task(Unk09C18FD0 *p) {
-    Node *next;
-    Node *node;
-    Node *a;
-    Node *b;
+    Unk09C18FD0_502C *next;
+    Unk09C18FD0_502C *node;
+    Unk09C18FD0_502C *a;
+    Unk09C18FD0_502C *b;
 
     if (COUNT == 0) {
         return;
@@ -43,10 +35,10 @@ void func_09B62C90_game_task(Unk09C18FD0 *p) {
     if (next != 0) do {
         next->vfunc_0C();
         node = next;
-        next = next->next;
+        next = next->unk4;
         if (func_09B67670_game_task(node) == 1) {
-            a = node->next;
-            b = node->prev;
+            a = node->unk4;
+            b = node->unk8;
             if (a == 0 && b == 0) {
                 if (HEAD != node) {
                     goto del;
@@ -55,17 +47,17 @@ void func_09B62C90_game_task(Unk09C18FD0 *p) {
             }
             if (a != 0) {
                 if (b != 0) {
-                    a->prev = b;
+                    a->unk8 = b;
                 } else {
                     HEAD = a;
-                    a->prev = 0;
+                    a->unk8 = 0;
                 }
             }
             if (b != 0) {
                 if (a != 0) {
-                    b->next = a;
+                    b->unk4 = a;
                 } else {
-                    b->next = 0;
+                    b->unk4 = 0;
                     TAIL = b;
                 }
             }

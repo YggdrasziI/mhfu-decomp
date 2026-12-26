@@ -3,6 +3,7 @@
  * list of D_08A62C5C, destroys and frees it; then clears +0x1270 and calls
  * func_08812264 for 0x25-0x28.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_draw.h"
 #include "unk_models.h"
@@ -12,15 +13,11 @@
 typedef unsigned char u8;
 typedef int s32;
 
-struct Obj {
-    virtual ~Obj();
-};
-
-#define NEXT(o) (*(Obj **)((char *) (o) + 0x1C4))
-#define PREV(o) (*(Obj **)((char *) (o) + 0x1C8))
+#define NEXT(o) (*(UnkObj_A **)((char *) (o) + 0x1C4))
+#define PREV(o) (*(UnkObj_A **)((char *) (o) + 0x1C8))
 #define LIST(o) (*(s32 *)((char *) (o) + 0x1C0))
-#define HEAD(g, k) (*(Obj **) &(g)->unk80028[k])
-#define TAIL(g, k) (*(Obj **) &(g)->unk80064[k])
+#define HEAD(g, k) (*(UnkObj_A **) &(g)->unk80028[k])
+#define TAIL(g, k) (*(UnkObj_A **) &(g)->unk80064[k])
 #define COUNT(g) ((g)->unk800A0)
 
 extern "C" {
@@ -32,13 +29,13 @@ extern Unk089CBBE0 *D_089CBBE0;
 
 extern signed char func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09C33EE0(Unk09D19760 *, u8);
-extern void func_088688C8(Unk08A62C5C *, Obj *);
-extern void func_08859C40(void *, Obj *);
+extern void func_088688C8(Unk08A62C5C *, UnkObj_A *);
+extern void func_08859C40(void *, UnkObj_A *);
 extern void func_08812264(Unk089CBBE0 *, u8);
 
-static inline void unlink(Obj *obj, Unk08A62C5C *g) {
-    Obj *next = NEXT(obj);
-    Obj *prev = PREV(obj);
+static inline void unlink(UnkObj_A *obj, Unk08A62C5C *g) {
+    UnkObj_A *next = NEXT(obj);
+    UnkObj_A *prev = PREV(obj);
 
     if (next == 0 && prev == 0) {
         if (HEAD(g, LIST(obj)) != obj) {
@@ -68,20 +65,20 @@ static inline void unlink(Obj *obj, Unk08A62C5C *g) {
 void func_09AB2FF0_game_task(Unk09C121B0 *arg0) {
     s32 i;
     char *p;
-    Obj *obj;
+    UnkObj_A *obj;
     Unk08A62C5C *g;
 
     for (i = 0, p = (char *)arg0; i < 20; i++, p += 4) {
-        if (*(Obj **)(p + 0x1220) != 0) {
+        if (*(UnkObj_A **)(p + 0x1220) != 0) {
             func_09C33EE0(D_09D19760,
-                          func_088DE060(D_09A4F0D0, *(u8 *)((char *) *(Obj **)(p + 0x1220) + 0x1E8)));
-            func_088688C8(D_08A62C5C, *(Obj **)(p + 0x1220));
-            unlink(*(Obj **)(p + 0x1220), D_08A62C5C);
-            obj = *(Obj **)(p + 0x1220);
+                          func_088DE060(D_09A4F0D0, *(u8 *)((char *) *(UnkObj_A **)(p + 0x1220) + 0x1E8)));
+            func_088688C8(D_08A62C5C, *(UnkObj_A **)(p + 0x1220));
+            unlink(*(UnkObj_A **)(p + 0x1220), D_08A62C5C);
+            obj = *(UnkObj_A **)(p + 0x1220);
             g = D_08A62C5C;
             delete obj;
             func_08859C40(&g->unk80000, obj);
-            *(Obj **)(p + 0x1220) = 0;
+            *(UnkObj_A **)(p + 0x1220) = 0;
         }
     }
     arg0->unk1270 = 0;
