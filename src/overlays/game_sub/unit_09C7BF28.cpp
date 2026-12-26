@@ -53,7 +53,6 @@ extern u8 D_09CD3388_game_sub[];
 extern u8 D_09CD3389_game_sub[];
 extern u8 D_09CD338A_game_sub[];
 
-extern void func_09C56FB0_game_sub(void *arg0, Vec *v);
 extern s32 func_09C34250_game_sub(Unk09D19760 *a0, u8 id);
 extern void func_08861E9C(Vec *scale, Vec *rot, Vec *trans, u16 order, Mtx *m);
 extern void func_08861D7C(UnkObj_A_50 *arg0, UnkObj_A_70 *arg1, Mtx *arg2, s16 arg3, u16 arg4, Col arg5);
@@ -155,7 +154,7 @@ void Unk089BDDF0::func_09C7BF28_game_sub(Unk09D19760_19BC0 *a1) {
         scale.y = p->unk20.y * t;
         scale.z = p->unk20.z * t;
         if (n == 0) {
-            func_09C56FB0_game_sub(this, &scale);
+            this->func_09C56FB0_game_sub(&scale);
         }
         mode = 0x61;
         func_08861E9C(&scale, &rot, &a1->unk10, 3, &m);
@@ -199,7 +198,7 @@ void Unk089BDDF0::func_09C7BF28_game_sub(Unk09D19760_19BC0 *a1) {
                 fv = 0.0f;
             }
         } else {
-            func_09C56FB0_game_sub(this, &scale);
+            this->func_09C56FB0_game_sub(&scale);
             idx = func_09C34250_game_sub(D_09D19760_game_sub, this->unk40);
             fu = 0.0f;
             fv = 0.0f;
@@ -232,7 +231,7 @@ void Unk089BDDF0::func_09C7BF28_game_sub(Unk09D19760_19BC0 *a1) {
                 fv = 0.0f;
             }
         } else {
-            func_09C56FB0_game_sub(this, &scale);
+            this->func_09C56FB0_game_sub(&scale);
             idx = func_09C34250_game_sub(D_09D19760_game_sub, this->unk40);
             fu = 0.0f;
             fv = 0.0f;

@@ -13,13 +13,13 @@ typedef int s32;
 typedef unsigned char u8;
 typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
-void func_09C56ED8_game_sub(Unk09D19760_19030_0 *arg0) {
-    arg0->unk41 = 0;
-    arg0->unk44 = 0;
-    arg0->unk48 = 1;
+void Unk09D19760_19030_0::func_09C56ED8_game_sub() {
+    this->unk41 = 0;
+    this->unk44 = 0;
+    this->unk48 = 1;
     PMF pm = &Unk09D19760_19030_0::vfunc_1C;
     if (pm) {
-        arg0->unk4C = pm;
+        this->unk4C = pm;
     }
 }
 }

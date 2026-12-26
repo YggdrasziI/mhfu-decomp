@@ -24,7 +24,6 @@ extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void func_08859C40(void *, char *);
 extern "C" void *memset(void *, s32, u32);
 extern "C" s8 func_088DE060(Unk09A4F0D0 *, s32);
-extern "C" void func_09C56EB8_game_sub(Unk09D19760_19030_0 *, UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *);
 
 static inline Unk089BDC10 *create(Unk09D19760 *base)
 {
@@ -54,7 +53,7 @@ extern "C" char *func_09C2DA20_game_sub(Unk09D19760 *arg0, s32 arg1)
         id = arg0->unk1902C++;
         o->unk20 = (id & 0xFFFFFF) | 0x4000000;
         k = func_088DE060(D_09A4F0D0, arg1);
-        func_09C56EB8_game_sub(o, &arg0->unk194A0[(u8)k], &arg0->unk19520[(u8)k], &arg0->unk19A20[(u8)k]);
+        o->func_09C56EB8_game_sub(&arg0->unk194A0[(u8)k], &arg0->unk19520[(u8)k], &arg0->unk19A20[(u8)k]);
         return (char *)o;
     }
     return 0;

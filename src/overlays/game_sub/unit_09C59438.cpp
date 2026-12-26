@@ -49,7 +49,6 @@ extern u8 D_09CD3388_game_sub[];
 extern u8 D_09CD3389_game_sub[];
 extern u8 D_09CD338A_game_sub[];
 
-extern void func_09C56FB0_game_sub(void *arg0, Vec *v);
 extern s32 func_09C34250_game_sub(Unk09D19760 *a0, u8 id);
 extern void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
@@ -239,7 +238,7 @@ void Unk089BDBC0::func_09C59438_game_sub(Unk09D19760_19BC0 *arg1) {
             g = r;
             b = r;
         } else {
-            func_09C56FB0_game_sub(this, &scale);
+            this->func_09C56FB0_game_sub(&scale);
             idx = func_09C34250_game_sub(D_09D19760_game_sub, this->unk40);
         }
         az = scale.z;
@@ -312,7 +311,7 @@ void Unk089BDBC0::func_09C59438_game_sub(Unk09D19760_19BC0 *arg1) {
             k = 2;
             fa = 0.125f;
         } else {
-            func_09C56FB0_game_sub(this, &scale);
+            this->func_09C56FB0_game_sub(&scale);
             idx = func_09C34250_game_sub(D_09D19760_game_sub, this->unk40);
             fa = 0.0f;
             fb = 0.0f;

@@ -16,7 +16,6 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
-extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
 void Unk089BE188::func_09CBA410_game_sub() {
     char **p = (char **)((char *)this + 0x60);
@@ -28,7 +27,7 @@ void Unk089BE188::func_09CBA410_game_sub() {
         }
         p += 0x10;
     }
-    func_09C56F68_game_sub(this);
+    this->func_09C56F68_game_sub();
 }
 
 }

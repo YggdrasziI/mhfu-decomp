@@ -17,7 +17,6 @@ extern "C" Unk09A4F0D0 *D_09A4F0D0;
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
 extern "C" void func_08859C40(void *, char *);
-extern "C" void func_09C56EB8_game_sub(Unk09D19760_19030_0 *, UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *);
 extern "C" s8 func_088DE060(Unk09A4F0D0 *, s32);
 
 extern "C" char *func_09C2DE08_game_sub(Unk09D19760 *arg0, s32 arg1) {
@@ -42,10 +41,10 @@ extern "C" char *func_09C2DE08_game_sub(Unk09D19760 *arg0, s32 arg1) {
     if (obj != 0) {
         obj->unk20 = (arg0->unk1902C++ & 0xFFFFFF) | 0x7000000;
         if ((u8)arg1 == 0xFF) {
-            func_09C56EB8_game_sub(obj, &arg0->unk19040[0], &arg0->unk190A0[0], &arg0->unk19460[0]);
+            obj->func_09C56EB8_game_sub(&arg0->unk19040[0], &arg0->unk190A0[0], &arg0->unk19460[0]);
         } else {
             idx = func_088DE060(D_09A4F0D0, arg1);
-            func_09C56EB8_game_sub(obj, &arg0->unk194A0[(u8)idx], &arg0->unk19520[(u8)idx], &arg0->unk19A20[(u8)idx]);
+            obj->func_09C56EB8_game_sub(&arg0->unk194A0[(u8)idx], &arg0->unk19520[(u8)idx], &arg0->unk19A20[(u8)idx]);
         }
         return (char *)obj;
     }

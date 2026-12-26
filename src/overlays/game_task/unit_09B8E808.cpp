@@ -57,9 +57,6 @@ extern f32 D_09C061D8_game_task;
 extern s32 __ptmf_test(f32 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
-extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern void func_09B67B98_game_task(Unk09C18FD0_502C *);
-extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
 extern void func_09B8E1C0_game_task(Unk09C18FD0_502C *);
 extern void func_09B8E628_game_task(Unk09C18FD0_502C *);
 extern s32 func_09B8EE50_game_task(Unk09C18FD0_502C *);
@@ -231,7 +228,7 @@ void func_09B8E808_game_task(Unk09C18FD0_502C *o) {
         case 2:
             if (o->unkC4 != 0) {
                 if (--o->unkC4 == 0 && *(u8 *)(e + 1) != 0xFF) {
-                    func_09B674C0_game_task((Unk09C18FD0_502C *)(char *)o, (UnkObj_A *)((char *)o->unk10), o->unkD + 1, D_09C05EB8_game_task);
+                    o->func_09B674C0_game_task((UnkObj_A *)((char *)o->unk10), o->unkD + 1, D_09C05EB8_game_task);
                     func_09B8E1C0_game_task(o);
                     o->unk34 = D_09C05D18_game_task[0];
                     o->unk38 = 0;
@@ -264,9 +261,9 @@ void func_09B8E808_game_task(Unk09C18FD0_502C *o) {
     vec_rot_y(&acc, ANG(o->unk90[1]));
     vec_add3((Vec *)(&o->unkA0), &acc, (Vec *)(&o->unkA0));
     if (o->unkC2 < def->h1C) {
-        func_09B67B98_game_task((Unk09C18FD0_502C *)(char *)o);
+        o->func_09B67B98_game_task();
     } else {
-        func_09B67BB8_game_task((Unk09C18FD0_502C *)(char *)o);
+        o->func_09B67BB8_game_task();
     }
     f = func_09C3FB70(D_09D1A060, (Vec *)(&o->unk40), 0);
     if (o->unk40.y <= f) {

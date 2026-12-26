@@ -1,0 +1,74 @@
+/* unit_09C6F068: 0x09C6F068-0x09C6F21C, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09C6F068_game_sub.
+ */
+#include "unk_nodes.h"
+#include "unk_objects.h"
+#pragma exceptions off
+
+/* func_09C6F068_game_sub: if the entity passes func_08865BAC, builds a vector
+ * (func_09C729F0_game_sub), tests it (func_09C74D48_game_sub), and if the test
+ * fails allocates an object (func_09C2E5B0_game_sub), initialises it, copies
+ * the vector and parameters into it and pushes it at the head of the list at
+ * D_09D19760_game_sub + 0x19030 (count at +0x19034).
+ */
+
+typedef int s32;
+typedef short s16;
+typedef unsigned char u8;
+typedef float f32;
+
+extern "C" {
+
+extern Unk09D19760 *D_09D19760_game_sub;
+extern u8 func_08865BAC(UnkObj_A *);
+extern s16 func_09C729F0_game_sub(Vec *, UnkObj_A *, s32, s32, void *, s32);
+extern s32 func_09C74D48_game_sub(char *, Vec *, f32, s16, s32);
+extern Unk09D19760_19030_0 *func_09C2E5B0_game_sub(Unk09D19760 *);
+extern void func_09C72700_game_sub(Unk09D19760_19030_0 *, char *, s32, s32);
+
+static inline void vec_copy(Vec *src, Vec *dst) {
+    asm {
+        lv.q C000, 0(src)
+        sv.q C000, 0(dst)
+    }
+}
+
+void func_09C6F068_game_sub(char *ent, s32 a, s32 b, f32 f, s32 c, void *d) {
+    Vec v;
+    s16 r;
+    Unk09D19760_19030_0 *o;
+    Unk09D19760 *g;
+
+    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
+        r = func_09C729F0_game_sub(&v, (UnkObj_A *)ent, a, b, d, c);
+        if (*(u8 *)(ent + 0x1E9) == 1 && ((u8)b == 4 || (u8)b == 16)) {
+            if ((u8)func_09C74D48_game_sub(ent, &v, f, r, b) == 1) {
+                return;
+            }
+        } else {
+            if ((u8)func_09C74D48_game_sub(ent, &v, f, r, b) == 1) {
+                return;
+            }
+        }
+        o = func_09C2E5B0_game_sub(D_09D19760_game_sub);
+        if (o != 0) {
+            o->func_09C56ED8_game_sub();
+            vec_copy(&v, &o->unk10);
+            o->unk3C = f;
+            func_09C72700_game_sub((Unk09D19760_19030_0 *)o, ent, a, b);
+            *(s16 *)((char *)o + 0x2E0) = c;
+            g = D_09D19760_game_sub;
+            o->unk8 = 0;
+            o->unk4 = 0;
+            if (g->unk19030.unk0 != 0) {
+                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+            }
+            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk4++;
+        }
+    }
+}
+
+}

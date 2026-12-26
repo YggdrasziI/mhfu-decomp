@@ -21,7 +21,6 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern char *func_09C2DB98_game_sub(Unk09D19760 *);
-extern void func_09C56ED8_game_sub(Unk09D19760_19030_0 *);
 void func_09C5F6E0_game_sub(Unk09A652A0 *owner, s16 a, u8 kind, s16 b);
 }
 
@@ -50,7 +49,7 @@ void func_09C5F6E0_game_sub(Unk09A652A0 *owner, s16 a, u8 kind, s16 b)
     if (flag != 0 || (func_08865BAC(owner) & 0xFF)) {
         o = func_09C2DB98_game_sub(D_09D19760_game_sub);
         if (o != 0) {
-            func_09C56ED8_game_sub((Unk09D19760_19030_0 *)o);
+            ((Unk09D19760_19030_0 *)o)->func_09C56ED8_game_sub();
             s = D_09D19760_game_sub;
             *(char **)(o + 0x8) = 0;
             *(char **)(o + 0x4) = 0;

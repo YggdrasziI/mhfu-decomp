@@ -37,8 +37,6 @@ extern s16 func_088DA398(UnkObj_A *, u8);
 extern s16 func_088DA740(UnkObj_A *, u16, s16);
 extern s32 func_0885F7D4(Unk08A62C54 *, u8 *);
 extern u16 *func_0885F82C(Unk08A62C54 *, s32);
-extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern void func_09B67BF8_game_task(Unk09C18FD0_502C *, u8, u8);
 extern void func_09B69058_game_task(Unk09C18FD0_502C *, UnkObj_A *);
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
@@ -94,7 +92,7 @@ void Unk089BD290::func_09B68318_game_task() {
 
     ok = 0;
     e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, this->unk15);
-    func_09B674C0_game_task((Unk09C18FD0_502C *)this, e, this->unkD, D_09BFC948_game_task);
+    this->func_09B674C0_game_task(e, this->unkD, D_09BFC948_game_task);
     if (this->unk8B & 1) {
         switch (this->unk26) {
         case 9:
@@ -167,7 +165,7 @@ void Unk089BD290::func_09B68318_game_task() {
     case 0x3C:
     case 0x3D:
         this->func_09B67638_game_task(0x60);
-        func_09B67BF8_game_task((Unk09C18FD0_502C *)this, this->unk8A, 1);
+        this->func_09B67BF8_game_task(this->unk8A, 1);
         break;
     default:
         this->func_09B67638_game_task(0x60);

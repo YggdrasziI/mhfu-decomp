@@ -23,7 +23,6 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, char *, Vec *, s32, u16, u8);
 extern void func_09B6C760_game_task(Unk09C18FD0_502C *);
 extern void func_09C58C50(s32, s32, u8, Vec *, f32);
@@ -52,7 +51,7 @@ void func_09B6BDC0_game_task(Unk09C18FD0_502C *o) {
                 func_09CB22E8(&o->unk40, 0xD, 1.5f);
                 func_09CB22E8(&o->unk40, 0xE, 1.5f);
                 func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), &o->unk40, 0x21, o->unk18, o->unk8A);
-                func_08883B54(D_08A62D8C, 1, 0x93, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, &o->unk40, 1, 0, 0, 0);
+                func_08883B54(D_08A62D8C, 1, 0x93, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 1, 0, 0, 0);
                 break;
             default:
                 func_09C752D0(&o->unk40, 0, 1.0f);
@@ -78,10 +77,10 @@ void func_09B6BDC0_game_task(Unk09C18FD0_502C *o) {
                 }
                 if (IS_LOCAL(o)) {
                     if (o->unkC2 == 1) {
-                        func_08883B54(D_08A62D8C, 1, 0x24, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, &o->unk40, 1, 0, 0, 0);
+                        func_08883B54(D_08A62D8C, 1, 0x24, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 1, 0, 0, 0);
                     }
                     if (o->unkC2 != 0 && o->unkC2 % 15 == 0) {
-                        func_08883B54(D_08A62D8C, 1, 0x25, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, &o->unk40, 1, 0, 0, 0);
+                        func_08883B54(D_08A62D8C, 1, 0x25, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 1, 0, 0, 0);
                     }
                     if (o->unkC2 & 1) {
                         func_09C58C50(0xC000, 0, 2, &o->unk40, 1.0f);
@@ -92,7 +91,7 @@ void func_09B6BDC0_game_task(Unk09C18FD0_502C *o) {
         case 0x16:
             if (o->unkC2 == 0x3E) {
                 if (IS_LOCAL(o)) {
-                    func_08883B54(D_08A62D8C, 1, 0x92, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, &o->unk40, 1, 0, 0, 0);
+                    func_08883B54(D_08A62D8C, 1, 0x92, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 1, 0, 0, 0);
                 }
             }
             func_09B6C760_game_task(o);

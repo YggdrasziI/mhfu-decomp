@@ -73,7 +73,6 @@ extern s32 __ptmf_test(f32 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 extern void func_09B8E1C0_game_task(Unk09C18FD0_502C *);
 extern void func_09B8E628_game_task(Unk09C18FD0_502C *);
 extern f32 func_09B8F060_game_task(Unk09C18FD0_502C *, u16, u16);
@@ -107,7 +106,6 @@ extern F2 D_09C06190_game_task;
 extern f32 D_09C06198_game_task;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk08A62D8C *D_08A62D8C;
-extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
 extern Unk09D19760 *D_09D19760;
@@ -518,7 +516,7 @@ void Unk089BD72C::func_09B8CFE8_game_task() {
     row = &D_09C0BD40_game_task[this->unkD];
     hit = &this->unkE0;
     e = func_088DCEBC(D_09A4F0C4, this->unk15);
-    func_09B674C0_game_task(this, e, this->unkD + 1, D_09C05EB8_game_task);
+    this->func_09B674C0_game_task(e, this->unkD + 1, D_09C05EB8_game_task);
     func_09B8E1C0_game_task(this);
     switch (this->unk28) {
     case 2:
@@ -718,7 +716,7 @@ void Unk089BD72C::func_09B8DB10_game_task() {
         this->unkF = this->unk68->unk1E9;
         this->unk10 = this->unk68;
         this->func_09B67638_game_task(0x1200);
-        func_09B674C0_game_task(this, this->unk68, 0x10, D_09C05EB8_game_task);
+        this->func_09B674C0_game_task(this->unk68, 0x10, D_09C05EB8_game_task);
         this->unk34 = D_09C05D18_game_task[this->unk26];
         this->unk38 = 0;
         vec_copy(&old->unk200, &t);
@@ -739,7 +737,7 @@ void Unk089BD72C::func_09B8DB10_game_task() {
         this->unkB0.z = 0.0f;
         vec_copy(&this->unk40, &this->unk50);
         if (same_id(this->unk18, D_089CC438) == 1) {
-            func_08883B54(D_08A62D8C, 1, 0x96, 0, func_09B67BE8_game_task(this), 0, &this->unk40, 3, 0, 0, 0);
+            func_08883B54(D_08A62D8C, 1, 0x96, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 3, 0, 0, 0);
         }
     }
     set_190(this);

@@ -35,7 +35,6 @@ extern s32 __ptmf_test(f32 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 extern void func_09B9C948_game_task(Unk09C18FD0_502C *);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
@@ -82,7 +81,7 @@ void Unk089BD94C::func_09B9C178_game_task() {
     e = (char *)func_088DCEBC(D_09A4F0C4, this->unk15);
     this->unkC4 = 0;
     mtx_copy((Mtx *)this->unkE0, func_08865F68((UnkObj_A *)e, 0xE));
-    func_09B674C0_game_task(this, (UnkObj_A *)e, this->unkD, D_09C0B318_game_task);
+    this->func_09B674C0_game_task((UnkObj_A *)e, this->unkD, D_09C0B318_game_task);
     *(s16 * *)&this->unk34 = D_09C0B280_game_task[this->unk26];
     this->unk38 = 0;
     this->unk18 = *(u16 *)(e + 0x29A);

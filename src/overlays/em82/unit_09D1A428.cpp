@@ -61,7 +61,6 @@ extern char D_09D30CC8_em82[];
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09C57110(Unk09D19760_19030_0 *, Vec *, s32);
 extern s32 func_09CAE1F0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
 extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, Vec *, char *, char *);
 extern void func_09CADC38(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
@@ -175,7 +174,7 @@ void Unk089BF508::func_09D1A428_em82() {
     switch (this->unk24) {
     case 0:
         s = this->unk60 * (0.8f + 0.2f * func_088526B4(D_089CC438));
-        func_09C57110(this, &off, 0x20);
+        this->func_09C57110_game_sub(&off, 0x20);
         vec_add(&off, &this->unk10, &pos);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&scl, s, s, s, 0.0f);
@@ -187,7 +186,7 @@ void Unk089BF508::func_09D1A428_em82() {
     case 1:
         for (i = 0; i < 4; i++) {
             s = this->unk60 * (0.8f + 0.4f * func_088526B4(D_089CC438));
-            func_09C57110(this, &off, 100);
+            this->func_09C57110_game_sub(&off, 100);
             vec_add(&off, &this->unk10, &pos);
             vec_set(&off, 0.0f, 0.0f, 5.0f * (f32)i, 0.0f);
             vec_xform((Mtx *)D_089CBBE4->unkC80, &off, &off);
@@ -238,7 +237,7 @@ void Unk089BF508::func_09D1A428_em82() {
         break;
     case 6:
         s = this->unk60 * (0.8f + 0.4f * func_088526B4(D_089CC438));
-        func_09C57110(this, &off, 0x14);
+        this->func_09C57110_game_sub(&off, 0x14);
         vec_add(&off, &this->unk10, &pos);
         vec_set(&ang, 0.0f, ANG(this->unk66), ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&scl, s, s, s, 0.0f);

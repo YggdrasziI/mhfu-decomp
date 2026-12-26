@@ -19,7 +19,6 @@ extern "C" {
 extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
 extern Unk09D19760_19030_0 *func_09C31FD0(Unk09D19760 *, u8);
-extern void func_09C56ED8(Unk09D19760_19030_0 *);
 void func_09AB0020_game_task(Unk09AC46B0 *ent, Vec *v);
 }
 
@@ -37,7 +36,7 @@ void func_09AB0020_game_task(Unk09AC46B0 *ent, Vec *v) {
     if ((u8)func_08865BAC(ent) != 0) {
         o = func_09C31FD0(D_09D19760, ent->unk1E8);
         if (o != 0) {
-            func_09C56ED8((Unk09D19760_19030_0 *)o);
+            o->func_09C56ED8_game_sub();
             o->unkC = ent;
             vec_copy(v, &o->unk10);
             g = D_09D19760;

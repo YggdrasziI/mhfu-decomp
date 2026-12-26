@@ -15,7 +15,6 @@ extern "C" {
 extern s16 D_09CF2160_game_sub[];
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
-extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 void Unk089BDE90::func_09C8FB58_game_sub() {
     Slot *p = (Slot *)((char *)this + 0x60);
     s32 i = 0;
@@ -30,7 +29,7 @@ void Unk089BDE90::func_09C8FB58_game_sub() {
             p++;
         } while (i < n);
     }
-    func_09C56F68_game_sub(this);
+    this->func_09C56F68_game_sub();
 }
 
 }

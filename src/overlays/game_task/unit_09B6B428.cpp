@@ -21,7 +21,6 @@ extern Unk089CC438 *D_089CC438;
 extern s8 D_09BFDEF0_game_task[];
 extern char D_09BFDEE8_game_task[];
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 extern void func_09B6B5D0_game_task(Unk09C18FD0_502C *);
 extern void func_09C7BA90(Vec *, s32, s32, s32, f32, s32);
 
@@ -39,7 +38,7 @@ void func_09B6B428_game_task(Unk09C18FD0_502C *o) {
     Vec v;
 
     o->func_09B67638_game_task(0);
-    func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)((char *)o->unk10), D_09BFDEF0_game_task[o->unkD], D_09BFDEE8_game_task);
+    o->func_09B674C0_game_task((UnkObj_A *)((char *)o->unk10), D_09BFDEF0_game_task[o->unkD], D_09BFDEE8_game_task);
     o->unk34 = 0;
     o->unk38 = 0;
     o->unk14 = 0;

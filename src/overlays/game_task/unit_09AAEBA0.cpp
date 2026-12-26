@@ -17,7 +17,6 @@ typedef unsigned char u8;
 extern "C" {
 extern Unk09D19760 *D_09D19760;
 extern char *func_09C31E58(Unk09D19760 *p, u8 arg1);
-extern void func_09C56ED8(Unk09D19760_19030_0 *);
 void func_09AAEBA0_game_task(Unk09AC46B0 *arg0);
 }
 
@@ -29,7 +28,7 @@ void func_09AAEBA0_game_task(Unk09AC46B0 *arg0) {
     if (o == 0) {
         return;
     }
-    func_09C56ED8((Unk09D19760_19030_0 *)o);
+    o->func_09C56ED8_game_sub();
     o->unkC = arg0;
     p = D_09D19760;
     o->unk8 = 0;

@@ -11,11 +11,11 @@ typedef unsigned char u8;
 
 extern "C" {
 
-void func_09B674C0_game_task(Unk09C18FD0_502C *o, UnkObj_A *owner, s32 idx, char *table) {
-    *(char **)&o->unkC8 = table;
-    o->unk2A = 0;
-    o->unk28 = 0;
-    o->func_09B67338_game_task(owner, idx);
+void Unk09C18FD0_502C::func_09B674C0_game_task(UnkObj_A *owner, s32 idx, char *table) {
+    *(char **)&this->unkC8 = table;
+    this->unk2A = 0;
+    this->unk28 = 0;
+    this->func_09B67338_game_task(owner, idx);
 }
 
 }

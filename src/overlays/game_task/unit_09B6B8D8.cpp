@@ -34,11 +34,9 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern Unk09D1A060 *D_09D1A060;
 extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Part *);
-extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C6BA08(Unk09C18FD0_502C *, s32, s32);
 extern void func_09C6BBE0(Vec *, s32, s32, s32);
@@ -78,7 +76,7 @@ static inline u8 is_local(Unk09C18FD0_502C *o) {
 void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
     f32 y;
 
-    func_09B67BB8_game_task((Unk09C18FD0_502C *)o);
+    o->func_09B67BB8_game_task();
     if (o->unkD == 1) {
         o->unk1D = 0;
     } else {
@@ -93,7 +91,7 @@ void func_09B6B8D8_game_task(Unk09C18FD0_502C *o) {
         if (o->unkC2 >= lim) {
             if (is_local(o)) {
                 func_09C75620(((char *)o->unk10), 4, &o->unk40, 1.0f);
-                func_08883B54(D_08A62D8C, 1, 0x47, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, &o->unk40, 4, 0, 0, 0);
+                func_08883B54(D_08A62D8C, 1, 0x47, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 4, 0, 0, 0);
             }
             set_step1(o);
             return;

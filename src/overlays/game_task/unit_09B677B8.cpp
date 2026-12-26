@@ -57,50 +57,50 @@ SET_PMF(set_pmf_770, D_09BFB770_game_task, D_09BFB778_game_task)
 SET_PMF(set_pmf_780, D_09BFB780_game_task, D_09BFB788_game_task)
 SET_PMF(set_pmf_790, D_09BFB790_game_task, D_09BFB798_game_task)
 
-void func_09B677B8_game_task(Unk09C18FD0_502C *o, u8 kind, u8 b, u8 c, u8 d) {
+void Unk09C18FD0_502C::func_09B677B8_game_task(u8 kind, u8 b, u8 c, u8 d) {
     if (kind != 0xFF) {
         switch (kind) {
         case 0:
-            set_pmf_700((char *)o);
+            set_pmf_700((char *)this);
             break;
         case 1:
-            set_pmf_710((char *)o);
+            set_pmf_710((char *)this);
             break;
         case 2:
-            set_pmf_720((char *)o);
+            set_pmf_720((char *)this);
             break;
         case 3:
-            set_pmf_730((char *)o);
+            set_pmf_730((char *)this);
             break;
         case 4:
-            set_pmf_740((char *)o);
+            set_pmf_740((char *)this);
             break;
         case 5:
-            set_pmf_750((char *)o);
+            set_pmf_750((char *)this);
             break;
         case 9:
-            set_pmf_760((char *)o);
+            set_pmf_760((char *)this);
             break;
         case 6:
-            set_pmf_770((char *)o);
+            set_pmf_770((char *)this);
             break;
         case 7:
-            set_pmf_780((char *)o);
+            set_pmf_780((char *)this);
             break;
         case 8:
-            set_pmf_790((char *)o);
+            set_pmf_790((char *)this);
             break;
         }
-        o->unk88 = kind;
+        this->unk88 = kind;
     }
     if (b != 0xFF) {
-        o->unk89 = b;
+        this->unk89 = b;
     }
     if (c != 0xFF) {
-        o->unk8A = c;
+        this->unk8A = c;
     }
     if (d != 0xFF) {
-        o->unk8B = d;
+        this->unk8B = d;
     }
 }
 

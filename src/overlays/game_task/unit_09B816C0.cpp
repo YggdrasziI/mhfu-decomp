@@ -21,7 +21,6 @@ extern F2 D_09C02C70_game_task;
 extern f32 D_09C02C78_game_task;
 extern s32 __ptmf_test(f32 *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
-extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 extern void func_09B814A0_game_task(char *);
 extern void func_09B81ED0_game_task(char *);
 
@@ -84,17 +83,17 @@ void Unk089BD46C::func_09B816C0_game_task() {
     case 0x32:
     case 0x33:
         this->func_09B67638_game_task(0x200);
-        func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
+        this->func_09B674C0_game_task((UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
         break;
     case 7:
         this->func_09B67638_game_task(4);
-        func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
+        this->func_09B674C0_game_task((UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
         break;
     case 8:
     case 0xe:
     case 0xf:
         this->func_09B67638_game_task(4);
-        func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
+        this->func_09B674C0_game_task((UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
         if (func_088D6A1C((UnkObj_A *)*(char **)(o + 0x10), 0xB8) == 1) {
             scale((u8 *)(o + 0x2A), 1.5f);
             scale((u8 *)(o + 0x1E), 1.5f);
@@ -113,19 +112,19 @@ void Unk089BD46C::func_09B816C0_game_task() {
     case 0xd:
     case 0x31:
         this->func_09B67638_game_task(0x400);
-        func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
+        this->func_09B674C0_game_task((UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
         break;
     case 0x1b:
         this->func_09B67638_game_task(0x80);
-        func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
+        this->func_09B674C0_game_task((UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
         break;
     case 0x24:
         this->func_09B67638_game_task(0x84);
-        func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
+        this->func_09B674C0_game_task((UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
         break;
     default:
         this->func_09B67638_game_task(0);
-        func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
+        this->func_09B674C0_game_task((UnkObj_A *)*(char **)(o + 0x10), *(u8 *)(o + 0xD) + 1, D_09C02C68_game_task);
         break;
     }
     func_09B81ED0_game_task(o);

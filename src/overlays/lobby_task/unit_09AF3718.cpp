@@ -25,7 +25,6 @@ extern char D_09B0D828_lobby_task[];
 extern char D_09B0D860_lobby_task[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09D19760_19030_0 *func_09C30DA0(Unk09D19760 *);
-extern void func_09C56ED8(Unk09D19760_19030_0 *);
 extern u8 func_09AF4028_lobby_task(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -58,7 +57,7 @@ void func_09AF3718_lobby_task(Vec *pos, s32 life) {
 
     o = func_09C30DA0(D_09D19760);
     if (o != 0) {
-        func_09C56ED8((Unk09D19760_19030_0 *)o);
+        o->func_09C56ED8_game_sub();
         o->unk24 = 4;
         *(u16 *)((char *)o + 0x60) = ((u16)func_088900C4(D_08A631A0, 1) & 1) ? 0x48 : 0x4A;
         *(u16 *)((char *)o + 0x62) = life;

@@ -1458,7 +1458,6 @@ extern "C" {
 
 extern void func_09CA2770_game_sub(Unk09D19760_19030_0 *);
 extern void func_09CA27F0_game_sub(Unk09D19760_19030_0 *);
-extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
 void Unk089BDFD0::func_09CA2708_game_sub() {
     switch (this->unk24) {
@@ -1470,7 +1469,7 @@ void Unk089BDFD0::func_09CA2708_game_sub() {
         func_09CA27F0_game_sub(this);
         break;
     }
-    func_09C56F68_game_sub(this);
+    this->func_09C56F68_game_sub();
 }
 
 }

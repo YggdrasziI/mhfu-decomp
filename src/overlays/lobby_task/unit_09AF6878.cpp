@@ -32,7 +32,6 @@ extern "C" {
 extern Unk09D19760 *D_09D19760;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760_19030_0 *func_09C31148(Unk09D19760 *);
-extern void func_09C56ED8(Unk09D19760_19030_0 *);
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Unk08A631A0 *D_08A631A0;
@@ -75,7 +74,7 @@ void func_09AF6878_lobby_task(s32 kind, s32 time, s32 step, Vec *pos, char *keys
     if (o == 0) {
         return;
     }
-    func_09C56ED8((Unk09D19760_19030_0 *)o);
+    o->func_09C56ED8_game_sub();
     o->unk24 = kind;
     *(u16 *)((char *)o + 0x62) = time;
     o->unk28 = step;

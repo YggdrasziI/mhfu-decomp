@@ -20,17 +20,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Mtx {
     f32 m[16];
@@ -82,17 +72,7 @@ static inline void mtx_rot_y(Mtx *dst, f32 a) {
     }
 }
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    Vec v10;
-    char pad20[4];
-    u8 kind;
-    char pad25[0x4C - 0x25];
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
     s16 h60;
     u16 h62;
     char pad64[0x70 - 0x64];
@@ -115,14 +95,13 @@ extern char D_09B0D7D0_lobby_task[];
 extern char D_09B0D808_lobby_task[];
 
 extern Obj *func_09C30DA0(Unk09D19760 *);
-extern void func_09C56ED8(Obj *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u8 func_09AF4028_lobby_task(Obj *);
 
 static inline void set_pm(Obj *o, PMF pm) {
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
@@ -134,21 +113,21 @@ void func_09AF3398_lobby_task(UnkObj_A *owner, u8 kind) {
     if (o == 0) {
         return;
     }
-    func_09C56ED8(o);
-    o->kind = kind;
-    o->owner = (char *)owner;
+    o->func_09C56ED8_game_sub();
+    o->unk24 = kind;
+    o->unkC = owner;
     o->h60 = 0x25;
     o->h62 = 0x1E;
     Mtx m;
     Vec v = {7.6f, 2.6f, 13.0f, 0.0f};
-    if (o->kind == 2) {
+    if (o->unk24 == 2) {
         v.x = -v.x;
     }
-    mtx_rot_y(&m, 6.2831855f * (360.0f * (f32)*(s32 *)(o->owner + 0x1F4) / 65536.0f / 360.0f));
+    mtx_rot_y(&m, 6.2831855f * (360.0f * (f32)o->unkC->unk1F4 / 65536.0f / 360.0f));
     vec_xform(&m, &v, &v);
-    func_08865F24((UnkObj_A *)o->owner, &o->v70, 10);
+    func_08865F24(o->unkC, &o->v70, 10);
     vec_add(&o->v70, &v, &o->v70);
-    o->v10 = o->v70;
+    o->unk10 = o->v70;
     o->vA0.x = 0.0f;
     o->vA0.y = 0.0f;
     o->vA0.z = 6.2831855f * ((f32)(func_088900C4(D_08A631A0, 1) % 360) / 360.0f);
@@ -160,16 +139,16 @@ void func_09AF3398_lobby_task(UnkObj_A *owner, u8 kind) {
     o->tblC0 = D_09B0D7D0_lobby_task;
     o->tblC4 = D_09B0D808_lobby_task;
     p = D_09D19760;
-    o->prev = 0;
-    o->next = 0;
+    o->unk8 = 0;
+    o->unk4 = 0;
     if (p->unk19030.unk0 != 0) {
-        o->next = (Obj *)p->unk19030.unk0;
+        o->unk4 = (Obj *)p->unk19030.unk0;
         p->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
     p->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
     p->unk19030.unk4++;
     if (func_09AF4028_lobby_task(o) == 0) {
-        set_pm(o, &C::v7);
+        set_pm(o, &Unk09D19760_19030_0::vfunc_24);
     }
 }
 

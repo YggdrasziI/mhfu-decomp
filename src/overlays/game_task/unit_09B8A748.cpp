@@ -23,8 +23,6 @@ extern s16 D_09C050E0_game_task[];
 extern char D_09C04F78_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09D1A060 *D_09D1A060;
-extern void func_09B67B98_game_task(Unk089BD6A4 *);
-extern void func_09B67BB8_game_task(Unk089BD6A4 *);
 extern void func_09B8B160_game_task(Unk089BD6A4 *);
 extern void func_09B8B288_game_task(Unk089BD6A4 *, s16);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
@@ -132,9 +130,9 @@ void Unk089BD6A4::func_09B8A748_game_task() {
                     func_09C85AF0(&this->unk40, 11, this->unk90[0], this->unk90[1]);
                 }
             }
-            func_09B67B98_game_task(this);
+            this->func_09B67B98_game_task();
         } else {
-            func_09B67BB8_game_task(this);
+            this->func_09B67BB8_game_task();
         }
         if (this->unkC2 > 5) {
             if (this->unk40.y <= func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
@@ -157,7 +155,7 @@ void Unk089BD6A4::func_09B8A748_game_task() {
             }
             return;
         case 1:
-            func_09B67BB8_game_task(this);
+            this->func_09B67BB8_game_task();
             if (this->unkC2 > 15) {
                 if (this->unk40.y <= func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
                     this->unk1D = 0;
@@ -176,7 +174,7 @@ void Unk089BD6A4::func_09B8A748_game_task() {
         }
     case 2:
         if (this->unkC2 < 5) {
-            func_09B67BB8_game_task(this);
+            this->func_09B67BB8_game_task();
         }
         break;
     case 8:
@@ -188,11 +186,11 @@ void Unk089BD6A4::func_09B8A748_game_task() {
             }
         }
         if (this->unkC2 < 5) {
-            func_09B67BB8_game_task(this);
+            this->func_09B67BB8_game_task();
         }
         break;
     case 4:
-        func_09B67BB8_game_task(this);
+        this->func_09B67BB8_game_task();
         if (this->unkC2 > 5) {
             if (this->unkC2 == 7) {
                 func_09B8B288_game_task(this, 1);
@@ -217,7 +215,7 @@ void Unk089BD6A4::func_09B8A748_game_task() {
         break;
     case 6:
         if (this->unkC2 > 0) {
-            func_09B67BB8_game_task(this);
+            this->func_09B67BB8_game_task();
             if (this->unkC2 > 5) {
                 if (this->unk40.y <= func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
                     this->unk1D = 0;
@@ -255,7 +253,7 @@ void Unk089BD6A4::func_09B8A748_game_task() {
                     return;
                 }
             }
-            func_09B67BB8_game_task(this);
+            this->func_09B67BB8_game_task();
             if (++this->unkC4 >= 4) {
                 this->unk8B++;
                 this->unkC4 = 0;

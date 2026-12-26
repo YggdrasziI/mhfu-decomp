@@ -18,8 +18,6 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 extern "C" {
 
 extern Unk09D1A060 *D_09D1A060;
-extern void func_09B67B98_game_task(Unk09C18FD0_502C *);
-extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 
 static inline void set_step(Unk09C18FD0_502C *o) {
@@ -33,9 +31,9 @@ static inline void set_step(Unk09C18FD0_502C *o) {
 void func_09B6D078_game_task(Unk09C18FD0_502C *o) {
     o->unk1D = 0x63;
     if (++o->unkC2 < 0) {
-        func_09B67B98_game_task((Unk09C18FD0_502C *)o);
+        o->func_09B67B98_game_task();
     } else {
-        func_09B67BB8_game_task((Unk09C18FD0_502C *)o);
+        o->func_09B67BB8_game_task();
     }
     if (o->unk40.y <= func_09C3FB70(D_09D1A060, &o->unk40, 0)) {
         o->unk1D = 0;

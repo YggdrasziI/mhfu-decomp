@@ -13,40 +13,9 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    Vec pos;
-    char pad20[4];
-    u8 kind;
-    char pad25[3];
-    u8 step;
-    char pad29[2];
-    u8 b2B;
-    char *mdl;
-    char *tex;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-    char pad3C[8];
-    char *node;
-    u32 flags;
-    PMF pm;
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
     u16 part;
     u16 life;
     char pad64[12];
@@ -69,7 +38,6 @@ extern char D_09B0D888_lobby_task[];
 extern char D_09B0D8D0_lobby_task[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Obj *func_09C30DA0(Unk09D19760 *);
-extern void func_09C56ED8(Obj *);
 extern u8 func_09AF4028_lobby_task(Obj *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -101,17 +69,17 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
 static inline void link(Unk09D19760 *g, Obj *o) {
-    o->prev = 0;
-    o->next = 0;
+    o->unk8 = 0;
+    o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        o->next = (Obj *)g->unk19030.unk0;
+        o->unk4 = (Obj *)g->unk19030.unk0;
         g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
     g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
@@ -123,22 +91,22 @@ void func_09AF39B8_lobby_task(Vec *pos, u8 kind, u8 side, f32 grow) {
 
     o = func_09C30DA0(D_09D19760);
     if (o != 0) {
-        func_09C56ED8(o);
-        o->kind = kind;
+        o->func_09C56ED8_game_sub();
+        o->unk24 = kind;
         o->part = 0x5E;
         o->life = 10;
-        o->step = 0;
-        o->b2B = side;
+        o->unk28 = 0;
+        o->unk2B = side;
         vec_copy(pos, &o->base);
-        vec_copy(pos, &o->pos);
+        vec_copy(pos, &o->unk10);
         o->base.y += 20.0f;
-        o->pos.y += 20.0f;
+        o->unk10.y += 20.0f;
         o->ang.x = 0.0f;
         o->ang.y = 0.0f;
         o->ang.z = ANG(func_088900C4(D_08A631A0, 1));
         vec_zero(&o->turn);
         vec_set(&o->scale, 0.4f, 0.4f, 1.0f, grow);
-        if (o->b2B == 0) {
+        if (o->unk2B == 0) {
             o->speed.x = -75.0f / (f32)o->life;
         } else {
             o->speed.x = 62.0f / (f32)o->life;

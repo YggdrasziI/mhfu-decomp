@@ -15,14 +15,12 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
-
 u8 func_09B6D148_game_task(Unk09C18FD0_502C *o) {
     o->unk14 = 0;
     if (++o->unkC2 > 0x1E) {
         return 1;
     }
-    func_09B67BB8_game_task((Unk09C18FD0_502C *)o);
+    o->func_09B67BB8_game_task();
     o->unk90[0] -= 0x400;
     o->unk90[1] -= 0x400;
     return 0;

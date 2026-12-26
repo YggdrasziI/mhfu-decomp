@@ -43,7 +43,6 @@ extern s16 D_09D350A0_em54[];
 extern s16 D_09D350A8_em54[];
 extern f32 D_09D350B0_em54[];
 
-extern void func_09B67B98(Unk09C18FD0_502C *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(Unk08A62D8C *, f32);
@@ -198,7 +197,7 @@ void Unk089BEB90::func_09D1AF38_em54() {
     q = sub->unk20;
     this->unk1D = 99;
     vec_copy(&this->unk40, &this->unk50);
-    func_09B67B98(this);
+    this->func_09B67B98_game_task();
     if (++this->unkC2 > life) {
         switch (this->unkD) {
         case 0:

@@ -20,8 +20,6 @@ extern Unk09D1A060 *D_09D1A060;
 extern F2 D_09C061E0_game_task;
 extern f32 D_09C061E8_game_task;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B67B98_game_task(Unk09C18FD0_502C *);
-extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -52,9 +50,9 @@ void func_09B8EEF8_game_task(Unk09C18FD0_502C *o) {
     vec_copy((Vec *)(&o->unk40), (Vec *)(&o->unk50));
     o->unk1D = 99;
     if (o->unkC2 < 20) {
-        func_09B67B98_game_task((Unk09C18FD0_502C *)(char *)o);
+        o->func_09B67B98_game_task();
     } else {
-        func_09B67BB8_game_task((Unk09C18FD0_502C *)(char *)o);
+        o->func_09B67BB8_game_task();
     }
     y = func_09C3FB70(D_09D1A060, (Vec *)(&o->unk40), 0);
     if (o->unk40.y <= y) {

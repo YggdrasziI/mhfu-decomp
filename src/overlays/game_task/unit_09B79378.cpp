@@ -67,7 +67,6 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32
 extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09B67BB8_game_task(Unk089BD428 *);
 extern void func_09B734F0_game_task(Unk089BD428 *, UnkObj_A *, s32, s32, Vec *);
 extern void func_09B7EA50_game_task(Unk089BD428 *);
 extern void func_09B7EEF8_game_task(Unk089BD428 *);
@@ -578,7 +577,7 @@ void Unk089BD428::func_09B79378_game_task() {
         if (this->unkC2 > t) {
             vec_scale(&this->unkA0, &this->unkA0, 1.0f / (f32)(this->unkC2 - t));
         }
-        func_09B67BB8_game_task(this);
+        this->func_09B67BB8_game_task();
         if (SAME()) {
             if (this->unkC2 < end - 5) {
                 if (this->unkC2 == 1 || this->unkC2 % 3 != 1) {
@@ -698,7 +697,7 @@ void Unk089BD428::func_09B79378_game_task() {
     case 0x1c:
     case 0x27:
     case 0x28:
-        func_09B67BB8_game_task(this);
+        this->func_09B67BB8_game_task();
         if (SAME()) {
             s32 arg = 0;
             if (this->unkC2 >= 3 && (this->unkD == 0x1C || this->unkD == 0x28)) {
@@ -877,12 +876,12 @@ void Unk089BD428::func_09B79378_game_task() {
     case 0x21:
     case 0x23:
     case 0x29:
-        func_09B67BB8_game_task(this);
+        this->func_09B67BB8_game_task();
         break;
     case 0xF:
     case 0x1E:
     case 0x22:
-        func_09B67BB8_game_task(this);
+        this->func_09B67BB8_game_task();
         if (this->unkA0.y <= -300.0f) {
             this->unkA0.y = -300.0f;
         }
@@ -895,7 +894,7 @@ void Unk089BD428::func_09B79378_game_task() {
             this->unk14 = 0;
             flag = 1;
         }
-        func_09B67BB8_game_task(this);
+        this->func_09B67BB8_game_task();
         break;
     case 8:
         w = this->unk10;
@@ -957,7 +956,7 @@ void Unk089BD428::func_09B79378_game_task() {
         this->unk66 = this->unk90[1];
         break;
     case 0x13:
-        func_09B67BB8_game_task(this);
+        this->func_09B67BB8_game_task();
         if (SAME() && (this->unkC2 & 1) == 0) {
             func_09C9BB28(&this->unk40, 0x16, 2.0f, this->unk10->unk1E8);
         }
@@ -1070,7 +1069,7 @@ void Unk089BD428::func_09B79378_game_task() {
         break;
     case 0x20:
         if (this->unk112 != 0) {
-            func_09B67BB8_game_task(this);
+            this->func_09B67BB8_game_task();
             if (this->unkA0.y <= -300.0f) {
                 this->unkA0.y = -300.0f;
             }

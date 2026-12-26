@@ -69,7 +69,6 @@ extern f32 D_09D350B0_em54[];
 extern Node *func_09B66C68(Unk09C18FD0 *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern f32 func_088526B4(Unk089CC438 *);
-extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -239,7 +238,7 @@ void Unk089BEB90::func_09D1A640_em54() {
             vec_rot_y(&e->vel, ANG(this->unk90[1]));
         }
     }
-    func_09B674C0((Unk09C18FD0_502C *)this, (UnkObj_A *)o, D_09D34E88_em54[this->unkD] + acc, D_09D34E80_em54);
+    this->func_09B674C0_game_task((UnkObj_A *)o, D_09D34E88_em54[this->unkD] + acc, D_09D34E80_em54);
     this->unk34 = D_09D34D60_em54[this->unk26];
     this->unk38 = 0;
     switch (this->unkD) {

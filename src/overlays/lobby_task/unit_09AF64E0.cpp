@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF64E0_lobby_task.
  */
 #include "unk_sound.h"
+#include "unk_objects.h"
 #include "unk_nodes.h"
 #pragma optimize_for_size off
 
@@ -24,42 +25,9 @@ typedef union Col {
     } c;
 } Col;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Obj {
-    char *vt;
-    struct Obj *next;
-    struct Obj *prev;
-    char *ent;          /* 0x0C */
-    Vec pos;            /* 0x10 */
-    char pad20[4];
-    u8 kind;            /* 0x24 */
-    char pad25[3];
-    u8 step;            /* 0x28 */
-    char pad29;
-    u8 b2A;
-    u8 b2B;
-    char *mdl;          /* 0x2C */
-    char *anim;         /* 0x30 */
-    char pad34[4];
-    s16 timer;          /* 0x38 */
-    char pad3A[2];
-    f32 f3C;
-    char pad40[4];
-    char *node;         /* 0x44 */
-    s32 flags;          /* 0x48 */
-    PMF pm;             /* 0x4C */
-    char pad58[8];
+typedef struct Obj : Unk09D19760_19030_0 {
     u16 h60;
     u16 h62;
     char pad64[0xC];
@@ -77,7 +45,6 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760;
 extern Obj *func_09C31148(Unk09D19760 *);
-extern void func_09C56ED8(Obj *);
 extern void func_09C85AF0(Vec *, s32, u16, u16);
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -145,11 +112,11 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
 
 static inline void store_pm(Obj *o, PMF pm) {
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
-void func_09AF64E0_lobby_task(s32 kind, s32 time, char *ent, f32 speed) {
+void func_09AF64E0_lobby_task(s32 kind, s32 time, UnkObj_A *ent, f32 speed) {
     Obj *o;
     Unk09D19760 *g;
 
@@ -157,39 +124,39 @@ void func_09AF64E0_lobby_task(s32 kind, s32 time, char *ent, f32 speed) {
     if (o == 0) {
         return;
     }
-    func_09C56ED8(o);
-    o->kind = kind;
+    o->func_09C56ED8_game_sub();
+    o->unk24 = kind;
     o->h62 = time;
-    o->ent = ent;
+    o->unkC = ent;
     o->h60 = 0x29;
-    vec_copy_to(&o->pos, (Vec *)(o->ent + 0x200));
-    vec_copy_to(&o->base, (Vec *)(o->ent + 0x200));
-    vec_set(&o->v90, -0.17453294f, ANG(*(s32 *)(o->ent + 0x1F4)), 0.0f, 0.0f);
+    vec_copy_to(&o->unk10, &o->unkC->unk200);
+    vec_copy_to(&o->base, &o->unkC->unk200);
+    vec_set(&o->v90, -0.17453294f, ANG(o->unkC->unk1F4), 0.0f, 0.0f);
     {
         Mtx m;
         Vec ofs = { 220.0f, 105.0f, 5.0f, 0.0f };
 
         mtx_make_rot_y(&m, o->v90.y - 1.5707964f);
         vec_xform(&ofs, &ofs, &m);
-        vec_add(&ofs, &o->pos, &o->pos);
+        vec_add(&ofs, &o->unk10, &o->unk10);
     }
     vec_set(&o->vA0, 1.0f, 1.0f, 1.0f, 0.0f);
-    o->f3C = 0.0f;
+    o->unk3C = 0.0f;
     vec_set(&o->v80, 0.0f, 10.0f, 200.0f * speed, 0.0f);
-    func_09C85AF0(&o->pos, 0xA, ANGR(o->v90.x), ANGR(o->v90.y) - 0x4000);
-    func_08883988(D_08A62D8C, 6, 0x38, 0, 0x80, o->kind, 0, 0, 0);
+    func_09C85AF0(&o->unk10, 0xA, ANGR(o->v90.x), ANGR(o->v90.y) - 0x4000);
+    func_08883988(D_08A62D8C, 6, 0x38, 0, 0x80, o->unk24, 0, 0, 0);
     o->keys = 0;
     g = D_09D19760;
-    o->prev = 0;
-    o->next = 0;
+    o->unk8 = 0;
+    o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        o->next = (Obj *)g->unk19030.unk0;
+        o->unk4 = (Obj *)g->unk19030.unk0;
         g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
     }
     g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
     g->unk19030.unk4++;
     if (func_09AF71E0_lobby_task(o) == 0) {
-        store_pm(o, &C::v7);
+        store_pm(o, &Unk09D19760_19030_0::vfunc_24);
     }
 }
 

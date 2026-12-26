@@ -53,7 +53,6 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CE7098_game_sub[];
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-s16 func_09C57000_game_sub(void *arg0, char *arg1);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 void func_09C60B50_game_sub(Unk089BDC38 *p, Vec *v, s16 i);
 void func_09C60728_game_sub(Unk09D19760_19030_0 *p, Mtx *m, s16 i);
@@ -70,7 +69,7 @@ void Unk089BDC38::func_09C600B8_game_sub() {
     owner = (char *)this->unkC;
     this->unk28 = 0;
     this->unk29 = 0;
-    this->unk60 = func_09C57000_game_sub(this, owner);
+    this->unk60 = this->func_09C57000_game_sub(owner);
     n = D_09CE7098_game_sub[this->unk24];
     if ((*(Unk09D19760_19BC0 * *)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, n, 5, (this->unk48 & 4) != 0)) == 0) {
         this->unk48 &= ~0x10;

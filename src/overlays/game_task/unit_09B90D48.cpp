@@ -30,7 +30,6 @@ extern "C" {
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09D1A060 *D_09D1A060;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern s32 func_09B67BE8_game_task(Unk089BD7F8 *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -599,7 +598,7 @@ void Unk089BD7F8::func_09B90D48_game_task() {
         this->unk84->unk4 &= ~4;
     }
     if (sub->unk48 == 1) {
-        func_08883B54(D_08A62D8C, 1, 0x88, 0, func_09B67BE8_game_task(this), 0, &this->unk40, 1, 0, 0, 0);
+        func_08883B54(D_08A62D8C, 1, 0x88, 0, this->func_09B67BE8_game_task(), 0, &this->unk40, 1, 0, 0, 0);
         sub->unk48 = 0;
     }
 }

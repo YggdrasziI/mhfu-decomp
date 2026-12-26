@@ -26,7 +26,6 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760;
 extern Unk09D19760_19030_0 *func_09C31148(Unk09D19760 *);
-extern void func_09C56ED8(Unk09D19760_19030_0 *);
 extern u8 func_09AF71E0_lobby_task(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -65,7 +64,7 @@ void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale,
     if (o == 0) {
         return;
     }
-    func_09C56ED8((Unk09D19760_19030_0 *)o);
+    o->func_09C56ED8_game_sub();
     o->unk24 = kind;
     o->unkC = (UnkObj_A *)ent;
     o->unk28 = 0;

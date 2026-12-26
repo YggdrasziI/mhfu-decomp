@@ -1,0 +1,61 @@
+/* unit_09C7BE20: 0x09C7BE20-0x09C7BF28, overlay game_sub.ovl (ULES01213)
+ *
+ * Bounds (hypothesis): one function, func_09C7BE20_game_sub.
+ */
+#include "unk_main.h"
+#include "unk_nodes.h"
+#pragma exceptions off
+
+/* func_09C7BE20_game_sub: allocates an object (func_09C2E958_game_sub),
+ * pushes it at the head of the list at D_09D19760_game_sub + 0x19030 (count
+ * at +0x19034), initialises it (func_09C56ED8_game_sub), then stores two
+ * bytes, a float, a vector and a random halfword into it.
+ */
+
+typedef int s32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef float f32;
+
+extern "C" {
+
+extern Unk09D19760 *D_09D19760_game_sub;
+extern Unk08A631A0 *D_08A631A0;
+extern u16 func_088900C4(Unk08A631A0 *, s32);
+extern Unk09D19760_19030_0 *func_09C2E958_game_sub(Unk09D19760 *);
+
+static inline void vec_copy(Vec *dst, Vec *src) {
+    asm {
+        lv.q C000, 0(src)
+        sv.q C000, 0(dst)
+    }
+}
+
+void func_09C7BE20_game_sub(Vec *pos, s32 a, f32 f, s32 b) {
+    Unk09D19760_19030_0 *o;
+    Unk09D19760 *g;
+
+    o = func_09C2E958_game_sub(D_09D19760_game_sub);
+    if (o != 0) {
+        g = D_09D19760_game_sub;
+        o->unk8 = 0;
+        o->unk4 = 0;
+        if (g->unk19030.unk0 != 0) {
+            o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
+            g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+        }
+        g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        g->unk19030.unk4++;
+        o->func_09C56ED8_game_sub();
+        o->unk24 = a;
+        *(s32 *)&o->unkC = 0;
+        o->unk40 = 0;
+        o->unk3C = f;
+        vec_copy(&o->unk10, pos);
+        o->unk3A = func_088900C4(D_08A631A0, 1);
+        o->unk2B = 0xFF;
+        *(u8 *)((char *)o + 0x330) = b;
+    }
+}
+
+}

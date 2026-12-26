@@ -43,7 +43,6 @@ extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -145,7 +144,7 @@ void Unk089BF4C4::func_09D50308_em75() {
         return;
     }
     this->func_09B67638_game_task(0x200);
-    func_09B674C0(this, e, this->unkD, D_09D62378_em75);
+    this->func_09B674C0_game_task(e, this->unkD, D_09D62378_em75);
     this->unk34 = D_09D62308_em75[this->unk26];
     this->unk38 = 0;
     this->unk18 = e->unk29A;

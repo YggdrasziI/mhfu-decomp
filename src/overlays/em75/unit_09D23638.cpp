@@ -35,7 +35,6 @@ extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern Unk089BF314 *func_09C322C0(Unk09D19760 *, u8);
-extern void func_09C56ED8(Unk089BF314 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -132,7 +131,7 @@ void Unk089BF314::func_09D23638_em75() {
         if (crossed(this->unk68, this->unkC->unk80.unk10[0].unk4, (f32)((s32)(this->unk68 + this->unkC->unk80.unk10[0].unk4) / 8 * 8)) == 1) {
             c = func_09C322C0(D_09D19760, this->unkC->unk1E8);
             if (c != 0) {
-                func_09C56ED8(c);
+                c->func_09C56ED8_game_sub();
                 c->unk24 = 1;
                 vec_copy(&this->unk10, &c->unkA0);
                 c->unk78 = D2R(60.0f) + D2R(5.0f) * func_088526F8(D_089CC438);

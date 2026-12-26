@@ -26,7 +26,6 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Unk09D19760_19030_0 *func_09C30ED8(Unk09D19760 *);
-extern void func_09C56ED8(Unk09D19760_19030_0 *);
 extern u8 func_09AF5210_lobby_task(Unk09D19760_19030_0 *);
 
 static inline void store_pm(Unk09D19760_19030_0 *o, PMF pm) {
@@ -103,7 +102,7 @@ void func_09AF4958_lobby_task(char *src, s16 joint, u8 kind) {
 
     o = func_09C30ED8(D_09D19760);
     if (o != 0) {
-        func_09C56ED8((Unk09D19760_19030_0 *)o);
+        o->func_09C56ED8_game_sub();
         o->unk24 = kind;
         *(u16 *)((char *)o + 0x60) = 0x17;
         *(u16 *)((char *)o + 0x62) = 10;

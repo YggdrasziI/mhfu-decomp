@@ -23,7 +23,6 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760;
 extern Unk09D19760_19030_0 *func_09C30ED8(Unk09D19760 *);
-extern void func_09C56ED8(Unk09D19760_19030_0 *);
 extern u8 func_09AF5210_lobby_task(Unk09D19760_19030_0 *);
 
 static inline void store_pm(Unk09D19760_19030_0 *o, PMF pm) {
@@ -111,7 +110,7 @@ void func_09AF46B0_lobby_task(u8 kind, Vec *pos, Mtx *mtx, char *owner, s16 dela
 
     o = func_09C30ED8(D_09D19760);
     if (o != 0) {
-        func_09C56ED8((Unk09D19760_19030_0 *)o);
+        o->func_09C56ED8_game_sub();
         o->unk24 = kind;
         *(u16 *)((char *)o + 0x60) = 0x37;
         *(u16 *)((char *)o + 0x62) = 30;

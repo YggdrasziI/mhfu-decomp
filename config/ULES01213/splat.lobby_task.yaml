@@ -1219,7 +1219,7 @@ segments:
       - [0x93188, c, overlays/lobby_task/unit_09AF2388]
       - [0x93300, cpp, overlays/lobby_task/unit_09AF2500]
       - [0x933A0, cpp, overlays/lobby_task/unit_09AF25A0]
-      - [0x93400, c, overlays/lobby_task/unit_09AF2600]
+      - [0x93400, cpp, overlays/lobby_task/unit_09AF2600]
       - [0x934B0, cpp, overlays/lobby_task/unit_09AF26B0]
       - [0x938C8, cpp, overlays/lobby_task/unit_09AF2AC8]
       - [0x93958, cpp, overlays/lobby_task/unit_09AF2B58]

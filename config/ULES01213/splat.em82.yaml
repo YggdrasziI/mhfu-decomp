@@ -71,7 +71,7 @@ segments:
       - [0x040, pad, pad_09D1A1C0]
       - [0x080, cpp, overlays/em82/unit_09D1A200]
       - [0xB8, cpp, overlays/em82/unit_09D1A238]
-      - [0x118, c, overlays/em82/unit_09D1A298]
+      - [0x118, cpp, overlays/em82/unit_09D1A298]
       - [0x210, cpp, overlays/em82/unit_09D1A390]
       - [0x218, cpp, overlays/em82/unit_09D1A398]
       - [0x220, cpp, overlays/em82/unit_09D1A3A0]

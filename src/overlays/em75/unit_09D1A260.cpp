@@ -16,7 +16,6 @@ typedef int s32;
 extern "C" {
 extern Unk09D19760 *D_09D19760;
 extern Unk09D19760_19030_0 *func_09C2FCB0(Unk09D19760 *);
-extern void func_09C56ED8(Unk09D19760_19030_0 *);
 void func_09D1A260_em75(Unk089BB69C *ent);
 }
 
@@ -26,7 +25,7 @@ void func_09D1A260_em75(Unk089BB69C *ent) {
 
     o = func_09C2FCB0(D_09D19760);
     if (o != 0) {
-        func_09C56ED8((Unk09D19760_19030_0 *)o);
+        o->func_09C56ED8_game_sub();
         o->unkC = ent;
         g = D_09D19760;
         o->unk8 = 0;

@@ -81,6 +81,13 @@ typedef struct Unk09C18FD0_502C {
     void func_09B67698_game_task();
     int func_09B68068_game_task(unsigned short);
     int func_09B68148_game_task();
+    void func_09B674C0_game_task(struct UnkObj_A *, int, char *);
+    int func_09B67628_game_task(int);
+    void func_09B677B8_game_task(unsigned char, unsigned char, unsigned char, unsigned char);
+    void func_09B67B98_game_task();
+    void func_09B67BB8_game_task();
+    int func_09B67BE8_game_task();
+    void func_09B67BF8_game_task(unsigned char, unsigned char);
 #else
     /* 0x0 */ void *unk0; /* table of virtual functions */
 #endif
@@ -94,7 +101,7 @@ typedef struct Unk09C18FD0_502C {
     /* 0x14 */ unsigned char unk14;
     /* 0x15 */ unsigned char unk15;
     /* 0x16 */ unsigned char unk16;
-    char pad17[0x1];
+    /* 0x17 */ unsigned char unk17;
     /* 0x18 */ unsigned short unk18;
     /* 0x1A */ unsigned short unk1A;
     /* 0x1C */ unsigned char unk1C; /* to 0x33: copied from an element of unkC8 */
@@ -135,10 +142,10 @@ typedef struct Unk09C18FD0_502C {
     /* 0x6D */ unsigned char unk6D;
     char pad6E[0x2];
     /* 0x70 */ int unk70;
-    char pad74[0x1];
+    /* 0x74 */ unsigned char unk74;
     /* 0x75 */ unsigned char unk75;
     /* 0x76 */ unsigned char unk76;
-    char pad77[0x1];
+    /* 0x77 */ unsigned char unk77;
 #ifdef __cplusplus
     /* 0x78 */ void (Unk09C18FD0_502C::*unk78)();
 #else
@@ -217,6 +224,13 @@ typedef struct Unk09D19760_19030_0 {
     virtual void vfunc_1C();
     virtual void vfunc_20();
     virtual void vfunc_24();
+    void func_09C56EB8_game_sub(struct UnkObj_A_50 *, struct UnkObj_A_80 *, struct UnkObj_A_70 *);
+    void func_09C56ED8_game_sub();
+    void func_09C56F68_game_sub();
+    void func_09C56FB0_game_sub(Vec *);
+    float func_09C56FF0_game_sub();
+    short func_09C57000_game_sub(char *);
+    void func_09C57110_game_sub(Vec *, int);
 #else
     /* 0x0 */ void *unk0; /* table of virtual functions */
 #endif

@@ -27,7 +27,6 @@ extern F2 D_09D621E8_em75;
 extern f32 D_09D621F0_em75;
 extern s32 __ptmf_test(f32 *);
 extern s8 func_088DE060(Unk09A4F0D0 *, u8);
-extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -53,7 +52,7 @@ void Unk089BF480::func_09D4F100_em75() {
         return;
     } else {
         this->func_09B67638_game_task(0x200);
-        func_09B674C0(this, e, 1, D_09D61E20_em75);
+        this->func_09B674C0_game_task(e, 1, D_09D61E20_em75);
         o->unk34 = D_09D61DE8_em75[o->unk26];
         o->unk38 = 0;
         o->unk18 = e->unk29A;

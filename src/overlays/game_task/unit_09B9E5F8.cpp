@@ -17,49 +17,10 @@ typedef unsigned char u8;
 typedef unsigned long long u64;
 typedef float f32;
 
-struct Obj {
-    virtual void v08(s32);
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
+struct Obj : Unk09C18FD0_502C {
     virtual void v44(char *);
     virtual void v48();
     virtual void v4C(char *);
-    Obj *next;      /* 0x04 */
-    Obj *prev;      /* 0x08 */
-    u8 bC;
-    u8 kind;        /* 0x0D */
-    u8 bE;
-    u8 bF;
-    char *owner;    /* 0x10 */
-    u8 b14;
-    u8 b15;
-    char pad16[2];
-    u16 id;         /* 0x18 */
-    char pad1A[4];
-    u8 b1E;         /* 0x1E */
-    char pad1F[0x21];
-    Vec pos;        /* 0x40 */
-    char pad50[0x25];
-    u8 b75;
-    u8 b76;
-    u8 b77;
-    char pad78[0x12];
-    u8 b8A;
-    char pad8B[9];
-    s32 w94;
-    char pad98[0x48];
 };
 
 extern "C" {
@@ -68,7 +29,6 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern s32 func_09B67BE8_game_task(Obj *);
 
 static inline void vec_rot_y(Vec *v, f32 a) {
     f32 *pa = &a;
@@ -94,8 +54,8 @@ static inline void link(Unk09C18FD0 *m, Obj *o) {
     if (m->unk502C == 0) {
         m->unk502C = (Unk09C18FD0_502C *)o;
     } else {
-        o->next = (Obj *)m->unk502C;
-        o->prev = 0;
+        o->unk4 = (Obj *)m->unk502C;
+        o->unk8 = 0;
         m->unk502C->unk8 = (Unk09C18FD0_502C *)o;
         m->unk502C = (Unk09C18FD0_502C *)o;
     }
@@ -108,31 +68,31 @@ static inline void link(Unk09C18FD0 *m, Obj *o) {
 void func_09B9E5F8_game_task(Obj *o, Unk09A652A0 *owner, Vec *pos, s32 kind, u16 id) {
     Vec v;
 
-    o->bC = 0x32;
-    o->kind = kind;
-    o->bF = 0;
-    o->owner = (char *)owner;
-    o->b15 = owner->unk1E6;
-    o->pos.x = pos->x;
-    o->pos.y = pos->y;
-    o->pos.z = pos->z;
-    o->pos.w = pos->w;
-    o->id = id;
-    o->b75 = 1;
-    o->w94 = owner->unk1F4;
-    switch (o->kind) {
+    o->unkC = 0x32;
+    o->unkD = kind;
+    o->unkF = 0;
+    o->unk10 = owner;
+    o->unk15 = owner->unk1E6;
+    o->unk40.x = pos->x;
+    o->unk40.y = pos->y;
+    o->unk40.z = pos->z;
+    o->unk40.w = pos->w;
+    o->unk18 = id;
+    o->unk75 = 1;
+    o->unk90[1] = owner->unk1F4;
+    switch (o->unkD) {
     case 0:
     case 6:
     default:
-        o->pos.y += 50.0f;
-        if (o->id == D_089CC438->unk6AF0E) {
-            func_08883B54(D_08A62D8C, 1, 0x3C, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
+        o->unk40.y += 50.0f;
+        if (o->unk18 == D_089CC438->unk6AF0E) {
+            func_08883B54(D_08A62D8C, 1, 0x3C, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 1, 0, 0, 0);
         }
         break;
     case 1:
-        o->pos.y += 75.0f;
-        if (o->id == D_089CC438->unk6AF0E) {
-            func_08883B54(D_08A62D8C, 1, 0x3C, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
+        o->unk40.y += 75.0f;
+        if (o->unk18 == D_089CC438->unk6AF0E) {
+            func_08883B54(D_08A62D8C, 1, 0x3C, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 1, 0, 0, 0);
         }
         break;
     case 4:
@@ -140,18 +100,18 @@ void func_09B9E5F8_game_task(Obj *o, Unk09A652A0 *owner, Vec *pos, s32 kind, u16
         v.y = 0.0f;
         v.z = 80.0f;
         vec_rot_y(&v, ANG(owner->unk1F4));
-        o->pos.x += v.x;
-        o->pos.y += v.y;
-        o->pos.z += v.z;
+        o->unk40.x += v.x;
+        o->unk40.y += v.y;
+        o->unk40.z += v.z;
         break;
     case 5:
-        o->pos.y += 35.0f;
-        if (o->id == D_089CC438->unk6AF0E) {
-            func_08883B54(D_08A62D8C, 1, 0x3C, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
+        o->unk40.y += 35.0f;
+        if (o->unk18 == D_089CC438->unk6AF0E) {
+            func_08883B54(D_08A62D8C, 1, 0x3C, 0, o->func_09B67BE8_game_task(), 0, &o->unk40, 1, 0, 0, 0);
         }
         break;
     }
-    o->b8A = 0;
+    o->unk8A = 0;
     if (owner != 0) {
         switch ((u8)kind) {
         case 0:
