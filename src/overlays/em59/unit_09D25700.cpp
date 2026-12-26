@@ -39,8 +39,8 @@ void Unk089BF0D8::vfunc_80() {
     Vec pos;
     Vec ofs;
 
-    if (this->unk324 != this->unk790.unk2) {
-        sub->unk2 = this->unk324;
+    if (this->unk324[0] != this->unk790.unk2) {
+        sub->unk2 = this->unk324[0];
     }
     if (func_08865CB8(this, 2, 0x19) || func_08865CB8(this, 2, 0x1A) || func_08865CB8(this, 2, 0x1B) ||
         func_08865CB8(this, 2, 0x1C) || func_08865CB8(this, 2, 0x1D)) {

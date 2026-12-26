@@ -36,7 +36,7 @@ u8 func_09AA9650_lobby_task(Unk088CE05C *o) {
         default:
             break;
         case 9:
-            if (o->unk324 == 0x1AA && (u8)func_08864408(144.0f, &o->unk80, 0) == 1) {
+            if (o->unk324[0] == 0x1AA && (u8)func_08864408(144.0f, &o->unk80, 0) == 1) {
                 return 0;
             }
             break;

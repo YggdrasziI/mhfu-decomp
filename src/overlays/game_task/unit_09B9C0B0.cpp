@@ -24,7 +24,7 @@ void Unk089BD94C::func_09B9C0B0_game_task(UnkObj_A *o, s32 kind) {
     this->unkC = 0x26;
     this->unkD = kind;
     this->unk15 = o->unk1E6;
-    this->unkC2 = o->unk324;
+    this->unkC2 = o->unk324[0];
     this->unk10 = o;
     this->unkF = o->unk1E9;
     this->unk66 = o->unk1F4;

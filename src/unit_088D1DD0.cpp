@@ -20,7 +20,7 @@ void Unk088CE05C::vfunc_1C() {
     u16 temp_v0;
     u16 temp_v1;
 
-    temp_v1 = this->unk324;
+    temp_v1 = this->unk324[0];
     if (this->unk684 != temp_v1) {
         this->unk684 = temp_v1;
     }

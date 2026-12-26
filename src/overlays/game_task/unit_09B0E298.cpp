@@ -22,7 +22,7 @@ extern Vec D_09BDA8D0_game_task;
 }
 
 void Unk089BC65C::vfunc_80() {
-    switch (this->unk324) {
+    switch (this->unk324[0]) {
     case 0x3EB:
         if (func_08864348(&this->unk80, 0, 18.0f)) {
             func_09C6F220(this, 1, 0);

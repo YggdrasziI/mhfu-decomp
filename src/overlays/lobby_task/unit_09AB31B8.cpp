@@ -75,7 +75,7 @@ extern "C" void func_09AB31B8_lobby_task(Unk088CE05C *o) {
     case 2:
     default:
         o->unk1D6 += 1;
-        if (o->unk324 == 0x731) {
+        if (o->unk324[0] == 0x731) {
             if (o->unk1D6 >= D_09B07C90_lobby_task[D_09B23938_lobby_task->unk3]) {
                 *(u16 *)(((char *)o + 0x672)) = 60;
             } else {
@@ -91,7 +91,7 @@ extern "C" void func_09AB31B8_lobby_task(Unk088CE05C *o) {
             o->unk1D6 = 0;
             o->unk80.unk10[0].unk4 = D_09B07C98_lobby_task[D_09B23938_lobby_task->unk3];
             o->unk80.unk10[1].unk4 = D_09B07C98_lobby_task[D_09B23938_lobby_task->unk3];
-            if (o->unk324 == 0x731) {
+            if (o->unk324[0] == 0x731) {
                 func_088D5C74(o, 0x732, 2, 0);
             } else {
                 o->unk1D7 = 0;
@@ -100,7 +100,7 @@ extern "C" void func_09AB31B8_lobby_task(Unk088CE05C *o) {
             }
         }
         if (o->unk484 & 0x4000) {
-            if (o->unk324 == 0x732) {
+            if (o->unk324[0] == 0x732) {
                 if (o->unk1D6 < 2) {
                     sel = 2;
                 } else {

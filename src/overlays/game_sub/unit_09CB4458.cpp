@@ -321,9 +321,9 @@ void Unk089BE0E8::vfunc_20() {
                 func_09CB2150_game_sub(m.r[0].x * m.r[0].x + m.r[0].z * m.r[0].z)) / 6.2831855f);
             prev = this->unk2B;
             this->unk2B = func_09BB6A68((Unk09A652A0 *)owner);
-            if (this->unkC->unk324 != 0x57D && this->unkC->unk324 != 0x3F1 && this->unkC->unk324 != 0x3F4 &&
-                this->unkC->unk324 != 0x3F5 && this->unkC->unk324 != 0x58A && this->unkC->unk324 != 0x58B &&
-                this->unkC->unk324 != 0x58C) {
+            if (this->unkC->unk324[0] != 0x57D && this->unkC->unk324[0] != 0x3F1 && this->unkC->unk324[0] != 0x3F4 &&
+                this->unkC->unk324[0] != 0x3F5 && this->unkC->unk324[0] != 0x58A && this->unkC->unk324[0] != 0x58B &&
+                this->unkC->unk324[0] != 0x58C) {
                 this->unk2B = 0xFF;
             }
         }
@@ -371,9 +371,9 @@ void Unk089BE0E8::vfunc_20() {
             { Mtx *src = func_08865F68(this->unkC, 0xA); mtx_copy(src, &m); }
             prev = this->unk2B;
             this->unk2B = func_088D1BA8(owner);
-            if (this->unkC->unk324 != 0x579 && this->unkC->unk324 != 0x58C && this->unkC->unk324 != 0x58A &&
-                this->unkC->unk324 != 0x590 && this->unkC->unk324 != 0x592 && this->unkC->unk324 != 0x595 &&
-                this->unkC->unk324 != 0x596) {
+            if (this->unkC->unk324[0] != 0x579 && this->unkC->unk324[0] != 0x58C && this->unkC->unk324[0] != 0x58A &&
+                this->unkC->unk324[0] != 0x590 && this->unkC->unk324[0] != 0x592 && this->unkC->unk324[0] != 0x595 &&
+                this->unkC->unk324[0] != 0x596) {
                 this->unk2B = 0xFF;
             }
             this->unk10.x = m.r[3].x;

@@ -41,7 +41,7 @@ void Unk089BC560::vfunc_E4() {
     if ((bool)this->unk6DB != 0 && func_09AD8588_game_task(this) != 1 &&
         (this->unk522 & 8) == 0) {
         this->unk4B5 = 0;
-        if (this->unk324 != 0x427 && this->unk324 != 0x428) {
+        if (this->unk324[0] != 0x427 && this->unk324[0] != 0x428) {
             this->vfunc_88(4, 5, 0);
         }
     }

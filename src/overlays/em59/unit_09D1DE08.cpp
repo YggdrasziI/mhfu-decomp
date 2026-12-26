@@ -59,10 +59,10 @@ void func_09D1DE08_em59(Unk089BF0D8 *p) {
     q->unk5E = 900;
     q->unk13 = 2;
     if ((u8)func_09AD7708(p, 1) == 0) {
-        p->unk300 = 1;
+        p->unk2FF[1] = 1;
         p->unk638 &= ~0x4000;
     } else {
-        p->unk300 = 0;
+        p->unk2FF[1] = 0;
         p->unk638 |= 0x4000;
         p->unk2B8 |= 1;
         p->unk579 = 1;

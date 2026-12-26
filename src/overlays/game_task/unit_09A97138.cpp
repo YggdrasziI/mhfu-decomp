@@ -92,7 +92,7 @@ void Unk09A652A0::vfunc_50() {
         func_088D18F0((char *)this, mtx, 0x91);
         return;
     }
-    id = this->unk324;
+    id = this->unk324[0];
     switch (id) {
     case 0x320:
     case 0x321:
@@ -237,7 +237,7 @@ void Unk09A652A0::vfunc_50() {
         }
         scale.x = 1.0f;
         scale.y = 1.0f;
-        id = this->unk324;
+        id = this->unk324[0];
         if ((id == 0x3F4 || id == 0x3F5 || id == 0x57D || id == 0x58A) && in_range(this, t, t + 12.0f)) {
             scale.z = 0.5f * (this->unk80.unk10[0].unk0 - t) / 12.0f;
         } else {

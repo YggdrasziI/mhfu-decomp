@@ -16,8 +16,8 @@ extern void func_09D39948_em75(Unk09AC46B0 *, Unk089BB69C_790 *);
 void Unk089BB69C::vfunc_80() {
     Unk089BB69C_790 *sub = &this->unk790;
 
-    if (this->unk324 != sub->unk2) {
-        sub->unk2 = this->unk324;
+    if (this->unk324[0] != sub->unk2) {
+        sub->unk2 = this->unk324[0];
     }
     switch (this->unk1E8) {
     case 0x4B:

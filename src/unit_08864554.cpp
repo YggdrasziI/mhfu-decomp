@@ -21,10 +21,10 @@ extern "C" void func_08864554(UnkObj_A *arg0) {
     *(s32 *)&arg0->unk220.z = 0x3F800000;
     *(s32 *)&arg0->unk220.y = 0x3F800000;
     *(s32 *)&arg0->unk220.x = 0x3F800000;
-    arg0->unk32A = 0;
-    arg0->unk328 = 0;
-    arg0->unk326 = 0;
-    arg0->unk324 = 0;
+    arg0->unk324[3] = 0;
+    arg0->unk324[2] = 0;
+    arg0->unk324[1] = 0;
+    arg0->unk324[0] = 0;
     arg0->unk2AC = -1;
     arg0->unk2B0 = -1;
     arg0->unk2B4 = -1;

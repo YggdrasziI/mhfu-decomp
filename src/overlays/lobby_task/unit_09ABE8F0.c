@@ -13,7 +13,7 @@ extern u8 func_09C275C8(Unk09CFBBC8 *);
 
 s32 func_09ABE8F0_lobby_task(UnkObj_A *o, s32 id) {
     if ((u8)func_09C275C8(D_09CFBBC8) > 1 && o->unk1E8 == 3 && (*(u8 *)((char *)o + 0x485) & 2)) {
-        switch (o->unk324) {
+        switch (o->unk324[0]) {
         case 0x44C:
         case 0x44D:
         case 0x44E:

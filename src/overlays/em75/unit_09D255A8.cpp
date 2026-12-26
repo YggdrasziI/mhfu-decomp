@@ -130,7 +130,7 @@ void Unk089BF38C::vfunc_20() {
             (this->unk3A)++;
         }
     }
-    if (this->unk3A >= 8 || *(s16 *)&this->unk60 != this->unkC->unk324) {
+    if (this->unk3A >= 8 || *(s16 *)&this->unk60 != this->unkC->unk324[0]) {
         set_pm(this);
     }
 }

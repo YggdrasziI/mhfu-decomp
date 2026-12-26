@@ -21,7 +21,7 @@ void func_09A91550_game_task(UnkObj_A *p) {
         (p->unk1D5)++;
         func_09A6F4C0_game_task(p, 0, 0, 0);
         p->unk410 &= ~8;
-        if (p->unk324 == 0xD1) {
+        if (p->unk324[0] == 0xD1) {
             func_088D5C74(p, 0xD8, 0, 0);
         } else {
             func_088D5C74(p, 0xCF, 0, 0);

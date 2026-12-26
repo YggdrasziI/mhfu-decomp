@@ -81,7 +81,7 @@ void func_09AD62C8_game_task(Unk088CE05C *a0) {
         return;
     }
     if (a0->unk1E8 == 0x3A || a0->unk1E8 == 0x48) {
-        if (a0->unk324 != 0x3F4 && a0->unk324 != 0x3F6 && a0->unk324 != 0x42A) {
+        if (a0->unk324[0] != 0x3F4 && a0->unk324[0] != 0x3F6 && a0->unk324[0] != 0x42A) {
             return;
         }
     }

@@ -36,7 +36,7 @@ void Unk089BCE3C::vfunc_6C(int arg1) {
             case 0:
             case 2:
             case 3:
-                if (this->unk324 == 0x42C) {
+                if (this->unk324[0] == 0x42C) {
                     if (func_08864408(222.0f, &this->unk80, 0) != 0) {
                         q[3] = 0;
                     }

@@ -32,7 +32,7 @@ void func_09B117C0_game_task(Unk09AC46B0 *self) {
         self->unk76A = func_09AC8AF0_game_task(self, &self->unk200, &self->unk5D0);
         self->unk76A = self->unk76A - self->unk1F4;
         self->unk414 = 0x96;
-        if (self->unk324 != 0x3E9) {
+        if (self->unk324[0] != 0x3E9) {
             func_09AC5228_game_task(self, 1, 0, 0);
         }
         break;

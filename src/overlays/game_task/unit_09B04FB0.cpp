@@ -42,8 +42,8 @@ void Unk089BC560::vfunc_80() {
         s->unk0 = s->unk0 + 1;
         break;
     case 1:
-        if (this->unk324 != s->unk6) {
-            s->unk6 = this->unk324;
+        if (this->unk324[0] != s->unk6) {
+            s->unk6 = this->unk324[0];
         }
         switch (s->unk6) {
         case 0x3E9:

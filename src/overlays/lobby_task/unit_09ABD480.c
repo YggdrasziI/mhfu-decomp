@@ -12,8 +12,8 @@ typedef unsigned int u32;
 typedef float f32;
 
 void func_09ABD480_lobby_task(UnkObj_A *self, s32 arg1) {
-    s32 t = self->unk334;
-    s32 a = *(s16 *)&self->unk32C;
+    s32 t = self->unk334[0];
+    s32 a = *(s16 *)self->unk32C;
 
     self->unk3F4 = 0;
     if (t < 0) {

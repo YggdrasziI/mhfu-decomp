@@ -21,7 +21,7 @@ void func_09A8FF88_game_task(Unk09A652A0 *p, s32 a1);
 }
 
 void func_09A8FF88_game_task(Unk09A652A0 *p, s32 a1) {
-    if (p->unk324 != 0x33) {
+    if (p->unk324[0] != 0x33) {
         func_088D5C74(p, 0x33, 4, 0);
     }
     switch (p->unk1D5) {

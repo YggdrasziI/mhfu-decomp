@@ -67,8 +67,8 @@ void func_09D29BD8_em82(Unk09AC46B0 *p) {
         s->unk30++;
         break;
     case 1:
-        if (p->unk324 != s->unk32) {
-            s->unk32 = p->unk324;
+        if (p->unk324[0] != s->unk32) {
+            s->unk32 = p->unk324[0];
         }
         switch (s->unk32) {
     case 0x3eb:

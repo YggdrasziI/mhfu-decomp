@@ -22,7 +22,7 @@ void func_09B0EB80_game_task(Unk09AC46B0 *self) {
     switch (self->unk1D5) {
     case 0:
         (self->unk1D5)++;
-        if (self->unk324 != 0x3EA) {
+        if (self->unk324[0] != 0x3EA) {
             func_09AC5228_game_task(self, 2, 0, 0);
         }
         self->unk414 = 600;

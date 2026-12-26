@@ -291,7 +291,7 @@ void Unk089BDC60::vfunc_20() {
     if (this->unk24 == 6) {
         if (this->unk2B != 0xFF) {
             if (D_089CC438->unk6AF0E == 0x2E) {
-                if ((u8)func_08865CB8(this->unkC, 8, 10) != 1 || (this->unkC->unk324 != 0x731 && (this->unkC->unk324 != 0x732 || func_08864408((UnkObj_A_80 *)(&this->unkC->unk80), 0, 8.0f)))) {
+                if ((u8)func_08865CB8(this->unkC, 8, 10) != 1 || (this->unkC->unk324[0] != 0x731 && (this->unkC->unk324[0] != 0x732 || func_08864408((UnkObj_A_80 *)(&this->unkC->unk80), 0, 8.0f)))) {
                     this->unk2B = 0xFF;
                 }
             } else {

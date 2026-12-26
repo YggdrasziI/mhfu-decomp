@@ -142,7 +142,7 @@ void Unk089BF1FC::vfunc_20() {
         this->unk3A++;
     }
     this->unk64 += ((UnkObj_A *)this->unkC)->unk80.unk10[0].unk4;
-    if (this->unk3A >= 7 || this->unk60 != ((UnkObj_A *)this->unkC)->unk324) {
+    if (this->unk3A >= 7 || this->unk60 != ((UnkObj_A *)this->unkC)->unk324[0]) {
         set_pm(this);
     }
 }

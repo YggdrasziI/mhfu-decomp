@@ -24,7 +24,7 @@ void func_09B13418_game_task(Unk09AC46B0 *o) {
     case 0:
         o->unk280 = 2;
         o->unk1D5++;
-        if (o->unk324 != 0x3F5) {
+        if (o->unk324[0] != 0x3F5) {
             func_09AC5228_game_task(o, 13, 0, 0);
             func_09B11CB0_game_task(o, 4);
         }

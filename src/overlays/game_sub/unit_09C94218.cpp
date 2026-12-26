@@ -135,7 +135,7 @@ void Unk089BDEE0::func_09C94218_game_sub(Vec *out, UnkObj_A *obj) {
     Vec *pt;
     Vec *po;
 
-    kind = *(s16 *)&obj->unk324;
+    kind = *(s16 *)obj->unk324;
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         kind -= 1000;
     }

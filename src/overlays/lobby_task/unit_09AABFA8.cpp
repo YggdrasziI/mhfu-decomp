@@ -71,7 +71,7 @@ void func_09AABFA8_lobby_task(Unk088CE05C *p, s32 mode) {
         if (mode == 0x10) {
             p->unk1D5 = 2;
             p->unk414 = 0x3C;
-            if (p->unk324 != 0x261) {
+            if (p->unk324[0] != 0x261) {
                 func_088D5C74(p, 0x261, 6, 0);
             }
         } else {

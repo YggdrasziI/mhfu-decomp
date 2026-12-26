@@ -30,8 +30,8 @@ void Unk089BBA8C::vfunc_18() {
         (s->unk30)++;
         return;
     }
-    if (this->unk324 != s->unk32) {
-        s->unk32 = this->unk324;
+    if (this->unk324[0] != s->unk32) {
+        s->unk32 = this->unk324[0];
     }
     switch (s->unk32) {
     case 0x3e9:

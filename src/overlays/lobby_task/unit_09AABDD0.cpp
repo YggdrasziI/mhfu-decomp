@@ -28,7 +28,7 @@ void func_09AABDD0_lobby_task(Unk088CE05C *p) {
         p->unk1D5 += 1;
         p->unk3F4 = 0;
         func_08865ADC(p, 0, 0, 0);
-        if (p->unk324 != 0x101) {
+        if (p->unk324[0] != 0x101) {
             func_088D5C74(p, 0x101, 0x10, 0x1E);
         }
         break;

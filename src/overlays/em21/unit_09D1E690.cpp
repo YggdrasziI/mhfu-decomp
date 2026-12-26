@@ -19,13 +19,13 @@ void func_09D1E690_em21(Unk089BB990 *self) {
         (self->unk1D5)++;
         func_09D1E460_em21(self, 0, 0);
         self->unk410 &= ~2;
-        if (self->unk324 != 0x3E9) {
+        if (self->unk324[0] != 0x3E9) {
             func_09AC5520(self, 0x3E9, 0, 0, 0);
         }
-        if (self->unk326 != 0x4B1) {
+        if (self->unk324[1] != 0x4B1) {
             func_09AC5520(self, 0x4B1, 0, 0, 1);
         }
-        if (self->unk328 != 0x579) {
+        if (self->unk324[2] != 0x579) {
             func_09AC5520(self, 0x579, 0, 0, 2);
         }
         break;

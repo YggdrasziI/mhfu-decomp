@@ -39,7 +39,7 @@ void func_09B118E0_game_task(Unk09AC46B0 *o, s8 flag) {
             o->unk5D0.y += 50.0f;
         }
         o->unk414 = ((o->unk322 & 3) + 1) * 30;
-        if (o->unk324 != 0x3E9) {
+        if (o->unk324[0] != 0x3E9) {
             func_09AC5228_game_task(o, 1, 0, 0);
         }
         break;

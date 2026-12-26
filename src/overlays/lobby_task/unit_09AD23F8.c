@@ -34,7 +34,7 @@ void func_09AD23F8_lobby_task(UnkObj_A *self) {
     case 1:
         func_08884748(D_08A62D8C, 3, 0, 10, self->unk1E6, &self->unk200, 2, 0, 0);
         if (!(self->unk80.unk10[0].unk2C & 1)) {
-            if (self->unk324 == 0x43F) {
+            if (self->unk324[0] == 0x43F) {
                 func_09ABD108_lobby_task((UnkObj_A *)(char *)self, 0x440, 4, 0, 0);
             } else {
                 func_09ABD108_lobby_task((UnkObj_A *)(char *)self, 0x43F, 4, 0, 0);

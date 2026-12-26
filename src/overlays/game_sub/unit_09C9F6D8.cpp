@@ -366,7 +366,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
                 if (pl->vfunc_58() == 0) {
                     return;
                 }
-                switch (this->unkC->unk324) {
+                switch (this->unkC->unk324[0]) {
                 case 0x408:
                 case 0x416:
                 case 0x417:
@@ -416,7 +416,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
                 set_pm4(this);
                 return;
             }
-            if (this->unkC->unk324 != 0x3F5 && this->unkC->unk324 != 0x413) {
+            if (this->unkC->unk324[0] != 0x3F5 && this->unkC->unk324[0] != 0x413) {
                 this->unk48 &= ~0x10;
                 set_pm5(this);
                 return;
@@ -440,7 +440,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
                 if (pl->vfunc_5C() == 0) {
                     return;
                 }
-                switch (this->unkC->unk324) {
+                switch (this->unkC->unk324[0]) {
                 case 0x408:
                 case 0x416:
                 case 0x417:

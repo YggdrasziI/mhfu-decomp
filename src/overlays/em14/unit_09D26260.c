@@ -22,7 +22,7 @@ void func_09D26260_em14(Unk09AC46B0 *p) {
     case 0:
         p->unk1D5 += 1;
         p->unk410 &= ~2;
-        if (p->unk324 != 0x450) {
+        if (p->unk324[0] != 0x450) {
             func_09AC5228((UnkObj_A *)p, 0x68, 0, 0);
             p->unk575 = 2;
             *(signed char *)&p->unk276 = 2;

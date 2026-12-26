@@ -156,7 +156,7 @@ void Unk089BEB68::vfunc_20() {
                       D_09D3B540_em40, &rot2, D_09D3B578_em40, D_09D3B5C0_em40);
         this->unk3A++;
     }
-    if (this->unk3A >= 14 || this->unk60 != this->unkC->unk324) {
+    if (this->unk3A >= 14 || this->unk60 != this->unkC->unk324[0]) {
         set_next(this);
     }
     this->unk64 += this->unkC->unk80.unk10[0].unk4;

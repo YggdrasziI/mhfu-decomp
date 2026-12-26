@@ -62,7 +62,7 @@ void Unk089BB47C::vfunc_10(Unk09D19760_19BC0 *arg1) {
         case 6:
         case 7:
             e[3] = this->unkC->unk230;
-            id = this->unkC->unk324;
+            id = this->unkC->unk324[0];
             switch (id) {
             case 0x3E9:
             case 0x3EA:

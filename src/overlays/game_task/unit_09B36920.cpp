@@ -28,7 +28,7 @@ void func_09B36920_game_task(Unk09AC46B0 *p) {
     case 0:
         (p->unk1D5)++;
         p->unk5F7 = 0;
-        if (p->unk324 != 0x3FD) {
+        if (p->unk324[0] != 0x3FD) {
             func_09AC5228_game_task(p, 0x15, 0, 0);
         }
         p->unk523 = 1;

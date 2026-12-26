@@ -27,7 +27,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
 
     switch (p->unk1E8) {
     case 2:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
             if (func_08864408(6.0f, &p->unk80, 0)) ret = 1;
             if (p->unk80.unk10[0].unk2E == 1) ret = 2;
@@ -51,7 +51,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
         }
         break;
     case 8:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
             if (func_08864408(68.0f, &p->unk80, 0)) ret = 1;
             else if (func_08864408(14.0f, &p->unk80, 0)) ret = 0;
@@ -90,7 +90,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
         break;
     case 3:
     case 9:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
             if (p->unk80.unk10[0].unk2E == 1) ret = 2;
             else if (p->unk1E8 == 3) ret = 1;
@@ -118,7 +118,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
         }
         break;
     case 4:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
         case 0x3FA:
         case 0x3F2:
@@ -139,7 +139,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
         }
         break;
     case 6:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
             if (func_08864408(a1 == 0 ? 8.0f : 10.0f, &p->unk80, 0)) ret = 1;
             if (p->unk80.unk10[0].unk2E == 1) ret = 2;
@@ -166,7 +166,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
         }
         break;
     default:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
             if (func_08864408(16.0f, &p->unk80, 0)) ret = 0;
             if (p->unk80.unk10[0].unk2E == 1) ret = 2;
@@ -201,7 +201,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
         }
         break;
     case 7:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
             if (func_08864408(56.0f, &p->unk80, 0)) ret = 1;
             else if (func_08864408(16.0f, &p->unk80, 0)) ret = 0;
@@ -231,7 +231,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
         }
         break;
     case 10:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
             if (func_08864408(18.0f, &p->unk80, 0)) ret = 1;
             break;
@@ -260,7 +260,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
         }
         break;
     case 1:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
             if (func_08864408(2.0f, &p->unk80, 0)) ret = 1;
             break;
@@ -280,7 +280,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
         }
         break;
     case 5:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
             if (func_08864408(28.0f, &p->unk80, 0)) ret = 0;
             else ret = 2;
@@ -313,7 +313,7 @@ s16 func_09A92128_game_task(Unk09A652A0 *p, s32 a1) {
         break;
     }
 
-    switch (p->unk324) {
+    switch (p->unk324[0]) {
     case 0xCA:
     case 0xCC:
         if ((s32)((p->unk410 & 8) != 0) == 1) ret = 1;

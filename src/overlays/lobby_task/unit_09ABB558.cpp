@@ -29,7 +29,7 @@ void Unk089BB034::vfunc_10() {
     this->unk4D0 = 0;
     this->unk4D6 = 0;
     this->unk4D8 = 0.0f;
-    this->unk4DC = 0.0f;
+    this->unk4DC = 0;
     this->unk4EA = 0;
     this->unk4EB = 0;
     this->unk4EE = 0;

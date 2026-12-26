@@ -7,6 +7,7 @@
 #include "unk_lobby.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -37,14 +38,14 @@ extern u16 func_09A9F850_lobby_task(Unk09B22D70 *);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern void func_09ABE3A8_lobby_task(UnkObj_A *);
 extern void func_09AF3398_lobby_task(UnkObj_A *, u8);
-void func_09AD3758_lobby_task(Unk09AC46B0 *p);
+void func_09AD3758_lobby_task(Unk089BB034 *p);
 }
 
 static inline s32 flag_clear(s8 *flags) {
     return ((*flags & 0x10) != 0) ^ 1;
 }
 
-void func_09AD3758_lobby_task(Unk09AC46B0 *p) {
+void func_09AD3758_lobby_task(Unk089BB034 *p) {
     s32 i;
     s32 j;
     switch (p->unk1D5) {
@@ -162,8 +163,8 @@ void func_09AD3758_lobby_task(Unk09AC46B0 *p) {
     case 12:
         p->unk1D6 -= 1;
         if (p->unk1D6 == 0) {
-            p->unk4B0 = p->unk200.x;
-            *(f32 *)&p->unk4B4 = p->unk200.y;
+            p->unk4B0.x = p->unk200.x;
+            p->unk4B0.y = p->unk200.y;
             *(f32 *)((char *)p + 0x4B8) = p->unk200.z;
             *(f32 *)((char *)p + 0x4BC) = p->unk200.w;
             *(void **)&D_09B22D70_lobby_task->unk2C.unk0 = func_09A9F320_lobby_task(D_09B22D70_lobby_task, p->unk480);
@@ -175,8 +176,8 @@ void func_09AD3758_lobby_task(Unk09AC46B0 *p) {
         }
         break;
     case 13:
-        p->unk200.x = p->unk4B0;
-        p->unk200.y = *(f32 *)&p->unk4B4;
+        p->unk200.x = p->unk4B0.x;
+        p->unk200.y = p->unk4B0.y;
         p->unk200.z = *(f32 *)((char *)p + 0x4B8);
         p->unk200.w = *(f32 *)((char *)p + 0x4BC);
         switch (func_09A9F0C0_lobby_task(D_09B22D70_lobby_task, 0)) {

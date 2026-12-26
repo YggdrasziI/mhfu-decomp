@@ -13,8 +13,8 @@ typedef unsigned int u32;
 typedef float f32;
 
 void func_09ABD158_lobby_task(UnkObj_A *self, s32 id, s32 frames, s32 loop, s32 slot) {
-    ((u16 *)&self->unk324)[slot] = id;
-    ((s16 *)&self->unk334)[slot] = frames / 2;
-    ((u16 *)&self->unk32C)[slot] = loop;
+    self->unk324[slot] = id;
+    self->unk334[slot] = frames / 2;
+    self->unk32C[slot] = loop;
     ((u8 *)((char *)self + 0x48C))[slot] = 0;
 }

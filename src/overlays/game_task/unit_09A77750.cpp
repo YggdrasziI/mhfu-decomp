@@ -98,7 +98,7 @@ void func_09A77750_game_task(Unk089BB330 *s, u8 mode) {
     }
     s->unk299 = mode;
     if (s->unk299 == 0x11) {
-        if (s->unk324 != 0x3E9) {
+        if (s->unk324[0] != 0x3E9) {
             func_09A75930_game_task(s, 0x3E9, 10, 0);
         }
     }

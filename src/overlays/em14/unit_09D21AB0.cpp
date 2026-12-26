@@ -20,7 +20,7 @@ void func_09D21AB0_em14(Unk089BBD80 *p) {
     case 0:
         p->unk1D5 += 1;
         p->unk410 &= ~2;
-        if (p->unk324 != 0x44F) {
+        if (p->unk324[0] != 0x44F) {
             func_09AC5228(p, 0x67, 0, 0);
         }
         p->unk523 = 1;

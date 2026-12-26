@@ -28,7 +28,7 @@ extern "C" void func_09B02D98_game_task(Unk09AC46B0 *o)
     switch (o->unk1D5) {
     case 0:
         o->unk1D5++;
-        if (o->unk324 != 0x425) {
+        if (o->unk324[0] != 0x425) {
             func_09AC5228_game_task(o, 0x3D, 0, 0);
         }
         o->unk523 = 1;

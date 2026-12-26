@@ -59,7 +59,7 @@ void func_09AA2C50_game_task(Unk09A652A0 *arg0, s32 arg1) {
     switch (arg0->unk1D5) {
     case 0:
         arg0->unk1D5 += 1;
-        if (arg0->unk324 != 1) {
+        if (arg0->unk324[0] != 1) {
             func_088D5C74(arg0, 1, 6, 0);
         }
         if (arg1 == 0) {

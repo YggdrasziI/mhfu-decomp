@@ -47,7 +47,7 @@ void func_09D25918_em14(Unk089BBD80 *o) {
             func_09AC5228(o, 0x61, 0, 0);
         } else {
             o->unk280 = 4;
-            if (o->unk324 != 0x451) {
+            if (o->unk324[0] != 0x451) {
                 func_09AC5228(o, 0x69, 0, 0);
             }
         }

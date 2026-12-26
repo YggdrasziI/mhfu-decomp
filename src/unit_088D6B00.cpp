@@ -216,7 +216,7 @@ void func_088D6B00(UnkObj_A *arg0) {
     } else {
         step = 0xFA4;
     }
-    if (arg0->unk324 != 3) {
+    if (arg0->unk324[0] != 3) {
         lean = 0;
     } else {
         lean = 0x80;
@@ -260,7 +260,7 @@ void func_088D6D10(Unk088CE05C *arg0) {
     u16 cur;
 
     *(u8 *)((char *)arg0 + 0x68B) = 0;
-    if (arg0->unk324 == 0x26) {
+    if (arg0->unk324[0] == 0x26) {
         if ((bool) (D_089CC438->unk6AF14 & 1) != 0) {
             for (i = 0; i < 0x14; i++) {
                 obj = func_09ADC408(D_09B23A98, i);

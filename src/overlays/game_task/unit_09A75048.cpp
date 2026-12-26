@@ -59,7 +59,7 @@ void func_09A75048_game_task(Unk089BB330 *a0) {
         }
     }
 
-    st = a0->unk324;
+    st = a0->unk324[0];
     if (st == 0x446 || st == 0x455 || st == 0x456 || (u32)(st - 0x45D) < 2) {
         a0->unk614 &= ~0x400;
     } else if (a0->unk299 == 0xE && a0->unk120C == 3 && st == 0x40A) {

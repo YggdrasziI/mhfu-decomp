@@ -62,7 +62,7 @@ void func_09D28370_em75(Unk09AC46B0 *p) {
         if (p->unk80.unk10[0].unk2E != 0) {
             break;
         }
-        if (p->unk324 == 0x3EA) {
+        if (p->unk324[0] == 0x3EA) {
             step = p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f * ((f32)(u32)t->hE / (p->unk80.unk10[0].unkC / 2.0f));
         } else {
             step = (f32)(u32)t->hC / ((t->end - t->start) / 2.0f) * (p->unk4B0 * (f32)(p->unk769 + 100) / 100.0f);
@@ -84,7 +84,7 @@ void func_09D28370_em75(Unk09AC46B0 *p) {
                     func_09AC5228((UnkObj_A *)p, t->w18, 0, 0);
                 }
             }
-        } else if (p->unk324 == 0x3EA || in_range(p, t->start, t->end) == 1) {
+        } else if (p->unk324[0] == 0x3EA || in_range(p, t->start, t->end) == 1) {
             if ((u16)(d + step) < step * 2) {
                 p->unk1F4 = p->unk76A;
             } else if (d < 0x8000U) {

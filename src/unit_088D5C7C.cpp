@@ -161,7 +161,7 @@ void Unk088CE05C::vfunc_24(s32 arg1, char *arg2, s32 arg3) {
     } else {
         func_08863D58(&this->unk80, arg2, arg3, 0.0f);
     }
-    this->unk324 = arg1;
+    this->unk324[0] = arg1;
 }
 
 /* func_088D5FE4 */

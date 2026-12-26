@@ -75,7 +75,7 @@ void func_09D21930_em82(Unk089BB5A0 *p) {
             func_09AC5228(p, 0xC, 0, 0);
         } else {
             p->unk1D7 = 1;
-            if (p->unk324 != 0x3F4 && p->unk324 != 0x3F6) {
+            if (p->unk324[0] != 0x3F4 && p->unk324[0] != 0x3F6) {
                 func_09AC5228(p, 0xC, 0, 0);
             }
         }

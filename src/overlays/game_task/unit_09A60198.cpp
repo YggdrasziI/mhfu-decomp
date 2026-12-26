@@ -194,7 +194,7 @@ void Unk09A44C5C::func_09A60198_game_task() {
                 ((char *)e)[0x564] = 0;
                 e->unk614 &= ~0x1040;
                 ((char *)e)[0x285] = 0;
-                e->unk3B8 = 0;
+                e->unk3B8[0] = 0;
                 ((char *)e)[0x33C] = 0;
                 ((char *)e)[0x396] = 0;
                 ((char *)e)[0x10FE] = 0;

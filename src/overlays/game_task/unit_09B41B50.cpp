@@ -21,8 +21,8 @@ extern void func_09B4B0B8_game_task(Unk089BCC44 *p);
 void Unk089BCC44::vfunc_18() {
     Unk089BCC44_790 *s = &this->unk790;
 
-    if (this->unk324 != s->unk44) {
-        s->unk44 = this->unk324;
+    if (this->unk324[0] != s->unk44) {
+        s->unk44 = this->unk324[0];
     }
     switch (this->unk1E8) {
     case 0x33:

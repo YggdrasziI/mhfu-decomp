@@ -42,7 +42,7 @@ void func_09B59180_game_task(Unk09AC46B0 *self, s8 flag) {
     case 0:
         self->unk1D5 += 1;
         self->unk280 = 2;
-        if (self->unk324 != 0x3E9) {
+        if (self->unk324[0] != 0x3E9) {
             func_09AC5228_game_task(self, 1, 0, 0);
             func_09B58720_game_task(self);
         }

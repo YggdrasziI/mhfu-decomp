@@ -25,7 +25,7 @@ void Unk089BE8EC::func_09D24480_em07(Unk09D19760_19030_0 *d, s32 arg2)
     this->unkD = arg2;
     this->unk15 = o->unk1E6;
     this->unkF = o->unk1E9;
-    this->unkC2 = o->unk324;
+    this->unkC2 = o->unk324[0];
     this->unk10 = o;
     this->unk66 = o->unk1F4;
     this->unk90[0] = o->unk1F0;

@@ -32,7 +32,7 @@ s32 func_09B32228_game_task(Unk09AC46B0 *p) {
     if (p->unk298 == 6 && p->unk299 == 2) {
         return (s->unk5E != 0) ? 1 : 2;
     }
-    switch (p->unk324) {
+    switch (p->unk324[0]) {
     case 0x421:
         if ((u8)win(p)) {
             return 1;

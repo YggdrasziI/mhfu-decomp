@@ -23,7 +23,7 @@ static inline s32 is_clear(Unk089BDE18 *o) {
 }
 
 int Unk089BDE18::func_09C85818_game_sub() {
-    if (!((u8)is_clear(this) && (this->unk1A0 == this->unkC->unk324 || this->unkC->unk324 == 0x45A))) {
+    if (!((u8)is_clear(this) && (this->unk1A0 == this->unkC->unk324[0] || this->unkC->unk324[0] == 0x45A))) {
         return 0;
     }
     return 1;

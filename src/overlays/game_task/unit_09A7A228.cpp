@@ -378,7 +378,7 @@ void func_09A7A228_game_task(Unk089BB330 *o) {
             ((Unk09A652A0 *)o)->vfunc_68(o->unk41E);
         }
         if (++o->unk15FC < 3) {
-            func_09A75930_game_task(o, o->unk324, 0, 0);
+            func_09A75930_game_task(o, o->unk324[0], 0, 0);
             break;
         }
         func_09A75930_game_task(o, 0x417, 0, 0);

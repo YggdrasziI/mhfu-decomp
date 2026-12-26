@@ -83,8 +83,8 @@ void Unk089BD770::vfunc_20() {
         break;
     }
     if (*(u8 *)(o + 0x1C) != 0) {
-        a = abs_vfpu(e->unk334 % 100);
-        b = abs_vfpu((f32)(u32)e->unk32C);
+        a = abs_vfpu(e->unk334[0] % 100);
+        b = abs_vfpu((f32)(u32)e->unk32C[0]);
         *(u8 *)(o + 0x1C) += (u8)(a - b - 1);
         if (*(s8 *)(o + 0x1C) < 0) {
             *(u8 *)(o + 0x1C) = 0;

@@ -161,7 +161,7 @@ void func_09D1D870_em33(Unk089BB894 *o) {
         if (--o->unk414 <= 0) {
             o->unk1D5 += 1;
             func_09AC5228(o, 0x27, 0, 0);
-            func_09C5BAB8(o, 8, 1.0f, 0x5A, o->unk324);
+            func_09C5BAB8(o, 8, 1.0f, 0x5A, o->unk324[0]);
         }
         break;
     case 10:

@@ -25,7 +25,7 @@ s32 func_09A8B550_game_task(Unk09A652A0 *arg0, unsigned short arg1) {
                 return 1;
             case 2:
             case 3:
-                func_088D5C74(arg0, arg0->unk324, 0, (s16)(s32)(arg0->unk80.unk10[0].unk0 - 2.0f));
+                func_088D5C74(arg0, arg0->unk324[0], 0, (s16)(s32)(arg0->unk80.unk10[0].unk0 - 2.0f));
                 arg0->unk46A = 2;
                 break;
             }

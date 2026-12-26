@@ -32,7 +32,7 @@ void func_09AACA70_lobby_task(UnkObj_A *p, s32 mode) {
         p->unk1D5 += 1;
         func_08865ADC(p, 0, 0, 0);
         p->unk3F4 = 0;
-        if (p->unk324 != 0x1AB) {
+        if (p->unk324[0] != 0x1AB) {
             func_088D5C74(p, 0x1AB, 0, 0);
         }
         p->unk414 = 0x168;

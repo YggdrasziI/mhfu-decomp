@@ -49,8 +49,8 @@ void func_09AF55D8_game_task(Unk09AC46B0 *p) {
     case 1:
         dist3(&p->unk5D0, &p->unk200, &d);
         if (d < 100.0f ||
-            (p->unk3F8 != 0 && *(u8 *)(((char *)p->unk2EC) + 0xC) == 2 &&
-             *(u8 *)(((char *)p->unk2E8) + 0x1E9) == 0) ||
+            (p->unk3F8 != 0 && p->unk2EC->unkC == 2 &&
+             p->unk2E8->unk1E9 == 0) ||
             --p->unk414 <= 0) {
             func_09AF4288_game_task(p);
             break;

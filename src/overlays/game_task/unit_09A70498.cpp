@@ -72,7 +72,7 @@ void func_09A70498_game_task(Unk09A652A0 *p, s32 mode)
         }
         break;
     case 4:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EB:
         case 0x3F1:
             p->unk612 = 0;
@@ -109,7 +109,7 @@ void func_09A70498_game_task(Unk09A652A0 *p, s32 mode)
         }
         break;
     case 10:
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x3EA:
         case 0x3F2:
             if ((u8)func_08864408(&p->unk80, 0, 36.0f) == 1) {

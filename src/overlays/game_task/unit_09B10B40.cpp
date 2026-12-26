@@ -28,7 +28,7 @@ void func_09B10B40_game_task(Unk09AC46B0 *o) {
         o->unk280 = 2;
         o->unk1D5 += 1;
         func_08865E40(o);
-        if (o->unk324 != 0x3E9) {
+        if (o->unk324[0] != 0x3E9) {
             func_09AC5228_game_task(o, 1, 0, 0);
         }
         o->unk414 = ((o->unk322 & 3) + 1) * 30;

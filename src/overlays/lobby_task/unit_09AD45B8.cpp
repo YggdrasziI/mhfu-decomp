@@ -17,8 +17,8 @@ extern void func_09AD4640_lobby_task(Unk089BB034 *);
 
 void Unk089BB034::vfunc_1C() {
     this->unk4FC += 1;
-    if (this->unk4FE != this->unk324) {
-        this->unk4FE = this->unk324;
+    if (this->unk4FE != this->unk324[0]) {
+        this->unk4FE = this->unk324[0];
         this->unk4FC = 0;
     }
     switch (this->unk1E8) {

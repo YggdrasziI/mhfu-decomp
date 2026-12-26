@@ -32,7 +32,7 @@ void Unk089BB034::vfunc_28(s32 id, char *data, s32 slot, float frame) {
     } else {
         func_08863DF4(&this->unk80, data, (u32) frame, slot, 0.0f);
     }
-    this->unk324 = id;
+    this->unk324[0] = id;
 }
 
 }

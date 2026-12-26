@@ -34,12 +34,12 @@ void Unk089BD290::vfunc_24() {
     }
     switch (this->unkD) {
     case 8:
-        if (e->unk324 == this->unkC2 || e->unk324 == 0x57F) {
+        if (e->unk324[0] == this->unkC2 || e->unk324[0] == 0x57F) {
             return;
         }
         break;
     case 0x64:
-        if (e->unk324 == this->unkC2 || e->unk324 == 0x57E) {
+        if (e->unk324[0] == this->unkC2 || e->unk324[0] == 0x57E) {
             return;
         }
         break;
@@ -50,7 +50,7 @@ void Unk089BD290::vfunc_24() {
         }
         break;
     case 0x13:
-        if (e->unk324 == this->unkC2) {
+        if (e->unk324[0] == this->unkC2) {
             this->unk1D = 0x63;
             return;
         }
@@ -82,7 +82,7 @@ void Unk089BD290::vfunc_24() {
             this->unk28 &= 0xFFF8;
         }
     default:
-        if (e->unk324 == this->unkC2) {
+        if (e->unk324[0] == this->unkC2) {
             return;
         }
         break;

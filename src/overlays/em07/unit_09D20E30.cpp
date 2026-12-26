@@ -93,7 +93,7 @@ void func_09D20E30_em07(Unk089BE7F0 *o) {
         break;
     case 3:
         if ((s32)((o->unk80.unk10[1].unk2C & 1) != 0) == 0) {
-            if (o->unk326 == 0x4F2) {
+            if (o->unk324[1] == 0x4F2) {
                 func_09AC5520(o, 0x4B3, 0, 0, 1);
             }
         }

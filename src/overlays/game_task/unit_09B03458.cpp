@@ -83,7 +83,7 @@ void func_09B03458_game_task(Unk09AC46B0 *p) {
         p->unk414 = 0x78;
         break;
     case 2:
-        if (p->unk324 != 0x3E9) {
+        if (p->unk324[0] != 0x3E9) {
             if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
                 func_09AC5228_game_task(p, 1, 0, 0);
             }

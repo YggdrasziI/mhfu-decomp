@@ -128,7 +128,7 @@ void Unk089BD83C::func_09B92C20_game_task() {
     case 0xB:
     case 0x11:
         sub->unk4 = this->unk90[1] - e->unk1F4;
-        sub->unk0 = e->unk324;
+        sub->unk0 = e->unk324[0];
         break;
     case 6:
         this->unk66 = this->unk90[1] + 0x8000;
@@ -149,7 +149,7 @@ void Unk089BD83C::func_09B92C20_game_task() {
     case 0xA:
         sub->unk2 = this->unk90[0];
         sub->unk4 = this->unk90[1] - e->unk1F4;
-        sub->unk0 = e->unk324;
+        sub->unk0 = e->unk324[0];
         sub->unk8 = e->unk2CC;
         func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &this->unkA0, &this->unk50));
         sound(e, 0x3A, &this->unk50, 0x11);

@@ -168,7 +168,7 @@ void func_09AFF738_game_task(Unk09AC46B0 *p) {
     case 0:
         *(signed char *)&p->unk1D5 = ((u8 *)p)[0x1D5] + 1;
         p->unk414 = (p->unk322 & 3) * 30 + 120;
-        if (p->unk324 != 0x3F3) {
+        if (p->unk324[0] != 0x3F3) {
             func_09AC5228_game_task((UnkObj_A *)p, 0xB, 0, 0);
         }
         sz = s.z;

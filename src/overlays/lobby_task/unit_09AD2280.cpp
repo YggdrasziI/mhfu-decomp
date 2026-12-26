@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AD2280_lobby_task.
  */
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -14,10 +15,10 @@ typedef float f32;
 
 extern "C" {
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
-void func_09AD2280_lobby_task(Unk09AC46B0 *self);
+void func_09AD2280_lobby_task(Unk089BB034 *self);
 }
 
-void func_09AD2280_lobby_task(Unk09AC46B0 *self) {
+void func_09AD2280_lobby_task(Unk089BB034 *self) {
     switch (self->unk1D5) {
     case 0:
         self->unk4EE = 0;

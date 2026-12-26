@@ -42,7 +42,7 @@ void func_09AFAC70_game_task(Unk089BC464 *self) {
     case 0:
         self->unk1D5 += 1;
         self->unk414 = (func_088900C4(D_08A631A0, 1) & 0x7F) + 0x3C;
-        if (self->unk324 != 0x3E9) {
+        if (self->unk324[0] != 0x3E9) {
             func_09AC5228_game_task(self, 1, 2, 0);
         }
         *(u8 *)(p + 0x26) = 0;

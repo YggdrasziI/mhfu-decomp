@@ -119,8 +119,8 @@ void func_09D1B688_em14(Unk09AC46B0 *p) {
     f32 g;
     f32 f;
 
-    if (p->unk324 != s->unk2) {
-        s->unk2 = p->unk324;
+    if (p->unk324[0] != s->unk2) {
+        s->unk2 = p->unk324[0];
     }
     switch (s->unk2) {
     case 0x3e9:

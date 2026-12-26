@@ -150,7 +150,7 @@ void Unk089BF314::vfunc_20() {
             }
         }
         this->unk68 += this->unkC->unk80.unk10[0].unk4;
-        if (this->unkC->unk324 != 0x43C && this->unkC->unk324 != 0x43F) {
+        if (this->unkC->unk324[0] != 0x43C && this->unkC->unk324[0] != 0x43F) {
             set_pm_anim(this);
         }
         break;

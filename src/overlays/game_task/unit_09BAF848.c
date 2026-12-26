@@ -101,7 +101,7 @@ void func_09BAF848_game_task(UnkObj_A *p, s32 idx) {
             func_08812F90(D_089CBBE4, 0, p);
         }
         if ((s32)(p->unk1E6 == D_089CC438->unk28) == 1) {
-            switch (p->unk324) {
+            switch (p->unk324[0]) {
             case 0x580:
                 if ((u8)in_frames(p, 112.0f, 132.0f)) {
                     func_09BB02C0_game_task((Unk09A652A0 *)p, 4);

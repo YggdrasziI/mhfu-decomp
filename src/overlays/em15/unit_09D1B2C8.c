@@ -65,8 +65,8 @@ void func_09D1B2C8_em15(Unk09AC46B0 *p) {
     Vec v2;
     f32 f;
 
-    if (p->unk324 != s->unk2) {
-        s->unk2 = p->unk324;
+    if (p->unk324[0] != s->unk2) {
+        s->unk2 = p->unk324[0];
     }
     switch (s->unk2) {
     case 0x3eb:
@@ -238,7 +238,7 @@ void func_09D1B2C8_em15(Unk09AC46B0 *p) {
             func_09B64840(D_09C18FD0, p, 0x25);
         }
         if (func_08864348(&p->unk80, 0, 58.0f)) {
-            func_09C5BAB8(p, 0x3, 1.0f, 0x72, p->unk324);
+            func_09C5BAB8(p, 0x3, 1.0f, 0x72, p->unk324[0]);
         }
         if (func_08864348(&p->unk80, 0, 172.0f)) {
             func_09C5B8E0(p, 0x4);

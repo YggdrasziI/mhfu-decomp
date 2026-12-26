@@ -253,8 +253,8 @@ void Unk089BD290::vfunc_20() {
         }
     }
     if (this->unk1C != 0) {
-        s32 a = abs_vfpu(e->unk334 % 100);
-        s32 b = abs_vfpu((f32)(u32)e->unk32C) / 2.0f;
+        s32 a = abs_vfpu(e->unk334[0] % 100);
+        s32 b = abs_vfpu((f32)(u32)e->unk32C[0]) / 2.0f;
 
         this->unk1C += (u8)(a - b - 1);
         if (*(s8 *)&this->unk1C < 0) {

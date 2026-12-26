@@ -50,7 +50,7 @@ extern Range D_09C0BB38_game_task[3];
 extern Range D_09C0BB50_game_task[2];
 
 static inline u8 anim_kind(Unk09A652A0 *p) {
-    switch (p->unk324) {
+    switch (p->unk324[0]) {
     case 0x57D:
     default:
         return 0;
@@ -125,7 +125,7 @@ void func_09BAE5E0_game_task(Unk09A652A0 *p, s32 kind, s32 mode) {
                 p->unk1149 = 0;
             }
             if (pressed(p)) {
-                switch (p->unk324) {
+                switch (p->unk324[0]) {
                 case 0x57D:
                 default:
                     func_09A67778_game_task((UnkObj_A *)p, 1, 0x13, 4);
@@ -139,7 +139,7 @@ void func_09BAE5E0_game_task(Unk09A652A0 *p, s32 kind, s32 mode) {
                 }
                 break;
             }
-            switch (p->unk324) {
+            switch (p->unk324[0]) {
             case 0x57D:
             default:
             for (i = 0, r = D_09C0BB20_game_task; i < 3; i++, r++) {

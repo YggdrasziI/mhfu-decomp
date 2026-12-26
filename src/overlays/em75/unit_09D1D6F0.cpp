@@ -280,7 +280,7 @@ void Unk089BF24C::vfunc_20() {
                       D_09D52B38_em75[this->unk24], 0x19, &pos, &ang, &scl, D_09D52B40_em75, &rot,
                       D_09D52BE8_em75[this->unk24], D_09D52BF0_em75);
     }
-    if (((UnkObj_A *)this->unkC)->unk324 != 0x443) {
+    if (((UnkObj_A *)this->unkC)->unk324[0] != 0x443) {
         set_pm(this);
     }
 }

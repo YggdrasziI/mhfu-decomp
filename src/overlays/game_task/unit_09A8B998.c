@@ -11,7 +11,7 @@ extern char D_09BB7660_game_task[];
 char *func_09A8B998_game_task(UnkObj_A *p) {
     u16 v;
     if (*(s8 *)((char *)p + 0x67E) == 0) goto def;
-    v = p->unk324;
+    v = p->unk324[0];
     if (v == 0x579 || v == 0x57D || v == 0x580 || v == 0x57C) goto hit;
 def:
     return D_09BB7660_game_task;

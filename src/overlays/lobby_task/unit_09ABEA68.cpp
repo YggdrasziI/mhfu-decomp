@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09ABEA68_lobby_task.
  */
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef short s16;
@@ -26,10 +27,10 @@ extern void func_09AC0D48_lobby_task(UnkObj_A *);
 extern void func_09AC78F8_lobby_task(UnkObj_A *);
 extern void func_09ACB2A0_lobby_task(UnkObj_A *);
 extern void func_09ACB910_lobby_task(UnkObj_A *);
-void func_09ABEA68_lobby_task(Unk09AC46B0 *o);
+void func_09ABEA68_lobby_task(Unk089BB034 *o);
 }
 
-void func_09ABEA68_lobby_task(Unk09AC46B0 *o) {
+void func_09ABEA68_lobby_task(Unk089BB034 *o) {
     Point *path;
     Point *pt;
     s32 time;
@@ -77,7 +78,7 @@ void func_09ABEA68_lobby_task(Unk09AC46B0 *o) {
             break;
         }
     }
-    path = *(Point **)((char *)o + 0x4E0);
+    path = (Point *)o->unk4E0;
     if (path != 0 && o->unk299 != 0x65 && o->unk299 != 0x64) {
         pt = &path[o->unk4D6];
         time = pt->time;

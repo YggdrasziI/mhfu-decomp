@@ -49,7 +49,7 @@ extern "C" void func_09ADA890_game_task(Unk089BC074 *p) {
             p->unk220.z *= 0.85f;
         }
         p->unk270 = p->unk220.x;
-        ((u8 *)&p->unk2FF)[(u8)!(p->unk418 != 0)] = 0;
+        p->unk2FF[(u8)!(p->unk418 != 0)] = 0;
     }
     func_09AC7668_game_task(p);
     func_09AC8EE0_game_task(p, 1, 0, 0);

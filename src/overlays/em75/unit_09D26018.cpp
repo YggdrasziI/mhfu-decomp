@@ -49,9 +49,9 @@ void func_09D26018_em75(Unk089BB69C *p) {
     q->unk20 = 0x2000;
     q->unk8 = 0;
     q->unk1C = 0;
-    p->unk300 = 1;
+    p->unk2FF[1] = 1;
     if (p->unk1E8 == 0x51) {
-        p->unk2FF = 0;
+        p->unk2FF[0] = 0;
         q->unk9 = 0;
     }
     p->unk638 &= ~0x4000;

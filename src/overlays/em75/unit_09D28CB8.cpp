@@ -762,7 +762,7 @@ void func_09D29E90_em75(Unk09AC46B0 *o) {
         func_09B661E8(D_09C18FD0, o, 0x1D);
         func_09D23210_em75(o);
     case 2:
-        if (o->unk324 == 0x43C) {
+        if (o->unk324[0] == 0x43C) {
             if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0) {
                 func_09AC5228(o, 0x57, 0, 0);
             }
@@ -1575,7 +1575,7 @@ void func_09D2BA98_em75(Unk09AC46B0 *p, s32 arg1) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        if (p->unk324 != 0x3F7) {
+        if (p->unk324[0] != 0x3F7) {
             func_09AC5228(p, 0xF, 0, 0);
         }
         s->unk54 = 0x180;
@@ -1675,7 +1675,7 @@ void func_09D2BDB8_em75(Unk09AC46B0 *p) {
             func_09D3D260_em75(p, 7);
         } else {
             p->unk1D7 = 1;
-            if (p->unk324 != 0x3FF && p->unk324 != 0x3F6) {
+            if (p->unk324[0] != 0x3FF && p->unk324[0] != 0x3F6) {
                 func_09AC5228(p, 0xE, 0, 0);
             }
         }
@@ -1817,7 +1817,7 @@ void func_09D2C348_em75(Unk09AC46B0 *p) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         p->unk280 = 2;
-        if (p->unk324 != 0x3F7) {
+        if (p->unk324[0] != 0x3F7) {
             func_09AC5228(p, 0xF, 0, 0);
         }
         s->unk18 = 0;

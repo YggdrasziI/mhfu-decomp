@@ -101,7 +101,7 @@ void func_09D1F9C8_em58(Unk09AC46B0 *p) {
         break;
     case 3:
         if (!(u8)((p->unk80.unk10[1].unk2C & 1) != 0)) {
-            if (p->unk326 == 0x4F2) {
+            if (p->unk324[1] == 0x4F2) {
                 func_09AC5520((UnkObj_A *)p, 0x4B3, 0, 0, 1);
             }
         }

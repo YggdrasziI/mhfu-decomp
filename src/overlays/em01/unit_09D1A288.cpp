@@ -36,6 +36,6 @@ void func_09D1A288_em01(Unk089BBE7C *p) {
     q->unk58 = 0x100;
     q->unk20 = 0x2000;
     q->unk1C = 0;
-    p->unk300 = 1;
+    p->unk2FF[1] = 1;
     p->unk638 &= ~0x4000;
 }

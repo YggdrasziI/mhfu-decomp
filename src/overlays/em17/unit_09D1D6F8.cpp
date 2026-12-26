@@ -31,7 +31,7 @@ void func_09D1D6F8_em17(Unk089BBB88 *p) {
     p->unk4B6 = 0;
     p->unk52D = 0;
     p->unk3D0 = 0;
-    p->unk300 = 1;
+    p->unk2FF[1] = 1;
     p->unk638 &= ~0x4000;
     q->unk14 = 0x4000;
     q->unk50 = 0x100;

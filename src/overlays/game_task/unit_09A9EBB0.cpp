@@ -24,7 +24,7 @@ void func_09A9EBB0_game_task(UnkObj_A *obj) {
         (obj->unk1D5)++;
         func_08865A64(obj, 0x20000);
         ((char *)obj)[0x1D6] = 0;
-        if (obj->unk324 == 0x22) {
+        if (obj->unk324[0] == 0x22) {
             if ((u8)func_08864348(46.0f, &obj->unk80, 0) != 0) {
                 func_088D5C74(obj, 0x22, 0, 0x2E);
             } else {

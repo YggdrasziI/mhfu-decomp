@@ -36,7 +36,7 @@ void func_09AD2640_lobby_task(UnkObj_A *p) {
             s32 i = 0;
             s32 n = 0;
             for (; i < 3; i++) {
-                if (p->unk324 != i + 0x3FA) {
+                if (p->unk324[0] != i + 0x3FA) {
                     if (n == pick) {
                         func_09ABD108_lobby_task(p, i + 0x3FA, 1, 0, 0);
                         p->unk1D6 = func_088900C4(D_08A631A0, 1) % 3;

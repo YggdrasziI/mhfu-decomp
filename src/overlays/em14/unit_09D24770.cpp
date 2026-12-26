@@ -40,7 +40,7 @@ void func_09D24770_em14(Unk089BBD80 *obj, u8 arg) {
             }
         } else {
             obj->unk280 = 4;
-            if (obj->unk324 != 0x451) {
+            if (obj->unk324[0] != 0x451) {
                 func_09AC5228(obj, 0x69, 0, 0);
             }
         }

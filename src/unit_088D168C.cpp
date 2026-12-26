@@ -78,7 +78,7 @@ void Unk088CE05C::vfunc_50() {
     float mtx[16] __attribute__((aligned(16)));
     s16 id;
 
-    id = *(s16 *)&this->unk324;
+    id = *(s16 *)this->unk324;
     if ((s32) ((D_089CC438->unk6AF14 & 1) != 0) == 1) {
         id -= 0x3E8;
     }

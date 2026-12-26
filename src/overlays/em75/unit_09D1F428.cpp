@@ -244,7 +244,7 @@ void Unk089BF274::vfunc_20() {
         }
         break;
     }
-    if (this->unk60 != this->unkC->unk324) {
+    if (this->unk60 != this->unkC->unk324[0]) {
         set_pm(this);
     }
 }

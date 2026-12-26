@@ -359,7 +359,7 @@ void Unk089BD83C::vfunc_24() {
     }
     switch (this->unkD) {
     case 0:
-        if (!is_on(owner) || owner->unk1D4 == 3 || differ(st->unk0, owner->unk324)) {
+        if (!is_on(owner) || owner->unk1D4 == 3 || differ(st->unk0, owner->unk324[0])) {
             END_PM();
             return;
         }
@@ -370,7 +370,7 @@ void Unk089BD83C::vfunc_24() {
     case 0x12:
         switch (this->unk8A) {
         case 0:
-            if (!is_on(owner) || owner->unk1D4 == 3 || differ(st->unk0, owner->unk324) ||
+            if (!is_on(owner) || owner->unk1D4 == 3 || differ(st->unk0, owner->unk324[0]) ||
                 func_08864408(&owner->unk80, 0, 235.0f)) {
                 this->unk14 = 0;
                 this->unk1D = 0;
@@ -510,7 +510,7 @@ void Unk089BD83C::vfunc_24() {
         switch (this->unk8A) {
         case 0:
             flag = 0;
-            if (!is_on(owner) || owner->unk1D4 == 3 || differ(st->unk0, owner->unk324)) {
+            if (!is_on(owner) || owner->unk1D4 == 3 || differ(st->unk0, owner->unk324[0])) {
                 flag = 1;
             } else if (st->unk6 < 0) {
                 if (owner->unk299 == 0x16) {
@@ -545,7 +545,7 @@ void Unk089BD83C::vfunc_24() {
     case 0xB:
         switch (this->unk8A) {
         case 0:
-            if (!is_on(owner) || owner->unk1D4 == 3 || differ(st->unk0, owner->unk324) || --st->unk6 <= 0) {
+            if (!is_on(owner) || owner->unk1D4 == 3 || differ(st->unk0, owner->unk324[0]) || --st->unk6 <= 0) {
                 this->unk14 = 0;
                 this->unk1D = 0;
                 this->unk8A = 0xFF;

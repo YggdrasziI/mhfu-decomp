@@ -29,7 +29,7 @@ void func_09B13210_game_task(Unk09AC46B0 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk280 = 0;
-        if (obj->unk324 == 0x3F6) {
+        if (obj->unk324[0] == 0x3F6) {
             func_09AC5228_game_task(obj, 0x10, 0, 0);
             obj->unk1D5 = 2;
         } else {

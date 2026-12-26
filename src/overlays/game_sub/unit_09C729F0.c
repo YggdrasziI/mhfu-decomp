@@ -118,7 +118,7 @@ s16 func_09C729F0_game_sub(Vec *pos, UnkObj_A *ent, s32 idx, s32 kind, Vec *ofs,
         pos->x = ent->unk200.x;
         pos->y = ent->unk2CC;
         pos->z = ent->unk200.z;
-        if (ent->unk324 == 0x13) {
+        if (ent->unk324[0] == 0x13) {
             vec_set(&tmp, 0.0f, 0.0f, 50.0f, 0.0f);
             rot_yp(&tmp, ANGLE((char *)ent));
             vec_add(pos, &tmp, pos);

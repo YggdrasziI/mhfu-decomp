@@ -149,7 +149,7 @@ typedef struct UnkObj_A_80 {
     /* 0x122 */ unsigned short unk122; /* number of tracks */
     /* 0x124 */ int unk124; /* number of nodes in all (func_088DC40C) */
     /* 0x128 */ unsigned char unk128[4];
-    char pad12C[0x4];
+    /* 0x12C */ char *unk12C; /* third part of the file of a monster (func_09AB3CB0) */
     /* 0x130 */ unsigned short unk130[4];
     /* 0x138 */ unsigned short unk138[4];
 } UnkObj_A_80;

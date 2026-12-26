@@ -23,7 +23,7 @@ void Unk089BC368::vfunc_80() {
         if ((u32)(((u8 *)this)[0x298] - 4) < 2) {
             s->unk5A = 3;
             s->unk54 = 2;
-        } else if (this->unk324 != 0x42B) {
+        } else if (this->unk324[0] != 0x42B) {
             s->unk54++;
             switch ((s->unk54 >> 1) % 20) {
             case 1:

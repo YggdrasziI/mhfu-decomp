@@ -33,8 +33,8 @@ void Unk089BD034::vfunc_80() {
     f32 t;
     Vec v;
 
-    if (this->unk324 != this->unk790.unk16) {
-        q->unk16 = this->unk324;
+    if (this->unk324[0] != this->unk790.unk16) {
+        q->unk16 = this->unk324[0];
     }
     func_09B60DA8_game_task(this, q->unk16);
     switch (q->unk16) {

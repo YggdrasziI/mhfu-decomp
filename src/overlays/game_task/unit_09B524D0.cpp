@@ -23,7 +23,7 @@ void func_09B524D0_game_task(Unk09AC46B0 *o) {
     switch (s) {
     case 0:
         o->unk1D5 = s + 1;
-        if (o->unk324 != 0x3E9) {
+        if (o->unk324[0] != 0x3E9) {
             func_09AC5228_game_task(o, 1, 0, 0);
         }
         o->unk414 = (o->unk322 & 0xF) + 5;

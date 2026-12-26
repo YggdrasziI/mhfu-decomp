@@ -154,21 +154,21 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
         p = func_08862768((UnkObj_A_50_0 *)MODEL, 1, 0);
         switch (D_089CC438->unk4A0.unk69CFC) {
         case 0:
-            a0->unk301 = 1;
+            a0->unk2FF[2] = 1;
             *(u8 *)(MATS + p[5] * 16 + 3) = 0;
             *(u8 *)(MATS + p[6] * 16 + 3) = 0;
             *(u8 *)(MATS + p[7] * 16 + 3) = 0;
             *(u8 *)(MATS + p[8] * 16 + 3) = 0xFF;
             break;
         case 1:
-            a0->unk303 = 1;
+            a0->unk2FF[4] = 1;
             *(u8 *)(MATS + p[5] * 16 + 3) = 0;
             *(u8 *)(MATS + p[6] * 16 + 3) = 0;
             *(u8 *)(MATS + p[7] * 16 + 3) = 0xFF;
             *(u8 *)(MATS + p[8] * 16 + 3) = 0;
             break;
         case 2:
-            a0->unk304 = 1;
+            a0->unk2FF[5] = 1;
             *(u8 *)(MATS + p[5] * 16 + 3) = 0;
             *(u8 *)(MATS + p[6] * 16 + 3) = 0xFF;
             *(u8 *)(MATS + p[7] * 16 + 3) = 0xFF;
@@ -182,7 +182,7 @@ void func_09ABA240_lobby_task(UnkObj_A *a0, Hdr *a1) {
         case 5:
             break;
         case 2:
-            a0->unk30D = 1;
+            a0->unk2FF[14] = 1;
             break;
         default:
             id = get_group(rec);

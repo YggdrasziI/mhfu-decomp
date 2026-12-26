@@ -27,7 +27,7 @@ void func_09B58730_game_task(Unk089BCF38 *p) {
     s16 i;
     f32 f;
 
-    if (p->unk324 == 0x3E9) {
+    if (p->unk324[0] == 0x3E9) {
         for (i = 0; i < 3; i++) {
             f = D_09BF6860_game_task[i];
             if (p->unk4B0 != 1.0f && f == 2.0f) {

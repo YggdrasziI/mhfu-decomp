@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_nodes.h"
+#include "unk_classes.h"
 
 #pragma optimize_for_size off
 
@@ -16,12 +17,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned long long u64;
 typedef float f32;
-
-struct Obj : Unk09C18FD0_502C {
-    virtual void v44(char *);
-    virtual void v48();
-    virtual void v4C(char *);
-};
 
 extern "C" {
 
@@ -50,11 +45,11 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void link(Unk09C18FD0 *m, Obj *o) {
+static inline void link(Unk09C18FD0 *m, Unk089BDA5C *o) {
     if (m->unk502C == 0) {
         m->unk502C = (Unk09C18FD0_502C *)o;
     } else {
-        o->unk4 = (Obj *)m->unk502C;
+        o->unk4 = (Unk089BDA5C *)m->unk502C;
         o->unk8 = 0;
         m->unk502C->unk8 = (Unk09C18FD0_502C *)o;
         m->unk502C = (Unk09C18FD0_502C *)o;
@@ -65,7 +60,7 @@ static inline void link(Unk09C18FD0 *m, Obj *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B9E5F8_game_task(Obj *o, Unk09A652A0 *owner, Vec *pos, s32 kind, u16 id) {
+void func_09B9E5F8_game_task(Unk089BDA5C *o, Unk09A652A0 *owner, Vec *pos, s32 kind, u16 id) {
     Vec v;
 
     o->unkC = 0x32;
@@ -118,10 +113,10 @@ void func_09B9E5F8_game_task(Obj *o, Unk09A652A0 *owner, Vec *pos, s32 kind, u16
         case 1:
         case 5:
         case 6:
-            o->v44((char *)owner);
+            o->vfunc_44(owner);
             break;
         case 4:
-            o->v4C((char *)owner);
+            o->vfunc_4C(owner);
             break;
         }
     }

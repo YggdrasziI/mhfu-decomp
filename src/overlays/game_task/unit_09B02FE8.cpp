@@ -39,7 +39,7 @@ void func_09B02FE8_game_task(Unk09AC46B0 *obj) {
     switch (b->unk1D5) {
     case 0:
         b->unk1D5 = b->unk1D5 + 1;
-        if (b->unk324 != 0x428) {
+        if (b->unk324[0] != 0x428) {
             func_09AC5228_game_task(obj, 0x40, 0, 0);
         }
         b->unk523 = 1;

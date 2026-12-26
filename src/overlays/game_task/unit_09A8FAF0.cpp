@@ -86,10 +86,10 @@ void func_09A8FAF0_game_task(Unk09A652A0 *p, s32 arg1) {
             p->unk35E = 2;
             break;
         }
-        if (p->unk324 == 0xD2 && func_08864408(&p->unk80, 0, 170.0f) != 0 &&
+        if (p->unk324[0] == 0xD2 && func_08864408(&p->unk80, 0, 170.0f) != 0 &&
             !(func_088900C4(D_08A631A0, 1) & 0x3F)) {
             func_088D5C74(p, 0xDF, 0, 0);
-        } else if (!(p->unk80.unk10[0].unk2C & 1) && p->unk324 == 0xDF) {
+        } else if (!(p->unk80.unk10[0].unk2C & 1) && p->unk324[0] == 0xDF) {
             func_088D5C74(p, 0xD2, 4, 0xAA);
         }
         if (p->unk1D5 < 3 && !(p->unk1D6 & 0x1F)) {

@@ -86,7 +86,7 @@ void func_09BB4098_game_task(Unk09A652A0 *p, s32 mode) {
         if (!(p->unk80.unk10[0].unk2C & 1)) {
             func_09A677F8_game_task(p, 0, 4, 0);
         } else if ((u8)func_09A8B4D0_game_task(p, 7) != 1) {
-            if (p->unk324 == 0x581 && func_08864408(44.0f, &p->unk80, 0) == 0) {
+            if (p->unk324[0] == 0x581 && func_08864408(44.0f, &p->unk80, 0) == 0) {
                 in.x = 0.0f;
                 in.y = 0.0f;
                 in.z = 4.0f;

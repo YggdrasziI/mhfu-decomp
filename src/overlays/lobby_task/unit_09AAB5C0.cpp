@@ -35,7 +35,7 @@ void func_09AAB5C0_lobby_task(Unk088CE05C *p) {
         p->unk1D5 += 1;
         func_08865ADC(p, 0, 0, 0);
         func_08865CEC(p, 0);
-        if (p->unk324 != 1) {
+        if (p->unk324[0] != 1) {
             func_088D5C74(p, 1, 6, 0);
         }
         p->unk5C8 = 0;

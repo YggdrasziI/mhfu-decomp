@@ -59,7 +59,7 @@ void Unk089BB034::vfunc_18() {
     if ((this->unk4E9 & 2) == 0) {
         switch (this->unk1E8) {
         case 0:
-            switch (this->unk324) {
+            switch (this->unk324[0]) {
             case 0x28B:
                 switch (this->unk480) {
                 case 0xF:
@@ -82,7 +82,7 @@ void Unk089BB034::vfunc_18() {
             }
             break;
         case 1:
-            switch (this->unk324) {
+            switch (this->unk324[0]) {
             case 0x3ED:
                 func_09ABE260_lobby_task(176.0f, (UnkObj_A *)this, 3, 0xE);
                 func_09ABE078_lobby_task(28.0f, (UnkObj_A *)this, 0xB);
@@ -167,7 +167,7 @@ void Unk089BB034::vfunc_18() {
             break;
         case 2:
             if (func_08813E10(D_089CBBE4) != 0x61) {
-                switch (this->unk324) {
+                switch (this->unk324[0]) {
                 case 0x3EA:
                     if (this->unk480 != 0x1F) {
                         func_09ABE018_lobby_task(18.0f, (UnkObj_A *)this, 0x29);
@@ -608,7 +608,7 @@ void Unk089BB034::vfunc_18() {
             }
             break;
         case 4:
-            switch (this->unk324) {
+            switch (this->unk324[0]) {
             case 0x3E9:
                 func_09ABE018_lobby_task(16.0f, (UnkObj_A *)this, func_0888553C(D_08A62D8C, 3, 1, 0, 1));
                 func_09ABE018_lobby_task(76.0f, (UnkObj_A *)this, func_0888553C(D_08A62D8C, 3, 1, 0, 1));
@@ -719,7 +719,7 @@ void Unk089BB034::vfunc_18() {
             break;
         case 3:
             if (func_09C1C108(D_09CFB898) != 6) {
-                switch (this->unk324) {
+                switch (this->unk324[0]) {
                 case 0x3EA:
                     func_09ABE018_lobby_task(18.0f, (UnkObj_A *)this, 0x29);
                     func_09ABE018_lobby_task(38.0f, (UnkObj_A *)this, 0x29);

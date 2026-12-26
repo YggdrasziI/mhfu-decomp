@@ -24,7 +24,7 @@ s32 func_09BAE130_game_task(Unk09A652A0 *p) {
                 return 1;
             case 2:
             case 3:
-                func_088D5C74(p, p->unk324, 0, (s16)(s32)(p->unk80.unk10[0].unk0 - 2.0f));
+                func_088D5C74(p, p->unk324[0], 0, (s16)(s32)(p->unk80.unk10[0].unk0 - 2.0f));
                 p->unk46A = 2;
                 break;
             }

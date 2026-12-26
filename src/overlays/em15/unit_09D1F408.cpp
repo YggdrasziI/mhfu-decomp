@@ -24,10 +24,10 @@ void func_09D1F408_em15(Unk089BBC84 *self) {
         self->unk280 = 0;
         self->unk410 &= ~2;
         func_09AC5228(self, 0x14, 0, 0);
-        if (self->unk324 != 0x3E9) {
+        if (self->unk324[0] != 0x3E9) {
             func_09AC5520(self, 0x3E9, 0xA, 0, 0);
         }
-        if (self->unk328 != 0x4B1) {
+        if (self->unk324[2] != 0x4B1) {
             func_09AC5520(self, 0x579, 0xA, 0, 2);
         }
         break;

@@ -19,9 +19,9 @@ extern s32 func_09ACB9C8(Unk09AC46B0 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 
 void Unk089BE7F0::vfunc_18() {
     Unk089BE7F0_790 *s = &this->unk790;
 
-    if (this->unk324 != this->unk790.unk8) {
+    if (this->unk324[0] != this->unk790.unk8) {
         s->unkA = 0;
-        s->unk8 = this->unk324;
+        s->unk8 = this->unk324[0];
     }
     if ((u8)func_08865BAC(this) == 1) {
         this->unk40C = func_0888080C(D_08A62D8C, this->unk29A, 2);

@@ -95,7 +95,7 @@ void Unk089BB404::vfunc_20() {
         found = -1;
         i = 0;
         if (D_09BB8168_game_task[0].id >= 0) {
-            key = this->unkC->unk324;
+            key = this->unkC->unk324[0];
             for (; D_09BB8168_game_task[i].id >= 0; i++) {
                 id = D_09BB8168_game_task[i].id;
                 if (id == key) {

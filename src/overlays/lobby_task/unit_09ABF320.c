@@ -206,7 +206,7 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
             *(s16 *)((char *)o + 0x320) = heading(&pos, &o->unk200) - o->unk1F4;
             o->unk502 = *(s16 *)((char *)o + 0x320) / 10;
         }
-        switch (o->unk324) {
+        switch (o->unk324[0]) {
         case 0x293:
         case 0x294:
             func_09ABD0A0_lobby_task((UnkObj_A *)o, 0x295, 8, 0);
@@ -242,7 +242,7 @@ void func_09ABF320_lobby_task(UnkObj_A *o) {
             } else {
                 o->unk504 = 10;
             }
-            switch (o->unk324) {
+            switch (o->unk324[0]) {
             case 0x295:
                 break;
             case 0x35B:

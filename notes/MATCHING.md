@@ -7666,3 +7666,7 @@ of the original in the three modules. An explicit `D::~D() {}` in a unit of its 
   does not lower it (8 bytes of zero before 0x09B0DD30 of lobby_task, unit_09AFA890).
 - C and C++ differ on `!flag(x & 4)` with `flag` returning `x != 0` as an int: C++ keeps a second `sltu`. `!(x & 4)` gives
   the original (func_09AF8C00 and func_09AF8E80 of lobby_task).
+- What the caller does with a result tells its type: `f() == 0` on an `unsigned char` that the caller does not mask again is
+  not the same code as `!f()` or `(u8)f() == 0`. The `vfunc_54`, `vfunc_58`, `vfunc_5C` and `vfunc_60` of the monsters return one.
+- A mask on a value passed to a function (`(u16)id`) means that the parameter is wider than the value: a parameter of the
+  masked type would give the mask to every caller (tried on all the callers of `UnkObj_A::vfunc_20`).

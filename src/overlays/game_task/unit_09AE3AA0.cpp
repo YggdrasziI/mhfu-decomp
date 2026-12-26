@@ -24,8 +24,8 @@ void func_09AE3AA0_game_task(Unk089BC170 *p) {
     Unk089BC170_790 *q = &p->unk790;
     f32 t;
 
-    if (p->unk324 != q->unk16) {
-        q->unk16 = p->unk324;
+    if (p->unk324[0] != q->unk16) {
+        q->unk16 = p->unk324[0];
     }
     switch (q->unk16) {
     case 0x3F6:

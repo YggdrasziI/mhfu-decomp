@@ -78,7 +78,7 @@ void func_09D20960_em40(Unk089BB798 *o) {
             func_09AC5228(o, 0xC, 0, 0);
         } else {
             o->unk1D7 = 1;
-            if (o->unk324 != 0x3F4 && o->unk324 != 0x3F6) {
+            if (o->unk324[0] != 0x3F4 && o->unk324[0] != 0x3F6) {
                 func_09AC5228(o, 0xC, 0, 0);
             }
         }

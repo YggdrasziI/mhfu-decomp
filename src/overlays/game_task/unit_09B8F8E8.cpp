@@ -36,7 +36,7 @@ void Unk089BD7B4::func_09B8F8E8_game_task(UnkObj_A *o, s32 arg2) {
     this->unkD = arg2;
     this->unk15 = o->unk1E6;
     this->unkF = o->unk1E9;
-    this->unkC2 = o->unk324;
+    this->unkC2 = o->unk324[0];
     this->unk10 = o;
     switch (arg2) {
     case 9:

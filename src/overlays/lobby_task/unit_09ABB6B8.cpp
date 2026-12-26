@@ -1,6 +1,7 @@
 /* unit_09ABB6B8: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABB6B8_lobby_task.
  */
+#include "unk_classes.h"
 #include "unk_shop.h"
 #include "unk_player.h"
 #include "unk_lobby.h"
@@ -10,80 +11,10 @@
 #pragma exceptions off
 
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
-typedef unsigned int u32;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-class Obj {
-public:
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14();
-    virtual void vfunc_18(); virtual void vfunc_1C();
-    virtual char *vfunc_20(u16 id);
-    char pad4[0x7C];
-    char unk80[0x4];
-    char pad84[0x10];
-    f32 unk94;
-    char pad98[0x3C];
-    f32 unkD4;
-    char padD8[0x3C];
-    f32 unk114;
-    char pad118[0x3C];
-    f32 unk154;
-    char pad158[0x7C];
-    u8 unk1D4;
-    u8 unk1D5;
-    char pad1D6[0x10];
-    u16 unk1E6;
-    u8 unk1E8;
-    char pad1E9[0xB];
-    s32 unk1F4;
-    char pad1F8[0x8];
-    Vec unk200;
-    char pad210[0x20];
-    u8 unk230;
-    char pad231[0x45];
-    u8 unk276;
-    char pad277[0x23];
-    u16 unk29A;
-    char pad29C[0x63];
-    u8 unk2FF[0x20];
-    char pad31F[0x1];
-    u16 unk320;
-    char pad322[0x2];
-    u16 unk324[0x4];
-    u16 unk32C[0x4];
-    s16 unk334[0x4];
-    char pad33C[0xB8];
-    s32 unk3F4;
-    char pad3F8[0x18];
-    s32 unk410;
-    char pad414[0x2A];
-    u8 unk43E;
-    char pad43F[0x42];
-    u8 unk481;
-    char pad482[0x2];
-    s8 unk484;
-    char pad485[0x2B];
-    Vec unk4B0;
-    char pad4C0[0x20];
-    char *unk4E0;
-    char *unk4E4;
-    u8 unk4E8;
-    u8 unk4E9;
-    char pad4EA[0x2];
-    s16 unk4EC;
-    char pad4EE[0x4];
-    s16 unk4F2;
-    s16 unk4F4;
-    char pad4F6[0x2];
-    u8 unk4F8;
-    s8 unk4F9;
-    s8 unk4FA;
-    u8 unk4FB;
-};
 
 static inline void vec_normalize(Vec *v) {
     asm {
@@ -267,33 +198,33 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
 extern void func_08863E70(UnkObj_A_80 *, char *, s32, s32, s32);
-extern void func_08865648(Obj *);
-extern void func_08865BD0(Obj *);
+extern void func_08865648(UnkObj_A *);
+extern void func_08865BD0(UnkObj_A *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_09A95938_lobby_task(Unk09B22D70 *, Obj *);
-extern void func_09ABA240_lobby_task(Obj *, void *);
-extern void func_09ABC588_lobby_task(Obj *);
-extern void func_09ABC9E0_lobby_task(Obj *);
-extern void func_09ABCDC0_lobby_task(Obj *);
-extern void func_09ABCDD0_lobby_task(Obj *);
-extern void func_09ABCE48_lobby_task(Obj *, s32);
-extern void func_09ABD0A0_lobby_task(Obj *, s32, s32, s32);
-extern void func_09ABD108_lobby_task(Obj *, s32, s32, s32, s32);
-extern void func_09ABD190_lobby_task(Obj *);
-extern void func_09ABD3B8_lobby_task(Obj *, s32, u16);
-extern void func_09ADB550_lobby_task(Unk09B23A98 *, Obj *, u8);
-extern void func_09AF2600_lobby_task(Obj *);
+extern void func_09A95938_lobby_task(Unk09B22D70 *, UnkObj_A *);
+extern void func_09ABA240_lobby_task(Unk089BB034 *, void *);
+extern void func_09ABC588_lobby_task(UnkObj_A *);
+extern void func_09ABC9E0_lobby_task(Unk089BB034 *);
+extern void func_09ABCDC0_lobby_task(Unk089BB034 *);
+extern void func_09ABCDD0_lobby_task(Unk089BB034 *);
+extern void func_09ABCE48_lobby_task(Unk089BB034 *, s32);
+extern void func_09ABD0A0_lobby_task(UnkObj_A *, s32, s32, s32);
+extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
+extern void func_09ABD190_lobby_task(UnkObj_A *);
+extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
+extern void func_09ADB550_lobby_task(Unk09B23A98 *, UnkObj_A *, u8);
+extern void func_09AF2600_lobby_task(Unk089BB034 *);
 
-static inline void play(Obj *self, s32 i) {
+static inline void play(Unk089BB034 *self, s32 i) {
     char *data;
 
     if ((data = self->vfunc_20(self->unk324[i])) != 0) {
-        func_08863E70((UnkObj_A_80 *)self->unk80, data, self->unk32C[i], self->unk334[i], i);
+        func_08863E70(&self->unk80, data, self->unk32C[i], self->unk334[i], i);
     }
 }
 
-void func_09ABB6B8_lobby_task(Obj *self) {
+void func_09ABB6B8_lobby_task(Unk089BB034 *self) {
     s32 id;
     s32 frame;
     s32 i;
@@ -305,10 +236,10 @@ void func_09ABB6B8_lobby_task(Obj *self) {
     func_09ADB550_lobby_task(D_09B23A98_lobby_task, self, self->unk1E8);
     self->unk1D4++;
     self->unk43E = 0;
-    self->unk94 = 2.0f;
-    self->unkD4 = 2.0f;
-    self->unk114 = 2.0f;
-    self->unk154 = 2.0f;
+    self->unk80.unk10[0].unk4 = 2.0f;
+    self->unk80.unk10[1].unk4 = 2.0f;
+    self->unk80.unk10[2].unk4 = 2.0f;
+    self->unk80.unk10[3].unk4 = 2.0f;
     self->unk3F4 = 0;
     if (self->unk1E8 == 0) {
         self->unk4E8 = 0;

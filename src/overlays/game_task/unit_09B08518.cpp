@@ -24,7 +24,7 @@ void func_09B08518_game_task(Unk089BC65C *o, Unk089BC65C_790 *arg1) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 += 1;
-        if (o->unk324 != 0x3F4) {
+        if (o->unk324[0] != 0x3F4) {
             func_09AC5228_game_task(o, 0xC, 0, 0);
         }
         break;

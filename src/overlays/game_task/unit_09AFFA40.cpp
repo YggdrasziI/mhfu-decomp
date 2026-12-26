@@ -24,7 +24,7 @@ void func_09AFFA40_game_task(Unk09AC46B0 *o) {
     case 0:
         o->unk1D5 = s + 1;
         o->unk414 = (o->unk322 & 7) * 30 + 0x168;
-        if (o->unk324 != 0x3EB) {
+        if (o->unk324[0] != 0x3EB) {
             func_09AC5228_game_task(o, 3, 0, 0);
         }
         break;

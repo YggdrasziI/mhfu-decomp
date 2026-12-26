@@ -137,7 +137,7 @@ void Unk089BF29C::vfunc_20() {
         func_09CACF28(0x110D, (UnkObj_A_50 *)res_a(D_09D19760), (UnkObj_A_70 *)res_b(D_09D19760), 0x55, 0x12, &pos, &ang, &scl,
                       D_09D538A0_em75, D_09D538C8_em75, D_09D538F0_em75);
     }
-    if (this->unkC->unk324 != 0x410 && this->unkC->unk324 != 0x412) {
+    if (this->unkC->unk324[0] != 0x410 && this->unkC->unk324[0] != 0x412) {
         set_pm(this);
     }
 }

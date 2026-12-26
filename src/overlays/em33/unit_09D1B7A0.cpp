@@ -43,7 +43,7 @@ void func_09D1B7A0_em33(Unk089BB894 *p) {
         break;
     case 1:
         if (p->unk80.unk10[0].unk2E == 0) {
-            if (p->unk324 == 0x3FA) {
+            if (p->unk324[0] == 0x3FA) {
                 f = 26.0f;
                 d = 0x4000 / (u32)(f * 0.5f);
             } else {

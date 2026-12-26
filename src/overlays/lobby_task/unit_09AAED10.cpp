@@ -57,7 +57,7 @@ void Unk089BAF3C::vfunc_6C(unsigned short a1, unsigned short a2, int a3) {
         if (func_08865CB8(this, 0, 0) == 0) {
             return;
         }
-        if (this->unk324 != 1) {
+        if (this->unk324[0] != 1) {
             func_09AAF0B0_lobby_task(this, 0, 4, 0);
         }
     }

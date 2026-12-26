@@ -28,8 +28,8 @@ void Unk089BC074::vfunc_80() {
     u8 b;
     Vec v;
 
-    if (this->unk324 != q->unk6) {
-        q->unk6 = this->unk324;
+    if (this->unk324[0] != q->unk6) {
+        q->unk6 = this->unk324[0];
     }
     switch (q->unk6) {
     case 0x3F2:

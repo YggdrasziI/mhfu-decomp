@@ -267,8 +267,8 @@ void Unk089BE590::vfunc_18() {
             continue;
         }
         flags = D_089CC438->unk6AF14;
-        if (((s32)((flags & 0x200) != 0) == 1 && e->unk324 == 0x19E) ||
-            ((s32)((flags & 1) != 0) == 1 && e->unk324 == 0x586)) {
+        if (((s32)((flags & 0x200) != 0) == 1 && e->unk324[0] == 0x19E) ||
+            ((s32)((flags & 1) != 0) == 1 && e->unk324[0] == 0x586)) {
             if (!func_08864408(&e->unk80, 0, 66.0f)) {
                 continue;
             }

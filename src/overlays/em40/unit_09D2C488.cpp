@@ -23,8 +23,8 @@ extern void func_09D2BF20_em40(Unk089BB798 *p, s32 a1, s32 a2, s32 a3, s32 a4, s
 void Unk089BB798::vfunc_18() {
     Unk089BB798_790 *s = &this->unk790;
 
-    if (this->unk324 != s->unk2) {
-        s->unk2 = this->unk324;
+    if (this->unk324[0] != s->unk2) {
+        s->unk2 = this->unk324[0];
     }
     if ((u8)func_08865BAC(this) == 1) {
         this->unk40C = func_0888080C(D_08A62D8C, this->unk29A, 2);

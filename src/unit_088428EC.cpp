@@ -37,7 +37,7 @@ void func_088428EC(Unk089CBBEC *arg0) {
         return;
     }
     func_08842BE4(arg0, arg0->unk57B == 0);
-    switch (p->unk324) {
+    switch (p->unk324[0]) {
     case 0x57C:
     case 0x58E:
     case 0x58F:

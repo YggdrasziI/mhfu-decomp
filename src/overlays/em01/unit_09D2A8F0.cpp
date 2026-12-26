@@ -64,8 +64,8 @@ void func_09D2A8F0_em01(Unk09AC46B0 *p) {
     Unk089BBE7C_790 *s = &((Unk089BBE7C *)p)->unk790;
     Vec v;
 
-    if (p->unk324 != s->unk2) {
-        s->unk2 = p->unk324;
+    if (p->unk324[0] != s->unk2) {
+        s->unk2 = p->unk324[0];
     }
     switch (s->unk2) {
     case 0x3eb:

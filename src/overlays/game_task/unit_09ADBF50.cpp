@@ -23,7 +23,7 @@ void func_09ADBF50_game_task(Unk09AC46B0 *self, s32 a1, s32 a2, s32 a3) {
 
     func_09AC5228_game_task(self, a1, a2, a3);
     if (self->unk418 != 0) {
-        switch (self->unk324) {
+        switch (self->unk324[0]) {
         case 0x3E9: id = 0x4B1; break;
         case 0x3EA: id = 0x4B2; break;
         case 0x3EB: id = 0x4B3; break;

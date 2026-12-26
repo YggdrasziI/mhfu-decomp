@@ -32,7 +32,7 @@ void Unk089BD3E4::func_09B72E88_game_task(UnkObj_A *o, f32 *v, u8 arg3) {
     this->unkD = arg3;
     this->unk15 = o->unk1E6;
     this->unkF = o->unk1E9;
-    this->unkC2 = o->unk324;
+    this->unkC2 = o->unk324[0];
     this->unk10 = o;
     this->unk66 = o->unk1F4;
     vec4_copy((f32 *)(&this->unk40), v);

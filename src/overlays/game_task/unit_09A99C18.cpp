@@ -33,7 +33,7 @@ void func_09A99C18_game_task(Unk09A652A0 *p) {
     case 0:
         p->unk1D5 = p->unk1D5 + 1;
         func_09A99ED8_game_task(p);
-        if (p->unk324 != 0x33) {
+        if (p->unk324[0] != 0x33) {
             func_088D5C74(p, 0x33, 4, 0);
         }
         p->unk552 = 0x3C;

@@ -3,6 +3,7 @@
  */
 #include "unk_village.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned char u8;
@@ -15,23 +16,23 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_08865A64(UnkObj_A *, s32);
 extern void func_08865A9C(UnkObj_A *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
-void func_09AC70A8_lobby_task(Unk09AC46B0 *obj);
+void func_09AC70A8_lobby_task(Unk089BB034 *obj);
 }
 
-void func_09AC70A8_lobby_task(Unk09AC46B0 *obj) {
+void func_09AC70A8_lobby_task(Unk089BB034 *obj) {
     switch (obj->unk1D5) {
     case 0:
         obj->unk4EF = obj->unk299;
         obj->unk200.x = 10619.0f;
         obj->unk200.y = -23.0f;
         obj->unk200.z = 10156.0f;
-        ((Vec *)&obj->unk4B0)->x = (&obj->unk200)->x;
-        ((Vec *)&obj->unk4B0)->y = (&obj->unk200)->y;
-        ((Vec *)&obj->unk4B0)->z = (&obj->unk200)->z;
-        ((Vec *)&obj->unk4B0)->w = (&obj->unk200)->w;
+        obj->unk4B0.x = obj->unk200.x;
+        obj->unk4B0.y = obj->unk200.y;
+        obj->unk4B0.z = obj->unk200.z;
+        obj->unk4B0.w = obj->unk200.w;
         obj->unk1F4 = 0x638E;
         obj->unk2CC = obj->unk200.y;
-        if (obj->unk324 == 0x418) {
+        if (obj->unk324[0] == 0x418) {
             obj->unk1D5 = 2;
         } else {
             obj->unk4EE = 3;
@@ -46,7 +47,7 @@ void func_09AC70A8_lobby_task(Unk09AC46B0 *obj) {
     case 2:
         if (!(obj->unk80.unk10[0].unk2C & 1)) {
             func_09ABD108_lobby_task(obj, 0x419, 6, 0, 0);
-            *(s32 *)((char *)obj + 0x4E0) = 0;
+            obj->unk4E0 = 0;
             (obj->unk1D5)++;
         }
         break;

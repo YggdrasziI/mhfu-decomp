@@ -40,7 +40,7 @@ void func_09D20158_em83(Unk089BB4A4 *p, s32 kind) {
         p->unk1D5 += 1;
         p->unk410 &= ~2;
         func_09D1E958_em83(p, 0, 0);
-        if (p->unk324 != 0x462) {
+        if (p->unk324[0] != 0x462) {
             p->unk280 = 1;
             func_09AC5228(p, 0x7A, 0, 0);
         }

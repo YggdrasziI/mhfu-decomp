@@ -39,7 +39,7 @@ void func_09D26710_em17(Unk089BBB88 *o) {
         o->unk1D5 = st + 1;
         o->unk280 = 3;
         o->unk410 &= ~2;
-        if (o->unk324 != 0x6C) {
+        if (o->unk324[0] != 0x6C) {
             func_09AC5228(o, 0x6C, 0, 0);
         }
         func_0886AB7C(D_08A62C7C, o);

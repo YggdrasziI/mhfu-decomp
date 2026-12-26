@@ -3,6 +3,7 @@
  */
 #include "unk_village.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -14,24 +15,24 @@ extern "C" {
 extern u32 func_09C1B640(Unk09CFB898 *, s32);
 extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern Unk09CFB898 *D_09CFB898;
-void func_09ACCBC0_lobby_task(Unk09AC46B0 *self);
+void func_09ACCBC0_lobby_task(Unk089BB034 *self);
 }
 
-void func_09ACCBC0_lobby_task(Unk09AC46B0 *self) {
+void func_09ACCBC0_lobby_task(Unk089BB034 *self) {
     switch (self->unk1D6) {
     case 0:
         if (func_09C1B640(D_09CFB898, self->unk1E6) < 2) {
             self->unk1F4 = 0;
         }
         self->unk4EE = 0;
-        self->unk4B0 = self->unk200.x;
-        *(f32 *)&self->unk4B4 = self->unk200.y;
+        self->unk4B0.x = self->unk200.x;
+        self->unk4B0.y = self->unk200.y;
         *(f32 *)((char *)self + 0x4B8) = self->unk200.z;
         *(f32 *)((char *)self + 0x4BC) = self->unk200.w;
         self->unk1D6 += 1;
     case 1:
-        self->unk200.x = self->unk4B0;
-        self->unk200.y = *(f32 *)&self->unk4B4;
+        self->unk200.x = self->unk4B0.x;
+        self->unk200.y = self->unk4B0.y;
         self->unk200.z = *(f32 *)((char *)self + 0x4B8);
         self->unk200.w = *(f32 *)((char *)self + 0x4BC);
         func_09ABD108_lobby_task(self, 0x40E, 4, 0, 0);

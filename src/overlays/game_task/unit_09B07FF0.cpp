@@ -19,7 +19,7 @@ extern "C" void func_09B07FF0_game_task(Unk089BC65C *o, Unk089BC65C_790 *arg1) {
     switch (o->unk1D5) {
     case 0:
         (o->unk1D5)++;
-        if (o->unk324 != 0x3E9) {
+        if (o->unk324[0] != 0x3E9) {
             func_09AC5228_game_task(o, 1, 0, 0);
         }
         break;

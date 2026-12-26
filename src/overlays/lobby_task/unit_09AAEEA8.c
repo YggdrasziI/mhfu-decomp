@@ -43,7 +43,7 @@ void func_09AAEEA8_lobby_task(UnkObj_A *p, s32 a1, s32 a2) {
         if (func_08865CB8(p, 0, 0) == 0) {
             return;
         }
-        if (p->unk324 != 1) {
+        if (p->unk324[0] != 1) {
             func_09AAF0B0_lobby_task(p, 0, 4, 0);
         }
     }

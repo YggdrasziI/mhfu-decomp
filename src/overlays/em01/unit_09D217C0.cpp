@@ -133,7 +133,7 @@ void func_09D217C0_em01(Unk089BBE7C *o) {
         } else {
             o->unk1D5++;
             o->unk414 = 120;
-            if (o->unk324 != 0x3F7) {
+            if (o->unk324[0] != 0x3F7) {
                 func_09AC5228(o, 0xF, 0, 0);
             }
         }

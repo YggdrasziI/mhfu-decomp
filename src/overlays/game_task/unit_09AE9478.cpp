@@ -19,13 +19,13 @@ void func_09AE9478_game_task(Unk09AC46B0 *self) {
     case 0:
         (self->unk1D5)++;
         self->unk410 &= ~2;
-        if (self->unk324 != 0x3E9) {
+        if (self->unk324[0] != 0x3E9) {
             func_09AC5520_game_task(self, 0x3E9, 10, 0, 0);
         }
-        if (self->unk326 != 0x4B1) {
+        if (self->unk324[1] != 0x4B1) {
             func_09AC5520_game_task(self, 0x4B1, 10, 0, 1);
         }
-        if (self->unk328 != 0x579) {
+        if (self->unk324[2] != 0x579) {
             func_09AC5520_game_task(self, 0x579, 10, 0, 2);
         }
         break;

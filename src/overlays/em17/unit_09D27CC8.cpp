@@ -26,8 +26,8 @@ extern void func_09D279D0_em17(Unk089BBB88 *p, s32 frame, s32 id);
 void Unk089BBB88::vfunc_18() {
     Unk089BBB88_790 *s = &this->unk790;
 
-    if (this->unk324 != this->unk790.unk2) {
-        s->unk2 = this->unk324;
+    if (this->unk324[0] != this->unk790.unk2) {
+        s->unk2 = this->unk324[0];
     }
     if ((u8)func_08865BAC(this) == 1) {
         this->unk40C = func_0888080C(D_08A62D8C, this->unk29A, 2);

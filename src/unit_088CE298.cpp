@@ -91,7 +91,7 @@ void Unk088CE05C::vfunc_10() {
     func_088DA940(this, D_09CE10A0 + D_09A4F060->unk288 * 0x10);
     this->unk320 = this->unk1F4;
     for (i = 0; i < 0x20; i++) {
-        (&this->unk2FF)[i] = 0;
+        this->unk2FF[i] = 0;
     }
     rec = (char *)D_089CC438 + this->unk1E6 * 0x8C;
     p = (Sub30 *) (rec + 0x30);
@@ -163,8 +163,8 @@ void Unk088CE05C::vfunc_40() {
         this->unk80.unk130[i] = 0;
     }
     this->unk67E = 0;
-    func_08863E70(&this->unk80, this->vfunc_20(this->unk324), this->unk32C, 0, 0);
-    func_08863E70(&this->unk80, this->vfunc_20(this->unk326), this->unk32E, 0, 1);
+    func_08863E70(&this->unk80, this->vfunc_20(this->unk324[0]), this->unk32C[0], 0, 0);
+    func_08863E70(&this->unk80, this->vfunc_20(this->unk324[1]), this->unk32C[1], 0, 1);
     func_088D2894(this);
 }
 

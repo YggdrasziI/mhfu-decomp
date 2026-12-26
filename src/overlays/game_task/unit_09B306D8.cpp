@@ -51,7 +51,7 @@ extern "C" void func_09B306D8_game_task(Unk089BCC44 *p) {
         p->unk579 = 1;
         func_09AD7728_game_task(p, 2);
     } else {
-        p->unk300 = 1;
+        p->unk2FF[1] = 1;
         p->unk638 &= ~0x4000;
     }
     if (p->vfunc_54() == 1) {

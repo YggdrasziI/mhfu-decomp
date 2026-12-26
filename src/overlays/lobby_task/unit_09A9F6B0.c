@@ -46,7 +46,7 @@ u8 func_09A9F6B0_lobby_task(Unk09B22D70 *arg0, UnkObj_A *arg1) {
         ret = 0;
         break;
     case 0x3C:
-        if (arg1->unk324 == 0x418) {
+        if (arg1->unk324[0] == 0x418) {
             ret = 1;
         } else {
             ret = 0;

@@ -75,8 +75,8 @@ void func_09D28D98_em40(Unk09AC46B0 *p) {
     f32 f;
     f32 t;
 
-    if (p->unk324 != s->unk2) {
-        s->unk2 = p->unk324;
+    if (p->unk324[0] != s->unk2) {
+        s->unk2 = p->unk324[0];
     }
     switch (s->unk2) {
     case 0x3eb:

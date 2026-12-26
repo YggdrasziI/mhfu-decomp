@@ -33,9 +33,9 @@ static inline u8 frame_scaled(Unk09AC46B0 *p, f32 t) {
 void Unk089BE7F0::vfunc_80() {
     Unk089BE7F0_790 *s = &this->unk790;
 
-    if (this->unk324 != s->unk8) {
+    if (this->unk324[0] != s->unk8) {
         s->unkA = 0;
-        s->unk8 = this->unk324;
+        s->unk8 = this->unk324[0];
     }
     switch (s->unk8) {
     case 0x3e9:

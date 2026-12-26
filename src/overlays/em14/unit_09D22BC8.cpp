@@ -31,7 +31,7 @@ void func_09D22BC8_em14(Unk089BBD80 *p, u8 idx) {
     case 2:
         p->unk1D5 += 1;
         p->unk410 &= ~2;
-        if (p->unk324 != 0x450) {
+        if (p->unk324[0] != 0x450) {
             func_09AC5228(p, 0x68, 0, 0);
             p->unk280 = 4;
         } else if (p->unk80.unk10[0].unk2E != 0) {

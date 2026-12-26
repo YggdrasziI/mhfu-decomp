@@ -34,7 +34,7 @@ void func_09D1BDA8_em58(Unk089BEF04 *o, s32 mode) {
         switch (mode) {
         case 0:
             o->unk280 = 0;
-            if (o->unk326 == 0x3E9) {
+            if (o->unk324[1] == 0x3E9) {
                 func_09AC5228(o, 1, 0, 0);
             }
             break;

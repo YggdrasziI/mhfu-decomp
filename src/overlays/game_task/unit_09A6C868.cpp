@@ -43,7 +43,7 @@ static inline u8 helper(UnkObj_A *a0) {
 s32 func_09A6C868_game_task(Unk09A652A0 *a0) {
     u8 flag;
 
-    if (a0->unk3B8 < 0) {
+    if (a0->unk3B8[0] < 0) {
         return 0;
     }
     if (a0->unk3CA == 14) {

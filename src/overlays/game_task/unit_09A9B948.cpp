@@ -108,7 +108,7 @@ void func_09A9B948_game_task(Unk09A652A0 *o, s32 mode) {
             break;
         case 6:
             o->unk630 = 0x1E;
-            if (o->unk324 != 3) {
+            if (o->unk324[0] != 3) {
                 func_088D5C74(o, 3, 0, 0x26);
             }
             func_08865A64(o, 0x2000000);
@@ -136,20 +136,20 @@ void func_09A9B948_game_task(Unk09A652A0 *o, s32 mode) {
         o->unk414--;
     }
     if (r == 0 && o->unk414 == 0) {
-        if (o->unk324 == 0x3EC) {
+        if (o->unk324[0] == 0x3EC) {
             if (mode == 9) {
                 o->vfunc_6C(1, 7, 4);
             } else {
                 func_09A677F8_game_task(o, 0, D_09BB7700_game_task[o->unk1E8], 0);
             }
-        } else if (o->unk324 == 3) {
+        } else if (o->unk324[0] == 3) {
             if (o->unk1D7 == 0) {
                 o->unk614 |= 4;
                 o->vfunc_6C(0, 0x2C, 0);
             } else {
                 func_09A677F8_game_task(o, 0, 4, 0);
             }
-        } else if (o->unk324 == 0x3F3) {
+        } else if (o->unk324[0] == 0x3F3) {
             func_09A67778_game_task(o, 2, 0xC, 0);
         } else {
             func_09A677F8_game_task(o, 0, 4, 0);
@@ -158,7 +158,7 @@ void func_09A9B948_game_task(Unk09A652A0 *o, s32 mode) {
             return;
         }
     } else {
-        switch (o->unk324) {
+        switch (o->unk324[0]) {
         case 3:
             if (r < 3) {
                 o->unk614 |= 4;
@@ -183,7 +183,7 @@ void func_09A9B948_game_task(Unk09A652A0 *o, s32 mode) {
     b = D_089CC438->unk28;
     same = (o->unk1E6 == b);
     if (same != 0) {
-        if (mode == 2 && o->unk1E8 == 8 && same == 1 && o->unk324 == 0x3EC &&
+        if (mode == 2 && o->unk1E8 == 8 && same == 1 && o->unk324[0] == 0x3EC &&
             (u8)func_088DAE98(o, 1) == 1 && o->unk5F7[0] > 0) {
             in.z = 8.0f;
             in.x = 0.0f;
@@ -194,7 +194,7 @@ void func_09A9B948_game_task(Unk09A652A0 *o, s32 mode) {
             o->unk200.z = o->unk200.z + out.z;
         }
         if (mode == 2 && o->unk1E8 == 6 &&
-            (s32)(o->unk1E6 == D_089CC438->unk28) == 1 && o->unk324 == 0x3EC &&
+            (s32)(o->unk1E6 == D_089CC438->unk28) == 1 && o->unk324[0] == 0x3EC &&
             (s32)((o->unk410 & 0x10) != 0) == 1) {
             in.z = 2.0f;
             in.x = 0.0f;

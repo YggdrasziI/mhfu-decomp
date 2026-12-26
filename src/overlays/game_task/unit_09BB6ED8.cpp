@@ -47,7 +47,7 @@ s32 func_09BB6ED8_game_task(UnkObj_A *p, u16 arg1) {
         if (arg1 == 0 && is_self(p) == 1 && guard(p) == 0) {
             return 0;
         }
-        if (p->unk324 == 0x57D) {
+        if (p->unk324[0] == 0x57D) {
             if ((u8)func_08864408(&p->unk80, 0, 30.0f) != 0) {
                 return 1;
             }

@@ -15,7 +15,7 @@ void func_09D1B258_em55(UnkObj_A *self) {
         self->unk410 &= ~2;
         self->unk280 = 0;
         {
-            u16 id = self->unk324;
+            u16 id = self->unk324[0];
             if (id == 0x413 || id == 0x414 || id == 0x415 || (u32)(id - 0x406) < 2) {
                 func_09AC5228(self, 0x1E, 0xC, 0);
             } else {

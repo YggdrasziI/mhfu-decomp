@@ -85,7 +85,7 @@ void Unk089BC65C::vfunc_6C(int id) {
             break;
         }
         if (i == 9) {
-            h = this->unk324;
+            h = this->unk324[0];
             if (h != 0x410 && h != 0x415) {
                 e->unk0[3] = 0;
             }

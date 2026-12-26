@@ -114,7 +114,7 @@ void Unk089BF274::vfunc_1C() {
     Vec rot;
     Vec scl;
 
-    this->unk60 = this->unkC->unk324;
+    this->unk60 = this->unkC->unk324[0];
     this->unkB0[0] = (char *)this->unk2C;
     this->unkB0[1] = (char *)get_a(D_09D19760, 0);
     this->unkBC[0] = (char *)this->unk30;

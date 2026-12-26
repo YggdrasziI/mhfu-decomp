@@ -23,7 +23,7 @@ extern "C" void func_08873980(Unk08A62C7C *arg0, UnkObj_A *arg1);
 
 extern "C" bool func_09A80510_game_task(Unk089BB330 *p) {
     s32 r = 0;
-    char *a;
+    UnkObj_A *a;
 
     switch (p->unk120C) {
     case 0:
@@ -37,8 +37,8 @@ extern "C" bool func_09A80510_game_task(Unk089BB330 *p) {
         p->unk120C = 1;
         break;
     case 1:
-        if (p->unk3F8 != 0 && (a = ((char *)p->unk2E8)) != 0 &&
-            ((u8 *)((char *)p->unk2EC))[0xC] == 0x30 && (bool)(*(u32 *)(a + 4) & 1) != 0) {
+        if (p->unk3F8 != 0 && (a = p->unk2E8) != 0 &&
+            p->unk2EC->unkC == 0x30 && (bool)(a->unk4 & 1) != 0) {
             if (p->unk397 == 1) {
                 func_09A75930_game_task(p, 0x45B, 8, 0);
                 p->unk120C = 3;
@@ -46,7 +46,7 @@ extern "C" bool func_09A80510_game_task(Unk089BB330 *p) {
                 p->unk120C = 2;
             }
             if ((bool)(p->unk11E0 & 0x80) == 1) {
-                func_08873980(D_08A62C7C, (UnkObj_A *)((char *)p->unk2E8));
+                func_08873980(D_08A62C7C, p->unk2E8);
             }
             break;
         }

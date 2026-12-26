@@ -68,8 +68,8 @@ void Unk089BCE3C::vfunc_80() {
     f32 sc;
 
     s = &this->unk790;
-    if (this->unk324 != (&this->unk790)->unk6) {
-        s->unk6 = this->unk324;
+    if (this->unk324[0] != (&this->unk790)->unk6) {
+        s->unk6 = this->unk324[0];
     }
     switch (s->unk6) {
     case 0x3EF:

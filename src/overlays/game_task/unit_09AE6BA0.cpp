@@ -43,8 +43,8 @@ void Unk089BC26C::vfunc_80() {
     Vec v1;
     Vec v2;
 
-    if (this->unk324 != q->unk4) {
-        q->unk4 = this->unk324;
+    if (this->unk324[0] != q->unk4) {
+        q->unk4 = this->unk324[0];
     }
     switch (q->unk4) {
     case 0x3E9:

@@ -39,7 +39,7 @@ void func_09AAA058_game_task(Unk09A652A0 *p, u16 id)
     s8 d;
     u32 x;
 
-    if (is_self(p) && p->unk324 == id) {
+    if (is_self(p) && p->unk324[0] == id) {
         if (p->unk564 != 0 || (bool)(p->unk614 & 0x1000) != 0) {
             p->unk564 = 10;
         }

@@ -159,14 +159,14 @@ void func_09ABAF08_lobby_task(Unk089BB034 *self, u8 *color, s16 part) {
         }
         break;
     case 6:
-        if (self->unk4FB == 2 && self->unk4F8 == 1 && self->unk324 == 0x43F) {
+        if (self->unk4FB == 2 && self->unk4F8 == 1 && self->unk324[0] == 0x43F) {
             color[3] = 0xFF;
         } else {
             color[3] = 0;
         }
         break;
     case 14:
-        switch (self->unk324) {
+        switch (self->unk324[0]) {
         case 0x435:
         case 0x436:
             color[3] = 0xFF;

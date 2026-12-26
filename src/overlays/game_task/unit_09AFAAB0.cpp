@@ -30,19 +30,19 @@ void func_09AFAAB0_game_task(Unk09AC46B0 *self, u8 flag, u16 a2, u16 a3) {
         switch (self->unk46C) {
         case 0:
             func_09AC8630_game_task(self, 0, 0);
-            if (self->unk324 != 0x3E9) {
+            if (self->unk324[0] != 0x3E9) {
                 func_09AC5228_game_task(self, 1, a2, a3);
             }
             break;
         case 1:
             func_09AC8630_game_task(self, 0, 10);
-            if (self->unk324 != 0x3F5) {
+            if (self->unk324[0] != 0x3F5) {
                 func_09AC5228_game_task(self, 13, a2, a3);
             }
             break;
         case 2:
             func_09AC8630_game_task(self, 0, 6);
-            if (self->unk324 != 0x3ED) {
+            if (self->unk324[0] != 0x3ED) {
                 func_09AC5228_game_task(self, 5, a2, a3);
             }
             break;

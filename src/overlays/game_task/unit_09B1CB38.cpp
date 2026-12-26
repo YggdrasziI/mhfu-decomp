@@ -53,12 +53,12 @@ void Unk089BCA4C::vfunc_74() {
     }
     this->unk270 = this->unk220.x = this->unk220.y = this->unk220.z = e->f4;
     func_09AC7668_game_task(this);
-    this->unk2FF = 0;
-    this->unk300 = 0;
-    this->unk301 = 0;
-    this->unk302 = 0;
-    this->unk303 = 0;
-    ((u8 *)&this->unk2FF)[e->h0] = 1;
+    this->unk2FF[0] = 0;
+    this->unk2FF[1] = 0;
+    this->unk2FF[2] = 0;
+    this->unk2FF[3] = 0;
+    this->unk2FF[4] = 0;
+    this->unk2FF[e->h0] = 1;
     if (this->unk4AE == 7) {
         this->unk481 = 1;
     } else {

@@ -184,7 +184,7 @@ void Unk089BF224::vfunc_20() {
                       D_09D52228_em75, D_09D52280_em75[this->unk24]);
     }
     this->unk38++;
-    if (this->unk60 != this->unkC->unk324) {
+    if (this->unk60 != this->unkC->unk324[0]) {
         set_pm(this);
     }
 }

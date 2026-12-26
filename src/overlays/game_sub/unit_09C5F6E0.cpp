@@ -62,7 +62,7 @@ void func_09C5F6E0_game_sub(Unk09A652A0 *owner, s16 a, u8 kind, s16 b)
             o->unkC = owner;
             o->unk38 = a;
             o->unk40 = owner->unk1E6;
-            o->unk3A = owner->unk324;
+            o->unk3A = owner->unk324[0];
             o->unk24 = kind;
             if (flag == 1) {
                 o->unk48 |= 4;

@@ -257,8 +257,8 @@ void Unk089BDC88::vfunc_20() {
         this->unk38++;
         switch (this->unk29) {
         case 0:
-            if (own->unk324 == 0x3F7 ||
-                (own->unk324 == 0x3F6 && (u8)func_08864408(&own->unk80, 0, 32.0f) == 0)) {
+            if (own->unk324[0] == 0x3F7 ||
+                (own->unk324[0] == 0x3F6 && (u8)func_08864408(&own->unk80, 0, 32.0f) == 0)) {
                 mtx_copy(func_08865F68(own, 0xB), &sub->unk0);
                 vec_xform(&sub->unk0, &D_09CE91F0_game_sub[this->unk2B], &v);
                 vec_add(&v, &sub->unk0.r[3], &this->unk10);

@@ -56,7 +56,7 @@ void func_09ADC868_game_task(Unk09AC46B0 *p) {
         break;
     case 1:
         if (p->unk80.unk10[0].unk2E == 0) {
-            switch (p->unk324) {
+            switch (p->unk324[0]) {
             case 0x3FA:
                 f = 26.0f;
                 d = 0x4000 / (u32)(f * 0.5f);

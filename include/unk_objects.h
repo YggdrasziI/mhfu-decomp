@@ -61,6 +61,17 @@ typedef struct Unk09AC46B0_57C {
     char pad7[0x1];
 } Unk09AC46B0_57C;
 
+/* One animation of a monster, 8 bytes: its tables are at 0x640 of the object (func_09AC5228_game_task) */
+typedef struct Unk09AC46B0_640 {
+    /* 0x0 */ unsigned char unk0; /* number, added to 1000 and to 200 for each track */
+    /* 0x1 */ signed char unk1; /* 0 to 2: only for this track */
+    /* 0x2 */ unsigned char unk2; /* place in D_09BD38E8_game_task */
+    /* 0x3 */ unsigned char unk3;
+    /* 0x4 */ short unk4;
+    /* 0x6 */ signed char unk6;
+    /* 0x7 */ signed char unk7;
+} Unk09AC46B0_640;
+
 /* The monsters: constructor func_09AC46B0_game_task (it calls the one of UnkObj_A), table D_089BBF78; the 60 kinds are made by
  * func_09AB15D8_game_task, 0x7A0 to 0x820 bytes, each with its own table. The bytes from 0x790 depend on the kind.
  * The virtual functions are named after their offset in the table; their types are those of the calls, and those of the

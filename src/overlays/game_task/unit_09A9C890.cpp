@@ -41,7 +41,7 @@ void func_09A9C890_game_task(Unk09A652A0 *p, s32 arg1) {
             break;
         case 1:
             p->unk1D5 = 2;
-            if (p->unk324 == 0x19C) {
+            if (p->unk324[0] == 0x19C) {
                 func_088D5C74(p, 8, 8, 0);
             } else {
                 func_088D5C74(p, 8, 2, 0);

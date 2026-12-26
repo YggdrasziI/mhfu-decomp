@@ -38,7 +38,7 @@ s32 func_09D2D268_em01(Unk089BBE7C *p) {
     f32 dist;
 
     dist = dist_vfpu(&p->unk200, &p->unk5D0);
-    if (p->unk324 == 0x415) {
+    if (p->unk324[0] == 0x415) {
         return 1;
     }
     if (dist <= 2.4199998f + 22.0f * p->unk240.z) {

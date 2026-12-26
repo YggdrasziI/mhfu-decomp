@@ -320,7 +320,7 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 #define vec_tfm3b(dst, mtx, src) vec_tfm3b_(mtx, src, dst)
 #define KIND (this->unk1E8)
 #define FOG (this->unk230)
-#define K324 (this->unk324)
+#define K324 (this->unk324[0])
 #define BE (this->unk80.unk10[0].unk2E)
 #define B67C (this->unk67C)
 #define FLAG8 ((s32)((this->unk410 & 8) != 0))

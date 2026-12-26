@@ -40,13 +40,13 @@ void func_09B13B20_game_task(Unk09AC46B0 *o) {
         func_0886AB7C(D_08A62C7C, o);
         if (o->unk280 == 2) {
             o->unk1D5++;
-            if (o->unk324 != 0x3F5) {
+            if (o->unk324[0] != 0x3F5) {
                 func_09AC5228_game_task(o, 0xD, 0, 0);
                 func_09B11CB0_game_task(o, 4);
             }
         } else {
             o->unk1D5 = 2;
-            if (o->unk324 != 0x3FD) {
+            if (o->unk324[0] != 0x3FD) {
                 func_09AC5228_game_task(o, 0x15, 0, 0);
             }
         }

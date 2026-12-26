@@ -40,7 +40,7 @@ void func_09B36AF8_game_task(Unk09AC46B0 *p, u8 mode) {
         (p->unk1D5)++;
         p->unk5F7 = 0;
         p->unk280 = 0;
-        if (p->unk324 != 0x3FE) {
+        if (p->unk324[0] != 0x3FE) {
             func_09AC5228_game_task(p, 0x16, 0, 0);
             p->unk613 = 1;
             p->unk2BA = 2;

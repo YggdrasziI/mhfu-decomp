@@ -156,7 +156,7 @@ void func_09A8DFE0_game_task(Unk09A652A0 *o)
         break;
     case 1:
         if (!(o->unk80.unk10[0].unk2C & 1)) {
-            if (o->unk324 == 0xD0) {
+            if (o->unk324[0] == 0xD0) {
                 func_088D5C74((UnkObj_A *)o, 0xDC, 0, 0);
             }
         }

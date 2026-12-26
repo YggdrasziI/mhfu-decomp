@@ -4,6 +4,7 @@
 #include "unk_lobby.h"
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_classes.h"
 
 typedef int s32;
 typedef short s16;
@@ -18,19 +19,19 @@ extern void func_09ABD108_lobby_task(UnkObj_A *, s32, s32, s32, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern char D_09B09CC0_lobby_task[];
 extern Unk09B22D70 *D_09B22D70_lobby_task;
-void func_09ACD1F0_lobby_task(Unk09AC46B0 *self);
+void func_09ACD1F0_lobby_task(Unk089BB034 *self);
 }
 
-void func_09ACD1F0_lobby_task(Unk09AC46B0 *self) {
+void func_09ACD1F0_lobby_task(Unk089BB034 *self) {
     Unk09B22D70 *state = D_09B22D70_lobby_task;
 
     switch (self->unk1D6) {
     case 0:
-        *(char **)((char *)self + 0x4E0) = D_09B09CC0_lobby_task;
-        self->unk200.x = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x0);
-        self->unk200.y = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x4);
-        self->unk200.z = *(f32 *)(*(char **)((char *)self + 0x4E0) + 0x8);
-        func_09ABD3B8_lobby_task(self, 0, *(u16 *)(*(char **)((char *)self + 0x4E0) + 0xC));
+        self->unk4E0 = D_09B09CC0_lobby_task;
+        self->unk200.x = *(f32 *)(self->unk4E0 + 0x0);
+        self->unk200.y = *(f32 *)(self->unk4E0 + 0x4);
+        self->unk200.z = *(f32 *)(self->unk4E0 + 0x8);
+        func_09ABD3B8_lobby_task(self, 0, *(u16 *)(self->unk4E0 + 0xC));
         self->unk4DC = 0;
         self->unk4D6 = 0;
         self->unk1D6 += 1;

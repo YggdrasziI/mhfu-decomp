@@ -36,8 +36,8 @@ void Unk089BC26C::vfunc_18() {
             this->unk40C = func_0888080C(D_08A62D8C, this->unk29A, 1);
         }
     }
-    if (this->unk324 != s->unk4) {
-        s->unk4 = this->unk324;
+    if (this->unk324[0] != s->unk4) {
+        s->unk4 = this->unk324[0];
     }
     switch (s->unk4) {
     case 0x3E9:

@@ -45,7 +45,7 @@ static inline void set_mat(Unk089BB034 *arg0, Mat *m, s32 i, s32 j) {
     case 2:
         func_09ABACF8_lobby_task(arg0, m, j);
         if (j == 0) {
-            if (arg0->unk324 == 0x41A) {
+            if (arg0->unk324[0] == 0x41A) {
                 m->unk0[3] = 0;
             } else {
                 m->unk0[3] = 0xFF;
@@ -105,7 +105,7 @@ void Unk089BB034::vfunc_0C() {
         case 4:
         case 2:
         case 3:
-            if ((s8)(&this->unk2FF)[i] == 0) {
+            if ((s8)this->unk2FF[i] == 0) {
                 continue;
             }
             break;

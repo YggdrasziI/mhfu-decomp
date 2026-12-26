@@ -112,7 +112,7 @@ void Unk089BF044::vfunc_20() {
 
     switch (this->unk60) {
     case 0: {
-        u16 id = this->unkC->unk324;
+        u16 id = this->unkC->unk324[0];
         if (this->unk62 != id) {
             this->unk60 = 1;
             break;

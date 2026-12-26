@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09AB3CB0_game_task.
  */
+#include "unk_objects.h"
 #include "unk_monsters.h"
 #include "unk_draw.h"
 #include "unk_models.h"
@@ -20,24 +21,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-struct VObj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual char *vfunc_20(s32 a);
-    virtual void vfunc_24(s32 a, char *b, s32 c);
-
-    u8 pad04[0x60 - 0x04];
-    f32 unk60;
-    f32 unk64;
-    f32 unk68;
-    u8 pad6C[0x1AC - 0x6C];
-    char *unk1AC;
-};
 
 extern "C" {
 extern Unk09A4F0D0 *D_09A4F0D0;
@@ -62,10 +45,10 @@ s32 func_09AB4368_game_task(void *, void *, char *, f32, f32, f32);
 s32 func_09AB3FE8_game_task(void *, void *, char *, f32, f32, f32);
 void func_088626D0(char *, Unk08A62C5C *, char *);
 void func_09C339D8(Unk09D19760 *, s32, s32);
-void func_09AB3CB0_game_task(Unk09C121B0 *a0, VObj *obj, s32 id);
+void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id);
 }
 
-void func_09AB3CB0_game_task(Unk09C121B0 *a0, VObj *obj, s32 id)
+void func_09AB3CB0_game_task(Unk09C121B0 *a0, Unk09AC46B0 *obj, s32 id)
 {
     char *pos;
     s32 res;
@@ -136,7 +119,7 @@ void func_09AB3CB0_game_task(Unk09C121B0 *a0, VObj *obj, s32 id)
 
     p = func_088B89B0(res, 2);
     func_088626D0((char *)obj, (Unk08A62C5C *)(func_08859B44(&D_08A62C5C->unk80000, *(s32 *)(p + 8) << 5, 0x10)), p);
-    obj->unk1AC = func_088B89B0(res, 3);
+    obj->unk80.unk12C = func_088B89B0(res, 3);
     obj->vfunc_24(0, obj->vfunc_20(0), -1);
     func_09C339D8(D_09D19760, res, (u8)func_088DE060(D_09A4F0D0, id));
 }

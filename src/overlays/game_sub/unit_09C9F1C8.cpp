@@ -84,7 +84,7 @@ void Unk089BDFD0::func_09C9F1C8_game_sub() {
         switch (this->unk29) {
         case 0:
             if (!((u8)this->func_09CA6828_game_sub() != 0 &&
-                  ((id = (this->unkC)->unk324) == 0x417 || id == 0x41A) && this->unk38 < 300)) {
+                  ((id = (this->unkC)->unk324[0]) == 0x417 || id == 0x41A) && this->unk38 < 300)) {
                 this->unk462 = 0;
                 vec_copy(&e->unk40[0], &e->unk20);
                 this->unk29++;

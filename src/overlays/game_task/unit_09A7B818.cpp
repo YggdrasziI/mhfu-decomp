@@ -169,7 +169,7 @@ void func_09A7B818_game_task(Unk089BB330 *o)
         pos.w = ((Vec *)(p + 0x200))->w;
         pos.x += out.x;
         pos.z += out.z;
-        id = o->unk324;
+        id = o->unk324[0];
         if (id == 0x3F6) {
             if ((u8)func_09A85200_game_task(o, &pos, (s32)(1024.0f * o->unk11D0), 0) == 1) {
                 func_09A75930_game_task((Unk089BB330 *)(char *)o, 0x409, 4, 0x40);

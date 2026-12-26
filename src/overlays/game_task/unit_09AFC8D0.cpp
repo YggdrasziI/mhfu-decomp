@@ -26,7 +26,7 @@ void Unk089BC65C::vfunc_18() {
     if ((u8)func_08865BAC(this) == 1) {
         this->unk40C = func_0888080C(D_08A62D8C, this->unk29A, 1);
     }
-    switch (this->unk324) {
+    switch (this->unk324[0]) {
     case 0x3E9:
         func_09ACB520_game_task(this, 0xC8, func_0888553C(D_08A62D8C, 0xE, 0x2, 0xE, 0x2), 0);
         break;

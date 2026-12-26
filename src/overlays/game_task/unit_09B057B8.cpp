@@ -72,7 +72,7 @@ s32 Unk089BC560::vfunc_DC(unsigned char mode) {
     case 1:
         return q->unk51;
     case 2:
-        return (unsigned)(this->unk324 - 0x427) < 2;
+        return (unsigned)(this->unk324[0] - 0x427) < 2;
     }
     return 0;
 }

@@ -35,8 +35,8 @@ void func_09B3C8A0_game_task(Unk09AC46B0 *o, u8 kind) {
     case 0:
         o->unk1D5++;
         o->unk280 = 0;
-        if ((o->unk1E8 == 0x33 || o->unk1E8 == 0x54) && o->unk324 != 0x3FE &&
-            o->unk324 != 0x431 && o->unk324 != 0x432 && o->unk324 != 0x433) {
+        if ((o->unk1E8 == 0x33 || o->unk1E8 == 0x54) && o->unk324[0] != 0x3FE &&
+            o->unk324[0] != 0x431 && o->unk324[0] != 0x432 && o->unk324[0] != 0x433) {
             func_09AC5228_game_task(o, 0x16, 0, 0);
             o->unk613 = 1;
             o->unk2BA = 5;

@@ -45,7 +45,7 @@ void func_09A98E38_game_task(Unk09A652A0 *arg0, s32 arg1) {
             return;
         }
     }
-    if (arg0->unk324 != 0x33) {
+    if (arg0->unk324[0] != 0x33) {
         func_088D5C74(arg0, 0x33, 4, 0);
     }
     if (arg1 == 2) {

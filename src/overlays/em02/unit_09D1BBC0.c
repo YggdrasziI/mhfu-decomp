@@ -53,8 +53,8 @@ static inline s32 window(Unk09AC46B0 *p, f32 a, f32 b) {
 void func_09D1BBC0_em02(Unk09AC46B0 *p) {
     Unk089BE6B0_790 *s = (Unk089BE6B0_790 *)p->unk790;
 
-    if (p->unk324 != s->unk2) {
-        s->unk2 = p->unk324;
+    if (p->unk324[0] != s->unk2) {
+        s->unk2 = p->unk324[0];
     }
     func_09D26308_em02(p);
     switch (s->unk2) {

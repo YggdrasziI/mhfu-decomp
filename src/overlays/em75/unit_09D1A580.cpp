@@ -210,7 +210,7 @@ void Unk089BF1D4::vfunc_20() {
         }
     }
     this->unk38++;
-    if (this->unk38 >= 86 || ((UnkObj_A *)this->unkC)->unk324 != 0x41F) {
+    if (this->unk38 >= 86 || ((UnkObj_A *)this->unkC)->unk324[0] != 0x41F) {
         func_08884CD4(D_08A62D8C);
         set_pm(this);
     }

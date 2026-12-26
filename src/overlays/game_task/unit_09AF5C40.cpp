@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09AF5C40_game_task.
  */
 #include "unk_objects.h"
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -48,8 +49,8 @@ void func_09AF5C40_game_task(Unk09AC46B0 *p) {
         break;
     case 1:
         if (vec_dist(&p->unk200, &p->unk5D0) < 100.0f ||
-            (p->unk3F8 != 0 && *(u8 *)(((char *)p->unk2EC) + 0xC) == 2 &&
-             *(u8 *)(((char *)p->unk2E8) + 0x1E9) == 0) ||
+            (p->unk3F8 != 0 && p->unk2EC->unkC == 2 &&
+             p->unk2E8->unk1E9 == 0) ||
             --p->unk414 <= 0) {
             func_09AF4288_game_task(p);
             break;

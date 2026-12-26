@@ -159,7 +159,7 @@ extern "C" void func_09D25850_em02(Unk089BE6B0 *p) {
         }
         break;
     case 8:
-        if ((p->unk324 == 0x408 && (u8)func_08864408(60.0f, &p->unk80, 0) != 0) || p->unk324 != 0x408) {
+        if ((p->unk324[0] == 0x408 && (u8)func_08864408(60.0f, &p->unk80, 0) != 0) || p->unk324[0] != 0x408) {
             if (p->unk1D7++ % 10 == 0) {
                 func_09B658B8(D_09C18FD0, p, 0xC, p->unk1D6++, 0, 0);
             }

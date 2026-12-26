@@ -14,19 +14,9 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 typedef float f32;
 
-typedef struct Kind {
-    char pad0[0xC];
-    u8 bC;
-} Kind;
-
-typedef struct Tgt {
-    char pad0[0x4];
-    u32 w4;
-} Tgt;
-
 extern "C" void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
 extern "C" char *func_09B66720_game_task(Unk09C18FD0 *, Unk09A652A0 *, s32);
-extern "C" void func_08873980(Unk08A62C7C *, Tgt *);
+extern "C" void func_08873980(Unk08A62C7C *, UnkObj_A *);
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk08A62C7C *D_08A62C7C;
 
@@ -75,7 +65,7 @@ extern "C" s32 func_09A806C0_game_task(Unk089BB330 *o) {
         o->unk120C = 1;
         break;
     case 1:
-        if (o->unk3F8 != 0 && ((Tgt *)o->unk2E8) != 0 && ((Kind *)o->unk2EC)->bC == 0x30 && (bool)(((Tgt *)o->unk2E8)->w4 & 1) != 0) {
+        if (o->unk3F8 != 0 && o->unk2E8 != 0 && o->unk2EC->unkC == 0x30 && (bool)(o->unk2E8->unk4 & 1) != 0) {
             if (o->unk397 == 1) {
                 o->unk240.x = 0.0f;
                 o->unk240.z = 0.0f;
@@ -89,7 +79,7 @@ extern "C" s32 func_09A806C0_game_task(Unk089BB330 *o) {
                 o->unk120C = 2;
             }
             if ((bool)(o->unk11E0 & 0x80) == 1) {
-                func_08873980(D_08A62C7C, ((Tgt *)o->unk2E8));
+                func_08873980(D_08A62C7C, o->unk2E8);
             }
             break;
         }

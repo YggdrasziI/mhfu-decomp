@@ -95,7 +95,7 @@ void Unk089BD35C::func_09B6AFE8_game_task() {
     }
     switch (this->unkD) {
     default:
-        if (owner->unk324 == 0x1A1) {
+        if (owner->unk324[0] == 0x1A1) {
             t = D_09BFE048_game_task;
         } else {
             t = D_09BFE060_game_task;

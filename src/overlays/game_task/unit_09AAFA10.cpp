@@ -66,7 +66,7 @@ void Unk089BB404::func_09AAFA10_game_task() {
     Vec v40;
 
     m = this->unkC;
-    switch (m->unk324) {
+    switch (m->unk324[0]) {
     case 0x414:
         if ((u8)func_08864348(&m->unk80, 0, 28.0f) == 1) {
             func_08865F24(m, &v50, 0xE);

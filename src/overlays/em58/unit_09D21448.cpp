@@ -14,7 +14,7 @@ s32 func_09D21448_em58(Unk089BEF04 *p);
 }
 
 s32 func_09D21448_em58(Unk089BEF04 *p) {
-    u16 v = p->unk324;
+    u16 v = p->unk324[0];
 
     if (v == 0x3F6 || v == 0x42A) {
         return 1;

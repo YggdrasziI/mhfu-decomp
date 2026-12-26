@@ -99,7 +99,7 @@ void func_09B589F8_game_task(Unk089BCF38 *o, s8 mode) {
                 break;
             }
         }
-        if (o->unk324 == 0x3F4) {
+        if (o->unk324[0] == 0x3F4) {
             if ((bool)(o->unk80.unk10[0].unk2C & 1) == 0) {
                 func_09AC5228_game_task(o, 12, 8, 0);
             } else {

@@ -56,12 +56,12 @@ void func_09AC8350_game_task(Unk09AC46B0 *o, s16 *gain, s16 *loss) {
     if (k != -1) {
         m = (&D_09BB89B0_game_task[0].unk14B)[off];
         if ((m & ((u8 *)&o->unk3B0)[k = (s8)k]) == m) {
-            o->unk3C8 = ((s16 *)&o->unk3B8)[k];
-            if (o->unk3C8 < 0) {
-                o->unk3C8 = 0;
+            o->unk3B8[8] = o->unk3B8[k];
+            if (o->unk3B8[8] < 0) {
+                o->unk3B8[8] = 0;
             }
         } else {
-            o->unk3C8 = 0;
+            o->unk3B8[8] = 0;
         }
     }
     if ((s32)((o->unk638 & 0x20) != 0) == 0) {

@@ -26,7 +26,7 @@ void func_09D22C98_em15(Unk089BBC84 *p) {
     case 0:
         p->unk1D5 += 1;
         p->unk280 = 2;
-        if (p->unk324 != 0x44F) {
+        if (p->unk324[0] != 0x44F) {
             func_09AC5228(p, 0x67, 0, 0);
         }
         break;

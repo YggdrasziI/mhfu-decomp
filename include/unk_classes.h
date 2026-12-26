@@ -79,36 +79,44 @@ struct Unk089BAF3C : public Unk088CE05C {
 struct Unk089BB034 : public UnkObj_A {
     Unk089BB034(); /* func_09AB82B0_lobby_task */
     /* func_09AB82F0_lobby_task */ virtual ~Unk089BB034();
-    /* 0x460 */ char pad460[0x20];
+    /* 0x460 */ unsigned char unk460;
+    /* 0x461 */ unsigned char unk461;
+    char pad462[0x1E];
     /* 0x480 */ unsigned char unk480;
     /* 0x481 */ unsigned char unk481;
     /* 0x482 */ unsigned char unk482;
     /* 0x483 */ unsigned char unk483;
-    char pad484[0x1];
+    /* 0x484 */ signed char unk484;
     /* 0x485 */ unsigned char unk485;
     char pad486[0x2];
     /* 0x488 */ float unk488;
     /* 0x48C */ unsigned char unk48C[4];
-    char pad490[0x40];
+    char pad490[0x10];
+    /* 0x4A0 */ Vec unk4A0; /* where it goes (func_09ABD368_lobby_task) */
+    /* 0x4B0 */ Vec unk4B0;
+    /* 0x4C0 */ Vec unk4C0; /* added to unk200 at each frame, unk4D0 times (func_09ABD318_lobby_task) */
     /* 0x4D0 */ short unk4D0;
-    char pad4D2[0x4];
+    /* 0x4D2 */ short unk4D2;
+    /* 0x4D4 */ short unk4D4;
     /* 0x4D6 */ short unk4D6;
     /* 0x4D8 */ float unk4D8;
-    /* 0x4DC */ float unk4DC;
-    char pad4E0[0x9];
+    /* 0x4DC */ int unk4DC;
+    /* 0x4E0 */ char *unk4E0;
+    /* 0x4E4 */ char *unk4E4;
+    /* 0x4E8 */ unsigned char unk4E8;
     /* 0x4E9 */ unsigned char unk4E9;
     /* 0x4EA */ unsigned char unk4EA;
     /* 0x4EB */ unsigned char unk4EB;
-    char pad4EC[0x2];
+    /* 0x4EC */ short unk4EC;
     /* 0x4EE */ unsigned char unk4EE;
-    char pad4EF[0x1];
+    /* 0x4EF */ unsigned char unk4EF;
     /* 0x4F0 */ short unk4F0;
     /* 0x4F2 */ short unk4F2;
     /* 0x4F4 */ short unk4F4;
     /* 0x4F6 */ short unk4F6;
     /* 0x4F8 */ unsigned char unk4F8;
     /* 0x4F9 */ unsigned char unk4F9;
-    char pad4FA[0x1];
+    /* 0x4FA */ signed char unk4FA;
     /* 0x4FB */ unsigned char unk4FB;
     /* 0x4FC */ unsigned short unk4FC;
     /* 0x4FE */ unsigned short unk4FE;

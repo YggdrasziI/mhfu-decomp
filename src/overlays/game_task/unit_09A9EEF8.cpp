@@ -38,8 +38,8 @@ void func_09A9EEF8_game_task(Unk09A652A0 *obj, s32 arg1) {
         obj->unk1D5 = obj->unk1D5 + 1;
         func_09A6F4C0_game_task(obj, 2, 0, 0);
         obj->unk29C = 0;
-        if (obj->unk324 != 0x23) {
-            if (obj->unk324 == 0x22) {
+        if (obj->unk324[0] != 0x23) {
+            if (obj->unk324[0] == 0x22) {
                 if (func_08864408(&obj->unk80, 0, 86.0f)) {
                     func_088D5C74(obj, 0x23, 0, 0x2C);
                 } else {

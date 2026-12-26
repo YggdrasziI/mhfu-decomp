@@ -23,7 +23,7 @@ void Unk089BD130::vfunc_18() {
     if ((u8)func_08865BAC(this) == 1) {
         this->unk40C = func_0888080C(D_08A62D8C, this->unk29A, 1);
     }
-    switch (this->unk324) {
+    switch (this->unk324[0]) {
     case 0x3E9:
         break;
     case 0x3ED:

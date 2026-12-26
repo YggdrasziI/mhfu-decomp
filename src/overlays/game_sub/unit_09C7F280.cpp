@@ -51,7 +51,7 @@ void func_09C7F280_game_sub(UnkObj_A *arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     case 7:
         func_09C85760_game_sub(p);
-        *(u16 *)((char *)p + 0x1A0) = arg0->unk324;
+        *(u16 *)((char *)p + 0x1A0) = arg0->unk324[0];
         p->unk2B = arg0->unk1E8;
         *(s32 *)&p->unk3C = 0x3E99999A;
         return;

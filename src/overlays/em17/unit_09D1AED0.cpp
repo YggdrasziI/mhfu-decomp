@@ -87,8 +87,8 @@ void func_09D1AED0_em17(Unk09AC46B0 *p) {
     Vec w;
     Vec v;
 
-    if (p->unk324 != s->unk2) {
-        s->unk2 = p->unk324;
+    if (p->unk324[0] != s->unk2) {
+        s->unk2 = p->unk324[0];
     }
     s->unk1B = func_09C411A8(D_09D1A060, &p->unk200);
     switch (s->unk2) {

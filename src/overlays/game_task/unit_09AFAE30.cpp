@@ -24,7 +24,7 @@ void func_09AFAE30_game_task(Unk09AC46B0 *self) {
     case 0:
         self->unk1D5 = self->unk1D5 + 1;
         self->unk410 &= ~1;
-        if (self->unk324 != 0x3EA) {
+        if (self->unk324[0] != 0x3EA) {
             self->unk200.x = *(f32 *)(sub + 0x10);
             self->unk200.y = *(f32 *)(sub + 0x14);
             self->unk200.z = *(f32 *)(sub + 0x18);

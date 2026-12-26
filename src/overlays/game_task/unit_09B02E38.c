@@ -50,7 +50,7 @@ void func_09B02E38_game_task(Unk09AC46B0 *p) {
     switch (((u8 *)p)[0x1D5]) {
     case 0:
         *(signed char *)&p->unk1D5 = ((u8 *)p)[0x1D5] + 1;
-        if (p->unk324 != 0x427) {
+        if (p->unk324[0] != 0x427) {
             func_09AC5228_game_task((UnkObj_A *)p, 0x3F, 0, 0);
         }
         *(signed char *)&p->unk523 = 1;

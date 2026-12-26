@@ -101,8 +101,8 @@ void func_09B41C00_game_task(Unk089BCC44 *o) {
 
     s = &o->unk790;
 
-    if (o->unk324 != o->unk790.unk44) {
-        s->unk44 = o->unk324;
+    if (o->unk324[0] != o->unk790.unk44) {
+        s->unk44 = o->unk324[0];
     }
     func_09B41930_game_task(o, s->unk44);
     switch (s->unk44) {

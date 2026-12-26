@@ -68,8 +68,8 @@ static inline void effect22(Unk09AC46B0 *p) {
 void func_09D1BA68_em21(Unk09AC46B0 *p) {
     Unk089BB990_790 *s = &((Unk089BB990 *)p)->unk790;
 
-    if (p->unk324 != s->unk4) {
-        s->unk4 = p->unk324;
+    if (p->unk324[0] != s->unk4) {
+        s->unk4 = p->unk324[0];
     }
     switch (s->unk4) {
     case 0x3e9:

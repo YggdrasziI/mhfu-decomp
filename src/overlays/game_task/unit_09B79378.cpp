@@ -594,7 +594,7 @@ void Unk089BD428::vfunc_24() {
         break;
     case 1:
         w = this->unk10;
-        if (!is_on(w) || w->unk1D4 == 3 || this->unk120 != w->unk324) {
+        if (!is_on(w) || w->unk1D4 == 3 || this->unk120 != w->unk324[0]) {
             this->unk14 = 0;
             this->unk1D = 0;
             set_pm(this, &Unk09C18FD0_502C::vfunc_28);
@@ -754,7 +754,7 @@ void Unk089BD428::vfunc_24() {
             return;
         }
         if (this->unk8A != 0xFF) {
-            if (!is_on(w) || w->unk1D4 == 3 || (w->unk324 != this->unk120 && w->unk324 != 0x45A)) {
+            if (!is_on(w) || w->unk1D4 == 3 || (w->unk324[0] != this->unk120 && w->unk324[0] != 0x45A)) {
                 this->unk8A = 0xFF;
             }
         }
@@ -906,7 +906,7 @@ void Unk089BD428::vfunc_24() {
         break;
     case 0x12:
         w = this->unk10;
-        if (!is_on(w) || w->unk1D4 == 3 || this->unk120 != w->unk324) {
+        if (!is_on(w) || w->unk1D4 == 3 || this->unk120 != w->unk324[0]) {
             this->unk14 = 0;
             this->unk1D = 0;
             set_pm(this, &Unk09C18FD0_502C::vfunc_28);
@@ -953,7 +953,7 @@ void Unk089BD428::vfunc_24() {
         break;
     case 0x15:
         w = this->unk10;
-        if (!is_on(w) || w->unk1D4 == 3 || (w->unk324 != this->unk120 && w->unk324 != 0x439)) {
+        if (!is_on(w) || w->unk1D4 == 3 || (w->unk324[0] != this->unk120 && w->unk324[0] != 0x439)) {
             this->unk14 = 0;
             this->unk1D = 0;
             set_pm(this, &Unk09C18FD0_502C::vfunc_28);
@@ -1716,7 +1716,7 @@ void Unk089BD428::vfunc_24() {
             if (1.0f != *(f32 *)((char *)owner + 0x4B0) && 2.0f == f) {
                 f *= *(f32 *)((char *)owner + 0x4B0);
             }
-            if (func_08864348((char *)owner + 0x80, 0, f) || this->unk120 != this->unk10->unk324) {
+            if (func_08864348((char *)owner + 0x80, 0, f) || this->unk120 != this->unk10->unk324[0]) {
                 this->unk112++;
             } else {
                 Mtx m;

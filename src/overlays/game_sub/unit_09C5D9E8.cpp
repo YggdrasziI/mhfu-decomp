@@ -166,7 +166,7 @@ void Unk089BDC10::vfunc_20() {
             func_08885494(D_08A62D8C, 7, func_08866284(own), 0, 0);
             return;
         }
-        if (own->unk324 != 0x45A) {
+        if (own->unk324[0] != 0x45A) {
             finish(this);
             func_08885494(D_08A62D8C, 7, func_08866284(own), 0, 0);
             return;
@@ -181,7 +181,7 @@ void Unk089BDC10::vfunc_20() {
             finish(this);
             return;
         }
-        if (own->unk324 != 0x417) {
+        if (own->unk324[0] != 0x417) {
             finish(this);
             return;
         }
@@ -200,7 +200,7 @@ void Unk089BDC10::vfunc_20() {
             finish(this);
             return;
         }
-        u16 h = own->unk324;
+        u16 h = own->unk324[0];
         if (this->unk2A0 != h) {
             finish(this);
             return;
@@ -229,7 +229,7 @@ void Unk089BDC10::vfunc_20() {
             finish(this);
             return;
         }
-        if (own->unk324 != 0x452 && own->unk324 != 0x453) {
+        if (own->unk324[0] != 0x452 && own->unk324[0] != 0x453) {
             finish(this);
             return;
         }
@@ -240,7 +240,7 @@ void Unk089BDC10::vfunc_20() {
             finish(this);
             return;
         }
-        if (own->unk324 != 0x3EB) {
+        if (own->unk324[0] != 0x3EB) {
             finish(this);
             return;
         }
@@ -251,7 +251,7 @@ void Unk089BDC10::vfunc_20() {
             finish(this);
             return;
         }
-        if (own->unk324 != 0x458) {
+        if (own->unk324[0] != 0x458) {
             finish(this);
             return;
         }
@@ -262,7 +262,7 @@ void Unk089BDC10::vfunc_20() {
             finish(this);
             return;
         }
-        if (own->unk324 != 0x417) {
+        if (own->unk324[0] != 0x417) {
             finish(this);
             return;
         }
@@ -450,7 +450,7 @@ void Unk089BDC10::vfunc_20() {
         }
         case 10:
             if (e->unk40 == 0) {
-                if (own->unk324 == 0x452) {
+                if (own->unk324[0] == 0x452) {
                     if (!func_08864408(&own->unk80, 0, 70.0f)) {
                         mode = 1;
                         continue;

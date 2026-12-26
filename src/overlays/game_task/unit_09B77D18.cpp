@@ -283,7 +283,7 @@ void Unk089BD428::vfunc_20() {
     case 18:
         this->unk111 = this->unk90[0] >> 8;
         this->unk123 = (this->unk90[1] - own2->unk1F4) >> 8;
-        this->unk120 = this->unk10->unk324;
+        this->unk120 = this->unk10->unk324[0];
         this->func_09B7EA50_game_task();
         q->unk1E = 0x71C;
         break;
@@ -360,7 +360,7 @@ void Unk089BD428::vfunc_20() {
         q_c = q;
         this->unk111 = this->unk90[0] >> 8;
         this->unk123 = (this->unk90[1] - this->unk10->unk1F4) >> 8;
-        this->unk120 = this->unk10->unk324;
+        this->unk120 = this->unk10->unk324[0];
         this->func_09B7EA50_game_task();
         this->unk122 = this->unk8A;
         this->unk8A = 0;
@@ -438,7 +438,7 @@ void Unk089BD428::vfunc_20() {
         q->unk18 = 0;
         q->unk1A = 0x71C;
         this->unk11C = func_09C3FB70(D_09D1A060, &this->unk40, 0);
-        this->unk120 = this->unk10->unk324;
+        this->unk120 = this->unk10->unk324[0];
         break;
     case 32:
         NEW_NODE()
@@ -447,7 +447,7 @@ void Unk089BD428::vfunc_20() {
         q->unk16 = 0x4000;
         q->unk18 = 0x4000;
         this->unk11C = func_09C3FB70(D_09D1A060, &this->unk40, 0);
-        this->unk120 = this->unk10->unk324;
+        this->unk120 = this->unk10->unk324[0];
         break;
     case 31:
         if (this->unk8B == 1) {

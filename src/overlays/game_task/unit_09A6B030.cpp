@@ -93,9 +93,9 @@ void func_09A6B030_game_task(Unk09A652A0 *o)
         if ((u8)func_08865CB8(o, 2, 10) != 0 || (o->unk3CE & 0xC0) != 0) {
             u8 r;
             if (o->unk1E8 == 1) {
-                r = o->vfunc_68(-(o->unk3B8 / 2));
+                r = o->vfunc_68(-(o->unk3B8[0] / 2));
             } else {
-                r = o->vfunc_68(-(o->unk3B8 / 4));
+                r = o->vfunc_68(-(o->unk3B8[0] / 4));
             }
             if (r == 1) hp = 1;
             o->unk41C = o->unk2E4 + (hp - o->unk2E4) / 2;
@@ -120,29 +120,29 @@ void func_09A6B030_game_task(Unk09A652A0 *o)
     }
     turn = (u16)(o->unk1F4 - o->unk360) + 0x4000;
     if (IS_LOCAL(o) == 1) {
-        if (o->unk3B8 != 0) {
+        if (o->unk3B8[0] != 0) {
             hp = o->unk2E4;
-            if (o->unk3B8 > 0) {
+            if (o->unk3B8[0] > 0) {
                 big = 0;
                 if (func_088DAE98(o, 0x40) == 1) {
                     if (hp > 0 && (func_088900C4(D_08A631A0, 1) & 1) != 0) {
-                        o->unk3B8 = (s16)(0.7f * (f32)o->unk3B8);
+                        o->unk3B8[0] = (s16)(0.7f * (f32)o->unk3B8[0]);
                         func_09C60CA0(o, 2, 0x19, 0xA, 0, 4.0f);
                         func_08865F24(o, &v, 0xA);
                         func_08865F8C(o, 0x72, 0, func_08866284(o), 0, &v, 1, 0, 0);
                         big = 1;
-                        if (o->unk3B8 == 0) o->unk3B8 = 1;
+                        if (o->unk3B8[0] == 0) o->unk3B8[0] = 1;
                     }
                 } else if (hp > 0 && (func_088900C4(D_08A631A0, 1) & 3) == 0) {
                     if (func_088D6A1C(o, 0x58) == 1) {
-                        o->unk3B8 = (s16)(0.7f * (f32)o->unk3B8);
+                        o->unk3B8[0] = (s16)(0.7f * (f32)o->unk3B8[0]);
                         func_09C60CA0(o, 2, 0x19, 0xA, 0, 4.0f);
                         func_08865F24(o, &v, 0xA);
                         func_08865F8C(o, 0x72, 0, func_08866284(o), 0, &v, 1, 0, 0);
                         big = 1;
-                        if (o->unk3B8 == 0) o->unk3B8 = 1;
+                        if (o->unk3B8[0] == 0) o->unk3B8[0] = 1;
                     } else if (func_088D6A1C(o, 0x59) == 1) {
-                        o->unk3B8 = (s16)(1.3f * (f32)o->unk3B8);
+                        o->unk3B8[0] = (s16)(1.3f * (f32)o->unk3B8[0]);
                         func_08865F24(o, &v, 0xA);
                         func_09C7BBA8(o, &o->unk200.x, 5, 3, 1.0f, 1, 1);
                         func_08865F8C(o, 0x73, 0, func_08866284(o), 0, &v, 1, 0, 0);
@@ -155,7 +155,7 @@ void func_09A6B030_game_task(Unk09A652A0 *o)
                     lvl = 8;
                 }
                 if (lvl > 0 && ((lvl - 1) & func_088900C4(D_08A631A0, 1)) == 0) {
-                    if ((o->unk3B8 = (s16)(0.7f * (f32)o->unk3B8)) == 0) o->unk3B8 = 1;
+                    if ((o->unk3B8[0] = (s16)(0.7f * (f32)o->unk3B8[0])) == 0) o->unk3B8[0] = 1;
                     if (big == 0) {
                         func_09C60CA0(o, 2, 0x19, 0xA, 0, 4.0f);
                         func_08865F24(o, &v, 0xA);
@@ -163,7 +163,7 @@ void func_09A6B030_game_task(Unk09A652A0 *o)
                     }
                 }
             }
-            if (o->vfunc_68(-o->unk3B8) == 1) hp = 1;
+            if (o->vfunc_68(-o->unk3B8[0]) == 1) hp = 1;
             if (o->unk2E4 < hp) {
                 o->unk41C = o->unk2E4 + (hp - o->unk2E4) / 2;
             } else if (o->unk41C < o->unk2E4) {

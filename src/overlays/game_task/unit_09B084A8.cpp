@@ -22,7 +22,7 @@ void func_09B084A8_game_task(Unk089BC65C *o, Unk089BC65C_790 *arg1) {
     switch (o->unk1D5) {
     case 0:
         o->unk1D5 = o->unk1D5 + 1;
-        if (o->unk324 != 0x412) {
+        if (o->unk324[0] != 0x412) {
             func_09AC5228_game_task(o, 0x2A, 0, 0);
         }
         break;

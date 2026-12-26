@@ -18,5 +18,5 @@ s32 func_09A8B888_game_task(UnkObj_A *p) {
     if (func_08865CB8(p, 0, 4) == 1 || func_08865CB8(p, 0, 0x17) == 1) {
         return 1;
     }
-    return (u32)(p->unk324 - 0x58E) < 2;
+    return (u32)(p->unk324[0] - 0x58E) < 2;
 }

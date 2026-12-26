@@ -24,7 +24,7 @@ void func_09D32FA0_em75(Unk089BB69C *p) {
     case 0:
         p->unk1D5++;
         p->unk414 = 5;
-        if (p->unk1E8 == 0x58 && p->unk324 != 0x41B) {
+        if (p->unk1E8 == 0x58 && p->unk324[0] != 0x41B) {
             func_09AC8EE0(p, 0x33, 0, 0);
         }
         break;

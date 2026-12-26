@@ -44,7 +44,7 @@ void func_09A68AB0_game_task(Unk09A652A0 *a0)
             }
         } else {
             if ((s32)((a0->unk614 & 0x8000) != 0) == 0) {
-                if (a0->unk324 == 0x3E9 && (s0 & 0x100) && (s0 & 0xF0)) {
+                if (a0->unk324[0] == 0x3E9 && (s0 & 0x100) && (s0 & 0xF0)) {
                     a0->unk614 |= 0x8000;
                     return;
                 }

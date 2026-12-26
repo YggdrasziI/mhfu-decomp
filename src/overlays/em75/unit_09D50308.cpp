@@ -149,8 +149,8 @@ void Unk089BF4C4::vfunc_20() {
     this->unk38 = 0;
     this->unk18 = e->unk29A;
     if (this->unk1C != 0) {
-        a = abs_vfpu(e->unk334 % 100);
-        b = abs_vfpu((f32)(u32)e->unk32C);
+        a = abs_vfpu(e->unk334[0] % 100);
+        b = abs_vfpu((f32)(u32)e->unk32C[0]);
         this->unk1C += (u8)(a - b - 1);
         if (*(s8 *)&this->unk1C < 0) {
             this->unk1C = 0;
@@ -166,7 +166,7 @@ void Unk089BF4C4::vfunc_20() {
         if ((s32)(this->unk18 == cur_id(D_089CC438)) == 1) {
             this->unkF0.unk2 = 0;
             this->unkF0.unk4 = 0;
-            this->unkF0.unk0 = e->unk324;
+            this->unkF0.unk0 = e->unk324[0];
             this->unkF0.unk5 = this->unk8B;
         }
         break;

@@ -25,7 +25,7 @@ void func_09AA0728_game_task(Unk088CE05C *o) {
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
-        v = (p->unk324 == 0x25) ? 12 : 8;
+        v = (p->unk324[0] == 0x25) ? 12 : 8;
         func_09A6F4C0_game_task(o, 0x8001, 0, 0);
         func_088D5C74(o, 8, v, 0);
         p->unk414 = 0;

@@ -96,7 +96,7 @@ s32 Unk089BD83C::func_09B943B0_game_task() {
     moved = 0;
     switch (this->unk8A) {
     case 0:
-        if (alive(owner) == 0 || owner->unk1D4 == 3 || (owner->unk324 != 0x417 && owner->unk324 != 0x41A) || this->unkC2 >= 300) {
+        if (alive(owner) == 0 || owner->unk1D4 == 3 || (owner->unk324[0] != 0x417 && owner->unk324[0] != 0x41A) || this->unkC2 >= 300) {
             sub->unkA00 = 0;
             vec_copy(&sub->unk0[0].unk60[0], &sub->unk0[0].unk10);
             this->unk8A++;

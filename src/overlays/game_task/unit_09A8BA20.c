@@ -33,7 +33,7 @@ s32 func_09A8BA20_game_task(UnkObj_A *p) {
                     goto zero;
                 }
             }
-            if ((u32)(p->unk324 - 0x58E) < 2) {
+            if ((u32)(p->unk324[0] - 0x58E) < 2) {
 zero:
                 return 0;
             }

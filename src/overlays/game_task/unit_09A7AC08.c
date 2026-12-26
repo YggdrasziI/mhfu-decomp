@@ -22,7 +22,7 @@ void func_09A7AC08_game_task(Unk089BB330 *p) {
         break;
     case 1:
         if ((s32)((p->unk80.unk10[0].unk2C & 1) != 0) == 0) {
-            func_09A75930_game_task((Unk089BB330 *)(char *)p, p->unk324, 0, 0);
+            func_09A75930_game_task((Unk089BB330 *)(char *)p, p->unk324[0], 0, 0);
             p->unk15F4 = 1;
         }
         break;

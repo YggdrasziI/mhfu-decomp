@@ -37,13 +37,13 @@ void func_09D20678_em02(Unk089BE6B0 *p) {
         p->unk410 &= ~2;
         ((char *)p)[0x280] = 2;
         q->unk54 = 0x100;
-        if (p->unk324 != 0x3F2) {
+        if (p->unk324[0] != 0x3F2) {
             func_09AC5520(p, 0x3F2, 0, 0, 0);
         }
-        if (p->unk326 != 0x4BA) {
+        if (p->unk324[1] != 0x4BA) {
             func_09AC5520(p, 0x4BA, 0, 0, 1);
         }
-        if (p->unk328 != 0x582) {
+        if (p->unk324[2] != 0x582) {
             func_09AC5520(p, 0x582, 0, 0, 2);
         }
         q->unk18 = 0;

@@ -51,13 +51,13 @@ void func_09AAAF88_lobby_task(Unk088CE05C *p) {
         p->unk3F4 = 0;
         *(s16 *)((char *)p + 0x630) = 0x1E;
         if ((s32)((*(s32 *)((char *)p + 0x10F8) & 1) != 0) == 1) {
-            if (p->unk324 != 0x27) {
+            if (p->unk324[0] != 0x27) {
                 func_088D5C74(p, 0x27, 4, 0);
             }
             p->unk80.unk10[0].unk4 = 2.0f;
             p->unk80.unk10[1].unk4 = 2.0f;
         } else {
-            if (p->unk324 != 3) {
+            if (p->unk324[0] != 3) {
                 func_088D5C74(p, 3, 0, 0x3A);
             }
             p->unk80.unk10[0].unk4 = 2.5f;

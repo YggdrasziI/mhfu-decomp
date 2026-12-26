@@ -14,7 +14,7 @@ void func_09A74F30_game_task(Unk089BB330 *p)
         p->unk1602 = 3;
         p->unk1600 = 2;
     } else {
-        switch (p->unk324) {
+        switch (p->unk324[0]) {
         case 0x408:
         case 0x424:
         case 0x425:

@@ -24,7 +24,7 @@ extern void func_088D18F0(Unk089BB330 *arg0, float *arg1, s32 arg2);
 void Unk089BB330::vfunc_50() {
     float mtx[16] __attribute__((aligned(16)));
 
-    switch (this->unk324) {
+    switch (this->unk324[0]) {
     case 0x45D:
         func_08865044(this, mtx, 6, &D_09BB75C0_game_task, &D_09BB75D0_game_task, &D_09BB75E0_game_task);
         func_088D18F0(this, mtx, 0x13);

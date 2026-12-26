@@ -30,7 +30,7 @@ void Unk089BD2D4::func_09B694A0_game_task(UnkObj_A *o, Vec *pos, s32 arg3)
     this->unkD = arg3;
     this->unk15 = o->unk1E6;
     this->unkF = o->unk1E9;
-    this->unkC2 = o->unk324;
+    this->unkC2 = o->unk324[0];
     this->unk10 = o;
     this->unk66 = o->unk1F4;
     this->unk90[0] = o->unk1F0;

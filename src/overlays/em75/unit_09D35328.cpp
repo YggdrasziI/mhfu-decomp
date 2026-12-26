@@ -441,7 +441,7 @@ extern "C" void func_09D35328_em75(Unk09AC46B0 *p) {
             if (flag20(p) == 1) {
                 break;
             }
-            if (p->unk324 == 0x41F && in_first_150(p) == 1) {
+            if (p->unk324[0] == 0x41F && in_first_150(p) == 1) {
                 p->unk4B5 = 0;
                 func_09ABAEF0(p);
                 func_08865A9C(p, 0x20000);

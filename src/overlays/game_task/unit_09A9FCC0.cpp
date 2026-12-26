@@ -58,13 +58,13 @@ void func_09A9FCC0_game_task(Unk09A652A0 *o)
             return;
         }
     }
-    if (o->unk324 == 0x1AB) {
+    if (o->unk324[0] == 0x1AB) {
         if ((func_088900C4(D_08A631A0, 1) & 0x7F) == 0) {
             func_088D5C74(o, 0x1AC, 4, 0);
             goto next;
         }
     }
-    if (o->unk324 == 0x1AC) {
+    if (o->unk324[0] == 0x1AC) {
         if ((UH(o, 0xBC) & 1) == 0) {
             func_088D5C74(o, 0x1AB, 4, 0);
         }

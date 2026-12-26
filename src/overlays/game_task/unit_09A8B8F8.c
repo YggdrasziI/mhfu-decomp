@@ -12,7 +12,7 @@ typedef unsigned short u16;
 extern s32 func_09A8B888_game_task(UnkObj_A *);
 
 s32 func_09A8B8F8_game_task(UnkObj_A *p) {
-    switch (p->unk324) {
+    switch (p->unk324[0]) {
     case 0x3EC:
     case 0x579:
     case 0x57D:

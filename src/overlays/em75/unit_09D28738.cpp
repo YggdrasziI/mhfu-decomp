@@ -31,7 +31,7 @@ void func_09D28738_em75(Unk089BB69C *p, s32 arg1) {
         break;
     case 1:
         p->unk1D5++;
-        if (p->unk324 == 0x3F4) {
+        if (p->unk324[0] == 0x3F4) {
             func_09AC5228(p, 0x11, 1, 0x3C);
             p->unk1D5++;
             if (p->unk1E8 == 0x51) {
@@ -39,7 +39,7 @@ void func_09D28738_em75(Unk089BB69C *p, s32 arg1) {
             } else {
                 func_09B661E8(D_09C18FD0, p, 6);
             }
-        } else if (p->unk324 == 0x3F5) {
+        } else if (p->unk324[0] == 0x3F5) {
             func_09AC5228(p, 0x11, 1, 0x56);
             p->unk1D5++;
             if (p->unk1E8 == 0x51) {

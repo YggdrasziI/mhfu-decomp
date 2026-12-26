@@ -55,7 +55,7 @@ void Unk089BB330::vfunc_74() {
     f32 r;
 
     if (this->unk13C9 != 0) {
-        switch (this->unk324) {
+        switch (this->unk324[0]) {
         case 0x3F4:
             if (KEY(6.0f) || KEY(30.0f) || KEY(54.0f) || KEY(76.0f) || KEY(98.0f)) {
                 vec_set(&v, -1.0f, 0.0f, -16.0f, 0.0f);

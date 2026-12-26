@@ -27,7 +27,7 @@ void Unk089BAD98::func_09A6CF20_arcade_task() {
     Unk088CE05C *o;
 
     o = func_088DCEBC(D_09A4F0C4, 5);
-    if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0 && o->unk324 != 0x2BB) {
+    if ((s32)((o->unk80.unk10[0].unk2C & 1) != 0) == 0 && o->unk324[0] != 0x2BB) {
         o->vfunc_24(0x2B9, o->vfunc_20(0x2B9), -1);
     }
     func_088DB068(D_09A4F0C4);

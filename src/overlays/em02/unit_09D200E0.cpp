@@ -46,7 +46,7 @@ void func_09D200E0_em02(Unk089BE6B0 *p) {
             p->unk1D5 += 1;
             func_08865A9C(p, 0x20000);
             func_09D1FA78_em02(p);
-        } else if (p->unk324 == 0x3EE) {
+        } else if (p->unk324[0] == 0x3EE) {
             step = p->unk4B0 * 91.0f;
             d = s->unk14 - (u16)p->unk1F4;
             if ((u16)(d + step) < step * 2) {

@@ -46,8 +46,8 @@ void func_09A9ECD8_game_task(Unk09A652A0 *o, s32 kind)
         o->unk1D5++;
         func_09A6F4C0_game_task(o, 2, 0, 0);
         o->unk29C = 0;
-        if (o->unk324 != 0x22) {
-            if (o->unk324 == 0x23) {
+        if (o->unk324[0] != 0x22) {
+            if (o->unk324[0] == 0x23) {
                 if (func_08864408(40.0f, &o->unk80, 0)) {
                     func_088D5C74(o, 0x22, 0, 0x5A);
                 } else {

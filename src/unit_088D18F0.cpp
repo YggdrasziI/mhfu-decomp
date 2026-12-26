@@ -165,7 +165,7 @@ s32 func_088D1CA8(UnkObj_A *arg0) {
         r = 3;
         break;
     }
-    switch (arg0->unk324) {
+    switch (arg0->unk324[0]) {
     case 0x584:
         if (func_08864408(72.0f, &arg0->unk80, 0) == 0 || arg0->unk80.unk10[0].unk2E != 0) {
             r = 0;

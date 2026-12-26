@@ -50,8 +50,8 @@ void func_09D3EFE0_em75(Unk089BB69C *a0, s32 a1) {
         case 1:
             switch (i) {
             case 0:
-                if ((a0->unk2B8 & 1) == 0 && a0->unk324 != 0x429 &&
-                    a0->unk324 != 0x43B) {
+                if ((a0->unk2B8 & 1) == 0 && a0->unk324[0] != 0x429 &&
+                    a0->unk324[0] != 0x43B) {
                     e->unk0[3] = 0;
                 }
                 break;
@@ -88,20 +88,20 @@ void func_09D3EFE0_em75(Unk089BB69C *a0, s32 a1) {
                 if ((u8)func_09AD7708(a0, 2) == 0) e->unk0[3] = 0;
                 break;
             case 5:
-                if ((a0->unk2B8 & 1) == 0 && a0->unk324 != 0x429 &&
-                    a0->unk324 != 0x43B) {
+                if ((a0->unk2B8 & 1) == 0 && a0->unk324[0] != 0x429 &&
+                    a0->unk324[0] != 0x43B) {
                     e->unk0[3] = 0;
                 }
                 break;
             case 6:
-                if ((a0->unk2B8 & 1) != 0 || a0->unk324 == 0x429 ||
-                    a0->unk324 == 0x43B) {
+                if ((a0->unk2B8 & 1) != 0 || a0->unk324[0] == 0x429 ||
+                    a0->unk324[0] == 0x43B) {
                     e->unk0[3] = 0;
                 }
                 break;
             case 7:
-                if ((a0->unk2B8 & 1) == 0 && a0->unk324 != 0x429 &&
-                    a0->unk324 != 0x43B) {
+                if ((a0->unk2B8 & 1) == 0 && a0->unk324[0] != 0x429 &&
+                    a0->unk324[0] != 0x43B) {
                     e->unk0[3] = 0;
                 }
                 break;

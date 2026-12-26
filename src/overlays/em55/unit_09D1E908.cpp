@@ -57,9 +57,9 @@ void Unk089BEE08::vfunc_80() {
     Unk089BEE08_790 *s = &this->unk790;
     f32 f;
 
-    if (this->unk324 != s->unk8) {
+    if (this->unk324[0] != s->unk8) {
         s->unk20 = 0;
-        s->unk8 = this->unk324;
+        s->unk8 = this->unk324[0];
     }
     func_09D1E560_em55(this);
     switch (s->unk8) {

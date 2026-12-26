@@ -474,7 +474,7 @@ void func_09ACE878_game_task(Unk09AC46B0 *o, s32 arg1, Pkt *pkt) {
                 o->unk638 |= 0x4000;
                 o->unk638 |= 0x2000;
                 o->unk2B8 |= 1;
-                o->unk300 = 0;
+                o->unk2FF[1] = 0;
                 func_09C68728(o, func_088C77D8((s32)D_09A4F060, pkt->p5.b8 & 0xF), &pkt->p5.fC, pkt->p5.h6, func_09AC5810_game_task(o), func_09AC5870_game_task(o), 1);
             }
         }

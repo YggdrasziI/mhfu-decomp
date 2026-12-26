@@ -73,7 +73,7 @@ extern "C" void func_09D213B8_em59(Unk089BF0D8 *p) {
             func_09AC5228(p, 0xD, 0, 0);
         } else {
             p->unk1D7 = 1;
-            if (p->unk324 != 0x3F4 && p->unk324 != 0x3F5) {
+            if (p->unk324[0] != 0x3F4 && p->unk324[0] != 0x3F5) {
                 func_09AC5228(p, 0xD, 0, 0);
             }
         }

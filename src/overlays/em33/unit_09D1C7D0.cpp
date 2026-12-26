@@ -29,7 +29,7 @@ void func_09D1C7D0_em33(Unk089BB894 *o, s32 flag)
         func_09AC5228(o, 0x27, 0, 0);
         break;
     case 1:
-        func_09C5BAB8(o, 8, 1.0f, 0x5A, o->unk324);
+        func_09C5BAB8(o, 8, 1.0f, 0x5A, o->unk324[0]);
         o->unk1D5 += 1;
     case 2:
         if (func_08864348(90.0f, &o->unk80, 0)) {

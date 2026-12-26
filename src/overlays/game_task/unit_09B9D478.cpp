@@ -30,7 +30,7 @@ void Unk089BD9D4::vfunc_24() {
         this->unk1D = 0x63;
         break;
     }
-    if (e->unk324 != this->unkC2 || this->unk14 == 0 || e->unk1D4 >= 2) {
+    if (e->unk324[0] != this->unkC2 || this->unk14 == 0 || e->unk1D4 >= 2) {
         this->unk14 = 0;
         set_pmf(this);
     }

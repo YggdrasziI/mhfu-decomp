@@ -24,9 +24,9 @@ void func_09AAF628_lobby_task(UnkObj_A *p, s32 a1) {
     Vec v = {0.0f, 20.0f, 0.0f, 0.0f};
 
     if (a1 & 2) {
-        if (p->unk324 == 0x1AB && (func_088900C4(D_08A631A0, 1) & 0x7F) == 0) {
+        if (p->unk324[0] == 0x1AB && (func_088900C4(D_08A631A0, 1) & 0x7F) == 0) {
             func_088D5C74(p, 0x1AC, 0, 0);
-        } else if (p->unk324 == 0x1AC && (p->unk80.unk10[0].unk2C & 1) == 0) {
+        } else if (p->unk324[0] == 0x1AC && (p->unk80.unk10[0].unk2C & 1) == 0) {
             func_088D5C74(p, 0x1AB, 0, 0);
         }
     } else if ((p->unk80.unk10[0].unk2C & 1) == 0) {

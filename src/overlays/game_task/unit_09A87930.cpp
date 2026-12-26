@@ -4,6 +4,7 @@
  */
 
 #include "unk_objects.h"
+#include "unk_nodes.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -12,14 +13,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned long long u64;
-
-struct Link {
-    char pad0[0xC];
-    u8 bC;
-    u8 bD;
-    char padE[0x2];
-    Unk09A652A0 *owner;
-};
 
 extern "C" {
 
@@ -31,7 +24,7 @@ u8 func_09A87930_game_task(Unk089BB330 *p);
 }
 
 u8 func_09A87930_game_task(Unk089BB330 *p) {
-    if (p->unk3B8 < 0) {
+    if (p->unk3B8[0] < 0) {
         p->unk13C8 = 0;
     }
     if (p->unk3CA == 11) {
@@ -52,7 +45,7 @@ u8 func_09A87930_game_task(Unk089BB330 *p) {
     if (p->unk3CE & 0xC0) {
         p->unk13C8 = 0;
     }
-    if (((Link *)p->unk2F0) != 0 && ((Link *)p->unk2F0)->bC == 9 && ((Link *)p->unk2F0)->bD == 0x38 && ((Link *)p->unk2F0)->owner == p) {
+    if (p->unk2F0 != 0 && p->unk2F0->unkC == 9 && p->unk2F0->unkD == 0x38 && p->unk2F0->unk10 == p) {
         p->unk13C8 = 0;
     }
     if ((u8)func_09A6CA50_game_task(p, *(u16 *)&p->unk1F4, p->unk360) == 0) {

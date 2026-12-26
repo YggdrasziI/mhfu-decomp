@@ -40,7 +40,7 @@ s32 func_09D1DAB0_em59(Unk089BF0D8 *p) {
     if (r == 0) {
         return r;
     }
-    switch (p->unk324) {
+    switch (p->unk324[0]) {
     case 0x411:
     case 0x412:
     case 0x413:

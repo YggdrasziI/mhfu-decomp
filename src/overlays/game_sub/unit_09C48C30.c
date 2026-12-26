@@ -60,7 +60,7 @@ extern s32 func_09C568C0_game_sub(UnkObj_A *, s32, s32);
 void func_09C48C30_game_sub(UnkObj_A *o) {
     F4 col;
 
-    switch (o->unk324) {
+    switch (o->unk324[0]) {
     case 0x2:
         func_09C55E48_game_sub(o, 0x14, 0);
         func_09C55E48_game_sub(o, 0x36, 0);

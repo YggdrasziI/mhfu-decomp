@@ -74,7 +74,7 @@ void func_09B02500_game_task(Unk089BC560 *o, s32 flag) {
     case 0:
         func_0886AB7C(D_08A62C7C, o);
         func_088966C0(D_089CBBEC, 0xC);
-        switch (o->unk324) {
+        switch (o->unk324[0]) {
         case 0x427:
         case 0x42B:
             o->unk1D5 = 2;

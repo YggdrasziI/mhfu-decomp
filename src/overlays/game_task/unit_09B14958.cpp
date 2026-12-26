@@ -77,7 +77,7 @@ void Unk089BC854::vfunc_6C(int arg1) {
             if ((s32)(this->unk1E8 == 0x50) == 1) {
                 e->unk0[3] = 0;
             }
-            id = this->unk324;
+            id = this->unk324[0];
             switch (id) {
             case 0x3E9:
             case 0x3EA:

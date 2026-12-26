@@ -43,7 +43,7 @@ void func_09B34DB8_game_task(Unk09AC46B0 *obj, u8 alt) {
         obj->unk1D5++;
         obj->unk280 = 0;
         if ((obj->unk1E8 == 0x33 || obj->unk1E8 == 0x54) &&
-            obj->unk324 != 0x3FE && obj->unk324 != 0x431 && obj->unk324 != 0x432 && obj->unk324 != 0x433) {
+            obj->unk324[0] != 0x3FE && obj->unk324[0] != 0x431 && obj->unk324[0] != 0x432 && obj->unk324[0] != 0x433) {
             func_09AC5228_game_task(obj, 0x16, 0, 0);
             obj->unk613 = 1;
             obj->unk2BA = 5;

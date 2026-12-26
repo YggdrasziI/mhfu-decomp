@@ -349,7 +349,7 @@ void func_09A8E580_game_task(Unk09A652A0 *t, s32 mode) {
             t->unk35E = 2;
         }
         if (!(t->unk80.unk10[0].unk2C & 1)) {
-            if (t->unk324 == 0xD5 || t->unk324 == 0xDB) {
+            if (t->unk324[0] == 0xD5 || t->unk324[0] == 0xDB) {
                 if (mode == 0 || mode == 2) {
                     func_088D5C74(t, 0xD6, 0, 0);
                 } else {

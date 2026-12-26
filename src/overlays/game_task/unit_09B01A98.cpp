@@ -56,7 +56,7 @@ void func_09B01A98_game_task(Unk09AC46B0 *b, s32 flag) {
             func_09AC5228_game_task(b, 0x3E, 0, 0);
         } else {
             b->unk1D5 = 2;
-            if (b->unk324 != 0x427) {
+            if (b->unk324[0] != 0x427) {
                 func_09AC5228_game_task(b, 0x3F, 0, 0);
             }
         }

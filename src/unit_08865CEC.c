@@ -9,8 +9,8 @@ typedef short s16;
 typedef unsigned char u8;
 
 void func_08865CEC(UnkObj_A *arg0, s16 arg1) {
-    s16 t = arg0->unk334;
-    s16 a = *(s16 *)&arg0->unk32C;
+    s16 t = arg0->unk334[0];
+    s16 a = *(s16 *)arg0->unk32C;
 
     arg0->unk3F4 = 0;
     if (t < 0) {

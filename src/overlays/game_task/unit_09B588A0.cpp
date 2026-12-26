@@ -31,7 +31,7 @@ void func_09B588A0_game_task(Unk09AC46B0 *p) {
         p->unk1D7 = 0;
         p->unk280 = 2;
         p->unk414 = 30;
-        if (p->unk324 != 0x3E9) {
+        if (p->unk324[0] != 0x3E9) {
             func_09AC5228_game_task(p, 1, 0, 0);
             func_09B58720_game_task(p);
         }

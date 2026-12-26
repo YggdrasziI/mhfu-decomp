@@ -278,8 +278,8 @@ void Unk09A652A0::vfunc_58(char *pkt, s32 idx) {
             }
         }
         if (this->unk67E != 0) {
-            this->unk334 = 0;
-            this->unk336 = 0;
+            this->unk334[0] = 0;
+            this->unk334[1] = 0;
         }
         if (p->c2E) {
             (*(u32 *)&this->unk614) |= 0x80000;

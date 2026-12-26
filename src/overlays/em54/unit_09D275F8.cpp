@@ -30,7 +30,7 @@ void func_09D275F8_em54(Unk089BECA0 *p) {
         p->unk280 = 0;
         p->unk410 &= ~2;
         p->unk414 = 150;
-        if (p->unk324 == 0x3E9) {
+        if (p->unk324[0] == 0x3E9) {
             func_09AC5228(p, 0x1E, 0, 0);
         } else {
             p->unk1D5 += 1;

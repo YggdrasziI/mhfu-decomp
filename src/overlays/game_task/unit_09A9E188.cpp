@@ -64,7 +64,7 @@ void func_09A9E188_game_task(Unk09A652A0 *o, s32 arg1)
         o->unk3F4 = 0;
         o->unk630 = 0x1E;
         if (arg1 != 1) {
-            if (o->unk324 != 3) {
+            if (o->unk324[0] != 3) {
                 func_088D5C74(o, 3, 0, 0);
             }
         } else {

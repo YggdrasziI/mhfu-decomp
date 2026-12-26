@@ -134,7 +134,7 @@ void func_09AC7228_lobby_task(UnkObj_A *obj) {
         obj->unk4EE = 2;
         break;
     case 5:
-        if (obj->unk324 == 0x450) {
+        if (obj->unk324[0] == 0x450) {
             if (!(obj->unk80.unk10[0].unk2C & 1)) {
                 func_09ABD108_lobby_task(obj, 0x451, 4, 0, 0);
                 obj->unk1D6++;
@@ -163,7 +163,7 @@ void func_09AC7228_lobby_task(UnkObj_A *obj) {
         }
         break;
     case 3:
-        if (obj->unk324 == 0x44C) {
+        if (obj->unk324[0] == 0x44C) {
             for (i = 0; D_09B08838_lobby_task[i] >= 0.0f; i++) {
                 if ((u8)func_08864348(&obj->unk80, 0, D_09B08838_lobby_task[i]) == 1) {
                     func_08865F24(obj, &pos, 10);

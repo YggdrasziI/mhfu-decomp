@@ -83,7 +83,7 @@ void Unk089BAF3C::vfunc_50() {
     vec_set(&scale, 1.0f, 1.0f, 1.0f, 0.0f);
     switch (D_089CC438->unk6AF0E) {
     case 0x55:
-        if (this->unk280 == 1 && this->unk324 != 0x260) {
+        if (this->unk280 == 1 && this->unk324[0] != 0x260) {
             id = 8;
             bone = 0x12;
             vec_set(&rot, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -91,7 +91,7 @@ void Unk089BAF3C::vfunc_50() {
         }
         break;
     case 0xD:
-        switch (this->unk324) {
+        switch (this->unk324[0]) {
         case 0x726:
         case 0x727:
             mdl = &D_09A4F060->unk0->unk1D0;
@@ -113,7 +113,7 @@ void Unk089BAF3C::vfunc_50() {
         }
         break;
     case 0x2E:
-        switch (this->unk324) {
+        switch (this->unk324[0]) {
         case 0x730:
         case 0x731:
         case 0x732:
@@ -135,7 +135,7 @@ void Unk089BAF3C::vfunc_50() {
         }
         break;
     case 0x11:
-        switch (this->unk324) {
+        switch (this->unk324[0]) {
         case 0xFA:
             if ((u8)func_08864408(228.0f, &this->unk80, 0) == 0) {
                 id = 0x46;

@@ -39,8 +39,8 @@ extern "C" void func_09B3E118_game_task(Unk09AC46B0 *p) {
         p->unk1D5 = st + 1;
         p->unk280 = 0;
         if ((p->unk1E8 == 0x33 || p->unk1E8 == 0x54) &&
-            p->unk324 != 0x3FE && p->unk324 != 0x431 &&
-            p->unk324 != 0x432 && p->unk324 != 0x433) {
+            p->unk324[0] != 0x3FE && p->unk324[0] != 0x431 &&
+            p->unk324[0] != 0x432 && p->unk324[0] != 0x433) {
             func_09AC5228_game_task(p, 0x16, 0, 0);
             p->unk613 = 1;
             p->unk2BA = 5;

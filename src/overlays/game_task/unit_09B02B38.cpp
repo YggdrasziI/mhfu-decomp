@@ -40,7 +40,7 @@ void func_09B02B38_game_task(Unk089BC560 *o) {
         func_088966C0(D_089CBBEC, 0xC);
         o->unk1D5++;
         o->unk414 = 100;
-        if (o->unk324 != 0x3F3) {
+        if (o->unk324[0] != 0x3F3) {
             func_09AC5228_game_task(o, 0xB, 0, 0);
         }
         break;

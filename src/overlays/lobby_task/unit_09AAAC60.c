@@ -24,10 +24,10 @@ void func_09AAAC60_lobby_task(UnkObj_A *p) {
         func_09AAE270_lobby_task(p);
         return;
     }
-    if (p->unk3F4 >= 0xF0 && *(u8 *)((char *)p + 0x4E0) == 1 && p->unk324 != 0x3F) {
+    if (p->unk3F4 >= 0xF0 && *(u8 *)((char *)p + 0x4E0) == 1 && p->unk324[0] != 0x3F) {
         func_088D5C74(p, 0x3F, 2, 0);
     } else {
-        n = p->unk324;
+        n = p->unk324[0];
         if (n != 1 && n != 0x3F) {
             if (n == 0xCF || n == 0x26E) {
                 func_09AAF0B0_lobby_task(p, 0, 0xC, 0);

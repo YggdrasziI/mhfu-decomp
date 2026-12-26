@@ -39,7 +39,7 @@ s32 func_09A61008_lobby_task(Unk09B22D70_12B10 *arg0);
 s32 func_09A61008_lobby_task(Unk09B22D70_12B10 *arg0) {
     u16 pad;
     Unk089CC438_4A0 *save;
-    Unk09AC46B0 *pl;
+    Unk088CE05C *pl;
 
     pad = func_0884FB6C(D_089CC438);
     if (pad & 8) {
@@ -64,7 +64,7 @@ s32 func_09A61008_lobby_task(Unk09B22D70_12B10 *arg0) {
         arg0->unk12 = 0xC;
         func_0881C2E4(D_089CBBEC, (u8 *)((char *)arg0 + 0x3D), pad, 8);
         if (pad & 0x4000) {
-            pl = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+            pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
             if (pl->unk530 != arg0->unk3D) {
                 arg0->unk3C = 2;
                 arg0->unk12 = 6;
@@ -80,7 +80,7 @@ s32 func_09A61008_lobby_task(Unk09B22D70_12B10 *arg0) {
         break;
     case 2:
         save = &D_089CC438->unk4A0;
-        pl = (Unk09AC46B0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+        pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         if (pl->unk530 != arg0->unk3D) {
             pl->unk530 = save->unk15 = arg0->unk3D;
             func_09A7D290_lobby_task(D_09B23690_lobby_task);

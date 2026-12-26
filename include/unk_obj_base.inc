@@ -88,40 +88,28 @@
     /* 0x2E4 */ short unk2E4;
     /* 0x2E6 */ unsigned char unk2E6;
     char pad2E7[0x1];
-    /* 0x2E8 */ char *unk2E8;
-    /* 0x2EC */ char *unk2EC;
-    /* 0x2F0 */ char *unk2F0;
+    /* 0x2E8 */ struct UnkObj_A *unk2E8; /* the object that hit it last (func_09C43458_game_sub) */
+    /* 0x2EC */ struct Unk09C18FD0_502C *unk2EC; /* the attack of that object */
+    /* 0x2F0 */ struct Unk09C18FD0_502C *unk2F0; /* the attack that hit it last */
     /* 0x2F4 */ char *unk2F4;
     /* 0x2F8 */ float unk2F8;
     /* 0x2FC */ short unk2FC;
     /* 0x2FE */ signed char unk2FE;
-    /* 0x2FF */ unsigned char unk2FF;
-    /* 0x300 */ unsigned char unk300;
-    /* 0x301 */ unsigned char unk301;
-    /* 0x302 */ unsigned char unk302;
-    /* 0x303 */ unsigned char unk303;
-    /* 0x304 */ unsigned char unk304;
-    char pad305[0x8];
-    /* 0x30D */ unsigned char unk30D;
-    char pad30E[0x12];
+    /* 0x2FF */ unsigned char unk2FF[32]; /* flags, 32 of them: func_09ABB6B8_lobby_task */
     /* 0x320 */ unsigned short unk320;
     /* 0x322 */ unsigned short unk322;
-    /* 0x324 */ unsigned short unk324;
-    /* 0x326 */ unsigned short unk326;
-    /* 0x328 */ unsigned short unk328;
-    /* 0x32A */ unsigned short unk32A;
-    /* 0x32C */ unsigned short unk32C;
-    /* 0x32E */ unsigned short unk32E;
-    char pad330[0x4];
-    /* 0x334 */ short unk334;
-    /* 0x336 */ short unk336;
-    char pad338[0x4];
+    /* 0x324 */ unsigned short unk324[4]; /* one for each track: number of the animation */
+    /* 0x32C */ unsigned short unk32C[4]; /* one for each track */
+    /* 0x334 */ short unk334[4]; /* one for each track */
     /* 0x33C */ unsigned char unk33C;
     /* 0x33D */ unsigned char unk33D;
     /* 0x33E */ short unk33E[16]; /* the size is not proven */
     /* 0x35E */ unsigned short unk35E;
     /* 0x360 */ unsigned short unk360;
-    char pad362[0x1E];
+    char pad362[0x2];
+    /* 0x364 */ unsigned char *unk364; /* 0x1C of that attack */
+    char pad368[0x8];
+    /* 0x370 */ Vec unk370;
     /* 0x380 */ float unk380;
     /* 0x384 */ float unk384;
     /* 0x388 */ short unk388;
@@ -142,15 +130,7 @@
     /* 0x3A8 */ float unk3A8;
     /* 0x3AC */ float unk3AC;
     /* 0x3B0 */ unsigned char unk3B0[8]; /* one for each part of unk57C */
-    /* 0x3B8 */ short unk3B8;
-    /* 0x3BA */ short unk3BA;
-    /* 0x3BC */ short unk3BC;
-    /* 0x3BE */ short unk3BE;
-    /* 0x3C0 */ short unk3C0;
-    /* 0x3C2 */ short unk3C2;
-    /* 0x3C4 */ short unk3C4;
-    /* 0x3C6 */ short unk3C6;
-    /* 0x3C8 */ short unk3C8;
+    /* 0x3B8 */ short unk3B8[9]; /* one for each part of the body (unk57C) */
     /* 0x3CA */ unsigned short unk3CA;
     /* 0x3CC */ unsigned short unk3CC;
     /* 0x3CE */ unsigned char unk3CE;

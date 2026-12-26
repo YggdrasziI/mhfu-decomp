@@ -95,7 +95,7 @@ void Unk089BB0C4::vfunc_20() {
     case 0:
     case 1:
         this->unk38++;
-        if (this->unkC->unk324 == 0x418 || this->unkC->unk1D5 < 0x19) {
+        if (this->unkC->unk324[0] == 0x418 || this->unkC->unk1D5 < 0x19) {
             store_pm(this, &Unk09D19760_19030_0::vfunc_24);
             this->unk48 &= ~0x10;
             return;

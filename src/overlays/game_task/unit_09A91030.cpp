@@ -96,7 +96,7 @@ void func_09A91030_game_task(UnkObj_A *p) {
             break;
         }
         func_08865F24(c, (char *)&p->unk200, 0x1D);
-        if (c->unk324 == 0x3EB) {
+        if (c->unk324[0] == 0x3EB) {
             func_09A67778_game_task(p, 4, 1, 2);
         }
         {

@@ -22,7 +22,7 @@ s32 Unk089BE048::func_09CACB38_game_sub()
     own = (Unk09AC46B0 *)this->unkC;
     hit = 0;
 
-    switch (own->unk324) {
+    switch (own->unk324[0]) {
     case 0x3E9: case 0x3EA: case 0x3EB: case 0x3ED: case 0x3EE:
     case 0x3EF: case 0x3F0: case 0x3F7: case 0x3F8: case 0x3FB:
     case 0x3FD: case 0x3FF: case 0x401: case 0x40E: case 0x415:
@@ -32,7 +32,7 @@ s32 Unk089BE048::func_09CACB38_game_sub()
     }
 
     if (((u8)func_09B28E50(own) == 1 && hit == 1)
-        || ((s32)((own->unk638 & 0x20) != 0) == 0 && own->unk324 == 0x40F
+        || ((s32)((own->unk638 & 0x20) != 0) == 0 && own->unk324[0] == 0x40F
             && (u8)func_08864408(70.0f, &own->unk80, 0) == 0)
         || ((s32)((own->unk638 & 0x20) != 0) == 1 && hit == 1))
         return 1;

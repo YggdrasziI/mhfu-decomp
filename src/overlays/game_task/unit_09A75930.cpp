@@ -32,10 +32,10 @@ extern "C" void func_09A75930_game_task(Unk089BB330 *p, s32 id, s32 a2, s32 a3) 
     } else {
         func_08865A9C(p, 0x20000);
     }
-    p->unk324 = id;
-    p->unk334 = a2 / 2;
-    p->unk32C = a3;
+    p->unk324[0] = id;
+    p->unk334[0] = a2 / 2;
+    p->unk32C[0] = a3;
     p->unk614 &= ~0x180;
-    r = ((Unk09A652A0 *)(char *)p)->vfunc_20(p->unk324);
-    func_08863E70(&p->unk80, r, p->unk32C, p->unk334, 0);
+    r = ((Unk09A652A0 *)(char *)p)->vfunc_20(p->unk324[0]);
+    func_08863E70(&p->unk80, r, p->unk32C[0], p->unk334[0], 0);
 }

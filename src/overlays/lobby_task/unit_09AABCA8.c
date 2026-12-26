@@ -20,10 +20,10 @@ void func_09AABCA8_lobby_task(UnkObj_A *p) {
     case 0:
         p->unk1D5 += 1;
         p->unk3F4 = 0;
-        if (p->unk324 == 0xD8) {
+        if (p->unk324[0] == 0xD8) {
             p->unk1D5 = 2;
             func_088D5C74(p, 0x15, 4, 0);
-        } else if (p->unk324 != 1) {
+        } else if (p->unk324[0] != 1) {
             func_088D5C74(p, 1, 8, 0);
         }
         break;
