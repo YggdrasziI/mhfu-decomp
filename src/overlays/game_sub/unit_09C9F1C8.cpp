@@ -86,7 +86,7 @@ void Unk089BDFD0::func_09C9F1C8_game_sub() {
         case 0:
             if (!((u8)func_09CA6828_game_sub(this) != 0 &&
                   ((id = (this->unkC)->unk324) == 0x417 || id == 0x41A) && this->unk38 < 300)) {
-                *(s16 *)((char *)this + 0x462) = 0;
+                this->unk462 = 0;
                 vec_copy(&e->unk40[0], &e->unk20);
                 this->unk29++;
             } else {
@@ -94,7 +94,7 @@ void Unk089BDFD0::func_09C9F1C8_game_sub() {
             }
             break;
         case 1:
-            if (++*(s16 *)((char *)this + 0x462) >= 0x26) {
+            if (++this->unk462 >= 0x26) {
                 this->unk48 &= ~0x10;
                 {
                     PMF pm = &Unk09D19760_19030_0::vfunc_24;

@@ -7,5 +7,5 @@
 typedef unsigned char u8;
 
 int Unk089BD72C::func_09B8F0F8_game_task() {
-    return *(u8 *)((char *)this + 0xEC);
+    return this->unkE0.unkC;
 }

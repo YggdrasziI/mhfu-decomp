@@ -29,7 +29,7 @@ void Unk089BD3A0::func_09B70118_game_task() {
     char *owner = ((char *)this->unk10);
     char *sub = (char *)this + 0xF0;
 
-    *(u16 *)((char *)this + 0x126) = 0;
+    this->unkF0.unk36 = 0;
     if (func_088D6A1C((UnkObj_A *)owner, 0x37) == 1 || func_088D6A1C((UnkObj_A *)owner, 0xD2) == 1) {
         *(u16 *)(sub + 0x36) |= 1;
     }

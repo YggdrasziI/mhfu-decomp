@@ -21,7 +21,7 @@ void Unk089BDBC0::func_09C5A608_game_sub() {
 
     e = this->unk44;
     if (e != 0) {
-        func_0884CBD8(D_089CBFFC, *(u8 *)((char *)this + 0x60), (UnkObj_A *)e, &e->unk10, 0);
+        func_0884CBD8(D_089CBFFC, this->unk60, (UnkObj_A *)e, &e->unk10, 0);
     }
 }
 

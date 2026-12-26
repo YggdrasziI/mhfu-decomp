@@ -86,7 +86,7 @@ void Unk089BDBC0::func_09C5AA50_game_sub() {
         ((Pos *)this->unk44)->x = this->unk10.x + v.x;
         ((Pos *)this->unk44)->y = this->unk10.y + v.y;
         ((Pos *)this->unk44)->z = this->unk10.z + v.z;
-        *(u8 *)((char *)this + 0x60) = 7;
+        this->unk60 = 7;
         return;
     case 6:
     case 12:
@@ -97,7 +97,7 @@ void Unk089BDBC0::func_09C5AA50_game_sub() {
         ((Pos *)this->unk44)->x = this->unk10.x + v.x;
         ((Pos *)this->unk44)->y = this->unk10.y + v.y;
         ((Pos *)this->unk44)->z = this->unk10.z + v.z;
-        *(u8 *)((char *)this + 0x60) = 7;
+        this->unk60 = 7;
         return;
     case 8:
         this->unk10.y += -0.4f * t;
@@ -106,5 +106,5 @@ void Unk089BDBC0::func_09C5AA50_game_sub() {
     ((Pos *)this->unk44)->x = this->unk10.x;
     ((Pos *)this->unk44)->y = this->unk10.y;
     ((Pos *)this->unk44)->z = this->unk10.z;
-    *(u8 *)((char *)this + 0x60) = 5;
+    this->unk60 = 5;
 }

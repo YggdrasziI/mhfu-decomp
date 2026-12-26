@@ -35,7 +35,7 @@ void Unk089BF4C4::func_09D4FA60_em75(UnkObj_A *o, s32 kind, s32 arg3, s32 arg4, 
     this->unk90[0] = o->unk1F0;
     this->unk90[1] = o->unk1F4;
     this->unk90[2] = o->unk1F8;
-    *(u16 *)((char *)this + 0xE0) = arg4;
+    this->unkE0 = arg4;
     this->unkE2 = arg5;
     this->unkC2 = arg6;
     vec_copy(&o->unk200, (Vec *)(&this->unk40));

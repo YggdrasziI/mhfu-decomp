@@ -15,7 +15,7 @@ extern "C" {
 
 u8 Unk089BD72C::func_09B8EFD0_game_task() {
     this->unk14 = 0;
-    *(u8 *)((char *)this + 0xE0) = 1;
+    this->unkE0.unk0 = 1;
     this->unkC2 += 1;
     if (this->unkC2 > 20) {
         return 1;

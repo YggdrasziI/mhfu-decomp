@@ -21,7 +21,7 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32
     (u8)((this->unk20 & 0xFF000000) >> 24), arg1, 1, 0, 0, 0)
 
 void Unk089BDDF0::func_09C7EF70_game_sub(Vec *arg1) {
-    if (*(u8 *)((char *)this + 0x330) != 0) {
+    if (this->unk330 != 0) {
         switch (this->unk24) {
         case 0:
         case 16:

@@ -96,7 +96,7 @@ void Unk089BDF58::func_09C98900_game_sub() {
         this->unk10.z = m->r[3].z + off.z;
         break;
     case 2:
-        if ((this->unkC) == 0) {
+        if (this->unkC == 0) {
             break;
         }
         m = func_08865F68((UnkObj_A *)this->unkC, 11);

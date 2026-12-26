@@ -177,7 +177,7 @@ SET_STATE(set_1D0, D_09C061D0_game_task, D_09C061D8_game_task)
 void Unk089BD72C::func_09B8E808_game_task() {
     char *e = (char *)this + 0xE0;
     Def *def = &D_09C0BD40_game_task[this->unkD];
-    Row *row = &D_09C06040_game_task[*(u8 *)((char *)this + 0xED)];
+    Row *row = &D_09C06040_game_task[this->unkE0.unkD];
     Mtx m;
     Mtx *src;
     Vec tr;

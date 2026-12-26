@@ -27,7 +27,7 @@ void Unk089BDD78::func_09C72430_game_sub() {
                       (u8)((this->unk20 & 0xFF000000) >> 24), (char *)&this->unk10, 1, 0, 0, 0);
         break;
     case 0x13:
-        if (*(u16 *)((char *)this + 0x2E0) == 1) {
+        if (this->unk2E0 == 1) {
             func_08883B54(D_08A62D8C, *(u16 *)(((char *)this->unkC) + 0x1E6) + 2, 8, 0, 0x60,
                           (u8)((this->unk20 & 0xFF000000) >> 24), (char *)&this->unk10, 1, 0, 0, 0);
         }

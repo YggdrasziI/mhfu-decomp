@@ -141,7 +141,7 @@ static inline u8 is_here(Unk09C18FD0_502C *o) {
     return o->unk18 == cur_id(D_089CC438);
 }
 
-void Unk089BDAB0::func_09B9F188_game_task(char *pos) {
+void Unk089BDAB0::func_09B9F188_game_task(Unk09C18FD0_50A0 *pos) {
     Mtx m;
     char *a;
     char *b;
@@ -156,20 +156,20 @@ void Unk089BDAB0::func_09B9F188_game_task(char *pos) {
     if (is_here(this)) {
         GE_PUT(0xDBFF0006);
         GE_PUT(0xE7000001);
-        sz = *(f32 *)((char *)this + 0x108);
-        sy = *(f32 *)((char *)this + 0x104);
-        sx = *(f32 *)((char *)this + 0x100);
+        sz = this->unk100.z;
+        sy = this->unk100.y;
+        sx = *(f32 *)&this->unk100;
         mtx_identity(&m);
         m.m[0] = sx;
         m.m[5] = sy;
         m.m[10] = sz;
-        ang = ANG((u32)*(u16 *)((char *)this + 0x120));
+        ang = ANG((u32)this->unk120);
         rot_x(&m, 0.0f);
         rot_y(&m, 0.0f);
         rot_z(&m, ang);
-        pz = *(f32 *)(pos + 0x28);
-        py = *(f32 *)(pos + 0x24);
-        px = *(f32 *)(pos + 0x20);
+        pz = pos->unk20.z;
+        py = pos->unk20.y;
+        px = pos->unk20.x;
         m.m[12] = px;
         m.m[13] = py;
         m.m[14] = pz;

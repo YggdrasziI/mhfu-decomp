@@ -16,17 +16,17 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
 void Unk089BDB70::func_09C574C8_game_sub() {
-    char **e;
+    Unk089BDB70_60 *e;
     s32 i;
 
-    e = (char **)((char *)this + 0x60);
+    e = this->unk60;
     i = 0;
     do {
-        if (*e != 0) {
-            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(*e), *e + 0x10, 0);
+        if (e->unk0 != 0) {
+            func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)e->unk0, (char *)&e->unk0->unk10, 0);
         }
         i++;
-        e += 0x18;
+        e++;
     } while (i < 9);
 }
 

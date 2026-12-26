@@ -71,23 +71,23 @@ void Unk089BDD50::func_09C6C638_game_sub() {
     e = (Ent *)((char *)this + 0x60);
     switch (this->unk2A) {
     case 0:
-        *(s32 *)((char *)this + 0x1F0) = 0x44BB8000;
-        *(u8 *)((char *)this + 0x1F6) = 1;
+        this->unk1F0 = 0x44BB8000;
+        this->unk1F6 = 1;
         break;
     case 1:
-        *(s32 *)((char *)this + 0x1F0) = 0x453B8000;
-        *(u8 *)((char *)this + 0x1F6) = 2;
+        this->unk1F0 = 0x453B8000;
+        this->unk1F6 = 2;
         break;
     }
-    *(s16 *)((char *)this + 0x1FA) = 0x2B2;
-    *(s16 *)((char *)this + 0x1F8) = *(u16 *)((char *)this + 0x200);
+    this->unk1FA = 0x2B2;
+    this->unk1F8 = this->unk200;
     w = 0.0f;
     z = this->unk10.z;
     y = this->unk10.y;
     x = this->unk10.x;
     {
         f32 *px = &x;
-        Vec *dst = (Vec *)((char *)this + 0x1E0);
+        Vec *dst = &this->unk1E0;
         f32 *py = &y;
         f32 *pz = &z;
         f32 *pw = &w;

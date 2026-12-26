@@ -108,7 +108,7 @@ static inline u8 is_local(Unk09C18FD0_502C *o) {
     return o->unk18 == cur_id(D_089CC438);
 }
 
-void Unk089BD5D8::func_09B86E90_game_task(char *pos) {
+void Unk089BD5D8::func_09B86E90_game_task(Unk09C18FD0_50A0 *pos) {
     f32 m[16] __attribute__((aligned(16)));
     char *mdl = (char *)&D_09D19760->unk19040[0];
     UnkObj_A_70 *pal = &D_09D19760->unk19460[0];
@@ -126,9 +126,9 @@ void Unk089BD5D8::func_09B86E90_game_task(char *pos) {
         m[0] = s;
         m[5] = s;
         m[10] = s;
-        z = *(f32 *)(pos + 0x28);
-        y = *(f32 *)(pos + 0x24);
-        x = *(f32 *)(pos + 0x20);
+        z = pos->unk20.z;
+        y = pos->unk20.y;
+        x = pos->unk20.x;
         m[12] = x;
         m[13] = y;
         m[14] = z;

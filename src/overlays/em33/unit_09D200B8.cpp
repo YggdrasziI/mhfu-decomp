@@ -100,7 +100,7 @@ void Unk089BEAD4::func_09D200B8_em33() {
                       (char *)this + 0x70, D_09D26360_em33, D_09D26378_em33, D_09D263A0_em33);
     }
     this->unk38 = this->unk38 + 1;
-    if (*(s16 *)((char *)this + 0x60) != *(u16 *)(((char *)this->unkC) + 0x324)) {
+    if (this->unk60 != *(u16 *)(((char *)this->unkC) + 0x324)) {
         set_step(this);
     }
 }

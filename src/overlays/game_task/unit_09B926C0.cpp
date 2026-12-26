@@ -9,5 +9,5 @@
 typedef unsigned char u8;
 
 void Unk089BD7F8::func_09B926C0_game_task() {
-    *(u8 *)((char *)this + 0x12D) = 0;
+    this->unkE0.unk4D = 0;
 }

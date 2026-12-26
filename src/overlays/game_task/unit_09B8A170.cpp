@@ -18,7 +18,7 @@ void Unk089BD6A4::func_09B8A170_game_task(s32 arg1) {
     char *p = ((char *)this->unk84);
 
     if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
-        func_0884CBD8(D_089CBFFC, *(u8 *)((char *)this + 0xE0), (UnkObj_A *)p, p + 0x20, 0);
+        func_0884CBD8(D_089CBFFC, this->unkE0, (UnkObj_A *)p, p + 0x20, 0);
         if ((u8)arg1 == 0) {
             *(s32 *)(((char *)this->unk84) + 4) |= 4;
         }

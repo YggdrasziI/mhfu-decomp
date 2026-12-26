@@ -95,14 +95,14 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void Unk089BDB70::func_09C572D0_game_sub(char *arg1) {
+void Unk089BDB70::func_09C572D0_game_sub(Unk09D19760_19BC0 *arg1) {
     float m[16] __attribute__((aligned(16)));
-    char *e;
+    Unk089BDB70_60 *e;
     s32 k;
     f32 x, y, z;
     f32 ax, ay, az;
 
-    e = (char *)this + *(u8 *)(arg1 + 0x20) * 0x60 + 0x60;
+    e = &this->unk60[arg1->unk20];
     if (this->unk2B == 0) {
         k = 0x20;
     } else if (this->unk2B == 1) {
@@ -110,16 +110,16 @@ void Unk089BDB70::func_09C572D0_game_sub(char *arg1) {
     } else {
         k = 0x49;
     }
-    z = *(f32 *)(e + 0x18);
-    y = *(f32 *)(e + 0x14);
-    x = *(f32 *)(e + 0x10);
+    z = e->unk10.z;
+    y = e->unk10.y;
+    x = e->unk10.x;
     mtx_identity(m);
     m[12] = x;
     m[13] = y;
     m[14] = z;
-    az = 6.2831855f * (360.0f * (f32)*(s32 *)(e + 0x48) / 65536.0f / 360.0f);
-    ay = 6.2831855f * (360.0f * (f32)*(s32 *)(e + 0x44) / 65536.0f / 360.0f);
-    ax = 6.2831855f * (360.0f * (f32)*(s32 *)(e + 0x40) / 65536.0f / 360.0f);
+    az = 6.2831855f * (360.0f * (f32)e->unk48 / 65536.0f / 360.0f);
+    ay = 6.2831855f * (360.0f * (f32)e->unk44 / 65536.0f / 360.0f);
+    ax = 6.2831855f * (360.0f * (f32)e->unk40 / 65536.0f / 360.0f);
     rot_x(m, ax);
     rot_y(m, ay);
     rot_z(m, az);

@@ -13,31 +13,11 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Obj {
-    char pad0[0x10];
-    f32 pos[3];
-} Obj;
-
-typedef struct Ent {
-    Obj *obj;
-    char pad4[0xC];
-    f32 pos[3];
-    char pad1C[4];
-    f32 vel[3];
-    char pad2C[4];
-    f32 acc[3];
-    char pad3C[4];
-    s32 a;
-    s32 b;
-    s32 c;
-    char pad4C[0x14];
-} Ent;
-
 void Unk089BDB70::func_09C57960_game_sub() {
-    Ent *e;
+    Unk089BDB70_60 *e;
     s32 i;
 
-    e = (Ent *)((char *)this + 0x60);
+    e = this->unk60;
     if (this->unk38++ >= 30) {
         this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -49,19 +29,19 @@ void Unk089BDB70::func_09C57960_game_sub() {
     {
         this->unk48 |= 0x10;
         for (i = 0; i < 9; i++, e++) {
-            e->pos[0] += e->vel[0];
-            e->pos[1] += e->vel[1];
-            e->pos[2] += e->vel[2];
-            e->vel[0] += e->acc[0];
-            e->vel[1] += e->acc[1];
-            e->vel[2] += e->acc[2];
-            e->a += 0x200;
-            e->b += 0x240;
-            e->c += 0x300;
-            if (e->obj != 0) {
-                e->obj->pos[0] = e->pos[0];
-                e->obj->pos[1] = e->pos[1];
-                e->obj->pos[2] = e->pos[2];
+            e->unk10.x += e->unk20.x;
+            e->unk10.y += e->unk20.y;
+            e->unk10.z += e->unk20.z;
+            e->unk20.x += e->unk30.x;
+            e->unk20.y += e->unk30.y;
+            e->unk20.z += e->unk30.z;
+            e->unk40 += 0x200;
+            e->unk44 += 0x240;
+            e->unk48 += 0x300;
+            if (e->unk0 != 0) {
+                e->unk0->unk10.x = e->unk10.x;
+                e->unk0->unk10.y = e->unk10.y;
+                e->unk0->unk10.z = e->unk10.z;
             }
         }
     }

@@ -179,9 +179,9 @@ void Unk089BEC5C::func_09D1E260_em54() {
         amp = 200.0f;
         break;
     }
-    if (*(u8 *)((char *)this + 0xE0) == 1 && idx == 7) {
-        vec_copy((Vec *)((char *)this + 0xF0), &this->unk40);
-        vec_copy((Vec *)((char *)this + 0xF0), &sub->v10);
+    if (this->unkE0 == 1 && idx == 7) {
+        vec_copy(&this->unkF0, &this->unk40);
+        vec_copy(&this->unkF0, &sub->v10);
         sub->scale = 0.005f * (90.0f + 20.0f * func_088526B4(D_089CC438));
     } else {
         v.x = 0.0f;

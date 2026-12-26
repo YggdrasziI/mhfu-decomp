@@ -5,5 +5,5 @@
 #include "unk_areas.h"
 
 void Unk089C0284::func_09D63228_stage017() {
-    *(int *)((char *)this + 1120) = 150;
+    this->unk460 = 150;
 }

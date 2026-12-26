@@ -26,7 +26,7 @@ void Unk089BE0E8::func_09CB5FA0_game_sub() {
     s32 n;
 
     p = (char *)this + 0x60;
-    if (*(u8 *)((char *)this + 0x361) == 1) {
+    if (this->unk361 == 1) {
         n = D_09CF7F20_game_sub[this->unk24];
         for (i = 0; i < n; i++, p += 0x60) {
             if (*(s32 *)p != 0) {

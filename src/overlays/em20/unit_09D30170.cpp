@@ -41,7 +41,7 @@ void Unk089BEA4C::func_09D30170_em20() {
         break;
     }
     if (this->unkD == 0x16) {
-        *(s16 *)((char *)this + 0xFA) = 5;
+        this->unkFA = 5;
     }
     if (*(u16 *)(e + 0x324) == this->unkC2 && this->unk14 != 0) {
         return;

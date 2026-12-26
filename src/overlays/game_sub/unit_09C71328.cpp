@@ -514,7 +514,7 @@ void Unk089BDD78::func_09C71328_game_sub() {
                     { u16 d = e->h3C; e->h3A += d; }
                     vec_copy(&e->v10, &tmp);
                     vec_rot_y(&tmp, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
-                    if (*(u16 *)((char *)this + 0x2E0) & 2) {
+                    if (this->unk2E0 & 2) {
                         vec_set(&w, 0.0f, 0.0f, 35.0f, 0.0f);
                         vec_xform((Mtx *)D_089CBBE4->unkC80, &w);
                         vec_add(&w, &tmp, &tmp);

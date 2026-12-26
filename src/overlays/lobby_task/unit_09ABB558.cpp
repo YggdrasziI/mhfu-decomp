@@ -38,7 +38,7 @@ void Unk089BB034::func_09ABB558_lobby_task() {
     this->unk4F4 = 0;
     this->unk4F6 = 0;
     this->unk4FE = 0xFFFF;
-    *(s16 *)((char *)this + 0x4FC) = 0;
+    *(s16 *)&this->unk4FC = 0;
     this->unk500 = 0;
     this->unk506 = 0;
     this->unk485 = 0;

@@ -152,7 +152,7 @@ void Unk089BD428::func_09B7EEF8_game_task() {
         vec_set(&v, 0.0f, 0.0f, d, 0.0f);
         vec_rot_y(&v, RAD(DEG(this->unk10->unk1F4)) + RAD(ang));
         func_08897BD8(&this->unk40, &this->unk10->unk200, &v);
-        *(s16 *)((char *)this + 0x142) = h;
+        this->unk130[0].unk12 = h;
         break;
     case 14:
     case 15:

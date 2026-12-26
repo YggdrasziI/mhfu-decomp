@@ -18,13 +18,13 @@ extern "C" {
 
 void Unk089BE070::func_09CAFE60_game_sub() {
     this->func_09C56ED8_game_sub();
-    *(s16 *)((char *)this + 0x90) = 0;
-    *(s16 *)((char *)this + 0x60) = 0;
-    *(s32 *)((char *)this + 0xF0) = 0;
-    *(s32 *)((char *)this + 0xF4) = 0;
-    *(s32 *)((char *)this + 0xF8) = 0;
-    *(s32 *)((char *)this + 0xFC) = 0;
-    *(s32 *)((char *)this + 0x100) = 0;
+    *(s16 *)&this->unk90 = 0;
+    *(s16 *)&this->unk60 = 0;
+    *(s32 *)&this->unkF0 = 0;
+    *(s32 *)&this->unkF4 = 0;
+    *(s32 *)&this->unkF8 = 0;
+    *(s32 *)&this->unkFC = 0;
+    *(s32 *)&this->unk100 = 0;
 }
 
 }

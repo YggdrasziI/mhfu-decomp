@@ -23,7 +23,7 @@ void Unk089BF2C4::func_09D21F78_em75() {
     bool r = this->unk4C == pm;
 
     if (r == true) {
-        if ((u8)func_08865BAC((UnkObj_A *)this->unkC) == 1 && *(u8 *)((char *)this + 0x420) != 0) {
+        if ((u8)func_08865BAC((UnkObj_A *)this->unkC) == 1 && this->unk420 != 0) {
             Unk09D19760_19BC0 *p = this->unk44;
 
             func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, &p->unk10, 1);

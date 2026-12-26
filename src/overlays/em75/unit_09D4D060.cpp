@@ -161,18 +161,18 @@ void Unk089BF43C::func_09D4D060_em75() {
     this->unk38 = 0;
     this->unk18 = *(u16 *)(owner + 0x29A);
     this->unkC2 = 0;
-    *(s16 *)((char *)this + 0xE2) = 0;
-    *(f32 *)((char *)this + 0xEC) = 1.0f;
-    *(u8 *)((char *)this + 0x153) = 0;
-    vec_zero((Vec *)((char *)this + 0x100));
+    this->unkE2 = 0;
+    this->unkEC = 1.0f;
+    this->unk153 = 0;
+    vec_zero(&this->unk100);
     switch (this->unkD) {
     case 1:
-        e = &D_09D61790_em75[*(u8 *)((char *)this + 0xE0)];
-        vec_set((Vec *)((char *)this + 0x130), ANG((u16)RND() % 0x38E), 0.0f, ANG((u16)RND() % 0x71C), 0.0f);
-        vec_set((Vec *)((char *)this + 0x120), ANG(RND()), ANG(RND()), ANG(RND()), 0.0f);
-        vec_set((Vec *)((char *)this + 0x110), 0.0f, e->f4 + 0.1f * (f32)((u16)RND() % ((s32)e->f14 * 10)),
+        e = &D_09D61790_em75[this->unkE0];
+        vec_set(&this->unk130, ANG((u16)RND() % 0x38E), 0.0f, ANG((u16)RND() % 0x71C), 0.0f);
+        vec_set(&this->unk120, ANG(RND()), ANG(RND()), ANG(RND()), 0.0f);
+        vec_set(&this->unk110, 0.0f, e->f4 + 0.1f * (f32)((u16)RND() % ((s32)e->f14 * 10)),
                 e->f8 + (f32)((u16)RND() % (s32)e->f18), 0.0f);
-        vec_scale((Vec *)((char *)this + 0x110), *(f32 *)((char *)this + 0xE8));
+        vec_scale(&this->unk110, this->unkE8);
         *(Part **)&this->unk84 = func_09B66C68(D_09C18FD0);
         if (((Part *)this->unk84) != 0) {
             set_draw1(((Part *)this->unk84), this);
@@ -182,11 +182,11 @@ void Unk089BF43C::func_09D4D060_em75() {
         }
         break;
     case 3:
-        e3 = &D_09D61820_em75[*(u8 *)((char *)this + 0xE0)];
-        vec_set((Vec *)((char *)this + 0x120), ANG(this->unk90[0]) + e3->v0.x, ANG(this->unk90[1]), 0.0f, 0.0f);
-        vec_copy(&e3->v10, (Vec *)((char *)this + 0x110));
-        vec_scale((Vec *)((char *)this + 0x110), *(f32 *)((char *)this + 0xE8));
-        *(u8 *)((char *)this + 0x152) = 0;
+        e3 = &D_09D61820_em75[this->unkE0];
+        vec_set(&this->unk120, ANG(this->unk90[0]) + e3->v0.x, ANG(this->unk90[1]), 0.0f, 0.0f);
+        vec_copy(&e3->v10, &this->unk110);
+        vec_scale(&this->unk110, this->unkE8);
+        this->unk152 = 0;
         *(Part **)&this->unk84 = func_09B66C68(D_09C18FD0);
         if (((Part *)this->unk84) != 0) {
             set_draw3(((Part *)this->unk84), this);
@@ -194,8 +194,8 @@ void Unk089BF43C::func_09D4D060_em75() {
             end_no_part3(this);
             return;
         }
-        *(u8 *)((char *)this + 0x151) = 0;
-        *(u8 *)((char *)this + 0x150) = 0;
+        this->unk151 = 0;
+        this->unk150 = 0;
         break;
     }
     this->func_09B671B8_game_task();

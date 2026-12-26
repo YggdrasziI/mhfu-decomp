@@ -126,7 +126,7 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BDA18::func_09B9D758_game_task(char *node) {
+void Unk089BDA18::func_09B9D758_game_task(Unk09C18FD0_50A0 *node) {
     Mtx m;
     char *mdl;
     UnkObj_A_70 *pal;
@@ -140,7 +140,7 @@ void Unk089BDA18::func_09B9D758_game_task(char *node) {
     pal = &D_09D19760->unk19460[0];
     if (same_id(this->unk18, D_089CC438)) {
         mtx_scale(&m, this->unkA0.x, this->unkA0.x, this->unkA0.x);
-        v3_set(&m.m[12], *(f32 *)(node + 0x20), *(f32 *)(node + 0x24), *(f32 *)(node + 0x28));
+        v3_set(&m.m[12], node->unk20.x, node->unk20.y, node->unk20.z);
         rot_xyz(&m, 0.0f, ANG(this->unk90[1]), 0.0f);
         func_08862354(&m, mdl + 0x10);
         mode = D_09C0B6C0_game_task[this->unkD];

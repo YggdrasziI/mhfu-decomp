@@ -127,7 +127,7 @@ static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BD35C::func_09B6A3E8_game_task(char *arg1) {
+void Unk089BD35C::func_09B6A3E8_game_task(Unk09C18FD0_50A0 *arg1) {
     Mtx m;
     char *w;
     UnkObj_A_70 *t;
@@ -142,7 +142,7 @@ void Unk089BD35C::func_09B6A3E8_game_task(char *arg1) {
     }
     w = (char *)&D_09D19760->unk19040[0];
     t = &D_09D19760->unk19460[0];
-    mtx_trans(&m, *(f32 *)(arg1 + 0x20), *(f32 *)(arg1 + 0x24), *(f32 *)(arg1 + 0x28));
+    mtx_trans(&m, arg1->unk20.x, arg1->unk20.y, arg1->unk20.z);
     switch (D_09BFDF30_game_task[this->unkD]) {
     case 0:
         switch (this->unkD) {

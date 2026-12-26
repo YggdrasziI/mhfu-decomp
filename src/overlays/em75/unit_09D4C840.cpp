@@ -33,7 +33,7 @@ void Unk089BF3F8::func_09D4C840_em75() {
 
     e = get_entry(D_09C121B0, this->unk15);
     if (*(u16 *)(e + 0x324) != this->unkC2 || this->unk14 == 0) {
-        func_09C343F0(D_09D19760, *(s32 *)((char *)this + 0xE0));
+        func_09C343F0(D_09D19760, this->unkE0);
         this->unk14 = 0;
         sp14.a = D_09D61598_em75.a;
         sp14.b = D_09D61598_em75.b;

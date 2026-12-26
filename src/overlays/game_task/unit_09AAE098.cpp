@@ -19,7 +19,7 @@ extern s32 __ptmf_test(f32 *);
 void Unk089BB3DC::func_09AAE098_game_task() {
     F3 sp14;
 
-    *(s32 *)((char *)this + 0x60) = 0;
+    *(s32 *)&this->unk60 = 0;
     this->vfunc_20();
     sp14.a = D_09BB7E08_game_task.a;
     sp14.b = D_09BB7E08_game_task.b;
