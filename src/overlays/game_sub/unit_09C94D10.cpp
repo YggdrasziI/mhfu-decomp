@@ -66,7 +66,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void Unk089BDF08::func_09C94D10_game_sub() {
+void Unk089BDF08::vfunc_20() {
     Unk089BDF08_60 *an = &this->unk60;
     Vec d;
     f32 len;

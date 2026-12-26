@@ -20,12 +20,12 @@ extern void func_088C3948(Unk09A4F060 *, s32, Vec *, short, short, Vec *, short)
 extern void func_088C3F18(Unk09A4F060 *, char *);
 extern void func_088C4454(Unk09A4F060 *, Unk089BE390_34 *);
 
-void Unk089C3820::func_09D63118_stage090() {
+void Unk089C3820::vfunc_24() {
     func_088C3640(D_09A4F060, 0, D_09D63460_stage090);
     func_088C3948(D_09A4F060, 2, D_09D63480_stage090, 0x10, 6, 0, 0);
     func_088C3F18(D_09A4F060, D_09D63490_stage090);
     func_088C4454(D_09A4F060, D_09D63510_stage090);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

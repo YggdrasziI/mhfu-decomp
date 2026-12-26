@@ -6,6 +6,7 @@
 
 typedef int s32;
 
-Unk09A4F060_0_28 *Unk09A4F060_0::func_088CAB2C() {
+/* func_088CAB2C */
+Unk09A4F060_0_28 *Unk09A4F060_0::vfunc_28() {
     return 0;
 }

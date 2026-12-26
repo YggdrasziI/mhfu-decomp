@@ -22,7 +22,7 @@ extern void func_09CB8130(Unk09A652A0 *);
 extern void func_09CB1C58(UnkObj_A *, s32, float);
 }
 
-void Unk09A652A0::func_09A65398_game_task() {
+void Unk09A652A0::vfunc_10() {
     s32 i;
     s16 v;
 

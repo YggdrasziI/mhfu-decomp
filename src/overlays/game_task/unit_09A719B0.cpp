@@ -174,7 +174,7 @@ extern void func_09B66E30_game_task(Unk09C18FD0 *, u8, u8, u16, Vec4 *);
 extern void func_09BB11B0_game_task(Unk09A652A0 *, u8, u8);
 extern void func_09BB0CD8_game_task(Unk09A652A0 *, u8);
 
-void Unk09A652A0::func_09A719B0_game_task(char *pkt, s32 idx) {
+void Unk09A652A0::vfunc_58(char *pkt, s32 idx) {
     u8 type;
     u8 mode;
     s32 sub;

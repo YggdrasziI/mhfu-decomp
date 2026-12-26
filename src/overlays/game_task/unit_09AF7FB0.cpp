@@ -11,7 +11,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-void Unk089BC368::func_09AF7FB0_game_task() {
+void Unk089BC368::vfunc_80() {
     Unk089BC368_790 *s = &this->unk790;
 
     switch (((u8 *)this)[0x7D0]) {

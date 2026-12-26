@@ -10,6 +10,6 @@
 #pragma exceptions off
 
 
-void Unk089BCC44::func_09B30660_game_task() {
-    this->func_09AD0548_game_task();
+void Unk089BCC44::vfunc_48() {
+    this->Unk09AC46B0::vfunc_48();
 }

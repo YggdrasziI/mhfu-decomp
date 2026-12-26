@@ -166,7 +166,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void Unk09A652A0::func_09C45100_game_sub() {
+void Unk09A652A0::vfunc_74() {
     Vec world;
     Vec pos;
     Vec dir;

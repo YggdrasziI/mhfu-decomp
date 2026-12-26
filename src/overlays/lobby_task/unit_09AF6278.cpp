@@ -70,7 +70,7 @@ static inline void set_pm1(Unk089BB0EC *o) {
     }
 }
 
-void Unk089BB0EC::func_09AF6278_lobby_task() {
+void Unk089BB0EC::vfunc_20() {
     Vec v;
 
     if (D_09CFBBF0->unk5 != 3) {

@@ -58,7 +58,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *o, Mtx *m, Unk089BDBE8_60 *e, u8 k);
 
-void Unk089BDBE8::func_09C5B1C0_game_sub() {
+void Unk089BDBE8::vfunc_20() {
     char *owner;
     Unk089BDBE8_60 *e;
     s16 i;

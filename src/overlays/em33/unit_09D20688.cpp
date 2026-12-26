@@ -78,7 +78,7 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void Unk089BEAFC::func_09D20688_em33(Unk09D19760_19BC0 *pos) {
+void Unk089BEAFC::vfunc_10(Unk09D19760_19BC0 *pos) {
     Mtx m;
     Mtx m2;
     f32 sx, sy, sz;

@@ -27,7 +27,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void Unk089BD880::func_09B9B5B8_game_task() {
+void Unk089BD880::vfunc_24() {
     F3 pmf;
     char *e;
 

@@ -48,7 +48,7 @@ static inline void set_pm6(Unk089BB404 *o) {
     }
 }
 
-void Unk089BB404::func_09AAEC60_game_task() {
+void Unk089BB404::vfunc_1C() {
     if ((bool)!(bool)(this->unk48 & 2) == false) {
         set_pm7(this);
         return;

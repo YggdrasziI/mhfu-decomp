@@ -141,7 +141,7 @@ static inline u8 is_here(Unk09C18FD0_502C *o) {
     return o->unk18 == cur_id(D_089CC438);
 }
 
-void Unk089BDAB0::func_09B9F188_game_task(Unk09C18FD0_50A0 *pos) {
+void Unk089BDAB0::vfunc_10(Unk09C18FD0_50A0 *pos) {
     Mtx m;
     char *a;
     char *b;

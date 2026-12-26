@@ -320,7 +320,7 @@ static inline void touch_parts(char *mdl, s16 n) {
     }
 }
 
-void Unk089BD7F8::func_09B904F8_game_task(Unk09C18FD0_50A0 *p) {
+void Unk089BD7F8::vfunc_10(Unk09C18FD0_50A0 *p) {
     Mtx m;
     Mtx m2;
     Vec d;

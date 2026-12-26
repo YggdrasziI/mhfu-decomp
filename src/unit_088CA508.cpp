@@ -11,11 +11,13 @@ typedef unsigned char u8;
 typedef int s32;
 extern "C" {
 
-s32 Unk09A4F060_0::func_088CA508() {
+/* func_088CA508 */
+s32 Unk09A4F060_0::vfunc_AC() {
     return this->vfunc_28()->unk3F;
 }
 
-Unk09A4F060_0_34 *Unk09A4F060_0::func_088CA530() {
+/* func_088CA530 */
+Unk09A4F060_0_34 *Unk09A4F060_0::vfunc_B0() {
     return this->vfunc_28()->unk34;
 }
 

@@ -6,6 +6,6 @@
 
 typedef int s32;
 
-s32 Unk09AC46B0::func_09ADA1A8_game_task() {
+s32 Unk09AC46B0::vfunc_60() {
     return 1;
 }

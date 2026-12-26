@@ -18,7 +18,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 }
 
-void Unk089BB69C::func_09D3DB68_em75() {
+void Unk089BB69C::vfunc_F0() {
     Vec v;
     s32 kind;
 

@@ -80,7 +80,7 @@ static inline u8 flag_10(Unk09A652A0 *e) {
     return (e->unk410 & 0x10) != 0;
 }
 
-void Unk089BD290::func_09B68318_game_task() {
+void Unk089BD290::vfunc_20() {
     Unk09A652A0 *e;
     Mtx *m;
     s32 ok;

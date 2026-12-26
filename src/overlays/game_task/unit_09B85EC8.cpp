@@ -81,7 +81,7 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-void Unk089BD548::func_09B85EC8_game_task() {
+void Unk089BD548::vfunc_24() {
     u8 r;
     Unk088CE05C *ent;
     Unk088CE05C *e;

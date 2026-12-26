@@ -53,7 +53,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void Unk089BE138::func_09CB8968_game_sub() {
+void Unk089BE138::vfunc_20() {
     char *owner;
     Vec v;
     Mtx *m;

@@ -16,7 +16,7 @@ extern "C" {
 extern void func_088606D0(UnkObj_A_80_110 *, f32, f32, f32);
 }
 
-void Unk089BCC44::func_09B448C8_game_task() {
+void Unk089BCC44::vfunc_84() {
     u8 kind = this->unk1E8;
     f32 t;
 

@@ -7,7 +7,7 @@
 /* func_09ADA4B0_game_task (game_task.ovl, ULES01213) */
 typedef short s16;
 
-void Unk09AC46B0::func_09ADA4B0_game_task() {
+void Unk09AC46B0::vfunc_2C() {
     this->UnkObj_A::vfunc_2C();
     this->unk3CA = 0;
 }

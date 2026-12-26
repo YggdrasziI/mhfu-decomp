@@ -10,6 +10,6 @@
 typedef int s32;
 typedef unsigned char u8;
 
-void Unk089BE6B0::func_09D1A200_em02() {
+void Unk089BE6B0::vfunc_8C() {
     this->unk790.unk70 = 0;
 }

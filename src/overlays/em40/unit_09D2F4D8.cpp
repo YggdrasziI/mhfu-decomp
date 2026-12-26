@@ -16,7 +16,7 @@ extern F2 D_09D3A800_em40;
 extern f32 D_09D3A808_em40;
 extern s32 __ptmf_test(f32 *);
 
-void Unk089BEB24::func_09D2F4D8_em40() {
+void Unk089BEB24::vfunc_28() {
     F3 sp14;
 
     this->unk14 = 0;

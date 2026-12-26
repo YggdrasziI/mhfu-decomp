@@ -85,7 +85,7 @@ static inline void set_pm(Unk089BF2EC *o) {
     }
 }
 
-void Unk089BF2EC::func_09D22960_em75() {
+void Unk089BF2EC::vfunc_20() {
     Vec rot;
     Vec spin;
     UnkObj_A_50 *mdl;

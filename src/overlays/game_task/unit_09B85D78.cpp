@@ -57,7 +57,7 @@ static inline void set_step(Unk09C18FD0_502C *o) {
     }
 }
 
-void Unk089BD548::func_09B85D78_game_task() {
+void Unk089BD548::vfunc_20() {
     this->unk89 = 0;
     this->unk8A = 0;
     this->unkC2 = 0;

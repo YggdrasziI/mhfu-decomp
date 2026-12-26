@@ -84,7 +84,7 @@ static inline void set_pm6(Unk089BDEE0 *o) {
     }
 }
 
-void Unk089BDEE0::func_09C92B98_game_sub() {
+void Unk089BDEE0::vfunc_1C() {
     s32 id;
 
     switch (this->unk24) {

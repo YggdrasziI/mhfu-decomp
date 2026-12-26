@@ -22,7 +22,7 @@ static inline s32 is_local(Unk09A652A0 *o) {
     return (s32)(o->unk1E6 == D_089CC438->unk28);
 }
 
-u8 Unk09A652A0::func_09BA6888_game_task() {
+u8 Unk09A652A0::vfunc_70() {
     s16 v = this->unk672;
     u8 k;
 

@@ -15,9 +15,9 @@ extern char D_09D63440_stage211[];
 
 extern void func_088C473C(Unk09A4F060 *, s32, char *);
 
-void Unk089C914C::func_09D63118_stage211() {
+void Unk089C914C::vfunc_24() {
     func_088C473C(D_09A4F060, 0, D_09D63440_stage211);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

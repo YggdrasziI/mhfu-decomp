@@ -139,7 +139,7 @@ extern void func_09A75930_game_task(Unk089BB330 *, s32, s32, s32);
 extern void func_09A77750_game_task(Unk089BB330 *, u8);
 extern void func_09C57BA0(Unk089BB330 *, s32);
 
-void Unk089BB330::func_09A74148_game_task() {
+void Unk089BB330::vfunc_10() {
     IVec ang;
     Mtx m;
     Vec in;

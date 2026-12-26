@@ -8,6 +8,6 @@
 
 typedef unsigned char u8;
 
-void Unk089BD7F8::func_09B926C0_game_task() {
+void Unk089BD7F8::vfunc_1C() {
     this->unkE0.unk4D = 0;
 }

@@ -7,7 +7,7 @@
 /* func_09C85C28_game_sub: calls the pointer to member at +0xBC when set. */
 #include "unk_lists.h"
 
-void Unk089BDE40::func_09C85C28_game_sub() {
+void Unk089BDE40::vfunc_14() {
     if (this->unkBC) {
         (this->*this->unkBC)();
     }

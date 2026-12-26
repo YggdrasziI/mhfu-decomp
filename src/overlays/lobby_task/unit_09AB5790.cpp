@@ -341,7 +341,7 @@ static inline void vec_add_to(Vec &b0, Vec *dst) {
 #define WIN (this->unk10FE)
 #define MTX ((Mtx *)this->unk10)
 
-void Unk089BAFB8::func_09AB5790_lobby_task() {
+void Unk089BAFB8::vfunc_0C() {
     /* The stack slots are in the reverse of this order. */
     Vec cam0;
     Vec cam1;

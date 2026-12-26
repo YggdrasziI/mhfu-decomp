@@ -35,7 +35,7 @@ extern void func_09AF1990_game_task(Unk09AC46B0 *, s32);
 #define KEY(k) func_08864348(&this->unk80, 0, k)
 #define RND() (0.0005f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))
 
-void Unk089BC26C::func_09AE6BA0_game_task() {
+void Unk089BC26C::vfunc_80() {
     Unk089BC26C_790 *q = &this->unk790;
     f32 t;
     s32 b;

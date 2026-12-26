@@ -13,7 +13,7 @@ extern "C" {
 extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, s32);
 }
 
-void Unk089BBC84::func_09D1B240_em15() {
+void Unk089BBC84::vfunc_84() {
     f32(*src)[4] = (f32(*)[4])func_0886421C(&this->unk80, 0x23)->unk150[0].unk0;
     UnkObj_A_80_110 *dst = func_0886421C(&this->unk80, 0x25);
 

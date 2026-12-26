@@ -8,7 +8,7 @@
  * argument when set. */
 #include "unk_lists.h"
 
-void Unk089BDE40::func_09C85BD8_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BDE40::vfunc_10(Unk09D19760_19BC0 *arg1) {
     if (this->unkB0) {
         (this->*this->unkB0)(arg1);
     }

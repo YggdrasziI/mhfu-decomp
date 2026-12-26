@@ -11,7 +11,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern Unk09D19760 *D_09D19760;
 
-void Unk089BF5E0::func_09D2C610_em83() {
+void Unk089BF5E0::vfunc_1C() {
     this->unk38 = 0;
     this->unk3A = 0;
     this->unk60 = this->unk2C;

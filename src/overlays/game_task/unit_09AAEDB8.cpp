@@ -69,7 +69,7 @@ static inline void set_pm(Unk089BB404 *o) {
     }
 }
 
-void Unk089BB404::func_09AAEDB8_game_task() {
+void Unk089BB404::vfunc_20() {
     Vec pos;
     Vec rot;
     Vec rot2;

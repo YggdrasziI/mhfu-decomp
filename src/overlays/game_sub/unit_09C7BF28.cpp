@@ -121,7 +121,7 @@ static inline u8 fade(u8 c, f32 t) {
     GE_PUT((*(u32 *)&fu >> 8) | 0x4A000000); \
     GE_PUT((*(u32 *)&fv >> 8) | 0x4B000000)
 
-void Unk089BDDF0::func_09C7BF28_game_sub(Unk09D19760_19BC0 *a1) {
+void Unk089BDDF0::vfunc_10(Unk09D19760_19BC0 *a1) {
     Col col;
     f32 fu;
     f32 fv;

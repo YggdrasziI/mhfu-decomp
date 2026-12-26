@@ -15,7 +15,7 @@ extern "C" {
 extern void *memset(void *, s32, u32);
 extern void func_088626E4(char *);
 
-void Unk089BAEFC::func_09A66398_edit_task() {
+void Unk089BAEFC::vfunc_10() {
     void (UnkObj_A::*pm)();
 
     func_088626E4((char *)this);

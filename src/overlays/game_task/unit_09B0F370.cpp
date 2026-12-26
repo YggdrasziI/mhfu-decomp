@@ -86,7 +86,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id, id, id);
 }
 
-void Unk089BC854::func_09B0F370_game_task() {
+void Unk089BC854::vfunc_7C() {
     s32 st;
     s32 out;
     u16 id;

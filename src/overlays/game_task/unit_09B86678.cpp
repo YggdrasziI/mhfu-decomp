@@ -6,7 +6,7 @@
 
 extern "C" {
 
-void Unk089BD548::func_09B86678_game_task() {
+void Unk089BD548::vfunc_38() {
     if (this->unk8B != 0) {
         this->vfunc_48();
     }

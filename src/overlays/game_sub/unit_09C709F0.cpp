@@ -74,7 +74,7 @@ static inline void set_pm(Unk089BDD78 *o) {
     }
 }
 
-void Unk089BDD78::func_09C709F0_game_sub() {
+void Unk089BDD78::vfunc_1C() {
     Vec v;
     s16 i;
     s16 n;

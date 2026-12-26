@@ -130,7 +130,7 @@ static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
     }
 }
 
-void Unk089BF4C4::func_09D50308_em75() {
+void Unk089BF4C4::vfunc_20() {
     Vec off;
     UnkObj_A *e;
     Unk089BF4C4_F0_2 *sub;

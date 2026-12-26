@@ -7,7 +7,8 @@
 
 #include "unk_stage.h"
 
-void Unk09A4F060_0::func_088CA908() {
+/* func_088CA908 */
+void Unk09A4F060_0::vfunc_14() {
     if (this->unk3D8) {
         (this->*this->unk3D8)();
     }

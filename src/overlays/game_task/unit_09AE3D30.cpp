@@ -28,7 +28,7 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 u8 func_08865CB8(Unk09AC46B0 *, s32, s32);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void Unk089BC170::func_09AE3D30_game_task() {
+void Unk089BC170::vfunc_E4() {
     s16 t;
 
     switch (this->unk1E8) {

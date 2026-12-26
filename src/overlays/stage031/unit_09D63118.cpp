@@ -13,9 +13,9 @@ extern Unk089BE370_34 D_09D633B0_stage031[];
 
 extern void func_088C435C(Unk09A4F060 *, Unk089BE370_34 *);
 
-void Unk089C0CCC::func_09D63118_stage031() {
+void Unk089C0CCC::vfunc_24() {
     func_088C435C(D_09A4F060, D_09D633B0_stage031);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

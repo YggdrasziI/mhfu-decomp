@@ -10,19 +10,22 @@ typedef int s32;
 
 extern "C" {
 
-void Unk089BD880::func_09B9B800_game_task() {
+void Unk089BD880::vfunc_2C() {
     this->vfunc_24();
 }
 
-void Unk089BD880::func_09B9B810_game_task() {
+/* func_09B9B810_game_task */
+void Unk089BD880::vfunc_30() {
     this->vfunc_28();
 }
 
-void Unk089BD880::func_09B9B820_game_task() {
+/* func_09B9B820_game_task */
+void Unk089BD880::vfunc_34() {
     this->vfunc_28();
 }
 
-void Unk089BD880::func_09B9B830_game_task() {
+/* func_09B9B830_game_task */
+void Unk089BD880::vfunc_3C() {
     this->vfunc_28();
 }
 

@@ -98,7 +98,8 @@ static inline void rot_z(float *m, float ang) {
 
 extern "C" Unk089CC438 *D_089CC438;
 
-void Unk089BCD40::func_09B50638_game_task() {
+/* func_09B50638_game_task */
+void Unk089BCD40::vfunc_84() {
     float m[16] __attribute__((aligned(16)));
     UnkObj_A_80_110 *q;
     f32 a;

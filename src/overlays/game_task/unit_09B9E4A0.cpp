@@ -16,7 +16,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void Unk089BDA18::func_09B9E4A0_game_task() {
+void Unk089BDA18::vfunc_24() {
     switch (this->unkD) {
     case 0:
     case 1:

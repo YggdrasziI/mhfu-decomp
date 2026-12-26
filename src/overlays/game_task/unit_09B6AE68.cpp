@@ -64,7 +64,7 @@ static inline void set_step(Unk09C18FD0_502C *o) {
     }
 }
 
-void Unk089BD35C::func_09B6AE68_game_task() {
+void Unk089BD35C::vfunc_20() {
     switch (D_09BFDF30_game_task[this->unkD]) {
     case 1:
         this->func_09B6B428_game_task();

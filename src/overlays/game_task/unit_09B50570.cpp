@@ -8,7 +8,7 @@
 typedef unsigned short u16;
 typedef short s16;
 
-void Unk089BCD40::func_09B50570_game_task() {
+void Unk089BCD40::vfunc_80() {
     Unk089BCD40_790 *q = &this->unk790;
     u16 v = this->unk324;
     if (v != this->unk790.unk42) {

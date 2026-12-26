@@ -14,9 +14,9 @@ extern Vec D_09D63390_stage014[];
 
 extern void func_088C3948(Unk09A4F060 *, s32, Vec *, short, short, Vec *, short);
 
-void Unk089C0050::func_09D63118_stage014() {
+void Unk089C0050::vfunc_24() {
     func_088C3948(D_09A4F060, 2, D_09D63390_stage014, 0x10, 2, 0, 0);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

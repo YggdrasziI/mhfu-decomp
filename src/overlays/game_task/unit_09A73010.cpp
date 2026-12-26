@@ -21,7 +21,7 @@ extern void func_08865044(Unk089BB330 *, float *, s32, Vec *, Vec *, Vec *);
 extern void func_088D18F0(Unk089BB330 *arg0, float *arg1, s32 arg2);
 }
 
-void Unk089BB330::func_09A73010_game_task() {
+void Unk089BB330::vfunc_50() {
     float mtx[16] __attribute__((aligned(16)));
 
     switch (this->unk324) {

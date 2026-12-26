@@ -61,7 +61,7 @@ static inline u8 key_scaled(Unk09AC46B0 *o, f32 f) {
 
 #define KEY(k) func_08864348(&this->unk80, 0, k)
 
-void Unk089BCE3C::func_09B56620_game_task() {
+void Unk089BCE3C::vfunc_80() {
     Unk089BCE3C_790 *s;
     Vec p;
     Vec v;

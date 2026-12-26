@@ -16,7 +16,7 @@ extern F2 D_09C03C48_game_task;
 extern f32 D_09C03C50_game_task;
 extern s32 __ptmf_test(f32 *);
 
-void Unk089BD594::func_09B86C78_game_task() {
+void Unk089BD594::vfunc_28() {
     F3 sp14;
 
     this->unk14 = 0;

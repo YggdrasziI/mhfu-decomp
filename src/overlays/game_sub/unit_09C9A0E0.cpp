@@ -73,7 +73,7 @@ static inline void rot_y(Mtx *m, float ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BDF80::func_09C9A0E0_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BDF80::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     char *c;
     f32 x, y, z;

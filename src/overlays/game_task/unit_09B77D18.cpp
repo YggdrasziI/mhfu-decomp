@@ -179,7 +179,7 @@ static inline void play(UnkObj_A *w, s32 id, s32 arg, Vec *pos, s32 k) {
         set_owner(this->unk114, this, &Unk09C18FD0_502C::vfunc_10); \
     }
 
-void Unk089BD428::func_09B77D18_game_task() {
+void Unk089BD428::vfunc_20() {
     Unk089BD428_130 *q_c;
     Vec off;
     UnkObj_A *own;

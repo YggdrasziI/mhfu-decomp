@@ -196,7 +196,7 @@ static inline void set_handler(Unk09C18FD0_502C *self) {
     }
 }
 
-void Unk089BD83C::func_09B93BC8_game_task() {
+void Unk089BD83C::vfunc_20() {
     Vec v;
     UnkObj_A *owner = ((UnkObj_A *)this->unk10);
     Mtx *m;

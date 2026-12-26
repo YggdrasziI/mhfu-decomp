@@ -127,7 +127,7 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
     return &g->unk19460[i];
 }
 
-void Unk089BF224::func_09D1CB98_em75() {
+void Unk089BF224::vfunc_20() {
     Vec pos;
     Vec off;
     Vec ang;

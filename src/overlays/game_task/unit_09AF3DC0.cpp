@@ -53,7 +53,7 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-void Unk089BC368::func_09AF3DC0_game_task() {
+void Unk089BC368::vfunc_74() {
     s16 st;
     u16 id;
 

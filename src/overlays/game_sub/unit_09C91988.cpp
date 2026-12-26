@@ -156,7 +156,7 @@ static inline void set_pm6(Unk089BDEB8 *o) {
     }
 }
 
-void Unk089BDEB8::func_09C91988_game_sub() {
+void Unk089BDEB8::vfunc_1C() {
     Vec tmp;
     Mtx m2;
     Mtx rot;

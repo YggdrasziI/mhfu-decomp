@@ -71,7 +71,7 @@ static inline void set_next(Unk089BB42C *o) {
     }
 }
 
-void Unk089BB42C::func_09AB0198_game_task() {
+void Unk089BB42C::vfunc_20() {
     Vec pos;
     Vec rot;
     Vec scale;

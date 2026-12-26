@@ -38,7 +38,7 @@ static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
     }
 }
 
-void Unk089BD5D8::func_09B88600_game_task() {
+void Unk089BD5D8::vfunc_20() {
     this->func_09B872E0_game_task();
     if (this->unkD != 8) {
         *(Node **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);

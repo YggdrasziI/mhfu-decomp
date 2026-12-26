@@ -72,7 +72,7 @@ static inline void move_node2(Unk09C18FD0_502C *o, Row *row) {
     }
 }
 
-void Unk089BD3A0::func_09B6E480_game_task() {
+void Unk089BD3A0::vfunc_24() {
     Row *row;
 
     if (this->unk3C != 0) {

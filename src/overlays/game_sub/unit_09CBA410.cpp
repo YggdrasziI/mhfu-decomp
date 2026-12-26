@@ -17,7 +17,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
-void Unk089BE188::func_09CBA410_game_sub() {
+void Unk089BE188::vfunc_24() {
     Unk089BE188_60 *p = this->unk60;
     s16 i;
 

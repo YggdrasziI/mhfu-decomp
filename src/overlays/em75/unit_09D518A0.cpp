@@ -11,15 +11,15 @@ typedef int s32;
 
 extern "C" {
 
-void Unk089BF4C4::func_09D518A0_em75() {
+void Unk089BF4C4::vfunc_30() {
     this->vfunc_24();
 }
 
-void Unk089BF4C4::func_09D518B0_em75() {
+void Unk089BF4C4::vfunc_34() {
     this->vfunc_24();
 }
 
-void Unk089BF4C4::func_09D518C0_em75() {
+void Unk089BF4C4::vfunc_3C() {
     this->vfunc_24();
 }
 

@@ -37,7 +37,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09C0A8A8_game_task[];
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void Unk089BD83C::func_09B92988_game_task(s32 arg1) {
+void Unk089BD83C::vfunc_14(s32 arg1) {
     s32 n = D_09C0A8A8_game_task[this->unkD];
     PartB *b;
     s32 i;

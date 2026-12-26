@@ -23,7 +23,7 @@ extern s32 func_0888553C(Unk08A62D8C *, s32, u16, s32, u16);
 extern s32 func_09ACB520_game_task(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 }
 
-void Unk089BD034::func_09B5B570_game_task() {
+void Unk089BD034::vfunc_18() {
     Unk089BD034_790 *s = &this->unk790;
 
     if ((u8)func_08865BAC(this) == 1) {

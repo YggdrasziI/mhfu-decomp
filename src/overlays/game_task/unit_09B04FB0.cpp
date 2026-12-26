@@ -31,7 +31,7 @@ extern void func_09B64480_game_task(Unk09C18FD0 *, Unk09AC46B0 *, s32);
 
 #define KEY(k) func_08864348(&this->unk80, 0, k)
 
-void Unk089BC560::func_09B04FB0_game_task() {
+void Unk089BC560::vfunc_80() {
     Unk089BC560_790 *s = &this->unk790;
     Vec v0;
     Vec v1;

@@ -14,7 +14,7 @@ extern "C" {
 
 extern void func_08863D58(UnkObj_A_80 *, s32, s32, float);
 
-void Unk089BAEFC::func_09A66A50_edit_task(s32 arg1, s32 arg2, s32 arg3) {
+void Unk089BAEFC::vfunc_24(s32 arg1, s32 arg2, s32 arg3) {
     u32 i;
 
     if (arg3 == -1) {

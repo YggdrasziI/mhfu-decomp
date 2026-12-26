@@ -42,7 +42,7 @@ static inline u16 get_id(Unk09AC46B0 *p) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-u8 Unk089BEF04::func_09D217F8_em58(u8 kind) {
+u8 Unk089BEF04::vfunc_DC(u8 kind) {
     Unk089BEF04_790 *sub = &this->unk790;
 
     if (kind != 1) {

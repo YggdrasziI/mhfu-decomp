@@ -66,7 +66,7 @@ static inline void set_owner(char *n, Unk09C18FD0_502C *o, PMF pm) {
     }
 }
 
-void Unk089BD7F8::func_09B90BA8_game_task() {
+void Unk089BD7F8::vfunc_20() {
     Unk089BD7F8_E0 *s;
 
     this->unk89 = 0;

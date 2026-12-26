@@ -15,6 +15,6 @@ extern void func_09C57BA0(char *, s32);
 
 /* func_09B60FB8_game_task (game_task.ovl, ULES01213): tail-calls
  * func_09C57BA0 with kind 0. */
-void Unk089BD130::func_09B60FB8_game_task() {
+void Unk089BD130::vfunc_40() {
     func_09C57BA0((char *)this, 0);
 }

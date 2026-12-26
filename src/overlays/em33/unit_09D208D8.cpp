@@ -16,7 +16,7 @@ extern Unk09D19760 *D_09D19760;
 extern Unk09D19760_19BC0 *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
-void Unk089BEAFC::func_09D208D8_em33() {
+void Unk089BEAFC::vfunc_1C() {
     Unk09D19760_19BC0 *p;
 
     this->unk80 = this->unk2C;

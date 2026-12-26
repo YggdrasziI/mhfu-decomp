@@ -84,7 +84,7 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, u8 i) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BEC5C::func_09D1ED20_em54(Unk09C18FD0_50A0 *arg1) {
+void Unk089BEC5C::vfunc_10(Unk09C18FD0_50A0 *arg1) {
     Col col;
     f32 fa;
     f32 fb;

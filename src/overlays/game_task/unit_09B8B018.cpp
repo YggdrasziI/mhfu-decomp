@@ -23,7 +23,7 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-void Unk089BD6A4::func_09B8B018_game_task() {
+void Unk089BD6A4::vfunc_2C() {
     switch (this->unkD) {
     case 0:
     case 1:

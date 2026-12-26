@@ -64,7 +64,7 @@ extern Ofs D_09CE9BF0_game_sub[];
 void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
-void Unk089BDD00::func_09C69F98_game_sub() {
+void Unk089BDD00::vfunc_20() {
     s16 n;
     s16 lim;
     s16 step;

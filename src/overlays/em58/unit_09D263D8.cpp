@@ -104,7 +104,7 @@ static inline void end_effect(Unk089BF044 *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BF044::func_09D263D8_em58() {
+void Unk089BF044::vfunc_20() {
     Vec rot;
     Vec spin;
     Vec scl;

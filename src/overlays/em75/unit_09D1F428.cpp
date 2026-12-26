@@ -149,7 +149,7 @@ static inline void set_pm(Unk089BF274 *o) {
                   this->unkBC[D_09D52C30_em75[this->unk24]]), D_09D52C38_em75[this->unk24], \
                   life, ppos, &ang, &scl, a, &rot, b[this->unk24], c)
 
-void Unk089BF274::func_09D1F428_em75() {
+void Unk089BF274::vfunc_20() {
     Vec pos;
     Vec ang;
     Vec rot;

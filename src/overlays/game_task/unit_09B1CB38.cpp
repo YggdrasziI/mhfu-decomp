@@ -31,7 +31,7 @@ void func_09AC8630_game_task(Unk09AC46B0 *p, s32 a, s32 b);
 void func_09AC7668_game_task(Unk09AC46B0 *p);
 }
 
-void Unk089BCA4C::func_09B1CB38_game_task() {
+void Unk089BCA4C::vfunc_74() {
     Unk089BCA4C_790 *sub;
     Ent *e;
 

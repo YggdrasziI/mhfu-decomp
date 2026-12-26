@@ -132,7 +132,7 @@ static inline float atan2_vfpu(float y, float x) {
     return r;
 }
 
-void Unk09A4F060_0::func_088CB474() {
+void Unk09A4F060_0::vfunc_9C() {
     char *arg0 = (char *)this;
     f32 t;
     u16 a;

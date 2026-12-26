@@ -74,7 +74,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-void Unk089BDAF4::func_09B9FAC8_game_task(Unk09D19760_19BC0 *a1) {
+void Unk089BDAF4::vfunc_10(Unk09D19760_19BC0 *a1) {
     Col col;
     Vec rot;
     Vec scale;

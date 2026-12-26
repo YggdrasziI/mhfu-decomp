@@ -20,7 +20,7 @@ extern "C" {
 extern Pair D_09B08A80_lobby_task[];
 extern Pair D_09B08A84_lobby_task[];
 
-void Unk089BB034::func_09ABDB70_lobby_task(f32 *a, f32 *b) {
+void Unk089BB034::vfunc_34(f32 *a, f32 *b) {
     s32 i = this->unk1E8;
 
     *a = D_09B08A80_lobby_task[i].a;

@@ -21,7 +21,7 @@ extern s32 func_08872E2C(Unk08A62C7C *, s32);
 extern void func_088C3948(Unk09A4F060 *, s32, Vec *, short, short, Vec *, short);
 extern void func_088C3C54(Unk09A4F060 *, s32, s32, Unk089BE2B0_44 *, u8, short, short, short, unsigned short, char *, Unk089BE2B0_48 *);
 
-void Unk089C3D44::func_09D632A0_stage097() {
+void Unk089C3D44::vfunc_50() {
     if (this->unk460 == 0) {
         if ((u8)func_08872E2C(D_08A62C7C, 0) != 1) {
             goto end;
@@ -31,7 +31,7 @@ void Unk089C3D44::func_09D632A0_stage097() {
         this->unk460 = 1;
     }
 end:
-    this->func_088CB004();
+    this->Unk09A4F060_0::vfunc_50();
 }
 
 }

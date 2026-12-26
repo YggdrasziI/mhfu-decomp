@@ -18,7 +18,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
-void Unk089BF2C4::func_09D21F78_em75() {
+void Unk089BF2C4::vfunc_14() {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     bool r = this->unk4C == pm;
 

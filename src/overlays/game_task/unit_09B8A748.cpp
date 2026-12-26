@@ -97,7 +97,7 @@ static inline void set_step5(Unk089BD6A4 *o) {
     }
 }
 
-void Unk089BD6A4::func_09B8A748_game_task() {
+void Unk089BD6A4::vfunc_24() {
     f32 y;
     s16 i;
     UnkObj_A *e;

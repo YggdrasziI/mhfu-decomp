@@ -29,7 +29,7 @@ static inline char *get_entry(char *base, s32 i) {
     return ((char **)(base + 0x1220))[i];
 }
 
-void Unk089BD7F8::func_09B922B8_game_task() {
+void Unk089BD7F8::vfunc_28() {
     this->unk14 = 0;
     set_pm(this, (PMF)&Unk09C18FD0_502C::vfunc_38);
     if (((char *)this->unk84) != 0) {

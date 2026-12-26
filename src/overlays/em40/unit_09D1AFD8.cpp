@@ -109,7 +109,7 @@ static inline void rot_z(f32 *m, f32 ang) {
     }
 }
 
-void Unk089BB798::func_09D1AFD8_em40() {
+void Unk089BB798::vfunc_84() {
     Unk089BB798_790 *w;
     f32 m[16] __attribute__((aligned(16)));
     UnkObj_A_80_110 *node;

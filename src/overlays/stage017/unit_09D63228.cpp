@@ -4,6 +4,6 @@
  */
 #include "unk_areas.h"
 
-void Unk089C0284::func_09D63228_stage017() {
+void Unk089C0284::vfunc_1C() {
     this->unk460 = 150;
 }

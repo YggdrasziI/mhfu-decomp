@@ -132,7 +132,7 @@ static inline void set_pm(Unk089BE0E8 *o, PMF pm) {
     }
 }
 
-void Unk089BE0E8::func_09CB30B8_game_sub() {
+void Unk089BE0E8::vfunc_1C() {
     Mtx m;
     Vec v;
     UnkObj_A *owner;

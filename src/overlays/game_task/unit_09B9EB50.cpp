@@ -43,7 +43,7 @@ static inline void set_step(Unk089BDAB0 *o, PMF pm) {
 
 #define TO_ANG(a) ((s32)(0.5f + 65536.0f * (a) / 360.0f))
 
-void Unk089BDAB0::func_09B9EB50_game_task() {
+void Unk089BDAB0::vfunc_20() {
     Unk09C18FD0_50A0 *n;
     char *w;
 

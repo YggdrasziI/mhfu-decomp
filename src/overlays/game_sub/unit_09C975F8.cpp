@@ -166,7 +166,7 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
-void Unk089BDF30::func_09C975F8_game_sub() {
+void Unk089BDF30::vfunc_20() {
     s16 n;
     s16 i;
     Mtx *m;

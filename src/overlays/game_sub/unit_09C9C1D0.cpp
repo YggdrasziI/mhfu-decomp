@@ -23,7 +23,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
-void Unk089BDFD0::func_09C9C1D0_game_sub() {
+void Unk089BDFD0::vfunc_1C() {
     if ((u8)!((this->unk48 & 2) != 0) == 0) {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {

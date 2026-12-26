@@ -53,7 +53,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     }
 }
 
-void Unk089BDF30::func_09C97258_game_sub(Unk09D19760_19BC0 *p) {
+void Unk089BDF30::vfunc_10(Unk09D19760_19BC0 *p) {
     Mtx m;
     s32 k;
     f32 sc, x, y, z;

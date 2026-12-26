@@ -12,7 +12,7 @@ extern "C" void func_09B5D5D8_game_task(Unk09AC46B0 *o);
 /* func_09B5D668_game_task: calls func_09B5D5D8_game_task on o, then the
  * virtual at vtable +0x88 with (0, 1, 0).
  */
-void Unk089BD034::func_09B5D668_game_task() {
+void Unk089BD034::vfunc_74() {
     func_09B5D5D8_game_task(this);
     this->vfunc_88(0, 1, 0);
 }

@@ -7,7 +7,7 @@
 
 extern "C" {
 
-void Unk089BDD50::func_09C6C030_game_sub() {
+void Unk089BDD50::vfunc_1C() {
     switch (this->unk24) {
     case 0:
         this->func_09C6C190_game_sub();

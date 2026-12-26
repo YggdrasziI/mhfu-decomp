@@ -17,7 +17,7 @@ extern u8 func_088DA150(Unk089BB330 *, s16);
 
 extern s16 D_09BB7648_game_task[];
 
-void Unk089BB330::func_09A86E78_game_task() {
+void Unk089BB330::vfunc_64() {
     s32 i;
     s16 k;
     s16 *p;

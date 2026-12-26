@@ -15,7 +15,7 @@ extern void func_09AD8248_game_task(Unk09AC46B0 *p);
 extern void func_09B0E930_game_task(Unk09AC46B0 *p);
 }
 
-void Unk089BC758::func_09B0E8C8_game_task() {
+void Unk089BC758::vfunc_7C() {
     if (this->unk790.unkC != 0) {
         this->unk790.unkC -= 1;
     }

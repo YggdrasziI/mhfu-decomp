@@ -4,5 +4,5 @@
  */
 #include "unk_kinds.h"
 
-void Unk089BECA0::func_09D1F3B0_em54() {
+void Unk089BECA0::vfunc_EC() {
 }

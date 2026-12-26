@@ -5,7 +5,7 @@
 
 typedef int s32;
 
-signed char Unk089C5408::func_09D631E0_stage128(s32 arg1) {
+signed char Unk089C5408::vfunc_30(s32 arg1) {
     switch (arg1) {
     case 14:
         return 2;

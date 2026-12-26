@@ -30,7 +30,7 @@ static inline bool test_flag(Unk09D19760_19030_0 *o) {
     return (o->unk48 & 2) != 0;
 }
 
-void Unk089BDE68::func_09C89D88_game_sub() {
+void Unk089BDE68::vfunc_1C() {
     if (!test_flag(this) == false) {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {

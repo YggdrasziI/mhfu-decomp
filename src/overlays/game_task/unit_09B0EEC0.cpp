@@ -23,7 +23,7 @@ extern void func_09C6F220(Unk09AC46B0 *, s32, s32);
 extern void func_09C8A430(float, char *, s32, s32);
 }
 
-void Unk089BC758::func_09B0EEC0_game_task() {
+void Unk089BC758::vfunc_80() {
     if (this->unk324 != this->unk790.unk6) {
         this->unk790.unk6 = this->unk324;
     }

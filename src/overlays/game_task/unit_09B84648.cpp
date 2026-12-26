@@ -29,7 +29,7 @@ struct C {
 
 extern "C" {
 
-void Unk089BD4B0::func_09B84648_game_task() {
+void Unk089BD4B0::vfunc_38() {
     switch (this->unk8B) {
     case 1:
         ((C *)(char *)this)->v48((s32)(char *)this->unk10);

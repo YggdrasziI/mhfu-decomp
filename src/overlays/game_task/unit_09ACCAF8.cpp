@@ -66,7 +66,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void Unk09AC46B0::func_09ACCAF8_game_task() {
+void Unk09AC46B0::vfunc_90() {
     Vec b;
     Vec a;
     Vec t;

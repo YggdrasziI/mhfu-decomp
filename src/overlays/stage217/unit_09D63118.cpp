@@ -18,11 +18,11 @@ extern void func_088C3640(Unk09A4F060 *, s32, Unk089BE1F0_34 *);
 extern void func_088C3F18(Unk09A4F060 *, char *);
 extern void func_088C4454(Unk09A4F060 *, Unk089BE390_34 *);
 
-void Unk089C95B4::func_09D63118_stage217() {
+void Unk089C95B4::vfunc_24() {
     func_088C3640(D_09A4F060, 0, D_09D63488_stage217);
     func_088C3F18(D_09A4F060, D_09D634B0_stage217);
     func_088C4454(D_09A4F060, D_09D63530_stage217);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

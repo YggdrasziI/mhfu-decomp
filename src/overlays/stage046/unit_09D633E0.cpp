@@ -52,7 +52,7 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     }
 }
 
-void Unk089C17D0::func_09D633E0_stage046() {
+void Unk089C17D0::vfunc_50() {
     Vec a;
     Vec b;
     char *p;
@@ -84,7 +84,7 @@ void Unk089C17D0::func_09D633E0_stage046() {
     if ((s32)(((1 << func_09C2AB58(D_09CFBBF0)) & 2) != 0) == 1) {
         this->unk460++;
     }
-    this->func_088CB004();
+    this->Unk09A4F060_0::vfunc_50();
 }
 
 }

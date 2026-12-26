@@ -134,7 +134,7 @@ static inline void hit_step(Unk09C18FD0_502C *o, char *e) {
 
 #define rad_to_ang(r) ((u16)(s32)(0.5f + 65536.0f * (r) / 6.2831855f))
 
-void Unk089BD3A0::func_09B6EF50_game_task() {
+void Unk089BD3A0::vfunc_34() {
     Vec d;
     Vec t;
     Unk09C18FD0_502C *o = this;

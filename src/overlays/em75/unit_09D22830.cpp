@@ -64,7 +64,7 @@ static inline void set_pm(Unk089BF2EC *o) {
     }
 }
 
-void Unk089BF2EC::func_09D22830_em75() {
+void Unk089BF2EC::vfunc_1C() {
     Owner *owner;
     f32 s;
 

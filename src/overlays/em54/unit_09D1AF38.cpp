@@ -169,7 +169,7 @@ static inline void spawn_hit(Unk089BEB90 *o) {
     }
 }
 
-void Unk089BEB90::func_09D1AF38_em54() {
+void Unk089BEB90::vfunc_24() {
     Vec off;
     Vec rnd;
     Vec tmp;

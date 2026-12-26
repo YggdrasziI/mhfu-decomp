@@ -36,7 +36,8 @@ static inline void mtx_identity(float *m) {
     }
 }
 
-void Unk09A4F060_0::func_088CAA00() {
+/* func_088CAA00 */
+void Unk09A4F060_0::vfunc_0C() {
     if (D_089CC438->unk6AF0E == 0) {
         return;
     }

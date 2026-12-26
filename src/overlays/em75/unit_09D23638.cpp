@@ -111,7 +111,7 @@ static inline void set_pm_end(Unk089BF314 *o) {
     }
 }
 
-void Unk089BF314::func_09D23638_em75() {
+void Unk089BF314::vfunc_20() {
     Vec ang;
     Vec scl;
     Unk089BF314 *c;

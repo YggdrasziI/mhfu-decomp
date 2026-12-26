@@ -28,7 +28,7 @@ static inline s16 count(u8 k) {
     return 0;
 }
 
-void Unk089BDD50::func_09C6C0D0_game_sub() {
+void Unk089BDD50::vfunc_24() {
     Unk089BDD50_60 *e = this->unk60;
     s16 i;
     s16 n = count(this->unk24);

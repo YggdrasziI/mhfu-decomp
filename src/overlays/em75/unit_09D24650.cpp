@@ -27,7 +27,7 @@ static inline void set_pm(Unk089BF364 *o) {
     }
 }
 
-void Unk089BF364::func_09D24650_em75() {
+void Unk089BF364::vfunc_1C() {
     this->unk38 = 0;
     this->unk3A = 0;
     this->unk68 = func_088900C4(D_08A631A0, 1) % 1 + 3;

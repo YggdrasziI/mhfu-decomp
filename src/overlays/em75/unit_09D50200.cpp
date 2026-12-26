@@ -15,7 +15,7 @@ extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void Unk089BF4C4::func_09D50200_em75(s32 arg1) {
+void Unk089BF4C4::vfunc_14(s32 arg1) {
     Unk089BF4C4_F0_2 *sub;
 
     if (this->unk84 != 0 && (s32)((this->unk84->unk4 & 4) != 0) == 0) {

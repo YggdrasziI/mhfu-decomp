@@ -34,7 +34,7 @@ static inline void set_pmf_b(Unk09C18FD0_502C *o) {
     }
 }
 
-void Unk089BF094::func_09D1A5D0_em59() {
+void Unk089BF094::vfunc_24() {
     char *e = get_entry(D_09C121B0, this->unk15);
 
     switch (this->unkD) {

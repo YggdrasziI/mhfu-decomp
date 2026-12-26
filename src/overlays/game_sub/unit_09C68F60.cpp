@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
-void Unk089BDCD8::func_09C68F60_game_sub() {
+void Unk089BDCD8::vfunc_14() {
     if (this->unk64 == D_089CC438->unk6AF0E) {
         if (this->unkC->unk230 == 0xFF) {
             func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(this->unk44), &this->unk44->unk10, 0);

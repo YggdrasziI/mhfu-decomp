@@ -198,7 +198,7 @@ static inline void rot_xyz(Mtx *m, f32 x, f32 y, f32 z) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BDC10::func_09C5BC20_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BDC10::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Col col;
     f32 fb;
     Mtx m;

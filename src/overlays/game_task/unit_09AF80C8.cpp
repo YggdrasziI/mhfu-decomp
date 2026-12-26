@@ -30,7 +30,7 @@ u8 func_09AD8588_game_task(Unk09AC46B0 *);
 u8 func_08865CB8(Unk09AC46B0 *, s32, s32);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void Unk089BC368::func_09AF80C8_game_task() {
+void Unk089BC368::vfunc_E4() {
     s16 t;
 
     if (this->unk6DB != 0 && func_09AD8588_game_task(this) != 1 &&

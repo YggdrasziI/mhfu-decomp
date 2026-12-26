@@ -9,7 +9,7 @@
 typedef unsigned char u8;
 typedef int s32;
 
-s32 Unk089BECA0::func_09D2C4D0_em54() {
+s32 Unk089BECA0::vfunc_60() {
     switch (this->unk298) {
     case 0:
         switch (this->unk299) {

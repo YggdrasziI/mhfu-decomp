@@ -15,7 +15,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_08864554(UnkObj_A *);
 }
 
-void Unk09AC46B0::func_09AC47C0_game_task() {
+void Unk09AC46B0::vfunc_10() {
     func_08864554(this);
     this->unk1D4 = this->unk1D5 = this->unk1D6 = this->unk1D7 = 0;
     this->unk638 = 0;

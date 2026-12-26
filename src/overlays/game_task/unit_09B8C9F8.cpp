@@ -171,7 +171,7 @@ static inline u8 is_current(Unk089BD72C *o, Unk089CC438 *g) {
 }
 
 #pragma optimize_for_size off
-void Unk089BD72C::func_09B8C9F8_game_task(Unk09C18FD0_50A0 *part) {
+void Unk089BD72C::vfunc_10(Unk09C18FD0_50A0 *part) {
     RowMtx m;
     Unk09D19760 *g;
     char *mdl;
@@ -474,7 +474,8 @@ static inline s32 same_id(u16 id, Unk089CC438 *g) {
 
 #define RND() func_088900C4(D_08A631A0, 1)
 
-void Unk089BD72C::func_09B8CF60_game_task(s32 arg1) {
+/* func_09B8CF60_game_task */
+void Unk089BD72C::vfunc_14(s32 arg1) {
     Unk09C18FD0_50A0 *p = this->unk84;
 
     if (p != 0 && (s32)((p->unk4 & 4) != 0) == 0) {
@@ -487,7 +488,7 @@ void Unk089BD72C::func_09B8CF60_game_task(s32 arg1) {
 }
 
 #pragma optimize_for_size off
-void Unk089BD72C::func_09B8CFE8_game_task() {
+void Unk089BD72C::vfunc_20() {
     Vec v;
     Row *row;
     Unk089BD72C_E0 *hit;
@@ -587,7 +588,8 @@ void Unk089BD72C::func_09B8CFE8_game_task() {
 }
 #pragma optimize_for_size reset
 
-void Unk089BD72C::func_09B8D5A8_game_task() {
+/* func_09B8D5A8_game_task */
+void Unk089BD72C::vfunc_24() {
     Unk089BD72C_E0 *hit;
 
     if (this->unk3C != 0) {
@@ -625,7 +627,8 @@ void Unk089BD72C::func_09B8D5A8_game_task() {
     move_node(this);
 }
 
-void Unk089BD72C::func_09B8D7F0_game_task() {
+/* func_09B8D7F0_game_task */
+void Unk089BD72C::vfunc_28() {
     this->unk14 = 0;
     set_614(this);
     if (this->unk84 != 0) {
@@ -634,7 +637,8 @@ void Unk089BD72C::func_09B8D7F0_game_task() {
     }
 }
 
-void Unk089BD72C::func_09B8D880_game_task() {
+/* func_09B8D880_game_task */
+void Unk089BD72C::vfunc_2C() {
     Row *row = &D_09C0BD40_game_task[this->unkD];
 
     if (this->unk8B == 0xFF) {
@@ -669,7 +673,7 @@ void Unk089BD72C::func_09B8D880_game_task() {
 }
 
 #pragma optimize_for_size off
-void Unk089BD72C::func_09B8DB10_game_task() {
+void Unk089BD72C::vfunc_34() {
     Vec d;
     Vec t;
     UnkObj_A *old;

@@ -56,7 +56,7 @@ static inline u16 cur_quest(void) {
     return (k != 0xFFFF) ? k : idx;
 }
 
-void Unk089BBC84::func_09D1A200_em15() {
+void Unk089BBC84::vfunc_74() {
     func_09D1D798_em15(this);
     if (this->unk1E8 == 0xF || this->unk1E8 == 0x2D) {
         switch (D_089CC438->unk6AF12) {

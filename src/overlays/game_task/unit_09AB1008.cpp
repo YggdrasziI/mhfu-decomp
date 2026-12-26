@@ -18,7 +18,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void Unk089BB47C::func_09AB1008_game_task() {
+void Unk089BB47C::vfunc_14() {
     char *owner = *(char **)((char *)this + 0xC);
 
     if ((s32)((*(s32 *)(owner + 4) & 4) != 0) != 0) {

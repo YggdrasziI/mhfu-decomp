@@ -26,7 +26,8 @@ extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, char *, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
-void Unk09A4F060_0::func_088CA39C() {
+/* func_088CA39C */
+void Unk09A4F060_0::vfunc_1C() {
     s32 i;
     Unk09A4F060_0_34 *rec;
 

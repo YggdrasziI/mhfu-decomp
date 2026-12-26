@@ -84,7 +84,7 @@ extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
-void Unk089BDFA8::func_09C9B4C0_game_sub() {
+void Unk089BDFA8::vfunc_20() {
     f32 a;
     Vec v;
     Unk089BDFA8_60 *e;

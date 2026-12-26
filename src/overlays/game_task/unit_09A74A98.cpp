@@ -31,7 +31,7 @@ extern u8 func_08857C2C(Unk089CC438 *);
 extern s32 func_09C3E598(Unk09D1A060 *, Unk089BB330 *, char *, char *, f32 *, char *, s32);
 extern void func_08865BD0(Unk089BB330 *);
 
-void Unk089BB330::func_09A74A98_game_task() {
+void Unk089BB330::vfunc_40() {
     f32 h;
     s32 i;
     s32 j;

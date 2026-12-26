@@ -44,7 +44,7 @@ static inline void vec_zero(Vec *dst) {
     }
 }
 
-void Unk089CB8F4::func_09D63118_stage265() {
+void Unk089CB8F4::vfunc_24() {
     Vec w;
     Vec v;
     s32 i;
@@ -62,7 +62,7 @@ void Unk089CB8F4::func_09D63118_stage265() {
         func_088C5764(D_09A4F060, 2, D_09A4F060->unk0->vfunc_28()->unk14[9], &D_09D635C0_stage265[i], &v);
     } while (++i < 3);
     func_088C6944(D_09A4F060, D_09D635F0_stage265);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

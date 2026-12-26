@@ -22,7 +22,7 @@ extern s32 func_09ACB9C8(Unk09AC46B0 *p, s32 a, s32 b, s32 c, s32 d, s32 e, s32 
 extern void func_09D20ED8_em55(Unk089BEE08 *o, s32 n, s32 a2, s32 a3, s32 a4);
 }
 
-void Unk089BEE08::func_09D20F80_em55() {
+void Unk089BEE08::vfunc_18() {
     Unk089BEE08_790 *s = &this->unk790;
 
     if ((u8)func_08865BAC(this) == 1) {

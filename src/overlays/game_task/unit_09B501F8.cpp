@@ -28,7 +28,7 @@ extern void func_09B4E260_game_task(Unk089BCD40 *o);
 
 }
 
-void Unk089BCD40::func_09B501F8_game_task() {
+void Unk089BCD40::vfunc_7C() {
     Unk089BCD40_790 *s;
     s32 tmp;
 

@@ -15,7 +15,7 @@ extern void func_09C57BA0(char *, s32);
 extern void func_09CA8260(Unk09AC46B0 *);
 }
 
-void Unk089BCB48::func_09B1DBD0_game_task() {
+void Unk089BCB48::vfunc_40() {
     u8 k;
 
     func_09C57BA0((char *)this, 0);

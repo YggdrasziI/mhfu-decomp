@@ -108,7 +108,7 @@ static inline void angle_vec(f32 *dst, u16 *src) {
     ((s32 *)dst)[3] = 0;
 }
 
-void Unk089BAEFC::func_09A66888_edit_task() {
+void Unk089BAEFC::vfunc_38() {
     f32 rot[4] __attribute__((aligned(16)));
     f32 x, y, z;
 

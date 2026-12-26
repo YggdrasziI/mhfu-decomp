@@ -37,7 +37,8 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s3
 /* The entry loop is built with labels: as a `do { } while` the compiler
  * hoists the `found = 0` of each pass out of the loop; the original clears
  * it in the delay slot of the kind test at every pass. */
-void Unk09A4F060_0::func_088CA558() {
+/* func_088CA558 */
+void Unk09A4F060_0::vfunc_20() {
     s32 j;
     char *p;
     s32 found;

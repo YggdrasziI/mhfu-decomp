@@ -22,7 +22,7 @@ static inline void set_pm6(Unk089BB0C4 *o) {
     }
 }
 
-void Unk089BB0C4::func_09AF5280_lobby_task() {
+void Unk089BB0C4::vfunc_1C() {
     this->unk38 = 0;
     this->unk48 |= 0x10;
     if (this->unk24 == 0 || this->unk24 == 1) {

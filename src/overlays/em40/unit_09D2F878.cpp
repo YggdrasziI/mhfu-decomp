@@ -95,7 +95,7 @@ static inline void set_next(Unk089BEB68 *o) {
     }
 }
 
-void Unk089BEB68::func_09D2F878_em40() {
+void Unk089BEB68::vfunc_20() {
     Vec world;
     Vec rot1;
     Vec rot2;

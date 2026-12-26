@@ -108,7 +108,7 @@ static inline u8 is_local(Unk09C18FD0_502C *o) {
     return o->unk18 == cur_id(D_089CC438);
 }
 
-void Unk089BD5D8::func_09B86E90_game_task(Unk09C18FD0_50A0 *pos) {
+void Unk089BD5D8::vfunc_10(Unk09C18FD0_50A0 *pos) {
     f32 m[16] __attribute__((aligned(16)));
     char *mdl = (char *)&D_09D19760->unk19040[0];
     UnkObj_A_70 *pal = &D_09D19760->unk19460[0];

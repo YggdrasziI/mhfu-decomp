@@ -57,7 +57,7 @@ static inline void set_owner(char *n, Unk09C18FD0_502C *o) {
     }
 }
 
-void Unk089BD3A0::func_09B6E320_game_task() {
+void Unk089BD3A0::vfunc_20() {
     this->func_09B6F780_game_task();
     this->func_09B671B8_game_task();
     set_E28((char *)this);

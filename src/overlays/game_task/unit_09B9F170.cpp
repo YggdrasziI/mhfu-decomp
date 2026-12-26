@@ -6,9 +6,9 @@
 
 #pragma exceptions off
 
-void Unk089BDAB0::func_09B9F170_game_task() {
+void Unk089BDAB0::vfunc_3C() {
     this->vfunc_28();
 }
 
-void Unk089BDAB0::func_09B9F180_game_task() {
+void Unk089BDAB0::vfunc_40() {
 }

@@ -118,7 +118,7 @@ static inline f32 lerpf(u8 a, u8 b, f32 t) { return a + (s16)(b - a) * t; }
 
 #define GE_TV(e)     fv = (e);     GE_PUT((*(u32 *)&fv >> 8) | 0x4B000000)
 
-void Unk089BDDA0::func_09C75A78_game_sub(Unk09D19760_19BC0 *a1) {
+void Unk089BDDA0::vfunc_10(Unk09D19760_19BC0 *a1) {
     f32 fu;
     f32 fv;
     Col col;

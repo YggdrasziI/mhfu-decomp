@@ -127,7 +127,7 @@ static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BD35C::func_09B6A3E8_game_task(Unk09C18FD0_50A0 *arg1) {
+void Unk089BD35C::vfunc_10(Unk09C18FD0_50A0 *arg1) {
     Mtx m;
     char *w;
     UnkObj_A_70 *t;

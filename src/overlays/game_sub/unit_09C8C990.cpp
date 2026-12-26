@@ -198,7 +198,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 #define RND() func_088900C4(D_08A631A0, 1)
 #define ANG(k) ((s32)(0.5f + 65536.0f * ((k) * (0.001f * (f32)((RND() & 0x3FF) - 0x200))) / 360.0f) & 0xFFFF)
 
-void Unk089BDE90::func_09C8C990_game_sub() {
+void Unk089BDE90::vfunc_1C() {
     s16 n;
     s16 *tbl;
     Unk089BDE90_60 *e;

@@ -81,7 +81,7 @@ static inline void set_pm(Unk089BDAF4 *o) {
     }
 }
 
-void Unk089BDAF4::func_09BA0048_game_task() {
+void Unk089BDAF4::vfunc_20() {
     Vec tmp;
     char *kk;
     s16 i;

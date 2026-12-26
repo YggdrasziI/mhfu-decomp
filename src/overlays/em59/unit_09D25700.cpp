@@ -34,7 +34,7 @@ extern void func_09D255D8_em59(Unk089BF0D8 *p, s16 id);
 
 #define FRAME(t) func_08864348(&this->unk80, 0, t)
 
-void Unk089BF0D8::func_09D25700_em59() {
+void Unk089BF0D8::vfunc_80() {
     Unk089BF0D8_790 *sub = &this->unk790;
     Vec pos;
     Vec ofs;

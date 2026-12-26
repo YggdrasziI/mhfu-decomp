@@ -15,14 +15,14 @@ extern Unk089BE470_34 D_09D63730_stage262[];
 
 extern void func_088C4BB4(Unk09A4F060 *, Unk089BE470_34 *);
 
-void Unk089CB6C0::func_09D63118_stage262() {
+void Unk089CB6C0::vfunc_24() {
     s32 i;
 
     for (i = 0; i < 24; i++) {
         func_088C4BB4(D_09A4F060, D_09D63700_stage262);
         func_088C4BB4(D_09A4F060, D_09D63730_stage262);
     }
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

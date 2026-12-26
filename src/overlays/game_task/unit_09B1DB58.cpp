@@ -12,11 +12,11 @@ typedef short s16;
 extern "C" {
 }
 
-void Unk089BCB48::func_09B1DB58_game_task() {
+void Unk089BCB48::vfunc_48() {
     Unk089BCB48_790 *p = &this->unk790;
     u8 kind;
 
-    this->func_09AD0548_game_task();
+    this->Unk09AC46B0::vfunc_48();
     kind = this->unk1E8;
     if (kind == 0x43 || kind == 0x57) {
         if (this->unk57C[2].unk6 >= 2 && p->unk6B < 2) {

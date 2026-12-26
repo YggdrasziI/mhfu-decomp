@@ -76,7 +76,7 @@ static inline u8 is_active(void) {
     return 0;
 }
 
-void Unk089BDFF8::func_09CA7180_game_sub() {
+void Unk089BDFF8::vfunc_20() {
     Vec base;
     Vec out;
     f32 ang;

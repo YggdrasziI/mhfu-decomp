@@ -8,5 +8,5 @@
 
 #include "unk_kinds.h"
 
-void Unk089BCD40::func_09B50628_game_task() {
+void Unk089BCD40::vfunc_E4() {
 }

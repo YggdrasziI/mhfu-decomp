@@ -17,7 +17,8 @@ extern s32 func_08866284(UnkObj_A *);
 s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, char *, s32);
 }
 
-void Unk089BCC44::func_09B44AE8_game_task() {
+/* func_09B44AE8_game_task */
+void Unk089BCC44::vfunc_F8() {
     Unk089BCC44_790 *p = &this->unk790;
 
     if (this->unk790.unk5B == 0) {

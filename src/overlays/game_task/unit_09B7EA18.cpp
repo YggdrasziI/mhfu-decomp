@@ -9,17 +9,17 @@
 
 #pragma exceptions off
 
-void Unk089BD428::func_09B7EA18_game_task() {
+void Unk089BD428::vfunc_30() {
     this->vfunc_28();
 }
 
-void Unk089BD428::func_09B7EA28_game_task() {
+void Unk089BD428::vfunc_34() {
     this->vfunc_28();
 }
 
-void Unk089BD428::func_09B7EA38_game_task() {
+void Unk089BD428::vfunc_3C() {
     this->vfunc_28();
 }
 
-void Unk089BD428::func_09B7EA48_game_task() {
+void Unk089BD428::vfunc_40() {
 }

@@ -13,5 +13,5 @@ extern "C" {
 }
 
 void Unk089BBE7C::func_09D1A200_em01(s32 arg1) {
-    this->func_09AD0548_game_task();
+    this->Unk09AC46B0::vfunc_48();
 }

@@ -18,7 +18,7 @@ static inline void set_step(Unk089BD6A4 *o) {
     }
 }
 
-void Unk089BD6A4::func_09B8AF90_game_task() {
+void Unk089BD6A4::vfunc_28() {
     this->unk14 = 0;
     if (this->unk84 != 0) {
         func_09B66CF8_game_task(D_09C18FD0_game_task, this->unk84);

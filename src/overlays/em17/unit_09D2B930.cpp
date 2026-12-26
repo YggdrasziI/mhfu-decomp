@@ -31,7 +31,7 @@ static inline void set_pm(Unk089BE9FC *o) {
     }
 }
 
-void Unk089BE9FC::func_09D2B930_em17() {
+void Unk089BE9FC::vfunc_1C() {
     this->unk38 = 0;
     this->unk60 = 1.1f + 0.5f * func_088526B4(D_089CC438);
     this->unk64 = ANG(func_088900C4(D_08A631A0, 1));

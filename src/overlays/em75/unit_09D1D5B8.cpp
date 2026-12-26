@@ -40,7 +40,7 @@ static inline void set_pm(Unk089BF24C *o) {
 
 extern Unk09D19760 *D_09D19760;
 
-void Unk089BF24C::func_09D1D5B8_em75() {
+void Unk089BF24C::vfunc_1C() {
     vec_set(&this->unkB0, 0.0f, ANG(*(s32 *)(((char *)this->unkC) + 0x1F4)), 0.0f, 0.0f);
     this->unk60[0] = 0;
     this->unk60[1] = 0;

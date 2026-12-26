@@ -22,7 +22,7 @@ typedef unsigned char u8;
 extern "C" {
 void func_09B4E600_game_task(Unk089BCD40 *obj);
 
-void Unk089BCD40::func_09B4E6A0_game_task() {
+void Unk089BCD40::vfunc_74() {
     Unk089BCD40_790 *q = &this->unk790;
 
     func_09B4E600_game_task(this);

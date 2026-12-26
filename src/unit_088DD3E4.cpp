@@ -11,7 +11,8 @@ extern "C" {
 
 extern void func_08865648(UnkObj_A *);
 
-void Unk089BAE28::func_088DD3E4() {
+/* func_088DD3E4 */
+void Unk089BAE28::vfunc_38() {
     func_08865648(this);
 }
 

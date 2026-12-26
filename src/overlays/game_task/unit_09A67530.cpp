@@ -23,7 +23,7 @@ u8 func_08865CB8(UnkObj_A *, s32, s32);
 void func_09A677F8_game_task(UnkObj_A *, s32, s32, s32);
 void func_09A67910_game_task(UnkObj_A *, s32, s32, s32);
 
-void Unk09A652A0::func_09A67530_game_task(u16 a1, u8 a2, s32 a3) {
+void Unk09A652A0::vfunc_6C(u16 a1, u8 a2, s32 a3) {
     u16 flags;
     s32 keep;
     s32 lo;

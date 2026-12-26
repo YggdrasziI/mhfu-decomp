@@ -259,7 +259,7 @@ static inline void tex_scale(f32 v, f32 u) {
     dl[1] = (*(s32 *)&v >> 8) | 0x4B000000;
 }
 
-void Unk089BD3A0::func_09B6D7C8_game_task(Unk09C18FD0_50A0 *p) {
+void Unk089BD3A0::vfunc_10(Unk09C18FD0_50A0 *p) {
     Mtx m;
     Unk089BD3A0_F0 *e;
     Info *t;

@@ -26,7 +26,7 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088DA398(UnkObj_A *, u8);
 
-void Unk089BD290::func_09B68D30_game_task() {
+void Unk089BD290::vfunc_24() {
     Unk09A652A0 *e;
     s16 v;
 

@@ -253,7 +253,7 @@ extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_09C1C108_game_sub(Unk09CFB898 *);
 
-void Unk089BDD78::func_09C71328_game_sub() {
+void Unk089BDD78::vfunc_20() {
     Vec tmp;
     Vec w;
     Vec v;

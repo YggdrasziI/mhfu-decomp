@@ -1330,7 +1330,7 @@ extern "C" {
  * func_09C56F68_game_sub(obj).
  */
 
-void Unk089BDFD0::func_09CA2708_game_sub() {
+void Unk089BDFD0::vfunc_24() {
     switch (this->unk24) {
     case 0:
     case 11:

@@ -18,7 +18,7 @@ extern "C" {
 s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 void func_09AC8EE0(Unk09AC46B0 *o, s32 a1, s32 a2, s32 a3);
 
-void Unk089BB894::func_09D1A200_em33() {
+void Unk089BB894::vfunc_74() {
     s16 v;
     this->unk4B6 = 0;
     this->unk280 = 0;

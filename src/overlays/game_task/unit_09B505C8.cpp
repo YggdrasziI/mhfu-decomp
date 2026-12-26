@@ -18,7 +18,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 }
 
-void Unk089BCD40::func_09B505C8_game_task() {
+void Unk089BCD40::vfunc_F0() {
     Vec v;
 
     if (D_089CC438->unk1C % 60 == 0) {

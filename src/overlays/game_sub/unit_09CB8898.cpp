@@ -23,7 +23,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE138 *v);
 
-void Unk089BE138::func_09CB8898_game_sub() {
+void Unk089BE138::vfunc_1C() {
     this->unk64 = 0;
     this->unk66 = 0;
     this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, (this->unk48 & 4) != 0);

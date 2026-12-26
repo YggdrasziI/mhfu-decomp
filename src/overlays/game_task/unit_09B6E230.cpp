@@ -27,7 +27,7 @@ static inline void drop(Unk09C18FD0_50A0 **pn, s32 id, u8 keep) {
     }
 }
 
-void Unk089BD3A0::func_09B6E230_game_task(s32 arg1) {
+void Unk089BD3A0::vfunc_14(s32 arg1) {
     Unk09C18FD0_50A0 **pn = &this->unkF0.unk3C.unk0;
     s32 keep = (u8)arg1;
 

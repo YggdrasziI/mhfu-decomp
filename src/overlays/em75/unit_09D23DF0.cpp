@@ -61,7 +61,7 @@ static inline void set_pm(Unk09D19760_19030_0 *o) {
     }
 }
 
-void Unk089BF33C::func_09D23DF0_em75() {
+void Unk089BF33C::vfunc_20() {
     Vec pos;
     Vec ang;
     Vec spin;

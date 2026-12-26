@@ -157,7 +157,7 @@ static inline u16 conv_id(u16 id) {
 }
 
 
-void Unk089BCC44::func_09B3FFE8_game_task() {
+void Unk089BCC44::vfunc_7C() {
     Sub *q = (Sub *)&((Unk089BCC44 *)this)->unk790;
     s32 out;
     u8 saved;

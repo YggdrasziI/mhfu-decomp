@@ -66,7 +66,7 @@ static inline void set_pm(Unk089BEA24 *o) {
     }
 }
 
-void Unk089BEA24::func_09D2BE78_em17() {
+void Unk089BEA24::vfunc_1C() {
     f32 s;
 
     this->unk38 = 0;

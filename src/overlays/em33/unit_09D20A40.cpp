@@ -74,7 +74,7 @@ static inline void set_pm2(Unk09D19760_19030_0 *o) {
     }
 }
 
-void Unk089BEAFC::func_09D20A40_em33() {
+void Unk089BEAFC::vfunc_20() {
     Unk088CE05C *e;
     s32 i;
     char *q;

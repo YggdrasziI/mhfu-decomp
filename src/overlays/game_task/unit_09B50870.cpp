@@ -26,7 +26,7 @@ extern s32 func_09ACB888_game_task(Unk09AC46B0 *self, s32 n, s32 a, s32 b, s32 c
 
 #define PICK(a, b, c, d) func_0888553C(D_08A62D8C, a, b, c, d)
 
-void Unk089BCE3C::func_09B50870_game_task() {
+void Unk089BCE3C::vfunc_18() {
     Unk089BCE3C_790 *s = &this->unk790;
 
     if ((u8)func_08865BAC(this) == 1) {

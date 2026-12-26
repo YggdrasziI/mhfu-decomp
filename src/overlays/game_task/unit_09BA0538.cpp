@@ -14,7 +14,7 @@ extern s16 D_09C0BA58_game_task[];
 extern Unk09D19760 *D_09D19760;
 extern void func_09C33870(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
-void Unk089BDAF4::func_09BA0538_game_task() {
+void Unk089BDAF4::vfunc_24() {
     s16 i;
     s16 n;
     Unk089BDAF4_60 *q;

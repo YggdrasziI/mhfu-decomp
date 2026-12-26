@@ -31,7 +31,7 @@ u8 func_09B31D60_game_task(Unk09AC46B0 *);
 u8 func_09AD8588_game_task(Unk09AC46B0 *);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void Unk089BCC44::func_09B437A0_game_task() {
+void Unk089BCC44::vfunc_E4() {
     if (func_09B31FB0_game_task(this) == 1) {
         return;
     }

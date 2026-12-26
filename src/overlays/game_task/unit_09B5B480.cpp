@@ -11,6 +11,6 @@ extern "C" {
 }
 
 /* func_09B5B480_game_task: forwards to func_09AD0548_game_task (tail call). */
-void Unk089BCF38::func_09B5B480_game_task() {
-    this->func_09AD0548_game_task();
+void Unk089BCF38::vfunc_48() {
+    this->Unk09AC46B0::vfunc_48();
 }

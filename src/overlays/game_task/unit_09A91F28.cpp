@@ -59,7 +59,7 @@ extern void func_08860EC0(Unk08A62C58 *, Unk09A652A0 *);
 extern void func_08860C54(Unk08A62C58 *);
 extern void func_08861184(Unk08A62C58 *, s8);
 
-void Unk09A652A0::func_09A91F28_game_task() {
+void Unk09A652A0::vfunc_0C() {
     s32 *p;
 
     func_08860B24(D_08A62C58, this);

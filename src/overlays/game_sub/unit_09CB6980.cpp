@@ -32,7 +32,7 @@ u16 func_088900C4(Unk08A631A0 *, s32);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE110 *v);
 
-void Unk089BE110::func_09CB6980_game_sub() {
+void Unk089BE110::vfunc_1C() {
     this->unk2A = 0;
     this->unk2B = 0;
     this->unk38 = 0;

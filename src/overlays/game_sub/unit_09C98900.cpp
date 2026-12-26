@@ -53,7 +53,7 @@ extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
-void Unk089BDF58::func_09C98900_game_sub() {
+void Unk089BDF58::vfunc_1C() {
     Vec off;
     Mtx *m;
     Unk089BDF58_60 *r;

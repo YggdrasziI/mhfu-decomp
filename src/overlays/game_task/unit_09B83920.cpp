@@ -70,7 +70,7 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-void Unk089BD4B0::func_09B83920_game_task() {
+void Unk089BD4B0::vfunc_24() {
     if (++this->unkC2 > 9000) {
         if (this->unk76 == 0) {
             VObj *p = (VObj *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

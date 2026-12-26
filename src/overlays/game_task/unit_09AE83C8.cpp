@@ -47,8 +47,8 @@ static inline u16 cur_id(u16 id) {
     return base_id(id);
 }
 
-void Unk089BC26C::func_09AE83C8_game_task() {
-    this->func_09AD0548_game_task();
+void Unk089BC26C::vfunc_48() {
+    this->Unk09AC46B0::vfunc_48();
     if (this->unk1E8 == 8) {
         switch (cur_id(this->unk29A)) {
         case 0x92:

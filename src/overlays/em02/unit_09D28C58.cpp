@@ -12,19 +12,19 @@ typedef int s32;
 
 extern "C" {
 
-void Unk089BE7AC::func_09D28C58_em02() {
+void Unk089BE7AC::vfunc_2C() {
     this->vfunc_24();
 }
 
-void Unk089BE7AC::func_09D28C68_em02() {
+void Unk089BE7AC::vfunc_30() {
     this->vfunc_28();
 }
 
-void Unk089BE7AC::func_09D28C78_em02() {
+void Unk089BE7AC::vfunc_34() {
     this->vfunc_28();
 }
 
-void Unk089BE7AC::func_09D28C88_em02() {
+void Unk089BE7AC::vfunc_3C() {
     this->vfunc_28();
 }
 

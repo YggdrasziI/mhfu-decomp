@@ -24,7 +24,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 extern s16 D_09CF5C08_game_sub[];
 
-void Unk089BDFD0::func_09C9F0B8_game_sub() {
+void Unk089BDFD0::vfunc_20() {
     s16 lim;
 
     lim = D_09CF5C08_game_sub[this->unk24];

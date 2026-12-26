@@ -21,7 +21,7 @@ static inline u8 same_area(Unk089CC438 *g, u16 id) {
     return id == g->unk6AF0E;
 }
 
-void Unk089BF43C::func_09D4CFA8_em75(s32 arg1) {
+void Unk089BF43C::vfunc_14(s32 arg1) {
     char *p;
 
     if (same_area(D_089CC438, this->unk18)) {

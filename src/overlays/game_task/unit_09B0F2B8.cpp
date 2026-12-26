@@ -20,7 +20,7 @@ extern "C" {
 void func_09B0F188_game_task(Unk09AC46B0 *p);
 }
 
-void Unk089BC854::func_09B0F2B8_game_task() {
+void Unk089BC854::vfunc_74() {
     func_09B0F188_game_task(this);
     if (this->unk1E8 == 0x50) {
         if (this->unk492 == 0) {

@@ -13,7 +13,7 @@ extern Unk08A62C58 *D_08A62C58;
 extern void func_08860CB0(char *, Unk08A62C58 *, Unk089BB330 *, s32);
 }
 
-void Unk089BB330::func_09A74D78_game_task() {
+void Unk089BB330::vfunc_44() {
     char buf[4];
     s32 i;
     s32 j;

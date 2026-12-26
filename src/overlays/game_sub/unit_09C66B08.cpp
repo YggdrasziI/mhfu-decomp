@@ -12,7 +12,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C33870_game_sub(Unk09D19760 *, char *, s32);
 
-void Unk089BDC88::func_09C66B08_game_sub() {
+void Unk089BDC88::vfunc_24() {
     char *q = (char *)this + 0x70;
     s32 i;
 

@@ -10,6 +10,6 @@
 
 typedef unsigned char u8;
 
-u8 Unk089C244C::func_09D63210_stage063() {
+u8 Unk089C244C::vfunc_B4() {
     return this->vfunc_28()->unk40;
 }

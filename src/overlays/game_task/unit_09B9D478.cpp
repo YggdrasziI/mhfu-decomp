@@ -30,7 +30,7 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
     }
 }
 
-void Unk089BD9D4::func_09B9D478_game_task() {
+void Unk089BD9D4::vfunc_24() {
     Unk088CE05C *e = func_088DCEBC(D_09A4F0C4, this->unk15);
 
     switch (this->unkD) {

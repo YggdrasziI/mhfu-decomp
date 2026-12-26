@@ -25,14 +25,14 @@ extern Unk089BE370_34 D_09D636F8_stage097[];
 extern void func_088C3C54(Unk09A4F060 *, s32, s32, Unk089BE2B0_44 *, unsigned char, short, short, short, unsigned short, char *, Unk089BE2B0_48 *);
 extern void func_088C435C(Unk09A4F060 *, Unk089BE370_34 *);
 
-void Unk089C3D44::func_09D63118_stage097() {
+void Unk089C3D44::vfunc_24() {
     func_088C3C54(D_09A4F060, 1, 0x45, D_09D63690_stage097, 6, 0xB, 0x200, 0, 0, D_09D636F0_stage097, 0);
     func_088C3C54(D_09A4F060, 1, 0x42, D_09D636A0_stage097, 6, 6, 0, 0, 0x8CA0, 0, 0);
     func_088C3C54(D_09A4F060, 1, 0x42, D_09D636B0_stage097, 6, 7, 0, 0, 0x4650, 0, 0);
     func_088C3C54(D_09A4F060, 1, 0x42, D_09D636C0_stage097, 6, 8, 0, 0, 0x2EE0, 0, 0);
     func_088C3C54(D_09A4F060, 1, 0x42, D_09D636D0_stage097, 6, 9, 0, 0, 0x2328, 0, 0);
     func_088C435C(D_09A4F060, D_09D636F8_stage097);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

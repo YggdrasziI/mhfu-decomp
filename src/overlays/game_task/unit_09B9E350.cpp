@@ -51,7 +51,7 @@ static inline void set_pmf(char *o) {
     }
 }
 
-void Unk089BDA18::func_09B9E350_game_task() {
+void Unk089BDA18::vfunc_20() {
     this->func_09B9DB40_game_task();
     this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
     if (this->unk84 != 0) {

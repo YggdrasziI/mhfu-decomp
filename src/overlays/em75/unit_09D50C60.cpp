@@ -7,7 +7,7 @@
 extern "C" {
 
 
-void Unk089BF4C4::func_09D50C60_em75() {
+void Unk089BF4C4::vfunc_24() {
     switch (this->unkD) {
     case 1:
         this->func_09D50CD8_em75();

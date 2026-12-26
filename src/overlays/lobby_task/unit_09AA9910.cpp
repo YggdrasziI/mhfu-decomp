@@ -62,7 +62,7 @@ extern void func_08862800(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
-void Unk089BAF3C::func_09AA9910_lobby_task() {
+void Unk089BAF3C::vfunc_50() {
     Color col;
     Vec rot;
     Vec pos;

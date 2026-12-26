@@ -26,7 +26,7 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
     }
 }
 
-void Unk089BD908::func_09B9BF80_game_task() {
+void Unk089BD908::vfunc_24() {
     this->unk1D = 0x63;
     if (++this->unkC2 > this->unk8B) {
         this->unk1D = 0;

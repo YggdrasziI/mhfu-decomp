@@ -104,7 +104,7 @@ static inline void set_step(Unk089BD6A4 *o) {
     }
 }
 
-void Unk089BD6A4::func_09B8A1F8_game_task() {
+void Unk089BD6A4::vfunc_20() {
     if (this->unkD == 4 || this->unkD == 6) {
         this->func_09B67638_game_task(0);
     } else {

@@ -49,7 +49,7 @@ static inline f32 fsqrt(f32 x) {
     return r;
 }
 
-void Unk089C9040::func_09D63120_stage210() {
+void Unk089C9040::vfunc_20() {
     f32 dx, dz;
     f32 d;
     Vec best;
@@ -89,7 +89,7 @@ void Unk089C9040::func_09D63120_stage210() {
         }
         func_088C6BCC(D_09A4F060, a, b, 0, 0xC0, 0xA, &best, c);
     }
-    this->func_088CA558();
+    this->Unk09A4F060_0::vfunc_20();
 }
 
 }

@@ -30,7 +30,7 @@ static inline u8 frame_scaled(Unk09AC46B0 *p, f32 t) {
     return func_08864348(&p->unk80, 0, t);
 }
 
-void Unk089BE7F0::func_09D1AC70_em07() {
+void Unk089BE7F0::vfunc_80() {
     Unk089BE7F0_790 *s = &this->unk790;
 
     if (this->unk324 != s->unk8) {

@@ -12,7 +12,7 @@ extern "C" {
 void func_09AE3AA0_game_task(Unk089BC170 *arg0);
 }
 
-void Unk089BC170::func_09AE3A58_game_task() {
+void Unk089BC170::vfunc_80() {
     Unk089BC170_790 *p = &this->unk790;
 
     switch (p->unk10) {

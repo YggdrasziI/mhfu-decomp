@@ -86,7 +86,7 @@ static inline void set_next(Unk089BB3DC *o) {
     }
 }
 
-void Unk089BB3DC::func_09AAE118_game_task() {
+void Unk089BB3DC::vfunc_20() {
     Vec world;
     Vec rot1;
     Vec rot2;

@@ -38,7 +38,7 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     }
 }
 
-void Unk089CB48C::func_09D63118_stage259() {
+void Unk089CB48C::vfunc_24() {
     Vec v;
     s32 i;
     f32 z;
@@ -56,7 +56,7 @@ void Unk089CB48C::func_09D63118_stage259() {
         vec_set(&v, z, z, z, z);
         func_088C5764(D_09A4F060, 2, 8, &D_09D63970_stage259[i], &v);
     } while (++i < 5);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

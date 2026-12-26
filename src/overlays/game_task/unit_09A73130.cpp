@@ -49,7 +49,7 @@ static inline void vec_zero(Vec *dst) {
 
 #define KEY(k) func_08864348(k, &this->unk80, 0)
 
-void Unk089BB330::func_09A73130_game_task() {
+void Unk089BB330::vfunc_74() {
     Vec v;
     Unk089CC438 *g;
     f32 r;

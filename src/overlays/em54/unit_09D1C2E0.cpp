@@ -27,7 +27,7 @@ static inline void set_pmf(Unk089BEB90 *o) {
     }
 }
 
-void Unk089BEB90::func_09D1C2E0_em54() {
+void Unk089BEB90::vfunc_28() {
     Unk089BEB90_E0_20 *p = this->unkE0.unk20;
     s16 i;
     s16 n;

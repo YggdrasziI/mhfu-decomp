@@ -22,7 +22,7 @@ static inline u8 is_local(Unk09C18FD0_502C *o) {
     return o->unk18 == cur_id(D_089CC438);
 }
 
-void Unk089BD83C::func_09B92920_game_task(Unk09C18FD0_50A0 *arg1) {
+void Unk089BD83C::vfunc_10(Unk09C18FD0_50A0 *arg1) {
     if (is_local(this)) {
         if ((u32)(this->unkD - 0xF) < 2) {
             this->func_09B97EA8_game_task(arg1);

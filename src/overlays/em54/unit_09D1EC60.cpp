@@ -10,21 +10,21 @@
 
 #pragma exceptions off
 
-void Unk089BEC5C::func_09D1EC60_em54() {
+void Unk089BEC5C::vfunc_2C() {
     this->vfunc_24();
 }
 
-void Unk089BEC5C::func_09D1EC70_em54() {
+void Unk089BEC5C::vfunc_30() {
     this->vfunc_24();
 }
 
-void Unk089BEC5C::func_09D1EC80_em54() {
+void Unk089BEC5C::vfunc_34() {
     this->vfunc_24();
 }
 
-void Unk089BEC5C::func_09D1EC90_em54() {
+void Unk089BEC5C::vfunc_3C() {
     this->vfunc_24();
 }
 
-void Unk089BEC5C::func_09D1ECA0_em54() {
+void Unk089BEC5C::vfunc_40() {
 }

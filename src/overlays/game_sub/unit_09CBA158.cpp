@@ -58,7 +58,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BE188::func_09CBA158_game_sub(Unk09D19760_19BC0 *b) {
+void Unk089BE188::vfunc_10(Unk09D19760_19BC0 *b) {
     Mtx m;
     Vec rot;
     Vec scale;

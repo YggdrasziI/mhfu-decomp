@@ -91,7 +91,7 @@ extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
-void Unk089BE0C0::func_09CB1790_game_sub() {
+void Unk089BE0C0::vfunc_20() {
     Vec v;
     UnkObj_A *own;
 

@@ -18,7 +18,7 @@ extern void func_09AC8630(UnkObj_A *, s32, s32);
 extern void func_09D1E7F8_em07(Unk089BE7F0 *o);
 }
 
-void Unk089BE7F0::func_09D1A200_em07() {
+void Unk089BE7F0::vfunc_74() {
     Unk089BE7F0_790 *p = &this->unk790;
     s16 v;
 

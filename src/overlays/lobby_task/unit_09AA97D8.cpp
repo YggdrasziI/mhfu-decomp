@@ -8,7 +8,7 @@
 
 extern "C" {
 
-void Unk089BAF3C::func_09AA97D8_lobby_task() {
+void Unk089BAF3C::vfunc_3C() {
     this->Unk088CE05C::vfunc_3C();
 }
 

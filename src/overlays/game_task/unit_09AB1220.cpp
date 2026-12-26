@@ -27,7 +27,7 @@ static inline void set_pm7(Unk089BB47C *o) {
     }
 }
 
-void Unk089BB47C::func_09AB1220_game_task() {
+void Unk089BB47C::vfunc_20() {
     s32 flags = this->unk48;
 
     if ((bool)!(bool)(flags & 2) == false) {

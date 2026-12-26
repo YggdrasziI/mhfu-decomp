@@ -50,7 +50,7 @@ extern void func_09ABE460_lobby_task(f32, UnkObj_A *, s32);
 extern void func_09ABE560_lobby_task(f32, UnkObj_A *, s32);
 extern void func_09ABE6C8_lobby_task(f32, UnkObj_A *);
 
-void Unk089BB034::func_09AD4FA8_lobby_task() {
+void Unk089BB034::vfunc_18() {
     s32 m;
 
     if (func_08865BAC((UnkObj_A *)this) == 1) {

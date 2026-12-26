@@ -11,11 +11,11 @@
 struct Unk089BAE28 : public Unk088CE05C {
     Unk089BAE28(); /* func_088DCF3C */
     /* func_088DCF70 */ virtual ~Unk089BAE28();
-    /* table +0x0C */ void func_088DD26C();
-    /* table +0x10 */ void func_088DCFCC();
-    /* table +0x14 */ void func_088DD3A8();
-    /* table +0x38 */ void func_088DD3E4();
-    /* table +0x40 */ void func_088DD264();
+    /* func_088DD26C */ virtual void vfunc_0C();
+    /* func_088DCFCC */ virtual void vfunc_10();
+    /* func_088DD3A8 */ virtual void vfunc_14();
+    /* func_088DD3E4 */ virtual void vfunc_38();
+    /* func_088DD264 */ virtual void vfunc_40();
 };
 
 /* table D_089BAEFC */
@@ -30,11 +30,11 @@ struct Unk089BAEFC : public UnkObj_A {
     char pad485[0x3];
     /* 0x488 */ unsigned char unk488[4]; /* a color */
     char pad48C[0x4];
-    /* table +0x0C */ void func_09A664D0_edit_task();
-    /* table +0x10 */ void func_09A66398_edit_task();
-    /* table +0x14 */ void func_09A66490_edit_task();
-    /* table +0x24 */ void func_09A66A50_edit_task(int arg1, int arg2, int arg3);
-    /* table +0x38 */ void func_09A66888_edit_task();
+    /* func_09A664D0_edit_task */ virtual void vfunc_0C();
+    /* func_09A66398_edit_task */ virtual void vfunc_10();
+    /* func_09A66490_edit_task */ virtual void vfunc_14();
+    /* func_09A66A50_edit_task */ virtual void vfunc_24(int arg1, int arg2, int arg3);
+    /* func_09A66888_edit_task */ virtual void vfunc_38();
 };
 
 /* table D_089BAFB8 */
@@ -52,10 +52,10 @@ struct Unk089BAFB8 : public Unk088CE05C {
     /* 0x10FE */ unsigned char unk10FE;
     /* 0x10FF */ unsigned char unk10FF;
     /* 0x1100 */ float unk1100[4]; /* added to the position */
-    /* table +0x0C */ void func_09AB5790_lobby_task();
-    /* table +0x10 */ void func_09AB52B0_lobby_task();
-    /* table +0x14 */ void func_09AB5750_lobby_task();
-    /* table +0x38 */ void func_09AB70C8_lobby_task();
+    /* func_09AB5790_lobby_task */ virtual void vfunc_0C();
+    /* func_09AB52B0_lobby_task */ virtual void vfunc_10();
+    /* func_09AB5750_lobby_task */ virtual void vfunc_14();
+    /* func_09AB70C8_lobby_task */ virtual void vfunc_38();
 };
 
 /* table D_089BAF3C */
@@ -65,13 +65,13 @@ struct Unk089BAF3C : public Unk088CE05C {
     /* 0x10F0 */ char pad10F0[0x8];
     /* 0x10F8 */ int unk10F8;
     /* 0x10FC */ char pad10FC[0x24];
-    /* table +0x10 */ void func_09AA9310_lobby_task();
-    /* table +0x38 */ void func_09AA93C8_lobby_task();
-    /* table +0x3C */ void func_09AA97D8_lobby_task();
-    /* table +0x40 */ void func_09AA9370_lobby_task();
-    /* table +0x50 */ void func_09AA9910_lobby_task();
+    /* func_09AA9310_lobby_task */ virtual void vfunc_10();
+    /* func_09AA93C8_lobby_task */ virtual void vfunc_38();
+    /* func_09AA97D8_lobby_task */ virtual void vfunc_3C();
+    /* func_09AA9370_lobby_task */ virtual void vfunc_40();
+    /* func_09AA9910_lobby_task */ virtual void vfunc_50();
     /* table +0x6C */ void func_09AAED10_lobby_task(int a1, int a2, unsigned short a3);
-    /* table +0x74 */ void func_09AA9FE0_lobby_task();
+    /* func_09AA9FE0_lobby_task */ virtual void vfunc_74();
 };
 
 /* table D_089BB034 */
@@ -115,15 +115,15 @@ struct Unk089BB034 : public UnkObj_A {
     char pad502[0x4];
     /* 0x506 */ short unk506;
     char pad508[0x8];
-    /* table +0x0C */ void func_09AB83B0_lobby_task();
-    /* table +0x10 */ void func_09ABB558_lobby_task();
-    /* table +0x18 */ void func_09AD4FA8_lobby_task();
-    /* table +0x1C */ void func_09AD45B8_lobby_task();
+    /* func_09AB83B0_lobby_task */ virtual void vfunc_0C();
+    /* func_09ABB558_lobby_task */ virtual void vfunc_10();
+    /* func_09AD4FA8_lobby_task */ virtual void vfunc_18();
+    /* func_09AD45B8_lobby_task */ virtual void vfunc_1C();
     /* table +0x20 */ char *func_09ABCFD8_lobby_task(unsigned int arg1);
-    /* table +0x24 */ void func_09ABD960_lobby_task(int id, int data, int slot);
-    /* table +0x28 */ void func_09ABDA18_lobby_task(int id, int data, int slot, float frame);
-    /* table +0x34 */ void func_09ABDB70_lobby_task(float *a, float *b);
-    /* table +0x38 */ void func_09ABB600_lobby_task();
+    /* func_09ABD960_lobby_task */ virtual void vfunc_24(int id, int data, int slot);
+    /* func_09ABDA18_lobby_task */ virtual void vfunc_28(int id, int data, int slot, float frame);
+    /* func_09ABDB70_lobby_task */ virtual void vfunc_34(float *a, float *b);
+    /* func_09ABB600_lobby_task */ virtual void vfunc_38();
 };
 
 /* table D_089BAB98 */

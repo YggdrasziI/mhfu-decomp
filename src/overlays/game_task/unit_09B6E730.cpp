@@ -203,7 +203,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void Unk089BD3A0::func_09B6E730_game_task() {
+void Unk089BD3A0::vfunc_2C() {
     Mtx inv;
     Vec t;
     Vec d;

@@ -292,7 +292,7 @@ static inline UnkObj_A_70 *get_b2(Unk09D19760 *g, s32 i) {
     this->unk14 = 0; \
     set_pm(this, &Unk09C18FD0_502C::vfunc_28)
 
-void Unk089BD83C::func_09B948F0_game_task() {
+void Unk089BD83C::vfunc_24() {
     Vec v;
     Vec hit;
     Vec w1;

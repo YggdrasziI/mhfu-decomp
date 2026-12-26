@@ -70,7 +70,7 @@ static inline void set_mat(Unk089BB034 *arg0, Mat *m, s32 i, s32 j) {
     }
 }
 
-void Unk089BB034::func_09AB83B0_lobby_task() {
+void Unk089BB034::vfunc_0C() {
     s32 i;
     u8 *ids;
     s32 j;

@@ -132,7 +132,8 @@ static inline void setup(Unk09AC46B0 *p, u16 k) {
         }
     }
 
-void Unk089BECA0::func_09D2B328_em54() {
+/* func_09D2B328_em54 */
+void Unk089BECA0::vfunc_7C() {
     Unk089BECA0_790 *q = &this->unk790;
     s32 out;
     s32 k;

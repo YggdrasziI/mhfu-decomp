@@ -14,7 +14,7 @@ typedef unsigned char u8;
 
 extern "C" {
 
-void Unk089BDFD0::func_09C9C018_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BDFD0::vfunc_10(Unk09D19760_19BC0 *arg1) {
     u8 kind = this->unk24;
 
     switch (kind) {

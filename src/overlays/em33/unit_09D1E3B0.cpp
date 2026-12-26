@@ -64,7 +64,7 @@ static inline void copy3x3(f32 *dst, Mtx *src) {
     *(Vec3 *)(dst + 8) = *(Vec3 *)&src->m[8];
 }
 
-void Unk089BB894::func_09D1E3B0_em33() {
+void Unk089BB894::vfunc_84() {
     Mtx tmp;
     UnkObj_A_80_110 *p;
     f32 *dst;

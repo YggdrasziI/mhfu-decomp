@@ -23,7 +23,7 @@ void func_09B51D70_game_task(Unk09AC46B0 *o);
 void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 }
 
-void Unk089BCE3C::func_09B51FF0_game_task() {
+void Unk089BCE3C::vfunc_74() {
     func_09B51D70_game_task(this);
     if (this->unk1E8 == 0x4F) {
         if (this->unk492 == 0) {

@@ -64,7 +64,7 @@ static inline void rot_y(Mtx *m, float ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BC26C::func_09AE6678_game_task() {
+void Unk089BC26C::vfunc_84() {
     UnkObj_A_80_110 *p = this->unk80.unk110[0];
 
     func_088606D0(&p[37], 1.0f, 1.0f, 1.0f);

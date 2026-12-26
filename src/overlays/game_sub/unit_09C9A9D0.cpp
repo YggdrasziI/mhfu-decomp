@@ -21,7 +21,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern u8 D_09CF3480_game_sub[];
 
-void Unk089BDFA8::func_09C9A9D0_game_sub() {
+void Unk089BDFA8::vfunc_14() {
     Unk089BDFA8_60 *s;
     s32 i;
     Unk09D19760_19BC0 *o;

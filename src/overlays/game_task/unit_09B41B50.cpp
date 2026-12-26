@@ -18,7 +18,7 @@ extern void func_09B47E70_game_task(Unk089BCC44 *p);
 extern void func_09B4B0B8_game_task(Unk089BCC44 *p);
 }
 
-void Unk089BCC44::func_09B41B50_game_task() {
+void Unk089BCC44::vfunc_18() {
     Unk089BCC44_790 *s = &this->unk790;
 
     if (this->unk324 != s->unk44) {

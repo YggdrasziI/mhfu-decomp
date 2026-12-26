@@ -30,7 +30,7 @@ extern void func_09CB66F8(void);
 extern void func_088C4E8C(Unk09A4F060 *, Unk089BE4D0_34 *);
 extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, u8, short, s32);
 
-void Unk089C2680::func_09D63118_stage066() {
+void Unk089C2680::vfunc_24() {
     u8 flag = 1;
 
     if (func_09A794C8(D_09A0FDC4) == 1 && D_09A0FDC4->unk74 == 1) {
@@ -46,7 +46,7 @@ void Unk089C2680::func_09D63118_stage066() {
     func_088C4E8C(D_09A4F060, D_09D63680_stage066);
     func_088C4E8C(D_09A4F060, D_09D636B0_stage066);
     func_088C493C(D_09A4F060, 0x85, D_09D63C80, 0, 0x80, 0, 0x10, 1);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

@@ -5,5 +5,6 @@
 
 #include "unk_classes.h"
 
-void Unk089BAE28::func_088DD264() {
+/* func_088DD264 */
+void Unk089BAE28::vfunc_40() {
 }

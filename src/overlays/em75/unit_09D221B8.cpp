@@ -68,7 +68,7 @@ static inline void set_pm(Unk089BF2C4 *o) {
     }
 }
 
-void Unk089BF2C4::func_09D221B8_em75() {
+void Unk089BF2C4::vfunc_20() {
     Vec q[3];
     Vec r[2];
     UnkObj_A *owner;

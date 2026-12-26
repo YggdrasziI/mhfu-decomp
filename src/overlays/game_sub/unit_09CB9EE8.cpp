@@ -27,7 +27,7 @@ extern "C" {
 extern Unk09D1A060 *D_09D1A060_game_sub;
 extern f32 func_09C3DA00_game_sub(Unk09D1A060 *a, f32 *p);
 
-void Unk089BE188::func_09CB9EE8_game_sub() {
+void Unk089BE188::vfunc_20() {
     Unk089BE188_60 *e;
     s16 i;
     s16 done;

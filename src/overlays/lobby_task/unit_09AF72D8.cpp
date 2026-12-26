@@ -48,7 +48,7 @@ static inline void set_pm1(Unk089BB114 *o) {
     }
 }
 
-void Unk089BB114::func_09AF72D8_lobby_task() {
+void Unk089BB114::vfunc_20() {
     if (D_09CFBBF0->unk5 != 2) {
         set_pm0(this);
         this->unk48 &= ~0x10;

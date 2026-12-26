@@ -90,7 +90,7 @@ static inline int is_flag(Unk09AC46B0 *p) {
     return (p->unk638 & 0x20) ? 1 : 0;
 }
 
-void Unk089BB5A0::func_09D2CBE0_em82() {
+void Unk089BB5A0::vfunc_84() {
     Unk089BB5A0_790 *w = &this->unk790;
     f32 m[16] __attribute__((aligned(16)));
     UnkObj_A_80_110 *node;

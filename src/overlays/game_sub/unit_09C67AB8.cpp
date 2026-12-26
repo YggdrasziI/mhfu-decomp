@@ -24,7 +24,7 @@ u16 func_088900C4(Unk08A631A0 *, s32);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDCB0 *v);
 
-void Unk089BDCB0::func_09C67AB8_game_sub() {
+void Unk089BDCB0::vfunc_1C() {
     s16 n;
     Unk089BDCB0_60 *e;
     s16 i;

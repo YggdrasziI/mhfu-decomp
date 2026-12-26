@@ -37,7 +37,7 @@ void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
 void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
-void Unk089BDCB0::func_09C67DE8_game_sub() {
+void Unk089BDCB0::vfunc_20() {
     s16 step;
     u16 lim;
     Unk089BDCB0_60 *e;

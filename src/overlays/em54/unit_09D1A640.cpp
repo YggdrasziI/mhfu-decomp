@@ -136,7 +136,7 @@ static inline u16 to_ang(f32 a) {
     return (u16)(s32)(0.5f + 65536.0f * a / 360.0f);
 }
 
-void Unk089BEB90::func_09D1A640_em54() {
+void Unk089BEB90::vfunc_20() {
     Vec off;
     char *o;
     Sub *sub;

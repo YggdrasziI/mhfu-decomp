@@ -13,9 +13,9 @@ extern Unk09A4F060 *D_09A4F060;
 
 extern void func_088C4ABC(Unk09A4F060 *, unsigned char);
 
-void Unk089C04B8::func_09D63118_stage020() {
+void Unk089C04B8::vfunc_24() {
     func_088C4ABC(D_09A4F060, 0);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

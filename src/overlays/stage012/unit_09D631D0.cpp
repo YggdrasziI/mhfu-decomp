@@ -4,6 +4,6 @@
  */
 #include "unk_areas.h"
 
-unsigned char Unk089BFED8::func_09D631D0_stage012() {
+unsigned char Unk089BFED8::vfunc_A0() {
     return 1;
 }

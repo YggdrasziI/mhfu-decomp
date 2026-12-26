@@ -178,7 +178,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void Unk089BDD00::func_09C69BF8_game_sub() {
+void Unk089BDD00::vfunc_1C() {
     F3 pm;
     Vec src;
     Vec dst;

@@ -88,7 +88,7 @@ static inline u16 slot_id2(Unk09A4F0D0 *t, s32 i) {
 }
 static inline bool same(u16 a, u16 b) { return a == b; }
 
-void Unk09A652A0::func_09A66098_game_task() {
+void Unk09A652A0::vfunc_38() {
     u16 id;
 
     if (this->unk29A != D_089CC438->unk6AF0E) {

@@ -12,6 +12,6 @@ extern void func_09B07060_game_task(Unk09AC46B0 *a0);
 }
 
 /* func_09B07310_game_task (game_task.ovl, ULES01213): tail call. */
-void Unk089BC65C::func_09B07310_game_task() {
+void Unk089BC65C::vfunc_78() {
     func_09B07060_game_task(this);
 }

@@ -4,5 +4,5 @@
  */
 #include "unk_areas.h"
 
-void Unk089C9040::func_09D63118_stage210() {
+void Unk089C9040::vfunc_1C() {
 }

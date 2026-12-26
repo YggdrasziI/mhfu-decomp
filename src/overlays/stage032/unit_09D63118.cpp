@@ -16,13 +16,13 @@ extern char D_09D63580_stage032[];
 extern void func_088C3640(Unk09A4F060 *, s32, Unk089BE1F0_34 *);
 extern void func_088C3F18(Unk09A4F060 *, char *);
 
-void Unk089C0D88::func_09D63118_stage032() {
+void Unk089C0D88::vfunc_24() {
     func_088C3640(D_09A4F060, 0, D_09D63560_stage032);
     func_088C3F18(D_09A4F060, D_09D63580_stage032);
     func_088C3F18(D_09A4F060, D_09D63580_stage032);
     func_088C3F18(D_09A4F060, D_09D63580_stage032);
     func_088C3F18(D_09A4F060, D_09D63580_stage032);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

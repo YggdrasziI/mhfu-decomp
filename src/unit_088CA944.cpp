@@ -14,7 +14,8 @@ extern "C" {
 extern Unk08A62D8C *D_08A62D8C;
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 
-void Unk09A4F060_0::func_088CA944() {
+/* func_088CA944 */
+void Unk09A4F060_0::vfunc_18() {
     s32 var_s1;
     Unk09A4F060_0_34 *var_s0;
 

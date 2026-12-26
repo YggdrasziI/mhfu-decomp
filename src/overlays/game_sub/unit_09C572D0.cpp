@@ -95,7 +95,7 @@ static inline void rot_z(float *m, float ang) {
     }
 }
 
-void Unk089BDB70::func_09C572D0_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BDB70::vfunc_10(Unk09D19760_19BC0 *arg1) {
     float m[16] __attribute__((aligned(16)));
     Unk089BDB70_60 *e;
     s32 k;

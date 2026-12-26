@@ -80,7 +80,7 @@ static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
     m->m[10] = z;
 }
 
-void Unk089BD548::func_09B856F0_game_task(Unk09C18FD0_50A0 *p) {
+void Unk089BD548::vfunc_10(Unk09C18FD0_50A0 *p) {
     Mtx m;
     Vec s;
     Unk09A4F060_0 *q;

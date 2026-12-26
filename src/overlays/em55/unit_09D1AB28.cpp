@@ -22,7 +22,7 @@ void Unk089BEE08::func_09D1AB28_em55(s32 arg1) {
     Unk089BEE08_790 *p = &this->unk790;
     char buf[16];
 
-    this->func_09AD0548_game_task();
+    this->Unk09AC46B0::vfunc_48();
     p->unk0 = 0;
     if (p->unk23 != -1) {
         func_0886CE90(D_08A62C7C, p->unk23, this->unk29A);

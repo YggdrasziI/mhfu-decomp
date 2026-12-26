@@ -46,7 +46,7 @@ static inline void set_pmf(Unk09D19760_19030_0 *o) {
     }
 }
 
-void Unk089BEAD4::func_09D1FFC8_em33() {
+void Unk089BEAD4::vfunc_1C() {
     Unk09D19760_19030_0 *o = this;
     char *p;
     f32 s;

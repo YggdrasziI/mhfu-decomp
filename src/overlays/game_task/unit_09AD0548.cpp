@@ -11,7 +11,7 @@ typedef signed char s8;
 extern "C" void func_09AD0A38_game_task(Unk09AC46B0 *p);
 extern "C" void func_09AD0B88_game_task(Unk09AC46B0 *p);
 
-void Unk09AC46B0::func_09AD0548_game_task() {
+void Unk09AC46B0::vfunc_48() {
     Unk09AC46B0 *obj = this;
 
     this->unk534 = -1;

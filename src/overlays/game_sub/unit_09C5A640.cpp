@@ -45,7 +45,7 @@ extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, int);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
-void Unk089BDBC0::func_09C5A640_game_sub() {
+void Unk089BDBC0::vfunc_1C() {
     Vec v;
     Unk09D19760_19BC0 *r;
     UnkObj_A_80_110 *node;

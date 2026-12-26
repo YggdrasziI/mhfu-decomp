@@ -38,7 +38,7 @@ extern Vec D_09D63B80_stage005[];
 extern Vec D_09D63B90_stage005[];
 extern Vec D_09D63BA0_stage005[];
 
-void Unk089BF9B4::func_09D63118_stage005() {
+void Unk089BF9B4::vfunc_24() {
     Vec v;
 
     vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -48,7 +48,7 @@ void Unk089BF9B4::func_09D63118_stage005() {
     func_088C493C(D_09A4F060, 0, D_09D63B80_stage005, 0x200, 0, 0, 2, 1);
     func_088C493C(D_09A4F060, 8, D_09D63B90_stage005, 0, 0, 0, 3, 1);
     func_088C493C(D_09A4F060, 0, D_09D63BA0_stage005, 0, 0x100, 0, 4, 1);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

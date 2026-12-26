@@ -9,7 +9,8 @@
 
 extern "C" {
 
-void Unk089BAE28::func_088DD3A8() {
+/* func_088DD3A8 */
+void Unk089BAE28::vfunc_14() {
     if (this->unk3FC) {
         (this->*this->unk3FC)();
     }

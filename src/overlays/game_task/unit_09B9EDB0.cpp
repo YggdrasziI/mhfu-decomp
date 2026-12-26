@@ -18,7 +18,7 @@ extern "C" {
 
 
 
-void Unk089BDAB0::func_09B9EDB0_game_task() {
+void Unk089BDAB0::vfunc_24() {
     char *p;
 
     switch (this->unkD) {

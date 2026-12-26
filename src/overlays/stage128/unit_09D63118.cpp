@@ -15,10 +15,10 @@ extern Vec D_09D63A10_stage128[];
 
 extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
 
-void Unk089C5408::func_09D63118_stage128() {
+void Unk089C5408::vfunc_24() {
     func_088C493C(D_09A4F060, 2, D_09D63A00_stage128, 0x400, 0, 0, 0xA, 0);
     func_088C493C(D_09A4F060, 0, D_09D63A10_stage128, 0x400, 0, 0, 0xB, 0);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

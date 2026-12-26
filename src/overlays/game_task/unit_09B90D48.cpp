@@ -315,7 +315,7 @@ SET_PM(4)
 SET_PM(5)
 SET_PM(6)
 
-void Unk089BD7F8::func_09B90D48_game_task() {
+void Unk089BD7F8::vfunc_24() {
     Vec d;
     Vec t;
     Vec tmp;

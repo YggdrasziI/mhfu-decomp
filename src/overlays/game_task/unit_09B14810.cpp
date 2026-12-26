@@ -28,7 +28,7 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 u8 func_09AD8588_game_task(Unk09AC46B0 *);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void Unk089BC854::func_09B14810_game_task() {
+void Unk089BC854::vfunc_E4() {
     this->unk4B6 = 10;
     this->unk4C4 = D_09BB89B0_game_task[this->unk1E8].unk154;
     func_09C97120(this, 2, 8, 20.0f, 1.0f, this->unk4C4);

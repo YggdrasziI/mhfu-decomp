@@ -45,7 +45,7 @@ static inline void set_pmf(Unk09D19760_19030_0 *o) {
 }
 
 #pragma optimize_for_size off
-void Unk089BEB68::func_09D2F700_em40() {
+void Unk089BEB68::vfunc_1C() {
     Unk09D19760_19030_0 *o = this;
     char *p;
     f32 s;

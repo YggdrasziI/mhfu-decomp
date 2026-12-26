@@ -68,7 +68,7 @@ static inline s32 in_range(Unk09A652A0 *arg0, float a, float b) {
     return r;
 }
 
-void Unk09A652A0::func_09A97138_game_task() {
+void Unk09A652A0::vfunc_50() {
     VecC rot;
     VecC pos;
     VecC scale;

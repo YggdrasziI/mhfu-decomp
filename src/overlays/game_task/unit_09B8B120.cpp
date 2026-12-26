@@ -8,19 +8,22 @@
 
 extern "C" {
 
-void Unk089BD6A4::func_09B8B120_game_task() {
+void Unk089BD6A4::vfunc_30() {
     this->vfunc_28();
 }
 
-void Unk089BD6A4::func_09B8B130_game_task() {
+/* func_09B8B130_game_task */
+void Unk089BD6A4::vfunc_34() {
     this->vfunc_28();
 }
 
-void Unk089BD6A4::func_09B8B140_game_task() {
+/* func_09B8B140_game_task */
+void Unk089BD6A4::vfunc_3C() {
     this->vfunc_28();
 }
 
-void Unk089BD6A4::func_09B8B150_game_task() {
+/* func_09B8B150_game_task */
+void Unk089BD6A4::vfunc_38() {
     this->func_09B672F8_game_task();
 }
 

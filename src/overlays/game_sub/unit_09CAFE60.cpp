@@ -16,7 +16,7 @@ typedef short s16;
 
 extern "C" {
 
-void Unk089BE070::func_09CAFE60_game_sub() {
+void Unk089BE070::vfunc_18() {
     this->func_09C56ED8_game_sub();
     *(s16 *)&this->unk90 = 0;
     *(s16 *)&this->unk60 = 0;

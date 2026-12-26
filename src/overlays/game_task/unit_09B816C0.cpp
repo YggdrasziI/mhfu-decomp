@@ -46,7 +46,7 @@ static inline void set_pmf(char *o) {
     }
 }
 
-void Unk089BD46C::func_09B816C0_game_task() {
+void Unk089BD46C::vfunc_20() {
     char *o = (char *)this;
 
     func_09B814A0_game_task(o);

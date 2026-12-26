@@ -103,7 +103,8 @@ static inline s32 flag_20(Unk09AC46B0 *p) {
     return (p->unk638 & 0x20) != 0;
 }
 
-void Unk089BCB48::func_09B1D700_game_task() {
+/* func_09B1D700_game_task */
+void Unk089BCB48::vfunc_84() {
     float m[16] __attribute__((aligned(16)));
     UnkObj_A_80_110 *s;
     UnkObj_A_80_110 *q;

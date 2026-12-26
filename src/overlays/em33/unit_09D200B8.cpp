@@ -66,7 +66,7 @@ static inline void set_step(Unk09D19760_19030_0 *o) {
 
 #pragma optimize_for_size off
 
-void Unk089BEAD4::func_09D200B8_em33() {
+void Unk089BEAD4::vfunc_20() {
     Vec v;
 
     if (this->unk38 % 14 == 0) {

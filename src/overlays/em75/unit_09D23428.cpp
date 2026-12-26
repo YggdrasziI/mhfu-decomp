@@ -51,7 +51,7 @@ static inline void set_pm_run(Unk089BF314 *o) {
     }
 }
 
-void Unk089BF314::func_09D23428_em75() {
+void Unk089BF314::vfunc_1C() {
     switch (this->unk24) {
     case 0:
         this->unk68 = 0.0f;

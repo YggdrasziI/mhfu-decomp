@@ -72,7 +72,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     }
 }
 
-void Unk089BDE68::func_09C89A90_game_sub(Unk09D19760_19BC0 *a1) {
+void Unk089BDE68::vfunc_10(Unk09D19760_19BC0 *a1) {
     Mtx m;
     Vec scale;
     f32 ax;

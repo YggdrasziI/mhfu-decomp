@@ -3,7 +3,7 @@
  */
 #include "unk_lists.h"
 
-void Unk089BF43C::func_09D4ED10_em75() {
+void Unk089BF43C::vfunc_2C() {
     switch (this->unkD) {
     case 3:
         this->unk1D = 0;

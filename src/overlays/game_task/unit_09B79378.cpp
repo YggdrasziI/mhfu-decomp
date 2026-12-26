@@ -458,7 +458,7 @@ static inline void play_splash(Vec *p, s32 c) {
     h = this->unk40.y - 100.0f; \
     this->unk113++
 
-void Unk089BD428::func_09B79378_game_task() {
+void Unk089BD428::vfunc_24() {
     f32 h;
     Vec v;
     Vec q;

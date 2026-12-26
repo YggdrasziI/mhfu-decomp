@@ -13,7 +13,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09D1B770_em40(Unk089BB798 *);
 }
 
-void Unk089BB798::func_09D1ACF0_em40() {
+void Unk089BB798::vfunc_78() {
     func_09D1B770_em40(this);
     if (D_089CC438->unk6AF10 == 9) {
         this->unk29A = 0x5A;

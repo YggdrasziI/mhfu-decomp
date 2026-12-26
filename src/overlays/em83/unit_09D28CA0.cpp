@@ -20,7 +20,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_09C60E48(UnkObj_A *, s32, u8, Vec *, f32);
 }
 
-void Unk089BB4A4::func_09D28CA0_em83() {
+void Unk089BB4A4::vfunc_F0() {
     Vec v;
 
     if (D_089CC438->unk1C % 60 == 0) {

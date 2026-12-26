@@ -201,7 +201,7 @@ static inline void set_pm6(Unk089BE048 *o) {
     }
 }
 
-void Unk089BE048::func_09CA9170_game_sub() {
+void Unk089BE048::vfunc_1C() {
     Vec vC0;
     Vec vB0;
     Vec v80[3];

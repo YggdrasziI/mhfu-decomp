@@ -19,7 +19,7 @@ extern "C" {
 extern void func_09D21B58_em58(Unk09AC46B0 *self);
 }
 
-void Unk089BEF04::func_09D20FC0_em58() {
+void Unk089BEF04::vfunc_18() {
     Unk089BEF04_790 *sub = &this->unk790;
 
     if (this->unk324 != sub->unk8) {

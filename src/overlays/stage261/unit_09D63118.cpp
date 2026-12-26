@@ -20,13 +20,13 @@ static inline void vec_zero(Vec *dst) {
     }
 }
 
-void Unk089CB604::func_09D63118_stage261() {
+void Unk089CB604::vfunc_24() {
     Vec v;
 
     vec_zero(&v);
     func_088C493C(D_09A4F060, 1, &v, 0x200, 0, 0, 0x11, 0);
     func_088C493C(D_09A4F060, 0x11, &v, 0, 0, 0, 3, 1);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

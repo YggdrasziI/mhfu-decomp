@@ -19,7 +19,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 D_09CF3480_game_sub[];
 extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
-void Unk089BDFA8::func_09C9B9F0_game_sub() {
+void Unk089BDFA8::vfunc_24() {
     Unk089BDFA8_60 *e;
     u8 i;
 

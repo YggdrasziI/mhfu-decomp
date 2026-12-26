@@ -21,7 +21,7 @@ extern void func_088C4F84(Unk09A4F060 *, Unk089BE4F0_34 *);
 extern void func_088C507C(Unk09A4F060 *, Unk089BE510_34 *);
 extern void func_088C6454(Unk09A4F060 *);
 
-void Unk089C8C94::func_09D63118_stage205() {
+void Unk089C8C94::vfunc_24() {
     s32 i;
 
     func_088C3640(D_09A4F060, 0, D_09D63570_stage205);
@@ -34,7 +34,7 @@ void Unk089C8C94::func_09D63118_stage205() {
     func_088C507C(D_09A4F060, D_09D63670_stage205);
     func_088C507C(D_09A4F060, D_09D63670_stage205);
     func_088C6454(D_09A4F060);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

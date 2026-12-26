@@ -24,7 +24,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
-void Unk089BDF08::func_09C94BF0_game_sub() {
+void Unk089BDF08::vfunc_1C() {
     this->unk29 = 0;
     if ((this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0)) == 0) {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;

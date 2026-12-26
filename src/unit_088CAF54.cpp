@@ -12,7 +12,8 @@ extern "C" {
 extern void func_088CB364(Unk09A4F060_0 *);
 
 /* Resets the corners of the two rectangles at 0x3E4, sets bit 1 of the flags at 4, then selects the virtual function 0x50. */
-void Unk09A4F060_0::func_088CAF54() {
+/* func_088CAF54 */
+void Unk09A4F060_0::vfunc_4C() {
     void (Unk09A4F060_0::*f)();
 
     this->unk3E4[2].unk4 = 0;

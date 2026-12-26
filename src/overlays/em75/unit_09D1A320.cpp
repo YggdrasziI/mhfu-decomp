@@ -85,7 +85,7 @@ static inline void set_pm(Unk089BF1D4 *o) {
     }
 }
 
-void Unk089BF1D4::func_09D1A320_em75() {
+void Unk089BF1D4::vfunc_1C() {
     Vec at;
     Vec off;
     Vec scl;

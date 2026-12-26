@@ -15,7 +15,7 @@ typedef unsigned char u8;
 
 extern "C" {
 
-void Unk089BB990::func_09D288B8_em21() {
+void Unk089BB990::vfunc_EC() {
     if (this->unk280 == 0) {
         this->vfunc_88(0, 7, 4);
     }

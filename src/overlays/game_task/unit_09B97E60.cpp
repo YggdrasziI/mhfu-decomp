@@ -10,21 +10,21 @@
 
 #pragma exceptions off
 
-void Unk089BD83C::func_09B97E60_game_task() {
+void Unk089BD83C::vfunc_2C() {
     this->vfunc_24();
 }
 
-void Unk089BD83C::func_09B97E70_game_task() {
+void Unk089BD83C::vfunc_30() {
     this->vfunc_28();
 }
 
-void Unk089BD83C::func_09B97E80_game_task() {
+void Unk089BD83C::vfunc_34() {
     this->vfunc_28();
 }
 
-void Unk089BD83C::func_09B97E90_game_task() {
+void Unk089BD83C::vfunc_3C() {
     this->vfunc_28();
 }
 
-void Unk089BD83C::func_09B97EA0_game_task() {
+void Unk089BD83C::vfunc_40() {
 }

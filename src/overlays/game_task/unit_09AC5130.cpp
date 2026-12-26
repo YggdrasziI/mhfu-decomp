@@ -12,7 +12,7 @@ extern "C" {
 extern UnkRec1D0_A D_09BB89B0_game_task[];
 }
 
-void Unk09AC46B0::func_09AC5130_game_task(float *a1, float *a2) {
+void Unk09AC46B0::vfunc_34(float *a1, float *a2) {
     *a1 = this->unk220.x * D_09BB89B0_game_task[this->unk1E8].unk40[1];
     *a2 = this->unk220.z * D_09BB89B0_game_task[this->unk1E8].unk40[2];
 }

@@ -47,7 +47,7 @@ u16 func_088900C4(Unk08A631A0 *, s32);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE020 *v);
 
-void Unk089BE020::func_09CA79F0_game_sub() {
+void Unk089BE020::vfunc_1C() {
     static Vec ofs = {0.0f, 160.0f, 0.0f, 0.0f};
 
     this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);

@@ -233,7 +233,7 @@ static inline void say(UnkObj_A *w, s32 n, Vec *pos) {
     func_09ACB3E0(w, n, D_089AA1C8[w->unk1E8], func_08866284(w), 0, pos, D_089AB79C[w->unk1E8]);
 }
 
-void Unk089BF43C::func_09D4D7A0_em75() {
+void Unk089BF43C::vfunc_24() {
     f32 ground;
     Vec eff;
     Vec off;

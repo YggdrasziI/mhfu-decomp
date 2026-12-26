@@ -21,7 +21,7 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Vec D_09BDA8D0_game_task;
 }
 
-void Unk089BC65C::func_09B0E298_game_task() {
+void Unk089BC65C::vfunc_80() {
     switch (this->unk324) {
     case 0x3EB:
         if (func_08864348(&this->unk80, 0, 18.0f)) {

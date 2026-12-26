@@ -7,7 +7,7 @@
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-void Unk089BED9C::func_09D342F0_em54() {
+void Unk089BED9C::vfunc_1C() {
     this->vfunc_20();
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;

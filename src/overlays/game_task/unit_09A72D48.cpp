@@ -33,7 +33,7 @@ extern s16 func_09A730E0_game_task(Unk089BB330 *);
 extern void func_08860C54(Unk08A62C58 *);
 extern void func_08861184(Unk08A62C58 *, s8);
 
-void Unk089BB330::func_09A72D48_game_task() {
+void Unk089BB330::vfunc_0C() {
     s32 *p;
 
     if (this->unk13C9 == 0) {

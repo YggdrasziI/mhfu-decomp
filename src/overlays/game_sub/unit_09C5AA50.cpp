@@ -34,7 +34,7 @@ static inline void vec_xform(Vec *src, Vec *dst, Mtx *m) {
     }
 }
 
-void Unk089BDBC0::func_09C5AA50_game_sub() {
+void Unk089BDBC0::vfunc_20() {
     s16 limit;
     s32 t;
     Vec v;

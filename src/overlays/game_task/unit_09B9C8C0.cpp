@@ -25,7 +25,7 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
     }
 }
 
-void Unk089BD94C::func_09B9C8C0_game_task() {
+void Unk089BD94C::vfunc_2C() {
     Unk09C18FD0_502C *o = this;
 
     set_pmf(o);

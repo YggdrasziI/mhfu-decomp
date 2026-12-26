@@ -44,7 +44,7 @@ static inline void h2(Unk089C17D0 *o, u8 *p) {
     }
 }
 
-void Unk089C17D0::func_09D63118_stage046() {
+void Unk089C17D0::vfunc_24() {
     s32 i;
     s32 j;
     Unk089BE510_34 *t;
@@ -71,7 +71,7 @@ void Unk089C17D0::func_09D63118_stage046() {
     if (p->unk6 & 1) {
         func_088C547C(D_09A4F060, D_09D64C20_stage046);
     }
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

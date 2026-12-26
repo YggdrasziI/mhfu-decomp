@@ -45,7 +45,7 @@ extern char *func_08865F68(UnkObj_A *arg0, s16 arg1);
 extern void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
 extern f32 func_09C3DA00_game_sub(Unk09D1A060 *, Vec *);
 
-void Unk089BDB98::func_09C58800_game_sub() {
+void Unk089BDB98::vfunc_20() {
     s32 i;
     char *owner;
     s32 j;

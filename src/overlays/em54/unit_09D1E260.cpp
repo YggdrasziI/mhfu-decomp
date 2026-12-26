@@ -127,7 +127,7 @@ static inline void set_step(Unk09C18FD0_502C *o) {
     }
 }
 
-void Unk089BEC5C::func_09D1E260_em54() {
+void Unk089BEC5C::vfunc_20() {
     Vec v;
     Mtx m;
     UnkObj_A *owner;

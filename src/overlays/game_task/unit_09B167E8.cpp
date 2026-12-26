@@ -13,6 +13,6 @@
 extern "C" {
 }
 
-void Unk089BC950::func_09B167E8_game_task() {
-    this->func_09AD0548_game_task();
+void Unk089BC950::vfunc_48() {
+    this->Unk09AC46B0::vfunc_48();
 }

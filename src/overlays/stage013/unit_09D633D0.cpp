@@ -12,7 +12,7 @@ extern char D_09D63AE0_stage013[];
 
 extern void func_09AF30A0(char *, s32);
 
-void Unk089BFF94::func_09D633D0_stage013() {
+void Unk089BFF94::vfunc_50() {
     switch (this->unk1C0 % 20) {
     case 0:
     case 2:
@@ -20,7 +20,7 @@ void Unk089BFF94::func_09D633D0_stage013() {
         func_09AF30A0(D_09D63AE0_stage013, 1);
         break;
     }
-    this->func_088CB004();
+    this->Unk09A4F060_0::vfunc_50();
 }
 
 }

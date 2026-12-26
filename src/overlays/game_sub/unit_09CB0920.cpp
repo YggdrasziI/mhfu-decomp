@@ -23,7 +23,7 @@ extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
-void Unk089BE098::func_09CB0920_game_sub() {
+void Unk089BE098::vfunc_14() {
     Unk089BE098_6C_0 *e = this->unk6C.unk0;
     u8 i;
 

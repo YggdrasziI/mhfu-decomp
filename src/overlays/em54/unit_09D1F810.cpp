@@ -976,14 +976,15 @@ u8 func_09D20B80_em54(char *p) {
  * Same code as func_08813558 (src/unit_08813558.c) with other symbols.
  */
 void Unk089BECA0::func_09D20C58_em54(s32 arg1) {
-    this->func_09AD0548_game_task();
+    this->Unk09AC46B0::vfunc_48();
 }
 
 /* ---- unit_09D20C60 ---- */
 extern void func_09C898E0(Unk09AC46B0 *, s32, s32);
 extern void func_09C57BA0(char *, s32);
 extern void func_09C9BAF0(char *p, s32 b, f32 f);
-void Unk089BECA0::func_09D20C60_em54() {
+/* func_09D20C60_em54 */
+void Unk089BECA0::vfunc_40() {
     func_09C898E0(this, 0x22, 0);
     func_09C57BA0((char *)this, 0);
     if (this->unk1E8 == 0x36 || this->unk1E8 == 0x3C) {
@@ -1081,7 +1082,8 @@ static inline s32 cur_flag(char *g) {
 ID_HELPERS(0x71, D_09CE50EA, D_09CE5302)
 ID_HELPERS(0x7C, D_09CE5100, D_09CE5318)
 ID_HELPERS(0x41, D_09CE508A, D_09CE52A2)
-void Unk089BECA0::func_09D20E40_em54() {
+/* func_09D20E40_em54 */
+void Unk089BECA0::vfunc_74() {
     func_09D20CE8_em54(this);
     if (this->unk1E8 == 0x36 || this->unk1E8 == 0x3C) {
         switch (D_089CC438->unk6AF12) {

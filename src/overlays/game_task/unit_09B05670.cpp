@@ -6,5 +6,5 @@
 /* func_09B05670_game_task (game_task.ovl, ULES01213) */
 #include "unk_kinds.h"
 
-void Unk089BC560::func_09B05670_game_task() {
+void Unk089BC560::vfunc_EC() {
 }

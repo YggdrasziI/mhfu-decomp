@@ -14,7 +14,7 @@ typedef int s32;
 extern "C" {
 void func_09D1DE08_em59(Unk089BF0D8 *obj);
 
-void Unk089BF0D8::func_09D1DF60_em59() {
+void Unk089BF0D8::vfunc_74() {
     func_09D1DE08_em59(this);
     this->vfunc_88(0, 1, 0);
 }

@@ -35,7 +35,7 @@ static inline void set_pm(Unk089BDAF4 *o) {
 
 #define SPREAD(k) ((s32)(0.5f + 65536.0f * ((k) * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200)) / 360.0f))
 
-void Unk089BDAF4::func_09B9FE40_game_task() {
+void Unk089BDAF4::vfunc_1C() {
     s16 i;
     s16 n;
     Unk089BDAF4_60 *e;

@@ -158,7 +158,7 @@ static inline void set_pm(Unk09D19760_19030_0 *o) {
     }
 }
 
-void Unk089BF508::func_09D1A428_em82() {
+void Unk089BF508::vfunc_20() {
     Vec pos;
     Vec off;
     Vec v80;

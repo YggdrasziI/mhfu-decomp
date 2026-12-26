@@ -6,6 +6,6 @@
 
 extern Unk09A4F060_0_48 D_09D63860_stage082;
 
-Unk09A4F060_0_48 *Unk089C3240::func_09D63510_stage082() {
+Unk09A4F060_0_48 *Unk089C3240::vfunc_48() {
     return &D_09D63860_stage082;
 }

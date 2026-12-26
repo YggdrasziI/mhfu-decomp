@@ -58,7 +58,7 @@ static inline void set_pm(Unk089BEA24 *o) {
     }
 }
 
-void Unk089BEA24::func_09D2C018_em17() {
+void Unk089BEA24::vfunc_20() {
     Vec ang;
     u32 i;
 

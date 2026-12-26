@@ -119,7 +119,7 @@ typedef struct Ent {
     f32 scale;          /* 0x40 */
 } Ent;
 
-void Unk089BDEB8::func_09C91628_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BDEB8::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Mtx m;
     Mtx scl;
     Ent *e;

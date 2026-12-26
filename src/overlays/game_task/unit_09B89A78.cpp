@@ -100,7 +100,7 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 #define RAD(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define TO_ANG(r) ((u16)(s32)(0.5f + 65536.0f * (r) / 6.2831855f))
 
-void Unk089BD6A4::func_09B89A78_game_task(Unk09C18FD0_50A0 *part) {
+void Unk089BD6A4::vfunc_10(Unk09C18FD0_50A0 *part) {
     Mtx m;
     UnkObj_A_50 *mdl;
     UnkObj_A_70 *pal;

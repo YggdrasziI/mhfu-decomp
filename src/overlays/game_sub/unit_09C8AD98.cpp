@@ -171,7 +171,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-void Unk089BDE90::func_09C8AD98_game_sub(Unk09D19760_19BC0 *a1) {
+void Unk089BDE90::vfunc_10(Unk09D19760_19BC0 *a1) {
     f32 fb;
     Col col;
     f32 alpha;

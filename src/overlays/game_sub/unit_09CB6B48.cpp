@@ -273,7 +273,7 @@ static inline f32 vec_yaw(Vec *v) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BE110::func_09CB6B48_game_sub() {
+void Unk089BE110::vfunc_20() {
     Vec a;
     Vec b;
     Vec c;

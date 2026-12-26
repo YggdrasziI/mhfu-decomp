@@ -6,6 +6,7 @@
 
 typedef int s32;
 
-unsigned char Unk09A4F060_0::func_088CB46C() {
+/* func_088CB46C */
+unsigned char Unk09A4F060_0::vfunc_A4() {
     return 0;
 }

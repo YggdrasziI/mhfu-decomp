@@ -13,7 +13,7 @@ typedef unsigned char u8;
 
 extern "C" {
 
-void Unk089BDE18::func_09C7F670_game_sub() {
+void Unk089BDE18::vfunc_1C() {
     switch (this->unk24) {
     case 8:
         this->vfunc_24();

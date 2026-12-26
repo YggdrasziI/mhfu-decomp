@@ -21,7 +21,7 @@ extern void func_09AAEFD0_lobby_task(UnkObj_A *);
 extern void func_088DAAA0(UnkObj_A *);
 extern u8 func_088DAB94(UnkObj_A *, s16);
 
-void Unk089BAF3C::func_09AA9370_lobby_task() {
+void Unk089BAF3C::vfunc_40() {
     this->Unk088CE05C::vfunc_40();
     func_088DA940(this, (char *)&D_09A0FDC4->unk40);
     func_09AAEFD0_lobby_task(this);

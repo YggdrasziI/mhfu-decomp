@@ -51,7 +51,7 @@ static inline void run_state(Unk089BAF3C *o) {
     }
 }
 
-void Unk089BAF3C::func_09AA93C8_lobby_task() {
+void Unk089BAF3C::vfunc_38() {
     f32 h;
 
     this->unk614 &= ~8;

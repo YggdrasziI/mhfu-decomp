@@ -79,7 +79,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(id);
 }
 
-void Unk089BC950::func_09B152D8_game_task() {
+void Unk089BC950::vfunc_7C() {
     Unk089BC950_790 *q = &this->unk790;
     s32 r;
     s32 st;

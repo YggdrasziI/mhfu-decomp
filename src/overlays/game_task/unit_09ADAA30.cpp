@@ -106,7 +106,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id, id, id);
 }
 
-void Unk089BC074::func_09ADAA30_game_task() {
+void Unk089BC074::vfunc_7C() {
     u8 hit;
     u8 down;
     u8 near;

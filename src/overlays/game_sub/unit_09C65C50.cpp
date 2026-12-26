@@ -92,7 +92,7 @@ Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 m
 void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 Mtx *func_08865F68(UnkObj_A *, s32);
 
-void Unk089BDC88::func_09C65C50_game_sub() {
+void Unk089BDC88::vfunc_1C() {
     Unk089BDC88_70 *s;
     UnkObj_A *owner;
     u8 i;

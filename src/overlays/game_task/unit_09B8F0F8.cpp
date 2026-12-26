@@ -6,6 +6,6 @@
 
 typedef unsigned char u8;
 
-int Unk089BD72C::func_09B8F0F8_game_task() {
+int Unk089BD72C::vfunc_18() {
     return this->unkE0.unkC;
 }

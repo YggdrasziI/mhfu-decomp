@@ -13,7 +13,7 @@ extern "C" {
 extern u8 func_09AC7908_game_task(Unk09AC46B0 *self, s32 *out);
 }
 
-void Unk09AC46B0::func_09AC7600_game_task() {
+void Unk09AC46B0::vfunc_7C() {
     s32 tmp;
 
     switch (func_09AC7908_game_task(this, &tmp)) {

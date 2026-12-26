@@ -15,7 +15,7 @@ extern void func_09C57BA0(u8 *obj, s32 arg1);
 extern void func_09C64BD0(Unk09AC46B0 *obj, s32 arg1);
 }
 
-void Unk089BEF04::func_09D1AD58_em58() {
+void Unk089BEF04::vfunc_40() {
     func_09C57BA0((u8 *)this, 3);
     if (((u8 *)this)[0x1E8] == 0x48) {
         func_09C64BD0(this, 5);

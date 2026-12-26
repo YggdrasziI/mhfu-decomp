@@ -15,7 +15,7 @@ typedef int s32;
 extern "C" {
 void func_09ADA890_game_task(Unk09AC46B0 *obj);
 
-void Unk089BC074::func_09ADA9E8_game_task() {
+void Unk089BC074::vfunc_74() {
     func_09ADA890_game_task(this);
     this->vfunc_88(0, 1, 0);
 }

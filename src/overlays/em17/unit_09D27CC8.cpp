@@ -23,7 +23,7 @@ extern void func_09D278D0_em17(Unk089BBB88 *p, s32 frame, s32 a, s32 b);
 extern void func_09D279D0_em17(Unk089BBB88 *p, s32 frame, s32 id);
 }
 
-void Unk089BBB88::func_09D27CC8_em17() {
+void Unk089BBB88::vfunc_18() {
     Unk089BBB88_790 *s = &this->unk790;
 
     if (this->unk324 != this->unk790.unk2) {

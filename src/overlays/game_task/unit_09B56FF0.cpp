@@ -16,7 +16,7 @@ extern "C" {
 extern u8 func_09ADA1B8_game_task(Unk09AC46B0 *self, u16 id, f32 range, s32 mode);
 }
 
-u8 Unk089BCE3C::func_09B56FF0_game_task(u8 flag) {
+u8 Unk089BCE3C::vfunc_DC(u8 flag) {
     switch (flag) {
     case 1:
         if (func_09ADA1B8_game_task(this, 0x3B, 2000.0f, 1) == 1) {

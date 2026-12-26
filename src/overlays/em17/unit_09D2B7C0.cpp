@@ -4,5 +4,5 @@
  */
 #include "unk_lists.h"
 
-void Unk089BE9B8::func_09D2B7C0_em17() {
+void Unk089BE9B8::vfunc_40() {
 }

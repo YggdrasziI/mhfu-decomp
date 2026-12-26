@@ -100,7 +100,7 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void Unk089BF044::func_09D25F00_em58(Unk09D19760_19BC0 *pos) {
+void Unk089BF044::vfunc_10(Unk09D19760_19BC0 *pos) {
     Mtx m;
     Mtx m2;
     Mtx m3;

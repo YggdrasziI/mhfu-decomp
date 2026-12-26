@@ -13,7 +13,7 @@ extern void func_09AC8EE0_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 extern void func_09AC5200_game_task(Unk09AC46B0 *);
 }
 
-void Unk089BCB48::func_09B28FF0_game_task() {
+void Unk089BCB48::vfunc_68() {
     func_09AC8EE0_game_task(this, 0x23, 0, 0);
     func_09AC5200_game_task(this);
 }

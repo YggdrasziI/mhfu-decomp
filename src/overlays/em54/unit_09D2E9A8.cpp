@@ -13,7 +13,7 @@ extern void func_09D2EB98_em54(Unk089BECA0 *p);
 extern void func_09D30F78_em54(Unk089BECA0 *p);
 }
 
-void Unk089BECA0::func_09D2E9A8_em54() {
+void Unk089BECA0::vfunc_18() {
     Unk089BECA0_790 *s = &this->unk790;
 
     if (this->unk324 != s->unk40) {

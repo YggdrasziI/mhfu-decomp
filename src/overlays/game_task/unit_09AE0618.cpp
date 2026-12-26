@@ -20,7 +20,7 @@ void func_09AE06A0_game_task(Unk09AC46B0 *o);
 u8 func_09AB36D0_game_task(Unk09C121B0 *p);
 }
 
-void Unk089BC170::func_09AE0618_game_task() {
+void Unk089BC170::vfunc_74() {
     func_09AE06A0_game_task(this);
     if ((func_09AB36D0_game_task(D_09C121B0_game_task) & 1) != 1) {
         this->vfunc_88(0, 0, 0);

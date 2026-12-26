@@ -13,7 +13,7 @@ extern void func_09D36D08_em75(Unk09AC46B0 *, Unk089BB69C_790 *);
 extern void func_09D39948_em75(Unk09AC46B0 *, Unk089BB69C_790 *);
 }
 
-void Unk089BB69C::func_09D36C88_em75() {
+void Unk089BB69C::vfunc_80() {
     Unk089BB69C_790 *sub = &this->unk790;
 
     if (this->unk324 != sub->unk2) {

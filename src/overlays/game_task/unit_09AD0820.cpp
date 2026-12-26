@@ -21,7 +21,7 @@ extern UnkRec1D0_A D_09BB89B0_game_task[];
 extern Entry D_09BC7F20_game_task[];
 }
 
-void Unk09AC46B0::func_09AD0820_game_task() {
+void Unk09AC46B0::vfunc_50() {
     Entry *e = &D_09BC7F20_game_task[D_09BB89B0_game_task[this->unk1E8].unk14C[2]];
     s32 d = e->w14;
     s32 v = this->unk498;

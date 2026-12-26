@@ -34,7 +34,7 @@ extern void func_09AD8248_game_task(Unk09AC46B0 *p);
 extern void func_09B563B0_game_task(Unk09AC46B0 *p);
 }
 
-void Unk089BCE3C::func_09B560B0_game_task() {
+void Unk089BCE3C::vfunc_7C() {
     Unk089BCE3C_790 *q = &this->unk790;
     s32 out;
 

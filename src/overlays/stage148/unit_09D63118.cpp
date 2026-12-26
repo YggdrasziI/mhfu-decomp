@@ -17,10 +17,10 @@ extern char D_09D63480_stage148[];
 extern void func_088C3640(Unk09A4F060 *, s32, Unk089BE1F0_34 *);
 extern void func_088C3F18(Unk09A4F060 *, char *);
 
-void Unk089C62B8::func_09D63118_stage148() {
+void Unk089C62B8::vfunc_24() {
     func_088C3640(D_09A4F060, 0, D_09D63458_stage148);
     func_088C3F18(D_09A4F060, D_09D63480_stage148);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

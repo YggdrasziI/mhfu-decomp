@@ -97,7 +97,7 @@ static inline f32 depth(Vec *v) {
     return c->unkB80[14] + (v->z * c->unkB80[10] + (v->x * c->unkB80[2] + v->y * c->unkB80[6]));
 }
 
-void Unk089BB074::func_09AF2C78_lobby_task() {
+void Unk089BB074::vfunc_20() {
     Vec v;
     Vec t;
     Vec w;

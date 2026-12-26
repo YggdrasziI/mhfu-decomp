@@ -18,7 +18,7 @@ typedef unsigned char u8;
 extern "C" void func_09C57BA0(char *, s32);
 extern "C" void func_09AAEBA0_game_task(Unk09AC46B0 *arg0);
 
-void Unk089BCC44::func_09B30668_game_task() {
+void Unk089BCC44::vfunc_40() {
     Unk09AC46B0 *p = this;
 
     if (this->vfunc_54() == 0) {

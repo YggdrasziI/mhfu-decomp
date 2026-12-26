@@ -30,7 +30,7 @@ extern f32 D_09CF69B0_game_sub;
 
 extern s32 __ptmf_test(f32 *);
 
-void Unk089BE070::func_09CAFEA0_game_sub() {
+void Unk089BE070::vfunc_1C() {
     F3 pm;
     F3 pm2;
 

@@ -27,7 +27,7 @@ s32 func_09AD7CE8_game_task(Unk09AC46B0 *);
 }
 
 
-void Unk09AC46B0::func_09AC4850_game_task() {
+void Unk09AC46B0::vfunc_38() {
     func_09AC58D0_game_task(this);
     switch (this->unk1D4) {
     case 0:

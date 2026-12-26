@@ -335,7 +335,7 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
 
 #define ZERO_ROT()     mtx_euler((Mtx *)bones[1].unk150[0].unk0, 0.0f, 0.0f, 0.0f);     if (KIND == 1) {         mtx_euler((Mtx *)bones[2].unk150[0].unk0, 0, 0, 0);     }     mtx_euler((Mtx *)bones[3].unk150[0].unk0, 0.0f, 0.0f, 0.0f);     if (KIND == 5) {         scl.y = 0.4f;         scl.z = 2.2f;     } else {         scl.x = -0.5f;         scl.z = 3.0f;     }
 
-void Unk09A652A0::func_09A932C0_game_task() {
+void Unk09A652A0::vfunc_78() {
     /* The stack slots are in the reverse of this order. */
     Vec ofs;
     Vec pos;

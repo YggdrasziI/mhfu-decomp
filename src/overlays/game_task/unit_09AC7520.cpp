@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 
-void Unk09AC46B0::func_09AC7520_game_task() {
+void Unk09AC46B0::vfunc_3C() {
     if (this->unk468 != 0) {
         (this->unk468)--;
     }

@@ -23,7 +23,7 @@ extern void func_09AD8248_game_task(Unk09AC46B0 *p);
 extern void func_09B1CD58_game_task(Unk09AC46B0 *p);
 }
 
-void Unk089BCA4C::func_09B1CC70_game_task() {
+void Unk089BCA4C::vfunc_7C() {
     s32 out;
 
     this->unk4B6 = 2;

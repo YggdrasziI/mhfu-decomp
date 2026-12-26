@@ -6,7 +6,7 @@
  * argument when set. */
 #include "unk_lists.h"
 
-void Unk089BDD50::func_09C6BFA0_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BDD50::vfunc_10(Unk09D19760_19BC0 *arg1) {
     if (this->unk204) {
         (this->*this->unk204)(arg1);
     }

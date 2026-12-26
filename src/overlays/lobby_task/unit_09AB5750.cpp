@@ -6,7 +6,7 @@
 
 extern "C" {
 
-void Unk089BAFB8::func_09AB5750_lobby_task() {
+void Unk089BAFB8::vfunc_14() {
     if (this->unk3FC) {
         (this->*this->unk3FC)();
     }

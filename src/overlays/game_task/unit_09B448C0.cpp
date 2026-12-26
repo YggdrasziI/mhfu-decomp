@@ -8,6 +8,6 @@
 /* func_09B448C0_game_task (game_task.ovl, ULES01213) */
 typedef unsigned char u8;
 
-void Unk089BCC44::func_09B448C0_game_task() {
+void Unk089BCC44::vfunc_8C() {
     this->unk790.unk5F = 0;
 }

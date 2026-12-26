@@ -150,7 +150,7 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_09C1C108_game_sub(Unk09CFB898 *);
 
-void Unk089BDE68::func_09C89EE8_game_sub() {
+void Unk089BDE68::vfunc_20() {
     Vec pos;
     Vec v;
     UnkObj_A *ow;

@@ -317,7 +317,7 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
     m.m[(i) * 4 + 1] *= (k); \
     m.m[(i) * 4 + 2] *= (k)
 
-void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
+void Unk089BD428::vfunc_10(Unk09C18FD0_50A0 *nd) {
     Col col;
     Col col2;
     f32 u;

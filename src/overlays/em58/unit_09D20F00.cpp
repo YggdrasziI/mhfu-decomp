@@ -20,7 +20,7 @@ extern f32 D_09D28E80_em58;
 extern void func_088606E0(UnkObj_A_80_110 *, f32, f32, f32);
 }
 
-void Unk089BEF04::func_09D20F00_em58() {
+void Unk089BEF04::vfunc_84() {
     Unk089BEF04_790 *work = &this->unk790;
     UnkObj_A_80_110 *obj = this->unk80.unk110[0];
     f32 scale;

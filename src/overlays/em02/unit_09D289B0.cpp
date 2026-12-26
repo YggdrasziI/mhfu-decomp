@@ -47,7 +47,7 @@ SET_PMF(set_pmf_740, D_09D2C740_em02, D_09D2C748_em02)
 SET_PMF(set_pmf_750, D_09D2C750_em02, D_09D2C758_em02)
 SET_PMF(set_pmf_760, D_09D2C760_em02, D_09D2C768_em02)
 
-void Unk089BE7AC::func_09D289B0_em02() {
+void Unk089BE7AC::vfunc_24() {
     char *e;
 
     e = get_entry(D_09C121B0, this->unk15);

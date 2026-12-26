@@ -22,7 +22,7 @@ extern void func_09B29180_game_task(Unk089BCB48 *, Unk089BCB48_790 *);
 extern void func_09B2E440_game_task(Unk089BCB48 *, Unk089BCB48_790 *);
 }
 
-void Unk089BCB48::func_09B29088_game_task() {
+void Unk089BCB48::vfunc_18() {
     Unk089BCB48_790 *p = &this->unk790;
     u16 v = this->unk324;
 

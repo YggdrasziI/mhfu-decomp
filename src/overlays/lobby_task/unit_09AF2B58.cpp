@@ -16,7 +16,7 @@ extern Unk09D19760 *D_09D19760;
 extern Unk09D19760_19BC0 *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
-void Unk089BB074::func_09AF2B58_lobby_task() {
+void Unk089BB074::vfunc_1C() {
     if ((this->unk44 = func_09C336F0(D_09D19760, 1, (this->unk20 & 0xFF000000) >> 24, 0)) == 0) {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {

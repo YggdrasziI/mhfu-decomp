@@ -105,7 +105,7 @@ static inline u16 conv_id(u16 id) {
     return base_id(g, id, id, id);
 }
 
-void Unk089BBC84::func_09D1A3B8_em15() {
+void Unk089BBC84::vfunc_7C() {
     Unk089BBC84_790 *q = &this->unk790;
     s32 out;
     u8 i;

@@ -16,7 +16,7 @@
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-void Unk089BE0C0::func_09CB1710_game_sub() {
+void Unk089BE0C0::vfunc_1C() {
     this->unk38 = -1;
     this->vfunc_20();
     PMF pm = &Unk09D19760_19030_0::vfunc_20;

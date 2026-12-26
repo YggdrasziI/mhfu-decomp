@@ -51,7 +51,8 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     }
 }
 
-void Unk09A4F060_0::func_088CB004() {
+/* func_088CB004 */
+void Unk09A4F060_0::vfunc_50() {
     Vec a;
     Vec b;
     Entry *e;

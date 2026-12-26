@@ -5,6 +5,6 @@
 #include "unk_areas.h"
 #pragma exceptions off
 
-void Unk089C7C6C::func_09D63118_stage183() {
-    this->func_088CACCC();
+void Unk089C7C6C::vfunc_24() {
+    this->Unk09A4F060_0::vfunc_24();
 }

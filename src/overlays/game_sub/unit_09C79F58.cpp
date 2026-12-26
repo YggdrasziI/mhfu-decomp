@@ -52,7 +52,7 @@ static inline void set_pm(Unk089BDDC8 *o) {
     }
 }
 
-void Unk089BDDC8::func_09C79F58_game_sub() {
+void Unk089BDDC8::vfunc_1C() {
     s16 n;
     s16 i;
     Unk089BDDC8_60 *e;

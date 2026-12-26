@@ -140,7 +140,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BDC60::func_09C611A0_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BDC60::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Col col;
     Col col2;
     f32 fb;

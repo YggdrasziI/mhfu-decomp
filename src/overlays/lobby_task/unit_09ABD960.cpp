@@ -17,7 +17,7 @@ extern "C" {
 
 extern void func_08863D58(UnkObj_A_80 *, s32, s32, float);
 
-void Unk089BB034::func_09ABD960_lobby_task(s32 id, s32 data, s32 slot) {
+void Unk089BB034::vfunc_24(s32 id, s32 data, s32 slot) {
     u32 i;
 
     if (slot == -1) {

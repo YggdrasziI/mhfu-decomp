@@ -258,7 +258,7 @@ static inline void draw_white(Unk089BDB98 *o, Mtx *mtx, s32 mode, u8 c) {
     func_0886171C(o->unk2C, 0, o->unk30, mode & 0xFF);
 }
 
-void Unk089BDB98::func_09C57D08_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BDB98::vfunc_10(Unk09D19760_19BC0 *arg1) {
     f32 sx;
     f32 sy;
     f32 ang;

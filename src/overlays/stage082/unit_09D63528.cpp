@@ -5,6 +5,6 @@
 #include "unk_areas.h"
 
 /* Its only caller, func_0886E9F4, passes one argument. */
-unsigned char Unk089C3240::func_09D63528_stage082() {
+unsigned char Unk089C3240::vfunc_A4() {
     return 0;
 }

@@ -167,7 +167,7 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, u8 i) {
     return &g->unk19A20[i];
 }
 
-void Unk089BF4C4::func_09D4FB08_em75(Unk09C18FD0_50A0 *arg1) {
+void Unk089BF4C4::vfunc_10(Unk09C18FD0_50A0 *arg1) {
     Mtx m;
     Mtx r;
     char *e;

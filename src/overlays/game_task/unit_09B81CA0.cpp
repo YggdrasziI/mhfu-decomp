@@ -18,7 +18,7 @@ static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
     }
 }
 
-void Unk089BD46C::func_09B81CA0_game_task() {
+void Unk089BD46C::vfunc_24() {
     s16 limit;
 
     if ((this->unkD == 1 || this->unkD == 4 || this->unkD == 0x12 || this->unkD == 0x18 || this->unkD == 0x2A || this->unkD == 0x2D) && this->unk1D <= 0) {

@@ -56,7 +56,7 @@ static inline void set_pmf(char *o) {
     }
 }
 
-void Unk089BE9B8::func_09D2B270_em17() {
+void Unk089BE9B8::vfunc_20() {
     char *o = (char *)this;
     char *e;
     s32 a;

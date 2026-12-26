@@ -5,5 +5,5 @@
 #include "unk_lists.h"
 
 /* func_09AAD4A0_game_task (game_task.ovl, ULES01213): empty function. */
-void Unk089BB3B4::func_09AAD4A0_game_task() {
+void Unk089BB3B4::vfunc_14() {
 }

@@ -43,7 +43,7 @@ static inline void set_pm3(Unk089BF2C4 *o) {
     }
 }
 
-void Unk089BF2C4::func_09D22020_em75() {
+void Unk089BF2C4::vfunc_1C() {
     if (!test(this) == 0) {
         set_pm1(this);
         return;

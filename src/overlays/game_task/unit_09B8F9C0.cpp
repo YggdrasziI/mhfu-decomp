@@ -74,7 +74,7 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-void Unk089BD7B4::func_09B8F9C0_game_task() {
+void Unk089BD7B4::vfunc_20() {
     char *e;
     s32 a;
     s32 b;

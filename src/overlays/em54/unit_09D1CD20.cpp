@@ -17,7 +17,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09D350A0_em54[];
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void Unk089BEB90::func_09D1CD20_em54(s32 arg1) {
+void Unk089BEB90::vfunc_14(s32 arg1) {
     s32 n;
     Unk089BEB90_E0_20 *p;
     s32 i;

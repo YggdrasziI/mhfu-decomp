@@ -6,6 +6,6 @@
 
 typedef int s32;
 
-s32 Unk089C853C::func_09D63418_stage195() {
+s32 Unk089C853C::vfunc_40() {
     return 1;
 }

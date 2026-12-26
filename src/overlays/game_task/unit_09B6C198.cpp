@@ -299,7 +299,8 @@ static inline void set_step_v12(Unk09C18FD0_502C *o) {
     }
 }
 
-void Unk089BD35C::func_09B6C840_game_task() {
+/* func_09B6C840_game_task */
+void Unk089BD35C::vfunc_28() {
     this->unk14 = 0;
     set_step_v12(this);
     if (this->unk84 != 0) {
@@ -323,7 +324,8 @@ void Unk089BD35C::func_09B6C8E8_game_task() {
     }
 }
 
-void Unk089BD35C::func_09B6C940_game_task() {
+/* func_09B6C940_game_task */
+void Unk089BD35C::vfunc_2C() {
     switch (this->unkD) {
     case 0x14:
     case 0x18:
@@ -388,7 +390,8 @@ static inline void set_step_v7(Unk09C18FD0_502C *o) {
 
 #define RND() func_088900C4(D_08A631A0, 1)
 
-void Unk089BD35C::func_09B6CA18_game_task() {
+/* func_09B6CA18_game_task */
+void Unk089BD35C::vfunc_34() {
     Vec v;
     Vec p;
     char *old;

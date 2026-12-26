@@ -15,7 +15,8 @@ extern int memset(void *, s32, s32);
 extern void func_088626E4(char *);
 extern void func_088CB364(Unk09A4F060_0 *);
 
-void Unk09A4F060_0::func_088CA2E0() {
+/* func_088CA2E0 */
+void Unk09A4F060_0::vfunc_10() {
     void (Unk09A4F060_0::*f)();
 
     memset(&this->unk1D0, 0, sizeof(this->unk1D0));

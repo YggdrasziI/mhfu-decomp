@@ -13,7 +13,7 @@ extern void func_09D44D58_em75(Unk089BB69C *);
 extern void func_09D478C8_em75(Unk089BB69C *);
 }
 
-void Unk089BB69C::func_09D3F338_em75() {
+void Unk089BB69C::vfunc_18() {
     if (this->unk1E8 == 0x4B) {
         func_09D40130_em75(this);
     } else if (this->unk1E8 == 0x4C) {

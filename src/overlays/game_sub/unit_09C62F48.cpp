@@ -176,7 +176,7 @@ extern s32 func_0884CBD8(Unk089CBFFC *, s32, Unk09D19760_19BC0 *, Vec *, s32);
 extern void func_08852114(Unk089CC438 *, char *, Unk089BDC60_60 *, f32);
 extern void func_088522CC(Unk089CC438 *, char *, s32, u32 *);
 
-void Unk089BDC60::func_09C62F48_game_sub() {
+void Unk089BDC60::vfunc_20() {
     u16 durA;
     s16 n;
     u16 *durTbl;

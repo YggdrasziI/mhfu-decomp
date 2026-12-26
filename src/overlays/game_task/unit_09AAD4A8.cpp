@@ -23,7 +23,7 @@ unsigned short func_088900C4(Unk08A631A0 *, s32);
 s32 func_08866284(UnkObj_A *);
 s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
-void Unk089BB3B4::func_09AAD4A8_game_task() {
+void Unk089BB3B4::vfunc_1C() {
     UnkObj_A *o;
 
     this->unk60 = func_088900C4(D_08A631A0, 1);

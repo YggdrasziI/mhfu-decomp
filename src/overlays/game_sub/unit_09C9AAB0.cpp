@@ -121,7 +121,7 @@ static inline void set_pm6(Unk089BDFA8 *o) {
     }
 }
 
-void Unk089BDFA8::func_09C9AAB0_game_sub() {
+void Unk089BDFA8::vfunc_1C() {
     Vec pos;
     Vec v;
     Unk089BDFA8_60 *e;

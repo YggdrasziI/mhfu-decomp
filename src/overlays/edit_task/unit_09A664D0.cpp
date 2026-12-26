@@ -37,7 +37,7 @@ extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 
-void Unk089BAEFC::func_09A664D0_edit_task() {
+void Unk089BAEFC::vfunc_0C() {
     s32 group;
     u8 *ids;
     Mat *m;

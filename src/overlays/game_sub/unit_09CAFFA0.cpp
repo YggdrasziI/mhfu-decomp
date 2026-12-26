@@ -145,7 +145,7 @@ extern Unk089CC438 *D_089CC438;
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 
-void Unk089BE070::func_09CAFFA0_game_sub() {
+void Unk089BE070::vfunc_20() {
     Vec v;
     Unk089BE070_10C *p;
     UnkObj_A_80_110 *b;

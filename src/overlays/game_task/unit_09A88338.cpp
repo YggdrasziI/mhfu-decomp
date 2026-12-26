@@ -26,7 +26,7 @@ extern void func_09A8AC40_game_task(Unk09A652A0 *, s32, char *);
 extern void func_09A8ACE0_game_task(Unk089BB330 *, s32);
 }
 
-void Unk089BB330::func_09A88338_game_task() {
+void Unk089BB330::vfunc_18() {
     if ((u8)func_08865BAC(this) == 1) {
         this->unk40C = func_0888080C(D_08A62D8C, this->unk29A, 0);
     }

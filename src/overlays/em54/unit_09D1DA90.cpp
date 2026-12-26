@@ -34,7 +34,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void Unk089BEC18::func_09D1DA90_em54() {
+void Unk089BEC18::vfunc_24() {
     char *e;
 
     e = get_entry(D_09C121B0, this->unk15);

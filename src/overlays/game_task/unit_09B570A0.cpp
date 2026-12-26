@@ -14,7 +14,7 @@ extern void func_09C57BA0(char *, s32);
 extern void func_09C64BD0(Unk09AC46B0 *, s32);
 }
 
-void Unk089BCE3C::func_09B570A0_game_task() {
+void Unk089BCE3C::vfunc_40() {
     func_09C57BA0((char *)this, 0);
     if (this->unk1E8 == 0x4F) {
         func_09C64BD0(this, 4);

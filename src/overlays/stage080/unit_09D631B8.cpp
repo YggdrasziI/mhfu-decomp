@@ -14,7 +14,7 @@ extern Unk089C30C8_98 D_09D63648_stage080[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void Unk089C30C8::func_09D631B8_stage080() {
+void Unk089C30C8::vfunc_50() {
     s32 i;
     Unk089C30C8 *p;
     Unk089C30C8_98 *k;
@@ -36,7 +36,7 @@ void Unk089C30C8::func_09D631B8_stage080() {
         p = (Unk089C30C8 *)((char *)p + 2);
         k++;
     }
-    this->func_088CB004();
+    this->Unk09A4F060_0::vfunc_50();
 }
 
 }

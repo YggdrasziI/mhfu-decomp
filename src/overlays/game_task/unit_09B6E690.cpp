@@ -33,7 +33,7 @@ extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
 
 SET_STATE(set_E88, D_09BFEE88_game_task, D_09BFEE90_game_task)
 
-void Unk089BD3A0::func_09B6E690_game_task() {
+void Unk089BD3A0::vfunc_28() {
     this->unk14 = 0;
     set_E88((char *)this);
     if (((char *)this->unk84) != 0) {

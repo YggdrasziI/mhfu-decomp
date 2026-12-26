@@ -13,7 +13,7 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-void Unk089BB42C::func_09AB0108_game_task() {
+void Unk089BB42C::vfunc_1C() {
     Unk09D19760_19030_0 *p = this;
 
     p->unk10.y = *(f32 *)(((char *)p->unkC) + 0x2CC);

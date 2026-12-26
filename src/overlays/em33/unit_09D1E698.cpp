@@ -12,7 +12,7 @@ extern "C" {
 void func_09D1E6E0_em33(Unk09AC46B0 *arg0);
 }
 
-void Unk089BB894::func_09D1E698_em33() {
+void Unk089BB894::vfunc_80() {
     Unk089BB894_790 *p = &this->unk790;
 
     switch (p->unk10) {

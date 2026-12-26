@@ -12,7 +12,8 @@ extern "C" {
 
 extern void func_088CC0E4(Unk09A4F060_0 *);
 
-void Unk09A4F060_0::func_088CACCC() {
+/* func_088CACCC */
+void Unk09A4F060_0::vfunc_24() {
     func_088CC0E4(this);
 }
 

@@ -145,7 +145,7 @@ SET_STEP(set_step, D_09D61D00_em75, D_09D61D08_em75)
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define RND() func_088900C4(D_08A631A0, 1)
 
-void Unk089BF43C::func_09D4D060_em75() {
+void Unk089BF43C::vfunc_20() {
     char *owner;
     Ent *e;
     Ent3 *e3;

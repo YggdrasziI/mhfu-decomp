@@ -36,7 +36,7 @@ extern "C" {
 extern void *memset(void *, s32, u32);
 extern void func_088626E4(char *);
 
-void Unk089BAFB8::func_09AB52B0_lobby_task() {
+void Unk089BAFB8::vfunc_10() {
     func_088626E4((char *)this);
     memset(&this->unk1F0, 0, 0x10);
     memset((char *)&this->unk200, 0, 0x10);

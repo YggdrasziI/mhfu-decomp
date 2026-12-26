@@ -15,7 +15,7 @@ extern "C" {
 extern void func_09AD76E8(Unk09AC46B0 *p, u16 n);
 }
 
-void Unk089BB69C::func_09D3F3B8_em75(s8 i) {
+void Unk089BB69C::vfunc_E8(s8 i) {
     if (this->unk1E8 == 0x4C) {
         switch (i) {
         case 0:

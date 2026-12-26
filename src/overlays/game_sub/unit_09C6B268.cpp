@@ -36,7 +36,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void Unk089BDD28::func_09C6B268_game_sub() {
+void Unk089BDD28::vfunc_20() {
     if (++this->unk38 >= 11 || !(bool)(this->unk48 & 2) == false) {
         this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;

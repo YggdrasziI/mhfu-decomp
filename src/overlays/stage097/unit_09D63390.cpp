@@ -8,6 +8,6 @@
  * function at +0x28 of o returns. C++ for the virtual call.
  */
 
-int Unk089C3D44::func_09D63390_stage097() {
+int Unk089C3D44::vfunc_AC() {
     return this->vfunc_28()->unk3F;
 }

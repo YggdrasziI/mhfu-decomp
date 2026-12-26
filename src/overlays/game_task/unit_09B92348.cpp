@@ -213,7 +213,7 @@ static inline f32 vec_yaw(Vec *v) {
     return atan2_vfpu(-v->z, v->x);
 }
 
-void Unk089BD7F8::func_09B92348_game_task() {
+void Unk089BD7F8::vfunc_2C() {
     Vec d;
     Unk089BD7F8_E0 *s = &this->unkE0;
     f32 x;

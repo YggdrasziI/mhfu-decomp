@@ -23,7 +23,7 @@ extern void func_09ACD390_game_task(char *, s32, Vec *, f32);
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 }
 
-void Unk089BC074::func_09ADB168_game_task() {
+void Unk089BC074::vfunc_80() {
     Unk089BC074_790 *q = &this->unk790;
     u8 b;
     Vec v;

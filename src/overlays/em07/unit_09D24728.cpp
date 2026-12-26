@@ -25,7 +25,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void Unk089BE8EC::func_09D24728_em07() {
+void Unk089BE8EC::vfunc_24() {
     char *e;
     F3 sp14;
 

@@ -79,7 +79,7 @@ static inline void set_pmf_none(Unk089BEC5C *o) {
     }
 }
 
-void Unk089BEC5C::func_09D1E840_em54() {
+void Unk089BEC5C::vfunc_24() {
     Unk089BEC5C_100 *sub = &this->unk100;
     char *owner;
 

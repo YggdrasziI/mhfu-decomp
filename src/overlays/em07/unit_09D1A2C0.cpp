@@ -45,7 +45,7 @@ extern void func_09AD8248(Unk09AC46B0 *p);
 extern void func_09D1E298_em07(Unk089BE7F0 *p);
 }
 
-void Unk089BE7F0::func_09D1A2C0_em07() {
+void Unk089BE7F0::vfunc_7C() {
     Unk089BE7F0_790 *s = &this->unk790;
     s32 out;
     Vec buf;

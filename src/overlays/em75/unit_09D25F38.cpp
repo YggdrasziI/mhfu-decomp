@@ -17,7 +17,7 @@ extern void func_09C57BA0(char *, s32);
 extern void func_09D21CA8_em75(Unk089BB69C *);
 }
 
-void Unk089BB69C::func_09D25F38_em75() {
+void Unk089BB69C::vfunc_40() {
     switch (this->unk1E8) {
     case 0x51:
         func_09D21CA8_em75(this);

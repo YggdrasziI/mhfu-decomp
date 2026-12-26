@@ -25,7 +25,7 @@ extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
-void Unk089C0284::func_09D63238_stage017() {
+void Unk089C0284::vfunc_20() {
     Vec pos;
     s32 kind;
 
@@ -48,7 +48,7 @@ void Unk089C0284::func_09D63238_stage017() {
             func_08883B54(D_08A62D8C, 6, kind, 0, 0xC0, 0x14, &pos, 2, 0, 0, 0);
         }
     }
-    this->func_088CA558();
+    this->Unk09A4F060_0::vfunc_20();
 }
 
 }

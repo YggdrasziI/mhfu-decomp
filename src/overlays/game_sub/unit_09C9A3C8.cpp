@@ -47,7 +47,7 @@ static inline f32 sin_vfpu(f32 x) {
     return r;
 }
 
-void Unk089BDF80::func_09C9A3C8_game_sub() {
+void Unk089BDF80::vfunc_20() {
     char *owner;
     Unk09AC46B0 *p;
     s16 k;

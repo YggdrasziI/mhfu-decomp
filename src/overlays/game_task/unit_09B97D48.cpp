@@ -23,7 +23,7 @@ extern s32 __ptmf_test(f32 *);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
 extern void func_08884CD4(Unk08A62D8C *);
 
-void Unk089BD83C::func_09B97D48_game_task() {
+void Unk089BD83C::vfunc_28() {
     F3 pm;
 
     if (this->unk84 != 0) {

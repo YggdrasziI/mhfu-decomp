@@ -146,7 +146,7 @@ static inline void apply_rot_x(Mtx *m, f32 ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void Unk089BE0E8::func_09CB2518_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BE0E8::vfunc_10(Unk09D19760_19BC0 *arg1) {
     f32 fu;
     f32 fv;
     Col col;

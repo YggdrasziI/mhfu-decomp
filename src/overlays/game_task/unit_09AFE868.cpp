@@ -27,7 +27,7 @@ void func_09AC5228_game_task(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 u8 func_09AB36D0_game_task(Unk09C121B0 *p);
 }
 
-void Unk089BC560::func_09AFE868_game_task() {
+void Unk089BC560::vfunc_74() {
     func_09AFE698_game_task(this);
     func_09AC5228_game_task(this, 11, 0, func_088900C4(D_08A631A0, 1) & 0xE);
     switch (func_09AB36D0_game_task(D_09C121B0_game_task) & 3) {

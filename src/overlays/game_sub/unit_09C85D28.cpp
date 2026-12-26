@@ -8,7 +8,7 @@
 
 extern "C" {
 
-void Unk089BDE40::func_09C85D28_game_sub() {
+void Unk089BDE40::vfunc_1C() {
     switch (this->unk24) {
     default:
         this->func_09C85D80_game_sub();

@@ -34,7 +34,7 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     }
 }
 
-void Unk089CB314::func_09D63118_stage257() {
+void Unk089CB314::vfunc_24() {
     Vec v;
     s32 i;
     f32 z;
@@ -50,7 +50,7 @@ void Unk089CB314::func_09D63118_stage257() {
     } while (++i < 4);
     func_09C75418(D_09D63970_stage257, 2);
     func_09C75418(D_09D63970_stage257, 3);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

@@ -46,7 +46,7 @@ static inline void sqrt_vfpu(f32 *px, f32 *pr) {
     }
 }
 
-void Unk089C3240::func_09D63120_stage082() {
+void Unk089C3240::vfunc_20() {
     Unk088CE05C *obj;
     Entry *e;
     f32 best;
@@ -105,7 +105,7 @@ void Unk089C3240::func_09D63120_stage082() {
     }
     func_08884748(D_08A62D8C, kind, 0, 0xC0, 0xA, &pos, extra, 0, 0);
 end:
-    this->func_088CA558();
+    this->Unk09A4F060_0::vfunc_20();
 }
 
 }

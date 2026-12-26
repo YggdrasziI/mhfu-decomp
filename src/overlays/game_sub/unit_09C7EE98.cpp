@@ -22,7 +22,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 SLOT_TABLE[];
 extern void func_09C33870_game_sub(Unk09D19760 *, Unk09D19760_19BC0 *, s32);
 
-void Unk089BDDF0::func_09C7EE98_game_sub() {
+void Unk089BDDF0::vfunc_24() {
     Unk089BDDF0_60 *p;
     s16 i;
     s16 n;

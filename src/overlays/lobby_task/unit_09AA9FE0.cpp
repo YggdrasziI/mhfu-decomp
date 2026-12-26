@@ -87,7 +87,7 @@ static inline f32 spread(f32 r) {
     return (f32)(func_088900C4(D_08A631A0, 1) % (s32)(8.0f * r)) - 4.0f * r;
 }
 
-void Unk089BAF3C::func_09AA9FE0_lobby_task() {
+void Unk089BAF3C::vfunc_74() {
     Vec pos;
     Vec tmp;
     Vec ang;

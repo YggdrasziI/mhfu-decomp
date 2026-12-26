@@ -137,7 +137,7 @@ static inline void set_pm(Unk089BF24C *o) {
     }
 }
 
-void Unk089BF24C::func_09D1D6F0_em75() {
+void Unk089BF24C::vfunc_20() {
     Vec pos;
     Vec tmp;
     Vec ang;

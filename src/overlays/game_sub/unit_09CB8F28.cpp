@@ -89,7 +89,7 @@ static inline void set_pm(Unk089BE160 *o) {
     }
 }
 
-void Unk089BE160::func_09CB8F28_game_sub() {
+void Unk089BE160::vfunc_20() {
     Vec pos;
     Vec zero;
     Vec rot;

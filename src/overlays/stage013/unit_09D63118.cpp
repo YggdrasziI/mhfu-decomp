@@ -44,7 +44,7 @@ static inline void clear(char *q, u32 n) {
     }
 }
 
-void Unk089BFF94::func_09D63118_stage013() {
+void Unk089BFF94::vfunc_24() {
     s32 used[5];
     s32 i;
     s32 n;
@@ -78,7 +78,7 @@ void Unk089BFF94::func_09D63118_stage013() {
             func_088C588C(D_09A4F060, 0, D_09D639B0_stage013 + k * 0x20);
         }
     } while (++i < n);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

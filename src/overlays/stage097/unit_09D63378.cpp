@@ -5,6 +5,6 @@
 
 typedef int s32;
 
-s32 Unk089C3D44::func_09D63378_stage097() {
+s32 Unk089C3D44::vfunc_A8() {
     return this->unk444 == 2;
 }

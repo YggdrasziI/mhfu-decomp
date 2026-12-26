@@ -213,7 +213,7 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
     }
 }
 
-void Unk089BDCD8::func_09C688C0_game_sub(Unk09D19760_19BC0 *arg1) {
+void Unk089BDCD8::vfunc_10(Unk09D19760_19BC0 *arg1) {
     Model *model;
     Part *part;
     Mdl *mdl;

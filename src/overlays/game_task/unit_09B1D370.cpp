@@ -5,5 +5,5 @@
 
 #include "unk_kinds.h"
 
-void Unk089BCB48::func_09B1D370_game_task() {
+void Unk089BCB48::vfunc_EC() {
 }

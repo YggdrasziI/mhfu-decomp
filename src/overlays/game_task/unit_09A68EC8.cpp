@@ -63,7 +63,7 @@ static inline u8 mode(void)
     return D_09A4F060->unk0->vfunc_28()->unk3C;
 }
 
-void Unk09A652A0::func_09A68EC8_game_task() {
+void Unk09A652A0::vfunc_3C() {
     s16 i;
     s16 j;
     s16 snd;

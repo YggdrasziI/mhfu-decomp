@@ -64,7 +64,7 @@ static inline void set_pm(Unk09D19760_19030_0 *o) {
     }
 }
 
-void Unk089BF06C::func_09D26AF0_em58() {
+void Unk089BF06C::vfunc_20() {
     Vec pos;
     Vec ang;
     Vec rot;

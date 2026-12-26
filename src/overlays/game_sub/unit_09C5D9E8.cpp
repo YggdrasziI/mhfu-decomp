@@ -126,7 +126,7 @@ extern f32 func_09C3FB70_game_sub(Unk09D1A060 *arg0, Vec *pos, Vec *ref);
 extern void func_09C5B9C8_game_sub(Vec *, s32, s32, f32);
 extern void func_09C6F4B8_game_sub(Vec *, s32, f32);
 
-void Unk089BDC10::func_09C5D9E8_game_sub() {
+void Unk089BDC10::vfunc_20() {
     Vec v;
     f32 f15C;
     f32 f158;

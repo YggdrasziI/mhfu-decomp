@@ -9,7 +9,8 @@ extern "C" {
 void func_08860708(UnkObj_A_80_110 *arg0, f32 fparg0);
 }
 
-void Unk089BEE08::func_09D20AA0_em55() {
+/* func_09D20AA0_em55 */
+void Unk089BEE08::vfunc_84() {
     Unk089BEE08_790 *v = &this->unk790;
     UnkObj_A_80_110 *base = this->unk80.unk110[0];
 

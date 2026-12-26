@@ -28,7 +28,7 @@ static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     }
 }
 
-void Unk089C1078::func_09D63118_stage036() {
+void Unk089C1078::vfunc_24() {
     Vec a;
     Vec b;
 
@@ -36,7 +36,7 @@ void Unk089C1078::func_09D63118_stage036() {
     vec_set(&b, 100.0f, 10.0f, 100.0f, 0.0f);
     func_088C5764(D_09A4F060, 7, D_09A4F060->unk0->vfunc_28()->unk14[9], &a, &b);
     func_088C5764(D_09A4F060, 7, D_09A4F060->unk0->vfunc_28()->unk14[9], &a, &b);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

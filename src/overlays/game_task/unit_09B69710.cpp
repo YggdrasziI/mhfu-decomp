@@ -30,7 +30,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void Unk089BD2D4::func_09B69710_game_task() {
+void Unk089BD2D4::vfunc_24() {
     char *e;
 
     e = get_entry(D_09C121B0_game_task, this->unk15);

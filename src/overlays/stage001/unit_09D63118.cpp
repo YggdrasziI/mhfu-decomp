@@ -46,7 +46,7 @@ void Unk089BF6C4::vfunc_24() {
     func_088C493C(D_09A4F060, 0, D_09D63C90_stage001, 0, 0x100, 0, 2, 1);
     vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
     func_088C4200(D_09A4F060, 3, 6, 0x48, 0xB, &v, 0xB4, 0x80, 0, &D_09D636F0_stage001, 0);
-    this->func_088CACCC();
+    this->Unk09A4F060_0::vfunc_24();
 }
 
 }

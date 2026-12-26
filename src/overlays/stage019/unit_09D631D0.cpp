@@ -8,7 +8,7 @@ extern "C" {
 
 extern char D_09D637B0_stage019;
 
-char *Unk089C03FC::func_09D631D0_stage019() {
+char *Unk089C03FC::vfunc_44() {
     return &D_09D637B0_stage019;
 }
 

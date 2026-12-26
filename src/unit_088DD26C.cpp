@@ -25,7 +25,8 @@ extern void func_08860C54(Unk08A62C58 *);
 extern void func_08860EC0(Unk08A62C58 *, Unk089BAE28 *);
 extern void func_08861184(Unk08A62C58 *, signed char);
 
-void Unk089BAE28::func_088DD26C() {
+/* func_088DD26C */
+void Unk089BAE28::vfunc_0C() {
     func_08860B24(D_08A62C58, this);
     func_08860EC0(D_08A62C58, this);
     *D_089CC000 = 0x23000001;

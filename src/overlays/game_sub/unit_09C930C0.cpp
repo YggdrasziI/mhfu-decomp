@@ -167,7 +167,7 @@ extern u8 func_08865BAC(Owner *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C94188_game_sub(Unk089BDEE0 *);
 
-void Unk089BDEE0::func_09C930C0_game_sub() {
+void Unk089BDEE0::vfunc_20() {
     Owner *ow;
     s16 id;
     s16 n;

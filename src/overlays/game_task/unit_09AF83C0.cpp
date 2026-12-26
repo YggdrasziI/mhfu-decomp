@@ -26,7 +26,7 @@ extern s32 func_09ACB520_game_task(Unk09AC46B0 *p, s32 n, s32 a, s32 b);
 extern void func_09AF7FA8_game_task(Unk09AC46B0 *);
 }
 
-void Unk089BC368::func_09AF83C0_game_task() {
+void Unk089BC368::vfunc_18() {
     Unk089BC368_790 *s = &this->unk790;
 
     if ((u8)func_08865BAC(this) == 1) {

@@ -157,7 +157,7 @@ static inline void blend(Mtx *out, Vec *o1, Vec *o0, Mtx *m0, Mtx *m1, f32 s, f3
     }
 }
 
-void Unk089BDC38::func_09C5F860_game_sub(Unk09D19760_19BC0 *arg) {
+void Unk089BDC38::vfunc_10(Unk09D19760_19BC0 *arg) {
     f32 len;
     f32 wz;
     f32 wx;

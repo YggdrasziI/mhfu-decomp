@@ -14,6 +14,6 @@ extern "C" {
 extern void func_09ADA890_game_task(Unk09AC46B0 *p);
 }
 
-void Unk089BC074::func_09ADAA28_game_task() {
+void Unk089BC074::vfunc_78() {
     func_09ADA890_game_task(this);
 }

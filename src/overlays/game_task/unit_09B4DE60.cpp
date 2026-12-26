@@ -13,7 +13,7 @@ extern "C" {
 extern s32 func_09ACB940_game_task(Unk09AC46B0 *, s32, s32, s32);
 }
 
-void Unk089BCD40::func_09B4DE60_game_task() {
+void Unk089BCD40::vfunc_18() {
     Unk089BCD40_790 *s = &this->unk790;
 
     switch (this->unk790.unk3A) {

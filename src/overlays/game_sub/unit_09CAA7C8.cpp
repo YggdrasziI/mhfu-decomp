@@ -236,7 +236,7 @@ extern void func_09C557E8_game_sub(UnkObj_A *);
 
 }
 
-void Unk089BE048::func_09CAA7C8_game_sub() {
+void Unk089BE048::vfunc_20() {
     Vec b;
     Vec v;
     Vec n;

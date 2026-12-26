@@ -61,7 +61,7 @@ static inline u16 is_own(Unk089CC438 *g) {
 #define OWNER_B1E8 (this->unk10->unk1E8)
 #define RND() func_088900C4(D_08A631A0, 1)
 
-void Unk089BD428::func_09B7E638_game_task() {
+void Unk089BD428::vfunc_2C() {
     Vec pos;
     Vec v;
     Vec at;

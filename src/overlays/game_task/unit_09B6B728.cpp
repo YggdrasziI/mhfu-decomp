@@ -50,7 +50,7 @@ static inline void set_step2(Unk09C18FD0_502C *o) {
     }
 }
 
-void Unk089BD35C::func_09B6B728_game_task() {
+void Unk089BD35C::vfunc_24() {
     vec_copy(&this->unk40, &this->unk50);
     if (this->unk3C != 0) {
         this->unk14 = 0;

@@ -87,7 +87,7 @@ void func_09B60268_game_task(Unk089BD034 *p) {
     p->vfunc_88(0, 1, 0);
 }
 
-void Unk089BD034::func_09B60288_game_task() {
+void Unk089BD034::vfunc_7C() {
     Unk089BD034_790 *q = &this->unk790;
     s32 out;
     u16 id;

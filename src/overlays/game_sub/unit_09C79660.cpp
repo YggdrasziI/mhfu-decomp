@@ -90,7 +90,7 @@ static inline void mul33(Mtx *dst, Mtx *a, char *b) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-void Unk089BDDC8::func_09C79660_game_sub(Unk09D19760_19BC0 *a1) {
+void Unk089BDDC8::vfunc_10(Unk09D19760_19BC0 *a1) {
     Col col;
     f32 fa;
     f32 fb;

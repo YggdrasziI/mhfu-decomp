@@ -38,7 +38,7 @@ void func_09A87068_game_task(Unk089BB330 *);
 void func_09A87118_game_task(Unk089BB330 *);
 void func_09A871E8_game_task(Unk09A652A0 *);
 
-void Unk089BB330::func_09A74DE8_game_task() {
+void Unk089BB330::vfunc_38() {
     if (this->unk15CF != 0) {
         return;
     }

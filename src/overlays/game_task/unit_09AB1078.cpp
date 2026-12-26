@@ -52,7 +52,7 @@ static inline bool test(Unk089BB47C *o) {
     return (o->unk48 & 2) != 0;
 }
 
-void Unk089BB47C::func_09AB1078_game_task() {
+void Unk089BB47C::vfunc_1C() {
     if (!test(this) == 0) {
         F3 pm;
         pm.a = D_09BB87E0_game_task.a;

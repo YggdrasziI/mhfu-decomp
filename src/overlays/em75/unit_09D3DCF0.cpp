@@ -19,7 +19,7 @@ extern "C" {
 
 void func_09ABAEF0(Unk09AC46B0 *o);
 
-void Unk089BB69C::func_09D3DCF0_em75() {
+void Unk089BB69C::vfunc_EC() {
     if (this->unk1E8 == 0x4C || this->unk1E8 == 0x58) {
         if (this->unk280 == 1) {
             return;

@@ -27,7 +27,7 @@ extern UnkRec1D0_A D_09BB89B0[];
 u8 func_09AD8588(Unk09AC46B0 *);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void Unk089BB798::func_09D2C2A0_em40() {
+void Unk089BB798::vfunc_E4() {
     s16 t;
 
     this->unk4B6 = 10;

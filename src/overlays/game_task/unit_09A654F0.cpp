@@ -74,7 +74,7 @@ static inline void setB(u16 v) {
     func_08856884(D_089CC438, 0x18)->b = v;
 }
 
-void Unk09A652A0::func_09A654F0_game_task() {
+void Unk09A652A0::vfunc_40() {
     u16 k;
     f32 h;
 

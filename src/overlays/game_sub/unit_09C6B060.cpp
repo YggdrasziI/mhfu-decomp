@@ -18,7 +18,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
-void Unk089BDD28::func_09C6B060_game_sub() {
+void Unk089BDD28::vfunc_14() {
     PMF p = &Unk09D19760_19030_0::vfunc_20;
 
     if ((u8)(this->unk4C == p) == 1) {

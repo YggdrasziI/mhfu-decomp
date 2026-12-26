@@ -68,7 +68,7 @@ static inline s32 between(char *e, f32 a, f32 b) {
     return 0;
 }
 
-void Unk089BD7B4::func_09B8FC50_game_task() {
+void Unk089BD7B4::vfunc_24() {
     char *e;
 
     e = get_entry(D_09C121B0_game_task, this->unk15);

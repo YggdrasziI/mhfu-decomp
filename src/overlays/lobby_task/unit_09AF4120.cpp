@@ -52,7 +52,7 @@ static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
     }
 }
 
-void Unk089BB09C::func_09AF4120_lobby_task() {
+void Unk089BB09C::vfunc_20() {
     Vec ofs;
 
     vec_add(&this->unkA0, &this->unk90, &this->unkA0);

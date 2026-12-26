@@ -156,7 +156,7 @@ static inline void apply_rot_z(Mtx *m, f32 ang) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-void Unk089BDD78::func_09C6F720_game_sub(Unk09D19760_19BC0 *a1) {
+void Unk089BDD78::vfunc_10(Unk09D19760_19BC0 *a1) {
     Col col;
     Vec rot;
     Vec scale;

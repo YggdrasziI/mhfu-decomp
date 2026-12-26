@@ -26,7 +26,7 @@ static inline void set_pm(Unk09D19760_19030_0 *o) {
     }
 }
 
-void Unk089BDDA0::func_09C76838_game_sub() {
+void Unk089BDDA0::vfunc_1C() {
     if ((u8)!test_flag(this) == 0) {
         set_pm(this);
         return;

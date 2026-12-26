@@ -60,7 +60,7 @@ static inline void vec_scale(Vec *src, Vec *dst, f32 s) {
     }
 }
 
-void Unk089BB0C4::func_09AF5350_lobby_task() {
+void Unk089BB0C4::vfunc_20() {
     Vec ofs;
 
     if (D_09CFBBF0->unk5 != 1) {

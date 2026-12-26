@@ -19,7 +19,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 
-void Unk089BDC88::func_09C659B0_game_sub() {
+void Unk089BDC88::vfunc_14() {
     char *obj;
     Unk09D19760_19BC0 **list;
     s32 i;

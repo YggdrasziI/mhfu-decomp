@@ -67,7 +67,7 @@ static inline f32 vec_dist(Vec *a, Vec *b) {
     return r;
 }
 
-void Unk089BB69C::func_09D3F580_em75() {
+void Unk089BB69C::vfunc_90() {
     Vec b;
     Vec a;
     Vec t;

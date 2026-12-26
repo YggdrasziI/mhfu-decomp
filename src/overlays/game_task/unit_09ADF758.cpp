@@ -23,7 +23,7 @@ extern void func_09AC8630_game_task(UnkObj_A *, s32, s32);
 extern void func_09C97120(UnkObj_A *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 }
 
-void Unk089BC074::func_09ADF758_game_task() {
+void Unk089BC074::vfunc_E4() {
     this->unk4B6 = 10;
     this->unk4C4 = D_09BB89B0_game_task[this->unk1E8].unk154;
     func_09C97120(this, 2, 0x17, 50.0f, 1.5f, this->unk4C4);

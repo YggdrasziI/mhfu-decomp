@@ -26,7 +26,7 @@ extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void Unk089BDF30::func_09C97368_game_sub() {
+void Unk089BDF30::vfunc_14() {
     s32 i;
     Unk09D19760_19BC0 *e;
     PMF pm = &Unk09D19760_19030_0::vfunc_20;

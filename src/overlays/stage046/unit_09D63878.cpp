@@ -57,11 +57,11 @@ static inline f32 fsqrt(f32 x) {
     return r;
 }
 
-void Unk089C17D0::func_09D63878_stage046() {
+void Unk089C17D0::vfunc_1C() {
     this->vfunc_20();
 }
 
-void Unk089C17D0::func_09D63888_stage046() {
+void Unk089C17D0::vfunc_20() {
     f32 dx, dz;
     f32 d;
     Vec best;
@@ -105,7 +105,7 @@ void Unk089C17D0::func_09D63888_stage046() {
         func_088C6BCC(D_09A4F060, a, b, 0, 0xC0, 0xB, &best, c);
     }
     if (D_09CFBBF0->unk5 != 1) {
-        this->func_088CA558();
+        this->Unk09A4F060_0::vfunc_20();
     }
 }
 

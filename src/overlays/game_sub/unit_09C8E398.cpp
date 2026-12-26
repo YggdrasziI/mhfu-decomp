@@ -281,7 +281,7 @@ extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void Unk089BDE90::func_09C8E398_game_sub() {
+void Unk089BDE90::vfunc_20() {
     Unk089BDE90_60 *e;
     Mtx mm;
     Vec tmp;

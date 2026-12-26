@@ -47,7 +47,7 @@ static inline u16 base_id(Unk09A4F060 *g) {
     return map_id();
 }
 
-void Unk089BB798::func_09D1A200_em40() {
+void Unk089BB798::vfunc_74() {
     func_09D1B770_em40(this);
     this->vfunc_88(0, 1, 0);
     if (D_089CC438->unk6AF12 == 0x2840) {

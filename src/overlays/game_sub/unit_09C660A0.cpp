@@ -148,7 +148,7 @@ extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u8 func_09B4E5E8(UnkObj_A *);
 
-void Unk089BDC88::func_09C660A0_game_sub() {
+void Unk089BDC88::vfunc_20() {
     Unk089BDC88_70 *sub;
     UnkObj_A *own;
     u8 i;

@@ -46,7 +46,7 @@ static inline u16 get_id(Unk09AC46B0 *p) {
     return id == 0xFFFF ? id : func_id(id);
 }
 
-void Unk089BEE08::func_09D1AF68_em55() {
+void Unk089BEE08::vfunc_74() {
     Unk089BEE08_790 *q = &this->unk790;
     s16 r;
 

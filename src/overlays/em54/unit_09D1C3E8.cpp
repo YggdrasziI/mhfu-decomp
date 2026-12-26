@@ -205,7 +205,7 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
     *D_089CC000 = (v); \
     D_089CC000++
 
-void Unk089BEB90::func_09D1C3E8_em54(Unk09C18FD0_50A0 *a1) {
+void Unk089BEB90::vfunc_10(Unk09C18FD0_50A0 *a1) {
     f32 u;
     f32 v;
     Col col;

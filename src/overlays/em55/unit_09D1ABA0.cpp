@@ -13,6 +13,6 @@ extern "C" {
 extern void func_09C57BA0(s32, s32);
 }
 
-void Unk089BEE08::func_09D1ABA0_em55() {
+void Unk089BEE08::vfunc_40() {
     func_09C57BA0((s32)this, 3);
 }

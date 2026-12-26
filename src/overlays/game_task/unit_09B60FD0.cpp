@@ -15,7 +15,7 @@ extern void func_09B61028_game_task(Unk09AC46B0 *);
 extern void func_09B617D8_game_task(Unk09AC46B0 *);
 }
 
-void Unk089BD130::func_09B60FD0_game_task() {
+void Unk089BD130::vfunc_7C() {
     this->unk35E = 99;
     this->unk2BA = 99;
     this->unk790.unk6B = 0;

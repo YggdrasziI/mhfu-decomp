@@ -88,7 +88,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-void Unk089BC368::func_09AF7880_game_task() {
+void Unk089BC368::vfunc_7C() {
     Unk09AC46B0 *b = this;
     Unk089BC368_790 *p = &((Unk089BC368 *)b)->unk790;
     s32 r;

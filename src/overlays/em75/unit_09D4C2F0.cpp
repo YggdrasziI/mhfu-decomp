@@ -154,7 +154,7 @@ static inline u8 is_current(char *o) {
     return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
 }
 
-void Unk089BF3F8::func_09D4C2F0_em75() {
+void Unk089BF3F8::vfunc_20() {
     char *o = (char *)this;
     UnkObj_A *e;
     s32 a;

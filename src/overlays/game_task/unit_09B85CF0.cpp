@@ -15,7 +15,7 @@ extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void Unk089BD548::func_09B85CF0_game_task(s32 arg1) {
+void Unk089BD548::vfunc_14(s32 arg1) {
     char *p = ((char *)this->unk84);
 
     if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {

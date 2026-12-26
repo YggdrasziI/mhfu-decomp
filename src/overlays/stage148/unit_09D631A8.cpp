@@ -7,6 +7,6 @@
 typedef int s32;
 
 /* Its only caller, func_0886E9F4, passes one argument. */
-s32 Unk089C62B8::func_09D631A8_stage148() {
+s32 Unk089C62B8::vfunc_A8() {
     return 0;
 }

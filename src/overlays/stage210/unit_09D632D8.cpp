@@ -10,7 +10,7 @@ extern "C" {
 
 extern u32 *D_089CC000;
 
-void Unk089C9040::func_09D632D8_stage210() {
+void Unk089C9040::vfunc_9C() {
     this->unk3E4[1].unk6 = 0;
     this->unk3E4[0].unk6 = 0;
     this->unk3E4[3].unk6 = 0x88;

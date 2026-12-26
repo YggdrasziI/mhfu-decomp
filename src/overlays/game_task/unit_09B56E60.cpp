@@ -31,7 +31,7 @@ u8 func_09AD8588_game_task(Unk09AC46B0 *);
 u8 func_08865CB8(Unk09AC46B0 *, s32, s32);
 void func_09C97120(Unk09AC46B0 *ent, s32 a, s32 b, f32 x, f32 y, s32 c);
 
-void Unk089BCE3C::func_09B56E60_game_task() {
+void Unk089BCE3C::vfunc_E4() {
     this->unk4C4 = D_09BB89B0_game_task[this->unk1E8].unk154;
     this->unk4B6 = 10;
     if (this->unk1E8 == 79) {

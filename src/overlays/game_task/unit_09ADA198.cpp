@@ -7,6 +7,6 @@
 /* func_09ADA198_game_task (game_task.ovl, ULES01213) */
 typedef int s32;
 
-s32 Unk09AC46B0::func_09ADA198_game_task() {
+s32 Unk09AC46B0::vfunc_58() {
     return 1;
 }

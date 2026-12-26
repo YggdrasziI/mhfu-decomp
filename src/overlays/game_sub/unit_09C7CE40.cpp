@@ -70,7 +70,7 @@ static inline bool is_clear(Unk089BDDF0 *o) {
     return !(o->unk48 & 2);
 }
 
-void Unk089BDDF0::func_09C7CE40_game_sub() {
+void Unk089BDDF0::vfunc_1C() {
     Vec v;
     Unk089BDDF0_60 *e;
     s32 i;

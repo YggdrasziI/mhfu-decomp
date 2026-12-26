@@ -69,7 +69,7 @@ static inline UnkObj_A_70 *get_b(Unk09D19760 *g, s32 i) {
     return &g->unk19A20[i];
 }
 
-void Unk089BF43C::func_09D4CD58_em75(Unk09C18FD0_50A0 *a1) {
+void Unk089BF43C::vfunc_10(Unk09C18FD0_50A0 *a1) {
     Ucol col;
     Mtx m;
     Mtx m2;

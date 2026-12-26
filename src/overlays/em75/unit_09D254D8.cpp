@@ -27,7 +27,7 @@ static inline void set_pm(Unk089BF38C *o) {
     }
 }
 
-void Unk089BF38C::func_09D254D8_em75() {
+void Unk089BF38C::vfunc_1C() {
     this->unk3A = 0;
     this->unk60 = ((Owner *)this->unkC)->h324;
     this->unk64 = this->unk2C;

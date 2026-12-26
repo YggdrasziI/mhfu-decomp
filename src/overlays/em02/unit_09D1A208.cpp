@@ -32,7 +32,7 @@ s32 func_09AD7708(UnkObj_A *p, unsigned short arg1);
 void func_09AC8EE0(Unk09AC46B0 *o, s32 idx, s32 a2, s32 a3);
 s32 func_09AC9020(Unk09AC46B0 *o, s16 a1);
 
-void Unk089BE6B0::func_09D1A208_em02() {
+void Unk089BE6B0::vfunc_74() {
     Unk089BE6B0_790 *q = &this->unk790;
     s16 r;
 

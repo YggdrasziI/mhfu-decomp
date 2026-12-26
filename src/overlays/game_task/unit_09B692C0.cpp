@@ -4,6 +4,6 @@
  */
 #include "unk_lists.h"
 
-int Unk089BD290::func_09B692C0_game_task() {
+int Unk089BD290::vfunc_18() {
     return this->unk8A;
 }
