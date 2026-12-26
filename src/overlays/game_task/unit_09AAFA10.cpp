@@ -4,7 +4,9 @@
  */
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_lists.h"
 
+extern "C" {
 /* func_09AAFA10_game_task (game_task.ovl, ULES01213)
  *
  * VFPU code in asm blocks. Switches on the half-word at 0x324 of the owner
@@ -32,8 +34,8 @@ extern Unk089CC438 *D_089CC438;
 extern u8 func_08864348(UnkObj_A_80 *, s32, float);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern f32 func_088526B4(Unk089CC438 *);
-extern s32 func_09CAEEE8(s32, s32, s32, s32, s32, Vec *, Vec *, char *, char *, char *, char *);
-extern s32 func_09CAEB30(s32, UnkObj_A *, s32, s32, s32, s32, s32, Vec *, Vec *, char *, char *, char *, char *);
+extern s32 func_09CAEEE8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
+extern s32 func_09CAEB30(s32, UnkObj_A *, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -58,52 +60,54 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
     }
 }
 
-void func_09AAFA10_game_task(char *o) {
-    char *m;
+void Unk089BB404::func_09AAFA10_game_task() {
+    UnkObj_A *m;
     Vec v50;
     Vec v40;
 
-    m = *(char **)(o + 0xC);
-    switch (*(u16 *)(m + 0x324)) {
+    m = this->unkC;
+    switch (m->unk324) {
     case 0x414:
-        if ((u8)func_08864348((UnkObj_A_80 *)(m + 0x80), 0, 28.0f) == 1) {
-            func_08865F24((UnkObj_A *)m, &v50, 0xE);
+        if ((u8)func_08864348(&m->unk80, 0, 28.0f) == 1) {
+            func_08865F24(m, &v50, 0xE);
             vec_add(&D_09C10F00_game_task, &v50, &v50);
             vec_set(&v40, 0.0f, 3.14159265f * func_088526B4(D_089CC438), 0.0f, 0.0f);
-            func_09CAEEE8(0x204C, *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 0x11, 0xC, &v50, &v40,
-                          o + 0x60, D_09BB8238_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
+            func_09CAEEE8(0x204C, this->unk2C, this->unk30, 0x11, 0xC, &v50, &v40,
+                          &this->unk60, D_09BB8238_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
         }
-        if ((u8)func_08864348((UnkObj_A_80 *)(m + 0x80), 0, 38.0f) == 1) {
-            func_08865F24((UnkObj_A *)m, &v50, 0xE);
+        if ((u8)func_08864348(&m->unk80, 0, 38.0f) == 1) {
+            func_08865F24(m, &v50, 0xE);
             vec_add(&D_09C10F00_game_task, &v50, &v50);
             vec_set(&v40, 0.0f, 3.14159265f * func_088526B4(D_089CC438), 0.0f, 0.0f);
-            func_09CAEEE8(0x204C, *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 0x12, 0xC, &v50, &v40,
-                          o + 0x60, D_09BB8238_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
+            func_09CAEEE8(0x204C, this->unk2C, this->unk30, 0x12, 0xC, &v50, &v40,
+                          &this->unk60, D_09BB8238_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
         }
         break;
     case 0x43E:
-        if ((u8)func_08864348((UnkObj_A_80 *)(m + 0x80), 0, 66.0f) == 1) {
+        if ((u8)func_08864348(&m->unk80, 0, 66.0f) == 1) {
             vec_set(&v40, 0.0f, 3.14159265f * func_088526B4(D_089CC438), 0.0f, 0.0f);
-            func_09CAEB30(0x204C, (UnkObj_A *)*(s32 *)(o + 0xC), *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 0x11, 0xC, 3,
-                          &D_09C10F00_game_task, &v40, o + 0x60, D_09BB8260_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
+            func_09CAEB30(0x204C, this->unkC, this->unk2C, this->unk30, 0x11, 0xC, 3,
+                          &D_09C10F00_game_task, &v40, &this->unk60, D_09BB8260_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
         }
-        if ((u8)func_08864348((UnkObj_A_80 *)(m + 0x80), 0, 66.0f) == 1) {
+        if ((u8)func_08864348(&m->unk80, 0, 66.0f) == 1) {
             vec_set(&v40, 0.0f, 3.14159265f * func_088526B4(D_089CC438), 0.0f, 0.0f);
-            func_09CAEB30(0x204C, (UnkObj_A *)*(s32 *)(o + 0xC), *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 0x11, 0xC, 3,
-                          &D_09C10F00_game_task, &v40, o + 0x60, D_09BB8260_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
+            func_09CAEB30(0x204C, this->unkC, this->unk2C, this->unk30, 0x11, 0xC, 3,
+                          &D_09C10F00_game_task, &v40, &this->unk60, D_09BB8260_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
         }
         break;
     case 0x440:
-        if ((u8)func_08864348((UnkObj_A_80 *)(m + 0x80), 0, 26.0f) == 1) {
+        if ((u8)func_08864348(&m->unk80, 0, 26.0f) == 1) {
             vec_set(&v40, 0.0f, 3.14159265f * func_088526B4(D_089CC438), 0.0f, 0.0f);
-            func_09CAEB30(0x204C, (UnkObj_A *)*(s32 *)(o + 0xC), *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 0x11, 0xC, 0x10,
-                          &D_09C10F00_game_task, &v40, o + 0x60, D_09BB8288_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
+            func_09CAEB30(0x204C, this->unkC, this->unk2C, this->unk30, 0x11, 0xC, 0x10,
+                          &D_09C10F00_game_task, &v40, &this->unk60, D_09BB8288_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
         }
-        if ((u8)func_08864348((UnkObj_A_80 *)(m + 0x80), 0, 36.0f) == 1) {
+        if ((u8)func_08864348(&m->unk80, 0, 36.0f) == 1) {
             vec_set(&v40, 0.0f, 3.14159265f * func_088526B4(D_089CC438), 0.0f, 0.0f);
-            func_09CAEB30(0x204C, (UnkObj_A *)*(s32 *)(o + 0xC), *(s32 *)(o + 0x2C), *(s32 *)(o + 0x30), 0x11, 0xC, 0x10,
-                          &D_09C10F00_game_task, &v40, o + 0x60, D_09BB8288_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
+            func_09CAEB30(0x204C, this->unkC, this->unk2C, this->unk30, 0x11, 0xC, 0x10,
+                          &D_09C10F00_game_task, &v40, &this->unk60, D_09BB8288_game_task, D_09BB8208_game_task, D_09BB81E0_game_task);
         }
         break;
     }
+}
+
 }

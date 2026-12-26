@@ -207,7 +207,6 @@ extern f32 D_09CEE1C0_game_sub[];
 extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
-extern void func_09C897E8_game_sub(Unk089BDE40 *, Vec *);
 extern void func_09C6F4B8_game_sub(Vec *, s32, f32);
 
 void Unk089BDE40::func_09C867C0_game_sub() {
@@ -258,7 +257,7 @@ void Unk089BDE40::func_09C867C0_game_sub() {
         break;
     case 7:
         if (this->unk38 == 6) {
-            func_09C897E8_game_sub(this, &this->unk10);
+            this->func_09C897E8_game_sub(&this->unk10);
         }
         step = 1;
         break;

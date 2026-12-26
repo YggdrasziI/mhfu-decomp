@@ -342,7 +342,7 @@ segments:
       - [0x37390, cpp, overlays/em75/unit_09D51510]
       - [0x376A0, cpp, overlays/em75/unit_09D51820]
       - [0x37720, cpp, overlays/em75/unit_09D518A0]
-      - [0x37758, c, overlays/em75/unit_09D518D8]
+      - [0x37758, cpp, overlays/em75/unit_09D518D8]
       - [0x378a8, pad, pad_09D51A28]
       - [0x37900, .data, overlays/em75/unit_09D51A80]
       - [0x37BB8, .data, overlays/em75/unit_09D1A320]  # member pointer {0, 0x20, 0}, 8-aligned

@@ -64,7 +64,6 @@ extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern void func_09B734F0_game_task(Unk089BD428 *, UnkObj_A *, s32, s32, Vec *);
-extern void func_09B7F490_game_task(Unk089BD428 *, s32, Vec *);
 extern s32 func_09C397D8(Unk09D1A060 *, f32 *, Vec *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern u8 func_09C3E040(Unk09D1A060 *, Vec *, Vec *, Vec *);
@@ -1398,10 +1397,10 @@ void Unk089BD428::func_09B79378_game_task() {
         h = GROUND(&this->unk40);
         if (this->unk40.y <= h) {
             if (this->unkD != 0xC && h - this->unk40.y > 100.0f) {
-                func_09B7F490_game_task(this, 2, &this->unk40);
+                this->func_09B7F490_game_task(2, &this->unk40);
             } else {
                 SET_Q(h);
-                func_09B7F490_game_task(this, 0, &q);
+                this->func_09B7F490_game_task(0, &q);
             }
                 this->unk1D = 0;
                 this->unk14 = 0;
@@ -1458,7 +1457,7 @@ void Unk089BD428::func_09B79378_game_task() {
             default:
                 if ((this->unkC2 & 1) == 0) {
                     this->func_09B80928_game_task(&q);
-                    func_09B7F490_game_task(this, 0, &q);
+                    this->func_09B7F490_game_task(0, &q);
                 }
                 break;
             case 2:
@@ -1475,7 +1474,7 @@ void Unk089BD428::func_09B79378_game_task() {
                     q.z = this->unk40.z;
                     this->unk11C = q.y;
                     this->func_09B80928_game_task(&q);
-                    func_09B7F490_game_task(this, 0, &q);
+                    this->func_09B7F490_game_task(0, &q);
                 }
                 break;
             case 1:
@@ -1511,10 +1510,10 @@ void Unk089BD428::func_09B79378_game_task() {
         h = GROUND(&this->unk40);
         if (this->unk40.y <= h) {
             if (h - this->unk40.y > 100.0f) {
-                func_09B7F490_game_task(this, 2, &this->unk40);
+                this->func_09B7F490_game_task(2, &this->unk40);
             } else {
                 SET_Q(h);
-                func_09B7F490_game_task(this, 0, &this->unk40);
+                this->func_09B7F490_game_task(0, &this->unk40);
             }
                 this->unk1D = 0;
                 this->unk14 = 0;
@@ -1527,7 +1526,7 @@ void Unk089BD428::func_09B79378_game_task() {
         h = GROUND(&this->unk40);
         if (this->unk40.y <= h) {
             SET_Q(h);
-            func_09B7F490_game_task(this, 0, &q);
+            this->func_09B7F490_game_task(0, &q);
                 this->unk1D = 0;
                 this->unk14 = 0;
                 set_pm(this, &Unk09C18FD0_502C::vfunc_28);
@@ -1537,10 +1536,10 @@ void Unk089BD428::func_09B79378_game_task() {
         h = GROUND(&this->unk40);
         if (this->unk40.y <= h) {
             if (h - this->unk40.y > 100.0f) {
-                func_09B7F490_game_task(this, 2, &this->unk40);
+                this->func_09B7F490_game_task(2, &this->unk40);
             } else {
                 SET_Q(h);
-                func_09B7F490_game_task(this, 0, &q);
+                this->func_09B7F490_game_task(0, &q);
             }
                 this->unk1D = 0;
                 this->unk14 = 0;
@@ -1553,10 +1552,10 @@ void Unk089BD428::func_09B79378_game_task() {
         h = GROUND(&this->unk40);
         if (this->unk40.y <= h) {
             if (h - this->unk40.y > 100.0f) {
-                func_09B7F490_game_task(this, 2, &this->unk40);
+                this->func_09B7F490_game_task(2, &this->unk40);
             } else {
                 SET_Q(h);
-                func_09B7F490_game_task(this, 0, &q);
+                this->func_09B7F490_game_task(0, &q);
             }
                 this->unk110++;
                 this->unk11A = 0x1E;
@@ -1595,10 +1594,10 @@ void Unk089BD428::func_09B79378_game_task() {
         h = GROUND(&this->unk40);
         if (this->unk40.y <= h) {
             if (h - this->unk40.y > 100.0f) {
-                func_09B7F490_game_task(this, 2, &this->unk40);
+                this->func_09B7F490_game_task(2, &this->unk40);
             } else {
                 SET_Q(h);
-                func_09B7F490_game_task(this, 0, &this->unk40);
+                this->func_09B7F490_game_task(0, &this->unk40);
             }
                 this->unk1D = 0;
                 this->unk14 = 0;
@@ -1629,7 +1628,7 @@ void Unk089BD428::func_09B79378_game_task() {
         }
         if (this->unk40.y <= h) {
             SET_Q(h);
-            func_09B7F490_game_task(this, 0, &q);
+            this->func_09B7F490_game_task(0, &q);
                 this->unk1D = 0;
                 this->unk14 = 0;
                 set_pm(this, &Unk09C18FD0_502C::vfunc_28);
@@ -1686,7 +1685,7 @@ void Unk089BD428::func_09B79378_game_task() {
                 this->unk112++;
                 play(this->unk10, 0x44, 0, &this->unk40, 0xE);
             } else {
-                func_09B7F490_game_task(this, 0, &q);
+                this->func_09B7F490_game_task(0, &q);
                 this->unk1D = 0;
                 this->unk14 = 0;
                 set_pm(this, &Unk09C18FD0_502C::vfunc_28);
@@ -1743,7 +1742,7 @@ void Unk089BD428::func_09B79378_game_task() {
         }
         if (this->unk40.y <= h) {
             SET_Q(h);
-            func_09B7F490_game_task(this, 0, &q);
+            this->func_09B7F490_game_task(0, &q);
                 this->unk1D = 0;
                 this->unk14 = 0;
                 set_pm(this, &Unk09C18FD0_502C::vfunc_28);
@@ -1765,10 +1764,10 @@ void Unk089BD428::func_09B79378_game_task() {
         h = GROUND(&this->unk40);
         if (this->unk40.y <= h) {
             if (h - this->unk40.y > 200.0f) {
-                func_09B7F490_game_task(this, 2, &this->unk40);
+                this->func_09B7F490_game_task(2, &this->unk40);
             } else {
                 SET_Q(h);
-                func_09B7F490_game_task(this, 0, &q);
+                this->func_09B7F490_game_task(0, &q);
             }
                 this->unk1D = 0;
                 this->unk14 = 0;
@@ -1797,10 +1796,10 @@ void Unk089BD428::func_09B79378_game_task() {
         h = GROUND(&this->unk40);
         if (this->unk40.y <= h) {
             if (h - this->unk40.y > 100.0f) {
-                func_09B7F490_game_task(this, 2, &this->unk40);
+                this->func_09B7F490_game_task(2, &this->unk40);
             } else {
                 SET_Q(h);
-                func_09B7F490_game_task(this, 0, &q);
+                this->func_09B7F490_game_task(0, &q);
             }
                 this->unk1D = 0;
                 this->unk14 = 0;
@@ -1849,7 +1848,7 @@ void Unk089BD428::func_09B79378_game_task() {
             if (this->unk40.y > h - 50.0f && this->unk40.y < 50.0f + h) {
                 SET_Q(h);
                 this->unk11C = h;
-                func_09B7F490_game_task(this, 0, &q);
+                this->func_09B7F490_game_task(0, &q);
             } else if (this->unk40.y < h && this->unk50.y > h) {
                 f = (h - this->unk50.y) / (this->unk40.y - this->unk50.y);
                 v.x = f * (this->unk40.x - this->unk50.x);
@@ -1861,7 +1860,7 @@ void Unk089BD428::func_09B79378_game_task() {
                 if (q.y > h - 50.0f || q.y < 50.0f + h) {
                     q.y = h;
                 }
-                func_09B7F490_game_task(this, 0, &q);
+                this->func_09B7F490_game_task(0, &q);
             }
         }
         break;

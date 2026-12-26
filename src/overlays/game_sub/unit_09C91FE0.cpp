@@ -28,21 +28,6 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Rec {
-    char *obj;
-    char pad4[0xC];
-    Vec v;
-    f32 f20;
-    f32 f24;
-    f32 f28;
-    char pad2C[0x18];
-    s16 timer;
-    u8 active;
-    u8 copy;
-    u8 state;
-    char pad49[7];
-} Rec;
-
 #pragma optimize_for_size off
 
 extern "C" {
@@ -50,7 +35,6 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *arg0, s32 arg1);
 extern u8 func_08865BAC(UnkObj_A *arg0);
-extern void func_09C922D8_game_sub(Unk09D19760_19030_0 *o, Rec *r);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -60,48 +44,48 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 void Unk089BDEB8::func_09C91FE0_game_sub() {
-    Rec *r;
+    Unk089BDEB8_60 *r;
     s16 i;
     s16 none;
     char *p0C = ((char *)this->unkC);
 
     this->unk48 |= 0x10;
-    r = (Rec *)((char *)this + 0x60);
+    r = this->unk60;
     none = 1;
     for (i = 0; i < 3; i++) {
-        if (r->obj != 0) {
-            *(s32 *)(r->obj + 4) |= 4;
+        if (r->unk0 != 0) {
+            r->unk0->unk4 |= 4;
         }
-        if (r->active != 0) {
+        if (r->unk46 != 0) {
             none = 0;
-            switch (r->state) {
+            switch (r->unk48) {
             case 0:
-                if (--r->timer <= 0) {
-                    r->state++;
-                    r->copy = 1;
+                if (--r->unk44 <= 0) {
+                    r->unk48++;
+                    r->unk47 = 1;
                 }
                 break;
             case 1:
-                func_09C922D8_game_sub(this, r);
-                if (r->v.y <= this->unk10.y) {
-                    r->state++;
-                    r->timer = 100;
-                    r->v.y = this->unk10.y;
-                    r->f20 *= 1.8f;
-                    r->f28 *= 1.8f;
-                    r->f24 = 3.0f + 0.15f * (f32)(func_088900C4(D_08A631A0, 1) & 0x1F);
+                this->func_09C922D8_game_sub(r);
+                if (r->unk10.y <= this->unk10.y) {
+                    r->unk48++;
+                    r->unk44 = 100;
+                    r->unk10.y = this->unk10.y;
+                    r->unk20.x *= 1.8f;
+                    r->unk20.z *= 1.8f;
+                    r->unk20.y = 3.0f + 0.15f * (f32)(func_088900C4(D_08A631A0, 1) & 0x1F);
                 }
                 break;
             case 2:
-                func_09C922D8_game_sub(this, r);
-                if (--r->timer <= 0) {
-                    r->active = 0;
+                this->func_09C922D8_game_sub(r);
+                if (--r->unk44 <= 0) {
+                    r->unk46 = 0;
                 }
                 break;
             }
-            if (r->copy != 0) {
-                vec_copy(&r->v, (Vec *)(r->obj + 0x10));
-                *(u32 *)(r->obj + 4) &= 0xFFFFFFFB;
+            if (r->unk47 != 0) {
+                vec_copy(&r->unk10, &r->unk0->unk10);
+                r->unk0->unk4 &= 0xFFFFFFFB;
             }
             r++;
         }

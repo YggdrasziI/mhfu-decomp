@@ -2,6 +2,10 @@
  * Bounds (hypothesis): one function, func_09AF4C08_lobby_task.
  */
 #include "unk_model.h"
+#include "unk_mtx.h"
+#include "unk_lists.h"
+
+extern "C" {
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -10,45 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    Vec pos;
-    char pad20[4];
-    u8 kind;
-    char pad25[3];
-    u8 step;
-    char pad29[2];
-    u8 b2B;
-    char *mdl;
-    char *tex;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-    char pad3C[8];
-    char *node;
-    u32 flags;
-    char pad4C[12];
-    char pad58[8];
-    s16 part;
-    u16 life;
-    char pad64[12];
-    Vec base;
-    Vec speed;
-    Vec scale;
-    Mtx mtx;
-} Obj;
 
 extern void func_08862354(Mtx *, char *);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
@@ -112,9 +77,9 @@ static inline void mtx_rot_z(Mtx *m, f32 a) {
 }
 
 static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
-    m->m[12] = x;
-    m->m[13] = y;
-    m->m[14] = z;
+    m->r[3].x = x;
+    m->r[3].y = y;
+    m->r[3].z = z;
 }
 
 static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
@@ -138,7 +103,7 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void func_09AF4C08_lobby_task(Obj *o) {
+void Unk089BB0C4::func_09AF4C08_lobby_task() {
     Mtx m;
     Vec v;
     Mtx rot;
@@ -149,40 +114,42 @@ void func_09AF4C08_lobby_task(Obj *o) {
     s32 pitch;
     s32 yaw;
 
-    mtx_copy(&o->mtx, &m);
-    mtx_rot_z(&rot, o->scale.z);
+    mtx_copy(&this->unkA0, &m);
+    mtx_rot_z(&rot, this->unk90.z);
     mul33(&m, &rot, &m);
-    mtx_trans(&m, o->pos.x, o->pos.y, o->pos.z);
-    func_08862354(&m, o->mdl + 0x10);
-    func_08862BB8((UnkObj_A_50 *)o->mdl, o->part, 0xFF);
-    func_088629DC((UnkObj_A_50 *)o->mdl, o->part, 0xFF, 0xFF, 0xFF);
-    n = func_08862748((UnkObj_A_50_0 *)(*(char **)o->mdl), (s16)o->part);
+    mtx_trans(&m, this->unk10.x, this->unk10.y, this->unk10.z);
+    func_08862354(&m, (char *)this->unk2C + 0x10);
+    func_08862BB8(this->unk2C, this->unk60, 0xFF);
+    func_088629DC(this->unk2C, this->unk60, 0xFF, 0xFF, 0xFF);
+    n = func_08862748((UnkObj_A_50_0 *)(*(char **)this->unk2C), (s16)this->unk60);
     if (n > 1) {
-        p = func_08862768((UnkObj_A_50_0 *)(*(char **)o->mdl), (s16)o->part, 0);
+        p = func_08862768((UnkObj_A_50_0 *)(*(char **)this->unk2C), (s16)this->unk60, 0);
         for (i = 0; i < n; i++) {
-            e = *(u8 **)(o->mdl + 8) + *p++ * 16;
-            if (i == 0 || (i == 2 && o->kind != 0)) {
+            e = *(u8 **)((char *)this->unk2C + 8) + *p++ * 16;
+            if (i == 0 || (i == 2 && this->unk24 != 0)) {
                 e[3] = 0xFF;
             } else {
                 e[3] = 0;
             }
         }
     }
-    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->tex, (u8)o->part);
-    v.x = o->pos.x;
-    v.y = o->pos.y;
-    v.z = o->pos.z;
-    v.w = o->pos.w;
-    if (o->kind == 0) {
-        yaw = (s32)(0.5f + 65536.0f * func_09AF4F40_lobby_task(o->speed.x, o->speed.z) / 6.2831855f) & 0xFFFF;
-        pitch = (s32)(0.5f + 65536.0f * -func_09AF4F40_lobby_task(o->speed.y,
-            func_09AF4F18_lobby_task(o->speed.x * o->speed.x + o->speed.z * o->speed.z)) / 6.2831855f) & 0xFFFF;
+    func_0886171C(this->unk2C, 0, this->unk30, (u8)this->unk60);
+    v.x = this->unk10.x;
+    v.y = this->unk10.y;
+    v.z = this->unk10.z;
+    v.w = this->unk10.w;
+    if (this->unk24 == 0) {
+        yaw = (s32)(0.5f + 65536.0f * func_09AF4F40_lobby_task(this->unk80.x, this->unk80.z) / 6.2831855f) & 0xFFFF;
+        pitch = (s32)(0.5f + 65536.0f * -func_09AF4F40_lobby_task(this->unk80.y,
+            func_09AF4F18_lobby_task(this->unk80.x * this->unk80.x + this->unk80.z * this->unk80.z)) / 6.2831855f) & 0xFFFF;
         yaw = (yaw + 0x8000) & 0xFFFF;
     } else {
-        pitch = (o->h38 * 0x1A3 + 0x5555) & 0xFFFF;
+        pitch = (this->unk38 * 0x1A3 + 0x5555) & 0xFFFF;
         yaw = 0x4000;
         v.y -= 10.0f;
         v.z += 20.0f;
     }
     func_09C58C50(pitch, yaw, 2, &v, 1.0f);
+}
+
 }

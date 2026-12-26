@@ -36,7 +36,6 @@ extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C7F4F0(Vec *, s32, s32, u16, f32, s32);
 extern void func_09C7F568(Vec *, u8, u8, f32, u8);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
-extern void func_09B7F490_game_task(Unk089BD428 *, s32, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -81,7 +80,7 @@ void Unk089BD428::func_09B7E638_game_task() {
         pos.z = this->unk40.z;
         this->unk1D = 0;
         SET_PMF(D_09C01898_game_task, D_09C018A0_game_task)
-        func_09B7F490_game_task(this, 1, &pos);
+        this->func_09B7F490_game_task(1, &pos);
         break;
     case 2: case 3: case 9: case 13: case 14: case 16: case 17: case 20:
     case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29:

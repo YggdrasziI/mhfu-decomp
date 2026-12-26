@@ -33,9 +33,9 @@ extern s32 func_08866284(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09B64140_game_task(Unk09C18FD0 *, char *, Vec *, s32);
-extern void func_09B63F60_game_task(Unk09C18FD0 *, char *, Vec *, s32, s32, u16, u16);
-extern void func_09B73670_game_task(char *, UnkObj_A *, s32, s32, Vec *, u16, u16);
+extern void func_09B64140_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32);
+extern void func_09B63F60_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32, s32, u16, u16);
+extern void func_09B73670_game_task(Unk089BD428 *, UnkObj_A *, s32, s32, Vec *, u16, u16);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C5B9C8(Vec *, s32, s32, f32);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
@@ -53,17 +53,17 @@ extern void func_09C9BD10(Vec *, s32, s32, f32, s32);
 extern void func_09CB9A60(Vec *, u16, f32);
 extern void func_09D1A298(Vec *, s32, f32, u16, u16);
 
-static inline bool is_own(char *self) {
+static inline bool is_own(Unk089BD428 *self) {
     Unk089CC438 *g = D_089CC438;
-    return *(u16 *)(self + 0x18) == g->unk6AF0E;
+    return self->unk18 == g->unk6AF0E;
 }
 
 static inline u16 own_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline void play(char *o, s32 id, s32 a4, Vec *pos, s32 a6) {
-    func_09ACB3E0_game_task((UnkObj_A *)o, id, D_089AA1C8[*(u8 *)(o + 0x1E8)], func_08866284((UnkObj_A *)o), a4, pos, a6);
+static inline void play(UnkObj_A *o, s32 id, s32 a4, Vec *pos, s32 a6) {
+    func_09ACB3E0_game_task(o, id, D_089AA1C8[o->unk1E8], func_08866284(o), a4, pos, a6);
 }
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -73,21 +73,21 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-#define KIND (*(u8 *)(self + 0xD))
-#define TYPE (*(u8 *)(self + 0x8B))
-#define OWNER (*(char **)(self + 0x10))
-#define ID (*(u8 *)(OWNER + 0x1E8))
-#define POS ((Vec *)(self + 0x40))
-#define YAW (*(s32 *)(self + 0x94))
-#define YAWH (*(u16 *)(self + 0x94))
-#define PITCHH (*(u16 *)(self + 0x90))
-#define OWN ((s32)(*(u16 *)(self + 0x18) == D_089CC438->unk6AF0E) == 1)
+#define KIND (this->unkD)
+#define TYPE (this->unk8B)
+#define OWNER (this->unk10)
+#define ID (OWNER->unk1E8)
+#define POS (&this->unk40)
+#define YAW (this->unk90[1])
+#define YAWH (*(u16 *)&this->unk90[1])
+#define PITCHH (*(u16 *)&this->unk90[0])
+#define OWN ((s32)(this->unk18 == D_089CC438->unk6AF0E) == 1)
 #define SPAWN(n) func_09B64140_game_task(D_09C18FD0_game_task, OWNER, pos, n)
-#define SHOT(n, d) func_09B73670_game_task(self, (UnkObj_A *)OWNER, n, 0, pos, 0xE000, d)
+#define SHOT(n, d) func_09B73670_game_task(this, OWNER, n, 0, pos, 0xE000, d)
 #define RING(d) func_09B63F60_game_task(D_09C18FD0_game_task, OWNER, pos, 0x27, 0, 0xEAAC, d)
 #define RND() func_088900C4(D_08A631A0, 1)
 
-void func_09B7F490_game_task(char *self, s32 arg1, Vec *pos) {
+void Unk089BD428::func_09B7F490_game_task(s32 arg1, Vec *pos) {
     Vec mid;
     Vec at;
     f32 f;
@@ -137,7 +137,7 @@ void func_09B7F490_game_task(char *self, s32 arg1, Vec *pos) {
         break;
     case 1:
         if (OWN) {
-            if (*(s16 *)(self + 0xC2) & 2) {
+            if (this->unkC2 & 2) {
                 play(OWNER, 0x25, 0, POS, 1);
             }
             func_09C7F488(pos, 0xD, ID, 1.0f);
@@ -198,8 +198,8 @@ void func_09B7F490_game_task(char *self, s32 arg1, Vec *pos) {
         if (OWN) {
             play(OWNER, 0x25, 0, POS, 1);
         }
-        mid.x = 0.5f * pos->x + 0.5f * *(f32 *)(OWNER + 0x200);
-        mid.z = 0.5f * pos->z + 0.5f * *(f32 *)(OWNER + 0x208);
+        mid.x = 0.5f * pos->x + 0.5f * OWNER->unk200.x;
+        mid.z = 0.5f * pos->z + 0.5f * OWNER->unk200.z;
         mid.y = func_09C3FB70(D_09D1A060, &mid, 0);
         SPAWN(0x33);
         break;
@@ -341,10 +341,10 @@ void func_09B7F490_game_task(char *self, s32 arg1, Vec *pos) {
     case 36:
     case 37:
     case 38:
-        if (is_own(self)) {
+        if (is_own(this)) {
             play(OWNER, 0x25, 0, POS, 0xE);
         }
-        if ((s32)(*(u16 *)(self + 0x18) == own_id(D_089CC438)) == 1) {
+        if ((s32)(this->unk18 == own_id(D_089CC438)) == 1) {
             switch (KIND) {
             case 36:
             case 37:
@@ -354,7 +354,7 @@ void func_09B7F490_game_task(char *self, s32 arg1, Vec *pos) {
             case 38:
                 SPAWN(0x39);
                 f = 1.2f;
-                if (*(u8 *)(self + 0x8A) == 0) {
+                if (this->unk8A == 0) {
                     RING(0x2000);
                     RING(0x6000);
                     RING(0xA000);

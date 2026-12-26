@@ -30,11 +30,6 @@ typedef union Col {
     B4 c;
 } Col;
 
-typedef struct Key {
-    s32 key;
-    u32 color;
-} Key;
-
 typedef struct Mat {
     B4 c0;
     B4 c4;
@@ -59,21 +54,21 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
-extern Key *D_09C00708_game_task[];
-extern Key D_09C007D0_game_task[];
-extern Key D_09C007E8_game_task[];
-extern Key D_09C00800_game_task[];
-extern const Key D_09C00850_game_task[];
-extern Key D_09C00948_game_task[];
-extern Key *D_09C00B40_game_task[];
+extern Unk09C007D0 *D_09C00708_game_task[];
+extern Unk09C007D0 D_09C007D0_game_task[];
+extern Unk09C007D0 D_09C007E8_game_task[];
+extern Unk09C007D0 D_09C00800_game_task[];
+extern const Unk09C007D0 D_09C00850_game_task[];
+extern Unk09C007D0 D_09C00948_game_task[];
+extern Unk09C007D0 *D_09C00B40_game_task[];
 extern s16 D_09C00B58_game_task[];
 extern s16 D_09C00B68_game_task[];
-extern Key D_09C00BC0_game_task[];
-extern Key D_09C00BE8_game_task[];
-extern Key D_09C00C00_game_task[];
-extern Key *D_09C00C78_game_task[];
-extern const Key D_09C00CB0_game_task[];
-extern Key D_09C00CF0_game_task[];
+extern Unk09C007D0 D_09C00BC0_game_task[];
+extern Unk09C007D0 D_09C00BE8_game_task[];
+extern Unk09C007D0 D_09C00C00_game_task[];
+extern Unk09C007D0 *D_09C00C78_game_task[];
+extern const Unk09C007D0 D_09C00CB0_game_task[];
+extern Unk09C007D0 D_09C00CF0_game_task[];
 extern s16 D_09C00E08_game_task[];
 extern s16 D_09C00F10_game_task[];
 extern s16 D_09C014C0_game_task[];
@@ -84,7 +79,6 @@ extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
 extern void func_08861D7C(UnkObj_A_50 *, UnkObj_A_70 *, Mtx *, s16, u16, Col);
 extern void func_09C34320(Unk09D19760 *, Col *);
-extern void func_09B80AF8_game_task(Unk089BD428 *, Key *, s32, Col *);
 
 static inline void mtx_identity(Mtx *dst) {
     asm {
@@ -334,7 +328,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
     Vec scl;
     s16 n6;
     u8 r, g, b;
-    Key **tbl;
+    Unk09C007D0 **tbl;
     s16 life, n, n2;
     u8 cr, cg, cb;
     s32 span;
@@ -350,7 +344,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
     f32 h;
     char *mdl, *tex, *tex0;
     Mdl *mdl0;
-    Key *key;
+    Unk09C007D0 *key;
     Unk089BD428_130 *p;
     s8 id;
 
@@ -447,13 +441,13 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                     GE_U(u);
                     mul33(CAM, &m, &m);
                     t = 2;
-                    func_09B80AF8_game_task(this, key, this->unk8A, &col);
+                    this->func_09B80AF8_game_task(key, this->unk8A, &col.w);
                 } else {
                     md = 1;
                     if (p->unk10 == 2) {
                         t = 2;
                     }
-                    func_09B80AF8_game_task(this, key, this->unkC2 % 9, &col);
+                    this->func_09B80AF8_game_task(key, this->unkC2 % 9, &col.w);
                 }
                 c.w = col.w;
                 c.c.b3 = alpha;
@@ -644,7 +638,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
             key = D_09C00BE8_game_task;
             break;
         }
-        func_09B80AF8_game_task(this, key, p->unk12, &col);
+        this->func_09B80AF8_game_task(key, p->unk12, &col.w);
         SCALE(&m, scl);
         rot_z(&m, ANGU(p->unk18));
         POS();
@@ -676,10 +670,10 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                     default:
                         return;
                     }
-                    key = (Key *)D_09C00850_game_task;
+                    key = (Unk09C007D0 *)D_09C00850_game_task;
                     v = 1.0f - 0.125f * (f32)(this->unkC2 & 7);
                     GE_V(v);
-                    func_09B80AF8_game_task(this, key, p->unk12, &col);
+                    this->func_09B80AF8_game_task(key, p->unk12, &col.w);
                     break;
                 case 1:
                     switch (p->unk10) {
@@ -773,7 +767,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                         continue;
                     }
                     if (flag2) {
-                        func_09B80AF8_game_task(this, D_09C00948_game_task, p->unk12, &col);
+                        this->func_09B80AF8_game_task(D_09C00948_game_task, p->unk12, &col.w);
                     } else {
                         col.w = (p->unk11 << 24) | 0xFFFFFF;
                     }
@@ -816,7 +810,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
         for (i = 0; i < n6; i++, p++) {
             s16 lim = D_09C00B58_game_task[p->unk10];
             if (p->unk12 > 0 && p->unk12 <= lim) {
-                func_09B80AF8_game_task(this, D_09C00B40_game_task[p->unk10], p->unk12, &col);
+                this->func_09B80AF8_game_task(D_09C00B40_game_task[p->unk10], p->unk12, &col.w);
                 md = D_09C00B68_game_task[p->unk10];
                 switch (nd->unk10) {
                 case 0:
@@ -902,7 +896,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
             }
             POS();
             key = D_09C00BC0_game_task;
-            func_09B80AF8_game_task(this, key, p->unk12, &col);
+            this->func_09B80AF8_game_task(key, p->unk12, &col.w);
             u = 0.25f * (f32)((this->unk112 >> 1) % 3);
             v = 0.125f - 0.015625f * (f32)p->unk12;
             GE_U(u);
@@ -1042,10 +1036,10 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                         continue;
                     }
                     md = 0;
-                    key = (Key *)D_09C00CB0_game_task;
+                    key = (Unk09C007D0 *)D_09C00CB0_game_task;
                     v = 1.0f - 0.125f * (f32)(this->unkC2 & 7);
                     GE_V(v);
-                    func_09B80AF8_game_task(this, key, p->unk12, &col);
+                    this->func_09B80AF8_game_task(key, p->unk12, &col.w);
                     break;
                 case 1:
                     switch (p->unk10) {
@@ -1088,7 +1082,7 @@ void Unk089BD428::func_09B73808_game_task(Unk09C18FD0_50A0 *nd) {
                     }
                     GE_V(v);
                     if (flag2) {
-                        func_09B80AF8_game_task(this, D_09C00948_game_task, p->unk12, &col);
+                        this->func_09B80AF8_game_task(D_09C00948_game_task, p->unk12, &col.w);
                     } else {
                         col.w = (p->unk11 << 24) | 0xFFFFFF;
                     }
