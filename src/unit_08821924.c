@@ -10,54 +10,40 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-typedef struct {
-    s16 x;
-    s16 y;
-    s16 z;
-} Vec3s;
+extern void func_088D897C(Unk088CE05C *);
+extern void func_088DAAA0(Unk088CE05C *);
+extern u8 func_088DAB94(Unk088CE05C *, s16);
 
-typedef struct {
-    u8 a;
-    u8 b;
-    u16 c;
-    u16 d;
-    Vec3s v;
-} Rec;
-
-extern void func_088D897C(UnkObj_A *);
-extern void func_088DAAA0(UnkObj_A *);
-extern u8 func_088DAB94(UnkObj_A *, s16);
-
-void func_08821924(Unk089CBBEC *arg0, char *arg1) {
+void func_08821924(Unk089CBBEC *arg0, Unk088CE05C *arg1) {
     s32 i;
-    Rec *src;
-    Rec *dst;
+    Unk089CC438_4C0 *src;
+    Unk089CC438_4C0 *dst;
     char *s;
     char *d;
 
     if (arg0->unk1206 == 1) {
         i = 0;
         s = (char *)arg0;
-        d = arg1;
-        for (; i < 5; i++, s += sizeof(Rec), d += sizeof(Rec)) {
-            src = (Rec *)(s + 0x11CA);
-            dst = (Rec *)(d + 0x4F4);
-            dst->a = src->a;
-            dst->b = src->b;
-            dst->c = src->c;
-            dst->d = src->d;
-            dst->v = src->v;
+        d = (char *)arg1;
+        for (; i < 5; i++, s += sizeof(Unk089CC438_4C0), d += sizeof(Unk089CC438_4C0)) {
+            src = (Unk089CC438_4C0 *)(s + 0x11CA);
+            dst = (Unk089CC438_4C0 *)(d + 0x4F4);
+            dst->unk0 = src->unk0;
+            dst->unk1 = src->unk1;
+            dst->unk2 = src->unk2;
+            dst->unk4 = src->unk4;
+            dst->unk6 = src->unk6;
         }
-        dst = (Rec *)(arg1 + 0x4E8);
-        src = (Rec *)((char *)arg0 + 0x11BE);
-        dst->a = src->a;
-        dst->b = src->b;
-        dst->c = src->c;
-        dst->d = src->d;
-        dst->v = src->v;
-        func_088D897C((UnkObj_A *)arg1);
-        func_088DAAA0((UnkObj_A *)arg1);
-        *(u8 *)(arg1 + 0x5F2) = func_088DAB94((UnkObj_A *)arg1, *(s16 *)(arg1 + 0x60C));
+        dst = &arg1->unk4E8;
+        src = (Unk089CC438_4C0 *)((char *)arg0 + 0x11BE);
+        dst->unk0 = src->unk0;
+        dst->unk1 = src->unk1;
+        dst->unk2 = src->unk2;
+        dst->unk4 = src->unk4;
+        dst->unk6 = src->unk6;
+        func_088D897C(arg1);
+        func_088DAAA0(arg1);
+        arg1->unk5F2 = func_088DAB94(arg1, arg1->unk60C);
         arg0->unk1206 = 0;
     }
 }

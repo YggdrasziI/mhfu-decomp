@@ -15,7 +15,7 @@ void func_09ABEEE0_lobby_task(Unk088CE05C *o);
 void func_09ABEEE0_lobby_task(Unk088CE05C *o) {
     switch (o->unk1D5) {
     case 0:
-        *(s8 *)&o->unk4EA = 1;
+        *(s8 *)&o->unk4E8.unk2 = 1;
         ++o->unk1D5;
         func_09ABD0A0_lobby_task(o, 0x294, 0x14, 0);
         break;

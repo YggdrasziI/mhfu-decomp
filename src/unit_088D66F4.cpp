@@ -31,27 +31,27 @@ extern u8 func_0885CE1C(Unk08A62C54 *, u8);
 extern u16 func_0885DF38(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern void func_088DA974(Unk088CE05C *, char *, s32);
 
-void func_088D66F4(char *arg0) {
+void func_088D66F4(Unk088CE05C *arg0) {
     Unk089CC438_4A0 *rec = &D_089CC438->unk4A0;
 
-    *(u8 *)(arg0 + 0x4E0) = rec->unk13;
-    *(u8 *)(arg0 + 0x530) = rec->unk15;
-    *(u8 *)(arg0 + 0x531) = rec->unk16;
-    *(u8 *)(arg0 + 0x532) = rec->unk17;
-    *(s32 *)(arg0 + 0x4E4) = rec->unk1C;
-    *(u8 *)(arg0 + 0x4E1) = rec->unk14;
-    func_088DA974((Unk088CE05C *)arg0, (char *) rec + 0x6A79E, 0xFF);
-    *(u16 *)(arg0 + 0x534) = func_0885DF38(D_08A62C54, &rec->unk20[0]);
-    *(Unk089CC438_4C0 *)(arg0 + 0x4E8) = rec->unk20[0];
-    *(u8 *)(arg0 + 0x1E8) = D_08978488[*(u16 *)(arg0 + 0x534)];
-    *(u8 *)(arg0 + 0x5F3) = func_0885CE00(D_08A62C54, *(u8 *)(arg0 + 0x1E8));
-    *(u8 *)(arg0 + 0x5F4) = func_0885CE1C(D_08A62C54, *(u8 *)(arg0 + 0x1E8));
-    *(u8 *)(arg0 + 0x5F5) = func_0885CDB8(D_08A62C54, (Unk089CC438_4C0 *)(arg0 + 0x4E8));
-    *(Unk089CC438_4C0 *)(arg0 + 0x4F4) = rec->unk20[1];
-    *(Unk089CC438_4C0 *)(arg0 + 0x500) = rec->unk20[2];
-    *(Unk089CC438_4C0 *)(arg0 + 0x50C) = rec->unk20[3];
-    *(Unk089CC438_4C0 *)(arg0 + 0x518) = rec->unk20[4];
-    *(Unk089CC438_4C0 *)(arg0 + 0x524) = rec->unk20[5];
+    arg0->unk4E0 = rec->unk13;
+    arg0->unk530 = rec->unk15;
+    arg0->unk531 = rec->unk16;
+    arg0->unk532 = rec->unk17;
+    *(s32 *)arg0->unk4E4 = rec->unk1C;
+    arg0->unk4E1 = rec->unk14;
+    func_088DA974(arg0, (char *) rec + 0x6A79E, 0xFF);
+    arg0->unk534 = func_0885DF38(D_08A62C54, &rec->unk20[0]);
+    arg0->unk4E8 = rec->unk20[0];
+    arg0->unk1E8 = D_08978488[arg0->unk534];
+    arg0->unk5F3 = func_0885CE00(D_08A62C54, arg0->unk1E8);
+    arg0->unk5F4 = func_0885CE1C(D_08A62C54, arg0->unk1E8);
+    arg0->unk5F5 = func_0885CDB8(D_08A62C54, &arg0->unk4E8);
+    arg0->unk4F4[0] = rec->unk20[1];
+    arg0->unk4F4[1] = rec->unk20[2];
+    arg0->unk4F4[2] = rec->unk20[3];
+    arg0->unk4F4[3] = rec->unk20[4];
+    arg0->unk4F4[4] = rec->unk20[5];
 }
 
 }

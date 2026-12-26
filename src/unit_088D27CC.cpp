@@ -13,8 +13,8 @@ s32 func_088D27CC(Unk088CE05C *arg0);
 }
 
 s32 func_088D27CC(Unk088CE05C *arg0) {
-    if (arg0->unk4E9 != 6) {
+    if (arg0->unk4E8.unk1 != 6) {
         return 0;
     }
-    return (arg0->unk4EC & 0x40) != 0;
+    return (arg0->unk4E8.unk4 & 0x40) != 0;
 }

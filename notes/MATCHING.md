@@ -7405,6 +7405,9 @@ replaces another one often starts by calling it (`this->func_088CE298();` in fun
   `UnkObj_A_80 *`, not in a structure of the unit.
 - One address used twice, written the same way both times, is kept in a saved register. Two spellings of it (a member, a cast) are computed
   twice, as in func_088CE298 (0x4E8).
+- A character built on the stack is a local variable of its class: `Unk088CE05C tmp;` calls func_088CE05C at the start and func_088CE208(&tmp, -1)
+  at each return (func_09AE8CF0_lobby_task, func_09AE8F50_lobby_task). Its equipment is one member of 12 bytes at 0x4E8 and five at 0x4F4,
+  copied whole by func_088CE298 and func_088D66F4 (`include/unk_equip.h`).
 - 0x3FC of `UnkObj_A` is a pointer to a member function, `void (UnkObj_A::*unk3FC)()`: func_08864634 calls it when it is set, the set-up
   functions store `&UnkObj_A::vfunc_10` or `vfunc_38` there, and func_09AC4C30_game_task `&Unk09AC46B0::func_09AC49D8_game_task`.
 - The argument types of a virtual function come from its definitions, not from the calls that load a `u16` field: vfunc_20 takes an `int`

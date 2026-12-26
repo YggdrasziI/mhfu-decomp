@@ -26,7 +26,7 @@ s32 func_09A6F598_game_task(Unk09A652A0 *p, s32 idx)
     }
     n = D_089786B4[(u8)idx * 2];
     if ((u8)func_088D6A1C(p, 0xD9) == 0) {
-        n -= D_08960BA7[p->unk4EA * 28];
+        n -= D_08960BA7[p->unk4E8.unk2 * 28];
         if ((u8)func_088D27F4(p) == 1) {
             n -= 1;
         }

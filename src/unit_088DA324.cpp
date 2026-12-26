@@ -65,22 +65,22 @@ s16 func_088DA398(Unk088CE05C *arg0, u8 arg1) {
     s16 v;
     s16 val;
 
-    kind = arg0->unk4E9;
+    kind = arg0->unk4E8.unk1;
     val = 0;
     flag = 0;
     if (kind == 5) {
-        type = D_08959FDA[arg0->unk4EA * 0x18];
-        elem = D_08959FDC[arg0->unk4EA * 0x18];
-        power = D_08959FDB[arg0->unk4EA * 0x18];
-        elem_val = D_08959FDD[arg0->unk4EA * 0x18];
-        base = D_08959FD9[arg0->unk4EA * 0x18];
+        type = D_08959FDA[arg0->unk4E8.unk2 * 0x18];
+        elem = D_08959FDC[arg0->unk4E8.unk2 * 0x18];
+        power = D_08959FDB[arg0->unk4E8.unk2 * 0x18];
+        elem_val = D_08959FDD[arg0->unk4E8.unk2 * 0x18];
+        base = D_08959FD9[arg0->unk4E8.unk2 * 0x18];
     } else {
 
-        type = D_08960BAD[arg0->unk4EA * 0x1C];
+        type = D_08960BAD[arg0->unk4E8.unk2 * 0x1C];
         elem = 0;
-        power = D_08960BAE[arg0->unk4EA * 0x1C];
+        power = D_08960BAE[arg0->unk4E8.unk2 * 0x1C];
         elem_val = 0;
-        base = D_08960BA9[arg0->unk4EA * 0x1C];
+        base = D_08960BA9[arg0->unk4E8.unk2 * 0x1C];
 
     }
     switch (arg1) {
@@ -148,7 +148,7 @@ s16 func_088DA398(Unk088CE05C *arg0, u8 arg1) {
             v -= 15;
         }
         if (v > 0) {
-            if (arg0->unk4E9 == 5) {
+            if (arg0->unk4E8.unk1 == 5) {
                 switch (*(u8 *)&arg0->unk5F2) {
                 case 0:
                 case 1:

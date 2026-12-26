@@ -3,6 +3,7 @@
 
 #include "unk_base.h"
 #include "unk_model.h"
+#include "unk_equip.h"
 
 /* Objects of the game read by many units. Each field is proven by the matched code that
  * reads it; its name is its offset. Plain C types only (and the virtual tables, for the C++ units): the units define their own

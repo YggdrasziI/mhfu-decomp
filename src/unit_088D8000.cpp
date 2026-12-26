@@ -60,7 +60,7 @@ void func_088D8000(Unk09A652A0 *arg0) {
     if (is_own(arg0) == 0) {
         return;
     }
-    if (arg0->unk4E9 != 6) {
+    if (arg0->unk4E8.unk1 != 6) {
         return;
     }
     if (arg0->unk686 == 0xFF) {
@@ -72,7 +72,7 @@ void func_088D8000(Unk09A652A0 *arg0) {
     } else {
         arg0->unk646 = func_08856884(D_089CC438, arg0->unk686)->unk2;
     }
-    arg0->unk67D = D_089786F8[D_08960BAC[arg0->unk4EA].unk0][arg0->unk55C];
+    arg0->unk67D = D_089786F8[D_08960BAC[arg0->unk4E8.unk2].unk0][arg0->unk55C];
     if (func_088D6A1C(arg0, 0xAA) == 1) {
         arg0->unk67D += 1;
     }

@@ -41,7 +41,7 @@ void func_09ABCB48_lobby_task(Unk088CE05C *self) {
     switch (self->unk480) {
     case 0xD:
         if (func_09A794C8_lobby_task(D_09A0FDC4) == 1) {
-            self->unk4E9 &= 0xEF;
+            self->unk4E8.unk1 &= 0xEF;
         }
         break;
     case 0x16:
@@ -81,7 +81,7 @@ void func_09ABCB48_lobby_task(Unk088CE05C *self) {
         break;
     case 0x1D:
         if (func_09A794C8_lobby_task(D_09A0FDC4) == 1) {
-            self->unk4E9 &= 0xEF;
+            self->unk4E8.unk1 &= 0xEF;
         }
         if (func_0884FB38(D_089CC438, 0x1D) == 1 && D_09B22D70_lobby_task->unk1C == 2) {
             switch (self->unk29A) {

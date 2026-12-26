@@ -73,7 +73,7 @@ void func_0882E2C0(Unk089CBBEC *p, u16 id, u16 x, u16 y, u16 k, u16 h, u8 mode, 
             func_0882C11C(p, x, y, (s16)k, (s16)h, 0xFF, 0xFF, 0xFF, layer, k < 0x15 ? 0xEE : 0x84);
         } else if (k > 0x14) {
             Unk088CE05C *q = (Unk088CE05C *)p->unk530;
-            r = func_0885CD18(D_08A62C54, q->unk4E9, q->unk4EA);
+            r = func_0885CD18(D_08A62C54, q->unk4E8.unk1, q->unk4E8.unk2);
             flag = 0;
             switch (r) {
             case 1:

@@ -36,7 +36,7 @@ void func_09ABC460_lobby_task(Unk088CE05C *self) {
     self->unk21C = self->unk20C;
     func_09ABEA68_lobby_task(self);
     func_09ABD318_lobby_task(self);
-    if ((self->unk4E9 & 2) == 0) {
+    if ((self->unk4E8.unk1 & 2) == 0) {
         self->unk80.unk10[0].unk4 = 2.0f * self->unk488;
         self->unk80.unk10[1].unk4 = 2.0f * self->unk488;
         self->unk80.unk10[2].unk4 = 2.0f * self->unk488;
@@ -45,7 +45,7 @@ void func_09ABC460_lobby_task(Unk088CE05C *self) {
     func_09ABDBC8_lobby_task(self);
     func_09ABD4E8_lobby_task(self);
     func_09ABD190_lobby_task(self);
-    if ((self->unk4E9 & 1) == 0) {
+    if ((self->unk4E8.unk1 & 1) == 0) {
         func_09C3ED98(D_09D1A060, self, (char *)&self->unk200, ((char *)self + 0x290), (char *)&self->unk2CC, (char *)&self->unk2A0);
         if (self->unk280 != 2) {
             self->unk204 = self->unk2CC;

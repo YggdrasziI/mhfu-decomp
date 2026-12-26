@@ -62,7 +62,7 @@ u16 func_088D7AD8(Unk088CE05C *arg0, u16 arg1, u8 arg2) {
     if (arg0->unk5F3 != 1) {
         return 0xFF;
     }
-    if (arg0->unk4E9 != 6) {
+    if (arg0->unk4E8.unk1 != 6) {
         return 0xFF;
     }
     if (arg0->unk1E8 == 0xA) {

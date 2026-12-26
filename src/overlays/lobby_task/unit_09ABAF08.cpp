@@ -1,7 +1,7 @@
 /* unit_09ABAF08: module lobby_task (ULES01213)
  * Bounds (hypothesis): one function, func_09ABAF08_lobby_task.
  */
-#include "unk_objects.h"
+#include "unk_classes.h"
 #include "unk_village.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -20,7 +20,7 @@ extern Unk09CFB898 *D_09CFB898;
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern u8 func_09ABEA20_lobby_task(UnkObj_A *);
 
-void func_09ABAF08_lobby_task(Unk088CE05C *self, u8 *color, s16 part) {
+void func_09ABAF08_lobby_task(Unk089BB034 *self, u8 *color, s16 part) {
     if (func_09C1C108(D_09CFB898) == 6) {
         switch (part) {
         case 8: case 9: case 10: case 11: case 12: case 13:
@@ -47,7 +47,7 @@ void func_09ABAF08_lobby_task(Unk088CE05C *self, u8 *color, s16 part) {
             }
             break;
         case 9:
-            if (self->unk4FB > 0 && *(u8 *)((char *)self + 0x4F9) > 2) {
+            if (self->unk4FB > 0 && self->unk4F9 > 2) {
                 color[3] = 0xFF;
             } else {
                 color[3] = 0;
@@ -61,21 +61,21 @@ void func_09ABAF08_lobby_task(Unk088CE05C *self, u8 *color, s16 part) {
             }
             break;
         case 11:
-            if (self->unk4FB > 0 && *(u8 *)((char *)self + 0x4F9) >= 5 && *(u8 *)((char *)self + 0x4F9) < 7) {
+            if (self->unk4FB > 0 && self->unk4F9 >= 5 && self->unk4F9 < 7) {
                 color[3] = 0xFF;
             } else {
                 color[3] = 0;
             }
             break;
         case 12:
-            if (self->unk4FB > 0 && *(u8 *)((char *)self + 0x4F9) >= 7 && *(u8 *)((char *)self + 0x4F9) < 9) {
+            if (self->unk4FB > 0 && self->unk4F9 >= 7 && self->unk4F9 < 9) {
                 color[3] = 0xFF;
             } else {
                 color[3] = 0;
             }
             break;
         case 13:
-            if (self->unk4FB > 0 && *(u8 *)((char *)self + 0x4F9) >= 9) {
+            if (self->unk4FB > 0 && self->unk4F9 >= 9) {
                 color[3] = 0xFF;
             } else {
                 color[3] = 0;
@@ -99,22 +99,22 @@ void func_09ABAF08_lobby_task(Unk088CE05C *self, u8 *color, s16 part) {
     } else {
         switch (part) {
         case 15:
-            color[3] = (self->unk4FB > 0 && (*(u8 *)((char *)self + 0x4F9) == 5 || *(u8 *)((char *)self + 0x4F9) == 6)) ? 0xFF : 0;
+            color[3] = (self->unk4FB > 0 && (self->unk4F9 == 5 || self->unk4F9 == 6)) ? 0xFF : 0;
             break;
         case 16:
-            color[3] = (self->unk4FB > 0 && (*(u8 *)((char *)self + 0x4F9) == 7 || *(u8 *)((char *)self + 0x4F9) == 8)) ? 0xFF : 0;
+            color[3] = (self->unk4FB > 0 && (self->unk4F9 == 7 || self->unk4F9 == 8)) ? 0xFF : 0;
             break;
         case 17:
-            color[3] = (self->unk4FB > 0 && *(u8 *)((char *)self + 0x4F9) == 9) ? 0xFF : 0;
+            color[3] = (self->unk4FB > 0 && self->unk4F9 == 9) ? 0xFF : 0;
             break;
         case 18:
             color[3] = (func_09ABEA20_lobby_task(self) == 1) ? 0xFF : 0;
             break;
         case 19:
-            color[3] = (self->unk4FB > 0 && *(u8 *)((char *)self + 0x4F9) >= 3) ? 0xFF : 0;
+            color[3] = (self->unk4FB > 0 && self->unk4F9 >= 3) ? 0xFF : 0;
             break;
         case 20:
-            color[3] = (self->unk4FB > 0 && *(u8 *)((char *)self + 0x4F9) > 0) ? 0xFF : 0;
+            color[3] = (self->unk4FB > 0 && self->unk4F9 > 0) ? 0xFF : 0;
             break;
         case 21:
             color[3] = (func_09ABEA20_lobby_task(self) == 1) ? 0 : 0xFF;
@@ -123,21 +123,21 @@ void func_09ABAF08_lobby_task(Unk088CE05C *self, u8 *color, s16 part) {
             if (func_09ABEA20_lobby_task(self) == 1) {
                 color[3] = 0;
             } else {
-                color[3] = (self->unk4FB > 0 && *(u8 *)((char *)self + 0x4F9) >= 3) ? 0 : 0xFF;
+                color[3] = (self->unk4FB > 0 && self->unk4F9 >= 3) ? 0 : 0xFF;
             }
             break;
         case 23:
             if (func_09ABEA20_lobby_task(self) == 1) {
                 color[3] = 0;
             } else {
-                color[3] = (self->unk4FB > 0 && *(u8 *)((char *)self + 0x4F9) >= 3) ? 0xFF : 0;
+                color[3] = (self->unk4FB > 0 && self->unk4F9 >= 3) ? 0xFF : 0;
             }
             break;
         case 24:
             if (func_09ABEA20_lobby_task(self) == 1) {
                 color[3] = 0;
             } else {
-                color[3] = (self->unk4FB > 0 && *(u8 *)((char *)self + 0x4F9) > 0) ? 0xFF : 0;
+                color[3] = (self->unk4FB > 0 && self->unk4F9 > 0) ? 0xFF : 0;
             }
             break;
         case 8:
@@ -152,14 +152,14 @@ void func_09ABAF08_lobby_task(Unk088CE05C *self, u8 *color, s16 part) {
     }
     switch (part) {
     case 5:
-        if (self->unk4FB == 2 && *(u8 *)((char *)self + 0x4F8) == 2) {
+        if (self->unk4FB == 2 && self->unk4F8 == 2) {
             color[3] = 0xFF;
         } else {
             color[3] = 0;
         }
         break;
     case 6:
-        if (self->unk4FB == 2 && *(u8 *)((char *)self + 0x4F8) == 1 && self->unk324 == 0x43F) {
+        if (self->unk4FB == 2 && self->unk4F8 == 1 && self->unk324 == 0x43F) {
             color[3] = 0xFF;
         } else {
             color[3] = 0;

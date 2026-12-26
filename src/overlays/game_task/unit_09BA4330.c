@@ -25,7 +25,7 @@ u32 func_09BA4330_game_task(Unk09A652A0 *p) {
         return 0;
     }
     for (e = D_08979488; e->id != 999; e++) {
-        if (e->id == p->unk4EA) {
+        if (e->id == p->unk4E8.unk2) {
             return e->mask;
         }
     }

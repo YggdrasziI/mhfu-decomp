@@ -82,7 +82,7 @@ void func_09AEB300_lobby_task(Unk09B22D70_A888 *self, u16 *slots) {
     sep = func_0885151C(D_089CC438, D_089AC8AA);
     val[0] = p->unk41E;
     val[1] = p->unk62E / 3;
-    rate = &D_0893ABBC[func_0885CD18(D_08A62C54, p->unk4E9, p->unk4EA)];
+    rate = &D_0893ABBC[func_0885CD18(D_08A62C54, p->unk4E8.unk1, p->unk4E8.unk2)];
     n = (u16)func_088DADD8(p);
     val[2] = n * *rate / 100;
     val[3] = *(u16 *)((char *)p + 0x422);

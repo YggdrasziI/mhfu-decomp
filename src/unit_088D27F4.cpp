@@ -14,21 +14,21 @@ s32 func_088D2830(Unk088CE05C *arg0);
 }
 
 u8 func_088D27F4(Unk088CE05C *arg0) {
-    if (arg0->unk4E9 != 6) {
+    if (arg0->unk4E8.unk1 != 6) {
         return 0;
     }
     if (arg0->unk1E8 != 5) {
         return 0;
     }
-    return (arg0->unk4EC & 0x10) != 0;
+    return (arg0->unk4E8.unk4 & 0x10) != 0;
 }
 
 s32 func_088D2830(Unk088CE05C *arg0) {
-    if (arg0->unk4E9 != 6) {
+    if (arg0->unk4E8.unk1 != 6) {
         return 0;
     }
     if (arg0->unk1E8 != 1) {
         return 0;
     }
-    return (arg0->unk4EC & 0x80) != 0;
+    return (arg0->unk4E8.unk4 & 0x80) != 0;
 }

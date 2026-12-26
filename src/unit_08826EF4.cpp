@@ -26,7 +26,7 @@ u8 func_08826EF4(Unk089CBBEC *arg0, Unk088CE05C *arg1, char *arg2) {
     } else {
         f = 2;
     }
-    if (arg1->unk4E9 == 5) {
+    if (arg1->unk4E8.unk1 == 5) {
         f |= 4;
     } else {
         f |= 8;

@@ -24,7 +24,7 @@ static inline bool is_self(Unk09A652A0 *p) {
 }
 
 static inline u8 limit(Unk09A652A0 *p) {
-    u8 t = D_08960BA7[p->unk4EA][0];
+    u8 t = D_08960BA7[p->unk4E8.unk2][0];
 
     if (t == 4) {
         return 3;

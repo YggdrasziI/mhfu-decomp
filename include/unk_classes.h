@@ -105,7 +105,10 @@ struct Unk089BB034 : public UnkObj_A {
     /* 0x4F2 */ short unk4F2;
     /* 0x4F4 */ short unk4F4;
     /* 0x4F6 */ short unk4F6;
-    char pad4F8[0x4];
+    /* 0x4F8 */ unsigned char unk4F8;
+    /* 0x4F9 */ unsigned char unk4F9;
+    char pad4FA[0x1];
+    /* 0x4FB */ unsigned char unk4FB;
     /* 0x4FC */ unsigned short unk4FC;
     /* 0x4FE */ unsigned short unk4FE;
     /* 0x500 */ short unk500;

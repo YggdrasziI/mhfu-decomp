@@ -1,13 +1,11 @@
 #ifndef UNK_GAME_H
 #define UNK_GAME_H
 
+#include "unk_equip.h"
+
 /* The elements of its tables. The number after the first one is where the type is first used. */
 
 /* Small groups that the code copies whole. */
-typedef struct Unk089CC438_4C0_6 {
-    short unk0[3];
-} Unk089CC438_4C0_6;
-
 typedef struct Unk089CC438_696FC_7 {
     unsigned char unk0[3];
 } Unk089CC438_696FC_7;
@@ -27,15 +25,6 @@ typedef struct Unk089CC438_696FC_4E {
 typedef struct Unk089CC438_696FC_60 {
     char unk0[16];
 } Unk089CC438_696FC_60;
-
-/* 12 bytes: 6 in each element of unk30, unk4C0, unk548 */
-typedef struct Unk089CC438_4C0 {
-    /* 0x0 */ unsigned char unk0;
-    /* 0x1 */ unsigned char unk1;
-    /* 0x2 */ unsigned short unk2;
-    /* 0x4 */ unsigned short unk4;
-    /* 0x6 */ Unk089CC438_4C0_6 unk6;
-} Unk089CC438_4C0;
 
 typedef struct Unk089CC438_30 {
     /* 0x0 */ unsigned char unk0;

@@ -22,20 +22,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct S3 {
-    s16 x;
-    s16 y;
-    s16 z;
-} S3;
-
-typedef struct Item {
-    u8 unk0;
-    u8 unk1;
-    u16 unk2;
-    u16 unk4;
-    S3 unk6;
-} Item;
-
 typedef struct Sub30 {
     char pad0[0x10];
     u8 unk10;
@@ -45,16 +31,9 @@ typedef struct Sub30 {
     u8 unk14;
     char unk15[0x17];
     s32 unk2C;
-    Item unk30;
-    Item unk3C[5];
+    Unk089CC438_4C0 unk30;
+    Unk089CC438_4C0 unk3C[5];
 } Sub30;
-
-typedef struct Obj {
-    char pad0[0x2FF];
-    u8 unk2FF[0x20];
-    char pad31F[0x1D5];
-    Item unk4F4[5];
-} Obj;
 
 typedef struct V20 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual s32 vfunc_20(u16); } V20;
 
@@ -120,9 +99,9 @@ void Unk088CE05C::func_088CE298() {
     this->unk4E0 = p->unk10;
     this->unk4E1 = p->unk11;
     *(s32 *)this->unk4E4 = p->unk2C;
-    *(Item *)((char *)this + 0x4E8) = p->unk30;
+    this->unk4E8 = p->unk30;
     for (j = 0; j < 5; j++) {
-        ((Obj *) this)->unk4F4[j] = p->unk3C[j];
+        this->unk4F4[j] = p->unk3C[j];
     }
     this->unk530 = p->unk12;
     this->unk531 = p->unk13;
