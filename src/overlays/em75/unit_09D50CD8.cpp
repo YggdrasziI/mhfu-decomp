@@ -26,10 +26,6 @@ typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx {
-    Vec r[4];
-} Mtx;
-
 struct C {
     virtual void v0();
     virtual void v1();

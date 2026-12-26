@@ -18,10 +18,6 @@ typedef struct V3 {
     f32 x, y, z;
 } V3;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;

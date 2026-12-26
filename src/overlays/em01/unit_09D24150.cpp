@@ -14,6 +14,7 @@
 #include "unk_objects.h"
 #include "unk_kinds.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 #pragma exceptions off
 
 typedef signed char s8;
@@ -27,10 +28,6 @@ typedef float f32;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Rec {
     char pad00[0x18];

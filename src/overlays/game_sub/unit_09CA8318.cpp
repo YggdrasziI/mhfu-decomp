@@ -31,10 +31,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 typedef struct B4 {
     u8 b0, b1, b2, b3;
 } B4;
@@ -134,7 +130,7 @@ void Unk089BE048::func_09CA8318_game_sub(Unk09D19760_19BC0 *arg1) {
         vec_scale(&scale, &scale, sub->unk40);
         func_08861E9C(&scale, &rot, &arg1->unk10, 6, &m);
         if (arg1->unk20 == 1) {
-            mul33(&m, &m, (Mtx *)sub->unk0);
+            mul33(&m, &m, &sub->unk0);
             func_08852834(D_089CC438, &m, &arg1->unk10);
         } else {
             mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
@@ -255,7 +251,7 @@ void Unk089BE048::func_09CA8318_game_sub(Unk09D19760_19BC0 *arg1) {
         }
         func_08861E9C(&rec->unk20, &rot, &arg1->unk10, 6, &m);
         if (arg1->unk20 == 0) {
-            mul33(&m, &m, (Mtx *)sub->unk0);
+            mul33(&m, &m, &sub->unk0);
             func_08852834(D_089CC438, &m, &arg1->unk10);
         } else {
             mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);

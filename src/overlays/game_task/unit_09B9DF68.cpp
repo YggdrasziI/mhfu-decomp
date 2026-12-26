@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -16,7 +17,6 @@ typedef unsigned char u8;
 typedef unsigned long long u64;
 typedef float f32;
 
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 typedef struct IVec { s32 x, y, z, w; } __attribute__((aligned(16))) IVec;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;

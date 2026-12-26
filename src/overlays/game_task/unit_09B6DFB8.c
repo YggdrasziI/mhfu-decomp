@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B6DFB8_game_task.
  */
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -10,10 +11,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} Mtx;
 
 extern Unk09D19760 *D_09D19760;
 extern void func_08862354(Mtx *, char *);

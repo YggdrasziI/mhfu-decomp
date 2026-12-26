@@ -4,6 +4,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* Update of a trail of parts (0xA0 bytes each, from +0xE0): follows a node of
  * the owner (+0x10) while it lives, then fades the parts out. Returns 1 once
@@ -17,10 +18,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct V3 {
     f32 x, y, z;

@@ -14,8 +14,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
-
 typedef struct Info {
     u8 b0;
     u8 mdl;

@@ -17,7 +17,6 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-typedef struct Mtx { f32 m[12]; F3 t; f32 w; } __attribute__((aligned(16))) Mtx;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 struct Sub {
@@ -202,7 +201,7 @@ void Unk089BEC5C::func_09D1E260_em54() {
                 v.y = 0.0f;
                 v.z = 0.0f;
             }
-            *(F3 *)&this->unk40 = m.t;
+            *(F3 *)&this->unk40 = *(F3 *)&m.r[3];
             vec_copy(&this->unk40, &sub->v10);
         } else {
             vec_copy(&this->unk40, &sub->v10);

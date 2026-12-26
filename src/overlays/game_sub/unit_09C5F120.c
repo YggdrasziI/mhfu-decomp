@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* func_09C5F120_game_sub: transforms a local offset by the rotation of a
  * node matrix of the owner (VFPU code in an asm block) and adds the node
@@ -12,10 +13,6 @@
 
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 

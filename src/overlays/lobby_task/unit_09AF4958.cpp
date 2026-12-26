@@ -6,6 +6,7 @@
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -13,10 +14,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 

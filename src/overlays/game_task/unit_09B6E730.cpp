@@ -16,10 +16,6 @@ typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
-typedef struct Mtx {
-    Vec r[4];
-} Mtx;
-
 typedef struct Row {
     u8 b0;
     u8 b1;

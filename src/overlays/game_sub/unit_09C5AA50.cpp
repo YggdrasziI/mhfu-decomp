@@ -13,10 +13,6 @@ typedef unsigned char u8;
 typedef short s16;
 typedef float f32;
 
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Pos {

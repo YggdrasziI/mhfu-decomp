@@ -6,6 +6,7 @@
 #include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_09D36D08_em75: per-animation frame events. Dispatches on the animation
  * id at +0x2 of the second argument: each case triggers sound/effect calls at
@@ -17,10 +18,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct {
-    Vec r[4];
-} Mtx;
 
 extern Unk09C18FD0 *D_09C18FD0;
 extern Unk089CC438 *D_089CC438;

@@ -3,7 +3,7 @@
  * .data: D_09CE7E10_game_sub (+ D_09CE7E18) and D_09CE7E20_game_sub
  * (+ D_09CE7E28). Names are placeholders.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -13,8 +13,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
@@ -52,22 +50,15 @@ typedef struct Rec {
     char pad1C[0x14];
 } Rec;
 
-typedef struct Obj : Unk09D19760_19030_0 {
-    char pad60[0x2];
-    u16 id62;
-    char pad64[0xC];
-    Mtx hist[6][2];
-} Obj;
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern s16 D_09CE7098_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
 extern u8 func_08864408(UnkObj_A_80 *, s32, float);
-extern void func_09C60B50_game_sub(Obj *o, Vec *v, s16 i);
-extern void func_09C60728_game_sub(Obj *o, Mtx *m, s16 i);
+extern void func_09C60B50_game_sub(Unk089BDC38 *o, Vec *v, s16 i);
+extern void func_09C60728_game_sub(Unk089BDC38 *o, Mtx *m, s16 i);
 
-void func_09C60310_game_sub(Obj *o) {
+void Unk089BDC38::func_09C60310_game_sub() {
     char *owner;
     s32 i;
     s16 n;
@@ -75,48 +66,48 @@ void func_09C60310_game_sub(Obj *o) {
     Mtx m;
     Vec v;
 
-    owner = ((char *)o->unkC);
-    if (!(bool)(o->unk48 & 2) == false) {
-        o->unk48 &= ~0x10;
+    owner = (char *)this->unkC;
+    if (!(bool)(this->unk48 & 2) == false) {
+        this->unk48 &= ~0x10;
         {
             PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->unk4C = pm;
+                this->unk4C = pm;
             }
         }
         return;
     }
-    o->unk48 |= 0x10;
-    if (o->unk38 != -1) {
-        if (--o->unk38 <= 0 || (*(u16 *)&o->unk3A != *(u16 *)(owner + 0x324) && o->id62 != *(u16 *)(owner + 0x324))) {
-            o->unk48 &= ~0x10;
+    this->unk48 |= 0x10;
+    if (this->unk38 != -1) {
+        if (--this->unk38 <= 0 || (*(u16 *)&this->unk3A != *(u16 *)(owner + 0x324) && this->unk62 != *(u16 *)(owner + 0x324))) {
+            this->unk48 &= ~0x10;
             {
                 PMF pm = &Unk09D19760_19030_0::vfunc_24;
                 if (pm) {
-                    o->unk4C = pm;
+                    this->unk4C = pm;
                 }
             }
             return;
         }
     }
-    n = D_09CE7098_game_sub[o->unk24];
+    n = D_09CE7098_game_sub[this->unk24];
     i = 0;
     if (n > 0) do {
-        ((Rec *)o->unk44)[i].flags |= 4;
+        ((Rec *)this->unk44)[i].flags |= 4;
         j = 5;
         do {
-            Mtx *d = &o->hist[j][i];
+            Mtx *d = &this->unk70[j][i];
             j--;
-            mtx_copy(&o->hist[j][i], d);
+            mtx_copy(&this->unk70[j][i], d);
         } while (j > 0);
-        func_09C60B50_game_sub(o, &v, i);
-        func_09C60728_game_sub(o, &m, i);
+        func_09C60B50_game_sub(this, &v, i);
+        func_09C60728_game_sub(this, &m, i);
         vec_xform(&m, &v, &v);
         m.r[3].x += v.x;
         m.r[3].y += v.y;
         m.r[3].z += v.z;
-        mtx_copy(&m, &o->hist[0][i]);
-        if (o->unk38 == -1) {
+        mtx_copy(&m, &this->unk70[0][i]);
+        if (this->unk38 == -1) {
             if ((*(u16 *)(owner + 0x424) & 0x8000) == 0) {
                 if (*(u16 *)(owner + 0x324) != 0x3FB) continue;
                 if (func_08864408((UnkObj_A_80 *)(owner + 0x80), 0, 22.0f)) continue;
@@ -130,8 +121,8 @@ void func_09C60310_game_sub(Obj *o) {
         if ((s32)((*(s32 *)(owner + 4) & 4) != 0) == 1) continue;
         if ((u8)func_08865BAC((UnkObj_A *)owner) == 0) continue;
         if (D_089CC438->unk422 == 1) continue;
-        ((Rec *)o->unk44)[i].pos = *(V3 *)&o->hist[0][i].r[3];
-        ((Rec *)o->unk44)[i].flags &= ~4;
+        ((Rec *)this->unk44)[i].pos = *(V3 *)&this->unk70[0][i].r[3];
+        ((Rec *)this->unk44)[i].flags &= ~4;
     } while (++i < n);
 }
 }

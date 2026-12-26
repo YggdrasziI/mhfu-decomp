@@ -27,14 +27,11 @@ typedef float f32;
 #include "unk_kinds.h"
 #include "unk_game.h"
 #include "unk_records.h"
+#include "unk_mtx.h"
 
 extern "C" {
 
 /* ---- unit_09D1F810 ---- */
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Ang {
     s32 x, y, z;
@@ -1363,11 +1360,7 @@ typedef struct Vec_09D21708 {
     f32 x, y, z, w;
 } __attribute__((aligned(16))) Vec_09D21708;
 
-typedef struct Mtx_09D21708 {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx_09D21708;
-
-static inline void mtx_copy(Mtx_09D21708 *dst, Mtx_09D21708 *src) {
+static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
         lv.q C000, 0(src)
         lv.q C010, 0x10(src)
@@ -1380,7 +1373,7 @@ static inline void mtx_copy(Mtx_09D21708 *dst, Mtx_09D21708 *src) {
     }
 }
 
-static inline void vec_xform(Mtx_09D21708 *mtx, Vec_09D21708 *src, Vec_09D21708 *dst) {
+static inline void vec_xform(Mtx *mtx, Vec_09D21708 *src, Vec_09D21708 *dst) {
     asm {
         lv.q C100, 0(src)
         lv.q C200, 0(mtx)
@@ -1396,12 +1389,12 @@ extern void func_09AD8778(UnkObj_A *, s32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_09C91548(UnkObj_A *, s32);
-extern Mtx_09D21708 * func_08865F68(UnkObj_A *, s32);
+extern Mtx * func_08865F68(UnkObj_A *, s32);
 extern void func_09C58D68(char *, s32, s32, s32, char *, f32);
 extern void func_09C6F4B8(char *, s32, f32);
 extern void func_09C8A430(f32, char *, s32, s32);
 void func_09D21708_em54(Unk089BECA0 *p, s32 arg1) {
-    Mtx_09D21708 m;
+    Mtx m;
     Vec_09D21708 v;
     Vec_09D21708 off;
     f32 t;

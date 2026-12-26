@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef signed int s32;
@@ -16,10 +17,6 @@ typedef float f32;
 typedef struct V3 {
     f32 x, y, z;
 } V3;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;

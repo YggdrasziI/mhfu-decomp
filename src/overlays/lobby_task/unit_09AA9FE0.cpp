@@ -6,6 +6,7 @@
 #include "unk_nodes.h"
 #include "unk_classes.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -30,10 +31,6 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
         sv.q C000, 0(dst)
     }
 }
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     asm {

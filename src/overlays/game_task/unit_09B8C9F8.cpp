@@ -40,12 +40,6 @@ typedef struct Row {
 
 extern "C" {
 
-typedef struct Mtx {
-    f32 m[12];
-    F3 t;
-    f32 w;
-} __attribute__((aligned(16))) Mtx;
-
 /* The same matrix seen as rows. */
 typedef struct RowMtx {
     Vec r[4];
@@ -552,9 +546,9 @@ void Unk089BD72C::func_09B8CFE8_game_task() {
     v.z = 0.0f;
     m = func_08865F68(e, 0xE);
     vec_xform(m, &v, &v);
-    this->unk40.x = m->t.a;
-    this->unk40.y = m->t.b;
-    this->unk40.z = m->t.c;
+    this->unk40.x = m->r[3].x;
+    this->unk40.y = m->r[3].y;
+    this->unk40.z = m->r[3].z;
     ay = TO_ANG(func_09B8CDF0_game_task(v.x, v.z));
     ax = TO_ANG(-func_09B8CDF0_game_task(v.y, func_09B8CDC8_game_task(v.x * v.x + v.z * v.z)));
     this->unk90[0] += ax;

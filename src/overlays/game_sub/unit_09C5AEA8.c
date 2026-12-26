@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C5AEA8_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 
 /* func_09C5AEA8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -24,10 +25,6 @@ typedef unsigned char u8;
 typedef float f32;
 
 typedef struct { u8 b0, b1, b2, b3; } B4;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct V3 {
     f32 x, y, z;

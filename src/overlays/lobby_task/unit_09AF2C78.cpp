@@ -17,10 +17,6 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
     f32 *py = &y;

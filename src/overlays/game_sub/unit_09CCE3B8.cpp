@@ -12,6 +12,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -21,10 +22,6 @@ typedef unsigned short u16;
 typedef float f32;
 
 typedef void (Unk089BE1D0::*PMF)();
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Hdr {
     char pad0[2];

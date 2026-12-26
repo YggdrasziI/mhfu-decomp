@@ -21,8 +21,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
-
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
         lv.q C100, 0(src)

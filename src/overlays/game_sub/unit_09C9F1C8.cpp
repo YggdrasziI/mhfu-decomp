@@ -5,6 +5,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_09C9F1C8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -30,8 +31,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 

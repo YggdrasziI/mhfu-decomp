@@ -6,12 +6,11 @@
  * D_09CF8E50_game_sub[*(u8 *)(arg0 + 0x3C)].
  */
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);

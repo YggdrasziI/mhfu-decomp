@@ -14,7 +14,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 typedef struct { u8 a, b; } B2;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
@@ -80,7 +79,7 @@ void Unk089BD94C::func_09B9C178_game_task() {
 
     e = (char *)func_088DCEBC(D_09A4F0C4, this->unk15);
     this->unkC4 = 0;
-    mtx_copy((Mtx *)this->unkE0, func_08865F68((UnkObj_A *)e, 0xE));
+    mtx_copy(&this->unkE0, func_08865F68((UnkObj_A *)e, 0xE));
     this->func_09B674C0_game_task((UnkObj_A *)e, this->unkD, D_09C0B318_game_task);
     *(s16 * *)&this->unk34 = D_09C0B280_game_task[this->unk26];
     this->unk38 = 0;

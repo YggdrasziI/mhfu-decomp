@@ -12,10 +12,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 typedef struct E16 {
     u8 b0, b1, b2, b3;
     char pad4[0xC];

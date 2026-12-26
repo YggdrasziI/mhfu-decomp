@@ -6,16 +6,13 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern Vec D_09CE5620_game_sub[];
 

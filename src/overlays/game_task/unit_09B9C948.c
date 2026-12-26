@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09B9C948_game_task.
  */
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -12,8 +13,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned long long u64;
 typedef float f32;
-
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {

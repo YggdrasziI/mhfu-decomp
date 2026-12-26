@@ -4,16 +4,13 @@
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec c[4];
-} Mtx;
 
 extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;

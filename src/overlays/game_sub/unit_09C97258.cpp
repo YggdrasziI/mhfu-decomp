@@ -13,8 +13,6 @@ typedef unsigned char u8;
 typedef int s32;
 typedef float f32;
 
-typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
-
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;

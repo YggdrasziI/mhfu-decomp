@@ -5,6 +5,7 @@
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_classes.h"
+#include "unk_mtx.h"
 
 /* Draws a model in a window: GE state, scissor and vertices by the index at
  * +0x10FE, a camera of its own, the bone matrices (tables by the kind at
@@ -22,10 +23,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Mat {
     u8 unk0[16];

@@ -77,7 +77,7 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE048 *v);
 
-static inline void mtx_copy(char *src, Vec *dst) {
+static inline void mtx_copy(char *src, Mtx *dst) {
     asm {
         lv.q C000, 0(src)
         lv.q C010, 0x10(src)
@@ -160,7 +160,7 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
     }
 }
 
-static inline void vec_xform(Vec *mtx, Vec *src, Vec *dst) {
+static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
         lv.q C100, 0(src)
         lv.q C200, 0(mtx)
@@ -225,13 +225,13 @@ void Unk089BE048::func_09CA9170_game_sub() {
     this->unk38 = 0;
     s = &this->unk60;
     r = this->unk60.unk50;
-    mtx_copy(func_08865F68(this->unkC, 0xE), s->unk0);
+    mtx_copy(func_08865F68(this->unkC, 0xE), &s->unk0);
     switch (this->unk24) {
     case 0:
         s->unk263 = 3;
-        this->unk10.x = s->unk0[3].x;
-        this->unk10.y = s->unk0[3].y;
-        this->unk10.z = s->unk0[3].z;
+        this->unk10.x = s->unk0.r[3].x;
+        this->unk10.y = s->unk0.r[3].y;
+        this->unk10.z = s->unk0.r[3].z;
         s->unk40 = this->unk3C;
         for (i = 0; i < s->unk263; i++, r++) {
             r->unk10 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);
@@ -285,13 +285,13 @@ void Unk089BE048::func_09CA9170_game_sub() {
                 vB0.y = d + base[i].y;
                 vB0.z = d + base[i].z;
                 vec_rot_y(&vB0, 0.5462880730628967f);
-                vec_xform(s->unk0, &vB0, &vB0);
+                vec_xform(&s->unk0, &vB0, &vB0);
                 vec_set(&vC0, 105.0f, 15.0f, 167.0f, 0.0f);
-                vec_xform(s->unk0, &vC0, &vC0);
+                vec_xform(&s->unk0, &vC0, &vC0);
                 vec_add_to(&vC0, &vB0);
-                this->unk10.x = s->unk0[3].x;
-                this->unk10.y = s->unk0[3].y;
-                this->unk10.z = s->unk0[3].z;
+                this->unk10.x = s->unk0.r[3].x;
+                this->unk10.y = s->unk0.r[3].y;
+                this->unk10.z = s->unk0.r[3].z;
                 r->unk0 = ids[i];
                 r->unk6 = func_088900C4(D_08A631A0, 1);
                 r->unk4 = (s32)(0.5f + 65536.0f * ((f32)(s16)(s32)(30.0f * func_088526F8(D_089CC438)) / 30.0f) / 360.0f) & 0xFFFF;
@@ -304,13 +304,13 @@ void Unk089BE048::func_09CA9170_game_sub() {
             case 9:
                 vec_set(&vB0, base[i - 3].x, base[i - 3].y, base[i - 3].z, 0.0f);
                 vec_rot_y(&vB0, 0.5462880730628967f);
-                vec_xform(s->unk0, &vB0, &vB0);
+                vec_xform(&s->unk0, &vB0, &vB0);
                 vec_set(&vC0, 105.0f, 15.0f, 167.0f, 0.0f);
-                vec_xform(s->unk0, &vC0, &vC0);
+                vec_xform(&s->unk0, &vC0, &vC0);
                 vec_add_to(&vC0, &vB0);
-                this->unk10.x = s->unk0[3].x;
-                this->unk10.y = s->unk0[3].y;
-                this->unk10.z = s->unk0[3].z;
+                this->unk10.x = s->unk0.r[3].x;
+                this->unk10.y = s->unk0.r[3].y;
+                this->unk10.z = s->unk0.r[3].z;
                 r->unk0 = ids[i];
                 r->unk8 = scl[i - 3];
                 r->unk1 = -1;
@@ -323,13 +323,13 @@ void Unk089BE048::func_09CA9170_game_sub() {
             case 10:
                 vec_set(&vB0, base[i - 6].x, base[i - 6].y, base[i - 6].z, 0.0f);
                 vec_rot_y(&vB0, 0.5462880730628967f);
-                vec_xform(s->unk0, &vB0, &vB0);
+                vec_xform(&s->unk0, &vB0, &vB0);
                 vec_set(&vC0, 105.0f, 15.0f, 167.0f, 0.0f);
-                vec_xform(s->unk0, &vC0, &vC0);
+                vec_xform(&s->unk0, &vC0, &vC0);
                 vec_add_to(&vC0, &vB0);
-                this->unk10.x = s->unk0[3].x;
-                this->unk10.y = s->unk0[3].y;
-                this->unk10.z = s->unk0[3].z;
+                this->unk10.x = s->unk0.r[3].x;
+                this->unk10.y = s->unk0.r[3].y;
+                this->unk10.z = s->unk0.r[3].z;
                 r->unk0 = ids[i];
                 r->unk8 = scl[i - 6];
                 r->unk6 = func_088900C4(D_08A631A0, 1);
@@ -346,9 +346,9 @@ void Unk089BE048::func_09CA9170_game_sub() {
         }
         break;
     case 2:
-        this->unk10.x = s->unk0[3].x;
-        this->unk10.y = s->unk0[3].y;
-        this->unk10.z = s->unk0[3].z;
+        this->unk10.x = s->unk0.r[3].x;
+        this->unk10.y = s->unk0.r[3].y;
+        this->unk10.z = s->unk0.r[3].z;
         s->unk260 = -5;
         s->unk261 = 10;
         this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);
@@ -375,11 +375,11 @@ void Unk089BE048::func_09CA9170_game_sub() {
                 s->unk280[j]->unk20 = j;
                 func_09C56DF8_game_sub(s->unk280[j], this);
                 vec_set(&vC0, 35.71428680419922f, 5.714285850524902f, 68.57142639160156f, 0.0f);
-                vec_xform(s->unk0, &vC0, &vC0);
+                vec_xform(&s->unk0, &vC0, &vC0);
                 c = s->unk280[j];
-                c->unk10.x = s->unk0[3].x;
-                c->unk10.y = s->unk0[3].y;
-                c->unk10.z = s->unk0[3].z;
+                c->unk10.x = s->unk0.r[3].x;
+                c->unk10.y = s->unk0.r[3].y;
+                c->unk10.z = s->unk0.r[3].z;
                 vec_add_to(&s->unk280[j]->unk10, &vC0);
             }
         }
@@ -415,10 +415,10 @@ void Unk089BE048::func_09CA9170_game_sub() {
                     r->unk6 = func_088900C4(D_08A631A0, 1);
                     break;
                 }
-                vec_xform(s->unk0, &vC0, &vC0);
-                this->unk10.x = s->unk0[3].x;
-                this->unk10.y = s->unk0[3].y;
-                this->unk10.z = s->unk0[3].z;
+                vec_xform(&s->unk0, &vC0, &vC0);
+                this->unk10.x = s->unk0.r[3].x;
+                this->unk10.y = s->unk0.r[3].y;
+                this->unk10.z = s->unk0.r[3].z;
                 vec_add(&vC0, &this->unk10, &r->unk10->unk10);
             }
         }
@@ -461,11 +461,11 @@ void Unk089BE048::func_09CA9170_game_sub() {
             if (r->unk10 != 0) {
                 r->unk10->unk20 = j;
                 func_09C56DF8_game_sub(r->unk10, this);
-                mtx_copy(func_08865F68(this->unkC, 0x1F), s->unk0);
-                vec_xform(s->unk0, &vC0, &vC0);
-                this->unk10.x = s->unk0[3].x;
-                this->unk10.y = s->unk0[3].y;
-                this->unk10.z = s->unk0[3].z;
+                mtx_copy(func_08865F68(this->unkC, 0x1F), &s->unk0);
+                vec_xform(&s->unk0, &vC0, &vC0);
+                this->unk10.x = s->unk0.r[3].x;
+                this->unk10.y = s->unk0.r[3].y;
+                this->unk10.z = s->unk0.r[3].z;
                 vec_add(&vC0, &this->unk10, &r->unk10->unk10);
             }
         }
@@ -489,10 +489,10 @@ void Unk089BE048::func_09CA9170_game_sub() {
                 vC0.x += 10.0f * func_088526F8(D_089CC438);
                 vC0.y += 10.0f * func_088526F8(D_089CC438);
                 vC0.z += 10.0f * func_088526F8(D_089CC438);
-                vec_xform(s->unk0, &vC0, &vC0);
-                this->unk10.x = s->unk0[3].x;
-                this->unk10.y = s->unk0[3].y;
-                this->unk10.z = s->unk0[3].z;
+                vec_xform(&s->unk0, &vC0, &vC0);
+                this->unk10.x = s->unk0.r[3].x;
+                this->unk10.y = s->unk0.r[3].y;
+                this->unk10.z = s->unk0.r[3].z;
                 vec_add(&vC0, &this->unk10, &r->unk10->unk10);
             }
         }

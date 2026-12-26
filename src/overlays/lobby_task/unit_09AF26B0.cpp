@@ -24,10 +24,6 @@ typedef struct Tex {
     u32 unk14;
 } Tex;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 extern "C" {
 
 extern u32 *D_089CC000;

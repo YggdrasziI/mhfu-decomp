@@ -5,6 +5,7 @@
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_09C6CD50_game_sub (game_sub.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -15,10 +16,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct B4 {
     u8 b0, b1, b2, b3;

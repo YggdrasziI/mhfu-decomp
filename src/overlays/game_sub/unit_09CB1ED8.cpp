@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 #pragma exceptions off
 
 /* func_09CB1ED8_game_sub: when owner is set and (kind is 7 or
@@ -23,10 +24,6 @@ typedef short s16;
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Obj {
     char pad0[0x4];

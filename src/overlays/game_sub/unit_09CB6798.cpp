@@ -26,10 +26,6 @@ typedef struct V3 {
     f32 x, y, z;
 } V3;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 typedef struct Mdl {
     char *data;
     char pad4[4];

@@ -15,10 +15,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 #define D2R(d) (6.2831855f * ((d) / 360.0f))

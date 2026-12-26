@@ -33,8 +33,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

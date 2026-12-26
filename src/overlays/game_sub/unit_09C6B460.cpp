@@ -5,6 +5,7 @@
 #include "unk_nodes.h"
 #include "unk_game.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 /* func_09C6B460_game_sub (game_sub.ovl, ULES01213): creates an effect object
  * for an owner (kind 3 skips the func_08865BAC test), links it at the head of
@@ -20,10 +21,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;

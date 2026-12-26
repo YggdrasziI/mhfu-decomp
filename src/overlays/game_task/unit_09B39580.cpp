@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 
 /* func_09B39580_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
@@ -13,10 +14,6 @@ typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {

@@ -4,6 +4,7 @@
  * VFPU helpers as in unit_09C91628.c.
  */
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 typedef unsigned char u8;
 typedef short s16;
@@ -11,8 +12,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx { f32 m[16]; } __attribute__((aligned(16))) Mtx;
 
 extern void func_08862354(Mtx *, char *);
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
@@ -27,14 +26,12 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-
 static inline void mtx_trans(Mtx *dst, float x, float y, float z) {
     mtx_identity(dst);
     dst->m[12] = x;
     dst->m[13] = y;
     dst->m[14] = z;
 }
-
 
 static inline void mtx_euler(Mtx *m, float x, float y, float z) {
     float *px = &x;
@@ -81,8 +78,6 @@ static inline void mtx_euler(Mtx *m, float x, float y, float z) {
         sv.q C030, 0x30(m)
     }
 }
-
-
 
 extern s32 *D_089CC000;
 

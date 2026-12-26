@@ -5,6 +5,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* Creates a particle at a joint of its owner, shifted by an offset turned with the heading.
  * Owns the offset D_09B0D900 (four floats) and one pointer to a virtual member:
@@ -21,10 +22,6 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     asm {

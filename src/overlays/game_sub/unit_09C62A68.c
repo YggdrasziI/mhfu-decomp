@@ -9,16 +9,13 @@
 #include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct Dst {
     char pad0[0x10];

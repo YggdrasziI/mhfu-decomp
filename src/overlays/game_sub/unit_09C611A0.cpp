@@ -37,10 +37,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 typedef struct B4 {
     u8 b0, b1, b2, b3;
 } B4;

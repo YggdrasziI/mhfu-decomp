@@ -1,5 +1,6 @@
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 /* unit_09B54F98: 0x09B54F98-0x09B553E8, overlay game_task.ovl (ULES01213)
  *
@@ -13,10 +14,6 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct IVec {
     s32 x, y, z, w;

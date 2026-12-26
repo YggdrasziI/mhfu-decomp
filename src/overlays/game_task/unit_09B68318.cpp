@@ -19,8 +19,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
-
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {

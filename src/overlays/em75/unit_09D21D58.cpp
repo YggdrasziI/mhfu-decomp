@@ -15,10 +15,6 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
-
 typedef struct Mdl {
     char pad0[0x110];
     UnkObj_A_80_110 *bones;

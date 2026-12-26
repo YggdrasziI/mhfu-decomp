@@ -6,6 +6,7 @@
  */
 #include "unk_camera.h"
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 
 /* func_09C6C878_game_sub (game_sub.ovl, ULES01213)
  *
@@ -31,10 +32,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 

@@ -23,6 +23,7 @@ typedef float f32;
 #include "unk_kinds.h"
 #include "unk_game.h"
 #include "unk_records.h"
+#include "unk_mtx.h"
 
 extern "C" {
 
@@ -33,10 +34,6 @@ static void func_09D291A0_em75(f32 *dst);
 typedef struct Ang {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) Ang;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern void func_08865E64(UnkObj_A *);
@@ -149,11 +146,7 @@ void func_09D28CB8_em75(Unk09AC46B0 *p) {
 
 /* func_09D28F90_em75: Same code as func_088653D0 (src/unit_088653D0.c) with other symbols. */
 
-typedef struct Mtx_09D28F90 {
-    float m[16];
-} __attribute__((aligned(16))) Mtx_09D28F90;
-
-static inline void mtx_identity(Mtx_09D28F90 *dst) {
+static inline void mtx_identity(Mtx *dst) {
     asm {
         vmidt.q E000
         sv.q C000, 0(dst)
@@ -163,7 +156,7 @@ static inline void mtx_identity(Mtx_09D28F90 *dst) {
     }
 }
 
-static inline void rot_z(Mtx_09D28F90 *m, float ang) {
+static inline void rot_z(Mtx *m, float ang) {
     float *pa = &ang;
     asm {
         lv.s S100, 0(pa)
@@ -186,7 +179,7 @@ static inline void rot_z(Mtx_09D28F90 *m, float ang) {
     }
 }
 
-static inline void mtx_mul3(float *dst, Mtx_09D28F90 *a, float *b) {
+static inline void mtx_mul3(float *dst, Mtx *a, float *b) {
     asm {
         lv.q C100, 0(a)
         lv.q C110, 0x10(a)
@@ -208,7 +201,7 @@ static inline void mtx_mul3(float *dst, Mtx_09D28F90 *a, float *b) {
 }
 
 void func_09D28F90_em75(float *dst, float *src, float ang) {
-    Mtx_09D28F90 m;
+    Mtx m;
 
     mtx_identity(&m);
     rot_z(&m, ang);
@@ -216,10 +209,6 @@ void func_09D28F90_em75(float *dst, float *src, float ang) {
 }
 
 /* func_09D29040_em75: Same code as func_08865480 (src/unit_08865480.c) with other symbols. */
-
-typedef struct Mtx_09D29040 {
-    float m[16];
-} __attribute__((aligned(16))) Mtx_09D29040;
 
 static inline void mtx_identity_09D29040(float *dst) {
     asm {
@@ -276,7 +265,7 @@ static inline void mtx_mul3_09D29040(float *out, float *a, float *b) {
 }
 
 void func_09D29040_em75(float *out, float *in, float ang) {
-    Mtx_09D29040 tmp;
+    Mtx tmp;
 
     mtx_identity_09D29040(tmp.m);
     rot_x(tmp.m, ang);

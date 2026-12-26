@@ -5,6 +5,7 @@
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_mtx.h"
 #pragma exceptions off
 
 /* func_09C7B588_game_sub: allocates an entry (func_09C2E958_game_sub), pushes
@@ -20,10 +21,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 extern "C" {
 

@@ -8,6 +8,7 @@
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* func_09CBB178_game_sub (game_sub.ovl, ULES01213)
  *
@@ -23,10 +24,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} Mtx;
 
 typedef struct Area {
     f32 x0;         /* 0x00 */

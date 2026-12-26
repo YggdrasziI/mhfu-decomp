@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -27,10 +28,6 @@ extern s32 func_09BAD868_game_task(Unk09A652A0 *);
 extern s32 func_09BAD8E8_game_task(Unk09A652A0 *, s32, s32, s32);
 void func_09BAB120_game_task(Unk09A652A0 *p, s32 arg1, s32 arg2);
 }
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
     asm {

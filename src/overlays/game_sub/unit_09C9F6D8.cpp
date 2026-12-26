@@ -49,8 +49,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
-
 struct C {
     virtual void v0();
     virtual void v1();
@@ -1565,10 +1563,6 @@ typedef struct V3 {
     f32 x, y, z;
 } V3;
 
-typedef struct Mtx16 {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx16;
-
 /* ---- func_09CA2870_game_sub ---- */
 #pragma push
 namespace u_2870 {
@@ -1601,7 +1595,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef Mtx16 Mtx;
+typedef Mtx Mtx;
 
 typedef struct Part {
     s16 h0;
@@ -2043,7 +2037,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef Mtx16 Mtx;
+typedef Mtx Mtx;
 
 typedef struct Ent {
     u8 sub;
@@ -2748,8 +2742,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef struct Ent {
     s16 h0;

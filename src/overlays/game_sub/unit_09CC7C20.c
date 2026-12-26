@@ -4,6 +4,7 @@
  * VFPU helpers as in src/overlays/game_sub/unit_09C41B00.c and unit_09C572D0.c.
  */
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -12,10 +13,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    float m[16];
-} __attribute__((aligned(16))) Mtx;
 
 extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08862354(Mtx *, char *);

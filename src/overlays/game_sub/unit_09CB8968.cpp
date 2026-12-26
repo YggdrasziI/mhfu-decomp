@@ -21,8 +21,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
-
 typedef struct Tgt {
     char pad0[0x10];
     Vec pos;

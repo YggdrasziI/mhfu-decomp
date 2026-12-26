@@ -5,10 +5,9 @@
  */
 
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 
 #pragma optimize_for_size off
-typedef struct Mtx { float m[16]; } __attribute__((aligned(16))) Mtx;
-
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

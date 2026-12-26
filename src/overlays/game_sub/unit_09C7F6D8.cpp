@@ -5,6 +5,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 /* unit_09C7F6D8: 0x09C7F6D8-0x09C813C0, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C7F6D8_game_sub.
@@ -43,8 +44,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 struct C {
     void func_09C813C0_game_sub();

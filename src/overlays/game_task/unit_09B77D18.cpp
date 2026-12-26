@@ -19,10 +19,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 
-typedef struct Mtx {
-    Vec r[4];
-} Mtx;
-
 typedef struct F3 {
     f32 v, pad4, pad8;
 } F3;

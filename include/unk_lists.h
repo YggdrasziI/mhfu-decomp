@@ -2,6 +2,7 @@
 #define UNK_LISTS_H
 
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 
 /* The classes made from the elements of the two lists of unk_nodes.h, named after their tables (in BOOT.BIN). Only their
  * constructor and destructor are declared here: their own fields are not known, or are in the units. A class without a
@@ -655,7 +656,7 @@ struct Unk089BD908 : public Unk09C18FD0_502C {
 struct Unk089BD94C : public Unk09C18FD0_502C {
     Unk089BD94C(); /* func_09B9C018_game_task */
     /* func_09B9C050_game_task */ virtual ~Unk089BD94C();
-    /* 0xE0 */ Vec unkE0[4]; /* a matrix */
+    /* 0xE0 */ Mtx unkE0;
     /* table +0x20 */ void func_09B9C178_game_task();
     /* table +0x24 */ void func_09B9C778_game_task();
     /* table +0x2C */ void func_09B9C8C0_game_task();
@@ -854,9 +855,12 @@ struct Unk089BDC38 : public Unk09D19760_19030_0 {
     /* func_09C60C40_game_sub */ virtual ~Unk089BDC38();
     /* 0x60 */ short unk60;
     /* 0x62 */ unsigned short unk62;
-    char pad64[0x30C];
+    char pad64[0xC];
+    /* 0x70 */ Mtx unk70[6][2];
+    /* table +0x10 */ void func_09C5F860_game_sub(Unk09D19760_19BC0 *);
     /* table +0x14 */ void func_09C60028_game_sub();
     /* table +0x1C */ void func_09C600B8_game_sub();
+    /* table +0x20 */ void func_09C60310_game_sub();
 };
 
 /* table D_089BDC60 */
@@ -894,7 +898,7 @@ struct Unk089BDC60 : public Unk09D19760_19030_0 {
 
 /* table D_089BDC88 */
 struct Unk089BDC88_70 {
-    /* 0x0 */ Vec unk0[4]; /* a matrix */
+    /* 0x0 */ Mtx unk0;
     /* 0x40 */ Vec unk40;
     /* 0x50 */ Unk09D19760_19BC0 *unk50[3];
     char pad5C[0x4];
@@ -908,6 +912,7 @@ struct Unk089BDC88 : public Unk09D19760_19030_0 {
     /* table +0x10 */ void func_09C64D10_game_sub(Unk09D19760_19BC0 *);
     /* table +0x14 */ void func_09C659B0_game_sub();
     /* table +0x1C */ void func_09C65C50_game_sub();
+    /* table +0x20 */ void func_09C660A0_game_sub();
     /* table +0x24 */ void func_09C66B08_game_sub();
 };
 
@@ -1396,7 +1401,7 @@ struct Unk089BE048_60_50 {
 };
 
 struct Unk089BE048_60 {
-    /* 0x0 */ Vec unk0[4]; /* a matrix */
+    /* 0x0 */ Mtx unk0;
     /* 0x40 */ float unk40;
     char pad44[0xC];
     /* 0x50 */ Unk089BE048_60_50 unk50[11];

@@ -30,8 +30,6 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Col { u32 w; } Col;
@@ -270,7 +268,7 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
             return;
         }
         vec_set(&b, 105.0f, 15.0f, 167.0f, 0.0f);
-        vec_xform((Mtx *)s->unk0, &b, &b);
+        vec_xform(&s->unk0, &b, &b);
         for (i = 0; i < s->unk263; i++, e++) {
             if (e->unk10 != 0) {
                 vec_add(&this->unk10, &b, &e->unk10->unk10);
@@ -325,7 +323,7 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
                     v.y = 0.0f;
                     v.z = 10.0f / lim;
                     vec_rot_y(&v, 0.5462881f);
-                    vec_xform((Mtx *)s->unk0, &v, &v);
+                    vec_xform(&s->unk0, &v, &v);
                     vec_add(&e->unk10->unk10, &v, &e->unk10->unk10);
                     break;
                 case 6:
@@ -486,11 +484,11 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
                     b.z = 167.0f - 80.0f * func_088526B4(D_089CC438);
                     e->unk6 = func_088900C4(D_08A631A0, 1);
                     e->unk4 = (s32)(0.5f + 65536.0f * ((s16)(s32)(15.0f * func_088526F8(D_089CC438)) / 15.0f) / 360.0f) & 0xFFFF;
-                    mtx_copy((Mtx *)s->unk0, func_08865F68(this->unkC, 0xE));
-                    vec_xform((Mtx *)s->unk0, &b, &b);
-                    this->unk10.x = s->unk0[3].x;
-                    this->unk10.y = s->unk0[3].y;
-                    this->unk10.z = s->unk0[3].z;
+                    mtx_copy(&s->unk0, func_08865F68(this->unkC, 0xE));
+                    vec_xform(&s->unk0, &b, &b);
+                    this->unk10.x = s->unk0.r[3].x;
+                    this->unk10.y = s->unk0.r[3].y;
+                    this->unk10.z = s->unk0.r[3].z;
                     vec_add(&this->unk10, &b, &e->unk10->unk10);
                 }
                 e->unk8 = 1.0f;
@@ -506,10 +504,10 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
                     e->unk20.z = 80.0f + 20.0f * func_088526B4(D_089CC438);
                     e->unk6 = func_088900C4(D_08A631A0, 1);
                     vec_set(&b, 105.0f, 15.0f, 167.0f, 0.0f);
-                    vec_xform((Mtx *)s->unk0, &b, &b);
-                    this->unk10.x = s->unk0[3].x;
-                    this->unk10.y = s->unk0[3].y;
-                    this->unk10.z = s->unk0[3].z;
+                    vec_xform(&s->unk0, &b, &b);
+                    this->unk10.x = s->unk0.r[3].x;
+                    this->unk10.y = s->unk0.r[3].y;
+                    this->unk10.z = s->unk0.r[3].z;
                     vec_add(&this->unk10, &b, &e->unk10->unk10);
                 }
                 e->unk8 = 1.0f;
@@ -520,7 +518,7 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
                 k2 = D_09CF6518_game_sub;
                 v.z = z / D_09CF63F0_game_sub[i];
                 vec_rot_y(&v, 0.5462881f);
-                vec_xform((Mtx *)s->unk0, &v, &v);
+                vec_xform(&s->unk0, &v, &v);
                 vec_add(&e->unk10->unk10, &v, &e->unk10->unk10);
                 break;
             }
@@ -529,13 +527,13 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
             func_088522CC(D_089CC438, k2, e->unk0, (Col *)&e->unkC);
             if (i < 2) {
                 vec_set(&b, 128.0f, 25.0f, 201.0f, 0.0f);
-                mtx_copy((Mtx *)s->unk0, func_08865F68(this->unkC, 0xE));
-                vec_xform((Mtx *)s->unk0, &b, &b);
+                mtx_copy(&s->unk0, func_08865F68(this->unkC, 0xE));
+                vec_xform(&s->unk0, &b, &b);
                 {
                     Unk09D19760_19BC0 *c = e->unk10;
-                    c->unk10.x = s->unk0[3].x;
-                    c->unk10.y = s->unk0[3].y;
-                    c->unk10.z = s->unk0[3].z;
+                    c->unk10.x = s->unk0.r[3].x;
+                    c->unk10.y = s->unk0.r[3].y;
+                    c->unk10.z = s->unk0.r[3].z;
                 }
                 vec_add(&e->unk10->unk10, &b, &e->unk10->unk10);
             }
@@ -596,11 +594,11 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
                     break;
                 }
                 vec_set(&b, 0.0f, -25.0f, 80.0f, 0.0f);
-                mtx_copy((Mtx *)s->unk0, func_08865F68(this->unkC, 0x1F));
-                vec_xform((Mtx *)s->unk0, &b, &b);
-                this->unk10.x = s->unk0[3].x;
-                this->unk10.y = s->unk0[3].y;
-                this->unk10.z = s->unk0[3].z;
+                mtx_copy(&s->unk0, func_08865F68(this->unkC, 0x1F));
+                vec_xform(&s->unk0, &b, &b);
+                this->unk10.x = s->unk0.r[3].x;
+                this->unk10.y = s->unk0.r[3].y;
+                this->unk10.z = s->unk0.r[3].z;
                 vec_add(&this->unk10, &b, &e->unk10->unk10);
                 if (i++ >= s->unk263) {
                     return;
@@ -681,11 +679,11 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
                 break;
             }
             if (e->unk0 > D_09CF6570_game_sub[j]) {
-                mtx_copy((Mtx *)s->unk0, func_08865F68(this->unkC, 0x1F));
-                vec_xform((Mtx *)s->unk0, &b, &b);
-                this->unk10.x = s->unk0[3].x;
-                this->unk10.y = s->unk0[3].y;
-                this->unk10.z = s->unk0[3].z;
+                mtx_copy(&s->unk0, func_08865F68(this->unkC, 0x1F));
+                vec_xform(&s->unk0, &b, &b);
+                this->unk10.x = s->unk0.r[3].x;
+                this->unk10.y = s->unk0.r[3].y;
+                this->unk10.z = s->unk0.r[3].z;
                 vec_add(&this->unk10, &b, &e->unk10->unk10);
                 switch (j) {
                 case 0:
@@ -700,7 +698,7 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
                     break;
                 }
             }
-            vec_xform((Mtx *)s->unk0, &v, &v);
+            vec_xform(&s->unk0, &v, &v);
             vec_add(&e->unk10->unk10, &v, &e->unk10->unk10);
             func_08852114(D_089CC438, k1, &e->unk20, e->unk0);
             vec_scale(&e->unk20, &e->unk20, e->unk8);
@@ -754,11 +752,11 @@ void Unk089BE048::func_09CAA7C8_game_sub() {
                     b.z += 10.0f * func_088526F8(D_089CC438);
                     p->unk6 = func_088900C4(D_08A631A0, 1);
                     p->unk4 = (s32)(0.5f + 65536.0f * ((s16)(s32)(15.0f * func_088526F8(D_089CC438)) / 15.0f) / 360.0f) & 0xFFFF;
-                    mtx_copy((Mtx *)s->unk0, func_08865F68(this->unkC, 0xE));
-                    vec_xform((Mtx *)s->unk0, &b, &b);
-                    this->unk10.x = s->unk0[3].x;
-                    this->unk10.y = s->unk0[3].y;
-                    this->unk10.z = s->unk0[3].z;
+                    mtx_copy(&s->unk0, func_08865F68(this->unkC, 0xE));
+                    vec_xform(&s->unk0, &b, &b);
+                    this->unk10.x = s->unk0.r[3].x;
+                    this->unk10.y = s->unk0.r[3].y;
+                    this->unk10.z = s->unk0.r[3].z;
                     vec_add(&this->unk10, &b, &p->unk10->unk10);
                 }
             }

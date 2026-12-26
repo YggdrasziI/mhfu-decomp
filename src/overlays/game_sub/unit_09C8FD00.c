@@ -6,6 +6,7 @@
 #include "unk_ground.h"
 #include "unk_main.h"
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 
 /* func_09C8FD00_game_sub (game_sub.ovl, ULES01213): computes a position for an
  * entity by kind and sub-kind (bones of func_08865F24 / func_08865F68, offsets
@@ -23,10 +24,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 extern Unk09D1A060 *D_09D1A060_game_sub;
 extern Unk08A631A0 *D_08A631A0;

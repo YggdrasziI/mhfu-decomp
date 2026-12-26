@@ -6,6 +6,7 @@
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 
 /* func_09A80A70_game_task (game_task.ovl, ULES01213): state machine on the
  * byte at +0x120C (jump table jtbl_09C0C6F8_game_task, 8 words, owned by
@@ -27,10 +28,6 @@ typedef float f32;
 typedef struct IVec {
     s32 x, y, z, w;
 } __attribute__((aligned(16))) IVec;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09C18FD0 *D_09C18FD0_game_task;

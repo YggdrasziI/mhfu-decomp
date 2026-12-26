@@ -6,6 +6,7 @@
 #include "unk_camera.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 typedef int s32;
 typedef short s16;
@@ -13,10 +14,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct F3 {
     f32 x, y, z;

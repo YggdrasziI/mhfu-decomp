@@ -28,6 +28,7 @@
 #include "unk_kinds.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_mtx.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -40,10 +41,6 @@ typedef float f32;
 typedef struct Vec3 {
     f32 x, y, z;
 } Vec3;
-
-typedef struct Mtx {
-    Vec r[4];
-} __attribute__((aligned(16))) Mtx;
 
 typedef struct IVec {
     s32 x, y, z;

@@ -11,15 +11,12 @@
  * read from the code.
  */
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 
 typedef unsigned char u8;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct Mtx {
-    f32 m[16];
-} Mtx;
 
 typedef struct Obj {
     Unk089BE1D0 base;

@@ -5,6 +5,7 @@
 #include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#include "unk_mtx.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -17,10 +18,6 @@ typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
-typedef struct Mtx {
-    Vec r[4];
-} Mtx;
-
 typedef struct Def {
     s16 h0;
     s16 h2;

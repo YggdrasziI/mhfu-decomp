@@ -22,8 +22,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
-
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 static inline void mtx_copy(Mtx *src, Mtx *dst) {
@@ -133,9 +131,9 @@ void Unk089BDC88::func_09C65C50_game_sub() {
     case 3:
         this->unk2B = func_09C66BD0_game_sub(this);
         this->unk60 = 0;
-        mtx_copy(func_08865F68(owner, 11), (Mtx *)s->unk0);
-        vec_xform(&D_09CE91F0_game_sub[this->unk2B], (Mtx *)s->unk0, &v);
-        vec_add(&s->unk0[3], &v, &this->unk10);
+        mtx_copy(func_08865F68(owner, 11), &s->unk0);
+        vec_xform(&D_09CE91F0_game_sub[this->unk2B], &s->unk0, &v);
+        vec_add(&s->unk0.r[3], &v, &this->unk10);
         break;
     case 4:
         this->unk2B = 5;

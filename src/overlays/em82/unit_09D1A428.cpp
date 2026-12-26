@@ -14,9 +14,6 @@
 typedef int s32;
 typedef unsigned short u16;
 typedef float f32;
-typedef struct Mtx {
-    f32 m[16];
-} __attribute__((aligned(16))) Mtx;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09D19760_19030_0::*PMF)();
