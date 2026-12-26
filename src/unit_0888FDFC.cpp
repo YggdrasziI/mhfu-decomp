@@ -55,14 +55,11 @@ extern void func_088907D8(Unk08A631A8 *);
 extern void func_08812A08(Unk089CBBE4 *);
 extern void func_088ADD3C(Unk09A1FDDC *);
 extern void *func_08859B44(void *, s32, s32);
-extern char *func_08897290(s32, void *);
-extern char *func_0885A994(char *);
 extern void func_088BA2A0(Unk09A44C60 *);
 extern void func_088DD868(Unk09A4F0D0 *);
 
 void func_0888FDFC(Unk08A631A0 *arg0) {
-    char **slot;
-    char *p;
+    Unk089BAB98 *p;
 
     arg0->unkF7F024 = sceKernelGetThreadId();
     arg0->unkF7F034 = 0;
@@ -91,21 +88,17 @@ void func_0888FDFC(Unk08A631A0 *arg0) {
     func_088907D8(D_08A631A8);
     func_08812A08(D_089CBBE4);
     func_088ADD3C(D_09A1FDDC);
-    slot = (char **)D_08A8B1E8;
     {
-        void *r = func_08859B44(slot + 0x14010 / 4, 0x20, 0x10);
-        if (r != 0) {
-            p = func_08897290(0x20, r);
-            if (p != 0) {
-                p = func_0885A994(p);
-            }
-            *slot = p;
-            if (p != 0) {
-                p[0x10] = 0;
-                *(s32 *)(*slot + 0x14) = 1;
-                p = *slot;
-                p[0x11] = 2;
-                p[0x12] = 0;
+        Unk08A8B1E8 *g = D_08A8B1E8;
+        void *mem = func_08859B44(&g->unk14010, sizeof(Unk089BAAF4), 0x10);
+        if (mem != 0) {
+            g->unk0[0] = new (mem) Unk089BAAF4;
+            if (g->unk0[0] != 0) {
+                g->unk0[0]->unk10 = 0;
+                g->unk0[0]->unk14 = 1;
+                p = g->unk0[0];
+                p->unk11 = 2;
+                p->unk12 = 0;
             }
         }
     }

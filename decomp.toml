@@ -1948,6 +1948,7 @@ rename_sections = [".rodata.cst8=.rodata"]
 [compiler.extern_functions]
 # the inline destructor of the second base class of a task, for the unwinding of its constructor (the tables of exceptions are not linked)
 "src/unit_08895644.cpp" = ["__dt__14Unk089BAA94_1CFv"]
+"src/unit_0885A994.cpp" = ["__dt__14Unk089BAA94_1CFv"]
 "src/unit_088A6FEC.cpp" = ["__dt__14Unk089BABF8_1CFv"]
 "src/unit_088B97BC.cpp" = ["__dt__14Unk089BAC6C_1CFv"]
 "src/unit_088CC568.cpp" = ["__dt__14Unk089BAD98_1CFv"]

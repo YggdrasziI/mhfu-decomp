@@ -1208,11 +1208,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_0885A8F0` | 0x0885A8F0-0x0885A934 | 1 small function | 100 % |
 | `unit_0885A934` | 0x0885A934-0x0885A95C | 1 small function | 100 % |
 | `unit_0885A95C` | 0x0885A95C-0x0885A994 | 1 small function | 100 % |
-| `unit_0885A994` | 0x0885A994-0x0885AA20 | 1 small function | 100 % |
-| `unit_0885AA20` | 0x0885AA20-0x0885AA7C | 1 small function | 100 % |
-| `unit_0885AA7C` | 0x0885AA7C-0x0885AAEC | 1 small function | 100 % |
-| `unit_0885AAEC` | 0x0885AAEC-0x0885AC8C | 1 function (allocation through func_08859B44, inlined constructor) | 100 % |
-| `unit_0885AC8C` | 0x0885AC8C-0x0885ACA0 | 1 small function | 100 % |
+| `unit_0885A994` | 0x0885A994-0x0885ACA0 | 5 functions, the task of kind 1 (C++): its constructor and func_0885AAEC use the same constant, so one source file; pointers to members 0x0899D174-0x0899D198 (`.data`) in the unit | 100 % |
 | `unit_0885ACA0` | 0x0885ACA0-0x0885ACA8 | 1 small function | 100 % |
 | `unit_0885ACA8` | 0x0885ACA8-0x0885AED0 | 1 function (speed) | 100 % |
 | `unit_0885AED0` | 0x0885AED0-0x0885AF28 | 1 small function (speed; 24-pair table search) | 100 % |

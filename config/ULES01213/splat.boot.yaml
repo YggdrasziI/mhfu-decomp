@@ -916,11 +916,7 @@ segments:
       - [0x58EA4, c, unit_0885A8F0]
       - [0x58EE8, c, unit_0885A934]
       - [0x58F10, c, unit_0885A95C]
-      - [0x58F48, c, unit_0885A994]
-      - [0x58FD4, cpp, unit_0885AA20]
-      - [0x59030, c, unit_0885AA7C]
-      - [0x590A0, c, unit_0885AAEC]
-      - [0x59240, cpp, unit_0885AC8C]
+      - [0x58F48, cpp, unit_0885A994]
       - [0x59254, c, unit_0885ACA0]
       - [0x5925C, c, unit_0885ACA8]
       - [0x59484, c, unit_0885AED0]
@@ -3064,6 +3060,8 @@ segments:
       - [0x19B1B0, .data, unit_0899CBFC]
       - [0x19B2B0, .data, unit_08858F1C]
       - [0x19B2D8, .data, unit_0899CD24]
+      - [0x19B728, .data, unit_0885A994]  # member pointers {0, 0x10, 0}, {0, -1, 0x0885AAEC}, {0, -1, 0x0885AC8C}
+      - [0x19B74C, .data, unit_0899D198]
       - [0x1A4134, .data, unit_0885E664]
       - [0x1A4144, .data, unit_089A5B90]
       - [0x1A45FC, .data, unit_08864440]     # pointer to member
