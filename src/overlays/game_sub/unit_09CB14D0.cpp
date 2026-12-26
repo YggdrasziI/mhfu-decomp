@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09CB14D0_game_sub: allocates an object (func_09C307D8_game_sub),
@@ -20,7 +21,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Unk09D19760_19030_0 *func_09C307D8_game_sub(Unk09D19760 *);
+extern Unk089BE0C0 *func_09C307D8_game_sub(Unk09D19760 *);
 extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 
@@ -74,9 +75,8 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-void func_09CB14D0_game_sub(s32 a, char *owner, Vec *pos, f32 x, f32 y, s32 c,
-                            s32 d, s32 e, s32 f, s32 g, s32 h, u8 i) {
-    Unk09D19760_19030_0 *o;
+void func_09CB14D0_game_sub(s32 a, Unk09AC46B0 *owner, Vec *pos, f32 x, f32 y, s32 c, s32 d, s32 e, s32 f, s32 g, s32 h, u8 i) {
+    Unk089BE0C0 *o;
     Unk09D19760 *gl;
     char *own;
     Vec v;
@@ -84,35 +84,35 @@ void func_09CB14D0_game_sub(s32 a, char *owner, Vec *pos, f32 x, f32 y, s32 c,
     o = func_09C307D8_game_sub(D_09D19760_game_sub);
     if (o != 0) {
         o->func_09C56ED8_game_sub();
-        *(s32 *)((char *)o + 0x60) = a;
+        o->unk60 = a;
         o->unkC = (UnkObj_A *)owner;
-        vec_copy((Vec *)((char *)o + 0x70), pos);
-        *(f32 *)((char *)o + 0x64) = x;
-        *(f32 *)((char *)o + 0x68) = y;
-        *(s32 *)((char *)o + 0x6C) = c;
-        *(s32 *)((char *)o + 0x80) = d;
-        *(s32 *)((char *)o + 0x84) = e;
-        *(s32 *)((char *)o + 0x88) = f;
-        *(s32 *)((char *)o + 0x8C) = g;
-        *(s32 *)((char *)o + 0x90) = h;
-        *(s32 *)((char *)o + 0x94) = 0;
-        *(u8 *)((char *)o + 0x98) = i;
+        vec_copy(&o->unk70, pos);
+        o->unk64 = x;
+        o->unk68 = y;
+        o->unk6C = c;
+        o->unk80 = d;
+        o->unk84 = e;
+        o->unk88 = f;
+        o->unk8C = g;
+        o->unk90 = h;
+        o->unk94 = 0;
+        o->unk98 = i;
         gl = D_09D19760_game_sub;
         o->unk8 = 0;
         o->unk4 = 0;
         if (gl->unk19030.unk0 != 0) {
-            o->unk4 = (Unk09D19760_19030_0 *)gl->unk19030.unk0;
-            gl->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+            o->unk4 = gl->unk19030.unk0;
+            gl->unk19030.unk0->unk8 = o;
         }
-        gl->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        gl->unk19030.unk0 = o;
         gl->unk19030.unk4++;
-        switch (*(s32 *)((char *)o + 0x60) & 0xF) {
+        switch (o->unk60 & 0xF) {
         case 4:
             own = ((char *)o->unkC);
             vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-            vec_rot_y(&v, *(f32 *)((char *)o + 0x68));
-            vec_add((Vec *)((char *)o + 0x70), &v, &o->unk10);
-            func_09ACB3E0((UnkObj_A *)own, *(s32 *)((char *)o + 0x88), *(s32 *)((char *)o + 0x8C), func_08866284((UnkObj_A *)own), 1, &o->unk10, *(s32 *)((char *)o + 0x90));
+            vec_rot_y(&v, o->unk68);
+            vec_add(&o->unk70, &v, &o->unk10);
+            func_09ACB3E0((UnkObj_A *)own, o->unk88, o->unk8C, func_08866284((UnkObj_A *)own), 1, &o->unk10, o->unk90);
             break;
         }
     }

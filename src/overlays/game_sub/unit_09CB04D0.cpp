@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09CB04D0_game_sub: if a is non-null and the entity b passes
@@ -20,10 +21,10 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C30660_game_sub(Unk09D19760 *, u8);
+extern Unk089BE098 *func_09C30660_game_sub(Unk09D19760 *, u8);
 
 void func_09CB04D0_game_sub(void *a, char *ent) {
-    Unk09D19760_19030_0 *o;
+    Unk089BE098 *o;
     Unk09D19760 *g;
 
     if (a != 0 && (u8)func_08865BAC((UnkObj_A *)ent) != 0) {
@@ -37,10 +38,10 @@ void func_09CB04D0_game_sub(void *a, char *ent) {
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

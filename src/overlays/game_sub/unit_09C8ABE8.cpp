@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C8ABE8_game_sub: unless the kind is 0x1E with no entity, requires
@@ -23,7 +24,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C2EE50_game_sub(Unk09D19760 *);
+extern Unk089BDE90 *func_09C2EE50_game_sub(Unk09D19760 *);
 extern s16 func_09C8FD00_game_sub(Vec *, char *, u8, u8, Vec *);
 extern s32 func_09C91320_game_sub(Vec *, s32, f32);
 
@@ -36,7 +37,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 void func_09C8ABE8_game_sub(char *ent, s32 a, u8 kind, u8 b, f32 scale, Vec *pos) {
     Vec v;
-    Unk09D19760_19030_0 *o;
+    Unk089BDE90 *o;
     Unk09D19760 *g;
 
     if ((u8)kind != 0x1E) {
@@ -54,7 +55,7 @@ void func_09C8ABE8_game_sub(char *ent, s32 a, u8 kind, u8 b, f32 scale, Vec *pos
     o = func_09C2EE50_game_sub(D_09D19760_game_sub);
     if (o != 0) {
         o->func_09C56ED8_game_sub();
-        *(s32 *)((char *)o + 0x2E0) = a;
+        o->unk2E0 = a;
         o->unk24 = kind;
         o->unkC = (UnkObj_A *)ent;
         o->unk3C = scale;
@@ -64,15 +65,15 @@ void func_09C8ABE8_game_sub(char *ent, s32 a, u8 kind, u8 b, f32 scale, Vec *pos
         vec_copy(&v, &o->unk10);
         o->unk2B = b;
         o->unk2A = 0;
-        vec_copy(pos, (Vec *)((char *)o + 0x2F0));
+        vec_copy(pos, &o->unk2F0);
         g = D_09D19760_game_sub;
         o->unk8 = 0;
         o->unk4 = 0;
         if (g->unk19030.unk0 != 0) {
-            o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-            g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+            o->unk4 = g->unk19030.unk0;
+            g->unk19030.unk0->unk8 = o;
         }
-        g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        g->unk19030.unk0 = o;
         g->unk19030.unk4++;
     }
 }

@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C5ADD0_game_sub: for a non-null entity, allocates an object
@@ -20,10 +21,10 @@ typedef unsigned short u16;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Unk09D19760_19030_0 *func_09C2D8E8_game_sub(Unk09D19760 *);
+extern Unk089BDBE8 *func_09C2D8E8_game_sub(Unk09D19760 *);
 
-void func_09C5ADD0_game_sub(char *ent, s32 a) {
-    Unk09D19760_19030_0 *o;
+void func_09C5ADD0_game_sub(Unk09A652A0 *ent, s32 a) {
+    Unk089BDBE8 *o;
     Unk09D19760 *g;
 
     if (ent != 0) {
@@ -32,16 +33,16 @@ void func_09C5ADD0_game_sub(char *ent, s32 a) {
             o->func_09C56ED8_game_sub();
             o->unk24 = a;
             o->unkC = (UnkObj_A *)ent;
-            o->unk40 = *(u16 *)(ent + 0x1E6);
+            o->unk40 = ent->unk1E6;
             o->unk48 |= 4;
             g = D_09D19760_game_sub;
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

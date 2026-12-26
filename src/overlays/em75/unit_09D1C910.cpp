@@ -1,5 +1,6 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 /* unit_09D1C910: module em75 (ULES01213)
@@ -20,7 +21,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C30090(Unk09D19760 *, u8);
+extern Unk089BF224 *func_09C30090(Unk09D19760 *, u8);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -37,7 +38,7 @@ static inline void vec_zero(Vec *dst) {
 }
 
 void func_09D1C910_em75(Unk09AC46B0 *owner, f32 scale, Vec *a, Vec *b) {
-    Unk09D19760_19030_0 *o;
+    Unk089BF224 *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)owner) != 0) {
@@ -45,7 +46,7 @@ void func_09D1C910_em75(Unk09AC46B0 *owner, f32 scale, Vec *a, Vec *b) {
         if (o != 0) {
             o->func_09C56ED8_game_sub();
             o->unkC = (UnkObj_A *)owner;
-            *(f32 *)((char *)o + 0x64) = scale;
+            o->unk64 = scale;
             switch (owner->unk1E8) {
             case 0x4B:
             case 0x51:
@@ -59,23 +60,23 @@ void func_09D1C910_em75(Unk09AC46B0 *owner, f32 scale, Vec *a, Vec *b) {
                 break;
             }
             if (a != 0) {
-                vec_copy((Vec *)((char *)o + 0x70), a);
+                vec_copy(&o->unk70, a);
             } else {
-                vec_zero((Vec *)((char *)o + 0x70));
+                vec_zero(&o->unk70);
             }
             if (b != 0) {
-                vec_copy((Vec *)((char *)o + 0x80), b);
+                vec_copy(&o->unk80, b);
             } else {
-                vec_zero((Vec *)((char *)o + 0x80));
+                vec_zero(&o->unk80);
             }
             g = D_09D19760;
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

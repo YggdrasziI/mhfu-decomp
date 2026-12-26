@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -25,8 +26,7 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk09D19760 *D_09D19760;
-extern Unk09D19760_19030_0 *func_09C31148(Unk09D19760 *);
-extern u8 func_09AF71E0_lobby_task(Unk09D19760_19030_0 *);
+extern Unk089BB114 *func_09C31148(Unk09D19760 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -57,7 +57,7 @@ static inline void set_pm(Unk09D19760_19030_0 *o) {
 }
 
 void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale, u8 *col) {
-    Unk09D19760_19030_0 *o;
+    Unk089BB114 *o;
     Unk09D19760 *g;
 
     o = func_09C31148(D_09D19760);
@@ -68,26 +68,26 @@ void func_09AF6B10_lobby_task(s32 kind, s16 id, char *ent, Vec *pos, Vec *scale,
     o->unk24 = kind;
     o->unkC = (UnkObj_A *)ent;
     o->unk28 = 0;
-    *(u16 *)((char *)o + 0x60) = id;
+    *(u16 *)&o->unk60 = id;
     vec_copy(pos, &o->unk10);
-    vec_copy(pos, (Vec *)((char *)o + 0x70));
-    vec_set((Vec *)((char *)o + 0xA0), scale->x, scale->y, scale->z, 0.0f);
-    *(f32 *)((char *)o + 0x80) = (f32)(u32)col[0];
-    *(f32 *)((char *)o + 0x84) = (f32)(u32)col[1];
-    *(f32 *)((char *)o + 0x88) = (f32)(u32)col[2];
-    vec_set((Vec *)((char *)o + 0x90), 0.0f, 0.0f, 0.0f, 0.0f);
+    vec_copy(pos, &o->unk70);
+    vec_set(&o->unkA0, scale->x, scale->y, scale->z, 0.0f);
+    *(f32 *)&o->unk80 = (f32)(u32)col[0];
+    o->unk80.y = (f32)(u32)col[1];
+    o->unk80.z = (f32)(u32)col[2];
+    vec_set(&o->unk90, 0.0f, 0.0f, 0.0f, 0.0f);
     o->unk3C = 0.08726647f;
     *(char **)((char *)o + 0xB0) = 0;
     g = D_09D19760;
     o->unk8 = 0;
     o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+        o->unk4 = g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = o;
     }
-    g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    g->unk19030.unk0 = o;
     g->unk19030.unk4++;
-    if (func_09AF71E0_lobby_task((Unk09D19760_19030_0 *)o) == 0) {
+    if (o->func_09AF71E0_lobby_task() == 0) {
         set_pm(o);
     }
 }

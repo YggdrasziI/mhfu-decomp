@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C79570_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C79570_game_sub: allocates an object with func_09C2E820_game_sub,
@@ -15,25 +16,10 @@ typedef unsigned char u8;
 typedef short s16;
 typedef float f32;
 
-typedef struct Obj {
-    char pad0[0x4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    Vec pos;
-    char pad20[0x4];
-    u8 kind;
-    char pad25[0x6];
-    u8 unk2B;
-    char pad2C[0xE];
-    s16 unk3A;
-    f32 scale;
-} Obj;
-
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Obj *func_09C2E820_game_sub(Unk09D19760 *);
+extern Unk089BDDC8 *func_09C2E820_game_sub(Unk09D19760 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -43,26 +29,26 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 void func_09C79570_game_sub(Vec *vec, u8 kind, u8 b, f32 scale) {
-    Obj *o;
+    Unk089BDDC8 *o;
     Unk09D19760 *w;
 
     o = func_09C2E820_game_sub(D_09D19760_game_sub);
     if (o != 0) {
-        ((Unk09D19760_19030_0 *)o)->func_09C56ED8_game_sub();
-        o->kind = kind;
-        vec_copy(&o->pos, vec);
+        (o)->func_09C56ED8_game_sub();
+        o->unk24 = kind;
+        vec_copy(&o->unk10, vec);
         o->unk2B = b;
-        o->owner = 0;
-        o->scale = scale;
+        o->unkC = 0;
+        o->unk3C = scale;
         o->unk3A = 1;
         w = D_09D19760_game_sub;
-        o->prev = 0;
-        o->next = 0;
+        o->unk8 = 0;
+        o->unk4 = 0;
         if (w->unk19030.unk0 != 0) {
-            o->next = (Obj *)w->unk19030.unk0;
-            w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+            o->unk4 = w->unk19030.unk0;
+            w->unk19030.unk0->unk8 = o;
         }
-        w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        w->unk19030.unk0 = o;
         w->unk19030.unk4++;
     }
 }

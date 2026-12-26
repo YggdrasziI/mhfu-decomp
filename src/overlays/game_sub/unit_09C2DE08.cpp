@@ -19,7 +19,7 @@ extern "C" void memset(void *, s32, s32);
 extern "C" void func_08859C40(void *, char *);
 extern "C" s8 func_088DE060(Unk09A4F0D0 *, s32);
 
-extern "C" char *func_09C2DE08_game_sub(Unk09D19760 *arg0, s32 arg1) {
+extern "C" Unk089BDC88 *func_09C2DE08_game_sub(Unk09D19760 *arg0, s32 arg1) {
     Unk09D19760 *base;
     char *mem;
     Unk089BDC88 *obj;
@@ -46,7 +46,7 @@ extern "C" char *func_09C2DE08_game_sub(Unk09D19760 *arg0, s32 arg1) {
             idx = func_088DE060(D_09A4F0D0, arg1);
             obj->func_09C56EB8_game_sub(&arg0->unk194A0[(u8)idx], &arg0->unk19520[(u8)idx], &arg0->unk19A20[(u8)idx]);
         }
-        return (char *)obj;
+        return obj;
     }
     return 0;
 }

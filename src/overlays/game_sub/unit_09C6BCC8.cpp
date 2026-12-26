@@ -6,6 +6,7 @@
 #include "unk_objects.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_lists.h"
 
 /* func_09C6BCC8_game_sub, overlay game_sub.ovl (ULES01213): if the entity is
  * set, allocates an object (func_09C2E478_game_sub), initialises it, stores
@@ -40,7 +41,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
 extern Unk09C121B0 *D_09C121B0;
 extern s16 D_09CE9D30_game_sub[];
-extern Unk09D19760_19030_0 *func_09C2E478_game_sub(Unk09D19760 *);
+extern Unk089BDD50 *func_09C2E478_game_sub(Unk09D19760 *);
 extern void func_09AB36E8(Unk09C121B0 *, Rec *);
 void func_09C6BCC8_game_sub(UnkObj_A *ent, u8 a, s32 b);
 }
@@ -87,7 +88,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 }
 
 void func_09C6BCC8_game_sub(UnkObj_A *ent, u8 a, s32 b) {
-    Unk09D19760_19030_0 *o;
+    Unk089BDD50 *o;
     Unk09D19760 *g;
     Unk089CC438 *h;
     Vec v;
@@ -99,7 +100,7 @@ void func_09C6BCC8_game_sub(UnkObj_A *ent, u8 a, s32 b) {
             o->unk24 = a;
             o->unkC = ent;
             o->unk2A = b;
-            *(u16 *)((char *)o + 0x200) = ent->unk29A;
+            o->unk200 = ent->unk29A;
             o->unk3A = ent->unk1F4;
             vec_copy(&ent->unk200, &o->unk10);
             v.x = 0.0f;
@@ -116,24 +117,24 @@ void func_09C6BCC8_game_sub(UnkObj_A *ent, u8 a, s32 b) {
                 if ((s32)(ent->unk1E6 == ((u8 *)h)[0x28]) == 1) {
                     ((u8 *)h)[0x38D]++;
                 }
-                *(s32 *)((char *)o + 0x1F0) = 0x459C4000;
-                vec_set((Vec *)((char *)o + 0x1E0), o->unk10.x, o->unk10.y, o->unk10.z, 0.0f);
-                *(u8 *)((char *)o + 0x1F4) = o->unkC->unk1E6;
-                *(u8 *)((char *)o + 0x1F5) = D_089CC438->unk30[o->unkC->unk1E6].unkB++;
-                *(u8 *)((char *)o + 0x1F7) = 0;
-                *(u8 *)((char *)o + 0x1F6) = o->unk2A;
-                *(s16 *)((char *)o + 0x1FC) = D_09CE9D30_game_sub[o->unk2A];
-                *(u16 *)((char *)o + 0x1F8) = o->unkC->unk29A;
+                o->unk1F0 = 0x459C4000;
+                vec_set(&o->unk1E0, o->unk10.x, o->unk10.y, o->unk10.z, 0.0f);
+                o->unk1F4 = o->unkC->unk1E6;
+                o->unk1F5 = D_089CC438->unk30[o->unkC->unk1E6].unkB++;
+                o->unk1F7 = 0;
+                o->unk1F6 = o->unk2A;
+                o->unk1FC = D_09CE9D30_game_sub[o->unk2A];
+                *(u16 *)&o->unk1F8 = o->unkC->unk29A;
                 func_09AB36E8(D_09C121B0, (Rec *)((char *)o + 0x1E0));
             }
             g = D_09D19760_game_sub;
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

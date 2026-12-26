@@ -7,6 +7,7 @@
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -20,7 +21,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern Unk09D19760_19030_0 *func_09C2E6E8_game_sub(Unk09D19760 *);
+extern Unk089BDDA0 *func_09C2E6E8_game_sub(Unk09D19760 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -29,8 +30,8 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C75500_game_sub(Vec *pos, u8 a, char *ent, f32 f) {
-    Unk09D19760_19030_0 *o;
+void func_09C75500_game_sub(Vec *pos, u8 a, Unk09AC46B0 *ent, f32 f) {
+    Unk089BDDA0 *o;
     Unk09D19760 *g;
 
     if (ent != 0 && (u8)func_08865BAC((UnkObj_A *)ent) != 0) {
@@ -48,10 +49,10 @@ void func_09C75500_game_sub(Vec *pos, u8 a, char *ent, f32 f) {
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

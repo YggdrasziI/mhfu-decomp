@@ -5,6 +5,7 @@
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C7BBA8_game_sub: if the entity passes func_08865BAC, allocates an
@@ -23,11 +24,11 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A631A0 *D_08A631A0;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C2E958_game_sub(Unk09D19760 *);
+extern Unk089BDDF0 *func_09C2E958_game_sub(Unk09D19760 *);
 extern unsigned short func_088900C4(Unk08A631A0 *, s32);
 
 void func_09C7BBA8_game_sub(UnkObj_A *ent, f32 *pos, u8 a, u8 kind, f32 f, s16 id, u8 c) {
-    Unk09D19760_19030_0 *o;
+    Unk089BDDF0 *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC(ent) == 1) {
@@ -37,16 +38,16 @@ void func_09C7BBA8_game_sub(UnkObj_A *ent, f32 *pos, u8 a, u8 kind, f32 f, s16 i
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
             o->func_09C56ED8_game_sub();
             o->unk24 = a;
             o->unkC = (UnkObj_A *)ent;
             o->unk40 = 0;
-            *(u8 *)((char *)o + 0x330) = c;
+            o->unk330 = c;
             switch (kind) {
             case 2:
             default:

@@ -6,6 +6,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_mtx.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C7B588_game_sub: allocates an entry (func_09C2E958_game_sub), pushes
@@ -28,7 +29,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A631A0 *D_08A631A0;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C2E958_game_sub(Unk09D19760 *);
+extern Unk089BDDF0 *func_09C2E958_game_sub(Unk09D19760 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 
@@ -93,7 +94,7 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
 }
 
 void func_09C7B588_game_sub(UnkObj_A *ent, u8 node, u8 kind, u8 mode, Vec *pos, f32 f, u8 b330) {
-    Unk09D19760_19030_0 *o;
+    Unk089BDDF0 *o;
     Unk09D19760 *g;
     Vec t;
     Mtx m;
@@ -106,17 +107,17 @@ void func_09C7B588_game_sub(UnkObj_A *ent, u8 node, u8 kind, u8 mode, Vec *pos, 
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4 += 1;
             o->func_09C56ED8_game_sub();
             o->unk24 = kind;
             o->unkC = (UnkObj_A *)ent;
             o->unk3C = f;
             o->unk40 = 0;
-            *(u8 *)((char *)o + 0x330) = b330;
+            o->unk330 = b330;
             switch (mode) {
             case 2:
             default:

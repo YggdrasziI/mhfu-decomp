@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 
 /* func_09AADFC8_game_task: if the entity passes func_08865BAC, allocates an
  * object (func_09C31790), initialises it (func_09C56ED8), stores the entity
@@ -17,12 +18,12 @@ typedef unsigned char u8;
 extern "C" {
 extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C31790(Unk09D19760 *);
+extern Unk089BB3DC *func_09C31790(Unk09D19760 *);
 void func_09AADFC8_game_task(Unk09AC46B0 *ent);
 }
 
 void func_09AADFC8_game_task(Unk09AC46B0 *ent) {
-    Unk09D19760_19030_0 *o;
+    Unk089BB3DC *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC(ent) != 0) {
@@ -34,10 +35,10 @@ void func_09AADFC8_game_task(Unk09AC46B0 *ent) {
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

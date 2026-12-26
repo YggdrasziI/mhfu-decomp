@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C75620_game_sub: unless the kind is 6 and the entity fails
@@ -25,7 +26,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C2E6E8_game_sub(Unk09D19760 *);
+extern Unk089BDDA0 *func_09C2E6E8_game_sub(Unk09D19760 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -55,7 +56,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 }
 
 void func_09C75620_game_sub(UnkObj_A *ent, u8 kind, Vec *pos, f32 f) {
-    Unk09D19760_19030_0 *o;
+    Unk089BDDA0 *o;
     Unk09D19760 *g;
     Vec v;
 
@@ -81,10 +82,10 @@ void func_09C75620_game_sub(UnkObj_A *ent, u8 kind, Vec *pos, f32 f) {
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

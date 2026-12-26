@@ -2880,7 +2880,7 @@ segments:
       - [0x1413D0, c, overlays/game_task/unit_09BA05D0]
       - [0x1413D8, c, overlays/game_task/unit_09BA05D8]
       - [0x1414E0, cpp, overlays/game_task/unit_09BA06E0]
-      - [0x141558, c, overlays/game_task/unit_09BA0758]
+      - [0x141558, cpp, overlays/game_task/unit_09BA0758]
       - [0x1415B8, c, overlays/game_task/unit_09BA07B8]
       - [0x141780, cpp, overlays/game_task/unit_09BA0980]
       - [0x1417E0, cpp, overlays/game_task/unit_09BA09E0]

@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C8A430_game_sub: if the owner passes func_08865BAC and the
@@ -20,7 +21,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C2EE50_game_sub(Unk09D19760 *);
+extern Unk089BDE90 *func_09C2EE50_game_sub(Unk09D19760 *);
 extern s16 func_09C8FD00_game_sub(Vec *, void *, u8, u8, void *);
 extern s32 func_09C91320_game_sub(Vec *, s32, f32);
 
@@ -31,19 +32,19 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C8A430_game_sub(void *owner, u8 a, u8 b, f32 f) {
+void func_09C8A430_game_sub(UnkObj_A *owner, u8 a, u8 b, f32 f) {
     Vec v;
-    Unk09D19760_19030_0 *n;
+    Unk089BDE90 *n;
     Unk09D19760 *p;
 
     if (owner == 0) return;
-    if ((u8)func_08865BAC((UnkObj_A *)owner) == 0) return;
+    if ((u8)func_08865BAC(owner) == 0) return;
     if ((u8)func_09C91320_game_sub(&v, func_09C8FD00_game_sub(&v, owner, a, b, 0), f) != 0) return;
     n = func_09C2EE50_game_sub(D_09D19760_game_sub);
     if (n == 0) return;
     n->func_09C56ED8_game_sub();
     n->unk24 = a;
-    n->unkC = (UnkObj_A *)owner;
+    n->unkC = owner;
     n->unk3C = f;
     vec_copy(&v, &n->unk10);
     n->unk2B = b;
@@ -52,10 +53,10 @@ void func_09C8A430_game_sub(void *owner, u8 a, u8 b, f32 f) {
     n->unk8 = 0;
     n->unk4 = 0;
     if (p->unk19030.unk0 != 0) {
-        n->unk4 = (Unk09D19760_19030_0 *)p->unk19030.unk0;
-        p->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)n;
+        n->unk4 = p->unk19030.unk0;
+        p->unk19030.unk0->unk8 = n;
     }
-    p->unk19030.unk0 = (Unk09D19760_19030_0 *)n;
+    p->unk19030.unk0 = n;
     p->unk19030.unk4++;
 }
 

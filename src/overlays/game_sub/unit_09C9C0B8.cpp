@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C9C0B8_game_sub: creates an entry for owner a with kind b and value f
@@ -19,10 +20,10 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern char *func_09C2F810_game_sub(Unk09D19760 *);
+extern Unk089BDFD0 *func_09C2F810_game_sub(Unk09D19760 *);
 
 char *func_09C9C0B8_game_sub(char *a, s32 b, f32 f) {
-    char *e;
+    Unk089BDFD0 *e;
     Unk09D19760 *g;
 
     if ((u8)b != 0xC && (u8)b != 0x1D && (u8)func_08865BAC((UnkObj_A *)a) == 0) {
@@ -32,21 +33,21 @@ char *func_09C9C0B8_game_sub(char *a, s32 b, f32 f) {
     if (e == 0) {
         return 0;
     }
-    ((Unk09D19760_19030_0 *)e)->func_09C56ED8_game_sub();
-    *(char **)(e + 0xC) = a;
-    e[0x24] = b;
-    *(f32 *)(e + 0x3C) = f;
-    e[0x460] = *(u8 *)(a + 0x1E8);
+    (e)->func_09C56ED8_game_sub();
+    e->unkC = (UnkObj_A *)a;
+    e->unk24 = b;
+    e->unk3C = f;
+    e->unk460 = *(u8 *)(a + 0x1E8);
     g = D_09D19760_game_sub;
-    *(char **)(e + 0x8) = 0;
-    *(char **)(e + 0x4) = 0;
+    e->unk8 = 0;
+    e->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        *(char **)(e + 0x4) = (char *)g->unk19030.unk0;
-        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)e;
+        e->unk4 = g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = e;
     }
-    g->unk19030.unk0 = (Unk09D19760_19030_0 *)e;
+    g->unk19030.unk0 = e;
     g->unk19030.unk4++;
-    return e;
+    return (char *)e;
 }
 
 }

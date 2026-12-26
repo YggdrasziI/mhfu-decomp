@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AAD3B0_game_task.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09AAD3B0_game_task: allocates an entry with func_09C31528,
@@ -17,7 +18,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760;
 
-extern char *func_09C31528(Unk09D19760 *p);
+extern Unk089BB3B4 *func_09C31528(Unk09D19760 *p);
 
 static inline void vec_copy(void *dst, void *src) {
     asm {
@@ -28,24 +29,24 @@ static inline void vec_copy(void *dst, void *src) {
 
 void func_09AAD3B0_game_task(void *v, f32 f, char *owner, s32 kind)
 {
-    char *e;
+    Unk089BB3B4 *e;
     Unk09D19760 *b;
 
     e = func_09C31528(D_09D19760);
     if (e != 0) {
-        ((Unk09D19760_19030_0 *)e)->func_09C56ED8_game_sub();
-        vec_copy(e + 0x10, v);
-        *(f32 *)(e + 0x64) = f;
-        *(char **)(e + 0xC) = owner;
-        *(u8 *)(e + 0x24) = kind;
+        (e)->func_09C56ED8_game_sub();
+        vec_copy(&e->unk10, v);
+        e->unk64 = f;
+        e->unkC = (UnkObj_A *)owner;
+        e->unk24 = kind;
         b = D_09D19760;
-        *(char **)(e + 0x8) = 0;
-        *(char **)(e + 0x4) = 0;
+        e->unk8 = 0;
+        e->unk4 = 0;
         if (b->unk19030.unk0 != 0) {
-            *(char **)(e + 0x4) = (char *)b->unk19030.unk0;
-            b->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)e;
+            e->unk4 = b->unk19030.unk0;
+            b->unk19030.unk0->unk8 = e;
         }
-        b->unk19030.unk0 = (Unk09D19760_19030_0 *)e;
+        b->unk19030.unk0 = e;
         b->unk19030.unk4 += 1;
     }
 }

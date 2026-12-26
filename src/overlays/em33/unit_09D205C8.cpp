@@ -5,6 +5,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -12,12 +13,12 @@ typedef unsigned char u8;
 extern "C" {
 extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C328A0(Unk09D19760 *, u8);
+extern Unk089BEAFC *func_09C328A0(Unk09D19760 *, u8);
 void func_09D205C8_em33(Unk089BB894 *ent);
 }
 
 void func_09D205C8_em33(Unk089BB894 *ent) {
-    Unk09D19760_19030_0 *o;
+    Unk089BEAFC *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC(ent) != 0) {
@@ -29,10 +30,10 @@ void func_09D205C8_em33(Unk089BB894 *ent) {
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

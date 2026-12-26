@@ -6,6 +6,7 @@
 #include "unk_game.h"
 #include "unk_objects.h"
 #include "unk_mtx.h"
+#include "unk_lists.h"
 
 /* func_09C6B460_game_sub (game_sub.ovl, ULES01213): creates an effect object
  * for an owner (kind 3 skips the func_08865BAC test), links it at the head of
@@ -27,11 +28,10 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089CC438 *D_089CC438;
 
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C2E478_game_sub(Unk09D19760 *);
+extern Unk089BDD50 *func_09C2E478_game_sub(Unk09D19760 *);
 extern char *func_09C343B0_game_sub(Unk09D19760 *, u16);
-extern char *func_08865F68(UnkObj_A *, s32);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_09C6EDF0_game_sub(Unk09D19760_19030_0 *, Vec *, char *, Vec *);
 void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind);
 }
 
@@ -154,7 +154,7 @@ static inline void rot_xyz(Mtx *m, f32 x, f32 y, f32 z) {
     rot_z(m, z);
 }
 
-static inline void mul33(Mtx *dst, Mtx *a, char *b) {
+static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     asm {
         lv.q C100, 0(a)
         lv.q C110, 0x10(a)
@@ -180,9 +180,9 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
     Vec scale;
     Vec ang;
     Mtx *mt;
-    Unk09D19760_19030_0 *o;
+    Unk089BDD50 *o;
     Unk09D19760 *w;
-    char *m;
+    Mtx *m;
     Unk089CC438 *g;
     u8 k;
 
@@ -200,16 +200,16 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
     o->func_09C56ED8_game_sub();
     o->unk24 = kind;
     o->unkC = owner;
-    *(u16 *)((char *)o + 0x200) = owner->unk29A;
+    o->unk200 = owner->unk29A;
     o->unk3A = owner->unk1F4;
     w = D_09D19760_game_sub;
     o->unk8 = 0;
     o->unk4 = 0;
     if (w->unk19030.unk0 != 0) {
-        o->unk4 = (Unk09D19760_19030_0 *)w->unk19030.unk0;
-        w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+        o->unk4 = w->unk19030.unk0;
+        w->unk19030.unk0->unk8 = o;
     }
-    w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    w->unk19030.unk0 = o;
     w->unk19030.unk4++;
     switch (k) {
     case 3:
@@ -230,9 +230,9 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
         }
         break;
     case 4:
-        *(u16 *)((char *)o + 0xB0) = owner->unk113A;
-        mt = (Mtx *)((char *)o + 0x60);
-        switch (((u8 *)func_09C343B0_game_sub(D_09D19760_game_sub, *(u16 *)((char *)o + 0xB0)))[2]) {
+        *(u16 *)&o->unk60[1].unk10 = owner->unk113A;
+        mt = &*(Mtx *)&o->unk60[0].unk0;
+        switch (((u8 *)func_09C343B0_game_sub(D_09D19760_game_sub, *(u16 *)&o->unk60[1].unk10))[2]) {
         case 0:
             scale.x = 1.0f;
             scale.y = 1.3f;
@@ -268,7 +268,7 @@ void func_09C6B460_game_sub(Unk09A652A0 *owner, s32 kind) {
             break;
         }
         m = func_08865F68(owner, 0xE);
-        func_09C6EDF0_game_sub(o, &o->unk10, m, &off);
+        o->func_09C6EDF0_game_sub(&o->unk10, m, &off);
         mtx_scale(mt, scale.x, scale.y, scale.z);
         rot_xyz(mt, ang.x, ang.y, ang.z);
         mul33(mt, mt, m);

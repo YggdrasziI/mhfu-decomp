@@ -3,6 +3,7 @@
  */
 #include "unk_main.h"
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C752D0_game_sub: allocates a node with func_09C2E6E8_game_sub,
@@ -21,7 +22,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A631A0 *D_08A631A0;
-extern char *func_09C2E6E8_game_sub(Unk09D19760 *);
+extern Unk089BDDA0 *func_09C2E6E8_game_sub(Unk09D19760 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -32,36 +33,36 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 void func_09C752D0_game_sub(Vec *src, u8 kind, f32 scale) {
-    char *o;
+    Unk089BDDA0 *o;
     Unk09D19760 *p;
 
     o = func_09C2E6E8_game_sub(D_09D19760_game_sub);
     if (o == 0) {
         return;
     }
-    ((Unk09D19760_19030_0 *)o)->func_09C56ED8_game_sub();
-    *(u8 *)(o + 0x24) = kind;
-    *(s32 *)(o + 0xC) = 0;
-    *(f32 *)(o + 0x3C) = scale;
-    vec_copy((Vec *)(o + 0x10), src);
+    (o)->func_09C56ED8_game_sub();
+    o->unk24 = kind;
+    o->unkC = 0;
+    o->unk3C = scale;
+    vec_copy(&o->unk10, src);
 
     if (kind < 5) {
-        *(u16 *)(o + 0x3A) = func_088900C4(D_08A631A0, 1);
+        *(u16 *)&o->unk3A = func_088900C4(D_08A631A0, 1);
     }
     if (kind == 0 || kind == 0x10) {
         func_09C752D0_game_sub(src, 8, scale);
     }
     if (kind == 0xB) {
-        *(f32 *)(o + 0x3C) *= 0.7f;
+        o->unk3C *= 0.7f;
     }
     p = D_09D19760_game_sub;
-    *(char **)(o + 0x8) = 0;
-    *(char **)(o + 0x4) = 0;
+    o->unk8 = 0;
+    o->unk4 = 0;
     if (p->unk19030.unk0 != 0) {
-        *(char **)(o + 0x4) = (char *)p->unk19030.unk0;
-        p->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+        o->unk4 = p->unk19030.unk0;
+        p->unk19030.unk0->unk8 = o;
     }
-    p->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    p->unk19030.unk0 = o;
     p->unk19030.unk4 += 1;
 }
 

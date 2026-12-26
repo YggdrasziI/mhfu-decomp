@@ -29,16 +29,16 @@ static inline Unk089BDBE8 *construct(Unk09D19760 *heap, char *mem) {
     return obj;
 }
 
-static inline char *setup(Unk089BDBE8 *obj, Unk09D19760 *p) {
+static inline Unk089BDBE8 *setup(Unk089BDBE8 *obj, Unk09D19760 *p) {
     u32 n;
 
     n = p->unk1902C++;
     obj->unk20 = (n & 0xFFFFFF) | 0x3000000;
     obj->func_09C56EB8_game_sub(&p->unk19040[0], &p->unk190A0[0], &p->unk19460[0]);
-    return (char *)obj;
+    return obj;
 }
 
-extern "C" char *func_09C2D8E8_game_sub(Unk09D19760 *p) {
+extern "C" Unk089BDBE8 *func_09C2D8E8_game_sub(Unk09D19760 *p) {
     Unk09D19760 *heap = D_09D19760_game_sub;
     char *mem;
     Unk089BDBE8 *obj;

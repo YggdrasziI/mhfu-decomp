@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C6A498_game_sub: when the owner's kind byte (+0x1E8) is 0xA,
@@ -18,26 +19,26 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 
-extern char *func_09C2E340_game_sub(Unk09D19760 *p);
+extern Unk089BDD28 *func_09C2E340_game_sub(Unk09D19760 *p);
 
 void func_09C6A498_game_sub(UnkObj_A *p)
 {
-    char *e;
+    Unk089BDD28 *e;
     Unk09D19760 *b;
 
     if (p->unk1E8 == 0xA) {
         e = func_09C2E340_game_sub(D_09D19760_game_sub);
         if (e != 0) {
-            ((Unk09D19760_19030_0 *)e)->func_09C56ED8_game_sub();
-            *(char **)(e + 0xC) = (char *)p;
+            (e)->func_09C56ED8_game_sub();
+            e->unkC = p;
             b = D_09D19760_game_sub;
-            *(char **)(e + 0x8) = 0;
-            *(char **)(e + 0x4) = 0;
+            e->unk8 = 0;
+            e->unk4 = 0;
             if (b->unk19030.unk0 != 0) {
-                *(char **)(e + 0x4) = (char *)b->unk19030.unk0;
-                b->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)e;
+                e->unk4 = b->unk19030.unk0;
+                b->unk19030.unk0->unk8 = e;
             }
-            b->unk19030.unk0 = (Unk09D19760_19030_0 *)e;
+            b->unk19030.unk0 = e;
             b->unk19030.unk4 += 1;
         }
     }

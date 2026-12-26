@@ -5,6 +5,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -15,10 +16,10 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C304F8(Unk09D19760 *);
+extern Unk089BF29C *func_09C304F8(Unk09D19760 *);
 
 void func_09D210A8_em75(char *ent, f32 scale) {
-    Unk09D19760_19030_0 *o;
+    Unk089BF29C *o;
     Unk09D19760 *g;
 
     if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
@@ -26,15 +27,15 @@ void func_09D210A8_em75(char *ent, f32 scale) {
         if (o != 0) {
             o->func_09C56ED8_game_sub();
             o->unkC = (UnkObj_A *)ent;
-            *(f32 *)((char *)o + 0x60) = scale;
+            o->unk60 = scale;
             g = D_09D19760;
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

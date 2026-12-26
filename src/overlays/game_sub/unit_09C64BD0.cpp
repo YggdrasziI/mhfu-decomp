@@ -5,30 +5,22 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Obj {
-    char pad0[0x4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    char pad10[0x14];
-    u8 kind;
-} Obj;
-
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C2DE08_game_sub(Unk09D19760 *, s32);
+extern Unk089BDC88 *func_09C2DE08_game_sub(Unk09D19760 *, s32);
 extern void func_09C75620_game_sub(UnkObj_A *, u8, void *, float);
 
-void func_09C64BD0_game_sub(char *owner, u8 kind) {
-    Obj *o;
+void func_09C64BD0_game_sub(Unk09AC46B0 *owner, u8 kind) {
+    Unk089BDC88 *o;
     Unk09D19760 *w;
     s32 id;
 
@@ -39,7 +31,7 @@ void func_09C64BD0_game_sub(char *owner, u8 kind) {
         case 3:
         case 4:
         case 5:
-            id = *(u8 *)(owner + 0x1E8);
+            id = owner->unk1E8;
             break;
         case 2:
             id = 0xFF;
@@ -50,17 +42,17 @@ void func_09C64BD0_game_sub(char *owner, u8 kind) {
             if (kind == 4) {
                 func_09C75620_game_sub((UnkObj_A *)owner, 0xC, 0, 1.0f);
             }
-            ((Unk09D19760_19030_0 *)o)->func_09C56ED8_game_sub();
-            o->owner = owner;
-            o->kind = kind;
+            (o)->func_09C56ED8_game_sub();
+            o->unkC = owner;
+            o->unk24 = kind;
             w = D_09D19760_game_sub;
-            o->prev = 0;
-            o->next = 0;
+            o->unk8 = 0;
+            o->unk4 = 0;
             if (w->unk19030.unk0 != 0) {
-                o->next = (Obj *)w->unk19030.unk0;
-                w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = w->unk19030.unk0;
+                w->unk19030.unk0->unk8 = o;
             }
-            w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            w->unk19030.unk0 = o;
             w->unk19030.unk4++;
         }
     }

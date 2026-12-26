@@ -4,6 +4,7 @@
  * (count at +0x19034).
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -14,7 +15,7 @@ typedef unsigned short u16;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760;
-extern Unk09D19760_19030_0 *func_09C318C0(Unk09D19760 *, u8);
+extern Unk089BF508 *func_09C318C0(Unk09D19760 *, u8);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -24,7 +25,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 void func_09D1A298_em82(Vec *pos, u8 id, float f, s16 a, u16 b) {
-    Unk09D19760_19030_0 *o;
+    Unk089BF508 *o;
     Unk09D19760 *g;
 
     o = func_09C318C0(D_09D19760, 0x52);
@@ -32,17 +33,17 @@ void func_09D1A298_em82(Vec *pos, u8 id, float f, s16 a, u16 b) {
         o->func_09C56ED8_game_sub();
         vec_copy(&o->unk10, pos);
         o->unk24 = id;
-        *(float *)((char *)o + 0x60) = f;
-        *(s16 *)((char *)o + 0x64) = a;
-        *(s16 *)((char *)o + 0x66) = b;
+        o->unk60 = f;
+        *(s16 *)&o->unk64 = a;
+        *(s16 *)&o->unk66 = b;
         g = D_09D19760;
         o->unk8 = 0;
         o->unk4 = 0;
         if (g->unk19030.unk0 != 0) {
-            o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-            g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+            o->unk4 = g->unk19030.unk0;
+            g->unk19030.unk0->unk8 = o;
         }
-        g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        g->unk19030.unk0 = o;
         g->unk19030.unk4++;
     }
 }

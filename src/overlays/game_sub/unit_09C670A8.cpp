@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C670A8_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -12,7 +13,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Unk09D19760_19030_0 *func_09C2DFC8_game_sub(Unk09D19760 *);
+extern Unk089BDCB0 *func_09C2DFC8_game_sub(Unk09D19760 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -43,7 +44,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 void func_09C670A8_game_sub(Vec *pos, s32 a, s32 b, f32 f, Vec *v) {
-    Unk09D19760_19030_0 *o;
+    Unk089BDCB0 *o;
     Unk09D19760 *g;
 
     o = func_09C2DFC8_game_sub(D_09D19760_game_sub);
@@ -54,20 +55,20 @@ void func_09C670A8_game_sub(Vec *pos, s32 a, s32 b, f32 f, Vec *v) {
         o->unk2B = b;
         o->unk3C = f;
         vec_copy(&o->unk10, pos);
-        vec_set((Vec *)((char *)o + 0x240), f, f, f, 0.0f);
+        vec_set(&o->unk240, f, f, f, 0.0f);
         if (v == 0) {
-            vec_zero((Vec *)((char *)o + 0x250));
+            vec_zero(&o->unk250);
         } else {
-            vec_copy((Vec *)((char *)o + 0x250), v);
+            vec_copy(&o->unk250, v);
         }
         g = D_09D19760_game_sub;
         o->unk8 = 0;
         o->unk4 = 0;
         if (g->unk19030.unk0 != 0) {
-            o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-            g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+            o->unk4 = g->unk19030.unk0;
+            g->unk19030.unk0->unk8 = o;
         }
-        g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        g->unk19030.unk0 = o;
         g->unk19030.unk4++;
     }
 }

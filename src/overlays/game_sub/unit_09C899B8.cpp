@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C899B8_game_sub: when the object is set, takes a node from the pool
@@ -19,10 +20,10 @@ typedef unsigned char u8;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Unk09D19760_19030_0 *func_09C2ED18_game_sub(Unk09D19760 *);
+extern Unk089BDE68 *func_09C2ED18_game_sub(Unk09D19760 *);
 
-void func_09C899B8_game_sub(void *obj, s16 h, u8 b) {
-    Unk09D19760_19030_0 *n;
+void func_09C899B8_game_sub(UnkObj_A *obj, s16 h, u8 b) {
+    Unk089BDE68 *n;
     Unk09D19760 *g;
 
     if (obj == 0) {
@@ -36,15 +37,15 @@ void func_09C899B8_game_sub(void *obj, s16 h, u8 b) {
     n->unk24 = b;
     n->unk2B = 0;
     n->unk3A = h;
-    n->unkC = (UnkObj_A *)obj;
+    n->unkC = obj;
     g = D_09D19760_game_sub;
     n->unk8 = 0;
     n->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        n->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)n;
+        n->unk4 = g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = n;
     }
-    g->unk19030.unk0 = (Unk09D19760_19030_0 *)n;
+    g->unk19030.unk0 = n;
     g->unk19030.unk4 = g->unk19030.unk4 + 1;
 }
 

@@ -34,7 +34,7 @@ static inline Unk089BDCD8 *alloc_obj(void) {
     return 0;
 }
 
-extern "C" char *func_09C2E100_game_sub(Unk09D19760 *p) {
+extern "C" Unk089BDCD8 *func_09C2E100_game_sub(Unk09D19760 *p) {
     Unk089BDCD8 *o = alloc_obj();
     u32 n;
 
@@ -42,7 +42,7 @@ extern "C" char *func_09C2E100_game_sub(Unk09D19760 *p) {
         n = p->unk1902C;
         p->unk1902C = n + 1;
         o->unk20 = (n << 8 >> 8) | 0x9000000;
-        return (char *)o;
+        return o;
     }
     return 0;
 }

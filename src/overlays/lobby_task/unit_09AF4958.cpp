@@ -7,6 +7,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_mtx.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -22,10 +23,9 @@ extern "C" {
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09D19760 *D_09D19760;
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern Unk09D19760_19030_0 *func_09C30ED8(Unk09D19760 *);
-extern u8 func_09AF5210_lobby_task(Unk09D19760_19030_0 *);
+extern Unk089BB0C4 *func_09C30ED8(Unk09D19760 *);
 
-static inline void store_pm(Unk09D19760_19030_0 *o, PMF pm) {
+static inline void store_pm(Unk089BB0C4 *o, PMF pm) {
     if (pm) {
         o->unk4C = pm;
     }
@@ -83,40 +83,40 @@ static inline void mtx_identity(Mtx *dst) {
     }
 }
 
-static inline void link(Unk09D19760 *g, Unk09D19760_19030_0 *o) {
+static inline void link(Unk09D19760 *g, Unk089BB0C4 *o) {
     o->unk8 = 0;
     o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+        o->unk4 = g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = o;
     }
-    g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    g->unk19030.unk0 = o;
     g->unk19030.unk4++;
 }
 
 void func_09AF4958_lobby_task(char *src, s16 joint, u8 kind) {
-    Unk09D19760_19030_0 *o;
+    Unk089BB0C4 *o;
 
     o = func_09C30ED8(D_09D19760);
     if (o != 0) {
         o->func_09C56ED8_game_sub();
         o->unk24 = kind;
-        *(u16 *)((char *)o + 0x60) = 0x17;
-        *(u16 *)((char *)o + 0x62) = 10;
-        mtx_identity((Mtx *)((char *)o + 0xA0));
+        o->unk60 = 0x17;
+        o->unk62 = 10;
+        mtx_identity(&o->unkA0);
         {
             Vec pos;
             Vec ofs = {0.0f, 65.0f, 0.0f, 0.0f};
             func_08865F24((UnkObj_A *)src, &pos, joint);
             vec_xform(&ofs, &ofs, (Mtx *)D_089CBBE4->unkC80);
             vec_add(&pos, &ofs, &pos);
-            vec_copy(&pos, (Vec *)((char *)o + 0x70));
+            vec_copy(&pos, &o->unk70);
             vec_copy(&pos, &o->unk10);
         }
-        vec_set((Vec *)((char *)o + 0x90), 0.0f, 0.0f, 0.0f, 0.0f);
-        vec_set((Vec *)((char *)o + 0x80), 0.0f, 0.0f, 0.0f, 0.0f);
+        vec_set(&o->unk90, 0.0f, 0.0f, 0.0f, 0.0f);
+        vec_set(&o->unk80, 0.0f, 0.0f, 0.0f, 0.0f);
         link(D_09D19760, o);
-        if (func_09AF5210_lobby_task((Unk09D19760_19030_0 *)o) == 0) {
+        if (o->func_09AF5210_lobby_task() == 0) {
             store_pm(o, &Unk09D19760_19030_0::vfunc_24);
         }
     }

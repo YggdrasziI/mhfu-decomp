@@ -4,6 +4,7 @@
  * and the two byte arguments in it; returns it, or 0. */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 
 typedef unsigned char u8;
 typedef int s32;
@@ -11,12 +12,12 @@ typedef int s32;
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern char *func_09C2DCD0_game_sub(Unk09D19760 *p);
+extern Unk089BDC60 *func_09C2DCD0_game_sub(Unk09D19760 *p);
 char *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, s32 b);
 }
 
 char *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, s32 b) {
-    char *o;
+    Unk089BDC60 *o;
 
     if (owner != 0 && (owner->unk1E9 != 2 || owner->unk1E8 != 4)) {
         if ((u8)func_08865BAC(owner) == 0) {
@@ -27,8 +28,8 @@ char *func_09C647B8_game_sub(UnkObj_A *owner, u8 a, s32 b) {
     if (o == 0) {
         return 0;
     }
-    *(char **)(o + 0xC) = (char *)owner;
-    *(u8 *)(o + 0x24) = a;
-    *(u8 *)(o + 0x29) = b;
-    return o;
+    o->unkC = owner;
+    o->unk24 = a;
+    o->unk29 = b;
+    return (char *)o;
 }

@@ -31,7 +31,7 @@ static inline Unk089BDB70 *make(Unk09D19760 *g, char *mem) {
     return p;
 }
 
-extern "C" char *func_09C2D490_game_sub(Unk09D19760 *arg0) {
+extern "C" Unk089BDB70 *func_09C2D490_game_sub(Unk09D19760 *arg0) {
     Unk09D19760 *g;
     char *mem;
     Unk089BDB70 *p;
@@ -45,7 +45,7 @@ extern "C" char *func_09C2D490_game_sub(Unk09D19760 *arg0) {
         arg0->unk1902C = n + 1;
         p->unk20 = (u32)(n << 8) >> 8;
         p->func_09C56EB8_game_sub(&arg0->unk19040[0], &arg0->unk190A0[0], &arg0->unk19460[0]);
-        return (char *)p;
+        return p;
     }
     return 0;
 }

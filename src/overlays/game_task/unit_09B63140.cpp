@@ -29,7 +29,7 @@ static inline Unk089BD318 *make(char *mem) {
     return p;
 }
 
-extern "C" char *func_09B63140_game_task(Unk09C18FD0 *self, UnkObj_A *ent, s32 arg) {
+extern "C" Unk089BD318 *func_09B63140_game_task(Unk09C18FD0 *self, UnkObj_A *ent, s32 arg) {
     Unk089BD318 *r = 0;
     char *mem;
 
@@ -40,5 +40,5 @@ extern "C" char *func_09B63140_game_task(Unk09C18FD0 *self, UnkObj_A *ent, s32 a
             r->func_09B69A70_game_task(ent, arg);
         }
     }
-    return (char *)r;
+    return r;
 }

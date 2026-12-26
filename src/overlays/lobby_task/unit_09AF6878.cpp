@@ -6,6 +6,7 @@
 #include "unk_main.h"
 #include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -31,12 +32,11 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760;
 extern Unk089CC438 *D_089CC438;
-extern Unk09D19760_19030_0 *func_09C31148(Unk09D19760 *);
+extern Unk089BB114 *func_09C31148(Unk09D19760 *);
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern u8 func_09AF71E0_lobby_task(Unk09D19760_19030_0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -67,7 +67,7 @@ static inline void set_pm(Unk09D19760_19030_0 *o) {
 }
 
 void func_09AF6878_lobby_task(s32 kind, s32 time, s32 step, Vec *pos, char *keys) {
-    Unk09D19760_19030_0 *o;
+    Unk089BB114 *o;
     Unk09D19760 *g;
 
     o = func_09C31148(D_09D19760);
@@ -76,26 +76,26 @@ void func_09AF6878_lobby_task(s32 kind, s32 time, s32 step, Vec *pos, char *keys
     }
     o->func_09C56ED8_game_sub();
     o->unk24 = kind;
-    *(u16 *)((char *)o + 0x62) = time;
+    o->unk62 = time;
     o->unk28 = step;
     o->unkC = (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    *(u16 *)((char *)o + 0x60) = 0x5E;
+    o->unk60 = 0x5E;
     vec_copy(pos, &o->unk10);
-    vec_copy(pos, (Vec *)((char *)o + 0x70));
+    vec_copy(pos, &o->unk70);
     o->unk3C = 80.0f + (f32)((u16)func_088900C4(D_08A631A0, 1) % 30);
-    vec_set((Vec *)((char *)o + 0x90), 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
-    vec_set((Vec *)((char *)o + 0xA0), 1.0f, 1.0f, 1.0f, 0.0f);
+    vec_set(&o->unk90, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
+    vec_set(&o->unkA0, 1.0f, 1.0f, 1.0f, 0.0f);
     *(char **)((char *)o + 0xB0) = keys;
     g = D_09D19760;
     o->unk8 = 0;
     o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+        o->unk4 = g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = o;
     }
-    g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    g->unk19030.unk0 = o;
     g->unk19030.unk4++;
-    if (func_09AF71E0_lobby_task((Unk09D19760_19030_0 *)o) == 0) {
+    if (o->func_09AF71E0_lobby_task() == 0) {
         set_pm(o);
     }
 }

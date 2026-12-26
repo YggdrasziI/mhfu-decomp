@@ -4,6 +4,7 @@
  * the code.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -12,7 +13,7 @@ typedef float f32;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760;
-extern Unk09D19760_19030_0 *func_09C325B0(Unk09D19760 *, s32);
+extern Unk089BF364 *func_09C325B0(Unk09D19760 *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -22,22 +23,22 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 void func_09D24578_em75(Vec *pos, f32 t) {
-    Unk09D19760_19030_0 *c;
+    Unk089BF364 *c;
     Unk09D19760 *g;
 
     c = func_09C325B0(D_09D19760, 0x51);
     if (c != 0) {
         c->func_09C56ED8_game_sub();
         vec_copy(pos, &c->unk10);
-        *(f32 *)((char *)c + 0x64) = t;
+        c->unk64 = t;
         g = D_09D19760;
         c->unk8 = 0;
         c->unk4 = 0;
         if (g->unk19030.unk0 != 0) {
-            c->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-            g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)c;
+            c->unk4 = g->unk19030.unk0;
+            g->unk19030.unk0->unk8 = c;
         }
-        g->unk19030.unk0 = (Unk09D19760_19030_0 *)c;
+        g->unk19030.unk0 = c;
         g->unk19030.unk4++;
     }
 }

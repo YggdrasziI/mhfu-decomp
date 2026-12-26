@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09CAE948_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
 /* func_09CAE948_game_sub (game_sub.ovl, ULES01213)
  *
@@ -26,37 +27,7 @@ typedef float f32;
 typedef struct F2 { f32 a, b; } F2;
 typedef struct F3 { f32 a, b, c; } F3;
 
-struct C { void m(); };
-typedef void (C::*PMF)();
-
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    Obj *next;
-    Obj *prev;
-    s32 wC;
-    char pad10[0x10];
-    s32 w20;
-    char pad24[0x28];
-    PMF pm;
-    char pad58[8];
-    u16 h60;
-    char pad62[0xE];
-    Vec v70;
-    char pad80[0x16];
-    s16 h96;
-    char pad98[0x28];
-    Vec vC0;
-    Vec vD0;
-    Vec vE0;
-    s32 wF0;
-    char padF4[4];
-    s32 wF8;
-    s32 wFC;
-};
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
@@ -64,9 +35,7 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern F2 D_09CF6938_game_sub;
 extern f32 D_09CF6940_game_sub;
 
-extern Obj *func_09C2FE20_game_sub(Unk09D19760 *p);
-extern void func_09CAFDD8_game_sub(Obj *o, s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, s32 e);
-extern u8 func_09CAFDF0_game_sub(Obj *o);
+extern Unk089BE070 *func_09C2FE20_game_sub(Unk09D19760 *p);
 extern s32 __ptmf_test(f32 *);
 
 static inline void vec_zero(Vec *dst) {
@@ -83,9 +52,8 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-s32 func_09CAE948_game_sub(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
-                           Vec *v70, Vec *vC0, s32 wF0, Vec *vE0, s32 wF8, s32 wFC) {
-    Obj *o;
+s32 func_09CAE948_game_sub(s32 a0, UnkObj_A *a1, UnkObj_A_50 *a2, UnkObj_A_70 *a3, s32 a4, s32 a5, s32 a6, Vec *v70, Vec *vC0, char *wF0, Vec *vE0, char *wF8, char *wFC) {
+    Unk089BE070 *o;
     Unk09D19760 *g;
     F3 pm;
 
@@ -94,36 +62,36 @@ s32 func_09CAE948_game_sub(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a
         return -1;
     }
     o->vfunc_18();
-    func_09CAFDD8_game_sub(o, a0, (UnkObj_A_50 *)a2, (UnkObj_A_70 *)a3, a4, a5);
-    o->h60 = 0x120F;
-    o->wC = a1;
-    vec_zero(&o->vD0);
-    vec_copy(v70, &o->v70);
-    vec_copy(vC0, &o->vC0);
-    o->h96 = a6;
-    o->wF0 = wF0;
-    vec_copy(vE0, &o->vE0);
-    o->wF8 = wF8;
-    o->wFC = wFC;
+    o->func_09CAFDD8_game_sub(a0, a2, a3, a4, a5);
+    o->unk60 = 0x120F;
+    o->unkC = a1;
+    vec_zero(&o->unkD0);
+    vec_copy(v70, &o->unk70);
+    vec_copy(vC0, &o->unkC0);
+    o->unk96 = a6;
+    o->unkF0 = wF0;
+    vec_copy(vE0, &o->unkE0);
+    o->unkF8 = wF8;
+    o->unkFC = wFC;
     g = D_09D19760_game_sub;
-    o->prev = 0;
-    o->next = 0;
+    o->unk8 = 0;
+    o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        o->next = (Obj *)g->unk19030.unk0;
-        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+        o->unk4 = g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = o;
     }
-    g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    g->unk19030.unk0 = o;
     g->unk19030.unk4++;
-    if ((u8)func_09CAFDF0_game_sub(o) == 0) {
+    if ((u8)o->func_09CAFDF0_game_sub() == 0) {
         pm.a = D_09CF6938_game_sub.a;
         pm.b = D_09CF6938_game_sub.b;
         pm.c = D_09CF6940_game_sub;
         if (__ptmf_test((f32 *)&pm) != 0) {
-            o->pm = *(PMF *)&pm;
+            o->unk4C = *(PMF *)&pm;
         }
         return -1;
     }
-    return o->w20;
+    return o->unk20;
 }
 
 }

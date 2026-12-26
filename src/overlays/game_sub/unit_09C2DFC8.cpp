@@ -18,7 +18,7 @@ extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void func_08859C40(void *, char *);
 extern "C" void memset(void *, s32, s32);
 
-extern "C" char *func_09C2DFC8_game_sub(Unk09D19760 *p) {
+extern "C" Unk089BDCB0 *func_09C2DFC8_game_sub(Unk09D19760 *p) {
     Unk09D19760 *w;
     char *mem;
     Unk089BDCB0 *tmp;
@@ -42,7 +42,7 @@ extern "C" char *func_09C2DFC8_game_sub(Unk09D19760 *p) {
         p->unk1902C = n + 1;
         obj->unk20 = ((n << 8) >> 8) | 0x8000000;
         obj->func_09C56EB8_game_sub(&p->unk19040[0], &p->unk190A0[0], &p->unk19460[0]);
-        return (char *)obj;
+        return obj;
     } else {
         return 0;
     }

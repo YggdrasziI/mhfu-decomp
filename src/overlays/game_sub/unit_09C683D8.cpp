@@ -5,6 +5,7 @@
 #include "unk_quest.h"
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 /* func_09C683D8_game_sub (game_sub.ovl, ULES01213)
@@ -22,21 +23,11 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Obj : Unk09D19760_19030_0 {
-    s16 h60;
-    s16 h62;
-    s16 h64;
-    char pad66;
-    s8 b67;
-    u8 b68;
-    u8 b69;
-} Obj;
-
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk08A62C7C *D_08A62C7C;
-extern Obj *func_09C2E100_game_sub(Unk09D19760 *);
+extern Unk089BDCD8 *func_09C2E100_game_sub(Unk09D19760 *);
 extern char *func_0886DD3C(Unk08A62C7C *, UnkObj_A *);
 extern u8 func_09AC5770(UnkObj_A *);
 extern char *func_08865F68(UnkObj_A *, s32);
@@ -172,7 +163,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 void func_09C683D8_game_sub(UnkObj_A *ent, u8 a, s16 b, u8 c) {
-    Obj *o;
+    Unk089BDCD8 *o;
     char *s;
     char *m;
     Vec v;
@@ -184,21 +175,21 @@ void func_09C683D8_game_sub(UnkObj_A *ent, u8 a, s16 b, u8 c) {
         if (o != 0) {
             s = func_0886DD3C(D_08A62C7C, ent);
             if (s != 0) {
-                o->b67 = *(s8 *)(s + 4);
+                o->unk67 = *(s8 *)(s + 4);
             }
             o->func_09C56ED8_game_sub();
             o->unk48 |= 4;
             o->unkC = ent;
-            o->h64 = ent->unk29A;
-            o->b68 = a;
-            o->h60 = b;
-            o->h62 = func_09AC5770(ent);
-            o->b69 = c;
-            m = func_08865F68(ent, o->h62);
+            *(s16 *)&o->unk64 = ent->unk29A;
+            o->unk68 = a;
+            *(s16 *)&o->unk60 = b;
+            o->unk62 = func_09AC5770(ent);
+            *(u8 *)&o->unk69 = c;
+            m = func_08865F68(ent, o->unk62);
             o->unk10.x = *(f32 *)(m + 0x30);
             o->unk10.y = *(f32 *)(m + 0x34);
             o->unk10.z = *(f32 *)(m + 0x38);
-            m = func_08865F68(ent, o->h62);
+            m = func_08865F68(ent, o->unk62);
             vec_set(&v, 0.0f, 0.0f, 1.0f, 1.0f);
             to_world(m, &v, &out);
             o->unk3A = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-(out.z - *(f32 *)(m + 0x38)), out.x - *(f32 *)(m + 0x30)) / 6.2831855f) + 0x4000;
@@ -206,10 +197,10 @@ void func_09C683D8_game_sub(UnkObj_A *ent, u8 a, s16 b, u8 c) {
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Obj *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

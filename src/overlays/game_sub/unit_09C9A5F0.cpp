@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C9A5F0_game_sub: if arg1 is non-null and func_08865BAC(arg1) is
@@ -19,26 +20,26 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern char *func_09C2F6D8_game_sub(Unk09D19760 *);
+extern Unk089BDFA8 *func_09C2F6D8_game_sub(Unk09D19760 *);
 
-void func_09C9A5F0_game_sub(u8 arg0, char *arg1) {
-    char *o;
+void func_09C9A5F0_game_sub(u8 arg0, Unk09A652A0 *arg1) {
+    Unk089BDFA8 *o;
     Unk09D19760 *g;
 
     if (arg1 != 0 && (u8)func_08865BAC((UnkObj_A *)arg1) != 0) {
         o = func_09C2F6D8_game_sub(D_09D19760_game_sub);
         if (o != 0) {
-            ((Unk09D19760_19030_0 *)o)->func_09C56ED8_game_sub();
-            *(char **)(o + 0xC) = arg1;
-            *(u8 *)(o + 0x24) = arg0;
+            (o)->func_09C56ED8_game_sub();
+            o->unkC = arg1;
+            o->unk24 = arg0;
             g = D_09D19760_game_sub;
-            *(char **)(o + 0x8) = 0;
-            *(char **)(o + 0x4) = 0;
+            o->unk8 = 0;
+            o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                *(char **)(o + 0x4) = (char *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4 += 1;
         }
     }

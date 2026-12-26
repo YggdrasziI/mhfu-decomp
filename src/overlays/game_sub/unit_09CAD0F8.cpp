@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09CAD0F8_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
 /* func_09CAD0F8_game_sub: creates an object with func_09C2FE20_game_sub,
  * calls its fifth virtual method, initialises it with func_09CAFDD8_game_sub,
@@ -20,24 +21,12 @@ typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern C *func_09C2FE20_game_sub(Unk09D19760 *);
-extern void func_09CAFDD8_game_sub(C *, s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32);
-extern u8 func_09CAFDF0_game_sub(C *);
+extern Unk089BE070 *func_09C2FE20_game_sub(Unk09D19760 *);
 
 struct Node {
     void *vptr;
@@ -54,7 +43,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 s32 func_09CAD0F8_game_sub(s32 a, s32 b, s32 c, s32 d, Vec *v0, Vec *v1,
                            Vec *v2, s32 e, s32 f, s32 g, s32 h) {
-    C *o;
+    Unk089BE070 *o;
     Unk09D19760 *p;
     Node *n;
 
@@ -62,8 +51,8 @@ s32 func_09CAD0F8_game_sub(s32 a, s32 b, s32 c, s32 d, Vec *v0, Vec *v1,
     if (o == 0) {
         return -1;
     }
-    o->v4();
-    func_09CAFDD8_game_sub(o, a, (UnkObj_A_50 *)b, (UnkObj_A_70 *)c, 0, d);
+    o->vfunc_18();
+    o->func_09CAFDD8_game_sub(a, (UnkObj_A_50 *)b, (UnkObj_A_70 *)c, 0, d);
     *(s16 *)((char *)o + 0x60) = 0x8D;
     vec_copy((Vec *)((char *)o + 0xA0), v0);
     vec_copy((Vec *)((char *)o + 0x70), v1);
@@ -82,8 +71,8 @@ s32 func_09CAD0F8_game_sub(s32 a, s32 b, s32 c, s32 d, Vec *v0, Vec *v1,
     }
     p->unk19030.unk0 = (Unk09D19760_19030_0 *)n;
     p->unk19030.unk4 = p->unk19030.unk4 + 1;
-    if (func_09CAFDF0_game_sub(o) == 0) {
-        PMF pm = &C::v7;
+    if (o->func_09CAFDF0_game_sub() == 0) {
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
             *(PMF *)((char *)o + 0x4C) = pm;
         }

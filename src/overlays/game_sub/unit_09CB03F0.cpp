@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09CB03F0_game_sub: when owner is set and func_08865BAC(owner) is
@@ -15,42 +16,31 @@
 typedef int s32;
 typedef unsigned char u8;
 
-typedef struct Obj {
-    char pad0[0x4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    char pad10[0x14];
-    u8 kind;
-    char pad25[0x43];
-    s32 unk68;
-} Obj;
-
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C30660_game_sub(Unk09D19760 *, u8);
+extern Unk089BE098 *func_09C30660_game_sub(Unk09D19760 *, u8);
 
-void func_09CB03F0_game_sub(char *owner, u8 kind) {
-    Obj *o;
+void func_09CB03F0_game_sub(Unk09AC46B0 *owner, u8 kind) {
+    Unk089BE098 *o;
     Unk09D19760 *w;
 
     if (owner != 0 && (func_08865BAC((UnkObj_A *)owner) & 0xFF)) {
-        o = func_09C30660_game_sub(D_09D19760_game_sub, *(u8 *)(owner + 0x1E8));
+        o = func_09C30660_game_sub(D_09D19760_game_sub, owner->unk1E8);
         if (o != 0) {
-            ((Unk09D19760_19030_0 *)o)->func_09C56ED8_game_sub();
-            o->owner = owner;
-            o->kind = kind;
+            (o)->func_09C56ED8_game_sub();
+            o->unkC = owner;
+            o->unk24 = kind;
             o->unk68 = 0;
             w = D_09D19760_game_sub;
-            o->prev = 0;
-            o->next = 0;
+            o->unk8 = 0;
+            o->unk4 = 0;
             if (w->unk19030.unk0 != 0) {
-                o->next = (Obj *)w->unk19030.unk0;
-                w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = w->unk19030.unk0;
+                w->unk19030.unk0->unk8 = o;
             }
-            w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            w->unk19030.unk0 = o;
             w->unk19030.unk4++;
         }
     }

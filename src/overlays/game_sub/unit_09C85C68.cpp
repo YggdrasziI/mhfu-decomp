@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09C85C68_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C85C68_game_sub: allocates an object (func_09C2EBA0_game_sub),
@@ -18,10 +19,10 @@ typedef float f32;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Unk09D19760_19030_0 *func_09C2EBA0_game_sub(Unk09D19760 *);
+extern Unk089BDE40 *func_09C2EBA0_game_sub(Unk09D19760 *);
 
 Unk09D19760_19030_0 *func_09C85C68_game_sub(s32 a) {
-    Unk09D19760_19030_0 *o;
+    Unk089BDE40 *o;
     Unk09D19760 *g;
 
     o = func_09C2EBA0_game_sub(D_09D19760_game_sub);
@@ -35,10 +36,10 @@ Unk09D19760_19030_0 *func_09C85C68_game_sub(s32 a) {
     o->unk8 = 0;
     o->unk4 = 0;
     if (g->unk19030.unk0 != 0) {
-        o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-        g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+        o->unk4 = g->unk19030.unk0;
+        g->unk19030.unk0->unk8 = o;
     }
-    g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    g->unk19030.unk0 = o;
     g->unk19030.unk4++;
     return o;
 }

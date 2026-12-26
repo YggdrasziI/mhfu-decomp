@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09CB66F8_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09CB66F8_game_sub: gets an entry from func_09C30A18_game_sub,
@@ -14,24 +15,24 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 
-extern char *func_09C30A18_game_sub(Unk09D19760 *p);
+extern Unk089BE110 *func_09C30A18_game_sub(Unk09D19760 *p);
 
 void func_09CB66F8_game_sub(void)
 {
-    char *e;
+    Unk089BE110 *e;
     Unk09D19760 *b;
 
     e = func_09C30A18_game_sub(D_09D19760_game_sub);
     if (e != 0) {
-        ((Unk09D19760_19030_0 *)e)->func_09C56ED8_game_sub();
+        (e)->func_09C56ED8_game_sub();
         b = D_09D19760_game_sub;
-        *(char **)(e + 0x8) = 0;
-        *(char **)(e + 0x4) = 0;
+        e->unk8 = 0;
+        e->unk4 = 0;
         if (b->unk19030.unk0 != 0) {
-            *(char **)(e + 0x4) = (char *)b->unk19030.unk0;
-            b->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)e;
+            e->unk4 = b->unk19030.unk0;
+            b->unk19030.unk0->unk8 = e;
         }
-        b->unk19030.unk0 = (Unk09D19760_19030_0 *)e;
+        b->unk19030.unk0 = e;
         b->unk19030.unk4 += 1;
     }
 }

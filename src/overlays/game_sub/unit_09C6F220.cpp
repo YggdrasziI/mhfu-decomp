@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C6F220_game_sub: if func_08865BAC accepts the entity, builds a
@@ -21,7 +22,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern char *func_09C2E5B0_game_sub(Unk09D19760 *);
+extern Unk089BDD78 *func_09C2E5B0_game_sub(Unk09D19760 *);
 extern void func_09C73858_game_sub(Unk09D19760_19030_0 *, UnkObj_A *, s32, s32);
 extern s16 func_09C729F0_game_sub(Vec *, UnkObj_A *, s32, s32, void *, s32);
 extern s32 func_09C74D48_game_sub(void *, Vec *, f32, s16, s32);
@@ -33,9 +34,9 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C6F220_game_sub(void *ent, s32 a, s32 b) {
+void func_09C6F220_game_sub(Unk09AC46B0 *ent, s32 a, s32 b) {
     Vec v;
-    char *o;
+    Unk089BDD78 *o;
     Unk09D19760 *p;
     f32 one;
     s16 r;
@@ -52,18 +53,18 @@ void func_09C6F220_game_sub(void *ent, s32 a, s32 b) {
     if (o == 0) {
         return;
     }
-    ((Unk09D19760_19030_0 *)o)->func_09C56ED8_game_sub();
-    vec_copy(&v, (Vec *)(o + 0x10));
-    *(f32 *)(o + 0x3C) = one;
-    func_09C73858_game_sub((Unk09D19760_19030_0 *)o, (UnkObj_A *)ent, a, b);
+    (o)->func_09C56ED8_game_sub();
+    vec_copy(&v, &o->unk10);
+    o->unk3C = one;
+    func_09C73858_game_sub(o, (UnkObj_A *)ent, a, b);
     p = D_09D19760_game_sub;
-    *(char **)(o + 0x8) = 0;
-    *(char **)(o + 0x4) = 0;
+    o->unk8 = 0;
+    o->unk4 = 0;
     if (p->unk19030.unk0 != 0) {
-        *(char **)(o + 0x4) = (char *)p->unk19030.unk0;
-        p->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+        o->unk4 = p->unk19030.unk0;
+        p->unk19030.unk0->unk8 = o;
     }
-    p->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+    p->unk19030.unk0 = o;
     p->unk19030.unk4 += 1;
 }
 

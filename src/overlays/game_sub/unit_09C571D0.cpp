@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C571D0_game_sub: if the entity passes func_08865BAC, allocates an
@@ -20,7 +21,7 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Unk09D19760_19030_0 *func_09C2D490_game_sub(Unk09D19760 *);
+extern Unk089BDB70 *func_09C2D490_game_sub(Unk09D19760 *);
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -29,26 +30,26 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-void func_09C571D0_game_sub(char *ent, s32 a, Vec *pos, s32 b) {
-    Unk09D19760_19030_0 *o;
+void func_09C571D0_game_sub(UnkObj_A *ent, s32 a, Vec *pos, s32 b) {
+    Unk089BDB70 *o;
     Unk09D19760 *g;
 
-    if (ent != 0 && (u8)func_08865BAC((UnkObj_A *)ent) != 0) {
+    if (ent != 0 && (u8)func_08865BAC(ent) != 0) {
         o = func_09C2D490_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             o->func_09C56ED8_game_sub();
             vec_copy(&o->unk10, pos);
-            o->unkC = (UnkObj_A *)ent;
+            o->unkC = ent;
             o->unk24 = a;
             o->unk2B = b;
             g = D_09D19760_game_sub;
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

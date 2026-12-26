@@ -5,6 +5,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C8A668_game_sub: for modes 2/3, gets a position from the entity
@@ -26,7 +27,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern Unk09D19760_19030_0 *func_09C2EE50_game_sub(Unk09D19760 *);
+extern Unk089BDE90 *func_09C2EE50_game_sub(Unk09D19760 *);
 extern s32 func_09C8FBF0_game_sub(UnkObj_A *, Vec *, u8);
 extern s32 func_09C91320_game_sub(Vec *, s16, f32);
 
@@ -62,7 +63,7 @@ static inline void rot_yp(Vec *v, f32 a) {
 void func_09C8A668_game_sub(Unk09A652A0 *ent, u8 a, u8 b, f32 f) {
     Vec pos;
     Vec v;
-    Unk09D19760_19030_0 *o;
+    Unk089BDE90 *o;
     Unk09D19760 *g;
 
     if (ent != 0 && (u8)func_08865BAC((UnkObj_A *)ent) != 0) {
@@ -124,10 +125,10 @@ void func_09C8A668_game_sub(Unk09A652A0 *ent, u8 a, u8 b, f32 f) {
                 o->unk8 = 0;
                 o->unk4 = 0;
                 if (g->unk19030.unk0 != 0) {
-                    o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                    g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                    o->unk4 = g->unk19030.unk0;
+                    g->unk19030.unk0->unk8 = o;
                 }
-                g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+                g->unk19030.unk0 = o;
                 g->unk19030.unk4++;
             }
         }

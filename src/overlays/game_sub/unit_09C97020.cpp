@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C97020_game_sub: when owner is set, calls func_09C97CE8_game_sub(owner),
@@ -22,10 +23,10 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern void func_09C97CE8_game_sub(char *);
-extern Unk09D19760_19030_0 *func_09C2F330_game_sub(Unk09D19760 *);
+extern Unk089BDF30 *func_09C2F330_game_sub(Unk09D19760 *);
 
 void func_09C97020_game_sub(char *owner, u8 kind) {
-    Unk09D19760_19030_0 *o;
+    Unk089BDF30 *o;
     Unk09D19760 *w;
 
     if (owner != 0) {
@@ -46,10 +47,10 @@ void func_09C97020_game_sub(char *owner, u8 kind) {
             o->unk8 = 0;
             o->unk4 = 0;
             if (w->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)w->unk19030.unk0;
-                w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = w->unk19030.unk0;
+                w->unk19030.unk0->unk8 = o;
             }
-            w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            w->unk19030.unk0 = o;
             w->unk19030.unk4++;
         }
     }

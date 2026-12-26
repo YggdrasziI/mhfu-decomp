@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09C898E0_game_sub: if the entity is non-null, allocates an object
@@ -19,10 +20,10 @@ typedef unsigned char u8;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Unk09D19760_19030_0 *func_09C2ED18_game_sub(Unk09D19760 *);
+extern Unk089BDE68 *func_09C2ED18_game_sub(Unk09D19760 *);
 
-void func_09C898E0_game_sub(char *ent, s32 h, s32 b) {
-    Unk09D19760_19030_0 *o;
+void func_09C898E0_game_sub(Unk09AC46B0 *ent, s32 h, s32 b) {
+    Unk089BDE68 *o;
     Unk09D19760 *g;
 
     if (ent != 0) {
@@ -37,10 +38,10 @@ void func_09C898E0_game_sub(char *ent, s32 h, s32 b) {
             o->unk8 = 0;
             o->unk4 = 0;
             if (g->unk19030.unk0 != 0) {
-                o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-                g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = g->unk19030.unk0;
+                g->unk19030.unk0->unk8 = o;
             }
-            g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            g->unk19030.unk0 = o;
             g->unk19030.unk4++;
         }
     }

@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 /* func_09CA7F28_game_sub: when owner is set and func_08865BAC(owner) is
@@ -17,28 +18,15 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Obj {
-    char pad0[0x4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    char pad10[0x14];
-    u8 idx;
-    char pad25[0x6];
-    u8 mode;
-    char pad2C[0x10];
-    s32 scale; /* f32 bit pattern */
-} Obj;
-
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
-extern Obj *func_09C2FB78_game_sub(Unk09D19760 *);
+extern Unk089BE048 *func_09C2FB78_game_sub(Unk09D19760 *);
 
-void func_09CA7F28_game_sub(char *owner, s32 mode) {
+void func_09CA7F28_game_sub(Unk09A652A0 *owner, s32 mode) {
     s32 i;
-    Obj *o;
+    Unk089BE048 *o;
     Unk09D19760 *w;
 
     if (owner != 0 && (func_08865BAC((UnkObj_A *)owner) & 0xFF)) {
@@ -48,38 +36,38 @@ void func_09CA7F28_game_sub(char *owner, s32 mode) {
             if (o == 0) {
                 return;
             }
-            ((Unk09D19760_19030_0 *)o)->func_09C56ED8_game_sub();
-            o->owner = owner;
-            o->idx = i;
+            (o)->func_09C56ED8_game_sub();
+            o->unkC = owner;
+            o->unk24 = i;
             switch (i) {
             case 0:
                 switch ((u8)mode) {
                 case 0:
-                    o->scale = 0x3F4CCCCD;
+                    *(s32 *)&o->unk3C = 0x3F4CCCCD;
                     break;
                 case 1:
-                    o->scale = 0x3F99999A;
+                    *(s32 *)&o->unk3C = 0x3F99999A;
                     break;
                 case 2:
-                    o->scale = 0x3F99999A;
+                    *(s32 *)&o->unk3C = 0x3F99999A;
                     break;
                 case 3:
-                    o->scale = 0x40000000;
+                    *(s32 *)&o->unk3C = 0x40000000;
                     break;
                 }
                 break;
             case 1:
-                o->mode = mode;
+                o->unk2B = mode;
                 break;
             }
             w = D_09D19760_game_sub;
-            o->prev = 0;
-            o->next = 0;
+            o->unk8 = 0;
+            o->unk4 = 0;
             if (w->unk19030.unk0 != 0) {
-                o->next = (Obj *)w->unk19030.unk0;
-                w->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+                o->unk4 = (Unk089BE048 *)w->unk19030.unk0;
+                w->unk19030.unk0->unk8 = o;
             }
-            w->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+            w->unk19030.unk0 = o;
             w->unk19030.unk4++;
             i++;
         } while (i < 2);

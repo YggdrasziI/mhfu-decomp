@@ -4,6 +4,7 @@
 #include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_kinds.h"
+#include "unk_lists.h"
 
 /* func_09D1A260_em75: allocates an object (func_09C2FCB0), initialises it
  * (func_09C56ED8), stores the entity and pushes it at the head of the list at
@@ -15,12 +16,12 @@ typedef int s32;
 
 extern "C" {
 extern Unk09D19760 *D_09D19760;
-extern Unk09D19760_19030_0 *func_09C2FCB0(Unk09D19760 *);
+extern Unk089BF1D4 *func_09C2FCB0(Unk09D19760 *);
 void func_09D1A260_em75(Unk089BB69C *ent);
 }
 
 void func_09D1A260_em75(Unk089BB69C *ent) {
-    Unk09D19760_19030_0 *o;
+    Unk089BF1D4 *o;
     Unk09D19760 *g;
 
     o = func_09C2FCB0(D_09D19760);
@@ -31,10 +32,10 @@ void func_09D1A260_em75(Unk089BB69C *ent) {
         o->unk8 = 0;
         o->unk4 = 0;
         if (g->unk19030.unk0 != 0) {
-            o->unk4 = (Unk09D19760_19030_0 *)g->unk19030.unk0;
-            g->unk19030.unk0->unk8 = (Unk09D19760_19030_0 *)o;
+            o->unk4 = g->unk19030.unk0;
+            g->unk19030.unk0->unk8 = o;
         }
-        g->unk19030.unk0 = (Unk09D19760_19030_0 *)o;
+        g->unk19030.unk0 = o;
         g->unk19030.unk4++;
     }
 }

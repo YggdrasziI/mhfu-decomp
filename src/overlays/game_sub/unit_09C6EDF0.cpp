@@ -8,7 +8,9 @@
  * the output. The first argument is unused. Names are hypotheses.
  */
 #include "unk_mtx.h"
+#include "unk_lists.h"
 
+extern "C" {
 typedef float f32;
 
 static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
@@ -23,7 +25,7 @@ static inline void vec_xform(Vec *src, Mtx *m, Vec *dst) {
     }
 }
 
-void func_09C6EDF0_game_sub(void *o, Vec *out, Mtx *m, Vec *v) {
+void Unk089BDD50::func_09C6EDF0_game_sub(Vec *out, Mtx *m, Vec *v) {
     vec_xform(v, m, v);
     out->x = m->r[3].x;
     out->y = m->r[3].y;
@@ -31,4 +33,6 @@ void func_09C6EDF0_game_sub(void *o, Vec *out, Mtx *m, Vec *v) {
     out->x = out->x + v->x;
     out->y += v->y;
     out->z += v->z;
+}
+
 }
