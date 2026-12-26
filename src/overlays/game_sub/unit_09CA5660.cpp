@@ -8,22 +8,24 @@
  * Clears the byte at +0x2B of the object, then calls func_09CA5310_game_sub
  * for each of the 7 0x60-byte records that follow it at +0x60.
  */
+#include "unk_lists.h"
 
+extern "C" {
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
-extern void func_09CA5310_game_sub(void *, void *);
-
-void func_09CA5660_game_sub(char *o)
+void Unk089BDFD0::func_09CA5660_game_sub()
 {
-    char *e;
+    Unk089BDFD0_60 *e;
     s16 i;
 
-    o[0x2B] = 0;
-    e = o + 0x60;
+    this->unk2B = 0;
+    e = this->unk60;
     for (i = 0; i < 7; i++) {
-        func_09CA5310_game_sub(o, e);
-        e += 0x60;
+        this->func_09CA5310_game_sub(e);
+        e++;
     }
+}
+
 }

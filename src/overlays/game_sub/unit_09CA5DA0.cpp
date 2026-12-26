@@ -3,7 +3,9 @@
  * Bounds (hypothesis): one function, func_09CA5DA0_game_sub.
  */
 #include "unk_main.h"
+#include "unk_lists.h"
 
+extern "C" {
 /* func_09CA5DA0_game_sub (game_sub.ovl, ULES01213)
  *
  * Reads the kind byte for step obj[0x2B] from D_09CF4870_game_sub (0xFF ends);
@@ -23,7 +25,7 @@ extern u8 D_09CF4870_game_sub[];
 extern u16 D_09CF4880_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CA5DA0_game_sub(char *obj, u8 *out)
+void Unk089BDFD0::func_09CA5DA0_game_sub(Unk089BDFD0_60 *out)
 {
     const u16 *tbl;
     const u8 *kinds;
@@ -33,27 +35,29 @@ void func_09CA5DA0_game_sub(char *obj, u8 *out)
 
     tbl = D_09CF4880_game_sub;
     kinds = D_09CF4870_game_sub;
-    idx = *(u8 *)(obj + 0x2B);
+    idx = this->unk2B;
     kinds += idx;
     v = *kinds;
     if (v == 0xFF) {
-        out[0] = 0xFF;
+        out->unk0 = 0xFF;
     } else {
-        out[0] = v;
-        *(s16 *)(out + 2) = *(s16 *)(obj + 0x38) - tbl[*(u8 *)(obj + 0x2B)];
-        switch (out[0]) {
+        out->unk0 = v;
+        out->unk2 = this->unk38 - tbl[this->unk2B];
+        switch (out->unk0) {
         case 1:
-            base = *(s16 *)(obj + 0x3A) + 0x8000 + (*(u8 *)(obj + 0x2B) % 3 - 1) * 0x18E4;
-            *(s16 *)(out + 6) = base + ((func_088900C4(D_08A631A0, 1) & 0x1FFF) - 0x1000);
+            base = this->unk3A + 0x8000 + (this->unk2B % 3 - 1) * 0x18E4;
+            out->unk6 = base + ((func_088900C4(D_08A631A0, 1) & 0x1FFF) - 0x1000);
             break;
         case 2:
-            base = *(s16 *)(obj + 0x3A) + 0x8000 + (((*(u8 *)(obj + 0x2B) & 1) - 1) << 13);
-            *(s16 *)(out + 6) = base + (func_088900C4(D_08A631A0, 1) & 0x1FFF);
+            base = this->unk3A + 0x8000 + (((this->unk2B & 1) - 1) << 13);
+            out->unk6 = base + (func_088900C4(D_08A631A0, 1) & 0x1FFF);
             break;
         default:
-            *(s16 *)(out + 6) = *(s16 *)(obj + 0x3A);
+            out->unk6 = this->unk3A;
             break;
         }
-        *(u8 *)(obj + 0x2B) += 1;
+        this->unk2B += 1;
     }
+}
+
 }

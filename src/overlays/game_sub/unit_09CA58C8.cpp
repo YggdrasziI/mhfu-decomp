@@ -5,6 +5,9 @@
  */
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_lists.h"
+
+extern "C" {
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -14,33 +17,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-
-typedef struct {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[0x1A];
-    s16 unk3A;
-} Src;
-
-typedef struct {
-    u8 unk0;
-    u8 unk1;
-    char pad2[2];
-    s16 unk4;
-    s16 unk6;
-    s16 unk8;
-    s16 unkA;
-    s16 unkC;
-    s16 unkE;
-    u8 unk10;
-    u8 unk11;
-    char pad12[2];
-    f32 unk14;
-    f32 unk18;
-    f32 unk1C;
-    char pad20[0x10];
-    Vec pos;
-} Dst;
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
@@ -56,14 +32,14 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09CA58C8_game_sub(Src *src, Dst *dst) {
+void Unk089BDFD0::func_09CA58C8_game_sub(Unk089BDFD0_60 *dst) {
     dst->unk4 = 0;
     dst->unk6 = 0;
     dst->unk8 = 0;
     dst->unkA = 0;
     dst->unkC = 0;
     dst->unkE = 0;
-    vec_copy(&src->pos, &dst->pos);
+    vec_copy(&this->unk10, &dst->unk30);
 
     switch (dst->unk0) {
     case 0:
@@ -105,7 +81,7 @@ void func_09CA58C8_game_sub(Src *src, Dst *dst) {
         if (func_088900C4(D_08A631A0, 1) & 1) {
             dst->unkE = -dst->unkE;
         }
-        dst->unk6 = src->unk3A + (dst->unk1 << 14);
+        dst->unk6 = this->unk3A + (dst->unk1 << 14);
         dst->unk18 = 30.0f * dst->unk14;
         break;
     case 8:
@@ -119,4 +95,6 @@ void func_09CA58C8_game_sub(Src *src, Dst *dst) {
         }
         break;
     }
+}
+
 }

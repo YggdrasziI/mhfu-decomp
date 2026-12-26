@@ -3,7 +3,9 @@
  * Bounds (hypothesis): one function, func_09CA6018_game_sub.
  */
 #include "unk_objects.h"
+#include "unk_lists.h"
 
+extern "C" {
 /* func_09CA6018_game_sub: transforms a fixed offset by the 3x3 part of
  * matrix 14 of the object at 0xC, adds the matrix translation and stores the
  * result at 0x10; copies the angle at 0x1F4 plus 0x8000 to 0x3A (VFPU code in
@@ -37,15 +39,17 @@ static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
     }
 }
 
-void func_09CA6018_game_sub(char *arg0) {
+void Unk089BDFD0::func_09CA6018_game_sub() {
     Vec v;
     char *m;
 
-    m = func_08865F68((UnkObj_A *)*(char **)(arg0 + 0xC), 0xE);
+    m = func_08865F68(this->unkC, 0xE);
     v.x = 0.0f;
     v.y = -50.0f;
     v.z = -200.0f;
     vec_xform(m, &v, &v);
-    vec_add((Vec *)(m + 0x30), &v, (Vec *)(arg0 + 0x10));
-    *(s16 *)(arg0 + 0x3A) = *(s32 *)(*(char **)(arg0 + 0xC) + 0x1F4) + 0x8000;
+    vec_add((Vec *)(m + 0x30), &v, &this->unk10);
+    this->unk3A = this->unkC->unk1F4 + 0x8000;
+}
+
 }

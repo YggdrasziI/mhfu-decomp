@@ -2,6 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CA6768_game_sub.
  */
+#include "unk_lists.h"
 
 /* func_09CA6768_game_sub: returns 0 if any 0x60-byte record from the third
  * one (at 0x60 of p), up to the halfword of D_09CF5BA8_game_sub indexed by
@@ -12,20 +13,24 @@ typedef unsigned char u8;
 typedef short s16;
 typedef int s32;
 
+extern "C" {
+
 extern s16 D_09CF5BA8_game_sub[];
 
-s32 func_09CA6768_game_sub(char *p)
+s32 Unk089BDFD0::func_09CA6768_game_sub()
 {
     char *e;
     s16 i;
     s32 n;
 
-    e = p + 0x120;
-    n = D_09CF5BA8_game_sub[*(u8 *)(p + 0x24)];
+    e = (char *)this + 0x120;
+    n = D_09CF5BA8_game_sub[this->unk24];
     for (i = 2; i < n; i++, e += 0x60) {
         if (*(u8 *)e != 0xFF) {
             return 0;
         }
     }
     return 1;
+}
+
 }

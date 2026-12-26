@@ -24,8 +24,6 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 extern s16 D_09CF5C08_game_sub[];
 
-extern void func_09C9F6D8_game_sub(Unk09D19760_19030_0 *o);
-
 void Unk089BDFD0::func_09C9F0B8_game_sub() {
     s16 lim;
 
@@ -48,7 +46,7 @@ void Unk089BDFD0::func_09C9F0B8_game_sub() {
         this->func_09C9F1C8_game_sub();
         break;
     default:
-        func_09C9F6D8_game_sub(this);
+        this->func_09C9F6D8_game_sub();
         break;
     }
 }

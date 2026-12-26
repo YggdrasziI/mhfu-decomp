@@ -2,9 +2,11 @@
  *
  * Bounds (hypothesis): one function, func_09CA60A8_game_sub.
  */
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_main.h"
 #include "unk_game.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 /* func_09CA60A8_game_sub (game_sub.ovl, ULES01213)
  *
@@ -25,35 +27,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Ent {
-    u8 kind;
-    char pad1[3];
-    s16 h4;
-    s16 h6;
-    s16 h8;
-    s16 hA;
-    s16 hC;
-    s16 hE;
-    char pad10;
-    u8 b11;
-    char pad12[2];
-    f32 f14;
-    f32 f18;
-    char pad1C[0x30 - 0x1C];
-    Vec pos;
-} Ent;
-
-typedef struct Obj {
-    char pad0[0xC];
-    UnkObj_A *owner;
-    Vec pos;
-    u32 w20;
-    char pad24[0x3A - 0x24];
-    s16 h3A;
-    f32 f3C;
-    char pad40[0x464 - 0x40];
-    u16 h464;
-} Obj;
+extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
@@ -93,72 +67,74 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-void func_09CA60A8_game_sub(Obj *o, Ent *e) {
+void Unk089BDFD0::func_09CA60A8_game_sub(Unk089BDFD0_60 *e) {
     UnkObj_A *own;
     Vec v;
 
-    own = o->owner;
-    e->h4 = 0;
-    e->h6 = 0;
-    e->h8 = 0;
-    e->hA = 0;
-    e->hC = 0;
-    e->hE = 0;
-    e->f14 = o->f3C;
-    switch (e->kind) {
+    own = this->unkC;
+    *(s16 *)&e->unk4 = 0;
+    *(s16 *)&e->unk6 = 0;
+    *(s16 *)&e->unk8 = 0;
+    e->unkA = 0;
+    e->unkC = 0;
+    e->unkE = 0;
+    e->unk14 = this->unk3C;
+    switch (e->unk0) {
     case 0:
-        e->h4 = func_088900C4(D_08A631A0, 1);
-        e->h6 = func_088900C4(D_08A631A0, 1);
-        e->h8 = func_088900C4(D_08A631A0, 1);
-        e->hE = (s32)(0.5f + 65536.0f * (16.0f / D_09CF4E18_game_sub[e->kind]) / 360.0f);
+        *(s16 *)&e->unk4 = func_088900C4(D_08A631A0, 1);
+        *(s16 *)&e->unk6 = func_088900C4(D_08A631A0, 1);
+        *(s16 *)&e->unk8 = func_088900C4(D_08A631A0, 1);
+        e->unkE = (s32)(0.5f + 65536.0f * (16.0f / D_09CF4E18_game_sub[e->unk0]) / 360.0f);
         if (((u16)func_088900C4(D_08A631A0, 1) & 1) == 0) {
-            e->hE = -e->hE;
+            e->unkE = -e->unkE;
         }
-        e->b11 = 0;
+        e->unk11 = 0;
         break;
     case 1:
-        e->h4 = (s32)(0.5f + 65536.0f * (70.0f + 50.0f * func_088526B4(D_089CC438)) / 360.0f);
-        e->h6 = o->h464;
-        e->h8 = func_088900C4(D_08A631A0, 1);
-        e->b11 = 0;
-        e->hE = (s32)(0.5f + 65536.0f * (60.0f / D_09CF4E18_game_sub[e->kind]) / 360.0f);
+        *(s16 *)&e->unk4 = (s32)(0.5f + 65536.0f * (70.0f + 50.0f * func_088526B4(D_089CC438)) / 360.0f);
+        *(s16 *)&e->unk6 = this->unk464;
+        *(s16 *)&e->unk8 = func_088900C4(D_08A631A0, 1);
+        e->unk11 = 0;
+        e->unkE = (s32)(0.5f + 65536.0f * (60.0f / D_09CF4E18_game_sub[e->unk0]) / 360.0f);
         if (((u16)func_088900C4(D_08A631A0, 1) & 1) == 0) {
-            e->hE = -e->hE;
+            e->unkE = -e->unkE;
         }
         break;
     case 2:
-        e->b11 = 1;
-        e->h8 = func_088900C4(D_08A631A0, 1);
-        e->hE = (s32)(0.5f + 65536.0f * (10.0f / D_09CF4E18_game_sub[e->kind]) / 360.0f);
+        e->unk11 = 1;
+        *(s16 *)&e->unk8 = func_088900C4(D_08A631A0, 1);
+        e->unkE = (s32)(0.5f + 65536.0f * (10.0f / D_09CF4E18_game_sub[e->unk0]) / 360.0f);
         if (((u16)func_088900C4(D_08A631A0, 1) & 1) == 0) {
-            e->hE = -e->hE;
+            e->unkE = -e->unkE;
         }
-        vec_copy(&o->pos, &e->pos);
-        v.x = e->f14 * (300.0f * func_088526F8(D_089CC438));
-        v.y = e->f14 * (150.0f * func_088526F8(D_089CC438));
-        v.z = e->f14 * (400.0f * func_088526F8(D_089CC438));
-        vec_rot_y(&v, 6.2831855f * (360.0f * (f32)(u32)o->h464 / 65536.0f / 360.0f));
-        e->pos.x += v.x;
-        e->pos.y += v.y;
-        e->pos.z += v.z;
-        e->f18 = (100.0f + 100.0f * func_088526B4(D_089CC438)) / D_09CF4E18_game_sub[e->kind];
-        if ((o->h3A & 1) == 0) {
-            func_09ACB3E0((UnkObj_A *)own, 0x18, D_089AA1C8[own->unk1E8], func_08866284((UnkObj_A *)o->owner),
-                          (o->w20 & 0xFF000000) >> 24, &e->pos, 3);
+        vec_copy(&this->unk10, &e->unk30);
+        v.x = e->unk14 * (300.0f * func_088526F8(D_089CC438));
+        v.y = e->unk14 * (150.0f * func_088526F8(D_089CC438));
+        v.z = e->unk14 * (400.0f * func_088526F8(D_089CC438));
+        vec_rot_y(&v, 6.2831855f * (360.0f * (f32)(u32)this->unk464 / 65536.0f / 360.0f));
+        e->unk30.x += v.x;
+        e->unk30.y += v.y;
+        e->unk30.z += v.z;
+        e->unk18 = (100.0f + 100.0f * func_088526B4(D_089CC438)) / D_09CF4E18_game_sub[e->unk0];
+        if ((this->unk3A & 1) == 0) {
+            func_09ACB3E0((UnkObj_A *)own, 0x18, D_089AA1C8[own->unk1E8], func_08866284(this->unkC),
+                          (this->unk20 & 0xFF000000) >> 24, &e->unk30, 3);
         }
-        o->h3A++;
+        this->unk3A++;
         break;
     case 3:
     default:
-        e->h4 = (s32)(0.5f + 65536.0f * (70.0f + 50.0f * func_088526B4(D_089CC438)) / 360.0f);
-        e->h6 = func_088900C4(D_08A631A0, 1);
+        *(s16 *)&e->unk4 = (s32)(0.5f + 65536.0f * (70.0f + 50.0f * func_088526B4(D_089CC438)) / 360.0f);
+        *(s16 *)&e->unk6 = func_088900C4(D_08A631A0, 1);
         if (((u16)func_088900C4(D_08A631A0, 1) & 1) == 0) {
-            e->hC = -e->hC;
+            e->unkC = -e->unkC;
         }
-        e->b11 = 0;
-        e->f14 *= 1.3f;
-        vec_copy(&o->pos, &e->pos);
-        e->f18 = (200.0f + 100.0f * func_088526B4(D_089CC438)) / D_09CF4E18_game_sub[e->kind];
+        e->unk11 = 0;
+        e->unk14 *= 1.3f;
+        vec_copy(&this->unk10, &e->unk30);
+        e->unk18 = (200.0f + 100.0f * func_088526B4(D_089CC438)) / D_09CF4E18_game_sub[e->unk0];
         break;
     }
+}
+
 }

@@ -5,23 +5,25 @@
 
 /* func_09CA6708_game_sub: sets the byte at 0x2B of p to 2, then passes the
  * 0x60-byte records at 0x120 of p (indices 2 to 7) to func_09CA6690_game_sub. */
+#include "unk_lists.h"
 
+extern "C" {
 typedef unsigned char u8;
 typedef short s16;
 
-extern void func_09CA6690_game_sub(char *, char *);
-
-void func_09CA6708_game_sub(char *p)
+void Unk089BDFD0::func_09CA6708_game_sub()
 {
-    char *e;
+    Unk089BDFD0_60 *e;
     s16 i;
 
-    e = p + 0x120;
+    e = &this->unk60[2];
     i = 2;
-    *(u8 *)(p + 0x2B) = i;
+    this->unk2B = i;
     do {
-        func_09CA6690_game_sub(p, e);
+        this->func_09CA6690_game_sub(e);
         i++;
-        e += 0x60;
+        e++;
     } while (i < 8);
+}
+
 }

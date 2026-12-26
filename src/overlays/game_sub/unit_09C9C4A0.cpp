@@ -70,11 +70,6 @@ extern s32 func_08866284(UnkObj_A *);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, u8, Vec *, s32);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDFD0 *v);
-extern void func_09CA6018_game_sub(Unk089BDFD0 *);
-extern void func_09CA67C8_game_sub(Unk089BDFD0 *, Vec *);
-extern void func_09CA6868_game_sub(Unk089BDFD0 *, Unk089BDFD0_60 *, f32);
-extern void func_09CA56C0_game_sub(Unk089BDFD0 *, Unk089BDFD0_60 *);
-extern void func_09CA5DA0_game_sub(Unk089BDFD0 *, Unk089BDFD0_60 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -310,10 +305,10 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
         EFFECT(0x3C, 8);
         break;
     case 25:
-        func_09CA6018_game_sub(this);
+        this->func_09CA6018_game_sub();
         break;
     case 26:
-        func_09CA6018_game_sub(this);
+        this->func_09CA6018_game_sub();
         break;
     case 28:
         PLACE(0x1F, 0.0f, 0.0f, 100.0f);
@@ -345,7 +340,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
         bits = RND();
         break;
     case 40:
-        func_09CA67C8_game_sub(this, &this->unk10);
+        this->func_09CA67C8_game_sub(&this->unk10);
         if (this->unk2B == 0) {
             EFFECT(0x36, 10);
         } else {
@@ -376,9 +371,9 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
         e->unk4 = 0;
         e->unk6 = 0;
         *(s16 *)&e->unk8 = 0;
-        *(s16 *)&e->unkA = 0;
+        e->unkA = 0;
         e->unkC = 0;
-        *(s16 *)&e->unkE = 0;
+        e->unkE = 0;
         switch (this->unk24) {
         case 1:
             vec_copy(&this->unk10, &e->unk30);
@@ -401,23 +396,23 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
                 e->unk4 = RND() & 0xFFFF;
                 e->unk6 = RND() & 0xFFFF;
                 *(s16 *)&e->unk8 = RND() & 0xFFFF;
-                *(s16 *)&e->unkA = (RND() & 0x1FF) - 0x100;
+                e->unkA = (RND() & 0x1FF) - 0x100;
                 e->unkC = (RND() & 0x1FF) - 0x100;
-                *(s16 *)&e->unkE = (RND() & 0x1FF) - 0x100;
+                e->unkE = (RND() & 0x1FF) - 0x100;
                 e->unk11 = 0;
                 break;
             case 4:
             case 5:
                 e->unk0 = 3;
                 *(s16 *)&e->unk8 = RND() & 0xFFFF;
-                *(s16 *)&e->unkE = (RND() & 0x1FF) - 0x100;
+                e->unkE = (RND() & 0x1FF) - 0x100;
                 break;
             case 6:
             case 7:
             case 8:
                 e->unk0 = 4;
                 *(s16 *)&e->unk8 = RND() & 0xFFFF;
-                *(s16 *)&e->unkE = (RND() & 0xFF) - 0x80;
+                e->unkE = (RND() & 0xFF) - 0x80;
                 e->unk10 = 1;
                 e->unk30.x += 75.0f * SRND();
                 e->unk30.y += 35.0f * SRND();
@@ -437,9 +432,9 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
                 e->unk4 = RND() & 0xFFFF;
                 e->unk6 = RND() & 0xFFFF;
                 *(s16 *)&e->unk8 = RND() & 0xFFFF;
-                *(s16 *)&e->unkA = (RND() & 0x3F) - 0x20;
+                e->unkA = (RND() & 0x3F) - 0x20;
                 e->unkC = (RND() & 0x3F) - 0x20;
-                *(s16 *)&e->unkE = (RND() & 0x3F) - 0x20;
+                e->unkE = (RND() & 0x3F) - 0x20;
                 e->unk11 = 0;
                 break;
             case 3:
@@ -453,13 +448,13 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
         case 3:
             vec_copy(&this->unk10, &e->unk30);
             *(s16 *)&e->unk8 = RND();
-            *(s16 *)&e->unkE = 0xB61;
+            e->unkE = 0xB61;
             e->unk11 = 0;
             break;
         case 4:
             vec_copy(&base, &e->unk30);
             *(s16 *)&e->unk8 = RND();
-            *(s16 *)&e->unkE = (RND() & 0xFF) - 0x80;
+            e->unkE = (RND() & 0xFF) - 0x80;
             e->unk14 *= 0.8f + 0.4f * FRND();
             break;
         case 5:
@@ -480,9 +475,9 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             case 1:
                 e->unk2 = -(i - 1) * 2;
                 *(s16 *)&e->unk8 = RND();
-                *(s16 *)&e->unkE = 0x32;
+                e->unkE = 0x32;
                 if (bits & (1 << i)) {
-                    *(s16 *)&e->unkE = -*(s16 *)&e->unkE;
+                    e->unkE = -e->unkE;
                 }
                 e->unk18 = 10.0f;
                 break;
@@ -491,7 +486,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
         case 7:
             if (i <= 0) {
                 e->unk0 = 0;
-                *(s16 *)&e->unkE = bits & 1;
+                e->unkE = bits & 1;
             } else {
                 t = i - 1;
                 e->unk0 = ((bits >> i) & 1) + 1;
@@ -514,9 +509,9 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
                 e->unk0 = 1;
             } else {
                 e->unk0 = 2;
-                *(s16 *)&e->unkE = 0xB6;
+                e->unkE = 0xB6;
                 if (bits & (1 << i)) {
-                    *(s16 *)&e->unkE = -*(s16 *)&e->unkE;
+                    e->unkE = -e->unkE;
                 }
                 j = i - 2;
                 e->unk2 = -1 - j * 3;
@@ -533,16 +528,16 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             vec_copy(&this->unk10, &e->unk30);
             if (i <= 0) {
                 e->unk0 = 0;
-                *(s16 *)&e->unkE = 0x36;
+                e->unkE = 0x36;
             } else if (i < 4) {
                 e->unk0 = 1;
                 e->unk2 = (s16)(i - 1) * -8;
-                func_09CA6868_game_sub(this, e, 150.0f);
+                this->func_09CA6868_game_sub(e, 150.0f);
                 e->unk18 = 10.0f;
             } else {
                 e->unk0 = 2;
                 e->unk2 = -10 - (s16)(i - 4) * 3;
-                func_09CA6868_game_sub(this, e, 300.0f);
+                this->func_09CA6868_game_sub(e, 300.0f);
             }
             *(s16 *)&e->unk8 = RND();
             break;
@@ -562,7 +557,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
                 e->unk4 = this->unk464 + (u16)(8192.0f * FRND());
                 e->unk6 = this->unk3A;
                 *(s16 *)&e->unk8 = RND();
-                *(s16 *)&e->unkE = (RND() & 0x7FF) - 0x400;
+                e->unkE = (RND() & 0x7FF) - 0x400;
                 e->unk18 = -50.0f * this->unk3C;
                 e->unk11 = 0;
             }
@@ -570,7 +565,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
         case 13:
             if (i <= 0) {
                 e->unk0 = 0;
-                *(s16 *)&e->unkE = bits & 1;
+                e->unkE = bits & 1;
             } else {
                 t = i - 1;
                 e->unk0 = ((bits >> i) & 1) + 1;
@@ -596,9 +591,9 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
                 e->unk0 = ((bits >> 2) & 1) + 2;
                 e->unk6 = this->unk3A;
                 *(s16 *)&e->unk8 = RND();
-                *(s16 *)&e->unkE = ANG((5.0f + 15.0f * FRND()) / 15.0f);
+                e->unkE = ANG((5.0f + 15.0f * FRND()) / 15.0f);
                 if (bits & 0x8000) {
-                    *(s16 *)&e->unkE = -*(s16 *)&e->unkE;
+                    e->unkE = -e->unkE;
                 }
                 e->unk18 = (100.0f + 100.0f * FRND()) / 15.0f;
                 break;
@@ -609,7 +604,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
         case 17:
         case 44:
         case 45:
-            func_09CA56C0_game_sub(this, e);
+            this->func_09CA56C0_game_sub(e);
             break;
         case 16:
             vec_copy(&this->unk10, &e->unk30);
@@ -624,7 +619,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
                 e->unk0 = 1;
                 e->unk1 = i & 3;
                 vec_copy(&this->unk10, &e->unk30);
-                *(s16 *)&e->unkE = ANG(30.0f / (f32)D_09CF4788_game_sub[e->unk0]);
+                e->unkE = ANG(30.0f / (f32)D_09CF4788_game_sub[e->unk0]);
                 e->unk6 = this->unk3A + (e->unk1 << 14);
                 e->unk14 *= 1.5f;
                 e->unk18 = 120.0f * e->unk14;
@@ -644,16 +639,16 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             }
             break;
         case 19:
-            func_09CA5DA0_game_sub(this, e);
+            this->func_09CA5DA0_game_sub(e);
             e->unk30.y = savedY;
             break;
         case 20:
             vec_copy(&this->unk10, &e->unk30);
             *(s16 *)&e->unk8 = RND();
-            *(s16 *)&e->unkE = 0x5B;
+            e->unkE = 0x5B;
             bits = RND();
             if (bits & 1) {
-                *(s16 *)&e->unkE = -*(s16 *)&e->unkE;
+                e->unkE = -e->unkE;
             }
             e->unk1 = (bits >> 1) & 1;
             e->unk14 *= 0.5f;
@@ -669,10 +664,10 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             e->unk30.y += off.y;
             e->unk30.z += off.z;
             *(s16 *)&e->unk8 = RND();
-            *(s16 *)&e->unkE = 0x5B;
+            e->unkE = 0x5B;
             bits = RND();
             if (bits & 1) {
-                *(s16 *)&e->unkE = -*(s16 *)&e->unkE;
+                e->unkE = -e->unkE;
             }
             e->unk1 = (bits >> 1) & 1;
             break;
@@ -682,7 +677,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             e->unk30.y += 100.0f * SRND();
             e->unk30.z += 100.0f * SRND();
             *(s16 *)&e->unk8 = RND();
-            *(s16 *)&e->unkE = (RND() & 0x1FF) - 0x100;
+            e->unkE = (RND() & 0x1FF) - 0x100;
             e->unk14 = 2.5f + 0.5f * FRND();
             e->unk18 = 2.0f;
             break;
@@ -717,7 +712,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             case 0:
                 e->unk11 = 0;
                 *(s16 *)&e->unk8 = RND();
-                *(s16 *)&e->unkE = 0x12;
+                e->unkE = 0x12;
                 break;
             case 1:
                 break;
@@ -740,21 +735,21 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
                 e->unk4 = (u16)0xE800;
                 e->unk6 = this->unk3A;
                 *(s16 *)&e->unk8 = RND();
-                *(s16 *)&e->unkE = 0xAAB;
+                e->unkE = 0xAAB;
                 break;
             }
             break;
         case 27:
             vec_copy(&this->unk10, &e->unk30);
             *(s16 *)&e->unk8 = RND();
-            *(s16 *)&e->unkE = (RND() & 0xFF) - 0x80;
+            e->unkE = (RND() & 0xFF) - 0x80;
             e->unk14 *= 5.0f + 1.5f * SRND();
             break;
         case 28:
             e->unk0 = RND() % 3;
             vec_copy(&this->unk10, &e->unk30);
             *(s16 *)&e->unk8 = RND();
-            *(s16 *)&e->unkE = 0x5B0;
+            e->unkE = 0x5B0;
             e->unk14 *= 0.8f + 0.2f * FRND();
             break;
         case 29:
@@ -788,7 +783,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             case 5:
             case 6:
                 *(s16 *)&e->unk8 = ANG(360.0f * FRND());
-                *(s16 *)&e->unkE = ANG(20.0f * SRND() / (f32)D_09CF4E70_game_sub[e->unk0]);
+                e->unkE = ANG(20.0f * SRND() / (f32)D_09CF4E70_game_sub[e->unk0]);
                 e->unk1 = (RND() % 2) * 14;
                 e->unk30.x += 100.0f * SRND();
                 e->unk30.y += 100.0f * SRND();
@@ -843,9 +838,9 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             switch (e->unk0) {
             case 0:
                 *(s16 *)&e->unk8 = RND();
-                *(s16 *)&e->unkE = 0x1555 / D_09CF5228_game_sub[e->unk0];
+                e->unkE = 0x1555 / D_09CF5228_game_sub[e->unk0];
                 if (bits & 1) {
-                    *(s16 *)&e->unkE = -*(s16 *)&e->unkE;
+                    e->unkE = -e->unkE;
                 }
                 e->unk1 = arr[k];
                 k++;
@@ -854,9 +849,9 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             case 1:
                 e->unk4 = 0x4000;
                 *(s16 *)&e->unk8 = RND();
-                *(s16 *)&e->unkE = 0x1555 / D_09CF5228_game_sub[e->unk0];
+                e->unkE = 0x1555 / D_09CF5228_game_sub[e->unk0];
                 if (bits & 1) {
-                    *(s16 *)&e->unkE = -*(s16 *)&e->unkE;
+                    e->unkE = -e->unkE;
                 }
                 e->unk30.y += 30.0f * e->unk14;
                 break;
@@ -915,7 +910,7 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
                 e->unk4 = this->unk464;
                 e->unk6 = this->unk3A;
                 *(s16 *)&e->unk8 = RND();
-                *(s16 *)&e->unkE = 0xB6;
+                e->unkE = 0xB6;
                 e->unk11 = 0;
                 break;
             }
@@ -926,9 +921,9 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             e->unk30.z += this->unk3C * (50.0f * SRND());
             e->unk0 = bits & 1;
             *(s16 *)&e->unk8 = bits;
-            *(s16 *)&e->unkE = 0x5B;
+            e->unkE = 0x5B;
             if ((bits >> 1) & 1) {
-                *(s16 *)&e->unkE = -*(s16 *)&e->unkE;
+                e->unkE = -e->unkE;
             }
             break;
         case 40:
@@ -951,9 +946,9 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
                 e->unk0 = 1;
             } else {
                 e->unk0 = 2;
-                *(s16 *)&e->unkE = 0xB6;
+                e->unkE = 0xB6;
                 if (bits & (1 << i)) {
-                    *(s16 *)&e->unkE = -*(s16 *)&e->unkE;
+                    e->unkE = -e->unkE;
                 }
                 j = i - 2;
                 e->unk2 = -1 - j * 4;
@@ -970,17 +965,17 @@ void Unk089BDFD0::func_09C9C4A0_game_sub() {
             vec_copy(&this->unk10, &e->unk30);
             if (i <= 0) {
                 e->unk0 = 0;
-                *(s16 *)&e->unkE = 0x6D;
+                e->unkE = 0x6D;
                 e->unk18 = 10.0f;
             } else if (i < 4) {
                 e->unk0 = 1;
                 e->unk2 = (s16)(i - 1) * -2;
-                func_09CA6868_game_sub(this, e, 150.0f);
+                this->func_09CA6868_game_sub(e, 150.0f);
                 e->unk18 = 10.0f;
             } else {
                 e->unk0 = 2;
                 e->unk2 = -10 - (s16)(i - 4) * 3;
-                func_09CA6868_game_sub(this, e, 300.0f);
+                this->func_09CA6868_game_sub(e, 300.0f);
             }
             *(s16 *)&e->unk8 = RND();
             break;

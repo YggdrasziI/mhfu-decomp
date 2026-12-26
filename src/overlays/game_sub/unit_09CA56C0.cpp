@@ -3,7 +3,9 @@
  * Bounds (hypothesis): one function, func_09CA56C0_game_sub.
  */
 #include "unk_main.h"
+#include "unk_lists.h"
 
+extern "C" {
 /* func_09CA56C0_game_sub (game_sub.ovl, ULES01213)
  *
  * Reads the next step of a per-kind key track: a byte table and a halfword
@@ -27,28 +29,13 @@ extern u16 D_09CF5718_game_sub[];
 extern u8 D_09CF5728_game_sub[];
 extern u16 D_09CF5738_game_sub[];
 
-typedef struct Obj {
-    char pad0[0x24];
-    u8 b24;
-    char pad25[0x2B - 0x25];
-    u8 b2B;
-    char pad2C[0x38 - 0x2C];
-    s16 h38;
-} Obj;
-
-typedef struct Out {
-    u8 b0;
-    u8 b1;
-    s16 h2;
-} Out;
-
-void func_09CA56C0_game_sub(Obj *o, Out *out)
+void Unk089BDFD0::func_09CA56C0_game_sub(Unk089BDFD0_60 *out)
 {
     u8 *tb;
     u16 *th;
     u8 v;
 
-    switch (o->b24) {
+    switch (this->unk24) {
     case 0xF:
         tb = D_09CF46A8_game_sub;
         th = D_09CF46B8_game_sub;
@@ -69,54 +56,56 @@ void func_09CA56C0_game_sub(Obj *o, Out *out)
         return;
     }
 
-    v = tb[o->b2B];
+    v = tb[this->unk2B];
     if (v == 0xFF) {
-        out->b0 = 0xFF;
+        out->unk0 = 0xFF;
         return;
     }
-    out->b0 = v;
-    switch (out->b0) {
+    out->unk0 = v;
+    switch (out->unk0) {
     case 4:
         if (func_088900C4(D_08A631A0, 1) & 1) {
-            out->b0++;
+            out->unk0++;
         }
-        switch (o->b2B) {
+        switch (this->unk2B) {
         case 4:
         default:
-            out->b1 = 0;
+            out->unk1 = 0;
             break;
         case 5:
-            out->b1 = 1;
+            out->unk1 = 1;
             break;
         case 6:
-            out->b1 = 2;
+            out->unk1 = 2;
             break;
         case 7:
-            out->b1 = 3;
+            out->unk1 = 3;
             break;
         }
         break;
     case 6:
         if (func_088900C4(D_08A631A0, 1) & 1) {
-            out->b0++;
+            out->unk0++;
         }
-        switch (o->b2B) {
+        switch (this->unk2B) {
         case 8:
         default:
-            out->b1 = 0;
+            out->unk1 = 0;
             break;
         case 9:
-            out->b1 = 1;
+            out->unk1 = 1;
             break;
         case 10:
-            out->b1 = 2;
+            out->unk1 = 2;
             break;
         case 11:
-            out->b1 = 3;
+            out->unk1 = 3;
             break;
         }
         break;
     }
-    out->h2 = o->h38 - th[o->b2B];
-    o->b2B++;
+    out->unk2 = this->unk38 - th[this->unk2B];
+    this->unk2B++;
+}
+
 }
