@@ -11,11 +11,11 @@ typedef signed char s8;
 typedef unsigned char u8;
 extern "C" {
 
-s8 func_088CAB64(Unk09A4F060_0 *arg0) {
+s8 Unk09A4F060_0::func_088CAB64() {
     u8 var_v0;
     Unk09A4F060_0_28 *temp_v0;
 
-    temp_v0 = arg0->vfunc_28();
+    temp_v0 = this->vfunc_28();
     if (temp_v0 != 0) {
         var_v0 = temp_v0->unk3D;
     } else {

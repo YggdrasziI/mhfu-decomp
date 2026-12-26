@@ -26,13 +26,13 @@ extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, char *, s32);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
-void func_088CA39C(Unk09A4F060_0 *arg0) {
+void Unk09A4F060_0::func_088CA39C() {
     s32 i;
     Unk09A4F060_0_34 *rec;
 
-    rec = arg0->vfunc_B0();
+    rec = this->vfunc_B0();
     i = 0;
-    if (arg0->vfunc_AC() > 0) {
+    if (this->vfunc_AC() > 0) {
         do {
             if ((bool) (D_089CC438->unk6AF14 & 1) == 0 && (u8) func_0884FA5C(D_089CC438, 0) == 1) {
                 func_08885494(D_08A62D8C, rec->unk4, 0xC0, i + 1, 0);
@@ -45,7 +45,7 @@ void func_088CA39C(Unk09A4F060_0 *arg0) {
             }
             i++;
             rec++;
-        } while (i < arg0->vfunc_AC());
+        } while (i < this->vfunc_AC());
     }
 }
 

@@ -20,20 +20,6 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 
-typedef struct Rec {
-    u32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    char unk10[0x10];
-} Rec;
-
-typedef struct List {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual char *vfunc_44(); virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54(); virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64(); virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74(); virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84(); virtual void vfunc_88(); virtual void vfunc_8C(); virtual void vfunc_90(); virtual void vfunc_94(); virtual void vfunc_98(); virtual void vfunc_9C(); virtual void vfunc_A0(); virtual void vfunc_A4(); virtual void vfunc_A8();
-    virtual s32 vfunc_AC();
-    virtual Rec *vfunc_B0();
-} List;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -51,12 +37,11 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s3
 /* The entry loop is built with labels: as a `do { } while` the compiler
  * hoists the `found = 0` of each pass out of the loop; the original clears
  * it in the delay slot of the kind test at every pass. */
-void func_088CA558(Unk09A4F060_0 *arg0) {
-    List *self = (List *)arg0;
+void Unk09A4F060_0::func_088CA558() {
     s32 j;
     char *p;
     s32 found;
-    Rec *rec;
+    Unk09A4F060_0_34 *rec;
     s32 i;
 
     if ((bool) (D_089CC438->unk6AF14 & 1) != 1) {
@@ -66,7 +51,7 @@ void func_088CA558(Unk09A4F060_0 *arg0) {
         loop:
             found = 0;
             if (*(u16 *)(p + 2) == 0x17 && *(u16 *)(p + 0x16) == 0) {
-                p = self->vfunc_44();
+                p = this->vfunc_44();
                 if (p == 0) {
                     goto done;
                 }
@@ -97,9 +82,9 @@ void func_088CA558(Unk09A4F060_0 *arg0) {
     }
 done:
 
-    rec = self->vfunc_B0();
+    rec = this->vfunc_B0();
     i = 0;
-    if (self->vfunc_AC() > 0) {
+    if (this->vfunc_AC() > 0) {
         do {
             if ((bool) (D_089CC438->unk6AF14 & 1) == 0 && (u8) func_0884FA5C(D_089CC438, 0) == 1) {
                 j = i + 1;
@@ -118,7 +103,7 @@ done:
             }
             i++;
             rec++;
-        } while (i < self->vfunc_AC());
+        } while (i < this->vfunc_AC());
     }
 }
 

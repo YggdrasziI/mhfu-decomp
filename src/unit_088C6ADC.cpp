@@ -38,7 +38,7 @@ s32 func_088C6ADC(Unk09A4F060 *arg0) {
     return ((VA8_0 *)arg0->unk0)->vfunc_A8();
 }
 
-s32 func_088C6AF0(void) {
+s32 Unk09A4F060_0::func_088C6AF0() {
     return 0;
 }
 

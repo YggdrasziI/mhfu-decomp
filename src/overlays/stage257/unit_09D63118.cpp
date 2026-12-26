@@ -2,9 +2,8 @@
  * Bounds (hypothesis): one function, func_09D63118_stage257.
  * C++ for the virtual call through $t9.
  */
-#include "unk_stage.h"
+#include "unk_areas.h"
 
-typedef short s16;
 typedef int s32;
 typedef float f32;
 
@@ -17,7 +16,6 @@ extern char D_09D63970_stage257[];
 
 extern void func_088C4BB4(Unk09A4F060 *, char *);
 extern void func_088C5764(Unk09A4F060 *, s32, s32, char *, float *);
-extern void func_088CACCC(Unk09A4F060_0 *);
 extern void func_09C75418(char *, s32);
 
 static inline void vec_set(float *dst, float x, float y, float z, float w) {
@@ -34,7 +32,7 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
     }
 }
 
-void func_09D63118_stage257(Unk09A4F060_0 *arg0) {
+void Unk089CB314::func_09D63118_stage257() {
     float v[4] __attribute__((aligned(16)));
     s32 i;
     f32 z;
@@ -50,7 +48,7 @@ void func_09D63118_stage257(Unk09A4F060_0 *arg0) {
     } while (++i < 4);
     func_09C75418(D_09D63970_stage257, 2);
     func_09C75418(D_09D63970_stage257, 3);
-    func_088CACCC(arg0);
+    this->func_088CACCC();
 }
 
 }

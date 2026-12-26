@@ -76,7 +76,7 @@ typedef struct Unk09A4F060_0_30 {
 
 /* returned by the virtual function 0xB0 */
 typedef struct Unk09A4F060_0_34 {
-    /* 0x00 */ int unk0;
+    /* 0x00 */ unsigned int unk0;
     /* 0x04 */ int unk4;
     /* 0x08 */ int unk8;
     /* 0x0C */ int unkC;
@@ -116,7 +116,7 @@ typedef struct Unk09A4F060_0_48_4 {
     /* 0x1 */ unsigned char unk1;
     /* 0x2 */ unsigned char unk2;
     /* 0x3 */ unsigned char unk3;
-    /* 0x4 */ int unk4;
+    /* 0x4 */ void *unk4; /* its record */
 } Unk09A4F060_0_48_4;
 
 /* the drawing steps of the two models, returned by the virtual function 0x48 */
@@ -127,7 +127,140 @@ typedef struct Unk09A4F060_0_48 {
     /* 0x8 */ Unk09A4F060_0_48_4 *unk8;
 } Unk09A4F060_0_48;
 
-/* object with the virtual table D_089BAB28 */
+/* The records of the drawing steps (unk4 of a step): one type for each virtual function, named after its place in the table. */
+typedef struct Unk09A4F060_0_54 {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ char pad2[0x2];
+    /* 0x04 */ unsigned int unk4;
+    /* 0x08 */ char pad8[0x8];
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+} Unk09A4F060_0_54;
+
+typedef struct Unk09A4F060_0_5C {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ char pad2[0x2];
+    /* 0x04 */ float unk4;
+    /* 0x08 */ char pad8[0x8];
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+} Unk09A4F060_0_5C;
+
+typedef struct Unk09A4F060_0_60 {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ char pad2[0x2];
+    /* 0x04 */ float unk4;
+    /* 0x08 */ char pad8[0x8];
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+    /* 0x1C */ char pad1C[0x4];
+    /* 0x20 */ float unk20;
+    /* 0x24 */ float unk24;
+    /* 0x28 */ float unk28;
+} Unk09A4F060_0_60;
+
+typedef struct Unk09A4F060_0_64 {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ unsigned short unk2;
+    /* 0x04 */ unsigned short unk4;
+} Unk09A4F060_0_64;
+
+typedef struct Unk09A4F060_0_68_0 {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ unsigned short unk2;
+    /* 0x4 */ float unk4;
+    /* 0x8 */ float unk8;
+} Unk09A4F060_0_68_0;
+
+typedef struct Unk09A4F060_0_68 {
+    /* 0x00 */ Unk09A4F060_0_68_0 unk0;
+    /* 0x0C */ Unk09A4F060_0_68_0 unkC;
+} Unk09A4F060_0_68;
+
+typedef struct Unk09A4F060_0_6C {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ unsigned short unk2;
+    /* 0x04 */ unsigned short unk4;
+    /* 0x06 */ short unk6;
+    /* 0x08 */ char pad8[0x8];
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+} Unk09A4F060_0_6C;
+
+typedef struct Unk09A4F060_0_70 {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ unsigned short unk2;
+    /* 0x04 */ unsigned short unk4;
+    /* 0x06 */ char pad6[0x2];
+    /* 0x08 */ char pad8[0x8];
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+} Unk09A4F060_0_70;
+
+typedef struct Unk09A4F060_0_74 {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ unsigned short unk2;
+    /* 0x04 */ unsigned short unk4;
+    /* 0x06 */ char pad6[0x2];
+    /* 0x08 */ float unk8;
+    /* 0x0C */ char padC[0x4];
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+} Unk09A4F060_0_74;
+
+typedef struct Unk09A4F060_0_7C {
+    /* 0x00 */ float unk0[4];
+    /* 0x10 */ float unk10[4];
+    /* 0x20 */ float unk20[4];
+} Unk09A4F060_0_7C;
+
+typedef struct Unk09A4F060_0_84 {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ char pad2[0xE];
+    /* 0x10 */ float unk10[4];
+    /* 0x20 */ float unk20[4];
+    /* 0x30 */ float unk30[4];
+} Unk09A4F060_0_84;
+
+typedef struct Unk09A4F060_0_88 {
+    /* 0x00 */ short unk0;
+    /* 0x02 */ unsigned char unk2;
+    /* 0x03 */ unsigned char unk3;
+    /* 0x04 */ float unk4;
+    /* 0x08 */ float *unk8;
+} Unk09A4F060_0_88;
+
+typedef struct Unk09A4F060_0_8C {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ char pad2[0xE];
+    /* 0x10 */ float unk10;
+    /* 0x14 */ float unk14;
+    /* 0x18 */ float unk18;
+} Unk09A4F060_0_8C;
+
+typedef struct Unk09A4F060_0_90 {
+    /* 0x00 */ unsigned short unk0;
+    /* 0x02 */ unsigned short unk2;
+    /* 0x04 */ float unk4;
+    /* 0x08 */ float unk8;
+    /* 0x0C */ char padC[0x4];
+    /* 0x10 */ float unk10[3];
+} Unk09A4F060_0_90;
+
+typedef struct Unk09A4F060_0_94 {
+    /* 0x00 */ unsigned char unk0;
+    /* 0x01 */ unsigned char unk1;
+    /* 0x02 */ unsigned char unk2;
+    /* 0x03 */ unsigned char unk3;
+    /* 0x04 */ short unk4;
+} Unk09A4F060_0_94;
+
 /* corner of a rectangle drawn on the screen */
 typedef struct Unk09A4F060_0_3E4 {
     /* 0x0 */ unsigned int unk0; /* color */
@@ -162,24 +295,24 @@ struct Unk09A4F060_0 : public Unk089BAB18 {
     virtual Unk09A4F060_0_48 *vfunc_48();
     virtual void vfunc_4C();
     virtual void vfunc_50();
-    virtual void vfunc_54(char *, int, unsigned char);
-    virtual void vfunc_58(char *, int, unsigned char);
-    virtual void vfunc_5C(char *, int, unsigned char);
-    virtual void vfunc_60(char *, int, unsigned char);
-    virtual void vfunc_64(char *, int, unsigned char);
-    virtual void vfunc_68(char *, int, unsigned char);
-    virtual void vfunc_6C(char *, int, unsigned char);
-    virtual void vfunc_70(char *, int, unsigned char);
-    virtual void vfunc_74(char *, int, unsigned char);
-    virtual void vfunc_78(char *, int, unsigned char);
-    virtual void vfunc_7C(char *, int, unsigned char);
-    virtual void vfunc_80(char *, int, unsigned char);
-    virtual void vfunc_84(char *, int, unsigned char);
-    virtual void vfunc_88(char *, int);
-    virtual void vfunc_8C(char *, int, unsigned char);
-    virtual void vfunc_90(char *, int, unsigned char);
-    virtual void vfunc_94(char *, int, unsigned char);
-    virtual void vfunc_98(char *, int);
+    virtual void vfunc_54(char *, void *, unsigned char);
+    virtual void vfunc_58(char *, void *, unsigned char);
+    virtual void vfunc_5C(char *, void *, unsigned char);
+    virtual void vfunc_60(char *, void *, unsigned char);
+    virtual void vfunc_64(char *, void *, unsigned char);
+    virtual void vfunc_68(char *, void *, unsigned char);
+    virtual void vfunc_6C(char *, void *, unsigned char);
+    virtual void vfunc_70(char *, void *, unsigned char);
+    virtual void vfunc_74(char *, void *, unsigned char);
+    virtual void vfunc_78(char *, void *, unsigned char);
+    virtual void vfunc_7C(char *, void *, unsigned char);
+    virtual void vfunc_80(char *, void *, unsigned char);
+    virtual void vfunc_84(char *, void *, unsigned char);
+    virtual void vfunc_88(char *, void *);
+    virtual void vfunc_8C(char *, void *, unsigned char);
+    virtual void vfunc_90(char *, void *, unsigned char);
+    virtual void vfunc_94(char *, void *, unsigned char);
+    virtual void vfunc_98(char *, void *);
     virtual void vfunc_9C();
     virtual unsigned char vfunc_A0();
     virtual unsigned char vfunc_A4();
@@ -204,13 +337,59 @@ struct Unk09A4F060_0 : public Unk089BAB18 {
     /* 0x3B4 */ int unk3B4[8]; /* colors */
     /* 0x3D4 */ unsigned char unk3D4;
     /* 0x3D5 */ char pad3D5[3];
-    /* 0x3D8 */ int unk3D8[3]; /* pointer to member function */
+    /* 0x3D8 */ void (Unk09A4F060_0::*unk3D8)();
     /* 0x3E4 */ Unk09A4F060_0_3E4 unk3E4[4];
     /* 0x414 */ Unk09A4F060_0_3E4 unk414[4];
     /* 0x444 */ int unk444;
     /* 0x448 */ float unk448;
     /* 0x44C */ float unk44C;
     /* 0x450 */ float unk450;
+    /* 0x454 */ char pad454[0xC]; /* 0x460 bytes: the fields of the areas start there */
+    /* table +0x0C */ void func_088CAA00();
+    /* table +0x10 */ void func_088CA2E0();
+    /* table +0x14 */ void func_088CA908();
+    /* table +0x18 */ void func_088CA944();
+    /* table +0x1C */ void func_088CA39C();
+    /* table +0x20 */ void func_088CA558();
+    /* table +0x24 */ void func_088CACCC();
+    /* table +0x28 */ Unk09A4F060_0_28 *func_088CAB2C();
+    /* table +0x2C */ Unk09A4F060_0_30 *func_088CAB34();
+    /* table +0x30 */ signed char func_088CAB64();
+    /* table +0x34 */ Unk09A4F060_0_28_28 *func_088CC4D8();
+    /* table +0x38 */ int func_088CC4E0();
+    /* table +0x3C */ char *func_088CC4F0();
+    /* table +0x40 */ int func_088CC4F8();
+    /* table +0x44 */ char *func_088CC500();
+    /* table +0x48 */ Unk09A4F060_0_48 *func_088CC4E8();
+    /* table +0x4C */ void func_088CAF54();
+    /* table +0x50 */ void func_088CB004();
+    /* table +0x54 */ void func_088C8114(char *, Unk09A4F060_0_54 *, int);
+    /* table +0x58 */ void func_088C8360(char *, float *, int);
+    /* table +0x5C */ void func_088C83F0(char *, Unk09A4F060_0_5C *, int);
+    /* table +0x60 */ void func_088C859C(char *, Unk09A4F060_0_60 *, int);
+    /* table +0x64 */ void func_088C8760(char *, Unk09A4F060_0_64 *, int);
+    /* table +0x68 */ void func_088C88FC(char *, Unk09A4F060_0_68 *, int);
+    /* table +0x6C */ void func_088C8AE0(char *, Unk09A4F060_0_6C *, int);
+    /* table +0x70 */ void func_088C8E5C(char *, Unk09A4F060_0_70 *, int);
+    /* table +0x74 */ void func_088C9060(char *, Unk09A4F060_0_74 *, int);
+    /* table +0x78 */ void func_088C9380(int, unsigned short *, int);
+    /* table +0x7C */ void func_088C95B0(char *, Unk09A4F060_0_7C *, int);
+    /* table +0x80 */ void func_088C96F8(char *, unsigned short *, int);
+    /* table +0x84 */ void func_088C9834(char *, Unk09A4F060_0_84 *, int);
+    /* table +0x88 */ void func_088C9988(char *, Unk09A4F060_0_88 *);
+    /* table +0x8C */ void func_088C9B00(char *, Unk09A4F060_0_8C *, int);
+    /* table +0x90 */ void func_088C9D9C(char *, Unk09A4F060_0_90 *, int);
+    /* table +0x94 */ void func_088CA100(int, Unk09A4F060_0_94 *, int);
+    /* table +0x98 */ void func_088CA2D8();
+    /* table +0x9C */ void func_088CB474();
+    /* table +0xA0 */ unsigned char func_08826EEC();
+    /* table +0xA4 */ unsigned char func_088CB46C();
+    /* table +0xA8 */ int func_088C6AF0();
+    /* table +0xAC */ int func_088CA508();
+    /* table +0xB0 */ Unk09A4F060_0_34 *func_088CA530();
+    /* table +0xB4 */ unsigned char func_088CC508();
+    /* table +0xB8 */ Unk09A4F060_0_38 *func_088CC530();
+    /* not in the table */ unsigned char func_088CB32C();
 };
 #else
 typedef struct Unk09A4F060_0 {
@@ -237,13 +416,14 @@ typedef struct Unk09A4F060_0 {
     /* 0x3B4 */ int unk3B4[8]; /* colors */
     /* 0x3D4 */ unsigned char unk3D4;
     /* 0x3D5 */ char pad3D5[3];
-    /* 0x3D8 */ int unk3D8[3]; /* pointer to member function */
+    /* 0x3D8 */ int unk3D8[3]; /* pointer to a member function */
     /* 0x3E4 */ Unk09A4F060_0_3E4 unk3E4[4];
     /* 0x414 */ Unk09A4F060_0_3E4 unk414[4];
     /* 0x444 */ int unk444;
     /* 0x448 */ float unk448;
     /* 0x44C */ float unk44C;
     /* 0x450 */ float unk450;
+    /* 0x454 */ char pad454[0xC]; /* 0x460 bytes: the fields of the areas start there */
 } Unk09A4F060_0;
 #endif
 

@@ -7,7 +7,7 @@
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
-#include "unk_stage.h"
+#include "unk_areas.h"
 #include "unk_camera.h"
 #include "unk_game.h"
 #pragma exceptions off
@@ -29,8 +29,6 @@ typedef struct Ent {
     s32 w1C;
 } Ent;
 
-typedef struct V20 { virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); } V20;
-
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
@@ -44,7 +42,6 @@ extern Ent D_09D63F60_stage046[];
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s32 func_08813E20(Unk089CBBE4 *);
 extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, Vec *, s32);
-extern void func_088CA558(char *);
 
 static inline Vec vget(Unk08A62D8C *p) {
     return *(Vec *)&p->unk5623F0[0];
@@ -62,11 +59,11 @@ static inline f32 fsqrt(f32 x) {
     return r;
 }
 
-void func_09D63878_stage046(V20 *p) {
-    p->vfunc_20();
+void Unk089C17D0::func_09D63878_stage046() {
+    this->vfunc_20();
 }
 
-void func_09D63888_stage046(char *self) {
+void Unk089C17D0::func_09D63888_stage046() {
     f32 dx, dz;
     f32 d;
     Vec best;
@@ -110,7 +107,7 @@ void func_09D63888_stage046(char *self) {
         func_088C6BCC(D_09A4F060, a, b, 0, 0xC0, 0xB, &best, c);
     }
     if (D_09CFBBF0->unk5 != 1) {
-        func_088CA558(self);
+        this->func_088CA558();
     }
 }
 

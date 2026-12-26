@@ -7408,6 +7408,11 @@ replaces another one often starts by calling it (`this->func_088CE298();` in fun
 - A character built on the stack is a local variable of its class: `Unk088CE05C tmp;` calls func_088CE05C at the start and func_088CE208(&tmp, -1)
   at each return (func_09AE8CF0_lobby_task, func_09AE8F50_lobby_task). Its equipment is one member of 12 bytes at 0x4E8 and five at 0x4F4,
   copied whole by func_088CE298 and func_088D66F4 (`include/unk_equip.h`).
+- The areas: the 45 functions of the table of `Unk09A4F060_0` (D_089BACDC) and the 2822 of the 267 classes made from it (`include/unk_areas.h`) are
+  member functions; an override calls the one of the base as `this->func_088CACCC()`. The base is 0x460 bytes: the fields of its own that an area adds
+  start there (stage017, stage046, stage080, stage097, stage106). Each drawing step (`Unk09A4F060_0_48_4`) holds a kind that selects one of the
+  virtual functions 0x54 to 0x98 and a pointer to its record, one type for each (`Unk09A4F060_0_54` to `_94`). 0x3D8 is a pointer to a member
+  function: `&Unk09A4F060_0::vfunc_4C` (func_088CA2E0) or `vfunc_50` (func_088CAF54), called by func_088CA908.
 - 0x3FC of `UnkObj_A` is a pointer to a member function, `void (UnkObj_A::*unk3FC)()`: func_08864634 calls it when it is set, the set-up
   functions store `&UnkObj_A::vfunc_10` or `vfunc_38` there, and func_09AC4C30_game_task `&Unk09AC46B0::func_09AC49D8_game_task`.
 - The argument types of a virtual function come from its definitions, not from the calls that load a `u16` field: vfunc_20 takes an `int`

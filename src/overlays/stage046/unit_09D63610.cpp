@@ -6,33 +6,16 @@
 #include "unk_model.h"
 #include "unk_village.h"
 #include "unk_game.h"
+#include "unk_areas.h"
 
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
-typedef short s16;
 typedef float f32;
 
 typedef struct Mtx {
     f32 m[16];
 } __attribute__((aligned(16))) Mtx;
-
-typedef struct Rec {
-    u8 b0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    u8 flag[8];
-    f32 fC;
-    f32 f10;
-    f32 f14;
-    f32 f18;
-} Rec;
-
-struct Obj {
-    virtual void vfunc_08(); virtual void vfunc_0C(); virtual void vfunc_10(); virtual void vfunc_14(); virtual void vfunc_18(); virtual void vfunc_1C(); virtual void vfunc_20(); virtual void vfunc_24(); virtual void vfunc_28(); virtual void vfunc_2C(); virtual void vfunc_30(); virtual void vfunc_34(); virtual void vfunc_38(); virtual void vfunc_3C(); virtual void vfunc_40(); virtual void vfunc_44(); virtual void vfunc_48(); virtual void vfunc_4C(); virtual void vfunc_50(); virtual void vfunc_54(); virtual void vfunc_58(); virtual void vfunc_5C(); virtual void vfunc_60(); virtual void vfunc_64(); virtual void vfunc_68(); virtual void vfunc_6C(); virtual void vfunc_70(); virtual void vfunc_74(); virtual void vfunc_78(); virtual void vfunc_7C(); virtual void vfunc_80(); virtual void vfunc_84(); virtual void vfunc_88(); virtual void vfunc_8C();
-    virtual void vfunc_90(char *, char *, s32);
-};
 
 extern "C" {
 
@@ -97,16 +80,16 @@ static inline void mtx_mul3(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void func_09D63610_stage046(Obj *o, char *a1, Rec *r) {
+void Unk089C17D0::func_09D63610_stage046(char *a1, Unk089C17D0_98 *r) {
     Unk089CC438_6A238 *s = &D_089CC438->unk4A0.unk69D98;
     u8 v;
     Mtx m;
     Mtx rm;
 
-    switch (r->b0) {
+    switch (r->unk0) {
     case 3:
-        if (r->flag[s->unk3] == 1) {
-            o->vfunc_90(a1, D_09D64350_stage046 + r->b1 * 32, r->b2);
+        if (r->unk4[s->unk3] == 1) {
+            this->vfunc_90(a1, D_09D64350_stage046 + r->unk1 * 32, r->unk2);
         }
         return;
     case 0:
@@ -135,26 +118,26 @@ void func_09D63610_stage046(Obj *o, char *a1, Rec *r) {
         break;
     case 9:
         { u32 t = (((1 << func_09C2AB58(D_09CFBBF0)) & 2) != 0) ^ 1; v = t < 1; }
-        if (v == 1 && *(s16 *)((char *)o + 0x460) > 0x140) {
+        if (v == 1 && this->unk460 > 0x140) {
             v = 2;
         }
         break;
     }
-    if (r->flag[v] == 1) {
-        f32 z = r->f18;
-        f32 y = r->f14;
-        f32 x = r->f10;
+    if (r->unk4[v] == 1) {
+        f32 z = r->unk18;
+        f32 y = r->unk14;
+        f32 x = r->unk10;
         mtx_identity(&m);
         m.m[12] = x;
         m.m[13] = y;
         m.m[14] = z;
-        f32 a = r->fC;
+        f32 a = r->unkC;
         mtx_identity(&rm);
         rot_y(&rm, a);
         mtx_mul3(&m, &rm, &m);
         func_08862354(&m, a1 + 0x10);
-        func_0886171C((UnkObj_A_50 *)a1, 0, (UnkObj_A_70 *)((char *)o + 0x70), r->b2);
-        func_08862354((Mtx *)((char *)o + 0x10), a1 + 0x10);
+        func_0886171C((UnkObj_A_50 *)a1, 0, &this->unk70, r->unk2);
+        func_08862354((Mtx *)this->unk10, a1 + 0x10);
     }
 }
 

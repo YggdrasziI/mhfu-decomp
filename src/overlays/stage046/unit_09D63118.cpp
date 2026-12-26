@@ -1,34 +1,13 @@
 /* unit_09D63118: module stage046 (ULES01213)
  * Bounds (hypothesis): one function, func_09D63118_stage046.
  */
-#include "unk_stage.h"
+#include "unk_areas.h"
 #include "unk_main.h"
 #include "unk_game.h"
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-
-struct V {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual char *v3C(u8);
-    virtual s32 v40();
-    virtual char *v44();
-};
 
 extern "C" {
 
@@ -49,22 +28,21 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_088C507C(Unk09A4F060 *, char *);
 extern void func_088C3948(Unk09A4F060 *, s32, char *, s32, s32, char *, s32);
 extern void func_088C547C(Unk09A4F060 *, char *);
-extern void func_088CACCC(V *);
 extern void func_09C94810(char *, char *);
 
 /* Second loop in its own inline helper: written in the body, its counter and
  * offset take swapped saved registers. */
-static inline void h2(V *o, u8 *p) {
+static inline void h2(Unk089C17D0 *o, u8 *p) {
     s32 j;
     s32 off;
     char *e;
-    for (j = 0, off = 0; j < o->v40() && j < p[1] + 1; off += 0x20, j++) {
-        e = o->v44() + off;
-        func_09C94810(e, o->v3C(j));
+    for (j = 0, off = 0; j < o->vfunc_40() && j < p[1] + 1; off += 0x20, j++) {
+        e = o->vfunc_44() + off;
+        func_09C94810(e, o->vfunc_3C(j));
     }
 }
 
-void func_09D63118_stage046(V *o) {
+void Unk089C17D0::func_09D63118_stage046() {
     s32 i;
     s32 j;
     char *t;
@@ -87,11 +65,11 @@ void func_09D63118_stage046(V *o) {
     if (p->unk6 & 8) {
         func_088C3948(D_09A4F060, 2, D_09D64A80_stage046, 0x10, 0x29, 0, 0);
     }
-    h2(o, (u8 *)p);
+    h2(this, (u8 *)p);
     if (p->unk6 & 1) {
         func_088C547C(D_09A4F060, D_09D64C20_stage046);
     }
-    func_088CACCC(o);
+    this->func_088CACCC();
 }
 
 }

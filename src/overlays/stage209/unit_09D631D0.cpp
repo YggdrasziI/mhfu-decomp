@@ -1,0 +1,15 @@
+/* unit_09D631D0: module stage209 (ULES01213)
+ * Bounds (hypothesis): one function, func_09D631D0_stage209.
+ * Same code as func_0889C518 (src/unit_0889C518.c) with other symbols.
+ */
+#include "unk_areas.h"
+
+extern "C" {
+
+extern char D_09D634D0_stage209;
+
+char *Unk089C8F84::func_09D631D0_stage209() {
+    return &D_09D634D0_stage209;
+}
+
+}

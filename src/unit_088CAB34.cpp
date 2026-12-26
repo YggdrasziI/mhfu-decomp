@@ -10,12 +10,12 @@
 typedef int s32;
 extern "C" {
 
-s32 func_088CAB34(Unk09A4F060_0 *arg0) {
+Unk09A4F060_0_30 *Unk09A4F060_0::func_088CAB34() {
     Unk09A4F060_0_28 *temp_v0;
 
-    temp_v0 = arg0->vfunc_28();
+    temp_v0 = this->vfunc_28();
     if (temp_v0 != 0) {
-        return (s32)temp_v0->unk30;
+        return temp_v0->unk30;
     }
     return 0;
 }

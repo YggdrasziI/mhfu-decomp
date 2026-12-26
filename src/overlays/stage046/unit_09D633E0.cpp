@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09D633E0_stage046.
  */
 #include "unk_village.h"
-#include "unk_stage.h"
+#include "unk_areas.h"
 #include "unk_game.h"
 
 /* func_09D633E0_stage046: every 15 frames spawns an effect at
@@ -40,7 +40,6 @@ extern Vec D_09D64CB0_stage046[];
 extern void func_09C610C8(Vec *, s32, f32);
 extern s32 func_09C2AB58(Unk09CFBBF0 *);
 extern void func_088C5764(Unk09A4F060 *, s32, s32, float *, float *);
-extern void func_088CB004(Obj *);
 
 static inline void vec_set(float *dst, float x, float y, float z, float w) {
     float *px = &x;
@@ -56,14 +55,14 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
     }
 }
 
-void func_09D633E0_stage046(Obj *arg0) {
+void Unk089C17D0::func_09D633E0_stage046() {
     float a[4] __attribute__((aligned(16)));
     float b[4] __attribute__((aligned(16)));
     char *p;
     s32 n;
     s32 i;
 
-    switch (arg0->unk1C0 % 60) {
+    switch (this->unk1C0 % 60) {
     case 0:
     case 15:
     case 30:
@@ -86,9 +85,9 @@ void func_09D633E0_stage046(Obj *arg0) {
     } while (++i < n);
 
     if ((s32)(((1 << func_09C2AB58(D_09CFBBF0)) & 2) != 0) == 1) {
-        arg0->unk460++;
+        this->unk460++;
     }
-    func_088CB004(arg0);
+    this->func_088CB004();
 }
 
 }

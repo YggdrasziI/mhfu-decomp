@@ -1,50 +1,34 @@
 /* unit_088CAF54: 0x088CAF54-0x088CB004 (ULES01213)
  *
  * Bounds (hypothesis): 1 function between other units.
+ * The constant of the pointer to member (12 bytes at 0x089B5374) is the unit's .data.
  */
 
 #include "unk_stage.h"
-
-/* func_088CAF54
- *
- * C++: virtual call through $t9 (vtable slot 0x1C). Resets the halfword
- * fields at 0x3E8-0x410, sets bit 1 of the flags at 4, then copies the
- * member-pointer constant at 0x089B5374 to 0x3D8 when __ptmf_test accepts it.
- */
-
-typedef short s16;
-typedef int s32;
-typedef float f32;
-typedef struct F3 { f32 v[3]; } F3;
+#pragma exceptions off
 
 extern "C" {
 
-extern f32 D_089B5370[2];
-extern f32 D_089B5378;
-extern f32 D_089B537C;
-extern s32 __ptmf_test(f32 *);
 extern void func_088CB364(Unk09A4F060_0 *);
 
-void func_088CAF54(Unk09A4F060_0 *arg0) {
-    char *p = (char *)arg0;
-    F3 sp14;
+/* Resets the corners of the two rectangles at 0x3E4, sets bit 1 of the flags at 4, then selects the virtual function 0x50. */
+void Unk09A4F060_0::func_088CAF54() {
+    void (Unk09A4F060_0::*f)();
 
-    *(s16 *)(p + 0x400) = 0;
-    *(s16 *)(p + 0x3E8) = 0;
-    *(s16 *)(p + 0x40C) = 0x1E0;
-    *(s16 *)(p + 0x3F4) = 0x1E0;
-    *(s16 *)(p + 0x410) = 0;
-    *(s16 *)(p + 0x3F8) = 0;
-    *(s16 *)(p + 0x404) = 0;
-    *(s16 *)(p + 0x3EC) = 0;
-    *(s32 *)(p + 4) = *(s32 *)(p + 4) | 2;
-    arg0->vfunc_1C();
-    func_088CB364(arg0);
-    sp14.v[0] = D_089B5370[1];
-    sp14.v[1] = D_089B5378;
-    sp14.v[2] = D_089B537C;
-    if (__ptmf_test((f32 *)&sp14) != 0) {
-        *(F3 *)(p + 0x3D8) = sp14;
+    this->unk3E4[2].unk4 = 0;
+    this->unk3E4[0].unk4 = 0;
+    this->unk3E4[3].unk4 = 0x1E0;
+    this->unk3E4[1].unk4 = 0x1E0;
+    this->unk3E4[3].unk8 = 0;
+    this->unk3E4[1].unk8 = 0;
+    this->unk3E4[2].unk8 = 0;
+    this->unk3E4[0].unk8 = 0;
+    this->unk4 |= 2;
+    this->vfunc_1C();
+    func_088CB364(this);
+    f = &Unk09A4F060_0::vfunc_50;
+    if (f != 0) {
+        this->unk3D8 = f;
     }
 }
 

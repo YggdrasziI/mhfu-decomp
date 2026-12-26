@@ -14,19 +14,19 @@ extern "C" {
 extern Unk08A62D8C *D_08A62D8C;
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 
-void func_088CA944(Unk09A4F060_0 *arg0) {
+void Unk09A4F060_0::func_088CA944() {
     s32 var_s1;
     Unk09A4F060_0_34 *var_s0;
 
     func_08885494(D_08A62D8C, 6, 0xC0, 0, 0);
-    var_s0 = arg0->vfunc_B0();
+    var_s0 = this->vfunc_B0();
     var_s1 = 0;
-    if (arg0->vfunc_AC() > 0) {
+    if (this->vfunc_AC() > 0) {
         do {
             func_08885494(D_08A62D8C, var_s0->unk4, 0xC0, var_s1 + 1, 0);
             var_s1 += 1;
             var_s0 += 1;
-        } while (var_s1 < arg0->vfunc_AC());
+        } while (var_s1 < this->vfunc_AC());
     }
 }
 

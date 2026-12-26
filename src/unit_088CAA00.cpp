@@ -36,17 +36,17 @@ static inline void mtx_identity(float *m) {
     }
 }
 
-void func_088CAA00(Unk09A4F060_0 *arg0) {
+void Unk09A4F060_0::func_088CAA00() {
     if (D_089CC438->unk6AF0E == 0) {
         return;
     }
-    if (arg0->vfunc_48() != 0) {
-        mtx_identity(arg0->unk10);
-        if (arg0->vfunc_48()->unk4 != 0) {
-            func_088C7914(arg0);
+    if (this->vfunc_48() != 0) {
+        mtx_identity(this->unk10);
+        if (this->vfunc_48()->unk4 != 0) {
+            func_088C7914(this);
         }
-        if (arg0->vfunc_48()->unk8 != 0) {
-            func_088C7CDC(arg0);
+        if (this->vfunc_48()->unk8 != 0) {
+            func_088C7CDC(this);
         }
     }
     *D_089CC000 = 0x4A000000;

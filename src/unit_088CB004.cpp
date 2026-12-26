@@ -50,26 +50,26 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
     }
 }
 
-void func_088CB004(Unk09A4F060_0 *arg0) {
+void Unk09A4F060_0::func_088CB004() {
     float a[4] __attribute__((aligned(16)));
     float b[4] __attribute__((aligned(16)));
     Entry *e;
 
-    if (arg0->unk3A0 != 0) {
-        if (arg0->unk3A0 == 1) {
-            if (--arg0->unk3A2 <= 0) {
-                arg0->unk3A0 = 2;
-                arg0->unk3A2 = 2;
+    if (this->unk3A0 != 0) {
+        if (this->unk3A0 == 1) {
+            if (--this->unk3A2 <= 0) {
+                this->unk3A0 = 2;
+                this->unk3A2 = 2;
             }
-        } else if (arg0->unk3A0 == 2) {
-            if (--arg0->unk3A2 <= 0) {
-                arg0->unk3A0 = 3;
-                arg0->unk3A2 = 0x5A;
+        } else if (this->unk3A0 == 2) {
+            if (--this->unk3A2 <= 0) {
+                this->unk3A0 = 3;
+                this->unk3A2 = 0x5A;
             }
         } else {
-            if (--arg0->unk3A2 <= 0) {
-                arg0->unk3A0 = 0;
-                arg0->unk3A2 = 0;
+            if (--this->unk3A2 <= 0) {
+                this->unk3A0 = 0;
+                this->unk3A2 = 0;
             }
         }
     }
@@ -81,7 +81,7 @@ void func_088CB004(Unk09A4F060_0 *arg0) {
     if (e != 0) {
         if (e->x != -1.0f) do {
             if (e->unk12 > 0 && e->unk14 == 4 && D_09A4F060->unk0->vfunc_28()->unk14[9] != -1 &&
-                (arg0->unk1C0 & 0x7F) == 0) {
+                (this->unk1C0 & 0x7F) == 0) {
                 vec_set(a, e->x, e->y + 65.0f, e->z, 0.0f);
                 vec_set(b, 64.0f, 64.0f, 64.0f, 0.0f);
                 switch (D_089CC438->unk6AF0E) {
@@ -97,10 +97,10 @@ void func_088CB004(Unk09A4F060_0 *arg0) {
             e++;
         } while (e->x != -1.0f);
     }
-    func_088CB364(arg0);
-    arg0->vfunc_20();
-    arg0->unk1C0++;
-    arg0->unk1C2 += 0x2E;
+    func_088CB364(this);
+    this->vfunc_20();
+    this->unk1C0++;
+    this->unk1C2 += 0x2E;
 }
 
 }

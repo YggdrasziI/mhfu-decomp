@@ -4,7 +4,7 @@
 #include "unk_objects.h"
 #include "unk_player.h"
 #include "unk_sound.h"
-#include "unk_stage.h"
+#include "unk_areas.h"
 #include "unk_game.h"
 #pragma exceptions off
 #pragma optimize_for_size off
@@ -38,7 +38,6 @@ extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern s32 func_088855C4(Unk08A62D8C *, s32, s32, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, Vec *, s32);
-extern void func_088CA558(char *);
 
 static inline f32 fsqrt(f32 x) {
     f32 r;
@@ -52,7 +51,7 @@ static inline f32 fsqrt(f32 x) {
     return r;
 }
 
-void func_09D63120_stage210(char *self) {
+void Unk089C9040::func_09D63120_stage210() {
     f32 dx, dz;
     f32 d;
     Vec best;
@@ -92,7 +91,7 @@ void func_09D63120_stage210(char *self) {
         }
         func_088C6BCC(D_09A4F060, a, b, 0, 0xC0, 0xA, &best, c);
     }
-    func_088CA558(self);
+    this->func_088CA558();
 }
 
 }
