@@ -6,11 +6,11 @@ __dl__8UnkObj_AFPv func_0886454C
 __dl__11Unk089BAB18FPv func_088626DC
 __construct_array func_0890BEC0
 __destroy_arr func_0890BE54
-# written in every object that needs their address (inline functions)
+# written in every object that needs their address (inline functions); the last word is the unit that holds them
 __ct__11UnkObj_A_80Fv func_088CE1AC
-__dt__11UnkObj_A_80Fv func_0886159C extern
+__dt__11UnkObj_A_80Fv func_0886159C extern unit_088614DC
 __vt__11UnkObj_A_80 D_089BAB28 extern
-__dt__11Unk089BAB34Fv func_088615E4 extern
+__dt__11Unk089BAB34Fv func_088615E4 extern unit_088614DC
 __vt__11Unk089BAB34 D_089BAB34 extern
 __ct__11Unk089BAB18Fv func_088614DC
 __dt__11Unk089BAB18Fv func_08861604

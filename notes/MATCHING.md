@@ -7412,7 +7412,8 @@ character of `game_task` (`func_09A652D8_game_task`) are written so; `virtual ~U
   func_08861604 stores in a row are its own, the one of its member `UnkObj_A_80` and the one of its base. A member or an array of
   `UnkObj_A_80` is built and destroyed by the compiler (`__construct_array`, `__destroy_arr`): `Unk088CE05C::~Unk088CE05C() {}`.
 - The out-of-line copy of an inline constructor follows the function that needs it: func_088CE1AC comes from the unit of
-  func_088CE05C. The inline destructors func_0886159C and func_088615E4 follow func_088614DC in the same way; they are still units of their own.
+  func_088CE05C. The inline destructors func_0886159C and func_088615E4 follow func_088614DC in the same way,
+  before the destructor func_08861604: one unit, unit_088614DC (`extern unit_088614DC` in member_symbols.txt keeps them there).
 - `operator delete` of `UnkObj_A` is a member of the class and does nothing (func_0886454C), the one of `Unk089BAB18` too (func_088626DC);
   `operator new` takes the address (func_08864544). So the game writes `delete obj;` and then gives the block back to its heap. The
   global `operator delete` is func_0890BFA4 (`free`).

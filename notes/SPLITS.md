@@ -1330,10 +1330,7 @@ bounds are hypotheses until neighbours are split.
 | `unit_08860CB0` | 0x08860CB0-0x08860EC0 | 1 function (colour eased towards a float target, written as bytes) | 100 % |
 | `unit_08860EC0` | 0x08860EC0-0x08861184 | 1 function (VFPU transform, display-list light words) | 100 % |
 | `unit_08861184` | 0x08861184-0x088614DC | 1 function (VFPU transform, display-list light words) | 100 % |
-| `unit_088614DC` | 0x088614DC-0x0886159C | 1 small function | 100 % |
-| `unit_0886159C` | 0x0886159C-0x088615E4 | 1 function with the shape of func_0884B010 | 100 % |
-| `unit_088615E4` | 0x088615E4-0x08861604 | 1 table-address initialiser | 100 % |
-| `unit_08861604` | 0x08861604-0x0886167C | 1 small function | 100 % |
+| `unit_088614DC` | 0x088614DC-0x0886167C | constructor and destructor of `Unk089BAB18`, two inline destructors between them | 100 % |
 | `unit_0886167C` | 0x0886167C-0x08861694 | 1 small function | 100 % |
 | `unit_08861694` | 0x08861694-0x0886171C | 1 small function | 100 % |
 | `unit_0886171C` | 0x0886171C-0x08861C7C | 1 function, speed (GE commands for the materials of one part) | 100 % |
