@@ -21,7 +21,6 @@ extern "C" {
 
 extern void func_09C956F8_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C95D18_game_sub(Unk09D19760_19030_0 *);
-extern void func_09C96A48_game_sub(Unk09D19760_19030_0 *);
 
 static inline void vec_sub(Vec *dst, Vec *a, Vec *b) {
     Vec *pa = a;
@@ -85,7 +84,7 @@ void Unk089BDF08::func_09C94D10_game_sub() {
         func_09C95D18_game_sub((Unk09D19760_19030_0 *)this);
         break;
     case 3:
-        func_09C96A48_game_sub((Unk09D19760_19030_0 *)this);
+        this->func_09C96A48_game_sub();
         break;
     case 4:
         this->func_09C96E30_game_sub();

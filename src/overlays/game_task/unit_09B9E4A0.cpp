@@ -9,9 +9,6 @@ typedef float f32;
 
 extern "C" {
 
-extern void func_09B9DB60_game_task(Unk09C18FD0_502C *);
-extern void func_09B9DF68_game_task(Unk09C18FD0_502C *);
-
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
         lv.q C000, 0(src)
@@ -24,11 +21,11 @@ void Unk089BDA18::func_09B9E4A0_game_task() {
     case 0:
     case 1:
     default:
-        func_09B9DB60_game_task((Unk09C18FD0_502C *)(char *)this);
+        this->func_09B9DB60_game_task();
         break;
     case 2:
     case 3:
-        func_09B9DF68_game_task((Unk09C18FD0_502C *)(char *)this);
+        this->func_09B9DF68_game_task();
         break;
     }
     if (((char *)this->unk84) != 0) {

@@ -62,8 +62,6 @@ extern void func_088D2B90(UnkObj_A *, Vec *, s16);
 extern u8 func_09BB0DA8(UnkObj_A *);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE0E8 *v);
-extern void func_09CB6040_game_sub(Unk089BE0E8 *, Unk089BE0E8_60 *, Mtx *, s16);
-extern void func_09CB62B8_game_sub(Unk089BE0E8 *, Unk089BE0E8_60 *, Mtx *, s16);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -145,12 +143,12 @@ void Unk089BE0E8::func_09CB30B8_game_sub() {
     u16 r;
     s16 idx;
 
-    owner = ((UnkObj_A *)this->unkC);
+    owner = (this->unkC);
     this->unk361 = 0;
     this->unk29 = 0;
     this->unk38 = 0;
     p = this->unk60;
-    if (((UnkObj_A *)this->unkC) != 0) {
+    if ((this->unkC) != 0) {
         this->unk2B = 0;
         if (!((u8)(((this->unk48 & 2) != 0) ^ 1))) {
             set_pm(this, &Unk09D19760_19030_0::vfunc_24);
@@ -165,16 +163,16 @@ void Unk089BE0E8::func_09CB30B8_game_sub() {
     case 1:
     case 4:
     case 17:
-        func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &this->unk10, 10);
+        func_08865F24((UnkObj_A *)(this->unkC), &this->unk10, 10);
         break;
     case 2:
-        mtx_copy(&m, func_08865F68((UnkObj_A *)((UnkObj_A *)this->unkC), 0x12));
+        mtx_copy(&m, func_08865F68((UnkObj_A *)(this->unkC), 0x12));
         break;
     case 3:
         r = func_088900C4(D_08A631A0, 1);
         break;
     case 6:
-        func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &this->unk10, 10);
+        func_08865F24((UnkObj_A *)(this->unkC), &this->unk10, 10);
         this->unk10.y = this->unkC->unk2CC + 30.0f * this->unk3C;
         r = func_088900C4(D_08A631A0, 1);
         this->unk29 = this->unk2A;
@@ -191,10 +189,10 @@ void Unk089BE0E8::func_09CB30B8_game_sub() {
         }
         break;
     case 8:
-        mtx_copy(&m, func_08865F68((UnkObj_A *)((UnkObj_A *)this->unkC), 10));
+        mtx_copy(&m, func_08865F68((UnkObj_A *)(this->unkC), 10));
         break;
     case 9:
-        func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &this->unk10, 10);
+        func_08865F24((UnkObj_A *)(this->unkC), &this->unk10, 10);
         r = func_088900C4(D_08A631A0, 1);
         break;
     case 10:
@@ -312,7 +310,7 @@ void Unk089BE0E8::func_09CB30B8_game_sub() {
             break;
         case 2:
             p->unk4 = D_09CF70D8_game_sub[i];
-            func_09CB6040_game_sub(this, p, &m, i);
+            this->func_09CB6040_game_sub(p, &m, i);
             break;
         case 3:
             vec_copy(&this->unk10, &p->unk10);
@@ -377,7 +375,7 @@ void Unk089BE0E8::func_09CB30B8_game_sub() {
         case 8:
             vec_copy(&this->unk10, &p->unk10);
             p->unk4 = D_09CF74B8_game_sub[i];
-            func_09CB62B8_game_sub(this, p, &m, i);
+            this->func_09CB62B8_game_sub(p, &m, i);
             switch (p->unk4) {
             case 2:
             case 3:

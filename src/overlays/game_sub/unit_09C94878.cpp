@@ -141,7 +141,7 @@ void Unk089BDF08::func_09C94878_game_sub() {
     f32 az, ax, ay;
     f32 x, y, z;
 
-    r = &D_09CD3438_game_sub[this->unkC0];
+    r = &D_09CD3438_game_sub[this->unk60.unk60];
     sz = this->unk60.unk28;
     sy = this->unk60.unk24;
     sx = this->unk60.unk20;
@@ -150,9 +150,9 @@ void Unk089BDF08::func_09C94878_game_sub() {
     m.m[0] = sx;
     m.m[5] = sy;
     m.m[10] = sz;
-    az = ANG(this->unkB8);
-    ay = ANG(this->unkB4 + this->unkA8);
-    ax = ANG(this->unkB0);
+    az = ANG(this->unk60.unk58);
+    ay = ANG(this->unk60.unk54 + this->unk60.unk48);
+    ax = ANG(this->unk60.unk50);
     rot_z(&m, az);
     rot_x(&m, ax);
     rot_y(&m, ay);

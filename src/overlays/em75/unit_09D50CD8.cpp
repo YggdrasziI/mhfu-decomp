@@ -26,63 +26,12 @@ typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-};
-typedef void (C::*PMF)();
-
-typedef struct Node {
-    char pad0[4];
-    s32 flags;
-    char pad8[0x18];
-    Vec pos;
-} Node;
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 typedef struct Step {
     s32 limit;
     s32 step;
 } Step;
-
-typedef struct Sub {
-    u16 anim;
-    s16 frame;
-    u8 state;
-    s8 side;
-    char pad6[2];
-    f32 alpha;
-    char padC[4];
-    Vec scale;
-} Sub;
-
-typedef struct Obj {
-    char pad0[0xC];
-    u8 type;
-    u8 kind;
-    char padE[6];
-    u8 b14;
-    u8 b15;
-    char pad16[0x2A];
-    Vec pos;
-    Vec from;
-    char pad60[6];
-    u16 ang;
-    char pad68[0x10];
-    PMF pm;
-    Node *node;
-    char pad88[0x3A];
-    s16 timer;
-    s16 count;
-    char padC6[0x2A];
-    Sub sub;
-} Obj;
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
@@ -121,7 +70,7 @@ extern u8 func_09C3E040(Unk09D1A060 *, Vec *, Vec *, Vec *);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
 extern char *func_08859B44(void *, s32, s32);
 extern void memset(void *, s32, s32);
-extern void func_09D4FA60_em75(Obj *, UnkObj_A *, s32, s32, s32, s32, s32);
+extern void func_09D4FA60_em75(Unk089BF4C4 *, UnkObj_A *, s32, s32, s32, s32, s32);
 extern f32 func_088575C0(Unk089CC438 *, Vec *, Vec *);
 extern void func_08884C9C(Unk08A62D8C *, f32);
 extern s32 func_08866284(UnkObj_A *);
@@ -202,23 +151,23 @@ static inline Unk089BF4C4 *make(char *mem) {
     return p;
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &C::v8;
+static inline void set_pm(Unk089BF4C4 *o) {
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
     if (pm) {
-        o->pm = pm;
+        o->unk78 = pm;
     }
 }
 
-void func_09D50CD8_em75(Obj *o) {
+void Unk089BF4C4::func_09D50CD8_em75() {
     Vec dir;
     Vec far;
     Vec hit;
     Vec ang;
     Vec scl;
     char *e;
-    Sub *sub;
+    Unk089BF4C4_F0 *sub;
     char *mem;
-    Obj *n;
+    Unk089BF4C4 *n;
     s32 i;
     s32 step;
     s8 idx;
@@ -228,17 +177,17 @@ void func_09D50CD8_em75(Obj *o) {
     u8 type;
     Mtx *m;
 
-    sub = &o->sub;
-    e = get_entry(D_09C121B0, o->b15);
-    o->node->flags &= ~4;
+    sub = &this->unkF0;
+    e = get_entry(D_09C121B0, this->unk15);
+    this->unk84->unk4 &= ~4;
     vec_copy(&D_09D62380_em75, &dir);
     vec_rot_x(&dir, -0.08726647f);
     m = func_08865F68((UnkObj_A *)e, 0x1F);
     mtx_apply(m, &dir);
-    func_08865F24((UnkObj_A *)e, &o->from, 0x1F);
-    func_08897BD8(&o->from, &o->from, &dir);
-    if ((f32)o->timer < 10.0f) {
-        len = 9000.0f * ((f32)o->timer / 10.0f);
+    func_08865F24((UnkObj_A *)e, &this->unk50, 0x1F);
+    func_08897BD8(&this->unk50, &this->unk50, &dir);
+    if ((f32)this->unkC2 < 10.0f) {
+        len = 9000.0f * ((f32)this->unkC2 / 10.0f);
     } else {
         len = 9000.0f;
     }
@@ -246,17 +195,17 @@ void func_09D50CD8_em75(Obj *o) {
     vec_rot_x(&far, -0.08726647f);
     m = func_08865F68((UnkObj_A *)e, 0x1F);
     mtx_apply(m, &far);
-    func_08897BD8(&o->pos, &o->from, &far);
-    func_08852618(D_089CC438, o->timer, D_09D623D8_em75, &sub->alpha);
-    func_08852114(D_089CC438, o->timer, D_09D62390_em75, &sub->scale);
+    func_08897BD8(&this->unk40, &this->unk50, &far);
+    func_08852618(D_089CC438, this->unkC2, D_09D623D8_em75, &sub->unk8);
+    func_08852114(D_089CC438, this->unkC2, D_09D62390_em75, &sub->unk10);
     for (i = 0; D_09D62530_em75[i * 2] > 0; i++) {
-        if (o->timer < D_09D62530_em75[i * 2]) {
+        if (this->unkC2 < D_09D62530_em75[i * 2]) {
             step = D_09D62534_em75[i * 2];
             break;
         }
     }
-    if (o->timer % step == 0) {
-        if (func_09C3E040(D_09D1A060, &o->from, &o->pos, &hit) == 1) {
+    if (this->unkC2 % step == 0) {
+        if (func_09C3E040(D_09D1A060, &this->unk50, &this->unk40, &hit) == 1) {
             idx = func_088DE060(D_09A4F0D0, *(u8 *)(e + 0x1E8));
             s = 0.7f + 0.2f * func_088526B4(D_089CC438);
             vec_set(&ang, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f, 0.0f);
@@ -264,41 +213,41 @@ void func_09D50CD8_em75(Obj *o) {
             func_09CAE3D0(0x1008, (UnkObj_A_50 *)((char *)get_a(D_09D19760, (u8)idx)), (UnkObj_A_70 *)((char *)get_b(D_09D19760, (u8)idx)), 1, 6, &hit, &ang, &scl,
                           D_09D623F0_em75, D_09D62428_em75);
             s = 0.7f + 0.3f * func_088526B4(D_089CC438);
-            vec_set(&ang, 0.0f, ANG((u32)o->ang), 0.43633234f * func_088526F8(D_089CC438), 0.0f);
+            vec_set(&ang, 0.0f, ANG((u32)this->unk66), 0.43633234f * func_088526F8(D_089CC438), 0.0f);
             vec_set(&scl, s, s, s, 0.0f);
             func_09CAE3D0(0x100C, (UnkObj_A_50 *)((char *)get_a(D_09D19760, (u8)idx)), (UnkObj_A_70 *)((char *)get_b(D_09D19760, (u8)idx)), 2, 0xE, &hit, &ang, &scl,
                           D_09D62448_em75, D_09D624B0_em75);
-            if (sub->state == 0) {
-                sub->state = 1;
-                sub->frame = -6;
+            if (sub->unk4 == 0) {
+                sub->unk4 = 1;
+                sub->unk2 = -6;
             }
         }
     }
-    if (sub->state == 1) {
-        if (sub->frame % 6 == 0 && o->count < 6) {
-            if (func_09C3E040(D_09D1A060, &o->from, &o->pos, &hit) == 1) {
+    if (sub->unk4 == 1) {
+        if (sub->unk2 % 6 == 0 && this->unkC4 < 6) {
+            if (func_09C3E040(D_09D1A060, &this->unk50, &this->unk40, &hit) == 1) {
                 mem = func_08859B44(&D_09C18FD0->unk5000, 0x150, 0x10);
-                n = (Obj *)(mem != 0 ? make(mem) : 0);
+                n = (Unk089BF4C4 *)(mem != 0 ? make(mem) : 0);
                 if (n != 0) {
-                    func_09D4FA60_em75(n, (UnkObj_A *)e, 2, sub->side, 0, 0, 0);
-                    *(u8 *)&n->sub = o->count;
+                    func_09D4FA60_em75(n, (UnkObj_A *)e, 2, *(s8 *)&sub->unk5, 0, 0, 0);
+                    *(u8 *)&n->unkF0 = this->unkC4;
                     vec_copy(&hit, (Vec *)((char *)n + 0x110));
-                    func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &far, &o->pos));
-                    type = o->type;
+                    func_08884C9C(D_08A62D8C, func_088575C0(D_089CC438, &far, &this->unk40));
+                    type = this->unkC;
                     snd = func_08866284((UnkObj_A *)e);
-                    func_09ACB3E0((UnkObj_A *)e, D_09D62528_em75[o->count], D_089AA1C8[*(u8 *)(e + 0x1E8)], snd, type, &hit, 0x11);
+                    func_09ACB3E0((UnkObj_A *)e, D_09D62528_em75[this->unkC4], D_089AA1C8[*(u8 *)(e + 0x1E8)], snd, type, &hit, 0x11);
                 }
             }
-            o->count++;
+            this->unkC4++;
         }
-        sub->frame++;
+        sub->unk2++;
     }
-    vec_copy(&o->from, &o->node->pos);
-    if (sub->anim == *(u16 *)(e + 0x324) && o->timer < 43 && o->b14 != 0) {
+    vec_copy(&this->unk50, &this->unk84->unk20);
+    if (sub->unk0 == *(u16 *)(e + 0x324) && this->unkC2 < 43 && this->unk14 != 0) {
         return;
     }
-    o->b14 = 0;
-    set_pm(o);
+    this->unk14 = 0;
+    set_pm(this);
 }
 
 }

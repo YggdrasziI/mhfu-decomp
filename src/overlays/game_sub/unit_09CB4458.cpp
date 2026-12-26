@@ -262,9 +262,6 @@ extern s32 func_09C556E0_game_sub(UnkObj_A *, s32, s32, Vec *, s32, s32);
 extern void func_09C557E8_game_sub(UnkObj_A *);
 extern f32 func_09CB2150_game_sub(f32);
 extern f32 func_09CB2178_game_sub(f32, f32);
-extern void func_09CB6040_game_sub(Unk089BE0E8 *, Unk089BE0E8_60 *, Mtx *, s16);
-extern void func_09CB61E8_game_sub(Unk089BE0E8 *, Unk089BE0E8_60 *);
-extern void func_09CB62B8_game_sub(Unk089BE0E8 *, Unk089BE0E8_60 *, Mtx *, s16);
 
 void Unk089BE0E8::func_09CB4458_game_sub() {
     f32 fl;
@@ -427,7 +424,7 @@ void Unk089BE0E8::func_09CB4458_game_sub() {
                     case 3:
                     case 4:
                         e->unk44 = 0;
-                        func_09CB6040_game_sub(this, e, &m, i);
+                        this->func_09CB6040_game_sub(e, &m, i);
                         break;
                     }
                     break;
@@ -439,7 +436,7 @@ void Unk089BE0E8::func_09CB4458_game_sub() {
                         break;
                     default:
                         e->unk4 = k;
-                        func_09CB6040_game_sub(this, e, &m, i);
+                        this->func_09CB6040_game_sub(e, &m, i);
                         break;
                     }
                     break;
@@ -451,7 +448,7 @@ void Unk089BE0E8::func_09CB4458_game_sub() {
                 case 5:
                 case 7:
                     e->unk4 = k;
-                    func_09CB6040_game_sub(this, e, &m, i);
+                    this->func_09CB6040_game_sub(e, &m, i);
                     break;
                 }
             }
@@ -470,7 +467,7 @@ void Unk089BE0E8::func_09CB4458_game_sub() {
                     case 2:
                     case 3:
                         e->unk44 = 0;
-                        func_09CB62B8_game_sub(this, e, &m, i);
+                        this->func_09CB62B8_game_sub(e, &m, i);
                         break;
                     }
                     break;
@@ -539,7 +536,7 @@ void Unk089BE0E8::func_09CB4458_game_sub() {
                 }
                 break;
             case 7:
-                func_09CB61E8_game_sub(this, e);
+                this->func_09CB61E8_game_sub(e);
                 break;
             case 8:
                 switch (e->unk4) {

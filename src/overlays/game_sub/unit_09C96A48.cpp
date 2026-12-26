@@ -2,7 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09C96A48_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
+#pragma exceptions off
 
 /* func_09C96A48_game_sub (game_sub.ovl, ULES01213)
  *
@@ -32,32 +33,7 @@ typedef struct Node {
     u32 id;
 } Node;
 
-typedef struct Tgt {
-    char pad0[0x10];
-    Vec pos;
-    u32 id;
-    char pad24[4];
-    u8 b28;
-    u8 b29;
-} Tgt;
-
-typedef struct Sub {
-    Tgt *tgt;
-    char pad4[0xC];
-    Vec pos;
-    char pad20[0x20];
-    s32 ang;
-    char pad44[0xC];
-    s32 a50;
-    s32 cur;
-    char pad58[9];
-    u8 b61;
-} Sub;
-
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    Sub sub;
-} Obj;
+extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Node *func_09C33980_game_sub(Unk09D19760 *p, s32 n);
@@ -193,9 +169,9 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void func_09C96A48_game_sub(Obj *o) {
-    Sub *s;
-    Tgt *t;
+void Unk089BDF08::func_09C96A48_game_sub() {
+    Unk089BDF08_60 *s;
+    Unk09D19760_19030_0 *t;
     s32 n;
     s32 i;
     Node *e;
@@ -204,24 +180,24 @@ void func_09C96A48_game_sub(Obj *o) {
     s32 a;
     s32 st;
 
-    s = &o->sub;
-    t = o->sub.tgt;
+    s = &this->unk60;
+    t = this->unk60.unk0;
     n = D_09D19760_game_sub->unk19030.unk4;
     for (i = 0; i < n; i++) {
         e = func_09C33980_game_sub(D_09D19760_game_sub, i);
-        if ((u8)((e->id & 0xFF000000) >> 24) == 0x16 && e->id == t->id) {
+        if ((u8)((e->id & 0xFF000000) >> 24) == 0x16 && e->id == t->unk20) {
             break;
         }
     }
-    if (i == n || s->tgt->b28 >= 2) {
-        o->base.unk29 = 4;
-        o->base.unk2A = 0;
+    if (i == n || s->unk0->unk28 >= 2) {
+        this->unk29 = 4;
+        this->unk2A = 0;
         return;
     }
-    switch (o->base.unk2A) {
+    switch (this->unk2A) {
     case 0:
-        o->base.unk2A++;
-        o->base.unk38 = 10;
+        this->unk2A++;
+        this->unk38 = 10;
     case 1:
         {
             f32 ox;
@@ -229,20 +205,20 @@ void func_09C96A48_game_sub(Obj *o) {
             f32 sx;
             f32 sz;
 
-            sz = s->pos.z;
-            oz = o->base.unk10.z;
-            sx = s->pos.x;
-            ox = o->base.unk10.x;
+            sz = s->unk10.z;
+            oz = this->unk10.z;
+            sx = s->unk10.x;
+            ox = this->unk10.x;
             v.x = ox - sx;
             v.z = oz - sz;
         }
         v.y = 0.0f;
         v.w = 0.0f;
         vec_normalize(&v);
-        s->ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - 0x4000;
-        s->ang = (u16)s->ang;
-        s->ang = (u16)s->ang;
-        a = (s->ang - s->cur) & 0xFFFF;
+        s->unk40 = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) - 0x4000;
+        s->unk40 = (u16)s->unk40;
+        s->unk40 = (u16)s->unk40;
+        a = (s->unk40 - s->unk54) & 0xFFFF;
         st = 0x800;
         if (a >= 0x8000) {
             d = (u16)-a;
@@ -253,23 +229,25 @@ void func_09C96A48_game_sub(Obj *o) {
             st = d;
         }
         if (a >= 0x8000) {
-            s->cur -= st;
+            s->unk54 -= st;
         } else {
-            s->cur += st;
+            s->unk54 += st;
         }
-        o->base.unk10.x = t->pos.x;
-        o->base.unk10.z = t->pos.z;
-        if (--o->base.unk38 <= 0) {
-            o->base.unk38 = 10;
+        this->unk10.x = t->unk10.x;
+        this->unk10.z = t->unk10.z;
+        if (--this->unk38 <= 0) {
+            this->unk38 = 10;
         }
-        if (t->b29 > 3) {
-            o->base.unk2A++;
-            s->b61 = 1;
+        if (t->unk29 > 3) {
+            this->unk2A++;
+            s->unk61 = 1;
         }
         break;
     case 2:
-        s->a50 = -0x4000;
-        vec_copy(&t->pos, &o->base.unk10);
+        s->unk50 = -0x4000;
+        vec_copy(&t->unk10, &this->unk10);
         break;
     }
+}
+
 }

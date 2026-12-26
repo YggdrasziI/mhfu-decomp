@@ -14,7 +14,6 @@ typedef float f32;
 
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern void func_09B9DA48_game_task(Unk09C18FD0_502C *, UnkObj_A *);
 }
 
 void Unk089BDA18::func_09B9D6B0_game_task(Unk09A652A0 *o, s32 kind) {
@@ -28,7 +27,7 @@ void Unk089BDA18::func_09B9D6B0_game_task(Unk09A652A0 *o, s32 kind) {
     this->unk10 = o;
     this->unk66 = o->unk1F4;
     this->unk18 = o->unk29A;
-    func_09B9DA48_game_task(this, o);
+    this->func_09B9DA48_game_task(o);
     this->unk75 = 0;
     o->unk33D = 0;
     o->unk3F8 = 0;

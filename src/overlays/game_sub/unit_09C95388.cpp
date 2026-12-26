@@ -109,7 +109,7 @@ void Unk089BDF08::func_09C95388_game_sub() {
     Vec v;
 
     s = (Sub *)((char *)this + 0x60);
-    rec = &D_09CD3438_game_sub[this->unkC0];
+    rec = &D_09CD3438_game_sub[this->unk60.unk60];
 
     switch (this->unk2A) {
     case 0:

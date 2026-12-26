@@ -18,8 +18,6 @@ typedef float f32;
 
 extern "C" {
 
-extern void func_09C93EA8_game_sub(Unk09D19760_19030_0 *obj, Vec *out, f32 a, f32 b, f32 g, f32 t);
-
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
     f32 *py = &y;
@@ -135,7 +133,7 @@ void Unk089BDEE0::func_09C93ED0_game_sub() {
             vec_normalize(&b, &b);
             vec_scale(&this->unk70, &b, len / 35.0f);
         }
-        func_09C93EA8_game_sub(this, &this->unk70, this->unk10.y, this->unk80.y, this->unk94, 35.0f);
+        this->func_09C93EA8_game_sub(&this->unk70, this->unk10.y, this->unk80.y, this->unk94, 35.0f);
         break;
     case 1:
         this->unk94 = -1.0f;
@@ -151,7 +149,7 @@ void Unk089BDEE0::func_09C93ED0_game_sub() {
             vec_normalize(&b, &b);
             vec_scale(&this->unk70, &b, len / 27.0f);
         }
-        func_09C93EA8_game_sub(this, &this->unk70, this->unk10.y, this->unk80.y, this->unk94, 27.0f);
+        this->func_09C93EA8_game_sub(&this->unk70, this->unk10.y, this->unk80.y, this->unk94, 27.0f);
         break;
     default:
         this->unk94 = 0.0f;

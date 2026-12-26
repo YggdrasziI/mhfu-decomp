@@ -42,7 +42,6 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
 void func_09CB7DB8_game_sub(Unk09D19760_19030_0 *, s32);
 void func_09CB7E30_game_sub(Unk09D19760_19030_0 *);
-void func_09CB7B40_game_sub(Unk09D19760_19030_0 *, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -318,7 +317,7 @@ void Unk089BE110::func_09CB6B48_game_sub() {
                     vec_copy((Vec *)(f32 *)&this->unk10, &c);
                     b.y = 0.0f;
                     c.y = 0.0f;
-                    if ((s32)(abs_vfpu(vec_dist(&b, &c)) / abs_vfpu(this->unk90)) < 43) {
+                    if ((s32)(abs_vfpu(vec_dist(&b, &c)) / abs_vfpu(this->unk90.x)) < 43) {
                         {
                 u8 col = (u8)((this->unk20 & 0xFF000000) >> 24);
                 func_08883B54(D_08A62D8C, 3, 0x2D, 0, 0x60, col, (Vec *)(f32 *)&this->unk10, 2, 0, 0, 0);
@@ -330,32 +329,32 @@ void Unk089BE110::func_09CB6B48_game_sub() {
             if (abs_vfpu(this->unkA0.x - this->unk10.x) <= 20.0f) {
                 this->unk10.x = this->unkA0.x;
             } else {
-                this->unk10.x += this->unk90;
+                this->unk10.x += this->unk90.x;
             }
             if (abs_vfpu(this->unkA0.z - this->unk10.z) <= 20.0f) {
                 this->unk10.z = this->unkA0.z;
             } else {
-                this->unk10.z += this->unk98;
+                this->unk10.z += this->unk90.z;
             }
             if (abs_vfpu(this->unkA0.y - this->unk10.y) <= 20.0f) {
                 this->unk10.y = this->unkA0.y;
             } else {
-                this->unk10.y += this->unk94;
+                this->unk10.y += this->unk90.y;
             }
             if (this->unk10.x == this->unkA0.x && this->unk10.z == this->unkA0.z && this->unk10.y == this->unkA0.y) {
                 func_09CB7DB8_game_sub((Unk09D19760_19030_0 *)this, 2);
-                this->unk94 = -4.0f;
+                this->unk90.y = -4.0f;
                 this->unk6A = 12;
                 this->unk28++;
             }
             break;
         case 1:
             this->unk6A--;
-            this->unk10.y += this->unk94;
-            if (this->unk94 < -0.1f) {
-                this->unk94 += 0.3f;
+            this->unk10.y += this->unk90.y;
+            if (this->unk90.y < -0.1f) {
+                this->unk90.y += 0.3f;
             } else {
-                this->unk94 = -0.1f;
+                this->unk90.y = -0.1f;
             }
             e = &D_09D1A0E8_game_sub[this->unk60];
             if (e->y > this->unk10.y) {
@@ -391,9 +390,9 @@ void Unk089BE110::func_09CB6B48_game_sub() {
             vec_normalize(&v);
             this->unk6E = (s32)(0.5f + 65536.0f * vec_yaw(&v) / 6.2831855f);
             this->unk6E += 0x4000;
-            this->unk90 = 0.8f;
-            this->unk98 = 0.8f;
-            this->unk94 = 4.0f * this->unk78;
+            this->unk90.x = 0.8f;
+            this->unk90.z = 0.8f;
+            this->unk90.y = 4.0f * this->unk78;
             this->unk7C = 0.3f * this->unk78;
             this->unk80 = 0.0f;
             this->unk6A = 6;
@@ -410,22 +409,22 @@ void Unk089BE110::func_09CB6B48_game_sub() {
             }
         case 1:
             this->unk6A--;
-            this->unk10.y += this->unk94;
-            this->unk10.x += this->unk90 * sin_vfpu(ANG(this->unk6E));
-            this->unk10.z += this->unk98 * cos_vfpu(ANG(this->unk6E));
-            if (this->unk94 > 0.1f) {
-                this->unk94 -= 0.3f * this->unk78;
+            this->unk10.y += this->unk90.y;
+            this->unk10.x += this->unk90.x * sin_vfpu(ANG(this->unk6E));
+            this->unk10.z += this->unk90.z * cos_vfpu(ANG(this->unk6E));
+            if (this->unk90.y > 0.1f) {
+                this->unk90.y -= 0.3f * this->unk78;
             } else {
-                this->unk94 = 0.1f;
+                this->unk90.y = 0.1f;
             }
-            if (this->unk94 < 15.0f) {
-                this->unk94 += this->unk7C;
+            if (this->unk90.y < 15.0f) {
+                this->unk90.y += this->unk7C;
             }
-            if (this->unk98 < 40.0f) {
-                this->unk98 += 0.2f * this->unk78;
+            if (this->unk90.z < 40.0f) {
+                this->unk90.z += 0.2f * this->unk78;
             }
-            if (this->unk90 < 40.0f) {
-                this->unk90 += 0.2f * this->unk78;
+            if (this->unk90.x < 40.0f) {
+                this->unk90.x += 0.2f * this->unk78;
             }
             if (this->unk6A != 0) {
                 break;
@@ -433,19 +432,19 @@ void Unk089BE110::func_09CB6B48_game_sub() {
             func_09CB7DB8_game_sub((Unk09D19760_19030_0 *)this, 1);
             this->unk28++;
         case 2:
-            this->unk10.x += this->unk90 * sin_vfpu(ANG(this->unk6E));
-            this->unk10.z += this->unk98 * cos_vfpu(ANG(this->unk6E));
-            this->unk10.y += this->unk94;
-            if (this->unk94 < 15.0f) {
-                this->unk94 += this->unk7C;
+            this->unk10.x += this->unk90.x * sin_vfpu(ANG(this->unk6E));
+            this->unk10.z += this->unk90.z * cos_vfpu(ANG(this->unk6E));
+            this->unk10.y += this->unk90.y;
+            if (this->unk90.y < 15.0f) {
+                this->unk90.y += this->unk7C;
             }
-            if (this->unk98 < 40.0f) {
-                this->unk98 += 1.5f * this->unk78;
+            if (this->unk90.z < 40.0f) {
+                this->unk90.z += 1.5f * this->unk78;
             }
-            if (this->unk90 < 40.0f) {
-                this->unk90 += 1.5f * this->unk78;
+            if (this->unk90.x < 40.0f) {
+                this->unk90.x += 1.5f * this->unk78;
             }
-            if ((this->unk80 += this->unk94) >= 20.0f) {
+            if ((this->unk80 += this->unk90.y) >= 20.0f) {
                 this->unk24 = 3;
                 this->unk28 = 0;
                 this->unk38 = 0;
@@ -469,7 +468,7 @@ void Unk089BE110::func_09CB6B48_game_sub() {
             this->unk24 = 2;
             vec_copy(&this->unkA0, (Vec *)(f32 *)&this->unk10);
             func_09CB7DB8_game_sub((Unk09D19760_19030_0 *)this, 1);
-            func_09CB7B40_game_sub((Unk09D19760_19030_0 *)this, this->unk78);
+            this->func_09CB7B40_game_sub(this->unk78);
         }
         break;
     case 4:

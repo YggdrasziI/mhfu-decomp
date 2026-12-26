@@ -2,8 +2,9 @@
  *
  * Bounds (hypothesis): one function, func_09CB7B40_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
+#pragma exceptions off
 
 /* unit_09CB7B40: func_09CB7B40_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -20,14 +21,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Obj {
-    Unk09D19760_19030_0 base;
-    char pad60[0xE];
-    u16 dir;
-    char pad70[0x20];
-    Vec vel;
-    Vec pos;
-} Obj;
+extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
@@ -74,24 +68,26 @@ static inline f32 cos_vfpu(f32 x) {
     return r;
 }
 
-void func_09CB7B40_game_sub(Obj *obj, f32 scale) {
+void Unk089BE110::func_09CB7B40_game_sub(f32 scale) {
     u32 ang;
     f32 s;
     f32 c;
 
-    obj->dir = (s32)func_088900C4(D_08A631A0, 1) % 8;
-    vec_set(&obj->pos, obj->base.unk10.x, obj->base.unk10.y + 20.0f, obj->base.unk10.z, 0.0f);
-    ang = (u16)(((obj->dir + 4) & 7) << 13);
+    this->unk6E = (s32)func_088900C4(D_08A631A0, 1) % 8;
+    vec_set(&this->unkA0, this->unk10.x, this->unk10.y + 20.0f, this->unk10.z, 0.0f);
+    ang = (u16)(((this->unk6E + 4) & 7) << 13);
     s = 40.0f * sin_vfpu(6.2831855f * (360.0f * (f32)ang / 65536.0f / 360.0f));
     c = 40.0f * cos_vfpu(6.2831855f * (360.0f * (f32)ang / 65536.0f / 360.0f));
-    obj->base.unk10.y += 20.0f;
-    obj->base.unk10.x += s;
-    obj->base.unk10.z += c;
-    vec_set(&obj->vel, 20.0f * scale, -15.0f * scale, 20.0f * scale, 0.0f);
+    this->unk10.y += 20.0f;
+    this->unk10.x += s;
+    this->unk10.z += c;
+    vec_set(&this->unk90, 20.0f * scale, -15.0f * scale, 20.0f * scale, 0.0f);
     if (s > 0.0f) {
-        obj->vel.x *= -1.0f;
+        this->unk90.x *= -1.0f;
     }
     if (c > 0.0f) {
-        obj->vel.z *= -1.0f;
+        this->unk90.z *= -1.0f;
     }
+}
+
 }
