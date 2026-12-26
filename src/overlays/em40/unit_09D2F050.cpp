@@ -25,9 +25,7 @@ extern s32 D_09D3A338_em40[];
 extern F2 D_09D3A7B0_em40;
 extern f32 D_09D3A7B8_em40;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B67638(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern void func_09B671B8(Unk09C18FD0_502C *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -66,7 +64,7 @@ void Unk089BEB24::func_09D2F050_em40() {
     s32 b;
 
     e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
-    func_09B67638((Unk09C18FD0_502C *)this, 0x20);
+    this->func_09B67638_game_task(0x20);
     func_09B674C0((Unk09C18FD0_502C *)this, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D3A7A8_em40);
     *(s32 *)(o + 0x34) = D_09D3A338_em40[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
@@ -79,7 +77,7 @@ void Unk089BEB24::func_09D2F050_em40() {
             *(u8 *)(o + 0x1C) = 0;
         }
     }
-    func_09B671B8((Unk09C18FD0_502C *)this);
+    this->func_09B671B8_game_task();
     this->vfunc_24();
     set_pmf(o);
 }

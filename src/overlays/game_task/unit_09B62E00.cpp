@@ -4,10 +4,11 @@
  * node. Offsets are raw; bounds are a hypothesis.
  */
 #include "unk_nodes.h"
+#pragma exceptions off
 
 typedef int s32;
 
-extern void func_09B67698_game_task(Unk09C18FD0_502C *);
+extern "C" {
 
 void func_09B62E00_game_task(Unk09C18FD0 *p) {
     char *n;
@@ -16,9 +17,11 @@ void func_09B62E00_game_task(Unk09C18FD0 *p) {
         n = ((char *)p->unk502C);
         if (n != 0) {
             do {
-                func_09B67698_game_task((Unk09C18FD0_502C *)n);
+                ((Unk09C18FD0_502C *)n)->func_09B67698_game_task();
                 n = *(char **)(n + 4);
             } while (n != 0);
         }
     }
+}
+
 }

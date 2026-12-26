@@ -24,10 +24,8 @@ void Unk089BD61C::func_09B88D88_game_task() {
     this->vfunc_28();
 }
 
-extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
-
 void Unk089BD61C::func_09B88D98_game_task() {
-    func_09B672F8_game_task((Unk09C18FD0_502C *)this);
+    this->func_09B672F8_game_task();
 }
 
 }

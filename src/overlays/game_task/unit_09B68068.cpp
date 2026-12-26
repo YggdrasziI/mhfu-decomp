@@ -7,10 +7,14 @@ typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-s32 func_09B68068_game_task(Unk09C18FD0_502C *o, u16 arg1)
+extern "C" {
+
+s32 Unk09C18FD0_502C::func_09B68068_game_task(u16 arg1)
 {
-    if (o->unk88 == 9) {
+    if (this->unk88 == 9) {
         return 0;
     }
     return arg1 % 100 < 40;
+}
+
 }

@@ -54,9 +54,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern s32 D_09BFDD88_game_task[];
 extern char D_09BFDEE8_game_task[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern s32 func_09B68068_game_task(Unk09C18FD0_502C *, u16);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Part *);
 extern void func_09B6C8E8_game_task(Unk09C18FD0_502C *);
 static f32 func_09B6C5C8_game_task(f32);
@@ -423,7 +421,7 @@ void Unk089BD35C::func_09B6CA18_game_task() {
     this->unk89 = 0;
     this->unk8A = 0;
     this->unkC2 = 0;
-    if ((u8)func_09B68068_game_task((Unk09C18FD0_502C *)this, this->unkD0) == 0) {
+    if ((u8)this->func_09B68068_game_task(this->unkD0) == 0) {
         this->unk8B = 0xFE;
         this->unk14 = 0;
         vec_sub(&this->unk40, &this->unk50, &v);
@@ -445,7 +443,7 @@ void Unk089BD35C::func_09B6CA18_game_task() {
         this->unk15 = this->unk68->unk1E6;
         this->unkF = this->unk68->unk1E9;
         this->unk10 = this->unk68;
-        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x1000);
+        this->func_09B67638_game_task(0x1000);
         func_09B674C0_game_task((Unk09C18FD0_502C *)this, this->unk68, 0xC, D_09BFDEE8_game_task);
         this->unk34 = D_09BFDD88_game_task[this->unk26];
         this->unk38 = 0;

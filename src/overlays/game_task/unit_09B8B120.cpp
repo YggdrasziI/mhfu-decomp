@@ -8,8 +8,6 @@
 
 extern "C" {
 
-extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
-
 void Unk089BD6A4::func_09B8B120_game_task() {
     this->vfunc_28();
 }
@@ -23,7 +21,7 @@ void Unk089BD6A4::func_09B8B140_game_task() {
 }
 
 void Unk089BD6A4::func_09B8B150_game_task() {
-    func_09B672F8_game_task((Unk09C18FD0_502C *)this);
+    this->func_09B672F8_game_task();
 }
 
 }

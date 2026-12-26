@@ -4,5 +4,9 @@
  */
 #include "unk_nodes.h"
 
-void func_09B671B0_game_task(Unk09C18FD0_502C *arg0, int arg1) {
+extern "C" {
+
+void Unk09C18FD0_502C::func_09B671B0_game_task(int arg1) {
+}
+
 }

@@ -29,8 +29,6 @@ struct C {
 
 extern "C" {
 
-extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
-
 void Unk089BD4B0::func_09B84648_game_task() {
     switch (this->unk8B) {
     case 1:
@@ -40,7 +38,7 @@ void Unk089BD4B0::func_09B84648_game_task() {
         ((C *)(char *)this)->v50((s32)(char *)this->unk10);
         break;
     }
-    func_09B672F8_game_task((Unk09C18FD0_502C *)(char *)this);
+    this->func_09B672F8_game_task();
 }
 
 }

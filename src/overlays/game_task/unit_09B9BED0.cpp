@@ -13,9 +13,6 @@ extern "C" {
 
 extern char D_09C0B028_game_task[];
 extern s32 D_09C0AFF0_game_task[];
-extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
-extern void func_09B67620_game_task(Unk09C18FD0_502C *, s32, char *);
-extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
 extern F2 D_09C0B030_game_task;
 extern f32 D_09C0B038_game_task;
 extern s32 __ptmf_test(f32 *);
@@ -32,11 +29,11 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
 }
 
 void Unk089BD908::func_09B9BED0_game_task() {
-    func_09B67638_game_task((Unk09C18FD0_502C *)(char *)this, 0x80);
-    func_09B67620_game_task((Unk09C18FD0_502C *)(char *)this, this->unkD, D_09C0B028_game_task);
+    this->func_09B67638_game_task(0x80);
+    this->func_09B67620_game_task(this->unkD, D_09C0B028_game_task);
     this->unk34 = D_09C0AFF0_game_task[this->unk26];
     this->unk38 = 0;
-    func_09B671B8_game_task((Unk09C18FD0_502C *)(char *)this);
+    this->func_09B671B8_game_task();
     set_pmf(this);
 }
 

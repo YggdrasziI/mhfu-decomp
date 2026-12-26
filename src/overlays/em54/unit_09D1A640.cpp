@@ -70,7 +70,6 @@ extern Node *func_09B66C68(Unk09C18FD0 *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern void func_09B671B8(Unk09C18FD0_502C *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -248,7 +247,7 @@ void Unk089BEB90::func_09D1A640_em54() {
         this->unk1A = h1A;
         break;
     }
-    func_09B671B8((Unk09C18FD0_502C *)this);
+    this->func_09B671B8_game_task();
     set_pm(this, &Unk09C18FD0_502C::vfunc_24);
     this->vfunc_24();
 }

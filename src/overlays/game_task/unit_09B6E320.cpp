@@ -20,7 +20,6 @@ extern F2 D_09BFEE48_game_task;
 extern f32 D_09BFEE50_game_task;
 extern s32 __ptmf_test(f32 *);
 extern void func_09B6F780_game_task(Unk09C18FD0_502C *);
-extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
 extern char *func_09B66C68_game_task(Unk09C18FD0 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -61,7 +60,7 @@ static inline void set_owner(char *n, Unk09C18FD0_502C *o) {
 
 void Unk089BD3A0::func_09B6E320_game_task() {
     func_09B6F780_game_task(this);
-    func_09B671B8_game_task((Unk09C18FD0_502C *)(char *)this);
+    this->func_09B671B8_game_task();
     set_E28((char *)this);
     *(char **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
     if (((char *)this->unk84) != 0) {

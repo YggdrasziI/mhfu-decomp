@@ -6,9 +6,13 @@
 typedef int s32;
 typedef unsigned short u16;
 
-s32 func_09B67650_game_task(Unk09C18FD0_502C *o, s32 mask) {
-    s32 ret = o->unkC0 & mask;
+extern "C" {
 
-    o->unkC0 &= (u16)~mask;
+s32 Unk09C18FD0_502C::func_09B67638_game_task(s32 mask) {
+    s32 ret = this->unkC0 & mask;
+
+    this->unkC0 |= (u16)mask;
     return ret;
+}
+
 }

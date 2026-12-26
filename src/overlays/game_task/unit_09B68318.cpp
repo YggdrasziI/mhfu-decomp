@@ -38,10 +38,8 @@ extern s16 func_088DA740(UnkObj_A *, u16, s16);
 extern s32 func_0885F7D4(Unk08A62C54 *, u8 *);
 extern u16 *func_0885F82C(Unk08A62C54 *, s32);
 extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
 extern void func_09B67BF8_game_task(Unk09C18FD0_502C *, u8, u8);
 extern void func_09B69058_game_task(Unk09C18FD0_502C *, UnkObj_A *);
-extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
 
 static inline void vec_xform(Mtx *mtx, Vec *src, Vec *dst) {
     asm {
@@ -126,7 +124,7 @@ void Unk089BD290::func_09B68318_game_task() {
         this->unk40.y += r.y;
         this->unk40.z += r.z;
         this->unkC4 = 4;
-        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x60);
+        this->func_09B67638_game_task(0x60);
         ok = 1;
         break;
     case 0x3E: {
@@ -151,28 +149,28 @@ void Unk089BD290::func_09B68318_game_task() {
         if (func_088D6A54(e, 0x25)) {
             this->unk1E *= 5;
         }
-        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x20);
+        this->func_09B67638_game_task(0x20);
         break;
     case 0x1D:
         if (func_088D6A54(e, 0x16)) {
             this->unk1E *= 5;
         }
-        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x20);
+        this->func_09B67638_game_task(0x20);
         break;
     case 0x60:
     case 0x61:
         if (func_088D6A54(e, 0x26)) {
             this->unk1E *= 5;
         }
-        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x20);
+        this->func_09B67638_game_task(0x20);
         break;
     case 0x3C:
     case 0x3D:
-        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x60);
+        this->func_09B67638_game_task(0x60);
         func_09B67BF8_game_task((Unk09C18FD0_502C *)this, this->unk8A, 1);
         break;
     default:
-        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x60);
+        this->func_09B67638_game_task(0x60);
         ok = 1;
         break;
     }
@@ -268,7 +266,7 @@ void Unk089BD290::func_09B68318_game_task() {
             this->unk1C = 0;
         }
     }
-    func_09B671B8_game_task((Unk09C18FD0_502C *)this);
+    this->func_09B671B8_game_task();
     set_pm(this);
 }
 

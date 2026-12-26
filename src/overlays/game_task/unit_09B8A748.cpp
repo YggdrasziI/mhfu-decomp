@@ -23,7 +23,6 @@ extern s16 D_09C050E0_game_task[];
 extern char D_09C04F78_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09D1A060 *D_09D1A060;
-extern void func_09B67620_game_task(Unk089BD6A4 *, s32, char *);
 extern void func_09B67B98_game_task(Unk089BD6A4 *);
 extern void func_09B67BB8_game_task(Unk089BD6A4 *);
 extern void func_09B8B160_game_task(Unk089BD6A4 *);
@@ -171,7 +170,7 @@ void Unk089BD6A4::func_09B8A748_game_task() {
     case 3:
         if (this->unkC2 < D_09C050E0_game_task[this->unkD]) {
             if (++this->unkC4 >= 15) {
-                func_09B67620_game_task(this, this->unkD + 1, D_09C04F78_game_task);
+                this->func_09B67620_game_task(this->unkD + 1, D_09C04F78_game_task);
                 this->unkC4 = 0;
             }
         }
@@ -183,7 +182,7 @@ void Unk089BD6A4::func_09B8A748_game_task() {
     case 8:
         if (this->unk8A == 0) {
             if (++this->unkC4 >= 20) {
-                func_09B67620_game_task(this, this->unkD + 1, D_09C04F78_game_task);
+                this->func_09B67620_game_task(this->unkD + 1, D_09C04F78_game_task);
                 this->unkC4 = 0;
                 this->unk8A++;
             }

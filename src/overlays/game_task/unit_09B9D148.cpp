@@ -31,9 +31,7 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09A87C78_game_task(UnkObj_A *, u16 *, s16 *);
 extern s8 func_09A882D0_game_task(UnkObj_A *);
-extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
 
 static inline f32 abs_vfpu(f32 x) {
     f32 r;
@@ -67,7 +65,7 @@ void Unk089BD9D4::func_09B9D148_game_task() {
     s32 b;
 
     e = func_088DCEBC(D_09A4F0C4, o->unk15);
-    func_09B67638_game_task(this, 0x820);
+    this->func_09B67638_game_task(0x820);
     o->unk3C = 0;
     o->unk18 = e->unk29A;
     func_09B674C0_game_task(this, e, o->unkD + 1, D_09C0B688_game_task);
@@ -92,7 +90,7 @@ void Unk089BD9D4::func_09B9D148_game_task() {
     case 3:
     case 4:
     case 5:
-        func_09B67638_game_task(this, 0x40);
+        this->func_09B67638_game_task(0x40);
         break;
     }
     o->unk2B &= 0x3F;
@@ -111,7 +109,7 @@ void Unk089BD9D4::func_09B9D148_game_task() {
             o->unk1C = 0;
         }
     }
-    func_09B671B8_game_task(this);
+    this->func_09B671B8_game_task();
     this->vfunc_24();
     set_pmf(o);
 }

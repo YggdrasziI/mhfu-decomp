@@ -7,6 +7,10 @@
 typedef int s32;
 
 /* Its only caller, func_0886E9F4, passes one argument. */
-s32 func_09B68148_game_task(Unk09C18FD0_502C *arg0) {
+extern "C" {
+
+s32 Unk09C18FD0_502C::func_09B68148_game_task() {
     return 0;
+}
+
 }

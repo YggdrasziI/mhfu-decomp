@@ -27,8 +27,6 @@ extern F2 D_09BFE038_game_task;
 extern f32 D_09BFE040_game_task;
 extern s32 __ptmf_test(f32 *);
 extern Part *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
-extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 extern void func_09B6AFE8_game_task(Unk09C18FD0_502C *);
 extern void func_09B6B428_game_task(Unk09C18FD0_502C *);
 extern void func_09B6B528_game_task(Unk09C18FD0_502C *);
@@ -86,10 +84,10 @@ void Unk089BD35C::func_09B6AE68_game_task() {
     if (((Part *)this->unk84) != 0) {
         set_draw(((Part *)this->unk84), this);
     } else {
-        func_09B672F8_game_task((Unk09C18FD0_502C *)this);
+        this->func_09B672F8_game_task();
         return;
     }
-    func_09B671B8_game_task((Unk09C18FD0_502C *)this);
+    this->func_09B671B8_game_task();
     this->vfunc_24();
     set_step(this);
 }

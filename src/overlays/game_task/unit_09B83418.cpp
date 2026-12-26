@@ -30,10 +30,7 @@ extern char D_09C02F80_game_task[];
 extern s16 D_09C02F88_game_task[];
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B671B8_game_task(Unk089BD4B0 *);
-extern void func_09B672F8_game_task(Unk089BD4B0 *);
 extern void func_09B674C0_game_task(Unk089BD4B0 *, UnkObj_A *, s32, char *);
-extern s32 func_09B67638_game_task(Unk089BD4B0 *, s32);
 extern s32 func_09B67BE8_game_task(Unk089BD4B0 *);
 extern void func_09B837B0_game_task(Unk089BD4B0 *);
 extern void func_09B846B8_game_task(Unk089BD4B0 *);
@@ -91,12 +88,12 @@ void Unk089BD4B0::func_09B83418_game_task() {
     default:
         this->unk34 = 0;
         this->unk38 = (int)D_09C02ED0_game_task[this->unkD];
-        func_09B67638_game_task(this, 0x100);
+        this->func_09B67638_game_task(0x100);
         break;
     case 4:
         this->unk34 = (int)D_09C02ED0_game_task[this->unkD];
         this->unk38 = 0;
-        func_09B67638_game_task(this, 0x400);
+        this->func_09B67638_game_task(0x400);
         this->unk90[1] = 0;
         this->unk140 = 0;
         if (this->unk18 == cur_id(D_089CC438)) {
@@ -108,7 +105,7 @@ void Unk089BD4B0::func_09B83418_game_task() {
     case 5:
         this->unk34 = (int)D_09C02ED0_game_task[this->unkD];
         this->unk38 = 0;
-        func_09B67638_game_task(this, 4);
+        this->func_09B67638_game_task(4);
         func_09B846B8_game_task(this);
         this->unkC4 = 0;
         switch (this->unk8A) {
@@ -121,7 +118,7 @@ void Unk089BD4B0::func_09B83418_game_task() {
         this->unk14 = 0;
         this->unk34 = (int)D_09C02ED0_game_task[this->unkD];
         this->unk38 = (int)D_09C02ED0_game_task[0];
-        func_09B67638_game_task(this, 0x100);
+        this->func_09B67638_game_task(0x100);
         break;
     }
     this->unkC2 = 0;
@@ -131,10 +128,10 @@ void Unk089BD4B0::func_09B83418_game_task() {
         vec_copy(&this->unk40, &this->unk84->unk20);
         this->unk84->unk4 &= ~4;
     } else {
-        func_09B672F8_game_task(this);
+        this->func_09B672F8_game_task();
         return;
     }
-    func_09B671B8_game_task(this);
+    this->func_09B671B8_game_task();
     set_pm(this, &Unk09C18FD0_502C::vfunc_24);
 }
 

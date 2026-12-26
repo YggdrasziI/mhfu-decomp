@@ -16,7 +16,6 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
-extern void func_09B671B0(Unk09C18FD0_502C *, s32);
 
 static inline u8 same_area(Unk089CC438 *g, u16 id) {
     return id == g->unk6AF0E;
@@ -33,7 +32,7 @@ void Unk089BF43C::func_09D4CFA8_em75(s32 arg1) {
                 *(s32 *)(((char *)this->unk84) + 4) |= 4;
             }
         }
-        func_09B671B0(this, arg1);
+        this->func_09B671B0_game_task(arg1);
     }
 }
 

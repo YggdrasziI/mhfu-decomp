@@ -17,15 +17,15 @@ extern F2 D_09BFB6F0_game_task;
 extern f32 D_09BFB6F8_game_task;
 extern s32 __ptmf_test(f32 *);
 
-void func_09B67258_game_task(Unk09C18FD0_502C *arg0) {
+void Unk09C18FD0_502C::func_09B67258_game_task() {
     F3 sp14;
 
-    arg0->unk14 = 0;
+    this->unk14 = 0;
     sp14.a = D_09BFB6F0_game_task.a;
     sp14.b = D_09BFB6F0_game_task.b;
     sp14.c = D_09BFB6F8_game_task;
     if (__ptmf_test((f32 *)&sp14) != 0) {
-        arg0->unk78 = *(PMF *)&sp14;
+        this->unk78 = *(PMF *)&sp14;
     }
 }
 

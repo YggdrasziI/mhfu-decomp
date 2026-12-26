@@ -40,8 +40,6 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern s32 D_09C080F0_game_task[];
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, char *);
-extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
-extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 
 static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
@@ -61,7 +59,6 @@ extern s32 D_09C08700_game_task;
 extern char D_09C08738_game_task[];
 extern u8 func_088D6A54(UnkObj_A *, u8);
 extern char *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 
 static inline void set_owner(char *n, Unk09C18FD0_502C *o, PMF pm) {
     if (o != 0 && pm) {
@@ -94,13 +91,13 @@ void Unk089BD7F8::func_09B90BA8_game_task() {
     if (((char *)this->unk84) != 0) {
         set_owner(((char *)this->unk84), this, (PMF)&C::v10);
     } else {
-        func_09B672F8_game_task((Unk09C18FD0_502C *)this);
+        this->func_09B672F8_game_task();
         return;
     }
     if (func_088D6A54((UnkObj_A *)this->unk10, 0x19)) {
         this->unk1E <<= 1;
     }
-    func_09B671B8_game_task((Unk09C18FD0_502C *)this);
+    this->func_09B671B8_game_task();
     set_pm(this, (PMF)&C::v24);
     ((C *)this)->v24();
 }

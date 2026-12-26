@@ -24,8 +24,6 @@ extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Node *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
-extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 extern void func_09B872E0_game_task(Unk09C18FD0_502C *);
 
 static inline void set_owner(Node *n, Unk09C18FD0_502C *o, PMFNode pm) {
@@ -48,11 +46,11 @@ void Unk089BD5D8::func_09B88600_game_task() {
         if (((Node *)this->unk84) != 0) {
             set_owner(((Node *)this->unk84), this, &Unk09C18FD0_502C::vfunc_10);
         } else {
-            func_09B672F8_game_task((Unk09C18FD0_502C *)this);
+            this->func_09B672F8_game_task();
             return;
         }
     }
-    func_09B671B8_game_task((Unk09C18FD0_502C *)this);
+    this->func_09B671B8_game_task();
     set_pm(this, &Unk09C18FD0_502C::vfunc_24);
     this->vfunc_24();
 }

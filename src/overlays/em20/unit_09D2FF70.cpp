@@ -26,9 +26,7 @@ extern s32 D_09D39150_em20[];
 extern F2 D_09D39590_em20;
 extern f32 D_09D39598_em20;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B67638(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern void func_09B671B8(Unk09C18FD0_502C *);
 extern void func_09AB37A8(Unk09C121B0 *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -75,7 +73,7 @@ void Unk089BEA4C::func_09D2FF70_em20() {
     s32 b;
 
     e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
-    func_09B67638((Unk09C18FD0_502C *)this, 0x20);
+    this->func_09B67638_game_task(0x20);
     func_09B674C0((Unk09C18FD0_502C *)this, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D39588_em20);
     *(s32 *)(o + 0x34) = D_09D39150_em20[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
@@ -88,7 +86,7 @@ void Unk089BEA4C::func_09D2FF70_em20() {
             *(u8 *)(o + 0x1C) = 0;
         }
     }
-    func_09B671B8((Unk09C18FD0_502C *)this);
+    this->func_09B671B8_game_task();
     if (*(u8 *)(o + 0xD) == 0x16) {
         vec_copy((Vec *)(o + 0x40), (Vec *)(o + 0xE0));
         *(f32 *)(o + 0xF0) = 2000.0f;

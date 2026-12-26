@@ -5,6 +5,7 @@
 #include "unk_ground.h"
 #include "unk_sound.h"
 #include "unk_game.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -17,13 +18,14 @@ typedef float f32;
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define TO_ANG(r) ((s32)(0.5f + 65536.0f * (r) / 6.2831855f))
 
+extern "C" {
+
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09D1A060 *D_09D1A060;
 
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
-extern s32 func_09B67650_game_task(Unk09C18FD0_502C *, s32);
 extern void func_09B67BB8_game_task(Unk09C18FD0_502C *);
 extern s32 func_09B67BE8_game_task(Unk09C18FD0_502C *);
 extern f32 func_09B84D20_game_task(f32);
@@ -86,7 +88,7 @@ void func_09B84750_game_task(Unk09C18FD0_502C *o) {
         if (o->unkC2 >= 40) {
             o->unk89++;
             o->unk14 = 1;
-            func_09B67650_game_task(o, 0x100);
+            o->func_09B67650_game_task(0x100);
         }
     case 2:
         if (o->unk18 == D_089CC438->unk6AF0E) {
@@ -130,4 +132,6 @@ void func_09B84750_game_task(Unk09C18FD0_502C *o) {
             func_08884748(D_08A62D8C, 1, 0, func_09B67BE8_game_task(o), 0, &o->unk40, 1, 0, 0);
         }
     }
+}
+
 }

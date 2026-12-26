@@ -79,7 +79,6 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09B67338(Unk089BF43C *, UnkObj_A *, s32);
 extern s32 func_09C397D8(Unk09D1A060 *, f32 *, Vec *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
@@ -374,7 +373,7 @@ void Unk089BF43C::func_09D4D7A0_em75() {
                 this->unk40.y += this->unk50.y;
                 this->unk40.y /= 2.0f;
                 if (this->unk153 == 0) {
-                    func_09B67338(this, owner, 4);
+                    this->func_09B67338_game_task(owner, 4);
                     set_shape(this, 3);
                 }
                 this->unk151++;

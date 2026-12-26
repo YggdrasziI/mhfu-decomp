@@ -27,10 +27,6 @@ extern F2 D_09C03860_game_task;
 extern f32 D_09C03868_game_task;
 extern s32 __ptmf_test(f32 *);
 extern Part *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
-extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
-extern void func_09B67620_game_task(Unk09C18FD0_502C *, s32, char *);
-extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
 
 static inline void bind_draw(Part *p, Unk09C18FD0_502C *o, F3 *f) {
     f32 *pf = (f32 *)f;
@@ -67,19 +63,19 @@ void Unk089BD548::func_09B85D78_game_task() {
     this->unkC2 = 0;
     this->unkC4 = 0;
     this->unkF = 0;
-    func_09B67638_game_task((Unk09C18FD0_502C *)this, 0);
-    func_09B67620_game_task((Unk09C18FD0_502C *)this, this->unkD + 1, D_09C03848_game_task);
+    this->func_09B67638_game_task(0);
+    this->func_09B67620_game_task(this->unkD + 1, D_09C03848_game_task);
     this->unk34 = D_09C03810_game_task;
     this->unk38 = 0;
     *(Part **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
     if (((Part *)this->unk84) != 0) {
         set_draw(((Part *)this->unk84), this);
     } else {
-        func_09B672F8_game_task((Unk09C18FD0_502C *)this);
+        this->func_09B672F8_game_task();
         return;
     }
     this->unk1A = 0xFFFF;
-    func_09B671B8_game_task((Unk09C18FD0_502C *)this);
+    this->func_09B671B8_game_task();
     set_step(this);
 }
 

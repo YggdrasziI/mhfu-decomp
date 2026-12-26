@@ -54,10 +54,7 @@ extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern Part *func_09B66C68(Unk09C18FD0 *);
-extern void func_09B67638(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern void func_09B671B8(Unk09C18FD0_502C *);
-extern void func_09B672F8(Unk09C18FD0_502C *);
 extern f32 func_09D1F148_em54(Unk09C18FD0_502C *, u16, u16);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -155,7 +152,7 @@ void Unk089BEC5C::func_09D1E260_em54() {
 
     owner = ((char *)this->unk10);
     sub = (Sub *)((char *)this + 0x100);
-    func_09B67638((Unk09C18FD0_502C *)this, 0x200);
+    this->func_09B67638_game_task(0x200);
     func_09B674C0((Unk09C18FD0_502C *)this, (UnkObj_A *)owner, 1, D_09D37540_em54);
     this->unk34 = D_09D37508_em54[this->unk26];
     this->unk38 = 0;
@@ -230,10 +227,10 @@ void Unk089BEC5C::func_09D1E260_em54() {
         ((Part *)this->unk84)->w10 = 0;
         set_draw(((Part *)this->unk84), this);
     } else {
-        func_09B672F8((Unk09C18FD0_502C *)this);
+        this->func_09B672F8_game_task();
         return;
     }
-    func_09B671B8((Unk09C18FD0_502C *)this);
+    this->func_09B671B8_game_task();
     set_step(this);
 }
 

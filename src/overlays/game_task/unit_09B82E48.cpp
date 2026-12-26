@@ -13,7 +13,6 @@ extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
-extern void func_09B671B0_game_task(Unk09C18FD0_502C *, int);
 
 void Unk089BD4B0::func_09B82E48_game_task(s32 arg1) {
     Unk089BD4B0_104 *p;
@@ -47,7 +46,7 @@ void Unk089BD4B0::func_09B82E48_game_task(s32 arg1) {
             *(s32 *)(((char *)this->unk84) + 4) |= 4;
         }
     }
-    func_09B671B0_game_task((Unk09C18FD0_502C *)this, arg1);
+    this->func_09B671B0_game_task(arg1);
 }
 
 }

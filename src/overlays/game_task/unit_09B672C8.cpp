@@ -25,8 +25,8 @@ void func_09B672E8_game_task(Unk09C18FD0_502C *obj) {
     obj->vfunc_28();
 }
 
-void func_09B672F8_game_task(Unk09C18FD0_502C *arg0) {
-    arg0->unk78 = 0;
+void Unk09C18FD0_502C::func_09B672F8_game_task() {
+    this->unk78 = 0;
 }
 
 }

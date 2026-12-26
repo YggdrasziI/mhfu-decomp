@@ -12,50 +12,48 @@ typedef unsigned char u8;
 extern "C" {
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern void func_09B67338_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32);
-void func_09B67698_game_task(Unk09C18FD0_502C *o);
 }
 
-void func_09B67698_game_task(Unk09C18FD0_502C *o) {
+void Unk09C18FD0_502C::func_09B67698_game_task() {
     Unk088CE05C *owner;
 
-    if (o->unk64 != 0) {
+    if (this->unk64 != 0) {
         return;
     }
-    switch (o->unk14) {
+    switch (this->unk14) {
     case 0:
         break;
     case 1:
-        if (o->unk1C-- != 0) {
+        if (this->unk1C-- != 0) {
             break;
         }
-        o->unk1C = 0;
-        o->unk14++;
+        this->unk1C = 0;
+        this->unk14++;
     case 2:
-        if (o->unk1D == 0) {
-            if (o->unk2F != 0) {
-                owner = func_088DCEBC(D_09A4F0C4, o->unk15);
-                func_09B67338_game_task(o, owner, o->unk2F);
-                if (o->unk1C == 0) {
-                    o->unk14 = 2;
-                    o->unk1D--;
+        if (this->unk1D == 0) {
+            if (this->unk2F != 0) {
+                owner = func_088DCEBC(D_09A4F0C4, this->unk15);
+                this->func_09B67338_game_task(owner, this->unk2F);
+                if (this->unk1C == 0) {
+                    this->unk14 = 2;
+                    this->unk1D--;
                 } else {
-                    o->unk14 = 1;
+                    this->unk14 = 1;
                     break;
                 }
             } else {
-                o->unk14 = 0;
-                o->unk1C = 0;
-                o->unk1D = 0;
+                this->unk14 = 0;
+                this->unk1C = 0;
+                this->unk1D = 0;
                 break;
             }
         } else {
-            o->unk1D--;
+            this->unk1D--;
         }
-        if (o->unk31 != 0 && o->unk31 != 0xFF) {
-            o->unk31--;
-        } else if (o->unk32 != 0) {
-            o->unk32--;
+        if (this->unk31 != 0 && this->unk31 != 0xFF) {
+            this->unk31--;
+        } else if (this->unk32 != 0) {
+            this->unk32--;
         }
         break;
     }

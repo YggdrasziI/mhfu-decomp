@@ -36,7 +36,6 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
-extern void func_09B671B8_game_task(Unk09C18FD0_502C *);
 extern void func_09B9C948_game_task(Unk09C18FD0_502C *);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
@@ -127,7 +126,7 @@ void Unk089BD94C::func_09B9C178_game_task() {
             this->unk1C = 0;
         }
     }
-    func_09B671B8_game_task(this);
+    this->func_09B671B8_game_task();
     set_pmf(this);
 }
 

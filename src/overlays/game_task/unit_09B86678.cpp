@@ -6,13 +6,11 @@
 
 extern "C" {
 
-extern void func_09B672F8_game_task(Unk089BD548 *);
-
 void Unk089BD548::func_09B86678_game_task() {
     if (this->unk8B != 0) {
         this->vfunc_48();
     }
-    func_09B672F8_game_task(this);
+    this->func_09B672F8_game_task();
 }
 
 }

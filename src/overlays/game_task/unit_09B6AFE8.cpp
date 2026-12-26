@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -25,6 +26,8 @@ typedef struct Ent {
     f32 a, b;
 } Ent;
 
+extern "C" {
+
 extern char D_09BFDEE8_game_task[];
 extern s8 D_09BFDEF0_game_task[];
 extern s8 D_09BFDF10_game_task[];
@@ -32,7 +35,6 @@ extern s32 D_09BFDD88_game_task[];
 extern Ent D_09BFE048_game_task[];
 extern Ent D_09BFE060_game_task[];
 extern Ent D_09BFE078_game_task[];
-extern s32 func_09B67638_game_task(Unk09C18FD0_502C *, s32);
 extern void func_09B674C0_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32, char *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern u8 func_088D6A54(UnkObj_A *, u8);
@@ -73,10 +75,10 @@ void func_09B6AFE8_game_task(Unk09C18FD0_502C *o) {
     owner = ((char *)o->unk10);
     switch (o->unkD) {
     case 0x12:
-        func_09B67638_game_task((Unk09C18FD0_502C *)(char *)o, 0x400);
+        o->func_09B67638_game_task(0x400);
         break;
     case 8:
-        func_09B67638_game_task((Unk09C18FD0_502C *)(char *)o, 0x1010);
+        o->func_09B67638_game_task(0x1010);
         break;
     case 6:
     case 0xA:
@@ -85,10 +87,10 @@ void func_09B6AFE8_game_task(Unk09C18FD0_502C *o) {
     case 0xE:
     case 0xF:
     case 0x15:
-        func_09B67638_game_task((Unk09C18FD0_502C *)(char *)o, 0x1000);
+        o->func_09B67638_game_task(0x1000);
         break;
     default:
-        func_09B67638_game_task((Unk09C18FD0_502C *)(char *)o, 0);
+        o->func_09B67638_game_task(0);
         break;
     }
     func_09B674C0_game_task((Unk09C18FD0_502C *)(char *)o, (UnkObj_A *)((char *)o->unk10), D_09BFDEF0_game_task[o->unkD], D_09BFDEE8_game_task);
@@ -143,4 +145,6 @@ void func_09B6AFE8_game_task(Unk09C18FD0_502C *o) {
         o->unk1E <<= 1;
     }
     o->unk8B = 0;
+}
+
 }
