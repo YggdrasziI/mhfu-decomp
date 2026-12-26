@@ -38,7 +38,7 @@ typedef struct F3 { f32 a, b, c; } F3;
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Ent {
-    char *obj;
+    Unk09D19760_19BC0 *obj;
     char pad4[0xC];
     Vec pos;
     char pad20[0x14];
@@ -60,8 +60,8 @@ extern f32 D_09CE9CC8_game_sub;
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 extern s32 __ptmf_test(f32 *);
 
 static inline void vec_xform(Vec *src, Vec *dst, Mtx *m) {
@@ -240,7 +240,7 @@ void Unk089BDD00::func_09C69BF8_game_sub() {
         }
         e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 10, 0);
         if (e->obj != 0) {
-            e->obj[0x20] = i;
+            e->obj->unk20 = i;
             func_09C56DF8_game_sub(e->obj, this);
         }
         e++;

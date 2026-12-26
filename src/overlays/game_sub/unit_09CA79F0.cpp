@@ -59,7 +59,7 @@ struct Obj : VB {
     char pad24[0x1D];
     u8 b41;             /* 0x41 */
     char pad42[2];
-    char *rec;          /* 0x44 */
+    Unk09D19760_19BC0 *rec;          /* 0x44 */
     u32 flags;          /* 0x48 */
     PMF pm;             /* 0x4C */
     char pad58[8];
@@ -87,8 +87,8 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 u16 func_088900C4(Unk08A631A0 *, s32);
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 s32 func_09CA7DE0_game_sub(Obj *, s32, s32, s32, s32, u32, Vec *, s32);
 
 void func_09CA79F0_game_sub(Obj *p) {

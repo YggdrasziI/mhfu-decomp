@@ -121,6 +121,6 @@ void Unk089BDCD8::func_09C693F8_game_sub() {
         func_09C69708_game_sub(this);
         break;
     }
-    vec_copy2(&this->unk10, (Vec *)(this->unk44 + 0x10));
+    vec_copy2(&this->unk10, &this->unk44->unk10);
 }
 }

@@ -51,7 +51,7 @@ struct Obj {
     char pad3A[7];
     u8 b41;             /* 0x41 */
     char pad42[2];
-    char *p44;          /* 0x44 */
+    Unk09D19760_19BC0 *p44;          /* 0x44 */
     u32 flags;          /* 0x48 */
     PMF pm;             /* 0x4C */
     char pad58[0x204 - 0x58];
@@ -61,8 +61,8 @@ struct Obj {
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 void func_09C6DD10_game_sub(Obj *o);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -88,7 +88,7 @@ void func_09C6DB38_game_sub(Obj *o) {
     }
     o->b41 = 1;
     func_09C56DF8_game_sub(o->p44, o);
-    vec_copy(&o->pos, (Vec *)(o->p44 + 0x10));
+    vec_copy(&o->pos, &o->p44->unk10);
     o->pos.y = *(f32 *)(o->owner + 0x2CC);
     func_09C6DD10_game_sub(o);
     {

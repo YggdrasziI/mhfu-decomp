@@ -227,7 +227,7 @@ typedef struct Unk09D19760_19030_0 {
     /* 0x40 */ unsigned char unk40;
     /* 0x41 */ unsigned char unk41;
     char pad42[0x2];
-    /* 0x44 */ char *unk44;
+    /* 0x44 */ Unk09D19760_19BC0 *unk44; /* given by func_09C336F0 */
     /* 0x48 */ int unk48;
 #ifdef __cplusplus
     /* 0x4C */ void (Unk09D19760_19030_0::*unk4C)();

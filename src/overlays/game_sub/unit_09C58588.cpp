@@ -23,13 +23,13 @@ typedef void (C::*PMF)();
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, char *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, char *v);
 
 void func_09C58588_game_sub(char *arg0) {
     s32 i;
     s32 off;
-    char *r;
+    Unk09D19760_19BC0 *r;
 
     if ((u8)!((*(u32 *)(arg0 + 0x48) & 2) != 0) == 0) {
         PMF pm = &C::v7;
@@ -40,7 +40,7 @@ void func_09C58588_game_sub(char *arg0) {
     }
     switch (*(u8 *)(arg0 + 0x24)) {
     case 2:
-        r = *(char **)(arg0 + 0x44) = func_09C336F0_game_sub(D_09D19760_game_sub, 5, 1, 0);
+        r = *(Unk09D19760_19BC0 **)(arg0 + 0x44) = func_09C336F0_game_sub(D_09D19760_game_sub, 5, 1, 0);
         if (r == 0) {
             *(u32 *)(arg0 + 0x48) &= ~0x10;
             PMF pm = &C::v7;
@@ -51,12 +51,12 @@ void func_09C58588_game_sub(char *arg0) {
         }
         *(u8 *)(arg0 + 0x41) = 5;
         for (i = 0, off = 0; i < 5; i++, off += 0x30) {
-            func_09C56DF8_game_sub(*(char **)(arg0 + 0x44) + off, arg0);
-            (*(char **)(arg0 + 0x44) + off)[0x20] = i;
+            func_09C56DF8_game_sub((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 **)(arg0 + 0x44) + off), arg0);
+            ((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 **)(arg0 + 0x44) + off))->unk20 = i;
         }
         break;
     default:
-        r = *(char **)(arg0 + 0x44) = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 1, (*(u32 *)(arg0 + 0x48) & 4) != 0);
+        r = *(Unk09D19760_19BC0 **)(arg0 + 0x44) = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 1, (*(u32 *)(arg0 + 0x48) & 4) != 0);
         if (r == 0) {
             *(u32 *)(arg0 + 0x48) &= ~0x10;
             PMF pm = &C::v7;
@@ -66,7 +66,7 @@ void func_09C58588_game_sub(char *arg0) {
             return;
         }
         *(u8 *)(arg0 + 0x41) = 1;
-        func_09C56DF8_game_sub(*(char **)(arg0 + 0x44), arg0);
+        func_09C56DF8_game_sub(*(Unk09D19760_19BC0 **)(arg0 + 0x44), arg0);
         break;
     }
     ((C *)arg0)->v6();

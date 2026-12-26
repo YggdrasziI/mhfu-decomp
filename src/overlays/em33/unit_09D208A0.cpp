@@ -13,12 +13,12 @@ typedef int s32;
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BEAFC::func_09D208A0_em33() {
-    char *e = this->unk44;
+    Unk09D19760_19BC0 *e = this->unk44;
     if (e != 0) {
-        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e, e + 0x10, 0);
+        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e, &e->unk10, 0);
     }
 }
 

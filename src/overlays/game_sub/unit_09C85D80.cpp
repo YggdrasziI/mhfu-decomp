@@ -56,7 +56,7 @@ typedef struct Ent {
     f32 f10;            /* 0x10 */
     char pad14[0xC];
     Vec v20;            /* 0x20 */
-    char *obj;          /* 0x30 */
+    Unk09D19760_19BC0 *obj;          /* 0x30 */
     s16 h34;            /* 0x34 */
     s16 h36;            /* 0x36 */
     s16 h38;            /* 0x38 */
@@ -98,8 +98,8 @@ extern f32 D_09CEE1B0_game_sub[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Obj *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 extern void func_09C867C0_game_sub(Obj *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -307,7 +307,7 @@ void func_09C85D80_game_sub(Obj *o) {
     for (i = 0; i < n; i++, e++) {
         e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x12, 0);
         if (e->obj != 0) {
-            e->obj[0x20] = i;
+            e->obj->unk20 = i;
             func_09C56DF8_game_sub(e->obj, o);
         }
         switch (o->kind) {

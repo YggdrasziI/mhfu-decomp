@@ -24,14 +24,14 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BE138::func_09CB8808_game_sub() {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
 
     if ((u8)(this->unk4C == pm) == 1) {
         if (this->unk44 != 0) {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(this->unk44), this->unk44 + 0x10, 0);
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(this->unk44), &this->unk44->unk10, 0);
         }
     }
 }

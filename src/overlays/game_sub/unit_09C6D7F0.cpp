@@ -51,7 +51,7 @@ void func_09C6D7F0_game_sub(Unk09D19760_19030_0 *o) {
         func_09AB3AC8(D_09C121B0, (char *)((char *)o + 0x1E0));
     } else {
         o->unk29 = 0;
-        vec_copy(&o->unk10, (Vec *)(o->unk44 + 0x10));
+        vec_copy(&o->unk10, &o->unk44->unk10);
     }
 }
 

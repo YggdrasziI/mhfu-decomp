@@ -37,18 +37,13 @@ struct C {
 };
 typedef void (C::*PMF)();
 
-struct Child {
-    char pad00[0x10];
-    Vec pos;            /* 0x10 */
-};
-
 struct Obj {
     char pad00[0x10];
     Vec pos;            /* 0x10 */
     char pad20[0x21];
     u8 b41;             /* 0x41 */
     char pad42[2];
-    Child *child;       /* 0x44 */
+    Unk09D19760_19BC0 *child;       /* 0x44 */
     u32 flags;          /* 0x48 */
     PMF pm;             /* 0x4C */
 };
@@ -56,8 +51,8 @@ struct Obj {
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern Child *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(Child *p, Obj *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 
 static inline void set_pm_idle(Obj *o) {
     PMF pm = &C::v7;
@@ -82,7 +77,7 @@ void func_09C78C78_game_sub(Obj *o) {
     }
     o->b41 = 1;
     func_09C56DF8_game_sub(o->child, o);
-    vec_copy(&o->pos, &o->child->pos);
+    vec_copy(&o->pos, &o->child->unk10);
     set_pm_run(o);
 }
 

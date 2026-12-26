@@ -28,11 +28,11 @@ typedef void (C::*PMF)();
 extern "C" {
 
 extern Unk09D19760 *D_09D19760;
-extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8(char *p, char *v);
+extern Unk09D19760_19BC0 *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8(Unk09D19760_19BC0 *p, char *v);
 
 void func_09D208D8_em33(char *o) {
-    char *p;
+    Unk09D19760_19BC0 *p;
 
     *(s32 *)(o + 0x80) = *(s32 *)(o + 0x2C);
     *(s32 *)(o + 0x88) = *(s32 *)(o + 0x30);
@@ -42,7 +42,7 @@ void func_09D208D8_em33(char *o) {
     *(s16 *)(o + 0x60) = 0;
     *(s16 *)(o + 0x3A) = 0;
     p = func_09C336F0(D_09D19760, 1, (*(u32 *)(o + 0x20) & 0xFF000000) >> 24, 0);
-    *(char **)(o + 0x44) = p;
+    *(Unk09D19760_19BC0 **)(o + 0x44) = p;
     if (p == 0) {
         *(u32 *)(o + 0x48) &= ~0x10;
         {
@@ -54,7 +54,7 @@ void func_09D208D8_em33(char *o) {
         return;
     } else {
         *(u8 *)(o + 0x41) = 1;
-        func_09C56DF8(*(char **)(o + 0x44), o);
+        func_09C56DF8(*(Unk09D19760_19BC0 **)(o + 0x44), o);
         *(u32 *)(o + 0x48) |= 0x10;
         {
             PMF pm = &C::v6;

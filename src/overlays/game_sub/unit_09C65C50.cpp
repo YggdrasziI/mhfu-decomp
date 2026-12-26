@@ -62,7 +62,7 @@ typedef struct Obj {
     char pad40;
     u8 b41;
     char pad42[2];
-    char *p44;
+    Unk09D19760_19BC0 *p44;
     s32 flags;
     PMF pmf;
     char pad58[8];
@@ -71,7 +71,7 @@ typedef struct Obj {
     struct Sub {
         Mtx mtx;
         char pad40[0x10];
-        char *ents[3];
+        Unk09D19760_19BC0 *ents[3];
     } sub;
 } Obj;
 typedef Obj::Sub Sub;
@@ -140,8 +140,8 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Vec D_09CE91F0_game_sub[];
 extern Vec D_09CE9250_game_sub[];
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 s32 func_09C66BD0_game_sub(Obj *o);
 Mtx *func_08865F68(UnkObj_A *, s32);
 
@@ -149,7 +149,7 @@ void func_09C65C50_game_sub(Obj *o) {
     Sub *s;
     char *owner;
     u8 i;
-    char *e;
+    Unk09D19760_19BC0 *e;
     Vec v;
 
     if (!(bool)(o->flags & 2) == false) {
@@ -175,7 +175,7 @@ void func_09C65C50_game_sub(Obj *o) {
         for (i = 0; i < 3; i++) {
             s->ents[i] = e = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->w20 & 0xFF000000) >> 24, 0);
             if (e) {
-                ((Ent *)e)->b20 = i;
+                e->unk20 = i;
                 func_09C56DF8_game_sub(s->ents[i], o);
             }
         }
@@ -197,7 +197,7 @@ void func_09C65C50_game_sub(Obj *o) {
         for (i = 0; i < 3; i++) {
             s->ents[i] = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->w20 & 0xFF000000) >> 24, 0);
             if (s->ents[i]) {
-                ((Ent *)s->ents[i])->b20 = i;
+                s->ents[i]->unk20 = i;
                 func_09C56DF8_game_sub(s->ents[i], o);
             }
             vec_copy(&D_09CE9250_game_sub[i], &v);
@@ -206,7 +206,7 @@ void func_09C65C50_game_sub(Obj *o) {
                 ang = 6.2831855f * (360.0f * (f32)*(s32 *)(owner + 0x1F4) / 65536.0f / 360.0f);
                 rot_yp(&v, &ang);
             }
-            vec_add((Vec *)(owner + 0x200), &v, &((Ent *)s->ents[i])->pos);
+            vec_add((Vec *)(owner + 0x200), &v, &s->ents[i]->unk10);
         }
         return;
     }

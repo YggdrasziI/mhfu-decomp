@@ -33,7 +33,7 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 struct Ent {
-    char *obj;          /* 0x00 */
+    Unk09D19760_19BC0 *obj;          /* 0x00 */
     char pad04[0xC];
     Vec pos;            /* 0x10 */
     f32 f20;
@@ -63,8 +63,8 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CE6DF0_game_sub[];
 u16 func_088900C4(Unk08A631A0 *, s32);
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 void func_09C5F120_game_sub(Unk09D19760_19030_0 *o, Vec *pos, Vec *v, s32 k);
 
 void Unk089BDC10::func_09C5D138_game_sub() {
@@ -245,7 +245,7 @@ void Unk089BDC10::func_09C5D138_game_sub() {
         }
         e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 4, 0);
         if (e->obj != 0) {
-            e->obj[0x20] = i;
+            e->obj->unk20 = i;
             func_09C56DF8_game_sub(e->obj, this);
         }
         i++;

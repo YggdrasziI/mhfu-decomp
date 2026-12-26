@@ -46,8 +46,8 @@ extern u8 func_09C57070_game_sub(u8);
 extern void func_09B62FD0(Unk09C18FD0 *, Unk089BDE90 *, s32);
 extern void func_09B63338(Unk09C18FD0 *, Unk089BDE90 *, s32);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Unk089BDE90 *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDE90 *v);
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
     asm {
@@ -435,7 +435,7 @@ void Unk089BDE90::func_09C8C990_game_sub() {
         e->unk34 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x14, 0);
         if (e->unk34 != 0) {
             func_09C56DF8_game_sub(e->unk34, this);
-            e->unk34[0x20] = i;
+            e->unk34->unk20 = i;
         }
         if (tbl != 0) {
             e->unk28 = tbl[i];

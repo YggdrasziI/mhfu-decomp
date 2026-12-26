@@ -34,7 +34,7 @@ typedef struct Ent {
     u8 b0;
     u8 b1;
     char pad2[2];
-    char *obj;
+    Unk09D19760_19BC0 *obj;
     s16 h8;
     s16 hA;
     u16 hC;
@@ -60,8 +60,8 @@ extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Obj *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 extern void func_09CB1218_game_sub(Obj *o, Ent *e, u8 i);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -139,8 +139,8 @@ void func_09CB0A00_game_sub(Obj *o) {
                 break;
             }
             func_09C56DF8_game_sub(e->obj, o);
-            e->obj[0x20] = i;
-            vec_copy(&v, (Vec *)(e->obj + 0x10));
+            e->obj->unk20 = i;
+            vec_copy(&v, &e->obj->unk10);
         }
     }
     set_pm(o);

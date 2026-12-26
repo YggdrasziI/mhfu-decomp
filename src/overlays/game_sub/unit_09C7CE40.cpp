@@ -41,8 +41,8 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CEC5F0_game_sub[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Unk089BDDF0 *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDDF0 *v);
 extern void func_08865F24(UnkObj_A *p, Vec *v, s16 k);
 extern void func_09C7EF70_game_sub(Unk089BDDF0 *o, Vec *v);
 
@@ -103,7 +103,7 @@ void Unk089BDDF0::func_09C7CE40_game_sub() {
         e->unk0 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x10, 0);
         if (e->unk0 != 0) {
             func_09C56DF8_game_sub(e->unk0, this);
-            e->unk0[0x20] = i;
+            e->unk0->unk20 = i;
         }
         switch (this->unk24) {
         case 0:

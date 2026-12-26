@@ -45,8 +45,8 @@ extern F2 D_09BB8800_game_task;
 extern f32 D_09BB8808_game_task;
 
 extern s32 __ptmf_test(f32 *);
-extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8(char *p, Unk089BB47C *v);
+extern Unk09D19760_19BC0 *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8(Unk09D19760_19BC0 *p, Unk089BB47C *v);
 
 static inline bool test(Unk089BB47C *o) {
     return (o->unk48 & 2) != 0;

@@ -52,7 +52,7 @@ struct Ent {
     f32 s[3];           /* 0x00 */
     char pad0C[4];
     Vec pos;            /* 0x10 */
-    char *child;        /* 0x20 */
+    Unk09D19760_19BC0 *child;        /* 0x20 */
     u32 w24;            /* 0x24 */
     f32 f28;            /* 0x28 */
     s16 h2C;            /* 0x2C */
@@ -76,8 +76,8 @@ extern s16 D_09CE8EC0_game_sub[];
 extern s16 D_09CE8ED0_game_sub[];
 extern s16 D_09CE8EF0_game_sub[];
 u16 func_088900C4(Unk08A631A0 *, s32);
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 void func_09C648C8_game_sub(Unk09D19760_19030_0 *p, Vec *v);
 void func_09C62EB8_game_sub(Unk09D19760_19030_0 *p);
 
@@ -88,7 +88,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
     Ent *e;
     s32 m;
     char *owner;
-    char *c;
+    Unk09D19760_19BC0 *c;
 
     PMF pm;
 
@@ -136,7 +136,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
             c = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 6, (this->unk48 & 4) != 0);
             e->child = c;
             if (c != 0) {
-                c[0x20] = i;
+                c->unk20 = i;
                 func_09C56DF8_game_sub(e->child, this);
             }
         }
@@ -314,7 +314,7 @@ void Unk089BDC60::func_09C61D58_game_sub() {
         c = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 6, (this->unk48 & 4) != 0);
         e->child = c;
         if (c != 0) {
-            c[0x20] = i;
+            c->unk20 = i;
             func_09C56DF8_game_sub(e->child, this);
         }
     }

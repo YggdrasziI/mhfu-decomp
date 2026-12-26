@@ -33,7 +33,7 @@ typedef void (C::*PMF)();
 typedef struct Ent {
     u8 b0;
     char pad1[3];
-    char *obj;
+    Unk09D19760_19BC0 *obj;
     char pad8[8];
     f32 f10;
     f32 f14;
@@ -72,8 +72,8 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CEEE10_game_sub[];
 
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Obj *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 extern void func_09C890F0_game_sub(Obj *o);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -167,7 +167,7 @@ void func_09C88C98_game_sub(Obj *o) {
         e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x12, 0);
         if (e->obj != 0) {
             func_09C56DF8_game_sub(e->obj, o);
-            e->obj[0x20] = i;
+            e->obj->unk20 = i;
         }
         e->b0 = 1;
         e->f10 = v.x;

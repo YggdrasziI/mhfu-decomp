@@ -46,7 +46,7 @@ void Unk089BDD28::func_09C6B268_game_sub() {
     } else {
         this->unk48 |= 0x10;
         func_08865F24((UnkObj_A *)this->unkC, &this->unk10, 10);
-        vec_copy(&this->unk10, (Vec *)(this->unk44 + 0x10));
+        vec_copy(&this->unk10, &this->unk44->unk10);
     }
 }
 

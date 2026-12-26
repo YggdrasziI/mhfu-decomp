@@ -40,8 +40,8 @@ extern void func_08862DAC(UnkObj_A_50 *, u16, u8);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern f32 func_088526F8(Unk089CC438 *);
 extern f32 func_088526B4(Unk089CC438 *);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Unk089BDEE0 *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDEE0 *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -196,7 +196,7 @@ void Unk089BDEE0::func_09C92B98_game_sub() {
     }
     this->unk9E = 0;
     vec_rot_y(&this->unk70, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
-    *(char **)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x16, 0);
+    this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x16, 0);
     if (this->unk44 == 0) {
         set_pm7(this);
         return;

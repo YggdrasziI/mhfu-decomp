@@ -22,13 +22,6 @@ typedef unsigned char u8;
 typedef float f32;
 
 typedef struct {
-    char pad0[4];
-    s32 w4;
-    char pad8[0x20 - 0x8];
-    u8 b20;
-} Sub;
-
-typedef struct {
     s16 h0;
     s16 h2;
     s16 h4;
@@ -37,7 +30,7 @@ typedef struct {
     s16 hC;
     char padE[0x10 - 0xE];
     f32 f10;
-    Sub *p14;
+    Unk09D19760_19BC0 *p14;
     s32 w18;
     char pad1C[0x30 - 0x1C];
     f32 f30;
@@ -58,8 +51,8 @@ extern Unk08A631A0 *D_08A631A0;
 extern char *func_08865F68(UnkObj_A *, s32);
 extern void func_09CA4EC0_game_sub(Unk09D19760_19030_0 *, Elem *, Elem *, char *, char *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern Sub *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(Sub *p, Obj *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 
 void func_09C9C2E8_game_sub(Obj *o)
 {
@@ -101,8 +94,8 @@ void func_09C9C2E8_game_sub(Obj *o)
         }
         e->p14 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (u32)(o->base.unk20 & 0xFF000000) >> 24, 0);
         if (e->p14 != 0) {
-            e->p14->b20 = i;
-            e->p14->w4 |= 4;
+            e->p14->unk20 = i;
+            e->p14->unk4 |= 4;
             func_09C56DF8_game_sub(e->p14, o);
         }
     }

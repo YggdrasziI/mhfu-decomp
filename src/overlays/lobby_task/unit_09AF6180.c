@@ -14,12 +14,12 @@ typedef struct Obj {
     char pad24[0x41 - 0x24];
     u8 b41;
     char pad42[0x44 - 0x42];
-    char *obj;
+    Unk09D19760_19BC0 *obj;
 } Obj;
 
 extern Unk09D19760 *D_09D19760;
-extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8(char *p, Obj *v);
+extern Unk09D19760_19BC0 *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8(Unk09D19760_19BC0 *p, Obj *v);
 
 u8 func_09AF6180_lobby_task(Obj *o)
 {

@@ -25,15 +25,15 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s32 func_088900C4(Unk08A631A0 *, s32);
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
 void Unk089BDD28::func_09C6B108_game_sub() {
     this->unk38 = 0;
     this->unk29 = (u16)func_088900C4(D_08A631A0, 1);
     this->unk2A = (u16)func_088900C4(D_08A631A0, 1);
     this->unk2B = (u16)func_088900C4(D_08A631A0, 1);
-    *(char **)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, (this->unk48 & 4) != 0);
+    this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, (this->unk48 & 4) != 0);
     if (this->unk44 != 0) {
         this->unk41 = 1;
         func_09C56DF8_game_sub(this->unk44, this);

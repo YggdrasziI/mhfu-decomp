@@ -22,12 +22,12 @@ extern Unk089CC438 *D_089CC438;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_08814048(Unk089CBBE4 *, Unk09A652A0 *);
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BE048::func_09CA8E60_game_sub() {
     char *b;
     char *e;
-    char *p;
+    Unk09D19760_19BC0 *p;
     u8 i;
 
     b = (char *)this + 0x60;
@@ -35,59 +35,59 @@ void Unk089BE048::func_09CA8E60_game_sub() {
     switch (this->unk24) {
     case 0:
         for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
-            p = *(char **)(e + 0x10);
+            p = *(Unk09D19760_19BC0 **)(e + 0x10);
             if (p != 0) {
-                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 0);
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, &p->unk10, 0);
             }
         }
         break;
     case 1:
         for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
-            p = *(char **)(e + 0x10);
-            if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
-                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 0);
+            p = *(Unk09D19760_19BC0 **)(e + 0x10);
+            if (p != 0 && (s32)((p->unk4 & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, &p->unk10, 0);
             }
         }
         break;
     case 2:
         if (this->unk44 != 0) {
-            p = ((char *)this->unkC);
-            if ((s32)(*(u16 *)(p + 0x1E6) == D_089CC438->unk28) == 1) {
-                if ((u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)p) == 0) {
-                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(this->unk44), this->unk44 + 0x10, 0);
+            char *own = (char *)this->unkC;
+            if ((s32)(*(u16 *)(own + 0x1E6) == D_089CC438->unk28) == 1) {
+                if ((u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)own) == 0) {
+                    func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)(this->unk44), &this->unk44->unk10, 0);
                 }
             }
         }
         break;
     case 3:
         for (i = 0; i < 3; i++) {
-            p = *(char **)(b + 0x280 + i * 4);
-            if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
-                func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)p, p + 0x10, 0);
+            p = *(Unk09D19760_19BC0 **)(b + 0x280 + i * 4);
+            if (p != 0 && (s32)((p->unk4 & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)p, &p->unk10, 0);
             }
         }
         break;
     case 4:
         for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
-            p = *(char **)(e + 0x10);
-            if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
-                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 0);
+            p = *(Unk09D19760_19BC0 **)(e + 0x10);
+            if (p != 0 && (s32)((p->unk4 & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, &p->unk10, 0);
             }
         }
         break;
     case 5:
         for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
-            p = *(char **)(e + 0x10);
-            if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
-                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 0);
+            p = *(Unk09D19760_19BC0 **)(e + 0x10);
+            if (p != 0 && (s32)((p->unk4 & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, &p->unk10, 0);
             }
         }
         break;
     case 6:
         for (i = 0; i < *(u8 *)(b + 0x263); i++, e += 0x30) {
-            p = *(char **)(e + 0x10);
-            if (p != 0 && (s32)((*(s32 *)(p + 4) & 4) != 0) == 0) {
-                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 0);
+            p = *(Unk09D19760_19BC0 **)(e + 0x10);
+            if (p != 0 && (s32)((p->unk4 & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, &p->unk10, 0);
             }
         }
         break;

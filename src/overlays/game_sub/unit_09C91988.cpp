@@ -47,8 +47,8 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Unk089BDEB8 *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDEB8 *v);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -237,7 +237,7 @@ void Unk089BDEB8::func_09C91988_game_sub() {
         e->unk20.z = tmp.z;
         e->unk0 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x15, 0);
         if (e->unk0 != 0) {
-            e->unk0[0x20] = i;
+            e->unk0->unk20 = i;
             func_09C56DF8_game_sub(e->unk0, this);
             flag = 0;
             e->unk46 = 1;

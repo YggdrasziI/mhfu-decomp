@@ -9,12 +9,12 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 
 extern Unk09D19760 *D_09D19760;
-extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8(char *p, Unk09D19760_19030_0 *v);
+extern Unk09D19760_19BC0 *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
 u8 func_09AF5210_lobby_task(Unk09D19760_19030_0 *o)
 {
-    *(char **)&o->unk44 = func_09C336F0(D_09D19760, 1, (o->unk20 & 0xFF000000) >> 24, 0);
+    o->unk44 = func_09C336F0(D_09D19760, 1, (o->unk20 & 0xFF000000) >> 24, 0);
     if (o->unk44 == 0) {
         return 0;
     }

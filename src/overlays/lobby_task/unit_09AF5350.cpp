@@ -95,7 +95,7 @@ void Unk089BB0C4::func_09AF5350_lobby_task() {
         func_08852114(D_089CC438, (f32)this->unk38, D_09B0D9A0_lobby_task, &this->unk90);
         break;
     }
-    vec_copy(&this->unk10, (Vec *)(this->unk44 + 0x10));
+    vec_copy(&this->unk10, &this->unk44->unk10);
     switch (this->unk24) {
     case 0:
     case 1:

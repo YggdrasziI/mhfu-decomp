@@ -113,7 +113,7 @@ void Unk089BDFF8::func_09CA7180_game_sub() {
             }
         }
     }
-    vec_copy(&out, (Vec *)(this->unk44 + 0x10));
+    vec_copy(&out, &this->unk44->unk10);
 }
 
 }

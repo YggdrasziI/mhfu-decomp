@@ -54,7 +54,7 @@ struct C {
 typedef void (C::*PMF)();
 
 typedef struct Ent {
-    char *obj;          /* 0x00 */
+    Unk09D19760_19BC0 *obj;          /* 0x00 */
     s16 h4;             /* 0x04 */
     char pad6[0x1A];
     Vec v20;            /* 0x20 */
@@ -101,8 +101,8 @@ extern s16 D_09CED0C0_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Obj *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 extern s32 func_09C85818_game_sub(Obj *);
 extern void func_09C85760_game_sub(Obj *);
 extern void func_09C813C0_game_sub(Obj *);
@@ -658,7 +658,7 @@ void func_09C7F6D8_game_sub(Obj *o) {
         }
         e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x11, 0);
         if (e->obj != 0) {
-            e->obj[0x20] = i;
+            e->obj->unk20 = i;
             func_09C56DF8_game_sub(e->obj, o);
         }
     }

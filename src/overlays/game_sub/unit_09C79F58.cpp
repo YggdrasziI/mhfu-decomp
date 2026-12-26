@@ -35,8 +35,8 @@ extern s16 D_09D1A098_game_sub[];
 extern s16 D_09CEC058_game_sub[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Unk089BDDC8 *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDDC8 *v);
 extern void func_09C7B358_game_sub(Unk089BDDC8 *o);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -73,7 +73,7 @@ void Unk089BDDC8::func_09C79F58_game_sub() {
     for (i = 0; i < n; i++, e++) {
         e->unk0 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0xF, 0);
         if (e->unk0 != 0) {
-            e->unk0[0x20] = i;
+            e->unk0->unk20 = i;
             func_09C56DF8_game_sub(e->unk0, this);
         }
         e->unk3A = i;

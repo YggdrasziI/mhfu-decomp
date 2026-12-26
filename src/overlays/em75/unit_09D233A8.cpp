@@ -14,16 +14,16 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BF314::func_09D233A8_em75() {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     bool r = this->unk4C == pm;
 
     if (r == true) {
-        char *p = this->unk44;
+        Unk09D19760_19BC0 *p = this->unk44;
 
-        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 1);
+        func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, &p->unk10, 1);
     }
 }
 

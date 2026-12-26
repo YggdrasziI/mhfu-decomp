@@ -19,11 +19,11 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
 void Unk089BDCD8::func_09C692D8_game_sub() {
-    *(char **)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, (this->unk48 & 4) != 0);
+    this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, (this->unk48 & 4) != 0);
     if (this->unk44 == 0) {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {

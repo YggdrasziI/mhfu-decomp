@@ -50,8 +50,8 @@ extern void *memset(void *, s32, u32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Unk089BDFA8 *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDFA8 *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -229,7 +229,7 @@ void Unk089BDFA8::func_09C9AAB0_game_sub() {
         }
         e->unk48 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (u8)((this->unk20 & 0xFF000000) >> 24), 0);
         if (e->unk48 != 0) {
-            e->unk48[0x20] = i;
+            e->unk48->unk20 = i;
             func_09C56DF8_game_sub(e->unk48, this);
         }
         e++;

@@ -93,7 +93,7 @@ void Unk089BB0EC::func_09AF6278_lobby_task() {
     }
     vec_scale(&v, &this->unk80, (f32)this->unk38);
     vec_add(&this->unk70, &v, &this->unk10);
-    vec_copy(&this->unk10, (Vec *)(this->unk44 + 0x10));
+    vec_copy(&this->unk10, &this->unk44->unk10);
     if (++this->unk38 > this->unk62 || has_flag8(this) == 1) {
         set_pm1(this);
         this->unk48 &= ~0x10;

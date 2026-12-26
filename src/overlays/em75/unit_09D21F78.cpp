@@ -16,7 +16,7 @@ extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
 extern u8 func_08865BAC(UnkObj_A *);
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BF2C4::func_09D21F78_em75() {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
@@ -24,9 +24,9 @@ void Unk089BF2C4::func_09D21F78_em75() {
 
     if (r == true) {
         if ((u8)func_08865BAC((UnkObj_A *)this->unkC) == 1 && *(u8 *)((char *)this + 0x420) != 0) {
-            char *p = this->unk44;
+            Unk09D19760_19BC0 *p = this->unk44;
 
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, p + 0x10, 1);
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)p, &p->unk10, 1);
         }
     }
 }

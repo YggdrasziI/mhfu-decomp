@@ -72,7 +72,7 @@ void Unk089BB114::func_09AF72D8_lobby_task() {
         func_09AF77E0_lobby_task(this);
         break;
     }
-    vec_copy(&this->unk10, (Vec *)(this->unk44 + 0x10));
+    vec_copy(&this->unk10, &this->unk44->unk10);
     if (this->unk24 != 2) {
         if (++this->unk38 > this->unk62 || has_flag8(this) == 1) {
             set_pm1(this);

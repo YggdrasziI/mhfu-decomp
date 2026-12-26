@@ -16,20 +16,20 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern Unk09D19760 *D_09D19760;
-extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8(char *p, char *v);
+extern Unk09D19760_19BC0 *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8(Unk09D19760_19BC0 *p, char *v);
 
 void func_09D26298_em58(Unk09D19760_19030_0 *o) {
-    char *p;
+    Unk09D19760_19BC0 *p;
 
     *(u8 *)((char *)o + 0x60) = 0;
     o->unk38 = 0;
     *(s16 *)((char *)o + 0x64) = 0;
     *(u16 *)((char *)o + 0x62) = *(u16 *)(((char *)o->unkC) + 0x324);
     p = func_09C336F0(D_09D19760, 1, (o->unk20 & 0xFF000000) >> 24, 0);
-    *(char **)&o->unk44 = p;
+    *(Unk09D19760_19BC0 **)&o->unk44 = p;
     if (p != 0) {
-        *(u8 *)(p + 0x20) = 0;
+        *(u8 *)((char *)p + 0x20) = 0;
         o->unk41 = 1;
         func_09C56DF8(o->unk44, (char *)o);
     } else {

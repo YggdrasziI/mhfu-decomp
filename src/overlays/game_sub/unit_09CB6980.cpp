@@ -39,8 +39,8 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s32 D_09CF80D0_game_sub[];
 u16 func_088900C4(Unk08A631A0 *, s32);
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 void func_09CB7FE0_game_sub(Obj *p);
 
 void func_09CB6980_game_sub(Obj *o) {
@@ -56,9 +56,9 @@ void func_09CB6980_game_sub(Obj *o) {
     } else {
         o->w88 = -1;
     }
-    *(char **)&o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, (o->unk48 & 4) != 0);
+    o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, (o->unk48 & 4) != 0);
     if (o->unk44 != 0) {
-        o->unk44[0x20] = 0;
+        o->unk44->unk20 = 0;
         func_09C56DF8_game_sub(o->unk44, o);
     } else {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;

@@ -43,12 +43,6 @@ typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-typedef struct Child {
-    char pad0[0x10];
-    Vec pos;            /* 0x10 */
-    u8 b20;             /* 0x20 */
-} Child;
-
 typedef struct Rec {
     s8 b0;              /* 0x00 */
     s8 b1;              /* 0x01 */
@@ -57,7 +51,7 @@ typedef struct Rec {
     s16 h6;             /* 0x06 */
     f32 f8;             /* 0x08 */
     char padC[4];
-    Child *child;       /* 0x10 */
+    Unk09D19760_19BC0 *child;       /* 0x10 */
     char pad14[0x28 - 0x14];
     f32 f28;            /* 0x28 */
     char pad2C[4];
@@ -79,7 +73,7 @@ typedef struct Sub {
     u8 a270[3];         /* 0x270 */
     u8 b273;            /* 0x273 */
     s32 w274[3];        /* 0x274 */
-    Child *c280[3];     /* 0x280 */
+    Unk09D19760_19BC0 *c280[3];     /* 0x280 */
 } Sub;
 
 typedef struct Obj : Unk09D19760_19030_0 {
@@ -117,8 +111,8 @@ extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern char *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern Child *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(Child *p, Obj *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 
 static inline void mtx_copy(char *src, Vec *dst) {
     asm {
@@ -257,7 +251,7 @@ void func_09CA9170_game_sub(Obj *o) {
     f32 *rng;
     u8 i;
     u8 j;
-    Child *c;
+    Unk09D19760_19BC0 *c;
 
     if (!((o->unk48 & 2) != 0) == 0) {
         set_pm7(o);
@@ -279,7 +273,7 @@ void func_09CA9170_game_sub(Obj *o) {
         for (i = 0; i < s->n; i++, r++) {
             r->child = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0);
             if (r->child != 0) {
-                r->child->b20 = i;
+                r->child->unk20 = i;
                 func_09C56DF8_game_sub(r->child, o);
             }
         }
@@ -382,9 +376,9 @@ void func_09CA9170_game_sub(Obj *o) {
             }
             r->child = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0);
             if (r->child != 0) {
-                r->child->b20 = i;
+                r->child->unk20 = i;
                 func_09C56DF8_game_sub(r->child, o);
-                vec_add(&vC0, &o->unk10, &r->child->pos);
+                vec_add(&vC0, &o->unk10, &r->child->unk10);
             }
         }
         break;
@@ -394,10 +388,10 @@ void func_09CA9170_game_sub(Obj *o) {
         o->unk10.z = s->m[3].z;
         s->b260 = -5;
         s->b261 = 10;
-        *(Child **)&o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0);
-        if (((Child *)o->unk44) != 0) {
+        o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0);
+        if (o->unk44 != 0) {
             o->unk41 = 1;
-            func_09C56DF8_game_sub(((Child *)o->unk44), o);
+            func_09C56DF8_game_sub(o->unk44, o);
         }
         break;
     case 3:
@@ -415,15 +409,15 @@ void func_09CA9170_game_sub(Obj *o) {
             s->w274[j] = 0;
             s->c280[j] = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0);
             if (s->c280[j] != 0) {
-                s->c280[j]->b20 = j;
+                s->c280[j]->unk20 = j;
                 func_09C56DF8_game_sub(s->c280[j], o);
                 vec_set(&vC0, 35.71428680419922f, 5.714285850524902f, 68.57142639160156f, 0.0f);
                 vec_xform(s->m, &vC0, &vC0);
                 c = s->c280[j];
-                c->pos.x = s->m[3].x;
-                c->pos.y = s->m[3].y;
-                c->pos.z = s->m[3].z;
-                vec_add_to(&s->c280[j]->pos, &vC0);
+                c->unk10.x = s->m[3].x;
+                c->unk10.y = s->m[3].y;
+                c->unk10.z = s->m[3].z;
+                vec_add_to(&s->c280[j]->unk10, &vC0);
             }
         }
         break;
@@ -434,7 +428,7 @@ void func_09CA9170_game_sub(Obj *o) {
             r->f8 = D_09CF6400_game_sub[0];
             r->child = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0);
             if (r->child != 0) {
-                r->child->b20 = j;
+                r->child->unk20 = j;
                 func_09C56DF8_game_sub(r->child, o);
                 switch (j) {
                 case 0:
@@ -462,7 +456,7 @@ void func_09CA9170_game_sub(Obj *o) {
                 o->unk10.x = s->m[3].x;
                 o->unk10.y = s->m[3].y;
                 o->unk10.z = s->m[3].z;
-                vec_add(&vC0, &o->unk10, &r->child->pos);
+                vec_add(&vC0, &o->unk10, &r->child->unk10);
             }
         }
         break;
@@ -502,14 +496,14 @@ void func_09CA9170_game_sub(Obj *o) {
             r->b1 = 0;
             r->child = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0);
             if (r->child != 0) {
-                r->child->b20 = j;
+                r->child->unk20 = j;
                 func_09C56DF8_game_sub(r->child, o);
                 mtx_copy(func_08865F68((UnkObj_A *)o->unkC, 0x1F), s->m);
                 vec_xform(s->m, &vC0, &vC0);
                 o->unk10.x = s->m[3].x;
                 o->unk10.y = s->m[3].y;
                 o->unk10.z = s->m[3].z;
-                vec_add(&vC0, &o->unk10, &r->child->pos);
+                vec_add(&vC0, &o->unk10, &r->child->unk10);
             }
         }
         break;
@@ -520,7 +514,7 @@ void func_09CA9170_game_sub(Obj *o) {
             r->f8 = D_09CF6768_game_sub[0];
             r->child = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, 0);
             if (r->child != 0) {
-                r->child->b20 = j;
+                r->child->unk20 = j;
                 func_09C56DF8_game_sub(r->child, o);
                 r->h6 = func_088900C4(D_08A631A0, 1);
                 r->h4 = (s32)(0.5f + 65536.0f * ((f32)(s16)(s32)(15.0f * func_088526F8(D_089CC438)) / 15.0f) / 360.0f) & 0xFFFF;
@@ -536,7 +530,7 @@ void func_09CA9170_game_sub(Obj *o) {
                 o->unk10.x = s->m[3].x;
                 o->unk10.y = s->m[3].y;
                 o->unk10.z = s->m[3].z;
-                vec_add(&vC0, &o->unk10, &r->child->pos);
+                vec_add(&vC0, &o->unk10, &r->child->unk10);
             }
         }
         break;

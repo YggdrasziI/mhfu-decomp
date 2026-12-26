@@ -54,9 +54,9 @@ typedef void (C::*PMF)();
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CE7098_game_sub[];
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 s16 func_09C57000_game_sub(void *arg0, char *arg1);
-void func_09C56DF8_game_sub(char *p, char *v);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, char *v);
 void func_09C60B50_game_sub(char *p, Vec *v, s16 i);
 void func_09C60728_game_sub(char *p, Mtx *m, s16 i);
 
@@ -74,7 +74,7 @@ void func_09C600B8_game_sub(char *arg0) {
     *(u8 *)(arg0 + 0x29) = 0;
     *(s16 *)(arg0 + 0x60) = func_09C57000_game_sub(arg0, owner);
     n = D_09CE7098_game_sub[*(u8 *)(arg0 + 0x24)];
-    if ((*(char **)(arg0 + 0x44) = func_09C336F0_game_sub(D_09D19760_game_sub, n, 5, (*(u32 *)(arg0 + 0x48) & 4) != 0)) == 0) {
+    if ((*(Unk09D19760_19BC0 **)(arg0 + 0x44) = func_09C336F0_game_sub(D_09D19760_game_sub, n, 5, (*(u32 *)(arg0 + 0x48) & 4) != 0)) == 0) {
         *(u32 *)(arg0 + 0x48) &= ~0x10;
         PMF pm = &C::v7;
         if (pm) {
@@ -85,8 +85,8 @@ void func_09C600B8_game_sub(char *arg0) {
     *(u8 *)(arg0 + 0x41) = n;
     for (i = 0; i < n; i++) {
         off = i * 0x30;
-        func_09C56DF8_game_sub(*(char **)(arg0 + 0x44) + off, arg0);
-        (*(char **)(arg0 + 0x44) + off)[0x20] = i;
+        func_09C56DF8_game_sub((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 **)(arg0 + 0x44) + off), arg0);
+        ((Unk09D19760_19BC0 *)((char *)*(Unk09D19760_19BC0 **)(arg0 + 0x44) + off))->unk20 = i;
         func_09C60B50_game_sub(arg0, &v, i);
         func_09C60728_game_sub(arg0, &m, i);
         vec_xform(&m, &v, &v);

@@ -16,20 +16,20 @@ typedef signed int s32;
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
-extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, Vec *, s32);
 
 void Unk089BDC38::func_09C60028_game_sub() {
     s32 i;
     s32 off;
-    char *e;
+    Unk09D19760_19BC0 *e;
 
     i = 0;
     if (this->unk41 > 0) {
         off = 0;
         do {
-            e = this->unk44 + off;
-            if ((s32)((*(s32 *)(e + 4) & 4) != 0) != 1) {
-                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e, e + 0x10, 0);
+            e = (Unk09D19760_19BC0 *)((char *)this->unk44 + off);
+            if ((s32)((e->unk4 & 4) != 0) != 1) {
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e, &e->unk10, 0);
             }
             i++;
             off += 0x30;

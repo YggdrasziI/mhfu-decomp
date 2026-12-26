@@ -25,8 +25,8 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760_game_sub;
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
 void Unk089BDFF8::func_09CA7038_game_sub() {
     this->unk29 = 0;
@@ -35,9 +35,9 @@ void Unk089BDFF8::func_09CA7038_game_sub() {
     this->unk38 = 0;
     this->unk3A = 0;
     this->unk40 = 0;
-    *(char **)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, (this->unk48 & 4) != 0);
+    this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, (this->unk48 & 4) != 0);
     if (this->unk44 != 0) {
-        this->unk44[0x20] = 0;
+        this->unk44->unk20 = 0;
         func_09C56DF8_game_sub(this->unk44, this);
         D_09A4F060->unkA2C8 = 1;
     } else {

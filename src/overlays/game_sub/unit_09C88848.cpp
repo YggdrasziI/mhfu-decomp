@@ -38,7 +38,7 @@ typedef struct Obj {
     char pad3C[5];
     u8 b41;
     char pad42[2];
-    char *obj;
+    Unk09D19760_19BC0 *obj;
     u32 flags;
     PMF pm4C;
     char pad58[0x58];
@@ -52,8 +52,8 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Obj *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -76,7 +76,7 @@ void func_09C88848_game_sub(Obj *o) {
     }
     o->b41 = 1;
     func_09C56DF8_game_sub(o->obj, o);
-    vec_copy(&o->pos, (Vec *)(o->obj + 0x10));
+    vec_copy(&o->pos, &o->obj->unk10);
     {
         PMF pm = &C::func_09C88A10_game_sub;
         if (pm) {

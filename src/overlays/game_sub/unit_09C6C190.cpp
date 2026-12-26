@@ -51,7 +51,7 @@ struct Obj {
     char pad40;
     u8 b41;             /* 0x41 */
     char pad42[2];
-    char *p44;          /* 0x44 */
+    Unk09D19760_19BC0 *p44;          /* 0x44 */
     u32 flags;          /* 0x48 */
     PMF pm;             /* 0x4C */
     char pad58[0x204 - 0x58];
@@ -62,8 +62,8 @@ struct Obj {
 extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 void func_08865F24(UnkObj_A *, Vec *, s16);
-char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(char *p, Obj *v);
+Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 void func_09C6C388_game_sub(Obj *o);
 
 void func_09C6C190_game_sub(Obj *o) {

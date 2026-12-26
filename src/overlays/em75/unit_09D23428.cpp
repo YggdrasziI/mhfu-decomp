@@ -27,8 +27,8 @@ extern Vec D_09D53E50_em75;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_088526B4(Unk089CC438 *);
-extern char *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8(char *p, Unk089BF314 *v);
+extern Unk09D19760_19BC0 *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8(Unk09D19760_19BC0 *p, Unk089BF314 *v);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -63,9 +63,9 @@ void Unk089BF314::func_09D23428_em75() {
         this->unk74 = 2.6f;
         this->unk6C = ANG(func_088900C4(D_08A631A0, 1));
         this->unk70 = 1.0f + 0.4f * func_088526B4(D_089CC438);
-        *(char **)&this->unk44 = func_09C336F0(D_09D19760, 1, (this->unk20 & 0xFF000000) >> 24, 0);
+        this->unk44 = func_09C336F0(D_09D19760, 1, (this->unk20 & 0xFF000000) >> 24, 0);
         if (this->unk44 != 0) {
-            this->unk44[0x20] = 0;
+            this->unk44->unk20 = 0;
             this->unk41 = 1;
             func_09C56DF8(this->unk44, this);
         } else {

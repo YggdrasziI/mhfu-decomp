@@ -28,13 +28,13 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u16 func_088900C4(Unk08A631A0 *p, s32 n);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
 void func_09C97440_game_sub(Unk09D19760_19030_0 *o) {
     s16 i;
     s32 off;
-    char **slot;
+    Unk09D19760_19BC0 **slot;
 
     o->unk29 = 0;
     o->unk2A = 0;
@@ -64,10 +64,10 @@ void func_09C97440_game_sub(Unk09D19760_19030_0 *o) {
     o->unk38 = 0;
     o->unk3A = func_088900C4(D_08A631A0, 1);
     for (i = 0, off = 0; i < 5; i++, off += 4) {
-        char *c;
-        slot = (char **)((char *)o + off + 0x78);
+        Unk09D19760_19BC0 *c;
+        slot = (Unk09D19760_19BC0 **)((char *)o + off + 0x78);
         if ((*slot = c = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x18, 1)) != 0) {
-            c[0x20] = i;
+            c->unk20 = i;
             func_09C56DF8_game_sub(*slot, o);
         }
     }

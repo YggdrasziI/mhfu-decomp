@@ -63,7 +63,7 @@ typedef struct Ent {
     char pad20[0x10];
     Vec pos;            /* 0x30 */
     char pad40[0x10];
-    char *obj;          /* 0x50 */
+    Unk09D19760_19BC0 *obj;          /* 0x50 */
     char pad54[0xC];
 } Ent;
 
@@ -124,8 +124,8 @@ extern Mtx *func_08865F68(Owner *, s32);
 extern void func_08865F24(Owner *, Vec *, s16);
 extern s32 func_08866284(Owner *);
 extern void func_09ACB3E0(Owner *, s32, s32, s32, u8, Vec *, s32);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Obj *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
 extern void func_09CA6018_game_sub(Obj *);
 extern void func_09CA67C8_game_sub(Obj *, Vec *);
 extern void func_09CA68E8_game_sub(Obj *, s16, s16, s16 *);
@@ -1044,8 +1044,8 @@ void func_09C9C4A0_game_sub(Obj *o) {
         }
         e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->w20 & 0xFF000000) >> 24, 0);
         if (e->obj != 0) {
-            e->obj[0x20] = i;
-            *(u32 *)(e->obj + 4) |= 4;
+            e->obj->unk20 = i;
+            e->obj->unk4 |= 4;
             func_09C56DF8_game_sub(e->obj, o);
         }
     }

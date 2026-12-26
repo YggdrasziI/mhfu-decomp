@@ -26,7 +26,7 @@ typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 typedef struct Rec {
-    char *p0;
+    Unk09D19760_19BC0 *p0;
     char pad04[0xC];
     f32 f10, f14, f18;
     char pad1C[0x4];
@@ -69,8 +69,8 @@ extern s16 D_09CF3348_game_sub[];
 extern s16 D_09CF2AC8_game_sub[];
 extern u16 func_088900C4(Unk08A631A0 *p, s32 n);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
-extern char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-extern void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
+extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
+extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
 
 void Unk089BDF58::func_09C98900_game_sub() {
     Vec off;
@@ -252,7 +252,7 @@ void Unk089BDF58::func_09C98900_game_sub() {
         }
         r->p0 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 0x19, 0);
         if (r->p0 != 0) {
-            r->p0[0x20] = i;
+            r->p0->unk20 = i;
             func_09C56DF8_game_sub(r->p0, this);
         }
     }
