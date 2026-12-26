@@ -12,7 +12,7 @@
  * constants take their saved registers in the original order.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 #pragma opt_propagation off
 
@@ -20,7 +20,6 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
@@ -58,34 +57,34 @@ u16 func_088900C4(Unk08A631A0 *, s32);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
-void func_09CB9B38_game_sub(Unk09D19760_19030_0 *p) {
+void Unk089BE188::func_09CB9B38_game_sub() {
     Ent *e;
     s32 n;
     s16 i;
     f32 k;
 
     k = 70.0f;
-    p->unk38 = 0;
-    e = (Ent *)((char *)p + 0x60);
+    this->unk38 = 0;
+    e = (Ent *)((char *)this + 0x60);
     n = 10;
     i = 0;
     do {
-        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (p->unk20 & 0xFF000000) >> 24, 0);
+        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);
         if (e->obj != 0) {
             e->obj[0x20] = i;
-            func_09C56DF8_game_sub(e->obj, p);
+            func_09C56DF8_game_sub(e->obj, this);
             e->h34 = func_088900C4(D_08A631A0, 1) % 3;
             e->h36 = 0;
-            vec_copy((Vec *)p->unk10, &e->pos);
-            e->f30 = p->unk3C * (1.5f * (1.0f + 0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF)));
+            vec_copy((Vec *)this->unk10, &e->pos);
+            e->f30 = this->unk3C * (1.5f * (1.0f + 0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF)));
             if (i < n / 2) {
-                e->f10 = 40.0f * p->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
-                e->f14 = p->unk3C * (100.0f + k * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / e->f30;
-                e->f18 = 40.0f * p->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
+                e->f10 = 40.0f * this->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
+                e->f14 = this->unk3C * (100.0f + k * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / e->f30;
+                e->f18 = 40.0f * this->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
             } else {
-                e->f10 = 80.0f * p->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
-                e->f14 = p->unk3C * (100.0f + k * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / e->f30;
-                e->f18 = 80.0f * p->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
+                e->f10 = 80.0f * this->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
+                e->f14 = this->unk3C * (100.0f + k * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF))) / e->f30;
+                e->f18 = 80.0f * this->unk3C * (0.001f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200));
             }
             e->h38 = func_088900C4(D_08A631A0, 1);
             e->h3A = func_088900C4(D_08A631A0, 1);
@@ -98,8 +97,9 @@ void func_09CB9B38_game_sub(Unk09D19760_19030_0 *p) {
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            p->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }
+
 }

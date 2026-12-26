@@ -9,14 +9,13 @@
  * placeholders.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
@@ -47,20 +46,20 @@ u16 func_088900C4(Unk08A631A0 *, s32);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
-void func_09C57528_game_sub(Unk09D19760_19030_0 *p) {
+void Unk089BDB70::func_09C57528_game_sub() {
     Ent *e;
     s32 i;
 
-    p->unk29 = 0;
-    p->unk38 = 0;
-    for (e = (Ent *)((char *)p + 0x60), i = 0; i < 9; i++, e++) {
-        e->pos[0] = p->unk10[0];
-        e->pos[1] = p->unk10[1];
-        e->pos[2] = p->unk10[2];
+    this->unk29 = 0;
+    this->unk38 = 0;
+    for (e = (Ent *)((char *)this + 0x60), i = 0; i < 9; i++, e++) {
+        e->pos[0] = this->unk10[0];
+        e->pos[1] = this->unk10[1];
+        e->pos[2] = this->unk10[2];
         e->r[0] = func_088900C4(D_08A631A0, 1);
         e->r[1] = func_088900C4(D_08A631A0, 1);
         e->r[2] = func_088900C4(D_08A631A0, 1);
-        switch (p->unk24) {
+        switch (this->unk24) {
         case 0:
             e->x = 2.0f * (3.0f + 0.3f * (f32)(func_088900C4(D_08A631A0, 1) % 10));
             e->y = 2.0f * (5.0f + 0.4f * (f32)(func_088900C4(D_08A631A0, 1) % 10));
@@ -90,17 +89,18 @@ void func_09C57528_game_sub(Unk09D19760_19030_0 *p) {
         e->w38 = 0;
         e->f34 = 2.0f * (-1.0f * (e->y / 15.0f));
         e->h50 = func_088900C4(D_08A631A0, 1) % 5;
-        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (p->unk20 & 0xFF000000) >> 24, 0);
+        e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, 0);
         if (e->obj != 0) {
             e->obj[0x20] = i;
-            func_09C56DF8_game_sub(e->obj, p);
+            func_09C56DF8_game_sub(e->obj, this);
         }
     }
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            p->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }
+
 }

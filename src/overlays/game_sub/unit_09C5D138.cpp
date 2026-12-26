@@ -5,7 +5,7 @@
  * virtual member at 0x09CE6EA8.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 /* func_09C5D138_game_sub, overlay game_sub.ovl (ULES01213)
  * Initialises the D_09CE6DF0_game_sub[mode] 0x60-byte entries at +0x60
@@ -69,7 +69,7 @@ char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 void func_09C5F120_game_sub(Unk09D19760_19030_0 *o, Vec *pos, Vec *v, s32 k);
 
-void func_09C5D138_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BDC10::func_09C5D138_game_sub() {
     char *owner;
     Ent *e;
     s16 n;
@@ -77,24 +77,24 @@ void func_09C5D138_game_sub(Unk09D19760_19030_0 *o) {
     f32 f;
     Vec v;
 
-    owner = ((char *)o->unkC);
-    o->unk29 = 0;
-    o->unk2A = 0;
-    o->unk38 = 0;
-    n = D_09CE6DF0_game_sub[o->unk24];
-    e = (Ent *)((char *)o + 0x60);
-    switch (o->unk24) {
+    owner = ((char *)this->unkC);
+    this->unk29 = 0;
+    this->unk2A = 0;
+    this->unk38 = 0;
+    n = D_09CE6DF0_game_sub[this->unk24];
+    e = (Ent *)((char *)this + 0x60);
+    switch (this->unk24) {
     case 4:
         v.x = 0.0f;
         v.y = -25.0f;
         v.z = 100.0f;
-        func_09C5F120_game_sub(o, (Vec *)o->unk10, &v, 0x22);
+        func_09C5F120_game_sub(this, (Vec *)this->unk10, &v, 0x22);
         break;
     case 9:
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 80.0f;
-        func_09C5F120_game_sub(o, (Vec *)o->unk10, &v, 0x22);
+        func_09C5F120_game_sub(this, (Vec *)this->unk10, &v, 0x22);
         break;
     }
     i = 0;
@@ -104,8 +104,8 @@ void func_09C5D138_game_sub(Unk09D19760_19030_0 *o) {
         e->f20 = 1.0f;
         e->f24 = 1.0f;
         e->f28 = 1.0f;
-        e->f4C = o->unk3C;
-        switch (o->unk24) {
+        e->f4C = this->unk3C;
+        switch (this->unk24) {
         case 0:
         case 10:
         case 11:
@@ -130,16 +130,16 @@ void func_09C5D138_game_sub(Unk09D19760_19030_0 *o) {
         case 1:
             e->h48 = func_088900C4(D_08A631A0, 1);
             e->b50 = 1;
-            vec_copy((Vec *)o->unk10, &e->pos);
+            vec_copy((Vec *)this->unk10, &e->pos);
             break;
         case 2:
             e->h42 = -2 - i * 2;
             e->h48 = func_088900C4(D_08A631A0, 1);
             e->b50 = 1;
-            e->pos.x = o->unk10[0] + 0.010000000707805157f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-            e->pos.y = o->unk10[1] + 0.010000000707805157f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-            e->pos.z = o->unk10[2] + 0.010000000707805157f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
-            vec_copy((Vec *)o->unk10, &e->pos);
+            e->pos.x = this->unk10[0] + 0.010000000707805157f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+            e->pos.y = this->unk10[1] + 0.010000000707805157f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+            e->pos.z = this->unk10[2] + 0.010000000707805157f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
+            vec_copy((Vec *)this->unk10, &e->pos);
             e->f4C *= 1.2f - 0.2f * (f32)i;
             e->b53 = (func_088900C4(D_08A631A0, 1) & 0x1F) + 0x4B;
             break;
@@ -180,7 +180,7 @@ void func_09C5D138_game_sub(Unk09D19760_19030_0 *o) {
                 break;
             }
             e->b50 = 1;
-            vec_copy((Vec *)o->unk10, &e->pos);
+            vec_copy((Vec *)this->unk10, &e->pos);
             e->f4C *= 2.0f;
             break;
         case 5:
@@ -192,17 +192,17 @@ void func_09C5D138_game_sub(Unk09D19760_19030_0 *o) {
             }
             e->h48 = func_088900C4(D_08A631A0, 1);
             e->b50 = 1;
-            vec_copy((Vec *)o->unk10, &e->pos);
+            vec_copy((Vec *)this->unk10, &e->pos);
             break;
         case 6:
             e->h42 = -i * 3;
             e->h48 = func_088900C4(D_08A631A0, 1);
             e->b50 = 1;
-            vec_copy((Vec *)o->unk10, &e->pos);
+            vec_copy((Vec *)this->unk10, &e->pos);
             break;
         case 7:
             e->h42 = -4;
-            vec_copy((Vec *)o->unk10, &e->pos);
+            vec_copy((Vec *)this->unk10, &e->pos);
             switch (e->h40) {
             case 0:
                 e->h48 = func_088900C4(D_08A631A0, 1);
@@ -238,7 +238,7 @@ void func_09C5D138_game_sub(Unk09D19760_19030_0 *o) {
             e->f30 = 0.0f;
             e->f34 = 0.0f;
             e->f38 = 0.0f;
-            vec_copy((Vec *)o->unk10, &e->pos);
+            vec_copy((Vec *)this->unk10, &e->pos);
             e->pos.x += 30.0f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF) - 0.5f);
             e->pos.y += 30.0f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF) - 0.5f);
             e->pos.z += 30.0f * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF) - 0.5f);
@@ -248,17 +248,17 @@ void func_09C5D138_game_sub(Unk09D19760_19030_0 *o) {
         e->obj = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 4, 0);
         if (e->obj != 0) {
             e->obj[0x20] = i;
-            func_09C56DF8_game_sub(e->obj, o);
+            func_09C56DF8_game_sub(e->obj, this);
         }
         i++;
         e++;
     } while (i < n);
-    o->unk48 |= 0x10;
-    ((Unk09D19760_19030_0 *)o)->vfunc_20();
+    this->unk48 |= 0x10;
+    ((Unk09D19760_19030_0 *)this)->vfunc_20();
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }

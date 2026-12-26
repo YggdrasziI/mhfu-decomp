@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -15,8 +15,6 @@
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
 typedef float f32;
 typedef struct Vec {
     f32 x, y, z, w;
@@ -69,7 +67,7 @@ static inline void set_pm(Unk09D19760_19030_0 *o) {
     }
 }
 
-void func_09D26AF0_em58(Unk09D19760_19030_0 *o) {
+void Unk089BF06C::func_09D26AF0_em58() {
     Vec pos;
     Vec ang;
     Vec rot;
@@ -77,54 +75,54 @@ void func_09D26AF0_em58(Unk09D19760_19030_0 *o) {
     s32 i;
 
     for (i = 0; i < 2; i++) {
-        if (o->unk38 == i * 4) {
+        if (this->unk38 == i * 4) {
             vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
             vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
             vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
-            func_09CAE948(0x114D, (s32)(char *)o->unkC, o->unk2C, o->unk30, 0x4D, 0x1E, 2, &ang, &scl,
+            func_09CAE948(0x114D, (s32)(char *)this->unkC, this->unk2C, this->unk30, 0x4D, 0x1E, 2, &ang, &scl,
                           D_09D2A968_em58, &rot, D_09D2A9A0_em58, D_09D2A9D8_em58);
-            (o->unk3A)++;
+            (this->unk3A)++;
         }
     }
-    if (o->unk38 == 3) {
-        func_08865F24((UnkObj_A *)o->unkC, &pos, 2);
+    if (this->unk38 == 3) {
+        func_08865F24((UnkObj_A *)this->unkC, &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
-        func_09CADE18(0x114D, o->unk2C, o->unk30, 0x4D, 0x1E, &pos, &ang, &scl,
+        func_09CADE18(0x114D, this->unk2C, this->unk30, 0x4D, 0x1E, &pos, &ang, &scl,
                       D_09D2AA00_em58, &rot, D_09D2AA38_em58, D_09D2AA70_em58);
-        (o->unk3A)++;
+        (this->unk3A)++;
     }
-    if (o->unk38 == 3) {
-        func_08865F24((UnkObj_A *)o->unkC, &pos, 2);
+    if (this->unk38 == 3) {
+        func_08865F24((UnkObj_A *)this->unkC, &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
-        func_09CADE18(0x114D, o->unk2C, o->unk30, 0x4D, 0x1E, &pos, &ang, &scl,
+        func_09CADE18(0x114D, this->unk2C, this->unk30, 0x4D, 0x1E, &pos, &ang, &scl,
                       D_09D2AA98_em58, &rot, D_09D2AAD0_em58, D_09D2AA70_em58);
-        (o->unk3A)++;
+        (this->unk3A)++;
     }
-    if (o->unk38 == 3) {
-        func_08865F24((UnkObj_A *)o->unkC, &pos, 2);
+    if (this->unk38 == 3) {
+        func_08865F24((UnkObj_A *)this->unkC, &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
-        func_09CADE18(0x114D, o->unk2C, o->unk30, 0x4D, 0x1E, &pos, &ang, &scl,
+        func_09CADE18(0x114D, this->unk2C, this->unk30, 0x4D, 0x1E, &pos, &ang, &scl,
                       D_09D2AB08_em58, &rot, D_09D2AB40_em58, D_09D2AA70_em58);
-        (o->unk3A)++;
+        (this->unk3A)++;
     }
-    if (o->unk38 == 3) {
-        func_08865F24((UnkObj_A *)o->unkC, &pos, 2);
+    if (this->unk38 == 3) {
+        func_08865F24((UnkObj_A *)this->unkC, &pos, 2);
         vec_set(&ang, 0.0f, 0.0f, ANG(func_088900C4(D_08A631A0, 1)), 0.0f);
         vec_set(&rot, 0.0f, 0.0f, 1.5f + 1.5f * func_088526B4(D_089CC438), 0.0f);
         vec_set(&scl, 1.0f, 1.0f + 0.1f * func_088526B4(D_089CC438), 1.0f, 0.0f);
-        func_09CADE18(0x114D, o->unk2C, o->unk30, 0x4D, 0x1E, &pos, &ang, &scl,
+        func_09CADE18(0x114D, this->unk2C, this->unk30, 0x4D, 0x1E, &pos, &ang, &scl,
                       D_09D2AB78_em58, &rot, D_09D2ABB0_em58, D_09D2AA70_em58);
-        (o->unk3A)++;
+        (this->unk3A)++;
     }
-    (o->unk38)++;
-    if (o->unk3A >= 6) {
-        set_pm(o);
+    (this->unk38)++;
+    if (this->unk3A >= 6) {
+        set_pm(this);
     }
 }
 

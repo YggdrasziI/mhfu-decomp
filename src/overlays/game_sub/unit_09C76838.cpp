@@ -7,10 +7,8 @@
  * func_09C76990_game_sub.
  * Structure and member names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
-typedef int s32;
-typedef short s16;
 typedef unsigned char u8;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
@@ -31,18 +29,18 @@ static inline void set_pm(Unk09D19760_19030_0 *o) {
     }
 }
 
-void func_09C76838_game_sub(Unk09D19760_19030_0 *o) {
-    if ((u8)!test_flag(o) == 0) {
-        set_pm(o);
+void Unk089BDDA0::func_09C76838_game_sub() {
+    if ((u8)!test_flag(this) == 0) {
+        set_pm(this);
         return;
     } else {
-        o->unk2A = 0;
-        o->unk29 = 0;
-        o->unk38 = 0;
-        if (o->unk24 != 2) {
-            func_09C76990_game_sub(o);
+        this->unk2A = 0;
+        this->unk29 = 0;
+        this->unk38 = 0;
+        if (this->unk24 != 2) {
+            func_09C76990_game_sub(this);
         } else {
-            func_09C78C78_game_sub(o);
+            func_09C78C78_game_sub(this);
         }
     }
 }

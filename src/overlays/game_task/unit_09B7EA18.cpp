@@ -5,25 +5,21 @@
 /* Three virtual tail calls (vtable +0x28) and an empty function.
  * C++ for the virtual calls. */
 
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 #pragma exceptions off
 
-extern "C" {
-
-void func_09B7EA18_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BD428::func_09B7EA18_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B7EA28_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BD428::func_09B7EA28_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B7EA38_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BD428::func_09B7EA38_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B7EA48_game_task(void) {
-}
-
+void Unk089BD428::func_09B7EA48_game_task() {
 }

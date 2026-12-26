@@ -4,7 +4,7 @@
  * Owns two pointer-to-member constants {0, 0x24, 0} in its .data:
  * D_09CE9620_game_sub and D_09CE9630_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -61,7 +61,7 @@ void func_08865F24(UnkObj_A *arg0, Vec *arg1, s16 arg2);
 void func_08852114(Unk089CC438 *arg0, f32 t, char *k, Vec *out);
 void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
-void func_09C67DE8_game_sub(Unk09D19760_19030_0 *obj) {
+void Unk089BDCB0::func_09C67DE8_game_sub() {
     s16 step;
     u16 lim;
     Ent *e;
@@ -71,22 +71,22 @@ void func_09C67DE8_game_sub(Unk09D19760_19030_0 *obj) {
     u16 dur;
     Vec tmp;
 
-    if ((s32)((obj->unk48 & 8) != 0) == 1) {
-        obj->unk48 &= ~0x10;
+    if ((s32)((this->unk48 & 8) != 0) == 1) {
+        this->unk48 &= ~0x10;
         {
             PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                obj->unk4C = pm;
+                this->unk4C = pm;
             }
         }
         return;
     }
-    n = D_09CE95B0_game_sub[obj->unk24];
-    lim = D_09CE95C8_game_sub[obj->unk24];
-    k = D_09CE95F8_game_sub[obj->unk24];
-    step = D_09CE95E0_game_sub[obj->unk24];
-    e = (Ent *)((char *)obj + 0x60);
-    switch (obj->unk24) {
+    n = D_09CE95B0_game_sub[this->unk24];
+    lim = D_09CE95C8_game_sub[this->unk24];
+    k = D_09CE95F8_game_sub[this->unk24];
+    step = D_09CE95E0_game_sub[this->unk24];
+    e = (Ent *)((char *)this + 0x60);
+    switch (this->unk24) {
     default:
         dur = lim;
         break;
@@ -101,30 +101,30 @@ void func_09C67DE8_game_sub(Unk09D19760_19030_0 *obj) {
         dur = 10;
         break;
     }
-    if (++obj->unk38 > lim) {
-        obj->unk48 &= ~0x10;
+    if (++this->unk38 > lim) {
+        this->unk48 &= ~0x10;
         {
             PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                obj->unk4C = pm;
+                this->unk4C = pm;
             }
         }
         return;
     }
-    obj->unk48 |= 0x10;
+    this->unk48 |= 0x10;
     i = 0;
     if (n > 0) do {
         if (e->child != 0) {
             e->child->flags |= 4;
         }
-        switch (obj->unk24) {
+        switch (this->unk24) {
         case 1:
         case 5:
         case 6:
         case 8:
         case 9:
         case 10:
-            k = D_09CE95F8_game_sub[obj->unk24];
+            k = D_09CE95F8_game_sub[this->unk24];
             break;
         }
         if (++e->h42 <= 0) {
@@ -133,9 +133,9 @@ void func_09C67DE8_game_sub(Unk09D19760_19030_0 *obj) {
             goto next;
         }
         if (e->h42 == 1) {
-            if (obj->unk24 == 6) {
-                if ((u8)(((obj->unk48 & 2) != 0) ^ 1) == 1) {
-                    func_08865F24((UnkObj_A *)obj->unkC, &tmp, 2);
+            if (this->unk24 == 6) {
+                if ((u8)(((this->unk48 & 2) != 0) ^ 1) == 1) {
+                    func_08865F24((UnkObj_A *)this->unkC, &tmp, 2);
                     e->off.x = tmp.x;
                     e->off.z = tmp.z;
                 } else {
@@ -154,7 +154,7 @@ void func_09C67DE8_game_sub(Unk09D19760_19030_0 *obj) {
             char *kk = D_09CE9580_game_sub[k]; k++; func_08852618(D_089CC438, kk, &e->f38, (f32)e->h42);
         }
         e->h3E += e->h40;
-        switch (obj->unk24) {
+        switch (this->unk24) {
         case 0:
             if (e->h42 > 4) {
                 e->off.y -= 10.0f / (f32)(dur - 4);
@@ -162,7 +162,7 @@ void func_09C67DE8_game_sub(Unk09D19760_19030_0 *obj) {
             break;
         }
         if (e->child != 0) {
-            vec_add(&e->off, (Vec *)obj->unk10, &e->child->pos);
+            vec_add(&e->off, (Vec *)this->unk10, &e->child->pos);
             e->child->flags &= ~4;
         }
         e++;

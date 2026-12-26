@@ -1,10 +1,9 @@
 /* unit_09B6E480: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6E480_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -80,34 +79,34 @@ static inline void move_node2(Unk09C18FD0_502C *o, Row *row) {
     }
 }
 
-void func_09B6E480_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD3A0::func_09B6E480_game_task() {
     Row *row;
 
-    if (o->unk3C != 0) {
-        o->unk14 = 0;
-        set_E58((char *)o);
+    if (this->unk3C != 0) {
+        this->unk14 = 0;
+        set_E58((char *)this);
         return;
     }
-    row = &D_09BFE6E0_game_task[o->unkD];
-    if (o->unk8B == 0xFE) {
-        if (func_09B72570_game_task(o) != 0) {
-            set_E68((char *)o);
+    row = &D_09BFE6E0_game_task[this->unkD];
+    if (this->unk8B == 0xFE) {
+        if (func_09B72570_game_task(this) != 0) {
+            set_E68((char *)this);
             return;
         }
     } else {
-        o->unkC2 += 1;
-        if (o->unkC2 > 120) {
-            o->unk1D = 0;
-            set_E78((char *)o);
+        this->unkC2 += 1;
+        if (this->unkC2 > 120) {
+            this->unk1D = 0;
+            set_E78((char *)this);
             return;
         }
-        if (o->unk8B != 0xFF) {
-            func_09B70CA8_game_task((char *)o);
+        if (this->unk8B != 0xFF) {
+            func_09B70CA8_game_task((char *)this);
         } else {
-            func_09B72498_game_task(o);
+            func_09B72498_game_task(this);
         }
     }
-    move_node2(o, row);
+    move_node2(this, row);
 }
 
 }

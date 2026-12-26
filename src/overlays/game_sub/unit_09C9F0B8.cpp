@@ -15,12 +15,9 @@
  * D_09CF5EC0_game_sub). C is a placeholder class.
  * Structure and member names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
-typedef int s32;
 typedef short s16;
-typedef unsigned char u8;
-typedef unsigned int u32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -30,29 +27,29 @@ extern s16 D_09CF5C08_game_sub[];
 extern void func_09C9F1C8_game_sub(Unk09D19760_19030_0 *o);
 extern void func_09C9F6D8_game_sub(Unk09D19760_19030_0 *o);
 
-void func_09C9F0B8_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BDFD0::func_09C9F0B8_game_sub() {
     s16 lim;
 
-    lim = D_09CF5C08_game_sub[o->unk24];
-    o->unk38++;
-    if (lim != 1000 && o->unk38 > lim) {
-        o->unk48 &= ~0x10;
+    lim = D_09CF5C08_game_sub[this->unk24];
+    this->unk38++;
+    if (lim != 1000 && this->unk38 > lim) {
+        this->unk48 &= ~0x10;
         {
             PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                o->unk4C = pm;
+                this->unk4C = pm;
             }
         }
         return;
     }
-    o->unk48 |= 0x10;
-    switch (o->unk24) {
+    this->unk48 |= 0x10;
+    switch (this->unk24) {
     case 0:
     case 11:
-        func_09C9F1C8_game_sub(o);
+        func_09C9F1C8_game_sub(this);
         break;
     default:
-        func_09C9F6D8_game_sub(o);
+        func_09C9F6D8_game_sub(this);
         break;
     }
 }

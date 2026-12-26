@@ -1,11 +1,10 @@
 /* unit_09D25BE8: module em58 (ULES01213)
  * Bounds (hypothesis): one function, func_09D25BE8_em58.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
@@ -27,30 +26,30 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09D25BE8_em58(Unk09C18FD0_502C *o) {
+void Unk089BF000::func_09D25BE8_em58() {
     char *e;
     F3 sp14;
     u8 c;
 
-    e = get_entry(D_09C121B0, o->unk15);
-    c = o->unkD;
+    e = get_entry(D_09C121B0, this->unk15);
+    c = this->unkD;
     switch (c) {
     case 0x1:
     case 0x10:
     case 0x11:
     case 0x15:
-        o->unk1D = 99;
+        this->unk1D = 99;
         break;
     }
-    if (*(u16 *)(e + 0x324) == o->unkC2 && o->unk14 != 0) {
+    if (*(u16 *)(e + 0x324) == this->unkC2 && this->unk14 != 0) {
         return;
     }
-    o->unk14 = 0;
+    this->unk14 = 0;
     sp14.a = D_09D2A748_em58.a;
     sp14.b = D_09D2A748_em58.b;
     sp14.c = D_09D2A750_em58;
     if (__ptmf_test((f32 *)&sp14) != 0) {
-        o->unk78 = *(PMF *)&sp14;
+        this->unk78 = *(PMF *)&sp14;
     }
 }
 

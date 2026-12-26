@@ -1,7 +1,7 @@
 /* unit_09C98818: 0x09C98818-0x09C988FC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C98818_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 
@@ -27,16 +27,16 @@ extern s16 D_09CF3348_game_sub[];
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09C98818_game_sub(Unk09D19760_19030_0 *obj) {
+void Unk089BDF58::func_09C98818_game_sub() {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     char *p;
     char *h;
     s32 i;
     s32 n;
 
-    if ((u8)(obj->unk4C == pm) == 1) {
-        p = (char *)obj + 0x60;
-        n = D_09CF3348_game_sub[obj->unk24];
+    if ((u8)(this->unk4C == pm) == 1) {
+        p = (char *)this + 0x60;
+        n = D_09CF3348_game_sub[this->unk24];
         for (i = 0; i < n; i++, p += 0x50) {
             h = *(char **)p;
             if (h != 0) {

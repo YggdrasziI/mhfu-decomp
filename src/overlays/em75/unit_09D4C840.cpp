@@ -2,12 +2,10 @@
  * Bounds (hypothesis): one function, func_09D4C840_em75.
  */
 #include "unk_monsters.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
-typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
@@ -29,19 +27,19 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09D4C840_em75(Unk09C18FD0_502C *arg0) {
+void Unk089BF3F8::func_09D4C840_em75() {
     char *e;
     F3 sp14;
 
-    e = get_entry(D_09C121B0, arg0->unk15);
-    if (*(u16 *)(e + 0x324) != arg0->unkC2 || arg0->unk14 == 0) {
-        func_09C343F0(D_09D19760, *(s32 *)((char *)arg0 + 0xE0));
-        arg0->unk14 = 0;
+    e = get_entry(D_09C121B0, this->unk15);
+    if (*(u16 *)(e + 0x324) != this->unkC2 || this->unk14 == 0) {
+        func_09C343F0(D_09D19760, *(s32 *)((char *)this + 0xE0));
+        this->unk14 = 0;
         sp14.a = D_09D61598_em75.a;
         sp14.b = D_09D61598_em75.b;
         sp14.c = D_09D615A0_em75;
         if (__ptmf_test((f32 *)&sp14) != 0) {
-            arg0->unk78 = *(PMF *)&sp14;
+            this->unk78 = *(PMF *)&sp14;
         }
     }
 }

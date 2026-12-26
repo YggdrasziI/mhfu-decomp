@@ -3,7 +3,7 @@
  * Owns its pointer-to-member constant (12 bytes, its .data) at 0x09CE6390
  * (split by splat as D_09CE6390_game_sub + D_09CE6398_game_sub).
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
@@ -19,7 +19,6 @@ typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Vec { f32 x, y, z, w; } __attribute__((aligned(16))) Vec;
@@ -72,7 +71,7 @@ extern u8 func_08864408(float, UnkObj_A_80 *, s32);
 extern void func_09C5B808_game_sub(Unk09D19760_19030_0 *o, Vec *v, Elem *e);
 extern void func_09C5B4E8_game_sub(Unk09D19760_19030_0 *o, Mtx *m, Elem *e, u8 k);
 
-void func_09C5B1C0_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BDBE8::func_09C5B1C0_game_sub() {
     char *owner;
     Elem *e;
     s16 i;
@@ -80,13 +79,13 @@ void func_09C5B1C0_game_sub(Unk09D19760_19030_0 *o) {
     Mtx m;
     Vec v;
 
-    owner = ((char *)o->unkC);
-    e = (Elem *)((char *)o + 0x60);
-    o->unk48 &= ~0x10;
-    if (!(bool)(o->unk48 & 2) == false) {
+    owner = ((char *)this->unkC);
+    e = (Elem *)((char *)this + 0x60);
+    this->unk48 &= ~0x10;
+    if (!(bool)(this->unk48 & 2) == false) {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
         return;
     }
@@ -105,13 +104,13 @@ void func_09C5B1C0_game_sub(Unk09D19760_19030_0 *o) {
     end:
         return;
     }
-    o->unk48 |= 0x10;
-    n = D_09CE6360_game_sub[o->unk24];
+    this->unk48 |= 0x10;
+    n = D_09CE6360_game_sub[this->unk24];
     i = 0;
     if (n > 0) do {
         e->flags ^= 1;
-        func_09C5B808_game_sub(o, &v, e);
-        func_09C5B4E8_game_sub(o, &m, e, 0);
+        func_09C5B808_game_sub(this, &v, e);
+        func_09C5B4E8_game_sub(this, &m, e, 0);
         vec_xform(&m, &v, &v);
         vec_add(&e->pos, &m.r[3], &v);
         if (e->flags & 1) {

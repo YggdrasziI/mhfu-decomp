@@ -4,7 +4,7 @@
  * Owns the pointer-to-member constant D_09CE9D10_game_sub {0, 0x24, 0} in
  * its .data.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 
 /* func_09C6B268_game_sub (game_sub.ovl, ULES01213)
@@ -20,9 +20,7 @@
  * virtual function. C is a placeholder class.
  * Structure and member names are hypotheses read from the code.
  */
-typedef int s32;
 typedef short s16;
-typedef unsigned char u8;
 typedef float f32;
 
 typedef struct Vec {
@@ -42,17 +40,17 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C6B268_game_sub(Unk09D19760_19030_0 *o) {
-    if (++o->unk38 >= 11 || !(bool)(o->unk48 & 2) == false) {
-        o->unk48 &= ~0x10;
+void Unk089BDD28::func_09C6B268_game_sub() {
+    if (++this->unk38 >= 11 || !(bool)(this->unk48 & 2) == false) {
+        this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
     } else {
-        o->unk48 |= 0x10;
-        func_08865F24((UnkObj_A *)o->unkC, (Vec *)o->unk10, 10);
-        vec_copy((Vec *)o->unk10, (Vec *)(o->unk44 + 0x10));
+        this->unk48 |= 0x10;
+        func_08865F24((UnkObj_A *)this->unkC, (Vec *)this->unk10, 10);
+        vec_copy((Vec *)this->unk10, (Vec *)(this->unk44 + 0x10));
     }
 }
 

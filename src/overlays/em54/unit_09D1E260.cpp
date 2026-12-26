@@ -5,7 +5,7 @@
  * Names are hypotheses read from the code.
  */
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
@@ -14,7 +14,6 @@ typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
@@ -31,7 +30,6 @@ struct Sub {
     f32 scale;
     Vec v10;
 };
-
 
 struct Part {
     char pad0[0x10];
@@ -146,7 +144,7 @@ static inline void set_step(Unk09C18FD0_502C *o) {
     }
 }
 
-void func_09D1E260_em54(Unk09C18FD0_502C *o) {
+void Unk089BEC5C::func_09D1E260_em54() {
     Vec v;
     Mtx m;
     char *owner;
@@ -156,52 +154,52 @@ void func_09D1E260_em54(Unk09C18FD0_502C *o) {
     u8 idx;
     f32 amp;
 
-    owner = ((char *)o->unk10);
-    sub = (Sub *)((char *)o + 0x100);
-    func_09B67638((Unk09C18FD0_502C *)o, 0x200);
-    func_09B674C0((Unk09C18FD0_502C *)o, (UnkObj_A *)owner, 1, D_09D37540_em54);
-    o->unk34 = D_09D37508_em54[o->unk26];
-    o->unk38 = 0;
-    switch (o->unkD) {
+    owner = ((char *)this->unk10);
+    sub = (Sub *)((char *)this + 0x100);
+    func_09B67638((Unk09C18FD0_502C *)this, 0x200);
+    func_09B674C0((Unk09C18FD0_502C *)this, (UnkObj_A *)owner, 1, D_09D37540_em54);
+    this->unk34 = D_09D37508_em54[this->unk26];
+    this->unk38 = 0;
+    switch (this->unkD) {
     default:
-        idx = o->unk8A;
+        idx = this->unk8A;
         ang = D_09D37548_em54[idx];
         dist = 800.0f;
         amp = 400.0f;
         break;
     case 1:
-        idx = o->unk8A;
+        idx = this->unk8A;
         ang = D_09D37568_em54[idx];
         dist = 800.0f;
         amp = 300.0f;
         break;
     case 2:
-        idx = o->unk8A;
+        idx = this->unk8A;
         ang = D_09D37568_em54[idx];
         dist = 1800.0f;
         amp = 200.0f;
         break;
     case 3:
-        idx = o->unk8A;
+        idx = this->unk8A;
         ang = D_09D37548_em54[idx];
         dist = 400.0f;
         amp = 200.0f;
         break;
     }
-    if (*(u8 *)((char *)o + 0xE0) == 1 && idx == 7) {
-        vec_copy((Vec *)((char *)o + 0xF0), (Vec *)o->unk40);
-        vec_copy((Vec *)((char *)o + 0xF0), &sub->v10);
+    if (*(u8 *)((char *)this + 0xE0) == 1 && idx == 7) {
+        vec_copy((Vec *)((char *)this + 0xF0), (Vec *)this->unk40);
+        vec_copy((Vec *)((char *)this + 0xF0), &sub->v10);
         sub->scale = 0.005f * (90.0f + 20.0f * func_088526B4(D_089CC438));
     } else {
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = dist;
-        vec_rot_y(&v, 6.2831855f * ((ang + 360.0f * (f32)(u32)o->unk66 / 65536.0f) / 360.0f));
-        vec_add_xyz(&v, amp * func_09D1F148_em54(o, o->unkD0 * o->unk8A, 8), 0.0f);
-        v.z += amp * func_09D1F148_em54(o, o->unkD0 * o->unk8A, 0xE);
-        if (o->unk8A <= 0) {
-            if (o->unkD != 4 && o->unkD != 5) {
-                o->unk1C += 7;
+        vec_rot_y(&v, 6.2831855f * ((ang + 360.0f * (f32)(u32)this->unk66 / 65536.0f) / 360.0f));
+        vec_add_xyz(&v, amp * func_09D1F148_em54(this, this->unkD0 * this->unk8A, 8), 0.0f);
+        v.z += amp * func_09D1F148_em54(this, this->unkD0 * this->unk8A, 0xE);
+        if (this->unk8A <= 0) {
+            if (this->unkD != 4 && this->unkD != 5) {
+                this->unk1C += 7;
                 mtx_copy(&m, func_08865F68((UnkObj_A *)owner, 1));
             } else {
                 mtx_copy(&m, func_08865F68((UnkObj_A *)owner, 0x11));
@@ -209,18 +207,18 @@ void func_09D1E260_em54(Unk09C18FD0_502C *o) {
                 v.y = 0.0f;
                 v.z = 0.0f;
             }
-            *(F3 *)(Vec *)o->unk40 = m.t;
-            vec_copy((Vec *)o->unk40, &sub->v10);
+            *(F3 *)(Vec *)this->unk40 = m.t;
+            vec_copy((Vec *)this->unk40, &sub->v10);
         } else {
-            vec_copy((Vec *)o->unk40, &sub->v10);
+            vec_copy((Vec *)this->unk40, &sub->v10);
         }
-        vec_add(&v, (Vec *)o->unk40);
-        if (o->unkD == 4) {
+        vec_add(&v, (Vec *)this->unk40);
+        if (this->unkD == 4) {
             sub->scale = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
-            sub->v10.y = o->unk40[1] = *(f32 *)(((char *)o->unk10) + 0x2CC);
-        } else if (o->unkD == 5) {
+            sub->v10.y = this->unk40[1] = *(f32 *)(((char *)this->unk10) + 0x2CC);
+        } else if (this->unkD == 5) {
             sub->scale = 0.005f * (164.0f + 26.0f * func_088526B4(D_089CC438));
-            sub->v10.y = o->unk40[1] = *(f32 *)(((char *)o->unk10) + 0x2CC);
+            sub->v10.y = this->unk40[1] = *(f32 *)(((char *)this->unk10) + 0x2CC);
         } else {
             sub->scale = 0.01f * (100.0f + 20.0f * func_088526B4(D_089CC438));
         }
@@ -228,16 +226,16 @@ void func_09D1E260_em54(Unk09C18FD0_502C *o) {
     sub->state = 0;
     sub->ang = (s32)(0.5f + 65536.0f * (360.0f * func_088526B4(D_089CC438)) / 360.0f);
     sub->b3 = 0;
-    *(Part **)&o->unk84 = func_09B66C68(D_09C18FD0);
-    if (((Part *)o->unk84) != 0) {
-        ((Part *)o->unk84)->w10 = 0;
-        set_draw(((Part *)o->unk84), o);
+    *(Part **)&this->unk84 = func_09B66C68(D_09C18FD0);
+    if (((Part *)this->unk84) != 0) {
+        ((Part *)this->unk84)->w10 = 0;
+        set_draw(((Part *)this->unk84), this);
     } else {
-        func_09B672F8((Unk09C18FD0_502C *)o);
+        func_09B672F8((Unk09C18FD0_502C *)this);
         return;
     }
-    func_09B671B8((Unk09C18FD0_502C *)o);
-    set_step(o);
+    func_09B671B8((Unk09C18FD0_502C *)this);
+    set_step(this);
 }
 
 }

@@ -5,7 +5,7 @@
  * {0, -1, func_09C771A8_game_sub} and D_09CEBAC8_game_sub
  * {0, -1, func_09C78D90_game_sub} in its .data.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 
@@ -30,12 +30,12 @@ extern Unk089CBFFC *D_089CBFFC;
 extern s16 D_09CEB830_game_sub[];
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09C766E0_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BDDA0::func_09C766E0_game_sub() {
     PMF p = &C::func_09C771A8_game_sub;
 
-    if ((u8)(*(PMF *)&o->unk4C == p) == 1) {
-        Ent *e = (Ent *)((char *)o + 0x60);
-        s32 n = D_09CEB830_game_sub[o->unk24];
+    if ((u8)(*(PMF *)&this->unk4C == p) == 1) {
+        Ent *e = (Ent *)((char *)this + 0x60);
+        s32 n = D_09CEB830_game_sub[this->unk24];
         s32 i = 0;
         if (n > 0) {
             do {
@@ -48,9 +48,9 @@ void func_09C766E0_game_sub(Unk09D19760_19030_0 *o) {
         }
     } else {
         PMF q = &C::func_09C78D90_game_sub;
-        if ((u8)(*(PMF *)&o->unk4C == q) == 1) {
-            if (o->unk44 != 0) {
-                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(o->unk44), o->unk44 + 0x10, 0);
+        if ((u8)(*(PMF *)&this->unk4C == q) == 1) {
+            if (this->unk44 != 0) {
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(this->unk44), this->unk44 + 0x10, 0);
             }
         }
     }

@@ -1,14 +1,13 @@
 /* unit_09B6E730: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6E730_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 #include "unk_player.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -220,7 +219,7 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09B6E730_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD3A0::func_09B6E730_game_task() {
     Mtx inv;
     Vec t;
     Vec d;
@@ -229,100 +228,100 @@ void func_09B6E730_game_task(Unk09C18FD0_502C *o) {
     Row *row;
     Mtx *m;
 
-    if (o->unk8B == 0xFE) {
-        if (func_09B72570_game_task(o) != 0) {
-            set_E98((char *)o);
+    if (this->unk8B == 0xFE) {
+        if (func_09B72570_game_task(this) != 0) {
+            set_E98((char *)this);
             return;
         }
     }
-    e = (char *)o + 0xF0;
-    row = &D_09BFE6E0_game_task[o->unkD];
+    e = (char *)this + 0xF0;
+    row = &D_09BFE6E0_game_task[this->unkD];
     *(u8 *)(e + 2) = 0;
-    hit_step(o, e);
+    hit_step(this, e);
     switch (row->b22) {
     default:
-        set_EA8((char *)o);
+        set_EA8((char *)this);
         goto draw;
     case 1:
     case 3:
     case 4:
     case 5:
-        o->unkC2 = 0;
-        o->unk8A += 1;
-        o->unk14 = 0;
+        this->unkC2 = 0;
+        this->unk8A += 1;
+        this->unk14 = 0;
         *(u8 *)e += 1;
-        if (*(char **)&o->unk68 == 0) {
-            set_EB8((char *)o);
+        if (*(char **)&this->unk68 == 0) {
+            set_EB8((char *)this);
             return;
         }
-        if (o->unk6C == 0) {
-            if (func_088DCEBC(D_09A4F0C4, o->unk6D) == 0) {
-                set_EC8((char *)o);
+        if (this->unk6C == 0) {
+            if (func_088DCEBC(D_09A4F0C4, this->unk6D) == 0) {
+                set_EC8((char *)this);
                 return;
             }
-        } else if (o->unk6C == 1) {
-            if (get_entry(D_09C121B0_game_task, o->unk6D) == 0) {
-                set_ED8((char *)o);
+        } else if (this->unk6C == 1) {
+            if (get_entry(D_09C121B0_game_task, this->unk6D) == 0) {
+                set_ED8((char *)this);
                 return;
             }
         }
-        if (*(s16 **)&o->unk70 == 0) {
-            set_EE8((char *)o);
+        if (*(s16 **)&this->unk70 == 0) {
+            set_EE8((char *)this);
             return;
         }
-        o->unkC4 = **(s16 **)&o->unk70;
-        m = func_08865F68((UnkObj_A *)*(char **)&o->unk68, o->unkC4);
+        this->unkC4 = **(s16 **)&this->unk70;
+        m = func_08865F68((UnkObj_A *)*(char **)&this->unk68, this->unkC4);
         t.x = m->r[3].x;
         t.y = m->r[3].y;
         t.z = m->r[3].z;
-        vec_add((Vec *)(o->unk50), (Vec *)(o->unk40), &mid);
+        vec_add((Vec *)(this->unk50), (Vec *)(this->unk40), &mid);
         vec_scale(&mid, 0.5f);
         d.x = mid.x - t.x;
         d.y = mid.y - t.y;
         d.z = mid.z - t.z;
         mtx_inverse(&inv, m);
-        vec_xform(&d, &inv, (Vec *)(o->unkA0));
-        set_EF8((char *)o);
+        vec_xform(&d, &inv, (Vec *)(this->unkA0));
+        set_EF8((char *)this);
         goto draw;
     case 8:
-        if (++o->unk8A < row->b23) {
+        if (++this->unk8A < row->b23) {
             *(u8 *)(e + 3) = 2;
         } else {
-            o->unk14 = 0;
+            this->unk14 = 0;
         }
-        set_F08((char *)o);
+        set_F08((char *)this);
         break;
     case 7:
-        func_09B72178_game_task((Unk09C18FD0_502C *)(char *)o, &D_09BFED48_game_task[row->b23], *(f32 *)(e + 0x2C));
-        o->unk14 = 0;
-        set_F18((char *)o);
+        func_09B72178_game_task((Unk09C18FD0_502C *)(char *)this, &D_09BFED48_game_task[row->b23], *(f32 *)(e + 0x2C));
+        this->unk14 = 0;
+        set_F18((char *)this);
         goto draw;
     case 6:
-        if (++o->unk8A < row->b23) {
+        if (++this->unk8A < row->b23) {
             *(u8 *)(e + 3) = 4;
         } else {
-            o->unk14 = 0;
+            this->unk14 = 0;
         }
-        set_F28((char *)o);
+        set_F28((char *)this);
         break;
     case 9:
-        set_F38((char *)o);
+        set_F38((char *)this);
         break;
     case 10:
-        func_09C6BA08((char *)o, 1, 1);
-        o->unk14 = 0;
-        set_F48((char *)o);
+        func_09C6BA08((char *)this, 1, 1);
+        this->unk14 = 0;
+        set_F48((char *)this);
         goto draw;
     }
-    o->unkC2 += 1;
-    if (o->unkC2 > 120) {
-        o->unk1D = 0;
-        set_F58((char *)o);
+    this->unkC2 += 1;
+    if (this->unkC2 > 120) {
+        this->unk1D = 0;
+        set_F58((char *)this);
         return;
     }
-    func_09B70CA8_game_task((char *)o);
+    func_09B70CA8_game_task((char *)this);
 draw:
-    move_node(o, e, row);
+    move_node(this, e, row);
 }
 
 }

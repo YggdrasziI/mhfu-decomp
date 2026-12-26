@@ -1,7 +1,7 @@
 /* unit_09C91FE0: 0x09C91FE0-0x09C92268, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C91FE0_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 
@@ -63,14 +63,14 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C91FE0_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BDEB8::func_09C91FE0_game_sub() {
     Rec *r;
     s16 i;
     s16 none;
-    char *p0C = ((char *)o->unkC);
+    char *p0C = ((char *)this->unkC);
 
-    o->unk48 |= 0x10;
-    r = (Rec *)((char *)o + 0x60);
+    this->unk48 |= 0x10;
+    r = (Rec *)((char *)this + 0x60);
     none = 1;
     for (i = 0; i < 3; i++) {
         if (r->obj != 0) {
@@ -86,18 +86,18 @@ void func_09C91FE0_game_sub(Unk09D19760_19030_0 *o) {
                 }
                 break;
             case 1:
-                func_09C922D8_game_sub(o, r);
-                if (r->v.y <= o->unk10[1]) {
+                func_09C922D8_game_sub(this, r);
+                if (r->v.y <= this->unk10[1]) {
                     r->state++;
                     r->timer = 100;
-                    r->v.y = o->unk10[1];
+                    r->v.y = this->unk10[1];
                     r->f20 *= 1.8f;
                     r->f28 *= 1.8f;
                     r->f24 = 3.0f + 0.15f * (f32)(func_088900C4(D_08A631A0, 1) & 0x1F);
                 }
                 break;
             case 2:
-                func_09C922D8_game_sub(o, r);
+                func_09C922D8_game_sub(this, r);
                 if (--r->timer <= 0) {
                     r->active = 0;
                 }
@@ -111,10 +111,10 @@ void func_09C91FE0_game_sub(Unk09D19760_19030_0 *o) {
         }
     }
     if (none != 0 || (u8)func_08865BAC((UnkObj_A *)p0C) == 0) {
-        o->unk48 &= ~0x10;
+        this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }

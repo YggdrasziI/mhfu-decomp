@@ -3,15 +3,13 @@
  */
 #include "unk_monsters.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
 typedef float f32;
 
 typedef struct Vec {
@@ -238,35 +236,35 @@ static inline f32 vec_yaw(Vec *v) {
     return atan2_vfpu(-v->z, v->x);
 }
 
-void func_09B92348_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD7F8::func_09B92348_game_task() {
     Vec d;
-    Sub *s = (Sub *)((char *)o + 0xE0);
+    Sub *s = (Sub *)((char *)this + 0xE0);
     f32 x;
     f32 z;
     f32 px;
     f32 pz;
 
-    if (s->b4B == 0 && o->unk8A == 3) {
-        ((C *)o)->v28();
+    if (s->b4B == 0 && this->unk8A == 3) {
+        ((C *)this)->v28();
         return;
     }
-    func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)((char *)o->unk10), 1, D_09C08738_game_task);
-    o->unk1C = 0;
+    func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)((char *)this->unk10), 1, D_09C08738_game_task);
+    this->unk1C = 0;
     s->b39 = 1;
-    s->f3C = vec_dist((Vec *)o->unk40, (Vec *)(((char *)o->unk10) + 0x200));
-    z = F32(((char *)o->unk10), 0x208);
-    pz = o->unk40[2];
-    x = F32(((char *)o->unk10), 0x200);
-    px = o->unk40[0];
+    s->f3C = vec_dist((Vec *)this->unk40, (Vec *)(((char *)this->unk10) + 0x200));
+    z = F32(((char *)this->unk10), 0x208);
+    pz = this->unk40[2];
+    x = F32(((char *)this->unk10), 0x200);
+    px = this->unk40[0];
     d.x = px - x;
     d.y = 0.0f;
     d.z = pz - z;
     d.w = 0.0f;
     s->h32 = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000;
     s->h42 = (s32)(s->f3C / 30.0f);
-    s->f44 = abs_vfpu(o->unk40[1] - (F32(((char *)o->unk10), 0x204) + s->f0 - 30.0f)) / (f32)s->h42;
-    ((C *)o)->v24();
-    set_pm(o, (PMF)&C::v24);
+    s->f44 = abs_vfpu(this->unk40[1] - (F32(((char *)this->unk10), 0x204) + s->f0 - 30.0f)) / (f32)s->h42;
+    ((C *)this)->v24();
+    set_pm(this, (PMF)&C::v24);
 }
 
 }

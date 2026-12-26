@@ -3,7 +3,7 @@
  * Owns one pointer to a virtual member at 0x09D27000 ({0, 0x24, 0} = C::v7),
  * 12 bytes, 8-aligned.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 #include "unk_objects.h"
 
@@ -51,15 +51,15 @@ static inline void set_pmf(char *o) {
     }
 }
 
-void func_09D1A360_em59(Unk09C18FD0_502C *arg0) {
-    char *o = (char *)arg0;
+void Unk089BF094::func_09D1A360_em59() {
+    char *o = (char *)this;
     char *e;
     s32 a;
     s32 b;
 
     e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
-    func_09B67638((Unk09C18FD0_502C *)arg0, 0x20);
-    func_09B674C0((Unk09C18FD0_502C *)arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D26FF8_em59);
+    func_09B67638((Unk09C18FD0_502C *)this, 0x20);
+    func_09B674C0((Unk09C18FD0_502C *)this, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D26FF8_em59);
     *(s32 *)(o + 0x34) = D_09D26EE8_em59[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
@@ -77,8 +77,8 @@ void func_09D1A360_em59(Unk09C18FD0_502C *arg0) {
             *(u8 *)(o + 0x1C) = 0;
         }
     }
-    func_09B671B8((Unk09C18FD0_502C *)arg0);
-    arg0->vfunc_24();
+    func_09B671B8((Unk09C18FD0_502C *)this);
+    this->vfunc_24();
     set_pmf(o);
 }
 

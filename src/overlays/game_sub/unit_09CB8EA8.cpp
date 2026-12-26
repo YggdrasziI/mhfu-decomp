@@ -12,22 +12,15 @@
  * Structure and member names are hypotheses read from the code.
  */
 
-#include "unk_nodes.h"
-
-typedef short s16;
+#include "unk_lists.h"
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-extern "C" {
-
-void func_09CB8EA8_game_sub(Unk09D19760_19030_0 *o)
-{
-    o->unk38 = 0;
-    o->vfunc_20();
+void Unk089BE160::func_09CB8EA8_game_sub() {
+    this->unk38 = 0;
+    this->vfunc_20();
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
     if (pm) {
-        o->unk4C = pm;
+        this->unk4C = pm;
     }
-}
-
 }

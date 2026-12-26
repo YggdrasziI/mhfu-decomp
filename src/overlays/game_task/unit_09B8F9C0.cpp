@@ -3,7 +3,7 @@
  */
 #include "unk_monsters.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -77,36 +77,36 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-void func_09B8F9C0_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD7B4::func_09B8F9C0_game_task() {
     char *e;
     s32 a;
     s32 b;
 
-    e = get_entry(D_09C121B0_game_task, o->unk15);
-    func_09B67638_game_task((Unk09C18FD0_502C *)o, 0x20);
-    func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)e, o->unkD, D_09C08648_game_task);
+    e = get_entry(D_09C121B0_game_task, this->unk15);
+    func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x20);
+    func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)e, this->unkD, D_09C08648_game_task);
     if (((C *)e)->v54() == 1) {
-        o->unk1E >>= 1;
+        this->unk1E >>= 1;
     }
-    o->unk34 = D_09C080F0_game_task[o->unk26];
-    o->unk38 = 0;
-    o->unk18 = U16(e, 0x29A);
-    if (o->unk1C != 0) {
-        if (o->unkD == 3) {
+    this->unk34 = D_09C080F0_game_task[this->unk26];
+    this->unk38 = 0;
+    this->unk18 = U16(e, 0x29A);
+    if (this->unk1C != 0) {
+        if (this->unkD == 3) {
             a = abs_vfpu(S16(e, 0x336) % 100);
             b = abs_vfpu((f32)(u32)U16(e, 0x32E));
         } else {
             a = abs_vfpu(S16(e, 0x334) % 100);
             b = abs_vfpu((f32)(u32)U16(e, 0x32C));
         }
-        o->unk1C += (u8)(a - b - 1);
-        if ((s8)o->unk1C < 0) {
-            o->unk1C = 0;
+        this->unk1C += (u8)(a - b - 1);
+        if ((s8)this->unk1C < 0) {
+            this->unk1C = 0;
         }
     }
-    func_09B671B8_game_task((Unk09C18FD0_502C *)o);
-    ((C *)o)->v24();
-    set_pm(o, (PMF)&C::v24);
+    func_09B671B8_game_task((Unk09C18FD0_502C *)this);
+    ((C *)this)->v24();
+    set_pm(this, (PMF)&C::v24);
 }
 
 }

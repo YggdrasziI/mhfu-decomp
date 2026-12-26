@@ -2,19 +2,13 @@
  * Bounds (hypothesis): two functions, func_09B9F170_game_task (virtual tail
  * call, vtable +0x28) and the unlabelled func_09B9F180_game_task (empty).
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 #pragma exceptions off
 
-typedef int s32;
-
-extern "C" {
-
-void func_09B9F170_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BDAB0::func_09B9F170_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B9F180_game_task(void) {
-}
-
+void Unk089BDAB0::func_09B9F180_game_task() {
 }

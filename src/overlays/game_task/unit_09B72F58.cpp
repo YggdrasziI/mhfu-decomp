@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09B72F58_game_task.
  * Start of an effect object: model, texture, life time, then the step handler.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 #include "unk_objects.h"
 
@@ -59,8 +59,8 @@ static inline void set_pmf(char *o) {
     }
 }
 
-void func_09B72F58_game_task(Unk09C18FD0_502C *arg0) {
-    char *o = (char *)arg0;
+void Unk089BD3E4::func_09B72F58_game_task() {
+    char *o = (char *)this;
     char *e;
     s32 a;
     s32 b;
@@ -68,16 +68,16 @@ void func_09B72F58_game_task(Unk09C18FD0_502C *arg0) {
     e = get_entry(D_09C121B0_game_task, *(u8 *)(o + 0x15));
     switch (*(u8 *)(o + 0xD)) {
     case 6:
-        func_09B67638_game_task((Unk09C18FD0_502C *)arg0, 0x400);
+        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x400);
         break;
     case 7:
-        func_09B67638_game_task((Unk09C18FD0_502C *)arg0, 0x200);
+        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x200);
         break;
     default:
-        func_09B67638_game_task((Unk09C18FD0_502C *)arg0, 0x20);
+        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x20);
         break;
     }
-    func_09B674C0_game_task((Unk09C18FD0_502C *)arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09BFF6C8_game_task);
+    func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09BFF6C8_game_task);
     *(s32 *)(o + 0x34) = D_09BFF468_game_task[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
@@ -89,8 +89,8 @@ void func_09B72F58_game_task(Unk09C18FD0_502C *arg0) {
             *(u8 *)(o + 0x1C) = 0;
         }
     }
-    func_09B671B8_game_task((Unk09C18FD0_502C *)arg0);
-    arg0->vfunc_24();
+    func_09B671B8_game_task((Unk09C18FD0_502C *)this);
+    this->vfunc_24();
     set_pmf(o);
 }
 

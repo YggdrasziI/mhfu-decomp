@@ -6,29 +6,25 @@
  * C++ for the virtual calls.
  */
 
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 #pragma exceptions off
 
-extern "C" {
-
-void func_09D30770_em82(Unk09C18FD0_502C *obj) {
-    obj->vfunc_24();
+void Unk089BF530::func_09D30770_em82() {
+    this->vfunc_24();
 }
 
-void func_09D30780_em82(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BF530::func_09D30780_em82() {
+    this->vfunc_28();
 }
 
-void func_09D30790_em82(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BF530::func_09D30790_em82() {
+    this->vfunc_28();
 }
 
-void func_09D307A0_em82(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BF530::func_09D307A0_em82() {
+    this->vfunc_28();
 }
 
-void func_09D307B0_em82(void) {
-}
-
+void Unk089BF530::func_09D307B0_em82() {
 }

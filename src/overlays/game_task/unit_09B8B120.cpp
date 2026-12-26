@@ -3,27 +3,27 @@
  * 0x09B8B140 (virtual tail calls, vtable +0x28) and 0x09B8B150 (tail call);
  * the last three have no label of their own.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 extern "C" {
 
 extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 
-void func_09B8B120_game_task(Unk09C18FD0_502C *o) {
-    o->vfunc_28();
+void Unk089BD6A4::func_09B8B120_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B8B130_game_task(Unk09C18FD0_502C *o) {
-    o->vfunc_28();
+void Unk089BD6A4::func_09B8B130_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B8B140_game_task(Unk09C18FD0_502C *o) {
-    o->vfunc_28();
+void Unk089BD6A4::func_09B8B140_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B8B150_game_task(Unk09C18FD0_502C *o) {
-    func_09B672F8_game_task((Unk09C18FD0_502C *)o);
+void Unk089BD6A4::func_09B8B150_game_task() {
+    func_09B672F8_game_task((Unk09C18FD0_502C *)this);
 }
 
 }

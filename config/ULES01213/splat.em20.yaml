@@ -250,7 +250,7 @@ segments:
       - [0x15DF0, cpp, overlays/em20/unit_09D2FF70]
       - [0x15FF0, cpp, overlays/em20/unit_09D30170]
       - [0x16118, cpp, overlays/em20/unit_09D30298]
-      - [0x16188, c, overlays/em20/unit_09D30308]
+      - [0x16188, cpp, overlays/em20/unit_09D30308]
       - [0x16190, cpp, overlays/em20/unit_09D30310]
       - [0x161D8, cpp, overlays/em20/unit_09D30358]
       - [0x16234, pad, pad_09D303B4]

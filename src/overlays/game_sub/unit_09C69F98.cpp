@@ -4,7 +4,7 @@
  * Owns the pointer-to-member constant D_09CE9CD0_game_sub {0, 0x24, 0} in
  * its .data.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 
 /* func_09C69F98_game_sub (0x09C69F98, 0x408 bytes), overlay game_sub.ovl.
@@ -13,10 +13,8 @@
  * Structure and member names are hypotheses read from the code.
  */
 #pragma optimize_for_size off
-typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
-typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
@@ -88,7 +86,7 @@ extern Ofs D_09CE9BF0_game_sub[];
 void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
-void func_09C69F98_game_sub(Unk09D19760_19030_0 *obj) {
+void Unk089BDD00::func_09C69F98_game_sub() {
     s16 n;
     s16 lim;
     s16 step;
@@ -99,24 +97,24 @@ void func_09C69F98_game_sub(Unk09D19760_19030_0 *obj) {
     s16 k;
     Vec tmp;
 
-    n = D_09CE9CA0_game_sub[obj->unk24];
-    lim = D_09CE9CA8_game_sub[obj->unk24];
-    k = D_09D1A088_game_sub[obj->unk24];
-    step = D_09CE9CB0_game_sub[obj->unk24];
-    dur = D_09CE9CB8_game_sub[obj->unk24];
-    tbl = D_09D1A090_game_sub[obj->unk24];
-    e = (Ent *)((char *)obj + 0x60);
-    if (++obj->unk38 > lim) {
-        obj->unk48 &= ~0x10;
+    n = D_09CE9CA0_game_sub[this->unk24];
+    lim = D_09CE9CA8_game_sub[this->unk24];
+    k = D_09D1A088_game_sub[this->unk24];
+    step = D_09CE9CB0_game_sub[this->unk24];
+    dur = D_09CE9CB8_game_sub[this->unk24];
+    tbl = D_09D1A090_game_sub[this->unk24];
+    e = (Ent *)((char *)this + 0x60);
+    if (++this->unk38 > lim) {
+        this->unk48 &= ~0x10;
         {
             PMF pm = &Unk09D19760_19030_0::vfunc_24;
             if (pm) {
-                obj->unk4C = pm;
+                this->unk4C = pm;
             }
         }
         return;
     }
-    obj->unk48 |= 0x10;
+    this->unk48 |= 0x10;
     i = 0;
     if (n > 0) do {
         if (e->child != 0) {
@@ -125,7 +123,7 @@ void func_09C69F98_game_sub(Unk09D19760_19030_0 *obj) {
         if (tbl != 0) {
             dur = tbl[i];
         } else {
-            k = D_09D1A088_game_sub[obj->unk24];
+            k = D_09D1A088_game_sub[this->unk24];
         }
         if (++e->h3A <= 0) {
             k += step;
@@ -135,17 +133,17 @@ void func_09C69F98_game_sub(Unk09D19760_19030_0 *obj) {
             k += step;
             goto next;
         }
-        switch (obj->unk24) {
+        switch (this->unk24) {
         case 0:
             { char *kk = D_09CE9C90_game_sub[k]; k++; func_08852114(D_089CC438, kk, &e->off, (f32)e->h3A); }
             { char *kk = D_09CE9C90_game_sub[k]; k++; func_08852114(D_089CC438, kk, &tmp, (f32)e->h3A); }
-            tmp.x += D_09CE9BF0_game_sub[obj->unk2B].b.x;
-            tmp.y += D_09CE9BF0_game_sub[obj->unk2B].b.y;
-            tmp.z += D_09CE9BF0_game_sub[obj->unk2B].b.z;
+            tmp.x += D_09CE9BF0_game_sub[this->unk2B].b.x;
+            tmp.y += D_09CE9BF0_game_sub[this->unk2B].b.y;
+            tmp.z += D_09CE9BF0_game_sub[this->unk2B].b.z;
             if (e->h38 != 0) {
                 tmp.x = -tmp.x;
             }
-            vec_rot_y(&tmp, 6.2831855f * (360.0f * (f32)obj->unk3A / 65536.0f / 360.0f));
+            vec_rot_y(&tmp, 6.2831855f * (360.0f * (f32)this->unk3A / 65536.0f / 360.0f));
             { char *kk = D_09CE9C90_game_sub[k]; k++; func_08852618(D_089CC438, kk, &e->f30, (f32)e->h3A); }
             e->h3C += e->h3E;
             break;

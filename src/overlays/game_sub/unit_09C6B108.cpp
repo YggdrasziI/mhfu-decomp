@@ -5,7 +5,7 @@
  * {0, 0x24, 0} and D_09CE9D00_game_sub {0, 0x20, 0}.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 /* func_09C6B108_game_sub: clears +0x38, draws three random bytes
  * (func_088900C4) into +0x29..+0x2B, allocates the record at +0x44
@@ -16,10 +16,8 @@
  * each). C, v0..v7 and Obj field names are placeholders.
  */
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef unsigned int u32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -30,26 +28,26 @@ extern s32 func_088900C4(Unk08A631A0 *, s32);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
-void func_09C6B108_game_sub(Unk09D19760_19030_0 *p) {
-    p->unk38 = 0;
-    p->unk29 = (u16)func_088900C4(D_08A631A0, 1);
-    p->unk2A = (u16)func_088900C4(D_08A631A0, 1);
-    p->unk2B = (u16)func_088900C4(D_08A631A0, 1);
-    *(char **)&p->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (p->unk20 & 0xFF000000) >> 24, (p->unk48 & 4) != 0);
-    if (p->unk44 != 0) {
-        p->unk41 = 1;
-        func_09C56DF8_game_sub(p->unk44, p);
+void Unk089BDD28::func_09C6B108_game_sub() {
+    this->unk38 = 0;
+    this->unk29 = (u16)func_088900C4(D_08A631A0, 1);
+    this->unk2A = (u16)func_088900C4(D_08A631A0, 1);
+    this->unk2B = (u16)func_088900C4(D_08A631A0, 1);
+    *(char **)&this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, (this->unk48 & 4) != 0);
+    if (this->unk44 != 0) {
+        this->unk41 = 1;
+        func_09C56DF8_game_sub(this->unk44, this);
     } else {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            p->unk4C = pm;
+            this->unk4C = pm;
         }
         return;
     }
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            p->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }

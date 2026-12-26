@@ -3,17 +3,13 @@
  * Owns two pointers to virtual members at 0x09D27010 and 0x09D27020
  * ({0, 0x28, 0} = C::v8), 12 bytes each, 8-aligned.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
-typedef unsigned char u8;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
-
-extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
 
@@ -38,29 +34,27 @@ static inline void set_pmf_b(Unk09C18FD0_502C *o) {
     }
 }
 
-void func_09D1A5D0_em59(Unk09C18FD0_502C *o) {
-    char *e = get_entry(D_09C121B0, o->unk15);
+void Unk089BF094::func_09D1A5D0_em59() {
+    char *e = get_entry(D_09C121B0, this->unk15);
 
-    switch (o->unkD) {
+    switch (this->unkD) {
     case 6:
-        o->unk1D = 99;
+        this->unk1D = 99;
         break;
     }
-    switch (o->unkD) {
+    switch (this->unkD) {
     case 9:
         if ((*(u16 *)(e + 0x324) != 0x413 && *(u16 *)(e + 0x324) != 0x41D &&
-             *(u16 *)(e + 0x324) != o->unkC2) || o->unk14 == 0) {
-            o->unk14 = 0;
-            set_pmf_a(o);
+             *(u16 *)(e + 0x324) != this->unkC2) || this->unk14 == 0) {
+            this->unk14 = 0;
+            set_pmf_a(this);
         }
         break;
     default:
-        if (*(u16 *)(e + 0x324) != o->unkC2 || o->unk14 == 0) {
-            o->unk14 = 0;
-            set_pmf_b(o);
+        if (*(u16 *)(e + 0x324) != this->unkC2 || this->unk14 == 0) {
+            this->unk14 = 0;
+            set_pmf_b(this);
         }
         break;
     }
-}
-
 }

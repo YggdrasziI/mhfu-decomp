@@ -1,11 +1,10 @@
 /* unit_09B8C158: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B8C158_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
@@ -27,31 +26,31 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09B8C158_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD6E8::func_09B8C158_game_task() {
     char *e;
     F3 sp14;
     u8 c;
 
-    e = get_entry(D_09C121B0_game_task, o->unk15);
-    c = o->unkD;
+    e = get_entry(D_09C121B0_game_task, this->unk15);
+    c = this->unkD;
     switch (c) {
     case 0xE:
     case 0x13:
     case 0x17:
     case 0x18:
     case 0x1A:
-        o->unk1D = 99;
+        this->unk1D = 99;
         break;
     }
-    if (*(u16 *)(e + 0x324) == o->unkC2 && o->unk14 != 0) {
+    if (*(u16 *)(e + 0x324) == this->unkC2 && this->unk14 != 0) {
         return;
     }
-    o->unk14 = 0;
+    this->unk14 = 0;
     sp14.a = D_09C05CA8_game_task.a;
     sp14.b = D_09C05CA8_game_task.b;
     sp14.c = D_09C05CB0_game_task;
     if (__ptmf_test((f32 *)&sp14) != 0) {
-        o->unk78 = *(PMF *)&sp14;
+        this->unk78 = *(PMF *)&sp14;
     }
 }
 

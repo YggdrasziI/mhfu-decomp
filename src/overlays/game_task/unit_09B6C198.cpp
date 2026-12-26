@@ -7,14 +7,13 @@
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
@@ -327,15 +326,15 @@ static inline void set_step_v12(Unk09C18FD0_502C *o) {
     }
 }
 
-void func_09B6C840_game_task(Unk09C18FD0_502C *o) {
-    o->unk14 = 0;
-    set_step_v12(o);
-    if (((Part *)o->unk84) != 0) {
-        func_09B66CF8_game_task(D_09C18FD0_game_task, ((Part *)o->unk84));
-        *(Part **)&o->unk84 = 0;
+void Unk089BD35C::func_09B6C840_game_task() {
+    this->unk14 = 0;
+    set_step_v12(this);
+    if (((Part *)this->unk84) != 0) {
+        func_09B66CF8_game_task(D_09C18FD0_game_task, ((Part *)this->unk84));
+        *(Part **)&this->unk84 = 0;
     }
-    if (o->unkD == 0x16) {
-        func_09B6C8E8_game_task(o);
+    if (this->unkD == 0x16) {
+        func_09B6C8E8_game_task(this);
     }
 }
 
@@ -351,21 +350,21 @@ void func_09B6C8E8_game_task(Unk09C18FD0_502C *o) {
     }
 }
 
-void func_09B6C940_game_task(Unk09C18FD0_502C *o) {
-    switch (o->unkD) {
+void Unk089BD35C::func_09B6C940_game_task() {
+    switch (this->unkD) {
     case 0x14:
     case 0x18:
-        if (IS_LOCAL(o)) {
-            func_09C752D0((Vec *)o->unk40, 0, 1.0f);
-            if (o->unkD == 0x18) {
-                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0x26, o->unk18, o->unk8A);
+        if (IS_LOCAL(this)) {
+            func_09C752D0((Vec *)this->unk40, 0, 1.0f);
+            if (this->unkD == 0x18) {
+                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)this->unk10), (Vec *)this->unk40, 0x26, this->unk18, this->unk8A);
             } else {
-                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)o->unk10), (Vec *)o->unk40, 0, o->unk18, o->unk8A);
+                func_09B642D0_game_task(D_09C18FD0_game_task, ((char *)this->unk10), (Vec *)this->unk40, 0, this->unk18, this->unk8A);
             }
         }
         break;
     }
-    o->vfunc_28();
+    this->vfunc_28();
 }
 
 #pragma optimize_for_size off
@@ -416,65 +415,65 @@ static inline void set_step_v7(Unk09C18FD0_502C *o) {
 
 #define RND() func_088900C4(D_08A631A0, 1)
 
-void func_09B6CA18_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD35C::func_09B6CA18_game_task() {
     Vec v;
     Vec p;
     char *old;
     u32 yaw;
     u32 pitch;
 
-    o->unk89 = 0;
-    o->unk8A = 0;
-    o->unkC2 = 0;
-    if ((u8)func_09B68068_game_task((Unk09C18FD0_502C *)o, o->unkD0) == 0) {
-        o->unk8B = 0xFE;
-        o->unk14 = 0;
-        vec_sub((Vec *)o->unk40, (Vec *)o->unk50, &v);
+    this->unk89 = 0;
+    this->unk8A = 0;
+    this->unkC2 = 0;
+    if ((u8)func_09B68068_game_task((Unk09C18FD0_502C *)this, this->unkD0) == 0) {
+        this->unk8B = 0xFE;
+        this->unk14 = 0;
+        vec_sub((Vec *)this->unk40, (Vec *)this->unk50, &v);
         yaw = TO_ANG(func_09B6C5F0_game_task(v.x, v.z));
         pitch = TO_ANG(-func_09B6C5F0_game_task(v.y, func_09B6C5C8_game_task(v.x * v.x + v.z * v.z)));
         pitch = (u16)(pitch + (u16)(-(RND() & 0x7FF) - 0x200));
         yaw = (u16)(yaw + (u16)((RND() & 0x1FFF) - 0x1000));
-        o->unkA0[0] = 0.0f;
-        o->unkA0[1] = (f32)(RND() & 7);
-        o->unkA0[2] = 7.0f + (f32)(RND() & 3);
-        o->unkB0[0] = 0.0f;
-        o->unkB0[1] = -1.5f - (f32)(RND() & 0x1F) / 32.0f;
-        o->unkB0[2] = 0.0f;
-        vec_rot_x((Vec *)o->unkA0, RAD(pitch));
-        vec_rot_y((Vec *)o->unkA0, RAD(yaw));
+        this->unkA0[0] = 0.0f;
+        this->unkA0[1] = (f32)(RND() & 7);
+        this->unkA0[2] = 7.0f + (f32)(RND() & 3);
+        this->unkB0[0] = 0.0f;
+        this->unkB0[1] = -1.5f - (f32)(RND() & 0x1F) / 32.0f;
+        this->unkB0[2] = 0.0f;
+        vec_rot_x((Vec *)this->unkA0, RAD(pitch));
+        vec_rot_y((Vec *)this->unkA0, RAD(yaw));
     } else {
-        o->unk8B = 0xFF;
-        old = ((char *)o->unk10);
-        o->unk15 = *(u16 *)(*(char **)&o->unk68 + 0x1E6);
-        o->unkF = *(u8 *)(*(char **)&o->unk68 + 0x1E9);
-        o->unk10 = (UnkObj_A *)*(char **)&o->unk68;
-        func_09B67638_game_task((Unk09C18FD0_502C *)o, 0x1000);
-        func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)*(char **)&o->unk68, 0xC, D_09BFDEE8_game_task);
-        o->unk34 = D_09BFDD88_game_task[o->unk26];
-        o->unk38 = 0;
+        this->unk8B = 0xFF;
+        old = ((char *)this->unk10);
+        this->unk15 = *(u16 *)(*(char **)&this->unk68 + 0x1E6);
+        this->unkF = *(u8 *)(*(char **)&this->unk68 + 0x1E9);
+        this->unk10 = (UnkObj_A *)*(char **)&this->unk68;
+        func_09B67638_game_task((Unk09C18FD0_502C *)this, 0x1000);
+        func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)*(char **)&this->unk68, 0xC, D_09BFDEE8_game_task);
+        this->unk34 = D_09BFDD88_game_task[this->unk26];
+        this->unk38 = 0;
         vec_copy((Vec *)(old + 0x200), &p);
         p.y += 150.0f;
-        vec_sub((Vec *)o->unk40, &p, &v);
+        vec_sub((Vec *)this->unk40, &p, &v);
         yaw = TO_ANG(func_09B6C5F0_game_task(v.x, v.z));
         pitch = TO_ANG(-func_09B6C5F0_game_task(v.y, func_09B6C5C8_game_task(v.x * v.x + v.z * v.z)));
-        o->unk90[0] = pitch;
-        o->unk90[1] = (u16)yaw;
-        o->unk66 = yaw;
-        o->unkA0[0] = 0.0f;
-        o->unkA0[1] = 0.0f;
-        o->unkA0[2] = 70.0f;
-        vec_rot_x((Vec *)o->unkA0, RAD(o->unk90[0]));
-        vec_rot_y((Vec *)o->unkA0, RAD(o->unk90[1]));
-        o->unkB0[0] = 0.0f;
-        o->unkB0[1] = -0.4f;
-        o->unkB0[2] = 0.0f;
-        vec_copy((Vec *)o->unk40, (Vec *)o->unk50);
-        if (IS_LOCAL(o)) {
-            func_08883B54(D_08A62D8C, 1, 0x96, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)o), 0, (Vec *)o->unk40, 3, 0, 0, 0);
+        this->unk90[0] = pitch;
+        this->unk90[1] = (u16)yaw;
+        this->unk66 = yaw;
+        this->unkA0[0] = 0.0f;
+        this->unkA0[1] = 0.0f;
+        this->unkA0[2] = 70.0f;
+        vec_rot_x((Vec *)this->unkA0, RAD(this->unk90[0]));
+        vec_rot_y((Vec *)this->unkA0, RAD(this->unk90[1]));
+        this->unkB0[0] = 0.0f;
+        this->unkB0[1] = -0.4f;
+        this->unkB0[2] = 0.0f;
+        vec_copy((Vec *)this->unk40, (Vec *)this->unk50);
+        if (IS_LOCAL(this)) {
+            func_08883B54(D_08A62D8C, 1, 0x96, 0, func_09B67BE8_game_task((Unk09C18FD0_502C *)this), 0, (Vec *)this->unk40, 3, 0, 0, 0);
         }
     }
-    set_step_v7(o);
-    o->vfunc_24();
+    set_step_v7(this);
+    this->vfunc_24();
 }
 
 }

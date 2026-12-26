@@ -2,31 +2,31 @@
  * Bounds (hypothesis): five functions, 0x09B8C2D0-0x09B8C318: four virtual
  * tail calls and one direct tail call.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 extern "C" {
 
 extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 
-void func_09B8C2D0_game_task(Unk09C18FD0_502C *o) {
-    o->vfunc_24();
+void Unk089BD6E8::func_09B8C2D0_game_task() {
+    this->vfunc_24();
 }
 
-void func_09B8C2E0_game_task(Unk09C18FD0_502C *o) {
-    o->vfunc_28();
+void Unk089BD6E8::func_09B8C2E0_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B8C2F0_game_task(Unk09C18FD0_502C *o) {
-    o->vfunc_28();
+void Unk089BD6E8::func_09B8C2F0_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B8C300_game_task(Unk09C18FD0_502C *o) {
-    o->vfunc_28();
+void Unk089BD6E8::func_09B8C300_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B8C310_game_task(Unk09C18FD0_502C *o) {
-    func_09B672F8_game_task((Unk09C18FD0_502C *)o);
+void Unk089BD6E8::func_09B8C310_game_task() {
+    func_09B672F8_game_task((Unk09C18FD0_502C *)this);
 }
 
 }

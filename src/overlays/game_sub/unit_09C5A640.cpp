@@ -5,7 +5,7 @@
  * virtual members at 0x09CE55E8 and 0x09CE55F8.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 /* unit_09C5A640: 0x09C5A640-0x09C5AA50, overlay game_sub.ovl (ULES01213)
  *
@@ -19,7 +19,6 @@
  */
 typedef int s32;
 typedef short s16;
-typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
@@ -49,79 +48,79 @@ extern UnkObj_A_80_110 *func_0886421C(UnkObj_A_80 *, int);
 char *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 void func_09C56DF8_game_sub(char *p, Unk09D19760_19030_0 *v);
 
-void func_09C5A640_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BDBC0::func_09C5A640_game_sub() {
     Vec v;
     char *r;
     UnkObj_A_80_110 *node;
 
-    o->unk38 = 0;
-    switch (o->unk24) {
+    this->unk38 = 0;
+    switch (this->unk24) {
     case 0:
-        o->unk38 = -4;
+        this->unk38 = -4;
         break;
     case 2:
         break;
     case 4:
-        o->unk3A = func_088900C4(D_08A631A0, 1);
+        this->unk3A = func_088900C4(D_08A631A0, 1);
         break;
     case 5:
-        o->unk3C *= 0.8f + 0.0004000000189989805f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
+        this->unk3C *= 0.8f + 0.0004000000189989805f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
         break;
     case 7:
-        o->unk3C *= 0.8f + 0.0004000000189989805f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
-        o->unk3A = func_088900C4(D_08A631A0, 1);
+        this->unk3C *= 0.8f + 0.0004000000189989805f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
+        this->unk3A = func_088900C4(D_08A631A0, 1);
         break;
     case 6:
-        o->unk2A = func_088900C4(D_08A631A0, 1) % 3;
+        this->unk2A = func_088900C4(D_08A631A0, 1) % 3;
         break;
     case 8:
         v.x = 0.010000000707805157f * (f32)((func_088900C4(D_08A631A0, 1) & 0x3FF) - 0x200);
         v.y = 5.0f + 0.010000000707805157f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF);
         v.z = 0.0f;
-        node = func_0886421C((UnkObj_A_80 *)(((char *)o->unkC) + 0x80), o->unk29);
+        node = func_0886421C((UnkObj_A_80 *)(((char *)this->unkC) + 0x80), this->unk29);
         vec_xform(&v, (Mtx *)node->unkD0);
-        o->unk10[0] = node->unkD0[12];
-        o->unk10[1] = node->unkD0[13];
-        o->unk10[2] = node->unkD0[14];
-        o->unk10[0] += v.x;
-        o->unk10[1] += v.y;
-        o->unk10[2] += v.z;
+        this->unk10[0] = node->unkD0[12];
+        this->unk10[1] = node->unkD0[13];
+        this->unk10[2] = node->unkD0[14];
+        this->unk10[0] += v.x;
+        this->unk10[1] += v.y;
+        this->unk10[2] += v.z;
         break;
     case 9:
     case 10:
     case 11:
-        if (o->unk29 & 1) {
-            o->unk38 = -8;
+        if (this->unk29 & 1) {
+            this->unk38 = -8;
         }
-        o->unk2A = func_088900C4(D_08A631A0, 1) >> 8;
-        o->unk2B = func_088900C4(D_08A631A0, 1) >> 8;
-        o->unk3A = func_088900C4(D_08A631A0, 1);
+        this->unk2A = func_088900C4(D_08A631A0, 1) >> 8;
+        this->unk2B = func_088900C4(D_08A631A0, 1) >> 8;
+        this->unk3A = func_088900C4(D_08A631A0, 1);
         break;
     case 12:
-        o->unk3C = 2.0f;
+        this->unk3C = 2.0f;
     case 1:
     case 3:
     default:
-        o->unk2A = func_088900C4(D_08A631A0, 1) >> 8;
-        o->unk2B += (u8)(((func_088900C4(D_08A631A0, 1) & 0xFFF) - 0x800) >> 8);
-        o->unk3A += (s16)((func_088900C4(D_08A631A0, 1) & 0xFFF) - 0x800);
+        this->unk2A = func_088900C4(D_08A631A0, 1) >> 8;
+        this->unk2B += (u8)(((func_088900C4(D_08A631A0, 1) & 0xFFF) - 0x800) >> 8);
+        this->unk3A += (s16)((func_088900C4(D_08A631A0, 1) & 0xFFF) - 0x800);
         break;
     }
-    *(char **)&o->unk44 = r = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 2, 0);
+    *(char **)&this->unk44 = r = func_09C336F0_game_sub(D_09D19760_game_sub, 1, 2, 0);
     if (r == 0) {
-        o->unk48 &= ~0x10;
+        this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
         return;
     }
-    o->unk41 = 1;
-    func_09C56DF8_game_sub(o->unk44, o);
+    this->unk41 = 1;
+    func_09C56DF8_game_sub(this->unk44, this);
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }

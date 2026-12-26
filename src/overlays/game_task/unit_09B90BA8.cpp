@@ -3,15 +3,10 @@
  */
 #include "unk_monsters.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
-typedef float f32;
 
 struct C {
     virtual void v08();
@@ -75,15 +70,15 @@ static inline void set_owner(char *n, Unk09C18FD0_502C *o, PMF pm) {
     }
 }
 
-void func_09B90BA8_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD7F8::func_09B90BA8_game_task() {
     char *s;
 
-    o->unk89 = 0;
-    o->unk8A = 0;
-    o->unkC2 = 0;
-    s = (char *)((char *)o + 0xE0);
+    this->unk89 = 0;
+    this->unk8A = 0;
+    this->unkC2 = 0;
+    s = (char *)((char *)this + 0xE0);
     if (U8(s, 0x4B) <= 0) {
-        if (o->unkD == 1) {
+        if (this->unkD == 1) {
             U8(s, 0x49) = 0xA;
         } else {
             U8(s, 0x49) = 0xD;
@@ -91,23 +86,23 @@ void func_09B90BA8_game_task(Unk09C18FD0_502C *o) {
     } else {
         U8(s, 0x49) = 0;
     }
-    o->unk14 = 0;
-    func_09B674C0_game_task((Unk09C18FD0_502C *)o, (UnkObj_A *)o->unk10, 1, D_09C08738_game_task);
-    o->unk34 = D_09C08700_game_task;
-    o->unk38 = 0;
-    *(char **)&o->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
-    if (((char *)o->unk84) != 0) {
-        set_owner(((char *)o->unk84), o, (PMF)&C::v10);
+    this->unk14 = 0;
+    func_09B674C0_game_task((Unk09C18FD0_502C *)this, (UnkObj_A *)this->unk10, 1, D_09C08738_game_task);
+    this->unk34 = D_09C08700_game_task;
+    this->unk38 = 0;
+    *(char **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
+    if (((char *)this->unk84) != 0) {
+        set_owner(((char *)this->unk84), this, (PMF)&C::v10);
     } else {
-        func_09B672F8_game_task((Unk09C18FD0_502C *)o);
+        func_09B672F8_game_task((Unk09C18FD0_502C *)this);
         return;
     }
-    if (func_088D6A54((UnkObj_A *)o->unk10, 0x19)) {
-        o->unk1E <<= 1;
+    if (func_088D6A54((UnkObj_A *)this->unk10, 0x19)) {
+        this->unk1E <<= 1;
     }
-    func_09B671B8_game_task((Unk09C18FD0_502C *)o);
-    set_pm(o, (PMF)&C::v24);
-    ((C *)o)->v24();
+    func_09B671B8_game_task((Unk09C18FD0_502C *)this);
+    set_pm(this, (PMF)&C::v24);
+    ((C *)this)->v24();
 }
 
 }

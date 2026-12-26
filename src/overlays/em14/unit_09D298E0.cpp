@@ -1,7 +1,7 @@
 /* unit_09D298E0: module em14 (ULES01213)
  * Bounds (hypothesis): one function, func_09D298E0_em14.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 
 typedef int s32;
@@ -29,42 +29,42 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09D298E0_em14(Unk09C18FD0_502C *o) {
+void Unk089BE930::func_09D298E0_em14() {
     char *e;
     u16 h;
 
-    e = get_entry(D_09C121B0, o->unk15);
-    switch (o->unkD) {
+    e = get_entry(D_09C121B0, this->unk15);
+    switch (this->unkD) {
     case 0xE:
     case 0x16:
-        o->unk1D = 0x63;
+        this->unk1D = 0x63;
     case 0x22:
         h = *(u16 *)(e + 0x324);
         if (h == 0x3F9 || h == 0x44C) {
-            if (o->unk14 != 0 && (u32)(*(u8 *)(e + 0x298) - 4) >= 2) {
+            if (this->unk14 != 0 && (u32)(*(u8 *)(e + 0x298) - 4) >= 2) {
                 return;
             }
         }
-        o->unk14 = 0;
+        this->unk14 = 0;
         {
             F3 sp24;
             sp24.a = D_09D2FBB8_em14.a;
             sp24.b = D_09D2FBB8_em14.b;
             sp24.c = D_09D2FBC0_em14;
             if (__ptmf_test((f32 *)&sp24) != 0) {
-                o->unk78 = *(PMF *)&sp24;
+                this->unk78 = *(PMF *)&sp24;
             }
         }
         break;
     default:
-        if (o->unk14 == 0 || (u32)(*(u8 *)(e + 0x298) - 4) < 2) {
+        if (this->unk14 == 0 || (u32)(*(u8 *)(e + 0x298) - 4) < 2) {
             F3 sp18;
-            o->unk14 = 0;
+            this->unk14 = 0;
             sp18.a = D_09D2FBC8_em14.a;
             sp18.b = D_09D2FBC8_em14.b;
             sp18.c = D_09D2FBD0_em14;
             if (__ptmf_test((f32 *)&sp18) != 0) {
-                o->unk78 = *(PMF *)&sp18;
+                this->unk78 = *(PMF *)&sp18;
             }
         }
         break;

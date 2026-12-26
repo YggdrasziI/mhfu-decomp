@@ -3,13 +3,9 @@
  * Owns two pointers to virtual members, 12 bytes each, 8-aligned:
  * 0x09C03D60 {0, 0x10, 0} (v2) and 0x09C03D70 {0, 0x24, 0} (v7).
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef unsigned char u8;
 typedef float f32;
 
 typedef struct Vec {
@@ -48,20 +44,20 @@ static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
     }
 }
 
-void func_09B88600_game_task(Unk09C18FD0_502C *o) {
-    func_09B872E0_game_task((Unk09C18FD0_502C *)o);
-    if (o->unkD != 8) {
-        *(Node **)&o->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
-        if (((Node *)o->unk84) != 0) {
-            set_owner(((Node *)o->unk84), o, &Unk09C18FD0_502C::vfunc_10);
+void Unk089BD5D8::func_09B88600_game_task() {
+    func_09B872E0_game_task((Unk09C18FD0_502C *)this);
+    if (this->unkD != 8) {
+        *(Node **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
+        if (((Node *)this->unk84) != 0) {
+            set_owner(((Node *)this->unk84), this, &Unk09C18FD0_502C::vfunc_10);
         } else {
-            func_09B672F8_game_task((Unk09C18FD0_502C *)o);
+            func_09B672F8_game_task((Unk09C18FD0_502C *)this);
             return;
         }
     }
-    func_09B671B8_game_task((Unk09C18FD0_502C *)o);
-    set_pm(o, &Unk09C18FD0_502C::vfunc_24);
-    o->vfunc_24();
+    func_09B671B8_game_task((Unk09C18FD0_502C *)this);
+    set_pm(this, &Unk09C18FD0_502C::vfunc_24);
+    this->vfunc_24();
 }
 
 }

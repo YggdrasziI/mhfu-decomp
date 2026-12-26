@@ -1,6 +1,6 @@
 #include "unk_ground.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 /* unit_09D1A640: module em54 (ULES01213)
@@ -141,7 +141,7 @@ static inline u16 to_ang(f32 a) {
     return (u16)(s32)(0.5f + 65536.0f * a / 360.0f);
 }
 
-void func_09D1A640_em54(Unk09C18FD0_502C *p) {
+void Unk089BEB90::func_09D1A640_em54() {
     Vec off;
     char *o;
     Sub *sub;
@@ -152,10 +152,10 @@ void func_09D1A640_em54(Unk09C18FD0_502C *p) {
     u16 h1A;
     Node *nd;
 
-    o = ((char *)p->unk10);
-    sub = (Sub *)((char *)p + 0xE0);
+    o = ((char *)this->unk10);
+    sub = (Sub *)((char *)this + 0xE0);
     acc = 0;
-    switch (p->unkD) {
+    switch (this->unkD) {
     case 0:
     case 1:
     case 2:
@@ -163,62 +163,62 @@ void func_09D1A640_em54(Unk09C18FD0_502C *p) {
         e = sub->part;
         acc += sub->idx;
         nd = func_09B66C68(D_09C18FD0);
-        *(Node **)&p->unk84 = nd;
+        *(Node **)&this->unk84 = nd;
         if (nd != 0) {
             nd->id = -1;
-            set_owner(((Node *)p->unk84), p, &Unk09C18FD0_502C::vfunc_10);
+            set_owner(((Node *)this->unk84), this, &Unk09C18FD0_502C::vfunc_10);
         }
         break;
     case 3:
-        *(Node **)&p->unk84 = 0;
-        acc += p->unk8B;
+        *(Node **)&this->unk84 = 0;
+        acc += this->unk8B;
         break;
     }
-    switch (p->unkD) {
+    switch (this->unkD) {
     case 0:
-        p->unk40[1] = func_09C3DA00(D_09D1A060, (Vec *)p->unk40);
-        p->unk40[1] += D_09D35000_em54[0].y * D_09D350B0_em54[sub->idx];
-        p->unkA0[2] = 100.0f;
-        vec_rot_y((Vec *)p->unkA0, ANG(p->unk90[1]));
+        this->unk40[1] = func_09C3DA00(D_09D1A060, (Vec *)this->unk40);
+        this->unk40[1] += D_09D35000_em54[0].y * D_09D350B0_em54[sub->idx];
+        this->unkA0[2] = 100.0f;
+        vec_rot_y((Vec *)this->unkA0, ANG(this->unk90[1]));
         break;
     case 1:
-        p->unkA0[2] = 80.0f;
-        vec_rot_x((Vec *)p->unkA0, ANG(p->unk90[0]));
-        vec_rot_y((Vec *)p->unkA0, ANG(p->unk90[1]));
+        this->unkA0[2] = 80.0f;
+        vec_rot_x((Vec *)this->unkA0, ANG(this->unk90[0]));
+        vec_rot_y((Vec *)this->unkA0, ANG(this->unk90[1]));
         break;
     case 2:
-        sub->height = p->unk40[1] - func_09C3DA00(D_09D1A060, (Vec *)p->unk40);
-        sub->ang = p->unk90[0];
-        p->unk90[0] = to_ang(360.0f * (f32)(u32)sub->ang / 65536.0f);
-        p->unkA0[2] = 100.0f;
-        vec_rot_x((Vec *)p->unkA0, ANG(p->unk90[0]));
-        vec_rot_y((Vec *)p->unkA0, ANG(p->unk90[1]));
+        sub->height = this->unk40[1] - func_09C3DA00(D_09D1A060, (Vec *)this->unk40);
+        sub->ang = this->unk90[0];
+        this->unk90[0] = to_ang(360.0f * (f32)(u32)sub->ang / 65536.0f);
+        this->unkA0[2] = 100.0f;
+        vec_rot_x((Vec *)this->unkA0, ANG(this->unk90[0]));
+        vec_rot_y((Vec *)this->unkA0, ANG(this->unk90[1]));
         break;
     case 3:
         vec_copy(&D_09D35090_em54, &off);
-        vec_rot_y(&off, ANG(p->unk90[1]));
-        p->unk40[0] += off.x;
-        p->unk40[1] += off.y;
-        p->unk40[2] += off.z;
-        h1A = p->unk1A;
+        vec_rot_y(&off, ANG(this->unk90[1]));
+        this->unk40[0] += off.x;
+        this->unk40[1] += off.y;
+        this->unk40[2] += off.z;
+        h1A = this->unk1A;
         break;
     }
-    vec_copy((Vec *)p->unk40, (Vec *)p->unk50);
-    p->unkC2 = 0;
-    n = D_09D350A0_em54[p->unkD];
+    vec_copy((Vec *)this->unk40, (Vec *)this->unk50);
+    this->unkC2 = 0;
+    n = D_09D350A0_em54[this->unkD];
     for (i = 0; i < n; i++, e++) {
         nd = func_09B66C68(D_09C18FD0);
         e->node = nd;
         if (nd != 0) {
             nd->id = i;
-            set_owner(e->node, p, &Unk09C18FD0_502C::vfunc_10);
+            set_owner(e->node, this, &Unk09C18FD0_502C::vfunc_10);
         }
         e->h38 = 0;
         e->h3A = 0;
         e->h3C = 0;
         e->vel.x = 0.0f;
         e->vel.y = 0.0f;
-        switch (p->unkD) {
+        switch (this->unkD) {
         case 0:
             e->b43 = 1;
             break;
@@ -231,7 +231,7 @@ void func_09D1A640_em54(Unk09C18FD0_502C *p) {
             e->b42 = 1;
             e->h3E = -i * 5 - 15;
             e->vel.z = 100.0f + (-500.0f + D_09D35000_em54[i + 1].z) / 10.0f;
-            vec_rot_y(&e->vel, ANG(p->unk90[1]));
+            vec_rot_y(&e->vel, ANG(this->unk90[1]));
         } else if (i < 5) {
             e->b42 = 0;
             e->h3E = -(i - 3) * 4 - 5;
@@ -240,20 +240,20 @@ void func_09D1A640_em54(Unk09C18FD0_502C *p) {
             e->b42 = 2;
             e->h3E = -(i - 5) * 3;
             e->vel.z = 100.0f + (-300.0f + -200.0f * func_088526B4(D_089CC438)) / 6.0f;
-            vec_rot_y(&e->vel, ANG(p->unk90[1]));
+            vec_rot_y(&e->vel, ANG(this->unk90[1]));
         }
     }
-    func_09B674C0((Unk09C18FD0_502C *)p, (UnkObj_A *)o, D_09D34E88_em54[p->unkD] + acc, D_09D34E80_em54);
-    p->unk34 = D_09D34D60_em54[p->unk26];
-    p->unk38 = 0;
-    switch (p->unkD) {
+    func_09B674C0((Unk09C18FD0_502C *)this, (UnkObj_A *)o, D_09D34E88_em54[this->unkD] + acc, D_09D34E80_em54);
+    this->unk34 = D_09D34D60_em54[this->unk26];
+    this->unk38 = 0;
+    switch (this->unkD) {
     case 3:
-        p->unk1A = h1A;
+        this->unk1A = h1A;
         break;
     }
-    func_09B671B8((Unk09C18FD0_502C *)p);
-    set_pm(p, &Unk09C18FD0_502C::vfunc_24);
-    p->vfunc_24();
+    func_09B671B8((Unk09C18FD0_502C *)this);
+    set_pm(this, &Unk09C18FD0_502C::vfunc_24);
+    this->vfunc_24();
 }
 
 }

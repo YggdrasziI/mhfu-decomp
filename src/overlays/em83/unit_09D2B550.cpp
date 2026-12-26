@@ -5,7 +5,7 @@
  * func_09D2B590_em83 (tail call to func_09B672F8).
  * C++ for the virtual calls.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -14,24 +14,24 @@ extern "C" {
 
 extern void func_09B672F8(Unk09C18FD0_502C *);
 
-void func_09D2B550_em83(Unk09C18FD0_502C *obj) {
-    obj->vfunc_24();
+void Unk089BF574::func_09D2B550_em83() {
+    this->vfunc_24();
 }
 
-void func_09D2B560_em83(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BF574::func_09D2B560_em83() {
+    this->vfunc_28();
 }
 
-void func_09D2B570_em83(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BF574::func_09D2B570_em83() {
+    this->vfunc_28();
 }
 
-void func_09D2B580_em83(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BF574::func_09D2B580_em83() {
+    this->vfunc_28();
 }
 
-void func_09D2B590_em83(Unk09C18FD0_502C *arg0, s32 arg1) {
-    func_09B672F8((Unk09C18FD0_502C *)(s32)arg0);
+void Unk089BF574::func_09D2B590_em83(s32 arg1) {
+    func_09B672F8((Unk09C18FD0_502C *)(s32)this);
 }
 
 }

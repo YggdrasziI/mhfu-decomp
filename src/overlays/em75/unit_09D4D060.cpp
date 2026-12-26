@@ -7,11 +7,10 @@
 #include "unk_monsters.h"
 #include "unk_main.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
@@ -31,7 +30,6 @@ struct Ent3 {
     Vec v0;
     Vec v10;
 };
-
 
 struct Part {
     char pad0[0x30];
@@ -151,62 +149,62 @@ SET_STEP(set_step, D_09D61D00_em75, D_09D61D08_em75)
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 #define RND() func_088900C4(D_08A631A0, 1)
 
-void func_09D4D060_em75(Unk09C18FD0_502C *o) {
+void Unk089BF43C::func_09D4D060_em75() {
     char *owner;
     Ent *e;
     Ent3 *e3;
 
-    owner = get_entry(D_09C121B0, o->unk15);
+    owner = get_entry(D_09C121B0, this->unk15);
     if (owner == 0) {
-        end_no_owner(o);
+        end_no_owner(this);
         return;
     }
-    func_09B67638((Unk09C18FD0_502C *)o, 0x200);
-    func_09B674C0((Unk09C18FD0_502C *)o, (UnkObj_A *)owner, o->unkD, D_09D61780_em75);
-    o->unk34 = D_09D616F8_em75[o->unk26];
-    o->unk38 = 0;
-    o->unk18 = *(u16 *)(owner + 0x29A);
-    o->unkC2 = 0;
-    *(s16 *)((char *)o + 0xE2) = 0;
-    *(f32 *)((char *)o + 0xEC) = 1.0f;
-    *(u8 *)((char *)o + 0x153) = 0;
-    vec_zero((Vec *)((char *)o + 0x100));
-    switch (o->unkD) {
+    func_09B67638((Unk09C18FD0_502C *)this, 0x200);
+    func_09B674C0((Unk09C18FD0_502C *)this, (UnkObj_A *)owner, this->unkD, D_09D61780_em75);
+    this->unk34 = D_09D616F8_em75[this->unk26];
+    this->unk38 = 0;
+    this->unk18 = *(u16 *)(owner + 0x29A);
+    this->unkC2 = 0;
+    *(s16 *)((char *)this + 0xE2) = 0;
+    *(f32 *)((char *)this + 0xEC) = 1.0f;
+    *(u8 *)((char *)this + 0x153) = 0;
+    vec_zero((Vec *)((char *)this + 0x100));
+    switch (this->unkD) {
     case 1:
-        e = &D_09D61790_em75[*(u8 *)((char *)o + 0xE0)];
-        vec_set((Vec *)((char *)o + 0x130), ANG((u16)RND() % 0x38E), 0.0f, ANG((u16)RND() % 0x71C), 0.0f);
-        vec_set((Vec *)((char *)o + 0x120), ANG(RND()), ANG(RND()), ANG(RND()), 0.0f);
-        vec_set((Vec *)((char *)o + 0x110), 0.0f, e->f4 + 0.1f * (f32)((u16)RND() % ((s32)e->f14 * 10)),
+        e = &D_09D61790_em75[*(u8 *)((char *)this + 0xE0)];
+        vec_set((Vec *)((char *)this + 0x130), ANG((u16)RND() % 0x38E), 0.0f, ANG((u16)RND() % 0x71C), 0.0f);
+        vec_set((Vec *)((char *)this + 0x120), ANG(RND()), ANG(RND()), ANG(RND()), 0.0f);
+        vec_set((Vec *)((char *)this + 0x110), 0.0f, e->f4 + 0.1f * (f32)((u16)RND() % ((s32)e->f14 * 10)),
                 e->f8 + (f32)((u16)RND() % (s32)e->f18), 0.0f);
-        vec_scale((Vec *)((char *)o + 0x110), *(f32 *)((char *)o + 0xE8));
-        *(Part **)&o->unk84 = func_09B66C68(D_09C18FD0);
-        if (((Part *)o->unk84) != 0) {
-            set_draw1(((Part *)o->unk84), o);
+        vec_scale((Vec *)((char *)this + 0x110), *(f32 *)((char *)this + 0xE8));
+        *(Part **)&this->unk84 = func_09B66C68(D_09C18FD0);
+        if (((Part *)this->unk84) != 0) {
+            set_draw1(((Part *)this->unk84), this);
         } else {
-            end_no_part1(o);
+            end_no_part1(this);
             return;
         }
         break;
     case 3:
-        e3 = &D_09D61820_em75[*(u8 *)((char *)o + 0xE0)];
-        vec_set((Vec *)((char *)o + 0x120), ANG(o->unk90[0]) + e3->v0.x, ANG(o->unk90[1]), 0.0f, 0.0f);
-        vec_copy(&e3->v10, (Vec *)((char *)o + 0x110));
-        vec_scale((Vec *)((char *)o + 0x110), *(f32 *)((char *)o + 0xE8));
-        *(u8 *)((char *)o + 0x152) = 0;
-        *(Part **)&o->unk84 = func_09B66C68(D_09C18FD0);
-        if (((Part *)o->unk84) != 0) {
-            set_draw3(((Part *)o->unk84), o);
+        e3 = &D_09D61820_em75[*(u8 *)((char *)this + 0xE0)];
+        vec_set((Vec *)((char *)this + 0x120), ANG(this->unk90[0]) + e3->v0.x, ANG(this->unk90[1]), 0.0f, 0.0f);
+        vec_copy(&e3->v10, (Vec *)((char *)this + 0x110));
+        vec_scale((Vec *)((char *)this + 0x110), *(f32 *)((char *)this + 0xE8));
+        *(u8 *)((char *)this + 0x152) = 0;
+        *(Part **)&this->unk84 = func_09B66C68(D_09C18FD0);
+        if (((Part *)this->unk84) != 0) {
+            set_draw3(((Part *)this->unk84), this);
         } else {
-            end_no_part3(o);
+            end_no_part3(this);
             return;
         }
-        *(u8 *)((char *)o + 0x151) = 0;
-        *(u8 *)((char *)o + 0x150) = 0;
+        *(u8 *)((char *)this + 0x151) = 0;
+        *(u8 *)((char *)this + 0x150) = 0;
         break;
     }
-    func_09B671B8((Unk09C18FD0_502C *)o);
-    o->vfunc_24();
-    set_step(o);
+    func_09B671B8((Unk09C18FD0_502C *)this);
+    this->vfunc_24();
+    set_step(this);
 }
 
 }

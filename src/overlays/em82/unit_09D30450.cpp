@@ -2,7 +2,7 @@
  * Bounds (hypothesis): one function, func_09D30450_em82.
  * Close to func_09D2F050_em40 (src/overlays/em40/unit_09D2F050.cpp) without the virtual call.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 #include "unk_objects.h"
 
@@ -59,15 +59,15 @@ static inline void set_pmf(char *o) {
     }
 }
 
-void func_09D30450_em82(Unk09C18FD0_502C *arg0) {
-    char *o = (char *)arg0;
+void Unk089BF530::func_09D30450_em82() {
+    char *o = (char *)this;
     char *e;
     s32 a;
     s32 b;
 
     e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
-    func_09B67638((Unk09C18FD0_502C *)arg0, 0x20);
-    func_09B674C0((Unk09C18FD0_502C *)arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D37BF8_em82);
+    func_09B67638((Unk09C18FD0_502C *)this, 0x20);
+    func_09B674C0((Unk09C18FD0_502C *)this, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D37BF8_em82);
     *(s32 *)(o + 0x34) = D_09D37798_em82[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
@@ -79,7 +79,7 @@ void func_09D30450_em82(Unk09C18FD0_502C *arg0) {
             *(u8 *)(o + 0x1C) = 0;
         }
     }
-    func_09B671B8((Unk09C18FD0_502C *)arg0);
+    func_09B671B8((Unk09C18FD0_502C *)this);
     set_pmf(o);
 }
 

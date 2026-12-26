@@ -3,12 +3,9 @@
  * Owns the pointer(s) to member at 0x09BFE0A0 and 0x09BFE0B0 (virtual, +0x28).
  */
 
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
@@ -60,36 +57,36 @@ static inline void set_step2(Unk09C18FD0_502C *o) {
     }
 }
 
-void func_09B6B728_game_task(Unk09C18FD0_502C *o) {
-    vec_copy((Vec *)o->unk40, (Vec *)o->unk50);
-    if (o->unk3C != 0) {
-        o->unk14 = 0;
-        set_step(o);
+void Unk089BD35C::func_09B6B728_game_task() {
+    vec_copy((Vec *)this->unk40, (Vec *)this->unk50);
+    if (this->unk3C != 0) {
+        this->unk14 = 0;
+        set_step(this);
         return;
     }
-    if (o->unk8B == 0xFF) {
-        func_09B6D078_game_task(o);
-    } else if (o->unk8B == 0xFE) {
-        if (func_09B6D148_game_task(o) != 0) {
-            set_step2(o);
+    if (this->unk8B == 0xFF) {
+        func_09B6D078_game_task(this);
+    } else if (this->unk8B == 0xFE) {
+        if (func_09B6D148_game_task(this) != 0) {
+            set_step2(this);
             return;
         }
     } else {
-        switch (D_09BFDF30_game_task[o->unkD]) {
+        switch (D_09BFDF30_game_task[this->unkD]) {
         default:
-            func_09B6B8D8_game_task(o);
+            func_09B6B8D8_game_task(this);
             break;
         case 1:
-            func_09B6BDC0_game_task(o);
+            func_09B6BDC0_game_task(this);
             break;
         case 2:
-            func_09B6C198_game_task(o);
+            func_09B6C198_game_task(this);
             break;
         }
     }
-    if (((Part *)o->unk84) != 0) {
-        vec_copy((Vec *)o->unk40, &((Part *)o->unk84)->pos);
-        ((Part *)o->unk84)->flags &= ~4;
+    if (((Part *)this->unk84) != 0) {
+        vec_copy((Vec *)this->unk40, &((Part *)this->unk84)->pos);
+        ((Part *)this->unk84)->flags &= ~4;
     }
 }
 

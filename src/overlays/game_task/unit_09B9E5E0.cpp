@@ -4,17 +4,13 @@
  * C++ for the virtual call.
  */
 
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 #pragma exceptions off
 
-extern "C" {
-
-void func_09B9E5E0_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BDA18::func_09B9E5E0_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B9E5F0_game_task(void) {
-}
-
+void Unk089BDA18::func_09B9E5F0_game_task() {
 }

@@ -1,7 +1,7 @@
 /* unit_09B6EF50: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6EF50_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_main.h"
 #include "unk_objects.h"
 #include "unk_game.h"
@@ -142,10 +142,10 @@ static inline void hit_step(Unk09C18FD0_502C *o, char *e) {
 
 #define rad_to_ang(r) ((u16)(s32)(0.5f + 65536.0f * (r) / 6.2831855f))
 
-void func_09B6EF50_game_task(Unk09C18FD0_502C *arg0) {
+void Unk089BD3A0::func_09B6EF50_game_task() {
     Vec d;
     Vec t;
-    Unk09C18FD0_502C *o = arg0;
+    Unk09C18FD0_502C *o = this;
     char *e = (char *)o + 0xF0;
     char *old;
     u32 yaw;
@@ -177,8 +177,8 @@ void func_09B6EF50_game_task(Unk09C18FD0_502C *arg0) {
         o->unk15 = *(u16 *)(*(char **)&o->unk68 + 0x1E6);
         o->unkF = *(u8 *)(*(char **)&o->unk68 + 0x1E9);
         o->unk10 = (UnkObj_A *)*(char **)&o->unk68;
-        func_09B67638_game_task(arg0, 0x1200);
-        func_09B674C0_game_task(arg0, (UnkObj_A *)*(char **)&o->unk68, 0x22, D_09BFE6D8_game_task);
+        func_09B67638_game_task(this, 0x1200);
+        func_09B674C0_game_task(this, (UnkObj_A *)*(char **)&o->unk68, 0x22, D_09BFE6D8_game_task);
         o->unk34 = D_09BFE370_game_task[o->unk26];
         o->unk38 = 0;
         vec_copy((Vec *)((char *)o + 0x40), (Vec *)(e + 0x10));
@@ -202,7 +202,7 @@ void func_09B6EF50_game_task(Unk09C18FD0_502C *arg0) {
         func_09B726A0_game_task((Unk09C18FD0_502C *)o, 2);
     }
     set_F68((char *)o);
-    arg0->vfunc_24();
+    this->vfunc_24();
 }
 
 }

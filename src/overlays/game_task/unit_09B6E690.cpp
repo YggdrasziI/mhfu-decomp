@@ -1,12 +1,9 @@
 /* unit_09B6E690: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6E690_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
@@ -37,15 +34,15 @@ extern void func_09B72DB8_game_task(Unk09C18FD0_502C *);
 
 SET_STATE(set_E88, D_09BFEE88_game_task, D_09BFEE90_game_task)
 
-void func_09B6E690_game_task(Unk09C18FD0_502C *o) {
-    o->unk14 = 0;
-    set_E88((char *)o);
-    if (((char *)o->unk84) != 0) {
-        func_09B66CF8_game_task(D_09C18FD0_game_task, ((char *)o->unk84));
-        *(char **)&o->unk84 = 0;
+void Unk089BD3A0::func_09B6E690_game_task() {
+    this->unk14 = 0;
+    set_E88((char *)this);
+    if (((char *)this->unk84) != 0) {
+        func_09B66CF8_game_task(D_09C18FD0_game_task, ((char *)this->unk84));
+        *(char **)&this->unk84 = 0;
     }
-    if (*(u8 *)((char *)o + 0x117) > 0) {
-        func_09B72DB8_game_task(o);
+    if (*(u8 *)((char *)this + 0x117) > 0) {
+        func_09B72DB8_game_task(this);
     }
 }
 

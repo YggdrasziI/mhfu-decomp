@@ -3,15 +3,9 @@
  */
 #include "unk_monsters.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef signed char s8;
-typedef float f32;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 
@@ -38,12 +32,12 @@ static inline char *get_entry(char *base, s32 i) {
     return ((char **)(base + 0x1220))[i];
 }
 
-void func_09B922B8_game_task(Unk09C18FD0_502C *o) {
-    o->unk14 = 0;
-    set_pm(o, (PMF)&Unk09C18FD0_502C::vfunc_38);
-    if (((char *)o->unk84) != 0) {
-        func_09B66CF8_game_task(D_09C18FD0_game_task, ((char *)o->unk84));
-        *(char **)&o->unk84 = 0;
+void Unk089BD7F8::func_09B922B8_game_task() {
+    this->unk14 = 0;
+    set_pm(this, (PMF)&Unk09C18FD0_502C::vfunc_38);
+    if (((char *)this->unk84) != 0) {
+        func_09B66CF8_game_task(D_09C18FD0_game_task, ((char *)this->unk84));
+        *(char **)&this->unk84 = 0;
     }
 }
 

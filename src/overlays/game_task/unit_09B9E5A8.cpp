@@ -4,7 +4,7 @@
  * vtable +0x28) and func_09B9E5D8_game_task (tail call to
  * func_09B672F8_game_task). C++ for the virtual calls.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -13,20 +13,20 @@ extern "C" {
 
 extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 
-void func_09B9E5A8_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BDA18::func_09B9E5A8_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B9E5B8_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BDA18::func_09B9E5B8_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B9E5C8_game_task(Unk09C18FD0_502C *obj) {
-    obj->vfunc_28();
+void Unk089BDA18::func_09B9E5C8_game_task() {
+    this->vfunc_28();
 }
 
-void func_09B9E5D8_game_task(Unk09C18FD0_502C *arg0, s32 arg1) {
-    func_09B672F8_game_task((Unk09C18FD0_502C *)(s32)arg0);
+void Unk089BDA18::func_09B9E5D8_game_task(s32 arg1) {
+    func_09B672F8_game_task((Unk09C18FD0_502C *)(s32)this);
 }
 
 }

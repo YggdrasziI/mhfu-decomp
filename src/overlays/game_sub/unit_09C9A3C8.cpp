@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C9A3C8_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 
 /* func_09C9A3C8_game_sub (game_sub.ovl, ULES01213): clears flag 0x10 of the
@@ -47,16 +47,16 @@ static inline f32 sin_vfpu(f32 x) {
     return r;
 }
 
-void func_09C9A3C8_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BDF80::func_09C9A3C8_game_sub() {
     char *owner;
     Unk09AC46B0 *p;
     s16 k;
 
-    o->unk48 &= ~0x10;
-    owner = ((char *)o->unkC);
+    this->unk48 &= ~0x10;
+    owner = ((char *)this->unkC);
     p = (Unk09AC46B0 *)*(char **)(owner + 0x2F4);
     if (p == 0 || (s32)((*(u32 *)(owner + 4) & 2) != 0) == 0 || (u8)func_08865BAC((UnkObj_A *)owner) == 0) return;
-    (o->unk38)++;
+    (this->unk38)++;
     if (p->unk1E9 != 2) {
         k = 0;
     } else {
@@ -74,10 +74,10 @@ void func_09C9A3C8_game_sub(Unk09D19760_19030_0 *o) {
         }
     }
     {
-        f32 s = 4.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(u16)(o->unk38 << 10) / 65536.0f / 360.0f));
-        (((f32 *)o->unk44))[4] = p->unk200;
-        (((f32 *)o->unk44))[5] = s + (p->unk204 + D_09CF3448_game_sub[k]);
-        (((f32 *)o->unk44))[6] = p->unk208;
+        f32 s = 4.0f * sin_vfpu(6.2831855f * (360.0f * (f32)(u16)(this->unk38 << 10) / 65536.0f / 360.0f));
+        (((f32 *)this->unk44))[4] = p->unk200;
+        (((f32 *)this->unk44))[5] = s + (p->unk204 + D_09CF3448_game_sub[k]);
+        (((f32 *)this->unk44))[6] = p->unk208;
     }
-    o->unk48 |= 0x10;
+    this->unk48 |= 0x10;
 }

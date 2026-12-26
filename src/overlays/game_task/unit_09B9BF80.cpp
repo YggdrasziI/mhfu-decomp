@@ -1,14 +1,9 @@
 /* unit_09B9BF80: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9BF80_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
@@ -31,11 +26,11 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
     }
 }
 
-void func_09B9BF80_game_task(Unk09C18FD0_502C *o) {
-    o->unk1D = 0x63;
-    if (++o->unkC2 > o->unk8B) {
-        o->unk1D = 0;
-        set_pmf(o);
+void Unk089BD908::func_09B9BF80_game_task() {
+    this->unk1D = 0x63;
+    if (++this->unkC2 > this->unk8B) {
+        this->unk1D = 0;
+        set_pmf(this);
     }
 }
 

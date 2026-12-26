@@ -15,12 +15,9 @@
  * .data, 12 bytes each. C is a placeholder class.
  * Structure and member names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
-typedef int s32;
-typedef short s16;
 typedef unsigned char u8;
-typedef unsigned int u32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -29,28 +26,28 @@ extern "C" {
 extern void func_09C9C2E8_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C9C4A0_game_sub(Unk09D19760_19030_0 *);
 
-void func_09C9C1D0_game_sub(Unk09D19760_19030_0 *o) {
-    if ((u8)!((o->unk48 & 2) != 0) == 0) {
+void Unk089BDFD0::func_09C9C1D0_game_sub() {
+    if ((u8)!((this->unk48 & 2) != 0) == 0) {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
         return;
     }
-    o->unk38 = 0;
-    switch (o->unk24) {
+    this->unk38 = 0;
+    switch (this->unk24) {
     case 0:
     case 0xB:
-        func_09C9C2E8_game_sub(o);
+        func_09C9C2E8_game_sub(this);
         break;
     default:
-        func_09C9C4A0_game_sub(o);
+        func_09C9C4A0_game_sub(this);
         break;
     }
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }

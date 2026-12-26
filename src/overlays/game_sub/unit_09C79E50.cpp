@@ -1,0 +1,53 @@
+/* func_09C79E50_game_sub (game_sub.ovl, ULES01213) */
+#include "unk_lists.h"
+#include "unk_objects.h"
+#include "unk_draw.h"
+#include "unk_camera.h"
+#include "unk_game.h"
+#pragma exceptions off
+
+typedef signed int s32;
+typedef short s16;
+typedef unsigned char u8;
+
+extern "C" {
+
+extern s16 D_09CEC118_game_sub[];
+extern Unk089CC438 *D_089CC438;
+extern Unk089CBBE4 *D_089CBBE4;
+extern Unk089CBFFC *D_089CBFFC;
+extern s32 func_08814048(Unk089CBBE4 *, Unk09A652A0 *);
+extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
+
+void Unk089BDDC8::func_09C79E50_game_sub() {
+    s32 n;
+    char **slot;
+    s32 i;
+    char *e;
+    u8 kind;
+
+    slot = (char **)((char *)this + 0x60);
+    kind = this->unk24;
+    n = D_09CEC118_game_sub[kind];
+
+    if (kind == 2 || kind == 8 || kind == 9) {
+        if (this->unk2B == 1
+            && (s32)(this->unkC->unk1E6 == D_089CC438->unk28) == 1
+            && (u8)func_08814048(D_089CBBE4, (Unk09A652A0 *)(this->unkC)) == 1) {
+            return;
+        }
+    }
+    i = 0;
+    if (n > 0) {
+        do {
+            e = *slot;
+            if (e != 0 && (s32)((*(s32 *)(e + 4) & 4) != 0) == 0) {
+                func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)e, e + 0x10, 0);
+            }
+            i++;
+            slot += 0x10;
+        } while (i < n);
+    }
+}
+
+}

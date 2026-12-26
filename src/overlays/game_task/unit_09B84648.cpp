@@ -1,10 +1,9 @@
 /* unit_09B84648: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B84648_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned char u8;
 
 struct C {
     virtual void v08();
@@ -32,16 +31,16 @@ extern "C" {
 
 extern void func_09B672F8_game_task(Unk09C18FD0_502C *);
 
-void func_09B84648_game_task(Unk09C18FD0_502C *o) {
-    switch (o->unk8B) {
+void Unk089BD4B0::func_09B84648_game_task() {
+    switch (this->unk8B) {
     case 1:
-        ((C *)(char *)o)->v48((s32)(char *)o->unk10);
+        ((C *)(char *)this)->v48((s32)(char *)this->unk10);
         break;
     case 2:
-        ((C *)(char *)o)->v50((s32)(char *)o->unk10);
+        ((C *)(char *)this)->v50((s32)(char *)this->unk10);
         break;
     }
-    func_09B672F8_game_task((Unk09C18FD0_502C *)(char *)o);
+    func_09B672F8_game_task((Unk09C18FD0_502C *)(char *)this);
 }
 
 }

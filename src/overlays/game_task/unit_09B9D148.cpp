@@ -1,7 +1,7 @@
 /* unit_09B9D148: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9D148_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_player.h"
 #include "unk_main.h"
 #include "unk_objects.h"
@@ -12,7 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
-typedef unsigned long long u64;
 typedef float f32;
 
 typedef struct { f32 a, b; } F2;
@@ -59,8 +58,8 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
     }
 }
 
-void func_09B9D148_game_task(Unk09C18FD0_502C *arg0) {
-    Unk09C18FD0_502C *o = arg0;
+void Unk089BD9D4::func_09B9D148_game_task() {
+    Unk09C18FD0_502C *o = this;
     Unk088CE05C *e;
     u16 id;
     s16 val;
@@ -68,10 +67,10 @@ void func_09B9D148_game_task(Unk09C18FD0_502C *arg0) {
     s32 b;
 
     e = func_088DCEBC(D_09A4F0C4, o->unk15);
-    func_09B67638_game_task(arg0, 0x820);
+    func_09B67638_game_task(this, 0x820);
     o->unk3C = 0;
     o->unk18 = e->unk29A;
-    func_09B674C0_game_task(arg0, e, o->unkD + 1, D_09C0B688_game_task);
+    func_09B674C0_game_task(this, e, o->unkD + 1, D_09C0B688_game_task);
     o->unk34 = D_09C0B5D8_game_task[o->unk26];
     o->unk38 = 0;
     id = 0;
@@ -93,7 +92,7 @@ void func_09B9D148_game_task(Unk09C18FD0_502C *arg0) {
     case 3:
     case 4:
     case 5:
-        func_09B67638_game_task(arg0, 0x40);
+        func_09B67638_game_task(this, 0x40);
         break;
     }
     o->unk2B &= 0x3F;
@@ -112,8 +111,8 @@ void func_09B9D148_game_task(Unk09C18FD0_502C *arg0) {
             o->unk1C = 0;
         }
     }
-    func_09B671B8_game_task(arg0);
-    arg0->vfunc_24();
+    func_09B671B8_game_task(this);
+    this->vfunc_24();
     set_pmf(o);
 }
 

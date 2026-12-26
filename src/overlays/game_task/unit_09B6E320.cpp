@@ -1,13 +1,9 @@
 /* unit_09B6E320: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B6E320_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
@@ -67,17 +63,17 @@ static inline void set_owner(char *n, Unk09C18FD0_502C *o) {
     }
 }
 
-void func_09B6E320_game_task(Unk09C18FD0_502C *o) {
-    func_09B6F780_game_task(o);
-    func_09B671B8_game_task((Unk09C18FD0_502C *)(char *)o);
-    set_E28((char *)o);
-    *(char **)&o->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
-    if (((char *)o->unk84) != 0) {
-        *(s32 *)(((char *)o->unk84) + 0x10) = -1;
-        vec_copy((Vec *)(o->unk40), (Vec *)(((char *)o->unk84) + 0x20));
-        set_owner(((char *)o->unk84), o);
+void Unk089BD3A0::func_09B6E320_game_task() {
+    func_09B6F780_game_task(this);
+    func_09B671B8_game_task((Unk09C18FD0_502C *)(char *)this);
+    set_E28((char *)this);
+    *(char **)&this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
+    if (((char *)this->unk84) != 0) {
+        *(s32 *)(((char *)this->unk84) + 0x10) = -1;
+        vec_copy((Vec *)(this->unk40), (Vec *)(((char *)this->unk84) + 0x20));
+        set_owner(((char *)this->unk84), this);
     } else {
-        set_E48((char *)o);
+        set_E48((char *)this);
     }
 }
 

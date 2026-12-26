@@ -1,7 +1,7 @@
 /* unit_09D1FFC8: module em33 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1FFC8_em33.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -50,8 +50,8 @@ static inline void set_pmf(Unk09D19760_19030_0 *o) {
     }
 }
 
-void func_09D1FFC8_em33(Unk09D19760_19030_0 *arg0) {
-    Unk09D19760_19030_0 *o = arg0;
+void Unk089BEAD4::func_09D1FFC8_em33() {
+    Unk09D19760_19030_0 *o = this;
     char *p;
     f32 s;
 
@@ -60,5 +60,5 @@ void func_09D1FFC8_em33(Unk09D19760_19030_0 *arg0) {
     s = *(f32 *)(p + 0x220) / D_09BB89B0[*(u8 *)(p + 0x1E8)].unk40[0];
     vec_set((Vec *)((char *)o + 0x70), s, s, s, 0.0f);
     set_pmf(o);
-    arg0->vfunc_20();
+    this->vfunc_20();
 }

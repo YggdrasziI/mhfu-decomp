@@ -3,14 +3,11 @@
  */
 #include "unk_monsters.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
 typedef float f32;
 
 struct C {
@@ -74,88 +71,88 @@ static inline s32 between(char *e, f32 a, f32 b) {
     return 0;
 }
 
-void func_09B8FC50_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD7B4::func_09B8FC50_game_task() {
     char *e;
 
-    e = get_entry(D_09C121B0_game_task, o->unk15);
-    switch (o->unkD) {
+    e = get_entry(D_09C121B0_game_task, this->unk15);
+    switch (this->unkD) {
     case 0xF:
     case 0x1D:
     case 0x23:
-        o->unk1D = 0x63;
+        this->unk1D = 0x63;
         break;
     case 0x1F:
         if (U16(e, 0x324) == 0x411) {
             if (AT(214.0f) != 0) {
-                o->unk14 = 0;
+                this->unk14 = 0;
             } else if (AT(176.0f) != 0) {
                 if (((C *)e)->v54() == 1) {
-                    o->unk14 = 0;
+                    this->unk14 = 0;
                 } else {
-                    o->unk26 = 0x17;
+                    this->unk26 = 0x17;
                 }
             } else if (AT(148.0f) != 0) {
-                o->unk26 = 2;
+                this->unk26 = 2;
             } else if (AT(98.0f) != 0) {
-                o->unk26 = 3;
+                this->unk26 = 3;
             } else if (AT(52.0f) != 0) {
-                o->unk26 = 2;
+                this->unk26 = 2;
             } else {
-                o->unk26 = 3;
+                this->unk26 = 3;
             }
         }
-        o->unk34 = D_09C080F0_game_task[o->unk26];
+        this->unk34 = D_09C080F0_game_task[this->unk26];
         break;
     case 0x21:
     case 0x2B:
-        if (U16(e, 0x324) == o->unkC2) {
-            o->unk1D = 0x14;
-        } else if (U16(e, 0x324) != 0x419 || o->unk14 == 0) {
-            o->unk14 = 0;
-            set_pm(o, (PMF)&C::v28);
+        if (U16(e, 0x324) == this->unkC2) {
+            this->unk1D = 0x14;
+        } else if (U16(e, 0x324) != 0x419 || this->unk14 == 0) {
+            this->unk14 = 0;
+            set_pm(this, (PMF)&C::v28);
         }
         return;
     case 0x24:
-        o->unk1D = 0x63;
+        this->unk1D = 0x63;
         if (U16(e, 0x324) == 0x413) {
             if (AT(34.0f) == 0 || (u8)between(e, 54.0f, 86.0f)) {
-                o->unk26 = 2;
+                this->unk26 = 2;
             } else {
-                o->unk26 = 3;
+                this->unk26 = 3;
             }
         }
-        o->unk34 = D_09C080F0_game_task[o->unk26];
+        this->unk34 = D_09C080F0_game_task[this->unk26];
         break;
     case 0x27:
-        if (U16(e, 0x324) == o->unkC2) {
-            o->unk1D = 0x1A;
-        } else if (U16(e, 0x324) != 0x442 || o->unk14 == 0) {
-            o->unk14 = 0;
-            set_pm(o, (PMF)&C::v28);
+        if (U16(e, 0x324) == this->unkC2) {
+            this->unk1D = 0x1A;
+        } else if (U16(e, 0x324) != 0x442 || this->unk14 == 0) {
+            this->unk14 = 0;
+            set_pm(this, (PMF)&C::v28);
         }
         return;
     case 0x2A:
-        o->unk1D = 0xA;
-        if (F32(e, 0x204) <= F32(e, 0x2CC) || U16(e, 0x324) != o->unkC2 || o->unk14 == 0) {
-            o->unk14 = 0;
-            set_pm(o, (PMF)&C::v28);
+        this->unk1D = 0xA;
+        if (F32(e, 0x204) <= F32(e, 0x2CC) || U16(e, 0x324) != this->unkC2 || this->unk14 == 0) {
+            this->unk14 = 0;
+            set_pm(this, (PMF)&C::v28);
         }
         return;
     case 0x31:
-        o->unk1D = 0x63;
+        this->unk1D = 0x63;
         if (U16(e, 0x324) == 0x413) {
             if (AT(34.0f) == 0 || (u8)between(e, 54.0f, 86.0f)) {
-                o->unk26 = 0x1F;
+                this->unk26 = 0x1F;
             } else {
-                o->unk26 = 0x20;
+                this->unk26 = 0x20;
             }
         }
-        o->unk34 = D_09C080F0_game_task[o->unk26];
+        this->unk34 = D_09C080F0_game_task[this->unk26];
         break;
     }
-    if (U16(e, 0x324) != o->unkC2 || o->unk14 == 0) {
-        o->unk14 = 0;
-        set_pm(o, (PMF)&C::v28);
+    if (U16(e, 0x324) != this->unkC2 || this->unk14 == 0) {
+        this->unk14 = 0;
+        set_pm(this, (PMF)&C::v28);
     }
 }
 

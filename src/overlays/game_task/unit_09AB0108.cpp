@@ -7,17 +7,14 @@
  * v0..v6 are placeholder names and are never referenced as symbols.
  * Offsets are raw; bounds are a hypothesis.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
-typedef short s16;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
-extern "C" {
-
-void func_09AB0108_game_task(Unk09D19760_19030_0 *arg0) {
-    Unk09D19760_19030_0 *p = arg0;
+void Unk089BB42C::func_09AB0108_game_task() {
+    Unk09D19760_19030_0 *p = this;
 
     p->unk10[1] = *(f32 *)(((char *)p->unkC) + 0x2CC);
     p->unk38 = 0;
@@ -25,6 +22,5 @@ void func_09AB0108_game_task(Unk09D19760_19030_0 *arg0) {
     if (pm) {
         p->unk4C = pm;
     }
-    arg0->vfunc_20();
-}
+    this->vfunc_20();
 }

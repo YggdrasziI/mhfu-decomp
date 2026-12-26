@@ -1,6 +1,6 @@
 #include "unk_monsters.h"
 #include "unk_files.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 #include "unk_objects.h"
 #pragma optimize_for_size off
@@ -160,8 +160,8 @@ static inline u8 is_current(char *o) {
     return *(u16 *)(o + 0x18) == cur_id(D_089CC438);
 }
 
-void func_09D4C2F0_em75(Unk09C18FD0_502C *arg0) {
-    char *o = (char *)arg0;
+void Unk089BF3F8::func_09D4C2F0_em75() {
+    char *o = (char *)this;
     UnkObj_A *e;
     s32 a;
     s32 b;
@@ -177,8 +177,8 @@ void func_09D4C2F0_em75(Unk09C18FD0_502C *arg0) {
         set_pmf_none(o);
         return;
     }
-    func_09B67638((Unk09C18FD0_502C *)arg0, 0x200);
-    func_09B674C0((Unk09C18FD0_502C *)arg0, e, *(u8 *)(o + 0xD), D_09D61438_em75);
+    func_09B67638((Unk09C18FD0_502C *)this, 0x200);
+    func_09B674C0((Unk09C18FD0_502C *)this, e, *(u8 *)(o + 0xD), D_09D61438_em75);
     *(s32 *)(o + 0x34) = D_09D613E8_em75[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = e->unk29A;
@@ -195,7 +195,7 @@ void func_09D4C2F0_em75(Unk09C18FD0_502C *arg0) {
             *(u8 *)(o + 0x1C) = 0;
         }
     }
-    func_09B671B8((Unk09C18FD0_502C *)arg0);
+    func_09B671B8((Unk09C18FD0_502C *)this);
     switch (*(u8 *)(o + 0xD)) {
     case 1:
         func_08865F24(e, &pos, 0x21);
@@ -219,7 +219,7 @@ void func_09D4C2F0_em75(Unk09C18FD0_502C *arg0) {
     case 2:
         break;
     }
-    arg0->vfunc_24();
+    this->vfunc_24();
     set_pmf_next(o);
 }
 

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09CB8808_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_draw.h"
 
@@ -26,12 +26,12 @@ extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09CB8808_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BE138::func_09CB8808_game_sub() {
     PMF pm = &Unk09D19760_19030_0::vfunc_20;
 
-    if ((u8)(o->unk4C == pm) == 1) {
-        if (o->unk44 != 0) {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(o->unk44), o->unk44 + 0x10, 0);
+    if ((u8)(this->unk4C == pm) == 1) {
+        if (this->unk44 != 0) {
+            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)(this->unk44), this->unk44 + 0x10, 0);
         }
     }
 }

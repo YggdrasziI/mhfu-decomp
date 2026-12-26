@@ -3,7 +3,7 @@
  * Close to func_09D30450_em82 (src/overlays/em82/unit_09D30450.cpp), plus a
  * block for kind 0x16 before the pointer-to-member store.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 #include "unk_objects.h"
 
@@ -69,15 +69,15 @@ static inline void set_pmf(char *o) {
     }
 }
 
-void func_09D2FF70_em20(Unk09C18FD0_502C *arg0) {
-    char *o = (char *)arg0;
+void Unk089BEA4C::func_09D2FF70_em20() {
+    char *o = (char *)this;
     char *e;
     s32 a;
     s32 b;
 
     e = get_entry(D_09C121B0, *(u8 *)(o + 0x15));
-    func_09B67638((Unk09C18FD0_502C *)arg0, 0x20);
-    func_09B674C0((Unk09C18FD0_502C *)arg0, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D39588_em20);
+    func_09B67638((Unk09C18FD0_502C *)this, 0x20);
+    func_09B674C0((Unk09C18FD0_502C *)this, (UnkObj_A *)e, *(u8 *)(o + 0xD), D_09D39588_em20);
     *(s32 *)(o + 0x34) = D_09D39150_em20[*(u8 *)(o + 0x26)];
     *(s32 *)(o + 0x38) = 0;
     *(u16 *)(o + 0x18) = *(u16 *)(e + 0x29A);
@@ -89,7 +89,7 @@ void func_09D2FF70_em20(Unk09C18FD0_502C *arg0) {
             *(u8 *)(o + 0x1C) = 0;
         }
     }
-    func_09B671B8((Unk09C18FD0_502C *)arg0);
+    func_09B671B8((Unk09C18FD0_502C *)this);
     if (*(u8 *)(o + 0xD) == 0x16) {
         vec_copy((Vec *)(o + 0x40), (Vec *)(o + 0xE0));
         *(f32 *)(o + 0xF0) = 2000.0f;

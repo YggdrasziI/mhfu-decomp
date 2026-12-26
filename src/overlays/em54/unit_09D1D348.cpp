@@ -1,13 +1,11 @@
 /* unit_09D1D348: module em54 (ULES01213)
  * Bounds (hypothesis): one function, func_09D1D348_em54.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_monsters.h"
 
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
-typedef unsigned char u8;
 typedef float f32;
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
@@ -33,22 +31,22 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-void func_09D1D348_em54(Unk09C18FD0_502C *o) {
+void Unk089BEBD4::func_09D1D348_em54() {
     char *e;
 
-    e = get_entry(D_09C121B0, o->unk15);
-    switch (o->unkD) {
+    e = get_entry(D_09C121B0, this->unk15);
+    switch (this->unkD) {
     case 8:
-        o->unk1D = 0x63;
+        this->unk1D = 0x63;
         break;
     case 9:
-        switch (o->unk89) {
+        switch (this->unk89) {
         case 0:
             if (*(u16 *)(e + 0x324) == 0x3F6) {
-                o->unk89 += 1;
-                o->unk1D = 0x1F;
+                this->unk89 += 1;
+                this->unk1D = 0x1F;
             } else {
-                o->unk1D = 0x63;
+                this->unk1D = 0x63;
             }
             break;
         case 1:
@@ -56,16 +54,16 @@ void func_09D1D348_em54(Unk09C18FD0_502C *o) {
         }
         break;
     case 0x19:
-        o->unk1D = 0x63;
+        this->unk1D = 0x63;
         break;
     case 0x1A:
-        switch (o->unk89) {
+        switch (this->unk89) {
         case 0:
             if (*(u16 *)(e + 0x324) == 0x3F6) {
-                o->unk89 += 1;
-                o->unk1D = 1;
+                this->unk89 += 1;
+                this->unk1D = 1;
             } else {
-                o->unk1D = 0x63;
+                this->unk1D = 0x63;
             }
             break;
         case 1:
@@ -73,13 +71,13 @@ void func_09D1D348_em54(Unk09C18FD0_502C *o) {
         }
         break;
     case 0x1D:
-        switch (o->unk89) {
+        switch (this->unk89) {
         case 0:
             if (*(u16 *)(e + 0x324) == 0x409) {
-                o->unk89 += 1;
-                o->unk1D = 0x20;
+                this->unk89 += 1;
+                this->unk1D = 0x20;
             } else {
-                o->unk1D = 0x63;
+                this->unk1D = 0x63;
             }
             break;
         case 1:
@@ -87,60 +85,60 @@ void func_09D1D348_em54(Unk09C18FD0_502C *o) {
         }
         break;
     }
-    switch (o->unkD) {
+    switch (this->unkD) {
     case 8:
-        if ((*(u16 *)(e + 0x324) != 0x3FD && *(u16 *)(e + 0x324) != 0x3FE && *(u16 *)(e + 0x324) != 0x3FF) || o->unk14 == 0) {
-            o->unk14 = 0;
+        if ((*(u16 *)(e + 0x324) != 0x3FD && *(u16 *)(e + 0x324) != 0x3FE && *(u16 *)(e + 0x324) != 0x3FF) || this->unk14 == 0) {
+            this->unk14 = 0;
             {
                 F3 pm;
                 pm.a = D_09D36120_em54.a;
                 pm.b = D_09D36120_em54.b;
                 pm.c = D_09D36128_em54;
                 if (__ptmf_test((f32 *)&pm) != 0) {
-                    o->unk78 = *(PMF *)&pm;
+                    this->unk78 = *(PMF *)&pm;
                 }
             }
         }
         break;
     case 9:
     case 0x1A:
-        if ((*(u16 *)(e + 0x324) != 0x3F4 && *(u16 *)(e + 0x324) != 0x3F5 && *(u16 *)(e + 0x324) != 0x3F6) || o->unk14 == 0) {
-            o->unk14 = 0;
+        if ((*(u16 *)(e + 0x324) != 0x3F4 && *(u16 *)(e + 0x324) != 0x3F5 && *(u16 *)(e + 0x324) != 0x3F6) || this->unk14 == 0) {
+            this->unk14 = 0;
             {
                 F3 pm;
                 pm.a = D_09D36130_em54.a;
                 pm.b = D_09D36130_em54.b;
                 pm.c = D_09D36138_em54;
                 if (__ptmf_test((f32 *)&pm) != 0) {
-                    o->unk78 = *(PMF *)&pm;
+                    this->unk78 = *(PMF *)&pm;
                 }
             }
         }
         break;
     case 0x1D:
-        if ((*(u16 *)(e + 0x324) != 0x411 && *(u16 *)(e + 0x324) != 0x409) || o->unk14 == 0) {
-            o->unk14 = 0;
+        if ((*(u16 *)(e + 0x324) != 0x411 && *(u16 *)(e + 0x324) != 0x409) || this->unk14 == 0) {
+            this->unk14 = 0;
             {
                 F3 pm;
                 pm.a = D_09D36140_em54.a;
                 pm.b = D_09D36140_em54.b;
                 pm.c = D_09D36148_em54;
                 if (__ptmf_test((f32 *)&pm) != 0) {
-                    o->unk78 = *(PMF *)&pm;
+                    this->unk78 = *(PMF *)&pm;
                 }
             }
         }
         break;
     default:
-        if ((*(u16 *)(e + 0x324) != o->unkC2) || o->unk14 == 0) {
-            o->unk14 = 0;
+        if ((*(u16 *)(e + 0x324) != this->unkC2) || this->unk14 == 0) {
+            this->unk14 = 0;
             {
                 F3 pm;
                 pm.a = D_09D36150_em54.a;
                 pm.b = D_09D36150_em54.b;
                 pm.c = D_09D36158_em54;
                 if (__ptmf_test((f32 *)&pm) != 0) {
-                    o->unk78 = *(PMF *)&pm;
+                    this->unk78 = *(PMF *)&pm;
                 }
             }
         }

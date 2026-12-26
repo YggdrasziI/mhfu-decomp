@@ -1,4 +1,4 @@
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
@@ -9,9 +9,6 @@
  */
 typedef int s32;
 typedef short s16;
-typedef unsigned short u16;
-typedef unsigned char u8;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Vec {
@@ -68,59 +65,59 @@ static inline void set_pm(Unk09D19760_19030_0 *o) {
     }
 }
 
-void func_09D23DF0_em75(Unk09D19760_19030_0 *o) {
+void Unk089BF33C::func_09D23DF0_em75() {
     Vec pos;
     Vec ang;
     Vec spin;
     Vec scl;
     UnkObj_A *e;
 
-    e = ((UnkObj_A *)o->unkC);
-    if (o->unk38 == 3) {
+    e = ((UnkObj_A *)this->unkC);
+    if (this->unk38 == 3) {
         if ((e->unk2B8 & 1) == 0) {
             func_08865F24(e, &pos, 2);
             vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-            vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
-            func_09CADC38(0x100C, (UnkObj_A_50 *)(*(s32 *)&o->unk2C), (UnkObj_A_70 *)(*(s32 *)&o->unk30), D_09D53EF8_em75[o->unk24], 0xA, &pos, &ang, &scl,
-                          D_09D53F70_em75[o->unk24], D_09D53FE8_em75[o->unk24], D_09D53FF0_em75, D_09D54028_em75);
+            vec_set(&ang, 0.0f, ANG(((UnkObj_A *)this->unkC)->unk1F4), 0.0f, 0.0f);
+            func_09CADC38(0x100C, (UnkObj_A_50 *)(*(s32 *)&this->unk2C), (UnkObj_A_70 *)(*(s32 *)&this->unk30), D_09D53EF8_em75[this->unk24], 0xA, &pos, &ang, &scl,
+                          D_09D53F70_em75[this->unk24], D_09D53FE8_em75[this->unk24], D_09D53FF0_em75, D_09D54028_em75);
         }
-        o->unk3A++;
+        this->unk3A++;
     }
-    if (o->unk38 == 0) {
-        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &pos, 2);
+    if (this->unk38 == 0) {
+        func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &pos, 2);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
+        vec_set(&ang, 0.0f, ANG(((UnkObj_A *)this->unkC)->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         UnkObj_A_70 *b = &D_09D19760->unk19460[0];
         UnkObj_A_50 *a = &D_09D19760->unk19040[0];
         func_09CADA50(0x112D, a, b, 0x4A, 0x1E, &pos, &ang, &scl,
-                      D_09D540B8_em75[o->unk24], &spin, D_09D540C0_em75, D_09D540F8_em75);
-        o->unk3A++;
+                      D_09D540B8_em75[this->unk24], &spin, D_09D540C0_em75, D_09D540F8_em75);
+        this->unk3A++;
     }
-    if (o->unk38 == 2) {
-        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &pos, 2);
+    if (this->unk38 == 2) {
+        func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &pos, 2);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
+        vec_set(&ang, 0.0f, ANG(((UnkObj_A *)this->unkC)->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         UnkObj_A_70 *b = &D_09D19760->unk19460[0];
         UnkObj_A_50 *a = &D_09D19760->unk19040[0];
         func_09CADA50(0x112D, a, b, 0x4A, 0x1E, &pos, &ang, &scl,
-                      D_09D54190_em75[o->unk24], &spin, D_09D54198_em75, D_09D541D0_em75);
-        o->unk3A++;
+                      D_09D54190_em75[this->unk24], &spin, D_09D54198_em75, D_09D541D0_em75);
+        this->unk3A++;
     }
-    if (o->unk38 == 4) {
-        func_08865F24((UnkObj_A *)((UnkObj_A *)o->unkC), &pos, 2);
+    if (this->unk38 == 4) {
+        func_08865F24((UnkObj_A *)((UnkObj_A *)this->unkC), &pos, 2);
         vec_set(&scl, 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set(&ang, 0.0f, ANG(((UnkObj_A *)o->unkC)->unk1F4), 0.0f, 0.0f);
+        vec_set(&ang, 0.0f, ANG(((UnkObj_A *)this->unkC)->unk1F4), 0.0f, 0.0f);
         vec_set(&spin, 0.0f, 0.0f, (D2R(1.0f) + D2R(1.0f) * func_088526B4(D_089CC438)) / 30.0f, 0.0f);
         func_09CADA50(0x112D, &D_09D19760->unk19040[0], &D_09D19760->unk19460[0], 0x4A, 0x1E, &pos, &ang, &scl,
-                      D_09D54268_em75[o->unk24], &spin, D_09D54270_em75, D_09D542A8_em75);
-        o->unk3A++;
+                      D_09D54268_em75[this->unk24], &spin, D_09D54270_em75, D_09D542A8_em75);
+        this->unk3A++;
     }
-    if (o->unk3A >= 4) {
-        set_pm(o);
+    if (this->unk3A >= 4) {
+        set_pm(this);
     }
-    o->unk38++;
+    this->unk38++;
 }
 
 }

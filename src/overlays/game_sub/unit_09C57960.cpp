@@ -6,10 +6,9 @@
  * header). C is a placeholder class; v0..v7 are placeholder names.
  */
 
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef short s16;
 typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
@@ -34,22 +33,21 @@ typedef struct Ent {
     char pad4C[0x14];
 } Ent;
 
-extern "C" {
-void func_09C57960_game_sub(Unk09D19760_19030_0 *arg0) {
+void Unk089BDB70::func_09C57960_game_sub() {
     Ent *e;
     s32 i;
 
-    e = (Ent *)((char *)arg0 + 0x60);
-    if (arg0->unk38++ >= 30) {
-        arg0->unk48 &= ~0x10;
+    e = (Ent *)((char *)this + 0x60);
+    if (this->unk38++ >= 30) {
+        this->unk48 &= ~0x10;
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            arg0->unk4C = pm;
+            this->unk4C = pm;
         }
         return;
     }
     {
-        arg0->unk48 |= 0x10;
+        this->unk48 |= 0x10;
         for (i = 0; i < 9; i++, e++) {
             e->pos[0] += e->vel[0];
             e->pos[1] += e->vel[1];
@@ -67,5 +65,4 @@ void func_09C57960_game_sub(Unk09D19760_19030_0 *arg0) {
             }
         }
     }
-}
 }
