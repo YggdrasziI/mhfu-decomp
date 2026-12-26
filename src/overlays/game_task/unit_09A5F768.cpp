@@ -362,7 +362,7 @@ void func_09A5F768_game_task(Unk09A44C5C *o) {
         o->unk5C = 1;
         PMF pm = &C::func_09A60198_game_task;
         if (pm) {
-            *(PMF *)o->unk0.unk4 = pm;
+            *(PMF *)&o->unk4 = pm;
         }
         o->unk34 = 0;
         break;

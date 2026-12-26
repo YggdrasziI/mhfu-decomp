@@ -1,4 +1,4 @@
-/* unit_09A60F80: module gallery_task (ULES01213), data 0x09A60F80-0x09A61500
+/* unit_09A60F80: module gallery_task (ULES01213), data 0x09A60F80-0x09A61488
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere.
  */
@@ -8,7 +8,6 @@ typedef unsigned char u8;
 typedef signed short s16;
 typedef signed int s32;
 typedef unsigned short u16;
-typedef float f32;
 
 u32 D_09A60F80_gallery_task[1] __attribute__((aligned(8))) = {
     0x00000000,
@@ -125,39 +124,4 @@ s32 D_09A61318_gallery_task[92] = {
     11005, 2123, 11005, -1,
     11201, -1, 50002, -1,
     3228, -1, 3233, -1,
-};
-
-u32 D_09A61488_gallery_task[2] = {
-    0x00000000, 0xFFFFFFFF,
-};
-
-f32 D_09A61490_gallery_task[2] = {
-    3.9952702e-33f, 0.0f,
-};
-
-u32 D_09A61498_gallery_task[2] = {
-    0x00000000, 0xFFFFFFFF,
-};
-
-f32 D_09A614A0_gallery_task[2] = {
-    3.9964663e-33f, 0.0f,
-};
-
-u32 D_09A614A8_gallery_task[2] = {
-    0x00000000, 0xFFFFFFFF,
-};
-
-f32 D_09A614B0_gallery_task[2] = {
-    3.9952702e-33f, 0.0f,
-};
-
-u32 D_09A614B8_gallery_task[2] = {
-    0x00000000, 0xFFFFFFFF,
-};
-
-f32 D_09A614C0_gallery_task[16] = {
-    3.9952702e-33f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f,
 };

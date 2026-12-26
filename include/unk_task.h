@@ -3,16 +3,45 @@
 
 #include "unk_nodes.h"
 
-/* What every task starts with; 0x1C bytes. func_08895644 creates the tasks, by kind. */
+/* What every task starts with; 0x1C bytes. func_08895644 creates the tasks, by kind (0x14). A task runs one of its own functions,
+ * named by the pointer to member unk4: vfunc_10 first, which loads the overlay of the task and goes on to the function at its start. */
+#ifdef __cplusplus
+/* table D_089BAB98; its constructor and its destructor are inline functions, written again by each task */
+struct Unk089BAB98 {
+    Unk089BAB98(); /* inline: unk_task_new.h */
+    /* func_0884B010 */ virtual ~Unk089BAB98() {}
+    /* func_088971A0 */ virtual void vfunc_0C(); /* calls the function unk4 */
+    virtual void vfunc_10() = 0;
+    static void *operator new(unsigned int, void *); /* func_08897290 */
+    static void operator delete(void *); /* func_08897298 */
+    /* 0x4 */ void (Unk089BAB98::*unk4)(); /* the member function that runs */
+    /* 0x10 */ signed char unk10; /* number of the task, 0-3 */
+    /* 0x11 */ unsigned char unk11; /* 1: finished; func_08895538 then starts the kind unk18 */
+    /* 0x12 */ unsigned char unk12;
+    /* 0x14 */ int unk14; /* kind, 1-14 */
+    /* 0x18 */ int unk18; /* kind of the next task, 0 for none */
+};
+typedef Unk089BAB98 Unk08A8B1E8_0;
+
+/* The second base class of the tasks that only one object is made of: it keeps the address of the object, found from its own. */
+#define UNK_TASK_ONLY(Base, Task, instance)                                         \
+    inline Base::Base() {                                                           \
+        instance = (Task *)((int)this + ((int)(Task *)1 - (int)(Base *)(Task *)1)); \
+    }                                                                               \
+    inline Base::~Base() {                                                          \
+        instance = 0;                                                               \
+    }
+#else
 typedef struct Unk08A8B1E8_0 {
     /* 0x0 */ void *unk0; /* virtual functions */
     /* 0x4 */ int unk4[3]; /* pointer to the member function that runs */
     /* 0x10 */ signed char unk10; /* number of the task, 0-3 */
     /* 0x11 */ unsigned char unk11; /* 1: finished; func_08895538 then starts the kind unk18 */
     /* 0x12 */ unsigned char unk12;
-    /* 0x14 */ int unk14; /* kind, 1-12 */
+    /* 0x14 */ int unk14; /* kind, 1-14 */
     /* 0x18 */ int unk18; /* kind of the next task, 0 for none */
 } Unk08A8B1E8_0;
+#endif
 
 /* Object of D_08A8B1E8: the four tasks and their memory, part 0x801A4 of Unk08A631A0 */
 typedef struct Unk08A8B1E8 {
@@ -22,8 +51,24 @@ typedef struct Unk08A8B1E8 {
 } Unk08A8B1E8;
 
 /* Object of D_089CC01C: the fade of the screen, task of kind 12; 0x34 bytes */
+#ifdef __cplusplus
+struct Unk089CC01C;
+extern "C" Unk089CC01C *D_089CC01C;
+struct Unk089BAA94_1C {
+    Unk089BAA94_1C();
+    ~Unk089BAA94_1C();
+};
+
+/* table D_089BAA94 */
+typedef struct Unk089CC01C : public Unk089BAB98, public Unk089BAA94_1C {
+    Unk089CC01C(); /* inline: unk_task_new.h */
+    /* func_0884D804 */ virtual ~Unk089CC01C();
+    /* func_0884D25C */ virtual void vfunc_10();
+    void func_0884D2F8();
+#else
 typedef struct Unk089CC01C {
     /* 0x0 */ Unk08A8B1E8_0 unk0;
+#endif
     /* 0x1C */ int unk1C; /* 0: none; 1, 2: the two directions */
     /* 0x20 */ int unk20; /* layer */
     /* 0x24 */ short unk24; /* number of frames */
@@ -38,10 +83,30 @@ typedef struct Unk089CC01C {
     /* 0x2F */ unsigned char unk2F; /* alpha */
     /* 0x30 */ int unk30; /* unk1C, kept while the fade is stopped */
 } Unk089CC01C;
+#ifdef __cplusplus
+UNK_TASK_ONLY(Unk089BAA94_1C, Unk089CC01C, D_089CC01C)
+#endif
 
 /* Object of D_09A44C5C: the quest, task of kind 11 (functions in game_task.ovl); 0x70 bytes */
+#ifdef __cplusplus
+struct Unk09A44C5C;
+extern "C" Unk09A44C5C *D_09A44C5C;
+struct Unk089BAC6C_1C {
+    Unk089BAC6C_1C();
+    ~Unk089BAC6C_1C();
+};
+
+/* table D_089BAC6C */
+typedef struct Unk09A44C5C : public Unk089BAB98, public Unk089BAC6C_1C {
+    Unk09A44C5C(); /* func_088B97BC */
+    /* func_088B9884 */ virtual ~Unk09A44C5C();
+    /* func_088B9910 */ virtual void vfunc_0C();
+    /* func_088B996C */ virtual void vfunc_10();
+    void func_09A5F280_game_task();
+#else
 typedef struct Unk09A44C5C {
     /* 0x0 */ Unk08A8B1E8_0 unk0;
+#endif
     /* 0x1C */ unsigned short unk1C; /* place of the player: area, position, angle */
     /* 0x20 */ float unk20;
     /* 0x24 */ float unk24;
@@ -66,6 +131,9 @@ typedef struct Unk09A44C5C {
     /* 0x68 */ int unk68;
     /* 0x6C */ unsigned char unk6C;
 } Unk09A44C5C;
+#ifdef __cplusplus
+UNK_TASK_ONLY(Unk089BAC6C_1C, Unk09A44C5C, D_09A44C5C)
+#endif
 
 typedef struct Unk09A0FDC4_50 {
     /* 0x0 */ unsigned char unk0[6];
@@ -73,8 +141,23 @@ typedef struct Unk09A0FDC4_50 {
 } Unk09A0FDC4_50;
 
 /* Object of D_09A0FDC4: the lobby, task of kind 10 (functions in lobby_task.ovl); 0x78 bytes */
+#ifdef __cplusplus
+struct Unk09A0FDC4;
+extern "C" Unk09A0FDC4 *D_09A0FDC4;
+struct Unk089BABF8_1C {
+    Unk089BABF8_1C();
+    ~Unk089BABF8_1C();
+};
+
+/* table D_089BABF8 */
+typedef struct Unk09A0FDC4 : public Unk089BAB98, public Unk089BABF8_1C {
+    Unk09A0FDC4(); /* func_088A6FEC */
+    /* func_088A7090 */ virtual ~Unk09A0FDC4();
+    /* func_088A713C */ virtual void vfunc_10();
+#else
 typedef struct Unk09A0FDC4 {
     /* 0x0 */ Unk08A8B1E8_0 unk0;
+#endif
     /* 0x1C */ int unk1C; /* step of the function that runs */
     /* 0x20 */ int unk20; /* flags */
     /* 0x24 */ int unk24;
@@ -182,5 +265,158 @@ typedef struct Unk09A0FDC4 {
     void func_09A798C0_lobby_task();
 #endif
 } Unk09A0FDC4;
+#ifdef __cplusplus
+UNK_TASK_ONLY(Unk089BABF8_1C, Unk09A0FDC4, D_09A0FDC4)
+#endif
+
+#ifdef __cplusplus
+/* table D_089BAAF4; task of kind 1; 0x20 bytes */
+struct Unk089BAAF4 : public Unk089BAB98 {
+    Unk089BAAF4(); /* func_0885A994 */
+    /* func_0885AA20 */ virtual ~Unk089BAAF4();
+    /* func_0885AA7C */ virtual void vfunc_10();
+    void func_0885AAEC();
+    void func_0885AC8C();
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+};
+
+/* table D_089BAC80; task of kind 2, most functions in demo_task.ovl; 0x30 bytes */
+struct Unk089BAC80 : public Unk089BAB98 {
+    Unk089BAC80(); /* func_088B9B0C */
+    /* func_088B9B9C */ virtual ~Unk089BAC80();
+    /* func_088B9BF8 */ virtual void vfunc_10();
+    void func_09A5F280_demo_task();
+    void func_09A5F420_demo_task();
+    void func_09A5F670_demo_task();
+    void func_09A5F860_demo_task();
+    void func_09A5FB10_demo_task();
+    void func_09A5FD88_demo_task();
+    void func_09A60058_demo_task();
+    void func_09A60258_demo_task();
+    void func_09A60578_demo_task();
+    void func_09A60590_demo_task();
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+    /* 0x20 */ int unk20;
+    /* 0x24 */ int unk24;
+    /* 0x28 */ unsigned char unk28;
+    char pad29[0x3];
+    /* 0x2C */ int unk2C;
+};
+
+/* table D_089BAB84; task of kind 3, functions in demo_task.ovl too; 0x24 bytes */
+struct Unk089BAB84 : public Unk089BAB98 {
+    Unk089BAB84(); /* func_0887F464 */
+    /* func_0887F4F0 */ virtual ~Unk089BAB84();
+    /* func_0887F54C */ virtual void vfunc_10();
+    void func_09A613D0_demo_task();
+    void func_09A61530_demo_task();
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+    /* 0x20 */ int unk20; /* frames left */
+};
+
+/* table D_089BAA80; task of kind 4, functions in edit_task.ovl; 0xA0 bytes */
+struct Unk089BAA80 : public Unk089BAB98 {
+    Unk089BAA80(); /* func_0884D06C */
+    /* func_0884D0FC */ virtual ~Unk089BAA80();
+    /* func_0884D158 */ virtual void vfunc_10();
+    void func_09A5F280_edit_task();
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+    /* 0x20 */ int unk20;
+    char pad24[0xC];
+    /* 0x30 */ int unk30;
+    char pad34[0x5C];
+    /* 0x90 */ signed char unk90;
+    char pad91[0xF];
+};
+
+/* table D_089BAA6C; task of kind 5, functions in cont_task.ovl; 0x24 bytes */
+struct Unk089BAA6C : public Unk089BAB98 {
+    Unk089BAA6C(); /* func_0884AF84 */
+    /* func_0884B058 */ virtual ~Unk089BAA6C();
+    /* func_0884B0B4 */ virtual void vfunc_10();
+    void func_09A5F280_cont_task();
+    void func_09A5F8B0_cont_task();
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+    /* 0x20 */ int unk20;
+};
+
+/* table D_089BAC0C; task of kind 6, functions in option_task.ovl; 0x3C bytes */
+struct Unk089BAC0C : public Unk089BAB98 {
+    Unk089BAC0C(); /* func_088B8374 */
+    /* func_088B8404 */ virtual ~Unk089BAC0C();
+    /* func_088B8460 */ virtual void vfunc_10();
+    void func_09A5F280_option_task();
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+    /* 0x20 */ int unk20;
+    char pad24[0x18];
+};
+
+/* table D_089BAC94; task of kind 7, functions in gallery_task.ovl; 0x64 bytes */
+struct Unk089BAC94 : public Unk089BAB98 {
+    Unk089BAC94(); /* func_088B9DA8 */
+    /* func_088B9E34 */ virtual ~Unk089BAC94();
+    /* func_088B9E90 */ virtual void vfunc_10();
+    void func_09A5F280_gallery_task();
+    void func_09A5F500_gallery_task();
+    void func_09A601B8_gallery_task();
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+    /* 0x20 */ signed char unk20;
+    /* 0x21 */ signed char unk21;
+    /* 0x22 */ signed char unk22[0x3D];
+    /* 0x5F */ signed char unk5F;
+    /* 0x60 */ signed char unk60;
+};
+
+/* table D_089BACA8; task of kind 8, functions in download_task.ovl; 0x68 bytes */
+struct Unk089BACA8 : public Unk089BAB98 {
+    Unk089BACA8(); /* func_088BA0BC */
+    /* func_088BA148 */ virtual ~Unk089BACA8();
+    /* func_088BA1A4 */ virtual void vfunc_10();
+    void func_09A96768_download_task();
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+    char pad20[0x48];
+};
+
+/* table D_089BAEB4; task of kind 9, functions in install_task.ovl; 0x129B0 bytes */
+struct Unk089BAEB4 : public Unk089BAB98 {
+    Unk089BAEB4(); /* func_089038C4 */
+    /* func_08903950 */ virtual ~Unk089BAEB4();
+    /* func_089039AC */ virtual void vfunc_10();
+    void func_09A5F280_install_task();
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+    char pad20[0x12990];
+};
+
+struct Unk089BAD98;
+extern "C" Unk089BAD98 *D_09A4F068;
+struct Unk089BAD98_1C {
+    Unk089BAD98_1C();
+    ~Unk089BAD98_1C();
+};
+
+/* table D_089BAD98; task of kind 13, functions in arcade_task.ovl; 0x218 bytes */
+struct Unk089BAD98 : public Unk089BAB98, public Unk089BAD98_1C {
+    Unk089BAD98(); /* func_088CC568 */
+    /* func_088CC604 */ virtual ~Unk089BAD98();
+    /* func_088CC678 */ virtual void vfunc_10();
+    void func_09A5F280_arcade_task();
+    char pad1C[0x70];
+    /* 0x8C */ signed char unk8C; /* step of the function that runs */
+    char pad8D[0x18B];
+};
+
+UNK_TASK_ONLY(Unk089BAD98_1C, Unk089BAD98, D_09A4F068)
+
+/* table D_089BAEC8; task of kind 14, functions in movie_task.ovl; 0x20 bytes */
+struct Unk089BAEC8 : public Unk089BAB98 {
+    Unk089BAEC8(); /* func_08906744 */
+    /* func_089067D0 */ virtual ~Unk089BAEC8();
+    /* func_0890682C */ virtual void vfunc_10();
+    void func_09A5F280_movie_task();
+    void func_09A5F380_movie_task();
+    void func_09A5F580_movie_task();
+    /* 0x1C */ int unk1C; /* step of the function that runs */
+};
+#endif
 
 #endif

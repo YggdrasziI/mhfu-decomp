@@ -253,14 +253,14 @@ void func_09A61B78_game_task(Unk09A44C5C *arg0) {
         if ((s32)((D_089CC438->unk6AF14 & 4) != 0) == 0) {
             if (arg0->unk38 == 1) {
                 ((char *)arg0)[0x11] = 1;
-                arg0->unk0.unk18 = 0xE;
+                arg0->unk18 = 0xE;
             } else {
                 ((char *)arg0)[0x11] = 1;
-                arg0->unk0.unk18 = 0xA;
+                arg0->unk18 = 0xA;
             }
         } else {
             ((char *)arg0)[0x11] = 1;
-            arg0->unk0.unk18 = 0xD;
+            arg0->unk18 = 0xD;
         }
         break;
     case 5:

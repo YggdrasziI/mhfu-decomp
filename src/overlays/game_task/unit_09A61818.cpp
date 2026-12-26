@@ -102,7 +102,7 @@ extern "C" void func_09A61818_game_task(Unk09A44C5C *arg0) {
             {
                 PMF pm = &C::func_09A61B78_game_task;
                 if (pm) {
-                    *(PMF *)&arg0->unk0.unk4[0] = pm;
+                    *(PMF *)&arg0->unk4 = pm;
                 }
             }
         }

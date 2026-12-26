@@ -6,5 +6,5 @@
 
 #pragma exceptions off
 
-Unk089BAA94::~Unk089BAA94() {
+Unk089CC01C::~Unk089CC01C() {
 }

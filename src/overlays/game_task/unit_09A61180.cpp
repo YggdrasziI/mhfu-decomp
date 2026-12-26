@@ -229,7 +229,7 @@ void func_09A61180_game_task(Unk09A44C5C *o) {
         func_0888571C(D_08A62D8C, 1, 1);
         pm = &C::func_09A60198_game_task;
         if (pm) {
-            *(PMF *)o->unk0.unk4 = pm;
+            *(PMF *)&o->unk4 = pm;
         }
         o->unk34 = 0;
         break;

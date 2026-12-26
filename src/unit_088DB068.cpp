@@ -4,15 +4,10 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_player.h"
 
-typedef struct P0 { void (P0::*pmf)(); } P0;
-
-extern "C" {
-
-void func_088DB068(P0 *arg0) {
-    if (arg0->pmf) {
-        (arg0->*arg0->pmf)();
+void Unk09A4F0C4::func_088DB068() {
+    if (this->unk0) {
+        (this->*unk0)();
     }
-}
-
 }

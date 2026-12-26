@@ -10,14 +10,10 @@
 
 typedef int s32;
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef short s16;
-typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 v[3]; } F3;
+typedef void (Unk089BAB98::*PMF)();
 
 extern "C" {
-
 extern Unk089CC434 *D_089CC434;
 extern Unk089CC01C *D_089CC01C;
 extern Unk08A62D8C *D_08A62D8C;
@@ -28,10 +24,6 @@ extern Unk09A0B540 *D_09A0B540;
 extern s32 D_09A1DB50;
 extern Unk09C1B720 *D_09C1B720;
 extern s32 D_09A61C60_demo_task[];
-extern F2 D_09A61C78_demo_task;
-extern f32 D_09A61C80_demo_task;
-
-extern s32 __ptmf_test(f32 *);
 extern void func_0888051C(Unk08A62D8C *);
 extern void func_08880660(Unk08A62D8C *);
 extern s32 func_088808DC(Unk08A62D8C *, s32, s32, s32, s32);
@@ -41,7 +33,8 @@ extern void func_0884D790(Unk089CC01C *, s16, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void func_08898748(Unk09A0B540 *, s32);
 extern s32 func_088902A8(Unk08A631A0 *);
-extern void func_09A609F0_demo_task(char *);
+extern void func_09A609F0_demo_task(Unk089BAC80 *);
+}
 
 static inline s32 busy(void) {
     s32 v = D_089CC01C->unk1C;
@@ -52,37 +45,36 @@ static inline s32 busy(void) {
     return 1;
 }
 
-void func_09A60590_demo_task(char *arg0) {
-    F3 sp24;
+void Unk089BAC80::func_09A60590_demo_task() {
     s32 p;
     s32 v;
     Unk08A631A0 *q;
 
-    switch (*(s32 *)(arg0 + 0x1C)) {
+    switch (this->unk1C) {
     case 0:
         if (D_09C1B720->unk8 != 0) {
-            *(s32 *)(arg0 + 0x1C) = -1;
+            this->unk1C = -1;
             return;
         }
         func_0888051C(D_08A62D8C);
-        (*(s32 *)(arg0 + 0x1C))++;
+        (this->unk1C)++;
         break;
     case 1:
         if (D_08A62D8C->unk562421 != 1) {
             return;
         }
         func_08880660(D_08A62D8C);
-        (*(s32 *)(arg0 + 0x1C))++;
+        (this->unk1C)++;
         break;
     case 2:
         func_088808DC(D_08A62D8C, 0, 0x26, 0x27, 0x28);
-        (*(s32 *)(arg0 + 0x1C))++;
+        (this->unk1C)++;
         break;
     case 3:
         if ((u8)func_08881970(D_08A62D8C) != 0) {
             return;
         }
-        (*(s32 *)(arg0 + 0x1C))++;
+        (this->unk1C)++;
         break;
     case 4:
         p = func_08898694(D_09A0B540, 0x19, 0x30800);
@@ -92,80 +84,79 @@ void func_09A60590_demo_task(char *arg0) {
         D_089CC434->vfunc_34(0x29, (void *)p, -1, 0, 0, 1);
         switch (D_08A631A0->unkF7A574) {
         case 1:
-            *(s32 *)(arg0 + 0x2C) = 0;
+            this->unk2C = 0;
             break;
         case 3:
-            *(s32 *)(arg0 + 0x2C) = 1;
+            this->unk2C = 1;
             break;
         case 2:
-            *(s32 *)(arg0 + 0x2C) = 2;
+            this->unk2C = 2;
             break;
         case 4:
-            *(s32 *)(arg0 + 0x2C) = 3;
+            this->unk2C = 3;
             break;
         case 5:
-            *(s32 *)(arg0 + 0x2C) = 4;
+            this->unk2C = 4;
             break;
         default:
-            *(s32 *)(arg0 + 0x2C) = 0;
+            this->unk2C = 0;
             break;
         }
-        (*(s32 *)(arg0 + 0x1C))++;
+        (this->unk1C)++;
         break;
     case 5:
         if (D_089CC434->vfunc_38() != 0) {
             return;
         }
         func_0884D790(D_089CC01C, 0x10, 0);
-        (*(s32 *)(arg0 + 0x1C))++;
+        (this->unk1C)++;
         break;
     case 6:
         if (!busy()) {
-            (*(s32 *)(arg0 + 0x1C))++;
+            (this->unk1C)++;
         }
-        func_09A609F0_demo_task(arg0);
+        func_09A609F0_demo_task(this);
         break;
     case 7:
-        func_09A609F0_demo_task(arg0);
+        func_09A609F0_demo_task(this);
         if (D_08A62C74 & 0x10) {
             func_08883988(D_08A62D8C, 0, 0, 0, 0, 0, 0, 0, 0);
-            if (--*(s32 *)(arg0 + 0x2C) < 0) {
-                *(s32 *)(arg0 + 0x2C) = 4;
+            if (--this->unk2C < 0) {
+                this->unk2C = 4;
             }
         } else if (D_08A62C74 & 0x40) {
             func_08883988(D_08A62D8C, 0, 0, 0, 0, 0, 0, 0, 0);
-            if (++*(s32 *)(arg0 + 0x2C) > 4) {
-                *(s32 *)(arg0 + 0x2C) = 0;
+            if (++this->unk2C > 4) {
+                this->unk2C = 0;
             }
         } else if (D_08A62C6C & 0x4008) {
             func_08883988(D_08A62D8C, 0, 1, 0, 0, 0, 0, 0, 0);
             func_0884D790(D_089CC01C, 0x10, 1);
-            (*(s32 *)(arg0 + 0x1C))++;
+            (this->unk1C)++;
         }
         break;
     case 8:
         if (!busy()) {
             func_08898748(D_09A0B540, 0x19);
-            v = D_09A61C60_demo_task[*(s32 *)(arg0 + 0x2C)];
+            v = D_09A61C60_demo_task[this->unk2C];
             q = D_08A631A0;
             q->unkF7A574 = v;
             D_09A1DB50 = v;
             func_088902A8((Unk08A631A0 *)q);
-            (*(s32 *)(arg0 + 0x1C))++;
+            (this->unk1C)++;
         } else {
-            func_09A609F0_demo_task(arg0);
+            func_09A609F0_demo_task(this);
         }
         break;
     default:
-        *(s32 *)(arg0 + 0x1C) = 0;
-        sp24.v[0] = D_09A61C78_demo_task.a;
-        sp24.v[1] = D_09A61C78_demo_task.b;
-        sp24.v[2] = D_09A61C80_demo_task;
-        if (__ptmf_test((f32 *)&sp24) != 0) {
-            *(F3 *)(arg0 + 0x4) = sp24;
+        this->unk1C = 0;
+        {
+            PMF pm = (PMF)&Unk089BAC80::func_09A5F280_demo_task;
+            if (pm) {
+                this->unk4 = pm;
+            }
         }
         break;
     }
 }
 
-}

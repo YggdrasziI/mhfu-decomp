@@ -653,10 +653,10 @@ segments:
       - [0x4912C, c, unit_0884AB78]
       - [0x491D4, c, unit_0884AC20]
       - [0x493C8, c, unit_0884AE14]
-      - [0x49538, c, unit_0884AF84]
+      - [0x49538, cpp, unit_0884AF84]
       - [0x495C4, c, unit_0884B010]
       - [0x4960C, cpp, unit_0884B058]
-      - [0x49668, c, unit_0884B0B4]
+      - [0x49668, cpp, unit_0884B0B4]
       - [0x49750, c, unit_0884B19C]
       - [0x497E8, c, unit_0884B234]
       - [0x49838, c, unit_0884B284]
@@ -672,9 +672,10 @@ segments:
       - [0x4B18C, c, unit_0884CBD8]
       - [0x4B370, c, unit_0884CDBC]
       - [0x4B398, c, unit_0884CDE4]
-      - [0x4B620, c, unit_0884D06C]
+      - [0x4B620, cpp, unit_0884D06C]
       - [0x4B6B0, cpp, unit_0884D0FC]
-      - [0x4B70C, c, unit_0884D158]
+      - [0x4B70C, cpp, unit_0884D158]
+      - [0x4B810, cpp, unit_0884D25C]
       - [0x4B8AC, c, unit_0884D2F8]
       - [0x4BD08, c, unit_0884D754]
       - [0x4BD44, c, unit_0884D790]
@@ -919,7 +920,7 @@ segments:
       - [0x58FD4, cpp, unit_0885AA20]
       - [0x59030, c, unit_0885AA7C]
       - [0x590A0, c, unit_0885AAEC]
-      - [0x59240, c, unit_0885AC8C]
+      - [0x59240, cpp, unit_0885AC8C]
       - [0x59254, c, unit_0885ACA0]
       - [0x5925C, c, unit_0885ACA8]
       - [0x59484, c, unit_0885AED0]
@@ -1403,7 +1404,7 @@ segments:
       - [0x7D0D4, c, unit_0887EB20]
       - [0x7D134, c, unit_0887EB80]
       - [0x7D1B0, cpp, unit_0887EBFC]
-      - [0x7DA18, c, unit_0887F464]
+      - [0x7DA18, cpp, unit_0887F464]
       - [0x7DAA4, cpp, unit_0887F4F0]
       - [0x7DB00, cpp, unit_0887F54C]
       - [0x7DD48, c, unit_0887F794]
@@ -1714,7 +1715,7 @@ segments:
       - [0x93898, c, unit_088952E4]
       - [0x93AEC, cpp, unit_08895538]
       - [0x93BC0, c, unit_0889560C]
-      - [0x93BF8, c, unit_08895644]
+      - [0x93BF8, cpp, unit_08895644]
       - [0x94454, cpp, unit_08895EA0]
       - [0x944F0, c, unit_08895F3C]
       - [0x945B0, cpp, unit_08895FFC]
@@ -2280,9 +2281,9 @@ segments:
       - [0xB6510, c, unit_088B7F5C]
       - [0xB6820, c, unit_088B826C]
       - [0xB68D4, c, unit_088B8320]
-      - [0xB6928, c, unit_088B8374]
+      - [0xB6928, cpp, unit_088B8374]
       - [0xB69B8, cpp, unit_088B8404]
-      - [0xB6A14, c, unit_088B8460]
+      - [0xB6A14, cpp, unit_088B8460]
       - [0xB6AFC, c, unit_088B8548]
       - [0xB6B80, c, unit_088B85CC]
       - [0xB6BAC, cpp, unit_088B85F8]
@@ -2297,17 +2298,17 @@ segments:
       - [0xB7D54, c, unit_088B97A0]
       - [0xB7D70, cpp, unit_088B97BC]
       - [0xB7E38, cpp, unit_088B9884]
-      - [0xB7EC4, c, unit_088B9910]
+      - [0xB7EC4, cpp, unit_088B9910]
       - [0xB7F20, cpp, unit_088B996C]
-      - [0xB80C0, c, unit_088B9B0C]
+      - [0xB80C0, cpp, unit_088B9B0C]
       - [0xB8150, cpp, unit_088B9B9C]
       - [0xB81AC, cpp, unit_088B9BF8]
-      - [0xB835C, c, unit_088B9DA8]
+      - [0xB835C, cpp, unit_088B9DA8]
       - [0xB83E8, cpp, unit_088B9E34]
       - [0xB8444, cpp, unit_088B9E90]
-      - [0xB8670, c, unit_088BA0BC]
+      - [0xB8670, cpp, unit_088BA0BC]
       - [0xB86FC, cpp, unit_088BA148]
-      - [0xB8758, c, unit_088BA1A4]
+      - [0xB8758, cpp, unit_088BA1A4]
       - [0xB8854, c, unit_088BA2A0]
       - [0xB8894, c, unit_088BA2E0]
       - [0xB8A48, c, unit_088BA494]
@@ -2534,13 +2535,13 @@ segments:
       - [0xD938C, c, unit_088DADD8]
       - [0xD944C, c, unit_088DAE98]
       - [0xD9464, cpp, unit_088DAEB0]
-      - [0xD94CC, c, unit_088DAF18]
-      - [0xD957C, c, unit_088DAFC8]
+      - [0xD94CC, cpp, unit_088DAF18]
+      - [0xD957C, cpp, unit_088DAFC8]
       - [0xD961C, cpp, unit_088DB068]
       - [0xD9654, c, unit_088DB0A0]
       - [0xD9664, cpp, unit_088DB0B0]
       - [0xD9710, cpp, unit_088DB15C]
-      - [0xD9774, c, unit_088DB1C0]
+      - [0xD9774, cpp, unit_088DB1C0]
       - [0xD9804, cpp, unit_088DB250]
       - [0xD9A3C, c, unit_088DB488]
       - [0xD9A50, cpp, unit_088DB49C]
@@ -2688,9 +2689,9 @@ segments:
       - [0x100590, cpp, unit_08901FDC]
       - [0x10168C, c, unit_089030D8]
       - [0x101DF0, c, unit_0890383C]
-      - [0x101E78, c, unit_089038C4]
+      - [0x101E78, cpp, unit_089038C4]
       - [0x101F04, cpp, unit_08903950]
-      - [0x101F60, c, unit_089039AC]
+      - [0x101F60, cpp, unit_089039AC]
       - [0x102048, c, gcc3/unit_08903A94]
       - [0x102480, pad, pad_08903ECC]     # 4 bytes before func_08903ED0
       - [0x102484, asm, text_08903ED0]
@@ -2718,7 +2719,7 @@ segments:
       - [0x104B94, c, gcc-4.0.4/libgcc/_df_to_si]
       - [0x104C64, c, gcc-4.0.4/libgcc/_make_df]
       - [0x104C94, c, gcc-4.0.4/libgcc/_df_to_sf]
-      - [0x104CF8, c, unit_08906744]
+      - [0x104CF8, cpp, unit_08906744]
       - [0x104EE8, c, gcc3/unit_08906934]
       - [0x104FFC, asm, text_08906A48]
       - [0x10528C, c, gcc3/unit_08906CD8]
@@ -3051,6 +3052,14 @@ segments:
       - [0x139C98, .data, unit_0893B6E4]
       - [0x139D14, .data, unit_08849D7C]
       - [0x139D34, .data, unit_0893B780]
+      - [0x139D58, .data, unit_0884AF84]  # member pointer {0, 0x10, 0}
+      - [0x139D64, .data, unit_0884B0B4]  # member pointer {0, -1, 0x09A5F280}
+      - [0x139D70, .data, unit_0893B7BC]
+      - [0x139DB4, .data, unit_0884D06C]  # member pointer {0, 0x10, 0}
+      - [0x139DC0, .data, unit_0884D158]  # member pointer {0, -1, 0x09A5F280}
+      - [0x139DCC, .data, unit_0893B818]
+      - [0x177DAC, .data, unit_0884D25C]  # member pointer {0, -1, 0x0884D2F8}
+      - [0x177DB8, .data, unit_08979804]
       - [0x19B174, .data, unit_08855160]
       - [0x19B1B0, .data, unit_0899CBFC]
       - [0x19B2B0, .data, unit_08858F1C]
@@ -3085,20 +3094,46 @@ segments:
       - [0x1A6F98, .data, unit_0887D884]
       - [0x1A6FA8, .data, unit_089A89F4]
       - [0x1A6FB4, .data, unit_0887E030]
-      - [0x1A6FC4, .data, unit_089A8A10]
+      - [0x1A6FC4, .data, unit_0887F464]  # member pointer {0, 0x10, 0}
+      - [0x1A6FD0, .data, unit_0887F54C]  # member pointers {0, -1, 0x09A61530}, {0, -1, 0x09A613D0}
+      - [0x1A6FE8, .data, unit_089A8A34]
       - [0x1AB7D4, .data, unit_0888EAF8]
       - [0x1AB7E4, .data, unit_089AD230]
+      - [0x1AB9C0, .data, unit_08895644]  # member pointer {0, 0x10, 0}
+      - [0x1AB9CC, .data, unit_089AD418]
+      - [0x1B0DC4, .data, unit_088A6FEC]  # member pointer {0, 0x10, 0}
+      - [0x1B0DD0, .data, unit_088A713C]  # member pointer {0, -1, 0x09A6BFA8}
+      - [0x1B0DDC, .data, unit_089B2828]
       - [0x1B0FD8, .data, unit_088AFC34]
       - [0x1B0FDE, pad, pad_089B2A2A]     # 2 bytes of padding after the 6-byte array
       - [0x1B0FE0, .data, unit_088B012C]
       - [0x1B0FE6, pad, pad_089B2A32]     # 2 bytes of padding after the 6-byte array
       - [0x1B0FE8, .data, unit_088B01BC]
       - [0x1B0FF0, .data, unit_089B2A3C]
+      - [0x1B0FF4, .data, unit_088B8374]  # member pointer {0, 0x10, 0}
+      - [0x1B1000, .data, unit_088B8460]  # member pointer {0, -1, 0x09A5F280}
+      - [0x1B100C, .data, unit_089B2A58]
+      - [0x1B10E8, .data, unit_088B97BC]  # member pointer {0, 0x10, 0}
+      - [0x1B10F4, .data, unit_088B996C]  # member pointer {0, -1, 0x09A5F280}
+      - [0x1B1100, .data, unit_088B9B0C]  # member pointer {0, 0x10, 0}
+      - [0x1B110C, .data, unit_088B9BF8]  # member pointer {0, -1, 0x09A60590}
+      - [0x1B1118, .data, unit_088B9DA8]  # member pointer {0, 0x10, 0}
+      - [0x1B1124, .data, unit_088B9E90]  # member pointer {0, -1, 0x09A5F280}
+      - [0x1B1130, .data, unit_088BA0BC]  # member pointer {0, 0x10, 0}
+      - [0x1B113C, .data, unit_088BA1A4]  # member pointer {0, -1, 0x09A96768}
+      - [0x1B1148, .data, unit_089B2B94]
       - [0x1B33DC, .data, unit_088C05FC]
       - [0x1B33F0, .data, unit_089B4E3C]
       - [0x1B391C, .data, unit_088CA2E0]     # pointer to member
       - [0x1B3928, .data, unit_088CAF54]     # the same
       - [0x1B3934, .data, unit_089B5380]
+      - [0x1B3BCC, .data, unit_088CC568]  # member pointer {0, 0x10, 0}
+      - [0x1B3BD8, .data, unit_088CC604]  # member pointer {0, -1, 0x09A5F280}
+      - [0x1B3BE4, .data, unit_089B5630]
+      - [0x1B4B0C, .data, unit_088DAF18]  # member pointer {0, -1, 0x088DB1C0}
+      - [0x1B4B18, .data, unit_088DAFC8]  # member pointer {0, -1, 0x088DB1C0}
+      - [0x1B4B24, .data, unit_088DB1C0]  # member pointer {0, -1, 0x088DB250}
+      - [0x1B4B30, .data, unit_089B657C]
       - [0x1B69F8, .data, unit_088F4A7C]
       - [0x1B6A4E, pad, pad_089B849A]     # 2 bytes of padding after the s16[7][5] table
       - [0x1B6A50, .data, unit_089B849C]
@@ -3113,6 +3148,11 @@ segments:
       - [0x1B6C58, .data, unit_088F9EF4]
       - [0x1B6C76, pad, pad_089B86C2]     # 2 bytes of padding after the second s16[7] table
       - [0x1B6C78, .data, unit_089B86C4]
+      - [0x1B7728, .data, unit_089038C4]  # member pointer {0, 0x10, 0}
+      - [0x1B7734, .data, unit_089039AC]  # member pointer {0, -1, 0x09A5F280}
+      - [0x1B7740, .data, unit_089B918C]
+      - [0x1B77D0, .data, unit_08906744]  # member pointers {0, 0x10, 0}, {0, -1, 0x09A5F280}
+      - [0x1B77E8, .data, unit_089B9234]
       - { start: 0x1CA044, type: bss, vram: 0x089CBA90, name: bss }
       - { start: 0x1CA044, type: .bss, vram: 0x089CBAA0, name: newlib-1.12.0/libc/stdlib/malloc_r }
       - { start: 0x1CA044, type: bss, vram: 0x089CBAD4, name: bss_089CBAD4 }

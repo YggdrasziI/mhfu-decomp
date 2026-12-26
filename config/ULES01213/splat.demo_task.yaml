@@ -70,19 +70,39 @@ segments:
       - [0x040, pad, pad_09A5F240]
       - [0x080, cpp, overlays/demo_task/unit_09A5F280]
       - [0x220, cpp, overlays/demo_task/unit_09A5F420]
-      - [0x470, c, overlays/demo_task/unit_09A5F670]
-      - [0x660, c, overlays/demo_task/unit_09A5F860]
-      - [0x910, c, overlays/demo_task/unit_09A5FB10]
-      - [0xB88, c, overlays/demo_task/unit_09A5FD88]
-      - [0xE58, c, overlays/demo_task/unit_09A60058]
+      - [0x470, cpp, overlays/demo_task/unit_09A5F670]
+      - [0x660, cpp, overlays/demo_task/unit_09A5F860]
+      - [0x910, cpp, overlays/demo_task/unit_09A5FB10]
+      - [0xB88, cpp, overlays/demo_task/unit_09A5FD88]
+      - [0xE58, cpp, overlays/demo_task/unit_09A60058]
       - [0x1058, cpp, overlays/demo_task/unit_09A60258]
-      - [0x1378, c, overlays/demo_task/unit_09A60578]
+      - [0x1378, cpp, overlays/demo_task/unit_09A60578]
       - [0x1390, cpp, overlays/demo_task/unit_09A60590]
       - [0x17F0, asm, text_09A609F0]
-      - [0x21D0, c, overlays/demo_task/unit_09A613D0]
-      - [0x2330, c, overlays/demo_task/unit_09A61530]
+      - [0x21D0, cpp, overlays/demo_task/unit_09A613D0]
+      - [0x2330, cpp, overlays/demo_task/unit_09A61530]
       - [0x2964, pad, pad_09A61B64]
-      - [0x2980, .data, overlays/demo_task/unit_09A61B80]
+      - [0x2980, .data, overlays/demo_task/unit_09A5F280]  # member pointer {0, -1, 0x09A5F420}, 8-aligned
+      - [0x298C, pad, pad_09A61B8C]     # 4 bytes, the next one is 8-aligned
+      - [0x2990, .data, overlays/demo_task/unit_09A5F420]  # member pointers {0, -1, 0x09A5F670}, {0, -1, 0x09A60258}, 8-aligned
+      - [0x29AC, pad, pad_09A61BAC]     # 4 bytes, the next one is 8-aligned
+      - [0x29B0, .data, overlays/demo_task/unit_09A5F670]  # member pointer {0, -1, 0x09A5F860}, 8-aligned
+      - [0x29BC, pad, pad_09A61BBC]     # 4 bytes, the next one is 8-aligned
+      - [0x29C0, .data, overlays/demo_task/unit_09A5F860]  # member pointer {0, -1, 0x09A5FB10}, 8-aligned
+      - [0x29CC, pad, pad_09A61BCC]     # 4 bytes, the next one is 8-aligned
+      - [0x29D0, .data, overlays/demo_task/unit_09A5FB10]  # member pointers {0, -1, 0x09A60258}, {0, -1, 0x09A5FD88}, 8-aligned
+      - [0x29EC, pad, pad_09A61BEC]     # 4 bytes, the next one is 8-aligned
+      - [0x29F0, .data, overlays/demo_task/unit_09A5FD88]  # member pointers {0, -1, 0x09A60258}, {0, -1, 0x09A60058}, {0, -1, 0x09A60258}, 8-aligned
+      - [0x2A1C, pad, pad_09A61C1C]     # 4 bytes, the next one is 8-aligned
+      - [0x2A20, .data, overlays/demo_task/unit_09A60058]  # member pointers {0, -1, 0x09A60258}, {0, -1, 0x09A60258}, 8-aligned
+      - [0x2A3C, pad, pad_09A61C3C]     # 4 bytes, the next one is 8-aligned
+      - [0x2A40, .data, overlays/demo_task/unit_09A60258]  # member pointers {0, -1, 0x09A5FB10}, {0, -1, 0x09A60578}, 8-aligned
+      - [0x2A5C, pad, pad_09A61C5C]     # 4 bytes, the next one is 8-aligned
+      - [0x2A60, .data, overlays/demo_task/unit_09A61C60]
+      - [0x2A78, .data, overlays/demo_task/unit_09A60590]  # member pointer {0, -1, 0x09A5F280}, 8-aligned
+      - [0x2A84, pad, pad_09A61C84]     # 4 bytes, the next one is 8-aligned
+      - [0x2A88, .data, overlays/demo_task/unit_09A613D0]  # member pointer {0, -1, 0x09A61530}, 8-aligned
+      - [0x2A94, .data, overlays/demo_task/unit_09A61C94]
       - { start: 0x2B00, type: .rodata, name: overlays/demo_task/unit_09A5F420, linker_section_order: .data }  # jump tables
       - { start: 0x2B20, type: .rodata, name: overlays/demo_task/unit_09A60590, linker_section_order: .data }
       - { start: 0x2B48, type: .rodata, name: overlays/demo_task/unit_09A61530, linker_section_order: .data }

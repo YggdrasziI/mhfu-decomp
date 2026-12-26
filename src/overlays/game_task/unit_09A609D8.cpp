@@ -152,7 +152,7 @@ void func_09A609D8_game_task(Unk09A44C5C *arg0, s32 arg1, s32 arg2, s32 arg3) {
         sp14.b = D_09BB7380_game_task.b;
         sp14.c = D_09BB7388_game_task;
         if (__ptmf_test((f32 *)&sp14) != 0) {
-            *(PMF *)&arg0->unk0.unk4[0] = *(PMF *)&sp14;
+            *(PMF *)&arg0->unk4 = *(PMF *)&sp14;
         }
         arg0->unk34 = 0;
         break;

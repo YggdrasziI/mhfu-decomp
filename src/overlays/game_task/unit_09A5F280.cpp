@@ -130,7 +130,7 @@ void func_09A5F280_game_task(Unk09A44C5C *arg0) {
     func_08856550(D_089CC438);
     PMF pm = &C::func_09A5F768_game_task;
     if (pm) {
-        *(PMF *)&arg0->unk0.unk4[0] = pm;
+        *(PMF *)&arg0->unk4 = pm;
     }
     arg0->unk34 = 0;
     D_089CC434->unk2FBDC = 0;

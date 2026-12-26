@@ -190,7 +190,7 @@ void func_09A60198_game_task(Unk09A44C5C *o) {
                 {
                     PMF pm = &C::func_09A61818_game_task;
                     if (pm) {
-                        *(PMF *) o->unk0.unk4 = pm;
+                        *(PMF *)&o->unk4 = pm;
                     }
                 }
                 o->unk34 = 0;
@@ -217,7 +217,7 @@ void func_09A60198_game_task(Unk09A44C5C *o) {
             {
                 PMF pm = &C::func_09A616A8_game_task;
                 if (pm) {
-                    *(PMF *) o->unk0.unk4 = pm;
+                    *(PMF *)&o->unk4 = pm;
                 }
             }
             e = (Unk09A652A0 *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
@@ -247,7 +247,7 @@ void func_09A60198_game_task(Unk09A44C5C *o) {
                 {
                     PMF pm = &C::func_09A62300_game_task;
                     if (pm) {
-                        *(PMF *) o->unk0.unk4 = pm;
+                        *(PMF *)&o->unk4 = pm;
                     }
                 }
                 o->unk34 = 0;
@@ -258,7 +258,7 @@ void func_09A60198_game_task(Unk09A44C5C *o) {
             {
                 PMF pm = &C::func_09A61180_game_task;
                 if (pm) {
-                    *(PMF *) o->unk0.unk4 = pm;
+                    *(PMF *)&o->unk4 = pm;
                 }
             }
             o->unk34 = 0;
@@ -278,7 +278,7 @@ void func_09A60198_game_task(Unk09A44C5C *o) {
             {
                 PMF pm = &C::func_09A609D8_game_task;
                 if (pm) {
-                    *(PMF *) o->unk0.unk4 = pm;
+                    *(PMF *)&o->unk4 = pm;
                 }
             }
             o->unk34 = 0;

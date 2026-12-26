@@ -19,7 +19,7 @@ extern void func_08812264(Unk089CBBE0 *, unsigned char);
 extern void func_08898748(Unk09A0B540 *, s32);
 }
 
-Unk089BABF8::~Unk089BABF8() {
+Unk09A0FDC4::~Unk09A0FDC4() {
     func_08812264(D_089CBBE0, 6);
     func_08898748(D_09A0B540, 4);
     func_08898748(D_09A0B540, 5);

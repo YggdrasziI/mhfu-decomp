@@ -4,19 +4,14 @@
  *
  * C++: the code only matches when compiled as C++.
  */
+#include "unk_task.h"
 
-typedef struct P4 { char pad[0x4]; void (P4::*pmf)(); } P4;
+extern "C" bool func_088971F0(Unk089BAB98 *);
 
-extern "C" {
-
-extern bool func_088971F0(P4 *);
-
-void func_088971A0(P4 *arg0) {
-    if (func_088971F0(arg0) == true) {
-        if (arg0->pmf) {
-            (arg0->*arg0->pmf)();
+void Unk089BAB98::vfunc_0C() {
+    if (func_088971F0(this) == true) {
+        if (this->unk4) {
+            (this->*unk4)();
         }
     }
-}
-
 }

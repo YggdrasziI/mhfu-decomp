@@ -66,9 +66,10 @@ segments:
     subsegments:
       - { start: 0x000, type: bin, name: movie_task_header, linker_section_order: .text }
       - [0x040, pad, pad_09A5F240]
-      - [0x080, c, overlays/movie_task/unit_09A5F280]
+      - [0x080, cpp, overlays/movie_task/unit_09A5F280]
       - [0x440, pad, pad_09A5F640]
-      - [0x480, .data, overlays/movie_task/unit_09A5F680]
+      - [0x480, .data, overlays/movie_task/unit_09A5F280]  # member pointers {0, -1, 0x09A5F380}, {0, -1, 0x09A5F580}, {0, -1, 0x09A5F580}, 8-aligned
+      - [0x4AC, .data, overlays/movie_task/unit_09A5F6AC]
       - { start: 0x500, type: bss, vram: 0x09A5F700, name: bss_09A5F700 }
 
   - [0x500]

@@ -77,7 +77,7 @@ void Unk09A0FDC4::func_09A6BFA8_lobby_task() {
     }
     pm2 = &Unk09A0FDC4::func_09A6C148_lobby_task;
     if (pm2) {
-        *(PMF *)&this->unk0.unk4[0] = pm2;
+        *(PMF *)&this->unk4 = pm2;
     }
 }
 
