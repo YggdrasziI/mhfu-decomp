@@ -17,10 +17,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09A6DDD0_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -31,7 +28,6 @@ extern u16 D_09B052EE_lobby_task;
 
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern void func_088906DC(Unk08A631A0 *);
-extern void func_09A789F8_lobby_task(Unk09A0FDC4 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09C2B278(Unk09CFBC28 *);
@@ -41,13 +37,13 @@ extern void func_09C2B998(Unk09CFBC28 *);
 
 #define STATE(p) (p->unk1C)
 
-extern "C" void func_09A6F538_lobby_task(Unk09A0FDC4 *arg0) {
+void Unk09A0FDC4::func_09A6F538_lobby_task() {
     u16 pad = func_0884FB6C(D_089CC438);
 
-    switch (STATE(arg0)) {
+    switch (STATE(this)) {
     case 0:
         func_09C2B730(D_09CFBC28, 0x82, func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052EE_lobby_task), 0x12);
-        STATE(arg0) = STATE(arg0) + 1;
+        STATE(this) = STATE(this) + 1;
         break;
     case 1:
         if (pad & 0x4000) {
@@ -56,15 +52,15 @@ extern "C" void func_09A6F538_lobby_task(Unk09A0FDC4 *arg0) {
             D_09B22D70_lobby_task->unk8 = 0;
             *(s32 *)D_09B22D70_lobby_task = 0;
             func_088906DC(D_08A631A0);
-            func_09A789F8_lobby_task(arg0);
+            this->func_09A789F8_lobby_task();
             {
-                PMF pm = &C::func_09A6DDD0_lobby_task;
+                PMF pm = &Unk09A0FDC4::func_09A6DDD0_lobby_task;
 
                 if (pm) {
-                    *(PMF *)arg0->unk2C = pm;
+                    this->unk2C = pm;
                 }
             }
-            STATE(arg0) = 0;
+            STATE(this) = 0;
         }
         break;
     }

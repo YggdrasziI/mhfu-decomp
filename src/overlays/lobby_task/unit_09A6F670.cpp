@@ -19,10 +19,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09A6DDD0_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
@@ -39,7 +36,6 @@ extern void func_088906DC(Unk08A631A0 *);
 extern void func_08898948(Unk09A0B544 *);
 extern void func_088ADE7C(Unk09A1FDDC *);
 extern s32 func_088ADEAC(Unk09A1FDDC *);
-extern void func_09A789F8_lobby_task(Unk09A0FDC4 *);
 extern void func_09A7BA50_lobby_task(Unk09B22D70 *, s32);
 extern void func_09C2B278(Unk09CFBC28 *);
 extern void func_09C2B998(Unk09CFBC28 *);
@@ -48,20 +44,20 @@ extern void func_09C2B9A8(Unk09CFBC28 *, u8);
 
 #define STATE(p) (p->unk1C)
 
-extern "C" void func_09A6F670_lobby_task(Unk09A0FDC4 *arg0) {
+void Unk09A0FDC4::func_09A6F670_lobby_task() {
     u16 pad = func_0884FB6C(D_089CC438);
 
-    switch (STATE(arg0)) {
+    switch (STATE(this)) {
     case 0:
         func_0884D754(D_089CC01C, 1, 0, 0);
         func_08898948(D_09A0B544);
         func_088ADE7C(D_09A1FDDC);
-        STATE(arg0) = STATE(arg0) + 1;
+        STATE(this) = STATE(this) + 1;
         break;
     case 1:
         if (func_088ADEAC(D_09A1FDDC) != 0) {
             func_09C2B9A8(D_09CFBC28, 1);
-            STATE(arg0) = STATE(arg0) + 1;
+            STATE(this) = STATE(this) + 1;
         }
         break;
     case 2:
@@ -71,15 +67,15 @@ extern "C" void func_09A6F670_lobby_task(Unk09A0FDC4 *arg0) {
             D_09B22D70_lobby_task->unk8 = 0;
             *(s32 *)D_09B22D70_lobby_task = 0;
             func_088906DC(D_08A631A0);
-            func_09A789F8_lobby_task(arg0);
+            this->func_09A789F8_lobby_task();
             {
-                PMF pm = &C::func_09A6DDD0_lobby_task;
+                PMF pm = &Unk09A0FDC4::func_09A6DDD0_lobby_task;
 
                 if (pm) {
-                    *(PMF *)arg0->unk2C = pm;
+                    this->unk2C = pm;
                 }
             }
-            STATE(arg0) = 0;
+            STATE(this) = 0;
         }
         break;
     }

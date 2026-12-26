@@ -30,10 +30,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09A6CF80_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 typedef struct { f32 x, y, z; u16 w; u16 pad; } Pos;
 
@@ -102,7 +99,6 @@ extern void func_09C1E7A0(Unk09CFB898 *);
 extern void func_09C1E820(Unk09CFB898 *);
 extern void func_09C2BF00(Unk09D19760 *);
 extern void func_09C34018(Unk09D19760 *, char *, s32);
-extern u8 func_09A794C8_lobby_task(Unk09A0FDC4 *);
 extern u8 func_09A7B3E0_lobby_task(Unk09B22D70 *);
 extern u8 func_09A7B5A0_lobby_task(Unk09B22D70 *);
 extern void func_09A7C898_lobby_task(Unk09B23690 *);
@@ -112,7 +108,7 @@ extern void func_09ADB4B0_lobby_task(Unk09B23A98 *, u16);
 
 #define STATE(p) (p->unk1C)
 #define MAP_ID(g) (*(u16 *)((g) + 0x6AF0E))
-#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)p->unk2C = pm; } }
+#define SET_NEXT(p, f) { PMF pm = &Unk09A0FDC4::f; if (pm) { p->unk2C = pm; } }
 #define COUNT(p) (p->unk28)
 #define SLOT(i) ((D_09A4F0D0->unk0[(i)].unk0 & 2) ? (char *)D_09A4F0D0->unk0[(i)].unk4 : 0)
 
@@ -130,12 +126,12 @@ static inline s32 net_flag(char *p, s32 k) {
     return (*(s32 *)(p + 0x12C0) & k) != 0;
 }
 
-extern "C" void func_09A6C668_lobby_task(Unk09A0FDC4 *arg0) {
+void Unk09A0FDC4::func_09A6C668_lobby_task() {
     s32 start;
 
-    switch (STATE(arg0)) {
+    switch (STATE(this)) {
     case 0:
-        STATE(arg0) = 10;
+        STATE(this) = 10;
     case 10:
         func_0885100C(D_089CC438);
         D_089CC438->unk6AF14 |= 1;
@@ -160,24 +156,24 @@ extern "C" void func_09A6C668_lobby_task(Unk09A0FDC4 *arg0) {
                 func_09C1E7A0(D_09CFB898);
                 func_0884FAFC(D_089CC438, 0xCD);
             }
-            if (func_09A794C8_lobby_task(arg0) == 1) {
+            if (this->func_09A794C8_lobby_task() == 1) {
                 Pos *p;
 
-                arg0->unk3C = 0x42;
+                this->unk3C = 0x42;
                 p = (Pos *)(s32)D_09CE14C0;
-                arg0->unk40 = p->x;
-                arg0->unk44 = p->y;
-                arg0->unk48 = p->z;
-                arg0->unk4C = p->w;
+                this->unk40 = p->x;
+                this->unk44 = p->y;
+                this->unk48 = p->z;
+                this->unk4C = p->w;
             } else {
                 Pos *p;
 
-                arg0->unk3C = 0x8B;
+                this->unk3C = 0x8B;
                 p = (Pos *)(s32)D_09CE1950;
-                arg0->unk40 = p->x;
-                arg0->unk44 = p->y;
-                arg0->unk48 = p->z;
-                arg0->unk4C = p->w;
+                this->unk40 = p->x;
+                this->unk44 = p->y;
+                this->unk48 = p->z;
+                this->unk4C = p->w;
             }
         } else {
             if (D_089CC438->unk6AF19 == 1) {
@@ -190,15 +186,15 @@ extern "C" void func_09A6C668_lobby_task(Unk09A0FDC4 *arg0) {
                     func_09A7C898_lobby_task(D_09B23690_lobby_task);
                 }
             }
-            arg0->unk3C = D_09B040A8_lobby_task[start].id;
-            *(F4 *)&arg0->unk40 = *(F4 *)&D_09B040AC_lobby_task[start];
+            this->unk3C = D_09B040A8_lobby_task[start].id;
+            *(F4 *)&this->unk40 = *(F4 *)&D_09B040AC_lobby_task[start];
             if (start == 4) {
                 D_089CC438->unk6AF14 &= ~4;
                 D_089CC438->unk6AF14 &= ~0x100;
             }
         }
         D_089CC438->unk6AF10 = 0;
-        MAP_ID((char *)D_089CC438) = arg0->unk3C;
+        MAP_ID((char *)D_089CC438) = this->unk3C;
         {
             s32 area = D_089CC438->unk6AF10;
             Unk09A4F060 *w = D_09A4F060;
@@ -216,10 +212,10 @@ extern "C" void func_09A6C668_lobby_task(Unk09A0FDC4 *arg0) {
         func_088B96D8(D_089CC434, 0, 0);
         if (online()) {
             func_08899954(D_09A0B544, (Unk089CC438 *)(&D_089CC438->unk4A0), (char *)D_089CC438->unk30[0].unk10, 0x7C);
-            func_0889942C(D_09A0B544, (char *)&arg0->unk50);
-            STATE(arg0)++;
+            func_0889942C(D_09A0B544, (char *)&this->unk50);
+            STATE(this)++;
         } else {
-            STATE(arg0) = 13;
+            STATE(this) = 13;
         }
         break;
     case 11: {
@@ -229,94 +225,94 @@ extern "C" void func_09A6C668_lobby_task(Unk09A0FDC4 *arg0) {
             break;
         }
         func_08899BB0((Unk09A0B544 *)p);
-        STATE(arg0)++;
+        STATE(this)++;
         break;
     }
     case 12:
         if (net_flag((char *)D_09A0B544, 0x20)) {
             break;
         }
-        STATE(arg0)++;
+        STATE(this)++;
     case 13:
         func_088DDBD8(D_09A4F0D0, 7, 0x151A, 0);
-        STATE(arg0)++;
+        STATE(this)++;
     case 14:
         if (func_088DDF10(D_09A4F0D0, 7) != 0) {
             break;
         }
         *(char **)&D_09A4F0C4->unk40 = SLOT(7);
-        STATE(arg0)++;
+        STATE(this)++;
     case 15:
         if (D_08A62C5C->unk800A4 == 0) {
             if ((u8)func_088DBEE0(D_09A4F0C4) == 0) {
                 break;
             }
         }
-        STATE(arg0)++;
+        STATE(this)++;
     case 16:
         if ((u8)func_088DC16C(D_09A4F0C4) == 0) {
             break;
         }
         func_09ADB4B0_lobby_task(D_09B23A98_lobby_task, MAP_ID((char *)D_089CC438));
-        STATE(arg0)++;
+        STATE(this)++;
     case 17:
         func_088DDBD8(D_09A4F0D0, 0xD, 0x17CB, 0);
-        STATE(arg0)++;
+        STATE(this)++;
     case 18:
         if (loading(D_09A4F0D0)) {
             break;
         }
         func_09C34018(D_09D19760, SLOT(13), 0);
-        STATE(arg0)++;
+        STATE(this)++;
     case 19:
         if (D_089CC434->vfunc_38() != 0) {
             break;
         }
         func_088EFFD8(D_09A5242C);
         D_09A5242C->unk4 = 0;
-        STATE(arg0)++;
+        STATE(this)++;
     case 20:
         if (func_088FC4F4(D_09A5242C) == 0) {
             break;
         }
-        STATE(arg0)++;
+        STATE(this)++;
         break;
     case 21:
         if (!func_09A7B5A0_lobby_task(D_09B22D70_lobby_task)) {
             break;
         }
-        STATE(arg0)++;
+        STATE(this)++;
         break;
     case 22:
         if (!func_09A7B3E0_lobby_task(D_09B22D70_lobby_task)) {
             break;
         }
-        COUNT(arg0) = 0;
-        STATE(arg0)++;
+        COUNT(this) = 0;
+        STATE(this)++;
         break;
     case 23:
-        func_088854C4(D_08A62D8C, D_09B03380_lobby_task[COUNT(arg0)].v, 0);
-        func_088808DC(D_08A62D8C, D_09B03380_lobby_task[COUNT(arg0)].v, D_09B03382_lobby_task[COUNT(arg0)].v,
-                      D_09B03384_lobby_task[COUNT(arg0)].v, D_09B03386_lobby_task[COUNT(arg0)].v);
-        STATE(arg0)++;
+        func_088854C4(D_08A62D8C, D_09B03380_lobby_task[COUNT(this)].v, 0);
+        func_088808DC(D_08A62D8C, D_09B03380_lobby_task[COUNT(this)].v, D_09B03382_lobby_task[COUNT(this)].v,
+                      D_09B03384_lobby_task[COUNT(this)].v, D_09B03386_lobby_task[COUNT(this)].v);
+        STATE(this)++;
         break;
     case 24:
         if (func_08881970(D_08A62D8C) == 1) {
             break;
         }
-        COUNT(arg0)++;
-        if (D_09B03380_lobby_task[COUNT(arg0)].v == 0xFFFF) {
-            COUNT(arg0) = 0;
-            STATE(arg0)++;
+        COUNT(this)++;
+        if (D_09B03380_lobby_task[COUNT(this)].v == 0xFFFF) {
+            COUNT(this) = 0;
+            STATE(this)++;
         } else {
-            STATE(arg0)--;
+            STATE(this)--;
             break;
         }
     case 25:
         func_088698B8(D_08A62C7C);
         D_089CC438->unk10 = 0;
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A6CF80_lobby_task);
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A6CF80_lobby_task);
         break;
     }
 }

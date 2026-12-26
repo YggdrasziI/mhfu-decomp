@@ -16,8 +16,7 @@ typedef int s32;
 typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
-struct C { void func_09A6EB98_lobby_task(); };
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 extern Unk09B22D70 *D_09B22D70_lobby_task;
@@ -27,18 +26,18 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 
-void func_09A796B0_lobby_task(Unk09A0FDC4 *arg0) {
+void Unk09A0FDC4::func_09A796B0_lobby_task() {
     PMF pm;
 
     (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     func_08813560(D_089CBBE4, 0x51, 0, 0);
     D_09B22D70_lobby_task->unk8 = 1;
     D_09B22D70_lobby_task->unk0 = 0x1E;
-    arg0->unk73 = 0;
-    arg0->unk1C = 20;
-    pm = &C::func_09A6EB98_lobby_task;
+    this->unk73 = 0;
+    this->unk1C = 20;
+    pm = &Unk09A0FDC4::func_09A6EB98_lobby_task;
     if (pm) {
-        *(PMF *)&arg0->unk2C[0] = pm;
+        this->unk2C = pm;
     }
 }
 }

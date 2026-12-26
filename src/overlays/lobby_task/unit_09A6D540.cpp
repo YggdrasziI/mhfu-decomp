@@ -22,10 +22,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09A6D7E0_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 
@@ -49,7 +46,7 @@ extern void func_09A7C4E0_lobby_task(Unk09B22D70 *);
 }
 
 #define STATE(p) (p->unk1C)
-#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)p->unk2C = pm; } }
+#define SET_NEXT(p, f) { PMF pm = &Unk09A0FDC4::f; if (pm) { p->unk2C = pm; } }
 
 static inline s32 online(void) {
     return (D_08A631A0->unkF7A57C & 1) != 0;
@@ -59,7 +56,7 @@ static inline s32 net_flag(s32 k) {
     return (D_09A0B544->unk12C0 & k) != 0;
 }
 
-extern "C" void func_09A6D540_lobby_task(Unk09A0FDC4 *arg0) {
+void Unk09A0FDC4::func_09A6D540_lobby_task() {
     char *e;
 
     if (online()) {
@@ -67,46 +64,46 @@ extern "C" void func_09A6D540_lobby_task(Unk09A0FDC4 *arg0) {
             D_09A0B544->unk1AFC = 1;
         }
     }
-    switch (STATE(arg0)) {
+    switch (STATE(this)) {
     case 0:
         D_089CC438->unk28 = 0;
         func_09A7C4E0_lobby_task(D_09B22D70_lobby_task);
         if (D_09B22D70_lobby_task->unk24 == -1) {
-            STATE(arg0) = -1;
+            STATE(this) = -1;
             break;
         }
         e = func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, D_09B22D70_lobby_task->unk24);
         if (!(*(u8 *)(e + 2) & 1)) {
-            STATE(arg0) = -1;
+            STATE(this) = -1;
             break;
         }
-        STATE(arg0)++;
+        STATE(this)++;
         break;
     case 1:
         if (!online()) {
-            STATE(arg0) = -1;
+            STATE(this) = -1;
             break;
         }
-        STATE(arg0)++;
+        STATE(this)++;
     case 2:
         func_08852A60(D_089CC438);
         func_08899954(D_09A0B544, (Unk089CC438 *)(&D_089CC438->unk4A0), (char *)D_089CC438->unk30[0].unk10, 0x7C);
-        func_0889942C(D_09A0B544, (char *)&arg0->unk50);
-        STATE(arg0)++;
+        func_0889942C(D_09A0B544, (char *)&this->unk50);
+        STATE(this)++;
         break;
     case 3:
         if (net_flag(8)) {
             break;
         }
-        STATE(arg0)++;
+        STATE(this)++;
     case 4:
         func_08899BB0(D_09A0B544);
-        STATE(arg0)++;
+        STATE(this)++;
     case 5:
         if (net_flag(0x20)) {
             break;
         }
-        STATE(arg0) = -1;
+        STATE(this) = -1;
     default:
         func_08853E20(D_089CC438);
         func_088EFFD8(D_09A5242C);
@@ -118,8 +115,8 @@ extern "C" void func_09A6D540_lobby_task(Unk09A0FDC4 *arg0) {
             msg[1] = func_088900C4(D_08A631A0, 1);
             func_0889D8A8(D_09A0B544, 0, 2, msg);
         }
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A6D7E0_lobby_task);
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A6D7E0_lobby_task);
         break;
     }
 }

@@ -27,13 +27,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09A6DDD0_lobby_task();
-    void func_09A730A8_lobby_task();
-    void func_09A733B0_lobby_task();
-    void func_09A77F68_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 
@@ -74,18 +68,13 @@ extern u8 func_09C19580(Unk09CFB798 *, u16);
 extern void func_09C1AEC0(Unk09CFB898 *);
 extern u16 func_09C2A9E8(Unk09CFBBF0 *);
 extern void func_09C9A010(char *);
-extern void func_09A6DDD0_lobby_task(Unk09A0FDC4 *);
-extern u8 func_09A794C8_lobby_task(Unk09A0FDC4 *);
-extern void func_09A79520_lobby_task(Unk09A0FDC4 *);
-extern void func_09A795C8_lobby_task(Unk09A0FDC4 *);
-extern void func_09A796B0_lobby_task(Unk09A0FDC4 *);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
 
 }
 
 #define STATE(p) ((p)->unk1C)
 #define MAP_ID(g) (*(u16 *)((g) + 0x6AF0E))
-#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)(p)->unk2C = pm; } }
+#define SET_NEXT(p, f) { PMF pm = &Unk09A0FDC4::f; if (pm) { (p)->unk2C = pm; } }
 
 static inline char *slot1(Unk09A4F0D0 *t) {
     return (t->unk0[1].unk0 & 2) ? (char *)t->unk0[1].unk4 : 0;
@@ -108,10 +97,10 @@ static inline u8 busy(void) {
     return 1;
 }
 
-extern "C" void func_09A6D7E0_lobby_task(Unk09A0FDC4 *arg0) {
+void Unk09A0FDC4::func_09A6D7E0_lobby_task() {
     char *d;
 
-    switch (STATE(arg0)) {
+    switch (STATE(this)) {
     case 0:
         D_09A4F060->unk288 = MAP_ID((char *)D_089CC438);
         func_0888078C(D_08A62D8C, MAP_ID((char *)D_089CC438));
@@ -140,15 +129,15 @@ extern "C" void func_09A6D7E0_lobby_task(Unk09A0FDC4 *arg0) {
             }
         }
         func_088B97A0(D_089CC434);
-        arg0->unk20 = 0;
+        this->unk20 = 0;
         if (MAP_ID((char *)D_089CC438) == 0xD) {
             if (D_089CC438->unk4A0.unk69254.unk0 == 3) {
-                STATE(arg0) = 0;
-                SET_NEXT(arg0, func_09A733B0_lobby_task);
+                STATE(this) = 0;
+                SET_NEXT(this, func_09A733B0_lobby_task);
                 return;
             } else if (!is_not(D_089CC438->unk4A0.unk69254.unk0, 2)) {
-                STATE(arg0) = 0;
-                SET_NEXT(arg0, func_09A730A8_lobby_task);
+                STATE(this) = 0;
+                SET_NEXT(this, func_09A730A8_lobby_task);
                 return;
             }
         } else if (MAP_ID((char *)D_089CC438) == 0x2E) {
@@ -158,8 +147,8 @@ extern "C" void func_09A6D7E0_lobby_task(Unk09A0FDC4 *arg0) {
                         func_088812B4(D_08A62D8C, 9, 0x1939, 0, 0);
                     }
                 }
-                STATE(arg0) = 0;
-                SET_NEXT(arg0, func_09A77F68_lobby_task);
+                STATE(this) = 0;
+                SET_NEXT(this, func_09A77F68_lobby_task);
                 return;
             }
         }
@@ -176,32 +165,32 @@ extern "C" void func_09A6D7E0_lobby_task(Unk09A0FDC4 *arg0) {
         func_0884D790(D_089CC01C, 0x10, 0);
         func_09C9A010((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
         if (MAP_ID((char *)D_089CC438) == 0x8B) {
-            if (func_09A794C8_lobby_task(arg0) == 1) {
-                if (arg0->unk74 == 2) {
-                    func_09A795C8_lobby_task(arg0);
+            if (this->func_09A794C8_lobby_task() == 1) {
+                if (this->unk74 == 2) {
+                    this->func_09A795C8_lobby_task();
                     break;
                 }
             }
         } else if (MAP_ID((char *)D_089CC438) == 0x42) {
-            if (func_09A794C8_lobby_task(arg0) == 1) {
-                switch (arg0->unk74) {
+            if (this->func_09A794C8_lobby_task() == 1) {
+                switch (this->unk74) {
                 case 1:
-                    func_09A79520_lobby_task(arg0);
+                    this->func_09A79520_lobby_task();
                     return;
                 case 3:
-                    func_09A796B0_lobby_task(arg0);
+                    this->func_09A796B0_lobby_task();
                     return;
                 }
             }
         }
-        STATE(arg0)++;
+        STATE(this)++;
         break;
     case 1:
-        func_09A6DDD0_lobby_task(arg0);
+        this->func_09A6DDD0_lobby_task();
         if (busy() != 1) {
             D_09B22D70_lobby_task->unk8 = 0;
-            STATE(arg0) = 0;
-            SET_NEXT(arg0, func_09A6DDD0_lobby_task);
+            STATE(this) = 0;
+            SET_NEXT(this, func_09A6DDD0_lobby_task);
         }
         break;
     }

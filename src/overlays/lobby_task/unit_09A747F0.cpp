@@ -24,10 +24,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct C {
-    void func_09A6DDD0_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -56,7 +53,6 @@ extern void func_09C1C0F0(Unk09CFB898 *, s32);
 extern void func_09C2C0F8(Unk09D19760 *);
 extern void func_09C57BA0(char *, s32);
 extern void func_09C9A010(char *);
-extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
 extern void func_09ADC250_lobby_task(Unk09B23A98 *);
 }
@@ -85,8 +81,8 @@ static inline void reset_entries(void) {
     }
 }
 
-extern "C" void func_09A747F0_lobby_task(Unk09A0FDC4 *arg0) {
-    switch (STATE(arg0)) {
+void Unk09A0FDC4::func_09A747F0_lobby_task() {
+    switch (STATE(this)) {
     case 0:
         func_09C2C0F8(D_09D19760);
         func_09ADC250_lobby_task(D_09B23A98_lobby_task);
@@ -103,7 +99,7 @@ extern "C" void func_09A747F0_lobby_task(Unk09A0FDC4 *arg0) {
         func_09C57BA0((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 1);
         D_09CFB898->unk0 = 1;
         func_0884D790(D_089CC01C, 8, 0);
-        STATE(arg0)++;
+        STATE(this)++;
         break;
     case 1:
         if (busy() == 0) {
@@ -115,12 +111,12 @@ extern "C" void func_09A747F0_lobby_task(Unk09A0FDC4 *arg0) {
             }
             func_088C6B84(D_09A4F060);
             func_088C6D2C(D_09A4F060);
-            STATE(arg0) = 0;
+            STATE(this) = 0;
             {
-                PMF pm = &C::func_09A6DDD0_lobby_task;
+                PMF pm = &Unk09A0FDC4::func_09A6DDD0_lobby_task;
             
                 if (pm) {
-                    *(PMF *)arg0->unk2C = pm;
+                    this->unk2C = pm;
                 }
             }
         }
@@ -135,14 +131,14 @@ extern "C" void func_09A747F0_lobby_task(Unk09A0FDC4 *arg0) {
         func_08882E24(D_08A62D8C, 0, func_08886048(D_08A62D90), func_08886064(D_08A62D90));
         func_08886074(D_08A62D90, func_08886048(D_08A62D90));
         func_09C57BA0((char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28), 1);
-        if (STATE(arg0) == 10) {
+        if (STATE(this) == 10) {
             func_0884D790(D_089CC01C, 8, 0);
         } else {
             func_0884D7C8(D_089CC01C, 0x32, 0);
         }
         D_09CFB898->unk0 = 1;
-        STATE(arg0) = 1;
+        STATE(this) = 1;
         break;
     }
-    func_09A6C180_lobby_task(arg0);
+    this->func_09A6C180_lobby_task();
 }

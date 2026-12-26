@@ -22,10 +22,7 @@ typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-struct C {
-    void func_09A747F0_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
@@ -77,9 +74,9 @@ static inline u8 busy(void) {
     return 1;
 }
 
-extern "C" void func_09A730A8_lobby_task(Unk09A0FDC4 *arg0) {
+void Unk09A0FDC4::func_09A730A8_lobby_task() {
     (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
-    switch (STATE(arg0)) {
+    switch (STATE(this)) {
     case 0:
         *(s32 *)D_09B22D70_lobby_task = 0x27;
         D_09B22D70_lobby_task->unk8 = 1;
@@ -89,22 +86,22 @@ extern "C" void func_09A730A8_lobby_task(Unk09A0FDC4 *arg0) {
         func_08813560(D_089CBBE4, 0x59, 0, 0);
         func_09C1C030(D_09CFB898);
         func_08885530(D_08A62D8C, 0);
-        arg0->unk28 = 2;
-        STATE(arg0) += 1;
+        this->unk28 = 2;
+        STATE(this) += 1;
         break;
     case 1:
-        if (--arg0->unk28 == 0) {
+        if (--this->unk28 == 0) {
             func_08885530(D_08A62D8C, 0);
         }
         if (busy() == 0) {
-            STATE(arg0) += 1;
+            STATE(this) += 1;
         }
         break;
     case 2:
         if (func_09C1C058(D_09CFB898) == 1) {
             func_0884D790(D_089CC01C, 8, 1);
             func_08882B58(D_08A62D8C, 1, 8);
-            STATE(arg0) += 1;
+            STATE(this) += 1;
         }
         break;
     case 3:
@@ -112,12 +109,12 @@ extern "C" void func_09A730A8_lobby_task(Unk09A0FDC4 *arg0) {
             func_08813DAC(D_089CBBE4);
             func_08882F58(D_08A62D8C, 1);
             func_0884FAC4(D_089CC438, 0x33);
-            STATE(arg0) = 0;
+            STATE(this) = 0;
             {
-                PMF pm = &C::func_09A747F0_lobby_task;
+                PMF pm = &Unk09A0FDC4::func_09A747F0_lobby_task;
 
                 if (pm) {
-                    *(PMF *)arg0->unk2C = pm;
+                    this->unk2C = pm;
                 }
             }
         }

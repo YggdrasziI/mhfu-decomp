@@ -22,10 +22,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09A6DDD0_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
@@ -54,7 +51,6 @@ extern void func_09C1B8A0(Unk09CFB898 *);
 extern s32 func_09C1BFA0(Unk09CFB898 *);
 extern void func_09C1C0F0(Unk09CFB898 *, s32);
 extern void func_09C1C1C0(Unk09CFB898 *);
-extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
 extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
 extern void func_09ADC250_lobby_task(Unk09B23A98 *);
@@ -74,18 +70,18 @@ static inline u8 busy(void) {
     return 1;
 }
 
-extern "C" void func_09A72DA0_lobby_task(Unk09A0FDC4 *arg0) {
-    switch (STATE(arg0)) {
+void Unk09A0FDC4::func_09A72DA0_lobby_task() {
+    switch (STATE(this)) {
     case 0:
         func_09C1B8A0(D_09CFB898);
         func_08882D9C(D_08A62D8C, 1, 0x19F2, func_08880884(D_08A62D8C, 0x7F, D_089CC438->unk6ADDA), 0);
-        STATE(arg0) += 1;
+        STATE(this) += 1;
         break;
     case 1:
         if ((u8)func_08882F64(D_08A62D8C, 1) == 0) {
             func_08882F58(D_08A62D8C, 1);
             func_0884D790(D_089CC01C, 8, 1);
-            STATE(arg0) += 1;
+            STATE(this) += 1;
         }
         break;
     case 2:
@@ -108,29 +104,29 @@ extern "C" void func_09A72DA0_lobby_task(Unk09A0FDC4 *arg0) {
             func_09ADBB50_lobby_task(D_09B23A98_lobby_task, D_089CC438->unk6AF0E);
             func_08813DAC(D_089CBBE4);
             func_0884D790(D_089CC01C, 8, 0);
-            STATE(arg0) += 1;
+            STATE(this) += 1;
         }
         break;
     case 3:
         if (busy() == 0) {
             *(s32 *)D_09B22D70_lobby_task = 0;
             func_09C1C1C0(D_09CFB898);
-            arg0->unk73 = 0;
+            this->unk73 = 0;
             func_088C6B84(D_09A4F060);
             func_088C6D2C(D_09A4F060);
             if (func_09C1BFA0(D_09CFB898) >= 3) {
                 func_09ADC908_lobby_task(D_09B23A98_lobby_task);
             }
-            STATE(arg0) = 0;
+            STATE(this) = 0;
             {
-                PMF pm = &C::func_09A6DDD0_lobby_task;
+                PMF pm = &Unk09A0FDC4::func_09A6DDD0_lobby_task;
 
                 if (pm) {
-                    *(PMF *)arg0->unk2C = pm;
+                    this->unk2C = pm;
                 }
             }
         }
         break;
     }
-    func_09A6C180_lobby_task(arg0);
+    this->func_09A6C180_lobby_task();
 }

@@ -18,13 +18,12 @@ extern "C" {
 extern Unk09A0FDC4 *D_09A0FDC4;
 extern Unk09CFB898 *D_09CFB898;
 
-extern u8 func_09A794C8_lobby_task(Unk09A0FDC4 *);
 extern s32 func_09C1C108(Unk09CFB898 *);
 void func_09A9ED58_lobby_task(Unk09B22D70 *p, Unk088CE05C *a1, s32 a2);
 }
 
 void func_09A9ED58_lobby_task(Unk09B22D70 *p, Unk088CE05C *a1, s32 a2) {
-    if (func_09A794C8_lobby_task(D_09A0FDC4) == 1) {
+    if (D_09A0FDC4->func_09A794C8_lobby_task() == 1) {
         return;
     }
     if (func_09C1C108(D_09CFB898) == 0 && a2 != 0) {

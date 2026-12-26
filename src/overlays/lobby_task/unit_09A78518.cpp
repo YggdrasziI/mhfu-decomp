@@ -62,8 +62,6 @@ extern void func_088DBB5C(Unk09A4F0C4 *);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
 extern void func_088F0018(Unk09A5242C *);
 extern void func_088FC5F8(Unk09A5242C *);
-extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
-extern void func_09A79338_lobby_task(Unk09A0FDC4 *);
 extern void func_09A7B390_lobby_task(Unk09B22D70 *);
 extern void func_09A7B550_lobby_task(Unk09B22D70 *);
 extern void func_09A7B698_lobby_task(Unk09B22D70 *);
@@ -91,27 +89,27 @@ static inline s32 pending(char *p) {
     return *(s32 *)(p + 0x12C0) != 0;
 }
 
-extern "C" void func_09A78518_lobby_task(Unk09A0FDC4 *arg0) {
-    switch (arg0->unk1C) {
+void Unk09A0FDC4::func_09A78518_lobby_task() {
+    switch (this->unk1C) {
     case 0:
         D_09B22D70_lobby_task->unk8 = 1;
         func_08882B58(D_08A62D8C, 0, 0x10);
         func_0884D790(D_089CC01C, 0x10, 1);
-        func_09A6C180_lobby_task(arg0);
-        arg0->unk1C = arg0->unk1C + 1;
+        this->func_09A6C180_lobby_task();
+        this->unk1C = this->unk1C + 1;
         break;
     case 1:
         if (busy() == true) {
-            func_09A6C180_lobby_task(arg0);
+            this->func_09A6C180_lobby_task();
             return;
         }
         func_08885530(D_08A62D8C, 0);
-        arg0->unk1C = arg0->unk1C + 1;
+        this->unk1C = this->unk1C + 1;
         /* fall through */
     case 2:
         func_09A7C8C8_lobby_task(D_09B23690_lobby_task);
         if ((u8)func_09A7C9A8_lobby_task(D_09B23690_lobby_task) == 0) {
-            arg0->unk1C = arg0->unk1C + 1;
+            this->unk1C = this->unk1C + 1;
         }
         break;
     case 3: {
@@ -145,7 +143,7 @@ extern "C" void func_09A78518_lobby_task(Unk09A0FDC4 *arg0) {
         func_088669F4(D_08A62C5C);
         func_088665A8(D_08A62C5C);
         if (online()) {
-            func_09A79338_lobby_task(arg0);
+            this->func_09A79338_lobby_task();
         }
         D_089CC438->unk6AF14 &= ~1;
         func_08882F58(D_08A62D8C, 0);
@@ -153,34 +151,34 @@ extern "C" void func_09A78518_lobby_task(Unk09A0FDC4 *arg0) {
         func_088FC5F8(D_09A5242C);
         func_088F0018(D_09A5242C);
         if (*(s32 *)D_09B22D70_lobby_task == 0x1D) {
-            arg0->unk0.unk11 = 1;
-            arg0->unk0.unk18 = 0xB;
+            this->unk0.unk11 = 1;
+            this->unk0.unk18 = 0xB;
         } else if (*(s32 *)D_09B22D70_lobby_task == 0x1F) {
             D_089CC438->unk494 = 1;
-            arg0->unk0.unk11 = 1;
-            arg0->unk0.unk18 = 3;
+            this->unk0.unk11 = 1;
+            this->unk0.unk18 = 3;
         } else if (*(s32 *)D_09B22D70_lobby_task == 0x29) {
             D_089CC438->unk6AF14 &= ~4;
             D_089CC438->unk6AF14 &= ~0x100;
             if (online()) {
-                arg0->unk1C = arg0->unk1C + 1;
+                this->unk1C = this->unk1C + 1;
             } else {
-                arg0->unk0.unk11 = 1;
-                arg0->unk0.unk18 = 0xD;
+                this->unk0.unk11 = 1;
+                this->unk0.unk18 = 0xD;
             }
         }
         break;
     }
     case 4:
         func_08899B94(D_09A0B544);
-        arg0->unk1C = arg0->unk1C + 1;
+        this->unk1C = this->unk1C + 1;
         break;
     case 5: {
         char *p = (char *)D_09A0B544;
 
         if (!pending(p)) {
             func_08899938((Unk09A0B544 *)p);
-            arg0->unk1C = arg0->unk1C + 1;
+            this->unk1C = this->unk1C + 1;
         }
         break;
     }
@@ -190,16 +188,16 @@ extern "C" void func_09A78518_lobby_task(Unk09A0FDC4 *arg0) {
         if (!pending(p)) {
             func_08898948((Unk09A0B544 *)p);
             func_088ADE7C(D_09A1FDDC);
-            arg0->unk1C = arg0->unk1C + 1;
+            this->unk1C = this->unk1C + 1;
         }
         break;
     }
     case 7:
         if (func_088ADEAC(D_09A1FDDC) != 0) {
             func_088906DC(D_08A631A0);
-            arg0->unk0.unk11 = 1;
-            arg0->unk0.unk18 = 0xD;
-            arg0->unk1C = 0;
+            this->unk0.unk11 = 1;
+            this->unk0.unk18 = 0xD;
+            this->unk1C = 0;
         }
         break;
     }

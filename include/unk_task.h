@@ -79,7 +79,11 @@ typedef struct Unk09A0FDC4 {
     /* 0x20 */ int unk20; /* flags */
     /* 0x24 */ int unk24;
     /* 0x28 */ int unk28;
+#ifdef __cplusplus
+    /* 0x2C */ void (Unk09A0FDC4::*unk2C)(); /* a C++ pointer to member: the function that runs, called by func_09A6C148_lobby_task */
+#else
     /* 0x2C */ int unk2C[3]; /* a C++ pointer to member: the function that runs, called by func_09A6C148_lobby_task */
+#endif
     /* 0x38 */ signed char unk38;
     /* 0x39 */ signed char unk39; /* cursor */
     /* 0x3A */ unsigned char unk3A; /* 1: the switch of the wireless network is on */
@@ -97,6 +101,86 @@ typedef struct Unk09A0FDC4 {
     /* 0x74 */ unsigned char unk74;
     /* 0x75 */ unsigned char unk75;
     /* 0x76 */ unsigned char unk76;
+#ifdef __cplusplus
+    void func_09A6BFA8_lobby_task();
+    void func_09A6C148_lobby_task();
+    void func_09A6C180_lobby_task();
+    void func_09A6C328_lobby_task(int);
+    void func_09A6C668_lobby_task();
+    void func_09A6CF80_lobby_task();
+    void func_09A6D540_lobby_task();
+    void func_09A6D7E0_lobby_task();
+    void func_09A6DDD0_lobby_task();
+    void func_09A6EB98_lobby_task();
+    void func_09A6F538_lobby_task();
+    void func_09A6F670_lobby_task();
+    void func_09A6F7E8_lobby_task();
+    void func_09A6FB20_lobby_task();
+    void func_09A6FDB8_lobby_task();
+    void func_09A70730_lobby_task();
+    void func_09A711C8_lobby_task();
+    void func_09A71338_lobby_task();
+    void func_09A71740_lobby_task();
+    void func_09A71A10_lobby_task();
+    void func_09A71E90_lobby_task();
+    void func_09A723C8_lobby_task();
+    void func_09A72690_lobby_task();
+    void func_09A728E8_lobby_task();
+    void func_09A72A80_lobby_task();
+    void func_09A72BD8_lobby_task();
+    void func_09A72DA0_lobby_task();
+    void func_09A730A8_lobby_task();
+    void func_09A733B0_lobby_task();
+    void func_09A73660_lobby_task();
+    void func_09A73CF0_lobby_task();
+    void func_09A74330_lobby_task();
+    void func_09A747F0_lobby_task();
+    void func_09A74C28_lobby_task();
+    void func_09A74DF0_lobby_task();
+    void func_09A755A8_lobby_task();
+    void func_09A75EA0_lobby_task();
+    void func_09A76758_lobby_task();
+    void func_09A76878_lobby_task();
+    void func_09A76998_lobby_task();
+    void func_09A76AB8_lobby_task();
+    void func_09A77168_lobby_task();
+    void func_09A77450_lobby_task();
+    void func_09A77938_lobby_task();
+    void func_09A77DD0_lobby_task();
+    void func_09A77F68_lobby_task();
+    unsigned char func_09A78500_lobby_task();
+    void func_09A78508_lobby_task();
+    void func_09A78518_lobby_task();
+    void func_09A789D0_lobby_task(int);
+    void func_09A789F8_lobby_task();
+    void func_09A78A10_lobby_task();
+    void func_09A78A20_lobby_task();
+    void func_09A78A30_lobby_task();
+    void func_09A78A40_lobby_task();
+    void func_09A78A50_lobby_task(signed char);
+    void func_09A78A98_lobby_task();
+    void func_09A78AA8_lobby_task();
+    void func_09A78AB8_lobby_task();
+    void func_09A78AC8_lobby_task();
+    void func_09A78AD8_lobby_task();
+    void func_09A78AE8_lobby_task();
+    void func_09A78AF8_lobby_task();
+    void func_09A78B08_lobby_task();
+    void func_09A78B18_lobby_task();
+    void func_09A78B28_lobby_task();
+    int func_09A78B38_lobby_task();
+    int func_09A78CE0_lobby_task();
+    void func_09A78E80_lobby_task();
+    void func_09A78F30_lobby_task(signed char);
+    void func_09A79198_lobby_task(unsigned short);
+    void func_09A79338_lobby_task();
+    unsigned char func_09A794C8_lobby_task();
+    void func_09A79520_lobby_task();
+    void func_09A795C8_lobby_task();
+    void func_09A796B0_lobby_task();
+    void func_09A79778_lobby_task();
+    void func_09A798C0_lobby_task();
+#endif
 } Unk09A0FDC4;
 
 #endif

@@ -13,10 +13,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct C {
-    void func_09A6DDD0_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 
@@ -28,18 +25,17 @@ extern void func_09C2A410(Unk09CFBBF0 *);
 extern void func_08823DB0(Unk089CBBEC *);
 extern s32 func_08823E18(Unk089CBBEC *, s32);
 extern void func_08824B14(Unk089CBBEC *, s32);
-extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
 
-void func_09A76998_lobby_task(Unk09A0FDC4 *arg0) {
-    switch (arg0->unk1C) {
+void Unk09A0FDC4::func_09A76998_lobby_task() {
+    switch (this->unk1C) {
     case 0:
         func_09C2A410(D_09CFBBF0);
         func_08823DB0(D_089CBBEC);
-        arg0->unk1C += 1;
+        this->unk1C += 1;
         break;
     case 1:
         if ((u8)func_08823E18(D_089CBBEC, 0) == 0) {
-            arg0->unk1C += 1;
+            this->unk1C += 1;
         } else {
             func_08824B14(D_089CBBEC, 1);
         }
@@ -47,16 +43,16 @@ void func_09A76998_lobby_task(Unk09A0FDC4 *arg0) {
     case 2:
         D_09B22D70_lobby_task->unk8 = 0;
         *(s32 *)D_09B22D70_lobby_task = 0;
-        arg0->unk1C = 0;
+        this->unk1C = 0;
         {
-            PMF pm = &C::func_09A6DDD0_lobby_task;
+            PMF pm = &Unk09A0FDC4::func_09A6DDD0_lobby_task;
             if (pm) {
-                *(PMF *)&arg0->unk2C[0] = pm;
+                this->unk2C = pm;
             }
         }
         break;
     }
-    func_09A6C180_lobby_task(arg0);
+    this->func_09A6C180_lobby_task();
 }
 
 }

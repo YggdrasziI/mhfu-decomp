@@ -32,30 +32,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09A6F538_lobby_task();
-    void func_09A6F7E8_lobby_task();
-    void func_09A6FDB8_lobby_task();
-    void func_09A70730_lobby_task();
-    void func_09A711C8_lobby_task();
-    void func_09A71338_lobby_task();
-    void func_09A71740_lobby_task();
-    void func_09A73660_lobby_task();
-    void func_09A73CF0_lobby_task();
-    void func_09A74330_lobby_task();
-    void func_09A74C28_lobby_task();
-    void func_09A74DF0_lobby_task();
-    void func_09A755A8_lobby_task();
-    void func_09A75EA0_lobby_task();
-    void func_09A76758_lobby_task();
-    void func_09A76878_lobby_task();
-    void func_09A76998_lobby_task();
-    void func_09A76AB8_lobby_task();
-    void func_09A77168_lobby_task();
-    void func_09A77450_lobby_task();
-    void func_09A78518_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 
@@ -87,10 +64,6 @@ extern void func_08901814(Unk09A5242C *);
 extern void func_09C2B278(Unk09CFBC28 *);
 extern void func_09C2B730(Unk09CFBC28 *, u8, char *, u8);
 extern void func_09C2B9A8(Unk09CFBC28 *, u8);
-extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
-extern void func_09A6DDD0_lobby_task(Unk09A0FDC4 *);
-extern void func_09A79778_lobby_task(Unk09A0FDC4 *);
-extern void func_09A798C0_lobby_task(Unk09A0FDC4 *);
 extern char *func_09A7B790_lobby_task(Unk09B22D70 *, u16);
 extern char *func_09A7B7D0_lobby_task(Unk09B22D70 *, s32);
 extern void func_09A7C9B8_lobby_task(Unk09B23690 *, s32, char *);
@@ -100,7 +73,7 @@ extern void func_09ABE1C8_lobby_task(char *, s32, char *);
 }
 
 #define STATE(p) (p->unk1C)
-#define SET_NEXT(p, f) { PMF pm = &C::f; if (pm) { *(PMF *)p->unk2C = pm; } }
+#define SET_NEXT(p, f) { PMF pm = &Unk09A0FDC4::f; if (pm) { p->unk2C = pm; } }
 #define FLAGS(p) (p->unk20)
 
 typedef struct { s8 b[6]; } Addr6;
@@ -153,21 +126,21 @@ static inline s32 id_bits(s8 *b) {
     return (b[0] | b[1] | b[2] | b[3] | b[4] | b[5]);
 }
 
-extern "C" void func_09A6DDD0_lobby_task(Unk09A0FDC4 *arg0) {
+void Unk09A0FDC4::func_09A6DDD0_lobby_task() {
     f32 fov;
 
     if (online()) {
         if (D_09A1FDDC->unkD != 0) {
             D_09A0B544->unk1AFC = 1;
         }
-        if ((arg0->unk3A = sceWlanGetSwitchState() == 1) == 0 || D_09A0B544->unk1AFC != 0 || net_error((char *)&D_09A0B544->unk12C4)) {
+        if ((this->unk3A = sceWlanGetSwitchState() == 1) == 0 || D_09A0B544->unk1AFC != 0 || net_error((char *)&D_09A0B544->unk12C4)) {
             char *msg;
             char *f = (char *)&D_09A0B544->unk12C4;
 
             if (net_error(f)) {
                 *(s32 *)f &= ~0x8000;
                 msg = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F4_lobby_task);
-            } else if (arg0->unk3A == 0) {
+            } else if (this->unk3A == 0) {
                 msg = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F0_lobby_task);
             } else {
                 msg = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B052F2_lobby_task);
@@ -176,8 +149,8 @@ extern "C" void func_09A6DDD0_lobby_task(Unk09A0FDC4 *arg0) {
             func_09C2B9A8(D_09CFBC28, 0);
             func_09C2B278(D_09CFBC28);
             func_08834548(D_089CBBEC);
-            STATE(arg0) = 0;
-            SET_NEXT(arg0, func_09A6F7E8_lobby_task);
+            STATE(this) = 0;
+            SET_NEXT(this, func_09A6F7E8_lobby_task);
             return;
         }
     }
@@ -190,10 +163,10 @@ extern "C" void func_09A6DDD0_lobby_task(Unk09A0FDC4 *arg0) {
     if (online()) {
         Task *e;
         s32 i;
-        s32 joined = func_088994AC(D_09A0B544, (char *)&arg0->unk50);
+        s32 joined = func_088994AC(D_09A0B544, (char *)&this->unk50);
 
         for (i = 1; i < 4; i++) {
-            e = (Task *)((char *)arg0 + i * 8);
+            e = (Task *)((char *)this + i * 8);
             if (id_bits(e->id.b) == 0) {
                 func_09A7CB38_lobby_task(D_09B23690_lobby_task, i);
             } else if (joined & (1 << i)) {
@@ -221,39 +194,39 @@ extern "C" void func_09A6DDD0_lobby_task(Unk09A0FDC4 *arg0) {
             }
         }
     }
-    func_09A79778_lobby_task(arg0);
-    func_09A798C0_lobby_task(arg0);
-    func_09A6C180_lobby_task(arg0);
-    if (FLAGS(arg0) & 1) {
+    this->func_09A79778_lobby_task();
+    this->func_09A798C0_lobby_task();
+    this->func_09A6C180_lobby_task();
+    if (FLAGS(this) & 1) {
         func_09A7B7D0_lobby_task(D_09B22D70_lobby_task, D_09B22D70_lobby_task->unk24);
-        if (FLAGS(arg0) & 2) {
+        if (FLAGS(this) & 2) {
             if (online()) {
-                if (arg0->unk75 == 0) {
-                    SET_NEXT(arg0, func_09A71338_lobby_task);
+                if (this->unk75 == 0) {
+                    SET_NEXT(this, func_09A71338_lobby_task);
                 } else {
-                    SET_NEXT(arg0, func_09A6FDB8_lobby_task);
+                    SET_NEXT(this, func_09A6FDB8_lobby_task);
                 }
             } else {
                 if (sceWlanGetSwitchState() == 1) {
-                    SET_NEXT(arg0, func_09A70730_lobby_task);
+                    SET_NEXT(this, func_09A70730_lobby_task);
                 } else {
-                    SET_NEXT(arg0, func_09A6F538_lobby_task);
+                    SET_NEXT(this, func_09A6F538_lobby_task);
                 }
             }
         } else {
             if (online()) {
-                SET_NEXT(arg0, func_09A711C8_lobby_task);
+                SET_NEXT(this, func_09A711C8_lobby_task);
             } else {
-                SET_NEXT(arg0, func_09A71338_lobby_task);
+                SET_NEXT(this, func_09A71338_lobby_task);
             }
         }
-        STATE(arg0) = 0;
-    } else if (FLAGS(arg0) & 4) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A78518_lobby_task);
+        STATE(this) = 0;
+    } else if (FLAGS(this) & 4) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A78518_lobby_task);
         func_08868678(D_08A62C5C, (UnkObj_A *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28));
         func_088DDF50(D_09A4F0D0, 1);
-    } else if (FLAGS(arg0) & 8) {
+    } else if (FLAGS(this) & 8) {
         {
             Vec eye = { 5030.0f, 191.0f, 5541.0f, 0.0f };
             Vec at = { 5030.0f, 135.0f, 5137.0f, 0.0f };
@@ -261,53 +234,53 @@ extern "C" void func_09A6DDD0_lobby_task(Unk09A0FDC4 *arg0) {
             fov = 0.78539819f;
             func_088134E8(D_089CBBE4, &eye.x, &at.x, &fov, 0);
         }
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A71740_lobby_task);
-    } else if (FLAGS(arg0) & 0x10) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A73660_lobby_task);
-    } else if (FLAGS(arg0) & 0x8000) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A73CF0_lobby_task);
-    } else if ((FLAGS(arg0) & 0x10000) || (FLAGS(arg0) & 0x20000)) {
-        STATE(arg0) = 0;
-        arg0->unk73 = 0;
-        if (FLAGS(arg0) & 0x10000) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A71740_lobby_task);
+    } else if (FLAGS(this) & 0x10) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A73660_lobby_task);
+    } else if (FLAGS(this) & 0x8000) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A73CF0_lobby_task);
+    } else if ((FLAGS(this) & 0x10000) || (FLAGS(this) & 0x20000)) {
+        STATE(this) = 0;
+        this->unk73 = 0;
+        if (FLAGS(this) & 0x10000) {
             D_089CC438->unk4A0.unk69254.unk0 = 6;
-        } else if (FLAGS(arg0) & 0x20000) {
+        } else if (FLAGS(this) & 0x20000) {
             D_089CC438->unk4A0.unk69254.unk0 = 7;
         }
-        SET_NEXT(arg0, func_09A74330_lobby_task);
-    } else if (FLAGS(arg0) & 0x20) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A74C28_lobby_task);
-    } else if (FLAGS(arg0) & 0x40) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A74DF0_lobby_task);
-    } else if (FLAGS(arg0) & 0x80) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A755A8_lobby_task);
-    } else if (FLAGS(arg0) & 0x100) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A75EA0_lobby_task);
-    } else if (FLAGS(arg0) & 0x200) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A76758_lobby_task);
-    } else if (FLAGS(arg0) & 0x400) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A76878_lobby_task);
-    } else if (FLAGS(arg0) & 0x800) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A76998_lobby_task);
-    } else if (FLAGS(arg0) & 0x1000) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A76AB8_lobby_task);
-    } else if (FLAGS(arg0) & 0x2000) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A77168_lobby_task);
-    } else if (FLAGS(arg0) & 0x4000) {
-        STATE(arg0) = 0;
-        SET_NEXT(arg0, func_09A77450_lobby_task);
+        SET_NEXT(this, func_09A74330_lobby_task);
+    } else if (FLAGS(this) & 0x20) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A74C28_lobby_task);
+    } else if (FLAGS(this) & 0x40) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A74DF0_lobby_task);
+    } else if (FLAGS(this) & 0x80) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A755A8_lobby_task);
+    } else if (FLAGS(this) & 0x100) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A75EA0_lobby_task);
+    } else if (FLAGS(this) & 0x200) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A76758_lobby_task);
+    } else if (FLAGS(this) & 0x400) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A76878_lobby_task);
+    } else if (FLAGS(this) & 0x800) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A76998_lobby_task);
+    } else if (FLAGS(this) & 0x1000) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A76AB8_lobby_task);
+    } else if (FLAGS(this) & 0x2000) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A77168_lobby_task);
+    } else if (FLAGS(this) & 0x4000) {
+        STATE(this) = 0;
+        SET_NEXT(this, func_09A77450_lobby_task);
     }
-    FLAGS(arg0) = 0;
+    FLAGS(this) = 0;
 }

@@ -28,10 +28,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    void func_09A71338_lobby_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk09A0FDC4::*PMF)();
 
 extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
@@ -85,34 +82,34 @@ static inline s32 loading(void) {
     return (p->unk970 | p->unk971) != 0;
 }
 
-extern "C" void func_09A6F7E8_lobby_task(Unk09A0FDC4 *arg0) {
+void Unk09A0FDC4::func_09A6F7E8_lobby_task() {
     u16 pad = func_0884FB6C(D_089CC438);
     s32 i;
     s32 off;
 
-    switch (STATE(arg0)) {
+    switch (STATE(this)) {
     case 0:
         if (D_08A62C60->unk74 == 0 && !loading()) {
             func_0884D754(D_089CC01C, 1, 0, 0);
-            STATE(arg0) = STATE(arg0) + 1;
+            STATE(this) = STATE(this) + 1;
         }
         break;
     case 1:
         func_08898948(D_09A0B544);
         func_088ADE7C(D_09A1FDDC);
-        STATE(arg0) = STATE(arg0) + 1;
+        STATE(this) = STATE(this) + 1;
         break;
     case 2:
         if (func_088ADEAC(D_09A1FDDC) != 0) {
             func_09A7D3C0_lobby_task(D_09B23690_lobby_task);
             func_088B871C(D_089CC434);
-            STATE(arg0) = STATE(arg0) + 1;
+            STATE(this) = STATE(this) + 1;
         }
         break;
     case 3:
         if (D_089CC434->vfunc_38() == 0) {
             func_09C2B9A8(D_09CFBC28, 1);
-            STATE(arg0) = STATE(arg0) + 1;
+            STATE(this) = STATE(this) + 1;
         }
         break;
     case 4:
@@ -129,14 +126,14 @@ extern "C" void func_09A6F7E8_lobby_task(Unk09A0FDC4 *arg0) {
             D_09B22D70_lobby_task->unk12D98 = 0;
             func_08828884(D_089CBBEC);
             func_09AE8C40_lobby_task((Unk09B22D70_A888 *)(&D_09B22D70_lobby_task->unkA888));
-            STATE(arg0) = 0;
+            STATE(this) = 0;
             func_088906DC(D_08A631A0);
             D_09B22D70_lobby_task->unk24 = 5;
             {
-                PMF pm = &C::func_09A71338_lobby_task;
+                PMF pm = &Unk09A0FDC4::func_09A71338_lobby_task;
 
                 if (pm) {
-                    *(PMF *)arg0->unk2C = pm;
+                    this->unk2C = pm;
                 }
             }
             func_09A7B7F0_lobby_task(D_09B22D70_lobby_task, 0xD, 0);
