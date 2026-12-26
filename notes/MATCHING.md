@@ -7591,6 +7591,19 @@ With a parameter `Obj *o`, `(char *) o + 0x18` can change the register allocatio
 `&o->part` or `char *o` with `o + 0x18` do not (`func_088C05FC`, `func_088BF858`, `func_088BFA68`). When a
 function stops matching after its parameter got a type, write the addresses as members too before giving up.
 
+### Functions of the tables of virtual functions
+
+Declared `virtual` under the name of their place in the table (`vfunc_10` = table +0x10), they
+override the function of the base, with the same code. What the change needs:
+
+- A direct call stays direct when it names the class: `this->Unk088CE05C::vfunc_10()`. It is the
+  usual call of the base's version from an override.
+- An override has the signature of the base. `(int a) ... a & 0xFF` was `(unsigned char a)`: 244 of
+  358 different signatures were wrong guesses, and the base's gives the same code (parameters that
+  the function does not use included).
+- Where no form of the override matches, look at the base: `vfunc_6C` of `Unk09AC46B0` has no
+  parameter there, but 25 overrides read a `short`.
+
 ### One unit per class: implicit destructors and inline copies (2026-12-26)
 
 The classes of the effects that have a table of their own (include/unk_effects.h) are one unit each, but for their
