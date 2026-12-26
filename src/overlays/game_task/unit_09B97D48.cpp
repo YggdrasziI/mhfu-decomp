@@ -9,23 +9,16 @@
  * D_09C0AC90. */
 typedef int s32;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern Unk08A62D8C *D_08A62D8C;
-extern F2 D_09C0AC90_game_task;
-extern f32 D_09C0AC98_game_task;
-extern s32 __ptmf_test(f32 *);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
 extern void func_08884CD4(Unk08A62D8C *);
 
 void Unk089BD83C::vfunc_28() {
-    F3 pm;
-
     if (this->unk84 != 0) {
         func_09B66CF8_game_task(D_09C18FD0_game_task, this->unk84);
         *(char * *)&this->unk84 = 0;
@@ -48,11 +41,10 @@ void Unk089BD83C::vfunc_28() {
         break;
     }
     this->unk14 = 0;
-    pm.a = D_09C0AC90_game_task.a;
-    pm.b = D_09C0AC90_game_task.b;
-    pm.c = D_09C0AC98_game_task;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        *(PMF *)&this->unk78 = *(PMF *)&pm;
+    PMF pm = &Unk09C18FD0_502C::vfunc_38;
+
+    if (pm) {
+        *(PMF *)&this->unk78 = pm;
     }
 }
 

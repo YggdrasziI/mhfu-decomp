@@ -12,8 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 typedef struct Row {
@@ -35,33 +33,6 @@ extern Unk09BFED48 D_09BFED48_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk089CC438 *D_089CC438;
 extern Unk09A4F0C4 *D_09A4F0C4;
-extern F2 D_09BFEE98_game_task;
-extern f32 D_09BFEEA0_game_task;
-extern F2 D_09BFEEA8_game_task;
-extern f32 D_09BFEEB0_game_task;
-extern F2 D_09BFEEB8_game_task;
-extern f32 D_09BFEEC0_game_task;
-extern F2 D_09BFEEC8_game_task;
-extern f32 D_09BFEED0_game_task;
-extern F2 D_09BFEED8_game_task;
-extern f32 D_09BFEEE0_game_task;
-extern F2 D_09BFEEE8_game_task;
-extern f32 D_09BFEEF0_game_task;
-extern F2 D_09BFEEF8_game_task;
-extern f32 D_09BFEF00_game_task;
-extern F2 D_09BFEF08_game_task;
-extern f32 D_09BFEF10_game_task;
-extern F2 D_09BFEF18_game_task;
-extern f32 D_09BFEF20_game_task;
-extern F2 D_09BFEF28_game_task;
-extern f32 D_09BFEF30_game_task;
-extern F2 D_09BFEF38_game_task;
-extern f32 D_09BFEF40_game_task;
-extern F2 D_09BFEF48_game_task;
-extern f32 D_09BFEF50_game_task;
-extern F2 D_09BFEF58_game_task;
-extern f32 D_09BFEF60_game_task;
-extern s32 __ptmf_test(f32 *);
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
 extern void func_09C6BA08(char *, s32, s32);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
@@ -141,31 +112,27 @@ static inline void vec_scale(Vec *v, f32 s) {
 }
 
 /* One inline per constant {0, -1, function}. */
-#define SET_STATE(name, d0, d8)                     \
-    static inline void name(char *o) {              \
-        F3 pmf;                                     \
-                                                    \
-        pmf.a = d0.a;                               \
-        pmf.b = d0.b;                               \
-        pmf.c = d8;                                 \
-        if (__ptmf_test((f32 *)&pmf) != 0) {        \
-            *(PMF *)(o + 0x78) = *(PMF *)&pmf;      \
-        }                                           \
+#define SET_STATE(name, method) \
+    static inline void name(char *o) { \
+        PMF pm = method; \
+        if (pm) { \
+            *(PMF *)(o + 0x78) = pm; \
+        } \
     }
 
-SET_STATE(set_E98, D_09BFEE98_game_task, D_09BFEEA0_game_task)
-SET_STATE(set_EA8, D_09BFEEA8_game_task, D_09BFEEB0_game_task)
-SET_STATE(set_EB8, D_09BFEEB8_game_task, D_09BFEEC0_game_task)
-SET_STATE(set_EC8, D_09BFEEC8_game_task, D_09BFEED0_game_task)
-SET_STATE(set_ED8, D_09BFEED8_game_task, D_09BFEEE0_game_task)
-SET_STATE(set_EE8, D_09BFEEE8_game_task, D_09BFEEF0_game_task)
-SET_STATE(set_EF8, D_09BFEEF8_game_task, D_09BFEF00_game_task)
-SET_STATE(set_F08, D_09BFEF08_game_task, D_09BFEF10_game_task)
-SET_STATE(set_F18, D_09BFEF18_game_task, D_09BFEF20_game_task)
-SET_STATE(set_F28, D_09BFEF28_game_task, D_09BFEF30_game_task)
-SET_STATE(set_F38, D_09BFEF38_game_task, D_09BFEF40_game_task)
-SET_STATE(set_F48, D_09BFEF48_game_task, D_09BFEF50_game_task)
-SET_STATE(set_F58, D_09BFEF58_game_task, D_09BFEF60_game_task)
+SET_STATE(set_E98, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_EA8, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_EB8, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_EC8, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_ED8, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_EE8, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_EF8, &Unk09C18FD0_502C::vfunc_24)
+SET_STATE(set_F08, &Unk09C18FD0_502C::vfunc_24)
+SET_STATE(set_F18, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_F28, &Unk09C18FD0_502C::vfunc_24)
+SET_STATE(set_F38, &Unk09C18FD0_502C::vfunc_24)
+SET_STATE(set_F48, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_F58, &Unk09C18FD0_502C::vfunc_28)
 
 static inline void move_node(Unk09C18FD0_502C *o, char *e, Row *row) {
     if (((char *)o->unk84) != 0) {

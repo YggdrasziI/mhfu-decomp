@@ -245,12 +245,16 @@ segments:
       - [0x16680, .data, overlays/em40/unit_09D30800]
       - [0x20630, .data, overlays/em40/unit_09D2F050]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0x2063C, pad, pad_09D3A7BC]     # 4 bytes, the next one is 8-aligned
-      - [0x20640, .data, overlays/em40/unit_09D3A7C0]
+      - [0x20640, .data, overlays/em40/unit_09D2F218]  # member pointers {0, 0x28, 0}, {0, 0x28, 0}, {0, 0x28, 0}, {0, 0x28, 0}, 8-aligned
+      - [0x2067C, pad, pad_09D3A7FC]     # 4 bytes, the next one is 8-aligned
       - [0x20680, .data, overlays/em40/unit_09D2F4D8]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0x2068C, pad, pad_09D3A80C]     # 4 bytes, the next one is 8-aligned
       - [0x20690, .data, overlays/em40/unit_09D3A810]
       - [0x21468, .data, overlays/em40/unit_09D2F700]  # pointer to virtual member {0, 0x20, 0}, 8-aligned
       - [0x21474, .data, overlays/em40/unit_09D3B5F4]
+      - [0x21478, .data, overlays/em40/unit_09D2F878]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x21484, pad, pad_09D3B604]     # 4 bytes, the next one is 8-aligned
+      - [0x21488, .data, overlays/em40/unit_09D3B608]
       - { start: 0x21500, type: .rodata, name: overlays/em40/unit_09D1A300, linker_section_order: .data }  # jump tables
       - [0x2156C, .data, overlays/em40/unit_09D3B6EC]
       - { start: 0x21570, type: .rodata, name: overlays/em40/unit_09D1B4D8, linker_section_order: .data }  # jump table

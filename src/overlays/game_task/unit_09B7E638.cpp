@@ -15,8 +15,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -24,13 +22,6 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09D1A060 *D_09D1A060;
-extern F2 D_09C01898_game_task;
-extern f32 D_09C018A0_game_task;
-extern F2 D_09C018A8_game_task;
-extern f32 D_09C018B0_game_task;
-extern F2 D_09C018B8_game_task;
-extern f32 D_09C018C0_game_task;
-extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 extern void func_09C7F4F0(Vec *, s32, s32, u16, f32, s32);
@@ -48,15 +39,12 @@ static inline u16 is_own(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-#define SET_PMF(D, E)                                  \
-    {                                                  \
-        F3 pm;                                         \
-        pm.a = D.a;                                    \
-        pm.b = D.b;                                    \
-        pm.c = E;                                      \
-        if (__ptmf_test((f32 *)&pm) != 0) {            \
-            this->unk78 = *(PMF *)&pm;       \
-        }                                              \
+#define SET_PMF(method) \
+    { \
+        PMF pm = method; \
+        if (pm) { \
+            this->unk78 = pm; \
+        } \
     }
 #define OWNER_B1E8 (this->unk10->unk1E8)
 #define RND() func_088900C4(D_08A631A0, 1)
@@ -79,14 +67,14 @@ void Unk089BD428::vfunc_2C() {
         pos.y = this->unk40.y;
         pos.z = this->unk40.z;
         this->unk1D = 0;
-        SET_PMF(D_09C01898_game_task, D_09C018A0_game_task)
+        SET_PMF(&Unk09C18FD0_502C::vfunc_28)
         this->func_09B7F490_game_task(1, &pos);
         break;
     case 2: case 3: case 9: case 13: case 14: case 16: case 17: case 20:
     case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29:
     case 31: case 33: case 35: case 39: case 40:
         this->unk1D = 0;
-        SET_PMF(D_09C018A8_game_task, D_09C018B0_game_task)
+        SET_PMF(&Unk09C18FD0_502C::vfunc_28)
         break;
     case 36:
     case 37:
@@ -118,7 +106,7 @@ void Unk089BD428::vfunc_2C() {
             func_09C670A8(&at, 9, 1, scale * (10.0f * f), 0);
         }
         this->unk1D = 0;
-        SET_PMF(D_09C018B8_game_task, D_09C018C0_game_task)
+        SET_PMF(&Unk09C18FD0_502C::vfunc_28)
         break;
     case 41:
     default:

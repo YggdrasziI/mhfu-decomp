@@ -15,8 +15,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 struct Part {
@@ -32,11 +30,6 @@ extern Unk089CC438 *D_089CC438;
 extern s8 D_089AA1C8[];
 extern s8 D_09D37588_em54[];
 extern s8 D_09D3758A_em54;
-extern F2 D_09D37698_em54;
-extern f32 D_09D376A0_em54;
-extern F2 D_09D376A8_em54;
-extern f32 D_09D376B0_em54;
-extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern f32 func_088526F8(Unk089CC438 *);
 extern s32 func_08866284(UnkObj_A *);
@@ -57,25 +50,19 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-static inline void set_pmf_end(Unk089BEC5C *o) {
-    F3 f;
+static inline void set_pmf_none(Unk089BEC5C *o) {
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
-    f.a = D_09D376A8_em54.a;
-    f.b = D_09D376A8_em54.b;
-    f.c = D_09D376B0_em54;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        o->unk78 = *(PMF *)&f;
+    if (pm) {
+        o->unk78 = pm;
     }
 }
 
-static inline void set_pmf_none(Unk089BEC5C *o) {
-    F3 f;
+static inline void set_pmf_end(Unk089BEC5C *o) {
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
-    f.a = D_09D37698_em54.a;
-    f.b = D_09D37698_em54.b;
-    f.c = D_09D376A0_em54;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        o->unk78 = *(PMF *)&f;
+    if (pm) {
+        o->unk78 = pm;
     }
 }
 

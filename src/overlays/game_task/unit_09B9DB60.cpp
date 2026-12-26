@@ -16,8 +16,6 @@ typedef unsigned char u8;
 typedef unsigned long long u64;
 typedef float f32;
 
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -25,11 +23,6 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern F2 D_09C0B6D8_game_task;
-extern f32 D_09C0B6E0_game_task;
-extern F2 D_09C0B6E8_game_task;
-extern f32 D_09C0B6F0_game_task;
-extern s32 __ptmf_test(f32 *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 extern s32 func_09A878E8_game_task(Unk089BB330 *);
 extern void func_09B642D0_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32, u16, u8);
@@ -37,24 +30,18 @@ extern void func_09C58C50(s32, s32, u8, Vec *, f32);
 extern void func_09C752D0(Vec *, s32, f32);
 
 static inline void set_pmf1(Unk089BDA18 *o) {
-    F3 f;
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
-    f.a = D_09C0B6D8_game_task.a;
-    f.b = D_09C0B6D8_game_task.b;
-    f.c = D_09C0B6E0_game_task;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        o->unk78 = *(PMF *)&f;
+    if (pm) {
+        o->unk78 = pm;
     }
 }
 
 static inline void set_pmf2(Unk089BDA18 *o) {
-    F3 f;
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
-    f.a = D_09C0B6E8_game_task.a;
-    f.b = D_09C0B6E8_game_task.b;
-    f.c = D_09C0B6F0_game_task;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        o->unk78 = *(PMF *)&f;
+    if (pm) {
+        o->unk78 = pm;
     }
 }
 

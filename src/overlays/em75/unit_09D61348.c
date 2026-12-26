@@ -1,10 +1,9 @@
-/* unit_09D61348: module em75 (ULES01213), data 0x09D61348-0x09D61598
+/* unit_09D61348: module em75 (ULES01213), data 0x09D61348-0x09D61568
  * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
  * one global per label.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef float f32;
 
 extern u32 D_09D61348_em75[20];
 extern u32 D_09D61398_em75[20];
@@ -75,28 +74,4 @@ u32 D_09D61530_em75[8] = {
 u32 D_09D61550_em75[6] = {
     0x00000000, 0x00000000, 0x42AA0000, 0x41880000,
     0x4F800000, 0x00000000,
-};
-
-u32 D_09D61568_em75[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09D61570_em75[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D61578_em75[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09D61580_em75[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D61588_em75[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09D61590_em75[2] = {
-    0.0f, 0.0f,
 };

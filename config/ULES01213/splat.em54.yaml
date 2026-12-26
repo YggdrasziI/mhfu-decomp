@@ -198,16 +198,22 @@ segments:
       - [0x1AFD8, .data, overlays/em54/unit_09D35158]
       - [0x1BF90, .data, overlays/em54/unit_09D1D180]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0x1BF9C, pad, pad_09D3611C]     # 4 bytes, the next one is 8-aligned
-      - [0x1BFA0, .data, overlays/em54/unit_09D36120]
+      - [0x1BFA0, .data, overlays/em54/unit_09D1D348]  # member pointers {0, 0x28, 0}, {0, 0x28, 0}, {0, 0x28, 0}, {0, 0x28, 0}, 8-aligned
+      - [0x1BFDC, pad, pad_09D3615C]     # 4 bytes, the next one is 8-aligned
       - [0x1BFE0, .data, overlays/em54/unit_09D1D6D8]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0x1BFEC, pad, pad_09D3616C]     # 4 bytes, the next one is 8-aligned
       - [0x1BFF0, .data, overlays/em54/unit_09D36170]
       - [0x1D2C8, .data, overlays/em54/unit_09D1D8C8]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0x1D2D4, pad, pad_09D37454]     # 4 bytes, the next one is 8-aligned
-      - [0x1D2D8, .data, overlays/em54/unit_09D37458]
+      - [0x1D2D8, .data, overlays/em54/unit_09D1DA90]  # member pointers {0, 0x28, 0}, {0, 0x28, 0}, {0, 0x28, 0}, {0, 0x28, 0}, {0, 0x28, 0}, 8-aligned
+      - [0x1D324, pad, pad_09D374A4]     # 4 bytes, the next one is 8-aligned
       - [0x1D328, .data, overlays/em54/unit_09D1DEE0]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0x1D334, pad, pad_09D374B4]     # 4 bytes, the next one is 8-aligned
       - [0x1D338, .data, overlays/em54/unit_09D374B8]
+      - [0x1D508, .data, overlays/em54/unit_09D1E260]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1D514, pad, pad_09D37694]     # 4 bytes, the next one is 8-aligned
+      - [0x1D518, .data, overlays/em54/unit_09D1E840]  # member pointers {0, 0x28, 0}, {0, 0x28, 0}, 8-aligned
+      - [0x1D534, pad, pad_09D376B4]     # 4 bytes, the next one is 8-aligned
       - [0x1D538, .data, overlays/em54/unit_09D1EBD8]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0x1D544, pad, pad_09D376C4]     # 4 bytes, the next one is 8-aligned
       - [0x1D548, .data, overlays/em54/unit_09D376C8]

@@ -10,16 +10,11 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
 extern Unk09D1A060 *D_09D1A060;
-extern F2 D_09C061E0_game_task;
-extern f32 D_09C061E8_game_task;
-extern s32 __ptmf_test(f32 *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -30,19 +25,15 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 /* One inline per constant {0, -1, function}. */
-#define SET_STATE(name, d0, d8)                     \
-    static inline void name(char *o) {              \
-        F3 pmf;                                     \
-                                                    \
-        pmf.a = d0.a;                               \
-        pmf.b = d0.b;                               \
-        pmf.c = d8;                                 \
-        if (__ptmf_test((f32 *)&pmf) != 0) {        \
-            *(PMF *)(o + 0x78) = *(PMF *)&pmf;      \
-        }                                           \
+#define SET_STATE(name, method) \
+    static inline void name(char *o) { \
+        PMF pm = method; \
+        if (pm) { \
+            *(PMF *)(o + 0x78) = pm; \
+        } \
     }
 
-SET_STATE(set_1E0, D_09C061E0_game_task, D_09C061E8_game_task)
+SET_STATE(set_1E0, &Unk09C18FD0_502C::vfunc_28)
 
 void Unk089BD72C::func_09B8EEF8_game_task() {
     f32 y;

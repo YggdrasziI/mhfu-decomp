@@ -8,8 +8,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 typedef struct Row {
@@ -27,13 +25,6 @@ typedef struct Row {
 extern "C" {
 
 extern Row D_09BFE6E0_game_task[];
-extern F2 D_09BFEE58_game_task;
-extern f32 D_09BFEE60_game_task;
-extern F2 D_09BFEE68_game_task;
-extern f32 D_09BFEE70_game_task;
-extern F2 D_09BFEE78_game_task;
-extern f32 D_09BFEE80_game_task;
-extern s32 __ptmf_test(f32 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -43,21 +34,17 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 /* One inline per constant {0, -1, function}. */
-#define SET_STATE(name, d0, d8)                     \
-    static inline void name(char *o) {              \
-        F3 pmf;                                     \
-                                                    \
-        pmf.a = d0.a;                               \
-        pmf.b = d0.b;                               \
-        pmf.c = d8;                                 \
-        if (__ptmf_test((f32 *)&pmf) != 0) {        \
-            *(PMF *)(o + 0x78) = *(PMF *)&pmf;      \
-        }                                           \
+#define SET_STATE(name, method) \
+    static inline void name(char *o) { \
+        PMF pm = method; \
+        if (pm) { \
+            *(PMF *)(o + 0x78) = pm; \
+        } \
     }
 
-SET_STATE(set_E58, D_09BFEE58_game_task, D_09BFEE60_game_task)
-SET_STATE(set_E68, D_09BFEE68_game_task, D_09BFEE70_game_task)
-SET_STATE(set_E78, D_09BFEE78_game_task, D_09BFEE80_game_task)
+SET_STATE(set_E58, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_E68, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_E78, &Unk09C18FD0_502C::vfunc_28)
 
 static inline void move_node2(Unk09C18FD0_502C *o, Row *row) {
     if (((char *)o->unk84) != 0) {

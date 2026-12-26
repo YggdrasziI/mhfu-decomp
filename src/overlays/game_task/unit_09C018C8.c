@@ -1,13 +1,9 @@
-/* unit_09C01888: module game_task (ULES01213), data 0x09C01888-0x09C02C80
- * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere;
- * typed from the code: 0x18-byte records of func_09B67338/09B674D0 (09C026E0); pointer tables (1).
+/* unit_09C018C8: module game_task (ULES01213), data 0x09C018C8-0x09C02C70
+ * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
+ * one global per label.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef float f32;
 #include "unk_records.h"
 
 extern u32 D_09C018C8_game_task[20];
@@ -53,38 +49,6 @@ extern u32 D_09C02548_game_task[20];
 extern u32 D_09C02598_game_task[20];
 extern u32 D_09C025E8_game_task[20];
 extern UnkRec18_C D_09C026E0_game_task[59];
-
-u32 D_09C01888_game_task[2] __attribute__((aligned(8))) = {
-    0x00000000, 0x00000038,
-};
-
-f32 D_09C01890_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09C01898_game_task[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09C018A0_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09C018A8_game_task[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09C018B0_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09C018B8_game_task[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09C018C0_game_task[2] = {
-    0.0f, 0.0f,
-};
 
 u32 D_09C018C8_game_task[20] = {
     0x0000007F, 0x00000000, 0x00000000, 0x43480000,
@@ -506,12 +470,4 @@ UnkRec18_C D_09C026E0_game_task[59] = {
 
 void *D_09C02C68_game_task[2] = {
     D_09C026E0_game_task, 0,
-};
-
-u32 D_09C02C70_game_task[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09C02C78_game_task[2] = {
-    0.0f, 0.0f,
 };

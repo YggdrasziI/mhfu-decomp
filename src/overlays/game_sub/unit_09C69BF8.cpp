@@ -40,13 +40,11 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern s16 D_09CE9CA0_game_sub[];
 extern char D_09CE9BF0_game_sub[];
 extern F2 D_09CE9CC0_game_sub;
-extern f32 D_09CE9CC8_game_sub;
 
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk09D19760_19030_0 *v);
-extern s32 __ptmf_test(f32 *);
 
 static inline void vec_xform(Vec *src, Vec *dst, Mtx *m) {
     asm {
@@ -179,7 +177,6 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 void Unk089BDD00::vfunc_1C() {
-    F3 pm;
     Vec src;
     Vec dst;
     Mtx *m;
@@ -229,11 +226,10 @@ void Unk089BDD00::vfunc_1C() {
         }
         e++;
     }
-    pm.a = D_09CE9CC0_game_sub.a;
-    pm.b = D_09CE9CC0_game_sub.b;
-    pm.c = D_09CE9CC8_game_sub;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        this->unk4C = *(PMF *)&pm;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
+
+    if (pm) {
+        this->unk4C = pm;
     }
 }
 

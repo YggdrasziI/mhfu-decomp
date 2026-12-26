@@ -23,8 +23,6 @@ extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern s8 D_09BFDF30_game_task[];
 extern F2 D_09BFE028_game_task;
 extern f32 D_09BFE030_game_task;
-extern F2 D_09BFE038_game_task;
-extern f32 D_09BFE040_game_task;
 extern s32 __ptmf_test(f32 *);
 extern Part *func_09B66C68_game_task(Unk09C18FD0 *);
 
@@ -56,11 +54,10 @@ static inline void set_draw(Part *p, Unk09C18FD0_502C *o) {
 static inline void set_step(Unk09C18FD0_502C *o) {
     F3 f;
 
-    f.a = D_09BFE038_game_task.a;
-    f.b = D_09BFE038_game_task.b;
-    f.c = D_09BFE040_game_task;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        o->unk78 = *(PMF *)&f;
+    PMF pm = &Unk09C18FD0_502C::vfunc_24;
+
+    if (pm) {
+        o->unk78 = pm;
     }
 }
 

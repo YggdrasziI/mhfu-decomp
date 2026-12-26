@@ -24,33 +24,27 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 extern "C" {
 
 extern F2 D_09CF6998_game_sub;
-extern f32 D_09CF69A0_game_sub;
 extern F2 D_09CF69A8_game_sub;
-extern f32 D_09CF69B0_game_sub;
 
-extern s32 __ptmf_test(f32 *);
 
 void Unk089BE070::vfunc_1C() {
-    F3 pm;
-    F3 pm2;
-
     if (!(bool)(this->unk48 & 2) == 0) {
-        pm.a = D_09CF6998_game_sub.a;
-        pm.b = D_09CF6998_game_sub.b;
-        pm.c = D_09CF69A0_game_sub;
-        if (__ptmf_test((f32 *)&pm) != 0) {
-            this->unk4C = *(PMF *)&pm;
+        {
+            PMF pm = &Unk09D19760_19030_0::vfunc_24;
+            if (pm) {
+                this->unk4C = pm;
+            }
         }
         return;
     }
     this->unk38 = -1;
     this->unk48 |= 0x10;
     this->vfunc_20();
-    pm2.a = D_09CF69A8_game_sub.a;
-    pm2.b = D_09CF69A8_game_sub.b;
-    pm2.c = D_09CF69B0_game_sub;
-    if (__ptmf_test((f32 *)&pm2) != 0) {
-        this->unk4C = *(PMF *)&pm2;
+    {
+        PMF pm = &Unk09D19760_19030_0::vfunc_20;
+        if (pm) {
+            this->unk4C = pm;
+        }
     }
 }
 

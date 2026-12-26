@@ -8,20 +8,11 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
-extern F2 D_09D2C740_em02;
-extern f32 D_09D2C748_em02;
-extern F2 D_09D2C750_em02;
-extern f32 D_09D2C758_em02;
-extern F2 D_09D2C760_em02;
-extern f32 D_09D2C768_em02;
-extern s32 __ptmf_test(f32 *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -30,22 +21,18 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     return (char *)base->unk1220[i];
 }
 
-#define SET_PMF(name, d0, d8)                        \
-    static inline void name(char *o) {               \
-        F3 pmf;                                      \
-                                                     \
-        *(u8 *)(o + 0x14) = 0;                       \
-        pmf.a = d0.a;                                \
-        pmf.b = d0.b;                                \
-        pmf.c = d8;                                  \
-        if (__ptmf_test((f32 *)&pmf) != 0) {         \
-            *(PMF *)(o + 0x78) = *(PMF *)&pmf;       \
-        }                                            \
+#define SET_PMF(name, method) \
+    static inline void name(char *o) { \
+        *(u8 *)(o + 0x14) = 0; \
+        PMF pm = method; \
+        if (pm) { \
+            *(PMF *)(o + 0x78) = pm; \
+        } \
     }
 
-SET_PMF(set_pmf_740, D_09D2C740_em02, D_09D2C748_em02)
-SET_PMF(set_pmf_750, D_09D2C750_em02, D_09D2C758_em02)
-SET_PMF(set_pmf_760, D_09D2C760_em02, D_09D2C768_em02)
+SET_PMF(set_pmf_740, &Unk09C18FD0_502C::vfunc_28)
+SET_PMF(set_pmf_750, &Unk09C18FD0_502C::vfunc_28)
+SET_PMF(set_pmf_760, &Unk09C18FD0_502C::vfunc_28)
 
 void Unk089BE7AC::vfunc_24() {
     char *e;

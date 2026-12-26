@@ -37,8 +37,6 @@ extern f32 D_09D37548_em54[];
 extern f32 D_09D37568_em54[];
 extern F2 D_09D37678_em54;
 extern f32 D_09D37680_em54;
-extern F2 D_09D37688_em54;
-extern f32 D_09D37690_em54;
 extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
@@ -119,11 +117,10 @@ static inline void set_draw(Part *p, Unk09C18FD0_502C *o) {
 static inline void set_step(Unk09C18FD0_502C *o) {
     F3 f;
 
-    f.a = D_09D37688_em54.a;
-    f.b = D_09D37688_em54.b;
-    f.c = D_09D37690_em54;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        o->unk78 = *(PMF *)&f;
+    PMF pm = &Unk09C18FD0_502C::vfunc_24;
+
+    if (pm) {
+        o->unk78 = pm;
     }
 }
 

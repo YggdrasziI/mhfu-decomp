@@ -15,8 +15,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -54,10 +52,7 @@ extern char D_09D3B518_em40[];
 extern char D_09D3B540_em40[];
 extern char D_09D3B578_em40[];
 extern char D_09D3B5C0_em40[];
-extern F2 D_09D3B5F8_em40;
-extern f32 D_09D3B600_em40;
 
-extern s32 __ptmf_test(f32 *);
 extern f32 func_088526B4(Unk089CC438 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
@@ -86,12 +81,10 @@ static inline u8 crossed(f32 cur, f32 spd, f32 t) {
 }
 
 static inline void set_next(Unk089BEB68 *o) {
-    F3 pm;
-    pm.a = D_09D3B5F8_em40.a;
-    pm.b = D_09D3B5F8_em40.b;
-    pm.c = D_09D3B600_em40;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        o->unk4C = *(PMF *)&pm;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
+
+    if (pm) {
+        o->unk4C = pm;
     }
 }
 

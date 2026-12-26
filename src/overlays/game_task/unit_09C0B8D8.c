@@ -1,13 +1,11 @@
-/* unit_09C0B8C8: module game_task (ULES01213), data 0x09C0B8C8-0x09C0BA80
- * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere.
+/* unit_09C0B8D8: module game_task (ULES01213), data 0x09C0B8D8-0x09C0BA80
+ * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
+ * one global per label.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
-typedef float f32;
 
 extern u32 D_09C0B8D8_game_task[22];
 extern u32 D_09C0B930_game_task[18];
@@ -15,14 +13,6 @@ extern u32 D_09C0B978_game_task[10];
 extern u32 D_09C0B9A0_game_task[18];
 extern u32 D_09C0B9E8_game_task[14];
 extern u32 D_09C0BA20_game_task[8];
-
-u32 D_09C0B8C8_game_task[2] __attribute__((aligned(8))) = {
-    0x00000000, 0x00000038,
-};
-
-f32 D_09C0B8D0_game_task[2] = {
-    0.0f, 0.0f,
-};
 
 u32 D_09C0B8D8_game_task[22] = {
     0x00000000, 0x3F19999A, 0x3F19999A, 0x3F800000,

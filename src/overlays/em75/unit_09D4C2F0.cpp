@@ -14,8 +14,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -31,16 +29,9 @@ extern char D_09D61450_em75[];
 extern char D_09D61478_em75[];
 extern char D_09D61530_em75[];
 extern char D_09D61550_em75[];
-extern F2 D_09D61568_em75;
-extern f32 D_09D61570_em75;
-extern F2 D_09D61578_em75;
-extern f32 D_09D61580_em75;
-extern F2 D_09D61588_em75;
-extern f32 D_09D61590_em75;
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern s32 func_09CAED10(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
-extern s32 __ptmf_test(f32 *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -112,35 +103,26 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 }
 
 static inline void set_pmf_none(char *o) {
-    F3 pm;
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
-    pm.a = D_09D61568_em75.a;
-    pm.b = D_09D61568_em75.b;
-    pm.c = D_09D61570_em75;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        *(PMF *)(o + 0x78) = *(PMF *)&pm;
+    if (pm) {
+        *(PMF *)(o + 0x78) = pm;
     }
 }
 
 static inline void set_pmf_fail(char *o) {
-    F3 pm;
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
-    pm.a = D_09D61578_em75.a;
-    pm.b = D_09D61578_em75.b;
-    pm.c = D_09D61580_em75;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        *(PMF *)(o + 0x78) = *(PMF *)&pm;
+    if (pm) {
+        *(PMF *)(o + 0x78) = pm;
     }
 }
 
 static inline void set_pmf_next(char *o) {
-    F3 pm;
+    PMF pm = &Unk09C18FD0_502C::vfunc_24;
 
-    pm.a = D_09D61588_em75.a;
-    pm.b = D_09D61588_em75.b;
-    pm.c = D_09D61590_em75;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        *(PMF *)(o + 0x78) = *(PMF *)&pm;
+    if (pm) {
+        *(PMF *)(o + 0x78) = pm;
     }
 }
 

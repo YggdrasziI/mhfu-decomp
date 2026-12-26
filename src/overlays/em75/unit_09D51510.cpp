@@ -19,8 +19,6 @@ typedef signed char s8;
 typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 
 typedef void (Unk09C18FD0_502C::*PMF)();
 
@@ -31,9 +29,6 @@ extern s8 D_089AB79C[];
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk09C121B0 *D_09C121B0;
 extern Unk09D1A060 *D_09D1A060;
-extern F2 D_09D625E0_em75;
-extern f32 D_09D625E8_em75;
-extern s32 __ptmf_test(f32 *);
 extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
 extern s32 func_08866284(UnkObj_A *);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
@@ -98,12 +93,10 @@ void Unk089BF4C4::func_09D51510_em75() {
         if (m->unk1 <= 0x10) {
 
             this->unk84->unk4 |= 4;
-            F3 pm;
-            pm.a = D_09D625E0_em75.a;
-            pm.b = D_09D625E0_em75.b;
-            pm.c = D_09D625E8_em75;
-            if (__ptmf_test((f32 *)&pm) != 0) {
-                this->unk78 = *(PMF *)&pm;
+            PMF pm = &Unk09C18FD0_502C::vfunc_28;
+
+            if (pm) {
+                this->unk78 = pm;
             }
         } else {
             m->unk1 -= 0x10;

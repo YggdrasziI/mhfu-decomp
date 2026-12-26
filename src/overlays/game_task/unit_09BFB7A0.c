@@ -1,10 +1,9 @@
-/* unit_09BFB700: module game_task (ULES01213), data 0x09BFB700-0x09BFC950
+/* unit_09BFB7A0: module game_task (ULES01213), data 0x09BFB7A0-0x09BFC950
  * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
  * one global per label.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef float f32;
 #include "unk_records.h"
 
 extern u32 D_09BFB7A0_game_task[40];
@@ -28,86 +27,6 @@ extern u32 D_09BFBDB8_game_task[20];
 extern u32 D_09BFBE08_game_task[20];
 extern u32 D_09BFBE58_game_task[20];
 extern UnkRec18_C D_09BFBEF8_game_task[110];
-
-u32 D_09BFB700_game_task[2] = {
-    0x00000000, 0x00000020,
-};
-
-f32 D_09BFB708_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFB710_game_task[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09BFB718_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFB720_game_task[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09BFB728_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFB730_game_task[2] = {
-    0x00000000, 0x0000002C,
-};
-
-f32 D_09BFB738_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFB740_game_task[2] = {
-    0x00000000, 0x00000030,
-};
-
-f32 D_09BFB748_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFB750_game_task[2] = {
-    0x00000000, 0x00000034,
-};
-
-f32 D_09BFB758_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFB760_game_task[2] = {
-    0x00000000, 0x00000034,
-};
-
-f32 D_09BFB768_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFB770_game_task[2] = {
-    0x00000000, 0x00000038,
-};
-
-f32 D_09BFB778_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFB780_game_task[2] = {
-    0x00000000, 0x0000003C,
-};
-
-f32 D_09BFB788_game_task[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09BFB790_game_task[2] = {
-    0x00000000, 0x00000040,
-};
-
-f32 D_09BFB798_game_task[2] = {
-    0.0f, 0.0f,
-};
 
 u32 D_09BFB7A0_game_task[40] = {
     0x0001000E, 0x00000000, 0x00000000, 0x42500000,

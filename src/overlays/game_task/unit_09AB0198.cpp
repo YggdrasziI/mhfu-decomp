@@ -18,8 +18,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -38,10 +36,7 @@ extern char D_09BB8588_game_task[];
 extern char D_09BB85F0_game_task[];
 extern char D_09BB8610_game_task[];
 extern char D_09BB8668_game_task[];
-extern F2 D_09BB8698_game_task;
-extern f32 D_09BB86A0_game_task;
 
-extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09C6F370(float, UnkObj_A *, s32, s32);
 extern s32 func_09CAE3D0(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *);
@@ -62,12 +57,10 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_next(Unk089BB42C *o) {
-    F3 pm;
-    pm.a = D_09BB8698_game_task.a;
-    pm.b = D_09BB8698_game_task.b;
-    pm.c = D_09BB86A0_game_task;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        o->unk4C = *(PMF *)&pm;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
+
+    if (pm) {
+        o->unk4C = pm;
     }
 }
 

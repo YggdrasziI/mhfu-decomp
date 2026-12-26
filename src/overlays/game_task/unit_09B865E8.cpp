@@ -5,27 +5,19 @@
 
 typedef int s32;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern F2 D_09C03890_game_task;
-extern f32 D_09C03898_game_task;
-extern s32 __ptmf_test(f32 *);
 extern void func_09B66CF8_game_task(Unk09C18FD0 *, Unk09C18FD0_50A0 *);
 
 void Unk089BD548::vfunc_28() {
-    F3 sp14;
-
     this->unk14 = 0;
-    sp14.a = D_09C03890_game_task.a;
-    sp14.b = D_09C03890_game_task.b;
-    sp14.c = D_09C03898_game_task;
-    if (__ptmf_test((f32 *)&sp14) != 0) {
-        *(PMF *)&this->unk78 = *(PMF *)&sp14;
+    PMF pm = &Unk09C18FD0_502C::vfunc_38;
+
+    if (pm) {
+        *(PMF *)&this->unk78 = pm;
     }
     if (this->unk84 != 0) {
         func_09B66CF8_game_task(D_09C18FD0_game_task, this->unk84);

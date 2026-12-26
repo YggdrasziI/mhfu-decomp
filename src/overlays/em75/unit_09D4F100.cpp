@@ -10,8 +10,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -21,11 +19,6 @@ extern Unk09A4F0D0 *D_09A4F0D0;
 extern Unk09D19760 *D_09D19760;
 extern char D_09D61E20_em75[];
 extern s32 D_09D61DE8_em75[];
-extern F2 D_09D621D8_em75;
-extern f32 D_09D621E0_em75;
-extern F2 D_09D621E8_em75;
-extern f32 D_09D621F0_em75;
-extern s32 __ptmf_test(f32 *);
 extern s8 func_088DE060(Unk09A4F0D0 *, u8);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
@@ -42,12 +35,11 @@ void Unk089BF480::vfunc_20() {
 
     e = (UnkObj_A *)get_entry(D_09C121B0, o->unk15);
     if (e == 0) {
-        F3 pm;
-        pm.a = D_09D621D8_em75.a;
-        pm.b = D_09D621D8_em75.b;
-        pm.c = D_09D621E0_em75;
-        if (__ptmf_test((f32 *)&pm) != 0) {
-            o->unk78 = *(PMF *)&pm;
+        {
+            PMF pm = &Unk09C18FD0_502C::vfunc_28;
+            if (pm) {
+                o->unk78 = pm;
+            }
         }
         return;
     } else {
@@ -62,12 +54,11 @@ void Unk089BF480::vfunc_20() {
         this->func_09B671B8_game_task();
         this->vfunc_24();
         {
-            F3 pm;
-            pm.a = D_09D621E8_em75.a;
-            pm.b = D_09D621E8_em75.b;
-            pm.c = D_09D621F0_em75;
-            if (__ptmf_test((f32 *)&pm) != 0) {
-                o->unk78 = *(PMF *)&pm;
+            {
+                PMF pm = &Unk09C18FD0_502C::vfunc_24;
+                if (pm) {
+                    o->unk78 = pm;
+                }
             }
         }
     }

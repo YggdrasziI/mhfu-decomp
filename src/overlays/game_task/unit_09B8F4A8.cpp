@@ -8,23 +8,12 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern s32 D_09C06DF8_game_task[];
-extern F2 D_09C07218_game_task;
-extern f32 D_09C07220_game_task;
-extern F2 D_09C07228_game_task;
-extern f32 D_09C07230_game_task;
-extern F2 D_09C07238_game_task;
-extern f32 D_09C07240_game_task;
-extern F2 D_09C07248_game_task;
-extern f32 D_09C07250_game_task;
-extern s32 __ptmf_test(f32 *);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -52,12 +41,11 @@ void Unk089BD770::vfunc_24() {
         }
         this->unk14 = 0;
         {
-            F3 sp34;
-            sp34.a = D_09C07218_game_task.a;
-            sp34.b = D_09C07218_game_task.b;
-            sp34.c = D_09C07220_game_task;
-            if (__ptmf_test((f32 *)&sp34) != 0) {
-                this->unk78 = *(PMF *)&sp34;
+            {
+                PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                if (pm) {
+                    this->unk78 = pm;
+                }
             }
         }
         break;
@@ -70,12 +58,11 @@ void Unk089BD770::vfunc_24() {
         }
         this->unk14 = 0;
         {
-            F3 sp28;
-            sp28.a = D_09C07228_game_task.a;
-            sp28.b = D_09C07228_game_task.b;
-            sp28.c = D_09C07230_game_task;
-            if (__ptmf_test((f32 *)&sp28) != 0) {
-                this->unk78 = *(PMF *)&sp28;
+            {
+                PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                if (pm) {
+                    this->unk78 = pm;
+                }
             }
         }
         break;
@@ -102,24 +89,22 @@ void Unk089BD770::vfunc_24() {
         } else {
             this->unk14 = 0;
             {
-                F3 sp1C;
-                sp1C.a = D_09C07238_game_task.a;
-                sp1C.b = D_09C07238_game_task.b;
-                sp1C.c = D_09C07240_game_task;
-                if (__ptmf_test((f32 *)&sp1C) != 0) {
-                    this->unk78 = *(PMF *)&sp1C;
+                {
+                    PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                    if (pm) {
+                        this->unk78 = pm;
+                    }
                 }
             }
         }
         if (this->unk14 == 0) {
             this->unk14 = 0;
             {
-                F3 sp10;
-                sp10.a = D_09C07248_game_task.a;
-                sp10.b = D_09C07248_game_task.b;
-                sp10.c = D_09C07250_game_task;
-                if (__ptmf_test((f32 *)&sp10) != 0) {
-                    this->unk78 = *(PMF *)&sp10;
+                {
+                    PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                    if (pm) {
+                        this->unk78 = pm;
+                    }
                 }
             }
         }

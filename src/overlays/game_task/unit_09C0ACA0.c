@@ -1,23 +1,12 @@
-/* unit_09C0AC90: module game_task (ULES01213), data 0x09C0AC90-0x09C0AD90
- * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere;
- * typed from the code: 0x18-byte records of func_09B67338/09B674D0 (09C0ACF8, 09C0AEC0, 09C0AFF8, 09C0B2A0, 09C0B4A0, 09C0B5E0, 09C0B850); pointer tables (12); 0x28-byte record lists stored at +0x34 of the object (func_09C42650_game_sub).
+/* unit_09C0ACA0: module game_task (ULES01213), data 0x09C0ACA0-0x09C0AD90
+ * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
+ * one global per label.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
-typedef unsigned int u32;
-typedef float f32;
 #include "unk_records.h"
 
 extern UnkRec28_B D_09C0ACA0_game_task[2];
 extern UnkRec18_C D_09C0ACF8_game_task[6];
-
-u32 D_09C0AC90_game_task[2] __attribute__((aligned(8))) = {
-    0x00000000, 0x00000038,
-};
-
-f32 D_09C0AC98_game_task[2] = {
-    0.0f, 0.0f,
-};
 
 UnkRec28_B D_09C0ACA0_game_task[2] = {
     { 0x9, 0x1, 0x0, 0x0, 0x00, 0x00, 0x00, 0x00, 30.0f, 0.0f, 0.0f, 15.0f, 0.0f, 0.0f, 60.0f },

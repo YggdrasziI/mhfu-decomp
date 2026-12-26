@@ -9,17 +9,12 @@ typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
 extern char D_09C02C68_game_task[];
 extern s32 D_09C02638_game_task[];
-extern F2 D_09C02C70_game_task;
-extern f32 D_09C02C78_game_task;
-extern s32 __ptmf_test(f32 *);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_09B814A0_game_task(char *);
 extern void func_09B81ED0_game_task(char *);
@@ -36,13 +31,10 @@ static inline void scale(u8 *p, f32 k) {
 }
 
 static inline void set_pmf(char *o) {
-    F3 pm;
+    PMF pm = &Unk09C18FD0_502C::vfunc_24;
 
-    pm.a = D_09C02C70_game_task.a;
-    pm.b = D_09C02C70_game_task.b;
-    pm.c = D_09C02C78_game_task;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        *(PMF *)(o + 0x78) = *(PMF *)&pm;
+    if (pm) {
+        *(PMF *)(o + 0x78) = pm;
     }
 }
 

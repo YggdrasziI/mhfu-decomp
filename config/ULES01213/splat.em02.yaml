@@ -187,7 +187,8 @@ segments:
       - [0xEB80, .data, overlays/em02/unit_09D28D00]
       - [0x125B0, .data, overlays/em02/unit_09D28748]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0x125BC, pad, pad_09D2C73C]     # 4 bytes, the next one is 8-aligned
-      - [0x125C0, .data, overlays/em02/unit_09D2C740]
+      - [0x125C0, .data, overlays/em02/unit_09D289B0]  # member pointers {0, 0x28, 0}, {0, 0x28, 0}, {0, 0x28, 0}, 8-aligned
+      - [0x125EC, pad, pad_09D2C76C]     # 4 bytes, the next one is 8-aligned
       - [0x125F0, .data, overlays/em02/unit_09D28BE8]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0x125FC, pad, pad_09D2C77C]     # 4 bytes, the next one is 8-aligned
       - [0x12600, .data, overlays/em02/unit_09D2C780]

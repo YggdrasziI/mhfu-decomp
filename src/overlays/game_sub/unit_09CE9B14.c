@@ -1,14 +1,12 @@
-/* unit_09CE9B14: module game_sub (ULES01213), data 0x09CE9B14-0x09CE9CD0
+/* unit_09CE9B14: module game_sub (ULES01213), data 0x09CE9B14-0x09CE9CC0
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * pointer tables with null entries typed from the code that indexes them (D_09CE9C90).
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef unsigned char u8;
 typedef signed short s16;
 typedef unsigned short u16;
-typedef float f32;
 
 extern u32 D_09CE9B18_game_sub[22];
 extern u32 D_09CE9B70_game_sub[22];
@@ -73,12 +71,4 @@ s16 D_09CE9CB0_game_sub[4] = {
 
 s16 D_09CE9CB8_game_sub[4] = {
     50, 0, 0, 0,
-};
-
-u32 D_09CE9CC0_game_sub[2] = {
-    0x00000000, 0x00000020,
-};
-
-f32 D_09CE9CC8_game_sub[2] = {
-    0.0f, 0.0f,
 };

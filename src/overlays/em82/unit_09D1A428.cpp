@@ -14,8 +14,6 @@
 typedef int s32;
 typedef unsigned short u16;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -26,8 +24,6 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CBBE4 *D_089CBBE4;
 extern s32 D_09D30CE0_em82[];
-extern F2 D_09D30D10_em82;
-extern f32 D_09D30D18_em82;
 extern char D_09D30880_em82[];
 extern char D_09D308B8_em82[];
 extern char D_09D308D0_em82[];
@@ -63,7 +59,6 @@ extern s32 func_09CADE18(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec
 extern void func_09CADC38(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *, char *);
 extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
 extern void func_09CAD2C8(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, Vec *, char *, char *);
-extern s32 __ptmf_test(f32 *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -148,13 +143,10 @@ static inline void vec_rot_y(Vec *v, f32 ang) {
 }
 
 static inline void set_pm(Unk09D19760_19030_0 *o) {
-    F3 pm;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
 
-    pm.a = D_09D30D10_em82.a;
-    pm.b = D_09D30D10_em82.b;
-    pm.c = D_09D30D18_em82;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        o->unk4C = *(PMF *)&pm;
+    if (pm) {
+        o->unk4C = pm;
     }
 }
 

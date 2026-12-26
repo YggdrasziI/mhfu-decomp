@@ -11,8 +11,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
@@ -42,9 +40,6 @@ extern char D_09D62118_em75[];
 extern char D_09D62140_em75[];
 extern char D_09D62178_em75[];
 extern char D_09D621B0_em75[];
-extern F2 D_09D621F8_em75;
-extern f32 D_09D62200_em75;
-extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
 extern s32 func_09CACF28(s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, Vec *, Vec *, Vec *, char *, char *, char *);
@@ -89,13 +84,10 @@ static inline s32 same_stage(Unk09C18FD0_502C *o) {
 }
 
 static inline void set_pm(Unk09C18FD0_502C *o) {
-    F3 pm;
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
-    pm.a = D_09D621F8_em75.a;
-    pm.b = D_09D621F8_em75.b;
-    pm.c = D_09D62200_em75;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        o->unk78 = *(PMF *)&pm;
+    if (pm) {
+        o->unk78 = pm;
     }
 }
 

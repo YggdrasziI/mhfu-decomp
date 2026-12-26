@@ -1,15 +1,9 @@
-/* unit_09D27030: module em59 (ULES01213), data 0x09D27030-0x09D2A980
- * Bounds (hypothesis): the initialised data of the module from this address,
- * one global per label; element types from the code's accesses, raw words elsewhere;
- * records typed from the game_task readers of entry 59 of 0x09BB8B08 (words 0 and 4: 0x09D28C28-0x09D295C0); point and UnkRec14_A item lists followed by one zero word typed as containers.
+/* unit_09D27040: module em59 (ULES01213), data 0x09D27040-0x09D2A980
+ * Bounds (hypothesis): initialised data between two pointers to members, which their units write;
+ * one global per label.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef unsigned char u8;
-typedef float f32;
-typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
 #include "unk_records.h"
 
 typedef struct {
@@ -248,14 +242,6 @@ extern u32 D_09D297F0_em59[4];
 extern u32 D_09D29800_em59[1120];
 extern char D_09D2AE00_em59[];
 extern char D_09D2AE08_em59[];
-
-u32 D_09D27030_em59[2] __attribute__((aligned(8))) = {
-    0x00000000, 0x00000038,
-};
-
-f32 D_09D27038_em59[2] = {
-    0.0f, 0.0f,
-};
 
 u32 D_09D27040_em59[22] = {
     0x00090039, 0x00010205, 0x00800109, 0x06018005,

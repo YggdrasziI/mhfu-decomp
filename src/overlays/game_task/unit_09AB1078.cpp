@@ -18,8 +18,6 @@ typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 
 struct C { void m(); };
 typedef void (Unk09D19760_19030_0::*PMF)();
@@ -37,14 +35,7 @@ struct VObj {
 extern "C" {
 
 extern Unk09D19760 *D_09D19760;
-extern F2 D_09BB87E0_game_task;
-extern f32 D_09BB87E8_game_task;
-extern F2 D_09BB87F0_game_task;
-extern f32 D_09BB87F8_game_task;
-extern F2 D_09BB8800_game_task;
-extern f32 D_09BB8808_game_task;
 
-extern s32 __ptmf_test(f32 *);
 extern Unk09D19760_19BC0 *func_09C336F0(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8(Unk09D19760_19BC0 *p, Unk089BB47C *v);
 
@@ -54,23 +45,21 @@ static inline bool test(Unk089BB47C *o) {
 
 void Unk089BB47C::vfunc_1C() {
     if (!test(this) == 0) {
-        F3 pm;
-        pm.a = D_09BB87E0_game_task.a;
-        pm.b = D_09BB87E0_game_task.b;
-        pm.c = D_09BB87E8_game_task;
-        if (__ptmf_test((f32 *)&pm) != 0) {
-            this->unk4C = *(PMF *)&pm;
+        {
+            PMF pm = &Unk09D19760_19030_0::vfunc_24;
+            if (pm) {
+                this->unk4C = pm;
+            }
         }
         return;
     }
     this->unk44 = func_09C336F0(D_09D19760, 1, (this->unk20 & 0xFF000000) >> 24, 0);
     if (this->unk44 == 0) {
-        F3 pm;
-        pm.a = D_09BB87F0_game_task.a;
-        pm.b = D_09BB87F0_game_task.b;
-        pm.c = D_09BB87F8_game_task;
-        if (__ptmf_test((f32 *)&pm) != 0) {
-            this->unk4C = *(PMF *)&pm;
+        {
+            PMF pm = &Unk09D19760_19030_0::vfunc_24;
+            if (pm) {
+                this->unk4C = pm;
+            }
         }
     } else {
         this->unk41 = 1;
@@ -80,12 +69,11 @@ void Unk089BB47C::vfunc_1C() {
         this->unk30 = &this->unkC->unk70;
         this->unk48 |= 0x10;
         ((VObj *)this)->vfunc_20();
-        F3 pm;
-        pm.a = D_09BB8800_game_task.a;
-        pm.b = D_09BB8800_game_task.b;
-        pm.c = D_09BB8808_game_task;
-        if (__ptmf_test((f32 *)&pm) != 0) {
-            this->unk4C = *(PMF *)&pm;
+        {
+            PMF pm = &Unk09D19760_19030_0::vfunc_20;
+            if (pm) {
+                this->unk4C = pm;
+            }
         }
     }
 }

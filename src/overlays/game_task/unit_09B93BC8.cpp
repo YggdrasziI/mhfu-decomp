@@ -22,8 +22,6 @@ typedef float f32;
 typedef struct V3 {
     f32 x, y, z;
 } V3;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 /* Angle in 1/65536 turns to radians. */
@@ -48,10 +46,7 @@ extern u8 D_09C0AAB0_game_task[];
 extern V3 D_09C0AAC8_game_task[];
 extern V3 D_09C0AACC_game_task[]; /* D_09C0AAC8_game_task + 4: the y column */
 extern V3 D_09C0AAD0_game_task[]; /* D_09C0AAC8_game_task + 8: the z column */
-extern F2 D_09C0ABD0_game_task;
-extern f32 D_09C0ABD8_game_task;
 
-extern s32 __ptmf_test(f32 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
@@ -186,13 +181,10 @@ static inline u16 conv_id(u16 id) {
 }
 
 static inline void set_handler(Unk09C18FD0_502C *self) {
-    F3 pm;
+    PMF pm = &Unk09C18FD0_502C::vfunc_24;
 
-    pm.a = D_09C0ABD0_game_task.a;
-    pm.b = D_09C0ABD0_game_task.b;
-    pm.c = D_09C0ABD8_game_task;
-    if (__ptmf_test((f32 *)&pm) != 0) {
-        self->unk78 = *(PMF *)&pm;
+    if (pm) {
+        self->unk78 = pm;
     }
 }
 

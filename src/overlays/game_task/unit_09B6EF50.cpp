@@ -13,8 +13,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -23,9 +21,6 @@ extern char D_09BFE6D8_game_task[];
 extern s32 D_09BFE370_game_task[];
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
-extern F2 D_09BFEF68_game_task;
-extern f32 D_09BFEF70_game_task;
-extern s32 __ptmf_test(f32 *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern f32 func_09B6F610_game_task(f32, f32);
 extern f32 func_09B6F5E8_game_task(f32);
@@ -97,19 +92,15 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 }
 
 /* One inline per constant {0, -1, function}. */
-#define SET_STATE(name, d0, d8)                     \
-    static inline void name(char *o) {              \
-        F3 pmf;                                     \
-                                                    \
-        pmf.a = d0.a;                               \
-        pmf.b = d0.b;                               \
-        pmf.c = d8;                                 \
-        if (__ptmf_test((f32 *)&pmf) != 0) {        \
-            *(PMF *)(o + 0x78) = *(PMF *)&pmf;      \
-        }                                           \
+#define SET_STATE(name, method) \
+    static inline void name(char *o) { \
+        PMF pm = method; \
+        if (pm) { \
+            *(PMF *)(o + 0x78) = pm; \
+        } \
     }
 
-SET_STATE(set_F68, D_09BFEF68_game_task, D_09BFEF70_game_task)
+SET_STATE(set_F68, &Unk09C18FD0_502C::vfunc_24)
 
 static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;

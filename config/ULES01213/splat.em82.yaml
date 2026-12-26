@@ -243,7 +243,8 @@ segments:
       - [0x16700, .data, overlays/em82/unit_09D30880]
       - [0x16B80, .data, overlays/em82/unit_09D1A3A0]  # member pointer {0, 0x20, 0}, 8-aligned
       - [0x16B8C, pad, pad_09D30D0C]     # 4 bytes, the next one is 8-aligned
-      - [0x16B90, .data, overlays/em82/unit_09D30D10]
+      - [0x16B90, .data, overlays/em82/unit_09D1A428]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x16B9C, pad, pad_09D30D1C]     # 4 bytes, the next one is 8-aligned
       - [0x16BA0, .data, overlays/em82/unit_09D24420]  # initialised local arrays 0x09D30D20 (16 bytes) and 0x09D30D30 (8 bytes)
       - [0x16BB8, .data, overlays/em82/unit_09D30D38]
       - [0x1DA80, .data, overlays/em82/unit_09D30450]  # member pointer {0, 0x24, 0}, 8-aligned

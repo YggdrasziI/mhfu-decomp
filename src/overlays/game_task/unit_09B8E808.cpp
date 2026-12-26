@@ -14,8 +14,6 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 typedef struct Def {
     s16 h0;
@@ -42,15 +40,6 @@ extern char D_09C05EB8_game_task[];
 extern s32 D_09C05D18_game_task[];
 extern Unk09C121B0 *D_09C121B0_game_task;
 extern Unk09D1A060 *D_09D1A060;
-extern F2 D_09C061A0_game_task;
-extern f32 D_09C061A8_game_task;
-extern F2 D_09C061B0_game_task;
-extern f32 D_09C061B8_game_task;
-extern F2 D_09C061C0_game_task;
-extern f32 D_09C061C8_game_task;
-extern F2 D_09C061D0_game_task;
-extern f32 D_09C061D8_game_task;
-extern s32 __ptmf_test(f32 *);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 
@@ -155,22 +144,18 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
 }
 
 /* One inline per constant {0, -1, function}. */
-#define SET_STATE(name, d0, d8)                     \
-    static inline void name(char *o) {              \
-        F3 pmf;                                     \
-                                                    \
-        pmf.a = d0.a;                               \
-        pmf.b = d0.b;                               \
-        pmf.c = d8;                                 \
-        if (__ptmf_test((f32 *)&pmf) != 0) {        \
-            *(PMF *)(o + 0x78) = *(PMF *)&pmf;      \
-        }                                           \
+#define SET_STATE(name, method) \
+    static inline void name(char *o) { \
+        PMF pm = method; \
+        if (pm) { \
+            *(PMF *)(o + 0x78) = pm; \
+        } \
     }
 
-SET_STATE(set_1A0, D_09C061A0_game_task, D_09C061A8_game_task)
-SET_STATE(set_1B0, D_09C061B0_game_task, D_09C061B8_game_task)
-SET_STATE(set_1C0, D_09C061C0_game_task, D_09C061C8_game_task)
-SET_STATE(set_1D0, D_09C061D0_game_task, D_09C061D8_game_task)
+SET_STATE(set_1A0, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_1B0, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_1C0, &Unk09C18FD0_502C::vfunc_28)
+SET_STATE(set_1D0, &Unk09C18FD0_502C::vfunc_28)
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 

@@ -11,17 +11,12 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
-extern F2 D_09BFC960_game_task;
-extern f32 D_09BFC968_game_task;
-extern s32 __ptmf_test(f32 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s16 func_088DA398(UnkObj_A *, u8);
@@ -94,12 +89,10 @@ void Unk089BD290::vfunc_24() {
     }
     this->unk14 = 0;
         {
-            F3 sp14;
-            sp14.a = D_09BFC960_game_task.a;
-            sp14.b = D_09BFC960_game_task.b;
-            sp14.c = D_09BFC968_game_task;
-            if (__ptmf_test((f32 *)&sp14) != 0) {
-                this->unk78 = *(PMF *)&sp14;
+            PMF pm = &Unk09C18FD0_502C::vfunc_28;
+
+            if (pm) {
+                this->unk78 = pm;
             }
         }
 }

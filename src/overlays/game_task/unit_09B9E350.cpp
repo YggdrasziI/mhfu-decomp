@@ -17,8 +17,6 @@ extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern F2 D_09C0B728_game_task;
 extern f32 D_09C0B730_game_task;
-extern F2 D_09C0B738_game_task;
-extern f32 D_09C0B740_game_task;
 extern s32 __ptmf_test(f32 *);
 extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
 
@@ -43,11 +41,10 @@ static inline void set_draw(Unk09C18FD0_50A0 *p, Unk089BDA18 *o) {
 static inline void set_pmf(char *o) {
     F3 f;
 
-    f.a = D_09C0B738_game_task.a;
-    f.b = D_09C0B738_game_task.b;
-    f.c = D_09C0B740_game_task;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        *(PMF *)(o + 0x78) = *(PMF *)&f;
+    PMF pm = &Unk09C18FD0_502C::vfunc_24;
+
+    if (pm) {
+        *(PMF *)(o + 0x78) = pm;
     }
 }
 

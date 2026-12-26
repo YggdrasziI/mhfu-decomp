@@ -8,24 +8,11 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
-extern F2 D_09D37458_em54;
-extern f32 D_09D37460_em54;
-extern F2 D_09D37468_em54;
-extern f32 D_09D37470_em54;
-extern F2 D_09D37478_em54;
-extern f32 D_09D37480_em54;
-extern F2 D_09D37488_em54;
-extern f32 D_09D37490_em54;
-extern F2 D_09D37498_em54;
-extern f32 D_09D374A0_em54;
-extern s32 __ptmf_test(f32 *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -95,12 +82,11 @@ void Unk089BEC18::vfunc_24() {
             if ((*(u16 *)(e + 0x324) != 0x435 && *(u16 *)(e + 0x324) != 0x436 && *(u16 *)(e + 0x324) != 0x437) || this->unk14 == 0) {
                 this->unk14 = 0;
                 {
-                    F3 pm;
-                    pm.a = D_09D37458_em54.a;
-                    pm.b = D_09D37458_em54.b;
-                    pm.c = D_09D37460_em54;
-                    if (__ptmf_test((f32 *)&pm) != 0) {
-                        this->unk78 = *(PMF *)&pm;
+                    {
+                        PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                        if (pm) {
+                            this->unk78 = pm;
+                        }
                     }
                 }
             }
@@ -108,12 +94,11 @@ void Unk089BEC18::vfunc_24() {
             if ((*(u16 *)(e + 0x324) != 0x3FD && *(u16 *)(e + 0x324) != 0x3FE && *(u16 *)(e + 0x324) != 0x3FF) || this->unk14 == 0) {
                 this->unk14 = 0;
                 {
-                    F3 pm;
-                    pm.a = D_09D37468_em54.a;
-                    pm.b = D_09D37468_em54.b;
-                    pm.c = D_09D37470_em54;
-                    if (__ptmf_test((f32 *)&pm) != 0) {
-                        this->unk78 = *(PMF *)&pm;
+                    {
+                        PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                        if (pm) {
+                            this->unk78 = pm;
+                        }
                     }
                 }
             }
@@ -124,12 +109,11 @@ void Unk089BEC18::vfunc_24() {
         if ((*(u16 *)(e + 0x324) != 0x3F4 && *(u16 *)(e + 0x324) != 0x3F5 && *(u16 *)(e + 0x324) != 0x3F6) || this->unk14 == 0) {
             this->unk14 = 0;
             {
-                F3 pm;
-                pm.a = D_09D37478_em54.a;
-                pm.b = D_09D37478_em54.b;
-                pm.c = D_09D37480_em54;
-                if (__ptmf_test((f32 *)&pm) != 0) {
-                    this->unk78 = *(PMF *)&pm;
+                {
+                    PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                    if (pm) {
+                        this->unk78 = pm;
+                    }
                 }
             }
         }
@@ -139,12 +123,11 @@ void Unk089BEC18::vfunc_24() {
         if ((*(u16 *)(e + 0x324) != 0x411 && *(u16 *)(e + 0x324) != 0x409 && *(u16 *)(e + 0x324) != 0x434) || this->unk14 == 0) {
             this->unk14 = 0;
             {
-                F3 pm;
-                pm.a = D_09D37488_em54.a;
-                pm.b = D_09D37488_em54.b;
-                pm.c = D_09D37490_em54;
-                if (__ptmf_test((f32 *)&pm) != 0) {
-                    this->unk78 = *(PMF *)&pm;
+                {
+                    PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                    if (pm) {
+                        this->unk78 = pm;
+                    }
                 }
             }
         }
@@ -153,12 +136,11 @@ void Unk089BEC18::vfunc_24() {
         if ((*(u16 *)(e + 0x324) != this->unkC2) || this->unk14 == 0) {
             this->unk14 = 0;
             {
-                F3 pm;
-                pm.a = D_09D37498_em54.a;
-                pm.b = D_09D37498_em54.b;
-                pm.c = D_09D374A0_em54;
-                if (__ptmf_test((f32 *)&pm) != 0) {
-                    this->unk78 = *(PMF *)&pm;
+                {
+                    PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                    if (pm) {
+                        this->unk78 = pm;
+                    }
                 }
             }
         }

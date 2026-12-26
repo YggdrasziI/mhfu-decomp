@@ -9,22 +9,11 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
 extern Unk09C121B0 *D_09C121B0;
-extern F2 D_09D3A7C0_em40;
-extern f32 D_09D3A7C8_em40;
-extern F2 D_09D3A7D0_em40;
-extern f32 D_09D3A7D8_em40;
-extern F2 D_09D3A7E0_em40;
-extern f32 D_09D3A7E8_em40;
-extern F2 D_09D3A7F0_em40;
-extern f32 D_09D3A7F8_em40;
-extern s32 __ptmf_test(f32 *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -45,12 +34,11 @@ void Unk089BEB24::vfunc_24() {
         }
         this->unk14 = 0;
         {
-            F3 sp34;
-            sp34.a = D_09D3A7C0_em40.a;
-            sp34.b = D_09D3A7C0_em40.b;
-            sp34.c = D_09D3A7C8_em40;
-            if (__ptmf_test((f32 *)&sp34) != 0) {
-                this->unk78 = *(PMF *)&sp34;
+            {
+                PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                if (pm) {
+                    this->unk78 = pm;
+                }
             }
         }
         break;
@@ -65,12 +53,11 @@ void Unk089BEB24::vfunc_24() {
         }
         this->unk14 = 0;
         {
-            F3 sp28;
-            sp28.a = D_09D3A7D0_em40.a;
-            sp28.b = D_09D3A7D0_em40.b;
-            sp28.c = D_09D3A7D8_em40;
-            if (__ptmf_test((f32 *)&sp28) != 0) {
-                this->unk78 = *(PMF *)&sp28;
+            {
+                PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                if (pm) {
+                    this->unk78 = pm;
+                }
             }
         }
         return;
@@ -85,12 +72,11 @@ void Unk089BEB24::vfunc_24() {
         }
         this->unk14 = 0;
         {
-            F3 sp1C;
-            sp1C.a = D_09D3A7E0_em40.a;
-            sp1C.b = D_09D3A7E0_em40.b;
-            sp1C.c = D_09D3A7E8_em40;
-            if (__ptmf_test((f32 *)&sp1C) != 0) {
-                this->unk78 = *(PMF *)&sp1C;
+            {
+                PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                if (pm) {
+                    this->unk78 = pm;
+                }
             }
         }
         return;
@@ -100,12 +86,11 @@ void Unk089BEB24::vfunc_24() {
         }
         this->unk14 = 0;
         {
-            F3 sp10;
-            sp10.a = D_09D3A7F0_em40.a;
-            sp10.b = D_09D3A7F0_em40.b;
-            sp10.c = D_09D3A7F8_em40;
-            if (__ptmf_test((f32 *)&sp10) != 0) {
-                this->unk78 = *(PMF *)&sp10;
+            {
+                PMF pm = &Unk09C18FD0_502C::vfunc_28;
+                if (pm) {
+                    this->unk78 = pm;
+                }
             }
         }
         return;

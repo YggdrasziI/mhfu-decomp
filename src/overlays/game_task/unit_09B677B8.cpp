@@ -6,56 +6,29 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern F2 D_09BFB700_game_task;
-extern f32 D_09BFB708_game_task;
-extern F2 D_09BFB710_game_task;
-extern f32 D_09BFB718_game_task;
-extern F2 D_09BFB720_game_task;
-extern f32 D_09BFB728_game_task;
-extern F2 D_09BFB730_game_task;
-extern f32 D_09BFB738_game_task;
-extern F2 D_09BFB740_game_task;
-extern f32 D_09BFB748_game_task;
-extern F2 D_09BFB750_game_task;
-extern f32 D_09BFB758_game_task;
-extern F2 D_09BFB760_game_task;
-extern f32 D_09BFB768_game_task;
-extern F2 D_09BFB770_game_task;
-extern f32 D_09BFB778_game_task;
-extern F2 D_09BFB780_game_task;
-extern f32 D_09BFB788_game_task;
-extern F2 D_09BFB790_game_task;
-extern f32 D_09BFB798_game_task;
-extern s32 __ptmf_test(f32 *);
 
-#define SET_PMF(name, d0, d8)                        \
-    static inline void name(char *o) {               \
-        F3 pmf;                                      \
-                                                     \
-        pmf.a = d0.a;                                \
-        pmf.b = d0.b;                                \
-        pmf.c = d8;                                  \
-        if (__ptmf_test((f32 *)&pmf) != 0) {         \
-            *(PMF *)(o + 0x78) = *(PMF *)&pmf;       \
-        }                                            \
+#define SET_PMF(name, method) \
+    static inline void name(char *o) { \
+        PMF pm = method; \
+        if (pm) { \
+            *(PMF *)(o + 0x78) = pm; \
+        } \
     }
 
-SET_PMF(set_pmf_700, D_09BFB700_game_task, D_09BFB708_game_task)
-SET_PMF(set_pmf_710, D_09BFB710_game_task, D_09BFB718_game_task)
-SET_PMF(set_pmf_720, D_09BFB720_game_task, D_09BFB728_game_task)
-SET_PMF(set_pmf_730, D_09BFB730_game_task, D_09BFB738_game_task)
-SET_PMF(set_pmf_740, D_09BFB740_game_task, D_09BFB748_game_task)
-SET_PMF(set_pmf_750, D_09BFB750_game_task, D_09BFB758_game_task)
-SET_PMF(set_pmf_760, D_09BFB760_game_task, D_09BFB768_game_task)
-SET_PMF(set_pmf_770, D_09BFB770_game_task, D_09BFB778_game_task)
-SET_PMF(set_pmf_780, D_09BFB780_game_task, D_09BFB788_game_task)
-SET_PMF(set_pmf_790, D_09BFB790_game_task, D_09BFB798_game_task)
+SET_PMF(set_pmf_700, &Unk09C18FD0_502C::vfunc_20)
+SET_PMF(set_pmf_710, &Unk09C18FD0_502C::vfunc_24)
+SET_PMF(set_pmf_720, &Unk09C18FD0_502C::vfunc_28)
+SET_PMF(set_pmf_730, &Unk09C18FD0_502C::vfunc_2C)
+SET_PMF(set_pmf_740, &Unk09C18FD0_502C::vfunc_30)
+SET_PMF(set_pmf_750, &Unk09C18FD0_502C::vfunc_34)
+SET_PMF(set_pmf_760, &Unk09C18FD0_502C::vfunc_34)
+SET_PMF(set_pmf_770, &Unk09C18FD0_502C::vfunc_38)
+SET_PMF(set_pmf_780, &Unk09C18FD0_502C::vfunc_3C)
+SET_PMF(set_pmf_790, &Unk09C18FD0_502C::vfunc_40)
 
 void Unk09C18FD0_502C::func_09B677B8_game_task(u8 kind, u8 b, u8 c, u8 d) {
     if (kind != 0xFF) {
