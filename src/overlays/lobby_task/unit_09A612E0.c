@@ -19,7 +19,7 @@ extern Unk09B22D70 *D_09B22D70_lobby_task;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 
 extern u8 func_0884FB38(Unk089CC438 *, s32);
-extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
+extern UnkObj_A *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 extern u8 func_08865CB8(UnkObj_A *, s32, s32);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
 
@@ -28,7 +28,7 @@ static inline u8 flag(Unk089CC438 *g, s32 mask) {
 }
 
 s32 func_09A612E0_lobby_task(Unk09B22D70_12B10 *arg0) {
-    char *npc;
+    UnkObj_A *npc;
     s32 id;
     u16 n;
     s32 i;
@@ -62,8 +62,8 @@ s32 func_09A612E0_lobby_task(Unk09B22D70_12B10 *arg0) {
     arg0->unkA = n;
     npc = func_09ADC438_lobby_task(D_09B23A98_lobby_task, 0x1D);
     if (npc != 0) {
-        *(s16 *)(npc + 0x4F2) = 0;
-        if (func_08865CB8((UnkObj_A *)npc, 0, 0x90) == 1) {
+        *(s16 *)((char *)npc + 0x4F2) = 0;
+        if (func_08865CB8(npc, 0, 0x90) == 1) {
             arg0->unk12 = 8;
             arg0->unk2 = 1;
             return 1;

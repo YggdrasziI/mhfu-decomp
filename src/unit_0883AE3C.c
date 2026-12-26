@@ -28,17 +28,17 @@ extern u16 D_09B05D08;
 extern u16 D_09B05D06;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern char *func_0889D848(Unk09A0B544 *, char *);
+extern char *func_0889D848(Unk09A0B544 *, Unk09A0B544_57C *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern u8 func_0884FB38(Unk089CC438 *, s32);
 extern char *func_09A7B790(Unk09B22D70 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern s32 memcmp(void *, void *, s32);
 extern void memcpy(void *, void *, s32);
-extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
+extern void func_0889D8A8(Unk09A0B544 *, Unk09A0B544_57C *, s32, s32 *);
 extern void func_09AAEE70(char *, s32, s32, s32);
 
-void func_0883AE3C(Unk089CBBEC *a, char *b) {
+void func_0883AE3C(Unk089CBBEC *a, Unk09A0B544_57C *b) {
     char *key;
     s32 free;
     s32 found;
@@ -52,7 +52,7 @@ void func_0883AE3C(Unk089CBBEC *a, char *b) {
         return;
     }
     key = func_0889D848(D_09A0B544, b);
-    if (key == 0 || *(u8 *)(b + 0xBF) == 5) {
+    if (key == 0 || b->unk8.unkB7 == 5) {
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
         return;
     }

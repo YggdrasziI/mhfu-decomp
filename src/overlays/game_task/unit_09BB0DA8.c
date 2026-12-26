@@ -12,11 +12,11 @@ typedef float f32;
 extern u8 D_089B7E18[][3];
 extern s32 func_088D1CA8(UnkObj_A *);
 
-s32 func_09BB0DA8_game_task(char *o) {
-    u8 n = func_088D1CA8((UnkObj_A *)o);
+s32 func_09BB0DA8_game_task(UnkObj_A *o) {
+    u8 n = func_088D1CA8(o);
 
     if (n > 0) {
         n--;
     }
-    return D_089B7E18[*(u8 *)(o + 0x5F5)][n];
+    return D_089B7E18[*(u8 *)((char *)o + 0x5F5)][n];
 }

@@ -74,11 +74,8 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
     return vec_dist(&ta, &tb);
 }
 
-#define W(o) (*(s32 *)(s + (o)))
-#define H(o) (*(u16 *)(s + (o)))
-#define B(o) (*(u8 *)(s + (o)))
 
-void func_09D23000_em82(char *s) {
+void func_09D23000_em82(Unk09AC46B0 *s) {
     Vec v70;
     Vec v60;
     Vec v50;
@@ -89,149 +86,149 @@ void func_09D23000_em82(char *s) {
     f32 f;
 
     w = (Unk089BB5A0_790 *)((char *)s + 0x790);
-    e = &D_09CDEF40[H(0x29A)];
-    st = B(0x1D5);
+    e = &D_09CDEF40[(s->unk29A)];
+    st = s->unk1D5;
     switch (st) {
     case 0:
-        B(0x1D5) = st + 1;
-        B(0x280) = 2;
-        W(0x410) &= ~2;
+        s->unk1D5 = st + 1;
+        s->unk280 = 2;
+        s->unk410 &= ~2;
         break;
     case 1:
-        H(0x76A) = func_09AC8AF0((UnkObj_A *)s, (Vec *)(s + 0x200), (Vec *)(s + 0x5D0));
-        H(0x76A) = H(0x76A) - W(0x1F4);
+        s->unk76A = func_09AC8AF0((UnkObj_A *)s, &s->unk200, &s->unk5D0);
+        s->unk76A = s->unk76A - s->unk1F4;
         func_09AD8880((UnkObj_A *)s, 0xD1, D_09D329B8_em82);
-        f = *(f32 *)(s + 0x248);
+        f = s->unk240.z;
         if (100.0f < f) {
-            *(f32 *)(s + 0x248) = f - 2.0f;
-        } else if (dist_xz((Vec *)(s + 0x200), (Vec *)(s + 0x5D0)) <= 3000.0f) {
-            B(0x1D5)++;
-            W(0x414) = 600;
+            s->unk240.z = f - 2.0f;
+        } else if (dist_xz(&s->unk200, &s->unk5D0) <= 3000.0f) {
+            s->unk1D5++;
+            s->unk414 = 600;
         }
-        w->unk10 = W(0x1F0);
-        w->unk14 = W(0x1F4);
+        w->unk10 = s->unk1F0;
+        w->unk14 = s->unk1F4;
         w->unk18 = 0;
         func_09AC8CF8((UnkObj_A *)s, &w->unk10);
-        if (--W(0x414) <= 0) {
-            func_09D1D148_em82((Unk09AC46B0 *)s, 1);
+        if (--s->unk414 <= 0) {
+            func_09D1D148_em82(s, 1);
         }
         break;
     case 2:
-        p = (char *)func_088DCEBC(D_09A4F0C4, B(0x542));
+        p = (char *)func_088DCEBC(D_09A4F0C4, s->unk542);
         if (p == 0) {
-            func_09D1D148_em82((Unk09AC46B0 *)s, 1);
+            func_09D1D148_em82(s, 1);
             break;
         }
-        f = *(f32 *)(s + 0x248);
+        f = s->unk240.z;
         if (80.0f < f) {
-            *(f32 *)(s + 0x248) = f - 1.0f;
+            s->unk240.z = f - 1.0f;
         }
-        func_09AB9FC8((UnkObj_A *)s, B(0x542), &v60, 0);
+        func_09AB9FC8((UnkObj_A *)s, s->unk542, &v60, 0);
         func_08865C2C((UnkObj_A *)s, &v70, *(u16 *)(p + 0x29A), &v60);
-        H(0x76A) = func_09AC8AF0((UnkObj_A *)s, (Vec *)(s + 0x260), &v70);
-        H(0x76A) = H(0x76A) - W(0x1F4);
+        s->unk76A = func_09AC8AF0((UnkObj_A *)s, &s->unk260, &v70);
+        s->unk76A = s->unk76A - s->unk1F4;
         func_09AD8880((UnkObj_A *)s, 0xD1, D_09D329B8_em82);
-        if (H(0x76A) <= 0x800 || H(0x76A) >= 0xF800) {
-            if (4000.0f >= dist_xz((Vec *)(s + 0x200), &v60)) {
-                func_09D1D148_em82((Unk09AC46B0 *)s, 1);
+        if (s->unk76A <= 0x800 || s->unk76A >= 0xF800) {
+            if (4000.0f >= dist_xz(&s->unk200, &v60)) {
+                func_09D1D148_em82(s, 1);
             } else {
-                B(0x1D5)++;
+                s->unk1D5++;
                 w->unk24 = 0x100;
                 func_09AC5228((UnkObj_A *)s, 0x2C, 0, 0);
-                W(0x414) = 600;
+                s->unk414 = 600;
             }
         }
-        w->unk10 = W(0x1F0);
-        w->unk14 = W(0x1F4);
+        w->unk10 = s->unk1F0;
+        w->unk14 = s->unk1F4;
         w->unk18 = 0;
         func_09AC8CF8((UnkObj_A *)s, &w->unk10);
-        if (--W(0x414) <= 0 || func_09AD0888((UnkObj_A *)s) == 0) {
-            func_09D1D148_em82((Unk09AC46B0 *)s, 1);
+        if (--s->unk414 <= 0 || func_09AD0888((UnkObj_A *)s) == 0) {
+            func_09D1D148_em82(s, 1);
         }
         break;
     case 3:
-        if (W(0x1F8) != 0) {
-            if (W(0x1F8) < 0x8001) {
-                W(0x1F8) -= w->unk28;
+        if (s->unk1F8 != 0) {
+            if (s->unk1F8 < 0x8001) {
+                s->unk1F8 -= w->unk28;
             } else {
-                W(0x1F8) += w->unk28;
+                s->unk1F8 += w->unk28;
             }
         }
-        if (func_08864408(46.0f, (UnkObj_A_80 *)(s + 0x80), 0)) {
+        if (func_08864408(46.0f, (UnkObj_A_80 *)((char *)s + 0x80), 0)) {
             func_09D25760_em82((UnkObj_A *)s, 0, -200.0f);
-            f = *(f32 *)(s + 0x248);
+            f = s->unk240.z;
             if (50.0f < f) {
-                *(f32 *)(s + 0x248) = f - 0.1f;
+                s->unk240.z = f - 0.1f;
             }
         }
-        if ((s32)((H(0xBC) & 1) != 0) == 0) {
-            B(0x1D5)++;
+        if ((s32)((s->unk80.unk10[0].unk2C & 1) != 0) == 0) {
+            s->unk1D5++;
             func_09AC5228((UnkObj_A *)s, 0x57, 0, 0);
-            *(f32 *)(s + 0x248) = 100.0f;
-            W(0x414) = 600;
+            s->unk240.z = 100.0f;
+            s->unk414 = 600;
         }
         func_09AD9B50((UnkObj_A *)s, (u16)w->unk24, 2);
-        w->unk10 = W(0x1F0);
-        w->unk14 = W(0x1F4);
+        w->unk10 = s->unk1F0;
+        w->unk14 = s->unk1F4;
         w->unk18 = 15;
         func_09AC8CF8((UnkObj_A *)s, &w->unk10);
-        *(f32 *)(s + 0x204) -= 0.1f;
-        if (--W(0x414) <= 0 || func_09AD0888((UnkObj_A *)s) == 0) {
-            func_09D1D148_em82((Unk09AC46B0 *)s, 1);
+        s->unk200.y -= 0.1f;
+        if (--s->unk414 <= 0 || func_09AD0888((UnkObj_A *)s) == 0) {
+            func_09D1D148_em82(s, 1);
         }
         break;
     case 4:
-        if (*(f32 *)(s + 0x204) <= 1000.0f + e->f18) {
-            B(0x1D5) = st + 1;
-            W(0x414) = 600;
+        if (s->unk200.y <= 1000.0f + e->f18) {
+            s->unk1D5 = st + 1;
+            s->unk414 = 600;
         }
         if (func_09D25698_em82((UnkObj_A *)s) != 0) {
-            if (B(0x1D5) == 4) {
-                B(0x1D5)++;
-                W(0x414) = 600;
+            if (s->unk1D5 == 4) {
+                s->unk1D5++;
+                s->unk414 = 600;
             }
         }
-        if (H(0x324) == 0x415) {
+        if (s->unk324 == 0x415) {
             func_09D25760_em82((UnkObj_A *)s, 2, 0.0f);
         } else {
             func_09D25760_em82((UnkObj_A *)s, 0, -200.0f);
         }
         func_09AD9B50((UnkObj_A *)s, (u16)w->unk24, 2);
-        w->unk14 = W(0x1F4);
+        w->unk14 = s->unk1F4;
         w->unk18 = 0;
         func_09ACF6B0((UnkObj_A *)s, &w->unk10, -3000.0f, 0.0f);
-        if (W(0x278) != 0) {
+        if (s->unk278 != 0) {
             w->unk10 = 0;
         }
         func_09AC8CF8((UnkObj_A *)s, &w->unk10);
-        if (W(0x278) != 0) {
+        if (s->unk278 != 0) {
             w->unk10 = 0;
-            f = *(f32 *)(s + 0x244);
+            f = s->unk240.y;
             if (f < 0.0f) {
-                *(f32 *)(s + 0x204) -= f;
+                s->unk200.y -= f;
             }
-            *(f32 *)(s + 0x204) += 30.0f;
+            s->unk200.y += 30.0f;
         }
-        if (--W(0x414) <= 0 || func_09AD0888((UnkObj_A *)s) == 0) {
-            func_09D1D148_em82((Unk09AC46B0 *)s, 1);
+        if (--s->unk414 <= 0 || func_09AD0888((UnkObj_A *)s) == 0) {
+            func_09D1D148_em82(s, 1);
         }
         break;
     case 5:
         func_09D25698_em82((UnkObj_A *)s);
-        if (H(0x324) == 0x415) {
-            if ((s32)((H(0xBC) & 1) != 0) == 0) {
-                B(0x1D5) = 6;
-                W(0x250) = 0;
-                *(f32 *)(s + 0x254) = *(f32 *)(s + 0x258) = -10.0f;
+        if (s->unk324 == 0x415) {
+            if ((s32)((s->unk80.unk10[0].unk2C & 1) != 0) == 0) {
+                s->unk1D5 = 6;
+                (*(s32 *)&s->unk250) = 0;
+                s->unk250.y = s->unk250.z = -10.0f;
             }
         }
         func_09AD9B50((UnkObj_A *)s, (u16)w->unk24, 2);
         func_09D25760_em82((UnkObj_A *)s, 2, 100.0f);
-        if (H(0x324) == 0x415 && func_08864408(76.0f, (UnkObj_A_80 *)(s + 0x80), 0)) {
+        if (s->unk324 == 0x415 && func_08864408(76.0f, (UnkObj_A_80 *)((char *)s + 0x80), 0)) {
             func_09ACF6B0((UnkObj_A *)s, &w->unk10, 50.0f, 0.0f);
-        } else if (B(0x542) != 0xFF) {
-            func_09AB9FC8((UnkObj_A *)s, B(0x542), &v50, 0);
-            if ((float)(200.0f + v50.y) >= *(f32 *)(s + 0x204)) {
+        } else if (s->unk542 != 0xFF) {
+            func_09AB9FC8((UnkObj_A *)s, s->unk542, &v50, 0);
+            if ((float)(200.0f + v50.y) >= s->unk200.y) {
                 func_09ACF6B0((UnkObj_A *)s, &w->unk10, 50.0f, 0.0f);
             } else {
                 func_09ACF6B0((UnkObj_A *)s, &w->unk10, -2000.0f, 0.0f);
@@ -239,50 +236,50 @@ void func_09D23000_em82(char *s) {
         } else {
             func_09ACF6B0((UnkObj_A *)s, &w->unk10, -2000.0f, 0.0f);
         }
-        w->unk14 = W(0x1F4);
+        w->unk14 = s->unk1F4;
         w->unk18 = 0;
-        if (W(0x278) != 0) {
+        if (s->unk278 != 0) {
             w->unk10 = 0;
         }
         func_09AC8CF8((UnkObj_A *)s, &w->unk10);
-        if (W(0x278) != 0) {
+        if (s->unk278 != 0) {
             w->unk10 = 0;
-            f = *(f32 *)(s + 0x244);
+            f = s->unk240.y;
             if (f < 0.0f) {
-                *(f32 *)(s + 0x204) -= f;
+                s->unk200.y -= f;
             }
-            *(f32 *)(s + 0x204) += 30.0f;
+            s->unk200.y += 30.0f;
         }
-        if (--W(0x414) <= 0 || func_09AD0888((UnkObj_A *)s) == 0) {
-            func_09D1D148_em82((Unk09AC46B0 *)s, 1);
+        if (--s->unk414 <= 0 || func_09AD0888((UnkObj_A *)s) == 0) {
+            func_09D1D148_em82(s, 1);
         }
         break;
     case 6:
-        if (*(f32 *)(s + 0x248) < 0.0f) {
-            *(f32 *)(s + 0x248) = 0.0f;
-            *(f32 *)(s + 0x258) = 0.0f;
+        if (s->unk240.z < 0.0f) {
+            s->unk240.z = 0.0f;
+            s->unk250.z = 0.0f;
         }
         w->unk10 = 0;
-        w->unk14 = W(0x1F4);
+        w->unk14 = s->unk1F4;
         w->unk18 = 0;
         func_09AC8DE0((UnkObj_A *)s, &w->unk10);
-        if (*(f32 *)(s + 0x204) <= *(f32 *)(s + 0x2CC)) {
-            B(0x1D5)++;
-            W(0x1F0) = 0;
-            W(0x1F8) = 0;
-            *(f32 *)(s + 0x204) = *(f32 *)(s + 0x2CC);
-            B(0x280) = 0;
+        if (s->unk200.y <= s->unk2CC) {
+            s->unk1D5++;
+            s->unk1F0 = 0;
+            s->unk1F8 = 0;
+            s->unk200.y = s->unk2CC;
+            s->unk280 = 0;
             func_09AC5228((UnkObj_A *)s, 0x29, 0, 0);
         }
         break;
     case 7:
-        if ((s32)((H(0xBC) & 1) != 0) == 0) {
-            B(0x1D5) = st + 1;
+        if ((s32)((s->unk80.unk10[0].unk2C & 1) != 0) == 0) {
+            s->unk1D5 = st + 1;
             func_09D25690_em82((UnkObj_A *)s);
         }
         break;
     }
-    if (*(f32 *)(s + 0x204) < *(f32 *)(s + 0x2CC)) {
-        *(f32 *)(s + 0x204) = *(f32 *)(s + 0x2CC);
+    if (s->unk200.y < s->unk2CC) {
+        s->unk200.y = s->unk2CC;
     }
 }

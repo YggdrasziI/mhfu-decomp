@@ -38,7 +38,7 @@ typedef struct Pos {
     u16 y;
 } Pos;
 
-void func_09AF1840_lobby_task(char *arg0) {
+void func_09AF1840_lobby_task(Unk09B22D70_D80C *arg0) {
     Pos p[7] = {{0x138, 0x20}, {0x8C, 0x18}, {0x24, 4}, {5, 0xF8}, {0, 0x70}, {0x18, 0xFC}, {5, 0x18}};
     s32 i;
     s8 c;
@@ -47,10 +47,10 @@ void func_09AF1840_lobby_task(char *arg0) {
 
     func_08890DE8(D_08A631A8, 0xE, 0xE);
     func_08890E38(D_08A631A8, 0);
-    switch (*(s8 *)(arg0 + 2)) {
+    switch (arg0->unk2) {
     case 1:
-        for (i = 0; i < *(s8 *)(arg0 + 4); i++) {
-            if (i == 1 && func_09AF1668_lobby_task((Unk09B22D70_D80C *)arg0) == 0) {
+        for (i = 0; i < arg0->unk4; i++) {
+            if (i == 1 && func_09AF1668_lobby_task(arg0) == 0) {
                 c = 9;
             } else {
                 c = 0;
@@ -60,20 +60,20 @@ void func_09AF1840_lobby_task(char *arg0) {
             func_08891474(D_08A631A8, p[0].x + p[2].y, p[0].y + p[3].x + p[2].x * i, D_09B0D620_lobby_task,
                           func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054C8_lobby_task[i]));
         }
-        func_0882B624(D_089CBBEC, p[0].x - 0xC, p[2].x * (*(s8 *)(arg0 + 5) + 1), 0, 0xC0, 0x40, 0x8E, 0);
+        func_0882B624(D_089CBBEC, p[0].x - 0xC, p[2].x * (arg0->unk5 + 1), 0, 0xC0, 0x40, 0x8E, 0);
         break;
     case 2:
     case 3:
-        t = *(s8 *)(arg0 + 2) == 2 ? (s32)(6.0f - *(s16 *)(arg0 + 0xC)) : *(s16 *)(arg0 + 0xC);
-        for (i = 0; i < *(s8 *)(arg0 + 4); i++) {
-            if (i == 1 && func_09AF1668_lobby_task((Unk09B22D70_D80C *)arg0) == 0 && i != *(s8 *)(arg0 + 5)) {
+        t = arg0->unk2 == 2 ? (s32)(6.0f - arg0->unkC) : arg0->unkC;
+        for (i = 0; i < arg0->unk4; i++) {
+            if (i == 1 && func_09AF1668_lobby_task(arg0) == 0 && i != arg0->unk5) {
                 c = 9;
             } else {
                 c = 0;
             }
             func_08890E38(D_08A631A8, c);
             name = func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054C8_lobby_task[i]);
-            if (i == *(s8 *)(arg0 + 5)) {
+            if (i == arg0->unk5) {
                 f32 dx = (p[3].y - p[0].x) / 6.0f;
                 f32 dy = (p[4].x - (p[0].y + p[2].x * i)) / 6.0f;
                 f32 dw = (p[4].y - p[1].x) / 6.0f;
@@ -91,7 +91,7 @@ void func_09AF1840_lobby_task(char *arg0) {
     default:
         func_08830FAC(D_089CBBEC, p[3].y, p[4].x, p[4].y, p[5].x);
         func_08891474(D_08A631A8, p[5].y, p[6].x, D_09B0D620_lobby_task,
-                      func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054C8_lobby_task[*(s8 *)(arg0 + 5)]));
+                      func_09A7B790_lobby_task(D_09B22D70_lobby_task, D_09B054C8_lobby_task[arg0->unk5]));
         break;
     }
 }

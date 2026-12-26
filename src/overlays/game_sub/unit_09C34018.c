@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09C34018_game_sub.
  */
 #include "unk_nodes.h"
+#include "unk_model.h"
 
 /* func_09C34018_game_sub: reads parts 1, 0 and 2 of a resource
  * (func_088B89B0), allocates from the block at +0x19004 and sets up the
@@ -12,7 +13,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef float f32;
 
-extern char *func_088B89B0(char *, s32);
+extern UnkObj_A_50_0 *func_088B89B0(char *, s32);
 extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern char *func_08859B44(void *, s32, s32);
 extern char *func_08862710(UnkObj_A_50_0 *);
@@ -24,7 +25,7 @@ extern void func_088641C0(UnkObj_A_80 *);
 extern s32 func_08862518(UnkObj_A_70 *, char *, char *, u8);
 
 void func_09C34018_game_sub(Unk09D19760 *arg0, char *arg1, s32 arg2) {
-    char *res;
+    UnkObj_A_50_0 *res;
     char *buf;
     s32 cnt;
     s32 n;
@@ -34,9 +35,9 @@ void func_09C34018_game_sub(Unk09D19760 *arg0, char *arg1, s32 arg2) {
 
     res = func_088B89B0(arg1, 1);
     if (res != 0) {
-        cnt = *(u16 *)(res + 0x1C);
-        buf = func_08859B44(&arg0->unk19004, (s32)((char *)(func_088627AC((UnkObj_A_50_0 *)res) << 4) + (cnt << 3)), 0x10);
-        func_088623DC((UnkObj_A_50 *)(&arg0->unk19040[(u8)arg2]), buf, (UnkObj_A_50_0 *)res, func_08862710((UnkObj_A_50_0 *)res));
+        cnt = res->unk1C;
+        buf = func_08859B44(&arg0->unk19004, (s32)((char *)(func_088627AC(res) << 4) + (cnt << 3)), 0x10);
+        func_088623DC((UnkObj_A_50 *)(&arg0->unk19040[(u8)arg2]), buf, res, func_08862710(res));
     }
 
     hdr = (s32 *)func_088B89B0(arg1, 0);

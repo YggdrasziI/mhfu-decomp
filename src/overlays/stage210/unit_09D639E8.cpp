@@ -29,7 +29,7 @@ extern s32 __ptmf_cmpr(char *, f32 *);
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09D639E8_stage210(char *arg0) {
+void func_09D639E8_stage210(UnkObj_A *arg0) {
     PMF pm;
     F3 *p = (F3 *)&pm;
     bool eq;
@@ -37,9 +37,9 @@ void func_09D639E8_stage210(char *arg0) {
     p->a = D_09D64E50_stage210.a;
     p->b = D_09D64E50_stage210.b;
     p->c = D_09D64E58_stage210;
-    eq = *(PMF *)(arg0 + 0x1C) == pm;
+    eq = *(PMF *)&arg0->unk10[3] == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)arg0, arg0 + 0x40, 0);
+        func_0884CBD8(D_089CBFFC, 5, arg0, (char *)arg0 + 0x40, 0);
     }
 }
 }

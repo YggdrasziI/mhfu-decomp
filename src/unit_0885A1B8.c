@@ -3,6 +3,8 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_ui.h"
+
 typedef unsigned char u8;
 typedef int s32;
 
@@ -11,10 +13,10 @@ extern void func_0885A23C(void *);
 extern void func_0885A8E0(void *);
 extern void func_0885A8F0(void *);
 
-void func_0885A1B8(char *arg0) {
+void func_0885A1B8(Unk089CBBEC_E28 *arg0) {
     u8 temp_a1;
 
-    temp_a1 = *(u8 *)(arg0 + 2);
+    temp_a1 = arg0->unk2;
     switch (temp_a1) {                              /* irregular */
     case 0:
         func_08859D14(arg0);

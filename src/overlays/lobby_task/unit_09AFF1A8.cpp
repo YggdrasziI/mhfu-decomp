@@ -25,12 +25,12 @@ extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09AFF1A8_lobby_task(char *o) {
+void func_09AFF1A8_lobby_task(UnkObj_A *o) {
     PMF pm = &C::v4;
-    bool eq = *(PMF *)(o + 0x1C) == pm;
+    bool eq = *(PMF *)&o->unk10[3] == pm;
     if (eq == true) {
-        if (*(s16 *)(o + 0x5C) > 0) {
-            func_0884CBD8(D_089CBFFC, 7, (UnkObj_A *)o, o + 0x40, 0);
+        if (*(s16 *)&o->unk50.unkC > 0) {
+            func_0884CBD8(D_089CBFFC, 7, o, (char *)o + 0x40, 0);
         }
     }
 }

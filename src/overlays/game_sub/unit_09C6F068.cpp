@@ -24,9 +24,9 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern u8 func_08865BAC(UnkObj_A *);
 extern s16 func_09C729F0_game_sub(Vec *, UnkObj_A *, s32, s32, void *, s32);
-extern s32 func_09C74D48_game_sub(char *, Vec *, f32, s16, s32);
+extern s32 func_09C74D48_game_sub(UnkObj_A *, Vec *, f32, s16, s32);
 extern Unk089BDD78 *func_09C2E5B0_game_sub(Unk09D19760 *);
-extern void func_09C72700_game_sub(Unk09D19760_19030_0 *, char *, s32, s32);
+extern void func_09C72700_game_sub(Unk09D19760_19030_0 *, UnkObj_A *, s32, s32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -35,15 +35,15 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09C6F068_game_sub(char *ent, s32 a, s32 b, f32 f, s32 c, void *d) {
+void func_09C6F068_game_sub(UnkObj_A *ent, s32 a, s32 b, f32 f, s32 c, void *d) {
     Vec v;
     s16 r;
     Unk089BDD78 *o;
     Unk09D19760 *g;
 
-    if ((u8)func_08865BAC((UnkObj_A *)ent) != 0) {
-        r = func_09C729F0_game_sub(&v, (UnkObj_A *)ent, a, b, d, c);
-        if (*(u8 *)(ent + 0x1E9) == 1 && ((u8)b == 4 || (u8)b == 16)) {
+    if ((u8)func_08865BAC(ent) != 0) {
+        r = func_09C729F0_game_sub(&v, ent, a, b, d, c);
+        if (ent->unk1E9 == 1 && ((u8)b == 4 || (u8)b == 16)) {
             if ((u8)func_09C74D48_game_sub(ent, &v, f, r, b) == 1) {
                 return;
             }

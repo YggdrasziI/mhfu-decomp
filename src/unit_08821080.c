@@ -6,6 +6,7 @@
 #include "unk_empty.h"
 #include "unk_text.h"
 #include "unk_ui.h"
+#include "unk_equip.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -33,9 +34,9 @@ extern s16 D_08939A54[];
 extern s16 D_08939A40;
 extern char D_089385D8[];
 
-extern char *func_0885CA50(Unk08A62C54 *, char *);
+extern char *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern void func_08821890(Unk089CBBEC *, void *);
-extern void func_08821A10(Unk089CBBEC *, char *, char *);
+extern void func_08821A10(Unk089CBBEC *, char *, Unk089CC438_4C0 *);
 extern s32 func_088213E4(Unk089CBBEC *, char *, s32);
 extern void func_08821924(Unk089CBBEC *, char *);
 extern void func_088915B0(Unk08A631A8 *, s16, s16, s8, char *, ...);
@@ -43,7 +44,7 @@ extern void func_0882D6F0(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8);
 extern void func_0882B624(Unk089CBBEC *, u16, u16, u8, u8, u8, s32, s32);
 extern void func_0882BE60(Unk089CBBEC *, u16, u16, u16, u16, u8, u8, u8, s32);
 
-void func_08821080(Unk089CBBEC *arg0, void *arg1, char *arg2, s16 arg3, s16 arg4) {
+void func_08821080(Unk089CBBEC *arg0, void *arg1, Unk089CC438_4C0 *arg2, s16 arg3, s16 arg4) {
     char *e;
     s32 n;
     s32 r;
@@ -64,7 +65,7 @@ void func_08821080(Unk089CBBEC *arg0, void *arg1, char *arg2, s16 arg3, s16 arg4
     u8 cb;
     u16 yy;
 
-    if (*(u8 *)(arg2 + 1) == 5) {
+    if (arg2->unk1 == 5) {
         e = func_0885CA50(D_08A62C54, arg2);
         n = *(u8 *)(e + 9);
         func_08821890((Unk089CBBEC *)arg0, arg1);

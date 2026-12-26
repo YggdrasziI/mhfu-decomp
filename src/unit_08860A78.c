@@ -3,13 +3,14 @@
  * Bounds (hypothesis): 1 function between code still in assembly.
  */
 #include "unk_pad.h"
+#include "unk_objects.h"
 
 typedef short s16;
 typedef int s32;
 
 extern void func_08860848(Unk08A62C58 *, char *, s16, unsigned short);
 
-void func_08860A78(Unk08A62C58 *arg0, char *arg1) {
+void func_08860A78(Unk08A62C58 *arg0, UnkObj_A *arg1) {
     s32 i;
     char *p;
     s32 off;
@@ -18,7 +19,7 @@ void func_08860A78(Unk08A62C58 *arg0, char *arg1) {
     i = 0;
     off = 0;
     do {
-        char *src = *(char **)(arg1 + 0x1DC);
+        char *src = arg1->unk1DC;
         char *dst = p + 0x10;
         if (src == 0 || i == 2) {
             func_08860848(arg0, dst, i, 1);

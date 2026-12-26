@@ -40,11 +40,11 @@ static inline s32 is_on(char *r) {
     return (*(u8 *)(r + 2) & 1) != 0;
 }
 
-static inline void toggle(char *arg0, s32 on) {
+static inline void toggle(Unk09A44C5C *arg0, s32 on) {
     func_09A7B7F0_lobby_task(D_09B22D70_lobby_task, D_09B02D38_lobby_task[*(s8 *)arg0], on);
 }
 
-void func_09A631A8_lobby_task(char *arg0) {
+void func_09A631A8_lobby_task(Unk09A44C5C *arg0) {
     if (D_08A62C74 & 0x10) {
         s8 *cur = (s8 *)((char *)D_089CC438 + 0x6AF0A);
 
@@ -89,7 +89,7 @@ void func_09A631A8_lobby_task(char *arg0) {
             PMF pm = &C::func_09A63548_lobby_task;
 
             if (pm) {
-                *(PMF *)(arg0 + 4) = pm;
+                *(PMF *)&arg0->unk0.unk4[0] = pm;
             }
         }
         func_08883988(D_08A62D8C, 0, 0x13, 0, 0, 0, 0, 0, 0);
@@ -98,7 +98,7 @@ void func_09A631A8_lobby_task(char *arg0) {
             PMF pm = &C::func_09A62F68_lobby_task;
 
             if (pm) {
-                *(PMF *)(arg0 + 4) = pm;
+                *(PMF *)&arg0->unk0.unk4[0] = pm;
             }
         }
         func_08883988(D_08A62D8C, 0, 0x14, 0, 0, 0, 0, 0, 0);

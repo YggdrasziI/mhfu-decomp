@@ -4,6 +4,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_lists.h"
+#include "unk_objects.h"
 #pragma exceptions off
 
 /* func_09CB8130_game_sub: when the byte at +0x1E8 of the owner is 10, gets a
@@ -21,16 +22,16 @@ extern Unk09D19760 *D_09D19760_game_sub;
 
 extern Unk089BE138 *func_09C30B60_game_sub(Unk09D19760 *p);
 
-void func_09CB8130_game_sub(char *owner)
+void func_09CB8130_game_sub(UnkObj_A *owner)
 {
     Unk089BE138 *e;
     Unk09D19760 *b;
 
-    if (*(u8 *)(owner + 0x1E8) == 10) {
+    if (owner->unk1E8 == 10) {
         e = func_09C30B60_game_sub(D_09D19760_game_sub);
         if (e != 0) {
             (e)->func_09C56ED8_game_sub();
-            e->unkC = (UnkObj_A *)owner;
+            e->unkC = owner;
             e->unk48 |= 4;
             b = D_09D19760_game_sub;
             e->unk8 = 0;

@@ -5,26 +5,27 @@
 
 /* func_08867D10 */
 #include "unk_models.h"
+#include "unk_model.h"
 
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-extern char *func_088B89B0(char *, s32);
+extern UnkObj_A_50_0 *func_088B89B0(char *, s32);
 extern s32 func_088627AC(UnkObj_A_50_0 *);
 extern void *func_08859B44(void *, s32, s32);
 extern char *func_08862710(UnkObj_A_50_0 *);
 extern s32 func_088623DC(UnkObj_A_50 *, char *, UnkObj_A_50_0 *, void *);
 extern void func_088642FC(UnkObj_A_80 *);
-extern void func_0886789C(char *, char *, char *, float, float, float);
+extern void func_0886789C(char *, UnkObj_A_50_0 *, char *, float, float, float);
 extern void func_088640F8(UnkObj_A_80 *, char *, float, float, float);
 extern void func_088641C0(UnkObj_A_80 *);
-extern s32 func_08862518(UnkObj_A_70 *, char *, char *, u8);
+extern s32 func_08862518(UnkObj_A_70 *, char *, UnkObj_A_50_0 *, u8);
 
 void func_08867D10(Unk08A62C5C *a0, char *a1)
 {
-    char *p;
+    UnkObj_A_50_0 *p;
     s32 n;
     float x, y, z;
 
@@ -33,17 +34,17 @@ void func_08867D10(Unk08A62C5C *a0, char *a1)
         char *r;
         s32 t;
         p = func_088B89B0((char *)a0->unk80258[14], 0);
-        h = *(u16 *)(p + 0x1C);
-        t = func_088627AC((UnkObj_A_50_0 *)p) << 4;
+        h = p->unk1C;
+        t = func_088627AC(p) << 4;
         r = func_08859B44(&a0->unk80000, t + h * 8, 0x10);
-        func_088623DC((UnkObj_A_50 *)(a1 + 0xF60), r, (UnkObj_A_50_0 *)p, func_08862710((UnkObj_A_50_0 *)p));
+        func_088623DC((UnkObj_A_50 *)(a1 + 0xF60), r, p, func_08862710(p));
     }
 
     {
         char *r;
         char *m;
         p = func_088B89B0((char *)a0->unk80258[14], 1);
-        n = *(s32 *)(p + 4);
+        n = *(s32 *)((char *)p + 4);
         if (*(u32 *)p & 0x80000000) {
             n--;
         }
@@ -61,5 +62,5 @@ void func_08867D10(Unk08A62C5C *a0, char *a1)
     }
 
     p = func_088B89B0((char *)a0->unk80258[14], 2);
-    func_08862518((UnkObj_A_70 *)(a1 + 0x10C0), func_08859B44(&a0->unk80000, *(s32 *)(p + 8) << 5, 0x10), p, 0);
+    func_08862518((UnkObj_A_70 *)(a1 + 0x10C0), func_08859B44(&a0->unk80000, p->unk8 << 5, 0x10), p, 0);
 }

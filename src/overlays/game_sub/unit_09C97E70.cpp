@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_lists.h"
+#include "unk_objects.h"
 #pragma exceptions off
 
 /* func_09C97E70_game_sub: when owner is set, allocates an object with
@@ -21,7 +22,7 @@ extern "C" {
 extern Unk09D19760 *D_09D19760_game_sub;
 extern Unk089BDF58 *func_09C2F468_game_sub(Unk09D19760 *);
 
-void func_09C97E70_game_sub(char *owner, u8 kind, f32 f) {
+void func_09C97E70_game_sub(UnkObj_A *owner, u8 kind, f32 f) {
     Unk089BDF58 *o;
     Unk09D19760 *w;
 
@@ -29,9 +30,9 @@ void func_09C97E70_game_sub(char *owner, u8 kind, f32 f) {
         o = func_09C2F468_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             (o)->func_09C56ED8_game_sub();
-            o->unkC = (UnkObj_A *)owner;
+            o->unkC = owner;
             o->unk24 = kind;
-            o->unk3A = *(s32 *)(owner + 0x1F4);
+            o->unk3A = owner->unk1F4;
             o->unk3C = f;
             w = D_09D19760_game_sub;
             o->unk8 = 0;

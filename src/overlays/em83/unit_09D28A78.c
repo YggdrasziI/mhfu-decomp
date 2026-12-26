@@ -28,30 +28,27 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-#define F(o) (*(f32 *)(self + (o)))
-#define ID (*(u8 *)(self + 0x1E8))
-#define ANG (*(u16 *)(self + 0x1F4))
 
-void func_09D28A78_em83(char *self, s32 mode) {
+void func_09D28A78_em83(UnkObj_A *self, s32 mode) {
     Vec v;
     Unk089CC438 *g = D_089CC438;
 
-    if (*(u16 *)(self + 0x29A) == g->unk6AF0E) {
+    if (self->unk29A == g->unk6AF0E) {
         if (mode == 0) {
-            vec_set(&v, F(0x200), 10.0f + (F(0x2A0) + F(0x2A8)), F(0x208), 1.0f);
+            vec_set(&v, (*(f32 *)&self->unk200), 10.0f + (self->unk2A0 + self->unk2A8), self->unk200.z, 1.0f);
         } else {
-            vec_set(&v, F(0x200), 10.0f + F(0x2A0), F(0x208), 1.0f);
+            vec_set(&v, (*(f32 *)&self->unk200), 10.0f + self->unk2A0, self->unk200.z, 1.0f);
         }
-        func_09C7F4F0(&v, 0x1D, ID, 1.0f, ANG, 0);
-        func_09C7F568(&v, 0x1E, ID, 1.0f, 0);
-        func_09C7F568(&v, 0x1E, ID, 1.0f, 1);
-        func_09C7F568(&v, 0x1E, ID, 1.0f, 2);
-        func_09C7F568(&v, 0x1E, ID, 1.0f, 3);
-        func_09C7F4F0(&v, 0x1F, ID, 1.0f, ANG, 0);
-        func_09C7F568(&v, 0x20, ID, 1.0f, 0);
-        func_09C7F568(&v, 0x20, ID, 1.0f, 1);
-        func_09C7F568(&v, 0x20, ID, 1.0f, 2);
-        func_09C7F568(&v, 0x20, ID, 1.0f, 3);
-        func_09D28420_em83((UnkObj_A *)self, 0x1E, 6);
+        func_09C7F4F0(&v, 0x1D, self->unk1E8, 1.0f, (*(u16 *)&self->unk1F4), 0);
+        func_09C7F568(&v, 0x1E, self->unk1E8, 1.0f, 0);
+        func_09C7F568(&v, 0x1E, self->unk1E8, 1.0f, 1);
+        func_09C7F568(&v, 0x1E, self->unk1E8, 1.0f, 2);
+        func_09C7F568(&v, 0x1E, self->unk1E8, 1.0f, 3);
+        func_09C7F4F0(&v, 0x1F, self->unk1E8, 1.0f, (*(u16 *)&self->unk1F4), 0);
+        func_09C7F568(&v, 0x20, self->unk1E8, 1.0f, 0);
+        func_09C7F568(&v, 0x20, self->unk1E8, 1.0f, 1);
+        func_09C7F568(&v, 0x20, self->unk1E8, 1.0f, 2);
+        func_09C7F568(&v, 0x20, self->unk1E8, 1.0f, 3);
+        func_09D28420_em83(self, 0x1E, 6);
     }
 }

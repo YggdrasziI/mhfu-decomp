@@ -12,12 +12,12 @@ typedef float f32;
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08866284(UnkObj_A *);
-extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, char *, s32, s32, s32);
-extern void func_09ABE018_lobby_task(char *, s32, f32);
+extern void func_08884748(Unk08A62D8C *, s32, s32, s32, s32, Vec *, s32, s32, s32);
+extern void func_09ABE018_lobby_task(UnkObj_A *, s32, f32);
 
-void func_09ABE460_lobby_task(char *o, s32 a1, f32 frame) {
+void func_09ABE460_lobby_task(UnkObj_A *o, s32 a1, f32 frame) {
     func_09ABE018_lobby_task(o, a1, frame);
     if (D_089CC438->unk1C % 4 == 0) {
-        func_08884748(D_08A62D8C, 7, 0, func_08866284((UnkObj_A *)o), 0, o + 0x200, 2, *(s32 *)(o + 0x40C), 0);
+        func_08884748(D_08A62D8C, 7, 0, func_08866284(o), 0, &o->unk200, 2, o->unk40C, 0);
     }
 }

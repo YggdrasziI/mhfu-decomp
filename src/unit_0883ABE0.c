@@ -26,16 +26,16 @@ extern Unk089CBBEC *D_089CBBEC;
 
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 typedef struct { u16 a; s16 b; } E;
-extern E *func_0889D7E8(Unk09A0B544 *, char *);
+extern E *func_0889D7E8(Unk09A0B544 *, Unk09A0B544_57C *);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_0885AF28(Unk08A62C50 *, u16);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern u8 func_088307BC(Unk089CBBEC *, char *);
 extern u8 func_08830728(Unk089CBBEC *, s8, s16, s16);
-extern void func_0889D8A8(Unk09A0B544 *, char *, s32, s32 *);
+extern void func_0889D8A8(Unk09A0B544 *, Unk09A0B544_57C *, s32, s32 *);
 extern void func_09AAEE70(char *, s32, s32, s32);
 
-void func_0883ABE0(Unk089CBBEC *p, char *q) {
+void func_0883ABE0(Unk089CBBEC *p, Unk09A0B544_57C *q) {
     E *e;
     Unk088CE05C *w;
     s16 r;
@@ -44,7 +44,7 @@ void func_0883ABE0(Unk089CBBEC *p, char *q) {
         return;
     }
     e = func_0889D7E8(D_09A0B544, q);
-    if (e == 0 || *(u8 *)(q + 0xBF) == 5) {
+    if (e == 0 || q->unk8.unkB7 == 5) {
         func_08883988(D_08A62D8C, 0, 0x15, 0, 0, 0, 0, 0, 0);
         return;
     }

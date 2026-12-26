@@ -5,6 +5,7 @@
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_lists.h"
+#include "unk_nodes.h"
 
 #pragma exceptions off
 
@@ -57,11 +58,11 @@ static inline void link(Unk089BD428 *p) {
     g->unk5034 += 1;
 }
 
-extern "C" void func_09B73670_game_task(char *s, UnkObj_A *o, s32 kind, s32 b8B, f32 *v, u16 angX, u16 angY) {
+extern "C" void func_09B73670_game_task(Unk09C18FD0_502C *s, UnkObj_A *o, s32 kind, s32 b8B, f32 *v, u16 angX, u16 angY) {
     char *mem;
     Unk089BD428 *p;
 
-    if (*(u16 *)(s + 0x18) == cur_id(D_089CC438)) {
+    if (s->unk18 == cur_id(D_089CC438)) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x250, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {
@@ -73,7 +74,7 @@ extern "C" void func_09B73670_game_task(char *s, UnkObj_A *o, s32 kind, s32 b8B,
             p->unk10 = o;
             p->unk66 = angY;
             vec4_copy(&p->unk40, v);
-            p->unkC4 = *(s16 *)(s + 0xC4);
+            p->unkC4 = s->unkC4;
             p->unk90[0] = (u16)angX;
             p->unk90[1] = (u16)angY;
             p->unk89 = 1;

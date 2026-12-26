@@ -4,6 +4,7 @@
  */
 #include "unk_empty.h"
 #include "unk_game.h"
+#include "unk_equip.h"
 
 /* func_08858E48 */
 
@@ -20,13 +21,13 @@ extern u8 func_0885CD18(Unk08A62C54 *, u8, u16);
 extern void func_088588BC(Unk089CC438 *, char *, s16, u16);
 extern void func_08858904(Unk089CC438 *, char *);
 
-void func_08858E48(Unk089CC438 *arg0, char *arg1) {
+void func_08858E48(Unk089CC438 *arg0, Unk089CC438_4C0 *arg1) {
     char buf[0x88];
     u32 id;
     u32 *p;
     u32 n;
 
-    id = func_0885CD18(D_08A62C54, *(u8 *)(arg1 + 1), *(u16 *)(arg1 + 2));
+    id = func_0885CD18(D_08A62C54, arg1->unk1, arg1->unk2);
     p = (u32 *)((char *)(id * 4) + (s32)D_089CC438 + 0x6AD7C);
     n = *p;
     if (n != (u32)-1) {

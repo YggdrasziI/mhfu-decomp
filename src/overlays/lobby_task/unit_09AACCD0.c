@@ -167,13 +167,13 @@ extern void func_09AAF0B0_lobby_task(UnkObj_A *, s32, s32, s32);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
 
 void func_09AACCD0_lobby_task(UnkObj_A *p) {
-    char *npc;
+    UnkObj_A *npc;
 
     if ((s32)(p->unk1E6 == D_089CC438->unk28) == 0) {
         func_09AAEEA8_lobby_task(p, 0, 0);
         return;
     }
-    npc = *(char **)((char *)p + 0x2F4);
+    npc = *(UnkObj_A **)((char *)p + 0x2F4);
     switch (p->unk1D5) {
     case 0:
         p->unk1D5 += 1;
@@ -186,7 +186,7 @@ void func_09AACCD0_lobby_task(UnkObj_A *p) {
         break;
     case 1:
         p->unk698 += 1;
-        *(u16 *)((char *)p + 0x320) += (u16)((s16)(u16)(heading((Vec *)(npc + 0x200), &p->unk200) - p->unk1F4) / 5);
+        *(u16 *)((char *)p + 0x320) += (u16)((s16)(u16)(heading(&npc->unk200, &p->unk200) - p->unk1F4) / 5);
         if (p->unk698 >= 0x118) {
             p->unk69A = 3;
         } else if (p->unk698 >= 0x10C && p->unk698 <= 0x110) {
@@ -207,24 +207,24 @@ void func_09AACCD0_lobby_task(UnkObj_A *p) {
             case 0:
             default:
             case 1:
-                func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x84);
+                func_09ABD3B8_lobby_task(npc, 0, 0x84);
                 func_088D5C74(p, 0x26B, 4, 0);
                 func_08885E3C(D_08A62D90, 0x18F4);
                 break;
             case 2:
-                func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x88);
+                func_09ABD3B8_lobby_task(npc, 0, 0x88);
                 *(s32 *)((char *)p + 0x2F4) = 0;
                 func_088D5C74(p, 0x26B, 4, 0);
                 func_08885E3C(D_08A62D90, 0x18ED);
                 break;
             case 3:
                 p->unk1D5 = 3;
-                func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x87);
+                func_09ABD3B8_lobby_task(npc, 0, 0x87);
                 *(s32 *)((char *)p + 0x2F4) = 0;
                 func_08885E3C(D_08A62D90, 0x18EA);
                 break;
             case 4:
-                func_09ABD3B8_lobby_task((UnkObj_A *)npc, 0, 0x89);
+                func_09ABD3B8_lobby_task(npc, 0, 0x89);
                 *(s32 *)((char *)p + 0x2F4) = 0;
                 func_088D5C74(p, 0x26B, 4, 0);
                 func_08885E3C(D_08A62D90, 0x18ED);

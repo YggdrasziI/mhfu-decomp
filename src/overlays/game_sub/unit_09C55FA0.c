@@ -32,9 +32,9 @@ extern u8 func_08851CC8(Unk089CC438 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
-s32 func_09C55FA0_game_sub(char *arg0, s32 arg1) {
+s32 func_09C55FA0_game_sub(Unk088CE05C *arg0, s32 arg1) {
     s8 a;
     s8 d;
     s8 c;
@@ -44,15 +44,15 @@ s32 func_09C55FA0_game_sub(char *arg0, s32 arg1) {
     s32 v;
     char *p;
 
-    p = *(char **)((char *)D_089A9448 + *(u8 *)(arg0 + 0x4E0) * 20);
-    a = p[*(u16 *)(arg0 + 0x536)];
+    p = *(char **)((char *)D_089A9448 + arg0->unk4E0 * 20);
+    a = p[*(u16 *)((char *)arg0 + 0x536)];
     ret = 0;
-    d = (*(char **)((char *)D_089A9458 + *(u8 *)(arg0 + 0x4E0) * 20))[*(u16 *)(arg0 + 0x540)];
-    c = (*(char **)((char *)D_089A9450 + *(u8 *)(arg0 + 0x4E0) * 20))[*(u16 *)(arg0 + 0x53C)];
-    b = (*(char **)((char *)D_089A9454 + *(u8 *)(arg0 + 0x4E0) * 20))[*(u16 *)(arg0 + 0x53E)];
+    d = (*(char **)((char *)D_089A9458 + arg0->unk4E0 * 20))[arg0->unk540];
+    c = (*(char **)((char *)D_089A9450 + arg0->unk4E0 * 20))[*(u16 *)((char *)arg0 + 0x53C)];
+    b = (*(char **)((char *)D_089A9454 + arg0->unk4E0 * 20))[arg0->unk53E];
     flags = 0;
     if ((s32)((*(s32 *)((char *)D_08A631A0 + 0xF80000 - 0x5A84) & 1) != 0) == 1 &&
-        (s32)(*(u16 *)(arg0 + 0x1E6) == D_089CC438->unk28) == 0) {
+        (s32)(arg0->unk1E6 == D_089CC438->unk28) == 0) {
         if (func_08851CC8(D_089CC438, 0) == 1) {
             flags |= 1;
         }
@@ -72,19 +72,19 @@ s32 func_09C55FA0_game_sub(char *arg0, s32 arg1) {
             if (!(flags & 1)) {
                 if (a != c && c != 0) {
                     v = c * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-                    ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, arg0 + 0x200,
-                                        *(s32 *)(arg0 + 0x408), *(s32 *)(arg0 + 0x40C), 0, 0);
+                    ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, &arg0->unk200,
+                                        arg0->unk408, arg0->unk40C, 0, 0);
                 }
                 if (a != d && c != d && d != 0) {
                     v = d * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-                    ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, arg0 + 0x200,
-                                        *(s32 *)(arg0 + 0x408), *(s32 *)(arg0 + 0x40C), 0, 0);
+                    ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, &arg0->unk200,
+                                        arg0->unk408, arg0->unk40C, 0, 0);
                 }
             }
             if (a != 0) {
                 v = a * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-                ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, arg0 + 0x200,
-                                    *(s32 *)(arg0 + 0x408), *(s32 *)(arg0 + 0x40C), 0, 0);
+                ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, &arg0->unk200,
+                                    arg0->unk408, arg0->unk40C, 0, 0);
             }
             break;
         case 2:
@@ -92,8 +92,8 @@ s32 func_09C55FA0_game_sub(char *arg0, s32 arg1) {
                 break;
             }
             v = c * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-            ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, arg0 + 0x200,
-                                *(s32 *)(arg0 + 0x408), *(s32 *)(arg0 + 0x40C), 0, 0);
+            ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, &arg0->unk200,
+                                arg0->unk408, arg0->unk40C, 0, 0);
             break;
         case 4:
             if (d == 0 || d == c || d == a || ((flags & 1) && a != 0) || ((flags & 2) && b != 0) ||
@@ -101,17 +101,17 @@ s32 func_09C55FA0_game_sub(char *arg0, s32 arg1) {
                 break;
             }
             v = d * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-            ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, arg0 + 0x200,
-                                *(s32 *)(arg0 + 0x408), *(s32 *)(arg0 + 0x40C), 0, 0);
+            ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, &arg0->unk200,
+                                arg0->unk408, arg0->unk40C, 0, 0);
             break;
         case 3:
             if (b == 0 || ((flags & 1) && a != 0)) {
                 break;
             }
-            p = *(char **)((char *)D_089A9448 + *(u8 *)(arg0 + 0x4E0) * 20 + arg1 * 4);
-            v = p[*(u16 *)(arg0 + 0x53E)] * 2 + (func_088900C4(D_08A631A0, 1) & 1);
-            ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, arg0 + 0x200,
-                                *(s32 *)(arg0 + 0x408), *(s32 *)(arg0 + 0x40C), 0, 0);
+            p = *(char **)((char *)D_089A9448 + arg0->unk4E0 * 20 + arg1 * 4);
+            v = p[arg0->unk53E] * 2 + (func_088900C4(D_08A631A0, 1) & 1);
+            ret = func_08883B54(D_08A62D8C, 1, v, 0, func_08866284((UnkObj_A *)arg0), 0, &arg0->unk200,
+                                arg0->unk408, arg0->unk40C, 0, 0);
             break;
         }
     }

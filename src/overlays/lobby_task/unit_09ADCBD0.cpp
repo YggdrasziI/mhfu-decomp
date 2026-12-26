@@ -30,20 +30,19 @@ extern Unk08A62D8C *D_08A62D8C;
 extern u16 func_0884FB6C(Unk089CC438 *);
 extern s32 func_0881C2E4(Unk089CBBEC *, u8 *, u16, u8);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
-extern u16 func_09ADD070_lobby_task(char *, u16);
-extern u16 func_09ADD8B8_lobby_task(char *, u16);
-extern u16 func_09ADEB30_lobby_task(char *, u16);
-extern u16 func_09ADF650_lobby_task(char *, u16);
-extern u16 func_09AE2C00_lobby_task(char *, u16);
-extern u16 func_09AE2FF0_lobby_task(char *, u16);
-extern void func_09AE37F8_lobby_task(char *);
+extern u16 func_09ADD070_lobby_task(Unk09B22D70_A888 *, u16);
+extern u16 func_09ADD8B8_lobby_task(Unk09B22D70_A888 *, u16);
+extern u16 func_09ADEB30_lobby_task(Unk09B22D70_A888 *, u16);
+extern u16 func_09ADF650_lobby_task(Unk09B22D70_A888 *, u16);
+extern u16 func_09AE2C00_lobby_task(Unk09B22D70_A888 *, u16);
+extern u16 func_09AE2FF0_lobby_task(Unk09B22D70_A888 *, u16);
+extern void func_09AE37F8_lobby_task(Unk09B22D70_A888 *);
 }
 
 #define SOUND(a, b) func_08883988(D_08A62D8C, a, b, 0, 0, 0, 0, 0, 0)
-#define FLAGS (*(s32 *)(obj + 0x30))
 
 extern "C" s32 func_09ADCBD0_lobby_task(Unk09B22D70_A888 *arg0) {
-    char *obj = (char *)arg0;
+    Unk09B22D70_A888 *obj = arg0;
     PMF pm;
     u16 pad;
     u16 ret;
@@ -72,7 +71,7 @@ extern "C" s32 func_09ADCBD0_lobby_task(Unk09B22D70_A888 *arg0) {
         if (ret & 0x2000) {
             break;
         }
-        func_0881C2E4(D_089CBBEC, (u8 *)(obj + 0x36), pad, 6);
+        func_0881C2E4(D_089CBBEC, (u8 *)((char *)obj + 0x36), pad, 6);
         if (!(ret & 0x4000)) {
             break;
         }
@@ -85,7 +84,7 @@ extern "C" s32 func_09ADCBD0_lobby_task(Unk09B22D70_A888 *arg0) {
         arg0->unk40[0] = arg0->unk40[1] = arg0->unk46 = 0;
         arg0->unk5D = 0;
         arg0->unk54 = 0;
-        *(s8 *)(obj + 0x5C) = -1;
+        obj->unk5C = -1;
         arg0->unk5A = 0xFFFF;
         arg0->unk5F = 0;
         arg0->unk35 = 0;
@@ -131,9 +130,9 @@ extern "C" s32 func_09ADCBD0_lobby_task(Unk09B22D70_A888 *arg0) {
             D_089CBBEC->unk5E8 &= ~4;
             ret &= ~0x2000;
             arg0->unk38 = 0;
-            FLAGS &= ~1;
-            FLAGS &= ~2;
-            FLAGS &= ~4;
+            obj->unk30 &= ~1;
+            obj->unk30 &= ~2;
+            obj->unk30 &= ~4;
             SOUND(0, 0x14);
         }
         break;
@@ -141,7 +140,7 @@ extern "C" s32 func_09ADCBD0_lobby_task(Unk09B22D70_A888 *arg0) {
     if (ret & 0x2000) {
         pm = &C::func_09ADD010_lobby_task;
         if (pm) {
-            *(PMF *)(obj + 0x24) = pm;
+            *(PMF *)&obj->unk24[0] = pm;
         }
     }
     func_09AE37F8_lobby_task(obj);

@@ -11,6 +11,7 @@
 
 #include "unk_empty.h"
 #include "unk_tables.h"
+#include "unk_equip.h"
 
 typedef int s32;
 typedef signed char s8;
@@ -25,18 +26,18 @@ typedef struct {
 extern F8 D_08979720[];
 extern F8 D_08979724[];
 
-extern s32 func_0885F068(Unk08A62C54 *arg0, u8 *arg1);
+extern s32 func_0885F068(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1);
 
-u32 func_0885F194(Unk08A62C54 *arg0, u8 *arg1) {
+u32 func_0885F194(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     float v;
     s8 i;
     UnkRec40 *rec;
 
-    if (arg1[1] >= 5) {
+    if (arg1->unk1 >= 5) {
         return 0;
     }
-    rec = D_08978474[arg1[1]];
-    rec += *(unsigned short *)(arg1 + 2);
+    rec = D_08978474[arg1->unk1];
+    rec += arg1->unk2;
     v = (u32)rec->unk8;
     i = func_0885F068(arg0, arg1);
     if (i < 0) {

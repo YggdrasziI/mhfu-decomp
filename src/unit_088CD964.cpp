@@ -29,18 +29,18 @@ extern void func_08813DAC(Unk089CBBE4 *);
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern u8 func_0884FC74(Unk089CC438 *, u8);
 
-static inline char *get_obj(s32 i) {
+static inline UnkObj_A *get_obj(s32 i) {
     Unk09C121B0 *base = D_09C121B0;
 
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void func_088CD964(Unk09A4F06C *arg0, Unk09A4F06C_Rec *arg1) {
     s32 i;
-    char *p;
+    UnkObj_A *p;
 
     if (arg1->unk5 == 0) {
         func_08813DAC(D_089CBBE4);
@@ -50,9 +50,9 @@ void func_088CD964(Unk09A4F06C *arg0, Unk09A4F06C_Rec *arg1) {
     i = 0;
     do {
         p = get_obj(i);
-        if (p != 0 && (bool) (*(u32 *)(p + 4) & 1) != 0 && arg1->unk5 == func_0884FC74(D_089CC438, *(u8 *)(p + 0x1E8))) {
+        if (p != 0 && (bool) (p->unk4 & 1) != 0 && arg1->unk5 == func_0884FC74(D_089CC438, p->unk1E8)) {
             func_08813DAC(D_089CBBE4);
-            func_08813560(D_089CBBE4, arg1->unk4, (UnkObj_A *)p, 0);
+            func_08813560(D_089CBBE4, arg1->unk4, p, 0);
             return;
         }
         i++;

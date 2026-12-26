@@ -19,9 +19,9 @@ extern void func_09ABE400_lobby_task(UnkObj_A *);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 
-void func_09ABDDB8_lobby_task(char *self, s32 id, char *pos) {
-    if (func_08865BAC((UnkObj_A *)self) == 1) {
-        func_09ABE400_lobby_task((UnkObj_A *)self);
-        func_08883B54(D_08A62D8C, 3, id, 0, func_08866284((UnkObj_A *)self), 0, pos, 2, *(s32 *)(self + 0x40C), 0, 0);
+void func_09ABDDB8_lobby_task(UnkObj_A *self, s32 id, char *pos) {
+    if (func_08865BAC(self) == 1) {
+        func_09ABE400_lobby_task(self);
+        func_08883B54(D_08A62D8C, 3, id, 0, func_08866284(self), 0, pos, 2, self->unk40C, 0, 0);
     }
 }

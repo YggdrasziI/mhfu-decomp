@@ -4,6 +4,7 @@
  */
 #include "unk_pad.h"
 #include "unk_vec.h"
+#include "unk_objects.h"
 
 /* func_08860B24 */
 
@@ -24,7 +25,7 @@ typedef struct {
 extern Vec D_089A5C14[];
 extern void func_08860848(Unk08A62C58 *, Vec3 *, s16, u16);
 
-void func_08860B24(Unk08A62C58 *arg0, char *arg1) {
+void func_08860B24(Unk08A62C58 *arg0, Unk088CE05C *arg1) {
     s32 i;
     Entry *e;
     Vec *src;
@@ -43,7 +44,7 @@ void func_08860B24(Unk08A62C58 *arg0, char *arg1) {
         case 0xE:
         case 0x1C:
         case 0x1E:
-            if ((s32) ((*(s32 *)(arg1 + 0x614) & 0x4000) != 0) == 1) {
+            if ((s32) ((arg1->unk614 & 0x4000) != 0) == 1) {
                 dst->x = src->x;
                 dst->y = src->y;
                 dst->z = src->z;
@@ -51,7 +52,7 @@ void func_08860B24(Unk08A62C58 *arg0, char *arg1) {
             }
             break;
         }
-        q = *(char **)(arg1 + 0x1DC);
+        q = arg1->unk1DC;
         if (q == 0 || i == 2) {
             func_08860848(arg0, dst, i, 1);
         } else {

@@ -5,6 +5,7 @@
 #include "unk_empty.h"
 #include "unk_ui.h"
 #include "unk_objects.h"
+#include "unk_equip.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -12,14 +13,14 @@ typedef int s32;
 
 extern Unk08A62C54 *D_08A62C54;
 
-extern char *func_0885CA50(Unk08A62C54 *, char *);
+extern char *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern void func_08821890(Unk089CBBEC *, void *);
-extern void func_08821A10(Unk089CBBEC *, void *, char *);
+extern void func_08821A10(Unk089CBBEC *, void *, Unk089CC438_4C0 *);
 extern u8 func_088D6AC8(UnkObj_A *, s32);
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 extern void func_08821924(Unk089CBBEC *, void *);
 
-u16 func_08820B74(Unk089CBBEC *arg0, char *arg1, u8 *arg2, u8 *arg3) {
+u16 func_08820B74(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, u8 *arg2, u8 *arg3) {
     Unk088CE05C *s1 = arg0->unk530;
     u16 r = 0;
     char *e = func_0885CA50(D_08A62C54, arg1);
@@ -48,7 +49,7 @@ u16 func_08820B74(Unk089CBBEC *arg0, char *arg1, u8 *arg2, u8 *arg3) {
         r |= 4;
     } else {
         *arg3 = *(u8 *)(e + 0xB);
-        if (*(u16 *)(arg1 + 4) & 0x10) {
+        if (arg1->unk4 & 0x10) {
             *arg3 += 1;
         }
         if (func_088D6A1C((UnkObj_A *)s1, 0x36) == 1) {

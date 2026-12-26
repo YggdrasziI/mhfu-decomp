@@ -5,6 +5,7 @@
 #include "unk_sound.h"
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_task.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -19,18 +20,18 @@ extern u16 D_09BB73D2_game_task[];
 extern u8 func_08881970(Unk08A62D8C *);
 extern s32 func_088812B4(Unk08A62D8C *, s32, s32, s32, s32);
 
-s32 func_09A63880_game_task(char *arg0) {
+s32 func_09A63880_game_task(Unk09A44C5C *arg0) {
     s32 snd;
     u16 id;
 
     if (D_089CC438->unk480 != 0) {
         return 1;
     }
-    if (*(s32 *)(arg0 + 0x40) >= 0) {
+    if (arg0->unk40 >= 0) {
         if ((u8)func_08881970(D_08A62D8C) == 0) {
-            snd = D_09BB73D0_game_task[*(s32 *)(arg0 + 0x40) * 2];
+            snd = D_09BB73D0_game_task[arg0->unk40 * 2];
             if (snd != 0xFFFF) {
-                id = D_09BB73D2_game_task[*(s32 *)(arg0 + 0x40) * 2];
+                id = D_09BB73D2_game_task[arg0->unk40 * 2];
                 if (D_08A631A0->unkF7A574 != 0) {
                     if (id == 0x18F5) {
                         id = 0x19FE;
@@ -40,9 +41,9 @@ s32 func_09A63880_game_task(char *arg0) {
                     }
                 }
                 func_088812B4(D_08A62D8C, snd, id, 0, 0);
-                *(s32 *)(arg0 + 0x40) += 1;
+                arg0->unk40 += 1;
             } else {
-                *(s32 *)(arg0 + 0x40) = 0;
+                arg0->unk40 = 0;
                 return 1;
             }
         }

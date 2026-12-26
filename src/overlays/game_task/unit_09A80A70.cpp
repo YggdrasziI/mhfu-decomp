@@ -134,12 +134,12 @@ static inline f32 a2r(s32 a) {
     return 9.58738e-5f * (f32)(s32)(u16)a;
 }
 
-static inline char *find_entry(Unk09C121B0 *base, s16 id) {
+static inline UnkObj_A *find_entry(Unk09C121B0 *base, s16 id) {
     s32 i;
     for (i = 0; i < 20; i++) {
         if ((char *)base->unk1220[i] != 0 &&
             *(s16 *)((char *)base->unk1220[i] + 0x4AC) == id) {
-            return (char *)base->unk1220[i];
+            return base->unk1220[i];
         }
     }
     return 0;
@@ -147,7 +147,7 @@ static inline char *find_entry(Unk09C121B0 *base, s16 id) {
 
 s32 func_09A80A70_game_task(Unk089BB330 *self, u8 flag) {
     s16 *p;
-    char *e;
+    UnkObj_A *e;
     s32 r;
     u8 hit;
     f32 d;
@@ -204,15 +204,15 @@ s32 func_09A80A70_game_task(Unk089BB330 *self, u8 flag) {
         break;
     case 3:
         e = find_entry(D_09C121B0_game_task, self->unk1218);
-        if (--self->unk15FC <= 0 || e == 0 || *(s16 *)(e + 0x2E4) == 0 ||
-            func_09A87428_game_task((char *)self, (UnkObj_A *)e) == 1 ||
-            func_09A83C78_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1 ||
-            func_09A83E58_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1) {
+        if (--self->unk15FC <= 0 || e == 0 || e->unk2E4 == 0 ||
+            func_09A87428_game_task((char *)self, e) == 1 ||
+            func_09A83C78_game_task((Unk09A652A0 *)(char *)self, e) == 1 ||
+            func_09A83E58_game_task((Unk09A652A0 *)(char *)self, e) == 1) {
             func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x432, 4, 0);
             self->unk120C = 6;
             break;
         }
-        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, self->unk121C, &v120);
+        func_09A84CE0_game_task((char *)self, e, self->unk121C, &v120);
         vec_copy(&self->unk200, &a1);
         vec_copy(&v120, &b1);
         a1.y = 0.0f;
@@ -252,7 +252,7 @@ s32 func_09A80A70_game_task(Unk089BB330 *self, u8 flag) {
             b2.y = 0.0f;
             dist3(&b2, &a2, &d2);
             if (d2 < 300.0f) {
-                (self->unk15F5)++;
+                self->unk15F5++;
                 if (self->unk15F5 < 5) {
                     if ((u16)func_088900C4(D_08A631A0, 1) % 100 < self->unk11FC) {
                         self->unk120C = 4;
@@ -269,21 +269,21 @@ s32 func_09A80A70_game_task(Unk089BB330 *self, u8 flag) {
         break;
     case 4:
         e = find_entry(D_09C121B0_game_task, self->unk1218);
-        if (--self->unk15FC <= 0 || e == 0 || *(s16 *)(e + 0x2E4) == 0 ||
-            func_09A87428_game_task((char *)self, (UnkObj_A *)e) == 1 ||
-            func_09A83C78_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1 ||
-            func_09A83E58_game_task((Unk09A652A0 *)(char *)self, (UnkObj_A *)e) == 1) {
+        if (--self->unk15FC <= 0 || e == 0 || e->unk2E4 == 0 ||
+            func_09A87428_game_task((char *)self, e) == 1 ||
+            func_09A83C78_game_task((Unk09A652A0 *)(char *)self, e) == 1 ||
+            func_09A83E58_game_task((Unk09A652A0 *)(char *)self, e) == 1) {
             func_09A75930_game_task((Unk089BB330 *)(char *)self, 0x432, 4, 0);
             self->unk120C = 6;
             break;
         }
-        func_09A84CE0_game_task((char *)self, (UnkObj_A *)e, self->unk121C, &v90);
+        func_09A84CE0_game_task((char *)self, e, self->unk121C, &v90);
  vec_copy(&self->unk200, &a3);
         vec_copy(&v90, &b3);
         a3.y = 0.0f;
         b3.y = 0.0f;
         dist3(&b3, &a3, &d4);
-        d5 = d4 - *(f32 *)(((char *)self->unk121C) + 0xC) * *(f32 *)(e + 0x220);
+        d5 = d4 - *(f32 *)(((char *)self->unk121C) + 0xC) * *(f32 *)&e->unk220;
         if (self->unk13B4 > 0) {
             func_09A85200_game_task((Unk09A652A0 *)(char *)self, &v90, (s32)(2048.0f * self->unk11D0), 0);
             self->unk120C = 3;

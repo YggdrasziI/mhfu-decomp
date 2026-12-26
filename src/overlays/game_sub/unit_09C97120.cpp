@@ -17,10 +17,10 @@ typedef float f32;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern s32 func_09C97D50_game_sub(char *, s16);
+extern s32 func_09C97D50_game_sub(UnkObj_A *, s16);
 extern Unk089BDF30 *func_09C2F330_game_sub(Unk09D19760 *);
 
-void func_09C97120_game_sub(char *ent, s32 a, s32 b, f32 x, f32 y, s16 c) {
+void func_09C97120_game_sub(UnkObj_A *ent, s32 a, s32 b, f32 x, f32 y, s16 c) {
     Unk089BDF30 *o;
     Unk09D19760 *g;
 
@@ -28,8 +28,8 @@ void func_09C97120_game_sub(char *ent, s32 a, s32 b, f32 x, f32 y, s16 c) {
         o = func_09C2F330_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             o->func_09C56ED8_game_sub();
-            o->unkC = (UnkObj_A *)ent;
-            o->unk40 = *(u16 *)(ent + 0x1E6);
+            o->unkC = ent;
+            o->unk40 = ent->unk1E6;
             o->unk24 = a;
             o->unk38 = c;
             *(s32 *)&o->unk10 = 0;

@@ -46,17 +46,17 @@ extern f32 D_09CF8E3C_game_sub[];
 extern f32 D_09CF8E40_game_sub[];
 extern u8 func_08865BAC(UnkObj_A *);
 
-static inline char *get_entry(Unk09C121B0 *base, s32 i) {
+static inline UnkObj_A *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
         return 0;
     }
-    return (char *)base->unk1220[i];
+    return base->unk1220[i];
 }
 
 void func_09CC4FB8_game_sub(C *self) {
     char *o = (char *)self;
     s32 i;
-    char *e;
+    UnkObj_A *e;
     u8 k;
 
     *(u8 *)(o + 0x34) = 0;
@@ -75,14 +75,14 @@ void func_09CC4FB8_game_sub(C *self) {
     if (D_089CC438->unk419 & 2) {
         for (i = 0; i < 20; i++) {
             e = get_entry(D_09C121B0, i);
-            if (e != 0 && (u8)func_08865BAC((UnkObj_A *)e) != 0) {
-                k = *(u8 *)(e + 0x1E8);
+            if (e != 0 && (u8)func_08865BAC(e) != 0) {
+                k = e->unk1E8;
                 if (k == 2 || k == 0x24 || k == 0x47) {
                     break;
                 }
             }
         }
-        if (i == 20 || *(u16 *)(e + 0x324) != 0x403) {
+        if (i == 20 || e->unk324 != 0x403) {
             *(u8 *)(o + 0x34) = 4;
         } else {
             *(u8 *)(o + 0x34) = 2;

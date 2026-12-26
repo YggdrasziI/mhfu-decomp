@@ -58,14 +58,14 @@ extern void func_08813558(Unk089CBBE4 *, s32);
 extern void func_08813DAC(Unk089CBBE4 *);
 extern void func_09C2A5E0(Unk09CFBBF0 *);
 extern void func_09C2C0F8(Unk09D19760 *);
-extern void func_09C57BA0(char *, s32);
-extern void func_09C9A010(char *);
+extern void func_09C57BA0(UnkObj_A *, s32);
+extern void func_09C9A010(UnkObj_A *);
 extern void func_09ADC3C8_lobby_task(Unk09B23A98 *);
 extern void func_09ADC250_lobby_task(Unk09B23A98 *);
 extern void func_09ADBB50_lobby_task(Unk09B23A98 *, u16);
 extern char *func_09ADC438_lobby_task(Unk09B23A98 *, u8);
 extern void func_09ABD3B8_lobby_task(UnkObj_A *, s32, u16);
-extern void func_09AB5078_lobby_task(char *);
+extern void func_09AB5078_lobby_task(UnkObj_A *);
 extern void func_09A78508_lobby_task(Unk09A0FDC4 *);
 extern void func_09A6C180_lobby_task(Unk09A0FDC4 *);
 
@@ -78,11 +78,11 @@ static inline u8 busy(void) {
 }
 
 void func_09A76AB8_lobby_task(Unk09A0FDC4 *arg0) {
-    char *o;
+    UnkObj_A *o;
     char *q;
     f32 sp4C;
 
-    o = (char *)func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
+    o = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     switch (arg0->unk1C) {
     case 0:
         func_08882C24(D_08A62D8C, 0, 8, 0x37);
@@ -116,19 +116,19 @@ void func_09A76AB8_lobby_task(Unk09A0FDC4 *arg0) {
             return;
         }
         func_09ABD3B8_lobby_task((UnkObj_A *)q, 0, 0x81);
-        *(f32 *)(o + 0x200) = 15175.0f;
-        *(f32 *)(o + 0x204) = -17.0f;
-        *(f32 *)(o + 0x208) = 2214.0f;
-        *(Vec *)(o + 0x210) = *(Vec *)(o + 0x200);
-        *(s32 *)(o + 0x1F4) = *(u16 *)(o + 0x320) = 0x471C;
-        *(s32 *)(o + 0x2F4) = 0;
+        *(f32 *)&o->unk200 = 15175.0f;
+        o->unk200.y = -17.0f;
+        o->unk200.z = 2214.0f;
+        o->unk210 = o->unk200;
+        o->unk1F4 = o->unk320 = 0x471C;
+        o->unk2F4 = 0;
         D_09CFBBF0->unk8 = 0;
         Vec sp20 = {15330.0f, -10.0f, 2568.0f, 0.0f};
         Vec sp10 = {15101.0f, 260.0f, 2039.0f, 0.0f};
         sp4C = 0.95993108f;
         func_088134E8(D_089CBBE4, (f32 *)&sp20, (f32 *)&sp10, &sp4C, 0);
         func_09AB5078_lobby_task(o);
-        *(s32 *)(o + 0x2F4) = 0;
+        o->unk2F4 = 0;
         arg0->unk1C += 1;
         break;
     }

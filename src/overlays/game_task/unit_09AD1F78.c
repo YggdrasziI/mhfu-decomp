@@ -38,7 +38,7 @@ static inline void dist3(Vec *b, Vec *a, f32 *pr) {
     }
 }
 
-s32 func_09AD1F78_game_task(char *o, s16 bone, Vec3 *out) {
+s32 func_09AD1F78_game_task(UnkObj_A *o, s16 bone, Vec3 *out) {
     f32 best;
     f32 none;
     s32 i;
@@ -56,9 +56,9 @@ s32 func_09AD1F78_game_task(char *o, s16 bone, Vec3 *out) {
         if (e == 0) {
             continue;
         }
-        func_08865F24((UnkObj_A *)o, &v, bone);
+        func_08865F24(o, &v, bone);
         dist3(e, &v, &d);
-        if (!(d > *(f32 *)(*(char **)(o + 0x644) + 0x18))) {
+        if (!(d > *(f32 *)(*(char **)((char *)o + 0x644) + 0x18))) {
             if (none == best) {
                 best = d;
                 out->x = e->x;

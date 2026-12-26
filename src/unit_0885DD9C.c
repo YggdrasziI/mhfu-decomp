@@ -5,6 +5,7 @@
  */
 #include "unk_empty.h"
 #include "unk_game.h"
+#include "unk_equip.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -22,7 +23,7 @@ extern E40 D_0896F850[];
 extern E40 D_08973838[];
 extern Unk089CC438 *D_089CC438;
 
-s32 func_0885DD9C(Unk08A62C54 *arg0, u8 *arg1) {
+s32 func_0885DD9C(Unk08A62C54 *arg0, Unk089CC438_4C0 *arg1) {
     Unk089CC438_4A0 *p = &D_089CC438->unk4A0;
     u8 mask = 0;
 
@@ -36,29 +37,29 @@ s32 func_0885DD9C(Unk08A62C54 *arg0, u8 *arg1) {
     } else {
         mask |= 4;
     }
-    switch (arg1[1]) {
+    switch (arg1->unk1) {
     case 1:
-        if ((mask & D_08963258[*(u16 *)(arg1 + 2)].unk0) != mask) {
+        if ((mask & D_08963258[arg1->unk2].unk0) != mask) {
             return 0;
         }
         break;
     case 2:
-        if ((mask & D_08967678[*(u16 *)(arg1 + 2)].unk0) != mask) {
+        if ((mask & D_08967678[arg1->unk2].unk0) != mask) {
             return 0;
         }
         break;
     case 4:
-        if ((mask & D_0896F850[*(u16 *)(arg1 + 2)].unk0) != mask) {
+        if ((mask & D_0896F850[arg1->unk2].unk0) != mask) {
             return 0;
         }
         break;
     case 3:
-        if ((mask & D_0896B818[*(u16 *)(arg1 + 2)].unk0) != mask) {
+        if ((mask & D_0896B818[arg1->unk2].unk0) != mask) {
             return 0;
         }
         break;
     case 0:
-        if ((mask & D_08973838[*(u16 *)(arg1 + 2)].unk0) != mask) {
+        if ((mask & D_08973838[arg1->unk2].unk0) != mask) {
             return 0;
         }
         break;

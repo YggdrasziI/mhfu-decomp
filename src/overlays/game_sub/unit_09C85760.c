@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_mtx.h"
+#include "unk_nodes.h"
 
 /* unit_09C85760: overlay game_sub.ovl (ULES01213)
  *
@@ -42,25 +43,25 @@ static inline void vec_add(Vec *a, Vec *dst, Vec *b) {
     }
 }
 
-void func_09C85760_game_sub(char *o) {
+void func_09C85760_game_sub(Unk09D19760_19030_0 *o) {
     Vec v;
     Mtx *m;
-    void *a;
+    UnkObj_A *a;
     u8 k;
 
-    a = *(void **)(o + 0xC);
-    k = *(u8 *)((char *)a + 0x1E8);
+    a = o->unkC;
+    k = a->unk1E8;
     if (k == 0x35 || k == 0x59) {
-        m = func_08865F68((UnkObj_A *)a, 1);
+        m = func_08865F68(a, 1);
         v.y = 180.0f;
         v.x = 0.0f;
         v.z = 330.0f;
     } else {
-        m = func_08865F68((UnkObj_A *)a, 0x25);
+        m = func_08865F68(a, 0x25);
         v.y = -60.0f;
         v.x = 0.0f;
         v.z = 140.0f;
     }
     vec_xform(&v, m, &v);
-    vec_add(&m->r[3], (Vec *)(o + 0x10), &v);
+    vec_add(&m->r[3], &o->unk10, &v);
 }

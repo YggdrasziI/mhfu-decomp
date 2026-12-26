@@ -27,7 +27,7 @@ extern void func_09A63B88_lobby_task(Unk09B22D70_DAE0 *);
 extern void func_09A63B28_lobby_task(Unk09B22D70_DAE0 *);
 
 void func_09A639F0_lobby_task(Unk09B22D70_DAE0 *arg0) {
-    char *obj = (char *)arg0;
+    Unk09B22D70_DAE0 *obj = arg0;
     Unk088CE05C *pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
     s32 w = *(s32 *)((char *)pl + 0x2F4);
 
@@ -39,14 +39,14 @@ void func_09A639F0_lobby_task(Unk09B22D70_DAE0 *arg0) {
     case 1:
         if (func_09A9F0C0_lobby_task(D_09B22D70_lobby_task, 0) == 0) {
             *(s8 *)obj += 1;
-            *(s8 *)(obj + 1) = 0;
+            obj->unk1 = 0;
         }
         break;
     case 2:
-        switch (func_09A64290_lobby_task((Unk09B22D70_DAE0 *)obj)) {
+        switch (func_09A64290_lobby_task(obj)) {
         case 0:
         case 3:
-            func_09A63B88_lobby_task((Unk09B22D70_DAE0 *)obj);
+            func_09A63B88_lobby_task(obj);
             *(s8 *)obj += 1;
             break;
         }
@@ -58,7 +58,7 @@ void func_09A639F0_lobby_task(Unk09B22D70_DAE0 *arg0) {
         break;
     case 4:
         func_088D893C((char *)pl, w);
-        func_09A63B28_lobby_task((Unk09B22D70_DAE0 *)obj);
+        func_09A63B28_lobby_task(obj);
         break;
     }
 }

@@ -53,7 +53,7 @@ extern s32 func_08857558(Unk089CC438 *, u16);
 extern s32 func_0885B7D0(Unk08A62C50 *, s32, s32);
 extern s16 func_088569F8(Unk089CC438 *, s32);
 extern void func_08829EEC(Unk089CBBEC *, s32);
-extern s16 func_0885B82C(Unk08A62C50 *, char *, char *, s32, s32, s32);
+extern s16 func_0885B82C(Unk08A62C50 *, char *, UnkObj_A *, s32, s32, s32);
 extern void func_08826688(Unk089CBBEC *);
 extern void func_0885C0F0(Unk08A62C50 *, u8 *);
 extern s16 func_08831FF8(Unk089CBBEC *, UnkObj_A *, s32, s32, u8, s16);
@@ -64,7 +64,7 @@ extern char *func_0885B5B8(Unk08A62C50 *, s32, s32, s32, s32, s32);
 
 u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
 {
-    char *work = *(char **)&arg0->unk530;
+    UnkObj_A *work = *(UnkObj_A **)&arg0->unk530;
     Pair *tbl = func_08856884(D_089CC438, 0);
     u16 ret = pad;
     u16 p;
@@ -301,13 +301,13 @@ u16 func_0881DB5C(Unk089CBBEC *arg0, s32 pad)
         arg0->unk5FC = arg0->unk5B6 + 0x18;
         arg0->unk5B8 += 1;
     case 4:
-        r = func_08831FF8(arg0, (UnkObj_A *)work, *(u16 *)&arg0->unk5B6, -1, 0, arg0->unk5E5);
+        r = func_08831FF8(arg0, work, *(u16 *)&arg0->unk5B6, -1, 0, arg0->unk5E5);
         switch (r) {
         case 0:
         case 1:
             if (!(arg0->unk528 & 0x80)) {
                 if (arg0->unk5B6 != 0x9B) {
-                    if (*(u16 *)(work + 0x1E6) == D_089CC438->unk28) {
+                    if (work->unk1E6 == D_089CC438->unk28) {
                         func_088860A0(D_08A62D90, arg0->unk5B6);
                     }
                 } else {

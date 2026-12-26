@@ -2,6 +2,7 @@
 #include "unk_empty.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_equip.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -24,14 +25,14 @@ typedef struct State {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C54 *D_08A62C54;
 
-extern char *func_0885CA50(Unk08A62C54 *, char *);
+extern char *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 
-s32 func_08837CA4(Unk089CBBEC *arg0, char *arg1) {
+s32 func_08837CA4(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1) {
     State *s;
     char *r;
     u8 m;
 
-    if ((unsigned int)(*(u8 *)(arg1 + 1) - 5) < 2) {
+    if ((unsigned int)(arg1->unk1 - 5) < 2) {
         return 1;
     }
     s = (State *)&D_089CC438->unk4A0;

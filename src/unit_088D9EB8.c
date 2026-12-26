@@ -10,6 +10,7 @@
  * Optimized for speed (loop of five unrolled).
  */
 #include "unk_game.h"
+#include "unk_objects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -18,17 +19,17 @@ typedef int s32;
 
 extern Unk089CC438 *D_089CC438;
 
-void func_088D9EB8(char *arg0, s16 arg1, float arg2) {
+void func_088D9EB8(UnkObj_A *arg0, s16 arg1, float arg2) {
     if (arg1 == 0x10) {
-        *(float *)(arg0 + 0x39C) += arg2;
+        arg0->unk39C += arg2;
     } else if (arg1 == 0x11) {
-        *(float *)(arg0 + 0x3A0) += arg2;
+        arg0->unk3A0 += arg2;
     } else if (arg1 == 0x12) {
-        *(float *)(arg0 + 0x3A4) += arg2;
+        arg0->unk3A4 += arg2;
     } else if (arg1 == 0x13) {
-        *(float *)(arg0 + 0x3AC) += arg2;
+        arg0->unk3AC += arg2;
     } else if (arg1 == 0x14) {
-        *(float *)(arg0 + 0x3A8) += arg2;
+        arg0->unk3A8 += arg2;
     }
 }
 

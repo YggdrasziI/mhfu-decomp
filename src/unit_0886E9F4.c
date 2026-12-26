@@ -88,7 +88,7 @@ static inline s32 get_entry(Unk09C121B0 *base, s32 i) {
     return *(s32 *)(i * 4 + (char *)base + 0x1220);
 }
 
-s16 func_0886E9F4(Unk08A62C7C *arg0, char *arg1, s16 pc) {
+s16 func_0886E9F4(Unk08A62C7C *arg0, UnkObj_A *arg1, s16 pc) {
     char buf[0x80];
     Msg msg;
     Cmd *cmd;
@@ -226,7 +226,7 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, char *arg1, s16 pc) {
                 pc = arg0->unk1E;
                 break;
             }
-            if (*(u16 *)(arg1 + 0x29A) != cmd->arg) {
+            if (arg1->unk29A != cmd->arg) {
                 break;
             }
             pc++;
@@ -268,7 +268,7 @@ s16 func_0886E9F4(Unk08A62C7C *arg0, char *arg1, s16 pc) {
             arg0->unk1 = 0;
             break;
         case 0x18:
-            if ((u8)func_08865CB8((UnkObj_A *)arg1, 4, 0) == 0) {
+            if ((u8)func_08865CB8(arg1, 4, 0) == 0) {
                 break;
             }
             pc++;

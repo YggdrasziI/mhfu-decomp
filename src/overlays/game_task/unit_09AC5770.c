@@ -4,11 +4,13 @@
  */
 
 /* func_09AC5770_game_task (game_task.ovl, ULES01213) */
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 
-s32 func_09AC5770_game_task(char *p) {
-    switch (*(u8 *)(p + 0x1E8)) {
+s32 func_09AC5770_game_task(UnkObj_A *p) {
+    switch (p->unk1E8) {
     case 0x3B:
     case 0x36:
     case 0x3C:

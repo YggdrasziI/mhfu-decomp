@@ -7,11 +7,13 @@
 
 #pragma optimize_for_size off
 
+#include "unk_objects.h"
+
 typedef int s32;
 typedef unsigned int u32;
 
-char *func_08865254(char *arg0, u32 arg1) {
-    char *base = *(char **)(arg0 + 0x1AC);
+char *func_08865254(UnkObj_A *arg0, u32 arg1) {
+    char *base = *(char **)((char *)arg0 + 0x1AC);
     u32 group;
     u32 id;
     u32 *entry;

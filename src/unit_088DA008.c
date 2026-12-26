@@ -3,37 +3,39 @@
  * Bounds (hypothesis): 1 small function between code still in assembly.
  */
 
+#include "unk_objects.h"
+
 typedef float f32;
 
-void func_088DA008(char *arg0) {
-    if (*(f32 *)(arg0 + 0x39C) < -100.0f) {
-        *(f32 *)(arg0 + 0x39C) = -100.0f;
+void func_088DA008(UnkObj_A *arg0) {
+    if (arg0->unk39C < -100.0f) {
+        arg0->unk39C = -100.0f;
     }
-    if (*(f32 *)(arg0 + 0x3A0) < -100.0f) {
-        *(f32 *)(arg0 + 0x3A0) = -100.0f;
+    if (arg0->unk3A0 < -100.0f) {
+        arg0->unk3A0 = -100.0f;
     }
-    if (*(f32 *)(arg0 + 0x3A4) < -100.0f) {
-        *(f32 *)(arg0 + 0x3A4) = -100.0f;
+    if (arg0->unk3A4 < -100.0f) {
+        arg0->unk3A4 = -100.0f;
     }
-    if (*(f32 *)(arg0 + 0x3A8) < -100.0f) {
-        *(f32 *)(arg0 + 0x3A8) = -100.0f;
+    if (arg0->unk3A8 < -100.0f) {
+        arg0->unk3A8 = -100.0f;
     }
-    if (*(f32 *)(arg0 + 0x3AC) < -100.0f) {
-        *(f32 *)(arg0 + 0x3AC) = -100.0f;
+    if (arg0->unk3AC < -100.0f) {
+        arg0->unk3AC = -100.0f;
     }
-    if (*(f32 *)(arg0 + 0x39C) > 100.0f) {
-        *(f32 *)(arg0 + 0x39C) = 100.0f;
+    if (arg0->unk39C > 100.0f) {
+        arg0->unk39C = 100.0f;
     }
-    if (*(f32 *)(arg0 + 0x3A0) > 100.0f) {
-        *(f32 *)(arg0 + 0x3A0) = 100.0f;
+    if (arg0->unk3A0 > 100.0f) {
+        arg0->unk3A0 = 100.0f;
     }
-    if (*(f32 *)(arg0 + 0x3A4) > 100.0f) {
-        *(f32 *)(arg0 + 0x3A4) = 100.0f;
+    if (arg0->unk3A4 > 100.0f) {
+        arg0->unk3A4 = 100.0f;
     }
-    if (*(f32 *)(arg0 + 0x3A8) > 100.0f) {
-        *(f32 *)(arg0 + 0x3A8) = 100.0f;
+    if (arg0->unk3A8 > 100.0f) {
+        arg0->unk3A8 = 100.0f;
     }
-    if (*(f32 *)(arg0 + 0x3AC) > 100.0f) {
-        *(f32 *)(arg0 + 0x3AC) = 100.0f;
+    if (arg0->unk3AC > 100.0f) {
+        arg0->unk3AC = 100.0f;
     }
 }

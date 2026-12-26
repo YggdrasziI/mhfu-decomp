@@ -22,10 +22,10 @@ typedef float f32;
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern void func_09C97CE8_game_sub(char *);
+extern void func_09C97CE8_game_sub(UnkObj_A *);
 extern Unk089BDF30 *func_09C2F330_game_sub(Unk09D19760 *);
 
-void func_09C97020_game_sub(char *owner, u8 kind) {
+void func_09C97020_game_sub(UnkObj_A *owner, u8 kind) {
     Unk089BDF30 *o;
     Unk09D19760 *w;
 
@@ -34,8 +34,8 @@ void func_09C97020_game_sub(char *owner, u8 kind) {
         o = func_09C2F330_game_sub(D_09D19760_game_sub);
         if (o != 0) {
             o->func_09C56ED8_game_sub();
-            o->unkC = (UnkObj_A *)owner;
-            o->unk40 = *(u16 *)(owner + 0x1E6);
+            o->unkC = owner;
+            o->unk40 = owner->unk1E6;
             o->unk24 = kind;
             o->unk10.x = 0.0f;
             o->unk10.y = 30.0f;

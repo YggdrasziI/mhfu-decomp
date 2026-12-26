@@ -32,19 +32,19 @@ s32 func_088623DC(UnkObj_A_50 *arg0, void *arg1, void *arg2, s32 arg3) {
     s32 i;
     s32 j;
     UnkObj_A_50_0_20 *e;
-    char *p;
+    UnkObj_A_50_0 *p;
     char *dst;
     char *src;
 
     p = arg2;
-    arg0->unk0 = (UnkObj_A_50_0 *)p;
+    arg0->unk0 = p;
     arg0->unk4 = arg3;
-    vec_set((char *)arg0->unk10, *(f32 *)(p + 0x10), *(f32 *)(p + 0x14),
-            *(f32 *)(p + 0x18), 0.0f);
+    vec_set((char *)arg0->unk10, p->unk10[0], p->unk10[1],
+            p->unk10[2], 0.0f);
     dst = arg1;
     arg0->unk8 = (UnkObj_A_50_8 *)dst;
-    src = p + ((UnkObj_A_50_0 *)p)->unk30;
-    for (i = 0; i < func_088627AC((UnkObj_A_50_0 *)p); i++) {
+    src = (char *)p + (p)->unk30;
+    for (i = 0; i < func_088627AC(p); i++) {
         *(s32 *)((UnkObj_A_50_8 *)dst)->unk0 = *(s32 *)((UnkObj_A_50_8 *)src)->unk0;
         *(s32 *)((UnkObj_A_50_8 *)dst)->unk4 = *(s32 *)((UnkObj_A_50_8 *)src)->unk4;
         ((UnkObj_A_50_8 *)dst)->unk8 = ((UnkObj_A_50_8 *)src)->unk8;
@@ -52,8 +52,8 @@ s32 func_088623DC(UnkObj_A_50 *arg0, void *arg1, void *arg2, s32 arg3) {
         src += 0x10;
     }
     arg0->unkC = (UnkObj_A_50_C *)dst;
-    e = func_0886272C((UnkObj_A_50_0 *)p, 0);
-    for (j = 0; j < *(u16 *)(p + 0x1C); j++) {
+    e = func_0886272C(p, 0);
+    for (j = 0; j < p->unk1C; j++) {
         ((UnkObj_A_50_C *)dst)->unk0 = e->unk8;
         ((UnkObj_A_50_C *)dst)->unk4 = e->unkC;
         dst += 8;

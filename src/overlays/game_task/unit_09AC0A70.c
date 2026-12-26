@@ -10,13 +10,13 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-extern u8 *func_09AB7628_game_task(char *, u8 *, s32, s32);
-extern u8 *func_09AB7758_game_task(char *, u8 *);
-extern u8 *func_09AB8938_game_task(char *, u8 *, s32);
+extern u8 *func_09AB7628_game_task(Unk09AC46B0 *, u8 *, s32, s32);
+extern u8 *func_09AB7758_game_task(Unk09AC46B0 *, u8 *);
+extern u8 *func_09AB8938_game_task(Unk09AC46B0 *, u8 *, s32);
 extern void func_09AB9070_game_task(UnkObj_A *, Vec *);
 extern u16 func_09AC8AF0_game_task(UnkObj_A *, Vec *, Vec *);
 
-u8 *func_09AC0A70_game_task(char *self, u8 *p) {
+u8 *func_09AC0A70_game_task(Unk09AC46B0 *self, u8 *p) {
     s8 a;
     u16 lim;
     s32 hit;
@@ -24,12 +24,12 @@ u8 *func_09AC0A70_game_task(char *self, u8 *p) {
 
     switch (*p++) {
     case 0:
-        func_09AB9070_game_task((UnkObj_A *)self, (Vec *)(self + 0x5D0));
+        func_09AB9070_game_task((UnkObj_A *)self, &self->unk5D0);
         a = *p++;
         lim = (u16)(s32)(0.5f + 65536.0f * (f32)a / 360.0f);
         hit = 0;
-        d = func_09AC8AF0_game_task((UnkObj_A *)self, (Vec *)(self + 0x200), (Vec *)(self + 0x5D0)) -
-            *(s32 *)(self + 0x1F4);
+        d = func_09AC8AF0_game_task((UnkObj_A *)self, &self->unk200, &self->unk5D0) -
+            self->unk1F4;
         if (d > 0x8000) {
             d = 0x10000 - d;
         }

@@ -8,6 +8,7 @@
  */
 #include "unk_empty.h"
 #include "unk_ui.h"
+#include "unk_equip.h"
 
 typedef int s32;
 typedef unsigned char u8;
@@ -19,16 +20,16 @@ extern Unk08A62C54 *D_08A62C54;
 
 extern u8 func_0885CD18(Unk08A62C54 *arg0, u8 arg1, u16 arg2);
 extern u8 func_0885CE1C(Unk08A62C54 *arg0, u8 arg1);
-extern char *func_0885CA50(Unk08A62C54 *, char *);
+extern char *func_0885CA50(Unk08A62C54 *, Unk089CC438_4C0 *);
 extern s32 func_088D7DE8(char *arg0);
 
-bool func_0882822C(Unk089CBBEC *arg0, char *arg1, u8 arg2, u8 *arg3) {
+bool func_0882822C(Unk089CBBEC *arg0, Unk089CC438_4C0 *arg1, u8 arg2, u8 *arg3) {
     u8 a;
     u8 b;
     s32 i;
     s32 f;
 
-    a = func_0885CD18(D_08A62C54, *(u8 *)(arg1 + 1), *(u16 *)(arg1 + 2));
+    a = func_0885CD18(D_08A62C54, arg1->unk1, arg1->unk2);
     b = func_0885CE1C(D_08A62C54, a);
     switch (arg2) {
     case 0:

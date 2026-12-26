@@ -5,6 +5,7 @@
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef short s16;
@@ -25,11 +26,11 @@ extern u8 func_088307BC(Unk089CBBEC *, char *);
 
 
 
-void func_09A91E80_game_task(char *arg0) {
+void func_09A91E80_game_task(UnkObj_A *arg0) {
     s8 r;
 
     r = func_0886B064(D_08A62C7C);
-    func_08830728(D_089CBBEC, 3, 0, *(s16 *)(arg0 + 0x1E6));
+    func_08830728(D_089CBBEC, 3, 0, *(s16 *)&arg0->unk1E6);
     if (r < 2) {
         func_0886D28C(D_08A62C7C);
     }

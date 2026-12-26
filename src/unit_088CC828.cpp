@@ -18,6 +18,7 @@
 #include "unk_quest.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_parts.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -342,18 +343,18 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return base_id(id);
 }
 
-s32 func_088CD2D4(char *arg0, char *arg1) {
+s32 func_088CD2D4(char *arg0, Unk09A4F06C_4 *arg1) {
     u16 id;
 
     if ((u8) func_0884FA5C(D_089CC438, 0) == 1) {
         return -1;
     }
-    if ((u8) func_0884FB38(D_089CC438, (*(Rec **)(arg1 + 0x1C))->unk0) == 1) {
+    if ((u8) func_0884FB38(D_089CC438, (arg1->unk1C)->unk0) == 1) {
         *(s32 *)arg1 = 0;
         return -1;
     }
     id = cur_id(D_089CC438);
-    if (id != (*(Rec **)(arg1 + 0x1C))->unk2) {
+    if (id != (arg1->unk1C)->unk2) {
         return 0;
     }
     return 1;

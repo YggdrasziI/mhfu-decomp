@@ -5,6 +5,7 @@
 #include "unk_lobby.h"
 #include "unk_ui.h"
 #include "unk_game.h"
+#include "unk_objects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -75,7 +76,7 @@ extern void func_08890DE8(Unk08A631A8 *, u8, u8);
 extern char *func_0885151C(Unk089CC438 *, u16);
 extern void func_08891474(Unk08A631A8 *, s16, s16, char *, ...);
 
-void func_09A98288_lobby_task(Unk09B22D70 *p, char *a1) {
+void func_09A98288_lobby_task(Unk09B22D70 *p, UnkObj_A *a1) {
     Box box;
     Unk089CBBEC *g;
     u8 *rec;
@@ -110,7 +111,7 @@ void func_09A98288_lobby_task(Unk09B22D70 *p, char *a1) {
         total = p->unk12DA4[0].unk2 + p->unk12DA4[0].unk4;
         if (total > 0) {
             n = 1;
-            if (total >= D_089CC438->unk4A0.unk69254.unk8[*(u16 *)(a1 + 0x1E6)].unk12.unk0[1]) {
+            if (total >= D_089CC438->unk4A0.unk69254.unk8[a1->unk1E6].unk12.unk0[1]) {
                 color = 0x80808080;
             }
         }

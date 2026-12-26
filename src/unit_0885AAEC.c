@@ -24,7 +24,7 @@ extern void func_08852C20(Unk089CC438 *, s32);
 extern void func_088572E8(Unk089CC438 *);
 extern void func_088689F4(Unk08A62C60 *);
 extern void *func_08859B44(void *, s32, s32);
-extern char *func_08897290(s32, void *);
+extern Unk08A8B1E8_0 *func_08897290(s32, void *);
 extern s32 __ptmf_test(f32 *);
 
 extern Unk08A631A0 *D_08A631A0;
@@ -46,7 +46,7 @@ void func_0885AAEC(char *arg0) {
     F3 w;
     F3 v;
     Unk08A8B1E8 *g;
-    char *p;
+    Unk08A8B1E8_0 *p;
     void *mem;
 
     sceRtcGetCurrentClockLocalTime(&t);
@@ -64,18 +64,18 @@ void func_0885AAEC(char *arg0) {
             v.b = D_0899D178;
             v.c = D_0899D17C;
             if (__ptmf_test((f32 *)&v) != 0) {
-                *(F3 *)(p + 0x4) = v;
+                *(F3 *)((char *)p + 0x4) = v;
             }
-            D_089CC01C = (Unk089CC01C *)((char *)((s32)(p + 0x1C) - 0x1C));
+            D_089CC01C = (Unk089CC01C *)((char *)((s32)((char *)p + 0x1C) - 0x1C));
             *(char **)p = &D_089BAA94;
         }
-        g->unk0[2] = (Unk08A8B1E8_0 *)p;
+        g->unk0[2] = p;
         if (p != 0) {
-            p[0x10] = 2;
+            p->unk10 = 2;
             g->unk0[2]->unk14 = 12;
-            p = (char *)g->unk0[2];
-            p[0x11] = 2;
-            p[0x12] = 0;
+            p = g->unk0[2];
+            *(signed char *)&p->unk11 = 2;
+            *(signed char *)&p->unk12 = 0;
         }
     }
     *(s32 *)(arg0 + 0x1C) = 0;

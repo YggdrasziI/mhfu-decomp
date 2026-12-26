@@ -5,12 +5,14 @@
 
 /* func_09ABDA28_game_task (game_task.ovl, ULES01213) */
 #pragma optimize_for_size off
+#include "unk_objects.h"
+
 typedef unsigned char u8;
 
-char *func_09ABDA28_game_task(char *self, u8 i) {
+char *func_09ABDA28_game_task(UnkObj_A *self, u8 i) {
     char **tbl;
 
-    tbl = *(char ***)(*(char **)(self + 0x4C8) + 0x8);
+    tbl = *(char ***)(*(char **)((char *)self + 0x4C8) + 0x8);
     if (tbl == 0) {
         return 0;
     }

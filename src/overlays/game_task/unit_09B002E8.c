@@ -149,7 +149,7 @@ static inline f32 vec_yaw(Vec *v) {
     return atan2_vfpu(-v->z, v->x);
 }
 
-void func_09B002E8_game_task(char *p) {
+void func_09B002E8_game_task(Unk09AC46B0 *p) {
     Vec d;
     u16 a;
     f32 sz;
@@ -157,31 +157,31 @@ void func_09B002E8_game_task(char *p) {
 
     switch (((u8 *)p)[0x1D5]) {
     case 0:
-        p[0x1D5] = ((u8 *)p)[0x1D5] + 1;
-        *(s32 *)(p + 0x414) = (*(u16 *)(p + 0x322) & 3) * 30 + 210;
-        if (*(u16 *)(p + 0x324) != 0x3F3) {
+        *(signed char *)&p->unk1D5 = ((u8 *)p)[0x1D5] + 1;
+        p->unk414 = (p->unk322 & 3) * 30 + 210;
+        if (p->unk324 != 0x3F3) {
             func_09AC5228_game_task((UnkObj_A *)p, 0xB, 0, 0);
         }
-        sz = *(f32 *)(p + 0x5D8);
-        sx = *(f32 *)(p + 0x5D0);
-        d.x = *(f32 *)(p + 0x200) - sx;
+        sz = p->unk5D0.z;
+        sx = *(f32 *)&p->unk5D0;
+        d.x = *(f32 *)&p->unk200 - sx;
         d.y = 0.0f;
-        d.z = *(f32 *)(p + 0x208) - sz;
+        d.z = p->unk200.z - sz;
         d.w = 0.0f;
         a = (u16)(s32)(0.5f + 65536.0f * vec_yaw(&d) / 6.2831855f) + 0x4000;
-        if ((u16)(a - *(s32 *)(p + 0x1F4)) < 0x8001u) {
-            p[0x1D7] = 0;
+        if ((u16)(a - p->unk1F4) < 0x8001u) {
+            *(signed char *)&p->unk1D7 = 0;
         } else {
-            p[0x1D7] = 1;
+            *(signed char *)&p->unk1D7 = 1;
         }
         break;
     case 1:
-        if (p[0xBE] == 0) {
-            if (--*(s32 *)(p + 0x414) <= 0) {
-                func_09B049F0_game_task((Unk09AC46B0 *)p);
+        if (p->unk80.unk10[0].unk2E == 0) {
+            if (--p->unk414 <= 0) {
+                func_09B049F0_game_task(p);
             } else {
-                *(s32 *)(p + 0x1F4) += ((u8 *)p)[0x1D7] ? 0x40 : -0x40;
-                *(s32 *)(p + 0x1F4) = *(u16 *)(p + 0x1F4);
+                p->unk1F4 += ((u8 *)p)[0x1D7] ? 0x40 : -0x40;
+                p->unk1F4 = *(u16 *)&p->unk1F4;
             }
         }
         break;
