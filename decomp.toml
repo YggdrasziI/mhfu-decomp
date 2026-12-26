@@ -1831,8 +1831,8 @@ member_symbols = "config/ULES01213/member_symbols.txt"
 # library is built for speed (`-O4,p`) and finds <stddef.h>... in include/libc
 # (`-gccinc` puts the -I paths on the system list); notes/PROVENANCE.md.
 [compiler.dir_flags]
-"src/jpeg-6b" = "-O4,p -gccinc -Iinclude/libc"
-"src/zlib-1.1.4" = "-O4,p -gccinc -Iinclude/libc -DDEBUG -DMY_ZCALLOC"
+"src/jpeg-6b" = "-O4,p"
+"src/zlib-1.1.4" = "-O4,p -DDEBUG -DMY_ZCALLOC"
 
 # The C library and graphics code at the start and end of BOOT.BIN were not built by
 # Metrowerks (notes/SPLITS.md, "Compiler of the outer regions"): their sources in
@@ -1954,7 +1954,7 @@ auto_units = ["asm/"]
 # tools/common/try_unit.py: one source compiled outside the build and scored
 # against the assembly piece that holds the function
 [try]
-compile = "{python} tools/psp/compile.py tools/binutils/mips-ps2-decompals-objcopy{exe} {obj} {cc} -c {flags} -Iinclude -Isrc -o {obj} {src}"
+compile = "{python} tools/psp/compile.py tools/binutils/mips-ps2-decompals-objcopy{exe} {obj} {cc} -c {flags} -gccinc -Iinclude -Iinclude/libc -Isrc -o {obj} {src}"
 target = "build/{version}/asm/{version}/boot/{piece}.s.o"
 
 # tools/psp/batch_units.py: the Metrowerks regions of .text (notes/SPLITS.md):

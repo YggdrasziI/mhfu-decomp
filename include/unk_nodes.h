@@ -1,6 +1,8 @@
 #ifndef UNK_NODES_H
 #define UNK_NODES_H
 
+#include <stddef.h>
+
 #include "unk_model.h"
 #include "unk_vec.h"
 
@@ -53,7 +55,7 @@ typedef struct Unk09C18FD0_502C {
 #ifdef __cplusplus
     Unk09C18FD0_502C(); /* func_09B67078 */
     /* func_09B67110 */ virtual ~Unk09C18FD0_502C();
-    static void *operator new(unsigned int, void *); /* func_09B67158 */
+    static void *operator new(size_t, void *); /* func_09B67158 */
     static void operator delete(void *); /* func_09B67160 */
     virtual void vfunc_0C();
     virtual void vfunc_10(struct Unk09C18FD0_50A0 *);
@@ -215,7 +217,7 @@ typedef struct Unk09D19760_19030_0 {
 #ifdef __cplusplus
     Unk09D19760_19030_0(); /* func_09C56E00 */
     /* func_09C56E20 */ virtual ~Unk09D19760_19030_0();
-    static void *operator new(unsigned int, void *); /* func_09C56EC8 */
+    static void *operator new(size_t, void *); /* func_09C56EC8 */
     static void operator delete(void *); /* func_09C56ED0 */
     virtual void vfunc_0C();
     virtual void vfunc_10(struct Unk09D19760_19BC0 *);

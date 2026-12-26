@@ -6,6 +6,6 @@
 
 #pragma exceptions off
 
-void *UnkObj_A::operator new(unsigned int, void *p) {
+void *UnkObj_A::operator new(size_t, void *p) {
     return p;
 }

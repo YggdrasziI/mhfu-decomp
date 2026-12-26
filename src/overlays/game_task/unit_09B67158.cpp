@@ -6,6 +6,6 @@
 
 #pragma exceptions off
 
-void *Unk09C18FD0_502C::operator new(unsigned int, void *p) {
+void *Unk09C18FD0_502C::operator new(size_t, void *p) {
     return p;
 }

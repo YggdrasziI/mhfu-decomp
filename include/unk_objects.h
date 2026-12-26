@@ -1,6 +1,8 @@
 #ifndef UNK_OBJECTS_H
 #define UNK_OBJECTS_H
 
+#include <stddef.h>
+
 #include "unk_base.h"
 #include "unk_model.h"
 #include "unk_vec.h"
@@ -34,7 +36,7 @@ struct UnkObj_A : public Unk089BAB18 {
     UnkObj_A(); /* func_08864440 */
 #include "unk_obj_v.inc"
 #include "unk_obj_base.inc"
-    static void *operator new(unsigned int, void *); /* func_08864544 */
+    static void *operator new(size_t, void *); /* func_08864544 */
     static void operator delete(void *); /* func_0886454C */
     /* table +0x14 */ void func_08864634();
     /* table +0x18 */ void func_088646A4();

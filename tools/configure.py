@@ -62,7 +62,8 @@ WIBO_VERSION = "1.3.0"  # runs the Windows compiler on Linux and macOS
 # Metrowerks for PSP ([compiler] of decomp.toml, notes/COMPILER.md)
 COMPILER = project.CONFIG["compiler"]["name"]
 CC_EXE = project.CONFIG["compiler"]["exe"]
-CC_FLAGS = project.CONFIG["compiler"]["flags"] + " -Iinclude -Isrc"
+CC_FLAGS = project.CONFIG["compiler"]["flags"] + " -gccinc -Iinclude -Iinclude/libc -Isrc"
+# -gccinc puts the -I paths on the system list too: <stddef.h> is in include/libc
 # extra flags for the sources of a directory ([compiler.dir_flags] of decomp.toml)
 DIR_FLAGS = project.CONFIG["compiler"].get("dir_flags", {})
 # functions removed from the object of a source ([compiler.drop_functions])
