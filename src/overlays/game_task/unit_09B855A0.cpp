@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
 #pragma optimize_for_size off
 
@@ -11,40 +12,6 @@ typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
-
-struct Obj {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    virtual void vfunc_28();
-    virtual void vfunc_2C();
-    virtual void vfunc_30();
-    virtual void vfunc_34();
-    virtual void vfunc_38();
-    virtual void vfunc_3C();
-    virtual void vfunc_40();
-    virtual void vfunc_44(char *);
-    Obj *next;      /* 0x04 */
-    Obj *prev;      /* 0x08 */
-    u8 bC;
-    u8 kind;        /* 0x0D */
-    u8 bE;
-    u8 bF;
-    char *owner;    /* 0x10 */
-    u8 b14;
-    u8 b15;
-    char pad16[2];
-    u16 id;         /* 0x18 */
-    char pad1A[0x26];
-    Vec pos;        /* 0x40 */
-    char pad50[0x25];
-    u8 b75;
-};
 
 extern "C" {
 
@@ -70,40 +37,40 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void link(Unk09C18FD0 *m, Obj *o) {
+static inline void link(Unk09C18FD0 *m, Unk089BD548 *o) {
     if (m->unk502C == 0) {
-        m->unk502C = (Unk09C18FD0_502C *)o;
+        m->unk502C = o;
     } else {
-        o->next = (Obj *)m->unk502C;
-        o->prev = 0;
-        m->unk502C->unk8 = (Unk09C18FD0_502C *)o;
-        m->unk502C = (Unk09C18FD0_502C *)o;
+        o->unk4 = (Unk089BD548 *)m->unk502C;
+        o->unk8 = 0;
+        m->unk502C->unk8 = o;
+        m->unk502C = o;
     }
-    m->unk5030 = (Unk09C18FD0_502C *)o;
+    m->unk5030 = o;
     m->unk5034++;
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
-void func_09B855A0_game_task(Obj *o, UnkObj_A *owner, s32 kind) {
+void Unk089BD548::func_09B855A0_game_task(UnkObj_A *owner, s32 kind) {
     Vec v;
 
-    o->bC = 0xC;
-    o->kind = kind;
+    this->unkC = 0xC;
+    this->unkD = kind;
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 80.0f;
     v.w = 0.0f;
     vec_rot_y(&v, ANG(owner->unk1F4));
-    o->pos.x = owner->unk200.x + v.x;
-    o->pos.y = owner->unk200.y + v.y;
-    o->pos.z = owner->unk200.z + v.z;
-    o->owner = (char *)owner;
-    o->b15 = owner->unk1E6;
-    o->id = owner->unk29A;
-    o->b75 = 1;
-    o->vfunc_44((char *)owner);
-    link(D_09C18FD0_game_task, o);
+    this->unk40.x = owner->unk200.x + v.x;
+    this->unk40.y = owner->unk200.y + v.y;
+    this->unk40.z = owner->unk200.z + v.z;
+    this->unk10 = owner;
+    this->unk15 = owner->unk1E6;
+    this->unk18 = owner->unk29A;
+    this->unk75 = 1;
+    this->vfunc_44(owner);
+    link(D_09C18FD0_game_task, this);
 }
 
 }

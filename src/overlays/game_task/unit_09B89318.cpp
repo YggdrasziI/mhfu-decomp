@@ -3,6 +3,7 @@
  */
 #include "unk_objects.h"
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
 #pragma optimize_for_size off
 
@@ -18,79 +19,7 @@ typedef struct V3 {
     f32 x, y, z;
 } V3;
 
-struct Obj;
-typedef void (Obj::*PMF)();
-
-typedef struct Part {
-    s32 w0;
-    s32 flags;      /* 0x04 */
-    char pad8[8];
-    s32 w10;        /* 0x10 */
-    char pad14[0xC];
-    Vec pos;        /* 0x20 */
-    struct Obj *self; /* 0x30 */
-    PMF draw;       /* 0x34 */
-} Part;
-
-typedef struct Obj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    struct Obj *next; /* 0x04 */
-    struct Obj *prev; /* 0x08 */
-    u8 bC;
-    u8 kind;        /* 0x0D */
-    u8 bE;
-    u8 bF;
-    char *owner;    /* 0x10 */
-    u8 b14;
-    u8 b15;
-    char pad16[2];
-    u16 id;         /* 0x18 */
-    char pad1A[3];
-    u8 b1D;
-    char pad1E[8];
-    u8 b26;
-    char pad27[0xD];
-    s32 w34;
-    s32 w38;
-    char pad3C[4];
-    Vec pos;        /* 0x40 */
-    Vec old;        /* 0x50 */
-    char pad60[6];
-    u16 h66;
-    char pad68[0xF];
-    u8 b77;
-    PMF step;       /* 0x78 */
-    Part *part;     /* 0x84 */
-    char pad88[2];
-    u8 b8A;
-    u8 state;       /* 0x8B */
-    char pad8C[4];
-    s32 rx;         /* 0x90 */
-    s32 ry;
-    s32 rz;
-    char pad9C[4];
-    Vec vel;        /* 0xA0 */
-    Vec acc;        /* 0xB0 */
-    char padC0[2];
-    s16 timer;      /* 0xC2 */
-    s16 hC4;
-    char padC6[0xA];
-    u16 hD0;
-    char padD2[0xE];
-    u8 bE0;
-} Obj;
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
@@ -103,16 +32,16 @@ extern u16 D_09C18FD8_game_task[];
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern u8 func_088D6A1C(UnkObj_A *, u8);
 
-static inline void link_obj(Unk09C18FD0 *l, Obj *o) {
+static inline void link_obj(Unk09C18FD0 *l, Unk089BD6A4 *o) {
     if (l->unk502C == 0) {
-        l->unk502C = (Unk09C18FD0_502C *)o;
+        l->unk502C = o;
     } else {
-        o->next = (Obj *)l->unk502C;
-        o->prev = 0;
-        l->unk502C->unk8 = (Unk09C18FD0_502C *)o;
-        l->unk502C = (Unk09C18FD0_502C *)o;
+        o->unk4 = (Unk089BD6A4 *)l->unk502C;
+        o->unk8 = 0;
+        l->unk502C->unk8 = o;
+        l->unk502C = o;
     }
-    l->unk5030 = (Unk09C18FD0_502C *)o;
+    l->unk5030 = o;
     l->unk5034++;
 }
 
@@ -162,59 +91,59 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 /* Degrees to 1/65536 turns, rounded. */
 #define DEG(a) ((u16)(s32)(0.5f + 65536.0f * (a) / 360.0f))
 
-static inline void set_step(Obj *o) {
-    PMF pm = &Obj::v12;
+static inline void set_step(Unk089BD6A4 *o) {
+    PMF pm = &Unk09C18FD0_502C::vfunc_38;
 
     if (pm) {
-        o->step = pm;
+        o->unk78 = pm;
     }
 }
 
-void func_09B89318_game_task(Obj *o, Unk09A652A0 *owner, u8 kind, s16 side) {
+void Unk089BD6A4::func_09B89318_game_task(Unk09A652A0 *owner, u8 kind, s16 side) {
     Vec v;
     V3 *p;
     V3 *e;
     u16 *a;
     s8 b;
 
-    o->bC = 0x16;
-    o->kind = kind;
-    o->b15 = owner->unk1E6;
-    o->bF = owner->unk1E9;
-    o->owner = (char *)owner;
-    o->id = owner->unk29A;
-    o->b8A = owner->unk322;
-    o->hD0 = (owner->unk322 & 0xFF00) >> 8;
-    o->state = 0;
-    o->timer = 0;
+    this->unkC = 0x16;
+    this->unkD = kind;
+    this->unk15 = owner->unk1E6;
+    this->unkF = owner->unk1E9;
+    this->unk10 = owner;
+    this->unk18 = owner->unk29A;
+    this->unk8A = owner->unk322;
+    this->unkD0 = (owner->unk322 & 0xFF00) >> 8;
+    this->unk8B = 0;
+    this->unkC2 = 0;
     switch (kind) {
     case 0:
-        o->pos.x = owner->unk200.x;
-        o->pos.y = owner->unk200.y;
-        o->pos.z = owner->unk200.z;
+        this->unk40.x = owner->unk200.x;
+        this->unk40.y = owner->unk200.y;
+        this->unk40.z = owner->unk200.z;
         b = owner->unk1149;
         if (b >= 0) {
-            o->rx = -DEG(0.01f * (45.0f * (f32)b));
+            this->unk90[0] = -DEG(0.01f * (45.0f * (f32)b));
         } else {
-            o->rx = -DEG(0.01f * (35.0f * (f32)b));
+            this->unk90[0] = -DEG(0.01f * (35.0f * (f32)b));
         }
-        o->ry = owner->unk1F4;
+        this->unk90[1] = owner->unk1F4;
         if (side == 0) {
             v.x = 36.2f;
         } else {
             v.x = -36.2f;
-            o->timer = -3;
+            this->unkC2 = -3;
         }
         v.y = 100.0f;
         v.z = 75.0f;
         v.w = 0.0f;
-        vec_rot_y(&v, RAD(o->ry));
-        o->pos.x += v.x;
-        o->pos.y += v.y;
-        o->pos.z += v.z;
+        vec_rot_y(&v, RAD(this->unk90[1]));
+        this->unk40.x += v.x;
+        this->unk40.y += v.y;
+        this->unk40.z += v.z;
         break;
     case 1:
-        switch (o->id) {
+        switch (this->unk18) {
         case 0xC:
             p = D_09C04F80_game_task;
             a = D_09C18FD8_game_task;
@@ -228,41 +157,41 @@ void func_09B89318_game_task(Obj *o, Unk09A652A0 *owner, u8 kind, s16 side) {
             a = D_09C04FD0_game_task;
             break;
         default:
-            set_step(o);
-            link_obj(D_09C18FD0_game_task, o);
+            set_step(this);
+            link_obj(D_09C18FD0_game_task, this);
             return;
         }
-        e = &p[o->b8A];
-        o->pos.x = e->x;
-        o->pos.y = e->y;
-        o->pos.z = e->z;
-        o->rx = 0xF05C;
-        o->ry = a[o->b8A];
+        e = &p[this->unk8A];
+        this->unk40.x = e->x;
+        this->unk40.y = e->y;
+        this->unk40.z = e->z;
+        this->unk90[0] = 0xF05C;
+        this->unk90[1] = a[this->unk8A];
         v.x = 0.0f;
         v.y = 50.0f;
         v.z = 255.0f;
-        vec_rot_x(&v, RAD(o->rx));
-        vec_rot_y(&v, RAD(o->ry));
-        o->pos.x += v.x;
-        o->pos.y += v.y;
-        o->pos.z += v.z;
+        vec_rot_x(&v, RAD(this->unk90[0]));
+        vec_rot_y(&v, RAD(this->unk90[1]));
+        this->unk40.x += v.x;
+        this->unk40.y += v.y;
+        this->unk40.z += v.z;
         break;
     case 7:
-        o->timer = -45;
+        this->unkC2 = -45;
         break;
     }
-    o->h66 = o->ry;
+    this->unk66 = this->unk90[1];
     switch (kind) {
     case 0:
     case 1:
         if ((u8)func_088D6A1C(owner, 0xB8) == 1) {
-            o->b77 = 0x6E;
+            this->unk77 = 0x6E;
         } else if ((u8)func_088D6A1C(owner, 0xB9) == 1) {
-            o->b77 = 0x78;
+            this->unk77 = 0x78;
         }
         break;
     }
-    link_obj(D_09C18FD0_game_task, o);
+    link_obj(D_09C18FD0_game_task, this);
 }
 
 }

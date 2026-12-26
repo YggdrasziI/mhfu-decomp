@@ -34,7 +34,6 @@ extern f32 D_09BFEE70_game_task;
 extern F2 D_09BFEE78_game_task;
 extern f32 D_09BFEE80_game_task;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B70CA8_game_task(char *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -95,7 +94,7 @@ void Unk089BD3A0::func_09B6E480_game_task() {
             return;
         }
         if (this->unk8B != 0xFF) {
-            func_09B70CA8_game_task((char *)this);
+            this->func_09B70CA8_game_task();
         } else {
             this->func_09B72498_game_task();
         }

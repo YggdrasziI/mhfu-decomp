@@ -3,6 +3,9 @@
  */
 #pragma optimize_for_size off
 
+#include "unk_lists.h"
+
+extern "C" {
 typedef int s32;
 typedef unsigned int u32;
 typedef short s16;
@@ -28,9 +31,9 @@ extern f32 D_089CC018;
 extern f32 D_0897946C;
 extern f32 D_08979484;
 
-s32 func_09B72368_game_task(char *o) {
-    char *e = o + 0xF0;
-    Row *row = &D_09BFE6E0_game_task[*(u8 *)(o + 0xD)];
+s32 Unk089BD3A0::func_09B72368_game_task() {
+    char *e = (char *)this + 0xF0;
+    Row *row = &D_09BFE6E0_game_task[this->unkD];
     s32 ret = 0;
     s16 *t;
     f32 k;
@@ -53,16 +56,18 @@ s32 func_09B72368_game_task(char *o) {
     }
     while (*(u8 *)(e + 1) != 0xFF) {
         lim = k * (f32)t[*(u8 *)(e + 1)];
-        if (!((f32)*(s16 *)(o + 0xC2) > lim)) {
+        if (!((f32)this->unkC2 > lim)) {
             break;
         }
         ret = 1;
         if (lim < 0.0f) {
             *(u8 *)(e + 1) = 0xFF;
-            *(u8 *)(o + 0x14) = 0;
+            this->unk14 = 0;
             break;
         }
         *(u8 *)(e + 1) += 1;
     }
     return ret;
+}
+
 }

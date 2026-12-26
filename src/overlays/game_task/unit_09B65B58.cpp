@@ -17,7 +17,6 @@ typedef int s32;
 extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
-extern "C" void func_09B928E8_game_task(Unk089BD83C *, Unk09AC46B0 *, s32, s32, s32, s32, s32);
 
 static inline Unk089BD83C *make(char *mem) {
     Unk089BD83C *p;
@@ -34,6 +33,6 @@ extern "C" void func_09B65B58_game_task(Unk09C18FD0 *self, Unk09AC46B0 *ent, s32
     mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xAF0, 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
-        func_09B928E8_game_task(p, ent, a2, a3, a4, a5, a6);
+        p->func_09B928E8_game_task(ent, a2, a3, a4, a5, a6);
     }
 }

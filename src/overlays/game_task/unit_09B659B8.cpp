@@ -18,7 +18,6 @@ typedef unsigned short u16;
 extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
-extern "C" void func_09B92860_game_task(Unk089BD83C *, UnkObj_A *, u16, s32, s32);
 
 static inline Unk089BD83C *make(char *mem) {
     Unk089BD83C *p;
@@ -35,6 +34,6 @@ extern "C" void func_09B659B8_game_task(Unk09C18FD0 *self, UnkObj_A *ent, u16 a2
     mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xAF0, 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
-        func_09B92860_game_task(p, ent, a2, a3, a4);
+        p->func_09B92860_game_task(ent, a2, a3, a4);
     }
 }

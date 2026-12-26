@@ -28,7 +28,7 @@ static inline Unk089BD428 *make(char *mem) {
     return p;
 }
 
-static inline void vec4_copy(Vec *dst, f32 *src) {
+static inline void vec4_copy(Vec *dst, Vec *src) {
     asm {
         lv.q C000, 0(src)
         sv.q C000, 0(dst)
@@ -57,11 +57,11 @@ static inline void link(Unk089BD428 *p) {
     g->unk5034 += 1;
 }
 
-extern "C" void func_09B734F0_game_task(char *s, UnkObj_A *o, s32 kind, s32 b8B, f32 *v) {
+void Unk089BD428::func_09B734F0_game_task(UnkObj_A *o, s32 kind, s32 b8B, Vec *v) {
     char *mem;
     Unk089BD428 *p;
 
-    if (*(u16 *)(s + 0x18) == cur_id(D_089CC438)) {
+    if (this->unk18 == cur_id(D_089CC438)) {
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0x250, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {
@@ -71,11 +71,11 @@ extern "C" void func_09B734F0_game_task(char *s, UnkObj_A *o, s32 kind, s32 b8B,
             p->unk15 = o->unk1E6;
             p->unkF = o->unk1E9;
             p->unk10 = o;
-            p->unk66 = *(u16 *)(s + 0x66);
+            p->unk66 = this->unk66;
             vec4_copy(&p->unk40, v);
-            p->unkC4 = *(s16 *)(s + 0xC4);
+            p->unkC4 = this->unkC4;
             p->unk90[0] = 0;
-            p->unk90[1] = *(s32 *)(s + 0x94);
+            p->unk90[1] = this->unk90[1];
             p->unk89 = 1;
             p->unk8A = 0;
             link(p);

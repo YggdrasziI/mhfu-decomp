@@ -42,7 +42,7 @@ void Unk089BD3E4::func_09B72E88_game_task(UnkObj_A *o, f32 *v, u8 arg3) {
     switch (this->unkD) {
     case 5:
     case 6:
-        *(f32 *)((char *)this + 0xD4) = o->unk220.x;
+        this->unkD4 = o->unk220.x;
         break;
     }
     o->unk33D = 0;

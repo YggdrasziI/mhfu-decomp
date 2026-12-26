@@ -41,12 +41,12 @@ void Unk089BD3A0::func_09B6D278_game_task(UnkObj_A *owner, s32 kind, s16 life, u
     this->unk8B = 0;
     this->unk18 = owner->unk29A;
     if (kind == 0xC || kind == 0xD || kind == 0xE) {
-        *(u8 *)((char *)this + 0xE0) = 0;
+        this->unkE0 = 0;
     } else {
-        *(u8 *)((char *)this + 0xE0) = b;
+        this->unkE0 = b;
     }
     memset((char *)((char *)this + 0xF0), 0, 0x50);
-    *(f32 *)((char *)this + 0x11C) = f;
+    this->unkF0.unk2C = f;
     list_add(D_09C18FD0_game_task, this);
 }
 

@@ -70,11 +70,7 @@ extern void func_09C75958(Vec *, u8, f32);
 extern void func_09C6BA08(Unk089BD3A0 *, s32, s32);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, s32);
 extern void func_09B64200_game_task(Unk09C18FD0 *, UnkObj_A *, Vec *, s32, u16);
-extern void func_09B71FD0_game_task(Unk089BD3A0 *);
 extern void func_09B72178_game_task(Unk089BD3A0 *, s32 *, f32);
-extern s32 func_09B72368_game_task(Unk089BD3A0 *);
-extern u16 func_09B725E0_game_task(Unk089BD3A0 *, u16, u16, u16, u16);
-extern f32 func_09B72650_game_task(Unk089BD3A0 *, u16, u16);
 }
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
@@ -331,9 +327,9 @@ static inline u16 cur_id(void) {
     return D_089CC438->unk6AF0E;
 }
 
-extern "C" void func_09B70CA8_game_task(Unk089BD3A0 *o) {
-    Unk089BD3A0_F0 *s = &o->unkF0;
-    Def *d = &D_09BFE6E0_game_task[o->unkD];
+void Unk089BD3A0::func_09B70CA8_game_task() {
+    Unk089BD3A0_F0 *s = &this->unkF0;
+    Def *d = &D_09BFE6E0_game_task[this->unkD];
     Vec v80;
     Vec tr;
     Vec v;
@@ -347,136 +343,136 @@ extern "C" void func_09B70CA8_game_task(Unk089BD3A0 *o) {
     s32 r;
     s32 ang;
 
-    if (o->unk8A > 0) {
+    if (this->unk8A > 0) {
         switch (d->b22) {
         case 1:
-            if (o->unkC2 >= d->b23) {
-                set_pm0(o);
-                func_09B71FD0_game_task(o);
+            if (this->unkC2 >= d->b23) {
+                set_pm0(this);
+                this->func_09B71FD0_game_task();
                 return;
             }
-            if (o->unk68 == 0) {
-                set_pm1(o);
-                func_09B71FD0_game_task(o);
+            if (this->unk68 == 0) {
+                set_pm1(this);
+                this->func_09B71FD0_game_task();
                 return;
             }
-            if (o->unk6C == 0) {
-                if (func_088DCEBC(D_09A4F0C4, o->unk6D) == 0) {
-                    set_pm2(o);
-                    func_09B71FD0_game_task(o);
+            if (this->unk6C == 0) {
+                if (func_088DCEBC(D_09A4F0C4, this->unk6D) == 0) {
+                    set_pm2(this);
+                    this->func_09B71FD0_game_task();
                     return;
                 }
-            } else if (o->unk6C == 1) {
-                if (get_entry(D_09C121B0_game_task, o->unk6D) == 0) {
-                    set_pm3(o);
-                    func_09B71FD0_game_task(o);
+            } else if (this->unk6C == 1) {
+                if (get_entry(D_09C121B0_game_task, this->unk6D) == 0) {
+                    set_pm3(this);
+                    this->func_09B71FD0_game_task();
                     return;
                 }
             }
-            m = func_08865F68(o->unk68, o->unkC4);
+            m = func_08865F68(this->unk68, this->unkC4);
             tr.x = m->r[3].x;
             tr.y = m->r[3].y;
             tr.z = m->r[3].z;
-            vec_xform(&o->unkA0, m, &v);
-            o->unk40.x = v.x + tr.x;
-            o->unk40.y = v.y + tr.y;
-            o->unk40.z = v.z + tr.z;
-            func_09B71FD0_game_task(o);
+            vec_xform(&this->unkA0, m, &v);
+            this->unk40.x = v.x + tr.x;
+            this->unk40.y = v.y + tr.y;
+            this->unk40.z = v.z + tr.z;
+            this->func_09B71FD0_game_task();
             return;
         case 3:
         case 4:
         case 5:
-            if (o->unkC2 >= d->b23) {
-                if (o->unk18 == cur_id()) {
-                    func_09C752D0(&o->unk40, 0, 1.0f);
+            if (this->unkC2 >= d->b23) {
+                if (this->unk18 == cur_id()) {
+                    func_09C752D0(&this->unk40, 0, 1.0f);
                 }
                 switch (d->b22) {
                 case 3:
-                    func_09B64200_game_task(D_09C18FD0_game_task, o->unk10, &o->unk40, 8, o->unk18);
+                    func_09B64200_game_task(D_09C18FD0_game_task, this->unk10, &this->unk40, 8, this->unk18);
                     break;
                 case 4:
-                    func_09B64200_game_task(D_09C18FD0_game_task, o->unk10, &o->unk40, 0xE, o->unk18);
+                    func_09B64200_game_task(D_09C18FD0_game_task, this->unk10, &this->unk40, 0xE, this->unk18);
                     break;
                 case 5:
-                    func_09B64200_game_task(D_09C18FD0_game_task, o->unk10, &o->unk40, 0xF, o->unk18);
+                    func_09B64200_game_task(D_09C18FD0_game_task, this->unk10, &this->unk40, 0xF, this->unk18);
                     break;
                 }
-                set_pm4(o);
-                func_09B71FD0_game_task(o);
+                set_pm4(this);
+                this->func_09B71FD0_game_task();
                 return;
             }
-            if (o->unk68 == 0) {
-                set_pm5(o);
-                func_09B71FD0_game_task(o);
+            if (this->unk68 == 0) {
+                set_pm5(this);
+                this->func_09B71FD0_game_task();
                 return;
             }
-            if (o->unk6C == 0) {
-                if (func_088DCEBC(D_09A4F0C4, o->unk6D) == 0) {
-                    set_pm6(o);
-                    func_09B71FD0_game_task(o);
+            if (this->unk6C == 0) {
+                if (func_088DCEBC(D_09A4F0C4, this->unk6D) == 0) {
+                    set_pm6(this);
+                    this->func_09B71FD0_game_task();
                     return;
                 }
-            } else if (o->unk6C == 1) {
-                if (get_entry(D_09C121B0_game_task, o->unk6D) == 0) {
-                    set_pm7(o);
-                    func_09B71FD0_game_task(o);
+            } else if (this->unk6C == 1) {
+                if (get_entry(D_09C121B0_game_task, this->unk6D) == 0) {
+                    set_pm7(this);
+                    this->func_09B71FD0_game_task();
                     return;
                 }
             }
-            m = func_08865F68(o->unk68, o->unkC4);
+            m = func_08865F68(this->unk68, this->unkC4);
             tr.x = m->r[3].x;
             tr.y = m->r[3].y;
             tr.z = m->r[3].z;
-            vec_xform(&o->unkA0, m, &v);
-            o->unk40.x = v.x + tr.x;
-            o->unk40.y = v.y + tr.y;
-            o->unk40.z = v.z + tr.z;
-            func_09B71FD0_game_task(o);
+            vec_xform(&this->unkA0, m, &v);
+            this->unk40.x = v.x + tr.x;
+            this->unk40.y = v.y + tr.y;
+            this->unk40.z = v.z + tr.z;
+            this->func_09B71FD0_game_task();
             return;
         case 8:
             if (s->unk3 != 0) {
                 if (--s->unk3 == 0 && s->unk1 != 0xFF) {
-                    o->func_09B674C0_game_task(o->unk10, o->unkD + 1, D_09BFE6D8_game_task);
-                    o->func_09B703C8_game_task();
-                    o->unk34 = D_09BFE370_game_task[0];
-                    o->unk38 = 0;
-                    k = (o->unkD == 0x13) ? 0.4f : 0.7f;
-                    o->unkA0.x *= k;
-                    o->unkA0.y *= k;
-                    o->unkA0.z *= k;
-                    o->func_09B70AF8_game_task();
+                    this->func_09B674C0_game_task(this->unk10, this->unkD + 1, D_09BFE6D8_game_task);
+                    this->func_09B703C8_game_task();
+                    this->unk34 = D_09BFE370_game_task[0];
+                    this->unk38 = 0;
+                    k = (this->unkD == 0x13) ? 0.4f : 0.7f;
+                    this->unkA0.x *= k;
+                    this->unkA0.y *= k;
+                    this->unkA0.z *= k;
+                    this->func_09B70AF8_game_task();
                 }
             }
             break;
         case 6:
             switch (s->unk2) {
             case 0:
-                if (o->unk68 == 0) {
-                    set_pm8(o);
-                    o->unk14 = 0;
-                    func_09B71FD0_game_task(o);
+                if (this->unk68 == 0) {
+                    set_pm8(this);
+                    this->unk14 = 0;
+                    this->func_09B71FD0_game_task();
                     return;
                 }
-                if (o->unk70 == 0) {
-                    set_pm9(o);
-                    o->unk14 = 0;
-                    func_09B71FD0_game_task(o);
+                if (this->unk70 == 0) {
+                    set_pm9(this);
+                    this->unk14 = 0;
+                    this->func_09B71FD0_game_task();
                     return;
                 }
-                switch (((Hit *)o->unk70)->h2) {
+                switch (((Hit *)this->unk70)->h2) {
                 case 0:
                 default:
-                    p.x = ((Hit *)o->unk70)->a[0];
-                    p.y = ((Hit *)o->unk70)->a[1];
-                    p.z = ((Hit *)o->unk70)->a[2];
+                    p.x = ((Hit *)this->unk70)->a[0];
+                    p.y = ((Hit *)this->unk70)->a[1];
+                    p.z = ((Hit *)this->unk70)->a[2];
                     break;
                 case 1:
-                    p.x = 0.5f * (((Hit *)o->unk70)->a[0] + ((Hit *)o->unk70)->b[0]);
-                    p.y = 0.5f * (((Hit *)o->unk70)->a[1] + ((Hit *)o->unk70)->b[1]);
-                    p.z = 0.5f * (((Hit *)o->unk70)->a[2] + ((Hit *)o->unk70)->b[2]);
+                    p.x = 0.5f * (((Hit *)this->unk70)->a[0] + ((Hit *)this->unk70)->b[0]);
+                    p.y = 0.5f * (((Hit *)this->unk70)->a[1] + ((Hit *)this->unk70)->b[1]);
+                    p.z = 0.5f * (((Hit *)this->unk70)->a[2] + ((Hit *)this->unk70)->b[2]);
                     break;
                 }
-                m = func_08865F68(o->unk68, ((Hit *)o->unk70)->h0);
+                m = func_08865F68(this->unk68, ((Hit *)this->unk70)->h0);
                 vec_xform(&p, m, &p);
                 tr6.x = m->r[3].x;
                 tr6.y = m->r[3].y;
@@ -484,11 +480,11 @@ extern "C" void func_09B70CA8_game_task(Unk089BD3A0 *o) {
                 p.x += tr6.x;
                 p.y += tr6.y;
                 p.z += tr6.z;
-                dir.x = o->unk40.x - p.x;
-                dir.y = o->unk40.y - p.y;
-                dir.z = o->unk40.z - p.z;
+                dir.x = this->unk40.x - p.x;
+                dir.y = this->unk40.y - p.y;
+                dir.z = this->unk40.z - p.z;
                 vec_normalize(&dir);
-                vec_copy(&o->unkA0, &t);
+                vec_copy(&this->unkA0, &t);
                 t.x *= 0.6f;
                 t.y *= 0.6f;
                 t.z *= 0.6f;
@@ -496,25 +492,25 @@ extern "C" void func_09B70CA8_game_task(Unk089BD3A0 *o) {
                 dir.x *= k;
                 dir.y *= k;
                 dir.z *= k;
-                o->unkA0.x += dir.x;
-                o->unkA0.y += dir.y;
-                o->unkA0.z += dir.z;
-                f = atan2_vfpu(o->unkA0.y, sqrt_vfpu(o->unkA0.x * o->unkA0.x + o->unkA0.z * o->unkA0.z));
-                r = (u8)func_09B725E0_game_task(o, o->unkD0, o->unkC4, 0x14D, 2) - 0x80;
+                this->unkA0.x += dir.x;
+                this->unkA0.y += dir.y;
+                this->unkA0.z += dir.z;
+                f = atan2_vfpu(this->unkA0.y, sqrt_vfpu(this->unkA0.x * this->unkA0.x + this->unkA0.z * this->unkA0.z));
+                r = (u8)this->func_09B725E0_game_task(this->unkD0, this->unkC4, 0x14D, 2) - 0x80;
                 ang = to_angle(f);
-                o->unk90[0] = ang + r;
-                f = atan2_vfpu(o->unkA0.x, o->unkA0.z);
-                r = (u8)func_09B725E0_game_task(o, o->unkD0, o->unkC4, 0x845, 5) - 0x80;
+                this->unk90[0] = ang + r;
+                f = atan2_vfpu(this->unkA0.x, this->unkA0.z);
+                r = (u8)this->func_09B725E0_game_task(this->unkD0, this->unkC4, 0x845, 5) - 0x80;
                 ang = to_angle(f);
-                o->unk90[1] = ang + r;
+                this->unk90[1] = ang + r;
                 s->unk2++;
             case 1:
                 if (s->unk3 != 0) {
                     if (--s->unk3 == 0 && s->unk1 != 0xFF) {
-                        o->func_09B674C0_game_task(o->unk10, o->unkD + 1, D_09BFE6D8_game_task);
-                        o->func_09B703C8_game_task();
-                        o->unk34 = D_09BFE370_game_task[0];
-                        o->unk38 = 0;
+                        this->func_09B674C0_game_task(this->unk10, this->unkD + 1, D_09BFE6D8_game_task);
+                        this->func_09B703C8_game_task();
+                        this->unk34 = D_09BFE370_game_task[0];
+                        this->unk38 = 0;
                     }
                 }
                 break;
@@ -522,15 +518,15 @@ extern "C" void func_09B70CA8_game_task(Unk089BD3A0 *o) {
             break;
         }
     }
-    vec_copy(&o->unk40, &o->unk50);
+    vec_copy(&this->unk40, &this->unk50);
     switch (d->b0) {
     case 0:
     case 1:
     default:
-        k = sqrt_vfpu(o->unkA0.x * o->unkA0.x + o->unkA0.z * o->unkA0.z);
+        k = sqrt_vfpu(this->unkA0.x * this->unkA0.x + this->unkA0.z * this->unkA0.z);
         v80.y = d->f18 * k *
-                o->func_09B72608_game_task(func_09B725E0_game_task(o, o->unkD0, o->unkC2, 0x147F, 2), 0xE);
-        if (o->unkC2 < 0x14 && func_09B725E0_game_task(o, o->unkD0, o->unkC2, 0x3045, 1) < 0x2000) {
+                this->func_09B72608_game_task(this->func_09B725E0_game_task(this->unkD0, this->unkC2, 0x147F, 2), 0xE);
+        if (this->unkC2 < 0x14 && this->func_09B725E0_game_task(this->unkD0, this->unkC2, 0x3045, 1) < 0x2000) {
             f = ((Par *)s->unk30)->f10;
             if (s->unk36 & 0x10) {
                 f *= 3.0f;
@@ -550,69 +546,69 @@ extern "C" void func_09B70CA8_game_task(Unk089BD3A0 *o) {
             }
             f *= d->f1C;
             v80.x = f *
-                    func_09B72650_game_task(o, func_09B725E0_game_task(o, o->unkD0, o->unkC2, 0x3121, 4), 6);
+                    this->func_09B72650_game_task(this->func_09B725E0_game_task(this->unkD0, this->unkC2, 0x3121, 4), 6);
         } else {
             v80.x = 0.0f;
         }
         v80.z = 0.0f;
-        vec_rot_x(&v80, ANG(o->unk90[0]));
-        vec_rot_y(&v80, ANG(o->unk90[1]));
-        vec_add3(&o->unkA0, &v80, &o->unkA0);
+        vec_rot_x(&v80, ANG(this->unk90[0]));
+        vec_rot_y(&v80, ANG(this->unk90[1]));
+        vec_add3(&this->unkA0, &v80, &this->unkA0);
         break;
     case 4:
-        if (o->unkC2 > 0x16 || s->unk1 == 0xFF) {
-            o->unk1D = 0;
-            set_pm10(o);
-            func_09B71FD0_game_task(o);
+        if (this->unkC2 > 0x16 || s->unk1 == 0xFF) {
+            this->unk1D = 0;
+            set_pm10(this);
+            this->func_09B71FD0_game_task();
             return;
         }
-        if (o->unkC2 > 2 && (o->unkC2 & 3) == 0) {
+        if (this->unkC2 > 2 && (this->unkC2 & 3) == 0) {
             s->unk3++;
             if (s->unk3 <= d->b23) {
-                o->func_09B674C0_game_task(o->unk10, o->unkD + 1, D_09BFE6D8_game_task);
-                o->func_09B703C8_game_task();
-                o->unk34 = D_09BFE370_game_task[s->unk3];
-                o->unk38 = 0;
+                this->func_09B674C0_game_task(this->unk10, this->unkD + 1, D_09BFE6D8_game_task);
+                this->func_09B703C8_game_task();
+                this->unk34 = D_09BFE370_game_task[s->unk3];
+                this->unk38 = 0;
             }
         }
         break;
     case 2:
         break;
     }
-    if (o->unkC2 < d->h20) {
-        o->func_09B67B98_game_task();
+    if (this->unkC2 < d->h20) {
+        this->func_09B67B98_game_task();
     } else {
-        o->func_09B67BB8_game_task();
+        this->func_09B67BB8_game_task();
     }
-    o->unk1D = 0x63;
-    if (d->b0 != 2 || o->unkC2 >= 10) {
-        f = func_09C3FB70(D_09D1A060, &o->unk40, 0);
+    this->unk1D = 0x63;
+    if (d->b0 != 2 || this->unkC2 >= 10) {
+        f = func_09C3FB70(D_09D1A060, &this->unk40, 0);
         if (d->b0 == 4) {
             f -= 100.0f;
         }
-        if (o->unk40.y <= f) {
-            o->unk1D = 0;
-            set_pm11(o);
+        if (this->unk40.y <= f) {
+            this->unk1D = 0;
+            set_pm11(this);
             switch (d->b22) {
             case 7:
                 if (s->unk1 != 0xFF) {
-                    func_09B72178_game_task(o, &D_09BFED48_game_task[d->b23], s->unk2C);
+                    func_09B72178_game_task(this, &D_09BFED48_game_task[d->b23], s->unk2C);
                 }
                 break;
             case 2:
-                func_09B64200_game_task(D_09C18FD0_game_task, o->unk10, &o->unk40, 7, o->unk18);
-                if (o->unk18 == cur_id()) {
-                    func_09C75958(&o->unk40, 0, 1.0f);
+                func_09B64200_game_task(D_09C18FD0_game_task, this->unk10, &this->unk40, 7, this->unk18);
+                if (this->unk18 == cur_id()) {
+                    func_09C75958(&this->unk40, 0, 1.0f);
                 }
                 break;
             case 10:
-                func_09C6BA08(o, 1, 1);
+                func_09C6BA08(this, 1, 1);
                 break;
             }
         }
     }
-    if (func_09B72368_game_task(o) != 0) {
-        o->func_09B70AF8_game_task();
+    if (this->func_09B72368_game_task() != 0) {
+        this->func_09B70AF8_game_task();
     }
-    func_09B71FD0_game_task(o);
+    this->func_09B71FD0_game_task();
 }

@@ -63,7 +63,6 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32
 extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern void func_09B734F0_game_task(Unk089BD428 *, UnkObj_A *, s32, s32, Vec *);
 extern s32 func_09C397D8(Unk09D1A060 *, f32 *, Vec *);
 extern f32 func_09C3DA00(Unk09D1A060 *, Vec *);
 extern u8 func_09C3E040(Unk09D1A060 *, Vec *, Vec *, Vec *);
@@ -1447,7 +1446,7 @@ void Unk089BD428::func_09B79378_game_task() {
                 this->unk11C = q.y;
                 if (this->unk8B == 1) {
                     this->func_09B80928_game_task(&q);
-                    func_09B734F0_game_task(this, this->unk10, 0xA, 0, &q);
+                    this->func_09B734F0_game_task(this->unk10, 0xA, 0, &q);
                 }
             }
             break;

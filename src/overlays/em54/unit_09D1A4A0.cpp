@@ -41,7 +41,7 @@ static inline u16 cur_id(Unk089CC438 *g) {
     return g->unk6AF0E;
 }
 
-extern "C" void func_09D1A4A0_em54(char *o, Unk09C18FD0_502C *s, s32 kind, s32 b8B) {
+void Unk089BEB90::func_09D1A4A0_em54(Unk09C18FD0_502C *s, s32 kind, s32 b8B) {
     char *mem;
     Unk09C18FD0_502C *p;
     Unk09C18FD0 *g;

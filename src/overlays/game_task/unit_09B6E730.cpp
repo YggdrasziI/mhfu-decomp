@@ -67,7 +67,6 @@ extern f32 D_09BFEF50_game_task;
 extern F2 D_09BFEF58_game_task;
 extern f32 D_09BFEF60_game_task;
 extern s32 __ptmf_test(f32 *);
-extern void func_09B70CA8_game_task(char *);
 extern void func_09B72178_game_task(Unk09C18FD0_502C *, Rec *, f32);
 extern void func_09C859A8(Vec *, s32 *, Vec *, s32, s32);
 extern void func_09C6BA08(char *, s32, s32);
@@ -310,7 +309,7 @@ void Unk089BD3A0::func_09B6E730_game_task() {
         set_F58((char *)this);
         return;
     }
-    func_09B70CA8_game_task((char *)this);
+    this->func_09B70CA8_game_task();
 draw:
     move_node(this, e, row);
 }

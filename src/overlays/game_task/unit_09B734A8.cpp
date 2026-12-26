@@ -4,6 +4,10 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
+
+extern "C" {
+#pragma exceptions off
 
 typedef int s32;
 typedef short s16;
@@ -21,14 +25,16 @@ static inline void vec4_copy(f32 *dst, f32 *src) {
     }
 }
 
-void func_09B734A8_game_task(char *p, UnkObj_A *o, f32 *v, s32 kind, s32 b8B, u16 angX, u16 angY) {
-    *(u16 *)(p + 0x66) = angY;
-    vec4_copy((f32 *)(p + 0x40), v);
-    *(u16 *)(p + 0xC4) = o->unk1E8;
-    *(u16 *)(p + 0xC2) = 0;
-    *(s32 *)(p + 0x90) = angX;
-    *(s32 *)(p + 0x94) = angY + o->unk1F4;
-    *(u8 *)(p + 0x89) = 0;
-    *(u8 *)(p + 0x8A) = 0;
-    func_09B77BE8_game_task((Unk09C18FD0_502C *)p, o, kind, b8B);
+void Unk089BD428::func_09B734A8_game_task(UnkObj_A *o, f32 *v, s32 kind, s32 b8B, u16 angX, u16 angY) {
+    this->unk66 = angY;
+    vec4_copy((f32 *)((char *)this + 0x40), v);
+    *(u16 *)&this->unkC4 = o->unk1E8;
+    *(u16 *)&this->unkC2 = 0;
+    this->unk90[0] = angX;
+    this->unk90[1] = angY + o->unk1F4;
+    this->unk89 = 0;
+    this->unk8A = 0;
+    func_09B77BE8_game_task(this, o, kind, b8B);
+}
+
 }

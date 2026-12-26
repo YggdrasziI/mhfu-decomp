@@ -43,7 +43,7 @@ void Unk089BDAB0::func_09B9EAC8_game_task(Unk09AC46B0 *o, s32 arg2, u16 arg3, f3
     }
     g->unk5030 = this;
     g->unk5034 += 1;
-    *(u16 *)((char *)this + 0xF4) = arg3;
-    *(f32 *)((char *)this + 0xF0) = arg4;
-    *(u16 *)((char *)this + 0xF6) = 0;
+    this->unkF4 = arg3;
+    this->unkF0 = arg4;
+    *(u16 *)&this->unkF6 = 0;
 }
