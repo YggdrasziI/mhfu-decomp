@@ -71,7 +71,6 @@ extern void func_09B62A80_game_task(Unk09C18FD0 *);
 extern void func_088520C8(Unk089CC438 *);
 extern void func_0884D754(Unk089CC01C *, s16, s8, s32);
 extern void func_088AB068(Unk09A1DAEC *, char *);
-extern void func_088DAFC8(Unk09A4F0C4 *);
 extern void func_088698B8(Unk08A62C7C *);
 extern void func_08856550(Unk089CC438 *);
 
@@ -118,7 +117,7 @@ void func_09A5F280_game_task(Unk09A44C5C *arg0) {
         }
         D_09A1DAEC->unk176 = 1;
     }
-    func_088DAFC8(D_09A4F0C4);
+    D_09A4F0C4->func_088DAFC8();
     g = D_089CC438;
     g->unk6AF14 &= ~1;
     g->unk6AF14 |= 0x200;

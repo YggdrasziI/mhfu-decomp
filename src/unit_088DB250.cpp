@@ -41,11 +41,13 @@ extern void func_088DBA0C(Unk09A4F0C4 *, s32);
 
 void func_088DB424(Unk09A4F0C4 *arg0);
 
-void func_088DB250(Unk09A4F0C4 *arg0) {
+}
+
+void Unk09A4F0C4::func_088DB250() {
     s32 i;
     s32 flags;
 
-    func_088DB424(arg0);
+    func_088DB424(this);
     func_088666B4(D_08A62C5C, 2);
     flags = D_089CC438->unk6AF14;
     if ((bool) (flags & 1) == 0 && (bool) (flags & 8) == 0 && (bool) (flags & 0x20) == 0
@@ -53,11 +55,13 @@ void func_088DB250(Unk09A4F0C4 *arg0) {
         func_09B62E00(D_09C18FD0);
     }
     for (i = 0; i < 6; i++) {
-        if (arg0->unkC[i] != 0 && (bool) (arg0->unkC[i]->unk4 & 1) == 0) {
-            func_088DBA0C(arg0, i);
+        if (this->unkC[i] != 0 && (bool) (this->unkC[i]->unk4 & 1) == 0) {
+            func_088DBA0C(this, i);
         }
     }
 }
+
+extern "C" {
 
 void func_088DB338(Unk09A4F0C4 *arg0) {
     s32 i;

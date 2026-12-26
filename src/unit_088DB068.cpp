@@ -6,8 +6,8 @@
  */
 #include "unk_player.h"
 
-void Unk09A4F0C4::func_088DB068() {
-    if (this->unk0) {
-        (this->*unk0)();
+extern "C" void func_088DB068(Unk09A4F0C4 *arg0) {
+    if (arg0->unk0) {
+        (arg0->*arg0->unk0)();
     }
 }

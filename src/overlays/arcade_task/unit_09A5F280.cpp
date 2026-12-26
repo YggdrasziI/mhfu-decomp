@@ -97,7 +97,6 @@ extern void func_0886691C(Unk08A62C5C *, s32 *);
 extern void func_08866C04(Unk08A62C5C *, s32, s32);
 extern void func_08882A74(Unk08A62D8C *, s32, s32);
 extern void func_088832B4(Unk08A62D8C *, s32, s32);
-extern void func_088DAFC8(Unk09A4F0C4 *);
 extern void func_088DB068(Unk09A4F0C4 *);
 extern void func_09C2B270(Unk09CFBC28 *);
 
@@ -139,7 +138,7 @@ extern "C" void func_09A5F280_arcade_task(C *self) {
     func_08882A74(D_08A62D8C, 6, 1);
     D_089CC438->unk6AF14 |= 8;
     func_0884B284(D_089CBFFC);
-    func_088DAFC8(D_09A4F0C4);
+    D_09A4F0C4->func_088DAFC8();
     func_088DB068(D_09A4F0C4);
     func_08860A04(D_08A62C58, 0);
     func_08852A50(D_089CC438);

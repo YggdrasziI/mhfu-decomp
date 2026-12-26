@@ -10,7 +10,6 @@ typedef struct Unk09A4F0C4 {
 #ifdef __cplusplus
     Unk09A4F0C4(); /* func_088DAF18 */
     void func_088DAFC8();
-    void func_088DB068();
     void func_088DB1C0();
     void func_088DB250();
     /* 0x0 */ void (Unk09A4F0C4::*unk0)(); /* the function that runs, called by func_088DB068 */
