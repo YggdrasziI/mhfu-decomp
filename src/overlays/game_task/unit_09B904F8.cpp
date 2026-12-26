@@ -345,7 +345,7 @@ void Unk089BD7F8::func_09B904F8_game_task(Unk09C18FD0_50A0 *p) {
     }
     mdl = (char *)&D_09D19760->unk19040[0];
     tex = &D_09D19760->unk19460[0];
-    if (this->unk12C == 1) {
+    if (this->unkE0.unk4C == 1) {
         this->unk90[2] = 0;
     }
     n = 0x98;

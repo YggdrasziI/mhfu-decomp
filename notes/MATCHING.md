@@ -7417,6 +7417,10 @@ replaces another one often starts by calling it (`this->func_088CE298();` in fun
   and 0x200, 0x210, 0x220, 0x240, 0x250, 0x260 and 0x5D0 of `UnkObj_A`. Its name
   is not proven: it is the one that the units gave to their own copies. A unit that sees this header has no copy of its own.
   With `unk10` a `Vec`, `Unk09D19760_19030_0` is 0x60 bytes: its classes do begin their own fields at 0x60, none at 0x58.
+- The signedness of a field shows even in functions that do not load it as such. In func_09C62F48, `p->unk4 &= ~4` in a loop has its constant kept in
+  a register across the loop with `unk4` unsigned, and set again at each turn with `int` (`Unk09D19760_19BC0`; the units that use the field match
+  with both). In func_09AF6D98, 0x60 of `Unk089BB114` given to an `unsigned short` parameter: `short` or `unsigned short` changes the order
+  in which the arguments are loaded.
 - The argument of `vfunc_10` of the two bases of the lists is an element of the tables: `Unk09D19760_19BC0` (func_09C56DC0 calls
   `unk24->vfunc_10(this element)`) and `Unk09C18FD0_50A0` (0x30 is its object, 0x34 a pointer to a member function, often `&Unk09C18FD0_502C::vfunc_10`).
 - 0x3FC of `UnkObj_A` is a pointer to a member function, `void (UnkObj_A::*unk3FC)()`: func_08864634 calls it when it is set, the set-up

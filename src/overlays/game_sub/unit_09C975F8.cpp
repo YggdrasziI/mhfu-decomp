@@ -12,15 +12,13 @@
  * without the matrix transform. Structure and member names are hypotheses
  * read from the code.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_objects.h"
 #include "unk_sound.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
-typedef signed char s8;
 typedef short s16;
-typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
@@ -28,22 +26,6 @@ typedef float f32;
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Link {
-    char pad0[4];
-    u32 flags;          /* 0x04 */
-    char pad8[8];
-    Vec pos;            /* 0x10 */
-} Link;
-
-typedef struct Obj : Unk09D19760_19030_0 {
-    Vec v60;            /* 0x60 */
-    u16 h70;            /* 0x70 */
-    u16 h72;            /* 0x72 */
-    s16 h74;            /* 0x74 */
-    s16 h76;            /* 0x76 */
-    Link *links[5];     /* 0x78 */
-} Obj;
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -93,15 +75,15 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline bool is_flag2(Obj *o) {
+static inline bool is_flag2(Unk089BDF30 *o) {
     return (o->unk48 & 2) != 0;
 }
 
-static inline u8 is_clear(Obj *o) {
+static inline u8 is_clear(Unk089BDF30 *o) {
     return !is_flag2(o);
 }
 
-static inline void finish1(Obj *o) {
+static inline void finish1(Unk089BDF30 *o) {
     o->unk48 &= ~0x10;
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -111,7 +93,7 @@ static inline void finish1(Obj *o) {
     }
 }
 
-static inline void finish2(Obj *o) {
+static inline void finish2(Unk089BDF30 *o) {
     o->unk48 &= ~0x10;
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -121,7 +103,7 @@ static inline void finish2(Obj *o) {
     }
 }
 
-static inline void finish3(Obj *o) {
+static inline void finish3(Unk089BDF30 *o) {
     o->unk48 &= ~0x10;
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -131,7 +113,7 @@ static inline void finish3(Obj *o) {
     }
 }
 
-static inline void finish4(Obj *o) {
+static inline void finish4(Unk089BDF30 *o) {
     o->unk48 &= ~0x10;
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -141,7 +123,7 @@ static inline void finish4(Obj *o) {
     }
 }
 
-static inline void finish5(Obj *o) {
+static inline void finish5(Unk089BDF30 *o) {
     o->unk48 &= ~0x10;
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -151,29 +133,29 @@ static inline void finish5(Obj *o) {
     }
 }
 
-static inline void spread(Obj *o, Mtx *m, s16 n) {
+static inline void spread(Unk089BDF30 *o, Mtx *m, s16 n) {
     s16 i;
     for (i = 0; i < n; i++) {
-        if (o->links[i] != 0) {
-            vec_copy(&o->v60, &o->links[i]->pos);
-            vec_rot_y(&o->links[i]->pos,
+        if (o->unk78[i] != 0) {
+            vec_copy(&o->unk60, &o->unk78[i]->unk10);
+            vec_rot_y(&o->unk78[i]->unk10,
                       6.2831855f * (360.0f * (f32)(o->unk3A + i * (0x10000 / n)) / 65536.0f / 360.0f));
-            vec_xform(m, &o->links[i]->pos, &o->links[i]->pos);
-            vec_add(&o->unk10, &o->links[i]->pos, &o->links[i]->pos);
-            o->links[i]->flags &= ~4;
+            vec_xform(m, &o->unk78[i]->unk10, &o->unk78[i]->unk10);
+            vec_add(&o->unk10, &o->unk78[i]->unk10, &o->unk78[i]->unk10);
+            o->unk78[i]->unk4 &= ~4;
         }
     }
 }
 
-static inline void spread_flat(Obj *o, s16 n) {
+static inline void spread_flat(Unk089BDF30 *o, s16 n) {
     s16 i;
     for (i = 0; i < n; i++) {
-        if (o->links[i] != 0) {
-            vec_copy(&o->v60, &o->links[i]->pos);
-            vec_rot_y(&o->links[i]->pos,
+        if (o->unk78[i] != 0) {
+            vec_copy(&o->unk60, &o->unk78[i]->unk10);
+            vec_rot_y(&o->unk78[i]->unk10,
                       6.2831855f * (360.0f * (f32)(o->unk3A + i * (0x10000 / n)) / 65536.0f / 360.0f));
-            vec_add(&o->unk10, &o->links[i]->pos, &o->links[i]->pos);
-            o->links[i]->flags &= ~4;
+            vec_add(&o->unk10, &o->unk78[i]->unk10, &o->unk78[i]->unk10);
+            o->unk78[i]->unk4 &= ~4;
         }
     }
 }
@@ -186,74 +168,74 @@ extern u8 func_08865BAC(UnkObj_A *);
 extern Mtx *func_08865F68(UnkObj_A *, s16);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 
-void func_09C975F8_game_sub(Obj *o) {
+void Unk089BDF30::func_09C975F8_game_sub() {
     s16 n;
     s16 i;
     Mtx *m;
     UnkObj_A *own;
 
-    o->unk48 |= 0x10;
-    if (is_clear(o) == 0 || (s32)((o->unk48 & 8) != 0) == 1) {
-        finish1(o);
+    this->unk48 |= 0x10;
+    if (is_clear(this) == 0 || (s32)((this->unk48 & 8) != 0) == 1) {
+        finish1(this);
         return;
     }
-    if (o->unk24 == 2) {
-        own = ((UnkObj_A *)o->unkC);
+    if (this->unk24 == 2) {
+        own = ((UnkObj_A *)this->unkC);
         if (own->unk298 == 5 || ((Unk09AC46B0 *)own)->unk4C4 <= 0) {
-            finish2(o);
+            finish2(this);
             return;
         }
     } else {
-        own = ((UnkObj_A *)o->unkC);
-        if ((u8)func_08865CB8(own, o->h70, o->h72) == 0) {
-            finish3(o);
+        own = ((UnkObj_A *)this->unkC);
+        if ((u8)func_08865CB8(own, this->unk70, this->unk72) == 0) {
+            finish3(this);
             return;
         }
     }
-    o->unk38++;
-    switch (o->unk24) {
+    this->unk38++;
+    switch (this->unk24) {
     case 0:
     case 3:
-        n = ((UnkObj_A *)o->unkC)->unk1D7;
-        if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)o->unkC)) == 1 && o->unk38 % 23 == 1) {
-            u32 c = o->unk20 & 0xFF000000;
-            func_08883B54(D_08A62D8C, 1, 0x38, 0, 0x60, (u8)(c >> 24), &((UnkObj_A *)o->unkC)->unk200, 1, 0, 0, 0);
+        n = ((UnkObj_A *)this->unkC)->unk1D7;
+        if ((u8)func_08865BAC((UnkObj_A *)((UnkObj_A *)this->unkC)) == 1 && this->unk38 % 23 == 1) {
+            u32 c = this->unk20 & 0xFF000000;
+            func_08883B54(D_08A62D8C, 1, 0x38, 0, 0x60, (u8)(c >> 24), &((UnkObj_A *)this->unkC)->unk200, 1, 0, 0, 0);
         }
         break;
     case 1:
     case 2:
-        if (o->unk38 > o->h76) {
-            finish4(o);
+        if (this->unk38 > this->unk76) {
+            finish4(this);
             return;
         }
         n = 5;
         break;
     }
     if (n == 0) {
-        finish5(o);
+        finish5(this);
         return;
     }
     if (n > 5) {
         n = 5;
     }
-    m = func_08865F68((UnkObj_A *)((UnkObj_A *)o->unkC), o->h74);
-    o->unk10.x = m->r[3].x;
-    o->unk10.y = m->r[3].y;
-    o->unk10.z = m->r[3].z;
-    o->unk3A += 0x800;
+    m = func_08865F68((UnkObj_A *)((UnkObj_A *)this->unkC), this->unk74);
+    this->unk10.x = m->r[3].x;
+    this->unk10.y = m->r[3].y;
+    this->unk10.z = m->r[3].z;
+    this->unk3A += 0x800;
     for (i = 0; i < 5; i++) {
-        if (o->links[i] != 0) {
-            o->links[i]->flags |= 4;
+        if (this->unk78[i] != 0) {
+            this->unk78[i]->unk4 |= 4;
         }
     }
-    switch (o->unk24) {
+    switch (this->unk24) {
     case 0:
     case 1:
     case 2:
-        spread(o, m, n);
+        spread(this, m, n);
         break;
     case 3:
-        spread_flat(o, n);
+        spread_flat(this, n);
         break;
     }
 }

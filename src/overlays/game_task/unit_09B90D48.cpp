@@ -7,101 +7,19 @@
  * 8-aligned: 0x09C08760, 0x09C08770, 0x09C08780, 0x09C08790, 0x09C087A0,
  * 0x09C087B0, 0x09C087C0. Names are hypotheses read from the code.
  */
+#include "unk_lists.h"
+#include "unk_objects.h"
 #include "unk_ground.h"
 #include "unk_sound.h"
 #pragma optimize_for_size off
 
 typedef int s32;
 typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef signed char s8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-struct C {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-};
-typedef void (C::*PMF)();
-
-typedef struct Owner {
-    char pad0[0x200];
-    Vec pos;        /* 0x200 */
-    char pad210[0x8A];
-    u16 h29A;       /* 0x29A */
-} Owner;
-
-typedef struct Node {
-    char pad0[4];
-    s32 flags;      /* 0x04 */
-    char pad8[0x18];
-    Vec pos;        /* 0x20 */
-} Node;
-
-typedef struct Sub {
-    f32 height;     /* 0x00 */
-    char pad4[0xC];
-    Vec vel;        /* 0x10 */
-    Vec tgt;        /* 0x20 */
-    u16 ang0;       /* 0x30 */
-    u16 ang1;       /* 0x32 */
-    f32 speed;      /* 0x34 */
-    u8 b38;
-    u8 b39;
-    char pad3A[2];
-    f32 f3C;
-    s16 h40;
-    s16 h42;
-    f32 f44;
-    u8 b48;
-    s8 b49;
-    s8 b4A;
-    u8 b4B;
-    u8 b4C;
-    u8 b4D;
-} Sub;
-
-typedef struct Obj {
-    char pad0[0xD];
-    u8 kind;        /* 0x0D */
-    char padE[2];
-    Owner *owner;   /* 0x10 */
-    char pad14[4];
-    u16 id;         /* 0x18 */
-    char pad1A[3];
-    u8 b1D;         /* 0x1D */
-    char pad1E[0x22];
-    Vec pos;        /* 0x40 */
-    Vec old;        /* 0x50 */
-    char pad60[0x18];
-    PMF pm;         /* 0x78 */
-    Node *node;     /* 0x84 */
-    char pad88[2];
-    u8 step;        /* 0x8A */
-    char pad8B[5];
-    s32 angX;       /* 0x90 */
-    s32 angY;       /* 0x94 */
-    s32 angZ;       /* 0x98 */
-    char pad9C[4];
-    Vec vel;        /* 0xA0 */
-    Vec acc;        /* 0xB0 */
-    char padC0[2];
-    s16 time;       /* 0xC2 */
-    char padC4[0x1C];
-    Sub sub;        /* 0xE0 */
-} Obj;
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 /* Angle in 1/65536 turns to radians. */
 #define ANG(x) (6.2831855f * (360.0f * (f32)(u32)(x) / 65536.0f / 360.0f))
@@ -112,7 +30,7 @@ extern "C" {
 extern Unk08A62D8C *D_08A62D8C;
 extern Unk09D1A060 *D_09D1A060;
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern s32 func_09B67BE8_game_task(Obj *);
+extern s32 func_09B67BE8_game_task(Unk089BD7F8 *);
 extern f32 func_09C3FB70(Unk09D1A060 *, Vec *, Vec *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -384,10 +302,10 @@ static inline f32 ang_to_rad(u32 x) {
 
 /* One helper per use: each owns its constant and its stack copy. */
 #define SET_PM(n)                           \
-    static inline void set_pm##n(Obj *o) {  \
-        PMF pm = &C::v28;                   \
+    static inline void set_pm##n(Unk089BD7F8 *o) {  \
+        PMF pm = &Unk09C18FD0_502C::vfunc_28;                   \
         if (pm) {                           \
-            o->pm = pm;                     \
+            o->unk78 = pm;                     \
         }                                   \
     }
 SET_PM(0)
@@ -398,11 +316,11 @@ SET_PM(4)
 SET_PM(5)
 SET_PM(6)
 
-void func_09B90D48_game_task(Obj *o) {
+void Unk089BD7F8::func_09B90D48_game_task() {
     Vec d;
     Vec t;
     Vec tmp;
-    Sub *sub = &o->sub;
+    Unk089BD7F8_E0 *sub = &this->unkE0;
     f32 k;
     f32 f;
     f32 y;
@@ -414,101 +332,101 @@ void func_09B90D48_game_task(Obj *o) {
     u32 ang;
     u16 old;
 
-    vec_copy(&o->pos, &o->old);
-    if (sub->b39 == 1) {
-        o->step = 2;
-        o->b1D = 0;
+    vec_copy(&this->unk40, &this->unk50);
+    if (sub->unk39 == 1) {
+        this->unk8A = 2;
+        this->unk1D = 0;
     } else {
-        o->b1D = 99;
+        this->unk1D = 99;
     }
-    switch (o->step) {
+    switch (this->unk8A) {
     case 0:
-        if (sub->vel.z <= 0.0f) {
-            sub->speed = vec_len(&o->vel);
-            o->acc.x = 0.0f;
-            o->acc.z = 0.0f;
-            o->step = 1;
-            o->vel.x = 1.0f;
-            o->vel.y = 0.0f;
-            o->vel.z = 0.0f;
-            rot_y(&o->vel, ANG(sub->ang0));
-            o->pos.x += o->vel.x;
-            o->pos.y += o->vel.y;
-            o->pos.z += o->vel.z;
-            o->angY += 0x3000;
-            if (o->node != 0) {
-                vec_copy(&o->pos, &o->node->pos);
-                o->node->flags &= ~4;
+        if (sub->unk10.z <= 0.0f) {
+            sub->unk34 = vec_len(&this->unkA0);
+            this->unkB0.x = 0.0f;
+            this->unkB0.z = 0.0f;
+            this->unk8A = 1;
+            this->unkA0.x = 1.0f;
+            this->unkA0.y = 0.0f;
+            this->unkA0.z = 0.0f;
+            rot_y(&this->unkA0, ANG(sub->unk30));
+            this->unk40.x += this->unkA0.x;
+            this->unk40.y += this->unkA0.y;
+            this->unk40.z += this->unkA0.z;
+            this->unk90[1] += 0x3000;
+            if (this->unk84 != 0) {
+                vec_copy(&this->unk40, &this->unk84->unk20);
+                this->unk84->unk4 &= ~4;
             }
             return;
         }
-        if (sub->b4B == 0) {
-            if (--sub->b49 < 0) {
-                o->step = 3;
-                switch (o->kind) {
+        if (sub->unk4B == 0) {
+            if (--sub->unk49 < 0) {
+                this->unk8A = 3;
+                switch (this->unkD) {
                 case 0:
                 default:
-                    sub->b49 = 6;
+                    sub->unk49 = 6;
                     break;
                 case 1:
-                    sub->b49 = 6;
+                    sub->unk49 = 6;
                     break;
                 case 2:
-                    sub->b49 = 0x12;
+                    sub->unk49 = 0x12;
                     break;
                 }
             }
         }
-        switch (o->kind) {
+        switch (this->unkD) {
         case 0:
         default:
-            sub->vel.y = 0.0f;
+            sub->unk10.y = 0.0f;
             k = 3.3333333f;
             break;
         case 1:
-            sub->vel.y += 0.48f;
+            sub->unk10.y += 0.48f;
             k = 5.0f;
             break;
         case 2:
-            sub->vel.y += -0.8f;
+            sub->unk10.y += -0.8f;
             k = 10.0f;
             break;
         }
-        sub->vel.x = -1.0f * k * cos_vfpu(D2R(180.0f * ((50.0f - sub->vel.z) / 50.0f)));
-        sub->vel.z += -2.0f;
-        vec_copy(&sub->vel, &o->vel);
-        rot_y(&o->vel, ANG(sub->ang0));
+        sub->unk10.x = -1.0f * k * cos_vfpu(D2R(180.0f * ((50.0f - sub->unk10.z) / 50.0f)));
+        sub->unk10.z += -2.0f;
+        vec_copy(&sub->unk10, &this->unkA0);
+        rot_y(&this->unkA0, ANG(sub->unk30));
         break;
     case 1:
-        if (o->time++ > 180.0f) {
-            set_pm0(o);
+        if (this->unkC2++ > 180.0f) {
+            set_pm0(this);
             break;
         }
-        if (sub->b4D == 1) {
-            if (o->id == o->owner->h29A) {
-                vec_set(&sub->tgt, &o->owner->pos);
+        if (sub->unk4D == 1) {
+            if (this->unk18 == this->unk10->unk29A) {
+                vec_set(&sub->unk20, &this->unk10->unk200);
             } else {
-                sub->b4D = 0;
+                sub->unk4D = 0;
             }
         }
-        y = sub->tgt.y + sub->height - 30.0f;
-        t = sub->tgt;
+        y = sub->unk20.y + sub->unk0 - 30.0f;
+        t = sub->unk20;
         t.y = y;
-        vec_sub(&o->pos, &t, &d);
+        vec_sub(&this->unk40, &t, &d);
         f = vec_len(&d);
         d.y = 0.0f;
         vec_normalize4(&d);
         if (f > 80.0f) {
-            if (sub->b38-- <= 0) {
-                sub->b38 = 0;
-                vec_copy(&o->vel, &tmp);
-                o->vel.y = 0.0f;
-                f = vec_len(&o->vel);
-                o->vel.x = d.x * f;
-                o->vel.z = d.z * f;
-                o->vel.y = tmp.y;
+            if (sub->unk38-- <= 0) {
+                sub->unk38 = 0;
+                vec_copy(&this->unkA0, &tmp);
+                this->unkA0.y = 0.0f;
+                f = vec_len(&this->unkA0);
+                this->unkA0.x = d.x * f;
+                this->unkA0.z = d.z * f;
+                this->unkA0.y = tmp.y;
             } else {
-                switch (o->kind) {
+                switch (this->unkD) {
                 case 0:
                 default:
                     k = 2.0f;
@@ -520,80 +438,80 @@ void func_09B90D48_game_task(Obj *o) {
                     k = 1.0f;
                     break;
                 }
-                o->acc.x += 0.15f * k;
-                d.x *= o->acc.x;
-                o->acc.x += 0.15f * k;
-                d.z *= o->acc.x;
-                f = vec_len(&o->vel);
-                o->vel.x /= f;
-                o->vel.z /= f;
-                o->vel.x *= sub->speed + o->acc.z;
-                o->vel.z *= sub->speed + o->acc.z;
-                o->acc.z += 1.5f * k;
-                o->vel.x += d.x;
-                o->vel.z += d.z;
+                this->unkB0.x += 0.15f * k;
+                d.x *= this->unkB0.x;
+                this->unkB0.x += 0.15f * k;
+                d.z *= this->unkB0.x;
+                f = vec_len(&this->unkA0);
+                this->unkA0.x /= f;
+                this->unkA0.z /= f;
+                this->unkA0.x *= sub->unk34 + this->unkB0.z;
+                this->unkA0.z *= sub->unk34 + this->unkB0.z;
+                this->unkB0.z += 1.5f * k;
+                this->unkA0.x += d.x;
+                this->unkA0.z += d.z;
             }
-            dy = o->pos.y - t.y;
+            dy = this->unk40.y - t.y;
             if (dy >= 0.0f) {
-                if (o->kind == 0) {
-                    o->vel.y += -0.16f;
+                if (this->unkD == 0) {
+                    this->unkA0.y += -0.16f;
                 } else {
-                    o->vel.y += -0.8f;
+                    this->unkA0.y += -0.8f;
                 }
             } else {
-                o->vel.y += 0.48f;
+                this->unkA0.y += 0.48f;
             }
         } else {
-            set_pm1(o);
+            set_pm1(this);
         }
         break;
     case 2:
-        if (o->time++ > 180.0f) {
-            set_pm2(o);
+        if (this->unkC2++ > 180.0f) {
+            set_pm2(this);
             break;
         }
-        if (sub->b4D == 1) {
-            if (o->id == o->owner->h29A) {
-                vec_set(&sub->tgt, &o->owner->pos);
+        if (sub->unk4D == 1) {
+            if (this->unk18 == this->unk10->unk29A) {
+                vec_set(&sub->unk20, &this->unk10->unk200);
             } else {
-                sub->b4D = 0;
+                sub->unk4D = 0;
             }
         }
-        y = sub->tgt.y + sub->height - 30.0f;
-        t = sub->tgt;
+        y = sub->unk20.y + sub->unk0 - 30.0f;
+        t = sub->unk20;
         t.y = y;
-        vec_sub(&o->pos, &t, &d);
+        vec_sub(&this->unk40, &t, &d);
         f = vec_len(&d);
         d.y = 0.0f;
         vec_normalize4(&d);
         if (f > 80.0f) {
-            if (sub->h40++ >= sub->h42) {
-                sub->b38 = 0;
-                f = 0.15f + vec_len(&o->vel);
-                o->vel.x = d.x * f;
-                o->vel.z = d.z * f;
+            if (sub->unk40++ >= sub->unk42) {
+                sub->unk38 = 0;
+                f = 0.15f + vec_len(&this->unkA0);
+                this->unkA0.x = d.x * f;
+                this->unkA0.z = d.z * f;
             } else {
-                ratio = (f32)sub->h40 / (f32)sub->h42;
-                o->vel.x = -0.06f * sub->f3C * cos_vfpu(D2R(180.0f * ratio));
-                o->vel.z = -30.0f;
-                rot_y(&o->vel, ANG(sub->ang1));
+                ratio = (f32)sub->unk40 / (f32)sub->unk42;
+                this->unkA0.x = -0.06f * sub->unk3C * cos_vfpu(D2R(180.0f * ratio));
+                this->unkA0.z = -30.0f;
+                rot_y(&this->unkA0, ANG(sub->unk32));
             }
-            dy = o->pos.y - t.y;
+            dy = this->unk40.y - t.y;
             if (dy >= 0.0f) {
-                o->vel.y = -1.0f * sub->f44;
+                this->unkA0.y = -1.0f * sub->unk44;
             } else {
-                o->vel.y = sub->f44;
+                this->unkA0.y = sub->unk44;
             }
         } else {
-            set_pm3(o);
+            set_pm3(this);
         }
         break;
     case 3:
-        if (o->time++ > 180.0f) {
-            set_pm4(o);
+        if (this->unkC2++ > 180.0f) {
+            set_pm4(this);
             return;
         }
-        switch (o->kind) {
+        switch (this->unkD) {
         case 0:
         default:
             a = 0x250;
@@ -602,7 +520,7 @@ void func_09B90D48_game_task(Obj *o) {
             break;
         case 1:
             a = 0x5FF;
-            if (o->pos.y <= 10.0f + func_09C3FB70(D_09D1A060, &o->pos, 0)) {
+            if (this->unk40.y <= 10.0f + func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
                 drag = 0.98f;
             } else {
                 drag = 1.02f;
@@ -615,74 +533,74 @@ void func_09B90D48_game_task(Obj *o) {
             drag = 1.025f;
             break;
         }
-        if (--sub->b49 >= 0) {
-            ang = (u16)(s32)(0.5f + 65536.0f * dir_angle(0.0f, 0.0f, sub->vel.x, sub->vel.z) / 6.2831855f);
-            rot_y(&sub->vel, ang_to_rad(ang));
-            if (o->kind == 1) {
-                rot_x(&sub->vel, -ang_to_rad(a));
-                o->angZ += 0x200;
+        if (--sub->unk49 >= 0) {
+            ang = (u16)(s32)(0.5f + 65536.0f * dir_angle(0.0f, 0.0f, sub->unk10.x, sub->unk10.z) / 6.2831855f);
+            rot_y(&sub->unk10, ang_to_rad(ang));
+            if (this->unkD == 1) {
+                rot_x(&sub->unk10, -ang_to_rad(a));
+                this->unk90[2] += 0x200;
             } else {
-                rot_x(&sub->vel, ang_to_rad(a));
+                rot_x(&sub->unk10, ang_to_rad(a));
             }
             {
                 f32 full = 360.0f;
                 f32 units = 65536.0f;
                 f32 turn = 6.2831855f;
 
-                rot_y(&sub->vel, ang_to_rad(b));
-                rot_y(&sub->vel, -1.0f * (turn * (full * (f32)ang / units / full)));
+                rot_y(&sub->unk10, ang_to_rad(b));
+                rot_y(&sub->unk10, -1.0f * (turn * (full * (f32)ang / units / full)));
             }
         } else {
-            sub->b49 = 0;
+            sub->unk49 = 0;
         }
-        if (o->pos.y <= 10.0f + func_09C3FB70(D_09D1A060, &o->pos, 0)) {
-            if (o->kind == 1) {
-                sub->vel.y = 0.0f;
-                sub->b4C = 1;
+        if (this->unk40.y <= 10.0f + func_09C3FB70(D_09D1A060, &this->unk40, 0)) {
+            if (this->unkD == 1) {
+                sub->unk10.y = 0.0f;
+                sub->unk4C = 1;
             } else {
-                set_pm5(o);
+                set_pm5(this);
                 return;
             }
         }
-        sub->vel.x *= drag;
-        sub->vel.y *= drag;
-        sub->vel.z *= drag;
-        vec_copy(&sub->vel, &o->vel);
-        rot_y(&o->vel, ANG(sub->ang0));
+        sub->unk10.x *= drag;
+        sub->unk10.y *= drag;
+        sub->unk10.z *= drag;
+        vec_copy(&sub->unk10, &this->unkA0);
+        rot_y(&this->unkA0, ANG(sub->unk30));
         break;
     }
-    if (o->step == 3 && o->kind == 1 && sub->b4C == 1) {
-        if (--sub->b4A <= 0) {
-            sub->b4A = 0;
-            set_pm6(o);
+    if (this->unk8A == 3 && this->unkD == 1 && sub->unk4C == 1) {
+        if (--sub->unk4A <= 0) {
+            sub->unk4A = 0;
+            set_pm6(this);
             return;
         }
     }
-    o->pos.x += o->vel.x;
-    if (abs_vfpu(dy) < abs_vfpu(o->vel.y) && o->step != 0 && o->step != 3) {
-        o->pos.y = t.y;
+    this->unk40.x += this->unkA0.x;
+    if (abs_vfpu(dy) < abs_vfpu(this->unkA0.y) && this->unk8A != 0 && this->unk8A != 3) {
+        this->unk40.y = t.y;
     } else {
-        o->pos.y += o->vel.y;
+        this->unk40.y += this->unkA0.y;
     }
-    o->pos.z += o->vel.z;
-    old = o->angY;
-    if (o->kind == 1 && sub->b4C == 1) {
-        if (sub->b4A > 0) {
-            o->angY += (u16)(s32)(0.5f + 65536.0f * (1.1780972f * (f32)(sub->b4A / 15)) / 6.2831855f);
+    this->unk40.z += this->unkA0.z;
+    old = this->unk90[1];
+    if (this->unkD == 1 && sub->unk4C == 1) {
+        if (sub->unk4A > 0) {
+            this->unk90[1] += (u16)(s32)(0.5f + 65536.0f * (1.1780972f * (f32)(sub->unk4A / 15)) / 6.2831855f);
         }
     } else {
-        o->angY += 0x3000;
+        this->unk90[1] += 0x3000;
     }
-    if ((u16)o->angY < old) {
-        sub->b48 = 1;
+    if ((u16)this->unk90[1] < old) {
+        sub->unk48 = 1;
     }
-    if (o->node != 0) {
-        vec_copy(&o->pos, &o->node->pos);
-        o->node->flags &= ~4;
+    if (this->unk84 != 0) {
+        vec_copy(&this->unk40, &this->unk84->unk20);
+        this->unk84->unk4 &= ~4;
     }
-    if (sub->b48 == 1) {
-        func_08883B54(D_08A62D8C, 1, 0x88, 0, func_09B67BE8_game_task(o), 0, &o->pos, 1, 0, 0, 0);
-        sub->b48 = 0;
+    if (sub->unk48 == 1) {
+        func_08883B54(D_08A62D8C, 1, 0x88, 0, func_09B67BE8_game_task(this), 0, &this->unk40, 1, 0, 0, 0);
+        sub->unk48 = 0;
     }
 }
 

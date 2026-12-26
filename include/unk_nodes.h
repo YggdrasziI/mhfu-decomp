@@ -177,7 +177,7 @@ typedef struct Unk09C18FD0 {
 /* An element of the two tables at the end of Unk09D19760; func_09C56DA8 clears it. */
 typedef struct Unk09D19760_19BC0 {
     /* 0x0 */ void *unk0; /* table of virtual functions */
-    /* 0x4 */ int unk4;
+    /* 0x4 */ unsigned int unk4; /* flags; unsigned: func_09C62F48 */
     /* 0x8 */ int unk8;
     /* 0xC */ int unkC;
     /* 0x10 */ Vec unk10;

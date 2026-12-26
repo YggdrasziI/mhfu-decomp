@@ -3,7 +3,7 @@
  * Bounds (hypothesis): one function, func_09CB6980_game_sub.
  */
 #include "unk_main.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 
 /* func_09CB6980_game_sub (game_sub.ovl, ULES01213)
  *
@@ -19,20 +19,10 @@
  */
 #pragma optimize_for_size off
 typedef int s32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef unsigned int u32;
-typedef float f32;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-struct Obj : Unk09D19760_19030_0 {
-    char pad60[0x18];
-    f32 f78;            /* 0x78 */
-    char pad7C[0xC];
-    s32 w88;            /* 0x88 */
-};
 
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
@@ -40,39 +30,39 @@ extern Unk09D19760 *D_09D19760_game_sub;
 extern s32 D_09CF80D0_game_sub[];
 u16 func_088900C4(Unk08A631A0 *, s32);
 Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
-void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Obj *v);
-void func_09CB7FE0_game_sub(Obj *p);
+void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BE110 *v);
+void func_09CB7FE0_game_sub(Unk089BE110 *p);
 
-void func_09CB6980_game_sub(Obj *o) {
-    o->unk2A = 0;
-    o->unk2B = 0;
-    o->unk38 = 0;
-    o->unk3A = 0;
-    o->unk40 = 0;
-    o->f78 = 1.2f;
-    func_09CB7FE0_game_sub(o);
+void Unk089BE110::func_09CB6980_game_sub() {
+    this->unk2A = 0;
+    this->unk2B = 0;
+    this->unk38 = 0;
+    this->unk3A = 0;
+    this->unk40 = 0;
+    this->unk78 = 1.2f;
+    func_09CB7FE0_game_sub(this);
     if (func_088900C4(D_08A631A0, 1) % 8 == 2) {
-        o->w88 = D_09CF80D0_game_sub[func_088900C4(D_08A631A0, 1) % 3];
+        *(s32 *)&this->unk88 = D_09CF80D0_game_sub[func_088900C4(D_08A631A0, 1) % 3];
     } else {
-        o->w88 = -1;
+        *(s32 *)&this->unk88 = -1;
     }
-    o->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (o->unk20 & 0xFF000000) >> 24, (o->unk48 & 4) != 0);
-    if (o->unk44 != 0) {
-        o->unk44->unk20 = 0;
-        func_09C56DF8_game_sub(o->unk44, o);
+    this->unk44 = func_09C336F0_game_sub(D_09D19760_game_sub, 1, (this->unk20 & 0xFF000000) >> 24, (this->unk48 & 4) != 0);
+    if (this->unk44 != 0) {
+        this->unk44->unk20 = 0;
+        func_09C56DF8_game_sub(this->unk44, this);
     } else {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
         return;
     }
-    o->unk48 |= 0x10;
-    o->vfunc_20();
+    this->unk48 |= 0x10;
+    this->vfunc_20();
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_20;
         if (pm) {
-            o->unk4C = pm;
+            this->unk4C = pm;
         }
     }
 }

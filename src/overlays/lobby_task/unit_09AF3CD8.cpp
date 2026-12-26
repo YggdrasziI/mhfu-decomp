@@ -2,12 +2,12 @@
  * Bounds (hypothesis): one function, func_09AF3CD8_lobby_task.
  */
 #include "unk_camera.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
+#pragma exceptions off
 
 typedef int s32;
 typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
@@ -20,46 +20,14 @@ typedef struct Col {
     u8 r, g, b, a;
 } Col;
 
-typedef struct Obj {
-    char pad0[4];
-    struct Obj *next;
-    struct Obj *prev;
-    char *owner;
-    Vec pos;
-    char pad20[4];
-    u8 kind;
-    char pad25[3];
-    u8 step;
-    char pad29[2];
-    u8 b2B;
-    char *mdl;
-    char *tex;
-    char pad34[4];
-    s16 h38;
-    s16 h3A;
-    char pad3C[8];
-    char *node;
-    u32 flags;
-    char pad4C[12];
-    char pad58[8];
-    s16 part;
-    u16 life;
-    char pad64[12];
-    Vec base;
-    Vec speed;
-    Vec turn;
-    Vec ang;
-    Vec scale;
-    char *scaleKeys;
-    char *colKeys;
-} Obj;
+extern "C" {
 
 extern u32 *D_089CC000;
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CC438 *D_089CC438;
 extern Unk09D19760 *D_09D19760;
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, Col *out);
-extern void func_08862354(Mtx *, char *);
+extern void func_08862354(Mtx *, f32 *);
 extern void func_08862BB8(UnkObj_A_50 *, u16, u8);
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 extern void func_08862D34(UnkObj_A_50 *, u16, u8);
@@ -138,7 +106,7 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
     }
 }
 
-void func_09AF3CD8_lobby_task(Obj *o) {
+void Unk089BB09C::func_09AF3CD8_lobby_task() {
     Col col;
     Col tint;
     Mtx m;
@@ -150,35 +118,37 @@ void func_09AF3CD8_lobby_task(Obj *o) {
     D_089CC000 = dl + 1;
     dl[1] = 0xE7000001;
     D_089CC000++;
-    mtx_scale(&m, o->scale.x, o->scale.y, o->scale.z);
-    mtx_rot_z(&rot, o->ang.z);
+    mtx_scale(&m, this->unkB0.x, this->unkB0.y, this->unkB0.z);
+    mtx_rot_z(&rot, this->unkA0.z);
     mul33(&m, &rot, &m);
-    mtx_trans(&m, o->pos.x, o->pos.y, o->pos.z);
+    mtx_trans(&m, this->unk10.x, this->unk10.y, this->unk10.z);
     mul33(&m, &m, (Mtx *)D_089CBBE4->unkC80);
-    func_08862354(&m, o->mdl + 0x10);
-    if (o->colKeys != 0) {
-        func_088522CC(D_089CC438, o->colKeys, o->h38, &col);
-        if (o->kind == 4) {
+    func_08862354(&m, this->unk2C->unk10);
+    if (this->unkC4 != 0) {
+        func_088522CC(D_089CC438, this->unkC4, this->unk38, &col);
+        if (this->unk24 == 4) {
             func_09C34320(D_09D19760, &tint);
             col.r = tint.r;
             col.g = tint.g;
             col.b = tint.b;
         }
-        func_08862BB8((UnkObj_A_50 *)o->mdl, o->part, col.a);
-        func_088629DC((UnkObj_A_50 *)o->mdl, o->part, col.r, col.g, col.b);
+        func_08862BB8((UnkObj_A_50 *)this->unk2C, this->unk60, col.a);
+        func_088629DC((UnkObj_A_50 *)this->unk2C, this->unk60, col.r, col.g, col.b);
     } else {
-        func_08862BB8((UnkObj_A_50 *)o->mdl, o->part, 0xFF);
-        func_088629DC((UnkObj_A_50 *)o->mdl, o->part, 0xFF, 0xFF, 0xFF);
+        func_08862BB8((UnkObj_A_50 *)this->unk2C, this->unk60, 0xFF);
+        func_088629DC((UnkObj_A_50 *)this->unk2C, this->unk60, 0xFF, 0xFF, 0xFF);
     }
-    if (o->kind < 4) {
-        func_08862D34((UnkObj_A_50 *)o->mdl, o->part, 2);
+    if (this->unk24 < 4) {
+        func_08862D34((UnkObj_A_50 *)this->unk2C, this->unk60, 2);
     } else {
-        func_08862D34((UnkObj_A_50 *)o->mdl, o->part, 1);
+        func_08862D34((UnkObj_A_50 *)this->unk2C, this->unk60, 1);
     }
-    func_0886171C((UnkObj_A_50 *)o->mdl, 0, (UnkObj_A_70 *)o->tex, (u8)o->part);
+    func_0886171C((UnkObj_A_50 *)this->unk2C, 0, (UnkObj_A_70 *)this->unk30, (u8)this->unk60);
     *D_089CC000 = 0xE7000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;
     dl[1] = 0xDBFF8007;
     D_089CC000++;
+}
+
 }

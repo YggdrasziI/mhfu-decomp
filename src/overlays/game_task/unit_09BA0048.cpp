@@ -3,73 +3,16 @@
  * Owns the pointer to virtual member {0, 0x24, 0} (C::v7) at 0x09C0BA90, 12
  * bytes, 8-aligned.
  */
+#include "unk_lists.h"
 #include "unk_game.h"
 #pragma optimize_for_size off
 
 typedef int s32;
-typedef unsigned int u32;
 typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Vec {
-    f32 x, y, z, w;
-} __attribute__((aligned(16))) Vec;
-
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-};
-typedef void (C::*PMF)();
-
-typedef struct Child {
-    char pad0[4];
-    u32 flags;
-    char pad8[8];
-    Vec pos;
-    u8 b20;
-} Child;
-
-typedef struct Ent {
-    s16 state;
-    s16 timer;
-    char pad4[0xC];
-    Vec v10;
-    Vec v20;
-    f32 f30;
-    f32 f34;
-    char pad38[2];
-    u16 h3A;
-    u16 h3C;
-    char pad3E[2];
-    Child *child;
-    char pad44[0xC];
-} Ent;
-
-typedef struct Obj {
-    char pad0[0x10];
-    Vec pos;
-    char pad20[4];
-    u8 kind;
-    char pad25[0x13];
-    s16 h38;
-    s16 h3A;
-    f32 f3C;
-    char pad40[8];
-    u32 flags;
-    PMF pm;
-    char pad58[8];
-    Ent ent[1];
-} Obj;
+typedef void (Unk09D19760_19030_0::*PMF)();
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -131,77 +74,77 @@ extern char *D_09C0BA40_game_task[];
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
 extern void func_08852618(Unk089CC438 *arg0, char *k, f32 *out, f32 t);
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &C::v7;
+static inline void set_pm(Unk089BDAF4 *o) {
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
     if (pm) {
-        o->pm = pm;
+        o->unk4C = pm;
     }
 }
 
-void func_09BA0048_game_task(Obj *o) {
+void Unk089BDAF4::func_09BA0048_game_task() {
     Vec tmp;
     char *kk;
     s16 i;
     s16 k;
     s16 sp;
-    Ent *e;
+    Unk089BDAF4_60 *e;
     u16 dur;
     s16 step;
     u16 lim;
     s16 n;
 
-    e = o->ent;
-    n = D_09C0BA58_game_task[o->kind];
-    lim = D_09C0BA60_game_task[o->kind];
-    k = D_09C0BA68_game_task[o->kind];
-    step = D_09C0BA70_game_task[o->kind];
-    o->flags |= 0x10;
-    switch (o->kind) {
+    e = this->unk60;
+    n = D_09C0BA58_game_task[this->unk24];
+    lim = D_09C0BA60_game_task[this->unk24];
+    k = D_09C0BA68_game_task[this->unk24];
+    step = D_09C0BA70_game_task[this->unk24];
+    this->unk48 |= 0x10;
+    switch (this->unk24) {
     case 1:
         sp = 0x3333;
         break;
     }
-    if (++o->h38 > lim) {
-        o->flags &= ~0x10;
-        set_pm(o);
+    if (++this->unk38 > lim) {
+        this->unk48 &= ~0x10;
+        set_pm(this);
     } else {
         for (i = 0; i < n; i++) {
-            if (e->child != 0) {
-                e->child->flags |= 4;
+            if (e->unk40 != 0) {
+                e->unk40->unk4 |= 4;
             }
-            switch (o->kind) {
+            switch (this->unk24) {
             case 1:
-                k = D_09C0BA68_game_task[o->kind];
+                k = D_09C0BA68_game_task[this->unk24];
                 dur = lim;
                 break;
             default:
                 dur = lim;
                 break;
             }
-            if (++e->timer <= 0) {
+            if (++e->unk2 <= 0) {
                 k += step;
                 e++;
                 continue;
             }
-            if (e->timer == 1) {
-            } else if (e->timer > dur) {
+            if (e->unk2 == 1) {
+            } else if (e->unk2 > dur) {
                 k += step;
                 e++;
                 continue;
             }
-            if (e->state == 0xFF) {
+            if (e->unk0 == 0xFF) {
                 return;
             }
             kk = D_09C0BA40_game_task[k];
             k++;
-            func_08852114(D_089CC438, kk, &e->v20, (f32)e->timer);
-            switch (o->kind) {
+            func_08852114(D_089CC438, kk, &e->unk20, (f32)e->unk2);
+            switch (this->unk24) {
             case 0:
             case 1:
                 kk = D_09C0BA40_game_task[k];
                 k++;
-                func_08852114(D_089CC438, kk, &e->v10, (f32)e->timer);
-                vec_scale(&e->v10, &e->v10, o->f3C);
+                func_08852114(D_089CC438, kk, &e->unk10, (f32)e->unk2);
+                vec_scale(&e->unk10, &e->unk10, this->unk3C);
                 kk = D_09C0BA40_game_task[k];
                 k++;
                 break;
@@ -210,23 +153,23 @@ void func_09BA0048_game_task(Obj *o) {
                 k++;
                 break;
             }
-            func_08852618(D_089CC438, kk, &e->f34, (f32)e->timer);
-            if (e->child != 0) {
-                switch (o->kind) {
+            func_08852618(D_089CC438, kk, &e->unk34, (f32)e->unk2);
+            if (e->unk40 != 0) {
+                switch (this->unk24) {
                 case 0:
-                    vec_copy(&e->v10, &tmp);
-                    tmp.z = 20.0f + e->v10.z;
-                    vec_rot_y(&tmp, ANG(o->h3A));
-                    vec_add(&o->pos, &tmp, &e->child->pos);
+                    vec_copy(&e->unk10, &tmp);
+                    tmp.z = 20.0f + e->unk10.z;
+                    vec_rot_y(&tmp, ANG(this->unk3A));
+                    vec_add(&this->unk10, &tmp, &e->unk40->unk10);
                     break;
                 case 1:
-                    { s32 d = e->h3C; e->h3A += d; }
-                    vec_copy(&e->v10, &tmp);
-                    vec_rot_y(&tmp, ANG(o->h3A + sp * i));
-                    vec_add(&o->pos, &tmp, &e->child->pos);
+                    { s32 d = e->unk3C; e->unk3A += d; }
+                    vec_copy(&e->unk10, &tmp);
+                    vec_rot_y(&tmp, ANG(this->unk3A + sp * i));
+                    vec_add(&this->unk10, &tmp, &e->unk40->unk10);
                     break;
                 }
-                e->child->flags &= ~4;
+                e->unk40->unk4 &= ~4;
             }
             e++;
         }
