@@ -13,7 +13,8 @@
  * (12 bytes, split by splat as D_09CF87E8_game_sub + D_09CF87F0_game_sub).
  * Structure and member names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+
+#include "unk_effects.h"
 
 typedef int s32;
 typedef short s16;
@@ -29,26 +30,17 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 typedef void (Unk089BACBC::*PMF)();
 
-struct Obj : Unk089BACBC {
-    Vec *src;           /* 0x34 */
-    u8 b38;             /* 0x38 */
-    char pad39[0x1];
-    s16 h3A;            /* 0x3A */
-    char pad3C[0x4];
-    Vec v40;            /* 0x40 */
-};
-
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BE310 *o) {
     PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }
 }
 
-extern "C" void func_09CBF9E8_game_sub(Obj *o) {
-    vec_copy(&o->v40, o->src);
-    o->b38 = 0;
-    o->h3A = 0;
-    o->vfunc_18();
-    set_pm(o);
+void Unk089BE310::func_09CBF9E8_game_sub() {
+    vec_copy(&this->unk40, &this->unk34->unk0);
+    this->unk38 = 0;
+    this->unk3A = 0;
+    this->vfunc_18();
+    set_pm(this);
 }

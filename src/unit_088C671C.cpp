@@ -10,7 +10,7 @@ typedef int s32;
 
 extern "C" {
 
-void func_088C671C(Unk09A4F060 *arg0, unsigned short *arg1, s32 arg2) {
+void func_088C671C(Unk09A4F060 *arg0, Unk089BE650_34 *arg1, s32 arg2) {
     Unk089BE650 *o = make<Unk089BE650>(arg0);
     func_088C7130(arg0, o);
     if (arg2 == 0) {

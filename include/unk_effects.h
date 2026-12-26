@@ -12,12 +12,9 @@
 typedef struct Unk089BE1B0_34 {
     /* 0x0 */ unsigned int unk0;
     char pad4[0xC];
-    /* 0x10 */ float unk10[3];
-    char pad1C[0x4];
-    /* 0x20 */ float unk20[3];
-    char pad2C[0x4];
-    /* 0x30 */ float unk30[3];
-    char pad3C[0x4];
+    /* 0x10 */ Vec unk10;
+    /* 0x20 */ Vec unk20;
+    /* 0x30 */ Vec unk30;
     /* 0x40 */ short unk40;
     /* 0x42 */ short unk42;
     /* 0x44 */ unsigned char unk44;
@@ -34,7 +31,7 @@ typedef struct Unk089BE1F0_34 {
 } Unk089BE1F0_34;
 
 typedef struct Unk089BE210_34 {
-    char pad0[0x2];
+    /* 0x0 */ short unk0;
     /* 0x2 */ short unk2;
     /* 0x4 */ unsigned short unk4;
     /* 0x6 */ unsigned short unk6;
@@ -42,7 +39,8 @@ typedef struct Unk089BE210_34 {
 } Unk089BE210_34;
 
 typedef struct Unk089BE230_34 {
-    char pad0[0x2];
+    /* 0x0 */ unsigned char unk0;
+    char pad1[0x1];
     /* 0x2 */ unsigned short unk2;
     char pad4[0x4];
     /* 0x8 */ Vec *unk8;
@@ -77,7 +75,7 @@ typedef struct Unk089BE2B0_48 {
 
 typedef struct Unk089BE2D0_34 {
     /* 0x0 */ unsigned short unk0;
-    char pad2[0x2];
+    /* 0x2 */ short unk2;
     /* 0x4 */ short unk4;
     /* 0x6 */ short unk6;
     /* 0x8 */ short unk8;
@@ -89,9 +87,7 @@ typedef struct Unk089BE2D0_34 {
 } Unk089BE2D0_34;
 
 typedef struct Unk089BE310_34 {
-    char pad0[0x4];
-    /* 0x4 */ float unk4;
-    char pad8[0x8];
+    /* 0x0 */ Vec unk0;
     /* 0x10 */ unsigned char unk10;
     char pad11[0x1];
     /* 0x12 */ unsigned short unk12;
@@ -113,7 +109,7 @@ typedef struct Unk089BE330_34 {
 } Unk089BE330_34;
 
 typedef struct Unk089BE370_34 {
-    char pad0[0x2];
+    /* 0x0 */ short unk0;
     /* 0x2 */ unsigned short unk2;
     /* 0x4 */ float unk4;
     /* 0x8 */ float unk8;
@@ -124,7 +120,8 @@ typedef struct Unk089BE370_34 {
 typedef struct Unk089BE370_94 {
     /* 0x0 */ short unk0;
     char pad2[0x2];
-    /* 0x4 */ unsigned int unk4[4];
+    /* 0x4 */ unsigned int unk4[3];
+    /* 0x10 */ float *unk10;
     /* 0x14 */ float *unk14;
     /* 0x18 */ float *unk18;
 } Unk089BE370_94;
@@ -164,19 +161,25 @@ typedef struct Unk089BE3D0_34 {
 } Unk089BE3D0_34;
 
 typedef struct Unk089BE410_34 {
-    char pad0[0x10];
+    /* 0x0 */ unsigned char unk0;
+    char pad1[0x1];
+    /* 0x2 */ unsigned short unk2;
+    char pad4[0xC];
     /* 0x10 */ Vec unk10;
 } Unk089BE410_34;
 
 typedef struct Unk089BE470_34 {
-    char pad0[0x10];
-    /* 0x10 */ float unk10[3];
-    char pad1C[0x4];
-    /* 0x20 */ float unk20[3];
+    /* 0x0 */ unsigned char unk0;
+    char pad1[0x3];
+    /* 0x4 */ float unk4;
+    char pad8[0x8];
+    /* 0x10 */ Vec unk10;
+    /* 0x20 */ Vec unk20;
 } Unk089BE470_34;
 
 typedef struct Unk089BE4B0_34 {
-    char pad0[0x10];
+    /* 0x0 */ short unk0;
+    char pad2[0xE];
     /* 0x10 */ Vec unk10[2];
 } Unk089BE4B0_34;
 
@@ -220,7 +223,8 @@ typedef struct Unk089BE530_34_8 {
 } Unk089BE530_34_8;
 
 typedef struct Unk089BE530_34 {
-    char pad0[0x4];
+    /* 0x0 */ short unk0;
+    /* 0x2 */ short unk2;
     /* 0x4 */ unsigned short unk4;
     char pad6[0x2];
     /* 0x8 */ Unk089BE530_34_8 *unk8;
@@ -228,14 +232,18 @@ typedef struct Unk089BE530_34 {
 
 typedef struct Unk089BE550_34 {
     /* 0x0 */ unsigned short unk0;
-    char pad2[0x2];
+    /* 0x2 */ unsigned short unk2;
     /* 0x4 */ int unk4;
     /* 0x8 */ Vec *unk8;
 } Unk089BE550_34;
 
 typedef struct Unk089BE590_34 {
-    char pad0[0x4];
-    /* 0x4 */ unsigned char unk4[12];
+    /* 0x0 */ int unk0;
+    /* 0x4 */ unsigned char unk4[4];
+    /* 0x8 */ unsigned char unk8;
+    /* 0x9 */ unsigned char unk9;
+    /* 0xA */ unsigned short unkA;
+    /* 0xC */ unsigned char unkC[4];
     /* 0x10 */ Vec unk10;
 } Unk089BE590_34;
 
@@ -249,7 +257,8 @@ typedef struct Unk089BB13C_34 {
 } Unk089BB13C_34;
 
 typedef struct Unk089BE5B0_34 {
-    char pad0[0x2];
+    /* 0x0 */ unsigned char unk0;
+    char pad1[0x1];
     /* 0x2 */ unsigned short unk2;
     /* 0x4 */ float unk4;
     /* 0x8 */ float unk8;
@@ -258,7 +267,8 @@ typedef struct Unk089BE5B0_34 {
 } Unk089BE5B0_34;
 
 typedef struct Unk089BE5F0_34 {
-    char pad0[0x10];
+    /* 0x0 */ unsigned char unk0;
+    char pad1[0xF];
     /* 0x10 */ Vec unk10;
     /* 0x20 */ Vec unk20;
     /* 0x30 */ float unk30;
@@ -278,9 +288,10 @@ typedef struct Unk089BB1AC_40 {
 
 typedef struct Unk089BB1AC_1C0 {
     /* 0x0 */ unsigned char unk0;
-    char pad1[0x3];
+    char pad1[0x1];
+    /* 0x2 */ unsigned short unk2;
     /* 0x4 */ float unk4;
-    char pad8[0x4];
+    /* 0x8 */ float unk8;
     /* 0xC */ float unkC;
     /* 0x10 */ float unk10;
     char pad14[0xC];
@@ -327,8 +338,14 @@ typedef struct Unk089BE630_34 {
     /* 0x4 */ Vec *unk4;
 } Unk089BE630_34;
 
+typedef struct Unk089BE650_34 {
+    /* 0x0 */ unsigned short unk0;
+    /* 0x2 */ unsigned char unk2;
+} Unk089BE650_34;
+
 typedef struct Unk089BE670_34 {
-    char pad0[0x2];
+    /* 0x0 */ unsigned char unk0;
+    char pad1[0x1];
     /* 0x2 */ unsigned short unk2;
     /* 0x4 */ short unk4;
     char pad6[0x2];
@@ -336,12 +353,10 @@ typedef struct Unk089BE670_34 {
 } Unk089BE670_34;
 
 typedef struct Unk089BE690_34 {
-    char pad0[0x10];
-    /* 0x10 */ float unk10;
-    /* 0x14 */ float unk14;
-    /* 0x18 */ float unk18;
-    char pad1C[0x4];
-    /* 0x20 */ float unk20[3];
+    /* 0x0 */ unsigned char unk0;
+    char pad1[0xF];
+    /* 0x10 */ Vec unk10;
+    /* 0x20 */ Vec unk20;
 } Unk089BE690_34;
 
 #ifdef __cplusplus
@@ -385,8 +400,8 @@ struct Unk089BE210 : public Unk089BACBC {
     /* 0x40 */ Vec unk40;
     /* 0x50 */ unsigned short unk50;
     /* 0x52 */ unsigned short unk52;
-    /* 0x54 */ unsigned short unk54;
-    /* 0x56 */ unsigned short unk56;
+    /* 0x54 */ short unk54;
+    /* 0x56 */ short unk56;
     char pad58[0x8];
     void func_09CBB470_game_sub(int, Unk089BE210_34 *);
     /* table +0x0C */ void func_09CBB510_game_sub();
@@ -409,6 +424,7 @@ struct Unk089BE230 : public Unk089BACBC {
     /* table +0x10 */ void func_09CBBB90_game_sub();
     /* table +0x14 */ void func_09CBBC18_game_sub();
     /* table +0x18 */ void func_09CBBD58_game_sub();
+    void func_09CBBCA8_game_sub();
 };
 
 /* table D_089BE250; made by func_088C3948, kind 0x4 */
@@ -520,7 +536,7 @@ struct Unk089BE2F0 : public Unk089BACBC {
     /* 0x38 */ unsigned char unk38;
     char pad39[0x1];
     /* 0x3A */ unsigned short unk3A;
-    /* 0x3C */ short unk3C;
+    /* 0x3C */ unsigned short unk3C;
     char pad3E[0x2];
     /* 0x40 */ Vec unk40;
     /* 0x50 */ Vec unk50;
@@ -601,8 +617,9 @@ struct Unk089BE370 : public Unk089BACBC {
     /* 0x40 */ Vec unk40;
     /* 0x50 */ Vec unk50;
     /* 0x60 */ short unk60;
-    /* 0x62 */ short unk62;
-    /* 0x64 */ float unk64[6];
+    /* 0x62 */ unsigned short unk62;
+    /* 0x64 */ float unk64[3];
+    /* 0x70 */ float unk70[3];
     /* 0x7C */ float unk7C[3];
     /* 0x88 */ float unk88[3];
     /* 0x94 */ Unk089BE370_94 *unk94;
@@ -688,8 +705,7 @@ struct Unk089BE410 : public Unk089BACBC {
     /* 0x34 */ Unk089BE410_34 *unk34;
     /* 0x38 */ unsigned short unk38;
     char pad3A[0x6];
-    /* 0x40 */ int unk40[3];
-    char pad4C[0x4];
+    /* 0x40 */ int unk40[4];
     /* 0x50 */ Vec unk50;
     void func_09CC3CC0_game_sub(Unk089BE410_34 *);
     /* table +0x0C */ void func_09CC3D50_game_sub();
@@ -745,8 +761,8 @@ struct Unk089BE470 : public Unk089BACBC {
     /* 0x34 */ Unk089BE470_34 *unk34;
     /* 0x38 */ unsigned short unk38;
     /* 0x3A */ unsigned short unk3A;
-    /* 0x3C */ int unk3C;
-    /* 0x40 */ int unk40;
+    /* 0x3C */ float unk3C;
+    /* 0x40 */ float unk40;
     char pad44[0xC];
     /* 0x50 */ Vec unk50;
     /* 0x60 */ Vec unk60;
@@ -838,8 +854,8 @@ struct Unk089BE510 : public Unk089BACBC {
     Unk089BE510() { unk18 = 0x1A; }
     /* func_09CC90F8_game_sub */ virtual ~Unk089BE510();
     /* 0x34 */ Unk089BE510_34 *unk34;
-    /* 0x38 */ int unk38;
-    /* 0x3C */ int unk3C;
+    /* 0x38 */ float unk38;
+    /* 0x3C */ float unk3C;
     /* 0x40 */ Vec unk40;
     /* 0x50 */ unsigned short unk50;
     /* 0x52 */ unsigned short unk52;
@@ -1018,8 +1034,8 @@ struct Unk089BE5F0 : public Unk089BACBC {
     char pad3B[0x1];
     /* 0x3C */ unsigned short unk3C;
     /* 0x3E */ unsigned short unk3E;
-    /* 0x40 */ unsigned short unk40;
-    /* 0x42 */ unsigned short unk42;
+    /* 0x40 */ short unk40;
+    /* 0x42 */ short unk42;
     char pad44[0xC];
     /* 0x50 */ Vec unk50;
     /* 0x60 */ Vec unk60;
@@ -1048,6 +1064,7 @@ struct Unk089BB1AC : public Unk089BACBC {
     /* table +0x10 */ void func_09AF9EA0_lobby_task();
     /* table +0x14 */ void func_09AF9F20_lobby_task();
     /* table +0x18 */ void func_09AFA238_lobby_task();
+    void func_09AFA2F0_lobby_task();
 };
 
 /* table D_089BB1CC; made by func_088C5B74, kind 0x25 */
@@ -1065,7 +1082,7 @@ struct Unk089BB1CC : public Unk089BACBC {
     /* 0x41 */ unsigned char unk41;
     char pad42[0xE];
     /* 0x50 */ Vec unk50;
-    char pad60[0x10];
+    /* 0x60 */ Vec unk60;
     /* 0x70 */ Vec unk70;
     /* 0x80 */ Vec unk80;
     /* 0x90 */ Vec unk90;
@@ -1075,6 +1092,11 @@ struct Unk089BB1CC : public Unk089BACBC {
     /* table +0x10 */ void func_09AFAA48_lobby_task();
     /* table +0x14 */ void func_09AFAAD8_lobby_task();
     /* table +0x18 */ void func_09AFB310_lobby_task();
+    void func_09AFB438_lobby_task();
+    void func_09AFB528_lobby_task();
+    void func_09AFB7D8_lobby_task();
+    void func_09AFB898_lobby_task();
+    float func_09AFBC80_lobby_task(float, float, float);
 };
 
 /* table D_089BB1EC; made by func_088C5CAC, kind 0x26 */
@@ -1142,6 +1164,10 @@ struct Unk089BB22C : public Unk089BACBC {
     /* table +0x10 */ void func_09AFCD68_lobby_task();
     /* table +0x14 */ void func_09AFCE00_lobby_task();
     /* table +0x18 */ void func_09AFD0D8_lobby_task();
+    void func_09AFD1D8_lobby_task();
+    void func_09AFD3D0_lobby_task();
+    void func_09AFD590_lobby_task();
+    void func_09AFD8F0_lobby_task();
 };
 
 /* table D_089BB24C; made by func_088C5FE4, kind 0x29 */
@@ -1218,7 +1244,7 @@ struct Unk089BB28C : public Unk089BACBC {
     /* 0x48 */ float unk48;
     /* 0x4C */ Unk089BB28C_4C *unk4C;
     /* 0x50 */ Vec unk50;
-    char pad60[0x10];
+    /* 0x60 */ Vec unk60;
     /* 0x70 */ Vec unk70;
     /* 0x80 */ Vec unk80;
     /* 0x90 */ Vec unk90;
@@ -1236,12 +1262,9 @@ struct Unk089BE610 : public Unk089BACBC {
     /* func_09CCD340_game_sub */ virtual ~Unk089BE610();
     /* 0x34 */ unsigned short unk34;
     char pad36[0x2];
-    /* 0x38 */ unsigned int unk38;
+    /* 0x38 */ float unk38;
     char pad3C[0x4];
-    /* 0x40 */ float unk40;
-    /* 0x44 */ float unk44;
-    /* 0x48 */ float unk48;
-    char pad4C[0x4];
+    /* 0x40 */ Vec unk40;
     void func_09CCCDE0_game_sub();
     /* table +0x0C */ void func_09CCCE60_game_sub();
     /* table +0x10 */ void func_09CCCFD0_game_sub();
@@ -1287,17 +1310,22 @@ struct Unk089C90FC : public Unk089BACBC {
     /* table +0x10 */ void func_09D639E8_stage210();
     /* table +0x14 */ void func_09D63A70_stage210();
     /* table +0x18 */ void func_09D63B98_stage210();
+    void func_09D64280_stage210();
+    int func_09D64300_stage210();
+    void func_09D645E8_stage210(float);
+    void func_09D64830_stage210(unsigned char);
+    void func_09D64860_stage210();
 };
 
 /* table D_089BE650; made by func_088C671C, kind 0x2F */
 struct Unk089BE650 : public Unk089BACBC {
     Unk089BE650() { unk18 = 0x2F; }
     /* func_09CCDC28_game_sub */ virtual ~Unk089BE650();
-    /* 0x34 */ unsigned short *unk34;
+    /* 0x34 */ Unk089BE650_34 *unk34;
     /* 0x38 */ unsigned short unk38;
     char pad3A[0x6];
     /* 0x40 */ Vec unk40;
-    void func_09CCD738_game_sub(unsigned short *);
+    void func_09CCD738_game_sub(Unk089BE650_34 *);
     /* table +0x0C */ void func_09CCD7C8_game_sub();
     /* table +0x10 */ void func_09CCD9B0_game_sub();
     /* table +0x14 */ void func_09CCDA30_game_sub();
@@ -1316,9 +1344,9 @@ struct Unk089BE670 : public Unk089BACBC {
     /* 0x3C */ unsigned short unk3C;
     /* 0x3E */ unsigned short unk3E;
     /* 0x40 */ unsigned short unk40;
-    /* 0x42 */ short unk42;
-    /* 0x44 */ short unk44;
-    /* 0x46 */ short unk46;
+    /* 0x42 */ unsigned short unk42;
+    /* 0x44 */ unsigned short unk44;
+    /* 0x46 */ unsigned short unk46;
     char pad48[0x8];
     /* 0x50 */ Vec unk50;
     /* 0x60 */ Vec unk60;

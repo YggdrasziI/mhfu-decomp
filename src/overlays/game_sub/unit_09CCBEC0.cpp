@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09CCBEC0_game_sub.
  */
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* unit_09CCBEC0: func_09CCBEC0_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -22,13 +23,7 @@ typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
@@ -60,46 +55,46 @@ static inline f32 abs_vfpu(f32 x) {
     return r;
 }
 
-static inline void set_func(char *p, PMF pm) {
+static inline void set_func(Unk089BE5D0 *p, PMF pm) {
     if (pm) {
-        *(PMF *)(p + 0x1C) = pm;
+        p->unk1C = pm;
     }
 }
 
-void func_09CCBEC0_game_sub(char *p) {
+void Unk089BE5D0::func_09CCBEC0_game_sub() {
     f32 a;
     f32 b;
-    switch (*(u8 *)(p + 0x34)) {
+    switch (this->unk34) {
     case 0:
-        *(u16 *)(p + 0x3A) = *(u16 *)(p + 0x3A) + 1;
-        if (*(u16 *)(p + 0x3A) >= *(u16 *)(p + 0x3C)) {
-            *(u8 *)(p + 0x34) = *(u8 *)(p + 0x34) + 1;
-            *(u16 *)(p + 0x3A) = 10;
+        this->unk3A = this->unk3A + 1;
+        if (this->unk3A >= *(u16 *)&this->unk3C) {
+            this->unk34 = this->unk34 + 1;
+            this->unk3A = 10;
         } else {
-            *(f32 *)(p + 0x40) = abs_vfpu(cos_vfpu(6.2831855f * ((360.0f * (f32)(*(u16 *)(p + 0x3A) << 10)) / 65536.0f / 360.0f)));
+            this->unk40 = abs_vfpu(cos_vfpu(6.2831855f * ((360.0f * (f32)(this->unk3A << 10)) / 65536.0f / 360.0f)));
         }
         a = 0.2f + 0.02f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3F);
         b = 0.2f + 0.02f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3F);
-        if (*(u8 *)(p + 0x35)) {
+        if (this->unk35) {
             a *= -1.0f;
         }
-        if (*(u8 *)(p + 0x36)) {
+        if (this->unk36) {
             b *= -1.0f;
         }
-        *(f32 *)(p + 0x50) += a;
-        *(f32 *)(p + 0x58) += b;
-        *(f32 *)(p + 0x54) += (a + b) / 2.0f;
+        *(f32 *)&this->unk50 += a;
+        this->unk50.z += b;
+        this->unk50.y += (a + b) / 2.0f;
         break;
     case 1:
-        if (--*(u16 *)(p + 0x3A) <= 0) {
-            if (*(s32 *)(p + 0x28) & 2) {
-                set_func(p, &C::v3);
+        if (--this->unk3A <= 0) {
+            if (this->unk28 & 2) {
+                set_func(this, &Unk089BACBC::vfunc_14);
                 return;
             }
-            *(u32 *)(p + 4) &= ~1;
+            this->unk4 &= ~1;
             return;
         }
-        *(f32 *)(p + 0x40) = *(f32 *)(p + 0x40) - *(f32 *)(p + 0x40) / 10.0f;
+        this->unk40 = this->unk40 - this->unk40 / 10.0f;
         break;
     }
 }

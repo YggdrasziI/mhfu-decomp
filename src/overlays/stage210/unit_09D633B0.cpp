@@ -14,10 +14,10 @@ extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern Unk089BE2D0_34 D_09D64DF0_stage210[];
 extern Unk089BE2D0_34 D_09D64E0C_stage210[];
-extern char D_09D64E30_stage210[];
+extern Unk089BE650_34 D_09D64E30_stage210[];
 
 extern void func_088C3DE8(Unk09A4F060 *, Unk089BE2D0_34 *, s32);
-extern void func_088C671C(Unk09A4F060 *, char *, s32);
+extern void func_088C671C(Unk09A4F060 *, Unk089BE650_34 *, s32);
 extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
 extern void func_088C6634(Unk09A4F060 *);
 

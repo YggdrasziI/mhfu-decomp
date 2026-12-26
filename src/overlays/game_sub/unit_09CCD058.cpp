@@ -2,8 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CCD058_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CCD058_game_sub (game_sub.ovl, ULES01213)
  *
@@ -22,30 +22,20 @@ typedef float f32;
 
 typedef void (Unk089BACBC::*PMF)();
 
-struct Obj : Unk089BACBC {
-    u16 h34;            /* 0x34 */
-    char pad36[0x2];
-    s32 w38;            /* 0x38 */
-    char pad3C[0x4];
-    s32 f40;            /* 0x40 */
-    s32 f44;            /* 0x44 */
-    s32 f48;            /* 0x48 */
-};
-
 extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CCD058_game_sub(Obj *o) {
-    o->f40 = 0x461C4000; /* 10000.0f */
-    o->f44 = 0;
-    o->f48 = 0x4600E800; /* 8250.0f */
-    o->h34 = func_088900C4(D_08A631A0, 1);
-    o->w38 = 0;
-    o->vfunc_18();
+void Unk089BE610::func_09CCD058_game_sub() {
+    *(s32 *)&this->unk40.x = 0x461C4000; /* 10000.0f */
+    this->unk40.y = 0.0f;
+    *(s32 *)&this->unk40.z = 0x4600E800; /* 8250.0f */
+    this->unk34 = func_088900C4(D_08A631A0, 1);
+    this->unk38 = 0.0f;
+    this->vfunc_18();
     PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
-        o->unk1C = pm;
+        this->unk1C = pm;
     }
 }
 }

@@ -9,6 +9,7 @@
  * Field names are hypotheses.
  */
 #include "unk_mtx.h"
+#include "unk_effects.h"
 
 #pragma optimize_for_size off
 
@@ -17,26 +18,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0x1C];
-    PMF pmf;            /* 0x1C */
-    char pad28[0x34 - 0x28];
-    u16 h34;            /* 0x34 */
-    char pad36[2];
-    f32 f38;            /* 0x38 */
-    char pad3C[4];
-    f32 x;              /* 0x40 */
-    f32 y;              /* 0x44 */
-    f32 z;              /* 0x48 */
-} Obj;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
@@ -85,33 +67,33 @@ static inline void vec_xform(Vec *v, Mtx *m, Vec *dst) {
     }
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &C::v3;
+static inline void set_pm(Unk089BE610 *o) {
+    PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        o->pmf = pm;
+        o->unk1C = pm;
     }
 }
 
-void func_09CCD108_game_sub(Obj *o) {
+void Unk089BE610::func_09CCD108_game_sub() {
     Mtx m;
     Vec v;
     Vec t;
 
-    o->f38 += 0.01f;
-    if (o->f38 >= 0.5f) {
-        o->f38 = 0.0f;
+    this->unk38 += 0.01f;
+    if (this->unk38 >= 0.5f) {
+        this->unk38 = 0.0f;
         mtx_identity(&m);
         v.z = 330.0f;
         v.x = 0.0f;
         v.y = 0.0f;
-        rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)o->h34 / 65536.0f / 360.0f));
+        rot_y(&m, 6.2831855f * (360.0f * (f32)(u32)this->unk34 / 65536.0f / 360.0f));
         vec_xform(&v, &m, &t);
-        o->x += t.x;
-        o->y += t.y;
-        o->z += t.z;
+        this->unk40.x += t.x;
+        this->unk40.y += t.y;
+        this->unk40.z += t.z;
     }
-    if (o->x < 7500.0f || o->x > 12500.0f || o->z < 7000.0f || o->z > 9500.0f) {
-        set_pm(o);
+    if (this->unk40.x < 7500.0f || this->unk40.x > 12500.0f || this->unk40.z < 7000.0f || this->unk40.z > 9500.0f) {
+        set_pm(this);
     }
 }
 

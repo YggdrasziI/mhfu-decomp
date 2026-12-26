@@ -4,6 +4,7 @@
  */
 #include "unk_main.h"
 #include "unk_mtx.h"
+#include "unk_effects.h"
 
 /* func_09CC5CF0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -25,28 +26,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0x1C];
-    PMF pmf;            /* 0x1C */
-    char pad28[0x34 - 0x28];
-    f32 *step;          /* 0x34 */
-    char pad38[0x3C - 0x38];
-    f32 f3C;            /* 0x3C */
-    f32 f40;            /* 0x40 */
-    char pad44[0x50 - 0x44];
-    Vec vel;            /* 0x50 */
-    Vec ang;            /* 0x60 */
-    Vec pos;            /* 0x70 */
-    Mtx m;              /* 0x80 */
-} Obj;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
@@ -188,39 +168,39 @@ static inline void mrot_z(Mtx *dst, f32 ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (x) / 65536.0f / 360.0f))
 
-void func_09CC5CF0_game_sub(Obj *o) {
+void Unk089BE470::func_09CC5CF0_game_sub() {
     Vec t;
 
-    o->f3C = (f32)(s32)(0.95f * o->f3C);
-    o->f40 = (f32)(s32)(0.975f * o->f40);
-    o->f3C += (f32)((u8)func_088900C4(D_08A631A0, 1) - 0x80);
-    o->f40 += (f32)((func_088900C4(D_08A631A0, 1) & 0x3F) - 0x20);
-    o->ang.x += o->f3C;
-    o->ang.y += (f32)((func_088900C4(D_08A631A0, 1) & 0x1F) - 0xF);
-    o->ang.z += o->f40;
-    mtx_identity(&o->m);
-    o->m.m[0] = 1.5f;
-    o->m.m[5] = 1.5f;
-    o->m.m[10] = 1.5f;
-    mrot_x(&o->m, ANG(o->ang.x));
-    mrot_y(&o->m, ANG(o->ang.y));
-    mrot_z(&o->m, ANG(o->ang.z));
-    o->vel.x += o->m.m[1] * o->step[1];
-    o->vel.y += o->m.m[5] * o->step[1];
-    o->vel.z += o->m.m[9] * o->step[1];
-    o->vel.x *= 0.6f;
-    o->vel.y *= 0.25f;
-    o->vel.z *= 0.7f;
-    vec_xform(&o->vel, &o->m, &t);
-    o->pos.x += t.x;
-    o->pos.y += t.y;
-    o->pos.z += t.z;
-    if (!(0.0f > o->pos.y)) {
+    this->unk3C = (f32)(s32)(0.95f * this->unk3C);
+    this->unk40 = (f32)(s32)(0.975f * this->unk40);
+    this->unk3C += (f32)((u8)func_088900C4(D_08A631A0, 1) - 0x80);
+    this->unk40 += (f32)((func_088900C4(D_08A631A0, 1) & 0x3F) - 0x20);
+    this->unk60.x += this->unk3C;
+    this->unk60.y += (f32)((func_088900C4(D_08A631A0, 1) & 0x1F) - 0xF);
+    this->unk60.z += this->unk40;
+    mtx_identity(&this->unk80);
+    this->unk80.m[0] = 1.5f;
+    this->unk80.m[5] = 1.5f;
+    this->unk80.m[10] = 1.5f;
+    mrot_x(&this->unk80, ANG(this->unk60.x));
+    mrot_y(&this->unk80, ANG(this->unk60.y));
+    mrot_z(&this->unk80, ANG(this->unk60.z));
+    this->unk50.x += this->unk80.m[1] * this->unk34->unk4;
+    this->unk50.y += this->unk80.m[5] * this->unk34->unk4;
+    this->unk50.z += this->unk80.m[9] * this->unk34->unk4;
+    this->unk50.x *= 0.6f;
+    this->unk50.y *= 0.25f;
+    this->unk50.z *= 0.7f;
+    vec_xform(&this->unk50, &this->unk80, &t);
+    this->unk70.x += t.x;
+    this->unk70.y += t.y;
+    this->unk70.z += t.z;
+    if (!(0.0f > this->unk70.y)) {
         return;
     }
-    PMF pm = &C::v3;
+    PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        o->pmf = pm;
+        this->unk1C = pm;
     }
 }
 

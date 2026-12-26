@@ -64,13 +64,13 @@ void Unk089BE610::func_09CCCE60_game_sub() {
     Mtx m;
     f32 x, y, z;
 
-    *D_089CC000 = (this->unk38 >> 8) | 0x4B000000;
+    *D_089CC000 = (*(u32 *)&this->unk38 >> 8) | 0x4B000000;
     D_089CC000 += 1;
     mtx_identity(&m);
     rot_y(&m, ANG(this->unk34));
-    z = this->unk48;
-    y = this->unk44;
-    x = this->unk40;
+    z = this->unk40.z;
+    y = this->unk40.y;
+    x = this->unk40.x;
     m.m[12] = x;
     m.m[13] = y;
     m.m[14] = z;

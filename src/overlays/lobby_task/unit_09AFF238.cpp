@@ -14,14 +14,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 extern Unk09A4F060 *D_09A4F060;
@@ -45,56 +38,56 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 template <class T> static inline void set_pm(T *o) {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
-        *(PMF *)(o + 0x1C) = pm;
+        o->unk1C = pm;
     }
 }
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 extern "C" {
-void func_09AFF238_lobby_task(char *o) {
-    *(s16 *)(o + 0x5E) = 0;
-    *(s16 *)(o + 0x5C) = -1;
-    *(u8 *)(o + 0x5B) = 0xFF;
-    switch (*(u8 *)(o + 0x54)) {
+void Unk089BB26C::func_09AFF238_lobby_task() {
+    *(s16 *)&this->unk5E = 0;
+    *(s16 *)&this->unk5C = -1;
+    this->unk5B = 0xFF;
+    switch (this->unk54) {
     case 0:
-        *(f32 *)(o + 0x64) = (f32)(u32)*(u8 *)(o + 0x56) / 100.0f;
+        this->unk64 = (f32)(u32)this->unk56 / 100.0f;
         break;
     case 1:
-        *(s16 *)(o + 0x5C) = 0x12;
-        *(f32 *)(o + 0x64) = 0.0f;
-        *(f32 *)(o + 0x80) -= 1.5707964f;
-        *(u8 *)(o + 0x55) = 0;
-        *(u8 *)(o + 0x57) = 0;
+        *(s16 *)&this->unk5C = 0x12;
+        this->unk64 = 0.0f;
+        *(f32 *)&this->unk80 -= 1.5707964f;
+        this->unk55 = 0;
+        this->unk57 = 0;
         break;
     case 2: {
-        *(s16 *)(o + 0x5C) = 0x13;
-        *(u8 *)(o + 0x55) = 0;
-        *(u8 *)(o + 0x58) = 0;
-        *(u8 *)(o + 0x5A) = 0;
-        *(s16 *)(o + 0x60) = 0;
+        *(s16 *)&this->unk5C = 0x13;
+        this->unk55 = 0;
+        this->unk58 = 0;
+        this->unk5A = 0;
+        this->unk60 = 0;
         f32 tbl[4] = { 1.0f, 0.5f, 0.3f, 0.1f };
-        vec_set((Vec *)(o + 0x90), tbl[*(u8 *)(o + 0x56)], 1.0f, tbl[*(u8 *)(o + 0x56)], 0.0f);
-        *(f32 *)(o + 0x64) = 250.0f;
-        *(u8 *)(o + 0x57) = 150;
-        vec_set((Vec *)(o + 0x70), 1.0f, 1.0f, 1.0f, 0.0f);
-        vec_set((Vec *)(o + 0x80), 0.0f, 0.0f, 0.0f, 0.0f);
-        func_088C60FC(D_09A4F060, 3, o, *(u8 *)(o + 0x56), 0, 0);
+        vec_set(&this->unk90, tbl[this->unk56], 1.0f, tbl[this->unk56], 0.0f);
+        this->unk64 = 250.0f;
+        this->unk57 = 150;
+        vec_set(&this->unk70, 1.0f, 1.0f, 1.0f, 0.0f);
+        vec_set(&this->unk80, 0.0f, 0.0f, 0.0f, 0.0f);
+        func_088C60FC(D_09A4F060, 3, (char *)this, this->unk56, 0, 0);
         break;
     }
     case 3:
-        *(u8 *)(o + 0x57) = 1;
+        this->unk57 = 1;
         break;
     case 4:
-        *(u8 *)(o + 0x55) = 0;
-        *(f32 *)(o + 0x64) = ANG(func_088900C4(D_08A631A0, 1));
-        vec_set((Vec *)(o + 0x70), 9000.0f, -50.0f, 11000.0f, 0.0f);
-        vec_set((Vec *)(o + 0x80), 0.0f, 0.0f, 0.0f, 0.0f);
+        this->unk55 = 0;
+        this->unk64 = ANG(func_088900C4(D_08A631A0, 1));
+        vec_set(&this->unk70, 9000.0f, -50.0f, 11000.0f, 0.0f);
+        vec_set(&this->unk80, 0.0f, 0.0f, 0.0f, 0.0f);
         break;
     }
-    ((C *)o)->v4();
-    set_pm(o);
+    this->vfunc_18();
+    set_pm(this);
 }
 }

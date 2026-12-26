@@ -180,18 +180,18 @@ void Unk089BE1B0::func_09CBA570_game_sub() {
     } else {
         mtx_identity(&m);
     }
-    mtx_scale(&s, this->unk34->unk30[0], this->unk34->unk30[1], this->unk34->unk30[2]);
+    mtx_scale(&s, this->unk34->unk30.x, this->unk34->unk30.y, this->unk34->unk30.z);
     mtx_mul(&m, &m, &s);
-    if (this->unk34->unk20[0] < -0.001f || this->unk34->unk20[0] > 0.001f) {
-        rot_x(&m, this->unk34->unk20[0]);
+    if (this->unk34->unk20.x < -0.001f || this->unk34->unk20.x > 0.001f) {
+        rot_x(&m, this->unk34->unk20.x);
     }
-    if (this->unk34->unk20[1] < -0.001f || this->unk34->unk20[1] > 0.001f) {
-        rot_y(&m, this->unk34->unk20[1]);
+    if (this->unk34->unk20.y < -0.001f || this->unk34->unk20.y > 0.001f) {
+        rot_y(&m, this->unk34->unk20.y);
     }
-    if (this->unk34->unk20[2] < -0.001f || this->unk34->unk20[2] > 0.001f) {
-        rot_z(&m, this->unk34->unk20[2]);
+    if (this->unk34->unk20.z < -0.001f || this->unk34->unk20.z > 0.001f) {
+        rot_z(&m, this->unk34->unk20.z);
     }
-    v3_set(&m.m[12], this->unk34->unk10[0], this->unk34->unk10[1], this->unk34->unk10[2]);
+    v3_set(&m.m[12], this->unk34->unk10.x, this->unk34->unk10.y, this->unk34->unk10.z);
     func_08862354(&m, (char *)this->unk2C->unk10);
     if (this->unk34->unk40 != 0) {
         fu = 1.0f / (f32)this->unk34->unk40 * (f32)(u32)this->unk38;

@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09CBF450_game_sub.
  */
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CBF450_game_sub (game_sub.ovl, ULES01213)
  *
@@ -22,14 +23,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
@@ -51,35 +45,35 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(char *o) {
-    PMF pm = &C::v4;
+static inline void set_pm(Unk089BE2F0 *o) {
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
-        *(PMF *)(o + 0x1C) = pm;
+        o->unk1C = pm;
     }
 }
 
-void func_09CBF450_game_sub(char *o) {
+void Unk089BE2F0::func_09CBF450_game_sub() {
     char *p;
     f32 r;
 
-    p = *(char **)(o + 0x34);
-    *(f32 *)(o + 0x50) = *(f32 *)(p + 0x10) + (f32)(func_088900C4(D_08A631A0, 1) % (u16)*(f32 *)(p + 0x20));
-    p = *(char **)(o + 0x34);
-    *(f32 *)(o + 0x54) = *(f32 *)(p + 0x14) + (f32)(func_088900C4(D_08A631A0, 1) % (u16)*(f32 *)(p + 0x24));
-    p = *(char **)(o + 0x34);
-    *(f32 *)(o + 0x58) = *(f32 *)(p + 0x18) + (f32)(func_088900C4(D_08A631A0, 1) % (u16)*(f32 *)(p + 0x28));
-    p = *(char **)(o + 0x34);
+    p = this->unk34;
+    *(f32 *)&this->unk50 = *(f32 *)(p + 0x10) + (f32)(func_088900C4(D_08A631A0, 1) % (u16)*(f32 *)(p + 0x20));
+    p = this->unk34;
+    this->unk50.y = *(f32 *)(p + 0x14) + (f32)(func_088900C4(D_08A631A0, 1) % (u16)*(f32 *)(p + 0x24));
+    p = this->unk34;
+    this->unk50.z = *(f32 *)(p + 0x18) + (f32)(func_088900C4(D_08A631A0, 1) % (u16)*(f32 *)(p + 0x28));
+    p = this->unk34;
     r = *(f32 *)(p + 0x4) + (f32)(func_088900C4(D_08A631A0, 1) % *(u16 *)(p + 0x2));
-    *(s16 *)(o + 0x3C) = (s32)(65536.0f * (33.0f / (6.2831855f * r)));
-    *(u16 *)(o + 0x3A) = func_088900C4(D_08A631A0, 1);
-    vec_set((Vec *)(o + 0x60), 0.0f, 0.0f, r, 0.0f);
+    this->unk3C = (s32)(65536.0f * (33.0f / (6.2831855f * r)));
+    this->unk3A = func_088900C4(D_08A631A0, 1);
+    vec_set(&this->unk60, 0.0f, 0.0f, r, 0.0f);
     if (func_088900C4(D_08A631A0, 1) & 1) {
-        *(u8 *)(o + 0x38) = 0;
+        this->unk38 = 0;
     } else {
-        *(s16 *)(o + 0x3C) = -*(s16 *)(o + 0x3C);
-        *(u8 *)(o + 0x38) = 1;
+        this->unk3C = -(s16)this->unk3C;
+        this->unk38 = 1;
     }
-    set_pm(o);
+    set_pm(this);
 }
 
 }

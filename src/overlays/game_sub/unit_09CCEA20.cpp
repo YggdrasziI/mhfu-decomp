@@ -9,8 +9,8 @@
  * the unit's .data) at +0x1C if __ptmf_test accepts it.
  * Field names are hypotheses.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 typedef int s32;
 typedef unsigned int u32;
@@ -19,23 +19,6 @@ typedef unsigned short u16;
 typedef float f32;
 
 typedef void (Unk089BACBC::*PMF)();
-
-typedef struct Rec {
-    char pad0[0x10];
-    f32 base[4];        /* 0x10 */
-    f32 range[3];       /* 0x20 */
-} Rec;
-
-typedef struct Obj : Unk089BACBC {
-    Rec *rec;           /* 0x34 */
-    u8 b38;             /* 0x38 */
-    u8 b39;             /* 0x39 */
-    u16 h3A;            /* 0x3A */
-    u16 h3C;            /* 0x3C */
-    char pad3E[0x2];
-    Vec v40;            /* 0x40 */
-    Vec v50;            /* 0x50 */
-} Obj;
 
 extern "C" {
 
@@ -63,25 +46,25 @@ static inline void vec_zero(Vec *dst) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BE690 *o) {
     PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }
 }
 
-void func_09CCEA20_game_sub(Obj *o) {
-    o->b38 = 0;
-    o->b39 = 0;
-    o->h3C = 0;
-    o->h3A = 0;
-    vec_set(&o->v40, 0.0f, 0.0f, 5.0f, 0.0f);
-    vec_zero(&o->v50);
-    o->v50.x = o->rec->base[0] + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)o->rec->range[0]);
-    o->v50.y = o->rec->base[1] + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)o->rec->range[1]);
-    o->v50.z = o->rec->base[2] + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)o->rec->range[2]);
-    (o)->vfunc_18();
-    set_pm(o);
+void Unk089BE690::func_09CCEA20_game_sub() {
+    this->unk38 = 0;
+    this->unk39 = 0;
+    this->unk3C = 0;
+    this->unk3A = 0;
+    vec_set(&this->unk40, 0.0f, 0.0f, 5.0f, 0.0f);
+    vec_zero(&this->unk50);
+    this->unk50.x = this->unk34->unk10.x + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)this->unk34->unk20.x);
+    this->unk50.y = this->unk34->unk10.y + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)this->unk34->unk20.y);
+    this->unk50.z = this->unk34->unk10.z + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)this->unk34->unk20.z);
+    (this)->vfunc_18();
+    set_pm(this);
 }
 
 }

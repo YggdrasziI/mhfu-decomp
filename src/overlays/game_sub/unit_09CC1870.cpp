@@ -1,8 +1,8 @@
 /* unit_09CC1870: 0x09CC1870-0x09CC1998, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09CC1870_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
 
 /* func_09CC1870_game_sub: points +0x94 at the D_09CF8B80_game_sub record
  * selected by the halfword at +0x34->+0x2, resets the per-entry fields
@@ -22,30 +22,9 @@ typedef float f32;
 
 typedef void (Unk089BACBC::*PMF)();
 
-typedef struct Rec {
-    s16 count;      /* 0x00 */
-    u16 pad02;
-    u32 flags[4];   /* 0x04 */
-    f32 *tbl;       /* 0x14 */
-    char pad18[0x1C - 0x18];
-} Rec;
-
-typedef struct Obj : Unk089BACBC {
-    char *src;      /* 0x34 */
-    char pad38[0x18];
-    Vec v;          /* 0x50 */
-    s16 h60;        /* 0x60 */
-    s16 h62;        /* 0x62 */
-    s32 a64[3];     /* 0x64 */
-    f32 a70[3];     /* 0x70 */
-    s32 a7C[3];     /* 0x7C */
-    s32 a88[3];     /* 0x88 */
-    Rec *rec;       /* 0x94 */
-} Obj;
-
 extern "C" {
 
-extern Rec D_09CF8B80_game_sub[];
+extern Unk089BE370_94 D_09CF8B80_game_sub[];
 extern Unk09A4F060 *D_09A4F060;
 extern s32 func_088C6AC8(Unk09A4F060 *);
 
@@ -56,27 +35,27 @@ static inline void vec_zero(Vec *dst) {
     }
 }
 
-void func_09CC1870_game_sub(Obj *o) {
+void Unk089BE370::func_09CC1870_game_sub() {
     s32 r;
     s32 i;
     PMF pm;
 
-    o->rec = &D_09CF8B80_game_sub[*(u16 *)(o->src + 0x2)];
+    this->unk94 = &D_09CF8B80_game_sub[this->unk34->unk2];
     r = func_088C6AC8(D_09A4F060);
-    for (i = 0; i < o->rec->count; i++) {
-        if (o->rec->flags[i] & 0x100) {
-            o->a70[i] = o->rec->tbl[r + i * 3];
+    for (i = 0; i < this->unk94->unk0; i++) {
+        if (this->unk94->unk4[i] & 0x100) {
+            this->unk70[i] = this->unk94->unk14[r + i * 3];
         }
-        o->a64[i] = 0;
-        o->a7C[i] = 0;
-        o->a88[i] = 0;
+        this->unk64[i] = 0;
+        this->unk7C[i] = 0;
+        this->unk88[i] = 0;
     }
-    vec_zero(&o->v);
-    o->h60 = 0;
-    o->h62 = 0;
+    vec_zero(&this->unk50);
+    this->unk60 = 0;
+    this->unk62 = 0;
     pm = &Unk089BACBC::vfunc_18;
     if (pm) {
-        o->unk1C = pm;
+        this->unk1C = pm;
     }
 }
 

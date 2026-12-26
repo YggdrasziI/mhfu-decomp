@@ -64,11 +64,11 @@ void Unk089BE470::func_09CC5AA0_game_sub() {
 
     this->unk3A = func_088900C4(D_08A631A0, 1) & 3;
     r = this->unk34;
-    this->unk70.x = r->unk10[0] + (f32)((s32)r->unk20[0] & func_088900C4(D_08A631A0, 1));
+    this->unk70.x = r->unk10.x + (f32)((s32)r->unk20.x & func_088900C4(D_08A631A0, 1));
     r = this->unk34;
-    this->unk70.y = r->unk10[1] + (f32)((s32)r->unk20[1] & func_088900C4(D_08A631A0, 1));
+    this->unk70.y = r->unk10.y + (f32)((s32)r->unk20.y & func_088900C4(D_08A631A0, 1));
     r = this->unk34;
-    this->unk70.z = r->unk10[2] + (f32)((s32)r->unk20[2] & func_088900C4(D_08A631A0, 1));
+    this->unk70.z = r->unk10.z + (f32)((s32)r->unk20.z & func_088900C4(D_08A631A0, 1));
     this->unk38 = 0;
     vec_zero(&this->unk50);
     vec_set(&this->unk60, (f32)func_088900C4(D_08A631A0, 1),

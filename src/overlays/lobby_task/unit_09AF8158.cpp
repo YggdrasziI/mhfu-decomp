@@ -4,6 +4,7 @@
 #include "unk_objects.h"
 #include "unk_draw.h"
 #include "unk_mtx.h"
+#include "unk_effects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -20,25 +21,18 @@ typedef union Col {
     } c;
 } Col;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09AF8158_lobby_task(UnkObj_A *arg0) {
-    PMF pm = &C::v4;
-    bool eq = *(PMF *)&arg0->unk10[3] == pm;
+void Unk089BB13C::func_09AF8158_lobby_task() {
+    PMF pm = &Unk089BACBC::vfunc_18;
+    bool eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, arg0, *(char **)((char *)arg0 + 0x34) + 0x10, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, *(char **)((char *)this + 0x34) + 0x10, 0);
     }
 }
 

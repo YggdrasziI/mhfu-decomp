@@ -62,7 +62,7 @@ void Unk089BE650::func_09CCDAC0_game_sub() {
     u16 f;
 
     this->unk38++;
-    f = *this->unk34;
+    f = this->unk34->unk0;
     if (f & 1) {
         Unk088CE05C *p = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);
         vec_set(&this->unk40, p->unk200.x, 0.0f, p->unk200.z, 0.0f);

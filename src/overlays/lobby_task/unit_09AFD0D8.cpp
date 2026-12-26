@@ -20,11 +20,7 @@ extern "C" {
 
 extern Unk09CFB898 *D_09CFB898;
 extern s32 func_09C1C108(Unk09CFB898 *);
-extern void func_09AFD1D8_lobby_task(Unk089BB22C *);
 extern void func_09AFD378_lobby_task(Unk089BB22C *);
-extern void func_09AFD3D0_lobby_task(Unk089BB22C *);
-extern void func_09AFD590_lobby_task(Unk089BB22C *);
-extern void func_09AFD8F0_lobby_task(Unk089BB22C *);
 
 }
 
@@ -35,19 +31,19 @@ void Unk089BB22C::func_09AFD0D8_lobby_task() {
     }
     switch (this->unk38) {
     case 0:
-        func_09AFD1D8_lobby_task(this);
+        this->func_09AFD1D8_lobby_task();
         break;
     case 1:
         func_09AFD378_lobby_task(this);
         break;
     case 2:
-        func_09AFD3D0_lobby_task(this);
+        this->func_09AFD3D0_lobby_task();
         break;
     case 10:
-        func_09AFD590_lobby_task(this);
+        this->func_09AFD590_lobby_task();
         break;
     case 11:
-        func_09AFD8F0_lobby_task(this);
+        this->func_09AFD8F0_lobby_task();
         break;
     }
     this->unk3C++;

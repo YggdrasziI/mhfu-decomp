@@ -294,7 +294,7 @@ typedef struct Unk089BACBC {
     /* 0xC */ int unkC;
     /* 0x10 */ struct Unk089BACBC *unk10; /* previous */
     /* 0x14 */ struct Unk089BACBC *unk14; /* next */
-    /* 0x18 */ signed char unk18; /* kind */
+    /* 0x18 */ unsigned char unk18; /* kind */
     char pad19[0x3];
 #ifdef __cplusplus
     /* 0x1C */ void (Unk089BACBC::*unk1C)();

@@ -2,8 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CC4050_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CC4050_game_sub (game_sub.ovl, ULES01213)
  *
@@ -21,19 +21,6 @@ typedef float f32;
 
 typedef void (Unk089BACBC::*PMF)();
 
-typedef struct Param {
-    char pad0[0x10];
-    Vec v;              /* 0x10 */
-} Param;
-
-struct Obj : Unk089BACBC {
-    Param *prm;         /* 0x34 */
-    char pad38[0x8];
-    s32 off[3];         /* 0x40 */
-    char pad4C[0x4];
-    Vec v;              /* 0x50 */
-};
-
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
         lv.q C000, 0(src)
@@ -46,15 +33,15 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CC4050_game_sub(Obj *o) {
-    vec_copy(&o->v, &o->prm->v);
-    o->off[0] = (func_088900C4(D_08A631A0, 1) & 0xF) - 8;
-    o->off[1] = (func_088900C4(D_08A631A0, 1) & 0xF) - 8;
-    o->off[2] = (func_088900C4(D_08A631A0, 1) & 0xF) - 8;
+void Unk089BE410::func_09CC4050_game_sub() {
+    vec_copy(&this->unk50, &this->unk34->unk10);
+    this->unk40[0] = (func_088900C4(D_08A631A0, 1) & 0xF) - 8;
+    this->unk40[1] = (func_088900C4(D_08A631A0, 1) & 0xF) - 8;
+    this->unk40[2] = (func_088900C4(D_08A631A0, 1) & 0xF) - 8;
     {
         PMF pm = &Unk089BACBC::vfunc_18;
         if (pm) {
-            o->unk1C = pm;
+            this->unk1C = pm;
         }
     }
 }

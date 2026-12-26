@@ -16,31 +16,11 @@ typedef unsigned short u16;
 typedef float f32;
 
 struct C { void func_09CBBCA8_game_sub(); };
-typedef void (C::*PMF)();
-
-typedef struct Path {
-    char pad0[2];
-    u16 count;      /* 0x02 */
-    char pad4[4];
-    Vec *pts;       /* 0x08 */
-} Path;
+typedef void (Unk089BACBC::*PMF)();
 
 typedef struct Pos3 {
     f32 x, y, z;
 } Pos3;
-
-typedef struct Obj {
-    char pad0[0x18];
-    u8 b18;         /* 0x18 */
-    char pad19[3];
-    PMF pm;         /* 0x1C */
-    char pad28[0xC];
-    Path *path;     /* 0x34 */
-    s16 t;          /* 0x38 */
-    s16 idx;        /* 0x3A */
-    char pad3C[4];
-    Vec pos;        /* 0x40 */
-} Obj;
 
 extern "C" {
 
@@ -58,29 +38,29 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09CBBD58_game_sub(Obj *o) {
-    s16 t = ++o->t;
-    if (t >= o->path->count) {
-        o->t = func_088900C4(D_08A631A0, 1) % 128 + 40;
-        PMF pm = &C::func_09CBBCA8_game_sub;
+void Unk089BE230::func_09CBBD58_game_sub() {
+    s16 t = ++this->unk38;
+    if (t >= this->unk34->unk2) {
+        this->unk38 = func_088900C4(D_08A631A0, 1) % 128 + 40;
+        PMF pm = (PMF)&Unk089BE230::func_09CBBCA8_game_sub;
         if (pm) {
-            o->pm = pm;
+            this->unk1C = pm;
         }
     } else {
-        vec_copy(&o->path->pts[o->idx], &o->pos);
-        if (o->t == 2) {
-            func_088C4200(D_09A4F060, 0, 6, 0x20, 1, &o->pos, 0, 0x80, o->b18, 0, o->path->count);
+        vec_copy(&this->unk34->unk8[this->unk3A], &this->unk40);
+        if (this->unk38 == 2) {
+            func_088C4200(D_09A4F060, 0, 6, 0x20, 1, &this->unk40, 0, 0x80, this->unk18, 0, this->unk34->unk2);
         }
-        switch (o->path->count - o->t) {
+        switch (this->unk34->unk2 - this->unk38) {
         case 0xF:
         case 0x14:
         case 0x19:
         case 0x1E:
         case 0x23:
             Vec v;
-            v.x = o->pos.x;
+            v.x = this->unk40.x;
             v.y = -10.0f;
-            v.z = o->pos.z;
+            v.z = this->unk40.z;
             func_09C6F4B8_game_sub(&v, 0, 1.75f);
             break;
         }

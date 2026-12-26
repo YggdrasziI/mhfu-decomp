@@ -48,7 +48,6 @@ typedef struct Ent2 {
 extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
-extern void func_09AFA2F0_lobby_task(Unk089BB1AC *);
 extern void func_09AFA368_lobby_task(Unk089BB1AC *);
 extern void func_09AFA4E8_lobby_task(Unk089BB1AC *);
 
@@ -86,7 +85,7 @@ void Unk089BB1AC::func_09AFA238_lobby_task() {
     if (this->unk580 > 0x92) {
         this->unk4 &= ~1;
     } else {
-        func_09AFA2F0_lobby_task(this);
+        this->func_09AFA2F0_lobby_task();
         func_09AFA368_lobby_task(this);
         func_09AFA4E8_lobby_task(this);
         vec_scale(&this->unk590, mtx_z((Mtx *)D_089CBBE4->unkC80), -40.0f);

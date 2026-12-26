@@ -12,6 +12,7 @@
  */
 #include "unk_main.h"
 #include "unk_mtx.h"
+#include "unk_effects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -20,35 +21,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
-
-typedef struct Box {
-    char pad0[0x10];
-    f32 x, y, z;        /* 0x10 */
-    char pad1C[4];
-    f32 w, h, d;        /* 0x20 */
-} Box;
-
-typedef struct Obj {
-    char pad0[0x1C];
-    PMF pmf;            /* 0x1C */
-    char pad28[0x34 - 0x28];
-    Box *box;           /* 0x34 */
-    u8 b38;             /* 0x38 */
-    u8 b39;             /* 0x39 */
-    u16 h3A;            /* 0x3A */
-    u16 h3C;            /* 0x3C */
-    u16 h3E;            /* 0x3E */
-    Vec v40;            /* 0x40 */
-    Vec pos;            /* 0x50 */
-    Mtx mtx;            /* 0x60 */
-} Obj;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
@@ -109,73 +82,73 @@ static inline void vec_add(Vec *dst, Vec *a, Vec *b) {
     }
 }
 
-void func_09CCEC50_game_sub(Obj *o) {
+void Unk089BE690::func_09CCEC50_game_sub() {
     Vec t;
-    Box *b = o->box;
+    Unk089BE690_34 *b = this->unk34;
 
-    if (b->x > o->pos.x || o->pos.x > b->x + b->w ||
-        b->y > o->pos.y || o->pos.y > b->y + b->h ||
-        b->z > o->pos.z || o->pos.z > b->z + b->d) {
-        PMF pm = &C::v3;
+    if (b->unk10.x > this->unk50.x || this->unk50.x > b->unk10.x + b->unk20.x ||
+        b->unk10.y > this->unk50.y || this->unk50.y > b->unk10.y + b->unk20.y ||
+        b->unk10.z > this->unk50.z || this->unk50.z > b->unk10.z + b->unk20.z) {
+        PMF pm = &Unk089BACBC::vfunc_14;
         if (pm) {
-            o->pmf = pm;
+            this->unk1C = pm;
         }
         return;
     }
-    switch (o->b38) {
+    switch (this->unk38) {
     case 0:
-        o->h3A = func_088900C4(D_08A631A0, 1) % 40 + 10;
-        o->b38 = func_088900C4(D_08A631A0, 1) % 3 + 1;
+        this->unk3A = func_088900C4(D_08A631A0, 1) % 40 + 10;
+        this->unk38 = func_088900C4(D_08A631A0, 1) % 3 + 1;
         break;
     case 1:
-        if (--o->h3A <= 0) {
-            o->b38 = 0;
+        if (--this->unk3A <= 0) {
+            this->unk38 = 0;
         }
         break;
     case 2:
-        if (--o->h3A <= 0) {
-            o->b38 = 1;
+        if (--this->unk3A <= 0) {
+            this->unk38 = 1;
         }
-        o->h3E -= 0x120;
+        this->unk3E -= 0x120;
         break;
     case 3:
-        if (--o->h3A <= 0) {
-            o->b38 = 1;
+        if (--this->unk3A <= 0) {
+            this->unk38 = 1;
         }
-        o->h3E += 0x120;
+        this->unk3E += 0x120;
         break;
     }
-    switch (o->b39) {
+    switch (this->unk39) {
     case 0:
-        o->h3C = (func_088900C4(D_08A631A0, 1) & 0xF) + 5;
-        o->b39 = func_088900C4(D_08A631A0, 1) % 2 + 1;
+        this->unk3C = (func_088900C4(D_08A631A0, 1) & 0xF) + 5;
+        this->unk39 = func_088900C4(D_08A631A0, 1) % 2 + 1;
         break;
     case 1:
-        if (--o->h3C <= 0) {
-            o->b39 = 0;
+        if (--this->unk3C <= 0) {
+            this->unk39 = 0;
         }
         break;
     case 2:
-        if (--o->h3C <= 0) {
-            o->h3C = (func_088900C4(D_08A631A0, 1) & 0xF) + 5;
-            o->b39 = 1;
+        if (--this->unk3C <= 0) {
+            this->unk3C = (func_088900C4(D_08A631A0, 1) & 0xF) + 5;
+            this->unk39 = 1;
         }
-        o->pos.y += 1.0f;
+        this->unk50.y += 1.0f;
         break;
     case 3:
-        if (--o->h3C <= 0) {
-            o->h3C = (func_088900C4(D_08A631A0, 1) & 0xF) + 5;
-            o->b39 = 1;
+        if (--this->unk3C <= 0) {
+            this->unk3C = (func_088900C4(D_08A631A0, 1) & 0xF) + 5;
+            this->unk39 = 1;
         }
-        if (o->pos.y > 50.0f) {
-            o->pos.y -= 1.0f;
+        if (this->unk50.y > 50.0f) {
+            this->unk50.y -= 1.0f;
         }
         break;
     }
-    mtx_identity(&o->mtx);
-    rot_y(&o->mtx, 6.2831855f * (360.0f * (f32)(u32)o->h3E / 65536.0f / 360.0f));
-    vec_xform(&o->v40, &o->mtx, &t);
-    vec_add(&o->pos, &o->pos, &t);
+    mtx_identity(&this->unk60);
+    rot_y(&this->unk60, 6.2831855f * (360.0f * (f32)(u32)this->unk3E / 65536.0f / 360.0f));
+    vec_xform(&this->unk40, &this->unk60, &t);
+    vec_add(&this->unk50, &this->unk50, &t);
 }
 
 }

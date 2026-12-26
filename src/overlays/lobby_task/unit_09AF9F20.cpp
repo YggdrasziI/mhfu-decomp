@@ -4,6 +4,7 @@
  */
 #include "unk_camera.h"
 #include "unk_mtx.h"
+#include "unk_effects.h"
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -22,15 +23,6 @@ typedef struct Row {
     u8 kind;
 } Row;
 
-typedef struct Ent {
-    u8 state;
-    u16 start;
-    f32 scale;
-    f32 ang;
-    f32 step;
-    Vec pos;
-} Ent;
-
 typedef struct Ent2 {
     u8 state;
     u16 time;
@@ -42,31 +34,7 @@ typedef struct Ent2 {
     Vec pos;
 } Ent2;
 
-typedef struct Obj {
-    char pad0[4];
-    s32 flags;
-    char pad8[0x24];
-    char *mdl;
-    char *unk30;
-    u8 state;
-    f32 alpha;
-    char pad3C[4];
-    Ent ent[12];
-    Ent2 ent2[20];
-    u16 time;
-    char pad582[0xE];
-    Vec pos;
-} Obj;
-
-/* Placeholder class: only the vtable slot offset is known. */
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 static inline void vec_scale(Vec *dst, Vec *src, f32 s) {
     f32 *ps = &s;
@@ -96,7 +64,7 @@ static inline Vec *mtx_t(Mtx *m) {
 }
 
 static inline void set_handler(char *o) {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BACBC::vfunc_18;
 
     if (pm) {
         *(PMF *)(o + 0x1C) = pm;
@@ -107,40 +75,40 @@ extern "C" {
 
 extern Unk089CBBE4 *D_089CBBE4;
 extern Row D_09B0DC10_lobby_task[12];
-extern void func_09AFA0B8_lobby_task(Obj *, s32);
+extern void func_09AFA0B8_lobby_task(Unk089BB1AC *, s32);
 
-void func_09AF9F20_lobby_task(Obj *o) {
+void Unk089BB1AC::func_09AF9F20_lobby_task() {
     s32 i;
 
-    o->time = 0;
-    o->state = 0;
+    this->unk580 = 0;
+    this->unk34 = 0;
     for (i = 0; i < 12; i++) {
-        o->ent[i].state = 0;
-        o->ent[i].start = D_09B0DC10_lobby_task[i].start;
-        o->ent[i].scale = 0.0f;
-        o->ent[i].ang = 0.0f;
+        this->unk40[i].unk0 = 0;
+        this->unk40[i].unk2 = D_09B0DC10_lobby_task[i].start;
+        this->unk40[i].unk4 = 0.0f;
+        this->unk40[i].unk8 = 0.0f;
         switch (D_09B0DC10_lobby_task[i].kind & 0xF) {
         case 0:
-            o->ent[i].step = 0.03897902f;
+            this->unk40[i].unkC = 0.03897902f;
             break;
         case 1:
-            o->ent[i].step = 0.0209439527f;
+            this->unk40[i].unkC = 0.0209439527f;
             break;
         case 2:
-            o->ent[i].step = 0.0104719764f;
+            this->unk40[i].unkC = 0.0104719764f;
             break;
         }
         if (D_09B0DC10_lobby_task[i].kind & 0x10) {
-            o->ent[i].step *= -1.0f;
+            this->unk40[i].unkC *= -1.0f;
         }
     }
     for (i = 0; i < 20; i++) {
-        func_09AFA0B8_lobby_task(o, i);
+        func_09AFA0B8_lobby_task(this, i);
     }
-    vec_scale(&o->pos, mtx_z((Mtx *)D_089CBBE4->unkC80), -40.0f);
-    vec_add(&o->pos, mtx_t((Mtx *)D_089CBBE4->unkC80), &o->pos);
-    ((C *)o)->v4();
-    set_handler((char *)o);
+    vec_scale(&this->unk590, mtx_z((Mtx *)D_089CBBE4->unkC80), -40.0f);
+    vec_add(&this->unk590, mtx_t((Mtx *)D_089CBBE4->unkC80), &this->unk590);
+    this->vfunc_18();
+    set_handler((char *)this);
 }
 
 }

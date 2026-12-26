@@ -4,6 +4,7 @@
  * 12 bytes, 8-aligned. Names are hypotheses read from the code.
  */
 #include "unk_vec.h"
+#include "unk_effects.h"
 
 #pragma optimize_for_size off
 typedef signed char s8;
@@ -14,35 +15,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
-
-struct Obj : C {
-    s32 flags;          /* 0x04 */
-    s32 w08;            /* 0x08 */
-    s32 w0C;            /* 0x0C */
-    char pad10[0xC];
-    PMF pm;             /* 0x1C */
-    char pad28[4];
-    char *mdl;          /* 0x2C */
-    char *w30;          /* 0x30 */
-    char *owner;        /* 0x34 */
-    u8 step;            /* 0x38 */
-    u8 alpha;           /* 0x39 */
-    u16 frame;          /* 0x3A */
-    u16 wait;           /* 0x3C */
-    u16 part;           /* 0x3E */
-    f32 v40[4];         /* 0x40 */
-    Vec scale;          /* 0x50 */
-    char *kscale;       /* 0x60 */
-    char *kalpha;       /* 0x64 */
-};
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
@@ -62,32 +35,32 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &C::v4;
+static inline void set_pm(Unk089BB20C *o) {
+    PMF pm = &Unk089BACBC::vfunc_18;
 
     if (pm) {
-        o->pm = pm;
+        o->unk1C = pm;
     }
 }
 
-void func_09AFC6B8_lobby_task(Obj *o) {
-    char *w;
+void Unk089BB20C::func_09AFC6B8_lobby_task() {
+    UnkObj_A *w;
 
-    o->step = 0;
-    o->frame = 0;
-    o->alpha = 0xFF;
-    o->part = 0xE;
-    w = o->owner;
-    o->v40[0] = *(f32 *)(w + 0x200);
-    o->v40[1] = *(f32 *)(w + 0x204);
-    o->v40[2] = *(f32 *)(w + 0x208);
-    o->v40[3] = *(f32 *)(w + 0x20C);
-    o->wait = 8;
-    o->kscale = D_09B0DDA0_lobby_task;
-    o->kalpha = 0;
-    vec_set(&o->scale, 0.0f, 1.0f, 0.0f, 1.0f);
-    o->v4();
-    set_pm(o);
+    this->unk38 = 0;
+    this->unk3A = 0;
+    this->unk39 = 0xFF;
+    this->unk3E = 0xE;
+    w = this->unk34;
+    this->unk40.x = *(f32 *)((char *)w + 0x200);
+    this->unk40.y = *(f32 *)((char *)w + 0x204);
+    this->unk40.z = *(f32 *)((char *)w + 0x208);
+    this->unk40.w = *(f32 *)((char *)w + 0x20C);
+    this->unk3C = 8;
+    this->unk60 = D_09B0DDA0_lobby_task;
+    this->unk64 = 0;
+    vec_set(&this->unk50, 0.0f, 1.0f, 0.0f, 1.0f);
+    this->vfunc_18();
+    set_pm(this);
 }
 
 }

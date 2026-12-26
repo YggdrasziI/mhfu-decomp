@@ -2,8 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CC8898_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CC8898_game_sub (game_sub.ovl, ULES01213)
  *
@@ -25,26 +25,6 @@ typedef float f32;
 
 typedef void (Unk089BACBC::*PMF)();
 
-struct Range {
-    char pad0[0x20];
-    Vec v;          /* 0x20 */
-    s32 nx;         /* 0x30 */
-    s32 ny;         /* 0x34 */
-    s32 nz;         /* 0x38 */
-};
-
-struct Obj : Unk089BACBC {
-    Range *range;   /* 0x34 */
-    s32 w38;        /* 0x38 */
-    s32 w3C;        /* 0x3C */
-    Vec v;          /* 0x40 */
-    char pad50[0x6];
-    s16 h56;        /* 0x56 */
-    char pad58[0x2];
-    u8 b5A;         /* 0x5A */
-    u8 b5B;         /* 0x5B */
-};
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
@@ -57,7 +37,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-static inline void set_pm(Obj *o)
+static inline void set_pm(Unk089BE510 *o)
 {
     PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
@@ -65,31 +45,30 @@ static inline void set_pm(Obj *o)
     }
 }
 
-void func_09CC8898_game_sub(Obj *o)
-{
+void Unk089BE510::func_09CC8898_game_sub() {
     s32 n;
 
-    vec_copy(&o->v, &o->range->v);
-    n = o->range->nx;
+    vec_copy(&this->unk40, &this->unk34->unk20);
+    n = this->unk34->unk30;
     if (n != 0) {
-        o->v.x += (f32)((s32)func_088900C4(D_08A631A0, 1) % n - (n >> 1));
+        this->unk40.x += (f32)((s32)func_088900C4(D_08A631A0, 1) % n - (n >> 1));
     }
-    n = o->range->ny;
+    n = this->unk34->unk34;
     if (n != 0) {
-        o->v.y += (f32)((s32)func_088900C4(D_08A631A0, 1) % n - (n >> 1));
+        this->unk40.y += (f32)((s32)func_088900C4(D_08A631A0, 1) % n - (n >> 1));
     }
-    n = o->range->nz;
+    n = this->unk34->unk38;
     if (n != 0) {
-        o->v.z += (f32)((s32)func_088900C4(D_08A631A0, 1) % n - (n >> 1));
+        this->unk40.z += (f32)((s32)func_088900C4(D_08A631A0, 1) % n - (n >> 1));
     }
-    o->w38 = 0;
-    o->w3C = 0;
-    o->b5A = 0;
-    o->b5B = 0;
-    o->h56 = 0;
-    o->h56 = func_088900C4(D_08A631A0, 1) % 0x6000 - 0x3000;
-    o->vfunc_18();
-    set_pm(o);
+    this->unk38 = 0;
+    this->unk3C = 0;
+    this->unk5A = 0;
+    this->unk5B = 0;
+    this->unk56 = 0;
+    this->unk56 = func_088900C4(D_08A631A0, 1) % 0x6000 - 0x3000;
+    this->vfunc_18();
+    set_pm(this);
 }
 
 }

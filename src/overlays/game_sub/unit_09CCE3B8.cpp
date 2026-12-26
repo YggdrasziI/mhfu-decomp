@@ -10,9 +10,9 @@
  * at +0x60 by the vector at +0x50 turned by the angles (+0x3C, +0x3E, +0x40).
  * Field names are hypotheses.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
 #include "unk_mtx.h"
+#include "unk_effects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -22,28 +22,6 @@ typedef unsigned short u16;
 typedef float f32;
 
 typedef void (Unk089BACBC::*PMF)();
-
-typedef struct Hdr {
-    char pad0[2];
-    u16 n;              /* 0x02 */
-} Hdr;
-
-typedef struct Obj : Unk089BACBC {
-    Hdr *hdr;           /* 0x34 */
-    char pad38[0x1];
-    u8 b39;             /* 0x39 */
-    u8 b3A;             /* 0x3A */
-    char pad3B[0x1];
-    u16 az;             /* 0x3C */
-    u16 ay;             /* 0x3E */
-    u16 ax;             /* 0x40 */
-    u16 h42;            /* 0x42 */
-    u16 h44;            /* 0x44 */
-    u16 h46;            /* 0x46 */
-    char pad48[0x8];
-    Vec v50;            /* 0x50 */
-    Vec pos;            /* 0x60 */
-} Obj;
 
 extern "C" {
 
@@ -127,7 +105,7 @@ static inline void vec_add(Vec *dst, Vec *a) {
     }
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BE670 *o) {
     PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
         o->unk1C = pm;
@@ -136,71 +114,71 @@ static inline void set_pm(Obj *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(u32)(x) / 65536.0f / 360.0f))
 
-void func_09CCE3B8_game_sub(Obj *o) {
+void Unk089BE670::func_09CCE3B8_game_sub() {
     Vec t;
     Mtx m;
 
-    o->h46++;
-    if (o->h46 >= o->hdr->n) {
-        set_pm(o);
+    this->unk46++;
+    if (this->unk46 >= this->unk34->unk2) {
+        set_pm(this);
         return;
     }
-    switch (o->b39) {
+    switch (this->unk39) {
     case 0:
     case 1:
     case 2:
     case 3:
     case 4:
     case 5:
-        o->b39 = func_088900C4(D_08A631A0, 1) & 7;
-        if (o->b39 > 5) {
-            o->b3A = (func_088900C4(D_08A631A0, 1) & 0xF) + 10;
+        this->unk39 = func_088900C4(D_08A631A0, 1) & 7;
+        if (this->unk39 > 5) {
+            this->unk3A = (func_088900C4(D_08A631A0, 1) & 0xF) + 10;
         }
         break;
     case 6:
-        o->b3A--;
-        o->ay -= 0x20;
-        if (o->b3A <= 0) {
-            o->b39 = 0;
+        this->unk3A--;
+        this->unk3E -= 0x20;
+        if (this->unk3A <= 0) {
+            this->unk39 = 0;
         }
         break;
     case 7:
-        o->b3A--;
-        o->ay += 0x20;
-        if (o->b3A <= 0) {
-            o->b39 = 0;
+        this->unk3A--;
+        this->unk3E += 0x20;
+        if (this->unk3A <= 0) {
+            this->unk39 = 0;
         }
         break;
     }
-    switch (o->h42) {
+    switch (this->unk42) {
     case 0:
     case 1:
-        if (--o->h44 < 0) {
-            o->h42 = func_088900C4(D_08A631A0, 1) & 3;
-            if (o->h42 > 1) {
-                o->h44 = (func_088900C4(D_08A631A0, 1) & 7) + 3;
+        if (--this->unk44 < 0) {
+            this->unk42 = func_088900C4(D_08A631A0, 1) & 3;
+            if (this->unk42 > 1) {
+                this->unk44 = (func_088900C4(D_08A631A0, 1) & 7) + 3;
             } else {
-                o->h44 = 0;
+                this->unk44 = 0;
             }
         }
         break;
     case 2:
-        if (o->az > -0x1000) {
-            o->az -= 0x60;
+        if (this->unk3C > -0x1000) {
+            this->unk3C -= 0x60;
         }
-        o->h42 = 0;
+        this->unk42 = 0;
         break;
     case 3:
-        if (o->az < 0) {
-            o->ay += 0x600;
+        if (this->unk3C < 0) {
+            this->unk3E += 0x600;
         }
-        o->h42 = 0;
+        this->unk42 = 0;
         break;
     }
     mtx_identity(&m);
-    mtx_euler(&m, ANG(o->az), ANG(o->ay), ANG(o->ax));
-    vec_xform(&o->v50, &m, &t);
-    vec_add(&o->pos, &t);
+    mtx_euler(&m, ANG(this->unk3C), ANG(this->unk3E), ANG(this->unk40));
+    vec_xform(&this->unk50, &m, &t);
+    vec_add(&this->unk60, &t);
 }
 
 }

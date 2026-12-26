@@ -5,6 +5,7 @@
  */
 #include "unk_objects.h"
 #include "unk_draw.h"
+#include "unk_effects.h"
 
 /* func_09D639E8_stage210: compares the member-function pointer at 0x1C with
  * the one of D_09D64E50 (12 bytes, a pointer to a virtual member) and, when
@@ -20,7 +21,7 @@ typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
 
 struct C { void m(); };
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 extern F2 D_09D64E50_stage210;
@@ -29,7 +30,7 @@ extern s32 __ptmf_cmpr(char *, f32 *);
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09D639E8_stage210(UnkObj_A *arg0) {
+void Unk089C90FC::func_09D639E8_stage210() {
     PMF pm;
     F3 *p = (F3 *)&pm;
     bool eq;
@@ -37,9 +38,9 @@ void func_09D639E8_stage210(UnkObj_A *arg0) {
     p->a = D_09D64E50_stage210.a;
     p->b = D_09D64E50_stage210.b;
     p->c = D_09D64E58_stage210;
-    eq = *(PMF *)&arg0->unk10[3] == pm;
+    eq = this->unk1C == pm;
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, arg0, (char *)arg0 + 0x40, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, (char *)this + 0x40, 0);
     }
 }
 }

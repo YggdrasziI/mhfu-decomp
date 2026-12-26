@@ -13,55 +13,31 @@
  * white. Names are hypotheses read from the code.
  */
 #include "unk_model.h"
+#include "unk_effects.h"
 typedef int s32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
-
-typedef struct Part {
-    s32 flags;          /* 0x00 */
-    char pad4[0xA];
-    u16 hE;             /* 0x0E */
-} Part;
-
-typedef struct Obj {
-    char pad0[4];
-    s32 state;          /* 0x04 */
-    s32 unk8;           /* 0x08 */
-    s32 unkC;           /* 0x0C */
-    char pad10[0xC];
-    PMF pm;             /* 0x1C */
-    s32 flags;          /* 0x28 */
-    char *mdl;          /* 0x2C */
-    char pad30[4];
-    Part *part;         /* 0x34 */
-} Obj;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
 extern void func_088629DC(UnkObj_A_50 *, u16, u8, u8, u8);
 
-void func_09CC21F8_game_sub(Obj *o, Part *p) {
-    o->state = 3;
-    o->unk8 = 0;
-    o->unkC = 0;
+void Unk089BE390::func_09CC21F8_game_sub(Unk089BE390_34 *p) {
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
     {
-        PMF pm = &C::v3;
+        PMF pm = &Unk089BACBC::vfunc_14;
         if (pm) {
-            o->pm = pm;
+            this->unk1C = pm;
         }
     }
-    o->part = p;
-    o->flags = p->flags;
-    if (o->flags & 4) {
-        func_088629DC((UnkObj_A_50 *)o->mdl, o->part->hE, 0xFF, 0xFF, 0xFF);
+    this->unk34 = p;
+    this->unk28 = p->unk0;
+    if (this->unk28 & 4) {
+        func_088629DC((UnkObj_A_50 *)this->unk2C, this->unk34->unkE, 0xFF, 0xFF, 0xFF);
     }
 }
 

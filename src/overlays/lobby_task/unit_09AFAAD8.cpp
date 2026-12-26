@@ -3,6 +3,7 @@
  */
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_effects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -13,39 +14,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-/* Placeholder class (vptr at +0): only the slot numbers are known. */
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    s32 vptr;
-    s32 flags;
-    char pad8[0x24];
-    char *mdl;
-    char *anim;
-    char *unk34;
-    u8 step;
-    u8 kind;
-    u8 alpha;
-    u8 pad3B;
-    s16 h3C;
-    u16 timer;
-    u8 b40;
-    u8 b41;
-    char pad42[0xE];
-    Vec pos;
-    Vec base;
-    Vec goal;
-    Vec vel;
-    Vec rot;
-    f32 mtx[16];
-} Obj;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -89,103 +58,103 @@ static inline void vec_scale(Vec *v, f32 s) {
 }
 
 static inline void set_next(char *o) {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         *(PMF *)(o + 0x1C) = pm;
     }
 }
 
-void func_09AFAAD8_lobby_task(Obj *o) {
-    o->step = 0;
-    o->timer = 0;
-    o->alpha = 0xFF;
-    o->base.x = o->pos.x;
-    o->base.y = o->pos.y;
-    o->base.z = o->pos.z;
-    o->base.w = o->pos.w;
-    switch (o->kind) {
+void Unk089BB1CC::func_09AFAAD8_lobby_task() {
+    this->unk38 = 0;
+    this->unk3E = 0;
+    this->unk3A = 0xFF;
+    this->unk60.x = this->unk50.x;
+    this->unk60.y = this->unk50.y;
+    this->unk60.z = this->unk50.z;
+    this->unk60.w = this->unk50.w;
+    switch (this->unk39) {
     case 0:
-        o->b40 = 4;
-        o->b41 = o->b40 * 28 / 2;
-        o->alpha = 0;
-        o->vel.x = 0.0f;
+        this->unk40 = 4;
+        this->unk41 = this->unk40 * 28 / 2;
+        this->unk3A = 0;
+        this->unk80.x = 0.0f;
         break;
     case 1:
-        o->b40 = 5;
-        o->b41 = 8;
-        vec_set(&o->goal, 5352.0f, 156.0f, 5044.0f, 0.0f);
-        vec_sub(&o->vel, &o->goal, &o->pos);
-        o->vel.y = 0.0f;
-        vec_scale(&o->vel, 1.0f / (o->b40 + o->b41));
-        o->vel.y = 219.0f - o->pos.y;
-        vec_set(&o->rot, 0.0f, 0.0f, 0.0f, 0.0f);
+        this->unk40 = 5;
+        this->unk41 = 8;
+        vec_set(&this->unk70, 5352.0f, 156.0f, 5044.0f, 0.0f);
+        vec_sub(&this->unk80, &this->unk70, &this->unk50);
+        this->unk80.y = 0.0f;
+        vec_scale(&this->unk80, 1.0f / (this->unk40 + this->unk41));
+        this->unk80.y = 219.0f - this->unk50.y;
+        vec_set(&this->unk90, 0.0f, 0.0f, 0.0f, 0.0f);
         break;
     case 2:
-        o->b40 = 5;
-        o->b41 = 8;
-        vec_set(&o->goal, 5352.0f, 156.0f, 5044.0f, 0.0f);
-        vec_sub(&o->vel, &o->goal, &o->pos);
-        o->vel.y = 0.0f;
-        vec_scale(&o->vel, 1.0f / (o->b40 + o->b41));
-        o->vel.y = 219.0f - o->pos.y;
-        vec_set(&o->rot, 0.0f, 0.0f, 0.0f, 0.0f);
+        this->unk40 = 5;
+        this->unk41 = 8;
+        vec_set(&this->unk70, 5352.0f, 156.0f, 5044.0f, 0.0f);
+        vec_sub(&this->unk80, &this->unk70, &this->unk50);
+        this->unk80.y = 0.0f;
+        vec_scale(&this->unk80, 1.0f / (this->unk40 + this->unk41));
+        this->unk80.y = 219.0f - this->unk50.y;
+        vec_set(&this->unk90, 0.0f, 0.0f, 0.0f, 0.0f);
         break;
     case 3:
-        o->b40 = 5;
-        o->b41 = 8;
-        vec_set(&o->goal, 5352.0f, 156.0f, 5044.0f, 0.0f);
-        vec_sub(&o->vel, &o->goal, &o->pos);
-        o->vel.y = 0.0f;
-        vec_scale(&o->vel, 1.0f / (o->b40 + o->b41));
-        o->vel.y = 219.0f - o->pos.y;
-        vec_set(&o->rot, 0.0f, 0.0f, 0.0f, 0.0f);
+        this->unk40 = 5;
+        this->unk41 = 8;
+        vec_set(&this->unk70, 5352.0f, 156.0f, 5044.0f, 0.0f);
+        vec_sub(&this->unk80, &this->unk70, &this->unk50);
+        this->unk80.y = 0.0f;
+        vec_scale(&this->unk80, 1.0f / (this->unk40 + this->unk41));
+        this->unk80.y = 219.0f - this->unk50.y;
+        vec_set(&this->unk90, 0.0f, 0.0f, 0.0f, 0.0f);
         break;
     case 4:
-        o->b40 = 4;
-        o->b41 = o->b40 * 30 / 2;
-        o->alpha = 0;
-        o->vel.x = 0.0f;
+        this->unk40 = 4;
+        this->unk41 = this->unk40 * 30 / 2;
+        this->unk3A = 0;
+        this->unk80.x = 0.0f;
         break;
     case 5:
-        o->b40 = 2;
-        o->b41 = o->b40 * 6;
-        o->alpha = 0;
-        o->vel.x = 0.0f;
+        this->unk40 = 2;
+        this->unk41 = this->unk40 * 6;
+        this->unk3A = 0;
+        this->unk80.x = 0.0f;
         break;
     case 6:
-        o->vel.x = 0.0f;
-        o->vel.y = 0.46f;
-        o->pos.y -= 23.0f;
-        o->b40 = 85;
-        o->rot.x = 0.0f;
-        o->rot.y = RND_ANGLE();
-        o->rot.z = 0.0f;
+        this->unk80.x = 0.0f;
+        this->unk80.y = 0.46f;
+        this->unk50.y -= 23.0f;
+        this->unk40 = 85;
+        this->unk90.x = 0.0f;
+        this->unk90.y = RND_ANGLE();
+        this->unk90.z = 0.0f;
         break;
     case 10:
-        o->vel.x = -7.5f;
-        o->vel.y = 30.0f + 10.0f * func_088526B4(D_089CC438);
-        o->rot.x = RND_ANGLE();
-        o->rot.y = RND_ANGLE();
-        o->rot.z = RND_ANGLE();
+        this->unk80.x = -7.5f;
+        this->unk80.y = 30.0f + 10.0f * func_088526B4(D_089CC438);
+        this->unk90.x = RND_ANGLE();
+        this->unk90.y = RND_ANGLE();
+        this->unk90.z = RND_ANGLE();
         break;
     case 14:
-        o->vel.x = -2.5f;
-        o->vel.z = 0.0f;
-        o->vel.y = 20.0f + 10.0f * func_088526B4(D_089CC438);
-        o->rot.x = RND_ANGLE();
-        o->rot.y = RND_ANGLE();
-        o->rot.z = RND_ANGLE();
+        this->unk80.x = -2.5f;
+        this->unk80.z = 0.0f;
+        this->unk80.y = 20.0f + 10.0f * func_088526B4(D_089CC438);
+        this->unk90.x = RND_ANGLE();
+        this->unk90.y = RND_ANGLE();
+        this->unk90.z = RND_ANGLE();
         break;
     case 15:
-        o->vel.x = 0.0f;
-        o->vel.z = -3.3333333f;
-        o->vel.y = 20.0f + 10.0f * func_088526B4(D_089CC438);
-        o->rot.x = RND_ANGLE();
-        o->rot.y = RND_ANGLE();
-        o->rot.z = RND_ANGLE();
+        this->unk80.x = 0.0f;
+        this->unk80.z = -3.3333333f;
+        this->unk80.y = 20.0f + 10.0f * func_088526B4(D_089CC438);
+        this->unk90.x = RND_ANGLE();
+        this->unk90.y = RND_ANGLE();
+        this->unk90.z = RND_ANGLE();
         break;
     }
-    ((C *)o)->v4();
-    set_next((char *)o);
+    this->vfunc_18();
+    set_next((char *)this);
 }
 }

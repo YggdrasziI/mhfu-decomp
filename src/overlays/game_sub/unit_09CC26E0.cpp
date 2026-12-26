@@ -2,8 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CC26E0_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CC26E0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -21,30 +21,6 @@ typedef float f32;
 
 typedef void (Unk089BACBC::*PMF)();
 
-typedef struct Param {
-    char pad0[8];
-    u16 h8;             /* 0x08 */
-    u16 hA;             /* 0x0A */
-    u16 hC;             /* 0x0C */
-    char padE[2];
-    s16 h10;            /* 0x10 */
-    char pad12[0xE];
-    Vec v;              /* 0x20 */
-} Param;
-
-typedef struct Ent {
-    u16 h0;
-    u16 h2;
-    u16 h4;
-} Ent;
-
-struct Obj : Unk089BACBC {
-    Param *prm;         /* 0x34 */
-    char pad38[0x8];
-    Vec v;              /* 0x40 */
-    Ent ent[2];         /* 0x50 */
-};
-
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
         lv.q C000, 0(src)
@@ -57,35 +33,35 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CC26E0_game_sub(Obj *o) {
-    Ent *e;
+void Unk089BE390::func_09CC26E0_game_sub() {
+    Unk089BE390_50 *e;
     u16 r;
     s32 i;
     s32 k;
-    Param *p;
+    Unk089BE390_34 *p;
 
-    vec_copy(&o->v, &o->prm->v);
-    e = o->ent;
+    vec_copy(&this->unk40, &this->unk34->unk20);
+    e = this->unk50;
     r = 0;
     i = 0;
     k = 0;
     do {
-        e->h0 = r = (r + func_088900C4(D_08A631A0, 1)) % o->prm->h10;
+        e->unk0 = r = (r + func_088900C4(D_08A631A0, 1)) % this->unk34->unk10;
         if (r == 0) {
             r++;
         }
-        p = o->prm;
-        e->h4 = k + (p->hA + p->h8 * 2 + func_088900C4(D_08A631A0, 1) % p->hC);
-        e->h2 = 0;
+        p = this->unk34;
+        e->unk4 = k + (p->unkA + p->unk8 * 2 + func_088900C4(D_08A631A0, 1) % p->unkC);
+        e->unk2 = 0;
         i++;
         k += 30;
         e++;
     } while (i < 2);
-    o->vfunc_18();
+    this->vfunc_18();
     {
         PMF pm = &Unk089BACBC::vfunc_18;
         if (pm) {
-            o->unk1C = pm;
+            this->unk1C = pm;
         }
     }
 }

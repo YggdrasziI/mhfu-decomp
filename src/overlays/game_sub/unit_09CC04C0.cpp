@@ -2,11 +2,11 @@
  *
  * Bounds (hypothesis): one function, func_09CC04C0_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_effects.h"
 
 /* func_09CC04C0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -29,20 +29,6 @@ typedef float f32;
 
 typedef void (Unk089BACBC::*PMF)();
 
-struct Obj : Unk089BACBC {
-    char pad34[0xC];
-    char v40[0x14];     /* 0x40 */
-    u32 w54;
-    s32 w58;            /* 0x58 */
-    s32 w5C;            /* 0x5C */
-    s32 w60;            /* 0x60 */
-    s32 w64;            /* 0x64 */
-    u16 h68;            /* 0x68 */
-    u16 h6A;            /* 0x6A */
-    u16 h6C;            /* 0x6C */
-    u16 h6E;            /* 0x6E */
-};
-
 extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
@@ -51,35 +37,35 @@ extern Unk09A4F060 *D_09A4F060;
 extern u8 func_0884FA5C(Unk089CC438 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
-extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, char *, s32);
-extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
+extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, Vec *, s32);
+extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
 }
 
-static inline void set_pm(Obj *o) {
+static inline void set_pm(Unk089BE350 *o) {
     PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }
 }
 
-extern "C" void func_09CC04C0_game_sub(Obj *o) {
+void Unk089BE350::func_09CC04C0_game_sub() {
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {
-        func_08885494(D_08A62D8C, o->w54, o->w60, o->w64, 0);
+        func_08885494(D_08A62D8C, this->unk54, this->unk60, this->unk64, 0);
     } else {
-        if (o->unk28 & 1) {
-            o->h6C = o->h68 + (s16)((func_088900C4(D_08A631A0, 0) & 0x1F) - 0x10);
+        if (this->unk28 & 1) {
+            this->unk6C = this->unk68 + (s16)((func_088900C4(D_08A631A0, 0) & 0x1F) - 0x10);
         } else {
-            o->h6C = o->h68;
+            this->unk6C = this->unk68;
         }
-        o->h6E = o->h6A;
-        switch (o->w58) {
+        this->unk6E = this->unk6A;
+        switch (this->unk58) {
         case 0x10:
-            func_088C6BCC(D_09A4F060, o->w54, o->w58, 0, o->w60, o->w64, o->v40, o->w5C);
+            func_088C6BCC(D_09A4F060, this->unk54, this->unk58, 0, this->unk60, this->unk64, &this->unk40, this->unk5C);
             break;
         default:
-            func_08883B54(D_08A62D8C, o->w54, o->w58, 0, o->w60, o->w64, o->v40, o->w5C, 0, 0, 0);
+            func_08883B54(D_08A62D8C, this->unk54, this->unk58, 0, this->unk60, this->unk64, &this->unk40, this->unk5C, 0, 0, 0);
             break;
         }
     }
-    set_pm(o);
+    set_pm(this);
 }

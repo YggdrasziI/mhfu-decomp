@@ -1,4 +1,5 @@
 #include "unk_player.h"
+#include "unk_effects.h"
 #pragma optimize_for_size off
 
 /* unit_09D63B98: module stage210 (ULES01213)
@@ -17,20 +18,6 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct Self {
-    char pad0[0x34];
-    u8 phase;     /* 0x34 */
-    u8 mode;      /* 0x35 */
-    u8 cx;        /* 0x36 */
-    u8 cz;        /* 0x37 */
-    u16 ang;      /* 0x38 */
-    u16 timer;    /* 0x3A */
-    f32 speed;    /* 0x3C */
-    f32 x;        /* 0x40 */
-    f32 y;        /* 0x44 */
-    f32 z;        /* 0x48 */
-} Self;
-
 typedef struct Ent {
     char pad0[4];
     u32 flags;    /* 0x4 */
@@ -42,11 +29,11 @@ typedef struct Ent {
 
 extern Unk09A4F0C4 *D_09A4F0C4;
 extern "C" Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
-extern "C" void func_09D64280_stage210(Self *);
-extern "C" s32 func_09D64300_stage210(Self *);
-extern "C" void func_09D645E8_stage210(Self *, f32);
-extern "C" void func_09D64830_stage210(Self *, u8);
-extern "C" void func_09D64860_stage210(Self *);
+extern "C" void func_09D64280_stage210(Unk089C90FC *);
+extern "C" s32 func_09D64300_stage210(Unk089C90FC *);
+extern "C" void func_09D645E8_stage210(Unk089C90FC *, f32);
+extern "C" void func_09D64830_stage210(Unk089C90FC *, u8);
+extern "C" void func_09D64860_stage210(Unk089C90FC *);
 
 static inline f32 sqrt_vfpu(f32 x) {
     f32 r;
@@ -180,22 +167,22 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-extern "C" void func_09D63B98_stage210(Self *s) {
+void Unk089C90FC::func_09D63B98_stage210() {
     s32 i;
     Ent *e;
     f32 dx, dz, d;
     u16 a;
     u16 diff;
 
-    if (s->mode != 4 && s->mode != 5) {
+    if (this->unk35 != 4 && this->unk35 != 5) {
         for (i = 0; i < 4; i++) {
             e = (Ent *)func_088DCEBC(D_09A4F0C4, i);
             if (e == 0) {
                 continue;
             }
             if ((bool)(e->flags & 1) != 0) {
-                dx = e->x - s->x;
-                dz = e->z - s->z;
+                dx = e->x - this->unk40;
+                dz = e->z - this->unk48;
                 d = sqrt_vfpu(dx * dx + dz * dz);
                 if (d < 200.0f) {
                     if (dx != 0.0f || dz != 0.0f) {
@@ -205,95 +192,95 @@ extern "C" void func_09D63B98_stage210(Self *s) {
                     } else {
                         a = 0;
                     }
-                    diff = a - s->ang;
+                    diff = a - this->unk38;
                     if (diff >= 0x9555 || diff < 0x6AAC) {
-                        if (s->phase == 0) {
-                            s->phase++;
+                        if (this->unk34 == 0) {
+                            this->unk34++;
                         }
-                        s->timer = 6;
-                        s->speed = -50.0f;
-                        s->mode = 4;
+                        this->unk3A = 6;
+                        this->unk3C = -50.0f;
+                        this->unk35 = 4;
                     }
                 }
             }
         }
     }
 
-    switch (s->phase) {
+    switch (this->unk34) {
     case 0:
-        if (abs_vfpu(s->x - (5100.0f + 500.0f * (f32)(u32)s->cx)) < 300.0f &&
-            abs_vfpu(s->z - (5000.0f + 500.0f * (f32)(u32)s->cz)) < 300.0f) {
-            func_09D64280_stage210(s);
+        if (abs_vfpu(this->unk40 - (5100.0f + 500.0f * (f32)(u32)this->unk36)) < 300.0f &&
+            abs_vfpu(this->unk48 - (5000.0f + 500.0f * (f32)(u32)this->unk37)) < 300.0f) {
+            this->func_09D64280_stage210();
         } else {
-            s->mode = func_09D64300_stage210(s);
+            this->unk35 = this->func_09D64300_stage210();
         }
-        s->phase++;
+        this->unk34++;
     case 1:
-        switch (s->mode) {
+        switch (this->unk35) {
         case 0:
-            func_09D645E8_stage210(s, 0.75f);
+            this->func_09D645E8_stage210(0.75f);
             break;
         case 1:
-            func_09D645E8_stage210(s, 0.75f);
-            func_09D64830_stage210(s, 0);
+            this->func_09D645E8_stage210(0.75f);
+            this->func_09D64830_stage210(0);
             break;
         case 2:
-            func_09D645E8_stage210(s, 0.75f);
-            func_09D64830_stage210(s, 1);
+            this->func_09D645E8_stage210(0.75f);
+            this->func_09D64830_stage210(1);
             break;
         case 3:
             break;
         case 4:
-            func_09D645E8_stage210(s, s->speed);
-            s->speed += 2.0f;
+            this->func_09D645E8_stage210(this->unk3C);
+            this->unk3C += 2.0f;
             break;
         case 5:
-            func_09D645E8_stage210(s, s->speed);
-            s->speed += 2.0f;
+            this->func_09D645E8_stage210(this->unk3C);
+            this->unk3C += 2.0f;
             break;
         }
-        s->timer--;
-        if (s->timer <= 0) {
-            if (s->mode == 4) {
-                s->y = 4.0f;
-                s->mode = 5;
-                s->timer = 15;
-            } else if (s->mode == 5) {
-                if (s->x > 7400.0f || s->x < 4600.0f || s->z > 9500.0f || s->z < 4500.0f) {
-                    s->phase++;
-                    s->timer = 0;
+        this->unk3A--;
+        if (this->unk3A <= 0) {
+            if (this->unk35 == 4) {
+                this->unk44 = 4.0f;
+                this->unk35 = 5;
+                this->unk3A = 15;
+            } else if (this->unk35 == 5) {
+                if (this->unk40 > 7400.0f || this->unk40 < 4600.0f || this->unk48 > 9500.0f || this->unk48 < 4500.0f) {
+                    this->unk34++;
+                    this->unk3A = 0;
                 } else {
-                    s->phase--;
+                    this->unk34--;
                 }
             } else {
-                s->phase--;
+                this->unk34--;
             }
         }
         break;
     case 2:
-        s->timer -= 0x222;
-        func_09D645E8_stage210(s, -60.0f);
-        if (s->y <= -80.0f) {
-            s->phase++;
-            s->timer = 300;
-            s->x = 0.0f;
-            s->z = 0.0f;
+        this->unk3A -= 0x222;
+        this->func_09D645E8_stage210(-60.0f);
+        if (this->unk44 <= -80.0f) {
+            this->unk34++;
+            this->unk3A = 300;
+            this->unk40 = 0.0f;
+            this->unk48 = 0.0f;
         }
         break;
     case 3:
-        s->timer--;
-        if (s->timer <= 0) {
-            func_09D64860_stage210(s);
+        this->unk3A--;
+        if (this->unk3A <= 0) {
+            this->func_09D64860_stage210();
         }
         break;
     case 4:
-        s->timer += 0x222;
-        s->speed -= 1.0f;
-        func_09D645E8_stage210(s, s->speed);
-        if (s->timer >= 0xFE00) {
-            s->y = 4.0f;
-            s->phase = 1;
-            s->timer = 0;
+        this->unk3A += 0x222;
+        this->unk3C -= 1.0f;
+        this->func_09D645E8_stage210(this->unk3C);
+        if (this->unk3A >= 0xFE00) {
+            this->unk44 = 4.0f;
+            this->unk34 = 1;
+            this->unk3A = 0;
         }
         break;
     }

@@ -2,8 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CCC478_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CCC478_game_sub (game_sub.ovl, ULES01213)
  *
@@ -21,59 +21,28 @@ typedef float f32;
 
 typedef void (Unk089BACBC::*PMF)();
 
-typedef struct Src {
-    char pad0[0x10];
-    f32 x;
-    f32 y;
-    f32 z;
-    char pad1C[0x14];
-    f32 rx;
-    f32 ry;
-    f32 rz;
-} Src;
-
-typedef struct Obj : Unk089BACBC {
-    Src *src;
-    u8 b38;
-    u8 b39;
-    u8 b3A;
-    char pad3B[0x1];
-    u16 h3C;
-    u16 h3E;
-    u16 h40;
-    u16 h42;
-    char pad44[0xC];
-    f32 x;
-    f32 y;
-    f32 z;
-    char pad5C[0x4];
-    f32 f60;
-    f32 f64;
-    f32 f68;
-} Obj;
-
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CCC478_game_sub(Obj *o) {
-    o->b38 = 0;
-    o->b39 = 0;
-    o->b3A = 0;
-    o->h3C = 0;
-    o->x = o->src->x + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)o->src->rx);
-    o->y = o->src->y + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)o->src->ry);
-    o->z = o->src->z + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)o->src->rz);
-    o->h3E = func_088900C4(D_08A631A0, 1);
-    o->f60 = 0.0f;
-    o->f64 = 0.0f;
-    o->f68 = 0.5f;
-    o->h40 = (u32)func_088900C4(D_08A631A0, 1) % 32;
-    o->h42 = 0;
+void Unk089BE5F0::func_09CCC478_game_sub() {
+    this->unk38 = 0;
+    this->unk39 = 0;
+    this->unk3A = 0;
+    this->unk3C = 0;
+    this->unk50.x = this->unk34->unk10.x + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)this->unk34->unk30);
+    this->unk50.y = this->unk34->unk10.y + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)this->unk34->unk34);
+    this->unk50.z = this->unk34->unk10.z + (f32)(func_088900C4(D_08A631A0, 1) % (u16)(u32)this->unk34->unk38);
+    this->unk3E = func_088900C4(D_08A631A0, 1);
+    this->unk60.x = 0.0f;
+    this->unk60.y = 0.0f;
+    this->unk60.z = 0.5f;
+    this->unk40 = (u32)func_088900C4(D_08A631A0, 1) % 32;
+    this->unk42 = 0;
     PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
-        o->unk1C = pm;
+        this->unk1C = pm;
     }
 }
 

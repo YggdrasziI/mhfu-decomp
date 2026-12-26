@@ -4,6 +4,7 @@
 #include "unk_shop.h"
 #include "unk_village.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -14,35 +15,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-/* Placeholder class (vptr at +0): only the slot numbers are known. */
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
-
-typedef struct Def {
-    u8 flags;
-    s8 id;
-    s16 h2;
-    s16 x;
-    s16 y;
-    s16 z;
-} Def;
-
-typedef struct Obj {
-    char pad0[0x34];
-    Def *def;
-    u8 b38;
-    u8 pad39;
-    u16 h3A;
-    s16 h3C;
-    u16 pad3E;
-    Vec pos;
-} Obj;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 extern Unk09CFB898 *D_09CFB898;
@@ -72,37 +45,37 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_next(char *o) {
-    PMF pm = &C::v4;
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         *(PMF *)(o + 0x1C) = pm;
     }
 }
 
-void func_09AFC188_lobby_task(Obj *o) {
-    if (o->def->flags & 1) {
+void Unk089BB1EC::func_09AFC188_lobby_task() {
+    if (this->unk34->unk0 & 1) {
         char *e;
         s32 i;
 
         if (func_09C1C108(D_09CFB898) != 2) {
             return;
         }
-        if (func_09C1B600(D_09CFB898) <= o->def->id) {
+        if (func_09C1B600(D_09CFB898) <= this->unk34->unk1) {
             return;
         }
         i = 0;
         while ((e = func_09ADC408_lobby_task(D_09B23A98_lobby_task, i++)) != 0) {
-            if (*(u16 *)(e + 0x1E6) == o->def->id) {
+            if (*(u16 *)(e + 0x1E6) == this->unk34->unk1) {
                 if (is_two(e) == 0) {
                     return;
                 }
             }
         }
     }
-    o->b38 = 0;
-    o->h3A = func_088900C4(D_08A631A0, 1) & 0xF;
-    o->h3C = o->def->y > 20 ? 0 : 0x2E;
-    vec_set(&o->pos, o->def->x, o->def->y, o->def->z, 0.0f);
-    ((C *)o)->v4();
-    set_next((char *)o);
+    this->unk38 = 0;
+    this->unk3A = func_088900C4(D_08A631A0, 1) & 0xF;
+    this->unk3C = this->unk34->unk6 > 20 ? 0 : 0x2E;
+    vec_set(&this->unk40, this->unk34->unk4, this->unk34->unk6, this->unk34->unk8, 0.0f);
+    this->vfunc_18();
+    set_next((char *)this);
 }
 }

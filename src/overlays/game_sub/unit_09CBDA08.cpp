@@ -11,29 +11,21 @@
  * Structure and member names are hypotheses read from the code.
  */
 
-#include "unk_nodes.h"
+#include "unk_effects.h"
 
 typedef short s16;
 typedef int s32;
 
 typedef void (Unk089BACBC::*PMF)();
 
-struct Obj : Unk089BACBC {
-    char pad34[0x4];
-    s16 h38;
-    char pad3A[0x16];
-    s32 w50;
-};
-
 extern "C" {
 
-void func_09CBDA08_game_sub(Obj *o)
-{
-    o->h38 = 0;
-    o->w50 = 0x3ECCCCCD; /* 0.4f */
+void Unk089BE290::func_09CBDA08_game_sub() {
+    this->unk38 = 0;
+    *(s32 *)&this->unk50 = 0x3ECCCCCD; /* 0.4f */
     PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
-        o->unk1C = pm;
+        this->unk1C = pm;
     }
 }
 
