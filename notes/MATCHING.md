@@ -7601,8 +7601,13 @@ override the function of the base, with the same code. What the change needs:
 - An override has the signature of the base. `(int a) ... a & 0xFF` was `(unsigned char a)`: 244 of
   358 different signatures were wrong guesses, and the base's gives the same code (parameters that
   the function does not use included).
-- Where no form of the override matches, look at the base: `vfunc_6C` of `Unk09AC46B0` has no
-  parameter there, but 25 overrides read a `short`.
+- Where no form of the override matches, the base is wrong, or a prototype further down. A
+  truncation in a caller or in an assignment tells the type: `vfunc_88` of `Unk09AC46B0` is
+  `(unsigned short, unsigned short, unsigned char)`, and matches in its 742 units only once the
+  whole chain below it (`func_09AC8690`, `func_09AC8630`, `func_09AC87E8`, `func_09AD1E60`...) is in
+  `unsigned short` too. Changed alone, each prototype gives other code.
+- A callee that seems to read an argument register nobody writes gives the parameter of the call:
+  `vfunc_98(v)`, where `v` was already in the register for the comparisons before.
 
 ### One unit per class: implicit destructors and inline copies (2026-12-26)
 
