@@ -7656,6 +7656,11 @@ of the original in the three modules. An explicit `D::~D() {}` in a unit of its 
 - The constant of an inline function goes to `.data` where the inline function is defined, not where it is called. So
   a helper that stores a pointer to member takes it as a parameter (`set_pm(this, &Unk089BACBC::vfunc_18)`), or is
   defined just before the function that uses it (`finish` of unit_09CC7C20, `play` of unit_09AFDF08).
+  The order of two constants in the game tells which: with the constant of `vfunc_10` before that of `vfunc_24`, as they
+  are used, both helpers take the pointer to member as a parameter (unit_09B6AE68, unit_09B85D78, unit_09B9E350).
+- Two functions that read the SAME constant of a pointer to member were in one source file: an inline function that
+  holds the constant writes it once, two files would write it twice. Seen with 0x09B0E4A0 of lobby_task, read by
+  func_09B008F0 and func_09B009B0 (tried apart: one file gives the same code and one constant).
 - `vec_copy(dst, src)` and `vec_copy(src, dst)` do not give the same code: the arguments are evaluated in another order.
 - A local `Vec` with initial values is aligned on 16 bytes in `.data`: `compile.py --section-align` raises an alignment, it
   does not lower it (8 bytes of zero before 0x09B0DD30 of lobby_task, unit_09AFA890).
