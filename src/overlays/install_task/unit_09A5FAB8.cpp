@@ -21,103 +21,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
-
-struct SaveFile {       /* SceUtilitySavedataFileData layout */
-    void *buf;
-    s32 bufSize;
-    s32 size;
-    s32 unk;
-};
-
-struct SaveParam {      /* 0x600 bytes, SceUtilitySavedataParam layout */
-    s32 size;           /* 0x000 */
-    s32 language;
-    s32 button;
-    s32 thread[4];      /* 0x00C */
-    s32 pad1C[5];
-    s32 mode;           /* 0x030 */
-    s32 bind;
-    s32 overwrite;      /* 0x038 */
-    char game[16];      /* 0x03C */
-    char save[20];      /* 0x04C */
-    s32 list;
-    char file[16];      /* 0x064 */
-    s32 data;           /* 0x074 */
-    s32 dataBuf;
-    s32 dataSize;
-    char title[0x80];   /* 0x080 */
-    char subtitle[0x80];
-    char detail[0x400]; /* 0x180 */
-    u8 parental;        /* 0x580 */
-    SaveFile icon0;     /* 0x584 */
-    SaveFile icon1;
-    SaveFile pic1;
-    SaveFile snd0;
-    s32 pad5C4[6];
-    u8 key[16];         /* 0x5DC */
-    s32 secure;         /* 0x5EC */
-    s32 multi;          /* 0x5F0 */
-    s32 idList;
-    s32 fileList;
-    void *sizeInfo;     /* 0x5FC */
-};
-
-struct Entry {
-    s64 size;
-    char name[16];
-};
-
-struct SizeInfo {       /* 0x3C bytes */
-    s32 numSecure;
-    s32 num;
-    Entry *secure;
-    Entry *normal;
-    s32 pad10[5];
-    s32 needed;         /* 0x24 */
-    s32 pad28[2];
-    s32 needed2;        /* 0x30 */
-    s32 pad34[2];
-};
-
-struct Task {
-    char pad0[0x20];
-    s32 state;          /* 0x20 */
-    SaveParam param;    /* 0x24 */
-    s32 pad624;
-    char *icon;         /* 0x628 */
-    char *pic;          /* 0x62C */
-    char *buf[2];       /* 0x630 */
-    u16 file;           /* 0x638 */
-    s32 fill;           /* 0x63C */
-    char *pos;          /* 0x640 */
-    s32 cur;            /* 0x644 */
-    u16 part;           /* 0x648 */
-    s32 page;           /* 0x64C */
-    u8 yes;             /* 0x650 */
-    s32 total;          /* 0x654 */
-    s32 done;           /* 0x658 */
-    s32 f65C;
-    s32 frame;          /* 0x660 */
-    s32 pad664[3];
-    u32 timeLo;         /* 0x670 */
-    u32 timeHi;         /* 0x674 */
-    u8 finished;        /* 0x678 */
-    u8 f679;
-    u8 f67A;
-    s32 f67C;
-    s32 pad680;
-    SizeInfo info;      /* 0x684 */
-    Entry entries[200]; /* 0x6C0 */
-    s32 back;           /* 0x1980 */
-    char pad1984[0x1990 - 0x1984];
-    char work[0x11000]; /* 0x1990 */
-    s8 saved;           /* 0x12990 */
-    s32 count;          /* 0x12994 */
-    s64 f12998;
-    s32 f129A0;
-};
 
 extern "C" {
 extern char D_09A62290_install_task[];
@@ -142,7 +46,7 @@ extern int sprintf(char *, char *, ...);
 extern s32 func_08816638(Unk089CBBE8 *, char *, s32, char *);
 extern int func_0884F3FC(Unk089CC434 *, u16);
 extern void func_0884D790(Unk089CC01C *, s16, s32);
-extern void func_08804678(s32, void (*)(s32, struct Task *), struct Task *);
+extern void func_08804678(s32, void (*)(s32, Unk089BAEB4 *), Unk089BAEB4 *);
 extern void func_08882B58(Unk08A62D8C *, s32, s32);
 extern void func_08882D20(Unk08A62D8C *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
@@ -157,9 +61,8 @@ extern void func_088BF858(Unk09A44C60 *, s32);
 extern void func_088BFE54(Unk09A44C60 *, s32);
 extern int sceUtilitySavedataInitStart(void *);
 extern u64 sceKernelGetSystemTimeWide(void);
-extern char *func_09A60F70_install_task(void *, SaveParam *);
-extern void func_09A61260_install_task(Task *);
-extern void func_09A61D98_install_task(s32, Task *);
+extern char *func_09A60F70_install_task(void *, SceUtilitySavedataParam *);
+extern void func_09A61D98_install_task(s32, Unk089BAEB4 *);
 }
 
 static inline void sound(s32 id) {
@@ -170,7 +73,7 @@ static inline bool exists(u16 i) {
     return func_0884F3FC(D_089CC434, i) != 0;
 }
 
-static inline void start(SaveParam *p) {
+static inline void start(SceUtilitySavedataParam *p) {
     Unk09A44C60 *m = D_09A44C60;
 
     func_09A60F70_install_task(&m->unk18, p);
@@ -178,96 +81,96 @@ static inline void start(SaveParam *p) {
     m->unk970 = 1;
 }
 
-static inline void restart(char *m, Task *o) {
-    func_09A60F70_install_task(m + 0x18, &o->param);
-    sceUtilitySavedataInitStart(m + 0x18);
-    *(u8 *)(m + 0x970) = 1;
+static inline void restart(Unk09A44C60 *m, Unk089BAEB4 *o) {
+    func_09A60F70_install_task(&m->unk18, &o->unk24);
+    sceUtilitySavedataInitStart(&m->unk18);
+    m->unk970 = 1;
 }
 
-extern "C" s32 func_09A5FAB8_install_task(Task *o) {
+s32 Unk089BAEB4::func_09A5FAB8_install_task() {
     s32 ret = 0;
 
-    switch (o->state) {
+    switch (this->unk20) {
     case 0:
-        o->state = 1;
+        this->unk20 = 1;
     case 1: {
         s32 i;
 
-        memset(&o->param, 0, 0x600);
-        memset(&o->info, 0, 0x3C);
-        memset(o->entries, 0, 0x12C0);
-        o->param.size = 0x600;
-        o->param.language = 0;
-        o->param.button = 0;
-        o->param.thread[0] = 0x2A;
-        o->param.thread[1] = 0x2C;
-        o->param.thread[2] = 0x2B;
-        o->param.thread[3] = 0x29;
-        o->param.mode = 0x16;
-        o->param.multi = 0;
-        o->param.overwrite = 1;
-        strcpy(o->param.game, D_09A62290_install_task);
-        strcpy(o->param.save, D_09A622A0_install_task);
-        o->param.icon0.buf = (void *)0x8800000;
-        o->param.icon0.bufSize = 0x7000;
-        o->param.icon0.size = 0x7000;
-        o->param.icon1.buf = 0;
-        o->param.icon1.bufSize = 0;
-        o->param.icon1.size = 0;
-        o->param.pic1.buf = (void *)0x8800000;
-        o->param.pic1.bufSize = 0x3E800;
-        o->param.pic1.size = 0x3E800;
-        o->param.snd0.buf = 0;
-        o->param.snd0.bufSize = 0;
-        o->param.snd0.size = 0;
-        o->param.sizeInfo = &o->info;
-        o->info.numSecure = 0;
-        o->info.num = 0;
-        o->info.secure = 0;
-        o->info.normal = o->entries;
-        for (i = 0; i < o->count; i++) {
+        memset(&this->unk24, 0, 0x600);
+        memset(&this->unk684, 0, 0x3C);
+        memset(this->unk6C0, 0, 0x12C0);
+        this->unk24.base.size = 0x600;
+        this->unk24.base.language = 0;
+        this->unk24.base.buttonSwap = 0;
+        this->unk24.base.graphicsThread = 0x2A;
+        this->unk24.base.accessThread = 0x2C;
+        this->unk24.base.fontThread = 0x2B;
+        this->unk24.base.soundThread = 0x29;
+        this->unk24.mode = 0x16;
+        this->unk24.multiStatus = 0;
+        this->unk24.overwrite = 1;
+        strcpy(this->unk24.gameName, D_09A62290_install_task);
+        strcpy(this->unk24.saveName, D_09A622A0_install_task);
+        this->unk24.icon0FileData.buf = (void *)0x8800000;
+        this->unk24.icon0FileData.bufSize = 0x7000;
+        this->unk24.icon0FileData.size = 0x7000;
+        this->unk24.icon1FileData.buf = 0;
+        this->unk24.icon1FileData.bufSize = 0;
+        this->unk24.icon1FileData.size = 0;
+        this->unk24.pic1FileData.buf = (void *)0x8800000;
+        this->unk24.pic1FileData.bufSize = 0x3E800;
+        this->unk24.pic1FileData.size = 0x3E800;
+        this->unk24.snd0FileData.buf = 0;
+        this->unk24.snd0FileData.bufSize = 0;
+        this->unk24.snd0FileData.size = 0;
+        this->unk24.sizeInfo = &this->unk684;
+        this->unk684.unk0 = 0;
+        this->unk684.unk4 = 0;
+        this->unk684.unk8 = 0;
+        this->unk684.unkC = this->unk6C0;
+        for (i = 0; i < this->unk12994; i++) {
             if (func_0884F3FC(D_089CC434, i) != 0) {
                 s64 size = D_089CC434->vfunc_1C(i);
 
-                if (o->entries[o->info.num].size + size > 0x370000) {
-                    o->info.num++;
+                if (this->unk6C0[this->unk684.unk4].unk0 + size > 0x370000) {
+                    this->unk684.unk4++;
                 }
-                if (o->entries[o->info.num].size == 0) {
-                    sprintf(o->entries[o->info.num].name, D_09A622A8_install_task, o->info.num);
+                if (this->unk6C0[this->unk684.unk4].unk0 == 0) {
+                    sprintf(this->unk6C0[this->unk684.unk4].unk8, D_09A622A8_install_task, this->unk684.unk4);
                 }
-                o->entries[o->info.num].size += size;
+                this->unk6C0[this->unk684.unk4].unk0 += size;
             }
         }
-        if (o->entries[o->info.num].size > 0) {
-            o->info.num++;
+        if (this->unk6C0[this->unk684.unk4].unk0 > 0) {
+            this->unk684.unk4++;
         }
-        start(&o->param);
-        o->state = 2;
+        start(&this->unk24);
+        this->unk20 = 2;
         break;
     }
     case 2: {
-        char *m = (char *)D_09A44C60;
+        Unk09A44C60 *m = D_09A44C60;
 
-        if (*(u8 *)(m + 0x970) == 0) {
-            s32 r = *(s32 *)(m + 0x34);
+        if (m->unk970 == 0) {
+            s32 r = m->unk18.base.result;
 
             if (r == 0x80110327) {
-                if (o->info.needed == 0) {
-                    o->state = 12;
+                if (this->unk684.unk24 == 0) {
+                    this->unk20 = 12;
                 } else {
-                    o->state = 4;
+                    this->unk20 = 4;
                 }
             } else if (r == 0) {
-                if (o->info.needed == 0) {
-                    o->yes = 0;
-                    o->state = 3;
+                if (this->unk684.unk24 == 0) {
+                    this->unk650 = 0;
+                    this->unk20 = 3;
                 } else {
-                    o->state = 4;
+                    this->unk20 = 4;
                 }
             } else if (r == 2) {
-                restart(m, o);
+                restart(m, this);
             } else {
-                o->state = 8;
+                this->unk20 = 8;
             }
         }
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
@@ -275,19 +178,19 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         break;
     }
     case 3:
-        if ((D_08A62C6C & 0x80) && o->yes == 0) {
-            o->yes = 1;
+        if ((D_08A62C6C & 0x80) && this->unk650 == 0) {
+            this->unk650 = 1;
             sound(0x17);
-        } else if (((D_08A62C6C & 0x20) || (D_08A62C6C & 0x2000)) && o->yes != 0) {
-            o->yes = 0;
+        } else if (((D_08A62C6C & 0x20) || (D_08A62C6C & 0x2000)) && this->unk650 != 0) {
+            this->unk650 = 0;
             sound(0x17);
         } else if (D_08A62C6C & 0x4000) {
-            if (o->yes != 0) {
+            if (this->unk650 != 0) {
                 sound(0x13);
-                if (o->info.needed2 == 0) {
-                    o->state = 12;
+                if (this->unk684.unk30 == 0) {
+                    this->unk20 = 12;
                 } else {
-                    o->state = 4;
+                    this->unk20 = 4;
                 }
             } else {
                 sound(0x14);
@@ -296,14 +199,14 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         }
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
         func_088BA494(0xF0, 0x70, 0x52);
-        func_088BA2E0(0xB8, 0xA0, o->yes, 1);
+        func_088BA2E0(0xB8, 0xA0, this->unk650, 1);
         break;
     case 4:
         func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
         func_088BA494(0xF0, 0x70, 3);
         func_088BA494(0xF0, 0xA0, 0x51);
         if (D_08A62C6C & 0x4000) {
-            o->state = 5;
+            this->unk20 = 5;
             sound(0x13);
         }
         break;
@@ -312,24 +215,24 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         func_088BA494(0xF0, 0x60, 0x53);
         func_088BA494(0xF0, 0xB0, 0x51);
         if (D_08A62C6C & 0x4000) {
-            o->yes = 1;
-            o->state = 6;
+            this->unk650 = 1;
+            this->unk20 = 6;
             sound(0x13);
         }
         break;
     case 6: {
-        if ((D_08A62C6C & 0x80) && o->yes == 0) {
-            o->yes = 1;
+        if ((D_08A62C6C & 0x80) && this->unk650 == 0) {
+            this->unk650 = 1;
             sound(0x17);
-        } else if (((D_08A62C6C & 0x20) || (D_08A62C6C & 0x2000)) && o->yes != 0) {
-            o->yes = 0;
+        } else if (((D_08A62C6C & 0x20) || (D_08A62C6C & 0x2000)) && this->unk650 != 0) {
+            this->unk650 = 0;
             sound(0x17);
         } else if (D_08A62C6C & 0x4000) {
-            if (o->yes != 0) {
+            if (this->unk650 != 0) {
                 func_088BF858(D_09A44C60, 7);
                 func_0884D790(D_089CC01C, 4, 1);
                 D_089CC01C->unk29 = 0xC0;
-                o->state = 7;
+                this->unk20 = 7;
                 sound(0x13);
             } else {
                 sound(0x14);
@@ -342,7 +245,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
 
             func_088BA5BC(0x10, 0x54, 0x1C0, (s16)(n * 16 + 0x68));
             func_088BA494(0xF0, 0x60, 0x54);
-            func_088BA2E0(0xB8, (n + 4) * 16 + 0x60, o->yes, 1);
+            func_088BA2E0(0xB8, (n + 4) * 16 + 0x60, this->unk650, 1);
         }
         break;
     }
@@ -359,7 +262,7 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         D_089CC434->unk2FBCC = 1;
         func_08804678(1, 0, 0);
         func_08882B58(D_08A62D8C, 0, 10);
-        o->state = 9;
+        this->unk20 = 9;
     case 9:
         if (D_09A44C60->unk971 == 0) {
             ret = 1;
@@ -368,225 +271,225 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
     case 12: {
         u32 i;
 
-        o->f65C = 0;
-        o->frame = 0;
-        *(u64 *)&o->timeLo = sceKernelGetSystemTimeWide();
-        o->f12998 = 600000;
-        o->f129A0 = 0;
-        o->finished = 0;
-        o->f679 = 0;
-        o->f67A = 0;
-        o->f67C = 0;
+        this->unk65C = 0;
+        this->unk660 = 0;
+        this->unk670 = sceKernelGetSystemTimeWide();
+        this->unk12998 = 600000;
+        this->unk129A0 = 0;
+        this->unk678 = 0;
+        this->unk679 = 0;
+        this->unk67A = 0;
+        this->unk67C = 0;
         func_08882D20(D_08A62D8C, 0, 0x19FB);
-        func_08804678(1, func_09A61D98_install_task, o);
-        o->icon = func_08898694(D_09A0B540, 0x19, 0x7000);
-        o->pic = func_08898694(D_09A0B540, 0x19, 0x3E800);
-        D_089CC434->vfunc_34(0xE, o->icon, -1, 0, 0, 1);
-        D_089CC434->vfunc_34(0xD, o->pic, -1, 0, 0, 1);
-        o->total = 0;
-        for (i = 0; i < o->count; i++) {
+        func_08804678(1, func_09A61D98_install_task, this);
+        this->unk628 = func_08898694(D_09A0B540, 0x19, 0x7000);
+        this->unk62C = func_08898694(D_09A0B540, 0x19, 0x3E800);
+        D_089CC434->vfunc_34(0xE, this->unk628, -1, 0, 0, 1);
+        D_089CC434->vfunc_34(0xD, this->unk62C, -1, 0, 0, 1);
+        this->unk654 = 0;
+        for (i = 0; i < this->unk12994; i++) {
             if (func_0884F3FC(D_089CC434, i) != 0) {
-                o->total += D_089CC434->vfunc_1C(i);
+                this->unk654 += D_089CC434->vfunc_1C(i);
             }
         }
-        o->done = 0;
+        this->unk658 = 0;
         func_088B96D8(D_089CC434, 0, 0);
-        o->state = 13;
+        this->unk20 = 13;
     }
     case 13:
         if (D_089CC434->vfunc_38() == 0) {
             D_089CC434->unk2FBCC = 0;
-            memset(&o->param, 0, 0x600);
-            o->param.size = 0x600;
-            o->param.language = 0;
-            o->param.button = 0;
-            o->param.thread[0] = 0x2A;
-            o->param.thread[1] = 0x2C;
-            o->param.thread[2] = 0x2B;
-            o->param.thread[3] = 0x29;
-            o->param.mode = 13;
-            o->param.overwrite = 1;
-            strcpy(o->param.game, D_09A62290_install_task);
-            strcpy(o->param.save, D_09A622A0_install_task);
-            strcpy(o->param.file, D_09A622B0_install_task);
-            o->param.data = 0;
-            o->param.dataBuf = 0;
-            o->param.dataSize = 0;
-            strcpy(o->param.title, D_09A622B8_install_task);
-            func_08816638(D_089CBBE8, o->param.subtitle, 0x80, D_09A622D8_install_task);
-            strcpy(o->param.detail, D_09A622E8_install_task);
-            o->param.parental = 5;
-            o->param.icon0.buf = o->icon;
-            o->param.icon0.bufSize = 0x7000;
-            o->param.icon0.size = 0x7000;
-            o->param.icon1.buf = 0;
-            o->param.icon1.bufSize = 0;
-            o->param.icon1.size = 0;
-            o->param.pic1.buf = o->pic;
-            o->param.pic1.bufSize = 0x3E800;
-            o->param.pic1.size = 0x3E800;
-            o->param.snd0.buf = 0;
-            o->param.snd0.bufSize = 0;
-            o->param.snd0.size = 0;
-            o->param.key[0] = 0x43;
-            o->param.key[1] = 0x04;
-            o->param.key[2] = 0xA2;
-            o->param.key[3] = 0xDA;
-            o->param.key[4] = 0xCB;
-            o->param.key[5] = 0xA6;
-            o->param.key[6] = 0x2C;
-            o->param.key[7] = 0x31;
-            o->param.key[8] = 0x85;
-            o->param.key[9] = 0x85;
-            o->param.key[10] = 0xC7;
-            o->param.key[11] = 0x55;
-            o->param.key[12] = 0xB8;
-            o->param.key[13] = 0x30;
-            o->param.key[14] = 0xD8;
-            o->param.key[15] = 0x5D;
-            o->param.secure = 0;
-            o->param.multi = 1;
-            start(&o->param);
-            o->state = 14;
+            memset(&this->unk24, 0, 0x600);
+            this->unk24.base.size = 0x600;
+            this->unk24.base.language = 0;
+            this->unk24.base.buttonSwap = 0;
+            this->unk24.base.graphicsThread = 0x2A;
+            this->unk24.base.accessThread = 0x2C;
+            this->unk24.base.fontThread = 0x2B;
+            this->unk24.base.soundThread = 0x29;
+            this->unk24.mode = 13;
+            this->unk24.overwrite = 1;
+            strcpy(this->unk24.gameName, D_09A62290_install_task);
+            strcpy(this->unk24.saveName, D_09A622A0_install_task);
+            strcpy(this->unk24.fileName, D_09A622B0_install_task);
+            this->unk24.dataBuf = 0;
+            this->unk24.dataBufSize = 0;
+            this->unk24.dataSize = 0;
+            strcpy(this->unk24.sfoParam.title, D_09A622B8_install_task);
+            func_08816638(D_089CBBE8, this->unk24.sfoParam.savedataTitle, 0x80, D_09A622D8_install_task);
+            strcpy(this->unk24.sfoParam.detail, D_09A622E8_install_task);
+            this->unk24.sfoParam.parentalLevel = 5;
+            this->unk24.icon0FileData.buf = this->unk628;
+            this->unk24.icon0FileData.bufSize = 0x7000;
+            this->unk24.icon0FileData.size = 0x7000;
+            this->unk24.icon1FileData.buf = 0;
+            this->unk24.icon1FileData.bufSize = 0;
+            this->unk24.icon1FileData.size = 0;
+            this->unk24.pic1FileData.buf = this->unk62C;
+            this->unk24.pic1FileData.bufSize = 0x3E800;
+            this->unk24.pic1FileData.size = 0x3E800;
+            this->unk24.snd0FileData.buf = 0;
+            this->unk24.snd0FileData.bufSize = 0;
+            this->unk24.snd0FileData.size = 0;
+            this->unk24.key[0] = 0x43;
+            this->unk24.key[1] = 0x04;
+            this->unk24.key[2] = 0xA2;
+            this->unk24.key[3] = 0xDA;
+            this->unk24.key[4] = 0xCB;
+            this->unk24.key[5] = 0xA6;
+            this->unk24.key[6] = 0x2C;
+            this->unk24.key[7] = 0x31;
+            this->unk24.key[8] = 0x85;
+            this->unk24.key[9] = 0x85;
+            this->unk24.key[10] = 0xC7;
+            this->unk24.key[11] = 0x55;
+            this->unk24.key[12] = 0xB8;
+            this->unk24.key[13] = 0x30;
+            this->unk24.key[14] = 0xD8;
+            this->unk24.key[15] = 0x5D;
+            this->unk24.secureVersion = 0;
+            this->unk24.multiStatus = 1;
+            start(&this->unk24);
+            this->unk20 = 14;
         }
         break;
     case 14: {
-        char *m = (char *)D_09A44C60;
+        Unk09A44C60 *m = D_09A44C60;
 
-        if (*(u8 *)(m + 0x970) == 0) {
-            s32 r = *(s32 *)(m + 0x34);
+        if (m->unk970 == 0) {
+            s32 r = m->unk18.base.result;
 
             if (r == 0) {
-                o->file = 0;
+                this->unk638 = 0;
                 func_08898748(D_09A0B540, 0x19);
-                o->buf[0] = func_08898694(D_09A0B540, 0x19, 0x6E0000);
-                o->buf[1] = o->buf[0] + 0x370000;
-                o->cur = 0;
-                o->part = 0;
-                o->state = 15;
+                this->unk630[0] = func_08898694(D_09A0B540, 0x19, 0x6E0000);
+                this->unk630[1] = this->unk630[0] + 0x370000;
+                this->unk644 = 0;
+                this->unk648 = 0;
+                this->unk20 = 15;
             } else if (r == 2) {
-                restart(m, o);
+                restart(m, this);
             } else {
-                o->state = 8;
+                this->unk20 = 8;
             }
         }
         break;
     }
     case 15:
-        o->pos = o->buf[o->cur];
-        o->fill = 0;
-        o->state = 16;
+        this->unk640 = this->unk630[this->unk644];
+        this->unk63C = 0;
+        this->unk20 = 16;
     case 16: {
         s32 size;
 
-        if (o->file >= o->count) {
-            o->state = 17;
+        if (this->unk638 >= this->unk12994) {
+            this->unk20 = 17;
             break;
         }
         for (;;) {
-            if ((exists(o->file) ^ 1) == 0) {
-        size = D_089CC434->vfunc_1C(o->file);
-        if (o->fill + size > 0x370000) {
-            o->state = 17;
+            if ((exists(this->unk638) ^ 1) == 0) {
+        size = D_089CC434->vfunc_1C(this->unk638);
+        if (this->unk63C + size > 0x370000) {
+            this->unk20 = 17;
             break;
         }
         if (D_089CC434->unk4[D_089CC434->unk1008].unk0 == 0) {
-            D_089CC434->vfunc_34(o->file, o->pos, -1, 0, 0, 1);
-            o->fill += size;
-            o->pos += size;
-            o->done += size;
-            o->file++;
+            D_089CC434->vfunc_34(this->unk638, this->unk640, -1, 0, 0, 1);
+            this->unk63C += size;
+            this->unk640 += size;
+            this->unk658 += size;
+            this->unk638++;
         }
                 break;
             }
-            o->file++;
+            this->unk638++;
         }
         break;
     }
     case 17:
         if (D_089CC434->vfunc_38() == 0) {
-            char *m = (char *)D_09A44C60;
+            Unk09A44C60 *m = D_09A44C60;
 
-            if (*(u8 *)(m + 0x970) == 0) {
-                s32 r = *(s32 *)(m + 0x34);
+            if (m->unk970 == 0) {
+                s32 r = m->unk18.base.result;
 
                 if (r == 0) {
-                    o->state = 18;
+                    this->unk20 = 18;
                 } else if (r == 2) {
-                    restart(m, o);
+                    restart(m, this);
                 } else {
-                    o->state = 8;
+                    this->unk20 = 8;
                 }
             }
         }
         break;
     case 18:
-        memset(&o->param, 0, 0x600);
-        o->param.size = 0x600;
-        o->param.language = 0;
-        o->param.button = 0;
-        o->param.thread[0] = 0x2A;
-        o->param.thread[1] = 0x2C;
-        o->param.thread[2] = 0x2B;
-        o->param.thread[3] = 0x29;
-        o->param.mode = 18;
-        o->param.overwrite = 1;
-        strcpy(o->param.game, D_09A62290_install_task);
-        strcpy(o->param.save, D_09A622A0_install_task);
-        sprintf(o->param.file, D_09A622A8_install_task, o->part);
-        o->part++;
-        o->param.data = (s32)o->buf[o->cur];
-        o->param.dataSize = o->param.dataBuf = o->fill;
-        func_08816638(D_089CBBE8, o->param.title, 0x80, D_09A622B8_install_task);
-        func_08816638(D_089CBBE8, o->param.subtitle, 0x80, D_09A622D8_install_task);
-        func_08816638(D_089CBBE8, o->param.detail, 0x400, D_09A622E8_install_task);
-        o->param.parental = 5;
-        o->param.icon0.buf = 0;
-        o->param.icon0.bufSize = 0;
-        o->param.icon0.size = 0;
-        o->param.icon1.buf = 0;
-        o->param.icon1.bufSize = 0;
-        o->param.icon1.size = 0;
-        o->param.pic1.buf = 0;
-        o->param.pic1.bufSize = 0;
-        o->param.pic1.size = 0;
-        o->param.snd0.buf = 0;
-        o->param.snd0.bufSize = 0;
-        o->param.snd0.size = 0;
-        o->param.secure = 0;
-        if (o->file < o->count - 1) {
-            o->param.multi = 2;
+        memset(&this->unk24, 0, 0x600);
+        this->unk24.base.size = 0x600;
+        this->unk24.base.language = 0;
+        this->unk24.base.buttonSwap = 0;
+        this->unk24.base.graphicsThread = 0x2A;
+        this->unk24.base.accessThread = 0x2C;
+        this->unk24.base.fontThread = 0x2B;
+        this->unk24.base.soundThread = 0x29;
+        this->unk24.mode = 18;
+        this->unk24.overwrite = 1;
+        strcpy(this->unk24.gameName, D_09A62290_install_task);
+        strcpy(this->unk24.saveName, D_09A622A0_install_task);
+        sprintf(this->unk24.fileName, D_09A622A8_install_task, this->unk648);
+        this->unk648++;
+        this->unk24.dataBuf = this->unk630[this->unk644];
+        this->unk24.dataSize = this->unk24.dataBufSize = this->unk63C;
+        func_08816638(D_089CBBE8, this->unk24.sfoParam.title, 0x80, D_09A622B8_install_task);
+        func_08816638(D_089CBBE8, this->unk24.sfoParam.savedataTitle, 0x80, D_09A622D8_install_task);
+        func_08816638(D_089CBBE8, this->unk24.sfoParam.detail, 0x400, D_09A622E8_install_task);
+        this->unk24.sfoParam.parentalLevel = 5;
+        this->unk24.icon0FileData.buf = 0;
+        this->unk24.icon0FileData.bufSize = 0;
+        this->unk24.icon0FileData.size = 0;
+        this->unk24.icon1FileData.buf = 0;
+        this->unk24.icon1FileData.bufSize = 0;
+        this->unk24.icon1FileData.size = 0;
+        this->unk24.pic1FileData.buf = 0;
+        this->unk24.pic1FileData.bufSize = 0;
+        this->unk24.pic1FileData.size = 0;
+        this->unk24.snd0FileData.buf = 0;
+        this->unk24.snd0FileData.bufSize = 0;
+        this->unk24.snd0FileData.size = 0;
+        this->unk24.secureVersion = 0;
+        if (this->unk638 < this->unk12994 - 1) {
+            this->unk24.multiStatus = 2;
         } else {
-            o->param.multi = 3;
+            this->unk24.multiStatus = 3;
         }
-        start(&o->param);
-        o->state = 19;
+        start(&this->unk24);
+        this->unk20 = 19;
         break;
     case 19:
-        if (o->file == o->count) {
+        if (this->unk638 == this->unk12994) {
             if (D_089CC434->vfunc_38() == 0) {
-                char *m = (char *)D_09A44C60;
+                Unk09A44C60 *m = D_09A44C60;
 
-                if (*(u8 *)(m + 0x970) == 0) {
-                    s32 r = *(s32 *)(m + 0x34);
+                if (m->unk970 == 0) {
+                    s32 r = m->unk18.base.result;
 
                     if (r == 0) {
-                        o->state = 20;
-                        o->finished = 1;
+                        this->unk20 = 20;
+                        this->unk678 = 1;
                     } else if (r == 2) {
-                        restart(m, o);
+                        restart(m, this);
                     } else {
-                        o->state = 8;
+                        this->unk20 = 8;
                     }
                 }
             }
         } else {
-            o->cur ^= 1;
-            o->state = 15;
+            this->unk644 ^= 1;
+            this->unk20 = 15;
         }
         break;
     case 20:
-        if (o->f679 != 0) {
+        if (this->unk679 != 0) {
             func_088B97A0(D_089CC434);
             func_08898748(D_09A0B540, 0x19);
             D_089CC434->unk2FBCC = 1;
@@ -596,54 +499,54 @@ extern "C" s32 func_09A5FAB8_install_task(Task *o) {
         }
         break;
     case 10:
-        if ((D_08A62C6C & 0x80) && o->yes == 0) {
-            o->yes = 1;
+        if ((D_08A62C6C & 0x80) && this->unk650 == 0) {
+            this->unk650 = 1;
             sound(0x17);
-        } else if (((D_08A62C6C & 0x20) || (D_08A62C6C & 0x2000)) && o->yes != 0) {
-            o->yes = 0;
+        } else if (((D_08A62C6C & 0x20) || (D_08A62C6C & 0x2000)) && this->unk650 != 0) {
+            this->unk650 = 0;
             sound(0x17);
         } else if (D_08A62C6C & 0x4000) {
-            if (o->yes != 0) {
+            if (this->unk650 != 0) {
                 sound(0x13);
-                o->state = 11;
+                this->unk20 = 11;
             } else {
                 sound(0x14);
-                o->state = 21;
+                this->unk20 = 21;
                 func_08882D20(D_08A62D8C, 0, 0x19FB);
-                o->f65C = 0;
-                o->frame = 0;
-                *(u64 *)&o->timeLo = sceKernelGetSystemTimeWide();
-                o->f12998 = 600000;
-                func_08804678(1, func_09A61D98_install_task, o);
+                this->unk65C = 0;
+                this->unk660 = 0;
+                this->unk670 = sceKernelGetSystemTimeWide();
+                this->unk12998 = 600000;
+                func_08804678(1, func_09A61D98_install_task, this);
                 func_088B96D8(D_089CC434, 0, 0);
             }
         }
-        if (o->state == 10) {
+        if (this->unk20 == 10) {
             func_088BA5BC(0x10, 0x54, 0x1C0, 0x68);
             func_088BA494(0xF0, 0x70, 0x56);
-            func_088BA2E0(0xB8, 0xA0, o->yes, 1);
+            func_088BA2E0(0xB8, 0xA0, this->unk650, 1);
         }
         break;
     case 11:
         if (D_089CC434->vfunc_38() == 0 && D_09A44C60->unk970 == 0) {
-            o->state = 8;
+            this->unk20 = 8;
         }
         break;
     case 21:
-        o->state = o->back;
+        this->unk20 = this->unk1980;
         break;
     }
-    if ((u32)(o->state - 14) < 6 && (D_08A62C6C & 0x2000)) {
+    if ((u32)(this->unk20 - 14) < 6 && (D_08A62C6C & 0x2000)) {
         func_08882B58(D_08A62D8C, 0, 10);
         func_08804678(1, 0, 0);
         func_088B97A0(D_089CC434);
         sound(0x14);
-        o->yes = 0;
-        o->back = o->state;
-        o->state = 10;
+        this->unk650 = 0;
+        this->unk1980 = this->unk20;
+        this->unk20 = 10;
     }
-    if (o->state >= 13) {
-        func_09A61260_install_task(o);
+    if (this->unk20 >= 13) {
+        func_09A61260_install_task();
     }
     return ret;
 }

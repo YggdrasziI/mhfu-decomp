@@ -19,18 +19,13 @@
 
 typedef int s32;
 typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-struct C {
-    void func_09A60190_edit_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BAB98::*PMF)();
 
 extern "C" {
-
 extern Unk089CBFFC *D_089CBFFC;
 extern Unk089CC01C *D_089CC01C;
 extern Unk089CC434 *D_089CC434;
@@ -55,12 +50,7 @@ extern s32 func_088676D8(Unk08A62C5C *, UnkObj_A *, s32);
 extern void func_088B96D8(Unk089CC434 *, s32, char *);
 extern void func_088B97A0(Unk089CC434 *);
 extern void func_088DDBD8(Unk09A4F0D0 *, s32, u16, s32);
-extern void func_09A61150_edit_task(char *, char *, s16, s16);
-extern void func_09A61DD8_edit_task(char *, s32);
-
 }
-
-#define STATE(p) (*(s32 *)((p) + 0x1C))
 
 static inline bool busy(void) {
     s32 s = D_089CC01C->unk1C;
@@ -94,8 +84,8 @@ static inline char *entry(Unk09A4F0D0 *t, s32 i) {
     return (*(u16 *)((char *)t + i * 0xC) & 2) ? *(char **)((char *)t + i * 0xC + 4) : 0;
 }
 
-extern "C" void func_09A5F6E0_edit_task(char *arg0) {
-    switch (STATE(arg0)) {
+void Unk089BAA80::func_09A5F6E0_edit_task() {
+    switch (this->unk1C) {
     case 0:
         func_0884B284(D_089CBFFC);
         func_088664F8(D_08A62C5C);
@@ -105,52 +95,52 @@ extern "C" void func_09A5F6E0_edit_task(char *arg0) {
         D_089CC438->unk6AF0E = 0;
         func_088DDBD8(D_09A4F0D0, 7, 0x151C, 0);
         func_08883A80(D_08A62D8C, 1, 0, 0, 0, 0, 0, 0);
-        STATE(arg0)++;
+        this->unk1C++;
     case 1:
         if (D_089CC434->vfunc_38() != 0) {
             break;
         }
-        STATE(arg0)++;
+        this->unk1C++;
     case 2:
     case 3: {
-        s32 n = (u8)(STATE(arg0) - 2);
+        s32 n = (u8)(this->unk1C - 2);
 
         if ((u8)func_08866DC8(D_08A62C5C, n, n) == 1) {
             Unk089BAEFC *obj = alloc_make<Unk089BAEFC>();
 
-            ((Unk089BAEFC **)(arg0 + 0x60))[(u8)n] = obj;
+            this->unk60[(u8)n] = obj;
             obj->vfunc_10();
-            *(u8 *)((char *)obj + 0x480) = n;
+            obj->unk480 = n;
             func_088676D8(D_08A62C5C, obj, n);
             *(char **)((char *)obj + 0x1AC) = entry(D_09A4F0D0, 7);
             n = n == 0 ? 1 : 0x32B;
             obj->vfunc_24(n, obj->vfunc_20(n), -1);
-            STATE(arg0)++;
+            this->unk1C++;
         }
         break;
     }
     case 4:
         func_08860A04(D_08A62C58, 0);
-        func_09A61150_edit_task(arg0, *(char **)(arg0 + 0x60), 0, -1);
+        func_09A61150_edit_task(this->unk60[0], 0, -1);
         func_088B97A0(D_089CC434);
-        STATE(arg0)++;
+        this->unk1C++;
         break;
     case 5:
         if (!busy()) {
-            STATE(arg0) = 0;
+            this->unk1C = 0;
             {
-                PMF pm = &C::func_09A60190_edit_task;
+                PMF pm = (PMF)&Unk089BAA80::func_09A60190_edit_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x4) = pm;
+                    this->unk4 = pm;
                 }
             }
         }
         break;
     }
-    if (*(u8 *)(arg0 + 0x90) == 0) {
-        func_09A61DD8_edit_task(arg0, 1);
+    if (this->unk90 == 0) {
+        func_09A61DD8_edit_task(1);
     } else {
-        func_09A61DD8_edit_task(arg0, 8);
+        func_09A61DD8_edit_task(8);
     }
 }

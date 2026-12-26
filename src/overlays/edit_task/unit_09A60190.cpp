@@ -1,6 +1,7 @@
 /* unit_09A60190: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A60190_edit_task.
  */
+#include "unk_classes.h"
 #include "unk_task.h"
 #include "unk_parts.h"
 #include "unk_models.h"
@@ -20,12 +21,7 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-struct C {
-    void func_09A5F280_edit_task();
-    void func_09A60F50_edit_task();
-    void func_09A61600_edit_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BAB98::*PMF)();
 
 typedef struct { s16 v[3]; } S3;
 typedef struct { s8 v[0x14]; } Name;
@@ -39,7 +35,6 @@ typedef struct {
 } Ent;
 
 extern "C" {
-
 extern Unk089CBBE4 *D_089CBBE4;
 extern Unk089CBBEC *D_089CBBEC;
 extern Unk089CC01C *D_089CC01C;
@@ -69,20 +64,9 @@ extern void func_08868C04(Unk08A62C60 *, u8, s32, char *, char *, s32, s32);
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern s32 func_08883A80(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
-extern s32 func_09A61C10_edit_task(char *);
-extern void func_09A61E28_edit_task(char *, u8);
-extern void func_09A62DF0_edit_task(char *);
-extern void func_09A63568_edit_task(char *);
-extern void func_09A65258_edit_task(char *);
-extern void func_09A65430_edit_task(char *);
-extern s32 func_09A654F8_edit_task(char *);
-extern void func_09A662B0_edit_task(char *);
-
 }
 
 #pragma optimize_for_size off
-
-#define STATE(p) (*(s32 *)((p) + 0x1C))
 #define SOUND(id) func_08883988(D_08A62D8C, 0, id, 0, 0, 0, 0, 0, 0)
 
 static inline bool busy(void) {
@@ -94,44 +78,44 @@ static inline bool busy(void) {
     return 1;
 }
 
-extern "C" void func_09A60190_edit_task(char *arg0) {
+void Unk089BAA80::func_09A60190_edit_task() {
     char *src = (char *)&D_089CC438->unk4A0;
     char *dst = (char *)D_089CC438->unk30;
     s32 i;
 
     func_08815964(D_089CBBE4);
-    switch (STATE(arg0)) {
+    switch (this->unk1C) {
     case 0:
-        func_09A62DF0_edit_task(arg0);
-        *(s32 *)(arg0 + 0x20) = 0;
-        *(u8 *)(arg0 + 0x29) = 0;
-        *(u8 *)(arg0 + 0x27) = 0;
-        *(u8 *)(arg0 + 0x26) = 0;
-        STATE(arg0) = 1;
+        func_09A62DF0_edit_task();
+        this->unk20 = 0;
+        this->unk29 = 0;
+        this->unk27 = 0;
+        this->unk26 = 0;
+        this->unk1C = 1;
         SOUND(0x24);
         break;
     case 1:
         if (!busy()) {
-            STATE(arg0) = 2;
+            this->unk1C = 2;
         }
         break;
     case 2:
-        switch (func_09A61C10_edit_task(arg0)) {
+        switch (func_09A61C10_edit_task()) {
         case 0:
-            if (*(s32 *)(arg0 + 0x30) != 1) {
-                func_08868C04(D_08A62C60, 2, 0, arg0 + 0x7E, arg0 + 0x6C, 9, 1);
+            if (this->unk30 != 1) {
+                func_08868C04(D_08A62C60, 2, 0, (char *)this->unk7E, (char *)this->unk6C, 9, 1);
                 {
-                    PMF pm = &C::func_09A60F50_edit_task;
+                    PMF pm = (PMF)&Unk089BAA80::func_09A60F50_edit_task;
 
                     if (pm) {
-                        *(PMF *)(arg0 + 0x4) = pm;
+                        this->unk4 = pm;
                     }
                 }
                 SOUND(0x13);
             }
             break;
         case 1:
-            STATE(arg0) = 9;
+            this->unk1C = 9;
             SOUND(0x14);
             break;
         case 2:
@@ -155,24 +139,24 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
                 ((Ent *)(dst + i * 0xC + 0x3C))->s6 = ((Ent *)(src + i * 0xC + 0x2C))->s6;
                 *(Name *)(dst + 0x15) = *(Name *)(src + 0x6A79E);
             }
-            memcpy(src, arg0 + 0x7E, 0x12);
-            STATE(arg0) = 4;
+            memcpy(src, this->unk7E, 0x12);
+            this->unk1C = 4;
             SOUND(0x13);
             break;
         case 5:
-            *(u8 *)(arg0 + 0x25) = 0;
-            *(u8 *)(arg0 + 0x24) = 0;
-            *(u8 *)(arg0 + 0x28) = 0;
-            STATE(arg0) = 3;
-            *(s32 *)(arg0 + 0x2C) = *(s32 *)(src + 0x1C);
+            this->unk25 = 0;
+            this->unk24 = 0;
+            this->unk28 = 0;
+            this->unk1C = 3;
+            this->unk2C = *(s32 *)(src + 0x1C);
             SOUND(0x13);
             break;
         case 4:
-            STATE(arg0) = 7;
+            this->unk1C = 7;
             SOUND(0x13);
             break;
         case 3:
-            STATE(arg0) = 8;
+            this->unk1C = 8;
             SOUND(0x13);
             break;
         case 6:
@@ -180,40 +164,40 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
         }
         break;
     case 3:
-        if ((u8)func_09A654F8_edit_task(arg0) == 1) {
-            STATE(arg0) = 2;
+        if ((u8)func_09A654F8_edit_task() == 1) {
+            this->unk1C = 2;
         }
         break;
     case 4:
         if (D_08A62C6C & 0x4000) {
-            if (*(u8 *)(arg0 + 0x29) == 1) {
-                *(u8 *)(arg0 + 0x29) = 1;
-                *(u16 *)(*(char **)(arg0 + 0x60) + 0x320) = 0;
-                *(u16 *)(*(char **)(arg0 + 0x64) + 0x320) = 0;
+            if (this->unk29 == 1) {
+                this->unk29 = 1;
+                this->unk60[0]->unk320 = 0;
+                this->unk60[1]->unk320 = 0;
                 func_08853C88(D_089CC438);
                 func_08856C94(D_089CC438);
-                if (*(u8 *)(arg0 + 0x90) != 0) {
+                if (this->unk90 != 0) {
                     SOUND(0x13);
-                    STATE(arg0) = 0xA;
+                    this->unk1C = 0xA;
                 } else {
-                    STATE(arg0) = 5;
+                    this->unk1C = 5;
                     func_08883988(D_08A62D8C, 1, 0x73, 0, 0, 1, 0, 0, 0);
                 }
             } else {
-                STATE(arg0) = 2;
+                this->unk1C = 2;
                 SOUND(0x14);
             }
         } else if (D_08A62C6C & 0x2000) {
-            STATE(arg0) = 2;
+            this->unk1C = 2;
             SOUND(0x14);
         } else if (D_08A62C6C & 0x80) {
-            if (*(u8 *)(arg0 + 0x29) == 0) {
-                *(u8 *)(arg0 + 0x29) = 1;
+            if (this->unk29 == 0) {
+                this->unk29 = 1;
                 SOUND(0x17);
             }
         } else if (D_08A62C6C & 0x20) {
-            if (*(u8 *)(arg0 + 0x29) == 1) {
-                *(u8 *)(arg0 + 0x29) = 0;
+            if (this->unk29 == 1) {
+                this->unk29 = 0;
                 SOUND(0x17);
             }
         }
@@ -221,12 +205,12 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
     case 0xA:
         func_0884FAC4(D_089CC438, 0x2C);
         D_089CC438->unk4A0.unk672B8.unk9A.unk0 = 2;
-        if (*(u8 *)(arg0 + 0x39) != 0) {
-            func_09A63568_edit_task(arg0);
+        if (this->unk39 != 0) {
+            func_09A63568_edit_task();
             func_0884FAC4(D_089CC438, 0x63);
             func_0884FAC4(D_089CC438, 0);
             func_0884FAC4(D_089CC438, 0x2C);
-            func_09A65430_edit_task(arg0);
+            func_09A65430_edit_task();
             func_0884FAC4(D_089CC438, 0xEB);
             if (!func_0884FB38(D_089CC438, 2)) {
                 func_08850724(D_089CC438, 2, 0xF2, 0);
@@ -237,7 +221,7 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
             func_0884FAFC(D_089CC438, 2);
             func_088578A0(D_089CC438);
             func_0884FAC4(D_089CC438, 0xCB);
-            func_09A65258_edit_task(arg0);
+            func_09A65258_edit_task();
             if (D_089CC438->unk4A0.unk18 >= 7) {
                 func_0884FAC4(D_089CC438, 0xEF);
             }
@@ -250,34 +234,34 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
             if (func_08857C98(&D_089CC438->unk4A0, 0x341)) {
                 func_0883D66C(D_089CBBEC, 0x341);
             }
-            func_09A662B0_edit_task(arg0);
+            func_09A662B0_edit_task();
         }
-        func_09A61E28_edit_task(arg0, 1);
-        STATE(arg0) = 0;
+        func_09A61E28_edit_task(1);
+        this->unk1C = 0;
         {
-            PMF pm = &C::func_09A61600_edit_task;
+            PMF pm = (PMF)&Unk089BAA80::func_09A61600_edit_task;
 
             if (pm) {
-                *(PMF *)(arg0 + 0x4) = pm;
+                this->unk4 = pm;
             }
         }
         return;
     case 5:
         if (D_08A62C6C & 0x4000) {
-            if (*(u8 *)(arg0 + 0x29) == 1) {
+            if (this->unk29 == 1) {
                 func_0884FAFC(D_089CC438, 0x2C);
                 D_089CC438->unk4A0.unk672B8.unk9A.unk0 = 1;
             } else {
                 func_0884FAC4(D_089CC438, 0x2C);
                 D_089CC438->unk4A0.unk672B8.unk9A.unk0 = 2;
             }
-            func_09A61E28_edit_task(arg0, 1);
-            STATE(arg0) = 0;
+            func_09A61E28_edit_task(1);
+            this->unk1C = 0;
             {
-                PMF pm = &C::func_09A61600_edit_task;
+                PMF pm = (PMF)&Unk089BAA80::func_09A61600_edit_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x4) = pm;
+                    this->unk4 = pm;
                 }
             }
             SOUND(0x13);
@@ -285,25 +269,25 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
         } else if (D_08A62C6C & 0x2000) {
             func_0884FAC4(D_089CC438, 0x2C);
             D_089CC438->unk4A0.unk672B8.unk9A.unk0 = 2;
-            func_09A61E28_edit_task(arg0, 1);
-            STATE(arg0) = 0;
+            func_09A61E28_edit_task(1);
+            this->unk1C = 0;
             {
-                PMF pm = &C::func_09A61600_edit_task;
+                PMF pm = (PMF)&Unk089BAA80::func_09A61600_edit_task;
 
                 if (pm) {
-                    *(PMF *)(arg0 + 0x4) = pm;
+                    this->unk4 = pm;
                 }
             }
             SOUND(0x13);
             return;
         } else if (D_08A62C6C & 0x80) {
-            if (*(u8 *)(arg0 + 0x29) == 0) {
-                *(u8 *)(arg0 + 0x29) = 1;
+            if (this->unk29 == 0) {
+                this->unk29 = 1;
                 SOUND(0x17);
             }
         } else if (D_08A62C6C & 0x20) {
-            if (*(u8 *)(arg0 + 0x29) == 1) {
-                *(u8 *)(arg0 + 0x29) = 0;
+            if (this->unk29 == 1) {
+                this->unk29 = 0;
                 SOUND(0x17);
             }
         }
@@ -315,47 +299,47 @@ extern "C" void func_09A60190_edit_task(char *arg0) {
         func_08866D40(D_08A62C5C);
         func_088669F4(D_08A62C5C);
         func_088665A8(D_08A62C5C);
-        STATE(arg0) = 0;
+        this->unk1C = 0;
         {
-            PMF pm = &C::func_09A5F280_edit_task;
+            PMF pm = (PMF)&Unk089BAA80::func_09A5F280_edit_task;
 
             if (pm) {
-                *(PMF *)(arg0 + 0x4) = pm;
+                this->unk4 = pm;
             }
         }
         return;
     case 7:
     case 8:
         if (D_08A62C6C & 0x6000) {
-            STATE(arg0) = 2;
+            this->unk1C = 2;
             SOUND(0x14);
         }
         break;
     case 9:
         if (D_08A62C6C & 0x4000) {
-            if (*(u8 *)(arg0 + 0x29) == 1) {
-                STATE(arg0) = 6;
+            if (this->unk29 == 1) {
+                this->unk1C = 6;
                 func_08883A80(D_08A62D8C, 1, 2, 0, 0, 0, 0, 0);
                 SOUND(0x13);
             } else {
-                STATE(arg0) = 2;
+                this->unk1C = 2;
                 SOUND(0x14);
             }
         } else if (D_08A62C6C & 0x2000) {
-            STATE(arg0) = 2;
+            this->unk1C = 2;
             SOUND(0x14);
         } else if (D_08A62C6C & 0x80) {
-            if (*(u8 *)(arg0 + 0x29) == 0) {
-                *(u8 *)(arg0 + 0x29) = 1;
+            if (this->unk29 == 0) {
+                this->unk29 = 1;
                 SOUND(0x17);
             }
         } else if (D_08A62C6C & 0x20) {
-            if (*(u8 *)(arg0 + 0x29) == 1) {
-                *(u8 *)(arg0 + 0x29) = 0;
+            if (this->unk29 == 1) {
+                this->unk29 = 0;
                 SOUND(0x17);
             }
         }
         break;
     }
-    func_09A61E28_edit_task(arg0, 1);
+    func_09A61E28_edit_task(1);
 }

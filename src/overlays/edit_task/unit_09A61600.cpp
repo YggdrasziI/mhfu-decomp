@@ -1,6 +1,7 @@
 /* unit_09A61600: module edit_task (ULES01213)
  * Bounds (hypothesis): one function, func_09A61600_edit_task.
  */
+#include "unk_classes.h"
 #include "unk_objects.h"
 #include "unk_pad.h"
 #include "unk_task.h"
@@ -12,23 +13,14 @@
 #include "unk_ui.h"
 #include "unk_save.h"
 
+#pragma optimize_for_size off
+
 typedef int s32;
 typedef short s16;
 typedef signed char s8;
 typedef unsigned char u8;
 
-struct Model {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-};
-
-struct C {
-    void func_09A65D08_edit_task();
-    void func_09A65810_edit_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BAB98::*PMF)();
 
 extern "C" {
 extern Unk089CBBEC *D_089CBBEC;
@@ -57,8 +49,7 @@ extern void func_088BA760(Unk09A44C60 *, s32, char *);
 extern void func_088BA860(Unk09A44C60 *);
 extern s32 func_088BA870(Unk09A44C60 *);
 extern void func_088DDF50(Unk09A4F0D0 *, s32);
-extern void func_09A61DD8_edit_task(char *, s32);
-extern void func_09A66B08_edit_task(char *, u8, u8, s32, u8);
+extern void func_09A66B08_edit_task(Unk089BAEFC *, u8, u8, s32, u8);
 }
 
 static inline bool busy(void) {
@@ -70,23 +61,23 @@ static inline bool busy(void) {
     return true;
 }
 
-static inline void set_state_a(char *p) {
-    PMF pm = &C::func_09A65D08_edit_task;
+static inline void set_state_a(Unk089BAA80 *p) {
+    PMF pm = (PMF)&Unk089BAA80::func_09A65D08_edit_task;
 
     if (pm) {
-        *(PMF *)(p + 4) = pm;
+        p->unk4 = pm;
     }
 }
 
-static inline void set_state_b(char *p) {
-    PMF pm = &C::func_09A65810_edit_task;
+static inline void set_state_b(Unk089BAA80 *p) {
+    PMF pm = (PMF)&Unk089BAA80::func_09A65810_edit_task;
 
     if (pm) {
-        *(PMF *)(p + 4) = pm;
+        p->unk4 = pm;
     }
 }
 
-extern "C" void func_09A61600_edit_task(char *arg0) {
+void Unk089BAA80::func_09A61600_edit_task() {
     Unk089CBBEC *pad = D_089CBBEC;
     Unk089CC438_4A0 *e;
     s32 flags;
@@ -96,27 +87,27 @@ extern "C" void func_09A61600_edit_task(char *arg0) {
     pad->unk534 = 9;
     func_08890E08(D_08A631A8, 0);
     func_08825DA8((Unk089CBBEC *)pad);
-    switch (*(s32 *)(arg0 + 0x1C)) {
+    switch (this->unk1C) {
     case 0:
         flags = 0x20;
-        if (*(u8 *)(arg0 + 0x90) != 0) {
+        if (this->unk90 != 0) {
             flags |= 0x40;
         }
         func_088BA760(D_09A44C60, flags, 0);
-        *(s32 *)(arg0 + 0x1C) += 1;
+        this->unk1C += 1;
         /* fall through */
     case 1:
         r = func_088BA870(D_09A44C60);
         if (r == 1) {
-            *(s32 *)(arg0 + 0x1C) = 0;
-            set_state_a(arg0);
+            this->unk1C = 0;
+            set_state_a(this);
             func_088BA860(D_09A44C60);
         } else if (r == 2) {
-            *(s32 *)(arg0 + 0x1C) = 0;
-            set_state_b(arg0);
+            this->unk1C = 0;
+            set_state_b(this);
             func_088BA860(D_09A44C60);
         } else if (r == 4) {
-            *(s32 *)(arg0 + 0x1C) = 2;
+            this->unk1C = 2;
             func_0884D790(D_089CC01C, 0x10, 1);
             func_08883A80(D_08A62D8C, 1, 2, 0, 0, 0, 0, 0);
             func_088BA860(D_09A44C60);
@@ -130,29 +121,29 @@ extern "C" void func_09A61600_edit_task(char *arg0) {
             func_08866D40(D_08A62C5C);
             func_088669F4(D_08A62C5C);
             func_088665A8(D_08A62C5C);
-            *(u8 *)(arg0 + 0x11) = 1;
-            *(s32 *)(arg0 + 0x18) = 3;
+            this->unk11 = 1;
+            this->unk18 = 3;
             return;
         }
         break;
     }
-    if (*(u8 *)(arg0 + 0x90) == 0) {
-        func_09A61DD8_edit_task(arg0, 1);
+    if (this->unk90 == 0) {
+        func_09A61DD8_edit_task(1);
     } else {
-        func_09A61DD8_edit_task(arg0, 8);
+        func_09A61DD8_edit_task(8);
     }
     func_0884C22C(D_089CBFFC);
     func_088607F8(D_08A62C58);
     e = &D_089CC438->unk4A0;
-    for (i = 0; i < 2; i++, arg0 += 4) {
-        func_09A66B08_edit_task(*(char **)(arg0 + 0x60), e->unk16, e->unk17,
+    for (i = 0; i < 2; i++) {
+        func_09A66B08_edit_task(this->unk60[i], e->unk16, e->unk17,
                                 e->unk1C, e->unk15);
-        (*(Model **)(arg0 + 0x60))->v14();
+        this->unk60[i]->vfunc_14();
         if (D_089CC438->unk4A0.unk13 == i) {
-            *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0xFF;
+            this->unk60[i]->unk230 = 0xFF;
         } else {
-            *(u8 *)(*(char **)(arg0 + 0x60) + 0x230) = 0;
+            this->unk60[i]->unk230 = 0;
         }
-        func_0884C9B8(D_089CBFFC, 5, (UnkObj_A *)*(char **)(arg0 + 0x60), 1);
+        func_0884C9B8(D_089CBFFC, 5, this->unk60[i], 1);
     }
 }

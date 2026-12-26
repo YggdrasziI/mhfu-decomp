@@ -13,10 +13,7 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-struct C {
-    void func_09A66100_edit_task();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BAB98::*PMF)();
 
 extern "C" {
 extern Unk089CC01C *D_089CC01C;
@@ -50,11 +47,11 @@ static inline bool busy(void) {
     return true;
 }
 
-static inline void set_state(char *p) {
-    PMF pm = &C::func_09A66100_edit_task;
+static inline void set_state(Unk089BAA80 *p) {
+    PMF pm = (PMF)&Unk089BAA80::func_09A66100_edit_task;
 
     if (pm) {
-        *(PMF *)(p + 4) = pm;
+        p->unk4 = pm;
     }
 }
 
@@ -64,10 +61,10 @@ static inline void add_item(u8 kind, s16 id) {
     func_08850868(D_089CC438, n);
 }
 
-extern "C" void func_09A61948_edit_task(char *arg0) {
+void Unk089BAA80::func_09A61948_edit_task() {
     Unk089CC438 *g;
 
-    switch (*(s32 *)(arg0 + 0x1C)) {
+    switch (this->unk1C) {
     case 0:
         g = D_089CC438;
         func_08856BC8((Unk089CC438 *)g);
@@ -75,14 +72,14 @@ extern "C" void func_09A61948_edit_task(char *arg0) {
             func_0884FC0C((Unk089CC438 *)g, 3000);
             func_0884FAC4((Unk089CC438 *)g, 0xCA);
         }
-        if (*(u8 *)(arg0 + 0x90) == 0 || *(u8 *)(arg0 + 0x39) == 0) {
+        if (this->unk90 == 0 || this->unk39 == 0) {
             add_item(2, 0xF2);
             add_item(3, 0xED);
             add_item(4, 0xEC);
             add_item(0, 0xEB);
             func_08850910(D_089CC438);
         }
-        *(s32 *)(arg0 + 0x1C) += 1;
+        this->unk1C += 1;
         break;
     case 1:
         if (!busy()) {
@@ -95,11 +92,11 @@ extern "C" void func_09A61948_edit_task(char *arg0) {
             func_09C19228(D_09C1B720);
             D_089CC438->unk6AF18 = -1;
             if (func_0884FB38(D_089CC438, 0x63)) {
-                *(u8 *)(arg0 + 0x11) = 1;
-                *(s32 *)(arg0 + 0x18) = 10;
+                this->unk11 = 1;
+                this->unk18 = 10;
             } else {
-                *(s32 *)(arg0 + 0x1C) = 0;
-                set_state(arg0);
+                this->unk1C = 0;
+                set_state(this);
             }
             return;
         }

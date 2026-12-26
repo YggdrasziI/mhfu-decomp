@@ -1,6 +1,7 @@
 #ifndef UNK_TASK_H
 #define UNK_TASK_H
 
+#include "psp_utility.h"
 #include "unk_nodes.h"
 
 /* What every task starts with; 0x1C bytes. func_08895644 creates the tasks, by kind (0x14). A task runs one of its own functions,
@@ -314,18 +315,82 @@ struct Unk089BAB84 : public Unk089BAB98 {
     /* 0x20 */ int unk20; /* frames left */
 };
 
+struct Unk089BAEFC;
+struct UnkObj_A;
+struct Unk089CC438_390;
+struct Unk089CC438_4C0;
+struct Unk089CC438_47D4;
+struct Unk089CC438_4A0;
+
 /* table D_089BAA80; task of kind 4, functions in edit_task.ovl; 0xA0 bytes */
 struct Unk089BAA80 : public Unk089BAB98 {
     Unk089BAA80(); /* func_0884D06C */
     /* func_0884D0FC */ virtual ~Unk089BAA80();
     /* func_0884D158 */ virtual void vfunc_10();
     void func_09A5F280_edit_task();
+    void func_09A5F6E0_edit_task();
+    void func_09A5FA80_edit_task();
+    void func_09A60190_edit_task();
+    void func_09A60F50_edit_task();
+    int func_09A61030_edit_task(int, int, int, int);
+    int func_09A610C8_edit_task(int, int, int, int);
+    void func_09A61150_edit_task(UnkObj_A *, short, short);
+    void func_09A612F8_edit_task();
+    void func_09A61380_edit_task();
+    void func_09A61600_edit_task();
+    void func_09A61948_edit_task();
+    int func_09A61C10_edit_task();
+    void func_09A61DD8_edit_task(int);
+    void func_09A61E28_edit_task(unsigned char);
+    void func_09A62D60_edit_task(short, short, char *, short);
+    void func_09A62DF0_edit_task();
+    void func_09A63568_edit_task();
+    void func_09A64000_edit_task(Unk089CC438_390 *, int);
+    void func_09A64080_edit_task(Unk089CC438_390 *, int);
+    void func_09A64170_edit_task(Unk089CC438_4C0 *, Unk089CC438_4C0 *, int);
+    void func_09A64248_edit_task(Unk089CC438_4C0 *, int, int, int, int);
+    void func_09A64580_edit_task(Unk089CC438_4C0 *, Unk089CC438_4C0 *, unsigned short *, Unk089CC438_4A0 *, unsigned short);
+    void func_09A64600_edit_task(Unk089CC438_4C0 *, int);
+    void func_09A64688_edit_task(char *);
+    void func_09A64718_edit_task(Unk089CC438_47D4 *, unsigned short *, Unk089CC438_4A0 *, char *);
+    void func_09A64920_edit_task(char *, char *);
+    void func_09A64A40_edit_task(char *, char *);
+    void func_09A64B30_edit_task(char *, char *);
+    void func_09A64BC8_edit_task(char *, char *);
+    void func_09A64D90_edit_task(char *, char *);
+    void func_09A64EB0_edit_task(char *, char *);
+    void func_09A651A0_edit_task(unsigned char *, unsigned char *, unsigned char *);
+    void func_09A65258_edit_task();
+    void func_09A65430_edit_task();
+    int func_09A654F8_edit_task();
+    void func_09A65810_edit_task();
+    void func_09A65D08_edit_task();
+    unsigned char func_09A660C8_edit_task(unsigned short *);
+    void func_09A66100_edit_task();
+    void func_09A662B0_edit_task();
+    unsigned short func_09A66368_edit_task(unsigned short);
     /* 0x1C */ int unk1C; /* step of the function that runs */
-    /* 0x20 */ int unk20;
-    char pad24[0xC];
+    /* 0x20 */ int unk20; /* line of the menu */
+    /* 0x24 */ unsigned char unk24; /* choice of a color: the line and the column */
+    /* 0x25 */ unsigned char unk25;
+    /* 0x26 */ unsigned char unk26; /* frames left */
+    /* 0x27 */ unsigned char unk27;
+    /* 0x28 */ unsigned char unk28;
+    /* 0x29 */ unsigned char unk29; /* answer: 1 yes */
+    char pad2A[0x2];
+    /* 0x2C */ int unk2C; /* the color before the choice */
     /* 0x30 */ int unk30;
-    char pad34[0x5C];
-    /* 0x90 */ signed char unk90;
+    /* 0x34 */ int unk34;
+    /* 0x38 */ unsigned char unk38;
+    /* 0x39 */ unsigned char unk39;
+    char pad3A[0x6];
+    /* 0x40 */ Vec unk40; /* the camera, from and to */
+    /* 0x50 */ Vec unk50;
+    /* 0x60 */ Unk089BAEFC *unk60[2]; /* the two characters */
+    char pad68[0x4];
+    /* 0x6C */ unsigned short unk6C[9]; /* the name typed */
+    /* 0x7E */ unsigned short unk7E[9]; /* the name */
+    /* 0x90 */ unsigned char unk90;
     char pad91[0xF];
 };
 
@@ -346,9 +411,23 @@ struct Unk089BAC0C : public Unk089BAB98 {
     /* func_088B8404 */ virtual ~Unk089BAC0C();
     /* func_088B8460 */ virtual void vfunc_10();
     void func_09A5F280_option_task();
-    /* 0x1C */ int unk1C; /* step of the function that runs */
-    /* 0x20 */ int unk20;
-    char pad24[0x18];
+    void func_09A5FB60_option_task(int, int);
+    void func_09A5FD10_option_task();
+    void func_09A5FD90_option_task();
+    void func_09A5FE00_option_task();
+    void func_09A601D8_option_task();
+    void func_09A60308_option_task();
+    unsigned char func_09A60448_option_task();
+    int func_09A604A0_option_task();
+    void func_09A604F0_option_task(int, int, int, signed char);
+    /* 0x1C */ int unk1C; /* step of func_09A5F280 */
+    /* 0x20 */ int unk20; /* line of the menu */
+    /* 0x24 */ int unk24;
+    /* 0x28 */ signed char unk28[7]; /* the options before the changes */
+    /* 0x2F */ unsigned char unk2F;
+    /* 0x30 */ unsigned char unk30;
+    /* 0x34 */ int unk34;
+    /* 0x38 */ int unk38;
 };
 
 /* table D_089BAC94; task of kind 7, functions in gallery_task.ovl; 0x64 bytes */
@@ -377,14 +456,74 @@ struct Unk089BACA8 : public Unk089BAB98 {
     char pad20[0x48];
 };
 
+/* a file of the installed data */
+struct Unk089BAEB4_6C0 {
+    /* 0x0 */ long long unk0; /* size */
+    /* 0x8 */ char unk8[16]; /* name */
+};
+
+/* sizes asked to the savedata utility (sizeInfo of its parameters) */
+struct Unk089BAEB4_684 {
+    /* 0x0 */ int unk0;
+    /* 0x4 */ int unk4; /* number of files */
+    /* 0x8 */ Unk089BAEB4_6C0 *unk8;
+    /* 0xC */ Unk089BAEB4_6C0 *unkC;
+    char pad10[0x14];
+    /* 0x24 */ int unk24; /* space missing */
+    char pad28[0x8];
+    /* 0x30 */ int unk30; /* space missing when the files are replaced */
+    char pad34[0x8];
+};
+
 /* table D_089BAEB4; task of kind 9, functions in install_task.ovl; 0x129B0 bytes */
 struct Unk089BAEB4 : public Unk089BAB98 {
     Unk089BAEB4(); /* func_089038C4 */
     /* func_08903950 */ virtual ~Unk089BAEB4();
     /* func_089039AC */ virtual void vfunc_10();
     void func_09A5F280_install_task();
-    /* 0x1C */ int unk1C; /* step of the function that runs */
-    char pad20[0x12990];
+    int func_09A5FAB8_install_task();
+    void func_09A611E8_install_task();
+    void func_09A611F0_install_task();
+    void func_09A61260_install_task();
+    void func_09A61480_install_task(int, int, int, int, unsigned char, unsigned char, unsigned char);
+    void func_09A618E8_install_task(int, int, int);
+    /* 0x1C */ int unk1C; /* step of func_09A5F280 */
+    /* 0x20 */ int unk20; /* step of func_09A5FAB8 */
+    /* 0x24 */ SceUtilitySavedataParam unk24;
+    char pad624[0x4];
+    /* 0x628 */ char *unk628; /* the pictures of the savedata */
+    /* 0x62C */ char *unk62C;
+    /* 0x630 */ char *unk630[2]; /* 0x370000 bytes each: one is read while the other is written */
+    /* 0x638 */ unsigned short unk638; /* file read */
+    /* 0x63C */ int unk63C;
+    /* 0x640 */ char *unk640;
+    /* 0x644 */ int unk644;
+    /* 0x648 */ unsigned short unk648;
+    /* 0x64C */ int unk64C; /* page of the explanation */
+    /* 0x650 */ unsigned char unk650; /* answer: 1 yes */
+    /* 0x654 */ unsigned int unk654; /* bytes to copy */
+    /* 0x658 */ unsigned int unk658; /* bytes copied */
+    /* 0x65C */ int unk65C;
+    /* 0x660 */ int unk660;
+    char pad664[0x4];
+    /* 0x668 */ unsigned long long unk668; /* system times */
+    /* 0x670 */ unsigned long long unk670;
+    /* 0x678 */ unsigned char unk678; /* the copy is finished */
+    /* 0x679 */ unsigned char unk679;
+    /* 0x67A */ unsigned char unk67A;
+    /* 0x67C */ int unk67C;
+    /* 0x680 */ int unk680;
+    /* 0x684 */ Unk089BAEB4_684 unk684;
+    /* 0x6C0 */ Unk089BAEB4_6C0 unk6C0[200];
+    /* 0x1980 */ int unk1980;
+    char pad1984[0xC];
+    /* 0x1990 */ char unk1990[0x11000];
+    /* 0x12990 */ signed char unk12990;
+    /* 0x12994 */ int unk12994; /* number of files */
+    /* 0x12998 */ unsigned long long unk12998;
+    /* 0x129A0 */ int unk129A0;
+    /* 0x129A4 */ int unk129A4;
+    char pad129A8[0x8];
 };
 
 struct Unk089BAD98;
