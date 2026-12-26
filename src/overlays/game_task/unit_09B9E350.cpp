@@ -1,45 +1,16 @@
 /* unit_09B9E350: module game_task (ULES01213)
  * Bounds (hypothesis): one function, func_09B9E350_game_task.
  */
-#include "unk_nodes.h"
+#include "unk_objects.h"
+#include "unk_lists.h"
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
-typedef unsigned short u16;
-typedef signed char s8;
-typedef unsigned char u8;
 typedef unsigned long long u64;
 typedef float f32;
 
 typedef struct { f32 a, b; } F2;
 typedef struct { f32 a, b, c; } F3;
-struct C { void m(); };
-typedef void (C::*PMF)();
-
-struct V24 {
-    virtual void vfunc_08();
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    virtual void vfunc_20();
-    virtual void vfunc_24();
-    char pad4[0xC];
-    char *owner;    /* 0x10 */
-    char pad14[0x64];
-    F3 step;        /* 0x78 */
-    struct Part *part; /* 0x84 */
-    char pad88[0x58];
-    u8 bE0;
-};
-
-struct Part {
-    char pad0[0x30];
-    V24 *self;      /* 0x30 */
-    F3 draw;        /* 0x34 */
-};
+typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
@@ -49,21 +20,21 @@ extern f32 D_09C0B730_game_task;
 extern F2 D_09C0B738_game_task;
 extern f32 D_09C0B740_game_task;
 extern s32 __ptmf_test(f32 *);
-extern Part *func_09B66C68_game_task(Unk09C18FD0 *);
-extern void func_09B671B8_game_task(V24 *);
-extern void func_09B672F8_game_task(V24 *);
-extern void func_09B9DB40_game_task(V24 *);
+extern Unk09C18FD0_50A0 *func_09B66C68_game_task(Unk09C18FD0 *);
+extern void func_09B671B8_game_task(Unk089BDA18 *);
+extern void func_09B672F8_game_task(Unk089BDA18 *);
+extern void func_09B9DB40_game_task(Unk089BDA18 *);
 
-static inline void bind_draw(Part *p, V24 *o, F3 *f) {
+static inline void bind_draw(Unk09C18FD0_50A0 *p, Unk089BDA18 *o, F3 *f) {
     f32 *pf = (f32 *)f;
 
     if (o != 0 && __ptmf_test(pf) != 0) {
-        p->self = o;
-        *(PMF *)&p->draw = *(PMF *)f;
+        p->unk30 = o;
+        *(PMF *)&p->unk34 = *(PMF *)f;
     }
 }
 
-static inline void set_draw(Part *p, V24 *o) {
+static inline void set_draw(Unk09C18FD0_50A0 *p, Unk089BDA18 *o) {
     F3 f;
 
     f.a = D_09C0B728_game_task.a;
@@ -83,21 +54,21 @@ static inline void set_pmf(char *o) {
     }
 }
 
-void func_09B9E350_game_task(V24 *o) {
-    func_09B9DB40_game_task(o);
-    o->part = func_09B66C68_game_task(D_09C18FD0_game_task);
-    if (o->part != 0) {
-        set_draw(o->part, o);
+void Unk089BDA18::func_09B9E350_game_task() {
+    func_09B9DB40_game_task(this);
+    this->unk84 = func_09B66C68_game_task(D_09C18FD0_game_task);
+    if (this->unk84 != 0) {
+        set_draw(this->unk84, this);
     } else {
-        func_09B672F8_game_task(o);
+        func_09B672F8_game_task(this);
         return;
     }
-    if ((bool)(*(u64 *)(o->owner + 0x11E0) & 0x2000000) == 1) {
-        o->bE0 = 1;
+    if ((bool)(*(u64 *)((char *)this->unk10 + 0x11E0) & 0x2000000) == 1) {
+        this->unkE0 = 1;
     }
-    func_09B671B8_game_task(o);
-    set_pmf((char *)o);
-    o->vfunc_24();
+    func_09B671B8_game_task(this);
+    set_pmf((char *)this);
+    this->vfunc_24();
 }
 
 }
