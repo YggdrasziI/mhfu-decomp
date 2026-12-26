@@ -10,8 +10,6 @@ typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
@@ -34,9 +32,6 @@ extern char D_09D26348_em33[];
 extern char D_09D26360_em33[];
 extern char D_09D26378_em33[];
 extern char D_09D263A0_em33[];
-extern F2 D_09D263C8_em33;
-extern f32 D_09D263D0_em33;
-extern s32 __ptmf_test(f32 *);
 extern s32 func_09CAE770(s32, s32, UnkObj_A_50 *, UnkObj_A_70 *, s32, s32, s16, Vec *, char *, char *, char *, char *);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
@@ -54,13 +49,10 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_step(Unk09D19760_19030_0 *o) {
-    F3 sp34;
+    PMF pm = &Unk09D19760_19030_0::vfunc_24;
 
-    sp34.a = D_09D263C8_em33.a;
-    sp34.b = D_09D263C8_em33.b;
-    sp34.c = D_09D263D0_em33;
-    if (__ptmf_test((f32 *)&sp34) != 0) {
-        o->unk4C = *(PMF *)&sp34;
+    if (pm) {
+        o->unk4C = pm;
     }
 }
 

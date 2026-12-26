@@ -109,7 +109,7 @@ section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 file = "overlays/em07.ovl"
 splat = "splat.em07.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 [modules.em14]
 file = "overlays/em14.ovl"
@@ -121,7 +121,7 @@ section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
 file = "overlays/em15.ovl"
 splat = "splat.em15.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 [modules.em17]
 file = "overlays/em17.ovl"
@@ -133,13 +133,13 @@ section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 file = "overlays/em20.ovl"
 splat = "splat.em20.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 [modules.em21]
 file = "overlays/em21.ovl"
 splat = "splat.em21.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 [modules.em33]
 file = "overlays/em33.ovl"
@@ -163,7 +163,7 @@ section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 file = "overlays/em55.ovl"
 splat = "splat.em55.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 [modules.em58]
 file = "overlays/em58.ovl"
@@ -187,7 +187,7 @@ section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 file = "overlays/em82.ovl"
 splat = "splat.em82.yaml"
 relocatable = false
-section_align = { ".text" = 8, ".rodata" = 8 }  # notes/OVERLAYS.md
+section_align = { ".text" = 8, ".rodata" = 8, ".data" = 8 }  # notes/OVERLAYS.md
 
 [modules.em83]
 file = "overlays/em83.ovl"

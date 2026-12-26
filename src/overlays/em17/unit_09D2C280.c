@@ -1,14 +1,11 @@
-/* unit_09D2C280: module em17 (ULES01213), data 0x09D2C280-0x09D31C10
+/* unit_09D2C280: module em17 (ULES01213), data 0x09D2C280-0x09D31C00
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * records typed from the game_task readers of entry 17 of 0x09BB8B08 (0x09D2C910 lists, 0x09D2D350) and the curve keys of func_09D1E1C8/09D1E3F8/09D1E528_em17; point and UnkRec14_A item lists followed by one zero word typed as containers.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef unsigned char u8;
 typedef unsigned short u16;
-typedef float f32;
-typedef signed short s16;
 #include "unk_records.h"
 
 /* same layout as UnkRec190 of em33, with 17 list entries */
@@ -2745,12 +2742,4 @@ u32 D_09D31868_em17[228] = {
 
 u32 D_09D31BF8_em17[2] = {
     (u32)&D_09D31868_em17, 0x00000000,
-};
-
-u32 D_09D31C00_em17[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09D31C08_em17[2] = {
-    0.0f, 0.0f,
 };

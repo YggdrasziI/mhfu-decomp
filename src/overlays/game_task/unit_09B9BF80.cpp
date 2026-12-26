@@ -5,24 +5,16 @@
 
 typedef int s32;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern F2 D_09C0B040_game_task;
-extern f32 D_09C0B048_game_task;
-extern s32 __ptmf_test(f32 *);
 
 static inline void set_pmf(Unk09C18FD0_502C *o) {
-    F3 f;
+    PMF pm = &Unk09C18FD0_502C::vfunc_28;
 
-    f.a = D_09C0B040_game_task.a;
-    f.b = D_09C0B040_game_task.b;
-    f.c = D_09C0B048_game_task;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        o->unk78 = *(PMF *)&f;
+    if (pm) {
+        o->unk78 = pm;
     }
 }
 

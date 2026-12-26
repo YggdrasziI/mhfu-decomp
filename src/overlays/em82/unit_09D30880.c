@@ -1,12 +1,10 @@
-/* unit_09D30880: module em82 (ULES01213), data 0x09D30880-0x09D30D20
+/* unit_09D30880: module em82 (ULES01213), data 0x09D30880-0x09D30D00
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef unsigned char u8;
 typedef signed int s32;
-typedef float f32;
 
 u32 D_09D30880_em82[14] __attribute__((aligned(8))) = {
     0x00000000, 0x3E19999A, 0x3E19999A, 0x3F800000,
@@ -169,20 +167,4 @@ u32 D_09D30CC8_em82[6] = {
 s32 D_09D30CE0_em82[8] = {
     1, 4, 1, 1,
     1, 1, 1, 1,
-};
-
-u32 D_09D30D00_em82[2] = {
-    0x00000000, 0x00000020,
-};
-
-f32 D_09D30D08_em82[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D30D10_em82[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09D30D18_em82[2] = {
-    0.0f, 0.0f,
 };

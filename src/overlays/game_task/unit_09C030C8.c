@@ -1,12 +1,10 @@
-/* unit_09C030C8: module game_task (ULES01213), data 0x09C030C8-0x09C03780
+/* unit_09C030C8: module game_task (ULES01213), data 0x09C030C8-0x09C03770
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * typed from the code: 0x18-byte records of func_09B67338/09B674D0 (09C03528); pointer tables (2).
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef unsigned char u8;
-typedef unsigned short u16;
 typedef float f32;
 #include "unk_records.h"
 
@@ -173,12 +171,4 @@ UnkRec18_C D_09C03528_game_task[24] = {
 
 void *D_09C03768_game_task[2] = {
     D_09C03528_game_task, 0,
-};
-
-u32 D_09C03770_game_task[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09C03778_game_task[2] = {
-    0.0f, 0.0f,
 };

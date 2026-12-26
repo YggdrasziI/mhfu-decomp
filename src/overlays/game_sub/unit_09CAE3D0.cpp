@@ -39,10 +39,8 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern F2 D_09CF6908_game_sub;
-extern f32 D_09CF6910_game_sub;
 
 extern Unk089BE070 *func_09C2FE20_game_sub(Unk09D19760 *p);
-extern s32 __ptmf_test(f32 *);
 
 s32 func_09CAE3D0_game_sub(s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, s32 e, Vec *v1, Vec *v2, Vec *v3, char *f, char *g) {
     F3 pm;
@@ -71,11 +69,10 @@ s32 func_09CAE3D0_game_sub(s32 a, UnkObj_A_50 *b, UnkObj_A_70 *c, s32 d, s32 e, 
     p->unk19030.unk0 = o;
     p->unk19030.unk4++;
     if ((u8)o->func_09CAFDF0_game_sub() == 0) {
-        pm.a = D_09CF6908_game_sub.a;
-        pm.b = D_09CF6908_game_sub.b;
-        pm.c = D_09CF6910_game_sub;
-        if (__ptmf_test((f32 *)&pm) != 0) {
-            o->unk4C = *(PMF *)&pm;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
+
+        if (pm) {
+            o->unk4C = pm;
         }
         return -1;
     }

@@ -17,17 +17,12 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
-extern F2 D_09CF6878_game_sub;
-extern f32 D_09CF6880_game_sub;
-extern s32 __ptmf_test(f32 *);
 extern Unk089BE070 *func_09C2FE20_game_sub(Unk09D19760 *);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -40,7 +35,6 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 s32 func_09CAD2C8_game_sub(s32 arg0, UnkObj_A_50 *arg1, UnkObj_A_70 *arg2, s32 arg3, s32 arg4, Vec *arg5, Vec *arg6, Vec *arg7, Vec *arg8, char *arg9, char *arg10) {
     Unk089BE070 *o;
     Unk09D19760 *g;
-    F3 sp34;
 
     o = func_09C2FE20_game_sub(D_09D19760_game_sub);
     if (o == 0) {
@@ -66,11 +60,10 @@ s32 func_09CAD2C8_game_sub(s32 arg0, UnkObj_A_50 *arg1, UnkObj_A_70 *arg2, s32 a
     g->unk19030.unk0 = o;
     g->unk19030.unk4 += 1;
     if ((u8)o->func_09CAFDF0_game_sub() == 0) {
-        sp34.a = D_09CF6878_game_sub.a;
-        sp34.b = D_09CF6878_game_sub.b;
-        sp34.c = D_09CF6880_game_sub;
-        if (__ptmf_test((f32 *)&sp34) != 0) {
-            o->unk4C = *(PMF *)&sp34;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
+
+        if (pm) {
+            o->unk4C = pm;
         }
         return -1;
     }

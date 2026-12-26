@@ -12,8 +12,6 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -21,9 +19,6 @@ extern "C" {
 extern Unk09C121B0 *D_09C121B0;
 extern char D_09D26E10_em07[];
 extern s32 D_09D26580_em07[];
-extern F2 D_09D26E18_em07;
-extern f32 D_09D26E20_em07;
-extern s32 __ptmf_test(f32 *);
 
 static inline char *get_entry(Unk09C121B0 *base, s32 i) {
     if (i < 0 || i >= 20) {
@@ -45,13 +40,10 @@ static inline f32 abs_vfpu(f32 x) {
 }
 
 static inline void set_pmf(char *o) {
-    F3 sp14;
+    PMF pm = &Unk09C18FD0_502C::vfunc_24;
 
-    sp14.a = D_09D26E18_em07.a;
-    sp14.b = D_09D26E18_em07.b;
-    sp14.c = D_09D26E20_em07;
-    if (__ptmf_test((f32 *)&sp14) != 0) {
-        *(PMF *)(o + 0x78) = *(PMF *)&sp14;
+    if (pm) {
+        *(PMF *)(o + 0x78) = pm;
     }
 }
 

@@ -1,14 +1,10 @@
-/* unit_09D20F00: module em33 (ULES01213), data 0x09D20F00-0x09D264E0
+/* unit_09D20F00: module em33 (ULES01213), data 0x09D20F00-0x09D263B8
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * records typed from the game_task readers of entry 33 of 0x09BB8B08 (0x09D21170 lists down); point and UnkRec14_A item lists followed by one zero word typed as containers.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef unsigned char u8;
-typedef float f32;
-typedef signed short s16;
-typedef unsigned short u16;
 #include "unk_records.h"
 
 typedef struct {
@@ -3040,53 +3036,4 @@ u32 D_09D26378_em33[10] = {
 u32 D_09D263A0_em33[6] = {
     0x00000000, 0xA0FFFFFF, 0x00000002, 0x80FFFFFF,
     0xFFFFFFFF, 0x00000000,
-};
-
-u32 D_09D263B8_em33[2] = {
-    0x00000000, 0x00000020,
-};
-
-f32 D_09D263C0_em33[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D263C8_em33[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09D263D0_em33[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D263D8_em33[10] = {
-    0x00000000, 0x00000000, 0x00000000, 0x00000000,
-    0x40000000, 0x00000000, 0x41F00000, 0x00000000,
-    0xBF800000, 0x00000000,
-};
-
-u32 D_09D26400_em33[14] = {
-    0x00000000, 0x3FB33333, 0x3FD9999A, 0x3FB33333,
-    0x3F800000, 0x40133333, 0x3F99999A, 0x40133333,
-    0x40000000, 0x3FE66666, 0x400CCCCD, 0x3FE66666,
-    0xBF800000, 0x00000000,
-};
-
-u32 D_09D26438_em33[8] = {
-    0x00000000, 0xFFFF8020, 0x00000001, 0xFFFFFFFF,
-    0x00000002, 0xFFFF8020, 0xFFFFFFFF, 0x00000000,
-};
-
-u32 D_09D26458_em33[14] = {
-    0x00000000, 0x3FE66666, 0x3FE66666, 0x3FE66666,
-    0x40400000, 0x40266666, 0x40266666, 0x40266666,
-    0x41400000, 0x40533333, 0x40533333, 0x40533333,
-    0xBF800000, 0x00000000,
-};
-
-u32 D_09D26490_em33[20] = {
-    0x00000000, 0x20FFFFFF, 0x00000002, 0x60FF90A0,
-    0x00000004, 0xA0FFFFFF, 0x00000006, 0xFFFF90A0,
-    0x00000008, 0xFFFFFFFF, 0x0000000A, 0xA0FF90A0,
-    0x0000000C, 0xFFFFFFFF, 0x0000000E, 0xA0FF90A0,
-    0x00000010, 0xFFFFFFFF, 0xFFFFFFFF, 0x00000000,
 };

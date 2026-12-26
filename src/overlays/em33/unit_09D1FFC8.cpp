@@ -6,8 +6,6 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
 
@@ -15,9 +13,6 @@ typedef void (Unk09D19760_19030_0::*PMF)();
 
 extern "C" {
 extern UnkRec1D0_A D_09BB89B0[];
-extern F2 D_09D263B8_em33;
-extern f32 D_09D263C0_em33;
-extern s32 __ptmf_test(f32 *);
 void func_09D1FFC8_em33(Unk09D19760_19030_0 *arg0);
 }
 
@@ -36,13 +31,10 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 }
 
 static inline void set_pmf(Unk09D19760_19030_0 *o) {
-    F3 sp14;
+    PMF pm = &Unk09D19760_19030_0::vfunc_20;
 
-    sp14.a = D_09D263B8_em33.a;
-    sp14.b = D_09D263B8_em33.b;
-    sp14.c = D_09D263C0_em33;
-    if (__ptmf_test((f32 *)&sp14) != 0) {
-        o->unk4C = *(PMF *)&sp14;
+    if (pm) {
+        o->unk4C = pm;
     }
 }
 

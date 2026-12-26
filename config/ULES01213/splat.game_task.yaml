@@ -3082,12 +3082,18 @@ segments:
       - [0x15896C, .data, overlays/game_task/unit_09BB7B6C]  # zero word
       - [0x158970, .data, overlays/game_task/unit_09AAD598]  # pointer to member {0, 0x24, 0}
       - [0x15897C, .data, overlays/game_task/unit_09BB7B7C]  # zero word
+      - [0x158C08, .data, overlays/game_task/unit_09AAE098]  # member pointer {0, 0x20, 0}, 8-aligned
+      - [0x158C14, pad, pad_09BB7E14]     # 4 bytes, the next one is 8-aligned
+      - [0x158C18, .data, overlays/game_task/unit_09BB7E18]
       - [0x1590B0, .data, overlays/game_task/unit_09AAEC60]  # pointers to members {0, 0x24, 0} and {0, 0x20, 0}
       - [0x1590CC, .data, overlays/game_task/unit_09BB82CC]  # zero word
       - [0x1590D0, .data, overlays/game_task/unit_09AAEDB8]  # pointer to member {0, 0x24, 0}
       - [0x1590DC, .data, overlays/game_task/unit_09BB82DC]  # zero word
       - [0x159488, .data, overlays/game_task/unit_09AB0108]  # pointer to member {0, 0x20, 0}
       - [0x159494, .data, overlays/game_task/unit_09BB8694]  # zero word
+      - [0x1595C0, .data, overlays/game_task/unit_09AB0750]  # member pointer {0, 0x20, 0}, 8-aligned
+      - [0x1595CC, pad, pad_09BB87CC]     # 4 bytes, the next one is 8-aligned
+      - [0x1595D0, .data, overlays/game_task/unit_09BB87D0]
       - [0x159610, .data, overlays/game_task/unit_09AB1220]  # pointer to member {0, 0x24, 0}
       - [0x15961C, .data, overlays/game_task/unit_09BB881C]  # zero word
       - [0x16FF70, .data, overlays/game_task/unit_09AC2B80]  # initialised local s32[3]
@@ -3100,11 +3106,26 @@ segments:
       - [0x19C4D0, .data, overlays/game_task/unit_09B67078]  # member pointer {0, 0x20, 0}, 8-aligned
       - [0x19C4DC, pad, pad_09BFB6DC]     # 4 bytes, the next one is 8-aligned
       - [0x19C4E0, .data, overlays/game_task/unit_09BFB6E0]
+      - [0x19C4F0, .data, overlays/game_task/unit_09B67258]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x19C4FC, pad, pad_09BFB6FC]     # 4 bytes, the next one is 8-aligned
+      - [0x19C500, .data, overlays/game_task/unit_09BFB700]
       - [0x19D750, .data, overlays/game_task/unit_09B68318]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0x19D760, .data, overlays/game_task/unit_09BFC960]
       - [0x19D770, .data, overlays/game_task/unit_09B68FD0]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0x19D77C, .data, overlays/game_task/unit_09BFC97C]
       - [0x19D780, .data, overlays/game_task/unit_09BFC980]
+      - [0x19E4A0, .data, overlays/game_task/unit_09B69548]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x19E4AC, pad, pad_09BFD6AC]     # 4 bytes, the next one is 8-aligned
+      - [0x19E4B0, .data, overlays/game_task/unit_09BFD6B0]
+      - [0x19E4E0, .data, overlays/game_task/unit_09B69918]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x19E4EC, pad, pad_09BFD6EC]     # 4 bytes, the next one is 8-aligned
+      - [0x19E4F0, .data, overlays/game_task/unit_09BFD6F0]
+      - [0x19EA48, .data, overlays/game_task/unit_09B69B08]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x19EA54, pad, pad_09BFDC54]     # 4 bytes, the next one is 8-aligned
+      - [0x19EA58, .data, overlays/game_task/unit_09BFDC58]
+      - [0x19EA88, .data, overlays/game_task/unit_09B69F78]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x19EA94, pad, pad_09BFDC94]     # 4 bytes, the next one is 8-aligned
+      - [0x19EA98, .data, overlays/game_task/unit_09BFDC98]
       - [0x19EE90, .data, overlays/game_task/unit_09B6B5D0]  # member pointer {0, -1, 0x09B6AAF0}, 8-aligned
       - [0x19EEA0, .data, overlays/game_task/unit_09B6B728]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x19EEC0, .data, overlays/game_task/unit_09B6B8D8]  # member pointer {0, 0x28, 0}, 8-aligned
@@ -3115,6 +3136,13 @@ segments:
       - [0x19EF40, .data, overlays/game_task/unit_09BFE140]
       - [0x19FD78, .data, overlays/game_task/unit_09B70CA8]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x19FE38, .data, overlays/game_task/unit_09BFF038]
+      - [0x1A04D0, .data, overlays/game_task/unit_09B72F58]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1A04DC, pad, pad_09BFF6DC]     # 4 bytes, the next one is 8-aligned
+      - [0x1A04E0, .data, overlays/game_task/unit_09B73160]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1A04EC, pad, pad_09BFF6EC]     # 4 bytes, the next one is 8-aligned
+      - [0x1A04F0, .data, overlays/game_task/unit_09B731D8]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1A04FC, pad, pad_09BFF6FC]     # 4 bytes, the next one is 8-aligned
+      - [0x1A0500, .data, overlays/game_task/unit_09BFF700]
       - [0x1A2490, .data, overlays/game_task/unit_09B79378]  # member pointer {0, 0x28, 0}, initialised local, 8-aligned
       - [0x1A2688, .data, overlays/game_task/unit_09C01888]
       - [0x1A3A80, .data, overlays/game_task/unit_09B81CA0]  # member pointer {0, 0x28, 0}, 8-aligned
@@ -3124,15 +3152,38 @@ segments:
       - [0x1A3E78, .data, overlays/game_task/unit_09B837B0]  # member pointer {0, -1, 0x09B82FA0}, 8-aligned
       - [0x1A3E88, .data, overlays/game_task/unit_09B83920]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1A3EC8, .data, overlays/game_task/unit_09C030C8]
+      - [0x1A4570, .data, overlays/game_task/unit_09B85000]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1A457C, pad, pad_09C0377C]     # 4 bytes, the next one is 8-aligned
       - [0x1A4580, .data, overlays/game_task/unit_09B851C0]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1A45B0, .data, overlays/game_task/unit_09C037B0]
       - [0x1A4670, .data, overlays/game_task/unit_09B85EC8]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1A4690, .data, overlays/game_task/unit_09C03890]
+      - [0x1A4A28, .data, overlays/game_task/unit_09B86968]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1A4A34, pad, pad_09C03C34]     # 4 bytes, the next one is 8-aligned
+      - [0x1A4A38, .data, overlays/game_task/unit_09B86BC0]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1A4A44, pad, pad_09C03C44]     # 4 bytes, the next one is 8-aligned
+      - [0x1A4A48, .data, overlays/game_task/unit_09B86C78]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1A4A54, pad, pad_09C03C54]     # 4 bytes, the next one is 8-aligned
+      - [0x1A4A58, .data, overlays/game_task/unit_09C03C58]
       - [0x1A4A70, .data, overlays/game_task/unit_09B87318]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1A4A90, .data, overlays/game_task/unit_09B87720]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1A4B30, .data, overlays/game_task/unit_09B88338]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1A4B60, .data, overlays/game_task/unit_09B88600]  # member pointer {0, 0x10, 0}, member pointer {0, 0x24, 0}, 8-aligned
       - [0x1A4B80, .data, overlays/game_task/unit_09C03D80]
+      - [0x1A4E60, .data, overlays/game_task/unit_09B889C8]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1A4E6C, pad, pad_09C0406C]     # 4 bytes, the next one is 8-aligned
+      - [0x1A4E70, .data, overlays/game_task/unit_09B88C30]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1A4E7C, pad, pad_09C0407C]     # 4 bytes, the next one is 8-aligned
+      - [0x1A4E80, .data, overlays/game_task/unit_09B88CE8]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1A4E8C, pad, pad_09C0408C]     # 4 bytes, the next one is 8-aligned
+      - [0x1A4E90, .data, overlays/game_task/unit_09C04090]
+      - [0x1A5810, .data, overlays/game_task/unit_09B88ED8]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1A581C, pad, pad_09C04A1C]     # 4 bytes, the next one is 8-aligned
+      - [0x1A5820, .data, overlays/game_task/unit_09B890A0]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1A582C, pad, pad_09C04A2C]     # 4 bytes, the next one is 8-aligned
+      - [0x1A5830, .data, overlays/game_task/unit_09B891A8]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1A583C, pad, pad_09C04A3C]     # 4 bytes, the next one is 8-aligned
+      - [0x1A5840, .data, overlays/game_task/unit_09C04A40]
       - [0x1A5DD8, .data, overlays/game_task/unit_09B89318]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0x1A5DE4, .data, overlays/game_task/unit_09C04FE4]
       - [0x1A5DE8, .data, overlays/game_task/unit_09C04FE8]
@@ -3143,6 +3194,22 @@ segments:
       - [0x1A5F58, .data, overlays/game_task/unit_09B8AF90]  # member pointer {0, 0x38, 0}, 8-aligned
       - [0x1A5F64, .data, overlays/game_task/unit_09C05164]
       - [0x1A5F68, .data, overlays/game_task/unit_09C05168]
+      - [0x1A6A98, .data, overlays/game_task/unit_09B8BF90]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1A6AA4, pad, pad_09C05CA4]     # 4 bytes, the next one is 8-aligned
+      - [0x1A6AA8, .data, overlays/game_task/unit_09B8C158]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1A6AB4, pad, pad_09C05CB4]     # 4 bytes, the next one is 8-aligned
+      - [0x1A6AB8, .data, overlays/game_task/unit_09B8C260]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1A6AC4, pad, pad_09C05CC4]     # 4 bytes, the next one is 8-aligned
+      - [0x1A6AC8, .data, overlays/game_task/unit_09C05CC8]
+      - [0x1A6EF0, .data, overlays/game_task/unit_09B8C9F8]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1A6EFC, pad, pad_09C060FC]     # 4 bytes, the next one is 8-aligned
+      - [0x1A6F00, .data, overlays/game_task/unit_09C06100]
+      - [0x1A8008, .data, overlays/game_task/unit_09B8F270]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1A8014, pad, pad_09C07214]     # 4 bytes, the next one is 8-aligned
+      - [0x1A8018, .data, overlays/game_task/unit_09C07218]
+      - [0x1A8058, .data, overlays/game_task/unit_09B8F790]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1A8064, pad, pad_09C07264]     # 4 bytes, the next one is 8-aligned
+      - [0x1A8068, .data, overlays/game_task/unit_09C07268]
       - [0x1A9450, .data, overlays/game_task/unit_09B8F9C0]  # member pointer {0, 0x24, 0}, 8-aligned
       - [0x1A9460, .data, overlays/game_task/unit_09B8FC50]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1A94A0, .data, overlays/game_task/unit_09C086A0]
@@ -3157,6 +3224,48 @@ segments:
       - [0x1AB9D0, .data, overlays/game_task/unit_09C0ABD0]
       - [0x1AB9E0, .data, overlays/game_task/unit_09B948F0]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1ABA90, .data, overlays/game_task/unit_09C0AC90]
+      - [0x1ABB90, .data, overlays/game_task/unit_09B9B3F0]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1ABB9C, pad, pad_09C0AD9C]     # 4 bytes, the next one is 8-aligned
+      - [0x1ABBA0, .data, overlays/game_task/unit_09B9B5B8]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1ABBAC, pad, pad_09C0ADAC]     # 4 bytes, the next one is 8-aligned
+      - [0x1ABBB0, .data, overlays/game_task/unit_09B9B790]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1ABBBC, pad, pad_09C0ADBC]     # 4 bytes, the next one is 8-aligned
+      - [0x1ABBC0, .data, overlays/game_task/unit_09C0ADC0]
+      - [0x1ABD70, .data, overlays/game_task/unit_09B9B978]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1ABD7C, pad, pad_09C0AF7C]     # 4 bytes, the next one is 8-aligned
+      - [0x1ABD80, .data, overlays/game_task/unit_09C0AF80]
+      - [0x1ABD90, .data, overlays/game_task/unit_09B9BCE0]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1ABD9C, pad, pad_09C0AF9C]     # 4 bytes, the next one is 8-aligned
+      - [0x1ABDA0, .data, overlays/game_task/unit_09C0AFA0]
+      - [0x1ABE30, .data, overlays/game_task/unit_09B9BED0]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1ABE3C, pad, pad_09C0B03C]     # 4 bytes, the next one is 8-aligned
+      - [0x1ABE40, .data, overlays/game_task/unit_09B9BF80]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1ABE4C, pad, pad_09C0B04C]     # 4 bytes, the next one is 8-aligned
+      - [0x1ABE50, .data, overlays/game_task/unit_09C0B050]
+      - [0x1AC150, .data, overlays/game_task/unit_09B9C178]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1AC15C, pad, pad_09C0B35C]     # 4 bytes, the next one is 8-aligned
+      - [0x1AC160, .data, overlays/game_task/unit_09B9C778]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1AC16C, pad, pad_09C0B36C]     # 4 bytes, the next one is 8-aligned
+      - [0x1AC170, .data, overlays/game_task/unit_09B9C8C0]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1AC17C, pad, pad_09C0B37C]     # 4 bytes, the next one is 8-aligned
+      - [0x1AC180, .data, overlays/game_task/unit_09C0B380]
+      - [0x1AC308, .data, overlays/game_task/unit_09B9CCD0]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1AC314, pad, pad_09C0B514]     # 4 bytes, the next one is 8-aligned
+      - [0x1AC318, .data, overlays/game_task/unit_09B9CEA0]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1AC324, pad, pad_09C0B524]     # 4 bytes, the next one is 8-aligned
+      - [0x1AC328, .data, overlays/game_task/unit_09B9CF58]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1AC334, pad, pad_09C0B534]     # 4 bytes, the next one is 8-aligned
+      - [0x1AC338, .data, overlays/game_task/unit_09C0B538]
+      - [0x1AC490, .data, overlays/game_task/unit_09B9D148]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1AC49C, pad, pad_09C0B69C]     # 4 bytes, the next one is 8-aligned
+      - [0x1AC4A0, .data, overlays/game_task/unit_09B9D478]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1AC4AC, pad, pad_09C0B6AC]     # 4 bytes, the next one is 8-aligned
+      - [0x1AC4B0, .data, overlays/game_task/unit_09B9D540]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1AC4BC, pad, pad_09C0B6BC]     # 4 bytes, the next one is 8-aligned
+      - [0x1AC4C0, .data, overlays/game_task/unit_09C0B6C0]
+      - [0x1AC548, .data, overlays/game_task/unit_09B9E538]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1AC554, pad, pad_09C0B754]     # 4 bytes, the next one is 8-aligned
+      - [0x1AC558, .data, overlays/game_task/unit_09C0B758]
       - [0x1AC688, .data, overlays/game_task/unit_09B9EB50]  # member pointer {0, 0x10, 0}, member pointer {0, 0x24, 0}, 8-aligned
       - [0x1AC6A8, .data, overlays/game_task/unit_09B9EE18]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x1AC6C8, .data, overlays/game_task/unit_09C0B8C8]

@@ -1227,21 +1227,41 @@ segments:
       - [0xDD7B8, .data, overlays/game_sub/unit_09CA9170]  # pointers to virtual members {0, 0x24, 0} and {0, 0x20, 0}
       - [0xDD7D8, .data, overlays/game_sub/unit_09CAA7C8]  # seven pointers to virtual members {0, 0x24, 0}
       - [0xDD844, .data, overlays/game_sub/unit_09CF6844]
+      - [0xDD848, .data, overlays/game_sub/unit_09CACD60]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xDD854, pad, pad_09CF6854]     # 4 bytes, the next one is 8-aligned
       - [0xDD858, .data, overlays/game_sub/unit_09CACF28]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD868, .data, overlays/game_sub/unit_09CAD0F8]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD874, .data, overlays/game_sub/unit_09CF6874]
+      - [0xDD878, .data, overlays/game_sub/unit_09CAD2C8]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xDD884, pad, pad_09CF6884]     # 4 bytes, the next one is 8-aligned
+      - [0xDD888, .data, overlays/game_sub/unit_09CAD4A8]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xDD894, pad, pad_09CF6894]     # 4 bytes, the next one is 8-aligned
+      - [0xDD898, .data, overlays/game_sub/unit_09CAD6A8]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xDD8A4, pad, pad_09CF68A4]     # 4 bytes, the next one is 8-aligned
       - [0xDD8A8, .data, overlays/game_sub/unit_09CAD878]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD8B8, .data, overlays/game_sub/unit_09CADA50]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD8C8, .data, overlays/game_sub/unit_09CADC38]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD8D8, .data, overlays/game_sub/unit_09CADE18]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD8E8, .data, overlays/game_sub/unit_09CAE000]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD8F4, .data, overlays/game_sub/unit_09CF68F4]
+      - [0xDD8F8, .data, overlays/game_sub/unit_09CAE1F0]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xDD904, pad, pad_09CF6904]     # 4 bytes, the next one is 8-aligned
+      - [0xDD908, .data, overlays/game_sub/unit_09CAE3D0]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xDD914, pad, pad_09CF6914]     # 4 bytes, the next one is 8-aligned
       - [0xDD918, .data, overlays/game_sub/unit_09CAE598]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD924, .data, overlays/game_sub/unit_09CF6924]
+      - [0xDD928, .data, overlays/game_sub/unit_09CAE770]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xDD934, pad, pad_09CF6934]     # 4 bytes, the next one is 8-aligned
+      - [0xDD938, .data, overlays/game_sub/unit_09CAE948]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xDD944, pad, pad_09CF6944]     # 4 bytes, the next one is 8-aligned
       - [0xDD948, .data, overlays/game_sub/unit_09CAEB30]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD954, .data, overlays/game_sub/unit_09CF6954]
       - [0xDD958, .data, overlays/game_sub/unit_09CAED10]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD964, .data, overlays/game_sub/unit_09CF6964]
+      - [0xDD968, .data, overlays/game_sub/unit_09CAEEE8]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xDD974, pad, pad_09CF6974]     # 4 bytes, the next one is 8-aligned
+      - [0xDD978, .data, overlays/game_sub/unit_09CAF0B8]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xDD984, pad, pad_09CF6984]     # 4 bytes, the next one is 8-aligned
       - [0xDD988, .data, overlays/game_sub/unit_09CAF290]  # pointer to virtual member {0, 0x24, 0}
       - [0xDD994, .data, overlays/game_sub/unit_09CF6994]
       - [0xDD9B8, .data, overlays/game_sub/unit_09CAFFA0]  # pointer to virtual member {0, 0x24, 0}

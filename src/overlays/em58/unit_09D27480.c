@@ -1,16 +1,13 @@
-/* unit_09D27480: module em58 (ULES01213), data 0x09D27480-0x09D2A928
+/* unit_09D27480: module em58 (ULES01213), data 0x09D27480-0x09D2A738
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * lists of entry 58 of 0x09BB8B08 (game_task), curve keys and their tables, D_09D28E20 typed from the code; point and UnkRec14_A item lists followed by one zero word typed as containers.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 typedef double f64;
-typedef signed short s16;
-typedef unsigned short u16;
 #include "unk_records.h"
 
 extern u32 D_09D27490_em58[22];
@@ -1669,86 +1666,4 @@ u32 D_09D2A508_em58[138] = {
 
 u32 D_09D2A730_em58[2] = {
     (u32)&D_09D2A508_em58, 0x00000000,
-};
-
-u32 D_09D2A738_em58[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09D2A740_em58[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D2A748_em58[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09D2A750_em58[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D2A758_em58[2] = {
-    0x00000000, 0x00000038,
-};
-
-f32 D_09D2A760_em58[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D2A768_em58[14] = {
-    0x00000000, 0x00000000, 0xC3960000, 0x451C4000,
-    0x40A00000, 0x00000000, 0xC3480000, 0x45098000,
-    0x41700000, 0x00000000, 0x00000000, 0x44BB8000,
-    0xBF800000, 0x00000000,
-};
-
-u32 D_09D2A7A0_em58[14] = {
-    0x00000000, 0x40000000, 0x40000000, 0x40000000,
-    0x40A00000, 0x3FE66666, 0x3FE66666, 0x3FE66666,
-    0x41700000, 0x3F99999A, 0x3F99999A, 0x3F99999A,
-    0xBF800000, 0x00000000,
-};
-
-u32 D_09D2A7D8_em58[10] = {
-    0x00000000, 0x30C8E0E0, 0x00000002, 0xFFC8E0E0,
-    0x00000008, 0xA0C8E0E0, 0x0000000F, 0x00C8E0E0,
-    0xFFFFFFFF, 0x00000000,
-};
-
-u32 D_09D2A800_em58[14] = {
-    0x00000000, 0x00000000, 0xC3960000, 0x44FA0000,
-    0x40A00000, 0x00000000, 0xC3160000, 0x44D48000,
-    0x41500000, 0x00000000, 0x00000000, 0x44A28000,
-    0xBF800000, 0x00000000,
-};
-
-u32 D_09D2A838_em58[14] = {
-    0x00000000, 0x3FE66666, 0x3FE66666, 0x3FE66666,
-    0x40A00000, 0x3FCCCCCD, 0x3FCCCCCD, 0x3FCCCCCD,
-    0x41500000, 0x3F800000, 0x3F800000, 0x3F800000,
-    0xBF800000, 0x00000000,
-};
-
-u32 D_09D2A870_em58[12] = {
-    0x00000000, 0x30B8D0D0, 0x00000002, 0xFFB8D0D0,
-    0x00000007, 0xA0B8D0D0, 0x0000000D, 0x00B8D0D0,
-    0xFFFFFFFF, 0x00000000, 0x00000000, 0x00000000,
-};
-
-u32 D_09D2A8A0_em58[4] = {
-    0x00000000, 0xC3160000, 0x44548000, 0x00000000,
-};
-
-u32 D_09D2A8B0_em58[18] = {
-    0x00000000, 0x3E4CCCCD, 0x3E4CCCCD, 0x3F19999A,
-    0x40A00000, 0x3FCCCCCD, 0x3FCCCCCD, 0x3F666666,
-    0x41700000, 0x3FB33333, 0x3FB33333, 0x3FB33333,
-    0x41A00000, 0x3FCCCCCD, 0x3FCCCCCD, 0x3F666666,
-    0xBF800000, 0x00000000,
-};
-
-u32 D_09D2A8F8_em58[12] = {
-    0x00000000, 0x10B0B0B0, 0x00000005, 0x90B0B0B0,
-    0x0000000F, 0xB0B0B0B0, 0x00000014, 0x80B0B0B0,
-    0x0000001E, 0x00B0B0B0, 0xFFFFFFFF, 0x00000000,
 };

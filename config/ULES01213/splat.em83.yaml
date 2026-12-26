@@ -236,6 +236,8 @@ segments:
       - [0x12558, cpp, overlays/em83/unit_09D2C6D8]
       - [0x12fc4, pad, pad_09D2D144]
       - [0x13000, .data, overlays/em83/unit_09D2D180]
+      - [0x160D0, .data, overlays/em83/unit_09D2B1F0]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x160DC, pad, pad_09D3025C]     # 4 bytes, the next one is 8-aligned
       - [0x160E0, .data, overlays/em83/unit_09D2B3B8]  # pointer to virtual member {0, 0x28, 0}, 8-aligned
       - [0x160F0, .data, overlays/em83/unit_09D30270]
       - [0x16730, .data, overlays/em83/unit_09D2B720]  # pointer to virtual member {0, 0x20, 0}, 8-aligned

@@ -14,8 +14,6 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
@@ -24,9 +22,6 @@ extern Unk09A4F0C4 *D_09A4F0C4;
 extern Unk08A631A0 *D_08A631A0;
 extern char D_09C0B688_game_task[];
 extern s32 D_09C0B5D8_game_task[];
-extern F2 D_09C0B690_game_task;
-extern f32 D_09C0B698_game_task;
-extern s32 __ptmf_test(f32 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern void func_09A87C78_game_task(UnkObj_A *, u16 *, s16 *);
@@ -45,13 +40,10 @@ static inline f32 abs_vfpu(f32 x) {
 }
 
 static inline void set_pmf(Unk09C18FD0_502C *o) {
-    F3 f;
+    PMF pm = &Unk09C18FD0_502C::vfunc_24;
 
-    f.a = D_09C0B690_game_task.a;
-    f.b = D_09C0B690_game_task.b;
-    f.c = D_09C0B698_game_task;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        o->unk78 = *(PMF *)&f;
+    if (pm) {
+        o->unk78 = pm;
     }
 }
 

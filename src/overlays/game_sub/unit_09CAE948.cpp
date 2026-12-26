@@ -33,10 +33,8 @@ extern "C" {
 
 extern Unk09D19760 *D_09D19760_game_sub;
 extern F2 D_09CF6938_game_sub;
-extern f32 D_09CF6940_game_sub;
 
 extern Unk089BE070 *func_09C2FE20_game_sub(Unk09D19760 *p);
-extern s32 __ptmf_test(f32 *);
 
 static inline void vec_zero(Vec *dst) {
     asm {
@@ -83,11 +81,10 @@ s32 func_09CAE948_game_sub(s32 a0, UnkObj_A *a1, UnkObj_A_50 *a2, UnkObj_A_70 *a
     g->unk19030.unk0 = o;
     g->unk19030.unk4++;
     if ((u8)o->func_09CAFDF0_game_sub() == 0) {
-        pm.a = D_09CF6938_game_sub.a;
-        pm.b = D_09CF6938_game_sub.b;
-        pm.c = D_09CF6940_game_sub;
-        if (__ptmf_test((f32 *)&pm) != 0) {
-            o->unk4C = *(PMF *)&pm;
+        PMF pm = &Unk09D19760_19030_0::vfunc_24;
+
+        if (pm) {
+            o->unk4C = pm;
         }
         return -1;
     }

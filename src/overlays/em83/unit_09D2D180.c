@@ -1,15 +1,12 @@
-/* unit_09D2D180: module em83 (ULES01213), data 0x09D2D180-0x09D30260
+/* unit_09D2D180: module em83 (ULES01213), data 0x09D2D180-0x09D30250
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * records typed from the code that reads them (game_task readers of entry 83 of 0x09BB8B08, em83 curve and track keys); point and UnkRec14_A item lists followed by one zero word typed as containers.
  */
 #pragma explicit_zero_data on /* all-zero globals stay in .data */
 typedef unsigned int u32;
-typedef unsigned char u8;
 typedef float f32;
 typedef signed short s16;
-typedef unsigned short u16;
-typedef signed int s32;
 #include "unk_records.h"
 
 typedef struct {
@@ -30,7 +27,6 @@ typedef struct {
     s16 unk4[3];
     s16 unkA;
 } UnkRecC_2;
-
 
 extern u32 D_09D2D190_em83[42];
 extern u32 D_09D2D238_em83[8];
@@ -1470,12 +1466,4 @@ u32 D_09D30050_em83[126] = {
 
 u32 D_09D30248_em83[2] = {
     (u32)&D_09D30050_em83, 0x00000000,
-};
-
-u32 D_09D30250_em83[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09D30258_em83[2] = {
-    0.0f, 0.0f,
 };

@@ -61,8 +61,6 @@ extern s32 D_09C05D18_game_task[];
 extern char D_09C05EB8_game_task[];
 extern F2 D_09C060E0_game_task;
 extern f32 D_09C060E8_game_task;
-extern F2 D_09C060F0_game_task;
-extern f32 D_09C060F8_game_task;
 extern s32 __ptmf_test(f32 *);
 extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 extern Mtx *func_08865F68(UnkObj_A *, s32);
@@ -412,11 +410,10 @@ static inline void vec_sub_from(Vec *b, Vec *a, Vec *dst) {
 static inline void set_step(Unk089BD72C *o) {
     F3 f;
 
-    f.a = D_09C060F0_game_task.a;
-    f.b = D_09C060F0_game_task.b;
-    f.c = D_09C060F8_game_task;
-    if (__ptmf_test((f32 *)&f) != 0) {
-        o->unk78 = *(PMF *)&f;
+    PMF pm = &Unk09C18FD0_502C::vfunc_24;
+
+    if (pm) {
+        o->unk78 = pm;
     }
 }
 

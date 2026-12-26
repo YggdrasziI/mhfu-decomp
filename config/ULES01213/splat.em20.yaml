@@ -255,6 +255,13 @@ segments:
       - [0x161D8, cpp, overlays/em20/unit_09D30358]
       - [0x16234, pad, pad_09D303B4]
       - [0x16280, .data, overlays/em20/unit_09D30400]
+      - [0x1F410, .data, overlays/em20/unit_09D2FF70]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0x1F41C, pad, pad_09D3959C]     # 4 bytes, the next one is 8-aligned
+      - [0x1F420, .data, overlays/em20/unit_09D30170]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x1F42C, pad, pad_09D395AC]     # 4 bytes, the next one is 8-aligned
+      - [0x1F430, .data, overlays/em20/unit_09D30298]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x1F43C, pad, pad_09D395BC]     # 4 bytes, the next one is 8-aligned
+      - [0x1F440, .data, overlays/em20/unit_09D395C0]
       - { start: 0x22400, type: .rodata, name: overlays/em20/unit_09D1A318, linker_section_order: .data }  # jump tables
       - [0x2246C, .data, overlays/em20/unit_09D3C5EC]
       - { start: 0x22470, type: .rodata, name: overlays/em20/unit_09D1B438, linker_section_order: .data }  # jump table

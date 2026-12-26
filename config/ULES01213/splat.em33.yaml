@@ -153,7 +153,12 @@ segments:
       - [0x6758, cpp, overlays/em33/unit_09D208D8]
       - [0x68C0, cpp, overlays/em33/unit_09D20A40]
       - [0x6d08, pad, pad_09D20E88]
-      - [0x6d80, .data, overlays/em33/unit_09D20F00]
+      - [0x6D80, .data, overlays/em33/unit_09D20F00]
+      - [0xC238, .data, overlays/em33/unit_09D1FFC8]  # member pointer {0, 0x20, 0}, 8-aligned
+      - [0xC244, pad, pad_09D263C4]     # 4 bytes, the next one is 8-aligned
+      - [0xC248, .data, overlays/em33/unit_09D200B8]  # member pointer {0, 0x24, 0}, 8-aligned
+      - [0xC254, pad, pad_09D263D4]     # 4 bytes, the next one is 8-aligned
+      - [0xC258, .data, overlays/em33/unit_09D263D8]
       - [0xC360, .data, overlays/em33/unit_09D208D8]  # pointers to virtual members {0, 0x24, 0}, {0, 0x20, 0}, 8-aligned
       - [0xC380, .data, overlays/em33/unit_09D20A40]  # two pointers to virtual members {0, 0x24, 0}, 8-aligned
       - [0xC3A0, .data, overlays/em33/unit_09D26520]

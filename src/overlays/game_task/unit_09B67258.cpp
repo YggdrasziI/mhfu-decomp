@@ -7,25 +7,17 @@
 typedef int s32;
 typedef unsigned char u8;
 typedef float f32;
-typedef struct { f32 a, b; } F2;
-typedef struct { f32 a, b, c; } F3;
 typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern F2 D_09BFB6F0_game_task;
-extern f32 D_09BFB6F8_game_task;
-extern s32 __ptmf_test(f32 *);
 
 void Unk09C18FD0_502C::func_09B67258_game_task() {
-    F3 sp14;
-
     this->unk14 = 0;
-    sp14.a = D_09BFB6F0_game_task.a;
-    sp14.b = D_09BFB6F0_game_task.b;
-    sp14.c = D_09BFB6F8_game_task;
-    if (__ptmf_test((f32 *)&sp14) != 0) {
-        this->unk78 = *(PMF *)&sp14;
+    PMF pm = &Unk09C18FD0_502C::vfunc_38;
+
+    if (pm) {
+        this->unk78 = pm;
     }
 }
 

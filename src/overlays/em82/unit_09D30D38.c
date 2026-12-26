@@ -1,4 +1,4 @@
-/* unit_09D30D38: module em82 (ULES01213), data 0x09D30D38-0x09D37C80
+/* unit_09D30D38: module em82 (ULES01213), data 0x09D30D38-0x09D37C00
  * Bounds (hypothesis): the initialised data of the module from this address,
  * one global per label; element types from the code's accesses, raw words elsewhere;
  * records typed from the game_task readers of entry 82 of 0x09BB89B0 (fields +0x50, +0x158, +0x15C, +0x1BC-0x1C4); point and UnkRec14_A item lists followed by one zero word typed as containers.
@@ -9,7 +9,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 typedef signed short s16;
-typedef signed int s32;
 #include "unk_records.h"
 
 /* group, table of groups (+0x15C, func_09ABE5C8_game_task), pair lists (+0x1BC, +0x1C0) */
@@ -47,7 +46,6 @@ typedef struct {
     UnkRec28 unk90[34];
     u32 unk5E0[230];
 } UnkRec978;
-
 
 extern UnkRec88_B D_09D30D38_em82;
 extern u32 D_09D30DC0_em82[24];
@@ -4376,33 +4374,4 @@ u32 D_09D37808_em82[252] = {
 
 u32 D_09D37BF8_em82[2] = {
     (u32)&D_09D37808_em82, 0x00000000,
-};
-
-u32 D_09D37C00_em82[2] = {
-    0x00000000, 0x00000024,
-};
-
-f32 D_09D37C08_em82[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D37C10_em82[2] = {
-    0x00000000, 0x00000028,
-};
-
-f32 D_09D37C18_em82[2] = {
-    0.0f, 0.0f,
-};
-
-u32 D_09D37C20_em82[2] = {
-    0x00000000, 0x00000038,
-};
-
-f32 D_09D37C28_em82[22] = {
-    0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f,
 };

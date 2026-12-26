@@ -407,11 +407,24 @@ segments:
       - [0x3AA00, .data, overlays/em75/unit_09D54B80]
       - [0x470D8, .data, overlays/em75/unit_09D4B448]  # member pointer {0, 0x28, 0}, member pointer {0, 0x24, 0}, 8-aligned
       - [0x470F8, .data, overlays/em75/unit_09D61278]
+      - [0x471B8, .data, overlays/em75/unit_09D4C128]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x471C4, pad, pad_09D61344]     # 4 bytes, the next one is 8-aligned
+      - [0x471C8, .data, overlays/em75/unit_09D61348]
+      - [0x47418, .data, overlays/em75/unit_09D4C840]  # member pointer {0, 0x28, 0}, 8-aligned
+      - [0x47424, pad, pad_09D615A4]     # 4 bytes, the next one is 8-aligned
+      - [0x47428, .data, overlays/em75/unit_09D4C908]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x47434, pad, pad_09D615B4]     # 4 bytes, the next one is 8-aligned
+      - [0x47438, .data, overlays/em75/unit_09D615B8]
       - [0x47B90, .data, overlays/em75/unit_09D4D7A0]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x47BE0, .data, overlays/em75/unit_09D61D60]
+      - [0x48088, .data, overlays/em75/unit_09D4F8C8]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x48094, pad, pad_09D62214]     # 4 bytes, the next one is 8-aligned
+      - [0x48098, .data, overlays/em75/unit_09D62218]
       - [0x48400, .data, overlays/em75/unit_09D50308]  # member pointer {0, 0x28, 0}, member pointer {0, 0x10, 0}, member pointer {0, 0x24, 0}, 8-aligned
       - [0x48450, .data, overlays/em75/unit_09D50CD8]  # member pointer {0, 0x28, 0}, 8-aligned
       - [0x48460, .data, overlays/em75/unit_09D625E0]
+      - [0x48470, .data, overlays/em75/unit_09D51820]  # member pointer {0, 0x38, 0}, 8-aligned
+      - [0x4847C, pad, pad_09D625FC]     # 4 bytes, the next one is 8-aligned
       - { start: 0x48480, type: .rodata, name: overlays/em75/unit_09D28A38, linker_section_order: .data }  # jump table
       - { start: 0x48498, type: .rodata, name: overlays/em75/unit_09D28CB8, linker_section_order: .data }  # jump table of func_09D2AB60_em75
       - { start: 0x484B0, type: .rodata, name: overlays/em75/unit_09D31228, linker_section_order: .data }  # jump table

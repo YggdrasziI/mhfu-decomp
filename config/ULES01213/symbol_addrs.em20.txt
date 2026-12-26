@@ -6,3 +6,5 @@ func_09D30320_em20 = 0x09D30320; // type:func size:0x10
 func_09D30330_em20 = 0x09D30330; // type:func size:0x10
 func_09D30340_em20 = 0x09D30340; // type:func size:0x10
 func_09D30350_em20 = 0x09D30350; // type:func size:0x8
+// Referred to only by a table of pointers of unit_09D395C0, after it in the module.
+D_09D352A0_em20 = 0x09D352A0; // size:0x138
