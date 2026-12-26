@@ -2,8 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CBFF78_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_game.h"
+#include "unk_effects.h"
 
 /* func_09CBFF78_game_sub (game_sub.ovl, ULES01213)
  *
@@ -21,29 +21,7 @@ typedef unsigned short u16;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
-
-typedef struct Param {
-    s16 h0;
-    s16 h2;
-    char pad4[0xC];
-    f32 f10;
-    char pad14[0xC];
-    Vec v20;
-    Vec v30;
-} Param;
-
-struct Obj : Unk089BE1D0 {
-    Param *prm;
-    u8 mode;
-    char pad39[0x1];
-    s16 h3A;
-    s16 h3C;
-    char pad3E[0x2];
-    f32 f40;
-    char pad44[0xC];
-    Vec v50;
-};
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
@@ -56,31 +34,31 @@ static inline void vec_copy(Vec *dst, Vec *src) {
     }
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+static inline void set_pm(Unk089BE330 *o) {
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }
 }
 
-void func_09CBFF78_game_sub(Obj *o) {
+void Unk089BE330::func_09CBFF78_game_sub() {
     if (D_089CC438->unk419 & 1) {
-        o->mode = 2;
+        this->unk38 = 2;
     } else {
-        o->mode = 0;
+        this->unk38 = 0;
     }
-    o->h3A = 0;
-    o->f40 = 0;
-    if (o->mode == 2) {
-        vec_copy(&o->v50, &o->prm->v30);
-        o->f40 = o->prm->f10;
-        o->h3C = o->prm->h2;
+    this->unk3A = 0;
+    this->unk40 = 0;
+    if (this->unk38 == 2) {
+        vec_copy(&this->unk50, &this->unk34->unk30);
+        this->unk40 = this->unk34->unk10;
+        this->unk3C = this->unk34->unk2;
     } else {
-        vec_copy(&o->v50, &o->prm->v20);
-        o->h3C = o->prm->h0;
+        vec_copy(&this->unk50, &this->unk34->unk20);
+        this->unk3C = this->unk34->unk0;
     }
-    o->vfunc_18();
-    set_pm(o);
+    this->vfunc_18();
+    set_pm(this);
 }
 
 }

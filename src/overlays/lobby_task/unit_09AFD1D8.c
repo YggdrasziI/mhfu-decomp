@@ -29,7 +29,7 @@ typedef struct Obj {
     char pad39;
     s16 part;           /* 0x3A */
     u16 frame;          /* 0x3C */
-    s16 h3E;            /* 0x3E */
+    u16 h3E;            /* 0x3E */
     u16 h40;            /* 0x40 */
     u16 h42;            /* 0x42 */
     u16 h44;            /* 0x44 */
@@ -47,7 +47,7 @@ typedef struct Obj {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern Unk09A4F060 *D_09A4F060;
-extern void func_088C5E9C(Unk09A4F060 *, u8, char *, s32, s16, Vec *, s32 *);
+extern void func_088C5E9C(Unk09A4F060 *, u8, char *, s16, s16, Vec *, s32 *);
 
 typedef struct Cnt {
     u8 base, range;

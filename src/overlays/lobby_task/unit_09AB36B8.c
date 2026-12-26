@@ -6,6 +6,7 @@
 #include "unk_stage.h"
 #include "unk_camera.h"
 #include "unk_objects.h"
+#include "unk_effects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -28,7 +29,7 @@ extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern void func_088140E4(Unk089CBBE4 *, Vec *);
 extern void func_08812F18(Unk089CBBE4 *, s32, Vec *);
-extern void func_088C5FE4(Unk09A4F060 *, s32, s32, s32);
+extern void func_088C5FE4(Unk09A4F060 *, u8, u8, short);
 extern s32 func_08866284(UnkObj_A *);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s32, s32, u8);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);

@@ -2,7 +2,6 @@
  *
  * Bounds (hypothesis): one function, func_09CCD660_game_sub.
  */
-#include "unk_nodes.h"
 
 /* func_09CCD660_game_sub (game_sub.ovl, ULES01213)
  *
@@ -14,22 +13,24 @@
  * 0x09CF91D8 (12 bytes, split by splat as D_09CF91D8_game_sub +
  * D_09CF91E0_game_sub). C and v0..v4 are placeholders.
  */
+#include "unk_effects.h"
+
 typedef int s32;
 typedef short s16;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-void func_09CCD660_game_sub(Unk089BE1D0 *arg0) {
-    *(s32 *)((char *)arg0 + 0x40) = 0;
-    *(s32 *)((char *)arg0 + 0x44) = 0;
-    *(s32 *)((char *)arg0 + 0x48) = 0;
-    *(s16 *)((char *)arg0 + 0x38) = 0;
-    ((Unk089BE1D0 *)(char *)arg0)->vfunc_18();
-    PMF pm = &Unk089BE1D0::vfunc_18;
+void Unk089BE630::func_09CCD660_game_sub() {
+    *(s32 *)((char *)this + 0x40) = 0;
+    *(s32 *)((char *)this + 0x44) = 0;
+    *(s32 *)((char *)this + 0x48) = 0;
+    *(s16 *)((char *)this + 0x38) = 0;
+    ((Unk089BACBC *)(char *)this)->vfunc_18();
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
-        arg0->unk1C = pm;
+        this->unk1C = pm;
     }
 }
 

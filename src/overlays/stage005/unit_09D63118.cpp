@@ -3,6 +3,7 @@
  * VFPU vector set in an asm block, as in stage058.
  */
 #include "unk_areas.h"
+#include "unk_effects.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -12,9 +13,9 @@ typedef float f32;
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
-extern void func_088C435C(Unk09A4F060 *, char *);
-extern void func_088C4200(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
-extern void func_088C493C(Unk09A4F060 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+extern void func_088C435C(Unk09A4F060 *, Unk089BE370_34 *);
+extern void func_088C4200(Unk09A4F060 *, s32, s32, s32, s32, Vec *, s32, s32, s32, Vec *, u16);
+extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -30,18 +31,18 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-extern char D_09D63620_stage005;
-extern char D_09D63650_stage005[];
-extern char D_09D63B70_stage005[];
-extern char D_09D63B80_stage005[];
-extern char D_09D63B90_stage005[];
-extern char D_09D63BA0_stage005[];
+extern Vec D_09D63620_stage005;
+extern Unk089BE370_34 D_09D63650_stage005[];
+extern Vec D_09D63B70_stage005[];
+extern Vec D_09D63B80_stage005[];
+extern Vec D_09D63B90_stage005[];
+extern Vec D_09D63BA0_stage005[];
 
 void Unk089BF9B4::func_09D63118_stage005() {
     Vec v;
 
     vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-    func_088C4200(D_09A4F060, 3, 6, 0x48, 0xB, (char *)&v, 0xB4, 0x80, 0, (s32)&D_09D63620_stage005, 0);
+    func_088C4200(D_09A4F060, 3, 6, 0x48, 0xB, &v, 0xB4, 0x80, 0, &D_09D63620_stage005, 0);
     func_088C435C(D_09A4F060, D_09D63650_stage005);
     func_088C493C(D_09A4F060, 0, D_09D63B70_stage005, 0, 0, 0, 1, 1);
     func_088C493C(D_09A4F060, 0, D_09D63B80_stage005, 0x200, 0, 0, 2, 1);

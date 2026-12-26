@@ -5,6 +5,7 @@
 #include "unk_monsters.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_effects.h"
 
 /* unit_09CC4FB8: func_09CC4FB8_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -17,7 +18,7 @@
  * 4. Then calls the fifth virtual method and stores a constant pointer to
  * a VIRTUAL member ({0, 0x18, 0}, 12 bytes of the unit's .data at
  * 0x09CF8E90) at +0x1C when __ptmf_test accepts it.
- * C is a placeholder class; offsets are raw, meanings are hypotheses.
+ * Unk089BE450 is a placeholder class; offsets are raw, meanings are hypotheses.
  */
 
 #pragma optimize_for_size off
@@ -26,14 +27,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -53,8 +47,8 @@ static inline UnkObj_A *get_entry(Unk09C121B0 *base, s32 i) {
     return base->unk1220[i];
 }
 
-void func_09CC4FB8_game_sub(C *self) {
-    char *o = (char *)self;
+void Unk089BE450::func_09CC4FB8_game_sub() {
+    char *o = (char *)this;
     s32 i;
     UnkObj_A *e;
     u8 k;
@@ -88,8 +82,8 @@ void func_09CC4FB8_game_sub(C *self) {
             *(u8 *)(o + 0x34) = 2;
         }
     }
-    self->v4();
-    PMF pm = &C::v4;
+    this->vfunc_18();
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         *(PMF *)(o + 0x1C) = pm;
     }

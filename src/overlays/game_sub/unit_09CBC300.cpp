@@ -2,10 +2,10 @@
  *
  * Bounds (hypothesis): one function, func_09CBC300_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_game.h"
+#include "unk_effects.h"
 
 /* func_09CBC300_game_sub (game_sub.ovl, ULES01213)
  *
@@ -41,20 +41,7 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-typedef void (Unk089BE1D0::*PMF)();
-
-struct Obj : Unk089BE1D0 {
-    char pad34[0x2];
-    s16 h36;            /* 0x36 */
-    char pad38[0x4];
-    Vec *pos;           /* 0x3C */
-    char pad40[0x4];
-    s16 h44;            /* 0x44 */
-    s16 h46;            /* 0x46 */
-    char pad48[0x8];
-    Vec v50;            /* 0x50 */
-    s32 w60;            /* 0x60 */
-};
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 extern Unk089CC438 *D_089CC438;
@@ -65,27 +52,27 @@ extern void func_08885494(Unk08A62D8C *, s32, s32, s32, s32);
 extern s32 func_088C6BCC(Unk09A4F060 *, s32, s32, s32, s32, s32, char *, s32);
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+static inline void set_pm(Unk089BE250 *o) {
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }
 }
 
-extern "C" void func_09CBC300_game_sub(Obj *o) {
+void Unk089BE250::func_09CBC300_game_sub() {
     Vec *p;
 
-    o->h44 = o->h36;
-    o->h46 = 0;
-    p = o->pos;
-    vec_set(&o->v50, p->x, p->y, p->z, 0.0f);
+    this->unk44 = this->unk36;
+    this->unk46 = 0;
+    p = this->unk3C;
+    vec_set(&this->unk50, p->x, p->y, p->z, 0.0f);
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {
         func_08885494(D_08A62D8C, 6, 0x80, 0, 0);
     } else if (D_089CC438->unk6AF0E == 0x2E) {
-        o->w60 = func_088C6BCC(D_09A4F060, 6, 0x6D, 0, 0x80, 0, (char *)&o->v50, 6);
+        this->unk60 = func_088C6BCC(D_09A4F060, 6, 0x6D, 0, 0x80, 0, (char *)&this->unk50, 6);
     } else if (D_089CC438->unk6AF0E != 0x52) {
-        o->w60 = func_088C6BCC(D_09A4F060, 6, 0x52, 0, 0x80, 0, (char *)&o->v50, 0x19);
+        this->unk60 = func_088C6BCC(D_09A4F060, 6, 0x52, 0, 0x80, 0, (char *)&this->unk50, 0x19);
     }
-    o->vfunc_18();
-    set_pm(o);
+    this->vfunc_18();
+    set_pm(this);
 }

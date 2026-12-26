@@ -27,14 +27,14 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 typedef struct Box {
     Vec lo;
     Vec hi;
 } Box;
 
-typedef struct Obj : Unk089BE1D0 {
+typedef struct Obj : Unk089BACBC {
     Box *box;           /* 0x34 */
     f32 vx;             /* 0x38 */
     f32 vz;             /* 0x3C */
@@ -107,7 +107,7 @@ void func_09CC8A48_game_sub(Obj *o) {
     if (o->pos.x < o->box->lo.x || o->box->hi.x < o->pos.x ||
         o->pos.y < o->box->lo.y || o->box->hi.y < o->pos.y ||
         o->pos.z < o->box->lo.z || o->box->hi.z < o->pos.z) {
-        PMF pm = &Unk089BE1D0::vfunc_14;
+        PMF pm = &Unk089BACBC::vfunc_14;
         if (pm) {
             o->unk1C = pm;
         }

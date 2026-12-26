@@ -17,7 +17,7 @@ typedef unsigned short u16;
 typedef float f32;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     char pad34[0x6];
     u16 h3A;
     u16 h3C;

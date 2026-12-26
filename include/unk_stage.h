@@ -324,7 +324,7 @@ struct Unk09A4F060_0 : public Unk089BAB18 {
     /* 0x1C0 */ unsigned short unk1C0;
     /* 0x1C2 */ unsigned short unk1C2;
     /* 0x1C4 */ char pad1C4[0xC];
-    /* 0x1D0 */ char unk1D0[0x20]; /* second model, with the object after it */
+    /* 0x1D0 */ UnkObj_A_50 unk1D0; /* second model, with the object after it */
     /* 0x1F0 */ UnkObj_A_80 unk1F0;
     /* 0x330 */ unsigned char unk330;
     /* 0x331 */ char pad331[3];
@@ -397,13 +397,13 @@ typedef struct Unk09A4F060_0 {
     /* 0x004 */ int unk4;
     /* 0x008 */ char pad8[8];
     /* 0x010 */ float unk10[16]; /* matrix */
-    /* 0x050 */ char unk50[0x20]; /* first model, with the object after unk70 */
-    /* 0x070 */ char unk70[0x10]; /* textures */
+    /* 0x050 */ UnkObj_A_50 unk50; /* first model, with the object after unk70 */
+    /* 0x070 */ UnkObj_A_70 unk70; /* textures */
     /* 0x080 */ UnkObj_A_80 unk80;
     /* 0x1C0 */ unsigned short unk1C0;
     /* 0x1C2 */ unsigned short unk1C2;
     /* 0x1C4 */ char pad1C4[0xC];
-    /* 0x1D0 */ char unk1D0[0x20]; /* second model, with the object after it */
+    /* 0x1D0 */ UnkObj_A_50 unk1D0; /* second model, with the object after it */
     /* 0x1F0 */ UnkObj_A_80 unk1F0;
     /* 0x330 */ unsigned char unk330;
     /* 0x331 */ char pad331[3];
@@ -443,7 +443,7 @@ typedef struct Unk09A4F060 {
     /* 0xA2C8 */ unsigned char unkA2C8;
     char padA2C9[0x7];
     /* 0xA2D0 */ float unkA2D0[4];
-    /* 0xA2E0 */ char *unkA2E0; /* list of the effects: previous 0x10, next 0x14 */
+    /* 0xA2E0 */ Unk089BACBC *unkA2E0; /* list of the effects */
     /* 0xA2E4 */ char *unkA2E4; /* file of the area */
     /* 0xA2E8 */ unsigned char unkA2E8[0x100]; /* flags, cleared by func_088C6B84 */
     /* 0xA3E8 */ unsigned char unkA3E8; /* loaded */

@@ -105,7 +105,7 @@ static inline void mtx_set_trans(Mtx *dst, float x, float y, float z) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     u8 *hdr;            /* 0x34 */
     char pad38[0x4];
     u16 az;             /* 0x3C */

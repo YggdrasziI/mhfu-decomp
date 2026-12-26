@@ -2,7 +2,6 @@
  *
  * Bounds (hypothesis): one function, func_09CCDA30_game_sub.
  */
-#include "unk_nodes.h"
 
 /* unit_09CCDA30: func_09CCDA30_game_sub, overlay game_sub.ovl (ULES01213)
  *
@@ -16,8 +15,10 @@
  * v0..v4 are placeholder names and are never referenced as symbols.
  */
 
+#include "unk_effects.h"
+
 typedef unsigned short u16;
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 static inline void vec_zero(Vec *dst) {
     asm {
@@ -28,14 +29,14 @@ static inline void vec_zero(Vec *dst) {
 
 extern "C" {
 
-void func_09CCDA30_game_sub(Unk089BE1D0 *arg0) {
+void Unk089BE650::func_09CCDA30_game_sub() {
     PMF pm;
-    vec_zero((Vec *)((char *)arg0 + 0x40));
-    *(u16 *)((char *)arg0 + 0x38) = 0;
-    arg0->vfunc_18();
-    pm = &Unk089BE1D0::vfunc_18;
+    vec_zero((Vec *)((char *)this + 0x40));
+    *(u16 *)((char *)this + 0x38) = 0;
+    this->vfunc_18();
+    pm = &Unk089BACBC::vfunc_18;
     if (pm) {
-        arg0->unk1C = pm;
+        this->unk1C = pm;
     }
 }
 }

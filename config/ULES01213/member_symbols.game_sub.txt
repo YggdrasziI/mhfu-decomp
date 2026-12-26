@@ -1,0 +1,7 @@
+# The copies that game_sub has of the tables and inline functions of the base classes of the effects (include/unk_effects.h);
+# they replace the lines of member_symbols.txt for its sources.
+__vt__11Unk089BACBC D_089BE1D0 extern
+__vt__11Unk089BAB34 D_089BDB28 extern
+__dt__11Unk089BACBCFv func_09CBABB0_game_sub extern
+vfunc_10__11Unk089BACBCFv func_09CBABE0_game_sub extern
+vfunc_1C__11Unk089BACBCFv func_09CBAB70_game_sub extern

@@ -3,6 +3,7 @@
  * Same code as func_09D63118_stage007 (src/overlays/stage007/unit_09D63118.c) with other symbols.
  */
 #include "unk_areas.h"
+#include "unk_effects.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -12,7 +13,7 @@ extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern char D_09D63440_stage211[];
 
-extern void func_088C473C(Unk09A4F060 *arg0, s32 arg1, char *arg2);
+extern void func_088C473C(Unk09A4F060 *, s32, char *);
 
 void Unk089C914C::func_09D63118_stage211() {
     func_088C473C(D_09A4F060, 0, D_09D63440_stage211);

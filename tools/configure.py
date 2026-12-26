@@ -80,6 +80,7 @@ COMPILER_DIRS = project.CONFIG["compiler"].get("dirs", {})
 FILE_FLAGS = project.CONFIG["compiler"].get("file_flags", {})  # one source: extra flags
 MEMBER_NAMES = project.CONFIG["compiler"].get("member_names")  # member functions: their name alone
 MEMBER_SYMBOLS = project.CONFIG["compiler"].get("member_symbols")  # destructors, virtual tables: file of their names
+MODULE_SYMBOLS = project.CONFIG["compiler"].get("module_symbols")  # the same, <module>: its own copies of tables and inline functions
 
 AS_FLAGS = "-EL -march=mips32r2 -mabi=32 -G0 -no-pad-sections -Iinclude"
 LD_FLAGS = "-EL --no-check-sections"
@@ -164,9 +165,15 @@ def cc_rule(source: str) -> str:
     return "cc"
 
 
-def member_deps(source: str) -> list[str]:
-    """The file of the names of the C++ symbols, for the units that read it."""
-    return [MEMBER_SYMBOLS] if MEMBER_SYMBOLS and source.endswith(".cpp") and cc_rule(source) == "cc" else []
+def symbol_files(module: project.Module) -> list[str]:
+    """The files of the names of the C++ symbols: that of the project, that of the module."""
+    own = MODULE_SYMBOLS.replace("<module>", module.name) if MODULE_SYMBOLS else None
+    return ([MEMBER_SYMBOLS] if MEMBER_SYMBOLS else []) + ([own] if own and (project.ROOT / own).exists() else [])
+
+
+def member_deps(source: str, module: project.Module) -> list[str]:
+    """The same, for the units that read them."""
+    return symbol_files(module) if source.endswith(".cpp") and cc_rule(source) == "cc" else []
 
 
 dropping = set()  # sources of [compiler.drop_functions] that a compile used
@@ -193,8 +200,7 @@ def cc_variables(source: str, module: project.Module) -> dict | None:
             f"--extern-function {ninja_syntax.escape(f)} " for f in externs)
     if MEMBER_NAMES and source.endswith(".cpp") and not any(source.startswith(d + "/") for d in project.CONFIG["compiler"].get("dirs", {})):
         variables["cc_wrap"] = variables.get("cc_wrap", "") + f'--plain-members "{ninja_syntax.escape(MEMBER_NAMES.replace('<module>', module.name))}" '
-        if MEMBER_SYMBOLS:
-            variables["cc_wrap"] += f"--symbol-names {MEMBER_SYMBOLS} "
+        variables["cc_wrap"] += "".join(f"--symbol-names {file} " for file in symbol_files(module))
     for section, align in module.section_align.items():
         if section == ".data" and source in data_only_sources(module):
             continue  # a data unit's globals keep the compiler's 4-byte alignment, as linked
@@ -578,7 +584,7 @@ def main() -> None:
                     unit_objs.append(obj)
             elif src.endswith((".c", ".cpp")):
                 source = src[len(posix(build_dir)) + 1:]
-                n.build(obj, cc_rule(source), source, implicit=rule_deps[cc_rule(source)] + member_deps(source) + [posix(binutils_stamp)],
+                n.build(obj, cc_rule(source), source, implicit=rule_deps[cc_rule(source)] + member_deps(source, module) + [posix(binutils_stamp)],
                         variables=cc_variables(source, module))
                 unit = Path(source).with_suffix("").relative_to("src").as_posix()
                 target_asm = write_target_asm(module.name, unit)
@@ -609,7 +615,7 @@ def main() -> None:
             if target_obj not in objs:
                 continue  # another module's, or no piece starts there yet
             obj = posix(build_dir / source) + ".o"
-            n.build(obj, cc_rule(source), source, implicit=rule_deps[cc_rule(source)] + member_deps(source) + [posix(binutils_stamp)],
+            n.build(obj, cc_rule(source), source, implicit=rule_deps[cc_rule(source)] + member_deps(source, module) + [posix(binutils_stamp)],
                     variables=cc_variables(source, module))
             unit = Path(source).with_suffix("").relative_to("src").as_posix()
             units = [u for u in units if u.get("target_path") != target_obj]

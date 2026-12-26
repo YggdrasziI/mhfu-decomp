@@ -2,13 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09CBB720_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CBB720_game_sub (game_sub.ovl, ULES01213)
  *
- * C++ (pointer to member). Draws +0x54 = rand % range->h2 and +0x50 =
- * range->base + rand % range->span (func_088900C4 on D_08A631A0), clears
+ * C++ (pointer to member). Draws +0x54 = rand % range->unk2 and +0x50 =
+ * range->unk4 + rand % range->unk6 (func_088900C4 on D_08A631A0), clears
  * +0x52/+0x56 and the vector at +0x40, calls virtual slot 4, then stores
  * the pointer to member &C::v4 ({0, 0x18, 0}) at +0x1C if __ptmf_test
  * passes (set_pm inline: puts the PMF temporary below the vec_set slots).
@@ -22,24 +22,7 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
-
-struct Range {
-    char pad0[2];
-    s16 h2;         /* 0x02 */
-    u16 base;       /* 0x04 */
-    u16 span;       /* 0x06 */
-};
-
-struct Obj : Unk089BE1D0 {
-    Range *range;   /* 0x34 */
-    char pad38[0x8];
-    Vec v;          /* 0x40 */
-    u16 h50;        /* 0x50 */
-    u16 h52;        /* 0x52 */
-    u16 h54;        /* 0x54 */
-    u16 h56;        /* 0x56 */
-};
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
@@ -60,26 +43,25 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o)
+static inline void set_pm(Unk089BE210 *o)
 {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }
 }
 
-void func_09CBB720_game_sub(Obj *o)
-{
-    Range *r;
+void Unk089BE210::func_09CBB720_game_sub() {
+    Unk089BE210_34 *r;
 
-    o->h54 = func_088900C4(D_08A631A0, 1) % o->range->h2;
-    r = o->range;
-    o->h50 = r->base + func_088900C4(D_08A631A0, 1) % r->span;
-    o->h56 = 0;
-    o->h52 = 0;
-    vec_set(&o->v, 0.0f, 0.0f, 0.0f, 0.0f);
-    o->vfunc_18();
-    set_pm(o);
+    this->unk54 = func_088900C4(D_08A631A0, 1) % this->unk34->unk2;
+    r = this->unk34;
+    this->unk50 = r->unk4 + func_088900C4(D_08A631A0, 1) % r->unk6;
+    this->unk56 = 0;
+    this->unk52 = 0;
+    vec_set(&this->unk40, 0.0f, 0.0f, 0.0f, 0.0f);
+    this->vfunc_18();
+    set_pm(this);
 }
 
 }

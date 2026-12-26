@@ -15,7 +15,7 @@ void func_088C3324(Unk09A4F060 *arg0) {
     Unk09A4F060_0 *temp_a2;
 
     temp_a2 = arg0->unk0;
-    if ((temp_a2 != 0) && (*(s32 *)temp_a2->unk50 != 0)) {
+    if ((temp_a2 != 0) && (temp_a2->unk50.unk0 != 0)) {
         func_0884CB24(D_089CBFFC, 3, (char *)temp_a2, 1);
     }
 }

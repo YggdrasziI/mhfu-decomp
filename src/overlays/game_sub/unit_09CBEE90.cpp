@@ -12,19 +12,14 @@
  * (12 bytes, split by splat as D_09CF8788_game_sub + D_09CF8790_game_sub).
  * Structure and member names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+
+#include "unk_effects.h"
 
 typedef int s32;
 typedef short s16;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
-
-struct Obj : Unk089BE1D0 {
-    char pad34[0xC];
-    Vec v40;            /* 0x40 */
-    s16 h50;            /* 0x50 */
-};
+typedef void (Unk089BACBC::*PMF)();
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -40,16 +35,16 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o) {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+static inline void set_pm(Unk089BE2D0 *o) {
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }
 }
 
-extern "C" void func_09CBEE90_game_sub(Obj *o) {
-    o->h50 = 0;
-    vec_set(&o->v40, 0.0f, 0.0f, 0.0f, 0.0f);
-    o->vfunc_18();
-    set_pm(o);
+void Unk089BE2D0::func_09CBEE90_game_sub() {
+    this->unk50 = 0;
+    vec_set(&this->unk40, 0.0f, 0.0f, 0.0f, 0.0f);
+    this->vfunc_18();
+    set_pm(this);
 }

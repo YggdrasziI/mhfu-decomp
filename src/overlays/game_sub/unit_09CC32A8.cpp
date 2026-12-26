@@ -2,7 +2,6 @@
  *
  * Bounds (hypothesis): one function, func_09CC32A8_game_sub.
  */
-#include "unk_nodes.h"
 
 /* func_09CC32A8_game_sub: clears the fields at +0x38/+0x3A/+0x40, sets the
  * halfword at +0x3C to 0x4B0, calls the fifth virtual function of the
@@ -13,22 +12,24 @@
  * v0..v4 are placeholder names and are never referenced as symbols.
  */
 
+#include "unk_effects.h"
+
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
-void func_09CC32A8_game_sub(Unk089BE1D0 *arg0) {
+void Unk089BE3B0::func_09CC32A8_game_sub() {
     PMF pm;
-    *(u8 *)((char *)arg0 + 0x38) = 0;
-    *(s16 *)((char *)arg0 + 0x3A) = 0;
-    *(s16 *)((char *)arg0 + 0x3C) = 0x4B0;
-    *(s32 *)((char *)arg0 + 0x40) = 0;
-    arg0->vfunc_18();
-    pm = &Unk089BE1D0::vfunc_18;
+    *(u8 *)((char *)this + 0x38) = 0;
+    *(s16 *)((char *)this + 0x3A) = 0;
+    *(s16 *)((char *)this + 0x3C) = 0x4B0;
+    *(s32 *)((char *)this + 0x40) = 0;
+    this->vfunc_18();
+    pm = &Unk089BACBC::vfunc_18;
     if (pm) {
-        arg0->unk1C = pm;
+        this->unk1C = pm;
     }
 }
 }

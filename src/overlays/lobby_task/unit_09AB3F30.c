@@ -37,7 +37,7 @@ extern u16 D_09B04DE0_lobby_task[];
 extern u16 D_09B05288_lobby_task[];
 extern char D_09B07CA8_lobby_task[];
 
-extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, char *, char *);
+extern void func_088C60FC(Unk09A4F060 *, u8, char *, u8, Vec *, Vec *);
 extern void func_08813388(Unk089CBBE4 *, s32);
 extern void func_08813560(Unk089CBBE4 *, s32, UnkObj_A *, s8);
 extern char *func_09C33980(Unk09D19760 *, s32);
@@ -73,6 +73,7 @@ void func_09AB3F30_lobby_task(char *p) {
     char *e;
     s32 i;
     s32 n;
+    u8 k;
     s32 v;
     s16 w;
     f32 d;
@@ -85,11 +86,11 @@ void func_09AB3F30_lobby_task(char *p) {
     case 1:
         if (W(p, 0x484) & 0x4000) {
             if (F(p, 0x2C4) > 0.0f) {
-                n = (u32)(78.0f + 55.0f * (0.02f * F(p, 0x2C4)));
+                k = (u8)(78.0f + 55.0f * (0.02f * F(p, 0x2C4)));
             } else {
-                n = (u32)(78.0f + 55.0f * (0.01f * F(p, 0x2C4)));
+                k = (u8)(78.0f + 55.0f * (0.01f * F(p, 0x2C4)));
             }
-            func_088C60FC(D_09A4F060, 0, p, n, 0, 0);
+            func_088C60FC(D_09A4F060, 0, p, k, 0, 0);
             B(p, 0x1D6) = 0x28;
             B(p, 0x1D5)++;
         } else if (W(p, 0x480) & 0xF00000) {

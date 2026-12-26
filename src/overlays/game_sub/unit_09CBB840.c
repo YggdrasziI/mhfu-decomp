@@ -27,7 +27,7 @@ typedef struct Param {
 } Param;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     Param *prm;     /* 0x34 */
     char pad38[0x18];
     u16 limit;      /* 0x50 */

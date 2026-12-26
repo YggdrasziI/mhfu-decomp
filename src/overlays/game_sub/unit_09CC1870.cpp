@@ -20,7 +20,7 @@ typedef unsigned short u16;
 typedef short s16;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 typedef struct Rec {
     s16 count;      /* 0x00 */
@@ -30,7 +30,7 @@ typedef struct Rec {
     char pad18[0x1C - 0x18];
 } Rec;
 
-typedef struct Obj : Unk089BE1D0 {
+typedef struct Obj : Unk089BACBC {
     char *src;      /* 0x34 */
     char pad38[0x18];
     Vec v;          /* 0x50 */
@@ -74,7 +74,7 @@ void func_09CC1870_game_sub(Obj *o) {
     vec_zero(&o->v);
     o->h60 = 0;
     o->h62 = 0;
-    pm = &Unk089BE1D0::vfunc_18;
+    pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }

@@ -16,7 +16,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
-extern void func_088C5FE4(Unk09A4F060 *, s32, u8, s16);
+extern void func_088C5FE4(Unk09A4F060 *, u8, u8, s16);
 
 static inline void play(s32 id) {
     Vec pos = { 11872.0f, 86.0f, 11074.0f, 0.0f };
@@ -41,7 +41,7 @@ void func_09AFE9A8_lobby_task(char *o) {
         for (i = 0; i < 4; i++) {
             n = tbl[*(u8 *)(o + 0x39)][i];
             for (j = 0; j < n; j++) {
-                func_088C5FE4(D_09A4F060, (u8)(*(u8 *)(o + 0x38) + 10), *(u8 *)(o + 0x39), (s16)(i + 20));
+                func_088C5FE4(D_09A4F060, *(u8 *)(o + 0x38) + 10, *(u8 *)(o + 0x39), (s16)(i + 20));
             }
         }
     }

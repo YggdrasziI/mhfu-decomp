@@ -55,7 +55,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09C18FD0 *D_09C18FD0;
 
-extern void func_088C5364(Unk09A4F060 *, char *, s16, u16);
+extern void func_088C5364(Unk09A4F060 *, Vec *, s16, u16);
 extern void func_09C752D0_game_sub(Vec *, u8, f32);
 extern void func_09B64DF8(Unk09C18FD0 *, Vec *, s32, s32, u16);
 extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, Vec *, s32, s32, s32, u8);
@@ -139,9 +139,9 @@ void func_09CBCBD8_game_sub(Obj *o) {
         if (o->timer > 0x2D) {
             for (i = 0; i < o->info->count; i++) {
                 if (o->info->kind == 1) {
-                    func_088C5364(D_09A4F060, (char *)o->info->pts + i * 16, o->info->h04, 0x127D);
+                    func_088C5364(D_09A4F060, &o->info->pts[i], o->info->h04, 0x127D);
                 } else {
-                    func_088C5364(D_09A4F060, (char *)o->info->pts + i * 16, o->info->h04, o->info->h20);
+                    func_088C5364(D_09A4F060, &o->info->pts[i], o->info->h04, o->info->h20);
                 }
                 vec_copy(&o->info->pts[i], &p);
                 vec_set(&v, 0.0f, 0.0f, 100.0f, 0.0f);

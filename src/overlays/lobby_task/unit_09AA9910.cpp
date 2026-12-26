@@ -94,7 +94,7 @@ void Unk089BAF3C::func_09AA9910_lobby_task() {
         switch (this->unk324) {
         case 0x726:
         case 0x727:
-            mdl = (UnkObj_A_50 *)D_09A4F060->unk0->unk1D0;
+            mdl = &D_09A4F060->unk0->unk1D0;
             tex = &D_09A4F060->unk0->unk70;
             id = 0xB;
             vec_set(&rot, 0.0f, -0.5f, 0.0f, 0.0f);
@@ -162,7 +162,7 @@ void Unk089BAF3C::func_09AA9910_lobby_task() {
     }
     if (id != -1) {
         if (alt == 0) {
-            mdl = (UnkObj_A_50 *)D_09A4F060->unk0->unk1D0;
+            mdl = &D_09A4F060->unk0->unk1D0;
             tex = &D_09A4F060->unk0->unk70;
         } else {
             mdl = &D_09D19760->unk19040[0];

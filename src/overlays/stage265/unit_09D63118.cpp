@@ -3,6 +3,8 @@
  * C++ for the virtual call through $t9.
  */
 #include "unk_areas.h"
+#include "unk_vec.h"
+#include "unk_effects.h"
 
 typedef int s32;
 typedef float f32;
@@ -10,18 +12,18 @@ typedef float f32;
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
-extern char D_09D63560_stage265[];
-extern char D_09D63580_stage265[];
-extern char D_09D635A0_stage265[];
-extern char D_09D635C0_stage265[];
-extern char D_09D635F0_stage265[];
+extern Unk089BE410_34 D_09D63560_stage265[];
+extern Unk089BE410_34 D_09D63580_stage265[];
+extern Unk089BE410_34 D_09D635A0_stage265[];
+extern Vec D_09D635C0_stage265[];
+extern Unk089BE690_34 D_09D635F0_stage265[];
 
-extern void func_088C4844(Unk09A4F060 *, char *);
-extern void func_088C493C(Unk09A4F060 *, s32, float *, s32, s32, s32, s32, s32);
-extern void func_088C5764(Unk09A4F060 *, s32, s32, char *, float *);
-extern void func_088C6944(Unk09A4F060 *, char *);
+extern void func_088C4844(Unk09A4F060 *, Unk089BE410_34 *);
+extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
+extern void func_088C5764(Unk09A4F060 *, s32, short, Vec *, Vec *);
+extern void func_088C6944(Unk09A4F060 *, Unk089BE690_34 *);
 
-static inline void vec_set(float *dst, float x, float y, float z, float w) {
+static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     float *px = &x;
     float *py = &y;
     float *pz = &z;
@@ -35,7 +37,7 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
     }
 }
 
-static inline void vec_zero(float *dst) {
+static inline void vec_zero(Vec *dst) {
     asm {
         vzero.q C000
         sv.q C000, 0(dst)
@@ -43,21 +45,21 @@ static inline void vec_zero(float *dst) {
 }
 
 void Unk089CB8F4::func_09D63118_stage265() {
-    float w[4] __attribute__((aligned(16)));
-    float v[4] __attribute__((aligned(16)));
+    Vec w;
+    Vec v;
     s32 i;
     f32 z;
 
     func_088C4844(D_09A4F060, D_09D63560_stage265);
     func_088C4844(D_09A4F060, D_09D63580_stage265);
     func_088C4844(D_09A4F060, D_09D635A0_stage265);
-    vec_zero(w);
-    func_088C493C(D_09A4F060, 0x81, w, 0x400, 0, 0, 3, 1);
+    vec_zero(&w);
+    func_088C493C(D_09A4F060, 0x81, &w, 0x400, 0, 0, 3, 1);
     i = 0;
     z = 0.0f;
     do {
-        vec_set(v, z, z, z, z);
-        func_088C5764(D_09A4F060, 2, D_09A4F060->unk0->vfunc_28()->unk14[9], D_09D635C0_stage265 + i * 16, v);
+        vec_set(&v, z, z, z, z);
+        func_088C5764(D_09A4F060, 2, D_09A4F060->unk0->vfunc_28()->unk14[9], &D_09D635C0_stage265[i], &v);
     } while (++i < 3);
     func_088C6944(D_09A4F060, D_09D635F0_stage265);
     this->func_088CACCC();

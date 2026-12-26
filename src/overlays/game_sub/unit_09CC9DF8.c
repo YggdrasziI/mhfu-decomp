@@ -19,7 +19,7 @@ extern F2 D_09CF9058_game_sub;
 extern f32 D_09CF9060_game_sub;
 extern s32 __ptmf_test(f32 *);
 
-void func_09CC9DF8_game_sub(Unk089BE1D0 *arg0) {
+void func_09CC9DF8_game_sub(Unk089BACBC *arg0) {
     F3 sp14;
 
     *(s16 *)((char *)arg0 + 0x38) = 0x12C;

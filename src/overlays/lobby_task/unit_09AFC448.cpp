@@ -2,6 +2,8 @@
  * Bounds (hypothesis): one function, func_09AFC448_lobby_task.
  */
 
+#include "unk_effects.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;
@@ -10,25 +12,18 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-/* Placeholder class (vptr at +0): only the slot numbers are known. */
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
-void func_09AFC448_lobby_task(char *o, s32 arg1) {
+void Unk089BB20C::func_09AFC448_lobby_task(UnkObj_A *arg1) {
     PMF pm;
-    *(s32 *)(o + 0x4) = 3;
-    *(s32 *)(o + 0x8) = 0;
-    *(s32 *)(o + 0xC) = 0;
-    pm = &C::v3;
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
+    pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)(o + 0x1C) = pm;
+        *(PMF *)((char *)this + 0x1C) = pm;
     }
-    *(s32 *)(o + 0x34) = arg1;
+    this->unk34 = arg1;
 }
 }

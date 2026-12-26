@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D63118_stage110.
  */
 #include "unk_areas.h"
+#include "unk_effects.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -11,16 +12,16 @@ typedef float f32;
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
-extern char D_09D63790_stage110[];
-extern char D_09D637B0_stage110[];
-extern char D_09D63CF0_stage110[];
-extern char D_09D63D00_stage110[];
-extern char D_09D63D10_stage110[];
+extern Unk089BE1F0_34 D_09D63790_stage110[];
+extern Vec D_09D637B0_stage110[];
+extern Vec D_09D63CF0_stage110[];
+extern Vec D_09D63D00_stage110[];
+extern Vec D_09D63D10_stage110[];
 
-extern void func_088C3640(Unk09A4F060 *arg0, s32 arg1, char *arg2);
-extern void func_088C473C(Unk09A4F060 *arg0, s32 arg1, char *arg2);
-extern void func_088C493C(Unk09A4F060 *arg0, s32 arg1, char *arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-extern void func_088C4200(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
+extern void func_088C3640(Unk09A4F060 *, s32, Unk089BE1F0_34 *);
+extern void func_088C473C(Unk09A4F060 *, s32, char *);
+extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
+extern void func_088C4200(Unk09A4F060 *, s32, s32, s32, s32, Vec *, s32, s32, s32, Vec *, u16);
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -44,7 +45,7 @@ void Unk089C46D0::func_09D63118_stage110() {
     func_088C493C(D_09A4F060, 0, D_09D63D00_stage110, 0x200, 0, 0, 2, 1);
     func_088C493C(D_09A4F060, 0, D_09D63D10_stage110, 0, 0x100, 0, 3, 1);
     vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-    func_088C4200(D_09A4F060, 3, 6, 0x48, 0xB, (char *)&v, 0xB4, 0x80, 0, (s32)D_09D637B0_stage110, 0);
+    func_088C4200(D_09A4F060, 3, 6, 0x48, 0xB, &v, 0xB4, 0x80, 0, D_09D637B0_stage110, 0);
     this->func_088CACCC();
 }
 

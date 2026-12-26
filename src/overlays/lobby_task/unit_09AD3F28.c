@@ -5,6 +5,7 @@
 #include "unk_village.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_effects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -20,7 +21,7 @@ extern Unk09CFB898 *D_09CFB898;
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_088C5E9C(Unk09A4F060 *, s32, s32, s32, s32, char *, s32 *);
+extern void func_088C5E9C(Unk09A4F060 *, u8, s32, s16, s16, char *, s32 *);
 extern void func_09C1C048(Unk09CFB898 *);
 extern void func_09C6F4B8(char *, s32, f32);
 extern void func_09C752D0(Vec *, s32, f32);

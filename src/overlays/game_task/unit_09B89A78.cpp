@@ -102,8 +102,8 @@ static inline u8 same_id(u16 id, Unk089CC438 *g) {
 
 void Unk089BD6A4::func_09B89A78_game_task(Unk09C18FD0_50A0 *part) {
     Mtx m;
-    char *mdl;
-    char *pal;
+    UnkObj_A_50 *mdl;
+    UnkObj_A_70 *pal;
     s32 n;
     u32 ry;
     u32 rx;
@@ -111,8 +111,8 @@ void Unk089BD6A4::func_09B89A78_game_task(Unk09C18FD0_50A0 *part) {
     if (same_id(this->unk18, D_089CC438)) {
         switch (this->unkD) {
         case 0:
-            mdl = D_09A4F060->unk0->unk1D0;
-            pal = (char *)&D_09A4F060->unk0->unk70;
+            mdl = &D_09A4F060->unk0->unk1D0;
+            pal = &D_09A4F060->unk0->unk70;
             mtx_scale(&m, 2.0f, 2.0f, 1.0f);
             switch (this->unk18) {
             case 0xC:
@@ -139,14 +139,14 @@ void Unk089BD6A4::func_09B89A78_game_task(Unk09C18FD0_50A0 *part) {
             rot_y(&m, RAD(ry));
             break;
         case 1:
-            mdl = (char *)&D_09D19760->unk19040[0];
-            pal = (char *)&D_09D19760->unk19460[0];
+            mdl = &D_09D19760->unk19040[0];
+            pal = &D_09D19760->unk19460[0];
             mtx_identity(&m);
             n = 0x85;
             break;
         case 4:
-            mdl = D_09A4F060->unk0->unk1D0;
-            pal = (char *)&D_09A4F060->unk0->unk70;
+            mdl = &D_09A4F060->unk0->unk1D0;
+            pal = &D_09A4F060->unk0->unk70;
             mtx_identity(&m);
             switch (this->unk18) {
             case 0xB:
@@ -168,8 +168,8 @@ void Unk089BD6A4::func_09B89A78_game_task(Unk09C18FD0_50A0 *part) {
             }
             break;
         case 6:
-            mdl = D_09A4F060->unk0->unk1D0;
-            pal = (char *)&D_09A4F060->unk0->unk70;
+            mdl = &D_09A4F060->unk0->unk1D0;
+            pal = &D_09A4F060->unk0->unk70;
             mtx_scale(&m, 1.7f, 1.0f, 1.7f);
             switch (this->unk18) {
             case 0x5E:
@@ -198,8 +198,8 @@ void Unk089BD6A4::func_09B89A78_game_task(Unk09C18FD0_50A0 *part) {
             return;
         }
         v3_set(&m.m[12], part->unk20.x, part->unk20.y, part->unk20.z);
-        func_08862354(&m, mdl + 0x10);
-        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)pal, (u8)n);
+        func_08862354(&m, (char *)mdl->unk10);
+        func_0886171C(mdl, 0, pal, (u8)n);
     }
 }
 

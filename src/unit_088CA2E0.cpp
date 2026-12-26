@@ -18,7 +18,7 @@ extern void func_088CB364(Unk09A4F060_0 *);
 void Unk09A4F060_0::func_088CA2E0() {
     void (Unk09A4F060_0::*f)();
 
-    memset(this->unk1D0, 0, 0x20);
+    memset(&this->unk1D0, 0, sizeof(this->unk1D0));
     memset(&this->unk1F0, 0, 0x140);
     func_088626E4((char *)this);
     this->unk330 = 0;

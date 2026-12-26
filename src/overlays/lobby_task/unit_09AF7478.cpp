@@ -4,6 +4,7 @@
 #include "unk_lists.h"
 #include "unk_sound.h"
 #include "unk_stage.h"
+#include "unk_effects.h"
 #pragma exceptions off
 #pragma optimize_for_size off
 
@@ -28,7 +29,7 @@ extern Unk08A62D8C *D_08A62D8C;
 extern s32 func_08883988(Unk08A62D8C *, s32, s32, s32, s32, s32, s32, s32, u8);
 extern void *func_08897BD8(Vec *, Vec *, Vec *);
 extern Unk09A4F060 *D_09A4F060;
-extern void func_088C60FC(Unk09A4F060 *, s32, UnkObj_A *, s32, Vec *, Vec *);
+extern void func_088C60FC(Unk09A4F060 *, u8, UnkObj_A *, u8, Vec *, Vec *);
 extern void func_09C75800(Vec *, s32, f32);
 
 static inline void mtx_euler(Mtx *m, float x, float y, float z) {

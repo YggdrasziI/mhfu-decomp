@@ -16,33 +16,13 @@
  * Structure and member names are hypotheses read from the code.
  */
 #include "unk_vec.h"
+#include "unk_effects.h"
 
 typedef int s32;
 typedef short s16;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[4];
-    s32 w4;
-    s32 w8;
-    s32 wC;
-    char pad10[0xC];
-    PMF pm;
-    s32 w28;
-    char pad2C[0xC];
-    s16 h38;
-    char pad3A[0x26];
-    Vec v60;
-    Vec v70;
-} Obj;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
@@ -53,18 +33,18 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void func_09CCB958_game_sub(Obj *o, s32 w, s16 h, Vec *a, Vec *b) {
-    o->w4 = 3;
-    o->w8 = 0;
-    o->wC = 0;
-    PMF pm = &C::v3;
+void Unk089BE5D0::func_09CCB958_game_sub(s32 w, s16 h, Vec *a, Vec *b) {
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
+    PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        o->pm = pm;
+        this->unk1C = pm;
     }
-    o->w28 = w;
-    o->h38 = h;
-    vec_copy(a, &o->v60);
-    vec_copy(b, &o->v70);
+    this->unk28 = w;
+    this->unk38 = h;
+    vec_copy(a, &this->unk60);
+    vec_copy(b, &this->unk70);
 }
 
 }

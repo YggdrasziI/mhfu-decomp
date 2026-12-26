@@ -31,7 +31,7 @@ typedef struct Prm {
 } Prm;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     Prm *prm;           /* 0x34 */
     char pad38[0x8];
     f32 pos[3];         /* 0x40 */

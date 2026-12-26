@@ -15,35 +15,16 @@
  * C is a placeholder class; offsets are raw, meanings are hypotheses.
  */
 
-#include "unk_nodes.h"
-
 #pragma optimize_for_size off
+#include "unk_effects.h"
+
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
-
-typedef struct Rec {
-    char pad0[0x10];
-    Vec v[2];
-} Rec;
-
-typedef struct Obj : Unk089BE1D0 {
-    Rec *rec;
-    u8 b38;
-    u8 b39;
-    u8 b3A;
-    char pad3B[0x1];
-    u16 h3C;
-    u16 h3E;
-    f32 amp;
-    char pad44[0xC];
-    Vec pos;
-    Vec cur;
-} Obj;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 extern s32 func_09C366C0_game_sub(f32 *a, f32 *b, f32 r, f32 hi, f32 lo);
@@ -112,22 +93,22 @@ static inline f32 vsin(f32 a) {
     return r;
 }
 
-void func_09CC7080_game_sub(Obj *o) {
+void Unk089BE4B0::func_09CC7080_game_sub() {
     Vec v;
 
-    o->h3E++;
-    o->b3A = o->b3A++ & 3;
-    if ((u8)func_09C366C0_game_sub((f32 *)&o->cur, (f32 *)&o->rec->v[(u8)((o->b38 != 0) ^ 1)], 100.0f, -1.0f, -1.0f) == 1) {
-        PMF pm = &Unk089BE1D0::vfunc_14;
+    this->unk3E++;
+    this->unk3A = this->unk3A++ & 3;
+    if ((u8)func_09C366C0_game_sub((f32 *)&this->unk60, (f32 *)&this->unk34->unk10[(u8)((this->unk38 != 0) ^ 1)], 100.0f, -1.0f, -1.0f) == 1) {
+        PMF pm = &Unk089BACBC::vfunc_14;
         if (pm) {
-            o->unk1C = pm;
+            this->unk1C = pm;
         }
         return;
     }
     vec_set(&v, 0.0f, 0.0f, 10.0f, 0.0f);
-    rot_yp(&v, 6.2831855f * (360.0f * (f32)o->h3C / 65536.0f / 360.0f));
-    vec_add(&o->pos, &v, &o->pos);
-    vec_copy(&o->pos, &o->cur);
-    o->cur.y += o->amp * vsin(6.2831855f * (360.0f * ((f32)o->h3E / (f32)(o->b39 * 2)) / 360.0f));
+    rot_yp(&v, 6.2831855f * (360.0f * (f32)this->unk3C / 65536.0f / 360.0f));
+    vec_add(&this->unk50, &v, &this->unk50);
+    vec_copy(&this->unk50, &this->unk60);
+    this->unk60.y += this->unk40 * vsin(6.2831855f * (360.0f * ((f32)this->unk3E / (f32)(this->unk39 * 2)) / 360.0f));
 }
 }

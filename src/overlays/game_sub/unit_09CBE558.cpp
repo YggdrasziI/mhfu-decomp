@@ -18,9 +18,9 @@
 typedef unsigned char u8;
 typedef int s32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
-struct Obj : Unk089BE1D0 {
+struct Obj : Unk089BACBC {
     u8 b34;
     char pad35[0xF];
     char *w44;
@@ -33,7 +33,7 @@ extern s32 func_0884CBD8(Unk089CBFFC *, u8, UnkObj_A *, char *, s32);
 
 void func_09CBE558_game_sub(Obj *o)
 {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+    PMF pm = &Unk089BACBC::vfunc_18;
 
     if ((u8)(o->unk1C == pm) == 1) {
         func_0884CBD8(D_089CBFFC, o->b34, (UnkObj_A *)o, o->w44, 1);

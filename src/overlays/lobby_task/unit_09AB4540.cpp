@@ -6,6 +6,7 @@
 #include "unk_sound.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_effects.h"
 
 /* State byte at +0x1D5; the word at D_09CFBBF0 + 8 is the step shared by the scene. */
 
@@ -60,7 +61,7 @@ extern u16 D_09B07CB2_lobby_task[][2];
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
 extern void func_08882E24(Unk08A62D8C *, s32, s32, s32);
-extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, char *, char *);
+extern void func_088C60FC(Unk09A4F060 *, u8, char *, u8, Vec *, Vec *);
 
 #define UH(o, k) (*(u16 *)((o) + (k)))
 #define B(o, k) (*(u8 *)((o) + (k)))

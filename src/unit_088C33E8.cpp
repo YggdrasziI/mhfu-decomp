@@ -9,34 +9,19 @@
  */
 #include "unk_stage.h"
 
-typedef int s32;
-
-typedef struct Obj {
-    virtual void vfunc_08(s32);
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
-    virtual void vfunc_14();
-    virtual void vfunc_18();
-    virtual void vfunc_1C();
-    s32 flags;
-    char pad8[0xC];
-    Obj *next;
-} Obj;
-
 extern "C" {
 
-extern void func_088C7184(Unk09A4F060 *, Obj *);
+extern void func_088C7184(Unk09A4F060 *, Unk089BACBC *);
 
 void func_088C33E8(Unk09A4F060 *arg0) {
-    Obj *o;
-    Obj *next;
+    Unk089BACBC *o = arg0->unkA2E0;
+    Unk089BACBC *next;
 
-    o = ((Obj *)arg0->unkA2E0);
     if (o != 0) {
         do {
             o->vfunc_1C();
-            next = o->next;
-            if ((bool) (o->flags & 1) == 0) {
+            next = o->unk14;
+            if ((bool)(o->unk4 & 1) == 0) {
                 func_088C7184(arg0, o);
             }
             o = next;

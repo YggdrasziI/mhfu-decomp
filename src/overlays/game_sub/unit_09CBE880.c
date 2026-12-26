@@ -36,7 +36,7 @@ typedef struct Desc {
 } Desc;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     Desc *desc;
     char pad38[0x8];
     f32 f40;

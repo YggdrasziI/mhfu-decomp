@@ -47,7 +47,7 @@ typedef struct Tbl {
 } Tbl;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     Info *info;         /* 0x34 */
     char pad38[0x8];
     Vec pos;            /* 0x40 */

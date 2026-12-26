@@ -1,0 +1,11 @@
+/* unit_09AFDDC0: module lobby_task (ULES01213)
+ * Bounds (hypothesis): one function, func_09AFDDC0_lobby_task.
+ * Same code as func_09CBAB30_game_sub (src/overlays/game_sub/unit_09CBAB30.c) with other symbols.
+ */
+#include "unk_effects.h"
+
+#pragma exceptions off
+
+/* func_09AFDDC0_lobby_task */
+Unk089BB22C::~Unk089BB22C() {
+}

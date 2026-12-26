@@ -4,6 +4,7 @@
 #include "unk_village.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_effects.h"
 
 /* State byte at +0x1D5; the word at D_09CFBBF0 + 8 is the step shared by the scene. */
 
@@ -53,7 +54,7 @@ extern Unk09CFBBF0 *D_09CFBBF0;
 extern Unk09A4F060 *D_09A4F060;
 
 extern void func_088D5C74(UnkObj_A *, s32, s32, s32);
-extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, char *, char *);
+extern void func_088C60FC(Unk09A4F060 *, u8, char *, u8, Vec *, Vec *);
 
 #define UH(o, k) (*(u16 *)((o) + (k)))
 

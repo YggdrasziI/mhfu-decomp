@@ -11,19 +11,14 @@
  * header). C is a placeholder class; v0..v3 are placeholder names.
  */
 #include "unk_vec.h"
+#include "unk_effects.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 static inline void vec_copy(Vec *src, Vec *dst) {
     asm {
@@ -33,25 +28,23 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 }
 
 extern "C" {
-void func_09CC03A0_game_sub(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
-                            Vec *arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9,
-                            u16 arg10) {
-    *(s32 *)(arg0 + 0x4) = 3;
-    *(s32 *)(arg0 + 0x8) = 0;
-    *(s32 *)(arg0 + 0xC) = 0;
-    PMF pm = &C::v3;
+void Unk089BE350::func_09CC03A0_game_sub(s32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec *arg5, s32 arg6, s32 arg7, s32 arg8, Vec *arg9, u16 arg10) {
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
+    PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)(arg0 + 0x1C) = pm;
+        *(PMF *)((char *)this + 0x1C) = pm;
     }
-    *(s32 *)(arg0 + 0x28) = arg1;
-    *(s32 *)(arg0 + 0x54) = arg2;
-    *(s32 *)(arg0 + 0x58) = arg3;
-    *(s32 *)(arg0 + 0x5C) = arg4;
-    vec_copy(arg5, (Vec *)(arg0 + 0x40));
-    *(s16 *)(arg0 + 0x68) = arg6;
-    *(s32 *)(arg0 + 0x60) = arg7;
-    *(s32 *)(arg0 + 0x64) = arg8;
-    *(s32 *)(arg0 + 0x50) = arg9;
-    *(u16 *)(arg0 + 0x6A) = arg10;
+    this->unk28 = arg1;
+    this->unk54 = arg2;
+    this->unk58 = arg3;
+    this->unk5C = arg4;
+    vec_copy(arg5, &this->unk40);
+    *(s16 *)&this->unk68 = arg6;
+    this->unk60 = arg7;
+    this->unk64 = arg8;
+    this->unk50 = arg9;
+    this->unk6A = arg10;
 }
 }

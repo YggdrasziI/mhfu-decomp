@@ -3,6 +3,7 @@
  * Bounds (hypothesis): one function, func_09CC4DF8_game_sub.
  */
 #include "unk_game.h"
+#include "unk_effects.h"
 
 /* func_09CC4DF8_game_sub (game_sub.ovl, ULES01213)
  * C++ (pointer to member). Sets +4 = 3, clears +8/+0xC, stores the pointer
@@ -16,28 +17,21 @@
 typedef int s32;
 typedef unsigned char u8;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 
-void func_09CC4DF8_game_sub(char *arg0, u8 arg1)
-{
-    *(s32 *)(arg0 + 0x4) = 3;
-    *(s32 *)(arg0 + 0x8) = 0;
-    *(s32 *)(arg0 + 0xC) = 0;
-    PMF pm = &C::v3;
+void Unk089BE450::func_09CC4DF8_game_sub(u8 arg1) {
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
+    PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)(arg0 + 0x1C) = pm;
+        *(PMF *)((char *)this + 0x1C) = pm;
     }
-    *(u8 *)(arg0 + 0x3C) = arg1;
+    this->unk3C = arg1;
     D_089CC438->unk6AF14 |= 2;
 }
 

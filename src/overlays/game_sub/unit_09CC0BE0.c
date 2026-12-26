@@ -38,7 +38,7 @@ typedef struct List {
 } List;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     Hdr *hdr;
     char pad38[0x8];
     f32 x, y, z;

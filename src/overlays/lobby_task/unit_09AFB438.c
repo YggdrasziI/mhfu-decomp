@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AFB438_lobby_task.
  */
 #include "unk_stage.h"
+#include "unk_effects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -36,7 +37,7 @@ typedef struct Obj {
 } Obj;
 
 extern Unk09A4F060 *D_09A4F060;
-extern void func_088C5B74(Unk09A4F060 *, s32, char *, s16, Vec *, s32);
+extern void func_088C5B74(Unk09A4F060 *, u8, char *, s16, Vec *, Mtx *);
 
 void func_09AFB438_lobby_task(Obj *o) {
     char *p = o->unk34;

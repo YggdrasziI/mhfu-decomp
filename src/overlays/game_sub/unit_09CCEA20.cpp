@@ -18,7 +18,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 typedef struct Rec {
     char pad0[0x10];
@@ -26,7 +26,7 @@ typedef struct Rec {
     f32 range[3];       /* 0x20 */
 } Rec;
 
-typedef struct Obj : Unk089BE1D0 {
+typedef struct Obj : Unk089BACBC {
     Rec *rec;           /* 0x34 */
     u8 b38;             /* 0x38 */
     u8 b39;             /* 0x39 */
@@ -64,7 +64,7 @@ static inline void vec_zero(Vec *dst) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }

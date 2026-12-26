@@ -21,14 +21,14 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 typedef struct Hdr {
     char pad0[2];
     u16 n;              /* 0x02 */
 } Hdr;
 
-typedef struct Obj : Unk089BE1D0 {
+typedef struct Obj : Unk089BACBC {
     Hdr *hdr;           /* 0x34 */
     char pad38[0x1];
     u8 b39;             /* 0x39 */
@@ -128,7 +128,7 @@ static inline void vec_add(Vec *dst, Vec *a) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &Unk089BE1D0::vfunc_14;
+    PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
         o->unk1C = pm;
     }

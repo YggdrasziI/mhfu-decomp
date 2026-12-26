@@ -15,25 +15,21 @@
  * names and are never referenced as symbols.
  */
 
+#include "unk_effects.h"
+
 typedef int s32;
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
-void func_09CCDC68_game_sub(char *arg0, s32 arg1) {
+void Unk089BE670::func_09CCDC68_game_sub(Unk089BE670_34 *arg1) {
     PMF pm;
-    *(s32 *)(arg0 + 0x4) = 3;
-    *(s32 *)(arg0 + 0x8) = 0;
-    *(s32 *)(arg0 + 0xC) = 0;
-    pm = &C::v3;
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
+    pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)(arg0 + 0x1C) = pm;
+        *(PMF *)((char *)this + 0x1C) = pm;
     }
-    *(s32 *)(arg0 + 0x34) = arg1;
+    this->unk34 = arg1;
 }
 }

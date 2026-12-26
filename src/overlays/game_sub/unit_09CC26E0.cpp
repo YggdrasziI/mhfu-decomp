@@ -19,7 +19,7 @@ typedef short s16;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 typedef struct Param {
     char pad0[8];
@@ -38,7 +38,7 @@ typedef struct Ent {
     u16 h4;
 } Ent;
 
-struct Obj : Unk089BE1D0 {
+struct Obj : Unk089BACBC {
     Param *prm;         /* 0x34 */
     char pad38[0x8];
     Vec v;              /* 0x40 */
@@ -83,7 +83,7 @@ void func_09CC26E0_game_sub(Obj *o) {
     } while (i < 2);
     o->vfunc_18();
     {
-        PMF pm = &Unk089BE1D0::vfunc_18;
+        PMF pm = &Unk089BACBC::vfunc_18;
         if (pm) {
             o->unk1C = pm;
         }

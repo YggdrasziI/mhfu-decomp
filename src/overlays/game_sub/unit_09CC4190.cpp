@@ -14,20 +14,14 @@
  * symbols.
  */
 #include "unk_vec.h"
+#include "unk_effects.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef float f32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -37,19 +31,19 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 }
 
 extern "C" {
-void func_09CC4190_game_sub(char *arg0, s32 arg1, Vec *arg2, s32 arg3, s32 arg4, u8 arg5, s16 arg6) {
-    *(s32 *)(arg0 + 0x4) = 3;
-    *(s32 *)(arg0 + 0x8) = 0;
-    *(s32 *)(arg0 + 0xC) = 0;
-    PMF pm = &C::v3;
+void Unk089BE430::func_09CC4190_game_sub(s32 arg1, Vec *arg2, s32 arg3, s32 arg4, u8 arg5, s16 arg6) {
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
+    PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)(arg0 + 0x1C) = pm;
+        *(PMF *)((char *)this + 0x1C) = pm;
     }
-    *(s32 *)(arg0 + 0x28) = arg1;
-    vec_copy((Vec *)(arg0 + 0x40), arg2);
-    *(s32 *)(arg0 + 0x50) = arg3;
-    *(s32 *)(arg0 + 0x54) = arg4;
-    *(u8 *)(arg0 + 0x58) = arg5;
-    *(s16 *)(arg0 + 0x5A) = arg6;
+    this->unk28 = arg1;
+    vec_copy(&this->unk40, arg2);
+    this->unk50 = arg3;
+    this->unk54 = arg4;
+    this->unk58 = arg5;
+    *(s16 *)&this->unk5A = arg6;
 }
 }

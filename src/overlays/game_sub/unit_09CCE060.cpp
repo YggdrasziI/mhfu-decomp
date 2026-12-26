@@ -30,7 +30,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 typedef struct Param {
     char pad0[4];
@@ -39,7 +39,7 @@ typedef struct Param {
     Vec *pts;           /* 0x08 */
 } Param;
 
-struct Obj : Unk089BE1D0 {
+struct Obj : Unk089BACBC {
     Param *prm;         /* 0x34 */
     u8 idx;             /* 0x38 */
     u8 b39;             /* 0x39 */
@@ -175,7 +175,7 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }

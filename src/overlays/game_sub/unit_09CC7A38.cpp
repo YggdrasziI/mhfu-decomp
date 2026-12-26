@@ -2,8 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CC7A38_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CC7A38_game_sub (game_sub.ovl, ULES01213)
  *
@@ -19,27 +19,21 @@ typedef short s16;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
-typedef void (Unk089BE1D0::*PMF)();
-
-struct Obj : Unk089BE1D0 {
-    char pad34[0x4];
-    u16 h38;            /* 0x38 */
-    u8 b3A;             /* 0x3A */
-};
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CC7A38_game_sub(Obj *o) {
-    o->h38 = func_088900C4(D_08A631A0, 1) & 0xF;
-    o->b3A = 0xFF;
-    o->vfunc_18();
+void Unk089BE4D0::func_09CC7A38_game_sub() {
+    this->unk38 = func_088900C4(D_08A631A0, 1) & 0xF;
+    this->unk3A = 0xFF;
+    this->vfunc_18();
     {
-        PMF pm = &Unk089BE1D0::vfunc_18;
+        PMF pm = &Unk089BACBC::vfunc_18;
         if (pm) {
-            o->unk1C = pm;
+            this->unk1C = pm;
         }
     }
 }

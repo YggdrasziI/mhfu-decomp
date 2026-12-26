@@ -23,7 +23,7 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 struct Range {
     char pad0[0x20];
@@ -33,7 +33,7 @@ struct Range {
     s32 nz;         /* 0x38 */
 };
 
-struct Obj : Unk089BE1D0 {
+struct Obj : Unk089BACBC {
     Range *range;   /* 0x34 */
     s32 w38;        /* 0x38 */
     s32 w3C;        /* 0x3C */
@@ -59,7 +59,7 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 static inline void set_pm(Obj *o)
 {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }

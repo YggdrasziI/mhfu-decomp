@@ -41,7 +41,7 @@ typedef struct Part {
 } Part;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     Part *part;
     s16 s38;
     u8 b3A;

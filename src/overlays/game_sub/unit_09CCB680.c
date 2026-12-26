@@ -35,7 +35,7 @@ typedef struct {
 } Q;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     Q *q;
     u16 cnt;
     u8 flag;

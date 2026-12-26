@@ -4,6 +4,7 @@
  */
 #include "unk_objects.h"
 #include "unk_draw.h"
+#include "unk_effects.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -12,26 +13,18 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-/* Placeholder class: only the vtable slot offset is known. */
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void func_09AF8588_lobby_task(UnkObj_A *o) {
-    PMF pm = &C::v4;
-    bool eq = (*(PMF *)((char *)(o) + 0x1C)) == pm;
+void Unk089BB18C::func_09AF8588_lobby_task() {
+    PMF pm = &Unk089BACBC::vfunc_18;
+    bool eq = (*(PMF *)((char *)(this) + 0x1C)) == pm;
 
     if (eq == true) {
-        func_0884CBD8(D_089CBFFC, 5, o, (char *)o + 0x50, 0);
+        func_0884CBD8(D_089CBFFC, 5, (UnkObj_A *)this, (char *)this + 0x50, 0);
     }
 }
 

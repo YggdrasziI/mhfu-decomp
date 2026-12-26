@@ -7,6 +7,7 @@
 #include "unk_classes.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
+#include "unk_effects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -59,7 +60,7 @@ extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
 extern Unk09D19760 *D_09D19760;
-extern f32 D_09B07BA0_lobby_task;
+extern Unk089BB28C_4C D_09B07BA0_lobby_task;
 extern f32 D_09B07BA4_lobby_task;
 extern f32 D_09B07BA8_lobby_task;
 extern struct { f32 x, y; } D_09B07BB0_lobby_task;
@@ -74,7 +75,7 @@ extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern u8 func_08864408(f32, UnkObj_A_80 *, s32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_088C6234(Unk09A4F060 *, s32, s32, f32, f32 *);
+extern void func_088C6234(Unk09A4F060 *, u16, u8, float, Unk089BB28C_4C *);
 extern void func_09C59258(Vec *, u8, u16);
 extern void func_09C60CA0(f32, UnkObj_A *, s32, s32, s32, char *);
 extern void func_09C6F068(f32, UnkObj_A *, s32, s32, s32, char *);
@@ -120,7 +121,7 @@ void Unk089BAF3C::func_09AA9FE0_lobby_task() {
             n = func_088900C4(D_08A631A0, 1) % 2 + 5;
             for (i = 0; i < n; i++) {
                 func_088900C4(D_08A631A0, 1);
-                vec_set(&pos, D_09B07BA0_lobby_task + ((f32)(func_088900C4(D_08A631A0, 1) % (s32)(8.0f * D_09B07BB0_lobby_task.x)) - 4.0f * D_09B07BB0_lobby_task.x),
+                vec_set(&pos, D_09B07BA0_lobby_task.unk0 + ((f32)(func_088900C4(D_08A631A0, 1) % (s32)(8.0f * D_09B07BB0_lobby_task.x)) - 4.0f * D_09B07BB0_lobby_task.x),
                         D_09B07BA4_lobby_task + ((f32)(func_088900C4(D_08A631A0, 1) % (s32)(8.0f * D_09B07BB0_lobby_task.y)) - 4.0f * D_09B07BB0_lobby_task.y),
                         D_09B07BA8_lobby_task + D_09B07BB8_lobby_task, 0.0f);
                 vec_set(&ang, 0.0f, 0.0f, ANG((f32)func_088900C4(D_08A631A0, 1)), 0.0f);

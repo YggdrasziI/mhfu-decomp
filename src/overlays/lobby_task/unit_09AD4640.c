@@ -5,6 +5,7 @@
 #include "unk_stage.h"
 #include "unk_objects.h"
 #include "unk_game.h"
+#include "unk_effects.h"
 
 /* func_09AD4640_lobby_task: per-animation frame events. Dispatches on the animation
  * id at +0x324: each case triggers sound/effect calls at given frames. */
@@ -23,7 +24,7 @@ extern u8 func_08864348(UnkObj_A_80 *, s32, f32);
 extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
 extern u8 func_08865BAC(UnkObj_A *);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-extern void func_088C5B74(Unk09A4F060 *, s32, char *, s32, Vec *, s32);
+extern void func_088C5B74(Unk09A4F060 *, u8, char *, s16, Vec *, Mtx *);
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern void func_09C670A8(Vec *, s32, s32, f32, Vec *);
 extern void func_09C6F068(f32, char *, s32, s32, s32, Vec *);

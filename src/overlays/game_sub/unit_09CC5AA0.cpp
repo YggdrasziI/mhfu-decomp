@@ -2,13 +2,13 @@
  *
  * Bounds (hypothesis): one function, func_09CC5AA0_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CC5AA0_game_sub (game_sub.ovl, ULES01213)
  *
  * C++ (pointer to member). Draws +0x3A = rand & 3 and, for each of the
- * three axes, +0x70.. = range->min + ((s32)range->span & rand)
+ * three axes, +0x70.. = range->unk10 + ((s32)range->unk20 & rand)
  * (func_088900C4 on D_08A631A0); clears +0x38 and the vector at +0x50,
  * sets the vector at +0x60 to {0, rand, rand, rand} (unsigned to float),
  * clears +0x3C/+0x40, calls virtual slot 4, then stores the pointer to
@@ -23,26 +23,7 @@ typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
-
-struct Range {
-    char pad0[0x10];
-    f32 min[3];     /* 0x10 */
-    char pad1C[4];
-    f32 span[3];    /* 0x20 */
-};
-
-struct Obj : Unk089BE1D0 {
-    Range *range;   /* 0x34 */
-    u16 h38;        /* 0x38 */
-    u16 h3A;        /* 0x3A */
-    s32 w3C;        /* 0x3C */
-    s32 w40;        /* 0x40 */
-    char pad44[0xC];
-    Vec v50;        /* 0x50 */
-    Vec v60;        /* 0x60 */
-    f32 pos[3];     /* 0x70 */
-};
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
@@ -70,34 +51,33 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     }
 }
 
-static inline void set_pm(Obj *o)
+static inline void set_pm(Unk089BE470 *o)
 {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }
 }
 
-void func_09CC5AA0_game_sub(Obj *o)
-{
-    Range *r;
+void Unk089BE470::func_09CC5AA0_game_sub() {
+    Unk089BE470_34 *r;
 
-    o->h3A = func_088900C4(D_08A631A0, 1) & 3;
-    r = o->range;
-    o->pos[0] = r->min[0] + (f32)((s32)r->span[0] & func_088900C4(D_08A631A0, 1));
-    r = o->range;
-    o->pos[1] = r->min[1] + (f32)((s32)r->span[1] & func_088900C4(D_08A631A0, 1));
-    r = o->range;
-    o->pos[2] = r->min[2] + (f32)((s32)r->span[2] & func_088900C4(D_08A631A0, 1));
-    o->h38 = 0;
-    vec_zero(&o->v50);
-    vec_set(&o->v60, (f32)func_088900C4(D_08A631A0, 1),
+    this->unk3A = func_088900C4(D_08A631A0, 1) & 3;
+    r = this->unk34;
+    this->unk70.x = r->unk10[0] + (f32)((s32)r->unk20[0] & func_088900C4(D_08A631A0, 1));
+    r = this->unk34;
+    this->unk70.y = r->unk10[1] + (f32)((s32)r->unk20[1] & func_088900C4(D_08A631A0, 1));
+    r = this->unk34;
+    this->unk70.z = r->unk10[2] + (f32)((s32)r->unk20[2] & func_088900C4(D_08A631A0, 1));
+    this->unk38 = 0;
+    vec_zero(&this->unk50);
+    vec_set(&this->unk60, (f32)func_088900C4(D_08A631A0, 1),
             (f32)func_088900C4(D_08A631A0, 1),
             (f32)func_088900C4(D_08A631A0, 1), 0.0f);
-    o->w3C = 0;
-    o->w40 = 0;
-    o->vfunc_18();
-    set_pm(o);
+    this->unk3C = 0;
+    this->unk40 = 0;
+    this->vfunc_18();
+    set_pm(this);
 }
 
 }

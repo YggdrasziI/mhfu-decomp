@@ -51,7 +51,7 @@ typedef struct Area {
 } Area;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     Area *area;     /* 0x34 */
 } Obj;
 

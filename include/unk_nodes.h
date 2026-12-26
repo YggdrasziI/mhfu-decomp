@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 
+#include "unk_base.h"
 #include "unk_model.h"
 #include "unk_vec.h"
 
@@ -271,32 +272,43 @@ typedef struct Unk09D19760_19030_0 {
 #endif
 } Unk09D19760_19030_0;
 
-/* Another base class of game_sub (table D_089BE1D0, destructor func_09CBABB0): func_09CBAB70 calls the pointer to member.
- * 40 classes are made from it (tables D_089BE1B0 to D_089BE6xx); their fields come after it, from 0x34 or before. */
-typedef struct Unk089BE1D0 {
+/* The base of the elements of the list of an area (Unk09A4F060 +0xA2E0): table D_089BACBC in BOOT.BIN, with a copy in each module that
+ * has classes made from it (D_089BE1D0 for game_sub, D_089BB16C for lobby_task, D_089C912C for stage210). Its functions are inline: each
+ * of these modules has its own copy of them. The classes are in unk_effects.h. */
 #ifdef __cplusplus
-    virtual void vfunc_08(int);
-    virtual void vfunc_0C();
-    virtual void vfunc_10();
+struct Unk089BACBC : public Unk089BAB34 {
+    Unk089BACBC() { unk14 = 0; unk10 = 0; unk2C = 0; unk30 = 0; }
+    /* func_088C351C */ virtual ~Unk089BACBC() {}
+    static void *operator new(size_t, void *p) { return p; }
+    virtual void vfunc_0C(); /* 0 in the table, as 0x14 and 0x18 */
+    /* func_088C33E0 */ virtual void vfunc_10() {}
     virtual void vfunc_14();
     virtual void vfunc_18();
-    virtual void vfunc_1C();
+    /* func_088C3460 */ virtual void vfunc_1C() { if (unk1C) { (this->*unk1C)(); } }
 #else
+typedef struct Unk089BACBC {
     /* 0x0 */ void *unk0; /* table of virtual functions */
 #endif
     /* 0x4 */ int unk4;
     /* 0x8 */ int unk8;
     /* 0xC */ int unkC;
-    char pad10[0xC];
+    /* 0x10 */ struct Unk089BACBC *unk10; /* previous */
+    /* 0x14 */ struct Unk089BACBC *unk14; /* next */
+    /* 0x18 */ signed char unk18; /* kind */
+    char pad19[0x3];
 #ifdef __cplusplus
-    /* 0x1C */ void (Unk089BE1D0::*unk1C)();
+    /* 0x1C */ void (Unk089BACBC::*unk1C)();
 #else
     /* 0x1C */ int unk1C[3]; /* a pointer to member function in the C++ units */
 #endif
     /* 0x28 */ int unk28;
     /* 0x2C */ UnkObj_A_50 *unk2C;
     /* 0x30 */ UnkObj_A_70 *unk30;
-} Unk089BE1D0;
+#ifdef __cplusplus
+};
+#else
+} Unk089BACBC;
+#endif
 
 /* The list: many units only match when its two members are read as one structure. */
 typedef struct Unk09D19760_19030 {

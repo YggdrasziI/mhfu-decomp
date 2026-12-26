@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D63118_stage099.
  */
 #include "unk_areas.h"
+#include "unk_effects.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -14,12 +15,12 @@ extern u16 D_09D636C0_stage099;
 extern u16 D_09D636C2_stage099;
 extern u16 D_09D636C4_stage099;
 extern u16 D_09D636C6_stage099;
-extern char D_09D63BF0_stage099[];
-extern char D_09D63C00_stage099[];
-extern char D_09D63C10_stage099[];
-extern char D_09D63C20_stage099[];
+extern Vec D_09D63BF0_stage099[];
+extern Vec D_09D63C00_stage099[];
+extern Vec D_09D63C10_stage099[];
+extern Vec D_09D63C20_stage099[];
 
-extern void func_088C493C(Unk09A4F060 *, s32, char *, s32, s32, s32, s32, s32);
+extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
 
 void Unk089C3EBC::func_09D63118_stage099() {
     func_088C493C(D_09A4F060, 0, D_09D63BF0_stage099, D_09D636C0_stage099, 0, 0, 3, 1);

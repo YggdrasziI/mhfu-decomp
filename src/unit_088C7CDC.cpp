@@ -34,7 +34,7 @@ void func_088C7CDC(Unk09A4F060_0 *arg0) {
     Unk09A4F060_0_48_4 *e;
     s32 i;
 
-    b = arg0->unk1D0;
+    b = (char *)&arg0->unk1D0;
     e = arg0->vfunc_48()->unk8;
     func_08862354((char *)arg0->unk10, b + 0x10);
     for (i = 0; i < arg0->vfunc_48()->unk2; i++, e++) {

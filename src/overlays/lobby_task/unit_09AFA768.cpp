@@ -3,6 +3,7 @@
  * Initialiser: handler, animation, position and optional base matrix.
  */
 #include "unk_mtx.h"
+#include "unk_effects.h"
 
 typedef unsigned char u8;
 typedef short s16;
@@ -11,14 +12,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-/* Placeholder class: only the vtable slot offset is known. */
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 #define F(T, p, o) (*(T *)((char *)(p) + (o)))
 
 static inline void mtx_copy(Mtx *dst, Mtx *src) {
@@ -46,27 +40,27 @@ static inline void mtx_identity(Mtx *dst) {
 
 extern "C" {
 
-void func_09AFA768_lobby_task(char *o, u8 arg1, s32 arg2, u16 arg3, Vec *pos, Mtx *m) {
+void Unk089BB1CC::func_09AFA768_lobby_task(u8 arg1, char *arg2, s16 arg3, Vec *pos, Mtx *m) {
     PMF pm;
 
-    F(s32, o, 4) = 3;
-    F(s32, o, 8) = 0;
-    F(s32, o, 0xC) = 0;
-    pm = &C::v3;
+    F(s32, this, 4) = 3;
+    F(s32, this, 8) = 0;
+    F(s32, this, 0xC) = 0;
+    pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        F(PMF, o, 0x1C) = pm;
+        F(PMF, this, 0x1C) = pm;
     }
-    F(s32, o, 0x34) = arg2;
-    F(u8, o, 0x39) = arg1;
-    F(u16, o, 0x3C) = arg3;
-    F(f32, o, 0x50) = pos->x;
-    F(f32, o, 0x54) = pos->y;
-    F(f32, o, 0x58) = pos->z;
-    F(f32, o, 0x5C) = pos->w;
+    this->unk34 = arg2;
+    F(u8, this, 0x39) = arg1;
+    F(u16, this, 0x3C) = arg3;
+    F(f32, this, 0x50) = pos->x;
+    F(f32, this, 0x54) = pos->y;
+    F(f32, this, 0x58) = pos->z;
+    F(f32, this, 0x5C) = pos->w;
     if (m != 0) {
-        mtx_copy((Mtx *)(o + 0xA0), m);
+        mtx_copy((Mtx *)((char *)this + 0xA0), m);
     } else {
-        mtx_identity((Mtx *)(o + 0xA0));
+        mtx_identity((Mtx *)((char *)this + 0xA0));
     }
 }
 

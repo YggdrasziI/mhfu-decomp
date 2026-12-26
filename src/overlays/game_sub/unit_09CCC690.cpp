@@ -30,7 +30,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 typedef struct Box {
     char pad0[0x10];
@@ -38,7 +38,7 @@ typedef struct Box {
     Vec max;            /* 0x20 */
 } Box;
 
-struct Obj : Unk089BE1D0 {
+struct Obj : Unk089BACBC {
     Box *box;           /* 0x34 */
     u8 s38;             /* 0x38 */
     u8 s39;             /* 0x39 */
@@ -101,7 +101,7 @@ void func_09CCC690_game_sub(Obj *o) {
     if (o->v50.x < o->box->min.x || o->v50.x > o->box->max.x ||
         o->v50.y < o->box->min.y || o->v50.y > o->box->max.y ||
         o->v50.z < o->box->min.z || o->v50.z > o->box->max.z) {
-        pm = &Unk089BE1D0::vfunc_14;
+        pm = &Unk089BACBC::vfunc_14;
         if (pm) {
             o->unk1C = pm;
         }

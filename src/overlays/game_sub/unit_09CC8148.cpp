@@ -2,8 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CC8148_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CC8148_game_sub (game_sub.ovl, ULES01213)
  *
@@ -23,19 +23,7 @@ typedef int s32;
 typedef unsigned short u16;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
-
-typedef struct Obj : Unk089BE1D0 {
-    char pad34[0x4];
-    u16 state;          /* 0x38 */
-    u16 h3A;            /* 0x3A */
-    u16 ang;            /* 0x3C */
-    char pad3E[0x2];
-    u16 timer;          /* 0x40 */
-    char pad42[0xE];
-    Vec vel;            /* 0x50 */
-    Vec pos;            /* 0x60 */
-} Obj;
+typedef void (Unk089BACBC::*PMF)();
 
 static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
     asm {
@@ -51,49 +39,49 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CC8148_game_sub(Obj *o) {
-    o->h3A++;
-    switch (o->state) {
+void Unk089BE4F0::func_09CC8148_game_sub() {
+    this->unk3A++;
+    switch (this->unk38) {
     case 0:
-        if (--o->timer <= 0) {
-            o->state++;
-            o->timer = 50;
+        if (--this->unk40 <= 0) {
+            this->unk38++;
+            this->unk40 = 50;
         }
-        vec_add(&o->pos, &o->vel, &o->pos);
+        vec_add(&this->unk60, &this->unk50, &this->unk60);
         break;
     case 1:
-        if (--o->timer <= 0) {
-            o->state++;
-            o->timer = 50;
-            o->vel.x *= 0.8f;
-            o->vel.z *= 0.8f;
+        if (--this->unk40 <= 0) {
+            this->unk38++;
+            this->unk40 = 50;
+            this->unk50.x *= 0.8f;
+            this->unk50.z *= 0.8f;
         }
-        o->vel.y -= 0.25f;
-        vec_add(&o->pos, &o->vel, &o->pos);
+        this->unk50.y -= 0.25f;
+        vec_add(&this->unk60, &this->unk50, &this->unk60);
         break;
     case 2:
-        if (--o->timer <= 0) {
-            o->state++;
-            o->timer = 50;
-            o->vel.x *= 0.8f;
-            o->vel.z *= 0.8f;
+        if (--this->unk40 <= 0) {
+            this->unk38++;
+            this->unk40 = 50;
+            this->unk50.x *= 0.8f;
+            this->unk50.z *= 0.8f;
         }
-        o->ang -= 0x60;
-        o->vel.y -= 0.2f;
-        vec_add(&o->pos, &o->vel, &o->pos);
+        this->unk3C -= 0x60;
+        this->unk50.y -= 0.2f;
+        vec_add(&this->unk60, &this->unk50, &this->unk60);
         break;
     case 3:
-        if (--o->timer <= 0) {
-            o->state++;
-            o->timer = (func_088900C4(D_08A631A0, 1) & 0xF) + 30;
+        if (--this->unk40 <= 0) {
+            this->unk38++;
+            this->unk40 = (func_088900C4(D_08A631A0, 1) & 0xF) + 30;
         }
-        vec_add(&o->pos, &o->vel, &o->pos);
+        vec_add(&this->unk60, &this->unk50, &this->unk60);
         break;
     case 4:
-        if (--o->timer <= 0) {
-            PMF pm = &Unk089BE1D0::vfunc_14;
+        if (--this->unk40 <= 0) {
+            PMF pm = &Unk089BACBC::vfunc_14;
             if (pm) {
-                o->unk1C = pm;
+                this->unk1C = pm;
             }
         }
         break;

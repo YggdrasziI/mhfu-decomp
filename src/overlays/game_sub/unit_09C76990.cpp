@@ -13,6 +13,7 @@
 #include "unk_stage.h"
 #include "unk_main.h"
 #include "unk_lists.h"
+#include "unk_effects.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -33,7 +34,7 @@ extern s16 D_09CEB830_game_sub[];
 extern s16 D_09CEB820_game_sub[];
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_088C4200(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
+extern void func_088C4200(Unk09A4F060 *, s32, s32, s32, s32, Vec *, s32, s32, s32, Vec *, u16);
 extern Unk09D19760_19BC0 *func_09C336F0_game_sub(Unk09D19760 *p, u8 count, u8 val, u8 mode);
 extern void func_09C56DF8_game_sub(Unk09D19760_19BC0 *p, Unk089BDDA0 *v);
 extern void func_09C78F38_game_sub(Unk089BDDA0 *o, Unk089BDDA0_60 *e);
@@ -63,7 +64,7 @@ void Unk089BDDA0::func_09C76990_game_sub() {
     e = this->unk60;
     switch (this->unk24) {
     case 3:
-        func_088C4200(D_09A4F060, 0, 6, 0x10, 9, (char *)&this->unk10, 0, 0x60, (u8)((this->unk20 & 0xFF000000) >> 24), 0, 0);
+        func_088C4200(D_09A4F060, 0, 6, 0x10, 9, &this->unk10, 0, 0x60, (u8)((this->unk20 & 0xFF000000) >> 24), 0, 0);
         break;
     case 10:
         this->unk3A = 0;

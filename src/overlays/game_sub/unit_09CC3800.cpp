@@ -14,40 +14,24 @@
  * virtual function. C is a placeholder class.
  * Structure and member names are hypotheses read from the code.
  */
+#include "unk_effects.h"
+
 typedef int s32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
-
-typedef struct Obj {
-    char pad0[0x4];
-    s32 state;
-    s32 w8;
-    s32 wC;
-    char pad10[0xC];
-    PMF pm;
-    s32 w28;
-    char pad2C[0x8];
-    s32 w34;
-} Obj;
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-void func_09CC3800_game_sub(Obj *o, s32 arg1, s32 arg2) {
-    o->state = 3;
-    o->w8 = 0;
-    o->wC = 0;
-    PMF pm = &C::v3;
+void Unk089BE3F0::func_09CC3800_game_sub(s32 arg1, char *arg2) {
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
+    PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        o->pm = pm;
+        this->unk1C = pm;
     }
-    o->w28 = arg1;
-    o->w34 = arg2;
+    this->unk28 = arg1;
+    this->unk34 = arg2;
 }
 
 }

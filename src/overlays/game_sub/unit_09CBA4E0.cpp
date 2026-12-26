@@ -10,27 +10,23 @@
  * fourth slot) at 0x1C when non-null, and the second argument at 0x34.
  * C is a placeholder class; field names are hypotheses.
  */
+#include "unk_effects.h"
+
 typedef int s32;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-void func_09CBA4E0_game_sub(char *o, s32 a1) {
-    *(s32 *)(o + 0x4) = 3;
-    *(s32 *)(o + 0x8) = 0;
-    *(s32 *)(o + 0xC) = 0;
-    PMF pm = &C::v3;
+void Unk089BE1B0::func_09CBA4E0_game_sub(Unk089BE1B0_34 *a1) {
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
+    PMF pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)(o + 0x1C) = pm;
+        *(PMF *)((char *)this + 0x1C) = pm;
     }
-    *(s32 *)(o + 0x34) = a1;
+    this->unk34 = a1;
 }
 
 }

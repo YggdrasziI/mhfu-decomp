@@ -2,8 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CC6D10_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CC6D10_game_sub (game_sub.ovl, ULES01213)
  *
@@ -28,26 +28,7 @@ typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
-
-typedef struct Param {
-    char pad0[0x10];
-    Vec pt[2];          /* 0x10 */
-} Param;
-
-struct Obj : Unk089BE1D0 {
-    Param *prm;         /* 0x34 */
-    u8 idx;             /* 0x38 */
-    u8 b39;             /* 0x39 */
-    char pad3A[0x2];
-    u16 ang;            /* 0x3C */
-    u16 h3E;            /* 0x3E */
-    f32 f40;            /* 0x40 */
-    char pad44[0xC];
-    Vec v;              /* 0x50 */
-    char pad60[0x4];
-    f32 f64;            /* 0x64 */
-};
+typedef void (Unk089BACBC::*PMF)();
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -185,34 +166,34 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CC6D10_game_sub(Obj *o) {
+void Unk089BE4B0::func_09CC6D10_game_sub() {
     Vec v;
-    Param *p;
+    Unk089BE4B0_34 *p;
     u8 i;
 
-    o->idx = !o->idx;
-    o->f40 = 25.0f * (0.5f + 0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF));
-    o->h3E = func_088900C4(D_08A631A0, 1);
-    vec_copy(&o->v, &o->prm->pt[o->idx]);
-    o->f64 = (f32)((func_088900C4(D_08A631A0, 1) & 0xFF) - 0x80);
+    this->unk38 = !this->unk38;
+    this->unk40 = 25.0f * (0.5f + 0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF));
+    this->unk3E = func_088900C4(D_08A631A0, 1);
+    vec_copy(&this->unk50, &this->unk34->unk10[this->unk38]);
+    this->unk60.y = (f32)((func_088900C4(D_08A631A0, 1) & 0xFF) - 0x80);
     v.y = 0.0f;
     v.w = 0.0f;
     {
-        u8 k = o->idx;
-        char *t = (char *)o->prm;
+        u8 k = this->unk38;
+        char *t = (char *)this->unk34;
         char *a = t + k * 16;
         char *b = t + (u8)!k * 16;
         v.x = *(f32 *)(b + 0x10) - *(f32 *)(a + 0x10);
         v.z = *(f32 *)(b + 0x18) - *(f32 *)(a + 0x18);
     }
     vec_normalize(&v);
-    o->ang = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
-    o->b39 = (func_088900C4(D_08A631A0, 1) & 0x1F) + 0x30;
-    o->vfunc_18();
+    this->unk3C = (u16)(s32)(0.5f + 65536.0f * atan2_vfpu(-v.z, v.x) / 6.2831855f) + 0x4000;
+    this->unk39 = (func_088900C4(D_08A631A0, 1) & 0x1F) + 0x30;
+    this->vfunc_18();
     {
-        PMF pm = &Unk089BE1D0::vfunc_18;
+        PMF pm = &Unk089BACBC::vfunc_18;
         if (pm) {
-            o->unk1C = pm;
+            this->unk1C = pm;
         }
     }
 }

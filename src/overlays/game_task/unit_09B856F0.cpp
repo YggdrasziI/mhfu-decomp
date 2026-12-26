@@ -84,8 +84,8 @@ void Unk089BD548::func_09B856F0_game_task(Unk09C18FD0_50A0 *p) {
     Mtx m;
     Vec s;
     Unk09A4F060_0 *q;
-    char *mdl;
-    char *tex;
+    UnkObj_A_50 *mdl;
+    UnkObj_A_70 *tex;
     s16 n;
     f32 v;
     f32 k;
@@ -96,8 +96,8 @@ void Unk089BD548::func_09B856F0_game_task(Unk09C18FD0_50A0 *p) {
     }
     q = D_09A4F060->unk0;
     v = 0.0f;
-    mdl = q->unk1D0;
-    tex = (char *)&q->unk70;
+    mdl = &q->unk1D0;
+    tex = &q->unk70;
     switch (this->unk8A) {
     case 0:
         break;
@@ -156,15 +156,15 @@ void Unk089BD548::func_09B856F0_game_task(Unk09C18FD0_50A0 *p) {
         mtx_trans(&m, this->unk40.x, 2.0f + this->unk40.y, this->unk40.z);
         t = v;
         ge_cmd((*(s32 *)&t >> 8) | 0x4B000000);
-        func_08862354(&m, mdl + 0x10);
-        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)n);
-        func_088629DC((UnkObj_A_50 *)mdl, n + 1, 0xFF, 0xFF, 0xFF);
-        func_08862BB8((UnkObj_A_50 *)mdl, n + 1, 0xFF);
+        func_08862354(&m, (char *)mdl->unk10);
+        func_0886171C(mdl, 0, tex, (u8)n);
+        func_088629DC(mdl, n + 1, 0xFF, 0xFF, 0xFF);
+        func_08862BB8(mdl, n + 1, 0xFF);
         ge_cmd(0xDBFF8007);
         mtx_scale(&m, s.x, s.y, s.z);
         mtx_trans(&m, this->unk40.x, 2.0f + this->unk40.y, this->unk40.z);
-        func_08862354(&m, mdl + 0x10);
-        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)(n + 1));
+        func_08862354(&m, (char *)mdl->unk10);
+        func_0886171C(mdl, 0, tex, (u8)(n + 1));
         ge_cmd(0x4B000000);
     }
     ge_cmd(0xDBFF8007);
@@ -175,8 +175,8 @@ void Unk089BD548::func_09B856F0_game_task(Unk09C18FD0_50A0 *p) {
         m.m[5] = k;
         m.m[10] = k;
         mtx_trans(&m, this->unk40.x, this->unk40.y, this->unk40.z);
-        func_08862354(&m, mdl + 0x10);
-        func_0886171C((UnkObj_A_50 *)mdl, 0, (UnkObj_A_70 *)tex, (u8)(n + 2));
+        func_08862354(&m, (char *)mdl->unk10);
+        func_0886171C(mdl, 0, tex, (u8)(n + 2));
     }
     ge_cmd(0x4B000000);
 }

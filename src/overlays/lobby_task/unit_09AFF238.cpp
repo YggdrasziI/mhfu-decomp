@@ -3,6 +3,7 @@
  */
 #include "unk_stage.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -26,7 +27,7 @@ extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_088C60FC(Unk09A4F060 *, s32, char *, s32, char *, char *);
+extern void func_088C60FC(Unk09A4F060 *, u8, char *, u8, Vec *, Vec *);
 }
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {

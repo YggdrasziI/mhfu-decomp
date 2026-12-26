@@ -3,6 +3,8 @@
  * C++ for the virtual call through $t9.
  */
 #include "unk_areas.h"
+#include "unk_vec.h"
+#include "unk_effects.h"
 
 typedef int s32;
 typedef float f32;
@@ -10,19 +12,19 @@ typedef float f32;
 extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
-extern char D_09D63660_stage130[];
-extern char D_09D636B0_stage130[];
-extern char D_09D63720_stage130[];
-extern char D_09D63730_stage130[];
-extern char D_09D63CF0_stage130[];
-extern char D_09D63D00_stage130[];
+extern Unk089BE1B0_34 D_09D63660_stage130[];
+extern Unk089BE1B0_34 D_09D636B0_stage130[];
+extern Unk089BE530_34 D_09D63720_stage130[];
+extern Vec D_09D63730_stage130[];
+extern Vec D_09D63CF0_stage130[];
+extern Vec D_09D63D00_stage130[];
 
-extern void func_088C354C(Unk09A4F060 *, char *);
-extern void func_088C493C(Unk09A4F060 *, s32, char *, s32, s32, s32, s32, s32);
-extern void func_088C5174(Unk09A4F060 *, char *);
-extern void func_088C5764(Unk09A4F060 *, s32, s32, char *, float *);
+extern void func_088C354C(Unk09A4F060 *, Unk089BE1B0_34 *);
+extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, unsigned char, short, s32);
+extern void func_088C5174(Unk09A4F060 *, Unk089BE530_34 *);
+extern void func_088C5764(Unk09A4F060 *, s32, short, Vec *, Vec *);
 
-static inline void vec_set(float *dst, float x, float y, float z, float w) {
+static inline void vec_set(Vec *dst, float x, float y, float z, float w) {
     float *px = &x;
     float *py = &y;
     float *pz = &z;
@@ -37,7 +39,7 @@ static inline void vec_set(float *dst, float x, float y, float z, float w) {
 }
 
 void Unk089C5580::func_09D63118_stage130() {
-    float v[4] __attribute__((aligned(16)));
+    Vec v;
     s32 i;
     f32 z;
 
@@ -49,8 +51,8 @@ void Unk089C5580::func_09D63118_stage130() {
     i = 0;
     z = 0.0f;
     do {
-        vec_set(v, z, z, z, z);
-        func_088C5764(D_09A4F060, 2, D_09A4F060->unk0->vfunc_28()->unk14[9], D_09D63730_stage130 + i * 16, v);
+        vec_set(&v, z, z, z, z);
+        func_088C5764(D_09A4F060, 2, D_09A4F060->unk0->vfunc_28()->unk14[9], &D_09D63730_stage130[i], &v);
     } while (++i < 10);
     this->func_088CACCC();
 }

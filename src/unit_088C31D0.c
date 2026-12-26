@@ -22,7 +22,7 @@ void func_088C31D0(Unk09A4F060 *arg0) {
     arg0->unkA2C0 = 0;
     arg0->unk28A = 0xFFFF;
     arg0->unkA2C8 = 0;
-    *(s32 *)&arg0->unkA2E0 = 0;
+    arg0->unkA2E0 = 0;
     arg0->unkA3E8 = 0;
     arg0->unkA3E9 = 1;
 }

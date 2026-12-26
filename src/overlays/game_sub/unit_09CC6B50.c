@@ -55,7 +55,7 @@ static inline void rot_y(float *m, float ang) {
 }
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     s16 *m34;
     char pad38[0x2];
     u8 b3A;

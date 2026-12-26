@@ -4,6 +4,8 @@
 #include "unk_areas.h"
 #include "unk_main.h"
 #include "unk_game.h"
+#include "unk_vec.h"
+#include "unk_effects.h"
 
 typedef int s32;
 typedef unsigned short u16;
@@ -14,20 +16,20 @@ extern "C" {
 extern Unk09A4F060 *D_09A4F060;
 extern Unk08A631A0 *D_08A631A0;
 extern Unk089CC438 *D_089CC438;
-extern char D_09D64A60_stage046[];
-extern char D_09D65280_stage046[];
-extern char D_09D65290_stage046[];
-extern char D_09D652A0_stage046[];
-extern char D_09D64A90_stage046[];
-extern char D_09D64A80_stage046[];
-extern char D_09D64C20_stage046[];
+extern Unk089BE1F0_34 D_09D64A60_stage046[];
+extern Vec D_09D65280_stage046[];
+extern Vec D_09D65290_stage046[];
+extern Vec D_09D652A0_stage046[];
+extern Unk089BE510_34 D_09D64A90_stage046[];
+extern Vec D_09D64A80_stage046[];
+extern Unk089BE590_34 D_09D64C20_stage046[];
 
-extern void func_088C3640(Unk09A4F060 *, s32, char *);
-extern void func_088C493C(Unk09A4F060 *, s32, char *, s32, s32, s32, s32, s32);
+extern void func_088C3640(Unk09A4F060 *, s32, Unk089BE1F0_34 *);
+extern void func_088C493C(Unk09A4F060 *, s32, Vec *, s32, s32, u8, short, s32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_088C507C(Unk09A4F060 *, char *);
-extern void func_088C3948(Unk09A4F060 *, s32, char *, s32, s32, char *, s32);
-extern void func_088C547C(Unk09A4F060 *, char *);
+extern void func_088C507C(Unk09A4F060 *, Unk089BE510_34 *);
+extern void func_088C3948(Unk09A4F060 *, s32, Vec *, short, short, Vec *, short);
+extern void func_088C547C(Unk09A4F060 *, Unk089BE590_34 *);
 extern void func_09C94810(char *, char *);
 
 /* Second loop in its own inline helper: written in the body, its counter and
@@ -45,7 +47,7 @@ static inline void h2(Unk089C17D0 *o, u8 *p) {
 void Unk089C17D0::func_09D63118_stage046() {
     s32 i;
     s32 j;
-    char *t;
+    Unk089BE510_34 *t;
     Unk089CC438_6A238 *p;
 
     func_088C3640(D_09A4F060, 0, D_09D64A60_stage046);
@@ -59,7 +61,7 @@ void Unk089C17D0::func_09D63118_stage046() {
         for (j = 0; j < 3; j++) {
             func_088C507C(D_09A4F060, t);
         }
-        t += 0x50;
+        t++;
     }
     p = &D_089CC438->unk4A0.unk69D98;
     if (p->unk6 & 8) {

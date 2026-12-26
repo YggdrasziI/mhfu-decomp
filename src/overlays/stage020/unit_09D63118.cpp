@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09D63118_stage020.
  */
 #include "unk_areas.h"
+#include "unk_effects.h"
 #pragma exceptions off
 
 typedef int s32;
@@ -10,7 +11,7 @@ extern "C" {
 
 extern Unk09A4F060 *D_09A4F060;
 
-extern void func_088C4ABC(Unk09A4F060 *, s32);
+extern void func_088C4ABC(Unk09A4F060 *, unsigned char);
 
 void Unk089C04B8::func_09D63118_stage020() {
     func_088C4ABC(D_09A4F060, 0);

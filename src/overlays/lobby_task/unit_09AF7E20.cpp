@@ -2,6 +2,7 @@
  * Bounds (hypothesis): one function, func_09AF7E20_lobby_task.
  */
 #include "unk_mtx.h"
+#include "unk_effects.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -18,26 +19,20 @@ typedef union Col {
     } c;
 } Col;
 
-struct C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-};
-typedef void (C::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-void func_09AF7E20_lobby_task(char *arg0, s32 arg1) {
+void Unk089BB13C::func_09AF7E20_lobby_task(Unk089BB13C_34 *arg1) {
     PMF pm;
-    *(s32 *)(arg0 + 0x4) = 3;
-    *(s32 *)(arg0 + 0x8) = 0;
-    *(s32 *)(arg0 + 0xC) = 0;
-    pm = &C::v3;
+    this->unk4 = 3;
+    this->unk8 = 0;
+    this->unkC = 0;
+    pm = &Unk089BACBC::vfunc_14;
     if (pm) {
-        *(PMF *)(arg0 + 0x1C) = pm;
+        *(PMF *)((char *)this + 0x1C) = pm;
     }
-    *(s32 *)(arg0 + 0x34) = arg1;
+    this->unk34 = arg1;
 }
 
 }

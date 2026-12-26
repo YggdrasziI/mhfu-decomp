@@ -2,8 +2,8 @@
  *
  * Bounds (hypothesis): one function, func_09CC7EE0_game_sub.
  */
-#include "unk_nodes.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 /* func_09CC7EE0_game_sub (game_sub.ovl, ULES01213)
  *
@@ -17,7 +17,7 @@
  * the unit's .data) at +0x1C if __ptmf_test passes. C and v0..v4 are
  * placeholder names; field names are hypotheses read from the code.
  * Speed setting. Matching notes: the table at +0x4 is read through
- * o->prm at each use (no local; a local moves the index into another
+ * o->unk34 at each use (no local; a local moves the index into another
  * register); the PMF part is an inline so that its temporary sits below
  * the vector temporaries.
  */
@@ -31,26 +31,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
-
-typedef struct Param {
-    char pad0[2];
-    u16 mask;           /* 0x2 */
-    u16 *tbl;           /* 0x4 */
-    Vec *pts;           /* 0x8 */
-} Param;
-
-struct Obj : Unk089BE1D0 {
-    Param *prm;         /* 0x34 */
-    u16 h38;            /* 0x38 */
-    u16 h3A;            /* 0x3A */
-    u16 h3C;            /* 0x3C */
-    u16 h3E;            /* 0x3E */
-    u16 h40;            /* 0x40 */
-    char pad42[0xE];
-    Vec v50;            /* 0x50 */
-    Vec v60;            /* 0x60 */
-};
+typedef void (Unk089BACBC::*PMF)();
 
 static inline void vec_copy(Vec *dst, Vec *src) {
     asm {
@@ -93,10 +74,10 @@ static inline void vec_rot_y(Vec *v, f32 a) {
     }
 }
 
-static inline void finish(Obj *o) {
+static inline void finish(Unk089BE4F0 *o) {
     o->vfunc_18();
     {
-        PMF pm = &Unk089BE1D0::vfunc_18;
+        PMF pm = &Unk089BACBC::vfunc_18;
         if (pm) {
             o->unk1C = pm;
         }
@@ -108,20 +89,20 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void func_09CC7EE0_game_sub(Obj *o) {
-    Param *p;
+void Unk089BE4F0::func_09CC7EE0_game_sub() {
+    Unk089BE4F0_34 *p;
     s16 i;
 
-    o->h38 = 0;
-    o->h3A = 0;
-    p = o->prm;
-    i = p->mask & func_088900C4(D_08A631A0, 1);
-    vec_copy(&o->v60, &p->pts[i]);
-    o->h40 = 0x32;
-    o->h3E = o->prm->tbl[i] + (u8)(u32)((f32)(o->prm->tbl[i + 1] - o->prm->tbl[i]) * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF)));
-    o->h3C = 0;
-    vec_set(&o->v50, 0.0f, 12.0f, 25.0f, 0.0f);
-    vec_rot_y(&o->v50, 6.2831855f * (360.0f * (f32)(u32)o->h3E / 65536.0f / 360.0f));
-    finish(o);
+    this->unk38 = 0;
+    this->unk3A = 0;
+    p = this->unk34;
+    i = p->unk2 & func_088900C4(D_08A631A0, 1);
+    vec_copy(&this->unk60, &p->unk8[i]);
+    this->unk40 = 0x32;
+    this->unk3E = this->unk34->unk4[i] + (u8)(u32)((f32)(this->unk34->unk4[i + 1] - this->unk34->unk4[i]) * (0.001f * (f32)(func_088900C4(D_08A631A0, 1) & 0x3FF)));
+    this->unk3C = 0;
+    vec_set(&this->unk50, 0.0f, 12.0f, 25.0f, 0.0f);
+    vec_rot_y(&this->unk50, 6.2831855f * (360.0f * (f32)(u32)this->unk3E / 65536.0f / 360.0f));
+    finish(this);
 }
 }

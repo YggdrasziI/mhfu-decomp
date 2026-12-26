@@ -13,38 +13,30 @@
  * (12 bytes, split by splat as D_09CF8658_game_sub + D_09CF8660_game_sub).
  * Structure and member names are hypotheses read from the code.
  */
-#include "unk_nodes.h"
+
+#include "unk_effects.h"
 
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
-struct Obj : Unk089BE1D0 {
-    char pad34[0x18];
-    u8 b4C;             /* 0x4C */
-    char pad4D[0x1];
-    s16 h4E;            /* 0x4E */
-    s16 h50;            /* 0x50 */
-    s16 h52;            /* 0x52 */
-};
-
-static inline void set_pm(Obj *o) {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+static inline void set_pm(Unk089BE2B0 *o) {
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }
 }
 
-extern "C" void func_09CBE5D8_game_sub(Obj *o) {
-    o->h50 = 0;
-    o->h52 = 0;
-    o->h4E = 0;
-    if (o->unk28 & 0x80) {
-        o->b4C = 0;
+void Unk089BE2B0::func_09CBE5D8_game_sub() {
+    this->unk50 = 0;
+    this->unk52 = 0;
+    this->unk4E = 0;
+    if (this->unk28 & 0x80) {
+        this->unk4C = 0;
     }
-    o->vfunc_18();
-    set_pm(o);
+    this->vfunc_18();
+    set_pm(this);
 }

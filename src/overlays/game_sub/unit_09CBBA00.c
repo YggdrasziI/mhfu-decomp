@@ -25,7 +25,7 @@ typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     u8 *rec;            /* 0x34 */
     s16 h38;            /* 0x38 */
     char pad3A[0x6];

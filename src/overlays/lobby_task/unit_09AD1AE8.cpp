@@ -4,6 +4,7 @@
 #include "unk_shop.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
+#include "unk_effects.h"
 
 typedef int s32;
 typedef short s16;
@@ -21,7 +22,7 @@ extern char *func_09ADC408_lobby_task(Unk09B23A98 *, s32);
 extern u8 func_08864348(f32, UnkObj_A_80 *, s32);
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
 extern void func_09C752D0(f32, Vec *, s32);
-extern void func_088C5E9C(Unk09A4F060 *, s32, char *, s32, s32, char *, s32 *);
+extern void func_088C5E9C(Unk09A4F060 *, u8, char *, s16, s16, char *, s32 *);
 extern Unk09B23A98 *D_09B23A98_lobby_task;
 extern Unk09A4F060 *D_09A4F060;
 extern const f32 D_09B08998_lobby_task;

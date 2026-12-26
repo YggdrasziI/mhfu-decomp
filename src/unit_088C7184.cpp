@@ -21,15 +21,6 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-typedef struct V0C_0 { virtual ~V0C_0(); } V0C_0;
-
-typedef struct Node : V0C_0 {
-    virtual ~Node();
-    char pad4[0xC];
-    struct Node *prev;
-    struct Node *next;
-} Node;
-
 typedef struct VecI {
     f32 x;
     f32 y;
@@ -65,23 +56,23 @@ typedef struct Table {
 extern "C" {
 
 extern Table D_09CE4708[];
-extern void func_08859C40(void *, Node *);
+extern void func_08859C40(void *, void *);
 extern s32 func_09C36758(VecI *, VecI *, VecI *, f32, f32);
 
-void func_088C7184(Unk09A4F060 *arg0, Node *arg1) {
-    Node *next;
+void func_088C7184(Unk09A4F060 *arg0, Unk089BACBC *arg1) {
+    Unk089BACBC *next;
 
-    next = arg1->next;
-    if ((Node *)arg0->unkA2E0 == arg1) {
-        arg0->unkA2E0 = (char *)next;
+    next = arg1->unk14;
+    if (arg0->unkA2E0 == arg1) {
+        arg0->unkA2E0 = next;
         if (next != 0) {
-            next->prev = 0;
+            next->unk10 = 0;
         }
     } else if (next == 0) {
-        arg1->prev->next = next;
+        arg1->unk10->unk14 = next;
     } else {
-        arg1->prev->next = next;
-        arg1->next->prev = arg1->prev;
+        arg1->unk10->unk14 = next;
+        arg1->unk14->unk10 = arg1->unk10;
     }
     delete arg1;
     func_08859C40(&arg0->unkA28C, arg1);

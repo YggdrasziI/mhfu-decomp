@@ -27,9 +27,9 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef void (Unk089BE1D0::*PMF)();
+typedef void (Unk089BACBC::*PMF)();
 
-struct Obj : Unk089BE1D0 {
+struct Obj : Unk089BACBC {
     char pad34[0xC];
     char v40[0x14];     /* 0x40 */
     u32 w54;
@@ -56,7 +56,7 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s3
 }
 
 static inline void set_pm(Obj *o) {
-    PMF pm = &Unk089BE1D0::vfunc_18;
+    PMF pm = &Unk089BACBC::vfunc_18;
     if (pm) {
         o->unk1C = pm;
     }

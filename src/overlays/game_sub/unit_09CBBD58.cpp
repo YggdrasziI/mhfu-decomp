@@ -7,6 +7,7 @@
  */
 #include "unk_stage.h"
 #include "unk_main.h"
+#include "unk_effects.h"
 
 typedef int s32;
 typedef short s16;
@@ -47,7 +48,7 @@ extern Unk08A631A0 *D_08A631A0;
 extern Unk09A4F060 *D_09A4F060;
 
 extern u16 func_088900C4(Unk08A631A0 *, s32);
-extern void func_088C4200(Unk09A4F060 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *arg5, s32 arg6, s32 arg7, s32 arg_sp0, s32 arg_sp4, u16 arg_sp8);
+extern void func_088C4200(Unk09A4F060 *, s32, s32, s32, s32, Vec *, s32, s32, s32, Vec *, u16);
 extern void func_09C6F4B8_game_sub(Vec *, s32, f32);
 
 static inline void vec_copy(Vec *src, Vec *dst) {
@@ -68,7 +69,7 @@ void func_09CBBD58_game_sub(Obj *o) {
     } else {
         vec_copy(&o->path->pts[o->idx], &o->pos);
         if (o->t == 2) {
-            func_088C4200(D_09A4F060, 0, 6, 0x20, 1, (char *)&o->pos, 0, 0x80, o->b18, 0, o->path->count);
+            func_088C4200(D_09A4F060, 0, 6, 0x20, 1, &o->pos, 0, 0x80, o->b18, 0, o->path->count);
         }
         switch (o->path->count - o->t) {
         case 0xF:

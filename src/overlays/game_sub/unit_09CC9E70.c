@@ -26,7 +26,7 @@ typedef struct {
 } Def;
 
 typedef struct Obj {
-    Unk089BE1D0 base;
+    Unk089BACBC base;
     Def *def;
     s16 h38;
     s16 h3A;
