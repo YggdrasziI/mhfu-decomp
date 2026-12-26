@@ -7,10 +7,11 @@
  * pragmas are scoped with push/pop.
  */
 #include "unk_draw.h"
+#include "unk_objects.h"
 #include "unk_files.h"
 #include "unk_main.h"
 #include "unk_camera.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_game.h"
 
 typedef float f32;
@@ -1444,7 +1445,6 @@ static f32 func_09CA2598_game_sub(f32 y, f32 x) {
 
 /* ---- func_09CA2708_game_sub ---- */
 #pragma push
-namespace u_2708 {
 extern "C" {
 /* unit_09CA2708: 0x09CA2708-0x09CA2770, overlay game_sub.ovl (ULES01213)
  *
@@ -1460,23 +1460,21 @@ extern void func_09CA2770_game_sub(Unk09D19760_19030_0 *);
 extern void func_09CA27F0_game_sub(Unk09D19760_19030_0 *);
 extern void func_09C56F68_game_sub(Unk09D19760_19030_0 *);
 
-void func_09CA2708_game_sub(Unk09D19760_19030_0 *obj)
-{
-    switch (obj->unk24) {
+void Unk089BDFD0::func_09CA2708_game_sub() {
+    switch (this->unk24) {
     case 0:
     case 11:
-        func_09CA2770_game_sub(obj);
+        func_09CA2770_game_sub(this);
         break;
     default:
-        func_09CA27F0_game_sub(obj);
+        func_09CA27F0_game_sub(this);
         break;
     }
-    func_09C56F68_game_sub(obj);
+    func_09C56F68_game_sub(this);
 }
 
 }
 
-} /* namespace u_2708 */
 #pragma pop
 
 /* ---- func_09CA2770_game_sub ---- */

@@ -2,7 +2,7 @@
  *
  * Bounds (hypothesis): one function, func_09C57D08_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #include "unk_ground.h"
 #include "unk_stage.h"
 #include "unk_objects.h"
@@ -28,10 +28,7 @@
  */
 
 typedef int s32;
-typedef unsigned int u32;
-typedef short s16;
 typedef unsigned short u16;
-typedef signed char s8;
 typedef unsigned char u8;
 typedef float f32;
 
@@ -53,15 +50,6 @@ struct Actor {
     virtual s32 v10();
     virtual void v11(f32 *, f32 *);
 };
-
-typedef struct Obj2 {
-    char pad0[0x10];
-    f32 x;
-    f32 y;
-    f32 z;
-    char pad1C[4];
-    u8 idx;
-} Obj2;
 
 extern "C" {
 
@@ -261,20 +249,20 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-static inline void draw(Unk09D19760_19030_0 *o, Mtx *m, s32 mode, u8 c) {
+static inline void draw(Unk089BDB98 *o, Mtx *m, s32 mode, u8 c) {
     func_08862354(m, (char *)o->unk2C->unk10);
     func_08862BB8(o->unk2C, mode & 0xFFFF, c);
     func_0886171C(o->unk2C, 0, o->unk30, mode & 0xFF);
 }
 
-static inline void draw_white(Unk09D19760_19030_0 *o, Mtx *mtx, s32 mode, u8 c) {
+static inline void draw_white(Unk089BDB98 *o, Mtx *mtx, s32 mode, u8 c) {
     func_08862354(mtx, (char *)o->unk2C->unk10);
     func_08862BB8(o->unk2C, mode & 0xFFFF, c);
     func_088629DC(o->unk2C, mode & 0xFFFF, 0xFF, 0xFF, 0xFF);
     func_0886171C(o->unk2C, 0, o->unk30, mode & 0xFF);
 }
 
-void func_09C57D08_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
+void Unk089BDB98::func_09C57D08_game_sub(Unk09D19760_19BC0 *arg1) {
     f32 sx;
     f32 sy;
     f32 ang;
@@ -299,9 +287,9 @@ void func_09C57D08_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
     D_089CC000 += 1;
     *D_089CC000 = 0xE7000001;
     D_089CC000 += 1;
-    c = ((Actor *)arg0->unkC)->v10();
-    ((Actor *)arg0->unkC)->v11(&sx, &sy);
-    switch (arg0->unk24) {
+    c = ((Actor *)this->unkC)->v10();
+    ((Actor *)this->unkC)->v11(&sx, &sy);
+    switch (this->unk24) {
     case 0:
     case 3:
         a = sy / 3.0f;
@@ -311,13 +299,13 @@ void func_09C57D08_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
         world.m[10] = a;
         world.m[5] = 1.0f;
         world.m[0] = b;
-        z = arg0->unk10.z;
-        y = 3.0f + arg0->unk10.y;
-        x = arg0->unk10.x;
+        z = this->unk10.z;
+        y = 3.0f + this->unk10.y;
+        x = this->unk10.x;
         world.m[12] = x;
         world.m[14] = z;
         world.m[13] = y;
-        draw(arg0, &world, mode, c);
+        draw(this, &world, mode, c);
         break;
     case 1:
         mode = 0x33;
@@ -327,25 +315,25 @@ void func_09C57D08_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
         scale.m[10] = 1.0f;
         for (i = 0; i < 2; i++) {
             if (i == 0) {
-                p = func_08865F68((UnkObj_A *)((Actor *)arg0->unkC), 5);
+                p = func_08865F68((UnkObj_A *)((Actor *)this->unkC), 5);
                 pos.x = *(f32 *)(p + 0x30);
                 pos.y = *(f32 *)(p + 0x34);
                 pos.z = *(f32 *)(p + 0x38);
             } else {
-                p = func_08865F68((UnkObj_A *)((Actor *)arg0->unkC), 8);
+                p = func_08865F68((UnkObj_A *)((Actor *)this->unkC), 8);
                 pos.x = *(f32 *)(p + 0x30);
                 pos.y = *(f32 *)(p + 0x34);
                 pos.z = *(f32 *)(p + 0x38);
             }
-            if (*((u8 *)((Actor *)arg0->unkC) + 0x1E9) == 0) {
-                if ((u8)func_088DAC58((UnkObj_A *)((Actor *)arg0->unkC)) == 1) {
+            if (*((u8 *)((Actor *)this->unkC) + 0x1E9) == 0) {
+                if ((u8)func_088DAC58((UnkObj_A *)((Actor *)this->unkC)) == 1) {
                     pos.y = pos.y - 13.0f;
                     y = func_09C3DA00_game_sub(D_09D1A060_game_sub, &pos);
                     if (y >= pos.y) {
                         y = pos.y;
                     }
                 } else {
-                    y = *(f32 *)((char *)((Actor *)arg0->unkC) + 0x2CC);
+                    y = *(f32 *)((char *)((Actor *)this->unkC) + 0x2CC);
                 }
             } else {
                 y = pos.y - 12.0f;
@@ -356,8 +344,8 @@ void func_09C57D08_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
             }
             d.y = 0.0f;
             d.w = 0.0f;
-            d.x = *(f32 *)((char *)((Actor *)arg0->unkC) + 0x200) - cam.x;
-            d.z = *(f32 *)((char *)((Actor *)arg0->unkC) + 0x208) - cam.z;
+            d.x = *(f32 *)((char *)((Actor *)this->unkC) + 0x200) - cam.x;
+            d.z = *(f32 *)((char *)((Actor *)this->unkC) + 0x208) - cam.z;
             vec_normalize(&d, &d);
             ai = (s32)(0.5f + 65536.0f * atan2_vfpu(-d.z, d.x) / 6.2831855f);
             ang = 6.2831855f * (360.0f * (s32)(u16)(ai + 0x4000) / 65536.0f / 360.0f);
@@ -366,25 +354,25 @@ void func_09C57D08_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
             world.m[12] = pos.x;
             world.m[13] = 4.0f + y;
             mtx_mul(&out, &scale, &world);
-            draw(arg0, &out, mode, c);
+            draw(this, &out, mode, c);
         }
         break;
     case 2:
         mode = 0x32;
-        sx = D_09CE54F0_game_sub[arg1->idx];
+        sx = D_09CE54F0_game_sub[arg1->unk20];
         mtx_identity(&scale);
         scale.m[0] = sx;
         scale.m[5] = sx;
         scale.m[10] = sx;
-        z = arg1->z;
-        y = arg1->y;
-        x = arg1->x;
+        z = arg1->unk10.z;
+        y = arg1->unk10.y;
+        x = arg1->unk10.x;
         mtx_identity(&world);
         world.m[12] = x;
         world.m[13] = y;
         world.m[14] = z;
         mtx_mul(&out, &scale, &world);
-        draw(arg0, &out, mode, c);
+        draw(this, &out, mode, c);
         break;
     case 4:
         mode = 3;
@@ -394,15 +382,15 @@ void func_09C57D08_game_sub(Unk09D19760_19030_0 *arg0, Obj2 *arg1) {
         scale.m[10] = a;
         scale.m[5] = 1.0f;
         scale.m[0] = b;
-        z = arg0->unk10.z;
-        y = 3.0f + arg0->unk10.y;
-        x = arg0->unk10.x;
+        z = this->unk10.z;
+        y = 3.0f + this->unk10.y;
+        x = this->unk10.x;
         mtx_identity(&world);
         world.m[12] = x;
         world.m[13] = y;
         world.m[14] = z;
         mtx_mul(&out, &scale, &world);
-        draw_white(arg0, &out, mode, c);
+        draw_white(this, &out, mode, c);
         break;
     }
     *D_089CC000 = 0xE7000000;

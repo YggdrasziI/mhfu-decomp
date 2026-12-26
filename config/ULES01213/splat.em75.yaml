@@ -128,7 +128,7 @@ segments:
       - [0x8FF8, cpp, overlays/em75/unit_09D23178]
       - [0x9030, cpp, overlays/em75/unit_09D231B0]
       - [0x9090, cpp, overlays/em75/unit_09D23210]
-      - [0x9150, c, overlays/em75/unit_09D232D0]
+      - [0x9150, cpp, overlays/em75/unit_09D232D0]
       - [0x9228, cpp, overlays/em75/unit_09D233A8]
       - [0x92A8, cpp, overlays/em75/unit_09D23428]
       - [0x94B8, cpp, overlays/em75/unit_09D23638]

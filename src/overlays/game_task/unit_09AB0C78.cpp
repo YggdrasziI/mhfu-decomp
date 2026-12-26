@@ -2,18 +2,21 @@
  *
  * Bounds (hypothesis): one function, func_09AB0C78_game_task.
  */
+#include "unk_lists.h"
 #include "unk_model.h"
+#include "unk_objects.h"
 #include "unk_pad.h"
 #include "unk_draw.h"
 #include "unk_game.h"
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef short s16;
 typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
+
+extern "C" {
 
 extern s32 *D_089CC000;
 extern Unk089CBFFC *D_089CBFFC;
@@ -22,9 +25,9 @@ extern Unk08A62C58 *D_08A62C58;
 
 extern u8 func_08862748(UnkObj_A_50_0 *, s32);
 extern u8 *func_08862768(UnkObj_A_50_0 *, s32, s32);
-extern u8 func_08864408(char *, s32, f32);
-extern void func_08860A78(Unk08A62C58 *, char *);
-extern void func_08860EC0(Unk08A62C58 *, char *);
+extern u8 func_08864408(UnkObj_A_80 *, s32, f32);
+extern void func_08860A78(Unk08A62C58 *, UnkObj_A *);
+extern void func_08860EC0(Unk08A62C58 *, UnkObj_A *);
 extern void func_0884CDE4(Unk089CBFFC *, char *);
 extern void func_0886477C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 extern void func_08860C54(Unk08A62C58 *);
@@ -37,9 +40,9 @@ extern void func_08861184(Unk08A62C58 *, signed char);
  * cases sharing one body are label groups (beql to the first compared, beq
  * to a copied body for the others).
  */
-void func_09AB0C78_game_task(char *o) {
+void Unk089BB47C::func_09AB0C78_game_task() {
     s32 *p;
-    char *m;
+    UnkObj_A *m;
     s32 n;
     u8 *idx;
     s32 i;
@@ -48,18 +51,18 @@ void func_09AB0C78_game_task(char *o) {
 
     *D_089CC000 = 0xDBFF0006;
     D_089CC000++;
-    m = *(char **)(o + 0xC);
-    n = (u8)func_08862748((UnkObj_A_50_0 *)(**(s32 **)(o + 0x2C)), 0);
-    idx = func_08862768((UnkObj_A_50_0 *)(**(s32 **)(o + 0x2C)), 0, 0);
+    m = this->unkC;
+    n = (u8)func_08862748((UnkObj_A_50_0 *)this->unk2C->unk0, 0);
+    idx = func_08862768((UnkObj_A_50_0 *)this->unk2C->unk0, 0, 0);
     for (i = 0; i < n; i++, idx++) {
-        e = *(u8 **)(*(char **)(o + 0x2C) + 8) + (*idx << 4);
+        e = (u8 *)this->unk2C->unk8 + (*idx << 4);
         switch (i) {
         case 1:
         case 5:
         case 6:
         case 7:
-            e[3] = *(u8 *)(*(char **)(o + 0xC) + 0x230);
-            id = *(u16 *)(*(char **)(o + 0xC) + 0x324);
+            e[3] = this->unkC->unk230;
+            id = this->unkC->unk324;
             switch (id) {
             case 0x3E9:
             case 0x3EA:
@@ -72,7 +75,7 @@ void func_09AB0C78_game_task(char *o) {
             case 0x406:
             case 0x407:
             case 0x408:
-                if (id == 0x3F4 && (u8)func_08864408(m + 0x80, 0, 72.0f) == 0) {
+                if (id == 0x3F4 && (u8)func_08864408(&m->unk80, 0, 72.0f) == 0) {
                     switch (i) {
                     case 6:
                     case 7:
@@ -110,15 +113,15 @@ void func_09AB0C78_game_task(char *o) {
             break;
         }
     }
-    func_08860A78(D_08A62C58, *(char **)(o + 0xC));
-    func_08860EC0(D_08A62C58, *(char **)(o + 0xC));
+    func_08860A78(D_08A62C58, this->unkC);
+    func_08860EC0(D_08A62C58, this->unkC);
     *D_089CC000 = 0x21000001;
     p = D_089CC000;
     D_089CC000 = p + 1;
     p[1] = 0xDF0000A2;
     D_089CC000++;
-    func_0884CDE4(D_089CBFFC, *(char **)(o + 0xC) + 0x10);
-    func_0886477C((UnkObj_A_50 *)*(char **)(o + 0x2C), (UnkObj_A_80 *)*(char **)(o + 0x34), (UnkObj_A_70 *)*(char **)(o + 0x30), 0);
+    func_0884CDE4(D_089CBFFC, (char *)this->unkC + 0x10);
+    func_0886477C((UnkObj_A_50 *)this->unk2C, (UnkObj_A_80 *)this->unk34, (UnkObj_A_70 *)this->unk30, 0);
     *D_089CC000 = 0x21000000;
     p = D_089CC000;
     D_089CC000 = p + 1;
@@ -128,4 +131,6 @@ void func_09AB0C78_game_task(char *o) {
     func_08861184(D_08A62C58, 1);
     *D_089CC000 = 0xDBFF8007;
     D_089CC000++;
+}
+
 }

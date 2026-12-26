@@ -190,7 +190,7 @@ segments:
       - [0xBC28, cpp, overlays/em58/unit_09D25DA8]
       - [0xBC60, cpp, overlays/em58/unit_09D25DE0]
       - [0xBCC0, cpp, overlays/em58/unit_09D25E40]
-      - [0xBD80, c, overlays/em58/unit_09D25F00]
+      - [0xBD80, cpp, overlays/em58/unit_09D25F00]
       - [0xC098, cpp, overlays/em58/unit_09D26218]
       - [0xC118, cpp, overlays/em58/unit_09D26298]
       - [0xC258, cpp, overlays/em58/unit_09D263D8]

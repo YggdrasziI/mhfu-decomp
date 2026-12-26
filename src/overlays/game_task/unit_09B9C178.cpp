@@ -3,7 +3,7 @@
  */
 #include "unk_player.h"
 #include "unk_objects.h"
-#include "unk_nodes.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 
 typedef int s32;
@@ -12,7 +12,6 @@ typedef short s16;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef unsigned char u8;
-typedef unsigned long long u64;
 typedef float f32;
 
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
@@ -72,64 +71,64 @@ static inline void set_pmf(Unk09C18FD0_502C *o) {
     f.b = D_09C0B350_game_task.b;
     f.c = D_09C0B358_game_task;
     if (__ptmf_test((f32 *)&f) != 0) {
-        *(PMF *)((char *)o + 0x78) = *(PMF *)&f;
+        o->unk78 = *(PMF *)&f;
     }
 }
 
-void func_09B9C178_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD94C::func_09B9C178_game_task() {
     char *e;
     s32 a;
     s32 b;
 
-    e = (char *)func_088DCEBC(D_09A4F0C4, o->unk15);
-    o->unkC4 = 0;
-    mtx_copy((Mtx *)((char *)o + 0xE0), func_08865F68((UnkObj_A *)e, 0xE));
-    func_09B674C0_game_task((Unk09C18FD0_502C *)(char *)o, (UnkObj_A *)e, o->unkD, D_09C0B318_game_task);
-    *(s16 **)((char *)o + 0x34) = D_09C0B280_game_task[o->unk26];
-    o->unk38 = 0;
-    o->unk18 = *(u16 *)(e + 0x29A);
-    if (**(s16 **)((char *)o + 0x34) == 0x7E) {
-        func_09B9C948_game_task(o);
+    e = (char *)func_088DCEBC(D_09A4F0C4, this->unk15);
+    this->unkC4 = 0;
+    mtx_copy((Mtx *)this->unkE0, func_08865F68((UnkObj_A *)e, 0xE));
+    func_09B674C0_game_task(this, (UnkObj_A *)e, this->unkD, D_09C0B318_game_task);
+    *(s16 * *)&this->unk34 = D_09C0B280_game_task[this->unk26];
+    this->unk38 = 0;
+    this->unk18 = *(u16 *)(e + 0x29A);
+    if (**(s16 * *)&this->unk34 == 0x7E) {
+        func_09B9C948_game_task(this);
     }
-    switch (o->unkD) {
+    switch (this->unkD) {
     case 1:
     case 2:
     case 3:
     default:
-        o->unk1E = D_09C0B320_game_task[*(u8 *)(e + 0x5F5)].a;
+        this->unk1E = D_09C0B320_game_task[*(u8 *)(e + 0x5F5)].a;
         if (func_088D6A1C((UnkObj_A *)e, 0xB8) == 1) {
-            o->unk1E = (u32)(1.1f * (f32)(u32)o->unk1E);
+            this->unk1E = (u32)(1.1f * (f32)(u32)this->unk1E);
         } else if (func_088D6A1C((UnkObj_A *)e, 0xB9) == 1) {
-            o->unk1E = (u32)(1.2f * (f32)(u32)o->unk1E);
+            this->unk1E = (u32)(1.2f * (f32)(u32)this->unk1E);
         }
-        o->unk2A = D_09C0B321_game_task[*(u8 *)(e + 0x5F5)].a;
-        o->unk28 = 0x10;
+        this->unk2A = D_09C0B321_game_task[*(u8 *)(e + 0x5F5)].a;
+        this->unk28 = 0x10;
         if (*(u8 *)(e + 0x5F2) <= 1) {
-            o->unk1E = (u32)(0.75f * (f32)(u32)o->unk1E);
-            o->unk2A = (u32)(0.75f * (f32)(u32)o->unk2A);
+            this->unk1E = (u32)(0.75f * (f32)(u32)this->unk1E);
+            this->unk2A = (u32)(0.75f * (f32)(u32)this->unk2A);
         }
         break;
     case 4:
-        o->unk1E = D_09C0B340_game_task[*(u8 *)(e + 0x5F5) / 3].a;
+        this->unk1E = D_09C0B340_game_task[*(u8 *)(e + 0x5F5) / 3].a;
         if (func_088D6A1C((UnkObj_A *)e, 0xB8) == 1) {
-            o->unk1E = (u32)(1.1f * (f32)(u32)o->unk1E);
+            this->unk1E = (u32)(1.1f * (f32)(u32)this->unk1E);
         } else if (func_088D6A1C((UnkObj_A *)e, 0xB9) == 1) {
-            o->unk1E = (u32)(1.2f * (f32)(u32)o->unk1E);
+            this->unk1E = (u32)(1.2f * (f32)(u32)this->unk1E);
         }
-        o->unk2A = D_09C0B341_game_task[*(u8 *)(e + 0x5F5) / 3].a;
-        o->unk28 = 0x10;
+        this->unk2A = D_09C0B341_game_task[*(u8 *)(e + 0x5F5) / 3].a;
+        this->unk28 = 0x10;
         break;
     }
-    if (o->unk1C != 0) {
+    if (this->unk1C != 0) {
         a = abs_vfpu(*(s16 *)(e + 0x334) % 100);
         b = abs_vfpu((f32)(u32)*(u16 *)(e + 0x32C)) / 2.0f;
-        o->unk1C += (u8)(a - b - 1);
-        if (*(s8 *)((char *)o + 0x1C) < 0) {
-            o->unk1C = 0;
+        this->unk1C += (u8)(a - b - 1);
+        if (*(s8 *)&this->unk1C < 0) {
+            this->unk1C = 0;
         }
     }
-    func_09B671B8_game_task((Unk09C18FD0_502C *)(char *)o);
-    set_pmf(o);
+    func_09B671B8_game_task(this);
+    set_pmf(this);
 }
 
 }

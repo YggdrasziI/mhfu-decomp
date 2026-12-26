@@ -1,7 +1,8 @@
 /* unit_09C89EE8: 0x09C89EE8-0x09C8A3CC, overlay game_sub.ovl (ULES01213)
  * Bounds (hypothesis): one function, func_09C89EE8_game_sub.
  */
-#include "unk_nodes.h"
+#include "unk_lists.h"
+#include "unk_objects.h"
 #include "unk_village.h"
 #include "unk_camera.h"
 #include "unk_game.h"
@@ -29,34 +30,12 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
-typedef unsigned short u16;
 typedef int s32;
-typedef unsigned int u32;
 typedef float f32;
 
 typedef struct Mtx { Vec r[4]; } __attribute__((aligned(16))) Mtx;
 
 typedef void (Unk09D19760_19030_0::*PMF)();
-
-typedef struct Child {
-    char pad0[4];
-    u32 flags;          /* 0x04 */
-    char pad8[8];
-    Vec pos;            /* 0x10 */
-} Child;
-
-typedef struct Owner {
-    char pad0[0x1D4];
-    u8 b1D4;            /* 0x1D4 */
-    char pad1D5[0x1E8 - 0x1D5];
-    u8 b1E8;            /* 0x1E8 */
-    char pad1E9[0x298 - 0x1E9];
-    u8 b298;            /* 0x298 */
-    char pad299[0x512 - 0x299];
-    s8 b512;            /* 0x512 */
-    char pad513[0x57A - 0x513];
-    s8 b57A;            /* 0x57A */
-} Owner;
 
 static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
     f32 *px = &x;
@@ -93,7 +72,7 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
     }
 }
 
-static inline void finish1(Unk09D19760_19030_0 *o) {
+static inline void finish1(Unk089BDE68 *o) {
     o->unk48 &= ~0x10;
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -103,7 +82,7 @@ static inline void finish1(Unk09D19760_19030_0 *o) {
     }
 }
 
-static inline void finish2(Unk09D19760_19030_0 *o) {
+static inline void finish2(Unk089BDE68 *o) {
     o->unk48 &= ~0x10;
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -113,7 +92,7 @@ static inline void finish2(Unk09D19760_19030_0 *o) {
     }
 }
 
-static inline void finish3(Unk09D19760_19030_0 *o) {
+static inline void finish3(Unk089BDE68 *o) {
     o->unk48 &= ~0x10;
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -123,7 +102,7 @@ static inline void finish3(Unk09D19760_19030_0 *o) {
     }
 }
 
-static inline void finish4(Unk09D19760_19030_0 *o) {
+static inline void finish4(Unk089BDE68 *o) {
     o->unk48 &= ~0x10;
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -133,7 +112,7 @@ static inline void finish4(Unk09D19760_19030_0 *o) {
     }
 }
 
-static inline void finish5(Unk09D19760_19030_0 *o) {
+static inline void finish5(Unk089BDE68 *o) {
     o->unk48 &= ~0x10;
     {
         PMF pm = &Unk09D19760_19030_0::vfunc_24;
@@ -143,18 +122,18 @@ static inline void finish5(Unk09D19760_19030_0 *o) {
     }
 }
 
-static inline bool test2(Unk09D19760_19030_0 *o) {
+static inline bool test2(Unk089BDE68 *o) {
     return (o->unk48 & 2) != 0;
 }
 
-static inline u8 get_mode(Owner *ow) {
-    if (ow->b57A == 0 && ow->b512 == 0) {
+static inline u8 get_mode(UnkObj_A *ow) {
+    if (*(s8 *)((char *)ow + 0x57A) == 0 && *(s8 *)((char *)ow + 0x512) == 0) {
         return 0;
     }
-    if (ow->b512 != 0) {
+    if (*(s8 *)((char *)ow + 0x512) != 0) {
         return 2;
     }
-    if (ow->b57A != 0) {
+    if (*(s8 *)((char *)ow + 0x57A) != 0) {
         return 1;
     }
     return 0;
@@ -169,66 +148,66 @@ extern Vec *D_09CEF108_game_sub;
 extern char D_09CEF188_game_sub[];
 
 extern void func_08852114(Unk089CC438 *arg0, char *k, Vec *out, f32 t);
-extern void func_08865F24(Owner *, Vec *, s16);
-extern Mtx *func_08865F68(Owner *, s32);
+extern void func_08865F24(UnkObj_A *, Vec *, s16);
+extern Mtx *func_08865F68(UnkObj_A *, s32);
 extern s32 func_09C1C108_game_sub(Unk09CFB898 *);
 
-void func_09C89EE8_game_sub(Unk09D19760_19030_0 *o) {
+void Unk089BDE68::func_09C89EE8_game_sub() {
     Vec pos;
     Vec v;
-    Owner *ow;
+    UnkObj_A *ow;
     Mtx *m;
     Vec *ofs;
     s16 t;
     u8 mode;
     f32 z;
 
-    if (!test2(o) == 0) {
-        finish1(o);
+    if (!test2(this) == 0) {
+        finish1(this);
         return;
     }
-    if (o->unkC->unk1D4 == 2) {
-        finish2(o);
+    if (this->unkC->unk1D4 == 2) {
+        finish2(this);
         return;
     }
-    if (o->unk2B != 0 && (ow = ((Owner *)o->unkC))->b298 == 3) {
-        finish3(o);
+    if (this->unk2B != 0 && (ow = this->unkC)->unk298 == 3) {
+        finish3(this);
         return;
     }
-    if (((D_089CC438->unk6AF14 & 1) != 0) == 1 && o->unk24 == 2
+    if (((D_089CC438->unk6AF14 & 1) != 0) == 1 && this->unk24 == 2
         && func_09C1C108_game_sub(D_09CFB898_game_sub) > 2) {
-        finish4(o);
+        finish4(this);
         return;
     }
     {
-        o->unk48 |= 0x10;
-        if (((Child *)o->unk44) != 0) {
-            ((Child *)o->unk44)->flags |= 4;
+        this->unk48 |= 0x10;
+        if (this->unk44 != 0) {
+            this->unk44->unk4 |= 4;
         }
         vec_set(&v, 0.0f, 0.0f, 0.0f, 0.0f);
-        if (o->unk2B != 0) {
+        if (this->unk2B != 0) {
             mode = get_mode(ow);
             if (mode == 0) {
-                if (++o->unk38 > 60 || o->unk29 == 0) {
-                    o->unk38 = 60;
-                    o->unk29 = 0;
+                if (++this->unk38 > 60 || this->unk29 == 0) {
+                    this->unk38 = 60;
+                    this->unk29 = 0;
                     return;
                 }
-                t = o->unk38;
+                t = this->unk38;
                 func_08852114(D_089CC438, D_09CEF188_game_sub, &v, (f32)(t > 15 ? 15 : t));
             } else {
-                o->unk29 = mode;
-                o->unk38 = 0;
+                this->unk29 = mode;
+                this->unk38 = 0;
             }
-            func_08865F24(ow, &pos, o->unk3A);
-            m = func_08865F68(ow, o->unk3A);
-            ofs = D_09CEEF90_game_sub[ow->b1E8];
+            func_08865F24(ow, &pos, this->unk3A);
+            m = func_08865F68(ow, this->unk3A);
+            ofs = D_09CEEF90_game_sub[ow->unk1E8];
         } else {
-            if (++o->unk38 > 60) {
-                finish5(o);
+            if (++this->unk38 > 60) {
+                finish5(this);
                 return;
             }
-            func_08865F24(((Owner *)o->unkC), &pos, o->unk3A);
+            func_08865F24(this->unkC, &pos, this->unk3A);
             m = (Mtx *)D_089CBBE4->unkC80;
             ofs = D_09CEF108_game_sub;
         }
@@ -237,9 +216,9 @@ void func_09C89EE8_game_sub(Unk09D19760_19030_0 *o) {
         z = v.z;
         v.z = z + ofs->z;
         vec_xform(m, &v);
-        if (((Child *)o->unk44) != 0) {
-            vec_add(&v, &pos, &((Child *)o->unk44)->pos);
-            ((Child *)o->unk44)->flags &= ~4;
+        if (this->unk44 != 0) {
+            vec_add(&v, &pos, &this->unk44->unk10);
+            this->unk44->unk4 &= ~4;
         }
     }
 }

@@ -7421,6 +7421,8 @@ replaces another one often starts by calling it (`this->func_088CE298();` in fun
   a register across the loop with `unk4` unsigned, and set again at each turn with `int` (`Unk09D19760_19BC0`; the units that use the field match
   with both). In func_09AF6D98, 0x60 of `Unk089BB114` given to an `unsigned short` parameter: `short` or `unsigned short` changes the order
   in which the arguments are loaded.
+- When a member function gives `this` to an inline function, the parameter must have the type of the class itself. With a parameter of the base class the
+  compiler keeps a copy of `this` in one more saved register (func_09C57D08 and func_09C89EE8: 24 and 12 bytes too long until the parameter was changed).
 - The argument of `vfunc_10` of the two bases of the lists is an element of the tables: `Unk09D19760_19BC0` (func_09C56DC0 calls
   `unk24->vfunc_10(this element)`) and `Unk09C18FD0_50A0` (0x30 is its object, 0x34 a pointer to a member function, often `&Unk09C18FD0_502C::vfunc_10`).
 - 0x3FC of `UnkObj_A` is a pointer to a member function, `void (UnkObj_A::*unk3FC)()`: func_08864634 calls it when it is set, the set-up

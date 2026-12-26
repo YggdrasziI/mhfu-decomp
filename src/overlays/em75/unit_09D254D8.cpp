@@ -30,10 +30,10 @@ static inline void set_pm(Unk089BF38C *o) {
 void Unk089BF38C::func_09D254D8_em75() {
     this->unk3A = 0;
     this->unk60 = ((Owner *)this->unkC)->h324;
-    this->unk64 = *(s32 *)&this->unk2C;
-    this->unk6C = *(s32 *)&this->unk30;
-    this->unk68 = (char *)&D_09D19760->unk19040[0];
-    this->unk70 = (char *)&D_09D19760->unk19460[0];
+    this->unk64 = this->unk2C;
+    this->unk6C = this->unk30;
+    this->unk68 = &D_09D19760->unk19040[0];
+    this->unk70 = &D_09D19760->unk19460[0];
     set_pm(this);
     (this)->vfunc_20();
 }
