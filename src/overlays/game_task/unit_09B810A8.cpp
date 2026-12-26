@@ -3,6 +3,10 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
+
+extern "C" {
+#pragma exceptions off
 
 typedef int s32;
 typedef unsigned int u32;
@@ -10,7 +14,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 
-extern void func_09B81140_game_task(Unk09C18FD0_502C *);
 
 static inline void copy_q(char *d, char *s) {
     asm {
@@ -19,13 +22,15 @@ static inline void copy_q(char *d, char *s) {
     }
 }
 
-void func_09B810A8_game_task(Unk09C18FD0_502C *o, UnkObj_A *e, char *pos, s32 kind, u16 arg4) {
-    o->unkD = kind;
-    o->unkF = e->unk1E9;
-    o->unk15 = e->unk1E6;
-    o->unk10 = (UnkObj_A *)e;
-    o->unk66 = e->unk1F4;
-    o->unk18 = arg4;
-    copy_q((char *)&o->unk40, pos);
-    func_09B81140_game_task(o);
+void Unk089BD46C::func_09B810A8_game_task(UnkObj_A *e, char *pos, s32 kind, u16 arg4) {
+    this->unkD = kind;
+    this->unkF = e->unk1E9;
+    this->unk15 = e->unk1E6;
+    this->unk10 = (UnkObj_A *)e;
+    this->unk66 = e->unk1F4;
+    this->unk18 = arg4;
+    copy_q((char *)&this->unk40, pos);
+    this->func_09B81140_game_task();
+}
+
 }

@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 #pragma optimize_for_size off
 typedef int s32;
 typedef unsigned int u32;
@@ -13,35 +14,34 @@ typedef float f32;
 
 extern "C" {
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-void func_09B87180_game_task(Unk09C18FD0_502C *o, UnkObj_A *e);
 }
 
-void func_09B87180_game_task(Unk09C18FD0_502C *o, UnkObj_A *e) {
+void Unk089BD5D8::func_09B87180_game_task(UnkObj_A *e) {
     Vec a;
     Vec b;
 
-    if (o->unkD == 4 || o->unkD == 6) {
+    if (this->unkD == 4 || this->unkD == 6) {
         func_08865F24(e, &a, 6);
-        o->unk40.x = a.x;
-        o->unk40.y = a.y;
-        o->unk40.z = a.z;
-    } else if (o->unkD != 8) {
+        this->unk40.x = a.x;
+        this->unk40.y = a.y;
+        this->unk40.z = a.z;
+    } else if (this->unkD != 8) {
         func_08865F24(e, &a, 6);
         func_08865F24(e, &b, 9);
-        o->unk40.x = (a.x + b.x) / 2.0f;
-        if (o->unkD == 1) {
-            o->unk40.y = 20.0f * o->unkA0.x + (a.y + b.y) / 2.0f;
+        this->unk40.x = (a.x + b.x) / 2.0f;
+        if (this->unkD == 1) {
+            this->unk40.y = 20.0f * this->unkA0.x + (a.y + b.y) / 2.0f;
         } else {
-            o->unk40.y = 20.0f + (a.y + b.y) / 2.0f;
+            this->unk40.y = 20.0f + (a.y + b.y) / 2.0f;
         }
-        o->unk40.z = (a.z + b.z) / 2.0f;
+        this->unk40.z = (a.z + b.z) / 2.0f;
     } else {
         func_08865F24(e, &a, 6);
-        o->unk40.x = a.x;
-        o->unk40.y = a.y;
-        o->unk40.z = a.z;
+        this->unk40.x = a.x;
+        this->unk40.y = a.y;
+        this->unk40.z = a.z;
     }
-    o->unk90[0] = e->unk1F0;
-    o->unk90[1] = e->unk1F4;
-    o->unk90[2] = e->unk1F8;
+    this->unk90[0] = e->unk1F0;
+    this->unk90[1] = e->unk1F4;
+    this->unk90[2] = e->unk1F8;
 }

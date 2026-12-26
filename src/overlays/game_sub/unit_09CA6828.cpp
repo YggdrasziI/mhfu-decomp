@@ -12,6 +12,7 @@
  * the slot).
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
 #pragma opt_rebuildconditionals off
 
@@ -31,10 +32,10 @@ static inline bool is_clear(Unk09D19760_19030_0 *o) {
     return !is_flag2(o);
 }
 
-extern "C" s32 func_09CA6828_game_sub(Unk09D19760_19030_0 *o)
+s32 Unk089BDFD0::func_09CA6828_game_sub()
 {
-    if (is_clear(o) != 0) {
-        if (((Owner *)o->unkC)->b1D7 == 3) {
+    if (is_clear(this) != 0) {
+        if (((Owner *)this->unkC)->b1D7 == 3) {
             return 0;
         }
         return 1;

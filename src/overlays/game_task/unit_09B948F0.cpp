@@ -69,7 +69,6 @@ extern void func_08884C9C(Unk08A62D8C *, f32);
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern s8 func_088DE060(Unk09A4F0D0 *, s32);
 extern s32 func_09ACB3E0_game_task(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern s32 func_09B943B0_game_task(Unk089BD83C *);
 extern f32 func_09B97AB0_game_task(f32);
 extern f32 func_09B97AD8_game_task(f32, f32);
 extern void func_09B99608_game_task(Unk089BD83C *, s32, Vec *);
@@ -361,7 +360,7 @@ void Unk089BD83C::func_09B948F0_game_task() {
         break;
     case 0xF:
     case 0x10:
-        if ((u8)func_09B943B0_game_task(this) == 1) {
+        if ((u8)this->func_09B943B0_game_task() == 1) {
             END_PM2();
         }
         return;

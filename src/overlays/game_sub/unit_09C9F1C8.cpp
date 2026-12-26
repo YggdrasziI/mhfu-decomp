@@ -55,7 +55,6 @@ extern s32 func_08866284(UnkObj_A *);
 extern void func_08852200(Unk089CC438 *arg0, f32 x, char *k, Vec *out);
 extern void func_088522CC(Unk089CC438 *arg0, char *p, s32 t, u32 *out);
 extern void func_09ACB3E0(UnkObj_A *, s32, s32, s32, s32, Vec *, s32);
-extern s32 func_09CA6828_game_sub(Unk09D19760_19030_0 *);
 
 void Unk089BDFD0::func_09C9F1C8_game_sub() {
     Unk089BDFD0_60_2 *e;
@@ -84,7 +83,7 @@ void Unk089BDFD0::func_09C9F1C8_game_sub() {
         first = e;
         switch (this->unk29) {
         case 0:
-            if (!((u8)func_09CA6828_game_sub(this) != 0 &&
+            if (!((u8)this->func_09CA6828_game_sub() != 0 &&
                   ((id = (this->unkC)->unk324) == 0x417 || id == 0x41A) && this->unk38 < 300)) {
                 this->unk462 = 0;
                 vec_copy(&e->unk40[0], &e->unk20);
@@ -140,7 +139,7 @@ void Unk089BDFD0::func_09C9F1C8_game_sub() {
             case 2:
                 if (++e->unk4 == 0) {
                     if (this->unk2B != 0xFF) {
-                        if ((u8)func_09CA6828_game_sub(this) == 1) {
+                        if ((u8)this->func_09CA6828_game_sub() == 1) {
                             func_08865F24(this->unkC, &e->unk20, 0x25);
                         } else {
                             this->unk2B = 0xFF;

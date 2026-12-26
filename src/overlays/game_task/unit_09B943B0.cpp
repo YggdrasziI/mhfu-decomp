@@ -5,7 +5,9 @@
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
+#include "unk_lists.h"
 
+extern "C" {
 /* Update of a trail of parts (0xA0 bytes each, from +0xE0): follows a node of
  * the owner (+0x10) while it lives, then fades the parts out. Returns 1 once
  * the fade of kinds 15 and 16 is over. */
@@ -108,10 +110,10 @@ static inline u8 alive(UnkObj_A *p) {
     return (p->unk4 & 1) != 0;
 }
 
-s32 func_09B943B0_game_task(Unk09C18FD0_502C *self) {
+s32 Unk089BD83C::func_09B943B0_game_task() {
     Part *p;
-    UnkObj_A *owner = ((UnkObj_A *)self->unk10);
-    Sub *sub = (Sub *)((char *)self + 0xE0);
+    UnkObj_A *owner = ((UnkObj_A *)this->unk10);
+    Sub *sub = (Sub *)((char *)this + 0xE0);
     s16 n;
     s16 sk;
     s16 ck;
@@ -123,35 +125,35 @@ s32 func_09B943B0_game_task(Unk09C18FD0_502C *self) {
     s32 step;
 
     p = sub->part;
-    n = D_09C0A8A8_game_task[self->unkD];
-    sk = D_09C0A8F8_game_task[self->unkD];
-    ck = D_09C0A920_game_task[self->unkD];
+    n = D_09C0A8A8_game_task[this->unkD];
+    sk = D_09C0A8F8_game_task[this->unkD];
+    ck = D_09C0A920_game_task[this->unkD];
     moved = 0;
-    switch (self->unk8A) {
+    switch (this->unk8A) {
     case 0:
-        if (alive(owner) == 0 || owner->unk1D4 == 3 || (owner->unk324 != 0x417 && owner->unk324 != 0x41A) || self->unkC2 >= 300) {
+        if (alive(owner) == 0 || owner->unk1D4 == 3 || (owner->unk324 != 0x417 && owner->unk324 != 0x41A) || this->unkC2 >= 300) {
             sub->count = 0;
             vec_copy(&sub->part[0].v60, &sub->part[0].pos);
-            self->unk8A++;
-            self->unk14 = 0;
+            this->unk8A++;
+            this->unk14 = 0;
         } else {
             m = func_08865F68((UnkObj_A *)owner, 0x25);
-            v.x = D_09C0AAC8_game_task[self->unkD].x;
-            v.y = D_09C0AACC_game_task[self->unkD].x;
-            v.z = D_09C0AAD0_game_task[self->unkD].x;
+            v.x = D_09C0AAC8_game_task[this->unkD].x;
+            v.y = D_09C0AACC_game_task[this->unkD].x;
+            v.z = D_09C0AAD0_game_task[this->unkD].x;
             vec_xform(&v, m, &v);
-            self->unk50.x = m->r[3].x;
-            self->unk50.y = m->r[3].y;
-            self->unk50.z = m->r[3].z;
-            vec_add(&self->unk50, &v);
+            this->unk50.x = m->r[3].x;
+            this->unk50.y = m->r[3].y;
+            this->unk50.z = m->r[3].z;
+            vec_add(&this->unk50, &v);
         }
         break;
     case 1:
-        if (self->unkD == 15) {
+        if (this->unkD == 15) {
             if (++sub->count >= 0x26) {
                 return 1;
             }
-        } else if (self->unkD == 16) {
+        } else if (this->unkD == 16) {
             if (++sub->count >= 0x2E) {
                 return 1;
             }
@@ -160,20 +162,20 @@ s32 func_09B943B0_game_task(Unk09C18FD0_502C *self) {
     }
     for (i = 0; i < n; i++, p++) {
         p->life++;
-        switch (self->unk8A) {
+        switch (this->unk8A) {
         case 0:
-            func_09B9AE38_game_task(self, p, prev, m, &sub->part[0].v80, 1);
+            func_09B9AE38_game_task(this, p, prev, m, &sub->part[0].v80, 1);
             prev = p;
             step = p->step;
             p->ang += step;
-            vec_copy(&p->pos, &self->unk40);
+            vec_copy(&p->pos, &this->unk40);
             moved = 1;
             break;
         case 1:
         default:
             p->time++;
             if (p->time == 0) {
-                func_09B9B200_game_task(self, p);
+                func_09B9B200_game_task(this, p);
             }
             if (p->time > 29) {
                 continue;
@@ -212,9 +214,11 @@ s32 func_09B943B0_game_task(Unk09C18FD0_502C *self) {
         }
     }
     if (moved != 0) {
-        if (self->unkC2 % 10 == 0) {
-            func_09ACB3E0_game_task((UnkObj_A *)owner, 0x42, D_089AA1C8[owner->unk1E8], func_08866284((UnkObj_A *)owner), 0, &self->unk40, 3);
+        if (this->unkC2 % 10 == 0) {
+            func_09ACB3E0_game_task((UnkObj_A *)owner, 0x42, D_089AA1C8[owner->unk1E8], func_08866284((UnkObj_A *)owner), 0, &this->unk40, 3);
         }
     }
     return 0;
+}
+
 }

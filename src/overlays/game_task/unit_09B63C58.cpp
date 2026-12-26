@@ -12,13 +12,13 @@
  * initialises it with func_09B72E88_game_task. */
 
 typedef int s32;
+typedef float f32;
 typedef unsigned char u8;
 
 extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" u8 func_08865BAC(UnkObj_A *);
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
-extern "C" void func_09B72E88_game_task(Unk09C18FD0_502C *, UnkObj_A *, void *, u8);
 
 static inline Unk089BD3E4 *make(char *mem) {
     Unk089BD3E4 *p;
@@ -27,7 +27,7 @@ static inline Unk089BD3E4 *make(char *mem) {
     return p;
 }
 
-extern "C" void func_09B63C58_game_task(Unk09C18FD0 *arg0, UnkObj_A *ent, void *arg2, s32 arg3) {
+extern "C" void func_09B63C58_game_task(Unk09C18FD0 *arg0, UnkObj_A *ent, f32 *arg2, s32 arg3) {
     char *mem;
     Unk089BD3E4 *p;
 
@@ -35,7 +35,7 @@ extern "C" void func_09B63C58_game_task(Unk09C18FD0 *arg0, UnkObj_A *ent, void *
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xE0, 0x10);
         p = mem != 0 ? make(mem) : 0;
         if (p != 0) {
-            func_09B72E88_game_task(p, ent, arg2, arg3);
+            p->func_09B72E88_game_task(ent, arg2, arg3);
         }
     }
 }

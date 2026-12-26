@@ -3,6 +3,7 @@
  */
 #include "unk_nodes.h"
 #include "unk_objects.h"
+#include "unk_lists.h"
 
 typedef int s32;
 typedef short s16;
@@ -36,7 +37,6 @@ typedef struct Sub {    /* at +0xE0 of the object */
 extern "C" {
 extern Unk09C18FD0 *D_09C18FD0_game_task;
 extern void func_08865F24(UnkObj_A *, Vec *, s16);
-void func_09B90380_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, u8 arg2, u8 arg3);
 }
 
 static inline void vec_copy(Vec *dst, Vec *src) {
@@ -64,32 +64,32 @@ static inline void link(Unk09C18FD0_502C *p) {
     g->unk5034 += 1;
 }
 
-void func_09B90380_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, u8 arg2, u8 arg3) {
+void Unk089BD7F8::func_09B90380_game_task(UnkObj_A *o, u8 arg2, u8 arg3) {
     Vec v;
     Sub *s;
 
-    p->unkC = 0x1C;
-    p->unkD = arg2;
-    p->unk15 = o->unk1E6;
-    p->unkF = 0;
-    p->unkC2 = 0;
-    p->unk10 = o;
-    p->unk18 = o->unk29A;
-    p->unk90[1] = 0;
-    p->unk90[2] = 0xF000;
-    func_08865F24((UnkObj_A *)((char *)p->unk10), &v, 0x12);
-    p->unk40.x = v.x;
-    p->unk40.y = v.y;
-    p->unk40.z = v.z;
-    p->unkA0.x = 0.0f;
-    p->unkA0.y = 0.0f;
-    p->unkA0.z = 0.0f;
-    s = (Sub *)((char *)p + 0xE0);
+    this->unkC = 0x1C;
+    this->unkD = arg2;
+    this->unk15 = o->unk1E6;
+    this->unkF = 0;
+    this->unkC2 = 0;
+    this->unk10 = o;
+    this->unk18 = o->unk29A;
+    this->unk90[1] = 0;
+    this->unk90[2] = 0xF000;
+    func_08865F24((UnkObj_A *)((char *)this->unk10), &v, 0x12);
+    this->unk40.x = v.x;
+    this->unk40.y = v.y;
+    this->unk40.z = v.z;
+    this->unkA0.x = 0.0f;
+    this->unkA0.y = 0.0f;
+    this->unkA0.z = 0.0f;
+    s = (Sub *)((char *)this + 0xE0);
     s->h30 = o->unk1F4;
-    s->f0 = v.y - p->unk10->unk200.y;
+    s->f0 = v.y - this->unk10->unk200.y;
     s->b38 = 0x16;
     s->f10 = 0.0f;
-    switch (p->unkD) {
+    switch (this->unkD) {
     default:
         *(s32 *)&s->f14 = 0;
         break;
@@ -107,7 +107,7 @@ void func_09B90380_game_task(Unk09C18FD0_502C *p, UnkObj_A *o, u8 arg2, u8 arg3)
     s->b4B = arg3;
     s->b4C = 0;
     s->b4A = 0xF;
-    vec_copy(&s->v20, &p->unk10->unk200);
+    vec_copy(&s->v20, &this->unk10->unk200);
     s->b4D = 1;
-    link(p);
+    link(this);
 }

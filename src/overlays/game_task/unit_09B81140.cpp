@@ -2,7 +2,9 @@
  * Bounds (hypothesis): one function, func_09B81140_game_task.
  */
 #include "unk_nodes.h"
+#include "unk_lists.h"
 
+extern "C" {
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -10,7 +12,6 @@ typedef unsigned short u16;
 typedef float f32;
 
 extern Unk09C18FD0 *D_09C18FD0_game_task;
-extern void func_09B81258_game_task(Unk09C18FD0_502C *);
 
 static inline void link(Unk09C18FD0_502C *p) {
     Unk09C18FD0 *g;
@@ -30,9 +31,9 @@ static inline void link(Unk09C18FD0_502C *p) {
     g->unk5034 += 1;
 }
 
-void func_09B81140_game_task(Unk09C18FD0_502C *o) {
-    o->unkC = 9;
-    switch (o->unkD) {
+void Unk089BD46C::func_09B81140_game_task() {
+    this->unkC = 9;
+    switch (this->unkD) {
     case 0:
     case 2:
     case 7:
@@ -46,9 +47,11 @@ void func_09B81140_game_task(Unk09C18FD0_502C *o) {
     case 0x29:
     case 0x37:
     case 0x38:
-        func_09B81258_game_task(o);
+        this->func_09B81258_game_task();
         break;
     }
-    o->unk8A = 0;
-    link(o);
+    this->unk8A = 0;
+    link(this);
+}
+
 }

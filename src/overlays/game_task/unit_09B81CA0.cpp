@@ -11,7 +11,6 @@ typedef void (Unk09C18FD0_502C::*PMF)();
 
 extern "C" {
 
-extern void func_09B81258_game_task(Unk09C18FD0_502C *);
 
 static inline void set_pm(Unk09C18FD0_502C *o, PMF pm) {
     if (pm) {
@@ -23,7 +22,7 @@ void Unk089BD46C::func_09B81CA0_game_task() {
     s16 limit;
 
     if ((this->unkD == 1 || this->unkD == 4 || this->unkD == 0x12 || this->unkD == 0x18 || this->unkD == 0x2A || this->unkD == 0x2D) && this->unk1D <= 0) {
-        func_09B81258_game_task(this);
+        this->func_09B81258_game_task();
         this->unk1D = 0;
         set_pm(this, &Unk09C18FD0_502C::vfunc_28);
         return;

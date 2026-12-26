@@ -10,7 +10,7 @@
 /* func_09B63140_game_task: if func_08865BAC accepts arg1, allocates 0xE0
  * bytes (func_08859B44 on D_09C18FD0_game_task + 0x5000), clears them,
  * passes them through func_09B67158_game_task and func_09B699D8_game_task,
- * then func_09B69A70_game_task(obj, arg1, arg2); returns the object or 0.
+ * then obj->func_09B69A70_game_task(arg1, arg2); returns the object or 0.
  * The allocate-and-construct step is a static inline helper (make).
  */
 typedef int s32;
@@ -20,7 +20,6 @@ extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" u8 func_08865BAC(UnkObj_A *);
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void *memset(void *, s32, unsigned int);
-extern "C" void func_09B69A70_game_task(Unk09C18FD0_502C *, UnkObj_A *, s32);
 
 static inline Unk089BD318 *make(char *mem) {
     Unk089BD318 *p;
@@ -38,7 +37,7 @@ extern "C" char *func_09B63140_game_task(Unk09C18FD0 *self, UnkObj_A *ent, s32 a
         mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xE0, 0x10);
         r = mem != 0 ? make(mem) : 0;
         if (r != 0) {
-            func_09B69A70_game_task(r, ent, arg);
+            r->func_09B69A70_game_task(ent, arg);
         }
     }
     return (char *)r;

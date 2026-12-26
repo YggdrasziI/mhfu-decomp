@@ -216,7 +216,6 @@ extern void func_09C34320_game_sub(Unk09D19760 *unused, Col *out);
 extern void func_09C9BC10_game_sub(Vec *a, Vec *b, s32 c, f32 f, s32 d);
 extern void func_09C9BD10_game_sub(Vec *pos, s32 a, s32 b, f32 f, u8 c);
 extern s32 func_09CA5608_game_sub(Unk089BDFD0 *);
-extern s32 func_09CA6828_game_sub(Unk089BDFD0 *);
 
 void Unk089BDFD0::func_09C9F6D8_game_sub() {
     f32 alpha;
@@ -260,7 +259,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
             switch (this->unk29) {
             case 0:
                 if (this->unk2B != 0xFF) {
-                    if (!(u8)func_09CA6828_game_sub(this)) {
+                    if (!(u8)this->func_09CA6828_game_sub()) {
                         this->unk2B = 0xFF;
                     } else {
                         m = func_08865F68(this->unkC, 0x25);
@@ -278,7 +277,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
                 break;
             case 1:
                 if (this->unk2B != 0xFF) {
-                    if (!(u8)func_09CA6828_game_sub(this)) {
+                    if (!(u8)this->func_09CA6828_game_sub()) {
                         this->unk2B = 0xFF;
                     } else {
                         m = func_08865F68(this->unkC, 0x25);
@@ -319,7 +318,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
             break;
         case 7:
         case 0xD:
-            if (!(u8)func_09CA6828_game_sub(this)) {
+            if (!(u8)this->func_09CA6828_game_sub()) {
                 this->unk48 &= ~0x10;
                 set_pm0(this);
                 return;
@@ -331,7 +330,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
             }
             break;
         case 0xC:
-            if (!(u8)func_09CA6828_game_sub(this)) {
+            if (!(u8)this->func_09CA6828_game_sub()) {
                 this->unk48 &= ~0x10;
                 set_pm1(this);
                 return;
@@ -403,7 +402,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
             }
             break;
         case 0x18:
-            if (!(u8)func_09CA6828_game_sub(this)) {
+            if (!(u8)this->func_09CA6828_game_sub()) {
                 this->unk48 &= ~0x10;
                 set_pm3(this);
                 return;
@@ -412,7 +411,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
             this->unk10.y -= 100.0f;
             break;
         case 0x19:
-            if (!(u8)func_09CA6828_game_sub(this)) {
+            if (!(u8)this->func_09CA6828_game_sub()) {
                 this->unk48 &= ~0x10;
                 set_pm4(this);
                 return;
@@ -425,7 +424,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
             this->func_09CA6018_game_sub();
             break;
         case 0x1D:
-            if (!(u8)func_09CA6828_game_sub(this)) {
+            if (!(u8)this->func_09CA6828_game_sub()) {
                 this->unk48 &= ~0x10;
                 set_pm6(this);
                 return;
@@ -484,7 +483,7 @@ void Unk089BDFD0::func_09C9F6D8_game_sub() {
             vec_add(&v, &p, &this->unk10);
             break;
         case 0x28:
-            if (!(u8)func_09CA6828_game_sub(this)) {
+            if (!(u8)this->func_09CA6828_game_sub()) {
                 this->unk48 &= ~0x10;
                 set_pm7(this);
                 return;

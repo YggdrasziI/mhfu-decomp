@@ -13,11 +13,11 @@
  * argument is unused. */
 
 typedef int s32;
+typedef float f32;
 
 extern "C" Unk09C18FD0 *D_09C18FD0_game_task;
 extern "C" char *func_08859B44(void *, s32, s32);
 extern "C" void memset(void *, s32, s32);
-extern "C" void func_09B9BE38_game_task(Unk09C18FD0_502C *, void *, s32, s32);
 
 static inline Unk089BD908 *make(char *mem) {
     Unk089BD908 *p;
@@ -26,13 +26,13 @@ static inline Unk089BD908 *make(char *mem) {
     return p;
 }
 
-extern "C" void func_09B65DE0_game_task(Unk09C18FD0 *arg0, void *arg1, s32 arg2, s32 arg3) {
+extern "C" void func_09B65DE0_game_task(Unk09C18FD0 *arg0, f32 *arg1, s32 arg2, s32 arg3) {
     char *mem;
     Unk089BD908 *p;
 
     mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xE0, 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
-        func_09B9BE38_game_task(p, arg1, arg2, arg3);
+        p->func_09B9BE38_game_task(arg1, arg2, arg3);
     }
 }

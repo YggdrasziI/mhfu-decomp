@@ -60,12 +60,12 @@ static inline void init(Unk089BD46C *p, Unk09C18FD0_502C *o, s32 kind) {
     link(p);
 }
 
-extern "C" void func_09B81258_game_task(Unk09C18FD0_502C *o) {
+void Unk089BD46C::func_09B81258_game_task() {
     s32 kind;
     char *mem;
     Unk089BD46C *p;
 
-    switch (o->unkD) {
+    switch (this->unkD) {
     case 0:
     case 7:
     case 8:
@@ -102,6 +102,6 @@ extern "C" void func_09B81258_game_task(Unk09C18FD0_502C *o) {
     mem = func_08859B44(&D_09C18FD0_game_task->unk5000, 0xE0, 0x10);
     p = mem != 0 ? make(mem) : 0;
     if (p != 0) {
-        init(p, o, kind);
+        init(p, this, kind);
     }
 }
