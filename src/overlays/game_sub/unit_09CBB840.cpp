@@ -27,7 +27,8 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 }
 
-void Unk089BE210::func_09CBB840_game_sub() {
+/* func_09CBB840_game_sub */
+void Unk089BE210::vfunc_18() {
     Unk089BE210_34 *p;
 
     switch (this->unk56) {

@@ -20,7 +20,8 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-void Unk089BE290::func_09CBDA08_game_sub() {
+/* func_09CBDA08_game_sub */
+void Unk089BE290::vfunc_14() {
     this->unk38 = 0;
     *(s32 *)&this->unk50 = 0x3ECCCCCD; /* 0.4f */
     PMF pm = &Unk089BACBC::vfunc_18;

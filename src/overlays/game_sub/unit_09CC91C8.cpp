@@ -45,7 +45,8 @@ static inline void mtx_identity(Mtx *dst) {
 
 }
 
-void Unk089BE530::func_09CC91C8_game_sub() {
+/* func_09CC91C8_game_sub */
+void Unk089BE530::vfunc_0C() {
     Mtx m;
     u8 alpha;
     s16 frame;

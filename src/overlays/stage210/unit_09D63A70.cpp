@@ -27,7 +27,8 @@ extern F2 D_09D64E60_stage210;
 extern f32 D_09D64E68_stage210;
 extern s32 __ptmf_test(f32 *);
 
-void Unk089C90FC::func_09D63A70_stage210() {
+/* func_09D63A70_stage210 */
+void Unk089C90FC::vfunc_14() {
     F3 sp14;
 
     this->unk38 = 0;

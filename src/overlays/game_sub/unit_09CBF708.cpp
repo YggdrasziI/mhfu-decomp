@@ -54,7 +54,8 @@ static inline void rot_yp(Vec *v, f32 a) {
     }
 }
 
-void Unk089BE2F0::func_09CBF708_game_sub() {
+/* func_09CBF708_game_sub */
+void Unk089BE2F0::vfunc_18() {
     Vec v;
     u16 d;
 

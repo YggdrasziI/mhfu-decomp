@@ -81,7 +81,8 @@ extern const f32 D_09CF8FD0_game_sub;
 
 }
 
-void Unk089BE510::func_09CC8490_game_sub() {
+/* func_09CC8490_game_sub */
+void Unk089BE510::vfunc_0C() {
     float m[16] __attribute__((aligned(16)));
     f32 s;
     f32 x, y, z;

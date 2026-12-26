@@ -57,7 +57,8 @@ static inline void vec_scale(Vec *v, f32 s) {
 
 }
 
-void Unk089BE250::func_09CBC4B0_game_sub() {
+/* func_09CBC4B0_game_sub */
+void Unk089BE250::vfunc_18() {
     Vec d;
 
     this->unk44 = (this->unk44 + 1) % this->unk34;

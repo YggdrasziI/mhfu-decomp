@@ -114,7 +114,8 @@ static inline void set_pm(Unk089BE670 *o) {
 
 #define ANG(x) (6.2831855f * (360.0f * (f32)(u32)(x) / 65536.0f / 360.0f))
 
-void Unk089BE670::func_09CCE3B8_game_sub() {
+/* func_09CCE3B8_game_sub */
+void Unk089BE670::vfunc_18() {
     Vec t;
     Mtx m;
 

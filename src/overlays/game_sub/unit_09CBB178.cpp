@@ -100,7 +100,8 @@ static inline void vec_scale(Vec *v, f32 s) {
 
 }
 
-void Unk089BE1F0::func_09CBB178_game_sub() {
+/* func_09CBB178_game_sub */
+void Unk089BE1F0::vfunc_18() {
     Vec v;
     Vec d;
     char *p;

@@ -4,18 +4,21 @@
  * Names are hypotheses read from the code.
  */
 
+#include "unk_effects.h"
+
+#pragma exceptions off
+
 typedef int s32;
 typedef unsigned char u8;
 
-extern void func_09B01680_lobby_task(char *);
-
-void func_09B01638_lobby_task(char *o) {
-    switch (*(u8 *)(o + 0x34)) {
+/* func_09B01638_lobby_task */
+void Unk089BB28C::vfunc_18() {
+    switch (this->unk34) {
     case 0:
-        func_09B01680_lobby_task(o);
+        this->func_09B01680_lobby_task();
         break;
     default:
-        *(s32 *)(o + 4) &= ~1;
+        this->unk4 &= ~1;
         break;
     }
 }

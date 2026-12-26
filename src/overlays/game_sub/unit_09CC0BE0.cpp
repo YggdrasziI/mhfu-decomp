@@ -83,7 +83,8 @@ static inline void mtx_mul(Mtx *dst, Mtx *a, Mtx *b) {
 
 }
 
-void Unk089BE370::func_09CC0BE0_game_sub() {
+/* func_09CC0BE0_game_sub */
+void Unk089BE370::vfunc_0C() {
     Mtx m;
     Mtx proj;
     Mtx s;

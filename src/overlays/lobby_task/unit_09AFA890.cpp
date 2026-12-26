@@ -120,7 +120,8 @@ static inline void mtx_trans(Mtx *d, f32 x, f32 y, f32 z) {
 
 }
 
-void Unk089BB1CC::func_09AFA890_lobby_task() {
+/* func_09AFA890_lobby_task */
+void Unk089BB1CC::vfunc_0C() {
     Mtx m;
 
     mtx_copy(&m, &this->unkA0);

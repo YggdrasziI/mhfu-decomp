@@ -168,7 +168,8 @@ static inline void mrot_z(Mtx *dst, f32 ang) {
 
 #define ANG(x) (6.2831855f * (360.0f * (x) / 65536.0f / 360.0f))
 
-void Unk089BE470::func_09CC5CF0_game_sub() {
+/* func_09CC5CF0_game_sub */
+void Unk089BE470::vfunc_18() {
     Vec t;
 
     this->unk3C = (f32)(s32)(0.95f * this->unk3C);

@@ -49,7 +49,8 @@ static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
 
 }
 
-void Unk089BB20C::func_09AFC4D8_lobby_task() {
+/* func_09AFC4D8_lobby_task */
+void Unk089BB20C::vfunc_0C() {
     Mtx m;
 
     *D_089CC000 = 0xDBFF0006;

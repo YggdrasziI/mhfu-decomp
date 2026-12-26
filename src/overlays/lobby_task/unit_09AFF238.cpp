@@ -47,7 +47,8 @@ template <class T> static inline void set_pm(T *o) {
 #define ANG(x) (6.2831855f * (360.0f * (f32)(x) / 65536.0f / 360.0f))
 
 extern "C" {
-void Unk089BB26C::func_09AFF238_lobby_task() {
+/* func_09AFF238_lobby_task */
+void Unk089BB26C::vfunc_14() {
     *(s16 *)&this->unk5E = 0;
     *(s16 *)&this->unk5C = -1;
     this->unk5B = 0xFF;

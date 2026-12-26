@@ -52,7 +52,8 @@ static inline void set_pm(Unk089BE2F0 *o) {
     }
 }
 
-void Unk089BE2F0::func_09CBF450_game_sub() {
+/* func_09CBF450_game_sub */
+void Unk089BE2F0::vfunc_14() {
     char *p;
     f32 r;
 

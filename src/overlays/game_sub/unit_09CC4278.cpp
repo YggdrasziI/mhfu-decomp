@@ -253,7 +253,8 @@ static inline void rot_y_mul33(Mtx *dst, Mtx *src, u16 a) {
 
 }
 
-void Unk089BE430::func_09CC4278_game_sub() {
+/* func_09CC4278_game_sub */
+void Unk089BE430::vfunc_0C() {
     f32 fa;
     f32 fb;
     f32 fc;

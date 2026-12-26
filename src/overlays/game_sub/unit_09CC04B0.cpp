@@ -5,5 +5,6 @@
 
 #include "unk_effects.h"
 
-void Unk089BE350::func_09CC04B0_game_sub() {
+/* func_09CC04B0_game_sub */
+void Unk089BE350::vfunc_0C() {
 }

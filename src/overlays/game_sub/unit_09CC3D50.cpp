@@ -120,7 +120,8 @@ static inline void rot_xyz(Mtx *m, f32 x, f32 y, f32 z) {
 
 }
 
-void Unk089BE410::func_09CC3D50_game_sub() {
+/* func_09CC3D50_game_sub */
+void Unk089BE410::vfunc_0C() {
     Mtx m;
     f32 fa;
     f32 x;

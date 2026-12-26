@@ -6,6 +6,9 @@
 #include "unk_village.h"
 #include "unk_ground.h"
 #include "unk_main.h"
+#include "unk_effects.h"
+
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef unsigned char u8;
@@ -23,33 +26,7 @@ typedef struct F3 {
     f32 a, b, c;
 } F3;
 
-typedef struct Obj {
-    void *vt;
-    s32 flags;
-    s32 w8;
-    s32 wC;
-    char pad10[0xC];
-    F3 pm; /* 0x1C */
-    s32 kind; /* 0x28 */
-    char *model;
-    char *anim;
-    u8 type; /* 0x34 */
-    u8 step;
-    u8 alpha;
-    char pad37;
-    s16 timer; /* 0x38 */
-    s16 id;
-    f32 speed; /* 0x3C */
-    f32 angle; /* 0x40 */
-    f32 scale; /* 0x44 */
-    f32 jump; /* 0x48 */
-    void *param; /* 0x4C */
-    Vec pos; /* 0x50 */
-    Vec base; /* 0x60 */
-    Vec size; /* 0x70 */
-    Vec rot; /* 0x80 */
-    Vec spin; /* 0x90 */
-} Obj;
+extern "C" {
 
 extern Unk08A631A0 *D_08A631A0;
 extern Unk09CFBBF0 *D_09CFBBF0;
@@ -120,58 +97,60 @@ static inline u8 has_bit(s32 n, s32 mask) {
     return ((1 << n) & mask) != 0;
 }
 
-void func_09B01680_lobby_task(Obj *o) {
+}
+
+void Unk089BB28C::func_09B01680_lobby_task() {
     Vec move;
     f32 ground;
     f32 k;
 
     if (!has_bit(func_09C2AB58(D_09CFBBF0), 2) && D_09CFBBF0->unk5 != 5) {
-        o->flags &= ~1;
+        this->unk4 &= ~1;
         return;
     }
-    switch (o->step) {
+    switch (this->unk35) {
     case 0:
-        vec_add(&o->spin, &o->rot, &o->rot);
-        vec_set(&move, 0.0f, 0.0f, o->speed, 0.0f);
-        vec_rot_y(&move, o->angle);
-        vec_add(&move, &o->pos, &o->pos);
-        o->pos.y = (f32)o->timer * (o->jump * o->jump) + (o->base.y - (f32)(o->timer * o->timer));
-        ground = func_09C3DA00(D_09D1A060, &o->pos);
-        if (o->pos.y < ground) {
-            o->jump = 0.0f;
-            if (o->base.y < 10.0f + ground) {
-                o->pos.y = ground;
-                o->timer = 0;
-                o->step++;
+        vec_add(&this->unk90, &this->unk80, &this->unk80);
+        vec_set(&move, 0.0f, 0.0f, this->unk3C, 0.0f);
+        vec_rot_y(&move, this->unk40);
+        vec_add(&move, &this->unk50, &this->unk50);
+        this->unk50.y = (f32)this->unk38 * (this->unk48 * this->unk48) + (this->unk60.y - (f32)(this->unk38 * this->unk38));
+        ground = func_09C3DA00(D_09D1A060, &this->unk50);
+        if (this->unk50.y < ground) {
+            this->unk48 = 0.0f;
+            if (this->unk60.y < 10.0f + ground) {
+                this->unk50.y = ground;
+                this->unk38 = 0;
+                this->unk35++;
             } else {
-                if (o->kind & 0x10000) {
+                if (this->unk28 & 0x10000) {
                     k = 0.35f;
                 } else {
                     k = 0.25f + 0.01f * (f32)(RND() % 25);
-                    o->speed = 3.0f + 0.1f * (f32)(RND() % 40);
-                    o->angle += ANG((RND() % 0x2000 - 0x1000) & 0xFFFF);
+                    this->unk3C = 3.0f + 0.1f * (f32)(RND() % 40);
+                    this->unk40 += ANG((RND() % 0x2000 - 0x1000) & 0xFFFF);
                 }
-                o->base.y = ground + k * (o->base.y - ground);
-                o->timer = -sqrt_vfpu(o->base.y);
+                this->unk60.y = ground + k * (this->unk60.y - ground);
+                this->unk38 = -sqrt_vfpu(this->unk60.y);
             }
         }
         break;
     case 1:
-        if (o->timer > 30) {
-            o->timer = 0;
-            o->step++;
+        if (this->unk38 > 30) {
+            this->unk38 = 0;
+            this->unk35++;
         }
         break;
     case 2:
-        o->alpha = (u32)(255.0f - 4.25f * (f32)o->timer);
-        if (o->timer > 60) {
-            o->flags &= ~1;
+        this->unk36 = (u32)(255.0f - 4.25f * (f32)this->unk38);
+        if (this->unk38 > 60) {
+            this->unk4 &= ~1;
             return;
         }
         break;
     default:
-        o->flags &= ~1;
+        this->unk4 &= ~1;
         return;
     }
-    o->timer++;
+    this->unk38++;
 }

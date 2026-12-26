@@ -29,7 +29,8 @@ static inline void vec_zero(Vec *dst) {
 
 extern "C" {
 
-void Unk089BE650::func_09CCDA30_game_sub() {
+/* func_09CCDA30_game_sub */
+void Unk089BE650::vfunc_14() {
     PMF pm;
     vec_zero((Vec *)((char *)this + 0x40));
     *(u16 *)((char *)this + 0x38) = 0;

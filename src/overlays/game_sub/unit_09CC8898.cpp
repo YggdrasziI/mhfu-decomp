@@ -45,7 +45,8 @@ static inline void set_pm(Unk089BE510 *o)
     }
 }
 
-void Unk089BE510::func_09CC8898_game_sub() {
+/* func_09CC8898_game_sub */
+void Unk089BE510::vfunc_14() {
     s32 n;
 
     vec_copy(&this->unk40, &this->unk34->unk20);

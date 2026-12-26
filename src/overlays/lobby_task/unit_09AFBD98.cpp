@@ -100,7 +100,8 @@ static inline void mul33(Mtx *dst, Mtx *a, Mtx *b) {
 
 }
 
-void Unk089BB1EC::func_09AFBD98_lobby_task() {
+/* func_09AFBD98_lobby_task */
+void Unk089BB1EC::vfunc_0C() {
     f32 u;
     f32 v;
     Mtx m;

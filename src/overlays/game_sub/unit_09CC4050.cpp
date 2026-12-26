@@ -33,7 +33,8 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void Unk089BE410::func_09CC4050_game_sub() {
+/* func_09CC4050_game_sub */
+void Unk089BE410::vfunc_14() {
     vec_copy(&this->unk50, &this->unk34->unk10);
     this->unk40[0] = (func_088900C4(D_08A631A0, 1) & 0xF) - 8;
     this->unk40[1] = (func_088900C4(D_08A631A0, 1) & 0xF) - 8;

@@ -93,7 +93,8 @@ static inline f32 vsin(f32 a) {
     return r;
 }
 
-void Unk089BE4B0::func_09CC7080_game_sub() {
+/* func_09CC7080_game_sub */
+void Unk089BE4B0::vfunc_18() {
     Vec v;
 
     this->unk3E++;

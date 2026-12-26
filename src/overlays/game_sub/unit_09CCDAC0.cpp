@@ -58,7 +58,8 @@ static inline void vec_xform(Vec *src, char *m, Vec *dst) {
 
 }
 
-void Unk089BE650::func_09CCDAC0_game_sub() {
+/* func_09CCDAC0_game_sub */
+void Unk089BE650::vfunc_18() {
     u16 f;
 
     this->unk38++;

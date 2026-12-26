@@ -280,10 +280,10 @@ struct Unk089BACBC : public Unk089BAB34 {
     Unk089BACBC() { unk14 = 0; unk10 = 0; unk2C = 0; unk30 = 0; }
     /* func_088C351C */ virtual ~Unk089BACBC() {}
     static void *operator new(size_t, void *p) { return p; }
-    virtual void vfunc_0C(); /* 0 in the table, as 0x14 and 0x18 */
+    virtual void vfunc_0C() = 0; /* 0 in the table, as 0x14 and 0x18 */
     /* func_088C33E0 */ virtual void vfunc_10() {}
-    virtual void vfunc_14();
-    virtual void vfunc_18();
+    virtual void vfunc_14() = 0;
+    virtual void vfunc_18() = 0;
     /* func_088C3460 */ virtual void vfunc_1C() { if (unk1C) { (this->*unk1C)(); } }
 #else
 typedef struct Unk089BACBC {

@@ -52,7 +52,8 @@ static inline void mtx_trans(Mtx *m, f32 x, f32 y, f32 z) {
 
 }
 
-void Unk089BE210::func_09CBB510_game_sub() {
+/* func_09CBB510_game_sub */
+void Unk089BE210::vfunc_0C() {
     Mtx m;
     f32 fv;
     s16 a;

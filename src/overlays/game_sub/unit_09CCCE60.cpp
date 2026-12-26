@@ -60,7 +60,8 @@ static inline void rot_y(Mtx *m, float ang) {
 
 }
 
-void Unk089BE610::func_09CCCE60_game_sub() {
+/* func_09CCCE60_game_sub */
+void Unk089BE610::vfunc_0C() {
     Mtx m;
     f32 x, y, z;
 

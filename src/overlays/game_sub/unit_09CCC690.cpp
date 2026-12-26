@@ -72,7 +72,8 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void Unk089BE5F0::func_09CCC690_game_sub() {
+/* func_09CCC690_game_sub */
+void Unk089BE5F0::vfunc_18() {
     PMF pm;
     Vec v;
     f32 ang;

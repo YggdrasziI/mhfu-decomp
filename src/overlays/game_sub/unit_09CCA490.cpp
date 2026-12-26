@@ -11,7 +11,8 @@ typedef short s16;
 typedef int s32;
 typedef float f32;
 
-void Unk089BE570::func_09CCA490_game_sub() {
+/* func_09CCA490_game_sub */
+void Unk089BE570::vfunc_18() {
     if (++this->unk52 >= 20) {
         this->unk4 &= ~1;
         return;

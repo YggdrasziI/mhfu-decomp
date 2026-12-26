@@ -23,7 +23,8 @@ extern s32 func_088C6AC8(Unk09A4F060 *);
 
 }
 
-void Unk089BE2B0::func_09CBE670_game_sub() {
+/* func_09CBE670_game_sub */
+void Unk089BE2B0::vfunc_18() {
     s32 t;
     s32 v;
 

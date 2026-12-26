@@ -91,7 +91,8 @@ static inline f32 sin_vfpu(f32 x) {
 
 }
 
-void Unk089C90FC::func_09D63648_stage210() {
+/* func_09D63648_stage210 */
+void Unk089C90FC::vfunc_0C() {
     float m[16] __attribute__((aligned(16)));
     f32 x, y, z;
 

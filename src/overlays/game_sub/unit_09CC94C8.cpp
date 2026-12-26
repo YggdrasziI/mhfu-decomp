@@ -24,7 +24,8 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 u16 func_088900C4(Unk08A631A0 *, s32);
 
-void Unk089BE530::func_09CC94C8_game_sub() {
+/* func_09CC94C8_game_sub */
+void Unk089BE530::vfunc_14() {
     PMF pm;
     *(u16 *)((char *)this + 0x3A) = (func_088900C4(D_08A631A0, 1) & 0x1F) + 10;
     *(u16 *)((char *)this + 0x38) = 0;

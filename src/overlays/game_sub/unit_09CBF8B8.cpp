@@ -38,7 +38,8 @@ static inline void mtx_identity(Mtx *dst) {
 
 }
 
-void Unk089BE310::func_09CBF8B8_game_sub() {
+/* func_09CBF8B8_game_sub */
+void Unk089BE310::vfunc_0C() {
     f32 ax;
     f32 ay;
     f32 az;

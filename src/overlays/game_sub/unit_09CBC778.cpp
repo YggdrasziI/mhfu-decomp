@@ -92,7 +92,8 @@ static inline void rot_z(Mtx *m, float ang) {
 
 }
 
-void Unk089BE270::func_09CBC778_game_sub() {
+/* func_09CBC778_game_sub */
+void Unk089BE270::vfunc_0C() {
     u32 a;
     f32 fb;
     f32 ax;

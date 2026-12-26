@@ -29,7 +29,8 @@ extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 }
 
-void Unk089BE690::func_09CCE8E8_game_sub() {
+/* func_09CCE8E8_game_sub */
+void Unk089BE690::vfunc_0C() {
     f32 x, y, z;
 
     *D_089CC000 = 0xDBFF0006;

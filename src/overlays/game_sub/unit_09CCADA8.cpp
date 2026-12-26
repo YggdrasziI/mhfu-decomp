@@ -73,7 +73,8 @@ static inline void vec3_load(f32 *src, f32 *dst) {
 
 }
 
-void Unk089BE5B0::func_09CCADA8_game_sub() {
+/* func_09CCADA8_game_sub */
+void Unk089BE5B0::vfunc_0C() {
     Mtx m;
     Mtx proj;
     f32 fb;

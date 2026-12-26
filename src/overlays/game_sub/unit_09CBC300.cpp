@@ -59,7 +59,8 @@ static inline void set_pm(Unk089BE250 *o) {
     }
 }
 
-void Unk089BE250::func_09CBC300_game_sub() {
+/* func_09CBC300_game_sub */
+void Unk089BE250::vfunc_14() {
     Vec *p;
 
     this->unk44 = this->unk36;

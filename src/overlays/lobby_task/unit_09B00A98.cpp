@@ -40,7 +40,8 @@ extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 }
 
-void Unk089BB28C::func_09B00A98_lobby_task() {
+/* func_09B00A98_lobby_task */
+void Unk089BB28C::vfunc_0C() {
     Mtx m;
 
     *D_089CC000 = 0xDBFF0006;

@@ -64,7 +64,8 @@ static inline void set_next(char *o) {
     }
 }
 
-void Unk089BB1CC::func_09AFAAD8_lobby_task() {
+/* func_09AFAAD8_lobby_task */
+void Unk089BB1CC::vfunc_14() {
     this->unk38 = 0;
     this->unk3E = 0;
     this->unk3A = 0xFF;

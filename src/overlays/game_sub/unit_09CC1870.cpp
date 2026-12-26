@@ -35,7 +35,8 @@ static inline void vec_zero(Vec *dst) {
     }
 }
 
-void Unk089BE370::func_09CC1870_game_sub() {
+/* func_09CC1870_game_sub */
+void Unk089BE370::vfunc_14() {
     s32 r;
     s32 i;
     PMF pm;

@@ -21,7 +21,8 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-void Unk089BE1F0::func_09CBB0F8_game_sub() {
+/* func_09CBB0F8_game_sub */
+void Unk089BE1F0::vfunc_14() {
     this->unk38 = 0;
     this->unk3C = 0;
     this->vfunc_18();

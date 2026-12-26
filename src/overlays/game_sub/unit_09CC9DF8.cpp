@@ -27,7 +27,8 @@ extern s32 __ptmf_test(f32 *);
 
 }
 
-void Unk089BE550::func_09CC9DF8_game_sub() {
+/* func_09CC9DF8_game_sub */
+void Unk089BE550::vfunc_14() {
     F3 sp14;
 
     *(s16 *)((char *)this + 0x38) = 0x12C;

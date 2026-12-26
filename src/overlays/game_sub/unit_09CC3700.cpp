@@ -27,7 +27,8 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *arg0, s32 arg1);
 
-void Unk089BE3D0::func_09CC3700_game_sub() {
+/* func_09CC3700_game_sub */
+void Unk089BE3D0::vfunc_14() {
     this->unk38 = 0;
     this->unk3A = (func_088900C4(D_08A631A0, 1) & 0x7F) + 200;
     this->vfunc_18();

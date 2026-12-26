@@ -25,7 +25,8 @@ static inline void set_next(Unk089BB1EC *o) {
     }
 }
 
-void Unk089BB1EC::func_09AFC358_lobby_task() {
+/* func_09AFC358_lobby_task */
+void Unk089BB1EC::vfunc_18() {
     if ((this->unk34->unk0 & 1) && func_09C1C108(D_09CFB898) != 2) {
         set_next(this);
         return;

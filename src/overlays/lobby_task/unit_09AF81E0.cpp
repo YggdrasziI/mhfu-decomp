@@ -16,7 +16,8 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-void Unk089BB13C::func_09AF81E0_lobby_task() {
+/* func_09AF81E0_lobby_task */
+void Unk089BB13C::vfunc_14() {
     PMF pm;
 
     F(s16, this, 0x38) = 0;

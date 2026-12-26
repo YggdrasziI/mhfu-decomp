@@ -74,7 +74,8 @@ static inline void set_pm(Unk089BE610 *o) {
     }
 }
 
-void Unk089BE610::func_09CCD108_game_sub() {
+/* func_09CCD108_game_sub */
+void Unk089BE610::vfunc_18() {
     Mtx m;
     Vec v;
     Vec t;

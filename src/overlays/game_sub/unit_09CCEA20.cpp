@@ -53,7 +53,8 @@ static inline void set_pm(Unk089BE690 *o) {
     }
 }
 
-void Unk089BE690::func_09CCEA20_game_sub() {
+/* func_09CCEA20_game_sub */
+void Unk089BE690::vfunc_14() {
     this->unk38 = 0;
     this->unk39 = 0;
     this->unk3C = 0;

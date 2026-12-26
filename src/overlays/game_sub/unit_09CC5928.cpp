@@ -31,7 +31,8 @@ extern void func_0886171C(UnkObj_A_50 *, UnkObj_A_80 *, UnkObj_A_70 *, s32);
 
 }
 
-void Unk089BE470::func_09CC5928_game_sub() {
+/* func_09CC5928_game_sub */
+void Unk089BE470::vfunc_0C() {
     f32 fa;
     f32 ax;
     f32 ay;

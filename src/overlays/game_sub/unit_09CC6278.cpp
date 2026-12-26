@@ -102,7 +102,8 @@ static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
 
 }
 
-void Unk089BE490::func_09CC6278_game_sub() {
+/* func_09CC6278_game_sub */
+void Unk089BE490::vfunc_0C() {
     Mtx m;
     u32 c;
     s16 mode;

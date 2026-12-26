@@ -27,7 +27,8 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 
 }
 
-void Unk089BE4D0::func_09CC7AD8_game_sub() {
+/* func_09CC7AD8_game_sub */
+void Unk089BE4D0::vfunc_18() {
     if (this->unk34->unk0 & 1) {
         this->unk38 = (this->unk38 + 1) % 16;
     }

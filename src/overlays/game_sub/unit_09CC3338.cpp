@@ -55,7 +55,8 @@ static inline void vec_add(Vec *a, Vec *b, Vec *dst) {
 
 }
 
-void Unk089BE3B0::func_09CC3338_game_sub() {
+/* func_09CC3338_game_sub */
+void Unk089BE3B0::vfunc_18() {
     switch (this->unk38) {
     case 0:
         if (++this->unk3A < this->unk3C) {

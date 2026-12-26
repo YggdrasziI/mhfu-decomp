@@ -87,7 +87,8 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
 
 }
 
-void Unk089BB13C::func_09AF7EB0_lobby_task() {
+/* func_09AF7EB0_lobby_task */
+void Unk089BB13C::vfunc_0C() {
     Vec pos;
     Vec d;
     Mtx m;

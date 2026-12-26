@@ -47,7 +47,8 @@ static inline UnkObj_A *get_entry(Unk09C121B0 *base, s32 i) {
     return base->unk1220[i];
 }
 
-void Unk089BE450::func_09CC4FB8_game_sub() {
+/* func_09CC4FB8_game_sub */
+void Unk089BE450::vfunc_14() {
     char *o = (char *)this;
     s32 i;
     UnkObj_A *e;

@@ -23,7 +23,8 @@ extern void func_09AFBA48_lobby_task(Unk089BB1CC *);
 
 }
 
-void Unk089BB1CC::func_09AFB310_lobby_task() {
+/* func_09AFB310_lobby_task */
+void Unk089BB1CC::vfunc_18() {
     if (func_09C1C108(D_09CFB898) != 2) {
         this->unk4 &= ~1;
         return;

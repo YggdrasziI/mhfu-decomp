@@ -1189,7 +1189,7 @@ segments:
       - [0xB0E70, cpp, overlays/game_sub/unit_09CC9E70]
       - [0xB1050, cpp, overlays/game_sub/unit_09CCA050]
       - [0xB1090, cpp, overlays/game_sub/unit_09CCA090]
-      - [0xB1148, c, overlays/game_sub/unit_09CCA148]
+      - [0xB1148, cpp, overlays/game_sub/unit_09CCA148]
       - [0xB1390, cpp, overlays/game_sub/unit_09CCA390]
       - [0xB1418, cpp, overlays/game_sub/unit_09CCA418]
       - [0xB1490, cpp, overlays/game_sub/unit_09CCA490]

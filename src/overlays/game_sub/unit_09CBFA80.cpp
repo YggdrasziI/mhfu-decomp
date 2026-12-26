@@ -53,7 +53,8 @@ static inline void vec_add(Vec *dst, Vec *a, Vec *b) {
 
 }
 
-void Unk089BE310::func_09CBFA80_game_sub() {
+/* func_09CBFA80_game_sub */
+void Unk089BE310::vfunc_18() {
     Unk088CE05C *pl;
 
     pl = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

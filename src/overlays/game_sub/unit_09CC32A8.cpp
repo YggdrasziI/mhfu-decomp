@@ -20,7 +20,8 @@ typedef unsigned char u8;
 typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
-void Unk089BE3B0::func_09CC32A8_game_sub() {
+/* func_09CC32A8_game_sub */
+void Unk089BE3B0::vfunc_14() {
     PMF pm;
     *(u8 *)((char *)this + 0x38) = 0;
     *(s16 *)((char *)this + 0x3A) = 0;

@@ -127,7 +127,8 @@ static inline void vec_normalize(Vec *dst, Vec *src) {
 
 }
 
-void Unk089BE350::func_09CC0648_game_sub() {
+/* func_09CC0648_game_sub */
+void Unk089BE350::vfunc_18() {
     Vec pos;
     Vec c1;
     Vec c2;

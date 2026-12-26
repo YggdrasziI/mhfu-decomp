@@ -29,7 +29,8 @@ extern Unk088CE05C *func_088DCEBC(Unk09A4F0C4 *, s32);
 
 }
 
-void Unk089BE2D0::func_09CBEF48_game_sub() {
+/* func_09CBEF48_game_sub */
+void Unk089BE2D0::vfunc_18() {
     Unk088CE05C *e;
 
     e = func_088DCEBC(D_09A4F0C4, D_089CC438->unk28);

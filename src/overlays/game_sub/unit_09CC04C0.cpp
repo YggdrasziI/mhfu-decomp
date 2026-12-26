@@ -48,7 +48,8 @@ static inline void set_pm(Unk089BE350 *o) {
     }
 }
 
-void Unk089BE350::func_09CC04C0_game_sub() {
+/* func_09CC04C0_game_sub */
+void Unk089BE350::vfunc_14() {
     if ((s32)((D_089CC438->unk6AF14 & 1) != 0) == 0 && func_0884FA5C(D_089CC438, 0) == 1) {
         func_08885494(D_08A62D8C, this->unk54, this->unk60, this->unk64, 0);
     } else {

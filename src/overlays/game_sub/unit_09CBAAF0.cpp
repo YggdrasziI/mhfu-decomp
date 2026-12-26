@@ -15,7 +15,8 @@
 typedef unsigned short u16;
 typedef short s16;
 
-void Unk089BE1B0::func_09CBAAF0_game_sub() {
+/* func_09CBAAF0_game_sub */
+void Unk089BE1B0::vfunc_18() {
     *(u16 *)((char *)this + 0x38) = (*(u16 *)((char *)this + 0x38) + 1) % *(s16 *)(*(char **)((char *)this + 0x34) + 0x40);
     *(u16 *)((char *)this + 0x3A) = (*(u16 *)((char *)this + 0x3A) + 1) % *(s16 *)(*(char **)((char *)this + 0x34) + 0x42);
 }

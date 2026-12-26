@@ -30,7 +30,8 @@ static inline void set_pm(Unk089BE2B0 *o) {
     }
 }
 
-void Unk089BE2B0::func_09CBE5D8_game_sub() {
+/* func_09CBE5D8_game_sub */
+void Unk089BE2B0::vfunc_14() {
     this->unk50 = 0;
     this->unk52 = 0;
     this->unk4E = 0;

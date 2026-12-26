@@ -167,7 +167,8 @@ static inline f32 atan2_vfpu(f32 y, f32 x) {
     return r;
 }
 
-void Unk089C90FC::func_09D63B98_stage210() {
+/* func_09D63B98_stage210 */
+void Unk089C90FC::vfunc_18() {
     s32 i;
     Ent *e;
     f32 dx, dz, d;

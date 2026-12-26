@@ -121,7 +121,8 @@ static inline void mtx_mul3(Mtx *dst, Mtx *a, Mtx *b) {
 
 }
 
-void Unk089BE2F0::func_09CBF070_game_sub() {
+/* func_09CBF070_game_sub */
+void Unk089BE2F0::vfunc_0C() {
     Mtx m;
     f32 s;
     f32 x, y, z;

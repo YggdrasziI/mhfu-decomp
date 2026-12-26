@@ -117,7 +117,8 @@ static inline void mtx_set_trans(Mtx *m, f32 x, f32 y, f32 z) {
 
 }
 
-void Unk089BB22C::func_09AFCBC0_lobby_task() {
+/* func_09AFCBC0_lobby_task */
+void Unk089BB22C::vfunc_0C() {
     Mtx m;
 
     mtx_identity(&m);

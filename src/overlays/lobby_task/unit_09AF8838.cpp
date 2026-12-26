@@ -23,7 +23,8 @@ extern s32 func_08883B54(Unk08A62D8C *, s32, s32, s32, s32, s32, char *, s32, s3
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern void func_09AF8978_lobby_task(Unk089BB18C *);
 
-void Unk089BB18C::func_09AF8838_lobby_task() {
+/* func_09AF8838_lobby_task */
+void Unk089BB18C::vfunc_18() {
     if (--this->unk42 == 0) {
         func_09AF8978_lobby_task(this);
     }

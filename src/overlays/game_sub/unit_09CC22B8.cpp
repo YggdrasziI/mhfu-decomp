@@ -52,7 +52,8 @@ static inline void vec_copy(Vec *src, Vec *dst) {
 
 }
 
-void Unk089BE390::func_09CC22B8_game_sub() {
+/* func_09CC22B8_game_sub */
+void Unk089BE390::vfunc_0C() {
     Vec v;
     Mtx m;
     f32 x, y, z;

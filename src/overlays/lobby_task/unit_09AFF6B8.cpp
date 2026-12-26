@@ -3,10 +3,12 @@
  */
 #include "unk_lobby_parts.h"
 #include "unk_main.h"
-#include "unk_nodes.h"
 #include "unk_objects.h"
 #include "unk_game.h"
 #include "unk_mtx.h"
+#include "unk_effects.h"
+
+#pragma exceptions off
 #pragma optimize_for_size off
 
 typedef signed char s8;
@@ -23,6 +25,8 @@ typedef struct Node {
     u32 id;
     u8 kind;
 } Node;
+
+extern "C" {
 
 extern Unk089CC438 *D_089CC438;
 extern Unk08A631A0 *D_08A631A0;
@@ -162,7 +166,9 @@ static inline f32 dist_xz(Vec *a, Vec *b) {
 
 #define RND() func_088900C4(D_08A631A0, 1)
 
-void func_09AFF6B8_lobby_task(char *o) {
+}
+
+void Unk089BB26C::func_09AFF6B8_lobby_task() {
     Mtx m;
     Vec pos;
     s32 i;
@@ -173,35 +179,35 @@ void func_09AFF6B8_lobby_task(char *o) {
     f32 sc;
     Node *e;
 
-    if (*(u8 *)(o + 0x57) == 0) {
-        func_08852114(D_089CC438, D_09B0E240_lobby_task, (Vec *)(o + 0x70), (f32)(u32)*(u16 *)(o + 0x5E));
+    if (this->unk57 == 0) {
+        func_08852114(D_089CC438, D_09B0E240_lobby_task, &this->unk70, (f32)(u32)this->unk5E);
     }
-    switch (*(u8 *)(o + 0x55)) {
+    switch (this->unk55) {
     case 0: {
         Vec v = { 0.0f, 5.0f, 50.0f, 0.0f };
 
-        mtx_euler(&m, 1.5707964f + *(f32 *)(o + 0x80), *(f32 *)(o + 0x84), *(f32 *)(o + 0x88));
-        vec_xform(&m, &v, (Vec *)(o + 0x90));
-        t = 9.8f * (f32)(*(u16 *)(o + 0x5E) * *(u16 *)(o + 0x5E)) / 30.0f / 4.0f;
-        d = t - *(f32 *)(o + 0x64);
-        *(f32 *)(o + 0x94) -= d;
-        *(f32 *)(o + 0x64) = t;
-        func_08897BD8((Vec *)(o + 0x40), (Vec *)(o + 0x40), (Vec *)(o + 0x90));
-        *(f32 *)(o + 0x80) += 0.043633234f;
-        if (*(f32 *)(o + 0x44) < -20.0f) {
+        mtx_euler(&m, 1.5707964f + *(f32 *)&this->unk80, this->unk80.y, this->unk80.z);
+        vec_xform(&m, &v, &this->unk90);
+        t = 9.8f * (f32)(this->unk5E * this->unk5E) / 30.0f / 4.0f;
+        d = t - this->unk64;
+        this->unk90.y -= d;
+        this->unk64 = t;
+        func_08897BD8(&this->unk40, &this->unk40, &this->unk90);
+        *(f32 *)&this->unk80 += 0.043633234f;
+        if (this->unk40.y < -20.0f) {
             for (i = 0; i < 2; i++) {
-                pos.x = *(f32 *)(o + 0x40) + (f32)(RND() % 512 - 256);
+                pos.x = *(f32 *)&this->unk40 + (f32)(RND() % 512 - 256);
                 pos.y = -20.0f;
-                pos.z = *(f32 *)(o + 0x48) + (f32)(RND() % 512 - 256);
+                pos.z = this->unk40.z + (f32)(RND() % 512 - 256);
                 sc = 4.0f + (f32)(RND() & 3) / 2.0f;
                 func_09C670A8(&pos, 2, 0, sc, 0);
                 func_09C670A8(&pos, 4, 0, 1.5f * sc, 0);
             }
             func_09C670A8(&pos, 2, 0, 8.0f, 0);
-            func_09C670A8((Vec *)(o + 0x40), 4, 0, 8.0f, 0);
-            *(u8 *)(o + 0x57) = 1;
-            *(u16 *)(o + 0x5E) = 0;
-            *(u8 *)(o + 0x55) += 1;
+            func_09C670A8(&this->unk40, 4, 0, 8.0f, 0);
+            this->unk57 = 1;
+            this->unk5E = 0;
+            this->unk55 += 1;
             n = D_09D19760->unk19030.unk4;
             cnt = 0;
             vec_set(&pos, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -217,7 +223,7 @@ void func_09AFF6B8_lobby_task(char *o) {
             }
             if (cnt != 0) {
                 vec_scale(&pos, 1.0f / (f32)cnt);
-                D_09B23940_lobby_task->unk0 = dist_xz(&pos, (Vec *)(o + 0x40));
+                D_09B23940_lobby_task->unk0 = dist_xz(&pos, &this->unk40);
             } else {
                 D_09B23940_lobby_task->unk0 = 10000.0f;
             }
@@ -225,31 +231,31 @@ void func_09AFF6B8_lobby_task(char *o) {
         break;
     }
     case 1: {
-        if (*(u16 *)(o + 0x5E) > 2 && *(u16 *)(o + 0x5E) < 10) {
+        if (this->unk5E > 2 && this->unk5E < 10) {
             for (i = 0; i < 5; i++) {
-                pos.x = *(f32 *)(o + 0x40) + (f32)((RND() & 0x3F0) - 0x200);
+                pos.x = *(f32 *)&this->unk40 + (f32)((RND() & 0x3F0) - 0x200);
                 pos.y = -20.0f;
-                pos.z = *(f32 *)(o + 0x48) + (f32)((RND() & 0x3F0) - 0x200);
+                pos.z = this->unk40.z + (f32)((RND() & 0x3F0) - 0x200);
                 sc = (f32)(RND() & 4) / 2.0f;
                 func_09C670A8(&pos, 2, 0, sc, 0);
                 func_09C670A8(&pos, 4, 0, sc, 0);
             }
         }
-        if (*(u16 *)(o + 0x5E) > 20 || func_08865CB8((UnkObj_A *)*(char **)(o + 0x50), 8, 0x10)) {
-            *(s32 *)(o + 4) &= ~1;
+        if (this->unk5E > 20 || func_08865CB8((UnkObj_A *)this->unk50, 8, 0x10)) {
+            this->unk4 &= ~1;
             return;
         }
         {
             Vec v = { 0.0f, 0.0f, 10.0f, 0.0f };
 
-            mtx_euler(&m, 1.5707964f + *(f32 *)(o + 0x80), *(f32 *)(o + 0x84), *(f32 *)(o + 0x88));
-            vec_xform(&m, &v, (Vec *)(o + 0x90));
-            t = 9.8f * (f32)(*(u16 *)(o + 0x5E) * *(u16 *)(o + 0x5E)) / 30.0f / 10.0f;
-            d = t - *(f32 *)(o + 0x64);
-            *(f32 *)(o + 0x94) -= d;
-            *(f32 *)(o + 0x64) = t;
-            func_08897BD8((Vec *)(o + 0x40), (Vec *)(o + 0x40), (Vec *)(o + 0x90));
-            *(u8 *)(o + 0x5B) = (u32)(255.0f * ((f32)(20 - *(u16 *)(o + 0x5E)) / 20.0f));
+            mtx_euler(&m, 1.5707964f + *(f32 *)&this->unk80, this->unk80.y, this->unk80.z);
+            vec_xform(&m, &v, &this->unk90);
+            t = 9.8f * (f32)(this->unk5E * this->unk5E) / 30.0f / 10.0f;
+            d = t - this->unk64;
+            this->unk90.y -= d;
+            this->unk64 = t;
+            func_08897BD8(&this->unk40, &this->unk40, &this->unk90);
+            this->unk5B = (u32)(255.0f * ((f32)(20 - this->unk5E) / 20.0f));
         }
         break;
     }

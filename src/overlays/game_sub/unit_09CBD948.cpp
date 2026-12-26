@@ -29,7 +29,8 @@ extern Unk09A4F060 *D_09A4F060;
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void Unk089BE290::func_09CBD948_game_sub() {
+/* func_09CBD948_game_sub */
+void Unk089BE290::vfunc_10() {
     s16 h = D_09A4F060->unk0->unk3A0;
     bool f = h == 1 || h == 2;
     if ((u8)f != 1) {

@@ -83,7 +83,8 @@ static inline void mtx_translation(Mtx *m, f32 x, f32 y, f32 z) {
 
 }
 
-void Unk089BE250::func_09CBC100_game_sub() {
+/* func_09CBC100_game_sub */
+void Unk089BE250::vfunc_0C() {
     Mtx m;
 
     mtx_translation(&m, this->unk50.x, this->unk50.y, this->unk50.z);

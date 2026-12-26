@@ -24,7 +24,8 @@ typedef unsigned short u16;
 typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
-void Unk089BE5B0::func_09CCB5F0_game_sub() {
+/* func_09CCB5F0_game_sub */
+void Unk089BE5B0::vfunc_14() {
     PMF pm;
     f32 f;
     *(u16 *)((char *)this + 0x38) = 0;

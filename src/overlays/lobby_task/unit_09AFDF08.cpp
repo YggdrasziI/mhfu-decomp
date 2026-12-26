@@ -126,7 +126,8 @@ static inline void mtx_scale(Mtx *m, f32 x, f32 y, f32 z) {
 
 }
 
-void Unk089BB24C::func_09AFDF08_lobby_task() {
+/* func_09AFDF08_lobby_task */
+void Unk089BB24C::vfunc_0C() {
     Mtx m;
 
     *D_089CC000 = 0xDBFF0006;

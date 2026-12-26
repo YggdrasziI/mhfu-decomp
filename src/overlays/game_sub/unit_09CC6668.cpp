@@ -78,7 +78,8 @@ static inline void rot_yp(Vec *v, f32 a) {
 
 }
 
-void Unk089BE490::func_09CC6668_game_sub() {
+/* func_09CC6668_game_sub */
+void Unk089BE490::vfunc_18() {
     Vec base;
     Vec v;
 

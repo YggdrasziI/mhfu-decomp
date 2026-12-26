@@ -79,7 +79,8 @@ static inline void v3_set(f32 *d, f32 x, f32 y, f32 z) {
 
 }
 
-void Unk089BE1F0::func_09CBACC8_game_sub() {
+/* func_09CBACC8_game_sub */
+void Unk089BE1F0::vfunc_0C() {
     Mtx m;
     f32 f;
     s32 *dl;

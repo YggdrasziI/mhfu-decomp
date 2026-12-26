@@ -22,7 +22,8 @@ typedef void (Unk089BACBC::*PMF)();
 
 extern "C" {
 
-void Unk089BE630::func_09CCD660_game_sub() {
+/* func_09CCD660_game_sub */
+void Unk089BE630::vfunc_14() {
     *(s32 *)((char *)this + 0x40) = 0;
     *(s32 *)((char *)this + 0x44) = 0;
     *(s32 *)((char *)this + 0x48) = 0;

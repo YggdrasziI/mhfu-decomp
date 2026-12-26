@@ -42,7 +42,8 @@ static inline void vec_add(Vec *b, Vec *a, Vec *dst) {
     }
 }
 
-void Unk089BE5D0::func_09CCBCC8_game_sub() {
+/* func_09CCBCC8_game_sub */
+void Unk089BE5D0::vfunc_14() {
     PMF pm;
     Vec t __attribute__((aligned(16)));
     if (this->unk28 & 4) {

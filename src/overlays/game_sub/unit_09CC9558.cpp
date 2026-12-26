@@ -206,7 +206,8 @@ static inline u16 rad_to_u16(f32 r) { return (s32)(0.5f + 65536.0f * r / 6.28318
 
 }
 
-void Unk089BE530::func_09CC9558_game_sub() {
+/* func_09CC9558_game_sub */
+void Unk089BE530::vfunc_18() {
     f32 ang;
     f32 d;
     Vec p;

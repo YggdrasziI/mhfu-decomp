@@ -90,7 +90,8 @@ static inline f32 vsqrt(f32 x) {
 
 }
 
-void Unk089BE5B0::func_09CCB680_game_sub() {
+/* func_09CCB680_game_sub */
+void Unk089BE5B0::vfunc_18() {
     Vec t;
     Vec a;
     Vec d;

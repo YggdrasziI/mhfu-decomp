@@ -25,7 +25,8 @@ extern "C" {
 extern Unk089CC438 *D_089CC438;
 extern Unk08A62C7C *D_08A62C7C;
 
-void Unk089BE270::func_09CBCB30_game_sub() {
+/* func_09CBCB30_game_sub */
+void Unk089BE270::vfunc_14() {
     this->unk52 = 0;
     this->unk51 = 0;
     if (D_089CC438->unk418 == 0) {

@@ -20,7 +20,8 @@ typedef short s16;
 typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
-void Unk089BE570::func_09CCA418_game_sub() {
+/* func_09CCA418_game_sub */
+void Unk089BE570::vfunc_14() {
     PMF pm;
     *(s16 *)((char *)this + 0x52) = 0;
     *(s32 *)((char *)this + 0x58) = 0;

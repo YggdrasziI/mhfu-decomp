@@ -94,7 +94,8 @@ static inline void rot_y2(Mtx *m, u16 a, u16 b) { rot_y(m, 6.2831855f * a / b); 
 
 }
 
-void Unk089BE2B0::func_09CBDF08_game_sub() {
+/* func_09CBDF08_game_sub */
+void Unk089BE2B0::vfunc_0C() {
     Mtx m;
     f32 fa;
     f32 fb;

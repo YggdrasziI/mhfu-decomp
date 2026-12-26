@@ -43,7 +43,8 @@ static inline void set_pm(Unk089BB20C *o) {
     }
 }
 
-void Unk089BB20C::func_09AFC6B8_lobby_task() {
+/* func_09AFC6B8_lobby_task */
+void Unk089BB20C::vfunc_14() {
     UnkObj_A *w;
 
     this->unk38 = 0;

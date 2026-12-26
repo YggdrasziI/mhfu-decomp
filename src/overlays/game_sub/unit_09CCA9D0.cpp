@@ -67,7 +67,8 @@ static inline f32 vec_dist(Vec *b, Vec *a) {
 
 }
 
-void Unk089BE590::func_09CCA9D0_game_sub() {
+/* func_09CCA9D0_game_sub */
+void Unk089BE590::vfunc_18() {
     Vec v;
     u32 flags;
     u8 found;

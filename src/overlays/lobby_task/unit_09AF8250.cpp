@@ -11,6 +11,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-void Unk089BB13C::func_09AF8250_lobby_task() {
+/* func_09AF8250_lobby_task */
+void Unk089BB13C::vfunc_18() {
     this->unk38 = (this->unk38 + 1) % this->unk34->unk4;
 }

@@ -102,7 +102,8 @@ static inline void vec_xform(Mtx *m, Vec *src, Vec *dst) {
 
 }
 
-void Unk089BE370::func_09CC1998_game_sub() {
+/* func_09CC1998_game_sub */
+void Unk089BE370::vfunc_18() {
     Vec cam;
     Vec t;
     Mtx *m;

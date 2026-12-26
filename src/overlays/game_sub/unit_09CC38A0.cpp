@@ -79,7 +79,8 @@ static inline void rot_y(float *m, float ang) {
 
 }
 
-void Unk089BE3F0::func_09CC38A0_game_sub() {
+/* func_09CC38A0_game_sub */
+void Unk089BE3F0::vfunc_0C() {
     Vec pos;
     float m[16] __attribute__((aligned(16)));
     s32 i;

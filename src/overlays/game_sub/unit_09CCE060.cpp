@@ -159,7 +159,8 @@ extern "C" {
 extern Unk08A631A0 *D_08A631A0;
 extern u16 func_088900C4(Unk08A631A0 *, s32);
 
-void Unk089BE670::func_09CCE060_game_sub() {
+/* func_09CCE060_game_sub */
+void Unk089BE670::vfunc_14() {
     Vec d;
     u8 k;
 

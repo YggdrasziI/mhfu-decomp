@@ -38,7 +38,8 @@ static inline void vec_copy(Vec *src, Vec *dst) {
     }
 }
 
-void Unk089BE230::func_09CBBD58_game_sub() {
+/* func_09CBBD58_game_sub */
+void Unk089BE230::vfunc_18() {
     s16 t = ++this->unk38;
     if (t >= this->unk34->unk2) {
         this->unk38 = func_088900C4(D_08A631A0, 1) % 128 + 40;

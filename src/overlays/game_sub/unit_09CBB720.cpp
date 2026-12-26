@@ -51,7 +51,8 @@ static inline void set_pm(Unk089BE210 *o)
     }
 }
 
-void Unk089BE210::func_09CBB720_game_sub() {
+/* func_09CBB720_game_sub */
+void Unk089BE210::vfunc_14() {
     Unk089BE210_34 *r;
 
     this->unk54 = func_088900C4(D_08A631A0, 1) % this->unk34->unk2;

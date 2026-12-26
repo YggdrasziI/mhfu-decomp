@@ -77,7 +77,8 @@ extern Unk089CBBE4 *D_089CBBE4;
 extern Row D_09B0DC10_lobby_task[12];
 extern void func_09AFA0B8_lobby_task(Unk089BB1AC *, s32);
 
-void Unk089BB1AC::func_09AF9F20_lobby_task() {
+/* func_09AF9F20_lobby_task */
+void Unk089BB1AC::vfunc_14() {
     s32 i;
 
     this->unk580 = 0;

@@ -51,7 +51,8 @@ static inline void mtx_identity(Mtx *dst) {
 
 }
 
-void Unk089BE630::func_09CCD410_game_sub() {
+/* func_09CCD410_game_sub */
+void Unk089BE630::vfunc_0C() {
     f32 fa;
     f32 fb;
     Vec pos;

@@ -110,7 +110,8 @@ static inline void mtx_set_trans(Mtx *dst, float x, float y, float z) {
 
 }
 
-void Unk089BE670::func_09CCDCF8_game_sub() {
+/* func_09CCDCF8_game_sub */
+void Unk089BE670::vfunc_0C() {
     Mtx scl;
     Mtx m;
 

@@ -10,6 +10,7 @@
 
 typedef unsigned short u16;
 
-void Unk089BE410::func_09CC4130_game_sub() {
+/* func_09CC4130_game_sub */
+void Unk089BE410::vfunc_18() {
     this->unk38 = (this->unk38 + 1) % this->unk34->unk2;
 }

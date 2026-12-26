@@ -80,7 +80,8 @@ static inline f32 rnd_x_half(Unk089BB28C_4C *p) {
     return p->unk0 + ((f32)(RND() % (s32)p->unk10) - 0.5f * p->unk10);
 }
 
-void Unk089BB28C::func_09B00BD0_lobby_task() {
+/* func_09B00BD0_lobby_task */
+void Unk089BB28C::vfunc_14() {
     Vec pos;
     Vec ang;
     Vec spin;

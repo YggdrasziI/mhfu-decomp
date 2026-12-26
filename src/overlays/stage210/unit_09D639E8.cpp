@@ -30,7 +30,8 @@ extern s32 __ptmf_cmpr(char *, f32 *);
 extern Unk089CBFFC *D_089CBFFC;
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void Unk089C90FC::func_09D639E8_stage210() {
+/* func_09D639E8_stage210 */
+void Unk089C90FC::vfunc_10() {
     PMF pm;
     F3 *p = (F3 *)&pm;
     bool eq;

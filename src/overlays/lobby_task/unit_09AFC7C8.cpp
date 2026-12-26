@@ -46,7 +46,8 @@ static inline void vec_set(Vec *dst, f32 x, f32 y, f32 z, f32 w) {
 
 }
 
-void Unk089BB20C::func_09AFC7C8_lobby_task() {
+/* func_09AFC7C8_lobby_task */
+void Unk089BB20C::vfunc_18() {
     f32 a;
 
     if (func_09C1C108(D_09CFB898) != 6) {

@@ -57,7 +57,8 @@ static inline char *get_entry(Unk09C121B0 *base, s32 i) {
 
 }
 
-void Unk089BE450::func_09CC5220_game_sub() {
+/* func_09CC5220_game_sub */
+void Unk089BE450::vfunc_18() {
     char *e;
     s16 i;
     u8 k;

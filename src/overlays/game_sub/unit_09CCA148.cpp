@@ -14,8 +14,10 @@
  * the loads come before vmidt.q).
  */
 
-#include "unk_nodes.h"
 #include "unk_mtx.h"
+#include "unk_effects.h"
+
+#pragma exceptions off
 
 #pragma optimize_for_size off
 
@@ -26,17 +28,7 @@ typedef int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-typedef struct Obj {
-    Unk089BACBC base;
-    char pad34[0xC];
-    f32 pos[3];         /* 0x40 */
-    char pad4C[0x4];
-    s16 mode;           /* 0x50 */
-    s16 h52;            /* 0x52 */
-    u16 ang;            /* 0x54 */
-    char pad56[0x2];
-    f32 v58;            /* 0x58 */
-} Obj;
+extern "C" {
 
 extern s32 *D_089CC000;
 
@@ -84,7 +76,10 @@ static inline void rot_y(Mtx *m, float ang) {
     }
 }
 
-void func_09CCA148_game_sub(Obj *o) {
+}
+
+/* func_09CCA148_game_sub */
+void Unk089BE570::vfunc_0C() {
     Mtx m;
     s32 *dl;
 
@@ -93,13 +88,13 @@ void func_09CCA148_game_sub(Obj *o) {
     D_089CC000 = dl + 1;
     dl[1] = 0xDBFF0006;
     D_089CC000++;
-    mtx_trans(&m, o->pos[0], o->pos[1], o->pos[2]);
-    rot_y(&m, (2.0f * 3.1415927f) * ((f32)o->ang / 360.0f));
-    func_08862354(&m, (char *)o->base.unk2C->unk10);
-    func_08862BB8(o->base.unk2C, o->mode, (u8)(255 - (u8)(u32)(12.75f * (f32)o->h52)));
-    *D_089CC000 = (*(u32 *)&o->v58 >> 8) | 0x4B000000;
+    mtx_trans(&m, this->unk40.x, this->unk40.y, this->unk40.z);
+    rot_y(&m, (2.0f * 3.1415927f) * ((f32)this->unk54 / 360.0f));
+    func_08862354(&m, (char *)this->unk2C->unk10);
+    func_08862BB8(this->unk2C, this->unk50, (u8)(255 - (u8)(u32)(12.75f * (f32)this->unk52)));
+    *D_089CC000 = (*(u32 *)&this->unk58 >> 8) | 0x4B000000;
     D_089CC000++;
-    func_0886171C(o->base.unk2C, 0, o->base.unk30, (u8)o->mode);
+    func_0886171C(this->unk2C, 0, this->unk30, (u8)this->unk50);
     *D_089CC000 = 0x4B000000;
     dl = D_089CC000;
     D_089CC000 = dl + 1;

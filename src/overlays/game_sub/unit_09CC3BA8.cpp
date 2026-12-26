@@ -19,7 +19,8 @@ typedef int s32;
 typedef void (Unk089BACBC::*PMF)();
 extern "C" {
 
-void Unk089BE3F0::func_09CC3BA8_game_sub() {
+/* func_09CC3BA8_game_sub */
+void Unk089BE3F0::vfunc_14() {
     *(s32 *)((char *)this + 0x40) = 0;
     *(s32 *)((char *)this + 0x44) = 0;
     *(s32 *)((char *)this + 0x48) = 0;

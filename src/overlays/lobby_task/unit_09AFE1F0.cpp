@@ -47,7 +47,8 @@ static inline void set_pm(Unk089BB24C *o) {
     }
 }
 
-void Unk089BB24C::func_09AFE1F0_lobby_task() {
+/* func_09AFE1F0_lobby_task */
+void Unk089BB24C::vfunc_14() {
     this->unk3C = 0;
     *(s32 *)this->unk80 = -1;
     switch (this->unk38) {

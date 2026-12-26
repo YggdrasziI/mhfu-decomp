@@ -101,7 +101,8 @@ static inline void vec_rot_y(Vec *v, f32 a) {
 
 }
 
-void Unk089BE270::func_09CBCBD8_game_sub() {
+/* func_09CBCBD8_game_sub */
+void Unk089BE270::vfunc_18() {
     Vec p;
     Vec v;
     s32 i;

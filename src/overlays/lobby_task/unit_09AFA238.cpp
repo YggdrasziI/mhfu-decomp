@@ -80,7 +80,8 @@ static inline Vec *mtx_t(Mtx *m) {
 
 }
 
-void Unk089BB1AC::func_09AFA238_lobby_task() {
+/* func_09AFA238_lobby_task */
+void Unk089BB1AC::vfunc_18() {
     this->unk580++;
     if (this->unk580 > 0x92) {
         this->unk4 &= ~1;

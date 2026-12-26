@@ -52,7 +52,8 @@ extern u16 func_088900C4(Unk08A631A0 *, s32);
 extern u8 D_09B23B28_lobby_task;
 extern void func_09AF8978_lobby_task(Unk089BB18C *);
 
-void Unk089BB18C::func_09AF8610_lobby_task() {
+/* func_09AF8610_lobby_task */
+void Unk089BB18C::vfunc_14() {
     Vec v;
     f32 r;
 

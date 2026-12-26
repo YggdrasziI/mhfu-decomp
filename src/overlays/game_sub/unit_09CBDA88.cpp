@@ -131,7 +131,8 @@ static inline void vec_add(Vec *dst, Vec *a, Vec *b) {
 
 }
 
-void Unk089BE290::func_09CBDA88_game_sub() {
+/* func_09CBDA88_game_sub */
+void Unk089BE290::vfunc_18() {
     Vec v;
     Vec d;
     f32 len;

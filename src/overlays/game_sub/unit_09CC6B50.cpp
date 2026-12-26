@@ -58,7 +58,8 @@ static inline void rot_y(float *m, float ang) {
 
 }
 
-void Unk089BE4B0::func_09CC6B50_game_sub() {
+/* func_09CC6B50_game_sub */
+void Unk089BE4B0::vfunc_0C() {
     float m[16] __attribute__((aligned(16)));
     s16 k;
     f32 x, y, z;

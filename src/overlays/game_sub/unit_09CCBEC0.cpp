@@ -61,7 +61,8 @@ static inline void set_func(Unk089BE5D0 *p, PMF pm) {
     }
 }
 
-void Unk089BE5D0::func_09CCBEC0_game_sub() {
+/* func_09CCBEC0_game_sub */
+void Unk089BE5D0::vfunc_18() {
     f32 a;
     f32 b;
     switch (this->unk34) {

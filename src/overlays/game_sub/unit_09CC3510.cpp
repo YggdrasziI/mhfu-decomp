@@ -64,7 +64,8 @@ static inline void rot_y(Mtx *m, float ang) {
 
 }
 
-void Unk089BE3D0::func_09CC3510_game_sub() {
+/* func_09CC3510_game_sub */
+void Unk089BE3D0::vfunc_0C() {
     Mtx m;
     f32 s;
 

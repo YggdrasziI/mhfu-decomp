@@ -51,7 +51,8 @@ static inline void set_next(char *o) {
     }
 }
 
-void Unk089BB1EC::func_09AFC188_lobby_task() {
+/* func_09AFC188_lobby_task */
+void Unk089BB1EC::vfunc_14() {
     if (this->unk34->unk0 & 1) {
         char *e;
         s32 i;

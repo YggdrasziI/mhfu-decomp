@@ -80,7 +80,8 @@ static inline f32 vabs(f32 x) {
     return r;
 }
 
-void Unk089BE510::func_09CC8A48_game_sub() {
+/* func_09CC8A48_game_sub */
+void Unk089BE510::vfunc_18() {
     Vec v;
     s16 t;
     s16 step;

@@ -130,7 +130,8 @@ static inline void rot_y(Mtx *m, f32 ang) {
 
 }
 
-void Unk089BE590::func_09CCA5D0_game_sub() {
+/* func_09CCA5D0_game_sub */
+void Unk089BE590::vfunc_0C() {
     Vec pos;
     Mtx m;
     Vec off;

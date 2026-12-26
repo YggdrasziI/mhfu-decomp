@@ -22,7 +22,8 @@ extern Unk09CFB898 *D_09CFB898;
 extern s32 func_09C1C108(Unk09CFB898 *);
 extern s32 func_0884CBD8(Unk089CBFFC *, s32, UnkObj_A *, char *, s32);
 
-void Unk089BB1EC::func_09AFC0E8_lobby_task() {
+/* func_09AFC0E8_lobby_task */
+void Unk089BB1EC::vfunc_10() {
     if (func_09C1C108(D_09CFB898) != 6) {
         PMF pm = &Unk089BACBC::vfunc_18;
         bool eq = this->unk1C == pm;

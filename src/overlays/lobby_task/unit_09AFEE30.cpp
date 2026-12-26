@@ -130,7 +130,8 @@ static inline f32 fade(f32 k, u16 t, f32 n) {
 
 }
 
-void Unk089BB26C::func_09AFEE30_lobby_task() {
+/* func_09AFEE30_lobby_task */
+void Unk089BB26C::vfunc_0C() {
     Mtx m;
     f32 v;
 

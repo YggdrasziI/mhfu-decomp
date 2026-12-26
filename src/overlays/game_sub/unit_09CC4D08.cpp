@@ -22,7 +22,8 @@ extern Unk089CC438 *D_089CC438;
 
 }
 
-void Unk089BE430::func_09CC4D08_game_sub() {
+/* func_09CC4D08_game_sub */
+void Unk089BE430::vfunc_18() {
     u32 flags = this->unk28;
 
     if (flags & 0x38) {

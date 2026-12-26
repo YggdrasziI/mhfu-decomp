@@ -40,7 +40,8 @@ static inline void vec_copy(Vec *dst, Vec *src) {
 
 }
 
-void Unk089BE550::func_09CC9E70_game_sub() {
+/* func_09CC9E70_game_sub */
+void Unk089BE550::vfunc_18() {
     s32 a;
     s32 d;
     u16 t;

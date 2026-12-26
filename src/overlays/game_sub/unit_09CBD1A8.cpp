@@ -57,7 +57,8 @@ static inline void mtx_copy(Mtx *dst, Mtx *src) {
 
 }
 
-void Unk089BE290::func_09CBD1A8_game_sub() {
+/* func_09CBD1A8_game_sub */
+void Unk089BE290::vfunc_0C() {
     Mtx m;
     Mtx proj;
     f32 fb;

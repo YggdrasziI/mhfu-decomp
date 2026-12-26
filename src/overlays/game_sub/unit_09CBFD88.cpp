@@ -87,7 +87,8 @@ extern s32 *D_089CC000;
 
 }
 
-void Unk089BE330::func_09CBFD88_game_sub() {
+/* func_09CBFD88_game_sub */
+void Unk089BE330::vfunc_0C() {
     Mtx m;
 
     *D_089CC000 = 0xDBFF8007;
